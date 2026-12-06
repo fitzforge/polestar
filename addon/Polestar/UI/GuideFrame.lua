@@ -189,10 +189,11 @@ GF.Part(function(GF)
 	-- its middle.
 	local function placeCheck(r)
 		r.Check:ClearAllPoints()
+		local inset = GF.TightRows() and 3 or 0
 		if CHECK_MID then
-			r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN), 0)
+			r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN - inset), 0)
 		else
-			r.Check:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(PAD - 3 + CHECK_IN), -3 - ROW_PAD)
+			r.Check:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(PAD - 3 + CHECK_IN - inset), -3 - ROW_PAD - (GF.Embedded() and 2 or 0))
 		end
 	end
 
@@ -305,7 +306,15 @@ GF.Part(function(GF)
 	function GF.UseContent(c)
 		provider, GF.content = c, c
 	end
-	local function compact() return ns.Get("ui.compact") and true or false end
+	function GF.NarrowDock()
+		local width = GF.DockWidth and GF.DockWidth()
+		return width ~= nil and width < 300
+	end
+	function GF.TightRows() return GF.Embedded() or GF.NarrowDock() end
+	local function compact()
+		local width = GF.DockWidth and GF.DockWidth()
+		return (width and width < UI.MIN_WIDTH) or ns.Get("ui.compact") == true
+	end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
 
 	-- A string that follows the window's style (outlined when transparent).
@@ -821,6 +830,21 @@ GF.Part(function(GF)
 		if E.SkipGoal and goal.optional then E.SkipGoal(view.index, goal.index) end
 	end
 
+	function GF.CycleRowTarget(row)
+		local E, goal = Engine(), row.psGoal
+		if not (E and goal and view) then return end
+		if type(goal.alternatives) == "number" and goal.alternatives > 0 then
+			if E.CycleCandidate then E.CycleCandidate(view.index, goal.index) end
+		elseif E.CycleSpot then
+			E.CycleSpot(view.index, goal.index)
+		end
+		local nav = ns.Nav
+		if nav and nav.ReleaseTarget and E.GetStepIndex and E.GetStepIndex() == view.index then
+			nav.ReleaseTarget()
+			GF.UpdateTargets()
+		end
+	end
+
 	-- A quest's line, right-clicked: tick this goal done (or untick it), open
 	-- the game's quest log at its quest (ns.QuestLogMenuItem), or skip the whole
 	-- quest and what follows from it (Engine.SkipQuest), or bring a skipped
@@ -828,36 +852,43 @@ GF.Part(function(GF)
 	-- shift-click, #2545).
 	local function rowMenu(row)
 		local E, goal = Engine(), row.psGoal
-		if not (E and goal and goal.quest and E.SkipQuest) then return false end
-		if goal.unavailable == "skipped" then
+		if not (E and goal) then return false end
+		local questActions = goal.quest and E.SkipQuest
+		if questActions and goal.unavailable == "skipped" then
 			E.SkipQuest(goal.quest, false)
 			return true
 		end
 		local items = {}
-		if goal.tickable and goal.status ~= "done" or goal.ticked then
-			items[#items + 1] = { text = goal.ticked and L["Untick"] or L["Tick it done"], icon = "check", onClick = function() toggleGoal(row) end }
+		if GF.TightRows() and row.psCanCycle then
+			items[#items + 1] = { text = row.psCanCycle, icon = "reload", onClick = function() GF.CycleRowTarget(row) end }
 		end
-		local show = ns.QuestLogMenuItem and ns.QuestLogMenuItem(goal.quest)
-		if show then items[#items + 1] = show end
-		local AU = UI.AuctionBuys
-		if AU and AU.CanBuyGoal(goal) then
-			items[#items + 1] = { text = L["Auction house buys"], icon = "icon-buy", onClick = AU.Show }
+		if questActions then
+			if goal.tickable and goal.status ~= "done" or goal.ticked then
+				items[#items + 1] = { text = goal.ticked and L["Untick"] or L["Tick it done"], icon = "check", onClick = function() toggleGoal(row) end }
+			end
+			local show = ns.QuestLogMenuItem and ns.QuestLogMenuItem(goal.quest)
+			if show then items[#items + 1] = show end
+			local AU = UI.AuctionBuys
+			if AU and AU.CanBuyGoal(goal) then
+				items[#items + 1] = { text = L["Auction house buys"], icon = "icon-buy", onClick = AU.Show }
+			end
+			-- In Free mode (Lookup/Free.lua) pin it first or leave it out of the
+			-- list, in place of Skip, which skips it in every guide.
+			local free = ns.Free and ns.Free.RowItems(goal.quest)
+			if free then
+				for _, it in ipairs(free) do items[#items + 1] = it end
+			else
+				-- What this guide leaves out with it (Engine.SkipLoses), named in the tip.
+				local tip = L["This quest and the ones that follow from it are skipped, in every guide. Right-click it again to bring it back."]
+				local loses = E.SkipLoses and UI.SkipLosesText(E.SkipLoses(goal.quest))
+				if loses then tip = tip .. " " .. loses end
+				items[#items + 1] = { text = L["Skip this quest"], icon = "skip", tip = tip,
+					onClick = function() E.SkipQuest(goal.quest, true) end }
+			end
+			local link = ns.QuestLinkMenuItem and ns.QuestLinkMenuItem(goal.quest)
+			if link then items[#items + 1] = link end
 		end
-		-- In Free mode (Lookup/Free.lua) pin it first or leave it out of the
-		-- list, in place of Skip, which skips it in every guide.
-		local free = ns.Free and ns.Free.RowItems(goal.quest)
-		if free then
-			for _, it in ipairs(free) do items[#items + 1] = it end
-		else
-			-- What this guide leaves out with it (Engine.SkipLoses), named in the tip.
-			local tip = L["This quest and the ones that follow from it are skipped, in every guide. Right-click it again to bring it back."]
-			local loses = E.SkipLoses and UI.SkipLosesText(E.SkipLoses(goal.quest))
-			if loses then tip = tip .. " " .. loses end
-			items[#items + 1] = { text = L["Skip this quest"], icon = "skip", tip = tip,
-				onClick = function() E.SkipQuest(goal.quest, true) end }
-		end
-		local link = ns.QuestLinkMenuItem and ns.QuestLinkMenuItem(goal.quest)
-		if link then items[#items + 1] = link end
+		if #items == 0 then return false end
 		W.ShowMenu(row, items)
 		return true
 	end
@@ -945,6 +976,23 @@ GF.Part(function(GF)
 		r.Sub = GF.SizeAs(T(r, "small", "textMuted"), "detail", 0)
 		r.Sub:SetWordWrap(true)
 		r.Sub:SetJustifyV("TOP")
+		if GF.live then
+			r.Area = CreateFrame("Button", nil, r)
+			W.Hover(r.Area, 0.7)
+			r.Area.Icon = W.Tex(r.Area, "ARTWORK", "chevron-right", "textDim")
+			r.Area.Icon:SetSize(9, 9)
+			r.Area.Icon:SetPoint("LEFT", r.Area, "LEFT", 0, 0)
+			r.Area.Label = GF.SizeAs(T(r.Area, "small", "textDim"), "detail", 0)
+			r.Area.Label:SetPoint("LEFT", r.Area.Icon, "RIGHT", 3, 0)
+			r.Area.Label:SetJustifyH("LEFT")
+			r.Area.Label:SetWordWrap(true)
+			r.Area:SetScript("OnEnter", function() GF.HoverIn() end)
+			r.Area:SetScript("OnClick", function()
+				r.psAreaOpen = not r.psAreaOpen
+				GF.Render()
+			end)
+			r.Area:Hide()
+		end
 		r.Check = W.Checkbox(r, function(c)
 			-- The click already flipped the box; the Engine's view is the truth,
 			-- so put it back and let STEP_UPDATED repaint it.
@@ -1013,18 +1061,7 @@ GF.Part(function(GF)
 		-- with spawn areas, the next spot. The arrow follows the goal there: the
 		-- Engine aims at it, and a point picked by hand gives way.
 		r.Alt = W.IconButton(r, "reload", 20, nil, function()
-			local E, goal = Engine(), r.psGoal
-			if not (E and goal and view) then return end
-			if type(goal.alternatives) == "number" and goal.alternatives > 0 then
-				if E.CycleCandidate then E.CycleCandidate(view.index, goal.index) end
-			elseif E.CycleSpot then
-				E.CycleSpot(view.index, goal.index)
-			end
-			local nav = ns.Nav
-			if nav and nav.ReleaseTarget and E.GetStepIndex and E.GetStepIndex() == view.index then
-				nav.ReleaseTarget()
-				GF.UpdateTargets()
-			end
+			GF.CycleRowTarget(r)
 		end, 11)
 		r.Alt.psOnEnter = function(b)
 			local goal = r.psGoal
@@ -1169,7 +1206,18 @@ GF.Part(function(GF)
 		-- guide's "Comes back at level N") takes the look's accent.
 		local warn = goal.pinOpen and not done and not skipped
 		W.Color(r.Text, (done or skipped) and "textMuted" or (warn and "warning" or (goal.accent and "accent") or (aside and "textDim" or "text")))
-		local sub = UI.GoalSubline(goal, person.Where:IsShown() and person.psPlace and person.psPlace.map or nil, noParty, noMissing, noEscort, noFinder)
+		local tight = GF.TightRows()
+		if not sameGoal then r.psAreaOpen = false end
+		local area = rawget(r, "Area") and tight and not goal.unavailable and UI.AreaLine(goal)
+		if rawget(r, "Area") then
+			r.Area:SetShown(area and true or false)
+			if area then
+				r.Area.Icon:SetTexture(Theme.Media(r.psAreaOpen and "chevron-down" or "chevron-right"))
+				r.Area.Label:SetText(string.format(L["%d spots in this area"], goal.spots))
+			end
+		end
+		local sub = UI.GoalSubline(goal, person.Where:IsShown() and person.psPlace and person.psPlace.map or nil,
+			noParty, noMissing, noEscort, noFinder, area and not r.psAreaOpen)
 		if goal.unavailable and noReason then sub = nil end
 		if warn then
 			local open = goal.pinOpen == "along" and L["Its objectives are still open."]
@@ -1200,7 +1248,8 @@ GF.Part(function(GF)
 			local s = G and G.steps and G.steps[view.index]
 			if s and s.goals and E.IsAreaGoal(s.goals[goal.index]) then alts, spots = false, false end
 		end
-		r.Alt:SetShown((alts or spots) and not done and not skipped and true or false)
+		r.psCanCycle = not done and not skipped and (alts and L["Choose another"] or spots and L["Next spot"])
+		r.Alt:SetShown(r.psCanCycle and not tight and true or false)
 		local frac, label = UI.GoalBar(goal)
 		if frac and not skipped then
 			local b = rowBar(r)
@@ -1289,7 +1338,15 @@ GF.Part(function(GF)
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other".
-		local right = PAD
+		local tight = GF.TightRows()
+		local left = TEXT_X - (tight and 8 or 0)
+		local right = PAD - (tight and 3 or 0)
+		local inset = GF.Embedded() and 2 or 0
+		r.Text:ClearAllPoints()
+		r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", left, -4 - ROW_PAD - inset)
+		r.Icon:ClearAllPoints()
+		r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2 - (tight and 8 or 0), -GF.GlyphY() - inset)
+		placeCheck(r)
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
 		-- before Skip and Share, so they sit left of it, not on it.
@@ -1302,12 +1359,12 @@ GF.Part(function(GF)
 		end
 		if r.Skip:IsShown() then
 			r.Skip:ClearAllPoints()
-			r.Skip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
+			r.Skip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD - inset)
 			right = right + r.Skip:GetWidth() + 2
 		end
 		if r.Share:IsShown() then
 			r.Share:ClearAllPoints()
-			r.Share:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
+			r.Share:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD - inset)
 			right = right + r.Share:GetWidth() + 2
 		end
 		if r.Alt:IsShown() then
@@ -1335,10 +1392,10 @@ GF.Part(function(GF)
 			sc:SetPoint("RIGHT", r, "RIGHT", -inset, 0)
 			right = max(right, inset + math.ceil(sc:GetUnboundedStringWidth()) + 8)
 		end
-		local tw = max(40, width - TEXT_X - right)
+		local tw = max(40, width - left - right)
 		r.Text:SetWidth(tw)
 		UI.FitCounts(r.Text)
-		local h = 4 + r.Text:GetStringHeight()
+		local h = 4 + inset + r.Text:GetStringHeight()
 		-- A count column of two lines (a paired gathering step's two skills) beside a one-line text: the row grows to
 		-- it and the line under the text starts below it.
 		local col = (c and c:IsShown() and c) or (sc and sc:IsShown() and sc) or nil
@@ -1354,6 +1411,15 @@ GF.Part(function(GF)
 			above = b
 		end
 		if GF.live and UI.GearPick then h, above = UI.GearPick.Measure(r, tw, h, above) end
+		if rawget(r, "Area") and r.Area:IsShown() then
+			r.Area:ClearAllPoints()
+			r.Area:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
+			r.Area.Label:SetWidth(max(1, tw - 12))
+			local height = max(14, r.Area.Label:GetStringHeight() + 2)
+			r.Area:SetSize(tw, height)
+			h = h + 3 + height
+			above = r.Area
+		end
 		if r.Sub:IsShown() then
 			r.Sub:SetWidth(tw)
 			UI.FitCounts(r.Sub)
@@ -1426,14 +1492,18 @@ GF.Part(function(GF)
 	local MIN_BODY_H = 40
 	GF.MIN_BODY_H = MIN_BODY_H -- the step browser keeps it too (GuideFrameLayout.lua)
 	-- `pad`: room the window keeps past its content (Fixed with the bar under the last goal, fit.follow).
-	local function sizeWindow(y, pad)
+	local function sizeWindow(y, pad, hiddenGoals)
 		local natural = floor(fit.outer + y + (pad or 0) + 0.5)
 		local height, limit = natural, fit.limit
 		if limit and natural > limit then height = max(floor(limit), floor(fit.outer + MIN_BODY_H + 0.5)) end
 		local cut = height < natural
 		if body.SetClipsChildren then body:SetClipsChildren(cut) end
 		body:SetHeight(max(1, cut and height - fit.outer or y))
+		local full = floor(fit.outer + y + (hiddenGoals or 0) + 0.5)
+		local changed = F.psNaturalHeight ~= full
+		F.psNaturalHeight = full
 		F:SetHeight(height)
+		if changed and GF.NotifyDockSize then GF.NotifyDockSize() end
 	end
 
 	-- The goals folding now: one record per goal (pooled: `pool`), its
@@ -1568,7 +1638,7 @@ GF.Part(function(GF)
 				viewH = min(content, goals.psViewH)
 			else
 				goals.psWhole = fit.snap and content > limit + 0.5 or false
-				if goals.psWhole then viewH = wholeItems(limit, content) end
+				if goals.psWhole and not GF.Embedded() then viewH = wholeItems(limit, content) end
 			end
 			goals:SetHeight(max(0.01, viewH))
 			goals.psContentH, goals.psViewH = content, viewH
@@ -1600,7 +1670,7 @@ GF.Part(function(GF)
 				f:SetPoint("TOPRIGHT", body, "TOPRIGHT", 0, at)
 			end
 			y = y + fit.h
-			sizeWindow(y, pad)
+			sizeWindow(y, pad, content - viewH)
 		end
 
 		-- Scroll the goals area to `to` (clamped), gliding there unless `snap`.
@@ -2606,9 +2676,8 @@ GF.Part(function(GF)
 	-- The navigator's Skip, beside the menu: skips the step on screen for good
 	-- (the banner offers the undo). Shown with a guide; off on a finished guide
 	-- and on a step already skipped.
-	function GF.PaintSkip(shown, enabled)
+	function GF.PaintSkip(enabled)
 		local b = nav.Skip
-		b:SetShown(shown and GF.On("skipButton") and true or false)
 		if enabled then b:Enable() else b:Disable() end
 		local a = enabled and 1 or 0.35
 		W.Color(b.Icon, "textDim", a)
@@ -2618,7 +2687,7 @@ GF.Part(function(GF)
 	-- The header's buttons (nav.psButtons) from the menu leftwards, each shown
 	-- one left of the one before, and Skip left of the last.
 	function GF.AnchorHeader()
-		local prev = nav.Menu
+		local prev = nav.Fold:IsShown() and nav.Fold or nav.Menu
 		for _, b in ipairs(nav.psButtons) do
 			b:ClearAllPoints()
 			b:SetPoint("RIGHT", prev, "LEFT", 0, 0)
@@ -2664,6 +2733,43 @@ GF.Part(function(GF)
 			string.format(L["%s · %d/%d"], band, k, of), plain
 	end
 
+	function GF.NearbyInMenu() return nav.psNearbyInMenu end
+
+	function GF.LayoutNavigator(width)
+		local toggle, collapsed = GF.DockToggle()
+		nav.Fold:SetShown(toggle ~= nil)
+		if toggle then
+			W.SetIcon(nav.Fold, collapsed and "chevron-down" or "chevron-up")
+			nav.Fold.psTip = collapsed and L["Expand"] or L["Collapse"]
+		end
+		nav.Fold:ClearAllPoints()
+		nav.Fold:SetPoint("RIGHT", nav.Menu, "LEFT", 0, 0)
+		GF.ApplyHeader()
+		nav.Report:SetShown(nav.psHasGuide and GF.On("reportButton") and true or false)
+		nav.AllSteps:SetShown(nav.psHasGuide and UI.StepList and GF.On("allStepsButton") and true or false)
+		nav.Skip:SetShown(nav.psHasGuide and GF.On("skipButton") and true or false)
+		-- Preserve the floating navigator's native step widths and tab-style anchors.
+		if not GF.Docked() then
+			nav.psNearbyInMenu = nil
+			GF.AnchorHeader()
+			return
+		end
+		local cw = max(math.ceil(nav.Steps.Count:GetUnboundedStringWidth()), floor(40 * GF.Num("stepNumberSize") + 0.5))
+		nav.Steps.Count:SetWidth(cw)
+		nav.Steps:SetWidth(nav.Prev:GetWidth() + cw + nav.Next:GetWidth())
+		local required = 8 + nav.Menu:GetWidth() + (toggle and nav.Fold:GetWidth() or 0)
+			+ (nav.Steps:IsShown() and PAD - 6 + nav.Steps:GetWidth() + 8 or 0)
+			+ (nav.Close:IsShown() and 18 or 0) + (nav.Skip:IsShown() and nav.Skip:GetWidth() + 2 or 0)
+		for _, b in ipairs(nav.psButtons) do if b:IsShown() then required = required + b:GetWidth() end end
+		local tight = GF.DockWidth() and width < required
+		nav.psNearbyInMenu = tight and nav.Nearby:IsShown()
+		if tight then
+			for _, b in ipairs(nav.psButtons) do if b ~= nav.Lookup then b:Hide() end end
+			nav.Skip:Hide()
+		end
+		GF.AnchorHeader()
+	end
+
 	local function navigatorFor(guide, index)
 		local E = Engine()
 		if guide then
@@ -2685,12 +2791,10 @@ GF.Part(function(GF)
 		end
 		W.SetIconState(nav.Prev, false, guide ~= nil)
 		W.SetIconState(nav.Next, false, guide ~= nil and index ~= nil)
-		GF.PaintSkip(guide ~= nil, guide ~= nil and index ~= nil)
-		nav.Report:SetShown(guide ~= nil and GF.On("reportButton"))
+		nav.psHasGuide = guide ~= nil
+		GF.PaintSkip(guide ~= nil and index ~= nil)
 		local SL = UI.StepList
-		nav.AllSteps:SetShown(guide ~= nil and SL ~= nil and GF.On("allStepsButton"))
 		W.SetIconState(nav.AllSteps, SL and SL.On() or false, true)
-		anchorSkip()
 		-- No guide: no steps to walk; the navigator names the addon instead.
 		nav.Steps:SetShown(guide ~= nil and GF.On("stepCount"))
 		nav.Title:ClearAllPoints()
@@ -3796,7 +3900,7 @@ GF.Part(function(GF)
 		local stepChanged = shownGuide ~= guide.id or shownIndex ~= index
 		if stepChanged then tipOpen = ns.Get("ui.notesOpen") and true or false end
 		view = v
-		if v.skipped then GF.PaintSkip(true, false) end
+		if v.skipped then GF.PaintSkip(false) end
 		state = "steps"
 		local _, f0 = UI.StepGroups(v)
 		local focusChanged = stepChanged or shownFocus ~= f0
@@ -3916,7 +4020,7 @@ GF.Part(function(GF)
 
 	local function draggable(frame)
 		if not GF.live then return frame end
-		ns.DragWindow(frame, F, { locked = function() return ns.Get("ui.locked") end, onStop = function() GF.DragStop() end })
+		ns.DragWindow(frame, F, { locked = function() return GF.Docked() or ns.Get("ui.locked") end, onStop = function() GF.DragStop() end })
 		return hoverable(frame)
 	end
 
@@ -4048,6 +4152,12 @@ GF.Part(function(GF)
 		nav.Menu = W.IconButton(nav, "menu", 24, L["Menu"], GF.OpenMenu)
 		nav.Menu:SetPoint("RIGHT", nav, "RIGHT", -8, 0)
 		GF.menuButton = nav.Menu
+		nav.Fold = W.IconButton(nav, "chevron-up", 20, L["Collapse"], function()
+			local toggle = GF.DockToggle()
+			if toggle then toggle() end
+		end, 11)
+		nav.Fold:SetPoint("RIGHT", nav.Menu, "LEFT", 0, 0)
+		nav.Fold:Hide()
 		-- Lookup opens the existing search section without changing the guide.
 		nav.Lookup = W.IconButton(nav, "search", 24, L["Lookup"], function() UI.ShowLookup() end)
 		nav.Lookup.psTipLines = { L["Search quests, NPCs, items, mounts and guides."] }
@@ -4115,7 +4225,7 @@ GF.Part(function(GF)
 			GF.HoverIn()
 		end)
 		skip:SetScript("OnLeave", function(self)
-			GF.PaintSkip(self:IsShown(), self:IsEnabled())
+			GF.PaintSkip(self:IsEnabled())
 			W.HideTooltip(self)
 		end)
 		skip:Hide()
@@ -4763,7 +4873,7 @@ GF.Part(function(GF)
 	GF.Engine, GF.Derived, GF.Compact, GF.Transparent, GF.PlaceCheck = Engine, Derived, compact, transparent, placeCheck
 	GF.TwoLines, GF.MeasureRow, GF.UpcomingOpen = twoLines, measureRow, upcomingOpen
 	GF.ContentHeight, GF.FitGoals, GF.SizeWindow, GF.ResetModel = contentHeight, fitGoals, sizeWindow, resetModel
-	GF.AnchorSkip, GF.WhenReady = anchorSkip, whenReady
+	GF.WhenReady = whenReady
 	GF.area, GF.fit, GF.texts, GF.chrome = area, fit, texts, chrome
 	function GF.ReadMetrics()
 		readMetrics()

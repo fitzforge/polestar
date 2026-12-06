@@ -128,9 +128,15 @@ local function glass(role)
 	return format("|T%s:0:0:0:0:128:128:0:128:0:128:%d:%d:%d|t", Theme.Media(Timed.ICON), floor(r * 255 + 0.5), floor(g * 255 + 0.5), floor(b * 255 + 0.5))
 end
 
-function Timed.Countdown(q)
+function Timed.VisibleLeft(q)
 	local left = Timed.Left(q)
 	if not left or (ns.Compat and ns.Compat.IsQuestFailed and ns.Compat.IsQuestFailed(q)) then return nil end
+	return left
+end
+
+function Timed.Countdown(q)
+	local left = Timed.VisibleLeft(q)
+	if not left then return nil end
 	local role = left < Timed.DANGER and "danger" or left < Timed.WARN and "warning" or "text"
 	return glass(role) .. " |c" .. Theme.Hex(role) .. format(L["%s left"], Timed.Clock(left)) .. "|r"
 end

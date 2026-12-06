@@ -1104,6 +1104,7 @@ end
 function Theme.Wash(name)
 	local pal = Theme.Palette()
 	local c = pal[WASH[name] and name or "border"]
+	if name == "watermark" and not Theme.ShowsDecorations() then return c[1], c[2], c[3], 0 end
 	return c[1], c[2], c[3], c[4]
 end
 
@@ -1255,14 +1256,20 @@ function Theme.WindowBorder()
 	return true, math.max(1, math.min(4, floor(n + 0.5)))
 end
 
+-- External skins can replace the house decorations across all windows.
+function Theme.ShowsDecorations()
+	local skin = SKINS[Theme.SkinId()]
+	return not skin or skin.decorations ~= false
+end
+
 -- Whether the starlit header band is drawn (ui.band).
 function Theme.ShowsBand()
-	return get("ui.band") ~= false
+	return Theme.ShowsDecorations() and get("ui.band") ~= false
 end
 
 -- Whether the accent rim and its thrown light top Polestar's windows (ui.rim).
 function Theme.ShowsRim()
-	return get("ui.rim") ~= false
+	return Theme.ShowsDecorations() and get("ui.rim") ~= false
 end
 
 -- The window ground's opacity (ui.bgOpacity, every Polestar window).
@@ -1385,6 +1392,13 @@ end
 local bands = setmetatable({}, { __mode = "k" }) -- sky texture -> true
 
 local function paintBand(sky)
+	if sky.psArt and not Theme.ShowsDecorations() then
+		sky:SetTexture(Theme.Media("white"))
+		local r, g, b = Theme.Color("panel")
+		sky:SetVertexColor(r, g, b, 1)
+		sky.psStars:SetVertexColor(1, 1, 1, 0)
+		return
+	end
 	local on = sky.psArt or Theme.ShowsBand()
 	sky:SetTexture(Theme.SkinMedia("band") or Theme.Media("band"))
 	sky.psStars:SetTexture(Theme.SkinMedia("bandStars") or Theme.Media("band-stars"))

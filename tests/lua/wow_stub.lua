@@ -526,6 +526,8 @@ function Methods.Insert(self, t) self.text = (self.text or "") .. tostring(t) en
 function Methods.SetVerticalScroll(self, v) self.scroll = v end
 function Methods.GetVerticalScroll(self) return self.scroll or 0 end
 function Methods.GetVerticalScrollRange(self) return self.scrollRange or 0 end
+function Methods.SetHorizontalScroll(self, v) self.horizontalScroll = v end
+function Methods.GetHorizontalScroll(self) return self.horizontalScroll or 0 end
 function Methods.SetScrollChild(self, c) self.scrollChild = c end
 function Methods.GetScrollChild(self) return self.scrollChild end
 function Methods.SetID(self, id) self.id = id end

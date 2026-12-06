@@ -32,6 +32,13 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_TINT = 0.22
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
+		if GF.Embedded() then
+			t:SetVertexColor(0, 0, 0, 0)
+			GF.here.Edge:Hide()
+			local edge = GF.here.psHairline
+			if edge then for _, border in ipairs(edge.psBorder or {}) do border:Hide() end end
+			return
+		end
 		local raised, clear = Theme.House("raised"), transparent()
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
@@ -64,23 +71,26 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.LayoutHere(width)
 		local here = GF.here
 		local hb = here.Body
-		local top = 3 + 6
+		local embedded = GF.Embedded()
+		local top = embedded and 5 or 9
+		local inset = embedded and 8 or 0
 		here.Label:ClearAllPoints()
-		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", PAD, -top)
+		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", embedded and TEXT_X - inset or PAD, -top)
+		here.Toggle:SetWidth(width)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
 		for _, r in ipairs(here.Rows) do
 			if r:IsShown() then
 				local closeW = r.Close:GetWidth()
 				local right = PAD - 4 + closeW + 4 + floor(r.Dist:GetStringWidth() + 1) + 8
 				r.Icon:ClearAllPoints()
-				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -16)
+				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2 - inset, -16)
 				r.Close:ClearAllPoints()
 				r.Close:SetPoint("CENTER", r, "TOPRIGHT", -(PAD - 4 + closeW / 2), -16)
 				r.Dist:ClearAllPoints()
 				r.Dist:SetPoint("RIGHT", r.Close, "LEFT", -4, 0)
 				r.Text:ClearAllPoints()
-				r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X, -8)
-				local tw = max(40, width - TEXT_X - right)
+				r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X - inset, -8)
+				local tw = max(40, width - TEXT_X + inset - right)
 				r.Text:SetWidth(tw)
 				UI.FitCounts(r.Text)
 				r.Sub:ClearAllPoints()
@@ -152,6 +162,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		local tight = compact()
 		local here = GF.here
 		local body = here.Body
+		local canFold = GF.Embedded() and nOff == 0 and list and list[1] ~= nil
+		local step = GF.View() and GF.View().index
+		if step ~= here.psStep then here.psStep, here.psOpen = step, false end
+		local folded = canFold and not here.psOpen
+		here.Toggle:SetShown(canFold and true or false)
+		W.SetIcon(here.Toggle, folded and "chevron-down" or "chevron-up")
 		if not ((list and list[1]) or nOff > 0) then
 			local was = here.psKey
 			here.psKey = nil
@@ -205,13 +221,15 @@ ns.UI.GuideFrame.Part(function(GF)
 				r.psChip:Hide()
 			end
 			r.Dist:SetText(v.yards and ns.FormatDistance(v.yards, GF.HERE_DIST) or "")
-			r:Show()
+			r:SetShown(not folded)
 		end
 		for i = nOff + #list + 1, #here.Rows do
 			here.Rows[i].psView, here.Rows[i].psOff = nil, nil
 			here.Rows[i]:Hide()
 		end
-		here.Label:SetText(list[1] and L["While you're here"] or L["Timed quest"])
+		local label = list[1] and L["While you're here"] or L["Timed quest"]
+		here.Label:SetText(canFold and string.format("%s (%d)", label, #list) or label)
+		W.Color(here.Label, canFold and "textDim" or "accent")
 		-- The panel slides in when it comes; rows coming and going inside it do not.
 		local fresh = here.psKey == nil
 		local wasShown = here:IsShown()
@@ -384,6 +402,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(here.Panel, GF.PaintHerePanel)
 		here.Label = T(hb, "small", "accent")
 		here.Label:SetText(L["While you're here"])
+		here.Toggle = W.IconButton(hb, "chevron-down", 22, L["While you're here"], function()
+			here.psOpen = not here.psOpen
+			GF.FillHere(Engine())
+			GF.Layout()
+		end, 10)
+		here.Toggle:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, 0)
+		here.Toggle.Icon:ClearAllPoints()
+		here.Toggle.Icon:SetPoint("LEFT", here.Toggle, "LEFT", PAD - 3, 0)
+		here.Toggle:Hide()
 		here:Hide()
 	end
 	if GF.live then

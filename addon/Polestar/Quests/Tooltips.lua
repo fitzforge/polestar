@@ -32,6 +32,7 @@ end
 -- The heading, then what it is about indented under it (#4945).
 local INDENT = "  "
 local function addLine(tt, left, right, lc, rc)
+	if type(tt) == "function" then return tt(left, right, { rc.r, rc.g, rc.b }) end
 	ns.Hooks.AddLine(tt, left, nil, lc.r, lc.g, lc.b)
 	ns.Hooks.AddLine(tt, INDENT .. right, nil, rc.r, rc.g, rc.b)
 end
@@ -244,12 +245,17 @@ end
 
 local OWNER = "quests"
 
+local function externallyPresented(tt, kind)
+	local presentation = ns.API and ns.API.TooltipPresentation
+	return presentation and presentation.Owns(tt, kind)
+end
+
 local function onUnit(tt, unit)
-	if tooltipsOn() then Q.AddUnitLines(tt, ns.Compat.GetNpcID(unit)) end
+	if tooltipsOn() and not externallyPresented(tt, "unit") then Q.AddUnitLines(tt, ns.Compat.GetNpcID(unit)) end
 end
 
 local function onItem(tt, _, itemID)
-	if tooltipsOn() then Q.AddItemLines(tt, itemID) end
+	if tooltipsOn() and not externallyPresented(tt, "item") then Q.AddItemLines(tt, itemID) end
 end
 
 local function onObject(tt, objectID, name)

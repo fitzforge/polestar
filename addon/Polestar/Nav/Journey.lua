@@ -420,7 +420,7 @@ end
 
 -- Minor 1: Target, Follow, Unfollow and Dismiss, for an addon that shows
 -- Polestar's target itself (a world pin, a bar with its name and distance).
-API.minor = 1
+API.minor = 2
 
 -- A point in 0-1 of `map`'s live frame (as C_Map takes it), from a route
 -- point in world space; nil when it lies outside the map.
@@ -467,6 +467,38 @@ function API.Target()
 		handedOff = Nav.HandedOff and Nav.HandedOff() or nil,
 		next = stopAhead(t),
 	}
+end
+
+-- The same sample as the arrow, including intermediate turns. A follower
+-- can read it while the native arrow is suppressed. Sample at most 20 Hz.
+local guideSample, guideTarget, guideSampleAt
+function API.Guidance()
+	local target = Nav.GetTarget()
+	if not target or not ns.Get("nav.arrow") or ns.ArrowHidden() or ns.Paused()
+		or Nav.HandedOff() or Nav.TomTomArrowGuides() then return nil end
+	if not ns.Get("nav.arrowToFollower") then return nil, "opt-in" end
+	local now = GetTime()
+	if guideTarget == target and guideSampleAt and now - guideSampleAt < 0.05 then
+		return guideSample, not guideSample and "native" or nil
+	end
+	guideTarget, guideSampleAt, guideSample = target, now, nil
+	local state, distance, angle = Nav.Sample()
+	local travel = Nav.travel
+	local label = travel and travel.CurrentLabel and travel.CurrentLabel() or target.label
+	local hint = Nav.FloorHint()
+	if hint then label = label and (label .. " (" .. (hint == "up" and L["Up"] or L["Down"]) .. ")") or nil end
+	if state == "instruction" and type(label) == "string" and label ~= "" then
+		guideSample = { state = "instruction", label = label }
+	elseif state == "arrived" or state == "search" or state == "arrived-underwater" then
+		guideSample = { state = "arrived", distance = distance, label = label }
+	elseif (state == "travel" or state == "routing") and number(angle) then
+		guideSample = { state = "bearing", angle = angle, distance = distance, label = label }
+	end
+	local timed = ns.Timed
+	if guideSample and timed and timed.VisibleLeft then
+		guideSample.questTime = timed.VisibleLeft(target.quest) or timed.VisibleLeft(timed.Soonest())
+	end
+	return guideSample, not guideSample and "native" or nil
 end
 
 -- Followers: owner -> { fn, pin, shows }. `pin`: the follower sets the game's
@@ -565,6 +597,12 @@ ns.On("SETTING_CHANGED", updateSampler)
 ns.On("POLESTAR_HIDDEN", updateSampler)
 ns.On("ROUTE_CHANGED", queue)
 ns.On("ROUTE_ADVANCED", queue)
+ns.On("POLESTAR_PAUSED", queue)
+ns.On("POLESTAR_HIDDEN", queue)
+ns.On("SETTING_CHANGED", function(path)
+	if path == "" or path == "nav" or path == "nav.arrow" or path == "nav.arrowToFollower" then queue() end
+end)
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", queue)
 
 ---------------------------------------------------------------------------
 -- TomTom's waypoint API, while TomTom is not installed
