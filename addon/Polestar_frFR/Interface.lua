@@ -5565,7 +5565,7 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["A Choose guide button in the step bar. Off, the guide menu has it."] = ""
 -- L["Fold finished goals"] = ""
 -- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."] = ""
--- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
+-- L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
 
