@@ -9157,7 +9157,11 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   made and 0.25 for an NPC on the way that takes 2+ finished quests; a
   finished quest's stop counts every finished quest that NPC takes; while
   another open quest is within 45 s, a stop further than that also costs 4
-  times its walk (the way back). Each stop scores the better of itself and
+  times its walk (the way back); and while open quests remain within 150 s,
+  a stop further than 45 s from each of them also costs the way from it back
+  to the nearest of them, at 0.4 of a walk's weight (`area`, `back`;
+  #b41c680e: A New Ore Sample's hand-in a flight away came before Steelsnap
+  and the agave around the player). Each stop scores the better of itself and
   itself with the best next stop from its place; after the first, each next
   quest scores from the last one's place, tier by tier.
   **Nearest first**: the travel less 10 s for each other quest's place within
