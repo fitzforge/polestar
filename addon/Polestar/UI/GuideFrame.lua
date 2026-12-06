@@ -625,8 +625,8 @@ GF.Part(function(GF)
 	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's or
 	-- learn step's recipe item, or, with none, its recipe's spell; in every guide the item a Use row uses, a collect
 	-- collects and an item-started accept starts (UI/RowItems.lua); in a profession guide also its materials (buy, the
-	-- Auction House), the item an equip step equips, the spell a cast or buff step casts, the profession's own icon on
-	-- a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
+	-- Auction House), the item an equip step equips, a way's icon item, the spell a cast or buff step casts, the
+	-- profession's own icon on a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
 	-- GF.PaintGatherRow; the profession's icon is the skill line's). The glyph stays only where the client gives nothing.
 	function GF.GoalIcon(goal)
 		local C = ns.Compat
@@ -643,7 +643,7 @@ GF.Part(function(GF)
 		local E = Engine()
 		if not (E and E.GuideKind and E.GuideKind() == "profession") then return nil end
 		local t, item = goal.t, type(goal.item) == "number" and goal.item or nil
-		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip") then
+		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip" or t == "way") then
 			return C.ItemIcon and C.ItemIcon(item) or nil
 		end
 		-- A cast, an aura, or a specialisation to pick: the spell's own icon.
@@ -2802,6 +2802,12 @@ GF.Part(function(GF)
 		for gi = (focus or 0) + 1, #groups do
 			local g = groups[gi]
 			if not g.done then return UI.GroupName(view, g), g.kind end
+		end
+		-- A choice of ways with no pick yet (`way` goals, Own.wayState nil): the steps after it wait for the pick, so
+		-- no later step is named, never one that reads as if the choice could be passed by.
+		local live = E.GetStepView(index, true)
+		for _, gv in ipairs(live and live.goals or {}) do
+			if gv.t == "way" and gv.wayState == nil then return nil end
 		end
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0

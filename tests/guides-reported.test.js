@@ -14058,7 +14058,7 @@ test('Steps name the item their objective needs (jailor keys, feathers, explosiv
 test('Ashenvale and Azshara: the Krolg and Ravencrest steps name the rod and the flare gun', { skip }, () => {
 	const src = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/06-wetlands.guide'), 'utf8');
 	assert.match(src, /step Krolg\n  tip [^\n]*Dartol's Rod of Transformation/);
-	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/50-60/01-burning-steppes.guide'), 'utf8'), /step Ravencrest Monument\n  tip [^\n]*Standard Issue Flare Gun/);
+	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/50-60/01-burning-steppes.guide'), 'utf8'), /step Ravencrest Monument\n(?:  when [^\n]*\n)*  tip [^\n]*Standard Issue Flare Gun/);
 });
 
 // Players' recordings (0.3.6): Further Instructions (1094, 830 XP) was skipped as "a hand-in on a stop
@@ -20513,6 +20513,18 @@ test('forever/reputation/thunder-bluff.guide: Endecs\'s report: Shy-Rotam needs 
 	assert.ok(Math.abs(u.x - 49.67) < 0.5 && Math.abs(u.y - 9.76) < 0.5, `the use is at the Stone of Shy-Rotam (${u.x},${u.y})`);
 });
 
+// #4436 (Feeshy, 0.4.3.1): Pilot Xiggs at Ravencrest Monument lands for Arcane Runes (3449) only when signalled with
+// the Standard Issue Flare Gun, which Signal for Pickup (3451) hands out in Ironforge. The hand-in step waits for that
+// quest (guide-fixes 4436-ravencrest-monument-flare-gun-gate), not for the gun in the bags: firing it on the island
+// must not drop the step.
+test("forever/alliance/50-60/01-burning-steppes.guide: Feeshy's report: Ravencrest Monument waits for Signal for Pickup (#4436)", { skip }, () => {
+	const list = goals('forever/alliance/50-60/01-burning-steppes.guide');
+	const { step } = list[at(list, 'turnin 3449 (Arcane Runes)', is('turnin', 3449))];
+	const gate = step.when || [];
+	assert.ok(gate.some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(3451)), 'the hand-in waits for Signal for Pickup');
+	assert.ok(!gate.some((p) => p.k === 'has'), 'not for the flare gun in the bags');
+});
+
 // #5004 (YamanNekon, in game): quest 600's Singing Blue Crystals had no point of their own, so the arrow took one of the
 // item's droppers, Foreman Cozzle on the Lake Nazferiti shore (42.6,18.4), where no crystals drop. They drop from the
 // Venture Co. Strip Miners, Surveyors, Foremen and Tinkerers at the Crystalvein Mine (places.json
@@ -20522,3 +20534,39 @@ for (const STV of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'foreve
 	const { goal } = list[at(list, 'collect 3917 (Singing Blue Crystal)', (g) => g.t === 'collect' && g.item === 3917)];
 	assert.ok(yards(goal, { map: 1434, x: 41.7, y: 43.9 }) < 60, `at the Venture Co. camp (${goal.x},${goal.y})`);
 });
+
+// The OOX robots (Fitz, 0.4.5): Find OOX-…! starts from a distress beacon, a rare drop, and the robot's step holds only
+// a player on that quest (`when onquest <beacon quest>,<escort>`). Its goals were all `optional`, and a step of optional
+// goals only is done at once, so a player holding the quest was never led to the robot: the route went straight past
+// it. A player on the beacon's quest who reaches the robot's step stays there, the robot's hand-in the live goal; the
+// escort's own step holds them the same way, and the Booty Bay reward and the Ship Schedule hand-in hold the player who
+// carries them. Without the quest the steps are passed as before.
+const OOX_STEPS = [
+	{ guide: 'forever/alliance/40-50/03-feralas.guide', quest: 2766, faction: 'Alliance' },
+	{ guide: 'forever/alliance/40-50/05-the-hinterlands.guide', quest: 485, faction: 'Alliance' },
+	{ guide: 'forever/alliance/40-50/05-the-hinterlands.guide', quest: 2767, faction: 'Alliance', complete: true },
+	{ guide: 'forever/alliance/40-50/05-the-hinterlands.guide', quest: 836, faction: 'Alliance', complete: true },
+	{ guide: 'forever/alliance/40-50/04-tanaris.guide', quest: 2876, faction: 'Alliance' },
+	{ guide: 'forever/horde/40-50/02-feralas.guide', quest: 2766, faction: 'Horde' },
+	{ guide: 'forever/horde/40-50/04-tanaris.guide', quest: 351, faction: 'Horde' },
+	{ guide: 'forever/horde/40-50/05-the-hinterlands.guide', quest: 485, faction: 'Horde' },
+];
+for (const { guide, quest, faction, complete } of OOX_STEPS) {
+	test(`${guide}: a player holding ${quest} is led to its hand-in, not passed by (OOX robots)`, { skip }, () => {
+		const list = goals(guide);
+		const hand = list[at(list, `turnin ${quest}`, is('turnin', quest))];
+		assert.ok(holdsQuest(hand.step, quest), `the hand-in's step holds only a player with ${quest}`);
+		const who = faction === 'Alliance'
+			? { race: 'Human', raceName: 'Human', faction, cls: 'WARRIOR', className: 'Warrior', level: 50 }
+			: { race: 'Orc', raceName: 'Orc', faction, cls: 'WARRIOR', className: 'Warrior', level: 50 };
+		const live = (held) => engineRun(guide, who, {
+			before: held ? `w.onQuest(${quest}, {})${complete ? `; w.finish(${quest})` : ''}` : '',
+			script: `E.SkipUpTo(${hand.s}); stub.advance(1)
+				local s = E.GetLiveStep(); local v = s and E.GetStepView(s); local g = v and v.current and v.goals[v.current]
+				emit({ s = s or 0, t = g and g.t or "", q = g and g.quest or 0 })`,
+		});
+		assert.deepEqual(live(true), { s: hand.s, t: 'turnin', q: quest }, `with ${quest} in the log: its hand-in at step ${hand.s} is the live goal`);
+		const off = live(false);
+		assert.ok(off.s === 0 || off.s > hand.s, `without it: the step is passed (0: the guide is done) (${JSON.stringify(off)})`);
+	});
+}
