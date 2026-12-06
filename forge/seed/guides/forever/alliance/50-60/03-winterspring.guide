@@ -77,7 +77,7 @@ step Frostfire Hot Springs: kill these as you meet them
 step Winterfall Ritual Totem
   when has 20742
   when rep "Timbermaw Hold" Neutral
-  tip Kernda takes the totem; the quest needs Neutral with the Timbermaw; the reputation guide gets you there.
+  tip Kernda takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   accept 8471 item 20742              -- For Kernda in Timbermaw Hold, later in this guide: keep it
 
 step Donova Snowden
@@ -471,7 +471,7 @@ step Timbermaw Hold
 
 step Kernda
   when onquest 8470
-  tip Kernda stands just inside the Timbermaw Hold cave: she needs Neutral with the Timbermaw; the reputation guide gets you there.
+  tip Kernda stands just inside the Timbermaw Hold cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   turnin 8470                         -- Kernda: walks around here: look inside the circle on the map
 
 step Kernda
@@ -481,7 +481,7 @@ step Kernda
 step Meilosh
   when has 14047 x30
   when rep "Timbermaw Hold" Friendly
-  tip Meilosh, just inside the cave beside Kernda, takes thirty Runecloth from Friendly with the Timbermaw; the reputation guide gets you there.
+  tip Meilosh, just inside the cave beside Kernda, takes thirty Runecloth only from Friendly with the Timbermaw; otherwise skip it.
   accept 6031                         -- Meilosh; below ground
   turnin 6031
 

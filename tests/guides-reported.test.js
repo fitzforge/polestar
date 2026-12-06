@@ -20576,3 +20576,24 @@ for (const { guide, quest, faction, complete } of OOX_STEPS) {
 		assert.ok(off.s === 0 || off.s > hand.s, `without it: the step is passed (0: the guide is done) (${JSON.stringify(off)})`);
 	});
 }
+
+// #5434 (winsys) leftovers: the levelling guides' Timbermaw tips sent players to grind reputation ("the reputation
+// guide gets you there"), and that guide held a level-53 player at Winterfall Village's level 58 before its
+// level-53 Unfriendly to Neutral grind. A levelling route's tip never sends the player to a reputation guide, and
+// the grind to Neutral comes before the level-58 village.
+test('#5434: levelling tips never send the player to grind reputation', { skip }, () => {
+	const found = [];
+	for (const guide of allGuides().filter((g) => /^forever\/(alliance|horde)\//.test(g))) {
+		for (const step of compiled(guide).steps) {
+			if (/reputation guide/i.test(step.note || '')) found.push(`${guide}: ${step.title}`);
+		}
+	}
+	assert.deepEqual([...new Set(found)], []);
+});
+
+test('#5434: Timbermaw Hold reputation: the grind to Neutral comes before the level-58 Winterfall Village', { skip }, () => {
+	const list = goals('forever/reputation/timbermaw-hold.guide');
+	const neutral = at(list, 'rep Neutral', (g) => g.t === 'rep' && g.faction === 576 && g.standing === 4);
+	const gate = at(list, 'level 58', (g) => g.t === 'level' && g.level === 58);
+	assert.ok(neutral < gate, 'Unfriendly to Neutral (level 53) is not held behind Winterfall Village (level 58)');
+});

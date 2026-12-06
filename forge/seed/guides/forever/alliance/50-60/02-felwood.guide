@@ -152,7 +152,7 @@ step Felpaw Village
 
 step Deadwood Ritual Totem
   when rep "Timbermaw Hold" Neutral
-  tip Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a Deadwood Ritual Totem about one kill in thirty, and Kernda just inside Timbermaw Hold takes it. Below Neutral the quest is refused: it needs Neutral with the Timbermaw; the reputation guide gets you there.
+  tip Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a Deadwood Ritual Totem about one kill in thirty, and Kernda just inside Timbermaw Hold takes it. Below Neutral she refuses the quest: skip it.
   collect 20741                       -- Deadwood Ritual Totem
   accept 8470 item 20741
 
@@ -167,7 +167,7 @@ step Nafien
 step Timbermaw Hold
   when rep "Timbermaw Hold" Neutral
   when onquest 8470
-  tip Step into the cave: Kernda stands just inside. She needs Neutral with the Timbermaw; the reputation guide gets you there.
+  tip Step into the cave: Kernda stands just inside. She takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   turnin 8470                         -- Kernda: walks around here: look inside the circle on the map
 
 # ---------------------------------------------------------------- Western Winterspring
