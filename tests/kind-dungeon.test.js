@@ -608,3 +608,35 @@ emit(look())
 	assert.equal(onCard.bg, false, 'quests on a card: no ground');
 	assert.equal(onCard.border, false, 'quests on a card: no border');
 });
+
+// Atlas's cards wear the tracker's ground as the player set it: the anchor's bareness never reaches them, on the
+// first paint or any repaint after it.
+test('Atlas: the dungeon cards keep their ground while the tracker under them is a bare anchor', () => {
+	const [first, later] = run(`
+Polestar.Set("ui.layout", "atlas")
+Polestar.Set("ui.shown", false)
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local cards, ground = 0, true
+	for _, c in ipairs({ _G.PolestarAtlasDungeonCards:GetChildren() }) do
+		if c:IsShown() and c.psSkin then
+			cards = cards + 1
+			ground = ground and c.psSkin.bg:IsShown() and not c.psBare
+		end
+	end
+	return { anchor = F.psBare == true, cards = cards, ground = ground }
+end
+emit(look())
+T.Refresh(); stub.advance(0.5)
+T.Refresh(); stub.advance(0.5)
+emit(look())
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/AtlasDungeon.lua', 'Layouts/Atlas/Atlas.lua'] }] });
+	for (const v of [first, later]) {
+		assert.equal(v.anchor, true, 'the tracker is their bare anchor');
+		assert.ok(v.cards > 0, 'the sample stands on cards');
+		assert.equal(v.ground, true, 'every card keeps its ground');
+	}
+});
