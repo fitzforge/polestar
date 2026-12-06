@@ -550,7 +550,7 @@ fn a_goto_that_leads_only_to_quest_work_left_out_passes_with_it_5186() {
 		} })
 	"#;
 	let out = run(
-		"stub.world.onQuest(302, {})",
+		"stub.world.onQuest(302, { { required = 5, fulfilled = 1 } })",
 		guide,
 		&on(),
 		r#"E.SetGuide("test/escort"); flush()
