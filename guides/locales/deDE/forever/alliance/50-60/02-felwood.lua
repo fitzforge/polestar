@@ -42,7 +42,7 @@ return {
 	-- Step 6: Jadefire Glen
 	-- {npc:9454} Xavathras · {spell:7992} Slowing Poison
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze · Jadefire Shadowstalkers = {npc:7110} Jadefire Shadowstalker
-	["The Jadefire satyrs hold the glen west of the road, with {npc:9454} at its back, and Cursed Oozes roam its streams. Jadefire Shadowstalkers (level 51-52) are stealthed and use Sneak and {spell:7992}, so they often join fights uninvited."] = "Die Jadefeuersatyrn halten das Tal westlich der Straße, mit {npc:9454} im hinteren Teil, und Cursed Oozes durchstreifen seine Bäche. Jadefire Shadowstalkers (Stufe 51-52) sind getarnt und nutzen Sneak und {spell:7992}, sodass sie oft ungebeten in Kämpfe geraten.",
+	["The Jadefire satyrs hold the glen west of the road, with {npc:9454} at its back, and Cursed Oozes roam its streams. Jadefire Shadowstalkers (level 51-52) are stealthed and use Sneak and {spell:7992}, so they often join fights uninvited."] = "Die Jadefeuersatyrn halten das Tal westlich der Straße, mit {npc:9454} ganz hinten, und Verfluchte Brühschlammer ziehen durch seine Bäche. Jadefeuer-Schattenpirscher (Stufe 51-52) sind getarnt und nutzen Schleichen und {spell:7992}, daher mischen sie sich oft ungebeten in Kämpfe ein.",
 
 	-- Step 7: Ruins of Constellas
 	-- {npc:9454} Xavathras · {area:2481} Ruins of Constellas
@@ -51,7 +51,7 @@ return {
 	-- Step 8: Jaedenar
 	-- {area:1763} Jaedenar · {npc:11141} Spirit of Trey Lightforge
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
-	["{area:1763} is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the {npc:11141} (53, elite) haunts the west end around 35,60."] = "{area:1763} ist das verlassene Tempel nördlich des Tals, und Tainted Oozes schlurfern um seinen Fluchteichen. Vorsicht: Der {npc:11141} (53, Elite) hauntet im Westen bei 35,60.",
+	["{area:1763} is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the {npc:11141} (53, elite) haunts the west end around 35,60."] = "{area:1763} ist der verfallene Tempel nördlich des Tals, und Besudelte Brühschlammer gleiten um seine Teufelstümpfe. Vorsicht: {npc:11141} (53, Elite) spukt am Westende um 35,60 herum.",
 	-- {item:11949} Filled Tainted Ooze Jar · {area:1763} Jaedenar
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
 	["{item:11949}: Tainted Oozes slide about {area:1763}'s fel pools"] = "{item:11949}: Tainted Oozes gleiten durch die Teufelsteiche von {area:1763}",

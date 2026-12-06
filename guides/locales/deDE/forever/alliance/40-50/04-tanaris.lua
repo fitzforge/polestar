@@ -120,7 +120,7 @@ return {
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "Die {area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
-	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Das Grabungslager liegt am {area:1938}, im Süden. Die Detektormütze von {npc:7771} zeigt die {quest:3161}-Hügel, die dicht im Sand um das Camp und südwärts zu den Oger liegen.",
+	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Das Grabungslager liegt am {area:1938}, im Süden. Der Detektorhelm von {npc:7771} zeigt die Hügel von {quest:3161}, die dicht im Sand rund um das Lager und nach Südwesten Richtung Oger liegen.",
 	-- {npc:7771} Marvon Rivetseeker · {quest:3380} The Sunken Temple
 	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "{npc:7771}: {quest:3380}, von Angelas in Feathermoon",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan
