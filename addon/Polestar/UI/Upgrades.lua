@@ -190,7 +190,10 @@ function UP.Layout()
 	if not (F and F:IsShown()) then return end
 	local Gear = ns.Gear
 	local showAll = F.psAll and true or false
-	local list, meta = Gear and Gear.RouteUpgrades and Gear.RouteUpgrades(showAll) or {}, { noGuide = true, total = 0, reach = 0 }
+	-- Both of RouteUpgrades' returns (an `or` after the call would keep only its first).
+	local list, meta
+	if Gear and Gear.RouteUpgrades then list, meta = Gear.RouteUpgrades(showAll) end
+	list, meta = list or {}, meta or { noGuide = true, total = 0, reach = 0 }
 	F.Title:SetText(showAll and L["All upgrades on your route"] or L["Upgrades within reach"])
 	if meta.noGuide then
 		F.Hint:SetText(L["Open a guide to see the upgrades ahead on your route."])

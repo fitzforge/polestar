@@ -502,6 +502,7 @@ local shown = PolestarUpgrades and PolestarUpgrades:IsShown() or false
 local row1Name = PolestarUpgrades.rows[1] and PolestarUpgrades.rows[1].Name:GetText() or false
 local row1Where = PolestarUpgrades.rows[1] and PolestarUpgrades.rows[1].Where:GetText() or false
 local row2Where = PolestarUpgrades.rows[2] and PolestarUpgrades.rows[2].Where:GetText() or false
+local hint = PolestarUpgrades.Hint:GetText()
 g.equip(1, "item:9101")
 Polestar.Gear.Invalidate("equipment")
 local after = Polestar.Gear.RouteUpgrades()
@@ -514,6 +515,7 @@ emit({{
 	row1Name = row1Name,
 	row1Where = row1Where,
 	row2Where = row2Where,
+	hint = hint,
 	afterCount = #after,
 	afterItem = after[1] and after[1].item or false,
 }})"#
@@ -528,6 +530,7 @@ emit({{
 	assert_eq!(out["row1Name"], "Militia Helm", "{out}");
 	assert_eq!(out["row1Where"], "Head  \u{b7}  Step 2  \u{b7}  Alliance Choice", "{out}");
 	assert_eq!(out["row2Where"], "Main hand  \u{b7}  Barrens \u{b7} step 1  \u{b7}  Hunter Choice", "{out}");
+	assert!(!out["hint"].as_str().unwrap_or("").starts_with("Open a guide"), "a guide is open: the hint says what the list holds: {out}");
 	assert_eq!(out["afterCount"], 1, "equipping the helm removes it from upgrades within reach: {out}");
 	assert_eq!(out["afterItem"], 9110, "{out}");
 }
