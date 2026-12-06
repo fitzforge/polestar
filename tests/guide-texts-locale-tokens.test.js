@@ -88,6 +88,9 @@ test('filled locale guide texts keep the English tokens and line breaks', () => 
 				scanned += 1;
 				if (!text) continue;
 				filled += 1;
+				if (!text.trim()) {
+					violations.push(`${shown}: whitespace-only value in "${key.slice(0, 60)}"`);
+				}
 				if (text.includes('\\\\n')) {
 					violations.push(`${shown}: doubled escape in "${key.slice(0, 60)}"`);
 				}
@@ -182,7 +185,7 @@ test('pack texts and interface strings are filled', () => {
 			const m = ENTRY.exec(line);
 			if (!m) continue;
 			packChecked += 1;
-			if (!m[2]) violations.push(`${locale}/_pack.lua: empty value for "${m[1].slice(0, 60)}"`);
+			if (!m[2].trim()) violations.push(`${locale}/_pack.lua: empty value for "${m[1].slice(0, 60)}"`);
 		}
 	}
 	const addon = path.join(__dirname, '..', 'addon');
@@ -195,7 +198,7 @@ test('pack texts and interface strings are filled', () => {
 			const m = /^L\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",?\s*$/.exec(line);
 			if (!m) continue;
 			interfaceChecked += 1;
-			if (!m[2]) violations.push(`${name}: empty interface value for "${m[1].slice(0, 60)}"`);
+			if (!m[2].trim()) violations.push(`${name}: empty interface value for "${m[1].slice(0, 60)}"`);
 		}
 	}
 	assert.ok(packChecked > 0, 'no _pack.lua entries found under guides/locales');
@@ -247,5 +250,39 @@ test('observed name records are complete and never conflict', () => {
 		}
 	}
 	assert.ok(checked > 0, 'no observed name records found');
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
+
+// `forge i18n guides sync` writes a locale file for every English guide, so
+// at any synced tree each locale's files (besides _pack.lua) are exactly
+// guides/forever/**/*.guide with a .lua suffix. The drift test above
+// compares the locales with each other; this one compares them with the
+// English guides, so a guide added without a sync fails here even though
+// every locale agrees in missing it.
+test('every English guide has a file in every locale', () => {
+	const guides = path.join(__dirname, '..', 'guides');
+	const expected = new Set();
+	const walkGuides = (dir) => {
+		for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+			const p = path.join(dir, e.name);
+			if (e.isDirectory()) walkGuides(p);
+			else if (e.name.endsWith('.guide')) expected.add(path.relative(guides, p).replace(/\.guide$/, '.lua'));
+		}
+	};
+	walkGuides(path.join(guides, 'forever'));
+	assert.ok(expected.size > 0, 'no English guides found under guides/forever');
+	const violations = [];
+	for (const locale of fs.readdirSync(BASE).sort()) {
+		const dir = path.join(BASE, locale);
+		if (!fs.statSync(dir).isDirectory()) continue;
+		const have = new Set(luaFiles(dir).map((f) => path.relative(dir, f)));
+		have.delete('_pack.lua');
+		for (const rel of expected) {
+			if (!have.has(rel)) violations.push(`${locale}/${rel}: no locale file for its English guide`);
+		}
+		for (const rel of have) {
+			if (!expected.has(rel)) violations.push(`${locale}/${rel}: locale file without an English guide`);
+		}
+	}
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
