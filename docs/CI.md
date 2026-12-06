@@ -100,7 +100,8 @@ pull requests that each pass alone are tested together before either lands.
 | `Format, lints, tests` | `forge.yml` | `forge.yml`, the same |
 | `Base branch` | `pr-base.yml` (`pull_request_target`) | `merge-queue.yml`: GitHub starts no `pull_request_target` run for a group, and a group only holds pull requests already based on `next` |
 
-The release builds of `forge.yml` stay on pushes. With the queue on, a pull
+The release builds of `forge.yml` (`Build <platform>`) run on pushes to `main`
+and on tags only, never on `next`. With the queue on, a pull
 request joins it with `gh pr merge --merge --auto` (or the "Merge when
 ready" button): GitHub adds it once its own checks pass and merges it when
 the group's do; a group that fails leaves the queue and the pull requests
