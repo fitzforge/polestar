@@ -45,6 +45,7 @@ local defaults = {
 	targetRows = 5,          -- how many names the target list shows (1-8)
 	targetSimple = false,    -- the target button alone, cycling, without its list of names
 	targetListStyle = "full", -- the list's look: full, slim, names only, or portraits alone in a column or a strip
+	targetDropStats = false, -- personal loot observations for the target list's quest items
 	targetCloseName = true,  -- portraits: the close one's name beside its face
 	targetPortraits = "model", -- the list's faces: "model" (3D) or "flat" (2D once seen, else an icon)
 	guideNameTarget = false, -- opt in: extend navigation clicks to targeting, with shared marking settings

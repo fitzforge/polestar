@@ -263,24 +263,6 @@ end
 -- Loot that starts a quest
 ---------------------------------------------------------------------------
 
--- The client's own lines for your loot (GlobalStrings LOOT_ITEM_SELF_MULTIPLE
--- "You receive loot: %sx%d.", LOOT_ITEM_SELF "You receive loot: %s.", in the
--- client's language) as patterns capturing the item link; the multiple one
--- first, as the single one would match it too.
-local lootPatterns
-local function patterns()
-	if lootPatterns then return lootPatterns end
-	lootPatterns = {}
-	for _, fmt in ipairs({ LOOT_ITEM_SELF_MULTIPLE, LOOT_ITEM_SELF }) do
-		if type(fmt) == "string" then
-			local p = fmt:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")
-			p = p:gsub("%%%%s", "(.+)", 1):gsub("%%%%d", "%%d+")
-			lootPatterns[#lootPatterns + 1] = "^" .. p .. "$"
-		end
-	end
-	return lootPatterns
-end
-
 -- The first quest item `id` starts that you have neither done nor taken,
 -- from the quest database (as the item tooltip's "Starts a quest" line).
 local function startedBy(id)
@@ -293,14 +275,9 @@ local function startedBy(id)
 end
 
 local function onLoot(_, msg)
+	if not lootLive then return end
 	local C = ns.Compat
-	if not lootLive or type(msg) ~= "string" or C.IsSecret(msg) then return end
-	local link
-	for _, p in ipairs(patterns()) do
-		link = msg:match(p)
-		if link then break end
-	end
-	local id = link and tonumber(link:match("|Hitem:(%d+)"))
+	local id, link = C.PersonalLoot(msg)
 	local q = id and startedBy(id)
 	if not q then return end
 	lootSaid[q] = true
