@@ -6257,7 +6257,6 @@ t.guides["forever/horde/40-50/02-feralas"] = (function() return {
 		["Kodos: {npc:3685}, beside {npc:3690} in {area:222}."] = "Кодо: {npc:3685}, рядом с персонажем {npc:3690} ({area:222}).",
 		["Murlocs of the Misty Reed"] = "Мурлоки Тростникового берега",
 		["North-west of the ruins, the yetis den in {area:1105}; every yeti there can drop a thick hide."] = "К северо-западу от руин, в месте {area:1105}, логово йети; толстая шкура может упасть с любого йети там.",
-		["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest. The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "Только с аварийным маяком: он может упасть с любого зверя, гнолла или огра в краю {zone:1444}, примерно один раз из ста; используйте его, чтобы начать задание. Робот сидит в небольшой пещере в северной части места {area:1105}, чуть к северо-западу от руин. Сопроводите его к причалу в месте {area:1108}; по пути нападут йети и гориллы. Награда ждет здесь: {area:35} – заберете позже.\nОсторожно: во время сопровождения будет три засады, и робот предупреждает перед каждой. Первая – 3 йети, сразу после того, как робот выйдет из пещеры и поднимется к дороге. Вторая – 3 гориллы, на тропе вдоль утеса. Третья – около 4 гноллов, один из них заклинатель, там, где маршрут сворачивает к причалу.",
 		["Pirate ghosts and Zanzil's camps"] = "Призраки пиратов и лагеря Занзила",
 		["Raptors: Zjolnir, beside {npc:7953} in {area:367}."] = "Ящеры: Зьольнир, рядом с персонажем {npc:7953} ({area:367}).",
 		["Ride east to the Skullsplitter ruins east of the Venture Co. mine. The headhunters, berserkers and hunters roam the ruins.\n{npc:1059} (45) carries the Broken Armor for {quest:586}: he walks the south-western ruins with two guards and sometimes stands in a small cave there. Pull the guards first.\nCareful: {npc:1060}, an elite troll (level 44), stands in the southern ruins around 47.7,44.3: pull the headhunters and berserkers away from him."] = "Езжайте на восток к руинам Череполомов к востоку от шахты Торговой компании. По руинам бродят охотники за головами, берсерки и охотники.\nУ NPC {npc:1059} (45) – сломанный доспех для задания «{quest:586}»: он ходит по юго-западным руинам с двумя стражами и иногда стоит в небольшой пещере там. Сначала выманите стражей.\nОсторожно: {npc:1060}, элитный тролль (44-й уровень), стоит в южных руинах около 47.7,44.3: оттаскивайте охотников за головами и берсерков подальше от него.",
@@ -7696,6 +7695,10 @@ t.guides["forever/professions/mining-engineering"] = (function() return {
 		["Learn {skill:202}"] = "Изучите: {skill:202}",
 } end)()
 t.guides["forever/professions/skinning"] = (function() return {
+		["Learn {skill:393}"] = "Изучите: {skill:393}",
+} end)()
+t.guides["forever/professions/skinning-cooking"] = (function() return {
+		["Learn {skill:185}"] = "Изучите: {skill:185}",
 		["Learn {skill:393}"] = "Изучите: {skill:393}",
 } end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
