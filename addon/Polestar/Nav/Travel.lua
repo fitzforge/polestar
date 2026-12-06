@@ -857,8 +857,54 @@ Travel.RIDING = {
 -- last one left before it starts (`n`: the vertices it used, `paths`: its
 -- path nodes). A plan made while another runs (a walk cost or hook planning
 -- again) makes its own; planRoute below hands them out.
-local planScratch = { busy = false, n = 0, paths = 0, vc = {}, vx = {}, vy = {}, vkind = {}, vref = {}, vzone = {}, pathV = {},
+local planScratch = { busy = false, n = 0, vn = 0, paths = 0, vc = {}, vx = {}, vy = {}, vkind = {}, vref = {}, vzone = {}, pathV = {},
 	dist = {}, tm = {}, prev = {}, via = {}, done = {}, wflags = {}, stranded = {}, onFoot = {}, hk = {}, hv = {}, tw = {}, ty = {}, nw = {} }
+
+-- The static graph: a plan's vertices but its start and target (flight masters, docks and portal ends,
+-- crossing ends, chain nodes, the learned path nodes of the two continents) and the walk links among them
+-- depend on the data and the character, not on where it starts or ends, yet every plan built them again: half
+-- a travel estimate's time (a pick-up guide rebuilt at login asks about 200). A plain plan (no skips, no
+-- Hearthstone or teleport landings: the estimates between two places) keeps the graph it built here, with the
+-- links it made in their order, and the next plain plan whose graph would be the same (GraphCodes: the data and
+-- zone versions, the learned paths, the two continents, and each flight master's, dock's and portal's place in
+-- it) writes only its start and target and makes its own links where they were made, so it searches the same
+-- graph, in the same order, as one built afresh. One graph per pair of continents (a pick-up guide's estimates go
+-- between the two continents and within each): [lower .. ":" .. higher continent] = { codes, graph }.
+Travel.graphMemo = {}
+function Travel.GraphCodes(p, tg, walkOnly, faction, known)
+	if p.skip or not (walkOnly or p.noHearth or p.noStone or not p.hearth) or (not walkOnly and p.teleports and #p.teleports > 0) then return nil end
+	local codes = { Travel.version, Travel.dataVersion, pathCount, walkOnly and 1 or 0, p.noFlights and 1 or 0, math.min(p.c, tg.c), math.max(p.c, tg.c) }
+	local maybe, seen, level = p.maybe, p.seen, p.level
+	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
+		local code = 0
+		if not allowed(node.faction, faction, node.class) then
+			code = 0
+		elseif known[node.id] or node.class then
+			code = 2
+		elseif node.c ~= p.c and node.c ~= tg.c then
+			code = 0
+		elseif maybe and seen and maybe(node, seen, level) then
+			code = 3
+		else
+			code = 4
+		end
+		codes[#codes + 1] = code
+	end
+	for _, t in ipairs(walkOnly and {} or transports) do codes[#codes + 1] = allowed(t.faction, faction) and 1 or 0 end
+	for _, t in ipairs(walkOnly and {} or portals) do
+		codes[#codes + 1] = (allowed(t.faction, faction, nil, t.race) and not (t.item and not (p.items and p.items[t.item]))) and 1 or 0
+	end
+	local memo = Travel.graphMemo[codes[6] .. ":" .. codes[7]]
+	local old = memo and memo.codes
+	if old and #old == #codes then
+		local same = true
+		for i = 1, #codes do
+			if old[i] ~= codes[i] then same = false; break end
+		end
+		if same then return memo.graph, codes end
+	end
+	return nil, codes
+end
 
 local function planBody(p, S)
 	-- (planRoute's own constants: the file's main chunk keeps clear of Lua 5.1's 200 locals)
@@ -885,6 +931,10 @@ local function planBody(p, S)
 
 	-- Vertices (vzone: the zone on a continent with crossing data)
 	local vc, vx, vy, vkind, vref, vzone
+	-- G: the static graph kept (Travel.GraphCodes), whose vertices this plan searches; codes: a plain plan's graph
+	-- codes, kept with the graph it builds when G is nil.
+	local G, codes
+	if S then G, codes = Travel.GraphCodes(p, tg, walkOnly, faction, known) end
 	if S then
 		vc, vx, vy, vkind, vref, vzone = S.vc, S.vx, S.vy, S.vkind, S.vref, S.vzone
 		-- What the last plan left past this one's own writes (dist and the
@@ -892,10 +942,15 @@ local function planBody(p, S)
 		-- hold two arrivals per vertex, #2812).
 		local tm, prev, via, done, wflags, stranded, onFoot, tw, ty, nw = S.tm, S.prev, S.via, S.done, S.wflags, S.stranded, S.onFoot, S.tw, S.ty, S.nw
 		for i = 1, S.n do
-			vref[i], vzone[i], stranded[i], onFoot[i], tw[i], ty[i], nw[i] = nil, nil, nil, nil, nil, nil, nil
+			stranded[i], onFoot[i], tw[i], ty[i], nw[i] = nil, nil, nil, nil, nil
 		end
 		for i = 1, 2 * S.n do
 			tm[i], prev[i], via[i], done[i], wflags[i] = nil, nil, nil, nil, nil
+		end
+		if G then
+			vc, vx, vy, vkind, vref, vzone = G.vc, G.vx, G.vy, G.vkind, G.vref, G.vzone
+		else
+			for i = 1, S.vn do vref[i], vzone[i] = nil, nil end
 		end
 	else
 		vc, vx, vy, vkind, vref, vzone = {}, {}, {}, {}, {}, {}
@@ -906,10 +961,8 @@ local function planBody(p, S)
 	-- (Travel.zoneOfPoint, emptied with the zone data). `zone`: the zone already known (false: none). A point with a
 	-- floor height (key.z: a dock's or portal end's, a chain node's) may stand in a place only portals reach (#1970).
 	local zoneMemo = Travel.zoneOfPoint
-	local function add(kind, c, wx, wy, ref, map, key, zone)
-		if p.work then p.work() end
-		n = n + 1
-		vc[n], vx[n], vy[n], vkind[n], vref[n] = c, wx, wy, kind, ref
+	local function put(i, kind, c, wx, wy, ref, map, key, zone)
+		vc[i], vx[i], vy[i], vkind[i], vref[i] = c, wx, wy, kind, ref
 		if covered[c] then
 			if zone == nil then
 				zone = key and zoneMemo[key]
@@ -919,16 +972,29 @@ local function planBody(p, S)
 					if info and info.c == c then zoneMemo[key] = zone end
 				end
 			end
-			vzone[n] = zone or nil
+			vzone[i] = zone or nil
 		end
-		return n
+		return i
+	end
+	local function add(kind, c, wx, wy, ref, map, key, zone)
+		if p.work then p.work() end
+		n = n + 1
+		return put(n, kind, c, wx, wy, ref, map, key, zone)
 	end
 	-- A start in a place only portals reach (p.place: Travel.Placed saw the player go in) is there, whatever its floor.
 	local startZone = covered[p.c] and (p.place or Travel.ZoneOf(p.map, p.c, p.wx, p.wy, nil, p.z, nil, p.clientZ or false) or false)
-	add(START, p.c, p.wx, p.wy, nil, p.map, nil, startZone)
 	-- The target's zone is where the walking maps put its point (zoneOf's `target`, #1694), or with its height the
 	-- place only portals reach that holds it (the mage trainers under the Wizard's Sanctum, #1970).
-	add(TARGET, tg.c, tg.wx, tg.wy, tg, tg.map, nil, covered[tg.c] and (Travel.ZoneOf(tg.map, tg.c, tg.wx, tg.wy, true, tg.z) or false) or nil)
+	local targetZone = covered[tg.c] and (Travel.ZoneOf(tg.map, tg.c, tg.wx, tg.wy, true, tg.z) or false) or nil
+	if G then
+		vzone[1], vzone[2] = nil, nil -- the last plain plan's
+		put(1, START, p.c, p.wx, p.wy, nil, p.map, nil, startZone)
+		put(2, TARGET, tg.c, tg.wx, tg.wy, tg, tg.map, nil, targetZone)
+		n = G.n
+	else
+		add(START, p.c, p.wx, p.wy, nil, p.map, nil, startZone)
+		add(TARGET, tg.c, tg.wx, tg.wy, tg, tg.map, nil, targetZone)
+	end
 	-- learnV[v]: a flight master of the player's not learnt yet, on the start's or the target's continent. Talking
 	-- to it learns it and opens its flight map, so it is walked to and flown from like a known one, never flown to
 	-- (its flights go only to known ones): Ironforge's beside a player who has Menethil Harbor (#1174). Its flight
@@ -942,122 +1008,132 @@ local function planBody(p, S)
 	-- whole, it took every flight beyond it too: Gadgetzan flown away from with Muigin the target, the route from
 	-- Talrendis Point flew to Thalanaar and rode through Tanaris into Un'Goro Crater (#4413), where the flight to
 	-- Marshal's Refuge, by Theramore and Gadgetzan, lands beside him.
-	local taxiV, learnV, maybeV, passV = {}, {}, {}, {}
+	local taxiV, learnV, maybeV, passV, rideTo, rideCost, dockEnd, dockOf, dockSide, portalV
+	local innV, teleV, bindV, tie, crossV, chainV, keys, pathV
+	local departure = p.departure
 	local skip, maybe, seen, level = p.skip, p.maybe, p.seen, p.level
-	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
-		if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
-			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
-			and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
-			-- skipped, or left behind, the start not back at it and the target not by it: flown over only
-			if known[node.id] and allowed(node.faction, faction, node.class) then
+	if G then
+		taxiV, learnV, maybeV, passV = G.taxiV, G.learnV, G.maybeV, G.passV
+		rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = G.rideTo, G.rideCost, G.dockEnd, G.dockOf, G.dockSide, G.portalV
+		innV, teleV, bindV, tie = false, {}, {}, {} -- a plain plan has no inn or teleport landing
+		crossV, chainV, keys, pathV = G.crossV, G.chainV, G.keys, G.pathV
+	else
+		taxiV, learnV, maybeV, passV = {}, {}, {}, {}
+		for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
+			if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
+				and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
+				and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
+				-- skipped, or left behind, the start not back at it and the target not by it: flown over only
+				if known[node.id] and allowed(node.faction, faction, node.class) then
+					local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
+					taxiV[node.id], passV[v] = v, true
+				end
+			elseif not allowed(node.faction, faction, node.class) then
+				-- the other faction's, or another class's
+			elseif known[node.id] or node.class then
+				taxiV[node.id] = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
+			elseif node.c ~= p.c and node.c ~= tg.c then
+				-- on another continent: not on the way
+			elseif maybe and seen and maybe(node, seen, level) then
 				local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
-				taxiV[node.id], passV[v] = v, true
+				taxiV[node.id], maybeV[v] = v, true
+			else
+				learnV[add(TAXI, node.c, node.wx, node.wy, node, node.map, node)] = true
 			end
-		elseif not allowed(node.faction, faction, node.class) then
-			-- the other faction's, or another class's
-		elseif known[node.id] or node.class then
-			taxiV[node.id] = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
-		elseif node.c ~= p.c and node.c ~= tg.c then
-			-- on another continent: not on the way
-		elseif maybe and seen and maybe(node, seen, level) then
-			local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
-			taxiV[node.id], maybeV[v] = v, true
-		else
-			learnV[add(TAXI, node.c, node.wx, node.wy, node, node.map, node)] = true
 		end
+		rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = {}, {}, {}, {}, {}, {}
+		for _, t in ipairs(walkOnly and {} or transports) do
+			if allowed(t.faction, faction) and not (skip and skip.transports[t]) then
+				-- The dock: the end's board point on the deck when its ship lies off the pier.
+				local da, db = t.a.board or t.a, t.b.board or t.b
+				local va = add(DOCK, da.c, da.wx, da.wy, t, da.map, da)
+				local vb = add(DOCK, db.c, db.wx, db.wy, t, db.map, db)
+				rideTo[va], rideTo[vb] = vb, va
+				rideCost[va], rideCost[vb] = t.waitA + t.ab, t.waitB + t.ba
+				dockEnd[va], dockEnd[vb] = da, db
+				dockOf[va], dockOf[vb] = t, t
+				dockSide[va], dockSide[vb] = "a", "b"
+			end
+		end
+		-- Walk-in portals: a ride one way, from a to b.
+		for _, t in ipairs(walkOnly and {} or portals) do
+			if allowed(t.faction, faction, nil, t.race) and not (t.item and not (p.items and p.items[t.item])) and not (skip and skip.transports[t]) then
+				local va = add(DOCK, t.a.c, t.a.wx, t.a.wy, t, t.a.map, t.a)
+				local vb = add(DOCK, t.b.c, t.b.wx, t.b.wy, t, t.b.map, t.b)
+				rideTo[va], rideCost[va] = vb, t.seconds
+				dockEnd[va], dockEnd[vb] = t.a, t.b
+				dockOf[va], dockOf[vb] = t, t
+				dockSide[va], dockSide[vb] = "a", "b"
+				portalV[va], portalV[vb] = true, true
+			end
+		end
+		innV = not walkOnly and not p.noHearth and not p.noStone and p.hearth and add(INN, p.hearth.c, p.hearth.wx, p.hearth.wy, p.hearth, p.hearth.map, p.hearth)
+		-- Class teleports: { spell, name, to = point, cast = seconds, ready = seconds until castable }.
+		-- Never one that lands in the zone or city the player stands in: a Mage in
+		-- Stormwind is not sent to Teleport: Stormwind to cross the city (#1515).
+		-- A teleport to the bind point (`bind`: a Shaman's Astral Recall) lands at
+		-- the inn the Hearthstone takes the player to (p.hearth) and is weighed by
+		-- the Hearthstone's rules, not a class teleport's (bindV: HEARTH_MARGIN,
+		-- Nav.PlanRoute's hold); p.noHearth leaves it out with the Hearthstone.
+		-- With both at hand, the one whose full cooldown is shorter (as the client
+		-- tells it: p.hearthLength, e.length) is spent, by a cost under a second
+		-- (`tie`); the Hearthstone when the client tells either length not.
+		teleV, bindV, tie = {}, {}, {}
+		for _, e in ipairs(walkOnly and {} or p.teleports or {}) do
+			local to = e.to
+			if e.bind then
+				to = not p.noHearth and p.hearth
+				if to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell]) then
+					local v = add(INN, to.c, to.wx, to.wy, to, to.map, to)
+					bindV[v] = e
+					if p.hearthLength and e.length then
+						tie[innV or 0], tie[v] = p.hearthLength / 3600, e.length / 3600
+					else
+						tie[v] = 0.5
+					end
+				end
+			elseif to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell])
+				and not (p.map and to.map == p.map) then
+				-- Arrived at like an inn: walked from, never walked to.
+				teleV[add(INN, to.c, to.wx, to.wy, to, to.map, to)] = e
+			end
+		end
+		-- Crossing ends and chain nodes, on continents walked through crossing data.
+		crossV, chainV = {}, {}
+		if zoned then
+			for _, e in ipairs(crossEnds) do
+				if covered[e.c] then crossV[e] = add(CROSS, e.c, e.wx, e.wy, e, e.map, e) end
+			end
+			for _, ch in ipairs(chains) do
+				local nodes = ch.nodes
+				for k, nd in ipairs(nodes) do
+					if covered[nd.c] then
+						local mouth = k == 1 or (k == #nodes and ch.open == "both")
+						chainV[nd] = add(mouth and CHAIN or DARK, nd.c, nd.wx, nd.wy, nd, nd.map, nd)
+					end
+				end
+			end
+		end
+		keys = n
+		pathV = S and S.pathV or {}
+		for i = 1, pathCount do
+			if p.work and i % 32 == 0 then p.work() end
+			local c = pathC[i]
+			if (c == p.c or c == tg.c) and n - keys < MAX_PATH_VERTICES then
+				pathV[i] = add(PATH, c, pathX[i], pathY[i], i)
+				if covered[c] then vzone[n] = pathZoneOf(i) end
+			else
+				pathV[i] = nil
+			end
+		end
+		if S then
+			for i = pathCount + 1, S.paths do pathV[i] = nil end
+			S.paths = pathCount
+		end
+		if S then S.vn = n end
 	end
 	local boarding = p.liveTaxi and not walkOnly and not p.noFlights and Travel.BoardingAt(p.c, p.wx, p.wy, p.z, faction)
 	if boarding and not (taxiV[boarding.node.id] and not passV[taxiV[boarding.node.id]]) then boarding = nil end
-	local rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = {}, {}, {}, {}, {}, {}
-	for _, t in ipairs(walkOnly and {} or transports) do
-		if allowed(t.faction, faction) and not (skip and skip.transports[t]) then
-			-- The dock: the end's board point on the deck when its ship lies off the pier.
-			local da, db = t.a.board or t.a, t.b.board or t.b
-			local va = add(DOCK, da.c, da.wx, da.wy, t, da.map, da)
-			local vb = add(DOCK, db.c, db.wx, db.wy, t, db.map, db)
-			rideTo[va], rideTo[vb] = vb, va
-			rideCost[va], rideCost[vb] = t.waitA + t.ab, t.waitB + t.ba
-			dockEnd[va], dockEnd[vb] = da, db
-			dockOf[va], dockOf[vb] = t, t
-			dockSide[va], dockSide[vb] = "a", "b"
-		end
-	end
-	-- Walk-in portals: a ride one way, from a to b.
-	for _, t in ipairs(walkOnly and {} or portals) do
-		if allowed(t.faction, faction, nil, t.race) and not (t.item and not (p.items and p.items[t.item])) and not (skip and skip.transports[t]) then
-			local va = add(DOCK, t.a.c, t.a.wx, t.a.wy, t, t.a.map, t.a)
-			local vb = add(DOCK, t.b.c, t.b.wx, t.b.wy, t, t.b.map, t.b)
-			rideTo[va], rideCost[va] = vb, t.seconds
-			dockEnd[va], dockEnd[vb] = t.a, t.b
-			dockOf[va], dockOf[vb] = t, t
-			dockSide[va], dockSide[vb] = "a", "b"
-			portalV[va], portalV[vb] = true, true
-		end
-	end
-	local departure = p.departure
-	local innV = not walkOnly and not p.noHearth and not p.noStone and p.hearth and add(INN, p.hearth.c, p.hearth.wx, p.hearth.wy, p.hearth, p.hearth.map, p.hearth)
-	-- Class teleports: { spell, name, to = point, cast = seconds, ready = seconds until castable }.
-	-- Never one that lands in the zone or city the player stands in: a Mage in
-	-- Stormwind is not sent to Teleport: Stormwind to cross the city (#1515).
-	-- A teleport to the bind point (`bind`: a Shaman's Astral Recall) lands at
-	-- the inn the Hearthstone takes the player to (p.hearth) and is weighed by
-	-- the Hearthstone's rules, not a class teleport's (bindV: HEARTH_MARGIN,
-	-- Nav.PlanRoute's hold); p.noHearth leaves it out with the Hearthstone.
-	-- With both at hand, the one whose full cooldown is shorter (as the client
-	-- tells it: p.hearthLength, e.length) is spent, by a cost under a second
-	-- (`tie`); the Hearthstone when the client tells either length not.
-	local teleV, bindV, tie = {}, {}, {}
-	for _, e in ipairs(walkOnly and {} or p.teleports or {}) do
-		local to = e.to
-		if e.bind then
-			to = not p.noHearth and p.hearth
-			if to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell]) then
-				local v = add(INN, to.c, to.wx, to.wy, to, to.map, to)
-				bindV[v] = e
-				if p.hearthLength and e.length then
-					tie[innV or 0], tie[v] = p.hearthLength / 3600, e.length / 3600
-				else
-					tie[v] = 0.5
-				end
-			end
-		elseif to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell])
-			and not (p.map and to.map == p.map) then
-			-- Arrived at like an inn: walked from, never walked to.
-			teleV[add(INN, to.c, to.wx, to.wy, to, to.map, to)] = e
-		end
-	end
-	-- Crossing ends and chain nodes, on continents walked through crossing data.
-	local crossV, chainV = {}, {}
-	if zoned then
-		for _, e in ipairs(crossEnds) do
-			if covered[e.c] then crossV[e] = add(CROSS, e.c, e.wx, e.wy, e, e.map, e) end
-		end
-		for _, ch in ipairs(chains) do
-			local nodes = ch.nodes
-			for k, nd in ipairs(nodes) do
-				if covered[nd.c] then
-					local mouth = k == 1 or (k == #nodes and ch.open == "both")
-					chainV[nd] = add(mouth and CHAIN or DARK, nd.c, nd.wx, nd.wy, nd, nd.map, nd)
-				end
-			end
-		end
-	end
-	local keys = n
-	local pathV = S and S.pathV or {}
-	for i = 1, pathCount do
-		if p.work and i % 32 == 0 then p.work() end
-		local c = pathC[i]
-		if (c == p.c or c == tg.c) and n - keys < MAX_PATH_VERTICES then
-			pathV[i] = add(PATH, c, pathX[i], pathY[i], i)
-			if covered[c] then vzone[n] = pathZoneOf(i) end
-		else
-			pathV[i] = nil
-		end
-	end
-	if S then
-		for i = pathCount + 1, S.paths do pathV[i] = nil end
-		S.paths = pathCount
-	end
 
 	-- Inside a chain: the start and the target attach only to its nearest node and that node's neighbours (one in a
 	-- place only portals reach is in no chain).
@@ -1065,22 +1141,45 @@ local function planBody(p, S)
 	local targetIn = zoned and covered[tg.c] and not Travel.places[vzone[2]] and insideChain(tg.c, tg.wx, tg.wy, tg.z, true) or nil
 
 	-- Explicit walk links: crossing pairs, chain neighbours, attachments.
-	local extra = {}
+	-- A kept graph's links are its own lists, read through extra; a list this plan adds to is copied first (its
+	-- crossing and chain links, then this plan's, then its dock links: the order a graph built afresh has).
+	local extra = G and setmetatable({}, { __index = G.extra }) or {}
+	local copied = G and {}
 	local onCross = {} -- [far end vertex] = true: the start is on that crossing
-	local dockIn = {} -- [dock vertex] = true: inside a chain, reached through it only
-	local function link(u, v)
+	local dockIn = G and G.dockIn or {} -- [dock vertex] = true: inside a chain, reached through it only
+	-- The static graph's links (u, v, yards), in the order they were made: crossing pairs (a), chain neighbours
+	-- (b), docks inside chains (c), recorded while a plain plan builds its graph (`ops`, the part being made) and
+	-- made again from the record by the next.
+	local made = codes and not G and { a = {}, b = {}, c = {} } or nil
+	local ops
+	local function link(u, v, d)
 		if not (u and v) then return end
-		local l = extra[u]
+		local l = rawget(extra, u)
 		if not l then
 			l = {}
+			local kept = G and G.extra[u]
+			if kept then
+				for i = 1, G.split[u] or 0 do l[i] = kept[i] end
+				copied[#copied + 1] = u
+			end
 			extra[u] = l
 		end
+		d = d or yards(vc[u], vx[u], vy[u], vc[v], vx[v], vy[v])
 		l[#l + 1] = v
-		l[#l + 1] = yards(vc[u], vx[u], vy[u], vc[v], vx[v], vy[v])
+		l[#l + 1] = d
+		if ops then
+			ops[#ops + 1] = u
+			ops[#ops + 1] = v
+			ops[#ops + 1] = d
+		end
 	end
 	if zoned then
-		for _, e in ipairs(crossEnds) do
-			if crossV[e] and not e.noCross then link(crossV[e], crossV[e.partner]) end
+		if not G then
+			ops = made and made.a
+			for _, e in ipairs(crossEnds) do
+				if crossV[e] and not e.noCross then link(crossV[e], crossV[e.partner]) end
+			end
+			ops = nil
 		end
 		-- A start already on a crossing (walked past its near end, or that end
 		-- skipped and still nearer the far end than the ends are to each other)
@@ -1122,13 +1221,17 @@ local function planBody(p, S)
 				end
 			end
 		end
-		for _, ch in ipairs(chains) do
-			local nodes = ch.nodes
-			for k = 1, #nodes - 1 do
-				local a, b = chainV[nodes[k]], chainV[nodes[k + 1]]
-				link(a, b)
-				link(b, a)
+		if not G then
+			ops = made and made.b
+			for _, ch in ipairs(chains) do
+				local nodes = ch.nodes
+				for k = 1, #nodes - 1 do
+					local a, b = chainV[nodes[k]], chainV[nodes[k + 1]]
+					link(a, b)
+					link(b, a)
+				end
 			end
+			ops = nil
 		end
 		local function near(nd, fn)
 			local nodes = nd.chain.nodes
@@ -1154,7 +1257,13 @@ local function planBody(p, S)
 		-- reached like an inside target: through its nearest node and that node's neighbours only. Which node is the
 		-- data's alone (the dock's spot and floor, the chains): worked out once per dock (Travel.dockChain, emptied
 		-- with the data), not on every plan.
-		do
+		if G then
+			for _, u in ipairs(copied) do
+				local l, kept = extra[u], G.extra[u]
+				for i = (G.split[u] or 0) + 1, #kept do l[#l + 1] = kept[i] end
+			end
+		else
+			ops = made and made.c
 			local memo = Travel.dockChain
 			for v in pairs(dockOf) do
 				local e = dockEnd[v]
@@ -1168,6 +1277,7 @@ local function planBody(p, S)
 					near(nd, function(u) link(u, v); link(v, u) end)
 				end
 			end
+			ops = nil
 		end
 	end
 	-- Vertices only explicit links reach: chain nodes past a mouth, an inside start, target or dock.
@@ -1246,10 +1356,12 @@ local function planBody(p, S)
 
 	-- Links between key vertices and their nearest learned path nodes (zone rules apply). Each key's nearest
 	-- (MAX_LINKS at most, nearest first) in bv/bd, the same two lists for every key.
-	local links = {}
+	-- A kept graph's keys past the start and target link as they did (G.links: owner, vertex, yards, in order).
+	local links = G and setmetatable({}, { __index = G.links }) or {}
+	local made2 = made and {}
 	if n > keys then
 		local bv, bd = {}, {}
-		for k = 1, keys do
+		for k = 1, G and 2 or keys do
 			if not sealed(k) then
 				local m = 0
 				for v = keys + 1, n do
@@ -1272,12 +1384,28 @@ local function planBody(p, S)
 						local lk = links[k] or {}
 						links[k] = lk
 						lk[#lk + 1], lk[#lk + 2] = bvi, bdi
+						if made2 and k > 2 then made2[#made2 + 1], made2[#made2 + 2], made2[#made2 + 3] = k, bvi, bdi end
 					end
 					if zonesWalk(zv, zk) then
-						local lv = links[bvi] or {}
+						local lv = rawget(links, bvi)
+						if not lv then
+							lv = {}
+							if G and G.links[bvi] then copied[#copied + 1] = bvi end
+						end
 						links[bvi] = lv
 						lv[#lv + 1], lv[#lv + 2] = k, bdi
+						if made2 and k > 2 then made2[#made2 + 1], made2[#made2 + 2], made2[#made2 + 3] = bvi, k, bdi end
 					end
+				end
+			end
+		end
+		if G then
+			-- (copied: the extra lists' owners above, then these: a path vertex's own list after the start's and
+			-- the target's links to it)
+			for _, u in ipairs(copied) do
+				local l, kept = rawget(links, u), G.links[u]
+				if l and kept and u > keys then
+					for i = 1, #kept do l[#l + 1] = kept[i] end
 				end
 			end
 		end
@@ -1285,8 +1413,10 @@ local function planBody(p, S)
 
 	-- Straight walks on a continent with crossing data: vertices by zone, and those with none.
 	local byZone, free = {}, {}
+	local made3 = made and {}
 	if zoned then
-		for v = 2, keys do
+		-- A kept graph's vertices past the target join their lists as they did (G.walks: the vertices, in order).
+		for v = 2, G and 2 or keys do
 			local c = vc[v]
 			if covered[c] and vkind[v] ~= INN and not sealed(v) then
 				local z = vzone[v]
@@ -1299,7 +1429,52 @@ local function planBody(p, S)
 					free[c] = list
 				end
 				list[#list + 1] = v
+				if made3 and v > 2 then made3[#made3 + 1] = v end
 			end
+		end
+		if G then
+			-- The kept lists after the target's own (its list, when it has one, is a copy).
+			for z, list in pairs(G.byZone) do
+				local own = byZone[z]
+				if own then for i = 1, #list do own[#own + 1] = list[i] end else byZone[z] = list end
+			end
+			for c, list in pairs(G.free) do
+				local own = free[c]
+				if own then for i = 1, #list do own[#own + 1] = list[i] end else free[c] = list end
+			end
+		end
+	end
+	if made then
+		-- Keep this plain plan's graph: its own copy of the vertices (the scratch arrays are the next plan's).
+		local function copy(t, m)
+			local o = {}
+			for i = 1, m do o[i] = t[i] end
+			return o
+		end
+		Travel.graphMemo[codes[6] .. ":" .. codes[7]] = { codes = codes, graph = {
+			n = n, keys = keys, vc = copy(vc, n), vx = copy(vx, n), vy = copy(vy, n), vkind = copy(vkind, n), vref = copy(vref, n),
+			vzone = copy(vzone, n), pathV = copy(pathV, pathCount), taxiV = taxiV, learnV = learnV, maybeV = maybeV, passV = passV,
+			rideTo = rideTo, rideCost = rideCost, dockEnd = dockEnd, dockOf = dockOf, dockSide = dockSide, portalV = portalV,
+			crossV = crossV, chainV = chainV, dockIn = dockIn, extra = {}, split = {}, links = {}, byZone = {}, free = {},
+		} }
+		local g = Travel.graphMemo[codes[6] .. ":" .. codes[7]].graph
+		local function into(t, u, v, d)
+			local l = t[u] or {}
+			t[u] = l
+			l[#l + 1], l[#l + 2] = v, d
+		end
+		for _, part in ipairs({ made.a, made.b }) do
+			for i = 1, #part, 3 do into(g.extra, part[i], part[i + 1], part[i + 2]) end
+		end
+		for u, l in pairs(g.extra) do g.split[u] = #l end
+		for i = 1, #made.c, 3 do into(g.extra, made.c[i], made.c[i + 1], made.c[i + 2]) end
+		for i = 1, #made2, 3 do into(g.links, made2[i], made2[i + 1], made2[i + 2]) end
+		for _, v in ipairs(made3) do
+			local z = vzone[v]
+			local t, k = z and g.byZone or g.free, z or vc[v]
+			local l = t[k] or {}
+			t[k] = l
+			l[#l + 1] = v
 		end
 	end
 
@@ -1972,7 +2147,7 @@ local function planRoute(p)
 	S.busy = false
 	if not ok then
 		-- A plan stopped part way: the next cleans every vertex written.
-		S.n = #S.vc
+		S.n, S.vn = #S.vc, #S.vc
 		error(legs, 0)
 	end
 	return legs, why, discounted
