@@ -1183,7 +1183,14 @@ fn marks_window_lists_junk_then_keep_and_switches_takes_off_and_clears_marks() {
 		json!(["keep", { "junk": "JUNK (1)", "keep": "KEEP (2)", "clear": true, "rows": [["Item 3", "kept for now: a later step needs it", "Keep"], ["|cff9d9d9dBroken Fang|r", false, "Junk"], ["|cffffffffCracked Shell|r", false, "Junk"]] }]),
 		"Keep moves the fang to the items to keep"
 	);
-	assert_eq!(out[2], json!([false, { "junk": false, "keep": "KEEP (2)", "clear": true, "rows": [["|cff9d9d9dBroken Fang|r", false, "Junk"], ["|cffffffffCracked Shell|r", false, "Junk"]] }]), "✕ takes the mark off");
+	assert_eq!(
+		out[2],
+		json!([false, { "junk": false, "keep": "KEEP (2)", "clear": true, "rows": [["|cff9d9d9dBroken Fang|r", false, "Junk"], ["|cffffffffCracked Shell|r", false, "Junk"]] }]),
+		"✕ takes the mark off"
+	);
 	assert_eq!(out[3], json!(["keep", "Click again to confirm"]), "the first click only asks");
-	assert_eq!(out[4], json!([false, false, { "junk": false, "keep": false, "clear": false, "rows": {} }, "No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it."]));
+	assert_eq!(
+		out[4],
+		json!([false, false, { "junk": false, "keep": false, "clear": false, "rows": {} }, "No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it."])
+	);
 }
