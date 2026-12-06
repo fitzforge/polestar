@@ -7867,6 +7867,10 @@ t.guides["forever/professions/mining-engineering"] = (function() return {
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "{skill:393} 배우기",
 } end)()
+t.guides["forever/professions/skinning-cooking"] = (function() return {
+		["Learn {skill:185}"] = "{skill:185} 배우기",
+		["Learn {skill:393}"] = "{skill:393} 배우기",
+} end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:165} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:165}"] = "{skill:165} 배우기",
