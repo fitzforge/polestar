@@ -43,7 +43,23 @@ jobs:
           node-version: 24
 
       - name: Install Lua 5.1
-        run: sudo apt-get update -q && sudo apt-get install -y -q lua5.1
+        run: |
+          # The two .debs are ~250 kB: downloading them is about a second,
+          # where apt-get update + install costs ~8s of every run. If the
+          # runner image's package lists name a version the pool no longer
+          # has, fall back to the full apt install.
+          lua_dir="$RUNNER_TEMP/lua51"
+          mkdir -p "$lua_dir/debs" "$lua_dir/root"
+          cd "$lua_dir/debs"
+          if apt-get download lua5.1 liblua5.1-0; then
+            for deb in *.deb; do dpkg-deb -x "$deb" "$lua_dir/root"; done
+            lib_dir=$(echo "$lua_dir"/root/usr/lib/*/)
+            echo "$lua_dir/root/usr/bin" >> "$GITHUB_PATH"
+            echo "LD_LIBRARY_PATH=$lib_dir" >> "$GITHUB_ENV"
+            LD_LIBRARY_PATH="$lib_dir" "$lua_dir/root/usr/bin/lua5.1" -v
+          else
+            sudo apt-get update -q && sudo apt-get install -y -q lua5.1
+          fi
 
       # The same forge cache ci.yml's Tests job reads and fills.
       - name: Forge cache key
