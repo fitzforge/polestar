@@ -16,13 +16,13 @@ return {
 	-- {quest:5401} Argent Dawn Commission
 	["{quest:5401} (Alliance)"] = "{quest:5401} (Allianz)",
 	-- {npc:10840} Argent Officer Pureheart · {area:3197} Chillwind Camp · {zone:1422} Western Plaguelands · {object:2160} The Argent Dawn · {npc:11039} Duke Nicholas Zverenhoff · {area:2268} Light's Hope Chapel
-	["{npc:10840} stands in {area:3197}, in the south of the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "{npc:10840} steht in {area:3197}, im Süden des {zone:1422}. {object:2160} startet für alle bei Neutral 200. Verderbnissplitter fallen nur, während das Kommission-Amulett getragen wird. {npc:11039} bei {area:2268} gibt dieselbe Kommission; es kann nur eines genommen werden.",
+	["{npc:10840} stands in {area:3197}, in the south of the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "{npc:10840} steht in {area:3197}, im Süden des {zone:1422}. {object:2160} startet für alle bei Neutral 200. Verderbnissplitter fallen nur, während das Auftrags-Schmuckstück getragen wird. {npc:11039} bei {area:2268} gibt dieselbe Kommission; es kann nur eines genommen werden.",
 
 	-- Step 2: Argent Dawn Commission (Horde)
 	-- {quest:5405} Argent Dawn Commission
 	["{quest:5405} (Horde)"] = "{quest:5405} (Horde)",
 	-- {npc:10839} Argent Officer Garush · {area:152} Bulwark · {zone:1420} Tirisfal Glades · {zone:1422} Western Plaguelands · {object:2160} The Argent Dawn · {npc:11039} Duke Nicholas Zverenhoff · {area:2268} Light's Hope Chapel
-	["{npc:10839} stands at the {area:152}, on the road from {zone:1420} into the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "{npc:10839} steht am {area:152}, auf der Straße von {zone:1420} in den {zone:1422}. {object:2160} startet für alle bei Neutral 200. Verderbnissplitter fallen nur, während das Kommission-Amulett getragen wird. {npc:11039} bei {area:2268} gibt dieselbe Kommission; es kann nur eines genommen werden.",
+	["{npc:10839} stands at the {area:152}, on the road from {zone:1420} into the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "{npc:10839} steht am {area:152}, auf der Straße von {zone:1420} in den {zone:1422}. {object:2160} startet für alle bei Neutral 200. Verderbnissplitter fallen nur, während das Auftrags-Schmuckstück getragen wird. {npc:11039} bei {area:2268} gibt dieselbe Kommission; es kann nur eines genommen werden.",
 
 	-- Step 3: Neutral to Friendly: Scourge of the Western Plaguelands
 	-- {zone:1422} Western Plaguelands
