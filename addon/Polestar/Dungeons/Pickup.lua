@@ -85,7 +85,10 @@
 --       missing (Dungeons.KeySteps: its steps, the attunement guide's, come before the way in: the last step);
 --       every quest the game gives now: a player who opens it chose the run, so
 --       a quest two levels up comes along (Fitz, #3063: Corruption of Earth and
---       Seed at 49, which the heads-up's rule held back to 50)
+--       Seed at 49, which the heads-up's rule held back to 50); its first step goes inside once
+--       when a giver offers a quest only after a visit (Dungeons.VisitFirst: the step's way in, `visit`
+--       = key, is done once Dungeons.Entered; the route is planned from the door)
+--   Dungeons.VisitFirst(plan, key) -> Codex quest | nil   -- see its definition
 --   Dungeons.PickUp(key) -> guideId | nil, reason    -- builds, registers and opens it in a new tab
 --   Dungeons.PickupLabel(plan) -> text   -- the button: "Pick up the quests", with the quests that
 --       wait "(3 now · 2 at level 16)", none open now "Pick up the quests from level 16"
@@ -2741,8 +2744,8 @@ local function titleTwice(a, b)
 	end
 	return false
 end
-local function route(key, plan, outside)
-	local from = ns.PlayerPoint()
+local function route(key, plan, outside, start)
+	local from = start or ns.PlayerPoint()
 	local whole = stopsOf(plan, from, outside)
 	local finish = finishOf(plan)
 	local stops, parts = splitStops(whole, from)
@@ -2932,6 +2935,26 @@ function Dungeons.KeySteps(key)
 	return steps
 end
 
+-- The quest of the plan (one it takes, or a prerequisite on the way) whose giver offers it only after the
+-- dungeon was entered once (the Codex's `enterFirst`, the dungeon's instance), neither done nor in the log,
+-- while this character has not been inside (Dungeons.Entered): Rabine Saturna's A Reliquary of Purity before
+-- Dire Maul's Shards of the Felvine, which she turned down for 39 people who could take it, sent to her before
+-- any visit (#5278). -> its Codex record | nil
+function Dungeons.VisitFirst(plan, key)
+	local d = plan.dungeon
+	if not (d and d.map) or Dungeons.Entered(key) then return nil end
+	local function needs(r)
+		return type(r) == "table" and r.enterFirst == d.map and r.id and not done(r.id) and not inLog(r.id)
+	end
+	for _, t in ipairs(plan.take) do
+		for _, r in ipairs(t.pre or {}) do
+			if needs(r) then return r end
+		end
+		if needs(t.rec) then return t.rec end
+	end
+	return nil
+end
+
 function Dungeons.PickupGuide(key)
 	local plan, err = Dungeons.PickupPlan(key)
 	if not plan then return nil, err end
@@ -2952,7 +2975,12 @@ function Dungeons.PickupGuide(key)
 	for _, w in ipairs(outside) do if not w.chain then work = work + 1 end end
 	if #plan.take == 0 and #plan.fetch == 0 and work == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local d = plan.dungeon
-	local steps, pre = route(key, plan, outside)
+	-- A giver who offers a quest only after a first visit inside (Dungeons.VisitFirst): the guide goes in
+	-- once first, and the route is planned from the door.
+	local e = d.entrance
+	local visit = located(e) and Dungeons.VisitFirst(plan, key) or nil
+	local door = visit and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	local steps, pre = route(key, plan, outside, door)
 	if #steps == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local last = { title = d.name, goals = {} }
 	-- The quests already in the log: one line in the step's note, not a row
@@ -3014,6 +3042,12 @@ function Dungeons.PickupGuide(key)
 	if pre.n > 0 and first then
 		local head = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds))
 		first.note = first.note and (head .. " " .. first.note) or head
+	end
+	if visit then
+		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
+			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
+				note = type(visit.how) == "string" and visit.how ~= "" and visit.how or nil },
+		} })
 	end
 	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).
 	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key, kind = "dungeon" }

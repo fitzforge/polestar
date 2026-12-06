@@ -520,6 +520,13 @@ fn public_timed(public: &V, quest_id: f64) -> bool {
 	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
 }
 
+/// The instance whose first visit opens a quest's offer, by our public mechanics (a `delayed-offer` param with
+/// `enter`, the instance's map id: Rabine Saturna offers A Reliquary of Purity only after a Dire Maul visit, #5278):
+/// the dungeon pick-up guide goes in once before her.
+fn public_enter_first(public: &V, quest_id: f64) -> Option<f64> {
+	mechanics_entry(public, quest_id).get("params").items().iter().find(|p| p.get("kind").as_str() == Some("delayed-offer")).and_then(|p| whole_id(&p.get("enter")))
+}
+
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
@@ -2376,6 +2383,9 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if public_timed(&inputs.mechanics_public, idf) {
 				o.set("timed", true);
 			}
+			if let Some(instance) = public_enter_first(&inputs.mechanics_public, idf) {
+				o.set("enterFirst", instance);
+			}
 			// One Forever hands in at one talk, never in the log (quests.json `direct`: Bloodpetal Sprouts, #2686), so
 			// the hand-in guides never take it as an accept.
 			if q.get("direct").truthy() {
@@ -2946,6 +2956,18 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert!(codex.quests.get("4866").get("timed").truthy());
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
+	}
+
+	// #5278: Rabine Saturna offers A Reliquary of Purity (5527) only after the player has been inside Dire Maul (429);
+	// the shipped public mechanics say so with a `delayed-offer` param, and the Codex carries the instance.
+	#[test]
+	fn a_quest_offered_after_a_dungeon_visit_carries_the_instance_from_the_shipped_public_mechanics_5278() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "5527": { "id": 5527, "title": "A Reliquary of Purity", "objectives": [{ "type": "item", "id": 22201, "count": 1, "text": "Reliquary of Purity" }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		assert_eq!(codex.quests.get("5527").get("enterFirst").num(), 429.0);
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which

@@ -6041,6 +6041,12 @@ function Own.goalDoneLive(s, g, goal)
 		if back == "in" then return true end
 		if back == "back" and not Own.ticked(s, g) then return false end
 	end
+	-- A dungeon pick-up guide's first visit (`visit`: a giver offers a quest only after one, #5278): done once the
+	-- character has been inside, never by reaching the door, or by the player's tick.
+	if goal.visit then
+		local D = ns.Dungeons
+		return (D and D.Entered and D.Entered(goal.visit)) or Own.ticked(s, g) or false
+	end
 	if t ~= "accept" and checked(s, g) then return true end
 	if Own.freshGoal(goal) then return false end
 	local now = Own.passedNow[guide.id]

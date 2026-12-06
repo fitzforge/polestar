@@ -513,6 +513,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("repeatable").truthy() {
 		parts.push("y".into());
 	}
+	// The instance whose first visit opens its offer (merge.rs `public_enter_first`, #5278: A Reliquary of Purity after a
+	// Dire Maul visit): b<instance map id>. An older reader skips it (no objective kind is b).
+	if rec.get("enterFirst").num() > 0.0 {
+		parts.push(format!("b{}", num(&rec.get("enterFirst"))?));
+	}
 	Ok(parts.join(";"))
 }
 
