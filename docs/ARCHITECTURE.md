@@ -9233,6 +9233,16 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   from take-off stands, and the landing (`PLAYER_CONTROL_GAINED` off the
   taxi) plans again from the ground. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
+- **Stops** (#5078, `Order.Stops`, `Order.STOP`). Quests still open on the
+  same mobs, or whose open objectives lie within 120 yd of one another both
+  ways, in one tier, are one stop: one step titled with their titles ("Test of
+  Endurance · Stop the Screeching"), under a note line with each quest's name
+  its objectives still to do there, and no hand-ins (a quest finished changes
+  the plan, and its hand-in is a stop of its own). The stop takes its first
+  quest's place in the order; the arrow never flips between its quests as
+  kills count. A finished quest, or a group's quest waiting for a group, is
+  never part of one. Skipping the stop's step skips all its quests; a click on
+  it pins its first.
 - **Skips.** A quest whose step the player skips (`Engine.Skip`) stays skipped
   through every plan, a zone change and a /reload, and comes last in the list,
   so the arrow never goes back to it: the character keeps the skipped quests
