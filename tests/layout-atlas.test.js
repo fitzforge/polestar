@@ -517,6 +517,53 @@ emit(out)`,
 
 // The layout's hooks, captured from a stand-in RegisterLayout, with the
 // window on screen: `h` the hooks, `parts` the window's parts.
+// "Other" (the next spot) hangs under the drop chance: the row grows by its button.
+test('under Atlas a row with a drop chance and an "Other" button holds the button', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF, E, Q = Polestar.Theme, Polestar.UI.GuideFrame, Polestar.Engine, Polestar.QuestDB
+Q.SetMeta({})
+Q.IsRunning = function() return true end
+local function npc(id) Q.AddChunk("npcs", id, id, string.char(10) .. id .. string.char(9) .. "'Mob " .. id .. ";1429;0;1;45.3;30.3;11" .. string.char(10)) end
+npc(901001); npc(901002)
+Q.AddChunk("items", 901000, 901000, string.char(10) .. "901000" .. string.char(9) .. "'Pelt;2;901001;5;901002;80;0" .. string.char(10))
+Polestar.Set("ui.shown", true)
+T.SetLayout("atlas")
+local hookValue = T.SkinHookValue
+T.SkinHookValue = function(name, ...)
+	if name == "guideTakes" then return false end
+	return hookValue(name, ...)
+end
+local view = E.GetStepView
+E.GetStepView = function(index, ...)
+	local v = view(index, ...)
+	if not v or v.index ~= E.GetStepIndex() then return v end
+	local copy = {}
+	for k, x in pairs(v) do copy[k] = x end
+	copy.goals = { { index = 1, t = "collect", item = 901000, status = "active", text = "Collect Pelt", progress = { cur = 3, max = 8 } } }
+	return copy
+end
+GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1); GF.Layout(); stub.advance(1)
+for _, row in ipairs(T.GuideParts().rows or {}) do
+	if row:IsShown() and (row.Text:GetText() or ""):find("Pelt", 1, true) then
+		local width = row:GetWidth()
+		row.Alt:Hide()
+		local without = GF.MeasureRow(row, width)
+		row.Alt:Show()
+		local with = GF.MeasureRow(row, width)
+		emit({ without = without, with = with, alt = row.Alt:GetHeight(), under = row.psSkinCountUnder ~= nil })
+		return
+	end
+end
+emit(false)`,
+	}).emitted;
+	assert.ok(out, 'the collect row is drawn');
+	assert.equal(out.under, true, 'the drop chance stands under the count');
+	assert.ok(out.with > out.without, `the row grows where the button reaches past the count and the chance (${out.without} -> ${out.with}, button ${out.alt})`);
+});
+
 const HOOKS = `${GUIDE}
 local T = Polestar.Theme
 local spec
@@ -1838,4 +1885,65 @@ emit(out)`,
 	assert.ok(out, 'the optional row is drawn');
 	assert.ok(out.skip && out.count, `Skip and the count both show (${JSON.stringify(out)})`);
 	assert.ok(out.skipRight >= out.countLeft, `Skip ends at ${out.skipRight} from the edge, left of the count at ${out.countLeft}`);
+});
+
+// Atlas takes a collect goal's drop chance out of its line too: under the
+// count in the column, in a smaller font; the text wraps clear of the wider
+// of the two.
+test("under Atlas a collect goal's drop chance stands under its count, smaller", () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF, E, Q = Polestar.Theme, Polestar.UI.GuideFrame, Polestar.Engine, Polestar.QuestDB
+Q.SetMeta({})
+Q.IsRunning = function() return true end
+local function npc(id) Q.AddChunk("npcs", id, id, string.char(10) .. id .. string.char(9) .. "'Mob " .. id .. ";1429;0;1;45.3;30.3;11" .. string.char(10)) end
+npc(901001); npc(901002)
+Q.AddChunk("items", 901000, 901000, string.char(10) .. "901000" .. string.char(9) .. "'Pelt;2;901001;5;901002;80;0" .. string.char(10))
+Polestar.Set("ui.shown", true)
+T.SetLayout("atlas")
+local hookValue = T.SkinHookValue
+T.SkinHookValue = function(name, ...)
+	if name == "guideTakes" then return false end
+	return hookValue(name, ...)
+end
+local view = E.GetStepView
+E.GetStepView = function(index, ...)
+	local v = view(index, ...)
+	if not v or v.index ~= E.GetStepIndex() then return v end
+	local copy = {}
+	for k, x in pairs(v) do copy[k] = x end
+	copy.goals = { { index = 1, t = "collect", item = 901000, status = "active", text = "Collect Pelt", progress = { cur = 3, max = 8 } } }
+	return copy
+end
+local function draw()
+	GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1); GF.Layout(); stub.advance(1)
+	for _, row in ipairs(T.GuideParts().rows or {}) do
+		if row:IsShown() and (row.Text:GetText() or ""):find("Pelt", 1, true) then
+			local count, chance
+			for _, r in ipairs({ row:GetRegions() }) do
+				if r.GetText and r ~= row.Text and r:IsShown() then
+					if r:GetText() == "3/8" then count = r elseif r:GetText() == "5\\226\\128\\14780%" then chance = r end
+				end
+			end
+			local p, rel, rp = false, nil, false
+			if chance then p, rel, rp = chance:GetPoint(1) end
+			return { text = row.Text:GetText(), count = count ~= nil, chance = chance ~= nil, under = p == "TOPRIGHT" and rel == count and rp == "BOTTOMRIGHT",
+				smaller = chance and select(2, chance:GetFont()) < select(2, count:GetFont()) or false, tw = row.Text:GetWidth() }
+		end
+	end
+	return false
+end
+local on = draw()
+Polestar.Set("ui.goalDropChance", false)
+emit({ on = on, off = draw() })`,
+	}).emitted;
+	assert.ok(out.on, 'the collect row is drawn');
+	assert.ok(out.on.count && out.on.chance, `the count and its drop chance both show (${JSON.stringify(out.on)})`);
+	assert.doesNotMatch(out.on.text, /%/, 'the drop chance leaves the line');
+	assert.equal(out.on.under, true, 'the drop chance under the count, right-aligned with it');
+	assert.equal(out.on.smaller, true, 'in a smaller font than the count');
+	assert.ok(out.on.tw < out.off.tw, `the text wraps clear of the drop chance (${out.on.tw} vs ${out.off.tw} without it)`);
+	assert.equal(out.off.chance, false, 'no drop chance with the setting off');
 });

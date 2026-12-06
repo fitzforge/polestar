@@ -1297,8 +1297,12 @@ GF.Part(function(GF)
 		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before Skip and Share, so they sit left
 		-- of it, never on it (a region's button there moves the count left of itself, below).
 		local sc = r.psSkinCount
+		-- A line under it (r.psSkinCountUnder, Atlas's drop chance) widens the column to its own width.
+		local scu = sc and sc:IsShown() and r.psSkinCountUnder
+		if scu and not scu:IsShown() then scu = nil end
+		local scw = sc and math.ceil(max(sc:GetUnboundedStringWidth(), scu and scu:GetUnboundedStringWidth() or 0)) or 0
 		if sc and sc:IsShown() and (r.Skip:IsShown() or r.Share:IsShown()) then
-			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
+			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + scw + 8)
 		end
 		if r.Skip:IsShown() then
 			r.Skip:ClearAllPoints()
@@ -1333,7 +1337,7 @@ GF.Part(function(GF)
 			sc:ClearAllPoints()
 			sc:SetPoint("TOP", r.Text, "TOP", 0, 0)
 			sc:SetPoint("RIGHT", r, "RIGHT", -inset, 0)
-			right = max(right, inset + math.ceil(sc:GetUnboundedStringWidth()) + 8)
+			right = max(right, inset + scw + 8)
 		end
 		local tw = max(40, width - TEXT_X - right)
 		r.Text:SetWidth(tw)
@@ -1360,6 +1364,13 @@ GF.Part(function(GF)
 			r.Sub:ClearAllPoints()
 			r.Sub:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3 - (above == r.Text and extra or 0))
 			h = h + 3 + r.Sub:GetStringHeight()
+		end
+		-- The line under the skin's count stands beside the text's second line or the line under the text; the row
+		-- grows only where it reaches past both. "Other" hangs under it (Atlas), so the row holds it too.
+		if scu then
+			local under = 4 + sc:GetStringHeight() + 1 + scu:GetStringHeight()
+			if r.Alt:IsShown() then under = under + 1 + r.Alt:GetHeight() end
+			h = max(h, under)
 		end
 		return max(ROW_MIN, floor(h + 6 + ROW_PAD * 2 + 0.5))
 	end
