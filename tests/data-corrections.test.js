@@ -1268,3 +1268,20 @@ test('Right Place, Wrong Time (95285) is a talk with Sergeant Ulka before the ha
 	assert.equal(objs.length, 1, 'one objective');
 	assert.deepEqual([objs[0].type, objs[0].id, objs[0].count], ['talk', 260383, 1]);
 });
+
+// #5280, #5369: on Forever the third piece of Three Kings of Flame is the Ash of Asharell from Executor Asharell
+// (Burning Steppes), not the Cinder of Cynders from the Duke in Silithus. Every class's Dungeon Set 2 guide goes there.
+test('Three Kings of Flame asks for the Ash of Asharell from Executor Asharell, and every Dungeon Set 2 guide goes to him (#5280, #5369)', () => {
+	const third = corrections.quests[8961].set.objectives[2];
+	assert.deepEqual([third.type, third.id, third.count], ['item', 279415, 1]);
+	assert.deepEqual(corrections.npcs[270451].set.spawns[1428].pts, [[72.6, 68.8]]);
+	const dir = path.join(__dirname, '..', 'guides', 'forever', 'class');
+	const guides = fs.readdirSync(dir).map((c) => path.join(dir, c, 'dungeon-set-2.guide')).filter((f) => fs.existsSync(f));
+	assert.equal(guides.length, 9);
+	for (const f of guides) {
+		const text = fs.readFileSync(f, 'utf8');
+		assert.match(text, /^ {2}kill 270451 @72\.6,68\.8 live group 5/m, f);
+		assert.match(text, /^ {2}collect 279415 quest 8961\.3 /m, f);
+		assert.doesNotMatch(text, /\b(15206|21989)\b/, f);
+	}
+});
