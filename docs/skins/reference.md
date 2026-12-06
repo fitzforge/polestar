@@ -1181,7 +1181,9 @@ these three is nil until its style is first drawn, and is in the parts from that
 with `psIndex` the step, `psStatus` `"done"`, `"skipped"` or the step's
 status, `Num`, `Icon`, `Text`), `person` (its header), `goals` (the scroll of
 goal rows), `rows` (the goal rows, pooled), `tip`,
-`after` ("Then:"), `along`, `upnext`, `empty` (no guide), `band` (the house
+`after` ("Then:"), `along` (Along the way: `Label`, `Rule` and `Rows`, its rows, pooled, each with `Icon` and
+`Text`: laid out at every layout, their words written anew at every render, so a `guideRender` hook dresses
+them again), `upnext`, `empty` (no guide), `band` (the house
 band), `banner`, `foot` (the progress), `line` (its bar), `here` (While
 you're here), `journey` (the Journey, capability `guideParts.journey`: nil
 until the panel is first built, with a route to show, and in the parts from

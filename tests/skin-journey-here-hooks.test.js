@@ -66,6 +66,7 @@ local out = {
 	part = T.GuideParts().journey == JP.frame and seen.part == JP.frame,
 	handed = seen.journey == JP.frame,
 	pieces = JP.frame.Head == JP.head and JP.frame.Dest == JP.dest and JP.frame.More == JP.more and JP.frame.Rows == JP.rows,
+	along = T.GuideParts().along.Rows == GF.alongRows,
 	row = JP.rows[1].Text ~= nil and JP.rows[1].Time ~= nil and JP.rows[1].Icon ~= nil and JP.rows[1].Num ~= nil,
 	first = seen.text,
 }
@@ -86,6 +87,7 @@ emit(out)`,
 	assert.equal(out.part, true, "Theme.GuideParts().journey is the panel's frame, in guideLayout's parts too");
 	assert.equal(out.handed, true, 'guideJourney is handed that frame');
 	assert.equal(out.pieces, true, 'its header, destination, "more" line and rows are on it by name');
+	assert.equal(out.along, true, "Along the way's rows are on its part, as While you're here's are");
 	assert.equal(out.row, true, "a row's pieces by name");
 	assert.equal(out.first, 'Walk to the pier');
 	assert.equal(out.layouts, 0, 'a route of the same shape lays the window out no second time');

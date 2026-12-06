@@ -177,3 +177,9 @@ author, and a suggested fix, or that it is done and how. Items marked
     card laid itself out, a skin's hook and a layout's, with the card's
     pieces documented by name; the height the hook leaves the card is the
     one the placing uses.
+29. **Along the way's rows were not among the parts: done.** `GuideParts()`
+    gave the `along` frame alone, so a layout that restyles its rows looked
+    for them among the frame's children; While you're here's (`here.Rows`)
+    and the steps before's (`last.Rows`) were handed over. Now
+    `along.Rows` is its pool of rows, documented with the moments it
+    changes (a layout lays the rows out, a render writes their words).
