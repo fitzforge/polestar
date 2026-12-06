@@ -20622,6 +20622,9 @@ test('#5434: Timbermaw Hold reputation: the grind to Neutral comes before the le
 	const neutral = at(list, 'rep Neutral', (g) => g.t === 'rep' && g.faction === 576 && g.standing === 4);
 	const gate = at(list, 'level 58', (g) => g.t === 'level' && g.level === 58);
 	assert.ok(neutral < gate, 'Unfriendly to Neutral (level 53) is not held behind Winterfall Village (level 58)');
+	// Nor behind Felpaw Village's: no level gate above 53 before Neutral.
+	const above = list.slice(0, neutral).filter(({ goal }) => goal.t === 'level' && goal.level > 53).map(({ goal }) => goal.level);
+	assert.deepEqual(above, [], 'a level-53 player reaches the grind to Neutral');
 });
 
 // The free first mount (Blizzard support, December 2026: buy Riding, then take the mount vendor's quest). Each race's
