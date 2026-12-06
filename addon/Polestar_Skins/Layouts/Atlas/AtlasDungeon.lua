@@ -84,10 +84,6 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		return nil
 	end
 
-	-- The room a section keeps over its rows for its own heading (UI/DungeonTracker.lua's
-	-- layout): the card's heading stands there instead.
-	local OWN_HEAD = { loot = 0, quests = 24 }
-
 	-- Lays the cards out in order, each the height its section asked.
 	local function stackCards(h)
 		anchorHolder(h)
@@ -95,7 +91,10 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		for _, name in ipairs({ "loot", "quests" }) do
 			local c, part = h.cards[name], h.placed[name]
 			if c and part and part:IsShown() then
-				local up = HEAD_H - OWN_HEAD[name]
+				-- The card's heading stands in the room the section kept over its rows for its own
+				-- (part.psHeadH, UI/DungeonTracker.lua's layout: none with Only what's left), so the rows start
+				-- under it.
+				local up = HEAD_H - (rawget(part, "psHeadH") or 0)
 				local ch = up + (part.psCardH or 0) + FOOT
 				c:ClearAllPoints()
 				c:SetPoint("TOPLEFT", h.frame, "TOPLEFT", 0, -y)

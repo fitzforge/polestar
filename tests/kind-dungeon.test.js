@@ -683,3 +683,32 @@ emit(look())
 	assert.equal(empty.quests, false, 'nothing left: the quests card goes');
 	assert.equal(empty.head, true, "nothing left: the tracker's own head names the dungeon");
 });
+
+// Atlas's quests card stands its heading (the dungeon, its count) where the part kept room for its own. With
+// Only what's left the part keeps none: the card makes the room, or the first objective is drawn over the heading.
+test('Atlas: the quests card\'s rows start under its heading, with Only what\'s left on as off', () => {
+	const [full, compact] = run(`
+Polestar.Set("ui.layout", "atlas")
+Polestar.Set("ui.shown", false)
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local part
+	for _, c in ipairs({ F:GetChildren() }) do if rawget(c, "Label") then part = c end end
+	local card = select(2, part:GetPoint(1))
+	local first
+	for _, r in ipairs(part.Lines) do if r:IsShown() then first = r; break end end
+	return { onCard = card ~= F and (card.Head:GetText() or ""):upper():find("QUESTS") ~= nil,
+		top = -select(5, part:GetPoint(1)) - select(5, first:GetPoint(1)) }
+end
+emit(look())
+Polestar.Set("trackers.dungeon.compact", true)
+stub.advance(0.5)
+emit(look())
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/AtlasDungeon.lua', 'Layouts/Atlas/Atlas.lua'] }] });
+	for (const v of [full, compact]) assert.equal(v.onCard, true, 'the quests stand on their card');
+	assert.ok(full.top >= 24, `the run: its first row under the card's heading (${full.top}px down)`);
+	assert.equal(compact.top, full.top, "only what's left: the first row as far under the heading");
+});

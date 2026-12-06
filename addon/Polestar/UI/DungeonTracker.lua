@@ -350,6 +350,9 @@ function DT.Layout(v, width, compact)
 		q.Right:SetPoint("TOPRIGHT", q, "TOPRIGHT", -pad, -5)
 		qy = s(24)
 	end
+	-- The room kept over the rows for that heading (none with Only what's left, or at the player's larger
+	-- type its scaled size): a layout that stands its own heading there (Atlas's card) reads it.
+	q.psHeadH = qy
 	q.Label:SetShown(any and not compact)
 	q.Right:SetShown(any and not compact)
 	qy = layoutLines(q, width, pad, qy, k)
