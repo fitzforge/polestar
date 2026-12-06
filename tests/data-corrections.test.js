@@ -1295,3 +1295,11 @@ test('Ewe Wandered Off is six sheep brought back to Mirt, not six kills (#5209)'
 	assert.match(step.fact, /not killed/);
 	assert.match(step.fact, /back to him/);
 });
+
+// #5239 (virreviking): Find the Gems ends at Talvash's Scrying Bowl, which the phial calls up wherever the player is
+// (players' recordings: hand-ins at eight places by eight people, Ironforge, the Badlands and Un'Goro Crater).
+test('Find the Gems: use Talvash\'s Phial of Scrying anywhere and hand it in at the bowl (#5239)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[2201].steps;
+	assert.deepEqual([step.action, step.item], ['use-item', 7667]);
+	assert.match(step.fact, /wherever you are/);
+});
