@@ -48,12 +48,19 @@ or none.
   `main` or `next`: forge built on a cache miss, the whole Node suite and
   every check.
 
-`forge.yml`'s `Forge lane` job says one of three:
+`forge.yml`'s `Forge lane` job says one of four:
 
 - **run** for Rust, the compiler's fixtures and the documents the Rust tests
   read (`RUST_PATHS`): format, Clippy, the Rust tests, the documented
   commands, the minimum Rust version, the wasm32 build, and the addon's Lua
   tests.
+- **tests** when the only Rust the change touches is addontest's own tests
+  (`rust/crates/forge-addontest/tests/`, `ADDONTEST_TESTS`), whatever else
+  it changes in the addon lane: those tests' format and Clippy (in `Addon
+  tests build`) and the addon's Lua tests. No other crate builds or reads
+  them, so the Rust suites, the minimum Rust version and wasm32 are skipped;
+  any other Rust path beside them (the crate's source or `Cargo.toml`,
+  another crate, the lock file, a document the Rust tests read) takes run.
 - **addon** for the rest of what the suites read (`FORGE_PATHS`: the addon,
   the guides, the data): the addon's Lua tests alone. Their test binaries
   are cached like forge (keyed by `rust/` and the stub's `simulate.lua`,

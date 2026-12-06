@@ -15,9 +15,12 @@
 //   full   Rust, the Node tools, the tests' helpers and fixtures, workflows, anything unsure, every push: the whole
 //          Node suite and every check (a Rust change can change what forge's commands answer, which the Node tests
 //          check)
-// forge.yml's Format, lints, tests takes one of three:
+// forge.yml's Format, lints, tests takes one of four:
 //   run    Rust (RUST_PATHS): format, Clippy, the Rust tests, the documented commands, MSRV, wasm32 and the
 //          addon's Lua tests (forge-addontest)
+//   tests  the Rust it changes is addontest's own tests alone (ADDONTEST_TESTS: no other crate, no forge-addontest
+//          source, manifest or lock file) with anything else in the addon lane: those tests' format and Clippy and
+//          the addon's Lua tests; nothing else of Rust reads them
 //   addon  any other path the addon's Lua tests read (FORGE_PATHS: the addon, the guides, the data): those tests
 //          alone, from the test binary next's runs cached; no Rust is built unless the cache has none for this code
 //   skip   none of them: the check passes at once
@@ -25,9 +28,9 @@
 //
 //   node tools/ci-lane.js <file>...         the lane and why
 //   node tools/ci-lane.js --files <list>    the changed paths from a file, one a line (git diff --name-only)
-//   --forge                                 forge.yml's lane instead: run, addon or skip
+//   --forge                                 forge.yml's lane instead: run, tests, addon or skip
 //   --github                                also lane=<lane>, areas=<list> and tests=<files> (with --forge,
-//                                           forge=<run|addon|skip>) to $GITHUB_OUTPUT, the reasons to
+//                                           forge=<run|tests|addon|skip>) to $GITHUB_OUTPUT, the reasons to
 //                                           $GITHUB_STEP_SUMMARY
 //
 // A changed file is documentation when it is under docs/ or .github/ISSUE_TEMPLATE/, or a .md at the
@@ -56,6 +59,8 @@ const RUST_PATHS = ['rust/**', 'tests/fixtures/dsl/**', ...RUST_DOCS, '.github/w
 // Everything forge.yml's suites read: RUST_PATHS and what the addon's Lua tests read (the addon and its client stub,
 // the committed data and guides). forge.yml's push trigger lists the same paths (tests/ci-lane.test.js holds them
 // equal).
+// forge-addontest's own tests (addontest, scenes and their helpers): no other crate builds or reads them.
+const ADDONTEST_TESTS = 'rust/crates/forge-addontest/tests/**';
 const FORGE_PATHS = ['rust/**', 'addon/**', 'data/**', 'forever-db/**', 'guides/**', 'tests/lua/**', 'tests/fixtures/dsl/**', ...RUST_DOCS, '.github/workflows/forge.yml'];
 
 // The areas of the part lane, first match wins. A guide's compile output (the guide packs, Polestar's experimental
@@ -76,6 +81,7 @@ const globRe = (g) => new RegExp(`^${g.replace(/[.+^${}()|[\]\\]/g, '\\$&').repl
 const BOT_RES = BOT_PATHS.map(globRe);
 const FORGE_RES = FORGE_PATHS.map(globRe);
 const RUST_RES = RUST_PATHS.map(globRe);
+const ADDONTEST_TESTS_RE = globRe(ADDONTEST_TESTS);
 
 const changedList = (files) => [...new Set(files.map((f) => f.trim()).filter(Boolean))];
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -122,12 +128,14 @@ function lane(files, { select = require('./testsel').select, exists = (rel) => f
 	return { lane: 'part', areas: list, reasons, tests: [...tests].sort() };
 }
 
-// files: changed paths -> { forge: 'run' | 'addon' | 'skip', reasons: [string] }. No list runs it.
+// files: changed paths -> { forge: 'run' | 'tests' | 'addon' | 'skip', reasons: [string] }. No list runs it.
 function forgeLane(files) {
 	const changed = changedList(files);
 	if (!changed.length) return { forge: 'run', reasons: ['no changed files listed'] };
 	const rust = changed.filter((f) => RUST_RES.some((re) => re.test(f)));
-	if (rust.length) return { forge: 'run', reasons: rust.map((f) => `${f}: Rust, or read by the Rust tests`) };
+	const beyond = rust.filter((f) => !ADDONTEST_TESTS_RE.test(f));
+	if (beyond.length) return { forge: 'run', reasons: beyond.map((f) => `${f}: Rust, or read by the Rust tests`) };
+	if (rust.length) return { forge: 'tests', reasons: rust.map((f) => `${f}: the addon tests alone (${ADDONTEST_TESTS})`) };
 	const hits = changed.filter((f) => FORGE_RES.some((re) => re.test(f)));
 	if (hits.length) return { forge: 'addon', reasons: hits.map((f) => `${f}: read by the addon's Lua tests`) };
 	return { forge: 'skip', reasons: [`no path forge.yml's suites read (${plural(changed.length, 'file')})`] };
@@ -170,4 +178,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS };
+module.exports = { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };
