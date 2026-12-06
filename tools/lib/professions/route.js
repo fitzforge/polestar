@@ -52,6 +52,40 @@ const CAMP_STATIONS = ['Spinning Wheel', 'Loom', 'Tanning Rack', 'Sewing Machine
 
 const slug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+// A band's `only` (a starting area's races, or a faction): the sides it is for. Skyborne start on both.
+const RACE_SIDE = { Human: 'Alliance', Dwarf: 'Alliance', Gnome: 'Alliance', NightElf: 'Alliance', Orc: 'Horde', Troll: 'Horde', Tauren: 'Horde', Undead: 'Horde', Skyborne: null };
+// The races a band's `only` admits.
+function onlyRaces(only) {
+	const parts = String(only).split(',');
+	const factions = parts.filter((x) => SIDES.includes(x));
+	if (!factions.length) return parts;
+	return Object.keys(RACE_SIDE).filter((r) => RACE_SIDE[r] === null || factions.includes(RACE_SIDE[r]));
+}
+function onlySides(only) {
+	if (!only) return SIDES.slice();
+	const parts = String(only).split(',');
+	const factions = parts.filter((x) => SIDES.includes(x));
+	if (factions.length) return factions;
+	const out = new Set();
+	for (const r of parts) {
+		if (RACE_SIDE[r] === null) SIDES.forEach((x) => out.add(x));
+		else if (RACE_SIDE[r]) out.add(RACE_SIDE[r]);
+	}
+	return SIDES.filter((x) => out.has(x));
+}
+// Two `only` conditions on one step (a band's races and a seller's faction): races and factions AND together
+// (docs/GUIDE_FORMAT.md, "Conditions"); false where no character is both (Undead and Alliance).
+function onlyJoin(a, b) {
+	if (!a || !b || a === b) return a || b || null;
+	if (SIDES.includes(b)) {
+		if (!onlySides(a).includes(b)) return false;
+		return String(a).split(',').some((x) => SIDES.includes(x)) ? b : `${a},${b}`;
+	}
+	if (SIDES.includes(a)) return onlyJoin(b, a);
+	const both = String(a).split(',').filter((x) => String(b).split(',').includes(x));
+	return both.length ? both.join(',') : false;
+}
+
 // The route file of a profession, or null.
 function loadRoute(name) {
 	const file = path.join(DIR, `${slug(name)}.json`);
@@ -101,10 +135,20 @@ function checkRoute(route, prof, data) {
 		if (!npcs[id]) errs.push(`npcMaps: NPC ${id} is not in npcs.json`);
 		else if (!(npcs[id].spawns || {})[map]) errs.push(`npcMaps: ${npcs[id].name} has no spawn on map ${map}`);
 	}
+	// The sides whose bands craft a recipe (a band's `only`): its item needs a vendor of each; one no band crafts, both.
+	const usedBy = new Map();
+	for (const { band } of bandsOf(route)) {
+		const r = recipes.get(band.recipe || band.make);
+		if (!r || !r.recipeItem) continue;
+		const sides = usedBy.get(Number(r.recipeItem)) || new Set();
+		for (const x of onlySides(band.only)) sides.add(x);
+		usedBy.set(Number(r.recipeItem), sides);
+	}
 	for (const [item, by] of Object.entries(route.recipes || {})) {
 		const what = `recipe item ${item}`;
 		if (![...recipes.values()].some((r) => Number(r.recipeItem) === Number(item))) errs.push(`${what} teaches no ${prof.name} recipe`);
-		for (const side of SIDES) if (!((by || {})[side] || []).length) errs.push(`${what}: no ${side} vendor`);
+		const need = usedBy.get(Number(item)) || new Set(SIDES);
+		for (const side of SIDES) if (need.has(side) && !((by || {})[side] || []).length) errs.push(`${what}: no ${side} vendor`);
 		vendorsOk(by, Number(item), what);
 		// Several sellers go to the nearest of every one the data knows: the step names them all.
 		for (const side of SIDES) {
@@ -190,6 +234,7 @@ function checkRoute(route, prof, data) {
 		}
 	}
 	checkSpecs(route, prof, data, errs);
+	checkWays(route, data, errs);
 	if (errs.length) throw new Error(`${prof.name} route (tools/lib/professions/routes/${slug(prof.name)}.json):\n  ${errs.join('\n  ')}`);
 }
 
@@ -295,6 +340,53 @@ function checkSpecs(route, prof, data, errs) {
 				}
 			}
 		}
+	}
+}
+
+// A way's label and the line under it: one line each (a way's row has no Guide me beside it, so a little longer
+// than a specialisation's).
+const WAY_LINE_MAX = 40;
+
+// `ways`: the route's choice of ways, asked before its first section (docs/forge/professions.md, "Ways"), and the
+// forks whose ways are its options (`way` on each); bands' `only` (a starting area's races or a faction). Pushes
+// onto `errs` every fact that does not hold.
+function checkWays(route, data, errs) {
+	const { WAY_RE } = require('../dsl/when');
+	const items = data.items || {};
+	const keys = new Set();
+	const c = route.ways;
+	if (c) {
+		if (!c.title) errs.push('ways: no title');
+		if (c.note && c.note.length > SPEC_NOTE_MAX) errs.push(`ways note: over ${SPEC_NOTE_MAX} characters`);
+		if (!((c.options || []).length >= 2)) errs.push('ways: a choice of two ways or more');
+		for (const o of c.options || []) {
+			const at = `ways ${o.way}`;
+			if (!WAY_RE.test(o.way || '')) errs.push(`${at}: a key of lower-case letters, digits and -, a letter first`);
+			if (keys.has(o.way)) errs.push(`${at}: twice`);
+			keys.add(o.way);
+			for (const [k, text] of [['label', o.label], ['gives', o.gives]]) {
+				if (typeof text !== 'string' || !text) errs.push(`${at} ${k}: missing`);
+				else if (text.length > WAY_LINE_MAX) errs.push(`${at} ${k}: over ${WAY_LINE_MAX} characters: "${text}"`);
+				else if (/[:()]/.test(text)) errs.push(`${at} ${k}: no colon or parenthesis: "${text}"`);
+			}
+			if (o.item !== undefined && !items[o.item]) errs.push(`${at}: item ${o.item} is not in items.json`);
+		}
+	}
+	for (const sec of route.sections) {
+		for (const x of sec.route) {
+			if (!x.fork) continue;
+			const ways = x.ways.map((w) => w.way).filter((w) => w !== undefined);
+			if (!ways.length) continue;
+			if (ways.length !== x.ways.length) errs.push(`${sec.rank}: fork "${x.fork}": every way names its \`way\`, or none does`);
+			if (!c) errs.push(`${sec.rank}: fork "${x.fork}" names ways, but the route has no \`ways\` choice`);
+			for (const k of keys) if (!ways.includes(k)) errs.push(`${sec.rank}: fork "${x.fork}" has no way ${k}`);
+			for (const k of ways) if (!keys.has(k)) errs.push(`${sec.rank}: fork "${x.fork}": way ${k} is not one of the route's \`ways\``);
+		}
+	}
+	for (const { band, section } of bandsOf(route)) {
+		if (band.only === undefined) continue;
+		const bad = String(band.only).split(',').filter((x) => !SIDES.includes(x) && !Object.hasOwn(RACE_SIDE, x));
+		if (bad.length || !onlySides(band.only).length) errs.push(`${section.rank} ${band.from}-${band.to}: \`only\` "${band.only}" is a faction or a list of races`);
 	}
 }
 
@@ -478,12 +570,16 @@ function routeGuide(name, data, opts = {}) {
 	let lastKind = null;
 	let forks = 0;
 	let curWay = null; // the fork way a step is on ("<fork>:<way>"), for pairs.js
+	let curOnly = null; // the `only` of the bands being written (a starting area's races, a faction)
 	let lastFocus = null;
 	const step = (kind, title, { tip, lines = [], extra = {}, also = [], only = null } = {}) => {
 		const t = tipOf(tip);
-		const text = [`step ${title}`, ...[...when, ...also].map((w) => `  when ${w}`), ...(only ? [`  only ${only}`] : []), ...(t ? [`  tip ${t}`] : []), ...lines];
+		// The band's characters and the step's own (a seller of one faction): a step no character is both of is none.
+		const who = onlyJoin(curOnly, only);
+		if (who === false) return;
+		const text = [`step ${title}`, ...[...when, ...also].map((w) => `  when ${w}`), ...(who ? [`  only ${who}`] : []), ...(t ? [`  tip ${t}`] : []), ...lines];
 		out.push('', ...text);
-		blocks.push({ kind, title, lines: text, when: [...when, ...also], way: curWay, ...extra });
+		blocks.push({ kind, title, lines: text, when: [...when, ...also], way: curWay, only: who, group: curOnly, ...extra });
 		lastKind = kind;
 		if (kind !== 'craft' && kind !== 'station') lastFocus = null;
 	};
@@ -530,7 +626,8 @@ function routeGuide(name, data, opts = {}) {
 		const pin = npcPin;
 		const one = (ids, only) => step(kind, `Buy ${itemName(item)} · ${orList(ids.map(npcName))}`, { ...opts, only, lines: [`  buy ${item} x1 ${ids.length === 1 ? pin(ids[0]) : 'nearest'}`] });
 		if (key('Alliance') === key('Horde')) one(by.Alliance);
-		else for (const s of SIDES) one(by[s], s);
+		// A side with no seller (a recipe only one side's bands craft) gets no step.
+		else for (const s of SIDES) if ((by[s] || []).length) one(by[s], s);
 	};
 	// A recipe taught by an item a vendor sells: bought on the trip before its first craft, and again before its
 	// use in a later section (the engine passes the section of the earlier buy once the skill is past it; #5299).
@@ -638,7 +735,7 @@ function routeGuide(name, data, opts = {}) {
 			step(band.make ? 'make' : 'craft', title, { tip, lines: [`  craft ${r.spell} x${band.count}`], extra: { band } });
 		} else step('craft', `${verb} ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
 		if (!band.make) {
-			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k), route) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice() });
+			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k), route) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice(), only: curOnly });
 			skill = Math.max(skill, band.to);
 			disenchantTo = null;
 		}
@@ -710,10 +807,21 @@ function routeGuide(name, data, opts = {}) {
 		return text.length + extra.length <= TIP_MAX ? text + extra : text;
 	};
 	// A list's vendor goods, bought at one stop before its first craft.
-	const vendorSteps = (list) => {
-		const need = new Map();
-		for (const b of list) for (const [k, n] of Object.entries(b.mats || {})) if (vendorOnly(k)) need.set(Number(k), (need.get(Number(k)) || 0) + n);
-		for (const [item, n] of need) step('buy', `Buy ${countOf(n, item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`] });
+	// Bands for some characters only (`only`) buy for those: one stop per set of characters, theirs.
+	// Every character's bands (no `only`) are bought with each set's when the sets cover every race: one stop each.
+	const vendorSteps = (all) => {
+		const was = curOnly;
+		const sets = [...new Set(all.map((b) => b.only || null))];
+		const covered = new Set(sets.filter(Boolean).flatMap(onlyRaces));
+		const merge = sets.includes(null) && sets.length > 1 && Object.keys(RACE_SIDE).every((r) => covered.has(r));
+		for (const only of merge ? sets.filter(Boolean) : sets) {
+			const list = all.filter((b) => (b.only || null) === only || (merge && !b.only));
+			curOnly = onlyJoin(was, only) || null;
+			const need = new Map();
+			for (const b of list) for (const [k, n] of Object.entries(b.mats || {})) if (vendorOnly(k)) need.set(Number(k), (need.get(Number(k)) || 0) + n);
+			for (const [item, n] of need) step('buy', `Buy ${countOf(n, item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`] });
+		}
+		curOnly = was;
 	};
 	// Disenchanting raises Enchanting too (players' recordings: a point for nearly every item below 20, fewer
 	// after, none from 60): the green items in the bags go first, so the crafts after it need fewer materials.
@@ -749,7 +857,7 @@ function routeGuide(name, data, opts = {}) {
 			}
 			const g = out2[out2.length - 1];
 			const a = gathered(b);
-			if (!parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && !x.disenchant && gathered(x) === a)) g.push(b);
+			if (!parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && !x.disenchant && gathered(x) === a && (x.only || null) === (b.only || null))) g.push(b);
 			else out2.push([...parts, b]);
 			parts = [];
 		}
@@ -897,6 +1005,7 @@ function routeGuide(name, data, opts = {}) {
 	// A list of bands in order, a section per group: the vendor goods, then per group its gets, the rank when it
 	// is due (after the first gets, so one trip to the trainer trains it and learns the recipe; Apprentice first),
 	// the learns, quests, stations and crafts.
+	let prevOnly = null; // the `only` of the last group written
 	const runList = (sec, list) => {
 		curSec = sec;
 		groups(list).forEach((g, i) => {
@@ -906,9 +1015,17 @@ function routeGuide(name, data, opts = {}) {
 			if (!trained.has(sec.rank) && sec.rank === 'Apprentice') trainStep(sec);
 			if (i === 0) vendorSteps(list);
 			if (g[0].disenchant) return disenchantStep(g[0]);
+			// A group of bands for some characters (`only`): its steps are theirs; a station steps' run starts again.
+			const only = g[0].only || null;
+			if (only !== prevOnly) lastKind = lastFocus = null;
+			prevOnly = curOnly = only;
 			getSteps(g);
+			// A rank is every character's.
+			curOnly = null;
 			if (!trained.has(sec.rank)) trainStep(sec, g[0]);
+			curOnly = only;
 			for (const b of g) bandSteps(b, sec);
+			curOnly = null;
 		});
 	};
 
@@ -1055,6 +1172,14 @@ function routeGuide(name, data, opts = {}) {
 		lastFocus = null;
 	}
 
+	// The route's choice of ways (`ways`), asked before anything else: a `way` goal per option, its label, icon and line,
+	// and how to switch, once (docs/GUIDE_FORMAT.md, "Ways").
+	if (route.ways) {
+		const c = route.ways;
+		const lines = c.options.map((o) => `  way ${o.way} "${o.label}"${o.item ? ` item ${o.item}` : ''} either -- ${o.gives}`);
+		if (c.note) lines.push(`  note "${c.note}"`);
+		step('choice', c.title, { lines });
+	}
 	for (const sec of route.sections) {
 		const plain = [];
 		for (const x of sec.route) {
@@ -1100,7 +1225,9 @@ function routeGuide(name, data, opts = {}) {
 				taughtAt.set(r.spell, { sec: sectionNo(), skill: from, lines });
 			}
 		});
-		const before = { learned: new Set(learned), done: new Set(done), maybe: new Set(maybe), stock: new Map(stock), level };
+		const before = { learned: new Set(learned), done: new Set(done), maybe: new Set(maybe), stock: new Map(stock), bought: new Set(bought), level };
+		// The ways of the route's choice: what each learned and bought; after the fork, what all of them did.
+		const picks = [];
 		const reset = (to, s) => {
 			to.clear();
 			for (const x of s) Array.isArray(x) ? to.set(x[0], x[1]) : to.add(x);
@@ -1118,6 +1245,19 @@ function routeGuide(name, data, opts = {}) {
 			// that lacks a subset says it already, and what is left must be one plan each (`when` has no "or").
 			const own = keys[i] || [];
 			let sets = [];
+			// A way of the route's choice (`ways`): the player's pick decides, never plans.
+			if (w.way !== undefined) {
+				reset(bought, before.bought);
+				when = [`way ${w.way}`];
+				afterLearn.clear();
+				if (i > 0) lastSection = null;
+				curWay = `${forks}:${i}`;
+				runList(sec, w.route);
+				doneSets.push(new Set(done));
+				picks.push({ learned: new Set(learned), bought: new Set(bought) });
+				if (i === 0) after = { learned: new Set(learned), stock: new Map(stock), level };
+				return;
+			}
 			for (let j = 0; j < i; j++) {
 				if (!keys[j]) continue;
 				const s = keys[j].filter((r) => !own.includes(r));
@@ -1151,6 +1291,10 @@ function routeGuide(name, data, opts = {}) {
 		reset(learned, after.learned);
 		reset(stock, after.stock);
 		level = after.level;
+		if (picks.length) {
+			reset(learned, [...picks[0].learned].filter((x) => picks.every((p) => p.learned.has(x))));
+			reset(bought, [...picks[0].bought].filter((x) => picks.every((p) => p.bought.has(x))));
+		}
 		lastSection = null;
 	}
 
@@ -1173,6 +1317,8 @@ function routeGuide(name, data, opts = {}) {
 		'category Professions',
 		'levels 5-60',
 		'zone Azeroth',
+		// What the guide menu's search finds it by beside its title (the way a player names it: "cooking meat").
+		...(route.keywords ? [`keywords ${route.keywords.join(', ')}`] : []),
 		'',
 		...(route.intro || []).flatMap((p, i) => [...(i ? ['#'] : []), ...comment(p)]),
 		'#',
@@ -1190,7 +1336,8 @@ function routeTable(route, recipes, itemName) {
 		if (b.disenchant) return `#${pad}  ${String(b.from).padStart(3)}-${String(b.to).padEnd(3)} disenchant green items (a point for nearly each)`;
 		const r = recipes.get(b.recipe || b.make);
 		const mats = Object.entries(b.mats).map(([k, n]) => `${n} ${itemName(k)}`).join(', ');
-		return b.make ? `#${pad}  make ${b.count} ${r.name}: ${mats}` : `#${pad}  ${String(b.from).padStart(3)}-${String(b.to).padEnd(3)} ${b.count} ${r.name}: ${mats}`;
+		const who = b.only ? ` (${b.only.replace(/,/g, ', ')})` : '';
+		return b.make ? `#${pad}  make ${b.count} ${r.name}: ${mats}` : `#${pad}  ${String(b.from).padStart(3)}-${String(b.to).padEnd(3)} ${b.count} ${r.name}${who}: ${mats}`;
 	};
 	for (const s of route.sections) {
 		lines.push(`# ${s.rank} (${s.from}-${s.to}), from level ${s.level}:`);
@@ -1198,7 +1345,7 @@ function routeTable(route, recipes, itemName) {
 			if (!x.fork) lines.push(band(x, ''));
 			else {
 				for (const w of x.ways) {
-					lines.push(`#   ${w.plans ? `with ${w.plans.map(itemName).join(' and ')}` : `${w.name} (no plans)`}:`);
+					lines.push(`#   ${w.way !== undefined ? w.name : w.plans ? `with ${w.plans.map(itemName).join(' and ')}` : `${w.name} (no plans)`}:`);
 					for (const b of w.route) lines.push(band(b, '  '));
 				}
 			}
@@ -1221,4 +1368,4 @@ function comment(text) {
 	return out;
 }
 
-module.exports = { loadRoute, checkRoute, routeGuide, stationPlaces, bandsOf, TIP_MAX, IMPERATIVE };
+module.exports = { loadRoute, checkRoute, routeGuide, stationPlaces, bandsOf, onlySides, onlyRaces, TIP_MAX, IMPERATIVE };
