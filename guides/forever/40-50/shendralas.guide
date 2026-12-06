@@ -61,7 +61,7 @@ step Fly to Shadowprey Village
   tip New in Forever: this guide follows what players did in Shen'dralas. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.
   tip Shen'dralas lies south of Desolace, through the Valley of Bones, and has no flight path of its own. Its quests are for levels 41-45. Coming from the Eastern Kingdoms, take the zeppelin to Orgrimmar first (from Grom'gol or the Undercity).
   zone Orgrimmar
-  goto 45.3,63.7 "Orgrimmar flight master"
+  goto 45.3,63.7 "Orgrimmar flight master" era
   fly "Shadowprey Village"
   zone Desolace
 
@@ -245,7 +245,7 @@ step Shadowprey Village
   only Horde
   zone Desolace
   tip Shen'dralas is done. Ride back north through the Valley of Bones and west along Desolace's southern edge to Shadowprey Village and fly to Orgrimmar: the next guide picks up there, with the Feralas guide's hand-ins. Keep your hearthstone (bound at Camp Mojache): the next guide uses it to get from Orgrimmar back to Camp Mojache.
-  goto 21.56,74.04 "Shadowprey Village flight master"
+  goto 21.56,74.04 "Shadowprey Village flight master" era
   fly "Orgrimmar"
   zone Orgrimmar
 
