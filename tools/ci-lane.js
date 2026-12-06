@@ -2,16 +2,17 @@
 'use strict';
 // CI lanes (.github/workflows/ci.yml and forge.yml, docs/CI.md "Lanes"): a pull request runs the checks for what it
 // changes. Each changed file falls in an area: documentation, a guide (with its compiled output), the addon's Lua,
-// data, Rust, a changelog fragment, a Node test file; anything else (the Node tools, the tests' helpers and
+// data, the addon's Rust tests, Rust, a changelog fragment, a Node test file; anything else (the Node tools, the tests' helpers and
 // fixtures, workflows, the apps) has none.
 //
 // ci.yml's Tests job takes one of four lanes:
 //   docs   documentation alone: the checks every tracked file gets (DOCS_TESTS: wording, names, SVGs)
 //   bot    the Discord bot alone (BOT_PATHS): DOCS_TESTS and the bot's own tests (tests/discord-*.test.js), nothing
 //          else; the bot is not shipped in the addon, so no guide, data or forge check has anything to say about it
-//   part   guides, Lua, data, fragments, test files and documentation only: forge from the cache, the Node tests
-//          the changes can break (tools/testsel.js's selection, a changed test file itself, plus DOCS_TESTS), the
-//          changelog and translation checks, and each area's own checks (AREAS below, `areas=` on the output)
+//   part   guides, Lua, data, the addon's Rust tests, fragments, test files and documentation only: forge from the
+//          cache, the Node tests the changes can break (tools/testsel.js's selection, a changed test file itself, plus
+//          DOCS_TESTS), the changelog and translation checks, and each area's own checks (AREAS below, `areas=` on the
+//          output)
 //   full   Rust, the Node tools, the tests' helpers and fixtures, workflows, anything unsure, every push: the whole
 //          Node suite and every check (a Rust change can change what forge's commands answer, which the Node tests
 //          check)
@@ -69,6 +70,9 @@ const AREAS = [
 	{ area: 'guides', re: /^(guides\/|experimental\/|forge\/seed\/|addon\/Polestar_Guides[^/]*\/|addon\/Polestar\/Experimental\/Guides\.lua$|addon\/Polestar_[a-z]{2}[A-Z]{2}\/Texts\.lua$)/ },
 	{ area: 'lua', re: /^(addon\/|tests\/lua\/)/ },
 	{ area: 'data', re: /^(data\/|forever-db\/)/ },
+	// forge-addontest's own tests (addontest, scenes): nothing forge builds or runs reads them (the forge cache key
+	// leaves them out), so the Node tests that read them (tools/testsel.js) are all they can break here.
+	{ area: 'addontest', re: /^rust\/crates\/forge-addontest\/tests\// },
 	{ area: 'rust', re: /^(rust\/|tests\/fixtures\/dsl\/)/ },
 	{ area: 'changes', re: /^changes\/[^/]+\.md$/ },
 	{ area: 'tests', re: /^tests\/[^/]+\.test\.js$/ },
