@@ -638,6 +638,12 @@ function Client.SellPrice(item)
 	return (select(11, C_Item.GetItemInfo(item)))
 end
 
+-- The item's link, nil while uncached.
+function Client.ItemLink(item)
+	if not (item and C_Item and C_Item.GetItemInfo) then return nil end
+	return (select(2, C_Item.GetItemInfo(item)))
+end
+
 function Client.ItemIDFromLink(link)
 	return link and tonumber(link:match("item:(%d+)")) or nil
 end

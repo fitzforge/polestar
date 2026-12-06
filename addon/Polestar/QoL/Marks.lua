@@ -13,6 +13,9 @@
 --   keep: never sold or deleted by Polestar, grey or not.
 -- An item a later step still needs (QoL.Kept, QoL/Keep.lua) is
 -- kept whatever its mark says.
+-- /polestar marks and the Show button under Junk and keep marks in the settings open the window listing them
+-- (Marks.Show; UI/Marks.lua), where each mark can be switched or taken off; /polestar marks clear junk, keep or
+-- all takes marks off.
 --
 -- Client: HandleModifiedItemClick, through Polestar.Hooks.ItemClick
 -- (Core/Hooks.lua); IsControlKeyDown, IsAltKeyDown, IsShiftKeyDown;
@@ -153,6 +156,58 @@ function Marks.TooltipLine(tooltip, link, id)
 		local text = key and format(L["Marked to keep (%s clears it)"], key) or L["Marked to keep"]
 		ns.Hooks.AddLine(tooltip, L["Polestar"], text, lr, lg, lb, r, g, b)
 	end
+end
+
+-- What this character marked: { junk = { { id, link, needed } }, keep = { { id, link } } }, each by item ID.
+-- link is nil while the item is not in the client's cache; needed: a junk mark a later step overrules
+-- (QoL.Kept), so the item is not sold or deleted yet.
+function Marks.List()
+	local junk, keep = {}, {}
+	local m = saved(false)
+	for id, mark in pairs(m or {}) do
+		if type(id) == "number" then
+			local link = QoL.Client.ItemLink(id)
+			if mark == "junk" then
+				junk[#junk + 1] = { id = id, link = link, needed = Marks.Protected(id) or nil }
+			elseif mark == "keep" then
+				keep[#keep + 1] = { id = id, link = link }
+			end
+		end
+	end
+	local function byId(a, b) return a.id < b.id end
+	table.sort(junk, byId)
+	table.sort(keep, byId)
+	return { junk = junk, keep = keep }
+end
+
+-- Takes the marks off: kind "junk" or "keep", or nil for every one. -> how many went
+function Marks.Clear(kind)
+	local ids = {}
+	for id, mark in pairs(saved(false) or {}) do
+		if type(id) == "number" and (not kind or mark == kind) then ids[#ids + 1] = id end
+	end
+	for _, id in ipairs(ids) do Marks.Set(id, nil) end
+	return #ids
+end
+
+-- The marks' window (UI/Marks.lua): junk first, then the items to keep, each switched or taken off there.
+function Marks.Show()
+	ns.Fire("SHOW_MARKS")
+end
+
+if ns.RegisterCommand then
+	ns.RegisterCommand("marks", function(rest)
+		local kind = (rest or ""):lower():match("^clear%s+(%a+)$")
+		if rest and rest:lower():match("^clear") then
+			if kind == "junk" or kind == "keep" or kind == "all" then
+				ns.Print(format(L["Cleared %d marks."], Marks.Clear(kind ~= "all" and kind or nil)))
+			else
+				ns.Print(L["Say which marks to clear: /polestar marks clear junk, keep or all."])
+			end
+			return
+		end
+		Marks.Show()
+	end, L["The items you marked as junk or to keep"], true)
 end
 
 local Hooks = ns.Hooks
