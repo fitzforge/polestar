@@ -92,7 +92,9 @@ fn run(script: &str) -> Vec<Value> {
 		before: WORLD.to_string(),
 		saved: Default::default(),
 		login: true,
-		script: format!("{CODEX_STUB}\nlocal GoTo = Polestar.GoTo\nlocal N = Polestar.Nav\nlocal nav = stub.nav\nlocal pc, px, py = Polestar.Compat.MapToWorld(1429, 43.8, 65.8)\nnav.place(px, py, pc)\n{script}"),
+		script: format!(
+			"{CODEX_STUB}\nlocal GoTo = Polestar.GoTo\nlocal N = Polestar.Nav\nlocal nav = stub.nav\nlocal pc, px, py = Polestar.Compat.MapToWorld(1429, 43.8, 65.8)\nnav.place(px, py, pc)\n{script}"
+		),
 	})
 }
 
