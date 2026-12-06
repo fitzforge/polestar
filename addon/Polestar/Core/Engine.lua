@@ -5872,7 +5872,31 @@ function Own.useHolds(s, g)
 	return true
 end
 
--- Whether a later goal of step s uses the item untied collect goal g gathers
+-- A guide's `use <item>` goals by item, in step and goal order ({ k, j }
+-- pairs), listed once per guide: the scan to a later step then costs only the
+-- steps that use the item, not every step after the gather (#4356).
+Own.useGoals = setmetatable({}, { __mode = "k" })
+function Own.useGoalsOf(item)
+	local byItem = Own.useGoals[guide.steps]
+	if not byItem then
+		byItem = {}
+		for k, step in ipairs(guide.steps) do
+			for j, later in ipairs(step.goals) do
+				if later.t == "use" and later.item then
+					local list = byItem[later.item]
+					if not list then list = {}; byItem[later.item] = list end
+					list[#list + 1] = { k, j }
+				end
+			end
+		end
+		Own.useGoals[guide.steps] = byItem
+	end
+	return byItem[item]
+end
+
+-- Whether a later goal of step s (or of a later applying step, #4356:
+-- Thunderhorn Water Well's Tender Strider Meat used on Kyle in Bloodhoof
+-- Village on the next step) uses the item untied collect goal g gathers
 -- (`use <item>`) and is done: the collect is then done too, so a quest whose
 -- work was the use, done before (Trial of the Lake's Shrine Bauble for a
 -- Druid who did the chain, #2099), never leaves the collect holding the step
@@ -5881,15 +5905,24 @@ end
 -- Powering the Pylons' pylons, the Pile of Pylon Parts' repair using them up,
 -- #4270) goes with the first use of that item after it.
 function Own.usedLaterDone(s, g, goal)
-	local goals = guide.steps[s].goals
-	local item = goal.spentBy or goal.item
-	for j = g + 1, #goals do
-		local later = goals[j]
-		if later.t == "use" and later.item == item and goalApplies(later) then
-			return goalDone(s, j, later) and true or false
+	local uses = Own.useGoalsOf(goal.spentBy or goal.item)
+	if not uses then return false end
+	local steps = guide.steps
+	local prev = Own.asking[s]
+	Own.asking[s] = true
+	local done = false
+	for _, at in ipairs(uses) do
+		local k, j = at[1], at[2]
+		if (k == s and j > g) or (k > s and stepApplies(steps[k])) then
+			local later = steps[k].goals[j]
+			if goalApplies(later) then
+				done = goalDone(k, j, later) and true or false
+				break
+			end
 		end
 	end
-	return false
+	Own.asking[s] = prev
+	return done
 end
 
 -- Whether a later goal of step s is for a quest that uses the item untied
@@ -13086,8 +13119,12 @@ end
 
 -- Whether the character `p` (level, faction) has outgrown guide g: Engine.OUTGROWN
 -- levels past its top; a Class guide Engine.CLASS_OUTGROWN past it, and only once
--- they know every spell it rewards (Compat.KnowsSpell). False with no top.
+-- they know every spell it rewards (Compat.KnowsSpell). False with no top, and for
+-- a guide that isn't about levels (only leveling and Class guides are): an item
+-- hunt such as the Cozy Sleeping Bag, a reputation or a collectible stays worth
+-- doing above its quests' levels (#4284).
 function Engine.Outgrown(g, p)
+	if g.category ~= nil and g.category ~= "Leveling" and g.category ~= "Class" then return false end
 	local _, top = Guides.Levels(g, p.faction)
 	if not top then return false end
 	local level = p.level or 1

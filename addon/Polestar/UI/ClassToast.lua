@@ -51,6 +51,12 @@ local f
 
 local function CC() return UI.ClassCard end
 local function window() return UI.GuideFrame and UI.GuideFrame.frame end
+-- Install up or due (UI/Welcome.lua): a card is kept as .current and shows
+-- once Install closes (WELCOME_CLOSED), never over it (#4738).
+local function installBusy()
+	local Wel = UI.Welcome
+	return Wel ~= nil and Wel.Busy ~= nil and Wel.Busy() or false
+end
 
 ---------------------------------------------------------------------------
 -- The card, on the guide window
@@ -596,7 +602,7 @@ local GAP = 4
 function CT.Place(animate)
 	local w = window()
 	if not (f and w and CT.current) then return end
-	if not w:IsShown() then
+	if not w:IsShown() or installBusy() then
 		f:Hide()
 		return
 	end
@@ -871,9 +877,21 @@ function CT.ShowCard(m)
 	local TS = looks()
 	local secs = m.hideAfter or (TS and tonumber(TS.Get("headsup", "seconds"))) or 0
 	if secs > 0 then
+		local held = false
 		local function expire()
 			if CT.current ~= m then return end
-			-- Held while the cursor is on it.
+			-- Held while the cursor is on it. Kept back by Install, it gets
+			-- its whole time again once it shows.
+			if installBusy() then
+				held = true
+				ns.After(1, expire)
+				return
+			end
+			if held then
+				held = false
+				ns.After(secs, expire)
+				return
+			end
 			if f:IsShown() and f.IsMouseOver and f:IsMouseOver() then
 				ns.After(5, expire)
 				return
@@ -1013,3 +1031,14 @@ function CT.Later()
 	if m and m.later and m.later.run then m.later.run(m) end
 	CT.Hide()
 end
+
+---------------------------------------------------------------------------
+-- Events
+---------------------------------------------------------------------------
+
+-- Install closed: the card it kept back shows now.
+ns.On("WELCOME_CLOSED", function()
+	if not (f and CT.current) or f:IsShown() then return end
+	CT.Place(true)
+	relayout()
+end)

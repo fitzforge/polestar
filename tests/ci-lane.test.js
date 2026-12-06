@@ -189,6 +189,39 @@ test("forge.yml's lane: Rust runs everything, the rest of its paths the Lua test
 	}
 });
 
+// The tests lane: a change whose Rust is only addontest's own tests (crates/forge-addontest/tests/) needs those tests'
+// format and Clippy and the addon's Lua tests, not the Rust suites, MSRV and wasm32. Any other Rust path beside them
+// (the crate's source or manifest, another crate, the lock file, a document the Rust tests read) is the full lane.
+test("forge.yml's tests lane: only addontest's own tests among the Rust, anything else Rust beside them runs everything", () => {
+	for (const files of [
+		['rust/crates/forge-addontest/tests/addontest/qol.rs'],
+		['rust/crates/forge-addontest/tests/addontest/main.rs', 'rust/crates/forge-addontest/tests/addontest/new-test.rs', 'addon/Polestar/QoL/Buttons.lua', 'changes/x.md'],
+		['rust/crates/forge-addontest/tests/scenes/fights.rs', 'guides/forever/horde/02-the-barrens.guide', 'tests/lua/stub.lua'],
+	]) {
+		const r = forgeLane(files);
+		assert.equal(r.forge, 'tests', `${files.join(', ')}: ${r.reasons.join('; ')}`);
+	}
+	for (const files of [
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-addontest/src/run.rs'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-addontest/Cargo.toml'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/Cargo.lock'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-guide/src/emit.rs'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'docs/forge/routes.md'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', '.github/workflows/forge.yml'],
+		['rust/crates/forge-addontest/testsuite.rs'],
+		['rust/crates/forge/tests/i18n_cli.rs'],
+	]) {
+		const r = forgeLane(files);
+		assert.equal(r.forge, 'run', `${files.join(', ')}: ${r.reasons.join('; ')}`);
+	}
+	const text = workflow('forge.yml');
+	const bin = /^ {2}addontest-bin:\n((?: {4}.*\n|\s*\n)*)/m.exec(text)[1];
+	assert.match(bin, /^ {6}- name: Format and Clippy \(the addon tests\)\n {8}if: needs\.lane\.outputs\.forge == 'tests'\n {8}run: \|\n {10}cargo fmt -p forge-addontest --check\n {10}cargo clippy -p forge-addontest --all-targets --profile quick --locked -- -D warnings\n/m, 'the tests lane lints the addon tests');
+	const check = /^ {2}check:\n((?: {4}.*\n|\s*\n)*)/m.exec(text)[1];
+	assert.match(check, /^ {12}tests\)\n {14}need "Addon tests build[^"]*" "\$BIN"\n {14}need "Addon tests" "\$ADDON"\n/m, 'the check waits for the addon tests build (with the lint) and the addon tests');
+	for (const name of ['rust', 'msrv', 'wasm']) assert.match(new RegExp(`^ {2}${name}:\\n((?: {4}.*\\n|\\s*\\n)*)`, 'm').exec(text)[1], /^ {4}if: needs\.lane\.outputs\.forge == 'run'$/m, `${name}: the run lane only`);
+});
+
 test("forge.yml's Format, lints, tests: reports on every pull request, the base's lane decides, each job runs in its lane", () => {
 	const text = workflow('forge.yml');
 	assert.match(text, /^ {2}pull_request:\s*$/m, 'every pull request starts forge.yml');
@@ -202,7 +235,7 @@ test("forge.yml's Format, lints, tests: reports on every pull request, the base'
 	for (const name of ['rust', 'addontest']) assert.match(check, new RegExp(`needs\\.${name}\\.result`), `the check reads ${name}'s result`);
 	assert.equal(jobSteps(text, 'check').length, 1, 'the check checks out and runs nothing');
 	for (const name of ['rust', 'msrv', 'wasm']) assert.match(job(name), /^ {4}if: needs\.lane\.outputs\.forge == 'run'$/m, `${name} runs in the run lane only`);
-	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon'$/m);
+	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon' \|\| needs\.lane\.outputs\.forge == 'tests'$/m);
 	assert.match(job('addontest'), /^ {4}needs: \[lane, addontest-bin\]$/m);
 	assert.match(job('rust'), /--exclude forge-addontest/, 'the Rust suites leave the Lua tests to the addontest jobs');
 });
@@ -285,7 +318,7 @@ test('every check next requires reports for a merge group, from a workflow that 
 	const mq = workflow('merge-queue.yml');
 	assert.match(mq, /^on:\n {2}merge_group:\n\n/m, 'merge-queue.yml starts on merge groups only');
 	assert.doesNotMatch(mq, /actions\/checkout|uses:/, 'merge-queue.yml runs no code from the repository');
-	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push'$/m, 'the release builds run on pushes only, not for merge groups');
+	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push' && github\.ref != 'refs\/heads\/next'$/m, 'the release builds run on pushes to main and tags only: not for merge groups, nor on next, where each merge waited hours for a macOS runner');
 });
 
 // A guide edited without `forge i18n guides sync` leaves stale translations; on the public data a text can read
