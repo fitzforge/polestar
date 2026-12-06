@@ -175,3 +175,18 @@ emit({ n = n, diffs = #diff, diff = table.concat(diff, ", "):sub(1, 300), strays
 		assert.equal(out.strays, 0, `${faction}: guides left read in by the index: ${out.stray}`);
 	}
 });
+
+test('a quest in many guides shows four of them and "+N more", so the tooltip stays on the screen', () => {
+	const out = run(`for i = 1, 5 do
+	Polestar.RegisterGuide({ id = "test/many" .. i, pack = "test", title = "Many " .. i, minLevel = 10 + i, maxLevel = 12 + i,
+		steps = { { goals = { { t = "accept", quest = 100, title = "Pre-quest" } } } } })
+end
+QG.BuildNow()
+GameTooltip:SetOwner(UIParent, "ANCHOR_RIGHT")
+QG.AddLines(GameTooltip, 100)
+emit({ lines = GameTooltip.lines, total = #QG.For(100) })`);
+	assert.equal(out.total, 7);
+	const at = out.lines.indexOf('Polestar guides');
+	assert.equal(out.lines.length - at - 1, 4 * 2 + 1, out.lines.join('\n'));
+	assert.equal(out.lines[out.lines.length - 1], '+3 more');
+});

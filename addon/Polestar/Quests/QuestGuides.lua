@@ -44,7 +44,7 @@ local ADDON, ns = ...
 
 local L = ns.L
 local readable = ns.Compat.Readable
-local type, pairs, ipairs, select, format, max = type, pairs, ipairs, select, string.format, math.max
+local type, pairs, ipairs, select, format, max, min = type, pairs, ipairs, select, string.format, math.max, math.min
 
 local QG = {}
 ns.QuestGuides = QG
@@ -268,6 +268,9 @@ end
 
 -- Keep the roles under the guide's name so they don't widen the tooltip.
 -- Open guides come first, marked and in the accent; the others are muted.
+-- Two lines a guide, so at most TIP_GUIDES of them and "+N more": a quest
+-- in many guides must not make the tooltip taller than the screen.
+local TIP_GUIDES = 4
 function QG.AddLines(tip, q)
 	if not (enabled and tip) then return false end
 	local list = QG.For(q)
@@ -278,7 +281,9 @@ function QG.AddLines(tip, q)
 	local mr, mg, mb = T.Color("textMuted")
 	tip:AddLine(" ")
 	tip:AddLine(L["Polestar guides"], ar, ag, ab)
-	for _, e in ipairs(shown(list)) do
+	local rows = shown(list)
+	for i = 1, min(#rows, TIP_GUIDES) do
+		local e = rows[i]
 		local roles = "  " .. rolesText(e.roles)
 		if e.open then
 			tip:AddLine(markTexture(ar, ag, ab) .. " " .. e.label, ar, ag, ab, true)
@@ -288,6 +293,7 @@ function QG.AddLines(tip, q)
 			tip:AddLine(roles, mr, mg, mb, true)
 		end
 	end
+	if #rows > TIP_GUIDES then tip:AddLine(format(L["+%d more"], #rows - TIP_GUIDES), mr, mg, mb) end
 	return true
 end
 
