@@ -1825,6 +1825,9 @@
 		] },
 		"4124": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-direct.rs", "test": "t_4124_without_news_for_fizzle_zameks_distraction_is_passed_with_keeping_pace" }
+		] },
+		"5420": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "every accept of The Engraved Ring names High Executor Hadrec, who gives it (#5420)" }
 		] }
 	},
 	"seedDrift": {
