@@ -69,18 +69,24 @@ local function step(w)
 	local level, seen, out = w.level, w.seen, w.out
 	local plan = Dungeons.PickupPlan(d.key)
 	for _, t in ipairs(plan and plan.take or {}) do
-		-- The first open quest of its chain, else the planned quest itself.
-		local id, rec, giver, first
+		-- The first open quest of its chain, else the planned quest itself. A prerequisite still in the log (not
+		-- ready to hand in) is the chain's next work, not a pick-up: nothing is taken until it is done (#5403: The
+		-- Final Tablets offered while The Lost Tablets of Mosh'aru was open).
+		local id, rec, giver, first, busy
 		for _, r in ipairs(t.pre or {}) do
 			if open(r.id) then
 				first = r
+				break
+			end
+			if ns.Compat.IsOnQuest(r.id) and not ns.Compat.IsQuestReadyForTurnIn(r.id) then
+				busy = true
 				break
 			end
 		end
 		if first then
 			id, rec = first.id, first
 			if Dungeons.PreDone(first) then giver = Dungeons.Giver({ id = id }, w.from, first) end
-		else
+		elseif not busy then
 			id, rec, giver = t.quest.id, t.rec, t.giver
 		end
 		local lowest = (rec and rec.minLevel) or (not first and t.quest.minLevel) or 1
