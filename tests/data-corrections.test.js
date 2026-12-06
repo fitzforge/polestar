@@ -921,6 +921,14 @@ test('elites players only ever saw neutral are neutral to both sides, so no obje
 	}
 });
 
+// #5405: The Fate of a Loved One (94897) on Zephras Isle read "Kill Resaan Nimbuswalker for Resaan's Heirloom".
+// The reporter found Resaan a dead body the player interacts with; his faction template (35) is the one Ealaane
+// Nimbuswalker, who gives the quest to both factions, has. The compiled collect goal carried no side for him, and a
+// collect goal from an NPC with no side reads as a kill.
+test("Resaan Nimbuswalker is friendly to both sides, so Resaan's Heirloom is collected from him, not killed for (#5405)", () => {
+	assert.equal(corrections.npcs[259013]?.set?.faction, 'AH');
+});
+
 // #3028: Test of Lore's only line is to answer Braug Dimspirit's question, and a wrong answer teleports you to Camp
 // Taurajo; the Scarlet Monastery pick-up guide never said the answer. The mechanics record is the Codex's `how`, the
 // note Lookup shows on the step.
