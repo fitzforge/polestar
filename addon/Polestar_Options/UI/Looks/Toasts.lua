@@ -516,7 +516,7 @@ for _, c in ipairs({
 	{ kind = "toggle", key = "ui.classCardSound", label = L["Card chime"],
 		disabled = function() return not (UI.ClassCard and UI.ClassCard.GameSoundOn()) end,
 		search = "sound, chime, audio, class quest, heads up, heads-up card, dungeon card",
-		help = L["A short chime when a heads-up card shows on the guide window (a dungeon opening up, auction house buys, a newer Polestar) and the first time a class quest chain's card shows. Off while the game's sound effects are off."] },
+		help = L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] },
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
 

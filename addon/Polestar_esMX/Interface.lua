@@ -5518,7 +5518,7 @@ L["Transport"] = "Transporte"
 L["Transport sound"] = "Sonido de transporte"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "La alerta de raro, el aviso de transporte, la tarjeta de aviso y la tarjeta de misión de clase: su tamaño, aspecto, movimiento, sonido y tiempo en pantalla."
 -- L["Card chime"] = ""
--- L["A short chime when a heads-up card shows on the guide window (a dungeon opening up, auction house buys, a newer Polestar) and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = ""
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = ""
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Rastreador de calabozos"
