@@ -15955,15 +15955,19 @@ function Own.stepView(i)
 	-- collect, saying the item starts the quest (UI.ReadingGoal). After that,
 	-- or once the quest is taken or out of reach, the accept's own row ("in
 	-- your bags, right-click it"). The other goal is `folded`: not a row of
-	-- its own. Statuses and verbs stay as they are.
+	-- its own. An open item-started accept with no folded collect carries
+	-- `starter = { item, held = true }` while the item is in the bags (#4967).
+	-- Statuses and verbs stay as they are.
 	for a, av in ipairs(goals) do
 		local ag = step.goals[a]
 		if ag.t == "accept" and ag.item and not ag.npc and not ag.object and av.status ~= "na" then
+			local matched = false
 			for c = a - 1, 1, -1 do
 				local cg = step.goals[c]
 				if cg.t == "collect" and cg.item == ag.item and not cg.quest then
 					local cv = goals[c]
 					if cv.status ~= "na" and groupOf[c] == groupOf[a] then
+						matched = true
 						local starter = { item = ns.Names.Item(ag.item) or ag.itemName or cg.itemName, source = cv.source, note = cv.note }
 						local open = av.status ~= "done" and av.status ~= "skipped"
 						if open and cv.status ~= "done" and cv.status ~= "skipped" then
@@ -15977,6 +15981,9 @@ function Own.stepView(i)
 					end
 					break
 				end
+			end
+			if not matched and av.status ~= "done" and av.status ~= "skipped" and (Compat().GetItemCount(ag.item) or 0) > 0 then
+				av.starter = { item = ns.Names.Item(ag.item) or ag.itemName, held = true }
 			end
 		end
 	end
