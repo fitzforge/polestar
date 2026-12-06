@@ -1529,6 +1529,7 @@ Polestar.Hooks.AddLine(tooltip, left, right?, r, g, b, rr, rg, rb)
 
 Polestar.BagSlots.Painter(owner, fn(button, view, itemID, link))  -- view "client" or "ellesmere"; one painter per owner, in registration order through SafeCall
 Polestar.BagSlots.Widget(owner, id, label, show, make, corner)  -- show(details) -> bool, make(button) -> region; Baganator and BagSmith, registered once each
+Polestar.BagSlots.Paint(button, bag, slot, link)  -- another addon's bag button as it fills it (Polestar.API.PaintBagButton): every painter, view "client"; kept weakly and repainted by Redraw while shown
 Polestar.BagSlots.Redraw(owner)  -- that owner's shown client slots and active corner widgets; EllesmereUI's shown slots with every painter
 
 Polestar.Search.Query(text, opts) -> results, counts, more   -- opts = { kinds, limit = 60, perKind, offset, subtitles = false }

@@ -17,6 +17,11 @@
 --       Polestar's own bag marks and item guards go by). For a bag, vendor
 --       or auction addon to ask before the player parts with the item.
 --       false also while the quest database is not there to say.
+--   API.PaintBagButton(button, bag, slot, link)
+--       Polestar's marks for the item in a bag slot, on another addon's
+--       item button (Core/BagSlots.lua, Slots.Paint): called by a bag
+--       window Polestar has no hook or extension point for, each time it
+--       fills or empties the button.
 
 local ADDON, ns = ...
 
@@ -32,4 +37,10 @@ function API.IsItemNeeded(itemID)
 	local Q = ns.QuestDB
 	if type(itemID) ~= "number" or not (Q and Q.IsItemNeeded) then return false end
 	return Q.IsItemNeeded(itemID) and true or false
+end
+
+function API.PaintBagButton(button, bag, slot, link)
+	local Slots = ns.BagSlots
+	if type(button) ~= "table" or not (Slots and Slots.Paint) then return end
+	Slots.Paint(button, bag, slot, link)
 end
