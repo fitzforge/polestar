@@ -158,7 +158,7 @@ function Handins.Start()
 		refine()
 		ns.Fire("SHOW_FRAME")
 	elseif reason == "tabs" then
-		ns.Print(L["Six tabs is the limit. Close one to open another."])
+		ns.Print(L["Could not open a new tab."])
 	elseif reason == "combat" then
 		ns.Print(L["Wait until combat ends to load the quest data."])
 	else

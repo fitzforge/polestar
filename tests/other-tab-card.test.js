@@ -70,6 +70,50 @@ emit({ before = before, active = active() })`);
 	assert.equal(out.active, 'test/side');
 });
 
+test('a late tab processes quest progress during a burst and offers its nearby step', () => {
+	const out = run(`
+for i, tab in ipairs(E.GetTabs()) do
+	if tab.guideId == "test/side" then E.CloseTab(i) break end
+end
+for i = 1, 10 do
+	local id = "test/far" .. i
+	assert(Polestar.RegisterGuide({ id = id, pack = "test", title = "Far " .. i,
+		steps = { { goals = { { t = "goto", map = 1429, x = 25, y = 90, r = 5 } } } } }))
+	assert(E.OpenTab(id, false))
+end
+assert(Polestar.RegisterGuide({ id = "test/late", pack = "test", title = "Late guide", steps = {
+	{ goals = { { t = "kill", quest = 3002, oi = 1, target = "Wolf", map = 1429, x = 70, y = 50 } } },
+	{ goals = { { t = "turnin", quest = 3002, title = "Wolf quest", npc = 502, map = 1429, x = 50, y = 50 } } },
+} }))
+w.accept(3002, { { 1 } })
+local index = E.OpenTab("test/late", false)
+draw()
+assert(index == 12 and active() == "test/main" and E.TabLiveSteps()[index].live == 1)
+
+stub.inCombat = true
+stub.fire("PLAYER_REGEN_DISABLED")
+w.progress(3002, 1, 1)
+stub.advance(0.5)
+local inCombat = E.TabLiveSteps()[index].live
+stub.inCombat = false
+stub.fire("PLAYER_REGEN_ENABLED")
+
+-- A quest or bag event can queue a new evaluation before the later tabs
+-- have had a turn. Keep the updates coming until the card makes a scan.
+at(25)
+for _ = 1, 40 do
+	E.RequestUpdate()
+	stub.advance(0.05)
+end
+OT.Check()
+local r = { inCombat = inCombat, step = E.TabLiveSteps()[index].live, active = active(),
+	waypoint = E.GetWaypoint().x, card = shown() and OT.Shown().index or false }
+if shown() then stub.RunScript(OT.Frame(), "OnClick", "LeftButton") end
+r.selected = active()
+emit(r)`);
+	assert.deepEqual(out, { inCombat: 1, step: 2, active: 'test/main', waypoint: 10, card: 12, selected: 'test/late' });
+});
+
 test('the setting off hides it', () => {
 	const out = run(`
 at(25) draw()

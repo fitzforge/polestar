@@ -510,7 +510,7 @@ function LK.Guide(i)
 		return gid
 	end
 	if reason == "tabs" then
-		setStatus(L["Six tabs is the limit. Close one to open another."])
+		setStatus(L["Could not open a new tab."])
 	elseif reason == "mount" then
 		setStatus(MOUNT_NOTE)
 	else

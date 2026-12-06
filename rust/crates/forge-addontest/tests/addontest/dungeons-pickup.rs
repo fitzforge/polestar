@@ -2521,8 +2521,8 @@ emit({ page = { d.entrance.map, d.entrance.x, d.entrance.y }, arrow = { D.Entran
 }
 
 // #1328: with six tabs open, a Dungeons guide (Lookup.Guide) used to take the active tab's place, often the
-// leveling guide, though its buttons say it opens in a new tab and every caller has a "Six tabs is the limit"
-// line for this. It is refused now and no tab changes; a hand-in still takes the tab of a pick-up guide at its
+// leveling guide, though its buttons say it opens in a new tab. It now opens a seventh tab;
+// a hand-in still takes the tab of a pick-up guide at its
 // last step, whichever tab is active.
 const SIX_TABS: &str = r#"
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
@@ -2536,7 +2536,7 @@ while #E.GetTabs() > 0 do E.CloseTab(1) end
 #[test]
 fn with_six_tabs_open_a_dungeon_guide_never_takes_the_active_tab_a_hand_in_still_takes_the_finished_pick_up_s_tab() {
 	let pack = default_pack();
-	let refused = run(
+	let opened = run(
 		&pack,
 		&(SIX_TABS.to_string()
 			+ &k(r#"
@@ -2547,7 +2547,7 @@ emit({ id = id or false, why = why or false, tabs = tabIds(), active = E.GetGuid
 		Opts::default(),
 	)
 	.remove(0);
-	assert_eq!(refused, json!({ "id": false, "why": "tabs", "tabs": ["test/f1", "test/f2", "test/f3", "test/f4", "test/f5", "test/f6"], "active": "test/f1" }));
+	assert_eq!(opened, json!({ "id": "lookup/pickup/shadowfang-keep", "why": false, "tabs": ["test/f1", "test/f2", "test/f3", "test/f4", "test/f5", "test/f6", "lookup/pickup/shadowfang-keep"], "active": "lookup/pickup/shadowfang-keep" }));
 
 	let opts = Opts { done: vec![1098, 1740, 1011, 1014], log: vec![], ready: vec![1013], ..Default::default() };
 	let handed = run(

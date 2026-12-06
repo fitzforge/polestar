@@ -37,7 +37,7 @@ local function add(root, id)
 		root:CreateButton(L["Polestar"] .. ": " .. L["Start quest guide"], function()
 			local guide, reason = ns.Lookup.Guide("quest", id)
 			if guide then return end
-			if reason == "tabs" then ns.Print(L["Six tabs is the limit. Close one to open another."]) end
+			if reason == "tabs" then ns.Print(L["Could not open a new tab."]) end
 			UI.Picker.ShowQuest(id)
 		end)
 	end

@@ -1,7 +1,7 @@
 //! The guide window's tab styles (addon/Polestar/UI/GuideFrameTabStyles.lua and addon/Polestar/UI/TabStyles,
 //! guideWindow.tabStyle): each of
 //! underline, switcher, edge and strip draws its own tabs and hides the others, a change of style reaches the
-//! live window at once and back, six tabs is the limit in every style, and none has a × to hide the window (nor has
+//! live window at once and back, extra tabs are reachable in every style, and none has a × to hide the window (nor has
 //! "…" since #3073: `/polestar show` was the only way back from a window hidden from its own menu).
 //! Against the real Core + Theme + UI manifests and the fake Engine (tests/lua/stub_ui.lua).
 
@@ -16,8 +16,6 @@ local nav = P.nav
 local W = Polestar.Widgets
 local STYLES = { "underline", "switcher", "edge", "strip" }
 local THREE = { { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 } }
-local SIX = { { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 },
-	{ uistub.elwynn, 4 }, { uistub.tailoring, 3 }, { uistub.stormwindRep, 3 } }
 local function style(s)
 	Polestar.Set("guideWindow.tabStyle", s)
 	stub.advance(1)
@@ -168,40 +166,63 @@ fn a_change_of_style_reaches_the_live_window_and_back() {
 }
 
 #[test]
-fn six_tabs_is_the_limit_in_every_style() {
+fn extra_tabs_are_reachable_in_every_style_and_selection_uses_the_real_index() {
 	let out = run(r#"
+		local list = {}
+		for i = 1, 24 do list[i] = THREE[(i - 1) % #THREE + 1] end
+		uistub.openTabs(list, 20)
+		stub.advance(1)
 		local out = {}
-		for _, list in ipairs({ THREE, SIX }) do
-			uistub.openTabs(list, 1)
-			stub.advance(1)
-			local r = {}
-			style("underline")
-			r.underline = { P.strip.Add.psTip, P.strip.Add:IsEnabled() and true or false }
-			style("edge")
-			r.edge = { P.tabEdge.Add.psTip, P.tabEdge.Add:IsEnabled() and true or false, count(P.tabEdge.tabs) }
-			style("strip")
-			r.strip = { P.tabSide.Add.psTip, P.tabSide.Add:IsEnabled() and true or false, count(P.tabSide.tabs) }
-			style("switcher")
-			local add
-			for _, it in ipairs(switcherMenu()) do if it.icon == "plus" then add = it end end
-			r.switcher = { add and add.tip or false, add and not add.disabled or false, P.tabSwitch.Badge.Text:GetText() }
+		for _, test in ipairs({ { "underline" }, { "underline", true }, { "edge" }, { "strip" }, { "switcher" } }) do
+			local name, compact = test[1], test[2]
+			Polestar.Set("ui.compact", compact or false)
+			style(name)
+			local part = name == "underline" and P.strip or name == "edge" and P.tabEdge or P.tabSide
+			local tabs = name == "underline" and GF.tabs or part.tabs
+			local trigger = name == "switcher" and P.tabSwitch or part.Overflow
+			local items
+			local show = W.ShowMenu
+			W.ShowMenu = function(_, list) items = list end
+			if trigger then trigger:GetScript("OnClick")(trigger, "LeftButton") end
+			W.ShowMenu = show
+			local choices, selected, add = {}, nil, false
+			for _, it in ipairs(items or {}) do
+				if it.icon == "plus" then add = not it.disabled
+				elseif not it.heading and not it.separator then
+					choices[#choices + 1] = it
+					if it.checked or it.marked then selected = #choices end
+				end
+			end
+			local r = { overflow = visible(trigger), choices = #choices, selected = selected, add = add }
+			if name ~= "switcher" then
+				r.shown = count(tabs)
+				r.add = r.add and part.Add:IsEnabled() and visible(part.Add)
+				for _, b in ipairs(tabs) do
+					if b:IsVisible() and b.psActive then r.active = b.psIndex end
+				end
+			else
+				r.active = P.tabSwitch.psIndex
+				r.badge = P.tabSwitch.Badge.Text:GetText()
+			end
+			if choices[24] then choices[24].onClick() end
+			r.clicked = uistub.calls[#uistub.calls]
 			out[#out + 1] = r
+			uistub.openTabs(list, 20)
+			stub.advance(1)
 		end
 		emit(out)"#);
-	let three = &out[0];
-	let six = &out[1];
-	for s in ["edge", "strip"] {
-		assert_eq!(three[s][0], "Open a guide in a new tab", "{s}: room for more");
-		assert_eq!(three[s][1], true);
-		assert_eq!(six[s][0], "Six tabs is the limit", "{s}: full at six");
-		assert_eq!(six[s][1], false, "{s}: + is off at six");
-		assert_eq!(six[s][2], 6, "{s}: all six drawn");
+	for r in out.as_array().unwrap() {
+		assert_eq!(r["overflow"], true, "{r}");
+		assert_eq!(r["choices"], 24, "{r}");
+		assert_eq!(r["selected"], 20, "{r}");
+		assert_eq!(r["active"], 20, "{r}");
+		assert_eq!(r["add"], true, "{r}");
+		assert_eq!(r["clicked"], json!(["SelectTab", 24]), "{r}");
+		if let Some(shown) = r["shown"].as_u64() {
+			assert!((1..24).contains(&shown), "{r}");
+		}
 	}
-	assert_eq!(three["underline"][0], "Open a guide in a new tab");
-	assert_eq!(six["underline"][0], "Six tabs is the limit");
-	assert_eq!(six["underline"][1], false, "underline: + is off at six");
-	assert_eq!(three["switcher"], json!([false, true, "3"]), "switcher: the menu's new-tab item is on below six");
-	assert_eq!(six["switcher"], json!(["Six tabs is the limit", false, "6"]), "switcher: off at six, with the limit's tip");
+	assert_eq!(out[4]["badge"], "24");
 }
 
 // No style has a × to hide the window, and "…" has no Hide window in any style (#3073: a window hidden from its own
@@ -514,11 +535,16 @@ fn transparent_keeps_the_bar_while_the_cursor_is_on_tabs_outside_the_window() {
 		stub.advance(0.5)
 		out.edgeRest = { title = nav.Title:GetAlpha(), tabs = e:GetAlpha(), hovering = GF.IsHovering() }
 		away()
+		local many = {}
+		for i = 1, 24 do many[i] = THREE[(i - 1) % #THREE + 1] end
+		uistub.openTabs(many, 1)
+		stub.advance(1)
+		out.edgeOverflow = hover(e.Overflow, { e.Overflow, e }, e)
 		Polestar.Set("ui.style", "standard")
 		emit(out)"#);
 	let on = json!({ "title": 1, "tabs": 1, "hovering": true });
 	let off = json!({ "title": 0, "tabs": 0, "hovering": false });
-	for k in ["sideTab", "sideAdd", "edgeTab", "edgeAdd"] {
+	for k in ["sideTab", "sideAdd", "edgeTab", "edgeAdd", "edgeOverflow"] {
 		assert_eq!(out[k]["on"], on, "{k}: the title and tabs stay while the cursor is on it");
 		assert_eq!(out[k]["off"], off, "{k}: they fade once the cursor leaves");
 	}

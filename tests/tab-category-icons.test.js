@@ -11,7 +11,7 @@ w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top 
 w.moveTo(1429, 48, 42)
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.Set("behavior.suggestFrom", "test")
-local cats = { "Class", "Collectibles", "Lookup", "Leveling" } -- six tabs at most (Engine.MAX_TABS)
+local cats = { "Class", "Collectibles", "Lookup", "Leveling" }
 for i, c in ipairs(cats) do
 	Polestar.RegisterGuide({ id = "test/g" .. i, pack = "test", title = "Guide " .. c, category = c, minLevel = 1, maxLevel = 20,
 		steps = { { goals = { { t = "accept", quest = 7 + i, title = "Quest " .. i } } } } })
@@ -34,11 +34,14 @@ local GF = Polestar.UI.GuideFrame
 local UI = Polestar.UI
 local function draw() GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1) end
 local function icons()
-	draw()
 	local out = {}
-	for _, b in ipairs(GF.tabs or {}) do
-		local t = b:IsShown() and b.psIndex and (E.GetTabs() or {})[b.psIndex]
-		if t then out[t.guideId] = (b.Icon:GetTexture() or ""):match("([%w%-]+)$") or "" end
+	for i = 1, #E.GetTabs() do
+		E.SelectTab(i)
+		draw()
+		for _, b in ipairs(GF.tabs or {}) do
+			local t = b:IsShown() and b.psIndex and (E.GetTabs() or {})[b.psIndex]
+			if t then out[t.guideId] = (b.Icon:GetTexture() or ""):match("([%w%-]+)$") or "" end
+		end
 	end
 	return out
 end
