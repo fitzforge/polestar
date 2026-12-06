@@ -21,7 +21,7 @@ const { INSTRUCTION } = require('../tools/lib/professions/tips');
 
 // The guides a route builds: the crafting guide and the paired guide on top of it, and the gathering guides
 // (routes/<profession>.json with `"kind": "gathering"`, gathering/steps.js).
-const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'alchemy', 'herbalism-alchemy', 'tailoring', 'leatherworking', 'skinning-leatherworking', 'tailoring-enchanting', 'enchanting', 'engineering', 'mining-engineering', 'first-aid', 'cooking', 'mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'];
+const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'alchemy', 'herbalism-alchemy', 'tailoring', 'leatherworking', 'skinning-leatherworking', 'skinning-cooking', 'tailoring-enchanting', 'enchanting', 'engineering', 'mining-engineering', 'first-aid', 'cooking', 'mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'];
 const slugOf = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // The profession a routed guide levels by its route: the crafting one of a pair (its file name ends with it).
 const profOf = (d, name) => Object.values(d.professions).find((p) => p && p.recipes && name.endsWith(slugOf(p.name)) && (p.kind !== 'secondary' || name === slugOf(p.name)));
@@ -200,9 +200,10 @@ test('every step says what, where, how many and when it is done, on its own', ()
 	// A specialisation's row leads to its giver (`spec … npc`).
 	const placed = (g) => /^(train|buy|auction|turnin|accept|complete|vendor|spec)$/.test(g.verb) || (g.verb === 'learn') || (g.verb === 'goto') || (g.verb === 'collect' && /\b(gather|nearest)\b|@/.test(g.rest)) || (g.verb === 'skill');
 	// Goals that may sit anywhere: a craft (its station step comes before when it needs one), a level, a task,
-	// a skill, and what is done on the spot (equip the pole, put a lure on it, turn tracking on).
+	// a skill, and what is done on the spot (equip the pole, put a lure on it, turn tracking on, pick a way of the
+	// guide's choice).
 	// A recipe item used from the bags ("Use Recipe: X") needs no place: the buy step before it led to the seller.
-	const anywhere = (g) => /^(craft|level|task|skill|equip|use|cast)$/.test(g.verb);
+	const anywhere = (g) => /^(craft|level|task|skill|equip|use|cast|way)$/.test(g.verb);
 	// A craft until a skill says its count in the title ("Craft 30 Rough Sharpening Stones until 25", "Cook 55 Brilliant
 	// Smallfish until 50").
 	const counted = (g, s) => (g.verb === 'craft' && /\buntil \d+/.test(g.rest) ? /^(Craft|Cook) \d+ /.test(s.title) : !/^(buy|auction|collect|craft)$/.test(g.verb) || /\bx\d+\b/.test(g.rest));
@@ -501,7 +502,7 @@ test('pair gathering rows name what is gathered: the herbs, ore or beasts of the
 // get step offers no choice for them and the Shopping list holds only what is really bought. A crafting-only
 // guide still offers the Auction House beside the gathering.
 test('gathering and paired guides never offer to buy what their gathering profession gathers; crafting guides still do', () => {
-	const GATHERS = { mining: 'Mining', herbalism: 'Herbalism', skinning: 'Skinning', fishing: 'Fishing', 'mining-blacksmithing': 'Mining', 'mining-engineering': 'Mining', 'herbalism-alchemy': 'Herbalism', 'skinning-leatherworking': 'Skinning', 'fishing-cooking': 'Fishing' };
+	const GATHERS = { mining: 'Mining', herbalism: 'Herbalism', skinning: 'Skinning', fishing: 'Fishing', 'mining-blacksmithing': 'Mining', 'mining-engineering': 'Mining', 'herbalism-alchemy': 'Herbalism', 'skinning-leatherworking': 'Skinning', 'skinning-cooking': 'Skinning', 'fishing-cooking': 'Fishing' };
 	for (const [name, prof] of Object.entries(GATHERS).filter(([n]) => exists(n))) {
 		const text = read(name);
 		// Gathered: what a step gathers in its areas or loops (a rare find with none, Silver Ore, stays a buy).

@@ -181,6 +181,7 @@ A step must contain at least one goal.
 | `skill` | `<Profession> <N>` | Reach skill rank N (`Alchemy`, `Blacksmithing`, `Enchanting`, `Engineering`, `Herbalism`, `Leatherworking`, `Mining`, `Skinning`, `Tailoring`, `Cooking`, `Fishing`, `First Aid`, quoted when multi-word). With `nearest`, the step's `goto` points are the places to do it and the arrow leads to the one nearest the player (see Smart targets): `skill Fishing 50 nearest` beside a `goto` on each starting area's shore. |
 | `learn` | `<spellId> ["Name"]` | Learn a recipe or spell (trainer or recipe item); name from `professions.json`, else, for a spell a skill line teaches (a class spell, a talent; a profession's recipe still needs `professions.json`), from the client's spell tables of the data's build. A trainer-taught spell points at every trainer of its rank (a smart target; `npc <id>` fixes one, `npc <id>,<id>,…` names the trainers who teach it, of either faction, and the arrow takes the nearest of the character's); `learn <spellId> nearest` for a recipe sold by vendors sends the player to the closest own-faction vendor of the recipe item. |
 | `spec` | `<spellId> ["Name"]` | Pick a profession specialisation: Armorsmith 9788 or Weaponsmith 9787; Master Axesmith 17041, Hammersmith 17040 or Swordsmith 17039; Gnomish Engineer 20219 or Goblin Engineer 20222; Dragonscale 10656, Elemental 10658 or Tribal Leatherworking 10660 (any other spell is an error). Done once the character knows that spell, or knows none of its choice and the player picked it in the guide window: the row is a choice, clicked to pick it (again to take the pick back) until a spell of the choice is learned. The pick is kept per character for the choice, in every guide. `npc <id>`: who starts it, where the row's Guide me leads. Marked `either`, a step's `spec` goals are the choice itself: see "Specialisations". |
+| `way` | `<key> "<Label>"` | One way of the guide's choice (a profession guide's "Cook what you kill" or "Fish or buy them"): the row the player clicks to pick it, the label on it, `item <id>` its icon, the line after ` -- ` under it. Done while it is the player's pick, kept per character and guide (a /reload keeps it); clicked again, the pick is taken back. The key is lower-case letters, digits and `-`, a letter first. A guide offers one choice: every `way` goal in one step, each `either` when there are several. See "Ways". |
 | `cast` | `<spellId> ["Name"]` | Cast a spell (a campfire, a class teleport, a racial): done when the player's own cast of that spell succeeds while the goal is open, in the step the guide is at or an along step listed under it; a cast before that does not count, and the tick is kept. Name from `professions.json` (a recipe), else give it: a spell in neither is an error. |
 | `buff` | `<spellId> ["Name"]` | Have an aura (a buff or a debuff) on the character: a blessing, an elixir's effect, a disguise a quest hands out. Done while the aura of that spell id is on the player, and kept once its step had it, so an aura that runs out before the step's other goals are done does not reopen it. With `off` the goal is the other way round: done while the aura is gone (wait out Resurrection Sickness, click a disguise off). The name is the client's for a spell its tables know, else give it: a spell in neither is an error. Coordinates only point the arrow. On a client that cannot read auras the player ticks it. Pack format 11. |
 | `craft` | `<spellId> ["Name"]` | Craft a recipe; `x<N>` crafts, or `until <N>` = until the recipe's profession reaches N. |
@@ -303,6 +304,7 @@ step Back to Gornek
 | `cooldown item <item>`, `cooldown spell <spell>` | the item or spell is on cooldown, the global cooldown aside: `when !cooldown item 6948` while the Hearthstone is ready. Polestar looks again when the cooldown runs out |
 | `knows <spell>` | the character knows the spell: in the spellbook, or a profession recipe learned. `when !knows 100` is for the step that trains Charge, so a character who has it passes on |
 | `spec <spell>` | the character knows that specialisation, or knows none of its choice and picked it (a `spec` goal's row): `when spec 9788` is for an armorsmith's steps, `when !spec 9788` for everyone else's. The spell is one the `spec` goal takes |
+| `way <key>` | the player picked that way of the guide's choice (a `way` goal's row): `when way meat` for the steps of the meat way, `when !way meat` for everyone else's. No pick yet: no `way` holds. The key is one a `way` goal of the guide offers; not on a `next` line. A step with `way` in its `when` is never stored as it passes: the player may switch, and the route follows the new pick |
 | `taxi "<Flight point>"` | the character knows that flight path, named as for `getfp` (the town, or the flight point's full name). `when taxi "Ironforge"` is for the flight a character with the Ironforge flight path takes, `when !taxi "Ironforge"` for the walk the others take. Polestar counts a flight path known once it has seen it on the flight map, on the world map's flight points or learnt ("New flight path discovered"); before that the character reads as not knowing it, so make the `!taxi` way one that works for everyone |
 | `rep <Faction> <Standing>[+<points>]` | the standing with the faction is that or higher, the faction and standing written as for the `rep` goal (`when rep "Argent Dawn" Honored`); with points, that many points into the standing or any higher one (`when !rep "Timbermaw Hold" Neutral+1500`). A faction the character has not met is below every standing |
 | `buff <spell>` | the character has the aura of that spell id, a buff or a debuff (`when !buff 1126` while the blessing is not on) |
@@ -787,6 +789,44 @@ change it until the character learns a specialisation. From then on the
 learned spell decides: a character who already has one never sees the step
 and goes straight to that specialisation's steps. A pack with `spec` is
 written in pack format 12 (Polestar 0.4.4 and later).
+
+## Ways
+
+A guide that can be played more than one way asks first: a step of `way`
+goals, each `either`, each with its label, its icon item and a line on what
+it means. The steps of each way carry `when way <key>`; steps every way
+shares (training a rank, reading a book) carry none.
+
+```
+step How do you get your ingredients?
+  way meat "Cook what you kill while leveling" item 769 either -- Meat from the beasts on your route
+  way fish "Fish or buy at the Auction House" item 6291 either -- Fish you catch or buy
+  note "Switch any time: pick the other way on this step."
+
+section Cooking 1-50
+
+step Get 55 Chunk of Boar Meat
+  when way meat
+  collect 769 x55 nearest gather levels 1-10
+  auction 769 x55
+
+step Get 55 Raw Brilliant Smallfish
+  when way fish
+  auction 6291 x55
+```
+
+Until the player picks, the route waits at the choice step and the arrow
+leads nowhere. The pick is kept per character and guide, so a /reload or
+another session goes on down the same way. The player can come back to the
+step and click the other way at any time: steps gated on `way` are never
+stored as the route passes them, so the route goes to the new way's first
+step still open at the player's skill or level, and what was done on the old
+way (ticks, items in the bags, recipes, ranks) stays. Clicking the picked way
+again takes the pick back and the guide asks again. In a profession guide
+the step shows as a choice ("Pick one way", a row per way with its icon and
+line); elsewhere as the step's rows. A pack with `way` is written in pack
+format 13 (Polestar 0.4.5 and later); an older Polestar refuses the pack as
+too new.
 
 ## Part of an objective
 
