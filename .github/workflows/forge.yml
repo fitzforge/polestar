@@ -397,7 +397,7 @@ jobs:
           cargo build --release --locked --target ${{ matrix.target }}
           --bin forge
 
-      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-about@0.9.3
 
