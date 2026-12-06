@@ -3213,7 +3213,9 @@ end
 -- messages. Each answer the cache lacks is a full plan (up to 40 ms), so:
 -- cached per exact endpoints, character and travel mode for a few seconds (a burst of ~10
 -- calls on a step change plans each candidate once), the oldest entry
--- evicted when 64 are held. A `budgeted` call (only the public API's, for
+-- evicted when 512 are held (a pick-up guide's rebuild asks about 170 pairs, some
+-- more than once). From a point to itself (one NPC's turn-in and the next
+-- quest's pick-up) is 0 s without a plan. A `budgeted` call (only the public API's, for
 -- other addons) starts no new plan once this frame has spent ESTIMATE_MS
 -- planning estimates and answers nil, "busy" until the next frame; the plan
 -- it does start may still run to its 40 ms cap (security L6). Polestar's own
@@ -3221,7 +3223,7 @@ end
 -- its own caps and the cache (second review P2).
 ---------------------------------------------------------------------------
 
-local CACHE_SECONDS, CACHE_MAX = 5, 64
+local CACHE_SECONDS, CACHE_MAX = 5, 512
 local ESTIMATE_MS = 25
 local estimates, estimateOrder = {}, {}
 local budgetFrame, budgetSpent = nil, 0
@@ -3288,6 +3290,9 @@ end
 function Nav.EstimateTravel(from, to, budgeted, noHearth, work, later)
 	local key, fc, fwx, fwy, tc, twx, twy, timed, ghost, fz, offer = Travel.EstimateKey(from, to, noHearth)
 	if not fc then return nil end
+	-- A given point to itself: within a yard, on one floor (both heights within 2 yd, or neither known).
+	if from and fc == tc and (fwx - twx) ^ 2 + (fwy - twy) ^ 2 <= 1
+		and ((fz == nil and to.z == nil) or (fz and to.z and fz - to.z <= 2 and to.z - fz <= 2)) then return 0 end
 	local now = GetTime()
 	-- Cooperative requests belong to the background job, which keeps its own
 	-- sparse costs. They neither evict foreground cache entries nor spend the
@@ -3359,7 +3364,7 @@ end
 -- same spot plan nothing again; a flight path learned, a new bind, another continent or cell plans afresh. An
 -- estimate that can't be keyed (a flight master's map open, an end not placed) is the plain one.
 -- -> seconds | nil
-Travel.coarse = { CELL = 50, SECONDS = 60, cache = {}, order = {} }
+Travel.coarse = { CELL = 50, SECONDS = 60, MAX = 64, cache = {}, order = {} }
 function Nav.EstimateTravelCoarse(to)
 	local key, fc, fwx, fwy, _, _, _, _, _, fz = Travel.EstimateKey(nil, to)
 	if not key then return Nav.EstimateTravel(nil, to) end
@@ -3377,7 +3382,7 @@ function Nav.EstimateTravelCoarse(to)
 	if hit and now - hit.at < K.SECONDS then return hit.seconds end
 	local seconds = Nav.EstimateTravel(nil, to)
 	if not hit then
-		if #K.order >= CACHE_MAX then K.cache[table.remove(K.order, 1)] = nil end
+		if #K.order >= K.MAX then K.cache[table.remove(K.order, 1)] = nil end
 		K.order[#K.order + 1] = cell
 	end
 	K.cache[cell] = { at = now, seconds = seconds }
