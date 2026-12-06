@@ -18,7 +18,7 @@
     "forever/alliance/30-40/05-arathi-highlands.guide": "da88aa18491b5961841236672a74ba3e00dea71d2cbe5202b8c57d58d026da88",
     "forever/alliance/30-40/06-badlands.guide": "bc7eadead14f11528032b82ca144ee6c0849da3397b043170ac6227a8bb47f4f",
     "forever/alliance/30-40/06b-desolace.guide": "c92bf538a4477fd97f17856ec4d4c12090c8fdd6ade1f0c70f6f2e3fc9cfbfe1",
-    "forever/alliance/40-50/01-stranglethorn-vale.guide": "75f97bfc4c3eb7c910662723fe92bd4d186ea19e7643e45d18b87fdda2d4ed10",
+    "forever/alliance/40-50/01-stranglethorn-vale.guide": "80ef7868ab0fffd76006d7558da16f9961a724b3020f71c30ca5eefbb39adbc9",
     "forever/alliance/40-50/01b-riverglades.guide": "11b0578170fb0b087324053d1016140b95010a8ce95c431023ce779523632f31",
     "forever/alliance/40-50/02-badlands.guide": "d3136fbadf8dc9e55b555fe01c0ddc5f69ac397eda132cb5e9708d1e18e33841",
     "forever/alliance/40-50/03-feralas.guide": "f88e67f4b798c522a6f04628219d3bc3925d1652546d8f3be45357a1640c45d1",
@@ -49,9 +49,9 @@
     "forever/horde/30-40/04-dustwallow-marsh.guide": "f78d07b5a8c11aaf08d4306a50c639bfd4522deee38bbec4712f97a7e4b54402",
     "forever/horde/30-40/05-arathi-highlands.guide": "fbd5c62cfd50b0e360d525fbc321ea5779fadc712ed82ca68954c799c5dad59d",
     "forever/horde/30-40/06-badlands.guide": "de875a43265f28268d62439325554a7f798a1b2baedb29a4bfa0b80de98ce555",
-    "forever/horde/40-50/01-stranglethorn-vale.guide": "e6c38b5d210eb1709490d7d75c2e65efef8af20fe1b4277dc4cadfc4bc3cf1e8",
+    "forever/horde/40-50/01-stranglethorn-vale.guide": "15fa1926b6d5388e0e195392eb6aa0bf179aa5c3f745471bb20fec9ba67c9b02",
     "forever/horde/40-50/01b-riverglades.guide": "5c2ba608f8ae8b21a80951b7b475711a26bc64c2e263cc833871f577c43bb413",
-    "forever/horde/40-50/02-feralas.guide": "98f2df5ba04208d945da543777855d57c4c2cfd908eb19144a4a04f5f7a392f9",
+    "forever/horde/40-50/02-feralas.guide": "54bf8751e069ce63a478c0c08178f8ef8540ae6b6ef4ce12bc35e8b6629e3ed8",
     "forever/horde/40-50/03-feralas.guide": "2beb2417b86b216fd38899ea04acf3412266b37c204d0fb4cb4b167a7135442c",
     "forever/horde/40-50/04-tanaris.guide": "2d4e07e6bb1257b915f7af6ed6c37067c640788798df245b310f9fa56dbf21d4",
     "forever/horde/40-50/05-the-hinterlands.guide": "da846e306c145a28d8f15c4bf17d7196d5b3b8e44668b1b167d90889378a1f82",
@@ -68,6 +68,6 @@
     "forever/horde/tauren/01-mulgore.guide": "a81a390d064b217c6ed1bb544f73479acf69970a6b3c9c3112813c45d1706d1e",
     "forever/horde/troll/01-durotar.guide": "1baabf31887f15d024e5fabc4e4f3e9f29dd81d7c94ab61ab003f72792af7225",
     "forever/horde/undead/01-tirisfal-glades.guide": "ef0d1d66d269ff8dfd0c9bc768d6505f895841e445cb1ee37d30e2f1759526d5",
-    "legs.json": "83670812d093f7c3646f080c67d1dec23c1a086471419e60698f6caa6e68e02d"
+    "legs.json": "4e583ee10a1d7a2917aa3eaf5793e42e5fc550d77593a9aa163db117274d5da6"
   }
 }
