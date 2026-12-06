@@ -12,7 +12,7 @@ return {
 
 	-- Step 2: Angerfang Encampment
 	-- {area:1036} Angerfang Encampment · {object:671518} Tattered Spellbook
-	["South-east from Menethil to the Dragonmaw's {area:1036}: the first catapult stands on the way, and the {object:671518} lies in the camp."] = "从米奈希尔向东南前往龙喉的{area:1036}：第一辆投石车在途中，{object:671518}在营地内（如果接不到，先等一会儿）。",
+	["South-east from Menethil to the Dragonmaw's {area:1036}: the first catapult stands on the way, and the {object:671518} lies in the camp."] = "从米奈希尔向东南前往龙喉的{area:1036}：第一辆投石车在途中，{object:671518}在营地内（如果接不到，先等一会儿；还没有的话，就把杀酋长的任务接了再试试）。",
 
 	-- Step 4: Defeat Nek'rosh
 	-- {npc:2091} Chieftain Nek'rosh
