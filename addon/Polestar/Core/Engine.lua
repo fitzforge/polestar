@@ -10168,6 +10168,7 @@ local function checkShape(g)
 		if type(s.guideEnds) == "table" then s.guideEnds[g.id] = nil end
 		-- Its finish in the guide list is the old guide's too (checkShape, 0.3.5 reused ids).
 		if type(s.guideDone) == "table" then s.guideDone[g.id] = nil end
+		if type(s.guideMarked) == "table" then s.guideMarked[g.id] = nil end
 	end
 	s.shapes[g.id] = h
 	s.shapeVersions[g.id] = Own.packVersion(g)
@@ -13016,7 +13017,8 @@ local function evaluateLoaded(active)
 			-- A guide the catch-up passed whole is no finish until every quest the character can take in it
 			-- is turned in: not for its quests left out.
 			if not (Own.passedWhole[id] and Own.allQuestsDone(guide) == false) then
-				ns.CharState().guideDone[id] = true
+				local cs = ns.CharState()
+				cs.guideDone[id], cs.guideMarked[id] = true, nil
 			end
 			if active then
 				ns.Fire("GUIDE_COMPLETED", id)
@@ -13488,14 +13490,15 @@ end
 -- save records it: guideDone, or a leveling guide's end in guideEnds, or open
 -- and finished; a guide the catch-up passed whole is done only once every
 -- quest the character can take in it is turned in, not for its quests left
--- out); doneSteps/totalSteps when the guide is open in a tab.
+-- out, unless the player marked it finished by hand: guideMarked);
+-- doneSteps/totalSteps when the guide is open in a tab.
 function Engine.GetGuideState(id)
 	local g = id and Guides.Get(id)
 	if not g then return nil end
 	if not player then refreshPlayer() end
 	local open = tabIndexOf(id)
 	local done, total
-	local finished = completedFired[id]
+	local finished, marked = completedFired[id], false
 	if open then
 		local was = loaded
 		use(tabs[open])
@@ -13507,12 +13510,69 @@ function Engine.GetGuideState(id)
 		local saved, ends = s.guideDone, s.guideEnds
 		finished = finished or (type(saved) == "table" and saved[id] == true)
 			or (type(ends) == "table" and ends[id] == true)
+		marked = s.guideMarked[id] == true
 	end
-	if finished and not (Own.passedWhole[id] and Own.allQuestsDone(g) == false) then return "done", done, total end
+	if finished and (marked or not (Own.passedWhole[id] and Own.allQuestsDone(g) == false)) then return "done", done, total end
 	local s = ns.CharState()
 	local started = type(s.flags.started) == "table" and s.flags.started[id]
 	if open or started or s.manual[id] or s.skipped[id] then return "started", done, total end
 	return "new", done, total
+end
+
+-- What guide id holds for the character, for the guide list's details: its
+-- quests (accept, turnin, complete, not optional, for them; each once) and
+-- how many are done, and its steps saved as skipped. Open in a tab, its steps
+-- done of its numbered ones too (GetGuideState). -> { quests, questsDone,
+-- skipped, steps, stepsDone } | nil
+function Engine.GuideTally(id)
+	local g = id and Guides.Get(id)
+	if not g then return nil end
+	if not player then refreshPlayer() end
+	local seen, quests, qdone = {}, 0, 0
+	for _, step in ipairs(g.steps) do
+		if Guides.Matches(step.only, player) then
+			for _, goal in ipairs(step.goals) do
+				local q, t = goal.quest, goal.t
+				if q and not seen[q] and (t == "accept" or t == "turnin" or t == "complete") and not goal.optional and not goal.either
+					and Guides.Matches(goal.only, player) then
+					seen[q] = true
+					quests = quests + 1
+					if questDone(q) then qdone = qdone + 1 end
+				end
+			end
+		end
+	end
+	local skipped = 0
+	for s, v in pairs(skippedFor(id) or NONE) do
+		if type(s) == "number" and v == true then skipped = skipped + 1 end
+	end
+	-- Marked finished by hand (SetGuideFinished), its end not reached: the details say so.
+	local out = { quests = quests, questsDone = qdone, skipped = skipped,
+		marked = ns.CharState().guideMarked[id] == true and not completedFired[id] }
+	if tabIndexOf(id) then
+		local _, done, total = Engine.GetGuideState(id)
+		out.steps, out.stepsDone = total, done
+	end
+	return out
+end
+
+-- The guide list's "Mark as finished" / "Mark as not finished": the save's
+-- record of guide id's finish (CharState().guideDone, as its end writes it),
+-- for a guide the player left before its end (moved on to the next one, its
+-- last quests skipped). Not for a guide open in a tab: its own steps say
+-- whether it is done. Its steps, skips and check-offs stay as they are.
+-- -> true when it changed
+function Engine.SetGuideFinished(id, finished)
+	if not (id and Guides.Get(id)) or tabIndexOf(id) then return false end
+	local s = ns.CharState()
+	if finished then
+		s.guideDone[id], s.guideMarked[id] = true, true
+	else
+		s.guideDone[id], s.guideMarked[id] = nil, nil
+		if type(s.guideEnds) == "table" then s.guideEnds[id] = nil end
+		completedFired[id] = nil
+	end
+	return true
 end
 
 ---------------------------------------------------------------------------
@@ -21314,7 +21374,7 @@ function Engine.ResetProgress()
 		end
 	end
 	state.guideEnds[id] = nil
-	state.guideDone[id] = nil
+	state.guideDone[id], state.guideMarked[id] = nil, nil
 	Own.endOpen[id], Own.lastOpen[id], Own.leftTold[id] = nil, nil, nil
 	pin, pinDone, aim, passedUpTo, placing = nil, nil, nil, 0, GetTime() + PLACE_SECONDS
 	for _, p in pairs(Own.sectionPlans) do
