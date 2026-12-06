@@ -108,6 +108,8 @@ const CASES: &[Case] = &[
 	goal("spec-spell", "spec needs spell", r"`spec` needs a spell id", r#"{ t = "spec", spellName = "Armorsmith", specs = { 9787, 9788 } }"#),
 	goal("spec-spellname", "spec needs spellName", r"spell 999999 is no profession specialisation", r#"{ t = "spec", spell = 9788, specs = { 9787, 9788 } }"#),
 	goal("spec-specs", "spec needs specs", r"spell 100 is no profession specialisation", r#"{ t = "spec", spell = 9788, spellName = "Armorsmith" }"#),
+	goal("way-way", "way needs way", r"`way` needs a key and a label", r#"{ t = "way", text = "Cook what you kill" }"#),
+	goal("way-text", "way needs text", r"`way meat` needs a label", r#"{ t = "way", way = "meat" }"#),
 	goal("craft-spell", "craft needs spell", r"`craft` needs a spell id", r#"{ t = "craft", spellName = "Linen Bandage" }"#),
 	goal("craft-spellname", "craft needs spellName", r"spell 999999 is not in data", r#"{ t = "craft", spell = 999999 }"#),
 	goal("rep-faction", "rep needs faction", r#"unknown faction "Made Up""#, r#"{ t = "rep", factionName = "Made Up", standing = 5 }"#),
