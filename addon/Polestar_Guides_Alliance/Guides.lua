@@ -9305,7 +9305,7 @@ do
 					note = "The Skullsplitter trolls hold the ruins just east of the mine; any of them can drop tusks, their panthers always do.\nFollow the road north-east to the Venture Co. camp at the {area:310}; the miners, surveyors and foremen drop the crystals.\nCareful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp.",
 					goals = {
 						{ t = "collect", quest = 209, title = "Skullsplitter Tusks", item = 1524, itemName = "Skullsplitter Tusk", count = 18, oi = 1, map = 1434, x = 45.4, y = 36.2, f = "e", spotsPacked = "47.1,34.07,,23;45.48,39.9,,254,1,,42;45.89,32.37,,58;47.17,30.91,,15;23.41,8.97,59.6,45,2,1,41", note = "{item:1524}, from the trolls of the ruins", fromNpcs = { { npc = 756, npcName = "Skullsplitter Panther" }, { npc = 1061, npcName = "Gan'zulah" }, { npc = 1062, npcName = "Nezzliok the Dire" } }, fromNpcsAt = ";1;;;2,3" },
-						{ t = "collect", quest = 600, title = "Venture Company Mining", item = 3917, itemName = "Singing Blue Crystal", count = 10, oi = 1, map = 1434, x = 42.38, y = 41.41, z = 45.6, f = "e", spotsPacked = "41.8,42.1,44.5,48,10;41.1,43.5,34.7,50,9;42,45.1,52.5,52,8;42.6,18.4,30.7,15,1,1,38", lvl = 42, fromNpcs = { { npc = 674, npcName = "Venture Co. Strip Miner" }, { npc = 4723, npcName = "Foreman Cozzle" }, { npc = 677, npcName = "Venture Co. Tinkerer" }, { npc = 675, npcName = "Venture Co. Foreman" }, { npc = 676, npcName = "Venture Co. Surveyor" } } },
+						{ t = "collect", quest = 600, title = "Venture Company Mining", item = 3917, itemName = "Singing Blue Crystal", count = 10, oi = 1, map = 1434, x = 41.7, y = 43.9, z = 51.5, f = "e", spotsPacked = "41.41,43.27,39.8,70,17", lvl = 42, fromNpcs = { { npc = 674, npcName = "Venture Co. Strip Miner" }, { npc = 677, npcName = "Venture Co. Tinkerer" }, { npc = 676, npcName = "Venture Co. Surveyor" }, { npc = 675, npcName = "Venture Co. Foreman" } } },
 					},
 				},
 				{
@@ -11304,11 +11304,11 @@ do
 				{
 					title = "{npc:7807}",
 					note = "The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}, where the boat to Feathermoon leaves; its reward waits with {npc:7406} in {area:35}, on the {zone:1425} guide's {area:35} stop.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock.",
-					when = { { k = "onquest", q = { 2766 } } },
+					when = { { k = "onquest", q = { 2766, 2767 } } },
 					goals = {
-						{ t = "turnin", quest = 2766, title = "Find OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", map = 1444, x = 53.29, y = 55.78, z = 62.2, optional = true },
-						{ t = "accept", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", minLevel = 40, qlvl = 45, pre = { 2766 }, preTitles = { [2766] = "Find OOX-22/FE!" }, map = 1444, x = 53.29, y = 55.78, z = 62.2, optional = true, escort = true },
-						{ t = "complete", quest = 2767, title = "Rescue OOX-22/FE!", optional = true, escort = true, objs = { { text = "Escort OOX-22/FE to the dock along the Forgotten Coast", count = 1 } }, carriedTo = "forever/alliance/40-50/05-the-hinterlands" },
+						{ t = "turnin", quest = 2766, title = "Find OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", map = 1444, x = 53.29, y = 55.78, z = 62.2 },
+						{ t = "accept", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", minLevel = 40, qlvl = 45, pre = { 2766 }, preTitles = { [2766] = "Find OOX-22/FE!" }, map = 1444, x = 53.29, y = 55.78, z = 62.2, escort = true },
+						{ t = "complete", quest = 2767, title = "Rescue OOX-22/FE!", escort = true, objs = { { text = "Escort OOX-22/FE to the dock along the Forgotten Coast", count = 1 } }, carriedTo = "forever/alliance/40-50/05-the-hinterlands" },
 					},
 				},
 				{
@@ -11517,7 +11517,7 @@ do
 					title = "{npc:7882}",
 					when = { { k = "onquest", q = { 2876 } } },
 					goals = {
-						{ t = "turnin", quest = 2876, title = "Ship Schedules", npc = 7882, npcName = "Security Chief Bilgewhizzle", map = 1446, x = 66.98, y = 23.85, z = 8.1, optional = true, note = "{npc:7882}, inside" },
+						{ t = "turnin", quest = 2876, title = "Ship Schedules", npc = 7882, npcName = "Security Chief Bilgewhizzle", map = 1446, x = 66.98, y = 23.85, z = 8.1, note = "{npc:7882}, inside" },
 					},
 				},
 				{
@@ -11871,11 +11871,11 @@ do
 				{
 					title = "OOX-09/HL",
 					note = "The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand.",
-					when = { { k = "onquest", q = { 485 } } },
+					when = { { k = "onquest", q = { 485, 836 } } },
 					goals = {
-						{ t = "turnin", quest = 485, title = "Find OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", map = 1425, x = 49.32, y = 37.67, z = 116.5, optional = true },
-						{ t = "accept", quest = 836, title = "Rescue OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", minLevel = 43, qlvl = 48, pre = { 485 }, preTitles = { [485] = "Find OOX-09/HL!" }, map = 1425, x = 49.32, y = 37.67, z = 116.5, optional = true, escort = true },
-						{ t = "complete", quest = 836, title = "Rescue OOX-09/HL!", optional = true, escort = true, objs = { { text = "Escort OOX-09/HL to the shoreline beyond Overlook Cliff", count = 1 } } },
+						{ t = "turnin", quest = 485, title = "Find OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", map = 1425, x = 49.32, y = 37.67, z = 116.5 },
+						{ t = "accept", quest = 836, title = "Rescue OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", minLevel = 43, qlvl = 48, pre = { 485 }, preTitles = { [485] = "Find OOX-09/HL!" }, map = 1425, x = 49.32, y = 37.67, z = 116.5, escort = true },
+						{ t = "complete", quest = 836, title = "Rescue OOX-09/HL!", escort = true, objs = { { text = "Escort OOX-09/HL to the shoreline beyond Overlook Cliff", count = 1 } } },
 					},
 				},
 				{
@@ -11969,7 +11969,7 @@ do
 					note = "Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}.",
 					when = { { k = "complete", q = 2767 } },
 					goals = {
-						{ t = "turnin", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8, optional = true },
+						{ t = "turnin", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8 },
 					},
 				},
 				{
@@ -11977,7 +11977,7 @@ do
 					note = "Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too.",
 					when = { { k = "complete", q = 836 } },
 					goals = {
-						{ t = "turnin", quest = 836, title = "Rescue OOX-09/HL!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8, optional = true },
+						{ t = "turnin", quest = 836, title = "Rescue OOX-09/HL!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8 },
 					},
 				},
 				{
@@ -12851,7 +12851,7 @@ do
 			version = 1,
 			names = { ["area:1219"] = "Legashi Encampment", ["area:1220"] = "Thalassian Base Camp", ["area:1221"] = "Ruins of Eldarath", ["area:1223"] = "Temple of Zin-Malor", ["area:1224"] = "Bear's Head", ["area:1228"] = "The Shattered Strand", ["area:1232"] = "Ravencrest Monument", ["area:1235"] = "Shadowsong Shrine", ["area:1417"] = "Sunken Temple", ["area:1438"] = "Nethergarde Keep", ["area:144"] = "Thelsamar", ["area:1440"] = "Serpent's Coil", ["area:150"] = "Menethil Harbor", ["area:1537"] = "Ironforge", ["area:197"] = "Sorrow Hill", ["area:199"] = "Felstone Field", ["area:2255"] = "Everlook", ["area:2358"] = "Forest Song", ["area:2418"] = "Morgan's Vigil", ["area:249"] = "Dreadmaul Rock", ["area:250"] = "Ruins of Thaurissan", ["area:251"] = "Flame Crest", ["area:2517"] = "Rise of the Defiler", ["area:254"] = "Blackrock Mountain", ["area:271"] = "Southshore", ["area:279"] = "Dalaran", ["area:307"] = "Overlook Cliffs", ["area:3137"] = "Talrendis Point", ["area:3197"] = "Chillwind Camp", ["area:348"] = "Aerie Peak", ["area:415"] = "Astranaar", ["area:442"] = "Auberdine", ["area:69"] = "Lakeshire", ["area:75"] = "Stonard", ["area:978"] = "Zul'Farrak", ["item:10444"] = "Standard Issue Flare Gun", ["item:10566"] = "Rubbing: Rune of Sael'hai", ["item:10569"] = "Hoard of the Black Dragonflight", ["item:10575"] = "Black Dragonflight Molt", ["item:10593"] = "Imperfect Draenethyst Fragment", ["item:11467"] = "Blackrock Medallion", ["item:12284"] = "Draco-Incarcinatrix 900", ["item:20028"] = "Glittering Dust", ["item:280608"] = "Eldarath Relic", ["item:7972"] = "Ichor of Undeath", ["item:8244"] = "Flawless Draenethyst Sphere", ["item:9328"] = "Super Snapper FX", ["item:9471"] = "Nekrum's Medallion", ["npc:10408"] = "Rockwing Gargoyle", ["npc:10411"] = "Eye of Naxxramas", ["npc:10838"] = "Commander Ashlam Valorfist", ["npc:10877"] = "Courier Hammerfall", ["npc:10996"] = "Fallen Hero", ["npc:11406"] = "High Priest Rohan", ["npc:1783"] = "Skeletal Flayer", ["npc:1791"] = "Slavering Ghoul", ["npc:221740"] = "Calefactus the Unleashed", ["npc:222478"] = "Sentinel Keldara Sunblade", ["npc:227746"] = "Escaped Core Hound", ["npc:235903"] = "Ekkal", ["npc:236867"] = "Legashi Soulstealer", ["npc:239822"] = "Commander Truesong", ["npc:239939"] = "Lord Sarthiss", ["npc:240482"] = "Berdun Cliffbrew", ["npc:247015"] = "Vek'zol", ["npc:266508"] = "Sergeant Danneth", ["npc:266524"] = "Lieutenant Connar", ["npc:272386"] = "Snickerfang Matriarch", ["npc:34365"] = "Orphan Matron Aria", ["npc:3546"] = "Bernie Heisten", ["npc:3836"] = "Mountaineer Pebblebitty", ["npc:4217"] = "Mathrengyl Bearwalker", ["npc:5982"] = "Black Slayer", ["npc:5984"] = "Starving Snickerfang", ["npc:5988"] = "Scorpok Stinger", ["npc:5990"] = "Redstone Basilisk", ["npc:5992"] = "Ashmane Boar", ["npc:6004"] = "Shadowsworn Cultist", ["npc:6190"] = "Spitelash Warrior", ["npc:6195"] = "Spitelash Siren", ["npc:6198"] = "Blood Elf Surveyor", ["npc:6647"] = "Magister Hawkhelm", ["npc:7033"] = "Firegut Ogre", ["npc:7034"] = "Firegut Ogre Mage", ["npc:7037"] = "Thaurissan Firewalker", ["npc:7039"] = "War Reaver", ["npc:7040"] = "Black Dragonspawn", ["npc:7047"] = "Black Broodling", ["npc:7312"] = "Dink", ["npc:7363"] = "Kum'isha the Collector", ["npc:7505"] = "Bloodmage Drazial", ["npc:7572"] = "Fallen Hero of the Horde", ["npc:7664"] = "Razelikh the Defiler", ["npc:7666"] = "Archmage Allistarj", ["npc:7728"] = "Kirith the Damned", ["npc:7826"] = "Ambassador Ardalan", ["npc:7864"] = "Lingering Highborne", ["npc:8022"] = "Thadius Grimshade", ["npc:8256"] = "Curator Thorius", ["npc:8298"] = "Akubar the Seer", ["npc:8301"] = "Clack the Reaver", ["npc:8379"] = "Archmage Xylem", ["npc:8392"] = "Pilot Xiggs Fuselighter", ["npc:8395"] = "Sanath Lim-yo", ["npc:8405"] = "Ogtinc", ["npc:8420"] = "Kim'jael", ["npc:8759"] = "Mosshoof Runner", ["npc:8761"] = "Mosshoof Courser", ["npc:8879"] = "Royal Historian Archesonus", ["npc:8978"] = "Thauris Balgarr", ["npc:8981"] = "Malfunctioning Reaver", ["npc:9176"] = "Gor'tesh", ["npc:9177"] = "Oralius", ["npc:9459"] = "Cyrus Therepentous", ["npc:9461"] = "Frenzied Black Drake", ["npc:9602"] = "Hahk'Zor", ["npc:9604"] = "Gorgon'och", ["object:141891"] = "Razelikh's Tear", ["object:147516"] = "Dark Iron", ["object:171709"] = "High Seat", ["object:176370"] = "Boat to Auberdine", ["object:32362"] = "Mystic Ward", ["quest:2581"] = "Snickerfang Jowls", ["quest:2944"] = "The Super Snapper FX", ["quest:2990"] = "Thadius Grimshade", ["quest:3701"] = "The Smoldering Ruins of Thaurissan", ["quest:4023"] = "A Taste of Flame", ["quest:4808"] = "Felnok Steelspring", ["quest:87295"] = "Deflective Surface", ["quest:88807"] = "Slay the Spitelash", ["quest:88809"] = "Preserving Eldarath", ["quest:89001"] = "Home on the Range", ["quest:92345"] = "Beneath Nordrassil", ["spell:10854"] = "Flames of Chaos", ["spell:2691"] = "Mana Burn", ["spell:8255"] = "Strong Cleave", ["zone:1419"] = "Blasted Lands", ["zone:1422"] = "Western Plaguelands", ["zone:1423"] = "Eastern Plaguelands", ["zone:1425"] = "Hinterlands", ["zone:1427"] = "Searing Gorge", ["zone:1428"] = "Burning Steppes", ["zone:1432"] = "Loch Modan", ["zone:1435"] = "Swamp of Sorrows", ["zone:1447"] = "Azshara", ["zone:1448"] = "Felwood", ["zone:1452"] = "Winterspring", ["zone:1455"] = "Ironforge", ["zone:1457"] = "Darnassus" },
 			written = { ["Back north to {npc:8395}'s camp at the foot of the cliff and get off your mount: he teleports you up to Xylem again."] = "Back north to Sanath's camp at the foot of the cliff and get off your mount: he teleports you up to Xylem again.", ["Back up through {npc:8395}'s teleport."] = "Back up through Sanath's teleport.", ["Get off your mount before you talk to {npc:8395}: he teleports you up to {npc:8379}'s tower on the cliff above his camp."] = "Get off your mount before you talk to Sanath: he teleports you up to Archmage Xylem's tower on the cliff above his camp.", ["Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "Open the Hoard of the Black Dragonflight from Searing Gorge for its Black Dragonflight Molt, then tell Cyrus you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around Cyrus's cave: if he is about, wait for him to pass.", ["Ride back west to {npc:8395}'s camp and get off your mount: he teleports you up to Xylem again."] = "Ride back west to Sanath's camp and get off your mount: he teleports you up to Xylem again.", ["The Spitelash Sirens wander the ruins and the beach around the {area:1223}, just south of {npc:8395}. Only the Sirens carry the coral, not the Screamers."] = "The Spitelash Sirens wander the ruins and the beach around the Temple of Zin-Malor, just south of Sanath. Only the Sirens carry the coral, not the Screamers.", ["{npc:8022}' next task, {item:9471}, is a {area:978} quest: skip it."] = "Thadius' next task, Nekrum's Medallion, is a Zul'Farrak quest: skip it." },
-			fresh = { from = "forever/alliance/40-50/06-searing-gorge", share = 11, xp = 179445, needs = { 3181, 3481, 3449, 2990 } },
+			fresh = { from = "forever/alliance/40-50/06-searing-gorge", share = 12, xp = 170995, needs = { 3181, 3481, 3449, 2990 } },
 			steps = {
 				{
 					title = "To {zone:1455}",
@@ -13205,15 +13205,6 @@ do
 						{ t = "accept", quest = 3501, title = "Everything Counts In Large Amounts", npc = 7363, npcName = "Kum'isha the Collector", minLevel = 45, qlvl = 55, map = 1419, x = 52.04, y = 35.54, z = 0.8, spotsPacked = "51.9,35.6,0.8,15,4", note = "{npc:7363} walks around here: look inside the circle on the map" },
 						{ t = "collect", quest = 3501, title = "Everything Counts In Large Amounts", item = 10593, itemName = "Imperfect Draenethyst Fragment", count = 1, oi = 1, map = 1419, x = 50.06, y = 41.14, f = "e", spotsPacked = "49.2,41.4,,40,4;42.9,40.8,7,69,12,,56;44.3,33.6,8.4,40,1,,53;39.3,31.9,94,57,15,,56;43.7,11.6,7.8,40,5,,54;64.7,34.2,7.6,46,8;67.6,30.8,,64,15,,53;62.9,41,7.4,50,13;63.9,46.6,7.6,57,13;63,56.3,6.6,40,2,,57;55.1,48.6,20.1,40,1,,57;52.5,58,18.5,40,2,,57;47.8,43.7,8.8,65,13,1;55.3,44.1,5.7,40,1,1,53;54.1,52.5,18.4,40,1,1,57;61.8,51.2,16.9,40,1,1,57;65.2,31.8,,61,13,1;42.2,13.5,8.8,63,14,1,54", spread = true, lvl = 55, fromNpcs = { { npc = 5978, npcName = "Dreadmaul Warlock" }, { npc = 5975, npcName = "Dreadmaul Ogre Mage" }, { npc = 6009, npcName = "Shadowsworn Dreadweaver" }, { npc = 6005, npcName = "Shadowsworn Thug" }, { npc = 7670, npcName = "Servant of Allistarj" }, { npc = 6004, npcName = "Shadowsworn Cultist" }, { npc = 6006, npcName = "Shadowsworn Adept" }, { npc = 5977, npcName = "Dreadmaul Mauler" }, { npc = 6008, npcName = "Shadowsworn Warlock" }, { npc = 6007, npcName = "Shadowsworn Enforcer" }, { npc = 5974, npcName = "Dreadmaul Ogre" }, { npc = 7668, npcName = "Servant of Razelikh" }, { npc = 5976, npcName = "Dreadmaul Brute" }, { npc = 7669, npcName = "Servant of Grol" }, { npc = 7671, npcName = "Servant of Sevine" }, { npc = 5981, npcName = "Portal Seeker" } }, fromNpcsAt = "8,1,6,4,7,9,10,12,3,5,15,16,14;9,10,3,15,6,4,7,8,1,12,5,16,14;16,6,4,7,8,9,10,1,12,3,5,15,14;9,10,3,15,6,4,7,8,1,12,5,16,14;2,13,14,11;6,4,7,5,8,9,10,1,12,3,15,16,14;4,6,7,8,9,10,1,12,3,5,15,16,14;4,6,7,5,8,9,10,1,12,3,15,16,14;7,4,6,5,8,9,10,1,12,3,15,16,14;12,6,4,7,8,9,10,1,3,5,15,16,14;12,6,4,7,8,9,10,1,3,5,15,16,14;12,6,4,7,8,9,10,1,3,5,15,16,14;8,1,14,6,4,7,9,10,12,3,5,15,16;16,6,4,7,8,9,10,1,12,3,5,15,14;12,6,4,7,8,9,10,1,3,5,15,16,14;12,6,4,7,8,9,10,1,3,5,15,16,14;6,4,7,5,8,9,10,1,12,3,15,16,14;11,2,13,14" },
 						{ t = "turnin", quest = 3501, title = "Everything Counts In Large Amounts", npc = 7363, npcName = "Kum'isha the Collector", map = 1419, x = 51.98, y = 35.96, z = 0.8, spotsPacked = "51.9,35.6,0.8,15,4" },
-					},
-				},
-				{
-					title = "{npc:7363}",
-					note = "A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too.",
-					when = { { k = "has", n = 1, item = 8244 } },
-					goals = {
-						{ t = "accept", quest = 2521, title = "To Serve Kum'isha", npc = 7363, npcName = "Kum'isha the Collector", minLevel = 45, qlvl = 55, map = 1419, x = 51.98, y = 35.96, z = 0.8, spotsPacked = "51.9,35.6,0.8,15,4" },
-						{ t = "turnin", quest = 2521, title = "To Serve Kum'isha", npc = 7363, npcName = "Kum'isha the Collector", map = 1419, x = 51.98, y = 35.96, z = 0.8, spotsPacked = "51.9,35.6,0.8,15,4" },
 					},
 				},
 				{
