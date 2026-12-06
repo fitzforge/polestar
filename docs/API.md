@@ -41,6 +41,7 @@ Polestar.API.ReplaceSteps(guideId, steps) -> true | false, reason
 Polestar.Compat.IsOnQuest(questID) -> boolean
 Polestar.Compat.IsQuestCompleted(questID) -> boolean
 Polestar.Compat.IsQuestReadyForTurnIn(questID) -> boolean
+Polestar.API.IsItemNeeded(itemID) -> boolean
 Polestar.On(message, handler) -> handle
 Polestar.Off(handle)
 ```
@@ -127,6 +128,19 @@ on it carry over to the steps it kept, as for any guide that changed.
 objectives done, ready to hand in. Each returns `true` or `false`, never
 `nil` (`false` on a client without the call), and reads the game itself: no
 data addon has to be loaded.
+
+### Items a quest still needs
+
+`Polestar.API.IsItemNeeded(itemID)`: a quest in the quest log, or one ahead in
+the guide the player is running, still asks for this item. A bag, vendor or
+auction addon asks it before the player sells, deletes or lists the item: it
+is what Polestar's own bag marks and item guards go by. Returns `true` or
+`false`, never `nil`. `false` means "not known to be needed", not "safe to
+part with": it is also the answer for an item no quest names, for anything
+that is not a number, and while Polestar's quest database (the
+load-on-demand `Polestar_QuestDB`) is not loaded. The answer changes as
+quests are taken and handed in and as the guide moves on, so ask again when
+you repaint (`BAG_UPDATE_DELAYED`, `QUEST_LOG_UPDATE`). Fires nothing.
 
 ### Messages
 

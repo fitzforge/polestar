@@ -11,6 +11,12 @@
 --       id, same tab, the player's place, done steps and skips kept
 --       (Engine.ReplaceSteps). Refused from inside a Polestar message
 --       handler ("busy"): the GUIDE_CHANGED it fires would call it again.
+--   API.IsItemNeeded(itemID) -> true | false
+--       a quest in the log, or one ahead in the running guide, still asks
+--       for the item (QuestDB.IsItemNeeded, Quests/BagMarks.lua: what
+--       Polestar's own bag marks and item guards go by). For a bag, vendor
+--       or auction addon to ask before the player parts with the item.
+--       false also while the quest database is not there to say.
 
 local ADDON, ns = ...
 
@@ -20,4 +26,10 @@ ns.API = API
 function API.ReplaceSteps(guideId, steps)
 	if ns.Dispatching() then return false, "busy" end
 	return ns.Engine.ReplaceSteps(guideId, steps)
+end
+
+function API.IsItemNeeded(itemID)
+	local Q = ns.QuestDB
+	if type(itemID) ~= "number" or not (Q and Q.IsItemNeeded) then return false end
+	return Q.IsItemNeeded(itemID) and true or false
 end
