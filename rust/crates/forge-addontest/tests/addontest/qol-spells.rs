@@ -735,7 +735,7 @@ fn trainer_panel_opens_beside_class_trainer_and_closes_with_it() {
 		emit({ ridingAfterOff = f.RidingLine:IsShown() })
 		-- Closing the trainer hides the docked panel.
 		stub.fire("TRAINER_CLOSED")
-		emit({ afterClose = f:IsShown() })"#,
+		emit({ afterClose = f:IsShown() })"#.into(),
 		..Default::default()
 	});
 	assert_eq!(out[0], json!({ "afterTrade": false }));
