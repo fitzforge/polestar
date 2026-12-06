@@ -9,6 +9,9 @@ next forever/horde/30-40/03-stranglethorn-vale
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: no bind at Freewind Post. For a character coming from Hillsbrad (bound at Tarren Mill) the post is the
+# arrival and, after the Shimmering Flats, the flight on to Desolace; only a character without Jandia's harpies comes
+# back to it in between. Shadowprey Village is bound for Desolace.
 # Added here: The Swarm Grows (1147), Parts of the Swarm (1148), Hardened Shells (1105), Load
 # Lightening (1176), A Bump in the Road (1175), Family Tree (5361), Alliance Relations (1436),
 # Martek the Exiled (1106), Rocket Car Parts (1110), Salt Flat Venom (1104), Hemet Nesingwary

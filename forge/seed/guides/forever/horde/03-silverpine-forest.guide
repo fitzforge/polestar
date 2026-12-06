@@ -9,6 +9,9 @@ next forever/horde/02-the-barrens
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: Orcs, Trolls, Tauren and Skyborne bind at Orgrimmar on arrival, for the hearth home from Silverpine
+# beside the zeppelin towers and the road to the Barrens; the Undead keep Gallows' End in Brill for the walk back to
+# Brill at the end. The Sepulcher's walks back are all under three minutes.
 # Added here: Prove Your Worth (421), Raleigh and the Undercity (441), Prompt Potion Runner (97891),
 # Zinge's Delivery and Sample for Helbrim (1359, 1358), The Spirits of Stonetalon (1061), and for
 # the starts that come by zeppelin, The Argent Emissary, The Cult of the Damned, Remnants of War and

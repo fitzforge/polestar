@@ -34,6 +34,7 @@ pitch Swamp of Sorrows first, then north to Southshore, Alterac and Arathi. For 
 step Fly to Darkshire
   fly "Darkshire"
   zone Duskwood
+  sethome "Darkshire" npc 6790            -- Innkeeper Trelayne, Scarlet Raven Tavern: the way back from the Swamp of Sorrows
 
 step The Scythe of Elune
   when onquest 1043

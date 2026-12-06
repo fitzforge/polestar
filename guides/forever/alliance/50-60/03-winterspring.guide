@@ -10,6 +10,8 @@ pitch Everlook first, then Un'Goro, then Felwood and Winterspring again.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: kept at Ironforge, not Everlook: the Plaguelands guide's way to Chillwind Camp starts from Ironforge
+# (the Southshore flight).
 # Order (0.4.3 fix round): Donova's camp in western Winterspring (Gregan's elixir for The Videre Elixir, the
 # Frostfire furbolgs at 53-55) and Felpaw Village's cauldron on the way out by Talonbranch Glade; Ratchet and
 # Gadgetzan (Gaeriyan's grave), Un'Goro Crater's second visit (Linken and J.D. Collie, the pylons, the expedition,
