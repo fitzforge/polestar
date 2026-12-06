@@ -35,7 +35,7 @@ return {
 
 	-- Step 7: Dorius Stonetender
 	-- {area:247} Grimesilt Dig Site · {area:1959} Dustfire Valley · {object:175704} Singed Letter
-	["Dorius stands by the road beside the {area:247}. The escort runs north-east to {area:1959}, and the {object:175704} he leaves on the road takes the hand-in."] = "",
+	["Dorius stands by the road beside the {area:247}. The escort runs north-east to {area:1959}, and the {object:175704} he leaves on the road takes the hand-in."] = "杜里奥斯·裂石站在{area:247}旁的路边。一路向东北护送他去{area:1959}。他会在路上留下{object:175704}，用它交任务。",
 	-- {npc:8256} Curator Thorius · {zone:1455} Ironforge
 	["For {npc:8256} in {zone:1455}, at the end of this guide"] = "在本指南结尾交给{zone:1455}的{npc:8256}",
 
@@ -138,7 +138,7 @@ return {
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
 	["Sentry Braziers"] = "哨兵火盆",
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
-	["The four Sentry Braziers sit along the rim of the Cauldron, from the south-west round to the south-east."] = "",
+	["The four Sentry Braziers sit along the rim of the Cauldron, from the south-west round to the south-east."] = "四个哨岗火盆沿大熔炉的边缘分布，从西南一路绕到东南。",
 
 	-- Step 38: Level 48.98
 	["Level 48.98"] = "等级 48.98",

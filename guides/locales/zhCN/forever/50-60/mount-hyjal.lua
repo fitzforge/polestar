@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1451} Silithus
-	["About 100 quests in Forever's new endgame zone, 57 to 59, then on to {zone:1451}."] = "在Forever新的终局区域完成约100个任务，57到59级，然后前往{zone:1451}。",
+	["About 100 quests in Forever's new endgame zone, 57 to 59, then on to {zone:1451}."] = "在无限服的新终局区域完成约100个任务，从57级升到59级，然后前往{zone:1451}。",
 
 	-- Step 1: Into Mount Hyjal
 	-- {area:616} Mount Hyjal
@@ -45,7 +45,7 @@ return {
 	-- Step 5: Seeds and owl eggs
 	["Seeds and owl eggs"] = "种子和猫头鹰蛋",
 	-- {npc:266803} Quintus Wainworth · {npc:266802} Thark Gorax
-	["The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards {npc:266803} and {npc:266802}."] = "种子和猫头鹰蛋在隐士的洞穴与来时道路之间的山坡上。沿坡向东北，朝{npc:266803}和{npc:266802}所在的位置找。",
+	["The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards {npc:266803} and {npc:266802}."] = "在隐士的洞穴与来时道路之间的山坡上，找红色或黄色的小花采种子。猫头鹰蛋也在这一带。沿坡向东北，朝{npc:266803}和{npc:266802}所在的位置找。",
 
 	-- Step 7: Kaylaena Springwhisper's workshop
 	-- {npc:249235} Kaylaena Springwhisper
@@ -341,7 +341,7 @@ return {
 	["Owl feathers"] = "猫头鹰羽毛",
 	-- {npc:264089} Eluneth · {area:16848} Elderwild
 	-- plural, as words: Hyjal Owls = {npc:249053} Hyjal Owl · Death Wailers = {npc:249226} Death Wailer
-	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "",
+	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "海加尔猫头鹰栖息在{npc:264089}和树皮地洞之间的山坡上，羽毛要带去{area:16848}。猫头鹰的巢很小，位置贴近地面，每个巢里都有一根羽毛。猫头鹰也会掉落羽毛，概率约四成，找巢时可以顺路击杀遇到的猫头鹰。\n小心，61 级稀有精英死亡哀嚎者在西侧山坡上游荡，尽量绕开。\n小心，60 级精英树人晦根在{npc:264089}附近的山坡上巡逻。只要你不攻击它，它就不会主动攻击。把猫头鹰引离它的巡逻路线再打。",
 
 	-- Step 77: Examine the unmarked grave
 	["Examine the unmarked grave"] = "查看无名坟墓",
@@ -493,7 +493,7 @@ return {
 	-- Step 111: Inspect the corrupted growth
 	["Inspect the corrupted growth"] = "查看腐化树瘤",
 	-- {area:16867} Shrine of Aviana · {npc:260825} Phoebe Highfeather
-	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "从宁静摇篮向东前往{area:16867}，虫翅鹰身人就在那儿筑巢。神殿西侧山坡上有一处腐化瘤，可从那里接取任务，之后交给{npc:260825}。",
+	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "从宁静摇篮向东前往{area:16867}，虫翅鹰身人就在那儿筑巢。神殿西侧山坡上有一处腐化赘生物，可从那里接取任务，之后交给{npc:260825}。",
 	["remove the corrupted knots on the trees just north-west of the shrine, on your way"] = "顺路清除神殿西北边不远处树上的腐化树瘤",
 
 	-- Step 112: Skylord Omnuron
