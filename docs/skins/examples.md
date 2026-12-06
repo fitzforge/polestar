@@ -119,7 +119,7 @@ window = function(frame, base, k)
 end,
 ```
 
-**A hook on every surface.** All twenty-two hooks are there; those that draw
+**A hook on every surface.** All twenty-four hooks are there; those that draw
 add the same idea where it lands, after Polestar's own look is on: a glow of
 `accent2` behind the arrow's dial (`kit.glow`), a shadow under the step pins'
 numbers, the moonline over the guide window's title, a bar of `accent2`
@@ -133,7 +133,7 @@ step works on, gone once it is done) and one under a meter as long as its
 share (`guideMeter`). `guideAnchor` answers nil,
 `guidePlace` false and `guideTakes` false, `guidePerson` the height it is
 given, `guideInset` 0, `guideShows` the default it is given, `guideSpace`
-nil and `guideUpRow` leaves the rows as they are: Moonlit keeps the heads-up card,
+nil, and `guideUpRow`, `guideJourney` and `guideHere` leave the rows as they are: Moonlit keeps the heads-up card,
 every part of the window and every goal where and as Polestar puts them.
 Two of them:
 

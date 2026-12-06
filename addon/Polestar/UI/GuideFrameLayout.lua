@@ -480,6 +480,14 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- copy (the settings preview) shows a sample route (JP.Sample) while
 	-- nav.journeySteps is on. A skin may place it itself (guidePlace
 	-- "journey"). Returns the new y.
+	-- The Journey's frame joins the window's parts once it is built (Theme.GuideParts().journey, nil before): a
+	-- layout restyles it from there, shown or not.
+	local function journeyPart(f)
+		if not GF.parts or GF.parts.journey == f then return end
+		GF.parts.journey = f
+		local skinParts = GF.SkinParts and GF.SkinParts()
+		if skinParts then skinParts.journey = f end
+	end
 	local function stackJourney(y, width)
 		local JP = UI.JourneyPanel
 		if not GF.live then
@@ -487,6 +495,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not GF.journeySample then GF.journeySample = JP.Sample(body) or false end
 			local s = GF.journeySample
 			if not s then return y end
+			journeyPart(s.frame)
 			if ns.Get("nav.journeySteps") and GF.Shows("journey", not compact()) then
 				s.frame:Show()
 				return place("journey", s.frame, y, s.Layout(width), width)
@@ -496,6 +505,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local jf = JP and JP.frame
 		if not jf then return y end
+		journeyPart(jf)
 		if jf.psHas and GF.Shows("journey", not compact()) then
 			jf:Show()
 			return place("journey", jf, y, JP.Layout(width), width)

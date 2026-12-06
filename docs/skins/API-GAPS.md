@@ -154,3 +154,17 @@ author, and a suggested fix, or that it is done and how. Items marked
     (`GuideFrame.PlacedRegions()`, so the steps before stand over the first
     one). Suggested: hand a region's model to `guidePlace` (a fifth argument)
     and the card's first region to `guideRender`'s parts.
+27. **Two parts wrote or laid themselves out with no word to the layout:
+    done.** The Journey writes its rows anew for a route of the same shape
+    as the last without a layout of the window, and While you're here lays
+    itself out alone when a distance changes and its height holds; neither
+    was followed by `guideLayout`, so a layout that had moved a row's pieces
+    (a right-aligned one: the glyph before its text) had them wrong until
+    the next step. The Journey was not among `Theme.GuideParts()` either,
+    though `guidePlace` was asked for it: Atlas reads `UI.JourneyPanel`, which
+    another addon's layout may not. Now `guideJourney(journey)` runs after
+    the Journey wrote its rows and `guideHere(here, width)` after While
+    you're here laid its rows out, `GuideParts().journey` is the panel's
+    frame with its pieces by name on it (`Head`, `Dest`, `More`, `Rows`),
+    and `guidePlace`'s `"journey"` is documented (capability
+    `guideParts.journey`).

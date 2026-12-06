@@ -84,6 +84,14 @@ HOOKS.trackerPlace, LAYOUT_HOOKS.trackerPlace = true, true
 -- "nextrun", ...).
 HOOKS.guideKindRow, HOOKS.guideMeter = true, true
 LAYOUT_HOOKS.guideKindRow, LAYOUT_HOOKS.guideMeter = true, true
+-- Two parts write or lay themselves out between two layouts of the window too, where no guideLayout follows: the
+-- Journey (UI/JourneyPanel.lua: a leg done, a new route of the same shape) and While you're here
+-- (UI/GuideFrameHere.lua: a distance changed). guideJourney(journey) runs after the Journey wrote its rows (not
+-- on its once-a-second countdown),
+-- guideHere(here, width) after While you're here laid its rows out. A skin or a layout may set them; the Journey's
+-- frame is in Theme.GuideParts() (capability "guideParts.journey").
+HOOKS.guideJourney, HOOKS.guideHere = true, true
+LAYOUT_HOOKS.guideJourney, LAYOUT_HOOKS.guideHere = true, true
 
 local CAPABILITIES = {}
 for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontSizes", "textShadow", "icons", "media.band",
@@ -92,7 +100,7 @@ for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontS
 	"variants", "resolve", "shadow", "artTint", "media.dart", "tokens.accent2", "tokens.glow", "tokens.pins",
 	"kit.glow", "kit.gameArt", "kit.crossfade", "kit.tintArt", "kit.gradient.horizontal", "kit.color",
 	"media.pins", "arrow.parts", "pin.parts", "skins.installed", "theme.functions", "layouts", "layouts.preset", "guideReach",
-	"guideParts.kind" }) do CAPABILITIES[c] = true end
+	"guideParts.kind", "guideParts.journey" }) do CAPABILITIES[c] = true end
 for kind in pairs(PAINT_KINDS) do CAPABILITIES["surfaces." .. kind] = true end
 for name in pairs(HOOKS) do CAPABILITIES["surfaces." .. name] = true end
 
@@ -371,7 +379,8 @@ end
 -- capability "guideParts"): window, strip (tabs), nav (the step bar), body,
 -- card (the step), last (the steps before, over the header: Rows), person (its header), goals (the scroll of goal rows), rows
 -- (the goal rows, pooled), tip, after ("Then:"), along, upnext, empty, banner,
--- foot (the progress), here (While you're here). Frames to place things by
+-- foot (the progress), here (While you're here), journey (the Journey, once
+-- it is built: Head, Dest, More, Rows). Frames to place things by
 -- and to restyle; nil before the window is built. One table, made once. The
 -- live window's: the guide hooks run for every guide window (the settings
 -- preview's copy too, and a preset card's drawn with the layout it picks),

@@ -11518,6 +11518,13 @@ cut early when the report is too long).
 
 ### Journey panel
 
+A layout or a skin reaches the panel through the Skin API: its frame is
+`Theme.GuideParts().journey` (`Head`, `Dest`, `More`, `Rows` on it by name,
+set by `build`; `journeyPart` in `UI/GuideFrameLayout.lua` adds it to the
+window's parts), `guidePlace` is asked for `"journey"`, and `JP.Refresh` ends
+by calling the hook `guideJourney(journey)`, since a route of the same shape
+gets no layout of the window (`unmoved`) and so no `guideLayout`.
+
 `UI/JourneyPanel.lua` (`UI.JourneyPanel`; adapted from Shortest Path
 Forever's journey tracker with Cillian Berragan's permission) shows the
 travel route's steps in the guide window, right under the focus they lead
