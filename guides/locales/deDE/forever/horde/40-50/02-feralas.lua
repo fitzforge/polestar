@@ -125,7 +125,7 @@ return {
 	-- Step 26: Unfinished Wild Shore errands
 	-- {area:43} Wild Shore
 	["Unfinished {area:43} errands"] = "Unerledigte Aufträge in {area:43}",
-	["At 42 with pirate work still owed, the shore tents are the place, not the ships."] = "",
+	["At 42 with pirate work still owed, the shore tents are the place, not the ships."] = "Auf Stufe 42, wenn die Piratenarbeit noch offen ist, sind die Strandzelte der Ort, nicht die Schiffe.",
 
 	-- Step 30: Fly to Grom'gol
 	-- {area:35} Booty Bay
