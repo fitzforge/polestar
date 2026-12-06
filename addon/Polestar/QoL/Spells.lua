@@ -553,13 +553,24 @@ local function actionBarSpellNames()
 end
 
 -- The next riding training milestone the character has not learned yet:
--- 100g at 40 (Apprentice) or 1,000g at 60 (Journeyman); nil once both are learned.
+-- 100g at 40 (Apprentice) or 1,000g at 60 (Journeyman), at the riding banner's
+-- price (QoL/Riding.lua: 10% off at Honored with the home faction); nil once
+-- both are learned.
 function Spells.RidingTarget(level)
 	local R = QoL.Riding
+	local function target(tier, at, base)
+		local cost = base
+		if R and R.EffectiveCost then
+			local info = ns.Compat.GetPlayerInfo and ns.Compat.GetPlayerInfo() or {}
+			local trainer = R.TrainerFor and R.TrainerFor(info.race, info.faction)
+			cost = R.EffectiveCost(tier, trainer and trainer.faction) or base
+		end
+		return { tier = tier, level = at, cost = cost }
+	end
 	local has1 = R and R.HasRiding and R.HasRiding(1) or false
-	if not has1 then return { tier = 1, level = 40, cost = Spells.RIDING_40 } end
+	if not has1 then return target(1, 40, Spells.RIDING_40) end
 	local has2 = R and R.HasRiding and R.HasRiding(2) or false
-	if not has2 then return { tier = 2, level = 60, cost = Spells.RIDING_60 } end
+	if not has2 then return target(2, 60, Spells.RIDING_60) end
 	return nil
 end
 
