@@ -460,7 +460,12 @@ end
 -- Your quest log
 ---------------------------------------------------------------------------
 
--- quest id -> its counts as sent ("5/8,0/1"; "" without objectives).
+-- quest id -> its counts as sent ("5/8,0/1"; "" without objectives). A line
+-- that is done goes out whole, as the Engine counts it done (objectiveState):
+-- finished, or its quest ready to hand in (Compat.IsQuestReadyForTurnIn: no
+-- item or kill line short). A line that reads 0/1 while done went out as
+-- 0/1, and a member who waits for the group read that as still needed
+-- (#5425).
 function Party.ReadLog()
 	local out = {}
 	local Q = C_QuestLog
@@ -472,10 +477,12 @@ function Party.ReadLog()
 		if q and q > 0 and not out[q] and kept < MAX_QUESTS then
 			kept = kept + 1
 			local objs = ns.Compat.GetQuestObjectives(q) or {}
+			local ready = #objs > 0 and ns.Compat.IsQuestReadyForTurnIn(q)
 			local parts = {}
 			for j = 1, math.min(#objs, MAX_OBJECTIVES) do
 				local o = objs[j]
-				parts[j] = math.min(o.numFulfilled, MAX_COUNT) .. "/" .. math.min(o.numRequired, MAX_COUNT)
+				local cur = (o.finished or ready) and o.numRequired or o.numFulfilled
+				parts[j] = math.min(cur, MAX_COUNT) .. "/" .. math.min(o.numRequired, MAX_COUNT)
 			end
 			out[q] = concat(parts, ",")
 		end
