@@ -887,7 +887,9 @@
 -- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   Drop chance on goals
---   A goal to collect a quest item shows how often it drops, in front of its count: "Centaur Ear 20% · 3/15".
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
 
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
@@ -5563,7 +5565,9 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
 L["Drop chance on goals"] = "목표에 획득 확률 표시"
-L["A goal to collect a quest item shows how often it drops, in front of its count: \"Centaur Ear 20% · 3/15\"."] = "퀘스트 아이템을 모으는 목표에 카운터 앞에 얼마나 자주 나오는지 표시합니다: \"Centaur Ear 20% · 3/15\"."
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "퀘스트 아이템을 모으는 목표는 그 아래 줄에 아이템의 드롭 확률을 보여줍니다: \"Found all over this area: 39 spots · drops 20%\"."
+L["Drop chance %s"] = "드롭 확률 %s"
+L["drops %s"] = "드롭 확률 %s"
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "알림 줄"

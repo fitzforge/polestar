@@ -32,7 +32,7 @@ test("DropChanceRange: the goal's own mob, else the range over placed droppers",
 	assert.deepEqual(out[0], { one: [80, 80], range: [5, 80], own: [5, 5], texts: ['20%', '5–80%', '0.25%', '4.5%'] });
 });
 
-test('the goal line puts the drop chance in front of its count', () => {
+test('the line under a collect goal says how often its item drops; the goal line and its count stay as they are', () => {
 	const out = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
@@ -43,18 +43,21 @@ test('the goal line puts the drop chance in front of its count', () => {
 		Q.AddChunk("npcs", 299, 299, string.char(10) .. "299" .. string.char(9) .. "'Young Wolf;1429;0;1;45.3;30.3;11" .. string.char(10))
 		Q.AddChunk("items", 750, 750, string.char(10) .. "750" .. string.char(9) .. "'Tough Wolf Meat;1;299;20;0" .. string.char(10))
 		local goal = { t = "collect", item = 750, quest = 33, text = "Tough Wolf Meat", status = "active", progress = { cur = 3, max = 8 } }
-		local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+		local function plain(s) return s and (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) or false end
 		emit(UI.GoalDropChance(goal) or false)
-		emit(plain(UI.GoalLine(goal)):find("20% · 3/8", 1, true) ~= nil)
-		emit(plain(UI.GoalLine(goal, nil, nil, true)):sub(-5) == "  20%")
+		emit(plain(UI.GoalLine(goal)):find("%", 1, true) ~= nil)
+		emit(plain(UI.GoalSubline(goal)))
+		goal.spots, goal.spread = 39, true
+		emit(plain(UI.GoalSubline(goal)))
 		Polestar.Set("ui.goalDropChance", false)
 		emit(UI.GoalDropChance(goal) or false)
+		emit(plain(UI.GoalSubline(goal)))
 		goal.status = "done"
 		Polestar.Set("ui.goalDropChance", true)
-		emit(plain(UI.GoalLine(goal)):find("%", 1, true) ~= nil)
+		emit(UI.GoalDropChance(goal) or false)
 		`,
 	}).emitted;
-	assert.deepEqual(out, ['20%', true, true, false, false]);
+	assert.deepEqual(out, ['20%', false, 'Drop chance 20%', 'Found all over this area: 39 spots  ·  drops 20%', false, 'Found all over this area: 39 spots', false]);
 });
 
 const SETUP = `
@@ -97,46 +100,12 @@ test('an item-starter collect row ("Kill X for its item") shows its mob\'s chanc
 		local view = { goals = { [5] = accept } }
 		local goal = { t = "collect", item = 750, text = "Kill Shadumbra", fromId = 299, starterOf = 5, status = "active", progress = { cur = 0, max = 3 } }
 		local reading = UI.ReadingGoal(view, goal)
-		local line = plain(UI.GoalLine(reading))
+		local sub, chance = UI.GoalSubline(reading), UI.GoalDropChance(reading)
 		goal.status = "done"
-		emit({ quest = reading.quest, chance = UI.GoalDropChance(reading), line = line, done = plain(UI.GoalLine(UI.ReadingGoal(view, goal))) })`,
+		emit({ quest = reading.quest, chance = chance, sub = sub and plain(sub) or false, done = UI.GoalDropChance(UI.ReadingGoal(view, goal)) or false })`,
 	}).emitted[0];
 	assert.equal(out.quest, 77);
 	assert.equal(out.chance, '20%', "the goal's own mob's chance, not the range over every dropper");
-	assert.match(out.line, /20% · 0\/3$/);
-	assert.doesNotMatch(out.done, /%/, 'no chance once the item is in');
-});
-
-// UI.FitCounts keeps a count whole; the chance in front of it ("20% · 3/8") goes with it, never ending a line alone.
-test('a narrow row moves the drop chance with its count to the next line', () => {
-	const out = runAddon({
-		stubs: ['stub_world.lua'],
-		addons: ['Polestar'],
-		script: `${SETUP}
-		-- A font string that wraps at WIDTH visible characters, at spaces.
-		local WIDTH = 20
-		local function fake()
-			local fs = { text = "" }
-			function fs:SetText(t) self.text = t end
-			function fs:GetText() return self.text end
-			function fs:GetLineHeight() return 10 end
-			function fs:GetStringHeight()
-				local lines, n = 1, 0
-				local vis = self.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
-				for word, sep in vis:gmatch("([^ \\n]*)([ \\n]?)") do
-					if n > 0 and n + #word > WIDTH then lines, n = lines + 1, 0 end
-					n = n + #word + (sep == " " and 1 or 0)
-					if sep == "\\n" then lines, n = lines + 1, 0 end
-				end
-				return lines * 10
-			end
-			return fs
-		end
-		local goal = { t = "collect", item = 750, quest = 33, text = "Tough Wolf Meat", fromId = 299, status = "active", progress = { cur = 3, max = 8 } }
-		local fs = fake()
-		UI.SetCounted(fs, UI.GoalLine(goal))
-		UI.FitCounts(fs)
-		emit({ text = plain(fs:GetText()) })`,
-	}).emitted[0];
-	assert.equal(out.text, 'Tough Wolf Meat\n20% · 3/8');
+	assert.match(out.sub, /20%/);
+	assert.equal(out.done, false, 'no chance once the item is in');
 });

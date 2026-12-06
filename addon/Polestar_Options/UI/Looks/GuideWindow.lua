@@ -366,7 +366,7 @@ function UI.GuideWindowScene(band)
 			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
 			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
-			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = texts, ["ui.notesOpen"] = { P.tip },
+			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = details, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
 		}) do
 			light(key, parts)
@@ -707,7 +707,7 @@ local SPECS = {
 			help = L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."],
 			search = "whole step, every goal, all goals, one person at a time, hub, expand" },
 		{ kind = "toggle", key = "ui.goalDropChance", label = L["Drop chance on goals"],
-			help = L["A goal to collect a quest item shows how often it drops, in front of its count: \"Centaur Ear 20% · 3/15\"."],
+			help = L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."],
 			search = "drop chance, drop rate, loot chance, percent, collect, quest item" },
 		{ kind = "toggle", key = "guideWindow.foldDone", label = L["Fold finished goals"], new = "0.4.4",
 			-- Only a layout that keeps finished goals in place (its defaults name it) offers it.

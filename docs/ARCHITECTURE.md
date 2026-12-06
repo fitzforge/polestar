@@ -11416,15 +11416,15 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 
 ### Guide window drop chance (`UI.GoalDropChance`, `ui.goalDropChance`)
 
-An open `collect` goal with an `item` ends in how often the item drops
-(`UI.GoalLine`), so it shows wherever that function draws: the guide
-window's rows, "while here" rows, the step list and the row tooltips. With a
-count shown, the chance goes in front of it, chance and dot in textDim, the
-space after the dot outside the colours (`UI.FitCounts` moves the chance and
-the count to the next line together): `20% · 3/8`; with no count shown, the
-line ends in `20%`. A done or skipped goal has none. An item-starter row
-(`UI.ReadingGoal`, "Kill Shadumbra for Shadumbra's Head") is such a collect
-goal, so it has one until the item is in the bags.
+An open `collect` goal with an `item` says how often the item drops on its
+line under the text (`UI.GoalSubline`), after where it is found: "Found all
+over this area: 39 spots  ·  drops 20%", or "Drops 20%" as the line's first
+part. The goal's own line and its count are left alone, so the chance never
+reads as progress. It shows wherever that line does: the guide window's rows
+(in every layout), "while here" rows, the step list and the row tooltips. A
+done or skipped goal has none. An item-starter row (`UI.ReadingGoal`, "Kill
+Shadumbra for Shadumbra's Head") is such a collect goal, so it has one until
+the item is in the bags.
 
 The number comes from `QuestDB.DropChanceRange(item, goal.fromId)`: the goal's
 own mob when the item lists it, else the lowest and highest chance over the
@@ -11435,11 +11435,7 @@ the quest tooltips use it as well. It needs the quest database running.
 
 It has its own switch, `ui.goalDropChance` (Guide window > Parts > Step text,
 default on), and reads nothing from any other addon: it shows whether or not
-Questie is loaded. Under the Atlas layout the chance leaves the line and
-stands under the count in the small font. Atlas finds it in the line by
-`UI.GoalLine`'s colour markup, sets `row.psSkinCountUnder`, and
-`GF.MeasureRow` widens the count column to it and grows the row by it and by
-the "Other" button hung under it.
+Questie is loaded.
 
 ### Step browser
 

@@ -899,7 +899,9 @@
 -- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   Drop chance on goals
---   A goal to collect a quest item shows how often it drops, in front of its count: "Centaur Ear 20% · 3/15".
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
 
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
@@ -5575,7 +5577,9 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
 L["Drop chance on goals"] = "Chance de butin sur les objectifs"
-L["A goal to collect a quest item shows how often it drops, in front of its count: \"Centaur Ear 20% · 3/15\"."] = "Un objectif de collecte d'un objet de quête affiche la fréquence à laquelle il est lâché, devant son compteur : \"Centaur Ear 20% · 3/15\"."
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "Un objectif de ramasser un objet de quête indique, sur la ligne en dessous, à quelle fréquence il tombe : \"Found all over this area: 39 spots · drops 20%\"."
+L["Drop chance %s"] = "Chance de butin %s"
+L["drops %s"] = "chance de butin %s"
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "File d'alertes"

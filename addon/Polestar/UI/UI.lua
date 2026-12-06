@@ -34,7 +34,7 @@ ns.RegisterDefaults("ui", {
 	footAt = "goals", -- with heightMode "fixed": the progress bar right under the last goal ("goals") or on the window's edge ("edge")
 	heightMode = "fit", -- "fit": the window follows the step up to maxHeight; "fixed": it is always maxHeight tall; "auto": it grows into all the room on screen (under its top edge; with growUp, over its bottom one)
 	wholeStep = false, -- the card lists every goal of the step, finished ones kept, instead of one person at a time (#843)
-	goalDropChance = true, -- an open collect goal's count starts with how often its item drops ("Centaur Ear 20% · 3/15")
+	goalDropChance = true, -- an open collect goal's line under it says how often its item drops ("Found all over this area: 39 spots · drops 20%")
 	upcoming = 0, -- Up next is off by default (the reading flow names the next person instead)
 	upcomingOpen = false, -- when on, upcoming steps start listed instead of collapsed
 	showNotes = true,
@@ -1114,6 +1114,10 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if source then parts[#parts + 1] = source end
 	local area = UI.AreaLine(goal)
 	if area then parts[#parts + 1] = area end
+	-- An open collect goal: how often its item drops (UI.GoalDropChance), after
+	-- where it is found ("Found all over this area: 39 spots · drops 20%").
+	local chance = UI.GoalDropChance(goal)
+	if chance then parts[#parts + 1] = format(#parts > 0 and L["drops %s"] or L["Drop chance %s"], chance) end
 	local farm = farmSpot(goal)
 	if farm then parts[#parts + 1] = farm end
 	local chosen = farm or (type(goal.alternatives) == "number" and goal.alternatives > 0)
@@ -1165,10 +1169,6 @@ end
 -- its own column: a profession guide's).
 function UI.GoalLine(goal, questHex, dungeon, noCount)
 	local plain = goal.status == "done" or goal.status == "skipped"
-	-- An open collect goal: how often its item drops (UI.GoalDropChance), in
-	-- front of its count ("20% · 3/8"); with no count, at the line's end.
-	local chance = not plain and UI.GoalDropChance(goal)
-	chance = chance and "|c" .. Theme.Hex("textDim") .. chance
 	local text = objectiveText(goal, goal.status ~= "skipped")
 	if not text then
 		text = plain and UI.MarkQuestName(goal, UI.PlainGoalText(goal), dungeon) or UI.GoalText(goal, questHex, dungeon)
@@ -1176,13 +1176,9 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 		if count and goal.status ~= "skipped" then
 			local p = goal.progress
 			local full = goal.status == "done" or (p.cur or 0) >= p.max
-			count = "|c" .. Theme.Hex(full and "success" or "text") .. count .. "|r"
-			-- The space after the dot stays outside the colours: UI.FitCounts breaks a line there, not inside "20% ·".
-			if chance then count, chance = chance .. " \194\183|r " .. count, nil end
-			text = text .. "  " .. count
+			text = text .. "  |c" .. Theme.Hex(full and "success" or "text") .. count .. "|r"
 		end
 	end
-	if chance then text = text .. "  " .. chance .. "|r" end
 	-- A timed quest's open goal: its time left (Quests/Timed.lua).
 	local timer = not plain and ns.Timed and ns.Timed.Badge(goal)
 	if timer then text = text .. "  " .. timer end
@@ -1201,6 +1197,7 @@ end
 -- it, else over the droppers the data places.
 function UI.GoalDropChance(goal)
 	if goal.t ~= "collect" or not goal.item or not ns.Get("ui.goalDropChance") then return nil end
+	if goal.status == "done" or goal.status == "skipped" then return nil end
 	local Q = ns.QuestDB
 	if not (Q and Q.IsRunning and Q.IsRunning() and Q.DropChanceRange) then return nil end
 	local from, also = goal.fromId, goal.fromAlsoId
@@ -1239,15 +1236,12 @@ function UI.FitCounts(fs)
 		while true do
 			local s, e = out:find("%d+/%d+", from)
 			if not s then break end
-			-- A count's drop chance in front ("20% · 3/8", UI.GoalLine) moves with it: the unit starts at the chance.
-			local b, u = s, s
-			if b > 10 and out:sub(b - 10, b - 1):find("^|c%x%x%x%x%x%x%x%x$") then b = b - 10 end
-			local c0 = out:sub(1, b - 1):match("()|c%x%x%x%x%x%x%x%x%d[^|]* \194\183|r $")
-			if c0 then b, u = c0, c0 + 10 end
-			fs:SetText(out:sub(1, u))
+			fs:SetText(out:sub(1, s))
 			local before = fs:GetStringHeight()
 			fs:SetText(out:sub(1, e))
 			if fs:GetStringHeight() > before + 0.5 then
+				local b = s
+				if b > 10 and out:sub(b - 10, b - 1):find("^|c%x%x%x%x%x%x%x%x$") then b = b - 10 end
 				local a = b
 				while a > 1 and out:sub(a - 1, a - 1) == " " do a = a - 1 end
 				if a > 1 and a < b and out:sub(a - 1, a - 1) ~= "\n" then

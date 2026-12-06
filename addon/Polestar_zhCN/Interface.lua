@@ -744,7 +744,9 @@
 -- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   Drop chance on goals
---   A goal to collect a quest item shows how often it drops, in front of its count: "Centaur Ear 20% · 3/15".
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
 
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
@@ -5421,7 +5423,9 @@ L["The line under the steps: XP per hour, time to level and your pace. Boosted R
 L["Quest log notices"] = "任务日志提示"
 L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "关于任务日志的提示行：不在你路线上的任务（在步骤中以及指南完成时），以及之后没有指南会接收的已完成任务。关闭后，指南窗口的菜单中仍有“清理任务日志”和“交还已完成的任务”。"
 L["Drop chance on goals"] = "目标显示掉落几率"
-L["A goal to collect a quest item shows how often it drops, in front of its count: \"Centaur Ear 20% · 3/15\"."] = "收集任务物品的目标会在计数前显示该物品的掉落几率：\"Centaur Ear 20% · 3/15\"。"
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "收集任务物品的目标会在其下方一行显示该物品的掉落几率：\"Found all over this area: 39 spots · drops 20%\"。"
+L["Drop chance %s"] = "掉落几率 %s"
+L["drops %s"] = "掉落几率 %s"
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "提醒队列"
