@@ -5542,5 +5542,13 @@
 			{ "kind": "questie", "ref": "QuestieDB 1.1.5: rank 2 (1.1.2: none)" }
 		],
 		"note": "Sabella No-Eyes is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
+	},
+	"259013": {
+		"set": { "faction": "AH" },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5405: Resaan Nimbuswalker is a dead body the player interacts with for Resaan's Heirloom, not a creature to kill" },
+			{ "kind": "tdb", "ref": "creature_template 259013 faction 35, the faction template of Ealaane Nimbuswalker (259012), who gives The Fate of a Loved One (94897) to both factions" }
+		],
+		"note": "Resaan Nimbuswalker (npc 259013) lies dead in the Ruins of Ban'aethal on Zephras Isle; Resaan's Heirloom (266434) for The Fate of a Loved One (94897) is got by interacting with his body (#5405). The compiled collect goal carried no side for him, so the addon counted him as hostile, and both factions' Zephras Isle guides read \"Kill Resaan Nimbuswalker for Resaan's Heirloom\"."
 	}
 }
