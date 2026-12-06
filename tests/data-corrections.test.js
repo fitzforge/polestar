@@ -1303,3 +1303,12 @@ test('Find the Gems: use Talvash\'s Phial of Scrying anywhere and hand it in at 
 	assert.deepEqual([step.action, step.item], ['use-item', 7667]);
 	assert.match(step.fact, /wherever you are/);
 });
+
+// #5408 (imp): the hand-in guide's "Collect Bloodpetal Sprout" step said nothing about what the sprouts are for. Its
+// note (the Codex's how) now says: Muigin's follow-up to Haze of Evil, handed in at one talk, never in the log.
+test('Bloodpetal Sprouts says what the sprouts are for and that Muigin takes them in one talk (#5408)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[4144].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'object', 164958, 11315, 3]);
+	assert.match(step.fact, /follow-up to Haze of Evil/);
+	assert.match(step.fact, /never shows in your log/);
+});

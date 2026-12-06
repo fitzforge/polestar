@@ -1296,6 +1296,12 @@
 				{ "n": 1, "action": "use-item", "item": 7667, "fact": "Find the Gems is handed in at Talvash's Scrying Bowl, which Talvash's Phial of Scrying calls up beside you: use the phial wherever you are, then hand the quest in at the bowl. No need to go back to Ironforge.", "confidence": "high" }
 			],
 			"note": "Find the Gems (2201) ends at Talvash's Scrying Bowl (object 112877), which the phial (7667) summons (spell 9489). Source: players' in-game recordings to 2026-12-06: hand-ins at the bowl at eight different places by eight people (Ironforge in five spots, the Badlands twice, Un'Goro Crater), six of them a few seconds after a cast of 9489; the player report #5239. The data placed the bowl only in Ironforge, so the hand-in guide sent players there."
+		},
+		"4144": {
+			"steps": [
+				{ "n": 1, "action": "collect", "target": { "type": "object", "id": 164958 }, "item": 11315, "count": 3, "fact": "Bloodpetal Sprouts is Muigin's follow-up to Haze of Evil: pick three Bloodpetal Sprouts from the small sprout plants on the ground around Un'Goro Crater, then bring them to Muigin at Marshal's Refuge. He takes them in one talk, so the quest never shows in your log.", "confidence": "high" }
+			],
+			"note": "Bloodpetal Sprouts (4144) is a hand-in at one talk with Muigin (9119), never in the log (quests.json `direct`). Source: players' in-game recordings to 2026-12-06: 32 people handed it in, none accepted it first; the sprouts come from the Bloodpetal Sprout object (164958) in the data. The hand-in guide's collect step said nothing about what the sprouts are for (#5408)."
 		}
 	}
 }
