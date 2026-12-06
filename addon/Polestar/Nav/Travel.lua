@@ -857,7 +857,7 @@ Travel.RIDING = {
 -- last one left before it starts (`n`: the vertices it used, `paths`: its
 -- path nodes). A plan made while another runs (a walk cost or hook planning
 -- again) makes its own; planRoute below hands them out.
-local planScratch = { busy = false, n = 0, vn = 0, paths = 0, vc = {}, vx = {}, vy = {}, vkind = {}, vref = {}, vzone = {}, pathV = {},
+local planScratch = { busy = false, n = 0, vn = 0, keys = 0, dn = 0, nt = 0, touched = {}, paths = 0, vc = {}, vx = {}, vy = {}, vkind = {}, vref = {}, vzone = {}, pathV = {},
 	dist = {}, tm = {}, prev = {}, via = {}, done = {}, wflags = {}, stranded = {}, onFoot = {}, hk = {}, hv = {}, tw = {}, ty = {}, nw = {} }
 
 -- The static graph: a plan's vertices but its start and target (flight masters, docks and portal ends,
@@ -937,16 +937,31 @@ local function planBody(p, S)
 	if S then G, codes = Travel.GraphCodes(p, tg, walkOnly, faction, known) end
 	if S then
 		vc, vx, vy, vkind, vref, vzone = S.vc, S.vx, S.vy, S.vkind, S.vref, S.vzone
-		-- What the last plan left past this one's own writes (dist and the
-		-- dense arrays are written for every vertex below; the search's arrays
-		-- hold two arrivals per vertex, #2812).
+		-- What the last plan left past this one's own writes (the dense arrays are written for every vertex below; the
+		-- search's arrays hold two arrivals per vertex, #2812). Only the entries the last search wrote (S.touched, its
+		-- start and every arrival it relaxed) and the key vertices' walks to the target: clearing all 2 * S.n was
+		-- a tenth of an estimate. A plan stopped part way (S.nt nil) clears them all.
 		local tm, prev, via, done, wflags, stranded, onFoot, tw, ty, nw = S.tm, S.prev, S.via, S.done, S.wflags, S.stranded, S.onFoot, S.tw, S.ty, S.nw
-		for i = 1, S.n do
-			stranded[i], onFoot[i], tw[i], ty[i], nw[i] = nil, nil, nil, nil, nil
+		local touched, nt, last = S.touched, S.nt, S.n
+		if nt and last > 0 then
+			local dist = S.dist
+			for j = 0, nt do
+				local i = j == 0 and 1 or touched[j]
+				tm[i], prev[i], via[i], done[i], wflags[i], dist[i] = nil, nil, nil, nil, nil, huge
+				local u = (i - 1) % last + 1
+				stranded[u], onFoot[u] = nil, nil
+			end
+			for i = 1, S.keys do tw[i], ty[i], nw[i] = nil, nil, nil end
+		else
+			for i = 1, S.n do
+				stranded[i], onFoot[i], tw[i], ty[i], nw[i] = nil, nil, nil, nil, nil
+			end
+			for i = 1, 2 * S.n do
+				tm[i], prev[i], via[i], done[i], wflags[i] = nil, nil, nil, nil, nil
+			end
+			S.dn = 0
 		end
-		for i = 1, 2 * S.n do
-			tm[i], prev[i], via[i], done[i], wflags[i] = nil, nil, nil, nil, nil
-		end
+		S.nt = nil
 		if G then
 			vc, vx, vy, vkind, vref, vzone = G.vc, G.vx, G.vy, G.vkind, G.vref, G.vzone
 		else
@@ -1115,6 +1130,7 @@ local function planBody(p, S)
 			end
 		end
 		keys = n
+		if S then S.keys = keys end
 		pathV = S and S.pathV or {}
 		for i = 1, pathCount do
 			if p.work and i % 32 == 0 then p.work() end
@@ -1533,10 +1549,14 @@ local function planBody(p, S)
 	if S then
 		dist, tm, prev, via, done, hk, hv, wflags = S.dist, S.tm, S.prev, S.via, S.done, S.hk, S.hv, S.wflags
 		S.n = n
+		-- dist holds huge up to 2 * S.dn (the clearing above put back what the last search lowered)
+		for i = 2 * S.dn + 1, 2 * n do dist[i] = huge end
+		if n > S.dn then S.dn = n end
 	else
 		dist, tm, prev, via, done, hk, hv, wflags = {}, {}, {}, {}, {}, {}, {}, {}
+		for i = 1, 2 * n do dist[i] = huge end
 	end
-	for i = 1, 2 * n do dist[i] = huge end
+	local touched, nt = S and S.touched or {}, 0
 	dist[1], tm[1] = 0, 0
 	local size = 0
 	local function push(k, v)
@@ -1610,6 +1630,7 @@ local function planBody(p, S)
 		elseif dist[v + n] <= d and passes(v) then
 			return
 		end
+		if prev[s] == nil then nt = nt + 1; touched[nt] = s end
 		dist[s], tm[s], prev[s], via[s] = d, t, cur, how
 		push(d, s)
 	end
@@ -1726,7 +1747,10 @@ local function planBody(p, S)
 			stranded[u], onFoot[u] = curF % 2 == 1 or nil, curF >= 2 or nil
 			pops = pops + 1
 			if pops > MAX_POPS or (clock and clock() - t0 > MAX_MS) then
-				if not kept then return nil, "budget" end
+				if not kept then
+					if S then S.nt = nt end
+					return nil, "budget"
+				end
 				break -- the second search reached the planner's caps: the teleport stays
 			end
 			local du, tu, cu, xu, yu, kind = dist[su], tm[su], vc[u], vx[u], vy[u], vkind[u]
@@ -1884,6 +1908,7 @@ local function planBody(p, S)
 			end
 		end
 	end
+	if S then S.nt = nt end
 	if kept and not goal then dist, tm, prev, via, goal = kept[1], kept[2], kept[3], kept[4], kept[5] end
 	if not goal then return nil, "unreachable" end
 

@@ -2,7 +2,8 @@
 // Nav/Travel.lua keeps the static part of a plan's graph (Travel.GraphCodes, Travel.graphMemo): a plain plan
 // searches the graph the last plain plan with the same codes built, with only its start and target its own.
 // These plans must be the ones a graph built afresh gives, leg for leg, and a change to the character's flight
-// paths must build the graph again. Runs on the shipped walking data (Polestar_Nav and its continent packs).
+// paths must build the graph again. A plan clears only what the last one wrote in the kept search arrays, so its
+// plans must also be the ones a plan on arrays of its own (a cooperative plan's) gives. Runs on the shipped walking data (Polestar_Nav and its continent packs).
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -36,8 +37,9 @@ const run = (script) => {
 				local node = nodes[rnd(#nodes)]
 				return node.c, node.wx + rnd(400) - 200, node.wy + rnd(400) - 200
 			end
-			local function plan(q, known)
+			local function plan(q, known, own)
 				local p = { c = q[1], wx = q[2], wy = q[3], target = { c = q[4], wx = q[5], wy = q[6] }, faction = 1, known = known, speed = 7 }
+				if own then p.work = function() return 0 end end -- a cooperative plan (its clock): search arrays of its own
 				local legs, why = N.PlanRoute(p)
 				if not legs then return "none: " .. tostring(why) end
 				local out = {}
@@ -71,6 +73,11 @@ const run = (script) => {
 				if again[i] ~= fresh[i] then differ[#differ + 1] = { i = i, fresh = fresh[i], kept = again[i] } end
 			end
 			local reused = kept
+			local ownDiffer = {}
+			for i, q in ipairs(plans) do
+				local own = plan(q, known, true)
+				if own ~= again[i] then ownDiffer[#ownDiffer + 1] = { i = i, own = own, kept = again[i] } end
+			end
 			-- A flight path learnt: the next plan builds its graph again, and plans as a fresh graph does.
 			local more = {}
 			for id in pairs(known) do more[id] = true end
@@ -82,14 +89,15 @@ const run = (script) => {
 			local learntFresh = plan(plans[1], more)
 			local routes = 0
 			for _, f in ipairs(fresh) do if not f:find("^none") then routes = routes + 1 end end
-			emit({ plans = #plans, routes = routes, differ = #differ, firstDiffer = differ[1], reused = reused, learntKept = learntKept, learnt = learnt, learntFresh = learntFresh })`,
+			emit({ plans = #plans, routes = routes, differ = #differ, firstDiffer = differ[1], ownDiffer = #ownDiffer, firstOwnDiffer = ownDiffer[1], reused = reused, learntKept = learntKept, learnt = learnt, learntFresh = learntFresh })`,
 	}).emitted[0];
 };
 
-test('a plan on the kept static graph is the plan a fresh graph gives; a flight path learnt builds it again', () => {
+test('a plan on the kept static graph and search arrays is the plan fresh ones give; a flight path learnt builds it again', () => {
 	const r = run();
 	assert.ok(r.routes >= 50, `most of the plans find a route (${r.routes} of ${r.plans})`);
 	assert.equal(r.differ, 0, `every plan on the kept graph matches the fresh one: ${JSON.stringify(r.firstDiffer)}`);
+	assert.equal(r.ownDiffer, 0, `every plan on the kept search arrays matches one on arrays of its own: ${JSON.stringify(r.firstOwnDiffer)}`);
 	assert.ok(r.reused >= r.plans - 3, `the kept graph is reused (${r.reused} of ${r.plans})`);
 	assert.equal(r.learntKept, 0, 'a new flight path does not reuse the graph built without it');
 	assert.equal(r.learnt, r.learntFresh);
