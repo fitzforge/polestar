@@ -286,3 +286,64 @@ test('every English guide has a file in every locale', () => {
 	}
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
+
+// The locale files are UTF-8 text a Lua string holds byte for byte: invalid
+// bytes render as mojibake in game, and a byte order mark is bytes no other
+// file has. A live key written twice in one file is silently overridden by
+// its second value — the drift test catches that only when the other locales
+// disagree, so a duplicate the sync itself produced would pass everywhere.
+test('locale files are valid UTF-8 without duplicate keys', () => {
+	const decoder = new TextDecoder('utf-8', { fatal: true });
+	const violations = [];
+	let checked = 0;
+	const decode = (file, shown) => {
+		const bytes = fs.readFileSync(file);
+		if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+			violations.push(`${shown}: starts with a byte order mark`);
+		}
+		try {
+			return decoder.decode(bytes);
+		} catch {
+			violations.push(`${shown}: not valid UTF-8`);
+			return null;
+		}
+	};
+	const duplicates = (shown, files, keyOf) => {
+		for (const file of files) {
+			const text = decode(file, shown(file));
+			if (text === null) continue;
+			checked += 1;
+			const seen = new Set();
+			for (const line of text.split('\n')) {
+				const key = keyOf(line);
+				if (!key) continue;
+				if (seen.has(key)) violations.push(`${shown(file)}: duplicate key "${key.slice(0, 60)}"`);
+				seen.add(key);
+			}
+		}
+	};
+	for (const locale of fs.readdirSync(BASE).sort()) {
+		const dir = path.join(BASE, locale);
+		if (!fs.statSync(dir).isDirectory()) continue;
+		duplicates(
+			(f) => `${locale}/${path.relative(dir, f)}`,
+			luaFiles(dir),
+			(line) => (ENTRY.exec(line) || [])[1],
+		);
+	}
+	const addon = path.join(__dirname, '..', 'addon');
+	const interfaceFiles = [];
+	for (const name of fs.readdirSync(addon).sort()) {
+		if (!name.startsWith('Polestar_')) continue;
+		const file = path.join(addon, name, 'Interface.lua');
+		if (fs.existsSync(file)) interfaceFiles.push(file);
+	}
+	const interfaceKey = (line) => (/^L\["((?:[^"\\]|\\.)*)"\] = /.exec(line) || [])[1];
+	duplicates((f) => path.basename(path.dirname(f)), interfaceFiles, interfaceKey);
+	const namesDir = path.join(__dirname, '..', 'data', 'i18n', 'names-observed');
+	for (const file of fs.readdirSync(namesDir).filter((f) => f.endsWith('.json'))) {
+		if (decode(path.join(namesDir, file), file) !== null) checked += 1;
+	}
+	assert.ok(checked > 0, 'no locale files found to decode');
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
