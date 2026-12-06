@@ -592,10 +592,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		local count = b.Badge.Text
 		count:SetText(tostring(n))
 		local badgeW = n > 1 and max(15, floor(count:GetStringWidth() + 1) + 10) or 0
-		b.Badge:SetWidth(max(1, badgeW))
-		b.Badge:SetShown(n > 1)
-		if n > (b.psCount or n) and n > 1 then Anim.To(b.Badge, "alpha", 0.25, 1, Anim.BASE, "out") end
-		b.psCount = n
 		local tail = (badgeW > 0 and badgeW + 6 or 0) + 10 + 8
 		-- The room the title had: its width at its anchors, at least 40; on
 		-- screen, up to the first control right of it.
@@ -608,8 +604,17 @@ ns.UI.GuideFrame.Part(function(GF)
 				local l = c:IsShown() and c:GetLeft()
 				if type(l) == "number" and l > left + 10 and (not edge or l < edge) then edge = l end
 			end
-			if edge then room = max(room, floor(edge - left - 6)) end
+			if edge then room = floor(edge - left - 6) end
 		end
+		-- Keep the wider count in the menu when its badge would push the
+		-- switcher into the next control on the navigator.
+		if n >= 10 and room < textX + tail + 10 then
+			badgeW, tail = 0, 10 + 8
+		end
+		b.Badge:SetWidth(max(1, badgeW))
+		b.Badge:SetShown(badgeW > 0)
+		if n > (b.psCount or n) and badgeW > 0 then Anim.To(b.Badge, "alpha", 0.25, 1, Anim.BASE, "out") end
+		b.psCount = n
 		local labelW = max(10, min(natural, room - textX - tail))
 		b.Label:SetWidth(labelW)
 		b.Label:ClearAllPoints()

@@ -93,6 +93,18 @@ for (const style of TAB_STYLES.filter((s) => s !== 'underline')) {
 // Probes on the guide window, each breaking one thing the audit checks.
 const TABS = 'uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 } }, 1)';
 const PROBE = (key, script, roots = []) => ({ key, title: `the audit's probe: ${key}`, family: 'guide', roots: ['PolestarGuideFrame', ...roots], script: `${TABS}\nlocal F, GF = PolestarGuideFrame, Polestar.UI.GuideFrame\n${script}` });
+
+test('a two-digit guide count in the title switcher leaves Skip clickable', async () => {
+	const surface = PROBE('tab-count', `
+local guides = { { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 } }
+local tabs = {}
+for i = 1, 24 do tabs[i] = guides[(i - 1) % #guides + 1] end
+uistub.openTabs(tabs, 20)`);
+	const looks = LOOKS.filter((l) => l.id === 'polestar');
+	const { findings } = await audit({ looks, surfaces: [surface], scales: [1], tabStyle: 'switcher' });
+	assert.deepEqual(findings.map(line), []);
+});
+
 const DETECTORS = [
 	{
 		check: 'clickable', match: 'covered by',
