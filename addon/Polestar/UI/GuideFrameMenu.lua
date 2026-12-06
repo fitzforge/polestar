@@ -309,7 +309,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					onClick = function() Nearby.Go(key, line) end }
 			end
 		end
-		W.ShowMenu(button, items)
+		W.ShowMenu(button, items, { short = true })
 	end
 
 	GF.OpenMenu, GF.OpenNearby = openMenu, openNearby
