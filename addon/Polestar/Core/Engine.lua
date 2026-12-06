@@ -7271,8 +7271,11 @@ end
 -- (#1768: the walk up to Thunder Bluff opened again on landing in Camp
 -- Taurajo, and the flight to Camp Taurajo again back in Thunder Bluff). Its
 -- accepts waiting for a level are noted (Own.noteWaits). True when a step's
--- `when` was stored as skipped (Own.latchWhen).
-local function latchPassed(from, to)
+-- `when` was stored as skipped (Own.latchWhen). A regathered collect
+-- (Own.regathered) is not stored here: the route's pass is checked again a
+-- second later (Own.recheckLater), and the view's follow (`look`) never
+-- stores one.
+local function latchPassed(from, to, look)
 	local steps = guide.steps
 	local stored = false
 	for s = from, to do
@@ -7284,12 +7287,91 @@ local function latchPassed(from, to)
 			for g, goal in ipairs(step.goals) do
 				if latchable(goal) and goalApplies(goal) and not checked(s, g)
 					and (Own.ownDone(s, g, goal) or (flown and (goal.t == "goto" or goal.t == "fly"))) then
-					manualFor(guide.id, true)[s .. ":" .. g] = true
+					if not Own.regathered(s, goal) then
+						manualFor(guide.id, true)[s .. ":" .. g] = true
+					elseif not look then
+						Own.recheckLater(s, g)
+					end
 				end
 			end
 		end
 	end
 	return stored
+end
+
+-- Whether bag-count collect `goal` of step s gathers an item an earlier step
+-- of the guide gathers too (an untied collect of the same item): a second
+-- batch, after something between used the first up (Shen'dralas' four
+-- Coalesced Mana Crystals for each pylon, the repair spending them; a
+-- profession guide's herbs for its next recipes). The items in the bags
+-- belong to the earlier step until they are spent, so its bag count is
+-- stored only by the live route: on its live step, or a second after the
+-- route moved past it with the bags still holding enough (Own.recheckLater:
+-- the repair's quest credit can come before the bag update that takes the
+-- crystals), never while the player looks at it ahead (#5253). Remembered
+-- per goal.
+Own.regatheredOf = setmetatable({}, { __mode = "k" })
+function Own.regathered(s, goal)
+	if goal.t ~= "collect" or goal.quest or not goal.item then return false end
+	local hit = Own.regatheredOf[goal]
+	if hit ~= nil then return hit end
+	hit = false
+	for t = 1, s - 1 do
+		for _, other in ipairs(guide.steps[t].goals) do
+			if other.t == "collect" and not other.quest and other.item == goal.item then hit = true end
+		end
+		if hit then break end
+	end
+	Own.regatheredOf[goal] = hit
+	return hit
+end
+
+-- The regathered collects the route moved past (per guide: { key = { s, g,
+-- due } }), stored at the first evaluation of their guide a second on
+-- (Own.RECHECK_SECONDS) if the bags still hold enough (Own.settleRechecks).
+-- One timer wakes that evaluation for them all; a guide's go when the tab
+-- loads another guide (Own.dropRechecks), and the timer with the last.
+Own.RECHECK_SECONDS = 1
+Own.rechecks = setmetatable({}, { __mode = "k" })
+function Own.recheckLater(s, g)
+	local list = Own.rechecks[guide] or {}
+	Own.rechecks[guide] = list
+	list[s .. ":" .. g] = { s = s, g = g, due = GetTime() + Own.RECHECK_SECONDS }
+	Own.wakeRechecks()
+end
+
+function Own.wakeRechecks()
+	if Own.recheckTimer then return end
+	Own.recheckTimer = ns.NewTimer(Own.RECHECK_SECONDS, function()
+		Own.recheckTimer = nil
+		Engine.RequestUpdate()
+	end)
+end
+
+function Own.settleRechecks()
+	local list = guide and Own.rechecks[guide]
+	if not list then return end
+	local now, left = GetTime(), false
+	for key, r in pairs(list) do
+		if r.due <= now then
+			list[key] = nil
+			local goal = guide.steps[r.s] and guide.steps[r.s].goals[r.g]
+			if goal and goalApplies(goal) and not checked(r.s, r.g) and Own.ownDone(r.s, r.g, goal) then
+				manualFor(guide.id, true)[key] = true
+			end
+		else
+			left = true
+		end
+	end
+	if left then Own.wakeRechecks() else Own.rechecks[guide] = nil end
+end
+
+function Own.dropRechecks(g)
+	if g then Own.rechecks[g] = nil end
+	if Own.recheckTimer and not next(Own.rechecks) then
+		Own.recheckTimer:Cancel()
+		Own.recheckTimer = nil
+	end
 end
 
 -- isBagCount: see computeCurrent above.
@@ -7310,7 +7392,7 @@ local function latchInStep(s, live)
 		-- reads done for a quest not taken yet (Own.abandonedByGuide). So does a
 		-- deposit: the item not in the bags yet is not an item put in the bank.
 		-- An item fetched again for each use is never latched (Own.refetch).
-		if ((isBagCount(goal) and (live or (t ~= "abandon" and t ~= "deposit"))) or (live and (t == "fly" or t == "hearth" or t == "enter" or t == "wait" or t == "buff" or t == "equip"))) and goalApplies(goal) and not checked(s, g) and not Own.refetch(s, g, goal) and Own.ownDone(s, g, goal) then
+		if ((isBagCount(goal) and (live or (t ~= "abandon" and t ~= "deposit" and not Own.regathered(s, goal)))) or (live and (t == "fly" or t == "hearth" or t == "enter" or t == "wait" or t == "buff" or t == "equip"))) and goalApplies(goal) and not checked(s, g) and not Own.refetch(s, g, goal) and Own.ownDone(s, g, goal) then
 			manualFor(guide.id, true)[s .. ":" .. g] = true
 		end
 	end
@@ -12184,6 +12266,7 @@ local function resetLoaded(id, auto)
 	-- may finish and chain again.
 	if not auto then completedFired[id] = nil end
 	if not Engine.TabIds()[id] then Own.withFeeders(id, true) end
+	Own.dropRechecks(guide)
 	guide = Guides.Get(id)
 	current, computed, pin, pinDone, aim, lastSig, passedUpTo = nil, nil, nil, nil, nil, nil, 0
 	Own.skipQueue[id] = nil
@@ -12807,6 +12890,8 @@ local function evaluateLoaded(active)
 	-- A quest kept for this guide that the player abandoned asks too (#3390), once the log can be read.
 	if logReady and not gate then Own.retakeAsk() end
 	Own.pruneWaits()
+	-- The regathered collects passed a second ago are stored if the bags still hold enough (#5253).
+	Own.settleRechecks()
 	computed = gate and gate.step or computeCurrent()
 	-- A passed step whose `when` turned behind the live step stays passed (Own.settlePending).
 	if not gate and Own.settlePending(wasComputed, computed) then computed = computeCurrent() end
@@ -12857,7 +12942,7 @@ local function evaluateLoaded(active)
 	if pin then
 		local done = stepDone(pin)
 		if done and not pinDone then
-			latchPassed(pin, pin)
+			latchPassed(pin, pin, true)
 			pin = nextOpen(pin, (computed and computed > pin) and computed or nil)
 			pinDone = pin and stepDone(pin) or nil
 		else
