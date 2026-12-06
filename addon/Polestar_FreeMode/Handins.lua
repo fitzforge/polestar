@@ -91,7 +91,7 @@ local function render(p)
 		local warning = L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."]
 		steps[1].note = steps[1].note and (steps[1].note .. " " .. warning) or warning
 	end
-	return { title = L["Hand in your finished quests"], steps = steps }
+	return { title = L["Hand in your finished quests"], steps = steps, followsLog = true }
 end
 
 function Handins.BuildGuide()
