@@ -112,7 +112,7 @@ local function build(active)
 			end
 		end
 	end
-	return { active = active, chapter = seen[active.id], seen = seen, index = index, carried = carried, opens = opens, pending = pending, missing = missing }
+	return { active = active, route = route, chapter = seen[active.id], seen = seen, index = index, carried = carried, opens = opens, pending = pending, missing = missing }
 end
 
 local function planOf(g)
@@ -205,8 +205,48 @@ local function elsewhere(active)
 			end
 		end
 	end
-	others = { routes = routes, dungeons = quests }
+	others = { routes = routes, dungeons = quests, dungeonKeys = keys }
 	return others
+end
+
+-- Guides and open dungeons ahead on the active route (and other open tabs),
+-- for planners that look ahead along the route (Gear/Upgrades.lua, #5076).
+-- -> { guides = { { guide, chapter, startStep, otherTab }, ... },
+--      dungeons = { key, ... }, pending = bool } | nil (no active guide)
+function Plan.Ahead()
+	local E = ns.Engine
+	local active = E and E.GetGuide and E.GetGuide()
+	if not active then return nil end
+	local plan = planOf(active)
+	local live = (E.GetLiveStep and E.GetLiveStep()) or (E.GetStepIndex and E.GetStepIndex()) or 1
+	local guides, seenGuide = {}, {}
+	local function addChain(p, startStep, otherTab)
+		for ch = p.chapter or 1, #(p.route or {}) do
+			local g = p.route[ch]
+			if g and not seenGuide[g.id] then
+				seenGuide[g.id] = true
+				guides[#guides + 1] = {
+					guide = g,
+					chapter = ch - (p.chapter or 1) + 1,
+					startStep = ch == (p.chapter or 1) and (startStep or 1) or 1,
+					otherTab = otherTab or false,
+				}
+			end
+		end
+	end
+	addChain(plan, live, false)
+	local o = elsewhere(active)
+	for _, route in ipairs(o.routes) do
+		addChain(route.plan, route.live or 1, true)
+	end
+	local dungeons, seenDungeon = {}, {}
+	for _, k in ipairs(o.dungeonKeys or {}) do
+		if k.key and not seenDungeon[k.key] then
+			seenDungeon[k.key] = true
+			dungeons[#dungeons + 1] = k.key
+		end
+	end
+	return { guides = guides, dungeons = dungeons, pending = (plan.pending or plan.missing) and true or false }
 end
 
 local AHEAD = { now = true, future = true, later = true }
