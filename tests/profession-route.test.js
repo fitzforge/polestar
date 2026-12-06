@@ -221,8 +221,9 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			// the Auction House). An `either` task or kit beside the action is its other way out ("No green items left
 			// to break", a Basic Campfire Kit beside the cooking fires), not a second action. A skill step's gotos are
 			// where the skill is earned (Lockpicking's boxes), not a second action, nor is a rank's level gate beside
-			// its train goal, nor a fishing step's lure row (`use <lure> optional lure`, shown only at its waters).
-			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'use' && /\blure\b/.test(g.rest)));
+			// its train goal, nor a fishing step's lure row (`use <lure> optional lure`, shown only at its waters), nor
+			// a counted craft's skill (a kept craft of a material also got waits for its band's skill too, #5401).
+			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'use' && /\blure\b/.test(g.rest)) && !(g.verb === 'skill' && goals.some((x) => x.verb === 'craft' && /\bx\d+\b/.test(x.rest))));
 			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb === 'level' && goals.some((x) => x.verb === 'train') ? 'train' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}
@@ -428,6 +429,21 @@ test('what to keep is in the craft\'s row ("· keep them for the belts"), never 
 		}
 	}
 	assert.ok(stepsOf(read('tailoring')).some((s) => s.title === 'Craft 30 Bolts of Linen Cloth · keep them for the belts'));
+});
+
+// #5401 (Megabite): "Craft 35 Light Leather · keep it for the gloves" was done by its count alone, so 35 Light
+// Leather bought ahead from the shopping list (or skinned) passed it at skill 1. A kept craft whose product the
+// route also gets carries its band's skill as a goal too, and waits for the skill-ups.
+test('#5401: a kept craft of a material the route also gets waits for its band\'s skill too', () => {
+	for (const name of ['leatherworking', 'skinning-leatherworking'].filter(exists)) {
+		const steps = stepsOf(read(name));
+		const light = steps.find((s) => /^Craft 35 Light Leather · keep /.test(s.title));
+		assert.ok(light, `${name}: the kept Light Leather craft`);
+		assert.ok(light.goals.some((g) => g.verb === 'craft' && g.rest === '2881 x35'), `${name}: still counted`);
+		assert.ok(light.goals.some((g) => g.verb === 'skill' && g.rest === 'Leatherworking 30'), `${name}:${light.line}: waits for Leatherworking 30`);
+		const heavy = steps.find((s) => /^Craft 8 Heavy Leather · keep /.test(s.title));
+		assert.ok(heavy.goals.some((g) => g.verb === 'skill' && g.rest === 'Leatherworking 130'), `${name}:${heavy.line}: waits for Leatherworking 130`);
+	}
 });
 
 test('pair gathering rows name what is gathered: the herbs, ore or beasts of the loops', () => {

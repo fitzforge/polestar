@@ -81,6 +81,7 @@ step Get 105 Ruined Leather Scraps
 step Craft 35 Light Leather · keep it for the gloves
   tip They take Leatherworking to about 30.
   craft 2881 x35
+  skill Leatherworking 30
 
 section Leatherworking 30-40
 
@@ -302,6 +303,7 @@ step Learn Hillman's Leather Gloves
 step Craft 8 Heavy Leather · keep it for the shoulders at 150
   tip They take Leatherworking to about 130.
   craft 20649 x8
+  skill Leatherworking 130
 
 section Leatherworking 130-143
 

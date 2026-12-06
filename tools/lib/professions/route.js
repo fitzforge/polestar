@@ -730,7 +730,12 @@ function routeGuide(name, data, opts = {}) {
 		const verb = P === 'Cooking' ? 'Cook' : 'Craft';
 		if (band.make || counted) {
 			const title = `${verb} ${D.crafts(band.count, r.name)}${keep}`;
-			step(band.make ? 'make' : 'craft', title, { tip, lines: [`  craft ${r.spell} x${band.count}`], extra: { band } });
+			// A kept craft whose product the route also gets (Light Leather, later gathered or bought): its count alone
+			// is met by leather in the bags however it got there, bought ahead on the shopping list or skinned, and the
+			// step passed with none of its skill (#5401). Its skill goal holds it until the band's skill too.
+			const got = band.keep && r.item && (route.materials || {})[r.item];
+			const lines = [`  craft ${r.spell} x${band.count}`, ...(got ? [`  skill ${P} ${band.to}`] : [])];
+			step(band.make ? 'make' : 'craft', title, { tip, lines, extra: { band } });
 		} else step('craft', `${verb} ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
 		if (!band.make) {
 			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k), route) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice(), only: curOnly });
