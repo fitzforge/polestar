@@ -1341,6 +1341,43 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 	assert_eq!(out["alias"], "Mailbox", "/polestar near mail");
 }
 
+// #5445: Forever's mailboxes are both sides' ("AH"), and an Alliance paladin at Talrendis Point was sent to one in
+// Orgrimmar. A both-sides mailbox in the other side's capital (its spawn's map) or on its ground (Nav.danger's
+// towns and guard posts) is left out for that side; the side whose ground it is keeps it.
+fn nearby_mailbox_on_enemy_ground(faction: &str) -> Value {
+	let out = run(&[
+		CODEX,
+		format!("nav.faction = {}\n", lua_string(faction)).as_str(),
+		r#"
+		nav.maps[1454] = { c = 0, top = 1000, bottom = -1000, left = 1000, right = -1000, name = "Orgrimmar" }
+		local objects = {
+			[201] = { id = 201, name = "Mailbox", mailbox = true, faction = "AH", spawns = { { map = 1454, x = 50.5, y = 50 } } },
+			[202] = { id = 202, name = "Mailbox", mailbox = true, faction = "AH", spawns = { { map = 9000, x = 51, y = 50 } } },
+			[203] = { id = 203, name = "Mailbox", mailbox = true, faction = "AH", spawns = { { map = 9000, x = 60, y = 50 } } },
+		}
+		Polestar.Codex.Each = function(kind, fn)
+			if kind ~= "object" then return end
+			for _, id in ipairs({ 201, 202, 203 }) do fn(id, "Mailbox") end
+		end
+		Polestar.Codex.Object = function(id) return objects[id] end
+		Polestar.Compat.GetSkillRank = function() return nil end
+		-- 202 stands in a Horde town: on the Alliance's enemy ground.
+		N.danger.NearEnemyGround = function(c, wx, wy, f) return f == "Alliance" and math.abs(wy + 20) < 1 end
+		Near.Go("mailbox")
+		local t = N.GetTarget()
+		emit({ t.map, t.x })
+	"#,
+	]
+	.concat());
+	out[0].clone()
+}
+
+#[test]
+fn nearby_a_both_sides_mailbox_in_the_other_side_s_capital_or_town_is_left_out_5445() {
+	assert_eq!(nearby_mailbox_on_enemy_ground("Alliance"), json!([9000, 60]), "Orgrimmar's and the Horde town's mailboxes, nearer, never count");
+	assert_eq!(nearby_mailbox_on_enemy_ground("Horde"), json!([1454, 50.5]), "the Horde's own capital keeps its mailbox");
+}
+
 // #1639: Nearby services' Reagents sent a Scourge Mage in the Undercity to Thomas Mordan (4562) at the top
 // of the lifts, 18 yd over his spot in the Trade Quarter: the Codex gives his spawn a height (z -43), but the
 // places Nearby built from Codex spawns dropped it, and a target without a height is walked on whichever floor
