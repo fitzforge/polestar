@@ -292,11 +292,16 @@ const AT_SPAWN_YD: f64 = 5.0;
 /// plus its other waits) is met at its spawn most of the time and is left out too: Deathguard
 /// Bartholomew waits five minutes beside Dillinger in Brill, then walks about three minutes to the
 /// graveyard and back, and the walk's circle sent the arrow to its centre, where he never stands
-/// (#1046). The columns are found by name.
+/// (#1046). A spawn whose `id` is 0 takes its creatures from `creature_spawn_entry` (the rares that share
+/// a spawn with ordinary mobs, as extract_spawn_heights reads them): each of them walks that spawn's walk.
+/// The columns are found by name.
 fn extract_moves(lines: impl Iterator<Item = String>) -> V {
 	let mut c = Columns::default();
 	// (entry, guid, map, x, y, spawndist, movement type)
 	let mut spawns: Vec<(i64, i64, f64, f64, f64, f64, f64)> = Vec::new();
+	// Spawns whose creatures creature_spawn_entry names (id 0), by guid, and its (guid, entry) rows.
+	let mut pooled: rustc_hash::FxHashMap<i64, (f64, f64, f64, f64, f64)> = Default::default();
+	let mut spawn_entries: Vec<(i64, i64)> = Vec::new();
 	// Waypoints (x, y, wait in ms).
 	let mut by_guid: rustc_hash::FxHashMap<i64, Vec<(f64, f64, f64)>> = Default::default();
 	let mut by_entry: rustc_hash::FxHashMap<i64, Vec<(f64, f64, f64)>> = Default::default();
@@ -311,10 +316,20 @@ fn extract_moves(lines: impl Iterator<Item = String>) -> V {
 			let (ig, ii, im, ix, idist, imt) = (at("guid", 0), at("id", 1), at("map", 2), at("position_x", 4), at("spawndist", 10), at("MovementType", 11));
 			for r in tuples(&line) {
 				let (map, mt, entry) = (num(get(&r, im)), num(get(&r, imt)), num(get(&r, ii)));
-				if (map != 0.0 && map != 1.0) || (mt != 1.0 && mt != 2.0) || entry <= 0.0 {
+				if (map != 0.0 && map != 1.0) || (mt != 1.0 && mt != 2.0) {
 					continue;
 				}
-				spawns.push((entry as i64, num(get(&r, ig)) as i64, map, num(get(&r, ix)), num(get(&r, ix + 1)), num(get(&r, idist)), mt));
+				let (guid, spawn) = (num(get(&r, ig)) as i64, (map, num(get(&r, ix)), num(get(&r, ix + 1)), num(get(&r, idist)), mt));
+				if entry > 0.0 {
+					spawns.push((entry as i64, guid, spawn.0, spawn.1, spawn.2, spawn.3, spawn.4));
+				} else if entry == 0.0 {
+					pooled.insert(guid, spawn);
+				}
+			}
+		} else if line.starts_with("INSERT INTO `creature_spawn_entry` VALUES") {
+			let (ig, ie) = (c.at("creature_spawn_entry", "guid", 0), c.at("creature_spawn_entry", "entry", 1));
+			for r in tuples(&line) {
+				spawn_entries.push((num(get(&r, ig)) as i64, num(get(&r, ie)) as i64));
 			}
 		} else if line.starts_with("INSERT INTO `creature_movement` VALUES") {
 			let (ii, ix, iw) = (c.at("creature_movement", "Id", 0), c.at("creature_movement", "PositionX", 2), c.at("creature_movement", "WaitTime", -1));
@@ -329,6 +344,11 @@ fn extract_moves(lines: impl Iterator<Item = String>) -> V {
 					by_entry.entry(num(get(&r, ie)) as i64).or_default().push((num(get(&r, ix)), num(get(&r, ix + 1)), wait(get(&r, iw))));
 				}
 			}
+		}
+	}
+	for (guid, entry) in spawn_entries {
+		if let Some(&(map, x, y, dist, mt)) = pooled.get(&guid).filter(|_| entry > 0) {
+			spawns.push((entry, guid, map, x, y, dist, mt));
 		}
 	}
 	let round = |v: f64| {
@@ -922,10 +942,11 @@ pub fn add_recorded_heights(h: &mut Heights, doc: &V) -> usize {
 	added
 }
 
-/// Creature walks: moves.json's text (see extract_moves). The extract is cached as moves.2.json since
-/// it leaves out walkers that mostly wait at their spawn (#1046), so an older cache is not read.
+/// Creature walks: moves.json's text (see extract_moves). The extract is cached as moves.3.json since
+/// it leaves out walkers that mostly wait at their spawn (#1046) and reads the spawns creature_spawn_entry
+/// names, so an older cache is not read.
 pub fn load_moves(sources: &Path) -> Result<String, String> {
-	Ok(serialize_moves(&cached_extract(sources, "moves.2.json", &|lines| Ok(serialize_moves(&extract_moves(lines))))?))
+	Ok(serialize_moves(&cached_extract(sources, "moves.3.json", &|lines| Ok(serialize_moves(&extract_moves(lines))))?))
 }
 
 pub fn load_quest_counts(sources: &Path) -> Result<V, String> {
@@ -1020,7 +1041,7 @@ pub fn extract_text(sources: &Path, name: &str) -> Result<String, String> {
 		"escort_paths.json" => format!("{}\n", stringify(&extract_escort_paths(lines)?, None)),
 		"quest_facts.json" => format!("{}\n", stringify(&extract_quest_facts(lines)?, None)),
 		"creature_template.json" => format!("{}\n", stringify(&extract_creature_templates(lines)?, None)),
-		"moves.2.json" => serialize_moves(&extract_moves(lines)),
+		"moves.3.json" => serialize_moves(&extract_moves(lines)),
 		_ => return Err(format!("no CMaNGOS extract named {name}")),
 	})
 }
@@ -1037,7 +1058,7 @@ pub fn extract_all(sources: &Path, dir: &Path) -> Result<(), String> {
 	w("graveyards.json", format!("{}\n", stringify(&extract_graveyards(dump_lines(&dump)?)?, None)))?;
 	w("escort_paths.json", format!("{}\n", stringify(&extract_escort_paths(dump_lines(&dump)?)?, None)))?;
 	w("quest_facts.json", format!("{}\n", stringify(&extract_quest_facts(dump_lines(&dump)?)?, None)))?;
-	w("moves.2.json", serialize_moves(&extract_moves(dump_lines(&dump)?)))?;
+	w("moves.3.json", serialize_moves(&extract_moves(dump_lines(&dump)?)))?;
 	Ok(())
 }
 
@@ -1100,6 +1121,49 @@ mod tests {
 		];
 		let m = extract_moves(lines.iter().map(|l| l.to_string()));
 		assert_eq!(serialize_moves(&m), "{\"npc\":{\n\"100\":[[1,10,20,10,20,25]],\n\"1742\":[[0,2289.3,391.4,2319.3,361.4,42.5]]\n}}\n");
+	}
+
+	// Steelsnap's spawn in classic-db has no creature of its own (id 0): creature_spawn_entry names who
+	// stands there. Such spawns walk like any other: a waypoint path by the spawn's guid, or a wander
+	// shared by every creature the spawn can be.
+	#[test]
+	fn moves_read_the_spawns_creature_spawn_entry_names() {
+		let lines = [
+			"CREATE TABLE `creature` (",
+			"  `guid` int unsigned NOT NULL AUTO_INCREMENT,",
+			"  `id` mediumint unsigned NOT NULL DEFAULT '0',",
+			"  `map` smallint unsigned NOT NULL DEFAULT '0',",
+			"  `spawnMask` tinyint unsigned NOT NULL DEFAULT '1',",
+			"  `position_x` float NOT NULL DEFAULT '0',",
+			"  `position_y` float NOT NULL DEFAULT '0',",
+			"  `position_z` float NOT NULL DEFAULT '0',",
+			"  `orientation` float NOT NULL DEFAULT '0',",
+			"  `spawntimesecsmin` int unsigned NOT NULL DEFAULT '120',",
+			"  `spawntimesecsmax` int unsigned NOT NULL DEFAULT '120',",
+			"  `spawndist` float NOT NULL DEFAULT '5',",
+			"  `MovementType` tinyint unsigned NOT NULL DEFAULT '0',",
+			"  PRIMARY KEY (`guid`)",
+			") ENGINE=MyISAM;",
+			// A pooled walker on a path, a pooled wanderer of two creatures, a pooled spawn standing still.
+			"INSERT INTO `creature` VALUES (21709,0,1,1,-4600,-1200,-50,0,300,300,0,2),(21800,0,0,1,10,20,0,0,300,300,30,1),(21900,0,1,1,50,60,0,0,300,300,0,0);",
+			"CREATE TABLE `creature_spawn_entry` (",
+			"  `guid` int unsigned NOT NULL DEFAULT '0',",
+			"  `entry` mediumint unsigned NOT NULL DEFAULT '0',",
+			"  PRIMARY KEY (`guid`,`entry`)",
+			") ENGINE=MyISAM;",
+			"INSERT INTO `creature_spawn_entry` VALUES (21709,4548),(21800,200),(21800,201),(21900,300),(99999,400);",
+			"CREATE TABLE `creature_movement` (",
+			"  `Id` int unsigned NOT NULL DEFAULT '0',",
+			"  `Point` mediumint unsigned NOT NULL DEFAULT '0',",
+			"  `PositionX` float NOT NULL DEFAULT '0',",
+			"  `PositionY` float NOT NULL DEFAULT '0',",
+			"  `PositionZ` float NOT NULL DEFAULT '0',",
+			"  PRIMARY KEY (`Id`,`Point`)",
+			") ENGINE=MyISAM;",
+			"INSERT INTO `creature_movement` VALUES (21709,1,-4600,-1200,-50),(21709,2,-4600,-1300,-50),(21709,3,-4700,-1300,-50);",
+		];
+		let m = extract_moves(lines.iter().map(|l| l.to_string()));
+		assert_eq!(serialize_moves(&m), "{\"npc\":{\n\"200\":[[0,10,20,10,20,30]],\n\"201\":[[0,10,20,10,20,30]],\n\"4548\":[[1,-4600,-1200,-4650,-1250,70.8]]\n}}\n");
 	}
 
 	// #1046: Deathguard Bartholomew waits five minutes at his spawn beside Dillinger, then walks a
