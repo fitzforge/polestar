@@ -36,7 +36,7 @@ return {
 	-- Step 6: Go to a cooking fire
 	["Go to a cooking fire"] = "Gehe zu einem Kochfeuer",
 	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	["A {item:279981} placed from your bags counts too."] = "Ein {item:279981} aus dem Rucksack zählt auch.",
 
 	-- Step 7: Cook 55 Roasted Boar Meats until 50
 	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
@@ -228,7 +228,7 @@ return {
 
 	-- Step 53: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 83 {item:2692}"] = "",
+	["Buy 83 {item:2692}"] = "Kaufe 83 {item:2692}",
 	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet · Roast Raptors = {item:12210} Roast Raptor
 	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "",
 
@@ -249,17 +249,17 @@ return {
 
 	-- Step 58: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
-	["Buy {item:16072} · {npc:3955}"] = "",
+	["Buy {item:16072} · {npc:3955}"] = "Kaufe {item:16072} · {npc:3955}",
 
 	-- Step 59: Buy Expert Cookbook · Wulan
 	-- {item:16072} Expert Cookbook · {npc:12033} Wulan
-	["Buy {item:16072} · {npc:12033}"] = "",
+	["Buy {item:16072} · {npc:12033}"] = "Kaufe {item:16072} · {npc:12033}",
 
 	-- Step 60: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
 	["Read {item:16072}"] = "Lies {item:16072}",
 	-- {skill:185} Cooking
-	["It teaches Expert {skill:185} from your bags."] = "",
+	["It teaches Expert {skill:185} from your bags."] = "Lehrt {skill:185} (Experte), direkt aus deinen Taschen.",
 
 	-- Step 62: Buy Recipe: Curiously Tasty Omelet · Kendor Kabonka
 	-- {item:3682} Recipe: Curiously Tasty Omelet · {npc:340} Kendor Kabonka
@@ -324,17 +324,17 @@ return {
 
 	-- Step 78: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2810}, {npc:4897}, {npc:734} oder {npc:12245}",
 
 	-- Step 79: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} oder {npc:12245}",
 
 	-- Step 80: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
-	["Use {item:12228}"] = "",
+	["Use {item:12228}"] = "Benutze {item:12228}",
 	-- {item:12210} Roast Raptor
-	["It teaches {item:12210}."] = "",
+	["It teaches {item:12210}."] = "Lehrt {item:12210}.",
 
 	-- Step 81: Train Artisan Skinning
 	-- {skill:393} Skinning
@@ -342,7 +342,7 @@ return {
 
 	-- Step 83: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Cook 55 Roast Raptors until 225"] = "",
+	["Cook 55 Roast Raptors until 225"] = "Koche 55 Raptorbraten bis 225",
 	["Stranglethorn and Arathi raptors drop the flesh."] = "",
 
 	-- Step 84: Buy 227 Soothing Spices
@@ -375,12 +375,12 @@ return {
 
 	-- Step 89: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
-	["Get 20 {item:8932}"] = "",
+	["Get 20 {item:8932}"] = "Besorge 20 {item:8932}",
 
 	-- Step 90: Reach level 35
 	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "",
+	["{quest:6610} asks for level 35."] = "{quest:6610} verlangt Stufe 35.",
 
 	-- Step 91: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
