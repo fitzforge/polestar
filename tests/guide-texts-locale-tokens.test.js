@@ -70,7 +70,6 @@ test('filled locale guide texts keep the English tokens and line breaks', () => 
 		const dir = path.join(BASE, locale);
 		if (!fs.statSync(dir).isDirectory()) continue;
 		for (const file of luaFiles(dir)) {
-			if (path.basename(file) === '_pack.lua') continue;
 			const shown = `${locale}/${path.relative(dir, file)}`;
 			let comments = '';
 			for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
@@ -161,5 +160,45 @@ test('every locale carries the same guide files and keys', () => {
 			violations.push(`${locale}/${rel}: keys differ from ${reference} at "${String(shown).slice(0, 60)}"`);
 		}
 	}
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
+
+// Two kinds of entry must never be empty, because an empty value does not
+// fall back to English there: a pack's own texts (an empty title or note
+// shows blank in the addons list) and interface strings (an empty value
+// blanks the UI text, where a missing or commented-out key would show the
+// English). Guide texts themselves may stay empty until translated — the
+// token test above skips those — but _pack.lua entries are filled by the
+// sync that writes the pack file.
+test('pack texts and interface strings are filled', () => {
+	const violations = [];
+	let packChecked = 0;
+	for (const locale of fs.readdirSync(BASE)) {
+		const dir = path.join(BASE, locale);
+		if (!fs.statSync(dir).isDirectory()) continue;
+		const file = path.join(dir, '_pack.lua');
+		if (!fs.existsSync(file)) continue;
+		for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+			const m = ENTRY.exec(line);
+			if (!m) continue;
+			packChecked += 1;
+			if (!m[2]) violations.push(`${locale}/_pack.lua: empty value for "${m[1].slice(0, 60)}"`);
+		}
+	}
+	const addon = path.join(__dirname, '..', 'addon');
+	let interfaceChecked = 0;
+	for (const name of fs.readdirSync(addon).sort()) {
+		if (!name.startsWith('Polestar_')) continue;
+		const file = path.join(addon, name, 'Interface.lua');
+		if (!fs.existsSync(file)) continue;
+		for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+			const m = /^L\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",?\s*$/.exec(line);
+			if (!m) continue;
+			interfaceChecked += 1;
+			if (!m[2]) violations.push(`${name}: empty interface value for "${m[1].slice(0, 60)}"`);
+		}
+	}
+	assert.ok(packChecked > 0, 'no _pack.lua entries found under guides/locales');
+	assert.ok(interfaceChecked > 0, 'no interface strings found under addon/');
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
