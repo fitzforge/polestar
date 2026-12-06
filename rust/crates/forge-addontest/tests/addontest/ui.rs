@@ -1777,6 +1777,8 @@ fn on_the_way_to_your_own_map_point_a_banner_offers_the_way_back_to_the_guide() 
 fn a_banner_s_action_on_the_right_takes_its_own_line_when_the_text_would_wrap_beside_it() {
 	let out = run(r#"
 		Polestar.Set("guideWindow.bannerLinks", "right")
+		-- With Prerequisites on, Fresh start has its one action (off, a second one puts both under the text).
+		Polestar.Set("behavior.chainOnly", true)
 		local B = GF.parts.banner
 		local E = Polestar.Engine
 		E.FreshStart = function() return { guideId = uistub.elwynn, share = 42, fromTitle = "The Barrens", minutes = 25 } end

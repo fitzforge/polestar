@@ -438,6 +438,8 @@ local BUILTIN = {
 			search = "missable, exclusive quests, breadcrumb, warning" },
 		{ kind = "toggle", key = "behavior.skipGrey", label = L["Skip grey quests"], help = L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."],
 			search = "gray quests, low level quests, trivial, skip easy quests, green quests, reduced xp, left out" },
+		{ kind = "toggle", key = "behavior.chainOnly", label = L["Prerequisites"], help = L["When you go back to an earlier leveling guide while a later one is open in another tab (a fresh start's Open link, or after out-levelling a zone in dungeons), that guide keeps only the quests the later guides need (lead-ins to their quests and quests they hand in), and quests on their way that pay at least half what a quest at your level does. Everything else there is left out, and the guide window says why."],
+			search = "chain quests, prerequisites, go back, earlier guide, fresh start, missing quests, outlevelled, dungeons, breadcrumbs, required quests" },
 		-- A quest the route had passed that leaves the log (Engine Own.holdLost,
 		-- #1365): the guide window asks, or the answer is always the same.
 		{ kind = "dropdown", key = "behavior.lostQuests", label = L["When you abandon a guide quest"],
