@@ -305,6 +305,56 @@ fn target_list_faces_are_models_by_id_over_a_crosshair_that_turns_green_while_on
 	assert_eq!(out[4], json!([80, "red"]));
 }
 
+// Players walking by in a town (their nameplates come and go, their names are read) paint no faces: the rows show
+// mobs only. A unit's health is heard only while a row has a close one (before: every player's, guard's and pet's
+// health change in town ran the handler).
+#[test]
+fn target_list_players_walking_by_paint_nothing_and_health_is_heard_only_while_a_mob_is_close() {
+	let out = run_with(
+		r#"
+		local scans = 0
+		local exists = UnitExists
+		UnitExists = function(unit)
+			if unit == "nameplate40" then scans = scans + 1 end
+			return exists(unit)
+		end
+		local function hears()
+			for _, f in ipairs(stub.frames) do
+				if f.events and f.events.UNIT_HEALTH then return true end
+			end
+			return false
+		end
+		kobolds()
+		stub.runTimers()
+		local before = scans
+		for i = 1, 30 do
+			local token = "nameplate" .. (i % 20 + 1)
+			q.units[token] = { name = "Player" .. i, player = true }
+			stub.fire("NAME_PLATE_UNIT_ADDED", token)
+			stub.fire("UNIT_NAME_UPDATE", token)
+			stub.runTimers()
+			stub.fire("NAME_PLATE_UNIT_REMOVED", token)
+			q.units[token] = nil
+			stub.runTimers()
+		end
+		emit({ scans = scans - before, hears = hears(), faces = faces() })
+		-- A Kobold Worker comes close: its health is heard. It dies: its health says so, and none is heard.
+		q.units.nameplate3 = { name = "Kobold Worker" }
+		stub.fire("NAME_PLATE_UNIT_ADDED", "nameplate3")
+		stub.runTimers()
+		emit({ hears = hears(), faces = faces() })
+		q.units.nameplate3.dead = true
+		stub.fire("UNIT_HEALTH", "nameplate3")
+		stub.runTimers()
+		emit({ hears = hears(), faces = faces() })
+	"#,
+		MODELS,
+	);
+	assert_eq!(out[0], json!({ "scans": 0, "hears": false, "faces": [[6, "red"], [257, "red"], [80, "red"]] }), "players walking by");
+	assert_eq!(out[1], json!({ "hears": true, "faces": [[6, "red"], [257, "green"], [80, "red"]] }), "a mob close");
+	assert_eq!(out[2], json!({ "hears": false, "faces": [[6, "red"], [257, "red"], [80, "red"]] }), "the mob dead");
+}
+
 #[test]
 fn target_list_a_row_turning_green_flashes_once_and_keeps_a_thick_green_edge() {
 	let out = run_with(
