@@ -247,7 +247,7 @@ return {
 	["Magram: {quest:92873}"] = "Magram: {quest:92873}",
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
-	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "Aus den Questdaten: Das {item:254870} von {npc:253136} hebt die beiden Skelette an, die er auf dem Hügel direkt östlich seines Standorts angelegt hat, und die Nascent Undead Ravagers geben die Well Cursed Bones.",
+	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "Aus den Questdaten: Das {item:254870} von {npc:253136} erweckt die beiden Skelette, die er auf dem Hügel direkt östlich seines Standorts angelegt hat, und die Nascent Undead Ravagers geben die Well Cursed Bones.",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "Gut verfluchte Knochen: Nascent Undead Ravagers",
 
