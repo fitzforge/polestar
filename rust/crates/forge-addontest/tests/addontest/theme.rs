@@ -281,6 +281,33 @@ fn fonts_keep_skin_and_user_choices_with_client_fonts_for_cjk_and_fira_for_russi
 	assert_eq!(en["inter"], INTER, "enUS with Inter picked");
 }
 
+// Turkish has no client: it is shown with the Language setting on another client, whose Latin font has no ğ, ş, ı
+// or İ. With the skin's font left unset the face is Fira Sans, as for Russian; a font the player picked stays.
+#[test]
+fn turkish_shown_on_an_english_client_draws_the_skins_game_face_in_fira_and_keeps_a_picked_font() {
+	const GAME: &str = "Fonts\\FRIZQT__.TTF";
+	const FIRA: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\FiraSans-SemiBold.ttf";
+	const INTER: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\Inter-SemiBold.ttf";
+	let out = run(r#"
+		local out = {}
+		out.english = (T.FontSpec("title"))
+		Polestar.Names.SetLanguage("trTR")
+		out.default = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "blizzard")
+		out.blizzard = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "polestar")
+		Polestar.Set("ui.font", "game")
+		out.game = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "inter")
+		out.inter = (T.FontSpec("title"))
+		emit(out)"#);
+	assert_eq!(out["english"], GAME, "English: the game font");
+	assert_eq!(out["default"], FIRA, "Turkish, the skin's font: Fira Sans");
+	assert_eq!(out["blizzard"], FIRA, "Turkish on a game skin: Fira Sans");
+	assert_eq!(out["game"], GAME, "Turkish with \"the game's\" font picked");
+	assert_eq!(out["inter"], INTER, "Turkish with Inter picked");
+}
+
 #[test]
 fn font_application_keeps_size_and_outline_on_failure_and_skips_unchanged_fonts() {
 	let out = run(r#"
