@@ -1187,6 +1187,44 @@ Polestar.RegisterGuide({ id = "test/xr", pack = "test", title = "Winterspring", 
 	assert_ne!(out["grave"][0], json!("active:nil:nil"), "no elixir to drink without Meet at the Grave: {out}");
 }
 
+// #5430 (Tauren Shaman 9, 0.4.4.2): Mulgore's Thunderhorn Water Well step collects the Tender Strider Meat with no
+// quest of its own; the next step gives it to Kyle for Kyle's Gone Missing! (99411), which uses the meat without
+// asking for it. With the meat already given and the quest ready to hand in, the well still asked for meat. An
+// untied collect is done once a quest of a later step that uses its item is ready to hand in or handed in.
+#[test]
+fn an_untied_collect_is_done_once_a_later_step_s_quest_that_uses_the_item_is_ready_5430() {
+	let guide = r#"
+Polestar.RegisterGuide({ id = "test/xr", pack = "test", title = "Mulgore", faction = "Horde", minLevel = 5, maxLevel = 12, steps = {
+	{ title = "Thunderhorn Water Well", goals = {
+		{ t = "collect", item = 287505, itemName = "Tender Strider Meat", count = 1, map = 1413, x = 53, y = 55 },
+	} },
+	{ title = "Bloodhoof Village", goals = {
+		{ t = "use", item = 287505, itemName = "Tender Strider Meat", quest = 99411, oi = 1, map = 1413, x = 47, y = 63 },
+		{ t = "turnin", quest = 99411, title = "Kyle's Gone Missing!", npc = 277182, npcName = "Ahab Wheathoof", map = 1413, x = 47, y = 62 },
+	} },
+	{ title = "Trainer", goals = { { t = "train", npc = 3353, npcName = "Trainer", map = 1413, x = 52, y = 31 } } },
+} })
+"#;
+	let script = r#"
+			AddRecords("quests", {
+				[99411] = { "Kyle's Gone Missing!", 7, 5, nil, nil, nil, { 277182 }, { 277182 }, nil, nil, nil, { 1, 277154, 1 }, nil, nil, nil, nil, nil, nil, 287505 },
+			})
+			Polestar.QuestDB.SetMeta({})
+			stub.world.onQuest(99411, { { required = 1, fulfilled = 1 } }); stub.fire("QUEST_LOG_UPDATE"); flush()
+			emit({ live = E.GetLiveStep(), well = brief(1) })
+		"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::name("Polestar")],
+		script: format!("{}\n{TEST_PACK}\n{TEST_SOURCE}\n{guide}\n{HELPERS}{script}", forge_addontest::questdb::ADD_RECORDS_LUA),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["well"][0], "done:nil:nil", "Kyle has his meat: {out}");
+	assert_eq!(out["live"], 2, "on to Ahab: {out}");
+}
+
 // Players' recordings: the game holds a breadcrumb's target back while the breadcrumb is in the log (The Forgotten
 // Pools 870 was refused to 12 people while The Barrens Oases 886 was in their log, and offered to 30 who never had
 // it). An accept whose breadcrumb (`crumbs`) is in the log, when the guide no longer hands that breadcrumb in (its
