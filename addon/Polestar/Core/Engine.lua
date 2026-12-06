@@ -16091,7 +16091,10 @@ function Own.stepView(i)
 	-- collect, saying the item starts the quest (UI.ReadingGoal). After that,
 	-- or once the quest is taken or out of reach, the accept's own row ("in
 	-- your bags, right-click it"). The other goal is `folded`: not a row of
-	-- its own. Statuses and verbs stay as they are.
+	-- its own. Statuses and verbs stay as they are. An accept with no collect
+	-- of its item before it (a step that waits for the item: `when has`) says
+	-- the same on its own row (#5194: Shen'dralas's Partially Digested Collar,
+	-- an accept with no giver and no arrow, and nothing said to open it).
 	for a, av in ipairs(goals) do
 		local ag = step.goals[a]
 		if ag.t == "accept" and ag.item and not ag.npc and not ag.object and av.status ~= "na" then
@@ -16113,6 +16116,10 @@ function Own.stepView(i)
 					end
 					break
 				end
+			end
+			if not (av.starter or av.folded) and av.status ~= "done" and av.status ~= "skipped" then
+				local name = ns.Names.Item(ag.item) or ag.itemName
+				if name then av.starter = { item = name, held = (Compat().GetItemCount(ag.item) or 0) > 0 or nil } end
 			end
 		end
 	end
