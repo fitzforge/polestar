@@ -59,6 +59,13 @@ test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit
 	assert.match(step.fact, /inside Dire Maul once/);
 });
 
+test("Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)", () => {
+	const [step] = require('../data/mechanics-public.json').quests[4903].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 9077]);
+	assert.match(step.fact, /Warlord Goretooth's Command/);
+	assert.match(step.fact, /from your bags/);
+});
+
 test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)', () => {
 	assert.equal(corrections.quests[78270].set.direct, true);
 	const [step] = require('../data/mechanics-public.json').quests[78270].steps;
