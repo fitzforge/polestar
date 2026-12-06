@@ -535,11 +535,16 @@ fn transparent_keeps_the_bar_while_the_cursor_is_on_tabs_outside_the_window() {
 		stub.advance(0.5)
 		out.edgeRest = { title = nav.Title:GetAlpha(), tabs = e:GetAlpha(), hovering = GF.IsHovering() }
 		away()
+		local many = {}
+		for i = 1, 24 do many[i] = THREE[(i - 1) % #THREE + 1] end
+		uistub.openTabs(many, 1)
+		stub.advance(1)
+		out.edgeOverflow = hover(e.Overflow, { e.Overflow, e }, e)
 		Polestar.Set("ui.style", "standard")
 		emit(out)"#);
 	let on = json!({ "title": 1, "tabs": 1, "hovering": true });
 	let off = json!({ "title": 0, "tabs": 0, "hovering": false });
-	for k in ["sideTab", "sideAdd", "edgeTab", "edgeAdd"] {
+	for k in ["sideTab", "sideAdd", "edgeTab", "edgeAdd", "edgeOverflow"] {
 		assert_eq!(out[k]["on"], on, "{k}: the title and tabs stay while the cursor is on it");
 		assert_eq!(out[k]["off"], off, "{k}: they fade once the cursor leaves");
 	}
