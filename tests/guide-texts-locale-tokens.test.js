@@ -163,3 +163,62 @@ test('every locale carries the same guide files and keys', () => {
 	}
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
+
+// An interface string is formatted with the English key's arguments: if the
+// translation's format specs disagree — a %d where the key has %s, a dropped
+// spec, a bare % that ends the format — the text crashes or prints the wrong
+// value. Specs are compared under positional normalization: sequential specs
+// take indices in order, %n$s/%n$d name their argument (translations reorder
+// for grammar), and %% is a literal percent, never a spec. Only s/d/i/f
+// conversions are checked; keys whose own % is a stray (a literal percent in
+// a display string, never formatted) are skipped, as are their values.
+const SPEC = /%(?:(\d+)\$)?[#0\- +]*\d*(?:\.\d+)?([sdif])/y;
+
+function formatSpecs(s) {
+	const specs = [];
+	let stray = false;
+	let sequential = 0;
+	for (let i = 0; i < s.length; i++) {
+		if (s[i] !== '%') continue;
+		if (s[i + 1] === '%') {
+			i += 1;
+			continue;
+		}
+		SPEC.lastIndex = i;
+		const m = SPEC.exec(s);
+		if (!m) {
+			stray = true;
+			continue;
+		}
+		const index = m[1] ? Number(m[1]) : ++sequential;
+		specs.push([index, m[2]]);
+		i = SPEC.lastIndex - 1;
+	}
+	specs.sort((a, b) => a[0] - b[0]);
+	return { specs, stray };
+}
+
+test('interface strings keep the format specs of their English key', () => {
+	const addon = path.join(__dirname, '..', 'addon');
+	const violations = [];
+	let checked = 0;
+	for (const name of fs.readdirSync(addon).sort()) {
+		if (!name.startsWith('Polestar_')) continue;
+		const file = path.join(addon, name, 'Interface.lua');
+		if (!fs.existsSync(file)) continue;
+		for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+			const m = /^L\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",?\s*$/.exec(line);
+			if (!m) continue;
+			const [, key, text] = m;
+			const want = formatSpecs(key);
+			if (want.stray || want.specs.length === 0) continue;
+			checked += 1;
+			const got = formatSpecs(text);
+			if (got.stray || JSON.stringify(got.specs) !== JSON.stringify(want.specs)) {
+				violations.push(`${name}: format specs differ in "${key.slice(0, 60)}"`);
+			}
+		}
+	}
+	assert.ok(checked > 0, 'no formatted interface strings found under addon/');
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
