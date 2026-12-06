@@ -10,8 +10,8 @@
 -- Game). Ours is our own child of the menu with a layoutIndex between Shop's
 -- (Options' without a shop) and the next button's and a section's padding:
 -- a small section of its own after Shop. With EllesmereUI's button shown
--- there (EllesmereUI anchors its buttons below Shop and moves the menu's
--- buttons down to make room), ours goes right under EllesmereUI's last
+-- there (EllesmereUI, its standalone builds too, anchors its buttons below
+-- Shop and moves the menu's buttons down to make room), ours goes right under EllesmereUI's last
 -- button, and a spacer of ours in the layout keeps the room for it. With
 -- ElvUI's button shown (ElvUI anchors it below Macros after each layout and
 -- moves the menu's buttons by hand around it), ours goes right under ElvUI's,
@@ -114,12 +114,45 @@ local function anchorButton(menu, text)
 	return after, after.layoutIndex, nextIndex
 end
 
+-- EllesmereUI's menu buttons, its settings and its API (all read only). The
+-- suite names them EllesmereUI_GameMenuButton, EllesmereUI_UnlockMenuButton,
+-- EllesmereUIDB and EllesmereUI. A standalone build (one module with the core
+-- bundled, #4014) is the same source with the token "EllesmereUI" renamed
+-- throughout, so the names follow its prefix: <prefix>_GameMenuButton,
+-- <prefix>DB, <prefix>. The buttons are children of the menu from login (they
+-- are shown and placed only in EllesmereUI's own layout hook, after ours has
+-- chosen), so they are found there by the end of their names, and the prefix
+-- is what is left of it: EllesmereUI, or a standalone build's (it starts
+-- EUI), so another addon's *_GameMenuButton (ElvUI's among them) is not
+-- taken for it.
+local function euiPrefix(p)
+	return p ~= nil and (p == "EllesmereUI" or p:find("^EUI") ~= nil)
+end
+local function ellesmere()
+	local menu = _G.GameMenuFrame
+	local main, unlock, prefix
+	if menu and menu.GetChildren then
+		for _, c in ipairs({ menu:GetChildren() }) do
+			local name = c ~= button and c ~= spacer and c.GetName and c:GetName()
+			if type(name) == "string" then
+				local p = name:match("^(.+)_GameMenuButton$")
+				if euiPrefix(p) then main, prefix = c, p end
+				p = name:match("^(.+)_UnlockMenuButton$")
+				if euiPrefix(p) then unlock, prefix = c, p end
+			end
+		end
+	end
+	if not main then main = _G.EllesmereUI_GameMenuButton end
+	if not unlock then unlock = _G.EllesmereUI_UnlockMenuButton end
+	prefix = prefix or "EllesmereUI"
+	return main, unlock, _G[prefix .. "DB"], _G[prefix]
+end
+
 -- EllesmereUI's last button shown under Shop this time, or nil: it shows them
--- out of combat unless its settings hide them (EllesmereUIDB, read only).
+-- out of combat unless its settings hide them (its saved settings).
 local function ellesmereLast()
-	local main, unlock = _G.EllesmereUI_GameMenuButton, _G.EllesmereUI_UnlockMenuButton
+	local main, unlock, db = ellesmere()
 	if not main or (InCombatLockdown and InCombatLockdown()) then return nil end
-	local db = _G.EllesmereUIDB
 	local showMain = not (type(db) == "table" and db.hideGameMenuButton)
 	local showUnlock = unlock ~= nil and type(db) == "table" and db.hideUnlockMenuButton == false
 	if showUnlock then return unlock end
@@ -274,7 +307,7 @@ function GameMenu.Mirror(b, r)
 		return
 	end
 	local l = flatLook(b)
-	local db, eui = _G.EllesmereUIDB, _G.EllesmereUI
+	local _, _, db, eui = ellesmere()
 	local c = type(db) == "table" and type(db.popupMenuButtonBackgroundColor) == "table" and db.popupMenuButtonBackgroundColor or nil
 	l.bg:SetColorTexture(c and c.r or 0.1, c and c.g or 0.1, c and c.b or 0.1, c and c.a or 0.8)
 	local themed = type(eui) == "table" and type(eui._applyBlizzardConfiguredBorder) == "function"

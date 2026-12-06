@@ -27,6 +27,8 @@ const NAV_PRE: &str = r#"
 local P, N, nav = Polestar.Nav.prompts, Polestar.Nav, stub.nav
 nav.items[6948] = 1
 N.GetRoute = function() return { { kind = "hearth" }, { kind = "walk" } }, 1 end
+-- The arrow on the hearth leg shows its icon on the dial ("instruction"): the travel button lies on it (#4975).
+N.arrow.GetMode = function() return N.arrow.frame:IsShown() and "instruction" or nil end
 local wp = { map = 9000, x = 50, y = 20, label = "Somewhere", stepIndex = 1, goalIndex = 1, kind = "goto", r = 8 }
 local function look()
 	stub.runTimers()
@@ -575,7 +577,7 @@ fn an_armed_pause_lasts_through_a_reload_and_resumes_once_two_hours_have_passed_
 		run_qol(
 			"",
 			&saved,
-			&[QOL_PRE, r#"local said = 0; for _, m in ipairs(stub.messages) do if m:find("Paused for two hours without a dungeon", 1, true) then said = said + 1 end end; emit({ mode(), said })"#]
+			&[QOL_PRE, r#"local said = 0; for _, m in ipairs(stub.messages) do if m:find("Paused for 2 hours without a dungeon", 1, true) then said = said + 1 end end; emit({ mode(), said })"#]
 				.concat(),
 		)
 		.remove(0)
@@ -591,20 +593,20 @@ fn an_armed_pause_over_two_hours_old_resumes_on_the_way_into_a_dungeon_instead_o
 	let out = run_qol(
 		r#"stub.qol.instance = { map = 36, kind = "party" }"#,
 		&saved,
-		&[QOL_PRE, r#"local said = 0; for _, m in ipairs(stub.messages) do if m:find("Paused for two hours without a dungeon", 1, true) then said = said + 1 end end; emit({ mode(), said })"#]
-			.concat(),
+		&[QOL_PRE, r#"local said = 0; for _, m in ipairs(stub.messages) do if m:find("Paused for 2 hours without a dungeon", 1, true) then said = said + 1 end end; emit({ mode(), said })"#].concat(),
 	)
 	.remove(0);
 	assert_eq!(out, json!([false, 1]));
 }
 
-// jump(s): the clock `s` seconds on at once, then the timers due by then. expired(): how many times the two-hour line
-// was said.
+// jump(s): the clock `s` seconds on at once, then the timers due by then. expired(): how many times the expiry line
+// was said (`hours`: its length, 2 unless given).
 const TIMER_PRE: &str = r#"
 local function jump(s) stub.now = stub.now + s; stub.runTimers() end
-local function expired()
+local function expired(hours)
 	local n = 0
-	for _, m in ipairs(stub.messages) do if m:find("Paused for two hours without a dungeon: Polestar resumed.", 1, true) then n = n + 1 end end
+	local line = ("Paused for %s without a dungeon: Polestar resumed."):format(hours == 1 and "1 hour" or ((hours or 2) .. " hours"))
+	for _, m in ipairs(stub.messages) do if m:find(line, 1, true) then n = n + 1 end end
 	return n
 end
 "#;
@@ -687,6 +689,68 @@ fn an_armed_pause_loaded_with_time_left_ends_when_that_time_has_passed() {
 		.concat(),
 	);
 	assert_eq!(out, vec![json!(["armed", 0]), json!(["armed", 0]), json!([false, 1])], "armed an hour before the load: still armed a second short of the two hours, resumed after");
+}
+
+// #4786: how long a pause outside lasts is a setting (pause.lasts): 1, 2 (the default), 4 or 8 hours, or until the
+// player resumes it. The timer and a login after the time both follow it.
+#[test]
+fn a_pause_outside_lasts_as_long_as_the_setting_says_and_never_ends_by_itself_with_until_i_resume_it_4786() {
+	let out = run_qol(
+		"",
+		"",
+		&[
+			QOL_PRE,
+			TIMER_PRE,
+			r#"
+		Polestar.Set("pause.lasts", "1h")
+		Polestar.SetPaused(true, "hand")
+		jump(3599); emit({ mode(), expired(1) })
+		jump(2); emit({ mode(), expired(1) })
+		Polestar.Set("pause.lasts", "never")
+		Polestar.SetPaused(true, "hand")
+		jump(30 * 24 * 3600); stub.fire("PLAYER_ENTERING_WORLD"); stub.runTimers(); emit({ mode(), expired(1) })
+		Polestar.Set("pause.lasts", "8h")
+		stub.runTimers(); emit({ mode(), expired(8) })"#,
+		]
+		.concat(),
+	);
+	assert_eq!(
+		out,
+		vec![json!(["armed", 0]), json!([false, 1]), json!(["armed", 1]), json!([false, 1])],
+		"1 hour: armed a second short of it, resumed after it with its own line; until I resume it: still armed a month on, \
+		 through a loading screen; then 8 hours, a month after arming: resumed at once"
+	);
+	let saved =
+		format!("PolestarDB = {{ schema = 1, settings = {{ pause = {{ lasts = \"4h\" }} }} }} PolestarCharDB = {{ schema = 1, pause = {{ state = \"armed\", at = {} }} }}", 1791000000 - 3 * 3600);
+	let login = run_qol("", &saved, &[QOL_PRE, TIMER_PRE, r#"emit({ mode(), expired(4) }); jump(3601); emit({ mode(), expired(4) })"#].concat());
+	assert_eq!(login, vec![json!(["armed", 0]), json!([false, 1])], "4 hours: a login 3 hours after arming stays paused, and the timer ends it an hour on");
+}
+
+// Changed while armed, the new length counts from the arming: shorter than the time gone resumes at once, longer
+// moves the end (the old length's timer does nothing).
+#[test]
+fn changing_how_long_a_pause_lasts_while_armed_counts_from_when_it_was_armed_4786() {
+	let out = run_qol(
+		"",
+		"",
+		&[
+			QOL_PRE,
+			TIMER_PRE,
+			r#"
+		Polestar.SetPaused(true, "hand")
+		jump(3000); Polestar.Set("pause.lasts", "4h")
+		jump(5000); emit({ mode(), expired(2), expired(4) })
+		jump(6500); emit({ mode(), expired(4) })
+		Polestar.Set("pause.lasts", "2h"); Polestar.SetPaused(true, "hand")
+		jump(4000); Polestar.Set("pause.lasts", "1h"); emit({ mode(), expired(1) })"#,
+		]
+		.concat(),
+	);
+	assert_eq!(
+		out,
+		vec![json!(["armed", 0, 0]), json!([false, 1]), json!([false, 1])],
+		"2 hours made 4 after 50 minutes: still armed past the 2 hours, resumed after 4; 1 hour set 66 minutes in: resumed at once"
+	);
 }
 
 // ------------------------------------------------------------------------------------------------------------

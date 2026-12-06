@@ -6,7 +6,9 @@
 //
 //   evaluateExpectations(route) -> [{ type, pass: true | false | null (n/a), detail }]
 //   summarize(report) -> { style, routes, ok, pass, fail, na, blockedShare, medianMs, wallSegments, drawnWalls,
-//     modelWalls, doorCrossings, doorMisses, sweep: { <profile>: { zones, targets, reachable } } }
+//     modelWalls, doorCrossings, doorMisses, doorExits, exitMisses (of those, the crossings out of a building),
+//     walkedShare (by yards), unwalkedYards, wallsAtDoors, doorsRecorded, sweep: { <profile>: { zones, targets,
+//     reachable } } }
 //     (pass/fail/na: routes whose expectations all hold / one fails / none fails and one is n/a, a route without
 //     expectations passing when found; the wall and door
 //     sums over the routes found, null unless every route found was measured with --walls)
@@ -244,8 +246,22 @@ function summarize(report) {
 		modelWalls: total('modelWalls'),
 		doorCrossings: total('doorCrossings'),
 		doorMisses: total('doorMisses'),
+		doorExits: total('doorExits'),
+		exitMisses: total('exitMisses'),
+		walkedShare: walkedShare(found),
+		unwalkedYards: total('unwalkedYards'),
+		wallsAtDoors: total('wallsAtDoors'),
+		doorsRecorded: total('doorsRecorded'),
 		sweep,
 	};
+}
+
+// The share of the found routes' yards on walked ground (metrics walkedShare by each route's drawn yards); null without
+// --walked.
+function walkedShare(found) {
+	if (!found.length || !found.every((r) => typeof r.metrics.walkedShare === 'number')) return null;
+	const yards = found.reduce((a, r) => a + r.metrics.yards, 0);
+	return yards ? +(found.reduce((a, r) => a + r.metrics.walkedShare * r.metrics.yards, 0) / yards).toFixed(3) : null;
 }
 
 function kindCheck(id, cand, kind, label) {

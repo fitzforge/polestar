@@ -15,9 +15,13 @@
 -- The index: every guide Guides.List() lists that is for this character
 -- (Guides.GuideMatches), its steps and goals filtered by `only` as the route
 -- reads them; quest -> guide -> roles. Built a few guides per frame
--- (BUDGET ms) after login and again when guides register or packs change;
--- the deferred steps it read are given back (Guides.Release) unless a tab
--- shows that guide.
+-- (BUDGET ms) after login and again when guides register or packs change.
+-- Each guide is read once a session (its quests and roles kept per guide
+-- table: a guide's steps never change once it registered), a deferred guide
+-- as its source writes it (Guides.ReadSteps: nothing prepared, nothing kept)
+-- and not at all when its source has no quest key. Reading in and
+-- preparing every guide's steps after each login and each pack load was a
+-- quarter of a second and 26 MB of garbage in the harness.
 --
 -- Surfaces (post-hooks, as QuestLevels.lua's and KeptFor.lua's, and loaded
 -- after them so their text goes first; every write is SetText on an
@@ -61,48 +65,70 @@ local building -- coroutine while building
 local redrawWanted = false -- redraw the marks once the index is built
 local redraw -- below
 
+-- guide table -> { [quest] = roles } for the character `scannedFor` names
+-- (what `only` reads: race, class, faction); weak, so a guide registered
+-- again (a new table) is read again.
+local scanned = setmetatable({}, { __mode = "k" })
+local scannedFor
+local NONE = {}
+
 local function now() return debugprofilestop and debugprofilestop() or 0 end
 
-local function scan(G, h, player, into)
-	local def = G.Get(h.id)
-	if not def then return end
-	local wasLive = rawget(def, "steps") ~= nil
-	local steps = def.steps
+local function scan(G, def, player)
+	local found = {}
+	-- A deferred guide's source without a `quest =` key (the compiler's way of
+	-- writing it: tools/lib/dsl/emit.js) has no goal with a quest.
+	local src = rawget(def, "steps") == nil and rawget(def, "stepsSrc")
+	if type(src) == "string" and not (string.find(src, "quest =", 1, true) or string.find(src, "quest=", 1, true)) then return found end
+	local steps = G.ReadSteps(def)
 	local function applies(only) return not G.Matches or G.Matches(only, player) end
-	for _, step in ipairs(type(steps) == "table" and steps or {}) do
+	for _, step in ipairs(type(steps) == "table" and steps or NONE) do
 		if applies(step.only) and type(step.goals) == "table" then
 			for _, goal in ipairs(step.goals) do
 				local q = goal.quest
 				if type(q) == "number" and applies(goal.only) then
 					local bit = goal.t == "accept" and QG.ACCEPT or goal.t == "turnin" and QG.TURNIN or QG.WORK
-					local byGuide = into[q]
-					if not byGuide then
-						byGuide = {}
-						into[q] = byGuide
-					end
-					local had = byGuide[h.id] or 0
-					if had % (bit * 2) < bit then byGuide[h.id] = had + bit end
+					local had = found[q] or 0
+					if had % (bit * 2) < bit then found[q] = had + bit end
 				end
 			end
 		end
 	end
-	if not wasLive then
-		local E = ns.Engine
-		local tabs = E and E.TabIds and E.TabIds() or {}
-		if not tabs[h.id] and G.Release then G.Release(h.id) end
-	end
+	return found
 end
 
 local function build()
 	local G, C = ns.Guides, ns.Compat
 	local player = C.GetPlayerInfo and C.GetPlayerInfo() or {}
+	local who = tostring(player.race) .. "|" .. tostring(player.class) .. "|" .. tostring(player.faction)
+	if who ~= scannedFor then
+		scanned = setmetatable({}, { __mode = "k" })
+		scannedFor = who
+	end
 	local into, headers, ranks = {}, {}, {}
 	local start = now()
 	for i, h in ipairs(G.List()) do
 		if not G.GuideMatches or G.GuideMatches(h, player) then
 			headers[h.id], ranks[h.id] = h, i
-			local ok, err = pcall(scan, G, h, player, into)
-			if not ok and ns.NoteError then ns.NoteError(err) end
+			local def = G.Get(h.id)
+			local found = def and scanned[def]
+			if def and not found then
+				local ok, got = pcall(scan, G, def, player)
+				if ok then
+					found = got
+					scanned[def] = got
+				elseif ns.NoteError then
+					ns.NoteError(got)
+				end
+			end
+			for q, roles in pairs(found or NONE) do
+				local byGuide = into[q]
+				if not byGuide then
+					byGuide = {}
+					into[q] = byGuide
+				end
+				byGuide[h.id] = roles
+			end
 			if now() - start > BUDGET then
 				coroutine.yield()
 				start = now()
