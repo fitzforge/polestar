@@ -70,6 +70,15 @@ test('Burbik Gearspanner sells no Fishing Pole: off its vendor list (#3037)', ()
 	assert.deepEqual(corrections.items[6256].removeVendors, [5163]);
 });
 
+test('Service NPCs only QuestieDB has, whom no recorded player met where they would stand, have no place and no role (#5418 sweep)', () => {
+	// Rune Broker (five capitals), Grizzby (Ratchet), the four quartermasters, Marcy Baker's QuestieDB twin
+	// (Forever's is 256390, kept), the capital guards sold as vendors.
+	for (const id of [233428, 211653, 222684, 222685, 222686, 222687, 214101, 230565, 230566]) {
+		assert.deepEqual(corrections.npcs[id].set, { roles: [], spawns: {} }, `npc ${id}`);
+	}
+	assert.equal(corrections.npcs[256390], undefined, 'Forever\'s Marcy Baker is left alone');
+});
+
 test('Child of Nature starts only with Alfina Nightgaze, and each A Thief\'s Reward only with its own side\'s festival NPC (#4225 sweep)', () => {
 	const q = corrections.quests;
 	assert.deepEqual(q[94912].set.start.npc, [270459], 'Child of Nature: Alfina Nightgaze, not Archmage Ansirem Runeweaver (2543)');
