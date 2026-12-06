@@ -390,3 +390,31 @@ test('no long guide text is shared word-for-word across unrelated locales', () =
 	}
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
+
+// Every locale file starts with a sync-written header naming its locale
+// ("-- German (deDE): ..."). A file copied whole from another locale's
+// folder keeps that locale's header unless it is rewritten, so a header
+// naming a different locale marks the copy even where its entries are too
+// short for the shared-text check above to see.
+test('every locale file header names its own locale', () => {
+	const violations = [];
+	let checked = 0;
+	const check = (file, locale, shown) => {
+		checked += 1;
+		const head = fs.readFileSync(file, 'utf8').split('\n').slice(0, 6).join('\n');
+		if (!head.includes(`(${locale})`)) violations.push(`${shown}: header does not name ${locale}`);
+	};
+	for (const locale of fs.readdirSync(BASE).sort()) {
+		const dir = path.join(BASE, locale);
+		if (!fs.statSync(dir).isDirectory()) continue;
+		for (const file of luaFiles(dir)) check(file, locale, `${locale}/${path.relative(dir, file)}`);
+	}
+	const addon = path.join(__dirname, '..', 'addon');
+	for (const name of fs.readdirSync(addon).sort()) {
+		if (!name.startsWith('Polestar_')) continue;
+		const file = path.join(addon, name, 'Interface.lua');
+		if (fs.existsSync(file)) check(file, name.slice('Polestar_'.length), name);
+	}
+	assert.ok(checked > 0, 'no locale files found to check');
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
