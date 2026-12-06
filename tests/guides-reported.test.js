@@ -20519,6 +20519,32 @@ test('forever/reputation/thunder-bluff.guide: Endecs\'s report: Shy-Rotam needs 
 	assert.ok(Math.abs(u.x - 49.67) < 0.5 && Math.abs(u.y - 9.76) < 0.5, `the use is at the Stone of Shy-Rotam (${u.x},${u.y})`);
 });
 
+// Follow-up to #3309 (0.4.3): Defenders of Darrowshire's talk line had no place, so on Corin's Crossing's step its
+// arrow took the first spot a spirit was seen at, 57.3,33.7 in the north-east, and said Arrived there. The spirits
+// are freed in Corin's Crossing, among the Gibbering Ghouls (data/places.json darrowshire-spirits-corins-crossing),
+// and the line says where they come from (data/guide-fixes.json darrowshire-spirits-rise-from-kills-note).
+test('#3309 follow-up: Defenders of Darrowshire\'s spirits are freed in Corin\'s Crossing, and the line says they rise from the kills', () => {
+	const read = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', file), 'utf8'));
+	const place = read('places.json').places.find((p) => p.quest === 5211 && p.objective === 1);
+	assert.ok(place, 'data/places.json places Defenders of Darrowshire objective 1');
+	assert.equal(place.at.map, 1423, 'in the Eastern Plaguelands');
+	assert.equal(place.at.frame, 'live', 'in the live frame, as the goto of the step (52.3,58.2 live) and the spots of its kill lines');
+	assert.ok(Math.hypot(place.at.x - 52.3, place.at.y - 58.2) < 3, `in Corin's Crossing, by the step's goto (${place.at.x},${place.at.y})`);
+	const fix = read('guide-fixes.json').fixes.find((f) => f.at && f.at.quest === 5211 && f.at.goal === 'objective' && f.at.objective === 1 && f.goalNote);
+	assert.ok(fix, 'data/guide-fixes.json notes the talk line');
+	for (const mob of ['Cannibal Ghoul', 'Gibbering Ghoul', 'Diseased Flayer']) assert.match(fix.goalNote, new RegExp(mob), `the note names the ${mob}`);
+});
+
+// The same, in the compiled guide: the talk line's arrow stays in Corin's Crossing, by the step's own goto, and never
+// leads to the north-east first sighting (57.3,33.7).
+test("forever/horde/50-60/05-eastern-plaguelands.guide: Defenders of Darrowshire's spirits are freed in Corin's Crossing (#3309 follow-up, #4310)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const { step, goal } = list[at(list, 'talk 11064 (Darrowshire Spirit)', (g) => g.t === 'talk' && g.quest === 5211)];
+	const town = step.goals.find((g) => g.t === 'goto');
+	assert.ok(town && goal.map === town.map, `a point on the step's map (${goal.map})`);
+	assert.ok(yards(goal, town) < 150, `in Corin's Crossing (${goal.x},${goal.y})`);
+});
+
 // #4436 (Feeshy, 0.4.3.1): Pilot Xiggs at Ravencrest Monument lands for Arcane Runes (3449) only when signalled with
 // the Standard Issue Flare Gun, which Signal for Pickup (3451) hands out in Ironforge. The hand-in step waits for that
 // quest (guide-fixes 4436-ravencrest-monument-flare-gun-gate), not for the gun in the bags: firing it on the island
