@@ -124,7 +124,8 @@ const TELEPORT_UNDERCITY: &str = "Teleport: Undercity";
 
 // A Mage with a rune, from Orgrimmar to the Undercity: the Journey's first row is the teleport with its spell's icon,
 // the Hearthstone's slot is a secure spell button for Teleport: Undercity (its tooltip names it) and the step key casts
-// it. The travel button under the arrow steps aside for it. On a flight the slot goes and the key passes it over; with
+// it. The arrow's dial shows the spell's icon, and that icon casts it too (the travel button lies on it, #4975): the
+// slot holding the same cast does not take it away. On a flight the slot goes and the key passes it over; with
 // the rune used up, or the spell not known, there is none.
 #[test]
 fn a_mage_with_a_rune_gets_teleport_undercity_in_the_hearthstone_slot_and_on_the_step_key() {
@@ -146,7 +147,9 @@ fn a_mage_with_a_rune_gets_teleport_undercity_in_the_hearthstone_slot_and_on_the
 		local ran = {}
 		stub.mouseClick(H, ran)
 		r.click = ran[1] or false
-		r.travelButton = PolestarTravelButton ~= nil and PolestarTravelButton:IsShown() or false
+		local travel = PolestarTravelButton
+		r.travelButton = { Polestar.Nav.arrow.GetMode() or false, travel ~= nil and travel:IsShown() or false,
+			travel ~= nil and travel:GetAttribute("type1") or false, travel ~= nil and travel:GetAttribute("spell") or false }
 		-- A flight: no button, the key passes over the cast; back on landing.
 		stub.world.onTaxi = true
 		stub.fire("PLAYER_CONTROL_LOST"); stub.advance(1)
@@ -178,7 +181,7 @@ fn a_mage_with_a_rune_gets_teleport_undercity_in_the_hearthstone_slot_and_on_the
 	assert_eq!(out["key"], json!(["spell", 3563, "spell", TELEPORT_UNDERCITY]), "the step key casts it: {out}");
 	assert_eq!(out["tip"], TELEPORT_UNDERCITY, "the tooltip names the spell: {out}");
 	assert_eq!(out["click"], json!(["spell", TELEPORT_UNDERCITY]), "a click casts it: {out}");
-	assert_eq!(out["travelButton"], false, "the travel button under the arrow steps aside for the same cast: {out}");
+	assert_eq!(out["travelButton"], json!(["instruction", true, "spell", TELEPORT_UNDERCITY]), "the arrow's icon casts the same teleport beside the slot: {out}");
 	assert_eq!(out["taxi"], json!([false, [false, false, false, false]]), "on a flight: hidden, the key passes it over: {out}");
 	assert_eq!(out["landed"], true, "{out}");
 	assert_eq!(out["noRune"], json!([false, [false, false, false, false]]), "no rune: no button, no cast: {out}");

@@ -263,7 +263,7 @@ end
 -- The player's world position from UnitPosition: wx (north), wy (west), z
 -- (nil when there is no height to use: see heightMode above) and the instance
 -- map id, or nil while the client keeps it secret or hides it. The one place
--- UnitPosition is read.
+-- its height is read (Compat.PlayerSpot reads the rest).
 function Compat.GetPlayerUnitPosition()
 	if not UnitPosition then return nil end
 	local ok, x, y, z, instance = pcall(UnitPosition, "player")
@@ -271,6 +271,19 @@ function Compat.GetPlayerUnitPosition()
 	x, y, z, instance = readable(x), readable(y), readable(z), readable(instance)
 	if type(x) ~= "number" or type(y) ~= "number" or instance == nil then return nil end
 	return x, y, usableHeight(x, y, z, instance), instance
+end
+
+-- UnitPosition's wx, wy and instance map id as they are, no height kept
+-- (above): for telling whether the player moved since a reading, with no map
+-- position read (each of those makes a table). nil while the client keeps
+-- it secret or hides it (an instance).
+function Compat.PlayerSpot()
+	if not UnitPosition then return nil end
+	local ok, x, y, _, instance = pcall(UnitPosition, "player")
+	if not ok then return nil end
+	x, y, instance = readable(x), readable(y), readable(instance)
+	if type(x) ~= "number" or type(y) ~= "number" or instance == nil then return nil end
+	return x, y, instance
 end
 
 -- What the last UnitPosition reading gave for the height: "real", "none",
@@ -878,7 +891,7 @@ end
 -- GetItemCount counts the keyring, so when the keyring holds the item, the
 -- bags' own slots are read too and the keyring's count is added only when
 -- GetItemCount left it out (never counted twice).
-function Compat.GetItemCount(itemID, includeBank)
+local function itemCount(itemID, includeBank)
 	local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
 	if not fn then return 0 end
 	local n = fn(itemID, includeBank and true or nil) or 0
@@ -890,6 +903,42 @@ function Compat.GetItemCount(itemID, includeBank)
 	local inBags = includeBank and (fn(itemID) or 0) or n
 	if inBags >= (bags[itemID] or 0) + keys then return n end
 	return n + keys
+end
+
+-- What Polestar has read of the bags: each item's count (in the bags; with
+-- the bank) and whether it is worn, as first read, or as Compat.ItemsChanged
+-- last found it. Whatever Polestar worked out from the bags stands on these
+-- answers alone, so a bag change that leaves every one of them as it was
+-- changes none of it (the Engine weighs the guide again only after a change
+-- that does: a looted item no step asks about costs no evaluation).
+local seenBags, seenBank, seenWorn = {}, {}, {}
+local UNSAID = {} -- a worn state the client would not give
+
+function Compat.GetItemCount(itemID, includeBank)
+	local n = itemCount(itemID, includeBank)
+	local seen = includeBank and seenBank or seenBags
+	if itemID ~= nil and seen[itemID] == nil then seen[itemID] = n end
+	return n
+end
+
+-- Whether any answer read so far (above) reads differently now; each one is
+-- kept as it reads now. Asked once for each bag change (BAG_UPDATE_DELAYED).
+function Compat.ItemsChanged()
+	local changed = false
+	for id, n in pairs(seenBags) do
+		local now = itemCount(id)
+		if now ~= n then seenBags[id], changed = now, true end
+	end
+	for id, n in pairs(seenBank) do
+		local now = itemCount(id, true)
+		if now ~= n then seenBank[id], changed = now, true end
+	end
+	for id, worn in pairs(seenWorn) do
+		local now = Compat.IsItemEquipped(id)
+		if now == nil then now = UNSAID end
+		if now ~= worn then seenWorn[id], changed = now, true end
+	end
+	return changed
 end
 
 -- Whether an item does something when used (it has a spell): Tharnariun's
@@ -1402,9 +1451,13 @@ end
 function Compat.IsItemEquipped(itemID)
 	local fn = (C_Item and C_Item.IsEquippedItem) or IsEquippedItem
 	if not (fn and itemID) then return nil end
-	local ok, worn = pcall(fn, itemID)
-	if not ok then return nil end
-	return worn and true or false
+	local ok, r = pcall(fn, itemID)
+	local worn
+	if ok then worn = r and true or false end
+	if seenWorn[itemID] == nil then
+		if worn == nil then seenWorn[itemID] = UNSAID else seenWorn[itemID] = worn end
+	end
+	return worn
 end
 
 -- Whether the main hand wears a temporary enchant (a fishing lure on the pole, a poison, a sharpening stone):

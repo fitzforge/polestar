@@ -644,7 +644,7 @@ end
 local first = walk({ x = -24.96, y = -878.613 }, { x = 2246.1, y = 239.8, z = 34.3 })
 local pooled = #pool()
 stub.advance(5)
-if EMPTY then S.Rest() end
+if EMPTY then local p = pool() for i = #p, 1, -1 do p[i] = nil end end
 local step = walk({ x = -651.7, y = 1270.2 }, { x = -635.2, y = 1186.6 })
 emit({ first = first, pooled = pooled, step = step })"#;
 
