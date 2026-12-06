@@ -1317,6 +1317,49 @@ fn a_quest_started_by_a_dropped_item_is_one_line_the_collect_stands_for_it_then_
 	assert_eq!(out["taken"]["cFolded"], true);
 }
 
+// An item-started accept without a preceding collect (e.g. a chance drop or an item handed over by a
+// previous quest, #4967) still tells the player "in your bags, right-click it" while the item is held,
+// and leaves the row untouched while it isn't.
+#[test]
+fn an_item_started_accept_without_a_collect_says_in_your_bags_right_click_it_while_held_4967() {
+	let guides = r#"
+		Polestar.RegisterGuide({ id = "test/deed", pack = "test", title = "Deed", faction = "Alliance", minLevel = 10, maxLevel = 20, steps = {
+			{ title = "Optional drop", goals = {
+				{ t = "accept", quest = 184, title = "Furlbrow's Deed", item = 1972, itemName = "Westfall Deed", optional = true },
+				{ t = "level", level = 20 },
+			} },
+		} })
+	"#;
+	let out = run1(Run {
+		guides,
+		full: true,
+		script: r#"
+			E.SetGuide("test/deed"); flush()
+			local function shape()
+				local a = E.GetStepView(1).goals[1]
+				return {
+					starter = a.starter and { item = a.starter.item, held = a.starter.held or false } or false,
+					line = Polestar.UI.StarterLine(a) or false,
+				}
+			end
+			local r = { missing = shape() }
+			stub.world.addItem(1972, 1); flush()
+			r.held = shape()
+			stub.world.accept(184, {}); flush()
+			r.taken = shape()
+			emit(r)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["missing"], json!({ "starter": false, "line": false }), "nothing changes while the item is not in the bags");
+	assert_eq!(
+		out["held"],
+		json!({ "starter": { "item": "Westfall Deed", "held": true }, "line": "Westfall Deed: in your bags, right-click it" }),
+		"while held, the accept carries starter and UI.StarterLine says to right-click it"
+	);
+	assert_eq!(out["taken"], json!({ "starter": false, "line": false }), "once taken, nothing left to right-click");
+}
+
 // Accepting an item-started quest uses up the item. A player who took the quest before the guide reached its
 // step (Ursangous met early, #309) never had the item in the bags during that step, so nothing latched the
 // collect.
