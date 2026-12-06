@@ -23258,5 +23258,26 @@
 			{ "kind": "in-game-check", "ref": "#5280, #5369" }
 		],
 		"note": "Three Kings of Flame (8961): Forever replaced the Cinder of Cynders (21989, the Duke of Cynders in Silithus) with the Ash of Asharell (279415) from Executor Asharell in the Burning Steppes. The Dungeon Set 2 guides sent players to Silithus for the Duke (#5280, #5369)."
+	},
+	"96674": {
+		"set": {
+			"objectives": [
+				{
+					"type": "event",
+					"id": null,
+					"count": 6,
+					"text": "Escaped Sheep",
+					"map": 2482,
+					"f": "l",
+					"x": 15.8,
+					"y": 52.7
+				}
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06; excluded contributors left out): 19 people ran Ewe Wandered Off; its one line, Escaped Sheep x6, ticked 74 times for 18 of them, every time beside Mirt (Mount Hyjal 15.8,52.7), and nobody killed an Escaped Sheep (265962)" },
+			{ "kind": "in-game-check", "ref": "#5209" }
+		],
+		"note": "Ewe Wandered Off (96674): the Escaped Sheep are gathered and brought back to Mirt, and the line ticks as each one reaches him. The merged data had it as a kill of the sheep, so Lookup and While you're here said \"Kill Escaped Sheep\" (#5209)."
 	}
 }

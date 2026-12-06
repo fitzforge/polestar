@@ -1285,3 +1285,13 @@ test('Three Kings of Flame asks for the Ash of Asharell from Executor Asharell, 
 		assert.doesNotMatch(text, /\b(15206|21989)\b/, f);
 	}
 });
+
+// #5209 (Shizo): Ewe Wandered Off's line ticks when a sheep is brought back to Mirt (74 ticks by 18 people in players'
+// recordings, all beside him, no sheep ever killed), so it is an event at Mirt, not a kill of the sheep.
+test('Ewe Wandered Off is six sheep brought back to Mirt, not six kills (#5209)', () => {
+	const [line] = corrections.quests[96674].set.objectives;
+	assert.deepEqual([line.type, line.id, line.count, line.map, line.x, line.y], ['event', null, 6, 2482, 15.8, 52.7]);
+	const [step] = require('../data/mechanics-public.json').quests[96674].steps;
+	assert.match(step.fact, /not killed/);
+	assert.match(step.fact, /back to him/);
+});
