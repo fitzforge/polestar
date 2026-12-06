@@ -29,7 +29,7 @@ return {
 
 	-- Step 5: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
-	["Train Journeyman {skill:182}"] = "",
+	["Train Journeyman {skill:182}"] = "Ausbildung zum Gesellen: {skill:182}",
 	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
 	-- Step 6: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until 70
@@ -53,7 +53,7 @@ return {
 
 	-- Step 10: Train Expert Herbalism
 	-- {skill:182} Herbalism
-	["Train Expert {skill:182}"] = "",
+	["Train Expert {skill:182}"] = "Ausbildung zum Experten: {skill:182}",
 	["Needs skill 125; no points past 150 without it."] = "Braucht Fertigkeit 125; ohne sie keine Punkte über 150.",
 
 	-- Step 11: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom and Kingsblood until 150
@@ -78,7 +78,7 @@ return {
 
 	-- Step 16: Train Artisan Herbalism
 	-- {skill:182} Herbalism
-	["Train Artisan {skill:182}"] = "",
+	["Train Artisan {skill:182}"] = "Ausbildung zum Fachmann: {skill:182}",
 	-- {zone:1446} Tanaris · {zone:1427} Searing Gorge
 	["Needs 200; {zone:1446} and {zone:1427} have no trainer."] = "",
 

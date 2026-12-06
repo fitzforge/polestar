@@ -39,7 +39,7 @@ return {
 
 	-- Step 7: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
-	["Train Journeyman {skill:182}"] = "",
+	["Train Journeyman {skill:182}"] = "Ausbildung zum Gesellen: {skill:182}",
 	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
 	-- Step 8: Train Journeyman Mining
@@ -70,7 +70,7 @@ return {
 
 	-- Step 13: Train Expert Herbalism
 	-- {skill:182} Herbalism
-	["Train Expert {skill:182}"] = "",
+	["Train Expert {skill:182}"] = "Ausbildung zum Experten: {skill:182}",
 	["Needs skill 125; no points past 150 without it."] = "Braucht Fertigkeit 125; ohne sie keine Punkte über 150.",
 
 	-- Step 14: Train Expert Mining
@@ -101,7 +101,7 @@ return {
 
 	-- Step 19: Train Artisan Herbalism
 	-- {skill:182} Herbalism
-	["Train Artisan {skill:182}"] = "",
+	["Train Artisan {skill:182}"] = "Ausbildung zum Fachmann: {skill:182}",
 	["Needs skill 200; no points past 225 without it."] = "",
 
 	-- Step 20: Train Artisan Mining
