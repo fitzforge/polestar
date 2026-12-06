@@ -5542,5 +5542,12 @@
 			{ "kind": "questie", "ref": "QuestieDB 1.1.5: rank 2 (1.1.2: none)" }
 		],
 		"note": "Sabella No-Eyes is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
+	},
+	"10856": {
+		"set": { "faction": "H" },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5284 (CalmTempest, Human Paladin 41, Alliance): Argent Quartermaster Hasana at the Bulwark talks to an Alliance character but offers no repair, with hostile NPCs around her; Argent Quartermaster Lightspark at Chillwind Camp repairs for the same character" }
+		],
+		"note": "Argent Quartermaster Hasana stands with the Forsaken at the Bulwark and serves the Horde: Nearby's repair row sent Alliance players to her because the merged data had her for both sides (AH). Lightspark, Chillwind Camp's quartermaster, stays AH until a Horde check says whether he refuses them."
 	}
 }
