@@ -69,11 +69,11 @@ return {
 
 	-- Step 14: Buy Recipe: Brilliant Smallfish · Tharynn Bouden, Catherine Leland, Nyoma, Gretta Ganter or Khara Deepwater
 	-- {item:6325} Recipe: Brilliant Smallfish · {npc:66} Tharynn Bouden · {npc:5494} Catherine Leland · {npc:4265} Nyoma · {npc:8508} Gretta Ganter · {npc:1684} Khara Deepwater
-	["Buy {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} or {npc:1684}"] = "Kaufe {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} or {npc:1684}",
+	["Buy {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} or {npc:1684}"] = "Kaufe {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} oder {npc:1684}",
 
 	-- Step 15: Buy Recipe: Brilliant Smallfish · Sewa Mistrunner, Lizbeth Cromwell, Harn Longcast or Martine Tramblay
 	-- {item:6325} Recipe: Brilliant Smallfish · {npc:3029} Sewa Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:3550} Martine Tramblay
-	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "Kaufe {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}",
+	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "Kaufe {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} oder {npc:3550}",
 
 	-- Step 16: Use Recipe: Brilliant Smallfish
 	-- {item:6325} Recipe: Brilliant Smallfish
@@ -211,11 +211,11 @@ return {
 
 	-- Step 48: Buy Recipe: Longjaw Mud Snapper · Tharynn Bouden, Tansy Puddlefizz, Khara Deepwater, Nyoma or Nyalah Brightfire
 	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:66} Tharynn Bouden · {npc:5162} Tansy Puddlefizz · {npc:1684} Khara Deepwater · {npc:4265} Nyoma · {npc:257006} Nyalah Brightfire
-	["Buy {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}"] = "Kaufe {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}",
+	["Buy {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}"] = "Kaufe {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} oder {npc:257006}",
 
 	-- Step 49: Buy Recipe: Longjaw Mud Snapper · Naal Mistrunner, Lizbeth Cromwell, Harn Longcast, Killian Sanatha or Nyalah Brightfire
 	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:3027} Naal Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:5748} Killian Sanatha · {npc:257006} Nyalah Brightfire
-	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "Kaufe {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}",
+	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "Kaufe {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} oder {npc:257006}",
 
 	-- Step 50: Use Recipe: Longjaw Mud Snapper
 	-- {item:6328} Recipe: Longjaw Mud Snapper
@@ -235,11 +235,11 @@ return {
 
 	-- Step 54: Buy Recipe: Bristle Whisker Catfish · Catherine Leland, Lindea Rabonne, Kilxx or Gritta Chumwater
 	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:5494} Catherine Leland · {npc:2383} Lindea Rabonne · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
-	["Buy {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} or {npc:260487}"] = "Kaufe {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} or {npc:260487}",
+	["Buy {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} or {npc:260487}"] = "Kaufe {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} oder {npc:260487}",
 
 	-- Step 55: Buy Recipe: Bristle Whisker Catfish · Naal Mistrunner, Ronald Burch, Derak Nightfall, Sewa Mistrunner, Kilxx or Gritta Chumwater
 	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:3027} Naal Mistrunner · {npc:4553} Ronald Burch · {npc:2397} Derak Nightfall · {npc:3029} Sewa Mistrunner · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
-	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "Kaufe {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}",
+	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "Kaufe {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} oder {npc:260487}",
 
 	-- Step 56: Use Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
@@ -263,7 +263,7 @@ return {
 	-- {item:16072} Expert Cookbook
 	["Read {item:16072}"] = "Lies {item:16072}",
 	-- {skill:185} Cooking
-	["It teaches Expert {skill:185} from your bags."] = "Lehrt Experten-{skill:185} aus deinem Rucksack.",
+	["It teaches Expert {skill:185} from your bags."] = "Lehrt {skill:185} (Experte), direkt aus deinen Taschen.",
 
 	-- Step 62: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
@@ -327,11 +327,11 @@ return {
 
 	-- Step 75: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}",
+	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2810}, {npc:4897}, {npc:734} oder {npc:12245}",
 
 	-- Step 76: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}",
+	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} oder {npc:12245}",
 
 	-- Step 77: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor

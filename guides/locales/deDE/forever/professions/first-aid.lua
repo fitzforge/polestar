@@ -78,7 +78,7 @@ return {
 	-- Step 16: Learn Silk Bandage
 	-- {spell:7928} Silk Bandage
 	["Learn {spell:7928}"] = "Lerne {spell:7928}",
-	["The trainers teach it, not the book's seller."] = "Die Lehrer lehren es, nicht der Händler des Buches.",
+	["The trainers teach it, not the book's seller."] = "Das bringen die Lehrer bei, nicht der Verkäufer des Buchs.",
 
 	-- Step 17: Buy Expert First Aid - Under Wraps · Deneb Walker
 	-- {item:16084} Expert First Aid - Under Wraps · {npc:2805} Deneb Walker
@@ -92,7 +92,7 @@ return {
 	-- {item:16084} Expert First Aid - Under Wraps
 	["Read {item:16084}"] = "Lies {item:16084}",
 	-- {skill:129} First Aid
-	["It teaches Expert {skill:129} from your bags."] = "Lehrt Experten-{skill:129} aus deinem Rucksack.",
+	["It teaches Expert {skill:129} from your bags."] = "Lehrt {skill:129} (Experte), direkt aus deinen Taschen.",
 
 	-- Step 20: Buy Manual: Heavy Silk Bandage · Deneb Walker
 	-- {item:16112} Manual: Heavy Silk Bandage · {npc:2805} Deneb Walker
@@ -128,7 +128,7 @@ return {
 	-- {item:4338} Mageweave Cloth
 	["Get 19 {item:4338}"] = "Besorge 19 {item:4338}",
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["For 19 Mageweave Bandages."] = "Für 19 Mageweave-Verbände.",
+	["For 19 Mageweave Bandages."] = "Für 19 Magiestoffverbände.",
 
 	-- Step 28: Use Manual: Mageweave Bandage
 	-- {item:16113} Manual: Mageweave Bandage
@@ -138,12 +138,12 @@ return {
 
 	-- Step 29: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["Craft 19 Mageweave Bandages until 225"] = "Stelle 19 Mageweave-Verbände her, bis 225",
+	["Craft 19 Mageweave Bandages until 225"] = "Stelle 19 Magiestoffverbände her, bis 225",
 
 	-- Step 30: Get 86 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
 	["Get 86 {item:4338}"] = "Besorge 86 {item:4338}",
-	["For the crafts to 260."] = "Für die Handwerke bis 260.",
+	["For the crafts to 260."] = "Für die Herstellungen bis 260.",
 
 	-- Step 31: Reach level 35
 	["Reach level 35"] = "Erreiche Stufe 35",
@@ -163,7 +163,7 @@ return {
 	-- {quest:6624} Triage
 	["Hand in {quest:6624}"] = "Gib {quest:6624} ab",
 	-- {skill:129} First Aid
-	["It teaches Artisan {skill:129}."] = "Lehrt Meister-{skill:129}.",
+	["It teaches Artisan {skill:129}."] = "Lehrt {skill:129} (Fachmann).",
 
 	-- Step 35: Accept Triage
 	-- {quest:6622} Triage
@@ -178,12 +178,12 @@ return {
 	["Hand in {quest:6622}"] = "Gib {quest:6622} ab",
 
 	-- Step 38: Use Manual: Mageweave Bandage
-	["Taught at 210, earlier in the guide."] = "Ab 210 vermittelt, früher im Guide.",
+	["Taught at 210, earlier in the guide."] = "Bei 210 früher im Guide gelernt.",
 
 	-- Step 39: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["Craft 26 Mageweave Bandages until 240"] = "Stelle 26 Mageweave-Verbände her, bis 240",
-	["The doctor teaches the next ones at 240, 260 and 290."] = "Der Arzt vermittelt die nächsten bei 240, 260 und 290.",
+	["Craft 26 Mageweave Bandages until 240"] = "Stelle 26 Magiestoffverbände her, bis 240",
+	["The doctor teaches the next ones at 240, 260 and 290."] = "Der Arzt bringt dir die nächsten bei 240, 260 und 290 bei.",
 
 	-- Step 40: Learn Heavy Mageweave Bandage
 	-- {spell:10841} Heavy Mageweave Bandage
@@ -191,7 +191,7 @@ return {
 
 	-- Step 41: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
-	["Craft 30 Heavy Mageweave Bandages until 260"] = "Stelle 30 schwere Mageweave-Verbände her, bis 260",
+	["Craft 30 Heavy Mageweave Bandages until 260"] = "Stelle 30 schwere Magiestoffverbände her, bis 260",
 
 	-- Step 42: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth

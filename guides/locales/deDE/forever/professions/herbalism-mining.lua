@@ -81,14 +81,14 @@ return {
 
 	-- Step 15: Gather Wild Steelbloom and Kingsblood and mine Iron until 150
 	-- {item:3356} Kingsblood
-	["Gather Wild Steelbloom and {item:3356} and mine Iron until 150"] = "Sammle Wild Steelbloom und {item:3356} und baue Eisen bis 150 ab",
+	["Gather Wild Steelbloom and {item:3356} and mine Iron until 150"] = "Sammle Wildstahlblume und {item:3356} und baue Eisen bis 150 ab",
 	-- {item:3356} Kingsblood
 	["{item:3356} and Iron open at 125."] = "{item:3356} und Eisen sind ab 125 frei.",
 
 	-- Step 16: Gather Wild Steelbloom, Kingsblood and Liferoot and mine Iron until 175
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot
 	["Gather {object:1623}, {item:3356} and {item:3357} and mine Iron until 175"] = "Sammle {object:1623}, {item:3356} und {item:3357} und baue Eisen bis 175 ab",
-	["The areas get busier as both skills rise."] = "Die Gebiete werden voller, sobald beide Fähigkeiten steigen.",
+	["The areas get busier as both skills rise."] = "Die Gebiete werden voller, sobald beide Fertigkeiten steigen.",
 
 	-- Step 17: Gather Liferoot, Fadeleaf and Goldthorn and mine Mithril until 185
 	-- {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
@@ -97,7 +97,7 @@ return {
 
 	-- Step 18: Gather Liferoot, Goldthorn and Khadgar's Whisker and mine Iron and Mithril until 200
 	-- {item:3357} Liferoot · {item:3821} Goldthorn
-	["Gather {item:3357}, {item:3821} and Khadgar's Whisker and mine Iron and Mithril until 200"] = "Sammle {item:3357}, {item:3821} und Khadgar's Whisker und baue Eisen und Mithril bis 200 ab",
+	["Gather {item:3357}, {item:3821} and Khadgar's Whisker and mine Iron and Mithril until 200"] = "Sammle {item:3357}, {item:3821} und Khadgars Bart und baue Eisen und Mithril bis 200 ab",
 
 	-- Step 19: Train Artisan Herbalism
 	-- {skill:182} Herbalism
@@ -112,23 +112,23 @@ return {
 
 	-- Step 21: Gather Fadeleaf, Goldthorn and Khadgar's Whisker and mine Iron and Mithril until 210
 	-- {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Gather {item:3818}, {item:3821} and Khadgar's Whisker and mine Iron and Mithril until 210"] = "Sammle {item:3818}, {item:3821} und Khadgar's Whisker und baue Eisen und Mithril bis 210 ab",
-	["Higher zones: their creatures ask your level."] = "Höhere Zonen: Ihre Kreaturen verlangen dein Level.",
+	["Gather {item:3818}, {item:3821} and Khadgar's Whisker and mine Iron and Mithril until 210"] = "Sammle {item:3818}, {item:3821} und Khadgars Bart und baue Eisen und Mithril bis 210 ab",
+	["Higher zones: their creatures ask your level."] = "Höhere Zonen: Ihre Kreaturen setzen deine Stufe voraus.",
 
 	-- Step 22: Gather Goldthorn and Khadgar's Whisker and mine Iron and Mithril until 230
 	-- {item:3821} Goldthorn
-	["Gather {item:3821} and Khadgar's Whisker and mine Iron and Mithril until 230"] = "Sammle {item:3821} und Khadgar's Whisker und baue Eisen und Mithril bis 230 ab",
+	["Gather {item:3821} and Khadgar's Whisker and mine Iron and Mithril until 230"] = "Sammle {item:3821} und Khadgars Bart und baue Eisen und Mithril bis 230 ab",
 
 	-- Step 23: Gather Sungrass and mine Mithril and Truesilver until 245
 	-- {item:8838} Sungrass
-	["Gather {item:8838} and mine Mithril and Truesilver until 245"] = "Sammle {item:8838} und baue Mithril und Truesilver bis 245 ab",
+	["Gather {item:8838} and mine Mithril and Truesilver until 245"] = "Sammle {item:8838} und baue Mithril und Echtsilber bis 245 ab",
 	-- {item:8838} Sungrass
 	["{item:8838} opens at 230."] = "{item:8838} ist ab 230 frei.",
 
 	-- Step 24: Gather Purple Lotus and Sungrass and mine Mithril and Small Thorium until 260
 	-- {item:8831} Purple Lotus · {item:8838} Sungrass
 	["Gather {item:8831} and {item:8838} and mine Mithril and Small Thorium until 260"] = "Sammle {item:8831} und {item:8838} und baue Mithril und Kleines Thorium bis 260 ab",
-	["Small Thorium opens at 245."] = "Small Thorium ist ab 245 frei.",
+	["Small Thorium opens at 245."] = "Kleines Thorium ist ab 245 frei.",
 
 	-- Step 25: Gather Sungrass and Golden Sansam and mine Mithril and Small Thorium until 275
 	-- {item:8838} Sungrass · {item:13464} Golden Sansam
@@ -136,10 +136,10 @@ return {
 
 	-- Step 26: Gather Gromsblood, Golden Sansam and Dreamfoil and mine Small Thorium and Rich Thorium until 285
 	-- {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil
-	["Gather {item:8846}, {item:13464} and {item:13463} and mine Small Thorium and Rich Thorium until 285"] = "Sammle {item:8846}, {item:13464} und {item:13463} und baue Kleines Thorium und Reiches Thorium bis 285 ab",
-	["Rich Thorium opens at 275."] = "Rich Thorium ist ab 275 frei.",
+	["Gather {item:8846}, {item:13464} and {item:13463} and mine Small Thorium and Rich Thorium until 285"] = "Sammle {item:8846}, {item:13464} und {item:13463} und baue Kleines Thorium und Reichhaltiges Thorium bis 285 ab",
+	["Rich Thorium opens at 275."] = "Reichhaltiges Thorium ist ab 275 frei.",
 
 	-- Step 27: Gather Dreamfoil, Mountain Silversage and Plaguebloom and mine Small Thorium and Rich Thorium until 300
 	-- {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
-	["Gather {item:13463}, {item:13465} and {item:13466} and mine Small Thorium and Rich Thorium until 300"] = "Sammle {item:13463}, {item:13465} und {item:13466} und baue Kleines Thorium und Reiches Thorium bis 300 ab",
+	["Gather {item:13463}, {item:13465} and {item:13466} and mine Small Thorium and Rich Thorium until 300"] = "Sammle {item:13463}, {item:13465} und {item:13466} und baue Kleines Thorium und Reichhaltiges Thorium bis 300 ab",
 }

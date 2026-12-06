@@ -15,7 +15,7 @@ return {
 	-- {spell:1804} Pick Lock
 	["Learn {spell:1804}"] = "Lerne {spell:1804}",
 	-- {skill:633} Lockpicking
-	["Any Rogue trainer teaches it; it starts {skill:633}."] = "Jeder Diebslehrer lehrt es; es beginnt bei {skill:633}.",
+	["Any Rogue trainer teaches it; it starts {skill:633}."] = "Jeder Schurkenlehrer bringt es bei; damit beginnt {skill:633}.",
 
 	-- Step 3: Buy Thieves' Tools
 	-- {item:5060} Thieves' Tools
@@ -25,59 +25,59 @@ return {
 
 	-- Step 4: Pick the Buccaneer's Strongboxes until 80 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
 	-- {area:392} Ratchet · {spell:1804} Pick Lock
-	["Pick the Buccaneer's Strongboxes until 80 · the pirate ship near {area:392} · {spell:1804}: Spellbook (P by default)"] = "Knack die Fälsche des Buccaneers bis 80 auf · das Piratenschiff bei {area:392} · {spell:1804}: Zauberbuch (Standard: P)",
-	["Back in seconds; the hold's Jewel spawns a deadly mob."] = "Wieder in Sekunden; der Schatz im Fach erzeugt einen tödlichen Mob.",
+	["Pick the Buccaneer's Strongboxes until 80 · the pirate ship near {area:392} · {spell:1804}: Spellbook (P by default)"] = "Knack die Kassetten der Freibeuter bis 80 auf · das Piratenschiff bei {area:392} · {spell:1804}: Zauberbuch (Standard: P)",
+	["Back in seconds; the hold's Jewel spawns a deadly mob."] = "In Sekunden wieder da; das Juwel im Laderaum ruft einen tödlichen Gegner.",
 	-- {area:392} Ratchet
 	["the pirate ship near {area:392}"] = "das Piratenschiff bei {area:392}",
 
 	-- Step 5: Pick the Practice Lockboxes until 80 · north of Lake Everstill, Redridge · Pick Lock: Spellbook (P by default)
 	-- {area:68} Lake Everstill · {spell:1804} Pick Lock
-	["Pick the Practice Lockboxes until 80 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "Knack die Übungsfälsche bis 80 auf · nördlich von {area:68}, Redridge · {spell:1804}: Zauberbuch (Standard: P)",
+	["Pick the Practice Lockboxes until 80 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "Knack die Übungskassetten bis 80 auf · nördlich von {area:68}, Redridge · {spell:1804}: Zauberbuch (Standard: P)",
 	["They come back within seconds."] = "Sie kommen innerhalb von Sekunden zurück.",
 	-- {area:68} Lake Everstill
 	["north of {area:68}, Redridge"] = "nördlich von {area:68}, Redridge",
 
 	-- Step 6: Reach level 20
 	["Reach level 20"] = "Erreiche Stufe 20",
-	["Needs level 20: the skill stops at 5 times it."] = "Braucht Stufe 20: Die Fähigkeit stoppt bei 5-mal ihr.",
+	["Needs level 20: the skill stops at 5 times it."] = "Braucht Stufe 20: Die Fertigkeit endet beim Fünffachen davon.",
 
 	-- Step 7: Pick the Buccaneer's Strongboxes until 100 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
 	-- {area:392} Ratchet · {spell:1804} Pick Lock
-	["Pick the Buccaneer's Strongboxes until 100 · the pirate ship near {area:392} · {spell:1804}: Spellbook (P by default)"] = "Knack die Fälsche des Buccaneers bis 100 auf · das Piratenschiff bei {area:392} · {spell:1804}: Zauberbuch (Standard: P)",
+	["Pick the Buccaneer's Strongboxes until 100 · the pirate ship near {area:392} · {spell:1804}: Spellbook (P by default)"] = "Knack die Kassetten der Freibeuter bis 100 auf · das Piratenschiff bei {area:392} · {spell:1804}: Zauberbuch (Standard: P)",
 
 	-- Step 8: Pick the Practice Lockboxes until 100 · north of Lake Everstill, Redridge · Pick Lock: Spellbook (P by default)
 	-- {area:68} Lake Everstill · {spell:1804} Pick Lock
-	["Pick the Practice Lockboxes until 100 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "Knack die Übungsfälsche bis 100 auf · nördlich von {area:68}, Redridge · {spell:1804}: Zauberbuch (Standard: P)",
+	["Pick the Practice Lockboxes until 100 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "Knack die Übungskassetten bis 100 auf · nördlich von {area:68}, Redridge · {spell:1804}: Zauberbuch (Standard: P)",
 
 	-- Step 9: Reach level 30
 	["Reach level 30"] = "",
-	["Needs level 30: the skill stops at 5 times it."] = "Braucht Stufe 30: Die Fähigkeit stoppt bei 5-mal ihr.",
+	["Needs level 30: the skill stops at 5 times it."] = "Braucht Stufe 30: Die Fertigkeit endet beim Fünffachen davon.",
 
 	-- Step 10: Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
 	-- {area:414} Zoram Strand · {zone:1440} Ashenvale · {spell:1804} Pick Lock
 	-- plural, as words: Waterlogged Footlockers = {object:179487} Waterlogged Footlocker
-	["Pick the Waterlogged Footlockers until 150 · {area:414} shore, {zone:1440} · {spell:1804}: Spellbook (P by default)"] = "Knack die nasse Fälsche bis 150 auf · Ufer von {area:414}, {zone:1440} · {spell:1804}: Zauberbuch (Standard: P)",
+	["Pick the Waterlogged Footlockers until 150 · {area:414} shore, {zone:1440} · {spell:1804}: Spellbook (P by default)"] = "Knack die durchnässten Schließkisten bis 150 auf · Ufer von {area:414}, {zone:1440} · {spell:1804}: Zauberbuch (Standard: P)",
 	["From 110 the ones in the water work too."] = "Ab 110 funktionieren auch die im Wasser.",
 	-- {area:414} Zoram Strand · {zone:1440} Ashenvale
 	["{area:414} shore, {zone:1440}"] = "Ufer von {area:414}, {zone:1440}",
 
 	-- Step 11: Reach level 45
 	["Reach level 45"] = "Erreiche Stufe 45",
-	["Needs level 45: the skill stops at 5 times it."] = "Braucht Stufe 45: Die Fähigkeit stoppt bei 5-mal ihr.",
+	["Needs level 45: the skill stops at 5 times it."] = "Braucht Stufe 45: Die Fertigkeit endet beim Fünffachen davon.",
 
 	-- Step 12: Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick Lock: Spellbook (P by default)
 	-- {area:338} Angor Fortress · {zone:1418} Badlands · {spell:1804} Pick Lock
 	-- plural, as words: Battered Footlockers = {object:179486} Battered Footlocker
-	["Pick the Battered Footlockers until 225 · {area:338}, {zone:1418} · {spell:1804}: Spellbook (P by default)"] = "Knack die geschlagene Fälsche bis 225 auf · {area:338}, {zone:1418} · {spell:1804}: Zauberbuch (Standard: P)",
-	["From 175 Dented ones count too, a point each to 215."] = "Ab 175 zählen auch Verbogene, je einen Punkt bis 215.",
+	["Pick the Battered Footlockers until 225 · {area:338}, {zone:1418} · {spell:1804}: Spellbook (P by default)"] = "Knack die ramponierten Schließkisten bis 225 auf · {area:338}, {zone:1418} · {spell:1804}: Zauberbuch (Standard: P)",
+	["From 175 Dented ones count too, a point each to 215."] = "Ab 175 zählen auch die verbeulten, je einen Punkt bis 215.",
 
 	-- Step 13: Reach level 60
 	["Reach level 60"] = "Erreiche Stufe 60",
-	["Needs level 60: the skill stops at 5 times it."] = "Braucht Stufe 60: Die Fähigkeit stoppt bei 5-mal ihr.",
+	["Needs level 60: the skill stops at 5 times it."] = "Braucht Stufe 60: Die Fertigkeit endet beim Fünffachen davon.",
 
 	-- Step 14: Pick the Dented Footlockers until 300 · The Slag Pit, Searing Gorge or Lost Rigger Cove, Tanaris · Pick Lock: Spellbook (P by default)
 	-- {area:1443} The Slag Pit · {zone:1427} Searing Gorge · {area:1336} Lost Rigger Cove · {zone:1446} Tanaris · {spell:1804} Pick Lock
 	-- plural, as words: Dented Footlockers = {object:179492} Dented Footlocker
-	["Pick the Dented Footlockers until 300 · {area:1443}, {zone:1427} or {area:1336}, {zone:1446} · {spell:1804}: Spellbook (P by default)"] = "Knack die verbogenen Fälsche bis 300 auf · {area:1443}, {zone:1427} oder {area:1336}, {zone:1446} · {spell:1804}: Zauberbuch (Standard: P)",
+	["Pick the Dented Footlockers until 300 · {area:1443}, {zone:1427} or {area:1336}, {zone:1446} · {spell:1804}: Spellbook (P by default)"] = "Knack die verbeulten Schließkisten bis 300 auf · {area:1443}, {zone:1427} oder {area:1336}, {zone:1446} · {spell:1804}: Zauberbuch (Standard: P)",
 	["Points to 300; past 290 they come less often."] = "Punkte bis 300; nach 290 kommen sie seltener.",
 }

@@ -14,8 +14,8 @@ return {
 
 	-- Step 2: Turn on Find Herbs · Professions tab (K by default)
 	-- {spell:2383} Find Herbs
-	["Turn on {spell:2383} · Professions tab (K by default)"] = "{spell:2383} einschalten · Berufe-Reiter (Standard: K)",
-	["Herbs show on the minimap; dying turns it off."] = "Kräuter stehen auf dem Minimap; sterben schaltet sie aus.",
+	["Turn on {spell:2383} · Professions tab (K by default)"] = "Schalte {spell:2383} an · Berufe-Reiter (Standard: K)",
+	["Herbs show on the minimap; dying turns it off."] = "Kräuter erscheinen auf der Minikarte; ein Tod schaltet das ab.",
 
 	-- Step 3: Gather Peacebloom and Silverleaf until 15
 	-- {item:2447} Peacebloom · {item:765} Silverleaf
@@ -39,17 +39,17 @@ return {
 	-- Step 7: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until 100
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal
 	["Gather {item:2447}, {item:765}, {item:2449} and {item:785} until 100"] = "Sammle {item:2447}, {item:765}, {item:2449} und {item:785} bis 100",
-	["The areas get busier with herbs as the skill rises."] = "Die Gebiete werden kräuterreicher, je höher die Fähigkeit ist.",
+	["The areas get busier with herbs as the skill rises."] = "Die Gebiete werden kräuterreicher, je höher die Fertigkeit ist.",
 
 	-- Step 8: Gather Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until 115
 	-- {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed
 	["Gather {item:765}, {item:2449}, {item:785}, {item:2450}, {item:3820} and {item:2453} until 115"] = "Sammle {item:765}, {item:2449}, {item:785}, {item:2450}, {item:3820} und {item:2453} bis 115",
 	-- {item:3820} Stranglekelp
-	["{item:3820} grows underwater along the shore."] = "{item:3820} wächst unter Wasser an dem Ufer.",
+	["{item:3820} grows underwater along the shore."] = "{item:3820} wächst unter Wasser am Ufer.",
 
 	-- Step 9: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed and Wild Steelbloom until 125
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed
-	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453} and Wild Steelbloom until 125"] = "Sammle {item:785}, {item:2450}, {item:3820}, {item:2453} und Wild Steelbloom bis 125",
+	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453} and Wild Steelbloom until 125"] = "Sammle {item:785}, {item:2450}, {item:3820}, {item:2453} und Wildstahlblume bis 125",
 
 	-- Step 10: Train Expert Herbalism
 	-- {skill:182} Herbalism
@@ -58,7 +58,7 @@ return {
 
 	-- Step 11: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom and Kingsblood until 150
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {item:3356} Kingsblood
-	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "Sammle {item:785}, {item:2450}, {item:3820}, {item:2453}, Wild Steelbloom und {item:3356} bis 150",
+	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "Sammle {item:785}, {item:2450}, {item:3820}, {item:2453}, Wildstahlblume und {item:3356} bis 150",
 
 	-- Step 12: Gather Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until 160
 	-- {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot
@@ -74,7 +74,7 @@ return {
 
 	-- Step 15: Gather Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 200
 	-- {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Gather {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 200"] = "Sammle {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} und Khadgar's Whisker bis 200",
+	["Gather {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 200"] = "Sammle {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} und Khadgars Bart bis 200",
 
 	-- Step 16: Train Artisan Herbalism
 	-- {skill:182} Herbalism
@@ -84,13 +84,13 @@ return {
 
 	-- Step 17: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 210
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 210"] = "Sammle {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} und Khadgar's Whisker bis 210",
+	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 210"] = "Sammle {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} und Khadgars Bart bis 210",
 	-- {zone:1446} Tanaris
 	["{zone:1446} comes at 210, once its areas suit your level."] = "{zone:1446} kommt bei 210, sobald seine Gebiete deinem Level entsprechen.",
 
 	-- Step 18: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until 230
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus
-	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until 230"] = "Sammle {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker und {item:8831} bis 230",
+	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until 230"] = "Sammle {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgars Bart und {item:8831} bis 230",
 
 	-- Step 19: Gather Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker, Purple Lotus and Sungrass until 260
 	-- {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass

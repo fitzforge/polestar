@@ -14,7 +14,7 @@ return {
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
 	["Buy a {item:6256}"] = "Kaufe eine {item:6256}",
-	["Equipped like a weapon while you fish."] = "Während des Angeln wird sie wie eine Waffe ausgerüstet.",
+	["Equipped like a weapon while you fish."] = "Beim Angeln wird sie wie eine Waffe angelegt.",
 
 	-- Step 3: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
@@ -32,12 +32,12 @@ return {
 	-- {skill:356} Fishing
 	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "Angle Seen und Küsten bis 75 · {skill:356}: Berufe-Reiter (Standard: K)",
 	["Every catch gives a point below 75."] = "Jeder Fang gibt unter 75 einen Punkt.",
-	["Cast, then right-click the bobber when it splashes."] = "Wurfe, dann rechtsklick auf den Pfeil, wenn er spritzt.",
+	["Cast, then right-click the bobber when it splashes."] = "Wirf die Angel aus und klick den Schwimmer mit rechts an, wenn er platscht.",
 
 	-- Step 6: Reach level 10
 	["Reach level 10"] = "",
 	-- {skill:356} Fishing
-	["Journeyman {skill:356} needs level 10."] = "Gesellen-{skill:356} braucht Stufe 10.",
+	["Journeyman {skill:356} needs level 10."] = "{skill:356} (Geselle) braucht Stufe 10.",
 
 	-- Step 7: Train Journeyman Fishing
 	-- {skill:356} Fishing
@@ -59,7 +59,7 @@ return {
 	-- Step 10: Reach level 20
 	["Reach level 20"] = "Erreiche Stufe 20",
 	-- {skill:356} Fishing
-	["Expert {skill:356} needs level 20."] = "Experte {skill:356} braucht Stufe 20.",
+	["Expert {skill:356} needs level 20."] = "{skill:356} (Experte) braucht Stufe 20.",
 
 	-- Step 11: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {area:35} Booty Bay
@@ -70,7 +70,7 @@ return {
 	-- {item:16083} Expert Fishing - The Bass and You
 	["Read {item:16083}"] = "Lies {item:16083}",
 	-- {skill:356} Fishing
-	["Teaches Expert {skill:356}: skill 125, level 20."] = "Lehrt Experten-{skill:356}: Fertigkeit 125, Stufe 20.",
+	["Teaches Expert {skill:356}: skill 125, level 20."] = "Lehrt {skill:356} (Experte): Fertigkeit 125, Stufe 20.",
 
 	-- Step 13: Buy 11 Bright Baubles
 	-- {item:6532} Bright Baubles
