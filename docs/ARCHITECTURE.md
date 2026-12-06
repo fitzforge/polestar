@@ -220,7 +220,7 @@ the nearest 5, `opts.compact` writes yards from 1000 as "1.2k yd"
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guidePassed = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -3688,12 +3688,27 @@ and both of its values start on `"ask"`.
   `carriedTo` of its quest work where the plan does not reach that guide; an
   accept kept for a later guide counts as well as quest work (#5156:
   Stranglethorn Vale (35-36)'s Raptor Mastery and Troll Witchery), in log
-  order. The guide-end window lists them under "Carried to later guides",
-  and the guide window's end card says how many ("10 quests in your log
-  carry on to later guides", a link opening the Quest room's
-  `UI.ShowQuestRoom("end", id)`: "Quests in your log", the section "Carried
-  on", each with "Finished in <zone> (<levels>)" and no Abandon, then "Not
-  part of your route" below; a section with no quests is left out).
+  order. The guide window's Guide complete page shows them under its
+  next-zone card (UI/GuideFramePlayNext.lua, `GF.PlayNext.Carried`): three
+  rows at most (the quest glyph, the title in the quest colour, the later
+  guide's zone and levels muted at the right, "Hillsbrad Foothills
+  (29–31)"), "+5 more" for the rest, nothing with none; a row and "+N more"
+  open the Quest room's `UI.ShowQuestRoom("end", id)`: "Quests in your log",
+  the section "Carried on", each with "Finished in <zone> (<levels>)" and no
+  Abandon, then "Not part of your route" below; a section with no quests is
+  left out. The page names no step the route left out ("Left out: ..."):
+  the step list does, on each step. The guide-end window lists none of them:
+  it is the moment and the decision (its heading, where the character
+  stands against the next guide, Close and Start).
+- **The next-zone card** (UI/NextCard.lua, `UI.NextCard`): the guide to play
+  next over its zone's painting (`UI.ZoneArt`, framed on where it starts,
+  behind the whole card under a scrim from the left, as the Dungeons page's
+  header), its name and levels, why it is next, what it holds ("24 quests ·
+  34 steps") and Start. The Guide complete page shows it ("Next in your
+  route · your level 29"; a route choice as "Choose your path"), and Guides
+  › Home's Play next (UI/Picker.lua) one step quieter ("Fits level 29 · +1.6
+  levels · 24 quests", "Then: Thousand Needles (30–34)"), with Start and
+  Open in new tab.
 - **Quests not part of the route:** `RoutePlan.OffRoute(id)` -> `{ { quest,
   title, ready } }` | nil, the quests in the log that no guide of the route
   of guide `id` (its unambiguous predecessors, it, and every guide after it,
@@ -3963,7 +3978,12 @@ placed the same way, even when it finished earlier in the session (another
 try): only a guide passed on the same run stops it (`Own.chainSeen`), against
 a loop of `next`. The picker's "done" check (`GetGuideState`) for a guide
 placement passed whole needs every quest the character can take in it turned
-in, so a guide passed with grey quests never done is not checked; a guide
+in; a guide passed with quests never done is "passed" (#5389:
+`CharState().guidePassed`, kept over a reload as `guideDone` is): the guide
+list shows a muted check and "Passed" with "Passed: 4 of its quests not
+done" in its tooltip, and its Guide complete page reads "You're past this
+guide" over "Durotar (1–12) · 4 quests not done"; done once every one is
+turned in. A guide
 finished in play is done as before, and stays done over a reload or relog
 (`CharState().guideDone`, forgotten by Reset guide progress and by a pack
 update that changes its steps); a save from before that record checks a

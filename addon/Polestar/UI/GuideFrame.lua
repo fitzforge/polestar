@@ -2324,67 +2324,22 @@ GF.Part(function(GF)
 		if E.StartGuide then E.StartGuide() end
 	end
 
-	-- The end card's lines under its text, for the leveling guide `id` that
-	-- ended (Guide complete): "10 quests in your log carry on to later guides"
-	-- (Engine.CarriedQuests) and "2 quests aren't part of your route"
-	-- (RoutePlan.OffRoute), each only with a count, each opening the one list
-	-- of both (UI.ShowQuestRoom "end", #5156). Read when the card is painted,
-	-- never on a frame tick. The second is off with the quest log notices
-	-- (guideWindow.questLogNotices, #4112). Under them, what the guide's
-	-- quest chains left out (Engine.WhenPassed, #4158): a line per reason,
-	-- "Left out: Seereth Stonebreak · needs "Goblin Invasion" handed in (The
-	-- Barrens guide)", those naming another guide first, then in step order;
-	-- SHOWN titles per reason and SHOWN reasons at most, each with "+N more",
-	-- then "+N more steps left out" for the steps of the reasons not shown.
-	-- Nothing when no chain left a step out.
+	-- The end page's quest lines, for the leveling guide `id` that ended
+	-- (Guide complete): the quests a later guide hands in as rows under the
+	-- next guide's card (GF.PlayNext.Carried), and "2 quests aren't part of
+	-- your route" (RoutePlan.OffRoute), opening both in the Quest room
+	-- (UI.ShowQuestRoom "end", #5156), off with the quest log notices
+	-- (guideWindow.questLogNotices, #4112). Read when the page is painted,
+	-- never on a frame tick.
 	function GF.EndQuestLines(id)
-		local E, P, SHOWN = Engine(), ns.RoutePlan, 3
-		local carried = E and E.CarriedQuests and #E.CarriedQuests(id) or 0
+		local P = ns.RoutePlan
+		GF.PlayNext.Carried(id)
 		local off = GF.On("questLogNotices") and P and P.OffRoute and P.OffRoute(id)
 		local stray = off and #off or 0
-		local function line(link, n, text)
-			if n == 0 then return end
-			W.SetLinkText(link, text)
-			link.psAction = function() UI.ShowQuestRoom("end", id) end
-			link:Show()
-		end
-		line(empty.Carried, carried, carried == 1 and L["1 quest in your log carries on to a later guide"]
-			or L["%d quests in your log carry on to later guides"]:format(carried))
-		line(empty.Stray, stray, stray == 1 and L["1 quest isn't part of your route"] or L["%d quests aren't part of your route"]:format(stray))
-		local reasons, of = {}, {}
-		for _, e in ipairs(E and E.WhenPassed and E.WhenPassed() or {}) do
-			local r = of[e.text]
-			if not r then
-				r = { text = e.text, other = e.other, first = e.step, n = 0, titles = {}, seen = {} }
-				of[e.text] = r
-				reasons[#reasons + 1] = r
-			end
-			r.n = r.n + 1
-			if not r.seen[e.title] then
-				r.seen[e.title] = true
-				r.titles[#r.titles + 1] = e.title
-			end
-		end
-		if #reasons == 0 then return end
-		table.sort(reasons, function(a, b)
-			if a.other ~= b.other then return a.other end
-			return a.first < b.first
-		end)
-		local lines, rest = {}, 0
-		for k, r in ipairs(reasons) do
-			if k > SHOWN then
-				rest = rest + r.n
-			else
-				local names = {}
-				for t = 1, math.min(SHOWN, #r.titles) do names[t] = r.titles[t] end
-				local who = table.concat(names, ", ")
-				if #r.titles > SHOWN then who = who .. " " .. L["+%d more"]:format(#r.titles - SHOWN) end
-				lines[#lines + 1] = L["Left out: %s"]:format(L["%s · %s"]:format(who, r.text))
-			end
-		end
-		if rest > 0 then lines[#lines + 1] = rest == 1 and L["+1 more step left out"] or L["+%d more steps left out"]:format(rest) end
-		empty.LeftOut:SetText(table.concat(lines, "\n"))
-		empty.LeftOut:Show()
+		if stray == 0 then return end
+		W.SetLinkText(empty.Stray, stray == 1 and L["1 quest isn't part of your route"] or L["%d quests aren't part of your route"]:format(stray))
+		empty.Stray.psAction = function() UI.ShowQuestRoom("end", id) end
+		empty.Stray:Show()
 	end
 
 	-- Whether the player stands in the zone of the guide the complete page offers to play next (its
@@ -2399,11 +2354,9 @@ GF.Part(function(GF)
 		local E, G = Engine(), ns.Guides
 		empty.Primary:Hide()
 		empty.Secondary:Hide()
-		empty.Carried:Hide()
 		empty.Stray:Hide()
 		local free = rawget(empty, "FreeLink")
 		if free then free:Hide() end
-		empty.LeftOut:Hide()
 		if GF.PlayNext then GF.PlayNext.Hide() end
 		empty.psNextZone = nil
 		local glyph, color = "emblem", "accent"
@@ -2552,6 +2505,20 @@ GF.Part(function(GF)
 			-- in a tab of its own: close it and go back to the guide it came from.
 			local back = guide and not choiceFrom and not afterRun and GF.ClassReturn(guide.id)
 			empty.Title:SetText(L["Guide complete"])
+			-- "Durotar (1–12) is done.", or for a guide the catch-up passed whole with quests of it not done
+			-- (#5389): "You're past this guide" over "Durotar (1–12) · 4 quests not done".
+			local doneLine
+			if guide then
+				local label = "|c" .. Theme.Hex("text") .. UI.GuideLabel(guide) .. "|r"
+				local state, _, _, short = E.GetGuideState and E.GetGuideState(guide.id)
+				if state == "passed" then
+					empty.Title:SetText(L["You're past this guide"])
+					glyph, color = "check", "textMuted"
+					doneLine = label .. "  \194\183  " .. (short == 1 and L["1 quest not done"] or string.format(L["%d quests not done"], short))
+				else
+					doneLine = string.format(L["%s is done."], label)
+				end
+			end
 			if back then
 				empty.Text:SetText(string.format(L["Your class quest is done. Back to %s."], "|c" .. Theme.Hex("text") .. back.title .. "|r"))
 				W.SetButtonText(empty.Primary, L["Close and return"])
@@ -2561,12 +2528,9 @@ GF.Part(function(GF)
 				empty.Secondary.psAction = function() UI.ShowPicker() end
 				empty.Secondary:Show()
 			elseif choiceFrom then
-				-- Several zones to continue in: the player picks (UI.RouteChoice).
-				empty.Text:SetText(L["Choose where to level next."])
-				W.SetButtonText(empty.Primary, L["Choose your path"])
-				empty.Primary.psAction = function() UI.ShowRouteChoice(choiceFrom) end
-				empty.Primary:Show()
-				GF.PlayNext.Paint(nil, guide.id)
+				-- Several zones to continue in: the card offers the choice (UI.RouteChoice).
+				empty.Text:SetText(doneLine)
+				GF.PlayNext.Choice(choiceFrom)
 			elseif afterRun then
 				-- A dungeon's pick-up guide ends at the entrance, before the run: nothing is
 				-- complete yet; after the run its quests are handed in (Dungeons/Handin.lua).
@@ -2580,7 +2544,7 @@ GF.Part(function(GF)
 				empty.Secondary:Show()
 			elseif nextGuide then
 				-- Play next: the next guide as a card with one Start (UI/GuideFramePlayNext.lua).
-				empty.Text:SetText(string.format(L["%s is done."], "|c" .. Theme.Hex("text") .. UI.GuideLabel(guide) .. "|r"))
+				empty.Text:SetText(doneLine)
 				-- In the next guide's zone (arrived there with the page up, #4836: Mount Hyjal after the
 				-- Plaguelands), the page is that guide's start: "You're in Mount Hyjal" over the card's Start.
 				empty.psNextZone = nextGuide.zone
@@ -2591,7 +2555,8 @@ GF.Part(function(GF)
 				end
 				GF.PlayNext.Paint(nextGuide, guide.id)
 			else
-				empty.Text:SetText(L["Nice work. Pick your next guide to keep going."])
+				-- The end of the route: no guide follows.
+				empty.Text:SetText((doneLine and (doneLine .. "\n") or "") .. L["Nice work. Pick your next guide to keep going."])
 				GF.PlayNext.Paint(nil, guide.id)
 			end
 			-- A leveling guide's end: the quests left in the log, said.
@@ -4457,22 +4422,12 @@ GF.Part(function(GF)
 		local function act(b) if b.psAction then b.psAction() end end
 		empty.Primary = W.Button(empty, "", act, { primary = true, width = 168 })
 		empty.Secondary = W.Button(empty, "", act, { width = 168 })
-		-- A finished leveling guide's quests left in the log (GF.EndQuestLines):
-		-- links in the accent under the text, each opening its list.
-		empty.Carried = W.Link(empty, "", act, { role = "note" })
-		empty.Carried.psTip = L["A later guide of your route hands these in: keep them. Click to see each with its guide."]
-		empty.Carried:Hide()
+		-- A finished leveling guide's quests no guide of the route uses
+		-- (GF.EndQuestLines): a link in the accent among the page's links.
 		empty.Stray = W.Link(empty, "", act, { role = "note" })
 		empty.Stray.psTip = L["No guide of your route takes, works or hands these in. Click to see them and keep or abandon each."]
 		empty.Stray:Hide()
 		empty.act = act
-
-		-- What the guide's conditions left out (GF.EndQuestLines), under the links.
-		empty.LeftOut = T(empty, "note", "textMuted")
-		empty.LeftOut:SetJustifyH("CENTER")
-		empty.LeftOut:SetWordWrap(true)
-		empty.LeftOut:SetSpacing(3)
-		empty.LeftOut:Hide()
 
 		-- The guide's progress with its percent, at the bottom.
 		foot = CreateFrame("Frame", nil, F)

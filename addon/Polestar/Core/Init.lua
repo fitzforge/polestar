@@ -1464,6 +1464,9 @@ function ns.CharState()
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
 	-- reset forgets it, and so does a pack update that changes the guide's steps (checkShape).
 	if type(s.guideDone) ~= "table" then s.guideDone = {} end
+	-- Guide id -> true: the guides finished as the catch-up passed them whole with quests of them not done
+	-- (Engine.GetGuideState's "passed", #5389), forgotten as guideDone.
+	if type(s.guidePassed) ~= "table" then s.guidePassed = {} end
 	checkedChar = s
 	return s
 end

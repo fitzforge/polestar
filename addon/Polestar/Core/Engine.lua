@@ -10097,6 +10097,7 @@ local function checkShape(g)
 		if type(s.guideEnds) == "table" then s.guideEnds[g.id] = nil end
 		-- Its finish in the guide list is the old guide's too (checkShape, 0.3.5 reused ids).
 		if type(s.guideDone) == "table" then s.guideDone[g.id] = nil end
+		if type(s.guidePassed) == "table" then s.guidePassed[g.id] = nil end
 	end
 	s.shapes[g.id] = h
 	s.shapeVersions[g.id] = Own.packVersion(g)
@@ -11771,6 +11772,25 @@ end
 -- accepts, turn-ins and completes, optional ones aside), nil for a guide
 -- without quests. The picker's check: a guide the catch-up passed with grey
 -- quests never done is not done.
+-- How many quests the character can take in guide `g` are not turned in
+-- (as Own.allQuestsDone counts them).
+function Own.questsNotDone(g)
+	local n, seen = 0, {}
+	for _, step in ipairs(g.steps) do
+		if Guides.Matches(step.only, player) then
+			for _, goal in ipairs(step.goals) do
+				local t, q = goal.t, goal.quest
+				if q and not seen[q] and (t == "accept" or t == "turnin" or t == "complete") and not goal.optional and not goal.either
+					and Guides.Matches(goal.only, player) then
+					seen[q] = true
+					if not questDone(q) then n = n + 1 end
+				end
+			end
+		end
+	end
+	return n
+end
+
 function Own.allQuestsDone(g)
 	local any = false
 	for _, step in ipairs(g.steps) do
@@ -12931,8 +12951,10 @@ local function evaluateLoaded(active)
 			Own.endPending()
 			-- The guide list keeps its check over a reload or relog (GetGuideState; CharState().guideDone).
 			-- A guide the catch-up passed whole is no finish until every quest the character can take in it
-			-- is turned in: not for its quests left out.
-			if not (Own.passedWhole[id] and Own.allQuestsDone(guide) == false) then
+			-- is turned in: not for its quests left out; it is passed (CharState().guidePassed, #5389).
+			if Own.passedWhole[id] and Own.allQuestsDone(guide) == false then
+				ns.CharState().guidePassed[id] = true
+			else
 				ns.CharState().guideDone[id] = true
 			end
 			if active then
@@ -13397,11 +13419,12 @@ function Engine.MoveTab(from, to)
 end
 
 -- For the picker: "new", "started" (opened in a tab before, or has
--- check-offs/skips) or "done" (finished this session, finished before as the
+-- check-offs/skips), "done" (finished this session, finished before as the
 -- save records it: guideDone, or a leveling guide's end in guideEnds, or open
--- and finished; a guide the catch-up passed whole is done only once every
--- quest the character can take in it is turned in, not for its quests left
--- out); doneSteps/totalSteps when the guide is open in a tab.
+-- and finished) or "passed" (#5389: finished, but passed whole by the
+-- catch-up with quests the character can take in it not turned in; done once
+-- every one is); doneSteps/totalSteps when the guide is open in a tab; for
+-- "passed", how many of its quests are not done.
 function Engine.GetGuideState(id)
 	local g = id and Guides.Get(id)
 	if not g then return nil end
@@ -13419,10 +13442,14 @@ function Engine.GetGuideState(id)
 		local s = ns.CharState()
 		local saved, ends = s.guideDone, s.guideEnds
 		finished = finished or (type(saved) == "table" and saved[id] == true)
-			or (type(ends) == "table" and ends[id] == true)
+			or (type(ends) == "table" and ends[id] == true) or s.guidePassed[id] == true
 	end
-	if finished and not (Own.passedWhole[id] and Own.allQuestsDone(g) == false) then return "done", done, total end
 	local s = ns.CharState()
+	if finished then
+		local short = (Own.passedWhole[id] or s.guidePassed[id]) and Own.questsNotDone(g) or 0
+		if short > 0 then return "passed", done, total, short end
+		return "done", done, total
+	end
 	local started = type(s.flags.started) == "table" and s.flags.started[id]
 	if open or started or s.manual[id] or s.skipped[id] then return "started", done, total end
 	return "new", done, total
@@ -21204,6 +21231,7 @@ function Engine.ResetProgress()
 	end
 	state.guideEnds[id] = nil
 	state.guideDone[id] = nil
+	state.guidePassed[id] = nil
 	Own.endOpen[id], Own.lastOpen[id], Own.leftTold[id] = nil, nil, nil
 	pin, pinDone, aim, passedUpTo, placing = nil, nil, nil, 0, GetTime() + PLACE_SECONDS
 	for _, p in pairs(Own.sectionPlans) do

@@ -1,9 +1,10 @@
-//! The quests a finished leveling guide leaves in the log, said at its end: the guide window's end card
-//! (UI/GuideFrame.lua, GF.EndQuestLines) counts the ones a later guide hands in (Engine.CarriedQuests) and the
-//! ones no guide of the route uses (RoutePlan.OffRoute), each line opening the Quest room's list of both
-//! (UI/QuestRoom.lua, "end": "Carried on", then "Not part of your route"); the guide-end window
-//! (UI/GuideEnd.lua) lists the second kind under "Not part of your route". Full addon, stub world, a fixture
-//! route; and the shipped Stranglethorn Vale (35-36) at its end (#5156).
+//! The quests a finished leveling guide leaves in the log, shown at its end on the guide window's Guide complete
+//! page (UI/GuideFrame.lua, GF.EndQuestLines; UI/GuideFramePlayNext.lua): the ones a later guide hands in
+//! (Engine.CarriedQuests) as rows under the next-zone card, three at most and "+N more", and the ones no guide of
+//! the route uses (RoutePlan.OffRoute) as a line; each opens the Quest room's list of both (UI/QuestRoom.lua,
+//! "end": "Carried on", then "Not part of your route"). The guide-end window (UI/GuideEnd.lua) lists none: the
+//! page does. Full addon, stub world, a fixture route; and the shipped Stranglethorn Vale (35-36) at its end
+//! (#5156).
 
 use forge_addontest::{emitted, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::{json, Value};
@@ -76,6 +77,15 @@ function room()
 	for i, h in ipairs(heads) do heads[i] = h[2] end
 	return { title = plain(F.Title:GetText()), heads = heads, rows = out, switch = F.Switch:IsShown(), guideMe = F.GuideMe:IsShown() }
 end
+-- The page's carried rows shown, sorted: { title, where }.
+function carriedRows()
+	local c, out = UI.GuideFrame.PlayNext.carried(), {}
+	for _, r in ipairs(c.rows) do
+		if r:IsShown() then out[#out + 1] = { plain(r.Title:GetText()), plain(r.Where:GetText()) } end
+	end
+	table.sort(out, function(a, b) return a[1] < b[1] end)
+	return out
+end
 "#;
 
 fn run(script: &str) -> Value {
@@ -136,46 +146,53 @@ fn the_route_lists_carried_quests_and_the_ones_no_guide_of_the_route_uses_the_du
 }
 
 #[test]
-fn the_end_card_counts_both_kinds_and_each_line_opens_its_list() {
+fn the_complete_page_shows_the_carried_quests_as_rows_and_the_off_route_line_and_each_opens_the_list() {
 	let out = run(r#"
 		local GF = UI.GuideFrame
 		GF.Layout(); flush()
-		local empty = GF.parts.empty
+		local empty, c = GF.parts.empty, GF.PlayNext.carried()
 		local r = { shown = empty:IsShown(), title = plain(empty.Title:GetText()), text = plain(empty.Text:GetText()),
-			carried = empty.Carried:IsShown() and plain(empty.Carried.Label:GetText()) or false,
+			head = c:IsShown() and plain(c.Head:GetText()) or false, rows = carriedRows(), more = c.More:IsShown(),
 			stray = empty.Stray:IsShown() and plain(empty.Stray.Label:GetText()) or false }
-		-- Laid out between the text and the Play next card.
-		local _, _, _, _, ty = empty.Text:GetPoint(1)
-		local _, _, _, _, cy = empty.Carried:GetPoint(1)
+		-- Laid out under the next-zone card: the rows, then the line.
+		local _, _, _, _, ky = GF.PlayNext.card():GetPoint(1)
+		local _, _, _, _, cy = c:GetPoint(1)
 		local _, _, _, _, sy = empty.Stray:GetPoint(1)
-		local _, _, _, _, py = GF.PlayNext.card():GetPoint(1)
-		r.order = ty > cy and cy > sy and sy > py
-		-- The gamepad reaches both lines on the card, and in the list the Abandon buttons only (the carried rows have none).
+		r.order = ky > cy and cy > sy
+		-- The gamepad reaches the rows and the line on the page, and in the list the Abandon buttons only (the
+		-- carried rows have none).
 		local G = Polestar.Gamepad
-		local function has(list, w) for _, x in ipairs(list) do if x == w then return true end end return false end
+		local function has(list, x) for _, y in ipairs(list) do if y == x then return true end end return false end
 		local pad = G.Collect(PolestarGuideFrame)
-		r.pad = { carried = has(pad, empty.Carried), stray = has(pad, empty.Stray) }
+		r.pad = { row = has(pad, c.rows[1]), stray = has(pad, empty.Stray) }
 		empty.Stray:Click(); flush()
 		r.offroute = room()
 		local abandons = 0
-		for _, w in ipairs(G.Collect(PolestarQuestRoom)) do if w:GetParent() and w:GetParent().Abandon == w then abandons = abandons + 1 end end
+		for _, x in ipairs(G.Collect(PolestarQuestRoom)) do if x:GetParent() and x:GetParent().Abandon == x then abandons = abandons + 1 end end
 		r.pad.abandons = abandons
-		empty.Carried:Click(); flush()
+		PolestarQuestRoom:Hide()
+		c.rows[1]:Click(); flush()
 		r.later = room()
-		-- Abandoned: the list and the card follow the log.
+		-- Abandoned: the list and the page follow the log.
 		PolestarQuestRoom:Hide()
 		w.abandon(19); w.abandon(304); w.abandon(33); w.abandon(60); flush()
 		GF.Layout(); flush()
-		r.after = { carried = empty.Carried:IsShown() and plain(empty.Carried.Label:GetText()) or false, stray = empty.Stray:IsShown() }
+		r.after = { rows = #carriedRows(), stray = empty.Stray:IsShown() }
+		-- None carried: no heading, no rows.
+		w.abandon(44); w.abandon(50); flush()
+		GF.Layout(); flush()
+		r.none = c:IsShown()
 		emit(r)
 	"#);
 	assert_eq!(out["shown"], true, "{out}");
 	assert_eq!(out["title"], "Guide complete", "{out}");
 	assert_eq!(out["text"], "A (1–10) is done.", "{out}");
-	assert_eq!(out["carried"], "2 quests in your log carry on to later guides", "{out}");
+	assert_eq!(out["head"], "CARRIED ON", "{out}");
+	assert_eq!(out["rows"], json!([["Kept Errand", "C (11–15)"], ["Next Guide's", "B (8–11)"]]), "each with where it is finished; {out}");
+	assert_eq!(out["more"], false, "two: no more; {out}");
 	assert_eq!(out["stray"], "4 quests aren't part of your route", "{out}");
 	assert_eq!(out["order"], true, "{out}");
-	// #5156: both lines open one list: the carried quests first (kept: no Abandon), then those off the route.
+	// #5156: both open one list: the carried quests first (kept: no Abandon), then those off the route.
 	assert_eq!(
 		out["offroute"],
 		json!({ "title": "Quests in your log", "heads": ["Carried on", "Not part of your route"], "switch": false, "guideMe": false, "rows": [
@@ -188,21 +205,41 @@ fn the_end_card_counts_both_kinds_and_each_line_opens_its_list() {
 		] }),
 		"{out}"
 	);
-	assert_eq!(out["later"], out["offroute"], "the carried line opens the same list; {out}");
-	assert_eq!(out["pad"], json!({ "carried": true, "stray": true, "abandons": 4 }), "{out}");
-	assert_eq!(out["after"], json!({ "carried": "2 quests in your log carry on to later guides", "stray": false }), "{out}");
+	assert_eq!(out["later"], out["offroute"], "a carried row opens the same list; {out}");
+	assert_eq!(out["pad"], json!({ "row": true, "stray": true, "abandons": 4 }), "{out}");
+	assert_eq!(out["after"], json!({ "rows": 2, "stray": false }), "{out}");
+	assert_eq!(out["none"], false, "{out}");
 }
 
-// #4112: the end card's "N quests aren't part of your route" is off with the quest log notices
-// (guideWindow.questLogNotices), read as the setting changes; the quests a later guide hands in keep their line.
+// Three rows at most: more carried quests are "+N more", opening the list. No "Left out: ..." lines on the page:
+// the quests the guide passed over are the step list's.
 #[test]
-fn the_end_card_s_off_route_line_turns_off_with_the_quest_log_notices_and_the_carried_line_stays() {
+fn more_than_three_carried_quests_show_three_rows_and_more_opens_the_list() {
+	let out = run(r#"
+		local GF, list = UI.GuideFrame, {}
+		for i = 1, 8 do list[i] = { quest = 900 + i, title = "Carried " .. i, guideId = "test/b" } end
+		E.CarriedQuests = function() return list end
+		GF.Layout(); flush()
+		local c = GF.PlayNext.carried()
+		local r = { rows = #carriedRows(), more = c.More:IsShown() and plain(c.More.Label:GetText()) or false,
+			leftOut = rawget(GF.parts.empty, "LeftOut") ~= nil }
+		c.More:Click(); flush()
+		r.room = PolestarQuestRoom:IsShown() and plain(PolestarQuestRoom.Title:GetText()) or false
+		emit(r)
+	"#);
+	assert_eq!(out, json!({ "rows": 3, "more": "+5 more", "leftOut": false, "room": "Quests in your log" }));
+}
+
+// #4112: the page's "N quests aren't part of your route" is off with the quest log notices
+// (guideWindow.questLogNotices), read as the setting changes; the quests a later guide hands in keep their rows.
+#[test]
+fn the_page_s_off_route_line_turns_off_with_the_quest_log_notices_and_the_carried_rows_stay() {
 	let out = run(r#"
 		local GF = UI.GuideFrame
 		GF.Layout(); flush()
 		local empty = GF.parts.empty
 		local function card()
-			return { carried = empty.Carried:IsShown() and plain(empty.Carried.Label:GetText()) or false,
+			return { carried = #carriedRows(),
 				stray = empty.Stray:IsShown() and plain(empty.Stray.Label:GetText()) or false }
 		end
 		local r = { on = card() }
@@ -212,55 +249,30 @@ fn the_end_card_s_off_route_line_turns_off_with_the_quest_log_notices_and_the_ca
 		r.back = card()
 		emit(r)
 	"#);
-	let carried = "2 quests in your log carry on to later guides";
+	let carried = 2;
 	assert_eq!(out["on"], json!({ "carried": carried, "stray": "4 quests aren't part of your route" }), "{out}");
 	assert_eq!(out["off"], json!({ "carried": carried, "stray": false }), "{out}");
 	assert_eq!(out["back"], out["on"], "{out}");
 }
 
+// The guide-end window is the moment and the decision: its heading, where the character stands against the next
+// guide, Close and Start. The quests are the page's: no lists, no painting.
 #[test]
-fn the_guide_end_window_lists_the_quests_not_part_of_the_route_and_opens_their_list() {
+fn the_guide_end_window_has_no_quest_lists() {
 	let out = run(r#"
-		UI.GuideEnd.Show({ guideId = "test/a", next = "test/b", undone = 0 })
+		UI.GuideEnd.Show({ guideId = "test/a", next = "test/b" })
 		flush()
 		local F = PolestarGuideEnd
-		local r = { head = F.OffHead:IsShown() and F.OffHead:GetText() or false, list = F.Off:IsShown() and F.Off:GetText() or false,
-			link = F.OffLink:IsShown() and F.OffLink.Label:GetText() or false, carried = F.Carried:IsShown() and F.Carried:GetText() or false,
-			tall = F:GetHeight() }
-		local _, _, _, _, ch = F.CarriedHead:GetPoint(1)
-		local _, _, _, _, oh = F.OffHead:GetPoint(1)
-		r.below = oh < ch
-		F.OffLink:Click(); flush()
-		r.room = room().title
-		r.stillShown = F:IsShown()
-		PolestarQuestRoom:Hide()
-		UI.GuideEnd.Hide()
-		w.abandon(19); w.abandon(304); w.abandon(33); w.abandon(60); flush()
-		UI.GuideEnd.Show({ guideId = "test/a", next = "test/b", undone = 0 })
-		flush()
-		r.none = { head = F.OffHead:IsShown(), link = F.OffLink:IsShown(), tall = F:GetHeight() }
-		emit(r)
+		local function shown(k) local x = rawget(F, k) return x ~= nil and x:IsShown() end
+		emit({ shown = F:IsShown(), lists = { shown("Carried"), shown("CarriedHead"), shown("Off"), shown("OffHead"), shown("OffLink"), shown("Art") },
+			go = F.Go:IsShown() and F.Go.Label:GetText() or false })
 	"#);
-	assert_eq!(out["head"], "Not part of your route", "{out}");
-	let list: Vec<&str> = out["list"].as_str().unwrap_or("").split('\n').collect();
-	let mut sorted = list.clone();
-	sorted.sort_unstable();
-	assert_eq!(sorted, ["A Grim Task", "Deadmines Errand", "Tharil'zun", "Wolves Across the Border"], "{out}");
-	assert_eq!(out["link"], "Keep or abandon them", "{out}");
-	let carried: Vec<&str> = out["carried"].as_str().unwrap_or("").split('\n').collect();
-	assert_eq!(carried.len(), 2, "{out}");
-	assert!(carried.contains(&"Kept Errand · C (11–15)") && carried.contains(&"Next Guide's · B (8–11)"), "{out}");
-	assert_eq!(out["below"], true, "under the carried list; {out}");
-	assert_eq!(out["room"], "Quests in your log", "{out}");
-	assert_eq!(out["stillShown"], true, "{out}");
-	assert_eq!(out["none"]["head"], false, "{out}");
-	assert_eq!(out["none"]["link"], false, "{out}");
-	assert!(out["tall"].as_f64().unwrap() > out["none"]["tall"].as_f64().unwrap(), "{out}");
+	assert_eq!(out, json!({ "shown": true, "lists": [false, false, false, false, false, false], "go": "Start B" }));
 }
 
 // #5156: the shipped Stranglethorn Vale (35-36) for a level 36 Human Warrior, every quest it hands in turned in and
-// those it takes for later still in the log (Raptor Mastery, Troll Witchery, ...). The end card says how many carry
-// on, and its line opens the list with each quest and the later guide that hands it in; the accepts kept for the
+// those it takes for later still in the log (Raptor Mastery, Troll Witchery, ...). The page shows the first three
+// carried on with where each is finished and "+N more", and a row opens the list with each quest and the later guide that hands it in; the accepts kept for the
 // 40-50 Stranglethorn guide count, not only quest work (the compiled `carriedTo`).
 #[test]
 fn stranglethorn_vale_35_36_at_its_end_says_which_open_quests_carry_on_and_where_5156() {
@@ -309,12 +321,12 @@ end
 local GF = UI.GuideFrame
 GF.Layout(); flush()
 local empty = GF.parts.empty
-local r = {{ live = E.GetLiveStep() or false, title = plain(empty.Title:GetText()),
-	carried = empty.Carried:IsShown() and plain(empty.Carried.Label:GetText()) or false }}
+local r = {{ live = E.GetLiveStep() or false, title = plain(empty.Title:GetText()), rows = carriedRows(),
+	more = UI.GuideFrame.PlayNext.carried().More:IsShown() and plain(UI.GuideFrame.PlayNext.carried().More.Label:GetText()) or false }}
 local list = {{}}
 for _, c in ipairs(E.CarriedQuests("{STV}")) do list[c.quest] = c.guideId end
 r.raptor, r.witch = list[196] or false, list[205] or false
-empty.Carried:Click(); flush()
+UI.GuideFrame.PlayNext.carried().rows[1]:Click(); flush()
 r.room = room()
 emit(r)"#
 		),
@@ -326,8 +338,9 @@ emit(r)"#
 	assert_eq!(out["title"], "Guide complete", "{out}");
 	assert_eq!(out["raptor"], STV40, "{out}");
 	assert_eq!(out["witch"], STV40, "{out}");
-	let line = out["carried"].as_str().unwrap_or("");
-	assert!(line.ends_with("quests in your log carry on to later guides"), "{out}");
+	let shown = out["rows"].as_array().unwrap();
+	assert_eq!(shown.len(), 3, "{out}");
+	assert!(shown.iter().all(|r| r[1] == "Stranglethorn Vale (39–41)"), "the later guide by its zone and levels; {out}");
 	let room = &out["room"];
 	assert_eq!(room["title"], "Quests in your log", "{out}");
 	assert_eq!(room["heads"][0], "Carried on", "{out}");
@@ -337,6 +350,6 @@ emit(r)"#
 	let later = "Finished in Stranglethorn Vale (39–41)";
 	assert_eq!(row("Raptor Mastery"), json!(["Raptor Mastery", later, false]), "kept: no Abandon; {out}");
 	assert_eq!(row("Troll Witchery"), json!(["Troll Witchery", later, false]), "{out}");
-	let n: usize = line.split_whitespace().next().and_then(|w| w.parse().ok()).unwrap_or(0);
-	assert_eq!(rows.iter().filter(|r| r[2] == false).count(), n, "the line counts the rows of Carried on; {out}");
+	let more: usize = out["more"].as_str().and_then(|m| m.trim_start_matches('+').split_whitespace().next()).and_then(|w| w.parse().ok()).unwrap_or(0);
+	assert_eq!(rows.iter().filter(|r| r[2] == false).count(), 3 + more, "three rows and \"+N more\" count the rows of Carried on; {out}");
 }

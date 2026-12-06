@@ -79,7 +79,7 @@ test('Home with tabs open: the card sits under the active tab card, ahead of Oth
 		end
 		local _, _, _, _, cardY = c:GetPoint(1)
 		local _, _, _, _, heroY = P.hero:GetPoint(1)
-		c.Start:Click()
+		c.Primary:Click()
 		emit({ before = before, rows = rows, cardY = cardY, heroY = heroY, tabs = #Polestar.Engine.GetTabs() })`);
 	assert.equal(out.before.card, true);
 	assert.equal(out.before.cardWhy, out.before.why);

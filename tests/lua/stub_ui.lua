@@ -322,6 +322,7 @@ end
 -- tab. `guide`/`current` always mirror the active tab.
 local tabs, activeTab = {}, nil
 uistub.started = {} -- guide id -> true: GetGuideState reports "started"
+uistub.passed = {} -- guide id -> quests not done: GetGuideState reports "passed" (finished, or not open)
 
 local function saveTab()
 	if activeTab and tabs[activeTab] then tabs[activeTab].step = current end
@@ -434,9 +435,11 @@ function Engine.GetGuideState(id)
 		if t.id == id then
 			saveTab()
 			local done, total = tabProgress(t)
+			if t.step == nil and uistub.passed[id] then return "passed", done, total, uistub.passed[id] end
 			return t.step == nil and "done" or "started", done, total
 		end
 	end
+	if uistub.passed[id] then return "passed", nil, nil, uistub.passed[id] end
 	return uistub.started[id] and "started" or "new", nil, nil
 end
 
