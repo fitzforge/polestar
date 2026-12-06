@@ -116,3 +116,50 @@ test('filled locale guide texts keep the English tokens and line breaks', () => 
 	assert.ok(filled > 0, 'no filled locale entries found');
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
+
+// `forge i18n guides sync` writes the same keys into every locale's files,
+// so at any synced tree each locale carries the same guide files with the
+// same keys in the same order. A locale missing a file or a key shows the
+// English text for that step even where its own translation of the same
+// English stands in another guide — the drift this catches. Values are not
+// compared here (they legitimately differ, empty included); the first
+// locale (alphabetically) is the reference the others must match.
+test('every locale carries the same guide files and keys', () => {
+	const locales = fs.readdirSync(BASE)
+		.filter((d) => fs.statSync(path.join(BASE, d)).isDirectory())
+		.sort();
+	assert.ok(locales.length > 1, 'need at least two locales to compare');
+	const keysOf = (locale) => {
+		const dir = path.join(BASE, locale);
+		const map = new Map();
+		for (const file of luaFiles(dir)) {
+			const keys = [];
+			for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+				const m = ENTRY.exec(line);
+				if (m) keys.push(m[1]);
+			}
+			map.set(path.relative(dir, file), keys);
+		}
+		return map;
+	};
+	const [reference, ...others] = locales;
+	const want = keysOf(reference);
+	const violations = [];
+	for (const locale of others) {
+		const got = keysOf(locale);
+		for (const rel of want.keys()) {
+			if (!got.has(rel)) violations.push(`${locale}/${rel}: file missing (in ${reference})`);
+		}
+		for (const rel of got.keys()) {
+			if (!want.has(rel)) violations.push(`${locale}/${rel}: extra file (not in ${reference})`);
+		}
+		for (const [rel, keys] of want) {
+			const other = got.get(rel);
+			if (!other || JSON.stringify(other) === JSON.stringify(keys)) continue;
+			const at = keys.findIndex((k, i) => other[i] !== k);
+			const shown = at >= 0 ? keys[at] ?? other[at] : keys[0];
+			violations.push(`${locale}/${rel}: keys differ from ${reference} at "${String(shown).slice(0, 60)}"`);
+		}
+	}
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
