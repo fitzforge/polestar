@@ -96,6 +96,11 @@ test('filled locale guide texts keep the English tokens and line breaks', () => 
 				filled += 1;
 				if (!text.trim()) {
 					violations.push(`${shown}: whitespace-only value in "${key.slice(0, 60)}"`);
+				} else if (text !== text.trim()) {
+					violations.push(`${shown}: leading or trailing whitespace in "${key.slice(0, 60)}"`);
+				}
+				if (text.includes('	')) {
+					violations.push(`${shown}: tab character in value in "${key.slice(0, 60)}"`);
 				}
 				if (text === key) {
 					const words = key.replace(/\{[a-z]+:\d+\}/g, '').match(/[A-Za-z]+/g) || [];
