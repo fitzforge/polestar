@@ -1439,6 +1439,7 @@ L["Transmogrifier"] = "Transmogrificador"
 L["No %s for your side."] = "Nenhum %s para o seu lado."
 
 -- Nav/Prompts.lua
+L["travel button: Hearth"] = "Pedra de Regresso"
 L["Right-click to skip this leg."] = "Clique direito para pular este trecho."
 L["No travel leg to skip."] = "Nenhum trecho de viagem para pular."
 L["Skip this leg"] = "Pular este trecho"
@@ -2091,8 +2092,8 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "Tarefas da etapa"
 L["Level pace"] = "Ritmo de nível"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
--- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
--- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "Sua Pedra de Regresso no conjunto de botões de ação, ao lado dos botões de item de missão e de alvo, quando o guia manda regressar; e quando o próximo trecho da rota é um teleporte de classe ou a Pedra de Regresso, esse feitiço (o botão de viagem sob a seta também o usa). Pode ser atribuído a uma tecla. O botão de viagem tem seu próprio interruptor: desligar este deixa aquele ligado."
+L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Quando o próximo trecho da rota é sua Pedra de Regresso, um teleporte ou um item, um botão sob o texto da seta o usa (“Pedra de Regresso”, “Teleporte: Orgrimmar”), acinzentado com o tempo restante enquanto recarrega. Pode ser atribuído a uma tecla. Clique com o botão direito na seta ou no botão para pular o trecho. A Pedra de Regresso no conjunto de botões tem seu próprio interruptor: desligar este deixa aquele ligado."
 -- L["Travel button on the arrow"] = ""
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""

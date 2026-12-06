@@ -2764,8 +2764,8 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "Schritterledigungen"
 L["Level pace"] = "Stufentempo"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
--- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
--- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "Dein Ruhestein in den Aktions-Buttons, neben Questgegenstand- und Ziel-Button, wenn der Guide zum Ruhestein sagt; und ist der nächste Abschnitt der Route ein Klassenteleport oder der Ruhestein, dieser Zauber (der Reise-Button unter dem Pfeil wirkt ihn auch). Belegbar. Der Reise-Button hat einen eigenen Schalter: Schaltest du diesen aus, bleibt jener an."
+L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Ist der nächste Abschnitt der Route dein Ruhestein, ein Teleport oder ein Gegenstand, wirkt ihn ein Button unter dem Text des Pfeils („Ruhestein“, „Teleportieren: Orgrimmar“); solange er abklingt, ist er ausgegraut und zeigt die Restzeit. Belegbar. Rechtsklick auf den Pfeil oder den Button überspringt den Abschnitt. Der Ruhestein in den Aktions-Buttons hat einen eigenen Schalter: Schaltest du diesen aus, bleibt jener an."
 -- L["Travel button on the arrow"] = ""
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
@@ -3350,6 +3350,7 @@ L["Transmogrifier"] = "Transmogrifizierer"
 L["No %s for your side."] = "Kein Ziel (%s) für deine Fraktion."
 
 -- Nav/Prompts.lua
+L["travel button: Hearth"] = "Ruhestein"
 L["Right-click to skip this leg."] = "Rechtsklick, um diese Etappe zu überspringen."
 L["No travel leg to skip."] = "Keine Reiseetappe zum Überspringen."
 L["Skip this leg"] = "Diese Etappe überspringen"

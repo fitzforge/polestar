@@ -38,9 +38,8 @@ local DEMO_HEARTH_ICON = "Interface\\Icons\\INV_Misc_Rune_01"
 local DEMO_BAG_ICON = "Interface\\Icons\\INV_Misc_Bag_08"
 local SHOWN = { "bag", "hearth", "item", "target", "rare" }
 local SWITCH = { item = "itemButton", hearth = "hearthButton", target = "targetButton", rare = "rareButton", bag = "bagSpace" }
--- The room between two elements side by side; the travel button (Nav/Prompts.lua's SIZE);
--- a name's line over or under a button (the preset cards).
-local APART, TRAVEL, NAME_H = 56, 36, 18
+-- The room between two elements side by side; a name's line over or under a button (the preset cards).
+local APART, NAME_H = 56, 18
 -- The target list beside the target button (unless Simple target button is
 -- on): its first row close (green), the second with a count, the third an
 -- NPC's (Buttons.PaintListFaces' entries).
@@ -215,27 +214,26 @@ local function lineUp(items)
 end
 
 -- The travel button (Nav/Prompts.lua's PolestarTravelButton, the
--- Hearthstone's other button), alone: a plain frame in its look (the panel,
--- the icon, the hairline; never the secure button), holding your
--- Hearthstone, faint while it is turned off. nil without the prompts.
+-- Hearthstone's other button), alone: a plain frame in its look (the house
+-- button saying "Hearth"; never the secure button), faint while it is turned
+-- off. nil without the prompts.
 local function newTravel(f)
 	if not (ns.Nav and ns.Nav.prompts) then return nil end
 	local b = CreateFrame("Frame", nil, f)
-	b:SetSize(TRAVEL, TRAVEL)
-	W.Fill(b, "panel", "BACKGROUND")
-	b.Icon = b:CreateTexture(nil, "ARTWORK")
-	b.Icon:SetPoint("TOPLEFT", b, "TOPLEFT", 2, -2)
-	b.Icon:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
-	b.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+	b:SetHeight(24)
+	b.psTextButton = true
+	Theme.Skin(b, "button")
+	b.Label = W.Text(b, "label", "buttonText")
+	b.Label:SetPoint("CENTER")
 	hotspot(f, b, "nav.castPrompt")
 	f:Light("nav.castPrompt", b)
 	return b
 end
 
 local function paintTravel(b)
-	b.Icon:SetTexture(itemIcon(QoL.Client and QoL.Client.HEARTHSTONE, DEMO_HEARTH_ICON))
-	local r, g, bl, a = Theme.Color("border")
-	Theme.Border(b, r, g, bl, (a or 0.08) * 2.5)
+	b.Label:SetText(ns.LC("travel button", "Hearth"))
+	b:SetWidth(math.max(72, math.floor(b.Label:GetStringWidth() + 24 + 0.5)))
+	Theme.Repaint(b)
 	b:SetAlpha(ns.Get("nav.castPrompt") and 1 or 0.3)
 end
 

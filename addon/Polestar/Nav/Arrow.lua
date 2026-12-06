@@ -321,7 +321,8 @@ local function buildDial(parent)
 	d.dart, d.dartEdge, d.skinDisc, d.skinRing, d.skinCheck = dart, dartEdge, skinDisc, skinRing, skinCheck
 
 	-- A travel instruction (hearth, teleport, fly, take a boat or a lift) has no
-	-- direction to point at: the dial shows what to do instead, the leg's glyph in the accent.
+	-- direction to point at: the dial shows what to do instead, the leg's glyph
+	-- in the arrow's colour (Media/UI travel-*, tools/media/travel.js).
 	local legIcon = dial:CreateTexture(nil, "ARTWORK")
 	legIcon:SetSize(DIAL * 0.6, DIAL * 0.6)
 	legIcon:SetPoint("CENTER")
@@ -684,8 +685,16 @@ end
 grabArea(true)
 
 local UI_MEDIA = UI_DIR
-local LEG_ICON = { hearth = "icon-hearth", teleport = "icon-use", fly = "icon-fly", boat = "icon-boat", zeppelin = "icon-boat", airship = "icon-boat",
-	tram = "icon-boat", portal = "icon-gate", lift = "icon-lift" }
+-- A leg to act on wears the house's own glyph for its way of travel in the dial (tools/media/ui.js, travel-*), never
+-- the game's item or spell icon: the Hearthstone, a Shaman's Astral Recall, a Druid's Teleport: Moonglade, a class
+-- teleport, a portal, a flight, a boat, a zeppelin, an airship, the tram, a lift.
+local LEG_GLYPH = { hearth = "travel-hearth", teleport = "travel-teleport", portal = "travel-portal", fly = "travel-fly", boat = "travel-boat",
+	zeppelin = "travel-zeppelin", airship = "travel-airship", tram = "travel-tram", lift = "travel-lift" }
+local SPELL_GLYPH = { [556] = "travel-recall", [18960] = "travel-moonglade" }
+local function legGlyph(leg)
+	if type(leg) ~= "table" then return "icon-goto" end
+	return SPELL_GLYPH[tonumber(leg.spell) or 0] or LEG_GLYPH[leg.kind] or "icon-goto"
+end
 
 -- The catch-up's hourglass (Arrow.SetBusy; Media/UI hourglass and
 -- hourglass-sand, tools/media/ui.js): while the guide window goes over the
@@ -739,11 +748,29 @@ Arrow.skinParts = {
 	distance = distText, label = labelText, eta = etaText, timer = timerText, travel = legIcon,
 }
 Nav.arrow = Arrow
--- The dial's side and a leg's icon in it (a share of the dial): the travel button lies over that icon
--- (Nav/Prompts.lua), and whether the text is over the dial (which edge of the frame holds the dial).
+-- The dial's side and whether the text is over the dial (which edge of the frame holds the dial), and how far the
+-- shown text reaches past the dial: the travel button stands just past it (Nav/Prompts.lua). Arrow.LegGlyph: the
+-- house glyph a leg wears in the dial.
 Arrow.DIAL = DIAL
 Arrow.LEG_ICON_SIZE = 0.6
+Arrow.LegGlyph = legGlyph
 function Arrow.TextAbove() return look.above and true or false end
+-- The text's reach past the dial's edge, in the arrow's units: the gaps and the lines dialLayout lays out, as they are
+-- shown now (each line's own height, a wrapped label's whole).
+function Arrow.TextExtent()
+	local h, gap = 0, 12
+	if distText:IsShown() then
+		h, gap = h + gap + distText:GetStringHeight(), 5
+	end
+	if D.timerOn and timerText:IsShown() then
+		h, gap = h + (gap == 5 and 4 or gap) + timerText:GetStringHeight(), 5
+	end
+	if labelText:IsShown() and (labelText:GetText() or "") ~= "" then
+		h, gap = h + gap + labelText:GetStringHeight(), 4
+	end
+	if etaText:IsShown() and (etaText:GetText() or "") ~= "" then h = h + gap + etaText:GetStringHeight() end
+	return h
+end
 
 ---------------------------------------------------------------------------
 -- State (all scalars: nothing is allocated per frame)
@@ -1042,18 +1069,28 @@ local function travelDistColor()
 	if c then distText:SetTextColor(c[1], c[2], c[3]) else distText:SetTextColor(Nav.RGB("text")) end
 end
 
--- An instruction leg waiting on its cooldown (Travel.WaitText): "Hearthstone ready in 4:12" in the caption's place
--- and the leg's icon greyed, set again only as the whole seconds change; at 0 the leg's own caption ("Hearth to
--- Razor Hill"). The arrow points nowhere meanwhile: the leg is cast where the player stands.
-local waitShown = -1 -- whole seconds the caption shows (0: the leg's own caption; -1: set it again)
+-- An instruction leg waiting on its cooldown (Travel.WaitText): the leg's glyph greyed and "Hearthstone ready in
+-- 4:12" said, set again only as the whole seconds change. The travel button under the text says it while it shows
+-- (Nav/Prompts.lua), and the caption keeps the leg's own words ("Hearth to Razor Hill"); without the button the
+-- caption counts down in their place. At 0 the leg's own caption. The arrow points nowhere meanwhile: the leg is cast
+-- where the player stands.
+local waitShown = -1 -- whole seconds said (0: the leg's own caption; -1: set it again)
+local waitOnButton    -- whether the button says them
 local function syncWait(T)
 	local leg = T and T.CurrentLeg and T.CurrentLeg()
 	local wait = leg and T.LegWait and T.LegWait(leg)
 	local secs = wait and wait > 0 and math.ceil(wait - 1e-6) or 0
-	if secs == waitShown then return end
-	waitShown = secs
-	distText:SetText(secs > 0 and T.WaitText(leg) or (T and T.CurrentLabel() or ""))
-	legIcon:SetDesaturated(secs > 0)
+	local P = Nav.prompts
+	local onButton = P and P.Shown and P.Shown() or false
+	if secs == waitShown and onButton == waitOnButton then return end
+	if (secs > 0) ~= (waitShown > 0) or waitShown < 0 then
+		local r, g, b = Nav.RGB(secs > 0 and "textDim" or "arrow")
+		legIcon:SetVertexColor(r, g, b, 1)
+	end
+	waitShown, waitOnButton = secs, onButton
+	local caption
+	if secs > 0 then caption = onButton and leg.label or T.WaitText(leg) end
+	distText:SetText(caption or (T and T.CurrentLabel() or ""))
 end
 
 local routingPointed = false -- in the "routing" mode, the arrow shown on its straight bearing
@@ -1091,9 +1128,6 @@ end
 local function setMode(m)
 	if m == mode then return end
 	mode = m
-	-- The travel button lies on the dial only while it shows a leg to act on (Nav/Prompts.lua).
-	local P = Nav.prompts
-	if P and P.Update then P.Update() end
 	if m == "travel" then D.near = nil end -- repaint after a mode or theme change
 	turnVel = 0 -- a speed from before an arrival or an instruction does not carry into the next walk
 	if roamWide and not ownLines(m) then roamWidth(false) end
@@ -1190,18 +1224,11 @@ local function setMode(m)
 		local T = Nav.travel
 		local leg = T and T.CurrentLeg and T.CurrentLeg()
 		legIcon:SetSize(DIAL * Arrow.LEG_ICON_SIZE, DIAL * Arrow.LEG_ICON_SIZE)
+		-- The leg's way of travel in the house's own glyph (legGlyph), in the arrow's colour (greyed while it waits:
+		-- syncWait), the glow behind it.
+		legIcon:SetTexture(UI_MEDIA .. legGlyph(leg))
+		legIcon:SetTexCoord(0, 1, 0, 1)
 		local r, g, b = Nav.RGB("arrow")
-		-- A hearth or teleport: the Hearthstone's or the spell's own icon (Travel.LegIcon), the glyph without one.
-		local icon = leg and T.LegIcon and T.LegIcon(leg)
-		if icon then
-			legIcon:SetTexture(icon)
-			legIcon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-			legIcon:SetVertexColor(1, 1, 1, 1)
-		else
-			legIcon:SetTexture(UI_MEDIA .. (leg and LEG_ICON[leg.kind] or "icon-goto"))
-			legIcon:SetTexCoord(0, 1, 0, 1)
-			legIcon:SetVertexColor(r, g, b, 1)
-		end
 		local hr, hg, hb = glowRGB(r, g, b)
 		halo:SetVertexColor(hr, hg, hb, min(1, 0.45 * look.glowStrength))
 		distText:SetTextColor(Nav.RGB("arrowText"))
@@ -1227,6 +1254,9 @@ local function setMode(m)
 		local T = Nav.travel
 		if T and T.Active() then labelText:SetText(routeLabel(T)) end
 	end
+	-- The travel button stands just past the text this mode set (Nav/Prompts.lua).
+	local P = Nav.prompts
+	if P and P.Update then P.Update() end
 end
 
 local function tint(r, g, b)
