@@ -2,10 +2,29 @@
 	"_about": "Cooking 1-300: the curated route the profession guide is generated from (tools/lib/professions/route.js; rules: docs/forge/professions.md, \"Route files\"). Every recipe, count, trainer, vendor, cookbook and quest is checked against data/forever when the guide is built.",
 	"profession": "Cooking",
 	"intro": [
-		"Cooking turns fish and meat into food that heals and buffs. It takes no profession slot. Most recipes here use fish, bought at the Auction House; to catch them yourself as well, the Fishing + Cooking guide levels both together.",
+		"Cooking turns fish and meat into food that heals and buffs. It takes no profession slot. The guide asks first which way you level it: cooking the meat of the beasts you kill while leveling, or fish, caught or bought at the Auction House (the Fishing + Cooking guide catches them as it levels Fishing). You can switch later.",
 		"Cooking needs a fire: most towns have one beside the Cooking trainer, and in Forever every cook also knows Basic Campfire, a kit made from Simple Wood with Flint and Tinder that lights a fire anywhere.",
 		"Ranks: Apprentice and Journeyman at any level from any Cooking trainer; Expert from the Expert Cookbook (Cooking 125), sold by Shandrina at Mystral Lake in Ashenvale and Wulan at Shadowprey Village in Desolace; Artisan from the Clamlette Surprise quest (Cooking 225, level 35) from Dirge Quikcleave in Gadgetzan."
 	],
+	"keywords": ["cooking meat", "cook what I kill", "cook what you kill", "cooking fish", "meat"],
+	"ways": {
+		"title": "Choose how you get your ingredients",
+		"note": "You can switch later, on this step.",
+		"options": [
+			{
+				"way": "meat",
+				"label": "Cook what you kill while leveling",
+				"item": 769,
+				"gives": "Meat from the beasts on your route",
+				"intro": [
+					"Cooking turns meat into food that heals and buffs. It takes no profession slot. Its recipes here use the meat the beasts of your leveling route drop at each band of skill, a recipe per starting area or faction where the beasts differ; each meat can also be bought at the Auction House.",
+					"Cooking needs a fire: most towns have one beside the Cooking trainer, and in Forever every cook also knows Basic Campfire, a kit made from Simple Wood with Flint and Tinder that lights a fire anywhere.",
+					"Ranks: Apprentice and Journeyman at any level from any Cooking trainer; Expert from the Expert Cookbook (Cooking 125), sold by Shandrina at Mystral Lake in Ashenvale and Wulan at Shadowprey Village in Desolace; Artisan from the Clamlette Surprise quest (Cooking 225, level 35) from Dirge Quikcleave in Gadgetzan."
+				]
+			},
+			{ "way": "fish", "label": "Fish / Auction House", "item": 6291, "gives": "Fish you catch or buy" }
+		]
+	},
 	"sections": [
 		{
 			"rank": "Apprentice",
@@ -17,7 +36,27 @@
 				"Horde": [3399, 4552, 3026, 3191, 3067, 265944, 251905, 257006]
 			},
 			"route": [
-				{ "from": 1, "to": 50, "recipe": 7751, "count": 55, "mats": { "6291": 55 }, "alternative": { "recipe": 7752, "count": 55, "mats": { "6303": 55 }, "why": "price" } }
+				{
+					"fork": "way",
+					"ways": [
+						{
+							"name": "Cook what you kill",
+							"way": "meat",
+							"route": [
+								{ "from": 1, "to": 50, "recipe": 2540, "count": 55, "mats": { "769": 55 }, "only": "Human,Dwarf,Gnome,Orc,Troll,Tauren,Skyborne", "note": "Boars near your starting town drop the meat." },
+								{ "from": 1, "to": 50, "recipe": 2538, "count": 55, "mats": { "2672": 55 }, "only": "Undead", "note": "Tirisfal's darkhounds drop the meat." },
+								{ "from": 1, "to": 50, "recipe": 8604, "count": 55, "mats": { "2678": 55, "6889": 55 }, "only": "NightElf", "note": "Teldrassil's owls drop the eggs." }
+							]
+						},
+						{
+							"name": "Fish / Auction House",
+							"way": "fish",
+							"route": [
+								{ "from": 1, "to": 50, "recipe": 7751, "count": 55, "mats": { "6291": 55 }, "alternative": { "recipe": 7752, "count": 55, "mats": { "6303": 55 }, "why": "price" } }
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -30,8 +69,30 @@
 				"Horde": [3399, 4552, 3026, 3191, 3067, 265944, 251905, 257006]
 			},
 			"route": [
-				{ "from": 50, "to": 100, "recipe": 7753, "count": 55, "mats": { "6289": 55 }, "alternative": { "recipe": 7827, "count": 55, "mats": { "6361": 55 }, "why": "price" } },
-				{ "from": 100, "to": 150, "recipe": 7755, "count": 53, "mats": { "6308": 53 } }
+				{
+					"fork": "way",
+					"ways": [
+						{
+							"name": "Cook what you kill",
+							"way": "meat",
+							"route": [
+								{ "from": 50, "to": 100, "recipe": 2541, "count": 55, "mats": { "2673": 55 }, "only": "Alliance", "note": "Westfall's coyotes drop the meat." },
+								{ "from": 100, "to": 130, "recipe": 2544, "count": 37, "mats": { "2674": 37, "2678": 37 }, "only": "Alliance", "note": "Crawlers of the Westfall and Darkshore coasts." },
+								{ "from": 130, "to": 150, "recipe": 3397, "count": 20, "mats": { "2692": 20, "3730": 20 }, "only": "Alliance", "note": "Ashenvale's bears drop the meat." },
+								{ "from": 50, "to": 100, "recipe": 6416, "count": 55, "mats": { "4536": 55, "5469": 55 }, "only": "Horde", "note": "The Barrens' plainstriders drop the meat." },
+								{ "from": 100, "to": 150, "recipe": 6418, "count": 55, "mats": { "2692": 55, "5470": 55 }, "only": "Horde", "note": "The Barrens' thunder lizards drop the tails." }
+							]
+						},
+						{
+							"name": "Fish / Auction House",
+							"way": "fish",
+							"route": [
+								{ "from": 50, "to": 100, "recipe": 7753, "count": 55, "mats": { "6289": 55 }, "alternative": { "recipe": 7827, "count": 55, "mats": { "6361": 55 }, "why": "price" } },
+								{ "from": 100, "to": 150, "recipe": 7755, "count": 53, "mats": { "6308": 53 } }
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -45,8 +106,28 @@
 				"Horde": [3399, 4552, 3026, 3191, 3067, 265944, 251905, 257006]
 			},
 			"route": [
-				{ "from": 150, "to": 175, "recipe": 6500, "count": 28, "mats": { "5504": 28, "2692": 28 } },
-				{ "from": 175, "to": 225, "recipe": 15855, "count": 55, "mats": { "12184": 55, "2692": 55 }, "alternative": { "recipe": 20916, "count": 55, "mats": { "8365": 55 }, "why": "price" } }
+				{
+					"fork": "way",
+					"ways": [
+						{
+							"name": "Cook what you kill",
+							"way": "meat",
+							"route": [
+								{ "from": 150, "to": 175, "recipe": 3376, "count": 28, "mats": { "2692": 28, "3685": 28 }, "only": "Alliance", "note": "The Wetlands raptors drop the eggs." },
+								{ "from": 150, "to": 175, "recipe": 3398, "count": 28, "mats": { "2692": 28, "3731": 28 }, "only": "Horde", "note": "Hillsbrad's mountain lions drop the meat." },
+								{ "from": 175, "to": 225, "recipe": 15855, "count": 55, "mats": { "2692": 55, "12184": 55 }, "note": "Stranglethorn and Arathi raptors drop the flesh." }
+							]
+						},
+						{
+							"name": "Fish / Auction House",
+							"way": "fish",
+							"route": [
+								{ "from": 150, "to": 175, "recipe": 6500, "count": 28, "mats": { "2692": 28, "5504": 28 } },
+								{ "from": 175, "to": 225, "recipe": 15855, "count": 55, "mats": { "2692": 55, "12184": 55 }, "alternative": { "recipe": 20916, "count": 55, "mats": { "8365": 55 }, "why": "price" } }
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -60,36 +141,72 @@
 				"Horde": [8125]
 			},
 			"route": [
-				{ "from": 225, "to": 285, "recipe": 18238, "count": 72, "mats": { "4603": 72 }, "alternative": { "recipe": 18241, "count": 72, "mats": { "13758": 72 }, "why": "price" } },
-				{ "from": 285, "to": 300, "recipe": 18243, "count": 18, "mats": { "13759": 18, "159": 18 } }
+				{
+					"fork": "way",
+					"ways": [
+						{
+							"name": "Cook what you kill",
+							"way": "meat",
+							"route": [
+								{ "from": 225, "to": 275, "recipe": 22480, "count": 55, "mats": { "3713": 55, "12208": 55 }, "note": "Feralas and Hinterlands wolves drop the meat." },
+								{ "from": 275, "to": 300, "recipe": 15933, "count": 86, "mats": { "3713": 172, "12207": 86 }, "note": "Hinterlands owlbeasts and rocs drop the eggs." }
+							]
+						},
+						{
+							"name": "Fish / Auction House",
+							"way": "fish",
+							"route": [
+								{ "from": 225, "to": 285, "recipe": 18238, "count": 72, "mats": { "4603": 72 }, "alternative": { "recipe": 18241, "count": 72, "mats": { "13758": 72 }, "why": "price" } },
+								{ "from": 285, "to": 300, "recipe": 18243, "count": 18, "mats": { "159": 18, "13759": 18 } }
+							]
+						}
+					]
+				}
 			]
 		}
 	],
 	"materials": {
-		"6291": ["auction"],
-		"6289": ["auction"],
-		"6308": ["auction"],
-		"4603": ["auction"],
-		"13759": ["auction"],
-		"12184": ["drop", "auction"],
-		"5504": ["drop", "auction"],
-		"12207": ["drop", "auction"],
-		"7974": ["auction"],
+		"159": ["vendor"],
+		"769": ["drop", "auction"],
+		"2672": ["drop", "auction"],
+		"2673": ["drop", "auction"],
+		"2674": ["drop", "auction"],
+		"2678": ["vendor"],
 		"2692": ["vendor"],
+		"3685": ["drop", "auction"],
+		"3713": ["vendor"],
+		"3730": ["drop", "auction"],
+		"3731": ["drop", "auction"],
+		"4536": ["vendor"],
+		"4603": ["auction"],
+		"5469": ["drop", "auction"],
+		"5470": ["drop", "auction"],
+		"5504": ["drop", "auction"],
+		"6289": ["auction"],
+		"6291": ["auction"],
+		"6308": ["auction"],
+		"6889": ["drop", "auction"],
+		"7974": ["auction"],
 		"8932": ["vendor"],
-		"159": ["vendor"]
+		"12184": ["drop", "auction"],
+		"12207": ["drop", "auction"],
+		"12208": ["drop", "auction"],
+		"13759": ["auction"]
 	},
-	"vendors": {
-		"2692": { "Alliance": [5160, 4223], "Horde": [3400, 3027, 4553] },
-		"8932": { "Alliance": [4981, 4891], "Horde": [11116, 11106] },
-		"159": { "Alliance": [295, 1247], "Horde": [11116, 11106] }
-	},
+	"vendors": { "159": { "Alliance": [295, 1247], "Horde": [11116, 11106] }, "2692": { "Alliance": [5160, 4223], "Horde": [3400, 3027, 4553] }, "8932": { "Alliance": [4981, 4891], "Horde": [11116, 11106] } },
 	"recipes": {
+		"3682": { "Alliance": [340] },
+		"3734": { "Alliance": [3960, 12246] },
+		"3735": { "Horde": [3489, 12245] },
+		"5486": { "Horde": [3482] },
+		"5488": { "Horde": [3482] },
 		"6325": { "Alliance": [66, 5494, 4265, 8508, 1684], "Horde": [3029, 4574, 5940, 3550] },
 		"6328": { "Alliance": [66, 5162, 1684, 4265, 257006], "Horde": [3027, 4574, 5940, 5748, 257006] },
 		"6330": { "Alliance": [5494, 2383, 3497, 260487], "Horde": [3027, 4553, 2397, 3029, 3497, 260487] },
 		"12228": { "Alliance": [2810, 4897, 734, 12245], "Horde": [2821, 4879, 1148, 12245] },
 		"13939": { "Alliance": [8137], "Horde": [8137] },
-		"13945": { "Alliance": [8137], "Horde": [8137] }
+		"13945": { "Alliance": [8137], "Horde": [8137] },
+		"16110": { "Alliance": [2803, 11187], "Horde": [2806, 11187] },
+		"18046": { "Alliance": [4782, 7733, 8125, 255894], "Horde": [7733, 8125, 255894] }
 	}
 }

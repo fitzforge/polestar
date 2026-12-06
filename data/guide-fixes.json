@@ -23942,6 +23942,18 @@
 			"issue": 4583
 		},
 		{
+			"id": "4436-ravencrest-monument-flare-gun-gate",
+			"faction": "Alliance",
+			"at": { "quest": 3449, "goal": "turnin", "guide": "forever/alliance/50-60/01-burning-steppes" },
+			"when": "turnedin 3451",
+			"note": "#4436: Pilot Xiggs Fuselighter at Ravencrest Monument only lands to take Arcane Runes (3449) when signalled with the Standard Issue Flare Gun (10444), which Xiggs in Ironforge hands out with Signal for Pickup (3451) on the Searing Gorge guide's Ironforge stop. A player who missed that stop was sent swimming to the island and stranded. The hand-in step shows only once Signal for Pickup is handed in: gated on the quest, not on carrying the gun, so the step stays while the gun is fired on the island (the repeatable Signal for Pickup, 3483, hands out another, so the gun may be used up).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4436 (Feeshy, 0.4.3.1): sent to Ravencrest Monument to turn in Arcane Runes (3449) without the Standard Issue Flare Gun (10444)" },
+				{ "kind": "pfquest", "ref": "3451 Signal for Pickup and its repeatable 3483, both at Xiggs Fuselighter (8517) in Ironforge; 10444's only source is 8517" }
+			],
+			"issue": 4436
+		},
+		{
 			"id": "item-start-row-lonebrows-journal",
 			"faction": "Alliance",
 			"at": { "quest": 1100, "goal": "accept", "guide": "forever/alliance/30-40/03-ashenvale" },
