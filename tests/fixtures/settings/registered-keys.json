@@ -394,6 +394,8 @@
 	"qol.targetPortraits",
 	"qol.targetRows",
 	"qol.targetSimple",
+	"qol.trainerPanel",
+	"qol.trainerSaveRiding",
 	"qol.turnInMarkers",
 	"qol.wearOffer",
 	"qol.xpTargetMark",
