@@ -581,6 +581,8 @@ local function takeable(q, p, grey)
 	if type(q) ~= "table" or not q.level then return false end
 	if q.level <= grey or q.level > p.level + HINT_ABOVE then return false end
 	if Lookup.QuestBlock(q, p) then return false end
+	-- Not seen on Forever yet (the Codex's `unseen`, #5391): its giver may not offer it.
+	if q.unseen then return false end
 	local K = ns.Compat
 	if K.IsOnQuest(q.id) then return false end
 	return prereqsDone(q)
@@ -678,6 +680,8 @@ local function hintStep(from)
 		note = note,
 		goals = { { t = "goto", map = hub.map, x = hub.x, y = hub.y, f = hub.f, text = hub.name, r = 30 } },
 		hint = z.map,
+		-- Its goal's line says nothing of the steps after it (they are not what the hub is for, #5347).
+		purpose = false,
 	}
 end
 

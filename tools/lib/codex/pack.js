@@ -289,7 +289,9 @@ function encodeQuest(rec) {
 	const xp = rec.xp > 0 ? [`x${num(rec.xp)}`] : [];
 	const skill = rec.skill > 0 ? [`l${num(rec.skill)},${num(rec.skillLevel)}`] : [];
 	const parent = rec.parent > 0 ? [`u${num(rec.parent)}`] : [];
-	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent].join(';');
+	// No recording has shown it on Forever yet: `n`, as the data build's encoder (forge-data codex/pack.rs) writes it.
+	const unseen = rec.unseen ? ['n'] : [];
+	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent, ...unseen].join(';');
 }
 
 function encodeInstance(rec) {
