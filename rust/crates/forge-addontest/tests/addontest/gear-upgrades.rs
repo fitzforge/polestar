@@ -518,15 +518,8 @@ emit({{
 	afterItem = after[1] and after[1].item or false,
 }})"#
 	);
-	let out = emitted(&RunAddon {
-		stubs: vec!["stub_world.lua", "stub_gear.lua"],
-		before: before.to_string(),
-		addons: vec![Addon::name("Polestar")],
-		login: true,
-		script,
-		..Default::default()
-	})
-	.remove(0);
+	let out =
+		emitted(&RunAddon { stubs: vec!["stub_world.lua", "stub_gear.lua"], before: before.to_string(), addons: vec![Addon::name("Polestar")], login: true, script, ..Default::default() }).remove(0);
 	assert_eq!(out["count"], 2, "both upcoming quest reward upgrades are listed: {out}");
 	assert_eq!(out["first"], json!({ "item": 9101, "slot": "Head", "step": 2, "guide": "test/a" }), "{out}");
 	assert_eq!(out["second"], json!({ "item": 9110, "slot": "Main hand", "step": 1, "guide": "test/b" }), "{out}");
