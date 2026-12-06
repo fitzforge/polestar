@@ -288,10 +288,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			items[#items + 1] = { text = L["Back to the guide"], icon = "chevron-left", onClick = function() ns.Nav.EndTrip() end }
 			items[#items + 1] = { separator = true }
 		end
-		if UI.ShowGoTo then
-			items[#items + 1] = { text = L["Go to\226\128\166"], icon = "search", onClick = function() UI.ShowGoTo() end }
-			items[#items + 1] = { separator = true }
-		end
 		for _, e in ipairs(Nearby.MenuItems()) do
 			if e.separator then
 				items[#items + 1] = e
@@ -308,6 +304,10 @@ ns.UI.GuideFrame.Part(function(GF)
 				items[#items + 1] = { text = e.label, icon = e.icon, disabled = fight,
 					onClick = function() Nearby.Go(key, line) end }
 			end
+		end
+		if UI.ShowGoTo then
+			items[#items + 1] = { separator = true }
+			items[#items + 1] = { text = L["Go to\226\128\166"], icon = "search", disabled = fight, onClick = function() UI.ShowGoTo() end }
 		end
 		W.ShowMenu(button, items)
 	end
