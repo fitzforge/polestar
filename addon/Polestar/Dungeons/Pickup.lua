@@ -2395,7 +2395,13 @@ end
 -- (`from`) the cheapest path (PlanStops, ending at `finish` when given, with
 -- `opts`: its log room and seeds), kept for the character as
 -- CharState()[field][key]; without one (a rebuild after /reload) the kept
--- order, then the authored one, each stop after its dependencies.
+-- order, each stop after its dependencies, and a stop the kept order lacks
+-- (one the plan took on since: a chain opened by a level, a quest taken
+-- out in the world) put in where it adds the least travel (opts.travel,
+-- else Lookup's), never before what it needs or after what needs it. It
+-- once went after every kept stop: the Sunken Temple guide sent players to
+-- Kalimdor and back for Gryphon Master Talonaxe's and Rhapsody
+-- Shindigger's hand-ins at Aerie Peak, beside its first stop (#5214, #5215).
 function Dungeons.OrderStops(stops, from, finish, field, key, opts)
 	local order
 	if from then
@@ -2407,19 +2413,66 @@ function Dungeons.OrderStops(stops, from, finish, field, key, opts)
 	end
 	local rank = {}
 	for i, k in ipairs(savedOrder(field, key) or {}) do rank[k] = i end
+	local kept = next(rank) ~= nil
 	local placed = {}
 	order = {}
+	-- The kept stops, in their order (a stop waiting on one the kept order
+	-- lacks comes later, with it).
 	for _ = 1, #stops do
 		local bi, br
 		for i, s in ipairs(stops) do
-			local ok = not placed[i]
+			local ok = not placed[i] and (rank[s.key] or not kept)
 			for _, d in ipairs(s.deps) do ok = ok and placed[d] end
-			local r = rank[s.key] or (1000 + i)
+			local r = rank[s.key] or i
 			if ok and (not br or r < br) then bi, br = i, r end
 		end
 		if not bi then break end
 		placed[bi] = true
 		order[#order + 1] = bi
+	end
+	if #order == #stops then return order end
+	local travel = opts and opts.travel or LK().Travel
+	local function T(a, b)
+		if not (a and b) then return 0 end
+		return travel(a, b) or FAR
+	end
+	-- The rest, in the stops' own order (each after what it needs), each at
+	-- its cheapest place between the last stop it needs and the first that
+	-- needs it.
+	for _ = 1, #stops do
+		local u
+		for i, s in ipairs(stops) do
+			if not placed[i] then
+				local ok = true
+				for _, d in ipairs(s.deps) do ok = ok and placed[d] end
+				if ok then
+					u = i
+					break
+				end
+			end
+		end
+		if not u then break end
+		local need = {}
+		for _, d in ipairs(stops[u].deps) do need[d] = true end
+		local lo, hi = 0, #order
+		for p, i in ipairs(order) do
+			if need[i] then lo = p end
+		end
+		for p, i in ipairs(order) do
+			local waits = false
+			for _, d in ipairs(stops[i].deps) do waits = waits or d == u end
+			if waits and p - 1 < hi then hi = p - 1 end
+		end
+		local s = stops[u]
+		local bp, bc = lo, nil
+		for p = lo, math.max(lo, hi) do
+			local before = p > 0 and stops[order[p]].outP or nil
+			local after = order[p + 1] and stops[order[p + 1]].inP or finish
+			local c = (before and T(before, s.inP) or 0) + T(s.outP, after) - ((before and after) and T(before, after) or 0)
+			if not bc or c < bc then bp, bc = p, c end
+		end
+		table.insert(order, bp + 1, u)
+		placed[u] = true
 	end
 	return order
 end
@@ -2693,9 +2746,9 @@ local function route(key, plan, outside)
 	local whole = stopsOf(plan, from, outside)
 	local finish = finishOf(plan)
 	local stops, parts = splitStops(whole, from)
-	local opts
+	local cached = cachedTravel()
+	local opts = { travel = cached }
 	if from then
-		local cached = cachedTravel()
 		local seed = {}
 		for _, i in ipairs((Dungeons.PlanStops(whole, from, finish, cached))) do
 			for _, j in ipairs(parts[i]) do seed[#seed + 1] = j end
