@@ -301,7 +301,13 @@ function DT.Layout(v, width, compact)
 	local pending, y, onCards = {}, 0, false
 	local function put(name, sec, ph)
 		sec:SetHeight(max(1, ph))
-		if ph <= 0 then sec:Hide(); return end
+		if ph <= 0 then
+			-- Empty: hidden, and offered all the same so a layout takes away what it placed for it (Atlas's card,
+			-- which the head coming back would stand over); its answer does not count.
+			sec:Hide()
+			claimed(name, sec, width, 0)
+			return
+		end
 		sec:Show()
 		if claimed(name, sec, width, ph) then
 			if name == "quests" then onCards = true end

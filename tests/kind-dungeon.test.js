@@ -640,3 +640,46 @@ emit(look())
 		assert.equal(v.ground, true, 'every card keeps its ground');
 	}
 });
+
+// While Atlas carries the quests on its card, the tracker anchor draws nothing of its own (its head: the dungeon's
+// icon and name). With Only what's left on and nothing left, the quests part empties: its card goes with it and
+// the tracker's head comes back; a card left behind had the head drawn over its heading.
+test('Atlas: the tracker draws no title or icon over the quests card, and an emptied quests part takes its card away', () => {
+	const [full, compact, empty] = run(`
+Polestar.Set("ui.layout", "atlas")
+Polestar.Set("ui.shown", false)
+local T = Polestar.UI.DungeonTracker
+T.ShowSample()
+stub.advance(0.5)
+local F = _G.PolestarDungeonTracker
+local function look()
+	local head, text = nil, false
+	for _, c in ipairs({ F:GetChildren() }) do
+		if rawget(c, "Name") and rawget(c, "Icon") then head = c end
+		if rawget(c, "Label") then text = c.Label:IsShown() or c.Right:IsShown() end
+	end
+	local quests = false
+	for _, c in ipairs({ _G.PolestarAtlasDungeonCards:GetChildren() }) do
+		if c:IsShown() and c.Head and (c.Head:GetText() or ""):upper():find("QUESTS") then quests = true end
+	end
+	return { head = head:IsShown(), text = text, quests = quests }
+end
+emit(look())
+Polestar.Set("trackers.dungeon.compact", true)
+stub.advance(0.5)
+emit(look())
+for _, q in ipairs(T.SAMPLE.quests) do
+	q.done = true
+	for _, o in ipairs(q.objectives) do o.done, o.cur = true, o.max end
+end
+T.Refresh(); stub.advance(0.5)
+emit(look())
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/AtlasDungeon.lua', 'Layouts/Atlas/Atlas.lua'] }] });
+	for (const [v, what] of [[full, 'the run'], [compact, "only what's left"]]) {
+		assert.equal(v.quests, true, `${what}: the quests stand on their card`);
+		assert.equal(v.head, false, `${what}: no title or icon of the tracker over the card`);
+		assert.equal(v.text, false, `${what}: no heading or count of the tracker's own over the card`);
+	}
+	assert.equal(empty.quests, false, 'nothing left: the quests card goes');
+	assert.equal(empty.head, true, "nothing left: the tracker's own head names the dungeon");
+});

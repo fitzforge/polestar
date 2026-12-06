@@ -143,6 +143,15 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		if not ORDER[name] then return nil end
 		local tracker = trackerOf(part)
 		if not tracker then return nil end
+		-- An emptied part (hidden: nothing left in it): its card goes, and the tracker's head comes back.
+		if not part:IsShown() then
+			local h = holders[tracker]
+			if h and h.placed[name] then
+				h.placed[name] = nil
+				stackCards(h)
+			end
+			return nil
+		end
 		local h = holderOf(tracker)
 		local c = cardOf(h, name, tracker)
 		local DT = P.UI and P.UI.DungeonTracker
