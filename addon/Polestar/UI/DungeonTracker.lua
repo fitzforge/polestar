@@ -396,8 +396,14 @@ local function paint(m, force)
 		deferred = true
 		return
 	end
-	-- Its parts on cards of a layout's own (Atlas): the cards carry the dungeon, the frame is only their anchor.
-	frame:SetHeight(frame.psHeadless and 1 or max(HEAD, h))
+	-- Its parts on cards of a layout's own (Atlas): the cards carry the dungeon, the frame is only their anchor,
+	-- and bare: a skin's frame one pixel high would stand its corners over the cards.
+	local bare = frame.psHeadless or nil
+	if frame.psBare ~= bare then
+		frame.psBare = bare
+		Theme.Repaint(frame)
+	end
+	frame:SetHeight(bare and 1 or max(HEAD, h))
 end
 
 local function buildFrame()

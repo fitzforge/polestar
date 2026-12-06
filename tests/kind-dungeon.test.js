@@ -572,3 +572,39 @@ emit({ registered = ok and true or false, asked = table.concat(asked, ","), show
 	assert.equal(out.shown, true);
 	assert.equal(out.failed, false);
 });
+
+// A layout that puts the quests on a card of its own (Atlas) leaves the floating tracker a one-pixel anchor: its
+// frame goes bare, the player's own border too, so no skin's corners stand over the cards; without it, the frame.
+test('the tracker is a bare anchor while a layout carries its quests on a card', () => {
+	const [plain, onCard] = run(`
+Polestar.Theme.RegisterSkin("cards", { name = "Cards", addon = "Test_Cards", api = 2, base = "polestar",
+	hooks = { trackerPlace = function(name) return name == "quests" end } })
+Polestar.Set("trackers.dungeon.borderSize", 2)
+Polestar.Set("ui.shown", false)
+local T = Polestar.UI.DungeonTracker
+local F
+local function look()
+	local border = false
+	for _, e in ipairs(F.psBorder or {}) do border = border or e:IsShown() end
+	return { shown = F:IsShown(), height = math.floor(F:GetHeight() + 0.5), bg = F.psSkin.bg:IsShown(), border = border }
+end
+T.ShowSample()
+stub.advance(0.5)
+F = _G.PolestarDungeonTracker
+emit(look())
+T.HideSample()
+Polestar.Set("ui.skin", "cards")
+stub.advance(0.3)
+T.ShowSample()
+stub.advance(0.5)
+emit(look())
+`);
+	assert.equal(plain.shown, true);
+	assert.ok(plain.height > 1, 'its own parts: the frame holds them');
+	assert.equal(plain.bg, true, 'its own parts: the skin paints the frame');
+	assert.equal(plain.border, true, "its own parts: the player's border");
+	assert.equal(onCard.shown, true);
+	assert.equal(onCard.height, 1, 'quests on a card: the frame is only their anchor');
+	assert.equal(onCard.bg, false, 'quests on a card: no ground');
+	assert.equal(onCard.border, false, 'quests on a card: no border');
+});
