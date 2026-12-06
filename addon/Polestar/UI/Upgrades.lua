@@ -63,6 +63,7 @@ local function rowEnter(self)
 	if not (u and u.link and GameTooltip) then return end
 	GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 	if GameTooltip.SetHyperlink then GameTooltip:SetHyperlink(u.link) end
+	if Theme.TipDots then Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end
 
