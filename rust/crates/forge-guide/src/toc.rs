@@ -275,6 +275,21 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 			"供皮膚作者參考的 Polestar 範例皮膚（Moonlit）。不屬於 Polestar 的發行版本。",
 		],
 	),
+	(
+		"Polestar_trTR",
+		["Polestar - Türkisch", "Polestar - turco", "Polestar - turco", "Polestar - turc", "Polestar - 터키어", "Polestar - turco", "Polestar - турецкий", "Polestar - 土耳其语", "Polestar - 土耳其語"],
+		[
+			"Oberfläche und Guide-Texte für Polestar. Sprache: Türkisch. Es gibt keinen türkischen Client: wird mit Polestars Spracheinstellung gewählt, die Spielnamen bleiben die des Clients.",
+			"Interfaz y textos de las guías de Polestar. Idioma: turco. No hay cliente en turco: se elige con el ajuste de idioma de Polestar y los nombres del juego siguen los del cliente.",
+			"Interfaz y textos de las guías de Polestar. Idioma: turco. No hay cliente en turco: se elige con el ajuste de idioma de Polestar y los nombres del juego siguen los del cliente.",
+			"Interface et textes des guides de Polestar. Langue : turc. Il n'y a pas de client turc : se choisit avec le réglage de langue de Polestar, les noms du jeu restent ceux du client.",
+			"Polestar 인터페이스와 가이드 텍스트. 언어: 터키어. 터키어 클라이언트가 없으므로 Polestar의 언어 설정에서 선택하며, 게임 이름은 클라이언트의 이름을 따릅니다.",
+			"Interface e textos dos guias do Polestar. Idioma: turco. Não há cliente em turco: escolhido na configuração de idioma do Polestar; os nomes do jogo continuam os do cliente.",
+			"Интерфейс и тексты гайдов Polestar. Язык: турецкий. Турецкого клиента нет: выбирается в настройке языка Polestar, названия из игры остаются как в клиенте.",
+			"Polestar 的界面和指南文本。语言：土耳其语。没有土耳其语客户端：在 Polestar 的语言设置中选择，游戏名称保持客户端的名称。",
+			"Polestar 的介面與指南文字。語言：土耳其語。沒有土耳其語用戶端：在 Polestar 的語言設定中選擇，遊戲名稱保持用戶端的名稱。",
+		],
+	),
 ];
 
 /// The per-language folders: (prefix, [(title, notes)] in LOCALE_CODES order), %1 the locale code, %2 the

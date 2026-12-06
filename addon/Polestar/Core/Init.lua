@@ -169,7 +169,10 @@ end
 -- s in capitals as the client's languages write them. Lua's upper() knows
 -- ASCII alone ("Jäger" -> "JäGER", "Охотник" stays as it is): the small
 -- letters of Latin-1, Latin Extended-A and Cyrillic, two bytes in UTF-8, are
--- raised here too (ß and the rest keep their form).
+-- raised here too (ß and the rest keep their form). In Turkish (Polestar
+-- showing trTR) the dotted and dotless i keep their own capitals: i -> İ,
+-- ı -> I ("bilgi ışık" -> "BİLGİ IŞIK"); not in a text holding a texture,
+-- atlas or link escape, whose paths must stay as they are.
 local function upperChar(a, b)
 	local cp = (a:byte() % 32) * 64 + (b:byte() % 64)
 	local up = cp
@@ -187,8 +190,16 @@ local function upperChar(a, b)
 	if up == cp then return a .. b end
 	return string.char(0xC0 + math.floor(up / 64), 0x80 + up % 64)
 end
+local function turkish()
+	local N = ns.Names
+	return N and N.Language and N.Language() == "trTR"
+end
 function ns.Upper(s)
-	return (tostring(s or ""):upper():gsub("([\192-\223])([\128-\191])", upperChar))
+	s = tostring(s or "")
+	if turkish() and not s:find("|[TAH]") then
+		s = s:gsub("i", "\196\176"):gsub("\196\177", "I")
+	end
+	return (s:upper():gsub("([\192-\223])([\128-\191])", upperChar))
 end
 
 -- The interface's translations made with AI (tools/lib/i18n/locales.js,
