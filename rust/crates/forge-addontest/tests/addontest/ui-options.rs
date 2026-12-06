@@ -3175,7 +3175,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 		emit({ page = { c.page.name, c.page.key }, help = c.help, labels = labels, values = values, before = before, asked = asked, again = again,
 			dialog = dialog, shown = shown, reset = { PolestarLanguage == nil, Polestar.Language.Get() }, reloads = reloads })"#);
 	assert_eq!(out["page"], json!(["General", "language"]));
-	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"]));
+	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "trTR", "zhCN", "zhTW"]));
 	assert_eq!(
 		out["labels"],
 		json!([
@@ -3188,6 +3188,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 			"Korean",
 			"Portuguese (Brazil)",
 			"Russian",
+			"Turkish",
 			"Simplified Chinese",
 			"Traditional Chinese"
 		])
