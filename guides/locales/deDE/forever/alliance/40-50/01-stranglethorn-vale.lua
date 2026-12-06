@@ -200,7 +200,7 @@ return {
 	["{npc:2624} swims off the north-west coast, on the northern loop"] = "{npc:2624} schwimmt vor der Nordwestküste, auf der nördlichen Runde",
 
 	-- Step 36: Booty Bay
-	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Mistvale-Innereien",
+	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Du hast das beim früheren Besuch hier auf der Route verpasst: Nimm es jetzt, bevor du zum Blutsegel-Lager kommst. Seine Gorillas leben auf den Hügeln direkt über dem Lager.",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "„Sea Wolf“ MacKinley, im obersten Stockwerk",
 
 	-- Step 37: Bloodsail pirates: kill these as you meet them
