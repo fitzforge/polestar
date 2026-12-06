@@ -23,6 +23,8 @@ rustc-hash.workspace = true
 libc = "0.2"
 
 [dev-dependencies]
+# Polestar Diagnostics' report of a session (tests/addontest/diagnostics.rs).
+forge-diag = { path = "../forge-diag" }
 # The release smoke test (tests/addontest/release.rs): which addons a release ships.
 forge-release = { path = "../forge-release" }
 # The walking-map tests read the packed blocks (tests/addontest/nav-maps.rs).

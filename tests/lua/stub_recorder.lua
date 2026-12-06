@@ -15,7 +15,6 @@
 --   stub.setGroup(members, raid)  the other members (0 solo), fires GROUP_ROSTER_UPDATE
 --   stub.uiError(errorType, message)  UI_ERROR_MESSAGE (names: stub.world.gameMessages)
 --   stub.failQuest(q)          C_QuestLog.IsFailed turns true, fires quest log events
---   stub.serialize(value)      -> Lua source for a SavedVariables round trip
 --   stub.secret()              -> a value issecretvalue() reports as secret
 
 local W = {
@@ -831,45 +830,6 @@ function C_MajorFactions.GetRenownRewardsForLevel(id, level)
 		if l.level == level then return l.rewards or {} end
 	end
 	return {}
-end
-
----------------------------------------------------------------------------
--- SavedVariables round trip
----------------------------------------------------------------------------
-
-local function serialize(v, out)
-	local t = type(v)
-	if t == "table" then
-		out[#out + 1] = "{"
-		local keys = {}
-		for k in pairs(v) do keys[#keys + 1] = k end
-		table.sort(keys, function(a, b)
-			if type(a) == type(b) then return a < b end
-			return type(a) == "number"
-		end)
-		for _, k in ipairs(keys) do
-			out[#out + 1] = "["
-			serialize(k, out)
-			out[#out + 1] = "]="
-			serialize(v[k], out)
-			out[#out + 1] = ","
-		end
-		out[#out + 1] = "}"
-	elseif t == "string" then
-		out[#out + 1] = ("%q"):format(v)
-	elseif t == "number" then
-		out[#out + 1] = ("%.17g"):format(v)
-	elseif t == "boolean" then
-		out[#out + 1] = tostring(v)
-	else
-		out[#out + 1] = "nil"
-	end
-end
-
-function stub.serialize(v)
-	local out = {}
-	serialize(v, out)
-	return table.concat(out)
 end
 
 -- The records of a chunk's text: { { kind, dt, field, ... }, ... } (fields as strings).
