@@ -39,10 +39,14 @@ for _, k in ipairs({ "forever", "blizzard", "classic" }) do
 	METRICS[k] = GAME_METRICS
 	I.SKIN_ROLES[k] = GAME_ROLES
 end
+-- GameSkins.panel draws common-dropdown-bg 8px above the card's top edge in
+-- forever/blizzard (top border sits ~1-4px above y = 0) and a thicker tooltip
+-- rope edge in classic; legendEdge/legendEdgeY tell W.LegendHeader where to
+-- break the card's top border (#4312).
 METRICS.forever = setmetatable({ guidePad = 18, guideLitInset = 10, guideRowPad = 4, guideCheckIn = 10, guideCheckMiddle = true, guideTabs = 30,
-	guideTabInset = 5 }, { __index = GAME_METRICS })
-METRICS.blizzard = setmetatable({ guideTabClosePad = 22 }, { __index = GAME_METRICS })
-METRICS.classic = setmetatable({ guideTabCloseRest = 1 }, { __index = GAME_METRICS })
+	guideTabInset = 5, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
+METRICS.blizzard = setmetatable({ guideTabClosePad = 22, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
+METRICS.classic = setmetatable({ guideTabCloseRest = 1, legendEdge = 8, legendEdgeY = 2 }, { __index = GAME_METRICS })
 
 -- Each game look's waypoint arrow and map pins: its dart and the medallion
 -- under the map pins' glyphs (while the map icons follow the skin), mostly

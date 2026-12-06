@@ -897,6 +897,41 @@ fn a_walk_measure_deferred_in_combat_starts_with_the_current_policy_and_goal_flo
 	assert_eq!(out, json!([true, 1, "Horde", 27, 30]));
 }
 
+// Next clicked again and again (or hand-ins one after another): each new target cut the running measure short and
+// started its own batch, a few slices each, thrown away at the next click. A target that cuts a measure short now
+// waits until the targets have held still Walk.measureQuiet seconds; the plan keeps its estimates meanwhile, and only
+// the last target is measured. A target that cuts nothing short is measured at once, as before.
+#[test]
+fn targets_changing_fast_measure_only_the_last_one_and_a_single_target_at_once() {
+	let out = run(r#"
+		local W = N.walk
+		local places = { { wx = 0, wy = 0, start = true }, { wx = 50, wy = 0 } }
+		local asks, cancels, done = {}, 0, nil
+		N.Path = { FindMany = function(_, from, _, cb) asks[#asks + 1], done = from.x, cb return {} end, Cancel = function() cancels = cancels + 1 end }
+		local function click(wx)
+			target(wx, 0)
+			local c, gx, gy = N.GetTargetWorld()
+			W.Measure(c, gx, gy, false, places)
+			return gx
+		end
+		click(600)
+		local single = #asks
+		local last
+		for i = 1, 4 do
+			stub.advance(0.1)
+			last = click(600 + i * 100)
+		end
+		local during = #asks
+		stub.advance(0.6)
+		local after = #asks
+		-- The last one's measure lands; the next click cuts nothing short and is measured at once.
+		stub.advance(2)
+		done({ 50, 40 }, nil, { yards = { 50, 40 } })
+		click(2000)
+		emit({ single, during, after, asks[after] == last, cancels, #asks - after })"#);
+	assert_eq!(out, json!([1, 1, 2, true, 1, 1]), "one batch for the first target, none while the targets change, one for the last");
+}
+
 #[test]
 fn an_empty_walking_batch_is_not_a_refusal_and_does_not_ask_or_replan_again() {
 	let out = run(r#"
@@ -2956,6 +2991,28 @@ fn a_step_aheads_number_draws_over_the_arrows_target_at_the_same_place_4127() {
 	assert!(num(&o["nav.upcoming"]) > num(&o["nav.target"]), "world map: the number draws after the target: {out}");
 	assert!(l["nav.target"].is_number() && l["nav.upcoming"].is_number(), "both on the minimap: {out}");
 	assert!(num(&l["nav.upcoming"]) > num(&l["nav.target"]), "minimap: the number's frame level is over the target's: {out}");
+}
+
+// #2993 (imp): the arrow's target at the place of a travel route's stop (the flight master by the target) showed two pin
+// glyphs on one medallion. Every world-map pin was at one frame level, so which glyph and medallion won where two pins
+// met was the game's to say. A frame level a priority now, as the minimap's: the pin of a higher priority is a level
+// over every lower one, pins of one priority share a level.
+#[test]
+fn world_map_pins_stack_a_frame_level_a_priority_so_the_target_covers_the_route_stop_2993() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local at = function(priority) return { map = m, x = x, y = y, icon = "map:stop", priority = priority } end
+		Pins.SetLayer("test.stop", { at(50) }, { world = true })
+		Pins.SetLayer("test.other", { at(50) }, { world = true })
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local level = {}
+		for _, f in ipairs(Pins.GetWorldFrames()) do level[f.data.layer.name] = f:GetFrameLevel() end
+		emit(level)"#);
+	assert!(out["test.stop"].is_number() && out["nav.target"].is_number(), "both on the world map: {out}");
+	assert!(num(&out["nav.target"]) > num(&out["test.stop"]), "the target's frame is over the route stop's: {out}");
+	assert_eq!(out["test.stop"], out["test.other"], "pins of one priority share a level: {out}");
 }
 
 // #3631 (imp): While you're here handed in step 90's quest while the guide was at step 86, and step 90's numbered

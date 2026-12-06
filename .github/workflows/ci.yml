@@ -98,7 +98,10 @@ jobs:
       - name: Forge cache key
         id: forgekey
         if: steps.lane.outputs.lane != 'docs' && steps.lane.outputs.lane != 'bot'
-        run: echo "key=forge-quick-${{ runner.os }}-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git rev-parse HEAD:rust)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=forge-quick-${{ runner.os }}-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Forge (cache)
         id: forgecache

@@ -33,13 +33,15 @@
 //   [!]indoors                                the character is indoors (a cave, a mine, a building)
 //   [!]spec <spell>                           the character knows that profession specialisation, or knows
 //                                             none of its choice and picked it in the guide window (SPECS)
-// value = { k, neg?, op?, n?, frac?, q?, item?, spell?, name?, label?, faction?, standing?, points? }; `q` is a list for onquest.
+//   [!]way <key>                              the player picked that way of the guide's choice (a `way` goal's
+//                                             row): kept per character and guide
+// value = { k, neg?, op?, n?, frac?, q?, item?, spell?, name?, label?, faction?, standing?, points?, way? }; `q` is a list for onquest.
 
 const { levelPoint } = require('../game/xp');
 const { readMoney } = require('./money');
 
 const INT_RE = /^\d+$/;
-const KINDS = ['level', 'money', 'onquest', 'complete', 'turnedin', 'available', 'has', 'upgrade', 'zone', 'subzone', 'bound', 'dungeon', 'done', 'skill', 'cooldown', 'group', 'knows', 'taxi', 'rep', 'buff', 'equipped', 'indoors', 'spec'];
+const KINDS = ['level', 'money', 'onquest', 'complete', 'turnedin', 'available', 'has', 'upgrade', 'zone', 'subzone', 'bound', 'dungeon', 'done', 'skill', 'cooldown', 'group', 'knows', 'taxi', 'rep', 'buff', 'equipped', 'indoors', 'spec', 'way'];
 // Profession specialisations, each a list of the spells a character learns one of, with the client's names
 // (SpellName, build 1.60.1.70532): the `spec` goal and predicate (docs/GUIDE_FORMAT.md, "Specialisations").
 const SPECS = [
@@ -72,9 +74,11 @@ function readStandingText(text) {
 }
 // A step label, as parse.js reads `label <name>`.
 const LABEL_RE = /^[A-Za-z0-9_-]+$/;
+// A way of a guide's choice, as the `way` goal and predicate name it ("meat", "fish-auction").
+const WAY_RE = /^[a-z][a-z0-9-]*$/;
 const QUEST_ONE = new Set(['complete', 'turnedin', 'available', 'group']);
 const PLACE = new Set(['zone', 'subzone', 'bound']);
-const USAGE = `predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone "<Name>", [!]subzone "<Name>", [!]bound "<Location>", [!]dungeon "<Name>", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi "<Flight point>", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors, [!]spec <spell>`;
+const USAGE = `predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone "<Name>", [!]subzone "<Name>", [!]bound "<Location>", [!]dungeon "<Name>", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi "<Flight point>", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors, [!]spec <spell>, [!]way <key>`;
 
 // A name written quoted or bare: `"Razor Hill"` or `Razor Hill`.
 function nameOf(text) {
@@ -167,6 +171,11 @@ function parseWhen(rest) {
 		value.spell = Number(args);
 		return { value };
 	}
+	if (kind === 'way') {
+		if (!WAY_RE.test(args)) return { error: '`way` needs the key of one of the guide\'s ways: way <key>' };
+		value.way = args;
+		return { value };
+	}
 	if (kind === 'indoors') {
 		if (args) return { error: '`indoors` takes nothing after it' };
 		return { value };
@@ -213,4 +222,4 @@ function levelRange(p) {
 	return [p.n, 60];
 }
 
-module.exports = { STANDINGS, readStandingText, parseWhen, levelRange, PLACE, KINDS, SPECS, specList };
+module.exports = { STANDINGS, readStandingText, parseWhen, levelRange, PLACE, KINDS, SPECS, specList, WAY_RE };
