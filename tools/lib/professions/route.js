@@ -1225,7 +1225,7 @@ function routeGuide(name, data, opts = {}) {
 				taughtAt.set(r.spell, { sec: sectionNo(), skill: from, lines });
 			}
 		});
-		const before = { learned: new Set(learned), done: new Set(done), maybe: new Set(maybe), stock: new Map(stock), bought: new Set(bought), level };
+		const before = { learned: new Set(learned), done: new Set(done), maybe: new Set(maybe), stock: new Map(stock), bought: new Map(bought), level };
 		// The ways of the route's choice: what each learned and bought; after the fork, what all of them did.
 		const picks = [];
 		const reset = (to, s) => {
@@ -1254,7 +1254,7 @@ function routeGuide(name, data, opts = {}) {
 				curWay = `${forks}:${i}`;
 				runList(sec, w.route);
 				doneSets.push(new Set(done));
-				picks.push({ learned: new Set(learned), bought: new Set(bought) });
+				picks.push({ learned: new Set(learned), bought: new Map(bought) });
 				if (i === 0) after = { learned: new Set(learned), stock: new Map(stock), level };
 				return;
 			}
@@ -1293,7 +1293,7 @@ function routeGuide(name, data, opts = {}) {
 		level = after.level;
 		if (picks.length) {
 			reset(learned, [...picks[0].learned].filter((x) => picks.every((p) => p.learned.has(x))));
-			reset(bought, [...picks[0].bought].filter((x) => picks.every((p) => p.bought.has(x))));
+			reset(bought, [...picks[0].bought].filter(([item, section]) => picks.every((p) => p.bought.get(item) === section)));
 		}
 		lastSection = null;
 	}
