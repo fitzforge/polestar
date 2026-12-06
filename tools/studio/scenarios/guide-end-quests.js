@@ -12,8 +12,7 @@
 // never uses, Tharil'zun (19) and A Grim Task (304). The shot reads the
 // guide as finished (no live step), as the engine does at its end. Shots:
 // <look>-card, <look>-popup, <look>-offroute, <look>-end (studio
-// guide-end-quests/hearth-card ...), and <look>-left: the same window for a
-// last step done early with two steps left (GUIDE_STEPS_LEFT, #3517).
+// guide-end-quests/hearth-card ...).
 
 const skins = require('./skins');
 
@@ -45,10 +44,7 @@ studio.clearHeadsUps()
 Polestar.UI.GuideFrame.Render()
 stub.advance(0.5)`;
 
-const POPUP = `Polestar.UI.GuideEnd.Show({ guideId = ${JSON.stringify(GUIDE)}, next = Polestar.Engine.GetGuide().next, undone = 0 })
-stub.advance(1)`;
-
-const LEFT = `Polestar.UI.GuideEnd.Show({ guideId = ${JSON.stringify(GUIDE)}, left = 2, live = 37, next = Polestar.Engine.GetGuide().next })
+const POPUP = `Polestar.UI.GuideEnd.Show({ guideId = ${JSON.stringify(GUIDE)}, next = Polestar.Engine.GetGuide().next })
 stub.advance(1)`;
 
 const LIST = (mode) => `Polestar.UI.ShowQuestRoom(${JSON.stringify(mode)}, ${JSON.stringify(GUIDE)})
@@ -59,7 +55,6 @@ for (const [name, [id, folder, variant]] of Object.entries(LOOKS)) {
 	const base = `${skins.pick(id, folder, variant)}\n${SETUP}`;
 	shots[`${name}-card`] = { title: `${name}: the end card, the two quest lines under "Up next"`, lua: base };
 	shots[`${name}-popup`] = { title: `${name}: the guide-end window, carried and not part of the route`, capture: ['PolestarGuideEnd'], lua: `${base}\n${POPUP}` };
-	shots[`${name}-left`] = { title: `${name}: the last step done early, two steps left`, capture: ['PolestarGuideEnd'], lua: `${base}\n${LEFT}` };
 	shots[`${name}-offroute`] = { title: `${name}: "Not part of your route", each with Abandon`, capture: ['PolestarQuestRoom'], lua: `${base}\n${LIST('offroute')}` };
 	shots[`${name}-end`] = { title: `${name}: "Quests in your log": carried on, each with its guide, then not part of your route`, capture: ['PolestarQuestRoom'], lua: `${base}\n${LIST('end')}` };
 }
