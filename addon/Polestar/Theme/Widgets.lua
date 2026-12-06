@@ -3138,10 +3138,14 @@ function W.LayoutCompact(row, width)
 	row:SetWidth(width)
 	local h = row.psCompactH or COMPACT_H
 	local _, past = columnsAt(row, 0)
-	local labelW = min(BESIDE.COL, width - 2 * HALF_PAD - BESIDE.GAP - past)
+	-- An indented child row starts `psIndent` further right in its column
+	-- (#4312): trim its label column by the same amount so its slider or
+	-- control lines up with the unindented rows above and below it.
+	local indent = rawget(row, "psIndent") or 0
+	local labelW = min(BESIDE.COL - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
 	local info = rawget(row, "Info")
 	local lw
-	if row.psAligned and labelW >= BESIDE.MIN then
+	if row.psAligned and labelW >= 1 and labelW + indent >= BESIDE.MIN then
 		layoutBeside(row, width, labelW)
 		lw = labelW
 	else

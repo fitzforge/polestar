@@ -110,7 +110,12 @@ ns.RegisterCommand("prev", function()
 end, L["Look at the step before"])
 
 ns.RegisterCommand("skip", function()
-	if needGuide() and not Engine.Skip() then ns.Print(L["Nothing to skip: the guide has no step open."]) end
+	if not needGuide() then return end
+	-- Through the window's skip, which asks first before a grind that leaves you behind (#4948).
+	local GF = ns.UI and ns.UI.GuideFrame
+	local done
+	if GF and GF.SkipStep then done = GF.SkipStep() else done = Engine.Skip() end
+	if not done then ns.Print(L["Nothing to skip: the guide has no step open."]) end
 end, L["Skip the step shown, for good (the window offers the undo)"])
 
 ns.RegisterCommand("reset", function()
@@ -155,6 +160,11 @@ ns.RegisterCommand("status", function()
 			local mark = goal.status == "done" and "|cff4fd1c5[x]|r " or "[ ] "
 			local progress = goal.progress and (" (%d/%d)"):format(goal.progress.cur, goal.progress.max) or ""
 			DEFAULT_CHAT_FRAME:AddMessage("  " .. mark .. goal.text .. progress)
+			if goal.progress and goal.objectiveLines and #goal.objectiveLines > 1 then
+				for _, o in ipairs(goal.objectiveLines) do
+					DEFAULT_CHAT_FRAME:AddMessage(("      %s (%d/%d)"):format(o.text, o.cur, o.max))
+				end
+			end
 		end
 	end
 end, L["Show the current guide and step"], true)

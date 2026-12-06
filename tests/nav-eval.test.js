@@ -391,13 +391,16 @@ test('walls: a drawn piece on joined ground crosses no wall; across surfaces the
 	const columns = [[{ z: 0 }], [{ z: 0 }], [{ z: 0 }, { z: 1 }], [{ z: 0 }, { z: 2, wmo: true }], [{ z: 0 }]];
 	const joins = [[0, 1], [1, 2], [2, 4], [4, 6], [1, 3], [3, 4]];
 	const g = fakeGrid(columns, joins);
-	assert.deepEqual(tight(g, [1, 0, 0], [9, 0, 0]), { walls: 0, modelWalls: 0, voids: 0, at: null, modelAt: null });
+	assert.deepEqual(tight(g, [1, 0, 0], [9, 0, 0]), { walls: 0, modelWalls: 0, opened: 0, voids: 0, at: null, modelAt: null });
 	assert.equal(tight(g, [1, 0, 0], [5, 0, 1]).walls, 0, 'onto the tread: joined');
 	const wall = tight(g, [5, 0, 1.5], [7, 0, 2]);
 	assert.equal(wall.walls, 1, 'onto the model floor: not joined');
 	assert.equal(wall.modelWalls, 1);
 	assert.deepEqual(wall.at.slice(2), [2]);
 	assert.equal(tight(g, [1, 0, 30], [9, 0, 30]).voids, 5, '30 yd above every surface: void, never a wall');
+	// where players go in and out (a recorded door) the same step is a doorway the grid closes, not a wall
+	const door = tight(g, [5, 0, 1.5], [7, 0, 2], () => true);
+	assert.deepEqual([door.walls, door.modelWalls, door.opened], [0, 0, 1]);
 });
 
 test('compare: A10 and A11 fail when a route found in both draws more segments through a wall or enters a building through one, and list it', () => {
