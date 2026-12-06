@@ -30,9 +30,10 @@ on:
 permissions:
   contents: read
 
+# As ci.yml: a newer push to a pull request or to next replaces the older run.
 concurrency:
   group: forge-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/next' }}
 
 env:
   CARGO_TERM_COLOR: always

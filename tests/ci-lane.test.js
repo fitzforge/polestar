@@ -293,9 +293,26 @@ test('every pull request workflow cancels its run for the same pull request when
 		const group = /^concurrency:\n {2}group: (.*)\n {2}cancel-in-progress: (.*)$/m.exec(text);
 		assert.ok(group, `${f}: a workflow-level concurrency group with cancel-in-progress`);
 		assert.match(group[1], /github\.ref|pull_request\.number/, `${f}: one group per pull request`);
-		assert.ok(["true", "${{ github.event_name == 'pull_request' }}"].includes(group[2]), `${f}: cancel-in-progress for pull requests (${group[2]})`);
+		assert.ok(["true", "${{ github.event_name == 'pull_request' }}", "${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/next' }}"].includes(group[2]), `${f}: cancel-in-progress for pull requests (${group[2]})`);
 	}
 	assert.ok(seen.includes('ci.yml') && seen.includes('forge.yml') && seen.includes('pr-base.yml'), seen.join(', '));
+});
+
+// The runs the merge train waits on (CI's Tests, Forge's jobs) for next's newest commit: a newer push to next cancels
+// the older run, so the last commit of a batch starts at once instead of after its first merge's whole run. Pushes to
+// main still run to the end.
+test("a newer push to next cancels CI's and Forge's older run; main's run to the end", () => {
+	for (const f of ['ci.yml', 'forge.yml']) {
+		const [, group, cancel] = /^concurrency:\n {2}group: (.*)\n {2}cancel-in-progress: (.*)$/m.exec(workflow(f));
+		assert.match(group, /\$\{\{ github\.ref \}\}/, `${f}: one group per branch`);
+		const expr = /^\$\{\{ (.*) \}\}$/.exec(cancel)[1];
+		const cancels = (event_name, ref) => expr.split(' || ').some((term) => (term === "github.event_name == 'pull_request'" && event_name === 'pull_request') || (term === "github.ref == 'refs/heads/next'" && ref === 'refs/heads/next'));
+		assert.ok(expr.split(' || ').every((term) => ["github.event_name == 'pull_request'", "github.ref == 'refs/heads/next'"].includes(term)), `${f}: ${expr}`);
+		assert.equal(cancels('push', 'refs/heads/next'), true, `${f}: next`);
+		assert.equal(cancels('pull_request', 'refs/pull/1/merge'), true, `${f}: a pull request`);
+		assert.equal(cancels('push', 'refs/heads/main'), false, `${f}: main`);
+		assert.equal(cancels('push', 'refs/tags/forge-v1.0.0'), false, `${f}: a tag`);
+	}
 });
 
 // The checks next requires (docs/RELEASING.md, "Branch rules"), by the workflow that reports each for a merge group.
