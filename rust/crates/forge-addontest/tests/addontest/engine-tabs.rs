@@ -218,26 +218,31 @@ fn nil_savedvariables_reopen_one_suggested_tab() {
 }
 
 #[test]
-fn at_most_six_tabs_setguide_replaces_the_active_tab_and_never_duplicates_one() {
+fn tabs_open_past_six_and_setguide_replaces_the_active_tab_without_duplicates() {
 	let out = run(
 		"",
 		None,
 		r#"
 			local opened = {}
-			for i = 1, 6 do opened[i] = E.OpenTab("test/f" .. i) or false end
-			local full = ids()
+			for i = 1, 6 do opened[i] = E.OpenTab("test/f" .. i) end
+			local many = ids()
 			E.SelectTab(2)
 			E.SetGuide("test/warrior")
 			local replaced = ids()
 			E.SetGuide("test/f4")
 			local selected = ids()
-			emit({ opened = opened, full = full, replaced = replaced, selected = selected })
+			E.CloseTab(7)
+			local reopen = E.ReopenClosedTab()
+			emit({ opened = opened, many = many, replaced = replaced, selected = selected, reopen = reopen, final = ids() })
 		"#,
 	);
-	assert_eq!(out["opened"], json!([2, 3, 4, 5, 6, false]));
-	assert_eq!(out["full"], json!({ "tabs": ["test/lvl", "test/f1", "test/f2", "test/f3", "test/f4", "test/f5"], "active": 6 }));
-	assert_eq!(out["replaced"], json!({ "tabs": ["test/lvl", "test/warrior", "test/f2", "test/f3", "test/f4", "test/f5"], "active": 2 }));
-	assert_eq!(out["selected"], json!({ "tabs": ["test/lvl", "test/warrior", "test/f2", "test/f3", "test/f4", "test/f5"], "active": 5 }));
+	assert_eq!(out["opened"], json!([2, 3, 4, 5, 6, 7]));
+	assert_eq!(out["many"], json!({ "tabs": ["test/lvl", "test/f1", "test/f2", "test/f3", "test/f4", "test/f5", "test/f6"], "active": 7 }));
+	let replaced = json!(["test/lvl", "test/warrior", "test/f2", "test/f3", "test/f4", "test/f5", "test/f6"]);
+	assert_eq!(out["replaced"], json!({ "tabs": replaced, "active": 2 }));
+	assert_eq!(out["selected"], json!({ "tabs": replaced, "active": 5 }));
+	assert_eq!(out["reopen"], 7);
+	assert_eq!(out["final"], json!({ "tabs": replaced, "active": 7 }));
 }
 
 #[test]

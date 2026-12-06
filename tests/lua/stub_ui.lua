@@ -382,7 +382,6 @@ function Engine.OpenTab(id, activate)
 			return i
 		end
 	end
-	if #tabs >= 6 then return nil end
 	saveTab()
 	tabs[#tabs + 1] = { id = id, step = 1 }
 	uistub.started[id] = true

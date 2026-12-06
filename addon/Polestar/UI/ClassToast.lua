@@ -1396,7 +1396,7 @@ function CT.Open()
 	if not (m and m.guideId and E and E.OpenTab) then return false end
 	local from = E.GetGuide and E.GetGuide()
 	if not E.OpenTab(m.guideId) then
-		ns.Print(L["Six tabs is the limit. Close one to open another."])
+		ns.Print(L["Could not open a new tab."])
 		return false
 	end
 	if from and from.id ~= m.guideId then

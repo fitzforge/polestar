@@ -9379,9 +9379,6 @@ end
 -- to the tab it found loaded.
 ---------------------------------------------------------------------------
 
-local MAX_TABS = 6
-Engine.MAX_TABS = MAX_TABS
-
 local tabs = {} -- { { guide, current, computed, pin, ... }, ... }
 local activeIndex = 0 -- 0 when no tab is open
 local loaded -- tab whose state is in the locals
@@ -10705,7 +10702,6 @@ end
 local function rememberAbsent(id, at)
 	Own.forgetAbsent(id)
 	absent[#absent + 1] = { id = id, at = at }
-	while #absent > MAX_TABS do table.remove(absent, 1) end
 end
 
 -- Tabs closed (Engine.CloseTab, or a guide loaded over them: SetGuide,
@@ -13152,7 +13148,6 @@ function Engine.OpenTab(id, activate, auto)
 		if activate ~= false then Engine.SelectTab(open) end
 		return open
 	end
-	if #tabs >= MAX_TABS then return nil end
 	local tab = { guide = g, passedUpTo = 0, autoChain = auto and true or false, sawIncomplete = false, placing = GetTime() + PLACE_SECONDS }
 	-- Closed before: back at the step the player was looking at.
 	tab.pin, tab.pinDone = Own.takeClosed(id)
@@ -13252,10 +13247,9 @@ end
 
 -- Reopen a closed tab: guide `id`'s, else the last one closed (of
 -- Engine.ClosedTabs), at its old place, active, at the step the player was
--- looking at. -> index | nil
--- (none closed, or six tabs open).
+-- looking at. -> index | nil when there is no closed tab to restore.
 function Engine.ReopenClosedTab(id)
-	if not ns.IsLoggedIn() or #tabs >= MAX_TABS then return nil end
+	if not ns.IsLoggedIn() then return nil end
 	for _, c in ipairs(Engine.ClosedTabs()) do
 		if id == nil or c.guideId == id then
 			local index = Engine.OpenTab(c.guideId)
@@ -22102,8 +22096,8 @@ local function byPlace(list)
 	return list
 end
 
--- Reopen the saved tabs (registered and shown guides only, no duplicates, at
--- most MAX_TABS); a guide that was absent returns to its old place, and the
+-- Reopen the saved tabs (registered and shown guides only, no duplicates).
+-- A guide that was absent returns to its old place, and the
 -- tabs of guides still absent stay saved. With none open, one tab with
 -- Guides.Suggest(), except at the level cap: a level 60 who closed every
 -- guide chooses for themselves (#3395: Silithus opened after an update). A
@@ -22122,14 +22116,19 @@ ns.OnLogin(function()
 	end
 	local ids, seen, back = {}, {}, {}
 	local function add(id)
-		if type(id) == "string" and not seen[id] and #ids < MAX_TABS and Guides.Get(id) then
+		if type(id) == "string" and not seen[id] and Guides.Get(id) then
 			ids[#ids + 1] = id
 			seen[id] = true
 		end
 	end
 	local list = type(s.tabs) == "table" and s.tabs or {}
 	local absentAt = type(s.absentAt) == "table" and s.absentAt or {}
-	for i = 1, MAX_TABS * 2 do
+	local positions = {}
+	for i in pairs(list) do
+		if type(i) == "number" and i >= 1 and i % 1 == 0 then positions[#positions + 1] = i end
+	end
+	table.sort(positions)
+	for _, i in ipairs(positions) do
 		local id = list[i]
 		-- A guide a cutover retired: its successor in its place (Guides.Successor).
 		local successor = type(id) == "string" and not Guides.Get(id) and Guides.Successor(id)
@@ -22148,11 +22147,7 @@ ns.OnLogin(function()
 		end
 	end
 	for _, b in ipairs(byPlace(back)) do
-		if #ids < MAX_TABS then
-			table.insert(ids, math.min(math.max(b.at, 1), #ids + 1), b.id)
-		else
-			rememberAbsent(b.id, b.at)
-		end
+		table.insert(ids, math.min(math.max(b.at, 1), #ids + 1), b.id)
 	end
 	local saved = s.guide
 	if type(saved) == "string" and not Guides.Get(saved) then saved = Guides.Successor(saved) or saved end
@@ -22249,7 +22244,6 @@ ns.On("PACKS_CHANGED", function()
 	local activeTab = tabs[activeIndex]
 	local opened = false
 	for _, b in ipairs(byPlace(back)) do
-		if #tabs >= MAX_TABS then break end
 		if not tabIndexOf(b.id) then
 			table.insert(tabs, math.min(math.max(b.at, 1), #tabs + 1), restoredTab(Guides.Get(b.id)))
 			opened = true
