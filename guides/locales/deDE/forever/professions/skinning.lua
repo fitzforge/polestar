@@ -15,10 +15,10 @@ return {
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
 	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags; every corpse needs it."] = "Ein Werkzeug: es bleibt in deinen Taschen; jeder Leichnam braucht es.",
+	["A tool: it stays in your bags; every corpse needs it."] = "Ein Werkzeug: Es bleibt in deinen Taschen; jede Leiche braucht es.",
 
 	-- Step 3: Skin beasts of level 1-10 until 50
-	["Skin beasts of level 1-10 until 50"] = "Tiere der Stufe 1-10 bis 50 häuten",
+	["Skin beasts of level 1-10 until 50"] = "Häute Tiere der Stufe 1-10 bis 50",
 	["Starting-area beasts give points all the way to 75."] = "Tiere der Startgebiete geben bis 75 Punkte.",
 
 	-- Step 4: Train Journeyman Skinning
@@ -27,30 +27,30 @@ return {
 	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
-	["Skin beasts of level 1-15 until 75"] = "Tiere der Stufe 1-15 bis 75 häuten",
+	["Skin beasts of level 1-15 until 75"] = "Häute Tiere der Stufe 1-15 bis 75",
 
 	-- Step 6: Skin beasts of level 1-17 until 100
-	["Skin beasts of level 1-17 until 100"] = "Tiere der Stufe 1-17 bis 100 häuten",
-	["Higher beasts become skinnable as the skill rises."] = "Höhere Tiere werden mit steigendem Skill behaut.",
+	["Skin beasts of level 1-17 until 100"] = "Häute Tiere der Stufe 1-17 bis 100",
+	["Higher beasts become skinnable as the skill rises."] = "Mit steigender Fertigkeit lassen sich höherstufige Tiere häuten.",
 
 	-- Step 7: Skin beasts of level 10-20 until 125
-	["Skin beasts of level 10-20 until 125"] = "Tiere der Stufe 10-20 bis 125 häuten",
+	["Skin beasts of level 10-20 until 125"] = "Häute Tiere der Stufe 10-20 bis 125",
 
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
 	["Train Expert {skill:393}"] = "",
-	["Needs skill 125; no points past 150 without it."] = "Braucht Skill 125; ohne ihn keine Punkte über 150.",
+	["Needs skill 125; no points past 150 without it."] = "Braucht Fertigkeit 125; ohne sie keine Punkte über 150.",
 
 	-- Step 9: Skin beasts of level 13-25 until 150
-	["Skin beasts of level 13-25 until 150"] = "Tiere der Stufe 13-25 bis 150 häuten",
+	["Skin beasts of level 13-25 until 150"] = "Häute Tiere der Stufe 13-25 bis 150",
 	["They come back fast."] = "Sie kommen schnell zurück.",
 
 	-- Step 10: Skin beasts of level 16-30 until 175
-	["Skin beasts of level 16-30 until 175"] = "Tiere der Stufe 16-30 bis 175 häuten",
-	["The cave yetis come back fast."] = "Die Höhlen-Yeti kommen schnell zurück.",
+	["Skin beasts of level 16-30 until 175"] = "Häute Tiere der Stufe 16-30 bis 175",
+	["The cave yetis come back fast."] = "Die Höhlenyetis kommen schnell zurück.",
 
 	-- Step 11: Skin beasts of level 18-35 until 200
-	["Skin beasts of level 18-35 until 200"] = "Tiere der Stufe 18-35 bis 200 häuten",
+	["Skin beasts of level 18-35 until 200"] = "Häute Tiere der Stufe 18-35 bis 200",
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
@@ -58,16 +58,16 @@ return {
 	["Needs skill 200; no points past 225 without it."] = "",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
-	["Skin beasts of level 21-40 until 225"] = "Tiere der Stufe 21-40 bis 225 häuten",
+	["Skin beasts of level 21-40 until 225"] = "Häute Tiere der Stufe 21-40 bis 225",
 
 	-- Step 14: Skin beasts of level 35-45 until 250
-	["Skin beasts of level 35-45 until 250"] = "Tiere der Stufe 35-45 bis 250 häuten",
+	["Skin beasts of level 35-45 until 250"] = "Häute Tiere der Stufe 35-45 bis 250",
 
 	-- Step 15: Skin beasts of level 40-50 until 275
-	["Skin beasts of level 40-50 until 275"] = "Tiere der Stufe 40-50 bis 275 häuten",
+	["Skin beasts of level 40-50 until 275"] = "Häute Tiere der Stufe 40-50 bis 275",
 
 	-- Step 16: Skin beasts of level 48-55 until 300
-	["Skin beasts of level 48-55 until 300"] = "Tiere der Stufe 48-55 bis 300 häuten",
+	["Skin beasts of level 48-55 until 300"] = "Häute Tiere der Stufe 48-55 bis 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} (character level 5); the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it."] = "Jeder Lehrer für {skill:393} deiner Fraktion lehrt {skill:393} (Lehrling) (Charakterstufe 5); der Pfeil wählt den nächsten. Kaufe ein {item:7005} bei einem Handwerkswaren- oder Gemischtwarenhändler: Behalte es in deinen Taschen, ohne es kannst du nicht häuten.",

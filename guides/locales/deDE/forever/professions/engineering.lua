@@ -18,7 +18,7 @@ return {
 
 	-- Step 3: Get 56 Rough Stone
 	-- {item:2835} Rough Stone
-	["Get 56 {item:2835}"] = "56 {item:2835} besorgen",
+	["Get 56 {item:2835}"] = "Besorge 56 {item:2835}",
 	-- {spell:3918} Rough Blasting Powder
 	["For 56 {spell:3918}."] = "",
 
@@ -30,7 +30,7 @@ return {
 
 	-- Step 5: Get 34 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Get 34 Copper Bars"] = "34 Kupferstangen besorgen",
+	["Get 34 Copper Bars"] = "Besorge 34 Kupferbarren",
 	-- {item:6219} Arclight Spanner
 	["For 28 Handfuls of Copper Bolts and 1 {item:6219}."] = "",
 
@@ -70,9 +70,9 @@ return {
 
 	-- Step 14: Get 28 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Get 28 Copper Bars"] = "28 Kupferstangen besorgen",
+	["Get 28 Copper Bars"] = "Besorge 28 Kupferbarren",
 	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
-	["For 28 Rough Copper Bombs. The bars, not the ore."] = "Für 28 grobe Kupferbomben. Die Stangen, nicht das Erz.",
+	["For 28 Rough Copper Bombs. The bars, not the ore."] = "Für 28 grobe Kupferbomben. Die Barren, nicht das Erz.",
 
 	-- Step 15: Train Journeyman Engineering
 	-- {skill:202} Engineering
@@ -88,7 +88,7 @@ return {
 
 	-- Step 19: Get 51 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 51 {item:2836}"] = "51 {item:2836} besorgen",
+	["Get 51 {item:2836}"] = "Besorge 51 {item:2836}",
 	-- {spell:3929} Coarse Blasting Powder
 	["For 51 {spell:3929}."] = "",
 
@@ -140,7 +140,7 @@ return {
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Get 50 Bronze Bars"] = "",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
-	["For 25 Bronze Tubes. The bars, not the ore."] = "Für 25 Bronzertuben. Die Stangen, nicht das Erz.",
+	["For 25 Bronze Tubes. The bars, not the ore."] = "Für 25 Bronzeröhren. Die Barren, nicht das Erz.",
 
 	-- Step 30: Learn Bronze Tube
 	-- {spell:3938} Bronze Tube
@@ -178,7 +178,7 @@ return {
 
 	-- Step 38: Get 40 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 40 {item:2838}"] = "40 {item:2838} besorgen",
+	["Get 40 {item:2838}"] = "Besorge 40 {item:2838}",
 	-- {spell:3945} Heavy Blasting Powder
 	["For 40 {spell:3945}."] = "",
 
@@ -190,9 +190,9 @@ return {
 
 	-- Step 40: Get 30 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 30 Bronze Bars"] = "30 Bronzestangen besorgen",
+	["Get 30 Bronze Bars"] = "Besorge 30 Bronzebarren",
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["For 15 Whirring Bronze Gizmos. The bars, not the ore."] = "Für 15 summende Bronzegizmos. Die Stangen, nicht das Erz.",
+	["For 15 Whirring Bronze Gizmos. The bars, not the ore."] = "Für 15 surrende Bronzeapparate. Die Barren, nicht das Erz.",
 
 	-- Step 41: Learn Heavy Blasting Powder
 	["Taught at 125, earlier in the guide."] = "",
@@ -216,7 +216,7 @@ return {
 
 	-- Step 48: Get 30 Bronze Bars
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["For 15 Bronze Frameworks. The bars, not the ore."] = "Für 15 Bronzerahmen. Die Stangen, nicht das Erz.",
+	["For 15 Bronze Frameworks. The bars, not the ore."] = "Für 15 Bronzerahmen. Die Barren, nicht das Erz.",
 
 	-- Step 49: Train Expert Engineering
 	-- {skill:202} Engineering
@@ -254,7 +254,7 @@ return {
 
 	-- Step 57: Get 122 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 122 {item:7912}"] = "122 {item:7912} besorgen",
+	["Get 122 {item:7912}"] = "Besorge 122 {item:7912}",
 	-- {item:10505} Solid Blasting Powder
 	["For 61 {item:10505}."] = "",
 
@@ -285,9 +285,9 @@ return {
 
 	-- Step 63: Get 4 Steel Bars
 	-- plural, as words: Steel Bars = {item:3859} Steel Bar
-	["Get 4 Steel Bars"] = "4 Stahlstangen besorgen",
+	["Get 4 Steel Bars"] = "Besorge 4 Stahlbarren",
 	-- {item:10498} Gyromatic Micro-Adjustor
-	["For 1 {item:10498}. The bars, not the ore."] = "Für 1 {item:10498}. Die Stangen, nicht das Erz.",
+	["For 1 {item:10498}. The bars, not the ore."] = "Für 1 {item:10498}. Die Barren, nicht das Erz.",
 
 	-- Step 64: Learn Gyromatic Micro-Adjustor
 	["Taught at 175, earlier in the guide."] = "Wird bei 175 beigebracht, weiter vorne im Guide.",
@@ -300,9 +300,9 @@ return {
 
 	-- Step 67: Get 3 Iron Bars
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Get 3 Iron Bars"] = "3 Eisenstangen besorgen",
+	["Get 3 Iron Bars"] = "Besorge 3 Eisenbarren",
 	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
-	["For 3 Iron Grenades. The bars, not the ore."] = "Für 3 Eisenhandgranaten. Die Stangen, nicht das Erz.",
+	["For 3 Iron Grenades. The bars, not the ore."] = "Für 3 Eisengranaten. Die Barren, nicht das Erz.",
 
 	-- Step 68: Get 3 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -318,7 +318,7 @@ return {
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 18 Mithril Bars"] = "",
 	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
-	["For 6 Mithril Tubes. The bars, not the ore."] = "Für 6 Mithriltuben. Die Stangen, nicht das Erz.",
+	["For 6 Mithril Tubes. The bars, not the ore."] = "Für 6 Mithrilröhren. Die Barren, nicht das Erz.",
 
 	-- Step 73: Learn Mithril Tube
 	-- {spell:12589} Mithril Tube
@@ -638,9 +638,9 @@ return {
 
 	-- Step 165: Get 21 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 21 Mithril Bars"] = "21 Mithrilstangen besorgen",
+	["Get 21 Mithril Bars"] = "Besorge 21 Mithrilbarren",
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
-	["For 21 Unstable Triggers. The bars, not the ore."] = "Für 21 instabile Auslöser. Die Stangen, nicht das Erz.",
+	["For 21 Unstable Triggers. The bars, not the ore."] = "Für 21 instabile Auslöser. Die Barren, nicht das Erz.",
 
 	-- Step 166: Get 21 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -666,7 +666,7 @@ return {
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 120 Mithril Bars"] = "Besorge 120 Mithrilbarren",
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
-	["For 40 Mithril Casings. The bars, not the ore."] = "Für 40 Mithrilgehäuse. Die Stangen, nicht das Erz.",
+	["For 40 Mithril Casings. The bars, not the ore."] = "Für 40 Mithrilgehäuse. Die Barren, nicht das Erz.",
 
 	-- Step 172: Learn Mithril Casing
 	-- {spell:12599} Mithril Casing
@@ -688,7 +688,7 @@ return {
 
 	-- Step 178: Get 88 Dense Stone
 	-- {item:12365} Dense Stone
-	["Get 88 {item:12365}"] = "88 {item:12365} besorgen",
+	["Get 88 {item:12365}"] = "Besorge 88 {item:12365}",
 	-- {item:15992} Dense Blasting Powder
 	["For 44 {item:15992}."] = "",
 
@@ -704,9 +704,9 @@ return {
 
 	-- Step 181: Get 84 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 84 Thorium Bars"] = "84 Thoriumstangen besorgen",
+	["Get 84 Thorium Bars"] = "Besorge 84 Thoriumbarren",
 	-- plural, as words: Thorium Widgets = {item:15994} Thorium Widget
-	["For 28 Thorium Widgets. The bars, not the ore."] = "Für 28 Thorium-Widgets. Die Stangen, nicht das Erz.",
+	["For 28 Thorium Widgets. The bars, not the ore."] = "Für 28 Thoriumbauteile. Die Barren, nicht das Erz.",
 
 	-- Step 182: Get 28 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -747,9 +747,9 @@ return {
 
 	-- Step 190: Get 28 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 28 Thorium Bars"] = "28 Thoriumstangen besorgen",
+	["Get 28 Thorium Bars"] = "Besorge 28 Thoriumbarren",
 	-- {item:15997} Thorium Shells
-	["For 14 {item:15997}. The bars, not the ore."] = "Für 14 {item:15997}. Die Stangen, nicht das Erz.",
+	["For 14 {item:15997}. The bars, not the ore."] = "Für 14 {item:15997}. Die Barren, nicht das Erz.",
 
 	-- Step 192: Craft 14 Thorium Shells until 300
 	-- {item:15997} Thorium Shells
@@ -757,9 +757,9 @@ return {
 
 	-- Step 193: Get 90 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 90 Thorium Bars"] = "90 Thoriumstangen besorgen",
+	["Get 90 Thorium Bars"] = "Besorge 90 Thoriumbarren",
 	-- plural, as words: Thorium Tubes = {item:16000} Thorium Tube
-	["For 15 Thorium Tubes. The bars, not the ore."] = "Für 15 Thoriumtuben. Die Stangen, nicht das Erz.",
+	["For 15 Thorium Tubes. The bars, not the ore."] = "Für 15 Thoriumröhren. Die Barren, nicht das Erz.",
 
 	-- Step 194: Buy Schematic: Thorium Tube · Xizzer Fizzbolt or Kor'gar
 	-- {item:16047} Schematic: Thorium Tube · {npc:11185} Xizzer Fizzbolt · {npc:260565} Kor'gar

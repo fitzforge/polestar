@@ -54,7 +54,7 @@ return {
 	-- Step 10: Train Expert Herbalism
 	-- {skill:182} Herbalism
 	["Train Expert {skill:182}"] = "",
-	["Needs skill 125; no points past 150 without it."] = "Braucht Skill 125; ohne ihn keine Punkte über 150.",
+	["Needs skill 125; no points past 150 without it."] = "Braucht Fertigkeit 125; ohne sie keine Punkte über 150.",
 
 	-- Step 11: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom and Kingsblood until 150
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {item:3356} Kingsblood
