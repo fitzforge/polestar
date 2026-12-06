@@ -625,9 +625,12 @@ end
 -- in its step works with (the quest database's handed-over items,
 -- QuestDB.HandsOver: the Shrine Bauble Trial of the Lake takes to the Shrine
 -- of Remulos, #2670) -> that accept, so the line waits with its quest as a
--- quest's starting item does (#1531). Nil without the quest database (it
--- loads on demand: read live, remembered per goal once it has answered) or
--- for a goal of no step of the loaded guide.
+-- quest's starting item does (#1531). With no such accept (the quest taken in
+-- an earlier guide), the first later goal of the step whose quest hands the
+-- item over: Felwood's Package of Empty Ooze Containers waits with A Little
+-- Slime Goes a Long Way's jars, taken in Searing Gorge (#5352). Nil without
+-- the quest database (it loads on demand: read live, remembered per goal once
+-- it has answered) or for a goal of no step of the loaded guide.
 Own.usedFor = setmetatable({}, { __mode = "k" })
 function Own.usedBy(goal)
 	if goal.quest or not goal.item or not (goal.t == "collect" or goal.t == "use") or not guide then return nil end
@@ -637,9 +640,18 @@ function Own.usedBy(goal)
 	local s = layoutOf(guide).stepOf[goal]
 	if not (s and Q and Q.IsLoaded()) then return nil end
 	hit = false
+	local after = false
 	for _, a in ipairs(guide.steps[s].goals) do
-		if a == goal then break end
-		if a.t == "accept" and a.quest and Q.HandsOver(a.quest, goal.item) then hit = a end
+		if a == goal then
+			if hit then break end
+			after = true
+		elseif a.quest and Q.HandsOver(a.quest, goal.item) then
+			if not after and a.t == "accept" then hit = a end
+			if after and a.t ~= "accept" and a.t ~= "abandon" then
+				hit = a
+				break
+			end
+		end
 	end
 	Own.usedFor[goal] = hit
 	return hit or nil
