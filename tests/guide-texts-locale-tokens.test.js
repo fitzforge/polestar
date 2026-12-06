@@ -17,6 +17,12 @@ const path = require('node:path');
 const BASE = path.join(__dirname, '..', 'guides', 'locales');
 const ENTRY = /^\t\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",?\s*$/;
 const TOKEN = /\{[a-z]+:\d+\}/g;
+// Small English words that also stand in names and labels ("City of Dalaran",
+// "{npc} in {area}"): a value equal to its key is only an untranslated
+// leftover when the key reads as a sentence beyond these.
+const FUNCTION_WORDS = new Set([
+	'a', 'an', 'and', 'at', 'au', 'aux', 'da', 'das', 'de', 'der', 'des', 'die', 'do', 'du', 'e', 'el', 'en', 'for', 'in', 'la', 'le', 'les', 'mit', 'nach', 'o', 'of', 'on', 'the', 'to', 'um', 'uma', 'und', 'von', 'y',
+]);
 
 function luaFiles(dir) {
 	const out = [];
@@ -90,6 +96,13 @@ test('filled locale guide texts keep the English tokens and line breaks', () => 
 				filled += 1;
 				if (!text.trim()) {
 					violations.push(`${shown}: whitespace-only value in "${key.slice(0, 60)}"`);
+				}
+				if (text === key) {
+					const words = key.replace(/\{[a-z]+:\d+\}/g, '').match(/[A-Za-z]+/g) || [];
+					const content = words.filter((w) => /^[a-z]/.test(w) && !FUNCTION_WORDS.has(w.toLowerCase()));
+					if (words.length >= 4 && content.length >= 2) {
+						violations.push(`${shown}: value is the English key in "${key.slice(0, 60)}"`);
+					}
 				}
 				if (text.includes('\\\\n')) {
 					violations.push(`${shown}: doubled escape in "${key.slice(0, 60)}"`);
@@ -392,22 +405,26 @@ test('no long guide text is shared word-for-word across unrelated locales', () =
 });
 
 // Every locale file starts with a sync-written header naming its locale
-// ("-- German (deDE): ..."). A file copied whole from another locale's
+// ("-- German (deDE): ...", and for guide files the `forge i18n guides sync
+// <locale>` line that wrote it). A file copied whole from another locale's
 // folder keeps that locale's header unless it is rewritten, so a header
 // naming a different locale marks the copy even where its entries are too
 // short for the shared-text check above to see.
 test('every locale file header names its own locale', () => {
 	const violations = [];
 	let checked = 0;
-	const check = (file, locale, shown) => {
+	const check = (file, locale, shown, syncLine) => {
 		checked += 1;
 		const head = fs.readFileSync(file, 'utf8').split('\n').slice(0, 6).join('\n');
 		if (!head.includes(`(${locale})`)) violations.push(`${shown}: header does not name ${locale}`);
+		if (syncLine && !head.includes(`guides sync ${locale}`)) {
+			violations.push(`${shown}: header lacks the guides sync line for ${locale}`);
+		}
 	};
 	for (const locale of fs.readdirSync(BASE).sort()) {
 		const dir = path.join(BASE, locale);
 		if (!fs.statSync(dir).isDirectory()) continue;
-		for (const file of luaFiles(dir)) check(file, locale, `${locale}/${path.relative(dir, file)}`);
+		for (const file of luaFiles(dir)) check(file, locale, `${locale}/${path.relative(dir, file)}`, true);
 	}
 	const addon = path.join(__dirname, '..', 'addon');
 	for (const name of fs.readdirSync(addon).sort()) {
