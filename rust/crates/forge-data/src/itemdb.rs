@@ -6,7 +6,8 @@
 //!   ItemSparse   ID, Display_lang, ItemLevel, RequiredLevel, InventoryType, OverallQualityID,
 //!                AllowableClass (-1 any), MaxCount (1 unique), StatModifier_bonusStat_0..9
 //!                (ItemModType, -1 none), StatModifier_bonusAmount_0..9, ItemDelay (ms),
-//!                MinDamage_0..4 / MaxDamage_0..4, Resistances_0 (armor)
+//!                MinDamage_0..4 / MaxDamage_0..4, Resistances_0 (armor), RequiredSkill (skill
+//!                line, 0 none) and RequiredSkillRank
 //!   Item         ID, ClassID, SubclassID
 //!   ItemEffect   ParentItemID, TriggerType (1 = on equip), SpellID
 //!   SpellEffect  SpellID, Effect (6 = apply aura), EffectAura, EffectBasePoints, EffectDieSides,
@@ -184,6 +185,12 @@ pub(crate) fn index_tables<'a>(item: &'a Rows, item_effect: &'a Rows, item_x: Op
 	Index { class, equip, effects }
 }
 
+/// ItemSparse RequiredSkill and RequiredSkillRank -> (line, rank), None when the item requires no skill.
+pub(crate) fn required_skill(row: &Row) -> Option<(f64, f64)> {
+	let line = int(row, "RequiredSkill");
+	(line > 0).then(|| (line as f64, int(row, "RequiredSkillRank").max(0) as f64))
+}
+
 pub(crate) fn skip_name() -> regex::Regex {
 	regex::Regex::new(r"(?i)^Monster - |\bdeprecated\b|^(QA)?test\b|\[PH\]|\bunused\b|\bDEBUG\b").unwrap()
 }
@@ -235,6 +242,7 @@ fn extract_item(row: &Row, index: &Index, skip: &regex::Regex) -> Result<Rec, &'
 		dmin: weapon.then_some(dmin as f64),
 		dmax: weapon.then_some(dmax as f64),
 		speed: weapon.then_some(speed as f64),
+		skill: required_skill(row),
 	})
 }
 
@@ -265,7 +273,8 @@ pub fn emit_lua(items: &[Rec], build: &str) -> String {
 		format!("-- Blizzard Classic Era client tables (wago.tools build {build}): ItemSparse, Item,"),
 		"-- ItemEffect, SpellEffect. Game data (c) Blizzard Entertainment, used as facts.".into(),
 		"-- Entry: \"<inventoryType> <itemLevel> <requiredLevel> <quality> <classID> <subclassID>".into(),
-		"-- [<stat><n> ...] [dmin<n> dmax<n> speed<ms>] [cls<classMask>] [uniq1]\"; mpr = mp5, hpr = hp5.".into(),
+		"-- [<stat><n> ...] [dmin<n> dmax<n> speed<ms>] [cls<classMask>] [uniq1] [skill<skillLine> skillRank<rank>]\";".into(),
+		"-- mpr = mp5, hpr = hp5.".into(),
 		String::new(),
 		"local DB = Polestar and Polestar.ItemDB".into(),
 		"if not (DB and DB.Register) then return end".into(),

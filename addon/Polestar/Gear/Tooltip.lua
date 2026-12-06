@@ -62,7 +62,7 @@ local PREFIX = L["Polestar"]
 local REASON = {
 	class = L["not for your class"], armor = L["armor you cannot wear"],
 	weapon = L["weapon you cannot use"], dualwield = L["needs Dual Wield"],
-	skill = L["weapon skill not trained"],
+	skill = L["weapon skill not trained"], profession = L["profession skill too low"],
 }
 
 function Gear.TooltipLine(link)
