@@ -40,7 +40,7 @@ return {
 	-- Step 6: The Master's Glaive
 	-- {object:12666} Twilight Tome · {item:5251} Phial of Scrying · {object:10076} Scrying Bowl · {quest:948} Onu
 	-- plural, as words: Moonstalker Sires = {npc:2237} Moonstalker Sire
-	["Moonstalker Sires prowl the woods around the glaive. The {object:12666} is at the bottom of the crater, and the {item:5251} makes the {object:10076} that takes {quest:948}'s quest."] = "Mondpirscherpatriarchen streifen durch die Wälder rund um die Gleve. Der {object:12666} steht am Grund des Kraters, und die {item:5251} erzeugt die {object:10076}, mit der die Quest von {quest:948} angenommen wird.",
+	["Moonstalker Sires prowl the woods around the glaive. The {object:12666} is at the bottom of the crater, and the {item:5251} makes the {object:10076} that takes {quest:948}'s quest."] = "Mondpirscherpatriarchen streifen durch die Wälder rund um die Gleve. Der {object:12666} steht am Grund des Kraters, und die {item:5251} erzeugt die {object:10076}, die die Quest von {quest:948} annimmt.",
 	-- plural, as words: Fine Moonstalker Pelts = {item:5386} Fine Moonstalker Pelt
 	["Fine Moonstalker Pelts"] = "Feine Mondpirscherpelze",
 	-- {item:5352} Book: The Powers Below
@@ -119,7 +119,7 @@ return {
 
 	-- Step 21: Volcor
 	-- {area:455} Blackwood Den · {area:449} Master's Glaive
-	["{area:455} is in the hills east of the {area:449}."] = "{area:455} liegt im Hügel östlich von {area:449}.",
+	["{area:455} is in the hills east of the {area:449}."] = "{area:455} liegt in den Hügeln östlich von {area:449}.",
 	-- {npc:3692} Volcor · {area:455} Blackwood Den
 	["{npc:3692}, inside {area:455}"] = "{npc:3692}, in {area:455}",
 	-- {npc:12298} Sickly Deer · {item:15826} Curative Animal Salve · {zone:1439} Darkshore

@@ -69,7 +69,7 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "Der rote Kristall",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "Der {object:175524} liegt auf einem Felsvorsprung in den östlichen Bergen östlich von {area:447}.",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "Der {object:175524} liegt auf einem Felsvorsprung in den Bergen östlich von {area:447}.",
 
 	-- Step 12: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature

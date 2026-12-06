@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Tarren Mill
 	-- {area:272} Tarren Mill
-	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "{area:272} ist die Basis für diesen Leitfaden, mit einer Rückkehr hier zwischen jedem Loop. Alle stehen um den Platz.",
+	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "{area:272} ist der Stützpunkt dieses Guides; zwischen den Runden kehrst du jedes Mal hierher zurück. Alle stehen rund um den Marktplatz.",
 	-- {item:7768} Empty Red Waterskin · {object:107045} Spring Well
 	["Fill the {item:7768} at the {object:107045} beside the inn"] = "Füll den {item:7768} am {object:107045} neben dem Gasthaus",
 	-- {npc:2216} Apothecary Lydon
