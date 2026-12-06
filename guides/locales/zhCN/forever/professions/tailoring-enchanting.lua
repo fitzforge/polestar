@@ -582,7 +582,7 @@ return {
 	-- Step 129: Craft 24 Runecloth Belts until 240
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
 	["Craft 24 Runecloth Belts until 240"] = "制作 24 条符文布腰带 至 240",
-	["No points past 225 until Artisan is trained."] = "学会专家级制皮后，技能才能超过 225 点。",
+	["No points past 225 until Artisan is trained."] = "学了这一专业的大师级后，技能才能超过 225 点。",
 
 	-- Step 130: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
