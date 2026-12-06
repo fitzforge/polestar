@@ -152,7 +152,7 @@ pixel-exact border, a hover wash, a soft glow, a picture of the game, a
 tint over the game art, and a store for the skin's own pieces). Call the
 base painter and add to it, or paint the frame from scratch.
 
-Twenty-four **hooks** reach the art Polestar's modules draw themselves, each
+Twenty-five **hooks** reach the art Polestar's modules draw themselves, each
 after Polestar's own look is on, with its parts by name: `arrow` (the
 waypoint arrow), `pin` (a map or minimap pin), the guide window's
 `guideTitle` (its title row), `guideRow` (each goal's row), `guideLayout`
@@ -168,7 +168,8 @@ skin's way), `guideSpace` (a gap or height of the window's layout),
 regions), `guideMeter` (their skill or standing meter), `guideJourney`
 (the Journey, its rows written anew) and `guideHere` (While you're here,
 laid out anew), then
-`card` (the heads-up and class quest cards), `toast` (the rare alert, the
+`card` (the heads-up and class quest cards), `cardLayout` (the heads-up
+card's pieces, laid out), `toast` (the rare alert, the
 transport heads-up, While you're here) and `actionButton` (the buttons
 Polestar puts on the screen).
 

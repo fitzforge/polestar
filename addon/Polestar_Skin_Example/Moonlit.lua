@@ -303,6 +303,12 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		card = function(card, kind, parts)
 			moonline(card, "moon", "accent2", 0.7)
 		end,
+		-- The heads-up card once it laid its pieces out (Title, Head, Giver,
+		-- Route, its medallion and its buttons, by name on the card), each
+		-- time it is placed: where a skin or a layout moves them, and sets the
+		-- card's height if that changes. Moonlit keeps Polestar's.
+		cardLayout = function(card, kind, width)
+		end,
 		-- The toasts: "rare", "transport", "whilehere"; parts as the cards'.
 		toast = function(toast, kind, parts)
 			moonline(toast, "moon")

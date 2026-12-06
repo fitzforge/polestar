@@ -92,6 +92,10 @@ LAYOUT_HOOKS.guideKindRow, LAYOUT_HOOKS.guideMeter = true, true
 -- frame is in Theme.GuideParts() (capability "guideParts.journey").
 HOOKS.guideJourney, HOOKS.guideHere = true, true
 LAYOUT_HOOKS.guideJourney, LAYOUT_HOOKS.guideHere = true, true
+-- The heads-up card (UI/ClassToast.lua) lays its pieces out each time it is placed on the window's edge, filled or
+-- repainted: cardLayout(frame, kind, width) runs after, kind "headsup". The `card` hook is the card's look and a
+-- skin's alone; this one is its structure, so a layout may set it too.
+HOOKS.cardLayout, LAYOUT_HOOKS.cardLayout = true, true
 
 local CAPABILITIES = {}
 for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontSizes", "textShadow", "icons", "media.band",

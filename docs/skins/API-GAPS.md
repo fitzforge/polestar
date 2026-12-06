@@ -168,3 +168,12 @@ author, and a suggested fix, or that it is done and how. Items marked
     frame with its pieces by name on it (`Head`, `Dest`, `More`, `Rows`),
     and `guidePlace`'s `"journey"` is documented (capability
     `guideParts.journey`).
+28. **A layout could not lay the heads-up card out its way: done.** `card`
+    is a skin's hook and runs when the card's look is applied; the card
+    lays its pieces out again every time it is placed on the window's edge,
+    after that, and nothing was called then. A layout that changes the
+    window's structure (its alignment, say) had the card beside it keep
+    Polestar's. Now `cardLayout(frame, kind, width)` runs each time the
+    card laid itself out, a skin's hook and a layout's, with the card's
+    pieces documented by name; the height the hook leaves the card is the
+    one the placing uses.
