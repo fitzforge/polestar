@@ -50,6 +50,7 @@
 	<Script file="WhatsNew.lua"/>
 	<Script file="LayoutCard.lua"/>
 	<Script file="Copy.lua"/>
+	<Script file="GoTo.lua"/>
 	<Script file="CommandBox.lua"/>
 	<Script file="QuestRoom.lua"/>
 	<Script file="GearScales.lua"/>

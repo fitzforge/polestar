@@ -17,6 +17,9 @@
 	<Binding name="POLESTAR_MENU" category="Polestar">
 		Polestar.Bindings.Menu()
 	</Binding>
+	<Binding name="POLESTAR_GOTO" category="Polestar">
+		Polestar.Bindings.GoTo()
+	</Binding>
 	<Binding name="POLESTAR_OPTIONS" category="Polestar">
 		Polestar.Bindings.Options()
 	</Binding>
