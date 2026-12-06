@@ -88,21 +88,8 @@ step Salfa
   turnin 8465
   accept 8464
 
-step Winterfall Village
-  tip Winterfall Village lies in the east of Winterspring, just past Everlook. Keep every Winterfall Spirit Beads you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
-  level 58
-  kill 7439 quest 8464.1
-  kill 7440 quest 8464.2
-  kill 7438 quest 8464.3
-  kill 10199 optional                 -- Grizzle Snowpaw, rare
-  kill 10738 optional                 -- High Chief Winterfall, elite
-
-step Back to Salfa
-  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
-  turnin 8464
-
 step Unfriendly to Neutral
-  tip Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers and beads.
+  tip Unfriendly to Neutral is 3,000: about 570 more kills after these quests (Winterfall Activity's 150 comes later, at 58). Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers and beads.
   level 53
   collect 21377 x5 nearest optional   -- Deadwood Headdress Feathers: keep them
   collect 21383 x5 nearest optional   -- Winterfall Spirit Beads: keep them
@@ -305,6 +292,19 @@ step Gorn One Eye
   zone Felwood
   turnin 87346
   note His next task, Blackmaw Counter-Offensive, sends you back to Azshara against Prince Halanox, a level 55 elite: bring a friend.
+
+step Winterfall Village
+  tip Winterfall Village lies in the east of Winterspring, just past Everlook. Keep every Winterfall Spirit Beads you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
+  level 58
+  kill 7439 quest 8464.1
+  kill 7440 quest 8464.2
+  kill 7438 quest 8464.3
+  kill 10199 optional                 -- Grizzle Snowpaw, rare
+  kill 10738 optional                 -- High Chief Winterfall, elite
+
+step Back to Salfa
+  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
+  turnin 8464
 
 step Neutral to Friendly
   tip Neutral to Friendly is 3,000: 600 kills. Keep all feathers and beads.
