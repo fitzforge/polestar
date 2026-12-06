@@ -41,7 +41,7 @@ return {
 	["Train Journeyman {skill:129}"] = "Ausbildung zum Gesellen: {skill:129}",
 
 	-- Step 8: Learn Heavy Linen Bandage
-	["Taught at 40, earlier in the guide."] = "",
+	["Taught at 40, earlier in the guide."] = "Du lernst das schon früher im Guide bei 40.",
 
 	-- Step 9: Craft 13 Heavy Linen Bandages until 80
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
@@ -196,7 +196,7 @@ return {
 	-- Step 42: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "Besorge 71 Runenstoffe",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "Für die Herstellungen bis 300.",
 
 	-- Step 43: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage

@@ -50,7 +50,7 @@ return {
 	["Pick the Practice Lockboxes until 100 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "Knack die Übungskassetten bis 100 auf · nördlich von {area:68}, Redridge · {spell:1804}: Zauberbuch (Standard: P)",
 
 	-- Step 9: Reach level 30
-	["Reach level 30"] = "",
+	["Reach level 30"] = "Erreiche Stufe 30",
 	["Needs level 30: the skill stops at 5 times it."] = "Braucht Stufe 30: Die Fertigkeit endet beim Fünffachen davon.",
 
 	-- Step 10: Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
