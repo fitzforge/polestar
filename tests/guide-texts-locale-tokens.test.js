@@ -252,7 +252,15 @@ test('observed name records are complete and never conflict', () => {
 		checked += records.length;
 		const byToken = new Map();
 		for (const record of records) {
-			const { token, name } = record;
+			const { token, name, source, build, sha256, ref } = record;
+			if (!Number.isInteger(ref)) {
+				violations.push(`${file}: record ${token} has no integer ref`);
+			}
+			if (source === 'client-wdb' && (typeof build !== 'string' || !build || typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sha256))) {
+				violations.push(`${file}: client-wdb record ${token} without a build and sha256`);
+			} else if (sha256 !== undefined && (typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sha256))) {
+				violations.push(`${file}: record ${token} has a malformed sha256`);
+			}
 			if (typeof token !== 'string' || !/^[a-z]+:\d+$/.test(token) || typeof name !== 'string' || !name) {
 				violations.push(`${file}: incomplete record ${JSON.stringify(record).slice(0, 80)}`);
 			} else if (byToken.has(token) && byToken.get(token) !== name) {
@@ -315,7 +323,11 @@ test('locale files are valid UTF-8 without duplicate keys', () => {
 			violations.push(`${shown}: starts with a byte order mark`);
 		}
 		try {
-			return decoder.decode(bytes);
+			const text = decoder.decode(bytes);
+			if (/[\uFFFD\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text)) {
+				violations.push(`${shown}: replacement or control characters`);
+			}
+			return text;
 		} catch {
 			violations.push(`${shown}: not valid UTF-8`);
 			return null;
