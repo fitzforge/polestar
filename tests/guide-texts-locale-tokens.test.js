@@ -347,3 +347,46 @@ test('locale files are valid UTF-8 without duplicate keys', () => {
 	assert.ok(checked > 0, 'no locale files found to decode');
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
+
+// A long text shared word-for-word between two unrelated locales is a copy
+// from the wrong language's file, not a translation: short labels and proper
+// names can legitimately coincide, and the two same-language pairs
+// (esES/esMX, zhCN/zhTW) share their wording by design, so both are out of
+// scope. Threshold is on the text outside {kind:id} tokens.
+test('no long guide text is shared word-for-word across unrelated locales', () => {
+	const locales = fs.readdirSync(BASE)
+		.filter((d) => fs.statSync(path.join(BASE, d)).isDirectory())
+		.sort();
+	assert.ok(locales.length > 1, 'need at least two locales to compare');
+	const sameLanguage = new Set(['esES|esMX', 'zhCN|zhTW']);
+	const byLocale = new Map();
+	for (const locale of locales) {
+		const dir = path.join(BASE, locale);
+		const filled = new Map();
+		for (const file of luaFiles(dir)) {
+			const rel = path.relative(dir, file);
+			for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+				const m = ENTRY.exec(line);
+				if (m && m[2]) filled.set(`${rel}\0${m[1]}`, m[2]);
+			}
+		}
+		byLocale.set(locale, filled);
+	}
+	const violations = [];
+	for (let i = 0; i < locales.length; i++) {
+		for (let j = i + 1; j < locales.length; j++) {
+			const [a, b] = [locales[i], locales[j]];
+			if (sameLanguage.has(`${a}|${b}`)) continue;
+			const [mapA, mapB] = [byLocale.get(a), byLocale.get(b)];
+			const [smaller, larger, first, second] = mapA.size <= mapB.size ? [mapA, mapB, a, b] : [mapB, mapA, b, a];
+			for (const [id, text] of smaller) {
+				if (larger.get(id) !== text) continue;
+				if (text.replace(TOKEN, '').trim().length < 40) continue;
+				const rel = id.slice(0, id.indexOf('\0'));
+				const key = id.slice(id.indexOf('\0') + 1);
+				violations.push(`${first}/${second}: identical long text in ${rel} for "${key.slice(0, 60)}"`);
+			}
+		}
+	}
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
