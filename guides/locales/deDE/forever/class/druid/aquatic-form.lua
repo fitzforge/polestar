@@ -37,7 +37,7 @@ return {
 
 	-- Step 6: Pendant of the Sea Lion
 	-- {spell:18960} Teleport: Moonglade · {zone:1450} Moonglade · {npc:11802} Dendrite Starblaze · {npc:11800} Silva Fil'naveth · {area:2361} Nighthaven · {area:702} Rut'theran Village
-	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "{spell:18960} funktioniert auch in {zone:1450} und landet bei {npc:11802}, der oben in seinem Gebäude steht, und der Pfeil kann die Stockwerke nicht unterscheiden. {npc:11800}, in der Mitte von {area:2361}, fliegt Druiden direkt nach {area:702}.",
+	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "{spell:18960} funktioniert auch in {zone:1450} und landet bei {npc:11802}, der oben in seinem Gebäude steht, und der Pfeil kann die Stockwerke nicht unterscheiden. {npc:11800} in der Mitte von {area:2361} fliegt Druiden direkt nach {area:702}.",
 	-- {item:15885} Pendant of the Sea Lion
 	["{item:15885}: join the halves at the shrine"] = "{item:15885}: Füge die Hälften am Schrein zusammen",
 

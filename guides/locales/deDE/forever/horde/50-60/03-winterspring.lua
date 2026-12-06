@@ -96,7 +96,7 @@ return {
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}, auf der Westseite des Refugiums",
 	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon
-	["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "{npc:9529}: ein {item:11511}, über Jagen für die Salbe",
+	["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "{npc:9529}: ein {item:11511}, für die Salbe über die Jagd",
 
 	-- Step 18: Emerald Sanctuary
 	-- {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
@@ -164,7 +164,7 @@ return {
 
 	-- Step 32: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
-	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. She wants ten, so the quest is optional: worth it with spare {quest:3761}, growing it over the next guides."] = "{npc:9087} nimmt das {item:11103} gegen Pakete von Tharlendris-Samen. {quest:3782} gibt das {item:11020}, das aus einem Samenpaket und zwei {quest:3761} alle zehn Minuten ein zufälliges Kraut wächst, manchmal {item:11040}. Sie will zehn, die Quest ist also optional: lohnt sich mit {quest:3761} auf Lager, die man über die nächsten Guides nachwächst.",
+	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. She wants ten, so the quest is optional: worth it with spare {quest:3761}, growing it over the next guides."] = "{npc:9087} nimmt {item:11103} gegen Päckchen mit Tharlendris-Samen. {quest:3782} gibt {item:11020}, das aus einem Samenpäckchen und zwei {quest:3761} alle zehn Minuten ein zufälliges Kraut wachsen lässt, manchmal {item:11040}. Sie will zehn, die Quest ist also optional: lohnend, wenn du {quest:3761} übrig hast und es über die nächsten Guides heranziehst.",
 
 	-- Step 34: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise
