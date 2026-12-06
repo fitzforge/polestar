@@ -13,8 +13,9 @@
 --   keep: never sold or deleted by Polestar, grey or not.
 -- An item a later step still needs (QoL.Kept, QoL/Keep.lua) is
 -- kept whatever its mark says.
--- /polestar marks lists them (Marks.Show; the Show button under Junk and keep marks in the settings does the
--- same), and /polestar marks clear junk, keep or all takes marks off.
+-- /polestar marks and the Show button under Junk and keep marks in the settings open the window listing them
+-- (Marks.Show; UI/Marks.lua), where each mark can be switched or taken off; /polestar marks clear junk, keep or
+-- all takes marks off.
 --
 -- Client: HandleModifiedItemClick, through Polestar.Hooks.ItemClick
 -- (Core/Hooks.lua); IsControlKeyDown, IsAltKeyDown, IsShiftKeyDown;
@@ -189,26 +190,9 @@ function Marks.Clear(kind)
 	return #ids
 end
 
--- The marks in chat, each item as a link: junk first, then the items to keep. Ctrl+Alt-click a link there
--- changes its mark as it does anywhere.
+-- The marks' window (UI/Marks.lua): junk first, then the items to keep, each switched or taken off there.
 function Marks.Show()
-	local list = Marks.List()
-	if #list.junk + #list.keep == 0 then
-		ns.Print(L["No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it."])
-		return
-	end
-	local function group(title, items, note)
-		if #items == 0 then return end
-		ns.Print(format(title, #items))
-		for _, e in ipairs(items) do
-			local text = "  " .. (e.link or (L["Item"] .. " " .. e.id))
-			if e.needed then text = text .. "  |cff8a8f98" .. note .. "|r" end
-			DEFAULT_CHAT_FRAME:AddMessage(text)
-		end
-	end
-	group(L["Marked as junk (%d):"], list.junk, L["kept for now: a later step needs it"])
-	group(L["Marked to keep (%d):"], list.keep)
-	ns.Print(L["Ctrl+Alt-click a link here to change its mark. /polestar marks clear junk, keep or all takes marks off."])
+	ns.Fire("SHOW_MARKS")
 end
 
 if ns.RegisterCommand then

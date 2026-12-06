@@ -58,6 +58,7 @@
 	<Script file="Packs.lua"/>
 	<Script file="Import.lua"/>
 	<Script file="Thanks.lua"/>
+	<Script file="Marks.lua"/>
 	<Script file="OptionsLoader.lua"/>
 	<Script file="Toasts.lua"/>
 	<Script file="Trackers.lua"/>

@@ -178,6 +178,7 @@ Messages:
 | `SHOW_WHATSNEW` | — | About's "What's new", `/polestar whatsnew` → UI/WhatsNew.lua |
 | `WELCOME_CLOSED` | — | UI/Welcome.lua, Install closed (not stepped aside) → UI/WhatsNew.lua |
 | `SHOW_COPY` | title, text | `/polestar where` → UI/Copy.lua |
+| `SHOW_MARKS` | — | `/polestar marks`, the Marked items button (`QoL.Marks.Show`) → UI/Marks.lua |
 | `SHOW_COMMAND_BOX` | text or nil | the minimap button's menu and the Gamepad page of the settings (gamepad interface) → UI/CommandBox.lua |
 | `SHOW_REPORT` | — | `/polestar report` → UI/Report.lua |
 | `SHOW_DISCORD` | — | `/polestar discord` → UI/Report.lua |
@@ -8825,7 +8826,7 @@ Polestar.QoL.Marks.Protected(itemID) -> bool              -- marked keep, or QoL
 Polestar.QoL.Marks.Junk(itemID) -> bool                   -- marked junk and not protected
 Polestar.QoL.Marks.List() -> { junk = { { id, link, needed } }, keep = { { id, link } } } -- by item ID; needed: a later step overrules the junk mark
 Polestar.QoL.Marks.Clear(kind) -> n                       -- "junk", "keep" or nil (all); how many marks went
-Polestar.QoL.Marks.Show()                                 -- the list in chat (/polestar marks, the Marked items button)
+Polestar.QoL.Marks.Show()                                 -- opens the marks' window (SHOW_MARKS → UI/Marks.lua; /polestar marks, the Marked items button)
 Polestar.QoL.Space.Count() -> free, total                 -- slots of bags whose family is 0 (no quivers, soul or profession bags)
 Polestar.QoL.Space.Cheapest() -> { bag, slot, id, count, value, link } | nil
 Polestar.QoL.Space.SpareBag() -> { bag, slot, id, link, into } | nil -- a bag that takes any item, with a bag slot empty
@@ -8848,9 +8849,8 @@ Polestar.QoL.Space.Dismiss()                              -- the banner, until t
   tooltip when it shows the marked item (`RefreshData`). The tooltip line
   comes from `Hooks.ItemLines` and names the bound key that clears the mark.
   Per character, by item ID. `/polestar marks` and the Show button under Junk and
-  keep marks (Quality of Life > Vendors > Bags) list them in chat as links, junk
-  first, with a note on a junk mark a later step overrules; `/polestar marks
-  clear junk|keep|all` takes them off.
+  keep marks (Quality of Life > Vendors > Bags) open the marks' window
+  (`UI/Marks.lua`, below); `/polestar marks clear junk|keep|all` takes them off.
 - **Selling** (`QoL/Vendor.lua`): a slot sells when it is grey or marked
   junk, has a vendor price, and is not protected, needed by a quest, or a
   quest's item or quest starter (`Client.SlotQuest`, from
@@ -11312,6 +11312,16 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   text, opts)`): `icon` and `iconColor` put a mark before the title, `hint`
   replaces the line above the box; the Polestar Discord's invite
   (`UI.ShowDiscord`) comes with Discord's mark.
+- **Marks window** (`UI/Marks.lua`, frame `PolestarMarks`, `UI.Marks.Show()` or
+  `SHOW_MARKS`): the junk and keep marks (`QoL.Marks.List`), junk then keep
+  under a caption with the count, one row per item: icon (`W.ItemTip`,
+  `W.ItemClick`), name in its quality's colour from the link (by number while
+  uncached, laid out again on its `GET_ITEM_INFO_RECEIVED`), a note on a junk
+  mark a later step overrules, Keep or Junk to switch the mark and ✕ to take it
+  off (`Marks.Set`). Clear all (`W.Confirm`) calls `Marks.Clear()`. The hint
+  says when marks are off and how to add one (the click while it cycles, else
+  the keys). `ITEM_MARKS` lays it out again on the next frame (once for Clear
+  all's many). ✕ and Escape close it.
 - **Command box** (`UI/CommandBox.lua`, frame `PolestarCommandBox`,
   `UI.ShowCommandBox(text)` or `SHOW_COMMAND_BOX`): the window of the
   gamepad interface's "Run a command" (see [Gamepad interface](#gamepad-interface)): a

@@ -363,7 +363,7 @@ register(QOL, L["Vendors"], L["Bags"], {
 		help = L["Ctrl+Alt-click an item to mark it as junk, again to keep it, and again to clear it. Turn it off to mark items only with the Mark as junk and Mark to keep keys."],
 		search = "bags, junk, mark junk, keep item, ctrl alt click, modifier click" },
 	{ kind = "button", button = L["Show"], label = L["Marked items"],
-		help = L["Lists the items you marked as junk and the ones you marked to keep in chat, each as a link: Ctrl+Alt-click a link to change its mark. /polestar marks clear junk, keep or all takes marks off."],
+		help = L["Opens a window with the items you marked as junk and the ones you marked to keep, where you can switch a mark or take it off."],
 		search = "bags, junk, keep, marks, marked items, list, protect item, sell list, clear marks",
 		needs = function() return QoL.Marks ~= nil end,
 		onClick = function() if QoL.Marks then QoL.Marks.Show() end end },

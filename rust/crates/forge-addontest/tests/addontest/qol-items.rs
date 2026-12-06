@@ -2,8 +2,8 @@
 //! button in Buttons.lua), junk and keep marks (Marks.lua, with the merchant's selling in Vendor.lua), gear
 //! from loot or a merchant offered to wear (Wear.lua), restocking at a merchant on a press (Restock.lua), and
 //! their guide-window banners (UI/GuideFrame.lua) and per-character option sliders (Theme/Widgets.lua).
-//! Section 1 runs the real QoL against tests/lua/stub_qol.lua, as tests/qol.rs does; section 2 the banners on
-//! stub_ui.lua with the QoL modules faked, as tests/class-quests.rs does.
+//! Section 1 runs the real QoL against tests/lua/stub_qol.lua, as tests/qol.rs does; section 2 the banners and the
+//! marks' window (UI/Marks.lua) on stub_ui.lua with the QoL modules faked, as tests/class-quests.rs does.
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -391,31 +391,35 @@ fn a_damaged_item_is_priced_at_what_the_merchant_pays_for_it_3997() {
 	assert_eq!(out[1], json!({ "money": 19, "said": true }), "two fangs (14c), the shell (3c) and the worn robe (2c)");
 }
 
-// /polestar marks (and the Show button under Junk and keep marks): what this character marked, junk then keep, each
-// as a link by item ID; a junk mark a later step overrules says so; `clear junk|keep|all` takes marks off.
+// /polestar marks (and the Show button under Junk and keep marks) opens the marks' window (SHOW_MARKS, UI/Marks.lua)
+// and prints nothing. Marks.List, which the window shows: junk then keep, each by item ID with its link, and the junk
+// mark a later step overrules flagged; `clear junk|keep|all` takes marks off.
 #[test]
-fn marks_command_lists_junk_then_keep_by_link_says_what_a_step_overrules_and_clears_by_kind() {
+fn marks_command_opens_the_window_lists_junk_then_keep_with_what_a_step_overrules_and_clears_by_kind() {
 	let out = run(&[
 		BAGS,
 		r#"
 		local M = QoL.Marks
-		local function lines(from)
+		local function run(cmd)
+			local from = #stub.messages
+			Polestar.RunCommand(cmd)
 			local out = {}
 			for i = from + 1, #stub.messages do out[#out + 1] = (stub.messages[i]:gsub("^|c%x+Polestar|r: ", ""):gsub("|c%x+(.-)|r", "%1")) end
 			return out
 		end
-		local function run(cmd)
-			local from = #stub.messages
-			Polestar.RunCommand(cmd)
-			return lines(from)
-		end
-		emit(run("marks")[1])
+		local opened = 0
+		Polestar.On("SHOW_MARKS", function() opened = opened + 1 end)
+		emit({ #run("marks"), opened })
 
 		M.Set(3, "junk"); M.Set(1, "junk"); M.Set(2, "keep"); M.Set(5, "keep")
 		QoL.Kept = function(id) if id == 3 then return 1 end end
-		local listed = run("marks")
-		listed[#listed] = nil
-		emit(listed)
+		local list = M.List()
+		local function rows(items)
+			local out = {}
+			for _, e in ipairs(items) do out[#out + 1] = { e.id, e.link, e.needed or false } end
+			return out
+		end
+		emit({ junk = rows(list.junk), keep = rows(list.keep) })
 
 		QoL.Kept = nil
 		emit({ run("marks clear junk")[1], M.Get(1) or false, M.Get(3) or false, M.Get(2) })
@@ -424,17 +428,13 @@ fn marks_command_lists_junk_then_keep_by_link_says_what_a_step_overrules_and_cle
 	"#,
 	]
 	.concat());
-	assert_eq!(out[0], "No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it.");
+	assert_eq!(out[0], json!([0, 1]), "the window opens, nothing in chat");
 	assert_eq!(
 		out[1],
-		json!([
-			"Marked as junk (2):",
-			"  |Hitem:1|h[Broken Fang]|h",
-			"  |Hitem:3|h[Linen Cloth]|h  kept for now: a later step needs it",
-			"Marked to keep (2):",
-			"  |Hitem:2|h[Cracked Shell]|h",
-			"  |Hitem:5|h[Jade Ring]|h"
-		])
+		json!({
+			"junk": [[1, "|Hitem:1|h[Broken Fang]|h", false], [3, "|Hitem:3|h[Linen Cloth]|h", true]],
+			"keep": [[2, "|Hitem:2|h[Cracked Shell]|h", false], [5, "|Hitem:5|h[Jade Ring]|h", false]]
+		})
 	);
 	assert_eq!(out[2], json!(["Cleared 2 marks.", false, false, "keep"]), "only the junk marks went");
 	assert_eq!(out[3], json!(["Say which marks to clear: /polestar marks clear junk, keep or all.", "keep"]), "no kind clears nothing");
@@ -1118,4 +1118,72 @@ fn banner_item_shows_its_tooltip_on_hover_and_links_on_a_modified_click() {
 	assert_eq!(out[0]["wear"], json!({ "shown": true, "owner": true, "link": "|Hitem:14::::::1184|h[Ridge Helm of the Bear]|h" }), "the offered copy's own link, suffix and all");
 	assert_eq!(out[0]["junk"], json!({ "shown": true, "owner": true, "link": "[Broken Fang]" }));
 	assert_eq!(out[0]["handled"], json!(["|Hitem:14::::::1184|h[Ridge Helm of the Bear]|h"]), "only the modified click goes to the client");
+}
+
+// The marks' window (UI/Marks.lua), on QoL.Marks faked: junk then keep under their counts, each row its item's name
+// in its quality's colour (by number while uncached) and the note on junk a later step overrules; Keep and Junk
+// switch a row's mark, ✕ takes it off, Clear all takes every mark off on its second click, and each change lays the
+// window out again.
+#[test]
+fn marks_window_lists_junk_then_keep_and_switches_takes_off_and_clears_marks() {
+	let out = run_ui(
+		r#"
+		local marks = { [3] = "junk", [1] = "junk", [2] = "keep" }
+		local links = { [1] = "|cff9d9d9d|Hitem:1|h[Broken Fang]|h|r", [2] = "|cffffffff|Hitem:2|h[Cracked Shell]|h|r" }
+		local function byId(a, b) return a.id < b.id end
+		Polestar.QoL.On = function() return true end
+		Polestar.QoL.Marks = {
+			List = function()
+				local junk, keep = {}, {}
+				for id, m in pairs(marks) do
+					local e = { id = id, link = links[id], needed = m == "junk" and id == 3 or nil }
+					if m == "junk" then junk[#junk + 1] = e else keep[#keep + 1] = e end
+				end
+				table.sort(junk, byId)
+				table.sort(keep, byId)
+				return { junk = junk, keep = keep }
+			end,
+			Set = function(id, m) marks[id] = m; Polestar.Fire("ITEM_MARKS", id, m) end,
+			Clear = function() for id in pairs(marks) do Polestar.QoL.Marks.Set(id, nil) end end,
+		}
+		local F
+		local function shown()
+			local rows = {}
+			for _, r in ipairs(F.rows) do
+				if r:IsShown() then rows[#rows + 1] = { r.Name:GetText(), r.Note:IsShown() and r.Note:GetText() or false, r.Switch.Label:GetText() } end
+			end
+			return { junk = F.JunkHead:IsShown() and F.JunkHead:GetText() or false, keep = F.KeepHead:IsShown() and F.KeepHead:GetText() or false, rows = rows, clear = F.Clear:IsShown() }
+		end
+		Polestar.Fire("SHOW_MARKS")
+		F = PolestarMarks
+		emit({ F:IsShown(), F.Title:GetText(), shown() })
+		F.rows[1].Switch:Click()
+		stub.advance(0.1)
+		emit({ marks[1], shown() })
+		F.rows[1].Remove:Click()
+		stub.advance(0.1)
+		emit({ marks[3] or false, shown() })
+		F.Clear:Click()
+		stub.advance(0.1)
+		emit({ marks[2] or false, F.Clear.Label:GetText() })
+		F.Clear:Click()
+		stub.advance(0.1)
+		emit({ marks[1] or false, marks[2] or false, shown(), F.Hint:GetText() })
+	"#,
+	);
+	assert_eq!(
+		out[0],
+		json!([true, "Marked items", {
+			"junk": "JUNK (2)", "keep": "KEEP (1)", "clear": true,
+			"rows": [["|cff9d9d9dBroken Fang|r", false, "Keep"], ["Item 3", "kept for now: a later step needs it", "Keep"], ["|cffffffffCracked Shell|r", false, "Junk"]]
+		}])
+	);
+	assert_eq!(
+		out[1],
+		json!(["keep", { "junk": "JUNK (1)", "keep": "KEEP (2)", "clear": true, "rows": [["Item 3", "kept for now: a later step needs it", "Keep"], ["|cff9d9d9dBroken Fang|r", false, "Junk"], ["|cffffffffCracked Shell|r", false, "Junk"]] }]),
+		"Keep moves the fang to the items to keep"
+	);
+	assert_eq!(out[2], json!([false, { "junk": false, "keep": "KEEP (2)", "clear": true, "rows": [["|cff9d9d9dBroken Fang|r", false, "Junk"], ["|cffffffffCracked Shell|r", false, "Junk"]] }]), "✕ takes the mark off");
+	assert_eq!(out[3], json!(["keep", "Click again to confirm"]), "the first click only asks");
+	assert_eq!(out[4], json!([false, false, { "junk": false, "keep": false, "clear": false, "rows": {} }, "No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it."]));
 }
