@@ -448,8 +448,9 @@ local function tipLine(i)
 	return fs
 end
 
--- Show `title` over `lines` for `owner`, centred over `anchor` (owner).
-function W.Tip(owner, title, lines, anchor)
+-- Show `title` and `lines` for `owner`, centred over `anchor` (owner).
+-- opts.content(parent, width) can put a measured frame below the lines.
+function W.Tip(owner, title, lines, anchor, opts)
 	local f = tipFrame()
 	anchor = anchor or owner
 	f.psOwner = owner
@@ -495,17 +496,37 @@ function W.Tip(owner, title, lines, anchor)
 		end
 	end
 	for i = n + 1, #f.Lines do f.Lines[i]:Hide() end
+	local content = opts and opts.content and opts.content(f, room)
+	if f.psContent and f.psContent ~= content then f.psContent:Hide() end
+	f.psContent = content
+	if content then
+		content:ClearAllPoints()
+		content:SetPoint("TOPLEFT", f, "TOPLEFT", TIP_PAD, -y)
+		content:Show()
+		w = max(w, content:GetWidth())
+		y = y + content:GetHeight() + TIP_LINE
+	end
 	local h = y - TIP_LINE + TIP_PAD
 	f:SetSize(math.ceil(w + 2 * TIP_PAD), math.ceil(h))
-	-- Over the anchor, under it where the screen's top would cut it.
 	f:ClearAllPoints()
-	local top = anchor:GetTop()
 	local s = f:GetScale()
-	local screenTop = UIParent:GetTop() or UIParent:GetHeight()
-	if top and (top * anchor:GetEffectiveScale() / UIParent:GetEffectiveScale()) + (h + TIP_GAP) * s > screenTop then
-		f:SetPoint("TOP", anchor, "BOTTOM", 0, -TIP_GAP)
+	local anchorScale = anchor:GetEffectiveScale() / UIParent:GetEffectiveScale()
+	if opts and opts.beside then
+		local right = anchor:GetRight()
+		if right and right * anchorScale + (f:GetWidth() + TIP_GAP) * s > UIParent:GetWidth() then
+			f:SetPoint("TOPRIGHT", anchor, "TOPLEFT", -TIP_GAP, 0)
+		else
+			f:SetPoint("TOPLEFT", anchor, "TOPRIGHT", TIP_GAP, 0)
+		end
 	else
-		f:SetPoint("BOTTOM", anchor, "TOP", 0, TIP_GAP)
+		-- Over the anchor, under it where the screen's top would cut it.
+		local top = anchor:GetTop()
+		local screenTop = UIParent:GetTop() or UIParent:GetHeight()
+		if top and top * anchorScale + (h + TIP_GAP) * s > screenTop then
+			f:SetPoint("TOP", anchor, "BOTTOM", 0, -TIP_GAP)
+		else
+			f:SetPoint("BOTTOM", anchor, "TOP", 0, TIP_GAP)
+		end
 	end
 	if not f:IsShown() then f:SetAlpha(0) end
 	f:Show()
