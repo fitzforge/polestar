@@ -31,19 +31,30 @@ return {
 	-- Step 4: Riding with Genn Fairweather
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
 	["{skill:762} with {npc:265756}"] = "向{npc:265756}學習{skill:762}",
-	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne learn {skill:762} from {npc:265756} himself for 100g, and it comes with a Galestrider. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "天裔在{npc:265756}本人那裡花100金學習{skill:762}，並附贈一匹風行者。他站在{area:16638}的{area:17684}，靠近飛船碼頭。",
+	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {area:17684} Fairweather Stables · {area:16638} Valanaar
+	["Skyborne learn {skill:762} from {npc:265756} himself for 100g. Take his quest, {quest:97205}, as you train: once you've trained he gives you your first Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}，騎術訓練師",
 
-	-- Step 5: Galestrider Riding for other races
+	-- Step 5: Your free Galestrider
+	["Your free Galestrider"] = "",
+	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
+	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "",
+	["talk to each Galestrider at the stables"] = "",
+	["pick your Galestrider"] = "",
+
+	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
 	["{spell:1285849} for other races"] = "其他種族學{spell:1285849}",
 	-- {spell:1285849} Galestrider Riding · {skill:762} Riding · {npc:265756} Genn Fairweather
 	["Any race can buy Galestriders, but riding one also takes {spell:1285849}, which only the Skyborne get with {skill:762}. Other races can learn it too, but how is not known yet: in Classic another race's riding needed Exalted with its home faction, here the High Order (Alliance) or the Windshapers (Horde). Ask {npc:265756} before you buy."] = "任何種族都能買風行者，但騎乘還需要{spell:1285849}，只有天裔在{skill:762}中才能獲得。其他種族也能學，但方法尚不清楚：經典舊世中，其他種族騎乘需要與所屬陣營達到崇拜，這裡則是高等議會（聯盟）或風塑者（部落）。購買前先問問{npc:265756}。",
 
-	-- Step 6: Genn Fairweather
+	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756}在島上的港口城鎮{area:16638}的{area:17684}，靠近天空船碼頭。Forever 用戶端中每隻逐風者標價20金；選一隻。",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Galestrider is free through his quest above; the Forever client lists each Galestrider at 20g."] = "",
 	["20g"] = "20金",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Skyborne learn {skill:762} from {npc:265756} himself for 100g, and it comes with a Galestrider. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "天裔在{npc:265756}本人那裡花100金學習{skill:762}，並附贈一匹風行者。他站在{area:16638}的{area:17684}，靠近飛船碼頭。",
+	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756}在島上的港口城鎮{area:16638}的{area:17684}，靠近天空船碼頭。Forever 用戶端中每隻逐風者標價20金；選一隻。",
 }
