@@ -88,20 +88,11 @@ Polestar.Codex = {
 fn run(script: &str) -> Vec<Value> {
 	emitted(&RunAddon {
 		stubs: vec!["stub_nav.lua"],
-		addons: vec![Addon::files(
-			"Polestar",
-			&[
-				"Core/Init.lua",
-				"Core/ProfessionTrainers.lua",
-				"Nav/Nav.xml",
-			],
-		)],
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Core/ProfessionTrainers.lua", "Nav/Nav.xml"])],
 		before: WORLD.to_string(),
 		saved: Default::default(),
 		login: true,
-		script: format!(
-			"{CODEX_STUB}\nlocal GoTo = Polestar.GoTo\nlocal N = Polestar.Nav\nlocal nav = stub.nav\nnav.setPlayer(1429, 43.8, 65.8)\n{script}"
-		),
+		script: format!("{CODEX_STUB}\nlocal GoTo = Polestar.GoTo\nlocal N = Polestar.Nav\nlocal nav = stub.nav\nnav.setPlayer(1429, 43.8, 65.8)\n{script}"),
 	})
 }
 
@@ -144,31 +135,11 @@ fn goto_inn_mailbox_ironforge_ah_weapon_trainer_and_npc_ranked_by_travel_time() 
 	"#);
 	let v = &out[0];
 	assert_eq!(v["inns"], json!([[295, true], [5111, true]]), "inn lists friendly inns nearest first");
-	assert_eq!(
-		v["boxes"],
-		json!([[1429, true], [1453, true], [1455, true]]),
-		"mailbox lists all friendly mailboxes spatially, nearest first"
-	);
-	assert_eq!(
-		v["ifAh"],
-		json!([[8671, 1455, true]]),
-		"Ironforge auction house narrows to Ironforge's auctioneer"
-	);
-	assert_eq!(
-		v["weapons"],
-		json!([[11867, true], [11865, true]]),
-		"weapon trainer lists friendly weapon masters nearest first"
-	);
-	assert_eq!(
-		v["npc"],
-		json!([[1285, "Brother Paxton", true]]),
-		"NPC name finds Brother Paxton with travel time"
-	);
-	assert_eq!(
-		v["picked"],
-		json!({ "ok": true, "map": 1455, "label": "Auctioneer Buckler", "trip": true }),
-		"picking a result sets the arrow and starts a trip"
-	);
+	assert_eq!(v["boxes"], json!([[1429, true], [1453, true], [1455, true]]), "mailbox lists all friendly mailboxes spatially, nearest first");
+	assert_eq!(v["ifAh"], json!([[8671, 1455, true]]), "Ironforge auction house narrows to Ironforge's auctioneer");
+	assert_eq!(v["weapons"], json!([[11867, true], [11865, true]]), "weapon trainer lists friendly weapon masters nearest first");
+	assert_eq!(v["npc"], json!([[1285, "Brother Paxton", true]]), "NPC name finds Brother Paxton with travel time");
+	assert_eq!(v["picked"], json!({ "ok": true, "map": 1455, "label": "Auctioneer Buckler", "trip": true }), "picking a result sets the arrow and starts a trip");
 }
 
 #[test]
@@ -191,9 +162,5 @@ fn goto_search_works_in_other_interface_languages() {
 		emit({ de = deIds, dm = dmIds })
 	"#);
 	assert_eq!(out[0]["de"], json!([8671]), "localized compound query finds Ironforge auctioneer");
-	assert_eq!(
-		out[0]["dm"],
-		json!([["instance", "deadmines", true]]),
-		"landmark search finds The Deadmines entrance"
-	);
+	assert_eq!(out[0]["dm"], json!([["instance", "deadmines", true]]), "landmark search finds The Deadmines entrance");
 }
