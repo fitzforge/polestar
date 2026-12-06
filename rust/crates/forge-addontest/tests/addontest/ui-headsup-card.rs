@@ -106,7 +106,7 @@ const HOUSE_0_3_8: &str = r#"{"Badge": {"at": "TOPLEFT>card.TOPLEFT@173,-32", "h
 "scale": 1, "side": "above"}"#;
 
 fn run(script: &str) -> Value {
-		emitted(&RunAddon { stubs: vec!["stub_ui.lua"], addons: vec![Addon::files("Polestar", &UI_FILES)], script: format!("{PRE}{DUMP}{script}"), ..Default::default() }).remove(0)
+	emitted(&RunAddon { stubs: vec!["stub_ui.lua"], addons: vec![Addon::files("Polestar", &UI_FILES)], script: format!("{PRE}{DUMP}{script}"), ..Default::default() }).remove(0)
 }
 
 // A player who never touches the card's options sees it above the window, as wide as it, in the house look's own
@@ -451,7 +451,7 @@ end
 "#;
 
 fn run_on_screen(script: &str) -> Value {
-		emitted(&RunAddon {
+	emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "QoL/QoL.xml", "UI/UI.xml"])],
 		script: format!("{PRE}{DUMP}{LIVE}{ON_SCREEN}{script}"),

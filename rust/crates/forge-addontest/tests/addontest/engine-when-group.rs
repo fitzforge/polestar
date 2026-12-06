@@ -240,7 +240,8 @@ fn skip_passes_the_step_and_its_turn_in_goes_with_it_do_keeps_the_quest_on_the_r
 // "do" is never final: answered Skip later (Options, the group quests list), the route goes on without it.
 #[test]
 fn a_do_answer_takes_the_route_to_the_quest_and_a_later_skip_passes_it() {
-	let out = run(opts(r#"E.AnswerGroup(7, "do"); flush(); emit({ at = at(), q = E.GroupQuestion() or false }); E.AnswerGroup(7, "skip"); flush(); emit({ at = at(), q = E.GroupQuestion() or false })"#));
+	let out =
+		run(opts(r#"E.AnswerGroup(7, "do"); flush(); emit({ at = at(), q = E.GroupQuestion() or false }); E.AnswerGroup(7, "skip"); flush(); emit({ at = at(), q = E.GroupQuestion() or false })"#));
 	assert_eq!(out[0], json!({ "at": 1, "q": false }), "answered: the route takes the quest, nothing asks");
 	assert_eq!(out[1], json!({ "at": 3, "q": false }));
 }
