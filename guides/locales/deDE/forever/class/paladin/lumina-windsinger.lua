@@ -38,7 +38,7 @@ return {
 	-- {npc:248755} Lumina Windsinger
 	["Free {npc:248755}"] = "Befreie {npc:248755}",
 	-- {npc:248755} Lumina Windsinger · {area:228} Sepulcher
-	["The key goes in first: starting the escort before that gives the key quest no credit. Once she is out of her cage, {npc:248755} walks out through the keep and its courtyard while the gnolls attack, then runs for the dock and makes her own way back to the {area:228}. If she dies, the quest can be taken again when she is back in her cage."] = "Der Schlüssel zuerst: Beginnst du die Eskorte vorher, bekommt die Schlüsselquest keinen Fortschritt. Sobald sie aus dem Käfig ist, geht {npc:248755} durch die Festung und ihren Hof, während die Gnolle angreifen, dann läuft sie zum Dock und findet allein ihren Weg zurück zum {area:228}. Sterbt sie, kann die Quest wieder angenommen werden, wenn sie wieder im Käfig ist.",
+	["The key goes in first: starting the escort before that gives the key quest no credit. Once she is out of her cage, {npc:248755} walks out through the keep and its courtyard while the gnolls attack, then runs for the dock and makes her own way back to the {area:228}. If she dies, the quest can be taken again when she is back in her cage."] = "Erst der Schlüssel: Beginnst du die Eskorte vorher, bekommt die Schlüsselquest keinen Fortschritt. Sobald sie aus ihrem Käfig ist, geht {npc:248755} durch die Festung und ihren Hof hinaus, während die Gnolle angreifen, läuft dann zum Steg und findet allein zurück zum {area:228}. Stirbt sie, kann die Quest wieder angenommen werden, sobald sie wieder in ihrem Käfig ist.",
 
 	-- Step 6: Back to the Sepulcher
 	-- {area:228} Sepulcher
@@ -117,7 +117,7 @@ return {
 
 	-- Step 18: Old Fire-Eye
 	-- {quest:95140} Old Fire-Eye · {area:228} Sepulcher · {area:17065} Gilneas · {item:268484} Moonsilver Blade
-	["{quest:95140}, the great worgen, roams the woods south of the {area:228} toward the gates of {area:17065}. He is elite (level 25): players have killed him from 22 up, one needed a second, another soloed him at 25. A purple shield guards him until the first swing with the {item:268484} lands, and a message says when it breaks."] = "{quest:95140}, der große Werwolf, zieht durch die Wälder südlich des {area:228} zu den Toren von {area:17065}. Er ist Elite (Stufe 25): Spieler haben ihn ab 22 getötet, einer brauchte einen zweiten, ein anderer solo ihn bei 25. Eine lila Schild schützt ihn, bis der erste Schlag mit dem {item:268484} trifft, und eine Nachricht sagt, wann er bricht.",
+	["{quest:95140}, the great worgen, roams the woods south of the {area:228} toward the gates of {area:17065}. He is elite (level 25): players have killed him from 22 up, one needed a second, another soloed him at 25. A purple shield guards him until the first swing with the {item:268484} lands, and a message says when it breaks."] = "{quest:95140}, der große Worgen, streift durch die Wälder südlich des {area:228} Richtung der Tore von {area:17065}. Er ist Elite (Stufe 25): Spieler haben ihn ab 22 getötet, einer brauchte einen zweiten Versuch, ein anderer schaffte ihn mit 25 allein. Ein lila Schild schützt ihn, bis der erste Schlag mit {item:268484} trifft, und eine Meldung sagt dir, wann er bricht.",
 	-- {npc:259620} Lumina Windsinger · {area:228} Sepulcher
 	["{npc:259620}, the {area:228}"] = "{npc:259620}, das {area:228}",
 	-- {quest:95140} Old Fire-Eye · {item:268484} Moonsilver Blade
