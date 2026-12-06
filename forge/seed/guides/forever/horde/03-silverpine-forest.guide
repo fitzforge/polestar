@@ -433,7 +433,7 @@ step The Sepulcher
   turnin 422                          -- Dalar Dawnweaver, just north of Allister
   accept 423                          -- Dalar Dawnweaver
   turnin 439                          -- High Executor Hadrec, below ground
-  accept 440                          -- High Executor Hadrec, below ground: for Magistrate Sevren in Brill, on the way to the zeppelin at the end
+  accept 440 -- High Executor Hadrec, below ground: for Magistrate Sevren in Brill, on the way to the zeppelin at the end
 
 # Arugal's Folly (423, the chain's outdoor step after Valgan's spellbooks) and A Recipe For Death (447)
 # share one loop into the north-west hills (mobs 12-13 at about 14): the Moonrage worgen first, then the
