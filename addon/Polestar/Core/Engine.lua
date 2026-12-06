@@ -12989,6 +12989,7 @@ end
 Own.backgroundTabsDirty = false
 Own.backgroundDue = {} -- tab -> true: still to evaluate since the last evaluation
 Own.backgroundQueued = false
+Own.backgroundCursor = 0 -- last tab served while work is still queued
 -- One tab behind the active one evaluated now (it owes nothing more to the
 -- frames after); `quiet`: what it has to say waits for the evaluation that
 -- follows (Engine.SelectTab's). An evaluation of its own: what the last one
@@ -13009,19 +13010,25 @@ function Own.backgroundNext()
 	if Compat().InCombat() then
 		if next(Own.backgroundDue) then Own.backgroundTabsDirty = true end
 		Own.backgroundDue = {}
+		Own.backgroundCursor = 0
 		return
 	end
-	local tab, more
-	for i = 1, #tabs do
+	local tab, index, more
+	local count = #tabs
+	-- A fresh evaluation can mark earlier tabs due again while work remains.
+	-- Resume after the last tab served so later tabs still get a turn.
+	for offset = 1, count do
+		local i = (Own.backgroundCursor + offset - 1) % count + 1
 		local t = tabs[i]
 		if Own.backgroundDue[t] and i ~= activeIndex then
 			if tab then
 				more = true
 				break
 			end
-			tab = t
+			tab, index = t, i
 		end
 	end
+	Own.backgroundCursor = more and index or 0
 	if not more then Own.backgroundDue = {} end
 	if not tab then return end
 	Own.evaluateTab(tab)
