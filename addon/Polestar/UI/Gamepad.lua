@@ -1065,6 +1065,7 @@ end
 local function setCaptureInput(frame, enabled)
 	if frame.EnableGamePadButton then pcall(frame.EnableGamePadButton, frame, enabled) end
 	if frame.EnableKeyboard then pcall(frame.EnableKeyboard, frame, enabled) end
+	-- out of combat: only as a capture starts (G.StartCapture checks), never as it stops
 	if enabled and frame.SetPropagateKeyboardInput then pcall(frame.SetPropagateKeyboardInput, frame, false) end
 end
 
