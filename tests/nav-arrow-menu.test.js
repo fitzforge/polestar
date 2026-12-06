@@ -85,8 +85,6 @@ test('right-clicking the arrow opens its menu with waypoint, nearby, arrow and s
 	assert.equal(out.resetDisabled, true, 'Reset arrow position is disabled at the default position');
 	assert.equal(out.lockChecked, false, 'Lock arrow reflects ui.lockHud');
 	assert.deepEqual(out.labels, [
-		'Clear waypoint',
-		'-',
 		'Nearby services  \u203a',
 		'-',
 		'Route style  \u203a',
@@ -128,6 +126,7 @@ test('contextual items: manual override, multi-spot objective, held corpse targe
 			emptyLabels = labels(emptyItems),
 		})`);
 	assert.ok(out.spotLabels.includes('Next spot'));
+	assert.ok(!out.spotLabels.includes('Clear waypoint'), "the guide's own goal is never cleared from the menu");
 	assert.equal(out.cycled, 1, 'Next spot advances the area objective');
 	assert.ok(out.overrideLabels.includes('Back to the guide'));
 	assert.ok(out.overrideLabels.includes('Clear waypoint'));
@@ -144,6 +143,8 @@ test('actions: clear waypoint, lock arrow, hide arrow, reset arrow position and 
 		Polestar.UI = { ShowOptions = function(section) shownSection = section; wasHidden = Polestar.Hidden() end }
 		Polestar.Set("nav.arrowPos", { point = "CENTER", relPoint = "CENTER", x = 10, y = -20 })
 		Polestar.SetHidden(true)
+		-- A waypoint of your own: the one target the menu clears.
+		N.SetTarget(m, 60, 60, "Manual point")
 
 		local items = P.MenuItems(A.frame)
 		local reset = findItem(items, "Reset arrow position")

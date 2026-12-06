@@ -580,7 +580,8 @@ function Prompts.MenuItems(anchor)
 	if Nav.IsOverride() then
 		add({ text = L["Back to the guide"], icon = "chevron-left", onClick = function() Nav.BackToGuide() end })
 	end
-	if target and not (Nav.IsHeld and Nav.IsHeld()) then
+	-- Only a waypoint of your own: the guide's goal comes back with the next update anyway.
+	if target and Nav.IsOverride() and not (Nav.IsHeld and Nav.IsHeld()) then
 		add({ text = L["Clear waypoint"], icon = "cross", onClick = function() Nav.ClearTarget() end })
 	end
 
