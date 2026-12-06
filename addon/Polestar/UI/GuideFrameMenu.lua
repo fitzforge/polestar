@@ -154,6 +154,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.
 		if UI.QuickSettings and not inHeader("QuickSettings") then
 			add({ text = L["Quick settings"], icon = "sliders", onClick = function() UI.QuickSettings.Show(button) end })
+			-- A layout's or addon's own panel (QS.RegisterPanel: Atlas settings), each opened alone.
+			for _, it in ipairs(UI.QuickSettings.MenuItems and UI.QuickSettings.MenuItems(button) or {}) do add(it) end
 		end
 		if not inHeader("Settings") then
 			add({ text = L["Settings"], icon = "gear", onClick = function() UI.ShowOptions() end })
