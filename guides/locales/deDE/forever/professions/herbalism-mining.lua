@@ -23,7 +23,7 @@ return {
 
 	-- Step 4: Turn on Find Minerals · Professions tab (K by default)
 	-- {spell:2580} Find Minerals
-	["Turn on {spell:2580} · Professions tab (K by default)"] = "Schalte {spell:2580} an · Berufe-Reiter (standardmäßig K)",
+	["Turn on {spell:2580} · Professions tab (K by default)"] = "Schalte {spell:2580} an · Berufe-Reiter (Standard: K)",
 	["One kind at a time; the map marks both."] = "",
 
 	-- Step 5: Gather Peacebloom and Silverleaf and mine Copper until 15

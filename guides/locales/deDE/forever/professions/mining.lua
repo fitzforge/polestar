@@ -19,8 +19,8 @@ return {
 
 	-- Step 3: Turn on Find Minerals · Professions tab (K by default)
 	-- {spell:2580} Find Minerals
-	["Turn on {spell:2580} · Professions tab (K by default)"] = "Schalte {spell:2580} an · Berufe-Reiter (standardmäßig K)",
-	["Veins show on the minimap; dying turns it off."] = "Adern sind auf der Minikarte sichtbar; beim Sterben wird die Anzeige aus.",
+	["Turn on {spell:2580} · Professions tab (K by default)"] = "Schalte {spell:2580} an · Berufe-Reiter (Standard: K)",
+	["Veins show on the minimap; dying turns it off."] = "Adern erscheinen auf der Minikarte; ein Tod schaltet das ab.",
 
 	-- Step 4: Mine 140 Copper Ore
 	-- {item:2770} Copper Ore
@@ -34,7 +34,7 @@ return {
 
 	-- Step 6: Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "Schmelze 140 Kupferbarren · 70 für Bronze behalten · Berufe-Reiter (standardmäßig K)",
+	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "Schmelze 140 Kupferbarren · 70 für Bronze behalten · Berufe-Reiter (Standard: K)",
 	-- {item:2840} Copper Bar
 	["A point a bar to 25; Bronze takes a {item:2840} each."] = "Ein Punkt pro Barren bis 25; Bronze braucht je einen {item:2840}.",
 
@@ -64,18 +64,18 @@ return {
 
 	-- Step 13: Smelt 70 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "Schmelze 70 Zinnbarren · Berufe-Reiter (standardmäßig K)",
+	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "Schmelze 70 Zinnbarren · Berufe-Reiter (Standard: K)",
 	["Tin stops giving points at 75; Bronze needs all 70."] = "Zinn gibt ab 75 keine Punkte mehr; Bronze braucht alle 70.",
 
 	-- Step 14: Smelt 70 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "Schmelze 70 Bronzebarren · Berufe-Reiter (standardmäßig K)",
+	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "Schmelze 70 Bronzebarren · Berufe-Reiter (Standard: K)",
 	-- {item:2840} Copper Bar · {item:3576} Tin Bar
 	["A {item:2840} and a {item:3576} each. You end up near 105."] = "Je einen {item:2840} und einen {item:3576}. Du landest bei etwa 105.",
 
 	-- Step 15: Mine Copper and Tin until 125
 	["Mine Copper and Tin until 125"] = "Baue Kupfer und Zinn bis 125 ab",
-	["Cave mobs respawn fast: best well above their level."] = "Höhlenmobs respawnen schnell: am besten deutlich über ihrem Level.",
+	["Cave mobs respawn fast: best well above their level."] = "Höhlengegner erscheinen schnell neu: am besten deutlich über ihrer Stufe.",
 
 	-- Step 16: Train Expert Mining
 	-- {skill:186} Mining
@@ -96,8 +96,8 @@ return {
 
 	-- Step 20: Smelt 20 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "Schmelze 20 Eisenbarren · Berufe-Reiter (standardmäßig K)",
-	["A point every time up to 130; you end near 138."] = "Ein Punkt jedes Mal bis 130; du landest bei etwa 138.",
+	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "Schmelze 20 Eisenbarren · Berufe-Reiter (Standard: K)",
+	["A point every time up to 130; you end near 138."] = "Bis 130 jedes Mal ein Punkt; du landest bei etwa 138.",
 
 	-- Step 21: Mine Tin, Silver and Iron until 155
 	["Mine Tin, Silver and Iron until 155"] = "Baue Zinn, Silber und Eisen bis 155 ab",
@@ -105,7 +105,7 @@ return {
 
 	-- Step 22: Mine Tin, Silver and Iron until 175
 	["Mine Tin, Silver and Iron until 175"] = "Baue Zinn, Silber und Eisen bis 175 ab",
-	["Iron still gives points all the way to 175."] = "Eisen gibt bis 175 hinweg weiter Punkte.",
+	["Iron still gives points all the way to 175."] = "Eisen gibt bis 175 weiter Punkte.",
 
 	-- Step 23: Mine Iron, Gold and Mithril until 200
 	["Mine Iron, Gold and Mithril until 200"] = "Baue Eisen, Gold und Mithril bis 200 ab",
