@@ -215,7 +215,7 @@ return {
 	["{quest:94885}: only if a cultist dropped the log"] = "{quest:94885}: nur falls ein Kultist das Logbuch fallen gelassen hat",
 
 	-- Step 42: Loose Soil
-	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "Der lockere Boden liegt nordöstlich, westlich des Hofs von Elbrim, und jeder Grabstelle gehört ein Andenken.",
+	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "Die lockere Erde liegt im Nordosten, westlich von Elbrims Hof, und jedes Grab nimmt ein Andenken.",
 	-- {object:621813} Loose Soil (no name in this language: may be words) · {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
 	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "{object:621813}, westlich von Elbrims Bauernhof: jeder Grab nimmt eines der {item:266148}, die die Twilight Raiders fallen lassen",
@@ -516,7 +516,7 @@ return {
 	-- {area:16724} Farholde Keep
 	["Back to {area:16724}"] = "Zurück nach {area:16724}",
 	-- {area:16724} Farholde Keep
-	["The hearthstone is bound at {area:16724}'s inn."] = "Der Herdstein ist im Gasthaus von {area:16724} gebunden.",
+	["The hearthstone is bound at {area:16724}'s inn."] = "Der Ruhestein ist im Gasthaus von {area:16724} gebunden.",
 
 	-- Step 103: Farholde Keep
 	-- {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall

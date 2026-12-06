@@ -255,7 +255,7 @@ return {
 	-- Step 50: Dwarven Digging
 	-- {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["The dwarves of the {area:404} carry the Prospector's Picks."] = "Die Zwerge von {area:404} tragen die Spitzhacken der Grubenwächter.",
+	["The dwarves of the {area:404} carry the Prospector's Picks."] = "Die Zwerge von {area:404} tragen die Spitzhacken der Prospektoren.",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703}, an der Schmiede der Ausgrabungsstätte",
 
