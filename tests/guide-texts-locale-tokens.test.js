@@ -202,3 +202,50 @@ test('pack texts and interface strings are filled', () => {
 	assert.ok(interfaceChecked > 0, 'no interface strings found under addon/');
 	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
 });
+
+// The observed-name records (data/i18n/names-observed/<locale>.json) are
+// appended by hand in translation patches: the name fallbacks guides show
+// before the client has cached a quest, NPC or object. A record without a
+// token or a name, or two records giving one token different names, would
+// leave the names build to pick one silently. Duplicates that agree on the
+// name are harmless and allowed.
+test('observed name records are complete and never conflict', () => {
+	const dir = path.join(__dirname, '..', 'data', 'i18n', 'names-observed');
+	const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+	assert.ok(files.length > 0, 'no observed-name files found');
+	const violations = [];
+	let checked = 0;
+	const walk = (value, records) => {
+		if (Array.isArray(value)) {
+			for (const v of value) walk(v, records);
+		} else if (value && typeof value === 'object') {
+			if ('token' in value) records.push(value);
+			else for (const v of Object.values(value)) walk(v, records);
+		}
+	};
+	for (const file of files) {
+		let data;
+		try {
+			data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+		} catch (e) {
+			violations.push(`${file}: invalid JSON (${e.message})`);
+			continue;
+		}
+		const records = [];
+		walk(data, records);
+		checked += records.length;
+		const byToken = new Map();
+		for (const record of records) {
+			const { token, name } = record;
+			if (typeof token !== 'string' || !/^[a-z]+:\d+$/.test(token) || typeof name !== 'string' || !name) {
+				violations.push(`${file}: incomplete record ${JSON.stringify(record).slice(0, 80)}`);
+			} else if (byToken.has(token) && byToken.get(token) !== name) {
+				violations.push(`${file}: ${token} named both "${byToken.get(token)}" and "${name}"`);
+			} else {
+				byToken.set(token, name);
+			}
+		}
+	}
+	assert.ok(checked > 0, 'no observed name records found');
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
