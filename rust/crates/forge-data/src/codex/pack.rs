@@ -518,6 +518,17 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("enterFirst").num() > 0.0 {
 		parts.push(format!("b{}", num(&rec.get("enterFirst"))?));
 	}
+	// What it needs in the bags that it does not give (merge.rs `public_bring`, #5218: Fire Plume Forged's 2 Thorium
+	// Bars): z<item>,<count>,<item>,<count>... An older reader skips it (no objective kind is z).
+	let bring = rec.get("bring").items();
+	if !bring.is_empty() {
+		let mut v = Vec::new();
+		for b in bring.iter() {
+			v.push(num(&b.get("item"))?);
+			v.push(num(&b.get("count"))?);
+		}
+		parts.push(format!("z{}", v.join(",")));
+	}
 	Ok(parts.join(";"))
 }
 

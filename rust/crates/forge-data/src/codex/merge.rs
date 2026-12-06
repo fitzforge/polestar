@@ -527,6 +527,19 @@ fn public_enter_first(public: &V, quest_id: f64) -> Option<f64> {
 	mechanics_entry(public, quest_id).get("params").items().iter().find(|p| p.get("kind").as_str() == Some("delayed-offer")).and_then(|p| whole_id(&p.get("enter")))
 }
 
+/// What a quest needs in the bags that it does not give, by our public mechanics: each `collect` step with no
+/// target (no source to lead to: smelted, bought) and an item -> [item, count] (#5218: Fire Plume Forged's 2 Thorium
+/// Bars, which the Skeleton Key Mold's forging uses). Lookup's quest steps get them first as goals.
+fn public_bring(public: &V, quest_id: f64) -> Vec<[f64; 2]> {
+	let mut steps = mechanics_entry(public, quest_id).get("steps").items();
+	steps.sort_by(|a, b| ord(a.get("n").num() - b.get("n").num()));
+	steps
+		.iter()
+		.filter(|s| s.get("action").as_str() == Some("collect") && !s.get("target").truthy())
+		.filter_map(|s| Some([whole_id(&s.get("item").get("id"))?, whole_id(&s.get("count")).unwrap_or(1.0)]))
+		.collect()
+}
+
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
@@ -2386,6 +2399,19 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(instance) = public_enter_first(&inputs.mechanics_public, idf) {
 				o.set("enterFirst", instance);
 			}
+			let bring = public_bring(&inputs.mechanics_public, idf);
+			if !bring.is_empty() {
+				let list: Vec<V> = bring
+					.iter()
+					.map(|[item, count]| {
+						let r = Obj::new();
+						r.set("item", *item);
+						r.set("count", *count);
+						V::Obj(r)
+					})
+					.collect();
+				o.set("bring", V::from(list));
+			}
 			// One Forever hands in at one talk, never in the log (quests.json `direct`: Bloodpetal Sprouts, #2686), so
 			// the hand-in guides never take it as an accept.
 			if q.get("direct").truthy() {
@@ -2968,6 +2994,21 @@ mod tests {
 		i.mechanics_public = parse_json(public).unwrap();
 		let codex = merge_codex(&i);
 		assert_eq!(codex.quests.get("5527").get("enterFirst").num(), 429.0);
+	}
+
+	// #5218: Fire Plume Forged needs 2 Thorium Bars it does not give; the public mechanics' targetless `collect` step
+	// names them, and the Codex carries them for Lookup's step.
+	#[test]
+	fn fire_plume_forged_brings_its_thorium_bars_from_the_shipped_public_mechanics_5218() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "5802": { "id": 5802, "title": "Fire Plume Forged", "objectives": [{ "type": "item", "id": 14645, "count": 1, "text": "Unfinished Skeleton Key" }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		let bring = codex.quests.get("5802").get("bring").items();
+		assert_eq!(bring.len(), 1);
+		assert_eq!(bring[0].get("item").num(), 12359.0);
+		assert_eq!(bring[0].get("count").num(), 2.0);
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which

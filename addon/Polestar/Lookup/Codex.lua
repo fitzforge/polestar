@@ -19,7 +19,9 @@
 --       when the game offers it again once handed in (A Broken Trap), nil otherwise or
 --       when the pack predates it; its `enterFirst`: the instance map id whose first
 --       visit opens its giver's offer (A Reliquary of Purity after Dire Maul, #5278),
---       nil otherwise or when the pack predates it;
+--       nil otherwise or when the pack predates it; its `bring`: { { item, count } }, what
+--       it needs in the bags that it does not give (Fire Plume Forged's 2 Thorium Bars,
+--       #5218), nil otherwise or when the pack predates it;
 --       an event objective's `map`, `x`, `y`, `f`: where it is done, when known;
 --       a talk objective's `id`: the NPC to speak to, absent from packs before it;
 --       an NPC's or object's spawns { map, x, y, f, z }: z the height of its
@@ -444,6 +446,12 @@ local function decodeQuest(group, id, s)
 		elseif lead == "b" then
 			-- The instance whose first visit opens its offer (A Reliquary of Purity after Dire Maul, #5278): b<instance>.
 			rec.enterFirst = tonumber(sub(f, 2))
+		elseif lead == "z" then
+			-- What it needs in the bags that it does not give (Fire Plume Forged's 2 Thorium Bars, #5218):
+			-- z<item>,<count>,<item>,<count>...
+			local n, bring = numbers(sub(f, 2)), {}
+			for k = 1, #n - 1, 2 do bring[#bring + 1] = { item = n[k], count = n[k + 1] } end
+			rec.bring = bring
 		elseif f == "w" then
 			-- Its objective must be done before something wears off (Mother's
 			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.

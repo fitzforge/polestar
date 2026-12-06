@@ -6097,6 +6097,10 @@ function Own.goalDoneLive(s, g, goal)
 		end
 		if Own.starterTaken(s, g, goal) then return true end
 		if Own.usedLaterDone(s, g, goal) or Own.usedQuestDone(s, g, goal) then return true end
+		-- What a quest needs in the bags that it does not give (`bringFor`, Lookup: Fire Plume Forged's Thorium
+		-- Bars, #5218): done once that quest no longer needs it (ready to hand in, or handed in).
+		local bq = goal.bringFor
+		if bq and (questDone(bq) or (C.IsOnQuest(bq) and C.IsQuestReadyForTurnIn(bq))) then return true end
 		for _, q in ipairs(Own.handInsOf(s, g, goal) or NONE) do
 			if questDone(q) then return true end
 		end

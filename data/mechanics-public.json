@@ -998,9 +998,17 @@
 					"target": { "type": "item", "id": 14644 },
 					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
+				},
+				{
+					"n": 4,
+					"action": "collect",
+					"item": { "id": 12359 },
+					"count": 2,
+					"fact": "The quest does not give the 2 Thorium Bars: smelt them or buy them before you go.",
+					"confidence": "high"
 				}
 			],
-			"note": "Fire Plume Forged (5801, the Alliance's Scholomance key): the objective, the Unfinished Skeleton Key (14645), is made by using the Skeleton Key Mold (14644) at Fire Plume Ridge's lava lake, and the 2 Thorium Bars are in no objective. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
+			"note": "Fire Plume Forged (5801, the Alliance's Scholomance key): the objective, the Unfinished Skeleton Key (14645), is made by using the Skeleton Key Mold (14644) at Fire Plume Ridge's lava lake, and the 2 Thorium Bars are in no objective. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306). Step 4, the bars with no source to lead to, makes them a goal of Lookup's step (#5218: a player followed the arrow to the lake without them)."
 		},
 		"5802": {
 			"steps": [
@@ -1010,9 +1018,17 @@
 					"target": { "type": "item", "id": 14644 },
 					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
+				},
+				{
+					"n": 4,
+					"action": "collect",
+					"item": { "id": 12359 },
+					"count": 2,
+					"fact": "The quest does not give the 2 Thorium Bars: smelt them or buy them before you go.",
+					"confidence": "high"
 				}
 			],
-			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
+			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306). Step 4, the bars with no source to lead to, makes them a goal of Lookup's step (#5218: a player followed the arrow to the lake without them)."
 		},
 		"5097": {
 			"kinds": [

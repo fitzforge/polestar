@@ -1741,6 +1741,9 @@ function Dungeons.WorkLeft(r, here)
 		if o and not finished(g.oi) and g.t ~= "accept" and g.t ~= "turnin" and outsideOnly(o) and located(g) then
 			goals[#goals + 1] = g
 			placed[g.oi] = true
+		elseif g.bringFor and not (inLog(r.id) and K.IsQuestReadyForTurnIn(r.id)) and (tonumber(K.GetItemCount(g.item)) or 0) < (g.count or 1) then
+			-- What the quest needs in the bags that it does not give (Fire Plume Forged's Thorium Bars, #5218).
+			goals[#goals + 1] = g
 		end
 	end
 	for oi, o in ipairs(r.objectives or {}) do
@@ -3007,7 +3010,6 @@ function Dungeons.PickupGuide(key)
 			last.goals[#last.goals + 1] = { t = "note", text = format(L["%s: %s"], a.item and a.item.name or a.name, L[a.note]) }
 		end
 	end
-	local e = d.entrance
 	if located(e) then
 		-- A way in through the other faction's land says so on the step.
 		local enemy = Dungeons.EnemyEntrance and Dungeons.EnemyEntrance(key)
