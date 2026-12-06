@@ -230,7 +230,7 @@ return {
 	["Prowlers, {npc:3452} and {quest:881}"] = "Prowlers, {npc:3452} und {quest:881}",
 	-- {quest:876} Serena Bloodfeather · {quest:881} Echeyakee · {object:147524} Echeyakee's Lair (no name in this language: may be words)
 	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler
-	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "Savannah-Jäger ziehen westlich und nördlich des Wegekreuzes, und {quest:876} führt die Witchwing-Zirpervögel im fernen Nordwesten. {quest:881}, ein weisser Löwe, erscheint an den Kado-Rippen von {object:147524}, nördlich der Stadt.",
+	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "Savannenpirscher streifen westlich und nördlich des Wegekreuzes umher, und {quest:876} führt die Hexenschwingen-Harpyien im fernen Nordwesten an. {quest:881}, ein weißer Löwe, erscheint an den Kodoknochen von {object:147524}, nördlich der Stadt.",
 
 	-- Step 39: Chen's Empty Keg (optional hub)
 	-- {quest:819} Chen's Empty Keg

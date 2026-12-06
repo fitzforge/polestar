@@ -304,7 +304,7 @@ return {
 	-- {area:1770} Shadow Hold
 	["{area:1770} braziers"] = "Kohlenbecken in {area:1770}",
 	-- {area:1770} Shadow Hold · {item:13140} Blood Red Key · {npc:11018} Arko'narin
-	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "{area:1770} ist voll mit Mobs des Schattigen Rates der Stufen 53-55 in großen verknüpften Gruppen, viele mit Stuns. Die Dunkelwebber, Krieger und Durchsetzer lassen den {item:13140} etwa alle 30 Kills fallen, und er öffnet die Zelle von {npc:11018}.",
+	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "{area:1770} ist voller Gegner des Schattenrats der Stufen 53-55 in großen verbundenen Gruppen, viele mit Betäubungen. Die Dunkelweber, Hexenmeister und Vollstrecker lassen {item:13140} etwa bei jedem dreißigsten Kill fallen, und es öffnet die Zelle von {npc:11018}.",
 	-- {object:176159} Brazier of Malice
 	["{object:176159}, below ground"] = "{object:176159}, unterirdisch",
 	-- {object:176160} Brazier of Suffering
