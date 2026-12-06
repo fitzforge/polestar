@@ -376,7 +376,7 @@ return {
 	-- Step 80: Craft 36 Nightscape Pants until 235
 	-- {item:8193} Nightscape Pants
 	["Craft 36 {item:8193} until 235"] = "制作{item:8193} ×36 至 235",
-	["No points past 225 until Artisan is trained."] = "学会专家级制皮后，技能才能超过 225 点。",
+	["No points past 225 until Artisan is trained."] = "学了这一专业的大师级后，技能才能超过 225 点。",
 
 	-- Step 81: Choose your specialisation
 	["Choose your specialisation"] = "选择专精",
