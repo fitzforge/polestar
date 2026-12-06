@@ -475,6 +475,7 @@ forever/horde/40-50/02-feralas	step 51	0:1524,314>1665,172	detour 2.11x straight
 forever/horde/40-50/02-feralas	step 57	1:1847,-4403>1931,-4223	detour 2.01x straight on leffe, no named passage
 forever/horde/40-50/02-feralas	step 58	1:1847,-4359>2150,-4650	detour 1.57x straight on leffe, no named passage
 forever/horde/40-50/02-feralas	step 100	1:-3740,222>-4014,357	detour 1.70x straight on grid, no named passage
+forever/horde/40-50/02-feralas	step 112	1:-4858,1599>-4951,1738	detour 1.70x straight on leffe, no named passage
 forever/horde/40-50/04-tanaris	step 14	1:-7985,-3852>-7959,-3827	detour 1.87x straight on leffe, no named passage
 forever/horde/40-50/04-tanaris	step 28	1:-9150,-4083>-8849,-4370	detour 2.14x straight on grid, no named passage
 forever/horde/40-50/04-tanaris	step 35	0:-7022,-1782>-6494,-1164	detour 1.76x straight on grid, no named passage

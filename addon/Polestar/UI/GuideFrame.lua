@@ -625,8 +625,8 @@ GF.Part(function(GF)
 	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's or
 	-- learn step's recipe item, or, with none, its recipe's spell; in every guide the item a Use row uses, a collect
 	-- collects and an item-started accept starts (UI/RowItems.lua); in a profession guide also its materials (buy, the
-	-- Auction House), the item an equip step equips, the spell a cast or buff step casts, the profession's own icon on
-	-- a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
+	-- Auction House), the item an equip step equips, a way's icon item, the spell a cast or buff step casts, the
+	-- profession's own icon on a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
 	-- GF.PaintGatherRow; the profession's icon is the skill line's). The glyph stays only where the client gives nothing.
 	function GF.GoalIcon(goal)
 		local C = ns.Compat
@@ -643,7 +643,7 @@ GF.Part(function(GF)
 		local E = Engine()
 		if not (E and E.GuideKind and E.GuideKind() == "profession") then return nil end
 		local t, item = goal.t, type(goal.item) == "number" and goal.item or nil
-		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip") then
+		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip" or t == "way") then
 			return C.ItemIcon and C.ItemIcon(item) or nil
 		end
 		-- A cast, an aura, or a specialisation to pick: the spell's own icon.
@@ -2844,6 +2844,12 @@ GF.Part(function(GF)
 			local g = groups[gi]
 			if not g.done then return UI.GroupName(view, g), g.kind end
 		end
+		-- A choice of ways with no pick yet (`way` goals, Own.wayState nil): the steps after it wait for the pick, so
+		-- no later step is named, never one that reads as if the choice could be passed by.
+		local live = E.GetStepView(index, true)
+		for _, gv in ipairs(live and live.goals or {}) do
+			if gv.t == "way" and gv.wayState == nil then return nil end
+		end
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0
 		for s = index + 1, count do
@@ -3294,8 +3300,20 @@ GF.Part(function(GF)
 		-- are level 32-35") and what else there is: this guide's quests still
 		-- worth doing near the player (a click shows the first one's step), and
 		-- a dungeon at the character's level, one line that opens its page
-		-- (UI.DungeonToast.GrindLine, worked out once per step and level).
-		local function addGrind(goal)
+		-- (UI.DungeonToast.GrindLine, worked out once per step and level). A
+		-- grind of over an hour at the player's pace puts that dungeon first
+		-- (leadGrind, before the goal's row: UI.DungeonToast.GrindLead, #4948);
+		-- `led`: it did.
+		local function leadGrind(goal)
+			if goal.t ~= "level" or not GF.live then return false end
+			local DT = UI.DungeonToast
+			local d = DT and DT.GrindLead and DT.GrindLead(guide, view, goal)
+			if not d then return false end
+			local l = addLine("dungeon", "icon-dungeon", "dungeon", d.lead, nil, d.name, false)
+			l.psDungeon = d
+			return true
+		end
+		local function addGrind(goal, led)
 			if goal.t ~= "level" or not GF.live then return end
 			local h = goal.status ~= "done" and GF.On("leftOut") and E.GrindHint and E.GrindHint(view.index)
 			if h then
@@ -3321,6 +3339,7 @@ GF.Part(function(GF)
 				l.psBack = back
 				l.Chevron:SetTexture(Theme.Media("chevron-right"))
 			end
+			if led then return end
 			local DT = UI.DungeonToast
 			local d = DT and DT.GrindLine and DT.GrindLine(guide, view, goal)
 			if not d then return end
@@ -3353,8 +3372,9 @@ GF.Part(function(GF)
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
 			for _, goal in ipairs(cardGoals(view, groups, focus)) do
+				local led = leadGrind(goal)
 				addRow(goal, rowWho(goal, groups, focus), focus ~= nil and goal.group ~= focus)
-				addGrind(goal)
+				addGrind(goal, led)
 			end
 		else
 			-- The focus person's other groups on the same visit (Thundris
@@ -3488,8 +3508,9 @@ GF.Part(function(GF)
 			for i, goal in ipairs(list) do
 				local k = kept[i]
 				if k == true then
+					local led = leadGrind(goal)
 					addRow(goal, nil, false)
-					addGrind(goal)
+					addGrind(goal, led)
 				elseif k then
 					addRow(goal, nil, false, k)
 				elseif model.doneOpen or inPlace then

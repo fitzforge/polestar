@@ -168,3 +168,81 @@ fn goto_on_a_skipped_step_undoes_its_skip_the_same_way() {
 		emit(state())"#);
 	assert_eq!(out[0], json!({ "live": 2, "skipped": "- - - - - - -", "when": "- - - - - - -" }));
 }
+
+// #4948 (Riverglades, step 68 "Level 44 at the pirates"): a player 1.3 levels behind the route skipped the grind and
+// was sent on to level 44 quests at 42. Skipping a grind step that leaves the player more than a level under the
+// quests the guide takes after it asks first; the answer skips only the step it was asked for. A grind a level or
+// less short, or a step that grinds nothing, skips at once. The whole addon (the window's Skip, GF.SkipStep, and the
+// game's popup as the stub records it).
+const GRIND: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/undo", pack = "test", title = "Riverglades", minLevel = 40, maxLevel = 50,
+	steps = {
+		{ title = "Level 44 on the Eastsea pirates", goals = { { t = "level", level = 44 } } },
+		{ title = "The pirates' second wave", goals = {
+			{ t = "accept", quest = 95122, title = "The Second Wave", qlvl = 44, npc = 901, map = 1429, x = 50, y = 50 },
+			{ t = "accept", quest = 95123, title = "Powder Kegs", qlvl = 45, npc = 901, map = 1429, x = 50, y = 50 } } },
+		{ title = "Walk", goals = { { t = "goto", map = 1429, x = 30, y = 30, text = "Walk" } } },
+	},
+})
+"#;
+
+fn run_grind_skip(level: u32, xp: u32, script: &str) -> Value {
+	json!(emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}\nw.level = {level}\nw.setXP({xp}, 400)\n"),
+		addons: vec![Addon::name("Polestar")],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/undo" }"#.into())],
+		script: [TEST_PACK, TEST_SOURCE, GRIND, HELPERS, "stub.login()", r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#, script].join("\n"),
+		..Default::default()
+	}))
+}
+
+const SKIP: &str = r#"
+local GF = Polestar.UI.GuideFrame
+stub.popups = {}
+local warn = E.SkipWarning() or false
+local r = GF.SkipStep(); flush()
+local p = stub.popups[1]
+emit({ warn = warn, r = r or false, asked = p and p.args[1] or false, live = E.GetLiveStep() })
+if p then
+	StaticPopupDialogs[p.which].OnAccept(nil, p.args[3]); flush()
+	emit({ live = E.GetLiveStep(), skipped = Polestar.CharState().skipped["test/undo"][1] or false })
+end
+"#;
+
+#[test]
+fn t_4948_skipping_a_grind_that_leaves_you_over_a_level_under_the_next_quests_asks_first() {
+	let out = run_grind_skip(42, 280, SKIP);
+	assert_eq!(
+		out[0],
+		json!({ "warn": { "level": 44, "you": 42 }, "r": "asked", "asked": "Skip this grind? The next quests are level 44, you are 42.", "live": 1 }),
+		"42.7 against level 44 quests: asked, not skipped"
+	);
+	assert_eq!(out[1], json!({ "live": 2, "skipped": true }), "Skip it skips the grind");
+	// 43.1: less than a level under them, skipped at once.
+	let out = run_grind_skip(43, 40, SKIP);
+	assert_eq!(out[0], json!({ "warn": false, "r": true, "asked": false, "live": 2 }));
+}
+
+#[test]
+fn t_4948_the_skip_question_skips_only_the_step_it_was_asked_for() {
+	let out = run_grind_skip(
+		42,
+		280,
+		r#"
+		local GF = Polestar.UI.GuideFrame
+		stub.popups = {}
+		GF.SkipStep(); flush()
+		local p = stub.popups[1]
+		stub.world.level = 44; stub.fire("PLAYER_LEVEL_UP", 44); flush()   -- the grind done meanwhile: the route moved on
+		local live = E.GetLiveStep()
+		StaticPopupDialogs[p.which].OnAccept(nil, p.args[3]); flush()
+		emit({ before = live, after = E.GetLiveStep(), skipped = Polestar.CharState().skipped["test/undo"] and Polestar.CharState().skipped["test/undo"][2] or false })
+		-- A step that grinds nothing skips at once.
+		stub.popups = {}
+		emit({ r = GF.SkipStep() or false, asked = #stub.popups, live = E.GetLiveStep() })"#,
+	);
+	assert_eq!(out[0], json!({ "before": 2, "after": 2, "skipped": false }), "the answer came for step 1: step 2 stays");
+	assert_eq!(out[1], json!({ "r": true, "asked": 0, "live": 3 }));
+}

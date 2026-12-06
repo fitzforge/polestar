@@ -1088,8 +1088,15 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if goal.hearthText then parts[#parts + 1] = goal.hearthText end
 	-- A travel step's flight or walk: the work it leads to (#1588).
 	if goal.purposeText then parts[#parts + 1] = goal.purposeText end
-	-- A level goal: the XP still to earn.
-	if goal.xpLeft then parts[#parts + 1] = format(L["%s XP to go"], thousands(goal.xpLeft)) end
+	-- A level goal: the XP still to earn; when the dungeon leads the step for a
+	-- long grind (UI.DungeonToast.GrindLead, #4948), the grind's time at the
+	-- player's pace after it ("≈23h 10m": Theme.Approx, "~" in a face without "≈").
+	if goal.xpLeft then
+		parts[#parts + 1] = format(L["%s XP to go"], thousands(goal.xpLeft))
+		local DT, Q = UI.DungeonToast, ns.QoL
+		local seconds = DT and DT.GrindLeadSeconds and DT.GrindLeadSeconds(goal)
+		if seconds and Q and Q.Duration then parts[#parts + 1] = format(L["grind %s at your pace"], Theme.Approx() .. Q.Duration(seconds)) end
+	end
 	-- Finished quests the guide hands in before the level is needed (#1431):
 	-- what they give, or that they cover it ("hand in first").
 	if goal.xpLeft and (goal.readyXp or 0) > 0 then

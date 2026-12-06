@@ -87,7 +87,8 @@ Only these globals may be assigned anywhere under `addon/` (enforced by
 `rust/crates/forge-addontest/tests/addontest/syntax.rs` via `luac -l`):
 
 `Polestar`, `PolestarDB`, `PolestarCharDB`, `PolestarRecorderDB`,
-`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
+`PolestarDiagnosticsDB` (Polestar_Diagnostics, the maintainers' addon),
+`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARDIAG<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
 claimed only while no addon has it), `BINDING_NAME_POLESTAR_*`, in
 `Polestar_Nav` only `Polestar_NavEngine`
 (the engine's handoff), `PolestarPathData` (the walking maps) and, in
@@ -97,6 +98,24 @@ installed and cleared when it stands down; "Nav API").
 
 Everything else is `local` or lives on the `Polestar` table. Named frames must
 be prefixed `Polestar`.
+
+### Events and functions the game refuses
+
+`rust/crates/forge-addontest/tests/addontest/restricted-api.rs` fails a build
+whose addon code names an event Forever closes to addons (its API
+documentation's `CallbackEvent` events: the combat log, `ENCOUNTER_STATE_CHANGED`,
+`MINIMAP_PING` and the rest; registering one draws the blocked-action popup,
+#4862), calls a function the game refuses addon code (`SetRaidTarget` and the
+other raid mark and targeting functions, #4449), or calls one it refuses in a
+fight (`SetPassThroughButtons`, `SetPropagateMouseClicks`,
+`SetPropagateMouseMotion`, `SetPropagateKeyboardInput`, the key binding
+functions) with no combat check before it in the same function: a call of
+`InCombatLockdown` or of a function that makes one (`Compat.InCombat`,
+`QoL.Secure`, a file's own `combat()`). A function handed to `QoL.Secure` or
+registered for `PLAYER_REGEN_ENABLED` is checked; a file's local helper is
+checked when every call of it is. A call that runs only out of combat for a
+reason the test cannot see says why on its line or the line above:
+`-- out of combat: <why>`.
 
 ## Core
 
@@ -543,6 +562,8 @@ Polestar.HandlerPlace(kind, where, fn) -> at, of | nil   -- fn's place among the
 Polestar.NoteMadeAt(fn, from) -> fn / MadeAt(fn) -> site | nil   -- where a callback run through a shared function was made (past Init.lua and `from`), for the perf probe's names
 Polestar.Perf.Start() / Stop() / Reset() / IsOn() / Ran() / Cost()   -- the perf probe (/polestar perf); Cost: ms a call
 Polestar.Perf.ReportText() / ReportLines()   -- all it measured / the report's section; nil when it has not run this session
+Polestar.LoginTimes.Lines() / Text() / Slow()   -- what this session's login cost (Core/Perf.lua's login times, always taken): /polestar perf login; the report's lines when Slow()
+Polestar.LoadNoted(load, name) -> pcall's returns   -- LoadAddOn(name) timed for the login times (Polestar's on-demand loads, Polestar_Nav's continent parts)
 Polestar.DiscordURL           -- the Polestar Discord's invite
 ```
 
@@ -1879,6 +1900,7 @@ Polestar.Engine.GetStepView(i, shared?) -> view | nil   -- built afresh; shared 
 Polestar.Engine.GetSection(i) -> { index, title, skill, skillLine, from, to, rank, state } | nil   -- the skill range step i of a profession guide is under (GUIDE_FORMAT.md, "Sections"): title "First Aid 1-40" (the client's profession name), state "done" (the player's skill reached `to`), "current" (the first range it has not) or "ahead"; the view's `section`. The steps of a done range are done unless one trains a rank the player lacks, and a range's counted collect/buy goals ask for their count less what its `craft … until` goals would have used from `from` to the skill (Own.needOf)
 Polestar.Engine.Next() / Prev() / Goto(i)    -- look at another step; changes nothing (Goto un-skips its target)
 Polestar.Engine.Skip() -> stepIndex         -- skip the step shown, saved; fires PLAYER_SKIPPED_STEP
+Polestar.Engine.SkipWarning() -> { level, you } | nil   -- the step shown grinds to a level and skipping it leaves the player more than a level under the quests after it (#4948): the window asks before it skips
 Polestar.Engine.Unskip(i) -> bool           -- undo a skip
 Polestar.Engine.SkipUpTo(i) -> n             -- party sync accepted: skip the open steps from the live one up to i (ticks, skips kept); one undo of the first takes all back
 Polestar.Engine.GetLiveStep() -> i | nil    -- the first open step, whatever step is shown
@@ -2464,16 +2486,25 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for the character's faction or neutral, and its class, that Nav does not
   know, once a flight map has opened on that continent for the character,
   `flags.taxiSeen`, below; on another, none: one not known there may have
-  been learnt before Polestar ran, #1795) within the
-  radius is a line of its own, kind "flight": "Learn the flight path at
+  been learnt before Polestar ran, #1795) little out of the way
+  is a line of its own, kind "flight": "Learn the flight path at
   Thelsamar" (the node's name in the client's language before the comma),
   under it the later step whose `getfp` learns it ("Step 25"), else "Flight
   path"; a click leads the arrow there (the waypoint's step is `FLY_STEP`,
   -2, which no guide step has). One at a time, after the quest lines (it
   joins only while fewer than `HERE_SHOW` show), measured to the flight
-  master as an objective is (`HERE_RADIAL`: the radius, `HERE_CLEAR`, the
-  walk check), with the lines' dismiss, expiry and blocks; not while a timed
-  quest's clock runs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
+  master as a hand-in is (#4965: a player goes further out of the way for a
+  flight path than for ten mobs): its detour (`Own.hereDetour`) at most
+  `behavior.whileHereFlightSeconds` (60 s by default, 0 to 180, Options'
+  "Flight paths: how far out of your way" under "Flight paths you pass"),
+  or any detour within `HERE_TOWN` yards while the player rests in a town
+  (0: those only); never past `e.far` yards (`HERE_FAR`, or the walk there
+  and back in its seconds when that is further: 504 yd at 180 s); the
+  hand-in's walk check (`Own.hereTurninOk`: another floor, a long way round
+  in town, the router's detour), turned away checked again later
+  (`Own.hereWalkWait`); with the lines' dismiss, expiry and blocks; not
+  while a timed quest's clock runs. The kill and collect radius
+  (`behavior.whileHereRadius`) is not theirs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
   each build), each travel-data node's goal (at the node's own world point)
   and entry kept while the node is (`Own.hereFlyOf`, weak by node), so a
   dismiss holds across builds. Learning it (the flight map, "New flight path
@@ -2871,7 +2902,15 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   step's quests by hand brings the rest back too (#1372). A leveling guide
   skipped to its end finishes, hands off and asks as before. With no step
   open, the guide menu's Skip this step is off and `/polestar skip` says
-  there is nothing to skip.
+  there is nothing to skip. A grind step that would leave the player more
+  than a level under the quests the guide takes after it
+  (`Engine.SkipWarning()`: `Engine.GrindHint`'s lowest level against the
+  player's level and its share, `Own.SKIP_BEHIND` 1; #4948) asks before the
+  window's Skip, the menu's or `/polestar skip` skips it (`GF.SkipStep`:
+  "Skip this grind? The next quests are level 44, you are 42.", Skip it or
+  Cancel; the answer skips only the step it was asked for). The gamepad
+  interface has no such window: it says so in chat, and a second skip within
+  10 seconds skips.
 - **Quests that leave the log** after the route has passed their accept
   (abandoned, failed): the live step does not jump back to the giver
   unasked. A quest that left the log this session (`QUEST_REMOVED`, until it
@@ -2927,7 +2966,22 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   them. Other open work of the step leads; with none, the arrow leads to the
   quest's giver (`Own.failedAim`: its accept nearest before the step).
   Abandoning it (`Own.wasFailed`) sends the route back to the giver without
-  asking, whatever `behavior.lostQuests` says, with the chat line.
+  asking, whatever `behavior.lostQuests` says, with the chat line. An
+  escort's giver (its accept with `escort`) is led to with the waypoint's
+  `warning`, "If Lakota Windsong isn't there, wait for the respawn" (its NPC by
+  name, `Own.respawnNote`), from the failure until the quest is taken again
+  (`Own.escortFailed`). The arrow wraps a target's warning at its own width
+  with two more lines for it.
+- **An escort under way** (#5009, `Own.escortAim`): while the live step's
+  current goal is an escort's work (compiled `escort`, not the accept) and
+  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
+  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
+  It leads to where the walk ends: the quest's event objective in the quest
+  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
+  goal's own place, else its quest's fallback place (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
+  before; failed, its goals are lost as above. The arrow's part is under
+  Nav ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
@@ -4489,6 +4543,19 @@ for Durotar Tigers and Scorpids", two names at most, then "and 2 more", over "Lo
 both wrapped at the arrow's width. A step is named one way wherever it is said: the arrow's and the journey's label
 on the way ("Mine Copper Veins in Red Cloud Mesa", `Own.areaLabel`) and the roam line take the action row's words
 (`KindCraft.GatherAction` / `GatherObject`: the kinds or beasts the step's areas offer the character).
+
+Escorts (#5009): while the target is an escort under way (the Engine's waypoint with `escort`, the escorted NPC's id:
+Engine "An escort under way"), the arrow's label is "Escort Lakota Windsong" after the follow glyph (Media/UI
+`icon-group`, the step's group mark, in the arrow's colour), and the route's leg is the line under it ("Cross the
+bridge to Darkcloud Pinnacle"); the dart points at where the walk ends. The client gives no NPC's position
+(`UnitPosition` answers for the player and the group only), so while the NPC is in sight (`Nav/Escort.lua`,
+`Escort.InSight(npc)`: its nameplate up, or it is the target and visible, the mouseover or a soft target,
+`softinteract` / `softfriend`; nameplates off, the others suffice) the arrow does not point: mode "escort", the
+dial at rest with the follow glyph in the arrival colour, "Escort Lakota Windsong" over "Stay with her" ("him" by
+`UnitSex`, else "Stay close") and the yards left to the end ("850 yd to go"). Unseen for `Escort.LOST` (3) seconds
+it is out of sight; each state holds `Escort.HOLD` (2) seconds at least. The units are looked at every
+`Escort.CHECK` (0.25) seconds at most, only while the target is an escort; the nameplate and mouseover events note
+only the watched NPC (`Escort.Stop` when the target is no escort).
 
 Node spawn markers (`Nav/Nodes.lua`, data `Core/NodeData.lua` from `profession gathering spawns`): while any
 gathering guide's tab is open, active or not, `Engine.TabNodeWants()` gives each tab's current step's wants (its
@@ -11427,7 +11494,18 @@ levels or more ahead, "Level with <leveling guide> meanwhile: this guide picks
 up at level N" (`GF.LevelBack`: the tab the class quest heads-up opened it
 from, else an open leveling guide's tab, else `Engine.StartingGuide()` for a
 new tab; a click shows that tab or opens it, the guide waiting keeps its own),
-before the dungeon line; and
+before the dungeon line (`UI.DungeonToast.GrindLine`: "Or run Wailing
+Caverns (17–24) with a group: 2 quests to pick up first."). When the grind
+would take over an hour at the XP tracker's rate (`DT.GrindSeconds`: the
+goal's XP to go less what the finished quests give; #4948) the dungeon leads
+instead (`DT.GrindLead`): its line comes above the level goal's row and says
+what its quests to take now give (`Dungeons.QuestXP`'s ready ones, in
+`UI.LevelTip.Text`'s words: "Run <dungeon> (<its levels>) with a group: 4
+quests, +1.4 levels toward level 44."; shorter than the line under the goal,
+so it holds its two lines), and the goal's row follows with the grind's time
+("4,200 XP to go · grind ≈1h 24m at your pace", `DT.GrindLeadSeconds`); once it leads
+it keeps leading down to 50 minutes (`DT.LEAD_BACK`). With no rate, or no
+dungeon, the step reads as before. And
 with `GF.OFF_ROUTE_NUDGE` (3) or more quests in the log off the route
 (`RoutePlan.OffRoute`, worked out when the step changes) a line that opens
 the quest room on them (`UI.ShowQuestRoom("offroute")`); off with
