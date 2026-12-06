@@ -1,0 +1,118 @@
+'use strict';
+// A filled locale guide text must carry the English key's {kind:id} tokens
+// and its line breaks: a dropped token loses a name, item or place in game,
+// and a doubled escape shows as "\n" on screen. Empty texts (not yet
+// translated) are skipped. Two deviations the files themselves mark are
+// allowed: a token the comment above the entry calls "(no name in this
+// language: may be words)" may be dropped and written as words, and a token
+// from a "-- plural, as words:" line may be added for an English plural.
+// This reads guides/locales/ only — no data pack, no Lua — so it runs where
+// `forge i18n guides check` cannot (that check needs the compiled packs).
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const BASE = path.join(__dirname, '..', 'guides', 'locales');
+const ENTRY = /^\t\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",?\s*$/;
+const TOKEN = /\{[a-z]+:\d+\}/g;
+
+function luaFiles(dir) {
+	const out = [];
+	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+		const p = path.join(dir, e.name);
+		if (e.isDirectory()) out.push(...luaFiles(p));
+		else if (e.name.endsWith('.lua')) out.push(p);
+	}
+	return out;
+}
+
+function tokenCounts(s) {
+	const counts = new Map();
+	for (const t of s.match(TOKEN) || []) counts.set(t, (counts.get(t) || 0) + 1);
+	return counts;
+}
+
+function tokensIn(s) {
+	return new Set(s.match(TOKEN) || []);
+}
+
+// Tokens the comments above an entry mark "(no name in this language: may be
+// words)": written as words in the translation instead of kept as a token.
+function wordsAllowed(commentText) {
+	const allowed = new Set();
+	for (const segment of commentText.split('·')) {
+		if (segment.includes('no name in this language')) {
+			for (const t of tokensIn(segment)) allowed.add(t);
+		}
+	}
+	return allowed;
+}
+
+// Tokens from "-- plural, as words:" lines: the English writes the plural in
+// words and the translation may use the singular's token for it.
+function pluralAllowed(commentText) {
+	const allowed = new Set();
+	for (const line of commentText.split('\n')) {
+		if (line.includes('plural, as words')) {
+			for (const t of tokensIn(line)) allowed.add(t);
+		}
+	}
+	return allowed;
+}
+
+test('filled locale guide texts keep the English tokens and line breaks', () => {
+	const violations = [];
+	let scanned = 0;
+	let filled = 0;
+	for (const locale of fs.readdirSync(BASE)) {
+		const dir = path.join(BASE, locale);
+		if (!fs.statSync(dir).isDirectory()) continue;
+		for (const file of luaFiles(dir)) {
+			if (path.basename(file) === '_pack.lua') continue;
+			const shown = `${locale}/${path.relative(dir, file)}`;
+			let comments = '';
+			for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+				if (line.startsWith('\t--')) {
+					comments += `${line}\n`;
+					continue;
+				}
+				const m = ENTRY.exec(line);
+				if (!m) {
+					if (line.trim()) comments = '';
+					continue;
+				}
+				const [, key, text] = m;
+				const above = comments;
+				comments = '';
+				scanned += 1;
+				if (!text) continue;
+				filled += 1;
+				if (text.includes('\\\\n')) {
+					violations.push(`${shown}: doubled escape in "${key.slice(0, 60)}"`);
+				}
+				if (key.split('\\n').length !== text.split('\\n').length) {
+					violations.push(`${shown}: line breaks differ in "${key.slice(0, 60)}"`);
+				}
+				const want = tokenCounts(key);
+				const got = tokenCounts(text);
+				const asWords = wordsAllowed(above);
+				const asPlural = pluralAllowed(above);
+				for (const [t, n] of want) {
+					if ((got.get(t) || 0) < n && !asWords.has(t)) {
+						violations.push(`${shown}: drops ${t} in "${key.slice(0, 60)}"`);
+					}
+				}
+				for (const [t, n] of got) {
+					if (n > (want.get(t) || 0) && !asPlural.has(t)) {
+						violations.push(`${shown}: adds ${t} in "${key.slice(0, 60)}"`);
+					}
+				}
+			}
+		}
+	}
+	assert.ok(scanned > 0, 'no locale guide entries found under guides/locales');
+	assert.ok(filled > 0, 'no filled locale entries found');
+	assert.equal(violations.length, 0, violations.slice(0, 20).join('\n'));
+});
