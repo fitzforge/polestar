@@ -582,7 +582,7 @@ return {
 	-- Step 129: Craft 24 Runecloth Belts until 240
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
 	["Craft 24 Runecloth Belts until 240"] = "",
-	["No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "学了这一专业的大师级后，技能才能超过 225 点。",
 
 	-- Step 130: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -650,7 +650,7 @@ return {
 	-- {item:14504} Pattern: Runecloth Shoulders
 	["Buy {item:14504} at the Auction House"] = "",
 	["A world drop: with it, the shoulders reach 300."] = "",
-	["None listed, or too dear"] = "",
+	["None listed, or too dear"] = "拍卖行没货或太贵",
 
 	-- Step 145: Buy Pattern: Wizardweave Turban at the Auction House
 	-- {item:14505} Pattern: Wizardweave Turban

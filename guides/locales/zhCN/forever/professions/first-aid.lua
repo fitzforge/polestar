@@ -41,7 +41,7 @@ return {
 	["Train Journeyman {skill:129}"] = "",
 
 	-- Step 8: Learn Heavy Linen Bandage
-	["Taught at 40, earlier in the guide."] = "",
+	["Taught at 40, earlier in the guide."] = "指南前面已安排在 40 点时学习。",
 
 	-- Step 9: Craft 13 Heavy Linen Bandages until 80
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
