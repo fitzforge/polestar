@@ -20506,7 +20506,13 @@ function Engine.Goto(i)
 	-- Leaving the open step backwards forgets its in-step latches.
 	if comp and i < comp and current and current == comp then clearInStep(current) end
 	computed = comp
-	Own.view(i)
+	-- A guide ended with steps left open (Own.endReached) has no live step: one
+	-- of them gone to is looked at, not taken back as the live step.
+	if Own.leveling(guide) and ns.CharState().guideEnds[guide.id] and comp then
+		pin, pinDone = i, stepDone(i)
+	else
+		Own.view(i)
+	end
 	evaluate()
 end
 

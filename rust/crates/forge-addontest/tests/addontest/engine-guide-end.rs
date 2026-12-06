@@ -271,19 +271,21 @@ fn playing_it_through_ends_it_complete_and_start_next_loads_the_next_guide_in_th
 }
 
 #[test]
-fn going_back_to_the_live_step_keeps_the_guide_and_its_next_guide_can_still_be_started() {
+// Ended with steps left: going to one of them from the step list shows it (no live step to go back to), the guide
+// stays ended and its next guide can still be started.
+fn going_to_a_step_left_open_after_the_end_shows_it_and_the_next_guide_can_still_be_started() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
 		script: r#"
 			farWatchFirst(); takeLog()
 			E.Goto(2); flush()
-			local r = { guide = E.GetGuide().id, step = E.GetStepIndex(), log = takeLog() }
+			local r = { guide = E.GetGuide().id, step = E.GetStepIndex(), live = E.GetLiveStep() or false, log = takeLog(), ended = E.GuideEnded("test/durotar") }
 			r.started = E.StartNext("test/durotar")
 			r.after = { guide = E.GetGuide().id, tabs = tabs() }
 			emit(r)"#,
 	});
-	assert_eq!(out, json!({ "guide": "test/durotar", "step": 2, "log": {}, "started": true, "after": { "guide": "test/barrens", "tabs": ["test/barrens"] } }));
+	assert_eq!(out, json!({ "guide": "test/durotar", "step": 2, "live": false, "log": {}, "ended": true, "started": true, "after": { "guide": "test/barrens", "tabs": ["test/barrens"] } }));
 }
 
 #[test]
@@ -648,7 +650,7 @@ fn a_guide_ended_with_steps_left_opened_again_stays_finished() {
 			emit(r)"#
 		),
 	});
-	assert_eq!(out["opened"], json!(["GUIDE_CHANGED nil", "GUIDE_CHANGED test/onway"]));
+	assert_eq!(out["opened"], json!(["GUIDE_CHANGED nil", "GUIDE_CHANGED test/onway", "GUIDE_COMPLETED test/onway"]), "finished, no end told again");
 	assert_eq!(out["live"], false);
 	assert_eq!(out["rest"], json!({}));
 }
