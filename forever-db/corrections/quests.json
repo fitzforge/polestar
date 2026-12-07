@@ -3323,6 +3323,30 @@
 		},
 		"note": "Mor'zul Bloodbringer: starts with Spackle Thornberry (npc 5520), Martha Strain (npc 5753), Kurgul (npc 5815) and Jubahl Corpseseeker (npc 6382); as its giver the merged data also listed Greshka (npc 12807)."
 	},
+	"7643": {
+		"set": {
+			"pre": [
+				7640,
+				7642
+			],
+			"preAll": [
+				7640,
+				7642
+			],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5184 (bosse-forever, 0.4.4.2): with Grimand's Finest Work (7648) handed in and Exorcising Terrordale (7640) not, Lord Grayson Shadowbreaker did not offer Ancient Equine Spirit; the report was filed with Exorcising Terrordale in the log at 0/25; the reporter's quest log has Ancient Equine Spirit taken one second after Exorcising Terrordale was handed in (2 Dec 2026, 16:47:45 and 16:47:46 UTC)"
+			},
+			{
+				"kind": "cmangos",
+				"ref": "classic-db quest facts: 7643 prev 7642, 7641 prev 7640"
+			}
+		],
+		"note": "Ancient Equine Spirit (7643, Lord Grayson Shadowbreaker) opens only once Exorcising Terrordale (7640) is handed in as well as Collection of Goods (7642). The data had Collection of Goods only, which in Classic came after Exorcising Terrordale through The Work of Grimand Elmore (7641); on Forever the reporter took The Work of Grimand Elmore straight after Lord Grayson Shadowbreaker (7638), before Exorcising Terrordale, so While you're here offered Ancient Equine Spirit at Lord Grayson before he would give it (#5184)."
+	},
 	"7652": {
 		"set": {
 			"skillLevel": 240
