@@ -263,7 +263,7 @@ end
 -- The player's world position from UnitPosition: wx (north), wy (west), z
 -- (nil when there is no height to use: see heightMode above) and the instance
 -- map id, or nil while the client keeps it secret or hides it. The one place
--- UnitPosition is read.
+-- its height is read (Compat.PlayerSpot reads the rest).
 function Compat.GetPlayerUnitPosition()
 	if not UnitPosition then return nil end
 	local ok, x, y, z, instance = pcall(UnitPosition, "player")
@@ -271,6 +271,19 @@ function Compat.GetPlayerUnitPosition()
 	x, y, z, instance = readable(x), readable(y), readable(z), readable(instance)
 	if type(x) ~= "number" or type(y) ~= "number" or instance == nil then return nil end
 	return x, y, usableHeight(x, y, z, instance), instance
+end
+
+-- UnitPosition's wx, wy and instance map id as they are, no height kept
+-- (above): for telling whether the player moved since a reading, with no map
+-- position read (each of those makes a table). nil while the client keeps
+-- it secret or hides it (an instance).
+function Compat.PlayerSpot()
+	if not UnitPosition then return nil end
+	local ok, x, y, _, instance = pcall(UnitPosition, "player")
+	if not ok then return nil end
+	x, y, instance = readable(x), readable(y), readable(instance)
+	if type(x) ~= "number" or type(y) ~= "number" or instance == nil then return nil end
+	return x, y, instance
 end
 
 -- What the last UnitPosition reading gave for the height: "real", "none",
@@ -288,6 +301,17 @@ function Compat.GetRunSpeed()
 	if not ok then return nil end
 	run = readable(run)
 	return type(run) == "number" and run or nil
+end
+
+-- The player's current movement speed in yd/s (GetUnitSpeed's first value: 0
+-- while standing still, including on a moving ship or lift), or nil when the
+-- client keeps it secret or does not say.
+function Compat.GetPlayerSpeed()
+	if not GetUnitSpeed then return nil end
+	local ok, speed = pcall(GetUnitSpeed, "player")
+	if not ok then return nil end
+	speed = readable(speed)
+	return type(speed) == "number" and speed or nil
 end
 
 -- A spell's cooldown as GetTime start and duration; 0, 0 when it is ready
@@ -406,14 +430,21 @@ function Compat.GetCurrentTaxiNode()
 end
 
 -- Another addon installed and enabled: loaded, or loadable when it loads
--- after Polestar. C_AddOns.IsAddOnLoaded / DoesAddOnExist / GetAddOnInfo
--- (AddOnsDocumentation.lua).
+-- after Polestar. C_AddOns.IsAddOnLoaded / DoesAddOnExist / GetAddOnInfo /
+-- GetAddOnEnableState (AddOnsDocumentation.lua). GetAddOnInfo's loadable stays
+-- true for an addon the AddOns list turned off for this character only, so
+-- the enable state for the player decides too, as UI/Packs.lua reads it.
 function Compat.AddOnPresent(name)
 	local A = C_AddOns
 	if not A then return false end
 	if A.IsAddOnLoaded and A.IsAddOnLoaded(name) then return true end
 	if not (A.DoesAddOnExist and A.GetAddOnInfo) or not A.DoesAddOnExist(name) then return false end
-	return select(4, A.GetAddOnInfo(name)) and true or false
+	if not select(4, A.GetAddOnInfo(name)) then return false end
+	if A.GetAddOnEnableState then
+		local ok, state = pcall(A.GetAddOnEnableState, name, readable(UnitGUID and UnitGUID("player")))
+		if ok and state == 0 then return false end
+	end
+	return true
 end
 
 -- The trait configs that can hold the player's talents, most trusted first:
@@ -634,31 +665,83 @@ end
 -- those with QUEST_LOG_UPDATE; While-here's poll asks every 0.5 s and the
 -- travel planner on every plan. The old timer list is read live.
 local logTimer -- the walk's answer since the last quest-log change (nil: walk again)
+local timedIds, timedN, timedValid, timedEvents = {}, 0, false, false -- quest IDs with GetTimeAllowed > 0 since the last quest-log change
+
+local function scanTimed(QL, out)
+	timedN = 0
+	local complete = timedEvents
+	local rawN = QL.GetNumQuestLogEntries()
+	if isSecret(rawN) then complete = false end
+	local n = readable(rawN)
+	if type(n) == "number" then
+		for i = 1, n do
+			local rawInfo = QL.GetInfo(i)
+			if isSecret(rawInfo) then
+				complete = false
+			elseif rawInfo then
+				local rawHeader = rawInfo.isHeader
+				if isSecret(rawHeader) then
+					complete = false
+				elseif not rawHeader then
+					local rawQ = rawInfo.questID
+					if isSecret(rawQ) then
+						complete = false
+					else
+						local q = readable(rawQ)
+						if type(q) == "number" and q > 0 then
+							local ok, rawTotal, rawElapsed = pcall(QL.GetTimeAllowed, q)
+							if ok then
+								if isSecret(rawTotal) then
+									complete = false
+								else
+									local total = readable(rawTotal)
+									if type(total) == "number" and total > 0 then
+										timedN = timedN + 1
+										timedIds[timedN] = q
+										if out and out[q] == nil then
+											local elapsed = readable(rawElapsed)
+											local left = total - (type(elapsed) == "number" and elapsed or 0)
+											out[q] = left > 0 and left or 0
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	timedValid = complete
+end
+
 function Compat.QuestTimerRunning()
 	if GetQuestTimers and GetQuestTimers() then return true end
 	if logTimer ~= nil then return logTimer end
 	local QL = C_QuestLog
 	if not (QL and QL.GetTimeAllowed and QL.GetNumQuestLogEntries and QL.GetInfo) then return false end
-	logTimer = false
-	for i = 1, QL.GetNumQuestLogEntries() or 0 do
-		local info = QL.GetInfo(i)
-		local q = info and not info.isHeader and info.questID
-		if type(q) == "number" and q > 0 then
-			local ok, total = pcall(QL.GetTimeAllowed, q)
-			if ok and type(total) == "number" and total > 0 and not Compat.IsQuestReadyForTurnIn(q)
-				and not (QL.IsFailed and QL.IsFailed(q)) then
-				logTimer = true
-				break
-			end
+	if not timedValid then scanTimed(QL) end
+	local running = false
+	for i = 1, timedN do
+		local q = timedIds[i]
+		if not Compat.IsQuestReadyForTurnIn(q) and not (QL.IsFailed and readable(QL.IsFailed(q))) then
+			running = true
+			break
 		end
 	end
-	return logTimer
+	if timedValid then logTimer = running end
+	return running
 end
 if ns.RegisterEvent then
-	local function logChanged() logTimer = nil end
-	for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "UNIT_QUEST_LOG_CHANGED", "PLAYER_ENTERING_WORLD" }) do
-		ns.RegisterEvent(event, logChanged)
+	local function logChanged() logTimer, timedValid = nil, false end
+	local function unitLogChanged(_, unit)
+		local u = readable(unit)
+		if u == nil or u == "player" then logChanged() end
 	end
+	for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_ENTERING_WORLD" }) do
+		if ns.RegisterEvent(event, logChanged) ~= false then timedEvents = true end
+	end
+	if ns.RegisterEvent("UNIT_QUEST_LOG_CHANGED", unitLogChanged, "player") ~= false then timedEvents = true end
 end
 
 -- The timers running in the quest log: out[questID] = seconds left, for each
@@ -666,8 +749,9 @@ end
 -- are done (the hand-in is timed too). The old GetQuestTimers (seconds left,
 -- one per timer; GetQuestIndexForTimer names its log entry) where the client
 -- has it, else C_QuestLog.GetTimeAllowed's total less its elapsed (Forever's
--- client: #1327). Fills and returns `out` (a new table when nil), wiped
--- first. Nil-safe on any client.
+-- client: #1327). Which quests carry a timer is kept from the last quest-log
+-- change (timedIds); their remaining seconds are still read live. Fills and
+-- returns `out` (a new table when nil), wiped first. Nil-safe on any client.
 function Compat.QuestTimers(out)
 	out = out or {}
 	for q in pairs(out) do out[q] = nil end
@@ -675,29 +759,34 @@ function Compat.QuestTimers(out)
 	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return out end
 	if GetQuestTimers and GetQuestIndexForTimer then
 		for i = 1, select("#", GetQuestTimers()) do
-			local left = select(i, GetQuestTimers())
-			local index = GetQuestIndexForTimer(i)
-			local info = index and QL.GetInfo(index)
-			local q = info and info.questID
+			local left = readable(select(i, GetQuestTimers()))
+			local index = readable(GetQuestIndexForTimer(i))
+			local info = type(index) == "number" and readable(QL.GetInfo(index))
+			local q = info and readable(info.questID)
 			if type(q) == "number" and q > 0 and type(left) == "number" then out[q] = left > 0 and left or 0 end
 		end
 	end
 	if QL.GetTimeAllowed then
-		for i = 1, QL.GetNumQuestLogEntries() or 0 do
-			local info = QL.GetInfo(i)
-			local q = info and not info.isHeader and info.questID
-			if type(q) == "number" and q > 0 and out[q] == nil then
-				local ok, total, elapsed = pcall(QL.GetTimeAllowed, q)
-				if ok and type(total) == "number" and total > 0 then
-					local left = total - (type(elapsed) == "number" and elapsed or 0)
-					out[q] = left > 0 and left or 0
+		if not timedValid then
+			scanTimed(QL, out)
+		else
+			for i = 1, timedN do
+				local q = timedIds[i]
+				if out[q] == nil then
+					local ok, total, elapsed = pcall(QL.GetTimeAllowed, q)
+					total = ok and readable(total) or nil
+					if type(total) == "number" and total > 0 then
+						elapsed = readable(elapsed)
+						local left = total - (type(elapsed) == "number" and elapsed or 0)
+						out[q] = left > 0 and left or 0
+					end
 				end
 			end
 		end
 	end
 	if QL.IsFailed then
 		for q in pairs(out) do
-			if QL.IsFailed(q) then out[q] = nil end
+			if readable(QL.IsFailed(q)) then out[q] = nil end
 		end
 	end
 	return out
@@ -878,7 +967,7 @@ end
 -- GetItemCount counts the keyring, so when the keyring holds the item, the
 -- bags' own slots are read too and the keyring's count is added only when
 -- GetItemCount left it out (never counted twice).
-function Compat.GetItemCount(itemID, includeBank)
+local function itemCount(itemID, includeBank)
 	local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
 	if not fn then return 0 end
 	local n = fn(itemID, includeBank and true or nil) or 0
@@ -890,6 +979,42 @@ function Compat.GetItemCount(itemID, includeBank)
 	local inBags = includeBank and (fn(itemID) or 0) or n
 	if inBags >= (bags[itemID] or 0) + keys then return n end
 	return n + keys
+end
+
+-- What Polestar has read of the bags: each item's count (in the bags; with
+-- the bank) and whether it is worn, as first read, or as Compat.ItemsChanged
+-- last found it. Whatever Polestar worked out from the bags stands on these
+-- answers alone, so a bag change that leaves every one of them as it was
+-- changes none of it (the Engine weighs the guide again only after a change
+-- that does: a looted item no step asks about costs no evaluation).
+local seenBags, seenBank, seenWorn = {}, {}, {}
+local UNSAID = {} -- a worn state the client would not give
+
+function Compat.GetItemCount(itemID, includeBank)
+	local n = itemCount(itemID, includeBank)
+	local seen = includeBank and seenBank or seenBags
+	if itemID ~= nil and seen[itemID] == nil then seen[itemID] = n end
+	return n
+end
+
+-- Whether any answer read so far (above) reads differently now; each one is
+-- kept as it reads now. Asked once for each bag change (BAG_UPDATE_DELAYED).
+function Compat.ItemsChanged()
+	local changed = false
+	for id, n in pairs(seenBags) do
+		local now = itemCount(id)
+		if now ~= n then seenBags[id], changed = now, true end
+	end
+	for id, n in pairs(seenBank) do
+		local now = itemCount(id, true)
+		if now ~= n then seenBank[id], changed = now, true end
+	end
+	for id, worn in pairs(seenWorn) do
+		local now = Compat.IsItemEquipped(id)
+		if now == nil then now = UNSAID end
+		if now ~= worn then seenWorn[id], changed = now, true end
+	end
+	return changed
 end
 
 -- Whether an item does something when used (it has a spell): Tharnariun's
@@ -1402,9 +1527,13 @@ end
 function Compat.IsItemEquipped(itemID)
 	local fn = (C_Item and C_Item.IsEquippedItem) or IsEquippedItem
 	if not (fn and itemID) then return nil end
-	local ok, worn = pcall(fn, itemID)
-	if not ok then return nil end
-	return worn and true or false
+	local ok, r = pcall(fn, itemID)
+	local worn
+	if ok then worn = r and true or false end
+	if seenWorn[itemID] == nil then
+		if worn == nil then seenWorn[itemID] = UNSAID else seenWorn[itemID] = worn end
+	end
+	return worn
 end
 
 -- Whether the main hand wears a temporary enchant (a fishing lure on the pole, a poison, a sharpening stone):

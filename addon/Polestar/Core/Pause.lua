@@ -10,10 +10,11 @@
 -- and the run back do not end it: PLAYER_UNGHOST and PLAYER_ALIVE check
 -- again (PLAYER_ALIVE also fires on releasing, still a ghost). An armed
 -- pause that never went in lasts through a /reload or a logout, but no
--- longer than two hours after it was armed: a one-shot timer ends it then
--- wherever the player is, and every check ends it first once it is older
--- (logging in after more than two hours away, before the way in is looked
--- at). Inside, it never expires. Every way out of an instance passes a
+-- longer than pause.lasts after it was armed (two hours unless the player
+-- picked another length, or "never": then only the player ends it, #4786):
+-- a one-shot timer ends it then wherever the player is, and every check ends
+-- it first once it is older (logging in after longer away, before the way
+-- in is looked at). Inside, it never expires. Every way out of an instance passes a
 -- loading screen; the check runs a frame after the events, so the client's
 -- instance state has settled.
 --
@@ -29,11 +30,25 @@ local type, max = type, math.max
 -- pause.map: the step's map pins go too (Nav/Layers.lua,
 -- Nav/Upcoming.lua); pause.automation: quest auto-accept and turn-in, the
 -- reward pick and the flight master's map and flight wait
--- (Core/Automation.lua, QoL/Rewards.lua, QoL/Flight.lua).
-ns.RegisterDefaults("pause", { map = false, automation = false })
+-- (Core/Automation.lua, QoL/Rewards.lua, QoL/Flight.lua); pause.lasts: how
+-- long a pause outside waits for a dungeon before it resumes (LASTS).
+ns.RegisterDefaults("pause", { map = false, automation = false, lasts = "2h" })
 
--- Seconds an armed pause waits for a dungeon before it resumes.
-local ARMED_FOR = 2 * 60 * 60
+-- pause.lasts' choices (the Options list has the same): seconds an armed
+-- pause waits for a dungeon before it resumes, false for never (the player
+-- resumes it), and what the chat line calls it. An unknown value reads as the
+-- default.
+local LASTS = {
+	["1h"] = { 60 * 60, L["1 hour"] },
+	["2h"] = { 2 * 60 * 60, L["2 hours"] },
+	["4h"] = { 4 * 60 * 60, L["4 hours"] },
+	["8h"] = { 8 * 60 * 60, L["8 hours"] },
+	never = { false },
+}
+
+local function lasts()
+	return LASTS[ns.Get("pause.lasts")] or LASTS["2h"]
+end
 
 local function readable(v)
 	local C = ns.Compat
@@ -47,10 +62,11 @@ local function deadOrGhost()
 	return false
 end
 
--- Armed more than two hours ago (the clock: Core/Init.lua's ns.Now).
+-- Armed longer than pause.lasts ago (the clock: Core/Init.lua's ns.Now).
 local function armedTooLong()
 	local s = ns.CharState().pause
-	return type(s) == "table" and s.state == "armed" and type(s.at) == "number" and ns.Now() - s.at > ARMED_FOR
+	local armedFor = lasts()[1]
+	return armedFor and type(s) == "table" and s.state == "armed" and type(s.at) == "number" and ns.Now() - s.at > armedFor or false
 end
 
 ---------------------------------------------------------------------------
@@ -96,16 +112,21 @@ ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", function() soon() end)
 ns.RegisterEvent("PLAYER_UNGHOST", function() soon() end)
 ns.RegisterEvent("PLAYER_ALIVE", function() soon() end)
 
--- The two hours as a timer, one per arming, for the time that arming has
--- left (and a second, as the clock counts whole seconds). As it fires the
--- pause must still be that arming and armed: resumed, inside, or resumed and
--- armed again since (the new arming has its own timer), it does nothing.
--- Early by the clock, it waits out the rest. One-shot timers, never a ticker.
+-- pause.lasts as a timer for the time the arming has left (and a second, as
+-- the clock counts whole seconds). As it fires the pause must still be that
+-- arming and armed, and the timer the latest one: resumed, inside, resumed
+-- and armed again since (the new arming has its own timer), or the length
+-- changed since (it set a new one), it does nothing. Early by the clock, it
+-- waits out the rest. "Never" sets none. One-shot timers, never a ticker.
+local timerGen = 0
 local function expireLater(at)
-	if not (C_Timer and C_Timer.After) then return end
-	ns.After(max(at + ARMED_FOR - ns.Now(), 0) + 1, function()
+	local armedFor = lasts()[1]
+	if not (armedFor and C_Timer and C_Timer.After) then return end
+	timerGen = timerGen + 1
+	local gen = timerGen
+	ns.After(max(at + armedFor - ns.Now(), 0) + 1, function()
 		local s = ns.CharState().pause
-		if ns.Paused() ~= "armed" or type(s) ~= "table" or s.at ~= at then return end
+		if gen ~= timerGen or ns.Paused() ~= "armed" or type(s) ~= "table" or s.at ~= at then return end
 		if armedTooLong() then
 			ns.SetPaused(false, "expired")
 		else
@@ -125,6 +146,19 @@ ns.On("POLESTAR_PAUSED", function(state)
 	if state == "armed" then timeArmed() end
 end)
 ns.OnInit(timeArmed)
+
+-- A new length counts for the pause already armed, from when it was armed:
+-- longer ago than the new length, it resumes now; else its timer is reset.
+ns.On("SETTING_CHANGED", function(path)
+	if path ~= "pause.lasts" and path ~= "pause" and path ~= "" then return end
+	if ns.Paused() ~= "armed" then return end
+	if armedTooLong() then
+		ns.SetPaused(false, "expired")
+	else
+		timerGen = timerGen + 1
+		timeArmed()
+	end
+end)
 
 ---------------------------------------------------------------------------
 -- What it says
@@ -160,7 +194,7 @@ ns.On("POLESTAR_PAUSED", function(state, why)
 	-- instance it waits out keep it away (ns.GuideShown), and the line says less.
 	local back = ns.GuideShown()
 	if why == "expired" then
-		ns.Print(L["Paused for two hours without a dungeon: Polestar resumed."])
+		ns.Print(L["Paused for %s without a dungeon: Polestar resumed."]:format(lasts()[2]))
 	elseif why == "window" and not ns.Hidden() then
 		-- The window was asked for, and shows (UI/UI.lua, GuideFrame's APPLY).
 		ns.Print(L["Polestar resumed: the guide window is back."])
