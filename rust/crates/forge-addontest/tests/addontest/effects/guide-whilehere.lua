@@ -107,5 +107,30 @@ return {
 				local D = Polestar.Dungeons
 				D.IsEnabled, D.TakeNow, D.psIsEnabled, D.psTakeNow = D.psIsEnabled, D.psTakeNow, nil, nil
 			end },
+		-- A Cooking guide in a second tab, its step asking for 5 Chunks of Boar Meat that the boars at 75,45 drop (level
+		-- 4, the character 5): 30 yd from them, its "Cooking: Chunk of Boar Meat 0/5" line in the leveling tab's panel
+		-- (#4942), or nothing.
+		["behavior.whileHereOtherTabs"] = {
+			prepare = function()
+				w.itemInfo[769] = { name = "Chunk of Boar Meat" }
+				Polestar.RegisterGuide({ id = "test/cooking", pack = "test", title = "Cooking 1-300", minLevel = 1, maxLevel = 60, steps = {
+					{ title = "Boar meat", goals = { { t = "collect", item = 769, itemName = "Chunk of Boar Meat", count = 5, candidates = {
+						{ npc = 113, npcName = "Stonetusk Boar", map = 1429, x = 75, y = 45, lvl = { min = 3, max = 4 }, rate = 0.5, spawns = 8 } } } } },
+					{ title = "Cook", goals = { { t = "task", text = "Cook" } } },
+				} })
+				Polestar.Engine.OpenTab("test/cooking", false)
+				stub.advance(0.6)
+			end,
+			probe = function() return panel(76, 45) end,
+			cleanup = function()
+				local E = Polestar.Engine
+				for i, t in ipairs(E.GetTabs()) do
+					if t.guideId == "test/cooking" then
+						E.CloseTab(i, true)
+						break
+					end
+				end
+				stub.advance(0.6)
+			end },
 	},
 }
