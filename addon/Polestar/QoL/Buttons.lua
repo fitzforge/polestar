@@ -1994,10 +1994,11 @@ local OTHER = { mob = "npc", npc = "mob" }
 -- an NPC's icon is not the next mob's.
 local presses = 0
 
--- A mark setting as an icon 1-8, "cycle", or the kind's default.
+-- A mark setting as an icon 1-8, "cycle", "none" (that kind is never
+-- marked), or the kind's default.
 local function markSetting(kind)
 	local v = ns.Get(MARK_KEY[kind])
-	if v == "cycle" then return v end
+	if v == "cycle" or v == "none" then return v end
 	v = tonumber(v)
 	return v and v >= 1 and v <= 8 and v == math.floor(v) and v or MARK_DEFAULT[kind]
 end
@@ -2056,6 +2057,7 @@ local function markLine(kind, unit)
 	local right = Buttons.MarkRight()
 	if not right then return nil end
 	local icon = markSetting(kind)
+	if icon == "none" then return nil end
 	if icon ~= "cycle" then return Buttons.MarkCommand() .. " " .. unit .. (right == "set" and " !" or " ~") .. icon end
 	local other, icons = markSetting(OTHER[kind]), {}
 	for i = 1, 8 do
@@ -2070,10 +2072,12 @@ function Buttons.MarkLine(kind) return markLine(kind, MARK_UNIT[kind]) end
 -- line, then the NPC's on a target that cannot be attacked alone. The two
 -- never both match, so a hostile result gets the mob's icon and a friendly
 -- one the NPC's; a neutral NPC, which can be attacked, gets the mob's. nil
--- while marking is off or not allowed.
+-- while marking is off or not allowed; one kind's line alone while the other
+-- is set to no icon.
 function Buttons.MixedMarkLines()
-	local mob = Buttons.MarkLine("mob")
-	return mob and (mob .. "\n" .. markLine("npc", "[@target,noharm,nodead]"))
+	local mob, npc = Buttons.MarkLine("mob"), markLine("npc", "[@target,noharm,nodead]")
+	if mob and npc then return mob .. "\n" .. npc end
+	return mob or npc
 end
 
 -- After a press with kind's mark: true when the next press puts on a new icon.
@@ -2171,7 +2175,7 @@ function Buttons.MarkedMacro(list, first, kindOf, ping, keep)
 	local kind = kindOf(first)
 	local mark = Buttons.MarkLine(kind)
 	local text = Buttons.TargetMacro(list, first, mark, ping, keep)
-	if not (text and mark) then return text, kind, false end
+	if not (text and (mark or Buttons.MixedMarkLines())) then return text, kind, false end
 	local held = select(2, text:gsub("/targetexact", ""))
 	for k = 2, held do
 		if kindOf((first - 2 + k) % #list + 1) ~= kind then
@@ -3593,8 +3597,9 @@ local function targetTooltip(b, tip)
 		end
 		tip:AddLine(target.list[i], r, g, bl)
 	end
-	if QoL.On("markTarget") and target.list[1] then
-		local right, icon = Buttons.MarkRight(), markSetting(targetKind())
+	local tipIcon = target.list[1] and markSetting(targetKind())
+	if QoL.On("markTarget") and tipIcon and tipIcon ~= "none" then
+		local right, icon = Buttons.MarkRight(), tipIcon
 		icon = icon == "cycle" and L["a new icon each press"]
 			or ("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_" .. icon .. ":0|t " .. (_G["RAID_TARGET_" .. icon] or icon))
 		if right == "set" then
