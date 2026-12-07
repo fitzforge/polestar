@@ -236,9 +236,12 @@ end
 local function guideList()
 	local G = ns.Guides
 	local list = G and G.List and G.List() or {}
-	local source = G and G.SuggestSource and G.SuggestSource() or "guides"
-	if guideIndex and guideCount == #list and guideSource == source then return guideIndex end
-	guideCount, guideSource = #list, source
+	local selected = G and G.SuggestSelected and G.SuggestSelected() or { "guides" }
+	local sourceKey = table.concat(selected, "\0")
+	if guideIndex and guideCount == #list and guideSource == sourceKey then return guideIndex end
+	guideCount, guideSource = #list, sourceKey
+	local curatedPacks = { guides = true }
+	for i = 1, #selected do curatedPacks[selected[i]] = true end
 	guideIndex = {}
 	curated = {}
 	local player = ns.Compat.GetPlayerInfo()
@@ -246,7 +249,7 @@ local function guideList()
 		local id = h.id
 		local fits = G.GuideMatches(h, player) or G.OtherStart(h, player)
 		if fits and type(id) == "string" and sub(id, 1, 7) ~= "lookup/" and type(h.collects) == "table"
-			and (h.pack == source or h.pack == "guides") then
+			and curatedPacks[h.pack] then
 			for i = 1, #h.collects do curated[h.collects[i]] = true end
 		end
 		if fits and type(id) == "string" and sub(id, 1, 7) ~= "lookup/" and type(h.title) == "string" then

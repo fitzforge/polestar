@@ -8,7 +8,8 @@ const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
 // opts: on (the setting), level, floor (the dungeon's), minLevel (the quest's),
-// pre (a prerequisite before it), done (that prerequisite done).
+// pre (a prerequisite before it), done (that prerequisite done), inLog (that prerequisite in the log: true, or
+// 'ready' to hand in).
 const script = (o) => `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -32,6 +33,7 @@ D.PickupPlan = function(key)
 	return { take = { { quest = quest, rec = quest, giver = giver, pre = pre } } }
 end
 D.PreDone = function() return ${o.done === false ? 'false' : 'true'} end
+${o.inLog ? `w.onQuest(71, { { required = 1, fulfilled = ${o.inLog === 'ready' ? 1 : 0} } })` : ''}
 D.Giver = function(pq) if pq.id == 71 then return { kind = "npc", id = 241, name = "Brother Anton", map = 1429, x = 42.2, y = 35.4 } end end
 stub.login()
 Polestar.Set("behavior.whileHereDungeons", ${o.on ? 'true' : 'false'}); Polestar.Set("behavior.whileHereTurnins", true); Polestar.Set("ui.shown", true)
@@ -75,6 +77,15 @@ test("a chain's first open quest shows in its place, once its own prerequisites 
 	assert.equal(out.here[0].quest, 71);
 	assert.match(out.here[0].text, /Brother Anton/);
 	assert.equal(run({ on: true, level: 20, floor: 28, minLevel: 18, pre: true, done: false }).here.length, 0, 'its prerequisite not done');
+});
+
+// #5403 (imp): The Final Tablets was offered as "saves a trip back" while its prerequisite, The Lost Tablets of
+// Mosh'aru, was still in the log unfinished. A prerequisite under way is the chain's next work, not a pick-up.
+test('a quest whose prerequisite is still in the log, unfinished, is no pick-up line; once that is ready, it is (#5403)', () => {
+	assert.equal(run({ on: true, level: 20, floor: 28, minLevel: 18, pre: true, inLog: true }).here.length, 0, 'prerequisite under way');
+	const out = run({ on: true, level: 20, floor: 28, minLevel: 18, pre: true, inLog: 'ready' });
+	assert.equal(out.here.length, 1, JSON.stringify(out));
+	assert.equal(out.here[0].quest, 70);
 });
 
 // #5045 (dasmines): with the setting on, every accept and hand-in made the next poll plan every dungeon in

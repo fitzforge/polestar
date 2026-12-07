@@ -442,3 +442,129 @@ fn the_3d_arrow_takes_the_sharp_sheets_when_drawn_large_on_screen_5223() {
 	assert_eq!(out["scaled"]["body"], "arrow3d-hd", "arrow scale 2: {out}");
 	assert_eq!(out["halo"]["body"], "arrow3d", "another style: {out}");
 }
+
+// #5248: with its combat opacity at 0 the arrow is gone in a fight, and so is its mouse: a panicked click goes through
+// it (no next spot, drag or tooltip), the tooltip and the move wash it showed go with it, and it takes the mouse
+// again after the fight. Any other combat opacity leaves the mouse on.
+#[test]
+fn an_arrow_faded_out_in_combat_lets_the_mouse_through_and_takes_it_back_after() {
+	let out = run(r#"
+		local out = {}
+		target(0, 300)
+		stub.advance(0.5)
+		local function hover() A.frame:GetScript("OnEnter")(A.frame) end
+		local function state()
+			return { alpha = A.frame:GetAlpha(), mouse = A.frame:IsMouseEnabled(), mover = A.mover:IsShown(),
+				tip = GameTooltip:IsShown() and GameTooltip:GetOwner() == A.frame }
+		end
+		local function fight(alpha)
+			Polestar.Set("nav.arrowCombatAlpha", alpha)
+			hover()
+			stub.inCombat = true
+			stub.fire("PLAYER_REGEN_DISABLED")
+			local during = state()
+			stub.inCombat = false
+			stub.fire("PLAYER_REGEN_ENABLED")
+			A.frame:GetScript("OnLeave")(A.frame)
+			return { during = during, after = state() }
+		end
+		out.hidden = fight(0)
+		out.faint = fight(0.5)
+		-- Already in a fight when the opacity is turned down to 0, and up again.
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		Polestar.Set("nav.arrowCombatAlpha", 0)
+		out.setInFight = A.frame:IsMouseEnabled()
+		Polestar.Set("nav.arrowCombatAlpha", 1)
+		out.backInFight = A.frame:IsMouseEnabled()
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		emit(out)"#);
+	assert_eq!(out["hidden"]["during"], json!({ "alpha": 0, "mouse": false, "mover": false, "tip": false }), "faded out: no mouse, no tooltip, no wash");
+	assert_eq!(out["hidden"]["after"]["mouse"], json!(true), "after the fight the arrow takes the mouse again");
+	assert_eq!(out["hidden"]["after"]["alpha"], json!(1));
+	assert_eq!(out["faint"]["during"]["mouse"], json!(true), "a faint arrow in combat still takes the mouse");
+	assert_eq!(out["faint"]["during"]["tip"], json!(true), "and keeps its tooltip");
+	assert_eq!((out["setInFight"].clone(), out["backInFight"].clone()), (json!(false), json!(true)), "the setting changed mid-fight applies at once");
+}
+
+// #5248: a move of the arrow under way when the fight fades it out ends there, its spot saved (it does not follow the
+// pointer unseen); a move of another window goes on. The arrow takes the mouse again after the fight.
+#[test]
+fn a_drag_of_the_arrow_ends_with_its_spot_saved_when_combat_fades_it_out() {
+	let out = run(r#"
+		local out = {}
+		target(0, 300)
+		stub.advance(0.5)
+		Polestar.Set("nav.arrowCombatAlpha", 0)
+		A.frame:ClearAllPoints()
+		A.frame:SetPoint("CENTER", UIParent, "CENTER", 120, -40)
+		-- Another window, dragged the same way, its move under way at the same time is not the arrow's.
+		local other = CreateFrame("Frame", nil, UIParent)
+		other:SetSize(100, 100)
+		other:SetMovable(true)
+		other:SetPoint("CENTER")
+		stub.cursor = { 900, 500 }
+		out.start = { x = A.frame:GetLeft(), y = A.frame:GetTop() }
+		stub.RunScript(A.frame, "OnMouseDown", "LeftButton")
+		stub.cursor = { 930, 480 }
+		stub.advance(0.05)
+		-- Where the move has taken it (the stub draws no anchors: its point, as the drag set it).
+		local function spot(f) local p, _, rp, x, y = f:GetPoint(1); return { point = p, relPoint = rp, x = x, y = y } end
+		local moved = spot(A.frame)
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		out.saved = Polestar.Get("nav.arrowPos")
+		out.want = moved
+		stub.cursor = { 1000, 400 }
+		stub.advance(0.05)
+		out.stays = spot(A.frame).x == moved.x and spot(A.frame).y == moved.y
+		out.travel = { moved.x - out.start.x, moved.y - out.start.y }
+		-- In the fight, a move of another window is not cut short by the arrow.
+		Polestar.DragWindow(other, other)
+		stub.cursor = { 500, 500 }
+		stub.RunScript(other, "OnMouseDown", "LeftButton")
+		local oLeft = other:GetLeft()
+		Polestar.Set("nav.arrowCombatAlpha", 0.5)
+		Polestar.Set("nav.arrowCombatAlpha", 0)
+		stub.cursor = { 540, 500 }
+		stub.advance(0.05)
+		out.otherMoves = spot(other).x - oLeft
+		stub.RunScript(other, "OnMouseUp", "LeftButton")
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		out.mouseAfter = A.frame:IsMouseEnabled()
+		emit(out)"#);
+	assert_eq!(out["saved"], out["want"], "the move ends where the arrow stood, and that spot is saved");
+	assert_eq!(out["travel"], json!([30, -20]), "the move had followed the pointer up to the fight");
+	assert_eq!(out["stays"], json!(true), "the faded arrow no longer follows the pointer");
+	assert_eq!(out["otherMoves"], json!(40), "another window's move goes on");
+	assert_eq!(out["mouseAfter"], json!(true));
+}
+
+// A reload in a fight with the combat opacity at 0: the arrow comes up faded out and letting the mouse through, and
+// takes it when the fight ends.
+#[test]
+fn an_arrow_loaded_in_combat_with_its_combat_opacity_at_0_lets_the_mouse_through() {
+	let page = forge_addontest::run::addons_dir().join("Polestar_Options/Nav/ArrowOptions.lua").to_string_lossy().into_owned();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_nav.lua"],
+		before: "stub.inCombat = true".into(),
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Theme/Theme.xml", "Nav/Nav.xml", "../Polestar_Options/UI/Preview.lua", &page])],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { nav = { arrowCombatAlpha = 0, navRouting = false } } }".into())],
+		login: true,
+		script: format!(
+			"{PRELUDE}{}",
+			r#"
+		target(0, 300)
+		stub.advance(0.5)
+		local during = { A.frame:IsShown(), A.frame:GetAlpha(), A.frame:IsMouseEnabled() }
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		emit({ during = during, after = { A.frame:GetAlpha(), A.frame:IsMouseEnabled() } })"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["during"], json!([true, 0, false]), "shown but faded out, the mouse let through");
+	assert_eq!(out["after"], json!([1, true]));
+}
