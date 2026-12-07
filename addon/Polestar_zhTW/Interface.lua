@@ -1630,6 +1630,10 @@ L["Your own quests as a guide, in a tab of its own: the arrow takes them in the 
 -- L["Only first in a group"] = ""
 -- L["Order normally"] = ""
 -- L["Only first in a group: a dungeon, raid or group quest comes after the quests you can do alone, until someone in your party has it too. Order normally: it takes its place like any other quest. A quest you pin comes first either way."] = ""
+-- L["Group and dungeon quests"] = ""
+-- L["Only first in a group"] = ""
+-- L["Order normally"] = ""
+-- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s 已完成"

@@ -9250,7 +9250,7 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   wears the "?" (`icon-turnin`). A quest line's right-click has Pin to the top
   / Unpin and Leave out of Free mode in place of Skip this quest. Settings:
   Questing > Quests > Free mode (Open, which shows the section's Main page;
-  `free.pick`, `free.hints`, `free.details`) and Questing > Group > Free mode
+  `free.pick`, `free.hints`, `free.details`) and Questing > Group > Group
   (`free.group`; the Quests tab holds 22 settings at most). Free mode is turned on and off on
   the Main page, from the guide window's menu and with `/polestar free`.
 - **The section** (`Polestar_FreeMode/Page.lua`, door `UI/FreeMode.lua`, a hub
