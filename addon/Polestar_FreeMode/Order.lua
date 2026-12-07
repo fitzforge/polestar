@@ -6,9 +6,10 @@
 --   Order.Why(rows, rule) -> { { key, n? }, ... }      -- the 1-3 strongest reasons for rows[1]
 --   Order.Effort(lines, ready) -> seconds              -- the work left in a quest
 --
--- A row: { quest, ready, xp, effort, travel, place, hard, started, open, mobs,
--- ender } (Free.lua's questRow): travel the walking planner's seconds to its
--- next place; open the places of its open objectives; mobs a set of the mobs
+-- A row: { quest, ready, xp, effort, travel, place, hard, later, started,
+-- open, mobs, ender } (Free.lua's questRow): travel the walking planner's
+-- seconds to its next place; later a group's quest that may not come first
+-- now; open the places of its open objectives; mobs a set of the mobs
 -- its open objectives are had from ("n<id>"); ender the hand-in NPC's key while
 -- it is ready. dist(a, b) -> the straight line's seconds between two places
 -- (ns.DirectTravelCost), CROSS across continents, nil when either is unplaced.
@@ -107,6 +108,7 @@ function Order.Effort(lines, ready, level)
 end
 
 local function tierOf(r)
+	if r.later then return 3 end
 	if not r.place or not r.travel or r.travel >= CROSS then return 2 end
 	return r.hard and 1 or 0
 end
@@ -227,8 +229,9 @@ local function lookahead(rows, dist)
 end
 
 -- The quests in the order Free mode takes them. Every order: tiers first (at
--- your level here; then 3+ levels above or a group's; then another continent
--- or nowhere placed). Nearest: the walk less a little for each other quest's
+-- your level here; then 3+ levels above or with an elite target; then another
+-- continent or nowhere placed; then a group's quest that may not come first
+-- now, `later`). Nearest: the walk less a little for each other quest's
 -- place nearby and for a hand-in; after the first, each next one nearest the
 -- last one's place. Most XP a minute: XP over the walk and the work left.
 -- Balanced: Order.BALANCED's score; after the first, each next one scored

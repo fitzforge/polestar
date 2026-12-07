@@ -148,6 +148,17 @@ if ns.Free then
 		},
 	})
 	if not ok and geterrorhandler then geterrorhandler()(err) end
+	-- Its group and dungeon quests, in the Group tab's Group section with the party's settings (the Quests tab is
+	-- full).
+	ok, err = ns.RegisterOptions({
+		page = L["Questing"], tab = L["Group"], section = L["Group"],
+		controls = {
+			{ kind = "dropdown", key = "free.group", label = L["Group and dungeon quests"], search = SEARCH .. ", group, dungeon, raid, party",
+				choices = { { value = "party", label = L["Only first in a group"] }, { value = "normal", label = L["Order normally"] } },
+				help = L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] },
+		},
+	})
+	if not ok and geterrorhandler then geterrorhandler()(err) end
 end
 
 -- The Group and Party chat sections of the Questing page, its Group tab. `search`: more words the settings search finds

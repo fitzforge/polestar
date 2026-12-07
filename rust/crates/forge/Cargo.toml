@@ -36,6 +36,7 @@ forge-judge = { path = "../forge-judge" }
 forge-writer = { path = "../forge-writer" }
 forge-release = { path = "../forge-release" }
 polestar-recording = { path = "../polestar-recording" }
+forge-diag = { path = "../forge-diag" }
 
 [[bin]]
 name = "forge"
