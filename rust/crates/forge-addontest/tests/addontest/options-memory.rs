@@ -32,8 +32,9 @@ const LOGIN_BASE: f64 = 11003.0;
 /// absolute path, and each file's chunk name and the loader's file lists keep that path, about 0.7 KiB a
 /// character, so the runner's longer checkout reads 17 to 25 KiB more than a local run of the same tree. A table
 /// whose keys pass a power of two doubles its hash part, so the login can jump by tens of KiB at once (Engine.lua's
-/// `Own` at 512 keys, the class cards' 1,034 class quests).
-const LOGIN: f64 = 16728.0;
+/// `Own` at 512 keys, the class cards' 1,034 class quests). Between freezes, the login budget +64 KiB (16,728 to 16,792;
+/// Fitz's OK, 7 Dec 2026): next 9813554ac7 read 16,728 on the runner, the last PRs merged having used up its room.
+const LOGIN: f64 = 16792.0;
 const LOADED: f64 = 2815.0;
 const OPENED: f64 = 4646.0;
 const PEAK: f64 = 6059.0;
