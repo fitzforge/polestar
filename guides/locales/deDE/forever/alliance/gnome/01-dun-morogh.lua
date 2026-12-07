@@ -541,7 +541,7 @@ return {
 
 	-- Step 109: Narm Faulk
 	-- {npc:6177} Narm Faulk · {area:212} Helm's Bed Lake · {zone:1455} Ironforge · {item:6866} Symbol of Life
-	["{npc:6177} lies dead by the shore of {area:212}, east along the road out of {zone:1455}, and the {item:6866} raises him. The Dark Iron Spies sneaking around the lake carry the script."] = "",
+	["{npc:6177} lies dead by the shore of {area:212}, east along the road out of {zone:1455}, and the {item:6866} raises him. The Dark Iron Spies sneaking around the lake carry the script."] = "{npc:6177} liegt tot am Ufer von {area:212}, östlich entlang des Weges aus {zone:1455}, und das {item:6866} erweckt ihn. Die Dark-Iron-Spione, die sich um den See schleichen, tragen das Manuskript.",
 
 	-- Step 111: Mystic Ward
 	-- {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward (no name in this language: may be words)
