@@ -20687,3 +20687,18 @@ test('#4712: forever/alliance/06-wetlands.guide: Sylessa Duskwhisper is upstairs
 	assert.equal(notes.length, 2, 'her accept and hand-in');
 	for (const n of notes) assert.match(n, /upstairs in the building beside/, n);
 });
+
+// #5517: the Gadgetzan tip tells players to buy a Mithril Casing for Chasing A-Me 01, but the route handed in its
+// first part (4243) and never took the rest. With the casing in the bags, A-Me 01 takes it (4244) and is escorted
+// back to Karna Remtravel (4245), right after the first part's hand-in; without one nothing waits.
+for (const guide of ['forever/horde/50-60/01-un-goro-crater.guide', 'forever/alliance/50-60/03-winterspring.guide']) {
+	test(`#5517: ${guide}: with a Mithril Casing, A-Me 01's casing and escort follow her first part`, { skip }, () => {
+		const g = compiled(guide);
+		const at = (t, q) => g.steps.findIndex((s) => s.goals.some((x) => x.t === t && x.quest === q));
+		const [first, casing, escort] = [at('turnin', 4243), at('accept', 4244), at('accept', 4245)];
+		assert.ok(first >= 0 && casing > first && escort > casing, `in order: ${first}, ${casing}, ${escort}`);
+		assert.ok((g.steps[casing].when || []).some((p) => p.k === 'has' && !p.neg), 'the casing step holds only a player with the casing');
+		assert.ok((g.steps[escort].when || []).some((p) => p.k === 'turnedin' && !p.neg), 'the escort only once the casing is handed in');
+		assert.ok(g.steps[escort].goals.some((x) => x.t === 'turnin' && x.quest === 4245), 'handed in to Karna Remtravel');
+	});
+}

@@ -23999,6 +23999,28 @@
 				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
 			],
 			"issue": 4712
+		},
+		{
+			"id": "5517-a-me-casing",
+			"at": { "quest": 4244, "goal": "accept" },
+			"when": "has 10561",
+			"tip": "A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.",
+			"note": "Chasing A-Me 01's second part asks for a Mithril Casing (10561), an Engineering item the Gadgetzan tip says to buy for this chain: only a player who has one gets the step (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 71 people took 4244 at A-Me 01 (9623)" }
+			],
+			"issue": 5517
+		},
+		{
+			"id": "5517-a-me-escort",
+			"at": { "quest": 4245, "goal": "accept" },
+			"when": "turnedin 4244",
+			"tip": "Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.",
+			"note": "The escort (4245) is offered once the casing is handed in (4244): its step holds only that player (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 29 people handed 4245 in to Karna Remtravel (9618)" }
+			],
+			"issue": 5517
 		}
 	]
 }
