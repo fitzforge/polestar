@@ -110,7 +110,12 @@ ns.RegisterCommand("prev", function()
 end, L["Look at the step before"])
 
 ns.RegisterCommand("skip", function()
-	if needGuide() and not Engine.Skip() then ns.Print(L["Nothing to skip: the guide has no step open."]) end
+	if not needGuide() then return end
+	-- Through the window's skip, which asks first before a grind that leaves you behind (#4948).
+	local GF = ns.UI and ns.UI.GuideFrame
+	local done
+	if GF and GF.SkipStep then done = GF.SkipStep() else done = Engine.Skip() end
+	if not done then ns.Print(L["Nothing to skip: the guide has no step open."]) end
 end, L["Skip the step shown, for good (the window offers the undo)"])
 
 ns.RegisterCommand("reset", function()

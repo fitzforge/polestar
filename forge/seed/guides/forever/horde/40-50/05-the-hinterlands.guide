@@ -210,11 +210,11 @@ step Skulk Rock
   collect 8684 quest 77.1
 
 step OOX-09/HL
-  when onquest 485
+  when onquest 485,836
   tip Only with the distress beacon: the robot sits at the head of the river west of Skulk Rock. Escort it east to the shore beyond the Overlook Cliffs; its reward waits with Oglethorpe in Booty Bay.
-  turnin 485 optional                   -- Homing Robot OOX-09/HL
-  accept 836 optional
-  complete 836 optional
+  turnin 485                            -- Homing Robot OOX-09/HL
+  accept 836
+  complete 836
 
 # ---------------------------------------------------------------- The west
 
