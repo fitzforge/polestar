@@ -1152,12 +1152,12 @@ function city.Node(pc, px, py, n)
 	return best
 end
 
--- A drop the walk's path takes where the player is (a drop join: the Undercity Apothecarium's down to Faranell,
--- #5491): the path's height on the segments around the follower's cursor (idx - 1 to idx + 1, never a later turn of
--- the path that runs under the player), within city.ON_PATH yd of the player, when one of those segments falls
--- more than RISE and steeper than it runs (a drop, not stairs or a ramp); else nil.
+-- The walk's own path where the player is: its height on the segments around the follower's cursor (idx - 1 to
+-- idx + 1, never a later turn of the path that runs under or over the player), within city.ON_PATH yd of the
+-- player, and whether one of those segments falls more than RISE and steeper than it runs (a drop, not stairs or a
+-- ramp). -> height, steep | nil
 city.ON_PATH = 3
-function city.DropZ(pc, px, py)
+function city.PathZ(pc, px, py)
 	if pc ~= gc or count < 2 then return nil end
 	local lo, hi = math.max(2, idx - 1), math.min(count, idx + 1)
 	local steep = false
@@ -1177,16 +1177,22 @@ function city.DropZ(pc, px, py)
 			if d2 <= best then best, bz = d2, za + (zb - za) * t end
 		end
 	end
-	return steep and bz or nil
+	return bz, steep
 end
 
--- After such a drop (city.DropZ), where the path runs more than RISE under the followed floor: the read surface
--- nearest the path's height within RISE of it (and no deeper than the follow's DROP, 60), else nil. The follow alone
--- kept the floor above for some 6 yd after the landing, while the overhang's surface was still read over the player
--- and nearer the floor followed than the landing.
+-- The floor the walk's own path says the player is on, where the follow lost it (nil otherwise): the read surface
+-- nearest the path's height within RISE of it (no deeper than the follow's DROP, 60), when the path there runs
+-- more than RISE
+-- - under the followed floor after a drop (#5491: the Undercity Apothecarium's drop join down to Faranell, where
+--   the follow kept the floor above for some 6 yd after the landing, the overhang's surface still read over the
+--   player and nearer the floor followed than the landing);
+-- - or over it, on stairs or a ramp the player walks up (#5491's Feathermoon case: from Shyria's inn the walk to
+--   Ginro climbs the stairs at the building's west end, and the follow stayed on the ground read under them, 14,
+--   all the way up to his floor at 24, the ground being nearer the floor followed than each step).
 function city.Drop(pc, px, py, n)
-	local pz = floorZ and city.DropZ(pc, px, py)
-	if not (pz and pz < floorZ - RISE) then return nil end
+	local pz, steep = nil, false
+	if floorZ then pz, steep = city.PathZ(pc, px, py) end
+	if not (pz and ((steep and pz < floorZ - RISE) or pz > floorZ + RISE)) then return nil end
 	local best, gap = nil, RISE
 	for i = 1, n do
 		local z = surf[i]
