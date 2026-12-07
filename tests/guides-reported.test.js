@@ -3632,7 +3632,8 @@ test('side guides: no step sends a character to an NPC of the other faction (#24
 test('side guides: every fighting step waits on its own level for mobs at most 1 above it (Fitz\'s rule, #2462)', { skip }, () => {
 	const top = (id) => data.npcs[id] && (data.npcs[id].levelMax || data.npcs[id].level);
 	const LEFT = new Set(['legacy/legacy-challenges', 'reputation/orgrimmar 3475', 'reputation/orgrimmar 5832', 'reputation/orgrimmar 267307', 'reputation/wintersaber-trainers 7446', 'reputation/timbermaw-hold 7442']);
-	const WARNED = new Set(['reputation/centaur-clans 11561']);
+	// Felpaw Village asks for 53 (#5434): Deadwood of the North needs its Avengers, and its tip warns of them and Bloodmaw.
+	const WARNED = new Set(['reputation/centaur-clans 11561', 'reputation/timbermaw-hold 7157', 'reputation/timbermaw-hold 9462']);
 	const wrong = [];
 	for (const G of allGuides().filter((g) => /^forever\/(reputation|collectibles|exploration|miscellaneous|legacy)\//.test(g))) {
 		const id = G.replace(/^forever\//, '').replace(/\.guide$/, '');
