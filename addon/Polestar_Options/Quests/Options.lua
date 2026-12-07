@@ -138,13 +138,29 @@ if ns.Free then
 			{ kind = "button", icon = "icon-freemode", button = L["Open"], label = L["Free mode"], search = SEARCH,
 				help = L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."],
 				onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("main") end end },
-			{ kind = "dropdown", key = "free.pick", label = L["Which quest first"], search = SEARCH,
-				choices = { { value = "balanced", label = L["Balanced"] }, { value = "near", label = L["Nearest first"] }, { value = "xp", label = L["Most XP a minute first"] } },
-				help = L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] },
-			{ kind = "toggle", key = "free.hints", label = L["Zone hints"], search = SEARCH .. ", zone, where to quest",
-				help = L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] },
+			{ kind = "dropdown", key = "free.pick", label = L["Which quest first"], search = SEARCH .. ", rewards, gold, reputation, level 60, max level",
+				-- At the level cap the third order is the best rewards (the door's Free.PickLabel).
+				choices = function()
+					local out = {}
+					for _, r in ipairs(ns.Free.ORDERS) do out[#out + 1] = { value = r, label = ns.Free.PickLabel(r) } end
+					return out
+				end,
+				help = L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] },
+			{ kind = "toggle", key = "free.hints", label = L["Zone hints"], search = SEARCH .. ", zone, where to quest, travel steps, go to",
+				help = L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] },
 			{ kind = "toggle", key = "free.details", label = L["XP and drop rates"], search = SEARCH .. ", drop chance",
 				help = L["The XP each hand-in pays, and a collect whose items rarely drop says so."] },
+		},
+	})
+	if not ok and geterrorhandler then geterrorhandler()(err) end
+	-- Its group and dungeon quests, in the Group tab's Group section with the party's settings (the Quests tab is
+	-- full).
+	ok, err = ns.RegisterOptions({
+		page = L["Questing"], tab = L["Group"], section = L["Group"],
+		controls = {
+			{ kind = "dropdown", key = "free.group", label = L["Group and dungeon quests"], search = SEARCH .. ", group, dungeon, raid, party",
+				choices = { { value = "party", label = L["Only first in a group"] }, { value = "normal", label = L["Order normally"] } },
+				help = L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] },
 		},
 	})
 	if not ok and geterrorhandler then geterrorhandler()(err) end
