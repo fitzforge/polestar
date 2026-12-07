@@ -113,7 +113,7 @@ return {
 
 	-- Step 19: Gloomrise
 	-- {area:17044} Gloomrise · {faction:81} Thunder Bluff · {npc:264082} Broodmother Valraxx · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "",
+	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "{area:17044} ist die Begräbnisstätte der Tauren nördlich von {faction:81}. {npc:264082} ist in ihrer Mitte, und ihr Körper trägt {item:273658}, das {quest:96294} startet.",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}, von Spinnern der Düsteranhöhe",
@@ -167,7 +167,7 @@ return {
 	-- {item:12733} Sacred Frostsaber Meat
 	["{item:12733}, from the frostsabers"] = "{item:12733}, von den Frostsäblern",
 	-- {object:103819} Stone of Shy-Rotam (no name in this language: may be words) · {quest:5056} Shy-Rotam
-	["At the {object:103819}: summons {quest:5056}"] = "",
+	["At the {object:103819}: summons {quest:5056}"] = "Am {object:103819}: ruft {quest:5056} herbei",
 
 	-- Step 29: Bloodvenom Post: Trull Failbane
 	-- {npc:10306} Trull Failbane · {area:1997} Bloodvenom Post · {zone:1452} Winterspring
@@ -191,7 +191,7 @@ return {
 
 	-- Step 34: Thunder Bluff: Morrowgrain Research
 	-- {npc:9076} Ghede · {item:11020} Evergreen Pouch · {item:11024} Evergreen Herb Casing · {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
-	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "",
+	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "{npc:9076} nimmt die Erde. {item:11020} lässt alle 10 Minuten aus einem Samenpäckchen und 2 {quest:3761} ein {item:11024} wachsen; etwa jede dritte Hülle enthält 1 bis 5 {item:11040}, der Rest gewöhnliche Kräuter.",
 	-- {item:11020} Evergreen Pouch
 	["{item:11020}, 1 gold"] = "{item:11020}, 1 Gold",
 	-- {item:11022} Packet of Tharlendris Seeds
