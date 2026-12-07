@@ -24,17 +24,23 @@ local function note(text)
 end
 
 local function collect(ids)
-	local p = { signature = signature(ids), stops = {}, unplaced = {}, from = ns.PlayerPoint() }
+	local p = { signature = signature(ids), stops = {}, unplaced = {}, anywhere = {}, from = ns.PlayerPoint() }
 	local byKey = {}
 	for _, id in ipairs(ids) do
 		local rec = ns.Codex.Quest(id)
 		local title = ns.Compat.GetQuestTitle(id) or (rec and rec.title) or (L["Quest"] .. " " .. id)
-		local q = { id = id, title = title }
+		-- How it is done beyond its objectives (the Codex's `how`, our public
+		-- words: Find the Gems' phial, #5239), the note of its turn-in.
+		local how = rec and type(rec.how) == "string" and rec.how ~= "" and rec.how or nil
+		local q = { id = id, title = title, how = how }
 		-- Recipient selection is cheap; transport-aware ordering is refined
 		-- across frames after the guide opens. Other-faction fallbacks are not
 		-- hand-in destinations for this character.
 		local at = ns.RoutePlan.Ender(id)
-		if at then
+		if at and at.anywhere then
+			-- Called up where the player stands (an item's): a step first, no travel.
+			p.anywhere[#p.anywhere + 1] = { at = at, quests = { q } }
+		elseif at then
 			local key = table.concat({ at.npc and "npc" or "object", at.npc or at.object, at.map, at.x, at.y, at.f or "l" }, ":")
 			local stop = byKey[key]
 			if not stop then
@@ -51,8 +57,24 @@ local function collect(ids)
 	return p
 end
 
+-- A note line and what follows it, either may be nil.
+local function join(a, b)
+	if a and b then return a .. " " .. b end
+	return a or b
+end
+
 local function render(p)
 	local steps = {}
+	-- An ender an item calls up (RoutePlan.Ender's `anywhere`): use it where
+	-- you stand, then hand the quest in, no waypoint.
+	for _, s in ipairs(p.anywhere) do
+		local at, q = s.at, s.quests[1]
+		local itemName = ns.Codex.Name("item", at.item) or (L["Item"] .. " " .. at.item)
+		local g = { t = "turnin", quest = q.id, title = q.title, currentLog = true, note = q.how }
+		if at.npc then g.npc, g.npcName = at.npc, at.name else g.object, g.objName = at.object, at.name end
+		steps[#steps + 1] = { title = at.name or L["Quest giver"], note = string.format(L["Use %s where you stand, then hand the quest in."], itemName),
+			goals = { { t = "use", item = at.item, itemName = itemName, anywhere = true }, g } }
+	end
 	for _, i in ipairs(p.order) do
 		local s = p.stops[i]
 		local at, goals = s.at, {}
@@ -61,7 +83,7 @@ local function render(p)
 		local hint = at.inside and string.format(L["%s: inside %s."], at.name or "?", at.zone or "?") or nil
 		for _, q in ipairs(s.quests) do
 			local g = { t = "turnin", quest = q.id, title = q.title, currentLog = true, map = at.map, x = at.x, y = at.y, f = at.f, z = at.z }
-			g.note = hint
+			g.note = join(hint, q.how)
 			if at.npc then g.npc, g.npcName = at.npc, at.name else g.object, g.objName = at.object, at.name end
 			goals[#goals + 1] = g
 		end
@@ -76,7 +98,7 @@ local function render(p)
 		-- These are still live quest-log attempts. A generic task could retain
 		-- its check-off when the same repeatable is accepted again immediately.
 		unplaced[#unplaced + 1] = { t = "turnin", quest = q.id, title = q.title, currentLog = true,
-			note = (L["Where it is turned in is not known: %s"]):format(ns.Quoted(q.title)) }
+			note = join((L["Where it is turned in is not known: %s"]):format(ns.Quoted(q.title)), q.how) }
 	end
 	if #unplaced > 0 then
 		steps[#steps + 1] = { title = L["Hand-ins without a known location"], goals = unplaced,

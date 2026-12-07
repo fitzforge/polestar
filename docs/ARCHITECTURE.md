@@ -9105,7 +9105,13 @@ used by prerequisites and `turnedin` predicates is unchanged; Core does
 not recognize a particular generated guide's ID.
 
 The generated guide keeps its existing ID, `lookup/carried/log`, and groups
-quests at a shared ender from `RoutePlan.Ender`. `Polestar_FreeMode/Route.lua`
+quests at a shared ender from `RoutePlan.Ender`. Each turn-in's note carries
+the quest's `how` (the Codex's public words). A quest whose ender an item in
+the bags calls up wherever it is used (the Codex's `endItem`, #5239: Find the
+Gems at the bowl Talvash's Phial of Scrying calls up) is a step of its own
+first: use the item where you stand, then the turn-in, no waypoint. An
+ender inside a dungeon keeps the entrance's door floor (`z`, #5452: the
+Excavation Site's door over Thelgen Rock). `Polestar_FreeMode/Route.lua`
 supplies a quick provisional order using
 direct-distance estimates from the player's position. It refines a sparse
 set of travel costs: the player to each stop, and each stop to its two
@@ -9113,7 +9119,12 @@ nearest neighbors and its provisional successor. Other pairs use the
 direct-distance approximation. `Nav.EstimateTravelCooperative` runs the
 real transport planner with a yielding CPU clock; suspended time does not
 consume the search's CPU allowance. It does not consume the public API's
-estimate budget or short-lived cache. The final stop-order search uses
+estimate budget or short-lived cache. The edges from the player may use the
+Hearthstone and class teleports; the edges from a stop use the class
+teleports only (`later`: the route spends the Hearthstone once, a class
+teleport has no cooldown), so a teleport serves the stops after the near
+ones too (#5429: Teleport: Moonglade no longer pulls Teldrassil ahead of two
+hand-ins in Tanaris). The final stop-order search uses
 `Dungeons.PlanStops` with the same cooperative clock in `opts.pause`,
 alongside its existing capacity and seed options. Existing synchronous
 callers keep their behavior. The job targets three milliseconds of work
@@ -12471,6 +12482,10 @@ was already built without it.
   the pack's quest record carries them as `l<line>,<rank>`), `parent` = a
   child quest's parent, which must be in the log for its giver to offer it
   (`u<quest>` in the pack; Lookup's pick-up accepts carry it as `parent`),
+  `endItem` = the item that calls the quest's ender up wherever it is used
+  (`b<item>` in the pack, from a `quests.json` correction: Talvash's Phial of
+  Scrying for Find the Gems, #5239; the hand-in guide hands it in where the
+  player stands while the bags hold it),
   and `web` on each quest Forever's zone,
   dungeon and raid lists carry: `{ zone, type, side, choices, items, money,
   rep }`, the zone or instance category and the list's rewards, read by the

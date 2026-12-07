@@ -503,6 +503,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("unseen").truthy() {
 		parts.push("n".into());
 	}
+	// The item that calls its ender up wherever it is used (merge.rs, quests.json `endItem`: Talvash's Phial of
+	// Scrying for Find the Gems, #5239): b<item>. An older reader skips it (no objective kind is b).
+	if rec.get("endItem").num() > 0.0 {
+		parts.push(format!("b{}", num(&rec.get("endItem"))?));
+	}
 	// Done before something wears off (merge.rs `public_timed`: Mother's Milk's poison): `w`. An older reader skips it
 	// (no objective kind is w).
 	if rec.get("timed").truthy() {
@@ -1061,6 +1066,7 @@ mod tests {
 		};
 		assert!(line(r#", "direct": true"#).ends_with(";x5300;d"), "Bloodpetal Sprouts: handed in at one talk");
 		assert!(line("").ends_with(";x5300"), "taken into the log: no field");
+		assert!(line(r#", "endItem": 7667"#).ends_with(";x5300;b7667"), "an ender an item calls up (#5239)");
 	}
 
 	#[test]

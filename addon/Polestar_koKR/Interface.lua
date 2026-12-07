@@ -6033,6 +6033,8 @@ L["The perf probe has not run yet: type /polestar perf to start it."] = "성능 
 L["Perf probe: measurements cleared."] = "성능 측정: 측정값을 지웠습니다."
 L["/polestar perf: on, off, report or reset"] = "/polestar perf: on, off, report 또는 reset"
 L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"] = "게임이 끊기는 원인 찾기: Polestar 자체 작업 시간 측정 (on, off, report, reset)"
+-- L["Polestar login times"] = ""
+-- L["/polestar perf login: what this login or /reload cost Polestar"] = ""
 
 -- UI/GuideFramePlayNext.lua
 L["Play next"] = "다음 플레이"
@@ -6218,6 +6220,7 @@ L["Refining the travel order. Travel times are estimates."] = "이동 순서를 
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "이동 추정이 완전하지 않습니다. 가능한 추정치와 대략적인 거리로 순서를 정합니다."
 L["Waiting for your quest log."] = "퀘스트 목록을 기다리는 중입니다."
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "퀘스트 제출 가이드를 불러오지 못했습니다. Polestar_Codex 애드온이 설치되어 켜져 있는지 확인하세요."
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "낮은 획득 확률: %s"
@@ -6286,8 +6289,6 @@ L["Your own quests, planned for you."] = "내 퀘스트를 나에게 맞게 계�
 -- Layouts/Atlas/Atlas.lua
 -- L["Get ahead, if possible"] = ""
 -- L["Still open from steps you have passed"] = ""
--- L["1 quest off-guide"] = ""
--- L["%d quests off-guide"] = ""
 -- L["View"] = ""
 -- L["Training due"] = ""
 -- L["New spells at your class trainer"] = ""

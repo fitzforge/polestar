@@ -5888,6 +5888,8 @@ L["The perf probe has not run yet: type /polestar perf to start it."] = "尚未�
 L["Perf probe: measurements cleared."] = "性能诊断数据已清空。"
 L["/polestar perf: on, off, report or reset"] = "/polestar perf：on 开启、off 关闭、report 查看报告、reset 清空数据"
 L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"] = "排查游戏卡顿，记录 Polestar 自身的运行耗时（on、off、report、reset）"
+-- L["Polestar login times"] = ""
+-- L["/polestar perf login: what this login or /reload cost Polestar"] = ""
 
 -- UI/GuideFramePlayNext.lua
 L["Play next"] = "玩下一个"
@@ -6073,6 +6075,7 @@ L["Refining the travel order. Travel times are estimates."] = "正在优化路�
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "路程估算不完整。顺序使用现有的估算和大致距离。"
 L["Waiting for your quest log."] = "正在等待你的任务日志。"
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "交还任务指南无法加载。请检查插件 Polestar_Codex 是否已安装并启用。"
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "掉落率低：%s"

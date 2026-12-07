@@ -289,7 +289,9 @@ function encodeQuest(rec) {
 	const xp = rec.xp > 0 ? [`x${num(rec.xp)}`] : [];
 	const skill = rec.skill > 0 ? [`l${num(rec.skill)},${num(rec.skillLevel)}`] : [];
 	const parent = rec.parent > 0 ? [`u${num(rec.parent)}`] : [];
-	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent].join(';');
+	// The item that calls its ender up wherever it is used: `b`, as the data build's encoder (forge-data codex/pack.rs) writes it.
+	const endItem = rec.endItem > 0 ? [`b${num(rec.endItem)}`] : [];
+	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent, ...endItem].join(';');
 }
 
 function encodeInstance(rec) {

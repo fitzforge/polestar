@@ -2396,6 +2396,11 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if q.get("unseen").truthy() {
 				o.set("unseen", true);
 			}
+			// The item that calls its ender up wherever it is used (quests.json `endItem`: Talvash's Phial of Scrying
+			// for Find the Gems, #5239), so the hand-in guide hands it in where the player stands.
+			if let Some(item) = whole_id(&q.get("endItem")) {
+				o.set("endItem", item);
+			}
 			if int(&q.get("xp")).is_some_and(|x| x > 0.0) {
 				o.set("xp", int(&q.get("xp")).unwrap());
 			}
@@ -2946,6 +2951,19 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert!(codex.quests.get("4866").get("timed").truthy());
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
+	}
+
+	// Find the Gems (2201) is handed in at Talvash's Scrying Bowl, which Talvash's Phial of Scrying calls up wherever
+	// it is used (#5239): the quest's `endItem` ships, so the hand-in guide hands it in where the player stands.
+	#[test]
+	fn a_quest_whose_ender_an_item_calls_up_keeps_that_item_5239() {
+		let quests = r#"{
+			"2201": { "id": 2201, "title": "Find the Gems", "objectives": [], "endItem": 7667 },
+			"2202": { "id": 2202, "title": "Plain", "objectives": [] }
+		}"#;
+		let codex = merge_codex(&inputs(quests, "{}"));
+		assert_eq!(codex.quests.get("2201").get("endItem").num(), 7667.0);
+		assert!(codex.quests.get("2202").get("endItem").is_nullish());
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which

@@ -5922,6 +5922,8 @@ L["The perf probe has not run yet: type /polestar perf to start it."] = "La sond
 L["Perf probe: measurements cleared."] = "Sonda de rendimiento: mediciones borradas."
 L["/polestar perf: on, off, report or reset"] = "/polestar perf: on, off, report o reset"
 L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"] = "Encuentra qué hace que tu juego dé tirones: mide el trabajo propio de Polestar (on, off, report, reset)"
+-- L["Polestar login times"] = ""
+-- L["/polestar perf login: what this login or /reload cost Polestar"] = ""
 
 -- Core/Locale.lua
 L["Language: %s. Change it with /polestar language <name>, one of: %s."] = "Idioma: %s. Cámbialo con /polestar language <nombre>, uno de: %s."
@@ -6107,6 +6109,7 @@ L["Refining the travel order. Travel times are estimates."] = "Afinando el orden
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "Las estimaciones de viaje están incompletas. El orden usa las estimaciones disponibles y distancias aproximadas."
 L["Waiting for your quest log."] = "Esperando tu registro de misiones."
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "La guía de entregas no se pudo cargar. Revisa que el addon Polestar_Codex esté instalado y activado."
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "Botín poco frecuente: %s"
@@ -6175,8 +6178,6 @@ L["Your own quests, planned for you."] = "Tus propias misiones, planeadas para t
 -- Layouts/Atlas/Atlas.lua
 -- L["Get ahead, if possible"] = ""
 -- L["Still open from steps you have passed"] = ""
--- L["1 quest off-guide"] = ""
--- L["%d quests off-guide"] = ""
 -- L["View"] = ""
 -- L["Training due"] = ""
 -- L["New spells at your class trainer"] = ""

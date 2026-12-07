@@ -6016,6 +6016,8 @@ L["The perf probe has not run yet: type /polestar perf to start it."] = "Зам�
 L["Perf probe: measurements cleared."] = "Замер производительности: результаты сброшены."
 L["/polestar perf: on, off, report or reset"] = "/polestar perf: on, off, report или reset"
 L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"] = "Найти причину подтормаживаний игры: замеряет время работы самого Polestar (on, off, report, reset)"
+-- L["Polestar login times"] = ""
+-- L["/polestar perf login: what this login or /reload cost Polestar"] = ""
 
 -- UI/GuideFramePlayNext.lua
 L["Play next"] = "Играть дальше"
@@ -6201,6 +6203,7 @@ L["Refining the travel order. Travel times are estimates."] = "Уточняем 
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "Оценки пути неполные. Порядок использует доступные оценки и приблизительные расстояния."
 L["Waiting for your quest log."] = "Ожидание журнала заданий."
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "Не удалось загрузить гайд по сдаче заданий. Проверьте, что аддон Polestar_Codex установлен и включен."
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "Низкий шанс добычи: %s"
@@ -6269,8 +6272,6 @@ L["Your own quests, planned for you."] = "Ваши задания, сплани�
 -- Layouts/Atlas/Atlas.lua
 -- L["Get ahead, if possible"] = ""
 -- L["Still open from steps you have passed"] = ""
--- L["1 quest off-guide"] = ""
--- L["%d quests off-guide"] = ""
 -- L["View"] = ""
 -- L["Training due"] = ""
 -- L["New spells at your class trainer"] = ""
