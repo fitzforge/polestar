@@ -238,3 +238,148 @@ fn a_reload_in_the_air_ranks_once_then_nothing_until_landing() {
 	assert_eq!(out["flying"], json!([0, 0]), "{out}");
 	assert!(out["landed"].as_i64().unwrap_or(0) >= 2, "{out}");
 }
+
+// #4841: Polestar hidden with its arrow ranks nothing again: the subzones walked through and a level-up while hidden
+// price no candidate (Polestar.TravelCost, the Engine's travel estimate per candidate), in the loaded tab and in a
+// background one. Showing it ranks once, from where the player is then: the same pick a fresh ranking makes there.
+const HIDDEN: &str = r#"
+costs = 0
+local cost = Polestar.TravelCost
+Polestar.TravelCost = function(...)
+	costs = costs + 1
+	return cost(...)
+end
+-- The class trainers, ranked once before hiding (the level-up's spell card names one, Engine.TrainingAdvice): a goal
+-- never ranked still ranks the first time it is asked, hidden or not; only ranking it again waits.
+function hide()
+	E.TrainingAdvice()
+	stub.advance(1)
+	Polestar.SetHidden(true)
+end
+function walkHidden()
+	costs = 0
+	zone(51.5, 36, "Far Watch Post")
+	zone(51.5, 33, "The Dry Hills")
+	w.level = 28
+	stub.fire("PLAYER_LEVEL_UP", 28)
+	stub.advance(1)
+	zone(51.5, 30.4, "The Crossroads")
+	stub.advance(30)
+	return costs
+end
+"#;
+
+#[test]
+fn hidden_polestar_ranks_nothing_again_while_walking_and_showing_it_ranks_once_as_a_fresh_ranking_would() {
+	let out = run(
+		"",
+		&format!(
+			"{HIDDEN}{}",
+			r#"
+		E.SetGuide(TAILORING)
+		stub.advance(1)
+		local step, gi = candidateGoal()
+		E.Goto(step)
+		stub.advance(1)
+		local out = { before = pick(step, gi) }
+		hide()
+		out.hidden = walkHidden()
+		out.pickHidden = pick(step, gi)
+		costs = 0
+		Polestar.SetHidden(false)
+		stub.advance(1)
+		out.shown = costs
+		out.pickShown = pick(step, gi)
+		-- A fresh ranking from the same spot: a subzone change on foot.
+		stub.advance(10)
+		out.onFoot = zone(51.6, 30.4, "The Crossroads")
+		out.pickFresh = pick(step, gi)
+		emit(out)
+		"#
+		),
+	);
+	assert_eq!(out["hidden"], 0, "hidden: no candidate priced again: {out}");
+	assert_eq!(out["pickHidden"], out["before"], "hidden: the pick stays as it was: {out}");
+	assert!(out["shown"].as_i64().unwrap_or(0) >= 2, "shown again: the candidates are ranked: {out}");
+	assert_ne!(out["pickShown"], out["before"], "shown again: ranked from where the player is now: {out}");
+	assert_eq!(out["pickShown"], out["pickFresh"], "the pick on showing is a fresh ranking's: {out}");
+}
+
+// With "Keep the arrow when hidden" the arrow's own goal is ranked again as the player walks on.
+#[test]
+fn hidden_keeping_the_arrow_ranks_the_arrow_s_goal_again() {
+	let out = run(
+		"",
+		&format!(
+			"{HIDDEN}{}",
+			r#"
+		E.SetGuide(TAILORING)
+		stub.advance(1)
+		local step, gi = candidateGoal()
+		E.Goto(step)
+		stub.advance(1)
+		local out = { before = pick(step, gi) }
+		Polestar.SetHideKeepsArrow(true)
+		hide()
+		out.kept = walkHidden()
+		out.pickKept = pick(step, gi)
+		emit(out)
+		"#
+		),
+	);
+	assert!(out["kept"].as_i64().unwrap_or(0) >= 2, "the kept arrow's goal is ranked again: {out}");
+	assert_ne!(out["pickKept"], out["before"], "from where the player is now: {out}");
+}
+
+// A walk guide in the loaded tab (its live goal has no candidates) and Tailoring's candidate step in the background;
+// `keep`: "Keep the arrow when hidden" on.
+fn background(keep: bool) -> Value {
+	run(
+		"",
+		&format!(
+			"{HIDDEN}\nKEEP = {keep}\n{}",
+			r#"
+		Polestar.SetHideKeepsArrow(KEEP)
+		Polestar.RegisterGuide({ id = "test/walk", pack = "test", title = "Walk", minLevel = 1, maxLevel = 60, steps = {
+			{ title = "The Dry Hills", goals = { { t = "explore", map = 1413, x = 51.5, y = 33, text = "The Dry Hills" } } },
+			{ title = "Camp", goals = { { t = "goto", map = 1413, x = 45, y = 60, text = "Camp" } } },
+		} })
+		w.addArea(1413, 50, 31, 53, 35, 4243)
+		E.SetGuide("test/walk")
+		stub.advance(1)
+		E.OpenTab(TAILORING)
+		stub.advance(1)
+		local step = candidateGoal()
+		E.Goto(step)
+		stub.advance(1)
+		E.SelectTab(1)
+		stub.advance(1)
+		local out = { before = E.GetStepIndex() }
+		hide()
+		costs = 0
+		zone(51.5, 33, "The Dry Hills")
+		w.explore(4243)
+		stub.advance(1)
+		out.explored = E.GetStepIndex()
+		out.hidden = costs + walkHidden()
+		emit(out)
+		"#
+		),
+	)
+}
+
+#[test]
+fn hidden_polestar_ranks_nothing_again_in_a_background_tab_and_its_quest_log_steps_still_complete() {
+	let out = background(false);
+	assert_eq!(out["before"], 1, "{out}");
+	assert_eq!(out["explored"], 2, "hidden, the guide still follows the player: {out}");
+	assert_eq!(out["hidden"], 0, "hidden: the background tab ranks nothing again: {out}");
+}
+
+// With the arrow kept, only the arrow's goal ranks again: a background tab still waits for Polestar to show.
+#[test]
+fn hidden_keeping_the_arrow_a_background_tab_still_ranks_nothing_again() {
+	let out = background(true);
+	assert_eq!(out["explored"], 2, "{out}");
+	assert_eq!(out["hidden"], 0, "the background tab ranks nothing again: {out}");
+}

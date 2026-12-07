@@ -18,6 +18,12 @@ zone map 2521
 # Riding with Riding, the other races must learn it). Regal Galestrider and Swift
 # Regal Galestrider have no known source. A beta player guide: the Skyborne buy
 # their riding and mount from Genn, and other races' mounts need Exalted.
+# The first Swift Galestrider is free through two quests, both Genn's, as for
+# every race's mount at 60: Swift as the Wind (99203, learn Journeyman Riding),
+# then An Epic Ride (99216: talk to each armored Galestrider on show, pick one
+# as the reward). The trainers' quest text says so ("will provide you with a
+# free mount once you have completed your training"), and players' recordings
+# to 2026-11-19 show the same quests at 60 for the Dwarves, Orcs and Tauren.
 # INGAME: how does a non-Skyborne learn Galestrider Riding (Genn at Exalted with
 # the High Order or the Windshapers, as other races' riding was in Classic?).
 
@@ -44,10 +50,20 @@ step Skyboat from Thunder Bluff
 step Journeyman Riding with Genn Fairweather
   only Skyborne
   zone map 2521
-  tip Skyborne train Journeyman Riding with Genn Fairweather himself for 1,000g; Blizzard says it comes with a mount. He stands at the Fairweather Stables in Valanaar, near the skyboat docks.
+  tip Skyborne train Journeyman Riding with Genn Fairweather himself for 1,000g. Take his quest, Swift as the Wind, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the Fairweather Stables in Valanaar, near the skyboat docks.
   level 60
+  accept 99203                        -- Genn Fairweather: Swift as the Wind
   train 265756                        -- Genn Fairweather, riding trainer
   skill Riding 150
+
+step Your free Swift Galestrider
+  only Skyborne
+  zone map 2521
+  tip Genn Fairweather takes Swift as the Wind and offers An Epic Ride: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward.
+  turnin 99203                        -- Genn Fairweather
+  accept 99216 npc 265756             -- Genn Fairweather: An Epic Ride
+  complete 99216 @54.1,80.6 live      -- talk to each armored Galestrider at the stables
+  turnin 99216 npc 265756             -- pick your Swift Galestrider
 
 step Galestrider Riding for other races
   only Human,Dwarf,NightElf,Gnome,Orc,Troll,Tauren,Undead
@@ -58,7 +74,7 @@ step Galestrider Riding for other races
 
 step Genn Fairweather
   zone map 2521
-  tip Genn Fairweather is at the Fairweather Stables in Valanaar, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one.
+  tip Genn Fairweather is at the Fairweather Stables in Valanaar, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g.
   vendor 265756 "Genn Fairweather" @53.8,81.2
   buy 269671 "Swift Empyrean Galestrider" npc 265756 optional -- 200g
   buy 269678 "Swift Stormy Galestrider" npc 265756 optional -- 200g

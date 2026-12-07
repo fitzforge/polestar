@@ -87,7 +87,8 @@ Only these globals may be assigned anywhere under `addon/` (enforced by
 `rust/crates/forge-addontest/tests/addontest/syntax.rs` via `luac -l`):
 
 `Polestar`, `PolestarDB`, `PolestarCharDB`, `PolestarRecorderDB`,
-`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
+`PolestarDiagnosticsDB` (Polestar_Diagnostics, the maintainers' addon),
+`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARDIAG<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
 claimed only while no addon has it), `BINDING_NAME_POLESTAR_*`, in
 `Polestar_Nav` only `Polestar_NavEngine`
 (the engine's handoff), `PolestarPathData` (the walking maps) and, in
@@ -97,6 +98,24 @@ installed and cleared when it stands down; "Nav API").
 
 Everything else is `local` or lives on the `Polestar` table. Named frames must
 be prefixed `Polestar`.
+
+### Events and functions the game refuses
+
+`rust/crates/forge-addontest/tests/addontest/restricted-api.rs` fails a build
+whose addon code names an event Forever closes to addons (its API
+documentation's `CallbackEvent` events: the combat log, `ENCOUNTER_STATE_CHANGED`,
+`MINIMAP_PING` and the rest; registering one draws the blocked-action popup,
+#4862), calls a function the game refuses addon code (`SetRaidTarget` and the
+other raid mark and targeting functions, #4449), or calls one it refuses in a
+fight (`SetPassThroughButtons`, `SetPropagateMouseClicks`,
+`SetPropagateMouseMotion`, `SetPropagateKeyboardInput`, the key binding
+functions) with no combat check before it in the same function: a call of
+`InCombatLockdown` or of a function that makes one (`Compat.InCombat`,
+`QoL.Secure`, a file's own `combat()`). A function handed to `QoL.Secure` or
+registered for `PLAYER_REGEN_ENABLED` is checked; a file's local helper is
+checked when every call of it is. A call that runs only out of combat for a
+reason the test cannot see says why on its line or the line above:
+`-- out of combat: <why>`.
 
 ## Core
 
@@ -201,7 +220,7 @@ the nearest 5, `opts.compact` writes yards from 1000 as "1.2k yd"
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -543,6 +562,8 @@ Polestar.HandlerPlace(kind, where, fn) -> at, of | nil   -- fn's place among the
 Polestar.NoteMadeAt(fn, from) -> fn / MadeAt(fn) -> site | nil   -- where a callback run through a shared function was made (past Init.lua and `from`), for the perf probe's names
 Polestar.Perf.Start() / Stop() / Reset() / IsOn() / Ran() / Cost()   -- the perf probe (/polestar perf); Cost: ms a call
 Polestar.Perf.ReportText() / ReportLines()   -- all it measured / the report's section; nil when it has not run this session
+Polestar.LoginTimes.Lines() / Text() / Slow()   -- what this session's login cost (Core/Perf.lua's login times, always taken): /polestar perf login; the report's lines when Slow()
+Polestar.LoadNoted(load, name) -> pcall's returns   -- LoadAddOn(name) timed for the login times (Polestar's on-demand loads, Polestar_Nav's continent parts)
 Polestar.DiscordURL           -- the Polestar Discord's invite
 ```
 
@@ -693,6 +714,23 @@ and the navigation's own state run on, so Polestar comes back on the step the
 player reached; nothing it would have shown meanwhile is kept for later (no
 toast, alert, sound or ping waits).
 
+What only serves what Polestar shows waits while it is hidden (#4841). The
+engine follows the quest log (steps done, arrivals, the next step) but ranks
+no candidate goal again: a zone change, a landing or a level-up while hidden
+re-picks nothing in any tab (`Own.onContextEvent`, as on a taxi; a goal never
+ranked still ranks the first time, with the arrow kept the arrow's own goal
+ranks as before, and walking into another area of the waypoint's gathering
+goal ranks that goal alone, `Own.areaTick`), and the class trainer on the
+route keeps its last answer.
+With the arrow hidden too and no other addon following the target
+(`Nav.Idle()`: `ArrowHidden()` and not `Nav.Followed()`), the walking router
+starts no search: the travel planner's measures, the arrow's walk, the later
+walks and their shapes are owed, as in combat (`Nav/Walk.lua`), and the route
+is planned on its straight estimates. Showing Polestar ranks every tab once
+from where the player is then (`Own.onHidden`, before Nav hears
+`POLESTAR_HIDDEN`), so the owed measure is the new pick's; keeping the arrow
+while hidden ranks the arrow's goal and measures its way at once.
+
 How each surface hides:
 
 - Frames on the screen: every Polestar frame that would hang off `UIParent`
@@ -842,13 +880,15 @@ has none), "inside" in a dungeon, raid, battleground or arena (the
 guide window's instance kinds; `map`: the instance's map id). The watcher
 (Core/Pause.lua) looks one frame after `PLAYER_ENTERING_WORLD`,
 `ZONE_CHANGED_NEW_AREA`, `PLAYER_UNGHOST` and `PLAYER_ALIVE`. An armed pause
-that never went in resumes two hours after it was armed, wherever the player
-is: each arming, and an armed pause loaded at login or a `/reload`
-(`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets one
-`C_Timer.After` for the time it has left, which does nothing if that arming
-has since resumed or gone inside. Every look checks the age first too, so a
-login after more than two hours away resumes before a dungeon is taken for it.
-"Inside" never expires.
+that never went in resumes `pause.lasts` after it was armed (1, 2, 4 or 8
+hours, two by default, or `never`: then only the player ends it, #4786),
+wherever the player is: each arming, and an armed pause loaded at login or a
+`/reload` (`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets
+one `C_Timer.After` for the time it has left, which does nothing if that
+arming has since resumed or gone inside, or the length has changed since (a
+new length counts from the arming: past it, the pause resumes at once; else
+a new timer is set). Every look checks the age first too, so a login after
+longer away resumes before a dungeon is taken for it. "Inside" never expires.
 In an instance it is "inside" there (another instance moves it on); outside
 after being in, it resumes once the player is alive (a Spirit Healer's
 resurrection too), and stays paused while dead or a ghost, so a wipe and the
@@ -1367,8 +1407,9 @@ Compat.GetPlayerFaction()       -> "Alliance" | "Horde" | nil  (UnitFactionGroup
                                    -- the walking router's profile, Nav/Walk.lua)
 Compat.GetPlayerMapPosition()   -> uiMapID, x, y | nil      (nil in instances / unknown)
 Compat.GetPlayerWorldPosition() -> continentID, wx, wy | nil  (via MapToWorld of the above)
-Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place it is read; nil while secret;
+Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place its height is read; nil while secret;
                                    -- z nil also when the client reports exactly 0, as Forever's does)
+Compat.PlayerSpot()             -> wx, wy, instanceID | nil  (UnitPosition without the height: has the player moved? No map position read)
 Compat.MapToWorld(uiMapID, x, y, frame) -> continentID, wx, wy | nil
                                    -- frame "e": use registered Era frame for uiMapID (see Map frames); nil: live client
 Compat.WorldToMap(continentID, wx, wy, uiMapID) -> x, y | nil
@@ -1685,7 +1726,7 @@ as on a bag item (`W.ItemClick`: Shift links, Ctrl tries it on, Alt guides;
 | `turnin` | `quest`, `title` | `npc`/`npcName`, `object`/`objName`, `rewards = { choices = { { item, itemName, quality } }, items = { ... }, xp, money }` (copper), `direct`, with `direct` its giver's wait as an accept's (`pre`, `preAll`, `parent`) | completed; `direct` (never accepted): its QUEST_TURNED_IN during the step (latched) or the completed flag, not the session's turn-ins, so one hand-in of a repeatable closes one goal. It reads "Hand in" with `directText` ("<giver> offers it and takes it back in one talk: it never goes in your quest log", on `UI.GoalSubline`), and is orphaned only through the quest its giver waits on: one this guide accepts that the character neither has nor has done and does not take at or before the step (`Own.directOrphaned`: Unbagwa's Stranglethorn Fever 349 without Fin Fizracket's 348) |
 | `complete` | `quest`, `title` | — | ready for turn-in or completed |
 | `kill` | `target` | `npc`, `count`, `quest`, `oi` | its objective finished (the quest-log line named after `target`, else line `oi`), or quest ready/completed (not while the log lists no objectives yet, right after the accept); without `quest`: manual |
-| `collect` | `item`, `itemName` | `count`, `quest`, `oi`, `gather` (`true` or `{ skill, skillLine, rank, min, max }`: the item's gather way, applying only while its way is gather; see "Materials") | objective finished (the line named after the item, else `oi`) / quest ready (as `kill`) / completed; without `quest`: item count ≥ `count`, or, for a single item the step's next `accept … item` starts its quest with (paired as in the step view), that quest in the log or done (accepting uses the item up); for a single item a later `turnin` of the guide asks for (`QuestDB.Asks`, `Own.handInsOf`: a library book, #4280), also that quest handed in (not a `direct` or `repeatable` hand-in: the client never flags those completed, but the session's hand-ins (`turnedIn`) count for `questDone`, so one round would collect every later round's item; without the quest database, the bag count alone). The bank never counts: the hand-in takes the item from the bags |
+| `collect` | `item`, `itemName` | `count`, `quest`, `oi`, `gather` (`true` or `{ skill, skillLine, rank, min, max }`: the item's gather way, applying only while its way is gather; see "Materials"), `rewardOf` (the awarding quest, Lookup's item guides; the collect follows its accept's availability, #4505) | objective finished (the line named after the item, else `oi`) / quest ready (as `kill`) / completed; without `quest`: item count ≥ `count`, or, for a single item the step's next `accept … item` starts its quest with (paired as in the step view), that quest in the log or done (accepting uses the item up). A reward collect counts the item in the bags. |
 | `goto` | `map`, `x`, `y` | `text`, `r` (default 8 yd), `area` (its name in the client's language shows instead of `text`) | within radius, **or** gone into its `area` (subzone text equals the client's name of it, not the zone's, while indoors, after being seen elsewhere since the step came up; not for a goto after one into the same area in the step), **or** any later goal in the step is done, **or**, when only gotos, notes and goals that do not apply follow it in the step, the next step that applies is done with a quest goal of it done (`Own.nextStepDone`, counted as anchorStep counts: not a skipped step or one with `only`, not a goal with `only`; a cave's mouth or a dock ahead of work done ahead of the guide, #240) |
 | `talk` | `npc`, `npcName` | — | the player acts at that NPC during this step: a gossip option picked (`C_GossipInfo.SelectOption`/`SelectOptionByIndex`, `SelectGossipOption`, post-hooked), a quest accepted, completed or handed in there (`AcceptQuest`, `CompleteQuest`, `GetQuestReward`, QUEST_ACCEPTED / QUEST_TURNED_IN while its window is open or within 2 s of it closing), or its trainer, merchant or flight window opened; a gossip or quest window only opened is no check-off (#741); else manual |
 | `interact` | `object`, `objName` | `quest`, `oi` | objective state if `quest` (the line named after the object, else `oi`); else manual |
@@ -1876,6 +1917,7 @@ Polestar.Engine.GetStepView(i, shared?) -> view | nil   -- built afresh; shared 
 Polestar.Engine.GetSection(i) -> { index, title, skill, skillLine, from, to, rank, state } | nil   -- the skill range step i of a profession guide is under (GUIDE_FORMAT.md, "Sections"): title "First Aid 1-40" (the client's profession name), state "done" (the player's skill reached `to`), "current" (the first range it has not) or "ahead"; the view's `section`. The steps of a done range are done unless one trains a rank the player lacks, and a range's counted collect/buy goals ask for their count less what its `craft … until` goals would have used from `from` to the skill (Own.needOf)
 Polestar.Engine.Next() / Prev() / Goto(i)    -- look at another step; changes nothing (Goto un-skips its target)
 Polestar.Engine.Skip() -> stepIndex         -- skip the step shown, saved; fires PLAYER_SKIPPED_STEP
+Polestar.Engine.SkipWarning() -> { level, you } | nil   -- the step shown grinds to a level and skipping it leaves the player more than a level under the quests after it (#4948): the window asks before it skips
 Polestar.Engine.Unskip(i) -> bool           -- undo a skip
 Polestar.Engine.SkipUpTo(i) -> n             -- party sync accepted: skip the open steps from the live one up to i (ticks, skips kept); one undo of the first takes all back
 Polestar.Engine.GetLiveStep() -> i | nil    -- the first open step, whatever step is shown
@@ -2215,7 +2257,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (`Own.remap`). The live state they read already re-evaluates the guide
   (quest log, `BAG_UPDATE_DELAYED`, zone changes, `PLAYER_LEVEL_UP`,
   `PLAYER_XP_UPDATE`, `HEARTHSTONE_BOUND`, `PLAYER_MONEY`, `GEAR_UPDATED`), and `Engine.ChooseDungeon`
-  asks for an update itself. A `level` predicate with `frac`
+  asks for an update itself. A bag change re-evaluates only when an item
+  count or worn state Polestar has read (`Compat.GetItemCount`,
+  `Compat.IsItemEquipped`) reads differently now (`Compat.ItemsChanged`,
+  `Own.bagsChanged`), or once a guide has asked for a `when upgrade` verdict
+  (`Own.upgradeAsked`, which reads the bags as a whole; the bags' own
+  `GEAR_UPDATED` waits for it too): an item no step reads, looted, sold or
+  moved, costs no evaluation (`perf-bag-eval.rs`). A `level` predicate with `frac`
   (`when level>=12.5`) compares the level plus the share of it done
   (XP / XPMax) with `n + frac`.
 - **Along the way.** A step with `along` (format 4; GUIDE_FORMAT, "Along
@@ -2455,16 +2503,25 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for the character's faction or neutral, and its class, that Nav does not
   know, once a flight map has opened on that continent for the character,
   `flags.taxiSeen`, below; on another, none: one not known there may have
-  been learnt before Polestar ran, #1795) within the
-  radius is a line of its own, kind "flight": "Learn the flight path at
+  been learnt before Polestar ran, #1795) little out of the way
+  is a line of its own, kind "flight": "Learn the flight path at
   Thelsamar" (the node's name in the client's language before the comma),
   under it the later step whose `getfp` learns it ("Step 25"), else "Flight
   path"; a click leads the arrow there (the waypoint's step is `FLY_STEP`,
   -2, which no guide step has). One at a time, after the quest lines (it
   joins only while fewer than `HERE_SHOW` show), measured to the flight
-  master as an objective is (`HERE_RADIAL`: the radius, `HERE_CLEAR`, the
-  walk check), with the lines' dismiss, expiry and blocks; not while a timed
-  quest's clock runs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
+  master as a hand-in is (#4965: a player goes further out of the way for a
+  flight path than for ten mobs): its detour (`Own.hereDetour`) at most
+  `behavior.whileHereFlightSeconds` (60 s by default, 0 to 180, Options'
+  "Flight paths: how far out of your way" under "Flight paths you pass"),
+  or any detour within `HERE_TOWN` yards while the player rests in a town
+  (0: those only); never past `e.far` yards (`HERE_FAR`, or the walk there
+  and back in its seconds when that is further: 504 yd at 180 s); the
+  hand-in's walk check (`Own.hereTurninOk`: another floor, a long way round
+  in town, the router's detour), turned away checked again later
+  (`Own.hereWalkWait`); with the lines' dismiss, expiry and blocks; not
+  while a timed quest's clock runs. The kill and collect radius
+  (`behavior.whileHereRadius`) is not theirs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
   each build), each travel-data node's goal (at the node's own world point)
   and entry kept while the node is (`Own.hereFlyOf`, weak by node), so a
   dismiss holds across builds. Learning it (the flight map, "New flight path
@@ -2862,7 +2919,15 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   step's quests by hand brings the rest back too (#1372). A leveling guide
   skipped to its end finishes, hands off and asks as before. With no step
   open, the guide menu's Skip this step is off and `/polestar skip` says
-  there is nothing to skip.
+  there is nothing to skip. A grind step that would leave the player more
+  than a level under the quests the guide takes after it
+  (`Engine.SkipWarning()`: `Engine.GrindHint`'s lowest level against the
+  player's level and its share, `Own.SKIP_BEHIND` 1; #4948) asks before the
+  window's Skip, the menu's or `/polestar skip` skips it (`GF.SkipStep`:
+  "Skip this grind? The next quests are level 44, you are 42.", Skip it or
+  Cancel; the answer skips only the step it was asked for). The gamepad
+  interface has no such window: it says so in chat, and a second skip within
+  10 seconds skips.
 - **Quests that leave the log** after the route has passed their accept
   (abandoned, failed): the live step does not jump back to the giver
   unasked. A quest that left the log this session (`QUEST_REMOVED`, until it
@@ -2918,7 +2983,22 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   them. Other open work of the step leads; with none, the arrow leads to the
   quest's giver (`Own.failedAim`: its accept nearest before the step).
   Abandoning it (`Own.wasFailed`) sends the route back to the giver without
-  asking, whatever `behavior.lostQuests` says, with the chat line.
+  asking, whatever `behavior.lostQuests` says, with the chat line. An
+  escort's giver (its accept with `escort`) is led to with the waypoint's
+  `warning`, "If Lakota Windsong isn't there, wait for the respawn" (its NPC by
+  name, `Own.respawnNote`), from the failure until the quest is taken again
+  (`Own.escortFailed`). The arrow wraps a target's warning at its own width
+  with two more lines for it.
+- **An escort under way** (#5009, `Own.escortAim`): while the live step's
+  current goal is an escort's work (compiled `escort`, not the accept) and
+  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
+  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
+  It leads to where the walk ends: the quest's event objective in the quest
+  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
+  goal's own place, else its quest's fallback place (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
+  before; failed, its goals are lost as above. The arrow's part is under
+  Nav ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
@@ -4481,6 +4561,19 @@ both wrapped at the arrow's width. A step is named one way wherever it is said: 
 on the way ("Mine Copper Veins in Red Cloud Mesa", `Own.areaLabel`) and the roam line take the action row's words
 (`KindCraft.GatherAction` / `GatherObject`: the kinds or beasts the step's areas offer the character).
 
+Escorts (#5009): while the target is an escort under way (the Engine's waypoint with `escort`, the escorted NPC's id:
+Engine "An escort under way"), the arrow's label is "Escort Lakota Windsong" after the follow glyph (Media/UI
+`icon-group`, the step's group mark, in the arrow's colour), and the route's leg is the line under it ("Cross the
+bridge to Darkcloud Pinnacle"); the dart points at where the walk ends. The client gives no NPC's position
+(`UnitPosition` answers for the player and the group only), so while the NPC is in sight (`Nav/Escort.lua`,
+`Escort.InSight(npc)`: its nameplate up, or it is the target and visible, the mouseover or a soft target,
+`softinteract` / `softfriend`; nameplates off, the others suffice) the arrow does not point: mode "escort", the
+dial at rest with the follow glyph in the arrival colour, "Escort Lakota Windsong" over "Stay with her" ("him" by
+`UnitSex`, else "Stay close") and the yards left to the end ("850 yd to go"). Unseen for `Escort.LOST` (3) seconds
+it is out of sight; each state holds `Escort.HOLD` (2) seconds at least. The units are looked at every
+`Escort.CHECK` (0.25) seconds at most, only while the target is an escort; the nameplate and mouseover events note
+only the watched NPC (`Escort.Stop` when the target is no escort).
+
 Node spawn markers (`Nav/Nodes.lua`, data `Core/NodeData.lua` from `profession gathering spawns`): while any
 gathering guide's tab is open, active or not, `Engine.TabNodeWants()` gives each tab's current step's wants (its
 areas' `nodes`, Skinning's `beasts`, else a collect's item; Fishing every pool; none for a material bought) and
@@ -6035,7 +6128,12 @@ the portal's landing, #1564) until a ride, a flight or the Hearthstone takes
 the player off that ground; a place farther or beyond the nearest 16 keeps it too; a target
 within 400 yd of the player is not measured at all (its plan keeps the
 straight estimates, the arrow its own search: a batch is about a second of
-router work, and a guide sets such a waypoint at every turn-in); the
+router work, and a guide sets such a waypoint at every turn-in). A new target
+that cuts a measure short (Next clicked again and again, hand-ins one after
+another) is owed, as in a fight, until the targets have held still
+`Walk.measureQuiet` (0.5 s): only the last one is measured, and the plans keep
+their estimates meanwhile; a target that cuts nothing short is measured at
+once (the arrow's own walk, `Walk.Aim`, is never held). The
 player's measure holds within 50 yd of where it was taken. Farther, the
 player's walk counts as missing from the measure, so the next plan (at most
 once per replan) measures it again: alone (a batch of one from the target,
@@ -7691,6 +7789,10 @@ Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPD
   rating is defense skill, one for one. New stat keys: `haste`, `expertise`,
   `armorPen` (Gear.STAT_KEYS, PawnStats.lua's HasteRating, ExpertiseRating and
   ArmorPenetration).
+- **Spell penetration.** `spellPen` is points of the target's resistance, not
+  a rating: `ITEM_MOD_SPELL_PENETRATION_SHORT` and Pawn's SpellPenetration are
+  read one for one. No built-in spec weighs it (most levelling mobs resist no
+  school); a player weighs it with Adjust weights or a Pawn scale (#4301).
 - **Pawn scales in Pawn's unit.** A Pawn string weighs a rating per rating
   point; Polestar per 1%. `Gear.Pawn.Weights` multiplies a rating stat's
   weight by its rate (`Gear.RATING_RATE`, from `Gear.RATINGS`; to the
@@ -7907,7 +8009,7 @@ flight timer and the instance tracker are set under Quality of Life.
 - Coordinates: the world map's info bar shows the player and the cursor
   (`maps.coords`, `Maps/WorldMap.lua`). `maps.minimapCoords` adds a readout at
   the bottom of the minimap (`Maps/Coords.lua`, 5 Hz, repainted only when the
-  tenth changes). Both use `Maps.FormatCoords`.
+  tenth changes; standing still (`Compat.PlayerSpot`), not read again). Both use `Maps.FormatCoords`.
 - Minimap button (`maps.minimapButton`, on by default for every account;
   turning it off stores `false`, so it stays off; `undoMinimapButtonKept` in
   `Maps/Maps.lua` clears, once, the `false` the 0.3.6 test builds stored with
@@ -8333,6 +8435,33 @@ Polestar.QoL.Bind.OnGossip() -> bool         -- GOSSIP_SHOW (Toggles.lua: after 
   game's `HEARTHSTONE_BOUND` within 5 seconds of the answer. The Engine
   completes the goal from the bind as it does for one by hand
   (`HEARTHSTONE_BOUND`).
+
+### Replacing an enchant on your own gear — QoL/Enchant
+
+`QoL/Enchant.lua`, behind `qol.autoReplaceEnchant` (Quality of Life → Game →
+Game options; off by default, as it overwrites an enchant for the player,
+#3126).
+
+```lua
+Polestar.QoL.Enchant.ANSWER                    -- event -> the C_Item call its popup's Accept makes
+Polestar.QoL.Enchant.OnReplace(event, existing, replacement)  -- REPLACE_ENCHANT, REPLACE_TRADESKILL_ENCHANT
+```
+
+- Enchanting an item that already has an enchant fires `REPLACE_ENCHANT`
+  (a scroll or an item used on gear) or `REPLACE_TRADESKILL_ENCHANT` (cast
+  from the profession window), both with the names of the enchant on the
+  item and the new one, and Blizzard shows the popup of the same name. Its
+  Accept calls `C_Item.ReplaceEnchant()` or
+  `C_Item.ReplaceTradeskillEnchant()` (Blizzard_StaticPopup_Game
+  GameDialogDefs.lua and Mainline/GameDialogDefs.lua), and neither popup has
+  an OnCancel.
+- Registered only while the setting is on (`QoL.WhileOn`). Unless Shift is
+  held, it makes the same call inside the event (the first answer takes on
+  Forever's client, checked in game in #3126), closes the popup
+  (`QoL.ClosePopup`) and prints "Replaced <old> with <new>.", or "Replaced
+  the enchant." when the client keeps a name secret.
+- `TRADE_REPLACE_ENCHANT`, the same question in a trade window, is not
+  answered: the item is someone else's.
 
 ### The step key on the flight map — QoL/Flight, QoL/Buttons
 
@@ -8976,7 +9105,7 @@ Polestar.Lookup.AcceptPre(goal, quest) -> goal         -- the accept with the qu
   a guide would leave out level 40, riding and the gold, and read a rare drop
   as a plain kill. Only a curated mount guide is offered; a source picked on
   the Lookup page (an index) still builds its guide there.
-  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin` and `attune`) is
+  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin`, `pickups`, `handins` and `attune`) is
   built by its module's `build(id)` through the same `BuildGuide`/`Guide`
   path (no curated guide, not gated by `lookup.enabled`), registered and
   reopened the same way.
@@ -9437,6 +9566,21 @@ hand-in guide). It is a Lookup planner kind
 ADDON_LOADED like Lookup's own; it is gated by `dungeons.enabled`, not
 `lookup.enabled`.
 
+Several dungeons' pick-up guide (`Dungeons.PickupsGuide(id)`, planner kind
+`pickups`, `lookup/pickups/<key>,<key>,...`; `Dungeons.PickUpAll(keys)` opens
+it, one key being that dungeon's own guide) puts every chosen dungeon's
+`PickupPlan` and `OutsideWork` on one route: a quest two pages list is taken
+once, and a giver or prerequisite two dungeons share is one stop (the stops
+are keyed by quest and giver). The route is the pick-up guide's with no fixed
+end: from where the player stands, the cheapest path through every stop,
+ending at the last one (kept as `CharState().dungeonPickups[id]`, pruned to
+the guides open in tabs). Each dungeon's own lines (quests in the log, quests
+waiting for a level, skipped ones, a missing key or attunement, an item the
+run uses) are notes on the last step, named by the dungeon; a missing key's
+steps stay on its own guide. The first goal says when the takes are more than
+the log has room for. Its waiting quests get the level-up notice and pin as
+one dungeon's do.
+
 The hand-in guide is the run's other half (`addon/Polestar/Dungeons/Handin.lua`,
 planner kind `handin`, `lookup/handin/<key>`, `Dungeons.HandIn(key)`).
 `Dungeons.HandinPlan(key)` sorts the page's quests in the log: `hand`
@@ -9535,7 +9679,22 @@ guide in the tab of the dungeon's pick-up guide when that one is finished or
 at its last step (its job ends at the entrance; with six tabs open that tab
 is closed first to make room), else in a new tab. A
 finished pick-up guide's "Guide complete" panel (UI/GuideFrame.lua) offers
-"Hand in the quests" while the dungeon has quests in the log.
+"Hand in the quests" while the dungeon has quests in the log. Its way in (the
+entrance `goto`, `run` = the dungeon's key) is done inside the dungeon however
+the player got in, and while `Dungeons.Run.BackIn(key)` holds (out of the
+dungeon before the run is over: its last encounter boss alive, a quest of its
+page with objectives open, out less than `Run.RESUME`, the instance not reset,
+no other guide opened since) it is live again whatever arrival or latch stood,
+"Back into Shadowfang Keep" with the arrow to the entrance (#4869); the player's
+own tick still counts.
+Several dungeons' hand-in trip (`Dungeons.HandinsGuide(id)`, planner kind
+`handins`, `Dungeons.HandInAll(keys)`, in the place of their pick-up guide's
+tab when that one is open) is built by the same code (`handinSteps(keys)`;
+one dungeon's guide is it with one key): each plan placed as its own, then
+every plan's hand-ins, errands and follow-ups (a quest once) as one set of
+stops in one order (`CharState().dungeonHandins[id]`), the "handin" kind's
+regions as one dungeon's. It keeps up with the log the same way: stale when
+any of its dungeons is.
 
 Attunements and keys (`addon/Polestar/Dungeons/Attune.lua`, planner kind
 `attune`, `lookup/attune/<key>:<id>`). A page's `attunement` list (Codex,
@@ -10376,7 +10535,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   with a Dungeons page, `Dungeons.Run` notes the bosses that die (ENCOUNTER_END won, by
   `encounter`; UNIT_DIED for a boss without one, listened to only then, never the combat
   log, which Forever closes to addons), keeps them per character for the run (`CharState().dungeonRun`, a new run of
-  Maps' instance tracker starts over) and raises loot reminders for a dead boss's
+  Maps' instance tracker starts over; without its record, one entered more than `Run.RESUME` after the last was
+  left; `left` and `gone` there answer `Run.BackIn`, the pick-up guide's way back in) and raises loot reminders for a dead boss's
   `item` ties to quests still short of the item (`starts` ties: a quest neither done
   nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
   ENCOUNTER_START; `Run.Model()` is the `tracker` model (nil while no quest here is
@@ -10983,7 +11143,14 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   painting centred on the entrance (`List()` carries it; Home never decodes a
   page), name, levels, zone, quests for the filter, Forever and Your level
   chips; only the cards in view get their painting, the rest as they scroll
-  in. The hub search filters the cards by name; Enter opens the first. A page:
+  in. The hub search filters the cards by name; Enter opens the first. Each
+  card has a checkbox in its painting's corner: the dungeons chosen for one
+  route (`DS.Pick`, kept per character in `CharState().ui.dungeonsPicked`,
+  `DS.Choice`). From two chosen on, a bar at Home's foot names them in level
+  order (`DS.Picked`) with "Pick up their quests" (`DS.PickUpAll` ->
+  `Dungeons.PickUpAll`), "Hand in their quests" (`DS.HandInAll` ->
+  `Dungeons.HandInAll`) and Clear; the choice stays for the hand-in after the
+  runs. A page:
   the painting in the header band with the title drawn on it (the hub's own
   Title, Subtitle and Band are faded/hidden while a page shows and restored
   on Home and when the section hides), a back chevron and the actions, right
@@ -11371,7 +11538,8 @@ skill range (`section`, the view's `section` from `Engine.GetSection`) is a
 heading over the first card under it, the range the player's skill is in
 (`state` "current") in the accent colour, the others muted.
 A card whose step has quests left out (`Engine.LeftOutHere(i, true)`) ends in
-a muted "N left out here" line, each quest and why in its tooltip.
+a muted "N left out here" line, each quest and why in its tooltip. A skipped
+prerequisite also has an "Unskip it" link, even on a folded card.
 
 ### What the guide leaves out
 
@@ -11384,7 +11552,10 @@ unavailableText's wording), `when` (a step's `when` that fails,
 `Own.whenText`) and the plan's quests left out with their steps for a
 prerequisite from an earlier guide (`Own.hiddenAt`: at the step standing where
 their accept was). Fixes: `{ kind = "chain", quest }` (`UI.LeftOutGuide`:
-Lookup's guide to the quest through what it needs, else its Lookup page) and
+Lookup's guide to the quest through what it needs, else its Lookup page),
+`{ kind = "unskip", quest[, guide, step[, goal]] }` (#4505, the skipped
+prerequisite's quest id, with the guide and indices for a step or optional
+goal skip saved in the loaded guide), and
 `{ kind = "skipGrey" }` (the setting off; `SETTING_CHANGED` clears the
 catch-up's quests at once). It takes the step's own hidden quests (Skip grey
 quests, the catch-up, an accept waiting for a level) and the steps the route
@@ -11394,8 +11565,11 @@ a step or goal for another class or race, a dungeon run not taken, or a
 quest done. Kept per evaluation (`generation`) and level.
 The guide window's card (live window, `guideWindow.leftOut`, on by
 default) shows a dim "N left out here" line that opens in place to a line per
-quest ("title · why", "Guide me" on a `chain` fix) and "Turn off Skip grey
-quests"; under an open `level` goal, `Engine.GrindHint(i)`'s "You're 31: the
+quest ("title · why", "Guide me" on a `chain` fix, "Unskip it" on an
+`unskip` fix) and "Turn off Skip grey quests". The guide window also offers
+"Unskip it" when a skipped prerequisite leaves out a Lookup reward at the
+end of its guide.
+Under an open `level` goal, `Engine.GrindHint(i)`'s "You're 31: the
 quests after this are level 32–35" (the levels of the next
 `Own.GRIND_NEXT` accepts) and "Worth doing near here" (this guide's quests the
 character can take now with their giver within `Own.GRIND_NEAR_YD` of the player, a catch-up detour
@@ -11405,7 +11579,18 @@ levels or more ahead, "Level with <leveling guide> meanwhile: this guide picks
 up at level N" (`GF.LevelBack`: the tab the class quest heads-up opened it
 from, else an open leveling guide's tab, else `Engine.StartingGuide()` for a
 new tab; a click shows that tab or opens it, the guide waiting keeps its own),
-before the dungeon line; and
+before the dungeon line (`UI.DungeonToast.GrindLine`: "Or run Wailing
+Caverns (17–24) with a group: 2 quests to pick up first."). When the grind
+would take over an hour at the XP tracker's rate (`DT.GrindSeconds`: the
+goal's XP to go less what the finished quests give; #4948) the dungeon leads
+instead (`DT.GrindLead`): its line comes above the level goal's row and says
+what its quests to take now give (`Dungeons.QuestXP`'s ready ones, in
+`UI.LevelTip.Text`'s words: "Run <dungeon> (<its levels>) with a group: 4
+quests, +1.4 levels toward level 44."; shorter than the line under the goal,
+so it holds its two lines), and the goal's row follows with the grind's time
+("4,200 XP to go · grind ≈1h 24m at your pace", `DT.GrindLeadSeconds`); once it leads
+it keeps leading down to 50 minutes (`DT.LEAD_BACK`). With no rate, or no
+dungeon, the step reads as before. And
 with `GF.OFF_ROUTE_NUDGE` (3) or more quests in the log off the route
 (`RoutePlan.OffRoute`, worked out when the step changes) a line that opens
 the quest room on them (`UI.ShowQuestRoom("offroute")`); off with

@@ -12,7 +12,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const P = require('../tools/commands/preview');
-const { audit, describe, fontsFor, PASSES } = require('../tools/preview/fit');
+const { audit, describe, fontsFor, PASSES, interfaceFile, localeCodepoints, localeLua } = require('../tools/preview/fit');
+const { LOCALES } = require('../tools/lib/i18n/locales');
 const { resolve } = require('../tools/preview/render');
 
 const fonts = fontsFor(1.15);
@@ -82,4 +83,31 @@ test('Guide complete at the default width: a long next guide name wraps, the art
 	assert.deepEqual(found, [], `text cut or outside the window:\n${found.join('\n')}`);
 	const c = card(dump);
 	assert.ok(c.art.x + c.art.w <= c.eyebrow.x + 0.5, 'the art at the left of the text');
+});
+
+// #4836: arrived in the zone of the guide the page offers next, its heading is
+// "You're in <zone>": at the narrowest window, in English and every shipped
+// language, in each font, it wraps inside the page and nothing is cut.
+test("You're in <zone> at the narrowest window, in every language: nothing cut", () => {
+	const codepoints = localeCodepoints(Object.keys(LOCALES).map(interfaceFile));
+	const script = `Polestar.Compat.GetUnitZone = function() return 4242 end
+local g = Polestar.Guides.Get("forever/alliance/02-westfall")
+g.zone, g.zoneName = 4242, "Hillsbrad Foothills"
+${complete('Polestar.UI.MIN_WIDTH', 'Hillsbrad Foothills & Arathi Highlands')}`;
+	const found = [];
+	let heading = false;
+	try {
+		for (const locale of ['enUS', ...Object.keys(LOCALES)]) {
+			const before = `${P.metricsLua(fonts, codepoints)}\n${localeLua(locale)}`;
+			for (const [font, prefix] of PASSES) {
+				const dump = P.dumpPanel({ roots: ROOTS, script: prefix + script }, before);
+				for (const f of audit(dump, ROOTS, fonts)) found.push(`${locale} (${font}): ${describe(f)}`);
+				if (locale === 'enUS') heading = heading || shown(dump, /^You're in Hillsbrad Foothills$/);
+			}
+		}
+	} finally {
+		P.cleanupPacks();
+	}
+	assert.ok(heading, 'the heading names the zone');
+	assert.deepEqual(found, [], `text cut or outside the window:\n${found.join('\n')}`);
 });

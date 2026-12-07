@@ -1640,6 +1640,48 @@ emit(out)"#
 	assert!(out["zephras"].as_f64().is_some_and(|c| c > 100.0), "Zephras Isle routes on its map ({})", out["zephras"]);
 }
 
+// #4515 (Malifax) on the shipped maps: they call the Marsh Flesheaters' spot at the west end of the Misty Reed Strand
+// (Swamp of Sorrows 62.00,83.30, z 12.1) the Blasted Lands, 25 yd from the Swamp's own ground. From west of Stonard
+// (35.55,62.39) a plan before the player's walk is measured (no walkCost: the first plan, or one after moving on) went
+// by the pass into the Blasted Lands and back; with the strand's own crossing it walks across the swamp, measured or not.
+#[test]
+fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_the_blasted_lands_pass_4515() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.setLevel(47)
+		local function at(map, x, y)
+			local c, pos = C_Map.GetWorldPosFromMapPos(map, CreateVector2D(x / 100, y / 100))
+			return c, pos.x, pos.y
+		end
+		w.moveTo(1435, 35.55, 62.39)
+		w.z = 28
+		N.SetTarget(1435, 62.00, 83.30, "Kill Marsh Flesheater", "e", nil, 12.1)
+		for _ = 1, 100 do stub.advance(0.05); aim() end -- the walking maps around are read
+		local c, tx, ty = at(1435, 62.00, 83.30)
+		local _, sx, sy = at(1435, 35.55, 62.39)
+		local function plan(walkCost)
+			local legs = N.PlanRoute({ c = c, map = 1435, wx = sx, wy = sy, z = 28, faction = 2, level = 47, speed = 7,
+				target = { c = c, map = 1435, wx = tx, wy = ty, z = 12.1, label = "Kill Marsh Flesheater" }, walkCost = walkCost })
+			local out = {}
+			for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind .. "|" .. l.label .. (l.crossing and ("|" .. l.crossing) or "") end
+			return out
+		end
+		emit({ zone = N.danger.ZoneAt(c, tx, ty), estimate = plan(nil),
+			measured = plan(function(_, _, _, start) if start then return 1114, 1114 end return 1250, 1250 end) })"#,
+		true,
+	);
+	assert_eq!(out["zone"], 1419, "the walking maps put the spot in the Blasted Lands");
+	// Across the swamp to the strand's own crossing (data/crossings.json), never through the pass near Stonard.
+	for key in ["estimate", "measured"] {
+		let legs: Vec<&str> = out[key].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
+		assert!(legs.iter().all(|l| l.starts_with("walk|")), "{key}: walks only: {legs:?}");
+		assert!(!legs.iter().any(|l| l.ends_with("|carbonite-blasted-lands--swamp-of-sorrows")), "{key}: not by the Blasted Lands pass: {legs:?}");
+		assert_eq!(legs.last().copied(), Some("walk|Kill Marsh Flesheater"), "{key}: {legs:?}");
+	}
+}
+
 // From the Crossroads to Ashenvale 40,70, Sun Rock looks close across the ridge.
 // Hold the ticket until the ground is priced, then draw the shorter checked
 // Splintertree walk rather than the straight line from either landing.
