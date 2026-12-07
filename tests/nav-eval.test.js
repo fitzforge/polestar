@@ -524,6 +524,16 @@ test('compare: a hub route with an end inside a hostile hub is held to its yards
 	assert.equal(evaluateExpectations(route(0, []))[0].pass, false, 'both ends outside: every hostile yard fails');
 });
 
+test('nav eval --reach --baseline: a place walked to before (reachable, a detour, ending short beside, an area goal near) and unreachable now is lost', () => {
+	const { compareReach } = require('../tools/lib/nav/eval/reach');
+	const run = (verdicts) => ({ places: verdicts.map((verdict, i) => ({ id: String(i), verdict })) });
+	const r = compareReach(run(['reachable', 'beside', 'near', 'unreachable', 'reachable']), run(['unreachable', 'unreachable', 'unreachable', 'reachable', 'detour']));
+	assert.deepEqual(r.lost, ['0', '1', '2']);
+	assert.deepEqual(r.gained, ['3']);
+	assert.deepEqual(r.longer, ['4']);
+	assert.equal(r.pass, false);
+});
+
 test('compare: A1 fails when a route that was ok becomes unreachable; the same maps pass; checks without data are n/a', () => {
 	const { compare } = require('../tools/lib/nav/eval/compare');
 	const route = (ok) => ({ id: 'raptor-horns', kind: 'reported', profile: null, expect: [{ type: 'ok' }], result: { ok, reason: ok ? null : 'unreachable', cost: ok ? 140 : null, ms: 10, pts: ok ? [[0, 0, 0], [140, 0, 0]] : [] }, metrics: ok ? { yards: 140, seconds: 20, blocked: 0.05, offRoad: null, hubYards: null, maxClimbDeg: 10, indoorYards: null } : null });

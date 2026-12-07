@@ -915,9 +915,9 @@ function summarize(places) {
 // Impact: guide steps (both sides) times the players who reached the place (at least 1 each).
 const impact = (p) => Math.max(1, p.steps.Alliance + p.steps.Horde) * Math.max(1, p.people || 0);
 
-// Places reached on the baseline (reachable or a detour) and not now (unreachable, near or ending short beside), an
-// area goal near on the baseline and unreachable now,
-// those reached now and unreachable then, and those a detour now and reachable then.
+// Places reached on the baseline (reachable or a detour) and not now (unreachable, near or ending short beside), a
+// place walked to on the baseline (ending short beside, or an area goal near) and unreachable now, those reached now
+// and not then, and those a detour now and reachable then.
 function compareReach(base, now) {
 	const old = new Map(base.places.map((p) => [p.id, p]));
 	const lost = [];
@@ -928,8 +928,8 @@ function compareReach(base, now) {
 		if (!b) continue;
 		const was = b.verdict === 'reachable' || b.verdict === 'detour';
 		const is = p.verdict === 'reachable' || p.verdict === 'detour';
-		if ((was && !is) || (b.verdict === 'near' && p.verdict === 'unreachable')) lost.push(p.id);
-		else if (!was && is && b.verdict === 'unreachable') gained.push(p.id);
+		if ((was && !is) || ((b.verdict === 'near' || b.verdict === 'beside') && p.verdict === 'unreachable')) lost.push(p.id);
+		else if (!was && is) gained.push(p.id);
 		else if (b.verdict === 'reachable' && p.verdict === 'detour') longer.push(p.id);
 	}
 	return { lost, longer, gained, pass: lost.length === 0 };
