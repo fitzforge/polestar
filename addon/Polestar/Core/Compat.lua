@@ -658,31 +658,83 @@ end
 -- those with QUEST_LOG_UPDATE; While-here's poll asks every 0.5 s and the
 -- travel planner on every plan. The old timer list is read live.
 local logTimer -- the walk's answer since the last quest-log change (nil: walk again)
+local timedIds, timedN, timedValid, timedEvents = {}, 0, false, false -- quest IDs with GetTimeAllowed > 0 since the last quest-log change
+
+local function scanTimed(QL, out)
+	timedN = 0
+	local complete = timedEvents
+	local rawN = QL.GetNumQuestLogEntries()
+	if isSecret(rawN) then complete = false end
+	local n = readable(rawN)
+	if type(n) == "number" then
+		for i = 1, n do
+			local rawInfo = QL.GetInfo(i)
+			if isSecret(rawInfo) then
+				complete = false
+			elseif rawInfo then
+				local rawHeader = rawInfo.isHeader
+				if isSecret(rawHeader) then
+					complete = false
+				elseif not rawHeader then
+					local rawQ = rawInfo.questID
+					if isSecret(rawQ) then
+						complete = false
+					else
+						local q = readable(rawQ)
+						if type(q) == "number" and q > 0 then
+							local ok, rawTotal, rawElapsed = pcall(QL.GetTimeAllowed, q)
+							if ok then
+								if isSecret(rawTotal) then
+									complete = false
+								else
+									local total = readable(rawTotal)
+									if type(total) == "number" and total > 0 then
+										timedN = timedN + 1
+										timedIds[timedN] = q
+										if out and out[q] == nil then
+											local elapsed = readable(rawElapsed)
+											local left = total - (type(elapsed) == "number" and elapsed or 0)
+											out[q] = left > 0 and left or 0
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	timedValid = complete
+end
+
 function Compat.QuestTimerRunning()
 	if GetQuestTimers and GetQuestTimers() then return true end
 	if logTimer ~= nil then return logTimer end
 	local QL = C_QuestLog
 	if not (QL and QL.GetTimeAllowed and QL.GetNumQuestLogEntries and QL.GetInfo) then return false end
-	logTimer = false
-	for i = 1, QL.GetNumQuestLogEntries() or 0 do
-		local info = QL.GetInfo(i)
-		local q = info and not info.isHeader and info.questID
-		if type(q) == "number" and q > 0 then
-			local ok, total = pcall(QL.GetTimeAllowed, q)
-			if ok and type(total) == "number" and total > 0 and not Compat.IsQuestReadyForTurnIn(q)
-				and not (QL.IsFailed and QL.IsFailed(q)) then
-				logTimer = true
-				break
-			end
+	if not timedValid then scanTimed(QL) end
+	local running = false
+	for i = 1, timedN do
+		local q = timedIds[i]
+		if not Compat.IsQuestReadyForTurnIn(q) and not (QL.IsFailed and readable(QL.IsFailed(q))) then
+			running = true
+			break
 		end
 	end
-	return logTimer
+	if timedValid then logTimer = running end
+	return running
 end
 if ns.RegisterEvent then
-	local function logChanged() logTimer = nil end
-	for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "UNIT_QUEST_LOG_CHANGED", "PLAYER_ENTERING_WORLD" }) do
-		ns.RegisterEvent(event, logChanged)
+	local function logChanged() logTimer, timedValid = nil, false end
+	local function unitLogChanged(_, unit)
+		local u = readable(unit)
+		if u == nil or u == "player" then logChanged() end
 	end
+	for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_ENTERING_WORLD" }) do
+		if ns.RegisterEvent(event, logChanged) ~= false then timedEvents = true end
+	end
+	if ns.RegisterEvent("UNIT_QUEST_LOG_CHANGED", unitLogChanged, "player") ~= false then timedEvents = true end
 end
 
 -- The timers running in the quest log: out[questID] = seconds left, for each
@@ -690,8 +742,9 @@ end
 -- are done (the hand-in is timed too). The old GetQuestTimers (seconds left,
 -- one per timer; GetQuestIndexForTimer names its log entry) where the client
 -- has it, else C_QuestLog.GetTimeAllowed's total less its elapsed (Forever's
--- client: #1327). Fills and returns `out` (a new table when nil), wiped
--- first. Nil-safe on any client.
+-- client: #1327). Which quests carry a timer is kept from the last quest-log
+-- change (timedIds); their remaining seconds are still read live. Fills and
+-- returns `out` (a new table when nil), wiped first. Nil-safe on any client.
 function Compat.QuestTimers(out)
 	out = out or {}
 	for q in pairs(out) do out[q] = nil end
@@ -699,29 +752,34 @@ function Compat.QuestTimers(out)
 	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return out end
 	if GetQuestTimers and GetQuestIndexForTimer then
 		for i = 1, select("#", GetQuestTimers()) do
-			local left = select(i, GetQuestTimers())
-			local index = GetQuestIndexForTimer(i)
-			local info = index and QL.GetInfo(index)
-			local q = info and info.questID
+			local left = readable(select(i, GetQuestTimers()))
+			local index = readable(GetQuestIndexForTimer(i))
+			local info = type(index) == "number" and readable(QL.GetInfo(index))
+			local q = info and readable(info.questID)
 			if type(q) == "number" and q > 0 and type(left) == "number" then out[q] = left > 0 and left or 0 end
 		end
 	end
 	if QL.GetTimeAllowed then
-		for i = 1, QL.GetNumQuestLogEntries() or 0 do
-			local info = QL.GetInfo(i)
-			local q = info and not info.isHeader and info.questID
-			if type(q) == "number" and q > 0 and out[q] == nil then
-				local ok, total, elapsed = pcall(QL.GetTimeAllowed, q)
-				if ok and type(total) == "number" and total > 0 then
-					local left = total - (type(elapsed) == "number" and elapsed or 0)
-					out[q] = left > 0 and left or 0
+		if not timedValid then
+			scanTimed(QL, out)
+		else
+			for i = 1, timedN do
+				local q = timedIds[i]
+				if out[q] == nil then
+					local ok, total, elapsed = pcall(QL.GetTimeAllowed, q)
+					total = ok and readable(total) or nil
+					if type(total) == "number" and total > 0 then
+						elapsed = readable(elapsed)
+						local left = total - (type(elapsed) == "number" and elapsed or 0)
+						out[q] = left > 0 and left or 0
+					end
 				end
 			end
 		end
 	end
 	if QL.IsFailed then
 		for q in pairs(out) do
-			if QL.IsFailed(q) then out[q] = nil end
+			if readable(QL.IsFailed(q)) then out[q] = nil end
 		end
 	end
 	return out
