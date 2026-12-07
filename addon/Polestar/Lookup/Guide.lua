@@ -168,10 +168,15 @@ function Lookup.CuratedGuide(kind, id)
 		return nil
 	end
 	local player = ns.Compat.GetPlayerInfo()
-	-- The suggestion source's guides first, then ours: one this character can
-	-- follow, never another faction's, class's or race's (#2462).
-	local source = ns.Guides.SuggestSource()
-	local from = source == "guides" and { "guides" } or { source, "guides" }
+	-- The selected suggestion sources' guides in order, then ours as fallback:
+	-- one this character can follow, never another faction's, class's or race's (#2462).
+	local selected = ns.Guides.SuggestSelected and ns.Guides.SuggestSelected() or { ns.Guides.SuggestSource() }
+	local from, hasGuides = {}, false
+	for i = 1, #selected do
+		from[i] = selected[i]
+		if selected[i] == "guides" then hasGuides = true end
+	end
+	if not hasGuides then from[#from + 1] = "guides" end
 	local list = ns.Guides.List()
 	for _, pack in ipairs(from) do
 		for _, h in ipairs(list) do

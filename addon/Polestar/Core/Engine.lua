@@ -43,7 +43,7 @@ ns.RegisterDefaults("behavior", {
 	groupQuests = "ask", -- "ask" | "do" | "skip": the answer at a group quest (`when group`) the player has not answered (Own.groupAnswer)
 	dungeons = "skip", -- "skip" | "ask" | "run": "Dungeons in my route", the answer for a dungeon (`when dungeon`) the character has not answered one by one (Own.dungeonAnswer)
 	lostQuests = "ask", -- "ask" | "back" | "skip": a quest the route had passed that leaves the log (abandoned, failed): the window asks, or the guide goes back for it or skips it at once (Own.holdLost)
-	suggestFrom = "guides", -- pack id the suggestions come from (Guides.SuggestSource); ours fill in
+	suggestFrom = { "guides" }, -- pack ids suggestions come from (Guides.SuggestSelected); ours fill in
 	whileHere = true, -- "While you're here": a quick objective of a later step close by, as one line under the step (Own.hereBuild)
 	whileHereRadius = 180, -- yards from the centre of a place its target spawns (Spots.dist, never the area's edge) at which it shows (60-400); it goes past 100/60 of that, at most Own.HERE_CLEAR_MAX
 	whileHereTurnins = true, -- also a quest ready to hand in whose NPC is little out of the way (Own.hereDetour)
@@ -79,6 +79,15 @@ ns.RegisterMigration("skipGreyOn", function(s)
 	if type(s.behavior) ~= "table" then s.behavior = {} end
 	if s.behavior.skipGrey == nil then s.behavior.skipGrey = false end
 end, { strings = false })
+
+-- behavior.suggestFrom became a list of pack ids so suggestions can come from
+-- several packs at once (#5361). A saved string value becomes a one-item list
+-- ("guides" drops back to the default).
+ns.RegisterMigration("suggestFromList", function(s)
+	local b = type(s.behavior) == "table" and s.behavior or nil
+	if not b or type(b.suggestFrom) ~= "string" then return end
+	b.suggestFrom = b.suggestFrom == "guides" and nil or { b.suggestFrom }
+end)
 
 local outleveled = {} -- guideId -> true, GUIDE_OUTLEVELED once per session
 
