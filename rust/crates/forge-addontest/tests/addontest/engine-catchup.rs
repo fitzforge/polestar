@@ -305,6 +305,26 @@ fn a_guide_the_catch_up_passed_whole_is_done_for_the_list_only_once_all_its_ques
 	assert_eq!(opened, json!({ "guide": "test/low", "at": false, "low": "done" }), "all done and opened by hand: it stays, finished");
 }
 
+// #5472 (code, Westfall): the guide played to its end was never ticked in the guide list. Its Camping 101 hand-ins
+// in Stormwind are steps only for players who took those quests in Elwynn (`when onquest`); a character who never
+// had them still counted them as quests not done, so the guide passed at its end read as not done. A held-only
+// step's quest counts only once the character has it.
+#[test]
+fn a_held_only_step_s_quest_never_held_leaves_the_guide_done_for_the_list_5472() {
+	let guides = r#"
+Polestar.RegisterGuide({ id = "test/held", pack = "test", title = "Held", faction = "Alliance", minLevel = 1, maxLevel = 12, steps = {
+	{ goals = { { t = "accept", quest = 301, title = "Own quest", qlvl = 5 } } },
+	{ goals = { { t = "turnin", quest = 301, title = "Own quest" } } },
+	{ when = { { k = "onquest", q = { 302 } } }, goals = { { t = "turnin", quest = 302, title = "Taken elsewhere" } } },
+} })
+"#;
+	let script = r#"E.SetGuide("test/held"); flush(); emit({ at = E.GetStepIndex() or false, held = E.GetGuideState("test/held") })"#;
+	let never = run("stub.world.complete({ 301 })", guides, &on(), script);
+	assert_eq!(never, json!({ "at": false, "held": "done" }), "the hand-in of a quest never held is not this character's");
+	let carried = run("stub.world.complete({ 301 }); stub.world.onQuest(302, {})", guides, &on(), script);
+	assert_ne!(carried["held"], "done", "carried, it is still to do: {carried}");
+}
+
 // Yendi: a catch-up stopped at the end of a guide ("Guide complete, Up next") on a second try in the session
 // (the next guide had finished on the first), and on a quest whose prerequisite was a grey one it left out. Since
 // #2620 a quest paying full XP in the guide passed keeps its prerequisite, so the quest that needs it here is the
