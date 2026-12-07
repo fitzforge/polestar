@@ -683,6 +683,36 @@ emit(out)`,
 	assert.match(String(out.skinWhy), /not a setting a layout can default/);
 });
 
+// Transparent under Atlas: the title and the tabs stay on screen with the
+// pointer off the window (ui.barShown by Atlas's default); the player's
+// choice wins.
+test('Atlas keeps a transparent window\'s title and tabs shown at rest; the player can turn it off', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF = Polestar.Theme, Polestar.UI.GuideFrame
+Polestar.Set("ui.style", "transparent")
+GF.Watch()
+local function rest()
+	local side = GF.TabStyleFrames() and GF.TabStyleFrames().side
+	return { title = T.GuideParts().nav.Title:GetAlpha(), tabs = side and side:IsShown() and side:GetAlpha() or false, setting = Polestar.Get("ui.barShown") }
+end
+local out = { own = rest() }
+T.SetLayout("atlas")
+out.atlas = rest()
+Polestar.Set("ui.barShown", false)
+out.player = rest()
+out.stored = Polestar.GetStored("ui.barShown")
+emit(out)`,
+	}).emitted;
+	assert.deepEqual(out.own, { title: 0, tabs: false, setting: false }, "Polestar's own layout: the title fades at rest");
+	assert.deepEqual(out.atlas, { title: 1, tabs: 1, setting: true }, 'Atlas: the title and the strip tabs stay shown');
+	// The title is not checked here: Atlas's header repaints its colour on each layout, which puts its alpha back.
+	assert.deepEqual({ tabs: out.player.tabs, setting: out.player.setting }, { tabs: 0, setting: false }, "the player's choice wins");
+	assert.equal(out.stored, false);
+});
+
 // The steps before (guideWindow.lastSteps, Polestar's part `last`): 1 by
 // Atlas's default, each row on the rail with a node of its own, done or
 // skipped, the oldest on top; never more than come before; the player's count

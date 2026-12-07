@@ -125,7 +125,9 @@ const GUIDES: [(&str, u32, &str); 12] = [
 	("skinning", 393, "Skinning"),
 ];
 
-// The live step of the shipped guide `file` at (rank, max) (rank 0: not learned): its index, its section.
+// The live step of the shipped guide `file` at (rank, max) (rank 0: not learned): its index, its section. A guide that
+// asks first which way to go (Cooking's `way` goals, docs/GUIDE_FORMAT.md "Ways") holds at that choice whatever the
+// skill (`asked`); its first way picked, the route goes on to the range the skill is in.
 fn shipped(file: &str, line: u32, name: &str, rank: u32, max: u32) -> Value {
 	let dir = forge_addontest::run::addons_dir();
 	let learn = if rank > 0 { format!("w.learnSkill({line}, \"{name}\", {rank}, {max})") } else { String::new() };
@@ -139,11 +141,17 @@ E = Polestar.Engine
 for id, b in pairs(Polestar.MapFrames.era) do stub.world.addMap(id, b) end
 stub.login(); stub.advance(0.25)
 E.SetGuide("forever/professions/{file}"); stub.advance(1)
+local asked = false
+local one = E.GetGuide().steps[1]
+if one and one.goals[1] and one.goals[1].t == "way" then
+	asked = E.GetStepIndex() == 1
+	E.ToggleGoal(1, 1); stub.advance(1)
+end
 local at = E.GetStepIndex()
 local s = at and E.GetSection(at)
 local first
 for i = 1, E.GetStepCount() do if E.GetSection(i) then first = E.GetSection(i) break end end
-emit({{ at = at or false, from = s and s.from or false, to = s and s.to or false, state = s and s.state or false,
+emit({{ asked = asked, at = at or false, from = s and s.from or false, to = s and s.to or false, state = s and s.state or false,
 	title = s and s.title or false, first = first and first.title or false, sections = #(E.GetGuide().sections or {{}}) }})"#
 		),
 		..Default::default()
@@ -156,13 +164,17 @@ fn every_profession_guide_starts_at_the_range_the_skill_is_in_at_0_mid_way_and_n
 	for (file, line, name) in GUIDES {
 		let new = shipped(file, line, name, 0, 0);
 		assert!(new["sections"].as_u64().unwrap() >= 4, "{file}: {new}");
-		assert_eq!(new["at"], 1, "{file} at 0: {new}");
+		let ways = file == "cooking";
+		assert_eq!(new["asked"], ways, "{file} at 0: the choice of ways first: {new}");
+		// Past the choice (step 1), the route's first step.
+		assert_eq!(new["at"], if ways { 2 } else { 1 }, "{file} at 0: {new}");
 		assert_eq!(new["title"], new["first"], "{file} at 0: {new}");
 		assert_eq!(new["state"], "current", "{file} at 0: {new}");
 		// 60 of 75: Journeyman (from 50) not trained yet; its step, where the guide holds, is under the
 		// range 60 is in, not the one the skill has passed.
 		for (rank, max) in [(60, 75), (140, 150), (290, 300)] {
 			let v = shipped(file, line, name, rank, max);
+			assert_eq!(v["asked"], ways, "{file} at {rank}: the choice of ways first, whatever the skill: {v}");
 			let (from, to) = (v["from"].as_f64().unwrap_or(-1.0), v["to"].as_f64().unwrap_or(-1.0));
 			assert!(from <= rank as f64 && (rank as f64) < to, "{file} at {rank}: the live step is under {v}");
 			assert_eq!(v["state"], "current", "{file} at {rank}: {v}");

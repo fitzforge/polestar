@@ -16,7 +16,7 @@ The handbook is [PACKS.md](PACKS.md).
 [The addon](#the-addon) · [TOC fields](#toc-fields) ·
 [Rules Polestar enforces](#rules-polestar-enforces) ·
 [Polestar's own extra packs](#polestars-own-extra-packs) ·
-[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Import strings](#import-strings) · [Versioning](#versioning)
+[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Format 12](#format-12) · [Format 13](#format-13) · [Import strings](#import-strings) · [Versioning](#versioning)
 
 A community addon is an addon for World of Warcraft: Forever that depends
 on Polestar and registers guides with it. It is built from a pack: a folder
@@ -650,7 +650,7 @@ Guide keys (the compiler writes them in this order):
 | `written` | no | format 3: `{ ["Back to {npc:3649}"] = "Back to Dendrite", ... }`, a text whose names its tokens' English in `names` would spell otherwise, with the author's words an English client reads |
 | `legsGrid`, `legs` | no | format 6 (read, no longer written): the navigation grid the legs were baked on, and `{ [<step>] = "<leg>" }`, one baked walk into each step ([Format 6](#format-6)); format 7 carries them in the race parts ([Format 7](#format-7)) |
 | `sections` | no | a profession guide's skill-range headings (`section <Profession> <from>-<to>`, GUIDE_FORMAT.md "Sections"): `{ { skill = "First Aid", skillLine = 129, from = 1, to = 40 }, ... }`, `skill` or `skillLine` (or both) and `from` < `to`; a step's `section` is its index. Polestar 0.3.7 and later start the guide at the range the player's skill is in, ask only for the materials still needed in it and show the range as a heading; older Polestar ignores them and plays the steps from the start, so they do not change the format |
-| `fresh` | no | written by the compiler, never by hand: `{ from = "<guide id>", share = <percent>, xp = <XP>, needs = { <quest ids> } }`, on a leveling guide that other leveling guides lead to, when at least 10% of its quest XP (`xp`, each quest it hands in once) hinges on quests earlier guides take: `share` that percentage, `from` the earlier guide holding most of it, `needs` up to 8 of those quests, most XP first ([GUIDE_FORMAT.md](GUIDE_FORMAT.md), "Fresh starts"). Polestar 0.4.0 and later show a character who opens the guide without those quests a note with a button to `from`, and rank the guide lower in "Suggested for you"; older Polestar ignores it, so it does not change the format |
+| `fresh` | no | written by the compiler, never by hand: `{ from = "<guide id>", share = <percent>, xp = <XP>, needs = { <quest ids> } }`, on a leveling guide that other leveling guides lead to, when at least 10% of its quest XP (`xp`, each quest it hands in once) hinges on quests earlier guides take: `share` that percentage, `from` the earlier guide holding most of it, `needs` up to 8 of those quests, most XP first ([GUIDE_FORMAT.md](GUIDE_FORMAT.md), "Fresh starts"). Polestar 0.4.0 and later rank the guide lower in "Suggested for you" for a character who has not done those quests (0.4.0 to 0.4.4 also showed them a note with a button to `from`); older Polestar ignores it, so it does not change the format |
 | `steps` | yes | list of steps, at least one |
 
 Step keys: `title` (optional), `note` (optional, player-facing), `image`
@@ -1035,6 +1035,28 @@ holding as the goal is done.
 { title = "Accept The Art of the Armorsmith", when = { { k = "spec", spell = 9788, specs = { 9787, 9788 } } }, goals = { ... } }
 ```
 
+## Format 13
+
+Format 12 with the **`way` goal** and the **`way` `when` predicate** (a
+guide's choice of ways, on a step or a `skipto`). Polestar 0.4.5 and later
+read it; an older Polestar refuses the pack as too new.
+
+`way` goal: `{ t = "way", way = "<key>", text = "<Label>", item = <itemId> }`,
+`item` optional (the row's icon). Done while the player's pick for the guide is
+`way` (a click on its row: `Engine.ToggleGoal`; clicked again, taken back),
+kept per character and guide (`CharState().wayPicks[guideId]`). A goal without
+a string `way` or `text` refuses the guide.
+
+`way` predicate: `{ k = "way", way = "<key>" }`, holding while the pick is
+`way`. A step with it in its `when` is never stored as the route passes it.
+
+```lua
+{ title = "How do you get your ingredients?", goals = {
+	{ t = "way", way = "meat", text = "Cook what you kill", item = 769, either = true },
+	{ t = "way", way = "fish", text = "Fish or buy them", item = 6291, either = true } } }
+{ title = "Get 55 Chunk of Boar Meat", when = { { k = "way", way = "meat" } }, goals = { ... } }
+```
+
 ## Import strings
 
 One compiled guide as one line of text, for a player to paste under Polestar's
@@ -1118,8 +1140,9 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   predicate, the `auction` goal and a `collect`'s `gather`) by 0.4.0 and later,
   format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
-  `equipped` and `indoors` when predicates) by 0.4.1 and later, and format 12
-  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later.
+  `equipped` and `indoors` when predicates) by 0.4.1 and later, format 12
+  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later, and format 13
+  (the `way` goal and when predicate) by 0.4.5 and later.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

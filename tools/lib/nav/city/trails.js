@@ -24,13 +24,15 @@ const K = 3;
 const MERGE = 3; // yd: levels of one cell this close are one
 const weightOf = (p) => (p >= 50 ? 3 : p >= 10 ? 2 : 1);
 
-function buildTrails({ priv, maps = Object.keys(CITIES).map(Number), grid, frames, train = false }) {
+function buildTrails({ priv, maps = Object.keys(CITIES).map(Number), areas = [], grid, frames, train = false }) {
 	const doc = { format: 1, k: K, train, cells: 128, maps: {} };
-	for (const map of maps) {
-		const dir = path.join(priv, String(map));
-		const g = AreaGraph.forMap(map, { grid, frames });
+	for (const one of [...maps.map((map) => ({ map })), ...areas.map((area) => ({ area }))]) {
+		const { map, area } = one;
+		const name = area ? area.id : map;
+		const dir = path.join(priv, String(name));
+		const g = area ? new AreaGraph({ c: area.c, ...area.box }, { grid }) : AreaGraph.forMap(map, { grid, frames });
 		const meta = JSON.parse(fs.readFileSync(path.join(dir, 'graph.json'), 'utf8'));
-		if (meta.n !== g.n || meta.gi0 !== g.gi0 || meta.gj0 !== g.gj0) throw new Error(`${map}: ${dir} was matched on another grid`);
+		if (meta.n !== g.n || meta.gi0 !== g.gi0 || meta.gj0 !== g.gj0) throw new Error(`${name}: ${dir} was matched on another grid`);
 		const dens = fs.readFileSync(path.join(dir, 'density.bin'));
 		const cells = new Map(); // "<col>_<row>" -> Map(cell -> [[z, people], ...])
 		for (let v = 0; v < g.n; v++) {
@@ -58,7 +60,15 @@ function buildTrails({ priv, maps = Object.keys(CITIES).map(Number), grid, frame
 		const out = (doc.maps[g.c] = doc.maps[g.c] || {});
 		for (const [key, m] of cells) {
 			const list = out[key] || (out[key] = []);
-			for (const [cell, lv] of m) for (const [z, p] of lv) list.push([cell & 127, cell >> 7, Math.round(z * 4) / 4, weightOf(p)]);
+			for (const [cell, lv] of m) {
+				for (const [z, p] of lv) {
+					// two areas over one cell: one level within MERGE, the heavier
+					const zq = Math.round(z * 4) / 4;
+					const same = list.find((e) => e[0] === (cell & 127) && e[1] === cell >> 7 && Math.abs(e[2] - zq) <= MERGE);
+					if (!same) list.push([cell & 127, cell >> 7, zq, weightOf(p)]);
+					else same[3] = Math.max(same[3], weightOf(p));
+				}
+			}
 		}
 	}
 	for (const tiles of Object.values(doc.maps)) for (const list of Object.values(tiles)) list.sort((a, b) => a[1] - b[1] || a[0] - b[0] || a[2] - b[2]);
@@ -95,8 +105,70 @@ function tileLiteral(list) {
 	return s + '"';
 }
 
+// A Trails.lua (trailsLua's) read back into its document.
+function parseTrailsLua(text) {
+	const doc = { format: 1, k: K, cells: 128, maps: {} };
+	let c = null;
+	for (const line of text.split('\n')) {
+		const m = line.match(/^\t\[(\d+)\] = \{$/);
+		if (m) {
+			c = m[1];
+			doc.maps[c] = {};
+			continue;
+		}
+		const t = line.match(/^\t\t\["(\d+_\d+)"\] = "(.*)",$/);
+		if (!t) continue;
+		const bytes = [];
+		const lit = t[2];
+		for (let i = 0; i < lit.length; i++) {
+			if (lit[i] === '\\') {
+				bytes.push(Number(lit.slice(i + 1, i + 4)));
+				i += 3;
+			} else bytes.push(lit.charCodeAt(i));
+		}
+		const list = [];
+		let o = 0;
+		const read = () => {
+			let x = 0;
+			let mul = 1;
+			for (;;) {
+				const b = bytes[o++];
+				x += (b & 127) * mul;
+				if (b < 128) return x;
+				mul *= 128;
+			}
+		};
+		let cell = 0;
+		let q = 0;
+		while (o < bytes.length) {
+			const v1 = read();
+			const v2 = read();
+			cell += Math.floor(v1 / 4);
+			q += v2 % 2 ? -(v2 + 1) / 2 : v2 / 2;
+			list.push([cell & 127, cell >> 7, q / 4, v1 % 4]);
+		}
+		doc.maps[c][t[1]] = list;
+	}
+	return doc;
+}
+
+// base with add's cells laid over it: a cell base holds keeps base's levels (the capitals' layer as it shipped), the
+// others take add's.
+function mergeTrails(base, add) {
+	const out = { ...base, maps: {} };
+	for (const c of new Set([...Object.keys(base.maps), ...Object.keys(add.maps)])) {
+		const tiles = (out.maps[c] = {});
+		for (const key of new Set([...Object.keys(base.maps[c] || {}), ...Object.keys(add.maps[c] || {})])) {
+			const b = (base.maps[c] || {})[key] || [];
+			const held = new Set(b.map((e) => e[1] * 128 + e[0]));
+			tiles[key] = [...b, ...((add.maps[c] || {})[key] || []).filter((e) => !held.has(e[1] * 128 + e[0]))];
+		}
+	}
+	return out;
+}
+
 function trailsLua(doc, header) {
-	const lines = [header, '-- The capitals\' trail layer (Routing/Path.lua: Path.TrailFloor): per ADT tile "<col>_<row>" of each map its walked', '-- levels, aggregated from players\' recordings (3+ distinct people per level; only counts, no positions).', 'local _, ns = ...', 'ns.PathTrails = {'];
+	const lines = [header, '-- The trail layer of the capitals and the buildings of nav city\'s areas (Routing/Path.lua: Path.TrailFloor): per ADT tile', '-- "<col>_<row>" of each map its walked levels, aggregated from players\' recordings (3+ distinct people per level; only', '-- counts, no positions).', 'local _, ns = ...', 'ns.PathTrails = {'];
 	for (const [c, tiles] of Object.entries(doc.maps)) {
 		lines.push(`\t[${c}] = {`);
 		for (const key of Object.keys(tiles).sort()) lines.push(`\t\t["${key}"] = ${tileLiteral(tiles[key])},`);
@@ -106,4 +178,4 @@ function trailsLua(doc, header) {
 	return lines.join('\n');
 }
 
-module.exports = { buildTrails, trailsLua, K, MERGE, CELLS: 128, TILE_YD: F.ADT };
+module.exports = { buildTrails, trailsLua, parseTrailsLua, mergeTrails, K, MERGE, CELLS: 128, TILE_YD: F.ADT };

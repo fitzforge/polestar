@@ -538,7 +538,7 @@ on("guideLayout", function() return 8 end)
 -- moves on), Optional (this step's extras), Training due, the party line
 -- (the group on this very step, its wait). 5 apart, each on the window's own
 -- ground (a frame painted as the guide window, so the skin in use colours
--- it), each with a close ×. The class quest heads-up sits on top of them
+-- it), each with a close ×. The heads-up card sits on top of them
 -- (guideAnchor). The Journey is a card joined to the window's foot.
 ---------------------------------------------------------------------------
 
@@ -551,6 +551,10 @@ local function seamOf(window)
 	return (window and not window.psBare and Theme.KitSeam) and Theme.KitSeam(window) or 0
 end
 local function gapOf(window) return GAP - 2 * seamOf(window) end
+-- Where the cards stand (guideWindow.cardsPlace): "above" the window (the
+-- default) or "below" it, under the Journey's card when that shows, the
+-- card nearest the step on top.
+function Core.cardsBelow() return Core.setting("guideWindow.cardsPlace") == "below" end
 local OPT_ROW, OPT_PAD = 23, 14
 -- Optional's heading this far under its card's top; the card's foot this far under its last row.
 local OPT_TOP, OPT_FOOT = 9, 6
@@ -865,17 +869,48 @@ local function stackFrame(window)
 		own.stack:SetHeight(1)
 		own.stack.cards = {}
 	end
-	-- Above the window's own parts past its top edge (the On the top edge
-	-- tabs: Theme.GuideReach, set before this layout), its gap over them.
-	local reach = Theme.GuideReach and Theme.GuideReach(window) or 0
-	local at = gapOf(window) + reach
-	if own.stackAt ~= at then
-		own.stackAt = at
-		own.stack:ClearAllPoints()
-		own.stack:SetPoint("BOTTOMLEFT", window, "TOPLEFT", 0, at)
-		own.stack:SetPoint("BOTTOMRIGHT", window, "TOPRIGHT", 0, at)
-	end
 	return own.stack
+end
+
+-- Above: over the window's own parts past its top edge (the On the top edge
+-- tabs: Theme.GuideReach, set before this layout), its gap over them.
+-- Below: its gap under the Journey's card when that shows (layoutBottom,
+-- so this runs after it), else under the window's own parts past its foot.
+function Core.anchorStack(window)
+	local own = store(window)
+	local stack = own.stack
+	if not stack then return end
+	local below = Core.cardsBelow()
+	local edge, at = window, nil
+	if below then
+		local b = own.bottom
+		if b and b:IsShown() then
+			edge, at = b, -gapOf(window)
+		else
+			at = -(gapOf(window) + (tonumber(window.psBottomReach) or 0))
+		end
+	else
+		at = gapOf(window) + (Theme.GuideReach and Theme.GuideReach(window) or 0)
+	end
+	-- Whether it hangs from the Journey's card, not the edge frame itself: the
+	-- store's frames all hide when the layout is left (hideAll), the window too.
+	local onCard = edge ~= window
+	if own.stackAt ~= at or own.stackOnCard ~= onCard or own.stackBelow ~= below then
+		own.stackAt, own.stackOnCard, own.stackBelow = at, onCard, below
+		stack:ClearAllPoints()
+		if below then
+			stack:SetPoint("TOPLEFT", edge, "BOTTOMLEFT", 0, at)
+			stack:SetPoint("TOPRIGHT", edge, "BOTTOMRIGHT", 0, at)
+		else
+			stack:SetPoint("BOTTOMLEFT", edge, "TOPLEFT", 0, at)
+			stack:SetPoint("BOTTOMRIGHT", edge, "TOPRIGHT", 0, at)
+		end
+	end
+	-- Below, the room it takes under the window (GF.Below) grows by it.
+	if below and stack:IsShown() then
+		local under = edge == window and -at or ((tonumber(window.psBelow) or 0) - at)
+		window.psBelow = under + (stack:GetHeight() or 0)
+	end
 end
 
 local function closeButton(parent)
@@ -937,7 +972,8 @@ local function foldButton(b)
 	return f
 end
 
--- A folded card: its heading and count, a chevron; a click opens it.
+-- A folded card: its heading and count, a chevron at its right edge; a
+-- click opens it.
 local function foldStrip(stack, key, text, count, info)
 	stack.folds = stack.folds or {}
 	local f = stack.folds[key]
@@ -963,9 +999,11 @@ local function foldStrip(stack, key, text, count, info)
 	capsLabel(f.Label)
 	f.Label:SetText(Core.upper(text or "") .. ((count and count > 0) and ("  \194\183  " .. count) or ""))
 	local y = cardHead(f, f.Label)
+	-- At the right edge, level with the card's × (shown on hover): its 10 px icon in an 18 px button 4 in from the
+	-- corner, so its top 8 down; the chevron stands left of it.
 	f.Chevron:SetVertexColor(Theme.Color("textMuted"))
 	f.Chevron:ClearAllPoints()
-	f.Chevron:SetPoint("LEFT", f.Label, "LEFT", math.ceil(f.Label:GetStringWidth() or 0) + 6, 0)
+	f.Chevron:SetPoint("TOPRIGHT", f, "TOPRIGHT", -24, -8)
 	f:SetHeight(cardFoot(y))
 	return f
 end
@@ -2072,13 +2110,19 @@ local function layoutStack(parts)
 	for _, strip in pairs(stack.folds or {}) do strip:Hide() end
 	-- A card that folds (While you're here, Along the way, Optional, Party):
 	-- folded, its heading alone on a strip of Atlas's own; open, its heading
-	-- folds it. `count`: its rows.
+	-- folds it. `count`: its rows. A folded card goes under a hidden frame,
+	-- still shown: the window places only its shown parts, so a hidden one
+	-- would drop out of the stack, strip and all, on the next layout.
 	local function fold(key, f, close, label, count)
 		local info = stores[f] and stores[f].info and stores[f].info.psTip or nil
 		if not (label and label:IsShown()) then
 			add(f, close)
 		elseif folded(key) then
-			f:Hide()
+			if not stack.psAway then
+				stack.psAway = CreateFrame("Frame", nil, stack)
+				stack.psAway:Hide()
+			end
+			f:SetParent(stack.psAway)
 			add(foldStrip(stack, key, label:GetText(), count, info), close)
 		else
 			add(f, close)
@@ -2148,12 +2192,19 @@ local function layoutStack(parts)
 	slots = {}
 	local width = window:GetWidth() or 300
 	local y, gap = 0, gapOf(window)
+	-- Nearest the window first: up from the stack's foot above it, down from
+	-- its top below it.
+	local below = Core.cardsBelow()
 	for i = #list, 1, -1 do
 		local f = list[i].f
 		local h = f:GetHeight() or 0
 		local b = backing(stack, i)
 		b:ClearAllPoints()
-		b:SetPoint("BOTTOMLEFT", stack, "BOTTOMLEFT", 0, y)
+		if below then
+			b:SetPoint("TOPLEFT", stack, "TOPLEFT", 0, -y)
+		else
+			b:SetPoint("BOTTOMLEFT", stack, "BOTTOMLEFT", 0, y)
+		end
 		b:SetSize(width, h)
 		dress(b, window)
 		b:Show()
@@ -2300,6 +2351,7 @@ on("guideLayout", function(parts)
 	local journey, foot = slots.journey, slots.journeyFoot
 	layoutStack(parts)
 	layoutBottom(parts, journey, foot)
+	Core.anchorStack(parts.window)
 end)
 
 -- The folded header follows the leg you are on, once a second with the panel.
@@ -2312,8 +2364,10 @@ do
 	end
 end
 
--- The heads-up card stands on the stack, over the cards.
+-- The heads-up card stands on the stack, over the cards (with the cards
+-- below the window, on the window as Polestar places it).
 on("guideAnchor", function()
+	if Core.cardsBelow() then return end
 	local parts = Theme.GuideParts and Theme.GuideParts()
 	local own = parts and parts.window and stores[parts.window]
 	if own and own.stack and own.stack:IsShown() then return own.stack end
@@ -3514,10 +3568,13 @@ local function spec(hooks)
 			["guideWindow.lookupButton"] = false,
 			-- Up next starts open on the rail; folded, the rail shows its heading.
 			["ui.upcomingOpen"] = true,
+			-- Transparent: the title and the tabs stay on screen, not only under the pointer.
+			["ui.barShown"] = true,
 			["guideWindow.allStepsButton"] = true,
 			["guideWindow.lastSteps"] = 1,
 			["guideWindow.stepNumberSize"] = 0.75,
 			["guideWindow.journeyStyle"] = "folded",
+			["guideWindow.cardsPlace"] = "above",
 			["guideWindow.foldDone"] = false,
 			["guideWindow.bannerLinks"] = "right",
 			-- The step card's air out of compact mode, each gap's whole size in
@@ -3563,3 +3620,53 @@ if not ok and tostring(message):find("is a skin's", 1, true) then
 	ok, message = Theme.RegisterLayout("atlas", spec(hooksOf(false)))
 end
 check("layout atlas", ok, message)
+
+-- Atlas settings (QS.RegisterPanel, on a Polestar that has it): the settings
+-- only Atlas draws, and the step card's air it sets, in a dialog from Quick
+-- settings and the guide menu while Atlas is the layout in use. They
+-- stay in the settings window too. A row whose setting this Polestar lacks
+-- (Cards, before it has it) is left out. In a function of its own, so its
+-- locals stay out of the main chunk's (syntax.rs: 190 at most).
+;(function()
+	local QS = P and P.UI and P.UI.QuickSettings
+	if QS and QS.RegisterPanel then
+		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
+		QS.RegisterPanel("atlas", {
+			label = tr("Atlas settings"),
+			icon = "palette",
+			page = "guidewindow",
+			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
+			-- One entry a setting, under its section's header; a new Atlas setting is a row here.
+			rows = {
+				{ kind = "header", label = tr("Journey") },
+				{ kind = "dropdown", key = "guideWindow.journeyStyle", label = tr("Journey style"),
+					help = tr("Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."),
+					choices = {
+						{ value = "inside", label = tr("Under the step") },
+						{ value = "joined", label = tr("Under the window") },
+						{ value = "folded", label = tr("Under the window, folded") },
+						{ value = "rail", label = tr("On the timeline") },
+						{ value = "foot", label = tr("In the foot") },
+					} },
+				{ kind = "header", label = tr("Cards") },
+				{ kind = "dropdown", key = "guideWindow.cardsPlace", label = tr("Place"),
+					help = tr("Where the cards stand: above the guide window or below it."),
+					choices = {
+						{ value = "above", label = tr("Above the window") },
+						{ value = "below", label = tr("Below the window") },
+					} },
+				{ kind = "header", label = tr("Step card spacing") },
+				{ kind = "slider", key = "guideWindow.stepSpace", label = tr("Above the title"), min = 0, max = 30, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's title.") },
+				{ kind = "slider", key = "guideWindow.titleSpace", label = tr("Under the title"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room between the title and the line under it.") },
+				{ kind = "slider", key = "guideWindow.tipSpace", label = tr("Above the tip"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's tip.") },
+				{ kind = "slider", key = "guideWindow.tipPadding", label = tr("Tip padding"), min = 0, max = 16, step = 1, format = px,
+					help = tr("Out of compact mode: the room round the tip's text.") },
+				{ kind = "slider", key = "guideWindow.xpRowHeight", label = tr("XP row height"), min = 16, max = 40, step = 1, format = px,
+					help = tr("Out of compact mode: the XP row's height.") },
+			},
+		})
+	end
+end)()
