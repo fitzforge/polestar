@@ -6341,6 +6341,8 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: T-J's report (#5336): Allia
 	assert.equal(way.s, list[talondeep].s - 1, 'the step right before the Talondeep Path');
 	assert.deepEqual((way.step.only || way.goal.only || {}).factions, ['Alliance'], 'Alliance only');
 	assert.ok((way.step.when || []).some((p) => p.k === 'zone' && !p.neg && p.name === 'The Barrens'), 'only while the character is in the Barrens');
+	// The road crosses the border through the Mor'shan Rampart, whose Barrens Guards (level 40) attack Alliance.
+	assert.match([].concat(way.step.note || []).join(' '), /Mor'shan Rampart.*guards attack Alliance/, 'the step warns of the Mor\'shan guards');
 });
 
 // #3386 (Hnrq, 0.4.1.1): Scramble's Mound of Dirt (39.56,49.86) lies on a ledge below the Stonetalon camp; the tip said

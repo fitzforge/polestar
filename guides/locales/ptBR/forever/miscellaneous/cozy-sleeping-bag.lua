@@ -44,8 +44,8 @@ return {
 	-- Step 6: North into Ashenvale
 	-- {zone:1440} Ashenvale
 	["North into {zone:1440}"] = "",
-	-- {area:458} Gold Road · {zone:1413} Barrens · {zone:1440} Ashenvale · {area:1276} Talondeep Path · {area:1702} Honor's Stand
-	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}. Near the border the road passes the Horde's Mor'shan camps, so keep moving there."] = "",
+	-- {area:458} Gold Road · {zone:1413} Barrens · {zone:1440} Ashenvale · {area:1276} Talondeep Path · {area:1702} Honor's Stand · {area:1703} Mor'shan Rampart
+	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}.\nCareful: at the border the road runs through the {area:1703}, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into {zone:1440} there."] = "",
 	-- {zone:1440} Ashenvale
 	["The road into {zone:1440}"] = "",
 
