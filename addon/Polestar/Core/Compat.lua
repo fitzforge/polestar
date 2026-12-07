@@ -430,14 +430,21 @@ function Compat.GetCurrentTaxiNode()
 end
 
 -- Another addon installed and enabled: loaded, or loadable when it loads
--- after Polestar. C_AddOns.IsAddOnLoaded / DoesAddOnExist / GetAddOnInfo
--- (AddOnsDocumentation.lua).
+-- after Polestar. C_AddOns.IsAddOnLoaded / DoesAddOnExist / GetAddOnInfo /
+-- GetAddOnEnableState (AddOnsDocumentation.lua). GetAddOnInfo's loadable stays
+-- true for an addon the AddOns list turned off for this character only, so
+-- the enable state for the player decides too, as UI/Packs.lua reads it.
 function Compat.AddOnPresent(name)
 	local A = C_AddOns
 	if not A then return false end
 	if A.IsAddOnLoaded and A.IsAddOnLoaded(name) then return true end
 	if not (A.DoesAddOnExist and A.GetAddOnInfo) or not A.DoesAddOnExist(name) then return false end
-	return select(4, A.GetAddOnInfo(name)) and true or false
+	if not select(4, A.GetAddOnInfo(name)) then return false end
+	if A.GetAddOnEnableState then
+		local ok, state = pcall(A.GetAddOnEnableState, name, readable(UnitGUID and UnitGUID("player")))
+		if ok and state == 0 then return false end
+	end
+	return true
 end
 
 -- The trait configs that can hold the player's talents, most trusted first:
