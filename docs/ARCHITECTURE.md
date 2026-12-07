@@ -4111,12 +4111,14 @@ window, or on a gossip window with options of its own (a vendor, trainer or
 innkeeper). A quest the guide still wants at that NPC is taken on the next
 talk.
 
-With `behavior.spokenDelay` on (the default; Options, Integrations, Spoken,
-shown and honoured only while Spoken Quests is installed) each quest or
+With `behavior.spokenDelay` on (the default; Options, Integrations, Spoken or
+Wayfarer, shown and honoured only while a voiceover addon is installed:
+`Automation.VoiceAddon`, Spoken Quests or Wayfarer's `WayfarerRU`) each quest or
 gossip window waits 200 ms before automation acts on it, and `QoL/Rewards.lua`'s reward pick waits the same
-(`Automation.Delay`). Spoken Quests records a quest page in its own handler of
-the event that opened the window; it loads after Polestar, so an accept made
-in Polestar's handler leaves it nothing to record and the page is never read.
+(`Automation.Delay`). Both voiceover addons record a quest page in their own
+handler of the event that opened the window; they load after Polestar, so an
+accept made in Polestar's handler leaves them nothing to record and the page
+is never read.
 Everything is decided when the wait ends, so Shift held then skips the action.
 A newer window replaces the wait, and only a close of its own kind drops it:
 `QUEST_FINISHED` for a quest window, `GOSSIP_CLOSED` for a gossip window, since
