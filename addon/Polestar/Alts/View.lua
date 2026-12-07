@@ -1,6 +1,7 @@
 -- The Characters section of the hub: one row per character on the account,
 -- each as of its last logout (Snapshot.lua), the playing one live. The tab
--- row sorts them (last played, most rested, level); the sidebar lists them,
+-- row sorts them (last played, most rested, level) or shows the Leveling
+-- view in their place (Leveling.lua); the sidebar lists them,
 -- and picking one selects its row. Each row
 -- shows the class, level, last played, the XP bar with rested XP projected
 -- to now behind it, the guide being followed, and where the character stands
@@ -39,7 +40,10 @@ local SORTS = {
 	{ key = "seen", label = L["Last played"] },
 	{ key = "rested", label = L["Most rested"] },
 	{ key = "level", label = L["Level"] },
+	{ key = "leveling", label = L["Leveling"] }, -- not an order: Leveling.lua's view, the list by last played
 }
+
+local NONE = {}
 
 -- The professions' names where the client gives none (Compat.GetSkillLineName).
 local PROF_NAMES = {
@@ -259,6 +263,7 @@ function AV.Build(parent, shell)
 	local restText = W.Text(foot, "small", "textDim")
 	restText:SetPoint("LEFT", restSwatch, "RIGHT", 6, 0)
 	restText:SetText(L["Rested, projected to now"])
+	foot.Legend = { xpSwatch, xpText, restSwatch, restText } -- the rows' XP bar: not on the Leveling view
 	foot.Forget = W.Button(foot, L["Forget"], nil, { height = 28 })
 	foot.Forget.psSetText = W.SetButtonText
 	W.Confirm(foot.Forget, L["Forget"], function() AV.Forget() end)
@@ -381,8 +386,11 @@ function AV.Render()
 		root.Note:Show()
 		y = 12 + floor(root.Note:GetStringHeight() + 0.5) + 12
 	end
+	local LV = UI.AltsLeveling
+	local leveling = sortKey == "leveling" and LV ~= nil
+	local rowList = leveling and NONE or list
 	shown.keys, shown.rested, shown.tops = {}, {}, {}
-	for i, e in ipairs(list) do
+	for i, e in ipairs(rowList) do
 		local r = row(i)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", scroll.Child, "TOPLEFT", SH.pad, -y)
@@ -391,11 +399,17 @@ function AV.Render()
 		shown.tops[i] = y
 		y = y + ROW_H + ROW_GAP
 	end
-	for i = #list + 1, #rows do rows[i]:Hide() end
+	for i = #rowList + 1, #rows do rows[i]:Hide() end
+	for _, t in ipairs(foot.Legend) do t:SetShown(not leveling) end
 	empty:SetText(L["No characters yet."])
 	empty:ClearAllPoints()
 	empty:SetPoint("TOPLEFT", scroll.Child, "TOPLEFT", SH.pad, -y)
 	empty:SetShown(#list == 0)
+	if leveling and #list > 0 then
+		y = LV.Render(scroll.Child, width, list, y)
+	elseif LV then
+		LV.Hide()
+	end
 	local apart = on and apartText(Alts.Key()) or nil
 	root.Apart:ClearAllPoints()
 	if apart then
@@ -443,6 +457,7 @@ local function repaint()
 	local P = UI.Picker
 	if root and root:IsVisible() and P and P.Render then P.Render() else AV.Render() end
 end
+AV.Repaint = repaint
 
 function AV.Select(key)
 	selected = key

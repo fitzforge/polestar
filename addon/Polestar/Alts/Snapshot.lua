@@ -11,6 +11,7 @@
 --   Alts.List(sortBy) -> entries, the current character first, then by
 --     "seen" (newest first, the default), "rested" or "level"
 --   Alts.Forget(key) -> true | false (the current character is never forgotten)
+--   Alts.Leveling(list) -> the Leveling view's levels × characters (below)
 --   Alts.ProjectRested(entry, now) -> rested XP now, from its logout (pure)
 --   Alts.Rested(entry, now) -> that, or the live value for the current character
 --   Alts.IsCurrent(entry), Alts.MaxLevel(), Alts.Enabled()
@@ -36,6 +37,8 @@
 -- (the profession guides' materials held in the bags, bank and mail:
 -- Core/Materials.lua), seen (server time), key. Values that equal nothing
 -- are left out.
+-- splits { [level] = { seconds, kills, quests, partial } }: the XP tracker's
+-- finished levels (copySplits below), for the Leveling view.
 
 local ADDON, ns = ...
 local Compat = ns.Compat
@@ -58,7 +61,7 @@ local RIDING = 762
 
 Alts.REST_PER_8H, Alts.AWAY_FACTOR, Alts.REST_CAP = REST_PER_8H, AWAY_FACTOR, REST_CAP
 
-ns.RegisterDefaults("alts", { enabled = true, sort = "seen" }) -- sort: the Characters page's order, seen | rested | level
+ns.RegisterDefaults("alts", { enabled = true, sort = "seen" }) -- sort: the Characters page's order, seen | rested | level, or its Leveling view (leveling)
 
 local function chars()
 	local db = ns.DB()
@@ -226,6 +229,36 @@ local function number(v)
 	return type(v) == "number" and v or nil
 end
 
+-- The XP tracker's finished levels (QoL/XP.lua: CharState().qol.xp.splits)
+-- copied small into the entry, where the other characters read them: all of
+-- them at the first write, after that only a level whose numbers changed (a
+-- write comes every few seconds while XP comes in). With qol.xpTracker off
+-- the entry has none.
+local function copySplits(e)
+	local q = ns.Get("qol.xpTracker") and ns.CharState().qol
+	local src = type(q) == "table" and type(q.xp) == "table" and q.xp.splits
+	if type(src) ~= "table" or next(src) == nil then
+		e.splits = nil
+		return
+	end
+	local out = type(e.splits) == "table" and e.splits or {}
+	for lvl in pairs(out) do
+		if type(src[lvl]) ~= "table" then out[lvl] = nil end
+	end
+	for lvl, sp in pairs(src) do
+		if type(lvl) == "number" and type(sp) == "table" and type(sp.seconds) == "number" then
+			local c = out[lvl]
+			local kills, quests, partial = sp.kills or 0, sp.quests or 0, sp.partial and true or nil
+			if not c or c.seconds ~= sp.seconds or c.kills ~= kills or c.quests ~= quests or c.partial ~= partial then
+				out[lvl] = { seconds = sp.seconds, kills = kills, quests = quests, partial = partial }
+			end
+		else
+			out[lvl] = nil
+		end
+	end
+	e.splits = next(out) ~= nil and out or nil
+end
+
 -- The current character's entry, written to the saved table. A write MERGES
 -- into the entry: a field the client does not read now (it reads empty around
 -- logout) keeps its saved value. touch: only `seen` moves and nothing is read
@@ -282,6 +315,7 @@ function Alts.Write(silent, touch)
 		if M and M.OwnCounts then e.mats = M.OwnCounts() end
 		local tabs, active = tabList()
 		if tabs then e.tabs, e.active = tabs, active end
+		copySplits(e)
 	end
 	if not silent then ns.Fire("ALTS_UPDATED") end
 	return true
@@ -413,6 +447,51 @@ function Alts.Forget(key)
 	return true
 end
 
+-- The Leveling view's numbers, from entries in the order given (Alts.List's):
+--   Alts.Leveling(list) -> { chars = { entry, ... } with a level saved,
+--     missing = { entry, ... } without, levels = { level, ... } ascending (any
+--     of them saved), totals[i][level] = seconds chars[i] played from its first
+--     saved level to the end of that one, fastest[level] = i of the quickest
+--     whole level where two or more have one; no winner for a tie }
+function Alts.Leveling(list)
+	local out = { chars = {}, missing = {}, levels = {}, totals = {}, fastest = {} }
+	local seen = {}
+	for _, e in ipairs(list or {}) do
+		local sp = type(e) == "table" and e.splits
+		if type(sp) == "table" and next(sp) ~= nil then
+			out.chars[#out.chars + 1] = e
+			for lvl in pairs(sp) do
+				if type(lvl) == "number" and not seen[lvl] then
+					seen[lvl] = true
+					out.levels[#out.levels + 1] = lvl
+				end
+			end
+		elseif type(e) == "table" then
+			out.missing[#out.missing + 1] = e
+		end
+	end
+	table.sort(out.levels)
+	local sums = {}
+	for i in ipairs(out.chars) do out.totals[i], sums[i] = {}, 0 end
+	for _, lvl in ipairs(out.levels) do
+		local whole, best, winner = 0, nil, nil
+		for i, e in ipairs(out.chars) do
+			local s = e.splits[lvl]
+			if s then
+				sums[i] = sums[i] + s.seconds
+				out.totals[i][lvl] = sums[i]
+				if not s.partial then
+					whole = whole + 1
+					if not best or s.seconds < best then best, winner = s.seconds, i
+					elseif s.seconds == best then winner = nil end
+				end
+			end
+		end
+		if whole > 1 then out.fastest[lvl] = winner end
+	end
+	return out
+end
+
 ---------------------------------------------------------------------------
 -- Writing as the character plays
 ---------------------------------------------------------------------------
@@ -460,7 +539,12 @@ ns.OnLogin(function()
 end)
 
 ns.On("SETTING_CHANGED", function(path)
-	if not loggedIn or type(path) ~= "string" or not (path == "alts.enabled" or path == "alts" or path == "") then return end
+	if not loggedIn then return end
+	if path == "qol.xpTracker" or path == "qol" then
+		if started then now() end
+		return
+	end
+	if path ~= "alts.enabled" and path ~= "alts" and path ~= "" then return end
 	if Alts.Enabled() then
 		start()
 		now()
