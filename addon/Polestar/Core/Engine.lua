@@ -12574,11 +12574,14 @@ end
 -- Engine.LostQuestion), its goals greyed meanwhile (Own.lostGoal); "back"
 -- brings its accept into this guide (Own.retake). behavior.lostQuests
 -- "back" or "skip" answers at once, said in chat (Own.lostSaid). The mark
--- of a quest back in the log, done or skipped goes.
+-- of a quest back in the log, done or skipped goes. A guide made of the
+-- quest log (`followsLog`: Free mode, the hand-in guide) asks nothing: the
+-- quest just leaves it with its next build (#5360: asked about with no name
+-- once that build had dropped it), the mark kept for a guide that hands it in.
 function Own.retakeAsk()
 	local st = ns.CharState()
 	local left = st.heldLeft
-	if type(left) ~= "table" then return end
+	if type(left) ~= "table" or guide.followsLog then return end
 	local C = Compat()
 	for q in pairs(left) do
 		if type(q) ~= "number" or C.IsOnQuest(q) or questDone(q) or Own.questSkipped(q) then

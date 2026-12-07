@@ -874,7 +874,7 @@ function Free.Build()
 	lastFirst, lastWhy = info.first, info.why
 	lastRows, lastInfo = info.rows, info
 	-- `reorders`: each plan orders the steps anew and says which are skipped (Engine checkShape).
-	local def = { title = L["Free mode"], steps = steps, category = "Lookup", reorders = true, skipped = info.skipped }
+	local def = { title = L["Free mode"], steps = steps, category = "Lookup", reorders = true, followsLog = true, skipped = info.skipped }
 	local sk = {}
 	for s in pairs(info.skipped) do sk[#sk + 1] = s end
 	sort(sk)
