@@ -1,6 +1,8 @@
 -- A quest mark on bag items a quest still needs, so a Murloc Eye is not
 -- deleted or sold before the hand-in: a quest in your log (Q.ObjectivesForItem,
--- the index the item tooltip reads) or one the running guide has ahead that you
+-- the index the item tooltip reads), an item a quest in your log handed you to
+-- carry or use (Q.LogHandsOver: the Enchanted Moonstalker Cloak A Lost Master
+-- hands over for Volcor, #5557), or one the running guide has ahead that you
 -- have not accepted (Q.IsItemNeededAhead). It goes once the quest is handed in.
 -- Abandoning a quest keeps it, as the quest is ahead in the guide again.
 -- So does a guide that has gone past every step for a quest you never accepted:
@@ -38,10 +40,13 @@ local function isOn()
 end
 
 -- Whether a quest in the log, or one ahead in the running guide, still asks
--- for item `itemID`. Needs only the quest database: the marks' setting does
--- not turn off the other guards that ask this.
+-- for item `itemID`, or a quest in the log handed it over (Q.LogHandsOver: no
+-- objective counts an item a quest gives you to deliver, #5557). Needs only the
+-- quest database: the marks' setting does not turn off the other guards that
+-- ask this.
 function Q.IsItemNeeded(itemID)
-	return Q.IsRunning() and (Q.ObjectivesForItem(itemID) ~= nil or Q.IsItemNeededAhead(itemID)) or false
+	if not Q.IsRunning() then return false end
+	return Q.ObjectivesForItem(itemID) ~= nil or Q.LogHandsOver(itemID) or Q.IsItemNeededAhead(itemID)
 end
 
 function Q.BagMarkShown(itemID)

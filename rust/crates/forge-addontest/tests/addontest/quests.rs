@@ -943,6 +943,49 @@ emit({ Q.IsItemNeeded(772) })
 	assert_eq!(out[3], json!([false]));
 }
 
+// An item a quest in the log hands over and no objective counts (A Lost Master,
+// 993, hands over the Enchanted Moonstalker Cloak, 5387, to take to Volcor) is
+// a quest item too: marked in the bags and kept from the sale and delete
+// guards while the quest is in the log, and free again once it leaves (#5557).
+#[test]
+fn an_item_a_quest_in_the_log_hands_over_is_flagged_while_the_quest_is_in_the_log_5557() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Q.AddChunk("quests", 993, 993, "\n993\t'A Lost Master;20;10;77;;1;3693;3692;;986;;;1439;;;;;1;5387\n")
+Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.3)
+GetCursorInfo = function() return "item", 5387 end
+local function deleteText()
+	local text = { s = "Do you want to destroy Enchanted Moonstalker Cloak?" }
+	function text:GetText() return self.s end
+	function text:SetText(v) self.s = v end
+	function text:GetStringHeight() return 12 end
+	local dialog = { text = text, h = 100 }
+	function dialog:GetHeight() return self.h end
+	function dialog:SetHeight(h) self.h = h end
+	StaticPopup_FindVisible = function() return dialog end
+	Q.AddDeleteWarning("DELETE_GOOD_ITEM")
+	return (text.s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("\n", "/"))
+end
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), deleteText() })
+w.accept(993); stub.advance(0.3)
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), Q.ObjectivesForItem(5387) == nil, deleteText() })
+w.turnIn(993); stub.advance(0.3)
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), deleteText() })
+"#,
+		"w.complete({ 986 })",
+	);
+	let plain = "Do you want to destroy Enchanted Moonstalker Cloak?";
+	assert_eq!(out[0], json!([false, false, plain]), "not in the log: the cloak is not a quest's");
+	assert_eq!(
+		out[1],
+		json!([true, true, true, format!("{plain}//Needed for: “A Lost Master”")]),
+		"A Lost Master in the log: marked and named on the delete dialog, though no objective counts the cloak"
+	);
+	assert_eq!(out[2], json!([false, false, plain]), "handed in: the mark and the line go");
+}
+
 // The guide-ahead list reads from the live step (not the one on screen),
 // leaves out steps that are not for this character, shows how many the bags
 // hold, and hiding the bag marks does not turn off the guards that ask it.
