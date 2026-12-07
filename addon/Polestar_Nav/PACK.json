@@ -73,7 +73,7 @@
 			},
 			"areas": 1894,
 			"occupiedFloor": {
-				"sourceManifestSha256": "3d64206e2c576ad7030448b6387e693373e0dc50be088ca94207904e3ec6d562",
+				"sourceManifestSha256": "7c65d0377c71baa5a47439e1b669430b387f93aefa9d511f3fa65e9a93228250",
 				"cluster": 471,
 				"cell": 15594,
 				"layer": 1,
@@ -221,14 +221,14 @@
 					"edges": 8833
 				},
 				"joins": {
-					"ways": 225,
+					"ways": 229,
 					"refused": 11,
 					"falls": 16,
-					"floors": 45,
-					"arcs": 352,
+					"floors": 47,
+					"arcs": 362,
 					"entrances": 4,
-					"edges": 25175,
-					"components": 27
+					"edges": 26409,
+					"components": 30
 				},
 				"cuts": {
 					"cuts": 29,
@@ -237,7 +237,7 @@
 					"dearer": 24,
 					"gone": 115
 				},
-				"places": 663,
+				"places": 671,
 				"unplaced": 6,
 				"unreachedFloors": 82189,
 				"unreachedBases": 61574,
@@ -248,12 +248,12 @@
 			"blocks": "zlib",
 			"clusters": 988,
 			"nodes": 116985,
-			"edges": 778763,
-			"components": 3389,
+			"edges": 779997,
+			"components": 3386,
 			"clampedCosts": 0,
 			"maxDegree": 63,
-			"rawBytes": 51251618,
-			"packedBytes": 25802930,
+			"rawBytes": 51268949,
+			"packedBytes": 25809430,
 			"files": 51,
 			"hubs": 94,
 			"roads": {
@@ -362,7 +362,7 @@
 		"Polestar_Nav_Kalimdor/Nav1_8.lua": "430a189b1299735020f0dbfc645a6de8bd45a735f728ff846b6f7fccef8f8b77",
 		"Polestar_Nav_Kalimdor/Nav1_9.lua": "6768e311a70154fa32feefdbe87d1d3f08b28e7be60a2828823d39123f7d1ae8",
 		"Polestar_Nav_Kalimdor/Nav1_10.lua": "087af84459e2c8aabfb1c9dad594de819af1f47e7115f6a38dd1a0bbbeb10427",
-		"Polestar_Nav_Kalimdor/Nav1_11.lua": "38897a2681e54a1521fb362f370d8364be5761b6ca55ec812e58962048556b25",
+		"Polestar_Nav_Kalimdor/Nav1_11.lua": "850e492499cf0af457205e7bca7111d87fcff356b7ee357b35a3283b033b43f5",
 		"Polestar_Nav_Kalimdor/Nav1_12.lua": "1a178a038d37e4a34409662bf60e6d2117ba5f92ecc09a72bbc0ee62de6bc632",
 		"Polestar_Nav_Kalimdor/Nav1_13.lua": "df1625cadf685d0d04f398185051c8012df260fdd1026bab051fb10331b263b6",
 		"Polestar_Nav_Kalimdor/Nav1_14.lua": "06811ae3b55fc31ab6c48cfb7e0ef5df8efc1e6d626c61e23c1a64da214a131b",
@@ -389,9 +389,9 @@
 		"Polestar_Nav_Kalimdor/Nav1_35.lua": "b272d5d8a8ad763489da4ea1af97b5a3748b8c4254e31d2292062897f36e4fd4",
 		"Polestar_Nav_Kalimdor/Nav1_36.lua": "adb3f45f60d7d52f30e6633a0c36ce3a647c96fb160e21a9045ed17d592d646b",
 		"Polestar_Nav_Kalimdor/Nav1_37.lua": "0be5d573ffafa1fc308c09e6472f483f11447080adc155925629956202651f6f",
-		"Polestar_Nav_Kalimdor/Nav1_38.lua": "74b2300d060a5d93adb005fbf623c464954d7916aa694cb8634a5069ae9d71e0",
-		"Polestar_Nav_Kalimdor/Nav1_39.lua": "1057f236d37a73497d324bf6dadf96efeb4e78e7578c8f4ef98abb0452b9ac82",
-		"Polestar_Nav_Kalimdor/Nav1_40.lua": "f68c7832a26785c1cc14871883c7bcabbfff6b82affbc4a603c382cfaa43e0f9",
+		"Polestar_Nav_Kalimdor/Nav1_38.lua": "708454076349f523e4d7749da5904abe8494caf173e1a41e8d02eb3ee51df3e9",
+		"Polestar_Nav_Kalimdor/Nav1_39.lua": "96014032c51df830a973e1818e528e2c6e4bb1b2e93c674a3a1dcc6bb9c74d17",
+		"Polestar_Nav_Kalimdor/Nav1_40.lua": "aeb022e9ab20d26ca5aea87ba491998d5c89c87a3f80e8bda00f92b4b055431e",
 		"Polestar_Nav_Kalimdor/Nav1_41.lua": "cc38cddafa52e8f8481a1644a65c62cc8cc48e16183ad46e9ba75cde95b97452",
 		"Polestar_Nav_Kalimdor/Nav1_42.lua": "c711d52bb2c230eac55206abaef498c2c7a7d50206193902e5ec3e3b37579380",
 		"Polestar_Nav_Kalimdor/Nav1_43.lua": "abaaee8b3bc9c305c0ad59c701279e6b6ee082554b20f888ccc08e0de9bc7fac",
@@ -505,7 +505,7 @@
 		"Polestar_Nav_Kalimdor/Region1_6_10.lua": "2f6cd5701c18d3c18c700593be58ced36aee066271eed573469a81f8d481576c",
 		"Polestar_Nav_Kalimdor/Region1_6_11.lua": "d33ab8b037659b42ffac14d1d40dc7f9eb4d6ba2257eb2a3bd76f19a5867e1b4",
 		"Polestar_Nav_Kalimdor/Region1_6_6.lua": "7b2fbf5914a746356ffff342cce6de5797d9f07d82d4917e6661fc75391c97ca",
-		"Polestar_Nav_Kalimdor/Region1_6_7.lua": "f6073780c79b8a0922635edd795b592e8a339ab5e5f7389933af7d55d8d0030d",
+		"Polestar_Nav_Kalimdor/Region1_6_7.lua": "bac8446395ce72d2a844cf5fe951c6c0f9502bd13b4fe18ff72de2a38eb5445e",
 		"Polestar_Nav_Kalimdor/Region1_6_8.lua": "ac5da51da0a902cb165be7b261f9a59bad0ac3b2f643b30ac0322c6b65b51a5e",
 		"Polestar_Nav_Kalimdor/Region1_6_9.lua": "e7b1fd61a25b819ba42252a1c00005841083a081611dfc812b3c73797c653b74",
 		"Polestar_Nav_Kalimdor/Region1_7_10.lua": "3d21796622a5548e87c0f707a33dc374f5d86a076b3a62c90411b5d7a2908444",
@@ -542,7 +542,7 @@
 	},
 	"import": {
 		"command": "node tools/lib/nav/import-regions.js",
-		"manifestSha256": "34f2bb700920f2a4c97f2f3842e218b999df14da0e90219361543cffad63b9b6",
+		"manifestSha256": "52b55885096f80367aa03c3f7a73d33da170fb6a626b442b347d529d7984806e",
 		"terminalSha256": {
 			"0": "38288a037e6fb2397f1cd26f36cd9f8bfa74a743508c3408e12db62ff40cff7a",
 			"1": "823b7365bf07629fc79c187decf2921f18e6dd518255b9ad1266d5814e842a75",
@@ -565,9 +565,9 @@
 			"data/forever/spawnz.json": "266d149082242e4fd987107099ebfcf8ebbece8b4078349ca9af9f82dc214036",
 			"data/sources/wago/1.60.1.70888/AreaTable.csv": "6e34c93426bf9ba46dfc8f7dd1b140bb556c1bf2a6ace8a1a3556f434c8c6989",
 			"data/crossings.json": "b8933295a66c97794cefc5521c979e7c03f429bdbb475320cedd06c5c93ffec2",
-			"joins.json": "ccc8bc9956b1dc63c4a9a81d1ad71f5598c9ef1abfb1ad5f94e1d9f42a36a165"
+			"joins.json": "c8db1015328cde85fe4fb83fe1e7e4c7b6d6c8aa4b86c8f7e727620603582e6b"
 		},
-		"packManifestSha256": "c109502ee726fa060652db3dfe3058c4f2fbc502b516450729095c10a35d3c3d",
+		"packManifestSha256": "b81c827486eca9fb8d2dee47ed85ec65a129ea0c31a2a809becd2b14532b2569",
 		"graft": {
 			"baseManifestSha256": "bcbe88bbe5a93e8d483150433273ca606721c35d84570d8c8525825f2bec3088",
 			"plainManifestSha256": "03b28056dafa3619f6241105d73b2a42a18ff454cd3fa54720b04242572db1db",
@@ -577,7 +577,7 @@
 				"Polestar_Nav_Kalimdor/TerminalGround.lua"
 			]
 		},
-		"derivedManifestSha256": "3d64206e2c576ad7030448b6387e693373e0dc50be088ca94207904e3ec6d562",
-		"rebuiltManifestSha256": "34f2bb700920f2a4c97f2f3842e218b999df14da0e90219361543cffad63b9b6"
+		"derivedManifestSha256": "7c65d0377c71baa5a47439e1b669430b387f93aefa9d511f3fa65e9a93228250",
+		"rebuiltManifestSha256": "52b55885096f80367aa03c3f7a73d33da170fb6a626b442b347d529d7984806e"
 	}
 }
