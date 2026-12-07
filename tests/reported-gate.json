@@ -1831,6 +1831,9 @@
 		"4993": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "restored_pickup_route_uses_the_login_position_4993" }
 		] },
+		"5420": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "every accept of The Engraved Ring names High Executor Hadrec, who gives it (#5420)" }
+		] },
 		"3996": { "tests": [
 			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
 		] }

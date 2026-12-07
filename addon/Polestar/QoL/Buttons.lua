@@ -10,6 +10,7 @@
 --     item of a quest in the current step; else a usable quest item in the
 --     bags that one of the step's open quests handed over when taken
 --     (Polestar.QuestDB; none without it), never one left from another quest.
+--     These fallbacks stop once the quest is ready to turn in.
 --     Never during a flight. Else, on an Enchanting guide's disenchanting
 --     step while its way is Disenchant greens you have, the first green item
 --     in the bags (QoL/DisenchantBag.lua, DisenchantBag.Offer): a macro,
@@ -1327,13 +1328,12 @@ local function logItem(questID)
 	return Client.ItemIDFromLink((GetQuestLogSpecialItemInfo(index)))
 end
 
--- Whether the button may offer item id for quest questID when no `use` goal
--- names it: an item in the bags with a use (the client's item spell), and
--- not one the quest asks to bring back. The Field Testing Kit Tanaris Field
--- Sampling hands over at the accept is such a one: the Untested Samples are
--- tested against it and it goes back with them, it is never used itself.
+-- Infer a usable item from the bags only while its quest has work left.
+-- Items the quest asks to bring back are excluded, like the Field Testing Kit
+-- that Tanaris Field Sampling hands over for testing the Untested Samples.
 local function offerable(questID, id)
 	if not (id and Client.ItemCount(id) > 0 and Client.ItemSpell(id)) then return false end
+	if ns.Compat.IsQuestReadyForTurnIn(questID) then return false end
 	local QDB = ns.QuestDB
 	if questID and QDB and QDB.IsLoaded and QDB.IsLoaded() and QDB.Asks and QDB.Asks(questID, id) then return false end
 	return true
@@ -2072,10 +2072,22 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	end
 	-- The step's own mobs. Only they (and the aimed row's) decide whether
 	-- its NPCs are named: an Along the way kill or collect does not (#4884).
+	-- Not the mobs of a quest whose accept in this step is still open: they
+	-- give nothing yet, and the giver the arrow leads to is named instead
+	-- (#5222: at Muigin, the button named the Bloodpetal mobs before Muigin
+	-- and Larion was taken).
+	local toTake
+	for g = 1, own do
+		local gv = goals[g]
+		if gv.t == "accept" and gv.quest and QoL.Open(gv) then
+			toTake = toTake or {}
+			toTake[gv.quest] = true
+		end
+	end
 	for g = 1, own do
 		local gv = goals[g]
 		local rg = raws and raws[g] or gv
-		if QoL.Open(gv) and mobGoal(gv, rg) then
+		if QoL.Open(gv) and mobGoal(gv, rg) and not (toTake and gv.quest and toTake[gv.quest]) then
 			newGoal(gv.t, stepIndex, g)
 			addGoalNames(gv, rg, qdb)
 			named = named or #goalNames[goalCount] > 0

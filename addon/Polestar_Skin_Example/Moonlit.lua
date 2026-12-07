@@ -270,6 +270,19 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 			line:SetPoint("BOTTOMLEFT", meter, "BOTTOMLEFT", 0, 0)
 			line:SetWidth(math.max(1, (meter:GetWidth() or 0) * (info.frac or 0)))
 		end,
+		-- The Journey once it wrote its rows (a new route, a leg done): its
+		-- frame, with Head, Dest, More and Rows on it by name. A route of the
+		-- same shape gets no layout of the window, so a skin that moved a
+		-- row's pieces puts them right here. Rows are pooled: a skin sets every
+		-- piece it uses each time. Moonlit leaves them as Polestar paints them.
+		guideJourney = function(journey)
+		end,
+		-- While you're here once it laid out its heading and rows, in the
+		-- window's layout and when it lays itself out alone (a distance
+		-- changed). Polestar anchors them anew each time. Moonlit leaves them
+		-- where Polestar puts them.
+		guideHere = function(here, width)
+		end,
 		-- Whether a part shows the skin's way: "tip" (in compact mode),
 		-- "done" (finished goals kept in place), "upnextHead", "goalScroll",
 		-- "classCardLater"; `default` is Polestar's own choice. A name the
@@ -289,6 +302,12 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		-- parts: titles, bodies (the strings Polestar sizes), accents.
 		card = function(card, kind, parts)
 			moonline(card, "moon", "accent2", 0.7)
+		end,
+		-- The heads-up card once it laid its pieces out (Title, Head, Giver,
+		-- Route, its medallion and its buttons, by name on the card), each
+		-- time it is placed: where a skin or a layout moves them, and sets the
+		-- card's height if that changes. Moonlit keeps Polestar's.
+		cardLayout = function(card, kind, width)
 		end,
 		-- The toasts: "rare", "transport", "whilehere"; parts as the cards'.
 		toast = function(toast, kind, parts)
