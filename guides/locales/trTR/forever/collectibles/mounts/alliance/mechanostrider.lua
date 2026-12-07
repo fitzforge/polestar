@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Binmeyi öğren",
 	-- {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7954} Binjy Featherwhistle · {npc:7955} Milli Featherwhistle · {skill:762} Riding · {faction:54} Gnomeregan Exiles · {quest:97188} Learning to Ride
-	["{area:189} is just east of {area:131}; {npc:7954} stands beside {npc:7955}'s mechanostriders. At 40 {npc:7954} teaches {skill:762} to Gnomes for 100g (10% less at Honored with {faction:54}). Take {npc:7954}'s quest, {quest:97188}, as you train: it sends you to {npc:7955} for your free first mechanostrider. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{area:189} is just east of {area:131}; {npc:7954} stands beside {npc:7955}'s mechanostriders. At 40 {npc:7954} teaches {skill:762} to Gnomes for 100g (10% less at Honored with {faction:54}). Take {npc:7954}'s quest, {quest:97188}, as you train: it sends you to {npc:7955} for your free first mechanostrider. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{area:189}, {area:131}'un hemen doğusunda; {npc:7954}, {npc:7955}'ın mechanostrider'larının yanında duruyor. 40. seviyede {npc:7954}, Gnome'lara 100 altın karşılığında {skill:762} öğretir ({faction:54} ile Honored'da %10 daha ucuz). Eğitimi alırken {npc:7954}'ın {quest:97188} görevini de al: seni ücretsiz ilk mechanostrider'ını alman için {npc:7955}'a gönderir. Diğer ırklar {skill:762} becerisini kendi ırklarının binicilik eğitmeninden öğrenir ve kendi ücretsiz ilk bineklerini de oradan alır.",
 	-- {npc:7954} Binjy Featherwhistle
 	["{npc:7954}, riding trainer"] = "{npc:7954}, binicilik eğitmeni",
 
 	-- Step 2: Your free mechanostrider
-	["Your free mechanostrider"] = "",
+	["Your free mechanostrider"] = "Ücretsiz mechanostrider'ın",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride · {quest:97046} Your First Mechanostrider
-	["{npc:7955} takes {quest:97188} and offers {quest:97046}: talk to each mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your mechanostrider"] = "",
+	["{npc:7955} takes {quest:97188} and offers {quest:97046}: talk to each mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward. It's one free mount per character."] = "{npc:7955}, {quest:97188} görevini teslim alır ve {quest:97046} görevini verir: depodaki her mechanostrider ile konuş, sonra {npc:7955}'a dön ve beğendiğini ödül olarak seç. Karakter başına bir ücretsiz binek var.",
+	["pick your mechanostrider"] = "mechanostrider'ını seç",
 
 	-- Step 3: Mechanostrider Piloting for other races
 	-- {spell:10907} Mechanostrider Piloting
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Bir renk seç",
 	-- {npc:7955} Milli Featherwhistle
-	["Your first mechanostrider is free through the quest above. {npc:7955} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first mechanostrider is free through the quest above. {npc:7955} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "İlk mechanostrider'ın yukarıdaki görev sayesinde ücretsiz. Diğer renkleri {npc:7955} satar (Forever istemcisinde her biri 20 altın): istediklerini al ya da hiçbirini alma.",
 	-- {item:8563} Red Mechanostrider
 	["{item:8563}, 20g"] = "{item:8563}, 20g",
 	-- {item:8595} Blue Mechanostrider

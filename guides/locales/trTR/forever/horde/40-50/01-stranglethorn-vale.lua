@@ -25,9 +25,9 @@ return {
 	-- Step 4: Riding at 40
 	["Riding at 40"] = "40. seviyede binicilik",
 	-- {quest:97203} Learning to Ride · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {object:3202} Grom'gol
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {object:3202} zeppelin."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {object:3202} zeppelin."] = "Binicilik 40. seviye gerektiriyor ve 100 altın tutuyor; ilk bineğin de ücretsiz: eğitim alırken eğitmenin {quest:97203} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. Her ırk onu kendi ırkının eğitmeninden öğreniyor: seninki, zeplin kulelerinin biraz kuzeyindeki {area:159}'de {npc:4773}; yanında {npc:4731}'un iskelet atları (diğer renkler her biri 20 altın) var. {object:3202} zeplini için kulelere geri dön.",
 	-- {quest:97203} Learning to Ride
-	["{quest:97203}: take it as you train"] = "",
+	["{quest:97203}: take it as you train"] = "{quest:97203}: eğitim alırken bu görevi al",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}, binicilik eğitmeni",
 	-- {npc:4731} Zachariah Post · {npc:4773} Velma Warnam · {area:159} Brill
@@ -35,15 +35,15 @@ return {
 
 	-- Step 5: Learning to Ride to Zachariah Post
 	-- {quest:97203} Learning to Ride · {npc:4731} Zachariah Post
-	["{quest:97203} to {npc:4731}"] = "",
+	["{quest:97203} to {npc:4731}"] = "{quest:97203} görevini {npc:4731}'a götür",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride
-	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "",
+	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "{npc:4731}, eğitimi aldıktan sonra {quest:97203} görevini teslim alır, sonra sıradaki görevle ilk iskelet atını sana ücretsiz verir.",
 
 	-- Step 6: Your free skeletal horse
-	["Your free skeletal horse"] = "",
+	["Your free skeletal horse"] = "Ücretsiz iskelet atın",
 	-- {npc:4731} Zachariah Post · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your skeletal horse"] = "",
+	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4731}'un {quest:96997} görevi: sergilenen her iskelet at ile konuş, sonra {npc:4731}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your skeletal horse"] = "iskelet atını seç",
 
 	-- Step 7: Zeppelin to Grom'gol
 	-- {object:3202} Grom'gol
@@ -216,74 +216,74 @@ return {
 
 	-- Step 41: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97194} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {npc:4752} Kildar · {object:172958} Valley of Honor · {npc:3362} Ogunaro Wolfrunner · {zone:1444} Feralas
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}: {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel (more wolves 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}: {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel (more wolves 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "Binicilik 40. seviye gerektiriyor ve 100 altın tutuyor; Stranglethorn'dan sonraki {zone:2548} bölgesi de bineksiz uzun bir yürüyüş. İlk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97194} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {object:3202}'un kulesinden {zone:1454}'a giden zeplini al: {npc:4752}, Orc'lara {object:172958} içinde, {npc:3362}'ın kurt barınağının yanında öğretiyor (diğer kurtlar her biri 20 altın). Sonra Hearthstone ile {object:3202}'a dön; Hearthstone'un bekleme süresindeyse zeplini al. Altının yetmiyor mu? Bu adımı atla: {zone:1444} rehberi yaklaşık 45. seviyede yine {zone:1454}'dan geçiyor.",
 	-- {quest:97194} Learning to Ride
-	["{quest:97194}: take it as you train"] = "",
+	["{quest:97194}: take it as you train"] = "{quest:97194}: eğitim alırken bu görevi al",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}, binicilik eğitmeni",
 
 	-- Step 42: Learning to Ride to Ogunaro Wolfrunner
 	-- {quest:97194} Learning to Ride · {npc:3362} Ogunaro Wolfrunner
-	["{quest:97194} to {npc:3362}"] = "",
+	["{quest:97194} to {npc:3362}"] = "{quest:97194} görevini {npc:3362}'a götür",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride
-	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "",
+	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "{npc:3362}, eğitimi aldıktan sonra {quest:97194} görevini teslim alır, sonra sıradaki görevle ilk kurdunu sana ücretsiz verir.",
 
 	-- Step 43: Your free wolf
-	["Your free wolf"] = "",
+	["Your free wolf"] = "Ücretsiz kurdun",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:96994} Your First Riding Wolf
-	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your wolf"] = "",
+	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3362}'ın {quest:96994} görevi: sergilenen her kurt ile konuş, sonra {npc:3362}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your wolf"] = "kurdunu seç",
 
 	-- Step 44: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97200} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1411} Durotar · {area:367} Sen'jin Village · {npc:7953} Xar'Ti · {npc:7952} Zjolnir · {zone:1444} Feralas
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454} and go south down the {zone:1411} road to {area:367}: {npc:7953} teaches Trolls there, with {npc:7952}'s raptors (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin from {zone:1454} if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454} and go south down the {zone:1411} road to {area:367}: {npc:7953} teaches Trolls there, with {npc:7952}'s raptors (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin from {zone:1454} if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "Binicilik 40. seviye gerektiriyor ve 100 altın tutuyor; Stranglethorn'dan sonraki {zone:2548} bölgesi de bineksiz uzun bir yürüyüş. İlk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97200} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {object:3202}'un kulesinden {zone:1454}'a giden zeplini al ve {zone:1411} yolundan güneye, {area:367} köyüne git: {npc:7953} orada Troll'lara öğretiyor; yanında {npc:7952}'in raptor'ları (diğer renkler her biri 20 altın) var. Sonra Hearthstone ile {object:3202}'a dön; Hearthstone'un bekleme süresindeyse {zone:1454}'dan zeplini al. Altının yetmiyor mu? Bu adımı atla: {zone:1444} rehberi yaklaşık 45. seviyede yine {zone:1454}'dan geçiyor.",
 	-- {quest:97200} Learning to Ride
-	["{quest:97200}: take it as you train"] = "",
+	["{quest:97200}: take it as you train"] = "{quest:97200}: eğitim alırken bu görevi al",
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}, binicilik eğitmeni",
 
 	-- Step 45: Learning to Ride to Zjolnir
 	-- {quest:97200} Learning to Ride · {npc:7952} Zjolnir
-	["{quest:97200} to {npc:7952}"] = "",
+	["{quest:97200} to {npc:7952}"] = "{quest:97200} görevini {npc:7952}'e götür",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride
-	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "",
+	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "{npc:7952}, eğitimi aldıktan sonra {quest:97200} görevini teslim alır, sonra sıradaki görevle ilk raptor'ını sana ücretsiz verir.",
 
 	-- Step 46: Your free raptor
-	["Your free raptor"] = "",
+	["Your free raptor"] = "Ücretsiz raptor'un",
 	-- {npc:7952} Zjolnir · {quest:96989} Your First Riding Raptor
-	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your raptor"] = "",
+	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7952}'in {quest:96989} görevi: sergilenen her raptor ile konuş, sonra {npc:7952}'e dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your raptor"] = "raptor'unu seç",
 
 	-- Step 47: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97204} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {area:222} Bloodhoof Village · {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {zone:1444} Feralas
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}, fly to {zone:1456} and ride down to {area:222}: {npc:3690} teaches Tauren there, with {npc:3685}'s kodos (more colours 20 gold each). Then hearth back to {object:3202}, or fly back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1456} again at about 45."] = "",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}, fly to {zone:1456} and ride down to {area:222}: {npc:3690} teaches Tauren there, with {npc:3685}'s kodos (more colours 20 gold each). Then hearth back to {object:3202}, or fly back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1456} again at about 45."] = "Binicilik 40. seviye gerektiriyor ve 100 altın tutuyor; Stranglethorn'dan sonraki {zone:2548} bölgesi de bineksiz uzun bir yürüyüş. İlk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97204} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {object:3202}'un kulesinden {zone:1454}'a giden zeplini al, {zone:1456}'a uç ve aşağıya, {area:222} köyüne git: {npc:3690} orada Tauren'lere öğretiyor; yanında {npc:3685}'un kodoları (diğer renkler her biri 20 altın) var. Sonra Hearthstone ile {object:3202}'a dön; Hearthstone'un bekleme süresindeyse {object:3202} zeplini için {zone:1454}'a geri uç. Altının yetmiyor mu? Bu adımı atla: {zone:1444} rehberi yaklaşık 45. seviyede yine {zone:1456}'tan geçiyor.",
 	-- {quest:97204} Learning to Ride
-	["{quest:97204}: take it as you train"] = "",
+	["{quest:97204}: take it as you train"] = "{quest:97204}: eğitim alırken bu görevi al",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}, binicilik eğitmeni",
 
 	-- Step 48: Learning to Ride to Harb Clawhoof
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
-	["{quest:97204} to {npc:3685}"] = "",
+	["{quest:97204} to {npc:3685}"] = "{quest:97204} görevini {npc:3685}'a götür",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "",
+	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "{npc:3685}, eğitimi aldıktan sonra {quest:97204} görevini teslim alır, sonra sıradaki görevle ilk kodonu sana ücretsiz verir.",
 
 	-- Step 49: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "Ücretsiz kodon",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo
-	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3685}'un {quest:96982} görevi: sergilenen her kodo ile konuş, sonra {npc:3685}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your kodo"] = "kodonu seç",
 
 	-- Step 50: Riding at 40
 	-- {zone:2548} Riverglades · {npc:265756} Genn Fairweather · {quest:97018} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {area:17684} Fairweather Stables · {area:16638} Valanaar · {zone:1444} Feralas
 	-- was: ["Riding needs level 40 and costs 100 gold; learning it gives you a Galestrider, and the {zone:2548} after Stranglethorn are a long walk without one. Take the zeppelin from {object:3202}'s tower to {zone:1454} and fly to {zone:1456}: the skyboat to {zone:2521} leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes, and {npc:265756} teaches Skyborne at the {area:17684} in {area:16638}. Then hearth back to {object:3202}, or go back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "Binicilik 40. seviye gerektiriyor ve 100 altın tutuyor; öğrenince bir Galestrider alıyorsun ve Stranglethorn'dan sonraki {zone:2548} bölgesi bineksiz uzun bir yürüyüş. {object:3202}'un kulesinden {zone:1454}'a giden zeplini al ve {zone:1456}'a uç: {zone:2521}'a giden gökyüzü gemisi, {zone:1456}'un kuzeyinde, {area:17045}'nun güneyindeki uçurumlardan yaklaşık beş dakikada bir kalkıyor; {npc:265756} de Skyborne'lara {area:16638}'daki {area:17684} ahırında öğretiyor. Sonra Hearthstone ile {object:3202}'a dön; Hearthstone'un bekleme süresindeyse {object:3202} zeplini için {zone:1454}'a dön. Altının yetmiyor mu? Bu adımı atla: {zone:1444} rehberi yaklaşık 45. seviyede yine {zone:1454}'dan geçiyor."
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first Galestrider is free: take {npc:265756}'s quest, {quest:97018}, as you train, then his mount quest. Take the zeppelin from {object:3202}'s tower to {zone:1454} and fly to {zone:1456}: the skyboat to {zone:2521} leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes, and {npc:265756} teaches Skyborne at the {area:17684} in {area:16638}. Then hearth back to {object:3202}, or go back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first Galestrider is free: take {npc:265756}'s quest, {quest:97018}, as you train, then his mount quest. Take the zeppelin from {object:3202}'s tower to {zone:1454} and fly to {zone:1456}: the skyboat to {zone:2521} leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes, and {npc:265756} teaches Skyborne at the {area:17684} in {area:16638}. Then hearth back to {object:3202}, or go back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "Binicilik 40. seviye gerektiriyor ve 100 altın tutuyor; Stranglethorn'dan sonraki {zone:2548} bölgesi de bineksiz uzun bir yürüyüş. İlk Galestrider'ın ücretsiz: eğitim alırken {npc:265756}'ın {quest:97018} görevini al, sonra onun binek görevini al. {object:3202}'un kulesinden {zone:1454}'a giden zeplini al ve {zone:1456}'a uç: {zone:2521}'a giden gök gemisi, {zone:1456}'ın kuzeyinde, {area:17045} platosunun güneyindeki uçurumlardan yaklaşık beş dakikada bir kalkıyor; {npc:265756} de Skyborne'lara {area:16638}'daki {area:17684} ahırında öğretiyor. Sonra Hearthstone ile {object:3202}'a dön; Hearthstone'un bekleme süresindeyse {object:3202} zeplini için {zone:1454}'a dön. Altının yetmiyor mu? Bu adımı atla: {zone:1444} rehberi yaklaşık 45. seviyede yine {zone:1454}'dan geçiyor.",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["{npc:265756}, riding trainer, at the {area:17684} in {area:16638}"] = "{npc:265756}, binicilik eğitmeni, {area:16638}'daki {area:17684} ahırında",
 
 	-- Step 51: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97203} Learning to Ride · {object:3202} Grom'gol · {zone:1458} Undercity · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {zone:1444} Feralas · {zone:1446} Tanaris
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to the {zone:1458}'s towers: {npc:4773} teaches the Forsaken in {area:159}, a short ride north, with {npc:4731}'s skeletal horses (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} & {zone:1446} guide passes the {zone:1458} again at about 45."] = "",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to the {zone:1458}'s towers: {npc:4773} teaches the Forsaken in {area:159}, a short ride north, with {npc:4731}'s skeletal horses (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} & {zone:1446} guide passes the {zone:1458} again at about 45."] = "Binicilik 40. seviye gerektiriyor ve 100 altın tutuyor; Stranglethorn'dan sonraki {zone:2548} bölgesi de bineksiz uzun bir yürüyüş. İlk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97203} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {object:3202}'un kulesinden {zone:1458} şehrinin kulelerine giden zeplini al: {npc:4773}, Forsaken'lara biraz kuzeydeki {area:159}'de öğretiyor; yanında {npc:4731}'un iskelet atları (diğer renkler her biri 20 altın) var. Sonra Hearthstone ile {object:3202}'a dön; Hearthstone'un bekleme süresindeyse zeplini al. Altının yetmiyor mu? Bu adımı atla: {zone:1444} ve {zone:1446} rehberi yaklaşık 45. seviyede yine {zone:1458} şehrinden geçiyor.",
 
 	-- Step 54: Your mount at 40
 	["Your mount at 40"] = "40. seviyede bineğin",

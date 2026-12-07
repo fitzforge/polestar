@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "Journeyman {skill:762}",
 	-- {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7954} Binjy Featherwhistle · {npc:7955} Milli Featherwhistle · {skill:762} Riding · {faction:54} Gnomeregan Exiles · {quest:99207} Swift as the Wind
-	["{area:189} is just east of {area:131}; {npc:7954} stands beside {npc:7955}'s mechanostriders. At 60 {npc:7954} teaches Journeyman {skill:762} to Gnomes for 1,000g (10% less at Honored with {faction:54}). Take {npc:7954}'s quest, {quest:99207}, as you train: it sends you to {npc:7955} for your free first swift mechanostrider. Other races train it at their own race's riding trainer. More swift mechanostriders cost 200g each here."] = "",
+	["{area:189} is just east of {area:131}; {npc:7954} stands beside {npc:7955}'s mechanostriders. At 60 {npc:7954} teaches Journeyman {skill:762} to Gnomes for 1,000g (10% less at Honored with {faction:54}). Take {npc:7954}'s quest, {quest:99207}, as you train: it sends you to {npc:7955} for your free first swift mechanostrider. Other races train it at their own race's riding trainer. More swift mechanostriders cost 200g each here."] = "{area:189}, {area:131}'un hemen doğusunda; {npc:7954}, {npc:7955}'ın mechanostrider'larının yanında duruyor. 60. seviyede {npc:7954}, Gnome'lara 1.000 altın karşılığında Journeyman {skill:762} öğretir ({faction:54} ile Honored'da %10 daha ucuz). Eğitimi alırken {npc:7954}'ın {quest:99207} görevini de al: seni ücretsiz ilk hızlı mechanostrider'ını alman için {npc:7955}'a gönderir. Diğer ırklar bunu kendi ırklarının binicilik eğitmeninden öğrenir. Burada ek hızlı mechanostrider'ların her biri 200 altın.",
 	-- {npc:7954} Binjy Featherwhistle
 	["{npc:7954}, riding trainer"] = "{npc:7954}, binicilik eğitmeni",
 
 	-- Step 2: Your free swift mechanostrider
-	["Your free swift mechanostrider"] = "",
+	["Your free swift mechanostrider"] = "Ücretsiz hızlı mechanostrider'ın",
 	-- {npc:7955} Milli Featherwhistle · {quest:99207} Swift as the Wind · {quest:99212} An Epic Ride
-	["{npc:7955} takes {quest:99207} and offers {quest:99212}: talk to each armored mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward."] = "",
-	["pick your swift mechanostrider"] = "",
+	["{npc:7955} takes {quest:99207} and offers {quest:99212}: talk to each armored mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward."] = "{npc:7955}, {quest:99207} görevini teslim alır ve {quest:99212} görevini verir: depodaki her zırhlı mechanostrider ile konuş, sonra {npc:7955}'a dön ve beğendiğini ödül olarak seç.",
+	["pick your swift mechanostrider"] = "hızlı mechanostrider'ını seç",
 
 	-- Step 3: Mechanostrider Piloting for other races
 	-- {spell:10907} Mechanostrider Piloting
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Bir renk seç",
 	-- {npc:7955} Milli Featherwhistle
-	["Your first swift mechanostrider is free through the quest above. {npc:7955} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift mechanostrider is free through the quest above. {npc:7955} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "İlk hızlı mechanostrider'ın yukarıdaki görev sayesinde ücretsiz. Diğer renkleri {npc:7955} satar (Forever istemcisinde her biri 200 altın): istediklerini al ya da hiçbirini alma.",
 	-- {item:18772} Swift Green Mechanostrider
 	["{item:18772}, 200g"] = "{item:18772}, 200g",
 	-- {item:18773} Swift White Mechanostrider

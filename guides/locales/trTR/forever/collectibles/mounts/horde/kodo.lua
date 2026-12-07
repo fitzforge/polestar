@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Binmeyi öğren",
 	-- {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village · {zone:1412} Mulgore · {skill:762} Riding · {faction:81} Thunder Bluff · {quest:97204} Learning to Ride
-	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:3690} ve {npc:3685}'un kodoları {zone:1412} bölgesinde, {area:222} köyündedir. 40. seviyede {npc:3690}, Tauren'lere 100 altın karşılığında {skill:762} öğretir ({faction:81} ile Honored seviyesindeyken %10 daha ucuz). Eğitimi alırken {npc:3690}'ın {quest:97204} görevini de al: seni ücretsiz ilk kodonu alman için {npc:3685}'a gönderir. Diğer ırklar {skill:762} becerisini kendi ırklarının binicilik eğitmeninden öğrenir ve kendi ücretsiz ilk bineklerini de oradan alır.",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}, binicilik eğitmeni",
 
 	-- Step 2: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "Ücretsiz kodon",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride · {quest:96982} Your First Riding Kodo
-	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "{npc:3685}, {quest:97204} görevini teslim alır ve {quest:96982} görevini verir: yanındaki her kodoyla konuş, sonra {npc:3685}'a dön ve beğendiğini ödül olarak seç. Karakter başına bir ücretsiz binek var.",
+	["pick your kodo"] = "kodonu seç",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Bir renk seç",
 	-- {npc:3685} Harb Clawhoof
-	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "İlk kodon yukarıdaki görev sayesinde ücretsiz. Diğer renkleri {npc:3685} satar (Forever istemcisinde her biri 20 altın): istediklerini al ya da hiçbirini alma.",
 	-- {item:15277} Gray Kodo
 	["{item:15277}, 20g"] = "{item:15277}, 20g",
 	-- {item:15290} Brown Kodo

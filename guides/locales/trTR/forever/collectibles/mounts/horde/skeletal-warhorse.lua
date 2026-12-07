@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "Journeyman {skill:762}",
 	-- {npc:4773} Velma Warnam · {npc:4731} Zachariah Post · {area:159} Brill · {zone:1420} Tirisfal Glades · {skill:762} Riding · {faction:68} Undercity · {quest:99208} Swift as the Wind
-	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 60 {npc:4773} teaches Journeyman {skill:762} to Undead for 1,000g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:99208}, as you train: it sends you to {npc:4731} for your free first skeletal warhorse. Other races train it at their own race's riding trainer. More skeletal warhorses cost 200g each here."] = "",
+	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 60 {npc:4773} teaches Journeyman {skill:762} to Undead for 1,000g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:99208}, as you train: it sends you to {npc:4731} for your free first skeletal warhorse. Other races train it at their own race's riding trainer. More skeletal warhorses cost 200g each here."] = "{npc:4773} ve {npc:4731}'un ahırı {zone:1420} bölgesinde, {area:159}'dedir. 60. seviyede {npc:4773}, Undead'lere 1.000 altın karşılığında Journeyman {skill:762} öğretir ({faction:68} ile Honored seviyesindeyken %10 daha ucuz). Eğitimi alırken {npc:4773}'ın {quest:99208} görevini de al: seni ücretsiz ilk iskelet savaş atını alman için {npc:4731}'a gönderir. Diğer ırklar bunu kendi ırklarının binicilik eğitmeninden öğrenir. Burada ek iskelet savaş atlarının her biri 200 altın.",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}, binicilik eğitmeni",
 
 	-- Step 2: Your free skeletal warhorse
-	["Your free skeletal warhorse"] = "",
+	["Your free skeletal warhorse"] = "Ücretsiz iskelet savaş atın",
 	-- {npc:4731} Zachariah Post · {quest:99208} Swift as the Wind · {quest:99211} An Epic Ride
-	["{npc:4731} takes {quest:99208} and offers {quest:99211}: talk to each armored skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward."] = "",
-	["pick your skeletal warhorse"] = "",
+	["{npc:4731} takes {quest:99208} and offers {quest:99211}: talk to each armored skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward."] = "{npc:4731}, {quest:99208} görevini teslim alır ve {quest:99211} görevini verir: ahırdaki her zırhlı iskelet atla konuş, sonra {npc:4731}'a dön ve beğendiğini ödül olarak seç.",
+	["pick your skeletal warhorse"] = "iskelet savaş atını seç",
 
 	-- Step 3: Undead Horsemanship for other races
 	-- {spell:10906} Undead Horsemanship
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Bir renk seç",
 	-- {npc:4731} Zachariah Post
-	["Your first skeletal warhorse is free through the quest above. {npc:4731} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first skeletal warhorse is free through the quest above. {npc:4731} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "İlk iskelet savaş atın yukarıdaki görev sayesinde ücretsiz. Diğer renkleri {npc:4731} satar (Forever istemcisinde her biri 200 altın): istediklerini al ya da hiçbirini alma.",
 	-- {item:13334} Green Skeletal Warhorse
 	["{item:13334}, 200g"] = "{item:13334}, 200g",
 	-- {item:18791} Purple Skeletal Warhorse
@@ -40,7 +40,7 @@ return {
 	-- {npc:276793} Ochre Skeletal Warhorse
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
 	-- was: ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "Forever'ın yeni Green, Dark ve Purple Skeletal Horses ile {npc:265653} (60. seviye) için henüz bilinen bir kaynak yok."
-	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "",
+	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "Forever'ın yeni Green, Dark ve Purple Skeletal Horses ile {npc:276793} (60. seviye) için henüz bilinen bir kaynak yok.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "Forever'ın yeni Green, Dark ve Purple Skeletal Horses ile {npc:265653} (60. seviye) için henüz bilinen bir kaynak yok.",

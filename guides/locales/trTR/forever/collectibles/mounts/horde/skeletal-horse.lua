@@ -9,15 +9,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Binmeyi öğren",
 	-- {npc:4773} Velma Warnam · {npc:4731} Zachariah Post · {area:159} Brill · {zone:1420} Tirisfal Glades · {skill:762} Riding · {faction:68} Undercity · {quest:97203} Learning to Ride
-	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 40 {npc:4773} teaches {skill:762} to Undead for 100g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:97203}, as you train: it sends you to {npc:4731} for your free first skeletal horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 40 {npc:4773} teaches {skill:762} to Undead for 100g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:97203}, as you train: it sends you to {npc:4731} for your free first skeletal horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4773} ve {npc:4731}'un ahırı {zone:1420} bölgesinde, {area:159}'dedir. 40. seviyede {npc:4773}, Undead'lere 100 altın karşılığında {skill:762} öğretir ({faction:68} ile Honored seviyesindeyken %10 daha ucuz). Eğitimi alırken {npc:4773}'ın {quest:97203} görevini de al: seni ücretsiz ilk iskelet atını alman için {npc:4731}'a gönderir. Diğer ırklar {skill:762} becerisini kendi ırklarının binicilik eğitmeninden öğrenir ve kendi ücretsiz ilk bineklerini de oradan alır.",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}, binicilik eğitmeni",
 
 	-- Step 2: Your free skeletal horse
-	["Your free skeletal horse"] = "",
+	["Your free skeletal horse"] = "Ücretsiz iskelet atın",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731} takes {quest:97203} and offers {quest:96997}: talk to each skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your skeletal horse"] = "",
+	["{npc:4731} takes {quest:97203} and offers {quest:96997}: talk to each skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward. It's one free mount per character."] = "{npc:4731}, {quest:97203} görevini teslim alır ve {quest:96997} görevini verir: ahırdaki her iskelet atla konuş, sonra {npc:4731}'a dön ve beğendiğini ödül olarak seç. Karakter başına bir ücretsiz binek var.",
+	["pick your skeletal horse"] = "iskelet atını seç",
 
 	-- Step 3: Undead Horsemanship for other races
 	-- {spell:10906} Undead Horsemanship
@@ -28,7 +28,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Bir renk seç",
 	-- {npc:4731} Zachariah Post
-	["Your first skeletal horse is free through the quest above. {npc:4731} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first skeletal horse is free through the quest above. {npc:4731} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "İlk iskelet atın yukarıdaki görev sayesinde ücretsiz. Diğer renkleri {npc:4731} satar (Forever istemcisinde her biri 20 altın): istediklerini al ya da hiçbirini alma.",
 	-- {item:13331} Red Skeletal Horse
 	["{item:13331}, 20g"] = "{item:13331}, 20g",
 	-- {item:13332} Blue Skeletal Horse

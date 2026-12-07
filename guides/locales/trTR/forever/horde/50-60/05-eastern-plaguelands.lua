@@ -218,7 +218,7 @@ return {
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant
 	["{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs."] = "{item:15447} on dakika içinde bozulur. Unseen Servant'lar %40 canda 25 yard içinden yardım çağırır ve savaş dışında görünmez olur, bu yüzden kasabanın içindeki bir yardım çağrısı birçok yaratığı üstüne çekebilir.",
 	-- {npc:8530} Cannibal Ghoul · {npc:8531} Gibbering Ghoul · {npc:8532} Diseased Flayer
-	["each spirit rises where a {npc:8530}, {npc:8531} or {npc:8532} dies: talk to it before it fades"] = "",
+	["each spirit rises where a {npc:8530}, {npc:8531} or {npc:8532} dies: talk to it before it fades"] = "her ruh bir {npc:8530}, {npc:8531} ya da {npc:8532} öldüğü yerde belirir: kaybolmadan önce onunla konuş",
 	-- plural, as words: Darrowshire Spirits = {npc:11064} Darrowshire Spirit
 	["Free Darrowshire Spirits: talk to them"] = "Darrowshire Spirit'leri serbest bırak: onlarla konuş",
 	-- {npc:8530} Cannibal Ghoul · {npc:11064} Darrowshire Spirit

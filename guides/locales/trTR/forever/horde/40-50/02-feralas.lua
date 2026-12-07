@@ -217,9 +217,9 @@ return {
 	-- Step 52: Riding at 40
 	["Riding at 40"] = "40. seviyede binicilik",
 	-- {quest:97203} Learning to Ride · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {zone:1454} Orgrimmar
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {zone:1454} zeppelin."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {zone:1454} zeppelin."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97203}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. Her ırk biniciliği kendi ırkının eğitmeninden öğrenir: seninki {area:159} köyündeki {npc:4773}, zeplin kulelerinin biraz kuzeyinde; yanında {npc:4731}'un iskelet atları var (diğer renkler tanesi 20 altın). {zone:1454} zeplini için kulelere geri dön.",
 	-- {quest:97203} Learning to Ride
-	["{quest:97203}: take it as you train"] = "",
+	["{quest:97203}: take it as you train"] = "{quest:97203}: eğitim alırken bu görevi al",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}, binicilik eğitmeni",
 	-- {npc:4731} Zachariah Post · {npc:4773} Velma Warnam · {area:159} Brill
@@ -227,15 +227,15 @@ return {
 
 	-- Step 53: Learning to Ride to Zachariah Post
 	-- {quest:97203} Learning to Ride · {npc:4731} Zachariah Post
-	["{quest:97203} to {npc:4731}"] = "",
+	["{quest:97203} to {npc:4731}"] = "{quest:97203} görevini {npc:4731}'a götür",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride
-	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "",
+	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "{npc:4731}, eğitimi aldıktan sonra {quest:97203} görevini teslim alır, sonra sıradaki görevle ilk iskelet atını sana ücretsiz verir.",
 
 	-- Step 54: Your free skeletal horse
-	["Your free skeletal horse"] = "",
+	["Your free skeletal horse"] = "Ücretsiz iskelet atın",
 	-- {npc:4731} Zachariah Post · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your skeletal horse"] = "",
+	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4731}'un {quest:96997} görevi: sergilenen her iskelet at ile konuş, sonra {npc:4731}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your skeletal horse"] = "iskelet atını seç",
 
 	-- Step 55: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
@@ -251,9 +251,9 @@ return {
 
 	-- Step 58: Riding at 40
 	-- {quest:97194} Learning to Ride · {npc:4752} Kildar · {object:172958} Valley of Honor · {npc:3362} Ogunaro Wolfrunner · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a free Galestrider through his quests: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a free Galestrider through his quests: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97194}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. {npc:4752}, Orc'lara {object:172958}'da, {npc:3362}'ın barınağının yanında öğretir. Skyborne'lar bunu Zephras Isle'daki {area:16638}'da, {area:17684}'da {npc:265756}'dan öğrenir ve onun görevleriyle ücretsiz bir Galestrider alır: adaya giden gök gemisi, {zone:1456}'un kuzeyindeki {area:17045}'nun güneyindeki uçurumlardan yaklaşık beş dakikada bir kalkar. Irkının diğer binekleri tanesi 20 altın: Koleksiyon, Binekler · 40. seviye altında her biri için bir rehber var.",
 	-- {quest:97194} Learning to Ride
-	["{quest:97194}: take it as you train"] = "",
+	["{quest:97194}: take it as you train"] = "{quest:97194}: eğitim alırken bu görevi al",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}, binicilik eğitmeni",
 	-- {npc:3362} Ogunaro Wolfrunner · {npc:4752} Kildar
@@ -263,38 +263,38 @@ return {
 
 	-- Step 59: Learning to Ride to Ogunaro Wolfrunner
 	-- {quest:97194} Learning to Ride · {npc:3362} Ogunaro Wolfrunner
-	["{quest:97194} to {npc:3362}"] = "",
+	["{quest:97194} to {npc:3362}"] = "{quest:97194} görevini {npc:3362}'a götür",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride
-	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "",
+	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "{npc:3362}, eğitimi aldıktan sonra {quest:97194} görevini teslim alır, sonra sıradaki görevle ilk kurdunu sana ücretsiz verir.",
 
 	-- Step 60: Your free wolf
-	["Your free wolf"] = "",
+	["Your free wolf"] = "Ücretsiz kurdun",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:96994} Your First Riding Wolf
-	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your wolf"] = "",
+	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3362}'ın {quest:96994} görevi: sergilenen her kurt ile konuş, sonra {npc:3362}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your wolf"] = "kurdunu seç",
 
 	-- Step 62: Riding at 40
 	-- {quest:97200} Learning to Ride · {npc:7953} Xar'Ti · {area:367} Sen'jin Village · {zone:1454} Orgrimmar · {zone:1411} Durotar · {npc:7952} Zjolnir
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:7953} in {area:367}, a short ride south of {zone:1454} down the {zone:1411} road, with {npc:7952}'s raptors (more colours 20 gold each) beside him. Ride back to {zone:1454}'s flight master afterwards."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:7953} in {area:367}, a short ride south of {zone:1454} down the {zone:1411} road, with {npc:7952}'s raptors (more colours 20 gold each) beside him. Ride back to {zone:1454}'s flight master afterwards."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97200}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. Her ırk biniciliği kendi ırkının eğitmeninden öğrenir: seninki {area:367} köyündeki {npc:7953}, {zone:1454}'ın biraz güneyinde, {zone:1411} yolunun aşağısında; yanında {npc:7952}'in raptorları var (diğer renkler tanesi 20 altın). Sonra {zone:1454}'ın uçuş ustasına geri dön.",
 	-- {quest:97200} Learning to Ride
-	["{quest:97200}: take it as you train"] = "",
+	["{quest:97200}: take it as you train"] = "{quest:97200}: eğitim alırken bu görevi al",
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}, binicilik eğitmeni",
 	-- {npc:7952} Zjolnir · {npc:7953} Xar'Ti · {area:367} Sen'jin Village
 	-- was: ["Raptors: Zjolnir, beside {npc:7953} in {area:367}."] = "Raptor'lar: {area:367} köyünde, {npc:7953}'nin yanında Zjolnir."
-	["Raptors: {npc:7952}, beside {npc:7953} in {area:367}."] = "",
+	["Raptors: {npc:7952}, beside {npc:7953} in {area:367}."] = "Raptor'lar: {area:367} köyünde, {npc:7953}'nin yanında {npc:7952}.",
 
 	-- Step 63: Learning to Ride to Zjolnir
 	-- {quest:97200} Learning to Ride · {npc:7952} Zjolnir
-	["{quest:97200} to {npc:7952}"] = "",
+	["{quest:97200} to {npc:7952}"] = "{quest:97200} görevini {npc:7952}'e götür",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride
-	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "",
+	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "{npc:7952}, eğitimi aldıktan sonra {quest:97200} görevini teslim alır, sonra sıradaki görevle ilk raptor'ını sana ücretsiz verir.",
 
 	-- Step 64: Your free raptor
-	["Your free raptor"] = "",
+	["Your free raptor"] = "Ücretsiz raptor'un",
 	-- {npc:7952} Zjolnir · {quest:96989} Your First Riding Raptor
-	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your raptor"] = "",
+	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7952}'in {quest:96989} görevi: sergilenen her raptor ile konuş, sonra {npc:7952}'e dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your raptor"] = "raptor'unu seç",
 
 	-- Step 65: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -308,9 +308,9 @@ return {
 
 	-- Step 69: Riding at 40
 	-- {quest:97204} Learning to Ride · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village · {npc:3685} Harb Clawhoof · {zone:1456} Thunder Bluff
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (more colours 20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (more colours 20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97204}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. Her ırk biniciliği kendi ırkının eğitmeninden öğrenir: seninki {area:222} köyündeki {npc:3690}; yanında {npc:3685}'un kodoları var (diğer renkler tanesi 20 altın). Sonra yukarı, {zone:1456}'un uçuş ustasına geri çık.",
 	-- {quest:97204} Learning to Ride
-	["{quest:97204}: take it as you train"] = "",
+	["{quest:97204}: take it as you train"] = "{quest:97204}: eğitim alırken bu görevi al",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}, binicilik eğitmeni",
 	-- {npc:3685} Harb Clawhoof · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village
@@ -318,15 +318,15 @@ return {
 
 	-- Step 70: Learning to Ride to Harb Clawhoof
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
-	["{quest:97204} to {npc:3685}"] = "",
+	["{quest:97204} to {npc:3685}"] = "{quest:97204} görevini {npc:3685}'a götür",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "",
+	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "{npc:3685}, eğitimi aldıktan sonra {quest:97204} görevini teslim alır, sonra sıradaki görevle ilk kodonu sana ücretsiz verir.",
 
 	-- Step 71: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "Ücretsiz kodon",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo
-	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3685}'un {quest:96982} görevi: sergilenen her kodo ile konuş, sonra {npc:3685}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your kodo"] = "kodonu seç",
 
 	-- Step 72: Fly to Freewind Post
 	-- {area:484} Freewind Post
@@ -496,12 +496,12 @@ return {
 
 	-- Step 111: OOX-22/FE Distress Beacon
 	-- {zone:1444} Feralas
-	["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest."] = "",
+	["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest."] = "Sadece imdat işaretin varsa: {zone:1444} bölgesindeki her hayvan, gnoll ya da ogre onu düşürebilir, yaklaşık yüz öldürmede bir; görevi başlatmak için kullan.",
 
 	-- Step 112: Homing Robot OOX-22/FE
 	-- {area:1105} Feral Scar Vale · {area:1108} Forgotten Coast · {area:35} Booty Bay
 	-- was: ["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest. The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "Sadece imdat işaretin varsa: {zone:1444} bölgesindeki her hayvan, gnoll ya da ogre onu düşürebilir, yaklaşık yüz öldürmede bir; görevi başlatmak için kullan. Robot, {area:1105} vadisinin kuzey tarafında, harabelerin hemen kuzeybatısındaki küçük bir mağarada oturuyor. Onu {area:1108} kıyısındaki iskeleye kadar eskort et; yolda yetiler ve goriller pusu kurar. Ödülü, daha sonraki bir ziyaret için {area:35}'de seni bekliyor.\nDikkat: Eskort sırasında üç pusu çıkar ve robot her birinden önce seni uyarır. İlki 3 yeti; robot mağaradan çıkıp yola doğru tırmanmaya başladığı anda. İkincisi 3 goril; uçurum boyunca uzanan patikada. Üçüncüsü yaklaşık 4 gnoll, biri büyücü; rotanın iskeleye doğru saptığı yerde."
-	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "",
+	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "Robot, {area:1105} vadisinin kuzey tarafında, harabelerin hemen kuzeybatısındaki küçük bir mağarada oturuyor. Onu {area:1108} kıyısındaki iskeleye kadar eskort et; yolda yetiler ve goriller pusu kurar. Ödülü, daha sonraki bir ziyaret için {area:35}'de seni bekliyor.\nDikkat: Eskort sırasında üç pusu çıkar ve robot her birinden önce seni uyarır. İlki 3 yeti; robot mağaradan çıkıp yola doğru tırmanmaya başladığı anda. İkincisi 3 goril; uçurum boyunca uzanan patikada. Üçüncüsü yaklaşık 4 gnoll, biri büyücü; rotanın iskeleye doğru saptığı yerde.",
 
 	-- Step 113: Camp Mojache
 	-- {zone:1444} Feralas

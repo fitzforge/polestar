@@ -130,27 +130,27 @@ return {
 	-- Step 25: Riding at 40
 	["Riding at 40"] = "40. seviyede binicilik",
 	-- {quest:97170} Learning to Ride · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin ve ilk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97170} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {npc:4732}, {zone:1429}'ın doğusundaki {area:88}'te, {npc:384}'ın atlarının yanında Human'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), ama ücretsiz ilk bineği yalnızca kendi ırkının eğitmeni ve ahırı verir. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
 	-- {quest:97170} Learning to Ride
-	["{quest:97170}: take it as you train"] = "",
+	["{quest:97170}: take it as you train"] = "{quest:97170}: eğitim alırken bu görevi al",
 	-- {npc:384} Katie Hunter
 	["{npc:384}: other colours, 20g"] = "{npc:384}: diğer renkler, 20 altın",
 
 	-- Step 26: Learning to Ride to Katie Hunter
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
-	["{quest:97170} to {npc:384}"] = "",
+	["{quest:97170} to {npc:384}"] = "{quest:97170} görevini {npc:384}'a götür",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
-	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "",
+	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "{npc:384}, eğitimi aldıktan sonra {quest:97170} görevini teslim alır, sonra sıradaki görevle ilk atını sana ücretsiz verir.",
 
 	-- Step 27: Your free horse
-	["Your free horse"] = "",
+	["Your free horse"] = "Ücretsiz atın",
 	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:5404} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
-	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "",
-	["pick your horse"] = "",
+	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "{npc:384}'ın {quest:97045} görevi: sergilenen her at ile konuş, sonra {npc:384}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz. {npc:5404} için bu görevi atla, onun yerine {area:150}'da {npc:1460}'un {quest:97045} görevini al (Koleksiyon, Binekler · Seviye 40, Horse).",
+	["pick your horse"] = "atını seç",
 
 	-- Step 28: Riding at 40
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {quest:97018} Learning to Ride · {area:279} Dalaran
-	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "40. seviyede 100 altınla binicilik öğrenebilirsin ve ilk Galestrider'ın ücretsiz. Skyborne bunu Zephras Isle'daki {area:16638}'da, {area:17684}'da ahır ustası ve binicilik eğitmeni olan {npc:265756}'dan öğrenir; ilk Galestrider'ını görevleriyle ({quest:97018}, ardından binek görevi) o verir, diğer renkleri de o satar: adaya giden gökgemisi yaklaşık beş dakikada bir {area:279}'ın kuzey tarafından kalkar. Koleksiyon, Binekler · Seviye 40 Galestrider'ları listeler.",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["Riding and Galestriders: {npc:265756}, at the {area:17684} in {area:16638} on Zephras Isle."] = "Binicilik ve Galestriders: {npc:265756}, Zephras Isle'daki {area:16638}'da, {area:17684}'da.",
 	-- {area:279} Dalaran
@@ -386,23 +386,23 @@ return {
 
 	-- Step 79: Riding at 40
 	-- {quest:97074} Learning to Ride · {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin ve ilk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97074} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {npc:4753}, {zone:1457}'ta, {npc:4730}'nin saber'larının yanında Night Elf'lere eğitim verir: {area:17203}'dan {area:442}'e gemi, sonra {area:702}'e uçuş. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), örneğin {zone:1429}'daki {area:88}'te {npc:4732}'dan, ama ücretsiz ilk bineği yalnızca kendi ırkının eğitmeni ve ahırı verir. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
 	-- {quest:97074} Learning to Ride
-	["{quest:97074}: take it as you train"] = "",
+	["{quest:97074}: take it as you train"] = "{quest:97074}: eğitim alırken bu görevi al",
 	-- {npc:4730} Lelanai
 	["{npc:4730}: other colours, 20g"] = "{npc:4730}: diğer renkler, 20 altın",
 
 	-- Step 80: Learning to Ride to Lelanai
 	-- {quest:97074} Learning to Ride · {npc:4730} Lelanai
-	["{quest:97074} to {npc:4730}"] = "",
+	["{quest:97074} to {npc:4730}"] = "{quest:97074} görevini {npc:4730}'ye götür",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride
-	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "",
+	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "{npc:4730}, eğitimi aldıktan sonra {quest:97074} görevini teslim alır, sonra sıradaki görevle ilk saber'ını sana ücretsiz verir.",
 
 	-- Step 81: Your free saber
-	["Your free saber"] = "",
+	["Your free saber"] = "Ücretsiz saber'ın",
 	-- {npc:4730} Lelanai · {quest:95511} Your First Feline Friend
-	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your saber"] = "",
+	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4730}'nin {quest:95511} görevi: sergilenen her saber ile konuş, sonra {npc:4730}'ye dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your saber"] = "saber'ını seç",
 
 	-- Step 83: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -489,43 +489,43 @@ return {
 
 	-- Step 103: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin ve ilk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97018} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {npc:4772}, {area:131}'un doğusunda, {zone:1432} yolunun üzerindeki {area:803} çiftliğinde, {npc:1261}'in koçlarının yanında Dwarf'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), ama ücretsiz ilk bineği yalnızca kendi ırkının eğitmeni ve ahırı verir. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
 	-- {quest:97018} Learning to Ride
-	["{quest:97018}: take it as you train"] = "",
+	["{quest:97018}: take it as you train"] = "{quest:97018}: eğitim alırken bu görevi al",
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: diğer renkler, 20 altın",
 
 	-- Step 104: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
-	["{quest:97018} to {npc:1261}"] = "",
+	["{quest:97018} to {npc:1261}"] = "{quest:97018} görevini {npc:1261}'e götür",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
-	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
+	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "{npc:1261}, eğitimi aldıktan sonra {quest:97018} görevini teslim alır, sonra sıradaki görevle ilk koçunu sana ücretsiz verir.",
 
 	-- Step 105: Your free ram
-	["Your free ram"] = "",
+	["Your free ram"] = "Ücretsiz koçun",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
-	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your ram"] = "",
+	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:1261}'in {quest:97017} görevi: sergilenen her koç ile konuş, sonra {npc:1261}'e dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your ram"] = "koçunu seç",
 
 	-- Step 107: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin ve ilk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97188} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {npc:7954}, {area:131}'un hemen doğusundaki {area:189}'da, {npc:7955}'ın mechanostrider'larının yanında Gnome'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), ama ücretsiz ilk bineği yalnızca kendi ırkının eğitmeni ve ahırı verir. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
 	-- {quest:97188} Learning to Ride
-	["{quest:97188}: take it as you train"] = "",
+	["{quest:97188}: take it as you train"] = "{quest:97188}: eğitim alırken bu görevi al",
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: diğer renkler, 20 altın",
 
 	-- Step 108: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
-	["{quest:97188} to {npc:7955}"] = "",
+	["{quest:97188} to {npc:7955}"] = "{quest:97188} görevini {npc:7955}'a götür",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
-	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
+	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "{npc:7955}, eğitimi aldıktan sonra {quest:97188} görevini teslim alır, sonra sıradaki görevle ilk mechanostrider'ını sana ücretsiz verir.",
 
 	-- Step 109: Your free mechanostrider
-	["Your free mechanostrider"] = "",
+	["Your free mechanostrider"] = "Ücretsiz mechanostrider'ın",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
-	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your mechanostrider"] = "",
+	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7955}'ın {quest:97046} görevi: sergilenen her mechanostrider ile konuş, sonra {npc:7955}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
+	["pick your mechanostrider"] = "mechanostrider'ını seç",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who also sells the Galestriders: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. Skyborne bunu Zephras Isle'daki {area:16638}'da, {area:17684}'da ahır ustası ve binicilik eğitmeni olan {npc:265756}'dan öğrenir; Galestriders'ı da o satar: adaya giden gökgemisi yaklaşık beş dakikada bir {area:279}'ın kuzey tarafından kalkar. Koleksiyon, Binekler · Seviye 40 Galestriders'ı listeler.",

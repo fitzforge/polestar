@@ -294,9 +294,9 @@ return {
 
 	-- Step 63: Krom'Grul
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
-	["{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "",
+	["{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}, {quest:3821} üzerindeki tepede değil, altındaki mağaralarda ve maden tünellerinde dolaşır: kuzey tarafındaki mağara ağzından içeri gir. Evde değilse, o geri gelene kadar girişlerin çevresindeki ogre'ları temizle.",
 	-- {quest:3821} Dreadmaul Rock
-	["{quest:3821} cave"] = "",
+	["{quest:3821} cave"] = "{quest:3821} mağarası",
 
 	-- Step 64: Cyrus Therepentous
 	-- {quest:3821} Dreadmaul Rock · {zone:1428} Burning Steppes · {object:149502} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous

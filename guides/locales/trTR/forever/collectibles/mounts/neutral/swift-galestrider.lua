@@ -33,16 +33,16 @@ return {
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
 	["Journeyman {skill:762} with {npc:265756}"] = "{npc:265756}'dan Journeyman {skill:762}",
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g. Take his quest, {quest:99203}, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
+	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g. Take his quest, {quest:99203}, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Skyborne'lar Journeyman {skill:762}'i 1.000 altın karşılığında doğrudan {npc:265756}'ın kendisinden öğrenir. Eğitim alırken onun {quest:99203} görevini al: eğitimi aldıktan sonra sıradaki göreviyle ilk Swift Galestrider'ını sana ücretsiz verir. {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınında durur.",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}, binicilik eğitmeni",
 
 	-- Step 5: Your free Swift Galestrider
-	["Your free Swift Galestrider"] = "",
+	["Your free Swift Galestrider"] = "Ücretsiz Swift Galestrider'ın",
 	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
-	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "",
-	["talk to each armored Galestrider at the stables"] = "",
-	["pick your Swift Galestrider"] = "",
+	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "{npc:265756}, {quest:99203} görevini teslim alır ve {quest:99216} görevini verir: ahırlarındaki her zırhlı Galestrider ile konuş, sonra ona dön ve ödül olarak beğendiğini seç.",
+	["talk to each armored Galestrider at the stables"] = "ahırlardaki her zırhlı Galestrider ile konuş",
+	["pick your Swift Galestrider"] = "Swift Galestrider'ını seç",
 
 	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
@@ -52,7 +52,7 @@ return {
 
 	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g."] = "",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g."] = "{npc:265756}, adanın liman kasabası {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınındadır. Bir Skyborne'un ilk Swift Galestrider'ı yukarıdaki göreviyle ücretsiz; Forever istemcisi her Swift Galestrider'ı 200 altın olarak gösteriyor.",
 	["200g"] = "200g",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
