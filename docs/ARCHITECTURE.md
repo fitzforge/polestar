@@ -3967,7 +3967,7 @@ in; a guide passed with quests never done is "passed" (#5389:
 `CharState().guidePassed`, kept over a reload as `guideDone` is): the guide
 list shows a muted check and "Passed" with "Passed: 4 of its quests not
 done" in its tooltip, and its Guide complete page reads "You're past this
-guide" over "Durotar (1–12) · 4 quests not done"; done once every one is
+guide" over "Durotar (1–12)" and "4 quests not done"; done once every one is
 turned in. A guide
 finished in play is done as before, and stays done over a reload or relog
 (`CharState().guideDone`, forgotten by Reset guide progress and by a pack

@@ -2506,15 +2506,19 @@ GF.Part(function(GF)
 			local back = guide and not choiceFrom and not afterRun and GF.ClassReturn(guide.id)
 			empty.Title:SetText(L["Guide complete"])
 			-- "Durotar (1–12) is done.", or for a guide the catch-up passed whole with quests of it not done
-			-- (#5389): "You're past this guide" over "Durotar (1–12) · 4 quests not done".
+			-- (#5389): "You're past this guide" over "Durotar (1–12)" and "4 quests not done".
 			local doneLine
 			if guide then
 				local label = "|c" .. Theme.Hex("text") .. UI.GuideLabel(guide) .. "|r"
-				local state, _, _, short = E.GetGuideState and E.GetGuideState(guide.id)
+				local state, short
+				if E.GetGuideState then
+					local _
+					state, _, _, short = E.GetGuideState(guide.id)
+				end
 				if state == "passed" then
 					empty.Title:SetText(L["You're past this guide"])
 					glyph, color = "check", "textMuted"
-					doneLine = label .. "  \194\183  " .. (short == 1 and L["1 quest not done"] or string.format(L["%d quests not done"], short))
+					doneLine = label .. "\n" .. (short == 1 and L["1 quest not done"] or string.format(L["%d quests not done"], short))
 				else
 					doneLine = string.format(L["%s is done."], label)
 				end

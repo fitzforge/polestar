@@ -73,11 +73,14 @@ end
 stub.fire("QUEST_LOG_UPDATE")
 stub.advance(1)`;
 
-// Guide `id` finished: the window on its complete page.
+// Guide `id` finished in play: the window on its complete page (read as done,
+// not passed: the shot's quest log is set up at once, as no play gets there).
 const DONE = (id, level, extra = '') => `local w, E = stub.world, Polestar.Engine
 w.level = ${level}
 E.SetGuide(${JSON.stringify(id)})
 stub.advance(1)
+local doneState = E.GetGuideState
+E.GetGuideState = function(gid) if gid == ${JSON.stringify(id)} then return "done" end return doneState(gid) end
 ${extra}
 E.GetStepIndex = function() return nil end
 E.GetLiveStep = function() return nil end
