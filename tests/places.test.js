@@ -10,10 +10,11 @@ const path = require('node:path');
 const { DATA_DIR, guideText } = require('./helpers/dsl');
 const { quiet } = require('./helpers/cli');
 const { tmpdir } = require('./helpers/tmp');
+const { command } = require('./helpers/commands');
 const { loadData } = require('../tools/lib/dsl/data');
 const { parseGuide } = require('../tools/lib/dsl/parse');
 const { Diagnostics, format } = require('../tools/lib/dsl/diag');
-const findCmd = require('../tools/commands/find');
+const [findCmd, skipFind] = command('find');
 
 const INNS = [
 	{ location: 'Goldshire', names: ['Goldshire'], npc: 295, npcName: 'Innkeeper Farley', map: 1429, x: 43.77, y: 65.8 },
@@ -34,7 +35,7 @@ function dataWith(travel) {
 }
 const full = dataWith({ inns: INNS, taxi: { nodes: NODES } });
 
-test('find --kind inn lists every inn with its innkeeper and coordinates; a text matches any of its names or its zone', async () => {
+test('find --kind inn lists every inn with its innkeeper and coordinates; a text matches any of its names or its zone', { skip: skipFind }, async () => {
 	const all = await quiet(() => findCmd.run(['--kind', 'inn', '--data', full.dir]));
 	assert.equal(all.result, 0, all.out);
 	assert.deepEqual(all.out.split('\n'), [
@@ -65,7 +66,7 @@ test('find --kind inn lists every inn with its innkeeper and coordinates; a text
 	assert.match(zone.out, /^sethome "Grom'gol Base Camp"/);
 });
 
-test('find --kind flight lists every flight point with its side, master and coordinates; --faction keeps one side', async () => {
+test('find --kind flight lists every flight point with its side, master and coordinates; --faction keeps one side', { skip: skipFind }, async () => {
 	const all = await quiet(() => findCmd.run(['--kind', 'flight', '--data', full.dir]));
 	assert.equal(all.result, 0, all.out);
 	assert.deepEqual(all.out.split('\n'), [

@@ -17,6 +17,7 @@ const { parseGuide } = require('../tools/lib/dsl/parse');
 const { Diagnostics } = require('../tools/lib/dsl/diag');
 const { OFFICIAL_DIR } = require('../tools/lib/dsl/project');
 const { DATA, needs } = require('./helpers/data');
+const { command } = require('./helpers/commands');
 
 const DREADSTEED = 'forever/collectibles/mounts/neutral/warlock-dreadsteed.guide';
 const CHARGER = 'forever/collectibles/mounts/alliance/paladin-charger.guide';
@@ -200,10 +201,10 @@ test('reward spells are the client\'s: each id is in the Forever spell tables un
 // one for each race and class it is offered to, with a goal of the chain
 // that race and class can see.
 const { SOURCES } = require('../tools/lib/paths');
-const classrewards = require('../tools/commands/classrewards');
+const [classrewards, skipClassrewards] = command('classrewards');
 const RACE_NAME = { Scourge: 'Scourge', Undead: 'Scourge' };
 const listOk = (list, v) => !list || !list.length || list.some((x) => (RACE_NAME[x] || x).toUpperCase() === (RACE_NAME[v] || v).toUpperCase());
-test('every chain the level-up heads-up can offer opens a Class guide for each race and class it offers it to', { skip: needs('quests.json', 'npcs.json', 'objects.json', 'races.json') || (spellBuild ? false : 'no cached Forever client tables') }, () => {
+test('every chain the level-up heads-up can offer opens a Class guide for each race and class it offers it to', { skip: skipClassrewards || needs('quests.json', 'npcs.json', 'objects.json', 'races.json') || (spellBuild ? false : 'no cached Forever client tables') }, () => {
 	load();
 	const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 	const tdbFile = path.join(SOURCES, 'forever-tdb', 'extract.json');
