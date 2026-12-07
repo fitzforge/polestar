@@ -10,8 +10,9 @@ section: players
   how the camera is tilted, so while the trail is on Polestar sets the game's
   waypoint where the route leads and reads the angle from its marker ("Use the
   game's waypoint for the trail", on by default). That marker takes the place
-  of the game's quest marker and of a map pin of your own, and quests you
-  accept meanwhile are not tracked by the game. With that switch off, the
-  trail is drawn short once you have moved the camera. Hiding the guide, or
-  all of Polestar, hides the trail too. Where it lies on the ground is an
-  estimate, and it does not know every wall (thanks DomGrieco).
+  of the game's quest marker until the trail goes off (the quest is then
+  tracked again), and quests you accept meanwhile are not tracked by the
+  game; a map pin of your own, or another addon's, is never replaced. With
+  that switch off, the trail is drawn short once you have moved the camera.
+  Hiding the guide, or all of Polestar, hides the trail too. Where it lies on
+  the ground is an estimate, and it does not know every wall (thanks DomGrieco).

@@ -362,7 +362,7 @@ local function build()
 		L["It follows the route the arrow walks you. Where it lies on the ground is an estimate, so now and then it floats or sinks a little. Off until you turn it on."])
 	-- What it costs while it is on, said here and not left to a tooltip.
 	p.Cost = K.para(p, "note", "textMuted", K.CW, 3)
-	p.Cost:SetText(L["Beta. The game does not tell an addon how the camera is tilted, so while the trail is on Polestar sets the game's waypoint where the route leads and reads the angle from its marker. That marker takes the place of the game's quest marker and of a map pin of your own, and quests you accept meanwhile are not tracked by the game. You can switch that off in Settings, Ground trail; the trail is then drawn short once you have moved the camera."])
+	p.Cost:SetText(L["Beta. The game does not tell an addon how the camera is tilted, so while the trail is on Polestar sets the game's waypoint where the route leads and reads the angle from its marker. That marker takes the place of the game's quest marker until the trail goes off, and quests you accept meanwhile are not tracked by the game. A map pin of your own is never replaced. You can switch that off in Settings, Ground trail; the trail is then drawn short once you have moved the camera."])
 	p.LookTitle = K.para(p, "body", "text", K.CW, 2)
 	p.LookTitle:SetText(L["Look"])
 	p.LookNote = K.para(p, "note", "textMuted", K.CW, 3)

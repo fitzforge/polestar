@@ -5550,7 +5550,7 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   looks offered as cards where there is no room for a list.
   `Nav.walk.WorldTrail()` exposes a read-only snapshot of the baked walking leg
   navigation accepted, copied the first time the trail asks for it after the
-  leg was taken (`Walk.trail.snapshot`, the step's leg decoded again where the
+  leg was taken (`WorldTrail.Render.Snapshot`, loaded with the trail; the step's leg decoded again where the
   decoder has moved on: the arrow's walk itself copies nothing), plus its last
   follower update's progress in one table filled again on each call. What it is built from (the snapshot, the guide,
   target and walk it was accepted for, a generation counter, the time of the
@@ -5662,9 +5662,15 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   changed for them and turning the trail off leaves it as it was. The trail
   is labelled Beta (the page's subtitle, a chip in the introduction). What
   the pin costs is said in the introduction's page and in the switch's
-  tooltip: Polestar's marker takes the place of the game's quest marker and
-  of a map pin of the player's own while the trail is on, and the game does
-  not track quests accepted meanwhile. With that switch off, the page
+  tooltip: Polestar's marker takes the place of the game's quest marker while
+  the trail is on, and the game does not track quests accepted meanwhile.
+  A pin for the trail alone (the bridge's `trailPin`, not the player's own
+  `nav.blizzardWaypoint`) is never put over a pin Polestar did not set, the
+  player's or another addon's (`foreignPin`: it steps aside, and the trail is
+  drawn short); when it goes the quest the game tracked before it is tracked
+  again (`restoreTracking`); a logout or reload takes it away
+  (`PLAYER_LOGOUT`), and one left behind all the same is found at the next
+  login by its record (`PolestarCharDB.trailPin`) and taken away. With that switch off, the page
   shows a row of its own saying the trail is drawn short once the camera
   has been moved, with a button that turns the switch on; no window opens.
   (The row's section shows on that one switch alone, as the settings
