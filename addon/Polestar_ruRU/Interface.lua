@@ -4097,7 +4097,6 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "Необузданный гнев даёт больше ярости от каждого взмаха, что наиболее важно с двумя быстрыми оружиями."
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "Пронизывающий вой останавливает убегающих и позволяет выйти из неудачного пулла."
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "Ярость повышает физический урон после получения удара, поэтому часто активна во время получения ударов."
-L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Желание смерти — мощная способность с перезарядкой против элит и снятие страха; также открывает Вихрь."
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "Специализация на двух оружиях: больше урона от вспомогательной руки и ярости теперь, когда у вас два оружия."
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "Жажда крови — вершина ветки: мощная мгновенная атака и небольшое ускорение передвижения между противниками."
 L["Gore Drinker turns your rage cooldowns into self-healing, so you rest less."] = "Пьющий кровь превращает ваши кулдауны ярости в самолечение, так что вы меньше отдыхаете."
@@ -4227,6 +4226,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar, с планам�
 L["Polestar, with ForeverDB's talent data"] = "Polestar, с данными о талантах ForeverDB"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "Планы прокачки ForeverDB, адаптированные до 30-го уровня"
+-- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Передать ведение Shortest Path Forever"
@@ -6983,3 +6983,4 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Свободный режим: следовать своим заданиям (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Если рядом нет заданий, первой идет зона с наибольшим числом заданий для вашего уровня, а стрелка ведет к тем, кто их дает."
 -- L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Желание смерти — мощная способность с перезарядкой против элит и снятие страха; также открывает Вихрь."

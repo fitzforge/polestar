@@ -4125,7 +4125,6 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "La Fureur déchaînée signifie plus de rage à chaque attaque, ce qui compte le plus avec deux armes rapides."
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "Le Rugissement perçant arrête les fuyards et vous permet de vous éloigner d'un mauvais pull."
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "Enrager augmente vos dégâts physiques après avoir été touché, donc il est souvent actif pendant que vous encaissez des coups."
-L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Soif de mort est un grand temps de recharge pour les élites et brise la peur ; elle ouvre aussi Tornade."
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "Spécialisation double arme : plus de dégâts de main secondaire et de rage maintenant que vous portez deux armes."
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "Soif de sang est le capstone : une forte attaque instantanée et un peu de vitesse de déplacement entre les monstres."
 L["Gore Drinker turns your rage cooldowns into self-healing, so you rest less."] = "Buveur de sang transforme vos temps de recharge de rage en autosoins, vous vous reposez donc moins."
@@ -4255,6 +4254,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar, avec les builds 
 L["Polestar, with ForeverDB's talent data"] = "Polestar, avec les données de talents de ForeverDB"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "Builds de montée en niveau de ForeverDB, adaptés au niveau 30"
+-- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Confier le guidage à Shortest Path Forever"
@@ -7052,3 +7052,4 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Mode libre : suivez vos propres quêtes (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Sans quête à proximité, la zone qui a le plus de quêtes pour votre niveau passe en premier, la flèche vers ses donneurs de quêtes."
 -- L["You're in Free mode: your own quests, planned for you."] = "Vous êtes en mode libre : vos propres quêtes, planifiées pour vous."
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Soif de mort est un grand temps de recharge pour les élites et brise la peur ; elle ouvre aussi Tornade."

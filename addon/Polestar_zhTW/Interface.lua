@@ -4113,7 +4113,6 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "無盡憤怒讓每次揮砍獲得更多怒氣，使用兩把快速武器時效果最明顯。"
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "穿透嚎叫阻止逃跑的敵人，讓你能從糟糕的拉怪中脫身。"
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "激怒在你受到攻擊後提升物理傷害，所以在你承受攻擊時經常保持激活狀態。"
-L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "死亡之願是對精英怪物的強力冷卻技，也是驅除恐懼的手段；還開啟了風之怒。"
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "雙持專精：攜帶兩把武器後，副手傷害和怒氣都增加。"
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "嗜血是終極技能：強力的瞬發攻擊，以及在怪物之間移動時略微提升速度。"
 L["Gore Drinker turns your rage cooldowns into self-healing, so you rest less."] = "飲血將你的怒氣冷卻技能轉化為自我治療，減少休息時間。"
@@ -4243,6 +4242,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar，等級 20 以�
 L["Polestar, with ForeverDB's talent data"] = "Polestar，採用 ForeverDB 的天賦資料"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB 的練等配點，調整至等級 30"
+-- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "交由 Shortest Path Forever 導引"
@@ -6993,3 +6993,4 @@ L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "自由模式：跟隨你自己的任務（on、off、balanced、nearest、xp）"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近沒有任務時，適合你等級任務最多的地區排在最前，箭頭指向發布任務的人。"
 -- L["You're in Free mode: your own quests, planned for you."] = "你正處於自由模式：為你規劃的你自己的任務。"
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "死亡之願是對精英怪物的強力冷卻技，也是驅除恐懼的手段；還開啟了風之怒。"

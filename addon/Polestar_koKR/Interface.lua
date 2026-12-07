@@ -4113,7 +4113,6 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "억제되지 않은 분노는 모든 스윙에서 더 많은 분노를 의미하며, 두 개의 빠른 무기로 가장 중요합니다."
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "꿰뚫는 울부짖음은 도망치는 적을 멈추고 잘못된 끌기에서 벗어날 수 있게 합니다."
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "격분은 타격을 받은 후 물리 피해를 증가시키므로, 타격을 받는 동안 자주 활성화됩니다."
-L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "죽음의 소원은 엘리트를 위한 큰 쿨다운이자 공포 해제기입니다; 또한 폭풍을 엽니다."
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "쌍수 전문화: 두 무기를 들고 있으므로 보조 손 피해와 분노가 증가합니다."
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "피의 갈망은 최상위 기술: 강력한 즉시 공격과 몬스터 사이의 약간의 이동 속도."
 L["Gore Drinker turns your rage cooldowns into self-healing, so you rest less."] = "피 마시기는 분노 쿨다운을 자가 치유로 전환하므로, 덜 쉬게 됩니다."
@@ -4243,6 +4242,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar, 레벨 20까지�
 L["Polestar, with ForeverDB's talent data"] = "Polestar, ForeverDB 특성 데이터 사용"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB 레벨업 빌드, 레벨 30에 맞게 조정"
+-- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Shortest Path Forever에 안내 맡기기"
@@ -6993,3 +6993,4 @@ L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "자유 모드: 내가 받은 퀘스트를 따라가기 (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "가까운 퀘스트가 없으면, 레벨에 맞는 퀘스트가 가장 많은 지역이 먼저 나오고 화살표가 퀘스트를 주는 NPC로 안내합니다."
 -- L["You're in Free mode: your own quests, planned for you."] = "자유 모드입니다: 내 퀘스트를 나에게 맞게 계획합니다."
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "죽음의 소원은 엘리트를 위한 큰 쿨다운이자 공포 해제기입니다; 또한 폭풍을 엽니다."

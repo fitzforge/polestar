@@ -3704,7 +3704,6 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "Entfesselter Zorn bedeutet mehr Wut von jedem Schwung, was am meisten mit zwei schnellen Waffen zählt."
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "Durchdringendes Heulen stoppt Fliehende und lässt dich aus einem schlechten Pull herausgehen."
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "Wutanfall erhöht deinen physischen Schaden, nachdem du getroffen wirst, sodass er oft aktiv ist, während du Treffer einsteckst."
-L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Todeswunsch ist ein großer Cooldown für Elites und bricht Angst; er öffnet auch Schlaghagel."
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "Beidhändigkeits-Spezialisierung: mehr Nebenhandschaden und Wut, da du jetzt zwei Waffen trägst."
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "Blutdurst ist der Höhepunkt: ein starker Sofortangriff und etwas Laufgeschwindigkeit zwischen Gegnern."
 L["Gore Drinker turns your rage cooldowns into self-healing, so you rest less."] = "Blutgier verwandelt deine Wut-Abklingzeiten in Selbstheilung, sodass du weniger rastest."
@@ -3834,6 +3833,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar, mit den Builds v
 L["Polestar, with ForeverDB's talent data"] = "Polestar, mit den Talentdaten von ForeverDB"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "Die Leveling-Builds von ForeverDB, auf Stufe 30 angepasst"
+-- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
 
 -- Dungeons/Dungeons.lua
 L["Kill %d %s"] = "Töte %d %s"
@@ -6816,3 +6816,4 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Freimodus: deinen eigenen Quests folgen (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Ist keine Quest in der Nähe, kommt das Gebiet mit den meisten Quests für deine Stufe zuerst, der Pfeil zu seinen Questgebern."
 -- L["You're in Free mode: your own quests, planned for you."] = "Du bist im Freimodus: deine eigenen Quests, für dich geplant."
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Todeswunsch ist ein großer Cooldown für Elites und bricht Angst; er öffnet auch Schlaghagel."
