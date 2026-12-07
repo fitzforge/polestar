@@ -3322,7 +3322,8 @@ fn the_progress_count_runs_over_frames_and_lands_with_the_same_numbers() {
 			got, slices = {}, 0
 			E.ProgressSoon(cb)
 			stub.advance(0.02)
-			w.accept(9120, {}, "Q120")
+			-- Not the last step (Q120): done ahead, that is the guide's end.
+			w.accept(9119, {}, "Q119")
 			for _ = 1, 40 do if #got > 0 then break end; stub.advance(0.02) end
 			local d2, t2 = E.GetProgress()
 			emit({ before = { d0, t0 }, first = first == nil, landed = landed, sync = { d1, t1 }, kept = kept,
