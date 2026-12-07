@@ -1453,6 +1453,29 @@ fn search_for_ping_finds_ping_what_they_target_and_the_two_ping_bindings_first_a
 	assert_eq!(keys, ["Step button and ping", "Target and ping"], "\"keybind ping\": the two bindings lead: {:?}", ids("keybind ping"));
 }
 
+// The quest automation switches are "Auto-accept guide quests" and "Auto turn-in guide quests", as in Quick settings (#4858):
+// "accept", "turn in" and "auto" still find them, and so do their old names, "Accept guide quests" and "Turn in
+// guide quests".
+#[test]
+fn search_finds_auto_accept_quests_and_auto_turn_in_quests_by_their_words_and_their_old_names() {
+	let out = run_mods(
+		"",
+		r#"
+		local out = {}
+		for _, q in ipairs({ "accept", "turn in", "auto", "auto-accept", "auto turn-in", "accept guide quests", "turn in guide quests" }) do
+			out[q] = { top = top(q).key, keys = keys(q) }
+		end
+		emit(out)"#,
+	);
+	assert_eq!(out["accept"]["top"], "behavior.autoAccept", "{}", out["accept"]);
+	// "turn" is a filler word and "turn in" also names the arrow's turn and the turn-in markers, so it is found, not first.
+	assert!(includes(&out["turn in"]["keys"], "behavior.autoTurnin"), "{}", out["turn in"]);
+	assert!(includes(&out["auto"]["keys"], "behavior.autoAccept") && includes(&out["auto"]["keys"], "behavior.autoTurnin"), "{}", out["auto"]);
+	for (q, key) in [("auto-accept", "behavior.autoAccept"), ("auto turn-in", "behavior.autoTurnin"), ("accept guide quests", "behavior.autoAccept"), ("turn in guide quests", "behavior.autoTurnin")] {
+		assert_eq!(out[q]["top"], key, "{q}: {}", out[q]);
+	}
+}
+
 // #4274 and #4786: the searches players type find the shopping list's button ("mats", "materials", "shopping") and
 // how long a pause lasts ("pause timer", "how long pause", "auto resume").
 #[test]

@@ -3,7 +3,7 @@
 -- The Questing page's Free mode section (Polestar_Options/Quests/Options.lua; Polestar_FreeMode/Free.lua) on the
 -- Free mode fixture (free-mode.rs): a level 20 human holding Gnoll Trouble (100 yd east, 1,200 XP), Boar Hunt (400 yd
 -- west, 2,400 XP) and Gnoll Ears (6 Gnoll Ears at 8%). What each row changes is what Free mode's tab lists.
-local w, E
+local w, E, dungeons
 local function free() return Polestar.Free end
 -- Free mode's steps as its tab holds them: each step's title, and each collect's note.
 local function steps()
@@ -58,6 +58,22 @@ return {
 		end },
 		-- The hand-ins' XP and the Gnoll Ears' low drop rate.
 		["free.details"] = { prepare = on, probe = steps },
+		-- Boar Hunt as a dungeon's quest (its Dungeons mark, stubbed here): alone, Only first in a group puts it after
+		-- the others; Order normally leaves it where its XP and walk put it.
+		["free.group"] = { prepare = function()
+			dungeons = Polestar.Dungeons
+			Polestar.Dungeons = setmetatable({ QuestMark = function(q) if q == 7002 then return { key = "wailing-caverns" } end end,
+				Get = function(key) return { key = key, name = "Wailing Caverns", kind = "dungeon" } end }, { __index = dungeons })
+			on()
+		end, cleanup = function()
+			Polestar.Dungeons = dungeons
+			free().Plan(true)
+			stub.advance(1)
+		end, probe = function()
+			free().Plan(true)
+			stub.advance(1)
+			return steps()
+		end },
 		-- The section's Open button opens the main window on Free mode's Main page, where Free mode is turned on and
 		-- off; opening it turns nothing on.
 		["Questing:Free mode"] = { press = true, prepare = function()
