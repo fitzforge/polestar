@@ -104,6 +104,7 @@ step The western pylon
   accept 92914 object 577959
 
 step Bristleback Retreat: the eastern pylon
+  keep phasing riding up to the eastern pylon ticks Strange Pylons' Eastern pylon found (#5279)
   tip East along the valley road to the quilboar of Bristleback Retreat: the second pylon stands at the eastern end of their camp. A Corpsefeeder (level 45, elite) walks this road: let it pass. The Bristlebacks (levels 42-43) attack on sight; Kog'thug the Brave (level 43, elite) and his bodyguards hold the south side of the camp.
   goto 73.2,23.2 "the eastern pylon" r 15
 
