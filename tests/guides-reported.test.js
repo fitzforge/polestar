@@ -4602,7 +4602,6 @@ const OBJECTIVE_WITHOUT_A_PLACE = new Set([
 	339, 340, 341, 342, // Green Hills of Stranglethorn: pages drop at random across the zone
 	96605, 96608, // The Great Outdoors: the campfire is built with a spell, not clicked
 	6134, // Ghost-o-plasm Round Up: the spectres come to the Ghost Magnets in the Kodo Graveyard, not their data spawn
-	1149, // Test of Faith: the leap is from the planks beside Dorn Plainstalker (54,41.5); the data's trigger lies at 26.4,32.9, far from him
 	1699, // The Rethban Gauntlet: the trigger is at the first fork inside the Rethban Caverns, and its mouth is not marked yet (tests/guides-caves.test.js)
 ]);
 
@@ -18198,12 +18197,17 @@ test('#2575: Riverglades (Alliance): the Loose Soil goal says to loot the Farmer
 // #2615 (xstevan, 0.4.0, Horde Ashenvale & Thousand Needles): Test of Faith puts the player on a high cliff far west
 // of Dorn Plainstalker; the leap counts only from the end of the wooden planks there. The complete goal had no
 // point, so the arrow led back to Dorn, 1,250 yd away, and the player jumped from the wrong spot and died.
-test('#2615: Thousand Needles (Horde): Test of Faith\'s leap points at the end of the planks', { skip }, () => {
-	const list = goals('forever/horde/07-ashenvale.guide');
-	const { goal, step } = list[at(list, 'complete 1149', is('complete', 1149))];
-	assert.equal(goal.map, 1441);
-	assert.ok(Math.abs(goal.x - 26.43) < 0.2 && Math.abs(goal.y - 32.93) < 0.2, `the planks, not Dorn: ${goal.x},${goal.y}`);
-	assert.match(step.note || '', /end of the wooden planks/, 'the tip says where to step off');
+// #5519 (Lele): the Thousand Needles guide's catch-up step for a character who skipped Ashenvale had the same bare
+// complete, and a tip putting the planks beside Dorn: on the cliff the arrow led back to him, and with Freewind Post
+// as home the travel advice was the hearthstone. Every Test of Faith step points at the planks and says so.
+test('#2615, #5519: Horde: every Test of Faith leap points at the end of the planks', { skip }, () => {
+	for (const guide of ['forever/horde/07-ashenvale.guide', 'forever/horde/30-40/02-thousand-needles.guide']) {
+		const list = goals(guide);
+		const { goal, step } = list[at(list, 'complete 1149', is('complete', 1149))];
+		assert.equal(goal.map, 1441, guide);
+		assert.ok(Math.abs(goal.x - 26.43) < 0.2 && Math.abs(goal.y - 32.93) < 0.2, `${guide}: the planks, not Dorn: ${goal.x},${goal.y}`);
+		assert.match(step.note || '', /end of the wooden planks/, `${guide}: the tip says where to step off`);
+	}
 });
 
 // #2650 (Sable, 0.4.0, Horde Hillsbrad): Citizen Wilkes was not at the guide's spot, his Classic spawn at
