@@ -1,0 +1,23 @@
+{
+	"meta": { "schema": 1 },
+	"quests": {
+		"4770": { "id": 4770, "title": "Homeward Bound", "level": 30, "minLevel": 25, "faction": "H", "races": null, "classes": null, "start": { "npc": [10427], "object": [], "item": [] }, "end": { "npc": [], "object": [] }, "objectives": [{ "type": "event", "id": null, "count": null, "text": "Escort Pao'ka Swiftmountain to safety" }], "pre": [], "zone": 1441, "rewards": [], "choices": [], "preAny": [] },
+		"1131": { "id": 1131, "title": "Steelsnap", "level": 30, "minLevel": 20, "faction": "H", "races": null, "classes": null, "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] }, "objectives": [{ "type": "item", "id": 5837, "count": 1, "text": "Steelsnap's Rib" }], "pre": [], "zone": 1441, "rewards": [], "choices": [], "preAny": [] }
+	},
+	"npcs": {
+		"4548": {
+			"id": 4548, "name": "Steelsnap", "level": 30, "levelMax": null, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "loot": [],
+			"spawns": [{ "map": 1441, "x": 17.8, "y": 19.8, "f": "e" }],
+			"paths": [{ "kind": "w", "closed": true, "map": 1441, "f": "e", "pts": [17.7, 19.6, 17.0, 18.8, 16.2, 18.5, 15.6, 18.6, 14.8, 19.7, 14.5, 19.8, 13.7, 19.9, 12.9, 19.3, 12.6, 19.4, 12.5, 20.3, 11.1, 22.4, 11.2, 23.2, 11.5, 24.4, 13.1, 26.5, 14.2, 29.7, 15.0, 31.6, 15.6, 31.6, 17.1, 29.6, 17.4, 29.1, 17.5, 27.8, 18.7, 24.7, 18.7, 24.0, 18.2, 22.4, 18.0, 20.5] }]
+		},
+		"10427": {
+			"id": 10427, "name": "Pao'ka Swiftmountain", "level": 30, "levelMax": null, "faction": "H", "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "loot": [],
+			"spawns": [{ "map": 1441, "x": 17.8, "y": 40.6 }],
+			"paths": [{ "kind": "e", "closed": false, "map": 1441, "f": null, "pts": [17.1, 41.6, 15.8, 41.2, 15.4, 40.0, 14.7, 39.5, 14.1, 40.2, 13.5, 40.3, 13.2, 39.4, 13.2, 38.4, 12.7, 37.6, 11.6, 37.3, 10.7, 35.7, 11.1, 35.0, 12.9, 34.4, 14.1, 33.6, 14.0, 32.1, 14.2, 32.0, 14.8, 33.0, 15.2, 32.8, 15.2, 32.5] }]
+		}
+	},
+	"objects": {},
+	"items": {
+		"5837": { "id": 5837, "name": "Steelsnap's Rib", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "repFaction": null, "repStanding": null, "reqSkill": null, "reqSkillRank": null, "sources": [{ "type": "drop", "npc": 4548, "chance": 100, "from": ["pfquest"] }] }
+	}
+}

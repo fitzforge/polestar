@@ -74,9 +74,16 @@
 			"copyright": "CMaNGOS (https://github.com/cmangos/classic-db)"
 		},
 		{
-			"name": "Forever TrinityCore world database (sniffed spawns, quest objectives, timers, loot, class and profession trainers)",
+			"name": "CMaNGOS classic-db: creature waypoint paths and escort routes",
+			"url": "https://raw.githubusercontent.com/cmangos/classic-db/22b51464f1625f6ef6275771de1f5466c6f5d19e/Full_DB/ClassicDB_1_12_1_z2815.sql.gz",
+			"revision": "22b51464f1625f6ef6275771de1f5466c6f5d19e",
+			"license": "GPL-3.0; the waypoints of a creature's walk (creature_movement) and of an escort's route (script_waypoint) only, used as facts: the Codex draws the line a named mob walks or an escort takes, only where players' recordings show it there",
+			"copyright": "CMaNGOS (https://github.com/cmangos/classic-db)"
+		},
+		{
+			"name": "Forever TrinityCore world database (sniffed spawns, quest objectives, timers, loot, class and profession trainers, creature waypoint paths)",
 			"url": "https://github.com/advocaite/TrinityCore/tree/forever",
-			"license": "GPL-2.0; used as facts: objective counts, quest time limits and next quests, sniffed spawn positions (gathering nodes too), sniffed drop rates, class trainer lists and costs, profession trainers' learn ranks and costs",
+			"license": "GPL-2.0; used as facts: objective counts, quest time limits and next quests, sniffed spawn positions (gathering nodes too), sniffed drop rates, class trainer lists and costs, profession trainers' learn ranks and costs, creature waypoint paths (the line a named mob walks, drawn only where players' recordings show it there)",
 			"copyright": "TrinityCore (https://www.trinitycore.org) and the advocaite/TrinityCore `forever` branch",
 			"revision": "forever-tdb-2026-10-14 + 367ac384fa20"
 		},
@@ -226,7 +233,8 @@
 		"instances.json": 214,
 		"races.json": 1016,
 		"spawnz.json": 502390,
-		"moves.json": 13516,
+		"moves.json": 14754,
+		"patrols.json": 166,
 		"training.json": 91048,
 		"mechanics.json": 2587,
 		"trainers.json": 4186

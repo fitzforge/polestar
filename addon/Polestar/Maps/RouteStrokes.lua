@@ -86,6 +86,9 @@ local PLAYER_GAP = 9
 -- and GUESS_ALPHA as strong in every style, so it never reads as a found walk
 -- (#3418): the dots and the sparkles draw it as the line style's dashes.
 local GUESS_ALPHA = 0.55
+-- A mob's patrol line (Maps/MobMarkers.lua, kind "patrol"): dashed in every style and PATROL_ALPHA as
+-- strong, in the path's own colour (path.color), so it reads as where a mob walks, never as the way to go.
+local PATROL_ALPHA = 0.7
 
 Strokes.THICKNESS, Strokes.DOT, Strokes.RIM, Strokes.SPACING = THICKNESS, DOT, RIM, SPACING
 Strokes.SMALL_DOT, Strokes.SMALL_SPACING, Strokes.STOP_GAP = SMALL_DOT, SMALL_SPACING, STOP_GAP
@@ -93,7 +96,7 @@ Strokes.LATER_ALPHA, Strokes.DOT_ART, Strokes.LIMIT = LATER_ALPHA, DOT_ART, LIMI
 Strokes.SHADOW, Strokes.CHEVRON_SPACING, Strokes.DASH, Strokes.DASH_GAP = SHADOW, CHEVRON_SPACING, DASH, DASH_GAP
 Strokes.WALKED_ALPHA, Strokes.TAIL, Strokes.LINE_WIDTH, Strokes.LINE_WIDTHS = WALKED_ALPHA, TAIL, LINE_WIDTH, LINE_WIDTHS
 Strokes.PLAYER_GAP = PLAYER_GAP
-Strokes.GUESS_ALPHA = GUESS_ALPHA
+Strokes.GUESS_ALPHA, Strokes.PATROL_ALPHA = GUESS_ALPHA, PATROL_ALPHA
 Strokes.DOTS, Strokes.SPACINGS = DOTS, SPACINGS
 
 -- Strokes in drawing order, as parallel arrays 1..n, in the view's own units
@@ -478,6 +481,10 @@ local function modeOf(path)
 		fade = fade * GUESS_ALPHA
 		return "guess"
 	end
+	if kind == "patrol" then
+		fade = fade * PATROL_ALPHA
+		return "dash"
+	end
 	if kind == "walk" then return lined and "line" or "dots" end
 	-- A flight in the line style: dashed, or (view.dash false) a line as the walk's, in its own colour.
 	if kind == "flight" and lined then return dashFlights and "dash" or "line" end
@@ -572,7 +579,7 @@ function Strokes.Map(buffer, paths, view)
 	for p = 1, #paths do
 		local path = paths[p]
 		local kind = path.kind
-		local color = colors[kind]
+		local color = path.color or colors[kind]
 		if color and kind ~= "hearth" then
 			walked, jointX = 0, nil
 			local mode = modeOf(path)
@@ -731,7 +738,7 @@ function Strokes.Minimap(buffer, paths, view)
 	for p = 1, #paths do
 		local path = paths[p]
 		local kind = path.kind
-		local color = colors[kind]
+		local color = path.color or colors[kind]
 		if color and kind ~= "hearth" then
 			walked, jointX = 0, nil
 			local mode = modeOf(path)

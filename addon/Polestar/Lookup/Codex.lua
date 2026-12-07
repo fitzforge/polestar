@@ -345,11 +345,32 @@ local function decodeItem(group, id, s)
 end
 
 -- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
--- [;v<quest>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
+-- [;v<quest>][;p<path>...]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
 -- s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
--- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants).
+-- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants);
+-- p: a line it walks (kind w) or the escort route it leads (kind e), shown where players' recordings
+-- met it on it: kind,1 for a loop|0,map,frame,x,y,x,y... -> paths[i] = { kind, closed, map, f, x1, y1, x2, y2... }.
+local function decodePath(s)
+	local g, m = split(s, ",")
+	local p = { kind = g[1], closed = g[2] == "1", map = tonumber(g[3]), f = g[4] ~= "" and g[4] or nil }
+	local i = 0
+	for k = 5, m - 1, 2 do
+		p[i + 1], p[i + 2] = tonumber(g[k]) / 10, tonumber(g[k + 1]) / 10
+		i = i + 2
+	end
+	return p
+end
+
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local paths
+	local first = n + 1
+	while first > 8 and sub(t[first - 1], 1, 1) == "p" do first = first - 1 end
+	if first <= n then
+		paths = {}
+		for i = first, n do paths[#paths + 1] = decodePath(sub(t[i], 2)) end
+		n = first - 1
+	end
 	local vendorAfter
 	if n >= 8 and sub(t[n], 1, 1) == "v" then vendorAfter, n = tonumber(sub(t[n], 2)), n - 1 end
 	local title
@@ -377,6 +398,7 @@ local function decodeNpc(group, id, s)
 		subName = title,
 		loot = numbers(t[7]),
 		spawns = decodeSpawns(t, 8, n, heights),
+		paths = paths,
 	}
 end
 

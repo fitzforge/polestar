@@ -700,6 +700,7 @@ fn a_fresh_install_leaves_the_codex_unloaded_until_the_layer_is_on_and_the_world
 			instances: V::Null,
 			spawnz: V::Null,
 			dungeons: V::Null,
+			patrols: V::Null,
 		},
 		atlasloot: None,
 		rarescanner: None,

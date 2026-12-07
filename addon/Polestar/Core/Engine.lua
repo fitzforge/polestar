@@ -4903,6 +4903,55 @@ function Own.recipeVendor(goal)
 	return found
 end
 
+-- A kill or a drop from one mob that walks a line (the Codex's paths, the dashed line Maps/MobMarkers.lua
+-- draws): the arrow leads to the line's point nearest the player, to meet him on his walk, not to the spawn
+-- he walks away from. It holds that point until another is Own.PATROL_SWITCH_YD nearer, so a few steps along
+-- the line don't move the target (and the walking route) with every evaluation. nil: no such line, or the
+-- Codex not loaded yet (asked again once it is).
+Own.PATROL_SWITCH_YD = 40
+Own.patrols = setmetatable({}, { __mode = "k" }) -- goal -> its line's points { c, wx, wy, map, x, y, f }, .at | false
+function Own.patrolPoint(goal)
+	local t = goal.t
+	if t ~= "kill" and t ~= "collect" then return nil end
+	local P = Own.patrols[goal]
+	if P == nil then
+		local X = ns.Codex
+		if not (X and X.IsLoaded and X.IsLoaded() and X.Npc) then return nil end
+		local id = t == "kill" and goal.npc or (goal.fromKind == "npc" and goal.fromId) or nil
+		local rec = id and X.Npc(id)
+		local C = Compat()
+		P = {}
+		for _, p in ipairs(rec and rec.paths or NONE) do
+			if p.kind == "w" then
+				for k = 1, #p - 1, 2 do
+					local c, wx, wy = C.MapToWorld(p.map, p[k], p[k + 1], p.f)
+					if c then P[#P + 1] = { c, wx, wy, p.map, p[k], p[k + 1], p.f } end
+				end
+			end
+		end
+		if #P == 0 then P = false end
+		Own.patrols[goal] = P
+	end
+	if not P then return nil end
+	local ok, pc, px, py = pcall(Compat().GetPlayerWorldPosition)
+	local best, bd = nil, math.huge
+	if ok and pc then
+		for i, v in ipairs(P) do
+			if v[1] == pc then
+				local d = (v[2] - px) ^ 2 + (v[3] - py) ^ 2
+				if d < bd then best, bd = i, d end
+			end
+		end
+		local cur = P.at and P[P.at]
+		if best and cur and cur[1] == pc and math.sqrt((cur[2] - px) ^ 2 + (cur[3] - py) ^ 2) - math.sqrt(bd) < Own.PATROL_SWITCH_YD then
+			best = P.at
+		end
+	end
+	P.at = best or P.at or 1
+	local v = P[P.at]
+	return v[4], v[5], v[6], v[7]
+end
+
 -- map, x, y, f of the goal (the chosen candidate's when it has candidates,
 -- the chosen spawn area's when it has spots), then that area's radius in
 -- yards (none for a goal done at one NPC or object: Own.onePlace), then the
@@ -4916,6 +4965,8 @@ local function posOf(goal)
 	if held then return held.map, held.x, held.y, held.f, nil, held.z end
 	local shop = Own.recipeVendor(goal)
 	if shop then return posOf(shop) end
+	local pm, ppx, ppy, pf = Own.patrolPoint(goal)
+	if pm then return pm, ppx, ppy, pf end
 	local c = chosen(goal)
 	-- A gathering area's place is the way into it (Own.areaEntry). With none safe at the character's level, it has
 	-- none.

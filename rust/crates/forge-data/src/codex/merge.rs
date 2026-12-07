@@ -737,7 +737,20 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 		o.set("boss", rank == Some(3.0));
 		o.set("instance", V::Null);
 		o.set("roles", V::arr());
-		o.set("spawns", spawns_v(&spawns_of(&n.get("spawns"), zones_in, frames_in, false)));
+		let spawns = spawns_of(&n.get("spawns"), zones_in, frames_in, false);
+		o.set("spawns", spawns_v(&spawns));
+		// The line it walks or the route it leads (crate::patrols): the source players' recordings back best.
+		let pt = fv.patrols.get(&id);
+		if pt.truthy() {
+			let min = recorded.get("meta").get("minVoters").as_num().filter(|m| *m >= 1.0).unwrap_or(3.0) as usize;
+			if let Some(src) = crate::patrols::pick(&recorded.get("patrols").get(&id), min) {
+				let walks: Vec<crate::patrols::Walk> = pt.get(src).items().iter().filter_map(crate::patrols::Walk::of).collect();
+				let paths = crate::patrols::codex_paths(&walks, src, &spawns, frames_in);
+				if !paths.is_empty() {
+					o.set("paths", paths);
+				}
+			}
+		}
 		// Seen only by a dead character (npcs.json `ghostOnly`, a correction's: Franclorn Forgewright, #558).
 		if n.get("ghostOnly").truthy() {
 			o.set("ghostOnly", true);
@@ -2635,6 +2648,48 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 		}
 	}
 
+	// ----- Patrol lines only where the addon shows them: a walk for a quest's kill or the drop of its item, or a
+	// rare; an escort's route for the NPC that starts an escort (an event objective).
+	let mut walkers: FxHashSet<u64> = FxHashSet::default();
+	let mut escorts: FxHashSet<u64> = FxHashSet::default();
+	for q in quests.values() {
+		for o in q.get("objectives").items() {
+			match o.get("type").as_str() {
+				Some("kill") if o.get("id").truthy() => {
+					walkers.insert(o.get("id").num().to_bits());
+				}
+				Some("item") if o.get("id").truthy() => {
+					for s in items.get(&kstr(&o.get("id"))).get("sources").items() {
+						if s.get("type").as_str() == Some("drop") && s.get("npc").truthy() {
+							walkers.insert(s.get("npc").num().to_bits());
+						}
+					}
+				}
+				Some("event") => {
+					for n in q.get("start").get("npc").items() {
+						escorts.insert(n.num().to_bits());
+					}
+				}
+				_ => {}
+			}
+		}
+	}
+	for (id, n) in npcs.entries() {
+		let paths = n.get("paths");
+		if !paths.truthy() {
+			continue;
+		}
+		let bits = str_to_num(&id).to_bits();
+		let walker = walkers.contains(&bits) || n.get("rare").truthy();
+		let kept: Vec<V> = paths.items().into_iter().filter(|p| if p.get("kind").as_str() == Some("e") { escorts.contains(&bits) } else { walker }).collect();
+		let Some(o) = n.as_obj() else { continue };
+		if kept.is_empty() {
+			o.delete("paths");
+		} else if kept.len() < paths.len() {
+			o.set("paths", V::from(kept));
+		}
+	}
+
 	// ----- Era frames referenced
 	let frames = Obj::new();
 	let era = frames_in.get("era");
@@ -2720,6 +2775,7 @@ mod tests {
 				instances: V::Null,
 				spawnz: V::Null,
 				dungeons: V::Null,
+				patrols: V::Null,
 			},
 			atlasloot: None,
 			rarescanner: None,
@@ -2798,6 +2854,33 @@ mod tests {
 		assert!(obj("88003").get("tame").truthy());
 		assert!(obj("88003").get("useItem").is_nullish(), "a tame stays a tame");
 		assert!(obj("88004").get("useItem").is_nullish(), "the kind names no item");
+	}
+
+	// The Codex's paths: the source players' recordings back best, kept only for an NPC a step can be after.
+	// Steelsnap (a quest's drop) and a rare keep their walk; a guard walking the same loop, no quest's, does not.
+	#[test]
+	fn a_walk_the_recordings_back_reaches_the_codex_for_a_quests_mob_or_a_rare_only() {
+		let quests = r#"{ "1131": { "id": 1131, "title": "Steelsnap", "objectives": [{ "type": "item", "id": 5837, "count": 1 }] } }"#;
+		let mut i = inputs(quests, "{}");
+		let spawn = r#"{ "1441": { "f": "e", "pts": [[17.79, 19.79]] } }"#;
+		i.forever.npcs = parse_json(&format!(
+			r#"{{ "4548": {{ "id": 4548, "name": "Steelsnap", "level": 30, "rank": 0, "spawns": {spawn} }},
+			"9001": {{ "id": 9001, "name": "A Rare", "level": 30, "rank": 4, "spawns": {spawn} }},
+			"9002": {{ "id": 9002, "name": "A Guard", "level": 30, "rank": 0, "spawns": {spawn} }} }}"#
+		))
+		.unwrap();
+		i.forever.items = parse_json(r#"{ "5837": { "id": 5837, "name": "Steelsnap's Rib", "drops": { "npc": { "4548": 74.5 } } } }"#).unwrap();
+		i.forever.map_frames = parse_json(r#"{ "era": { "1441": { "c": 1, "left": -433.333, "right": -4833.333, "top": -3966.667, "bottom": -6900 } }, "forever": {} }"#).unwrap();
+		i.forever.zones = parse_json(r#"{ "1441": { "id": 1441, "name": "Thousand Needles" } }"#).unwrap();
+		let walk = r#"{ "tdb": [[1, 1, -4547.17, -1216.3, -4897.5, -1112.4, -4691.7, -1257.0]], "questie": [[1, 1, -4000, -900, -4200, -900, -4100, -1000]] }"#;
+		i.forever.patrols = parse_json(&format!(r#"{{ "4548": {walk}, "9001": {walk}, "9002": {walk} }}"#)).unwrap();
+		let backed = r#"{ "tdb": [10, 9, 6, 0], "questie": [10, 2, 0, 7] }"#;
+		i.recorded = parse_json(&format!(r#"{{ "meta": {{ "minVoters": 3 }}, "patrols": {{ "4548": {backed}, "9001": {backed}, "9002": {backed} }} }}"#)).unwrap();
+		let npcs = merge_codex(&i).npcs;
+		let line = r#"[{"kind":"w","closed":true,"map":1441,"f":"e","pts":[17.8,19.8,15.4,31.7,18.7,24.7]}]"#;
+		assert_eq!(forge_guide::js::stringify(&npcs.get("4548").get("paths"), None), line, "TDB's loop, the one players met him along");
+		assert_eq!(forge_guide::js::stringify(&npcs.get("9001").get("paths"), None), line);
+		assert!(npcs.get("9002").get("paths").is_nullish(), "no quest is after the guard");
 	}
 
 	// #4346 (Aireil), #4896: The Key to Scholomance's and Scholomance's pick-up guides said "Kill Andorhal Tower
