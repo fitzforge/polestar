@@ -89,6 +89,35 @@ emit({ opened = opened, native = buttons[1].text })
 }
 
 #[test]
+fn tracker_falls_back_to_owner_quest_id_for_custom_trackers_using_the_standard_menu_tag() {
+	let r = run(r#"
+local opened = {}
+P.ShowQuest = function(id) opened[#opened + 1] = id end
+local customRow = CreateFrame("Button")
+customRow.questID = 7
+GetMouseFoci = function() return { customRow } end
+local buttons = questMenu("MENU_QUEST_OBJECTIVE_TRACKER", customRow)
+customRow.questID = 783
+buttons[2].click()
+local counts = {}
+for _, id in ipairs({ 0, -1, 7.5, math.huge, "7", {} }) do
+	counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = id })
+end
+counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", nil)
+counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = 7, IsForbidden = function() return true end })
+issecretvalue = function(value) return value == 7 end
+counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = 7 })
+issecretvalue = nil
+GetMouseFoci = nil
+local noFocus = questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = 783 })
+noFocus[2].click()
+emit({ opened = opened, counts = counts })
+"#);
+	assert_eq!(r["opened"], json!([7, 783]));
+	assert!(r["counts"].as_array().unwrap().iter().all(|n| *n == 1), "{}", r["counts"]);
+}
+
+#[test]
 fn quest_log_action_keeps_its_original_quest_id_after_a_pooled_row_changes() {
 	let r = run(r#"
 local owner, opened = { questID = 7 }, nil
