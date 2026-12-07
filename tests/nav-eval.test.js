@@ -17,6 +17,9 @@ const ROOT = path.join(__dirname, '..');
 const T = 1600 / 3;
 const lua = ['luajit', 'lua5.1'].find((b) => spawnSync(b, ['-e', 'io.write(_VERSION)'], { encoding: 'utf8' }).status === 0);
 const noLua = lua ? false : 'no luajit or lua5.1';
+// The two CLI tests below spawn `tools/polestar.js nav eval`, which needs tools/commands/nav.js: not in every
+// checkout (a sparse one has no tools/commands), where the dispatcher only answers 'unknown command "nav"'.
+const noNavCli = fs.existsSync(path.join(ROOT, 'tools', 'commands', 'nav.js')) ? false : 'tools/commands/nav.js is not in this checkout (sparse?) - the nav eval CLI tests need it';
 
 // Map 0 with two clusters side by side (x 0..T, y 0..2T), every cell open
 // ground joined to its neighbours; only the maps (Nav/): the router comes
@@ -617,13 +620,13 @@ test('the route corpus: a hub route marked `outside` has both ends at least that
 	}
 });
 
-test('nav eval refuses a route style that is none of the three', () => {
+test('nav eval refuses a route style that is none of the three', { skip: noNavCli }, () => {
 	const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/polestar.js'), 'nav', 'eval', '--style', 'sideways'], { encoding: 'utf8' });
 	assert.equal(r.status, 2);
 	assert.match(r.stderr, /--style: fastest, balanced or roads/);
 });
 
-test('nav eval refuses a saved baseline report in another route style', () => {
+test('nav eval refuses a saved baseline report in another route style', { skip: noNavCli }, () => {
 	const dir = tmpdir('nav-eval-style-');
 	const file = path.join(dir, 'base.json');
 	fs.writeFileSync(file, JSON.stringify({ summary: { style: 'balanced' }, routes: [], sweep: [] }));
