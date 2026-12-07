@@ -97,7 +97,7 @@ emit(out)
 	);
 	// A character who has had Install: it neither opens over the skins' surfaces nor holds a heads-up card back.
 	let saved = vec![("Polestar".into(), "PolestarCharDB = { schema = 1, welcomeSeen = 1 }".into())];
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, saved, script, ..Default::default() }).remove(0)
+	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, saved, script }).remove(0)
 }
 
 fn loads_and_paints(out: &Value, skin: &str, variants: &[&str]) {

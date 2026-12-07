@@ -163,12 +163,12 @@ test('while the goals scroll, they take no click on the scroll bar\'s strip, so 
 // Placed under the window, the card stands clear of what the layout hangs
 // there (F.psBelow, GF.Below: Atlas's Journey card, its cards with
 // guideWindow.cardsPlace "below", #4269), not over it.
-test('under the window the class card stands clear of the layout\'s room below it', () => {
+test('under the window the heads-up card stands clear of the layout\'s room below it', () => {
 	const [plain, room, grown] = run(`
 		Polestar.Set("toasts.headsup.place", "below")
 		-- Room under the window for the card and the layout's parts.
 		F.y = 600
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		local function at()
 			local point, rel, relPoint, _, y = CT.frame:GetPoint(1)
