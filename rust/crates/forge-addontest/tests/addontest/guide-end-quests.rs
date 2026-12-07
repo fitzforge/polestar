@@ -370,7 +370,7 @@ fn a_side_trip_s_end_says_nothing_of_the_log_and_is_judged_against_the_leveling_
 		E.OpenTab("test/d", true); flush(); flush()
 		GF.Layout(); flush()
 		local empty = GF.parts.empty
-		r.card = { shown = empty:IsShown(), title = plain(empty.Title:GetText()), carried = empty.Carried:IsShown(), stray = empty.Stray:IsShown() }
+		r.card = { shown = empty:IsShown(), title = plain(empty.Title:GetText()), carried = GF.PlayNext.carried():IsShown(), stray = empty.Stray:IsShown() }
 		r.withTab = ids(P.OffRoute())
 		-- The class guide alone: the leveling guide for the character now stands in for the route.
 		for i, t in ipairs(E.GetTabs()) do
