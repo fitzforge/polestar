@@ -301,9 +301,17 @@ local BUILTIN = {
 			help = L["Suggests objectives from later steps when you are near them, from your quest log and what is around you. They show under the step in a \"While you're here\" panel: click one to point the arrow there; right-click to dismiss it around here (dismissed twice, it stays away for the zone)."],
 			search = "while you're here, nearby objective, grab it now, on the way, later step, opportunistic, detour" },
 		controls = {
+		-- In this order so each parent's children stand right under it (layoutRows opens them under the parent's
+		-- line from the left column, #4965): hand-ins and flight paths, one child each, are left halves; sell and
+		-- repair, two children, comes last with nothing beside it.
 		{ kind = "slider", key = "behavior.whileHereRadius", label = L["How close"], min = 60, max = 400, step = 10,
 			format = function(v) return ns.FormatDistance(v) end,
 			help = L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."],
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
+		{ kind = "toggle", key = "behavior.whileHereDungeons", label = L["Dungeon quests you pass"], new = "0.4.4",
+			help = L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."],
+			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		{ kind = "toggle", key = "behavior.whileHereTurnins", label = L["Include nearby hand-ins"],
 			help = L["Also a quest ready to hand in whose NPC is a little out of your way, when the guide hands it in later."],
@@ -315,20 +323,37 @@ local BUILTIN = {
 					search = "hand in, turn in, detour, out of the way, seconds, nearby hand-ins",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereTurnins")) end },
 			} },
-		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
-		{ kind = "toggle", key = "behavior.whileHereDungeons", label = L["Dungeon quests you pass"], new = "0.4.4",
-			help = L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."],
-			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- 0.3.7's flight paths you pass (Engine Own.hereBuild).
-		{ kind = "toggle", key = "behavior.whileHereFlights", label = L["Flight paths you pass"],
-			help = L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."],
-			search = "flight path, flight master, taxi, learn, discover, getfp",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- 0.4.0's gathering spots (Engine Own.hereGather, Core/Gather.lua): off by default.
 		{ kind = "toggle", key = "behavior.whileHereGather", label = L["Gathering spots"], new = "0.4.0",
 			help = L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."],
 			search = "herbs, herbalism, ore, mining, fishing pools, nodes, gathering, farm, spots, tracking, find herbs, find minerals, interact key",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- 0.3.7's flight paths you pass (Engine Own.hereBuild); 0.4.5's seconds out of the way of their own (#4965).
+		{ kind = "toggle", key = "behavior.whileHereFlights", label = L["Flight paths you pass"],
+			help = L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."],
+			search = "flight path, flight master, taxi, learn, discover, getfp",
+			disabled = function() return not ns.Get("behavior.whileHere") end,
+			children = {
+				{ kind = "slider", key = "behavior.whileHereFlightSeconds", label = L["Flight paths: how far out of your way"], min = 0, max = 180, step = 10, new = "0.4.5",
+					format = function(v) return L["%d s"]:format(v) end,
+					help = L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."],
+					search = "flight path distance, flight master detour, flight path, flight master, taxi, detour, distance, out of the way, how far, seconds, getfp",
+					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereFlights")) end },
+			} },
+		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
+			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
+			search = "chime, sound, audio, ding, alert",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
+			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
+			search = "step key, target, targetexact, keybind, binding",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
+		-- stays. It has no look of its own (the theme's, the shared toast style).
+		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
+			format = function(v) return L["%d s"]:format(v) end,
+			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
+			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default. The rune stop
 		-- (Nav/RuneStop.lua, #3547) needs it on too, so its sentence is here: off, a Mage would not know why.
@@ -349,21 +374,6 @@ local BUILTIN = {
 					search = "repair, durability, broken, worn, gear, threshold",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereVendors")) end },
 			} },
-		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
-			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
-			search = "chime, sound, audio, ding, alert",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
-		-- stays. It has no look of its own (the theme's, the shared toast style).
-		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
-			format = function(v) return L["%d s"]:format(v) end,
-			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
-			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
-			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
-			search = "step key, target, targetexact, keybind, binding",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
 	} },
 	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its extras are
 	-- account settings. A section of its own, so its rows stay together.
@@ -571,6 +581,8 @@ for _, list in ipairs({
 	declare(QOL, "qualityoflife", "qol-toggles", 50, L["Small conveniences: questing, travel, invitations, merchants, bags and trackers."], {
 		-- References to conveniences whose home is Questing: players look for them here (Fitz, 2026-11-05).
 		{ L["Quests"], { L["Faster questing"], L["Rewards, buttons and tracker"] } },
+		-- References to every setting that adds a line to a game tooltip (QoL/Options.lua), each linking home.
+		{ L["Tooltips"], { L["Quests"], L["Items"], L["Mounts"], L["Talents"] } },
 		{ L["Vendors"], { L["Merchants"], L["Restock"], L["Bags"] } },
 		{ L["Travel"], { L["Flights"], L["Death"], L["Hearth and travel"] } },
 		-- What changes as you level: the XP bar's marks, the XP tracker (its switch in its card's header), the
@@ -1676,8 +1688,56 @@ local function rowOf(view, c)
 			cog:HookScript("OnLeave", off)
 		end
 	end
+	-- A sample (c.sample): a game tooltip beside the row while the pointer is on it.
+	if c.sample then
+		w:HookScript("OnEnter", function() O.ShowSample(w, c) end)
+		w:HookScript("OnLeave", function() O.HideSample(w) end)
+	end
 	view.cache[c] = w
 	return w
+end
+
+-- A setting's sample (c.sample() -> { title = { text, r, g, b }, lines =
+-- { { left, right, lr, lg, lb, rr, rg, rb, own = true }, ... } }): a game
+-- tooltip (GameTooltipTemplate, so it wears the game's own tooltip) at the
+-- right of its row, the lines Polestar adds (`own`) muted and "Off" at its
+-- foot while the setting is off, "Preview" while on; drawn again as the
+-- setting changes under the pointer.
+do
+	local shownRow, shownC
+	local function frame()
+		local tip = _G.PolestarSampleTooltip
+		if not tip and CreateFrame then tip = CreateFrame("GameTooltip", "PolestarSampleTooltip", UIParent, "GameTooltipTemplate") end
+		return tip
+	end
+	local function draw(row, c)
+		local tip = frame()
+		local ok, s = pcall(c.sample)
+		if not (tip and ok and type(s) == "table") then return end
+		local on = W.Enabled(row) and ns.Get(c.key) and true or false
+		local mr, mg, mb = Theme.Color("textMuted")
+		tip:SetOwner(row, "ANCHOR_RIGHT")
+		local t = s.title or {}
+		tip:AddLine(t[1] or "", t[2] or 1, t[3] or 1, t[4] or 1)
+		for _, l in ipairs(s.lines or {}) do
+			local lr, lg, lb, rr, rg, rb = l[3] or 1, l[4] or 1, l[5] or 1, l[6] or 1, l[7] or 1, l[8] or 1
+			if l.own and not on then lr, lg, lb, rr, rg, rb = mr, mg, mb, mr, mg, mb end
+			if l[2] then tip:AddDoubleLine(l[1], l[2], lr, lg, lb, rr, rg, rb) else tip:AddLine(l[1], lr, lg, lb, true) end
+		end
+		tip:AddLine(on and L["Preview"] or L["Off"], mr, mg, mb)
+		ns.Theme.TipDots(tip)
+		tip:Show()
+		shownRow, shownC = row, c
+	end
+	function O.ShowSample(row, c) draw(row, c) end
+	function O.HideSample(row)
+		local tip = frame()
+		if tip and (not row or row == shownRow) then tip:Hide() end
+		shownRow, shownC = nil, nil
+	end
+	ns.On("SETTING_CHANGED", function()
+		if shownRow and shownC then draw(shownRow, shownC) end
+	end)
 end
 
 -- The vertical hairline between two halves (pooled per view), on a layer of

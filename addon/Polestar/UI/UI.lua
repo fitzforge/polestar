@@ -383,7 +383,9 @@ local PICKER_ONLY = { Favorites = true, Lookup = true }
 -- The guides Polestar plans as it goes that wear a glyph of their own, by
 -- planner kind (Lookup.GuideId): Free mode the running figure, the hand-in
 -- route the "?" of a quest to hand in.
-local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin" }
+-- Several dungeons' pick-up and hand-in guides (Dungeons.PickupsGuide, HandinsGuide) wear the dungeon mark, as one
+-- dungeon's do (their `dungeon` field: UI.CategoryIcon).
+local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin", pickups = "icon-dungeon", handins = "icon-dungeon" }
 
 -- A guide's own glyph (on its tab and in the window's header), or nil: a
 -- guide id, a guide, or none for the guide in the window.
@@ -1088,8 +1090,15 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if goal.hearthText then parts[#parts + 1] = goal.hearthText end
 	-- A travel step's flight or walk: the work it leads to (#1588).
 	if goal.purposeText then parts[#parts + 1] = goal.purposeText end
-	-- A level goal: the XP still to earn.
-	if goal.xpLeft then parts[#parts + 1] = format(L["%s XP to go"], thousands(goal.xpLeft)) end
+	-- A level goal: the XP still to earn; when the dungeon leads the step for a
+	-- long grind (UI.DungeonToast.GrindLead, #4948), the grind's time at the
+	-- player's pace after it ("≈23h 10m": Theme.Approx, "~" in a face without "≈").
+	if goal.xpLeft then
+		parts[#parts + 1] = format(L["%s XP to go"], thousands(goal.xpLeft))
+		local DT, Q = UI.DungeonToast, ns.QoL
+		local seconds = DT and DT.GrindLeadSeconds and DT.GrindLeadSeconds(goal)
+		if seconds and Q and Q.Duration then parts[#parts + 1] = format(L["grind %s at your pace"], Theme.Approx() .. Q.Duration(seconds)) end
+	end
 	-- Finished quests the guide hands in before the level is needed (#1431):
 	-- what they give, or that they cover it ("hand in first").
 	if goal.xpLeft and (goal.readyXp or 0) > 0 then
@@ -1254,6 +1263,18 @@ function UI.LeftOutGuide(q)
 	local Lk = ns.Lookup
 	if not (Lk and Lk.Guide and type(q) == "number") then return end
 	if not Lk.Guide("quest", q) and Lk.Show then Lk.Show(nil, "quest", q) end
+end
+
+-- "Unskip it" where a prerequisite was skipped (Engine.LeftOutHere, #4505).
+-- Step and goal indices belong to the guide that supplied the row.
+function UI.UnskipLeftOut(fix)
+	local E = ns.Engine
+	if not E then return end
+	if not fix.step then return E.SkipQuest and E.SkipQuest(fix.quest, false) end
+	local guide = E.GetGuide and E.GetGuide()
+	if not guide or guide.id ~= fix.guide then return end
+	if fix.goal then return E.SkipGoal and E.SkipGoal(fix.step, fix.goal, false) end
+	return E.Unskip and E.Unskip(fix.step)
 end
 
 -- The groups of a step view (docs/ARCHITECTURE.md, "Focus: one person at a

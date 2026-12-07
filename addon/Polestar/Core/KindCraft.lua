@@ -890,6 +890,8 @@ end
 -- A specialisation choice (a step whose `spec` goals each pick one: docs/GUIDE_FORMAT.md, "Specialisations"): the
 -- step's title, one option per `spec` goal for the character, in the step's order ({ goalIndex, spell, name, note:
 -- what it gives, npc, npcName, map: its giver and where, state: the Engine's "picked" | "known" | "other" | nil }),
+-- or per `way` goal, the guide's choice of ways ("Ways": { goalIndex, kind = "way", item: its icon, name: its label,
+-- note, state: "picked" | "other" | nil }),
 -- the step's `either` task, the way of not choosing yet ({ goalIndex, text, on: the player ticked it }), and the
 -- step's `note` goal, said once under the options (how lasting the pick is). nil for any other step. A name that
 -- ends in its profession's ("Dragonscale Leatherworking" under the Leatherworking line) is said without it
@@ -914,6 +916,10 @@ M.choice = function(view, kind)
 			if goal.t == "spec" then
 				options[#options + 1] = { goalIndex = gi, spell = goal.spell, name = short(gv.subject or goal.spellName), note = goal.note, npc = gv.npc,
 					npcName = gv.npcName, map = gv.map, state = gv.specState }
+				covers[#covers + 1] = gi
+			elseif goal.t == "way" then
+				-- One way of the guide's choice (format 13): its label, its icon item, its line; no giver.
+				options[#options + 1] = { goalIndex = gi, kind = "way", item = goal.item, name = goal.text, note = goal.note, state = gv.wayState }
 				covers[#covers + 1] = gi
 			elseif goal.t == "task" and goal.either then
 				skip = { goalIndex = gi, text = goal.text, on = gv.ticked and true or false }
