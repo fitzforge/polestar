@@ -19,6 +19,11 @@ name: Forge
 # push runs everything, on the same paths (the push paths below are FORGE_PATHS; tests/ci-lane.test.js
 # holds them equal).
 # ci.yml builds forge on every push and on every pull request but a documentation-only one.
+# A push to next runs its jobs on the maintainers' self-hosted runners for it (labels self-hosted, polestar-next;
+# docs/CI.md "Reference data"), so next's run never queues behind pull requests' runs on GitHub's runners, but the
+# addon tests' build: its binaries are cached for the pull requests, which run on GitHub's runners (a binary built on
+# the maintainers' machine needn't run there). The self-hosted jobs install nothing (the toolchains are there,
+# read-only) and save no Rust cache for the same reason.
 on:
   push:
     branches: [main, next]
@@ -53,7 +58,7 @@ jobs:
   # the script, runs everything.
   lane:
     name: Forge lane
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     outputs:
       forge: ${{ steps.lane.outputs.forge }}
@@ -99,7 +104,7 @@ jobs:
     name: Rust suites
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -107,13 +112,21 @@ jobs:
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        if: runner.environment == 'github-hosted'
         with:
           toolchain: stable
           components: rustfmt, clippy
 
+      # On the self-hosted runner: its newest installed Rust release, as GitHub's runners get the newest stable (the
+      # maintainers install each release there; jobs can't, its toolchains are read-only to them).
+      - name: Toolchain (self-hosted)
+        if: runner.environment == 'self-hosted'
+        run: echo "RUSTUP_TOOLCHAIN=$(rustup toolchain list | sed -n 's/^\(1\.[0-9]*\.[0-9]*\)-.*/\1/p' | sort -V | tail -1)" >> "$GITHUB_ENV"
+
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
+          save-if: ${{ runner.environment == 'github-hosted' }}
 
       - name: Format
         run: cargo fmt --all --check
@@ -219,7 +232,7 @@ jobs:
   addontest:
     name: Addon tests ${{ matrix.shard }}/3
     needs: [lane, addontest-bin]
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -263,7 +276,7 @@ jobs:
     name: Format, lints, tests
     needs: [lane, rust, addontest-bin, addontest]
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Lane
@@ -305,7 +318,7 @@ jobs:
     name: Minimum Rust version
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -318,13 +331,15 @@ jobs:
         run: |
           rv=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
           test -n "$rv"
-          rustup toolchain install "$rv" --profile minimal
+          # The self-hosted runner's toolchains are installed and read-only: it only checks this one is there.
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then rustup run "$rv" rustc --version; else rustup toolchain install "$rv" --profile minimal; fi
           echo "version=$rv" >> "$GITHUB_OUTPUT"
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
           key: msrv
+          save-if: ${{ runner.environment == 'github-hosted' }}
 
       - name: Check
         run: cargo +${{ steps.rv.outputs.version }} check --locked --workspace
@@ -333,7 +348,7 @@ jobs:
     name: wasm32 build
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -341,14 +356,22 @@ jobs:
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        if: runner.environment == 'github-hosted'
         with:
           toolchain: stable
           targets: wasm32-unknown-unknown
+
+      # On the self-hosted runner: its newest installed Rust release, as GitHub's runners get the newest stable (the
+      # maintainers install each release there; jobs can't, its toolchains are read-only to them).
+      - name: Toolchain (self-hosted)
+        if: runner.environment == 'self-hosted'
+        run: echo "RUSTUP_TOOLCHAIN=$(rustup toolchain list | sed -n 's/^\(1\.[0-9]*\.[0-9]*\)-.*/\1/p' | sort -V | tail -1)" >> "$GITHUB_ENV"
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
           key: wasm32
+          save-if: ${{ runner.environment == 'github-hosted' }}
 
       # Every crate but the native-only ones (forge and forge-data: vendored Lua, the client
       # install), without their `native` feature.
