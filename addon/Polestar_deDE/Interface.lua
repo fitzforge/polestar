@@ -951,6 +951,9 @@ L["South %s"] = "%s, Süd"
 L["Southwest %s"] = "%s, Südwest"
 L["West %s"] = "%s, West"
 L["Northwest %s"] = "%s, Nordwest"
+L["%s: %s %d/%d"] = "%s: %s %d/%d"
+L["%s drops it"] = "%s lässt es fallen"
+L["Your %s guide asks for it: what you loot counts there."] = "Dein Guide %s braucht es: Was du erbeutest, zählt dort."
 L["Back into"] = "Zurück in"
 
 -- Core/Guides.lua
@@ -2399,6 +2402,8 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+L["Items for your other guides"] = "Gegenstände für deine anderen Guides"
+L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "Auch ein Gegenstand, den ein anderer offener Guide-Tab in seinem aktuellen Schritt verlangt (das Fleisch eines Kochkunst-Guides, der Gegenstand einer Quest), wenn Kreaturen in deiner Nähe ihn fallen lassen. Was du erbeutest, zählt dort."
 -- L["A pause outside a dungeon lasts"] = ""
 -- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
 -- L["Until I resume it"] = ""
