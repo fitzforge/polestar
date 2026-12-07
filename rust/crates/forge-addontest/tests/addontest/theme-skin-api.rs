@@ -817,7 +817,8 @@ fn every_hook_of_the_example_skin_runs_on_its_live_surface_and_its_pieces_go_wit
 			TEST_PACK,
 			TEST_SOURCE,
 			GUIDE,
-			"stub.login()",
+			// A character who has had Install: it holds no card back (UI/ClassToast.lua), so the card's anchor is asked.
+			"Polestar.CharState().welcomeSeen = 1\nstub.login()",
 			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
 			r##"
 local T, E, GF = Polestar.Theme, Polestar.Engine, Polestar.UI.GuideFrame

@@ -1548,7 +1548,7 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 }
 
 #[test]
-fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_80_to_140_percent() {
+fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_50_to_150_percent() {
 	let out = run(r#"
 		local fs = UIParent:CreateFontString()
 		T.Font(fs, "title")
@@ -1561,7 +1561,7 @@ fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_80_to_
 		emit({ grown = bigger / base, spec = spec == bigger, capped = capped / base, scale = Polestar.Get("ui.scale") })"#);
 	assert!((out["grown"].as_f64().unwrap() - 1.2).abs() < 0.05, "a text already drawn grows with the setting: {}", out["grown"]);
 	assert_eq!(out["spec"], true);
-	assert!((out["capped"].as_f64().unwrap() - 1.4).abs() < 0.05, "at most 140%: {}", out["capped"]);
+	assert!((out["capped"].as_f64().unwrap() - 1.5).abs() < 0.05, "at most 150%: {}", out["capped"]);
 	assert_eq!(out["scale"], 1, "the window scale is left alone");
 }
 
@@ -1621,7 +1621,7 @@ fn the_guide_window_s_text_takes_its_own_size_and_the_rest_of_polestar_s_text_th
 	assert_eq!(out["otherKept"], 1, "the rest of Polestar's text is left alone");
 	assert!((out["guideKept"].as_f64().unwrap() - 1.2).abs() < 0.05, "the general size leaves the guide window alone: {}", out["guideKept"]);
 	assert!((out["otherShrunk"].as_f64().unwrap() - 0.8).abs() < 0.05, "the general size still sizes the rest: {}", out["otherShrunk"]);
-	assert!((out["guideCapped"].as_f64().unwrap() - 1.4).abs() < 0.05, "at most 140%: {}", out["guideCapped"]);
+	assert!((out["guideCapped"].as_f64().unwrap() - 1.5).abs() < 0.05, "at most 150%: {}", out["guideCapped"]);
 }
 
 // A migration (Core/Profiles.lua's registry): once per account, over the settings in use and every stored profile,
