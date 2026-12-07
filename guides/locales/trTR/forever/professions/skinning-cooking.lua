@@ -8,17 +8,17 @@
 return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
-	["Learn {skill:185}"] = "",
-	["No character level needed."] = "",
+	["Learn {skill:185}"] = "{skill:185} öğren",
+	["No character level needed."] = "Karakter seviyesi gerekmez.",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
-	["Learn {skill:393}"] = "",
+	["Learn {skill:393}"] = "{skill:393} öğren",
 
 	-- Step 3: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
-	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags, and skinning needs it."] = "",
+	["Buy a {item:7005}"] = "Bir {item:7005} satın al",
+	["A tool: it stays in your bags, and skinning needs it."] = "Bir alet: çantanda kalır ve deri yüzmek için gerekir.",
 
 	-- Step 4: Buy 55 Mild Spices
 	-- {item:2678} Mild Spices
@@ -34,9 +34,9 @@ return {
 	["For 55 Roasted Boar Meats. {skill:393} 1 to 50 on the way."] = "",
 
 	-- Step 6: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "Bir pişirme ateşine git",
 	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	["A {item:279981} placed from your bags counts too."] = "Çantandan kurduğun bir {item:279981} de sayılır.",
 
 	-- Step 7: Cook 55 Roasted Boar Meats until 50
 	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
@@ -45,7 +45,7 @@ return {
 
 	-- Step 8: Train Journeyman Skinning
 	-- {skill:393} Skinning
-	["Train Journeyman {skill:393}"] = "",
+	["Train Journeyman {skill:393}"] = "Journeyman {skill:393} eğitimini al",
 
 	-- Step 9: Skin beasts for 55 Stringy Wolf Meat
 	-- {item:2672} Stringy Wolf Meat
@@ -102,7 +102,7 @@ return {
 
 	-- Step 21: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "Journeyman {skill:185} eğitimini al",
 
 	-- Step 23: Learn Coyote Steak
 	-- {spell:2541} Coyote Steak
@@ -130,23 +130,23 @@ return {
 
 	-- Step 30: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-10 until {skill:393} 50"] = "",
+	["Skin beasts of level 1-10 until {skill:393} 50"] = "{skill:393} 50 olana kadar 1-10. seviye hayvanların derisini yüz",
 	-- {skill:393} Skinning
 	["The next areas need {skill:393} 50."] = "",
 
 	-- Step 31: Skin beasts of level 1-15 until Skinning 75
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-15 until {skill:393} 75"] = "",
+	["Skin beasts of level 1-15 until {skill:393} 75"] = "{skill:393} 75 olana kadar 1-15. seviye hayvanların derisini yüz",
 	-- {skill:393} Skinning
 	["The next crafts need {skill:393} 125."] = "",
 
 	-- Step 32: Skin beasts of level 1-17 until Skinning 100
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-17 until {skill:393} 100"] = "",
+	["Skin beasts of level 1-17 until {skill:393} 100"] = "{skill:393} 100 olana kadar 1-17. seviye hayvanların derisini yüz",
 
 	-- Step 33: Skin beasts of level 10-20 until Skinning 125
 	-- {skill:393} Skinning
-	["Skin beasts of level 10-20 until {skill:393} 125"] = "",
+	["Skin beasts of level 10-20 until {skill:393} 125"] = "{skill:393} 125 olana kadar 10-20. seviye hayvanların derisini yüz",
 
 	-- Step 34: Skin beasts for 20 Big Bear Meat
 	-- {item:3730} Big Bear Meat
@@ -167,7 +167,7 @@ return {
 
 	-- Step 37: Train Expert Skinning
 	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
+	["Train Expert {skill:393}"] = "Expert {skill:393} eğitimini al",
 
 	-- Step 39: Cook 20 Big Bear Steaks until 150
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
@@ -228,7 +228,7 @@ return {
 
 	-- Step 53: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 83 {item:2692}"] = "",
+	["Buy 83 {item:2692}"] = "83 {item:2692} satın al",
 	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet · Roast Raptors = {item:12210} Roast Raptor
 	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "",
 
@@ -249,17 +249,17 @@ return {
 
 	-- Step 58: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
-	["Buy {item:16072} · {npc:3955}"] = "",
+	["Buy {item:16072} · {npc:3955}"] = "{item:16072} satın al · {npc:3955}",
 
 	-- Step 59: Buy Expert Cookbook · Wulan
 	-- {item:16072} Expert Cookbook · {npc:12033} Wulan
-	["Buy {item:16072} · {npc:12033}"] = "",
+	["Buy {item:16072} · {npc:12033}"] = "{item:16072} satın al · {npc:12033}",
 
 	-- Step 60: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "{item:16072} oku",
 	-- {skill:185} Cooking
-	["It teaches Expert {skill:185} from your bags."] = "",
+	["It teaches Expert {skill:185} from your bags."] = "Çantandan okununca Expert {skill:185} öğretir.",
 
 	-- Step 62: Buy Recipe: Curiously Tasty Omelet · Kendor Kabonka
 	-- {item:3682} Recipe: Curiously Tasty Omelet · {npc:340} Kendor Kabonka
@@ -305,15 +305,15 @@ return {
 
 	-- Step 73: Skin beasts of level 13-25 until Skinning 150
 	-- {skill:393} Skinning
-	["Skin beasts of level 13-25 until {skill:393} 150"] = "",
+	["Skin beasts of level 13-25 until {skill:393} 150"] = "{skill:393} 150 olana kadar 13-25. seviye hayvanların derisini yüz",
 
 	-- Step 75: Skin beasts of level 16-30 until Skinning 175
 	-- {skill:393} Skinning
-	["Skin beasts of level 16-30 until {skill:393} 175"] = "",
+	["Skin beasts of level 16-30 until {skill:393} 175"] = "{skill:393} 175 olana kadar 16-30. seviye hayvanların derisini yüz",
 
 	-- Step 76: Skin beasts of level 18-35 until Skinning 200
 	-- {skill:393} Skinning
-	["Skin beasts of level 18-35 until {skill:393} 200"] = "",
+	["Skin beasts of level 18-35 until {skill:393} 200"] = "{skill:393} 200 olana kadar 18-35. seviye hayvanların derisini yüz",
 
 	-- Step 77: Skin beasts for 55 Raptor Flesh
 	-- {item:12184} Raptor Flesh
@@ -324,25 +324,25 @@ return {
 
 	-- Step 78: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "{item:12228} satın al · {npc:2810}, {npc:4897}, {npc:734} veya {npc:12245}",
 
 	-- Step 79: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "{item:12228} satın al · {npc:2821}, {npc:4879}, {npc:1148} veya {npc:12245}",
 
 	-- Step 80: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
-	["Use {item:12228}"] = "",
+	["Use {item:12228}"] = "{item:12228} kullan",
 	-- {item:12210} Roast Raptor
-	["It teaches {item:12210}."] = "",
+	["It teaches {item:12210}."] = "{item:12210} tarifini öğretir.",
 
 	-- Step 81: Train Artisan Skinning
 	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
+	["Train Artisan {skill:393}"] = "Artisan {skill:393} eğitimini al",
 
 	-- Step 83: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Cook 55 Roast Raptors until 225"] = "",
+	["Cook 55 Roast Raptors until 225"] = "225'e kadar 55 Roast Raptor pişir",
 	["Stranglethorn and Arathi raptors drop the flesh."] = "",
 
 	-- Step 84: Buy 227 Soothing Spices
@@ -353,7 +353,7 @@ return {
 
 	-- Step 85: Skin beasts of level 35-40 until Skinning 225
 	-- {skill:393} Skinning
-	["Skin beasts of level 35-40 until {skill:393} 225"] = "",
+	["Skin beasts of level 35-40 until {skill:393} 225"] = "{skill:393} 225 olana kadar 35-40. seviye hayvanların derisini yüz",
 	-- {skill:393} Skinning
 	["The next areas need {skill:393} 225."] = "",
 
@@ -365,32 +365,32 @@ return {
 
 	-- Step 87: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "12 Giant Egg edin",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Sana Artisan {skill:185} öğreten {quest:6610} görevi için.",
 
 	-- Step 88: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "10 {item:7974} edin",
 
 	-- Step 89: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
-	["Get 20 {item:8932}"] = "",
+	["Get 20 {item:8932}"] = "20 {item:8932} edin",
 
 	-- Step 90: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "35. seviyeye ulaş",
 	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "",
+	["{quest:6610} asks for level 35."] = "{quest:6610} görevi 35. seviye ister.",
 
 	-- Step 91: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "{quest:6610} görevini al",
 
 	-- Step 92: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "{quest:6610} görevini teslim et",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "Artisan {skill:185} öğretir.",
 
 	-- Step 93: Buy Recipe: Tender Wolf Steak · Truk Wildbeard, Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
 	-- {item:18046} Recipe: Tender Wolf Steak · {npc:4782} Truk Wildbeard · {npc:7733} Innkeeper Fizzgrimble · {npc:8125} Dirge Quikcleave · {npc:255894} Innkeeper Zizplink
@@ -434,19 +434,19 @@ return {
 
 	-- Step 102: Skin beasts of level 35-45 until Skinning 250
 	-- {skill:393} Skinning
-	["Skin beasts of level 35-45 until {skill:393} 250"] = "",
+	["Skin beasts of level 35-45 until {skill:393} 250"] = "{skill:393} 250 olana kadar 35-45. seviye hayvanların derisini yüz",
 	-- {skill:393} Skinning
 	["The next areas need {skill:393} 250."] = "",
 
 	-- Step 103: Skin beasts of level 41-50 until Skinning 275
 	-- {skill:393} Skinning
-	["Skin beasts of level 41-50 until {skill:393} 275"] = "",
+	["Skin beasts of level 41-50 until {skill:393} 275"] = "{skill:393} 275 olana kadar 41-50. seviye hayvanların derisini yüz",
 	-- {skill:393} Skinning · {skill:185} Cooking
 	["{skill:393} 275 first: the guide ends with {skill:185}."] = "",
 
 	-- Step 104: Skin beasts of level 48-55 until Skinning 300
 	-- {skill:393} Skinning
-	["Skin beasts of level 48-55 until {skill:393} 300"] = "",
+	["Skin beasts of level 48-55 until {skill:393} 300"] = "{skill:393} 300 olana kadar 48-55. seviye hayvanların derisini yüz",
 	-- {skill:393} Skinning · {skill:185} Cooking
 	["{skill:393} 300 first: the guide ends with {skill:185}."] = "",
 
