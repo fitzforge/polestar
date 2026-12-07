@@ -14,8 +14,15 @@ zone Dun Morogh
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first ram is free through
+# two quests: Ultham Ironhorn's Learning to Ride (97018, learn Riding), handed
+# in to Veron Amberstill, then Veron Amberstill's Your First Riding Ram (97017:
+# talk to each ram on show, pick one as the reward). Players' recordings to
+# 2026-11-19: 18 people took Learning to Ride and 16 Your First Riding Ram, all
+# Dwarves; no race's trainer or vendor offered its quests to 11 people of other
+# races at 40 or more. Every race's mount quests close each other: one free
+# first mount per character.
+# ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Ram Riding (826;
 # MountCapability), which SkillLineAbility gives only Dwarves with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -27,10 +34,21 @@ zone Dun Morogh
 
 step Learn to ride
   zone Dun Morogh
-  tip Amberstill Ranch is east of Kharanos on the road to Loch Modan; Ultham Ironhorn stands beside Veron Amberstill's rams. At 40 Ultham Ironhorn teaches Riding to Dwarves for 100g (10% less at Honored with Ironforge), and it comes with a ram. Other races learn Riding, with their own first mount, at their own race's riding trainer.
+  tip Amberstill Ranch is east of Kharanos on the road to Loch Modan; Ultham Ironhorn stands beside Veron Amberstill's rams. At 40 Ultham Ironhorn teaches Riding to Dwarves for 100g (10% less at Honored with Ironforge). Take Ultham Ironhorn's quest, Learning to Ride, as you train: it sends you to Veron Amberstill for your free first ram. Other races learn Riding, and get their own free first mount, at their own race's riding trainer.
   level 40
+  accept 97018 only Dwarf             -- Ultham Ironhorn: Learning to Ride
   train 4772 only Dwarf               -- Ultham Ironhorn, riding trainer
   skill Riding 75
+
+step Your free ram
+  only Dwarf
+  tip Veron Amberstill takes Learning to Ride and offers Your First Riding Ram: talk to each ram at the ranch, then go back to Veron Amberstill and pick the one you like as your reward. It's one free mount per character.
+  turnin 97018                        -- Veron Amberstill
+  accept 97017                        -- Veron Amberstill: Your First Riding Ram
+  talk 267474 quest 97017.1           -- White Ram
+  talk 267473 quest 97017.2           -- Brown Ram
+  talk 267475 quest 97017.3           -- Gray Ram
+  turnin 97017                        -- pick your ram
 
 step Ram Riding for other races
   only Human,NightElf,Gnome,Skyborne
@@ -40,7 +58,7 @@ step Ram Riding for other races
   train 4772                          -- Ultham Ironhorn, Ram Riding
 
 step Pick a colour
-  tip Veron Amberstill sells the other colours (20g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first ram is free through the quest above. Veron Amberstill sells the other colours (20g each in the Forever client): buy any you want, or none.
   vendor 1261                         -- Veron Amberstill
   buy 5864 npc 1261 optional          -- Gray Ram, 20g
   buy 5872 npc 1261 optional          -- Brown Ram, 20g

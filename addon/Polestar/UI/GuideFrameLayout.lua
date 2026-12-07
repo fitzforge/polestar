@@ -694,6 +694,33 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- behind Skip (notably in compact mode with one guide, where no strip shows).
 		-- A layout that sets the row out itself (nav.psFitTitle) sizes and hides the title.
 		nav.Title:SetShown((not showStrip or not steps) and GF.On("guideTitle") and nav.Title:GetText() ~= nil and nav.Title:GetText() ~= "" and (nav.psFitTitle or titleW >= 40))
+		-- Unskip all (the step browser open, a step skipped): left of the icons, in
+		-- the room the title leaves; never at the title's cost.
+		local all = nav.UnskipAll
+		if all then
+			local E = ns.Engine
+			local SL = UI.StepList
+			local want = SL and SL.On() and state == "steps" and E and E.SkippedSteps and #E.SkippedSteps() > 0 or false
+			-- The glyph and its label, or the glyph alone where the row is tight (its tooltip names it).
+			local fullW, bareW = floor(4 + 11 + 4 + all.Label:GetStringWidth() + 6 + 0.5), 4 + 11 + 6
+			-- Left of what GF.AnchorHeader leaves leftmost: Skip, else the last header button shown.
+			local leftOf = nav.Skip:IsShown() and nav.Skip or nav.Menu
+			if leftOf == nav.Menu then
+				for _, b in ipairs(nav.psButtons) do if b:IsShown() then leftOf = b end end
+			end
+			local titleNeed = nav.Title:IsShown() and min(nav.Title:GetStringWidth(), titleW) or 0
+			local room = titleW - 8 - titleNeed
+			local allW = (nav.psFitTitle or room >= fullW) and fullW or bareW
+			if want and not nav.psFitTitle and room < allW then want = false end
+			all.Label:SetShown(allW == fullW)
+			all:SetShown(want)
+			if want then
+				all:SetWidth(allW)
+				all:ClearAllPoints()
+				all:SetPoint("RIGHT", leftOf, "LEFT", -2, 0)
+				titleW = titleW - allW - 8
+			end
+		end
 		if not nav.psFitTitle then nav.Title:SetWidth(max(40, titleW)) end
 		card:SetWidth(width)
 
@@ -752,7 +779,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			y = stack(empty, y, layoutEmpty(width))
 			y = stackJourney(y, width)
 		end
-		if GF.party.psText and not isCompact and state == "steps" and not list then
+		-- Compact mode keeps it while the group holds the step, so a step
+		-- that waits says why and offers "Go on without them"; with
+		-- ui.compactParty, always.
+		if GF.party.psText and (not isCompact or GF.party.psHolding or ns.Get("ui.compactParty")) and state == "steps" and not list then
 			GF.party:Show()
 			y = place("party", GF.party, y, GF.party:GetHeight(), width)
 		else
@@ -773,6 +803,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- down; its answer is the height they take.
 		local ran, extra = GF.HookValue("guideLayout", GF.SkinParts(), width, y)
 		if ran and type(extra) == "number" and extra > 0 then y = y + extra end
+		-- The class quest card under the window steps past what the layout hung there (F.psBelow).
+		if UI.ClassToast and UI.ClassToast.FollowBelow then UI.ClassToast.FollowBelow() end
 		local showFoot = (state == "steps" or state == "complete" or state == "skippedout") and GF.On("progress")
 			and GF.Shows("progressFoot", true)
 		foot:SetShown(showFoot)

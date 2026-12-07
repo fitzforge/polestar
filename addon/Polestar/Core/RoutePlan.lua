@@ -189,6 +189,10 @@ local function elsewhere(active)
 				if g.id ~= active.id then routes[#routes + 1] = { plan = planOf(g), live = t.live, leveling = pass == 1 } end
 				local lk = g.lookup
 				if lk and (lk.kind == "pickup" or lk.kind == "handin") and lk.id ~= nil then keys[#keys + 1] = { key = lk.id, handin = lk.kind == "handin" } end
+				-- Several dungeons' pick-up or hand-in guide (Dungeons.PickupsGuide, HandinsGuide): each of them.
+				if lk and (lk.kind == "pickups" or lk.kind == "handins") and type(lk.id) == "string" then
+					for k in lk.id:gmatch("[^,]+") do keys[#keys + 1] = { key = k, handin = lk.kind == "handins" } end
+				end
 			end
 		end
 	end
@@ -538,11 +542,12 @@ local function finished(q)
 end
 
 -- The ready, non-failed quests in the current log, once each, in log order.
+-- With a quest id, consider just that log entry.
 -- Completion history is not readiness: a repeatable can be ready again.
-function Plan.Ready()
+function Plan.Ready(quest)
 	local C, out, seen, now = ns.Compat, {}, {}, GetTime()
 	for q, untilTime in pairs(turned) do if untilTime <= now then turned[q] = nil end end
-	for _, q in ipairs(C.GetLogQuests() or {}) do
+	for _, q in ipairs(C.GetLogQuests(quest and { [quest] = true }) or {}) do
 		if not seen[q] and not turned[q] and not C.IsQuestFailed(q) and finished(q) then
 			out[#out + 1], seen[q] = q, true
 		end
@@ -775,7 +780,12 @@ end
 
 -- The quests in the log that no guide of the route uses (chainQuests of
 -- guide `id`, else the active tab's guide), nor any other open tab's chain
--- or a dungeon open in a tab: { { quest, title, ready }, ... } in log order
+-- or a dungeon open in a tab: { { quest, title, ready }, ... } in log order.
+-- A guide that is no leveling guide (a dungeon's, a hand-in, a Lookup or
+-- class guide) is a side trip: the log is judged against the character's
+-- leveling route too, the first leveling tab's, else the leveling guide for
+-- the character now (Guides.Suggest), not that guide alone (#3999: with only
+-- a dungeon tab open, every quest of the leveling route read as off-route)
 -- (ready: finished, to hand in). Picked up off the route; the player keeps
 -- or abandons them. nil when it can't say (no guide, a guide of a chain not
 -- loaded). Only when the end card or the guide-end window shows.
@@ -788,7 +798,23 @@ function Plan.OffRoute(id)
 	if not active then return nil end
 	local sets = { chainQuests(active) }
 	if not sets[1] then return nil end
-	for _, t in ipairs(E.TabLiveSteps and E.TabLiveSteps() or {}) do
+	local tabs = E.TabLiveSteps and E.TabLiveSteps() or {}
+	if not leveling(active) then
+		local route
+		for _, t in ipairs(tabs) do
+			if t.guide and leveling(t.guide) then route = t.guide; break end
+		end
+		if not route then
+			local suggested = G.Suggest and G.Suggest()
+			route = suggested and G.Get(suggested)
+			if route then
+				local set = chainQuests(route)
+				if not set then return nil end
+				sets[#sets + 1] = set
+			end
+		end
+	end
+	for _, t in ipairs(tabs) do
 		if t.guide and t.guide.id ~= active.id then
 			local set = chainQuests(t.guide)
 			if not set then return nil end

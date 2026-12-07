@@ -28,10 +28,10 @@ const usage = `usage: node tools/polestar.js nav build [--continents 0,1] [--for
        node tools/polestar.js nav walked joins --walked <dir> --out <file.json> [--nav <Polestar_Nav dir>] [--maps 0,1] [--people 5] [--grid <dir>]
        node tools/polestar.js nav walked cuts --walked <dir> --report <eval.json>[,...] --out <file.json> [--grid <dir>]
        node tools/polestar.js nav prepare [--dir <grid dir>] [--continents 0,1,2991] [--workers N]
-       node tools/polestar.js nav city extract --recordings <archive> --private <dir> [--maps 1453,...]
-       node tools/polestar.js nav city match --private <dir> [--maps ...] [--grid <dir>]
+       node tools/polestar.js nav city extract --recordings <archive> --private <dir> [--maps 1453,...] [--areas floorwalk]
+       node tools/polestar.js nav city match --private <dir> [--maps ...] [--areas floorwalk] [--grid <dir>]
        node tools/polestar.js nav city freeze --private <dir> [--maps ...] [--max 200] [--force]
-       node tools/polestar.js nav city trails --private <dir> [--maps ...] [--train] [--out <trails.json>] [--lua addon/Polestar_Nav/Trails/Trails.lua]
+       node tools/polestar.js nav city trails --private <dir> [--maps ...] [--areas floorwalk] [--merge <Trails.lua>] [--train] [--out <trails.json>] [--lua addon/Polestar_Nav/Trails/Trails.lua]
        node tools/polestar.js nav city gate --private <dir> [--nav <Polestar_Nav dir>] [--ground <Polestar_Nav dir>] [--spf <dir>] [--maps ...] [--arms GAME,WALK,E0,E2,G1,SPF,P3,P4,P5] [--policy legacy|a2] [--spawnz <file>] [--remeasure <report.json>] [--baseline <report.json>] [--out <report.json>] [--md <file>] [--grid <dir>]
        node tools/polestar.js nav city world-sample|world-match|world-gate --private <dir> [--set world|boundary|reported] [--maps world|...] [--per N] [--seed N] [--strata ...] [--npc-floors <file>] (world-gate: as gate)
        node tools/polestar.js nav city npc-floors --private <dir> [--maps ...] [--people train|all] [--out data/npc-floors.json] [--grid <dir>]
@@ -114,7 +114,11 @@ city    the capitals' walks against players' recordings (tools/lib/nav/city).
         world-sample/-match/-gate: the same over every other zone (--set
         world: stratified held-out walks), across the capitals' entrances
         (boundary) and through the places of open walking-map issues
-        (reported: tools/lib/nav/city/reported.json).
+        (reported: tools/lib/nav/city/reported.json). --areas floorwalk:
+        extract, match and trails over the floor walk's buildings (a box
+        per pathing.json walk route: tools/lib/nav/city/areas.js) instead of
+        the capitals; trails --merge lays them over a shipped Trails.lua
+        whose cells keep their levels.
 
 walked  where players walk against the walking maps (the walked ground of
         \`forge record walked\`, a PRIVATE folder: --walked or
@@ -452,7 +456,7 @@ async function prepareCmd(argv) {
 // outside the repository (raw positions).
 async function cityCmd(argv) {
 	const [step, ...rest] = argv;
-	const { opts: o, positional, error } = parseArgs(rest, { flags: ['--force', '--train'], options: ['--private', '--recordings', '--maps', '--grid', '--max', '--nav', '--ground', '--spf', '--arms', '--policy', '--baseline', '--out', '--md', '--lua', '--remeasure', '--per', '--seed', '--strata', '--set', '--spawnz', '--npc-floors', '--people'] });
+	const { opts: o, positional, error } = parseArgs(rest, { flags: ['--force', '--train'], options: ['--private', '--recordings', '--maps', '--grid', '--max', '--nav', '--ground', '--spf', '--arms', '--policy', '--baseline', '--out', '--md', '--lua', '--remeasure', '--per', '--seed', '--strata', '--set', '--spawnz', '--npc-floors', '--people', '--areas', '--merge'] });
 	if (error || positional.length) throw usageError(error || `unexpected argument "${positional[0]}"`);
 	if (!o.private) throw usageError('nav city: --private <dir> is required (outside the repository)');
 	const priv = path.resolve(o.private);
@@ -462,7 +466,16 @@ async function cityCmd(argv) {
 	const framesData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'forever', 'map-frames.json'), 'utf8')).forever;
 	const { worldZones } = require('../lib/nav/city/world');
 	// --maps world: every zone but the capitals (the world gate's zones); all: those and the capitals
-	const maps = o.maps === 'world' ? worldZones(zonesData, framesData) : o.maps === 'all' ? [...worldZones(zonesData, framesData), ...Object.keys(CITIES).map(Number)] : o.maps ? String(o.maps).split(',').map(Number) : Object.keys(CITIES).map(Number);
+	// --areas floorwalk: the floor walk's buildings (tools/lib/nav/city/areas.js), each matched on its own box; with
+	// --areas and no --maps, only the areas (extract: their maps)
+	let areas = [];
+	if (o.areas) {
+		if (o.areas !== 'floorwalk') throw usageError(`nav city: --areas floorwalk, not "${o.areas}"`);
+		const { Geo } = require('../lib/planner/geo');
+		const geo = new Geo(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'forever', 'map-frames.json'), 'utf8')), zonesData);
+		areas = require('../lib/nav/city/areas').floorwalkAreas({ geo, routes: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'lib', 'nav', 'eval', 'pathing.json'), 'utf8')).routes });
+	}
+	const maps = o.maps === 'world' ? worldZones(zonesData, framesData) : o.maps === 'all' ? [...worldZones(zonesData, framesData), ...Object.keys(CITIES).map(Number)] : o.maps ? String(o.maps).split(',').map(Number) : areas.length ? [] : Object.keys(CITIES).map(Number);
 	const grid = path.resolve(o.grid || process.env.POLESTAR_GRID || path.join(ROOT, 'data', 'local', 'nav4'));
 	const readData = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'forever', f), 'utf8'));
 	const log = (m) => console.error(m);
@@ -477,7 +490,7 @@ async function cityCmd(argv) {
 	const navArgs = () => ({ nav: path.resolve(o.nav || NAV_ADDON), ground: o.ground ? path.resolve(o.ground) : null, spf: o.spf ? path.resolve(o.spf) : null, arms: o.arms ? String(o.arms).split(',') : undefined, policy: o.policy || 'legacy', spawnz: spawnzOf(), taxi: readData('travel.json').taxi.nodes, doors: require('../lib/nav/city/gate').doorsOf(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'codex', 'entrances.json'), 'utf8')), framesData) });
 	if (step === 'extract') {
 		if (!o.recordings) throw usageError('nav city extract: --recordings <archive> is required');
-		const s = require('../lib/nav/city/extract').extract({ recordings: path.resolve(o.recordings), out: priv, maps, log });
+		const s = require('../lib/nav/city/extract').extract({ recordings: path.resolve(o.recordings), out: priv, maps: [...new Set([...maps, ...areas.flatMap((a) => a.maps)])], log });
 		console.log(`nav city extract: ${s.sessions} sessions, ${s.people} people, ${s.hours} h; per map ${JSON.stringify(s.maps)}`);
 		return 0;
 	}
@@ -485,9 +498,9 @@ async function cityCmd(argv) {
 	if (step === 'match') {
 		const { matchArea } = require('../lib/nav/city/match');
 		const spawnz = readData('spawnz.json').npc;
-		for (const map of maps) {
-			const s = matchArea({ map, grid, frames, spawnz, priv, log });
-			console.log(`nav city match ${map}: ${s.people} people, ${s.samples} samples, ${s.hoursMoving} h moving, ${s.trips} trips (${s.testTrips} held out), ${s.gaps} grid holes, ${s.trodden3} surfaces walked by 3+ (${(s.ms / 1000).toFixed(0)} s)`);
+		for (const one of [...maps.map((map) => ({ map, area: null })), ...areas.map((area) => ({ map: area.maps[0], area }))]) {
+			const s = matchArea({ ...one, grid, frames, spawnz, priv, log });
+			console.log(`nav city match ${one.area ? one.area.id : one.map}: ${s.people} people, ${s.samples} samples, ${s.hoursMoving} h moving, ${s.trips} trips (${s.testTrips} held out), ${s.gaps} grid holes, ${s.trodden3} surfaces walked by 3+ (${(s.ms / 1000).toFixed(0)} s)`);
 		}
 		return 0;
 	}
@@ -502,7 +515,10 @@ async function cityCmd(argv) {
 	if (step === 'trails') {
 		const { buildTrails, trailsLua } = require('../lib/nav/city/trails');
 		const { header } = require('../lib/generated');
-		const doc = buildTrails({ priv, maps, grid, frames, train: !!o.train });
+		// --merge <Trails.lua>: laid over that layer, whose cells keep their levels (the capitals' layer as it shipped)
+		const { parseTrailsLua, mergeTrails } = require('../lib/nav/city/trails');
+		const built = buildTrails({ priv, maps, areas, grid, frames, train: !!o.train });
+		const doc = o.merge ? mergeTrails(parseTrailsLua(fs.readFileSync(path.resolve(o.merge), 'utf8')), built) : built;
 		const n = Object.values(doc.maps).reduce((s, tiles) => s + Object.values(tiles).reduce((t, l) => t + l.length, 0), 0);
 		if (o.out) fs.writeFileSync(o.out, JSON.stringify(doc));
 		if (o.lua) fs.writeFileSync(o.lua, trailsLua(doc, header('lua', `nav city trails${o.train ? ' --train' : ''}`, "players' recordings, aggregated (3+ distinct people per walked level)")));
