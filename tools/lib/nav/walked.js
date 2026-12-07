@@ -6,6 +6,8 @@
 //   const w = openWalked(dir)            null when dir has no index.json
 //   w.dir, w.index                       the folder, its index.json (what was read and counted)
 //   w.at(c, wx, wy) -> { ground, tight, door, subzone }   voters at the point's column (zeros off the walked tiles)
+//   w.cell(wx, wy) -> [gi, gj] the point's column; w.voters(c, gi, gj, layer) its voters on a layer; w.tile(c, col, row)
+//     a walked tile ({ ground, tight, door, subzone: voters per column, row-major by j; steps }), null off the walked tiles
 //   w.near(c, wx, wy, R, layer = 'ground') -> the most voters of a column within R yd
 //   w.steps(c, col, row) -> Map(k * 8 + direction -> [voters, tight voters]) of a tile
 //   w.tightStep(c, x1, y1, x2, y2) -> the voters who stepped between the two points' columns (neighbours) on short
@@ -35,10 +37,21 @@ function decodeTile(buf) {
 	t.tight = raw.subarray(o, (o += COLUMNS));
 	t.door = raw.subarray(o, (o += COLUMNS));
 	t.subzone = raw.subarray(o, (o += COLUMNS));
+	// The steps are decoded on first use: a sweep over the whole world reads the voters of every tile and the steps
+	// of few (a tile's steps can be 100,000 entries).
 	const n = dv.getUint32(o, true);
-	o += 4;
-	t.steps = new Map();
-	for (let x = 0; x < n; x++, o += 5) t.steps.set(dv.getUint16(o, true) * 8 + raw[o + 2], [raw[o + 3], raw[o + 4]]);
+	const at = o + 4;
+	let steps = null;
+	Object.defineProperty(t, 'steps', {
+		enumerable: true,
+		get() {
+			if (!steps) {
+				steps = new Map();
+				for (let x = 0, p = at; x < n; x++, p += 5) steps.set(dv.getUint16(p, true) * 8 + raw[p + 2], [raw[p + 3], raw[p + 4]]);
+			}
+			return steps;
+		},
+	});
 	return t;
 }
 
@@ -62,6 +75,9 @@ function openWalked(dir) {
 	return {
 		dir,
 		index,
+		cell,
+		tile,
+		voters,
 		at(c, wx, wy) {
 			const [gi, gj] = cell(wx, wy);
 			return { ground: voters(c, gi, gj, 'ground'), tight: voters(c, gi, gj, 'tight'), door: voters(c, gi, gj, 'door'), subzone: voters(c, gi, gj, 'subzone') };

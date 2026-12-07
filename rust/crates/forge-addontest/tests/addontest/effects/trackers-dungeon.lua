@@ -56,6 +56,11 @@ return {
 		["trackers.dungeon.border"] = function() return border(tracker()) end,
 		["trackers.dungeon.titleSize"] = function() return size(tracker().psTracker.titles[1]) end,
 		["trackers.dungeon.outline"] = function() return flags(tracker().psTracker.titles[1]) end,
+		-- Its style: Transparent takes its ground and border away and outlines its text; Solid a full ground and a border.
+		["trackers.dungeon.style"] = function()
+			local f = tracker()
+			return { f.psSkin.bg:IsShown(), ground(f), border(f), flags(f.psTracker.titles[1]) }
+		end,
 		["trackers.dungeon.bodySize"] = function() return size(tracker().psTracker.bodies[1]) end,
 		-- Only what is left: the list shorter.
 		["trackers.dungeon.compact"] = function() return tracker():GetHeight() end,

@@ -619,6 +619,15 @@ test('Dalaran Patrols waits for both Prison Break In and Key to the City, Shrewd
 	assert.deepEqual(blocks(97287), { all: [], any: [96984] }, 'Magus Wordeen Voidglare: Shrewd Negotiations');
 });
 
+// #5184: Lord Grayson Shadowbreaker did not offer Ancient Equine Spirit with Collection of Goods and Grimand's Finest
+// Work handed in, and did one second after Exorcising Terrordale was; While you're here had offered it on Collection
+// of Goods alone.
+test('Ancient Equine Spirit waits for Exorcising Terrordale as well as Collection of Goods (#5184)', () => {
+	const set = (corrections.quests[7643] || {}).set || {};
+	const { all, any } = blockingPrereqs({ id: 7643, start: { npc: [928] }, preAny: [7642], ...set });
+	assert.deepEqual({ all, any }, { all: [7640, 7642], any: [] });
+});
+
 // Ataxia (#2337): Nerlokh offers Khan Jehn only once his Valley of Bones chain is done, ending with Checking Things Out
 // (93122), whose quest data names Khan Jehn as its next quest; the data had no prerequisite, so the quest read as open
 // from the first visit to him (0.3.7.2's centaur reputation guide sent players to take it there).
@@ -928,6 +937,14 @@ test('elites players only ever saw neutral are neutral to both sides, so no obje
 	for (const npc of [252695, 11102, 266878, 266880, 271742, 270571, 269699]) {
 		assert.equal(corrections.npcs[npc]?.set?.faction, 'AH', `npc ${npc}: neutral to both sides`);
 	}
+});
+
+// #5405: The Fate of a Loved One (94897) on Zephras Isle read "Kill Resaan Nimbuswalker for Resaan's Heirloom".
+// The reporter found Resaan a dead body the player interacts with; his faction template (35) is the one Ealaane
+// Nimbuswalker, who gives the quest to both factions, has. The compiled collect goal carried no side for him, and a
+// collect goal from an NPC with no side reads as a kill.
+test("Resaan Nimbuswalker is friendly to both sides, so Resaan's Heirloom is collected from him, not killed for (#5405)", () => {
+	assert.equal(corrections.npcs[259013]?.set?.faction, 'AH');
 });
 
 // #3028: Test of Lore's only line is to answer Braug Dimspirit's question, and a wrong answer teleports you to Camp

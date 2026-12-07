@@ -207,7 +207,9 @@ function UI.GuideWindowScene(band)
 		paintFade(self.Fade)
 	end
 	local G = UI.GuideFrame.Copy(c, SAMPLE)
-	c.Copy, c.Window = G, G.frame
+	local box = CreateFrame("Frame", nil, c)
+	box:EnableMouse(false)
+	c.Copy, c.Window, c.WindowBox = G, G.frame, box
 
 	-- Every setting applied to the copy anew and its sample drawn; the parts
 	-- it made since take their hotspots and lights.
@@ -250,9 +252,16 @@ function UI.GuideWindowScene(band)
 			drop = rawget(self, "psTopAligned") and 0 or (room - y) / 2
 		end
 		local snap = ns.UI.Preview.Snap
+		local fx = snap(F, (width / k - w - ol) / 2 + ol)
+		local fy = snap(F, scroll - drop - ot)
 		F:SetScale(k)
 		F:ClearAllPoints()
-		F:SetPoint("TOPLEFT", self, "TOPLEFT", snap(F, (width / k - w - ol) / 2 + ol), snap(F, scroll - drop - ot))
+		F:SetPoint("TOPLEFT", self, "TOPLEFT", fx, fy)
+		local top = min(0, fy * k)
+		local bottom = max(-self.psHeight, fy * k - F:GetHeight() * k)
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", self, "TOPLEFT", fx * k, top)
+		box:SetSize(max(1, w * k), max(1, top - bottom))
 		self.psScale, self.psScroll = k, scroll
 		local seen = scroll + self.psHeight / k
 		for _, p in ipairs(placed) do
@@ -328,7 +337,7 @@ function UI.GuideWindowScene(band)
 			bars[#bars + 1] = b.Label
 			bars[#bars + 1] = b.Range
 		end
-		local window, moving = { F }, { person }
+		local window, moving = { c.WindowBox or F }, { person }
 		for _, r in ipairs(rows) do moving[#moving + 1] = r end
 		local details = { P.after.Text }
 		for _, s in ipairs(subs) do details[#details + 1] = s end
