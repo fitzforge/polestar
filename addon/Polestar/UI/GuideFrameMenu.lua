@@ -104,13 +104,22 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not inHeader("Lookup") then
 			add({ text = L["Lookup"], icon = "search", onClick = function() UI.ShowLookup() end })
 		end
-		-- Nearby services and All steps, while the header does not show them:
-		-- Nearby's own page of services (openNearby), the step browser.
+		-- Nearby services, Home (one click when set), Saved places, and All steps.
 		if not inHeader("Nearby") then
 			add({ text = L["Nearby services"] .. "  \226\128\186", icon = "icon-goto", onClick = function() GF.OpenNearby(button) end })
 		end
 		if UI.ShowGoTo then
 			add({ text = L["Go to\226\128\166"], icon = "search", onClick = function() UI.ShowGoTo() end })
+		end
+		local Pl = ns.Nav and ns.Nav.places
+		if Pl then
+			local home = Pl.GetHome and Pl.GetHome()
+			if home then
+				add({ text = string.format(L["Home: %s"], home.name), icon = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Map\\icon-inn", onClick = function() Pl.GoHome() end })
+			end
+			if UI.ShowPlaces then
+				add({ text = L["Saved places"], icon = PIN_ICON, onClick = function() UI.ShowPlaces() end })
+			end
 		end
 		if hasGuide and UI.StepList and not inHeader("AllSteps") then
 			add({ text = L["All steps"], icon = "layers", checked = UI.StepList.On() or nil, onClick = function() UI.StepList.Toggle() end })
