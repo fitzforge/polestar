@@ -180,6 +180,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.backing"] = function() GF.ApplyStyle() end,
 		["ui.locked"] = function() GF.ApplyLock() end,
 		["ui.compact"] = function() GF.ApplyCompact() end,
+		["ui.compactParty"] = function() GF.Layout() end,
 		["ui.width"] = function() GF.ApplyWidth() end,
 		-- With Grow upward the room above the bottom edge sets the window's height.
 		["ui.pos"] = function() GF.ApplyPosition(); if ns.Get("ui.growUp") or ns.Get("ui.heightMode") == "auto" then GF.Layout() end end,

@@ -670,6 +670,93 @@ fn wear_offers_new_gear_from_loot_puts_it_on_only_when_taken_and_remembers_a_no(
 	assert_eq!(out[6], true, "Gear advice off: no offers");
 }
 
+// The real quest database with A Lost Master's record as the 0.4.4.2 release ships it (Polestar_QuestDB/Quests.lua):
+// field 19, the items it hands over, is the Enchanted Moonstalker Cloak (5387). Quest 9001 is the test's own: it asks
+// for the bracers (17) and hands nothing over. The quest log lists quests in log order through C_QuestLog.GetInfo,
+// which stub_qol.lua leaves out.
+const WEAR_QUESTS: &str = r#"
+	local Q = Polestar.QuestDB
+	q.items[5387] = { name = "Enchanted Moonstalker Cloak", quality = 2, equipLoc = "INVTYPE_CLOAK" }
+	SLOT[5387] = 15
+	local order = {}
+	C_QuestLog.GetNumQuestLogEntries = function() return #order end
+	C_QuestLog.GetInfo = function(i) return order[i] and { questID = order[i] } or nil end
+	local function inLog(id) order[#order + 1] = id; q.log[id] = true end
+	local function leave(id)
+		for i = #order, 1, -1 do if order[i] == id then table.remove(order, i) end end
+		q.log[id] = nil
+	end
+	local function loadQuests()
+		Q.SetMeta({})
+		Q.AddChunk("quests", 993, 993, "\n993\t'A Lost Master;20;10;77;;1;3693;3692;;986;;;1439;;;;;1;5387\n")
+		Q.AddChunk("quests", 9001, 9001, "\n9001\t'Bracers Wanted;20;10;77;;1;3693;3693;;;;{2,17,1;1439\n")
+	end
+	local function gone(slot) q.bags[0].slots[slot] = nil; bagsChanged() end
+	local function offered() local o = QoL.Wear.Offer(); return o and o.id or false end
+	loot(1, 12) -- no upgrade; the bags have been looked at once
+"#;
+
+fn run_wear_quests(script: &str) -> Vec<Value> {
+	emitted(&RunAddon {
+		stubs: vec!["stub_qol.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Quests/QuestDB.lua", "QoL/QoL.xml"])],
+		before: String::new(),
+		saved: vec![],
+		login: true,
+		script: format!("{PRELUDE}{WEAR}{WEAR_QUESTS}{script}"),
+	})
+}
+
+#[test]
+fn wear_leaves_alone_gear_a_quest_in_the_log_hands_over_issue_5269() {
+	let out = run_wear_quests(
+		r#"
+		loadQuests()
+		emit({ Q.HandsOver(993, 5387), Q.HandsOver(9001, 17), Q.Asks(9001, 17) })
+		inLog(993); inLog(9001)
+		loot(2, 5387)
+		emit(offered())
+		loot(3, 17)
+		emit(offered())
+		QoL.Wear.Dismiss()
+		leave(993)
+		gone(2)
+		loot(2, 5387)
+		emit(offered())
+	"#,
+	);
+	assert_eq!(out[0], json!([true, false, true]), "the shipped record hands over the cloak; the test quest only asks for the bracers");
+	assert_eq!(out[1], false, "the cloak A Lost Master hands over, while it is in the log: not offered");
+	assert_eq!(out[2], 17, "gear a quest in the log only asks for is still offered");
+	assert_eq!(out[3], 5387, "with A Lost Master gone from the log, a new copy of the cloak is offered");
+}
+
+#[test]
+fn wear_withdraws_the_offer_when_the_quest_database_loads_or_the_quest_is_accepted_issue_5269() {
+	let out = run_wear_quests(
+		r#"
+		inLog(993)
+		loot(2, 5387)
+		emit(offered())
+		loadQuests()
+		Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.1)
+		emit(offered())
+
+		leave(993)
+		gone(2)
+		loot(2, 5387)
+		emit(offered())
+		inLog(993)
+		stub.fire("QUEST_ACCEPTED", 1, 993); stub.advance(0.1)
+		emit(offered())
+	"#,
+	);
+	assert_eq!(out[0], 5387, "before the quest database loads, nothing says the quest hands the cloak over");
+	assert_eq!(out[1], false, "the database loading withdraws the offer, with no bag event");
+	assert_eq!(out[2], 5387, "taken before the quest is in the log: offered");
+	assert_eq!(out[3], false, "the accept withdraws the offer, with no bag event");
+}
+
 #[test]
 fn wear_uses_the_clients_required_level_when_itemdb_is_out_of_date() {
 	let out = emitted(&RunAddon {

@@ -354,6 +354,9 @@ GF.Part(function(GF)
 		-- Where the Journey goes: "inside" (under the step); a layout may offer
 		-- more ("joined", "folded", "rail", "foot": Polestar_Skins/Layouts/Atlas).
 		journeyStyle = "inside",
+		-- Where a layout's cards stand: "above" the window or "below" it
+		-- (offered by a layout that names it in its defaults: Atlas).
+		cardsPlace = "above",
 		-- A layout that keeps finished goals in place may fold them into
 		-- "✓ N done" out of compact mode too (offered by a layout that names
 		-- it in its defaults: Atlas); Polestar's own always folds them.
@@ -625,8 +628,8 @@ GF.Part(function(GF)
 	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's or
 	-- learn step's recipe item, or, with none, its recipe's spell; in every guide the item a Use row uses, a collect
 	-- collects and an item-started accept starts (UI/RowItems.lua); in a profession guide also its materials (buy, the
-	-- Auction House), the item an equip step equips, the spell a cast or buff step casts, the profession's own icon on
-	-- a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
+	-- Auction House), the item an equip step equips, a way's icon item, the spell a cast or buff step casts, the
+	-- profession's own icon on a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
 	-- GF.PaintGatherRow; the profession's icon is the skill line's). The glyph stays only where the client gives nothing.
 	function GF.GoalIcon(goal)
 		local C = ns.Compat
@@ -643,7 +646,7 @@ GF.Part(function(GF)
 		local E = Engine()
 		if not (E and E.GuideKind and E.GuideKind() == "profession") then return nil end
 		local t, item = goal.t, type(goal.item) == "number" and goal.item or nil
-		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip") then
+		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip" or t == "way") then
 			return C.ItemIcon and C.ItemIcon(item) or nil
 		end
 		-- A cast, an aura, or a specialisation to pick: the spell's own icon.
@@ -1742,7 +1745,8 @@ GF.Part(function(GF)
 			-- "Left out here" (#2634): a quest's fix, or the setting off.
 			local item, fix = self.psOutItem, self.psOutFix
 			if item then
-				if item.fix and item.fix.kind == "chain" then UI.LeftOutGuide(item.fix.quest) end
+				if item.fix and item.fix.kind == "chain" then UI.LeftOutGuide(item.fix.quest)
+				elseif item.fix and item.fix.kind == "unskip" then UI.UnskipLeftOut(item.fix) end
 				return
 			end
 			if fix then
@@ -1787,6 +1791,8 @@ GF.Part(function(GF)
 				tips[1] = item.text
 				if item.fix and item.fix.kind == "chain" then
 					tips[2] = { L["Click for a guide to it, through what it needs first"], Theme.Accent() }
+				elseif item.fix and item.fix.kind == "unskip" then
+					tips[2] = { L["Unskip it"], Theme.Accent() }
 				end
 			elseif self.psOutFix then
 				tips[1] = L["Brings back the quests it leaves out. Settings, Automation turns it on again."]
@@ -2441,7 +2447,7 @@ GF.Part(function(GF)
 		return zone ~= nil and C.GetUnitZone ~= nil and C.GetUnitZone("player") == zone
 	end
 
-	local function setEmpty(kind)
+	local function setEmpty(kind, skipped)
 		state = kind
 		local E, G = Engine(), ns.Guides
 		empty.Primary:Hide()
@@ -2555,22 +2561,32 @@ GF.Part(function(GF)
 			empty.Primary.psAction = function() UI.ShowPicker() end
 			empty.Primary:Show()
 		elseif kind == "skippedout" then
-			-- The player's skip of a step left every later one without its
-			-- quest (Engine.SkippedOut): the guide is not done; the undo brings
-			-- the step back, and taking its quests by hand brings the rest.
+			-- The guide ended with a reward or later steps left out (Engine.SkippedOut).
 			glyph = "skip"
-			local out = E and E.SkippedOut and E.SkippedOut() or {}
-			empty.Title:SetText(L["The rest of this guide follows from a skipped step"])
-			empty.Text:SetText(string.format(L["You skipped %s, and the steps after it need its quests. Undo the skip to carry on, or do that step yourself: the guide picks up from there."],
-				"|c" .. Theme.Hex("text") .. (out.title or "") .. "|r"))
-			W.SetButtonText(empty.Primary, L["Undo the skip"])
-			empty.Primary.psAction = function()
-				if out.step and E.Unskip then E.Unskip(out.step) end
+			local reward = skipped.reward
+			if reward then
+				empty.Title:SetText(L["Left out here"])
+				empty.Text:SetText(reward.title .. "\n" .. reward.text)
+			else
+				empty.Title:SetText(L["The rest of this guide follows from a skipped step"])
+				empty.Text:SetText(string.format(L["You skipped %s, and the steps after it need its quests. Undo the skip to carry on, or do that step yourself: the guide picks up from there."],
+					"|c" .. Theme.Hex("text") .. (skipped.title or "") .. "|r"))
 			end
-			empty.Primary:Show()
-			W.SetButtonText(empty.Secondary, L["Choose a guide"])
-			empty.Secondary.psAction = function() UI.ShowPicker() end
-			empty.Secondary:Show()
+			local fix = reward and reward.fix
+			local unskip = fix and fix.kind == "unskip"
+			if unskip then
+				W.SetButtonText(empty.Primary, L["Unskip it"])
+				empty.Primary.psAction = function() UI.UnskipLeftOut(fix) end
+				empty.Primary:Show()
+			elseif skipped.step then
+				W.SetButtonText(empty.Primary, L["Undo the skip"])
+				empty.Primary.psAction = function() if E.Unskip then E.Unskip(skipped.step) end end
+				empty.Primary:Show()
+			end
+			local choose = (unskip or skipped.step) and empty.Secondary or empty.Primary
+			W.SetButtonText(choose, L["Choose a guide"])
+			choose.psAction = function() UI.ShowPicker() end
+			choose:Show()
 		elseif kind == "complete" and ns.Free and E and E.GetGuide and ns.Free.IsGuide((E.GetGuide() or {}).id) then
 			-- Free mode with nothing in the log to lead to: pick up quests, turn it
 			-- off (back to the guide the player came from, named on the line), or
@@ -2641,8 +2657,10 @@ GF.Part(function(GF)
 				empty.Text:SetText(L["Nice work. Pick your next guide to keep going."])
 				GF.PlayNext.Paint(nil, guide.id)
 			end
-			-- A leveling guide's end: the quests left in the log, said.
-			if guide and not (back or afterRun) then GF.EndQuestLines(guide.id) end
+			-- A leveling guide's end: the quests left in the log, said. Not at the
+			-- end of a side trip (a dungeon's, a hand-in, a Lookup or class guide,
+			-- #3999): its end is no time to clean up the log.
+			if guide and (guide.category or "Leveling") == "Leveling" and not (back or afterRun) then GF.EndQuestLines(guide.id) end
 		end
 		empty.Glyph:SetTexture(Theme.Media(glyph))
 		W.Color(empty.Glyph, color)
@@ -2709,6 +2727,23 @@ GF.Part(function(GF)
 		if not band then return string.format(L["%s · %d of %d"], skill(sec), k, of), string.format("%d/%d", k, of), plain end
 		return string.format(L["%s · %d of %d"], skill(sec) .. " " .. band, k, of),
 			string.format(L["%s · %d/%d"], band, k, of), plain
+	end
+
+	-- Unskip all, asked first: "Unskip all N steps?" (Engine.UnskipAll on yes).
+	function GF.AskUnskipAll()
+		local E = Engine()
+		local n = E and E.SkippedSteps and #E.SkippedSteps() or 0
+		if n < 1 then return end
+		return W.Modal({
+			title = n == 1 and L["Unskip the skipped step?"] or string.format(L["Unskip all %d steps?"], n),
+			text = L["Each step comes back where it still applies."],
+			icon = "reset",
+			action = L["Unskip all"],
+			onAccept = function()
+				local E2 = Engine()
+				if E2 and E2.UnskipAll then E2.UnskipAll() end
+			end,
+		})
 	end
 
 	local function navigatorFor(guide, index)
@@ -2890,6 +2925,12 @@ GF.Part(function(GF)
 		for gi = (focus or 0) + 1, #groups do
 			local g = groups[gi]
 			if not g.done then return UI.GroupName(view, g), g.kind end
+		end
+		-- A choice of ways with no pick yet (`way` goals, Own.wayState nil): the steps after it wait for the pick, so
+		-- no later step is named, never one that reads as if the choice could be passed by.
+		local live = E.GetStepView(index, true)
+		for _, gv in ipairs(live and live.goals or {}) do
+			if gv.t == "way" and gv.wayState == nil then return nil end
 		end
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0
@@ -3341,8 +3382,20 @@ GF.Part(function(GF)
 		-- are level 32-35") and what else there is: this guide's quests still
 		-- worth doing near the player (a click shows the first one's step), and
 		-- a dungeon at the character's level, one line that opens its page
-		-- (UI.DungeonToast.GrindLine, worked out once per step and level).
-		local function addGrind(goal)
+		-- (UI.DungeonToast.GrindLine, worked out once per step and level). A
+		-- grind of over an hour at the player's pace puts that dungeon first
+		-- (leadGrind, before the goal's row: UI.DungeonToast.GrindLead, #4948);
+		-- `led`: it did.
+		local function leadGrind(goal)
+			if goal.t ~= "level" or not GF.live then return false end
+			local DT = UI.DungeonToast
+			local d = DT and DT.GrindLead and DT.GrindLead(guide, view, goal)
+			if not d then return false end
+			local l = addLine("dungeon", "icon-dungeon", "dungeon", d.lead, nil, d.name, false)
+			l.psDungeon = d
+			return true
+		end
+		local function addGrind(goal, led)
 			if goal.t ~= "level" or not GF.live then return end
 			local h = goal.status ~= "done" and GF.On("leftOut") and E.GrindHint and E.GrindHint(view.index)
 			if h then
@@ -3368,6 +3421,7 @@ GF.Part(function(GF)
 				l.psBack = back
 				l.Chevron:SetTexture(Theme.Media("chevron-right"))
 			end
+			if led then return end
 			local DT = UI.DungeonToast
 			local d = DT and DT.GrindLine and DT.GrindLine(guide, view, goal)
 			if not d then return end
@@ -3400,8 +3454,9 @@ GF.Part(function(GF)
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
 			for _, goal in ipairs(cardGoals(view, groups, focus)) do
+				local led = leadGrind(goal)
 				addRow(goal, rowWho(goal, groups, focus), focus ~= nil and goal.group ~= focus)
-				addGrind(goal)
+				addGrind(goal, led)
 			end
 		else
 			-- The focus person's other groups on the same visit (Thundris
@@ -3535,8 +3590,9 @@ GF.Part(function(GF)
 			for i, goal in ipairs(list) do
 				local k = kept[i]
 				if k == true then
+					local led = leadGrind(goal)
 					addRow(goal, nil, false)
-					addGrind(goal)
+					addGrind(goal, led)
 				elseif k then
 					addRow(goal, nil, false, k)
 				elseif model.doneOpen or inPlace then
@@ -3607,8 +3663,8 @@ GF.Part(function(GF)
 		-- What the route leaves out here (#2634, Engine.LeftOutHere): one dim
 		-- line, "N left out here", on the live window with guideWindow.leftOut
 		-- on. Opened, a line per quest with why; a quest that needs another
-		-- first opens a guide to it (UI.LeftOutGuide), and "Turn off Skip grey
-		-- quests" brings back the low ones.
+		-- first opens a guide to it (UI.LeftOutGuide) or offers to undo its skip
+		-- (#4505). "Turn off Skip grey quests" brings back the low ones.
 		local outList = GF.live and GF.On("leftOut") and E.LeftOutHere and E.LeftOutHere(view.index) or nil
 		if outList and #outList > 0 then
 			local open = model.open.leftOut
@@ -3617,14 +3673,15 @@ GF.Part(function(GF)
 			if open then
 				local grey = false
 				for k, o in ipairs(outList) do
-					local chain = o.fix and o.fix.kind == "chain"
+					local kind = o.fix and o.fix.kind
+					local action = kind == "chain" and L["Guide me"] or kind == "unskip" and L["Unskip it"]
 					local text = "|c" .. Theme.Hex("text") .. o.title .. "|r" .. DOT .. o.text
-					if chain then text = text .. DOT .. "|c" .. Theme.Hex("accent") .. L["Guide me"] .. "|r" end
+					if action then text = text .. DOT .. "|c" .. Theme.Hex("accent") .. action .. "|r" end
 					local il = addLine("leftOut" .. k, "accept", "textMuted", text, nil, o.title, false)
 					il.psOutItem = o
 					il.Chevron:SetTexture(Theme.Media("chevron-right"))
-					il.Chevron:SetShown(chain)
-					grey = grey or (o.fix ~= nil and o.fix.kind == "skipGrey")
+					il.Chevron:SetShown(not not action)
+					grey = grey or kind == "skipGrey"
 				end
 				if grey then
 					local fl = addLine("leftOutFix", "skip", "accent", "|c" .. Theme.Hex("accent") .. L["Turn off Skip grey quests"] .. "|r", nil, L["Skip grey quests"], false)
@@ -3799,9 +3856,8 @@ GF.Part(function(GF)
 		local v = index and E.GetStepView(index, true)
 		if not v then
 			view, shownIndex, shownGuide, shownFocus = nil, nil, guide.id, nil
-			-- No live step only because a step skip left the rest out (#1372):
-			-- not "Guide complete", but the skip and its undo.
-			setEmpty(E.SkippedOut and E.SkippedOut() and "skippedout" or "complete")
+			local skipped = E.SkippedOut and E.SkippedOut()
+			setEmpty(skipped and "skippedout" or "complete", skipped)
 			showSteps(false)
 			GF.Layout()
 			GF.PaintProgress(true)
@@ -4114,6 +4170,31 @@ GF.Part(function(GF)
 		-- shown one sits left of the one before (GF.AnchorHeader). A layout
 		-- that sets the row out itself walks the same list.
 		nav.psButtons = { nav.Lookup, nav.Report, nav.Nearby, nav.AllSteps, nav.Settings, nav.QuickSettings, nav.HandIn, nav.ChooseGuide }
+		-- Unskip all: while the step browser is open and a step is skipped, a
+		-- quiet link left of the icons (GF.Layout places it and gives the title
+		-- the room first); its click asks first (GF.AskUnskipAll).
+		local all = CreateFrame("Button", nil, nav)
+		all:SetHeight(24)
+		all.Icon = W.Tex(all, "ARTWORK", "reset", "textDim")
+		all.Icon:SetSize(11, 11)
+		all.Icon:SetPoint("LEFT", all, "LEFT", 4, 0)
+		all.Label = GF.SizeAs(T(all, "small", "textDim"), "bar")
+		all.Label:SetPoint("LEFT", all.Icon, "RIGHT", 4, 0)
+		all.Label:SetText(L["Unskip all"])
+		all:SetScript("OnClick", function() GF.AskUnskipAll() end)
+		all:SetScript("OnEnter", function(self)
+			W.Color(self.Icon, "text")
+			W.Color(self.Label, "text")
+			W.Tooltip(self, "ANCHOR_BOTTOM", L["Unskip all"], { L["Every step you skipped in this guide comes back, where it still applies."] })
+			GF.HoverIn()
+		end)
+		all:SetScript("OnLeave", function(self)
+			W.Color(self.Icon, "textDim")
+			W.Color(self.Label, "textDim")
+			W.HideTooltip(self)
+		end)
+		all:Hide()
+		nav.UnskipAll = all
 		-- Skip: the 11px skip glyph and a Small label, a ghost button left of the
 		-- bug.
 		local skip = CreateFrame("Button", nil, nav)
@@ -4180,7 +4261,7 @@ GF.Part(function(GF)
 		-- Transparent chrome: the step number fades with its chevrons (nav.Steps
 		-- holds all three) and the title with them; a lone "3 / 8" over the world
 		-- would read as a stray number. Progress stays readable in the foot.
-		for _, c in ipairs({ nav.Menu, nav.Skip, nav.Steps, nav.Title }) do chrome[#chrome + 1] = c end
+		for _, c in ipairs({ nav.Menu, nav.UnskipAll, nav.Skip, nav.Steps, nav.Title }) do chrome[#chrome + 1] = c end
 		for _, c in ipairs(nav.psButtons) do chrome[#chrome + 1] = c end
 
 		-- Body
@@ -4370,9 +4451,10 @@ GF.Part(function(GF)
 		xp.Rest:SetWordWrap(false)
 		xp.Rest:Hide()
 		xp:SetScript("OnEnter", function(self)
-			if self.psSummary or self.psLine then
+			local summary = self.psLine and GF.XPSummary and GF.XPSummary(self.psStats) or nil
+			if summary or self.psLine then
 				local lines = {}
-				for _, l in ipairs({ self.psLine or false, self.psRest or false, self.psSummary or false }) do
+				for _, l in ipairs({ self.psLine or false, self.psRest or false, summary or false }) do
 					if l then lines[#lines + 1] = l end
 				end
 				W.Tooltip(self, tooltipAnchor(), L["Experience"], lines)
