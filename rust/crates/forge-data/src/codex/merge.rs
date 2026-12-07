@@ -541,24 +541,29 @@ fn item_timers(q: &V, items: &V) -> Vec<String> {
 		if !(secs >= 60.0) {
 			continue;
 		}
-		let span = if secs >= 3600.0 && secs % 3600.0 == 0.0 {
-			let h = (secs / 3600.0) as i64;
-			if h == 1 {
-				"1 hour".to_string()
-			} else {
-				format!("{h} hours")
-			}
-		} else {
-			let m = (secs / 60.0).round() as i64;
-			if m == 1 {
-				"1 minute".to_string()
-			} else {
-				format!("{m} minutes")
-			}
-		};
-		out.push(format!("{name} leaves your bags {span} after you get it."));
+		out.push(format!("{name} leaves your bags {} after you get it.", timer_span(secs)));
 	}
 	out
+}
+
+/// How long an item lasts, in the unit a player reads it in: whole hours as hours (under 3 days), whole days as days;
+/// otherwise minutes under 2 hours, "about" so many hours under 3 days, and "about" so many days beyond (Tanaris Field
+/// Sampling's samples last 121 minutes: "about 2 hours"; Mechanical Romance's accelerant 1,426,400 seconds: "about 17
+/// days", never "23773 minutes").
+fn timer_span(secs: f64) -> String {
+	let unit = |n: i64, one: &str| if n == 1 { format!("1 {one}") } else { format!("{n} {one}s") };
+	let (hour, day) = (3600.0, 86400.0);
+	if secs % day == 0.0 && secs >= 3.0 * day {
+		unit((secs / day) as i64, "day")
+	} else if secs % hour == 0.0 && secs < 3.0 * day {
+		unit((secs / hour) as i64, "hour")
+	} else if secs < 2.0 * hour {
+		unit((secs / 60.0).round() as i64, "minute")
+	} else if secs < 3.0 * day {
+		format!("about {}", unit((secs / hour).round() as i64, "hour"))
+	} else {
+		format!("about {}", unit((secs / day).round() as i64, "day"))
+	}
 }
 
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
@@ -3049,6 +3054,11 @@ mod tests {
 		assert_eq!(codex.quests.get("2934").get("how").as_str(), Some("Undamaged Venom Sac leaves your bags 30 minutes after you get it."));
 		assert_eq!(codex.quests.get("5").get("how").as_str(), Some("Ink leaves your bags 1 minute after you get it. Glass Vial leaves your bags 2 hours after you get it."));
 		assert!(codex.quests.get("6").get("how").is_nullish(), "an item with no duration says nothing");
+		// Long or uneven timers read in hours or days, never thousands of minutes (Tanaris Field Sampling's samples,
+		// 7,260 seconds; Mechanical Romance's accelerant, 1,426,400 seconds; Children's Week's whistles, 48 hours).
+		for (secs, want) in [(7260.0, "about 2 hours"), (1426400.0, "about 17 days"), (172800.0, "48 hours"), (259200.0, "3 days"), (5400.0, "90 minutes")] {
+			assert_eq!(timer_span(secs), want, "{secs} seconds");
+		}
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which
