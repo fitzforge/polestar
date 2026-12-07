@@ -262,8 +262,8 @@ local function headroom(budget, now, t)
 	room = period - game - Path.headroomMargin
 	return math.max(low, math.min(budget, room))
 end
--- With the queue empty the router rests: Search.Rest empties the endpoint trees' pool, Grid.Rest trims the decoded
--- graph to Path.graphRestKB and keeps Path.restTrees endpoint trees (the newest start's in the pool, for the next
+-- With the queue empty the router rests: the grid trees' pool stays with the search scratch, Grid.Rest trims the
+-- decoded graph to Path.graphRestKB and keeps Path.restTrees endpoint trees (the newest start's in the pool, for the next
 -- search's first connection to fill), and decoded clusters, the decoder's scratch and the kept endpoint trees stay
 -- for the next search (a walk or measure from nearby reads the same clusters) until it has rested Path.restSeconds,
 -- then Grid.Idle drops them; the pool goes with the search scratch. The search scratch (Search.Spare: the
@@ -280,7 +280,6 @@ Path.restSeconds = 300
 Path.spareSeconds = 15
 local rests = 0 -- times the queue emptied: a later rest makes an earlier rest's timers stale
 local function rest()
-	Search.Rest()
 	Grid.Rest(Search.Release)
 	rests = rests + 1
 	local mine = rests

@@ -10,7 +10,6 @@ return {
 	-- {quest:6061} Taming the Beast
 	["{quest:6061} (Horde)"] = "{quest:6061}（部落）",
 	-- {item:15914} Taming Rod · {spell:1515} Tame Beast · {spell:5149} Beast Training
-	-- was: ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "10级获得自己的宠物：用{item:15908}练习驯服三次，学会{spell:1515}，然后学会{spell:5149}。"
 	["Your own pet at 10: three practice tames with a {item:15914} teach {spell:1515}, then {spell:5149}."] = "10级就能拥有自己的宠物。用{item:15914}完成三次驯服练习，先学会{spell:1515}，再学会{spell:5149}。",
 
 	-- Step 1: Thotar in Razor Hill
