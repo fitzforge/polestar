@@ -9065,6 +9065,10 @@ Options). Everything is off with `lookup.enabled`; `lookup.tooltip`,
 ```lua
 Polestar.Codex.Load() / IsLoaded() / Meta()       -- the local Polestar_Codex pack through Data.Pack; CODEX_LOADED(meta)
 Polestar.Codex.Item(id) / Npc(id) / Object(id) / Quest(id) / Instance(key) / Zone(id) / Faction(id) / Spell(spellId) / Profession(skillLine)
+   -- a quest record's kind ("solo" | "class" | "profession" | "dungeon" | "raid" | "group-elite" | "pvp" | "event" | "repeatable"),
+   -- logArea (the AreaTable id the quest log files it under) and logZone (that zone's uiMap; nil for a sort or an instance),
+   -- seen (true: established players were offered it on Forever), money (copper) and rep = { { faction, value }, ... }
+   -- (nil: not known; 0 or {}: none). See "Quest kinds and log zones" in the Codex data section.
 Polestar.Codex.Name(kind, id) ; Codex.WithRole(role) ; Codex.Loot(kind, id) ; Codex.Each(kind, fn(id, name, quality, status))
 
 Polestar.Lookup.Sources(kind, id, direct) -> rows, entity  -- ranked for this character; direct: straight-line travel, no route plan (tooltips)
@@ -12654,6 +12658,40 @@ was already built without it.
   stock the pre-1.4 epic mounts were retired from. A curated guide's
   `collects` keeps an item obtainable, and Forever-only rows are trusted.
   Companions have no such client flag: a release build retires none.
+- Quest kinds and log zones (`rust/crates/forge-data/src/codex/questlog.rs`):
+  each quest's `kind`, `logArea`, `logZone`, `seen`, `money` and `rep`, for
+  Free mode (leaving dungeon and group quests out), a zone's quests and the
+  planners. `logArea` is the AreaTable id the quest log files the quest under
+  (its ZoneOrSort when positive): players' Forever clients' quest caches (EG
+  Link's `zoneAreaId`) first, then QuestieDB's `area`, then the web list's
+  zone page (which folds subzones into their zone); a correction's `area`
+  beats them all, and a quest the client files under a QuestSort (a class, a
+  profession, a holiday) has none. `logZone` is the uiMap of the zone that
+  area lies in (its own map in `zones.json`, else its parent area's:
+  Northshire Valley's quests are Elwynn Forest's), none for an instance's
+  area. It is not the giver's map (`zone`): Thunder Bluff's quests (area
+  1638, uiMap 1456) have their givers on Mulgore's map (1412), and Cairne's
+  Rites of the Earthmother is filed under Mulgore. `kind` is the first of: a
+  correction's `kind`; the QuestInfo (the clients' `questInfoId`, else the web
+  list's `type`: 1 Elite `group-elite`, 41 `pvp`, 62 and 83 `raid`, 81
+  `dungeon`, 82 `event`); the QuestSort (the clients' `categoryId`, else a
+  negative web zone: the classes `class`, the professions and Camping
+  `profession`, Seasonal, Darkmoon Faire, Ahn'Qiraj War, Lunar Festival,
+  Invasion, Midsummer, Nightmare Incursions and Blackrock Eruption `event`,
+  Legendary `raid`); a holiday (`event`); the log area's instance (the
+  client's Map `InstanceType` of the area's continent, or of the Map row
+  naming it its own: party `dungeon`, raid `raid`, battleground or arena
+  `pvp`); a profession skill; a single class bit; offered again
+  (`repeatable`, or the clients' daily or weekly flag); else `solo`. So
+  Mother's Milk is a dungeon quest filed under Blackrock Spire, Drakefire
+  Amulet a raid quest, Proving Grounds (Alterac Valley) and Concerted Efforts
+  PvP quests, The Lunar Festival an event quest. `seen`: established players
+  were offered it (`data/recorded/seen.json` `trusted`, docs/forge/learn.md);
+  the data's `unseen` mark is kept only while no counted player was. `money`
+  and `rep` (`[[faction, value], ...]`) come from the web lists only (4,137 of
+  6,196 quests), absent when the lists lack the quest. The pack writes them
+  as upper-case fields an older reader skips: `K<c|p|d|r|g|v|e|y>` (none for
+  solo), `Z<area>,<uiMap>`, `S`, `M<copper>`, `R<faction>,<value>,...`.
 
 - Parity (`tools/lib/codex/parity.js`): a release build compares itself,
   entity by entity, with the last `--local-extras` build in
