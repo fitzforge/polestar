@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
 const files = [
-	'Core/Init.lua', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua',
+	'Core/Init.lua', 'Nav/WorldTrail.lua', '../Polestar_GroundTrail/Looks.lua', 'Maps/RouteSparkle.lua',
 	'../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua',
 ];
 

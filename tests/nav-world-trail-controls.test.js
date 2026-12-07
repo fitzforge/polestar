@@ -7,7 +7,7 @@ const { runAddon } = require('./helpers/lua');
 
 const files = [
 	'Core/Init.lua',
-	'Nav/WorldTrail.lua',
+	'Nav/WorldTrail.lua', '../Polestar_GroundTrail/Looks.lua',
 	'Maps/RouteSparkle.lua',
 	'../Polestar_GroundTrail/Math.lua',
 	'../Polestar_GroundTrail/Terrain.lua',

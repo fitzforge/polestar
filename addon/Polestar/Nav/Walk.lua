@@ -1816,39 +1816,6 @@ function Walk.trail.rebind()
 	if to and to.c == gc and to.wx == gx and to.wy == gy then T.walk = leg end
 end
 
--- The snapshot of the taken leg (Walk.WorldTrail), copied from the decoder's
--- reused arrays the first time the ground trail asks for it: the step's leg
--- decoded again where the decoder has gone on to another since. nil when the
--- leg is not the one taken any more.
-function Walk.trail.snapshot()
-	local T = Walk.trail
-	local leg = Nav.BakedLeg and Nav.BakedLeg(T.step)
-	local n = leg and leg.n
-	if not (n and n >= 2 and leg.c == T.c and leg.guide == T.guideId and T.bk < n) then return nil end
-	local xs, ys, zs, bk, bt = leg.xs, leg.ys, leg.zs, T.bk, T.bt
-	-- Distances use the untrimmed decoded XY origin, NOT BakedLeg.left (3D).
-	-- Strip alignment in this domain is approximate: the producer sampled
-	-- before quantizing XY; the separate tail is unsampled.
-	local s = { c = leg.c, guide = leg.guide, step = leg.step, id = leg.id,
-		generation = T.generation, n = n, m = leg.m, stripYd = Nav.BAKED_STRIP_YD,
-		xs = {}, ys = {}, zs = {}, cls = {}, floor = {}, strip = {}, distances = {},
-		trimSegment = bk, trimT = bt, tail = leg.left[n], goalX = T.goalX, goalY = T.goalY,
-		target = { map = T.tMap, x = T.tX, y = T.tY, f = T.tF, z = T.tZ, stepIndex = T.tStep, goalIndex = T.tGoal } }
-	local distance = 0
-	for i = 1, n do
-		s.xs[i], s.ys[i], s.zs[i] = xs[i], ys[i], zs[i]
-		if i > 1 then
-			local dx, dy = xs[i] - xs[i - 1], ys[i] - ys[i - 1]
-			distance = distance + sqrt(dx * dx + dy * dy)
-		end
-		s.distances[i] = distance
-		if i < n then s.cls[i], s.floor[i] = leg.cls[i], leg.floor[i] end
-	end
-	for i = 1, leg.m do s.strip[i] = leg.strip[i] end
-	s.trimOffset = s.distances[bk] + (s.distances[bk + 1] - s.distances[bk]) * bt
-	return s
-end
-
 function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checkedOnly)
 	local P = engine()
 	if P and P.SurfacesAt and pc then track(P, pc, px, py) end
@@ -2145,7 +2112,7 @@ end
 -- (cumulative untrimmed XY yards), trimSegment/trimT/trimOffset, tail, goalX/Y;
 -- target = copied {map, x, y, f, z, stepIndex, goalIndex}. Identity is also
 -- bound privately to the accepted guide, target and current walk objects.
--- It is copied on the first call after the leg was taken (Walk.trail.snapshot:
+-- It is copied on the first call after the leg was taken (WorldTrail.Render.Snapshot, in Polestar_GroundTrail:
 -- the step's leg decoded again if the decoder has moved on), so the arrow's
 -- walk pays nothing for it while the ground trail is off.
 -- A replacement ordinary walk is rebound only by fresh native Aim progress
@@ -2177,7 +2144,9 @@ function Walk.WorldTrail()
 	if not T.at or GetTime() - T.at > FRESH or fstate.off == nil or fstate.idx > count then return nil end
 	local s = T.baked
 	if not s then
-		s = T.snapshot()
+		-- The copy is the ground trail's to make (Polestar_GroundTrail/Render.lua, loaded with it).
+		local R = ns.WorldTrail and ns.WorldTrail.Render
+		s = R and R.Snapshot and R.Snapshot(T)
 		if not s then
 			T.taken = false
 			return nil

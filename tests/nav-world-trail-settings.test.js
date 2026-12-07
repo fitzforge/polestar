@@ -10,7 +10,7 @@ function run(script, saved = 'PolestarDB = nil', before = '') {
 	// Allow the first RED to report the missing feature, not a missing-file error.
 	const adapter = 'Nav/WorldTrail.lua';
 	const files = ['Core/Init.lua', 'Core/Commands.lua'];
-	if (fs.existsSync(path.join(ROOT, 'addon/Polestar', adapter))) files.push(adapter);
+	if (fs.existsSync(path.join(ROOT, 'addon/Polestar', adapter))) files.push(adapter, '../Polestar_GroundTrail/Looks.lua');
 	return runAddon({
 		addons: [{ name: 'Polestar', files }],
 		before,

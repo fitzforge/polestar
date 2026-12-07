@@ -2464,3 +2464,36 @@ function Render.ProbeLine()
 		tostring(p.pinRule), pins, n(p.zoom), n(p.fov), n(p.scaleUsed), p.scale and (" (%s by the pin's marker)"):format(n(p.scale)) or "",
 		tostring(p.heightSource), route, p.why and "not drawn: " .. tostring(p.why) or "drawn")
 end
+
+-- The snapshot of the baked leg the arrow took (T: Nav/Walk.lua's Walk.trail; Walk.WorldTrail asks for it the
+-- first time after the leg was taken), copied from the decoder's reused arrays: the step's leg decoded again
+-- where the decoder has gone on to another since. nil when the leg is not the one taken any more. It is here,
+-- loaded with the trail, so the arrow carries none of it while the trail is off.
+function Render.Snapshot(T)
+	local Nav = ns.Nav
+	local leg = Nav.BakedLeg and Nav.BakedLeg(T.step)
+	local n = leg and leg.n
+	if not (n and n >= 2 and leg.c == T.c and leg.guide == T.guideId and T.bk < n) then return nil end
+	local xs, ys, zs, bk, bt = leg.xs, leg.ys, leg.zs, T.bk, T.bt
+	-- Distances use the untrimmed decoded XY origin, NOT BakedLeg.left (3D).
+	-- Strip alignment in this domain is approximate: the producer sampled
+	-- before quantizing XY; the separate tail is unsampled.
+	local s = { c = leg.c, guide = leg.guide, step = leg.step, id = leg.id,
+		generation = T.generation, n = n, m = leg.m, stripYd = Nav.BAKED_STRIP_YD,
+		xs = {}, ys = {}, zs = {}, cls = {}, floor = {}, strip = {}, distances = {},
+		trimSegment = bk, trimT = bt, tail = leg.left[n], goalX = T.goalX, goalY = T.goalY,
+		target = { map = T.tMap, x = T.tX, y = T.tY, f = T.tF, z = T.tZ, stepIndex = T.tStep, goalIndex = T.tGoal } }
+	local distance = 0
+	for i = 1, n do
+		s.xs[i], s.ys[i], s.zs[i] = xs[i], ys[i], zs[i]
+		if i > 1 then
+			local dx, dy = xs[i] - xs[i - 1], ys[i] - ys[i - 1]
+			distance = distance + math.sqrt(dx * dx + dy * dy)
+		end
+		s.distances[i] = distance
+		if i < n then s.cls[i], s.floor[i] = leg.cls[i], leg.floor[i] end
+	end
+	for i = 1, leg.m do s.strip[i] = leg.strip[i] end
+	s.trimOffset = s.distances[bk] + (s.distances[bk + 1] - s.distances[bk]) * bt
+	return s
+end

@@ -8,7 +8,7 @@ const { runAddon } = require('./helpers/lua');
 test('unmeasured first-person view omits the estimate and zooming out immediately restores it', () => {
  const [out] = runAddon({
   stubs: ['stub_world_trail.lua'],
-  addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/WorldTrail.lua',
+  addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/WorldTrail.lua', '../Polestar_GroundTrail/Looks.lua',
    'Maps/RouteSparkle.lua', '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'] }],
   script: `
 local W=stub.worldTrail
@@ -43,7 +43,7 @@ emit(out)
 test('a third-person view turned skyward with the marker off screen hides the trail until it is measured again', () => {
  const [out] = runAddon({
   stubs: ['stub_world_trail.lua'],
-  addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/WorldTrail.lua',
+  addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/WorldTrail.lua', '../Polestar_GroundTrail/Looks.lua',
    'Maps/RouteSparkle.lua', '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'] }],
   script: `
 local W=stub.worldTrail

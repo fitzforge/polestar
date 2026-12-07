@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { runAddon } = require('./helpers/lua');
-const files = ['Core/Init.lua', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua',
+const files = ['Core/Init.lua', 'Nav/WorldTrail.lua', '../Polestar_GroundTrail/Looks.lua', 'Maps/RouteSparkle.lua',
  '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'];
 const recording = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'world-trail', 'pinned-marker-wowf-1.60.1.json'), 'utf8'));
 

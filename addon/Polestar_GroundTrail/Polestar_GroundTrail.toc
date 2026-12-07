@@ -28,6 +28,7 @@
 ## X-License: GPL-3.0-only
 ## X-Website: https://github.com/fitzforge/polestar
 
+Looks.lua
 Math.lua
 Terrain.lua
 Render.lua

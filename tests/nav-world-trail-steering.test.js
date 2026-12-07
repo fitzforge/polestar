@@ -14,7 +14,7 @@ for (const [name, setup] of Object.entries(cases)) {
   const [out] = runAddon({
    stubs: ['stub_world_trail.lua'],
    addons: [{ name: 'Polestar', files: [
-    'Core/Init.lua', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua',
+    'Core/Init.lua', 'Nav/WorldTrail.lua', '../Polestar_GroundTrail/Looks.lua', 'Maps/RouteSparkle.lua',
     '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua',
    ] }],
    script: `

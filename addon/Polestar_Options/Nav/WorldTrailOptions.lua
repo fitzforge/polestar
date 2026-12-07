@@ -28,7 +28,10 @@ local function register(section, controls, extra)
 end
 
 local function ready() return ns.WorldTrail ~= nil end
-local function off() return not (ready() and ns.WorldTrail.Settings().enabled) end
+-- The looks (WorldTrail.LOOKS, CurrentLook, ApplyPreset, SaveLook) are in Polestar_GroundTrail, loaded on
+-- demand: the rows that need them load it (WorldTrail.Load), so it comes with this page, not at login.
+local function looks() return ready() and ns.WorldTrail.Load() and ns.WorldTrail.CurrentLook ~= nil end
+local function off() return not ns.Get("nav.worldTrail") end
 -- The trail may not set the game's waypoint: nothing reads the camera's angle for it.
 local function blind() return ready() and not ns.Get("nav.worldTrailWaypoint") end
 local function percent(v) return math.floor(v * 100 + 0.5) .. "%" end
@@ -47,7 +50,7 @@ end
 -- look back.
 local function lookChoices()
 	local out = {}
-	if not ready() then return out end
+	if not looks() then return out end
 	local T = ns.WorldTrail
 	for i, name in ipairs(T.LOOKS) do out[i] = { value = name, label = T.LOOK_INFO[name].label } end
 	if not noLook() then out[#out + 1] = { value = "mine", label = L["Your saved look"] } end
@@ -58,10 +61,10 @@ end
 register(L["Ground trail"], {
 	{ kind = "toggle", key = "nav.worldTrailWaypoint", label = L["Use the game's waypoint for the trail"], disabled = off, wide = true,
 		search = "map pin, waypoint, camera, tilt, angle, marker, beta",
-		help = L["The game does not tell an addon how the camera is tilted, so Polestar sets the game's waypoint where the route leads and reads the angle from its marker. While the trail is on, that marker takes the place of the game's quest marker and of a map pin of your own, and quests you accept are not tracked by the game. Switched off, the trail is drawn short once you have moved the camera. On by default."] },
+		help = L["The game does not tell an addon how the camera is tilted, so Polestar sets the game's waypoint where the route leads and reads the angle from its marker. While the trail is on, that marker takes the place of the game's quest marker (the quest is tracked again when the trail goes off), and quests you accept meanwhile are not tracked by the game. A map pin of your own or another addon's is never replaced: the trail is drawn short instead. Switched off, the trail is drawn short once you have moved the camera. On by default."] },
 	{ kind = "dropdown", label = L["Look"], disabled = off, choices = lookChoices,
-		get = function() return ns.WorldTrail.CurrentLook() end,
-		set = function(name) ns.WorldTrail.ApplyPreset(name or ns.WorldTrail.LOOKS[1]) end,
+		get = function() return looks() and ns.WorldTrail.CurrentLook() or nil end,
+		set = function(name) if looks() then ns.WorldTrail.ApplyPreset(name or ns.WorldTrail.LOOKS[1]) end end,
 		search = "preset, style, theme, stardust, breadcrumbs, whisper, ribbon, lantern, witcher, fairy, fel",
 		help = L["A ready-made look in one click. It sets the shape and sparkles below, which stay yours to tune, and never turns the trail on. Right-click for the default look."] },
 	{ kind = "toggle", key = "nav.worldTrailIndoors", label = L["Show indoors"], disabled = off,
@@ -129,12 +132,13 @@ register(L["Sparkles"], {
 })
 
 register(L["Looks"], {
-	{ kind = "button", button = L["Save"], label = L["Save custom look"], needs = ready, onClick = function() ns.WorldTrail.SaveLook() end,
+	{ kind = "button", button = L["Save"], label = L["Save custom look"], needs = ready, onClick = function() if looks() then ns.WorldTrail.SaveLook() end end,
 		search = "save, custom look, my look, preset",
 		help = L["Save the current sparkle appearance and trail shape as your own look; Look then lists it as Your saved look. Enable, indoor visibility, Fit to view and the sprite ceiling stay independent."] },
 	{ kind = "button", button = L["Show"], label = L["Introduction"],
 		search = "introduction, intro, what is the ground trail, tour",
-		needs = function() return ready() and ns.Data ~= nil and ns.Data.Installed(ns.WorldTrail.ADDON) end,
+		-- (Its folder missing, the press says so once: WorldTrail.Load.)
+		needs = ready,
 		onClick = function() ns.Fire("SHOW_TRAIL_INTRO") end,
 		help = L["What the ground trail is, with its switch and four looks to try, each previewed."] },
 	{ kind = "button", button = L["Reset"], label = L["Reset ground trail"], icon = "reset", needs = ready, confirm = true,

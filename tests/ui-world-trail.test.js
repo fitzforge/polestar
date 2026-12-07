@@ -7,7 +7,7 @@ const { runAddon } = require('./helpers/lua');
 function run(script, saved) {
 	return runAddon({
 		stubs: ['stub_ui.lua'],
-		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/WorldTrail.lua', 'UI/UI.xml'] }],
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua', 'UI/UI.xml'] }],
 		saved: saved && { Polestar: saved },
 		script: `uistub.install()\nstub.login()\nPolestar.UI.LoadOptions()\nlocal UI, O = Polestar.UI, Polestar.UI.Options\n${script}`,
 	}).emitted;

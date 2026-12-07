@@ -19,7 +19,7 @@ Polestar_NavEngine={
  Cancel=function(j) j.cancelled=true end,
  Busy=function() return false end, Available=function() return true end,
 }`,
-  addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml',
+  addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml', '../Polestar_GroundTrail/Looks.lua',
    'Maps/RouteSparkle.lua', '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'] }],
   login: true,
   script: `

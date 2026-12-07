@@ -20,7 +20,8 @@ Polestar_NavEngine = {
  Busy = function() return false end,
  Available = function() return true end,
 }`,
-		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }],
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml', 'Maps/RouteSparkle.lua', '../Polestar_GroundTrail/Looks.lua',
+			'../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'] }],
 		login: true,
 		script: `
 local N, nav = Polestar.Nav, stub.nav
@@ -144,7 +145,7 @@ emit(r)`);
 test('getter gates handoff, continent, inactive states and unsupported current walks without work', () => {
 	const [r] = run(`
 start()
--- The first call copies the taken leg (Walk.trail.snapshot); from then on the getter does no work.
+-- The first call copies the taken leg (WorldTrail.Render.Snapshot); from then on the getter does no work.
 assert(W.WorldTrail(), "accepted baked walk has provenance")
 local r = {}
 local legs, ci = N.GetRoute()

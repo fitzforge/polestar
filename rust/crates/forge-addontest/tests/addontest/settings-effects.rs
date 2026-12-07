@@ -393,6 +393,7 @@ fn env(name: &str) -> Env {
 					"Core/Init.lua",
 					"Theme/Theme.xml",
 					"Nav/WorldTrail.lua",
+					"../Polestar_GroundTrail/Looks.lua",
 					"Maps/RouteSparkle.lua",
 					"../Polestar_GroundTrail/Math.lua",
 					"../Polestar_GroundTrail/Terrain.lua",
@@ -404,7 +405,7 @@ fn env(name: &str) -> Env {
 			prelude: "stub.worldTrail.install()\nstub.login()\nstub.advance(2.1)\n".into(),
 		},
 		// The UI with the ground trail's settings, for the trail's introduction window (ui-world-trail-intro.test.js).
-		"trailui" => Env { addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/WorldTrail.lua", "UI/UI.xml"])], ..env("ui") },
+		"trailui" => Env { addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/WorldTrail.lua", "Maps/RouteSparkle.lua", "UI/UI.xml"])], ..env("ui") },
 		// The UI stub, its own login, then the settings window's addon (ui-look-theme.rs); the game menu (Esc)
 		// exists before Polestar loads, as in the client (ui-game-menu.rs).
 		"ui" => Env {
