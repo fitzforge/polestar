@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/collectibles/mounts/neutral/swift-galestrider (forever/collectibles/mounts/neutral/swift-galestrider.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -31,19 +32,30 @@ return {
 	-- Step 4: Journeyman Riding with Genn Fairweather
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
 	["Journeyman {skill:762} with {npc:265756}"] = "{npc:265756}'dan Journeyman {skill:762}",
-	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g; Blizzard says it comes with a mount. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Skyborne'lar Journeyman {skill:762}'i 1.000 altın karşılığında doğrudan {npc:265756}'ın kendisinden öğrenir; Blizzard'a göre yanında bir binek de geliyor. {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınında durur.",
+	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {area:17684} Fairweather Stables · {area:16638} Valanaar
+	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g. Take his quest, {quest:99203}, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}, binicilik eğitmeni",
 
-	-- Step 5: Galestrider Riding for other races
+	-- Step 5: Your free Swift Galestrider
+	["Your free Swift Galestrider"] = "",
+	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
+	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "",
+	["talk to each armored Galestrider at the stables"] = "",
+	["pick your Swift Galestrider"] = "",
+
+	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
 	["{spell:1285849} for other races"] = "Diğer ırklar için {spell:1285849}",
 	-- {spell:1285849} Galestrider Riding · {skill:762} Riding · {npc:265756} Genn Fairweather
 	["Any race can buy Galestriders, but riding one also takes {spell:1285849}, which only the Skyborne get with {skill:762}. Other races can learn it too, but how is not known yet: in Classic another race's riding needed Exalted with its home faction, here the High Order (Alliance) or the Windshapers (Horde). Ask {npc:265756} before you buy."] = "Her ırk Galestrider satın alabilir, ama birine binmek için ayrıca {spell:1285849} gerekir; bunu {skill:762} ile birlikte yalnızca Skyborne'lar alır. Diğer ırklar da öğrenebilir, ama nasıl olduğu henüz bilinmiyor: Classic'te başka bir ırkın binicilik becerisi için o ırkın ana fraksiyonunda Exalted olmak gerekiyordu; burada bu High Order (Alliance) ya da Windshapers (Horde) olur. Satın almadan önce {npc:265756}'a sor.",
 
-	-- Step 6: Genn Fairweather
+	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one."] = "{npc:265756}, adanın liman kasabası {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınındadır. Forever istemcisi her Swift Galestrider'ı 200 altın olarak gösteriyor; birini seç.",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g."] = "",
 	["200g"] = "200g",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g; Blizzard says it comes with a mount. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Skyborne'lar Journeyman {skill:762}'i 1.000 altın karşılığında doğrudan {npc:265756}'ın kendisinden öğrenir; Blizzard'a göre yanında bir binek de geliyor. {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınında durur.",
+	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one."] = "{npc:265756}, adanın liman kasabası {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınındadır. Forever istemcisi her Swift Galestrider'ı 200 altın olarak gösteriyor; birini seç.",
 }

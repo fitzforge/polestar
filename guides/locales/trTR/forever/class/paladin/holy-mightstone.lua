@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/class/paladin/holy-mightstone (forever/class/paladin/holy-mightstone.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -60,6 +61,5 @@ return {
 
 	-- Step 9: Forging the Mightstone
 	-- {area:3197} Chillwind Camp · {item:20620} Holy Mightstone · {item:20505} Chivalrous Signet · {item:20504} Lightforged Blade · {item:20512} Sanctified Orb · {area:2279} Stratholme · {area:2057} Scholomance
-	-- was: ["Back to Ashlam in {area:3197}: he forges the {item:20620}. Look at the reward window before you hand in: Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. Use the stone before a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "Zurück zu Ashlam im {area:3197}: Er schmiedet {item:20620}. Sieh dir das Belohnungsfenster an, bevor du abgibst: Classic bot außerdem {item:20505}, {item:20504} oder {item:20512}, und die Hinweise von Forever sagen, dass diese Auswahl entfallen könnte. Benutze den Stein vor einem Kampf gegen Untote ({area:2279}, {area:2057}): Er hält zehn Minuten und ist nach einem Einsatz weg."
 	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "{area:3197} kampında Ashlam'a dön: {item:20620} taşını o döver. Classic'te {item:20505}, {item:20504} ya da {item:20512} de seçenek olarak sunuluyordu ve Forever'ın notlarına göre bu seçim kaldırılmış olabilir. Taş, undead'lere karşı bir savaş içindir ({area:2279}, {area:2057}): on dakika sürer ve tek kullanımdan sonra biter.",
 }

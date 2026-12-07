@@ -1,15 +1,15 @@
 -- Turkish (trTR): the guide forever/class/hunter/taming-the-beast-horde (forever/class/hunter/taming-the-beast-horde.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
 	-- {quest:6061} Taming the Beast
 	["{quest:6061} (Horde)"] = "{quest:6061} (Horde)",
 	-- {item:15914} Taming Rod · {spell:1515} Tame Beast · {spell:5149} Beast Training
-	-- was: ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "Dein eigener Begleiter mit Stufe 10: Drei Übungszähmungen mit {item:15908} bringen dir {spell:1515} bei, dann {spell:5149}."
 	["Your own pet at 10: three practice tames with a {item:15914} teach {spell:1515}, then {spell:5149}."] = "10. seviyede kendi pet'in: bir {item:15914} ile yapılan üç alıştırma evcilleştirmesi sana {spell:1515}, ardından {spell:5149} öğretir.",
 
 	-- Step 1: Thotar in Razor Hill

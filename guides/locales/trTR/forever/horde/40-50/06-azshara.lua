@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/horde/40-50/06-azshara (forever/horde/40-50/06-azshara.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -215,7 +216,6 @@ return {
 
 	-- Step 53: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
-	-- was: ["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests. Clear the harpies around her first."] = "{npc:8075} (Stufe 50, Elite) sitzt auf der Klippe direkt nördlich der Harpyiennester. Räume zuerst die Harpyien um sie herum auf."
 	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075} (50. seviye, elit), harpy yuvalarının hemen kuzeyindeki uçurumda, çevresindeki harpy'lerle birlikte tüneklemiş.",
 
 	-- Step 54: Rage Scar yetis

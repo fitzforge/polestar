@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/horde/tauren/01-mulgore (forever/horde/tauren/01-mulgore.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Step 1: Camp Narache
@@ -87,7 +88,6 @@ return {
 
 	-- Step 15: Kaga Wildhoof
 	-- {npc:265810} Kaga Wildhoof · {area:222} Bloodhoof Village · {area:220} Red Cloud Mesa · {spell:1229451} Boosted Rest · {zone:1456} Thunder Bluff · {zone:1413} Barrens
-	-- was: ["Follow the road north out of {area:220}. {npc:265810} waits on the road just south of {area:222}; /sit by her campfire until you get {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "Folge der Straße nach Norden aus {area:220} hinaus. {npc:265810} wartet an der Straße direkt südlich von {area:222}; /sit an ihrem Lagerfeuer, bis du {spell:1229451} bekommst. Mit einem erlernten Beruf bietet Kaga auch dessen Camping 101 an, das sein Lehrer annimmt: im Dorf der Bluthufe, beim Stopp in {zone:1456} oder im Westen von {zone:1413} für Ingenieurskunst."
 	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "{npc:265810}, {area:220}'dan kuzeye çıkan yolda, {area:222}'in hemen güneyinde bekler; kamp ateşinin yanında oturmak {spell:1229451} verir. Bir meslek öğrendiysen Kaga o mesleğin Camping 101 görevini de verir; görevi o mesleğin eğitmeni alır: Bloodhoof'ta, {zone:1456} durağında ya da Engineering için batı {zone:1413} bölgesinde.",
 	-- {spell:1229451} Boosted Rest
 	["/sit by Kaga's campfire until you get {spell:1229451}"] = "{spell:1229451} alana kadar Kaga'nın kamp ateşinin yanında /sit yap",

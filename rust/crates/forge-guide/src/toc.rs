@@ -7,12 +7,12 @@
 //! and the names of people and projects are kept as they are).
 //!
 //!   toc_lines(addon) -> ["## Title-deDE: ...", "## Notes-deDE: ...", ...]
-//!     for every locale (LOCALE_CODES order). addon: the folder name;
+//!     for every client locale (CLIENT_LOCALE_CODES order). addon: the folder name;
 //!     the language folders Polestar_<locale> name their own language.
 
-use crate::locales::LOCALE_CODES;
+use crate::locales::CLIENT_LOCALE_CODES;
 
-/// Every Polestar addon with fixed AddOns-list texts: (addon, titles, notes), each in LOCALE_CODES order.
+/// Every Polestar addon with fixed AddOns-list texts: (addon, titles, notes), each in CLIENT_LOCALE_CODES order.
 static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 	(
 		"Polestar",
@@ -292,7 +292,7 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 	),
 ];
 
-/// The per-language folders: (prefix, [(title, notes)] in LOCALE_CODES order), %1 the locale code, %2 the
+/// The per-language folders: (prefix, [(title, notes)] in CLIENT_LOCALE_CODES order), %1 the locale code, %2 the
 /// folder's language in this language. Polestar_<locale> holds our guides' texts and the game's names in
 /// that language (`language_addon`).
 static PER_LANGUAGE: &[(&str, [(&str, &str); 9])] = &[(
@@ -339,15 +339,18 @@ pub const LANGUAGE_FILES: [&str; 4] = [INTERFACE_FILE, "Names.lua", "Subzones.lu
 
 /// <Polestar_<locale>>.toc, written whole and alike by `forge guide compile` (Texts.lua), `forge data
 /// names` (Names.lua) and `forge data subzones` (Subzones.lua), so any may run first. `version`: the
-/// release's.
+/// release's. A language with no game client (trTR) has no names or subzones: its folder holds the
+/// interface strings and the guide texts, and the Language setting loads it.
 pub fn language_toc(locale: &str, iface: &str, version: &str) -> String {
 	let language = crate::locales::language(locale);
+	let client = crate::locales::locale(locale).is_some_and(|l| l.client);
 	let name = language_addon(locale);
-	let mut lines = vec![
-		format!("## Interface: {iface}"),
-		format!("## Title: Polestar - {language}"),
-		format!("## Notes: Guide texts and the game's names (quests, NPCs, objects, items, instances and more) in {language} for Polestar. Loaded on demand on a {language} client."),
-	];
+	let mut lines = vec![format!("## Interface: {iface}"), format!("## Title: Polestar - {language}")];
+	lines.push(if client {
+		format!("## Notes: Guide texts and the game's names (quests, NPCs, objects, items, instances and more) in {language} for Polestar. Loaded on demand on a {language} client.")
+	} else {
+		format!("## Notes: Interface and guide texts in {language} for Polestar. There is no {language} game client: chosen with Polestar's Language setting, the game's names stay the client's.")
+	});
 	lines.extend(toc_lines(&name));
 	lines.extend([
 		"## Author: Polestar".to_string(),
@@ -359,14 +362,22 @@ pub fn language_toc(locale: &str, iface: &str, version: &str) -> String {
 		"## X-Polestar-Texts: guides".into(),
 		format!("## X-Polestar-Locale: {locale}"),
 		"## X-License: GPL-3.0-only".into(),
-		format!("# {} (Texts.lua), `forge data names` (Names.lua) and `forge data subzones` (Subzones.lua). Do not edit: rebuild with those commands.", crate::format::GENERATED_MARKER),
+		if client {
+			format!("# {} (Texts.lua), `forge data names` (Names.lua) and `forge data subzones` (Subzones.lua). Do not edit: rebuild with those commands.", crate::format::GENERATED_MARKER)
+		} else {
+			format!("# {} (Texts.lua). Do not edit: rebuild with that command.", crate::format::GENERATED_MARKER)
+		},
 		String::new(),
 	]);
-	lines.extend(LANGUAGE_FILES.map(String::from));
+	if client {
+		lines.extend(LANGUAGE_FILES.map(String::from));
+	} else {
+		lines.extend([INTERFACE_FILE.to_string(), "Texts.lua".to_string()]);
+	}
 	format!("{}\n", lines.join("\n"))
 }
 
-/// Each language's name in each language: LANGUAGE_NAMES[in][of], both in LOCALE_CODES order.
+/// Each language's name in each language: LANGUAGE_NAMES[in][of], both in CLIENT_LOCALE_CODES order.
 static LANGUAGE_NAMES: [[&str; 9]; 9] = [
 	["Deutsch", "Spanisch (Spanien)", "Spanisch (Lateinamerika)", "Französisch", "Koreanisch", "Portugiesisch (Brasilien)", "Russisch", "Chinesisch (vereinfacht)", "Chinesisch (traditionell)"],
 	["alemán", "español (España)", "español (Latinoamérica)", "francés", "coreano", "portugués (Brasil)", "ruso", "chino (simplificado)", "chino (tradicional)"],
@@ -384,16 +395,16 @@ pub fn toc_addons() -> Vec<&'static str> {
 	TEXT.iter().map(|t| t.0).collect()
 }
 
-/// addon -> [(locale, title, notes)] in LOCALE_CODES order.
+/// addon -> [(locale, title, notes)] in CLIENT_LOCALE_CODES order.
 pub fn toc_text(addon: &str) -> Result<Vec<(&'static str, String, String)>, String> {
 	if let Some((_, titles, notes)) = TEXT.iter().find(|t| t.0 == addon) {
-		return Ok(LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, titles[i].to_string(), notes[i].to_string())).collect());
+		return Ok(CLIENT_LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, titles[i].to_string(), notes[i].to_string())).collect());
 	}
 	for (prefix, templates) in PER_LANGUAGE {
 		let Some(pack) = addon.strip_prefix(prefix) else { continue };
-		let Some(pi) = LOCALE_CODES.iter().position(|l| *l == pack) else { break };
+		let Some(pi) = CLIENT_LOCALE_CODES.iter().position(|l| *l == pack) else { break };
 		let fill = |s: &str, li: usize| s.replacen("%1", pack, 1).replacen("%2", LANGUAGE_NAMES[li][pi], 1);
-		return Ok(LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, fill(templates[i].0, i), fill(templates[i].1, i))).collect());
+		return Ok(CLIENT_LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, fill(templates[i].0, i), fill(templates[i].1, i))).collect());
 	}
 	Err(format!("no AddOns-list translations for {addon} (tools/lib/i18n/toc.js)"))
 }

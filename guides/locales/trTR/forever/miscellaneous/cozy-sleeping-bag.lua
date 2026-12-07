@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/miscellaneous/cozy-sleeping-bag (forever/miscellaneous/cozy-sleeping-bag.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -75,14 +76,12 @@ return {
 	-- Step 12: Out of the river
 	["Out of the river"] = "Nehirden çık",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Vorsicht: Vom Vorsprung des Damms landest du im Fluss darunter, im {zone:1437}. Klettere lange vor dem Wasserfall bei etwa 65,77 an seinem Westufer heraus: Der Sturz ist tödlich. Geh dann nach Nordwesten zur Straße und folge ihr nach Norden über {area:880} nach Arathi, oder benutze deinen Ruhestein, wenn er in {area:272} gebunden ist."
 	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "Dikkat: barajın çıkıntısından inince altındaki nehre, {zone:1437} bölgesine düşersin. Yaklaşık 65,77'deki şelaleden epey önce batı kıyısından çık: düşüş öldürür. Sonra kuzeybatıya, yola git ve yolu kuzeye, {area:880} üzerinden Arathi'ye kadar takip et.",
 	["West bank, before the waterfall"] = "Batı kıyısı, şelaleden önce",
 	["West bank"] = "Batı kıyısı",
 
 	-- Step 13: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Vorsicht: Vom Vorsprung des Damms landest du im Fluss darunter, im {zone:1437}. Klettere lange vor dem Wasserfall bei etwa 65,77 an seinem Westufer heraus: Der Sturz ist tödlich. Geh dann nach Nordwesten zur Straße und folge ihr nach Norden über {area:880} nach Arathi, oder benutze deinen Ruhestein, wenn er in {area:272} gebunden ist."
 	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "Dikkat: barajın çıkıntısından inince altındaki nehre, {zone:1437} bölgesine düşersin. Yaklaşık 65,77'deki şelaleden epey önce batı kıyısından çık: düşüş öldürür. Hearthstone'un henüz hazır değil: kuzeybatıya, yola git ve yolu kuzeye, {area:880} üzerinden Arathi'ye kadar takip et ya da hazır olunca Hearthstone ile {area:272}'e dön.",
 
 	-- Step 14: Thoradin's Wall

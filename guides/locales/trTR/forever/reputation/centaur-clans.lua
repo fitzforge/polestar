@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/reputation/centaur-clans (forever/reputation/centaur-clans.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -117,7 +118,6 @@ return {
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "Gelkis: {quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
-	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Aus den Questdaten: {npc:5397} gibt dir ihren Stab und {item:6071}. Füge sie zu {item:256061} zusammen, bring ihn zum Ritualplatz am Teich gleich östlich des Dorfes und brich den Fluch auf {item:255945}. Dann wieder nach Osten zu {npc:253177}."
 	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Görev verisine göre: {npc:5397} sana asasını ve bir {item:6071} verir. Bunları birleştirip {item:258661} yap, köyün hemen doğusundaki göletin yanındaki ritüel alanına götür ve {item:255945} üzerindeki laneti kaldır. Sonra yine doğuya, {npc:253177}'a git.",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "{item:255945} lanetini göletin yanında kaldır",

@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/alliance/40-50/04-tanaris (forever/alliance/40-50/04-tanaris.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Step 2: Mirage Raceway
@@ -82,7 +83,6 @@ return {
 	-- {area:979} Sandsorrow Watch
 	["The pool by {area:979}"] = "{area:979} yanındaki havuz",
 	-- {area:979} Sandsorrow Watch · {area:976} Gadgetzan
-	-- was: ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "Reite nach Nordwesten zum Trolllager der Sandfury bei der {area:979}. Benutze den {item:8584} am Rand des Teichs, um ihn anzuzapfen; die Trolle stehen dicht beieinander, also zieh zuerst den nächsten.\nVorsicht: Beim Anzapfen kommen Skarabäen (Stufe 44-47) aus dem Sand und greifen dich an: Zapf ihn an, geh dann von den Trollen weg und bekämpfe die Skarabäen einzeln."
 	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "Havuz, {area:976}'ın kuzeybatısında, {area:979}'taki Sandfury troll kampındadır; troll'ler yakın durur, o yüzden önce en yakındakini çek.\nDikkat: havuzdan su almak kumun içinden Scarab'ları (seviye 44-47) çıkarır ve sana saldırırlar: suyu al, sonra troll'lerden uzaklaş ve Scarab'larla tek tek savaş.",
 	-- {item:8585} Tapped Dowsing Widget
 	["Gives the {item:8585}"] = "{item:8585} verir",

@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/reputation/orgrimmar (forever/reputation/orgrimmar.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -204,7 +205,6 @@ return {
 	-- Step 34: Around the Crossroads
 	["Around the Crossroads"] = "Crossroads çevresi",
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill · {npc:10668} Beaten Corpse · {area:378} Camp Taurajo
-	-- was: ["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south: right-click it. Raptors and plainstriders are everywhere."] = "Die Lager der Razormane und die Vorratskisten liegen nordöstlich der Stadt; {npc:267307}, ein Elite-Eber, sitzt tief in der Höhle von {area:1699} dort. Die Witchwing-Harpyien nisten weit im Nordwesten. Die {npc:10668} liegt nordöstlich von {area:378}, im Süden: Klick sie mit rechts an. Raptoren und Plainstrider sind überall."
 	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "Razormane kampları ve erzak sandıkları kasabanın kuzeydoğusunda; elit bir domuz olan {npc:267307}, oradaki {area:1699} mağarasının derinlerinde oturuyor. Witchwing harpy'leri çok uzakta, kuzeybatıda yuva yapmış. {npc:10668}, güneyde, {area:378}'nun kuzeydoğusunda yatıyor. Raptor'lar ve plainstrider'lar her yerde.",
 	-- {npc:10668} Beaten Corpse
 	["{npc:10668}: right-click it"] = "{npc:10668}: sağ tıkla",

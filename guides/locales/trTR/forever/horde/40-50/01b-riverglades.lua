@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/horde/40-50/01b-riverglades (forever/horde/40-50/01b-riverglades.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -468,7 +469,6 @@ return {
 	-- Step 98: The ogre mine
 	["The ogre mine"] = "Ogre madeni",
 	-- plural, as words: Twilight Enforcers = {npc:256800} Twilight Enforcer
-	-- was: ["North of the camps the cult works ogre miners in a mine: talk five of them into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Nördlich der Lager lässt der Kult Ogerminenarbeiter in einer Mine schuften: Überrede fünf von ihnen, sich gegen ihre Herren zu erheben.\nVorsicht: Twilight-Vollstrecker (Elite, Stufe 45) laufen auf ihrem Weg durch die Lager am Mineneingang vorbei. Warte, bis einer vorbei ist, bevor du hineingehst."
 	["North of the camps the cult works ogre miners in a mine, and five of them can be talked into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Kampların kuzeyinde tarikat, ogre madencileri bir madende çalıştırıyor; bunlardan beşi efendilerine karşı ayaklanmaya ikna edilebilir.\nDikkat: Twilight Enforcer'lar (elit, 45. seviye) kamplar arasında giderken maden ağzının önünden geçiyor. İçeri girmeden önce birinin geçmesini bekle.",
 	-- plural, as words: Ogre Miners = {npc:260995} Ogre Miner
 	["recruit five Ogre Miners"] = "beş Ogre Miner'ı kendi tarafına kazan",

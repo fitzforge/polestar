@@ -204,8 +204,9 @@ Forever's by Cillian Berragan) and a travel planner, quest markers on the map,
 gear advice on tooltips, quest rewards and bags, a search for where any item, mount or pet comes from, a dungeon
 quest journal, rare alerts and the quality-of-life helpers a long leveling
 session needs. Its interface and its guides read in English, German, French,
-Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean and
-Chinese (simplified and traditional).
+Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean,
+Chinese (simplified and traditional) and Turkish (picked with
+`/polestar language trTR`: there is no Turkish game client).
 
 Every race plays its own starting zone (to about level 11 to 14, the Night
 Elves with Darkshore to 15, the Skyborne to about 15), then all the Horde

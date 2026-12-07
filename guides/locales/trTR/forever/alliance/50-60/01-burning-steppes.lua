@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/alliance/50-60/01-burning-steppes (forever/alliance/50-60/01-burning-steppes.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -192,50 +193,46 @@ return {
 	-- {npc:7363} Kum'isha the Collector
 	["{npc:7363} walks around here: look inside the circle on the map"] = "{npc:7363} burada dolaşıyor: haritadaki dairenin içine bak",
 
-	-- Step 40: Kum'isha the Collector
-	-- {zone:1419} Blasted Lands · {item:8244} Flawless Draenethyst Sphere
-	["A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too."] = "Bir {zone:1419} yaratığı {item:8244} düşürdü: Kum'isha onun karşılığını da verir.",
-
-	-- Step 41: Sergeant Danneth
+	-- Step 40: Sergeant Danneth
 	-- {area:1440} Serpent's Coil · {area:1438} Nethergarde Keep · {npc:7728} Kirith the Damned · {npc:7666} Archmage Allistarj
 	-- plural, as words: Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch · Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
 	["Ride east from Kum'isha's hill to the mouth of the {area:1440} caverns, due south of {area:1438}: Danneth hides just inside.\nCareful: Snickerfang Matriarchs (60) roam the ground between Kum'isha's hill and the caverns: watch for them on the ride and go round them, there and back.\nCareful: Shadowsworn Cultists, Thugs and Adepts (51-52) guard the caves, and the deeper chambers hold {npc:7728} (55, elite) and {npc:7666} (58, elite): stay near the mouth, pull one at a time, and lead Danneth straight out.\nWalk him out of the caves and north to {area:1438}: Connar takes him there."] = "Kum'isha'nın tepesinden doğuya, {area:1438}'in tam güneyindeki {area:1440} mağaralarının ağzına git: Danneth hemen girişte saklanıyor.\nDikkat: Snickerfang Matriarch'lar (60) Kum'isha'nın tepesi ile mağaralar arasında dolaşıyor: giderken ve dönerken onlara dikkat et ve etraflarından dolaş.\nDikkat: Mağaraları Shadowsworn Cultist, Thug ve Adept'ler (51-52) koruyor; daha derindeki odalarda {npc:7728} (55, elit) ve {npc:7666} (58, elit) var: ağza yakın kal, tek tek çek ve Danneth'i doğrudan dışarı çıkar.\nOnu mağaralardan çıkarıp kuzeye, {area:1438}'e götür: Connar onu orada teslim alır.",
 
-	-- Step 42: Nethergarde Keep
+	-- Step 41: Nethergarde Keep
 	-- {area:1438} Nethergarde Keep · {npc:3546} Bernie Heisten
 	["Back north into {area:1438}: Connar, then Danneth again once he is home. {npc:3546} takes his scales here too."] = "Kuzeye, {area:1438}'e geri dön: önce Connar, sonra eve vardığında yine Danneth. {npc:3546} istediği pulları da burada alır.",
 	-- {npc:34365} Orphan Matron Aria · {zone:1423} Eastern Plaguelands · {area:3197} Chillwind Camp
 	["For {npc:34365} in Alterac, on the Western & {zone:1423} guide's ride to {area:3197}: keep it"] = "Alterac'taki {npc:34365} için; Western & {zone:1423} rehberinde {area:3197}'e giderken uğranır: elinde tut",
 
-	-- Step 43: The bloodmages
+	-- Step 42: The bloodmages
 	["The bloodmages"] = "Bloodmage'ler",
 	-- {zone:1419} Blasted Lands
 	["Ride west out of the keep to the bloodmages' camp beside the road into the {zone:1419}."] = "Kaleden batıya, {zone:1419} bölgesine giden yolun kenarındaki bloodmage kampına git.",
 	["The bloodmages' second tier pays for the same parts with a buff item and no experience: skip it."] = "Bloodmage'lerin ikinci kademe görevleri aynı parçalar için XP vermeden yalnızca bir buff eşyası verir: atla.",
 
-	-- Step 44: To Ironforge
+	-- Step 43: To Ironforge
 	-- {zone:1455} Ironforge
 	["Hearth back to {zone:1455}'s inn."] = "Hearthstone ile {zone:1455} hanına dön.",
 
-	-- Step 45: Fly to Thelsamar
+	-- Step 44: Fly to Thelsamar
 	-- {area:144} Thelsamar
 	["Fly to {area:144}"] = "{area:144}'a uç",
 
-	-- Step 48: Fly to Ironforge
+	-- Step 47: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "{area:1537}'a uç",
 	-- {area:144} Thelsamar
 	["{area:144} flight master"] = "{area:144} uçuş ustası",
 
-	-- Step 50: Royal Historian Archesonus
+	-- Step 49: Royal Historian Archesonus
 	-- {object:171709} High Seat
 	["Archesonus stands beside King Magni in the {object:171709}: the relics you read in the Steppes are his."] = "Archesonus, {object:171709}'te King Magni'nin yanında duruyor: Steppes'te okuduğun kalıntılar onun görevi için.",
 
-	-- Step 51: Fly to Menethil Harbor
+	-- Step 50: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Fly to {area:150}"] = "{area:150}'a uç",
 
-	-- Step 53: Fly to Astranaar
+	-- Step 52: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "{area:415}'a uç",
 	-- {area:442} Auberdine · {area:415} Astranaar · {zone:1448} Felwood · {zone:1457} Darnassus
@@ -243,7 +240,7 @@ return {
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "{area:442} uçuş ustası",
 
-	-- Step 54: Into Azshara
+	-- Step 53: Into Azshara
 	-- {zone:1447} Azshara
 	["Into {zone:1447}"] = "{zone:1447}'ya giriş",
 	-- {area:415} Astranaar · {area:2358} Forest Song · {zone:1447} Azshara · {area:1235} Shadowsong Shrine
@@ -251,22 +248,22 @@ return {
 	-- {area:1235} Shadowsong Shrine
 	["East along the road to {area:1235}"] = "Yol boyunca doğuya, {area:1235}'a",
 
-	-- Step 55: Shadowsong Shrine
+	-- Step 54: Shadowsong Shrine
 	-- {zone:1447} Azshara · {area:3137} Talrendis Point
 	["The shrine lies in the south-west corner of {zone:1447}, south of {area:3137}."] = "Tapınak {zone:1447}'nın güneybatı köşesinde, {area:3137}'in güneyinde.",
 
-	-- Step 56: Talrendis Point
+	-- Step 55: Talrendis Point
 	-- {npc:239822} Commander Truesong · {npc:240482} Berdun Cliffbrew · {area:3137} Talrendis Point
 	["Just north-east of the shrine: {npc:239822} and {npc:240482} keep the Alliance camp at {area:3137}."] = "Tapınağın hemen kuzeydoğusunda: {npc:239822} ve {npc:240482}, {area:3137}'teki Alliance kampını yönetiyor.",
 
-	-- Step 57: Mosshoof Runners
+	-- Step 56: Mosshoof Runners
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["Mosshoof Runners"] = "Mosshoof Runners",
 	-- {area:3137} Talrendis Point
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["The Mosshoof Runners (45-47) graze the hills north of {area:3137}, on the way to the satyrs."] = "Mosshoof Runner'lar (45-47), satyr'lara giden yol üzerinde, {area:3137}'in kuzeyindeki tepelerde otluyor.",
 
-	-- Step 58: Azshara: kill these as you meet them
+	-- Step 57: Azshara: kill these as you meet them
 	-- {zone:1447} Azshara
 	["{zone:1447}: kill these as you meet them"] = "{zone:1447}: bunları karşına çıktıkça öldür",
 	-- {npc:222478} Sentinel Keldara Sunblade
@@ -274,12 +271,12 @@ return {
 	-- {npc:222478} Sentinel Keldara Sunblade
 	["{npc:222478}, in the camp"] = "{npc:222478}, kampta",
 
-	-- Step 59: The western shore
+	-- Step 58: The western shore
 	["The western shore"] = "Batı kıyısı",
 	-- plural, as words: Spitelash Warriors = {npc:6190} Spitelash Warrior
 	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the western shore north-east of the satyrs."] = "Spitelash Warrior'lar (46-47) ve Screamer'lar (47-48), satyr'ların kuzeydoğusundaki batı kıyısını tutuyor.",
 
-	-- Step 60: Talrendis Point
+	-- Step 59: Talrendis Point
 	-- {area:3137} Talrendis Point
 	["Back south-west to {area:3137}."] = "Güneybatıya, {area:3137}'e geri dön.",
 	-- {npc:239822} Commander Truesong · {quest:88809} Preserving Eldarath · {area:1221} Ruins of Eldarath
@@ -287,84 +284,87 @@ return {
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
 	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457}, on the {zone:1448} guide: keep it"] = "{npc:239822}: {quest:92345}, {zone:1448} rehberinde, {zone:1457}'taki {npc:4217} için: elinde tut",
 
-	-- Step 63: Ogtinc
+	-- Step 62: Ogtinc
 	-- {npc:8405} Ogtinc · {area:1224} Bear's Head
 	["Ride north-east from the shrine: {npc:8405} camps at the {area:1224}, in the hills above the road."] = "Tapınaktan kuzeydoğuya git: {npc:8405}, yolun yukarısındaki tepelerde, {area:1224}'de kamp kurmuş.",
 
-	-- Step 64: Sanath Lim-yo
+	-- Step 63: Sanath Lim-yo
 	-- {npc:8395} Sanath Lim-yo · {npc:8379} Archmage Xylem
 	["Get off your mount before you talk to {npc:8395}: he teleports you up to {npc:8379}'s tower on the cliff above his camp."] = "{npc:8395} ile konuşmadan önce bineğinden in: seni kampının yukarısındaki uçurumda bulunan {npc:8379}'in kulesine ışınlar.",
 
-	-- Step 65: Archmage Xylem
+	-- Step 64: Archmage Xylem
 	["The apprentice at the top of the tower sends you back down."] = "Kulenin tepesindeki çırak seni tekrar aşağı gönderir.",
 	-- {area:1220} Thalassian Base Camp · {npc:8420} Kim'jael
 	["The blood elves are at the {area:1220}, on the way to {npc:8420}"] = "Blood elf'ler, {npc:8420}'e giden yol üzerindeki {area:1220}'te",
 
-	-- Step 66: The Ruins of Eldarath
+	-- Step 65: The Ruins of Eldarath
 	-- {area:1221} Ruins of Eldarath
 	["The {area:1221}"] = "{area:1221}",
 	-- {area:1221} Ruins of Eldarath
 	["Spitelash naga guard the {area:1221}."] = "{area:1221}'ı Spitelash naga'ları korur.",
 
-	-- Step 67: Lord Sarthiss
+	-- Step 66: Lord Sarthiss
 	-- {npc:239939} Lord Sarthiss
 	-- plural, as words: Eldarath Relics = {item:280608} Eldarath Relic
 	["The Spitelash naga of these ruins drop Truesong's Eldarath Relics. {npc:239939} (52) stands in the ruins of Eldarath, south-west of the Myrmidons: pull him alone."] = "Bu harabelerdeki Spitelash nagaları Truesong'un istediği Eldarath Relic'leri düşürür. {npc:239939} (52), Eldarath harabelerinde, Myrmidon'ların güneybatısında duruyor: onu tek başına çek.",
 
-	-- Step 68: Ekkal
+	-- Step 67: Ekkal
 	-- {npc:235903} Ekkal · {npc:8420} Kim'jael
 	["{npc:235903} camps by the road north to {npc:8420}: his satyrs are in {npc:8420}'s camp."] = "{npc:235903}, {npc:8420}'e kuzeye giden yolun kenarında kamp kurmuş: istediği satyr'lar {npc:8420}'in kampında.",
 
-	-- Step 69: Mosshoof Coursers
+	-- Step 68: Mosshoof Coursers
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
 	["Mosshoof Coursers"] = "Mosshoof Coursers",
 	-- {area:1224} Bear's Head · {area:1219} Legashi Encampment
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
 	["The nearest Mosshoof Coursers graze the hills north-east of the {area:1224}, toward the {area:1219}; a larger herd roams the open ground to the south.\nCareful: the Mosshoof Coursers are 52-53: pull them one at a time from the herd's edge."] = "En yakın Mosshoof Courser'lar {area:1224}'in kuzeydoğusundaki tepelerde, {area:1219}'a doğru otluyor; daha büyük bir sürü güneydeki açık arazide dolaşıyor.\nDikkat: Mosshoof Courser'lar 52-53: onları sürünün kenarından tek tek çek.",
 
-	-- Step 72: Kim'jael
+	-- Step 71: Kim'jael
 	-- {npc:8420} Kim'jael · {area:1219} Legashi Encampment · {area:1220} Thalassian Base Camp · {npc:6647} Magister Hawkhelm · {npc:235903} Ekkal
 	-- plural, as words: Blood Elf Surveyors = {npc:6198} Blood Elf Surveyor · Legashi Soulstealers = {npc:236867} Legashi Soulstealer
 	["{npc:8420} camps at the {area:1219} in the north; his equipment lies all over the {area:1220} just south-east of him.\nCareful: the Blood Elf Surveyors are 51-52 and the Reclaimers 52-53, with {npc:6647} (53) among them: take the equipment from the camp's edge and pull the elves one at a time.\n{npc:235903}'s satyrs, rogues and hellcallers (51-53) are the Legashi around {npc:8420}'s camp; the Legashi Soulstealers, Hellraisers and Blackguards (53) further east are not part of it: stay west of them."] = "{npc:8420}, kuzeydeki {area:1219}'ta kamp kurmuş; ekipmanı hemen güneydoğusundaki {area:1220}'in her yerine dağılmış.\nDikkat: Blood Elf Surveyor'lar 51-52, Reclaimer'lar 52-53 ve aralarında {npc:6647} (53) var: ekipmanı kampın kenarından al ve elf'leri tek tek çek.\n{npc:235903}'ın istediği satyr, rogue ve hellcaller'lar (51-53), {npc:8420}'in kampının çevresindeki Legashi'lerdir; daha doğudaki Legashi Soulstealer, Hellraiser ve Blackguard'lar (53) bu göreve dahil değil: onların batısında kal.",
 	-- {item:20028} Glittering Dust
 	["{item:20028}, from the blood elf surveyors and reclaimers"] = "{item:20028}, blood elf surveyor ve reclaimer'lardan",
 
-	-- Step 75: Ekkal
+	-- Step 74: Ekkal
 	-- {npc:235903} Ekkal
 	["On the road back south, {npc:235903} takes the satyrs."] = "Güneye dönüş yolunda {npc:235903} satyr görevini teslim alır.",
 
-	-- Step 76: Rubbing: Rune of Sael'hai
+	-- Step 75: Rubbing: Rune of Sael'hai
 	-- {item:7972} Ichor of Undeath · {npc:7864} Lingering Highborne
 	["{item:7972}: the {npc:7864}, about 10%"] = "{item:7972}: {npc:7864}, yaklaşık %10",
 
-	-- Step 77: Sanath Lim-yo
+	-- Step 76: Sanath Lim-yo
 	-- {npc:8395} Sanath Lim-yo
 	["Ride back west to {npc:8395}'s camp and get off your mount: he teleports you up to Xylem again."] = "Batıya, {npc:8395}'nun kampına geri dön ve bineğinden in: seni yine Xylem'in yanına ışınlar.",
 
-	-- Step 79: The Temple of Zin-Malor
+	-- Step 78: The Temple of Zin-Malor
 	-- {area:1223} Temple of Zin-Malor
 	["The {area:1223}"] = "{area:1223}",
 	-- {area:1223} Temple of Zin-Malor · {npc:8395} Sanath Lim-yo
 	-- plural, as words: Spitelash Sirens = {npc:6195} Spitelash Siren
 	["The Spitelash Sirens wander the ruins and the beach around the {area:1223}, just south of {npc:8395}. Only the Sirens carry the coral, not the Screamers."] = "Spitelash Siren'ler, {npc:8395}'nun hemen güneyinde, {area:1223} çevresindeki harabelerde ve kumsalda dolaşıyor. Mercanı Screamer'lar değil, yalnızca Siren'ler taşır.",
 
-	-- Step 80: Sanath Lim-yo
+	-- Step 79: Sanath Lim-yo
 	-- {npc:8395} Sanath Lim-yo
 	["Back north to {npc:8395}'s camp at the foot of the cliff and get off your mount: he teleports you up to Xylem again."] = "Kuzeye, uçurumun dibindeki {npc:8395}'nun kampına dön ve bineğinden in: seni yine Xylem'in yanına ışınlar.",
 
-	-- Step 81: Archmage Xylem
+	-- Step 80: Archmage Xylem
 	-- {npc:8395} Sanath Lim-yo
 	["Back up through {npc:8395}'s teleport."] = "{npc:8395}'nun ışınlamasıyla tekrar yukarı çık.",
 	-- {area:1417} Sunken Temple
 	["Xylem's last task, Destroy Morphaz, is in the {area:1417}: skip it."] = "Xylem'in son görevi Destroy Morphaz, {area:1417} içinde: atla.",
 
-	-- Step 83: Ravencrest Monument
+	-- Step 82: Ravencrest Monument
 	-- {zone:1447} Azshara · {npc:8392} Pilot Xiggs Fuselighter · {item:10444} Standard Issue Flare Gun
 	["Swim to the small island off the southern tip of {zone:1447}. If {npc:8392} isn't there, fire your {item:10444} to signal him, and wait for him to land."] = "{zone:1447}'nın güney ucunun açığındaki küçük adaya yüz. {npc:8392} orada değilse ona işaret vermek için {item:10444} ateşle ve inmesini bekle.",
 	-- {zone:1455} Ironforge · {zone:1422} Western Plaguelands
 	["Tymor in {zone:1455}, on the {zone:1422} guide's {zone:1455} stop: keep it"] = "{zone:1455}'daki Tymor, {zone:1422} rehberinin {zone:1455} durağında: elinde tut",
 
-	-- Step 84: Talrendis Point
+	-- Step 83: Talrendis Point
 	-- {area:3137} Talrendis Point · {zone:1448} Felwood
 	["Back to Truesong at {area:3137}: {zone:1448}, the next guide, is a short ride west."] = "{area:3137}'teki Truesong'a geri dön: sonraki rehber olan {zone:1448}, binekle biraz batıda.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too."] = "Bir {zone:1419} yaratığı {item:8244} düşürdü: Kum'isha onun karşılığını da verir.",
 }

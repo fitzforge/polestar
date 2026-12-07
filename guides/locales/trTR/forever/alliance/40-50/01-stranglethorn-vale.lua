@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/alliance/40-50/01-stranglethorn-vale (forever/alliance/40-50/01-stranglethorn-vale.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -128,36 +129,50 @@ return {
 
 	-- Step 25: Riding at 40
 	["Riding at 40"] = "40. seviyede binicilik",
-	-- {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:4732}, {zone:1429}'ın doğusundaki {area:88}'te, {npc:384}'ın atlarının yanında Human'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı). Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
+	-- {quest:97170} Learning to Ride · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	-- {quest:97170} Learning to Ride
+	["{quest:97170}: take it as you train"] = "",
 	-- {npc:384} Katie Hunter
 	["{npc:384}: other colours, 20g"] = "{npc:384}: diğer renkler, 20 altın",
 
-	-- Step 26: Riding at 40
-	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {area:279} Dalaran
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who also sells the Galestriders: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. Skyborne bunu Zephras Isle'daki {area:16638}'da, {area:17684}'da ahır ustası ve binicilik eğitmeni olan {npc:265756}'dan öğrenir; Galestriders'ı da o satar: adaya giden gökgemisi yaklaşık beş dakikada bir {area:279}'ın kuzey tarafından kalkar. Koleksiyon, Binekler · Seviye 40 Galestriders'ı listeler.",
+	-- Step 26: Learning to Ride to Katie Hunter
+	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
+	["{quest:97170} to {npc:384}"] = "",
+	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
+	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "",
+
+	-- Step 27: Your free horse
+	["Your free horse"] = "",
+	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:5404} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
+	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "",
+	["pick your horse"] = "",
+
+	-- Step 28: Riding at 40
+	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {quest:97018} Learning to Ride · {area:279} Dalaran
+	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["Riding and Galestriders: {npc:265756}, at the {area:17684} in {area:16638} on Zephras Isle."] = "Binicilik ve Galestriders: {npc:265756}, Zephras Isle'daki {area:16638}'da, {area:17684}'da.",
 	-- {area:279} Dalaran
 	["Skyboat to Zephras Isle: the north side of {area:279}, about every five minutes."] = "Zephras Isle'a gökgemisi: {area:279}'ın kuzey tarafı, yaklaşık beş dakikada bir.",
 
-	-- Step 27: Boat to Booty Bay
+	-- Step 29: Boat to Booty Bay
 	-- {area:35} Booty Bay
 	["Boat to {area:35}"] = "{area:35}'e giden gemi",
 	-- {area:35} Booty Bay · {area:392} Ratchet · {zone:1413} Barrens
 	["The boat to {area:35} leaves from {area:392}'s dock, below the flight master. Without the {area:392} flight path: follow the road west out of the marsh into the {zone:1413} and north up the coast to {area:392}, and learn it there."] = "{area:35}'e giden gemi {area:392}'in iskelesinden, uçuş ustasının aşağısından kalkar. {area:392} uçuş noktası yoksa: yolu izleyerek bataklıktan batıya, {zone:1413} bölgesine çık, kıyı boyunca kuzeye {area:392}'e git ve uçuş noktasını orada öğren.",
 
-	-- Step 28: Boat to Booty Bay
+	-- Step 30: Boat to Booty Bay
 	-- {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
 	["Level 40 with 100 gold later on? {npc:4732} teaches riding at {area:88} in {zone:1429}: Collectibles, Mounts · Level 40 has the trip."] = "40. seviyeye 100 altınla daha sonra mı ulaştın? {npc:4732}, {zone:1429}'daki {area:88}'te binicilik öğretir: yolculuk Koleksiyon, Binekler · Seviye 40'ta.",
 
-	-- Step 30: Fly to Booty Bay
+	-- Step 32: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "{area:35}'e uç",
 	-- {area:42} Darkshire
 	["{area:42} flight master"] = "{area:42} uçuş ustası",
 
-	-- Step 31: Booty Bay
+	-- Step 33: Booty Bay
 	-- {npc:773} Krazek
 	["{npc:773}, upstairs"] = "{npc:773}, üst katta",
 	-- {npc:770} Corporal Kaleb · {area:99} Rebel Camp
@@ -175,22 +190,22 @@ return {
 	["{npc:2498}'s Zanzil's Secret waits for the same stop (Zanzil's village is 43-44): leave it for now."] = "{npc:2498}'un Zanzil's Secret görevi aynı durağı bekliyor (Zanzil'in köyü 43-44): şimdilik alma.",
 	["Seahorn's next errand goes back to Arathi: skip it."] = "Seahorn'un sonraki görevi Arathi'ye geri gidiyor: atla.",
 
-	-- Step 32: Kebok
+	-- Step 34: Kebok
 	-- {npc:737} Kebok
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
 	["Already have all eight Tumbled Crystals? Hand them to {npc:737} now."] = "Sekiz Tumbled Crystals'ın hepsi sende mi? Onları şimdi {npc:737}'a ver.",
 
-	-- Step 33: Booty Bay
+	-- Step 35: Booty Bay
 	-- {npc:2542} Catelyn the Blade
 	["{npc:2542}, upstairs"] = "{npc:2542}, üst katta",
 	["Upstairs"] = "Üst kat",
 
-	-- Step 34: Bloodsail camp
+	-- Step 36: Bloodsail camp
 	["Bloodsail camp"] = "Bloodsail kampı",
 	-- plural, as words: Bloodsail Mages = {npc:1562} Bloodsail Mage
 	["Leave town by the tunnel and follow the coast north; the letter lies in the Bloodsail camp on the beach, where \"Pretty Boy\" Duncan walks.\nCareful: the Bloodsail Mages and Warlocks here are level 40-43 and cast from range: pull one at a time and fight with your back to the open beach."] = "Kasabadan tünelle çık ve kıyı boyunca kuzeye git; mektup, \"Pretty Boy\" Duncan'ın dolaştığı kumsaldaki Bloodsail kampında.\nDikkat: buradaki Bloodsail Mages ve Warlocks 40-43. seviye ve uzaktan büyü yapar: tek tek çek ve sırtını açık kumsala vererek dövüş.",
 
-	-- Step 35: Booty Bay
+	-- Step 37: Booty Bay
 	-- {quest:597} The Bloodsail Buccaneers · {area:35} Booty Bay · {area:43} Wild Shore
 	["Seahorn's next task, {quest:597}, waits for the level-48 {area:35} stop with the {area:43} camp (41-43): leave it for now."] = "Seahorn'un sonraki görevi {quest:597}, {area:43} kampıyla (41-43) birlikte 48. seviyedeki {area:35} durağını bekliyor: şimdilik alma.",
 	-- {npc:2488} Deeg
@@ -198,21 +213,21 @@ return {
 	-- {npc:2624} Gazban
 	["{npc:2624} swims off the north-west coast, on the northern loop"] = "{npc:2624} kuzey turunda, kuzeybatı kıyısının açığında yüzer",
 
-	-- Step 36: Booty Bay
+	-- Step 38: Booty Bay
 	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Rotanın buraya daha önceki uğrayışında bunu kaçırdın: şimdi, Bloodsail kampından önce al. Gorilleri kampın hemen üstündeki tepelerde yaşar.",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "\"Sea Wolf\" MacKinley, en üst katta",
 
-	-- Step 37: Bloodsail pirates: kill these as you meet them
+	-- Step 39: Bloodsail pirates: kill these as you meet them
 	["Bloodsail pirates: kill these as you meet them"] = "Bloodsail korsanları: karşına çıktıkça bunları öldür",
 	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
 	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "Her Bloodsail Snuff düşürür ve içlerinden biri {npc:2493} için gözü taşır: bunları kasabanın hemen kuzeyindeki kumsalda, mektubu bulduğun Bloodsail kampındaki Raiders ve Mages'den (39-41) topla. Kasabanın güneyindeki {area:43} kampını (Warlocks ve Swashbucklers 41-43) 48. seviyedeki ziyarete bırak.\nDikkat: Rippa (44, nadir bir crocolisk) kampın yanındaki kıyıda yüzer: sudan uzak dur.",
 
-	-- Step 38: Gorilla hills
+	-- Step 40: Gorilla hills
 	["Gorilla hills"] = "Goril tepeleri",
 	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["From the Bloodsail camp, climb into the Mistvale hills just east of it: the Elder Mistvale Gorillas (40) there drop the giblets."] = "Bloodsail kampından, hemen doğusundaki Mistvale tepelerine tırman: oradaki Elder Mistvale Gorillas (40) sakatatları düşürür.",
 
-	-- Step 39: Booty Bay
+	-- Step 41: Booty Bay
 	-- {npc:2488} Deeg
 	["Back down to town: Shaky stands at the tunnel mouth; {npc:2488} and MacKinley are on the top floor."] = "Kasabaya geri in: Shaky tünel ağzında durur; {npc:2488} ve MacKinley en üst katta.",
 	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
@@ -220,19 +235,19 @@ return {
 	-- {area:35} Booty Bay
 	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "MacKinley'in Voodoo Dues görevi, Zanzil'in köyüyle birlikte 48. seviyedeki {area:35} durağını bekliyor: şimdilik alma.",
 
-	-- Step 40: Stoley's Debt
+	-- Step 42: Stoley's Debt
 	-- {quest:2872} Stoley's Debt · {area:35} Booty Bay
 	["\"Sea Wolf\" MacKinley, on the top floor, offers {quest:2872} from level 40 (under 40, this guide's last {area:35} stop offers it again)."] = "En üst kattaki \"Sea Wolf\" MacKinley, 40. seviyeden itibaren {quest:2872} görevini verir (40'ın altındaysan bu rehberin son {area:35} durağında yeniden verir).",
 	-- {zone:1446} Tanaris
 	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "\"Sea Wolf\" MacKinley: {zone:1446}'teki Stoley için, görevi elinde tut",
 
-	-- Step 41: Jungle Stalkers
+	-- Step 43: Jungle Stalkers
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	["Jungle Stalkers"] = "Jungle Stalkers",
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	["The Jungle Stalkers roam the slopes west of the mine."] = "Jungle Stalkers madenin batısındaki yamaçlarda dolaşır.",
 
-	-- Step 42: Zul'Mamwe's Mystics and the Shadowmaw Panthers
+	-- Step 44: Zul'Mamwe's Mystics and the Shadowmaw Panthers
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "Zul'Mamwe Mystics ve Shadowmaw Panthers",
 	-- {npc:739} Brother Nimetz
@@ -242,7 +257,7 @@ return {
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466}, Skullsplitter Mystics'ten",
 
-	-- Step 43: The north-west coast
+	-- Step 45: The north-west coast
 	["The north-west coast"] = "Kuzeybatı kıyısı",
 	-- {npc:2624} Gazban · {item:4034} Stone of the Tides
 	-- plural, as words: Giant Clams = {object:2744} Giant Clam
@@ -250,32 +265,32 @@ return {
 	-- {item:4611} Blue Pearl
 	["{item:4611}; underwater"] = "{item:4611}; su altında",
 
-	-- Step 44: Sin'Dall
+	-- Step 46: Sin'Dall
 	-- {npc:729} Sin'Dall
 	["North-east from the bay toward Nesingwary's camp: {npc:729}, the great tiger (37), lairs on the hilltop just south-west of the camp."] = "Koydan kuzeydoğuya, Nesingwary'nin kampına doğru git: büyük kaplan {npc:729} (37), kampın hemen güneybatısındaki tepede, ininde.",
 
-	-- Step 45: Hemet Nesingwary
+	-- Step 47: Hemet Nesingwary
 	-- {npc:718} Sir S. J. Erlgadin
 	["{npc:718}, beside him"] = "{npc:718}, onun yanında",
 
-	-- Step 46: Ajeck Rouack
+	-- Step 48: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
 	["{npc:717}, beside the other hunters"] = "{npc:717}, diğer avcıların yanında",
 
-	-- Step 49: Arbor Tarantula
+	-- Step 51: Arbor Tarantula
 	-- {npc:217588} Arbor Tarantula · {area:99} Rebel Camp · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
 	["An {npc:217588} crawls in the jungle south-east of Nesingwary's camp, on the way to the {area:99}: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "Nesingwary'nin kampının güneydoğusundaki ormanda, {area:99}'e giden yolda bir {npc:217588} dolaşır: {npc:217412}'in verdiği {item:213565}'i aç ve içindeki {item:213562}'i birinin üzerinde kullan. Onu öldürme.",
 	-- {item:213562} Bug Catching Net · {npc:217588} Arbor Tarantula · {item:213566} Arbor Tarantula Specimen
 	["{item:213562}, on an {npc:217588}: the {item:213566}"] = "{item:213562}, bir {npc:217588} üzerinde: {item:213566}",
 
-	-- Step 50: Rebel Camp
+	-- Step 52: Rebel Camp
 	["Head north-east past Nesingwary's camp and follow the road north to the camp at the top of the vale."] = "Nesingwary'nin kampını geçerek kuzeydoğuya git ve yolu izleyerek kuzeye, vadinin tepesindeki kampa çık.",
 
-	-- Step 51: Brother Nimetz
+	-- Step 53: Brother Nimetz
 	-- {npc:739} Brother Nimetz · {area:301} Savage Coast · {npc:2277} Loremaster Dibbs · {area:271} Southshore · {zone:1418} Badlands · {zone:1425} Hinterlands
 	["{npc:739}: the {area:301} report bundle for {npc:2277} in {area:271}, on the {zone:1418} & {zone:1425} guide: keep it"] = "{npc:739}: {area:301} rapor destesi, {zone:1418} & {zone:1425} rehberinde {area:271}'daki {npc:2277} için: görevi elinde tut",
 
-	-- Step 52: Kurzen's Compound
+	-- Step 54: Kurzen's Compound
 	-- {area:99} Rebel Camp · {area:101} Kurzen's Compound · {npc:218230} Wendel Mathers · {npc:813} Colonel Kurzen
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
 	["East from the {area:99} to {area:101}: {npc:218230} is caged at its western edge. The Kurzen Subchiefs (35-36) and Elites (36-37) carry his cage key; the fighter's uniform lies in a supply crate in the compound's eastern part.\nCareful: {npc:813}, an elite of 39-40, stands at the compound's north end beside three of the Subchiefs: take the key from the Subchiefs and Elites further south and leave him be."] = "{area:99}'den doğuya, {area:101}'a git: {npc:218230} batı ucunda kafeste. Kafes anahtarını Kurzen Subchiefs (35-36) ve Elites (36-37) taşır; savaşçı üniforması yerleşkenin doğu kısmındaki bir erzak sandığında.\nDikkat: 39-40. seviye bir elit olan {npc:813}, yerleşkenin kuzey ucunda üç Subchief'in yanında durur: anahtarı daha güneydeki Subchiefs ve Elites'ten al ve ona bulaşma.",
@@ -290,16 +305,16 @@ return {
 	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
 	["For {npc:218229} in {area:35}, at the end of the jungle loop"] = "Orman turunun sonunda, {area:35}'deki {npc:218229} için",
 
-	-- Step 53: Lake Nazferiti
+	-- Step 55: Lake Nazferiti
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "Yerleşkeden güneye, {area:37}'ye git. Kıyı kamplarındaki Venture Co. Geologists, Tumbled Crystals'ı taşır; aralarında Venture Co. Agents (39) dolaşır. Kıyıda kal: gölün güneyindeki ve doğusundaki ormanda gizlenmiş Shadowmaw Panthers dolaşır.",
 
-	-- Step 54: Panther Mastery
+	-- Step 56: Panther Mastery
 	-- {npc:728} Bhag'thera
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:728} is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Bunlar elit yaratıklar: grup kurman önerilir, birlikte yapacak oyuncular ara. {npc:728} 40. seviye bir elit: çoğu sınıf onu 42. seviyede tek başına keser, ama yardıma ihtiyacın olabilir. Yalnızsan atla: rota bu XP'yi sana yaratık keserek geri kazandırır.",
 
-	-- Step 55: Ruins of Zul'Mamwe: kill these as you meet them
+	-- Step 57: Ruins of Zul'Mamwe: kill these as you meet them
 	-- {area:103} Ruins of Zul'Mamwe
 	["{area:103}: kill these as you meet them"] = "{area:103}: karşına çıktıkça bunları öldür",
 	-- {area:310} Crystalvein Mine
@@ -308,122 +323,136 @@ return {
 	-- {item:1524} Skullsplitter Tusk
 	["{item:1524}, from the trolls of the ruins"] = "{item:1524}, harabelerdeki trollerden",
 
-	-- Step 56: Raptor Mastery
+	-- Step 58: Raptor Mastery
 	-- {npc:730} Tethis
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:730} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Bunlar elit yaratıklar: grup kurman önerilir, birlikte yapacak oyuncular ara. {npc:730} 43. seviye bir elit: çoğu sınıf onu 45. seviyede tek başına keser, ama yardıma ihtiyacın olabilir. Yalnızsan atla: rota bu XP'yi sana yaratık keserek geri kazandırır.",
 
-	-- Step 60: Big Game Hunter
+	-- Step 62: Big Game Hunter
 	-- {npc:731} King Bangalash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:731} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back.\nCareful: Tigers and stealthed shadowmaw panthers roam close to him. Clear them before you pull him. When he is pulled, {npc:731} calls for help from creatures within 20 yd."] = "Bunlar elit yaratıklar: grup kurman önerilir, birlikte yapacak oyuncular ara. {npc:731} 43. seviye bir elit: çoğu sınıf onu 45. seviyede tek başına keser, ama yardıma ihtiyacın olabilir. Yalnızsan atla: rota bu XP'yi sana yaratık keserek geri kazandırır.\nDikkat: Yakınında kaplanlar ve gizlenmiş shadowmaw panterleri dolaşır. Onu çekmeden önce bunları temizle. Çekildiğinde {npc:731}, 20 yarda içindeki yaratıklardan yardım ister.",
 
-	-- Step 62: Booty Bay
+	-- Step 64: Booty Bay
 	-- {area:35} Booty Bay
 	["Follow the road south to {area:35}."] = "Yolu izleyerek güneye, {area:35}'e git.",
 	-- {npc:737} Kebok
 	["{npc:737}, upstairs"] = "{npc:737}, üst katta",
 
-	-- Step 63: Kebok
+	-- Step 65: Kebok
 	-- {area:37} Lake Nazferiti
 	["The crystals gathered at {area:37}"] = "{area:37}'de toplanan kristaller",
 
-	-- Step 64: Booty Bay
+	-- Step 66: Booty Bay
 	-- {npc:773} Krazek · {quest:2864} Tran'rek · {zone:1446} Tanaris
 	["{npc:773}: for {quest:2864} in {zone:1446}, keep it"] = "{npc:773}: {zone:1446}'teki {quest:2864} için, görevi elinde tut",
 
-	-- Step 65: Stoley's Debt
+	-- Step 67: Stoley's Debt
 	-- {quest:2872} Stoley's Debt
 	["If you didn't take {quest:2872} on the earlier stop: \"Sea Wolf\" MacKinley, on the top floor."] = "Önceki durakta {quest:2872} görevini almadıysan: \"Sea Wolf\" MacKinley, en üst katta.",
 
-	-- Step 66: Fly to Stormwind
+	-- Step 68: Fly to Stormwind
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "{area:35} uçuş ustası",
 
-	-- Step 67: Stormwind
+	-- Step 69: Stormwind
 	-- {npc:1141} Angus Stern · {object:2169} Blue Recluse · {npc:5384} Brohann Caskbelly · {object:28027} Dwarven District
 	["{npc:1141} cooks in the {object:2169}; {npc:5384} is in the {object:28027}."] = "{npc:1141} {object:2169} içinde yemek pişirir; {npc:5384} {object:28027}'te.",
 	-- {npc:5694} High Sorcerer Andromath · {npc:5464} Watchmaster Sorigal · {area:42} Darkshire
 	["{npc:5694}: for {npc:5464} in {area:42}, on the way to the swamp"] = "{npc:5694}: bataklığa giderken {area:42}'daki {npc:5464} için",
 
-	-- Step 68: Stormwind
+	-- Step 70: Stormwind
 	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
 	["{npc:1440}, the Royal Library in {object:2117}"] = "{npc:1440}, {object:2117} içindeki Royal Library",
 
-	-- Step 70: Paladin: The Tome of Nobility
+	-- Step 72: Paladin: The Tome of Nobility
 	-- {quest:1661} The Tome of Nobility
 	["Paladin: {quest:1661}"] = "Paladin: {quest:1661}",
 	-- {npc:6171} Duthorian Rall
 	["{npc:6171}, in the Cathedral of Light"] = "{npc:6171}, Cathedral of Light'ta",
 
-	-- Step 71: Stormwind City
+	-- Step 73: Stormwind City
 	["Stormwind City"] = "Stormwind City",
 
-	-- Step 72: Warlock: Summon Felsteed
+	-- Step 74: Warlock: Summon Felsteed
 	-- {quest:4488} Summon Felsteed
 	["Warlock: {quest:4488}"] = "Warlock: {quest:4488}",
 	-- {npc:461} Demisette Cloyce · {object:2164} Slaughtered Lamb · {npc:6251} Strahad Farsan · {area:392} Ratchet
 	["{npc:461}, in the {object:2164}: {npc:6251} in {area:392} takes it at the end of the next guide"] = "{npc:461}, {object:2164}'de: sonraki rehberin sonunda {area:392}'teki {npc:6251} teslim alır",
 
-	-- Step 74: Fly to Rut'theran Village
+	-- Step 76: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "{area:702}'e uç",
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "{area:442} uçuş ustası",
 
-	-- Step 77: Riding at 40
-	-- {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:4753}, {zone:1457}'ta, {npc:4730}'nin saber'larının yanında Night Elf'lere eğitim verir: {area:17203}'dan {area:442}'e gemi, sonra {area:702}'e uçuş. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), örneğin {zone:1429}'daki {area:88}'te {npc:4732}'dan. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
+	-- Step 79: Riding at 40
+	-- {quest:97074} Learning to Ride · {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	-- {quest:97074} Learning to Ride
+	["{quest:97074}: take it as you train"] = "",
 	-- {npc:4730} Lelanai
 	["{npc:4730}: other colours, 20g"] = "{npc:4730}: diğer renkler, 20 altın",
 
-	-- Step 79: Fly to Auberdine
+	-- Step 80: Learning to Ride to Lelanai
+	-- {quest:97074} Learning to Ride · {npc:4730} Lelanai
+	["{quest:97074} to {npc:4730}"] = "",
+	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride
+	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "",
+
+	-- Step 81: Your free saber
+	["Your free saber"] = "",
+	-- {npc:4730} Lelanai · {quest:95511} Your First Feline Friend
+	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "",
+	["pick your saber"] = "",
+
+	-- Step 83: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "{area:442}'e uç",
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "{area:702} uçuş ustası",
 
-	-- Step 80: Boat to Stormwind Harbor
+	-- Step 84: Boat to Stormwind Harbor
 	-- {area:17203} Stormwind Harbor
 	["Boat to {area:17203}"] = "{area:17203}'a giden gemi",
 
-	-- Step 81: Fly to Darkshire
+	-- Step 85: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "{area:42}'a uç",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453} uçuş ustası",
 
-	-- Step 82: Darkshire
+	-- Step 86: Darkshire
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "{npc:5464}, uçuş ustasının yanında",
 
-	-- Step 84: Misty Valley
+	-- Step 88: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "Parşömen, Biggs'in kuzeyindeki bataklıkta. Onun kuzeyindeki Swampwalkers, Khadgar'ın denemelerini düşürebilir.",
 
-	-- Step 85: Amaryllis Webb
+	-- Step 89: Amaryllis Webb
 	-- {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends · {zone:1417} Arathi Highlands
 	["{npc:217412}: {quest:93176}, from the {zone:1417} guide"] = "{npc:217412}: {zone:1417} rehberinde aldığın {quest:93176} görevi",
 
-	-- Step 86: Watcher Biggs
+	-- Step 90: Watcher Biggs
 	-- {npc:5476} Watcher Biggs
 	["{npc:5476} stands by the road junction in the west of the swamp."] = "{npc:5476} bataklığın batısındaki yol kavşağının yanında durur.",
 
-	-- Step 87: The sunken temple
+	-- Step 91: The sunken temple
 	["The sunken temple"] = "Batık tapınak",
 	-- {area:74} Pool of Tears
 	-- plural, as words: Tangled Horrors = {npc:766} Tangled Horror
 	["Head east; the Tangled Horrors along the way also drop the essays. Search the edge of the {area:74}, where the temple's ruins break the water."] = "Doğuya git; yoldaki Tangled Horrors da denemeleri düşürür. Tapınağın harabelerinin sudan yükseldiği {area:74}'in kenarını ara.",
 
-	-- Step 88: Misty Reed Strand
+	-- Step 92: Misty Reed Strand
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler · Monstrous Crawlers = {npc:1088} Monstrous Crawler
 	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and the driftwood washes up along it from there.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood without pulling them."] = "Silt Crawlers (40-41) doğu kıyısının kuzey ucunda toplanır, sürüklenmiş odunlar da oradan itibaren kıyı boyunca karaya vurur.\nDikkat: kıyının daha güneyindeki büyük Monstrous Crawlers (43-44) senden yüksek: bacakları kuzey uçta topla ve odunları onları çekmeden al.",
 	-- {item:5938} Pristine Crawler Leg
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler
 	["{item:5938}, from the Silt Crawlers"] = "{item:5938}, Silt Crawlers'dan",
 
-	-- Step 89: Watcher Biggs
+	-- Step 93: Watcher Biggs
 	-- {area:1438} Nethergarde Keep
 	["for {area:1438}, just south of the swamp"] = "bataklığın hemen güneyindeki {area:1438} için",
 
-	-- Step 90: Into the Blasted Lands
+	-- Step 94: Into the Blasted Lands
 	-- {zone:1419} Blasted Lands
 	["Into the {zone:1419}"] = "{zone:1419} bölgesine gir",
 	-- {zone:1419} Blasted Lands · {area:75} Stonard · {area:1438} Nethergarde Keep · {npc:5982} Black Slayer
@@ -434,39 +463,74 @@ return {
 	-- {area:1438} Nethergarde Keep
 	["The road to {area:1438}"] = "{area:1438} yolu",
 
-	-- Step 91: Nethergarde Keep
+	-- Step 95: Nethergarde Keep
 	-- {npc:5385} Watcher Mahar Ba · {npc:5393} Quartermaster Lungertz
 	["{npc:5385} is upstairs in the keep and {npc:5393} inside it; the gryphon master stands south of the keep."] = "{npc:5385} kalenin üst katında, {npc:5393} ise içinde; grifon ustası kalenin güneyinde durur.",
 	-- {npc:5385} Watcher Mahar Ba
 	["{npc:5385}, upstairs"] = "{npc:5385}, üst katta",
 
-	-- Step 92: Fly to Stormwind
+	-- Step 96: Fly to Stormwind
 	-- {area:1438} Nethergarde Keep
 	["{area:1438} flight master"] = "{area:1438} uçuş ustası",
 
-	-- Step 93: Stormwind
+	-- Step 97: Stormwind
 	-- {npc:5635} Falstad Wildhammer · {area:348} Aerie Peak
 	["for {npc:5635} at {area:348}: keep it"] = "{area:348}'teki {npc:5635} için: görevi elinde tut",
 
-	-- Step 94: Tram to Ironforge
+	-- Step 98: Tram to Ironforge
 	-- {zone:1455} Ironforge
 	["Tram to {zone:1455}"] = "{zone:1455}'a giden tram",
 
-	-- Step 97: Ironforge
+	-- Step 101: Ironforge
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers · {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
 	["{npc:5637} is in the Reclaimers' hall by the {object:32356}, {npc:2786} in the {object:32383}."] = "{npc:5637}, {object:32356} yanındaki Reclaimers salonunda, {npc:2786} ise {object:32383}'da.",
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453}'de Shaman eğitmeni yok",
 
-	-- Step 99: Riding at 40
-	-- {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:4772}, {area:131}'un doğusunda, {zone:1432} yolunun üzerindeki {area:803} çiftliğinde, {npc:1261}'in koçlarının yanında Dwarf'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı). Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
+	-- Step 103: Riding at 40
+	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	-- {quest:97018} Learning to Ride
+	["{quest:97018}: take it as you train"] = "",
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: diğer renkler, 20 altın",
 
-	-- Step 101: Riding at 40
-	-- {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:7954}, {area:131}'un hemen doğusundaki {area:189}'da, {npc:7955}'ın mechanostrider'larının yanında Gnome'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı). Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
+	-- Step 104: Learning to Ride to Veron Amberstill
+	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
+	["{quest:97018} to {npc:1261}"] = "",
+	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
+	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
+
+	-- Step 105: Your free ram
+	["Your free ram"] = "",
+	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
+	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
+	["pick your ram"] = "",
+
+	-- Step 107: Riding at 40
+	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	-- {quest:97188} Learning to Ride
+	["{quest:97188}: take it as you train"] = "",
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: diğer renkler, 20 altın",
+
+	-- Step 108: Learning to Ride to Milli Featherwhistle
+	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
+	["{quest:97188} to {npc:7955}"] = "",
+	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
+	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
+
+	-- Step 109: Your free mechanostrider
+	["Your free mechanostrider"] = "",
+	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
+	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",
+	["pick your mechanostrider"] = "",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who also sells the Galestriders: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. Skyborne bunu Zephras Isle'daki {area:16638}'da, {area:17684}'da ahır ustası ve binicilik eğitmeni olan {npc:265756}'dan öğrenir; Galestriders'ı da o satar: adaya giden gökgemisi yaklaşık beş dakikada bir {area:279}'ın kuzey tarafından kalkar. Koleksiyon, Binekler · Seviye 40 Galestriders'ı listeler.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:4732}, {zone:1429}'ın doğusundaki {area:88}'te, {npc:384}'ın atlarının yanında Human'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı). Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:4753}, {zone:1457}'ta, {npc:4730}'nin saber'larının yanında Night Elf'lere eğitim verir: {area:17203}'dan {area:442}'e gemi, sonra {area:702}'e uçuş. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), örneğin {zone:1429}'daki {area:88}'te {npc:4732}'dan. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:4772}, {area:131}'un doğusunda, {zone:1432} yolunun üzerindeki {area:803} çiftliğinde, {npc:1261}'in koçlarının yanında Dwarf'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı). Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin; öğrenince bir binek de verilir. {npc:7954}, {area:131}'un hemen doğusundaki {area:189}'da, {npc:7955}'ın mechanostrider'larının yanında Gnome'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı). Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
 }

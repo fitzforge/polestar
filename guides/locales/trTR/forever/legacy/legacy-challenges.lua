@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/legacy/legacy-challenges (forever/legacy/legacy-challenges.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -58,7 +59,6 @@ return {
 
 	-- Step 10: PvP: battleground reputations (Alliance)
 	["PvP: battleground reputations (Alliance)"] = "PvP: battleground itibarları (Alliance)",
-	-- was: ["Exalted with each of the four battleground factions is worth a point. Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, open from level 30). The Diplomat Legacy perk increases reputation gains."] = "Ehrfürchtig bei jeder der vier Schlachtfeld-Fraktionen ist einen Punkt wert. Folge den Polestar-Ruf-Guides Ruf: Warsongschlucht, Ruf: Arathibecken, Ruf: Alteractal und Ruf: Darkspear-Inseln (das neue Schlachtfeld von Forever, ab Stufe 30 offen). Der Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn."
 	["Exalted with each of the four battleground factions is worth a point. Polestar's Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, from level 30) cover them, and the Diplomat Legacy perk increases reputation gains."] = "Dört battleground fraksiyonunun her biriyle Exalted olmak bir puan değerindedir. Polestar'ın itibar rehberleri Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation ve Darkspear Islands Reputation (Forever'ın 30. seviyeden itibaren açık yeni battleground'u) bunları kapsar; Diplomat Legacy avantajı da itibar kazancını artırır.",
 
 	-- Step 11: PvP: battleground reputations (Horde)

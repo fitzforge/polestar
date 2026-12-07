@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/reputation/merchants-favor (forever/reputation/merchants-favor.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -325,7 +326,6 @@ return {
 	-- Step 51: Hand in the Notarized Shipping Container · Marcy Baker, Three Corners, Redridge
 	-- {item:262917} Notarized Shipping Container · {npc:256390} Marcy Baker · {area:1002} Three Corners
 	["Hand in the {item:262917} · {npc:256390}, {area:1002}, Redridge"] = "{item:262917}'ı teslim et · {npc:256390}, {area:1002}, Redridge",
-	-- was: ["{quest:93862}: 50 reputation"] = "{quest:93862}: 50 Ruf"
 	["50 reputation."] = "50 itibar.",
 
 	-- Step 52: Hand in the Notarized Shipping Container · Dokimi, outside the Crossroads, The Barrens

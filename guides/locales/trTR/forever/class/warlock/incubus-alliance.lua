@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/class/warlock/incubus-alliance (forever/class/warlock/incubus-alliance.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -33,7 +34,6 @@ return {
 	-- {item:190309} Wooden Figurine
 	["The {item:190309}"] = "{item:190309}",
 	-- {zone:1440} Ashenvale · {area:413} Maestra's Post · {quest:1738} Heartswood · {item:190307} Unlit Torch · {object:29784} Basic Campfire · {area:414} Zoram Strand · {item:190308} Burning Torch
-	-- was: ["The house stands alone in the trees of north-western {zone:1440}, north-west of Ordil'Aran and well north of {area:413}: do it on the same trip as the {quest:1738}. Take the {item:190307} from the table outside, light it at a campfire (a {object:29784} of your own, or Talen's fire on {area:414}), and go straight back: the {item:190308} burns out after five minutes, so a fire of your own beside the house is quickest. Throw the lit torch onto the archaeologist's cart outside the house: that draws the figure in the house away, and you take the figurine upstairs unseen."] = "Das Haus steht allein zwischen den Bäumen im Nordwesten von {zone:1440}, nordwestlich von Ordil'Aran und weit nördlich von {area:413}: Erledige es auf derselben Tour wie {quest:1738}. Nimm {item:190307} vom Tisch draußen, zünde sie an einem Lagerfeuer an ({object:29784} von dir selbst oder Talens Feuer bei {area:414}) und geh direkt zurück: {item:190308} erlischt nach fünf Minuten, also ist ein eigenes Feuer neben dem Haus am schnellsten. Wirf die brennende Fackel auf den Karren des Archäologen vor dem Haus: Das lockt die Gestalt aus dem Haus, und du holst die Figur oben unbemerkt."
 	["The house stands alone in the trees of north-western {zone:1440}, north-west of Ordil'Aran and well north of {area:413}: on the same trip as the {quest:1738}. The {item:190307} from the table outside lights at a campfire (a {object:29784} of your own, or Talen's fire on {area:414}), and the {item:190308} burns out after five minutes, so a fire of your own beside the house is quickest. On the archaeologist's cart outside, the lit torch draws the figure in the house away from the figurine upstairs."] = "Ev, {zone:1440}'in kuzeybatısındaki ağaçların arasında tek başına duruyor; Ordil'Aran'ın kuzeybatısında ve {area:413}'un epey kuzeyinde: {quest:1738} göreviyle aynı seferde hallet. Dışarıdaki masada duran {item:190307} bir kamp ateşinde yanar (kendi yaktığın bir {object:29784} ya da {area:414}'deki Talen'in ateşi); {item:190308} beş dakika sonra söndüğü için evin yanında kendi yakacağın bir ateş en hızlısı. Evin dışındaki arkeoloğun arabasına atılan yanan meşale, evdeki kişiyi üst kattaki heykelciğin başından uzaklaştırır.",
 	-- {item:190307} Unlit Torch
 	["{item:190307}, on the table outside"] = "{item:190307}, dışarıdaki masada",

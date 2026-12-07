@@ -6,7 +6,7 @@
 // and the names of people and projects are kept as they are).
 //
 //   tocLines(addon) -> ['## Title-deDE: ...', '## Notes-deDE: ...', ...]
-//     for every locale (LOCALE_CODES order). addon: the folder name;
+//     for every client locale (CLIENT_LOCALE_CODES order). addon: the folder name;
 //     the language folders Polestar_<locale> name their own language.
 //   languageAddon(locale) -> 'Polestar_<locale>': our guides' texts
 //     (Texts.lua) and the game's names (Names.lua) in that language, one
@@ -18,7 +18,7 @@
 // ones (Codex, QuestDB, ItemDB, Guides, the language folders) get them from their
 // builders. tests/i18n-toc.test.js checks every TOC under addon/.
 
-const { LOCALES, LOCALE_CODES } = require('./locales');
+const { LOCALES, CLIENT_LOCALE_CODES: LOCALE_CODES } = require('./locales');
 const { GENERATED_MARKER } = require('../pack/format');
 
 const TEXT = {

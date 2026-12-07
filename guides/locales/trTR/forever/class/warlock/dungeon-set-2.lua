@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/class/warlock/dungeon-set-2 (forever/class/warlock/dungeon-set-2.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -65,8 +66,9 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936} ve {item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "{area:2251} çevresindeki {spell:17735} ve {npc:7524} yaratıkları 54-56. seviyedir, elit değildir; ectoplasm yalnızca Distiller'ın ışıltısının içinde ölen bir hayaletten düşer. {npc:16015} çubuğu (40 altın) {area:2256}'un ağzındaki mağarada satar; arkadaki geçitte elit iblisler var. {quest:8928} görevi çubuğu daha sonra ister, şimdi almak seni bir dönüş yolculuğundan kurtarır.",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	-- was: ["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "{area:2251} çevresindeki {spell:17735} ve {npc:7524} yaratıkları 54-56. seviyedir, elit değildir; ectoplasm yalnızca Distiller'ın ışıltısının içinde ölen bir hayaletten düşer. {npc:16015} çubuğu (40 altın) {area:2256}'un ağzındaki mağarada satar; arkadaki geçitte elit iblisler var. {quest:8928} görevi çubuğu daha sonra ister, şimdi almak seni bir dönüş yolculuğundan kurtarır."
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -248,4 +250,7 @@ return {
 	-- Step 61: Mokvar: Saving the Best for Last
 	-- {quest:84209} Saving the Best for Last · {item:16698} Dreadmist Mask · {npc:1853} Darkmaster Gandling · {area:2057} Scholomance · {item:16700} Dreadmist Robe · {npc:10363} General Drakkisath
 	["{quest:84209} takes your {item:16698}: {npc:1853} in {area:2057} (about 12%), and your {item:16700}: {npc:10363} in Upper Blackrock Spire (about 12%)."] = "{quest:84209} görevi senden şunları alır: {item:16698} ({area:2057}'ta {npc:1853} düşürür, yaklaşık %12) ve {item:16700} (Upper Blackrock Spire'da {npc:10363} düşürür, yaklaşık %12).",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "{area:2251} çevresindeki {spell:17735} ve {npc:7524} yaratıkları 54-56. seviyedir, elit değildir; ectoplasm yalnızca Distiller'ın ışıltısının içinde ölen bir hayaletten düşer. {npc:16015} çubuğu (40 altın) {area:2256}'un ağzındaki mağarada satar; arkadaki geçitte elit iblisler var. {quest:8928} görevi çubuğu daha sonra ister, şimdi almak seni bir dönüş yolculuğundan kurtarır.",
 }

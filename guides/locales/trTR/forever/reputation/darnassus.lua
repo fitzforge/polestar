@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/reputation/darnassus (forever/reputation/darnassus.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -103,7 +104,6 @@ return {
 	["The furbolg camp and the Rabid Thistle Bears are in the woods south of town, and the bones lie on the beach south of town. The relics come from the Highborne ghosts of the Ruins of Ameth'Aran to the south-east, where Anaya's ghost also walks, and the mushrooms grow in the {area:445} cave to the north-east."] = "Furbolg kampı ve Rabid Thistle Bear'lar kasabanın güneyindeki ormanda, kemikler de kasabanın güneyindeki sahilde. Kalıntılar güneydoğudaki Ruins of Ameth'Aran'ın Highborne hayaletlerinden çıkar (Anaya'nın hayaleti de orada dolaşır), mantarlar ise kuzeydoğudaki {area:445} mağarasında yetişir.",
 	["the corrupt furbolg camp south of town"] = "kasabanın güneyindeki bozulmuş furbolg kampı",
 	-- {npc:2164} Rabid Thistle Bear · {item:7586} Tharnariun's Hope · {npc:3701} Tharnariun Treetender
-	-- was: ["{npc:2164}: use {quest:2139} on it and lead it back to {npc:3701}"] = "{npc:2164}: benutze {quest:2139} an ihm und führe ihn zurück zu {npc:3701}"
 	["{npc:2164}: use {item:7586} on it and lead it back to {npc:3701}"] = "{npc:2164}: üzerinde {item:7586} kullan ve onu {npc:3701}'a geri götür",
 	-- {npc:2164} Rabid Thistle Bear
 	["Capture a {npc:2164}"] = "Bir {npc:2164} yakala",

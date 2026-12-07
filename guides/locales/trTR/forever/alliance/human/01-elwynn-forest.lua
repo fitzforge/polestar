@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/alliance/human/01-elwynn-forest (forever/alliance/human/01-elwynn-forest.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Step 1: Northshire Abbey
@@ -480,17 +481,14 @@ return {
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
 	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507}, {area:87} eğitmenlerinin yanında durur. Her görevi, adını verdiği hayvan için bir {item:266158} ile gelir; çubuk da ona geri götürülür. Rockhide Boar ve Young Forest Bear'lar {area:64}'ın güneyindeki tepelerde, Gray Forest Wolf'lar ise {area:18}'in doğusundaki ormanlarda dolaşır.",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
-	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: Zähme ihn mit {item:15908}"
 	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}: {item:266158} ile evcilleştir",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "{npc:524} evcilleştir",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
-	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}: Zähme ihn mit {item:15908}"
 	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}: {item:266158} ile evcilleştir",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "{npc:1922} evcilleştir",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
-	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}: Zähme ihn mit {item:15908}"
 	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}: {item:266158} ile evcilleştir",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "{npc:822} evcilleştir",

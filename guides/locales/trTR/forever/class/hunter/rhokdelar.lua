@@ -1,8 +1,9 @@
 -- Turkish (trTR): the guide forever/class/hunter/rhokdelar (forever/class/hunter/rhokdelar.guide).
--- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Written by `forge i18n guides sync trTR`, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
 -- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
--- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
--- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- name there in Turkish (the English is listed above the line). A name the English has in the plural, as words,
+-- may be written with the singular's token from its "plural, as words" line: "Bandidos ({npc:251918})", "{npc:251918} ×8".
+-- A token marked "no name in this language" would show in English: write that name in Turkish words instead.
 -- The comments are rewritten by sync.
 return {
 	-- Guide
@@ -33,7 +34,6 @@ return {
 
 	-- Step 4: Simone the Inconspicuous
 	-- {npc:14527} Simone the Inconspicuous · {spell:19878} Track Demons · {npc:14533} Simone the Seductress · {spell:421} Chain Lightning · {spell:3034} Viper Sting · {spell:23205} Temptress' Kiss
-	-- was: ["{npc:14527}, a troll with a wolf, walks a long path that starts at the lake in western Un'Goro and can reach the south of the crater; use Track Demons. Talk to her and she becomes {npc:14533}, and her wolf Precious a Felstalker. The hardest of the four: Freezing Trap Precious and pull Simone well away from it, or kite Precious away and kill it first, let Simone reset and come back for her alone. Her Chain Lightning hits hard, so drain her mana with Viper Sting (a 15-second cooldown on Forever) and keep her busy; her Temptress' Kiss cuts your ranged attack power, so finish her in melee. Loot her head before Precious breaks free."] = "{npc:14527}, eine Trollin mit einem Wolf, läuft einen langen Weg, der am See im Westen von Un'Goro beginnt und bis in den Süden des Kraters führen kann; benutze Dämonen aufspüren. Sprich sie an, und sie wird zu {npc:14533}, ihr Wolf Precious zu einem Felstalker. Der schwerste der vier: Leg Precious eine Eiskältefalle und zieh Simone weit von ihm weg, oder kite Precious weg und töte ihn zuerst, lass Simone zurücksetzen und komm allein für sie wieder. Ihr Kettenblitz trifft hart, also entzieh ihr mit Vipernbiss das Mana (auf Forever 15 Sekunden Cooldown) und halte sie beschäftigt; ihr Kuss der Verführerin senkt deine Fernkampf-Angriffskraft, also erledige sie im Nahkampf. Plündere ihren Kopf, bevor Precious sich losreißt."
 	["{npc:14527}, a troll with a wolf, walks a long path that starts at the lake in western Un'Goro and can reach the south of the crater, and {spell:19878} shows her. Talk to her and she becomes {npc:14533}, and her wolf Precious a Felstalker. The hardest of the four: Freezing Trap Precious and pull Simone well away from it, or kite Precious away and kill it first, let Simone reset and come back for her alone. Her {spell:421} hits hard, so drain her mana with {spell:3034} (a 15-second cooldown on Forever) and keep her busy; her {spell:23205} cuts your ranged attack power, so finish her in melee. Loot her head before Precious breaks free."] = "Kurtlu bir Troll olan {npc:14527}, batı Un'Goro'daki gölden başlayıp kraterin güneyine kadar uzanabilen uzun bir yol izler; {spell:19878} onu gösterir. Onunla konuş, {npc:14533}'e dönüşür, kurdu Precious da bir Felstalker'a. Dördünün en zoru: Precious'a Freezing Trap kur ve Simone'u ondan iyice uzağa çek, ya da Precious'ı kite ederek uzaklaştırıp önce onu öldür, Simone'un sıfırlanmasını bekle ve onun için tek başına geri gel. {spell:421} sert vurur, bu yüzden manasını {spell:3034} ile tüket (Forever'da 15 saniye bekleme süresi) ve onu meşgul et; {spell:23205} menzilli saldırı gücünü düşürür, o yüzden onu yakın dövüşte bitir. Precious serbest kalmadan kafasını topla.",
 
 	-- Step 5: Franklin the Friendly

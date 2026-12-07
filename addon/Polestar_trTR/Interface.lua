@@ -290,6 +290,9 @@ L["Southwest %s"] = "Güneybatı %s"
 L["West %s"] = "Batı %s"
 L["Northwest %s"] = "Kuzeybatı %s"
 L["Back into"] = "Geri gir"
+-- L["%s: %s %d/%d"] = ""
+-- L["%s drops it"] = ""
+-- L["Your %s guide asks for it: what you loot counts there."] = ""
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Polestar %s veya daha yeni bir sürüm gerekir."
@@ -348,6 +351,7 @@ L["Treasures"] = "Hazineler"
 L["Polestar"] = "Polestar"
 L["Item"] = "Eşya"
 L["Your ranged damage uses this weapon's stats, not its damage"] = "Menzilli hasarın bu silahın hasarını değil, istatistiklerini kullanır"
+-- L["profession skill too low"] = ""
 
 -- Lookup/Guide.lua
 L["NPC"] = "NPC"
@@ -832,6 +836,11 @@ L["the same, until %d"] = "aynısı, %d seviyesine kadar"
 L["%s · %d of %d"] = "%s · %d/%d"
 L["%s · %d/%d"] = "%s · %d/%d"
 L["You're in %s"] = "%s bölgesindesin"
+-- L["Unskip the skipped step?"] = ""
+-- L["Unskip all %d steps?"] = ""
+-- L["Each step comes back where it still applies."] = ""
+-- L["Unskip all"] = ""
+-- L["Every step you skipped in this guide comes back, where it still applies."] = ""
 
 -- UI/Lookup.lua
 L["Both factions"] = "Her iki taraf"
@@ -929,13 +938,22 @@ L["Load it anyway? They stay in your log, and the guide lists who takes each in.
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "Bu bölge Forever'da yeni. Rehberi deneysel ve hâlâ yapım aşamasında: denediğin için teşekkürler."
 L["This zone is new in Forever."] = "Bu bölge Forever'da yeni."
 L["Suggested"] = "Önerilen"
-L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
 L["Quests in"] = "Görev bölgeleri"
 L["Passes through"] = "Geçtiği yerler"
 L["Tools"] = "Araçlar"
 L["%s: optional class quests"] = "%s: isteğe bağlı sınıf görevleri"
 L["Import a guide"] = "Rehber içe aktar"
 L["Choose one per row"] = "Her satırdan birini seç"
+-- L["Mark as not finished"] = ""
+-- L["Mark as finished"] = ""
+-- L["Open in a tab: its steps say when it is finished."] = ""
+-- L["Marked as finished"] = ""
+-- L["%d skipped"] = ""
+-- L["%d of %d quests done"] = ""
+-- L["%d steps skipped"] = ""
+-- L["Takes the guide's check off the list."] = ""
+-- L["Moved on before its end? The list shows it finished."] = ""
+-- L["The guides window only: its scale and its text size. Right-click resets the scale."] = ""
 
 -- UI/Report.lua
 L["skipped"] = "atlandı"
@@ -1040,6 +1058,8 @@ L["or %s"] = "ya da %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "İsteğe bağlı: Auction House'tan satın al (/polestar ah)"
 L["%s, outside the instance"] = "%s, zindanın dışında"
 L["Starts the quest %s"] = "%s görevini başlatır"
+-- L["From players' recordings: most start around %s and finish around %s."] = ""
+-- L["Expected from our route model: start around %s, finish around %s."] = ""
 
 -- UI/Welcome.lua
 L["level %d %s"] = "%d. seviye %s"
@@ -1369,9 +1389,7 @@ L["Adds the target as a TomTom waypoint when TomTom is loaded."] = "TomTom yükl
 L["Use TomTom's arrow"] = "TomTom'un okunu kullan"
 L["Hides Polestar's arrow in favour of TomTom's, except on the way to another continent, where TomTom's arrow cannot point."] = "Polestar'ın okunu gizleyip TomTom'unkini kullanır; TomTom'un okunun gösteremediği başka bir kıtaya giderken hariç."
 L["Automation"] = "Otomasyon"
-L["Accept guide quests"] = "Rehber görevlerini kabul et"
 L["Only quests in the next steps of your open guides. Hold Shift to skip."] = "Yalnızca açık rehberlerinin sonraki adımlarındaki görevler. Atlamak için Shift'e basılı tut."
-L["Turn in guide quests"] = "Rehber görevlerini teslim et"
 L["Never picks between rewards. Hold Shift to skip."] = "Ödüller arasında asla seçim yapmaz. Atlamak için Shift'e basılı tut."
 L["Skip grey quests"] = "Gri görevleri atla"
 L["Pick a guide for me"] = "Benim için bir rehber seç"
@@ -1741,6 +1759,10 @@ L["A pause outside a dungeon lasts"] = "Zindan dışındaki duraklatma süresi"
 L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = "Polestar kendiliğinden devam etmeden önce duraklatmanın, zindana girmeni ne kadar bekleyeceği. Zindanın içinde, sağ salim dışarı çıkana kadar sürer. \"Ben devam ettirene kadar\" seçiliyse onu yalnızca sen bitirirsin."
 L["Until I resume it"] = "Ben devam ettirene kadar"
 L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = "Meslek rehberinin Auction House'tan hâlâ alacakları: her malzeme, kaç tane gerektiği ve biliniyorsa fiyatı. Rehber penceresinin menüsü ve adımın alışveriş listesi de bunu açar."
+-- L["Items for your other guides"] = ""
+-- L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = ""
+-- L["Liminal Passage tips"] = ""
+-- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -1852,6 +1874,14 @@ L["Every attunement and key, with how far you are"] = "Her attunement ve anahtar
 L["Not open on Forever yet"] = "Forever'da henüz açık değil"
 L["A guide to the items 1 quest in your log needs from where it is given, ending at the entrance."] = "Günlüğündeki 1 görevin ihtiyaç duyduğu eşyalar için, görevin verildiği yerden başlayıp girişte biten bir rehber."
 L["A guide to the items %d quests in your log need from where they are given, ending at the entrance."] = "Günlüğündeki %d görevin ihtiyaç duyduğu eşyalar için, görevlerin verildiği yerden başlayıp girişte biten bir rehber."
+-- L["Choose it to pick up its quests on one route with the other dungeons you choose."] = ""
+-- L["Hand in their quests"] = ""
+-- L["One guide that hands in the chosen dungeons' quests, the shortest way from where you stand. It opens in a new tab."] = ""
+-- L["Pick up their quests"] = ""
+-- L["One guide to every chosen dungeon's quests, the shortest way from where you stand. It opens in a new tab."] = ""
+-- L["%d dungeons chosen: %s"] = ""
+-- L["None of the chosen dungeons has a quest you can pick up now."] = ""
+-- L["None of the chosen dungeons' quests can be handed in yet."] = ""
 
 -- UI/Lookup.lua
 L["Mount"] = "Binek"
@@ -2117,6 +2147,11 @@ L["A key that targets what the target button finds and pings it for your group, 
 L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = "Adım tuşunun yaptığını yapan ve hedeflediği yaratığa ya da NPC'ye grubun için ping atan bir tuş."
 L["Hide the buttons with the guide"] = "Düğmeleri rehberle birlikte gizle"
 L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = "Rehber penceresi gizlendiğinde görev eşyası, Hearthstone, hedef, nadir yaratık ve çanta düğmelerini de gizle. Kapalıysa ekranda kalır ve rehberin adımlarını izlemeye devam eder. Polestar'ı gizlemek onları her durumda gizler."
+-- L["PolestarTarget macro"] = ""
+-- L["On, Polestar makes an account macro named PolestarTarget (/macro, General) for an action bar or a controller button: it targets the step's mobs and NPCs, and Polestar rewrites it as the step changes. Off, the macro is taken away again. It needs one free account macro slot; with none, chat says so and nothing is made.\n\nDefault: off."] = ""
+-- L["Tooltips"] = ""
+-- L["Replace enchants without asking"] = ""
+-- L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -2312,13 +2347,17 @@ L["Replace the game's quest lines"] = "Oyunun görev satırlarının yerine geç
 L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] = "Yaratıklarda ve nesnelerde, bu ipuçlarının belirttiği görevler için oyunun kendi satırlarını çıkar; böylece her görev bir kez görünür. Grupta oyunun satırları kalır: grubunun ilerlemesini gösterirler."
 L["Which quest first"] = "Önce hangi görev"
 L["Zone hints"] = "Bölge ipuçları"
-L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Yakında görev yoksa, seviyene uygun en çok görevi olan bölge öne çıkar ve ok görev verenlerini gösterir."
 L["XP and drop rates"] = "XP ve düşme şansları"
 L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "Her teslimin verdiği XP; eşyaları nadiren düşen bir toplama hedefi de bunu belirtir."
 L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "Kendi görevlerin, kendi sekmesinde bir rehber olarak: ok onları yürüyüşe göre en çok işi bitiren sırayla, önce en yakından ya da dakikada en çok XP verene göre götürür. Ana sayfasından, rehber penceresinin menüsünden ya da /polestar free ile aç ve kapat."
-L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "Dengeli: bir görevin yürüyüşe ve kalan işe göre verdiği XP; zaten başlanmış görevler, aynı yeri ya da yaratıkları paylaşan görevler ve yol üstündeki teslimler öne geçer. Önce en yakın: en kısa sürede ulaştığın görev, ardından komşuları. Önce dakikada en çok XP: bir görevin gerektirdiği yürüyüş ve işe göre verdiği XP."
 L["Guides for each quest"] = "Her görevin rehberleri"
 L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = "Bir görevi alan, ilerleten ya da teslim eden Polestar rehberlerini adıyla gösterir: ipuçlarında, ayrıntılarının altında ve görev günlüğünde, takipçide ve görev verenlerin listelerinde başlığının ardından bir işaret olarak."
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] = ""
+-- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
+-- L["Group and dungeon quests"] = ""
+-- L["Only first in a group"] = ""
+-- L["Order normally"] = ""
+-- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
 
 -- UI/Packs.lua (the pack report lines stay English: authors read them)
 L["turned off in the AddOns list"] = "AddOns listesinde kapalı"
@@ -2511,8 +2550,6 @@ L["Choose this reward:"] = "Bu ödülü seç:"
 L["Search every item, mount, pet, NPC and quest, and see where it comes from (/pole lookup)."] = "Her eşyayı, bineği, evcil hayvanı, NPC'yi ve görevi ara ve nereden geldiğini gör (/pole lookup)."
 L["Sources on item tooltips"] = "Eşya ipuçlarında kaynaklar"
 L["The best one or two places to get an item, ranked for this character."] = "Bir eşyayı elde etmek için en iyi bir ya da iki yer, bu karaktere göre sıralanmış."
-L["Alt-click an item for a guide"] = "Rehber için bir eşyaya Alt ile tıkla"
-L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Onu elde etmeni sağlayan bir rehber açmak için bir eşya bağlantısına, çantadaki bir eşyaya ya da ganimete Alt ile tıkla."
 L["Spot other players' mounts"] = "Diğer oyuncuların bineklerini tanı"
 L["Name the mount of a player you target or point at, and where it comes from (/pole mount)."] = "Hedeflediğin ya da üzerine geldiğin bir oyuncunun bineğinin adını ve nereden geldiğini söyle (/pole mount)."
 L["From"] = "Kaynak"
@@ -3206,6 +3243,7 @@ L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy
 L["Use %s beside %s: it becomes %s."] = "%s eşyasını %s yanında kullan: %s eşyasına dönüşür."
 L["Keep %s in your quest log until you are inside: taking it gives you %s, and dropping the quest takes it back."] = "İçeri girene kadar %s görevini görev günlüğünde tut: görevi alınca sana %s verilir, görevi iptal edersen geri alınır."
 L["Not open on Forever yet: the attunement is ready for when it opens."] = "Forever'da henüz açık değil: attunement, açıldığı zamana hazır."
+-- L["The Black Tome lies on a table up the stairs behind Archmage Arugal."] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Yol göstermeyi Shortest Path Forever'a bırak"
@@ -3533,6 +3571,7 @@ L["No custom scales yet. Paste a Pawn string above."] = "Henüz özel ölçek yo
 L["Haste (%)"] = "Hız (%)"
 L["Expertise (%)"] = "Silah ustalığı (%)"
 L["Armor penetration (%)"] = "Zırh delme (%)"
+-- L["Spell penetration"] = ""
 
 -- UI/Thanks.lua
 L["Special thanks to:"] = "Özel teşekkürler:"
@@ -3678,7 +3717,6 @@ L["Lists the quests in your log the route doesn't need: those it never hands in,
 L["Where it is turned in is not known"] = "Nerede teslim edildiği bilinmiyor"
 L["Finished quests you're still carrying"] = "Hâlâ üzerinde taşıdığın biten görevler"
 L["The route hands in every finished quest in your log."] = "Rota, günlüğündeki tüm biten görevleri teslim eder."
-L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Bunlar bitti ama önündeki rota hiçbirini teslim etmiyor: her birini kime teslim edeceğin burada. “Bana yol göster” seni en yakındakinden başlayarak onlara götürür. Gri bir görev artık neredeyse hiç XP vermez: o yoldan geçmeyeceksen iptal et."
 L["Finished quests you're still carrying (%d)"] = "Hâlâ üzerinde taşıdığın biten görevler (%d)"
 L["Hand in your finished quests"] = "Biten görevlerini teslim et"
 L["Handed in in %s"] = "Teslim yeri: %s"
@@ -3689,9 +3727,12 @@ L["Every quest in your log is part of your route."] = "Günlüğündeki tüm gö
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "Rotandaki hiçbir rehber bunları almıyor, yapmıyor ya da teslim etmiyor. İstediklerini elinde tut; “İptal et” önce oyunun kendi penceresinde onay ister."
 L["Finished: no guide of your route hands it in"] = "Bitti: rotandaki hiçbir rehber teslim etmiyor"
 L["Not in any guide of your route"] = "Rotandaki hiçbir rehberde yok"
-L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "Yol göster, görev günlüğündeki tüm bitmiş görevler için bir yolculuk sırası açar; sonraki bir rehber için tuttukların da dahil."
-L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Görev günlüğündeki tüm bitmiş görevler, rotandakiler de dahil. Yol göster tahmini bir yolculuk sırası çıkarır; yeri bilinmeyen görevler elle teslim için listede kalır. Gri bir görev artık neredeyse hiç XP vermez."
 L["Click to open its dungeon page."] = "Zindan sayfasını açmak için tıkla."
+-- L["Guide me to all"] = ""
+-- L["A travel order for every finished quest in your log, including those kept for a later guide."] = ""
+-- L["Guide me to this hand-in"] = ""
+-- L["Your route leaves these finished quests behind. Pick a quest's arrow for its hand-in. Guide me to all includes every finished quest in your log. Grey quests give almost no XP any more. Abandon them if you won't pass by."] = ""
+-- L["Pick a quest's arrow for its hand-in. Guide me to all estimates a travel order for every finished quest in your log. Unknown locations stay listed for manual hand-in. Grey quests give almost no XP any more."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "YENİ BECERİ"
@@ -3933,6 +3974,7 @@ L["New in Forever"] = "Forever'da yeni"
 -- Maps/RouteLines.lua
 L["Line"] = "Çizgi"
 L["Sparkles"] = "Pırıltılar"
+-- L["Danger: %s"] = ""
 
 -- Dungeons/Pickup.lua
 L["Pick up the quests from level %d"] = "Görevleri %d. seviyeden itibaren al"
@@ -3950,6 +3992,11 @@ L["Prerequisite quests first, about %s."] = "Önce ön koşul görevleri, yakla�
 L["Get the %s for the pad to %s"] = "Işınlanma platformu (%2$s) için %1$s edin"
 L["Unlocks a teleport to %s from %s"] = "%2$s noktasından %1$s noktasına ışınlanmayı açar"
 L["Unlocks a teleport to %s from %s. Saves about %d min."] = "%2$s noktasından %1$s noktasına ışınlanmayı açar. Yaklaşık %3$d dk kazandırır."
+-- L["Left out because you skipped them: %s"] = ""
+-- L["%s needs %s: its page has a guide to it."] = ""
+-- L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = ""
+-- L["Dungeons: %s."] = ""
+-- L["These are %d quests; your quest log has room for %d."] = ""
 
 -- Quests/Timed.lua
 L["%d h"] = "%d sa"
@@ -4248,6 +4295,8 @@ L["Boats"] = "Gemiler"
 L["Zeppelins"] = "Zeplinler"
 L["Trams & lifts"] = "Tramlar ve asansörler"
 L["Sparkle subtlety"] = "Işıltı sadeliği"
+-- L["Danger lines"] = ""
+-- L["On the world map and the minimap, draw the straight way through the other faction's town that a walk goes round as a red dotted line with a cross at its middle, and on the world map name it: \"Danger: Southshore\". It only shows it: the route and the arrow stay as they are. Needs route lines."] = ""
 
 -- QoL/ButtonsOptions.lua
 L["Out of combat"] = "Savaş dışında"
@@ -4657,6 +4706,9 @@ L["Polestar's layout always folds finished goals into one line. Pick a layout th
 L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = "Tamamlanan hedefler yerinde kalmak yerine, kompakt moddaki gibi tek bir “✓ N bitti” satırına katlanır."
 L["Count dungeon quests"] = "Zindan görevlerini say"
 L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = "Zindan görevleri ve onlara götüren görevler, rotanın parçası olmayan görevler arasında sayılır. Kapalıyken o satırın ve listesinin dışında kalırlar: sonraki bir zindan girişi için tutulur."
+-- L["Cards"] = ""
+-- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."] = ""
+-- L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "Uyarı sırası"
@@ -4861,12 +4913,14 @@ L["Quick settings"] = "Hızlı ayarlar"
 L["Open tabs (%d)"] = "Açık sekmeler (%d)"
 
 -- UI/QuickSettings.lua
-L["Auto-accept"] = "Otomatik kabul"
 L["Accepts the guide's quests when you talk to their givers."] = "Görev verenleriyle konuştuğunda rehberin görevlerini kabul eder."
-L["Auto turn-in"] = "Otomatik teslim"
 L["Hands in the guide's quests when you talk to their NPCs."] = "NPC'leriyle konuştuğunda rehberin görevlerini teslim eder."
 L["The way to the goal on the world map and the minimap."] = "Dünya haritasında ve mini haritada hedefe giden yol."
 L["All settings…"] = "Tüm ayarlar…"
+-- L["Auto-accept guide quests"] = ""
+-- L["Auto turn-in guide quests"] = ""
+-- L["Party line in compact mode"] = ""
+-- L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar'ın ayarları savaş bitince açılır."
@@ -4974,7 +5028,6 @@ L["Escort: %s"] = "Eskort: %s"
 L["Do it"] = "Yap"
 L["Nearest first"] = "Önce en yakın"
 L["Most XP a minute first"] = "Önce dakikada en çok XP"
-L["You're in Free mode: your own quests, planned for you."] = "Serbest moddasın: kendi görevlerin, senin için planlandı."
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Devam etmek için %s tuşuna bas ya da rehber penceresini aç."
@@ -5137,6 +5190,8 @@ L["The perf probe has not run yet: type /polestar perf to start it."] = "Perform
 L["Perf probe: measurements cleared."] = "Performans ölçümü: ölçümler temizlendi."
 L["/polestar perf: on, off, report or reset"] = "/polestar perf: on, off, report ya da reset"
 L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"] = "Oyununu neyin takılttığını bul: Polestar'ın kendi işini zamanlar (on, off, report, reset)"
+-- L["Polestar login times"] = ""
+-- L["/polestar perf login: what this login or /reload cost Polestar"] = ""
 
 -- UI/GuideFramePlayNext.lua
 L["Play next"] = "Sırada ne var"
@@ -5186,6 +5241,7 @@ L["New settings in this group"] = "Bu gruptaki yeni ayarlar"
 L["Add-ons"] = "Eklentiler"
 L["Language, profiles and gamepad."] = "Dil, profiller ve gamepad."
 L["Other addons, community guides and the recorder."] = "Diğer eklentiler, topluluk rehberleri ve kaydedici."
+-- L["The settings window's text: it multiplies Polestar's general text size."] = ""
 
 -- UI/Essentials.lua
 L["Most used"] = "En çok kullanılanlar"
@@ -5309,16 +5365,20 @@ L["No quests in your log are ready to hand in."] = "Görev günlüğünde teslim
 L["Wait until combat ends to load the quest data."] = "Görev verilerini yüklemek için savaşın bitmesini bekle."
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "Teslim rehberi yüklenemedi. Polestar_FreeMode eklentisinin kurulu ve etkin olduğunu kontrol et."
 L["None of these has a known place to hand it in."] = "Bunların hiçbirinin bilinen bir teslim yeri yok."
+-- L["This quest is not ready to hand in."] = ""
 
 -- Lookup/Free.lua
 L["Free mode starts after combat."] = "Serbest mod savaştan sonra başlar."
 L["Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off."] = "Serbest mod başlayamıyor: Polestar_FreeMode klasörü ya da Codex eksik veya kapalı."
 L["Free mode"] = "Serbest mod"
-L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Serbest mod: kendi görevlerini takip et (on, off, balanced, nearest, xp)"
 L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."] = "Kendi görevlerin, senin için planlanır: istediğini al, Polestar sıraya koysun, ok yolu göstersin."
 L["The best trip first: XP for the walk, quests started and stops shared."] = "Önce en iyi yolculuk: yürüyüşe göre XP, başlanmış görevler ve ortak duraklar."
 L["The most XP for each minute of walking and work first."] = "Önce yürüyüş ve iş için harcanan her dakikaya en çok XP."
 L["The quest you reach soonest first, its neighbours after it."] = "Önce en kısa sürede ulaştığın görev, ardından komşuları."
+-- L["Best rewards first"] = ""
+-- L["The best trip first: rewards for the walk, quests started and stops shared."] = ""
+-- L["The best rewards (gold, reputation, gear upgrades) for each minute of walking and work first."] = ""
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp, rewards)"] = ""
 
 -- UI/QuestLinks.lua
 L["Start quest guide"] = "Görev rehberini başlat"
@@ -5365,6 +5425,15 @@ L["Turn on Free mode"] = "Serbest modu aç"
 L["Turn off Free mode"] = "Serbest modu kapat"
 L["Takes you back to %s"] = "Seni geri götürür: %s"
 L["Leaves you with no guide open: pick one under Guides."] = "Hiçbir rehber açık kalmaz: Rehberler altından birini seç."
+-- L["Needs a group"] = ""
+-- L["A gear upgrade among its rewards"] = ""
+-- L["+%s rep"] = ""
+-- L["+%s reputation with %s"] = ""
+-- L["What its rewards sell for"] = ""
+-- L["Reward not known yet"] = ""
+-- L["No gold, reputation or gear upgrade"] = ""
+-- L["best rewards for the trip"] = ""
+-- L["Order: best rewards first"] = ""
 
 -- Page.lua
 L["Hand in finished quests"] = "Biten görevleri teslim et"
@@ -5399,13 +5468,25 @@ L["Your own quests, planned for you."] = "Kendi görevlerin, senin için planlan
 -- Layouts/Atlas/Atlas.lua
 L["Get ahead, if possible"] = "Mümkünse şimdiden hallet"
 L["Still open from steps you have passed"] = "Geçtiğin adımlardan hâlâ açık olanlar"
-L["1 quest off-guide"] = "Rehber dışında 1 görev"
-L["%d quests off-guide"] = "Rehber dışında %d görev"
 L["View"] = "Görüntüle"
 L["Training due"] = "Eğitim zamanı"
 L["New spells at your class trainer"] = "Sınıf eğitmeninde yeni büyüler"
 L["Optional objectives during this step"] = "Bu adım sırasında isteğe bağlı hedefler"
 L["Class quest"] = "Sınıf görevi"
+-- L["Atlas settings"] = ""
+-- L["Place"] = ""
+-- L["Where the cards stand: above the guide window or below it."] = ""
+-- L["Step card spacing"] = ""
+-- L["Above the title"] = ""
+-- L["Out of compact mode: the room over the step's title."] = ""
+-- L["Under the title"] = ""
+-- L["Out of compact mode: the room between the title and the line under it."] = ""
+-- L["Above the tip"] = ""
+-- L["Out of compact mode: the room over the step's tip."] = ""
+-- L["Tip padding"] = ""
+-- L["Out of compact mode: the room round the tip's text."] = ""
+-- L["XP row height"] = ""
+-- L["Out of compact mode: the XP row's height."] = ""
 
 -- Hero.lua
 L["Activate Free mode"] = "Serbest modu etkinleştir"
@@ -5597,3 +5678,58 @@ L["Hand it in to %s."] = "Teslim et: %s."
 
 -- UI/RowItems.lua
 L["Click to use it."] = "Kullanmak için tıkla."
+
+-- Core/Names.lua
+-- L["dungeon: The Drowned City"] = ""
+-- L["dungeon: Blackmaw Hold"] = ""
+-- L["dungeon: Alcaz Prison"] = ""
+-- L["dungeon: The Shaper's Terrace"] = ""
+-- L["dungeon: Krol'dok Stronghold"] = ""
+
+-- Core/GuideTexts.lua
+-- L["Lockpicking"] = ""
+
+-- QoL/TargetAccountMacro.lua
+-- L["No free account macro slot for the %s macro: delete one in /macro and it is made then."] = ""
+-- L["Made the %s macro in your account macros (/macro, General): drag it to an action bar."] = ""
+
+-- QoL/Enchant.lua
+-- L["Replaced %s with %s."] = ""
+-- L["Replaced the enchant."] = ""
+
+-- Lookup/Spotter.lua
+-- L["Ctrl+Alt-click: guide me"] = ""
+
+-- UI/LiminalCard.lua
+-- L["Liminal Passage tips are off. Turn them back on under Settings > Guide > Arrow & routes > Routes."] = ""
+-- L["LIMINAL PASSAGE"] = ""
+-- L["Use a Scroll of Liminal Passage"] = ""
+-- L["%s rests at %s. The scroll takes you there and saves about %s on this trip."] = ""
+-- L["You and your party member must both rest in an inn or a city, out of combat."] = ""
+-- L["Buy Scrolls of Liminal Passage"] = ""
+-- L["A Mage can teleport to a party member who rests in an inn or a city. You carry no scroll, and this trip is long."] = ""
+-- L["The auction house sells them."] = ""
+
+-- Lookup/Options.lua
+-- L["Click an item for a guide"] = ""
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it. You can require Ctrl as well below."] = ""
+-- L["Require Ctrl+Alt-click"] = ""
+-- L["Use Ctrl+Alt-click for Lookup instead of Alt-click. This replaces Ctrl+Alt-click item marking; the marking keys still work."] = ""
+
+-- No longer in the code (its English changed or it went away): reuse or delete.
+-- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
+-- L["Accept guide quests"] = "Rehber görevlerini kabul et"
+-- L["Turn in guide quests"] = "Rehber görevlerini teslim et"
+-- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Yakında görev yoksa, seviyene uygun en çok görevi olan bölge öne çıkar ve ok görev verenlerini gösterir."
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "Dengeli: bir görevin yürüyüşe ve kalan işe göre verdiği XP; zaten başlanmış görevler, aynı yeri ya da yaratıkları paylaşan görevler ve yol üstündeki teslimler öne geçer. Önce en yakın: en kısa sürede ulaştığın görev, ardından komşuları. Önce dakikada en çok XP: bir görevin gerektirdiği yürüyüş ve işe göre verdiği XP."
+-- L["Alt-click an item for a guide"] = "Rehber için bir eşyaya Alt ile tıkla"
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Onu elde etmeni sağlayan bir rehber açmak için bir eşya bağlantısına, çantadaki bir eşyaya ya da ganimete Alt ile tıkla."
+-- L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Bunlar bitti ama önündeki rota hiçbirini teslim etmiyor: her birini kime teslim edeceğin burada. “Bana yol göster” seni en yakındakinden başlayarak onlara götürür. Gri bir görev artık neredeyse hiç XP vermez: o yoldan geçmeyeceksen iptal et."
+-- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "Yol göster, görev günlüğündeki tüm bitmiş görevler için bir yolculuk sırası açar; sonraki bir rehber için tuttukların da dahil."
+-- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Görev günlüğündeki tüm bitmiş görevler, rotandakiler de dahil. Yol göster tahmini bir yolculuk sırası çıkarır; yeri bilinmeyen görevler elle teslim için listede kalır. Gri bir görev artık neredeyse hiç XP vermez."
+-- L["Auto-accept"] = "Otomatik kabul"
+-- L["Auto turn-in"] = "Otomatik teslim"
+-- L["You're in Free mode: your own quests, planned for you."] = "Serbest moddasın: kendi görevlerin, senin için planlandı."
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Serbest mod: kendi görevlerini takip et (on, off, balanced, nearest, xp)"
+-- L["1 quest off-guide"] = "Rehber dışında 1 görev"
+-- L["%d quests off-guide"] = "Rehber dışında %d görev"
