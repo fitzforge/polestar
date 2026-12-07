@@ -2991,7 +2991,9 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   it as a level wait does (`levelWaits`, from the nearest accept in the
   guides leading here: `Own.retake`) and plans the guide again, so the
   carried accept goes in where the route passes its giver
-  (`Own.carryChains`). Auto-accept takes a quest the loaded guide hands in
+  (`Own.carryChains`). A guide made of the quest log (`followsLog`: Free
+  mode, the hand-in guide) asks nothing (#5360): the quest leaves it with its
+  next build, the mark staying for a guide that hands it in. Auto-accept takes a quest the loaded guide hands in
   and does not take itself at its giver (`Own.retakeWants`, in
   `Engine.WantsQuest`), one the player never had too: its goals apply again
   and the route comes back for them. While carried, the quest log's and the
@@ -3015,16 +3017,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   name, `Own.respawnNote`), from the failure until the quest is taken again
   (`Own.escortFailed`). The arrow wraps a target's warning at its own width
   with two more lines for it.
-- **An escort under way** (#5009, `Own.escortAim`): while the live step's
-  current goal is an escort's work (compiled `escort`, not the accept) and
-  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
-  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
-  It leads to where the walk ends: the quest's event objective in the quest
-  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
-  goal's own place, else its quest's fallback place (`Own.questPlace`: the
-  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
-  before; failed, its goals are lost as above. The arrow's part is under
-  Nav ("Escorts").
+- **An escort under way** (#5009, `Own.escortAim`): while an escort's work
+  (compiled `escort`, not the accept; layoutOf's `escortWork`) in any step of
+  the loaded guide applies, is not done and its quest is in the log and not
+  failed (`Own.escortUnderway`: the live step's first; #5446, an escort taken
+  ahead of its step, only while it walks, `Own.escortWalking`: taken this
+  session at most its quest's time limit or `ESCORT_CAP`, 15 minutes, ago,
+  or after a /reload while its NPC is in sight; one sitting in the log holds
+  nothing), the live step's waypoint is the escort's, ahead of the
+  step's own work: its label is "Escort <NPC>" (the NPC of the quest's accept,
+  by `Names.Npc`) and it carries `escort`, that NPC's id. It leads to where
+  the walk ends: the quest's event objective in the quest database
+  (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the goal's own
+  place, else its quest's fallback place in its step (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). `Engine.EscortRunning`
+  says the same (the travel planner walks). Done, the route goes on as
+  before; failed, its goals are lost as above. The arrow's part is under Nav
+  ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
@@ -6936,16 +6945,28 @@ window re-reads it each second; `STEP_UPDATED` only at the end) and the
 arrow count it down (`Travel.LegLabel`: "Wait 4:12 for your Hearthstone, then
 hearth to Razor Hill"; `Travel.WaitText`: "Hearthstone ready in 4:12"). A
 hearth or teleport leg shows the Hearthstone's or the spell's own icon in the
-Journey and the arrow (`Travel.LegIcon`), and the Hearthstone button's slot
-offers its cast (QoL/Buttons.lua `Buttons.RouteCast`; a guide's `hearth`
-goal first). The arrow's icon casts it too: the travel button
-(`Nav/Prompts.lua`, #4975) is a see-through secure button over the dial's
-icon while the arrow is in its "instruction" mode, castable by the same rule as
-the slot (`Transit.Teleports`: known, with the reagent or a talent that does
-away with it), and stays when the slot offers the same cast. While the dial
-doesn't show the leg's icon (another addon's arrow guiding, an instance, the
-arrow not shown) it is a tile of its own just under the arrow's spot, so the
-button and its "Use the travel button" binding work on every cast leg.
+Journey (`Travel.LegIcon`); the arrow's dial never shows the game's icon: every
+leg to act on wears the house's glyph for its way of travel
+(`Arrow.LegGlyph`: Media/UI travel-hearth, -recall for Astral Recall,
+-moonglade for Teleport: Moonglade, -teleport, -portal, -fly, -boat,
+-zeppelin, -airship, -tram, -lift; `tools/media/travel.js`, 64 px), in the
+arrow's colour with the dial's glow behind it, drawn at `Arrow.LEG_ICON_SIZE`
+(0.6) of the dial, greyed while the leg waits. The
+Hearthstone button's slot offers its cast (QoL/Buttons.lua `Buttons.RouteCast`;
+a guide's `hearth` goal first), and so does the travel button
+(`Nav/Prompts.lua`, #4975), castable by the same rule as the slot
+(`Transit.Teleports`: known, with the reagent or a talent that does away with
+it), which stays when the slot offers the same cast: a secure house button just
+past the arrow's text (`Arrow.TextExtent`; over the text with
+`nav.arrowTextPos` "above", under the arrow's foot while it is hidden) saying
+what it does ("Hearth", the spell's name, "Use <item>") with its key (a
+gamepad button's chip while the gamepad is in use). While the leg waits it
+greys and counts down (`Travel.WaitText`) and the arrow's caption keeps the
+leg's own words (`Prompts.Shown`). It is filled, moved, sized, shown and hidden
+only out of combat; in a fight its words and colours still follow: greyed while
+the game won't take the cast (IsUsableItem / IsUsableSpell) or the route asks
+for another one, the change landing as the fight ends. Its "Use the travel
+button" binding works on every cast leg, whichever arrow guides.
 
 **Data.** `node tools/polestar.js travel build` writes TravelData.lua
 (committed: flight masters and flight times, boats, zeppelins, the tram and
@@ -9717,7 +9738,13 @@ used by prerequisites and `turnedin` predicates is unchanged; Core does
 not recognize a particular generated guide's ID.
 
 The generated guide keeps its existing ID, `lookup/carried/log`, and groups
-quests at a shared ender from `RoutePlan.Ender`. `Polestar_FreeMode/Route.lua`
+quests at a shared ender from `RoutePlan.Ender`. Each turn-in's note carries
+the quest's `how` (the Codex's public words). A quest whose ender an item in
+the bags calls up wherever it is used (the Codex's `endItem`, #5239: Find the
+Gems at the bowl Talvash's Phial of Scrying calls up) is a step of its own
+first: use the item where you stand, then the turn-in, no waypoint. An
+ender inside a dungeon keeps the entrance's door floor (`z`, #5452: the
+Excavation Site's door over Thelgen Rock). `Polestar_FreeMode/Route.lua`
 supplies a quick provisional order using
 direct-distance estimates from the player's position. It refines a sparse
 set of travel costs: the player to each stop, and each stop to its two
@@ -9725,7 +9752,12 @@ nearest neighbors and its provisional successor. Other pairs use the
 direct-distance approximation. `Nav.EstimateTravelCooperative` runs the
 real transport planner with a yielding CPU clock; suspended time does not
 consume the search's CPU allowance. It does not consume the public API's
-estimate budget or short-lived cache. The final stop-order search uses
+estimate budget or short-lived cache. The edges from the player may use the
+Hearthstone and class teleports; the edges from a stop use the class
+teleports only (`later`: the route spends the Hearthstone once, a class
+teleport has no cooldown), so a teleport serves the stops after the near
+ones too (#5429: Teleport: Moonglade no longer pulls Teldrassil ahead of two
+hand-ins in Tanaris). The final stop-order search uses
 `Dungeons.PlanStops` with the same cooperative clock in `opts.pause`,
 alongside its existing capacity and seed options. Existing synchronous
 callers keep their behavior. The job targets three milliseconds of work
@@ -9908,10 +9940,14 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   them moved (never per kill count), and at once on a pin, a leave-out or a
   `free.*` setting. It builds the guide again; a build that holds what the
   guide in the tab holds (the same quests in the same order, the same lines) is
-  left there, and any other takes the tab in place (`Engine.ReloadTab`: one
-  evaluation, the tab where it was and active as it was), as Lookup's
+  left there, and any other takes the tab in place the next frame
+  (`Engine.ReloadTab`: one evaluation, the tab where it was and active as it
+  was; the plan's travel estimates and the reload never share a frame, a
+  later plan in the same frame replacing the one waiting), as Lookup's
   generated guides reopen: placed from the quest log, the first open quest
-  live. On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
+  live. Its guide says `followsLog`: no quest of the log is off its route
+  (`RoutePlan.OffRoute` is empty at once; working out every guide's chain
+  anew after each plan was most of a plan's cost, #b41c680e's perf log). On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
   choice (a pin, a setting): a plan measures every walk from where the player
   is, and mid-air that is the flight path (#b41c680e: a zone change at the
   border put a quest by the path first and kept it after landing). The plan
@@ -13237,6 +13273,10 @@ was already built without it.
   the pack's quest record carries them as `l<line>,<rank>`), `parent` = a
   child quest's parent, which must be in the log for its giver to offer it
   (`u<quest>` in the pack; Lookup's pick-up accepts carry it as `parent`),
+  `endItem` = the item that calls the quest's ender up wherever it is used
+  (`E<item>` in the pack, from a `quests.json` correction: Talvash's Phial of
+  Scrying for Find the Gems, #5239; the hand-in guide hands it in where the
+  player stands while the bags hold it),
   and `web` on each quest Forever's zone,
   dungeon and raid lists carry: `{ zone, type, side, choices, items, money,
   rep }`, the zone or instance category and the list's rewards, read by the

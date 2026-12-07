@@ -101,6 +101,8 @@ emit({rawFrame=raw.f, enderFrame=at.f or false, goalFrame=goal.f or false,
 	}
 }
 
+// The entrance's door floor goes with it (#5452: Daewyn Songblade in the Excavation Site, whose door stands over
+// Thelgen Rock; without the floor the arrow walked into the spider cave below).
 #[test]
 fn dungeon_recipients_keep_the_entrance_and_inside_note_through_travel_refinement() {
 	let mut data = codex();
@@ -113,7 +115,7 @@ fn dungeon_recipients_keep_the_entrance_and_inside_note_through_travel_refinemen
 		r#"
 Polestar.Dungeons.Get = function(key)
 	if key == 'test-dungeon' then
-		return {name='Synthetic Dungeon',entrance={map=9001,x=40,y=60,f='e'}}
+		return {name='Synthetic Dungeon',entrance={map=9001,x=40,y=60,f='e',z=140}}
 	end
 end
 Polestar.Nav = {EstimateTravelCooperative=function() return nil,'unknown' end}
@@ -123,7 +125,7 @@ settle()
 local step = E.GetGuide().steps[1]
 local goal = step.goals[1]
 emit({initial=initial,note=step.note or '',goalNote=goal.note or '',quest=goal.quest,currentLog=goal.currentLog,
-	map=goal.map,x=goal.x,y=goal.y,f=goal.f})
+	map=goal.map,x=goal.x,y=goal.y,f=goal.f,z=goal.z or false})
 "#,
 	);
 	for stage in ["initial", "note", "goalNote"] {
@@ -136,6 +138,7 @@ emit({initial=initial,note=step.note or '',goalNote=goal.note or '',quest=goal.q
 	assert_eq!(out["x"], 40);
 	assert_eq!(out["y"], 60);
 	assert_eq!(out["f"], "e");
+	assert_eq!(out["z"], 140, "the door's floor, not the cave under it");
 }
 
 #[test]

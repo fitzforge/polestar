@@ -66,11 +66,41 @@ local STEP_FIELDS = { "title", "note" }
 local GOAL_FIELDS = { "note", "text" }
 local EMPTY_GOALS = {}
 
-local texts = {} -- pack id -> { pack = { english = translation }, guides = { [guide id] = { english = translation } } }
+-- pack id -> { pack = { english = translation }, guides = { [guide id] = packed } }. A guide's translations stay
+-- packed in one string (packTexts) and are unpacked only while its texts are written (apply): kept as tables
+-- they were two strings a text and a table a guide (French: 18,429 objects for 283 guides), which every full
+-- garbage collection goes over (#5454).
+local texts = {}
 local prepared = setmetatable({}, { __mode = "k" }) -- def -> { names, fields = { holder, key, english, ... } }
 local tried = {} -- pack addon -> its texts addon's "loaded" | "combat" | "missing"
 
 local function valid(s) return type(s) == "string" and s ~= "" end
+
+-- { english = translation } -> one string, each text as "<bytes>:<text>", the English then its translation.
+local function packTexts(list)
+	local parts, n = {}, 0
+	for k, v in pairs(list) do
+		if valid(k) and valid(v) then
+			parts[n + 1], parts[n + 2], parts[n + 3], parts[n + 4] = #k .. ":", k, #v .. ":", v
+			n = n + 4
+		end
+	end
+	return concat(parts, "", 1, n)
+end
+
+-- packTexts' string -> { english = translation }.
+local function unpackTexts(s)
+	local out, at, n = {}, 1, #s
+	while at <= n do
+		local c = find(s, ":", at, true)
+		local stop = c + tonumber(sub(s, at, c - 1))
+		local en = sub(s, c + 1, stop)
+		c = find(s, ":", stop + 1, true)
+		at = c + tonumber(sub(s, stop + 1, c - 1)) + 1
+		out[en] = sub(s, c + 1, at - 1)
+	end
+	return out
+end
 
 function ns.RegisterGuideTexts(loc, packId, t)
 	if loc ~= locale or english or type(packId) ~= "string" or type(t) ~= "table" then return false end
@@ -80,11 +110,7 @@ function ns.RegisterGuideTexts(loc, packId, t)
 	end
 	if type(t.guides) == "table" then
 		for id, list in pairs(t.guides) do
-			if valid(id) and type(list) == "table" then
-				local g = {}
-				for k, v in pairs(list) do if valid(k) and valid(v) then g[k] = v end end
-				into.guides[id] = g
-			end
+			if valid(id) and type(list) == "table" then into.guides[id] = packTexts(list) end
 		end
 	end
 	texts[packId] = into
@@ -131,12 +157,11 @@ local function fill(s, names, live)
 	return concat(parts, "", 1, n)
 end
 
-local function render(def, entry, en, live)
+-- g: the guide's translations (unpackTexts), nil when its pack has none.
+local function render(entry, en, live, g)
 	-- A text that spells a name otherwise than its token's English: an
 	-- English client reads the author's words.
 	if english and entry.written and valid(entry.written[en]) then return entry.written[en] end
-	local t = texts[def.pack]
-	local g = t and t.guides[def.id]
 	return fill(g and g[en] or en, entry.names, live)
 end
 
@@ -216,9 +241,12 @@ end
 
 local function apply(def, entry, from, live, escape)
 	local changed, fields = false, entry.fields
+	local t = from <= #fields and texts[def.pack]
+	local packed = t and t.guides[def.id]
+	local g = packed and unpackTexts(packed)
 	for i = from, #fields, 3 do
 		local holder, key = fields[i] or def, fields[i + 1]
-		local v = render(def, entry, fields[i + 2], live)
+		local v = render(entry, fields[i + 2], live, g)
 		if escape then v = escape(v) end
 		if holder[key] ~= v then
 			holder[key] = v

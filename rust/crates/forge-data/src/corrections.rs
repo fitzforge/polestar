@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 32] = [
+const QUEST_FIELDS: [&str; 33] = [
 	"title",
 	"level",
 	"minLevel",
@@ -578,6 +578,9 @@ const QUEST_FIELDS: [&str; 32] = [
 	"kind",
 	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
 	"area",
+	// The item that calls the quest's ender up wherever it is used (#5239: Talvash's Phial of Scrying, whose scrying
+	// bowl takes Find the Gems). The Codex's `E<item>`: the hand-in guide hands it in where the player stands.
+	"endItem",
 ];
 
 struct Ck<'a> {
@@ -907,7 +910,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.refers(&a, "quests", &v);
 					}
 				}
-				"sourceItem" => {
+				"sourceItem" | "endItem" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "items", &v);
 					}
@@ -2443,6 +2446,22 @@ mod tests {
 		assert_eq!(i.get("41").get("drops").get("npc").get("20").num(), 25.0, "a known dropper keeps its rate");
 		let st: Vec<(String, &str)> = a.entries.iter().map(|e| (format!("{} {}", e.section, e.id), e.state)).collect();
 		assert_eq!(st, vec![("quests 10".into(), "applied"), ("items 40".into(), "applied"), ("items 41".into(), "redundant")]);
+	}
+
+	// Find the Gems (2201, #5239): Talvash's Phial of Scrying calls the scrying bowl up wherever it is used. `endItem`
+	// is a quest field the check accepts, naming an item the data has; the correction sets it.
+	#[test]
+	fn end_item_is_a_quest_field_naming_an_item_5239() {
+		let src = r#""source": [{ "kind": "recording", "ref": "8 people" }], "note": "the phial calls the bowl up""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 41 }}, {src} }} }} }}"#)), None, None);
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.endItem")), "{bad:?}");
+		let c = parse_json(r#"{ "quests": { "10": { "set": { "endItem": 40 } } } }"#).unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let Some(q) = quests.as_obj() else { panic!() };
+		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
+		assert_eq!(q.get("10").get("endItem").num(), 40.0);
 	}
 
 	#[test]
