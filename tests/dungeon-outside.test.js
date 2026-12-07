@@ -164,8 +164,8 @@ for i, s in ipairs(def.steps) do
 	end
 end
 local source = Polestar.Guides.Get("test/mallet")
-def.steps[1].goals[1].count = 99
-emit({ missing = D.KeyMissing(INSIDE), rows = rows, entrance = entrance, steps = #def.steps, originalCount = source.steps[1].goals[1].count })
+def.steps[1].goals[2].count = 99
+emit({ missing = D.KeyMissing(INSIDE), rows = rows, entrance = entrance, steps = #def.steps, originalCount = source.steps[1].goals[2].count })
 `);
 	assert.equal(out.missing, true, 'the pick-up button stays available for a missing mallet');
 	assert.deepEqual(out.rows, [
