@@ -650,7 +650,6 @@
 --   With your %d quests, Free mode starts with %s.
 --   With your quest, Free mode starts with %s.
 --   You pick up quests
---   You're in Free mode: your own quests, planned for you.
 --   Your own quests, planned for you.
 --   Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads.
 --   Your quests in Free mode
@@ -886,6 +885,12 @@
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
+
+-- Machine-translated, to be reviewed (the guide menu's line on where players start and finish a leveling guide,
+-- 2 Dec 2026): translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   From players' recordings: most start around %s and finish around %s.
+--   Expected from our route model: start around %s, finish around %s.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
 local L = ns.L
@@ -1159,6 +1164,9 @@ L["South %s"] = "%s南部"
 L["Southwest %s"] = "%s西南部"
 L["West %s"] = "%s西部"
 L["Northwest %s"] = "%s西北部"
+L["%s: %s %d/%d"] = "%s：%s %d/%d"
+L["%s drops it"] = "%s 掉落"
+L["Your %s guide asks for it: what you loot counts there."] = "你的%s指南需要它：拾取的數量會計入那裡。"
 L["Back into"] = "返回"
 
 -- Core/Automation.lua
@@ -1624,13 +1632,17 @@ L["Replace the game's quest lines"] = "取代遊戲的任務行"
 L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] = "在怪物和物件上，略過遊戲自身針對這些滑鼠提示所列任務的行，讓每個任務只顯示一次。在小隊中遊戲的行會保留：它們會顯示隊伍的進度。"
 L["Which quest first"] = "先做哪個任務"
 L["Zone hints"] = "地區提示"
-L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近沒有任務時，適合你等級任務最多的地區排在最前，箭頭指向發布任務的人。"
 L["XP and drop rates"] = "經驗和掉落率"
 L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "每次交任務獲得的經驗，以及物品很少掉落的收集目標會註明。"
 L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "把你自己的任務當作指南，在單獨的分頁中：箭頭按路程上完成最多的順序帶你去，或最近的優先，或每分鐘經驗最多的優先。可在它的主頁、指南視窗的選單中或用 /polestar free 開啟和關閉。"
-L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任務給的經驗與路程和剩餘工作相比；已經開始的任務、地點或怪物相同的任務、以及順路繳交的任務排得更前。最近的優先：最快能到達的任務，然後是它附近的任務。每分鐘經驗最多的優先：任務給的經驗與路程和所需工作相比。"
 -- L["Guides for each quest"] = ""
 -- L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = ""
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] = ""
+-- L["Group and dungeon quests"] = ""
+-- L["Only first in a group"] = ""
+-- L["Order normally"] = ""
+-- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
+-- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s 已完成"
@@ -2438,6 +2450,8 @@ L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "選擇性：在拍賣場購買（/polestar ah）"
 -- L["%s, outside the instance"] = ""
 -- L["Starts the quest %s"] = ""
+L["From players' recordings: most start around %s and finish around %s."] = "根據玩家的記錄：大多數人約在 %s 級開始，約 %s 級完成。"
+L["Expected from our route model: start around %s, finish around %s."] = "依我們的路線模型預估：約 %s 級開始，約 %s 級完成。"
 
 -- UI/GuideFrame.lua
 L["Location"] = "位置"
@@ -3378,9 +3392,7 @@ L["Adds the target as a TomTom waypoint when TomTom is loaded."] = "載入 TomTo
 L["Use TomTom's arrow"] = "使用 TomTom 的箭頭"
 L["Hides Polestar's arrow in favour of TomTom's, except on the way to another continent, where TomTom's arrow cannot point."] = "隱藏 Polestar 的箭頭，改用 TomTom 的；但前往其他大陸時由 Polestar 的箭頭指引，因為 TomTom 的箭頭無法指向那裡。"
 L["Automation"] = "自動化"
-L["Accept guide quests"] = "接受指南任務"
 L["Only quests in the next steps of your open guides. Hold Shift to skip."] = "僅限開啟中指南接下來步驟的任務。按住 Shift 可跳過。"
-L["Turn in guide quests"] = "繳交指南任務"
 L["Never picks between rewards. Hold Shift to skip."] = "絕不替你選擇獎勵。按住 Shift 可跳過。"
 L["Warn about missable quests"] = "警告可能錯過的任務"
 L["Before you take a quest that closes another for good, says which in chat and leaves the accept to you."] = "在你接受會永久關閉另一個任務的任務前，於聊天中說明是哪一個，並由你決定是否接受。"
@@ -3714,6 +3726,8 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+L["Items for your other guides"] = "其他指南需要的物品"
+L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "也提示另一個開啟的指南分頁目前步驟需要的物品（烹飪指南的肉、任務物品），當附近的生物會掉落它時。拾取的數量會計入那裡。"
 -- L["A pause outside a dungeon lasts"] = ""
 -- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
 -- L["Until I resume it"] = ""
@@ -5762,12 +5776,12 @@ L["Quick settings"] = "快速設定"
 L["Open tabs (%d)"] = "開啟的分頁（%d）"
 
 -- UI/QuickSettings.lua
-L["Auto-accept"] = "自動接受"
 L["Accepts the guide's quests when you talk to their givers."] = "與任務給予者交談時接受指南的任務。"
-L["Auto turn-in"] = "自動繳交"
 L["Hands in the guide's quests when you talk to their NPCs."] = "與 NPC 交談時繳交指南的任務。"
 L["The way to the goal on the world map and the minimap."] = "在世界地圖與小地圖上通往目標的路。"
 L["All settings…"] = "所有設定…"
+L["Auto-accept guide quests"] = "自動接受指南任務"
+L["Auto turn-in guide quests"] = "自動繳交指南任務"
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 的設定會在戰鬥結束後開啟。"
@@ -5872,7 +5886,6 @@ L["Escort: %s"] = "護送：%s"
 L["Do it"] = "去做"
 L["Nearest first"] = "最近的優先"
 L["Most XP a minute first"] = "每分鐘經驗最多的優先"
-L["You're in Free mode: your own quests, planned for you."] = "你正處於自由模式：為你規劃的你自己的任務。"
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "按 %s 恢復，或打開指南視窗。"
@@ -6203,11 +6216,14 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 L["Free mode starts after combat."] = "自由模式將在戰鬥結束後啟動。"
 L["Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off."] = "自由模式無法啟動：它的資料夾 Polestar_FreeMode 或 Codex 遺失或已關閉。"
 L["Free mode"] = "自由模式"
-L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "自由模式：跟隨你自己的任務（on、off、balanced、nearest、xp）"
 L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."] = "為你規劃的你自己的任務：想接什麼就接什麼，Polestar 排好順序，箭頭帶路。"
 L["The best trip first: XP for the walk, quests started and stops shared."] = "最佳路線優先：依路程算經驗、已開始的任務和共用的地點。"
 L["The most XP for each minute of walking and work first."] = "每分鐘路程和工作經驗最多的優先。"
 L["The quest you reach soonest first, its neighbours after it."] = "最快能到達的任務優先，然後是附近的任務。"
+-- L["Best rewards first"] = ""
+-- L["The best trip first: rewards for the walk, quests started and stops shared."] = ""
+-- L["The best rewards (gold, reputation, gear upgrades) for each minute of walking and work first."] = ""
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp, rewards)"] = ""
 
 -- UI/QuestLinks.lua
 L["Start quest guide"] = "開始任務指南"
@@ -6254,6 +6270,15 @@ L["Turn on Free mode"] = "開啟自由模式"
 L["Turn off Free mode"] = "關閉自由模式"
 L["Takes you back to %s"] = "將帶你回到%s"
 L["Leaves you with no guide open: pick one under Guides."] = "關閉後不會開啟任何指南：請在「指南」中選擇一個。"
+-- L["Needs a group"] = ""
+-- L["A gear upgrade among its rewards"] = ""
+-- L["+%s rep"] = ""
+-- L["+%s reputation with %s"] = ""
+-- L["What its rewards sell for"] = ""
+-- L["Reward not known yet"] = ""
+-- L["No gold, reputation or gear upgrade"] = ""
+-- L["best rewards for the trip"] = ""
+-- L["Order: best rewards first"] = ""
 
 -- Page.lua
 L["Hand in finished quests"] = "繳交已完成的任務"
@@ -6956,9 +6981,17 @@ L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 -- L["in kill order"] = "依擊殺順序"
 -- L["loot it"] = "去拾取"
 -- L["starts a quest"] = "開始任務"
+-- L["Accept guide quests"] = "接受指南任務"
+-- L["Turn in guide quests"] = "繳交指南任務"
+-- L["Auto-accept"] = "自動接受"
+-- L["Auto turn-in"] = "自動繳交"
 -- L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "當路線的下一段是爐石、傳送或傳送門時，箭頭下方會出現一個按鈕來施放它。右鍵點擊箭頭可跳過這一段。動作按鈕中的爐石有自己的開關：關閉這個不會關閉那個。"
 -- L["Travel button under the arrow"] = "箭頭下方的旅行按鈕"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要你使用爐石時，以及路線的下一段是職業傳送或爐石時，在動作按鈕中、任務物品按鈕和目標按鈕旁顯示該施放（此時箭頭下方的旅行按鈕會讓開）。可綁定。箭頭下方的旅行按鈕有自己的開關：關閉這個不會關閉那個。"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "任務物品、爐石、目標和稀有按鈕，箭頭下方的旅行按鈕，浮動按鈕和小地圖按鈕。"
 -- L["Paused for two hours without a dungeon: Polestar resumed."] = "已暫停兩小時且未進入地城：Polestar 已恢復。"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要你使用爐石時，以及路線的下一段是職業傳送或爐石時，在動作按鈕中、任務物品按鈕和目標按鈕旁顯示該施放（此時箭頭下方的旅行按鈕會讓開）。可綁定。箭頭下方的旅行按鈕有自己的開關：關閉這個不會關閉那個。"
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任務給的經驗與路程和剩餘工作相比；已經開始的任務、地點或怪物相同的任務、以及順路繳交的任務排得更前。最近的優先：最快能到達的任務，然後是它附近的任務。每分鐘經驗最多的優先：任務給的經驗與路程和所需工作相比。"
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "自由模式：跟隨你自己的任務（on、off、balanced、nearest、xp）"
+-- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近沒有任務時，適合你等級任務最多的地區排在最前，箭頭指向發布任務的人。"
+-- L["You're in Free mode: your own quests, planned for you."] = "你正處於自由模式：為你規劃的你自己的任務。"

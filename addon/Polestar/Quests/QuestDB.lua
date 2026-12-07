@@ -696,30 +696,95 @@ end
 
 -- All known quests that start from, request, or use an item. Built when bag
 -- marks first ask, and again once more quest chunks arrived, Q.ITEM_SLICE
--- quests a frame: reading every quest's record at once took one frame 130 ms
--- (Fitz's 0.4.3-rc probe, the bags painted 25 s after login; 6,214 quests).
--- Until it is in an item has none (nil), and QUESTDB_ITEM_QUESTS says it is.
+-- quests a frame, reading only startItem, objectives and items straight from
+-- the chunks' text (no quest record decoded, like fieldOfAll above). Until it
+-- is in an item has none (nil), and QUESTDB_ITEM_QUESTS says it is.
 Q.ITEM_SLICE = 100
 local itemQuests, itemQuestsOf, itemNext -- the index, the ids it is built from, the next id's place while building
+local itemCursor = {}
+
+local function addItemQuest(item, quest)
+	if not item then return end
+	local list = itemQuests[item]
+	if not list then list = {}; itemQuests[item] = list end
+	if list[#list] ~= quest then list[#list + 1] = quest end
+end
+
+local function skipFields(s, pos, n)
+	for _ = 1, n do
+		local sep = find(s, ";", pos, true)
+		if not sep then return nil end
+		pos = sep + 1
+	end
+	return pos
+end
+
+-- One number or a `{a,b,...` list in s[a..b], stopping at the first empty element as Each does.
+local function addRawItemField(s, a, b, quest)
+	if a > b then return end
+	if byte(s, a) == 123 then -- {
+		local p = a + 1
+		while p <= b do
+			local comma = find(s, ",", p, true)
+			local stop = (comma and comma <= b) and comma - 1 or b
+			local v = tonumber(sub(s, p, stop))
+			if v == nil then break end
+			addItemQuest(v, quest)
+			if not comma or comma > b then break end
+			p = comma + 1
+		end
+	else
+		addItemQuest(tonumber(sub(s, a, b)), quest)
+	end
+end
+
+-- `{kind,id,count,...` triples in s[a..b] (count or id may be empty, e.g. `{4,1,,2,901,`).
+local function addRawObjectives(s, a, b, quest)
+	if a >= b or byte(s, a) ~= 123 then return end -- {
+	local p = a + 1
+	while p <= b do
+		local c1 = find(s, ",", p, true)
+		if not c1 or c1 > b then return end
+		local isItem = (c1 - 1 == p) and byte(s, p) == 50 -- kind 2: item
+		local p2 = c1 + 1
+		if p2 > b then return end
+		local c2 = find(s, ",", p2, true)
+		local stop2 = (c2 and c2 <= b) and c2 - 1 or b
+		if isItem and p2 <= stop2 then
+			addItemQuest(tonumber(sub(s, p2, stop2)), quest)
+		end
+		if not c2 or c2 > b then return end
+		local c3 = find(s, ",", c2 + 1, true)
+		if not c3 or c3 > b then return end
+		p = c3 + 1
+	end
+end
+
+local function scanQuestItems(payload, quest)
+	local pos = skipFields(payload, 1, QUEST_START_ITEM - 1)
+	if not pos then return end
+	local sep = find(payload, ";", pos, true)
+	addRawItemField(payload, pos, sep and sep - 1 or #payload, quest)
+	if not sep then return end
+	pos = skipFields(payload, sep + 1, QUEST_OBJ - QUEST_START_ITEM - 1)
+	if not pos then return end
+	sep = find(payload, ";", pos, true)
+	addRawObjectives(payload, pos, sep and sep - 1 or #payload, quest)
+	if not sep then return end
+	pos = skipFields(payload, sep + 1, QUEST_ITEMS - QUEST_OBJ - 1)
+	if not pos then return end
+	sep = find(payload, ";", pos, true)
+	addRawItemField(payload, pos, sep and sep - 1 or #payload, quest)
+end
+
 local function itemSlice()
 	local ids, from = itemQuestsOf, itemNext
 	if not from then return end
-	local function add(item, quest)
-		if not item then return end
-		local list = itemQuests[item]
-		if not list then list = {}; itemQuests[item] = list end
-		if list[#list] ~= quest then list[#list + 1] = quest end
-	end
 	local last = math.min(#ids, from + Q.ITEM_SLICE - 1)
 	for k = from, last do
 		local q = ids[k]
-		local rec = data.quests[q]
-		for _, item in Each(rec and rec[QUEST_START_ITEM]) do add(item, q) end
-		for _, item in Each(rec and rec[QUEST_ITEMS]) do add(item, q) end
-		local obj = rec and rec[QUEST_OBJ]
-		if type(obj) == "table" then
-			for i, kind in pairs(obj) do if i % 3 == 1 and kind == 2 then add(obj[i + 1], q) end end
-		end
+		local payload = store:Raw("quests", q, itemCursor)
+		if payload then scanQuestItems(payload, q) end
 	end
 	if last < #ids then
 		itemNext = last + 1
@@ -727,6 +792,7 @@ local function itemSlice()
 		return
 	end
 	itemNext = nil
+	itemCursor.text, itemCursor.id, itemCursor.at = nil, nil, nil
 	ns.Fire("QUESTDB_ITEM_QUESTS")
 end
 function Q.ItemQuests(itemID)
@@ -734,6 +800,7 @@ function Q.ItemQuests(itemID)
 	if itemQuestsOf ~= ids then
 		local building = itemNext ~= nil
 		itemQuests, itemQuestsOf, itemNext = {}, ids, 1
+		itemCursor.text, itemCursor.id, itemCursor.at = nil, nil, nil
 		if not building then ns.After(0, itemSlice) end
 	end
 	if itemNext then return nil end
