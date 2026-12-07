@@ -121,7 +121,7 @@ return {
 	-- Step 24: Get 138 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
 	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "Besorge 138 {item:10940} · Entzauberung: Berufe-Reiter (Standard: K)",
-	["For the crafts to 150."] = "",
+	["For the crafts to 150."] = "Für die Herstellungen bis 150.",
 
 	-- Step 25: Learn Enchant Cloak - Minor Protection
 	["Taught at 70, earlier in the guide."] = "Du lernst das schon früher im Guide bei 70.",
