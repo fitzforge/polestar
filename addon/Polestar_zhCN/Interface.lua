@@ -798,6 +798,9 @@ L["Dungeons and raids"] = "地下城和团队"
 L["Zones"] = "地区"
 L["Treasures"] = "宝藏"
 
+-- Core/GuideTexts.lua
+L["Lockpicking"] = "开锁"
+
 -- Core/Engine.lua
 L["needs %s handed in"] = "需要先交还%s"
 L["needs %s ready to hand in"] = "等%s可以交还"
