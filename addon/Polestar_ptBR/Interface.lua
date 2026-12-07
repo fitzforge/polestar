@@ -800,6 +800,14 @@
 --   About %s for %d at your level.
 --   %d %s already made
 
+-- Machine-translated, to be reviewed (the drop chance on guide window goals, 5 Dec 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   Drop chance on goals
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
+
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -1415,7 +1423,6 @@ L["Nearest %s: %s, %s."] = "Mais próximo (%s): %s, %s."
 L["No profession called %s."] = "Nenhuma profissão chamada %s."
 L["Nearby services"] = "Serviços próximos"
 L["Nearest"] = "Mais próximo"
-L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "Apontar a seta para o instrutor, instrutor de classe, conserto, reagentes, mercador, estalajadeiro, banco, casa de leilões, mestre de voo ou de estábulo mais próximo"
 L["Nearby services in map menus"] = "Serviços próximos nos menus do mapa"
 L["The world map's and minimap's tracking menus find the nearest trainer, vendor, inn, bank and more (/polestar near)."] = "Os menus de rastreamento do mapa e do minimapa encontram o instrutor, mercador, estalagem, banco e outros serviços mais próximos (/polestar near)."
 L["Weapon master"] = "Mestre de Armas"
@@ -1447,6 +1454,8 @@ L["Bows & guns"] = "Arcos e armas de fogo"
 L["Mailbox"] = "Caixa de correio"
 L["Transmogrifier"] = "Transmogrificador"
 L["No %s for your side."] = "Nenhum %s para o seu lado."
+-- L["Battlemaster"] = ""
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "Clique direito para pular este trecho."
@@ -4587,8 +4596,8 @@ L["None to hand in"] = "Nada para entregar"
 L["Quest log is clean"] = "O registro de missões está limpo"
 L["Clean up quest log"] = "Limpar registro de missões"
 L["Grey: no XP any more"] = "Cinza: não dá mais EXP"
-L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "A rota não precisa destas: nunca as entrega, ou não dão mais EXP. Abandonar pergunta antes na janela do próprio jogo."
-L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Lista as missões do seu registro de que a rota não precisa: as que ela nunca entrega e as cinzas que não dão mais EXP. Cada uma tem um botão Abandonar que pergunta antes. O menu da janela do guia também mostra isso enquanto houver alguma."
+L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "A rota não precisa destas: nunca as entrega, ou não dão mais EXP. Abandonar pergunta antes na janela do próprio jogo."
+L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Lista as missões do seu registro de que a rota não precisa: as que ela nunca entrega e as cinzas que não dão mais EXP. Cada uma tem um botão Abandonar que pergunta antes. O menu da janela do guia também mostra isso enquanto houver alguma."
 L["Where it is turned in is not known"] = "Não se sabe onde é entregue"
 L["Finished quests you're still carrying"] = "Missões concluídas que você ainda carrega"
 L["The route hands in every finished quest in your log."] = "A rota entrega todas as missões concluídas do seu registro."
@@ -5550,6 +5559,10 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
+L["Drop chance on goals"] = "Chance de saque nos objetivos"
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "Um objetivo de coletar um item de missão diz, na linha abaixo, com que frequência ele cai: \"Found all over this area: 39 spots · drops 20%\"."
+L["Drop chance %s"] = "Chance de saque %s"
+L["drops %s"] = "chance de saque %s"
 -- L["Cards"] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."] = ""
 -- L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = ""
@@ -7121,6 +7134,7 @@ L["Change it later with %s"] = "Mude depois com %s"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Os botões de item de missão, Pedra de Regresso, alvo e raro, o botão de viagem sob a seta, o botão flutuante e o botão do minimapa."
 -- L["Paused for two hours without a dungeon: Polestar resumed."] = "Duas horas pausado sem masmorra: o Polestar voltou."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Sua Pedra de Regresso nos botões de ação, ao lado dos botões de item de missão e de alvo, quando o guia mandar usá-la; e, quando o próximo trecho da rota for um teleporte de classe ou a Pedra de Regresso, esse lançamento (o botão de viagem sob a seta então sai de cena). Aceita atalho. O botão de viagem sob a seta tem seu próprio interruptor: desligar este deixa aquele ligado."
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "Apontar a seta para o instrutor, instrutor de classe, conserto, reagentes, mercador, estalajadeiro, banco, casa de leilões, mestre de voo ou de estábulo mais próximo"
 -- L["Your class quest is done. Back to %s."] = "Sua missão de classe foi concluída. De volta a %s."
 -- L["Close and return"] = "Fechar e voltar"
 -- L["Get it from %s, %s."] = "Pegue com %s, %s."

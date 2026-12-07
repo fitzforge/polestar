@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 31] = [
+const QUEST_FIELDS: [&str; 32] = [
 	"title",
 	"level",
 	"minLevel",
@@ -570,6 +570,10 @@ const QUEST_FIELDS: [&str; 31] = [
 	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
 	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
 	"unseen",
+	// Its giver offers it only once a letter has reached the character's mailbox in a capital city, which comes when
+	// the character visits one after meeting its level and earlier quests (#5228: Fahrad's Fool Me Twice). The
+	// Codex's `b`: an accept built from the Codex says so on its goal.
+	"byLetter",
 	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
 	"kind",
 	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
@@ -878,7 +882,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.err(&a, "must be text");
 					}
 				}
-				"escort" | "direct" | "unseen" => {
+				"escort" | "direct" | "unseen" | "byLetter" => {
 					if !matches!(v, V::Bool(_)) {
 						ck.err(&a, format!("{k} is true or false"));
 					}
@@ -2388,6 +2392,15 @@ mod tests {
 		let src = r#""source": { "kind": "recording", "ref": "no run" }, "note": "never recorded""#;
 		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "unseen": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
 		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "unseen": "yes" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
+	// #5228: a quest its giver offers only once a letter has come (Fool Me Twice): a flag, true or false.
+	#[test]
+	fn by_letter_is_a_flag_5228() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 5228" }, "note": "offered after the letter""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": "yes" }}, {src} }} }} }}"#)), None, None);
 		assert_eq!(bad.len(), 1, "{bad:?}");
 	}
 
