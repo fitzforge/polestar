@@ -19,7 +19,8 @@
 //!   7008 Snare Check, 7009 Tusk Tally   a Hill Boar each; Ranger Ilse (900 and 1,000 XP)
 //! (7006-7009 start from a letter, so no zone hint counts them),
 //! and quests to take: 7110 at Marshal Hale; four in Merrow Fields (map 9002), three of them around Scout Merrow;
-//! one there for the Horde, one done, one too high, one behind a prerequisite not done.
+//! one there for the Horde, one done, one too high, one behind a prerequisite not done; and five at Field Captain
+//! Brandt (map 9001, 30,70) that no recording has shown on Forever (the Codex's unseen, #5061).
 
 use forge_addontest::codex::{fixture, write_codex_pack, CodexOpts, CodexPack};
 use forge_addontest::{emitted, text, truthy, Addon, RunAddon};
@@ -309,6 +310,28 @@ emit({ title = v.title, note = v.note, map = wp and wp.map, x = wp and wp.x, y =
 	assert_eq!(out[0]["map"], 9002);
 	assert_eq!(out[0]["x"], 60);
 	assert_eq!(out[0]["y"], 40);
+	assert_eq!(text(&out[0]["note"]), "4 quests for your level, 3 of them here.");
+}
+
+#[test]
+fn the_zone_hint_leaves_out_quests_never_seen_on_forever_5061() {
+	// Field Captain Palandar's Nightmare Incursion missions (#5061): the data gives him quests nobody has met him
+	// for, and the hint sent the player to him in Duskwood. Brandt's five unseen missions, nearer than Merrow
+	// Fields, are no quests for the level: the hint still leads to Merrow's.
+	let out = run_with(
+		r#"
+w.moveTo(9001, 10, 90)
+stub.advance(1)
+assert(F.Start())
+stub.advance(2)
+local v = E.GetStepView(1)
+local wp = E.GetWaypoint()
+emit({ title = v.title, note = v.note, map = wp and wp.map, x = wp and wp.x, y = wp and wp.y })
+"#,
+		&Opts { setup: "w.complete({ 7001, 7002, 7003, 7004, 7005, 7106, 7110 })", ..Default::default() },
+	);
+	assert_eq!(text(&out[0]["title"]), "Quests for your level");
+	assert_eq!(out[0]["map"], 9002);
 	assert_eq!(text(&out[0]["note"]), "4 quests for your level, 3 of them here.");
 }
 

@@ -577,8 +577,11 @@ local function giverOf(q, p)
 	return nil
 end
 
+-- A quest no recording has shown on Forever (the Codex's unseen) is none to take:
+-- Field Captain Palandar's Nightmare Incursion missions sent the hint to an
+-- empty camp in Duskwood (#5061).
 local function takeable(q, p, grey)
-	if type(q) ~= "table" or not q.level then return false end
+	if type(q) ~= "table" or not q.level or q.unseen then return false end
 	if q.level <= grey or q.level > p.level + HINT_ABOVE then return false end
 	if Lookup.QuestBlock(q, p) then return false end
 	local K = ns.Compat
