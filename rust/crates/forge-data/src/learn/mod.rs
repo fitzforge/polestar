@@ -52,6 +52,8 @@ const ACCEPT_WINDOW: f64 = 60.0;
 const ESCORT_END: f64 = 15.0;
 /// data/recorded/escorts.json.
 pub const ESCORTS_FILE: &str = "escorts.json";
+/// data/recorded/seen.json: which quests players were offered on Forever ([`seen_facts`]).
+pub const SEEN_FILE: &str = "seen.json";
 
 /// One escort (or event) run of a session: the client's `escort` on to off, and how it ended (Some(true): the
 /// quest completed, Some(false): it failed, None: neither said).
@@ -108,6 +110,29 @@ pub fn escort_facts(escorts: &FxHashMap<i64, Vec<EscortRun>>, voter_of: &[usize]
 	crate::build::serialize_table(&out)
 }
 
+/// The seen.json facts: per quest some counted voter was offered (a giver's window listed it, or it was accepted),
+/// `voters` (everyone it was offered to), `counted` (counted voters) and `status`: `trusted` once `min_voters` counted
+/// voters were offered it, or a vouched one was ([`quorum`]), else `gap`. A quest no counted voter was offered is left
+/// out. `voter_of[sess]`: the session's voter; `counted[voter]`, `vouched[voter]`: whether it counts and is vouched.
+/// `meta` goes under `meta`: what the counts were made from (no contributor, cohort or character, counts only).
+pub fn seen_facts(offered: &FxHashMap<i64, Vec<u32>>, voter_of: &[usize], counted: &[bool], vouched: &[bool], min_voters: usize, meta: Obj) -> String {
+	let mut ids: Vec<&i64> = offered.keys().collect();
+	ids.sort_unstable();
+	let out = Obj::new();
+	for q in ids {
+		let voters: FxHashSet<usize> = offered[q].iter().map(|s| voter_of[*s as usize]).collect();
+		let agree: FxHashSet<usize> = voters.iter().copied().filter(|v| counted[*v]).collect();
+		let Some(status) = quorum(&agree, 0, min_voters, &|v| vouched[v]) else { continue };
+		let o = Obj::new();
+		o.set("voters", voters.len());
+		o.set("counted", agree.len());
+		o.set("status", status.as_str());
+		out.set(&q.to_string(), V::Obj(o));
+	}
+	out.set("meta", V::Obj(meta));
+	crate::build::serialize_table(&out)
+}
+
 /// The scopes `forge record learn` knows: `forever-new` learns every fact for the quests Forever added;
 /// `all` learns objective spots for every quest too (prerequisites and levels stay the Forever-new ones').
 pub const SCOPES: [&str; 2] = ["forever-new", "all"];
@@ -130,13 +155,15 @@ pub struct Options {
 	pub all_spots: bool,
 }
 
-/// The files `learn` writes: data/recorded/quests.json, escorts.json and meta.json,
+/// The files `learn` writes: data/recorded/quests.json, escorts.json, seen.json and meta.json,
 /// data/local/recorded/report.md and conflicts.json.
 pub struct Output {
 	pub quests: String,
 	/// data/recorded/escorts.json: how long players' escorts and event quests take, and how often they fail
 	/// ([`escort_facts`], #3439).
 	pub escorts: String,
+	/// data/recorded/seen.json: which quests players were offered on Forever ([`seen_facts`]).
+	pub seen: String,
 	pub meta: String,
 	pub report: String,
 	pub conflicts: String,
@@ -294,6 +321,8 @@ pub struct Learner<'a> {
 	lists: FxHashMap<i64, Vec<(u32, Vec<(Option<String>, Option<i64>)>)>>,
 	/// quest -> sessions that accepted, ticked or handed it in.
 	seen: FxHashMap<i64, Vec<u32>>,
+	/// quest -> sessions that were offered it (a giver's window listed it) or accepted it, every quest (seen.json).
+	offered: FxHashMap<i64, Vec<u32>>,
 	/// quest -> (session, map) of its accepts.
 	accept_maps: FxHashMap<i64, Vec<(u32, i64)>>,
 	/// Map frames sessions carry (for maps the data lacks).
@@ -325,6 +354,7 @@ impl<'a> Learner<'a> {
 			eg_read: None,
 			lists: FxHashMap::default(),
 			seen: FxHashMap::default(),
+			offered: FxHashMap::default(),
 			accept_maps: FxHashMap::default(),
 			session_frames: FxHashMap::default(),
 			escorts: FxHashMap::default(),
@@ -416,6 +446,8 @@ impl<'a> Learner<'a> {
 		let mut escort_on: FxHashMap<i64, f64> = FxHashMap::default();
 		let mut runs: Vec<(i64, f64, f64)> = Vec::new();
 		let mut ends: Vec<(i64, f64, bool)> = Vec::new();
+		// The quests this session was offered (a giver's window listed them) or accepted, for seen.json.
+		let mut offered: FxHashSet<i64> = FxHashSet::default();
 		for ev in rec.get("events").items() {
 			let t = t0 + ev.get("t").as_num().filter(|n| n.is_finite()).unwrap_or(0.0);
 			let q = pos_int(&ev.get("q"));
@@ -442,9 +474,11 @@ impl<'a> Learner<'a> {
 					}
 				}
 				"offer" => {
+					let available = ids(&ev.get("available"));
+					offered.extend(available.iter().copied());
 					rows.push(row(Row::Window(Window {
 						npc,
-						available: ids(&ev.get("available")),
+						available,
 						not_offered: ids(&ev.get("notOffered")),
 						active: ids(&ev.get("active")),
 						log: ids(&ev.get("log")),
@@ -460,6 +494,7 @@ impl<'a> Learner<'a> {
 				}
 				"accept" => {
 					if let Some(q) = q {
+						offered.insert(q);
 						let npc = npc.or(if t - last_win.1 <= ACCEPT_WINDOW { last_win.0 } else { None });
 						rows.push(row(Row::Accept(q, npc)));
 						if spot_scope(q) {
@@ -507,6 +542,9 @@ impl<'a> Learner<'a> {
 		for (q, on, off) in runs {
 			let done = ends.iter().filter(|(eq, t, _)| *eq == q && *t >= on && *t <= off + ESCORT_END).min_by(|a, b| a.1.total_cmp(&b.1)).map(|e| e.2);
 			self.escorts.entry(q).or_default().push(EscortRun { sess, build, secs: off - on, done });
+		}
+		for q in offered {
+			self.offered.entry(q).or_default().push(sess);
 		}
 	}
 }
@@ -1287,6 +1325,14 @@ impl Learner<'_> {
 		let scope_name = if self.all_spots { "all" } else { "forever-new" };
 		let mut o = render(&out, &ctx, &archive, verdicts_meta, previous, &|q| (self.scope)(q), scope_name);
 		o.escorts = escort_facts(&self.escorts, &sess_voter, &counted, self.cfg.min_voters);
+		let sm = Obj::new();
+		sm.set("through", archive.newest_received);
+		sm.set("revision", archive.revision.as_str());
+		sm.set("sessions", archive.sessions);
+		sm.set("voters", archive.voters);
+		sm.set("counted", archive.counted);
+		sm.set("minVoters", self.cfg.min_voters);
+		o.seen = seen_facts(&self.offered, &sess_voter, &counted, &ctx.vouched, self.cfg.min_voters, sm);
 		o
 	}
 }
@@ -1672,7 +1718,7 @@ fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String
 		),
 		format!("vs corrections: {}; conflicts: {}", ordered.iter().filter(|(_, f)| f.class == Class::VsCorrection).count(), ordered.iter().filter(|(_, f)| f.class == Class::Conflict).count()),
 	];
-	Output { quests: quests_text, escorts: String::new(), meta: meta_text, report: r, conflicts: conflicts_text, summary }
+	Output { quests: quests_text, escorts: String::new(), seen: String::new(), meta: meta_text, report: r, conflicts: conflicts_text, summary }
 }
 
 // ---------------------------------------------------------------- the command
@@ -1833,24 +1879,33 @@ pub fn objective_spots(q: &V, rec: &V, provisional: bool) -> BTreeMap<usize, (i6
 	out
 }
 
-/// What the Codex reads of the learned layer: the snapshot and the corrections (whose fields it
-/// never changes).
+/// What the Codex reads of the learned layer: the snapshot, which quests players were offered (seen.json) and the
+/// corrections (whose fields it never changes).
 pub struct Snapshot {
 	pub quests: V,
+	/// data/recorded/seen.json ([`seen_facts`]): per quest players were offered, its counts and status.
+	pub seen: V,
 	pub corrections: V,
 }
 
 impl Default for Snapshot {
 	fn default() -> Snapshot {
-		Snapshot { quests: V::obj(), corrections: V::obj() }
+		Snapshot { quests: V::obj(), seen: V::obj(), corrections: V::obj() }
 	}
 }
 
 impl Snapshot {
-	/// `<root>/data/recorded/quests.json` and `<root>`'s corrections (each empty when absent).
+	/// `<root>/data/recorded/quests.json`, `seen.json` and `<root>`'s corrections (each empty when absent).
 	pub fn load(root: &Path) -> Result<Snapshot, String> {
 		let c = crate::corrections::locate(root);
-		Ok(Snapshot { quests: load(&root.join(DIR).join(FILE))?, corrections: if c.exists() { crate::corrections::load(&c)? } else { V::obj() } })
+		Ok(Snapshot { quests: load(&root.join(DIR).join(FILE))?, seen: load(&root.join(DIR).join(SEEN_FILE))?, corrections: if c.exists() { crate::corrections::load(&c)? } else { V::obj() } })
+	}
+
+	/// Whether players were offered quest `id` on Forever: Some(true) when enough established players were (seen.json
+	/// `trusted`), Some(false) when fewer were, None when no counted player was.
+	pub fn seen(&self, id: &str) -> Option<bool> {
+		let f = self.seen.get(id);
+		f.truthy().then(|| f.get("status").as_str() == Some("trusted"))
 	}
 }
 

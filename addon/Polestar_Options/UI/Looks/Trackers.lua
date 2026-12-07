@@ -262,8 +262,11 @@ local function lightTracker(s, kind, f, fight)
 	s:Light(k .. "outline", unpack(titles))
 	s:Light(k .. "bodySize", unpack(bodies))
 	if kind == "flight" then s:Light("trackers.flight.format", t.titles[1]) end
-	-- The dungeon tracker's list (what is left): the whole panel.
-	if kind == "dungeon" then s:Light("trackers.dungeon.compact", f) end
+	-- The dungeon tracker's list (what is left) and its style: the whole panel.
+	if kind == "dungeon" then
+		s:Light("trackers.dungeon.compact", f)
+		s:Light("trackers.dungeon.style", f)
+	end
 end
 
 -- A band of trackers (UI.Preview.Band): kinds (their sandbox panels), with
@@ -416,15 +419,19 @@ local function register(spec)
 end
 
 -- A tracker panel's one section, in its anatomy's order: its on/off in the
--- header; size, width, opacity, ground with its colour, border with its
--- colour, its bar when it has one, its type (outline behind the size's cog),
--- when it shows (noRules: none, for the flight timer, which shows only on a
--- flight path: never in a fight, never inside an instance).
+-- header; size, width, opacity, its style when it has one (opts.style),
+-- ground with its colour, border with its colour, its bar when it has one,
+-- its type (outline behind the size's cog), when it shows (noRules: none, for
+-- the flight timer, which shows only on a flight path: never in a fight,
+-- never inside an instance).
 local function panelPage(tab, kind, what, spec, opts)
 	opts = opts or {}
 	local k = "trackers." .. kind .. "."
 	local combat = { { value = "show", label = L["Keep visible"] }, { value = "fade", label = L["Fade out"] }, { value = "hide", label = L["Hide"] } }
 	if opts.guideRule then table.insert(combat, 1, { value = "guide", label = L["As the guide window"] }) end
+	-- Transparent or Solid sets the ground's opacity and the border itself (UI/Trackers.lua): their sliders wait.
+	local styled = opts.style and function() local v = TR.Get(kind, "style"); return v == "transparent" or v == "solid" end or nil
+	local styleWhy = styled and L["Its style sets it: choose Theme to change it."] or nil
 	local controls = {}
 	for _, c in ipairs(spec.controls or {}) do controls[#controls + 1] = c end
 	for _, c in ipairs({
@@ -437,7 +444,16 @@ local function panelPage(tab, kind, what, spec, opts)
 		{ kind = "slider", key = k .. "alpha", label = L["Opacity"], min = 0.2, max = 1, step = 0.05, format = pct, new = NEW,
 			help = format(L["How solid the %s is, text and all."], what),
 			search = "opacity, transparency, alpha, see through, faint, " .. what },
+	}) do controls[#controls + 1] = c end
+	if opts.style then
+		controls[#controls + 1] = { kind = "dropdown", key = k .. "style", label = L["Style"], new = "0.4.5",
+			choices = { { value = "theme", label = L["Theme"] }, { value = "transparent", label = L["Transparent"] }, { value = "solid", label = L["Solid"] } },
+			help = format(L["Theme: the %s as the theme draws it, at the Background and Border below. Transparent: no background or border, its text outlined. Solid: a background at full opacity and a border."], what),
+			search = "style, transparent, see through, no background, no border, solid, opaque, backing, " .. what }
+	end
+	for _, c in ipairs({
 		{ kind = "slider", key = k .. "bgAlpha", label = L["Background"], min = 0, max = 1, step = 0.05, format = pct, new = NEW,
+			disabled = styled, offWhy = styleWhy,
 			help = L["Its background's opacity against every Polestar window's (Theme), and its own colour (the swatch). 0 leaves the text on the world."],
 			search = "background, backing, ground, transparent, see through, opacity, colour, tint, " .. what,
 			extras = {
@@ -447,6 +463,7 @@ local function panelPage(tab, kind, what, spec, opts)
 					shown = function() return Theme.Color("bg") end, source = function() return L["Theme"] end },
 			} },
 		{ kind = "slider", key = k .. "borderSize", label = L["Border"], min = 0, max = 4, step = 1, new = NEW,
+			disabled = styled, offWhy = styleWhy,
 			format = function(v) return v < 0.5 and L["Theme"] or px(v) end,
 			help = L["Its border's thickness in screen pixels (Theme: the windows' own), and its own colour (the swatch), shown even with the windows' border off."],
 			search = "border, thickness, width, outline, edge, frame colour, " .. what,
@@ -588,7 +605,7 @@ panelPage(DUNGEON, "dungeon", L["dungeon tracker"], {
 			help = L["Only the objectives still open."],
 			search = "compact, small, short, objectives, dungeon tracker" },
 	},
-}, { minW = 220, maxW = 460, titleLabel = L["Heading size"], titleHelp = L["The size of the dungeon's name and the headings against Polestar's text size."] })
+}, { minW = 220, maxW = 460, style = true, titleLabel = L["Heading size"], titleHelp = L["The size of the dungeon's name and the headings against Polestar's text size."] })
 
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab): three sizes of the trackers as picture

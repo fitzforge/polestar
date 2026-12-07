@@ -1,7 +1,7 @@
 -- The update card and the guide window's update line (Core/Update.lua says
 -- what is known).
 --
--- The card: the class quest heads-up's card (UI/ClassToast.lua) with
+-- The card: the heads-up card (UI/ClassToast.lua) with
 -- "POLESTAR UPDATE", "Polestar 0.3.7 is out", "You're on 0.3.6." (two or more
 -- releases behind: "You're on 0.3.5, 2 updates behind: fixes for the quests
 -- and arrow issues players report are in the newer versions."), how to

@@ -16783,6 +16783,50 @@
 			"pr": 3284
 		},
 		{
+			"id": "5435-winterspring-kernda-deadwood-totem-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 8470,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): Kernda would not take Deadwood Ritual Totem (8470), and the Alliance Winterspring guide's Kernda step held only `when onquest 8470`. Kernda takes the totem from Neutral with the Timbermaw, as the step's own tip says; every other Kernda hand-in in the guides (Alliance and Horde Felwood, Horde Eastern Plaguelands and Felwood, and the Timbermaw Hold reputation guide after its Neutral goal) already shows only from Neutral. The step now does too.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 8470 reputation Timbermaw Hold (576) 0 (Neutral); item 20741 starts it"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5435: the hand-in refused at Unfriendly"
+				}
+			],
+			"issue": 5435
+		},
+		{
+			"id": "5435-winterspring-kernda-winterfall-totem-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 8471,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): Kernda would not take Winterfall Ritual Totem (8471), and the Alliance Winterspring guide's Kernda step held only `when onquest 8471`. Kernda takes the totem from Neutral with the Timbermaw, as the step's own tip says; every other Kernda hand-in in the guides (Alliance and Horde Felwood, Horde Eastern Plaguelands and Felwood, and the Timbermaw Hold reputation guide after its Neutral goal) already shows only from Neutral. The step now does too.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 8471 reputation Timbermaw Hold (576) 0 (Neutral); item 20742 starts it"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5435: the hand-in refused at Unfriendly"
+				}
+			],
+			"issue": 5435
+		},
+		{
 			"id": "horde-searing-gorge-flames-casing-level-52",
 			"faction": "Horde",
 			"at": {
@@ -19255,6 +19299,26 @@
 				"ref": "players' recordings and reports of the way in, as the guide's comment above the step says"
 			},
 			"issue": 4467
+		},
+		{
+			"id": "5279-keep-shendralas-92914-complete",
+			"at": {
+				"quest": 92914,
+				"goal": "complete",
+				"guide": "forever/40-50/shendralas"
+			},
+			"way": {
+				"keep": {
+					"kind": "phasing",
+					"reason": "riding up to the eastern pylon ticks Strange Pylons' Eastern pylon found (#5279)"
+				}
+			},
+			"note": "#5279, #5164: a leveling step of places only is a hidden via on the way to the next step (#4467), and the arrow drops a via the player stands farther from than the work. The eastern pylon is a line of Strange Pylons' quest log, which ticks as the player rides up to it, so from the western pylon the guide went straight to the temple and the quest could not be finished there. It stays a step of its own.",
+			"source": {
+				"kind": "recording",
+				"ref": "players' in-game recordings: Eastern pylon found ticked as a player rode up to the eastern pylon (Shen'dralas 73.01,23.64), as forever-db/corrections/quests.json records for 92914"
+			},
+			"issue": 5279
 		},
 		{
 			"id": "4467-keep-03-darkshore-return-98393-accept",
@@ -23898,6 +23962,30 @@
 			"issue": 4583
 		},
 		{
+			"id": "darrowshire-spirits-rise-from-kills-note",
+			"faction": "Horde",
+			"at": { "quest": 5211, "goal": "objective", "objective": 1 },
+			"goalNote": "each spirit rises where a Cannibal Ghoul, Gibbering Ghoul or Diseased Flayer dies: talk to it before it fades",
+			"note": "Defenders of Darrowshire: the talk line read only Free Darrowshire Spirits: talk to them, with the three kills that leave the spirits as optional lines below it, so a player at the arrow looked for spirits standing in the world (a follow-up to #3309). The line's note says where they come from.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "Iroh Hulk (Horde Hunter 57, 0.4.3 with next at c352d8ff8): on Corin's Crossing's step the arrow left the town for 57.3,33.7, in the north-east, and said Arrived there with no spirit in sight" },
+				{ "kind": "questie", "ref": "Darrowshire Spirit (11064) has no spawn of its own: one rises where a Cannibal Ghoul (8530), Gibbering Ghoul (8531) or Diseased Flayer (8532) dies; the step's Gibbering Ghoul kill line has its spots at 53.4,56.8 and 52.2,62.1, in Corin's Crossing" }
+			],
+			"issue": 3309
+		},
+		{
+			"id": "4436-ravencrest-monument-flare-gun-gate",
+			"faction": "Alliance",
+			"at": { "quest": 3449, "goal": "turnin", "guide": "forever/alliance/50-60/01-burning-steppes" },
+			"when": "turnedin 3451",
+			"note": "#4436: Pilot Xiggs Fuselighter at Ravencrest Monument only lands to take Arcane Runes (3449) when signalled with the Standard Issue Flare Gun (10444), which Xiggs in Ironforge hands out with Signal for Pickup (3451) on the Searing Gorge guide's Ironforge stop. A player who missed that stop was sent swimming to the island and stranded. The hand-in step shows only once Signal for Pickup is handed in: gated on the quest, not on carrying the gun, so the step stays while the gun is fired on the island (the repeatable Signal for Pickup, 3483, hands out another, so the gun may be used up).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4436 (Feeshy, 0.4.3.1): sent to Ravencrest Monument to turn in Arcane Runes (3449) without the Standard Issue Flare Gun (10444)" },
+				{ "kind": "pfquest", "ref": "3451 Signal for Pickup and its repeatable 3483, both at Xiggs Fuselighter (8517) in Ironforge; 10444's only source is 8517" }
+			],
+			"issue": 4436
+		},
+		{
 			"id": "item-start-row-lonebrows-journal",
 			"faction": "Alliance",
 			"at": { "quest": 1100, "goal": "accept", "guide": "forever/alliance/30-40/03-ashenvale" },
@@ -23940,6 +24028,19 @@
 				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 74 people took 4451, none at an NPC's window" }
 			],
 			"pr": 4951
+		},
+		{
+			"id": "3996-kromgrul-cave-mouth",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "objective", "objective": 1 },
+			"way": { "at": { "map": 1428, "x": 82.7, "y": 38.9, "frame": "era" }, "label": "Dreadmaul Rock cave" },
+			"note": "The walk to Krom'Grul ends at the cave mouth on Dreadmaul Rock's north side, where the reporter went in, before the arrow points into the cave at him.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3996 (Meta, 0.4.2.2): the arrow led onto Dreadmaul Rock above the cave; the cave entrance at 82.71,38.86 and Krom'Grul inside at 79.82,47.49, read with /polestar where" },
+				{ "kind": "pfquest", "ref": "Krom'Grul (8977) spawns in the Burning Steppes at 79.66,47.43 (our NPC data)" },
+				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
+			],
+			"issue": 3996
 		}
 	]
 }
