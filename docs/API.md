@@ -128,6 +128,43 @@ objectives done, ready to hand in. Each returns `true` or `false`, never
 `nil` (`false` on a client without the call), and reads the game itself: no
 data addon has to be loaded.
 
+### Optional UI presenters
+
+These version-1 hooks take a stable, nonempty addon name as `owner`. One
+owner can register per hook. Check that the hook exists before calling it.
+A different owner or invalid arguments return `false`; releasing a hook
+restores the native presentation. The host owns its frames and does not
+replace Polestar's quest, routing or taxi logic.
+
+- `Polestar.API.TooltipPresentation.SetOwner(owner, owns)`: return `true`
+  from `owns(tooltip, kind)` to cover Polestar's native `"unit"`, `"item"`
+  or `"gear"` lines on that tooltip. Pass `nil` to release.
+- `Polestar.Nav.API.TransportAlerts.SetPresenter(owner, show, hide)`:
+  `show(title, caption, progress, secondsLeft, dismiss)` must return `true`
+  to handle the countdown. It is called during the countdown; returning
+  `false` gives the remaining time back to the native banner. Call
+  `dismiss()` to dismiss that alert. `hide()` clears the host's display.
+  Pass `nil, nil` to release. This hook does not present unrelated notices.
+- `Polestar.Maps.FlightDisplay.SetPresenter(owner, handlesTaxi)`: return
+  `true` from `handlesTaxi()` while the host displays the active taxi,
+  so Polestar hides its duplicate timer. Pass `nil` to release.
+  Timing and saved flight records stay with Polestar.
+- `Polestar.API.TargetMarkers.SetPresenter(owner, fn)`: for the active
+  guide target, `fn(info, worldEnabled, minimapEnabled)` returns
+  `worldCovered, minimapCovered`. Each true return hides only that
+  surface's native target pin. `info` contains `questID`, `action`,
+  `objective`, `npc`, `object`, `item`, `map`, and normalized `x`/`y`;
+  it is nil when no eligible target remains. Pass `nil` to release, or
+  call `Refresh(owner)` if coverage changes without a new target.
+- `Polestar.API.TargetCaption.Set(owner, enabled, x, y, size)`: position
+  Polestar's existing target button at the host's caption. Coordinates
+  describe the button center in `UIParent` units from its bottom-left.
+  While enabled, pass nil coordinates to hide the caption button until
+  geometry is ready. Set `enabled` to false to restore normal placement.
+  The player keeps their saved button mode and existing key binding.
+  Geometry changes wait until combat ends; the game hides the caption's
+  mouse target during combat.
+
 ### Messages
 
 `Polestar.On(message, handler)` calls `handler(...)` each time Polestar fires

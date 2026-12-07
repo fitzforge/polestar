@@ -181,6 +181,8 @@ function Gear.TooltipLines(link)
 end
 
 ns.Hooks.ItemLines("Gear", function(tooltip, link, itemID)
+	local presentation = ns.API and ns.API.TooltipPresentation
+	if presentation and presentation.Owns(tooltip, "gear") then return end
 	if type(link) ~= "string" then link = itemID and ("item:" .. itemID) or nil end
 	if not link then return end
 	local H = ns.Hooks
