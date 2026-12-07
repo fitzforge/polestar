@@ -580,9 +580,8 @@ its source is in [apps/client](apps/client).
   your race, class, level and location, and each guide hands over to the
   next one in its chain when you finish it.
 - **Any leveling guide on its own.** Start a guide without the ones before
-  it and, when much of its quest XP follows on from an earlier guide you
-  haven't done, the window says so near the start, with a rough count of the
-  extra grinding minutes and a button that opens that earlier guide.
+  it and it fills in with nearby quests; the guide menu's suggestions list
+  such a guide after the others of its zone and level.
 - **Tabs.** Up to six guides open at once (a leveling route and a profession,
   say); quests are auto-accepted for all of them. In the compact window, two
   or more open guides show as a slim tab strip above the step bar, each with
@@ -1364,7 +1363,6 @@ the gamepad interface is on.
 | `instances [clear]` | Instance limits, runs and lockouts |
 | `dungeons [name]` | Open Dungeons, or a dungeon's page |
 | `dungeontoast [dungeon]` | Show the dungeon heads-up again (the next one due, or a dungeon) |
-| `classtoast [quest id]` | Show the class quest heads-up again (the next one due, or a quest id) |
 | `lookup [search]` | Open Lookup, optionally searching |
 | `mount` | Look up the mount of your target (or mouseover) and how to get it |
 | `alts` | Open Characters: every character on the account |
