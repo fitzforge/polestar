@@ -43,6 +43,8 @@ const PAIRS = [
 	{ file: 'mining-engineering', gather: 'Mining', craft: 'Engineering', verb: 'Mine', doing: 'mining', zone: 'Ironforge' },
 	{ file: 'skinning-leatherworking', gather: 'Skinning', craft: 'Leatherworking', verb: 'Skin', doing: 'skinning', zone: 'Orgrimmar' },
 	{ file: 'fishing-cooking', gather: 'Fishing', craft: 'Cooking', verb: 'Fish', doing: 'fishing', zone: 'Ironforge', side: fishingSide, guards: false, single: true },
+	// The Cooking guide's meat way (its route file's `ways`): the beasts Skinning sends you to drop the meat it cooks.
+	{ file: 'skinning-cooking', gather: 'Skinning', craft: 'Cooking', verb: 'Skin', doing: 'skinning', zone: 'Orgrimmar', way: 'meat', drops: true, keywords: ['cooking meat', 'cook what I kill', 'cook what you kill', 'skinning cooking'] },
 ];
 
 // A share of a stretch's material below this many is not worth a step of its own: the next step's loop
@@ -67,6 +69,42 @@ function blocks(text) {
 }
 
 const roundDown = (v) => Math.max(1, Math.floor(v / 5) * 5);
+
+// A crafting guide's draft down one way of its route's choice (`ways`): each fork of the choice gives its way's bands,
+// no choice is asked, and the way's `intro` (else the route's) heads it.
+function wayDraft(name, data, way) {
+	const { loadRoute, routeGuide } = require('./route');
+	const route = loadRoute(name);
+	const option = ((route.ways || {}).options || []).find((o) => o.way === way);
+	if (!option) throw new Error(`${name}: the route has no way "${way}"`);
+	const sections = route.sections.map((s) => ({ ...s, route: s.route.flatMap((x) => (x.fork && x.ways.some((w) => w.way === way) ? x.ways.find((w) => w.way === way).route : [x])) }));
+	return routeGuide(name, data, { route: { ...route, ways: undefined, keywords: undefined, intro: option.intro || route.intro, sections }, command: 'profession gathering build' });
+}
+
+// What the beasts of each gathering area drop besides what skinning gives (a meat way's meat: the data's drop
+// chances, per beast killed): added to the area's yield and the band's rate, so a crafting stretch's drops are
+// gathered in the areas whose beasts drop them. The band's rate of a drop is what a beast gives in the areas that
+// drop it (the step leads to those alone). `items`: the drop materials to count.
+function addDrops(ctx, track, items) {
+	for (const e of track) {
+		if (e.kind !== 'band' || !e.loops) continue;
+		const sum = new Map();
+		const giving = new Map();
+		e.loops.forEach((l, i) => {
+			const a = l.area;
+			for (const item of items) {
+				const chances = (((ctx.data.item(item) || {}).drops || {}).npc) || {};
+				let n = 0;
+				for (const p of a.on || []) if (p.id !== undefined && chances[p.id] > 0) n += ((p.up === undefined ? 1 : p.up) * chances[p.id]) / 100;
+				if (n <= 0) continue;
+				e.perLoop[i].set(item, n);
+				sum.set(item, (sum.get(item) || 0) + n / a.up);
+				giving.set(item, (giving.get(item) || 0) + 1);
+			}
+		});
+		for (const [item, n] of sum) e.rate.items.set(item, n / giving.get(item));
+	}
+}
 
 // The gathering side: the gathering guide's plan, each band with its rates (per node gathered: skill
 // points, items) and its areas, each with its `area` line (build.js areaLine) as `line`.
@@ -124,7 +162,7 @@ function renderPair(ctx, pair) {
 	// The gathering side's places: a fishing pair's are waters (pair-fishing.js), the others' areas.
 	const W = G === 'Fishing' ? { one: 'water', many: 'waters' } : { one: 'area', many: 'areas' };
 	const P = pair.craft;
-	const draft = side ? side.draft : draftGuide(P, data);
+	const draft = side ? side.draft : pair.way ? wayDraft(P, data, pair.way) : draftGuide(P, data);
 	// A crafting guide built from its route file (route.js) comes as one-action steps (`blocks`): the pair keeps
 	// them, one action and one short line of why each (docs/forge/professions.md, "Route files").
 	const routed = !!draft.blocks;
@@ -132,6 +170,10 @@ function renderPair(ctx, pair) {
 	const single = routed || !!pair.single;
 	const itemName = (id) => (ctx.data.item(id) || {}).name || `item ${id}`;
 	const track = side ? side.track : gatherTrack(ctx, gprof);
+	// What the gathering gives of itself (skins), before the beasts' drops are added.
+	const gathered0 = new Set(track.flatMap((e) => (e.perLoop || []).flatMap((y) => [...y.keys()])));
+	// A meat way's meat drops from the beasts skinned (`drops`): the route's materials got by `drop`.
+	if (pair.drops) addDrops(ctx, track, Object.entries(draft.route.materials || {}).filter(([, ways]) => ways.includes('drop')).map(([k]) => Number(k)));
 	const smelts = smeltsOf(ctx);
 	// What the gathering side gives: every item a band's loops give at a twentieth of their yield or more.
 	const gathered = new Set();
@@ -161,7 +203,9 @@ function renderPair(ctx, pair) {
 	// other's, and so is a goal of the other faction (`turnin 6608 only Horde`).
 	const FACTION_ONLY = /^ {2}only (Alliance|Horde)$/;
 	const push = (lines) => {
-		const [head, ...all] = lines;
+		const [head, ...given] = lines;
+		// A routed draft's step for the variant's characters (a band's `only`) says so already: the variant's line stands.
+		const all = variant ? given.filter((l) => l !== `  only ${variant}`) : given;
 		const own = all.find((l) => /^ {2}only /.test(l));
 		const faction = /^(Alliance|Horde)$/.test(variant || '') ? variant : null;
 		if (variant && own) {
@@ -273,10 +317,14 @@ function renderPair(ctx, pair) {
 			.filter(Boolean);
 	// Gather `n` nodes in band e (`skill` false: a band the skill is past, no points): skill, stock and the
 	// report move on.
-	const gatherNodes = (e, n, skill = true) => {
+	// A beast's drops (`drops`) come only where the step leads, the areas that drop what it is for (`targets`): the band's
+	// rate of a drop is its areas', not every area's.
+	const gatherNodes = (e, n, skill = true, targets = null) => {
 		const from = st.g;
 		if (skill) st.g = Math.min(e.to, st.g + n * e.rate.gain);
-		for (const [item, per] of e.rate.items) {
+		for (const [item, all] of e.rate.items) {
+			if (isDrop(item) && !(targets && targets.has(item))) continue;
+			const per = isDrop(item) ? dropRate(e, item) : all;
 			st.stock.set(item, (st.stock.get(item) || 0) + n * per);
 			report.gathered.set(item, (report.gathered.get(item) || 0) + n * per);
 		}
@@ -386,10 +434,42 @@ function renderPair(ctx, pair) {
 	// band above that does (the skill catches up to it first).
 	const RICH = 0.5;
 	const bands = () => track.filter((x) => x.kind === 'band' && visible(x));
-	const rate = (e, raw) => (e && e.rate.items.get(raw)) || 0;
+	const rate = (e, raw) => (e && (isDrop(raw) ? dropRate(e, raw) : e.rate.items.get(raw))) || 0;
 	const bestOf = (list, raw) => list.reduce((m, x) => Math.max(m, rate(x, raw)), 0);
 	const below = (e) => bands().filter((x) => x.from <= (e ? e.from : 300));
-	const here = (e, raw) => !!e && rate(e, raw) > 0 && rate(e, raw) >= RICH * bestOf(below(e), raw);
+	// A drop the beasts give (`drops`: a meat way's meat) is got where the skill is whenever the band's areas give some:
+	// it comes with the skinning, never a reason to skin elsewhere.
+	const isDrop = (raw) => !!pair.drops && !gathered0.has(raw);
+	const { onlySides, onlyRaces } = require('./route');
+	// The characters an `only` admits, as [race, side] (a Skyborne of either side).
+	const charsOf = (only) => onlyRaces(only || 'Alliance,Horde').flatMap((r) => onlySides(r).filter((f) => onlySides(only).includes(f)).map((f) => [r, f]));
+	// Whether an area line admits a character: its `only`'s races and factions AND together (Skyborne,Horde: a Horde
+	// Skyborne).
+	const admits = (line, [race, side]) => {
+		const m = / only (\S+)/.exec(line);
+		if (!m) return true;
+		const parts = m[1].split(',');
+		const races = parts.filter((x) => x !== 'Alliance' && x !== 'Horde');
+		const sides = parts.filter((x) => x === 'Alliance' || x === 'Horde');
+		return (!races.length || races.includes(race)) && (!sides.length || sides.includes(side));
+	};
+	// Whether an area line serves some of the current variant's characters.
+	const forVariant = (line) => charsOf(variant).some((c) => admits(line, c));
+	// A drop's rate in band e for the current variant's characters: per beast, in their areas that drop it, and none
+	// unless every one of them has such an area in the band (Ashenvale's bears are a Horde area: no Big Bear Meat
+	// there for the Alliance; Zephras Isle's striders serve a Skyborne alone).
+	const dropRate = (e, raw) => {
+		let sum = 0;
+		const giving = [];
+		e.loops.forEach((l, i) => {
+			const y = e.perLoop[i].get(raw) || 0;
+			if (y <= 0 || !forVariant(l.line)) return;
+			sum += y / l.area.up;
+			giving.push(l.line);
+		});
+		return giving.length && charsOf(variant).every((c) => giving.some((l) => admits(l, c))) ? sum / giving.length : 0;
+	};
+	const here = (e, raw) => !!e && rate(e, raw) > 0 && (isDrop(raw) || rate(e, raw) >= RICH * bestOf(below(e), raw));
 	const lowerBest = (e, raw) => (bestOf(below(e), raw) >= RICH * bestOf(bands(), raw) ? below(e).slice().sort((a, b) => rate(b, raw) - rate(a, raw) || b.from - a.from)[0] : null);
 	const above = (e, raw) => bands().find((x) => e && x.from >= e.to && rate(x, raw) >= RICH * bestOf(bands(), raw)) || null;
 
@@ -424,7 +504,7 @@ function renderPair(ctx, pair) {
 				// The skill is past the bands that give it best: farm it there, no skill-ups.
 				for (const [raw, at] of lower) {
 					const n = s.get(raw) / rate(at, raw);
-					gatherNodes(at, n, false);
+					gatherNodes(at, n, false, new Set([raw]));
 					report.farmed += n;
 					src.set(raw, { e: at, skill: false });
 				}
@@ -437,24 +517,26 @@ function renderPair(ctx, pair) {
 			const toEnd = (e.to - st.g) / e.rate.gain;
 			for (const raw of here_) src.set(raw, { e, skill: true });
 			if (n <= toEnd + 1e-9) {
-				const { from, to } = gatherNodes(e, n);
+				const { from, to } = gatherNodes(e, n, true, new Set(here_));
 				range = [from, to];
 				continue;
 			}
 			// The band ends at the skill's cap and the rank past it is one the gathering guide trains away from
 			// any trainer (a book, a quest chain: a track entry with steps of its own): no detour for a stretch's
 			// materials, the rest comes from this band's loops with no more points.
-			const gated = e.to >= st.cap - 1e-9 && track.some((x) => x.kind === 'train' && x.steps && x.rank.learnAt <= e.to && x.rank.max > st.cap);
+			// A beast's drop is skinned for in this band's areas whole (the skill's points end with the band): the rest of
+			// the skill comes on the next stretches, never a step that leaves the beasts that drop it.
+			const gated = (e.to >= st.cap - 1e-9 && track.some((x) => x.kind === 'train' && x.steps && x.rank.learnAt <= e.to && x.rank.max > st.cap)) || here_.every(isDrop);
 			if (gated) {
-				const { from } = gatherNodes(e, toEnd);
-				gatherNodes(e, n - toEnd, false);
+				const { from } = gatherNodes(e, toEnd, true, new Set(here_));
+				gatherNodes(e, n - toEnd, false, new Set(here_));
 				report.farmed += n - toEnd;
 				range = [from, e.to];
 				continue;
 			}
 			// The band ends first: gather it to its end (skill goal), then on in the next band.
 			const a = Math.floor(st.g);
-			gatherNodes(e, toEnd);
+			gatherNodes(e, toEnd, true, new Set(here_));
 			const partTip = G === 'Fishing' ? `Part of what ${seg.recipe.name} needs; the rest comes from ${G} ${e.to}.` : 'Part of what the next crafts need; the rest after.';
 			skillStep(e, a, e.to, single ? partTip : `${pair.verb} from ${G} ${a} to ${e.to} for ${seg.recipe.name}: this ${W.one} gives ${D.list(here_.map(itemName))}, and the next one the rest from ${G} ${e.to}. ${pickOf(e)}`);
 			settle();
@@ -471,10 +553,14 @@ function renderPair(ctx, pair) {
 		const main = counts.slice().sort((a, b) => weight(b) - weight(a) || a.item - b.item)[0];
 		const where = main.raws.map((r) => src.get(r.raw)).find(Boolean) || null;
 		let loops = where ? loopsYield(where.e, main.raws) : [];
+		if (main.raws.every((r) => isDrop(r.raw))) loops = loops.filter(forVariant);
 		// The band's own waters carry its lure row (their skill counts the lure); the gathering guides' areas do not.
 		const lures = loops.length ? lureRows(where.e) : [];
 		let skillAsk = where ? where.e.from : 1;
-		if (!loops.length) {
+		// A drop's areas are the beasts' that drop it, for the characters the stretch is for (dropsHere): never the
+		// gathering guides' areas of a skinned item.
+		const drop = main.raws.every((r) => isDrop(r.raw));
+		if (!loops.length && !drop) {
 			// Nothing gathered for it here (the bags hold it): the gathering guides' best areas for it.
 			const raw = main.raws.slice().sort((a, b) => a.per - b.per)[0];
 			const l = itemAreas(data, raw.raw, raw.per);
@@ -487,7 +573,7 @@ function renderPair(ctx, pair) {
 			const m = / only (Alliance|Horde)\b/.exec(l);
 			return m ? [m[1]] : ['Alliance', 'Horde'];
 		};
-		if (loops.length) {
+		if (loops.length && !drop) {
 			const have = new Set(loops.flatMap(sidesOf));
 			if (have.size < 2) {
 				const raw = main.raws.slice().sort((a, b) => a.per - b.per)[0];
@@ -661,6 +747,18 @@ function renderPair(ctx, pair) {
 		for (const s of ends) for (const [k, n] of s.cum) st.cum.set(k, Math.max(st.cum.get(k) || 0, n));
 		setReport(vEnds[0].report);
 	};
+	// Whether a gathering area of some band gives `item` (a lap's yield of half a one or more, as loopsYield writes
+	// them) to each character the variant is for (race and side).
+	const dropsHere = (item) => {
+		const lines = [];
+		for (const e of track) {
+			if (e.kind !== 'band' || !e.loops || !visible(e)) continue;
+			e.loops.forEach((l, i) => {
+				if ((e.perLoop[i].get(item) || 0) >= 0.5) lines.push(l.line);
+			});
+		}
+		return charsOf(variant).every((c) => lines.some((l) => admits(l, c)));
+	};
 	let craftAt = 0; // a side draft's segments come in the order of its craft steps
 	if (routed) blendRoute();
 	for (let i = routed ? bl.length : headerEnd; i < bl.length; i++) {
@@ -755,6 +853,7 @@ function renderPair(ctx, pair) {
 	// trained when due as steps of their own, and the gathering skill finished before the last stretch. Each
 	// fork way starts again from the state at the fork (its report apart); after the fork the first way's goes on.
 	function blendRoute() {
+		let ran = []; // the variants of the current run (blocks' `group`)
 		let snap = null;
 		let way = null;
 		let learnedG = false;
@@ -763,6 +862,25 @@ function renderPair(ctx, pair) {
 		draft.blocks.forEach((b, i) => {
 			const next = draft.blocks[i + 1];
 			const prev = draft.blocks[i - 1];
+			// A run of steps for some characters (a band's `only`: a starting area's races, a faction) is a variant: each
+			// starts from the same state, and what follows goes on from what all of them leave.
+			// A variant for characters a variant of this run already served (the Alliance's after a starting area's) starts
+			// a new run: the run before ends first, so it goes on from what that one left.
+			// Every character's step in a variant's run (a rank's trainer, a vendor good) is taken in passing: the run goes on;
+			// every character's band (its get, station and craft) ends the run.
+			const passing = !b.group && variant !== null && !['get', 'station', 'craft', 'make'].includes(b.kind);
+			if (b.kind !== 'section' && (b.group || null) !== variant && !passing) {
+				const next = b.group || null;
+				// Characters both sets admit: a side and a race in common (a Skyborne plays either side, never both).
+				const overlaps = (x) => onlySides(x).some((f) => onlySides(next).includes(f)) && onlyRaces(x).some((r) => onlyRaces(next).includes(r));
+				if (next && ran.some(overlaps)) {
+					toVariant(null);
+					ran = [];
+				}
+				toVariant(next);
+				ran = next ? [...ran, next] : [];
+			}
+
 			if (b.kind === 'section') {
 				out.push('', b.lines[0]);
 				st.cum = new Map();
@@ -826,7 +944,8 @@ function renderPair(ctx, pair) {
 			if (b.kind === 'get') {
 				const it = b.items[0];
 				const raws = partner(it.item);
-				if (raws) {
+				// A drop the variant's characters skin no beast for (Westfall's coyotes): the crafting guide's get stands.
+				if (raws && (!pair.drops || dropsHere(it.item))) {
 					const real = b.bands.filter((x) => !x.make);
 					const first = real[0] || b.bands[0];
 					const seg = { recipe: { name: (first.recipe || first.make) && draft.plan.profession.recipes.find((r) => r.spell === (first.recipe || first.make)).name }, from: first.from, to: (real[real.length - 1] || first).to, count: first.count };
@@ -879,6 +998,7 @@ function renderPair(ctx, pair) {
 		...(side && side.coords ? [`coords ${side.coords}`] : []),
 		'levels 5-60',
 		'zone Azeroth',
+		...(pair.keywords ? [`keywords ${pair.keywords.join(', ')}`] : []),
 		'',
 		...about,
 		...wrap(`About ${Math.round(main.seconds / 3600)} hours of ${pair.doing} in ${main.stretches} gathering stretches${reportA ? ` (the other way through the fork: about ${Math.round(report.seconds / 3600)} hours)` : ''}; it gathers about ${D.list(gatheredTotal.slice(0, 6).map(([item, n]) => `${Math.round(n / 10) * 10} ${itemName(item)}`))}.`),

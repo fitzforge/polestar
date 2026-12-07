@@ -518,7 +518,47 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("repeatable").truthy() {
 		parts.push("y".into());
 	}
+	// What kind of quest it is (questlog.rs): K<code>, none for solo. Upper case, as every field below: an older reader
+	// skips them (no objective kind is upper case).
+	if let Some(code) = rec.get("kind").as_str().and_then(kind_code) {
+		parts.push(format!("K{code}"));
+	}
+	// Where the quest log files it: Z<AreaTable id>,<uiMap>, the map empty when the area lies on none (an instance).
+	if rec.get("logArea").num() > 0.0 {
+		parts.push(format!("Z{},{}", num(&rec.get("logArea"))?, num(&rec.get("logZone"))?));
+	}
+	// Established players were offered it on Forever (data/recorded/seen.json): `S`.
+	if rec.get("seen").truthy() {
+		parts.push("S".into());
+	}
+	// What it pays (Forever's web quest lists): M<copper>, and R<faction>,<amount>,... (`R` alone: no reputation).
+	// Each absent when unknown.
+	if !rec.get("money").is_nullish() {
+		parts.push(format!("M{}", num(&rec.get("money"))?));
+	}
+	if rec.get("rep").is_arr() {
+		let mut r = Vec::new();
+		for p in rec.get("rep").items() {
+			r.push(format!("{},{}", num(&p.at(0))?, num(&p.at(1))?));
+		}
+		parts.push(format!("R{}", r.join(",")));
+	}
 	Ok(parts.join(";"))
+}
+
+/// A quest kind's pack code (Codex.lua `QUEST_KIND`); None for solo, which has no field.
+fn kind_code(kind: &str) -> Option<char> {
+	Some(match kind {
+		"class" => 'c',
+		"profession" => 'p',
+		"dungeon" => 'd',
+		"raid" => 'r',
+		"group-elite" => 'g',
+		"pvp" => 'v',
+		"event" => 'e',
+		"repeatable" => 'y',
+		_ => return None,
+	})
 }
 
 fn boss_ref(b: &V) -> Result<String, String> {
