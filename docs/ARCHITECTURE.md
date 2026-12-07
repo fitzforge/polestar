@@ -2992,7 +2992,9 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   it as a level wait does (`levelWaits`, from the nearest accept in the
   guides leading here: `Own.retake`) and plans the guide again, so the
   carried accept goes in where the route passes its giver
-  (`Own.carryChains`). Auto-accept takes a quest the loaded guide hands in
+  (`Own.carryChains`). A guide made of the quest log (`followsLog`: Free
+  mode, the hand-in guide) asks nothing (#5360): the quest leaves it with its
+  next build, the mark staying for a guide that hands it in. Auto-accept takes a quest the loaded guide hands in
   and does not take itself at its giver (`Own.retakeWants`, in
   `Engine.WantsQuest`), one the player never had too: its goals apply again
   and the route comes back for them. While carried, the quest log's and the
@@ -3016,16 +3018,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   name, `Own.respawnNote`), from the failure until the quest is taken again
   (`Own.escortFailed`). The arrow wraps a target's warning at its own width
   with two more lines for it.
-- **An escort under way** (#5009, `Own.escortAim`): while the live step's
-  current goal is an escort's work (compiled `escort`, not the accept) and
-  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
-  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
-  It leads to where the walk ends: the quest's event objective in the quest
-  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
-  goal's own place, else its quest's fallback place (`Own.questPlace`: the
-  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
-  before; failed, its goals are lost as above. The arrow's part is under
-  Nav ("Escorts").
+- **An escort under way** (#5009, `Own.escortAim`): while an escort's work
+  (compiled `escort`, not the accept; layoutOf's `escortWork`) in any step of
+  the loaded guide applies, is not done and its quest is in the log and not
+  failed (`Own.escortUnderway`: the live step's first; #5446, an escort taken
+  ahead of its step, only while it walks, `Own.escortWalking`: taken this
+  session at most its quest's time limit or `ESCORT_CAP`, 15 minutes, ago,
+  or after a /reload while its NPC is in sight; one sitting in the log holds
+  nothing), the live step's waypoint is the escort's, ahead of the
+  step's own work: its label is "Escort <NPC>" (the NPC of the quest's accept,
+  by `Names.Npc`) and it carries `escort`, that NPC's id. It leads to where
+  the walk ends: the quest's event objective in the quest database
+  (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the goal's own
+  place, else its quest's fallback place in its step (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). `Engine.EscortRunning`
+  says the same (the travel planner walks). Done, the route goes on as
+  before; failed, its goals are lost as above. The arrow's part is under Nav
+  ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
@@ -9923,10 +9932,14 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   them moved (never per kill count), and at once on a pin, a leave-out or a
   `free.*` setting. It builds the guide again; a build that holds what the
   guide in the tab holds (the same quests in the same order, the same lines) is
-  left there, and any other takes the tab in place (`Engine.ReloadTab`: one
-  evaluation, the tab where it was and active as it was), as Lookup's
+  left there, and any other takes the tab in place the next frame
+  (`Engine.ReloadTab`: one evaluation, the tab where it was and active as it
+  was; the plan's travel estimates and the reload never share a frame, a
+  later plan in the same frame replacing the one waiting), as Lookup's
   generated guides reopen: placed from the quest log, the first open quest
-  live. On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
+  live. Its guide says `followsLog`: no quest of the log is off its route
+  (`RoutePlan.OffRoute` is empty at once; working out every guide's chain
+  anew after each plan was most of a plan's cost, #b41c680e's perf log). On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
   choice (a pin, a setting): a plan measures every walk from where the player
   is, and mid-air that is the flight path (#b41c680e: a zone change at the
   border put a quest by the path first and kept it after landing). The plan

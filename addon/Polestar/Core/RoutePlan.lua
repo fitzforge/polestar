@@ -913,10 +913,15 @@ end
 -- loaded). Only when the end card or the guide-end window shows.
 -- With guideWindow.offRouteDungeons off (#4288), a dungeon's quest or one
 -- that leads to it (Dungeons.QuestMark, the dungeon mark) is left out: kept
--- for a later run, not counted as off the route.
+-- for a later run, not counted as off the route. A guide made of the quest
+-- log (`followsLog`: Free mode, the hand-in guide) leaves none out: the log
+-- is its route, and nothing is worked out (Free mode's plan registers its
+-- guide anew, which forgets every chain: working them out again was most of
+-- a plan's frame).
 function Plan.OffRoute(id)
 	local E, C, G = ns.Engine, ns.Compat, ns.Guides
 	local active = (id and G.Get(id)) or (E and E.GetGuide and E.GetGuide())
+	if active and active.followsLog then return {} end
 	if not active then return nil end
 	local sets = { chainQuests(active) }
 	if not sets[1] then return nil end

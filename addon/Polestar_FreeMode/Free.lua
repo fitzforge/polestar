@@ -874,7 +874,7 @@ function Free.Build()
 	lastFirst, lastWhy = info.first, info.why
 	lastRows, lastInfo = info.rows, info
 	-- `reorders`: each plan orders the steps anew and says which are skipped (Engine checkShape).
-	local def = { title = L["Free mode"], steps = steps, category = "Lookup", reorders = true, skipped = info.skipped }
+	local def = { title = L["Free mode"], steps = steps, category = "Lookup", reorders = true, followsLog = true, skipped = info.skipped }
 	local sk = {}
 	for s in pairs(info.skipped) do sk[#sk + 1] = s end
 	sort(sk)
@@ -997,20 +997,31 @@ local planned -- the signature of the guide as built last
 -- guides reopen). A build that holds what the guide in the tab holds already
 -- (the same quests in the same order, the same lines) is left there: the
 -- Engine follows the quest log on its own.
+-- A plan's travel estimates take one frame; registering its guide, with the
+-- Engine and the window taking it up, the next: the two in one frame were
+-- the worst hitch of a session (#b41c680e: 59 ms). `staged`: the plan built,
+-- waiting for that frame (a later plan in the same frame replaces it).
+local staged
 local function rebuild()
-	local E = Engine()
 	if not tabIndex() then return false end
 	local def = Lookup.BuildGuide(KIND, ID)
 	if not def then return false end
+	planned = signature()
 	local held = ns.Guides.Get(GID)
 	if held and builtAs[held] ~= nil and builtAs[held] == builtAs[def] then
-		planned = signature()
+		staged = nil
 		return true
 	end
-	local ok = ns.RegisterGuide(def)
-	if not ok then return false end
-	planned = signature()
-	return E.ReloadTab(GID) ~= nil
+	local waiting = staged ~= nil
+	staged = def
+	if not waiting then
+		ns.After(0, function()
+			local d = staged
+			staged = nil
+			if d and tabIndex() and ns.RegisterGuide(d) then Engine().ReloadTab(GID) end
+		end)
+	end
+	return true
 end
 
 -- On a flight (#b41c680e): a plan measures every walk from where the player
