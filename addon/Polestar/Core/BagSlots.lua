@@ -14,6 +14,10 @@
 --       Registered once per addon, present now or on its ADDON_LOADED.
 --   BagSlots.Redraw(owner) -- repaint that owner's shown slots and active widgets
 --       (EllesmereUI Bags' shown slots with every painter)
+--   BagSlots.Paint(button, bag, slot, link) -- another addon's bag button, as
+--       it says it filled it (Polestar.API.PaintBagButton, docs/API.md): every
+--       painter, view "client"; kept, weakly, with the link painted, and
+--       repainted by Redraw while it is on screen
 --
 -- Client mechanisms:
 --   * ContainerFrameMixin's functions are copied onto each frame as it is
@@ -122,6 +126,17 @@ local function paintEllesmere(button, details)
 	paintSlot(button, "ellesmere", idOfLink(link), link)
 end
 
+-- A bag window Polestar knows no hook or extension point for: its addon hands each item button over as it fills
+-- it (Polestar.API.PaintBagButton). The marks anchor on the button, as on the client's own (view "client"); an
+-- empty slot takes them off. link: the slot's, when the addon has it; else read from the bag slot.
+local handed = setmetatable({}, { __mode = "k" })
+function Slots.Paint(button, bag, slot, link)
+	link = readable(type(link) == "string" and link or nil)
+	if not link and type(bag) == "number" and type(slot) == "number" and slot > 0 then link = bagLink(bag, slot) end
+	handed[button] = link or false
+	paintSlot(button, "client", idOfLink(link), link)
+end
+
 local ellesmere = false
 local function registerEllesmere()
 	if ellesmere then return true end
@@ -197,6 +212,12 @@ function Slots.Redraw(owner)
 	-- aside for the quest icon, so a quest mark change moves it too.
 	for button, link in pairs(painted) do
 		if button:IsVisible() then paintSlot(button, "ellesmere", idOfLink(link), link or nil) end
+	end
+	-- The buttons another addon handed over (Slots.Paint), with the link last painted.
+	for button, link in pairs(handed) do
+		if type(button.IsVisible) == "function" and button:IsVisible() then
+			paintSlot(button, "client", idOfLink(link), link or nil, owner)
+		end
 	end
 	refreshWidgets("Baganator", owner)
 	refreshWidgets("BagSmith", owner)
