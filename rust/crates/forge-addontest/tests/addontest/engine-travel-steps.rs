@@ -246,9 +246,8 @@ Polestar.RegisterGuide({ id = "test/away", pack = "test", title = "Felwood", min
 	// known() after it found step 1 led as travel to a landing Polestar took as missing (no flight map seen, Felwood
 	// never explored, #5044); learning its flight path then passed the step, as it should in play.
 	let saved = "PolestarCharDB = { flags = { taxi = { [26] = true, [27] = true, [49] = true, [52] = true, [64] = true, [65] = true }, taxiSeen = { [0] = true, [1] = true } } }";
-	let keep = |later: &str| {
-		run(NIGHTHAVEN, &format!("w.bind(\"Everlook\")\nw.addItem(6948, 1)\n{saved}"), &away.replace("BACK", later), "E.SetGuide(\"test/away\"); stub.advance(1)\nemit(look())").unwrap()
-	};
+	let keep =
+		|later: &str| run(NIGHTHAVEN, &format!("w.bind(\"Everlook\")\nw.addItem(6948, 1)\n{saved}"), &away.replace("BACK", later), "E.SetGuide(\"test/away\"); stub.advance(1)\nemit(look())").unwrap();
 	let (with, without) = (keep(back), keep(""));
 	assert_eq!(json!([with["map"], with["keep"]]), json!([1448, true]), "{with}");
 	assert_eq!(json!([without["map"], without["keep"]]), json!([1448, false]), "{without}");
