@@ -52,17 +52,6 @@ local function draw()
 	frame:Show()
 end
 
--- FlareUI's XP bar draws its own quest XP overlay when actionbars.xpbar.questXP
--- is on; skip Polestar's overlay and tooltip lines there so the two never stack.
-local function flareHasQuestXP(bar)
-	local flare = _G.FlareUI_XPBar
-	if not (type(flare) == "table" and type(flare.Left) == "table" and bar == flare.Left) then return false end
-	local F = _G.FlareUI
-	local xpbar = type(F) == "table" and type(F.db) == "table" and type(F.db.profile) == "table"
-		and type(F.db.profile.actionbars) == "table" and F.db.profile.actionbars.xpbar
-	return type(xpbar) == "table" and xpbar.questXP ~= false
-end
-
 local function attach(bar)
 	if not frame then
 		frame = ns.CreateFrameUnder("Frame", nil, bar)
@@ -145,7 +134,7 @@ end
 local function tooltip(owner)
 	if ns.Hidden() or not QoL.On("questXPOverlay") or QuestXP.total <= 0
 		or not (QuestXP.limit and QuestXP.limit > 0)
-		or flareHasQuestXP(owner) or isFlareNonXP(owner) then
+		or isFlareNonXP(owner) then
 		return
 	end
 	local tip = xpTooltip()
@@ -251,7 +240,7 @@ function QuestXP.Refresh()
 	end
 	hookBars()
 	local bar = QoL.XPMark.Bar()
-	if not bar or flareHasQuestXP(bar) or hiddenByParent(bar) then
+	if not bar or hiddenByParent(bar) then
 		if frame then frame:Hide() end
 		QuestXP.total, QuestXP.count = 0, 0
 		dirty = true

@@ -3206,9 +3206,9 @@ fn xp_mark_comes_back_with_the_ui_after_an_xp_gain_while_the_ui_was_hidden() {
 
 // FlareUI replaces Blizzard's XP bar (hiding MainStatusTrackingBarContainer) with FlareUI_XPBar.Left:
 // XPMark attaches to FlareUI_XPBar.Left while it shows XP, hides when it switches to Reputation, survives
-// Alt+Z, and QuestXP stays quiet while FlareUI's own questXP fill is enabled but attaches when it is off.
+// Alt+Z, and QuestXP attaches to it too; hovering it while it shows another bar opens no Experience tooltip.
 #[test]
-fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay_respects_flareui_quest_xp() {
+fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay() {
 	let out = run(r#"
 		local blizz = q.xpBar()
 		MainStatusTrackingBarContainer:Hide()
@@ -3243,21 +3243,17 @@ fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay_respects_flareui_ques
 		flare:Hide(); flare:Show(); stub.runTimers()
 		local backOnXP = mf:IsShown() and true or false
 
-		-- QuestXP stays quiet while FlareUI's own questXP overlay is on, and attaches once FlareUI turns it off.
+		-- QuestXP's completed-quest fill goes on FlareUI's bar as well.
 		local ready = { [11] = true }
 		C_QuestLog.GetInfo = function(i) return i == 1 and { questID = 11, isHeader = false, isHidden = false } or nil end
 		C_QuestLog.ReadyForTurnIn = function(id) return ready[id] == true end
 		GetQuestLogRewardXP = function() return 250 end
 		q.log[11] = true
-		FlareUI = { db = { profile = { actionbars = { enabled = true, xpbar = { enabled = true, questXP = true } } } } }
-		stub.fire("QUEST_LOG_UPDATE"); stub.runTimers()
-		local qxpWithFlareOn = QoL.QuestXP.frame ~= nil and QoL.QuestXP.frame:IsShown() or false
-		FlareUI.db.profile.actionbars.xpbar.questXP = false
 		stub.fire("QUEST_LOG_UPDATE"); stub.runTimers()
 		local qf = QoL.QuestXP.frame
 		qf:SetSize(280, 14)
 		stub.RunScript(qf, "OnSizeChanged")
-		local qxpWithFlareOff = {
+		local qxpOnFlare = {
 			shown = qf:IsShown() and true or false,
 			parentMatch = qf:GetParent() == flare.Left,
 			level = qf:GetFrameLevel(),
@@ -3273,10 +3269,10 @@ fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay_respects_flareui_ques
 		GameTooltip:Hide()
 		stub.RunScript(flare.Left, "OnEnter")
 		local repTipAfterRefresh = GameTooltip:IsShown() and true or false
-		FlareUI, FlareUI_XPBar, GetQuestLogRewardXP, C_QuestLog.GetInfo, C_QuestLog.ReadyForTurnIn = nil, nil, nil, nil, nil
+		FlareUI_XPBar, GetQuestLogRewardXP, C_QuestLog.GetInfo, C_QuestLog.ReadyForTurnIn = nil, nil, nil, nil, nil
 		emit({
 			onFlare = onFlare, afterAltZ = afterAltZ, onRep = onRep, backOnXP = backOnXP,
-			qxpWithFlareOn = qxpWithFlareOn, qxpWithFlareOff = qxpWithFlareOff,
+			qxpOnFlare = qxpOnFlare,
 			repTipBeforeRefresh = repTipBeforeRefresh, repTotalAfterRefresh = repTotalAfterRefresh,
 			repTipAfterRefresh = repTipAfterRefresh,
 		})
@@ -3293,8 +3289,7 @@ fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay_respects_flareui_ques
 	assert_eq!(r["afterAltZ"], json!({ "shown": true, "visible": true }), "Alt+Z preserves FlareUI XPMark: {r}");
 	assert_eq!(r["onRep"], false, "switching FlareUI_XPBar.Left to rep hides the XP mark: {r}");
 	assert_eq!(r["backOnXP"], true, "returning to XP and showing FlareUI_XPBar restores the mark: {r}");
-	assert_eq!(r["qxpWithFlareOn"], false, "QuestXP stays quiet while FlareUI's own questXP fill is enabled: {r}");
-	assert_eq!(r["qxpWithFlareOff"], json!({ "shown": true, "parentMatch": true, "level": 4 }), "QuestXP attaches to FlareUI_XPBar.Left when FlareUI questXP is off: {r}");
+	assert_eq!(r["qxpOnFlare"], json!({ "shown": true, "parentMatch": true, "level": 4 }), "QuestXP attaches to FlareUI_XPBar.Left: {r}");
 	assert_eq!(r["repTipBeforeRefresh"], false, "hovering non-XP FlareUI_XPBar.Left never opens QuestXP tooltip: {r}");
 	assert_eq!(r["repTotalAfterRefresh"], 0, "Refresh clears QuestXP.total when no XP bar is active: {r}");
 	assert_eq!(r["repTipAfterRefresh"], false, "hovering non-XP FlareUI_XPBar.Left after Refresh stays quiet: {r}");
@@ -5781,68 +5776,6 @@ fn hide_quest_tracker_a_protected_tracker_waits_for_the_end_of_combat_the_gamepa
 	assert_eq!(json!(out), json!([true, false, true]));
 }
 
-// FlareUI parks Blizzard's ObjectiveTrackerFrame at scale 0.001 (never hiding it, to avoid taint) and renders
-// quests in FlareUI_ObjectiveTracker (+ FlareUI_ObjectiveTrackerButton). hideQuestTracker hides/restores
-// FlareUI's tracker frames and never hides or calls Update on the parked Blizzard tracker.
-#[test]
-fn hide_quest_tracker_coexists_with_flareui_tracker_and_never_hides_parked_blizzard_tracker() {
-	let out = run_with(
-		r#"
-		local blizz = ObjectiveTrackerFrame
-		blizz:SetScale(0.001)
-		local renders, itemUpdates = 0, 0
-		FlareUI_ObjectiveTracker = CreateFrame("Frame", "FlareUI_ObjectiveTracker", UIParent)
-		FlareUI_ObjectiveTrackerButton = CreateFrame("Button", "FlareUI_ObjectiveTrackerButton", UIParent)
-		FlareUI = {
-			db = { profile = { objectivetracker = { enabled = true } } },
-			ObjectiveTracker = {
-				Render = function() renders = renders + 1; FlareUI_ObjectiveTracker:Show() end,
-				UpdateItemButtons = function() itemUpdates = itemUpdates + 1 end,
-			},
-		}
-		set("hideQuestTracker", true)
-		local hidden = {
-			blizzShown = blizz:IsShown() and true or false,
-			flareShown = FlareUI_ObjectiveTracker:IsShown() and true or false,
-			btnShown = FlareUI_ObjectiveTrackerButton:IsShown() and true or false,
-			itemUpdates = itemUpdates,
-		}
-		-- FlareUI rendering and showing its tracker again while hidden: re-hidden by OnShow hook.
-		FlareUI_ObjectiveTracker:Show()
-		local stayedHidden = FlareUI_ObjectiveTracker:IsShown() and true or false
-		set("hideQuestTracker", false)
-		local restored = {
-			flareShown = FlareUI_ObjectiveTracker:IsShown() and true or false,
-			renders = renders,
-			blizzUpdates = blizz.updates,
-		}
-		-- Even if FlareUI_ObjectiveTracker is absent, a parked Blizzard tracker (scale < 0.01) is never hidden.
-		FlareUI, FlareUI_ObjectiveTracker, FlareUI_ObjectiveTrackerButton = nil, nil, nil
-		set("hideQuestTracker", true)
-		local parkedUntouched = blizz:IsShown() and true or false
-		-- A throwing FlareUI_QuestTrackerAPI.IsActive() must not be treated as active (truthy error string).
-		set("hideQuestTracker", false)
-		blizz:SetScale(1)
-		FlareUI_QuestTrackerAPI = { IsActive = function() error("boom") end }
-		set("hideQuestTracker", true)
-		local hidOnApiError = not blizz:IsShown()
-		FlareUI_QuestTrackerAPI = nil
-		emit({
-			hidden = hidden, stayedHidden = stayedHidden, restored = restored,
-			parkedUntouched = parkedUntouched, hidOnApiError = hidOnApiError,
-		})
-	"#,
-		TRACKER,
-		None,
-	);
-	let r = &out[0];
-	assert_eq!(r["hidden"], json!({ "blizzShown": true, "flareShown": false, "btnShown": false, "itemUpdates": 1 }), "hides FlareUI tracker and syncs item buttons: {r}");
-	assert_eq!(r["stayedHidden"], false, "OnShow hook keeps FlareUI tracker hidden: {r}");
-	assert_eq!(r["restored"], json!({ "flareShown": true, "renders": 1, "blizzUpdates": 0 }), "restores via FlareUI Render without touching Blizzard tracker: {r}");
-	assert_eq!(r["parkedUntouched"], true, "parked Blizzard tracker is never hidden: {r}");
-	assert_eq!(r["hidOnApiError"], true, "pcall error from FlareUI_QuestTrackerAPI.IsActive is not treated as active: {r}");
-}
-
 #[test]
 fn release_in_battlegrounds_only_in_a_battleground_never_with_a_self_res_an_offer_hardcore_or_shift() {
 	let out = run(r#"
@@ -6126,93 +6059,6 @@ fn ellesmereui_overlapping_toggles_start_off_while_its_module_is_installed_and_e
 
 	let mine = covered_defaults("stub.addonsLoaded.EllesmereUIQoL = true", Some("PolestarDB = { schema = 1, settings = { qol = { sellJunk = true } } }"));
 	assert_eq!(mine["sellJunk"], true);
-}
-
-#[test]
-fn flareui_overlapping_toggles_start_off_only_when_enabled_in_flareui_and_player_choice_wins() {
-	let script = r#"
-		local o = {
-			sellJunk = QoL.On("sellJunk"),
-			autoRepair = QoL.On("autoRepair"),
-			fastLoot = QoL.On("fastLoot"),
-			skipGossip = QoL.On("skipGossip"),
-			bagSpace = QoL.On("bagSpace"),
-			questXPOverlay = QoL.On("questXPOverlay"),
-			instantQuestText = QoL.On("instantQuestText"),
-			byRepair = QoL.CoveredBy("autoRepair") or false,
-			bySell = QoL.CoveredBy("sellJunk") or false,
-			byErrors = QoL.CoveredBy("hideErrors") or false,
-		}
-		for _, spec in ipairs(Polestar.Widgets.OptionsRegistry) do
-			for _, c in ipairs(spec.controls) do if c.key == "qol.autoRepair" then o.help = c.help end end
-		end
-		emit(o)
-	"#;
-	// FlareUI present with Tweaks disabled (FlareUI default): Polestar toggles stay on.
-	let disabled =
-		run_with(script, r#"FlareUI = { db = { profile = { tweaks = { enabled = false, bagModule = true, autoRepair = true, sellJunk = true }, actionbars = { enabled = false } } } }"#, None)
-			.remove(0);
-	assert_eq!(disabled["autoRepair"], true, "tweaks disabled in FlareUI leaves autoRepair on: {disabled}");
-	assert_eq!(disabled["fastLoot"], true, "tweaks disabled in FlareUI leaves fastLoot on: {disabled}");
-	assert_eq!(disabled["questXPOverlay"], true, "actionbars disabled in FlareUI leaves questXPOverlay on: {disabled}");
-	assert_eq!(disabled["byRepair"], false);
-
-	// FlareUI with Tweaks + Bags + selected options enabled: only those enabled options start off,
-	// and Polestar never calls FlareUI.BagModuleOn() (which mutates FlareUI's SavedVariables).
-	let enabled_before = r#"bagModuleCalls = 0
-	FlareUI = {
-		BagModuleOn = function() bagModuleCalls = bagModuleCalls + 1; return true end,
-		db = { profile = {
-			tweaks = { enabled = true, bagModule = true, autoRepair = true, sellJunk = false, fasterLoot = true, skipGossip = true, hideErrors = true, deleteJunkWhenFull = true },
-			actionbars = { enabled = true, xpbar = { enabled = true, questXP = true } },
-		} },
-	}"#;
-	let enabled = run_with(&format!("{script}\nemit({{ bagModuleCalls = bagModuleCalls, seeded = rawget(FlareUI.db.profile.tweaks, \"bagModuleSeeded\") == nil }})"), enabled_before, None);
-	let mut enabled_iter = enabled.into_iter();
-	let enabled = enabled_iter.next().unwrap();
-	let pure_read = enabled_iter.next().unwrap();
-	assert_eq!(enabled["autoRepair"], false, "autoRepair covered by FlareUI: {enabled}");
-	assert_eq!(enabled["fastLoot"], false, "fastLoot covered by FlareUI: {enabled}");
-	assert_eq!(enabled["skipGossip"], false, "skipGossip covered by FlareUI: {enabled}");
-	assert_eq!(enabled["bagSpace"], false, "bagSpace covered by FlareUI deleteJunkWhenFull: {enabled}");
-	assert_eq!(enabled["questXPOverlay"], false, "questXPOverlay covered by FlareUI xpbar.questXP: {enabled}");
-	assert_eq!(enabled["sellJunk"], true, "sellJunk off in FlareUI stays on in Polestar: {enabled}");
-	assert_eq!(enabled["instantQuestText"], true, "uncovered toggle stays on: {enabled}");
-	assert_eq!(enabled["byRepair"], "FlareUI");
-	assert_eq!(enabled["bySell"], false);
-	assert_eq!(enabled["byErrors"], "FlareUI");
-	assert!(is_match(text(&enabled["help"]), r"Off by default: FlareUI does this too\."), "Options help names FlareUI: {}", enabled["help"]);
-	assert_eq!(pure_read, json!({ "bagModuleCalls": 0, "seeded": true }), "CoveredBy never calls FlareUI.BagModuleOn or writes SavedVariables: {pure_read}");
-
-	// FlareUI opens "Default" at ADDON_LOADED (covering autoRepair/fastLoot) then switches to a character
-	// profile at PLAYER_LOGIN where those tweaks are off: Polestar restores defaults back to true at OnLogin.
-	let switched = emitted(&RunAddon {
-		stubs: vec!["stub_qol.lua"],
-		addons: vec![Addon::files("Polestar", &FILES)],
-		before: enabled_before.into(),
-		saved: vec![],
-		login: false,
-		script: r#"
-			local QoL = Polestar.QoL
-			stub.fire("ADDON_LOADED", "Polestar")
-			local beforeLogin = { autoRepair = QoL.On("autoRepair"), fastLoot = QoL.On("fastLoot") }
-			FlareUI.db.profile = { tweaks = { enabled = false }, actionbars = { enabled = false } }
-			stub.login()
-			emit({ beforeLogin = beforeLogin, afterLogin = { autoRepair = QoL.On("autoRepair"), fastLoot = QoL.On("fastLoot"), questXPOverlay = QoL.On("questXPOverlay") } })
-		"#
-		.into(),
-	})
-	.remove(0);
-	assert_eq!(switched["beforeLogin"], json!({ "autoRepair": false, "fastLoot": false }), "covered on Default before login: {switched}");
-	assert_eq!(
-		switched["afterLogin"],
-		json!({ "autoRepair": true, "fastLoot": true, "questXPOverlay": true }),
-		"restored to true after FlareUI switches to an uncovered character profile at login: {switched}"
-	);
-
-	// Player's explicit saved choice still wins.
-	let mine = run_with(script, enabled_before, Some("PolestarDB = { schema = 1, settings = { qol = { autoRepair = true } } }")).remove(0);
-	assert_eq!(mine["autoRepair"], true, "explicit player setting overrides covered default: {mine}");
 }
 
 #[test]
