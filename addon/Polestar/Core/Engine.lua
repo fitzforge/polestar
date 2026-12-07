@@ -20405,6 +20405,70 @@ end
 -- the guide is complete), whatever step the player is looking at.
 function Engine.GetLiveStep() return computed end
 
+-- Quest items the active route needs from the personal bank (#5543).
+-- Flight.lua asks when a taxi map opens, never as the arrow updates. The
+-- guide supplies explicit collects, uses and starters; the quest database
+-- fills in items a later hand-in needs even if the guide has no collect row.
+function Engine.BankedQuestItems()
+	local out = {}
+	if not (guide and computed) then return out end
+	local C, Q, M = Compat(), ns.QuestDB, ns.Materials
+	local needs, order, readQuest = {}, {}, {}
+	local function need(item, count, name)
+		if not item then return end
+		local row = needs[item]
+		if not row then
+			row = { item = item, count = 0 }
+			needs[item], order[#order + 1] = row, row
+		end
+		-- A collect and its turn-in often name the same requirement.
+		row.count = math.max(row.count, count or 1)
+		row.name = row.name or name
+	end
+	for s = computed, #guide.steps do
+		local step = guide.steps[s]
+		if not isSkipped(s) and stepApplies(step) then
+			for g, goal in ipairs(step.goals) do
+				local q, t = goal.quest, goal.t
+				if q and not goal.optional and not Own.goalSkipped(s, g) and goalApplies(goal)
+					and not Own.questSkipped(q) and not questDone(q) then
+					if t == "collect" and not goal.upto then
+						need(goal.item, goal.count, goal.itemName)
+					elseif t == "use" and not goalDone(s, g, goal) then
+						need(goal.item, 1, goal.itemName)
+					elseif t == "accept" and not (goal.npc or goal.object or C.IsOnQuest(q)) then
+						need(goal.item, 1, goal.itemName)
+					elseif t == "turnin" or t == "complete" then
+						if t == "complete" and goal.startItem and C.IsOnQuest(q) and not goalDone(s, g, goal) then
+							need(goal.startItem, 1, goal.startItemName)
+						end
+						if Q and not readQuest[q] then
+							readQuest[q] = true
+							local rec = Q.GetQuest(q)
+							for _, o in ipairs(rec and rec.objectives or NONE) do
+								if o.kind == "item" then need(o.id, o.count) end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	for _, row in ipairs(order) do
+		local item = row.item
+		local short = row.count - (C.GetItemCount(item) or 0)
+		if short > 0 then
+			local bank = M and M.Stored(item) or 0
+			if bank > 0 then
+				local rec = Q and Q.ItemRecord(item)
+				local name = (ns.Names and ns.Names.Item(item)) or row.name or C.GetItemName(item) or (rec and rec[1])
+				out[#out + 1] = { count = math.min(short, bank), name = name or L["Item %d"]:format(item) }
+			end
+		end
+	end
+	return out
+end
+
 -- Whether step i of the active guide is for this character (the step's
 -- `only` and `when`) and, given goal g, that goal too (its `only`,
 -- profession, quests the route leaves out): what the guide counts as
