@@ -717,8 +717,8 @@ fn build_from(opts: &Options, inputs: &Inputs, t0: Instant, log: &dyn Fn(&str)) 
 	log("merging");
 	let m = merge::merge_codex(inputs);
 	let sz = &inputs.forever.spawnz;
-	let placed =
-		heights::add_heights(&V::Obj(m.npcs.clone()), &sz.get("npc"), &inputs.forever.map_frames) + heights::add_heights(&V::Obj(m.objects.clone()), &sz.get("object"), &inputs.forever.map_frames);
+	let placed = heights::add_heights(&V::Obj(m.npcs.clone()), &sz.get("npc"), &inputs.forever.map_frames, heights::NPC)
+		+ heights::add_heights(&V::Obj(m.objects.clone()), &sz.get("object"), &inputs.forever.map_frames, heights::OBJECT);
 	log(&format!("{placed} NPC and object places with a spawn height"));
 	let f = &inputs.forever;
 	let marked = elites::mark(&V::Obj(m.quests.clone()), &f.npcs, &f.objects, &f.items, &f.map_frames);
