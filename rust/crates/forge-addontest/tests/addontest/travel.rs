@@ -1783,33 +1783,41 @@ fn into_mount_hyjal_known_flights_win_and_a_walk_goes_in_from_winterspring_4694(
 }
 
 // #4034, #5189, #4888: Shen'dralas had no crossing data, so the planner walked into it straight from anywhere: from
-// Gelkis Village by Feralas, from Freewind Post over the Thousand Needles' cliffs. Players walk in from Desolace
-// (recordings; the way out to Mulgore's west edge waits for the walking maps to join it).
+// Gelkis Village by Feralas, from Freewind Post over the Thousand Needles' cliffs. Players walk in from Desolace, and
+// out to Mulgore by a drop at its west edge that nobody climbs back up (recordings).
 #[test]
-fn into_shendralas_the_walks_go_in_from_desolace_4888() {
+fn into_shendralas_the_walks_go_in_from_desolace_and_out_to_mulgore_by_the_drop_4888() {
 	let out = run_real(
 		r#"
 		local N, nav = Polestar.Nav, stub.nav
 		nav.maps[2652] = { c = 1, top = -1900, bottom = -3266.666, left = 2025, right = -25 }
 		local ends = { { -1979.9, 1348.9 }, { -2206, 1594.1 } }
-		local function trip(map, wx, wy, tx, ty, faction, known)
-			local legs = N.PlanRoute({ c = 1, map = map, wx = wx, wy = wy, faction = faction, known = known,
-				target = { c = 1, map = 2652, wx = tx, wy = ty, label = "Shen'dralas" } })
-			local maps, inWay = {}, false
+		local drop = { -2212.8, 350 }
+		local function at(p, e) return p and math.abs(p.wx - e[1]) < 1 and math.abs(p.wy - e[2]) < 1 end
+		local function trip(map, wx, wy, target, faction, known)
+			local legs = N.PlanRoute({ c = 1, map = map, wx = wx, wy = wy, faction = faction, known = known, target = target })
+			local maps, inWay, dropped = {}, false, false
 			for _, leg in ipairs(legs or {}) do
 				if leg.to and leg.to.map then maps[#maps + 1] = leg.to.map end
 				for _, e in ipairs(ends) do
-					if leg.to and math.abs(leg.to.wx - e[1]) < 1 and math.abs(leg.to.wy - e[2]) < 1 then inWay = true end
+					if at(leg.to, e) then inWay = true end
 				end
+				if at(leg.to, drop) then dropped = true end
 			end
-			return { maps = table.concat(maps, ","), inWay = inWay }
+			return { maps = table.concat(maps, ","), inWay = inWay, dropped = dropped, n = #(legs or {}) }
 		end
-		emit({ gelkis = trip(1443, -2139.9, 2330.7, -2535.5, 1307.5, 1, { [37] = true }),
-			freewind = trip(1441, -5407.7, -2414.3, -2365.8, 1134.5, 2, { [30] = true, [22] = true, [38] = true }) })"#,
+		local function shen(x, y) return { c = 1, map = 2652, wx = x, wy = y, label = "Shen'dralas" } end
+		local mulgore = { c = 1, map = 1412, wx = -1450, wy = 180, label = "Mulgore" }
+		emit({ gelkis = trip(1443, -2139.9, 2330.7, shen(-2535.5, 1307.5), 1, { [37] = true }),
+			freewind = trip(1441, -5407.7, -2414.3, shen(-2365.8, 1134.5), 2, { [30] = true, [22] = true, [38] = true }),
+			out = trip(2652, -2365.8, 1134.5, mulgore, 2, {}),
+			back = trip(1412, -1450, 180, shen(-2365.8, 1134.5), 2, {}) })"#,
 	);
-	for k in ["gelkis", "freewind"] {
+	for k in ["gelkis", "freewind", "back"] {
 		assert_eq!(out[k]["inWay"], true, "{k}: in through a recorded way in: {out}");
+		assert_eq!(out[k]["dropped"], false, "{k}: never up the drop: {out}");
 		let maps = out[k]["maps"].as_str().unwrap_or("");
 		assert!(!maps.split(',').any(|m| m == "1444"), "{k}: never through Feralas: {out}");
 	}
+	assert_eq!(out["out"]["dropped"], true, "out to Mulgore by the drop: {out}");
 }

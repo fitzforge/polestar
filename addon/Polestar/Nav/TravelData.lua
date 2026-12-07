@@ -1363,6 +1363,9 @@ N.RegisterCrossings({
 		{ id = "winterspring--mount-hyjal", a = { map = 1452, c = 1, wx = 4572, wy = -3951.9, r = 30 }, b = { map = 2482, c = 1, wx = 4604.1, wy = -3879.1, r = 30 } },
 		{ id = "desolace--shendralas-north", a = { map = 1443, c = 1, wx = -1957.9, wy = 1352, r = 30 }, b = { map = 2652, c = 1, wx = -1979.9, wy = 1348.9, r = 30 } },
 		{ id = "desolace--shendralas-west", a = { map = 1443, c = 1, wx = -2193, wy = 1608.2, r = 30 }, b = { map = 2652, c = 1, wx = -2206, wy = 1594.1, r = 30 } },
+		{ id = "shendralas--mulgore-drop", a = { map = 2652, c = 1, wx = -2212, wy = 410, r = 30 }, b = { map = 1412, c = 1, wx = -2212.8, wy = 350, r = 30 }, oneWay = true },
+		{ id = "mulgore--desolace-west", a = { map = 1412, c = 1, wx = -665.1, wy = 540.1, r = 30 }, b = { map = 1443, c = 1, wx = -681.1, wy = 599.8, r = 30 } },
+		{ id = "mulgore--desolace-north", a = { map = 1412, c = 1, wx = -157.2, wy = 520, r = 30 }, b = { map = 1443, c = 1, wx = -160.1, wy = 559.8, r = 30 } },
 	},
 	-- zone a, zone b, one way (1: a -> b only)
 	open = {

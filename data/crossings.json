@@ -1039,6 +1039,56 @@
 				"y": 22.39,
 				"radius": 30
 			}
+		},
+		{
+			"id": "shendralas--mulgore-drop",
+			"source": "Shen'dralas's way out to Mulgore's west edge, one way: in players' recordings (7 Dec 2026) 31 people walked out here, most riding on to Thunder Bluff within three minutes; the 13 who show up walking in had come from inside Shen'dralas a moment before (the map id flickers at the edge), and nobody climbs back. The walking maps agree: a drop of about 30 yd over 6 yd at world y 364-366 that no walk climbs. The Shen'dralas end is the top (world -2212,410, on Forever's map frame), the Mulgore end below the drop (world -2213,350)",
+			"a": {
+				"map": 2652,
+				"x": 78.78,
+				"y": 22.83,
+				"radius": 30
+			},
+			"b": {
+				"map": 1412,
+				"x": 33.05,
+				"y": 56.64,
+				"radius": 30
+			},
+			"oneWay": true
+		},
+		{
+			"id": "mulgore--desolace-west",
+			"source": "Mulgore's west edge into Desolace, south of Stonetalon: in players' recordings (7 Dec 2026) 85 people walked from Mulgore into Desolace here and 32 the other way; the walking maps join the two sides (65 yd between the ends). The ends are where the walking maps' zone field turns (world -665,540 in Mulgore; -681,600 in Desolace)",
+			"a": {
+				"map": 1412,
+				"x": 29.35,
+				"y": 11.45,
+				"radius": 30
+			},
+			"b": {
+				"map": 1443,
+				"x": 80.82,
+				"y": 37.8,
+				"radius": 30
+			}
+		},
+		{
+			"id": "mulgore--desolace-north",
+			"source": "Mulgore's north-west corner into Desolace: in players' recordings (7 Dec 2026) 14 people walked from Mulgore into Desolace here and 13 the other way; the walking maps join the two sides (45 yd between the ends). The ends are where the walking maps' zone field turns (world -157,520 in Mulgore, past the north edge of its Era map; -160,560 in Desolace)",
+			"a": {
+				"map": 1412,
+				"x": 29.74,
+				"y": -3.38,
+				"offMap": true,
+				"radius": 30
+			},
+			"b": {
+				"map": 1443,
+				"x": 81.71,
+				"y": 20.42,
+				"radius": 30
+			}
 		}
 	],
 	"open": [
