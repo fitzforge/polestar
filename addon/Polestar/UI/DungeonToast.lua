@@ -345,8 +345,9 @@ local PLANS_PER_FRAME, MAX_PASSES = 2, 30
 local function checkSoon(level, mode, questId, done)
 	local Dg = D()
 	local passes = 0
-	local kept = Dg.Kept()
-	local planning = Dg.CanBudget()
+	-- No Dungeons module (it didn't load): nothing to plan, DT.Check at once.
+	local kept = Dg and Dg.Kept()
+	local planning = Dg and Dg.CanBudget() or false
 	local function step()
 		if not (planning and checkable(mode)) then
 			local shown = DT.Check(level, mode, questId)
