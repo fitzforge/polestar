@@ -149,6 +149,7 @@ loops): `loop Loch Modan lvl 10 lap 198 gain 6.0 only Alliance r 15 at
 | `skill <Profession> <N> nearest` | Reach skill N at the nearest of the step's `goto` points (two or more, each for whom its `only` names): the arrow picks one where the player is | `skill Fishing 50 nearest` |
 | `learn <spell> ["Name"]` | Learn a recipe; from a trainer, or with `nearest` from the closest vendor of its recipe | `learn 3276` |
 | `spec <spell> ["Name"]` | Pick a profession specialisation (a row the player clicks; kept per character); `npc` its giver (needs Polestar 0.4.4) | `spec 9788 either` |
+| `way <key> "<Label>"` | One way of the guide's choice, asked first (a row the player clicks; kept per character and guide; switchable); `item` its icon (needs Polestar 0.4.5) | `way meat "Cook what you kill" item 750 either` |
 | `cast <spellId> ["Name"]` | Cast that spell while the goal is open (needs Polestar 0.3.0) | `cast 818 "Basic Campfire"` |
 | `buff <spellId> ["Name"]` | Have that aura (a buff or a debuff) on the character; kept once the step had it (needs Polestar 0.4.1) | `buff 1126 "Mark of the Wild"` |
 | `equip <item> ["Name"]` | Wear the item; kept once the step had it (needs Polestar 0.4.1) | `equip 750` |
@@ -209,6 +210,7 @@ the outcome stays.
 | `when cooldown item <item>` / `when cooldown spell <spell>` | the item or spell is on cooldown, the global cooldown aside (needs Polestar 0.3.0) | `when !cooldown item 6948` |
 | `when knows <spell>` | the character knows the spell (spellbook or recipe; needs Polestar 0.3.0) | `when !knows 100` |
 | `when spec <spell>` | the character knows that specialisation, or picked it in the guide window (needs Polestar 0.4.4) | `when spec 20219` |
+| `when way <key>` | the player picked that way of the guide's choice (needs Polestar 0.4.5) | `when way meat` |
 | `when taxi "<Flight point>"` | the character knows that flight path, named as for `getfp`; one Polestar has not seen learnt or on a flight map counts as unknown (needs Polestar 0.4.0) | `when !taxi "Ironforge"` |
 | `when rep <Faction> <Standing>[+<points>]` | the standing with the faction is that or higher, or that many points into it (needs Polestar 0.4.1) | `when !rep Stormwind Honored` |
 | `when buff <spell>` | the character has the aura of that spell, a buff or a debuff (needs Polestar 0.4.1) | `when !buff 1126` |
