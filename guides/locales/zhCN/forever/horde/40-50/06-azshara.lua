@@ -216,7 +216,6 @@ return {
 
 	-- Step 53: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
-	-- was: ["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests. Clear the harpies around her first."] = "{npc:8075}(50级，精英)栖息在鹰身人巢穴北边不远的悬崖上。先清掉她附近的鹰身人。"
 	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075}（50级精英）栖息在鹰身人巢穴正北方不远处的悬崖上，身边还有其他鹰身人。",
 
 	-- Step 54: Rage Scar yetis
