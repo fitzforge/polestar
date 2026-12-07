@@ -16552,6 +16552,9 @@ function Own.hereKey(e)
 	local q = goal.quest
 	if e.kind == "turnin" then return "t" .. q end
 	if e.kind == "take" then return "a" .. q end
+	-- Quests that pay with one stack of an item (Vulture Gizzard for three Blasted Lands quests, #3549) read as one
+	-- objective, whatever the quest: the bags count once for them all (Own.sharedCollect).
+	if e.supply then return "s" .. tostring(e.supply) end
 	if goal.oi ~= nil then return q .. ":o" .. tostring(goal.oi) end
 	if goal.t == "collect" and goal.item then return q .. ":i" .. tostring(goal.item) end
 	if goal.t == "kill" and type(goal.npc) == "number" then return q .. ":n" .. goal.npc end
@@ -18138,11 +18141,14 @@ function Own.hereCollect(list, live, pc)
 						-- route reaches it anyway (only at its NPC); visit: Own.hereVisit's;
 						-- detour, town: Own.hereDistance's.
 						local xp = kind == "turnin" and Own.hereXpLoss(s, goal, live)
+						-- supply: the item several quests' payments draw on as one stack (Own.sharedCollect): their lines are one
+						-- (Own.hereKey).
+						local supply = kind == "work" and select(5, goalDone(s, g, goal)) == "shared" and goal.item or false
 						local visit = kind == "turnin" and not soon and Own.hereVisit(s, goal, live) or false
 						local budget = Own.hereSeconds * (xp and Own.HERE_XP or 1)
 						if visit and budget > 0 then budget = budget + visit.credit end
 						list[n] = { s = s, g = g, goal = goal, kind = kind, left = left, places = spots and #spots or 1,
-							npcs = kind == "work" and Own.hereNpcsOf(goal), wait = wait, seen = false, spot = false, d = false, pick = 0,
+							npcs = kind == "work" and Own.hereNpcsOf(goal), wait = wait, supply = supply, seen = false, spot = false, d = false, pick = 0,
 							budget = budget, xp = xp or false, soon = soon or false, visit = visit, detour = 0, town = false, near = back or s <= nearTo,
 							-- opened: a pick-up a profession learned since opened behind the player (Own.noteOpened).
 							opened = fresh,
@@ -20725,7 +20731,9 @@ function Engine.Next()
 end
 
 -- Look at step i: a jump back or ahead that changes nothing, except that a
--- skipped step jumped to is open again.
+-- skipped step jumped to is open again. Fires PLAYER_CHOSE_STEP(guideId,
+-- step) after the evaluation when the view is on another step than the live
+-- one: the player picked it (Free mode takes its quest first).
 function Engine.Goto(i)
 	if not guide or type(i) ~= "number" or not guide.steps[i] then return end
 	refreshPlayer()
@@ -20745,6 +20753,7 @@ function Engine.Goto(i)
 	computed = comp
 	Own.view(i)
 	evaluate()
+	if pin and guide then ns.Fire("PLAYER_CHOSE_STEP", guide.id, pin) end
 end
 
 -- One applicable step back, done, skipped or open alike: a look at it like

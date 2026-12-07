@@ -24,7 +24,7 @@
 --   about    About Free mode (About.lua): how it works in four drawn beats,
 --            when to use it, how to get back to a guide
 --
--- A row's tick leaves it out, its flag pins it first (Free.Pin); a click on
+-- A row's tick leaves it out, its pushpin pins it first (Free.Pin); a click on
 -- the row pins it too. Hovering a row, or a gamepad's focus on it, shows the
 -- game's quest tooltip with Polestar's lines (where, why, the objectives).
 --
@@ -210,7 +210,7 @@ local function segment(label, key)
 end
 
 -- A route row: the number in the gutter, the title over its why line, then
--- progress, the walk, XP and zone, and the quiet flag and tick at the end.
+-- progress, the walk, XP and zone, and the quiet pushpin and tick at the end.
 local function newRow(q)
 	local r = CreateFrame("Button", nil, body)
 	r:SetHeight(ROW_H)
@@ -243,7 +243,7 @@ local function newRow(q)
 	r.XP:SetWidth(XP_W)
 	r.Zone = oneLine(W.Text(r, "small", "place"))
 	r.Zone:SetWidth(ZONE_W)
-	r.Pin = W.IconButton(r, "flag", 24, nil, function() P.TogglePin(r.psQuest, r.psPinned) end, 13)
+	r.Pin = W.IconButton(r, "pin-open", 24, nil, function() P.TogglePin(r.psQuest, r.psPinned) end, 13)
 	r.Check = W.Checkbox(r, function() P.LeaveOut(r.psQuest) end)
 	r:SetScript("OnClick", function() P.TogglePin(r.psQuest, r.psPinned) end)
 	r:SetScript("OnEnter", questTip)
@@ -441,6 +441,8 @@ local function paintRow(r, e, width)
 	r.Check:Show()
 	r.Pin:ClearAllPoints()
 	r.Pin:SetPoint("RIGHT", r, "RIGHT", -34, 0)
+	-- A pushpin: its outline, quiet, until the quest is pinned; then filled, in the accent.
+	W.SetIcon(r.Pin, e.pinned and "pin" or "pin-open")
 	W.SetIconState(r.Pin, e.pinned, true)
 	r.Pin:SetAlpha(e.pinned and 1 or QUIET)
 	r.Pin:Show()
