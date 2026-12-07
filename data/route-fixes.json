@@ -12467,6 +12467,118 @@
 				"q": 79363,
 				"reason": "#4178 (mgbagwojuanya): Silvia's Sword (level 27, from 18, 2,200 XP, Alliance), Grant's Shield's pair, was in no guide. It starts from the Silvia's Sword item that Lost Defenders (272284, 24) drop and asks for 7 Defias Night Blades (909, 25) and 2 Defias Enchanters (910, 26), who stand at Addle's Stead (20-24,70-73) and at 48-50,75-77, with Lost Defenders among them; players' recordings place the kills at 49.6,76.1 and 20.2,70.3. Sirra Von'Indi takes it in Darkshire (players' recordings: 20 people took it, with 16 hand-ins to her). Its level fits the Duskwood guide (27-29).",
 				"issue": "#4178"
+			},
+			{
+				"q": 97170,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97170, for Humans only) is taken at Randal Hunter with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Katie Hunter beside the trainer once Riding is learned (players' recordings to 2026-11-19: 18 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97045,
+				"after": [
+					"turnin",
+					97170
+				],
+				"reason": "Alliance route, the free first mount: Your First Horse (97045) is Katie Hunter's free first mount for a Human who hands in Learning to Ride (97170): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 12 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97074,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97074, for Night Elves only) is taken at Jartsam with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Lelanai beside the trainer once Riding is learned (players' recordings to 2026-11-19: 25 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 95511,
+				"after": [
+					"turnin",
+					97074
+				],
+				"reason": "Alliance route, the free first mount: Your First Feline Friend (95511) is Lelanai's free first mount for a Night Elf who hands in Learning to Ride (97074): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 23 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97018,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97018, for Dwarves only) is taken at Ultham Ironhorn with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Veron Amberstill beside the trainer once Riding is learned (players' recordings to 2026-11-19: 16 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97017,
+				"after": [
+					"turnin",
+					97018
+				],
+				"reason": "Alliance route, the free first mount: Your First Riding Ram (97017) is Veron Amberstill's free first mount for a Dwarf who hands in Learning to Ride (97018): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 15 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97188,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97188, for Gnomes only) is taken at Binjy Featherwhistle with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Milli Featherwhistle beside the trainer once Riding is learned (players' recordings to 2026-11-19: 13 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97046,
+				"after": [
+					"turnin",
+					97188
+				],
+				"reason": "Alliance route, the free first mount: Your First Mechanostrider (97046) is Milli Featherwhistle's free first mount for a Gnome who hands in Learning to Ride (97188): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 13 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97194,
+				"reason": "Horde route, the free first mount: Learning to Ride (97194, for Orcs only) is taken at Kildar with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Ogunaro Wolfrunner beside the trainer once Riding is learned (players' recordings to 2026-11-19: 11 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96994,
+				"after": [
+					"turnin",
+					97194
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Wolf (96994) is Ogunaro Wolfrunner's free first mount for an Orc who hands in Learning to Ride (97194): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 10 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97200,
+				"reason": "Horde route, the free first mount: Learning to Ride (97200, for Trolls only) is taken at Xar'Ti with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Zjolnir beside the trainer once Riding is learned (players' recordings to 2026-11-19: 8 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96989,
+				"after": [
+					"turnin",
+					97200
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Raptor (96989) is Zjolnir's free first mount for a Troll who hands in Learning to Ride (97200): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 8 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97204,
+				"reason": "Horde route, the free first mount: Learning to Ride (97204, for Tauren only) is taken at Kar Stormsinger with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Harb Clawhoof beside the trainer once Riding is learned (players' recordings to 2026-11-19: 14 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96982,
+				"after": [
+					"turnin",
+					97204
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Kodo (96982) is Harb Clawhoof's free first mount for a Tauren who hands in Learning to Ride (97204): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 13 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97203,
+				"reason": "Horde route, the free first mount: Learning to Ride (97203, for Undead only) is taken at Velma Warnam with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Zachariah Post beside the trainer once Riding is learned (players' recordings to 2026-11-19: 19 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96997,
+				"after": [
+					"turnin",
+					97203
+				],
+				"reason": "Horde route, the free first mount: A Steed in Death as They Were in Life (96997) is Zachariah Post's free first mount for an Undead who hands in Learning to Ride (97203): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 18 people handed it in there; no other race was offered it).",
+				"issue": "-"
 			}
 		],
 		"skip": [

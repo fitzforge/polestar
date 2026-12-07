@@ -1447,6 +1447,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		layout = function(f, _, width) return layoutList(f, width) end,
 	})
 
+	-- A specialisation choice, or a guide's choice of ways (its `way` goals: their item icons, no giver), is KindCraft's
+	-- `choice`.
 	-- A specialisation choice (KindCraft's `choice`): the step's title, then the ways group: "Pick one way" (its first
 	-- line, GF.PickLabel), a row per specialisation (its own spell icon, its name, what it gives on the one line under
 	-- it) with a small ghost Guide me to its giver (giving way to its glyph as every list's: layoutList), the way of
@@ -1553,8 +1555,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				local on = o.state == "picked" or o.state == "known"
 				local g = f.Rows[i] and f.Rows[i].psGoal
 				if type(g) ~= "table" or g.psKind ~= "spec" then g = { psKind = "spec" } end
-				-- The spec goal's own kind: its spell's icon (GF.GoalIcon), its name as the label.
-				g.t, g.spell, g.text, g.subject, g.subjectKind = "spec", o.spell, o.name or "", nil, false
+				-- The goal's own kind: a spec's spell icon, a way's item icon (GF.GoalIcon), its name as the label.
+				g.t, g.spell, g.item, g.text, g.subject, g.subjectKind = o.kind or "spec", o.spell, o.item, o.name or "", nil, false
 				local r = row(g, o.note, on, o.goalIndex)
 				noRadio(r)
 				r.Icon:SetAlpha((on or not picked) and 1 or 0.5)

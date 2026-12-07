@@ -23,8 +23,8 @@
 --     ITEM_DATA_LOAD_RESULT) one STEP_UPDATED redraws the guide window.
 --   Names.Spell(id)       -- the client's (C_Spell.GetSpellName, GetSpellInfo)
 --   Names.Faction(id)     -- the client's (C_Reputation, GetFactionInfoByID), else the pack's
---   Names.Instance(mapID) -- the pack's (Map.csv), else GetRealZoneText(mapID)
---   Names.Area(areaID)    -- the client's (C_Map.GetAreaInfo)
+--   Names.Instance(mapID) -- the pack's (Map.csv), else GetRealZoneText(mapID), else a localized fallback
+--   Names.Area(areaID)    -- the client's (C_Map.GetAreaInfo), else a localized fallback where available
 --   Names.Taxi(id) / Names.Encounter(id)   -- the pack's (TaxiNodes, DungeonEncounter)
 --     each -> name | nil, nil in English
 --   Names.Get(kind, id) -> name | nil   -- the above by kind (quest npc object
@@ -239,24 +239,50 @@ function Names.Faction(id)
 		or fromPack("faction", id)
 end
 
+-- Forever dungeons the client's Map and AreaTable leave unnamed: the
+-- translation of "dungeon: <English>" in the language shown, else nil.
+local function dungeonFallback(id)
+	if not localised then return nil end
+	local name, english
+	if id == 2970 then
+		name, english = ns.LC("dungeon", "The Drowned City"), "The Drowned City"
+	elseif id == 2974 then
+		name, english = ns.LC("dungeon", "Blackmaw Hold"), "Blackmaw Hold"
+	elseif id == 2994 then
+		name, english = ns.LC("dungeon", "Alcaz Prison"), "Alcaz Prison"
+	elseif id == 3001 then
+		name, english = ns.LC("dungeon", "The Shaper's Terrace"), "The Shaper's Terrace"
+	elseif id == 3039 then
+		name, english = ns.LC("dungeon", "Krol'dok Stronghold"), "Krol'dok Stronghold"
+	end
+	return name ~= english and name or nil
+end
+
 -- An instance by its map ID (Map.csv): the pack's (the client's Map table),
 -- else GetRealZoneText(mapID), which an older client answers with the
 -- current zone whatever it is asked: trusted only inside that instance or
--- when it names somewhere else.
+-- when it names somewhere else. Use the localized fallback if neither has it.
 function Names.Instance(id)
 	if not valid(id) then return nil end
 	local n = fromPack("map", id)
-	if n or not (native and GetRealZoneText) then return n end
-	n = clientName(GetRealZoneText, id)
-	if not n then return nil end
-	local here = GetInstanceInfo and select(8, GetInstanceInfo())
-	if here == id or n ~= clientName(GetRealZoneText) then return n end
-	return nil
+	if n then return n end
+	if native and GetRealZoneText then
+		n = clientName(GetRealZoneText, id)
+		if n then
+			local here = GetInstanceInfo and select(8, GetInstanceInfo())
+			if here == id or n ~= clientName(GetRealZoneText) then return n end
+		end
+	end
+	return dungeonFallback(id)
 end
 
 function Names.Area(id)
-	if not (native and valid(id)) then return nil end
-	return ns.Compat.GetAreaName(id)
+	if not valid(id) then return nil end
+	local name = native and ns.Compat.GetAreaName(id)
+	if name then return name end
+	if id == 16550 then return dungeonFallback(2970) end
+	if id == 16620 then return dungeonFallback(2994) end
+	return nil
 end
 
 function Names.Taxi(id)
