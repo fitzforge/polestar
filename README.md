@@ -1343,6 +1343,7 @@ the gamepad interface is on.
 | `pause [on\|off]`, `resume` | Pause the guide: the arrow, the guide window and its nudges step aside, and it resumes by itself when you leave the dungeon alive; `resume` ends it early |
 | `xp` | XP per hour, time to level and level splits |
 | `bags` | Free bag slots and the cheapest junk |
+| `marks [clear junk\|keep\|all]` | Open the window of the items you marked as junk or to keep, to switch or take marks off; `clear` takes marks off |
 | `restock` | Amounts to restock at merchants: drink, food, ammo or an item |
 | `questlog` | List the quests in your log the route never hands in, each with Abandon |
 | `ah` | Show the quest items and materials to buy at the Auction House |

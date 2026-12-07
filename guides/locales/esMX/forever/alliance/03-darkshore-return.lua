@@ -132,7 +132,7 @@ return {
 	["Escort {npc:3692}"] = "Escolta a {npc:3692}",
 	-- {npc:3692} Volcor · {npc:3693} Terenthis · {area:442} Auberdine
 	["Help {npc:3692} back to the road; he fights on his way out. {npc:3693} takes the escort in {area:442} on the next visit there."] = "Ayuda a {npc:3692} a volver al camino; lucha mientras sale. {npc:3693} se encarga de la escolta en {area:442} en la próxima visita.",
-	["His walk ends at the road, where Grimclaw waits"] = "Su caminata termina en el camino, donde espera Garrasucia",
+	["His walk ends at the road, where Grimclaw waits"] = "Su caminata termina en el camino, donde espera Zarpadura",
 
 	-- Step 23: Auberdine
 	-- {quest:990} Trek to Ashenvale · {npc:3694} Sentinel Selarin · {npc:3693} Terenthis · {npc:3692} Volcor
