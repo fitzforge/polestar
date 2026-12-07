@@ -38,6 +38,10 @@ step Back to the abbey
 step Goldshire
   keep safety a stop of its own in this test
   goto 42.1,65.9 "Goldshire"
+
+step Westfall
+  keep safety a stop of its own in this test (ticking Goldshire ahead is then no end of the guide)
+  goto 50.0,80.0 "Westfall"
 "#;
 
 const OTHER: &str = r#"guide forever/alliance/human/01-elsewhere
