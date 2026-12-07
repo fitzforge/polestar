@@ -638,7 +638,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		limitLine:SetShown(on)
 		if not on then return end
-		-- What the window can reach: with the class quest card up, the cap less the card's room (as GF.Layout).
+		-- What the window can reach: with the heads-up card up, the cap less the card's room (as GF.Layout).
 		local toast = UI.ClassToast
 		local cap = capHeight() - (toast and toast.Reserved and toast.Reserved() or 0)
 		local up = ns.Get("ui.growUp")
@@ -828,7 +828,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- A skin may keep the goals area whole, the window as tall as it
 			-- takes (GF.Shows "goalScroll" false).
 			if GF.Shows("goalScroll", true) then
-				-- The class quest card (UI/ClassToast.lua) counts against the cap
+				-- The heads-up card (UI/ClassToast.lua) counts against the cap
 				-- while it shows: window and card together stay within ui.maxHeight.
 				local toast = UI.ClassToast
 				local toastRoom = toast and toast.Reserved and toast.Reserved() or 0

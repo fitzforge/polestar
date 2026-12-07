@@ -919,7 +919,7 @@ fn security_l6_estimates_evict_the_oldest_entry_instead_of_wiping_the_cache_and_
 		N.PlanRoute = function(p) plans = plans + 1 return plan(p) end
 		local function at(i) local m, x, y = nav.mapPoint(-900 + i * 10, -500) return { map = m, x = x, y = y } end
 		nav.place(0, 0)
-		for i = 1, 65 do N.EstimateTravel(nil, at(i)) end
+		for i = 1, 513 do N.EstimateTravel(nil, at(i)) end -- one past the cache's 512 (Nav/Travel.lua CACHE_MAX)
 		local before = plans
 		N.EstimateTravel(nil, at(1))
 		r.oldestGone = plans - before

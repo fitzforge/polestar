@@ -43,7 +43,7 @@ ns.RegisterDefaults("behavior", {
 	groupQuests = "ask", -- "ask" | "do" | "skip": the answer at a group quest (`when group`) the player has not answered (Own.groupAnswer)
 	dungeons = "skip", -- "skip" | "ask" | "run": "Dungeons in my route", the answer for a dungeon (`when dungeon`) the character has not answered one by one (Own.dungeonAnswer)
 	lostQuests = "ask", -- "ask" | "back" | "skip": a quest the route had passed that leaves the log (abandoned, failed): the window asks, or the guide goes back for it or skips it at once (Own.holdLost)
-	suggestFrom = "guides", -- pack id the suggestions come from (Guides.SuggestSource); ours fill in
+	suggestFrom = { "guides" }, -- pack ids suggestions come from (Guides.SuggestSelected); ours fill in
 	whileHere = true, -- "While you're here": a quick objective of a later step close by, as one line under the step (Own.hereBuild)
 	whileHereRadius = 180, -- yards from the centre of a place its target spawns (Spots.dist, never the area's edge) at which it shows (60-400); it goes past 100/60 of that, at most Own.HERE_CLEAR_MAX
 	whileHereTurnins = true, -- also a quest ready to hand in whose NPC is little out of the way (Own.hereDetour)
@@ -79,6 +79,15 @@ ns.RegisterMigration("skipGreyOn", function(s)
 	if type(s.behavior) ~= "table" then s.behavior = {} end
 	if s.behavior.skipGrey == nil then s.behavior.skipGrey = false end
 end, { strings = false })
+
+-- behavior.suggestFrom became a list of pack ids so suggestions can come from
+-- several packs at once (#5361). A saved string value becomes a one-item list
+-- ("guides" drops back to the default).
+ns.RegisterMigration("suggestFromList", function(s)
+	local b = type(s.behavior) == "table" and s.behavior or nil
+	if not b or type(b.suggestFrom) ~= "string" then return end
+	b.suggestFrom = b.suggestFrom == "guides" and nil or { b.suggestFrom }
+end)
 
 local outleveled = {} -- guideId -> true, GUIDE_OUTLEVELED once per session
 
@@ -1868,15 +1877,19 @@ end
 -- one (`node`, among the nodes Nav/Travel.lua records from the flight map in
 -- CharState().flags.taxi), else by name: taxi node names read "Stormwind,
 -- Elwynn"; guides say "Stormwind". Also a `taxi` predicate's (its `name`).
+-- Imported guides shorten the town to its first words ("Chillwind" for
+-- "Chillwind Camp, Western Plaguelands"): those match too.
 function Own.fpKnown(goal)
 	if goal.node then
 		local taxi = ns.CharState().flags.taxi
 		return type(taxi) == "table" and taxi[goal.node] == true
 	end
 	local want = (goal.location or goal.name):lower()
+	local words = want .. " "
 	for name in pairs(fpTable()) do
 		local n = name:lower()
-		if n == want or n:match("^([^,]+)") == want then return true end
+		local town = n:match("^([^,]+)") or n
+		if n == want or town == want or town:sub(1, #words) == words then return true end
 	end
 	return false
 end
@@ -14171,46 +14184,14 @@ function Engine.DungeonRun()
 	return Own.dungeonInfo(p, computed)
 end
 
--- "Start looking for a group": a chosen dungeon's run is 1 to DUNGEON_SOON
--- open steps ahead of the live step (steps that apply, not skipped, not
--- done). Its Own.dungeonInfo with `steps` (how many), or nil.
-Own.DUNGEON_SOON = 6
-function Engine.DungeonSoon()
-	if not (guide and computed) then return nil end
-	local steps, n = guide.steps, 0
-	for s = computed + 1, #steps do
-		local step = steps[s]
-		if stepApplies(step) and not isSkipped(s) and not stepDone(s) then
-			n = n + 1
-			if n > Own.DUNGEON_SOON then return nil end
-			local p = Own.dungeonRunOf(step)
-			if p and Own.dungeonAnswer(p.map) == true then
-				local info = Own.dungeonInfo(p, computed)
-				info.steps = n
-				return info
-			end
-		end
-	end
-	return nil
-end
-
 -- "No group? Skip it" at a dungeon's run: answers it Skip for this
 -- character, as the setting would, so the run and the dungeon's other steps
 -- ahead stop applying and the route goes on with the next step; steps passed
 -- keep their stored outcome. Its quests stay in the log (their hand-ins are
 -- behind `when complete`, so they pass unless the quest gets done anyway).
--- -> the titles of the dungeon's quests still in the log, in quest id order.
 function Engine.SkipDungeon(map)
-	if type(map) ~= "number" or not guide then return {} end
-	local quests = Own.dungeonQuests(map)
-	local ids, kept, C = {}, {}, Compat()
-	for q in pairs(quests) do
-		if C.IsOnQuest(q) then ids[#ids + 1] = q end
-	end
-	table.sort(ids)
-	for i, q in ipairs(ids) do kept[i] = quests[q] end
+	if type(map) ~= "number" or not guide then return end
 	Engine.ChooseDungeon(map, false)
-	return kept
 end
 
 -- The dungeons the guides for this character have `when dungeon` steps for
@@ -14287,25 +14268,6 @@ function Engine.EscortNote(q)
 		head = L["%s; 1 in %d runs fails"]:format(head, one)
 	end
 	return L["%s. Optional: the route doesn't need it."]:format(head)
-end
-
--- The group quest the live step takes the player to because the answer is
--- "do" (`when group`, per character or behavior.groupQuests), while it still
--- has work (Own.groupOpen): its id and title, or nil. The banner offers
--- "No group? Skip it" there, so a "do" answer is never final.
-function Engine.GroupDoing()
-	local step = guide and computed and guide.steps[computed]
-	if not step or step.along then return nil end
-	for _, p in ipairs(step.when or NONE) do
-		if p.k == "group" and not p.neg and Own.groupAnswer(p.q) == "do" and Own.groupOpen(step, p.q) then
-			for _, goal in ipairs(step.goals) do
-				if goal.quest == p.q and goal.title then return p.q, questTitle(goal) end
-			end
-			local a = layoutOf(guide).accepts[p.q]
-			return p.q, (a and questTitle(a[1].goal)) or step.title
-		end
-	end
-	return nil
 end
 
 -- Whether the live step's escort runs: an escort goal (compiled `escort`) of
@@ -14575,15 +14537,6 @@ function Engine.FreshFor(g)
 	local share = math.floor(shareOf(worth) + 0.5)
 	if share < FRESH_NOTE then return nil end
 	return { guideId = g.id, from = f.from, fromTitle = from.title or f.from, share = share }
-end
-
--- The active guide's fresh-start note (Engine.FreshFor) once the quest log is
--- in, while the live step is in the guide's first third (later the player
--- has seen what it holds), or nil. The guide window's banner shows it.
-function Engine.FreshStart()
-	if not (guide and computed and logReady) then return nil end
-	if computed > math.max(3, #guide.steps / 3) then return nil end
-	return Engine.FreshFor(Guides.Get(guide.id) or guide)
 end
 
 -- The choice that offers guide `id` to this character (to change route), or nil.
