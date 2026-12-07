@@ -1,7 +1,7 @@
 -- Camera world-trail geometry, adapted from accepted ForeverSparkleTrail 0.4.8.
-local ADDON, ns = ...
+-- Loaded on demand with the rest of Polestar_GroundTrail (Nav/WorldTrail.lua in Polestar is its door).
+local ns = Polestar
 local NS = ns.WorldTrail
-if not NS then return end -- Nav is optional when a module is loaded on its own.
 local Trail = {}
 NS.Trail = Trail
 

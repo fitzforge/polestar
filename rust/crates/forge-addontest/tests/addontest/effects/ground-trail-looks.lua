@@ -1,6 +1,6 @@
 -- env: trail
 -- The Ground trail page's looks, its flow and its buttons (Polestar_Options/Nav/WorldTrailOptions.lua;
--- Nav/WorldTrail.lua, Maps/WorldTrailRender.lua): on the live ground trail and on the Look row. The walk of
+-- Nav/WorldTrail.lua, Polestar_GroundTrail/Render.lua): on the live ground trail and on the Look row. The walk of
 -- effects/ground-trail.lua, the twinkle held as there; the sparkles flow here, so each read is one their drift does
 -- not change (how far apart they are, their colour, how far one moves in a given time).
 local R

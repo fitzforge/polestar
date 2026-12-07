@@ -21,9 +21,8 @@
 --     the cache that can't be read now is unknown, never guessed.
 -- A read of the player's undecoded tile queues the same decode Polestar's
 -- own floor read does; nothing here releases or prefetches anything else.
-local ADDON, ns = ...
+local ns = Polestar
 local NS = ns.WorldTrail
-if not NS then return end -- No world-trail settings without the Nav module.
 
 local Terrain = {}
 NS.Terrain = Terrain

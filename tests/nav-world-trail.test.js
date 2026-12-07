@@ -28,8 +28,7 @@ local function settings(over)
 end
 `;
 function pure(script) {
- assert.ok(fs.existsSync(path.join(ROOT, 'addon/Polestar/Maps/WorldTrailMath.lua')), 'camera world-trail math must be implemented');
- const result = runAddon({addons:[{name:'Polestar',files:[...base, 'Maps/WorldTrailMath.lua']}], script: checks + script + '\nemit(assertions)'}).emitted[0];
+ const result = runAddon({addons:[{name:'Polestar',files:[...base, '../Polestar_GroundTrail/Math.lua']}], script: checks + script + '\nemit(assertions)'}).emitted[0];
  luaAssertions += result;
  return result;
 }
@@ -172,10 +171,9 @@ test('shared sparkle math aliases; world style and hinted U-fold nearest remain 
 });
 
 function runtime(script, before = '') {
- assert.ok(fs.existsSync(path.join(ROOT, 'addon/Polestar/Maps/WorldTrailRender.lua')), 'camera world-trail renderer must be implemented');
- const files=[...base, 'Maps/WorldTrailMath.lua'];
- if (fs.existsSync(path.join(ROOT, 'addon/Polestar/Maps/WorldTrailTerrain.lua'))) files.push('Maps/WorldTrailTerrain.lua');
- files.push('Maps/WorldTrailRender.lua');
+ const files=[...base, '../Polestar_GroundTrail/Math.lua'];
+ files.push('../Polestar_GroundTrail/Terrain.lua');
+ files.push('../Polestar_GroundTrail/Render.lua');
  const result = runAddon({stubs:['stub_world_trail.lua'], before, addons:[{name:'Polestar',files}], script: checks + `
  local W=stub.worldTrail
  W.install()
@@ -1792,16 +1790,17 @@ const groundPart = `
 `;
 const groundKit = tiltKit + groundPart;
 
-test("after a spell with nothing to paint, in which the view was tilted unseen, the saved tilt is no longer taken for exact", () => {
+test("after a spell with the trail off, in which the view may have been tilted unseen, the saved tilt is no longer taken for exact", () => {
  assert.ok(runtime(pinKit + groundPart + `
  local function ground(x) return x>60 and 4 or 0 end
  maps(ground); W.marker=false; W.pitch=math.rad(33)
  enable(); frame(2.1); frame(.5)
  ok(R.CameraState().exact,"the tilt the client saved, nothing having moved it")
- -- The trail is turned off for a while: nothing runs, and nothing is dragged. The tilt is what it was.
- Polestar.Set("nav.worldTrail",false); frame(10); enable(); frame(.5)
- ok(drawn() and R.CameraState().exact and R.Probe().trail=="full","a spell with the view untouched costs nothing")
- -- Off again, and this time the view is tilted meanwhile: the client says a drag began.
+ -- Turned off for a moment and on again: nothing could have been dragged in it. The tilt is what it was.
+ Polestar.Set("nav.worldTrail",false); frame(.4); enable(); frame(.5)
+ ok(drawn() and R.CameraState().exact and R.Probe().trail=="full","a moment off costs nothing")
+ -- Off for longer: the trail hears nothing while it is off (no event of its own), so the view may have been
+ -- tilted meanwhile, and here it was.
  Polestar.Set("nav.worldTrail",false); frame(.2)
  stub.fire("PLAYER_STARTED_TURNING"); W.pitch=math.rad(20); frame(5)
  enable(); frame(.5)
@@ -1819,19 +1818,22 @@ test("after a spell with nothing to paint, in which the view was tilted unseen, 
 
 test("the wait for the first route after a reload does not cost the saved tilt its standing, unless the view is dragged once the world shows", () => {
  for (const [shown, dragged, exact] of [[false, false, true], [true, false, true], [true, true, false]]) assert.ok(runtime(tiltKit + `
- -- The reload's loading screen is still up for three seconds after the login; the route comes in during
- -- it, or three seconds after the world shows, with or without a drag of the view in between.
+ -- The trail is on at the login (a reload). The reload's loading screen is still up for three seconds after
+ -- it; the route comes in during it, or three seconds after the world shows, with or without a drag of the
+ -- view in between.
+ local route=W.route
+ W.route=nil; Polestar.Fire("NAV_ROUTE_GEOMETRY")
  W.marker=false; W.pitch=math.rad(20)
  frame(3)
  if ${shown} then stub.fire("LOADING_SCREEN_DISABLED"); frame(1); if ${dragged} then stub.fire("PLAYER_STARTED_LOOKING") end; frame(2) end
- enable()
+ W.route=route; Polestar.Fire("NAV_ROUTE_GEOMETRY")
  if not ${shown} then stub.fire("LOADING_SCREEN_DISABLED") end
  frame(2.6)
  ok(drawn(),"drawn: "..tostring(R.Why()))
  ok(R.CameraState().exact==${exact},"the saved tilt exact: "..tostring(R.CameraState().exact))
  near(R.CameraState().pitch,math.rad(20),"and drawn with either way",1e-9)
  near(W.writes,0)
- `, 'stub.cvars.cameraSavedPitch="20"')>0);
+ `, 'stub.cvars.cameraSavedPitch="20"; PolestarDB={settings={nav={worldTrail=true}}}')>0);
 });
 
 test("the hillside as it was reported: a far quest tracked below, the view all but level, no baked leg; the trail climbs the slope", () => {

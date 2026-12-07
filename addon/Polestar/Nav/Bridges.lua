@@ -264,7 +264,7 @@ local function ourPin()
 end
 
 -- Whether the game's map pin is one Polestar set and still holds. The ground trail reads the tilt of the
--- view from that pin's marker, whose place Polestar knows, and from no other (Maps/WorldTrailRender.lua).
+-- view from that pin's marker, whose place Polestar knows, and from no other (Polestar_GroundTrail/Render.lua).
 function Bridges.OwnsPin()
 	if blizzardSet then return ourPin() end
 	if wuiSet then

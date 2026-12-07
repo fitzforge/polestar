@@ -1,6 +1,6 @@
 'use strict';
 // KB+M, controller (C_GamePad), camera-pivot, active-motion framerate, and
-// floating 3D magical dust tests for Maps/WorldTrailRender.lua and WorldTrailMath.lua.
+// floating 3D magical dust tests for Polestar_GroundTrail/Render.lua and Math.lua.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
@@ -9,9 +9,9 @@ const files = [
 	'Core/Init.lua',
 	'Nav/WorldTrail.lua',
 	'Maps/RouteSparkle.lua',
-	'Maps/WorldTrailMath.lua',
-	'Maps/WorldTrailTerrain.lua',
-	'Maps/WorldTrailRender.lua',
+	'../Polestar_GroundTrail/Math.lua',
+	'../Polestar_GroundTrail/Terrain.lua',
+	'../Polestar_GroundTrail/Render.lua',
 ];
 
 function runtime(script, before = '') {

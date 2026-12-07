@@ -14,7 +14,8 @@
 -- setting as it is.
 --
 -- It never opens by itself. The Ground trail page's "Introduction" row and
--- /polestar trail intro (SHOW_TRAIL_INTRO) open it, at once out of combat;
+-- /polestar trail intro (SHOW_TRAIL_INTRO: Nav/WorldTrail.lua in Polestar
+-- loads this folder, then calls TI.Show) open it, at once out of combat;
 -- asked for in a fight or during a cinematic, it opens when that ends.
 --
 -- The previews drift toward the goal only while they show (an OnUpdate, 20
@@ -22,7 +23,7 @@
 -- ui.reduceMotion. Built on first use; colours are Theme tokens and the
 -- trail's own sparkle colours.
 
-local ADDON, ns = ...
+local ns = Polestar
 local UI, Theme, W, Anim = ns.UI, ns.Theme, ns.Widgets, ns.Anim
 local L = ns.L
 local floor, max, min, sin, sqrt = math.floor, math.max, math.min, math.sin, math.sqrt
@@ -32,7 +33,7 @@ UI.WorldTrailIntro = TI
 
 local GAP, PREVIEW_H, NAME_H = 12, 56, 24
 local ROW_PAD = 11
-local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Nav\\"
+local MEDIA = "Interface\\AddOns\\Polestar\\Media\\Nav\\"
 
 local F
 local asked -- asked for in a fight or during a cinematic: it opens when that ends
@@ -66,7 +67,7 @@ end
 -- to scale; the width at the feet narrowing into the route, the fade toward
 -- the far end, the sparkle's size and colour, the drift toward the goal and
 -- the twinkle are the look's own, reckoned as the painter reckons them
--- (Maps/WorldTrailRender.lua), a few glints to a row at most.
+-- (Render.lua), a few glints to a row at most.
 local PATH = { 0.06, 0.80, 0.22, 0.56, 0.40, 0.46, 0.58, 0.60, 0.74, 0.62, 0.88, 0.40, 0.95, 0.22 } -- x, y fractions
 local POINTS = #PATH / 2
 local YARDS = 40
@@ -512,7 +513,6 @@ ns.RegisterEvent("CINEMATIC_STOP", function()
 	if not asked then return end
 	if C_Timer and C_Timer.After then ns.After(1, function() if asked then open() end end) else open() end
 end)
-ns.On("SHOW_TRAIL_INTRO", function() TI.Show() end)
 
 -- The cards follow the look in use and reduced motion.
 ns.On("SETTING_CHANGED", function(path)

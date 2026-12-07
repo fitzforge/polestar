@@ -79,7 +79,7 @@ end
 
 -- Appearance only: never enable, change visibility policy, or touch map trails.
 -- LOOKS in the order the Look row lists them, the default look first; QUICK
--- are the few the introduction offers as cards (UI/WorldTrailIntro.lua).
+-- are the few the introduction offers as cards (Polestar_GroundTrail/Intro.lua).
 W.LOOKS = { "stardust", "breadcrumbs", "whisper", "ribbon", "lantern", "witcher", "fairy", "fel" }
 W.QUICK = { "stardust", "breadcrumbs", "whisper", "ribbon" }
 W.LOOK_KEYS = { "intensity", "subtlety", "size", "speed", "groundFade", "groundLength",
@@ -171,13 +171,70 @@ function W.Reset()
 	W.Refresh()
 end
 
+-- The painter and the introduction are a folder of their own, loaded on demand (Polestar_GroundTrail: Math,
+-- Terrain, Render, Intro). While the trail is off none of it is in memory, and no frame, event or OnUpdate of
+-- its exists. It loads when the trail is on at login or is turned on, and when the introduction is asked for;
+-- never in combat (Data.Pack): asked for in a fight, it loads when the fight ends. Turned off again, the
+-- painter stops (Render.Stop): it hears nothing and paints nothing until it is turned on, and its code alone
+-- stays until the next reload. W.Render, W.Trail and W.Terrain are set by that folder.
+W.ADDON = "Polestar_GroundTrail"
+local waiting, introOwed = false, false
+local function afterFight()
+	ns.UnregisterEvent("PLAYER_REGEN_ENABLED", afterFight)
+	waiting = false
+	W.Refresh()
+	if introOwed then
+		introOwed = false
+		W.ShowIntro()
+	end
+end
+
+-- Loads the folder once; true when it is loaded. A folder missing or turned off is said once a session.
+function W.Load()
+	if W.Render then return true end
+	local D = ns.Data
+	if not D then return false end
+	local ok, why = D.Pack(W.ADDON)
+	if ok then return W.Render ~= nil end
+	if why == "combat" then
+		if not waiting then
+			waiting = true
+			ns.RegisterEvent("PLAYER_REGEN_ENABLED", afterFight)
+		end
+	elseif not W.missingSaid then
+		W.missingSaid = true
+		ns.Print(ns.L["The ground trail can't start: its folder Polestar_GroundTrail is missing or turned off."])
+	end
+	return false
+end
+
 function W.Refresh()
 	W.db = W.Settings()
-	-- Rebuild also clears an existing trail when disabled; it must not create
-	-- rendering work before login or while disabled (the runtime owns that).
-	if W.Render and W.Render.Rebuild then W.Render.Rebuild() end
+	local on = W.db.enabled and ns.IsLoggedIn()
+	if on then W.Load() end
+	local R = W.Render
+	if not (R and R.Start) then return end
+	if on then
+		R.Start()
+		R.Rebuild()
+	else
+		R.Stop()
+	end
 end
 ns.OnInit(W.Refresh)
+ns.OnLogin(W.Refresh)
+
+-- The introduction (Polestar_GroundTrail/Intro.lua), loading the folder first; asked for in a fight before it
+-- was loaded, it opens when the fight ends.
+function W.ShowIntro()
+	if not W.Load() then
+		introOwed = waiting
+		return
+	end
+	local TI = ns.UI and ns.UI.WorldTrailIntro
+	if TI then TI.Show() end
+end
+ns.On("SHOW_TRAIL_INTRO", function() W.ShowIntro() end)
 
 local paths = {}
 for _, setting in pairs(W.SETTINGS) do paths["nav." .. setting] = true end
@@ -193,36 +250,22 @@ ns.RegisterCommand("trail", function(rest)
 		return
 	end
 	if action == "probe" then
-		-- What the camera estimate is working from this moment, for a bug report.
-		-- Diagnostic values, not prose: left untranslated like debug output.
-		local p = W.Render and W.Render.Probe and W.Render.Probe() or {}
-		local function n(v) return type(v) == "number" and ("%.2f"):format(v) or tostring(v) end
-		local rate = type(p.mouseTilt) == "number" and ("%.5f from %s"):format(p.mouseTilt, tostring(p.mouseFrom))
-			or p.cursor and ("not learnt yet (cursor went %s while the character turned %s)"):format(n(p.cursorTravel), n(p.cursorTurned))
-			or "no cursor travel here"
-		local anchor = p.anchor and ("%s, followed %s since"):format(p.anchor, n(p.strayed or 0)) or "nothing yet"
-		local feet = p.air and ("%s, %s up"):format(p.air, n(p.airHeight)) or "on the ground"
-		local route = not p.noWay and "" or p.clear and ("; no way found to the goal, its line walkable for %s yd"):format(n(p.clear))
-			or "; no way found to the goal, nothing against walking its line"
-		-- How the game pins a marker whose place is not far off is not recorded: the two readings settle it.
-		local pins = (p.pinReads or p.pinReadsBack) and (", the pinned marker reads %s by its bearing from the character and %s from the camera%s"):format(
-			p.pinReads and n(p.pinReads) or "nothing", p.pinReadsBack and n(p.pinReadsBack) or "nothing", p.pinNear and " (too near to go by)" or "") or ""
-		ns.Print(("trail probe: mode %s (the trail's waypoint %s), trail %s; tilt %s, pitch %s, yaw %s, facing %s, from %s; tracking %s, marker %s, %s%s, bearing %s, lift %s, height %s, flat %s; mouse tilt %s; pitch fixed by %s; feet %s (jump key %s); smart pivot %s; saved pitch %s; pinning rule %s%s; zoom %s, fov %s, scale %s%s, heights %s%s; %s"):format(
-			tostring(p.mode), W.Settings().waypoint and "on" or "off", tostring(p.trail), tostring(p.tilt), n(p.pitch), n(p.yaw), n(p.facing), tostring(p.source), tostring(p.tracking), n(p.markerX), n(p.markerY),
-			p.offScreen and " (off screen)" or "", n(p.markerBearing), n(p.lift), n(p.height), n(p.flat), rate, anchor, feet,
-			p.jumpKeys and "readable" or "not readable", p.smartPivot and "on" or "off", tostring(p.savedPitch),
-			tostring(p.pinRule), pins, n(p.zoom), n(p.fov), n(p.scaleUsed), p.scale and (" (%s by the pin's marker)"):format(n(p.scale)) or "",
-			tostring(p.heightSource), route, p.why and "not drawn: " .. tostring(p.why) or "drawn"))
+		-- What the camera estimate is working from this moment, for a bug report (Render.ProbeLine).
+		ns.Print(W.Render and W.Render.ProbeLine and W.Render.ProbeLine() or "trail probe: the ground trail is off.")
 		return
 	end
 	if action == "record" then
-		-- A timed recording of the game's waypoint marker, for a bug report (Maps/WorldTrailRender.lua).
-		if W.Render and W.Render.Record then W.Render.Record() end
+		-- A timed recording of the game's waypoint marker, for a bug report (Polestar_GroundTrail/Render.lua).
+		if W.Render and W.Render.Record then
+			W.Render.Record()
+		else
+			ns.Print("trail record: turn the ground trail on and have a route first.")
+		end
 		return
 	end
 	if action == "intro" then
-		-- The trail's introduction again (UI/WorldTrailIntro.lua).
-		ns.Fire("SHOW_TRAIL_INTRO")
+		-- The trail's introduction again (Polestar_GroundTrail/Intro.lua).
+		W.ShowIntro()
 		return
 	end
 	if action == "on" or action == "off" then

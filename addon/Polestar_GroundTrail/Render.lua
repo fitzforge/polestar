@@ -1,8 +1,8 @@
 -- Camera-only world painter, adapted from accepted ForeverSparkleTrail 0.4.8.
--- No map painters, waypoint ownership, steering, or separate addon lifecycle.
-local ADDON, ns = ...
+-- No map painters, waypoint ownership or steering. Loaded on demand (Polestar_GroundTrail) once the trail is
+-- on: Nav/WorldTrail.lua in Polestar is its door, and starts and stops it (Render.Start, Render.Stop).
+local ns = Polestar
 local NS = ns.WorldTrail
-if not NS then return end -- Keep independently loaded map modules usable.
 local Trail = NS.Trail
 local P = ns
 local Render = {}
@@ -2381,33 +2381,86 @@ function Render.Show()
 		gr:SetScript("OnUpdate",tick); gr:Show()
 	end
 end
+-- The game's events the painter hears while it is started, and its messages' handles (Render.Stop lets go of them).
+Render.events = {
+	{ "LOADING_SCREEN_ENABLED", loadingStarted }, { "LOADING_SCREEN_DISABLED", loadingFinished },
+	{ "PLAYER_ENTERING_WORLD", settle }, { "PLAYER_STARTED_TURNING", sawDrag }, { "PLAYER_STARTED_LOOKING", sawDrag },
+	{ "ADDON_LOADED", function() if competing() then Render.Rebuild() end end },
+}
+Render.handles = {}
+-- Follow the guide's explicit on/off, not its combat/instance auto-hide.
+function Render.OnSetting(path)
+	if path == "" or path == "ui" or path == "ui.shown" then Render.Show() end
+end
+-- Started by Nav/WorldTrail.lua (the door) when the trail is on: at login, or when it is turned on. Nothing
+-- here hears the game while the trail is off, so a spell off after it was on is one in which the view may have
+-- been turned unseen (unwatched, as where the client does not say when a drag begins).
 function Render.Start()
 	if started then return true end
 	started=true
-	ns.On("NAV_ROUTE_GEOMETRY",Render.Rebuild)
-	-- Follow the guide's explicit on/off, not its combat/instance auto-hide.
-	ns.On("SETTING_CHANGED",function(path)
-		if path == "" or path == "ui" or path == "ui.shown" then Render.Show() end
-	end)
+	if camState.unseen then
+		camState.watched = false
+		unwatched()
+	end
+	local h = Render.handles
+	h[1] = ns.On("NAV_ROUTE_GEOMETRY",Render.Rebuild)
+	h[2] = ns.On("SETTING_CHANGED",Render.OnSetting)
 	-- Polestar hidden or shown again (ns.GuideShown() goes with it): stop or resume.
-	ns.On("POLESTAR_HIDDEN",function() Render.Show() end)
-	ns.RegisterEvent("LOADING_SCREEN_ENABLED",loadingStarted)
-	ns.RegisterEvent("LOADING_SCREEN_DISABLED",loadingFinished)
-	ns.RegisterEvent("PLAYER_ENTERING_WORLD",settle)
-	local turning = ns.RegisterEvent("PLAYER_STARTED_TURNING",sawDrag)
-	camState.watched = ns.RegisterEvent("PLAYER_STARTED_LOOKING",sawDrag) and turning
-	ns.RegisterEvent("ADDON_LOADED",function() if competing() then Render.Rebuild() end end)
+	h[3] = ns.On("POLESTAR_HIDDEN",Render.Show)
+	local heard = {}
+	for _, e in ipairs(Render.events) do heard[e[1]] = ns.RegisterEvent(e[1], e[2]) end
+	camState.watched = heard.PLAYER_STARTED_LOOKING and heard.PLAYER_STARTED_TURNING
 	-- The client keeps the view's tilt with its saved settings (cameraSavedPitch,
 	-- in degrees, written when the interface is reloaded or the character logs
 	-- out) and takes the view up from there: a better first tilt than a fixed
-	-- one, until a marker measures it. It is not kept current while playing.
-	local saved = tonumber(cvar("cameraSavedPitch"))
-	if saved and saved == saved and saved > -89 and saved < 89 and not camState.locked then
-		camState.pitch, camState.anchor, camState.exact = math.rad(saved), "the view the client saved", true
-		camState.steady = camState.pitch
-		if camState.pitch >= UP_VIEW then camState.usual = camState.pitch end
+	-- one, until a marker measures it. It is not kept current while playing:
+	-- read at the first start only, which waits out the loading screen as it did.
+	if not camState.savedRead then
+		camState.savedRead = true
+		local saved = tonumber(cvar("cameraSavedPitch"))
+		if saved and saved == saved and saved > -89 and saved < 89 and not camState.locked then
+			camState.pitch, camState.anchor, camState.exact = math.rad(saved), "the view the client saved", true
+			camState.steady = camState.pitch
+			if camState.pitch >= UP_VIEW then camState.usual = camState.pitch end
+		end
+		settle()
 	end
-	settle(); Render.Rebuild()
+	Render.Rebuild()
 	return true
 end
-ns.OnLogin(Render.Start)
+-- The trail turned off: no event or message is heard, nothing paints, and the route and the ground read for it
+-- are let go (the code stays loaded until the next reload; nothing of it runs).
+function Render.Stop()
+	if not started then return end
+	started=false
+	local h = Render.handles
+	for i = #h, 1, -1 do ns.Off(h[i]); h[i] = nil end
+	for _, e in ipairs(Render.events) do ns.UnregisterEvent(e[1], e[2]) end
+	Render.Rebuild()
+	Render.ResetGround()
+	if NS.Terrain then NS.Terrain.Reset() end
+	groundPath, groundOf, bakedOf, bakedPath = nil, nil, nil, nil
+end
+
+-- /polestar trail probe's line: what the camera estimate is working from this moment, for a bug report.
+-- Diagnostic values, not prose: left untranslated like debug output.
+function Render.ProbeLine()
+	local p = Render.Probe()
+	local function n(v) return type(v) == "number" and ("%.2f"):format(v) or tostring(v) end
+	local rate = type(p.mouseTilt) == "number" and ("%.5f from %s"):format(p.mouseTilt, tostring(p.mouseFrom))
+		or p.cursor and ("not learnt yet (cursor went %s while the character turned %s)"):format(n(p.cursorTravel), n(p.cursorTurned))
+		or "no cursor travel here"
+	local anchor = p.anchor and ("%s, followed %s since"):format(p.anchor, n(p.strayed or 0)) or "nothing yet"
+	local feet = p.air and ("%s, %s up"):format(p.air, n(p.airHeight)) or "on the ground"
+	local route = not p.noWay and "" or p.clear and ("; no way found to the goal, its line walkable for %s yd"):format(n(p.clear))
+		or "; no way found to the goal, nothing against walking its line"
+	-- How the game pins a marker whose place is not far off is not recorded: the two readings settle it.
+	local pins = (p.pinReads or p.pinReadsBack) and (", the pinned marker reads %s by its bearing from the character and %s from the camera%s"):format(
+		p.pinReads and n(p.pinReads) or "nothing", p.pinReadsBack and n(p.pinReadsBack) or "nothing", p.pinNear and " (too near to go by)" or "") or ""
+	return ("trail probe: mode %s (the trail's waypoint %s), trail %s; tilt %s, pitch %s, yaw %s, facing %s, from %s; tracking %s, marker %s, %s%s, bearing %s, lift %s, height %s, flat %s; mouse tilt %s; pitch fixed by %s; feet %s (jump key %s); smart pivot %s; saved pitch %s; pinning rule %s%s; zoom %s, fov %s, scale %s%s, heights %s%s; %s"):format(
+		tostring(p.mode), NS.Settings().waypoint and "on" or "off", tostring(p.trail), tostring(p.tilt), n(p.pitch), n(p.yaw), n(p.facing), tostring(p.source), tostring(p.tracking), n(p.markerX), n(p.markerY),
+		p.offScreen and " (off screen)" or "", n(p.markerBearing), n(p.lift), n(p.height), n(p.flat), rate, anchor, feet,
+		p.jumpKeys and "readable" or "not readable", p.smartPivot and "on" or "off", tostring(p.savedPitch),
+		tostring(p.pinRule), pins, n(p.zoom), n(p.fov), n(p.scaleUsed), p.scale and (" (%s by the pin's marker)"):format(n(p.scale)) or "",
+		tostring(p.heightSource), route, p.why and "not drawn: " .. tostring(p.why) or "drawn")
+end

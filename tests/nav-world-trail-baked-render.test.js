@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 const files = ['Core/Init.lua', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua',
- 'Maps/WorldTrailMath.lua', 'Maps/WorldTrailTerrain.lua', 'Maps/WorldTrailRender.lua'];
+ '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'];
 function runtime(script) {
  const result = runAddon({stubs:['stub_world_trail.lua'], addons:[{name:'Polestar',files}], script:`
  local W=stub.worldTrail; W.install()

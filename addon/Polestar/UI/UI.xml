@@ -63,7 +63,6 @@
 	<Script file="Toasts.lua"/>
 	<Script file="Trackers.lua"/>
 	<Script file="DungeonTracker.lua"/>
-	<Script file="WorldTrailIntro.lua"/>
 	<Script file="QuestieTurnIns.lua"/>
 	<Script file="Movers.lua"/>
 	<Script file="TabStyles\Menu.lua"/>

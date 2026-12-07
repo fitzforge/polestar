@@ -7,7 +7,7 @@ test('camera-estimate fallback retains its nearby branch at a returning fold', (
  const [out] = runAddon({
   stubs: ['stub_world_trail.lua'],
   addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/WorldTrail.lua',
-   'Maps/RouteSparkle.lua', 'Maps/WorldTrailMath.lua', 'Maps/WorldTrailTerrain.lua', 'Maps/WorldTrailRender.lua'] }],
+   'Maps/RouteSparkle.lua', '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'] }],
   script: `
 local W=stub.worldTrail
 W.install(); stub.login()

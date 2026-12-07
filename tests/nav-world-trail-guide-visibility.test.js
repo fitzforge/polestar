@@ -6,7 +6,7 @@ const { runAddon } = require('./helpers/lua');
 
 const files = [
 	'Core/Init.lua', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua',
-	'Maps/WorldTrailMath.lua', 'Maps/WorldTrailTerrain.lua', 'Maps/WorldTrailRender.lua',
+	'../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua',
 ];
 
 test('the trail hides immediately with the guide and recovers while steering without a route change', () => {

@@ -2494,7 +2494,7 @@ fn live_flight_boarding_never_hands_a_walking_beacon_the_destination() {
 }
 
 // The ground trail reads the tilt of the view from the marker of a map pin Polestar set itself, and from no
-// other (Maps/WorldTrailRender.lua): the bridge says whether the game's pin is that one.
+// other (Polestar_GroundTrail/Render.lua): the bridge says whether the game's pin is that one.
 #[test]
 fn the_bridge_says_whether_the_game_s_pin_is_one_polestar_set() {
 	let out = run(r#"

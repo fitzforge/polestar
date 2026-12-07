@@ -198,8 +198,9 @@ test('native slash commands open groundtrail, change only master, and speak only
 test('native change bus refreshes exact trail keys and section resets, not separate map controls', () => {
 	const [out] = run(`
 		local rebuilds = 0
-		-- Observe the renderer boundary only; all settings/lifecycle/bus code is real.
-		W.Render = { Rebuild = function() rebuilds = rebuilds + 1 end }
+		-- Observe the renderer boundary only; all settings/lifecycle/bus code is real. Off (or before the login,
+		-- as here), a refresh stops the painter; on, it starts it and rebuilds: one call a refresh either way.
+		W.Render = { Start = function() end, Rebuild = function() rebuilds = rebuilds + 1 end, Stop = function() rebuilds = rebuilds + 1 end }
 		for key, setting in pairs(W.SETTINGS) do
 			local value = W.DEFAULTS[key]
 			if type(value) == "number" then value = value + 0.1

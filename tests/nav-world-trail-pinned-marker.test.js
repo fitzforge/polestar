@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { runAddon } = require('./helpers/lua');
 const files = ['Core/Init.lua', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua',
- 'Maps/WorldTrailMath.lua', 'Maps/WorldTrailTerrain.lua', 'Maps/WorldTrailRender.lua'];
+ '../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'];
 const recording = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'world-trail', 'pinned-marker-wowf-1.60.1.json'), 'utf8'));
 
 test('replaying the recorded marker: the saved tilt, the tilt down to the view\'s limit and the view turned up are all found', () => {

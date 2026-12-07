@@ -55,7 +55,7 @@ emit({ xs = s.xs, ys = s.ys, zs = s.zs, cls = s.cls, floor = s.floor, strip = s.
  trimSegment = s.trimSegment, trimT = s.trimT, trimOffset = s.trimOffset,
  guide = s.guide, step = s.step, id = s.id, generation = s.generation,
  along = old, off = p2.off, sourceAlong = p2.sourceAlong,
- same = s == s2, fresh = p ~= p2, unchanged = p2.along == along and p2.off == off,
+ same = s == s2, refilled = p == p2, unchanged = p2.along == along and p2.off == off,
  calls = #fake.calls })`);
 	assert.deepEqual(r.xs, LEG.pts.map(p => p[0]));
 	assert.deepEqual(r.ys, LEG.pts.map(p => p[1]));
@@ -70,7 +70,8 @@ emit({ xs = s.xs, ys = s.ys, zs = s.zs, cls = s.cls, floor = s.floor, strip = s.
 	assert.equal(r.sourceAlong, r.trimOffset + r.along);
 	assert.equal(r.guide, 't/g'); assert.equal(r.step, 1);
 	assert.equal(typeof r.id, 'number'); assert.equal(typeof r.generation, 'number');
-	assert.equal(r.same, true); assert.equal(r.fresh, true); assert.equal(r.unchanged, true);
+	// progress is one table filled again on each call: what a caller wrote to it is not kept.
+	assert.equal(r.same, true); assert.equal(r.refilled, true); assert.equal(r.unchanged, true);
 	assert.equal(r.calls, 0);
 });
 
@@ -143,6 +144,8 @@ emit(r)`);
 test('getter gates handoff, continent, inactive states and unsupported current walks without work', () => {
 	const [r] = run(`
 start()
+-- The first call copies the taken leg (Walk.trail.snapshot); from then on the getter does no work.
+assert(W.WorldTrail(), "accepted baked walk has provenance")
 local r = {}
 local legs, ci = N.GetRoute()
 local leg = legs[ci]
@@ -183,12 +186,13 @@ test('progress follows Aim freshly; Clear, changed goal and cancelled native cal
 	const [r] = run(`
 start()
 local s, p = W.WorldTrail()
+local along0 = p.along
 nav.place(100, -100); N.Sample()
 nav.place(100, -300); N.Sample()
 local s2, p2 = W.WorldTrail()
 local along, off = W.Progress(0, 0, -600)
-local r = { stable = s == s2, moved = p2.along > p.along,
- matched = p2.along == along and p2.off == off, retained = p.along == 0 }
+local r = { stable = s == s2, moved = p2.along > along0,
+ matched = p2.along == along and p2.off == off, retained = along0 == 0 }
 nav.place(300, -300); N.Sample()
 local job = fake.calls[#fake.calls]
 W.Clear(); r.clear = W.WorldTrail() == nil

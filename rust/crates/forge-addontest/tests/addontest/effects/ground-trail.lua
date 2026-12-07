@@ -1,5 +1,5 @@
 -- env: trail
--- The Ground trail page (Polestar_Options/Nav/WorldTrailOptions.lua; Nav/WorldTrail.lua, Maps/WorldTrailRender.lua):
+-- The Ground trail page (Polestar_Options/Nav/WorldTrailOptions.lua; Nav/WorldTrail.lua, Polestar_GroundTrail/Render.lua):
 -- its switch and the settings of its shape and sparkles on the live ground trail, as its painter draws it. A
 -- straight walk of 200 yards, the player ten yards along it, the view down the route. Every check has the trail on
 -- (its own switch's aside) and still: Flow toward goal at 0 and the twinkle held at one moment (the painter's clock

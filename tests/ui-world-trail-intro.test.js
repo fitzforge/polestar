@@ -6,7 +6,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-const FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/WorldTrail.lua', 'UI/UI.xml'];
+// Maps/RouteSparkle.lua: the sparkle arithmetic Polestar_GroundTrail's Math.lua shares.
+const FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/WorldTrail.lua', 'Maps/RouteSparkle.lua', 'UI/UI.xml'];
 
 function run(script, opts = {}) {
 	return runAddon({
@@ -15,6 +16,9 @@ function run(script, opts = {}) {
 		saved: opts.saved && { Polestar: opts.saved },
 		script: `uistub.install()
 local UI = Polestar.UI
+-- The introduction is in Polestar_GroundTrail, loaded on demand (Nav/WorldTrail.lua's door): loaded here first,
+-- unless the test asks for the door's own way (opts.lazy).
+${opts.lazy ? '' : 'if Polestar.WorldTrail then assert(Polestar.WorldTrail.Load(), "Polestar_GroundTrail loads") end'}
 local TI = UI.WorldTrailIntro
 local function shown() return PolestarTrailIntro ~= nil and PolestarTrailIntro:IsShown() end
 ${script}`,
@@ -241,8 +245,17 @@ test('asked for in a fight or during a cinematic it opens when that ends, and wi
 		result.after = shown()
 		emit(result)`);
 	assert.deepEqual(cinematic, { during: false, pending: true, after: true });
+	// Asked for in a fight before its folder was loaded (never in combat): it loads and opens when the fight ends.
+	const [unloaded] = run(`stub.login()
+		stub.inCombat = true
+		SlashCmdList.POLESTAR("trail intro")
+		local result = { during = shown(), loaded = Polestar.UI.WorldTrailIntro ~= nil }
+		stub.inCombat = false; stub.fire("PLAYER_REGEN_ENABLED")
+		result.after = shown()
+		emit(result)`, { lazy: true });
+	assert.deepEqual(unloaded, { during: false, loaded: false, after: true });
 	const [none] = run(`stub.login(); stub.advance(20)
-		Polestar.UI.WorldTrailIntro.Show()
+		Polestar.Fire("SHOW_TRAIL_INTRO")
 		SlashCmdList.POLESTAR("welcome")
 		emit({ shown = shown(), errors = #Polestar.Errors() })`,
 		{ files: ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'] });
