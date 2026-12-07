@@ -46,8 +46,7 @@ end
 -- A drop chance in percent as text, written as the Lookup window writes its
 -- sources' chances (UI/Lookup.lua, Percent): "66%", "4.5%", "0.25%".
 local function chanceText(chance)
-	if chance >= 10 then return ("%d%%"):format(math.floor(chance + 0.5)) end
-	return (("%.2f"):format(chance):gsub("0+$", ""):gsub("%.$", "")) .. "%"
+	return Q.ChanceText(chance)
 end
 
 local function addObjectiveLines(tt, list, selfKind, selfID, selfName)

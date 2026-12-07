@@ -165,14 +165,29 @@ test('target caption keeps the existing secure button and defers geometry in com
 		local oldParent = b:GetParent()
 		q.combat(true)
 		local r = { accepted = A.Set("host", true, 100, 200, 24), deferred = b:GetParent() == oldParent }
-		r.otherRefused = not A.Set("other", false)
+		local other, otherReason = A.Set("other", false)
+		r.otherRefused = not other and otherReason == "owned"
 		q.combat(false); stub.runTimers()
 		local holder = b:GetParent()
 		local _, _, _, x, y = holder:GetPoint()
 		r.placed = holder ~= oldParent and x == 100 and y == 200 and b:GetWidth() == 24
 		r.sameButton = PolestarTargetButton == b
 		r.savedMode = P.Get("qol.targetSimple") == false
-		r.invalidGeometry = not A.Set("host", true, math.huge, 200, 24)
+		local invalid, geometryReason = A.Set("host", true, math.huge, 200, 24)
+		r.invalidGeometry = not invalid and geometryReason == "geometry"
+		local partial, partialReason = A.Set("host", true, nil, 200, 24)
+		local _, _, _, stillX, stillY = holder:GetPoint()
+		r.partialPreserved = not partial and partialReason == "geometry" and
+			b:IsShown() and stillX == x and stillY == y
+		local bad, badReason = A.Set("host", "true")
+		r.invalidArguments = not bad and badReason == "arguments"
+		local driver = RegisterStateDriver
+		RegisterStateDriver = nil
+		local missing, missingReason = A.Set("host", true, 111, 222, 24)
+		local _, _, _, afterMissingX = holder:GetPoint()
+		r.unavailablePreserved = not missing and missingReason == "unavailable" and
+			b:IsShown() and afterMissingX == x
+		RegisterStateDriver = driver
 		A.Set("host", true)
 		r.noGeometry = not b:IsShown()
 		r.reset = A.Set("host", false) and b:GetParent() == oldParent
@@ -181,5 +196,6 @@ test('target caption keeps the existing secure button and defers geometry in com
 		assert(not stub.inCombat and state == "visibility" and rule == "[combat] hide; show")
 	end`);
 	assert.deepEqual(out, { accepted: true, deferred: true, otherRefused: true, placed: true,
-		sameButton: true, savedMode: true, invalidGeometry: true, noGeometry: true, reset: true });
+		sameButton: true, savedMode: true, invalidGeometry: true, partialPreserved: true, invalidArguments: true,
+		unavailablePreserved: true, noGeometry: true, reset: true });
 });
