@@ -31,7 +31,9 @@ on:
     branches: [main, next, "train/**"]
     tags: ["forge-v*"]
     paths: ["rust/**", "addon/**", "data/**", "forever-db/**", "guides/**", "tests/lua/**", "tests/fixtures/dsl/**", "docs/FORGE.md", "docs/forge/**", "docs/API.md", "docs/GUIDE_FORMAT.md", "docs/PACK_FORMAT.md", "docs/PACKS.md", "README.md", "THIRD_PARTY.md", "CHANGELOG.md", ".github/workflows/forge.yml"]
+  # ready_for_review: a draft runs the cheap checks alone (tools/ci-lane.js --draft); marked ready, everything.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
 
 permissions:
@@ -86,6 +88,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          DRAFT: ${{ github.event.pull_request.draft }}
         run: |
           changed="$RUNNER_TEMP/changed.txt" base="$RUNNER_TEMP/base" from=
           case "$EVENT" in
@@ -94,7 +97,7 @@ jobs:
           esac
           if [ -n "$from" ] && git diff --no-renames --name-only "$from" HEAD > "$changed" \
             && git worktree add --detach --quiet "$base" "$from" && [ -f "$base/tools/ci-lane.js" ]; then
-            node "$base/tools/ci-lane.js" --forge --github --files "$changed"
+            node "$base/tools/ci-lane.js" --forge --github --files "$changed" $([ "$DRAFT" = true ] && echo --draft)
           else
             echo "forge=run" >> "$GITHUB_OUTPUT"
             printf '## Forge lane: run\n\n- %s\n' "$EVENT: every check" >> "$GITHUB_STEP_SUMMARY"
@@ -283,6 +286,17 @@ jobs:
     runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
+      # A draft: the Rust format alone (rustfmt reads the sources, nothing is built).
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: needs.lane.outputs.forge == 'draft'
+        with:
+          persist-credentials: false
+
+      - name: Format (a draft)
+        if: needs.lane.outputs.forge == 'draft'
+        working-directory: rust
+        run: cargo fmt --all --check
+
       - name: Lane
         working-directory: .
         env:
@@ -296,6 +310,10 @@ jobs:
           bad=0
           need() { if [ "$2" != success ]; then echo "::error::$1: $2"; bad=1; fi; }
           case "$FORGE" in
+            draft)
+              echo "A draft: the Rust format alone; everything when it is marked ready for review."
+              printf '## Format, lints, tests: a draft\n\nThe Rust format alone; the suites run when it is marked ready for review.\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
             skip)
               echo "No path the Rust and Lua suites read changed: nothing to run."
               printf '## Format, lints, tests: skipped\n\nNo path the suites read changed (tools/ci-lane.js, FORGE_PATHS).\n' >> "$GITHUB_STEP_SUMMARY"

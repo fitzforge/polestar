@@ -5,7 +5,9 @@ name: CI
 on:
   push:
     branches: [main, next, "train/**"]
+  # ready_for_review: a draft runs the cheap checks alone (tools/ci-lane.js --draft); marked ready, everything.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
 
 permissions:
@@ -59,6 +61,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          DRAFT: ${{ github.event.pull_request.draft }}
         run: |
           changed="$RUNNER_TEMP/changed.txt" base="$RUNNER_TEMP/base" from=
           case "$EVENT" in
@@ -67,7 +70,7 @@ jobs:
           esac
           if [ -n "$from" ] && git diff --no-renames --name-only "$from" HEAD > "$changed" \
             && git worktree add --detach --quiet "$base" "$from" && [ -f "$base/tools/ci-lane.js" ]; then
-            node "$base/tools/ci-lane.js" --github --files "$changed"
+            node "$base/tools/ci-lane.js" --github --files "$changed" $([ "$DRAFT" = true ] && echo --draft)
           else
             echo "lane=full" >> "$GITHUB_OUTPUT"
             printf '## Lane: full\n\n- %s\n' "$EVENT: every check" >> "$GITHUB_STEP_SUMMARY"

@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
+const { lane, forgeLane, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
 const { tmpdir } = require('./helpers/tmp');
 
 const ROOT = path.join(__dirname, '..');
@@ -263,7 +263,7 @@ test("forge.yml's Format, lints, tests: reports on every pull request, the base'
 	assert.match(check, /^ {4}if: \$\{\{ !cancelled\(\) \}\}$/m, 'the check runs whatever the other jobs did, so it always reports');
 	assert.match(check, /needs\.lane\.result/, 'the check fails when the lane job did not finish');
 	for (const name of ['rust', 'addontest']) assert.match(check, new RegExp(`needs\\.${name}\\.result`), `the check reads ${name}'s result`);
-	assert.equal(jobSteps(text, 'check').length, 1, 'the check checks out and runs nothing');
+	assert.equal(jobSteps(text, 'check').length, 3, "the check: a draft's checkout and format, then the lane's verdict");
 	for (const name of ['rust', 'msrv', 'wasm']) assert.match(job(name), /^ {4}if: needs\.lane\.outputs\.forge == 'run'$/m, `${name} runs in the run lane only`);
 	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon' \|\| needs\.lane\.outputs\.forge == 'tests'$/m);
 	assert.match(job('addontest'), /^ {4}needs: \[lane, addontest-bin\]$/m);
@@ -483,4 +483,25 @@ test('a batch pre-test (train/**) runs CI and Forge as a push to next, with no r
 		for (const m of text.matchAll(/- uses: Swatinem\/rust-cache@[^\n]*\n {8}with:\n((?: {10}.*\n)*)/g)) assert.match(m[1], /save-if: \$\{\{ (?:!startsWith\(github\.ref, 'refs\/heads\/train\/'\)|runner\.environment == 'github-hosted') \}\}/, `${f}: a Rust cache saved from a train/ push`);
 		for (const m of text.matchAll(/^ {8}if: (.*)\n {8}uses: actions\/cache\/save@/gm)) assert.match(m[1], /!startsWith\(github\.ref, 'refs\/heads\/train\/'\)/, `${f}: a cache saved from a train/ push: ${m[1]}`);
 	}
+});
+
+// A draft pull request runs the cheap checks alone: ci.yml's Tests the checks every tracked file gets (the docs lane),
+// forge.yml's Format, lints, tests the Rust format. Both still report, so a draft's required checks are never missing;
+// marking it ready for review (ready_for_review) starts both again on its changes' lanes.
+test('a draft runs the cheap checks alone and both required checks report; ready for review runs everything', () => {
+	assert.deepEqual(draftLane(false).tests, DOCS_TESTS);
+	assert.equal(draftLane(false).lane, 'docs');
+	assert.equal(draftLane(true).forge, 'draft');
+	const r = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'ci-lane.js'), '--forge', '--draft', 'rust/crates/forge/src/main.rs'], { encoding: 'utf8' });
+	assert.match(r.stdout, /^forge: draft$/m, 'a draft that changes Rust still takes the draft lane');
+	for (const f of ['ci.yml', 'forge.yml']) {
+		const text = workflow(f);
+		assert.match(text, /^ {2}pull_request:\n {4}types: \[opened, synchronize, reopened, ready_for_review\]$/m, `${f}: marking a draft ready starts it`);
+		assert.match(text, /DRAFT: \$\{\{ github\.event\.pull_request\.draft \}\}\n/, `${f}: the lane step knows a draft`);
+		assert.match(text, /node "\$base\/tools\/ci-lane\.js" (?:--forge )?--github --files "\$changed" \$\(\[ "\$DRAFT" = true \] && echo --draft\)\n/, `${f}: a draft's lane`);
+	}
+	const check = jobOf(workflow('forge.yml'), 'check');
+	assert.match(check, /- name: Format \(a draft\)\n {8}if: needs\.lane\.outputs\.forge == 'draft'\n {8}working-directory: rust\n {8}run: cargo fmt --all --check\n/, 'a draft: the Rust format');
+	assert.match(check, /^ {12}draft\)\n/m, 'the check passes a draft on its format');
+	for (const name of ['rust', 'msrv', 'wasm', 'addontest-bin']) assert.doesNotMatch(jobOf(workflow('forge.yml'), name).split('\n').find((l) => /^ {4}if: /.test(l)) || '', /draft/, `${name} does not run for a draft`);
 });

@@ -29,7 +29,8 @@
 //
 //   node tools/ci-lane.js <file>...         the lane and why
 //   node tools/ci-lane.js --files <list>    the changed paths from a file, one a line (git diff --name-only)
-//   --forge                                 forge.yml's lane instead: run, tests, addon or skip
+//   --forge                                 forge.yml's lane instead: run, tests, addon, skip (or draft)
+//   --draft                                 a draft pull request: docs (with --forge, draft: the Rust format alone)
 //   --github                                also lane=<lane>, areas=<list> and tests=<files> (with --forge,
 //                                           forge=<run|tests|addon|skip>) to $GITHUB_OUTPUT, the reasons to
 //                                           $GITHUB_STEP_SUMMARY
@@ -160,12 +161,19 @@ function guideTextLocales(files) {
 	return [...out].sort();
 }
 
+// A draft pull request: the cheap checks alone (ci.yml: those every tracked file gets, as documentation; forge.yml: the
+// Rust format). Marking it ready for review starts both workflows again, on its changes' lanes.
+function draftLane(forge) {
+	const why = 'a draft: the rest when it is marked ready for review';
+	return forge ? { forge: 'draft', reasons: [`${why} (the Rust format only)`] } : { lane: 'docs', areas: [], reasons: [`${why} (the checks every tracked file gets)`], tests: DOCS_TESTS };
+}
+
 function main(argv) {
 	const github = argv.includes('--github');
 	const forge = argv.includes('--forge');
 	const at = argv.indexOf('--files');
 	const files = at >= 0 ? fs.readFileSync(argv[at + 1], 'utf8').split('\n') : argv.filter((a) => !a.startsWith('--'));
-	const r = forge ? forgeLane(files) : lane(files);
+	const r = argv.includes('--draft') ? draftLane(forge) : forge ? forgeLane(files) : lane(files);
 	const name = forge ? `forge: ${r.forge}` : `lane: ${r.lane}${r.areas.length ? ` (${r.areas.join(', ')})` : ''}`;
 	console.log(name);
 	for (const why of r.reasons) console.log(`  ${why}`);
@@ -182,4 +190,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };
+module.exports = { lane, forgeLane, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };
