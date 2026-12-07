@@ -133,7 +133,8 @@ Polestar.Theme.RegisterLayout("ledger", {
 
 - **Hooks**: only the structure hooks (`guideLayout`, `guideRender`,
   `guidePlace`, `guideAnchor`, `guideTakes`, `guidePerson`, `guideInset`,
-  `guideUpRow`, `guideShows`, `guideSpace`, `guideTitle`, `guideRow`, `guideProgress`),
+  `guideUpRow`, `guideShows`, `guideSpace`, `guideTitle`, `guideRow`, `guideProgress`,
+  `guideKindRow`, `guideMeter`),
   with the same arguments a skin's get. Their colours are the skin's
   tokens.
   Any other field or hook is refused.
@@ -190,6 +191,53 @@ Polestar.Theme.RegisterLayout("ledger", {
 
 The functions and messages are in the
 [reference](skins/reference.md#layouts).
+
+## A settings panel in Quick settings
+
+A layout or skin addon with settings of its own can put them one click from
+play: `Polestar.UI.QuickSettings.RegisterPanel(id, spec)` adds a button over
+Quick settings' "All settings…" and a row in the guide window's menu after
+Quick settings. Either opens the panel's rows in a dialog centred over the
+screen. Atlas registers its own this way (`Polestar_Skins/Layouts/Atlas`).
+
+```lua
+local QS = Polestar.UI and Polestar.UI.QuickSettings
+if QS and QS.RegisterPanel then -- an older Polestar has none: do without
+	QS.RegisterPanel("ledger", {
+		label = "Ledger settings",
+		icon = "palette",
+		page = "guidewindow",
+		shown = function() return Polestar.Theme.LayoutId() == "ledger" end,
+		rows = {
+			{ kind = "header", label = "Spacing" },
+			{ kind = "slider", key = "guideWindow.stepSpace", label = "Above the title", min = 0, max = 30, step = 1,
+				help = "The room over the step's title." },
+			{ kind = "toggle", key = "ui.locked", label = "Lock window", help = "Prevents moving and resizing." },
+		},
+	})
+end
+```
+
+- **`label`** (required): the button's and the menu row's text, and the
+  dialog's title.
+- **`rows`** (required): the settings, in order, each a table as the
+  settings window's: `toggle`, `slider` (`min`, `max`, `step`, optional
+  `format(value)` for its readout) or `dropdown` (`choices = { { value,
+  label }, ... }`), with `key`, `label` and `help` (shown in its tooltip).
+  `{ kind = "header", label = "..." }` heads a section; it shows only when
+  a row of its shows.
+- **A row whose setting has no default is left out**: a key nothing
+  registered a default for (its module not loaded, or a Polestar older than
+  the setting) draws no row, so one panel works across versions.
+- **`shown`**: a function returning whether the button and the menu row
+  show now (read each time Quick settings or the menu opens), such as while
+  your layout is in use. Leave it out to show them always.
+- **`page`**: a settings window page key; the dialog's foot then links to
+  that page. Leave it out for no link.
+- **`icon`**: the menu row's glyph name; the sliders glyph when left out.
+- Registering again with the same `id` replaces the panel. It returns
+  `true`, or `false` when `id` is not a string or `label` or `rows` is
+  missing.
 
 ## More to read: the skins in the download
 

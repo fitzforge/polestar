@@ -1515,6 +1515,20 @@
 		],
 		"note": "Tooga's Quest (Tanaris; Tooga gives it, Torta takes it) is an escort: you lead Tooga back to Torta within 30 minutes (the world DB's quest text, timer and PARTY_ACCEPT flag). No text says escort, so the guide compiler's escort rule missed it. Both Tanaris guides route it. Its one objective line is the event \"Lead Tooga to Torta\", at Torta; the merged data listed it as a kill of Torta."
 	},
+	"1642": {
+		"set": {
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [6775]
+			}
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 20 people took The Tome of Divinity (1642), 19 of them with no NPC window open"
+		},
+		"note": "The Tome of Divinity (1642, Human Paladins) starts from the Tome of Divinity (6775) that Duthorian Rall hands over with the quest before it; the merged data also listed him as its giver, so the Westfall guide's accept named him and pointed at him. The accept is the tome's (`accept 1642 item 6775`)."
+	},
 	"1661": {
 		"set": {
 			"excl": []
@@ -2474,7 +2488,11 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Milked"
+					"text": "Milked",
+					"map": 1428,
+					"f": "l",
+					"x": 65.06,
+					"y": 23.69
 				}
 			]
 		},
@@ -2486,9 +2504,17 @@
 			{
 				"kind": "recording",
 				"ref": "players' in-game recordings (to 2026-11-25; excluded contributors left out): 8 people took Mother's Milk from Ragged John (9563); the game showed its one line as \"Milked\" at every accept"
+			},
+			{
+				"kind": "questie",
+				"ref": "quest 4866 objectiveText: return to Ragged John while poisoned so that he can milk you"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "units 9563 Ragged John: one spawn, Burning Steppes 65,23.8 (Flame Crest); quests 4866 end: unit 9563"
 			}
 		],
-		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed."
+		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed. The event happens at Ragged John (the quest text sends the poisoned player back to him; our mechanics notes say to leave the instance with the poison still on and go to him at Flame Crest), so it has his place: after the run the hand-in guide leads there first, before the poison wears off, and says it must still be on."
 	},
 	"4901": {
 		"set": {
@@ -2592,6 +2618,22 @@
 			}
 		],
 		"note": "The Ruins of Kel'Theril (5244) is offered after either To Winterspring! (5249) or Starfall (5250), which lead to it and exclude each other. The merged data also asked for both at once, a need no player could meet; it goes, and the two stay the quest's lead-ins."
+	},
+	"5301": {
+		"set": {
+			"classes": null
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "Forever server data (world database dump 2026-11-10): quest_template_addon 5301 has AllowableClasses 0 (any class), as its Alliance twin 5283 and the Weaponsmith quests 5284 and 5302"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "pfQuest's Classic data: The Art of the Armorsmith (5301) has no class limit"
+			}
+		],
+		"note": "The Art of the Armorsmith for the Horde (Okothos Ironrager, Orgrimmar) is every Horde blacksmith's at Blacksmithing 200 and level 40; the merged data limited it to Warriors and Paladins, so the Armorsmith steps of the Blacksmithing guide hid its accept from every other class."
 	},
 	"5321": {
 		"set": {
@@ -2968,15 +3010,60 @@
 					"x": 73.4,
 					"y": 36.8
 				}
-			]
+			],
+			"pre": [],
+			"preAny": []
 		},
 		"source": [
 			{
 				"kind": "in-game-check",
 				"ref": "#3706: Doctor Gregory Victor (12920) in Hammerfall (1417 73.3,36.9); the wounded soldiers are in the room with him"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Doctor Gregory Victor (12920) offered Triage to a level-36 Troll Hunter who had never had Horde Trauma (6623) in the log or handed in"
 			}
 		],
-		"note": "Triage (6622, Horde): Doctor Gregory Victor and the wounded soldiers are in Hammerfall (Arathi Highlands 73.3,36.9), not at the Alliance clinic in Theramore."
+		"note": "Triage (6622, Horde): Doctor Gregory Victor and the wounded soldiers are in Hammerfall (Arathi Highlands 73.3,36.9), not at the Alliance clinic in Theramore. He offers it with no prerequisite on Forever: the merged data made it follow Horde Trauma (6623), the Orgrimmar First Aid trainer's errand to him."
+	},
+	"6624": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Doctor Gustaf VanHowzen (12939) offered Triage to a level-40 Dwarf Shaman and a level-45 Dwarf Paladin, neither with Alliance Trauma (6625) in the log or handed in; the Shaman handed it in"
+			}
+		],
+		"note": "Triage (6624, Alliance) has no prerequisite on Forever: Doctor Gustaf VanHowzen in Theramore offers it from level 35. The merged data made it follow Alliance Trauma (6625), the Ironforge First Aid trainer's errand to him."
+	},
+	"6610": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Dirge Quikcleave (8125) offered Clamlette Surprise to a level-38 Gnome Warlock, a level-42 Dwarf Paladin (who handed it in), a level-43 Undead Paladin and a level-44 Orc Shaman, none with To Gadgetzan You Go! (6611) or I Know A Guy... (6612) in the log or handed in"
+			}
+		],
+		"note": "Clamlette Surprise (6610) has no prerequisite on Forever: Dirge Quikcleave in Gadgetzan offers it from level 35. The merged data made it follow the capital cooking trainers' errands to him (6611 Horde, 6612 Alliance)."
+	},
+	"6607": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Nat Pagle (12919) offered Nat Pagle, Angler Extreme to eight people at levels 35-46 (among them a level-37 Night Elf Priest, a level-36 Troll Warlock and a level-35 Human Hunter), none with You Too Good. (6608) or I Got Nothin' Left! (6609) in the log or handed in"
+			}
+		],
+		"note": "Nat Pagle, Angler Extreme (6607) has no prerequisite on Forever: Nat Pagle offers it from level 35. The merged data made it follow the capital fishing trainers' errands to him (6608 Horde, 6609 Alliance)."
 	},
 	"6641": {
 		"set": {
@@ -3235,6 +3322,86 @@
 			"ref": "creature_queststarter/gameobject_queststarter"
 		},
 		"note": "Mor'zul Bloodbringer: starts with Spackle Thornberry (npc 5520), Martha Strain (npc 5753), Kurgul (npc 5815) and Jubahl Corpseseeker (npc 6382); as its giver the merged data also listed Greshka (npc 12807)."
+	},
+	"7652": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "A Blue Light Bargain (7652), Derotain Mudsipper's first Blacksmithing quest in Gadgetzan, asks Blacksmithing 240 on Forever, not the 265 the quest data and the world database keep from Classic. Forever moved the Imperial Plate plans 25 points down (the belt's from 265 to 240), and a recorded blacksmith of 243 handed this quest in and was offered all seven plan quests after it. 240 is the lowest skill his plans can be learned at; an in-game check settles whether he asks 240 or a few points more."
+	},
+	"7653": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Belt (7653) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The crafting guide sends smiths to him at 240 for the belt plans and at 245 for the bracers plans."
+	},
+	"7654": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Boots (7654) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 270."
+	},
+	"7655": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Bracer (7655) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 245."
+	},
+	"7656": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Chest (7656) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 275."
+	},
+	"7657": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Helm (7657) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 270."
+	},
+	"7658": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, then handed this one in"
+		},
+		"note": "Imperial Plate Leggings (7658) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it and handed it in. The plans it gives are learned at 280."
+	},
+	"7659": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Shoulders (7659) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 240."
 	},
 	"7790": {
 		"set": {
@@ -8797,6 +8964,18 @@
 			}
 		],
 		"note": "A Steed in Death as They Were in Life: each mount is inspected through its window, a talk; the data counted them as kills. The quest is for Undead only, as the 0.4.0 data had it; QuestieDB 1.1.2 opened it to every Horde race."
+	},
+	"97010": {
+		"set": {
+			"objectives": [
+				{ "type": "event", "id": null, "count": 1, "text": "Explosive Runeshards detonated", "map": 2482, "f": "l", "x": 53.46, "y": 33.38 }
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings: 25 people ran Blind Vengeance; its one line ticks at the tower, 53.46,33.38 on Mount Hyjal, beside whatever happens to die there (a squirrel for 3 of them), so it is the event, not a kill" },
+			{ "kind": "in-game-check", "ref": "#4915" }
+		],
+		"note": "Blind Vengeance (Mount Hyjal): one line, 'Explosive Runeshards detonated' x1, ticked where the players used the quest's Explosive Runeshard. The data build had read it as a kill of a Squirrel (1412), so the guide offered 'Kill Squirrel' wherever squirrels live, Moonglade included (#4915)."
 	},
 	"97017": {
 		"set": {
@@ -21778,6 +21957,20 @@
 		],
 		"note": "A Hero's Reward (Duke Hydraxis, Azshara) is not in the game on Forever for now: the live server describes none of Duke Hydraxis's chain, and two players at level 56 and 60 were offered nothing by him. The chain leads to the Molten Core, which is not among the raids announced for Forever. The quest leaves the data, so the Blackrock Spire pick-up guide stops sending players to him (#3171, #3392, #3522). Revisit when the Molten Core opens."
 	},
+	"7487": {
+		"remove": true,
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4979 (level 60 Horde, build 71139): standing at Lothos Riftwaker (14387) in Blackrock Mountain, Attunement to the Core was not offered; the Lookup guide for 7487 had been built from the quest's old Classic row"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (maintainer, #4979): Lothos Riftwaker refuses Attunement to the Core to 16 players at levels 55-60 and offers it to none"
+			}
+		],
+		"note": "7487 is the Classic Attunement to the Core that 7848 replaced; it is the row Lookup built its guide from. Lothos Riftwaker gives neither on Forever for now, and the Molten Core they open is not among the raids announced for Forever, so the quest leaves the data as 7848 did (#3171, #3392, #3522). Revisit when the Molten Core opens."
+	},
 	"7848": {
 		"remove": true,
 		"source": [
@@ -22998,5 +23191,101 @@
 		"note": "A Thief's Reward (9339) is the Alliance's Midsummer reward for the three Horde capitals' flames: it starts and ends with the Festival Loremaster (npc 16817) and is for the Alliance. The merged data had the Horde's races on it and also listed the Festival Talespinner (npc 16818) as its giver and ender." },
 	"9365": { "set": {"start": {"npc": [16818], "object": [], "item": []}, "end": {"npc": [16818], "object": []}, "races": 8589934770},
 		"source": {"kind": "tdb", "ref": "creature_queststarter and creature_questender: Festival Talespinner (16818) only; quest_template AllowableRaces 178 (Horde), as for its prerequisites Stealing Stormwind's Flame, Stealing Ironforge's Flame and Stealing Darnassus's Flame (9330-9332)"},
-		"note": "A Thief's Reward (9365) is the Horde's Midsummer reward for the three Alliance capitals' flames: it starts and ends with the Festival Talespinner (npc 16818) and is for the Horde. The merged data had the Alliance's races on it and also listed the Festival Loremaster (npc 16817) as its giver and ender." }
+		"note": "A Thief's Reward (9365) is the Horde's Midsummer reward for the three Alliance capitals' flames: it starts and ends with the Festival Talespinner (npc 16818) and is for the Horde. The merged data had the Alliance's races on it and also listed the Festival Loremaster (npc 16817) as its giver and ender." },
+	"5542": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): Blood Tinged Skies (5543), taken with this quest, 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Demon Dogs: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"5543": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen, 65 runs by 39 people"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Blood Tinged Skies: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"5544": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): Blood Tinged Skies (5543), taken with this quest, 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Carrion Grubbage: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"97045": { "set": {"objectives": [{"type": "talk", "id": 267678, "count": 1, "text": "Pinto Horse"}, {"type": "talk", "id": 267674, "count": 1, "text": "Brown Horse"}, {"type": "talk", "id": 267677, "count": 1, "text": "Chestnut Mare"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 12 people ran Your First Horse at Katie Hunter; lines 1-3 (Pinto Horse, Brown Horse, Chestnut Mare) ticked as the window of the Pinto (267678), the Brown Horse (267674) and the Chestnut Mare (267677) in her pen opened, 11 people each"}],
+		"note": "Your First Horse (Katie Hunter, the Humans' free first mount): three lines, each a talk with one horse in her pen. The data had no objectives, so the guides could not point at the horses." },
+	"95511": { "set": {"objectives": [{"type": "talk", "id": 261529, "count": 1, "text": "Inspect the Striped Frostsaber"}, {"type": "talk", "id": 261578, "count": 1, "text": "Inspect the Striped Nightsaber"}, {"type": "talk", "id": 261579, "count": 1, "text": "Inspect the Spotted Frostsaber"}, {"type": "talk", "id": 265472, "count": 1, "text": "Inspect the Striped Dawnsaber"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 24 people ran Your First Feline Friend at Lelanai; lines 1-4 ticked as the window of the Riding Striped Frostsaber (261529), Striped Nightsaber (261578), Spotted Frostsaber (261579) and Striped Dawnsaber (265472) opened, 16-17 people each"}],
+		"note": "Your First Feline Friend (Lelanai, the Night Elves' free first mount): four lines, each a talk with one saber in the riding grounds. The data had no objectives." },
+	"97171": { "set": {"objectives": [{"type": "talk", "id": 268318, "count": 1, "text": "Pinto Horse"}, {"type": "talk", "id": 268314, "count": 1, "text": "Brown Horse"}, {"type": "talk", "id": 268316, "count": 1, "text": "Chestnut Mare"}, {"type": "talk", "id": 268313, "count": 1, "text": "Black Stallion"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 5 people, all established, took Unger Statforth's Your First Horse after Learning to Ride (97170); lines 1-4 ticked as the window of the Pinto (268318), the Brown Horse (268314), the Chestnut Mare (268316) and the Black Stallion (268313) at his stable opened; 4 of them picked the Black Stallion Bridle"}],
+		"note": "Your First Horse at Unger Statforth (Menethil Harbor): the Humans' free first mount with the Black Stallion among the choices, four lines, each a talk with one horse at his stable. The data had no objectives." },
+	"97205": { "set": {"races": 12884901888},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 16 people took Learning to Ride from Genn Fairweather, 8 of them Horde Skyborne and 8 Alliance Skyborne, and both sides went on to Your First Riding Galestrider (96996), which the data already gives both"}],
+		"note": "Learning to Ride (Genn Fairweather) is for every Skyborne, Horde and Alliance; the data had the Alliance Skyborne only, so a Horde Skyborne's guide could not lead to the free Galestrider." },
+	"99210": { "set": {"objectives": [{"type": "talk", "id": 276737, "count": 1, "text": "Swift Gray Ram"}, {"type": "talk", "id": 276779, "count": 1, "text": "Swift Brown Ram"}, {"type": "talk", "id": 276783, "count": 1, "text": "Swift White Ram"}], "start": {"npc": [1261], "object": [], "item": []}, "end": {"npc": [1261], "object": []}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Dwarf, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people), and took and handed it in at Veron Amberstill"}],
+		"note": "Veron Amberstill's An Epic Ride (the Dwarves' free swift ram): each armored mount is inspected through its window, a talk; the data counted them as kills, and had no giver." },
+	"99215": { "set": {"objectives": [{"type": "talk", "id": 276833, "count": 1, "text": "Swift Brown Wolf"}, {"type": "talk", "id": 276805, "count": 1, "text": "Swift Gray Wolf"}, {"type": "talk", "id": 276832, "count": 1, "text": "Swift Timber Wolf"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Orc, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people)"}],
+		"note": "Ogunaro Wolfrunner's An Epic Ride (the Orcs' free swift wolf): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99217": { "set": {"objectives": [{"type": "talk", "id": 276877, "count": 1, "text": "Great Gray Kodo"}, {"type": "talk", "id": 276876, "count": 1, "text": "Great Brown Kodo"}, {"type": "talk", "id": 276879, "count": 1, "text": "Great White Kodo"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Tauren, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people)"}],
+		"note": "Harb Clawhoof's An Epic Ride (the Tauren's free great kodo): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99211": { "set": {"objectives": [{"type": "talk", "id": 276793, "count": 1, "text": "Ochre Skeletal Warhorse"}, {"type": "talk", "id": 276797, "count": 1, "text": "Purple Skeletal Warhorse"}, {"type": "talk", "id": 276796, "count": 1, "text": "Green Skeletal Warhorse"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99211: the same three mounts, by id, as its objectives"}],
+		"note": "Zachariah Post's An Epic Ride (Undead): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99213": { "set": {"objectives": [{"type": "talk", "id": 276785, "count": 1, "text": "Swift Brown Steed"}, {"type": "talk", "id": 276786, "count": 1, "text": "Swift Palomino"}, {"type": "talk", "id": 276787, "count": 1, "text": "Swift White Steed"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99213: the same three mounts, by id, as its objectives"}],
+		"note": "Katie Hunter's An Epic Ride (Humans): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99214": { "set": {"objectives": [{"type": "talk", "id": 276730, "count": 1, "text": "Swift Stormsaber"}, {"type": "talk", "id": 276731, "count": 1, "text": "Swift Mistsaber"}, {"type": "talk", "id": 276732, "count": 1, "text": "Swift Frostsaber"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99214: the same three mounts, by id, as its objectives"}],
+		"note": "Lelanai's An Epic Ride (Night Elves): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99216": { "set": {"objectives": [{"type": "talk", "id": 265762, "count": 1, "text": "Swift Empyrean Galestrider"}, {"type": "talk", "id": 265761, "count": 1, "text": "Swift Stormy Galestrider"}, {"type": "talk", "id": 265760, "count": 1, "text": "Swift Umber Galestrider"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99216: the same three mounts, by id, as its objectives"}],
+		"note": "Genn Fairweather's An Epic Ride (Skyborne): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99218": { "set": {"objectives": [{"type": "talk", "id": 276803, "count": 1, "text": "Swift Blue Raptor"}, {"type": "talk", "id": 276800, "count": 1, "text": "Swift Olive Raptor"}, {"type": "talk", "id": 276801, "count": 1, "text": "Swift Orange Raptor"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99218: the same three mounts, by id, as its objectives"}],
+		"note": "Zjolnir's An Epic Ride (Trolls): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99209": { "set": {"start": {"npc": [4772], "object": [], "item": []}, "end": {"npc": [1261], "object": []}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one Dwarf (established) who ran Swift as the Wind took it from Ultham Ironhorn and handed it in at Veron Amberstill, then took An Epic Ride (99210) there"},
+			{"kind": "recording", "ref": "the quest text the same player saw at Ultham Ironhorn: \"Learn the Journeyman Riding skill from Ultham Ironhorn.\""}],
+		"note": "Swift as the Wind for Dwarves: Ultham Ironhorn gives it, Veron Amberstill takes it, as Learning to Ride (97018) at 40. The data had no giver or ender." },
+	"94792": {
+		"set": {
+			"excl": [
+				6063,
+				6064,
+				94978
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-12-01 (excluded contributors left out): Josephine Carson (251507) offered Taming the Beast (94792) to every hunter of level 10 or more who had no other Taming the Beast chain behind them (16 Human, 1 Dwarf, 1 Night Elf and 1 Skyborne person) and refused it to 16 Dwarf, Night Elf and Skyborne people at levels 10-29; 8 of those had the Dwarf (6064-6086), Night Elf (6063-6103) or Skyborne (94978-94050) chain handed in on record, and nobody with one of those chains was ever offered it"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4682"
+			}
+		],
+		"note": "Josephine Carson's Taming the Beast in Goldshire is one of the hunter chains that teach Tame Beast: a hunter who did their own start zone's chain (Grif Wildheart's in Dun Morogh, Dazalar's in Teldrassil, the Skyborne one on Zephras Isle) is refused it, and one who did none can take it at 10 whatever their race. Our data had no exclusion, so the Elwynn Forest guide sent Dwarf and Night Elf hunters to her for a quest she would not give (#4682)."
+	},
+	"97029": {
+		"set": {
+			"direct": true
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-12-01 (excluded contributors left out): 3 people (2 established) handed Eluvi'ana in to Ealaane Nimbuswalker (259012) with no accept and the quest never in the log; her window offered it only once they carried the Ancient Skyborne Blade, and refused it right after The Ancient Hilt's hand-in"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4581"
+			}
+		],
+		"note": "Eluvi'ana (97029, Zephras Isle) is handed in at one talk with Ealaane Nimbuswalker while carrying the Ancient Skyborne Blade (264501, from an Ancient Sword), and never enters the log; she offers it only with the blade in the bags. The quest's guide in Lookup asked players to accept it first, after The Ancient Hilt (#4581)."
+	}
 }

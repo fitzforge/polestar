@@ -454,6 +454,7 @@ A fix goes into a record the next build applies, whoever builds:
 | where a goal or a step goes: right after another goal (`follows`), a step split before a goal (`split`), a whole step moved or copied after another goal's step, into another guide too (`step`) | `data/guide-fixes.json` |
 | where the walk to a step ends (`way`): off a town of the other faction, or at a camp's edge; who makes the walk (`way.when`): only whoever carries the quest it leads to | `data/guide-fixes.json` |
 | a guide's top level in its header (`levels`, on `at: { goal: "levels", guide }`): where players leave it, when that is above where the route ends it | `data/guide-fixes.json` |
+| an action a tip used to describe, as goal rows of its own (`rows`: `{ before?: [line], after?: [line] }`, lines such as `use 9439 quest 654.2 @52.9,32.4 map 1446`, put right before or after the anchored goal line in its step, each once): an item to use, an object to click, something to wear, an NPC to talk to | `data/guide-fixes.json` |
 
 `forge data check-corrections` checks a guide-fix record's top-level `when` even when the record
 also sets a `tip`. For example, `group 7729` gates the Searing Gorge bounty on the player's group
@@ -661,6 +662,7 @@ print the forge command to run):
 | `forge nav grid`, `prepare`, `pack`, `check`, `layers` | the walking grid, the walk graphs, Polestar_Nav's maps and their ground layers |
 | `forge release version`, `pack`, `notes`, `credits` | the version, the release zips, the release notes, the Guiding Stars page |
 | `forge changelog add`, `check`, `show`, `build` | the changelog fragments in `changes/` |
+| `forge diag report` | the report of a play session Polestar Diagnostics recorded: every frame of 50 ms or more and its cause ([addon/README.md](../addon/README.md)) |
 | `forge record import`, `pull`, `resession`, `learn` | players' recordings: the archive, and what it teaches about the quests Forever added ([forge/learn.md](forge/learn.md)) |
 
 `forge <command> --help` gives each one's options. The contributor tools `playtest`, `find`,

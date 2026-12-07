@@ -5,11 +5,13 @@
 --   * the bag button (QoL/Buttons.lua, bindable) comes up, showing the free
 --     slots and the cheapest junk in all the bags, the reagent bag too: a
 --     grey item, or one marked as junk (QoL/Marks.lua) of common quality or
---     below, with grey items first. It skips quest items, quest starters,
---     and items marked to keep or needed by the guide. Within each quality,
---     the cheapest stack at a vendor comes first. Damaged items can sell
---     for less (#3997), items with no sell value are worth nothing, and
---     items with unknown prices go last within their quality.
+--     below, with grey items first. It skips items marked to keep, items a
+--     later step needs, quest items and quest starters (Client.SlotQuest).
+--     Within each quality, the cheapest stack at a vendor comes first. Its worth
+--     is what a merchant pays for the stack (Client.SlotSellPrice: less for a
+--     damaged item, #3997; an item without a price is worth
+--     nothing; one whose price the client has not loaded yet goes last
+--     within its quality).
 --   * while the live step has an open collect goal, the guide window's
 --     banner says so and offers the same delete (Space.Banner).
 --   * a spare bag comes first (qol.spareBag, off by default; #2369): when a
@@ -18,9 +20,8 @@
 --     is lost), and offer a delete only once there is no bag to equip.
 -- Deleting takes two presses of the button, its binding or the banner's
 -- link: the first arms that item for ARM seconds, the second deletes it
--- once the slot is read again and still holds it (an item moved or swapped
--- in between is left alone, and the next press arms afresh). Nothing is
--- ever deleted any other way.
+-- only if the slot, item, stack count and value still match. A changed
+-- suggestion needs a fresh confirmation.
 --
 -- Fires BAG_SPACE when the free count, the spare bag, the cheapest junk or
 -- the armed item changes.
@@ -46,7 +47,8 @@ local ARM = 5 -- seconds the first press keeps an item armed
 local free, total = 0, 0
 local junk         -- { bag, slot, id, count, value, link }: the cheapest junk, or nil
 local spare        -- { bag, slot, id, link, into }: a bag to equip, or nil
-local armed        -- { bag, slot, id, at }
+local armed        -- { bag, slot, id, count, value, link, at }
+local pendingPrices = {}
 local dismissed = false
 local sig
 
@@ -73,9 +75,8 @@ local function candidate(info, bag, slot)
 end
 
 -- The cheapest junk in the bags: { bag, slot, id, count, value, link } or nil.
-function Space.Cheapest()
-	local best, bestValue
-	local bestQuality
+function Space.Cheapest(pending)
+	local best, bestValue, bestQuality
 	for bag = 0, Client.NumBags() do
 		for slot = 1, Client.NumSlots(bag) do
 			local info = Client.SlotInfo(bag, slot)
@@ -87,6 +88,7 @@ function Space.Cheapest()
 				else
 					local price = Client.SlotSellPrice(bag, slot, info.itemID, count)
 					value = price and price * count or huge
+					if price == nil and pending then pending[info.itemID] = true end
 				end
 				local quality = info.quality
 				if not best or quality < bestQuality or (quality == bestQuality and value < bestValue) then
@@ -142,11 +144,12 @@ function Space.Spare() return spare end
 -- The armed item is the cheapest junk still.
 function Space.Armed()
 	return armed ~= nil and junk ~= nil and armed.bag == junk.bag and armed.slot == junk.slot and armed.id == junk.id
+		and armed.count == junk.count and armed.value == junk.value and armed.link == junk.link
 end
 
 local function signature()
 	local j, b = junk, spare
-	return free .. ":" .. total .. ":" .. (j and (j.bag .. "/" .. j.slot .. "/" .. j.id .. "/" .. j.count) or "-")
+	return free .. ":" .. total .. ":" .. (j and (j.bag .. "/" .. j.slot .. "/" .. j.id .. "/" .. j.count .. "/" .. j.value .. "/" .. (j.link or "")) or "-")
 		.. ":" .. (b and (b.bag .. "/" .. b.slot .. "/" .. b.id .. ">" .. b.into) or "-")
 		.. ":" .. (Space.Armed() and "armed" or "") .. ":" .. (Space.Low() and "low" or "") .. ":" .. (dismissed and "d" or "")
 end
@@ -155,7 +158,9 @@ end
 function Space.Refresh()
 	free, total = Space.Count()
 	spare = Space.Low() and QoL.On("spareBag") and Space.SpareBag() or nil
-	junk = Space.Low() and Space.Cheapest() or nil
+	pendingPrices = {}
+	junk = Space.Low() and Space.Cheapest(pendingPrices) or nil
+	if spare or not Space.Armed() then armed = nil end
 	if not Space.Low() then dismissed = false end
 	local s = signature()
 	if s ~= sig then
@@ -171,10 +176,6 @@ local function itemText(j)
 	return name
 end
 Space.ItemText = itemText
-
-function Space.ValueText(j, withIcons)
-	return j.value < huge and QoL.Money(j.value, withIcons) or "?"
-end
 
 -- The one press: equip a spare bag when there is one; else arm the cheapest
 -- junk, or delete it when it is armed already. -> "equipped", "armed",
@@ -205,14 +206,15 @@ function Space.Press()
 		armed = nil
 		local info = Client.SlotInfo(j.bag, j.slot)
 		local result = "busy"
-		if info and info.itemID == j.id and candidate(info, j.bag, j.slot) and Client.DeleteSlot(j.bag, j.slot) then
+		if info and info.itemID == j.id and (info.stackCount or 1) == j.count and info.hyperlink == j.link
+			and candidate(info, j.bag, j.slot) and Client.DeleteSlot(j.bag, j.slot) then
 			ns.Print(format(L["Deleted %s."], itemText(j)))
 			result = "deleted"
 		end
 		Space.Refresh()
 		return result
 	end
-	local this = { bag = j.bag, slot = j.slot, id = j.id, at = now }
+	local this = { bag = j.bag, slot = j.slot, id = j.id, count = j.count, value = j.value, link = j.link, at = now }
 	armed = this
 	if C_Timer and C_Timer.After then
 		ns.After(ARM, function()
@@ -251,6 +253,11 @@ end
 
 ns.OnLogin(Space.Refresh)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", refreshSoon)
+ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, id, success)
+	if success == false or not pendingPrices[id] then return end
+	pendingPrices[id] = nil
+	refreshSoon()
+end)
 ns.On("ITEM_MARKS", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "" or path == "qol" or path == "qol.bagSpace" or path == "qol.bagsLow" or path == "qol.spareBag" then refreshSoon() end
@@ -265,7 +272,7 @@ if ns.RegisterCommand then
 		if b then ns.Print(format(L["Spare bag: %s"], b.link or (L["Item"] .. " " .. b.id))) end
 		local j = Space.Cheapest()
 		if j then
-			ns.Print(format(L["Cheapest junk: %s (%s)"], itemText(j), Space.ValueText(j)))
+			ns.Print(format(L["Cheapest junk: %s (%s)"], itemText(j), j.value < huge and QoL.Money(j.value) or "?"))
 		end
 	end, L["Free bag slots and the cheapest junk"], true)
 end

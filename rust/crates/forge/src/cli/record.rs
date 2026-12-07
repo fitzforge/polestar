@@ -43,8 +43,10 @@ use super::{check_args, usage, Fail};
 pub const USAGE: &str = "usage: forge record import [--wtf <path>] [--vouch <name> | --anonymize] [--root <checkout>] [--out <dir>]
        forge record pull [--server <url>] [--key-file <path>] [--jobs <n>] [--root <checkout>] [--out <dir>]
        forge record resession [--all] [--jobs <n>] [--root <checkout>] [--out <dir>]
-       forge record learn [--scope forever-new|all] [--archive <dir>] [--data <dir>] [--verdicts <verdict.json>]
+       forge record learn [--scope forever-new|all] [--only seen] [--archive <dir>] [--data <dir>] [--verdicts <verdict.json>]
                           [--out <dir>] [--report <dir>] [--sources <dir>] [--offline] [--root <checkout>]
+       forge record walked --out <private dir> [--archive <dir>] [--verdicts <verdict.json>] [--builds <from>-<to>]
+                           [--jobs <n>] [--root <checkout>]
 
 import: read the Recorder's file (WTF/Account/<account>/SavedVariables/Polestar_Recorder.lua) of every
 account of every WoW: Forever install found (or of --wtf: a WTF folder, a game folder or its _forever_
@@ -96,7 +98,9 @@ each objective is done (from where players' objectives ticked) and their prerequ
 levels (from givers' refusals and unlocks only), each fact with its number of players (counted and
 all) and status: trusted (enough established players agree), gap (fewer: provisional, never in the
 public database), conflict or stale. Writes the snapshot <out>/quests.json and meta.json (default
-<root>/data/recorded; commit it: no contributor, cohort or character ids, counts only), and
+<root>/data/recorded; commit it: no contributor, cohort or character ids, counts only), <out>/seen.json
+(every quest established players were offered on Forever: trusted from the archive's minVoters, the
+Codex's `seen`; --only seen writes this file alone), <out>/escorts.json, and
 <report>/report.md and conflicts.json (default <root>/data/local/recorded: per zone, every fact
 against our data: new, confirms, replaces, vs correction, conflict, stale, pending). Corrections always
 win: a fact that disagrees with one is listed, never applied. --archive: the re-sessioned archive
@@ -107,7 +111,15 @@ ignored); --data: data/forever (default <root>/data/forever); --sources: the sou
 client quest tables that say which quests are new and EG Link's objective positions, one more voter
 for the spots players back that they fall in (default <root>/data/sources; --offline: cached tables
 only); --scope all: objective spots for every quest, not only the Forever-new ones
-(prerequisites and minimum levels stay the Forever-new quests').";
+(prerequisites and minimum levels stay the Forever-new quests').
+
+walked: where players walk, per column of the walking grid (docs/forge/nav.md, \"Walked ground\"): per 2.08 yd
+column the established players (learn's trust: one per merged person) who walked it, of them on short
+breadcrumb steps (tight), who went in or out of a building there (door), and per column and direction who
+stepped to its neighbour. PRIVATE: positions players walked; --out must be a folder outside the checkout,
+and nothing there is committed or shipped. --archive and --verdicts as learn's; --builds: only sessions
+recorded on these client builds (e.g. 71139-, -70532); --jobs: threads reading the archive (default: the
+cores, at most 12).";
 
 pub fn main() {
 	super::exit("record", run());
@@ -178,10 +190,14 @@ fn run() -> Result<(), Fail> {
 			resession(&out, jobs, rest.iter().any(|x| x == "--all"))
 		}
 		"learn" => {
-			check_args(rest, &["--scope", "--archive", "--data", "--sources", "--verdicts", "--out", "--report", "--root"], &["--offline"], 0).map_err(usage)?;
+			check_args(rest, &["--scope", "--only", "--archive", "--data", "--sources", "--verdicts", "--out", "--report", "--root"], &["--offline"], 0).map_err(usage)?;
 			learn(rest)
 		}
-		x => Err(usage(format!("unknown subcommand {x}: import, pull, resession or learn"))),
+		"walked" => {
+			check_args(rest, &["--archive", "--verdicts", "--out", "--builds", "--jobs", "--root"], &[], 0).map_err(usage)?;
+			walked(rest)
+		}
+		x => Err(usage(format!("unknown subcommand {x}: import, pull, resession, learn or walked"))),
 	}
 }
 
@@ -213,6 +229,10 @@ fn learn(rest: &[String]) -> Result<(), Fail> {
 	if let Some(s) = opt(rest, "--scope").filter(|s| !forge_data::learn::SCOPES.contains(&s.as_str())) {
 		return Err(usage(format!("--scope {s}: one of {}", forge_data::learn::SCOPES.join(", "))));
 	}
+	if let Some(s) = opt(rest, "--only").filter(|s| s != "seen") {
+		return Err(usage(format!("--only {s}: only seen (seen.json alone)")));
+	}
+	let only_seen = opt(rest, "--only").is_some();
 	let path = |k: &str| opt(rest, k).map(|p| std::path::absolute(&p).unwrap_or_else(|_| PathBuf::from(p)));
 	let root = root(rest)?;
 	let archive = path("--archive").or_else(|| maintainer("recordings")).ok_or_else(|| usage("no HOME: pass --archive"))?;
@@ -242,11 +262,15 @@ fn learn(rest: &[String]) -> Result<(), Fail> {
 	let files = [
 		(&out, forge_data::learn::FILE, &r.quests),
 		(&out, forge_data::learn::ESCORTS_FILE, &r.escorts),
+		(&out, forge_data::learn::SEEN_FILE, &r.seen),
 		(&out, "meta.json", &r.meta),
 		(&report, "report.md", &r.report),
 		(&report, "conflicts.json", &r.conflicts),
 	];
 	for (dir, name, text) in files {
+		if only_seen && name != forge_data::learn::SEEN_FILE {
+			continue;
+		}
 		let f = dir.join(name);
 		write_atomic(&f, text.as_bytes())?;
 		println!("wrote {}", f.display());
@@ -254,6 +278,45 @@ fn learn(rest: &[String]) -> Result<(), Fail> {
 	for l in &r.summary {
 		println!("{l}");
 	}
+	Ok(())
+}
+
+/// `--builds <from>-<to>`: either end may be left out.
+fn builds(rest: &[String]) -> Result<(Option<i64>, Option<i64>), Fail> {
+	let Some(b) = opt(rest, "--builds") else { return Ok((None, None)) };
+	let end = |s: &str| -> Result<Option<i64>, Fail> {
+		if s.is_empty() {
+			return Ok(None);
+		}
+		s.parse::<i64>().map(Some).map_err(|_| usage(format!("--builds {b}: client build numbers, e.g. 71139- or 70532-70888")))
+	};
+	match b.split_once('-') {
+		Some((a, z)) => Ok((end(a)?, end(z)?)),
+		None => Ok((end(&b)?, end(&b)?)),
+	}
+}
+
+fn walked(rest: &[String]) -> Result<(), Fail> {
+	let path = |k: &str| opt(rest, k).map(|p| std::path::absolute(&p).unwrap_or_else(|_| PathBuf::from(p)));
+	let out = path("--out").ok_or_else(|| usage("walked needs --out <private dir> (outside the checkout)"))?;
+	if let Some(root) = opt(rest, "--root").map(PathBuf::from).or_else(|| std::env::current_dir().ok().and_then(|d| forge::find_checkout(&d))) {
+		let root = std::path::absolute(&root).unwrap_or(root);
+		if out.starts_with(&root) {
+			return Err(usage(format!("--out {}: inside the checkout {}; walked ground is private, write it outside", out.display(), root.display())));
+		}
+	}
+	let archive = path("--archive").or_else(|| maintainer("recordings")).ok_or_else(|| usage("no HOME: pass --archive"))?;
+	let verdicts = match path("--verdicts") {
+		Some(v) => Some(v),
+		None => maintainer("ingest-audit/verdict.json").filter(|v| v.is_file()),
+	};
+	if verdicts.is_none() {
+		eprintln!("warning: no recordings audit verdicts (--verdicts): only the archive's config.json exclude applies, and no one is merged into one person");
+	}
+	let o = forge_data::walked::Options { archive, verdicts, out: out.clone(), builds: builds(rest)?, jobs: jobs(rest)? };
+	std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
+	let s = forge_data::walked::run(&o, &|m| println!("{m}"))?;
+	println!("walked: {} tiles in {} ({} counted sessions, {} counted voters)", s.tiles, out.display(), s.counted_sessions, s.counted_voters);
 	Ok(())
 }
 

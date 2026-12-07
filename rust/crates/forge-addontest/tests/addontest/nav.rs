@@ -897,6 +897,41 @@ fn a_walk_measure_deferred_in_combat_starts_with_the_current_policy_and_goal_flo
 	assert_eq!(out, json!([true, 1, "Horde", 27, 30]));
 }
 
+// Next clicked again and again (or hand-ins one after another): each new target cut the running measure short and
+// started its own batch, a few slices each, thrown away at the next click. A target that cuts a measure short now
+// waits until the targets have held still Walk.measureQuiet seconds; the plan keeps its estimates meanwhile, and only
+// the last target is measured. A target that cuts nothing short is measured at once, as before.
+#[test]
+fn targets_changing_fast_measure_only_the_last_one_and_a_single_target_at_once() {
+	let out = run(r#"
+		local W = N.walk
+		local places = { { wx = 0, wy = 0, start = true }, { wx = 50, wy = 0 } }
+		local asks, cancels, done = {}, 0, nil
+		N.Path = { FindMany = function(_, from, _, cb) asks[#asks + 1], done = from.x, cb return {} end, Cancel = function() cancels = cancels + 1 end }
+		local function click(wx)
+			target(wx, 0)
+			local c, gx, gy = N.GetTargetWorld()
+			W.Measure(c, gx, gy, false, places)
+			return gx
+		end
+		click(600)
+		local single = #asks
+		local last
+		for i = 1, 4 do
+			stub.advance(0.1)
+			last = click(600 + i * 100)
+		end
+		local during = #asks
+		stub.advance(0.6)
+		local after = #asks
+		-- The last one's measure lands; the next click cuts nothing short and is measured at once.
+		stub.advance(2)
+		done({ 50, 40 }, nil, { yards = { 50, 40 } })
+		click(2000)
+		emit({ single, during, after, asks[after] == last, cancels, #asks - after })"#);
+	assert_eq!(out, json!([1, 1, 2, true, 1, 1]), "one batch for the first target, none while the targets change, one for the last");
+}
+
 #[test]
 fn an_empty_walking_batch_is_not_a_refusal_and_does_not_ask_or_replan_again() {
 	let out = run(r#"
@@ -2802,8 +2837,9 @@ fn the_eta_closing_speed_ignores_out_of_band_refreshes() {
 	);
 	let secs: Vec<f64> = out["etas"].as_array().unwrap().iter().map(|t| mmss(text(t))).collect();
 	let expected = num(&out["dist"]) / 7.0;
+	// Over a minute the time is shown in 5 s steps (#4209): within one step.
 	for s in &secs {
-		assert!((s - expected).abs() <= 4.0, "ETA {s} s vs {expected:.0} s ({})", out["etas"]);
+		assert!((s - expected).abs() <= 5.0, "ETA {s} s vs {expected:.0} s ({})", out["etas"]);
 	}
 }
 
@@ -2912,7 +2948,7 @@ end"#;
 
 // #3197 (Vesper): with the guide's pins on too, a later step's numbered pin sat under the pin of the same place (the
 // numbered layer drew lowest of all). It draws over the guide's own pins (the step's goals 10, spawn spots 15-20, While
-// you're here 40, Nav/Layers.lua) and under the travel route's stops (50) and the arrow's target (100).
+// you're here 40, Nav/Layers.lua), and since #4127 over the travel route's stops (50) and the arrow's target (100) too.
 #[test]
 fn the_numbered_pins_draw_over_the_guide_pins_of_the_same_place_3197() {
 	let out = run(r#"
@@ -2924,7 +2960,59 @@ fn the_numbered_pins_draw_over_the_guide_pins_of_the_same_place_3197() {
 		local pins = N.upcoming.Build()
 		emit({ priority = pins[1].priority })"#);
 	let p = out["priority"].as_f64().unwrap();
-	assert!(p > 40.0 && p < 50.0, "over the goal, spot and While you're here pins, under the route's stops: {p}");
+	assert!(p > 100.0, "over the goal, spot, While you're here, route stop and target pins: {p}");
+}
+
+// #4127 (Vesper): the arrow's target on the place of a step ahead (the next step at the same place) covered that
+// step's number: the numbered layer drew under the target. Drawn on both surfaces, the number lands over the target.
+#[test]
+fn a_step_aheads_number_draws_over_the_arrows_target_at_the_same_place_4127() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local views = {
+			[1] = { status = "current", goals = { { map = 1429, x = 10, y = 10, status = "active" } } },
+			[2] = { title = "Kobolds", status = "upcoming", goals = { { map = m, x = x, y = y, status = "pending" } } },
+		}
+		Polestar.Engine = { GetLiveStep = function() return 1 end, GetStepCount = function() return 2 end, GetStepView = function(i) return views[i] end }
+		Polestar.Set("nav.upcomingPins", true)
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local order = {}
+		for i, f in ipairs(Pins.GetWorldFrames()) do order[f.data.layer.name] = i end
+		local level = {}
+		for _, name in ipairs({ "nav.target", "nav.upcoming" }) do
+			local f = Pins.GetMinimapFrames(name)[1]
+			level[name] = f and f:GetFrameLevel() or false
+		end
+		emit({ order = order, level = level })"#);
+	let (o, l) = (&out["order"], &out["level"]);
+	assert!(o["nav.target"].is_number() && o["nav.upcoming"].is_number(), "both on the world map: {out}");
+	assert!(num(&o["nav.upcoming"]) > num(&o["nav.target"]), "world map: the number draws after the target: {out}");
+	assert!(l["nav.target"].is_number() && l["nav.upcoming"].is_number(), "both on the minimap: {out}");
+	assert!(num(&l["nav.upcoming"]) > num(&l["nav.target"]), "minimap: the number's frame level is over the target's: {out}");
+}
+
+// #2993 (imp): the arrow's target at the place of a travel route's stop (the flight master by the target) showed two pin
+// glyphs on one medallion. Every world-map pin was at one frame level, so which glyph and medallion won where two pins
+// met was the game's to say. A frame level a priority now, as the minimap's: the pin of a higher priority is a level
+// over every lower one, pins of one priority share a level.
+#[test]
+fn world_map_pins_stack_a_frame_level_a_priority_so_the_target_covers_the_route_stop_2993() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local at = function(priority) return { map = m, x = x, y = y, icon = "map:stop", priority = priority } end
+		Pins.SetLayer("test.stop", { at(50) }, { world = true })
+		Pins.SetLayer("test.other", { at(50) }, { world = true })
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local level = {}
+		for _, f in ipairs(Pins.GetWorldFrames()) do level[f.data.layer.name] = f:GetFrameLevel() end
+		emit(level)"#);
+	assert!(out["test.stop"].is_number() && out["nav.target"].is_number(), "both on the world map: {out}");
+	assert!(num(&out["nav.target"]) > num(&out["test.stop"]), "the target's frame is over the route stop's: {out}");
+	assert_eq!(out["test.stop"], out["test.other"], "pins of one priority share a level: {out}");
 }
 
 // #3631 (imp): While you're here handed in step 90's quest while the guide was at step 86, and step 90's numbered

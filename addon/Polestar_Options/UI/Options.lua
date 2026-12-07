@@ -301,9 +301,17 @@ local BUILTIN = {
 			help = L["Suggests objectives from later steps when you are near them, from your quest log and what is around you. They show under the step in a \"While you're here\" panel: click one to point the arrow there; right-click to dismiss it around here (dismissed twice, it stays away for the zone)."],
 			search = "while you're here, nearby objective, grab it now, on the way, later step, opportunistic, detour" },
 		controls = {
+		-- In this order so each parent's children stand right under it (layoutRows opens them under the parent's
+		-- line from the left column, #4965): hand-ins and flight paths, one child each, are left halves; sell and
+		-- repair, two children, comes last with nothing beside it.
 		{ kind = "slider", key = "behavior.whileHereRadius", label = L["How close"], min = 60, max = 400, step = 10,
 			format = function(v) return ns.FormatDistance(v) end,
 			help = L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."],
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
+		{ kind = "toggle", key = "behavior.whileHereDungeons", label = L["Dungeon quests you pass"], new = "0.4.4",
+			help = L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."],
+			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		{ kind = "toggle", key = "behavior.whileHereTurnins", label = L["Include nearby hand-ins"],
 			help = L["Also a quest ready to hand in whose NPC is a little out of your way, when the guide hands it in later."],
@@ -315,20 +323,37 @@ local BUILTIN = {
 					search = "hand in, turn in, detour, out of the way, seconds, nearby hand-ins",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereTurnins")) end },
 			} },
-		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
-		{ kind = "toggle", key = "behavior.whileHereDungeons", label = L["Dungeon quests you pass"], new = "0.4.4",
-			help = L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."],
-			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- 0.3.7's flight paths you pass (Engine Own.hereBuild).
-		{ kind = "toggle", key = "behavior.whileHereFlights", label = L["Flight paths you pass"],
-			help = L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."],
-			search = "flight path, flight master, taxi, learn, discover, getfp",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- 0.4.0's gathering spots (Engine Own.hereGather, Core/Gather.lua): off by default.
 		{ kind = "toggle", key = "behavior.whileHereGather", label = L["Gathering spots"], new = "0.4.0",
 			help = L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."],
 			search = "herbs, herbalism, ore, mining, fishing pools, nodes, gathering, farm, spots, tracking, find herbs, find minerals, interact key",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- 0.3.7's flight paths you pass (Engine Own.hereBuild); 0.4.5's seconds out of the way of their own (#4965).
+		{ kind = "toggle", key = "behavior.whileHereFlights", label = L["Flight paths you pass"],
+			help = L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."],
+			search = "flight path, flight master, taxi, learn, discover, getfp",
+			disabled = function() return not ns.Get("behavior.whileHere") end,
+			children = {
+				{ kind = "slider", key = "behavior.whileHereFlightSeconds", label = L["Flight paths: how far out of your way"], min = 0, max = 180, step = 10, new = "0.4.5",
+					format = function(v) return L["%d s"]:format(v) end,
+					help = L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."],
+					search = "flight path distance, flight master detour, flight path, flight master, taxi, detour, distance, out of the way, how far, seconds, getfp",
+					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereFlights")) end },
+			} },
+		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
+			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
+			search = "chime, sound, audio, ding, alert",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
+			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
+			search = "step key, target, targetexact, keybind, binding",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
+		-- stays. It has no look of its own (the theme's, the shared toast style).
+		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
+			format = function(v) return L["%d s"]:format(v) end,
+			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
+			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default. The rune stop
 		-- (Nav/RuneStop.lua, #3547) needs it on too, so its sentence is here: off, a Mage would not know why.
@@ -349,23 +374,14 @@ local BUILTIN = {
 					search = "repair, durability, broken, worn, gear, threshold",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereVendors")) end },
 			} },
-		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
-			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
-			search = "chime, sound, audio, ding, alert",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
-		-- stays. It has no look of its own (the theme's, the shared toast style).
-		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
-			format = function(v) return L["%d s"]:format(v) end,
-			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
-			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
-			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
-			search = "step key, target, targetexact, keybind, binding",
+		-- 0.4.5's items for your other guides (Engine Own.hereTab, #4942): on by default. Last, the right half beside
+		-- the sell and repair reminders, whose two sliders open under them.
+		{ kind = "toggle", key = "behavior.whileHereOtherTabs", label = L["Items for your other guides"], new = "0.4.5",
+			help = L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."],
+			search = "other tabs, other guides, background tab, items for other guides, cooking meat, cook what I kill, profession materials, drops, loot, collect, meat, along the way",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 	} },
-	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its two extras are
+	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its extras are
 	-- account settings. A section of its own, so its rows stay together.
 	{ page = GUIDE, tab = WHILE_YOU_PLAY, section = L["Pause"], controls = {
 		{ kind = "toggle", label = L["Pause"],
@@ -378,6 +394,12 @@ local BUILTIN = {
 		{ kind = "toggle", key = "pause.automation", label = L["No quest automation while paused"],
 			help = L["While paused, quests are not accepted or turned in for you, no reward is picked, and flight masters do not open the flight map or fly you off, until Polestar resumes."],
 			search = "pause the guide, paused, automation, flight, taxi, flight master", child = true },
+		-- How long a pause outside lasts (Core/Pause.lua's pause.lasts, #4786).
+		{ kind = "dropdown", key = "pause.lasts", label = L["A pause outside a dungeon lasts"], child = true, new = "0.4.5",
+			help = L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."],
+			search = "pause the guide, paused, how long, duration, length, hours, timer, resume by itself, auto resume, never, off",
+			choices = { { value = "1h", label = L["1 hour"] }, { value = "2h", label = L["2 hours"] }, { value = "4h", label = L["4 hours"] },
+				{ value = "8h", label = L["8 hours"] }, { value = "never", label = L["Until I resume it"] } } },
 		{ kind = "binding", action = "POLESTAR_PAUSE", label = L["Pause the guide"],
 			help = L["A key or gamepad button that pauses Polestar or resumes it. It also resumes by itself when you leave a dungeon alive."] },
 	} },
@@ -443,23 +465,17 @@ local BUILTIN = {
 			search = "dungeon, dungeons, instance, group, run, deadmines, wailing caverns, zul'farrak, blackrock depths",
 			needs = function() local E = ns.Engine; return ns.dungeonRoute and E and E.GuideDungeons and next(E.GuideDungeons()) ~= nil end },
 	} },
-	-- Gather, buy or mix (Core/Materials.lua, UI/Materials.lua): a profession guide's materials. Each guide's own
-	-- answer is the player's, per character (its card, the guide window's menu, the Materials window, which the
-	-- last row opens); this is the way of a guide never answered.
+	-- A profession guide's materials (Core/Materials.lua): each get step asks how, per material.
 	-- In Automation, after the leveling guides' own choices (a tab of its own held two keys).
 	{ page = GUIDE, tab = L["Automation"], section = L["Profession guides"], controls = {
-		{ kind = "dropdown", key = "professions.materials", label = L["Materials in profession guides"], new = "0.4.0",
-			help = L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."],
-			search = "materials, reagents, gather, farm, buy, auction house, mix, crafting, professions, tailoring, shopping",
-			choices = { { value = "ask", label = L["Ask me"] }, { value = "mix", label = L["Mix"] }, { value = "gather", label = L["Gather"] }, { value = "buy", label = L["Buy"] } } },
 		{ kind = "toggle", key = "professions.altMaterials", label = L["Count my other characters' materials"], new = "0.4.0",
 			help = L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."],
 			search = "alts, other characters, bank, mail, materials, reagents, count" },
-		{ kind = "button", button = L["Show"], label = L["Materials window"], new = "0.4.0",
-			help = L["Show how the profession guide gets its materials"],
-			search = "materials window, shopping list, reagents, gather, buy, mix, prices, /polestar materials",
-			onClick = function() ns.UI.Materials.Show() end,
-			needs = function() return ns.UI and ns.UI.Materials end },
+		-- The shopping list's window (UI/AuctionBuys.lua), also in the guide window's menu and on the step (#4274).
+		{ kind = "button", button = L["Show"], label = L["Shopping list"], new = "0.4.5",
+			help = L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."],
+			search = "shopping list, shopping, mats, materials, mats to buy, reagents, buy list, auction house, ah, profession, crafting",
+			onClick = function() if UI.AuctionBuys and UI.AuctionBuys.Show then UI.AuctionBuys.Show() end end },
 	} },
 	{ page = GUIDE, tab = L["Arrow & routes"], section = L["Arrow"], controls = {
 		H({ kind = "toggle", key = "nav.arrow", label = L["Show arrow"], move = "arrow", help = L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."],
@@ -484,6 +500,9 @@ local BUILTIN = {
 			children = {
 				H({ kind = "toggle", key = "nav.teleports", label = L["Class teleports"], help = L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."],
 					search = "teleport, portal, mage, druid, moonglade, shaman, astral recall" }),
+				-- Nav/LiminalScroll.lua and UI/LiminalCard.lua (#4341).
+				H({ kind = "toggle", key = "nav.liminalScroll", label = L["Liminal Passage tips"], help = L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."],
+					search = "liminal passage, scroll, mage, teleport, party, inn, auction house, travel" }),
 				-- 0.3.7's detour captions in the journey (Nav/Journey.lua).
 				H({ kind = "toggle", key = "nav.detourCaption", label = L["Detour captions"], help = L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."],
 					search = "detour, enemy town, hostile town, avoid, go round, journey" }),
@@ -571,6 +590,8 @@ for _, list in ipairs({
 	declare(QOL, "qualityoflife", "qol-toggles", 50, L["Small conveniences: questing, travel, invitations, merchants, bags and trackers."], {
 		-- References to conveniences whose home is Questing: players look for them here (Fitz, 2026-11-05).
 		{ L["Quests"], { L["Faster questing"], L["Rewards, buttons and tracker"] } },
+		-- References to every setting that adds a line to a game tooltip (QoL/Options.lua), each linking home.
+		{ L["Tooltips"], { L["Quests"], L["Items"], L["Mounts"], L["Talents"] } },
 		{ L["Vendors"], { L["Merchants"], L["Restock"], L["Bags"] } },
 		{ L["Travel"], { L["Flights"], L["Death"], L["Hearth and travel"] } },
 		-- What changes as you level: the XP bar's marks, the XP tracker (its switch in its card's header), the
@@ -1662,8 +1683,13 @@ local function rowOf(view, c)
 	-- (f:Focus(key), optional); off them, the lights go out.
 	if not view.psSearch then
 		local function off() O.PreviewFocus(nil) end
-		w:HookScript("OnEnter", function() O.PreviewFocus(c.key) end)
-		w:HookScript("OnLeave", off)
+		if c.kind == "cards" then
+			w.psOnCardEnter = function() O.PreviewFocus(c.key) end
+			w.psOnCardLeave = off
+		else
+			w:HookScript("OnEnter", function() O.PreviewFocus(c.key) end)
+			w:HookScript("OnLeave", off)
+		end
 		for _, x in ipairs(extras or {}) do
 			-- Move stands for the row's own setting.
 			x:HookScript("OnEnter", function(self) O.PreviewFocus(self.psControl and self.psControl.key or c.key) end)
@@ -1674,8 +1700,56 @@ local function rowOf(view, c)
 			cog:HookScript("OnLeave", off)
 		end
 	end
+	-- A sample (c.sample): a game tooltip beside the row while the pointer is on it.
+	if c.sample then
+		w:HookScript("OnEnter", function() O.ShowSample(w, c) end)
+		w:HookScript("OnLeave", function() O.HideSample(w) end)
+	end
 	view.cache[c] = w
 	return w
+end
+
+-- A setting's sample (c.sample() -> { title = { text, r, g, b }, lines =
+-- { { left, right, lr, lg, lb, rr, rg, rb, own = true }, ... } }): a game
+-- tooltip (GameTooltipTemplate, so it wears the game's own tooltip) at the
+-- right of its row, the lines Polestar adds (`own`) muted and "Off" at its
+-- foot while the setting is off, "Preview" while on; drawn again as the
+-- setting changes under the pointer.
+do
+	local shownRow, shownC
+	local function frame()
+		local tip = _G.PolestarSampleTooltip
+		if not tip and CreateFrame then tip = CreateFrame("GameTooltip", "PolestarSampleTooltip", UIParent, "GameTooltipTemplate") end
+		return tip
+	end
+	local function draw(row, c)
+		local tip = frame()
+		local ok, s = pcall(c.sample)
+		if not (tip and ok and type(s) == "table") then return end
+		local on = W.Enabled(row) and ns.Get(c.key) and true or false
+		local mr, mg, mb = Theme.Color("textMuted")
+		tip:SetOwner(row, "ANCHOR_RIGHT")
+		local t = s.title or {}
+		tip:AddLine(t[1] or "", t[2] or 1, t[3] or 1, t[4] or 1)
+		for _, l in ipairs(s.lines or {}) do
+			local lr, lg, lb, rr, rg, rb = l[3] or 1, l[4] or 1, l[5] or 1, l[6] or 1, l[7] or 1, l[8] or 1
+			if l.own and not on then lr, lg, lb, rr, rg, rb = mr, mg, mb, mr, mg, mb end
+			if l[2] then tip:AddDoubleLine(l[1], l[2], lr, lg, lb, rr, rg, rb) else tip:AddLine(l[1], lr, lg, lb, true) end
+		end
+		tip:AddLine(on and L["Preview"] or L["Off"], mr, mg, mb)
+		ns.Theme.TipDots(tip)
+		tip:Show()
+		shownRow, shownC = row, c
+	end
+	function O.ShowSample(row, c) draw(row, c) end
+	function O.HideSample(row)
+		local tip = frame()
+		if tip and (not row or row == shownRow) then tip:Hide() end
+		shownRow, shownC = nil, nil
+	end
+	ns.On("SETTING_CHANGED", function()
+		if shownRow and shownC then draw(shownRow, shownC) end
+	end)
 end
 
 -- The vertical hairline between two halves (pooled per view), on a layer of
@@ -2615,25 +2689,30 @@ local searchView
 local byte, find = string.byte, string.find
 
 -- Folding: ASCII lower case, Latin accents dropped (é -> e, ß -> ss), Cyrillic capitals lowered.
+-- Its table is made at the first fold (a search), not as the window loads.
 local fold
 do
-	local FOLD = {}
+	local FOLD
 	local function span(from, to, out)
 		for b = from, to do FOLD[string.char(195, b)] = out end
 	end
-	span(128, 133, "a"); span(134, 134, "ae"); span(135, 135, "c"); span(136, 139, "e"); span(140, 143, "i")
-	span(144, 144, "d"); span(145, 145, "n"); span(146, 150, "o"); span(152, 152, "o"); span(153, 156, "u")
-	span(157, 157, "y"); span(158, 158, "th"); span(159, 159, "ss")
-	span(160, 165, "a"); span(166, 166, "ae"); span(167, 167, "c"); span(168, 171, "e"); span(172, 175, "i")
-	span(176, 176, "d"); span(177, 177, "n"); span(178, 182, "o"); span(184, 184, "o"); span(185, 188, "u")
-	span(189, 189, "y"); span(190, 190, "th"); span(191, 191, "y")
-	FOLD["\197\146"], FOLD["\197\147"] = "oe", "oe"
-	for b = 144, 159 do FOLD[string.char(208, b)] = string.char(208, b + 32) end -- А-П
-	for b = 160, 175 do FOLD[string.char(208, b)] = string.char(209, b - 32) end -- Р-Я
-	FOLD["\208\129"] = "\209\145" -- Ё
+	local function folds()
+		FOLD = {}
+		span(128, 133, "a"); span(134, 134, "ae"); span(135, 135, "c"); span(136, 139, "e"); span(140, 143, "i")
+		span(144, 144, "d"); span(145, 145, "n"); span(146, 150, "o"); span(152, 152, "o"); span(153, 156, "u")
+		span(157, 157, "y"); span(158, 158, "th"); span(159, 159, "ss")
+		span(160, 165, "a"); span(166, 166, "ae"); span(167, 167, "c"); span(168, 171, "e"); span(172, 175, "i")
+		span(176, 176, "d"); span(177, 177, "n"); span(178, 182, "o"); span(184, 184, "o"); span(185, 188, "u")
+		span(189, 189, "y"); span(190, 190, "th"); span(191, 191, "y")
+		FOLD["\197\146"], FOLD["\197\147"] = "oe", "oe"
+		for b = 144, 159 do FOLD[string.char(208, b)] = string.char(208, b + 32) end -- А-П
+		for b = 160, 175 do FOLD[string.char(208, b)] = string.char(209, b - 32) end -- Р-Я
+		FOLD["\208\129"] = "\209\145" -- Ё
+		return FOLD
+	end
 
 	function fold(s)
-		return (s:lower():gsub("[\195\197\208][\128-\191]", FOLD))
+		return (s:lower():gsub("[\195\197\208][\128-\191]", FOLD or folds()))
 	end
 end
 
@@ -2646,51 +2725,50 @@ local SPELLING = { color = "colour", colors = "colours", gray = "grey", meter = 
 -- show me ..."): they add to a control's score when one of its words is the
 -- same, and are not required. English always (players type it on every
 -- client), and the client's own language's question words (QUESTION, below).
--- A contraction's pieces ("don't": don, t) are filler too.
+-- A contraction's pieces ("don't": don, t) are filler too. Filled at the
+-- first word looked up (a search), not as the window loads: the QUESTION
+-- block below sets its metatable.
 local FILLER = {}
-for w in ([[a an the of to in on at and or for my me i is it how do can turn off enable disable toggle set setting settings
-	option options where want show does did are am be was what why when which who make get change find stop go there way you your
-	we us please would could should will need just this that its from anymore s t m d ll re ve don doesn didn won isn aren
-	cant dont doesnt wont isnt im ive]]):gmatch("%S+") do FILLER[w] = true end
--- Those asking to switch something on or off: a toggle comes before a
--- slider or a choice that matches as well (scoreOf, WEIGHT.SWITCH).
-for w in ("off enable disable toggle stop show"):gmatch("%S+") do FILLER[w] = "switch" end
 
 -- Hint words a player types for a kind of change, and the words settings
 -- use for it: a query word that matches nothing of a control's own tries
 -- the others of its group ("bigger pins" finds Numbered pin size; "see
--- through" finds an opacity). Counted below a word's own match.
-local SYN = {}
-do
-local SYNONYMS = {
-	"bigger big larger large size sizes scale huge tiny smaller small enlarge shrink zoom grow",
-	"colour colours tint hue tone",
-	"transparent transparency opacity alpha seethrough translucent faint fade faded",
-	"font fonts text letters typeface type writing",
-	"move moving position positions drag unlock anchor place placement reposition",
-	"pin pins marker markers icon icons numbered mark marks medallion blip blips",
-	"border borders edge edges frame outline",
-	"background backing ground bg backdrop",
-	"sound sounds audio chime ding noise mute muted quiet silence silent",
-	"hide hidden show shown visible visibility",
-	"animation animations motion animated effects",
-	"arrow pointer compass dart",
-	"line lines route routes path trail dots",
-	"spacing padding gap gaps margin",
-	"toast toasts alert alerts notification notifications popup banner",
-	"thickness thick thicker thin width wider",
-	"glow shine light",
-}
-for _, group in ipairs(SYNONYMS) do
-	local words = {}
-	for w in group:gmatch("%S+") do words[#words + 1] = w end
-	for _, w in ipairs(words) do
-		local list = SYN[w] or {}
-		for _, o in ipairs(words) do if o ~= w then list[#list + 1] = o end end
-		SYN[w] = list
+-- through" finds an opacity). Counted below a word's own match. Each word's
+-- list is made at the first word looked up (a search), not as the window
+-- loads.
+local SYN = setmetatable({}, { __index = function(syn, key)
+	setmetatable(syn, nil)
+	local SYNONYMS = {
+		"bigger big larger large size sizes scale huge tiny smaller small enlarge shrink zoom grow",
+		"colour colours tint hue tone",
+		"transparent transparency opacity alpha seethrough translucent faint fade faded",
+		"font fonts text letters typeface type writing",
+		"move moving position positions drag unlock anchor place placement reposition",
+		"pin pins marker markers icon icons numbered mark marks medallion blip blips",
+		"border borders edge edges frame outline",
+		"background backing ground bg backdrop",
+		"sound sounds audio chime ding noise mute muted quiet silence silent",
+		"hide hidden show shown visible visibility",
+		"animation animations motion animated effects",
+		"arrow pointer compass dart",
+		"line lines route routes path trail dots",
+		"spacing padding gap gaps margin",
+		"toast toasts alert alerts notification notifications popup banner",
+		"thickness thick thicker thin width wider",
+		"glow shine light",
+		"ping pings pinging callout signal",
+	}
+	for _, group in ipairs(SYNONYMS) do
+		local words = {}
+		for w in group:gmatch("%S+") do words[#words + 1] = w end
+		for _, w in ipairs(words) do
+			local list = syn[w] or {}
+			for _, o in ipairs(words) do if o ~= w then list[#list + 1] = o end end
+			syn[w] = list
+		end
 	end
-end
-end
+	return rawget(syn, key)
+end })
 -- Phrases read as one hint word. First the punctuation a question carries
 -- outside ASCII (¿ ¡ « » quotes, dashes, the ellipsis, CJK ？！，。、：；
 -- and brackets) as spaces, so "¿cómo" is "como" and "箭头？" is "箭头".
@@ -2729,11 +2807,24 @@ do
 			一下 嗎 呢 我 把]] },
 	}
 	local own = QUESTION[GetLocale and GetLocale() or "enUS"]
-	if type(own) == "string" then
-		for w in own:gmatch("%S+") do FILLER[w] = true end
-	elseif own then
+	if type(own) == "table" then
 		for w in own.split:gmatch("%S+") do PHRASES[#PHRASES + 1] = { w, " " } end
+		own = nil
 	end
+	setmetatable(FILLER, { __index = function(filler, key)
+		setmetatable(filler, nil)
+		for w in ([[a an the of to in on at and or for my me i is it how do can turn off enable disable toggle set setting settings
+			option options where want show does did are am be was what why when which who make get change find stop go there way you your
+			we us please would could should will need just this that its from anymore s t m d ll re ve don doesn didn won isn aren
+			cant dont doesnt wont isnt im ive]]):gmatch("%S+") do filler[w] = true end
+		-- Those asking to switch something on or off: a toggle comes before a
+		-- slider or a choice that matches as well (scoreOf, WEIGHT.SWITCH).
+		for w in ("off enable disable toggle stop show"):gmatch("%S+") do filler[w] = "switch" end
+		if own then
+			for w in own:gmatch("%S+") do filler[w] = true end
+		end
+		return rawget(filler, key)
+	end })
 end
 -- On and off words read as the toggle's own word, at the word's own weight:
 -- "hide the arrow" asks for Show arrow, off.
@@ -3100,6 +3191,11 @@ end
 -- changed builds it again): those with a word it matches (kindOf > 0) or one
 -- of its other forms or synonyms names whole (>= 3). A control without such
 -- a word scores 0 for a word it needs (scoreOf), so it is not scored at all.
+-- A word that some control has whole or as a word's start (or through its
+-- other forms or synonyms) leaves out the controls that hold it only inside
+-- a word: "ping" finds the ping settings, not those that say "shopping" or
+-- "sleeping". With nothing better, a match inside a word stays (a compound word);
+-- a query word outside ASCII always keeps them (Chinese writes no spaces).
 -- Each word's set is kept on its memo, across keystrokes. Index.prepare(nw)
 -- for a parsed query; Index.scoreHeld(c, c, nw) then puts the best of c and
 -- what it holds (its extras, what its cog holds, each while available) into
@@ -3137,14 +3233,15 @@ do
 		local m = qwords[i]
 		local words = wordIndex()
 		if m.cands and m.candsVersion == S.version then return m.cands end
-		local set = {}
+		local set, inside, said = {}, nil, false
 		for t, list in pairs(words) do
-			local hit = kindOf(m, t) > 0
+			local k = kindOf(m, t)
+			local hit = k >= 2
 			if not hit then
 				for _, forms in ipairs(qforms) do
-					local said = forms[i]
-					if said then
-						for _, sm in ipairs(said) do
+					local own = forms[i]
+					if own then
+						for _, sm in ipairs(own) do
 							if kindOf(sm, t) >= 3 then hit = true break end
 						end
 					end
@@ -3152,7 +3249,16 @@ do
 				end
 			end
 			if hit then
-				for k = 1, #list do set[list[k]] = true end
+				if k ~= 2 then said = true end
+				for x = 1, #list do set[list[x]] = true end
+			elseif k == 1 then
+				inside = inside or {}
+				inside[#inside + 1] = list
+			end
+		end
+		if inside and (m.nonAscii or not said) then
+			for _, list in ipairs(inside) do
+				for x = 1, #list do set[list[x]] = true end
 			end
 		end
 		m.cands, m.candsVersion = set, S.version
@@ -4864,6 +4970,8 @@ local function build()
 		},
 	})
 	O.frame = win
+	-- Its text: the general size, and its own on top (the header's size button).
+	Theme.TextScope(win, "ui.menuTextSize")
 	O.Dropdown.Attach(win)
 	applySize()
 	UI.Report.SidebarLink(win)

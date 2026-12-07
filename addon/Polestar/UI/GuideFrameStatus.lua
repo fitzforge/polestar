@@ -71,10 +71,59 @@ ns.UI.GuideFrame.Part(function(GF)
 		local xp = GF.xp
 		local h = GF.Space("xpRow", GF.XPROW.h) + (xp.psRest and GF.XPROW.restH or 0)
 		local room = GF.Space("xpRoom", (width or 0) - PAD * 2 - 11 - 7, width or 0)
-		if xp.psLine and room > 0 and W.TextWidth(xp.Text, xp.psLine) > room then
-			h = h + math.floor(xp.Text:GetLineHeight() + 0.5)
+		if xp.psLine and room > 0 then
+			local w
+			if xp.psTextSet == xp.psLine and xp.Text.GetText and xp.Text:GetText() == xp.psShownText then
+				w = W.TextWidth(xp.Text)
+			else
+				w = W.TextWidth(xp.Text, xp.psLine)
+				xp.psTextSet = xp.psLine
+				xp.psShownText = xp.Text.GetText and xp.Text:GetText() or xp.psLine
+			end
+			if w > room then h = h + math.floor(xp.Text:GetLineHeight() + 0.5) end
 		end
 		return h
+	end
+
+	-- Tooltip summary for the XP row, computed lazily on hover so UpdateXP stays
+	-- off the hot path and OnShow never leaves the tooltip stale.
+	function GF.XPSummary(stats)
+		local Q = ns.QoL
+		if not (Q and Q.XP and Q.XP.Summary) then return nil end
+		if stats == nil then
+			local d = Derived()
+			if d.XPStats then stats = d.XPStats() end
+		end
+		local ok, summary = pcall(Q.XP.Summary, stats)
+		return ok and summary or nil
+	end
+
+	-- A profession guide's skill line (Engine.SkillBar), in the XP row's place:
+	-- "Tailoring 87 / 150  ·  next stretch to 100", then the first step ahead
+	-- the character's level holds back: "step 29 needs level 35 (Artisan
+	-- Tailoring)". A paired guide says both skills ("Skinning 72 / 150  ·  Leatherworking 51 / 75"), the
+	-- stretch of the crafting one. nil with no profession skill in the guide.
+	function GF.SkillText()
+		local E = Engine()
+		local first, second
+		if E and E.SkillBar then first, second = E.SkillBar() end
+		if not first then return nil end
+		local C, Nearby = ns.Compat, ns.Nav and ns.Nav.nearby
+		local parts = {}
+		for _, b in ipairs({ first, second }) do
+			local name = (Nearby and Nearby.ProfessionName and Nearby.ProfessionName(b.line)) or (C.GetSkillLineName and C.GetSkillLineName(b.line)) or nil
+			local have = b.max and b.max > 0 and string.format(L["%d / %d"], b.rank, b.max) or tostring(b.rank)
+			parts[#parts + 1] = name and (name .. " " .. have) or have
+		end
+		local nextTo = (second or first).next
+		if nextTo then parts[#parts + 1] = string.format(L["next stretch to %d"], nextTo) end
+		local g = first.gate or (second and second.gate)
+		if g then
+			local stepNo = UI.StepNo(g.step, E)
+			parts[#parts + 1] = g.title and string.format(L["step %d needs level %d (%s)"], stepNo, g.level, g.title)
+				or string.format(L["step %d needs level %d"], stepNo, g.level)
+		end
+		return table.concat(parts, "  \194\183  ")
 	end
 
 	function GF.UpdateXP(stats)
@@ -82,9 +131,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		local d, Q = Derived(), ns.QoL
 		if stats == nil and d.XPStats then stats = d.XPStats() end
 		local parts = {}
+		-- A profession guide's skill line first (GF.SkillText), where its kind
+		-- has one (Core/Guides.lua, GuideKinds).
+		-- The kind's skill meter (UI/GuideFrameKindCraft.lua) says it instead while it shows.
+		local skill = GF.KindHas("skillBar") and GF.SkillInRow() and GF.SkillText()
+		if skill then parts[#parts + 1] = skill end
 		-- The XP line (XP an hour, time to level, the pace) unless turned off
-		-- (guideWindow.xpLine, #3304); Boosted Rest keeps its own line.
-		local xpLine = GF.On("xpLine")
+		-- (guideWindow.xpLine, #3304) or the guide's kind has none; Boosted
+		-- Rest keeps its own line.
+		local xpLine = GF.KindHas("xp", "xpLine")
 		if xpLine and type(stats) == "table" and not stats.maxed and Q then
 			local short = Q.XP and Q.XP.Short
 			if type(stats.rate) == "number" and stats.rate > 0 and short then
@@ -97,7 +152,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local restLine
 		if not (type(stats) == "table" and stats.maxed) then
 			-- The pace line, unless turned off (guideWindow.pace, #2371, #2379).
-			local pace = xpLine and GF.On("pace") and GF.PaceText(stats)
+			local pace = xpLine and GF.KindHas("pace", "pace") and GF.PaceText(stats)
 			if pace then parts[#parts + 1] = pace end
 			-- Boosted Rest and the sleeping bag (QoL/Rest.lua): empty while its
 			-- setting is off or there is nothing to say.
@@ -109,19 +164,41 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Its own line under the XP line; alone, in the XP line's place.
 		if not line then line, restLine = restLine, nil end
 		local had, hadRest = xp.psHas, xp.psRest ~= nil
+		local sameLine = line == xp.psLine
+		local sameRest = restLine == xp.psRest
 		xp.psHas, xp.psRest = line ~= nil, restLine
 		if line then
-			xp.Text:SetText(line)
-			xp.psLine = line
-			local ok, summary = pcall(function() return Q.XP and Q.XP.Summary and Q.XP.Summary(stats) end)
-			xp.psSummary = ok and summary or nil
+			xp.psStats = stats
+			if not sameLine or xp.psTextSet ~= line then
+				xp.Text:SetText(line)
+				xp.psTextSet = line
+				xp.psShownText = xp.Text.GetText and xp.Text:GetText() or line
+				xp.psLine = line
+			end
+		else
+			xp.psLine, xp.psStats, xp.psTextSet, xp.psShownText = nil, nil, nil, nil
 		end
-		xp.Rest:SetText(restLine or "")
-		xp.Rest:SetShown(restLine ~= nil)
+		if not sameRest then
+			xp.Rest:SetText(restLine or "")
+			xp.Rest:SetShown(restLine ~= nil)
+		end
+		local width = (GF.frame and GF.frame:GetWidth() or xp:GetWidth()) or 0
+		local curH = xp:GetHeight() or 0
+		local rowH = GF.Space("xpRow", GF.XPROW.h)
+		local room = GF.Space("xpRoom", width - PAD * 2 - 11 - 7, width)
+		local lineH = xp.Text.GetLineHeight and xp.Text:GetLineHeight() or 0
+		if had == xp.psHas and hadRest == (restLine ~= nil) and sameLine and sameRest
+			and xp.psHeight and math.abs(xp.psHeight - curH) <= 0.5
+			and xp.psMeasuredW and math.abs(width - xp.psMeasuredW) <= 0.5
+			and xp.psRowH == rowH and xp.psRoom and math.abs(room - xp.psRoom) <= 0.5
+			and xp.psLineH == lineH then
+			return
+		end
 		-- At the window's width, as the layout measures it (GF.Layout): the row's own is the window's once laid out
 		-- but 0 before, and where the two disagreed every update laid the whole window out again.
-		local h = GF.XPHeight(GF.frame and GF.frame:GetWidth() or xp:GetWidth())
-		if had ~= xp.psHas or hadRest ~= (restLine ~= nil) or h ~= xp:GetHeight() then
+		local h = GF.XPHeight(width)
+		xp.psHeight, xp.psMeasuredW, xp.psRowH, xp.psRoom, xp.psLineH = h, width, rowH, room, lineH
+		if had ~= xp.psHas or hadRest ~= (restLine ~= nil) or math.abs(h - curH) > 0.5 then
 			xp:SetHeight(h)
 			xp.Icon:SetPoint("LEFT", xp, "LEFT", PAD, restLine and GF.XPROW.iconY or -1)
 			GF.Layout()
@@ -133,6 +210,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("QOL_REST_UPDATED", whenReady(function() GF.UpdateXP() end))
 		ns.OnLogin(function() GF.UpdateXP() end)
 		ns.On("STEP_CHANGED", whenReady(function() GF.UpdateXP() end))
+		-- A profession guide's skill line follows the skill.
+		ns.RegisterEvent("SKILL_LINES_CHANGED", whenReady(function() GF.UpdateXP() end))
 	end
 
 	-- The party line (Quests/Party.lua, Party.StepLine): hidden without one;
@@ -146,14 +225,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		local panel = UI.PartyPanel and UI.PartyPanel.Frame and UI.PartyPanel.Frame()
 		local text, holding, state
 		if P and P.StepLine then text, holding, state = P.StepLine(panel ~= nil and panel:IsShown()) end
-		local was = GF.party.psText
+		local was, wasHolding = GF.party.psText, GF.party.psHolding
 		GF.party.psText, GF.party.psHolding, GF.party.psState = text, holding and true or false, state
 		if text then GF.party.Text:SetText(text) end
 		local goOn = GF.party.GoOn
 		goOn:SetShown(holding and true or false)
 		GF.party.Text:SetPoint("RIGHT", holding and goOn or GF.party, holding and "LEFT" or "RIGHT", holding and -8 or -PAD, 0)
 		-- A new line may also bring a closed card back (Atlas), so it lays out too.
-		if was ~= text then GF.Layout() end
+		if was ~= text or wasHolding ~= GF.party.psHolding then GF.Layout() end
 	end
 	if GF.live then
 		for _, msg in ipairs({ "PARTY_PROGRESS", "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED", "PARTY_PANEL_TOGGLED" }) do

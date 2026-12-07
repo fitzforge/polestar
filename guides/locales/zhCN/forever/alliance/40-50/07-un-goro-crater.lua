@@ -96,7 +96,6 @@ return {
 	-- {quest:87494} Microcrystal Contamination
 	["{quest:87494}, if a ravasaur dropped the scale"] = "{quest:87494}，如果暴掠龙掉落了鳞片",
 	-- {area:1943} Ironstone Plateau
-	-- was: ["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 56"] = "{area:1943}的猩猩身上有毛皮：留到第二次来安戈洛时再做，大约56级"
 	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "{area:1943}的猩猩身上有毛皮，留到大约54级第二次来安戈洛时再做",
 
 	-- Step 22: Lar'korwi Mates and the raft
@@ -105,8 +104,8 @@ return {
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["The Lar'korwi Mates prowl the jungle west of {npc:9619}. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "拉克维的配偶在{npc:9619}西边的丛林中徘徊。失事的木筏在那里的湖岸上；小背包在它旁边的水里。指南针、地图和钥匙留给{npc:8737}。环形山中任何野兽都可能掉落{item:11116}：右键点击它。",
-	-- {object:161504} A Small Pack
-	["{object:161504}, underwater"] = "{object:161504}：在水下",
+	-- {item:11107} A Small Pack
+	["{item:11107}, underwater"] = "水下的{item:11107}",
 
 	-- Step 23: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -124,7 +123,6 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, at the back of the cave; below ground"] = "{npc:9117}，位于洞穴深处的地下",
 	-- {npc:9272} Spark Nilminer · {npc:9271} Hol'anyee Marshal · {npc:9270} Williden Marshal · {npc:9618} Karna Remtravel
-	-- was: ["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 56."] = "{npc:9272}、{npc:9271}、{npc:9270}和{npc:9618}的任务目标是51-55级的怪物：留到之后约56级再来安戈洛时做。"
 	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "{npc:9272}、{npc:9271}、{npc:9270}和{npc:9618}的任务要在51-55级的怪物间做。留到大约54级再来安戈洛时完成。",
 
 	-- Step 25: Fire Plume Ridge and the eastern jungle
@@ -250,5 +248,6 @@ return {
 	-- ["{npc:9998}, at the refuge entrance"] = "{npc:9998}，在避难所入口",
 	-- ["{npc:9998}, at the refuge's entrance"] = "{npc:9998}，在避难所入口",
 	-- ["{npc:9999} sits on the south-east slope of {area:537}, in the middle of the crater."] = "{npc:9999}坐在环形山中央{area:537}的东南坡上。",
+	-- ["{object:161504}, underwater"] = "{object:161504}：在水下",
 	-- ["{zone:1455} flight master"] = "{zone:1455}飞行管理员",
 }

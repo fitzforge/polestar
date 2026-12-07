@@ -50,9 +50,10 @@ local defaults = {
 	guideNameTarget = false, -- opt in: extend navigation clicks to targeting, with shared marking settings
 	rareButton = true,       -- target button for a rare the addon spotted
 	hearthButton = true,     -- Hearthstone button while a hearth goal is active
+	hideButtonsWithGuide = true, -- the action buttons go with the guide window; off keeps them while it is hidden (QoL/Buttons.lua, Buttons.Shown)
 	markTarget = true,       -- raid icon on what the target button, step key and objective clicks target
-	pingTarget = false,      -- /ping the mob the target button and step key target (QoL/Buttons.lua)
-	markMob = "8",           -- its icon on mobs (1-8, "cycle"): skull
+	pingTarget = false,      -- the left click and the step key /ping what they target too (QoL/Buttons.lua)
+	markMob = "8",           -- its icon on mobs (1-8, "cycle", "none"): skull
 	markNpc = "1",           -- and on NPCs: star
 	stepInteract = false,    -- the step key talks to, loots and accepts with its target (QoL/Buttons.lua)
 	buttonScale = 1,
@@ -80,6 +81,7 @@ local defaults = {
 	flightAutoTake = false,  -- take the guide's flight as soon as the flight map opens (QoL/Flight.lua, #1621)
 	stepGossip = true,       -- pick the gossip option the live step asks for, open goods or training for its buy and train goals (QoL/Gossip.lua)
 	autoBind = false,        -- bind the Hearthstone at the step's innkeeper
+	autoReplaceEnchant = false, -- answer "Replace enchant?" on your own gear (QoL/Enchant.lua, #3126)
 	deathHelper = true,
 	breathWarning = false,   -- red screen edge, sound and taskbar flash as breath runs out (QoL/Breath.lua)
 	instantQuestText = true,
@@ -645,18 +647,12 @@ function Client.Money()
 	return GetMoney and GetMoney() or 0
 end
 
--- Format from the largest coin on, with localized symbols or coin textures.
-function QoL.Money(copper, withIcons)
+-- "1g 23s 45c", "5s 0c", "25c": from the largest coin on, in the coins'
+-- symbols (ns.CoinSymbols), the gold in thousands.
+function QoL.Money(copper)
 	copper = floor(copper or 0)
 	local g, s, c = floor(copper / 10000), floor(copper / 100) % 100, copper % 100
-	local G, S, C
-	if withIcons then
-		G = [[ |TInterface\MoneyFrame\UI-GoldIcon:12:12|t]]
-		S = [[ |TInterface\MoneyFrame\UI-SilverIcon:12:12|t]]
-		C = [[ |TInterface\MoneyFrame\UI-CopperIcon:12:12|t]]
-	else
-		G, S, C = ns.CoinSymbols()
-	end
+	local G, S, C = ns.CoinSymbols()
 	if g > 0 then return format("%s%s %d%s %d%s", ns.Thousands(g), G, s, S, c, C) end
 	if s > 0 then return format("%d%s %d%s", s, S, c, C) end
 	return format("%d%s", c, C)

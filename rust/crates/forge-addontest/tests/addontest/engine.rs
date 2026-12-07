@@ -358,6 +358,44 @@ emit({ other, E.GetStepView(1).goals[1].status, E.GetStepView(1).goals[2].status
 	}
 }
 
+// #4568 (Yeeshak, 0.4.3.1, Winterspring & Felwood): Corrupted Sabers' step is `use 12565 quest 4506.1` (Winna's Kitten
+// Carrier, at the Jadefire moonwell) then `complete 4506` placed beside Winna Hazzard at Bloodvenom Post. The quest's
+// one objective ticks only when the Corrupted Saber is clicked beside Winna, so the use stayed open after the carrier
+// was used and the arrow stayed at the moonwell until the player ticked it by hand. The player's cast of the item now
+// ticks the use; another unit's cast does not, and without a placed `complete` after it the use still waits for its
+// objective.
+#[test]
+fn a_use_whose_objective_ticks_at_the_placed_complete_after_it_is_done_by_its_cast_4568() {
+	for (placed, expected) in [(true, "done"), (false, "active")] {
+		let at = if placed { ", map = 1429, x = 60, y = 60" } else { "" };
+		let guides = format!(
+			r#"
+Polestar.RegisterGuide({{ id = "test/kitten", pack = "test", title = "Kitten", zone = 1429, steps = {{
+	{{ goals = {{
+		{{ t = "use", item = 12565, itemName = "Winna's Kitten Carrier", quest = 4506, oi = 1, map = 1429, x = 30, y = 30 }},
+		{{ t = "complete", quest = 4506, title = "Corrupted Sabers"{at} }},
+	}} }},
+}} }})
+"#
+		);
+		let out = run1(Run {
+			guides: &guides,
+			before: r#"C_Item.GetItemSpell = function(id) if id == 12565 then return "Release Winna's Kitten", 16031 end end"#,
+			script: r#"
+local w = stub.world
+w.onQuest(4506, { { type = "event", required = 1 } })
+E.SetGuide("test/kitten"); flush()
+stub.fire("UNIT_SPELLCAST_SUCCEEDED", "party1", "cast", 16031); flush()
+local other = E.GetStepView(1).goals[1].status
+w.cast(16031); flush()
+emit({ other, E.GetStepView(1).goals[1].status, E.GetStepView(1).goals[2].status })
+"#,
+			..Default::default()
+		});
+		assert_eq!(out, json!(["active", expected, "active"]), "complete placed: {placed}");
+	}
+}
+
 // #2666 (Malifax, 0.4.0, Thousand Needles & Desolace): Kodo Roundup's step is `use 13892` (the Kodo Kombobulator, at the
 // Kodo Graveyard) then `talk 4700 quest 5561.1` (the tamed kodo, at Smeed's camp), five times. The use has no quest,
 // so it read done only once the talk was, at 5/5: the arrow stayed at the graveyard for every walk back. Now the use
@@ -562,6 +600,51 @@ Polestar.RegisterGuide({ id = "test/trial", pack = "test", title = "Trial", zone
 		..Default::default()
 	});
 	assert_eq!(doing, json!({ "before": { "index": 2, "collect": "active" }, "looted": "done" }), "on the trial: the bags count");
+}
+
+// #4356 (Wyn, 0.4.3.1, Mulgore): Thunderhorn Water Well gathers Tender Strider Meat (untied collect) and the next step
+// in Bloodhoof Village feeds it to Kyle (`use 287505 quest 99411.1`). A character who had already fed Kyle and handed
+// the quest in was still asked to farm the meat. `Own.usedLaterDone` scans later applying steps too.
+#[test]
+fn an_untied_collect_whose_item_is_used_on_a_later_step_is_done_once_that_use_is_4356() {
+	const KYLE: &str = r#"
+Polestar.RegisterGuide({ id = "test/kyle", pack = "test", title = "Mulgore", zone = 1412, steps = {
+	{ title = "Thunderhorn Water Well", goals = {
+		{ t = "collect", item = 287505, itemName = "Tender Strider Meat", count = 1, map = 1412, x = 45.3, y = 48.4 },
+	} },
+	{ title = "Bloodhoof Village", goals = {
+		{ t = "use", item = 287505, itemName = "Tender Strider Meat", quest = 99411, oi = 1, map = 1412, x = 47.8, y = 63.1 },
+		{ t = "turnin", quest = 99411, title = "Kyle's Gone Missing!", npc = 23618, map = 1412, x = 48.3, y = 53.1 },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#;
+	let turned_in = run1(Run {
+		guides: KYLE,
+		before: "w.complete({ 99411 })",
+		script: r#"E.SetGuide("test/kyle"); flush(); emit({ index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status })"#,
+		..Default::default()
+	});
+	assert_eq!(turned_in, json!({ "index": 3, "collect": "done" }), "quest handed in before: collect does not hold step 1");
+	let fed = run1(Run {
+		guides: KYLE,
+		before: "w.onQuest(99411, { 1 }); w.progress(99411, 1, 1)",
+		script: r#"E.SetGuide("test/kyle"); flush(); emit({ index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status })"#,
+		..Default::default()
+	});
+	assert_eq!(fed, json!({ "index": 2, "collect": "done" }), "Kyle already fed: skips step 1 to turnin");
+	let doing = run1(Run {
+		guides: KYLE,
+		before: "w.onQuest(99411, { 1 })",
+		script: r#"
+			E.SetGuide("test/kyle"); flush()
+			local before = { index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status }
+			stub.world.addItem(287505, 1); flush()
+			emit({ before = before, after = { index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status } })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(doing, json!({ "before": { "index": 1, "collect": "active" }, "after": { "index": 2, "collect": "done" } }), "on the quest: bags count");
 }
 
 // #2633 (Redrett, 0.4.0, Riverglades): Fetch 'n' Fletch's step collects a Wood Bundle (no quest) and uses it to
@@ -1277,6 +1360,49 @@ fn a_quest_started_by_a_dropped_item_is_one_line_the_collect_stands_for_it_then_
 	);
 	assert_eq!(out["taken"]["held"], false, "taken: nothing left to right-click");
 	assert_eq!(out["taken"]["cFolded"], true);
+}
+
+// An item-started accept without a preceding collect (e.g. a chance drop or an item handed over by a
+// previous quest, #4967) still tells the player "in your bags, right-click it" while the item is held,
+// and leaves the row untouched while it isn't.
+#[test]
+fn an_item_started_accept_without_a_collect_says_in_your_bags_right_click_it_while_held_4967() {
+	let guides = r#"
+		Polestar.RegisterGuide({ id = "test/deed", pack = "test", title = "Deed", faction = "Alliance", minLevel = 10, maxLevel = 20, steps = {
+			{ title = "Optional drop", goals = {
+				{ t = "accept", quest = 184, title = "Furlbrow's Deed", item = 1972, itemName = "Westfall Deed", optional = true },
+				{ t = "level", level = 20 },
+			} },
+		} })
+	"#;
+	let out = run1(Run {
+		guides,
+		full: true,
+		script: r#"
+			E.SetGuide("test/deed"); flush()
+			local function shape()
+				local a = E.GetStepView(1).goals[1]
+				return {
+					starter = a.starter and { item = a.starter.item, held = a.starter.held or false } or false,
+					line = Polestar.UI.StarterLine(a) or false,
+				}
+			end
+			local r = { missing = shape() }
+			stub.world.addItem(1972, 1); flush()
+			r.held = shape()
+			stub.world.accept(184, {}); flush()
+			r.taken = shape()
+			emit(r)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["missing"], json!({ "starter": false, "line": false }), "nothing changes while the item is not in the bags");
+	assert_eq!(
+		out["held"],
+		json!({ "starter": { "item": "Westfall Deed", "held": true }, "line": "Westfall Deed: in your bags, right-click it" }),
+		"while held, the accept carries starter and UI.StarterLine says to right-click it"
+	);
+	assert_eq!(out["taken"], json!({ "starter": false, "line": false }), "once taken, nothing left to right-click");
 }
 
 // Accepting an item-started quest uses up the item. A player who took the quest before the guide reached its
@@ -2296,6 +2422,24 @@ fn a_quest_to_complete_shows_its_objectives_count_and_reads_as_its_objective_lin
 	// Looting past the need counts the need; a finished objective stays a line, full.
 	assert_eq!(*fed, json!([{ "cur": 7, "max": 14, "kind": "count" }, ["Plainstrider Meat 7/7", "Plainstrider Feathers 0/7"], { "cur": 0, "max": 1, "kind": "count" }, ["Water Pitcher 0/1"]]));
 	assert_eq!(*log, json!(["STEP_UPDATED 1", "STEP_UPDATED 1"]), "each count change redraws the step");
+}
+
+#[test]
+fn slash_status_breaks_down_a_multi_objective_quest_and_keeps_a_single_objective_compact() {
+	let out = run1(Run {
+		guides: HUNT,
+		before: r#"w.onQuest(747, { { text = "Plainstrider Meat", fulfilled = 3, required = 7 }, { text = "Plainstrider Feathers", required = 7 } })
+			w.onQuest(752, { { text = "Water Pitcher", required = 1 } })"#,
+		script: r#"
+			E.SetGuide("test/hunt"); flush()
+			stub.messages = {}
+			SlashCmdList.POLESTAR("status")
+			table.remove(stub.messages, 1)
+			emit(stub.messages)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out, json!(["  [ ] Complete “The Hunt Begins” (3/14)", "      Plainstrider Meat (3/7)", "      Plainstrider Feathers (0/7)", "  [ ] Complete “A Humble Task” (0/1)"]));
 }
 
 // The frFR client's kill line (#942's objective lines): "Jeune loup : 3/7 |4personnage tué:personnages tués;"

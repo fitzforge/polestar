@@ -15,7 +15,18 @@
 --       (a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
 --       a child quest's `parent`: the quest its giver wants in the log, nil when none or
 --       the pack predates it; a quest's `direct`: true when it is handed in at
---       one talk, never in the log (Bloodpetal Sprouts, #2686);
+--       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
+--       when the game offers it again once handed in (A Broken Trap), nil otherwise or
+--       when the pack predates it;
+--       a quest's `kind`: "solo" | "class" | "profession" | "dungeon" | "raid" |
+--       "group-elite" | "pvp" | "event" | "repeatable" ("solo" when the pack has no
+--       mark, as a pack predating it); `logArea`: the AreaTable id the quest log files
+--       it under and `logZone` that zone's uiMap (nil for a class, profession or
+--       event sort, or an instance; Thunder Bluff's quests under 1456 while their
+--       givers stand on Mulgore's 1412); `seen`: true when established players were
+--       offered it on Forever (recordings), nil otherwise; `money`: the copper it
+--       pays and `rep` = { { faction, value }, ... } the reputation it gives
+--       (Forever's web quest lists; nil: not known, 0 or {}: none);
 --       an event objective's `map`, `x`, `y`, `f`: where it is done, when known;
 --       a talk objective's `id`: the NPC to speak to, absent from packs before it;
 --       an NPC's or object's spawns { map, x, y, f, z }: z the height of its
@@ -204,6 +215,11 @@ local STRING_FIELD = { instance = true }
 
 -- s: a talk-to objective (an NPC to speak to); `t` alone is the tame flag.
 local OBJECTIVE = { k = "kill", i = "item", o = "object", e = "event", s = "talk" }
+-- A quest's kind by its K field's code (the Codex build's pack.rs kind_code).
+local QUEST_KIND = {
+	c = "class", p = "profession", d = "dungeon", r = "raid", g = "group-elite", v = "pvp", e = "event",
+	y = "repeatable",
+}
 
 ---------------------------------------------------------------------------
 -- Decoding helpers
@@ -388,7 +404,7 @@ local function decodeQuest(group, id, s)
 	local t, n = split(s, ";")
 	local rec = {
 		id = id, title = nameOf(group, id),
-		level = tonumber(t[1]), minLevel = tonumber(t[2]),
+		level = tonumber(t[1]), minLevel = tonumber(t[2]), kind = "solo",
 		faction = t[3] ~= "" and t[3] or nil,
 		races = tonumber(t[4]), classes = tonumber(t[5]), zone = tonumber(t[6]),
 		start = { npc = numbers(t[7]), object = numbers(t[8]), item = numbers(t[9]) },
@@ -434,6 +450,34 @@ local function decodeQuest(group, id, s)
 		elseif f == "n" then
 			-- No recording has shown it on Forever yet (the Nightmare Incursion missions).
 			rec.unseen = true
+		elseif f == "y" then
+			-- Offered again once handed in (A Broken Trap).
+			rec.repeatable = true
+		elseif lead == "K" then
+			-- What kind of quest it is (the Codex build's questlog.rs): K<code>;
+			-- none: "solo".
+			rec.kind = QUEST_KIND[sub(f, 2)] or rec.kind
+		elseif lead == "Z" then
+			-- Where the quest log files it: Z<AreaTable id>,<uiMap> (the map
+			-- empty for an instance): Thunder Bluff's quests under Thunder
+			-- Bluff, though their givers stand on Mulgore's map.
+			local _, _, area, map = find(f, "^Z(%d+),(%d*)$")
+			rec.logArea, rec.logZone = tonumber(area), tonumber(map)
+		elseif f == "S" then
+			-- Established players were offered it on Forever (recordings).
+			rec.seen = true
+		elseif lead == "M" then
+			-- The money it pays, copper (Forever's web quest lists): M<copper>.
+			rec.money = tonumber(sub(f, 2))
+		elseif lead == "R" then
+			-- The reputation it gives: R<faction>,<amount>,...; R alone: none.
+			local rep, list = {}, numbers(sub(f, 2))
+			for i = 1, #list - 1, 2 do rep[#rep + 1] = { faction = list[i], value = list[i + 1] } end
+			rec.rep = rep
+		elseif f == "w" then
+			-- Its objective must be done before something wears off (Mother's
+			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
+			rec.timed = true
 		elseif f == "t" then
 			-- The kill objective before it is a beast to tame (Taming the Beast).
 			local o = rec.objectives[#rec.objectives]

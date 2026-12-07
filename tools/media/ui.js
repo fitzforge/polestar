@@ -67,11 +67,36 @@ function star(cx, cy, r, inner = 0.45) {
 	return poly(pts);
 }
 
+// A leaf, upright, centred at (cx, cy): the lens of two circles, 2hl long and 2hw wide, pointed at both ends.
+function leaf(cx, cy, hl, hw) {
+	const r = (hl * hl + hw * hw) / (2 * hw);
+	return sdf.intersect(dot(cx - (r - hw), cy, r), dot(cx + (r - hw), cy, r));
+}
+
 // A bird in flight: two shallow wing arcs meeting at the body.
 const bird = (cx, cy, s = 1) =>
 	union(arc(cx - 4.6 * s, cy + 1.5 * s, 4.6 * s, -160, -20, 2.4), arc(cx + 4.6 * s, cy + 1.5 * s, 4.6 * s, -160, -20, 2.4));
 
 const chevron = (deg) => rotate(polyline([[7, 9.5], [12, 14.5], [17, 9.5]], 2.5), deg);
+
+// A pushpin, upright: the flat cap, the body narrowing under it and the
+// wide collar over the needle. The body runs on into the cap and the collar
+// (from their middles), so the parts meet without a seam. Its outline
+// (`open`): the head's inside cut out as one hollow, each part shrunk on its
+// own.
+function pushpin(open) {
+	const cap = box(12, 4.2, 5.4, 2.4, 1);
+	const collar = box(12, 12.8, 7, 2.2, 1);
+	// The body's sides run from 8.8-15.2 wide at 6.4 down to 9.8-14.2 at 11.2.
+	const side = (y) => 8.8 + (y - 6.4) / 4.8;
+	const body = poly([[side(4.2), 4.2], [24 - side(4.2), 4.2], [24 - side(12.8), 12.8], [side(12.8), 12.8]]);
+	let head = union(cap, body, collar);
+	if (open) {
+		const w = g(1.5);
+		head = subtract(head, union(sdf.offset(cap, -w), sdf.offset(body, -w), sdf.offset(collar, -w)));
+	}
+	return union(head, line(12, 15, 12, 22, 1.8));
+}
 
 const GLYPHS = {
 	// Quest verbs follow the game's own vocabulary where it has one: "!" offers a
@@ -97,6 +122,15 @@ const GLYPHS = {
 		poly([[7, 3], [17, 3], [14.6, 6.6], [9.4, 6.6]]),
 	),
 	'icon-goto': subtract(union(dot(12, 9.5, 6.8), poly([[6.2, 13.1], [17.8, 13.1], [12, 21.8]])), dot(12, 9.5, 2.6)),
+	// The location pin's outline: a place on offer that the arrow does not lead to (the profession window's area rows).
+	'icon-goto-open': (() => {
+		const tip = poly([[6.2, 13.1], [17.8, 13.1], [12, 21.8]]);
+		const body = union(dot(12, 9.5, 6.8), tip);
+		// The inside, each part shrunk on its own (a union's distance inside is not a true one).
+		// The tip's inside reaches up into the circle's (its sides carried on), so the two inner parts meet.
+		const inside = union(dot(12, 9.5, 6.8 - 1.8), sdf.offset(poly([[5.67, 12.3], [18.33, 12.3], [12, 21.8]]), -g(1.8)));
+		return union(subtract(body, inside), dot(12, 9.5, 1.6));
+	})(),
 	'icon-talk': subtract(
 		union(box(12, 10.5, 9, 6.8, 2.6), poly([[6.5, 15], [12, 15], [5.6, 21]])),
 		union(dot(8, 10.5, 1.35), dot(12, 10.5, 1.35), dot(16, 10.5, 1.35)),
@@ -186,6 +220,18 @@ const GLYPHS = {
 		ring(12, 12, 9, 1.8),
 		subtract(poly([[12, 4.6], [15, 12], [12, 19.4], [9, 12]]), dot(12, 12, 1.1)),
 	),
+	// Free mode, your own way: a figure running to the right, the head
+	// ahead of the body, one arm and one leg thrown forward, the others back.
+	// Strokes a touch heavier than the line glyphs' so it holds at 16 px.
+	'icon-freemode': union(
+		dot(15.4, 4.3, 2.45),
+		line(13.7, 8.6, 10.9, 13.9, 3.2),
+		polyline([[13.2, 9.4], [9.5, 10.1], [7.1, 12.9]], 2.5),
+		polyline([[13.3, 9.4], [16.4, 11.9], [19.2, 10.4]], 2.5),
+		polyline([[10.9, 13.9], [14.9, 15.8], [14.1, 20.8]], 2.7),
+		line(14.1, 20.8, 16.6, 20.8, 2.5),
+		polyline([[10.9, 13.9], [8.7, 17.9], [4.4, 19.1]], 2.7),
+	),
 	// A dungeon or raid entrance: an archway open at the ground, a portal
 	// spark inside it.
 	'icon-dungeon': union(
@@ -246,6 +292,89 @@ const GLYPHS = {
 		),
 		box(12, 12.6, 1.4, 2, 0.4),
 	),
+	// The professions, for chrome (a guide's tab, its row in the guide lists, Lookup): one glyph each in the house
+	// style, tinted by the look as the category glyphs are (the profession window's rows keep the game's own art).
+	// Drawn for the tab's 14 px (9 at the 0.64 UI scale): one bold silhouette each, strokes no thinner than
+	// icon-level's chevrons, no cut or detail under 2 units (it closes up at that size).
+	// Mining: a pick upright, its heavy double-pointed head across the top, a stubby handle.
+	'prof-mining': union(
+		poly([[1.2, 13.2], [3.6, 6.8], [12, 2.8], [20.4, 6.8], [22.8, 13.2], [17.2, 9.8], [12, 8.8], [6.8, 9.8]]),
+		box(12, 14.6, 1.9, 7.8, 0.6),
+	),
+	// Herbalism: a sprig, one stem and three leaves, one at its top and one out to each side (a lone leaf reads as a
+	// flame or a bean at the tab's size).
+	'prof-herbalism': union(
+		line(12, 22, 12, 9, 2.6),
+		leaf(12, 5.8, 5.4, 3.4),
+		rotate(leaf(7.4, 12.6, 4.8, 3), -50, 7.4, 12.6),
+		rotate(leaf(16.6, 14.2, 4.8, 3), 50, 16.6, 14.2),
+	),
+	// Skinning: a curved skinning knife on the diagonal, its edge sweeping up to the point, a clear gap to the grip.
+	'prof-skinning': rotate(
+		union(sdf.intersect(box(15.4, 12, 7.4, 4.2), dot(13, 2.6, 13.4)), box(3.6, 9.6, 3.6, 2.2, 1.2)),
+		-35,
+	),
+	// Fishing: a fish, its body and forked tail.
+	'prof-fishing': subtract(
+		union(
+			sdf.intersect(dot(10.4, 18.4, 11.4), dot(10.4, 5.6, 11.4)),
+			poly([[16.4, 12], [22.4, 6.4], [21, 12], [22.4, 17.6]]),
+		),
+		dot(6.4, 10.6, 1.3),
+	),
+	// Tailoring: open scissors, their blades crossed over the two finger loops.
+	'prof-tailoring': union(
+		line(9, 15, 18.6, 2, 3), line(15, 15, 5.4, 2, 3),
+		ring(7, 18.6, 3.2, 2.4), ring(17, 18.6, 3.2, 2.4),
+	),
+	// Blacksmithing: a smith's hammer upright, its heavy head across the top (icon-craft is the anvil).
+	'prof-blacksmithing': union(
+		box(11, 6.6, 9, 4, 0.8),
+		box(21.2, 6.6, 1.6, 2.6, 0.4),
+		box(11, 15.6, 2, 7.2, 0.8),
+	),
+	// Alchemy: a round-bottomed flask, its neck and rim.
+	'prof-alchemy': union(
+		box(12, 2.8, 4.2, 1.6, 0.8),
+		box(12, 6.4, 2.8, 3.2),
+		dot(12, 15, 7.6),
+	),
+	// Engineering: a cog of six teeth, its hub open.
+	'prof-engineering': subtract(
+		union(dot(12, 12, 7), ...[0, 60, 120].map((a) => rotate(box(12, 12, 2.8, 10.4, 0.6), a))),
+		dot(12, 12, 3.4),
+	),
+	// First Aid: the medic's cross cut through a rounded square.
+	'prof-first-aid': subtract(box(12, 12, 9.6, 9.6, 2.6), union(box(12, 12, 2.4, 6.4, 0.4), box(12, 12, 6.4, 2.4, 0.4))),
+	// Cooking: a pot with its handles under its lid and the lid's knob.
+	'prof-cooking': union(
+		box(12, 15.4, 8, 5.8, 2.4),
+		box(12, 8.4, 9.6, 1.8, 0.9),
+		dot(12, 5.2, 2.2),
+		box(12, 12.6, 11.2, 1.7, 0.85),
+	),
+	// Enchanting: a wand on the diagonal, a big five-point star at its tip (a five-point star: the four-point one is
+	// Polestar's own emblem).
+	'prof-enchanting': union(
+		line(3.4, 20.6, 11, 13, 3.2),
+		star(14.8, 9.6, 8.6, 0.48),
+	),
+	// Leatherworking: a stretched hide, its sides drawn in between the four pegged corners.
+	'prof-leatherworking': union(
+		subtract(box(12, 12, 8.4, 8.4, 1), union(dot(12, -2.6, 7), dot(12, 26.6, 7), dot(-2.6, 12, 7), dot(26.6, 12, 7))),
+		dot(2.8, 2.8, 2.2), dot(21.2, 2.8, 2.2), dot(2.8, 21.2, 2.2), dot(21.2, 21.2, 2.2),
+	),
+	// Lockpicking: a padlock, its shackle over the body, the keyhole cut through it.
+	'prof-lockpicking': union(
+		subtract(box(12, 15.4, 8.4, 6.8, 1.6), union(dot(12, 13.8, 2), box(12, 17, 1.1, 2.6))),
+		subtract(arc(12, 8.6, 5, 180, 360, 3.2), box(12, 12, 9, 1)),
+		line(7, 8.6, 7, 9.6, 3.2), line(17, 8.6, 17, 9.6, 3.2),
+	),
+	// Camping: a tent, its door open, the ridge pole's tip above it (a campfire's flame and logs run together small).
+	'prof-camping': union(
+		subtract(poly([[1.6, 21], [12, 4.6], [22.4, 21]]), poly([[12, 11.4], [8.4, 21.4], [15.6, 21.4]])),
+		line(12, 2.4, 12, 6, 2.4),
+	),
 
 	check: polyline([[5, 12.6], [10, 17.4], [19.2, 7]], 3),
 	cross: union(line(6.5, 6.5, 17.5, 17.5, 2.8), line(17.5, 6.5, 6.5, 17.5, 2.8)),
@@ -260,6 +389,8 @@ const GLYPHS = {
 	),
 	search: union(ring(10.5, 10.5, 6, 2.4), line(15, 15, 20.2, 20.2, 2.8)),
 	lock: union(box(12, 15.4, 7.2, 5.6, 1.4), arc(12, 9, 4.2, -180, 0, 2.3), line(7.8, 9, 7.8, 10.4, 2.3), line(16.2, 9, 16.2, 10.4, 2.3)),
+	// Pause (the guide window's menu bar, the minimap menu): two bars.
+	pause: union(box(8.5, 12, 2.5, 7.6, 1), box(15.5, 12, 2.5, 7.6, 1)),
 	// Move (a setting's frame, placed in Move frames): a cross with an
 	// arrowhead at each of its four ends.
 	move: union(
@@ -339,6 +470,11 @@ const GLYPHS = {
 	'pad-circle': ring(12, 12, 6.6, 2.6),
 	'pad-square': subtract(box(12, 12, 6.8, 6.8), box(12, 12, 4.2, 4.2)),
 	'pad-triangle': polyline([[12, 4.6], [19.4, 17.6], [4.6, 17.6], [12, 4.6]], 2.6),
+	// A pushpin, leaning right (Free mode's pin: the quest it takes first),
+	// its head, body and collar over the needle. Filled: pinned; its outline:
+	// not pinned. Not the location pin of a place (icon-goto).
+	pin: rotate(pushpin(false), 35),
+	'pin-open': rotate(pushpin(true), 35),
 };
 
 function glyph(shape) {

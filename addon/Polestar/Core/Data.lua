@@ -85,7 +85,7 @@ function Data.Pack(name)
 		state[name] = { loaded = false, reason = "unavailable" }
 		return false, "unavailable"
 	end
-	local ok, loaded, reason = pcall(load, name)
+	local ok, loaded, reason = ns.LoadNoted(load, name)
 	if not ok then
 		ns.Debug("Data.Pack:", name, tostring(loaded))
 		state[name] = { loaded = false, reason = "error" }

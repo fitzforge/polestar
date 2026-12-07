@@ -9,465 +9,776 @@ return {
 	-- Step 1: Learn Engineering
 	-- {skill:202} Engineering
 	["Learn {skill:202}"] = "{skill:202} lernen",
-	-- {skill:202} Engineering · {item:5956} Blacksmith Hammer · {skill:186} Mining · {item:2835} Rough Stone · {item:2770} Copper Ore · {item:2840} Copper Bar
-	["Apprentice {skill:202} lets you craft up to 75 for 10c, at any character level. Any {skill:202} trainer of your faction teaches it; the arrow picks the nearest. Buy a {item:5956} and pair it with {skill:186}: {item:2835} and {item:2770} are the first parts. 1-75 takes about 4s 15c of recipes and 18s 18c of vendor goods, plus 46 {item:2835} and 75 {item:2840} to gather or buy."] = "Die Lehrlingsstufe von {skill:202} erlaubt dir, bis 75 herzustellen, für 10c, auf jeder Charakterstufe. Jeder {skill:202}-Lehrer deiner Fraktion bringt sie dir bei; der Pfeil wählt den nächsten. Kauf einen {item:5956} und kombiniere ihn mit {skill:186}: {item:2835} und {item:2770} sind die ersten Teile. 1-75 kostet etwa 4s 15c an Rezepten und 18s 18c an Händlerwaren, dazu 46 {item:2835} und 75 {item:2840} zum Sammeln oder Kaufen.",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
-	-- Step 2: Engineering 1-75: vendor goods
-	-- {skill:202} Engineering
-	["{skill:202} 1-75: vendor goods"] = "{skill:202} 1-75: Händlerwaren",
-	-- {item:2880} Weak Flux · {item:5956} Blacksmith Hammer · {zone:1453} Stormwind City · {npc:5519} Billibub Cogspinner · {npc:1286} Edna Mullby · {npc:5512} Kaita Deepforge
-	["Buy the whole bracket's share in one go: 18 {item:2880} (18s) and {item:5956} (a tool: one, kept in your bags, 18c); about 18s 18c in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:5519}, {npc:1286} and {npc:5512})."] = "Kauf den Bedarf für den ganzen Bereich auf einmal: 18 {item:2880} (18s) und {item:5956} (ein Werkzeug: einer, in deinen Taschen aufbewahrt, 18c); insgesamt etwa 18s 18c. Der Pfeil wählt den nächsten Händler deiner Fraktion ({zone:1453}: {npc:5519}, {npc:1286} und {npc:5512}).",
-	["a tool, keep it in your bags"] = "ein Werkzeug, behalte es in deinen Taschen",
+	-- Step 2: Buy a Blacksmith Hammer
+	-- {item:5956} Blacksmith Hammer
+	["Buy a {item:5956}"] = "Kaufe einen {item:5956}",
+	["A tool: it stays in your bags; most recipes need it."] = "Ein Werkzeug: Es bleibt in deinen Taschen; die meisten Rezepte brauchen es.",
 
-	-- Step 3: Get Rough Stone (Elwynn Forest)
-	-- {item:2835} Rough Stone · {zone:1429} Elwynn Forest
-	["Get {item:2835} ({zone:1429})"] = "Sammle {item:2835} ({zone:1429})",
-	-- {item:2835} Rough Stone · {skill:202} Engineering · {spell:3918} Rough Blasting Powder · {skill:186} Mining · {object:1731} Copper Vein · {zone:1429} Elwynn Forest
-	["You need 46 {item:2835} for {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (skill 1). The densest cluster of {object:1731} in {zone:1429} is marked. Or buy them at the Auction House."] = "Du brauchst 46 {item:2835} für {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (Fertigkeit 1). Das dichteste Vorkommen von {object:1731} in {zone:1429} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 4: Get Rough Stone (Dun Morogh)
-	-- {item:2835} Rough Stone · {zone:1426} Dun Morogh
-	["Get {item:2835} ({zone:1426})"] = "Sammle {item:2835} ({zone:1426})",
-	-- {item:2835} Rough Stone · {skill:202} Engineering · {spell:3918} Rough Blasting Powder · {skill:186} Mining · {object:1731} Copper Vein · {zone:1426} Dun Morogh
-	["You need 46 {item:2835} for {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (skill 1). The densest cluster of {object:1731} in {zone:1426} is marked. Or buy them at the Auction House."] = "Du brauchst 46 {item:2835} für {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (Fertigkeit 1). Das dichteste Vorkommen von {object:1731} in {zone:1426} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 5: Get Rough Stone (Darkshore)
-	-- {item:2835} Rough Stone · {zone:1439} Darkshore
-	["Get {item:2835} ({zone:1439})"] = "Sammle {item:2835} ({zone:1439})",
-	-- {item:2835} Rough Stone · {skill:202} Engineering · {spell:3918} Rough Blasting Powder · {skill:186} Mining · {object:1731} Copper Vein · {zone:1439} Darkshore
-	["You need 46 {item:2835} for {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (skill 1). The densest cluster of {object:1731} in {zone:1439} is marked. Or buy them at the Auction House."] = "Du brauchst 46 {item:2835} für {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (Fertigkeit 1). Das dichteste Vorkommen von {object:1731} in {zone:1439} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 6: Get Rough Stone (Zephras Isle)
-	-- {item:2835} Rough Stone · {zone:2521} Zephras Isle
-	["Get {item:2835} ({zone:2521})"] = "Sammle {item:2835} ({zone:2521})",
-	-- {item:2835} Rough Stone · {skill:202} Engineering · {spell:3918} Rough Blasting Powder · {skill:186} Mining · {object:1731} Copper Vein · {zone:2521} Zephras Isle
-	["You need 46 {item:2835} for {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (skill 1). The densest cluster of {object:1731} in {zone:2521} is marked. Or buy them at the Auction House."] = "Du brauchst 46 {item:2835} für {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (Fertigkeit 1). Das dichteste Vorkommen von {object:1731} in {zone:2521} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 7: Get Rough Stone (Durotar)
-	-- {item:2835} Rough Stone · {zone:1411} Durotar
-	["Get {item:2835} ({zone:1411})"] = "Sammle {item:2835} ({zone:1411})",
-	-- {item:2835} Rough Stone · {skill:202} Engineering · {spell:3918} Rough Blasting Powder · {skill:186} Mining · {object:1731} Copper Vein · {zone:1411} Durotar
-	["You need 46 {item:2835} for {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (skill 1). The densest cluster of {object:1731} in {zone:1411} is marked. Or buy them at the Auction House."] = "Du brauchst 46 {item:2835} für {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (Fertigkeit 1). Das dichteste Vorkommen von {object:1731} in {zone:1411} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 8: Get Rough Stone (Mulgore)
-	-- {item:2835} Rough Stone · {zone:1412} Mulgore
-	["Get {item:2835} ({zone:1412})"] = "Sammle {item:2835} ({zone:1412})",
-	-- {item:2835} Rough Stone · {skill:202} Engineering · {spell:3918} Rough Blasting Powder · {skill:186} Mining · {object:1731} Copper Vein · {zone:1412} Mulgore
-	["You need 46 {item:2835} for {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (skill 1). The densest cluster of {object:1731} in {zone:1412} is marked. Or buy them at the Auction House."] = "Du brauchst 46 {item:2835} für {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (Fertigkeit 1). Das dichteste Vorkommen von {object:1731} in {zone:1412} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 9: Get Rough Stone (Tirisfal Glades)
-	-- {item:2835} Rough Stone · {zone:1420} Tirisfal Glades
-	["Get {item:2835} ({zone:1420})"] = "Sammle {item:2835} ({zone:1420})",
-	-- {item:2835} Rough Stone · {skill:202} Engineering · {spell:3918} Rough Blasting Powder · {skill:186} Mining · {object:1731} Copper Vein · {zone:1420} Tirisfal Glades
-	["You need 46 {item:2835} for {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (skill 1). The densest cluster of {object:1731} in {zone:1420} is marked. Or buy them at the Auction House."] = "Du brauchst 46 {item:2835} für {skill:202} 1-75: {spell:3918}. {skill:186}: {object:1731} (Fertigkeit 1). Das dichteste Vorkommen von {object:1731} in {zone:1420} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 10: Get Copper Bar (Alliance)
-	-- {item:2840} Copper Bar
-	["Get {item:2840} (Alliance)"] = "Sammle {item:2840} (Allianz)",
-	-- {item:2840} Copper Bar · {skill:202} Engineering · {spell:3922} Handful of Copper Bolts · {item:6219} Arclight Spanner · {spell:3924} Copper Tube · {object:1731} Copper Vein · {skill:186} Mining · {item:2770} Copper Ore · {zone:1426} Dun Morogh
-	["You need 75 {item:2840} for {skill:202} 1-75: {spell:3922}, {item:6219} and {spell:3924}. Mine {object:1731} ({skill:186} 1) for {item:2770} and smelt it at a forge ({skill:186} 1). The densest cluster of {object:1731} in {zone:1426} is marked. Or buy them at the Auction House."] = "Du brauchst 75 {item:2840} für {skill:202} 1-75: {spell:3922}, {item:6219} und {spell:3924}. Baue {object:1731} ({skill:186} 1) für {item:2770} ab und schmelze es an einem Amboss ({skill:186} 1). Das dichteste Vorkommen von {object:1731} in {zone:1426} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 11: Get Copper Bar (Horde)
-	-- {item:2840} Copper Bar
-	["Get {item:2840} (Horde)"] = "Sammle {item:2840} (Horde)",
-	-- {item:2840} Copper Bar · {skill:202} Engineering · {spell:3922} Handful of Copper Bolts · {item:6219} Arclight Spanner · {spell:3924} Copper Tube · {object:1731} Copper Vein · {skill:186} Mining · {item:2770} Copper Ore · {zone:1411} Durotar
-	["You need 75 {item:2840} for {skill:202} 1-75: {spell:3922}, {item:6219} and {spell:3924}. Mine {object:1731} ({skill:186} 1) for {item:2770} and smelt it at a forge ({skill:186} 1). The densest cluster of {object:1731} in {zone:1411} is marked. Or buy them at the Auction House."] = "Du brauchst 75 {item:2840} für {skill:202} 1-75: {spell:3922}, {item:6219} und {spell:3924}. Baue {object:1731} ({skill:186} 1) für {item:2770} ab und schmelze es an einem Amboss ({skill:186} 1). Das dichteste Vorkommen von {object:1731} in {zone:1411} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 12: Rough Blasting Powder to 35
+	-- Step 3: Get 56 Rough Stone
+	-- {item:2835} Rough Stone
+	["Get 56 {item:2835}"] = "",
 	-- {spell:3918} Rough Blasting Powder
-	["{spell:3918} to 35"] = "{spell:3918} bis 35",
-	-- {spell:3918} Rough Blasting Powder · {item:2835} Rough Stone · {item:2770} Copper Ore
-	-- plural, as words: Copper Veins = {object:1731} Copper Vein
-	["{spell:3918} is orange at 1 (yellow 20, green 30, grey 40): about 46 crafts to 35. Each takes 1 {item:2835}. One {item:2835} a craft; {item:2835} comes with the {item:2770} from Copper Veins."] = "{spell:3918} ist bei 1 orange (gelb 20, grün 30, grau 40): etwa 46 Herstellungen bis 35. Jede benötigt 1 {item:2835}. Ein {item:2835} pro Herstellung; {item:2835} fällt zusammen mit dem {item:2770} aus Kupferadern an.",
+	["For 56 {spell:3918}."] = "Für 56 {spell:3918}.",
 
-	-- Step 13: Engineering recipes at 35
+	-- Step 4: Craft 56 Rough Blasting Powder · keep them for the bombs at 56
+	-- {spell:3918} Rough Blasting Powder
+	["Craft 56 {spell:3918} · keep them for the bombs at 56"] = "Stelle 56 {spell:3918} her · behalte sie für die Bomben bei 56",
 	-- {skill:202} Engineering
-	["{skill:202} recipes at 35"] = "{skill:202}-Rezepte bei 35",
-	-- {skill:202} Engineering · {spell:3922} Handful of Copper Bolts · {spell:1230656} Reagent Bot · {spell:3924} Copper Tube
-	["Back to an {skill:202} trainer: {spell:3922} (from 30, 1s 15c). Also learn {spell:1230656} (1s): Forever's {skill:202} camp item, placed at a campsite beside a campfire. It takes a {spell:3922} and a {spell:3924}, which you learn at 30 and 50, so it gives no points. The Camping 101: {skill:202} quest from your starting area's camping guide (after The Great Outdoors) sends you to an engineering trainer who teaches it free."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3922} (ab 30, 1s 15c). Lerne außerdem {spell:1230656} (1s): Forevers {skill:202}-Lagergegenstand, der für seinen Buff an einem Lagerplatz neben einem Lagerfeuer aufgestellt wird. Er braucht ein {spell:3922} und ein {spell:3924}, die du bei 30 und 50 lernst, daher gibt er keine Punkte. Die Quest Camping 101: {skill:202} aus dem Camping-Guide deines Startgebiets (nach The Great Outdoors) schickt dich zu einem Ingenieurskunstlehrer, der sie dir kostenlos beibringt.",
+	["They take {skill:202} to about 35."] = "Sie bringen {skill:202} auf etwa 35.",
 
-	-- Step 14: Handful of Copper Bolts to 57
+	-- Step 5: Get 34 Copper Bars
+	-- plural, as words: Copper Bars = {item:2840} Copper Bar
+	["Get 34 Copper Bars"] = "",
+	-- {item:6219} Arclight Spanner
+	["For 28 Handfuls of Copper Bolts and 1 {item:6219}."] = "Für 28 Handvoll Kupferbolzen und 1 {item:6219}.",
+
+	-- Step 6: Learn Handful of Copper Bolts
 	-- {spell:3922} Handful of Copper Bolts
-	["{spell:3922} to 57"] = "{spell:3922} bis 57",
-	-- {spell:3922} Handful of Copper Bolts · {item:2840} Copper Bar · {item:5956} Blacksmith Hammer
-	-- plural, as words: Practice Locks = {item:6712} Practice Lock
-	["{spell:3922} is orange at 35 (yellow 45, green 52, grey 60): about 33 crafts to 57. Each takes 1 {item:2840}. One {item:2840} a craft. Keep the bolts: Practice Locks and later gadgets take them. Needs an anvil nearby. {item:5956} is a tool: keep it in your bags."] = "{spell:3922} ist bei 35 orange (gelb 45, grün 52, grau 60): etwa 33 Herstellungen bis 57. Jede benötigt 1 {item:2840}. Ein {item:2840} pro Herstellung. Behalte die Bolzen: Practice Locks und spätere Gadgets brauchen sie. Braucht einen Amboss in der Nähe. {item:5956} ist ein Werkzeug: Behalte ihn in deinen Taschen.",
+	["Learn {spell:3922}"] = "Lerne {spell:3922}",
 
-	-- Step 15: Engineering recipes at 57
+	-- Step 7: Go to an anvil
+	["Go to an anvil"] = "Geh zu einem Amboss",
+	["Anvil"] = "Amboss",
+
+	-- Step 8: Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56
+	["Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56"] = "Stelle 28 Handvoll Kupferbolzen her · behalte sie für die Bomben bei 56",
 	-- {skill:202} Engineering
-	["{skill:202} recipes at 57"] = "{skill:202}-Rezepte bei 57",
-	-- {skill:202} Engineering · {spell:7430} Arclight Spanner · {spell:3924} Copper Tube
-	["Back to an {skill:202} trainer: {spell:7430} (from 50, 1s 50c) and {spell:3924} (from 50, 1s 50c)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:7430} (ab 50, 1s 50c) und {spell:3924} (ab 50, 1s 50c).",
+	["They take {skill:202} to about 55."] = "Sie bringen {skill:202} auf etwa 55.",
 
-	-- Step 16: Copper Tube to 75
-	-- {spell:3924} Copper Tube
-	["{spell:3924} to 75"] = "{spell:3924} bis 75",
-	-- {spell:3924} Copper Tube · {item:2840} Copper Bar · {item:2880} Weak Flux · {item:6219} Arclight Spanner
+	-- Step 9: Learn Arclight Spanner
+	-- {spell:7430} Arclight Spanner
+	["Learn {spell:7430}"] = "Lerne {spell:7430}",
+
+	-- Step 11: Craft 1 Arclight Spanner
+	-- {item:6219} Arclight Spanner
+	["Craft 1 {item:6219}"] = "Stelle 1 {item:6219} her",
+	["A tool: it stays in your bags; many recipes need it."] = "Ein Werkzeug: Es bleibt in deinen Taschen; viele Rezepte brauchen es.",
+
+	-- Step 12: Buy 25 Weak Flux
+	-- {item:2880} Weak Flux
+	["Buy 25 {item:2880}"] = "Kaufe 25 {item:2880}",
+	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
+	["For 25 Bronze Tubes."] = "Für 25 Bronzeröhren.",
+
+	-- Step 13: Get 28 Linen Cloth
+	-- {item:2589} Linen Cloth
+	["Get 28 {item:2589}"] = "Besorge 28 {item:2589}",
+	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
+	["For 28 Rough Copper Bombs."] = "Für 28 Grobe Kupferbomben.",
+
+	-- Step 14: Get 28 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["{spell:3924} is orange at 57 (yellow 80, green 95, grey 110): about 18 crafts to 75, a point every craft. Each takes 2 {item:2840} and 1 {item:2880}. Two Copper Bars and a {item:2880} a craft (blacksmithing and engineering suppliers). Needs an anvil nearby. Make the {item:6219} now, while it still gives a point: a later recipe needs it in your bags, so keep it there."] = "{spell:3924} ist bei 57 orange (gelb 80, grün 95, grau 110): etwa 18 Herstellungen bis 75, ein Punkt pro Herstellung. Jede benötigt 2 {item:2840} und 1 {item:2880}. Zwei Kupferbarren und ein {item:2880} pro Herstellung (Schmiedekunst- und Ingenieurskunsthändler). Braucht einen Amboss in der Nähe. Stell jetzt die {item:6219} her, solange sie noch einen Punkt gibt: Ein späteres Rezept braucht sie in deinen Taschen, behalte sie also dort.",
-	["a tool: keep it in your bags"] = "ein Werkzeug: Behalte es in deinen Taschen",
+	["Get 28 Copper Bars"] = "",
+	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
+	["For 28 Rough Copper Bombs. The bars, not the ore."] = "",
 
-	-- Step 17: Journeyman Engineering
+	-- Step 15: Train Journeyman Engineering
 	-- {skill:202} Engineering
-	["Journeyman {skill:202}"] = "{skill:202} (Geselle)",
-	-- {skill:202} Engineering · {npc:1676} Finbus Geargrind · {zone:1431} Duskwood · {npc:5518} Lilliam Sparkspindle · {zone:1453} Stormwind City · {npc:11029} Trixie Quikswitch · {zone:1455} Ironforge · {npc:11031} Franklin Lloyd · {zone:1458} Undercity · {spell:3929} Coarse Blasting Powder · {spell:3930} Crafted Heavy Shot · {item:2836} Coarse Stone · {item:2838} Heavy Stone · {item:2840} Copper Bar · {item:2841} Bronze Bar · {item:2842} Silver Bar
-	["Journeyman raises the cap from 75 to 150 for 5s (Classic's price; Forever's is not in the data); it needs {skill:202} 50 and character level 10, so you can take it on any visit from 50. Not every {skill:202} trainer teaches it: Alliance {npc:1676} ({zone:1431}), {npc:5518} ({zone:1453}) and {npc:11029} ({zone:1455}); Horde {npc:11031} ({zone:1458}). The arrow picks the nearest of your faction. Learn now: {spell:3929} (from 75, 2s 50c) and {spell:3930} (from 75, 2s 50c). 75-150 takes about 5s of recipes and 45s of vendor goods, plus 15 {item:2836}, 27 {item:2838}, 72 {item:2840}, 61 {item:2841} and 2 {item:2842} to gather or buy."] = "Die Gesellenstufe erhöht das Limit von 75 auf 150 für 5s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 50 und Charakterstufe 10, du kannst sie also bei jedem Besuch ab 50 nehmen. Nicht jeder {skill:202}-Lehrer bringt sie bei: Allianz {npc:1676} ({zone:1431}), {npc:5518} ({zone:1453}) und {npc:11029} ({zone:1455}); Horde {npc:11031} ({zone:1458}). Der Pfeil wählt den nächsten deiner Fraktion. Lerne jetzt: {spell:3929} (ab 75, 2s 50c) und {spell:3930} (ab 75, 2s 50c). 75-150 kostet etwa 5s an Rezepten und 45s an Händlerwaren, dazu 15 {item:2836}, 27 {item:2838}, 72 {item:2840}, 61 {item:2841} und 2 {item:2842} zum Sammeln oder Kaufen.",
+	["Train Journeyman {skill:202}"] = "Ausbildung zum Gesellen: {skill:202}",
 
-	-- Step 18: Engineering 75-150: vendor goods
+	-- Step 16: Learn Rough Copper Bomb
+	-- {spell:3923} Rough Copper Bomb
+	["Learn {spell:3923}"] = "Lerne {spell:3923}",
+
+	-- Step 18: Craft 28 Rough Copper Bombs until 75
+	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
+	["Craft 28 Rough Copper Bombs until 75"] = "Stelle 28 Raue Kupferbomben her, bis 75",
+
+	-- Step 19: Get 51 Coarse Stone
+	-- {item:2836} Coarse Stone
+	["Get 51 {item:2836}"] = "",
+	-- {spell:3929} Coarse Blasting Powder
+	["For 51 {spell:3929}."] = "Für 51 {spell:3929}.",
+
+	-- Step 20: Learn Coarse Blasting Powder
+	-- {spell:3929} Coarse Blasting Powder
+	["Learn {spell:3929}"] = "Lerne {spell:3929}",
+
+	-- Step 21: Learn Coarse Dynamite
+	-- {spell:3931} Coarse Dynamite
+	["Learn {spell:3931}"] = "Lerne {spell:3931}",
+	["For 90-100: taught now, saving a trip."] = "Für 90–100: Wenn du es jetzt lernst, sparst du einen Weg.",
+
+	-- Step 22: Craft 51 Coarse Blasting Powder · keep them for the dynamite at 90
+	-- {spell:3929} Coarse Blasting Powder
+	["Craft 51 {spell:3929} · keep them for the dynamite at 90"] = "Stelle 51 {spell:3929} her · behalte sie für das Dynamit bei 90",
 	-- {skill:202} Engineering
-	["{skill:202} 75-150: vendor goods"] = "{skill:202} 75-150: Händlerwaren",
-	-- {item:2880} Weak Flux · {zone:1453} Stormwind City · {npc:5519} Billibub Cogspinner · {npc:5514} Brooke Stonebraid · {npc:1286} Edna Mullby
-	["Buy the whole bracket's share in one go: 45 {item:2880} (45s); about 45s in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:5519}, {npc:5514} and {npc:1286})."] = "Kauf den Bedarf für den ganzen Bereich auf einmal: 45 {item:2880} (45s); insgesamt etwa 45s. Der Pfeil wählt den nächsten Händler deiner Fraktion ({zone:1453}: {npc:5519}, {npc:5514} und {npc:1286}).",
+	["They take {skill:202} to about 90."] = "Sie bringen {skill:202} auf etwa 90.",
 
-	-- Step 19: Get Coarse Stone (Westfall)
-	-- {item:2836} Coarse Stone · {zone:1436} Westfall
-	["Get {item:2836} ({zone:1436})"] = "Sammle {item:2836} ({zone:1436})",
-	-- {item:2836} Coarse Stone · {skill:202} Engineering · {spell:3930} Crafted Heavy Shot · {skill:186} Mining · {object:1732} Tin Vein · {zone:1436} Westfall
-	["You need 15 {item:2836} for {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (skill 65). The densest cluster of {object:1732} in {zone:1436} is marked. Or buy them at the Auction House."] = "Du brauchst 15 {item:2836} für {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (Fertigkeit 65). Das dichteste Vorkommen von {object:1732} in {zone:1436} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 23: Get 17 Linen Cloth
+	-- {item:2589} Linen Cloth
+	["Get 17 {item:2589}"] = "Besorge 17 {item:2589}",
+	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
+	["For 17 Coarse Dynamites."] = "Für 17 Grobe Dynamite.",
 
-	-- Step 20: Get Coarse Stone (Loch Modan)
-	-- {item:2836} Coarse Stone · {zone:1432} Loch Modan
-	["Get {item:2836} ({zone:1432})"] = "Sammle {item:2836} ({zone:1432})",
-	-- {item:2836} Coarse Stone · {skill:202} Engineering · {spell:3930} Crafted Heavy Shot · {skill:186} Mining · {object:1732} Tin Vein · {zone:1432} Loch Modan
-	["You need 15 {item:2836} for {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (skill 65). The densest cluster of {object:1732} in {zone:1432} is marked. Or buy them at the Auction House."] = "Du brauchst 15 {item:2836} für {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (Fertigkeit 65). Das dichteste Vorkommen von {object:1732} in {zone:1432} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 24: Learn Coarse Dynamite
+	["Taught at 75, earlier in the guide."] = "Du lernst das schon früher im Guide bei 75.",
 
-	-- Step 21: Get Coarse Stone (Darkshore)
-	-- {item:2836} Coarse Stone · {zone:1439} Darkshore
-	["Get {item:2836} ({zone:1439})"] = "Sammle {item:2836} ({zone:1439})",
-	-- {item:2836} Coarse Stone · {skill:202} Engineering · {spell:3930} Crafted Heavy Shot · {skill:186} Mining · {object:1732} Tin Vein · {zone:1439} Darkshore
-	["You need 15 {item:2836} for {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (skill 65). The densest cluster of {object:1732} in {zone:1439} is marked. Or buy them at the Auction House."] = "Du brauchst 15 {item:2836} für {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (Fertigkeit 65). Das dichteste Vorkommen von {object:1732} in {zone:1439} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 25: Craft 17 Coarse Dynamites until 100
+	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
+	["Craft 17 Coarse Dynamites until 100"] = "Stelle 17 Grobe Dynamite her, bis 100",
+	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
+	["Green from 97; the Silver Contacts next carry on."] = "Grün ab 97; die Silberkontakte machen danach weiter.",
 
-	-- Step 22: Get Coarse Stone (The Barrens)
-	-- {item:2836} Coarse Stone · {zone:1413} The Barrens
-	["Get {item:2836} ({zone:1413})"] = "Sammle {item:2836} ({zone:1413})",
-	-- {item:2836} Coarse Stone · {skill:202} Engineering · {spell:3930} Crafted Heavy Shot · {skill:186} Mining · {object:1732} Tin Vein · {zone:1413} The Barrens
-	["You need 15 {item:2836} for {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (skill 65). The densest cluster of {object:1732} in {zone:1413} is marked. Or buy them at the Auction House."] = "Du brauchst 15 {item:2836} für {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (Fertigkeit 65). Das dichteste Vorkommen von {object:1732} in {zone:1413} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 26: Get 5 Silver Bars
+	-- plural, as words: Silver Bars = {item:2842} Silver Bar
+	["Get 5 Silver Bars"] = "Besorge 5 Silberbarren",
+	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
+	["For 5 Silver Contacts."] = "Für 5 Silberkontakte.",
 
-	-- Step 23: Get Coarse Stone (Silverpine Forest)
-	-- {item:2836} Coarse Stone · {zone:1421} Silverpine Forest
-	["Get {item:2836} ({zone:1421})"] = "Sammle {item:2836} ({zone:1421})",
-	-- {item:2836} Coarse Stone · {skill:202} Engineering · {spell:3930} Crafted Heavy Shot · {skill:186} Mining · {object:1732} Tin Vein · {zone:1421} Silverpine Forest
-	["You need 15 {item:2836} for {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (skill 65). The densest cluster of {object:1732} in {zone:1421} is marked. Or buy them at the Auction House."] = "Du brauchst 15 {item:2836} für {skill:202} 75-150: {spell:3930}. {skill:186}: {object:1732} (Fertigkeit 65). Das dichteste Vorkommen von {object:1732} in {zone:1421} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 27: Learn Silver Contact
+	-- {spell:3973} Silver Contact
+	["Learn {spell:3973}"] = "Lerne {spell:3973}",
 
-	-- Step 24: Get Heavy Stone (Arathi Highlands)
-	-- {item:2838} Heavy Stone · {zone:1417} Arathi Highlands
-	["Get {item:2838} ({zone:1417})"] = "Sammle {item:2838} ({zone:1417})",
-	-- {item:2838} Heavy Stone · {skill:202} Engineering · {spell:3945} Heavy Blasting Powder · {skill:186} Mining · {object:1735} Iron Deposit · {zone:1417} Arathi Highlands
-	["You need 27 {item:2838} for {skill:202} 75-150: {spell:3945}. {skill:186}: {object:1735} (skill 125). The densest cluster of {object:1735} in {zone:1417} is marked. Or buy them at the Auction House."] = "Du brauchst 27 {item:2838} für {skill:202} 75-150: {spell:3945}. {skill:186}: {object:1735} (Fertigkeit 125). Das dichteste Vorkommen von {object:1735} in {zone:1417} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 28: Craft 5 Silver Contacts until 105
+	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
+	["Craft 5 Silver Contacts until 105"] = "Stelle 5 Silberkontakte her, bis 105",
 
-	-- Step 25: Get Heavy Stone (Ashenvale)
-	-- {item:2838} Heavy Stone · {zone:1440} Ashenvale
-	["Get {item:2838} ({zone:1440})"] = "Sammle {item:2838} ({zone:1440})",
-	-- {item:2838} Heavy Stone · {skill:202} Engineering · {spell:3945} Heavy Blasting Powder · {skill:186} Mining · {object:1735} Iron Deposit · {zone:1440} Ashenvale
-	["You need 27 {item:2838} for {skill:202} 75-150: {spell:3945}. {skill:186}: {object:1735} (skill 125). The densest cluster of {object:1735} in {zone:1440} is marked. Or buy them at the Auction House."] = "Du brauchst 27 {item:2838} für {skill:202} 75-150: {spell:3945}. {skill:186}: {object:1735} (Fertigkeit 125). Das dichteste Vorkommen von {object:1735} in {zone:1440} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 29: Get 50 Bronze Bars
+	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
+	["Get 50 Bronze Bars"] = "Besorge 50 Bronzebarren",
+	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
+	["For 25 Bronze Tubes. The bars, not the ore."] = "",
 
-	-- Step 26: Get Heavy Stone (The Barrens)
-	-- {item:2838} Heavy Stone · {zone:1413} The Barrens
-	["Get {item:2838} ({zone:1413})"] = "Sammle {item:2838} ({zone:1413})",
-	-- {item:2838} Heavy Stone · {skill:202} Engineering · {spell:3945} Heavy Blasting Powder · {skill:186} Mining · {object:1735} Iron Deposit · {zone:1413} The Barrens
-	["You need 27 {item:2838} for {skill:202} 75-150: {spell:3945}. {skill:186}: {object:1735} (skill 125). The densest cluster of {object:1735} in {zone:1413} is marked. Or buy them at the Auction House."] = "Du brauchst 27 {item:2838} für {skill:202} 75-150: {spell:3945}. {skill:186}: {object:1735} (Fertigkeit 125). Das dichteste Vorkommen von {object:1735} in {zone:1413} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 30: Learn Bronze Tube
+	-- {spell:3938} Bronze Tube
+	["Learn {spell:3938}"] = "Lerne {spell:3938}",
 
-	-- Step 28: Get Copper Bar (Alliance)
-	-- {item:2840} Copper Bar · {skill:202} Engineering · {spell:3930} Crafted Heavy Shot · {spell:3924} Copper Tube · {item:6712} Practice Lock · {object:1731} Copper Vein · {skill:186} Mining · {item:2770} Copper Ore · {zone:1426} Dun Morogh
-	["You need 72 {item:2840} for {skill:202} 75-150: {spell:3930}, {spell:3924} and {item:6712}. Mine {object:1731} ({skill:186} 1) for {item:2770} and smelt it at a forge ({skill:186} 1). The densest cluster of {object:1731} in {zone:1426} is marked. Or buy them at the Auction House."] = "Du brauchst 72 {item:2840} für {skill:202} 75-150: {spell:3930}, {spell:3924} und {item:6712}. Baue {object:1731} ({skill:186} 1) für {item:2770} ab und schmelze es an einem Amboss ({skill:186} 1). Das dichteste Vorkommen von {object:1731} in {zone:1426} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 29: Get Copper Bar (Horde)
-	-- {item:2840} Copper Bar · {skill:202} Engineering · {spell:3930} Crafted Heavy Shot · {spell:3924} Copper Tube · {item:6712} Practice Lock · {object:1731} Copper Vein · {skill:186} Mining · {item:2770} Copper Ore · {zone:1411} Durotar
-	["You need 72 {item:2840} for {skill:202} 75-150: {spell:3930}, {spell:3924} and {item:6712}. Mine {object:1731} ({skill:186} 1) for {item:2770} and smelt it at a forge ({skill:186} 1). The densest cluster of {object:1731} in {zone:1411} is marked. Or buy them at the Auction House."] = "Du brauchst 72 {item:2840} für {skill:202} 75-150: {spell:3930}, {spell:3924} und {item:6712}. Baue {object:1731} ({skill:186} 1) für {item:2770} ab und schmelze es an einem Amboss ({skill:186} 1). Das dichteste Vorkommen von {object:1731} in {zone:1411} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 30: Get Bronze Bar
-	-- {item:2841} Bronze Bar
-	["Get {item:2841}"] = "Sammle {item:2841}",
-	-- {item:2841} Bronze Bar · {skill:202} Engineering · {item:6712} Practice Lock · {spell:3950} Big Bronze Bomb · {skill:186} Mining · {item:2840} Copper Bar · {item:3576} Tin Bar
-	["You need 61 {item:2841} for {skill:202} 75-150: {item:6712} and {spell:3950}. {skill:186}: smelt {item:2840} and {item:3576}. Or buy them at the Auction House."] = "Du brauchst 61 {item:2841} für {skill:202} 75-150: {item:6712} und {spell:3950}. {skill:186}: schmelze {item:2840} und {item:3576}. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 31: Get Silver Bar
-	-- {item:2842} Silver Bar
-	["Get {item:2842}"] = "Sammle {item:2842}",
-	-- {item:2842} Silver Bar · {skill:202} Engineering · {spell:3950} Big Bronze Bomb · {skill:186} Mining · {item:2775} Silver Ore
-	["You need 2 {item:2842} for {skill:202} 75-150: {spell:3950}. {skill:186}: smelt {item:2775}. Or buy them at the Auction House."] = "Du brauchst 2 {item:2842} für {skill:202} 75-150: {spell:3950}. {skill:186}: schmelze {item:2775}. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 32: Crafted Heavy Shot to 94
-	-- {spell:3930} Crafted Heavy Shot
-	["{spell:3930} to 94"] = "{spell:3930} bis 94",
-	-- {spell:3930} Crafted Heavy Shot · {spell:3929} Coarse Blasting Powder · {item:2840} Copper Bar
-	["{spell:3930} is orange at 75 (yellow 85, green 90, grey 95): about 15 crafts to 94. Each takes 1 {spell:3929} and 1 {item:2840} and makes 200. Make the 15 {spell:3929} first: it gives points too while not grey. The {spell:3929} in each gives its own point while it is not grey: two chances a craft. Sell the shot to hunters or a vendor."] = "{spell:3930} ist bei 75 orange (gelb 85, grün 90, grau 95): etwa 15 Herstellungen bis 94. Jede benötigt 1 {spell:3929} und 1 {item:2840} und ergibt 200. Stell zuerst die 15 {spell:3929} her: Es gibt auch Punkte, solange es nicht grau ist. Das {spell:3929} in jeder gibt seinen eigenen Punkt, solange es nicht grau ist: zwei Chancen pro Herstellung. Verkauf die Munition an Jäger oder einen Händler.",
-
-	-- Step 33: Copper Tube to 100
-	-- {spell:3924} Copper Tube
-	["{spell:3924} to 100"] = "{spell:3924} bis 100",
-	-- {spell:3924} Copper Tube · {item:2840} Copper Bar · {item:2880} Weak Flux
-	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["{spell:3924} is yellow at 94 (yellow 80, green 95, grey 110): about 14 crafts to 100. Each takes 2 {item:2840} and 1 {item:2880}. Two Copper Bars and a {item:2880} a craft (blacksmithing and engineering suppliers). Needs an anvil nearby. If you got here without learning {spell:3924}, learn it now: an earlier step teaches it."] = "{spell:3924} ist bei Level 94 gelb (gelb 80, grün 95, grau 110): etwa 14 Künste bis 100. Jedes nimmt 2 {item:2840} und 1 {item:2880}. Zwei Kupferbarren und ein {item:2880} pro Kunst (Schmiedehandwerker und Ingenieurhandwerker von Lieferanten). Benötigt eine Amboss in der Nähe. Falls du hier noch {spell:3924} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
-
-	-- Step 34: Engineering recipes at 100
+	-- Step 32: Craft 25 Bronze Tubes · keep 10 for the scopes at 125
+	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
+	["Craft 25 Bronze Tubes · keep 10 for the scopes at 125"] = "Stelle 25 Bronzeröhren her · behalte 10 für die Zielfernrohre bei 125",
 	-- {skill:202} Engineering
-	["{skill:202} recipes at 100"] = "{skill:202}-Rezepte bei 100",
-	-- {skill:202} Engineering · {spell:8334} Practice Lock
-	["Back to an {skill:202} trainer: {spell:8334} (from 100)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:8334} (ab 100).",
+	["They take {skill:202} to about 125."] = "Sie bringen {skill:202} auf etwa 125.",
 
-	-- Step 35: Practice Lock to 125
-	-- {item:6712} Practice Lock
-	["{item:6712} to 125"] = "{item:6712} bis 125",
-	-- {item:6712} Practice Lock · {item:2841} Bronze Bar · {spell:3922} Handful of Copper Bolts · {item:2880} Weak Flux
-	-- plural, as words: Practice Locks = {item:6712} Practice Lock
-	["{item:6712} is orange at 100 (yellow 115, green 122, grey 130): about 31 crafts to 125. Each takes 1 {item:2841}, 2 {spell:3922} and 1 {item:2880}. Make the 29 {spell:3922} first. Use the 33 {spell:3922} you made earlier; the counts above leave them out. Practice Locks sell to rogues, or open them yourself. Needs an anvil nearby. If you got here without learning {spell:3922}, learn it now: an earlier step teaches it."] = "{item:6712} ist bei Level 100 orange (gelb 115, grün 122, grau 130): etwa 31 Künste bis 125. Jedes nimmt 1 {item:2841}, 2 {spell:3922} und 1 {item:2880}. Mache zuerst die 29 {spell:3922}. Nutze die 33 {spell:3922}, die du vorher hergestellt hast; die obigen Zählungen lassen sie entfallen. Übungs-Schloss lässt sich Meuchelmördern verkaufen oder man öffnet sie selbst. Benötigt eine Amboss in der Nähe. Falls du hier noch {spell:3922} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
+	-- Step 33: Get 10 Moss Agate
+	-- {item:1206} Moss Agate
+	["Get 10 {item:1206}"] = "Besorge 10 {item:1206}",
+	-- plural, as words: Standard Scopes = {spell:3978} Standard Scope
+	["For 10 Standard Scopes."] = "Für 10 Standard-Zielfernrohre.",
 
-	-- Step 36: Engineering recipes at 125
-	-- {skill:202} Engineering
-	["{skill:202} recipes at 125"] = "Rezepte für {skill:202} bei 125",
-	-- {skill:202} Engineering · {spell:3945} Heavy Blasting Powder
-	["Back to an {skill:202} trainer: {spell:3945} (from 125)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3945} (ab 125).",
+	-- Step 34: Learn Standard Scope
+	-- {spell:3978} Standard Scope
+	["Learn {spell:3978}"] = "Lerne {spell:3978}",
 
-	-- Step 37: Heavy Blasting Powder to 140
+	-- Step 35: Learn Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
-	["{spell:3945} to 140"] = "{spell:3945} bis 140",
-	-- {spell:3945} Heavy Blasting Powder · {item:2838} Heavy Stone
-	-- plural, as words: Iron Deposits = {object:1735} Iron Deposit · Iron Grenades = {item:4390} Iron Grenade
-	["{spell:3945} is yellow at 125 (yellow 125, green 135, grey 145): about 27 crafts to 140. Each takes 1 {item:2838}. One {item:2838} a craft (Iron Deposits). Keep some: Iron Grenades take one each."] = "{spell:3945} ist bei 125 gelb (gelb 125, grün 135, grau 145): etwa 27 Herstellungen bis 140. Jede benötigt 1 {item:2838}. Ein {item:2838} pro Herstellung (Eisenvorkommen). Behalte einige: Iron Grenades brauchen je eins.",
+	["Learn {spell:3945}"] = "Lerne {spell:3945}",
+	["For parts later: taught now, saving a trip."] = "Für Teile später: jetzt lernen, das erspart einen Weg.",
 
-	-- Step 38: Engineering recipes at 140
-	-- {skill:202} Engineering
-	["{skill:202} recipes at 140"] = "{skill:202}-Rezepte bei 140",
-	-- {skill:202} Engineering · {spell:3973} Silver Contact · {spell:3950} Big Bronze Bomb
-	["Back to an {skill:202} trainer: {spell:3973} (from 90) and {spell:3950} (from 140)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3973} (ab 90) und {spell:3950} (ab 140).",
+	-- Step 36: Learn Whirring Bronze Gizmo
+	-- {spell:3942} Whirring Bronze Gizmo
+	["Learn {spell:3942}"] = "Lerne {spell:3942}",
+	["For 135-150: taught now, saving a trip."] = "Für 135–150: Wenn du es jetzt lernst, sparst du einen Weg.",
 
-	-- Step 39: Big Bronze Bomb to 150
-	-- {spell:3950} Big Bronze Bomb
-	["{spell:3950} to 150"] = "{spell:3950} bis 150",
-	-- {spell:3950} Big Bronze Bomb · {item:4377} Heavy Blasting Powder · {item:2841} Bronze Bar · {spell:3973} Silver Contact · {skill:202} Engineering
-	["{spell:3950} is yellow at 140 (yellow 140, green 165, grey 190): about 10 crafts to 150. Each takes 2 {item:4377}, 3 {item:2841} and 1 {spell:3973} and makes 3. Make the 10 {spell:3973} (2 crafts) first. Use the 20 {item:4377} you made earlier; the counts above leave them out. The trainer teaches it, and it is the cheapest way through these points in the data. Needs an anvil nearby. {skill:202} 150 is a Legacy System milestone."] = "{spell:3950} ist bei 140 gelb (gelb 140, grün 165, grau 190): etwa 10 Herstellungen bis 150. Jede benötigt 2 {item:4377}, 3 {item:2841} und 1 {spell:3973} und ergibt 3. Stell zuerst die 10 {spell:3973} her (2 Herstellungen). Nutz die 20 {item:4377}, die du früher hergestellt hast; die Zahlen oben lassen sie weg. Der Lehrer bringt es bei, und es ist der günstigste Weg durch diese Punkte in den Daten. Braucht einen Amboss in der Nähe. {skill:202} 150 ist ein Meilenstein des Vermächtnissystems.",
+	-- Step 37: Craft 10 Standard Scopes until 135
+	-- plural, as words: Standard Scopes = {spell:3978} Standard Scope
+	["Craft 10 Standard Scopes until 135"] = "Stelle 10 Standard-Zielfernrohre her, bis 135",
 
-	-- Step 40: Expert Engineering
-	-- {skill:202} Engineering
-	["Expert {skill:202}"] = "{skill:202} (Experte)",
-	-- {skill:202} Engineering · {npc:5174} Springspindle Fizzlegear · {zone:1455} Ironforge · {npc:11017} Roxxik · {zone:1454} Orgrimmar · {spell:9271} Aquadynamic Fish Attractor · {spell:3953} Bronze Framework · {item:2319} Medium Leather · {item:2592} Wool Cloth · {item:2836} Coarse Stone · {item:2838} Heavy Stone · {item:2841} Bronze Bar · {item:2842} Silver Bar · {item:3575} Iron Bar · {item:3860} Mithril Bar · {item:7912} Solid Stone
-	["Expert raises the cap from 150 to 225 for 50s (Classic's price; Forever's is not in the data); it needs {skill:202} 125 and character level 20, so you can take it on any visit from 125. Only a few trainers teach it: Alliance {npc:5174} ({zone:1455}); Horde {npc:11017} ({zone:1454}). The arrow picks the nearest of your faction. Learn now: {spell:9271} (from 150) and {spell:3953} (from 145). 150-225 takes about 31s of vendor goods, plus 19 {item:2319}, 19 {item:2592}, 31 {item:2836}, 74 {item:2838}, 100 {item:2841}, 6 {item:2842}, 81 {item:3575}, 19 {item:3860} and 62 {item:7912} to gather or buy."] = "Die Expertenstufe erhöht das Limit von 150 auf 225 für 50s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 125 und Charakterstufe 20, du kannst sie also bei jedem Besuch ab 125 nehmen. Nur wenige Lehrer bringen sie bei: Allianz {npc:5174} ({zone:1455}); Horde {npc:11017} ({zone:1454}). Der Pfeil wählt den nächsten deiner Fraktion. Lerne jetzt: {spell:9271} (ab 150) und {spell:3953} (ab 145). 150-225 kostet etwa 31s an Händlerwaren, dazu 19 {item:2319}, 19 {item:2592}, 31 {item:2836}, 74 {item:2838}, 100 {item:2841}, 6 {item:2842}, 81 {item:3575}, 19 {item:3860} und 62 {item:7912} zum Sammeln oder Kaufen.",
+	-- Step 38: Get 40 Heavy Stone
+	-- {item:2838} Heavy Stone
+	["Get 40 {item:2838}"] = "",
+	-- {spell:3945} Heavy Blasting Powder
+	["For 40 {spell:3945}."] = "Für 40 {spell:3945}.",
 
-	-- Step 41: Engineering 150-225: vendor goods
-	-- {skill:202} Engineering
-	["{skill:202} 150-225: vendor goods"] = "{skill:202} 150-225: Händlerwaren",
-	-- {item:6530} Nightcrawlers · {zone:1453} Stormwind City · {npc:5494} Catherine Leland · {npc:1286} Edna Mullby
-	["Buy the whole bracket's share in one go: 31 {item:6530} (31s); about 31s in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:5494} and {npc:1286})."] = "Kauf den Bedarf für den ganzen Bereich auf einmal: 31 {item:6530} (31s); insgesamt etwa 31s. Der Pfeil wählt den nächsten Händler deiner Fraktion ({zone:1453}: {npc:5494} und {npc:1286}).",
-
-	-- Step 42: Get Medium Leather (Alliance)
-	-- {item:2319} Medium Leather
-	["Get {item:2319} (Alliance)"] = "Sammle {item:2319} (Allianz)",
-	-- {item:2319} Medium Leather · {skill:202} Engineering · {spell:3953} Bronze Framework · {skill:393} Skinning · {npc:2248} Cave Yeti · {npc:2356} Elder Gray Bear · {npc:2385} Feral Mountain Lion · {npc:2351} Gray Bear · {npc:2384} Starving Mountain Lion · {npc:2354} Vicious Gray Bear
-	["You need 19 {item:2319} for {skill:202} 150-225: {spell:3953}. {skill:393}: beasts of level 18-30. Skin {npc:2248}, {npc:2356}, {npc:2385}, {npc:2351}, Snapjaw, {npc:2384} and {npc:2354} here (level 18-30); the {skill:393} guide routes this. Or buy them at the Auction House."] = "Du brauchst 19 {item:2319} für {skill:202} 150-225: {spell:3953}. {skill:393}: Tiere der Stufe 18-30. Häute hier {npc:2248}, {npc:2356}, {npc:2385}, {npc:2351}, Snapjaw, {npc:2384} und {npc:2354} ab (Stufe 18-30); der {skill:393}-Guide plant das ein. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 43: Get Medium Leather (Horde)
-	-- {item:2319} Medium Leather
-	["Get {item:2319} (Horde)"] = "Sammle {item:2319} (Horde)",
-	-- {item:2319} Medium Leather · {skill:202} Engineering · {spell:3953} Bronze Framework · {skill:393} Skinning · {npc:3809} Ashenvale Bear · {npc:3810} Elder Ashenvale Bear · {npc:3818} Elder Shadowhorn Stag · {npc:3823} Ghostpaw Runner · {npc:3811} Giant Ashenvale Bear · {npc:3817} Shadowhorn Stag
-	["You need 19 {item:2319} for {skill:202} 150-225: {spell:3953}. {skill:393}: beasts of level 18-30. Skin {npc:3809}, {npc:3810}, {npc:3818}, {npc:3823}, {npc:3811} and {npc:3817} here (level 18-30); the {skill:393} guide routes this. Or buy them at the Auction House."] = "Du brauchst 19 {item:2319} für {skill:202} 150-225: {spell:3953}. {skill:393}: Tiere der Stufe 18-30. Häute hier {npc:3809}, {npc:3810}, {npc:3818}, {npc:3823}, {npc:3811} und {npc:3817} ab (Stufe 18-30); der {skill:393}-Guide plant das ein. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 44: Get Wool Cloth
+	-- Step 39: Get 15 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get {item:2592}"] = "Sammle {item:2592}",
-	-- {item:2592} Wool Cloth · {skill:202} Engineering · {spell:3953} Bronze Framework
-	["You need 19 {item:2592} for {skill:202} 150-225: {spell:3953}. Humanoids of level 15-30 drop it, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:2592} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 19 {item:2592} für {skill:202} 150-225: {spell:3953}. Humanoiden der Stufe 15-30 lassen es fallen, und was du beim Leveln einsammelst, zählt mit. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten {item:2592} pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+	["Get 15 {item:2592}"] = "Besorge 15 {item:2592}",
+	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
+	["For 15 Whirring Bronze Gizmos."] = "Für 15 summende Bronzegadgets.",
 
-	-- Step 45: Get Coarse Stone (Alliance)
-	-- {item:2836} Coarse Stone
-	["Get {item:2836} (Alliance)"] = "Sammle {item:2836} (Allianz)",
-	-- {item:2836} Coarse Stone · {skill:202} Engineering · {item:6533} Aquadynamic Fish Attractor · {skill:186} Mining · {object:1732} Tin Vein · {zone:1432} Loch Modan · {zone:1440} Ashenvale · {zone:1424} Hillsbrad Foothills
-	["You need 31 {item:2836} for {skill:202} 150-225: {item:6533}. {skill:186}: {object:1732} (skill 65) in {zone:1432} (10-20), {zone:1440} (18-30) and {zone:1424} (20-30). The densest cluster of {object:1732} in {zone:1432} is marked. Or buy them at the Auction House."] = "Du brauchst 31 {item:2836} für {skill:202} 150-225: {item:6533}. {skill:186}: {object:1732} (Fertigkeit 65) in {zone:1432} (10-20), {zone:1440} (18-30) und {zone:1424} (20-30). Das dichteste Vorkommen von {object:1732} in {zone:1432} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 40: Get 30 Bronze Bars
+	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
+	["Get 30 Bronze Bars"] = "",
+	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
+	["For 15 Whirring Bronze Gizmos. The bars, not the ore."] = "",
 
-	-- Step 46: Get Coarse Stone (Horde)
-	-- {item:2836} Coarse Stone
-	["Get {item:2836} (Horde)"] = "Sammle {item:2836} (Horde)",
-	-- {item:2836} Coarse Stone · {skill:202} Engineering · {item:6533} Aquadynamic Fish Attractor · {skill:186} Mining · {object:1732} Tin Vein · {zone:1413} The Barrens · {zone:1440} Ashenvale · {zone:1424} Hillsbrad Foothills
-	["You need 31 {item:2836} for {skill:202} 150-225: {item:6533}. {skill:186}: {object:1732} (skill 65) in {zone:1413} (10-25), {zone:1440} (18-30) and {zone:1424} (20-30). The densest cluster of {object:1732} in {zone:1413} is marked. Or buy them at the Auction House."] = "Du brauchst 31 {item:2836} für {skill:202} 150-225: {item:6533}. {skill:186}: {object:1732} (Fertigkeit 65) in {zone:1413} (10-25), {zone:1440} (18-30) und {zone:1424} (20-30). Das dichteste Vorkommen von {object:1732} in {zone:1413} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 41: Learn Heavy Blasting Powder
+	["Taught at 125, earlier in the guide."] = "Du lernst das schon früher im Guide bei 125.",
 
-	-- Step 47: Get Heavy Stone (Alliance)
-	-- {item:2838} Heavy Stone
-	["Get {item:2838} (Alliance)"] = "Sammle {item:2838} (Allianz)",
-	-- {item:2838} Heavy Stone · {skill:202} Engineering · {spell:3967} Big Iron Bomb · {skill:186} Mining · {object:1735} Iron Deposit · {zone:1417} Arathi Highlands · {zone:1434} Stranglethorn Vale · {zone:1443} Desolace
-	["You need 74 {item:2838} for {skill:202} 150-225: {spell:3967}. {skill:186}: {object:1735} (skill 125) in {zone:1417} (30-40), {zone:1434} (30-45) and {zone:1443} (30-40). The densest cluster of {object:1735} in {zone:1417} is marked. Or buy them at the Auction House."] = "Du brauchst 74 {item:2838} für {skill:202} 150-225: {spell:3967}. {skill:186}: {object:1735} (Fertigkeit 125) in {zone:1417} (30-40), {zone:1434} (30-45) und {zone:1443} (30-40). Das dichteste Vorkommen von {object:1735} in {zone:1417} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 42: Craft 40 Heavy Blasting Powder · keep them for the sheep and grenades
+	-- {spell:3945} Heavy Blasting Powder
+	["Craft 40 {spell:3945} · keep them for the sheep and grenades"] = "Stelle 40 {spell:3945} her · behalte sie für die Schafe und Granaten",
+	["These give points too."] = "Auch diese geben Punkte.",
 
-	-- Step 48: Get Heavy Stone (Horde)
-	-- {item:2838} Heavy Stone
-	["Get {item:2838} (Horde)"] = "Sammle {item:2838} (Horde)",
-	-- {item:2838} Heavy Stone · {skill:202} Engineering · {spell:3967} Big Iron Bomb · {skill:186} Mining · {object:1735} Iron Deposit · {zone:1441} Thousand Needles · {zone:1417} Arathi Highlands · {zone:1434} Stranglethorn Vale
-	["You need 74 {item:2838} for {skill:202} 150-225: {spell:3967}. {skill:186}: {object:1735} (skill 125) in {zone:1441} (25-35), {zone:1417} (30-40) and {zone:1434} (30-45). The densest cluster of {object:1735} in {zone:1441} is marked. Or buy them at the Auction House."] = "Du brauchst 74 {item:2838} für {skill:202} 150-225: {spell:3967}. {skill:186}: {object:1735} (Fertigkeit 125) in {zone:1441} (25-35), {zone:1417} (30-40) und {zone:1434} (30-45). Das dichteste Vorkommen von {object:1735} in {zone:1441} ist markiert. Oder kaufe sie im Auktionshaus.",
+	-- Step 45: Craft 15 Whirring Bronze Gizmos · keep them for the sheep at 160
+	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
+	["Craft 15 Whirring Bronze Gizmos · keep them for the sheep at 160"] = "Stelle 15 summende Bronzegadgets her · behalte sie für die Schafe bei 160",
+	-- {skill:202} Engineering
+	["They take {skill:202} to about 150."] = "Sie bringen {skill:202} auf etwa 150.",
 
-	-- Step 49: Get Bronze Bar
-	-- {item:2841} Bronze Bar · {skill:202} Engineering · {item:6533} Aquadynamic Fish Attractor · {spell:3953} Bronze Framework · {skill:186} Mining · {item:2840} Copper Bar · {item:3576} Tin Bar
-	["You need 100 {item:2841} for {skill:202} 150-225: {item:6533} and {spell:3953}. {skill:186}: smelt {item:2840} and {item:3576}. Or buy them at the Auction House."] = "Du brauchst 100 {item:2841} für {skill:202} 150-225: {item:6533} und {spell:3953}. {skill:186}: schmelze {item:2840} und {item:3576}. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 50: Get Silver Bar
-	-- {item:2842} Silver Bar · {skill:202} Engineering · {spell:3967} Big Iron Bomb · {skill:186} Mining · {item:2775} Silver Ore
-	["You need 6 {item:2842} for {skill:202} 150-225: {spell:3967}. {skill:186}: smelt {item:2775}. Or buy them at the Auction House."] = "Du brauchst 6 {item:2842} für {skill:202} 150-225: {spell:3967}. {skill:186}: schmelze {item:2775}. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 51: Get Iron Bar (Alliance)
-	-- {item:3575} Iron Bar
-	["Get {item:3575} (Alliance)"] = "Sammle {item:3575} (Allianz)",
-	-- {item:3575} Iron Bar · {skill:202} Engineering · {spell:3967} Big Iron Bomb · {object:1735} Iron Deposit · {skill:186} Mining · {item:2772} Iron Ore · {zone:1417} Arathi Highlands
-	["You need 81 {item:3575} for {skill:202} 150-225: {spell:3967}. Mine {object:1735} ({skill:186} 125) for {item:2772} and smelt it at a forge ({skill:186} 125). The densest cluster of {object:1735} in {zone:1417} is marked. Or buy them at the Auction House."] = "Du brauchst 81 {item:3575} für {skill:202} 150-225: {spell:3967}. Baue {object:1735} ({skill:186} 125) für {item:2772} ab und schmelze es an einem Amboss ({skill:186} 125). Das dichteste Vorkommen von {object:1735} in {zone:1417} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 52: Get Iron Bar (Horde)
-	-- {item:3575} Iron Bar
-	["Get {item:3575} (Horde)"] = "Sammle {item:3575} (Horde)",
-	-- {item:3575} Iron Bar · {skill:202} Engineering · {spell:3967} Big Iron Bomb · {object:1735} Iron Deposit · {skill:186} Mining · {item:2772} Iron Ore · {zone:1441} Thousand Needles
-	["You need 81 {item:3575} for {skill:202} 150-225: {spell:3967}. Mine {object:1735} ({skill:186} 125) for {item:2772} and smelt it at a forge ({skill:186} 125). The densest cluster of {object:1735} in {zone:1441} is marked. Or buy them at the Auction House."] = "Du brauchst 81 {item:3575} für {skill:202} 150-225: {spell:3967}. Baue {object:1735} ({skill:186} 125) für {item:2772} ab und schmelze es an einem Amboss ({skill:186} 125). Das dichteste Vorkommen von {object:1735} in {zone:1441} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 53: Get Mithril Bar (Alliance)
-	-- {item:3860} Mithril Bar
-	["Get {item:3860} (Alliance)"] = "Sammle {item:3860} (Allianz)",
-	-- {item:3860} Mithril Bar · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {object:2040} Mithril Deposit · {skill:186} Mining · {item:3858} Mithril Ore · {zone:1434} Stranglethorn Vale
-	["You need 19 {item:3860} for {skill:202} 150-225: {item:10512}. Mine {object:2040} ({skill:186} 175) for {item:3858} and smelt it at a forge ({skill:186} 175). The densest cluster of {object:2040} in {zone:1434} is marked. Or buy them at the Auction House."] = "Du brauchst 19 {item:3860} für {skill:202} 150-225: {item:10512}. Baue {object:2040} ({skill:186} 175) für {item:3858} ab und schmelze es an einem Amboss ({skill:186} 175). Das dichteste Vorkommen von {object:2040} in {zone:1434} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 54: Get Mithril Bar (Horde)
-	-- {item:3860} Mithril Bar
-	["Get {item:3860} (Horde)"] = "Sammle {item:3860} (Horde)",
-	-- {item:3860} Mithril Bar · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {object:2040} Mithril Deposit · {skill:186} Mining · {item:3858} Mithril Ore · {zone:1443} Desolace
-	["You need 19 {item:3860} for {skill:202} 150-225: {item:10512}. Mine {object:2040} ({skill:186} 175) for {item:3858} and smelt it at a forge ({skill:186} 175). The densest cluster of {object:2040} in {zone:1443} is marked. Or buy them at the Auction House."] = "Du brauchst 19 {item:3860} für {skill:202} 150-225: {item:10512}. Baue {object:2040} ({skill:186} 175) für {item:3858} ab und schmelze es an einem Amboss ({skill:186} 175). Das dichteste Vorkommen von {object:2040} in {zone:1443} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 55: Get Solid Stone (Alliance)
-	-- {item:7912} Solid Stone
-	["Get {item:7912} (Alliance)"] = "Sammle {item:7912} (Allianz)",
-	-- {item:7912} Solid Stone · {skill:202} Engineering · {item:10505} Solid Blasting Powder · {skill:186} Mining · {object:2040} Mithril Deposit · {zone:1434} Stranglethorn Vale · {zone:1425} The Hinterlands · {zone:1444} Feralas
-	["You need 62 {item:7912} for {skill:202} 150-225: {item:10505}. {skill:186}: {object:2040} (skill 175) in {zone:1434} (30-45), {zone:1425} (40-50) and {zone:1444} (40-50). The densest cluster of {object:2040} in {zone:1434} is marked. Or buy them at the Auction House."] = "Du brauchst 62 {item:7912} für {skill:202} 150-225: {item:10505}. {skill:186}: {object:2040} (Fertigkeit 175) in {zone:1434} (30-45), {zone:1425} (40-50) und {zone:1444} (40-50). Das dichteste Vorkommen von {object:2040} in {zone:1434} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 56: Get Solid Stone (Horde)
-	-- {item:7912} Solid Stone
-	["Get {item:7912} (Horde)"] = "Sammle {item:7912} (Horde)",
-	-- {item:7912} Solid Stone · {skill:202} Engineering · {item:10505} Solid Blasting Powder · {skill:186} Mining · {object:2040} Mithril Deposit · {zone:1443} Desolace · {zone:1425} The Hinterlands · {zone:1444} Feralas
-	["You need 62 {item:7912} for {skill:202} 150-225: {item:10505}. {skill:186}: {object:2040} (skill 175) in {zone:1443} (30-40), {zone:1425} (40-50) and {zone:1444} (40-50). The densest cluster of {object:2040} in {zone:1443} is marked. Or buy them at the Auction House."] = "Du brauchst 62 {item:7912} für {skill:202} 150-225: {item:10505}. {skill:186}: {object:2040} (Fertigkeit 175) in {zone:1443} (30-40), {zone:1425} (40-50) und {zone:1444} (40-50). Das dichteste Vorkommen von {object:2040} in {zone:1443} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 57: Aquadynamic Fish Attractor to 166
-	-- {item:6533} Aquadynamic Fish Attractor
-	["{item:6533} to 166"] = "{item:6533} bis 166",
-	-- {item:6533} Aquadynamic Fish Attractor · {item:2841} Bronze Bar · {item:6530} Nightcrawlers · {spell:3929} Coarse Blasting Powder
-	["{item:6533} is yellow at 150 (yellow 150, green 160, grey 170): about 31 crafts to 166. Each takes 2 {item:2841}, 1 {item:6530} and 1 {spell:3929} and makes 3. Make the 31 {spell:3929} first. {item:6530} come from trade and fishing suppliers; the attractors sell to fishermen. If you got here without learning {spell:3929}, learn it now: an earlier step teaches it."] = "{item:6533} ist bei Level 150 gelb (gelb 150, grün 160, grau 170): etwa 31 Künste bis 166. Jedes nimmt 2 {item:2841}, 1 {item:6530} und 1 {spell:3929} und liefert 3. Mache zuerst die 31 {spell:3929}. {item:6530} kommen von Handels- und Fischerei-Lieferanten; die Lockmittel verkaufen an Fischfänger. Falls du hier noch {spell:3929} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
-
-	-- Step 58: Bronze Framework to 175
-	-- {spell:3953} Bronze Framework
-	["{spell:3953} to 175"] = "{spell:3953} bis 175",
-	-- {spell:3953} Bronze Framework · {item:2841} Bronze Bar · {item:2319} Medium Leather · {item:2592} Wool Cloth
+	-- Step 46: Get 15 Medium Leather
+	-- {item:2319} Medium Leather
+	["Get 15 {item:2319}"] = "Besorge 15 {item:2319}",
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["{spell:3953} is yellow at 166 (yellow 145, green 170, grey 195): about 19 crafts to 175. Each takes 2 {item:2841}, 1 {item:2319} and 1 {item:2592}. Bronze Frameworks are parts for later gadgets; the extras sell to vendors."] = "{spell:3953} ist bei 166 gelb (gelb 145, grün 170, grau 195): etwa 19 Herstellungen bis 175. Jede benötigt 2 {item:2841}, 1 {item:2319} und 1 {item:2592}. Bronzegerüste sind Teile für spätere Gadgets; die überzähligen verkaufst du an Händler.",
+	["For 15 Bronze Frameworks."] = "Für 15 Bronzegestelle.",
 
-	-- Step 59: Engineering recipes at 175
+	-- Step 48: Get 30 Bronze Bars
+	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
+	["For 15 Bronze Frameworks. The bars, not the ore."] = "",
+
+	-- Step 49: Train Expert Engineering
 	-- {skill:202} Engineering
-	["{skill:202} recipes at 175"] = "Rezepte für {skill:202} bei 175",
-	-- {skill:202} Engineering · {spell:12585} Solid Blasting Powder
-	["Back to an {skill:202} trainer: {spell:12585} (from 175)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:12585} (ab 175).",
+	["Train Expert {skill:202}"] = "Ausbildung zum Experten: {skill:202}",
 
-	-- Step 60: Solid Blasting Powder to 191
+	-- Step 50: Learn Bronze Framework
+	-- {spell:3953} Bronze Framework
+	["Learn {spell:3953}"] = "Lerne {spell:3953}",
+
+	-- Step 51: Learn Explosive Sheep
+	-- {spell:3955} Explosive Sheep
+	["Learn {spell:3955}"] = "Lerne {spell:3955}",
+	["For 160-175: taught now, saving a trip."] = "Für 160–175: Wenn du es jetzt lernst, sparst du einen Weg.",
+
+	-- Step 52: Craft 15 Bronze Frameworks · keep them for the sheep next
+	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
+	["Craft 15 Bronze Frameworks · keep them for the sheep next"] = "Stelle 15 Bronzegerüste her · behalte sie für die Schafe danach",
+	-- {skill:202} Engineering
+	["They take {skill:202} to about 160."] = "Sie bringen {skill:202} auf etwa 160.",
+
+	-- Step 53: Get 30 Wool Cloth
+	-- {item:2592} Wool Cloth
+	["Get 30 {item:2592}"] = "Besorge 30 {item:2592}",
+	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
+	["For 15 Explosive Sheeps."] = "Für 15 Explosive Schafe.",
+
+	-- Step 54: Learn Explosive Sheep
+	["Taught at 150, earlier in the guide."] = "Du lernst das schon früher im Guide bei 150.",
+
+	-- Step 56: Craft 15 Explosive Sheeps until 175
+	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
+	["Craft 15 Explosive Sheeps until 175"] = "Stelle 15 Explosive Schafe her, bis 175",
+	-- {quest:3526} Goblin Engineering
+	["{quest:3526} at 200 asks for 5 of these."] = "{quest:3526} verlangt bei 200 fünf davon.",
+
+	-- Step 57: Get 122 Solid Stone
+	-- {item:7912} Solid Stone
+	["Get 122 {item:7912}"] = "",
 	-- {item:10505} Solid Blasting Powder
-	["{item:10505} to 191"] = "{item:10505} bis 191",
-	-- {item:10505} Solid Blasting Powder · {item:7912} Solid Stone
-	-- plural, as words: Mithril Deposits = {object:2040} Mithril Deposit
-	["{item:10505} is yellow at 175 (yellow 175, green 185, grey 195): about 31 crafts to 191. Each takes 2 {item:7912}. Two {item:7912} a craft (Mithril Deposits). Make plenty: the triggers, slugs and Gyro-Shot all use it."] = "{item:10505} ist bei 175 gelb (gelb 175, grün 185, grau 195): etwa 31 Herstellungen bis 191. Jede benötigt 2 {item:7912}. Zwei {item:7912} pro Herstellung (Mithrilvorkommen). Stell reichlich her: Die Abzüge, die Geschosse und das Gyro-Shot brauchen es alle.",
+	["For 61 {item:10505}."] = "Für 61 {item:10505}.",
 
-	-- Step 61: Engineering recipes at 191
+	-- Step 58: Learn Solid Blasting Powder
+	-- {spell:12585} Solid Blasting Powder
+	["Learn {spell:12585}"] = "Lerne {spell:12585}",
+
+	-- Step 59: Learn Gyromatic Micro-Adjustor
+	-- {spell:12590} Gyromatic Micro-Adjustor
+	["Learn {spell:12590}"] = "Lerne {spell:12590}",
+	["For 193-194: taught now, saving a trip."] = "Für 193–194: Wenn du es jetzt lernst, sparst du einen Weg.",
+
+	-- Step 60: Learn Iron Grenade
+	-- {spell:3962} Iron Grenade
+	["Learn {spell:3962}"] = "Lerne {spell:3962}",
+	["For 194-195: taught now, saving a trip."] = "Für 194–195: Wenn du es jetzt lernst, sparst du einen Weg.",
+
+	-- Step 61: Craft 61 Solid Blasting Powder · keep them for the triggers and bombs
+	-- {item:10505} Solid Blasting Powder
+	["Craft 61 {item:10505} · keep them for the triggers and bombs"] = "Stelle 61 {item:10505} her · behalte sie für die Zünder und Bomben",
 	-- {skill:202} Engineering
-	["{skill:202} recipes at 191"] = "{skill:202}-Rezepte bei 191",
-	-- {skill:202} Engineering · {spell:3967} Big Iron Bomb
-	["Back to an {skill:202} trainer: {spell:3967} (from 190)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3967} (ab 190).",
+	["They take {skill:202} to about 193."] = "Sie bringen {skill:202} auf etwa 193.",
 
-	-- Step 62: Big Iron Bomb to 210
-	-- {spell:3967} Big Iron Bomb
-	["{spell:3967} to 210"] = "{spell:3967} bis 210",
-	-- {spell:3967} Big Iron Bomb · {item:3575} Iron Bar · {spell:3945} Heavy Blasting Powder · {spell:3973} Silver Contact · {item:2842} Silver Bar · {item:2838} Heavy Stone · {npc:5174} Springspindle Fizzlegear · {zone:1455} Ironforge · {npc:5518} Lilliam Sparkspindle · {zone:1453} Stormwind City · {npc:4586} Graham Van Talen · {zone:1458} Undercity · {area:392} Ratchet · {spell:20220} Gnomish Engineering · {npc:7944} Tinkmaster Overspark · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay · {item:4407} Accurate Scope · {npc:8126} Nixx Sprocketspring · {area:976} Gadgetzan · {item:10507} Solid Dynamite · {npc:2675} Explosive Sheep
-	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact · Mithril Tubes = {item:10559} Mithril Tube · Big Iron Bombs = {spell:3967} Big Iron Bomb
-	["{spell:3967} is yellow at 191 (yellow 190, green 210, grey 230): about 27 crafts to 210. Each takes 3 {item:3575}, 3 {spell:3945} and 1 {spell:3973} and makes 2. Make the 74 {spell:3945} and 30 {spell:3973} (6 crafts) first. Use the 7 {spell:3945} you made earlier; the counts above leave them out. A {item:2842} makes five Silver Contacts (grey by now: no points, but no trip to a vendor either); the {spell:3945} comes from {item:2838}. Each craft makes two bombs. Specialisation (optional): at 200 and character level 30, {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) or Tinkerwiz ({area:392}) sends you to {spell:20220} ({npc:7944}, {zone:1455}, or {npc:7406}, {area:35}: 6 Mithril Tubes, an {item:4407} and 2 Advanced Target Dummies) or Goblin Engineering ({npc:8126}, {area:976}: 20 Big Iron Bombs, 20 {item:10507} and 5 {npc:2675}). The {item:4407} schematic now binds when picked up, but the quest takes a scope someone else made. The membership card lasts 14 days of play; renewing it costs 2g. You can take only one; neither is needed for 300, and the beta never tested them (it stopped at level 30). Needs an anvil nearby. If you got here without learning {spell:3945} and {spell:3973}, learn them now: an earlier step teaches them."] = "{spell:3967} ist bei Level 191 gelb (gelb 190, grün 210, grau 230): etwa 27 Künste bis 210. Jedes nimmt 3 {item:3575}, 3 {spell:3945} und 1 {spell:3973} und liefert 2. Mache zuerst die 74 {spell:3945} und 30 {spell:3973} (6 Künste). Nutze die 7 {spell:3945}, die du vorher hergestellt hast; die obigen Zählungen lassen sie entfallen. Ein {item:2842} ergibt fünf Silberkontakte (grau jetzt: keine Punkte, aber auch kein Strafreisekostenkonto). Das {spell:3945} kommt von {item:2838}. Jeder Kunst liefern zwei Bomben. Spezialisierung (optional): bei 200 Charakterebene nimmt {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) oder Tinkerwiz ({area:392}) dich zu {spell:20220} ({npc:7944}, {zone:1455}, oder {npc:7406}, {area:35}: 6 Mithril-Rohre, ein {item:4407} und 2 Advanced-Ziel-Dummys) oder Goblin-Ingenieurswesen ({npc:8126}, {area:976}: 20 Big-Iron-Bomben, 20 {item:10507} und 5 {npc:2675}) ab. Das {item:4407}-Skript bindet jetzt, sobald es aufgehoben wird, aber der Quest nimmt ein Scope eines anderen her. Die Mitgliederkarte hält 14 Spieldage; die Verlängerung kostet 2 Golds. Du kannst nur einen nehmen; keiner ist für 300 nötig, und die Beta hat sie nie getestet (es stoppte auf Level 30). Benötigt eine Amboss in der Nähe. Falls du hier noch {spell:3945} und {spell:3973} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
+	-- Step 62: Buy 4 Coal
+	["Buy 4 Coal"] = "Kaufe 4 Kohle",
+	-- {item:3859} Steel Bar
+	["Smelting {item:3859} takes 1 Coal a bar."] = "Zum Schmelzen von {item:3859} brauchst du 1 Kohle je Barren.",
 
-	-- Step 63: Engineering recipes at 210
+	-- Step 63: Get 4 Steel Bars
+	-- plural, as words: Steel Bars = {item:3859} Steel Bar
+	["Get 4 Steel Bars"] = "",
+	-- {item:10498} Gyromatic Micro-Adjustor
+	["For 1 {item:10498}. The bars, not the ore."] = "",
+
+	-- Step 64: Learn Gyromatic Micro-Adjustor
+	["Taught at 175, earlier in the guide."] = "Wird bei 175 beigebracht, weiter vorne im Guide.",
+
+	-- Step 66: Craft 1 Gyromatic Micro-Adjustor until 194
+	-- {item:10498} Gyromatic Micro-Adjustor
+	["Craft 1 {item:10498} until 194"] = "Stelle 1 {item:10498} her, bis 194",
 	-- {skill:202} Engineering
-	["{skill:202} recipes at 210"] = "Rezepte für {skill:202} bei 210",
-	-- {skill:202} Engineering · {spell:12596} Hi-Impact Mithril Slugs
-	["Back to an {skill:202} trainer: {spell:12596} (from 210)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:12596} (ab 210).",
+	["A tool: some {skill:202} recipes need it in your bags."] = "Ein Werkzeug: Manche Rezepte aus {skill:202} brauchen es in deinen Taschen.",
 
-	-- Step 64: Hi-Impact Mithril Slugs to 225
-	-- {item:10512} Hi-Impact Mithril Slugs
-	["{item:10512} to 225"] = "{item:10512} bis 225",
-	-- {item:10512} Hi-Impact Mithril Slugs · {item:3860} Mithril Bar · {item:10505} Solid Blasting Powder · {skill:202} Engineering
-	["{item:10512} is yellow at 210 (yellow 210, green 230, grey 250): about 19 crafts to 225. Each takes 1 {item:3860} and 1 {item:10505} and makes 200. Use the 19 {item:10505} you made earlier; the counts above leave them out. One {item:3860} and one {item:10505} a craft; hunters buy the slugs. Needs an anvil nearby. {skill:202} 225 is a Legacy System milestone."] = "{item:10512} ist bei 210 gelb (gelb 210, grün 230, grau 250): etwa 19 Herstellungen bis 225. Jede benötigt 1 {item:3860} und 1 {item:10505} und ergibt 200. Nutz die 19 {item:10505}, die du früher hergestellt hast; die Zahlen oben lassen sie weg. Ein {item:3860} und ein {item:10505} pro Herstellung; Jäger kaufen die Geschosse. Braucht einen Amboss in der Nähe. {skill:202} 225 ist ein Meilenstein des Vermächtnissystems.",
+	-- Step 67: Get 3 Iron Bars
+	-- plural, as words: Iron Bars = {item:3575} Iron Bar
+	["Get 3 Iron Bars"] = "",
+	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
+	["For 3 Iron Grenades. The bars, not the ore."] = "",
 
-	-- Step 65: Artisan Engineering
-	-- {skill:202} Engineering
-	["Artisan {skill:202}"] = "{skill:202} (Fachmann)",
-	-- {skill:202} Engineering · {npc:8736} Buzzek Bracketswing · {zone:1446} Tanaris · {item:3860} Mithril Bar · {item:7912} Solid Stone · {item:12359} Thorium Bar · {item:14047} Runecloth
-	["Artisan raises the cap from 225 to 300 for 4g 50s (Classic's price; Forever's is not in the data); it needs {skill:202} 200 and character level 35, so you can take it on any visit from 200. Only a few trainers teach it: Alliance {npc:8736} ({zone:1446}); Horde {npc:8736} ({zone:1446}). The arrow picks the nearest of your faction. 225-300 takes about 2g 80s of recipes, plus 118 {item:3860}, 212 {item:7912}, 156 {item:12359} and 24 {item:14047} to gather or buy."] = "Die Meisterstufe erhöht das Limit von 225 auf 300 für 4g 50s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 200 und Charakterstufe 35, du kannst sie also bei jedem Besuch ab 200 nehmen. Nur wenige Lehrer bringen sie bei: Allianz {npc:8736} ({zone:1446}); Horde {npc:8736} ({zone:1446}). Der Pfeil wählt den nächsten deiner Fraktion. 225-300 kostet etwa 2g 80s an Rezepten, dazu 118 {item:3860}, 212 {item:7912}, 156 {item:12359} und 24 {item:14047} zum Sammeln oder Kaufen.",
+	-- Step 68: Get 3 Silk Cloth
+	-- {item:4306} Silk Cloth
+	["Get 3 {item:4306}"] = "Besorge 3 {item:4306}",
+	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
+	["For 3 Iron Grenades."] = "Für 3 Eisengranaten.",
 
-	-- Step 66: Schematic: Thorium Widget
-	-- {item:16042} Schematic: Thorium Widget · {item:15994} Thorium Widget · {skill:202} Engineering · {npc:5175} Gearcutter Cogspinner · {zone:1455} Ironforge · {npc:3413} Sovik · {zone:1454} Orgrimmar
-	["{item:16042} teaches {item:15994} ({skill:202} 260) for 1g 20s. Sold by Alliance: {npc:5175} ({zone:1455}), limited stock; Horde: {npc:3413} ({zone:1454}), limited stock. Its sellers keep one or two in stock that come back some time after a sale; the Auction House often has it too."] = "{item:16042} bringt dir {item:15994} ({skill:202} 260) für 1g 20s bei. Verkauft von Allianz: {npc:5175} ({zone:1455}), begrenzter Vorrat; Horde: {npc:3413} ({zone:1454}), begrenzter Vorrat. Die Händler haben ein oder zwei auf Lager, die einige Zeit nach einem Verkauf wiederkommen; auch das Auktionshaus hat es oft.",
+	-- Step 71: Craft 3 Iron Grenades until 195
+	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
+	["Craft 3 Iron Grenades until 195"] = "Stelle 3 Eisengranaten her, bis 195",
 
-	-- Step 67: Schematic: Thorium Tube
-	-- {item:16047} Schematic: Thorium Tube · {item:16000} Thorium Tube · {skill:202} Engineering · {npc:260565} Kor'gar · {zone:2548} Riverglades · {npc:11185} Xizzer Fizzbolt · {zone:1452} Winterspring
-	["{item:16047} teaches {item:16000} ({skill:202} 275) for 1g 60s. Sold by {npc:260565} ({zone:2548}) and {npc:11185} ({zone:1452}), limited stock."] = "{item:16047} bringt dir {item:16000} ({skill:202} 275) für 1g 60s bei. Verkauft von {npc:260565} ({zone:2548}) und {npc:11185} ({zone:1452}), begrenzter Vorrat.",
-
-	-- Step 68: Get Mithril Bar (Alliance)
-	-- {item:3860} Mithril Bar · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {object:2040} Mithril Deposit · {skill:186} Mining · {item:3858} Mithril Ore · {zone:1425} The Hinterlands
-	["You need 118 {item:3860} for {skill:202} 225-300: {item:10512} and {item:10513}. Mine {object:2040} ({skill:186} 175) for {item:3858} and smelt it at a forge ({skill:186} 175). The densest cluster of {object:2040} in {zone:1425} is marked. Or buy them at the Auction House."] = "Du brauchst 118 {item:3860} für {skill:202} 225-300: {item:10512} und {item:10513}. Baue {object:2040} ({skill:186} 175) für {item:3858} ab und schmelze es an einem Amboss ({skill:186} 175). Das dichteste Vorkommen von {object:2040} in {zone:1425} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 69: Get Mithril Bar (Horde)
-	-- {item:3860} Mithril Bar · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {object:2040} Mithril Deposit · {skill:186} Mining · {item:3858} Mithril Ore · {zone:1443} Desolace
-	["You need 118 {item:3860} for {skill:202} 225-300: {item:10512} and {item:10513}. Mine {object:2040} ({skill:186} 175) for {item:3858} and smelt it at a forge ({skill:186} 175). The densest cluster of {object:2040} in {zone:1443} is marked. Or buy them at the Auction House."] = "Du brauchst 118 {item:3860} für {skill:202} 225-300: {item:10512} und {item:10513}. Baue {object:2040} ({skill:186} 175) für {item:3858} ab und schmelze es an einem Amboss ({skill:186} 175). Das dichteste Vorkommen von {object:2040} in {zone:1443} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 70: Get Solid Stone (Alliance)
-	-- {item:7912} Solid Stone · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {skill:186} Mining · {object:2040} Mithril Deposit · {zone:1425} The Hinterlands · {zone:1444} Feralas · {zone:1447} Azshara
-	["You need 212 {item:7912} for {skill:202} 225-300: {item:10512} and {item:10513}. {skill:186}: {object:2040} (skill 175) in {zone:1425} (40-50), {zone:1444} (40-50) and {zone:1447} (45-55). The densest cluster of {object:2040} in {zone:1425} is marked. Or buy them at the Auction House."] = "Du brauchst 212 {item:7912} für {skill:202} 225-300: {item:10512} und {item:10513}. {skill:186}: {object:2040} (Fertigkeit 175) in {zone:1425} (40-50), {zone:1444} (40-50) und {zone:1447} (45-55). Das dichteste Vorkommen von {object:2040} in {zone:1425} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 71: Get Solid Stone (Horde)
-	-- {item:7912} Solid Stone · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {skill:186} Mining · {object:2040} Mithril Deposit · {zone:1443} Desolace · {zone:1425} The Hinterlands · {zone:1444} Feralas
-	["You need 212 {item:7912} for {skill:202} 225-300: {item:10512} and {item:10513}. {skill:186}: {object:2040} (skill 175) in {zone:1443} (30-40), {zone:1425} (40-50) and {zone:1444} (40-50). The densest cluster of {object:2040} in {zone:1443} is marked. Or buy them at the Auction House."] = "Du brauchst 212 {item:7912} für {skill:202} 225-300: {item:10512} und {item:10513}. {skill:186}: {object:2040} (Fertigkeit 175) in {zone:1443} (30-40), {zone:1425} (40-50) und {zone:1444} (40-50). Das dichteste Vorkommen von {object:2040} in {zone:1443} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 72: Get Thorium Bar (Alliance)
-	-- {item:12359} Thorium Bar
-	["Get {item:12359} (Alliance)"] = "Sammle {item:12359} (Allianz)",
-	-- {item:12359} Thorium Bar · {skill:202} Engineering · {item:15994} Thorium Widget · {item:16000} Thorium Tube · {object:324} Small Thorium Vein · {skill:186} Mining · {item:10620} Thorium Ore · {zone:1419} Blasted Lands
-	["You need 156 {item:12359} for {skill:202} 225-300: {item:15994} and {item:16000}. Mine {object:324} ({skill:186} 245) for {item:10620} and smelt it at a forge ({skill:186} 250). The densest cluster of {object:324} in {zone:1419} is marked. Or buy them at the Auction House."] = "Du brauchst 156 {item:12359} für {skill:202} 225-300: {item:15994} und {item:16000}. Baue {object:324} ({skill:186} 245) für {item:10620} ab und schmelze es an einem Amboss ({skill:186} 250). Das dichteste Vorkommen von {object:324} in {zone:1419} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 73: Get Thorium Bar (Horde)
-	-- {item:12359} Thorium Bar
-	["Get {item:12359} (Horde)"] = "Sammle {item:12359} (Horde)",
-	-- {item:12359} Thorium Bar · {skill:202} Engineering · {item:15994} Thorium Widget · {item:16000} Thorium Tube · {object:324} Small Thorium Vein · {skill:186} Mining · {item:10620} Thorium Ore · {zone:1448} Felwood
-	["You need 156 {item:12359} for {skill:202} 225-300: {item:15994} and {item:16000}. Mine {object:324} ({skill:186} 245) for {item:10620} and smelt it at a forge ({skill:186} 250). The densest cluster of {object:324} in {zone:1448} is marked. Or buy them at the Auction House."] = "Du brauchst 156 {item:12359} für {skill:202} 225-300: {item:15994} und {item:16000}. Baue {object:324} ({skill:186} 245) für {item:10620} ab und schmelze es an einem Amboss ({skill:186} 250). Das dichteste Vorkommen von {object:324} in {zone:1448} ist markiert. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 74: Get Runecloth
-	-- {item:14047} Runecloth
-	["Get {item:14047}"] = "Sammle {item:14047}",
-	-- {item:14047} Runecloth · {skill:202} Engineering · {item:15994} Thorium Widget
-	["You need 24 {item:14047} for {skill:202} 225-300: {item:15994}. Humanoids of level 45-60 drop it, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:14047} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 24 {item:14047} für {skill:202} 225-300: {item:15994}. Humanoiden der Stufe 45-60 lassen es fallen, und was du beim Leveln einsammelst, zählt mit. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten {item:14047} pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
-
-	-- Step 75: Hi-Impact Mithril Slugs to 245
-	-- {item:10512} Hi-Impact Mithril Slugs
-	["{item:10512} to 245"] = "{item:10512} bis 245",
-	-- {item:10512} Hi-Impact Mithril Slugs · {item:3860} Mithril Bar · {item:10505} Solid Blasting Powder
-	["{item:10512} is yellow at 225 (yellow 210, green 230, grey 250): about 62 crafts to 245. Each takes 1 {item:3860} and 1 {item:10505} and makes 200. Make the 50 {item:10505} first. Use the 12 {item:10505} you made earlier; the counts above leave them out. One {item:3860} and one {item:10505} a craft; hunters buy the slugs. Needs an anvil nearby. If you got here without learning {item:10505} and {item:10512}, learn them now: an earlier step teaches them."] = "{item:10512} ist bei Level 225 gelb (gelb 210, grün 230, grau 250): etwa 62 Künste bis 245. Jedes nimmt 1 {item:3860} und 1 {item:10505} und liefert 200. Mache zuerst die 50 {item:10505}. Nutze die 12 {item:10505}, die du vorher hergestellt hast; die obigen Zählungen lassen sie entfallen. Ein {item:3860} und ein {item:10505} pro Kunst; Jäger kaufen die Kugeln. Benötigt eine Amboss in der Nähe. Falls du hier noch {item:10505} und {item:10512} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
-
-	-- Step 76: Engineering recipes at 245
-	-- {skill:202} Engineering
-	["{skill:202} recipes at 245"] = "Rezepte für {skill:202} bei 245",
-	-- {skill:202} Engineering · {spell:12621} Mithril Gyro-Shot
-	["Back to an {skill:202} trainer: {spell:12621} (from 245)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:12621} (ab 245).",
-
-	-- Step 77: Mithril Gyro-Shot to 265
-	-- {item:10513} Mithril Gyro-Shot
-	["{item:10513} to 265"] = "{item:10513} bis 265",
-	-- {item:10513} Mithril Gyro-Shot · {item:3860} Mithril Bar · {item:10505} Solid Blasting Powder
+	-- Step 72: Get 18 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["{item:10513} is yellow at 245 (yellow 245, green 265, grey 285): about 28 crafts to 265. Each takes 2 {item:3860} and 2 {item:10505} and makes 200. Make the 56 {item:10505} first. Two Mithril Bars and two {item:10505} a craft. Needs an anvil nearby. If you got here without learning {item:10505}, learn it now: an earlier step teaches it."] = "{item:10513} ist bei Level 245 gelb (gelb 245, grün 265, grau 285): etwa 28 Künste bis 265. Jedes nimmt 2 {item:3860} und 2 {item:10505} und liefert 200. Mache zuerst die 56 {item:10505}. Zwei Mithril-Barren und zwei {item:10505} pro Kunst. Benötigt eine Amboss in der Nähe. Falls du hier noch {item:10505} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
+	["Get 18 Mithril Bars"] = "Besorge 18 Mithrilbarren",
+	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
+	["For 6 Mithril Tubes. The bars, not the ore."] = "",
 
-	-- Step 78: Thorium Widget to 287
+	-- Step 73: Learn Mithril Tube
+	-- {spell:12589} Mithril Tube
+	["Learn {spell:12589}"] = "Lerne {spell:12589}",
+
+	-- Step 75: Craft 6 Mithril Tubes until 200
+	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
+	["Craft 6 Mithril Tubes until 200"] = "Stelle 6 Mithrilrohre her, bis 200",
+	-- {spell:20220} Gnomish Engineering
+	["{spell:20220} at 200 asks for 6 of these."] = "Bei 200 verlangt {spell:20220} 6 davon.",
+
+	-- Step 76: Choose your specialisation
+	["Choose your specialisation"] = "Wähle deine Spezialisierung",
+	-- {area:976} Gadgetzan
+	["Gadgets, {area:976} teleporter"] = "Gadgets, Teleporter nach {area:976}",
+	-- {area:2255} Everlook
+	["Bombs, {area:2255} teleporter"] = "Bomben, Teleporter in {area:2255}",
+	["Not now"] = "Noch nicht",
+	-- {skill:202} Engineering
+	["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:202} zu verlernen setzt es zurück.",
+
+	-- Step 77: Reach level 30
+	["Reach level 30"] = "Erreiche Stufe 30",
+	["The quests ask for level 30."] = "Die Quests verlangen Stufe 30.",
+
+	-- Step 78: Accept Gnome Engineering
+	-- {quest:3632} Gnome Engineering
+	["Accept {quest:3632}"] = "Nimm {quest:3632} an",
+
+	-- Step 79: Hand in Gnome Engineering
+	-- {quest:3632} Gnome Engineering
+	["Hand in {quest:3632}"] = "Gib {quest:3632} ab",
+
+	-- Step 80: Accept The Pledge of Secrecy
+	-- {quest:3640} The Pledge of Secrecy
+	["Accept {quest:3640}"] = "Nimm {quest:3640} an",
+
+	-- Step 81: Use Overspark's Pledge of Secrecy
+	-- {item:10793} Overspark's Pledge of Secrecy
+	["Use {item:10793}"] = "Benutze {item:10793}",
+
+	-- Step 82: Hand in The Pledge of Secrecy
+	-- {quest:3640} The Pledge of Secrecy
+	["Hand in {quest:3640}"] = "Gib {quest:3640} ab",
+
+	-- Step 83: Accept Show Your Work
+	-- {quest:3641} Show Your Work
+	["Accept {quest:3641}"] = "Nimm {quest:3641} an",
+
+	-- Step 84: Accept Gnome Engineering
+	-- {quest:3637} Gnome Engineering
+	["Accept {quest:3637}"] = "Nimm {quest:3637} an",
+
+	-- Step 85: Hand in Gnome Engineering
+	-- {quest:3637} Gnome Engineering
+	["Hand in {quest:3637}"] = "Gib {quest:3637} ab",
+
+	-- Step 86: Accept The Pledge of Secrecy
+	-- {quest:3642} The Pledge of Secrecy
+	["Accept {quest:3642}"] = "Nimm {quest:3642} an",
+
+	-- Step 87: Use Oglethorpe's Pledge of Secrecy
+	-- {item:10794} Oglethorpe's Pledge of Secrecy
+	["Use {item:10794}"] = "Benutze {item:10794}",
+
+	-- Step 88: Hand in The Pledge of Secrecy
+	-- {quest:3642} The Pledge of Secrecy
+	["Hand in {quest:3642}"] = "Gib {quest:3642} ab",
+
+	-- Step 89: Accept Show Your Work
+	-- {quest:3643} Show Your Work
+	["Accept {quest:3643}"] = "Nimm {quest:3643} an",
+
+	-- Step 90: Get 18 Mithril Bars
+	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
+	["For 6 Mithril Tubes."] = "Für 6 Mithrilrohre.",
+
+	-- Step 93: Craft 6 Mithril Tubes
+	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
+	["Craft 6 Mithril Tubes"] = "Stelle 6 Mithrilrohre her",
+
+	-- Step 94: Get 6 Bronze Bars
+	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
+	["Get 6 Bronze Bars"] = "Besorge 6 Bronzebarren",
+	-- {spell:3938} Bronze Tube
+	["For 1 {spell:3938}."] = "Für 1 {spell:3938}.",
+
+	-- Step 95: Get 1 Weak Flux
+	-- {item:2880} Weak Flux
+	["Get 1 {item:2880}"] = "Besorge 1 {item:2880}",
+
+	-- Step 96: Get 1 Jade
+	-- {item:1529} Jade
+	["Get 1 {item:1529}"] = "Besorge 1 {item:1529}",
+	-- {spell:3979} Accurate Scope
+	["For 1 {spell:3979}."] = "Für 1 {spell:3979}.",
+
+	-- Step 97: Get 1 Citrine
+	-- {item:3864} Citrine
+	["Get 1 {item:3864}"] = "Besorge 1 {item:3864}",
+
+	-- Step 98: Get 6 Iron Bars
+	-- plural, as words: Iron Bars = {item:3575} Iron Bar
+	["Get 6 Iron Bars"] = "Besorge 6 Eisenbarren",
+	-- plural, as words: Iron Struts = {spell:3958} Iron Strut
+	["For 2 Iron Struts."] = "Für 2 Eisenstreben.",
+
+	-- Step 99: Get 1 Gold Bar
+	-- {item:3577} Gold Bar
+	["Get 1 {item:3577}"] = "Besorge 1 {item:3577}",
+	-- {item:10558} Gold Power Core
+	["For 1 {item:10558}."] = "Für 1 {item:10558}.",
+
+	-- Step 100: Get 2 Medium Leather
+	-- {item:2319} Medium Leather
+	["Get 2 {item:2319}"] = "Besorge 2 {item:2319}",
+	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
+	["For 2 Bronze Frameworks."] = "Für 2 Bronzegestelle.",
+
+	-- Step 101: Get 2 Wool Cloth
+	-- {item:2592} Wool Cloth
+	["Get 2 {item:2592}"] = "Besorge 2 {item:2592}",
+
+	-- Step 102: Get 8 Heavy Leather
+	-- {item:4234} Heavy Leather
+	["Get 8 {item:4234}"] = "Besorge 8 {item:4234}",
+	["For 2 Advanced Target Dummies."] = "Für 2 Fortgeschrittene Übungspuppen.",
+
+	-- Step 105: Craft 1 Bronze Tube
+	-- {spell:3938} Bronze Tube
+	["Craft 1 {spell:3938}"] = "Stelle 1 {spell:3938} her",
+
+	-- Step 106: Buy Schematic: Accurate Scope · Mazk Snipeshot
+	-- {item:13310} Schematic: Accurate Scope · {npc:2685} Mazk Snipeshot
+	["Buy {item:13310} · {npc:2685}"] = "Kaufe {item:13310} · {npc:2685}",
+
+	-- Step 107: Use Schematic: Accurate Scope
+	-- {item:13310} Schematic: Accurate Scope
+	["Use {item:13310}"] = "Benutze {item:13310}",
+
+	-- Step 108: Craft 1 Accurate Scope
+	-- {spell:3979} Accurate Scope
+	["Craft 1 {spell:3979}"] = "Stelle 1 {spell:3979} her",
+
+	-- Step 109: Learn Iron Strut
+	-- {spell:3958} Iron Strut
+	["Learn {spell:3958}"] = "Lerne {spell:3958}",
+
+	-- Step 111: Craft 2 Iron Struts
+	-- plural, as words: Iron Struts = {spell:3958} Iron Strut
+	["Craft 2 Iron Struts"] = "Stelle 2 Eisenstreben her",
+
+	-- Step 113: Craft 2 Bronze Frameworks
+	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
+	["Craft 2 Bronze Frameworks"] = "Stelle 2 Bronzegerüste her",
+
+	-- Step 114: Learn Gold Power Core
+	-- {spell:12584} Gold Power Core
+	["Learn {spell:12584}"] = "Lerne {spell:12584}",
+
+	-- Step 116: Craft 1 Gold Power Core
+	-- {item:10558} Gold Power Core
+	["Craft 1 {item:10558}"] = "Stelle 1 {item:10558} her",
+
+	-- Step 117: Learn Gyrochronatom
+	-- {spell:3961} Gyrochronatom
+	["Learn {spell:3961}"] = "Lerne {spell:3961}",
+
+	-- Step 119: Craft 2 Gyrochronatoms
+	-- plural, as words: Gyrochronatoms = {spell:3961} Gyrochronatom
+	["Craft 2 Gyrochronatoms"] = "Stelle 2 Gyrochronatome her",
+
+	-- Step 120: Learn Advanced Target Dummy
+	-- {spell:3965} Advanced Target Dummy
+	["Learn {spell:3965}"] = "Lerne {spell:3965}",
+
+	-- Step 122: Craft 2 Advanced Target Dummies
+	["Craft 2 Advanced Target Dummies"] = "Stelle 2 Fortgeschrittene Schießscheiben her",
+
+	-- Step 123: Hand in Show Your Work
+	-- {quest:3641} Show Your Work
+	["Hand in {quest:3641}"] = "Gib {quest:3641} ab",
+
+	-- Step 124: Hand in Show Your Work
+	-- {quest:3643} Show Your Work
+	["Hand in {quest:3643}"] = "Gib {quest:3643} ab",
+
+	-- Step 126: Accept Goblin Engineering
+	-- {quest:4181} Goblin Engineering
+	["Accept {quest:4181}"] = "Nimm {quest:4181} an",
+
+	-- Step 127: Accept Goblin Engineering
+	-- {quest:3633} Goblin Engineering
+	["Accept {quest:3633}"] = "Nimm {quest:3633} an",
+
+	-- Step 128: Hand in Goblin Engineering
+	-- {quest:4181} Goblin Engineering
+	["Hand in {quest:4181}"] = "Gib {quest:4181} ab",
+
+	-- Step 129: Hand in Goblin Engineering
+	-- {quest:3633} Goblin Engineering
+	["Hand in {quest:3633}"] = "Gib {quest:3633} ab",
+
+	-- Step 130: Accept The Pledge of Secrecy
+	-- {quest:3638} The Pledge of Secrecy
+	["Accept {quest:3638}"] = "Nimm {quest:3638} an",
+
+	-- Step 131: Use Nixx's Pledge of Secrecy
+	-- {item:10792} Nixx's Pledge of Secrecy
+	["Use {item:10792}"] = "Benutze {item:10792}",
+
+	-- Step 132: Hand in The Pledge of Secrecy
+	-- {quest:3638} The Pledge of Secrecy
+	["Hand in {quest:3638}"] = "Gib {quest:3638} ab",
+
+	-- Step 133: Accept Show Your Work
+	-- {quest:3639} Show Your Work
+	["Accept {quest:3639}"] = "Nimm {quest:3639} an",
+
+	-- Step 134: Get 30 Iron Bars
+	-- plural, as words: Iron Bars = {item:3575} Iron Bar
+	["Get 30 Iron Bars"] = "Besorge 30 Eisenbarren",
+	-- plural, as words: Big Iron Bombs = {spell:3967} Big Iron Bomb
+	["For 10 Big Iron Bombs."] = "Für 10 Große Eisenbomben.",
+
+	-- Step 135: Get 30 Heavy Stone
+	-- {item:2838} Heavy Stone
+	["Get 30 {item:2838}"] = "Besorge 30 {item:2838}",
+	-- {spell:3945} Heavy Blasting Powder
+	["For 30 {spell:3945}."] = "Für 30 {spell:3945}.",
+
+	-- Step 136: Get 2 Silver Bars
+	-- plural, as words: Silver Bars = {item:2842} Silver Bar
+	["Get 2 Silver Bars"] = "Besorge 2 Silberbarren",
+	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
+	["For 2 Silver Contacts."] = "Für 2 Silberkontakte.",
+
+	-- Step 137: Get 20 Solid Stone
+	-- {item:7912} Solid Stone
+	["Get 20 {item:7912}"] = "Besorge 20 {item:7912}",
+	-- {item:10505} Solid Blasting Powder
+	["For 10 {item:10505}."] = "Für 10 {item:10505}.",
+
+	-- Step 138: Get 10 Silk Cloth
+	-- {item:4306} Silk Cloth
+	["Get 10 {item:4306}"] = "Besorge 10 {item:4306}",
+	-- plural, as words: Solid Dynamites = {item:10507} Solid Dynamite
+	["For 10 Solid Dynamites."] = "Für 10 Feste Dynamite.",
+
+	-- Step 140: Craft 30 Heavy Blasting Powder
+	-- {spell:3945} Heavy Blasting Powder
+	["Craft 30 {spell:3945}"] = "Stelle 30 {spell:3945} her",
+
+	-- Step 142: Craft 2 Silver Contacts
+	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
+	["Craft 2 Silver Contacts"] = "Stelle 2 Silberkontakte her",
+
+	-- Step 143: Learn Big Iron Bomb
+	-- {spell:3967} Big Iron Bomb
+	["Learn {spell:3967}"] = "Lerne {spell:3967}",
+
+	-- Step 145: Craft 10 Big Iron Bombs
+	-- plural, as words: Big Iron Bombs = {spell:3967} Big Iron Bomb
+	["Craft 10 Big Iron Bombs"] = "Stelle 10 Große Eisenbomben her",
+
+	-- Step 147: Craft 10 Solid Blasting Powder
+	-- {item:10505} Solid Blasting Powder
+	["Craft 10 {item:10505}"] = "Stelle 10 {item:10505} her",
+
+	-- Step 148: Learn Solid Dynamite
+	-- {spell:12586} Solid Dynamite
+	["Learn {spell:12586}"] = "Lerne {spell:12586}",
+
+	-- Step 149: Craft 10 Solid Dynamites
+	-- plural, as words: Solid Dynamites = {item:10507} Solid Dynamite
+	["Craft 10 Solid Dynamites"] = "Stelle 10 Feste Dynamite her",
+
+	-- Step 150: Get 10 Heavy Stone
+	-- {item:2838} Heavy Stone
+	["Get 10 {item:2838}"] = "Besorge 10 {item:2838}",
+	-- {spell:3945} Heavy Blasting Powder
+	["For 10 {spell:3945}."] = "Für 10 {spell:3945}.",
+
+	-- Step 151: Get 20 Bronze Bars
+	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
+	["Get 20 Bronze Bars"] = "Besorge 20 Bronzebarren",
+	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
+	["For 5 Bronze Frameworks."] = "Für 5 Bronzegerüste.",
+
+	-- Step 152: Get 5 Medium Leather
+	-- {item:2319} Medium Leather
+	["Get 5 {item:2319}"] = "Besorge 5 {item:2319}",
+
+	-- Step 153: Get 20 Wool Cloth
+	-- {item:2592} Wool Cloth
+	["Get 20 {item:2592}"] = "Besorge 20 {item:2592}",
+
+	-- Step 155: Craft 10 Heavy Blasting Powder
+	-- {spell:3945} Heavy Blasting Powder
+	["Craft 10 {spell:3945}"] = "Stelle 10 {spell:3945} her",
+
+	-- Step 157: Craft 5 Bronze Frameworks
+	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
+	["Craft 5 Bronze Frameworks"] = "Stelle 5 Bronzegestelle her",
+
+	-- Step 160: Craft 5 Whirring Bronze Gizmos
+	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
+	["Craft 5 Whirring Bronze Gizmos"] = "Stelle 5 summende Bronzegadgets her",
+
+	-- Step 163: Craft 5 Explosive Sheeps
+	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
+	["Craft 5 Explosive Sheeps"] = "Stelle 5 Explosive Schafe her",
+
+	-- Step 164: Hand in Show Your Work
+	-- {quest:3639} Show Your Work
+	["Hand in {quest:3639}"] = "Gib {quest:3639} ab",
+
+	-- Step 165: Get 21 Mithril Bars
+	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
+	["Get 21 Mithril Bars"] = "",
+	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
+	["For 21 Unstable Triggers. The bars, not the ore."] = "",
+
+	-- Step 166: Get 21 Mageweave Cloth
+	-- {item:4338} Mageweave Cloth
+	["Get 21 {item:4338}"] = "Besorge 21 {item:4338}",
+	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
+	["For 21 Unstable Triggers."] = "Für 21 Instabile Zünder.",
+
+	-- Step 167: Train Artisan Engineering
+	-- {skill:202} Engineering
+	["Train Artisan {skill:202}"] = "Ausbildung zum Fachmann: {skill:202}",
+
+	-- Step 168: Learn Unstable Trigger
+	-- {spell:12591} Unstable Trigger
+	["Learn {spell:12591}"] = "Lerne {spell:12591}",
+
+	-- Step 170: Craft 21 Unstable Triggers · keep 20 for the bombs at 238
+	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
+	["Craft 21 Unstable Triggers · keep 20 for the bombs at 238"] = "Stelle 21 Instabile Zünder her · behalte 20 für die Bomben bei 238",
+	-- {skill:202} Engineering
+	["They take {skill:202} to about 215."] = "Sie bringen {skill:202} auf etwa 215.",
+
+	-- Step 171: Get 120 Mithril Bars
+	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
+	["Get 120 Mithril Bars"] = "Besorge 120 Mithrilbarren",
+	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
+	["For 40 Mithril Casings. The bars, not the ore."] = "",
+
+	-- Step 172: Learn Mithril Casing
+	-- {spell:12599} Mithril Casing
+	["Learn {spell:12599}"] = "Lerne {spell:12599}",
+
+	-- Step 174: Craft 40 Mithril Casings · keep them for the bombs at 238
+	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
+	["Craft 40 Mithril Casings · keep them for the bombs at 238"] = "Stelle 40 Mithrilhüllen her · behalte sie für die Bomben bei 238",
+	-- {skill:202} Engineering
+	["They take {skill:202} to about 238."] = "Sie bringen {skill:202} auf etwa 238.",
+
+	-- Step 175: Learn Hi-Explosive Bomb
+	-- {spell:12619} Hi-Explosive Bomb
+	["Learn {spell:12619}"] = "Lerne {spell:12619}",
+
+	-- Step 177: Craft 20 Hi-Explosive Bombs until 250
+	-- plural, as words: Hi-Explosive Bombs = {item:10562} Hi-Explosive Bomb
+	["Craft 20 Hi-Explosive Bombs until 250"] = "Stelle 20 Hochexplosive Bomben her, bis 250",
+
+	-- Step 178: Get 88 Dense Stone
+	-- {item:12365} Dense Stone
+	["Get 88 {item:12365}"] = "",
+	-- {item:15992} Dense Blasting Powder
+	["For 44 {item:15992}."] = "Für 44 {item:15992}.",
+
+	-- Step 179: Learn Dense Blasting Powder
+	-- {spell:19788} Dense Blasting Powder
+	["Learn {spell:19788}"] = "Lerne {spell:19788}",
+
+	-- Step 180: Craft 44 Dense Blasting Powder until 260
+	-- {item:15992} Dense Blasting Powder
+	["Craft 44 {item:15992} until 260"] = "Stelle 44 {item:15992} her, bis 260",
+	-- {item:15997} Thorium Shells
+	["The {item:15997} at 286 use 14, with those plans."] = "Mit diesen Plänen verbrauchst du 14 davon für die {item:15997} bei 286.",
+
+	-- Step 181: Get 84 Thorium Bars
+	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
+	["Get 84 Thorium Bars"] = "",
+	-- plural, as words: Thorium Widgets = {item:15994} Thorium Widget
+	["For 28 Thorium Widgets. The bars, not the ore."] = "",
+
+	-- Step 182: Get 28 Runecloths
+	-- plural, as words: Runecloths = {item:14047} Runecloth
+	["Get 28 Runecloths"] = "Besorge 28 Runenstoff",
+	-- plural, as words: Thorium Widgets = {item:15994} Thorium Widget
+	["For 28 Thorium Widgets."] = "Für 28 Thorium-Widgets.",
+
+	-- Step 183: Buy Schematic: Thorium Widget · Gearcutter Cogspinner
+	-- {item:16042} Schematic: Thorium Widget · {npc:5175} Gearcutter Cogspinner
+	["Buy {item:16042} · {npc:5175}"] = "Kaufe {item:16042} · {npc:5175}",
+
+	-- Step 184: Buy Schematic: Thorium Widget · Sovik
+	-- {item:16042} Schematic: Thorium Widget · {npc:3413} Sovik
+	["Buy {item:16042} · {npc:3413}"] = "Kaufe {item:16042} · {npc:3413}",
+
+	-- Step 185: Use Schematic: Thorium Widget
+	-- {item:16042} Schematic: Thorium Widget
+	["Use {item:16042}"] = "Benutze {item:16042}",
 	-- {item:15994} Thorium Widget
-	["{item:15994} to 287"] = "{item:15994} bis 287",
-	-- {item:15994} Thorium Widget · {item:12359} Thorium Bar · {item:14047} Runecloth
-	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["{item:15994} is orange at 265 (yellow 280, green 290, grey 300): about 24 crafts to 287. Each takes 3 {item:12359} and 1 {item:14047}. Three Thorium Bars and a {item:14047} a craft; the widgets are parts for the later Thorium gadgets. Needs an anvil nearby."] = "{item:15994} ist bei 265 orange (gelb 280, grün 290, grau 300): etwa 24 Herstellungen bis 287. Jede braucht 3 {item:12359} und 1 {item:14047}. Drei Thoriumbarren und ein {item:14047} pro Herstellung; die Widgets sind Teile für die späteren Thorium-Gadgets. Braucht einen Amboss in der Nähe.",
-	["from the recipe in your bags"] = "aus dem Rezept in deinen Taschen",
+	["It teaches {item:15994}."] = "Es bringt dir {item:15994} bei.",
 
-	-- Step 79: Thorium Tube to 300
-	-- {item:16000} Thorium Tube
-	["{item:16000} to 300"] = "{item:16000} bis 300",
-	-- {item:16000} Thorium Tube · {item:12359} Thorium Bar · {skill:202} Engineering
+	-- Step 187: Craft 28 Thorium Widgets until 286
+	-- plural, as words: Thorium Widgets = {item:15994} Thorium Widget
+	["Craft 28 Thorium Widgets until 286"] = "Stelle 28 Thorium-Dinger her, bis 286",
+
+	-- Step 188: Buy Schematic: Thorium Shells at the Auction House
+	-- {item:16051} Schematic: Thorium Shells
+	["Buy {item:16051} at the Auction House"] = "Kaufe {item:16051} im Auktionshaus",
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["{item:16000} is orange at 287 (yellow 295, green 305, grey 315): about 14 crafts to 300. Each takes 6 {item:12359}. The schematic binds when picked up; six Thorium Bars a craft. Needs an anvil nearby. {skill:202} 300 is a Legacy System milestone."] = "{item:16000} ist bei 287 orange (gelb 295, grün 305, grau 315): etwa 14 Herstellungen bis 300. Jede braucht 6 {item:12359}. Das Schema wird beim Aufheben gebunden; sechs Thoriumbarren pro Herstellung. Braucht einen Amboss in der Nähe. {skill:202} 300 ist ein Meilenstein des Vermächtnissystems.",
+	["Saves 62 Thorium Bars; each craft makes 200 shells."] = "Das spart dir 62 Thoriumbarren; jede Herstellung ergibt 200 Geschosse.",
+	["None listed, or too dear"] = "Nicht aufgeführt oder zu teuer",
+
+	-- Step 189: Use Schematic: Thorium Shells
+	-- {item:16051} Schematic: Thorium Shells
+	["Use {item:16051}"] = "Benutze {item:16051}",
+	-- {item:15997} Thorium Shells
+	["It teaches {item:15997}."] = "Es bringt dir {item:15997} bei.",
+
+	-- Step 190: Get 28 Thorium Bars
+	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
+	["Get 28 Thorium Bars"] = "",
+	-- {item:15997} Thorium Shells
+	["For 14 {item:15997}. The bars, not the ore."] = "",
+
+	-- Step 192: Craft 14 Thorium Shells until 300
+	-- {item:15997} Thorium Shells
+	["Craft 14 {item:15997} until 300"] = "Stelle 14 {item:15997} her, bis 300",
+
+	-- Step 193: Get 90 Thorium Bars
+	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
+	["Get 90 Thorium Bars"] = "",
+	-- plural, as words: Thorium Tubes = {item:16000} Thorium Tube
+	["For 15 Thorium Tubes. The bars, not the ore."] = "",
+
+	-- Step 194: Buy Schematic: Thorium Tube · Xizzer Fizzbolt or Kor'gar
+	-- {item:16047} Schematic: Thorium Tube · {npc:11185} Xizzer Fizzbolt · {npc:260565} Kor'gar
+	["Buy {item:16047} · {npc:11185} or {npc:260565}"] = "Kaufe {item:16047} · {npc:11185} oder {npc:260565}",
+
+	-- Step 195: Buy Schematic: Thorium Tube · Xizzer Fizzbolt
+	-- {item:16047} Schematic: Thorium Tube · {npc:11185} Xizzer Fizzbolt
+	["Buy {item:16047} · {npc:11185}"] = "Kaufe {item:16047} · {npc:11185}",
+
+	-- Step 196: Use Schematic: Thorium Tube
+	-- {item:16047} Schematic: Thorium Tube
+	["Use {item:16047}"] = "Benutze {item:16047}",
+	-- {item:16000} Thorium Tube
+	["It teaches {item:16000}."] = "Es bringt dir {item:16000} bei.",
+
+	-- Step 198: Craft 15 Thorium Tubes until 300
+	-- plural, as words: Thorium Tubes = {item:16000} Thorium Tube
+	["Craft 15 Thorium Tubes until 300"] = "Stelle 15 Thoriumröhren her, bis 300",
+	["Yellow from 295: short of 300? A few more do it."] = "Gelb ab 295: Reicht es nicht bis 300? Ein paar mehr genügen.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["100 {item:2841} for {item:6533} and {spell:3953}: {skill:186}: smelt {item:2840} and {item:3576}."] = "100 {item:2841} für {item:6533} und {spell:3953}: {skill:186}: {item:2840} und {item:3576} schmelzen.",
@@ -512,10 +823,17 @@ return {
 	-- ["75 {item:2840} for {spell:3922}, {item:6219} and {spell:3924}: {skill:186}: smelt {item:2770}."] = "75 {item:2840} für {spell:3922}, {item:6219} und {spell:3924}: {skill:186}: {item:2770} schmelzen.",
 	-- ["81 {item:3575} for {spell:3967}: {skill:186}: smelt {item:2772}."] = "81 {item:3575} für {spell:3967}: {skill:186}: {item:2772} schmelzen.",
 	-- ["Apprentice {skill:202}"] = "{skill:202} (Lehrling)",
+	-- ["Apprentice {skill:202} lets you craft up to 75 for 10c, at any character level. Any {skill:202} trainer of your faction teaches it; the arrow picks the nearest. Buy a {item:5956} and pair it with {skill:186}: {item:2835} and {item:2770} are the first parts. 1-75 takes about 4s 15c of recipes and 18s 18c of vendor goods, plus 46 {item:2835} and 75 {item:2840} to gather or buy."] = "Die Lehrlingsstufe von {skill:202} erlaubt dir, bis 75 herzustellen, für 10c, auf jeder Charakterstufe. Jeder {skill:202}-Lehrer deiner Fraktion bringt sie dir bei; der Pfeil wählt den nächsten. Kauf einen {item:5956} und kombiniere ihn mit {skill:186}: {item:2835} und {item:2770} sind die ersten Teile. 1-75 kostet etwa 4s 15c an Rezepten und 18s 18c an Händlerwaren, dazu 46 {item:2835} und 75 {item:2840} zum Sammeln oder Kaufen.",
 	-- ["Artisan needs character level 35 and {skill:202} 200; it raises the cap to 300. Materials for 225-300 are worth about 67g in all."] = "Fachmann erfordert Charakterstufe 35 und {skill:202} 200; damit steigt die Obergrenze auf 300. Die Materialien für 225-300 sind insgesamt etwa 67g wert.",
+	-- ["Artisan raises the cap from 225 to 300 for 4g 50s (Classic's price; Forever's is not in the data); it needs {skill:202} 200 and character level 35, so you can take it on any visit from 200. Only a few trainers teach it: Alliance {npc:8736} ({zone:1446}); Horde {npc:8736} ({zone:1446}). The arrow picks the nearest of your faction. 225-300 takes about 2g 80s of recipes, plus 118 {item:3860}, 212 {item:7912}, 156 {item:12359} and 24 {item:14047} to gather or buy."] = "Die Meisterstufe erhöht das Limit von 225 auf 300 für 4g 50s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 200 und Charakterstufe 35, du kannst sie also bei jedem Besuch ab 200 nehmen. Nur wenige Lehrer bringen sie bei: Allianz {npc:8736} ({zone:1446}); Horde {npc:8736} ({zone:1446}). Der Pfeil wählt den nächsten deiner Fraktion. 225-300 kostet etwa 2g 80s an Rezepten, dazu 118 {item:3860}, 212 {item:7912}, 156 {item:12359} und 24 {item:14047} zum Sammeln oder Kaufen.",
+	-- ["Artisan {skill:202}"] = "{skill:202} (Fachmann)",
+	-- ["Back to an {skill:202} trainer: {spell:12585} (from 175)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:12585} (ab 175).",
 	-- ["Back to an {skill:202} trainer: {spell:12585}, {spell:12596} are taught from {skill:202} 210."] = "Zurück zu einem Lehrer für {skill:202}: {spell:12585}, {spell:12596} werden ab {skill:202} 210 gelehrt.",
 	-- ["Back to an {skill:202} trainer: {spell:12590} is taught from {skill:202} 175."] = "Zurück zu einem Lehrer für {skill:202}: {spell:12590} wird ab {skill:202} 175 gelehrt.",
+	-- ["Back to an {skill:202} trainer: {spell:12596} (from 210)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:12596} (ab 210).",
+	-- ["Back to an {skill:202} trainer: {spell:12621} (from 245)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:12621} (ab 245).",
 	-- ["Back to an {skill:202} trainer: {spell:12621} is taught from {skill:202} 245."] = "Zurück zu einem Lehrer für {skill:202}: {spell:12621} wird ab {skill:202} 245 gelehrt.",
+	-- ["Back to an {skill:202} trainer: {spell:3922} (from 30, 1s 15c). Also learn {spell:1230656} (1s): Forever's {skill:202} camp item, placed at a campsite beside a campfire. It takes a {spell:3922} and a {spell:3924}, which you learn at 30 and 50, so it gives no points. The Camping 101: {skill:202} quest from your starting area's camping guide (after The Great Outdoors) sends you to an engineering trainer who teaches it free."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3922} (ab 30, 1s 15c). Lerne außerdem {spell:1230656} (1s): Forevers {skill:202}-Lagergegenstand, der für seinen Buff an einem Lagerplatz neben einem Lagerfeuer aufgestellt wird. Er braucht ein {spell:3922} und ein {spell:3924}, die du bei 30 und 50 lernst, daher gibt er keine Punkte. Die Quest Camping 101: {skill:202} aus dem Camping-Guide deines Startgebiets (nach The Great Outdoors) schickt dich zu einem Ingenieurskunstlehrer, der sie dir kostenlos beibringt.",
 	-- ["Back to an {skill:202} trainer: {spell:3922} is taught from {skill:202} 45."] = "Zurück zu einem Lehrer für {skill:202}: {spell:3922} wird ab {skill:202} 45 gelehrt.",
 	-- ["Back to an {skill:202} trainer: {spell:3923} is taught from {skill:202} 60."] = "Zurück zu einem Lehrer für {skill:202}: {spell:3923} wird ab {skill:202} 60 gelehrt.",
 	-- ["Back to an {skill:202} trainer: {spell:3924} is taught from {skill:202} 80."] = "Zurück zu einem Lehrer für {skill:202}: {spell:3924} wird ab {skill:202} 80 gelehrt.",
@@ -523,12 +841,23 @@ return {
 	-- ["Back to an {skill:202} trainer: {spell:3929} is taught from {skill:202} 85."] = "Zurück zu einem Lehrer für {skill:202}: {spell:3929} wird ab {skill:202} 85 gelehrt.",
 	-- ["Back to an {skill:202} trainer: {spell:3937} is taught from {skill:202} 105."] = "Zurück zu einem Lehrer für {skill:202}: {spell:3937} wird ab {skill:202} 105 gelehrt.",
 	-- ["Back to an {skill:202} trainer: {spell:3942} is taught from {skill:202} 125."] = "Zurück zu einem Lehrer für {skill:202}: {spell:3942} wird ab {skill:202} 125 gelehrt.",
+	-- ["Back to an {skill:202} trainer: {spell:3945} (from 125)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3945} (ab 125).",
 	-- ["Back to an {skill:202} trainer: {spell:3945} is taught from {skill:202} 125."] = "Zurück zu einem Lehrer für {skill:202}: {spell:3945} wird ab {skill:202} 125 gelehrt.",
+	-- ["Back to an {skill:202} trainer: {spell:3967} (from 190)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3967} (ab 190).",
+	-- ["Back to an {skill:202} trainer: {spell:3973} (from 90) and {spell:3950} (from 140)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:3973} (ab 90) und {spell:3950} (ab 140).",
+	-- ["Back to an {skill:202} trainer: {spell:7430} (from 50, 1s 50c) and {spell:3924} (from 50, 1s 50c)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:7430} (ab 50, 1s 50c) und {spell:3924} (ab 50, 1s 50c).",
+	-- ["Back to an {skill:202} trainer: {spell:8334} (from 100)."] = "Zurück zu einem {skill:202}-Lehrer: {spell:8334} (ab 100).",
 	-- ["Buy the whole bracket's share in one go: 18 {item:2880} (18s) and {item:5956} (a tool: one, kept in your bags, 18c); about 18s 18c in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:5519}, {npc:5514} and {npc:1286})."] = "Kauf den Bedarf für den ganzen Bereich auf einmal: 18 {item:2880} (18s) und {item:5956} (ein Werkzeug: einer, in deinen Taschen aufbewahrt, 18c); insgesamt etwa 18s 18c. Der Pfeil wählt den nächsten Händler deiner Fraktion ({zone:1453}: {npc:5519}, {npc:5514} und {npc:1286}).",
+	-- ["Buy the whole bracket's share in one go: 31 {item:6530} (31s); about 31s in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:5494} and {npc:1286})."] = "Kauf den Bedarf für den ganzen Bereich auf einmal: 31 {item:6530} (31s); insgesamt etwa 31s. Der Pfeil wählt den nächsten Händler deiner Fraktion ({zone:1453}: {npc:5494} und {npc:1286}).",
+	-- ["Buy the whole bracket's share in one go: 45 {item:2880} (45s); about 45s in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:5519}, {npc:5514} and {npc:1286})."] = "Kauf den Bedarf für den ganzen Bereich auf einmal: 45 {item:2880} (45s); insgesamt etwa 45s. Der Pfeil wählt den nächsten Händler deiner Fraktion ({zone:1453}: {npc:5519}, {npc:5514} und {npc:1286}).",
 	-- ["Expert needs character level 20 and {skill:202} 125; it raises the cap to 225. Materials for 150-225 are worth about 15g in all."] = "Experte erfordert Charakterstufe 20 und {skill:202} 125; damit steigt die Obergrenze auf 225. Die Materialien für 150-225 sind insgesamt etwa 15g wert.",
+	-- ["Expert raises the cap from 150 to 225 for 50s (Classic's price; Forever's is not in the data); it needs {skill:202} 125 and character level 20, so you can take it on any visit from 125. Only a few trainers teach it: Alliance {npc:5174} ({zone:1455}); Horde {npc:11017} ({zone:1454}). The arrow picks the nearest of your faction. Learn now: {spell:9271} (from 150) and {spell:3953} (from 145). 150-225 takes about 31s of vendor goods, plus 19 {item:2319}, 19 {item:2592}, 31 {item:2836}, 74 {item:2838}, 100 {item:2841}, 6 {item:2842}, 81 {item:3575}, 19 {item:3860} and 62 {item:7912} to gather or buy."] = "Die Expertenstufe erhöht das Limit von 150 auf 225 für 50s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 125 und Charakterstufe 20, du kannst sie also bei jedem Besuch ab 125 nehmen. Nur wenige Lehrer bringen sie bei: Allianz {npc:5174} ({zone:1455}); Horde {npc:11017} ({zone:1454}). Der Pfeil wählt den nächsten deiner Fraktion. Lerne jetzt: {spell:9271} (ab 150) und {spell:3953} (ab 145). 150-225 kostet etwa 31s an Händlerwaren, dazu 19 {item:2319}, 19 {item:2592}, 31 {item:2836}, 74 {item:2838}, 100 {item:2841}, 6 {item:2842}, 81 {item:3575}, 19 {item:3860} und 62 {item:7912} zum Sammeln oder Kaufen.",
 	-- ["Expert raises the cap from 150 to 225 for 50s (Classic's price; Forever's is not in the data); it needs {skill:202} 125 and character level 20, so you can take it on any visit from 125. Only a few trainers teach it: Alliance {npc:8736} ({zone:1446}) and {npc:5174} ({zone:1455}); Horde {npc:8736} ({zone:1446}) and Roxxik ({zone:1454}). The arrow picks the nearest of your faction. Learn now: {spell:9271} (from 150) and {spell:3953} (from 145). 150-225 takes about 31s of vendor goods, plus 19 {item:2319}, 19 {item:2592}, 31 {item:2836}, 74 {item:2838}, 100 {item:2841}, 6 {item:2842}, 81 {item:3575}, 19 {item:3860} and 62 {item:7912} to gather or buy."] = "Die Expertenstufe erhöht das Limit von 150 auf 225 für 50s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 125 und Charakterstufe 20, du kannst sie also bei jedem Besuch ab 125 nehmen. Nur wenige Lehrer bringen sie bei: Allianz {npc:8736} ({zone:1446}) und {npc:5174} ({zone:1455}); Horde {npc:8736} ({zone:1446}) und Roxxik ({zone:1454}). Der Pfeil wählt den nächsten deiner Fraktion. Lerne jetzt: {spell:9271} (ab 150) und {spell:3953} (ab 145). 150-225 kostet etwa 31s an Händlerwaren, dazu 19 {item:2319}, 19 {item:2592}, 31 {item:2836}, 74 {item:2838}, 100 {item:2841}, 6 {item:2842}, 81 {item:3575}, 19 {item:3860} und 62 {item:7912} zum Sammeln oder Kaufen.",
+	-- ["Expert {skill:202}"] = "{skill:202} (Experte)",
 	-- ["Journeyman needs character level 10 and {skill:202} 50; it raises the cap to 150. Materials for 75-150 are worth about 3g 23s in all."] = "Geselle erfordert Charakterstufe 10 und {skill:202} 50; damit steigt die Obergrenze auf 150. Die Materialien für 75-150 sind insgesamt etwa 3g 23s wert.",
 	-- ["Journeyman raises the cap from 75 to 150 for 5s (Classic's price; Forever's is not in the data); it needs {skill:202} 50 and character level 10, so you can take it on any visit from 50. Not every {skill:202} trainer teaches it: Alliance {npc:1676} ({zone:1431}), {npc:5518} ({zone:1453}) and {npc:11029} ({zone:1455}); Horde {npc:11031} ({zone:1458}) and {npc:3412} ({zone:1454}). The arrow picks the nearest of your faction. Learn now: {spell:3929} (from 75, 2s 50c) and {spell:3930} (from 75, 2s 50c). 75-150 takes about 5s of recipes and 45s of vendor goods, plus 15 {item:2836}, 27 {item:2838}, 72 {item:2840}, 61 {item:2841} and 2 {item:2842} to gather or buy."] = "Die Gesellenstufe erhöht das Limit von 75 auf 150 für 5s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 50 und Charakterstufe 10, du kannst sie also bei jedem Besuch ab 50 nehmen. Nicht jeder {skill:202}-Lehrer bringt sie bei: Allianz {npc:1676} ({zone:1431}), {npc:5518} ({zone:1453}) und {npc:11029} ({zone:1455}); Horde {npc:11031} ({zone:1458}) und {npc:3412} ({zone:1454}). Der Pfeil wählt den nächsten deiner Fraktion. Lerne jetzt: {spell:3929} (ab 75, 2s 50c) und {spell:3930} (ab 75, 2s 50c). 75-150 kostet etwa 5s an Rezepten und 45s an Händlerwaren, dazu 15 {item:2836}, 27 {item:2838}, 72 {item:2840}, 61 {item:2841} und 2 {item:2842} zum Sammeln oder Kaufen.",
+	-- ["Journeyman raises the cap from 75 to 150 for 5s (Classic's price; Forever's is not in the data); it needs {skill:202} 50 and character level 10, so you can take it on any visit from 50. Not every {skill:202} trainer teaches it: Alliance {npc:1676} ({zone:1431}), {npc:5518} ({zone:1453}) and {npc:11029} ({zone:1455}); Horde {npc:11031} ({zone:1458}). The arrow picks the nearest of your faction. Learn now: {spell:3929} (from 75, 2s 50c) and {spell:3930} (from 75, 2s 50c). 75-150 takes about 5s of recipes and 45s of vendor goods, plus 15 {item:2836}, 27 {item:2838}, 72 {item:2840}, 61 {item:2841} and 2 {item:2842} to gather or buy."] = "Die Gesellenstufe erhöht das Limit von 75 auf 150 für 5s (Preis aus Classic; der von Forever liegt nicht in den Daten); sie erfordert {skill:202} 50 und Charakterstufe 10, du kannst sie also bei jedem Besuch ab 50 nehmen. Nicht jeder {skill:202}-Lehrer bringt sie bei: Allianz {npc:1676} ({zone:1431}), {npc:5518} ({zone:1453}) und {npc:11029} ({zone:1455}); Horde {npc:11031} ({zone:1458}). Der Pfeil wählt den nächsten deiner Fraktion. Lerne jetzt: {spell:3929} (ab 75, 2s 50c) und {spell:3930} (ab 75, 2s 50c). 75-150 kostet etwa 5s an Rezepten und 45s an Händlerwaren, dazu 15 {item:2836}, 27 {item:2838}, 72 {item:2840}, 61 {item:2841} und 2 {item:2842} zum Sammeln oder Kaufen.",
+	-- ["Journeyman {skill:202}"] = "{skill:202} (Geselle)",
 	-- ["Kill the mobs that drop it at the farm spot Polestar picks for your level and faction. The Auction House works too."] = "Töte die Gegner, die ihn fallen lassen, am Farmplatz, den Polestar für deine Stufe und Fraktion wählt. Das Auktionshaus geht auch.",
 	-- ["Orange (a point every craft) until 20, yellow until 30, green until 40."] = "Orange (jede Herstellung ein Punkt) bis 20, gelb bis 30, grün bis 40.",
 	-- ["Orange (a point every craft) until 280, yellow until 290, green until 300. Needs an anvil nearby."] = "Orange (jede Herstellung ein Punkt) bis 280, gelb bis 290, grün bis 300. Erfordert einen Amboss in der Nähe.",
@@ -557,14 +886,31 @@ return {
 	-- ["Yellow until 75, green until 90: not every craft gives a point. Needs an anvil nearby. 75 is the Apprentice cap."] = "Gelb bis 75, grün bis 90: Nicht jede Herstellung bringt einen Punkt. Erfordert einen Amboss in der Nähe. 75 ist die Obergrenze für Lehrling.",
 	-- ["Yellow until 90, green until 95: not every craft gives a point."] = "Gelb bis 90, grün bis 95: Nicht jede Herstellung bringt einen Punkt.",
 	-- ["Yellow until 95, green until 110: not every craft gives a point. Needs an anvil nearby."] = "Gelb bis 95, grün bis 110: Nicht jede Herstellung bringt einen Punkt. Erfordert einen Amboss in der Nähe.",
+	-- ["a tool, keep it in your bags"] = "ein Werkzeug, behalte es in deinen Taschen",
+	-- ["a tool: keep it in your bags"] = "ein Werkzeug: Behalte es in deinen Taschen",
+	-- ["from the recipe in your bags"] = "aus dem Rezept in deinen Taschen",
 	-- ["{item:10498} to 210"] = "{item:10498} bis 210",
+	-- ["{item:10505} is yellow at 175 (yellow 175, green 185, grey 195): about 31 crafts to 191. Each takes 2 {item:7912}. Two {item:7912} a craft (Mithril Deposits). Make plenty: the triggers, slugs and Gyro-Shot all use it."] = "{item:10505} ist bei 175 gelb (gelb 175, grün 185, grau 195): etwa 31 Herstellungen bis 191. Jede benötigt 2 {item:7912}. Zwei {item:7912} pro Herstellung (Mithrilvorkommen). Stell reichlich her: Die Abzüge, die Geschosse und das Gyro-Shot brauchen es alle.",
+	-- ["{item:10505} to 191"] = "{item:10505} bis 191",
+	-- ["{item:10512} is yellow at 210 (yellow 210, green 230, grey 250): about 19 crafts to 225. Each takes 1 {item:3860} and 1 {item:10505} and makes 200. Use the 19 {item:10505} you made earlier; the counts above leave them out. One {item:3860} and one {item:10505} a craft; hunters buy the slugs. Needs an anvil nearby. {skill:202} 225 is a Legacy System milestone."] = "{item:10512} ist bei 210 gelb (gelb 210, grün 230, grau 250): etwa 19 Herstellungen bis 225. Jede benötigt 1 {item:3860} und 1 {item:10505} und ergibt 200. Nutz die 19 {item:10505}, die du früher hergestellt hast; die Zahlen oben lassen sie weg. Ein {item:3860} und ein {item:10505} pro Herstellung; Jäger kaufen die Geschosse. Braucht einen Amboss in der Nähe. {skill:202} 225 ist ein Meilenstein des Vermächtnissystems.",
 	-- ["{item:10512} is yellow at 225 (yellow 210, green 230, grey 250): about 62 crafts to 245. Each takes 1 {item:3860} and 1 {item:10505} and makes 200. Make the 50 {item:10505} first. Use the 12 {item:10505} you made earlier; the counts above leave them out. One {item:3860} and one {item:10505} a craft; hunters buy the slugs. Needs an anvil nearby."] = "{item:10512} ist bei 225 gelb (gelb 210, grün 230, grau 250): etwa 62 Herstellungen bis 245. Jede braucht 1 {item:3860} und 1 {item:10505} und ergibt 200 Stück. Stelle zuerst die 50 {item:10505} her. Nutze die 12 {item:10505}, die du vorher hergestellt hast; die Zahlen oben lassen sie weg. Pro Herstellung ein {item:3860} und ein {item:10505}; Jäger kaufen die Slugs. Braucht einen Amboss in der Nähe.",
+	-- ["{item:10512} is yellow at 225 (yellow 210, green 230, grey 250): about 62 crafts to 245. Each takes 1 {item:3860} and 1 {item:10505} and makes 200. Make the 50 {item:10505} first. Use the 12 {item:10505} you made earlier; the counts above leave them out. One {item:3860} and one {item:10505} a craft; hunters buy the slugs. Needs an anvil nearby. If you got here without learning {item:10505} and {item:10512}, learn them now: an earlier step teaches them."] = "{item:10512} ist bei Level 225 gelb (gelb 210, grün 230, grau 250): etwa 62 Künste bis 245. Jedes nimmt 1 {item:3860} und 1 {item:10505} und liefert 200. Mache zuerst die 50 {item:10505}. Nutze die 12 {item:10505}, die du vorher hergestellt hast; die obigen Zählungen lassen sie entfallen. Ein {item:3860} und ein {item:10505} pro Kunst; Jäger kaufen die Kugeln. Benötigt eine Amboss in der Nähe. Falls du hier noch {item:10505} und {item:10512} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
+	-- ["{item:10512} to 225"] = "{item:10512} bis 225",
+	-- ["{item:10512} to 245"] = "{item:10512} bis 245",
 	-- ["{item:10513} is yellow at 245 (yellow 245, green 265, grey 285): about 28 crafts to 265. Each takes 2 {item:3860} and 2 {item:10505} and makes 200. Make the 56 {item:10505} first. Two Mithril Bars and two {item:10505} a craft. Needs an anvil nearby."] = "{item:10513} ist bei 245 gelb (gelb 245, grün 265, grau 285): etwa 28 Herstellungen bis 265. Jede braucht 2 {item:3860} und 2 {item:10505} und ergibt 200 Stück. Stelle zuerst die 56 {item:10505} her. Zwei Mithrilbarren und zwei {item:10505} pro Herstellung. Braucht einen Amboss in der Nähe.",
+	-- ["{item:10513} is yellow at 245 (yellow 245, green 265, grey 285): about 28 crafts to 265. Each takes 2 {item:3860} and 2 {item:10505} and makes 200. Make the 56 {item:10505} first. Two Mithril Bars and two {item:10505} a craft. Needs an anvil nearby. If you got here without learning {item:10505}, learn it now: an earlier step teaches it."] = "{item:10513} ist bei Level 245 gelb (gelb 245, grün 265, grau 285): etwa 28 Künste bis 265. Jedes nimmt 2 {item:3860} und 2 {item:10505} und liefert 200. Mache zuerst die 56 {item:10505}. Zwei Mithril-Barren und zwei {item:10505} pro Kunst. Benötigt eine Amboss in der Nähe. Falls du hier noch {item:10505} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
 	-- ["{item:10513} to 264"] = "{item:10513} bis 264",
+	-- ["{item:10513} to 265"] = "{item:10513} bis 265",
 	-- ["{item:14047} (Alliance)"] = "{item:14047} (Allianz)",
 	-- ["{item:14047} (Horde)"] = "{item:14047} (Horde)",
+	-- ["{item:15994} is orange at 265 (yellow 280, green 290, grey 300): about 24 crafts to 287. Each takes 3 {item:12359} and 1 {item:14047}. Three Thorium Bars and a {item:14047} a craft; the widgets are parts for the later Thorium gadgets. Needs an anvil nearby."] = "{item:15994} ist bei 265 orange (gelb 280, grün 290, grau 300): etwa 24 Herstellungen bis 287. Jede braucht 3 {item:12359} und 1 {item:14047}. Drei Thoriumbarren und ein {item:14047} pro Herstellung; die Widgets sind Teile für die späteren Thorium-Gadgets. Braucht einen Amboss in der Nähe.",
+	-- ["{item:15994} to 287"] = "{item:15994} bis 287",
 	-- ["{item:15994} to 288"] = "{item:15994} bis 288",
+	-- ["{item:16000} is orange at 287 (yellow 295, green 305, grey 315): about 14 crafts to 300. Each takes 6 {item:12359}. The schematic binds when picked up; six Thorium Bars a craft. Needs an anvil nearby. {skill:202} 300 is a Legacy System milestone."] = "{item:16000} ist bei 287 orange (gelb 295, grün 305, grau 315): etwa 14 Herstellungen bis 300. Jede braucht 6 {item:12359}. Das Schema wird beim Aufheben gebunden; sechs Thoriumbarren pro Herstellung. Braucht einen Amboss in der Nähe. {skill:202} 300 ist ein Meilenstein des Vermächtnissystems.",
+	-- ["{item:16000} to 300"] = "{item:16000} bis 300",
+	-- ["{item:16042} teaches {item:15994} ({skill:202} 260) for 1g 20s. Sold by Alliance: {npc:5175} ({zone:1455}), limited stock; Horde: {npc:3413} ({zone:1454}), limited stock. Its sellers keep one or two in stock that come back some time after a sale; the Auction House often has it too."] = "{item:16042} bringt dir {item:15994} ({skill:202} 260) für 1g 20s bei. Verkauft von Allianz: {npc:5175} ({zone:1455}), begrenzter Vorrat; Horde: {npc:3413} ({zone:1454}), begrenzter Vorrat. Die Händler haben ein oder zwei auf Lager, die einige Zeit nach einem Verkauf wiederkommen; auch das Auktionshaus hat es oft.",
 	-- ["{item:16047} teaches {item:16000} ({skill:202} 275) for 1g 60s. Sold by Alliance: {npc:260565} ({zone:2548}) and {npc:11185} ({zone:1452}), limited stock; Horde: {npc:11185} ({zone:1452}), limited stock. Its sellers keep one or two in stock that come back some time after a sale; it binds when picked up, so the Auction House never has it."] = "{item:16047} bringt dir {item:16000} ({skill:202} 275) für 1g 60s bei. Verkauft von Allianz: {npc:260565} ({zone:2548}) und {npc:11185} ({zone:1452}), begrenzter Vorrat; Horde: {npc:11185} ({zone:1452}), begrenzter Vorrat. Die Händler haben ein oder zwei auf Lager, die einige Zeit nach einem Verkauf wiederkommen; es ist beim Aufheben gebunden, das Auktionshaus hat es also nie.",
+	-- ["{item:16047} teaches {item:16000} ({skill:202} 275) for 1g 60s. Sold by {npc:260565} ({zone:2548}) and {npc:11185} ({zone:1452}), limited stock."] = "{item:16047} bringt dir {item:16000} ({skill:202} 275) für 1g 60s bei. Verkauft von {npc:260565} ({zone:2548}) und {npc:11185} ({zone:1452}), begrenzter Vorrat.",
 	-- ["{item:2319} (Alliance)"] = "{item:2319} (Allianz)",
 	-- ["{item:2319} (Horde)"] = "{item:2319} (Horde)",
 	-- ["{item:2592} (Alliance)"] = "{item:2592} (Allianz)",
@@ -580,7 +926,11 @@ return {
 	-- ["{item:2838} comes from {object:1735} nodes ({skill:186}); this is the densest cluster in the data. The Auction House works too."] = "{item:2838} stammt aus Vorkommen von {object:1735} ({skill:186}); das ist die dichteste Ansammlung in den Daten. Das Auktionshaus geht auch.",
 	-- ["{item:5956}: a tool, keep it in your bags"] = "{item:5956}: ein Werkzeug, behalte es in deinen Taschen",
 	-- ["{item:6533} is yellow at 150 (yellow 150, green 160, grey 170): about 31 crafts to 166. Each takes 2 {item:2841}, 1 {item:6530} and 1 {spell:3929} and makes 3. Make the 31 {spell:3929} first. {item:6530} come from trade and fishing suppliers; the attractors sell to fishermen."] = "{item:6533} ist bei 150 gelb (gelb 150, grün 160, grau 170): etwa 31 Herstellungen bis 166. Jede benötigt 2 {item:2841}, 1 {item:6530} und 1 {spell:3929} und ergibt 3. Stell zuerst die 31 {spell:3929} her. {item:6530} gibt es bei Handwerkswaren- und Anglerhändlern; die Lockstoffe verkaufen sich an Fischer.",
+	-- ["{item:6533} is yellow at 150 (yellow 150, green 160, grey 170): about 31 crafts to 166. Each takes 2 {item:2841}, 1 {item:6530} and 1 {spell:3929} and makes 3. Make the 31 {spell:3929} first. {item:6530} come from trade and fishing suppliers; the attractors sell to fishermen. If you got here without learning {spell:3929}, learn it now: an earlier step teaches it."] = "{item:6533} ist bei Level 150 gelb (gelb 150, grün 160, grau 170): etwa 31 Künste bis 166. Jedes nimmt 2 {item:2841}, 1 {item:6530} und 1 {spell:3929} und liefert 3. Mache zuerst die 31 {spell:3929}. {item:6530} kommen von Handels- und Fischerei-Lieferanten; die Lockmittel verkaufen an Fischfänger. Falls du hier noch {spell:3929} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
+	-- ["{item:6533} to 166"] = "{item:6533} bis 166",
 	-- ["{item:6712} is orange at 100 (yellow 115, green 122, grey 130): about 31 crafts to 125. Each takes 1 {item:2841}, 2 {spell:3922} and 1 {item:2880}. Make the 29 {spell:3922} first. Use the 33 {spell:3922} you made earlier; the counts above leave them out. Practice Locks sell to rogues, or open them yourself. Needs an anvil nearby."] = "{item:6712} ist bei 100 orange (gelb 115, grün 122, grau 130): etwa 31 Herstellungen bis 125. Jede benötigt 1 {item:2841}, 2 {spell:3922} und 1 {item:2880}. Stell zuerst die 29 {spell:3922} her. Nutz die 33 {spell:3922}, die du früher hergestellt hast; die Zahlen oben lassen sie weg. Practice Locks verkaufen sich an Schurken, oder öffne sie selbst. Braucht einen Amboss in der Nähe.",
+	-- ["{item:6712} is orange at 100 (yellow 115, green 122, grey 130): about 31 crafts to 125. Each takes 1 {item:2841}, 2 {spell:3922} and 1 {item:2880}. Make the 29 {spell:3922} first. Use the 33 {spell:3922} you made earlier; the counts above leave them out. Practice Locks sell to rogues, or open them yourself. Needs an anvil nearby. If you got here without learning {spell:3922}, learn it now: an earlier step teaches it."] = "{item:6712} ist bei Level 100 orange (gelb 115, grün 122, grau 130): etwa 31 Künste bis 125. Jedes nimmt 1 {item:2841}, 2 {spell:3922} und 1 {item:2880}. Mache zuerst die 29 {spell:3922}. Nutze die 33 {spell:3922}, die du vorher hergestellt hast; die obigen Zählungen lassen sie entfallen. Übungs-Schloss lässt sich Meuchelmördern verkaufen oder man öffnet sie selbst. Benötigt eine Amboss in der Nähe. Falls du hier noch {spell:3922} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
+	-- ["{item:6712} to 125"] = "{item:6712} bis 125",
 	-- ["{item:7912} (Alliance)"] = "{item:7912} (Allianz)",
 	-- ["{item:7912} (Horde)"] = "{item:7912} (Horde)",
 	-- ["{item:7912} comes from {object:2040} nodes ({skill:186}); this is the densest cluster in the data. The Auction House works too."] = "{item:7912} stammt aus Vorkommen von {object:2040} ({skill:186}); das ist die dichteste Ansammlung in den Daten. Das Auktionshaus geht auch.",
@@ -594,33 +944,63 @@ return {
 	-- ["{skill:186}: smelt {item:3575} (or the Auction House)"] = "{skill:186}: {item:3575} verhütten (oder das Auktionshaus)",
 	-- ["{skill:186}: smelt {item:3858} (or the Auction House)"] = "{skill:186}: {item:3858} verhütten (oder das Auktionshaus)",
 	-- ["{skill:202} 1-75: Auction House"] = "{skill:202} 1-75: Auktionshaus",
+	-- ["{skill:202} 1-75: vendor goods"] = "{skill:202} 1-75: Händlerwaren",
 	-- ["{skill:202} 150-225: Auction House"] = "{skill:202} 150-225: Auktionshaus",
+	-- ["{skill:202} 150-225: vendor goods"] = "{skill:202} 150-225: Händlerwaren",
 	-- ["{skill:202} 225-300: Auction House"] = "{skill:202} 225-300: Auktionshaus",
 	-- ["{skill:202} 75-150: Auction House"] = "{skill:202} 75-150: Auktionshaus",
+	-- ["{skill:202} 75-150: vendor goods"] = "{skill:202} 75-150: Händlerwaren",
 	-- ["{skill:202} materials for 1-75"] = "Materialien für {skill:202} 1-75",
 	-- ["{skill:202} materials for 150-225"] = "Materialien für {skill:202} 150-225",
 	-- ["{skill:202} materials for 225-300"] = "Materialien für {skill:202} 225-300",
 	-- ["{skill:202} materials for 75-150"] = "Materialien für {skill:202} 75-150",
+	-- ["{skill:202} recipes at 100"] = "{skill:202}-Rezepte bei 100",
 	-- ["{skill:202} recipes at 111"] = "Rezepte für {skill:202} bei 111",
+	-- ["{skill:202} recipes at 125"] = "Rezepte für {skill:202} bei 125",
 	-- ["{skill:202} recipes at 139"] = "Rezepte für {skill:202} bei 139",
+	-- ["{skill:202} recipes at 140"] = "{skill:202}-Rezepte bei 140",
+	-- ["{skill:202} recipes at 175"] = "Rezepte für {skill:202} bei 175",
+	-- ["{skill:202} recipes at 191"] = "{skill:202}-Rezepte bei 191",
+	-- ["{skill:202} recipes at 210"] = "Rezepte für {skill:202} bei 210",
+	-- ["{skill:202} recipes at 245"] = "Rezepte für {skill:202} bei 245",
+	-- ["{skill:202} recipes at 35"] = "{skill:202}-Rezepte bei 35",
 	-- ["{skill:202} recipes at 45"] = "Rezepte für {skill:202} bei 45",
+	-- ["{skill:202} recipes at 57"] = "{skill:202}-Rezepte bei 57",
 	-- ["{skill:202} recipes at 60"] = "Rezepte für {skill:202} bei 60",
 	-- ["{skill:202} recipes at 80"] = "Rezepte für {skill:202} bei 80",
 	-- ["{skill:202} recipes at 85"] = "Rezepte für {skill:202} bei 85",
 	-- ["{skill:202} recipes at 95"] = "Rezepte für {skill:202} bei 95",
 	-- ["{skill:202} runs alongside leveling. Forever's Legacy System rewards crafting professions at skill 150, 225 and 300 (the Journeyman, Expert and Artisan caps), so each of those checkpoints counts. Materials for 1-75 are worth about 62s in all."] = "{skill:202} läuft neben dem Leveln her. Forevers Vermächtnissystem belohnt herstellende Berufe bei Fertigkeit 150, 225 und 300 (die Obergrenzen für Geselle, Experte und Fachmann), daher zählt jeder dieser Kontrollpunkte. Die Materialien für 1-75 sind insgesamt etwa 62s wert.",
+	-- ["{spell:3918} is orange at 1 (yellow 20, green 30, grey 40): about 46 crafts to 35. Each takes 1 {item:2835}. One {item:2835} a craft; {item:2835} comes with the {item:2770} from Copper Veins."] = "{spell:3918} ist bei 1 orange (gelb 20, grün 30, grau 40): etwa 46 Herstellungen bis 35. Jede benötigt 1 {item:2835}. Ein {item:2835} pro Herstellung; {item:2835} fällt zusammen mit dem {item:2770} aus Kupferadern an.",
+	-- ["{spell:3918} to 35"] = "{spell:3918} bis 35",
 	-- ["{spell:3918} to 37"] = "{spell:3918} bis 37",
 	-- ["{spell:3920} to 45"] = "{spell:3920} bis 45",
+	-- ["{spell:3922} is orange at 35 (yellow 45, green 52, grey 60): about 33 crafts to 57. Each takes 1 {item:2840}. One {item:2840} a craft. Keep the bolts: Practice Locks and later gadgets take them. Needs an anvil nearby. {item:5956} is a tool: keep it in your bags."] = "{spell:3922} ist bei 35 orange (gelb 45, grün 52, grau 60): etwa 33 Herstellungen bis 57. Jede benötigt 1 {item:2840}. Ein {item:2840} pro Herstellung. Behalte die Bolzen: Practice Locks und spätere Gadgets brauchen sie. Braucht einen Amboss in der Nähe. {item:5956} ist ein Werkzeug: Behalte ihn in deinen Taschen.",
+	-- ["{spell:3922} to 57"] = "{spell:3922} bis 57",
 	-- ["{spell:3922} to 60"] = "{spell:3922} bis 60",
 	-- ["{spell:3923} to 75"] = "{spell:3923} bis 75",
 	-- ["{spell:3923} to 80"] = "{spell:3923} bis 80",
+	-- ["{spell:3924} is orange at 57 (yellow 80, green 95, grey 110): about 18 crafts to 75, a point every craft. Each takes 2 {item:2840} and 1 {item:2880}. Two Copper Bars and a {item:2880} a craft (blacksmithing and engineering suppliers). Needs an anvil nearby. Make the {item:6219} now, while it still gives a point: a later recipe needs it in your bags, so keep it there."] = "{spell:3924} ist bei 57 orange (gelb 80, grün 95, grau 110): etwa 18 Herstellungen bis 75, ein Punkt pro Herstellung. Jede benötigt 2 {item:2840} und 1 {item:2880}. Zwei Kupferbarren und ein {item:2880} pro Herstellung (Schmiedekunst- und Ingenieurskunsthändler). Braucht einen Amboss in der Nähe. Stell jetzt die {item:6219} her, solange sie noch einen Punkt gibt: Ein späteres Rezept braucht sie in deinen Taschen, behalte sie also dort.",
 	-- ["{spell:3924} is yellow at 94 (yellow 80, green 95, grey 110): about 14 crafts to 100. Each takes 2 {item:2840} and 1 {item:2880}. Two Copper Bars and a {item:2880} a craft (blacksmithing and engineering suppliers). Needs an anvil nearby."] = "{spell:3924} ist bei 94 gelb (gelb 80, grün 95, grau 110): etwa 14 Herstellungen bis 100. Jede benötigt 2 {item:2840} und 1 {item:2880}. Zwei Kupferbarren und ein {item:2880} pro Herstellung (Schmiedekunst- und Ingenieurskunsthändler). Braucht einen Amboss in der Nähe.",
+	-- ["{spell:3924} is yellow at 94 (yellow 80, green 95, grey 110): about 14 crafts to 100. Each takes 2 {item:2840} and 1 {item:2880}. Two Copper Bars and a {item:2880} a craft (blacksmithing and engineering suppliers). Needs an anvil nearby. If you got here without learning {spell:3924}, learn it now: an earlier step teaches it."] = "{spell:3924} ist bei Level 94 gelb (gelb 80, grün 95, grau 110): etwa 14 Künste bis 100. Jedes nimmt 2 {item:2840} und 1 {item:2880}. Zwei Kupferbarren und ein {item:2880} pro Kunst (Schmiedehandwerker und Ingenieurhandwerker von Lieferanten). Benötigt eine Amboss in der Nähe. Falls du hier noch {spell:3924} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
+	-- ["{spell:3924} to 100"] = "{spell:3924} bis 100",
+	-- ["{spell:3924} to 75"] = "{spell:3924} bis 75",
 	-- ["{spell:3924} to 85"] = "{spell:3924} bis 85",
 	-- ["{spell:3926} to 111"] = "{spell:3926} bis 111",
 	-- ["{spell:3929} to 95"] = "{spell:3929} bis 95",
+	-- ["{spell:3930} is orange at 75 (yellow 85, green 90, grey 95): about 15 crafts to 94. Each takes 1 {spell:3929} and 1 {item:2840} and makes 200. Make the 15 {spell:3929} first: it gives points too while not grey. The {spell:3929} in each gives its own point while it is not grey: two chances a craft. Sell the shot to hunters or a vendor."] = "{spell:3930} ist bei 75 orange (gelb 85, grün 90, grau 95): etwa 15 Herstellungen bis 94. Jede benötigt 1 {spell:3929} und 1 {item:2840} und ergibt 200. Stell zuerst die 15 {spell:3929} her: Es gibt auch Punkte, solange es nicht grau ist. Das {spell:3929} in jeder gibt seinen eigenen Punkt, solange es nicht grau ist: zwei Chancen pro Herstellung. Verkauf die Munition an Jäger oder einen Händler.",
+	-- ["{spell:3930} to 94"] = "{spell:3930} bis 94",
 	-- ["{spell:3937} to 125"] = "{spell:3937} bis 125",
 	-- ["{spell:3942} to 150"] = "{spell:3942} bis 150",
+	-- ["{spell:3945} is yellow at 125 (yellow 125, green 135, grey 145): about 27 crafts to 140. Each takes 1 {item:2838}. One {item:2838} a craft (Iron Deposits). Keep some: Iron Grenades take one each."] = "{spell:3945} ist bei 125 gelb (gelb 125, grün 135, grau 145): etwa 27 Herstellungen bis 140. Jede benötigt 1 {item:2838}. Ein {item:2838} pro Herstellung (Eisenvorkommen). Behalte einige: Iron Grenades brauchen je eins.",
 	-- ["{spell:3945} to 139"] = "{spell:3945} bis 139",
+	-- ["{spell:3945} to 140"] = "{spell:3945} bis 140",
+	-- ["{spell:3950} is yellow at 140 (yellow 140, green 165, grey 190): about 10 crafts to 150. Each takes 2 {item:4377}, 3 {item:2841} and 1 {spell:3973} and makes 3. Make the 10 {spell:3973} (2 crafts) first. Use the 20 {item:4377} you made earlier; the counts above leave them out. The trainer teaches it, and it is the cheapest way through these points in the data. Needs an anvil nearby. {skill:202} 150 is a Legacy System milestone."] = "{spell:3950} ist bei 140 gelb (gelb 140, grün 165, grau 190): etwa 10 Herstellungen bis 150. Jede benötigt 2 {item:4377}, 3 {item:2841} und 1 {spell:3973} und ergibt 3. Stell zuerst die 10 {spell:3973} her (2 Herstellungen). Nutz die 20 {item:4377}, die du früher hergestellt hast; die Zahlen oben lassen sie weg. Der Lehrer bringt es bei, und es ist der günstigste Weg durch diese Punkte in den Daten. Braucht einen Amboss in der Nähe. {skill:202} 150 ist ein Meilenstein des Vermächtnissystems.",
+	-- ["{spell:3950} to 150"] = "{spell:3950} bis 150",
+	-- ["{spell:3953} is yellow at 166 (yellow 145, green 170, grey 195): about 19 crafts to 175. Each takes 2 {item:2841}, 1 {item:2319} and 1 {item:2592}. Bronze Frameworks are parts for later gadgets; the extras sell to vendors."] = "{spell:3953} ist bei 166 gelb (gelb 145, grün 170, grau 195): etwa 19 Herstellungen bis 175. Jede benötigt 2 {item:2841}, 1 {item:2319} und 1 {item:2592}. Bronzegerüste sind Teile für spätere Gadgets; die überzähligen verkaufst du an Händler.",
+	-- ["{spell:3953} to 175"] = "{spell:3953} bis 175",
 	-- ["{spell:3967} is yellow at 191 (yellow 190, green 210, grey 230): about 27 crafts to 210. Each takes 3 {item:3575}, 3 {spell:3945} and 1 {spell:3973} and makes 2. Make the 74 {spell:3945} and 30 {spell:3973} (6 crafts) first. Use the 7 {spell:3945} you made earlier; the counts above leave them out. A {item:2842} makes five Silver Contacts (grey by now: no points, but no trip to a vendor either); the {spell:3945} comes from {item:2838}. Each craft makes two bombs. Specialisation (optional): at 200 and character level 30, {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) or Tinkerwiz ({area:392}) sends you to {spell:20220} ({npc:7944}, {zone:1455}, or {npc:7406}, {area:35}: 6 Mithril Tubes, an {item:4407} and 2 Advanced Target Dummies) or Goblin Engineering ({npc:8126}, {area:976}: 20 Big Iron Bombs, 20 {item:10507} and 5 {npc:2675}). The {item:4407} schematic now binds when picked up, but the quest takes a scope someone else made. The membership card lasts 14 days of play; renewing it costs 2g. You can take only one; neither is needed for 300, and the beta never tested them (it stopped at level 30). Needs an anvil nearby."] = "{spell:3967} ist bei 191 gelb (gelb 190, grün 210, grau 230): etwa 27 Herstellungen bis 210. Jede benötigt 3 {item:3575}, 3 {spell:3945} und 1 {spell:3973} und ergibt 2. Stell zuerst die 74 {spell:3945} und 30 {spell:3973} (6 Herstellungen) her. Verwende die 7 {spell:3945}, die du früher hergestellt hast; die Zahlen oben lassen sie weg. Ein {item:2842} ergibt fünf Silver Contacts (inzwischen grau: keine Punkte, aber auch kein Weg zu einem Händler); das {spell:3945} stammt aus {item:2838}. Jede Herstellung ergibt zwei Bomben. Spezialisierung (optional): Bei 200 und Charakterstufe 30 schicken dich {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) oder Tinkerwiz ({area:392}) zu {spell:20220} ({npc:7944}, {zone:1455}, oder {npc:7406}, {area:35}: 6 Mithril Tubes, ein {item:4407} und 2 Advanced Target Dummies) oder zur Goblin Engineering ({npc:8126}, {area:976}: 20 Big Iron Bombs, 20 {item:10507} und 5 {npc:2675}). Das Schema für den {item:4407} wird jetzt beim Aufheben gebunden, aber die Quest nimmt ein Zielfernrohr, das jemand anderes hergestellt hat. Die Mitgliedskarte gilt 14 Spieltage; die Verlängerung kostet 2g. Du kannst nur eine nehmen; für 300 braucht man keine von beiden, und die Beta hat sie nie getestet (sie endete bei Stufe 30). Braucht einen Amboss in der Nähe.",
+	-- ["{spell:3967} is yellow at 191 (yellow 190, green 210, grey 230): about 27 crafts to 210. Each takes 3 {item:3575}, 3 {spell:3945} and 1 {spell:3973} and makes 2. Make the 74 {spell:3945} and 30 {spell:3973} (6 crafts) first. Use the 7 {spell:3945} you made earlier; the counts above leave them out. A {item:2842} makes five Silver Contacts (grey by now: no points, but no trip to a vendor either); the {spell:3945} comes from {item:2838}. Each craft makes two bombs. Specialisation (optional): at 200 and character level 30, {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) or Tinkerwiz ({area:392}) sends you to {spell:20220} ({npc:7944}, {zone:1455}, or {npc:7406}, {area:35}: 6 Mithril Tubes, an {item:4407} and 2 Advanced Target Dummies) or Goblin Engineering ({npc:8126}, {area:976}: 20 Big Iron Bombs, 20 {item:10507} and 5 {npc:2675}). The {item:4407} schematic now binds when picked up, but the quest takes a scope someone else made. The membership card lasts 14 days of play; renewing it costs 2g. You can take only one; neither is needed for 300, and the beta never tested them (it stopped at level 30). Needs an anvil nearby. If you got here without learning {spell:3945} and {spell:3973}, learn them now: an earlier step teaches them."] = "{spell:3967} ist bei Level 191 gelb (gelb 190, grün 210, grau 230): etwa 27 Künste bis 210. Jedes nimmt 3 {item:3575}, 3 {spell:3945} und 1 {spell:3973} und liefert 2. Mache zuerst die 74 {spell:3945} und 30 {spell:3973} (6 Künste). Nutze die 7 {spell:3945}, die du vorher hergestellt hast; die obigen Zählungen lassen sie entfallen. Ein {item:2842} ergibt fünf Silberkontakte (grau jetzt: keine Punkte, aber auch kein Strafreisekostenkonto). Das {spell:3945} kommt von {item:2838}. Jeder Kunst liefern zwei Bomben. Spezialisierung (optional): bei 200 Charakterebene nimmt {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) oder Tinkerwiz ({area:392}) dich zu {spell:20220} ({npc:7944}, {zone:1455}, oder {npc:7406}, {area:35}: 6 Mithril-Rohre, ein {item:4407} und 2 Advanced-Ziel-Dummys) oder Goblin-Ingenieurswesen ({npc:8126}, {area:976}: 20 Big-Iron-Bomben, 20 {item:10507} und 5 {npc:2675}) ab. Das {item:4407}-Skript bindet jetzt, sobald es aufgehoben wird, aber der Quest nimmt ein Scope eines anderen her. Die Mitgliederkarte hält 14 Spieldage; die Verlängerung kostet 2 Golds. Du kannst nur einen nehmen; keiner ist für 300 nötig, und die Beta hat sie nie getestet (es stoppte auf Level 30). Benötigt eine Amboss in der Nähe. Falls du hier noch {spell:3945} und {spell:3973} nicht beherrschst: lern es jetzt; ein früherer Schritt vermittelt es.",
 	-- ["{spell:3967} is yellow at 191 (yellow 190, green 210, grey 230): about 27 crafts to 210. Each takes 3 {item:3575}, 3 {spell:3945} and 1 {spell:3973} and makes 2. Make the 74 {spell:3945} and 30 {spell:3973} (6 crafts) first. Use the 7 {spell:3945} you made earlier; the counts above leave them out. A {item:2842} makes five Silver Contacts (grey by now: no points, but no trip to a vendor either); the {spell:3945} comes from {item:2838}. Each craft makes two bombs. Specialisation (optional): at 200 and character level 30, {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) or Tinkerwiz ({area:392}) sends you to {spell:20220} ({npc:7944}, {zone:1455}, or {npc:7406}, {area:35}: 6 Mithril Tubes, an {item:4407} and 2 Advanced Target Dummies) or Goblin Engineering ({npc:8126}, {area:976}: 20 Big Iron Bombs, 20 {item:10507} and 5 {npc:2675}). The {item:4407} schematic now binds when picked up, but the quest takes a scope someone else made. The membership card lasts 14 days of play; renewing it costs 2g. You can take only one; neither is needed for 300, and the beta never tested them (it stopped at level 30). Needs an anvil nearby. {item:2842} (6 for 150-225): {skill:186}: smelt {item:2775}; or the Auction House. {item:3575} (81 for 150-225): {skill:186}: smelt {item:2772}; or the Auction House."] = "{spell:3967} ist bei 191 gelb (gelb 190, grün 210, grau 230): etwa 27 Herstellungen bis 210. Jede benötigt 3 {item:3575}, 3 {spell:3945} und 1 {spell:3973} und ergibt 2. Stell zuerst die 74 {spell:3945} und 30 {spell:3973} (6 Herstellungen) her. Nutz die 7 {spell:3945}, die du früher hergestellt hast; die Zahlen oben lassen sie weg. Aus einem {item:2842} entstehen fünf Silver Contacts (inzwischen grau: keine Punkte, aber auch kein Weg zu einem Händler); das {spell:3945} stammt aus {item:2838}. Jede Herstellung ergibt zwei Bomben. Spezialisierung (optional): Bei 200 und Charakterstufe 30 schickt dich {npc:5174} ({zone:1455}), {npc:5518} ({zone:1453}), {npc:4586} ({zone:1458}) oder Tinkerwiz ({area:392}) zu {spell:20220} ({npc:7944}, {zone:1455}, oder {npc:7406}, {area:35}: 6 Mithril Tubes, ein {item:4407} und 2 Advanced Target Dummies) oder zu Goblin Engineering ({npc:8126}, {area:976}: 20 Big Iron Bombs, 20 {item:10507} und 5 {npc:2675}). Das Schema für {item:4407} ist inzwischen beim Aufheben gebunden, aber die Quest verlangt ein Zielfernrohr, das jemand anderes hergestellt hat. Die Mitgliedskarte gilt 14 Spieltage; die Verlängerung kostet 2g. Du kannst nur eine nehmen; für 300 braucht man keine von beiden, und die Beta hat sie nie getestet (sie endete bei Stufe 30). Braucht einen Amboss in der Nähe. {item:2842} (6 für 150-225): {skill:186}: {item:2775} schmelzen; oder im Auktionshaus. {item:3575} (81 für 150-225): {skill:186}: {item:2772} schmelzen; oder im Auktionshaus.",
+	-- ["{spell:3967} to 210"] = "{spell:3967} bis 210",
 }

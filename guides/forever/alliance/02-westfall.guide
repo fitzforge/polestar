@@ -144,9 +144,10 @@ step The Binding
   only Gnome,Warlock
   when onquest 1688,1689
   zone Stormwind City
-  tip North along the road from Goldshire to Stormwind: Gakin the Darkbinder waits in the cellar of the Slaughtered Lamb, in the Mage Quarter. Use the Bloodstone Choker at the summoning circle there and defeat the voidwalker it calls, then back south through Goldshire to Westfall.
+  tip Gakin the Darkbinder is in the cellar of the Slaughtered Lamb, in Stormwind's Mage Quarter.
   turnin 1688                                 -- Gakin the Darkbinder
   accept 1689
+  use 6928 quest 1689.1 @39.1,84.4 map 1453 live
   kill 5676 quest 1689.1                      -- Summoned Voidwalker: use the Bloodstone Choker at the circle
   turnin 1689                                 -- Summon Voidwalker
 
@@ -155,8 +156,9 @@ step The Binding
   when turnedin 1688
   when available 1689
   zone Stormwind City
-  tip Surena's Choker is already with Gakin the Darkbinder: take The Binding from him in the cellar of the Slaughtered Lamb, in the Mage Quarter. Use the Bloodstone Choker at the summoning circle there and defeat the voidwalker it calls.
+  tip Gakin the Darkbinder is in the cellar of the Slaughtered Lamb, in Stormwind's Mage Quarter.
   accept 1689
+  use 6928 quest 1689.1 @39.1,84.4 map 1453 live
   kill 5676 quest 1689.1                      -- Summoned Voidwalker: use the Bloodstone Choker at the circle
   turnin 1689                                 -- Summon Voidwalker
 
@@ -301,6 +303,7 @@ step Defias Trappers and Smugglers
   kill 504 quest 12
 
 step Molsen Farm's well
+  use 254545 quest 92742.2 @46.1,38.2
   collect 254547 quest 92742.2 @46.1,38.2     -- Fill the vial at the farm's well
 
 step The gnoll hills
@@ -326,6 +329,7 @@ step Furlbrow's Wardrobe
 
 step The Jansen Stead
   collect 1528 quest 151 @56.9,20.7           -- Sacks of Oats in the fields around the farm
+  use 254545 quest 92742.1 @56.6,18.6
   collect 254546 quest 92742.1 @56.6,18.6     -- Fill the vial at the well
   turnin 64                                   -- Farmer Furlbrow
   turnin 151                                  -- Verna Furlbrow
@@ -427,7 +431,7 @@ step The Tome of Divinity
   zone Stormwind City
   tip Duthorian Rall and Gazin Tenorm are in the Cathedral of Light; Stephanie Turner stands in the Trade District and asks for ten Linen Cloth (humanoids drop it; the Auction House sells it).
   turnin 1641 direct only Human -- Duthorian Rall
-  accept 1642 only Human -- Right-click the Tome of Divinity he gives you
+  accept 1642 item 6775 only Human -- Right-click the Tome of Divinity he gives you
   turnin 1642 only Human -- Duthorian Rall
   accept 1643 only Human
   turnin 1643 only Human -- Stephanie Turner, Trade District
@@ -539,21 +543,21 @@ step Gelman Stonehand
   when onquest 97923
   when complete 97923
   zone Stormwind City
-  complete 97923 @58.95,37.79                 -- talk to the trainer
+  complete 97923 @58.95,37.79 map 1453 live -- talk to the trainer
   turnin 97923                                -- Gelman Stonehand, Dwarven District: Camping 101: Mining
 
 step Sprite Jumpsprocket
   when onquest 97918
   when complete 97918
   zone Stormwind City
-  complete 97918 @61.76,30.48                 -- talk to the trainer
+  complete 97918 @61.76,30.48 map 1453 live -- talk to the trainer
   turnin 97918                                -- Sprite Jumpsprocket, Dwarven District: Camping 101: Engineering
 
 step Betty Quin
   when onquest 97917
   when complete 97917
   zone Stormwind City
-  complete 97917 @52.92,73.96                 -- talk to the trainer
+  complete 97917 @52.92,73.96 map 1453 live -- talk to the trainer
   turnin 97917                                -- Betty Quin: Camping 101: Enchanting
 
 step Jennea Cannon
