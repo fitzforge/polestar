@@ -390,6 +390,8 @@ mod nav_rune_stop;
 mod nav_spf;
 #[path = "nav-trail.rs"]
 mod nav_trail;
+#[path = "nav-trail-slope.rs"]
+mod nav_trail_slope;
 #[path = "nav-transit.rs"]
 mod nav_transit;
 #[path = "new-in-forever.rs"]

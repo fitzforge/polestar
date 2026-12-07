@@ -2697,8 +2697,13 @@ end
 -- joined for this map's searches (st.trail: a step each way at its length, read by `search`), until the next
 -- SetTrail; nil clears it. A walk then goes where the player walked. Nothing is stored or shipped, and the profile's
 -- costs and the walk's policy apply to those steps as to any. Each place stands on the surface nearest the last
--- one's height (its own when it has one); two whose surfaces lie further apart in height than Path.trailRise yards a
--- yard plus Path.trailPad (a fence's step, a bank) are never joined: another floor, not a gap. The searches of a set
+-- one's height (its own when it has one; Grid.snap), and a place without its own height that snap puts more than a
+-- cell from its own on its own cell's surface nearest that height, when the cell has one (Thousand Needles'
+-- Windbreak Canyon, Fitz on 0.4.5 rc1: up a slope steeper than about 1 in 2, snap's least distance plus twice the
+-- height gap kept the places on the last one's height cells away from the player's, until one jumped to a node no
+-- short way joins: a gap no one walked; a cell off, the grid's own one-cell hole at a tunnel's mouth stays bridged).
+-- Two whose surfaces lie further apart in height than Path.trailRise yards a yard plus Path.trailPad (a fence's
+-- step, a bank) are never joined: another floor, not a gap. The searches of a set
 -- trail are their own (weights' tag carries its
 -- version; a trail with the same joins keeps it, so caches stay). Reads decoded clusters only: a place in a cluster
 -- not decoded (dropped at rest, never searched) is passed over, so a walk asked at a step change never decodes the
@@ -2763,6 +2768,12 @@ function Path.SetTrail(map, samples)
 			node = mnode[j] or nil
 		elseif c then
 			node = snap(st, k, lc, x, y, h)
+			if node and z == nil and h then
+				local at = node < N and node or floorCell(c, node)
+				if abs(floor(at / C) - floor(lc / C)) > 1 or abs(at % C - lc % C) > 1 then
+					node = standing(st, k, lc, h) or node
+				end
+			end
 		end
 		-- (In place: entry s is written after entry s + shift, which is not before it, was read.)
 		mx[s], my[s], mh[s], mnode[s], mc[s] = x, y, h or false, node or false, c
