@@ -965,7 +965,9 @@ function renderPair(ctx, pair) {
 			}
 			// The gathering skill to 300 before the last stretch's craft (and before its station step).
 			if ((b.kind === 'station' && last(next)) || (last(b) && !(prev && prev.kind === 'station'))) raiseTo(300, (a, c) => `${G} ${c} first: the guide ends with ${P}.`);
-			out.push('', ...asWritten(b, partner));
+			// A kept part's catch-up gathers what the pair gathers (`asWritten`); any other step, a get that fell through
+			// above (a drop no beast of the variant gives) included, stands as the crafting guide wrote it.
+			out.push('', ...(b.kind === 'catchup' ? asWritten(b, partner) : b.lines));
 			if (!learnedG && (b.kind === 'tool' || (b.kind === 'train' && !(next && next.kind === 'tool')))) {
 				// The gathering profession on the first trip: learned, and its tool bought (after the crafting
 				// profession's tool, or straight after learning it when it has none: Alchemy, Tailoring).
