@@ -53,12 +53,12 @@ end
 -- (rows, caches).
 local C = {}
 function C.autoAccept()
-	return { kind = "toggle", key = "behavior.autoAccept", label = L["Accept guide quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
-		search = "auto accept, auto quest, accept quests automatically, autoaccept, pick up quests" }
+	return { kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
+		search = "auto-accept, auto accept, auto quest, accept quests automatically, autoaccept, pick up quests, accept guide quests" }
 end
 function C.autoTurnin()
-	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Turn in guide quests"], help = L["Never picks between rewards. Hold Shift to skip."],
-		search = "auto turn in, auto complete, hand in quests automatically, turnin, autoturnin, complete quests" }
+	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Never picks between rewards. Hold Shift to skip."],
+		search = "auto turn-in, auto turn in, auto complete, hand in quests automatically, turnin, autoturnin, complete quests, turn in guide quests" }
 end
 function C.instantQuestText()
 	return { kind = "toggle", key = "qol.instantQuestText", label = L["Instant quest text"],
@@ -212,6 +212,9 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 	{ kind = "toggle", key = "qol.pingTarget", label = L["Ping what they target"],
 		help = L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."],
 		search = "ping, pings, pinging, ping target, ping mob, ping npc, ping quest, group ping, party ping, point out, callout, show my group, right click ping" },
+	{ kind = "toggle", key = "qol.targetMacro", label = L["PolestarTarget macro"], new = "0.4.5",
+		help = L["On, Polestar makes an account macro named PolestarTarget (/macro, General) for an action bar or a controller button: it targets the step's mobs and NPCs, and Polestar rewrites it as the step changes. Off, the macro is taken away again. It needs one free account macro slot; with none, chat says so and nothing is made.\n\nDefault: off."],
+		search = "macro, action bar, controller, gamepad, target macro, polestartarget" },
 	-- The right click's ping as keys (Bindings.xml): unbound until the player picks one.
 	{ kind = "binding", action = "CLICK PolestarTargetButton:RightButton", label = L["Target and ping"],
 		help = L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."],
@@ -252,7 +255,7 @@ register(QUESTING, L["Quests"], L["Faster questing"], {
 register(QUESTING, L["Quests"], L["Quest log"], {
 	Ref("toggle", "qol.hideQuestTracker"),
 	{ kind = "button", button = L["Show"], label = L["Clean up quest log"],
-		help = L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."],
+		help = L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."],
 		onClick = function() ns.Fire("SHOW_QUEST_ROOM") end },
 	C.instanceTrack(),
 })
@@ -438,6 +441,11 @@ register(QOL, L["Vendors"], L["Bags"], {
 	{ kind = "toggle", key = "qol.itemMarksClick", label = L["Ctrl+Alt-click cycles"], child = true, disabled = function() return not QoL.On("itemMarks") end,
 		help = L["Ctrl+Alt-click an item to mark it as junk, again to keep it, and again to clear it. Turn it off to mark items only with the Mark as junk and Mark to keep keys."],
 		search = "bags, junk, mark junk, keep item, ctrl alt click, modifier click" },
+	{ kind = "button", button = L["Show"], label = L["Marked items"],
+		help = L["Opens a window with the items you marked as junk and the ones you marked to keep, where you can switch a mark or take it off."],
+		search = "bags, junk, keep, marks, marked items, list, protect item, sell list, clear marks",
+		needs = function() return QoL.Marks ~= nil end,
+		onClick = function() if QoL.Marks then QoL.Marks.Show() end end },
 })
 
 -- After the trainer reminders (UI/Options.lua). The level-up card and the old
@@ -447,6 +455,13 @@ register(QOL, L["Leveling"], L["Trainers"], {
 	{ kind = "toggle", key = "qol.ridingReminder", label = L["Riding reminder"],
 		help = L["At level 40 and 60, if you have not learned riding yet, says the cost in chat (with any Honored discount) and points the arrow at your race's riding trainer when you can afford it. Warlocks and Alliance Paladins are sent to their free-mount quest NPC instead. Once per tier per character."],
 		search = "mount, riding, horse, epic mount, level 40, level 60" },
+	{ kind = "toggle", key = "qol.trainerPanel", label = L["Class trainer panel"],
+		help = L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."],
+		search = "class trainer, trainer panel, spells, buy, skip, cost, gold, next visit" },
+	{ kind = "toggle", key = "qol.trainerSaveRiding", label = L["Set aside gold for riding"], child = true,
+		disabled = function() return not QoL.On("trainerPanel") end,
+		help = L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."],
+		search = "riding, mount, save, savings, gold, 100g, 1000g, level 40, level 60, trainer" },
 	{ kind = "toggle", key = "qol.levelUpSpells", label = L["New spells at level-up"],
 		help = L["When you level up, a card on the guide window shows the class spells you can now train, what they cost together and the nearest class trainer, with a button for the arrow. Not in combat or instances, and not on levels with nothing new."],
 		search = "level up, ding, new spells, trainer, train, ranks, abilities, cost" },

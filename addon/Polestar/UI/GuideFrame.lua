@@ -1112,7 +1112,8 @@ GF.Part(function(GF)
 			W.Uncolor(r.Icon)
 			r.Icon:SetVertexColor(1, 1, 1, 1)
 		else
-			r.Icon:SetTexture(done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
+			-- A heading (Free mode's quest name over its objectives) has no glyph.
+			r.Icon:SetTexture((not goal.heading) and (done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t)) or nil)
 			r.Icon:SetTexCoord(0, 1, 0, 1)
 			if skipped then
 				W.Color(r.Icon, "textMuted", 0.8)
@@ -1171,7 +1172,14 @@ GF.Part(function(GF)
 		-- colour, and its line says so. A goal marked `accent` (a pick-up
 		-- guide's "Comes back at level N") takes the look's accent.
 		local warn = goal.pinOpen and not done and not skipped
-		W.Color(r.Text, (done or skipped) and "textMuted" or (warn and "warning" or (goal.accent and "accent") or (aside and "textDim" or "text")))
+		W.Color(r.Text, (done or skipped) and "textMuted" or (warn and "warning" or (goal.accent and "accent") or (goal.heading and "quest") or (aside and "textDim" or "text")))
+		-- A heading is small, in the font of the line under a step's title.
+		local role = goal.heading and "small" or "goal"
+		if r.psRole ~= role and (r.psRole or role ~= "goal") then
+			Theme.Font(r.Text, role)
+			GF.SizeAs(r.Text, goal.heading and "detail" or "goal")
+			r.psRole = role
+		end
 		local sub = UI.GoalSubline(goal, person.Where:IsShown() and person.psPlace and person.psPlace.map or nil, noParty, noMissing, noEscort, noFinder)
 		if goal.unavailable and noReason then sub = nil end
 		if warn then
@@ -2033,6 +2041,11 @@ GF.Part(function(GF)
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
+		-- A planner's step for several quests (Free mode's stop) says how many.
+		if view.quests and kind == "here" then
+			local n = string.format(L["%d quests"], view.quests)
+			where = where and (where .. " \194\183 " .. n) or n
+		end
 		person.Where:SetText(where or "")
 		person.Where:SetShown(where ~= nil)
 		person.psPlace = place
@@ -2262,39 +2275,11 @@ GF.Part(function(GF)
 		return lk.id
 	end
 
-	-- The tab a class guide was opened from by the class quest heads-up
-	-- (UI/ClassToast.lua, CharState().classReturn), while that guide is still
-	-- open in another tab. -> { id, title, tab } | nil
-	function GF.ClassReturn(id)
-		local E = Engine()
-		local st = ns.CharState()
-		local from = st.classReturn and st.classReturn[id]
-		if not (from and E and E.GetTabs) then return nil end
-		local list = E.GetTabs()
-		for i, t in ipairs(list or {}) do
-			if t.guideId == from then return { id = from, title = t.title or from, tab = i } end
-		end
-		return nil
-	end
-
-	-- Close the finished class guide's tab and show the guide it came from.
-	function GF.CloseAndReturn(id)
-		local E = Engine()
-		local back = GF.ClassReturn(id)
-		if not (back and E and E.GetTabs and E.CloseTab) then return end
-		local list, active = E.GetTabs()
-		local mine = list and list[active] and list[active].guideId == id and active
-		ns.CharState().classReturn[id] = nil
-		if mine then E.CloseTab(mine, true) end
-		if E.SetGuide then E.SetGuide(back.id) end
-	end
-
 	-- A guide that is no leveling guide (a class, item or profession guide)
 	-- waiting at a `level` goal LEVEL_BACK levels or more above the character
 	-- (Brutal Armor's level 29 hold after Ruga's Bulwark at 21) leaves
 	-- nothing to do in it until then: the grind lines point back to leveling.
-	-- Where: the tab the class quest heads-up opened it from (GF.ClassReturn),
-	-- else the first open tab with a leveling guide, else the leveling guide
+	-- Where: the first open tab with a leveling guide, else the leveling guide
 	-- for the character now (Engine.StartingGuide), for a new tab.
 	-- -> { id, title, open (whether it is open in a tab) } | nil
 	local LEVEL_BACK = 2
@@ -2304,8 +2289,6 @@ GF.Part(function(GF)
 		local want = goal and goal.t == "level" and tonumber(goal.level)
 		local lv = (ns.Compat.GetPlayerInfo() or {}).level
 		if not (want and lv and want - lv >= LEVEL_BACK and guide and not levelingGuide(guide) and E and E.GetTabs and G and G.Get) then return nil end
-		local back = GF.ClassReturn(guide.id)
-		if back then return { id = back.id, title = back.title, open = true } end
 		for _, t in ipairs(E.GetTabs() or {}) do
 			local g = t.guideId ~= guide.id and G.Get(t.guideId)
 			if levelingGuide(g) then return { id = g.id, title = t.title or g.title or g.id, open = true } end
@@ -2564,19 +2547,8 @@ GF.Part(function(GF)
 			local nextGuide = nextId and G and G.Get and G.Get(nextId)
 			local choiceFrom = guide and E.PendingRouteChoice and E.PendingRouteChoice()
 			local afterRun = not choiceFrom and pickupKey(guide)
-			-- A class guide opened from the class quest heads-up (UI/ClassToast.lua)
-			-- in a tab of its own: close it and go back to the guide it came from.
-			local back = guide and not choiceFrom and not afterRun and GF.ClassReturn(guide.id)
 			empty.Title:SetText(L["Guide complete"])
-			if back then
-				empty.Text:SetText(string.format(L["Your class quest is done. Back to %s."], "|c" .. Theme.Hex("text") .. back.title .. "|r"))
-				W.SetButtonText(empty.Primary, L["Close and return"])
-				empty.Primary.psAction = function() GF.CloseAndReturn(guide.id) end
-				empty.Primary:Show()
-				W.SetButtonText(empty.Secondary, L["Browse guides"])
-				empty.Secondary.psAction = function() UI.ShowPicker() end
-				empty.Secondary:Show()
-			elseif choiceFrom then
+			if choiceFrom then
 				-- Several zones to continue in: the player picks (UI.RouteChoice).
 				empty.Text:SetText(L["Choose where to level next."])
 				W.SetButtonText(empty.Primary, L["Choose your path"])
@@ -4349,6 +4321,9 @@ GF.Part(function(GF)
 		-- Along the way: goals of along steps the route has passed. Shown only
 		-- while one is open (fillAlong).
 		along = CreateFrame("Frame", nil, body)
+		-- Its rows by name on it, for a skin's or a layout's hooks (Theme.GuideParts().along.Rows), as
+		-- While you're here's (here.Rows) and the steps before's (last.Rows) are.
+		along.Rows = alongRows
 		along.Rule = W.Divider(along)
 		along.Rule:SetPoint("TOPLEFT", along, "TOPLEFT", PAD, 0)
 		along.Rule:SetPoint("TOPRIGHT", along, "TOPRIGHT", -PAD, 0)
@@ -4404,9 +4379,10 @@ GF.Part(function(GF)
 		xp.Rest:SetWordWrap(false)
 		xp.Rest:Hide()
 		xp:SetScript("OnEnter", function(self)
-			if self.psSummary or self.psLine then
+			local summary = self.psLine and GF.XPSummary and GF.XPSummary(self.psStats) or nil
+			if summary or self.psLine then
 				local lines = {}
-				for _, l in ipairs({ self.psLine or false, self.psRest or false, self.psSummary or false }) do
+				for _, l in ipairs({ self.psLine or false, self.psRest or false, summary or false }) do
 					if l then lines[#lines + 1] = l end
 				end
 				W.Tooltip(self, tooltipAnchor(), L["Experience"], lines)
