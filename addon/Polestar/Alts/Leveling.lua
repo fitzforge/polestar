@@ -5,12 +5,15 @@
 -- A grouped bar chart: one group per level, one bar per character in its
 -- class colour (a second character of one class in a lighter or darker
 -- shade), the time axis fitted to the levels shown. As many levels as fit at
--- a readable bar width are shown; the arrows page through the rest. "Total
+-- a readable bar width are shown; the arrows page through the rest, the last
+-- page full and ending on the last level. "All levels" lays levels 1 to 60 side
+-- by side over the whole plot, bars packed tight, one hover per level. "Total
 -- time" draws in the bars' place one line per character
 -- through its play time to the end of each level, on that axis: over the bars
 -- the two scales would read as one. Under the chart the characters to show
--- (the first MAX_SHOWN ticked; the others a tick away) and, for the levels
--- shown, each one's time, kills and quests, the quickest whole level marked.
+-- (the first MAX_SHOWN ticked; the others a tick away; dimmed with no level in
+-- view) and, for the levels shown, a column per character with one: its time,
+-- kills and quests, the quickest whole level marked.
 -- Hovering a bar (its whole column) names the character, level, time, kills,
 -- quests and total. Characters with no level saved are named in a note.
 --
@@ -25,7 +28,8 @@ local max, min, floor, ceil, ipairs, pairs, format = math.max, math.min, math.fl
 
 if not (UI and W and W.SHELL and Alts) then return end
 
-local totals = false -- chart mode for this session; no saved setting
+local totals = false -- chart modes for this session; no saved setting
+local wide = false
 
 local HEAD_H = 28 -- the pager and the switch above the chart
 local PLOT_H = 180
@@ -34,6 +38,8 @@ local AXIS_H = 20 -- the level labels under it
 local BAR_W, BAR_MIN, BAR_GAP, GROUP_GAP = 12, 6, 1, 10
 local MIN_LEVELS = 5 -- bars narrow down to BAR_MIN before fewer levels than this fit
 local TICKS = 4
+local CAP = 60 -- the level cap: "All levels" spans 1 to this
+local WIDE_GAP = 3 -- at most, between levels in "All levels"
 local MAX_SHOWN = 4 -- leave room for times, kills and quests in the table
 local LEGEND_H = 22
 local ROW_H = 34 -- a table row: the time, kills and quests under it
@@ -88,7 +94,7 @@ local function repaint()
 end
 
 local function page(d)
-	first = first + d * (view.perPage or 1)
+	first = first + d * (view.perPage or 1) -- Render clamps it
 	repaint()
 end
 
@@ -125,6 +131,19 @@ local function barLeave(self)
 	W.HideTooltip(self)
 end
 
+-- "All levels": a level's whole slot, every character in view with its time.
+local function levelEnter(self)
+	self.Hi:Show()
+	local lvl, lines = self.psLevel, {}
+	for _, e in ipairs(view.hover) do
+		local s = e.splits[lvl]
+		if s then
+			lines[#lines + 1] = { left = hex(view.colour[e.key], e.name or "?"), right = duration(s.seconds) .. (s.partial and " *" or "") }
+		end
+	end
+	W.Tooltip(self, "ANCHOR_RIGHT", format(L["Level %d"], lvl), lines)
+end
+
 local function build(parent)
 	view = CreateFrame("Frame", nil, parent)
 	view.Prev = W.IconButton(view, "chevron-left", 22, L["Earlier levels"], function() page(-1) end)
@@ -139,13 +158,21 @@ local function build(parent)
 		repaint()
 	end)
 	view.Totals:SetPoint("RIGHT", view.TotalsText, "LEFT", -6, 0)
+	view.AllText = W.Text(view, "small", "text")
+	view.AllText:SetPoint("RIGHT", view.Totals, "LEFT", -16, 0)
+	view.AllText:SetText(L["All levels"])
+	view.All = W.Checkbox(view, function(c)
+		wide = c:GetChecked() and true or false
+		repaint()
+	end)
+	view.All:SetPoint("RIGHT", view.AllText, "LEFT", -6, 0)
 	view.Plot = CreateFrame("Frame", nil, view)
 	view.Plot:SetPoint("TOPLEFT", view, "TOPLEFT", AXIS_W, -(HEAD_H + 8))
 	view.Plot:SetHeight(PLOT_H)
 	view.Base = W.Divider(view.Plot)
 	view.Base:SetPoint("BOTTOMLEFT", view.Plot, "BOTTOMLEFT", 0, 0)
 	view.Base:SetPoint("BOTTOMRIGHT", view.Plot, "BOTTOMRIGHT", 0, 0)
-	view.grid, view.ticks, view.bars, view.xlabels, view.lines, view.dots, view.legend, view.rows = {}, {}, {}, {}, {}, {}, {}, {}
+	view.grid, view.ticks, view.bars, view.hits, view.xlabels, view.lines, view.dots, view.legend, view.rows = {}, {}, {}, {}, {}, {}, {}, {}, {}
 	view.Note = W.Text(view, "note", "textDim")
 	view.Note:SetWordWrap(true)
 	view.Note:SetJustifyV("TOP")
@@ -175,6 +202,14 @@ local function newBar()
 	b:SetScript("OnEnter", barEnter)
 	b:SetScript("OnLeave", barLeave)
 	return b
+end
+
+local function newHit()
+	local h = newBar()
+	h.Fill:Hide()
+	h:SetFrameLevel(view.Plot:GetFrameLevel() + 2)
+	h:SetScript("OnEnter", levelEnter)
+	return h
 end
 
 local function newLegend()
@@ -243,7 +278,7 @@ function LV.Render(parent, width, list, y)
 	for i, e in ipairs(all.missing) do missing[i] = e.name or "?" end
 
 	local any = #all.chars > 0
-	for _, f in ipairs({ view.Prev, view.Next, view.Range, view.Totals, view.TotalsText, view.Plot, view.Head }) do f:SetShown(any) end
+	for _, f in ipairs({ view.Prev, view.Next, view.Range, view.Totals, view.TotalsText, view.All, view.AllText, view.Plot, view.Head }) do f:SetShown(any) end
 	view.Empty:SetShown(not any)
 	if not any then
 		view.Empty:SetWidth(width)
@@ -252,6 +287,7 @@ function LV.Render(parent, width, list, y)
 		hideFrom(view.rows, 0)
 		hideFrom(view.ticks, 0)
 		hideFrom(view.xlabels, 0)
+		hideFrom(view.hits, 0)
 		local h = 8 + floor(view.Empty:GetStringHeight() + 0.5)
 		view.Note:ClearAllPoints()
 		if #missing > 0 then
@@ -267,24 +303,47 @@ function LV.Render(parent, width, list, y)
 		return y + h + 8
 	end
 
-	-- The page: as many levels as fit at BAR_W, narrower down to BAR_MIN
-	-- before fewer than MIN_LEVELS fit.
-	local n = #data.chars
-	local plotW = width - AXIS_W - 8
-	local bw = BAR_W
-	local function group(w) return max(1, n) * (w + BAR_GAP) - BAR_GAP + GROUP_GAP end
-	while bw > BAR_MIN and floor(plotW / group(bw)) < MIN_LEVELS do bw = bw - 1 end
+	-- The levels along the x axis (cols) and in the table (rowsLv). Paged: as
+	-- many as fit at BAR_W, narrower down to BAR_MIN before fewer than
+	-- MIN_LEVELS fit, the last page full. All levels: 1 to CAP, tight.
 	local levels = data.levels
-	local per = max(1, floor(plotW / group(bw)))
-	view.perPage = per
-	first = 1 + per * min(max(0, floor((first - 1) / per)), max(0, ceil(#levels / per) - 1))
-	local last = min(#levels, first + per - 1)
-	local slot = plotW / max(1, min(per, #levels))
-	local pager = #levels > per
+	local plotW = width - AXIS_W - 8
+	local cols, rowsLv, bw, gap = {}, levels, BAR_W, BAR_GAP
+	local pager = false
+	if wide then
+		for l = 1, max(CAP, levels[#levels] or 0) do cols[l] = l end
+	else
+		local function group(w) return max(1, #data.chars) * (w + BAR_GAP) - BAR_GAP + GROUP_GAP end
+		while bw > BAR_MIN and floor(plotW / group(bw)) < MIN_LEVELS do bw = bw - 1 end
+		local per = max(1, floor(plotW / group(bw)))
+		view.perPage = per
+		first = min(max(1, first), max(1, #levels - per + 1))
+		for j = first, min(#levels, first + per - 1) do cols[#cols + 1] = levels[j] end
+		rowsLv = cols
+		pager = #levels > per
+		view.Prev:SetEnabled(first > 1)
+		view.Next:SetEnabled(first + per - 1 < #levels)
+	end
+	-- The characters with a level on the x axis: a bar slot and a table column each.
+	local inCols, vis, visKey = {}, {}, {}
+	for _, l in ipairs(cols) do inCols[l] = true end
+	for k, e in ipairs(data.chars) do
+		for l in pairs(e.splits) do
+			if inCols[l] then
+				vis[#vis + 1] = k
+				visKey[e.key] = true
+				break
+			end
+		end
+	end
+	local n = #vis
+	local slot = plotW / max(1, #cols)
+	if wide then
+		gap = 0
+		bw = (slot - min(WIDE_GAP, slot / 4)) / max(1, n)
+	end
 	view.Prev:SetShown(pager)
 	view.Next:SetShown(pager)
-	view.Prev:SetEnabled(first > 1)
-	view.Next:SetEnabled(last < #levels)
 	view.Range:ClearAllPoints()
 	if pager then
 		view.Range:SetPoint("LEFT", view.Prev, "RIGHT", 4, 0)
@@ -294,16 +353,17 @@ function LV.Render(parent, width, list, y)
 		view.Range:SetPoint("TOPLEFT", view, "TOPLEFT", 0, -7)
 	end
 	local range = ""
-	if #levels > 0 then range = first == last and format(L["Level %d"], levels[first]) or format(L["Levels %d\226\128\147%d"], levels[first], levels[last]) end
+	if #cols > 0 then range = #cols == 1 and format(L["Level %d"], cols[1]) or format(L["Levels %d\226\128\147%d"], cols[1], cols[#cols]) end
 	view.Range:SetText(range)
 	view.Totals:SetChecked(totals)
+	view.All:SetChecked(wide)
 	view.Plot:SetWidth(plotW)
 
-	-- The time axis: the tallest bar (or total) on the page.
+	-- The time axis: the tallest bar (or total) in view.
 	local top = 0
-	for k, e in ipairs(data.chars) do
-		for j = first, last do
-			local lvl = levels[j]
+	for _, k in ipairs(vis) do
+		local e = data.chars[k]
+		for _, lvl in ipairs(cols) do
 			local v = totals and data.totals[k][lvl] or (not totals and e.splits[lvl] and e.splits[lvl].seconds)
 			if v and v > top then top = v end
 		end
@@ -328,29 +388,39 @@ function LV.Render(parent, width, list, y)
 	hideFrom(view.ticks, nTicks + 1)
 	hideFrom(view.grid, nTicks)
 
-	-- Bars (or the totals' points), each column a hover target.
-	local inner = n * (bw + BAR_GAP) - BAR_GAP
-	local nb, nl, nd = 0, 0, 0
-	local prev = {} -- [k] = x, y of the character's last point on the page
-	for j = first, last do
-		local lvl = levels[j]
-		local gx = (j - first) * slot + (slot - inner) / 2
-		local xl = pooled(view.xlabels, j - first + 1, function() return W.Text(view, "caption", "textDim") end)
-		xl:ClearAllPoints()
-		xl:SetPoint("TOP", view.Plot, "BOTTOMLEFT", gx + inner / 2, -4)
-		xl:SetText(tostring(lvl))
-		xl:Show()
-		for k, e in ipairs(data.chars) do
+	-- Bars (or the totals' points). Paged: each bar's column a hover target;
+	-- all levels: each level's slot.
+	local inner = n * (bw + gap) - gap
+	local nb, nl, nd, nh, nx = 0, 0, 0, 0, 0
+	local every = slot * 5 >= 24 and 5 or 10 -- all levels: a label every few
+	local prev = {} -- [k] = x, y, level of the character's last point in view
+	view.hover, view.colour = {}, colour
+	for _, k in ipairs(vis) do view.hover[#view.hover + 1] = data.chars[k] end
+	for j, lvl in ipairs(cols) do
+		local gx = (j - 1) * slot + (slot - inner) / 2
+		if not wide or lvl == 1 or lvl % every == 0 then
+			nx = nx + 1
+			local xl = pooled(view.xlabels, nx, function() return W.Text(view, "caption", "textDim") end)
+			xl:ClearAllPoints()
+			xl:SetPoint("TOP", view.Plot, "BOTTOMLEFT", (j - 0.5) * slot, -4)
+			xl:SetText(tostring(lvl))
+			xl:Show()
+		end
+		local has = false
+		for pos, k in ipairs(vis) do
+			local e = data.chars[k]
 			local s = e.splits[lvl]
 			if s then
+				has = true
 				local c = colour[e.key]
-				local x = gx + (k - 1) * (bw + BAR_GAP)
+				local x = gx + (pos - 1) * (bw + gap)
 				nb = nb + 1
 				local b = pooled(view.bars, nb, newBar)
 				b:ClearAllPoints()
 				b:SetPoint("BOTTOMLEFT", view.Plot, "BOTTOMLEFT", x, 0)
 				b:SetSize(bw, PLOT_H)
 				b.psSplit, b.psEntry, b.psLevel, b.psColour, b.psTotal = s, e, lvl, c, data.totals[k][lvl]
+				b:EnableMouse(not wide)
 				b.Fill:SetVertexColor(c[1], c[2], c[3], s.partial and 0.45 or 1)
 				b.Fill:SetHeight(max(1, (s.seconds or 0) / ymax * PLOT_H))
 				b.Fill:SetShown(not totals)
@@ -360,7 +430,7 @@ function LV.Render(parent, width, list, y)
 					nd = nd + 1
 					local d = pooled(view.dots, nd, function() return W.Tex(view.Plot, "OVERLAY", "white") end)
 					d:ClearAllPoints()
-					d:SetSize(5, 5)
+					d:SetSize(wide and 3 or 5, wide and 3 or 5)
 					d:SetPoint("CENTER", view.Plot, "BOTTOMLEFT", px, py)
 					d:SetVertexColor(c[1], c[2], c[3], 1)
 					d:Show()
@@ -383,15 +453,25 @@ function LV.Render(parent, width, list, y)
 				end
 			end
 		end
+		if wide and has then
+			nh = nh + 1
+			local h = pooled(view.hits, nh, newHit)
+			h:ClearAllPoints()
+			h:SetPoint("BOTTOMLEFT", view.Plot, "BOTTOMLEFT", (j - 1) * slot, 0)
+			h:SetSize(slot, PLOT_H)
+			h.psLevel = lvl
+			h:Show()
+		end
 	end
 	hideFrom(view.bars, nb)
+	hideFrom(view.hits, nh)
 	hideFrom(view.lines, nl)
 	hideFrom(view.dots, nd)
-	hideFrom(view.xlabels, last - first + 1)
+	hideFrom(view.xlabels, nx)
 
 	-- The characters: ticked ones in the chart and the table.
 	local yy = HEAD_H + 8 + PLOT_H + AXIS_H + 8
-	local x = 0
+	local x, dimmed = 0, false
 	for i, e in ipairs(all.chars) do
 		local it = pooled(view.legend, i, newLegend)
 		local c = colour[e.key]
@@ -403,6 +483,8 @@ function LV.Render(parent, width, list, y)
 		it.Check:SetEnabled(isOn or n < MAX_SHOWN)
 		it.Swatch:SetVertexColor(c[1], c[2], c[3], 1)
 		it.Name:SetText(e.name or "?")
+		W.Color(it.Name, (isOn and not visKey[e.key]) and "textMuted" or "text")
+		if isOn and not visKey[e.key] then dimmed = true end
 		local w = 18 + 6 + 10 + 4 + floor(it.Name:GetStringWidth() + 0.5) + 16
 		if x > 0 and x + w > width then
 			x = 0
@@ -420,12 +502,13 @@ function LV.Render(parent, width, list, y)
 	-- The note: who has no levels, what the marks mean.
 	local notes = {}
 	if #all.chars > MAX_SHOWN then notes[#notes + 1] = format(L["Compare up to %d characters. Untick one to choose another."], MAX_SHOWN) end
-	if n == 0 then notes[#notes + 1] = L["Tick a character to show it."] end
+	if #data.chars == 0 then notes[#notes + 1] = L["Tick a character to show it."] end
+	if dimmed then notes[#notes + 1] = L["A dimmed name has no level saved in this range."] end
 	if #missing > 0 then notes[#notes + 1] = format(L["No levels saved: %s."], table.concat(missing, ", ")) end
 	local partial = false
-	for k, e in ipairs(data.chars) do
-		for j = first, last do
-			local s = e.splits[levels[j]]
+	for _, k in ipairs(vis) do
+		for _, lvl in ipairs(cols) do
+			local s = data.chars[k].splits[lvl]
 			if s and s.partial then partial = true end
 		end
 	end
@@ -442,7 +525,7 @@ function LV.Render(parent, width, list, y)
 		view.Note:Hide()
 	end
 
-	-- The table: the levels on the page, a column per ticked character.
+	-- The table: the levels in view with one saved, a column per character in view.
 	local cw = n > 0 and min(COL_MAX, floor((width - LEVEL_COL) / n)) or 0
 	local head = view.Head
 	head:SetShown(n > 0)
@@ -450,10 +533,11 @@ function LV.Render(parent, width, list, y)
 		head:ClearAllPoints()
 		head:SetPoint("TOPLEFT", view, "TOPLEFT", 0, -yy)
 		head:SetSize(width, 22)
-		for k, e in ipairs(data.chars) do
-			local fs = pooled(head.names, k, function() return W.Text(head, "small", "text") end)
+		for p, k in ipairs(vis) do
+			local e = data.chars[k]
+			local fs = pooled(head.names, p, function() return W.Text(head, "small", "text") end)
 			fs:ClearAllPoints()
-			fs:SetPoint("LEFT", head, "LEFT", LEVEL_COL + (k - 1) * cw, 0)
+			fs:SetPoint("LEFT", head, "LEFT", LEVEL_COL + (p - 1) * cw, 0)
 			fs:SetWidth(cw - 6)
 			fs:SetText(hex(colour[e.key], e.name or "?"))
 			fs:Show()
@@ -462,8 +546,7 @@ function LV.Render(parent, width, list, y)
 		yy = yy + 22 + 2
 	end
 	local nr = 0
-	for j = first, n > 0 and last or first - 1 do
-		local lvl = levels[j]
+	for _, lvl in ipairs(n > 0 and rowsLv or {}) do
 		nr = nr + 1
 		local r = pooled(view.rows, nr, newRow)
 		r:ClearAllPoints()
@@ -471,10 +554,11 @@ function LV.Render(parent, width, list, y)
 		r:SetWidth(width)
 		r.Level:SetText(tostring(lvl))
 		local fast = data.fastest[lvl]
-		for k, e in ipairs(data.chars) do
-			local t, sub = cell(r, k)
+		for p, k in ipairs(vis) do
+			local e = data.chars[k]
+			local t, sub = cell(r, p)
 			t:ClearAllPoints()
-			t:SetPoint("TOPLEFT", r, "TOPLEFT", LEVEL_COL + (k - 1) * cw, -4)
+			t:SetPoint("TOPLEFT", r, "TOPLEFT", LEVEL_COL + (p - 1) * cw, -4)
 			t:SetWidth(cw - 6)
 			sub:ClearAllPoints()
 			sub:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -2)

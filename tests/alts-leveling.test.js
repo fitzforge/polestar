@@ -262,6 +262,86 @@ emit({ first = first, paged = paged, capped = capped, columns = #f.Head.names, t
 	assert.equal(out.ticked7, true);
 });
 
+test('the last page is full and ends on the last level; a character with no level on it gets no column and is dimmed', () => {
+	const [out] = run({
+		files: UI,
+		ui: true,
+		script: `
+stub.advance(6)
+local now = Polestar.Compat.Now()
+local few, many = {}, {}
+for lvl = 1, 3 do few[lvl] = { seconds = 600, kills = 1, quests = 1 } end
+for lvl = 1, 40 do many[lvl] = { seconds = 60 * lvl, kills = 1, quests = 1 } end
+PolestarDB.alts.chars["Few-R"] = { key = "Few-R", name = "Few", class = "MAGE", level = 4, seen = now - 1, splits = few }
+PolestarDB.alts.chars["Many-R"] = { key = "Many-R", name = "Many", class = "SHAMAN", level = 41, seen = now - 2, splits = many }
+Polestar.Set("alts.sort", "leveling")
+Polestar.Fire("SHOW_ALTS")
+local f = Polestar.UI.AltsLeveling.frame
+local function shown(list) local n = 0 for _, o in ipairs(list) do if o:IsShown() then n = n + 1 end end return n end
+local firstNames = shown(f.Head.names)
+for _ = 1, 40 do if f.Next:IsEnabled() then stub.RunScript(f.Next, "OnClick") end end
+local rows, lv = shown(f.rows), {}
+for i = 1, rows do lv[i] = tonumber(f.rows[i].Level:GetText()) end
+local right = 0
+for _, b in ipairs(f.bars) do
+	if b:IsShown() then right = math.max(right, select(4, b:GetPoint(1)) + b:GetWidth()) end
+end
+emit({ firstNames = firstNames, perPage = f.perPage, rows = rows, firstLv = lv[1], lastLv = lv[rows], names = shown(f.Head.names),
+	head = (f.Head.names[1]:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), fill = right / f.Plot:GetWidth(),
+	range = f.Range:GetText(), note = f.Note:GetText() })`,
+	});
+	assert.equal(out.firstNames, 2);
+	assert.equal(out.rows, out.perPage, 'a full page');
+	assert.equal(out.lastLv, 40);
+	assert.equal(out.firstLv, 41 - out.perPage);
+	assert.equal(out.range, `Levels ${41 - out.perPage}\u201340`);
+	assert.ok(out.fill > 0.9, `the bars reach across the plot (${out.fill})`);
+	assert.equal(out.names, 1);
+	assert.equal(out.head, 'Many');
+	assert.match(out.note, /A dimmed name has no level saved in this range\./);
+});
+
+test('All levels lays levels 1-60 over the whole plot, bars tight, one hover per level', () => {
+	const [out] = run({
+		files: UI,
+		ui: true,
+		saved: OLD_SPLITS,
+		script: `
+stub.advance(6)
+${ALTS}
+Polestar.Set("alts.sort", "leveling")
+Polestar.Fire("SHOW_ALTS")
+local f = Polestar.UI.AltsLeveling.frame
+f.All:SetChecked(true)
+stub.RunScript(f.All, "OnClick")
+local function shown(list) local n = 0 for _, o in ipairs(list) do if o:IsShown() then n = n + 1 end end return n end
+local last
+for _, b in ipairs(f.bars) do if b:IsShown() then last = b end end
+local tips = {}
+for i = 1, 2 do
+	stub.RunScript(f.hits[i], "OnEnter")
+	local lines = {}
+	for j, l in ipairs(GameTooltip.lines) do lines[j] = (l:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+	tips[i] = lines
+	stub.RunScript(f.hits[i], "OnLeave")
+end
+emit({ range = f.Range:GetText(), pager = f.Prev:IsShown(), hits = shown(f.hits), rows = shown(f.rows), bars = shown(f.bars),
+	lastX = select(4, last:GetPoint(1)) / f.Plot:GetWidth(), barW = last:GetWidth() / (f.Plot:GetWidth() / 60),
+	mouse = last:IsMouseEnabled(), tips = tips })`,
+	});
+	assert.equal(out.range, 'Levels 1\u201360');
+	assert.equal(out.pager, false);
+	assert.equal(out.hits, 4, 'levels 15 to 18');
+	assert.equal(out.rows, 4);
+	assert.equal(out.bars, 6, 'Testchar 15-17, Alt 16-18');
+	// Alt's level 18: the 18th of 60 slots, a bar under half a slot wide.
+	assert.ok(out.lastX > 17 / 60 && out.lastX < 18 / 60, `level 18 sits in its slot (${out.lastX})`);
+	assert.ok(out.barW < 0.5, `bars packed tight (${out.barW} of a slot)`);
+	assert.equal(out.mouse, false);
+	assert.deepEqual(out.tips[0], ['Level 15', 'Testchar | 5m *']);
+	assert.deepEqual(out.tips[1], ['Level 16', 'Testchar | 40m', 'Alt | 30m']);
+});
+
 test('no character with a level saved: a note in place of the chart', () => {
 	const [out] = run({
 		files: UI,
