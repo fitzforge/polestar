@@ -221,7 +221,7 @@ local function newTravel(f)
 	if not (ns.Nav and ns.Nav.prompts) then return nil end
 	local b = CreateFrame("Frame", nil, f)
 	b:SetHeight(24)
-	b.psTextButton = true
+	b.psTextButton, b.psOnWorld = true, true
 	Theme.Skin(b, "button")
 	b.Label = W.Text(b, "label", "buttonText")
 	b.Label:SetPoint("CENTER")

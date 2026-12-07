@@ -957,6 +957,25 @@ fn travel_button_says_hearth_a_teleport_s_name_or_use_the_item_with_its_key_or_g
 	assert_eq!(out["chipKeys"], "PAD1");
 }
 
+// Halo's buttons are a faint wash over its dark windows; the travel button stands on the game world (desert ground
+// too), so in Halo it gets the look's solid menu ground, and a Halo button in a window keeps its wash.
+#[test]
+fn travel_button_in_halo_stands_on_a_solid_ground_a_window_s_button_keeps_halo_s_wash() {
+	let out = run_nav(
+		r#"
+		Polestar.Set("ui.skin", "halo")
+		nav.items[6948] = 1
+		setRoute({ HEARTH, WALK })
+		local inWindow = CreateFrame("Button", nil, UIParent)
+		Polestar.Theme.Skin(inWindow, "button")
+		local function ground(f) local _, _, _, a = f.psSkin.bg:GetVertexColor(); return a end
+		emit({ travel = ground(btn()), window = ground(inWindow) })
+	"#,
+	);
+	assert_eq!(out[0]["travel"], 1.0, "{:?}", out[0]);
+	assert!(out[0]["window"].as_f64().unwrap() < 0.2, "{:?}", out[0]);
+}
+
 // While the leg waits on its cooldown the button greys and counts down; the arrow's caption keeps the leg's words, and
 // its dial wears the house's glyph (never the game's icon), greyed. Ready: "Hearth" again, in the arrow's colour.
 #[test]

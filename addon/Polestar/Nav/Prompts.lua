@@ -271,9 +271,10 @@ local function paint()
 	b.psKeyW = keyW
 	b.Label:ClearAllPoints()
 	b.Label:SetPoint("CENTER", b, "CENTER", keyW > 0 and -(keyW + KEY_GAP) / 2 or 0, 0)
-	-- As faint as the arrow it stands under (nav.arrowAlpha, its combat opacity), fainter still while greyed.
+	-- As faint as the arrow it stands under (nav.arrowAlpha, its combat opacity); a little fainter while greyed,
+	-- its dim words still reading on bright ground.
 	local a = Nav.arrow and Nav.arrow.frame
-	b:SetAlpha((a and a:IsShown() and a:GetAlpha() or 1) * (live and 1 or 0.6))
+	b:SetAlpha((a and a:IsShown() and a:GetAlpha() or 1) * (live and 1 or 0.85))
 end
 
 -- The width its words want, for the next placing.
@@ -303,9 +304,11 @@ local function create()
 	b:Hide()
 	b.psKeyW = 0
 	-- The house button, in every look (Theme.Skin "button"): textures alone,
-	-- so a repaint in a fight touches nothing protected.
+	-- so a repaint in a fight touches nothing protected. psOnWorld: it stands
+	-- on the game world, so a look whose button is a faint wash (Halo) gives
+	-- it a solid ground.
 	local T = ns.Theme
-	b.psTextButton = true
+	b.psTextButton, b.psOnWorld = true, true
 	if T and T.Skin then T.Skin(b, "button") end
 	local W = ns.Widgets
 	b.Label = W and W.Text and W.Text(b, "label", "buttonText") or b:CreateFontString(nil, "OVERLAY", "GameFontNormal")
