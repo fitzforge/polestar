@@ -862,6 +862,11 @@ function StaticPopup_Hide(which)
 end
 function q.showPopup(which) q.shownPopups[which] = { which = which } end
 
+-- The replace-enchant confirmations (GameDialogDefs.lua's REPLACE_ENCHANT and
+-- REPLACE_TRADESKILL_ENCHANT Accepts).
+function C_Item.ReplaceEnchant() call("ReplaceEnchant") end
+function C_Item.ReplaceTradeskillEnchant() call("ReplaceTradeskillEnchant") end
+
 GuildInviteFrame = CreateFrame("Frame", "GuildInviteFrame", UIParent)
 GuildInviteFrame:Hide()
 GuildInviteFrame:SetScript("OnHide", function() call("GuildInviteFrame:Hide") end)
@@ -882,6 +887,13 @@ function C_AddOns.DoesAddOnExist(name) return q.installed[name] ~= nil or stub.a
 function C_AddOns.GetAddOnInfo(name)
 	local enabled = q.installed[name] == true or stub.addonsLoaded[name] == true
 	return name, name, "", enabled, enabled and nil or "DISABLED", "INSECURE"
+end
+-- 2 (on for every character) while enabled, 0 while disabled, as the client
+-- gives it for an addon that has not loaded yet.
+local enableState = C_AddOns.GetAddOnEnableState
+function C_AddOns.GetAddOnEnableState(name, character)
+	if q.installed[name] == nil and not stub.addonsLoaded[name] then return enableState(name, character) end
+	return (q.installed[name] or stub.addonsLoaded[name]) and 2 or 0
 end
 
 ---------------------------------------------------------------------------

@@ -2649,6 +2649,58 @@ Polestar.RegisterGuide({
 	assert!(after.contains("1:1:work"), "{after}");
 }
 
+// Three quests that each want the same item (Vulture Gizzard for the three Blasted Lands bloodmage quests, #3549) are
+// one line, "Collect X", with the supply they all draw on: the bags count once against every payment (#2939), so
+// three lines of the same item with the same count was one thing said three times.
+#[test]
+fn quests_that_collect_the_same_item_are_one_line_with_the_supply_they_share_3549() {
+	let guide = r#"
+Polestar.RegisterGuide({
+	id = "test/shared-supply", pack = "test", title = "Shared", minLevel = 1, maxLevel = 10,
+	steps = {
+		{ title = "Far", goals = { { t = "kill", target = "Spider", npc = 42, count = 1, quest = 52, oi = 1, map = 1429, x = 20.0, y = 60.0 } } },
+		{ title = "Beasts", goals = {
+			{ t = "collect", item = 8396, itemName = "Vulture Gizzard", count = 2, quest = 11, oi = 1, map = 1429, x = 47.6, y = 35.1 },
+			{ t = "collect", item = 8396, itemName = "Vulture Gizzard", count = 2, quest = 12, oi = 1, map = 1429, x = 47.6, y = 35.1 },
+			{ t = "collect", item = 8396, itemName = "Vulture Gizzard", count = 10, quest = 13, oi = 1, map = 1429, x = 47.6, y = 35.1 },
+			{ t = "collect", item = 8392, itemName = "Blasted Boar Lung", count = 3, quest = 11, oi = 2, map = 1429, x = 47.6, y = 35.1 },
+		} },
+		{ title = "Hand in", goals = {
+			{ t = "turnin", quest = 11, title = "One", npc = 240, map = 1429, x = 10, y = 10 },
+			{ t = "turnin", quest = 12, title = "Two", npc = 240, map = 1429, x = 10, y = 10 },
+			{ t = "turnin", quest = 13, title = "Three", npc = 240, map = 1429, x = 10, y = 10 },
+		} },
+	},
+})
+"#;
+	let out = run_guide(
+		guide,
+		"test/shared-supply",
+		r#"
+		-- Every line shown: "step:index text".
+		function shown()
+			local out = {}
+			for _, v in ipairs(E.GetWhileHereList()) do out[#out + 1] = v.step .. ":" .. v.index .. " " .. v.hereText end
+			return table.concat(out, " | ")
+		end
+		w.onQuest(11, { { type = "item", required = 2, fulfilled = 0 }, { type = "item", required = 3, fulfilled = 0 } }, "One")
+		w.onQuest(12, { { type = "item", required = 2, fulfilled = 0 } }, "Two")
+		w.onQuest(13, { { type = "item", required = 10, fulfilled = 0 } }, "Three")
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		at(47.6, 35.1)
+		emit(shown())
+		w.addItem(8396, 5); stub.fire("BAG_UPDATE"); flush(); at(47.6, 35.2)
+		emit(shown())
+		E.SkipQuest(12, true); flush(); at(47.6, 35.1)
+		emit(shown())"#,
+	);
+	// 2:1 stands for the three payments; 2:4 is another item and keeps its own line.
+	let lung = "2:4 Collect Blasted Boar Lung, 3 more";
+	assert_eq!(out[0], json!(format!("2:1 Collect Vulture Gizzard, 14 more | {lung}")), "one line for the three payments, drawn on the combined supply");
+	assert_eq!(out[1], json!(format!("2:1 Collect Vulture Gizzard, 9 more | {lung}")), "five in the bags: nine more");
+	assert_eq!(out[2], json!(format!("2:1 Collect Vulture Gizzard, 7 more | {lung}")), "a skipped quest no longer wants its share");
+}
+
 // #4816 (gidi_ on 4.3.1, Discord): a Horde paladin at Mount Hyjal's Elderwild got "While you're here" lines for what
 // Zet'gan gives, but never Final Death (92592), which he offers too. The guide ends with a step that abandons Final
 // Death for a character still under 58 after the second pass (`when !complete 92592`): a way out for the one who

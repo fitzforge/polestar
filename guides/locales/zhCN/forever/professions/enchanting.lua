@@ -13,431 +13,431 @@ return {
 
 	-- Step 2: Buy 1 Copper Rod
 	-- {item:6217} Copper Rod
-	["Buy 1 {item:6217}"] = "",
+	["Buy 1 {item:6217}"] = "购买{item:6217} ×1",
 	-- {item:6218} Runed Copper Rod
-	["For 1 {item:6218}."] = "",
+	["For 1 {item:6218}."] = "用于制作{item:6218} ×1。",
 
 	-- Step 3: Buy 19 Motes of Magic
-	["Buy 19 Motes of Magic"] = "",
-	["For the crafts to 70."] = "",
+	["Buy 19 Motes of Magic"] = "购买 19 个魔法微粒",
+	["For the crafts to 70."] = "用于将技能练到 70 点。",
 
 	-- Step 4: Craft 1 Runed Copper Rod
 	-- {item:6218} Runed Copper Rod
-	["Craft 1 {item:6218}"] = "",
-	["A tool: it stays in your bags; every enchant needs it."] = "",
+	["Craft 1 {item:6218}"] = "制作{item:6218} ×1",
+	["A tool: it stays in your bags; every enchant needs it."] = "附魔需要这件工具，放在背包里即可。",
 
 	-- Step 5: Disenchant green items until 20 · Disenchant: Professions tab (K by default)
-	["Disenchant green items until 20 · Disenchant: Professions tab (K by default)"] = "",
-	["Nearly every item gives a point below 20."] = "",
-	["from quests and mobs"] = "",
-	["Disenchant greens you have"] = "",
-	["Auction House · item level 5-15"] = "",
-	["Buy cheap greens"] = "",
-	["They get you to 20"] = "",
-	["Skip to the bracer enchants"] = "",
+	["Disenchant green items until 20 · Disenchant: Professions tab (K by default)"] = "分解绿装 至 20 · 分解：专业技能页（默认 K 键）",
+	["Nearly every item gives a point below 20."] = "技能低于 20 点时，几乎每分解一件物品都会涨一点。",
+	["from quests and mobs"] = "来自任务奖励和怪物掉落",
+	["Disenchant greens you have"] = "分解已有的绿装",
+	["Auction House · item level 5-15"] = "拍卖行 · 物品等级 5-15",
+	["Buy cheap greens"] = "买便宜的绿装",
+	["They get you to 20"] = "可以练到 20 点",
+	["Skip to the bracer enchants"] = "跳到护腕附魔",
 
 	-- Step 6: Craft 18 Enchant Bracer - Inferior Stamina until 20
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
-	["Craft 18 {spell:7418} until 20"] = "",
-	["Only if disenchanting didn't get you to 20."] = "",
+	["Craft 18 {spell:7418} until 20"] = "制作{spell:7418} ×18 至 20",
+	["Only if disenchanting didn't get you to 20."] = "仅在分解没练到 20 点时使用。",
 
 	-- Step 7: Get 50 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 50 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 50 {item:10940} · Disenchant: Professions tab (K by default)"] = "获取{item:10940} ×50 · 分解：专业技能页（默认 K 键）",
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["For 50 {spell:7420}."] = "",
+	["For 50 {spell:7420}."] = "用于制作{spell:7420} ×50。",
 
 	-- Step 8: Learn Enchant Chest - Inferior Stamina
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["Learn {spell:7420}"] = "",
+	["Learn {spell:7420}"] = "学习{spell:7420}",
 
 	-- Step 9: Craft 50 Enchant Chest - Inferior Stamina until 70
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["Craft 50 {spell:7420} until 70"] = "",
-	["Any chest piece you wear or carry takes them all."] = "",
+	["Craft 50 {spell:7420} until 70"] = "制作{spell:7420} ×50 至 70",
+	["Any chest piece you wear or carry takes them all."] = "任意胸甲都能重复附上这些效果，穿着或放在背包里都行。",
 
 	-- Step 10: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 69 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 109."] = "",
+	["Get 69 {item:10940} · Disenchant: Professions tab (K by default)"] = "获取{item:10940} ×69 · 分解：专业技能页（默认 K 键）",
+	["For the crafts to 109."] = "用于将技能练到 109 点。",
 
 	-- Step 11: Train Journeyman Enchanting
 	-- {skill:333} Enchanting
-	["Train Journeyman {skill:333}"] = "",
+	["Train Journeyman {skill:333}"] = "学习中级{skill:333}",
 
 	-- Step 12: Learn Enchant Bracer - Minor Stamina
 	-- {spell:7457} Enchant Bracer - Minor Stamina
-	["Learn {spell:7457}"] = "",
-	["For 85-100: taught now, saving a trip."] = "",
+	["Learn {spell:7457}"] = "学习{spell:7457}",
+	["For 85-100: taught now, saving a trip."] = "用于 85-100 点，现在学可少跑一趟。",
 
 	-- Step 13: Learn Enchant Cloak - Minor Protection
 	-- {spell:7771} Enchant Cloak - Minor Protection
-	["Learn {spell:7771}"] = "",
-	["For 100-109: taught now, saving a trip."] = "",
+	["Learn {spell:7771}"] = "学习{spell:7771}",
+	["For 100-109: taught now, saving a trip."] = "用于 100-109 点，现在学可少跑一趟。",
 
 	-- Step 14: Learn Enchant Chest - Inferior Stamina
-	["Taught at 20, earlier in the guide."] = "",
+	["Taught at 20, earlier in the guide."] = "指南前面已安排在 20 点时学习。",
 
 	-- Step 15: Craft 21 Enchant Chest - Inferior Stamina until 85
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["Craft 21 {spell:7420} until 85"] = "",
+	["Craft 21 {spell:7420} until 85"] = "制作{spell:7420} ×21 至 85",
 
 	-- Step 16: Craft 15 Enchant Bracer - Minor Stamina until 100
 	-- {spell:7457} Enchant Bracer - Minor Stamina
-	["Craft 15 {spell:7457} until 100"] = "",
+	["Craft 15 {spell:7457} until 100"] = "制作{spell:7457} ×15 至 100",
 
 	-- Step 17: Craft 9 Enchant Cloak - Minor Protection until 109
 	-- {spell:7771} Enchant Cloak - Minor Protection
-	["Craft 9 {spell:7771} until 109"] = "",
-	["Any cloak you wear or carry takes them all."] = "",
+	["Craft 9 {spell:7771} until 109"] = "制作{spell:7771} ×9 至 109",
+	["Any cloak you wear or carry takes them all."] = "任意披风都能重复附上这些效果，穿着或放在背包里都行。",
 
 	-- Step 18: Get 1 Shadowgem
 	-- {item:1210} Shadowgem
-	["Get 1 {item:1210}"] = "",
+	["Get 1 {item:1210}"] = "获取{item:1210} ×1",
 	-- {item:6339} Runed Silver Rod
-	["For 1 {item:6339}."] = "",
+	["For 1 {item:6339}."] = "用于制作{item:6339} ×1。",
 
 	-- Step 19: Get 1 Silver Rod
 	-- {item:6338} Silver Rod
-	["Get 1 {item:6338}"] = "",
+	["Get 1 {item:6338}"] = "获取{item:6338} ×1",
 
 	-- Step 20: Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)
 	-- plural, as words: Lesser Magic Essences = {item:10938} Lesser Magic Essence
-	["Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)"] = "",
+	["Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)"] = "获取 4 份次级魔法精华 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 21: Get 3 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 3 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 3 {item:10940} · Disenchant: Professions tab (K by default)"] = "获取{item:10940} ×3 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 22: Learn Runed Silver Rod
 	-- {spell:7795} Runed Silver Rod
-	["Learn {spell:7795}"] = "",
+	["Learn {spell:7795}"] = "学习{spell:7795}",
 
 	-- Step 23: Craft 1 Runed Silver Rod
 	-- {item:6339} Runed Silver Rod
-	["Craft 1 {item:6339}"] = "",
-	["A tool: the enchants from 130 need it in your bags."] = "",
+	["Craft 1 {item:6339}"] = "制作{item:6339} ×1",
+	["A tool: the enchants from 130 need it in your bags."] = "从 130 点开始，附魔需要在背包里带着这件工具。",
 
 	-- Step 24: Get 138 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "获取{item:10940} ×138 · 分解：专业技能页（默认 K 键）",
 	["For the crafts to 150."] = "用于把炼金术练到 150 点。",
 
 	-- Step 25: Learn Enchant Cloak - Minor Protection
-	["Taught at 70, earlier in the guide."] = "",
+	["Taught at 70, earlier in the guide."] = "指南前面已安排在 70 点时学习。",
 
 	-- Step 26: Craft 29 Enchant Cloak - Minor Protection until 130
 	-- {spell:7771} Enchant Cloak - Minor Protection
-	["Craft 29 {spell:7771} until 130"] = "",
-	["Short of 130? The boots next carry on from there."] = "",
+	["Craft 29 {spell:7771} until 130"] = "制作{spell:7771} ×29 至 130",
+	["Short of 130? The boots next carry on from there."] = "还没到 130 点？接下来给靴子附魔也能继续练。",
 
 	-- Step 27: Learn Enchant Boots - Minor Stamina
 	-- {spell:7863} Enchant Boots - Minor Stamina
-	["Learn {spell:7863}"] = "",
+	["Learn {spell:7863}"] = "学习{spell:7863}",
 
 	-- Step 28: Craft 20 Enchant Boots - Minor Stamina until 150
 	-- {spell:7863} Enchant Boots - Minor Stamina
-	["Craft 20 {spell:7863} until 150"] = "",
-	["Any boots you wear or carry take them all."] = "",
+	["Craft 20 {spell:7863} until 150"] = "制作{spell:7863} ×20 至 150",
+	["Any boots you wear or carry take them all."] = "任意靴子都能重复附上这些效果，穿着或放在背包里都行。",
 
 	-- Step 29: Buy 41 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 41 Leaded Vials"] = "",
+	["Buy 41 Leaded Vials"] = "购买 41 个铅瓶",
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil · Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
-	["For 16 Minor Mana Oils and 25 Lesser Wizard Oils."] = "",
+	["For 16 Minor Mana Oils and 25 Lesser Wizard Oils."] = "用于制作 16 份初级法力之油和 25 份次级巫师之油。",
 
 	-- Step 30: Buy 32 Maple Seeds
 	-- plural, as words: Maple Seeds = {item:17034} Maple Seed
-	["Buy 32 Maple Seeds"] = "",
+	["Buy 32 Maple Seeds"] = "购买 32 颗枫树种子",
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
-	["For 16 Minor Mana Oils."] = "",
+	["For 16 Minor Mana Oils."] = "用于制作 16 份初级法力之油。",
 
 	-- Step 31: Buy 50 Stranglethorn Seeds
 	-- plural, as words: Stranglethorn Seeds = {item:17035} Stranglethorn Seed
-	["Buy 50 Stranglethorn Seeds"] = "",
+	["Buy 50 Stranglethorn Seeds"] = "购买 50 颗荆棘种子",
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
-	["For 25 Lesser Wizard Oils."] = "",
+	["For 25 Lesser Wizard Oils."] = "用于制作 25 份次级巫师之油。",
 
 	-- Step 32: Get 1 Iridescent Pearl
 	-- {item:5500} Iridescent Pearl
-	["Get 1 {item:5500}"] = "",
+	["Get 1 {item:5500}"] = "获取{item:5500} ×1",
 	-- {item:11130} Runed Golden Rod
-	["For 1 {item:11130}."] = "",
+	["For 1 {item:11130}."] = "用于制作{item:11130} ×1。",
 
 	-- Step 33: Get 1 Greater Astral Essence · Disenchant: Professions tab (K by default)
 	-- {item:11082} Greater Astral Essence
-	["Get 1 {item:11082} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11082} · Disenchant: Professions tab (K by default)"] = "获取{item:11082} ×1 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 34: Get 1 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
-	["Get 1 {item:11083} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11083} · Disenchant: Professions tab (K by default)"] = "获取{item:11083} ×1 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 35: Get 1 Golden Rod
 	-- {item:11128} Golden Rod
-	["Get 1 {item:11128}"] = "",
+	["Get 1 {item:11128}"] = "获取{item:11128} ×1",
 
 	-- Step 36: Train Expert Enchanting
 	-- {skill:333} Enchanting
-	["Train Expert {skill:333}"] = "",
+	["Train Expert {skill:333}"] = "学习高级{skill:333}",
 
 	-- Step 37: Learn Runed Golden Rod
 	-- {spell:13628} Runed Golden Rod
-	["Learn {spell:13628}"] = "",
+	["Learn {spell:13628}"] = "学习{spell:13628}",
 
 	-- Step 38: Craft 1 Runed Golden Rod
 	-- {item:11130} Runed Golden Rod
-	["Craft 1 {item:11130}"] = "",
-	["A tool: the enchants from 160 need it in your bags."] = "",
+	["Craft 1 {item:11130}"] = "制作{item:11130} ×1",
+	["A tool: the enchants from 160 need it in your bags."] = "从 160 点开始，附魔需要在背包里带着这件工具。",
 
 	-- Step 39: Get 60 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
-	["Get 60 {item:11083} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 200."] = "",
+	["Get 60 {item:11083} · Disenchant: Professions tab (K by default)"] = "获取{item:11083} ×60 · 分解：专业技能页（默认 K 键）",
+	["For the crafts to 200."] = "用于将技能练到 200 点。",
 
 	-- Step 40: Buy Formula: Minor Mana Oil · Jessara Cordell, Vaean, Tilli Thistlefuzz, Kania or Nasalanna Windsinger
 	-- {item:20752} Formula: Minor Mana Oil · {npc:1318} Jessara Cordell · {npc:4228} Vaean · {npc:5158} Tilli Thistlefuzz · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20752} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20752} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "购买{item:20752} · {npc:1318}、{npc:4228}、{npc:5158}、{npc:15419}或{npc:257020}",
 
 	-- Step 41: Buy Formula: Minor Mana Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lilly, Leo Sarn, Kania or Nasalanna Windsinger
 	-- {item:20752} Formula: Minor Mana Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20752} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20752} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "购买{item:20752} · {npc:3346}、{npc:3012}、{npc:4617}、{npc:5757}、{npc:5758}、{npc:15419}或{npc:257020}",
 
 	-- Step 42: Use Formula: Minor Mana Oil
 	-- {item:20752} Formula: Minor Mana Oil
-	["Use {item:20752}"] = "",
+	["Use {item:20752}"] = "使用{item:20752}",
 	-- {item:20745} Minor Mana Oil
-	["It teaches {item:20745}."] = "",
+	["It teaches {item:20745}."] = "使用后学会制作{item:20745}。",
 
 	-- Step 43: Craft 16 Minor Mana Oils until 165
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
-	["Craft 16 Minor Mana Oils until 165"] = "",
+	["Craft 16 Minor Mana Oils until 165"] = "制作 16 份初级法力之油 至 165",
 
 	-- Step 44: Learn Enchant Boots - Lesser Agility
 	-- {spell:13637} Enchant Boots - Lesser Agility
-	["Learn {spell:13637}"] = "",
+	["Learn {spell:13637}"] = "学习{spell:13637}",
 
 	-- Step 45: Craft 44 Enchant Boots - Lesser Agility until 200
 	-- {spell:13637} Enchant Boots - Lesser Agility
-	["Craft 44 {spell:13637} until 200"] = "",
-	["Yellow from 180: short of 200? A few more do it."] = "",
+	["Craft 44 {spell:13637} until 200"] = "制作{spell:13637} ×44 至 200",
+	["Yellow from 180: short of 200? A few more do it."] = "配方从 180 点起变黄，没到 200 点就再多附几次。",
 
 	-- Step 46: Get 1 Black Pearl
 	-- {item:7971} Black Pearl
-	["Get 1 {item:7971}"] = "",
+	["Get 1 {item:7971}"] = "获取{item:7971} ×1",
 	-- {item:11145} Runed Truesilver Rod
-	["For 1 {item:11145}."] = "",
+	["For 1 {item:11145}."] = "用于制作{item:11145} ×1。",
 
 	-- Step 47: Get 1 Greater Mystic Essence · Disenchant: Professions tab (K by default)
 	-- {item:11135} Greater Mystic Essence
-	["Get 1 {item:11135} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11135} · Disenchant: Professions tab (K by default)"] = "获取{item:11135} ×1 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 48: Get 1 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 1 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11137} · Disenchant: Professions tab (K by default)"] = "获取{item:11137} ×1 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 49: Get 1 Truesilver Rod
 	-- {item:11144} Truesilver Rod
-	["Get 1 {item:11144}"] = "",
+	["Get 1 {item:11144}"] = "获取{item:11144} ×1",
 
 	-- Step 50: Learn Runed Truesilver Rod
 	-- {spell:13702} Runed Truesilver Rod
-	["Learn {spell:13702}"] = "",
+	["Learn {spell:13702}"] = "学习{spell:13702}",
 
 	-- Step 51: Craft 1 Runed Truesilver Rod
 	-- {item:11145} Runed Truesilver Rod
-	["Craft 1 {item:11145}"] = "",
-	["A tool: the enchants from 205 need it in your bags."] = "",
+	["Craft 1 {item:11145}"] = "制作{item:11145} ×1",
+	["A tool: the enchants from 205 need it in your bags."] = "从 205 点开始，附魔需要在背包里带着这件工具。",
 
 	-- Step 52: Get 30 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 30 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 30 {item:11137} · Disenchant: Professions tab (K by default)"] = "获取{item:11137} ×30 · 分解：专业技能页（默认 K 键）",
 	["For the crafts to 225."] = "用于把炼金术练到 225 点。",
 
 	-- Step 53: Buy Formula: Lesser Wizard Oil · Jessara Cordell, Vaean, Tilli Thistlefuzz, Kania or Nasalanna Windsinger
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:1318} Jessara Cordell · {npc:4228} Vaean · {npc:5158} Tilli Thistlefuzz · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20753} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20753} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "购买{item:20753} · {npc:1318}、{npc:4228}、{npc:5158}、{npc:15419}或{npc:257020}",
 
 	-- Step 54: Buy Formula: Lesser Wizard Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lilly, Leo Sarn, Kania or Nasalanna Windsinger
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20753} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20753} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "购买{item:20753} · {npc:3346}、{npc:3012}、{npc:4617}、{npc:5757}、{npc:5758}、{npc:15419}或{npc:257020}",
 
 	-- Step 55: Use Formula: Lesser Wizard Oil
 	-- {item:20753} Formula: Lesser Wizard Oil
-	["Use {item:20753}"] = "",
+	["Use {item:20753}"] = "使用{item:20753}",
 	-- {item:20746} Lesser Wizard Oil
-	["It teaches {item:20746}."] = "",
+	["It teaches {item:20746}."] = "使用后学会制作{item:20746}。",
 
 	-- Step 56: Craft 25 Lesser Wizard Oils until 220
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
-	["Craft 25 Lesser Wizard Oils until 220"] = "",
+	["Craft 25 Lesser Wizard Oils until 220"] = "制作 25 份次级巫师之油 至 220",
 
 	-- Step 57: Learn Enchant Cloak - Greater Defense
 	-- {spell:13746} Enchant Cloak - Greater Defense
-	["Learn {spell:13746}"] = "",
+	["Learn {spell:13746}"] = "学习{spell:13746}",
 
 	-- Step 58: Craft 5 Enchant Cloak - Greater Defense until 225
 	-- {spell:13746} Enchant Cloak - Greater Defense
-	["Craft 5 {spell:13746} until 225"] = "",
+	["Craft 5 {spell:13746} until 225"] = "制作{spell:13746} ×5 至 225",
 
 	-- Step 59: Buy 52 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 52 Crystal Vials"] = "",
+	["Buy 52 Crystal Vials"] = "购买 52 个水晶瓶",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil · Wizard Oils = {item:20750} Wizard Oil
-	["For 26 Lesser Mana Oils and 26 Wizard Oils."] = "",
+	["For 26 Lesser Mana Oils and 26 Wizard Oils."] = "用于制作 26 份次级法力之油和 26 份巫师之油。",
 
 	-- Step 60: Get 34 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 34 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 34 {item:11137} · Disenchant: Professions tab (K by default)"] = "获取{item:11137} ×34 · 分解：专业技能页（默认 K 键）",
 	-- {spell:13815} Enchant Gloves - Agility
-	["For 34 {spell:13815}."] = "",
+	["For 34 {spell:13815}."] = "用于制作{spell:13815} ×34。",
 
 	-- Step 61: Go to Uldaman
 	-- {area:1517} Uldaman
 	["Go to {area:1517}"] = "前往{area:1517}",
 	-- {npc:11073} Annora
-	["Needs level 35. Only {npc:11073} trains Artisan."] = "",
+	["Needs level 35. Only {npc:11073} trains Artisan."] = "需要角色达到 35 级，只有{npc:11073}教授专家级附魔。",
 
 	-- Step 62: Train Artisan Enchanting · Annora
 	-- {skill:333} Enchanting · {npc:11073} Annora
-	["Train Artisan {skill:333} · {npc:11073}"] = "",
-	["She appears once her room is cleared: a group helps."] = "",
+	["Train Artisan {skill:333} · {npc:11073}"] = "学习专家级{skill:333} · {npc:11073}",
+	["She appears once her room is cleared: a group helps."] = "清完她房间里的怪后她才会出现，组队去更方便。",
 
 	-- Step 63: Learn Enchant Gloves - Agility
 	-- {spell:13815} Enchant Gloves - Agility
-	["Learn {spell:13815}"] = "",
+	["Learn {spell:13815}"] = "学习{spell:13815}",
 
 	-- Step 64: Craft 34 Enchant Gloves - Agility until 250
 	-- {spell:13815} Enchant Gloves - Agility
-	["Craft 34 {spell:13815} until 250"] = "",
-	["Yellow from 230: short of 250? A few more do it."] = "",
+	["Craft 34 {spell:13815} until 250"] = "制作{spell:13815} ×34 至 250",
+	["Yellow from 230: short of 250? A few more do it."] = "配方从 230 点起变黄，没到 250 点就再做几次。",
 
 	-- Step 65: Get 26 Purple Lotus
 	-- {item:8831} Purple Lotus
-	["Get 26 {item:8831}"] = "",
+	["Get 26 {item:8831}"] = "获取{item:8831} ×26",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
-	["For 26 Lesser Mana Oils."] = "",
+	["For 26 Lesser Mana Oils."] = "用于制作 26 份次级法力之油。",
 
 	-- Step 66: Get 26 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 26 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 26 {item:11176} · Disenchant: Professions tab (K by default)"] = "获取{item:11176} ×26 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 67: Buy Formula: Lesser Mana Oil · Kania
 	-- {item:20754} Formula: Lesser Mana Oil · {npc:15419} Kania
-	["Buy {item:20754} · {npc:15419}"] = "",
+	["Buy {item:20754} · {npc:15419}"] = "购买{item:20754} · {npc:15419}",
 
 	-- Step 68: Use Formula: Lesser Mana Oil
 	-- {item:20754} Formula: Lesser Mana Oil
-	["Use {item:20754}"] = "",
+	["Use {item:20754}"] = "使用{item:20754}",
 	-- {item:20747} Lesser Mana Oil
-	["It teaches {item:20747}."] = "",
+	["It teaches {item:20747}."] = "使用后学会制作{item:20747}。",
 
 	-- Step 69: Craft 26 Lesser Mana Oils until 270
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
-	["Craft 26 Lesser Mana Oils until 270"] = "",
+	["Craft 26 Lesser Mana Oils until 270"] = "制作 26 份次级法力之油 至 270",
 
 	-- Step 70: Get 30 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 30 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 30 {item:11176} · Disenchant: Professions tab (K by default)"] = "获取{item:11176} ×30 · 分解：专业技能页（默认 K 键）",
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["For 5 {spell:20017}."] = "",
+	["For 5 {spell:20017}."] = "用于制作{spell:20017} ×5。",
 
 	-- Step 71: Buy Formula: Enchant Shield - Greater Stamina · Mythrin'dir
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4229} Mythrin'dir
-	["Buy {item:16217} · {npc:4229}"] = "",
+	["Buy {item:16217} · {npc:4229}"] = "购买{item:16217} · {npc:4229}",
 
 	-- Step 72: Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4561} Daniel Bartlett
-	["Buy {item:16217} · {npc:4561}"] = "",
+	["Buy {item:16217} · {npc:4561}"] = "购买{item:16217} · {npc:4561}",
 
 	-- Step 73: Use Formula: Enchant Shield - Greater Stamina
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina
-	["Use {item:16217}"] = "",
+	["Use {item:16217}"] = "使用{item:16217}",
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["It teaches {spell:20017}."] = "",
+	["It teaches {spell:20017}."] = "使用后学会{spell:20017}。",
 
 	-- Step 74: Craft 5 Enchant Shield - Greater Stamina until 275
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["Craft 5 {spell:20017} until 275"] = "",
-	["Any shield takes them all; they come back at 295."] = "",
+	["Craft 5 {spell:20017} until 275"] = "制作{spell:20017} ×5 至 275",
+	["Any shield takes them all; they come back at 295."] = "任意盾牌都能附这个效果，295 点时还会再做这项附魔。",
 
 	-- Step 75: Get 52 Firebloom
 	-- {object:2866} Firebloom
-	["Get 52 {object:2866}"] = "",
+	["Get 52 {object:2866}"] = "获取{object:2866} ×52",
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
-	["For 26 Wizard Oils."] = "",
+	["For 26 Wizard Oils."] = "用于制作 26 份巫师之油。",
 
 	-- Step 76: Get 78 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
-	["Get 78 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 78 {item:16204} · Disenchant: Professions tab (K by default)"] = "获取{item:16204} ×78 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 77: Buy Formula: Wizard Oil · Kania
 	-- {item:20755} Formula: Wizard Oil · {npc:15419} Kania
-	["Buy {item:20755} · {npc:15419}"] = "",
+	["Buy {item:20755} · {npc:15419}"] = "购买{item:20755} · {npc:15419}",
 
 	-- Step 78: Use Formula: Wizard Oil
 	-- {item:20755} Formula: Wizard Oil
-	["Use {item:20755}"] = "",
+	["Use {item:20755}"] = "使用{item:20755}",
 	-- {item:20750} Wizard Oil
-	["It teaches {item:20750}."] = "",
+	["It teaches {item:20750}."] = "使用后学会制作{item:20750}。",
 
 	-- Step 79: Craft 26 Wizard Oils until 295
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
-	["Craft 26 Wizard Oils until 295"] = "",
+	["Craft 26 Wizard Oils until 295"] = "制作 26 份巫师之油 至 295",
 
 	-- Step 80: Get 48 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 48 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 48 {item:11176} · Disenchant: Professions tab (K by default)"] = "获取{item:11176} ×48 · 分解：专业技能页（默认 K 键）",
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["For 8 {spell:20017}."] = "",
+	["For 8 {spell:20017}."] = "用于制作{spell:20017} ×8。",
 
 	-- Step 81: Use Formula: Enchant Shield - Greater Stamina
-	["Taught at 270, earlier in the guide."] = "",
+	["Taught at 270, earlier in the guide."] = "指南前面已安排在 270 点时学习。",
 
 	-- Step 82: Craft 8 Enchant Shield - Greater Stamina until 299
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["Craft 8 {spell:20017} until 299"] = "",
-	["No use for the rod yet? One more shield does it."] = "",
+	["Craft 8 {spell:20017} until 299"] = "制作{spell:20017} ×8 至 299",
+	["No use for the rod yet? One more shield does it."] = "暂时用不上附魔棒？再给盾牌附一次魔就行。",
 
 	-- Step 83: Get 1 Golden Pearl
 	-- {item:13926} Golden Pearl
-	["Get 1 {item:13926}"] = "",
+	["Get 1 {item:13926}"] = "获取{item:13926} ×1",
 	-- {item:16207} Runed Arcanite Rod
-	["For 1 {item:16207}."] = "",
+	["For 1 {item:16207}."] = "用于制作{item:16207} ×1。",
 
 	-- Step 84: Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Small Brilliant Shards = {item:14343} Small Brilliant Shard
-	["Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)"] = "",
+	["Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)"] = "获取 4 个小块魔光碎片 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 85: Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)"] = "",
+	["Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)"] = "获取 2 个大块魔光碎片 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 86: Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)
 	-- plural, as words: Greater Eternal Essences = {item:16203} Greater Eternal Essence
-	["Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)"] = "",
+	["Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)"] = "获取 4 份强效不灭精华 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 87: Get 10 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
-	["Get 10 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 10 {item:16204} · Disenchant: Professions tab (K by default)"] = "获取{item:16204} ×10 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 88: Get 1 Arcanite Rod
 	-- {item:16206} Arcanite Rod
-	["Get 1 {item:16206}"] = "",
+	["Get 1 {item:16206}"] = "获取{item:16206} ×1",
 
 	-- Step 89: Buy Formula: Runed Arcanite Rod · Lorelae Wintersong
 	-- {item:16243} Formula: Runed Arcanite Rod · {npc:12022} Lorelae Wintersong
-	["Buy {item:16243} · {npc:12022}"] = "",
+	["Buy {item:16243} · {npc:12022}"] = "购买{item:16243} · {npc:12022}",
 
 	-- Step 90: Use Formula: Runed Arcanite Rod
 	-- {item:16243} Formula: Runed Arcanite Rod
-	["Use {item:16243}"] = "",
+	["Use {item:16243}"] = "使用{item:16243}",
 	-- {item:16207} Runed Arcanite Rod
-	["It teaches {item:16207}."] = "",
+	["It teaches {item:16207}."] = "使用后学会制作{item:16207}。",
 
 	-- Step 91: Craft 1 Runed Arcanite Rod until 300
 	-- {item:16207} Runed Arcanite Rod
-	["Craft 1 {item:16207} until 300"] = "",
-	["A tool: many enchants at 300 need this rod."] = "",
+	["Craft 1 {item:16207} until 300"] = "制作{item:16207} ×1 至 300",
+	["A tool: many enchants at 300 need this rod."] = "许多 300 点的附魔都需要这根棒。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["1 {item:11082} for {item:11130}: {skill:333}: disenchant green items of item level 16-25."] = "为{item:11130}准备1个{item:11082}：{skill:333}：分解物品等级16-25的绿色物品。",
