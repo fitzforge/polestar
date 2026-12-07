@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Tarren Mill
 	-- {area:272} Tarren Mill
-	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "",
+	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "{area:272} ist der Stützpunkt dieses Guides; zwischen den Runden kehrst du jedes Mal hierher zurück. Alle stehen rund um den Marktplatz.",
 	-- {item:7768} Empty Red Waterskin · {object:107045} Spring Well
 	["Fill the {item:7768} at the {object:107045} beside the inn"] = "Füll den {item:7768} am {object:107045} neben dem Gasthaus",
 	-- {npc:2216} Apothecary Lydon
@@ -162,7 +162,7 @@ return {
 
 	-- Step 30: Trial of the Sea Lion
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "",
+	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "{npc:11802} steht oben in seinem Gebäude in {area:2361}, und der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- {item:15885} Pendant of the Sea Lion · {area:2362} Shrine of Remulos
 	["{item:15885}: use a half at the {area:2362}"] = "{item:15885}: Benutze eine Hälfte beim {area:2362}",
 

@@ -358,7 +358,7 @@ return {
 
 	-- Step 78: Scarlet forward camp
 	["Scarlet forward camp"] = "Vorgeschobenes Lager des Scharlachroten Kreuzzugs",
-	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
+	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "Die Scharlachroten um die Zelte sind bis Stufe 54, und die Beschwörer wirken Zauber.",
 
 	-- Step 79: Janice Felstone
 	-- {npc:10778} Janice Felstone
