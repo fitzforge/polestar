@@ -12,9 +12,9 @@ return {
 
 	-- Step 2: Trial of the Sea Lion
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "",
+	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "{npc:11802} steht oben in seinem Gebäude in {area:2361}, und der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- {item:15885} Pendant of the Sea Lion · {area:2362} Shrine of Remulos
-	["{item:15885}: join the halves at the {area:2362}"] = "{item:15885}: Füge die Hälften am {area:2362} zusammen",
+	["{item:15885}: join the halves at the {area:2362}"] = "{item:15885}: Füge die Hälften bei {area:2362} zusammen",
 
 	-- Step 3: Aquatic Form
 	-- {quest:5061} Aquatic Form · {npc:11802} Dendrite Starblaze · {npc:11800} Silva Fil'naveth · {area:2361} Nighthaven · {area:702} Rut'theran Village
@@ -596,7 +596,7 @@ return {
 
 	-- Step 114: Fly to Auberdine
 	-- {area:702} Rut'theran Village · {area:442} Auberdine
-	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = " Durch das Portal zurück zu {area:702} und fliege zu {area:442} für das Boot.",
+	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "Durch das Portal zurück zu {area:702} und fliege zu {area:442} für das Boot.",
 
 	-- Step 116: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman

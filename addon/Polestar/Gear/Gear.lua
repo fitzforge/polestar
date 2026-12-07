@@ -5,7 +5,8 @@
 --       nil: not equippable, not usable by this class, or stats unknown.
 --   Gear.CompareToEquipped(link) -> result | nil
 --       result = { score, old, new, delta, pct (nil for an empty slot), slot,
---                  usable, reason ("class"|"armor"|"weapon"|"skill"|"dualwield"|nil),
+--                  usable, reason ("class"|"armor"|"weapon"|"skill"|"dualwield"|
+--                  "profession"|nil),
 --                  minLevel (level it can be worn), equipped (this very item
 --                  is worn), empty (the slot is empty), flbis (Forever
 --                  Leveling BiS's numbers: delta its gain in its score
@@ -645,7 +646,7 @@ local function clientStats(link)
 	return out
 end
 
--- -> info = { id, link, inv, req, quality, class, subclass, allow, unique, stats } | nil
+-- -> info = { id, link, inv, req, quality, class, subclass, allow, unique, skill, skillRank, stats } | nil
 local function buildInfo(link)
 	local id = itemID(link)
 	if not id then return nil end
@@ -676,6 +677,7 @@ local function buildInfo(link)
 		req = minLevel or (rec and rec.req) or 0,
 		class = (rec and rec.class) or class, subclass = (rec and rec.subclass) or subclass,
 		allow = rec and rec.allow or 0, unique = rec and rec.unique or false,
+		skill = rec and rec.skill, skillRank = rec and rec.skillRank,
 		stats = stats,
 	}
 end
@@ -1236,10 +1238,7 @@ Gear.WEAPON_SKILL = WEAPON_SKILL
 -- weapon the class can train counts, as before). Reset by invalidate().
 local weaponSkills
 
-local function knowsWeaponSkill(line)
-	-- Fists use Unarmed's rank and may have no separate skill row. Weapon
-	-- passives can be known through either of the client's spell APIs (#2309).
-	if line == 473 and (ns.Compat.IsPlayerSpell(15590) or Client.KnowsSpell(15590)) then return true end
+local function listWeaponSkills()
 	if weaponSkills == nil then
 		weaponSkills = false
 		local known, any = {}, false
@@ -1249,7 +1248,30 @@ local function knowsWeaponSkill(line)
 		-- Every character knows some weapon skill; none means no usable API.
 		if any then weaponSkills = known end
 	end
-	return not weaponSkills or weaponSkills[line] == true
+	return weaponSkills
+end
+
+local function knowsWeaponSkill(line)
+	-- Fists use Unarmed's rank and may have no separate skill row. Weapon
+	-- passives can be known through either of the client's spell APIs (#2309).
+	if line == 473 and (ns.Compat.IsPlayerSpell(15590) or Client.KnowsSpell(15590)) then return true end
+	local known = listWeaponSkills()
+	return not known or known[line] == true
+end
+
+-- The profession lines Compat.GetSkillRank reads (Compat.SKILL_LINES). An
+-- item's required skill (ItemDB's skill and skillRank, from ItemSparse's
+-- RequiredSkill and RequiredSkillRank) on another line is not checked.
+local PROFESSION_LINE = {}
+for _, line in pairs(ns.Compat and ns.Compat.SKILL_LINES or {}) do PROFESSION_LINE[line] = true end
+
+-- Whether the character has the profession at the rank (#5404). While the
+-- client lists no skill at all (no API, or not loaded yet: no weapon skill
+-- either) the item is not held back; SKILL_LINES_CHANGED asks again.
+local function knowsProfession(line, rank)
+	if not listWeaponSkills() then return true end
+	local have = ns.Compat.GetSkillRank(line)
+	return have ~= nil and have >= (rank or 0)
 end
 
 -- -> usable, reason, minLevel (the level it can first be worn)
@@ -1280,6 +1302,9 @@ local function usability(info)
 		if not prof.weapons[sub] then return false, "weapon", minLevel end
 		if WEAPON_SKILL[sub] and not knowsWeaponSkill(WEAPON_SKILL[sub]) then return false, "skill", minLevel end
 		if info.inv == 22 and not canDualWield() then return false, "dualwield", minLevel end
+	end
+	if info.skill and PROFESSION_LINE[info.skill] and not knowsProfession(info.skill, info.skillRank) then
+		return false, "profession", minLevel
 	end
 	return true, nil, minLevel
 end

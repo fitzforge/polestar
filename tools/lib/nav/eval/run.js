@@ -178,7 +178,8 @@ function sweepQueries({ geo, taxi, guides, profiles = PROFILES, style = 'balance
 		for (const profile of profiles) {
 			const fm = (taxi || []).find((n) => n.map === zone && n.c === c && TAXI_SIDES[profile].includes(n.faction));
 			const from = fm ? [fm.wx, fm.wy, null] : targets[0];
-			queries.push({ type: 'many', id: `${c}|${zone}|${profile}`, map: c, zone, profile, style, hub: fm ? fm.name : 'first goal', from, targets });
+			// in one go (sync): a batch through Path.FindMany's job stops at Path.jobBudget, its unpriced goals written false
+			queries.push({ type: 'many', id: `${c}|${zone}|${profile}`, map: c, zone, profile, style, hub: fm ? fm.name : 'first goal', from, targets, sync: true });
 		}
 	}
 	return queries;
