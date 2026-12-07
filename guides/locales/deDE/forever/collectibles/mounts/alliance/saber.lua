@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Reiten lernen",
 	-- {npc:4753} Jartsam · {npc:4730} Lelanai · {area:1658} Cenarion Enclave · {faction:69} Darnassus · {skill:762} Riding · {quest:97074} Learning to Ride
-	["{npc:4753} and {npc:4730}'s sabers are in the {area:1658}'s riding grounds in {faction:69}. At 40 {npc:4753} teaches {skill:762} to Night Elves for 100g (10% less at Honored with {faction:69}). Take {npc:4753}'s quest, {quest:97074}, as you train: it sends you to {npc:4730} for your free first saber. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4753} and {npc:4730}'s sabers are in the {area:1658}'s riding grounds in {faction:69}. At 40 {npc:4753} teaches {skill:762} to Night Elves for 100g (10% less at Honored with {faction:69}). Take {npc:4753}'s quest, {quest:97074}, as you train: it sends you to {npc:4730} for your free first saber. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4753} und die Nachtsäbler von {npc:4730} stehen auf dem Reitgelände der {area:1658} bei {faction:69}. Auf Stufe 40 lehrt {npc:4753} Nachtelfen {skill:762} für 100g (10% weniger bei Wohlwollend mit {faction:69}). Nimm die Quest von {npc:4753}, {quest:97074}, beim Training an: Sie schickt dich zu {npc:4730} für deinen kostenlosen ersten Nachtsäbler. Andere Rassen lernen {skill:762} und bekommen ihr eigenes kostenloses erstes Reittier beim Reitlehrer ihrer eigenen Rasse.",
 	-- {npc:4753} Jartsam
 	["{npc:4753}, riding trainer"] = "{npc:4753}, Reitlehrer",
 
 	-- Step 2: Your free saber
-	["Your free saber"] = "",
+	["Your free saber"] = "Dein kostenloser Nachtsäbler",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride · {quest:95511} Your First Feline Friend
-	["{npc:4730} takes {quest:97074} and offers {quest:95511}: talk to each saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your saber"] = "",
+	["{npc:4730} takes {quest:97074} and offers {quest:95511}: talk to each saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward. It's one free mount per character."] = "{npc:4730} nimmt {quest:97074} an und bietet {quest:95511} an: Sprich mit jedem Nachtsäbler auf dem Reitgelände, geh dann zu {npc:4730} zurück und wähle den aus, der dir als Belohnung gefällt. Es ist ein kostenloses Reittier pro Charakter.",
+	["pick your saber"] = "wähle deinen Nachtsäbler aus",
 
 	-- Step 3: Tiger Riding for other races
 	-- {spell:828} Tiger Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Wähle eine Farbe",
 	-- {npc:4730} Lelanai
-	["Your first saber is free through the quest above. {npc:4730} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first saber is free through the quest above. {npc:4730} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Dein erster Nachtsäbler ist kostenlos über die Quest oben. {npc:4730} verkauft die anderen Farben (je 20g im Forever-Client): Kauf, welche du willst, oder keine.",
 	-- {item:8629} Reins of the Striped Nightsaber
 	["{item:8629}, 20g"] = "{item:8629}, 20g",
 	-- {item:8631} Reins of the Striped Frostsaber
