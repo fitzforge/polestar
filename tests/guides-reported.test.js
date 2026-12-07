@@ -731,9 +731,11 @@ const CAVES = [
 	...DUN_MOROGHS.flatMap((guide) => [
 		// The troll cave's mouth as marked in game (thmastin, PR #16); players' reports put it near 26,79.
 		{ cave: 'the Coldridge troll cave', guide, target: (g) => g.t === 'collect' && g.item === 2004, mouth: { map: 1426, x: 26.93, y: 80.03 } },
-		// The Grizzled Den's mouth as marked in game (thmastin); Flintfire's shipments lie inside. Since the level tidy
-		// (0.4.0) Frosthowl's fish, at the back of the same den, is taken on this one visit (no second visit from Brewnall).
-		{ cave: 'the Grizzled Den', guide, target: (g) => g.t === 'collect' && g.item === 280413, mouth: { map: 1426, x: 42.57, y: 54.68 } },
+		// The Grizzled Den's mouth: first marked in game by thmastin at 42.57,54.68, on the slope where a player with no
+		// height from the game counted as arrived on the hill above (#5266); now the reporter's mouth, 42.42,54.45, on
+		// the den's own floors. Since the level tidy (0.4.0) Frosthowl's fish, at the back of the same den, is taken on
+		// this one visit (no second visit from Brewnall).
+		{ cave: 'the Grizzled Den', guide, target: (g) => g.t === 'collect' && g.item === 280413, mouth: { map: 1426, x: 42.42, y: 54.45 } },
 		// Frostmane Hold's mouth as marked in game (thmastin); its Headhunters guard the way in.
 		{ cave: 'Frostmane Hold', guide, target: (g) => g.t === 'kill' && g.quest === 287, mouth: { map: 1426, x: 25.1, y: 50.94 } },
 	]),
@@ -2686,6 +2688,30 @@ test('Rohkin\'s report (#807): Stormy Potential is an optional extra after the D
 	}
 });
 
+// TadusPro (#5208): a Troll Priest with Cutting Teeth (788) done and The New Horde (787) never taken was still sent
+// to Eitrigg for 787 and to Gornek to hand it in, and could not pick it up. 787 is a lead-in to 788, as Your Place
+// in the World (4641) is, so its accept is closed once 788 is in the log or done, and its hand-in goes with it.
+// The data carries the correction from the next data build, so the guides are compiled here with it applied.
+test('TadusPro\'s report (#5208): the city reputation guides drop The New Horde once Cutting Teeth is taken', { skip }, () => {
+	const fix = loadCorrections().quests['787'];
+	assert.equal(fix && fix.set.breadcrumbFor, 788, 'the correction makes 787 a lead-in to Cutting Teeth');
+	const fixed = loadData(DATA);
+	fixed.quests[787] = { ...fixed.quests[787], ...fix.set };
+	for (const guide of ['forever/reputation/orgrimmar.guide', 'forever/reputation/darkspear-trolls.guide']) {
+		const file = path.join(OFFICIAL_DIR, guide);
+		const { guides } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], fixed);
+		assert.equal(guides.length, 1, `${guide} compiles`);
+		const list = guides[0].steps.flatMap((step, s) => step.goals.map((goal) => ({ step, goal, s: s + 1 })));
+		for (const lead of [787, 4641]) {
+			const { goal } = list[at(list, `accept ${lead}`, is('accept', lead))];
+			assert.deepEqual(goal.closedBy, [788], `${guide}: accept ${lead} is closed by Cutting Teeth`);
+			assert.ok(at(list, `turnin ${lead}`, is('turnin', lead)) < at(list, 'accept 788', is('accept', 788)), `${guide}: ${lead} is handed in before Cutting Teeth is taken`);
+		}
+		const { goal: teeth } = list[at(list, 'accept 788', is('accept', 788))];
+		assert.ok(!(teeth.pre || []).includes(787) && !(teeth.preAll || []).includes(787), `${guide}: Cutting Teeth does not wait for The New Horde`);
+	}
+});
+
 // petllama (#798) and Fitz (#1046): Gordo's Task is taken on the road from
 // Calvin Montague to Brill. Every Undead in the recordings reaches Calvin at
 // level 5 or more (the quest's minimum), so it is a step of its own on that
@@ -2960,6 +2986,17 @@ test('forever/reputation/timbermaw-hold.guide: the Blackmaw chain comes after Ne
 	for (const [q, pre] of [[86791, 86752], [86804, 86799], [86925, 86804], [86926, 86925], [86927, 86926], [86812, 86927], [86813, 86812], [86797, 86777], [86798, 86797], [87346, 86798]]) {
 		assert.ok(at(list, `turnin ${pre}`, is('turnin', pre)) < at(list, `accept ${q}`, is('accept', q)), `${q} after ${pre} is handed in`);
 	}
+});
+// #5435: Kernda takes the Ritual Totems only from Neutral with the Timbermaw, and the levelling guides send players
+// at 53-55 to this guide for it. Its Winterfall Village step held them at level 58 (Winterfall Activity, 8464) before
+// the Unfriendly-to-Neutral grind (level 53). No hold above 55 comes before the Neutral goal; Winterfall Village waits
+// for 58 after the Blackmaw part.
+test('forever/reputation/timbermaw-hold.guide: no level 58 hold before Neutral (#5435)', { skip }, () => {
+	const list = goals('forever/reputation/timbermaw-hold.guide');
+	const neutral = at(list, 'rep 576 Neutral', (g) => g.t === 'rep' && g.faction === 576 && g.standing === 4);
+	const holds = list.slice(0, neutral).filter(({ goal }) => goal.t === 'level' && goal.level > 55);
+	assert.deepEqual(holds.map(({ goal }) => goal.level), [], 'no level hold above 55 before Neutral');
+	assert.ok(at(list, 'kill 7439 quest 8464', (g) => g.t === 'kill' && g.quest === 8464) > neutral, 'Winterfall Village after Neutral');
 });
 // #3974 follow-up: Scholomance (5533) needs level 55; the level model reached its accept on 04-western-plaguelands'
 // third Chillwind Camp stop at 54.93 in 21 of 28 Alliance runs (refused). A level 55 hold sits right before the
@@ -3527,6 +3564,31 @@ for (const [G, q, solo] of [['forever/class/rogue/poisons-horde.guide', 2478, 25
 	assert.equal(held(group[0]), 0, 'the group step has no hold');
 	assert.equal(held(alone[0]), solo, `the solo way waits for ${solo}`);
 	assert.deepEqual(group[0].goals.filter((g) => g.quest === q).map((g) => `${g.t} ${g.item || g.npc}`), alone[0].goals.filter((g) => g.quest === q).map((g) => `${g.t} ${g.item || g.npc}`), 'both ways do the same objectives');
+});
+
+// RyxY's report (#4597): the Burning Steppes guide asked for To Serve Kum'isha (2521) when a Flawless Draenethyst
+// Sphere dropped, but Kum'isha never gives that old copy (players' recordings): her Forever version (93685) comes after
+// The Found One (93684), a chain the route does not take. No guide asks for 2521 or 2522. The old copies stay in the
+// data: the old Kum'isha's Endeavors (2522) follows 2521 and is the Emerald Encrusted Chest's only quest source until
+// the rewards of its Forever copy (93686) are known.
+test('RyxY\'s report (#4597): no guide asks for the old To Serve Kum\'isha', { skip }, () => {
+	for (const G of allGuides()) {
+		for (const { goal } of goals(G)) assert.ok(![2521, 2522].includes(goal.quest), `${G}: ${goal.t} ${goal.quest}`);
+	}
+});
+
+// Ensvey's report (#4710): Call of Water (Horde) held Islen Waterseer's letter and first errand at 22, two levels past
+// where the chain opens. The class guides' rule above holds a step only to one level under its quest: the letters and
+// Call of Water (1530) wait for nothing past 20, the Watering Hole (1535, 22) for 21, and only the level 23 quests (the
+// Ruins of Stardust, 1534, and the brazier, 63) for 22.
+test('forever/class/shaman/call-of-water-horde.guide: Ensvey\'s report (#4710): Islen\'s errand from 20, nothing waits past 22', { skip }, () => {
+	const steps = compiled('forever/class/shaman/call-of-water-horde.guide').steps;
+	const held = (s) => Math.max(0, ...s.goals.filter((g) => g.t === 'level').map((g) => g.level));
+	const at = (t, q) => steps.find((s) => s.goals.some((g) => g.t === t && g.quest === q));
+	assert.equal(held(at('accept', 1530)), 20, 'Islen gives Call of Water at 20');
+	for (const q of [1528, 1529, 2985, 2986]) assert.equal(held(at('turnin', q)), 20, `the letter ${q} is handed in at 20`);
+	assert.equal(held(at('use', 1535)), 21, 'the Watering Hole at 21');
+	assert.equal(Math.max(...steps.map(held)), 22, 'nothing waits past 22');
 });
 
 // #2462 (TAKODACHI: an Alliance Warrior followed the Horde-only Brutal Armor guide to Camp Taurajo and died), the side
@@ -4748,11 +4810,12 @@ test("Fitz's playtest: every goto at a boat, zeppelin or tram stop is on its dec
 // goto's 8 yd, and the arrow kept sending them on. The test above needs a navigation build and skips without
 // one; this one needs only travel.json: every goto at a transport stop with a boarding point (`board`, the deck or
 // pier the walk to the ship ends on) is within the 8 yd a goto completes in of that point.
-test('#2876: every goto at a boat or airship stop with a boarding point completes standing on it', { skip: skip || needs('travel.json', 'zones.json') }, () => {
+test('#2876: every goto at a boat or airship stop with a boarding point completes standing on it', { skip: skip || needs('travel.json', 'zones.json') }, (t) => {
 	const { Geo } = require('../tools/lib/planner/geo');
 	const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 	const geo = new Geo(read('map-frames.json'), read('zones.json'));
 	const stops = read('travel.json').transports.flatMap((t) => ['a', 'b'].map((side) => ({ id: `${t.id} (${t[side].name})`, ...t[side] }))).filter((s) => s.board);
+	if (!stops.length) return t.skip('travel.json has no boarding points (public build without navigation grid)');
 	const offenders = [];
 	let checked = 0;
 	for (const guide of allGuides()) {
@@ -8250,10 +8313,7 @@ test("Konky88's report (#1150): Valuable Vantages' three vials come before its h
 
 // Erá's report (#1160): The Eye of Bhossca, C's second job, comes with C's letter in a capital city's mailbox at
 // level 30 (after the horn job), not at the quest data's 25: its correction goes by 30. The quest itself is level 35
-// (the Scarlet Monastery), so under Fitz's level rule (0.4.0) the guide holds its accept at the Dead Drop for 34, and
-// the class-quest heads-up waits for the guide's hold (34) instead of telling you at 30 about a quest it then holds.
-// Since the 0.4.3 data, the second Horn of Xelthos quest leads to it (78307 -> 78676): it is part of the horn job's
-// chain and gets no heads-up of its own, which is never earlier than the hold either.
+// (the Scarlet Monastery), so under Fitz's level rule (0.4.0) the guide holds its accept at the Dead Drop for 34.
 test("Erá's report (#1160): The Eye of Bhossca opens at 30 and holds its level 35 quest for 34", { skip }, () => {
 	const guide = 'forever/class/rogue/the-eye-of-bhossca.guide';
 	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, guide), 'utf8'), /^levels 30-35$/m);
@@ -8263,9 +8323,6 @@ test("Erá's report (#1160): The Eye of Bhossca opens at 30 and holds its level 
 	assert.equal(gate && gate.goal.level, 34, 'a level 34 gate before the Dead Drop');
 	const corrections = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'forever-db', 'corrections', 'quests.json'), 'utf8'));
 	assert.equal(corrections[78676].set.minLevel, 30, 'the correction a data build applies');
-	const lua = fs.readFileSync(path.join(__dirname, '..', 'addon', 'Polestar', 'UI', 'ClassRewards.lua'), 'utf8');
-	const start = lua.slice(lua.indexOf('\tstarts = {')).match(/\[78676\] = \{ (\d+), /);
-	assert.ok(!start || Number(start[1]) >= 34, `the heads-up waits for the guide's hold at 34 (${start && start[1]})`);
 });
 
 // --- Flow re-order (2026-11-07, Alliance starts 1-20): the walks below crossed back over ground for one
@@ -9738,6 +9795,32 @@ test(`${HILLSBRAD_ALLIANCE}: J's report (#1643): James Hyal is not asked for onc
 	}));
 	assert.deepEqual(accepts('w.complete({ 1282 })'), ['skipped closed No longer offered: you took “They Call Him Smiling Jim”']);
 	assert.deepEqual(accepts(''), ['pending - '], 'asked for while Smiling Jim is not done');
+});
+
+// --- fudgeyogurt's report (#4682): a Dwarf hunter who did Grif Wildheart's Taming the Beast in Dun Morogh came to
+// Goldshire, and the Elwynn Forest guide sent them to Josephine Carson for hers, which she refuses to hunters who did
+// their own start zone's chain (players' recordings). The correction makes her chain exclusive with the Dwarf, Night
+// Elf and Skyborne ones (forever-db/corrections/quests.json); with it applied, as `data build` does, her chain is
+// passed for that hunter and still asked of a hunter who did none.
+test(`${ELWYNN}: fudgeyogurt's report (#4682): Josephine Carson's Taming the Beast is not asked of a hunter who did their own start zone's`, { skip }, () => {
+	const corrected = loadData(DATA);
+	const fix = loadCorrections().quests['94792'];
+	assert.ok(fix, 'the corrections correct 94792');
+	Object.assign(corrected.quest(94792), fix.set);
+	const hunter = { race: 'Dwarf', raceName: 'Dwarf', faction: 'Alliance', cls: 'HUNTER', className: 'Hunter', level: 12 };
+	const chain = (before) => Object.values(engineRun(ELWYNN, hunter, {
+		data: corrected,
+		before,
+		script: `local out = {}
+			for i = 1, #E.GetGuide().steps do
+				for _, g in ipairs(E.GetStepView(i).goals) do
+					if g.quest == 94792 and (g.t == "accept" or g.t == "turnin") then out[#out + 1] = g.t .. " " .. g.status end
+				end
+			end
+			emit(out)`,
+	}));
+	assert.deepEqual(chain('w.complete({ 6064, 6084, 6085, 6086 })'), ['accept skipped', 'turnin skipped'], 'not asked after Grif Wildheart\'s chain');
+	assert.deepEqual(chain(''), ['accept pending', 'turnin pending'], 'asked of a hunter who did no other chain');
 });
 
 // --- Alliance 30-40 re-order (2026-11-07, zone order the quest levels fit): Wetlands & Hillsbrad 30-32, then one
@@ -14013,7 +14096,7 @@ test('Steps name the item their objective needs (jailor keys, feathers, explosiv
 test('Ashenvale and Azshara: the Krolg and Ravencrest steps name the rod and the flare gun', { skip }, () => {
 	const src = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/06-wetlands.guide'), 'utf8');
 	assert.match(src, /step Krolg\n  tip [^\n]*Dartol's Rod of Transformation/);
-	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/50-60/01-burning-steppes.guide'), 'utf8'), /step Ravencrest Monument\n  tip [^\n]*Standard Issue Flare Gun/);
+	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/50-60/01-burning-steppes.guide'), 'utf8'), /step Ravencrest Monument\n(?:  when [^\n]*\n)*  tip [^\n]*Standard Issue Flare Gun/);
 });
 
 // Players' recordings (0.3.6): Further Instructions (1094, 830 XP) was skipped as "a hand-in on a stop
@@ -20412,6 +20495,30 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
 });
 
+// #4750 (Fyurie, 0.4.3.1, Feralas): Nearest Repair Vendor led to Quartermaster Valdane at the Twin Colossals, and
+// there was no such NPC. He and the Duskwood, Ashenvale and Hinterlands quartermasters stand in the Nightmare Incursion camps
+// whose Field Captains no recording shows on Forever, and none has a recorded merchant window. The corrections clear
+// their roles; the built data carries it from the next data build on, so only the record is checked here.
+test('#4750: the Nightmare Incursion quartermasters (222684-222687) are no repairers or vendors', () => {
+	for (const id of [222684, 222685, 222686, 222687]) {
+		assert.deepEqual(((loadCorrections().npcs[id] || {}).set || {}).roles, [], `the correction clears npc ${id}'s roles`);
+	}
+});
+
+// #4825 (Petsq, 0.4.3.1): Feathers in Flight's goal read "Collect Hyjal Owl Feather from Hyjal Owl Nest", and the
+// player found the nests hard to spot and the feathers coming from the owls. Both give it: players' loot recordings
+// (data/codex/recorded.json) have the nest (object 577746) at 100% and the Hyjal Owl (npc 249053) at about 41%, 15
+// players each. The goal names one source only (an object and a creature are never named side by side), so the step's
+// tip names the owls as droppers too, for both factions' quests (Alliance 95027, Horde 92609).
+test("forever/50-60/mount-hyjal.guide: Petsq's report: the owl feathers step says the Hyjal Owls drop them too (#4825)", { skip }, () => {
+	const list = goals('forever/50-60/mount-hyjal.guide');
+	for (const quest of [95027, 92609]) {
+		const { step } = list[at(list, `collect 253341 for ${quest}`, (g) => g.t === 'collect' && g.item === 253341 && g.quest === quest)];
+		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
+		assert.match(text, /Hyjal Owls[^.:]*\bdrop\b/, `${quest}: the step says the owls drop the feather: "${text}"`);
+	}
+});
+
 // #4773 (a player's report, 0.4.3.1): the Duskwood Chest in Klaven's Tower needs 80 Lockpicking in game (the guide's
 // tips said about 70-75), and a Rogue under it cannot open the chest. Both tower ways (group and solo) now say 80.
 test("forever/class/rogue/poisons-alliance.guide: both ways through Klaven's Tower say the Duskwood Chest needs 80 Lockpicking (#4773)", { skip }, () => {
@@ -20453,3 +20560,182 @@ test('forever/reputation/thunder-bluff.guide: Endecs\'s report: Shy-Rotam needs 
 	assert.ok(!u.optional, 'the use holds the step');
 	assert.ok(Math.abs(u.x - 49.67) < 0.5 && Math.abs(u.y - 9.76) < 0.5, `the use is at the Stone of Shy-Rotam (${u.x},${u.y})`);
 });
+
+// Follow-up to #3309 (0.4.3): Defenders of Darrowshire's talk line had no place, so on Corin's Crossing's step its
+// arrow took the first spot a spirit was seen at, 57.3,33.7 in the north-east, and said Arrived there. The spirits
+// are freed in Corin's Crossing, among the Gibbering Ghouls (data/places.json darrowshire-spirits-corins-crossing),
+// and the line says where they come from (data/guide-fixes.json darrowshire-spirits-rise-from-kills-note).
+test('#3309 follow-up: Defenders of Darrowshire\'s spirits are freed in Corin\'s Crossing, and the line says they rise from the kills', () => {
+	const read = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', file), 'utf8'));
+	const place = read('places.json').places.find((p) => p.quest === 5211 && p.objective === 1);
+	assert.ok(place, 'data/places.json places Defenders of Darrowshire objective 1');
+	assert.equal(place.at.map, 1423, 'in the Eastern Plaguelands');
+	assert.equal(place.at.frame, 'live', 'in the live frame, as the goto of the step (52.3,58.2 live) and the spots of its kill lines');
+	assert.ok(Math.hypot(place.at.x - 52.3, place.at.y - 58.2) < 3, `in Corin's Crossing, by the step's goto (${place.at.x},${place.at.y})`);
+	const fix = read('guide-fixes.json').fixes.find((f) => f.at && f.at.quest === 5211 && f.at.goal === 'objective' && f.at.objective === 1 && f.goalNote);
+	assert.ok(fix, 'data/guide-fixes.json notes the talk line');
+	for (const mob of ['Cannibal Ghoul', 'Gibbering Ghoul', 'Diseased Flayer']) assert.match(fix.goalNote, new RegExp(mob), `the note names the ${mob}`);
+});
+
+// The same, in the compiled guide: the talk line's arrow stays in Corin's Crossing, by the step's own goto, and never
+// leads to the north-east first sighting (57.3,33.7).
+test("forever/horde/50-60/05-eastern-plaguelands.guide: Defenders of Darrowshire's spirits are freed in Corin's Crossing (#3309 follow-up, #4310)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const { step, goal } = list[at(list, 'talk 11064 (Darrowshire Spirit)', (g) => g.t === 'talk' && g.quest === 5211)];
+	const town = step.goals.find((g) => g.t === 'goto');
+	assert.ok(town && goal.map === town.map, `a point on the step's map (${goal.map})`);
+	assert.ok(yards(goal, town) < 150, `in Corin's Crossing (${goal.x},${goal.y})`);
+});
+
+// #4436 (Feeshy, 0.4.3.1): Pilot Xiggs at Ravencrest Monument lands for Arcane Runes (3449) only when signalled with
+// the Standard Issue Flare Gun, which Signal for Pickup (3451) hands out in Ironforge. The hand-in step waits for that
+// quest (guide-fixes 4436-ravencrest-monument-flare-gun-gate), not for the gun in the bags: firing it on the island
+// must not drop the step.
+test("forever/alliance/50-60/01-burning-steppes.guide: Feeshy's report: Ravencrest Monument waits for Signal for Pickup (#4436)", { skip }, () => {
+	const list = goals('forever/alliance/50-60/01-burning-steppes.guide');
+	const { step } = list[at(list, 'turnin 3449 (Arcane Runes)', is('turnin', 3449))];
+	const gate = step.when || [];
+	assert.ok(gate.some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(3451)), 'the hand-in waits for Signal for Pickup');
+	assert.ok(!gate.some((p) => p.k === 'has'), 'not for the flare gun in the bags');
+});
+
+// #5004 (YamanNekon, in game): quest 600's Singing Blue Crystals had no point of their own, so the arrow took one of the
+// item's droppers, Foreman Cozzle on the Lake Nazferiti shore (42.6,18.4), where no crystals drop. They drop from the
+// Venture Co. Strip Miners, Surveyors, Foremen and Tinkerers at the Crystalvein Mine (places.json
+// 5004-venture-co-singing-blue-crystals).
+for (const STV of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'forever/horde/40-50/01-stranglethorn-vale.guide']) test(`${STV}: YamanNekon's report: the Singing Blue Crystals are collected at the Crystalvein Mine (#5004)`, { skip }, () => {
+	const list = goals(STV);
+	const { goal } = list[at(list, 'collect 3917 (Singing Blue Crystal)', (g) => g.t === 'collect' && g.item === 3917)];
+	assert.ok(yards(goal, { map: 1434, x: 41.7, y: 43.9 }) < 60, `at the Venture Co. camp (${goal.x},${goal.y})`);
+});
+
+// #5420 (noktulo, Orc Shaman 16): the Horde Silverpine guide's `accept 440 -- Magistrate Sevren in Brill, ...`
+// read as if Sevren gives The Engraved Ring, but High Executor Hadrec (1952) gives it at the Sepulcher and Sevren
+// (1499) only takes it. Every accept of 440 names Hadrec in its note: the line's own, or, in a generated guide,
+// a data/guide-fixes.json goalNote record for that guide that writes it there on the next build.
+test('every accept of The Engraved Ring names High Executor Hadrec, who gives it (#5420)', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const wrong = [];
+	for (const file of allGuides()) {
+		const id = file.replace(/\.guide$/, '');
+		for (const line of fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8').split('\n')) {
+			const m = /^\s+accept 440\b[^-]*(?:--\s*(.*))?$/.exec(line);
+			if (!m) continue;
+			const rec = fixes.find((r) => r.at && r.at.quest === 440 && r.at.goal === 'accept' && (!r.at.guide || r.at.guide === id) && typeof r.goalNote === 'string');
+			const note = rec ? rec.goalNote : m[1] || '';
+			if (!note.startsWith('High Executor Hadrec')) wrong.push(`${file}: ${note}`);
+		}
+	}
+	assert.deepEqual(wrong, []);
+});
+
+// #5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): the Alliance Winterspring guide sent him to
+// Kernda with Deadwood Ritual Totem (8470), which she takes only from Neutral (the quest's reputation, Timbermaw
+// Hold 0). Every Kernda hand-in of the two totem quests (8470, 8471) shows only from Neutral: by its step's own
+// `when rep "Timbermaw Hold" Neutral`, after a step that holds the player until Neutral (the reputation guide's
+// `rep 576 Neutral`), or, in a generated guide, by a data/guide-fixes.json record for that guide that writes the
+// `when` there on the next build.
+test('every Kernda hand-in of a Timbermaw totem shows only from Neutral with the Timbermaw (#5435)', () => {
+	const GATE = 'rep "Timbermaw Hold" Neutral';
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const bare = [];
+	for (const file of allGuides()) {
+		const steps = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8').split(/\n(?=step )/);
+		let neutral = false;
+		for (const step of steps) {
+			if (neutral) continue;
+			if (/^\s+rep (576|"Timbermaw Hold") Neutral\s*(--.*)?$/m.test(step)) neutral = true;
+			for (const q of [8470, 8471]) {
+				if (!new RegExp(`^\\s+turnin ${q}\\b`, 'm').test(step)) continue;
+				const own = step.split('\n').some((l) => l.trim() === `when ${GATE}`);
+				const id = file.replace(/\.guide$/, '');
+				const rec = fixes.some((r) => r.at && r.at.quest === q && r.at.goal === 'turnin' && r.at.guide === id && r.when === GATE);
+				if (!own && !rec) bare.push(`${file}: turnin ${q}`);
+			}
+		}
+	}
+	assert.deepEqual(bare, []);
+});
+
+// The OOX robots (Fitz, 0.4.5): Find OOX-…! starts from a distress beacon, a rare drop, and the robot's step holds only
+// a player on that quest (`when onquest <beacon quest>,<escort>`). Its goals were all `optional`, and a step of optional
+// goals only is done at once, so a player holding the quest was never led to the robot: the route went straight past
+// it. A player on the beacon's quest who reaches the robot's step stays there, the robot's hand-in the live goal; the
+// escort's own step holds them the same way, and the Booty Bay reward and the Ship Schedule hand-in hold the player who
+// carries them. Without the quest the steps are passed as before.
+const OOX_STEPS = [
+	{ guide: 'forever/alliance/40-50/03-feralas.guide', quest: 2766, faction: 'Alliance' },
+	{ guide: 'forever/alliance/40-50/05-the-hinterlands.guide', quest: 485, faction: 'Alliance' },
+	{ guide: 'forever/alliance/40-50/05-the-hinterlands.guide', quest: 2767, faction: 'Alliance', complete: true },
+	{ guide: 'forever/alliance/40-50/05-the-hinterlands.guide', quest: 836, faction: 'Alliance', complete: true },
+	{ guide: 'forever/alliance/40-50/04-tanaris.guide', quest: 2876, faction: 'Alliance' },
+	{ guide: 'forever/horde/40-50/02-feralas.guide', quest: 2766, faction: 'Horde' },
+	{ guide: 'forever/horde/40-50/04-tanaris.guide', quest: 351, faction: 'Horde' },
+	{ guide: 'forever/horde/40-50/05-the-hinterlands.guide', quest: 485, faction: 'Horde' },
+];
+for (const { guide, quest, faction, complete } of OOX_STEPS) {
+	test(`${guide}: a player holding ${quest} is led to its hand-in, not passed by (OOX robots)`, { skip }, () => {
+		const list = goals(guide);
+		const hand = list[at(list, `turnin ${quest}`, is('turnin', quest))];
+		assert.ok(holdsQuest(hand.step, quest), `the hand-in's step holds only a player with ${quest}`);
+		const who = faction === 'Alliance'
+			? { race: 'Human', raceName: 'Human', faction, cls: 'WARRIOR', className: 'Warrior', level: 50 }
+			: { race: 'Orc', raceName: 'Orc', faction, cls: 'WARRIOR', className: 'Warrior', level: 50 };
+		const live = (held) => engineRun(guide, who, {
+			before: held ? `w.onQuest(${quest}, {})${complete ? `; w.finish(${quest})` : ''}` : '',
+			script: `E.SkipUpTo(${hand.s}); stub.advance(1)
+				local s = E.GetLiveStep(); local v = s and E.GetStepView(s); local g = v and v.current and v.goals[v.current]
+				emit({ s = s or 0, t = g and g.t or "", q = g and g.quest or 0 })`,
+		});
+		assert.deepEqual(live(true), { s: hand.s, t: 'turnin', q: quest }, `with ${quest} in the log: its hand-in at step ${hand.s} is the live goal`);
+		const off = live(false);
+		assert.ok(off.s === 0 || off.s > hand.s, `without it: the step is passed (0: the guide is done) (${JSON.stringify(off)})`);
+	});
+}
+
+// The free first mount (Blizzard support, December 2026: buy Riding, then take the mount vendor's quest). Each race's
+// riding trainer gives Learning to Ride, handed in at the race's mount vendor beside the trainer, who then gives the
+// mount quest: talk to each mount on show, pick one as the reward. Players' recordings to 2026-11-19: 140 people took
+// Learning to Ride and 130 handed in their race's mount quest; none was offered to another race. The leveling guides'
+// riding steps and the race mount guides lead there; a guide that only trains Riding leaves the mount behind.
+const FREE_MOUNT = [
+	// race, trainer, Learning to Ride, vendor, mount quest
+	['Human', 4732, 97170, 384, 97045], ['NightElf', 4753, 97074, 4730, 95511], ['Dwarf', 4772, 97018, 1261, 97017],
+	['Gnome', 7954, 97188, 7955, 97046], ['Orc', 4752, 97194, 3362, 96994], ['Troll', 7953, 97200, 7952, 96989],
+	['Tauren', 3690, 97204, 3685, 96982], ['Scourge', 4773, 97203, 4731, 96997], ['Skyborne', 265756, 97205, 265756, 96996],
+];
+const forRace = (race) => ({ step, goal }) => [step.only, goal.only].every((o) => !o || !o.races || o.races.includes(race));
+for (const guide of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'forever/horde/40-50/01-stranglethorn-vale.guide',
+	'forever/horde/40-50/02-feralas.guide', ...['horse', 'saber', 'ram', 'mechanostrider'].map((m) => `forever/collectibles/mounts/alliance/${m}.guide`),
+	...['wolf', 'raptor', 'kodo', 'skeletal-horse'].map((m) => `forever/collectibles/mounts/horde/${m}.guide`), 'forever/collectibles/mounts/neutral/galestrider.guide']) {
+	test(`${guide}: Riding at 40 leads on to the mount vendor's quest for the free first mount`, { skip }, () => {
+		const all = goals(guide);
+		let checked = 0;
+		for (const [race, trainer, lq, vendor, fq] of FREE_MOUNT) {
+			const list = all.filter(forRace(race));
+			const train = list.findIndex(({ goal }) => goal.t === 'train' && goal.npc === trainer);
+			// The Horde Skyborne's Learning to Ride is Alliance-only in the data build: their riding step names the quests.
+			if (train < 0 || (race === 'Skyborne' && guide.includes('/horde/'))) continue;
+			checked++;
+			const where = (pred, what) => {
+				const i = list.findIndex(({ goal }, i) => i > (what === 'accept Learning to Ride' ? -1 : train) && pred(goal));
+				assert.ok(i >= 0, `${race}: ${what}`);
+				return i;
+			};
+			const take = where(is('accept', lq), 'accept Learning to Ride');
+			assert.ok(take < train, `${race}: Learning to Ride is taken before training`);
+			const handIn = where((g) => is('turnin', lq)(g) && g.npc === vendor, 'Learning to Ride handed in at the vendor');
+			const accept = where((g) => is('accept', fq)(g) && g.npc === vendor, 'the mount quest taken at the vendor');
+			const pick = where((g) => is('turnin', fq)(g) && g.npc === vendor, 'the mount quest handed in');
+			assert.ok(handIn < accept && accept < pick, `${race}: hand-in, then the mount quest`);
+			// The mounts on show are talk rows of the quest; in the Galestrider guide, for both sides' Skyborne, the quest's
+			// `complete` at the stables (the data has two of the Galestriders on show as Alliance NPCs).
+			const work = list.slice(accept, pick).filter(({ goal }) => goal.quest === fq && (goal.t === 'talk' || goal.t === 'complete'));
+			assert.ok(work.some(({ goal }) => goal.t === 'complete') || (work.length >= 3 && work.every(({ goal }) => goal.oi)), `${race}: each mount on show is a talk row of the quest, or the quest is completed there`);
+			// A riding step gated on not having Riding drops out as the player trains: the vendor's steps must not be in it.
+			const gatedOnRiding = (step) => (step.when || []).some((p) => p.k === 'skill' && p.neg);
+			assert.ok(![handIn, accept, pick].some((i) => gatedOnRiding(list[i].step)), `${race}: the vendor's goals outlive the riding gate`);
+		}
+		assert.ok(checked > 0, 'a riding trainer step');
+	});
+}

@@ -147,10 +147,11 @@ const ALLOWED: &[(&str, usize, &str)] = &[
 	("Polestar/Maps/Services.lua", 3, "the service tracking menus, not with the gamepad interface"),
 	("Polestar/UI/QuestLinks.lua", 5, "the quest menus and quest details button, not with the gamepad interface"),
 	("Polestar/UI/GuideFrameMenu.lua", 2, "the quest log menu's pin entry, not with the gamepad interface"),
+	("Polestar/UI/GuideFrameBanner.lua", 3, "the question before skipping a grind that leaves you behind (GF.SkipStep, #4948), a popup only without the gamepad interface (with it, chat and a second skip)"),
 	("Polestar/QoL/QoL.lua", 2, "dialogs closed for the player (QoL.ClosePopup), never with the gamepad interface (its focus owns them)"),
 	("Polestar/Quests/DeleteWarning.lua", 2, "a line added to the delete dialog, never with the gamepad interface (its focus owns the dialogs)"),
 	("Polestar/Quests/SellWarning.lua", 4, "the buyback question, never with the gamepad interface (its focus owns the dialogs)"),
-	("Polestar/Quests/Party.lua", 4, "the party's sync-to-my-guide prompt, never with the gamepad interface (its focus owns the dialogs; chat says so instead)"),
+	("Polestar/Quests/Party.lua", 4, "the party's sync-to-my-guide prompt, never with the gamepad interface (its focus owns the dialogs; Polestar's own dialog asks instead)"),
 	("Polestar/UI/Picker.lua", 3, "the guide menu's leave-the-route's-hand-ins question, never with the gamepad interface (its focus owns the dialogs; chat says so instead and the guide loads)"),
 	("Polestar/UI/Packs.lua", 3, "the turn-Polestar-Guides-on question at login, never with the gamepad interface (its focus owns the dialogs; the guide window's button stays)"),
 	("Polestar/QoL/Toggles.lua", 3, "the error-message setting, which does nothing with the gamepad interface"),
@@ -161,6 +162,7 @@ const ALLOWED: &[(&str, usize, &str)] = &[
 	("Polestar/QoL/Buttons.lua", 5, "the step key's interact stage binds its keys over, never with the gamepad interface; Buttons.PingLine and Buttons.MarkCommand only read the client's /ping and target marker words (SLASH_PING1, SLASH_TARGET_MARKER1-4, strings) for a macro the player's own click runs"),
 	("Polestar_Recorder/Commands.lua", 3, "/psrec, not with the gamepad interface"),
 	("Polestar_Recorder/Panel.lua", 1, "the Recorder window's Escape entry, not with the gamepad interface"),
+	("Polestar_Diagnostics/Diagnostics.lua", 2, "/psdiag, not with the gamepad interface"),
 ];
 
 fn lua_files(dir: &Path) -> Vec<PathBuf> {

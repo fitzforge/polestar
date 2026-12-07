@@ -23,8 +23,10 @@ page says which part is which.
 | `Polestar_Travel` | Zone crossings for the travel planner, from the optional local crossings file `data/local/crossings.json`. Loads with Polestar. | `travel build` | no (gitignored, built locally) | no: `install` copies it when built, `pack` never packages it |
 | `Polestar_Options` | The settings window: its pages, the Look pages with their previews and presets, the Profiles page and profile strings, Move frames. Loaded on demand the first time the settings open (`UI/OptionsLoader.lua` in `Polestar` is its door). | Hand-written | yes | yes, in `Polestar-<version>.zip` |
 | `Polestar_FreeMode` | The quest-log modes: Free mode (#3701: the character's own quest log as a guide in a tab of its own, the pick rule (`Order.lua`: balanced, nearest or most XP a minute, and why the first quest is first), pins and quests left out, zone hints; `Free.lua`) and the finished-quest guide's planner (#2486: finished quests grouped by recipient, their stops ordered by estimated travel time; `Route.lua`, `Handins.lua`). Loaded on demand when either guide opens or a saved tab of one comes back (`Lookup/Free.lua` and `Lookup/Handins.lua` in `Polestar` are their doors). | Hand-written | yes | yes, in `Polestar-<version>.zip` |
+| `Polestar_GroundTrail` | The ground trail (#705, by DomGrieco, from his ForeverSparkleTrail): `Math.lua` (`WorldTrail.Trail`: the route's line and the camera's math), `Terrain.lua` (`WorldTrail.Terrain`: heights and line of sight from the walking maps, read only in the player's own tile while the arrow follows a walk), `Render.lua` (`WorldTrail.Render`: the camera-only sparkle painter, started and stopped by the door) and `Intro.lua` (`UI.WorldTrailIntro`: its introduction, never opened by itself). Loaded on demand when the trail is on at login or is turned on, or its introduction opens (`Nav/WorldTrail.lua` in `Polestar` is its door); nothing of it is loaded while the trail is off. | Hand-written | yes | yes, in `Polestar-<version>.zip` |
 | `Polestar_Skins` | The ten skins that ship with Polestar (`Skins/<Name>`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen, Atlas, named in its TOC's `## X-Polestar-Skin`) and the Atlas layout (`Layouts/Atlas`), each its own addon before 0.4.3. Loaded on demand when one of them is wanted: at login when one is in use, on a pick, and when the settings list the skins. | Hand-written | yes | yes, in `Polestar-<version>.zip` |
 | `Polestar_Recorder` | An optional, standalone recorder (no dependency on Polestar): quests, routes, world data and, while Polestar runs, guide progress, as compact records into `PolestarRecorderDB` (schema 2, [docs/RECORDING.md](../docs/RECORDING.md)). Off until turned on (`/psrec on`, or Polestar Client's share flag: sharing is on by default in the client; `/psrec off` always wins). Polestar Client sends it; `forge record import` reads what it wrote. `Ack.lua` is the client's acknowledgement and share flag, shipped empty. | Hand-written | yes | yes, as its own `Polestar_Recorder-<version>.zip`; `install --recorder` |
+| `Polestar_Diagnostics` | A maintainer's tool for finding what causes hitches (#5079): while it is on, it records the play session (frame times, every addon's CPU through the client's addon profiler and memory, garbage collection, loading screens, zones, fights, flights) at a cost of one OnUpdate, and saves the last five sessions to `PolestarDiagnosticsDB`. A session is one load of the UI: it is saved at a /reload or logout. `/psdiag` says how the session goes, `/psdiag mark <text>` notes something in it. `forge diag report` turns the saved file into the report: every frame of 50 ms or more put down to Polestar, another addon by name or the game (a loading screen, a zone change, a flight, a fight), the worst of them with the events that ran, and each addon's slow frames and memory. English only for now. Its TOC's author is "Polestar maintainers", so Polestar Client's updates leave it in place. | Hand-written | yes | no: copy or link it into `Interface/AddOns` by hand |
 | `Polestar_Skin_Example` | The Skin API's example ([docs/SKINS-API.md](../docs/SKINS-API.md)): "Moonlit", a colour scheme and a skin registered from an addon of its own, for skin authors to copy. Depends on Polestar. | Hand-written | yes | no: never packed or installed; copy it into `Interface/AddOns` by hand to try it |
 
 The data addons Polestar can do without: with `Polestar_QuestDB`,
@@ -109,7 +111,7 @@ never in saved variables.
 | `Profiles.lua` | `Profiles` | Named sets of settings, the settings keys' migrations, and profile strings |
 | `Pause.lua` | `Polestar` | Pause: its watcher, chat lines and the `pause` and `resume` commands |
 | `Update.lua` | `Update` | What Polestar knows of a newer release, and when to say so (the card is `UI/UpdateCard.lua`) |
-| `Perf.lua` | `Perf` | The perf probe, `/polestar perf`: off, nothing runs; on, it times Polestar's own handlers and keeps the spikes and the game profiler's figures for `/polestar report` |
+| `Perf.lua` | `Perf`, `LoginTimes` | The perf probe, `/polestar perf`: off, nothing runs; on, it times Polestar's own handlers and keeps the spikes and the game profiler's figures for `/polestar report`. The login times, always taken (Init.lua's stamps, the first 10 s in the world): `/polestar perf login`, and `/polestar report` when the login was slow |
 | `Credits.lua` | `Credits` | Generated by `forge release credits`: Guiding Stars' supporters, contributors, reporters and translators |
 | `Commands.lua` | `Bindings` | Guide slash commands and key binding labels |
 
@@ -128,6 +130,7 @@ never in saved variables.
 | File | Public table | What it does |
 |---|---|---|
 | `Nav.lua` | `Nav` | The point being guided to and where it is relative to the player |
+| `WorldTrail.lua` | `WorldTrail` | The ground trail's door: its opt-in settings (their page, Ground trail, is in `Polestar_Options`), the looks (the default one first), which look is in use, the saved look, scoped reset and `/polestar trail`; loads `Polestar_GroundTrail` when the trail is turned on or its introduction asked for, and starts and stops its painter; independent from map sparkles |
 | `MapCanvas.lua` | `MapCanvas` | Drawing on Blizzard's map frames (world map, battlefield map) with Polestar's own frames, the maps only read |
 | `Pins.lua` | `Pins` | Map and minimap icons for every module, in named layers |
 | `Arrow.lua` | `Nav.arrow` | The waypoint arrow: turning, distance, label, arrival ring |
@@ -223,7 +226,7 @@ never in saved variables.
 | `QuestLoot.lua` | `QoL.QuestLoot` | Quest-starting loot on the quest item button |
 | `Equip.lua`, `Wear.lua` | `QoL.Equip`, `QoL.Wear` | Quest rewards and loot worth wearing: put on, or offered on the guide window's banner |
 | `Spells.lua`, `ClassSpells.lua` | `QoL.Spells` | New spells at level-up and old ranks on the action bars; the class training lists generated by `forge data classspells` |
-| `ClassQuests.lua` | `QoL.ClassQuests` | Fires the class quest heads-up when a class guide opens |
+| `ClassQuests.lua` | `QoL.ClassQuests` | Offers a class guide in the guide window's banner when it opens |
 | `Riding.lua` | `QoL.Riding` | The riding reminder at levels 40 and 60 |
 | `Bind.lua` | `QoL.Bind` | Binds the Hearthstone at the guide's inn (off by default) |
 | `Gossip.lua` | `QoL.Gossip` | The gossip option the guide asks for |
@@ -273,7 +276,7 @@ never in saved variables.
 | `GuideEnd.lua` | `UI.GuideEnd` | The end of a leveling guide: the next guide, the quests carried to later guides and those not part of your route |
 | `QuestRoom.lua` | `UI` | Make room in the quest log: the quests no open route hands in, each with Abandon (`/polestar questlog`) |
 | `LevelTip.lua` | `UI.LevelTip` | What a route is worth in levels, as a chip and its tooltip |
-| `ClassToast.lua`, `DungeonToast.lua`, `SpellCards.lua`, `UpdateCard.lua` | `UI.ClassToast`, `UI.DungeonToast`, `UI.SpellCards`, `UI.UpdateCard` | The heads-up cards on the guide window: class quests, a dungeon opening up, new spells and old ranks, a newer Polestar |
+| `ClassToast.lua`, `DungeonToast.lua`, `SpellCards.lua`, `UpdateCard.lua` | `UI.ClassToast`, `UI.DungeonToast`, `UI.SpellCards`, `UI.UpdateCard` | The heads-up card on the guide window, and what it carries: a dungeon opening up, new spells and old ranks, a newer Polestar |
 | `ClassCard.lua`, `ClassRewards.lua` | `UI.ClassCard`, `ClassRewards` | The class-quest card above a class quest's step, and what each chain gives (generated by `classrewards build`) |
 | `PartyPanel.lua`, `PartyLoot.lua` | `UI.PartyPanel`, `UI.PartyLoot` | The party panel, and the line on loot a party member still needs |
 | `QuickSettings.lua` | `UI.QuickSettings` | Quick settings from the guide window's menu |
@@ -367,6 +370,7 @@ mirror `Polestar`'s modules:
 | `UI/Movers.lua` | Move frames (unlock mode): every movable Polestar frame at once, with Revert and Save |
 | `UI/Looks/Theme.lua`, `UI/Looks/GuideWindow.lua`, `UI/Looks/Toasts.lua`, `UI/Looks/Trackers.lua` | The Look pages: Theme, Guide window, Alerts & toasts, Trackers |
 | `Nav/ArrowOptions.lua`, `Nav/PinsOptions.lua`, `Maps/RouteOptions.lua`, `QoL/ButtonsOptions.lua` | The Look pages: Arrow, Map pins, Route lines, Buttons |
+| `Nav/WorldTrailOptions.lua` | The Ground trail page (Guiding, after Map): the trail's switch and every setting of its look |
 | `Theme/SkinPicker.lua` | The skin picker's picture cards of every look, skin and scheme |
 | `UI/GuideOptions.lua` | The guide window's modules' rows and the Gamepad page |
 | `Alts/`, `Dungeons/`, `Gear/`, `Lookup/`, `Maps/`, `Nav/`, `QoL/`, `Quests/`, `Rares/`, `Talents/` `Options.lua` | Each module's rows on the Guiding pages; the settings themselves stay in `Polestar` |

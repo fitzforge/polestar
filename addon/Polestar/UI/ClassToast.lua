@@ -1,45 +1,30 @@
--- The class quest heads-up (PolestarClassToast): a card that lives on the
--- guide window. When the character reaches the level of one of its class's
--- quest chains it slides up from behind the window's top edge and sits on
--- it, as wide as the window, in the window's own panel, fonts and buttons;
--- the class colour marks only its stripe, its icon ring and its small header
--- ("LEVEL 10 · WARLOCK"); in the house look, no stripe, and the facts
--- ("Level 10 · Warlock") under the title instead. It says what is ready ("Voidwalker ready", the
--- name in the NPC colour), who gives it for the character's
--- race ("Get it from Ophek, Durotar.") and, when the loaded guide has a step
--- for the chain ahead, "Your route takes you there at <step>.". It always
--- offers a way to act: "Open in a new tab" (the chain's Class guide, at the
--- chain's step) or, without one, "Show me" (the arrow to the giver); "Later"
--- and the close button dismiss it. It follows the window when moved, flips
--- below it when there is no room above, and hides while the window is
--- hidden. Under ui.reduceMotion it fades in instead of sliding. Its size
--- (over the window's), opacity, type, entrance and whether it goes by itself
--- are the player's (Options > Alerts & toasts, UI/Looks/Toasts.lua), and so
--- is where it goes (toasts.headsup.place: "above" the window, the default;
--- "below" it, flipping above when the screen has no room below; or "free",
--- a spot of its own, toasts.headsup.pos, moved with Move frames or by dragging the card) and its
--- compact style (toasts.headsup.compact, off by default: one line, its icon,
--- its title and its action, the rest in a tooltip and a menu). The class
--- quest card is one of the heads-ups this card carries (CT.ShowCard): the
--- dungeons' (UI/DungeonToast.lua) and the others' place and style are the
--- same.
+-- The heads-up card (PolestarClassToast; named for the class quest heads-up
+-- it first carried, which 0.4.5 retired): a card that lives on the guide
+-- window and carries the other modules' heads-ups (CT.ShowCard): a dungeon
+-- opening up (UI/DungeonToast.lua), the spells to train at a level-up and
+-- old ranks on the bars (UI/SpellCards.lua), auction house buys
+-- (UI/AuctionBuys.lua) and a newer Polestar (UI/UpdateCard.lua). It slides
+-- up from behind the window's top edge and sits on it, as wide as the
+-- window, in the window's own panel, fonts and buttons; a model's class
+-- colour (else the accent) marks only its stripe, its icon ring and its
+-- small header ("LEVEL 18 · DUNGEON"); in the house look, no stripe, and the
+-- facts ("Level 18 · Dungeon") under the title instead. It offers the
+-- model's own action; "Later" and the close button dismiss it. It follows
+-- the window when moved, flips below it when there is no room above, and
+-- hides while the window is hidden. Under ui.reduceMotion it fades in
+-- instead of sliding. Its size (over the window's), opacity, type, entrance
+-- and whether it goes by itself are the player's (Options > Alerts & toasts,
+-- UI/Looks/Toasts.lua), and so is where it goes (toasts.headsup.place:
+-- "above" the window, the default; "below" it, flipping above when the
+-- screen has no room below; or "free", a spot of its own, toasts.headsup.pos,
+-- moved with Move frames or by dragging the card) and its compact style
+-- (toasts.headsup.compact, off by default: one line, its icon, its title and
+-- its action, the rest in a tooltip and a menu). The chime follows
+-- ui.classCardSound.
 --
--- When it shows (CT.Candidates): a chain of the character's class whose
--- start has a giver for its race and side (ClassRewards `starts`, `r`), not
--- a level-1 chain (learned at the start), opening at the new level
--- (PLAYER_LEVEL_UP) or within the last two levels (login), its reward not
--- known or owned (IsPlayerSpell / IsSpellKnown; GetItemCount with the bank),
--- no quest of its chain done or in the log, not an optional chain (its Class
--- guide listed optional in Core/ClassQuestList.lua, #3925: CT.Optional),
--- once per chain per character (CharState().classToastSeen). The chime
--- follows ui.classCardSound.
---
---   UI.ClassToast.Candidates(level, mode)  mode "levelup" | "login" | "any"
---   UI.ClassToast.Check(level, mode)       show the best candidate
---   UI.ClassToast.Show(quest), .Hide(), .Open(), .ShowMe(), .Place()
+--   UI.ClassToast.ShowCard(model), .Hide(), .Place()
 --   UI.ClassToast.frame, .current
 --   UI.ClassToast.NewCard(parent), .FillCard(card, model, width)  a sandbox card (the options' preview)
---   /polestar classtoast [quest]           show it again (the best due one, or `quest`)
 
 local ADDON, ns = ...
 local UI, Theme, W, Anim = ns.UI, ns.Theme, ns.Widgets, ns.Anim
@@ -61,339 +46,16 @@ local STRIPE = 4
 local SLIDE = 0.25
 -- Another heads-up's row of spell icons (UI/SpellCards.lua): this many at most, then "+N more".
 local SPELL, SPELLS_MAX = 26, 8
-local LOGIN_LEVELS = 2 -- on login, chains opened within this many levels
-local CLASS_BIT = { WARRIOR = 1, PALADIN = 2, HUNTER = 4, ROGUE = 8, PRIEST = 16, SHAMAN = 64, MAGE = 128, WARLOCK = 256, DRUID = 1024 }
-local SIDE = { Alliance = "A", Horde = "H" }
 
 local f
 
 local function CC() return UI.ClassCard end
-local function data() return ns.ClassRewards end
 local function window() return UI.GuideFrame and UI.GuideFrame.frame end
-
-local function hasBit(mask, b)
-	return type(mask) == "number" and type(b) == "number" and b > 0 and floor(mask / b) % 2 == 1
-end
-
-local function seen()
-	local st = ns.CharState()
-	st.classToastSeen = st.classToastSeen or {}
-	return st.classToastSeen
-end
-
-local function questTaken(q)
-	local C = ns.Compat
-	if not C then return false end
-	local ok1, done = pcall(C.IsQuestCompleted, q)
-	local ok2, inLog = pcall(C.IsOnQuest, q)
-	return (ok1 and done) or (ok2 and inLog) or false
-end
-
--- The quests of each chain (ClassRewards `quests`), built once.
-local members
-local function chainQuests(chain)
-	if not members then
-		members = {}
-		for q, e in pairs(data().quests) do
-			local list = members[e[2]]
-			if not list then
-				list = {}
-				members[e[2]] = list
-			end
-			list[#list + 1] = q
-		end
-	end
-	return members[chain] or {}
-end
-
--- Whether any quest of q's chain is done or in the log.
-function CT.ChainTaken(q)
-	local e = data().quests[q]
-	if questTaken(q) then return true end
-	for _, o in ipairs(e and chainQuests(e[2]) or {}) do
-		if questTaken(o) then return true end
-	end
-	return false
-end
-
--- The reward's spell known: by its id, else by its name in the spellbook
--- (Compat.KnowsSpellNamed): a chain of another race teaches the same ability
--- under another id, and the card came back for a Highborne hunter who knew
--- Tame Beast (#3020) and a Skyborne druid with Bear Form (#1935).
-local function spellKnown(id, english)
-	if IsPlayerSpell and IsPlayerSpell(id) then return true end
-	if IsSpellKnown and IsSpellKnown(id) then return true end
-	local C = ns.Compat
-	if not (C and C.KnowsSpellNamed) then return false end
-	local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
-	if type(name) ~= "string" or name == "" then name = english end
-	return C.KnowsSpellNamed(name) and true or false
-end
-
-local function itemOwned(id)
-	local n
-	if C_Item and C_Item.GetItemCount then n = C_Item.GetItemCount(id, true) end
-	if not n and GetItemCount then n = GetItemCount(id, true) end
-	return (tonumber(n) or 0) > 0
-end
-
--- Whether the character already has the reward: the spell (a pet's summon
--- too) known, or one of the items in the bags, the bank or worn.
-function CT.RewardKnown(reward)
-	if not reward then return false end
-	if reward.spell and spellKnown(reward.spell, reward.spellName) then return true end
-	for _, id in ipairs(reward.items or {}) do
-		if itemOwned(id) then return true end
-	end
-	return false
-end
-
--- The start's giver for the character's race and side. -> { name, map, x, y } | nil
-local function giverFor(s, p)
-	local i = s and s.r and p and s.r[(p.race or "") .. ":" .. (SIDE[p.faction] or "")]
-	return i and s.g[i] or nil
-end
-
--- How far starter `rec` (a Codex NPC or object) stands from the giver's
--- point: its nearest spawn on the giver's map, squared; 0 for a giver with no
--- point. -> distance, that spawn's height | nil (no spawn there)
-local function giverDistance(rec, giver)
-	if not giver[2] then return 0 end
-	local best, z
-	for _, s in ipairs(rec and rec.spawns or {}) do
-		if s.map == giver[2] then
-			local dx, dy = s.x - giver[3], s.y - giver[4]
-			local d = dx * dx + dy * dy
-			if not best or d < best then best, z = d, s.z end
-		end
-	end
-	return best, z
-end
-
--- The giver's height (#1639): the Codex spawn of quest q's start nearest its
--- point, within a map percent or two; nil when unknown. A giver in a stacked
--- town (the Undercity's Royal Quarter, Orgrimmar's Cleft of Shadow) is then
--- sought on its own floor. Never loads the Codex in combat.
-local NEAR_GIVER = 4 -- squared map percent
-local function giverHeight(q, giver)
-	local X = ns.Codex
-	if not (X and X.Quest and giver[2]) then return nil end
-	if not (X.IsLoaded and X.IsLoaded()) and InCombatLockdown and InCombatLockdown() then return nil end
-	local rec = X.Quest(q)
-	local start = rec and rec.start
-	if not start then return nil end
-	local bestD, bestZ
-	for _, id in ipairs(start.npc or {}) do
-		local d, z = giverDistance(X.Npc(id), giver)
-		if d and (not bestD or d < bestD) then bestD, bestZ = d, z end
-	end
-	for _, id in ipairs(start.object or {}) do
-		local d, z = giverDistance(X.Object(id), giver)
-		if d and (not bestD or d < bestD) then bestD, bestZ = d, z end
-	end
-	if bestD and bestD <= NEAR_GIVER and type(bestZ) == "number" then return bestZ end
-	return nil
-end
-
--- The giver's name in the client's words: the start of quest q (Codex) that
--- stands nearest its point, named by Polestar.Names; else ClassRewards' own
--- (the data's English) name.
-local function giverName(q, giver)
-	local N, X = ns.Names, ns.Codex
-	local rec = N and N.Localised() and X and X.Quest and X.Quest(q)
-	local start = rec and rec.start
-	if not start then return giver[1] end
-	local bestId, bestNpc, bestD
-	for _, id in ipairs(start.npc or {}) do
-		local d = giverDistance(X.Npc(id), giver)
-		if d and (not bestD or d < bestD) then bestId, bestNpc, bestD = id, true, d end
-	end
-	for _, id in ipairs(start.object or {}) do
-		local d = giverDistance(X.Object(id), giver)
-		if d and (not bestD or d < bestD) then bestId, bestNpc, bestD = id, false, d end
-	end
-	if not bestId then return giver[1] end
-	local name
-	if bestNpc then name = N.Npc(bestId) else name = N.Object(bestId) end
-	return name or giver[1]
-end
-
-local routeStep -- below, before Model
-
--- Whether goal `goal` of guide step `step` is of quest q's chain.
-local function ofChain(goal, q, chain)
-	local C = CC()
-	return goal.quest ~= nil and (goal.quest == q or (C.Entry(goal.quest) ~= nil and C.ChainOf(goal.quest) == chain))
-end
-
--- The loaded guide's step for the chain from the live step on. -> step index, title | nil
-function routeStep(q, chain, p)
-	local E, C = ns.Engine, CC()
-	local g = E and E.GetGuide and E.GetGuide()
-	if not (g and g.steps and g.category ~= "Class") then return nil end
-	local from = (E.GetLiveStep and E.GetLiveStep()) or (E.GetStepIndex and E.GetStepIndex()) or 1
-	for s = from, #g.steps do
-		local step = g.steps[s]
-		if C.Matches(step.only, p) then
-			for _, goal in ipairs(step.goals or {}) do
-				if ofChain(goal, q, chain) and C.Matches(goal.only, p) then
-					local title = step.title
-					if type(title) ~= "string" or title == "" then title = format(L["Step %d"], UI.StepNo(s)) end
-					return s, title
-				end
-			end
-		end
-	end
-	return nil
-end
-
--- The chain's own Class guide for this character: one that takes quest q,
--- else one that takes another quest of its chain. -> guide id | nil
--- A side-shelf guide's steps are read in for the search and given back
--- (Guides.Peek).
-function CT.ClassGuide(q)
-	local G, C = ns.Guides, CC()
-	local p = C and C.Player()
-	if not (G and G.List and G.Get and p) then return nil end
-	local chain, other = C.ChainOf(q), nil
-	for _, h in ipairs(G.List()) do
-		if h.category == "Class" and (not G.GuideMatches or G.GuideMatches(h, p)) then
-			local steps, fresh = G.Peek(h.id)
-			local takes = false
-			for _, step in ipairs(steps or {}) do
-				for _, goal in ipairs(step.goals or {}) do
-					if goal.quest == q then takes = true end
-					if not other and ofChain(goal, q, chain) then other = h.id end
-				end
-			end
-			G.Unpeek(h.id, fresh)
-			if takes then return h.id end
-		end
-	end
-	return other
-end
-
--- Where the class guide's tab lands for quest q: the first step that
--- accepts q while it is open, else the first with an open goal of its chain.
--- -> step index | nil
-function CT.LandingStep(id, q)
-	local G, C = ns.Guides, CC()
-	local g = G and G.Get and G.Get(id)
-	local p = C and C.Player()
-	if not (g and p) then return nil end
-	local chain = C.ChainOf(q)
-	if not questTaken(q) then
-		for s, step in ipairs(g.steps or {}) do
-			if C.Matches(step.only, p) then
-				for _, goal in ipairs(step.goals or {}) do
-					if goal.t == "accept" and goal.quest == q and C.Matches(goal.only, p) then return s end
-				end
-			end
-		end
-	end
-	local Cx = ns.Compat
-	for s, step in ipairs(g.steps or {}) do
-		if C.Matches(step.only, p) then
-			for _, goal in ipairs(step.goals or {}) do
-				if ofChain(goal, q, chain) and C.Matches(goal.only, p) then
-					local ok, done = pcall(Cx.IsQuestCompleted, goal.quest)
-					if not (ok and done) then return s end
-				end
-			end
-		end
-	end
-	return nil
-end
-
--- The card's short title: a summon spell by what it summons ("Summon
--- Voidwalker" -> "Voidwalker"), through the translated "Summon %s".
-function CT.ShortName(name)
-	local pat = L["Summon %s"]:gsub("([%^%$%(%)%.%[%]%*%+%-%?%%])", "%%%1"):gsub("%%%%s", "(.+)")
-	return name:match("^" .. pat .. "$") or name
-end
-
--- What the card says for quest q, or nil when it has nothing to offer (no
--- giver for the character's race, or neither a class guide nor a place).
-function CT.Model(q)
-	local d, C = data(), CC()
-	local s, e = d and d.starts and d.starts[q], d and d.quests and d.quests[q]
-	local p = C and C.Player()
-	if not (s and e and p and p.class) then return nil end
-	local giver = giverFor(s, p)
-	if not giver then return nil end
-	local reward = e[3] > 0 and d.rewards[e[3]] or nil
-	local name = C.RewardName(reward)
-	local m = { quest = q, reward = reward, class = p.class, level = s[1] }
-	m.head = format(L["LEVEL %d · %s"], s[1], ns.Upper(UI.ClassName(p.class)))
-	m.facts = format(L["Level %d · %s"], s[1], UI.ClassName(p.class))
-	m.title = name and format(L["%s ready"], CT.ShortName(name)) or UI.ClassName(p.class)
-	local where, who = giver[2] and UI.MapName(giver[2]), giverName(q, giver)
-	m.giver = where and format(L["Get it from %s, %s."], who, where) or format(L["Get it from %s."], who)
-	m.map, m.x, m.y, m.who = giver[2], giver[3], giver[4], who
-	local step, title = routeStep(q, C.ChainOf(q), p)
-	if step then
-		m.step = step
-		m.route = format(L["Your route takes you there at %s."], title)
-	end
-	m.guideId = CT.ClassGuide(q)
-	if not m.guideId and not (m.map and m.x and m.y) then return nil end
-	m.badge = C.BadgeText(reward)
-	m.icon = C.Icon(reward, p.class)
-	return m
-end
-
--- Whether the chain of quest q is an optional one (Core/ClassQuestList.lua,
--- #3925): its Class guide (CT.ClassGuide) is listed optional, or it has no
--- Class guide and gives only an item (no spell, pet or mount: the reward's
--- kind in UI/ClassRewards.lua). No heads-up tells of it; the guide menu
--- lists the guided ones under "Optional class quests".
-function CT.Optional(q, guideId)
-	local list = ns.ClassQuestList
-	if not (list and list.OptionalGuide) then return false end
-	if guideId == nil then guideId = CT.ClassGuide(q) end
-	if guideId == nil then
-		local d = data()
-		local e = d and d.quests and d.quests[q]
-		local reward = e and e[3] > 0 and d.rewards[e[3]] or nil
-		local kind = reward and reward.kind
-		return kind ~= "ability" and kind ~= "pet" and kind ~= "mount"
-	end
-	return list.OptionalGuide(guideId)
-end
-
--- The chain starts to tell the character about now, best first: the highest
--- level, then one the loaded guide takes, then the lowest quest id. mode
--- "levelup": opening at `level`; "login": opened within the last
--- LOGIN_LEVELS levels; "any": any reached, seen ones too. An optional chain
--- (CT.Optional) never. -> { quest, ... }
-function CT.Candidates(level, mode)
-	local d, C = data(), CC()
-	local p = C and C.Player()
-	if not (d and d.starts and p and p.class) then return {} end
-	level = level or p.level or 1
-	local cbit = CLASS_BIT[p.class]
-	local done, out, onRoute = seen(), {}, {}
-	for q, s in pairs(d.starts) do
-		local e = d.quests[q]
-		local at = s[1]
-		local due = (mode == "levelup" and at == level) or (mode == "login" and at <= level and at >= level - LOGIN_LEVELS)
-			or (mode == "any" and at <= level)
-		if due and at > 1 and e and e[3] > 0 and hasBit(e[1], cbit) and giverFor(s, p) and (mode == "any" or not done[q])
-			and not CT.RewardKnown(d.rewards[e[3]]) and not CT.ChainTaken(q) then
-			local m = CT.Model(q)
-			if m and not CT.Optional(q, m.guideId) then
-				out[#out + 1] = q
-				onRoute[q] = routeStep(q, C.ChainOf(q), p) ~= nil
-			end
-		end
-	end
-	table.sort(out, function(a, b)
-		local la, lb = d.starts[a][1], d.starts[b][1]
-		if la ~= lb then return la > lb end
-		if onRoute[a] ~= onRoute[b] then return onRoute[a] end
-		return a < b
-	end)
-	return out
+-- Install up or due (UI/Welcome.lua): a card is kept as .current and shows
+-- once Install closes (WELCOME_CLOSED), never over it (#4738).
+local function installBusy()
+	local Wel = UI.Welcome
+	return Wel ~= nil and Wel.Busy ~= nil and Wel.Busy() or false
 end
 
 ---------------------------------------------------------------------------
@@ -481,8 +143,6 @@ local function newCard(parent, name, sandbox)
 	-- guide") and the quiet one beside it.
 	local function act(fn) return sandbox and function() end or fn end
 	f.Close = W.IconButton(f, "close", 24, L["Dismiss"], act(function() CT.Hide() end))
-	f.Open = W.Button(f, L["Open in a new tab"], act(function() CT.Open() end), { primary = true })
-	f.ShowMe = W.Button(f, L["Show me"], act(function() CT.ShowMe() end), { primary = true })
 	f.Later = W.Button(f, L["Later"], act(function() CT.Later() end), { ghost = true })
 	-- Another heads-up's own action, its second button and its "stop these"
 	-- (UI/DungeonToast.lua).
@@ -554,6 +214,7 @@ local placedCovers -- Buttons.Covers() as CT.Place last read it (nil: it read no
 -- The room the card took above or below the edge it sits on, gap included,
 -- in the edge's units, as CT.Place last placed it (0: free or beside it).
 local placedRoom = 0
+local placedHung = 0 -- the layout's room under the window (F.psBelow) CT.Place stepped past
 -- The frame the card sat on as CT.Place last placed it (nil: free).
 local placedEdge
 local function sameCovers(a, b)
@@ -617,8 +278,6 @@ local function showParts(f, m)
 	f.Act:SetShown(m.act ~= nil)
 	f.More:SetShown(m.more ~= nil)
 	f.Off:SetShown(m.off ~= nil)
-	f.Open:SetShown(m.act == nil and not m.noAct and m.guideId ~= nil)
-	f.ShowMe:SetShown(m.act == nil and not m.noAct and m.guideId == nil)
 end
 
 -- toasts.headsup.compact: one line.
@@ -667,12 +326,12 @@ local function compactLayout(f, width)
 	for _, p in ipairs({ f.Head, f.Giver, f.Route, f.Badge, f.Rule, f.Later, f.More, f.Off, f.SpellMore }) do p:Hide() end
 	-- The row of icons is the full card's: its spells and items are in the tooltip's lines.
 	for _, b in ipairs(f.SpellRow) do b:Hide() end
-	local act = (m.act and f.Act) or (m.guideId and f.Open) or f.ShowMe
-	for _, b in ipairs({ f.Act, f.Open, f.ShowMe }) do b:SetShown(b == act) end
+	local act = m.act and f.Act or nil
+	f.Act:SetShown(act ~= nil)
 	-- The full card may have wrapped this button taller: back to one line.
-	fitButton(act, math.huge)
+	if act then fitButton(act, math.huge) end
 	f.Extra:SetShown(m.more ~= nil or m.off ~= nil)
-	local h = max(CRING, act:GetHeight(), f.Close:GetHeight())
+	local h = max(CRING, act and act:GetHeight() or 0, f.Close:GetHeight())
 	local mid = -(CPAD + h / 2)
 	f.Ring:ClearAllPoints()
 	f.Ring:SetPoint("LEFT", f, "TOPLEFT", CPAD + stripe, mid)
@@ -685,17 +344,29 @@ local function compactLayout(f, width)
 		f.Extra:SetPoint("RIGHT", f.Close, "LEFT", -2, 0)
 		right = f.Extra
 	end
-	act:ClearAllPoints()
-	act:SetPoint("RIGHT", right, "LEFT", -6, 0)
+	if act then
+		act:ClearAllPoints()
+		act:SetPoint("RIGHT", right, "LEFT", -6, 0)
+	end
 	f.Title:SetWordWrap(false)
 	f.Title:ClearAllPoints()
 	f.Title:SetPoint("LEFT", f, "TOPLEFT", CPAD + stripe + CRING + 8, mid)
-	f.Title:SetPoint("RIGHT", act, "LEFT", -8, 0)
+	f.Title:SetPoint("RIGHT", act or right, "LEFT", -8, 0)
 	f:SetHeight(floor(CPAD * 2 + h + 0.5))
 end
 
+-- The layout's and the skin's turn, once the card's pieces stand where Polestar puts them (Skin API 2,
+-- hooks.cardLayout(frame, kind, width)): every placing, filling and repaint comes through here, so a layout that
+-- moves the pieces does it again each time; the height it leaves the card is the one CT.Place reads next.
+local function laidOut(f, width)
+	if Theme.SkinHooks and Theme.SkinHooks("cardLayout") then Theme.SkinHook("cardLayout", f, "headsup", width) end
+end
+
 function layout(f, width)
-	if compactOn() then return compactLayout(f, width) end
+	if compactOn() then
+		compactLayout(f, width)
+		return laidOut(f, width)
+	end
 	if f.psModel then showParts(f, f.psModel) end
 	-- The icons back from the compact card: those holding a spell or an item.
 	for _, b in ipairs(f.SpellRow) do b:SetShown(b.spell ~= nil) end
@@ -807,8 +478,8 @@ function layout(f, width)
 	-- ("Open in Dungeons"), Later and its "stop these". When they don't all
 	-- fit in the card's width, Later and the rest start a row of their own,
 	-- and a button that still doesn't fit starts the next row. A heads-up
-	-- with nothing to do (m.noAct) starts with Later.
-	local act = (f.Act:IsShown() and f.Act) or (f.Open:IsShown() and f.Open) or (f.ShowMe:IsShown() and f.ShowMe) or nil
+	-- with no action starts with Later.
+	local act = f.Act:IsShown() and f.Act or nil
 	local row = { act }
 	local avail = width - 2 * PAD - stripe
 	if act then fitButton(act, avail) end
@@ -837,6 +508,7 @@ function layout(f, width)
 	end
 	y = y + prev:GetHeight() + PAD
 	f:SetHeight(floor(y + 0.5))
+	laidOut(f, width)
 end
 
 -- Where the card goes when its place is "free" and it was never moved: the
@@ -927,6 +599,17 @@ end
 -- The room between the card and the window's drawing.
 local GAP = 4
 
+-- Under the window, the room past the window's own reach the layout hangs
+-- there (F.psBelow, GF.Below: Atlas's Journey card, its cards below the
+-- window, #4269), the window's shadow under the last of them (dressed as it
+-- is), in the window's units.
+local function hungBelow(w, rw)
+	local below = tonumber(w.psBelow) or 0
+	if below <= 0 then return 0 end
+	local under = math.max(rw.bottom, tonumber(w.psBottomReach) or 0)
+	return math.max(0, below + rw.bottom - under)
+end
+
 -- Put the card on the window: above its top edge, or under its bottom one
 -- when the screen has no room above (toasts.headsup.place "below": under it,
 -- over it when there is no room below), beside it where neither has room
@@ -942,7 +625,7 @@ local GAP = 4
 function CT.Place(animate)
 	local w = window()
 	if not (f and w and CT.current) then return end
-	if not w:IsShown() then
+	if not w:IsShown() or installBusy() then
 		f:Hide()
 		return
 	end
@@ -986,6 +669,9 @@ function CT.Place(animate)
 			r.top = math.max(r.top, tonumber(w.psTopReach) or 0)
 		end
 		local under = math.max(rw.bottom, tonumber(w.psBottomReach) or 0)
+		-- Only the spot moves past it: the cap counts the card's own room.
+		local hung = hungBelow(w, rw)
+		placedHung = hung
 		local gap = { above = r.top + GAP, below = under + GAP, left = r.left + GAP, right = r.right + GAP }
 		local top, bottom, left, right = edge:GetTop(), w:GetBottom(), edge:GetLeft(), edge:GetRight()
 		local s, us = w:GetEffectiveScale() or 1, UIParent:GetEffectiveScale() or 1
@@ -993,7 +679,7 @@ function CT.Place(animate)
 		local cw = f:GetWidth() * k
 		local fits = {
 			above = not (top and sh) or (top + gap.above + h * k) * s <= sh * us,
-			below = not bottom or (bottom - gap.below - h * k) * s >= 0,
+			below = not bottom or (bottom - gap.below - hung - h * k) * s >= 0,
 			left = left ~= nil and (left - gap.left - cw) * s >= 0,
 			right = right ~= nil and sw ~= nil and (right + gap.right + cw) * s <= sw * us,
 		}
@@ -1002,7 +688,7 @@ function CT.Place(animate)
 		local hk = h * k
 		local box = top and bottom and left and right and {
 			above = { left, top + gap.above, left + cw, top + gap.above + hk },
-			below = { left, bottom - gap.below - hk, left + cw, bottom - gap.below },
+			below = { left, bottom - gap.below - hung - hk, left + cw, bottom - gap.below - hung },
 			left = { left - gap.left - cw, top - hk, left - gap.left, top },
 			right = { right + gap.right, top - hk, right + gap.right + cw, top },
 		}
@@ -1040,8 +726,8 @@ function CT.Place(animate)
 			Anim.Anchor(f, "BOTTOMLEFT", edge, "TOPLEFT", 0, g)
 			dy = -(h + g)
 		elseif side == "below" then
-			Anim.Anchor(f, "TOPLEFT", w, "BOTTOMLEFT", 0, -g)
-			dy = h + g
+			Anim.Anchor(f, "TOPLEFT", w, "BOTTOMLEFT", 0, -(g + hung / k))
+			dy = h + g + hung / k
 		elseif side == "left" then
 			Anim.Anchor(f, "TOPRIGHT", edge, "TOPLEFT", -g, 0)
 			dy = 18
@@ -1081,6 +767,15 @@ function CT.Reserved()
 	if not (f and CT.current and f:IsShown()) then return 0 end
 	if CT.side ~= "above" and CT.side ~= "below" then return 0 end
 	return placedRoom
+end
+
+-- Under the window, the card follows what the layout hangs there (F.psBelow:
+-- Atlas's cards below the window grow and shrink, #4269). GF.Layout calls it
+-- after the layout's hook.
+function CT.FollowBelow()
+	if not (f and CT.current and f:IsShown() and CT.side == "below") then return end
+	local w = window()
+	if w and math.abs(hungBelow(w, reach(w)) - placedHung) > 0.5 then CT.Place(false) end
 end
 
 -- The window makes room for the card, or takes it back: only when the room
@@ -1123,31 +818,6 @@ function CT.ExtraMenu(button)
 	if m.more then items[#items + 1] = { text = m.more.label, onClick = function() CT.More() end } end
 	if m.off then items[#items + 1] = { text = m.off.label, onClick = function() CT.Off() end } end
 	if #items > 0 then W.ShowMenu(button, items) end
-end
-
--- Show the card for quest q (marks its reward told). -> true when shown
-function CT.Show(q)
-	local m = CT.Model(q)
-	if not (m and window()) then return false end
-	if not f then build() end
-	local d = data()
-	local done, rw = seen(), d.quests[q][3]
-	done[q] = true
-	-- The same reward from another giver: told once.
-	for o in pairs(d.starts) do
-		if d.quests[o] and d.quests[o][3] == rw then done[o] = true end
-	end
-	-- The guide window's class guide banner (QoL/ClassQuests.lua) says no
-	-- more about the guide this offers.
-	if m.guideId then
-		local flags = ns.CharState().flags
-		if type(flags) == "table" then
-			flags.classOffered = type(flags.classOffered) == "table" and flags.classOffered or {}
-			flags.classOffered[m.guideId] = true
-		end
-	end
-	CT.ShowCard(m)
-	return true
 end
 
 -- Paint card c for model m (without placing it).
@@ -1195,8 +865,6 @@ local function fillCard(c, m)
 	c.Off:SetShown(m.off ~= nil)
 	if m.off then W.SetButtonText(c.Off, m.off.label) end
 	W.SetButtonText(c.Later, m.later and m.later.label or L["Later"])
-	c.Open:SetShown(m.act == nil and not m.noAct and m.guideId ~= nil)
-	c.ShowMe:SetShown(m.act == nil and not m.noAct and m.guideId == nil)
 end
 
 -- A sandbox card for the options' preview, painted for model m at `width`.
@@ -1206,8 +874,7 @@ function CT.FillCard(c, m, width)
 	layout(c, width or 340)
 end
 
--- Paint and place the card for model m: a class quest's (CT.Model) or
--- another heads-up's, which carries its own action instead of a quest:
+-- Paint and place the card for model m, a heads-up that carries its own action:
 -- { head, facts (the house look's line under the title, sentence case),
 -- title, giver, route, badge, icon, class (nil: the accent),
 -- titleColor, iconColor, art, act = { label, run }, more = { label, run },
@@ -1224,9 +891,9 @@ end
 -- item's shows its count over its corner when above 1, and a modified click is
 -- the bags' (W.ItemClick: Shift links it).
 -- hideAfter: seconds on screen before it hides itself (not while the
--- pointer is on it); quiet: no chime; noAct: no action button (Later
--- leads the row). Without hideAfter, toasts.headsup.seconds (Alerts &
--- toasts), when set, is how long an unanswered card stays.
+-- pointer is on it); quiet: no chime. Without m.act the card has no action
+-- button (Later leads the row). Without hideAfter, toasts.headsup.seconds
+-- (Alerts & toasts), when set, is how long an unanswered card stays.
 -- -> true when shown
 function CT.ShowCard(m)
 	if not (m and window()) then return false end
@@ -1245,9 +912,21 @@ function CT.ShowCard(m)
 	local TS = looks()
 	local secs = m.hideAfter or (TS and tonumber(TS.Get("headsup", "seconds"))) or 0
 	if secs > 0 then
+		local held = false
 		local function expire()
 			if CT.current ~= m then return end
-			-- Held while the cursor is on it.
+			-- Held while the cursor is on it. Kept back by Install, it gets
+			-- its whole time again once it shows.
+			if installBusy() then
+				held = true
+				ns.After(1, expire)
+				return
+			end
+			if held then
+				held = false
+				ns.After(secs, expire)
+				return
+			end
 			if f:IsShown() and f.IsMouseOver and f:IsMouseOver() then
 				ns.After(5, expire)
 				return
@@ -1388,84 +1067,13 @@ function CT.Later()
 	CT.Hide()
 end
 
--- "Open in a new tab": the chain's Class guide in a new tab (the guide
--- menu's path, UI/Picker.lua), at the chain's step; the tab it came from is
--- remembered so the finished guide offers to go back (GuideFrame).
-function CT.Open()
-	local m, E = CT.current, ns.Engine
-	if not (m and m.guideId and E and E.OpenTab) then return false end
-	local from = E.GetGuide and E.GetGuide()
-	if not E.OpenTab(m.guideId) then
-		ns.Print(L["Six tabs is the limit. Close one to open another."])
-		return false
-	end
-	if from and from.id ~= m.guideId then
-		local st = ns.CharState()
-		st.classReturn = st.classReturn or {}
-		st.classReturn[m.guideId] = from.id
-	end
-	local step = CT.LandingStep(m.guideId, m.quest)
-	if step and E.Goto then E.Goto(step) end
-	ns.Set("ui.shown", true)
-	CT.Hide()
-	return true
-end
-
--- "Show me": a trip to the giver for the character's race (Nav.StartTrip:
--- it ends there, and the guide window offers the way back on the way).
-function CT.ShowMe()
-	local m, N = CT.current, ns.Nav
-	if not (m and m.map and m.x and m.y) then return false end
-	if N and N.SetTarget then N.StartTrip(N.SetTarget(m.map, m.x, m.y, m.who, "e", nil, giverHeight(m.quest, { nil, m.map, m.x, m.y })), nil, L["Quest giver"]) end
-	CT.Hide()
-	return true
-end
-
--- Show the best candidate. -> true when shown
-function CT.Check(level, mode)
-	local q = CT.Candidates(level, mode or "levelup")[1]
-	return q ~= nil and CT.Show(q) or false
-end
-
 ---------------------------------------------------------------------------
--- Events and the command
+-- Events
 ---------------------------------------------------------------------------
 
--- The new level arrives with the event (UnitLevel may still read the old one).
-ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
-	local n = tonumber(level)
-	if n then ns.SafeCall(CT.Check, n, "levelup") end
+-- Install closed: the card it kept back shows now.
+ns.On("WELCOME_CLOSED", function()
+	if not (f and CT.current) or f:IsShown() then return end
+	CT.Place(true)
+	relayout()
 end)
-
--- On login, a chain opened in the last levels and not taken; before the
--- guide window's class guide banner (QoL/ClassQuests.lua, after 3 seconds).
-local loggedIn = false
-ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()
-	if loggedIn then return end
-	loggedIn = true
-	ns.After(2, function() CT.Check(nil, "login") end)
-end)
-
--- A reward item the client had not cached showed as "#20083" (#3727): once
--- it arrives, the card on screen names it.
-ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, itemID)
-	local m = CT.current
-	local items = m and m.reward and m.reward.items
-	if not (items and f and f:IsShown() and f.psModel == m) then return end
-	for _, id in ipairs(items) do
-		if id == itemID then
-			local name = CC().RewardName(m.reward)
-			if name then
-				m.title = format(L["%s ready"], CT.ShortName(name))
-				f.Title:SetText(m.title)
-			end
-			return
-		end
-	end
-end)
-
-ns.RegisterCommand("classtoast", function(rest)
-	local q = tonumber(rest and rest:match("%d+"))
-	if not q then q = CT.Candidates(nil, "any")[1] end
-	if not (q and CT.Show(q)) then ns.Print(L["No class quest is due for this character."]) end
-end, L["Show the class quest heads-up again (the next one due, or a quest id)"])

@@ -10,7 +10,8 @@
 -- gear.useFlbis on): from its API version 2, Gear.IsUpgrade's answer from its
 -- gains (GetGain: an upgrade for this character now, whatever its own Bag
 -- upgrades switch says); with version 1 alone, its own bag arrow's answer
--- (IsUpgrade, Gear.FLB.BagUpgrade).
+-- (IsUpgrade, Gear.FLB.BagUpgrade). No arrow either way on an item a quest
+-- in the log hands over (QuestDB.LogHandsOver, #5269).
 --
 --   Gear.Bags.IsUpgrade(link) -> bool   -- the verdict an arrow shows
 --   Gear.Bags.Redraw()                  -- repaint the shown bags now
@@ -34,7 +35,8 @@
 --     bottom-right is its own Pawn arrow's.
 --
 -- New verdicts (GEAR_UPDATED: equipment, bags, level, spec, item data, gear
--- settings) repaint the shown bags at most once every REDRAW seconds.
+-- settings; QUEST_ACCEPTED, QUEST_REMOVED and QUESTDB_LOADED once the quest
+-- database is loaded) repaint the shown bags at most once every REDRAW seconds.
 
 local ADDON, ns = ...
 
@@ -65,11 +67,12 @@ function Bags.IsUpgrade(link)
 	-- Forever Leveling BiS's own arrow while its answers apply (Gear.UsesFLB)
 	-- and it has no gains to give (its API version 1): its "no" stands too, as
 	-- while its Bag upgrades switch is off.
-	if Gear.UsesFLB and Gear.UsesFLB(1) and not Gear.UsesFLB(2) then
-		local up = Gear.FLB.BagUpgrade(link)
-		if up ~= nil then return up end
-	end
-	return (Gear.IsUpgrade(link) or Gear.FillsEmptySlot(link)) and true or false
+	local up
+	if Gear.UsesFLB and Gear.UsesFLB(1) and not Gear.UsesFLB(2) then up = Gear.FLB.BagUpgrade(link) end
+	if up == nil then up = Gear.IsUpgrade(link) or Gear.FillsEmptySlot(link) end
+	-- Not an item a quest in the log hands over (#5269).
+	local Q = ns.QuestDB
+	return up and not (Q and Q.LogHandsOver(Gear.ItemID(link))) or false
 end
 
 local function media()
@@ -185,6 +188,16 @@ end
 
 ns.On("GEAR_UPDATED", schedule)
 ns.On("POLESTAR_HIDDEN", schedule)
+-- QuestDB.LogHandsOver changes with the quest log and the database, which
+-- never touch the bags: an accept, a quest leaving the log (handed in or
+-- abandoned) and the database loading repaint them too, once it is loaded.
+local function questsChanged()
+	local Q = ns.QuestDB
+	if Q and Q.IsLoaded and Q.IsLoaded() then schedule() end
+end
+ns.RegisterEvent("QUEST_ACCEPTED", questsChanged)
+ns.RegisterEvent("QUEST_REMOVED", questsChanged)
+ns.On("QUESTDB_LOADED", questsChanged)
 
 if ns.Theme and ns.Theme.OnChanged then
 	ns.Theme.OnChanged(function()

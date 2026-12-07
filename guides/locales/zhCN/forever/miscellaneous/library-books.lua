@@ -62,7 +62,6 @@ return {
 
 	-- Step 13: Orgrimmar
 	-- {object:405149} Mural of Ta'zo · {object:172961} Valley of Spirits
-	-- was: ["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "{object:405149}是{object:172961}中斜靠在墙边的石板，就在前往法师训练师的路上。使用它即可拿到书。"
 	["The {object:405149}, the stone tablet leaning against the wall in the {object:172961} on the way to the mage trainers, holds the book."] = "前往法师训练师时，会在 {object:172961} 看到一块斜靠着墙的石板，那就是 {object:405149}，书就在里面。",
 
 	-- Step 14: The library: first books

@@ -76,7 +76,7 @@ step The road in
   accept 96833 only Alliance            -- Venom Maws: for Ketharas, the hermit
   accept 96830 only Horde               -- Farsight Guided: for Ortak Lomgok in Elderwild, later in this guide; keep it
 
-step Loose Cog
+step Pick up the loose cog
   tip The cog lies by the path south-west of the camp, on your way to Ketharas.
   accept 94479                          -- One Person's Trash
 
@@ -581,13 +581,13 @@ step Eluneth
   accept 90865                          -- Eluneth: Eyes of the Watchers
 
 step Owl feathers
-  tip The Hyjal Owls roost on the slopes between Eluneth and Barkskin Burrow: their feathers are for Elderwild.
+  tip The Hyjal Owls roost on the slopes between Eluneth and Barkskin Burrow: their feathers are for Elderwild. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.
   tip Careful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.
   tip Careful: Grimroot, an elite treant (level 60), walks the slopes beside Eluneth. He leaves you alone unless you hit him: don't, and pull the owls away from his path.
   collect 253341 x9 quest 95027.1 only Alliance  -- Hyjal Owl Feather
   collect 253341 x9 quest 92609.1 only Horde
 
-step Unmarked Grave
+step Examine the unmarked grave
   only Alliance
   tip At the northern end of Mourning's Rest: something has dug up the grave. The Fleshflay Raveners around it carry what was taken.
   accept 90702                          -- Disturbed Grave
@@ -856,7 +856,7 @@ step Shalla'kal and Galvinquam
 # Drawing Down the Malevolent (96003): Bethra'zel and Mazzogore are level 60 elites until Elaena's eye drains them;
 # drained, recorded players killed each of them.
 
-step Corrupted Growth
+step Inspect the corrupted growth
   tip East from the Cradle towards the Shrine of Aviana, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for Phoebe.
   accept 96296                          -- Fetid Corruption
   complete 96296 @52.6,60.3             -- remove the corrupted knots on the trees just north-west of the shrine, on your way
@@ -997,9 +997,9 @@ step Maerion Thaelemaches
 
 step Mazzogore
   when onquest 96003
-  tip South-west to Mazzogore the Weak, in the middle of Dae'gun: drain him with the eye first, as Bethra'zel, then kill him. Undrained, he is a level 60 elite.
+  tip South-west to {npc:252457}, in the middle of Dae'gun: drain him with the eye first, as Bethra'zel, then kill him. Undrained, he is a level 60 elite.
   tip Careful: Doomguards (elites, 58-59) stand around him: pull him out to you.
-  kill 252457 quest 96003.2             -- Mazzogore the Weak
+  kill 252457 quest 96003.2             -- Weaken him first
 
 step Elaena Moonwhisper
   when complete 96003

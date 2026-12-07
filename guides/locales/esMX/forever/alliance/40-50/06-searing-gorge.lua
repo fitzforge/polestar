@@ -62,7 +62,7 @@ return {
 
 	-- Step 15: Searing Lava Spiders
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
-	["Searing Lava Spiders"] = "Arañas de lava superiores",
+	["Searing Lava Spiders"] = "Arañas de lava abrasadoras",
 	-- {npc:8436} Zamael Lunthistle · {npc:8479} Velarok Windblade
 	["The spiders roam the plateaus and lava pools south of {npc:8436}, on the way to {npc:8479}."] = "Las arañas recorren las mesetas y pozas de lava al sur de {npc:8436}, de camino a {npc:8479}.",
 
@@ -136,7 +136,7 @@ return {
 
 	-- Step 37: Sentry Braziers
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
-	["Sentry Braziers"] = "Braseros centinela",
+	["Sentry Braziers"] = "Blandones de avizor",
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
 	["The four Sentry Braziers sit along the rim of the Cauldron, from the south-west round to the south-east."] = "",
 

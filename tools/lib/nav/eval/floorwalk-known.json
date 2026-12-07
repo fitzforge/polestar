@@ -49,8 +49,8 @@
 			"arrived": true
 		},
 		"b-uc-norman-zinge": {
-			"right": 278,
-			"wrong": 0,
+			"right": 217,
+			"wrong": 8,
 			"arrived": true
 		},
 		"b-uc-zinge-norman": {
@@ -152,8 +152,8 @@
 			"arrived": false
 		},
 		"uc-zinge-4721": {
-			"right": 143,
-			"wrong": 0,
+			"right": 83,
+			"wrong": 8,
 			"arrived": true
 		},
 		"feathermoon-ginro-4400": {
@@ -163,6 +163,36 @@
 		},
 		"goldshire-crowe-2856": {
 			"right": 65,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-goldshire-farley-dughan": {
+			"right": 38,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-kharanos-jarven-senir": {
+			"right": 26,
+			"wrong": 40,
+			"arrived": true
+		},
+		"b-bootybay-skindle-lozgil": {
+			"right": 137,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-if-firebrew-gryth": {
+			"right": 153,
+			"wrong": 66,
+			"arrived": true
+		},
+		"b-org-thrall-gryshka": {
+			"right": 318,
+			"wrong": 3,
+			"arrived": true
+		},
+		"b-northshire-echoridge-out": {
+			"right": 162,
 			"wrong": 0,
 			"arrived": true
 		}

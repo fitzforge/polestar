@@ -1,5 +1,5 @@
 {
-	"_about": "The levels the route brings a player to each leveling guide, per faction: [arrival, exit] from the calibrated level model run on the release candidate (arrival: the earliest race's median level at the guide's first step; exit: the latest race's median level when it ends). tests/route-levels.test.js checks every leveling guide's `levels` header against them (floor or rounded: tools/lib/route-levels.js). Refresh with `node tools/route-levels.js --levels <Alliance.json>,<Horde.json>` (docs/RELEASING.md, step 3). `keep` holds a header kept on purpose against the route, with its reason.",
+	"_about": "The levels the route brings a player to each leveling guide, per faction: [arrival, exit] from the calibrated level model run on the release candidate (arrival: the earliest race's median level at the guide's first step; exit: the latest race's median level when it ends). tests/route-levels.test.js checks every leveling guide's `levels` header against them (floor or rounded: tools/lib/route-levels.js). Refresh with `node tools/route-levels.js --levels <Alliance.json>,<Horde.json>` (docs/RELEASING.md, step 3). `keep` holds a header kept on purpose against the route, with its reason. `recorded` holds, per faction, where players' recordings start and finish each guide: [start, finish, people], the median over established people (each person's median) of the level at the guide's step 1 and at its completion, from Polestar sessions since `recordedSince`, for guides with 3 people or more; refresh it with `--archive <the recordings archive> --verdicts <the audit's verdict.json>`. The guide menu's details say the recorded levels, else the model's (addon/Polestar/Core/RouteLevels.lua, written by the same command).",
 	"keep": [
 		{
 			"faction": "Horde",
@@ -84,5 +84,74 @@
 			"forever/horde/troll/01-durotar": [1, 12.46],
 			"forever/horde/undead/01-tirisfal-glades": [1, 13.22]
 		}
-	}
+	},
+	"recorded": {
+		"Alliance": {
+			"forever/50-60/mount-hyjal": [56.9, 59.96, 8],
+			"forever/alliance/02-westfall": [14.3, 17.41, 12],
+			"forever/alliance/03-darkshore": [17.51, 19.69, 30],
+			"forever/alliance/03-darkshore-return": [22.7, 23.84, 35],
+			"forever/alliance/03-loch-modan": [19.59, 22.98, 26],
+			"forever/alliance/04-redridge-mountains": [26.32, 27.3, 15],
+			"forever/alliance/05-duskwood": [27.39, 28.42, 26],
+			"forever/alliance/06-ashenvale": [24.3, 27.39, 20],
+			"forever/alliance/07-thousand-needles": [31.98, 32.82, 25],
+			"forever/alliance/30-40/01-hillsbrad-foothills": [32.64, 33.59, 16],
+			"forever/alliance/30-40/02-desolace": [35.35, 36.53, 34],
+			"forever/alliance/30-40/03-ashenvale": [32.86, 34.22, 9],
+			"forever/alliance/30-40/04-stranglethorn-vale": [33.98, 35.35, 16],
+			"forever/alliance/30-40/04b-stranglethorn-vale": [37.28, 38.01, 4],
+			"forever/alliance/30-40/05-arathi-highlands": [37.33, 39.61, 19],
+			"forever/alliance/30-40/06-badlands": [39.34, 40.36, 22],
+			"forever/alliance/30-40/06b-desolace": [39.53, 40.38, 18],
+			"forever/alliance/40-50/01-stranglethorn-vale": [41.11, 43.28, 14],
+			"forever/alliance/40-50/01b-riverglades": [41.94, 45.06, 4],
+			"forever/alliance/40-50/02-badlands": [44.89, 45.46, 17],
+			"forever/alliance/40-50/03-feralas": [46.46, 47.56, 3],
+			"forever/alliance/40-50/04-tanaris": [46.44, 48.07, 13],
+			"forever/alliance/40-50/05-the-hinterlands": [48.04, 48.43, 10],
+			"forever/alliance/40-50/06-searing-gorge": [48.81, 50.02, 8],
+			"forever/alliance/40-50/07-un-goro-crater": [49.87, 51.29, 24],
+			"forever/alliance/50-60/01-burning-steppes": [51.21, 53.98, 17],
+			"forever/alliance/50-60/02-felwood": [53.37, 54.68, 30],
+			"forever/alliance/50-60/03-winterspring": [54.49, 55.95, 18],
+			"forever/alliance/50-60/04-western-plaguelands": [55.79, 58.02, 7],
+			"forever/alliance/dwarf/01-dun-morogh": [1, 14.17, 3],
+			"forever/alliance/human/01-elwynn-forest": [1, 11.8, 16],
+			"forever/alliance/nightelf/01-teldrassil": [1, 13.25, 8],
+			"forever/alliance/skyborne/01-zephras-isle": [1, 14.61, 11]
+		},
+		"Horde": {
+			"forever/40-50/shendralas": [47.01, 47.28, 17],
+			"forever/50-60/mount-hyjal": [56.49, 59.53, 7],
+			"forever/horde/02-the-barrens": [16.95, 24.03, 11],
+			"forever/horde/03-silverpine-forest": [13.07, 16.84, 7],
+			"forever/horde/04-the-barrens": [25.67, 27.84, 35],
+			"forever/horde/06-hillsbrad-foothills": [23.93, 25.87, 38],
+			"forever/horde/07-ashenvale": [27.62, 30.5, 19],
+			"forever/horde/30-40/01-hillsbrad-foothills": [30.27, 31.39, 7],
+			"forever/horde/30-40/02-thousand-needles": [32.08, 34.08, 33],
+			"forever/horde/30-40/03-stranglethorn-vale": [34.33, 37.38, 34],
+			"forever/horde/30-40/04-dustwallow-marsh": [36.86, 38.22, 18],
+			"forever/horde/30-40/05-arathi-highlands": [38.3, 40.1, 21],
+			"forever/horde/30-40/06-badlands": [39.97, 40.79, 25],
+			"forever/horde/40-50/01-stranglethorn-vale": [40.13, 42.68, 5],
+			"forever/horde/40-50/01b-riverglades": [42.67, 45.68, 11],
+			"forever/horde/40-50/02-feralas": [44.83, 47.76, 14],
+			"forever/horde/40-50/03-feralas": [47.43, 48.38, 23],
+			"forever/horde/40-50/04-tanaris": [48.04, 49.51, 5],
+			"forever/horde/40-50/05-the-hinterlands": [49.5, 51.08, 9],
+			"forever/horde/40-50/06-azshara": [51.02, 51.29, 5],
+			"forever/horde/50-60/01-un-goro-crater": [51.95, 53.75, 16],
+			"forever/horde/50-60/02-felwood": [53.69, 55.21, 12],
+			"forever/horde/50-60/03-winterspring": [54.79, 55.66, 7],
+			"forever/horde/50-60/04-azshara": [54.23, 55.47, 5],
+			"forever/horde/orc/01-durotar": [1, 13.1, 11],
+			"forever/horde/skyborne/01-zephras-isle": [1, 14.66, 7],
+			"forever/horde/tauren/01-mulgore": [1, 13.39, 7],
+			"forever/horde/troll/01-durotar": [1, 12.64, 8],
+			"forever/horde/undead/01-tirisfal-glades": [1, 12.89, 15]
+		}
+	},
+	"recordedSince": "0.4.0"
 }

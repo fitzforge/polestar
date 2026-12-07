@@ -1355,16 +1355,13 @@ emit({ D.Quest("wailing-caverns", 1486).start.name, C.Npc(639).name })"#
 }
 
 // ---------------------------------------------------------------------------
-// The dungeon heads-up (UI/DungeonToast.lua, #836) on the class quest heads-up's card
+// The dungeon heads-up (UI/DungeonToast.lua, #836) on the heads-up card (UI/ClassToast.lua)
 // ---------------------------------------------------------------------------
 
 // The level 20 Tauren: Wailing Caverns (17-24) has its two Horde quests to take now and none for later
 // levels; the Deadmines has none for the Horde; Blackmaw Hold is 55-60.
 const HEADS_UP: &str = r#"
 local DT, CT = Polestar.UI.DungeonToast, Polestar.UI.ClassToast
--- The Druid's own class quest heads-up (Cat Form at 20) stays out of these; the card waiting for
--- one is tested with a card shown by hand.
-CT.Check = function() return false end
 local asked, pickUp = {}, Polestar.Dungeons.PickUp
 Polestar.Dungeons.PickUp = function(key) asked[#asked + 1] = key return "lookup/pickup/" .. key end
 local function card()
@@ -1373,8 +1370,7 @@ local function card()
 	if not on then return { shown = false } end
 	return { shown = true, dungeon = CT.current and CT.current.dungeon, head = f.Head:GetText(), title = f.Title:GetText(), line = f.Giver:GetText(),
 		badge = f.Badge:IsShown() and f.Badge.Text:GetText() or false, act = f.Act:IsShown() and f.Act.Label:GetText() or false,
-		more = f.More:IsShown() and f.More.Label:GetText() or false, off = f.Off:IsShown() and f.Off.Label:GetText() or false, later = f.Later:IsShown(),
-		open = f.Open:IsShown(), showMe = f.ShowMe:IsShown() }
+		more = f.More:IsShown() and f.More.Label:GetText() or false, off = f.Off:IsShown() and f.Off.Label:GetText() or false, later = f.Later:IsShown() }
 end
 local function levelUp(level)
 	stub.fire("PLAYER_LEVEL_UP", level)
@@ -1415,8 +1411,6 @@ fn a_level_up_tells_once_that_wailing_caverns_is_open_and_its_button_picks_up_th
 			"more": "Open in Dungeons",
 			"off": "Turn these off",
 			"later": true,
-			"open": false,
-			"showMe": false,
 		}),
 		"the Deadmines has no Horde quests and Blackmaw Hold is out of range"
 	);
@@ -1527,7 +1521,7 @@ fn the_dungeon_heads_up_wears_the_dungeons_own_picture_and_the_dungeon_glyph_wit
 }
 
 #[test]
-fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_a_class_quest_card() {
+fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_another_card() {
 	let out = run(&format!(
 		r#"{HEADS_UP}
 		local combat = true
@@ -1538,14 +1532,14 @@ fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_a_class_qu
 		stub.fire("PLAYER_REGEN_ENABLED")
 		stub.advance(1)
 		emit({{ afterCombat = card().dungeon or false }})
-		-- A class quest card first: the dungeon one waits until it is dismissed.
+		-- Another heads-up first (the spells to train at the level): the dungeon one waits until it is dismissed.
 		Polestar.CharState().dungeonToastSeen = nil
-		CT.ShowCard({{ head = "LEVEL 20 · DRUID", title = "Cat Form ready", class = "DRUID", guideId = "x" }})
+		CT.ShowCard({{ head = "LEVEL 20 · DRUID", title = "3 new spells to train", class = "DRUID", act = {{ label = "Show me" }} }})
 		levelUp(20)
 		local class = card()
 		CT.Hide()
 		stub.advance(1)
-		emit({{ waited = class.title, open = class.open, act = class.act, thenShown = card().dungeon or false }})
+		emit({{ waited = class.title, act = class.act, thenShown = card().dungeon or false }})
 		CT.frame.Off:Click()
 		Polestar.CharState().dungeonToastSeen = nil
 		levelUp(20)
@@ -1553,7 +1547,7 @@ fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_a_class_qu
 	));
 	assert_eq!(out[0], json!({ "inCombat": false }));
 	assert_eq!(out[1], json!({ "afterCombat": "wailing-caverns" }), "shown once combat ends");
-	assert_eq!(out[2], json!({ "waited": "Cat Form ready", "open": true, "act": false, "thenShown": "wailing-caverns" }));
+	assert_eq!(out[2], json!({ "waited": "3 new spells to train", "act": "Show me", "thenShown": "wailing-caverns" }));
 	assert_eq!(out[3], json!({ "setting": false, "shown": false, "candidates": 0 }));
 }
 
@@ -1821,7 +1815,7 @@ local function buttonBounds()
 		rects[o] = result
 		return result
 	end
-	for _, name in ipairs({ "Act", "Open", "ShowMe", "More", "Later", "Off" }) do
+	for _, name in ipairs({ "Act", "More", "Later", "Off" }) do
 		local b = f[name]
 		if b:IsShown() then
 			local r, label = rect(b), rect(b.Label)
@@ -1861,15 +1855,13 @@ fn heads_up_action_and_secondary_buttons_keep_complete_labels_in_every_look_and_
 					Polestar.Set("ui.textSize", scale)
 					for _, width in ipairs({{ 260, 620 }}) do
 						w:SetWidth(width)
-						for _, kind in ipairs({{ "dungeon", "class-guide", "class-giver", "no-action" }}) do
+						for _, kind in ipairs({{ "dungeon", "no-action" }}) do
 							local m = {{ head = "LEVEL 17 · DUNGEON", title = "Wailing Caverns is open to you", badge = "+1.4 LEVELS",
 								giver = "5 quests to pick up · Levels 17–22 · The Barrens", route = "Your route takes you there soon.",
 								more = {{ label = "Open these quests and rewards in Dungeons" }},
 								off = {{ label = "Turn off these dungeon heads-up reminders" }},
 								later = {{ label = "Remind me after I have finished these quests" }} }}
-							if kind == "dungeon" then m.act = {{ label = "Pick up the quests (5 now · 2 from level 20)" }}
-							elseif kind == "class-guide" then m.guideId = "class/druid"
-							elseif kind == "no-action" then m.noAct = true end
+							if kind == "dungeon" then m.act = {{ label = "Pick up the quests (5 now · 2 from level 20)" }} end
 							CT.ShowCard(m)
 							local errors = buttonBounds()
 							cases = cases + 1
@@ -1882,7 +1874,7 @@ fn heads_up_action_and_secondary_buttons_keep_complete_labels_in_every_look_and_
 		),
 		false,
 	);
-	assert_eq!(out[0]["cases"], 144);
+	assert_eq!(out[0]["cases"], 72);
 	assert_eq!(out[0]["failures"], json!({}), "each visible button and complete label must stay inside the full card, without overlaps");
 }
 
@@ -2443,6 +2435,8 @@ fn the_dungeon_line_is_worked_out_once_per_step_and_level_not_at_each_repaint() 
 		Polestar.Codex.Load()
 		grindGuide("t/grind")
 		local Dg = Polestar.Dungeons
+		-- The dungeon heads-up's own checks (at login, at a level-up) read the list too: kept out of this count.
+		DT.Candidates = function() return {{}} end
 		local list, plan = Dg.List, Dg.PickupPlan
 		local n = {{ list = 0, plan = 0 }}
 		Dg.List = function(...) n.list = n.list + 1 return list(...) end
@@ -2497,6 +2491,65 @@ fn of_the_dungeons_with_quests_the_line_prefers_the_one_whose_quest_givers_are_n
 	assert_eq!(out[0], json!({ "deadminesNearer": "deadmines:1", "cavernsNearer": "wailing-caverns:2", "onlyQuests": "wailing-caverns:1" }));
 }
 
+// #4948 (Riverglades, "Level 44 at the pirates": about 5,800 XP an hour, nearly 23 hours to go): when the grind would
+// take over an hour at the player's pace (the XP tracker's rate), the dungeon leads the step, its line above the level
+// goal's row with what its quests give toward the level, and the goal's row follows with the grind's time. A short
+// grind stays as it was: the goal's row, then "Or run ...", no time. Once it leads it keeps leading down to 50
+// minutes, so a rate moving a little around the hour does not swap the rows at every kill. With no rate (the
+// tracker off, or nothing earned yet), as it was. The step's 4,200 XP to go: at 3,000 XP an hour 1h 24m.
+#[test]
+fn t_4948_a_grind_of_over_an_hour_leads_with_the_dungeon_and_the_grind_follows_with_its_time() {
+	let mut files: Vec<&str> = FILES.to_vec();
+	files.push("QoL/QoL.xml");
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		before: pack().stub_lua,
+		addons: vec![Addon::files("Polestar", &files)],
+		script: format!(
+			r#"uistub.install()
+stub.login()
+{SETUP}
+{GRIND}
+Polestar.Codex.Load()
+grindGuide("t/grind")
+local rate = 3000
+Polestar.QoL.GetXPStats = function() return rate and {{ rate = rate }} or nil end
+-- The level goal's row: what it reads under it, and whether the dungeon line sits above it (the row hangs under it).
+local function card()
+	show("t/grind")
+	local d = dungeonLine()
+	for _, r in ipairs(GF.rows) do
+		if r:IsShown() and r.psGoal and r.psGoal.t == "level" then
+			local _, over = r:GetPoint(1)
+			return {{ line = d and d.Text:GetText() or false, first = d ~= nil and over == d, sub = r.Sub:IsShown() and r.Sub:GetText() or false }}
+		end
+	end
+end
+local out = {{ long = card() }}
+rate = 6000; out.short = card()
+rate = 4500; out.under = card()
+rate = 3000; card(); rate = 4500; out.kept = card()
+rate = 5500; out.back = card()
+rate = nil; out.none = card()
+emit(out)"#
+		),
+		..Default::default()
+	});
+	let long = &out[0]["long"];
+	let line = long["line"].as_str().unwrap().to_string();
+	assert!(line.starts_with("Run Wailing Caverns (17–24) with a group: 2 quests, +"), "{line}");
+	assert!(line.ends_with(" toward level 21."), "{line}");
+	assert_eq!(long["first"], json!(true), "the dungeon leads: its line above the level goal's row");
+	assert_eq!(long["sub"], json!("4,200 XP to go  ·  grind ≈1h 24m at your pace"));
+	let as_today = json!({ "line": WC_LINE, "first": false, "sub": "4,200 XP to go" });
+	assert_eq!(out[0]["short"], as_today, "42 minutes: the grind first, then Or run, no time");
+	assert_eq!(out[0]["under"], as_today, "56 minutes, not leading before: as today");
+	assert_eq!(out[0]["kept"]["first"], json!(true), "56 minutes after leading: it keeps leading");
+	assert_eq!(out[0]["kept"]["sub"], json!("4,200 XP to go  ·  grind ≈56m at your pace"));
+	assert_eq!(out[0]["back"], as_today, "46 minutes: back as it was");
+	assert_eq!(out[0]["none"], as_today, "no rate");
+}
+
 // #3063 (Swiftfyre, 0.4.1.1): Maraudon's Corruption of Earth and Seed is given from 45, but the heads-up's "Pick up the
 // quests" held it back until 50 (one level under its quest level): the heads-up opened the pick-up guide by its own
 // offer rule. Since 0.4.3 that rule only decides when the heads-up is due; its button opens the guide the dungeon's
@@ -2532,4 +2585,50 @@ fn the_heads_up_s_button_picks_up_every_quest_the_game_gives_now_not_one_held_ba
 	assert!(o["offer"].as_i64().is_some_and(|l| l > 20), "the heads-up's rule would hold Trouble at the Docks back at 20: {o}");
 	// The quests of the dungeon's attunement (90001-90003) come before the way in: a key still missing is steps of its own.
 	assert_eq!(o["accepts"], json!([959, 1486, 90001, 90002, 90003]), "the guide it opens takes Trouble at the Docks too: {o}");
+}
+
+// The dungeons chosen for one route: each card's checkbox. From two on, Home's bar names them in level order, with
+// their pick-up and hand-in guides (Dungeons.PickUpAll, HandInAll: "Pick up their quests" opens the several
+// dungeons' guide in a tab); the choice is kept per character, and Clear empties it.
+#[test]
+fn chosen_dungeons_show_a_bar_from_two_on_in_level_order_kept_per_character_and_cleared() {
+	let out = run(r#"
+		Polestar.Dungeons.Open()
+		DS.SetBand("all")
+		local _, home = DS.Frames()
+		local none = { picked = DS.Shown().picked, bar = home.PickBar:IsShown() }
+		for _, c in ipairs(DS.cards) do
+			if c:IsShown() and c.psKey == "blackmaw-hold" then
+				c.Pick:SetChecked(true)
+				c.Pick:GetScript("OnClick")(c.Pick)
+			end
+		end
+		local one = { picked = DS.Picked(), bar = home.PickBar:IsShown() }
+		DS.Pick("wailing-caverns", true)
+		local checked = {}
+		for _, c in ipairs(DS.cards) do
+			if c:IsShown() then checked[#checked + 1] = c.Pick:GetChecked() and true or false end
+		end
+		local two = { picked = DS.Picked(), bar = home.PickBar:IsShown(), text = home.PickBar.Text:GetText(), checked = checked,
+			kept = { unpack(Polestar.CharState().ui.dungeonsPicked) }, shown = DS.Shown().picked }
+		-- The guide opens through Lookup (no tabs in this client): the kind and id it asks for.
+		local asked
+		Polestar.Lookup.Guide = function(kind, id) asked = "lookup/" .. kind .. "/" .. id; return asked end
+		local gid = DS.PickUpAll()
+		DS.ClearPicks()
+		emit({ none = none, one = one, two = two, gid = gid or false, cleared = #DS.Picked(), kept = #Polestar.CharState().ui.dungeonsPicked })"#);
+	let out = &out[0];
+	assert_eq!(out["none"]["picked"], 0);
+	assert_eq!(out["none"]["bar"], false);
+	assert_eq!(out["one"]["picked"], json!(["blackmaw-hold"]), "the card's checkbox chooses it");
+	assert_eq!(out["one"]["bar"], false, "one dungeon has its own page's buttons: no bar");
+	assert_eq!(out["two"]["picked"], json!(["wailing-caverns", "blackmaw-hold"]), "level order, whatever the order chosen");
+	assert_eq!(out["two"]["kept"], json!(["blackmaw-hold", "wailing-caverns"]));
+	assert_eq!(out["two"]["bar"], true);
+	assert_eq!(out["two"]["shown"], 2);
+	assert_eq!(out["two"]["text"], "2 dungeons chosen: Wailing Caverns, Blackmaw Hold");
+	assert_eq!(out["two"]["checked"], json!([false, true, true]), "The Deadmines, Wailing Caverns, Blackmaw Hold");
+	assert_eq!(out["gid"], "lookup/pickups/wailing-caverns,blackmaw-hold");
+	assert_eq!(out["cleared"], 0);
+	assert_eq!(out["kept"], 0);
 }

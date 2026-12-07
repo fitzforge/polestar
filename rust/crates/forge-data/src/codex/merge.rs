@@ -8,10 +8,11 @@ use forge_guide::js::{str_to_num, Obj, V};
 use forge_guide::races::CLASSES;
 use rustc_hash::{FxHashMap, FxHashSet};
 
+use super::client::ClientItem;
 use super::instances::{build_instances, Ctx};
 use super::spawns::{spawns_of, spawns_v};
 use super::util::{by_num, int, junk, key, kstr, math_round, norm_name, nums, oentries, opt, or_m1, ord, round1, slug};
-use super::Inputs;
+use super::{questlog, Inputs};
 
 const RANK: [(&str, f64); 12] = [
 	("recordings", 0.0),
@@ -1769,6 +1770,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 	}
 
 	// Collectible classification.
+	let is_companion_pet = |it: &ClientItem| it.class_id == Some(15.0) && it.subclass_id == Some(2.0);
 	let mut mount_items: FxHashSet<i64> = FxHashSet::default();
 	let mut pet_items: FxHashSet<i64> = FxHashSet::default();
 	let mut tabard_items: FxHashSet<i64> = FxHashSet::default();
@@ -1819,9 +1821,12 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				if !names.get(&ids).truthy() && !it.era {
 					names.set(&ids, it.name.as_deref().map(V::str).unwrap_or(V::Null));
 				}
-			} else if (it.class_id == Some(15.0) && it.subclass_id == Some(2.0) && learn.is_some()) || spell.is_some_and(|s| cl.pet_spells.contains(&s)) {
-				pet_items.insert(id);
-				if !names.get(&ids).truthy() && !it.era {
+			} else {
+				let pet_by_spell = spell.is_some_and(|s| cl.pet_spells.contains(&s));
+				if pet_by_spell {
+					pet_items.insert(id);
+				}
+				if (pet_by_spell || is_companion_pet(it)) && !names.get(&ids).truthy() && !it.era {
 					names.set(&ids, it.name.as_deref().map(V::str).unwrap_or(V::Null));
 				}
 			}
@@ -2012,9 +2017,13 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				source.set("requiresQuests", V::from(quests.items()));
 			}
 		}
+		let sparse = c.filter(|c| !c.era);
+		let item = cl.and_then(|cl| cl.item_only.get(&id)).or(sparse);
+		let companion = item.or(c).is_some_and(is_companion_pet);
+		let known_pet = pet_items.contains(&id);
 		let kind = if mount_items.contains(&id) {
 			"mount"
-		} else if pet_items.contains(&id) {
+		} else if known_pet || companion {
 			"pet"
 		} else if c.is_some_and(|c| c.class_id == Some(9.0)) || recipe_spell.get(&ids).truthy() {
 			"recipe"
@@ -2024,6 +2033,8 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			"item"
 		};
 		let spell = match kind {
+			// Class-only companions keep the learn spell from the detail record, if it has one.
+			"pet" if !known_pet => opt(c.and_then(|c| c.learn)),
 			"mount" | "pet" => opt(c.and_then(|c| c.learn.or(c.use_))),
 			"recipe" => {
 				let r = recipe_spell.get(&ids);
@@ -2257,6 +2268,17 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 		}
 	};
 	let list_or_empty = |v: V| if v.truthy() { v } else { V::arr() };
+	// The client's areas (none without its tables) and data/forever zones.json's areaId -> uiMap (the lowest uiMap of
+	// an area two maps share), for each quest's log zone.
+	let no_areas = questlog::Areas::default();
+	let areas = cl.map_or(&no_areas, |c| &c.areas);
+	let mut area_maps: FxHashMap<i64, i64> = FxHashMap::default();
+	for (id, z) in oentries(zones_in) {
+		if let (Some(a), Ok(m)) = (int(&z.get("areaId")).filter(|a| *a > 0.0), id.parse::<i64>()) {
+			let e = area_maps.entry(a as i64).or_insert(m);
+			*e = (*e).min(m);
+		}
+	}
 	for id in quest_ids {
 		let idf = id as f64;
 		let ids = key(idf);
@@ -2380,10 +2402,42 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if rot.as_str().is_some_and(|s| !s.trim().is_empty()) {
 				o.set("rotation", rot);
 			}
-			// No recording has shown it on Forever yet (quests.json `unseen`, dropped by the data build once one does):
-			// Lookup marks it "Not seen on Forever yet".
-			if q.get("unseen").truthy() {
+			// Its giver offers it only once a letter has come, after a visit to a capital city (quests.json `byLetter`:
+			// Fool Me Twice, #5228): an accept built from the Codex says so on its goal.
+			if q.get("byLetter").truthy() {
+				o.set("byLetter", true);
+			}
+			// What kind of quest it is and where the quest log files it (questlog.rs): `kind` always, `logArea` (the
+			// AreaTable id the log's header names) and `logZone` (that zone's map) when the log files it under a zone.
+			let cached = cl.and_then(|c| c.quest_cache.as_ref()).and_then(|m| m.get(&id));
+			let log_area = questlog::log_area(&q, cached, &corrected);
+			o.set("kind", questlog::kind_of(&q, cached, log_area, areas, &corrected));
+			if let Some(a) = log_area {
+				o.set("logArea", a as f64);
+				if let Some(m) = questlog::log_zone(a, areas, &area_maps) {
+					o.set("logZone", m as f64);
+				}
+			}
+			// Players were offered it on Forever: established players, as many as a trusted fact needs (data/recorded/
+			// seen.json, `forge record learn`).
+			let seen = inputs.learned.seen(&ids);
+			if seen == Some(true) {
+				o.set("seen", true);
+			}
+			// No recording has shown it on Forever yet (quests.json `unseen`, dropped by the data build once one does,
+			// and here once any counted player was offered it): Lookup marks it "Not seen on Forever yet".
+			if q.get("unseen").truthy() && seen.is_none() {
 				o.set("unseen", true);
+			}
+			// What it pays, as Forever's web quest lists give it (quests.json `web`): `money` in copper and `rep`
+			// [[faction, amount], ...]. Each absent when unknown (no list has the quest), never none.
+			let web = q.get("web");
+			if let Some(m) = int(&web.get("money")) {
+				o.set("money", m);
+			}
+			if web.get("rep").is_arr() {
+				let rep: Vec<V> = web.get("rep").items().iter().filter_map(|p| Some(nums(&[int(&p.at(0))?, int(&p.at(1))?]))).collect();
+				o.set("rep", V::from(rep));
 			}
 			if int(&q.get("xp")).is_some_and(|x| x > 0.0) {
 				o.set("xp", int(&q.get("xp")).unwrap());
@@ -2650,7 +2704,9 @@ impl OrObj for V {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::codex::client::{client_facts, Tables};
 	use crate::codex::Forever;
+	use crate::tables::parse_csv;
 	use forge_guide::js::parse_json;
 
 	fn inputs(quests: &str, mechanics: &str) -> Inputs {
@@ -2691,6 +2747,38 @@ mod tests {
 			mechanics_public: V::Null,
 			warnings: Vec::new(),
 		}
+	}
+
+	#[test]
+	fn companion_pet_without_a_spell_is_a_pet() {
+		let mut tables = Tables::default();
+		tables.insert("Item", parse_csv("ID,ClassID,SubclassID,InventoryType\n1,15,2,0\n2,15,2,0\n3,15,2,0\n").unwrap());
+		tables.insert("ItemSparse", parse_csv("ID,Display_lang\n1,Companion Pet\n3,Companion With Use Spell\n").unwrap());
+		tables.insert("ItemEffect", parse_csv("ID,ParentItemID,SpellID,TriggerType\n1,3,42,0\n2,2,43,6\n").unwrap());
+		let mut i = inputs("{}", "{}");
+		i.client = Some(client_facts(&tables, "fixture"));
+		i.forever.items = parse_json(r#"{ "2": { "name": "Companion Without Sparse Data" } }"#).unwrap();
+
+		let items = merge_codex(&i).items;
+		for id in ["1", "2", "3"] {
+			let item = items.get(id);
+			assert_eq!(item.get("kind").as_str(), Some("pet"), "item {id}");
+			assert!(matches!(item.get("spell"), V::Null), "item {id}");
+		}
+	}
+
+	#[test]
+	fn companion_pet_with_a_learn_spell_keeps_it() {
+		let mut tables = Tables::default();
+		tables.insert("Item", parse_csv("ID,ClassID,SubclassID,InventoryType\n1,15,2,0\n").unwrap());
+		tables.insert("ItemSparse", parse_csv("ID,Display_lang\n1,Companion With Learn Spell\n").unwrap());
+		tables.insert("ItemEffect", parse_csv("ID,ParentItemID,SpellID,TriggerType\n1,1,44,6\n2,1,45,0\n").unwrap());
+		let mut i = inputs("{}", "{}");
+		i.client = Some(client_facts(&tables, "fixture"));
+
+		let item = merge_codex(&i).items.get("1");
+		assert_eq!(item.get("kind").as_str(), Some("pet"));
+		assert!(item.get("spell").strict_eq(&V::Num(44.0)), "spell: {:?}", item.get("spell"));
 	}
 
 	#[test]

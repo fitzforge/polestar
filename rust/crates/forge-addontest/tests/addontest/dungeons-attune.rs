@@ -949,6 +949,37 @@ emit({ why = why or false, goals = goals, note = def and def.steps[1].note or fa
 	assert_eq!(out[0]["note"], json!("Head of Kresh: inside Wailing Caverns."), "the step says what is inside where");
 }
 
+// The Power to Destroy...: Free mode led to Orgrimmar's bank for the books that drop inside Ragefire Chasm (#4895).
+// The drop's NPCs have no place outside, so Free mode's quest step fell back to the objective's own recorded spot.
+// Free mode sends an inside source's item to its instance's entrance, as Lookup's quest guides do (#3613).
+#[test]
+fn issue_4895_free_mode_sends_a_drop_from_inside_an_instance_to_its_entrance_not_the_objectives_own_spot() {
+	let f = Fx::new();
+	let mut c = f.codex.clone();
+	c["items"]["90061"] = json!({ "id": 90061, "name": "Head of Kresh", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [{ "type": "drop", "npc": 3653, "chance": 100 }] });
+	c["quests"]["90062"] = json!({ "id": 90062, "title": "What Comes Around", "level": 18, "minLevel": 10, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [3448], "object": [], "item": [] }, "end": { "npc": [3448], "object": [] },
+		"objectives": [{ "type": "item", "id": 90061, "count": 1, "text": "Head of Kresh", "map": 1413, "x": 70, "y": 70 }], "pre": [], "preAny": [], "rewards": [], "choices": [] });
+	let pk = pack_of(&c, &f.inputs);
+	let scene = r#"
+stub.world.accept(90062, { { text = "Head of Kresh: 0/1", required = 1, type = "item" } }, "What Comes Around")
+stub.advance(1)
+assert(Polestar.Free.Load())
+local steps, info = Polestar.Free.Steps()
+local goals = {}
+for i, goal in ipairs(steps[1] and steps[1].goals or {}) do goals[i] = goal.t .. " " .. (goal.map and table.concat({ goal.map, goal.x, goal.y }, " ") or "nowhere") end
+local p = info.rows[1] and info.rows[1].place
+emit({ goals = goals, place = p and table.concat({ p.map, p.x, p.y }, " ") or false, note = steps[1] and steps[1].note or false })"#;
+	let out = f.run(&pk, scene, "Horde", "Tauren");
+	assert_eq!(out[0]["goals"], json!(["collect 1413 46 36.4", "turnin 1413 52.2 31.9"]), "the head at the caverns' entrance");
+	assert_eq!(out[0]["place"], json!("1413 46 36.4"), "Free mode leads to the entrance");
+	assert_eq!(out[0]["note"], json!("Dungeon: Wailing Caverns. Head of Kresh: inside Wailing Caverns."), "the step says it is the dungeon's quest, and what is inside where");
+	// Already inside Wailing Caverns: not sent back out to its door; the head keeps the objective's own spot.
+	let inside = format!("stub.world.inInstance = true\nfunction GetInstanceInfo() return \"Wailing Caverns\", \"party\", 1, \"Normal\", 5, 0, false, 43 end\n{scene}");
+	let out = f.run(&pk, &inside, "Horde", "Tauren");
+	assert_eq!(out[0]["goals"][0], json!("collect 1413 70 70"), "inside: no way out to the entrance: {}", out[0]);
+}
+
 // The God Hakkar: Lookup's guide for the quest left the arrow on Yeh'kinya for "Collect Filled Egg of Hakkar"; no
 // source gives the egg, it is filled with the Essence of Hakkar, which drops inside the Sunken Temple (#4148). An
 // item objective the Codex says is made from an item the quest needs (madeFrom) goes where that item comes from:
