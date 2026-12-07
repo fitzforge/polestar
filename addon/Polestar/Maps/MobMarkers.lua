@@ -11,6 +11,11 @@
 -- step's quests the Engine's, the mobs, objects and every spawn the Codex's
 -- (a quest's objectives; an item's drops and the objects that give it), and the items a quest works with
 -- that the guide's step still collects for it (stepUses, tied by the quest database).
+-- A mob of the guide's step (or Free mode's stop) that walks a line the Codex knows (an NPC's `paths`: the loop
+-- players' recordings meet it on) gets that line under its markers on both maps, dashed and faint in its marker's
+-- colour (Maps/RouteStrokes.lua's "patrol" kind, painted by Maps/RouteLines.lua's painter); the arrow leads to
+-- the line's nearest point (Core/Engine.lua, Own.patrolPoint). Turning the mob off in the legend hides it too.
+-- An escort the step does shows the route its NPC leads the same way, in the quest palette's next colour.
 -- Settings: Look > Map pins > Spawn markers (mobMarkers.*: on for a new
 -- install, off for a profile from before them); the markers' size and
 -- opacity follow the Map pins Icons settings (nav.worldIconSize,
@@ -152,6 +157,9 @@ local grid = {}
 local function cellKey(cx, cy) return (cx + 2000) * 4096 + (cy + 2000) end
 -- The legend's rows, in quest-log order: { id, title, fill, mobs = { { id = objective, name, border }, ... } }
 local quests = {}
+-- The lines the marked mobs walk (the Codex's paths, Strokes paths of kind "patrol", each with .color, its
+-- marker's colour, and .qid, .key, its legend row's): drawn dashed under the markers on both maps.
+local patrols = {}
 
 -- Turned off from the legend, per character: CharState().mobMarkersHidden[questID] or [key].
 local function hiddenList()
@@ -265,7 +273,7 @@ local function spawnsOf(kind, id)
 	if not c then
 		local C = ns.Codex
 		local rec = kind == "npc" and C.Npc(id) or C.Object(id)
-		c = { name = rec and rec.name or (kind .. " " .. id), ui = {}, world = {} }
+		c = { name = rec and rec.name or (kind .. " " .. id), ui = {}, world = {}, paths = {} }
 		for _, p in ipairs(rec and rec.spawns or {}) do
 			if p.map and p.x and p.y then
 				if not p.f then
@@ -275,6 +283,22 @@ local function spawnsOf(kind, id)
 				end
 				local cont, wx, wy = Compat.MapToWorld(p.map, p.x, p.y, p.f)
 				if cont then c.world[#c.world + 1] = { cont, wx, wy } end
+			end
+		end
+		-- The line it walks, or the route it leads on an escort (the Codex's paths): in world yards, a loop
+		-- closed on its first point, drawn dashed by Maps/RouteStrokes.lua (kind "patrol").
+		local Strokes = ns.RouteStrokes
+		for _, p in ipairs(Strokes and rec and rec.paths or NONE) do
+			local pts = {}
+			for k = 1, #p - 1, 2 do
+				local cont, wx, wy = Compat.MapToWorld(p.map, p[k], p[k + 1], p.f)
+				if cont then pts[#pts + 1] = { cont, wx, wy } end
+			end
+			if p.closed and #pts > 2 then pts[#pts + 1] = pts[1] end
+			if #pts > 1 then
+				local path = Strokes.Path("patrol", pts)
+				path.escort = p.kind == "e"
+				c.paths[#c.paths + 1] = path
 			end
 		end
 	end
@@ -373,14 +397,15 @@ end
 -- objectives. force: rebuild anyway. Off (or no Codex), every mark goes.
 local built = false
 local logIds, lastIds, lastDone = {}, {}, {}
-local lastQP, lastMP, lastUses
+local lastQP, lastMP, lastUses, lastStep
+local stepIds = {}
 local function build(force)
 	local C = ns.Codex
 	if not (on() and C and C.IsLoaded and C.IsLoaded() and C.Quest) then
 		if not built then return false end
 		built = false
 		wipe(lastIds)
-		wipe(marks); wipe(world); wipe(grid); wipe(quests)
+		wipe(marks); wipe(world); wipe(grid); wipe(quests); wipe(patrols)
 		spawnCache, lastCache = {}, {}
 		return true
 	end
@@ -388,7 +413,15 @@ local function build(force)
 	local qp, mp = opt("questPalette"), opt("mobPalette")
 	local uses, usesKey = NONE, ""
 	if not opt("preview") then uses, usesKey = stepUses(list) end
+	-- Patrol lines only for the mobs the guide's step (or Free mode's stop) is after, never the whole log's, and
+	-- the route of an escort it does: the next step with the same log redraws them.
+	local step = not opt("preview") and stepQuests() or nil
+	wipe(stepIds)
+	for qid in pairs(step or NONE) do stepIds[#stepIds + 1] = qid end
+	table.sort(stepIds)
+	local stepKey = table.concat(stepIds, ",")
 	local same = built and not force and #list == #lastIds and qp == lastQP and mp == lastMP and usesKey == lastUses
+		and stepKey == lastStep
 	for i = 1, #list do
 		local done = doneMask(list[i])
 		if same and (list[i] ~= lastIds[i] or done ~= lastDone[i]) then same = false end
@@ -396,11 +429,12 @@ local function build(force)
 	end
 	for i = #list + 1, #lastIds do lastIds[i], lastDone[i] = nil, nil end
 	if same then return false end
-	built, lastQP, lastMP, lastUses = true, qp, mp, usesKey
+	built, lastQP, lastMP, lastUses, lastStep = true, qp, mp, usesKey, stepKey
 	wipe(marks)
 	wipe(world)
 	wipe(grid)
 	wipe(quests)
+	wipe(patrols)
 	-- Spawns kept only for the quests marked now: a quest gone takes its mobs' spawns with it.
 	lastCache, spawnCache = spawnCache, {}
 	local qi = 0
@@ -419,6 +453,14 @@ local function build(force)
 				for _, src in ipairs(g.npcs) do
 					local c = spawnsOf(src[1], src[2])
 					local icon = src[1] == "object" and LOOT or nil
+					if step and step[qid] then
+						for _, path in ipairs(c.paths) do
+							if not path.escort then
+								path.color, path.qid, path.key = border, qid, key
+								patrols[#patrols + 1] = path
+							end
+						end
+					end
 					for mapID, pts in pairs(c.ui) do
 						local l = marks[mapID] or {}
 						marks[mapID] = l
@@ -438,6 +480,18 @@ local function build(force)
 						cg[ck] = cl
 						cl[#cl + 1] = m
 					end
+				end
+			end
+		end
+	end
+	-- An escort the step does (its quest's starter leads a route): the route, though no marker stands for it.
+	for qid in pairs(step or NONE) do
+		local q = C.Quest(qid)
+		for _, id in ipairs(q and q.start and q.start.npc or NONE) do
+			for _, path in ipairs(spawnsOf("npc", id).paths) do
+				if path.escort then
+					path.color, path.qid, path.key = fillFor(qi + 1), qid, qid .. ":escort"
+					patrols[#patrols + 1] = path
 				end
 			end
 		end
@@ -615,6 +669,39 @@ local function restyle()
 	for i = 1, placed do paintLit(dots[i], dots[i].m) end
 end
 
+-- Patrol lines on the world map: one frame of pooled line pairs (Maps/RouteLines.lua's painter) at the
+-- canvas's top left, just under the markers, no mouse, made the first time there is a line to draw.
+local lineFrame, lineStrokes
+local lineView, shownLines = {}, {}
+local function drawLines(b, w, h)
+	local RL, Strokes = ns.RouteLines, ns.RouteStrokes
+	if not (RL and Strokes and canvas) then return end
+	wipe(shownLines)
+	if b then
+		for _, p in ipairs(patrols) do
+			if not off(p.qid, p.key) then shownLines[#shownLines + 1] = p end
+		end
+	end
+	if #shownLines == 0 and not lineFrame then return end
+	if not lineFrame then
+		lineFrame = RL.NewCanvas(ns.CreateFrameUnder("Frame", nil, view.frame))
+		lineFrame:SetPoint("TOPLEFT", canvas, "TOPLEFT", 0, 0)
+		lineFrame:EnableMouse(false)
+		lineStrokes = Strokes.New()
+	end
+	lineStrokes.n = 0
+	if #shownLines > 0 then
+		lineFrame:SetSize(w, h)
+		lineFrame:SetFrameLevel(max(1, drawLevel - 1))
+		local v = lineView
+		v.c, v.left, v.top, v.kx, v.ky, v.project = b.c, b.left, b.top, b.kx, b.ky, nil
+		v.width, v.height, v.small, v.markCount, v.from = w, h, false, 0, nil
+		lineFrame.opacity = RL.Look(v, "world", lineFrame:GetEffectiveScale()) * style.worldAlpha
+		Strokes.Map(lineStrokes, shownLines, v)
+	end
+	RL.Paint(lineFrame, lineStrokes)
+end
+
 -- relayout: the legend's content may have changed (another map, quests, a toggle), so lay it out again;
 -- a zoom or resize only moves the markers. A continent or the world (Compat.IsWideMap) shows no markers and no
 -- legend, like Nav/Pins.lua's dense layers: every spawn of the quests' mobs piled over the zone names and levels.
@@ -623,6 +710,7 @@ local function draw(relayout)
 		for i = 1, placed do dots[i]:Hide() end
 		placed = 0
 		wipe(here)
+		drawLines(nil)
 		if layoutLegend then layoutLegend() end
 		return
 	end
@@ -671,6 +759,7 @@ local function draw(relayout)
 	end
 	for i = n + 1, placed do dots[i]:Hide() end
 	placed = n
+	drawLines(b, w, h)
 	if relayout and layoutLegend then layoutLegend() end
 end
 
@@ -937,11 +1026,44 @@ local mmDots, mmPlaced = {}, 0
 local mmOn = false
 local view = {} -- the minimap's last view: continent, player north and west, radius, facing, square
 
+-- Patrol lines on the minimap: a frame over it just under the markers, painted as the world map's.
+local mmLine, mmLineStrokes
+local mmLineView, mmShown = {}, {}
+local function drawMinimapLines(shown)
+	local RL, Strokes = ns.RouteLines, ns.RouteStrokes
+	if not (RL and Strokes) then return end
+	wipe(mmShown)
+	if shown then
+		for _, p in ipairs(patrols) do
+			if p.c[1] == view.c and not off(p.qid, p.key) then mmShown[#mmShown + 1] = p end
+		end
+	end
+	if #mmShown == 0 and not mmLine then return end
+	if not mmLine then
+		mmLine = RL.NewCanvas(ns.CreateFrameUnder("Frame", nil, Minimap))
+		mmLine:SetAllPoints(Minimap)
+		mmLine:SetFrameLevel(Minimap:GetFrameLevel() + 4)
+		mmLine:EnableMouse(false)
+		mmLineStrokes = Strokes.New(1024)
+	end
+	mmLineStrokes.n = 0
+	if #mmShown > 0 then
+		local v = mmLineView
+		v.c, v.x, v.y, v.radius, v.facing, v.square = view.c, view.px, view.py, view.radius, view.facing, view.square
+		v.width, v.height, v.goalC, v.from, v.record = Minimap:GetWidth(), Minimap:GetHeight(), nil, nil, nil
+		mmLine.opacity = RL.Look(v, "minimap", mmLine:GetEffectiveScale()) * currentStyle().mmAlpha
+		Strokes.Minimap(mmLineStrokes, mmShown, v)
+	end
+	RL.Paint(mmLine, mmLineStrokes)
+end
+
 local function drawMinimap()
 	local Pins = ns.Pins
 	local px, py, radius, facing, square = view.px, view.py, view.radius, view.facing, view.square
 	local n = 0
-	local cg = mmOn and px and radius and ns.GuideShown() and grid[view.c]
+	local shown = mmOn and px and radius and ns.GuideShown()
+	drawMinimapLines(shown)
+	local cg = shown and grid[view.c]
 	if cg then
 		local half = Minimap:GetWidth() / 2
 		local look = currentStyle()
@@ -976,7 +1098,7 @@ local function drawMinimap()
 	mmPlaced = n
 end
 function minimapRedraw()
-	if mmOn or mmPlaced > 0 then drawMinimap() end
+	if mmOn or mmPlaced > 0 or (mmLineStrokes and mmLineStrokes.n > 0) then drawMinimap() end
 end
 
 local function onView(c, px, py, radius, facing, square)
@@ -1099,10 +1221,12 @@ local function command(msg)
 end
 ns.RegisterCommand("spawns", command, L["Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)"])
 
--- For the tests and /polestar spawns: what is marked now (ids: the quests, in the legend's order).
+-- For the tests and /polestar spawns: what is marked now (ids: the quests, in the legend's order; patrols: the
+-- step's mobs' patrol lines; lines, mmLines: the strokes painted for them on the world map and the minimap).
 function MobMarkers.State()
 	local spawns, ids = 0, {}
 	for _, list in pairs(world) do spawns = spawns + #list end
 	for i, q in ipairs(quests) do ids[i] = q.id end
-	return { quests = #quests, ids = ids, spawns = spawns, drawn = placed, minimap = mmPlaced }
+	return { quests = #quests, ids = ids, spawns = spawns, drawn = placed, minimap = mmPlaced, patrols = #patrols,
+		lines = lineStrokes and lineStrokes.n or 0, mmLines = mmLineStrokes and mmLineStrokes.n or 0 }
 end

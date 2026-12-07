@@ -1045,6 +1045,61 @@ function questScene(roots, script, place, files = QUEST_FILES) {
 	// `before` is read when the panel runs, so the database is only built for these scenes.
 	return { roots, stubs: QUEST_STUBS, files, get before() { return questWorld(place); }, script };
 }
+// Patrol lines (Maps/MobMarkers.lua, the Codex's NPC paths): Steelsnap in Thousand Needles
+// (tests/fixtures/codex/patrol-lines.json: his spawn and the loop he walks, as the Codex carries
+// it), the guide's step after his rib, the player on the loop's west side. With POLESTAR_CLIENT_ART
+// the world map shows the zone's own painting under the markers.
+const NEEDLES = {
+	map: 1441, name: 'Thousand Needles', frame: 'c = 1, left = -433.333, right = -4833.333, top = -3966.667, bottom = -6900', player: { x: 12.4, y: 24.9 },
+};
+const NEEDLES_TILES = [8096374, 8096378, 8096379, 8096380, 8096381, 8096382, 8096383, 8096384, 8096385, 8096375, 8096376, 8096377];
+// The world map zoomed in ZOOM times on the loop, as the game's map zooms: the canvas grows under the
+// frame, the markers and lines keep their size on screen.
+const PATROL_ZOOM = 4, PATROL_AT = { x: 15, y: 25 };
+const PATROL = `local w = stub.world
+Polestar.RegisterMapFrames({ era = { [1441] = { ${NEEDLES.frame} } } })
+local canvas, Z = WorldMapFrame:GetCanvas(), ${PATROL_ZOOM}
+local k = ${MAP_W} / 1002 * Z
+canvas:SetSize(${MAP_W} * Z, ${MAP_H} * Z)
+WorldMapFrame:SetClipsChildren(true)
+canvas:ClearAllPoints()
+canvas:SetPoint("TOPLEFT", WorldMapFrame, "TOPLEFT", ${MAP_W / 2} - ${PATROL_AT.x / 100 * MAP_W} * Z, -(${MAP_H / 2} - ${PATROL_AT.y / 100 * MAP_H} * Z))
+for _, f in ipairs({ canvas:GetChildren() }) do
+	if f:GetFrameLevel() == 100 then f:SetPoint("CENTER", canvas, "TOPLEFT", ${NEEDLES.player.x / 100 * MAP_W} * Z, -${NEEDLES.player.y / 100 * MAP_H} * Z) end
+end
+for i, fid in ipairs({ ${NEEDLES_TILES.join(', ')} }) do
+	local t = canvas:CreateTexture(nil, "BACKGROUND", nil, 1)
+	t:SetTexture(fid); t:SetSize(256 * k, 256 * k)
+	t:SetPoint("TOPLEFT", canvas, "TOPLEFT", ((i - 1) % 4) * 256 * k, -math.floor((i - 1) / 4) * 256 * k)
+end
+w.setLevel(30)
+w.titles[1131] = "Steelsnap"
+w.accept(1131, { { text = "Steelsnap's Rib: 0/1", type = "item", required = 1 } })
+stub.advance(0.3)
+Polestar.RegisterPack({ addon = "Polestar_Preview", id = "preview", format = 1, title = "Preview", author = "Polestar", version = "1", license = "GPL-3.0-only" })
+Polestar.RegisterGuide({ id = "preview/patrol", pack = "preview", title = "Thousand Needles", faction = "Horde", minLevel = 28, maxLevel = 31, zone = 1441, steps = {
+	{ title = "Steelsnap", goals = {
+		{ t = "collect", quest = 1131, title = "Steelsnap", item = 5837, itemName = "Steelsnap's Rib", count = 1, oi = 1, map = 1441, x = 15, y = 31.6, f = "e", from = "Steelsnap", fromKind = "npc", fromId = 4548 },
+	} },
+} })
+Polestar.Engine.SetGuide("preview/patrol")
+Polestar.Codex.Load()
+stub.advance(0.5)
+WorldMapFrame:Show()
+stub.advance(0.5)`;
+let patrolPack;
+function patrolScene(root, skin) {
+	return {
+		roots: [root],
+		stubs: QUEST_STUBS,
+		files: [...QUEST_FILES, 'Lookup/Codex.lua', 'Maps/Maps.xml'],
+		get before() {
+			if (!patrolPack) patrolPack = writeCodexPack(JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'codex', 'patrol-lines.json'), 'utf8')));
+			return `${patrolPack.stubLua}\n${questWorld(NEEDLES)}`;
+		},
+		script: `${INSTALLED_SKINS}; Polestar.Set("ui.skin", "${skin}")\n${PATROL}`,
+	};
+}
 // The route line on the minimap (Maps/RouteLines.lua) beside a herbalist's
 // tracking: the game draws its blips into the minimap's own picture, under
 // every frame on it, so here they are textures of the minimap itself.
@@ -2769,6 +2824,16 @@ Polestar.UI.Picker.SetCategory("Leveling"); Polestar.UI.Picker.Select("forever/h
 		],
 	},
 	{
+		file: 'patrol-lines.svg',
+		title: "Patrol lines: Steelsnap's walk in Thousand Needles, the guide's step after his rib. On the world map his spawn marker and, faint and dashed in its colour, the loop he walks south-west of it; on the minimap the part of the loop around the player. Then both in the Blizzard skin",
+		panels: [
+			patrolScene('WorldMapFrame', 'polestar'),
+			patrolScene('Minimap', 'polestar'),
+			patrolScene('WorldMapFrame', 'blizzard'),
+			patrolScene('Minimap', 'blizzard'),
+		],
+	},
+	{
 		file: 'nav-points.svg',
 		title: "Exact points (#1944): the Barrens' Vrang's Game, the arrow on a Sprung Trap after two were checked. Every trap the data knows is a mark of its own on the world map and on the minimap, the checked ones faintest, the lone trap far south fainter as another place they spawn; no region is shaded. The minimap again in the Halo and Hearth skins",
 		panels: [
@@ -3053,6 +3118,8 @@ function cleanupPacks() {
 	raresPack = null;
 	if (freePack) freePack.cleanup();
 	freePack = null;
+	if (patrolPack) patrolPack.cleanup();
+	patrolPack = null;
 }
 
 async function run(argv) {

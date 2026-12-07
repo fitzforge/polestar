@@ -2,8 +2,9 @@
 //! which quests' mobs and objects it marks (the log's open quests, only the current guide step's with "Only the
 //! current step's quests" on, the whole log with no guide), that a finished objective's mobs drop off, that hiding the
 //! guide hides the markers and legend, the minimap inside its rim, objects with the pickup bag, the setting on for a
-//! new install and off for a profile from before, and that off nothing is built or runs. Runs Core, Theme, Nav, the
-//! Codex reader and Maps over stub_world.lua with tests/fixtures/codex/spawn-markers.json.
+//! new install and off for a profile from before, that off nothing is built or runs, and the patrol lines of the
+//! step's mobs and escorts with the arrow to their nearest point. Runs Core, Theme, Nav, the Codex reader and Maps
+//! over stub_world.lua with tests/fixtures/codex/spawn-markers.json (patrol-lines.json for the lines).
 
 use forge_addontest::codex::{fixture, write_codex_pack, CodexOpts, CodexPack};
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -334,4 +335,77 @@ fn markers_made_in_combat_set_the_right_button_passthrough_only_once_combat_ends
 		emit({ made > 0 and made == set, blocked })"#);
 	assert_eq!(out[0], json!([true, true, 0]), "markers drawn in combat, waiting, no restricted call: {out:?}");
 	assert_eq!(out[1], json!([true, 0]), "every marker lets the right button through after combat: {out:?}");
+}
+
+// Patrol lines (the Codex's NPC paths, tests/fixtures/codex/patrol-lines.json): Steelsnap walks a loop south-west of
+// his spawn in Thousand Needles; Pao'ka Swiftmountain leads Homeward Bound's escort west of his. The guide's step
+// after Steelsnap's rib draws his loop on the world map and the minimap, the escort's step Pao'ka's route; the arrow
+// leads to the loop's point nearest the player and keeps it until another is 40 yd nearer. A Tauren: the quests
+// are the Horde's.
+const NEEDLES: &str = r#"
+local w = stub.world
+w.addMap(1441, { name = "Thousand Needles", c = 1, left = -433.333, right = -4833.333, top = -3966.667, bottom = -6900 })
+Polestar.RegisterMapFrames({ era = { [1441] = { c = 1, left = -433.333, right = -4833.333, top = -3966.667, bottom = -6900 } } })
+w.moveTo(1441, 12.4, 24.9)
+w.setLevel(30)
+w.accept(1131, { { text = "Steelsnap's Rib: 0/1", type = "item", required = 1 } })
+w.accept(4770, { { text = "Escort Pao'ka Swiftmountain to safety", type = "event", required = 1 } })
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Polestar", version = "1", license = "GPL-3.0-only" })
+Polestar.RegisterGuide({ id = "test/needles", pack = "test", title = "Thousand Needles", faction = "Horde", minLevel = 28, maxLevel = 31, zone = 1441, steps = {
+	{ title = "Steelsnap", goals = {
+		{ t = "collect", quest = 1131, title = "Steelsnap", item = 5837, itemName = "Steelsnap's Rib", count = 1, oi = 1, map = 1441, x = 17.8, y = 19.8, f = "e", from = "Steelsnap", fromKind = "npc", fromId = 4548 },
+	} },
+	{ title = "Homeward Bound", goals = {
+		{ t = "complete", quest = 4770, title = "Homeward Bound", escort = true, map = 1441, x = 17.8, y = 40.6 },
+	} },
+	{ title = "Elsewhere", goals = { { t = "goto", map = 1441, x = 60, y = 60 } } },
+} })
+Polestar.Codex.Load()
+Polestar.Engine.SetGuide("test/needles")
+stub.advance(0.5)
+local M = Polestar.MobMarkers
+stub.worldMapID = 1441
+WorldMapFrame:GetCanvas():SetSize(1000, 700)
+WorldMapFrame:Show()
+stub.advance(0.5)
+"#;
+
+fn run_needles(script: &str) -> Vec<Value> {
+	let p = write_codex_pack(&fixture("patrol-lines.json"), &CodexOpts::default());
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{}\nlocal w = stub.world\nw.race, w.raceName, w.raceID, w.faction = \"Tauren\", \"Tauren\", 6, \"Horde\"", p.stub_lua),
+		addons: vec![Addon::files("Polestar", &FILES)],
+		saved: Vec::new(),
+		login: true,
+		script: format!("{NEEDLES}\n{script}"),
+	})
+}
+
+#[test]
+fn a_step_after_a_mob_that_walks_a_line_or_on_an_escort_draws_the_line_on_both_maps_and_the_next_step_takes_it_away() {
+	let out = run_needles(
+		r#"
+		local function lines() stub.advance(0.5); local s = M.State(); return { s.patrols, s.lines > 0, s.mmLines > 0 } end
+		emit(lines())
+		Polestar.Engine.Skip()
+		stub.world.moveTo(1441, 14.5, 37) -- beside Pao'ka's route, for the minimap
+		emit(lines())
+		Polestar.Engine.Skip()
+		emit(lines())"#,
+	);
+	assert_eq!(out, vec![json!([1, true, true]), json!([1, true, true]), json!([0, false, false])], "{out:?}");
+}
+
+#[test]
+fn the_arrow_leads_to_the_loops_point_nearest_the_player_and_holds_it_until_another_is_40_yd_nearer() {
+	let out = run_needles(
+		r#"
+		local E = Polestar.Engine
+		local function aim() E.AimGoal(1, 1); stub.advance(0.6); local p = E.GetWaypoint(); return p and { p.x, p.y } or false end
+		emit(aim()) -- the loop's west side, 42 yd off
+		stub.world.moveTo(1441, 12.8, 25.6); emit(aim()) -- a few yards on: (13.1, 26.5) is nearer, by less than 40 yd
+		stub.world.moveTo(1441, 17.5, 19.9); emit(aim()) -- at his spawn: its point"#,
+	);
+	assert_eq!(out, vec![json!([11.5, 24.4]), json!([11.5, 24.4]), json!([17.7, 19.6])], "{out:?}");
 }
