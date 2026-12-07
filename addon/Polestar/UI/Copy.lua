@@ -65,23 +65,46 @@ local function build()
 	if ns.Gamepad and ns.Gamepad.Register then ns.Gamepad.Register(F, {}) end
 end
 
--- The box is made for the number of lines it holds.
-local function box(lines)
-	local cur = rawget(F, "Box")
-	if cur and cur.psLines == lines then return cur end
-	if cur then cur:Hide() end
-	F.boxes = F.boxes or {}
-	local b = F.boxes[lines]
+-- One line (a link): a box of one line, which scrolls sideways. F.Box is
+-- the box showing, this one or the scrolled one.
+local function single()
+	local b = rawget(F, "Single")
 	if not b then
-		b = W.CopyBox(F, { lines = lines })
-		b.psLines = lines
+		b = W.CopyBox(F, { lines = 1 })
 		b:SetWidth(WIDTH - PAD * 2)
 		-- Escape in the box closes the window (the text is copied by then).
 		b:SetScript("OnEscapePressed", function() F:Hide() end)
-		F.boxes[lines] = b
+		F.Single = b
 	end
-	F.Box = b
-	b:Show()
+	return b
+end
+
+-- More lines (a perf report, the login times): a box as tall as its text
+-- wraps to, measured in its font at its inner width, in a well that shows
+-- at most VIEW_MAX of it and scrolls the rest, as the report window's box
+-- (UI/Report.lua). It was a box of one row per line break, which a long
+-- line's wrapped rows ran out of, past the window's edge.
+local VIEW_MAX = 300
+local function scrolled()
+	local b = rawget(F, "Long")
+	if b then return b end
+	F.Well = CreateFrame("Frame", nil, F)
+	F.Well:SetWidth(WIDTH - PAD * 2)
+	F.Scroll = W.Scroll(F.Well)
+	F.Scroll:SetAllPoints(F.Well)
+	b = W.ScrollChild(F.Scroll, W.CopyBox(F.Scroll, { lines = 2, well = F.Well }))
+	b:SetWidth(WIDTH - PAD * 2)
+	b:SetScript("OnEscapePressed", function() F:Hide() end)
+	F.Well:EnableMouse(true)
+	F.Well:SetScript("OnMouseUp", function() W.SelectCopy(b) end)
+	-- Hidden, never alpha 0 (UI/Report.lua's measure, #1753).
+	F.Measure = W.Text(F, "label", "text")
+	F.Measure:SetWidth(WIDTH - PAD * 2 - 20)
+	F.Measure:SetJustifyH("LEFT")
+	F.Measure:SetWordWrap(true)
+	F.Measure:SetNonSpaceWrap(true)
+	F.Measure:Hide()
+	F.Long = b
 	return b
 end
 
@@ -104,11 +127,30 @@ function UI.ShowCopy(title, text, opts)
 		F.Title:SetPoint("LEFT", F.Head, "LEFT", PAD, 0)
 	end
 	F.Hint:SetText(opts.hint or L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."])
-	local b = box(lines)
-	b:ClearAllPoints()
-	b:SetPoint("TOPLEFT", F.Hint, "BOTTOMLEFT", 0, -10)
+	local b, shown
+	if lines == 1 then
+		b = single()
+		if rawget(F, "Well") then F.Well:Hide() end
+		shown = b
+	else
+		b = scrolled()
+		if rawget(F, "Single") then F.Single:Hide() end
+		F.Measure:SetText(text)
+		local content = math.floor(math.max(F.Measure:GetStringHeight(), lines * 16) + 16 + 0.5)
+		local view = math.min(content, VIEW_MAX)
+		b:SetHeight(content)
+		F.Well:SetHeight(view)
+		W.SetScrollContent(F.Scroll, content, view)
+		shown = F.Well
+	end
+	shown:ClearAllPoints()
+	shown:SetPoint("TOPLEFT", F.Hint, "BOTTOMLEFT", 0, -10)
+	shown:Show()
+	b:Show()
+	F.Box = b
 	W.SetCopyText(b, text)
-	F:SetHeight(HEAD_H + 12 + F.Hint:GetStringHeight() + 10 + b:GetHeight() + PAD)
+	if shown == F.Well then W.ScrollTo(F.Scroll, 0) end
+	F:SetHeight(HEAD_H + 12 + F.Hint:GetStringHeight() + 10 + shown:GetHeight() + PAD)
 	F:Show()
 	F:Raise()
 	W.SelectCopy(b)

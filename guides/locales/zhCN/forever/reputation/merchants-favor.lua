@@ -326,7 +326,6 @@ return {
 	-- Step 51: Hand in the Notarized Shipping Container · Marcy Baker, Three Corners, Redridge
 	-- {item:262917} Notarized Shipping Container · {npc:256390} Marcy Baker · {area:1002} Three Corners
 	["Hand in the {item:262917} · {npc:256390}, {area:1002}, Redridge"] = "交还{item:262917} · {npc:256390}，赤脊山，{area:1002}",
-	-- was: ["{quest:93862}: 50 reputation"] = "{quest:93862}：50 点声望"
 	["50 reputation."] = "奖励 50 点声望。",
 
 	-- Step 52: Hand in the Notarized Shipping Container · Dokimi, outside the Crossroads, The Barrens
