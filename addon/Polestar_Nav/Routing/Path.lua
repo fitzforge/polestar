@@ -1025,7 +1025,12 @@ end
 -- joined to the world only far away). A start there hid the street, and the walk to Westfall went 19,225 yd for a
 -- 3,465-yd walk (#1890). Returns each surface's connection, the entrance costs merged by minimum, per entrance the
 -- surface it came from, and the merged costs' yards.
--- The surfaces a point starts from (connectPoint, and run's walk inside one cluster).
+-- The surfaces a point starts from (connectPoint, and run's walk inside one cluster). A point with a height starts
+-- from its node and every other surface of the node's cell at the node's own height (within TIE yd): the maps can
+-- stack two floors at one height in a cell, and snap takes the first, which may be a few nodes joined to nothing
+-- (Killium Bouldertoe's stable in Aerie Peak: a 4-node floor over the 5,611-node town floor at 122 yd, so no walk
+-- reached him); the search keeps the cheapest.
+local TIE = .5
 local function surfaces(st, k, node, h, floors)
 	local nodes = { node }
 	if not h then
@@ -1089,6 +1094,21 @@ local function surfaces(st, k, node, h, floors)
 		end
 		if #nodes == 0 then
 			nodes[1] = node
+		end
+	else
+		local cl = grid(st, k)
+		local z, cell = zOf(cl, node), cellOf(st, k, node)
+		local function tie(n)
+			if n ~= node and abs(zOf(cl, n) - z) <= TIE then
+				nodes[#nodes + 1] = n
+			end
+		end
+		if byte(cl.kind, cell + 1) >= KINDS then
+			tie(cell)
+		end
+		local n, count = floorsOf(cl, cell)
+		for f = n or 0, (n or 0) + count - 1 do
+			tie(f)
 		end
 	end
 	return nodes
