@@ -1,6 +1,6 @@
 'use strict';
 // Every skin on the surfaces a skin has to carry: the guide window on a
-// step, a heads-up card over it (a class quest's, else a dungeon's), a toast
+// step, a heads-up card over it (a dungeon's, else a plain one), a toast
 // (the rare alert), the waypoint arrow, the world map's route and step pins,
 // and the settings window on its Theme page. A Tauren Hunter
 // at 18 on the shipped Barrens guide, played 40 steps (to the coast south of
@@ -87,15 +87,17 @@ stub.advance(0.5)
 Polestar.UI.GuideFrame.Layout()
 stub.advance(0.5)`;
 }
-// The cards: a class quest's heads-up (UI/ClassToast.lua) over the guide
-// window, else the dungeon heads-up (UI/DungeonToast.lua).
+// The cards: the dungeon heads-up (UI/DungeonToast.lua) over the guide window,
+// else a plain heads-up card (UI/ClassToast.lua) with a line and an action.
 const CARDS = `local CT, DT = Polestar.UI.ClassToast, Polestar.UI.DungeonToast
 local shown = false
-local q = CT and CT.Candidates and CT.Candidates(stub.world.level, "any")
-if q and q[1] then shown = CT.Show(q[1]) end
-if not shown and DT and DT.Candidates then
+if DT and DT.Candidates then
 	local c = DT.Candidates(stub.world.level, "any")
 	if c[1] then shown = DT.Show(c[1]) end
+end
+if not shown and CT and CT.ShowCard then
+	shown = CT.ShowCard({ head = "LEVEL " .. stub.world.level, title = "A heads-up card", giver = "Its lines and buttons in this look.",
+		act = { label = "Go", run = function() end } })
 end
 assert(shown, "no card to show")
 stub.advance(1)

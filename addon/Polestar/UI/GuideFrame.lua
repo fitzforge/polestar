@@ -2273,39 +2273,11 @@ GF.Part(function(GF)
 		return lk.id
 	end
 
-	-- The tab a class guide was opened from by the class quest heads-up
-	-- (UI/ClassToast.lua, CharState().classReturn), while that guide is still
-	-- open in another tab. -> { id, title, tab } | nil
-	function GF.ClassReturn(id)
-		local E = Engine()
-		local st = ns.CharState()
-		local from = st.classReturn and st.classReturn[id]
-		if not (from and E and E.GetTabs) then return nil end
-		local list = E.GetTabs()
-		for i, t in ipairs(list or {}) do
-			if t.guideId == from then return { id = from, title = t.title or from, tab = i } end
-		end
-		return nil
-	end
-
-	-- Close the finished class guide's tab and show the guide it came from.
-	function GF.CloseAndReturn(id)
-		local E = Engine()
-		local back = GF.ClassReturn(id)
-		if not (back and E and E.GetTabs and E.CloseTab) then return end
-		local list, active = E.GetTabs()
-		local mine = list and list[active] and list[active].guideId == id and active
-		ns.CharState().classReturn[id] = nil
-		if mine then E.CloseTab(mine, true) end
-		if E.SetGuide then E.SetGuide(back.id) end
-	end
-
 	-- A guide that is no leveling guide (a class, item or profession guide)
 	-- waiting at a `level` goal LEVEL_BACK levels or more above the character
 	-- (Brutal Armor's level 29 hold after Ruga's Bulwark at 21) leaves
 	-- nothing to do in it until then: the grind lines point back to leveling.
-	-- Where: the tab the class quest heads-up opened it from (GF.ClassReturn),
-	-- else the first open tab with a leveling guide, else the leveling guide
+	-- Where: the first open tab with a leveling guide, else the leveling guide
 	-- for the character now (Engine.StartingGuide), for a new tab.
 	-- -> { id, title, open (whether it is open in a tab) } | nil
 	local LEVEL_BACK = 2
@@ -2315,8 +2287,6 @@ GF.Part(function(GF)
 		local want = goal and goal.t == "level" and tonumber(goal.level)
 		local lv = (ns.Compat.GetPlayerInfo() or {}).level
 		if not (want and lv and want - lv >= LEVEL_BACK and guide and not levelingGuide(guide) and E and E.GetTabs and G and G.Get) then return nil end
-		local back = GF.ClassReturn(guide.id)
-		if back then return { id = back.id, title = back.title, open = true } end
 		for _, t in ipairs(E.GetTabs() or {}) do
 			local g = t.guideId ~= guide.id and G.Get(t.guideId)
 			if levelingGuide(g) then return { id = g.id, title = t.title or g.title or g.id, open = true } end
@@ -2575,19 +2545,8 @@ GF.Part(function(GF)
 			local nextGuide = nextId and G and G.Get and G.Get(nextId)
 			local choiceFrom = guide and E.PendingRouteChoice and E.PendingRouteChoice()
 			local afterRun = not choiceFrom and pickupKey(guide)
-			-- A class guide opened from the class quest heads-up (UI/ClassToast.lua)
-			-- in a tab of its own: close it and go back to the guide it came from.
-			local back = guide and not choiceFrom and not afterRun and GF.ClassReturn(guide.id)
 			empty.Title:SetText(L["Guide complete"])
-			if back then
-				empty.Text:SetText(string.format(L["Your class quest is done. Back to %s."], "|c" .. Theme.Hex("text") .. back.title .. "|r"))
-				W.SetButtonText(empty.Primary, L["Close and return"])
-				empty.Primary.psAction = function() GF.CloseAndReturn(guide.id) end
-				empty.Primary:Show()
-				W.SetButtonText(empty.Secondary, L["Browse guides"])
-				empty.Secondary.psAction = function() UI.ShowPicker() end
-				empty.Secondary:Show()
-			elseif choiceFrom then
+			if choiceFrom then
 				-- Several zones to continue in: the player picks (UI.RouteChoice).
 				empty.Text:SetText(L["Choose where to level next."])
 				W.SetButtonText(empty.Primary, L["Choose your path"])

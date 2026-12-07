@@ -95,7 +95,9 @@ emit(out)
 		"stub.world.race, stub.world.raceName, stub.world.class, stub.world.className, stub.world.faction = \
 		 'Tauren', 'Tauren', 'HUNTER', 'Hunter', 'Horde'\nstub.world.level = 18\n{before}"
 	);
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, script, ..Default::default() }).remove(0)
+	// A character who has had Install: it neither opens over the skins' surfaces nor holds a heads-up card back.
+	let saved = vec![("Polestar".into(), "PolestarCharDB = { schema = 1, welcomeSeen = 1 }".into())];
+	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, saved, script }).remove(0)
 }
 
 fn loads_and_paints(out: &Value, skin: &str, variants: &[&str]) {
@@ -318,8 +320,8 @@ out.back = at(1411, "Durotar")
 -- A heads-up card over the guide window: its card hook's small rose at the foot, none of the window's in the
 -- corner (under the card's badge and close box).
 local CT = Polestar.UI.ClassToast
-local q = CT.Candidates(stub.world.level, "any")
-out.card = q[1] and CT.Show(q[1]) and true or false
+out.card = CT.ShowCard({ head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up",
+	icon = "Interface\\Icons\\INV_Misc_QuestionMark", iconColor = "dungeon", act = { label = "Pick up the quests" }, quiet = true }) and true or false
 stub.advance(1)
 local own = T.SkinKit.store(PolestarClassToast)
 local foot = own.overlay and T.SkinKit.store(own.overlay).rose

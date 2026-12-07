@@ -2,8 +2,8 @@
 // The guide window's height (ui.heightMode, ui.maxHeight): "fit" (the default)
 // follows the step up to the height; "fixed" is always the height, like any
 // resizable window; "auto" grows into all the free room on screen (under its
-// top edge; with Grow upward, over its bottom edge) less a margin and the class
-// quest card. The grip on the moving edge and the Options row (a slider with a
+// top edge; with Grow upward, over its bottom edge) less a margin and the
+// heads-up card. The grip on the moving edge and the Options row (a slider with a
 // number field) set the height. Against the real Core + Theme + UI manifests
 // and the fake Engine (tests/lua/stub_ui.lua).
 const { test } = require('node:test');
@@ -15,6 +15,10 @@ uistub.install()
 stub.login()
 local GF = Polestar.UI.GuideFrame
 local CT = Polestar.UI.ClassToast
+-- A heads-up as the dungeon one says it (UI/DungeonToast.lua).
+local CARD = { head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up · Orgrimmar",
+	icon = "Interface\\\\Icons\\\\INV_Misc_QuestionMark", iconColor = "dungeon", titleColor = "text",
+	act = { label = "Pick up the quests", run = function() end }, quiet = true }
 local F = PolestarGuideFrame
 GetSpellTexture = function(id) return "Interface\\\\Icons\\\\spell-" .. id end
 Polestar.Compat.GetMapName = function(id) return ({ [1411] = "Durotar", [1454] = "Orgrimmar" })[id] end
@@ -133,13 +137,13 @@ test('Automatic with Grow upward: the room is the one over the pinned bottom edg
 	assert.equal(c.cap, 1080 - 200 - 24);
 });
 
-test('Automatic: the class card still comes off the room', () => {
+test('Automatic: the heads-up card still comes off the room', () => {
 	const [before, shown, gone] = run(`
 		${TOP}
 		Polestar.Set("ui.maxHeight", 0.9)
 		Polestar.Set("ui.heightMode", "auto")
 		emit({ h = F:GetHeight(), cap = GF.CapHeight() })
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		local _, _, _, _, y = CT.frame:GetPoint(1)
 		emit({ h = F:GetHeight(), cap = GF.CapHeight(), card = CT.frame:GetHeight(), y = math.abs(y) })
@@ -321,13 +325,13 @@ test('Fixed never runs off the bottom of the screen: capped by the room under it
 	assert.ok(c.h <= c.cap, JSON.stringify(c));
 });
 
-test('with the class quest card up, the line shows the height the window can reach: the cap less the card', () => {
+test('with the heads-up card up, the line shows the height the window can reach: the cap less the card', () => {
 	const [c] = run(`${DRAG}
 		Polestar.Set("ui.heightMode", "fixed")
 		short()
 		-- Room for the card under the window, which stands at the top of the screen.
 		F.GetBottom = function(self) return self:GetTop() - self:GetHeight() end
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		drag(500, 600, 500, 500)
 		local _, _, _, _, y = GF.limitLine:GetPoint(1)

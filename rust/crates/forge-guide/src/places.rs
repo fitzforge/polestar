@@ -231,18 +231,24 @@ pub fn goal_node(data: &Data, goal: &V, sides: &V) -> V {
 }
 
 /// The one learnable taxi node whose name or town is `location` and that serves every faction in `sides`, or Null.
+/// With none, the one whose town starts with it as whole words: imported guides write "Chillwind" for "Chillwind
+/// Camp, Western Plaguelands".
 fn named_node(nodes: &[V], location: &str, sides: &V) -> V {
 	let want = location.trim().to_lowercase();
 	let mask = sides.items().iter().fold(0, |m, s| m | side_mask(s));
-	let named: Vec<&V> = nodes
+	let usable: Vec<&V> = nodes.iter().filter(|n| learnable(n) && (to_int32(&n.get("faction")) & mask) == mask).collect();
+	let named: Vec<&V> = usable
 		.iter()
+		.copied()
 		.filter(|n| {
 			let full = n.get("name").to_js_string().to_lowercase();
-			learnable(n) && (full == want || town(&V::str(&full)) == want) && (to_int32(&n.get("faction")) & mask) == mask
+			full == want || town(&V::str(&full)) == want
 		})
 		.collect();
-	if named.len() == 1 {
-		named[0].clone()
+	let words = format!("{want} ");
+	let pick = if named.is_empty() { usable.iter().copied().filter(|n| town(&V::str(&n.get("name").to_js_string().to_lowercase())).starts_with(&words)).collect() } else { named };
+	if pick.len() == 1 {
+		pick[0].clone()
 	} else {
 		V::Null
 	}

@@ -29,16 +29,22 @@
 --   Hearthstone slot of the button set (QoL/Buttons.lua, its own switch)
 --   offering the same cast does not take it away: both cast.
 --
---   Skip a leg: right-click the arrow (its travel button too), or
---   /polestar skipleg. A Hearthstone, teleport, flight, ride or portal leg
---   ("Skip this leg") is left out and the rest of this trip planned without
---   it; a walk or lift step ("Mark this leg done") is marked done and the
---   arrow moves on (Nav.travel.SkipLeg, Nav.travel.SkipReplans). The route
---   is planned from where you stand, so a leg marked done before you are
---   past it comes back. While the arrow is on a point of your own (picked
---   on the map, a "Guide me" or "Show me"), the same menu has "Back to the
---   guide" (Nav.BackToGuide): that point lets go, and its journey with it
---   (#1686).
+--   Arrow menu: right-click the arrow (its travel button too), or
+--   /polestar skipleg to skip a travel leg directly. On a multi-leg route, a
+--   Hearthstone, teleport, flight, ride or portal leg ("Skip this leg") is
+--   left out and the rest of this trip planned without it; a walk or lift step
+--   ("Mark this leg done") is marked done and the arrow moves on
+--   (Nav.travel.SkipLeg, Nav.travel.SkipReplans). The route is planned from
+--   where you stand, so a leg marked done before you are past it comes back.
+--   On a multi-spot area objective, the menu offers "Next spot" (Nav.NextSpot).
+--   While the arrow is on a point of your own (picked on the map, a "Guide me"
+--   or "Show me"), it offers "Back to the guide" (Nav.BackToGuide, #1686), and
+--   for any non-held waypoint it offers "Clear waypoint" (Nav.ClearTarget). It
+--   also gives quick access to Nearby services (Nav.nearby.ShowMenu), route
+--   style (nav.routeStyle), route lines (nav.routeLines), arrival sound
+--   (nav.arrivalSound), locking (ui.lockHud), hiding (Nav.ToggleArrow),
+--   resetting the arrow's position (Nav.ResetArrowPosition), and opening the
+--   Arrow settings page.
 
 local ADDON, ns = ...
 local Nav = ns.Nav
@@ -269,14 +275,21 @@ local function paint()
 	if duration and duration > 1.5 then button.Cooldown:SetCooldown(start, duration) else button.Cooldown:Clear() end
 end
 
-local function openMenu(anchor)
-	local items = Prompts.MenuItems()
-	if not items then return end
+local MENU_OPTS = { point = "TOP", relPoint = "BOTTOM", x = 0, y = -4, short = true }
+local SUBMENU_OPTS = { point = "TOP", relPoint = "BOTTOM", x = 0, y = -4 }
+
+local function openMenu(anchor, keepOpen)
 	local W = ns.Widgets
+	if not keepOpen and W and W.MenuShown and W.MenuShown(anchor) then return W.HideMenu() end
+	local items = Prompts.MenuItems(anchor)
+	if not items then return end
+	if GameTooltip and GameTooltip:GetOwner() == anchor then GameTooltip:Hide() end
 	if W and W.ShowMenu then
-		W.ShowMenu(anchor, items, { point = "TOP", relPoint = "BOTTOM", x = 0, y = -4 })
-	else
-		items[1].onClick(items[1])
+		W.ShowMenu(anchor, items, MENU_OPTS)
+	elseif Prompts.CanSkip() then
+		Prompts.SkipLeg()
+	elseif Nav.IsOverride() then
+		Nav.BackToGuide()
 	end
 end
 Prompts.OpenMenu = openMenu
@@ -515,23 +528,136 @@ local function skip() Prompts.SkipLeg() end
 -- Whether the current leg can be skipped (the journey panel words its tip by it).
 function Prompts.CanSkip() return skippable() ~= nil end
 
--- The menu's rows: the current leg's skip, then "Back to the guide" while
--- the arrow is on a point of your own; nil when there is neither.
-function Prompts.MenuItems()
+local ROUTE_STYLES = {
+	{ value = "fastest", label = L["Fastest"], tip = L["The shortest walk, over hills and across fields."] },
+	{ value = "balanced", label = L["Balanced"], tip = L["Roads that aren't much longer, and round hills."] },
+	{ value = "roads", label = L["Roads"], tip = L["Stays on roads even when they're longer; the safest way, not the quickest."] },
+}
+
+local function openRouteStyle(anchor)
+	local W = ns.Widgets
+	if not (W and W.ShowMenu and anchor) then return end
+	local cur = ns.Get("nav.routeStyle") or "balanced"
+	local items = {
+		{ text = L["Back"], icon = "chevron-left", onClick = function() openMenu(anchor, true) end },
+		{ separator = true },
+	}
+	for _, s in ipairs(ROUTE_STYLES) do
+		local value = s.value
+		items[#items + 1] = {
+			text = s.label,
+			checked = cur == value,
+			tip = s.tip,
+			onClick = function() ns.Set("nav.routeStyle", value) end,
+		}
+	end
+	W.ShowMenu(anchor, items, MENU_OPTS)
+end
+
+-- The arrow's right-click menu: contextual waypoint actions (skip leg, next
+-- spot, back to the guide, clear waypoint), Nearby services, route & sound
+-- toggles, arrow controls (lock, hide, reset position), and Arrow settings.
+function Prompts.MenuItems(anchor)
 	local items = {}
+	local function add(it) items[#items + 1] = it end
+	local function group()
+		if #items > 0 and not items[#items].separator then add({ separator = true }) end
+	end
+
 	local leg = skippable()
 	if leg then
 		local T = Nav.travel
 		if T.SkipReplans and T.SkipReplans(leg) then
-			items[1] = { text = L["Skip this leg"], tip = L["Plans the rest of this trip without it."], onClick = skip }
+			add({ text = L["Skip this leg"], icon = "skip", tip = L["Plans the rest of this trip without it."], onClick = skip })
 		else
-			items[1] = { text = L["Mark this leg done"], tip = L["The arrow moves on to the next leg."], onClick = skip }
+			add({ text = L["Mark this leg done"], icon = "check", tip = L["The arrow moves on to the next leg."], onClick = skip })
 		end
 	end
-	if Nav.IsOverride() then
-		items[#items + 1] = { text = L["Back to the guide"], icon = "chevron-left", onClick = function() Nav.BackToGuide() end }
+	local target = Nav.GetTarget and Nav.GetTarget()
+	if target and target.spots then
+		add({ text = L["Next spot"], icon = "chevron-right", onClick = function() Nav.NextSpot() end })
 	end
-	return items[1] and items or nil
+	if Nav.IsOverride() then
+		add({ text = L["Back to the guide"], icon = "chevron-left", onClick = function() Nav.BackToGuide() end })
+	end
+	-- Only a waypoint of your own: the guide's goal comes back with the next update anyway.
+	if target and Nav.IsOverride() and not (Nav.IsHeld and Nav.IsHeld()) then
+		add({ text = L["Clear waypoint"], icon = "cross", onClick = function() Nav.ClearTarget() end })
+	end
+
+	local owner = anchor or (Nav.arrow and Nav.arrow.frame)
+	local Nearby = Nav.nearby
+	if Nearby and Nearby.ShowMenu then
+		group()
+		add({ text = L["Nearby services"] .. "  \226\128\186", icon = "icon-goto", onClick = function()
+			Nearby.ShowMenu(owner, { onBack = function() openMenu(owner, true) end, menuOpts = SUBMENU_OPTS })
+		end })
+	end
+
+	group()
+	if ns.GetDefault and ns.GetDefault("nav.routeStyle") ~= nil then
+		add({ text = L["Route style"] .. "  \226\128\186", icon = "icon-explore", onClick = function() openRouteStyle(owner) end })
+	end
+	if ns.GetDefault and ns.GetDefault("nav.routeLines") ~= nil then
+		add({
+			text = L["Route lines"],
+			icon = "layers",
+			checked = ns.Get("nav.routeLines") and true or false,
+			tip = L["The way to the goal on the world map and the minimap."],
+			onClick = function() ns.Set("nav.routeLines", not ns.Get("nav.routeLines")) end,
+		})
+	end
+	add({
+		text = L["Arrival sound"],
+		icon = "speaker",
+		checked = ns.Get("nav.arrivalSound") and true or false,
+		onClick = function() ns.Set("nav.arrivalSound", not ns.Get("nav.arrivalSound")) end,
+	})
+
+	group()
+	add({
+		text = L["Lock arrow"],
+		icon = "lock",
+		checked = ns.Get("ui.lockHud") and true or false,
+		tip = L["Locks the arrow and action buttons in place. Shift-drag still moves them."],
+		onClick = function() ns.Set("ui.lockHud", not ns.Get("ui.lockHud")) end,
+	})
+	add({
+		text = L["Hide arrow"],
+		icon = "dart",
+		tip = L["Turn it back on from the minimap button or /polestar arrow."],
+		onClick = function()
+			if Nav.ToggleArrow then
+				if ns.Get("nav.arrow") then Nav.ToggleArrow() end
+			else
+				ns.Set("nav.arrow", false)
+			end
+		end,
+	})
+	add({
+		text = L["Reset arrow position"],
+		icon = "reset",
+		disabled = ns.Get("nav.arrowPos") == nil,
+		onClick = function()
+			if Nav.ResetArrowPosition then Nav.ResetArrowPosition() else ns.Set("nav.arrowPos", nil) end
+		end,
+	})
+
+	group()
+	add({
+		text = L["Arrow settings"],
+		icon = "gear",
+		onClick = function()
+			if ns.SetHidden then ns.SetHidden(false) end
+			if ns.UI and ns.UI.ShowOptions then
+				ns.UI.ShowOptions("arrow")
+			else
+				ns.Fire("SHOW_OPTIONS", "arrow")
+			end
+		end,
+	})
+
+	return items
 end
 
 ns.RegisterCommand("skipleg", function()
@@ -547,18 +673,25 @@ local function hookArrow()
 	local a = Nav.arrow and Nav.arrow.frame
 	if not a or Prompts.hooked then return end
 	Prompts.hooked = true
-	a:HookScript("OnMouseUp", function(self, mouse)
-		if mouse == "RightButton" then openMenu(self) end
+	a:HookScript("OnMouseUp", function(self, mouse, upInside)
+		if mouse == "RightButton" and upInside ~= false then openMenu(self) end
+	end)
+	a:HookScript("OnHide", function(self)
+		local W = ns.Widgets
+		if W and W.MenuShown and W.MenuShown(self) then W.HideMenu() end
 	end)
 	a:HookScript("OnEnter", function()
-		local leg = GameTooltip and skippable()
+		if not GameTooltip then return end
+		local leg = skippable()
 		if leg then
 			local T = Nav.travel
 			local replans = T.SkipReplans and T.SkipReplans(leg)
 			GameTooltip:AddLine(replans and L["Right-click to skip this leg."] or L["Right-click to mark this leg done."], Nav.RGB("textDim"))
-			if ns.Theme then ns.Theme.TipDots(GameTooltip) end
-			GameTooltip:Show()
+		else
+			GameTooltip:AddLine(L["Right-click: menu"], Nav.RGB("text"))
 		end
+		if ns.Theme then ns.Theme.TipDots(GameTooltip) end
+		GameTooltip:Show()
 	end)
 	-- Its saved spot and scale (a /reload, the options), a drag, a new size:
 	-- the frame's own calls, so this holds whatever moves it.

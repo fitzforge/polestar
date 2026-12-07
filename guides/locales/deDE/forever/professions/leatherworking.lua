@@ -24,9 +24,9 @@ return {
 
 	-- Step 4: Get 105 Ruined Leather Scraps
 	-- {item:2934} Ruined Leather Scraps
-	["Get 105 {item:2934}"] = "",
+	["Get 105 {item:2934}"] = "Besorge 105 {item:2934}",
 	-- {item:2318} Light Leather
-	["For 35 {item:2318}."] = "",
+	["For 35 {item:2318}."] = "Für 35 {item:2318}.",
 
 	-- Step 5: Craft 35 Light Leather · keep it for the gloves
 	-- {item:2318} Light Leather
@@ -50,7 +50,7 @@ return {
 
 	-- Step 9: Get 25 Light Leather
 	-- {item:2318} Light Leather
-	["Get 25 {item:2318}"] = "",
+	["Get 25 {item:2318}"] = "Besorge 25 {item:2318}",
 
 	-- Step 10: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves
@@ -82,8 +82,8 @@ return {
 
 	-- Step 16: Get 90 Light Leather
 	-- {item:2318} Light Leather
-	["Get 90 {item:2318}"] = "",
-	["For the crafts to 80."] = "",
+	["Get 90 {item:2318}"] = "Besorge 90 {item:2318}",
+	["For the crafts to 80."] = "Für die Herstellungen bis 80.",
 
 	-- Step 17: Train Journeyman Leatherworking
 	-- {skill:165} Leatherworking
@@ -129,7 +129,7 @@ return {
 
 	-- Step 26: Get 132 Light Leather
 	-- {item:2318} Light Leather
-	["Get 132 {item:2318}"] = "",
+	["Get 132 {item:2318}"] = "Besorge 132 {item:2318}",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["For 22 Fine Leather Belts."] = "Für 22 feine Ledergürtel.",
 
@@ -152,7 +152,7 @@ return {
 
 	-- Step 31: Get 40 Medium Leather
 	-- {item:2319} Medium Leather
-	["Get 40 {item:2319}"] = "",
+	["Get 40 {item:2319}"] = "Besorge 40 {item:2319}",
 	-- {item:4234} Heavy Leather
 	["For 8 {item:4234}."] = "Für 8 {item:4234}.",
 
@@ -193,7 +193,7 @@ return {
 
 	-- Step 39: Get 112 Medium Leather
 	-- {item:2319} Medium Leather
-	["Get 112 {item:2319}"] = "",
+	["Get 112 {item:2319}"] = "Besorge 112 {item:2319}",
 	-- {spell:3764} Hillman's Leather Gloves
 	["For 8 {spell:3764}."] = "Für 8 {spell:3764}.",
 
@@ -216,7 +216,7 @@ return {
 
 	-- Step 44: Get 152 Heavy Leather
 	-- {item:4234} Heavy Leather
-	["Get 152 {item:4234}"] = "",
+	["Get 152 {item:4234}"] = "Besorge 152 {item:4234}",
 	-- {item:5964} Barbaric Shoulders · {item:5966} Guardian Gloves
 	["For 15 {item:5964} and 10 {item:5966}."] = "Für 15 {item:5964} und 10 {item:5966}.",
 
@@ -248,7 +248,7 @@ return {
 
 	-- Step 51: Get 140 Heavy Leather
 	-- {item:4234} Heavy Leather
-	["Get 140 {item:4234}"] = "",
+	["Get 140 {item:4234}"] = "Besorge 140 {item:4234}",
 	-- {item:5739} Barbaric Harness
 	["For 10 {item:5739}."] = "Für 10 {item:5739}.",
 
@@ -265,7 +265,7 @@ return {
 
 	-- Step 55: Get 110 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 110 {item:4304}"] = "",
+	["Get 110 {item:4304}"] = "Besorge 110 {item:4304}",
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["For 22 Nightscape Headbands."] = "Für 22 Stirnbänder des Nachtschleichers.",
 
@@ -296,7 +296,7 @@ return {
 
 	-- Step 61: Get 504 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 504 {item:4304}"] = "",
+	["Get 504 {item:4304}"] = "Besorge 504 {item:4304}",
 
 	-- Step 62: Train Artisan Leatherworking
 	-- {skill:165} Leatherworking
@@ -717,7 +717,7 @@ return {
 
 	-- Step 205: Get 288 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 288 {item:8170}"] = "",
+	["Get 288 {item:8170}"] = "Besorge 288 {item:8170}",
 
 	-- Step 206: Buy Pattern: Wicked Leather Gauntlets · Leonard Porter
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12942} Leonard Porter
@@ -740,7 +740,7 @@ return {
 
 	-- Step 210: Get 686 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 686 {item:8170}"] = "",
+	["Get 686 {item:8170}"] = "Besorge 686 {item:8170}",
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["For 49 Runic Leather Headbands."] = "Für 49 Runenverzierte Lederstirnbänder.",
 

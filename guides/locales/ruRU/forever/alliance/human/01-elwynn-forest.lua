@@ -363,7 +363,7 @@ return {
 
 	-- Step 69: Croaky
 	-- {npc:248278} Croaky · {quest:91740} Croaky's Head
-	["{npc:248278} is a level 11 elite on the murloc shore south of the bridge: grouping up is encouraged, look for people to do it with. {quest:91740} needs a group of 2. Skip it if you are alone: the route has you grind the XP back. Right-click the head for its quest."] = "{npc:248278}是桥南边鱼人河岸上的11级精英：建议组队，找人一起做。{quest:91740}需要2人小队。如果你独自一人就跳过：路线会让你把经验刷回来。右键点击它的头接取任务。",
+	["{npc:248278} is a level 11 elite on the murloc shore south of the bridge: grouping up is encouraged, look for people to do it with. {quest:91740} needs a group of 2. Skip it if you are alone: the route has you grind the XP back. Right-click the head for its quest."] = "{npc:248278} – элита 11-го уровня на берегу мурлоков к югу от моста: рекомендуется собраться группой, поищите спутников. {quest:91740} нужна группа из 2 человек. Если вы одни — пропустите: маршрут заставит вас добрать опыт. Кликните правой кнопкой по голове, чтобы взять задание.",
 
 	-- Step 71: Level 8.85
 	["Level 8.85"] = "Уровень 8.85",
