@@ -263,3 +263,39 @@ fn docked_with_the_window_hidden_the_set_floats_and_docks_again_when_it_shows() 
 	assert_eq!(out["hidden"], json!([false, "CENTER"]), "{out}");
 	assert_eq!(out["shown"], json!([true, "BOTTOMLEFT"]));
 }
+
+// Every shown action button lies inside the window's bottom strip while docked (its whole square, from the window's
+// left to its right and from its bottom to the strip's top), and with Dock off again the holder and each button are
+// back on the very points they had before docking.
+#[test]
+fn docked_every_shown_button_lies_inside_the_strip_and_off_again_each_is_back_on_its_own_point() {
+	let out = run(r#"
+		kobolds()
+		for _, b in ipairs({ B.item, B.hearth, B.bag }) do b:Show() end
+		stub.runTimers()
+		local function points()
+			local out = { holder = { B.Holder():GetPoint(1) } }
+			for _, k in ipairs({ "target", "item", "hearth", "bag" }) do out[k] = { B[k]:GetPoint(1) } end
+			for k, p in pairs(out) do if type(p[2]) == "table" then p[2] = p[2]:GetName() or "?" end end
+			return out
+		end
+		local before, h0 = points(), F:GetHeight()
+		Polestar.Set("qol.buttonDock", true)
+		stub.runTimers()
+		local strip = F:GetHeight() - h0
+		local _, _, _, hx, hy = B.Holder():GetPoint(1)
+		local inside = {}
+		for _, k in ipairs({ "target", "item", "hearth", "bag" }) do
+			local b = B[k]
+			local _, rel, _, bx, by = b:GetPoint(1)
+			local x, y, size = hx + bx, hy + by, b:GetWidth()
+			inside[k] = b:IsShown() and rel == B.Holder() and x >= F.x and x + size <= F.x + F:GetWidth() and y >= F.y and y + size <= F.y + strip
+		end
+		Polestar.Set("qol.buttonDock", false)
+		stub.runTimers()
+		emit({ strip = strip, inside = inside, before = before, after = points() })
+	"#);
+	assert!(out["strip"].as_f64().unwrap() > 0.0, "{out}");
+	assert_eq!(out["inside"], json!({ "target": true, "item": true, "hearth": true, "bag": true }), "{out}");
+	assert_eq!(out["after"], out["before"], "undocked, every button is back where it was");
+}
