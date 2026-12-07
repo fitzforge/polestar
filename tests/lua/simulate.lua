@@ -79,7 +79,15 @@ local function act(i, g, r)
 		if w.log[q] then w.finish(q) end
 	-- An auction goal: bought at the Auction House, a bag count as a buy is.
 	elseif (t == "collect" or t == "buy" or t == "auction") and g.item then
+		if r.fresh then
+			if t == "buy" then w.merchant(r.npc, { goods = { g.item } })
+			elseif r.npc then w.gossip(r.npc)
+			else stub.fire("LOOT_OPENED") end
+		end
 		w.addItem(g.item, (g.progress and g.progress.max) or 1)
+		if r.fresh then
+			if r.npc then w.close() else stub.fire("LOOT_CLOSED") end
+		end
 	elseif t == "goto" then
 		w.moveTo(g.map, g.x, g.y, g.z)
 	elseif t == "talk" then
@@ -122,13 +130,26 @@ local function act(i, g, r)
 	elseif t == "learn" then
 		w.learnSpell(r.spell)
 		w.learnRecipe(r.spell)
+	elseif t == "spec" then
+		-- A specialisation: picked in the window (Engine.ToggleGoal), as a player clicks its row.
+		E.ToggleGoal(i, g.index)
+	elseif t == "way" then
+		-- A way of the guide's choice: picked in the window (Engine.ToggleGoal), as a player clicks its row; with
+		-- PLAYTEST_WAY, the way of that key (the playtest plays each way of a guide).
+		local gi = g.index
+		for k, x in ipairs(PLAYTEST_WAY and G.steps[i].goals or {}) do
+			if x.t == "way" and x.way == PLAYTEST_WAY then gi = k end
+		end
+		E.ToggleGoal(i, gi)
 	elseif t == "craft" then
 		if r.untilSkill then
 			local line = r.skillLine or r.skill
 			ensureSkill(r, line)
 			w.skillUp(line, r.untilSkill, math.max(r.untilSkill, w.skills[line].maxRank or 0))
 		elseif r.item then
+			if r.fresh then stub.fire("UNIT_SPELLCAST_START", "player", "Cast-3-0-0-0-" .. r.spell .. "-0", r.spell) end
 			w.addItem(r.item, r.count or 1)
+			if r.fresh then w.cast(r.spell) end
 		end
 	elseif t == "rep" then
 		-- Points inside the standing (a rep goal with +points): that far along its bar.

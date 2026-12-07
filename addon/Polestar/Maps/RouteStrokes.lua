@@ -26,6 +26,7 @@
 --   Strokes.Path(kind, pts, later, tracks) a leg as a draw path (once per route change)
 --   Strokes.Map(buffer, paths, view)       the paths on the world map at this view
 --   Strokes.Minimap(buffer, paths, view)   the paths on the minimap -> goal mark x, y or nil
+--   Strokes.Flow(buffer, phase)            that layout's flowing dots at another phase (view.record)
 --   Strokes.Project(...)                   a world point on the minimap's face
 
 local ADDON, ns = ...
@@ -80,9 +81,10 @@ local DOTS, SPACINGS, UNIT = { 2, 10 }, { 5, 24 }, { 0, 1 }
 -- there read as the player). Its dots are otherwise 0.3.5's: round, the same
 -- size and spacing.
 local PLAYER_GAP = 9
--- In the line style a walk drawn straight, no walking path known for it (the
--- geometry's `straight`), is dashed and GUESS_ALPHA as strong. The dots keep
--- their look: the players who keep them see what they saw.
+-- A walk drawn straight, no walking path known for it (the geometry's
+-- `straight`: the arrow's fallback where no walk was found, #3409), is dashed
+-- and GUESS_ALPHA as strong in every style, so it never reads as a found walk
+-- (#3418): the dots and the sparkles draw it as the line style's dashes.
 local GUESS_ALPHA = 0.55
 
 Strokes.THICKNESS, Strokes.DOT, Strokes.RIM, Strokes.SPACING = THICKNESS, DOT, RIM, SPACING
@@ -370,9 +372,41 @@ local function DashSegment(x1, y1, dx, dy, length, start, low, high, color, wide
 	end
 end
 
+-- A walk's breadcrumbs along a segment (the dots style): every `spacing`
+-- pixels counted from `start` (the walk's length before it), between low
+-- and high of it, clear of the stop marks.
+local function Dots(x1, y1, dx, dy, length, start, low, high, color)
+	-- The caller clipped a walk a dot's reach inside its frame, so every rim
+	-- fits. A dot on a joint belongs to the later segment: both ends share a
+	-- tolerance, so rounding in the running total cannot push it out of both.
+	local half = dot * DOT_ART / 2 / length
+	local first = ceil((start + low * length - 0.001) / spacing) * spacing - start
+	local count = Near(x1, y1, x1 + dx, y1 + dy)
+	for distance = first, high * length - 0.001, spacing do
+		local t = distance / length
+		if count == 0 or Clear(count, x1 + t * dx, y1 + t * dy) then
+			Stroke(x1 + (t - half) * dx, y1 + (t - half) * dy, x1 + (t + half) * dx, y1 + (t + half) * dy, color, true)
+		end
+	end
+end
+
+-- The minimap's layout, kept for Strokes.Flow: its strokes in order as runs
+-- that hold still (copied into `still`) and runs of breadcrumbs that flow,
+-- each kept as its segment on the face, its start along the walk at the
+-- phase it was laid out for, its colour and strength. Parallel arrays,
+-- rewritten in place: no table per layout or per flow.
+local rec = { on = false, n = 0, ok = false, phase = 0, from = 1, circles = {},
+	kind = {}, a = {}, b = {}, x1 = {}, y1 = {}, dx = {}, dy = {}, length = {}, start = {}, low = {}, high = {}, color = {}, fade = {} }
+
+local function recordStill(upTo)
+	if upTo < rec.from then return end
+	local n = rec.n + 1
+	rec.n, rec.kind[n], rec.a[n], rec.b[n] = n, false, rec.from, upTo
+end
+
 -- mode: "solid" (default), "dots" (the dots style's walk), "line" (the line
--- style's walk), "dash" (the line style's flight), "guess" (the line style's
--- walk with no walking path known: dashed as thick as the line).
+-- style's walk), "dash" (the line style's flight), "guess" (a walk with no
+-- walking path known, in every style: dashed as thick as the line).
 -- Clip before subdividing: even continent-sized walks need only the visible
 -- breadcrumbs. Dots sit every `spacing` pixels along the whole walk, walked
 -- carrying the distance across segment joins so bends never bunch them.
@@ -390,28 +424,29 @@ local function Segment(x1, y1, x2, y2, low, high, color, mode)
 	if mode == "line" then return LineSegment(x1, y1, dx, dy, length, start, low, high, color) end
 	if mode == "dash" or mode == "guess" then return DashSegment(x1, y1, dx, dy, length, start, low, high, color, mode == "guess") end
 	if not low then return end
-	-- The caller clipped a walk a dot's reach inside its frame, so every rim
-	-- fits. A dot on a joint belongs to the later segment: both ends share a
-	-- tolerance, so rounding in the running total cannot push it out of both.
-	local half = dot * DOT_ART / 2 / length
-	local first = ceil((start + low * length - 0.001) / spacing) * spacing - start
-	local count = Near(x1, y1, x2, y2)
-	for distance = first, high * length - 0.001, spacing do
-		local t = distance / length
-		if count == 0 or Clear(count, x1 + t * dx, y1 + t * dy) then
-			Stroke(x1 + (t - half) * dx, y1 + (t - half) * dy, x1 + (t + half) * dx, y1 + (t + half) * dy, color, true)
-		end
+	if rec.on then
+		recordStill(out.n)
+		local n = rec.n + 1
+		rec.n, rec.kind[n] = n, true
+		rec.x1[n], rec.y1[n], rec.dx[n], rec.dy[n], rec.length[n] = x1, y1, dx, dy, length
+		rec.start[n], rec.low[n], rec.high[n], rec.color[n], rec.fade[n] = start, low, high, color, fade
+		Dots(x1, y1, dx, dy, length, start, low, high, color)
+		rec.from = out.n + 1
+		return
 	end
+	Dots(x1, y1, dx, dy, length, start, low, high, color)
 end
 
--- A line between two map fractions, clipped to the map.
+-- A line between two map fractions, clipped to the range drawn (the map, or
+-- the view's lo..hi: past the map where the view shows beyond it).
+local vLo, vHi = 0, 1
 local function Line(x1, y1, x2, y2, color, mode)
 	local dashed = mode == "dots"
 	local reach = dot / 2 + RIM
 	local mx = dashed and reach / scale / width or 0
 	local my = dashed and reach / scale / height or 0
-	local low, high = ClipAxis(x1, x2 - x1, 0, 1, mx, 1 - mx)
-	if low then low, high = ClipAxis(y1, y2 - y1, low, high, my, 1 - my) end
+	local low, high = ClipAxis(x1, x2 - x1, 0, 1, vLo + mx, vHi - mx)
+	if low then low, high = ClipAxis(y1, y2 - y1, low, high, vLo + my, vHi - my) end
 	Segment(x1 * width, -y1 * height, x2 * width, -y2 * height, low, high, color, mode)
 end
 
@@ -439,13 +474,17 @@ end
 local function modeOf(path)
 	local kind = path.kind
 	fade = path.later and laterAlpha or 1
-	if lined and path.guess then
+	if path.guess then
 		fade = fade * GUESS_ALPHA
 		return "guess"
 	end
 	if kind == "walk" then return lined and "line" or "dots" end
 	-- A flight in the line style: dashed, or (view.dash false) a line as the walk's, in its own colour.
 	if kind == "flight" and lined then return dashFlights and "dash" or "line" end
+	-- The way round a hostile town (RouteLines, nav.dangerLine): round dots in every style, with
+	-- a cross at its middle, so it never reads as a guessed walk (a wide faded dash).
+	-- Never faded as a later leg's: the warning matters most before you get there.
+	if kind == "danger" then fade = 1 return "dots" end
 	return "solid"
 end
 
@@ -477,6 +516,14 @@ local function Tail(path, index, bx, by, point, kx, ky, line, color)
 	end
 end
 
+-- A cross, CROSS px a side, at x, y (the painter's units): the mark of a danger stretch.
+local CROSS = 6
+local function Cross(x, y, color)
+	local h = CROSS / scale
+	Stroke(x - h, y - h, x + h, y + h, color)
+	Stroke(x - h, y + h, x + h, y - h, color)
+end
+
 ---------------------------------------------------------------------------
 -- The world map
 --   view = { c, left, top, kx, ky   world yards -> map fraction: fx = (wy - left) * kx, fy = (wx - top) * ky
@@ -491,12 +538,16 @@ end
 --            dot, spacing           the dots' size and spacing in px (nil: DOT, SPACING)
 --            laterAlpha             the legs after the current one (nil: LATER_ALPHA)
 --            tail                   false: no fading walked stretch behind the player
---            dash                   false: the line style's flights solid, as the walk }
+--            dash                   false: the line style's flights solid, as the walk
+--            project, lo, hi        a map that shows the world around it (OpenMap's stitched
+--                                   map): project(c, wx, wy) -> fx, fy (or nil) in place of
+--                                   c .. ky, and the fractions drawn, lo to hi on both axes }
 ---------------------------------------------------------------------------
 
-local vc, vLeft, vTop, vKx, vKy
+local vc, vLeft, vTop, vKx, vKy, vProject
 
 local function position(c, wx, wy)
+	if vProject then return vProject(c, wx, wy) end
 	if c ~= vc then return nil end
 	return (wy - vLeft) * vKx, (wx - vTop) * vKy
 end
@@ -510,8 +561,9 @@ local MapLine = Line
 function Strokes.Map(buffer, paths, view)
 	Begin(buffer, view, view.small)
 	width, height = view.width, view.height
-	vc, vLeft, vTop, vKx, vKy = view.c, view.left, view.top, view.kx, view.ky
-	if not (vc and width > 0 and height > 0) then return end
+	vc, vLeft, vTop, vKx, vKy, vProject = view.c, view.left, view.top, view.kx, view.ky, view.project
+	vLo, vHi = view.project and view.lo or 0, view.project and view.hi or 1
+	if not ((vc or vProject) and width > 0 and height > 0) then return end
 	local marks = view.marks
 	for i = 1, (view.markCount or 0) * 3, 3 do
 		Circle(marks[i] * width, -marks[i + 1] * height, marks[i + 2])
@@ -556,6 +608,11 @@ function Strokes.Map(buffer, paths, view)
 						pc, px, py = c, x, y
 					end
 				end
+			end
+			if kind == "danger" and path.n >= 2 then
+				local ax, ay = position(path.c[1], path.x[1], path.y[1])
+				local bx, by = position(path.c[path.n], path.x[path.n], path.y[path.n])
+				if ax and bx then Cross((ax + bx) / 2 * width, -(ay + by) / 2 * height, color) end
 			end
 		end
 	end
@@ -643,6 +700,7 @@ end
 
 function Strokes.Minimap(buffer, paths, view)
 	Begin(buffer, view)
+	rec.on, rec.ok = false, false
 	local x, y, c, radius, facing = view.x, view.y, view.c, view.radius, view.facing
 	width, height = view.width, view.height
 	local border = UNDER_THICKNESS / scale
@@ -662,6 +720,12 @@ function Strokes.Minimap(buffer, paths, view)
 			markX, markY = gx, gy
 			Circle((gx + 1) * width / 2, (gy - 1) * height / 2, view.goalRadius or 0)
 		end
+	end
+	-- view.record: kept for Strokes.Flow (the pen and the marks the dots keep clear of).
+	if view.record then
+		rec.on, rec.n, rec.from, rec.phase, rec.buffer = true, 0, 1, view.phase or 0, buffer
+		rec.scale, rec.limit, rec.dot, rec.spacing, rec.circleCount = scale, limit, dot, spacing, circleCount
+		for i = 1, circleCount do rec.circles[i] = circles[i] end
 	end
 	local colors = view.colors
 	for p = 1, #paths do
@@ -717,6 +781,14 @@ function Strokes.Minimap(buffer, paths, view)
 					end
 				end
 			end
+			if kind == "danger" and path.n >= 2 and cs[1] == c and cs[path.n] == c then
+				local ax, ay = Project(xs[1], ys[1], x, y, radius, cosine, sine)
+				local bx, by = Project(xs[path.n], ys[path.n], x, y, radius, cosine, sine)
+				local mx, my = (ax + bx) / 2, (ay + by) / 2
+				if abs(mx) <= mmWithin and abs(my) <= mmWithin and (mmSquare or mx * mx + my * my <= mmWithin * mmWithin) then
+					Cross((mx + 1) * width / 2, (my - 1) * height / 2, color)
+				end
+			end
 		end
 	end
 	fade = 1
@@ -728,7 +800,72 @@ function Strokes.Minimap(buffer, paths, view)
 			Stroke((markX * k + 1) * width / 2, (markY * k - 1) * height / 2, (markX + 1) * width / 2, (markY - 1) * height / 2, colors.walk)
 		end
 	end
+	if rec.on then
+		recordStill(out.n)
+		rec.on, rec.ok, rec.fresh, rec.count = false, true, true, out.n
+	end
 	return markX, markY
+end
+
+local function copy(from, i, to, k)
+	to.x1[k], to.y1[k], to.x2[k], to.y2[k], to.ux[k], to.uy[k] = from.x1[i], from.y1[i], from.x2[i], from.y2[i], from.ux[i], from.uy[i]
+	to.width[k], to.under[k], to.alpha[k], to.color[k] = from.width[i], from.under[i], from.alpha[i], from.color[i]
+	to.dot[k], to.soft[k] = from.dot[i], from.soft[i]
+end
+
+-- The dots style's flow on the minimap: the last Strokes.Minimap layout
+-- (made with view.record) at another phase, the breadcrumbs moved along the
+-- segments it kept and every other stroke copied as it was. Nothing is
+-- projected or read and nothing allocated. -> false when no such layout is
+-- kept for this buffer (lay it out again).
+function Strokes.Flow(buffer, phase)
+	if not (rec.ok and rec.buffer == buffer) then return false end
+	local still = rec.still
+	if rec.fresh then
+		-- The strokes that hold still, out of the layout, once.
+		if buffer.n ~= rec.count then
+			rec.ok = false
+			return false
+		end
+		if not still then
+			still = Strokes.New(LIMIT)
+			rec.still = still
+		end
+		local k = 0
+		for i = 1, rec.n do
+			if not rec.kind[i] then
+				local a, b = rec.a[i], rec.b[i]
+				rec.a[i] = k + 1
+				for j = a, b do
+					k = k + 1
+					copy(buffer, j, still, k)
+				end
+				rec.b[i] = k
+			end
+		end
+		rec.fresh = false
+	end
+	out, scale, limit, dot, spacing = buffer, rec.scale, rec.limit, rec.dot, rec.spacing
+	circleCount = rec.circleCount
+	for i = 1, circleCount do circles[i] = rec.circles[i] end
+	out.n = 0
+	-- The dots were laid out from (-phase * spacing): a later phase starts them that much further back.
+	local shift = (rec.phase - (phase or 0)) * spacing
+	for i = 1, rec.n do
+		if rec.kind[i] then
+			fade = rec.fade[i]
+			Dots(rec.x1[i], rec.y1[i], rec.dx[i], rec.dy[i], rec.length[i], rec.start[i] + shift, rec.low[i], rec.high[i], rec.color[i])
+		else
+			for j = rec.a[i], rec.b[i] do
+				local n = out.n
+				if n >= limit then break end
+				out.n = n + 1
+				copy(still, j, out, n + 1)
+			end
+		end
+	end
+	fade = 1
+	return true
 end
 
 ---------------------------------------------------------------------------

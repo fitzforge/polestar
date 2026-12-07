@@ -20,6 +20,8 @@ local start, scratch, Spare, options = Search.start, Search.scratch, Search.Spar
 -- batches such as Nav/Walk.lua's Walk.Measure, FindCost) waits, so a new waypoint's walk is drawn before the planner's
 -- measures run. Within each class the jobs take turns.
 local queue = {}
+-- scheduled: the GetTime() the next pump was armed at (Path.after), false while none is; pumped: a pump ran since the
+-- last Path.Busy().
 local scheduled, pumped = false, false
 local pump, combatWait
 
@@ -37,11 +39,55 @@ local function notify(job, callback, points, cost)
 	end
 end
 
-local function schedule()
-	if not scheduled and #queue > 0 then
-		scheduled = true
-		Path.after(pump)
+-- An armed pump that hasn't run within Path.pumpLate seconds is lost (#4149: every search then waited for it, the
+-- arrow on "Finding a walking route" until a reload): the next schedule() after that (a search asked or resumed, or
+-- the watch below) arms another. Each arm is its generation's function, so a lost pump that runs after all does
+-- nothing and two pumps never share a frame. Path.after failing counts as a lost arm, tried again Path.pumpLate
+-- later, and goes to the error frame: thrown back to the caller it was lost under Nav/Walk.lua's pcall.
+Path.pumpLate = 1
+local generation, arm = 0, nil
+local function newArm()
+	generation = generation + 1
+	local mine = generation
+	arm = function()
+		if mine == generation then
+			pump()
+		end
 	end
+end
+newArm()
+
+local function schedule()
+	if #queue == 0 then
+		return
+	end
+	local t = GetTime and GetTime() or 0
+	if scheduled then
+		if t - scheduled < Path.pumpLate then
+			return
+		end
+		newArm()
+	end
+	scheduled = t
+	local ok, err = pcall(Path.after, arm)
+	if not ok then
+		newArm()
+		geterrorhandler()(err)
+	end
+end
+
+-- The watch: while searches are queued, a look each frame for a lost pump when nothing else asks. Hidden at rest.
+local watch
+if CreateFrame then
+	watch = CreateFrame("Frame")
+	watch:Hide()
+	watch:SetScript("OnUpdate", function(self)
+		if #queue == 0 then
+			self:Hide()
+		elseif scheduled then
+			schedule()
+		end
+	end)
 end
 
 -- A job the player waits to see (a drawn path or the floor under them), against cost-only work.
@@ -99,6 +145,13 @@ local function frameBudget(ms)
 	if type(fps) ~= "number" or fps >= 60 or fps <= 0 then return ms end
 	return math.min(ms * math.min(60 / fps, Path.slowScale), Path.sliceMax)
 end
+-- Every search's and batch's whole budget (pump): Path.jobBudget expansions, then it gives up ("budget"). A search
+-- that can't finish otherwise took 3-4 ms of every frame for as long as it ran (Fitz's 0.4.3-rc probe: one batch,
+-- 571,000 expansions, 3.4 s of slices over 19 s, #3451); the arrow's searches on the route-speed and stretch scenes
+-- take 10,000-60,000, the planner's widest batches 100,000-600,000. Counted in expansions, not milliseconds, so a
+-- slow machine or a cluster's decode never cuts a search a fast one finishes. Path.manyCap (Path.lua) ends a batch
+-- by the same count between its places; this ends any search inside one.
+Path.jobBudget = 1000000
 Path.calmBudget = 1
 Path.calmSeconds = 1
 local calmUntil = 0
@@ -128,8 +181,89 @@ local function rushing(t)
 	rushUntil = rushUntil or t + Path.rushSeconds
 	return t < rushUntil
 end
--- With the queue empty the router rests: Search.Rest empties the endpoint trees' pool, Grid.Rest trims the decoded
--- graph to Path.graphRestKB and keeps Path.restTrees endpoint trees (the newest start's in the pool, for the next
+-- Frame headroom (#3640): a slice is cut to what the game's own frame leaves of the display's period, so a search
+-- never turns a frame that fits into one that misses. The pump runs once a frame at the same point of it, so the
+-- clock between two pumps (debugprofilestop) is the whole last frame; less the last slice, it is the game's own
+-- (everything else: the game, other addons, Polestar's other handlers). The slice is the period (Path.frameMs, a 60
+-- Hz display's) less that and Path.headroomMargin, at most the budget above (rush, calm or the usual one) and at least
+-- Path.sliceMin: on a loaded machine there are shorter slices, never none. Fitz's 0.4.2.2 report (15.67 ms game
+-- frames, 4.5 ms slices) turned each such frame into a 20 ms one. Two cases the clock can't price so:
+--   - a frame held to the display's period (vsync): every frame that fits takes exactly Path.frameMs, whatever the
+--     game's share, and the formula would shrink the slice to the floor for nothing. Two frames in a row at the
+--     period, apart by less than half the change in the slices they held (the frame did not follow the slice), say
+--     so; two at the period with the same slice can't tell, so the next slice is doubled once to ask (at most once
+--     every Path.lockHold seconds). Held to the period, the slice grows by Path.lockGrow a frame up to the budget
+--     while frames keep fitting, a frame that runs to two periods right after one that fitted (a refresh missed
+--     after a slice) halves it, and it then holds for Path.lockHold seconds before it grows again, so a missed
+--     refresh comes back seconds apart, not every few frames. A frame at neither ends the hold to the period;
+--   - a frame that already misses the period (under 60 fps), two in a row (one is a missed refresh): a shorter slice
+--     wins nothing there, so the budget is frameBudget's, as before: the path work a second stays what it is at 60
+--     fps.
+-- After a pause (the queue empty, combat) the first slice has no last frame to go by: it takes the room the last
+-- slice had, if that was within Path.roomSeconds, else Path.sliceMin (the next frame has a frame to go by).
+Path.frameMs = 1000 / 60
+Path.headroomMargin = 0.5
+Path.sliceMin = 0.5
+Path.lockTolerance = 0.25
+Path.lockGrow = 1.25
+Path.lockHold = 2
+Path.roomSeconds = 30
+-- The previous pump's clock() (nil: no pump last frame), the ms it and the one before spent, the frame before it.
+local lastAt, lastSpent, prevSpent, lastDelta
+local lockSlice, lockHeld = nil, 0 -- the slice while frames are held to the period (nil: not held); GetTime() it holds to
+local probeAt = 0 -- GetTime() before which no slice is doubled to ask whether frames are held to the period
+local room, roomAt = math.huge, -math.huge -- the last frame's room for a slice (ms; huge: no limit) and its GetTime()
+Path.burstEvery, Path.burstBudget = 4, 4.5
+local lastBurst, rushFrames = false, 0 -- the last slice was a rush burst (below); frames sliced in rushes
+local function headroom(budget, now, t)
+	local at, spent, before = lastAt, lastSpent, lastDelta
+	local period, tol, low = Path.frameMs, Path.lockTolerance, Path.sliceMin
+	if not at then
+		lastDelta = nil
+		if t - roomAt > Path.roomSeconds then return math.min(budget, low) end
+		return room == math.huge and budget or math.max(low, math.min(budget, room))
+	end
+	local delta = now - at
+	lastDelta, roomAt = delta, t
+	local abs = math.abs
+	local fitted = before and abs(before - period) <= tol
+	if abs(delta - period) <= tol and (lockSlice or fitted and prevSpent
+		and abs(spent - prevSpent) > 0.2 and abs(delta - before) < abs(spent - prevSpent) / 2) then
+		local slice = lockSlice or math.max(low, spent)
+		if t >= lockHeld then slice = slice * Path.lockGrow end
+		lockSlice = math.min(slice, budget)
+		room = lockSlice
+		return math.max(low, lockSlice)
+	end
+	if lockSlice and abs(delta - 2 * period) <= 2 * tol and spent > 0 then
+		-- A burst's missed refresh was asked for: it says nothing of the slice that fits.
+		if not lastBurst then lockSlice, lockHeld = math.max(low, spent / 2), t + Path.lockHold end
+		room = lockSlice
+		return lockSlice
+	end
+	lockSlice = nil
+	if abs(delta - period) <= tol and fitted and t >= probeAt then
+		probeAt = t + Path.lockHold
+		room = math.max(low, spent) * 2
+		return math.min(budget, room)
+	end
+	local game = delta - spent
+	if game > period and (not before or before > period + tol) then
+		-- Frames held to two periods may be the slice's doing (a vsync'd frame that would fit one without it): the
+		-- floor once, at most every Path.lockHold seconds, to ask.
+		if abs(delta - 2 * period) <= 2 * tol and spent > low and t >= probeAt then
+			probeAt = t + Path.lockHold
+			room = low
+			return low
+		end
+		room = math.huge
+		return frameBudget(budget)
+	end
+	room = period - game - Path.headroomMargin
+	return math.max(low, math.min(budget, room))
+end
+-- With the queue empty the router rests: the grid trees' pool stays with the search scratch, Grid.Rest trims the
+-- decoded graph to Path.graphRestKB and keeps Path.restTrees endpoint trees (the newest start's in the pool, for the next
 -- search's first connection to fill), and decoded clusters, the decoder's scratch and the kept endpoint trees stay
 -- for the next search (a walk or measure from nearby reads the same clusters) until it has rested Path.restSeconds,
 -- then Grid.Idle drops them; the pool goes with the search scratch. The search scratch (Search.Spare: the
@@ -137,11 +271,15 @@ end
 -- Path.spareSeconds: the next search fills the same tables instead of growing new ones key by key. Until 0.3.4 every
 -- emptied queue dropped it, so a walk re-asked every few seconds (the player off the drawn line on a long walk) grew
 -- them again every time: about half of a re-search's garbage, ~1 MB a second on such a walk.
-Path.restSeconds = 60
+-- Five minutes (Fitz's pick for 0.4.4, from the harness's sessions): a crafting session in a capital asks a
+-- walk every 2-3 minutes and a gathering step stops for a minute or two between rounds; with a minute's rest each ask
+-- decoded the same pages again (city: 277 page decodes and 30.3 MB of garbage in 11 minutes, 191 and 21.5 MB kept 5
+-- minutes; gathering: 32.9 -> 26.7 MB). Kept while active: +3.5 to +7 MB, at most the decoded clusters' cap
+-- (Path.cacheKB) and the graph's rest size; given back after the five minutes as before after one.
+Path.restSeconds = 300
 Path.spareSeconds = 15
 local rests = 0 -- times the queue emptied: a later rest makes an earlier rest's timers stale
 local function rest()
-	Search.Rest()
 	Grid.Rest(Search.Release)
 	rests = rests + 1
 	local mine = rests
@@ -162,8 +300,11 @@ local function rest()
 	end
 end
 
-pump = function()
-	scheduled, pumped = false, true
+-- The job a pump took off the queue and has neither put back nor answered yet.
+local inHand
+
+-- A pump's work: true while it waits out combat (PLAYER_REGEN_ENABLED schedules the next).
+local function slices()
 	if InCombatLockdown and InCombatLockdown() then
 		if not combatWait then
 			combatWait = CreateFrame("Frame")
@@ -173,11 +314,25 @@ pump = function()
 			end)
 		end
 		combatWait:RegisterEvent("PLAYER_REGEN_ENABLED")
-		return
+		lastAt = nil
+		return true
 	end
 	local now = clock()
 	local t = GetTime and GetTime() or 0
-	local budget = frameBudget(rushing(t) and Path.rushBudget or t < calmUntil and Path.calmBudget or Path.budget)
+	local rush = rushing(t)
+	local budget = headroom(rush and Path.rushBudget or t < calmUntil and Path.calmBudget or Path.budget, now, t)
+	-- The rush's burst (#3640): while a new goal has no path yet, at most Path.rushSeconds, one frame in
+	-- Path.burstEvery may take up to Path.burstBudget whatever the headroom. On a loaded machine (15 ms game frames) the
+	-- headroom alone holds ~1.2 ms of path work a frame and a route takes 5-7 s; with the burst about half that, for
+	-- one slower frame in four for at most two seconds. Outside the rush, the headroom only.
+	lastBurst = false
+	if rush then
+		rushFrames = rushFrames + 1
+		if rushFrames % Path.burstEvery == 0 and budget < Path.burstBudget then
+			budget, lastBurst = math.min(Path.burstBudget, Path.rushBudget), true
+		end
+	end
+	Path.lastSlice = budget -- for harnesses and the perf probe
 	local finish = now + budget
 	repeat
 		if #queue == 0 then
@@ -185,6 +340,7 @@ pump = function()
 		end
 		local at, shared = nextJob()
 		local job = table.remove(queue, at)
+		inHand = job
 		local t0 = clock()
 		Deadline(math.min(finish, t0 + (not job.notify and shared and budget / 2 or budget)))
 		Expansions(job.expansions or 0)
@@ -212,8 +368,23 @@ pump = function()
 			end
 			-- A pause drops the queued answer; a batch's costs are already on the job, and this keeps why.
 			job.reason = type(cost) == "string" and cost or nil
+			inHand = nil
 			if not job.cancelled then
 				notify(job, job.callback, points, cost)
+			end
+		elseif not job.notify and not job.prefetch and (job.expansions or 0) > Path.jobBudget then
+			-- Spent its whole budget (Path.jobBudget): it gives up. A search answers (nil, "budget"), the caller's
+			-- straight estimate (Nav/Walk.lua: the straight arrow, its line dashed, asked again only after a while); a
+			-- batch completes with the places it priced, the rest unpriced (job.capped, as Path.manyCap's). Its
+			-- half-searched scratch is dropped, never the next search's.
+			job.done, job.scratch, job.co, job.reason, inHand = true, nil, nil, "budget", nil
+			if not job.cancelled then
+				if job.targets then
+					job.capped = true
+					notify(job, job.callback, job.costs, nil)
+				else
+					notify(job, job.callback, nil, "budget")
+				end
 			end
 		else
 			if points == "load" then
@@ -224,15 +395,43 @@ pump = function()
 			else
 				queue[#queue + 1] = job
 			end
+			inHand = nil
 			if job.progress then
 				notify(job, job.progress, job.costs)
 			end
 		end
 	until clock() >= finish
 	if #queue == 0 then
+		lastAt = nil
 		rest()
+	else
+		prevSpent = lastAt and lastSpent or nil
+		lastAt, lastSpent = now, clock() - now
+	end
+end
+
+-- The pump clears `scheduled` first and arms the next one last, whatever its work does: a failure there (outside a
+-- search's coroutine, whose failure is its answer) answers the job in hand "error", as a search failing in its slice,
+-- and then goes on to the error frame. Until #4149 it lost that job, and nothing pumped until the next ask.
+pump = function()
+	scheduled, pumped = false, true
+	local ok, waiting = pcall(slices)
+	if ok then
+		if not waiting then
+			schedule()
+		end
+		return
+	end
+	Deadline(math.huge)
+	lastAt = nil
+	local job = inHand
+	inHand = nil
+	if job and not job.cancelled then
+		job.done, job.scratch, job.co, job.reason = true, nil, nil, "error"
+		notify(job, job.callback, nil, "error")
 	end
 	schedule()
+	error(waiting, 0)
 end
 
 -- Idle work skips frames a queued search holds or one since the last call spent, so they never share a budget.
@@ -242,15 +441,46 @@ function Path.Busy()
 	return busy
 end
 
--- Next-frame scheduling; tests replace it.
+-- Next-frame scheduling; tests replace it. On a frame of Polestar_Nav's own, made as it loads, not C_Timer.After: the
+-- game's addon profiler blames a timer on the addon whose code path made it, so each pump, arming the next, passed
+-- the blame of whatever first asked for a search (Polestar's handler, or a skin's OnUpdate) on to every slice after
+-- it, and Polestar_Nav's own figure stayed 0 while its slices ran (Fitz's 0.4.4 probes: 3.7 s of slices in 5
+-- minutes counted to Polestar_Skins and Polestar). A frame's OnUpdate is blamed on the addon that made the frame.
+-- The callbacks run once each, the next frame, in the order asked.
+local due, spare = {}, {}
+local ticker
+if CreateFrame then
+	ticker = CreateFrame("Frame")
+	ticker:Hide()
+	ticker:SetScript("OnUpdate", function(self)
+		self:Hide()
+		local list = due
+		due, spare = spare, list
+		for i = 1, #list do
+			local fn = list[i]
+			list[i] = nil
+			local ok, err = pcall(fn)
+			if not ok then
+				geterrorhandler()(err)
+			end
+		end
+	end)
+end
 ---@param fn fun()
 function Path.after(fn)
-	C_Timer.After(0, fn)
+	if not ticker then
+		return C_Timer.After(0, fn)
+	end
+	due[#due + 1] = fn
+	ticker:Show()
 end
 
 local function enqueue(job)
 	job.co, job.frames, job.cpu = coroutine.create(start), 0, 0
 	queue[#queue + 1] = job
+	if watch then
+		watch:Show()
+	end
 	schedule()
 	return job
 end
@@ -383,7 +613,9 @@ end
 -- costs[i] is nil until settled, an exact running-yard cost afterwards, or false when unreachable; job.yards[i]
 -- beside it the yards along its cost-best path (equal to costs[i] on a format 1 map). job.radius
 -- bounds every unsettled target, including a popped entrance whose expansion has not finished. Pause/Resume
--- retain the frontier. Missing data or an invalid source completes with all false plus a reason.
+-- retain the frontier. Missing data or an invalid source completes with all false plus a reason. In a strict batch
+-- (opts.walkLevel) a target's `first` and `bound` fields order and bound the work (Path.lua Safe.many); job.unjoined,
+-- job.capped and job.pruned say why targets were left unpriced (nil: the caller's estimate).
 ---@param map number
 ---@param from SPFPoint
 ---@param targets SPFPoint[]
@@ -432,6 +664,9 @@ function Path.Resume(job)
 		job.paused = false
 		job.co = job.co or coroutine.create(start)
 		queue[#queue + 1] = job
+		if watch then
+			watch:Show()
+		end
 		schedule()
 	end
 end

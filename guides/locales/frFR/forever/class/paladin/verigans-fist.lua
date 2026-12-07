@@ -11,8 +11,8 @@ return {
 	["The Alliance paladin's rare two-handed mace for the 20s, with a shield and {spell:5502} on the way."] = "La rare masse à deux mains des paladins de l'Alliance pour les niveaux 20+, avec un bouclier et {spell:5502} en chemin.",
 
 	-- Step 1: The Tome of Valor (Ironforge)
-	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram · {zone:1455} Ironforge
-	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "Au niveau 20, {npc:6179}, à l'étage de la salle des Mystères, dans {object:32362}, vous remet le {item:6776}. Faites un clic droit dessus : il vous envoie voir {npc:6171} dans la cathédrale de la Lumière de {zone:1453}. Prenez le {area:2257} de {zone:1455} à {zone:1453}.",
+	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram
+	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives the {item:6776}, which sends you to {npc:6171} in {zone:1453}'s Cathedral of Light, by the {area:2257}."] = "",
 
 	-- Step 2: The Tome of Valor
 	-- {npc:6171} Duthorian Rall · {item:6776} Tome of Valor
@@ -72,9 +72,9 @@ return {
 
 	-- Step 12: The north end of the Zoram Strand
 	-- {area:414} Zoram Strand
-	["The north end of the {area:414}"] = "",
+	["The north end of the {area:414}"] = "L'extrémité nord de {area:414}",
 	-- {area:414} Zoram Strand · {zone:1439} Darkshore
-	["The naga's flooded ruins lie just past the north end of the {area:414}, south of {zone:1439} along the coast. The arrow cannot find its own way down into them, so it leads you to the water's edge first: from there swim north into the ruins."] = "",
+	["The naga's flooded ruins lie just past the north end of the {area:414}, south of {zone:1439} along the coast. The arrow cannot find its own way down into them, so it leads you to the water's edge first: from there swim north into the ruins."] = "Les ruines inondées des nagas se trouvent juste après l'extrémité nord de {area:414}, au sud de {zone:1439} le long de la côte. La flèche ne trouve pas elle-même le chemin pour y descendre, elle vous mène donc d'abord au bord de l'eau : de là, nagez vers le nord dans les ruines.",
 
 	-- Step 13: The Corrupted Kor Gem
 	-- {item:6995} Corrupted Kor Gem
@@ -94,6 +94,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 20 {npc:6179} in the {object:32362} gives you the {item:6776}; it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the tram from {zone:1455} to {zone:1453}."] = "Au niveau 20, {npc:6179}, dans {object:32362}, vous remet le {item:6776} ; il vous envoie voir {npc:6171} dans la Cathedral of Light de {zone:1453}. Prenez le tram de {zone:1455} à {zone:1453}.",
+	-- ["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "Au niveau 20, {npc:6179}, à l'étage de la salle des Mystères, dans {object:32362}, vous remet le {item:6776}. Faites un clic droit dessus : il vous envoie voir {npc:6171} dans la cathédrale de la Lumière de {zone:1453}. Prenez le {area:2257} de {zone:1455} à {zone:1453}.",
 	-- ["Bring the four parts to {npc:6181} outside {zone:1455}."] = "Apportez les quatre pièces à {npc:6181}, devant {zone:1455}.",
 	-- ["Protect {npc:6182}"] = "Protégez {npc:6182}",
 	-- ["The Alliance paladin's rare two-handed mace for the 20s, with a shield on the way."] = "La rare masse à deux mains des paladins de l'Alliance pour les niveaux 20+, avec un bouclier en chemin.",

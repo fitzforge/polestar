@@ -23,6 +23,9 @@ change is intended. The first build with no last good one is taken.
 options:
   --offline              read the source cache only (fetch nothing)
   --accept               take the build even when its statistics shifted
+  --strict-placeholders  stop on a placeholder name a player would read (#2614), as our own builds
+                         do; without it each is named as a warning and the build goes on (a
+                         QuestieDB newer than the corrections)
   --root DIR             the Polestar checkout (default: the one above the current folder)
   --out DIR              output folder (default: <root>/data/forever)
   --sources DIR          source cache folder (default: <root>/data/sources)
@@ -225,7 +228,14 @@ fn other(cmd: &str, args: Vec<String>) -> Result<(), Fail> {
 			}
 		}
 		"professions" => {
-			let kv = pairs(args, &["--root", "--data", "--sources", "--build", "--out"])?;
+			let (kv, fl, pos) = opts(args, &["--root", "--data", "--sources", "--build", "--out"], &["--check"])?;
+			if let Some(p) = pos.first() {
+				return Err(usage(format!("unexpected argument {p}")));
+			}
+			let check = fl.iter().any(|f| f == "--check");
+			if check && kv.iter().any(|(k, _)| k == "--out") {
+				return Err(usage("--check compares data/forever's professions.json with this build and writes nothing: no --out"));
+			}
 			let get = |k: &str| kv.iter().rev().find(|(a, _)| a == k).map(|(_, v)| v.clone());
 			let root = get("--root").map(abs).or(root).ok_or_else(|| usage("--root <dir> is required (no checkout above here)"))?;
 			let mut o = forge_data::professions::Options::new(&root);
@@ -238,6 +248,14 @@ fn other(cmd: &str, args: Vec<String>) -> Result<(), Fail> {
 			o.build = get("--build");
 			let out = forge_data::professions::build(&o)?;
 			forge_data::professions::require_trainer_costs(&out)?;
+			// --check (docs/RELEASING.md, step 2): the data folder's professions.json is this build, byte for byte.
+			if check {
+				if let Some(why) = forge_data::professions::stale(&o.data, &out) {
+					return Err(why.into());
+				}
+				println!("{} is this forge's build of it ({} professions)", o.data.join(&out.files[0].0).display(), out.report.len());
+				return Ok(());
+			}
 			let dir = get("--out").map(abs);
 			let file = match &dir {
 				Some(f) => {
@@ -255,15 +273,29 @@ fn other(cmd: &str, args: Vec<String>) -> Result<(), Fail> {
 			println!("{}", out.summary(&file));
 		}
 		_ => {
-			let kv = pairs(args, &["--root", "--addons", "--wowsims", "--built-at"])?;
+			let offline = args.iter().any(|a| a == "--offline");
+			let args: Vec<String> = args.into_iter().filter(|a| a != "--offline").collect();
+			let kv = pairs(args, &["--root", "--sources", "--data", "--build", "--hotfixes", "--wowsims", "--built-at"])?;
 			let get = |k: &str| kv.iter().rev().find(|(a, _)| a == k).map(|(_, v)| v.clone());
 			let root = get("--root").map(abs).or(root).ok_or_else(|| usage("--root <dir> is required (no checkout above here)"))?;
 			let built_at = match get("--built-at") {
 				Some(b) => build::parse_iso(&b)?,
 				None => build::now_iso(),
 			};
-			let o = forge_data::gear::Options { root: root.clone(), addons: get("--addons").map(abs), wowsims_cache: get("--wowsims").map(abs), built_at };
-			let out = forge_data::gear::build(&o)?;
+			let o = forge_data::gear::Options {
+				root: root.clone(),
+				sources: get("--sources").map(abs),
+				data: get("--data").map(abs),
+				build: get("--build"),
+				hotfixes: get("--hotfixes").map(abs),
+				offline,
+				wowsims_cache: get("--wowsims").map(abs),
+				built_at,
+			};
+			let out = forge_data::gear::build_logged(&o, &|m| eprintln!("{m}"))?;
+			for w in &out.warnings {
+				eprintln!("warning: {w}");
+			}
 			for (rel, text) in &out.files {
 				let f = root.join(rel);
 				std::fs::create_dir_all(f.parent().unwrap()).map_err(|e| e.to_string())?;
@@ -437,7 +469,7 @@ fn run() -> Result<(), Fail> {
 		"--client-tables",
 	];
 	let mut kv: Vec<(String, Option<String>)> = Vec::new();
-	let flags = ["--offline", "--accept", "--no-questie", "--no-forever", "--no-web-xp", "--no-web-zones", "--kb", "--no-client"];
+	let flags = ["--offline", "--accept", "--no-questie", "--no-forever", "--no-web-xp", "--no-web-zones", "--kb", "--no-client", "--strict-placeholders"];
 	while let Some(a) = args.next() {
 		if a == "-h" || a == "--help" {
 			println!("{USAGE}");
@@ -495,6 +527,7 @@ fn run() -> Result<(), Fail> {
 	let defs = get("--defs").map(abs).unwrap_or_else(|| o.sources.join("wowdbdefs"));
 	let (wow, product) = forever_client(get("--product"), get("--wow").map(abs).or_else(forge_gamedata::find_install));
 	o.offline = has("--offline");
+	o.placeholders = if has("--strict-placeholders") { forge_data::Placeholders::Stop } else { forge_data::Placeholders::Warn };
 	if !o.offline {
 		// The sources the build reads, as the JS build fetched them (web XP: inside the build, for
 		// the quests still without any).
@@ -641,7 +674,7 @@ cached file is never fetched again (cached builds and pinned commits do not chan
   wago        the client table CSVs `forge data build` reads (wago.tools): the Classic Era build's
               map and faction tables, the Forever build's when no client is installed, QuestXP
   builders    the other builders' client tables: itemdb's Era item tables, the Codex's, professions'
-              and travel's, and the pinned builds of talents and map overlays
+              and travel's, and the pinned builds of talents, map overlays and dungeon loading screens
   pfquest     the pfQuest checkout at its pinned commit
   eglink      the EG Link output at its pinned commit
   forever-vo  forever-vo's dialog captures at their pinned commit
@@ -1054,7 +1087,7 @@ fn talents(args: Vec<String>) -> Result<(), Fail> {
 	Ok(())
 }
 
-pub(super) const MAPS_USAGE: &str = "usage: forge data maps build|overlays [options]
+pub(super) const MAPS_USAGE: &str = "usage: forge data maps build|overlays|art [options]
 
 build: zone level ranges for the world map (hostile creature levels per zone, spawn-weighted
 P10..P90) -> addon/Polestar/Maps/ZoneLevels.lua.
@@ -1069,7 +1102,14 @@ client's tables via wago.tools, so the zone art shows a map without fog of war
   --offline       use cached tables only
   --lua FILE      output (default: <root>/addon/Polestar/UI/ZoneArtOverlays.lua)
 
-Both take --root DIR (default: the checkout above the current folder).";
+art: each dungeon's and raid's own loading screen (Map.LoadingScreenID -> LoadingScreens), as file ids
+-> addon/Polestar/Dungeons/ArtFiles.lua.
+  --build V       client build (default: the pinned Forever build)
+  --sources DIR   source cache folder (default: <root>/data/sources)
+  --offline       use cached tables only
+  --lua FILE      output (default: <root>/addon/Polestar/Dungeons/ArtFiles.lua)
+
+Each takes --root DIR (default: the checkout above the current folder).";
 
 fn maps(args: Vec<String>) -> Result<(), Fail> {
 	let (kv, fl, pos) = opts(args, &["--root", "--data", "--lua", "--build", "--sources"], &["--offline"])?;
@@ -1078,7 +1118,7 @@ fn maps(args: Vec<String>) -> Result<(), Fail> {
 	match pos.as_slice() {
 		[m] if m == "build" => {
 			if let Some(k) = ["--build", "--sources"].iter().find(|k| get(k).is_some()).or(fl.first().map(|_| &"--offline")) {
-				return Err(usage(format!("{k} is an overlays option")));
+				return Err(usage(format!("{k} is an overlays and art option")));
 			}
 			let data = get("--data").map(abs).unwrap_or_else(|| root.join("data").join("forever"));
 			let out = get("--lua").map(abs).unwrap_or_else(|| root.join("addon/Polestar/Maps/ZoneLevels.lua"));
@@ -1104,7 +1144,30 @@ fn maps(args: Vec<String>) -> Result<(), Fail> {
 			println!("maps: {} overlays ({} tiles) on {} map arts, build {build}", o.count, o.tiles, o.arts.len());
 			println!("wrote {} ({} bytes)", rel(&out), lua.len());
 		}
-		_ => return Err(usage("expected `maps build` or `maps overlays`")),
+		[m] if m == "art" => {
+			if get("--data").is_some() {
+				return Err(usage("--data is a build option"));
+			}
+			let build = get("--build").unwrap_or_else(|| forge_data::dungeon_art::BUILD.to_string());
+			let src = get("--sources").map(abs).unwrap_or_else(|| root.join("data").join("sources"));
+			let out = get("--lua").map(abs).unwrap_or_else(|| root.join("addon/Polestar/Dungeons/ArtFiles.lua"));
+			let (map, screens) = forge_data::dungeon_art::tables(&src, &build, !fl.is_empty(), &|m| println!("{m}"))?;
+			let a = forge_data::dungeon_art::build(&map, &screens);
+			for w in &a.warnings {
+				eprintln!("warning: {w}");
+			}
+			let lua = forge_data::dungeon_art::emit(&a, &build);
+			std::fs::write(&out, &lua).map_err(|e| format!("{}: {e}", out.display()))?;
+			println!(
+				"maps: {} wide and {} narrow loading screens; {} instance maps on a continent's screen: {}",
+				a.wide.len(),
+				a.narrow.len(),
+				a.generic.len(),
+				a.generic.iter().map(|g| g.1.as_str()).collect::<Vec<_>>().join(", ")
+			);
+			println!("wrote {} ({} bytes)", rel(&out), lua.len());
+		}
+		_ => return Err(usage("expected `maps build`, `maps overlays` or `maps art`")),
 	}
 	Ok(())
 }

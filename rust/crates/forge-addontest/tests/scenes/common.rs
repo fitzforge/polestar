@@ -61,7 +61,8 @@ pub fn load_on_demand(dir: &Path, name: &str) -> bool {
 
 /// A release folder, installed: the addons the client loads at login (in the client's order: Polestar
 /// first, then the rest as the release lists them, then the Recorder), and the Lua that registers every
-/// load-on-demand folder with the stubbed client (stub.packs, stub.addons).
+/// load-on-demand folder with the stubbed client (stub.packs, stub.addons), with the TOC fields the Skin API reads
+/// (`X-Polestar-Skin`, `X-Polestar-Layout…`: Polestar_Skins' skins and layout, which load when one is wanted).
 pub struct Install {
 	pub login: Vec<Addon>,
 	pub names: Vec<String>,
@@ -71,6 +72,11 @@ pub struct Install {
 
 pub fn install(dir: &Path) -> Install {
 	let mut all = forge_release::addons::release_addons(dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())).names;
+	// The previous release (the update scene's "before") has only the folders it shipped: a folder this release
+	// added (Polestar_FreeMode after 0.4.3) is not there. The release under test must have every one.
+	if previous().as_deref() == Some(dir) {
+		all.retain(|n| dir.join(n).join(format!("{n}.toc")).exists());
+	}
 	if dir.join("Polestar_Recorder/Polestar_Recorder.toc").exists() {
 		all.push("Polestar_Recorder".into());
 	}
@@ -85,6 +91,16 @@ pub fn install(dir: &Path) -> Install {
 			loaded = !lod,
 			reason = if lod { "\"DEMAND_LOADED\"" } else { "nil" },
 		));
+		let toc = std::fs::read_to_string(dir.join(n).join(format!("{n}.toc"))).unwrap_or_default();
+		let skin_api: Vec<String> = toc
+			.lines()
+			.filter_map(|l| l.strip_prefix("##")?.split_once(':'))
+			.filter(|(k, _)| k.trim().starts_with("X-Polestar-Skin") || k.trim().starts_with("X-Polestar-Layout"))
+			.map(|(k, v)| format!("[{}] = {}", lua_string(k.trim()), lua_string(v.trim())))
+			.collect();
+		if !skin_api.is_empty() {
+			lua.push(format!("stub.addonMeta[{}] = {{ {} }}", lua_string(n), skin_api.join(", ")));
+		}
 		if lod {
 			let files = forge_addontest::run::dir_files(&dir.join(n)).unwrap_or_else(|e| panic!("{n}: {e}"));
 			let list: Vec<String> = files.iter().map(|f| lua_string(&f.to_string_lossy())).collect();

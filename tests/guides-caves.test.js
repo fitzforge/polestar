@@ -41,6 +41,13 @@ const CASES = [
 		tip: /inside the troll cave/,
 	})),
 	{
+		// Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves.
+		guide: 'forever/horde/50-60/01-un-goro-crater.guide',
+		target: (g) => g.t === 'collect' && g.item === 11058, // Sha'ni's Nose-Ring, from Krom'Grul
+		mouth: { map: 1428, x: 82.7, y: 38.9 }, // where the reporter went in, read with /polestar where
+		tip: /caves and mine tunnels of Dreadmaul Rock/,
+	},
+	{
 		// Onrevax (#392): the Whispering Elixir bottles are in the basement under Shadowvale's ruined house.
 		guide: 'forever/horde/undead/01-tirisfal-glades.guide',
 		target: (g) => g.t === 'collect' && g.item === 268801, // Bottle of Whispering Elixir
@@ -87,6 +94,16 @@ const CASES = [
 		mouth: { map: 1432, x: 23.5, y: 75.6 }, // players' recordings: 16 people walked in at 23.33,75.75 -> 23.33,74.55
 		tip: /inside the bunker at the tunnel post: go in by its door/,
 	},
+	{
+		// Degen G. (#3642): the mine's mouth was only in the step before; past it, the arrow pointed straight at the
+		// miners inside and left him on the hill over the tunnels (his report: about 20 yards above them). Darius
+		// (#4238): the step's point then lay over the tunnel (28.5,55.0), and the arrow still left him on the hill; it
+		// is the south-west mouth now, where players' recorded walks to the miners go in.
+		guide: 'forever/horde/30-40/01-hillsbrad-foothills.guide',
+		target: (g) => g.t === 'kill' && g.npc === 2269 && g.quest === 539, // Hillsbrad Miner, the mine step's first kill
+		mouth: { map: 1424, x: 27.6, y: 59.6 }, // the mine's south-west mouth
+		tip: /inside the Azurelode Mine, below the hill: go in at its mouth/,
+	},
 ];
 
 let data;
@@ -126,10 +143,11 @@ const FLOORS = [
 		z: -70.5, // the Ancient Brazier's spawn (spawnz.json), the object the Cloven Hoof comes out of
 	},
 	{
-		// Redrett (#1786): "Azurelode Mine" leads to the Hillsbrad Miners inside, not onto the hill over the tunnels.
+		// Redrett (#1786): "Azurelode Mine" leads to the Hillsbrad Miners inside, not onto the hill over the tunnels:
+		// past the mouth (#4238), the first miner's goal is on the tunnel's floor.
 		guide: 'forever/horde/30-40/01-hillsbrad-foothills.guide',
-		target: (g) => g.t === 'goto' && g.area === 288 && g.x === 28.5 && g.y === 55,
-		z: 21.3, // the miners' kill goal it leads to
+		target: (g) => g.t === 'kill' && g.npc === 2269 && g.quest === 539,
+		z: 7.1, // the nearest Hillsbrad Miner spawn's height (spawnz.json)
 	},
 	{
 		// dloyd (#1945): the arrow led straight over the hill above the Vul'Gol Ogre Mound to Zzarc' Vul, below ground.
@@ -148,6 +166,13 @@ const FLOORS = [
 		target: (g) => g.t === 'collect' && g.item === item && g.quest === 98342,
 		z,
 	})),
+	{
+		// Manafire Lightbound (#4390): the Mana Sieve is upstairs in Shen'dralas's temple, and the walk ended on the floor
+		// below it. Its object has no spawn data: data/goal-heights.json's record, from players' recordings.
+		guide: 'forever/40-50/shendralas.guide',
+		target: (g) => g.t === 'collect' && g.item === 255662,
+		z: 169,
+	},
 ];
 
 for (const c of FLOORS) {
@@ -155,6 +180,36 @@ for (const c of FLOORS) {
 		const goal = compiled(c.guide).steps.flatMap((step) => step.goals).find(c.target);
 		assert.ok(goal, 'the target goal is in the guide');
 		assert.equal(goal.z, c.z, JSON.stringify(goal));
+	});
+}
+
+// Goals whose spawn spots lie off their spawns: each spot carries its floor's height (heights.js spotHeight), so the
+// walk to the spot the arrow picks ends there, not on the ground above.
+const SPOTS = [
+	{
+		// gidi_ (#4352): the Incendosaurs' camps are in the tunnels under Searing Gorge, their centres 19 to 26 yd from
+		// the nearest spawn: each takes the nearest within its own radius.
+		guide: 'forever/horde/40-50/04-tanaris.guide',
+		target: (g) => g.t === 'kill' && g.npc === 9318,
+		z: [136.1, 151.4, 166.3, 168.1],
+	},
+	{
+		// gidi_ (#4363): Harbinger Balthazad walks round the Undercity's Trade Quarter; his spots take his one spawn's
+		// height, not the ruins' above, and his point the floor players stand on there (a goal-heights.json record: the
+		// spawn's -57.1 falls between the point's two floors, -62 and -52).
+		guide: 'forever/horde/50-60/01-un-goro-crater.guide',
+		target: (g) => g.t === 'accept' && g.npc === 10879,
+		z: [-57.1, -57.1, -57.1],
+		point: -62,
+	},
+];
+
+for (const c of SPOTS) {
+	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip }, () => {
+		const goal = compiled(c.guide).steps.flatMap((step) => step.goals).find(c.target);
+		assert.ok(goal, 'the target goal is in the guide');
+		assert.deepEqual((goal.spots || []).map((s) => s.z), c.z, JSON.stringify(goal.spots));
+		if (c.point !== undefined) assert.equal(goal.z, c.point, JSON.stringify(goal));
 	});
 }
 

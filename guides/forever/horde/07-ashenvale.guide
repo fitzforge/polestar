@@ -56,9 +56,7 @@ next forever/horde/30-40/01-hillsbrad-foothills
 # Allegiance to the Old Gods part 2 (6565, a second run) and the Warlock's Orb of Soran'ruk (1740, class guide).
 
 step Fly to Zoram'gar Outpost
-  zone The Barrens
   tip East along the road from Seereth's camp to the Crossroads' wind rider master, and fly to Zoram'gar Outpost. If your hearthstone is ready, hearth to Camp Taurajo and fly from there instead.
-  goto 51.5,30.4 "Crossroads flight master"
   fly "Zoram'gar Outpost"
   zone Ashenvale
 
@@ -88,6 +86,7 @@ step Je'neu Sancrea
 # near 14,14, zone 719); a straight line from
 # the brazier to the crystals ends on the strand above them.
 step Blackfathom Deeps ruins
+  keep door the Sapphires are in the tunnels under the sunken ruins: the stairs down into the pit first
   tip The way to the Sapphires is through the sunken ruins at the north end of the strand: go down the stairs into the pit.
   goto 14.5,14.2 "Blackfathom Deeps ruins"
 
@@ -100,8 +99,9 @@ step Blackfathom Deeps
   when onquest 6921
   zone Ashenvale
   tip Blackfathom Deeps is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.
-  tip Inside: the Fathom Stone lies under the water of the Moonshrine Ruins' pool, beneath the walkway (clear the crabs first): open it for the Fathom Core, and Baron Aquanis comes; open the Strange Water Globe he drops for a quest for Je'neu. The Tide Priestesses sometimes drop a Damp Note: open it for another quest for Je'neu. Argent Guard Thaelrid, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy (Twilight Lord Kelris' head, for Bashana Runetotem on Thunder Bluff's Elder Rise).
+  tip Inside, the Fathom Stone lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the Fathom Core brings Baron Aquanis. His Strange Water Globe and the Damp Note the Tide Priestesses sometimes drop each start a quest for Je'neu. Argent Guard Thaelrid, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy (Twilight Lord Kelris' head, for Bashana Runetotem on Thunder Bluff's Elder Rise).
   enter "Blackfathom Deeps" @14.5,14.2
+  interact 177964 quest 6921
   complete 6921                       -- Amongst the Ruins: the Fathom Core, from the Fathom Stone
 
 step Thistlefur Village
@@ -111,9 +111,12 @@ step Thistlefur Village
   kill 3924 quest 216.2
 
 step Thistlefur Hold
-  tip Inside the hold, Troll Chests lie along the tunnels. Ruul Snowhoof is held deep inside: free him and protect him all the way out, then he runs home to Night Run.
-  tip Careful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where Dal Bloodclaw roams.
+  tip Inside the hold, Troll Chests lie along the tunnels.
   collect 16602 quest 6462            -- Below ground
+
+step Ruul Snowhoof
+  tip Ruul Snowhoof is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to Night Run.
+  tip Careful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where Dal Bloodclaw roams.
   accept 6482                         -- Ruul Snowhoof, below ground
   complete 6482
 
@@ -149,7 +152,8 @@ step Je'neu Sancrea
 step Ruins of Stardust fountain
   zone Ashenvale
   only Shaman
-  tip The fountain stands in the middle of the Ruins of Stardust, where Ursangous roams: use the Empty Blue Waterskin there.
+  tip Ursangous roams the Ruins of Stardust.
+  use 7767 quest 1534.1 @33.5,67.5 map 1440
   collect 7770 quest 1534.1
 
 step Ursangous
@@ -314,10 +318,11 @@ step The Earthen Ring
 
 step Gloomrise: kill these as you meet them
   zone Mulgore
-  tip North of the camp, spiders overrun the burial ground at Gloomrise. Use Mazu'kon's Toxin Extractor on the Gnawed Corpses; the Spinners drop the Crystalline Silk. Broodmother Valraxx (30, elite) sits at the north end: leave her unless you do The Broodmother with a group; her Bloody Parchment starts A Darker Truth.
+  tip Broodmother Valraxx (30, elite) at the north end of Gloomrise is for a group doing The Broodmother, and her Bloody Parchment starts A Darker Truth.
   collect 273181 quest 96260.1        -- Crystalline Silk, from Gloomrise Spinners
   kill 264083 quest 96259.2
   kill 264079 quest 96259.1
+  use 273015 quest 96241.1 @33.6,12.8 map 1412 live
   collect 273001 quest 96241.1        -- Gloomrise Toxin Samples, from the Gnawed Corpses
 
 step The Earthen Ring
@@ -375,6 +380,13 @@ step Zangen Stonehoof
   when complete 1195
   tip Zangen Stonehoof stands a short walk east of Tal.
   turnin 1195                         -- Zangen Stonehoof
+  accept 1196                         -- Zangen Stonehoof: Rau Cliffrunner at Freewind Post, later in this guide
+
+step Zangen Stonehoof
+  zone Thunder Bluff
+  when turnedin 1195
+  when available 1196
+  tip The phial is already with Zangen Stonehoof: take The Sacred Flame from him, a short walk east of Tal.
   accept 1196                         -- Zangen Stonehoof: Rau Cliffrunner at Freewind Post, later in this guide
 
 step Tah Winterhoof
@@ -502,16 +514,23 @@ step Level 28
   level 28 grind 10759                -- grind on Grimtotem Stomper
 
 step Lakota Windsong
-  tip Great Lift detour warning: the arrow may miss the path up Darkcloud Pinnacle. If you are on the canyon floor, follow the path and rope bridges up Darkcloud Pinnacle. Lakota Windsong is held captive beside Arnak Grimtotem (29): clear the guards and Arnak first, then free her and protect her on the walk down; Grimtotem ambushers come at you on the way.
+  tip Great Lift detour warning: the arrow may miss the path up Darkcloud Pinnacle. If you are on the canyon floor, follow the path and rope bridges up Darkcloud Pinnacle. Arnak Grimtotem (29) stands among his guards there: clear the guards, then Arnak.
   collect 12884 quest 5147 @38.1,26.9 -- Arnak Grimtotem
+
+step Escort Lakota Windsong
+  tip Lakota Windsong is held captive beside where Arnak stood: free her and protect her on the walk down; Grimtotem ambushers come at you on the way.
   accept 4904 @37.95,26.45            -- Lakota Windsong
   complete 4904
 
 step Highperch
   zone Thousand Needles
-  tip West of Whitereach the wyverns nest on the Highperch cliffs; the eggs lie in the nests. Pao'ka Swiftmountain waits on the east side of the nesting grounds: free him and keep him alive on the walk back to Whitereach Post.
+  tip West of Whitereach the wyverns nest on the Highperch cliffs; the eggs lie in the nests.
   tip Careful: Wyverns at level 28-29 fly overhead and can be pulled without warning. A group of three wyverns can ambush you once you pass the first pillar at the bottom. Highperch Patriarchs (30-31) and the rare Heartrazor (32) nest here too: pull around them.
   collect 12356 quest 4767
+
+step Escort Pao'ka Swiftmountain
+  zone Thousand Needles
+  tip Pao'ka Swiftmountain waits on the east side of the nesting grounds: free him and keep him alive on the walk back to Whitereach Post.
   accept 4770                         -- Pao'ka Swiftmountain
   complete 4770
 
@@ -532,7 +551,8 @@ step Wizlo Bearingshiner
 
 step Hypercapacitor Gizmo
   when group 5151
-  tip These are elite mobs: grouping up is encouraged, look for people to do it with. Enraged Panther is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.
+  tip The Enraged Panther is a level 30 elite. Most classes can solo it at level 32, but some may need a group.
+  use 12942 quest 5151.1 @22.8,24.6 map 1441
   collect 12946 quest 5151.1 @22.8,24.6 map 1441
 
 step Whitereach Post

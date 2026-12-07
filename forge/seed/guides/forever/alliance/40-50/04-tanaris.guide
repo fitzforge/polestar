@@ -137,7 +137,7 @@ step Ship Schedules
 
 step Security Chief Bilgewhizzle
   when onquest 2876
-  turnin 2876 optional                -- Security Chief Bilgewhizzle, inside
+  turnin 2876                         -- Security Chief Bilgewhizzle, inside
 
 step Noonshade Ruins
   tip Careful: Thieves cast Disarm. Rogues stay hidden with Sneak. Assassins use Execute when your health is at 20% or lower.
@@ -151,7 +151,7 @@ step Chief Engineer Bilgewhizzle
   turnin 1691                         -- Chief Engineer Bilgewhizzle
 
 step The pool by Sandsorrow Watch
-  tip Ride north-west to the Sandfury troll camp at Sandsorrow Watch. Use the Untapped Dowsing Widget at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.
+  tip The pool is in the Sandfury troll camp at Sandsorrow Watch, north-west of Gadgetzan; the trolls stand close, so pull the nearest first.
   tip Careful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one.
   use 8584 quest 992.1 @39.9,28.4 "Pool by Sandsorrow Watch" -- Gives the Tapped Dowsing Widget
 
@@ -194,10 +194,11 @@ step Trenton Lighthammer
 # ---------------------------------------------------------------- The deep desert
 
 step The Broken Pillar
-  tip Ride south to the dig camp at the Broken Pillar. Marvon hands you a detector helm: wear it to see the Gahz'ridian mounds, which lie thick in the sand around the camp and south-west toward the ogres.
+  tip The dig camp is at the Broken Pillar, to the south. Marvon's detector helm shows the Gahz'ridian mounds, which lie thick in the sand around the camp and south-west toward the ogres.
   accept 3161                         -- Marvon Rivetseeker
   turnin 3445                         -- Marvon Rivetseeker: The Sunken Temple, from Angelas in Feathermoon
   accept 3444                         -- Marvon Rivetseeker: the Stone Circle is in Ratchet, on the Un'Goro guide's flight to Gadgetzan, which hands it in here: keep it
+  equip 9978
   collect 8443 quest 3161             -- Gahz'ridian Ornament
   turnin 3161
 
@@ -210,9 +211,18 @@ step Dunemaul Compound
   collect 278186 quest 97530          -- Brilliantly Polished Bangle, from any Dunemaul ogre
   level 47.06 grind 5471               -- grind on Dunemaul Ogre, at the compound's south end
 
+step Tooga
+  tip The little turtle Tooga wanders the west edge of the Thistleshrub Valley between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone.
+  loop
+  goto 28.59,67.38 map 1446
+  goto 30.23,70.7 map 1446
+  goto 29.8,73.9 map 1446
+  goto 30.31,64.56 map 1446
+  goto 29.47,60.44 map 1446
+  accept 1560                                  -- Tooga
+
 step Tooga's escort
-  tip The little turtle Tooga wanders the west edge of the Thistleshrub Valley, most often where the arrow leads: take him from the edge and leave the Thistleshrubs (48-50) alone. Lead him home to his wife Torta, by the water just east of Steamwheedle Port: he walks slowly and the desert's beasts go for him, so keep him alive.
-  accept 1560 @30.2,70.7 map 1446              -- Tooga
+  tip Lead Tooga home to his wife Torta, by the water just east of Steamwheedle Port: he walks slowly and the desert's beasts go for him, so keep him alive.
   complete 1560 @66.58,25.67 map 1446 era
   turnin 1560                         -- Torta
   accept 97540                        -- Tooga, beside her: Oasis
@@ -281,6 +291,7 @@ step Craftsmen's Terrace
 # the arrow led onto a ledge outside, behind the wall (#1338). A goto at the building's door on its
 # south side, 35.8,11.6 (players' recordings walk in there), makes the arrow point straight at him.
 step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 

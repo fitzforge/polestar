@@ -28,6 +28,7 @@ step Kobolds on the way
   kill 6 x10 quest 7.1
 
 step Kobold camp
+  keep safety a stop of its own in this test (a step of places only is a via since #4467)
   goto 47.6,35.1 "Kobold camp"
 
 step Back to the abbey
@@ -110,7 +111,7 @@ fn along_goals_show_under_the_card_while_the_route_is_past_them_then_and_up_next
 	// Step 1: nothing is along yet; Up next leaves out the along step 3.
 	assert_eq!(login["step"], 1);
 	assert_eq!(login["shown"], false);
-	assert_eq!(login["after"], "Then: Marshal McBride");
+	assert_eq!(login["after"], "Next step: Marshal McBride");
 	assert_eq!(login["upnext"], json!([2, 4, 5]));
 
 	// Taking 7 passes over the along step: step 4, with the kobolds along the way.
@@ -214,7 +215,7 @@ end
 local guide, me = E.GetGuide(), Polestar.Compat.GetPlayerInfo()
 local druid, along, visible = {{}}, {{}}, 0
 for s, step in ipairs(guide.steps) do
-	local mine = not step.along and G.Matches(step.only, me)
+	local mine = not step.along and not step.via and G.Matches(step.only, me) -- a via step (#4467) is no step of hers either
 	if mine and #step.goals > 0 then
 		mine = false
 		for _, goal in ipairs(step.goals) do if G.Matches(goal.only, me) and goal.t ~= "hearth" then mine = true end end -- a hearth-only step is not hers either

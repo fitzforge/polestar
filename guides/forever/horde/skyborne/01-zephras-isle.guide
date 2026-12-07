@@ -38,7 +38,8 @@ step Back to Thendal Village
   accept 92474                        -- Myriaal Mistwake
 
 step Rorian's errands
-  tip Jump off the top of the watchtower and use Walk on Air to float down to Rorian, west of the tower.
+  tip Walk on Air floats down from the top of the watchtower to Rorian, west of the tower.
+  cast 1259416 "Walk on Air"
   complete 92474 @43.7,24.1
   accept 92598                        -- Ventaari Brightwish
   turnin 92461                        -- Rorian the Dayseeker
@@ -127,7 +128,7 @@ step Windshaper Boro
 # ---------------------------------------------------------------- Shen'dar Village
 
 step Shen'dar Village
-  tip Follow the road south to Shen'dar Village, in the middle of the isle. Constable Aonda stands on its east side, Illaya Amberwind in the middle, Coriella just north-west of her, Raan Wildwind by the campfire on the west side. With a profession learned, Raan also offers its Camping 101: its trainer stands in the village.
+  tip Follow the road south to Shen'dar Village, in the middle of the isle. Constable Aonda stands on its east side, Illaya Amberwind in the middle, Coriella just north-west of her, Raan Wildwind by the campfire on the west side. With a profession learned, Raan also offers its Camping 101: its trainer stands in the village. The Strange Hermit has his own for engineers.
   turnin 92472                        -- Constable Aonda
   accept 92514                        -- Constable Aonda
   accept 92595                        -- Illaya Amberwind
@@ -184,6 +185,24 @@ step Camping 101: Fishing
   tip Fenn Fairweather takes it once your Fishing skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97967                        -- Raan Wildwind
 
+step Camping 101: Herbalism
+  when skill Herbalism 1
+  when !knows 1229705
+  tip Halassa Fernbreeze takes it once your Herbalism skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 97968                        -- Raan Wildwind
+
+step Camping 101: Tailoring
+  when skill Tailoring 1
+  when !knows 1229504
+  tip Taleen Shimmerthread takes it once your Tailoring skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 97972                        -- Raan Wildwind
+
+step Camping 101: Enchanting
+  when skill Enchanting 1
+  when !knows 1230643
+  tip Nasalanna Windsinger takes it once your Enchanting skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 98284                        -- Raan Wildwind
+
 step Shen'dar Village
   turnin 92514                        -- Constable Aonda
   accept 92517
@@ -237,6 +256,24 @@ step Fenn Fairweather
   when complete 97967
   complete 97967 @45.02,48.44 map 2521 live
   turnin 97967                        -- Fenn Fairweather
+
+step Halassa Fernbreeze
+  when onquest 97968
+  when complete 97968
+  complete 97968 @42.97,43.54 map 2521 live
+  turnin 97968 npc 257021             -- Halassa Fernbreeze
+
+step Taleen Shimmerthread
+  when onquest 97972
+  when complete 97972
+  complete 97972 @44.8,44.25 map 2521 live
+  turnin 97972                        -- Taleen Shimmerthread
+
+step Nasalanna Windsinger
+  when onquest 98284
+  when complete 98284
+  complete 98284 @43.2,43.24 map 2521 live
+  turnin 98284                        -- Nasalanna Windsinger
 
 step Shen'dar Village: kill these as you meet them
   zone Zephras Isle
@@ -366,8 +403,6 @@ step Ayessa Dawnsinger
   accept 93735
   complete 92708 @59.15,79.73         -- talk to Ayessa Dawnsinger
   turnin 92708
-  level 10 only Shaman
-  accept 97243 only Shaman            -- Sessaria Skystride, beside Ayessa: Call of Fire
   accept 93736                        -- Endaria Mistgaze
 
 # ---------------------------------------------------------------- Valanaar
@@ -388,6 +423,12 @@ step Riaani Nightwind
   talk 256083 quest 93737.1 "Listen to Riaani Nightwind"
   level 10 only Warrior
   accept 94003 only Warrior           -- Seena Skybreaker, beside Riaani: The Skybreaker Bulwark
+
+step Sessaria Skystride
+  only Shaman
+  tip Sessaria stands beside Ayessa near the west gate, on your way out to the orchard. Call of Fire starts at Olariaan's Shrine of Flames, just south-east of the orchard.
+  level 10 only Shaman
+  accept 97243 only Shaman            -- Sessaria Skystride: Call of Fire
 
 # ---------------------------------------------------------------- Windfield Orchard
 
@@ -475,9 +516,38 @@ step Ayessa Dawnsinger
   turnin 93738                        -- Ayessa Dawnsinger
   accept 93746
   kill 256247 quest 93746.1
+  collect 277267 quest 97244.1 only Shaman -- Skypriest Faladiel, on the hill south-east of Belathaan, west of the falls above the East Pylon Watchtower
   turnin 93746
   accept 92871
   accept 93740
+
+step Zephras Isle
+  only Shaman
+  zone Zephras Isle
+  goto 51.2,86.2 "Olariaan Swiftburn" live
+
+step Olariaan Swiftburn
+  zone Zephras Isle
+  only Shaman
+  tip Take Faladiel's Heart to Olariaan at the Shrine of Flames, south-west of Valanaar, then head west into the Shen'dar Highlands: Kuramaa's home is in the hills south of the Windsong Crawlers' lakes.
+  turnin 97244                        -- Olariaan Swiftburn
+  accept 97245
+  collect 277269 quest 97245.1
+
+step Zephras Isle
+  only Shaman
+  zone Zephras Isle
+  goto 51.2,86.2 "The Eternal Flame" live
+
+step The Eternal Flame
+  zone Zephras Isle
+  only Shaman
+  tip Once taken, the Eternal Flame lasts six minutes, so the walk to the Brazier of Eternal Flame beside Sessaria in Valanaar has no room for detours. If it runs out, the quest can be taken again from Olariaan.
+  turnin 97245                        -- Olariaan Swiftburn
+  accept 97257
+  use 277329 quest 97257.1 @58.4,78.8
+  complete 97257
+  turnin 97257 reward 5176 263412     -- Sessaria Skystride: Searing Totem, your Fire Totem and the Totem of Charged Flames
 
 # ---------------------------------------------------------------- East Pylon Watchtower
 
@@ -501,7 +571,6 @@ step The East Pylon Watchtower
   kill 270201 quest 92642.2
   kill 252666 quest 92645.1
   collect 255658 quest 93740.1
-  collect 277267 quest 97244.1 only Shaman -- Skypriest Faladiel, on the hill west of the falls just north of the watchtower
   turnin 92642
   turnin 92645
   accept 92880
@@ -525,33 +594,6 @@ step Ur'endra
   only Druid
   tip Ur'endra has her lair in a cave in the bluffs just south of the turncoat's house, where the Shen'dar Highlands meet the Gustberry Lowlands.
   kill 258443 quest 94638.1
-
-step Zephras Isle
-  only Shaman
-  zone Zephras Isle
-  goto 51.2,86.2 "Olariaan Swiftburn" live
-
-step Olariaan Swiftburn
-  zone Zephras Isle
-  only Shaman
-  tip Take Faladiel's Heart to Olariaan at the Shrine of Flames, south-west of Valanaar, then head west into the Shen'dar Highlands: Kuramaa's home is in the hills south of the Windsong Crawlers' lakes.
-  turnin 97244                        -- Olariaan Swiftburn
-  accept 97245
-  collect 277269 quest 97245.1
-
-step Zephras Isle
-  only Shaman
-  zone Zephras Isle
-  goto 51.2,86.2 "The Eternal Flame" live
-
-step The Eternal Flame
-  zone Zephras Isle
-  only Shaman
-  tip Back to Olariaan. Wait for him to light the Brazier of Offering, then carry the flame straight to the Brazier of Eternal Flame beside Sessaria in Valanaar before the timer runs out.
-  turnin 97245                        -- Olariaan Swiftburn
-  accept 97257
-  complete 97257
-  turnin 97257 reward 5176 263412     -- Sessaria Skystride: Searing Totem, your Fire Totem and the Totem of Charged Flames
 
 step Unfortunate News
   zone Zephras Isle
@@ -635,6 +677,12 @@ step The Strange Hermit
   accept 93160
   accept 93172
 
+step Camping 101: Engineering
+  when skill Engineering 1
+  when !knows 1230656
+  tip The Strange Hermit has a Camping 101 for engineers too, and takes it back once your Engineering skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 98285                        -- Strange Hermit
+
 step Windsong Lake
   tip Zephyrseed cones grow south of the hermit; the Wind Hollows drift east of the lake and also drop the Wind Hollow Essences for Endaria's Unwelcome Spirits. The refugees' belongings lie along the north shore of Windsong Lake; Resaan Nimbuswalker is at its north-west end.
   collect 257128 quest 93160.1
@@ -646,6 +694,12 @@ step Windsong Lake
 step The Strange Hermit
   turnin 93160
   turnin 93172
+
+step Strange Hermit
+  when onquest 98285
+  when complete 98285
+  complete 98285 @53.96,38.9 map 2521 live -- talk to the Strange Hermit
+  turnin 98285                        -- Strange Hermit: Camping 101: Engineering
 
 # ---------------------------------------------------------------- Shrine of Akir
 
@@ -682,7 +736,7 @@ step Seena Skybreaker
   turnin 94003                        -- Seena Skybreaker: Defensive Stance
 
 step Valanaar
-  tip Ayessa sends you on to Kalimdor. Once you have trained, board the skycutter at the dock on Valanaar's south-west edge: it flies to northern Mulgore, where Alaana Stormwalker waits.
+  tip Ayessa sends you on to Kalimdor. The skycutter at the dock on Valanaar's south-west edge flies to northern Mulgore, where Alaana Stormwalker waits.
   talk 252476 quest 93836.1 @66.17,76.51 -- talk to Talaanis Shadowsong
   turnin 93836                        -- Talaanis Shadowsong, upstairs
   accept 93090
@@ -720,13 +774,14 @@ step Class trainer
 
 step Traditions of the Bluff
   zone Thunder Bluff
-  tip Eylah Sunhorn wants tauren incense: buy its four parts from Nida the herbalist, Nata the enchanting supplier, Mahu the leatherworking supplier and Naal the cooking supplier, then combine them into Prepared Incense.
+  tip Eylah Sunhorn wants tauren incense, made from four parts that Nida the herbalist, Nata the enchanting supplier, Mahu the leatherworking supplier and Naal the cooking supplier sell.
   getfp "Thunder Bluff"
   accept 97485                        -- Eylah Sunhorn
   buy 278079 x1 npc 3014              -- Bundle of Herbs, from Nida Winterhoof
   buy 278080 x1 npc 3012              -- Bundle of Dried Cedar Twigs, from Nata Dawnstrider
   buy 278081 x1 npc 3005              -- Sinew Thread, from Mahu
   buy 278083 x1 npc 3027              -- Ceremonial Flint and Tinder, from Naal Mistrunner
+  use 278079 quest 97485.1
 
 step Turak Runetotem
   only Druid
@@ -761,37 +816,18 @@ step Ansekhwa
   tip While you're here: learn Staves from Ansekhwa (10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most.
   train 11869                         -- Ansekhwa
 
-step Into Mulgore
-  zone Mulgore
-  tip Take Thunder Bluff's west lift down: the road at its foot runs south-east across Mulgore to the Barrens.
-  goto 37.6,33.0 "Into Mulgore"
+step Fly to Orgrimmar
+  zone Thunder Bluff
+  tip Tal, the wind rider master on the central mesa, flies you to Orgrimmar: Skyborne know that flight from the start. The Camp Taurajo and Crossroads flight paths come in the Barrens guide.
+  fly "Orgrimmar"
+  zone Orgrimmar
 
-step Into The Barrens
-  zone The Barrens
-  goto 41.9,58.6 "Into The Barrens"
-
-step Camp Taurajo
-  zone The Barrens
-  tip The road from Mulgore meets the Gold Road at Camp Taurajo: Omusa Thunderhorn, the wind rider master, stands beside Kirge Sternhorn on your way north to the Crossroads.
-  getfp "Camp Taurajo" npc 10378      -- Omusa Thunderhorn
-
-step The Crossroads
-  zone The Barrens
-  goto 52.2,31.0 "The Crossroads"
-
-# ---------------------------------------------------------------- The Crossroads
-
-step The Crossroads
-  zone The Barrens
-  tip Learn the flight path from Devrak on the tower platform. The Crossroads' own quests come after Silverpine Forest, in the Barrens guide.
-  getfp "Crossroads"
-
-# Rezlak camps beside the road north to Orgrimmar that this walk follows anyway: his quests (Winds in
-# the Desert 834, Securing the Lines 835, A Simmering Storm 97281) are one stop and a short loop into
-# Drygulch Ravine. The mobs (9-10) are easy at 15, and 835 and 97281 still pay their full experience.
+# Rezlak camps beside the road south of Orgrimmar's main gate, a short walk from where the flight lands:
+# his quests (Winds in the Desert 834, Securing the Lines 835, A Simmering Storm 97281) are one stop and a
+# short loop into Drygulch Ravine. The mobs (9-10) are easy at 15, and 835 and 97281 still pay their full experience.
 step Rezlak
   zone Durotar
-  tip Rezlak camps beside the road north to Orgrimmar, below Drygulch Ravine. The stolen sacks lie along the road just east of him.
+  tip Leave Orgrimmar by the main gate and follow the road south: Rezlak camps beside it, below Drygulch Ravine. The stolen sacks lie along the road just east of him.
   accept 834                          -- Rezlak
   collect 4918 quest 834.1 @49.1,22.6 map 1411
   turnin 834                          -- Rezlak
@@ -813,5 +849,5 @@ step Rezlak
 
 step To Orgrimmar
   zone Orgrimmar
-  tip From Rezlak's camp, go on to Orgrimmar's main gate, a few hundred yards away. The next guide starts in Orgrimmar: Thrall takes Welcome to Azeroth, and the zeppelin leaves for Tirisfal Glades and Silverpine Forest.
+  tip Back north up the road to Orgrimmar's main gate, a few hundred yards away. The next guide starts in Orgrimmar: Thrall takes Welcome to Azeroth, and the zeppelin leaves for Tirisfal Glades and Silverpine Forest.
   goto 55.6,72.3 "Orgrimmar's Valley of Strength"

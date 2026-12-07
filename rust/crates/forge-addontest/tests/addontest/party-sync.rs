@@ -26,6 +26,7 @@ step Marshal McBride
 
 step Warriors see Llane
   only Warrior
+  keep safety a stop of its own in this test (a step of places only is a via since #4467)
   goto 50.2,42.3 "Llane Beshere"
 
 step Kobolds
@@ -35,6 +36,7 @@ step Back to the abbey
   turnin 7
 
 step Goldshire
+  keep safety a stop of its own in this test
   goto 42.1,65.9 "Goldshire"
 "#;
 
@@ -46,7 +48,23 @@ levels 1-6
 zone Elwynn Forest
 
 step Somewhere
+  keep safety a stop of its own in this test
   goto 40.0,40.0 "Somewhere"
+"#;
+
+// Another guide whose step kills the same kobolds for the same quest.
+const ALONG: &str = r#"guide forever/alliance/human/01-along
+title Along
+faction Alliance
+race Human
+levels 1-6
+zone Elwynn Forest
+
+step Marshal McBride
+  accept 7
+
+step Kobolds too
+  kill 6 x10 quest 7.1
 "#;
 
 const WORLD: &str = r#"
@@ -110,7 +128,7 @@ stub.advance(1)
 
 fn run(before: &str, ana: (&str, u32), script: &str) -> Vec<Value> {
 	let data = fixture_data();
-	let r = compile_with(&[("northshire.guide", GUIDE), ("elsewhere.guide", OTHER)], &data, None);
+	let r = compile_with(&[("northshire.guide", GUIDE), ("elsewhere.guide", OTHER), ("along.guide", ALONG)], &data, None);
 	let errors: Vec<String> = r.diag.errors().into_iter().map(forge_guide::diag::format).collect();
 	assert_eq!(errors, Vec::<String>::new());
 	let pack = write_our_test_pack(&r.guides);
@@ -155,11 +173,11 @@ emit(line())"#
 		),
 	);
 	assert_eq!(out[0], 3, "the Warrior's live step is his own (Llane)");
-	assert_eq!(out[1], "Ana: on this step", "the Mage on the kobolds: the Warrior-only step between them does not count");
+	assert_eq!(out[1], "With Ana", "the Mage on the kobolds: the Warrior-only step between them does not count");
 	assert_eq!(out[2], "Ana: 1 step ahead", "a real step ahead");
-	assert_eq!(out[3], "Ana: on this step", "matched by its key across pack versions");
+	assert_eq!(out[3], "With Ana", "matched by its key across pack versions");
 	assert_eq!(out[4], false, "another pack version and no key: not placed");
-	assert_eq!(out[5], "Ana: on this step", "0.3.5 member");
+	assert_eq!(out[5], "With Ana", "0.3.5 member");
 	assert_eq!(out[6], "Ana: 1 step ahead", "0.3.5 member a step ahead");
 }
 
@@ -185,10 +203,39 @@ emit({ prompt = prompt() ~= nil, sent = texts() })"#
 		),
 	);
 	assert_eq!(out[0], 4, "the Mage has no Llane step: on the kobolds");
-	assert_eq!(out[1], "Ana: on this step");
+	assert_eq!(out[1], "With Ana");
 	assert_eq!(out[2], "Ana: 1 step behind", "one shared step back, not two");
 	assert_eq!(out[3], "Ana: 1 step ahead");
 	assert_eq!(out[4], json!({ "prompt": false, "sent": ["2A|="] }));
+}
+
+// #2897 (NoOneYouKnow): players on one quest read different step numbers (classes and races have steps of their
+// own) and took it for the guides being out of sync. A member whose live step, on another guide, holds the quest
+// work your live step still has open is "With Ana", like one on your step; one on another guide's other work
+// is still on "other guide".
+#[test]
+fn sync_a_member_on_another_guide_with_the_same_quest_work_is_with_you_2897() {
+	let out = run(
+		MAGE,
+		WARRIOR_ANA,
+		&format!(
+			"{TO_KOBOLDS}{}",
+			r#"
+local function on(guide, i)
+	local m = P.MyPos()
+	p.receive("Ana-TestRealm", "1P|" .. i .. "|0.3.5|" .. m.pack .. "|" .. m.packVersion .. "|" .. guide)
+	p.receive("Ana-TestRealm", "2P|" .. P.StepKey(Polestar.Guides.Get(guide), i) .. "|" .. guide)
+end
+emit(E.GetLiveStep())
+on("forever/alliance/human/01-along", 2)
+emit(line())
+on("forever/alliance/human/01-elsewhere", 1)
+emit(line())"#
+		),
+	);
+	assert_eq!(out[0], 4, "the Mage on the kobolds");
+	assert_eq!(out[1], "With Ana", "the same kobolds for the same quest, on her guide");
+	assert_eq!(out[2], "Ana: other guide");
 }
 
 #[test]
@@ -375,4 +422,41 @@ emit(stub.messages)"#
 	assert!(said[0].contains("Asked your party to sync to your step."), "{said:?}");
 	assert!(said[1].contains("You asked a moment ago: wait 30 seconds."), "{said:?}");
 	assert!(said[2].contains("Ana synced to your guide."), "{said:?}");
+}
+
+// #4787: a guide Polestar builds for one character (a dungeon's pick-up run, a Lookup guide, Free mode:
+// "lookup/<kind>/<id>") is not in the others' copies, and theirs would hold other steps. Asking the party to
+// sync to it sends nothing and says why, instead of every member answering that they can't.
+#[test]
+fn sync_asking_from_a_guide_built_for_your_character_sends_nothing_and_says_why_4787() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+local ok, err = Polestar.RegisterGuide({
+	id = "lookup/pickup/test-stronghold", pack = "lookup", title = "Test Stronghold", category = "Lookup",
+	author = "Polestar", version = 1, lookup = { kind = "pickup", id = "test-stronghold" },
+	steps = { { title = "Somewhere", goals = { { t = "goto", text = "Somewhere", map = 1429, x = 40.0, y = 40.0 } } } },
+})
+emit({ ok, err or false })
+E.SetGuide("lookup/pickup/test-stronghold")
+stub.advance(0.5)
+emit(P.MyPos().guide)
+p.sent = {}
+stub.messages = {}
+emit({ P.RequestSync(), #texts(), stub.messages })
+-- A guide of a pack still asks.
+E.SetGuide(G)
+stub.advance(31)
+p.sent = {}
+emit({ P.RequestSync(), #texts() })"#,
+	);
+	assert_eq!(out[0], json!([true, false]), "the built guide registers");
+	assert_eq!(out[1], "lookup/pickup/test-stronghold");
+	assert_eq!(out[2][0], false, "no request goes out");
+	assert_eq!(out[2][1], 0, "nothing sent");
+	let said: Vec<&str> = out[2][2].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+	assert_eq!(said.len(), 1, "{said:?}");
+	assert!(said[0].contains("built for your character"), "{said:?}");
+	assert_eq!(out[3], json!([true, 1]), "a pack's guide still sends its request");
 }

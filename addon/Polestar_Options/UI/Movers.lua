@@ -3,7 +3,7 @@
 -- mode is asked for: core keeps its door (Polestar/UI/Movers.lua: the
 -- commands, the saved settings, ns.Movers until this loads).
 --
--- /polestar unlock (or Guide > Window > Position > Move frames) lays a dim box
+-- /polestar unlock (or Look > Guide window > Window > Position > Move frames) lays a dim box
 -- with an accent hairline, the frame's name and its size over each frame
 -- registered here, hidden ones too (at their default size). Drag a box to move
 -- its frame (Shift-drag keeps to one axis). It snaps to the screen's centre
@@ -1512,6 +1512,10 @@ if ns.Maps then
 	pointFormat({ key = "instances", label = L["Instance tracker"], frame = G("PolestarInstanceTracker"), settings = "trackers.instances.scale",
 		enabled = function() return ns.Get("maps.instances") ~= false end,
 		size = function() return 230, 30 end }, "maps.trackerPos", { "TOPRIGHT", -220, -220 })
+	-- The dungeon tracker (UI/DungeonTracker.lua), a compact frame too.
+	pointFormat({ key = "dungeonTracker", label = L["Dungeon tracker"], frame = G("PolestarDungeonTracker"), settings = "trackers.dungeon.scale",
+		enabled = function() return ns.Get("trackers.dungeon.enabled") ~= false end,
+		size = function() return 300, 260 end }, "trackers.dungeon.pos", { "TOPRIGHT", -220, -290 })
 end
 if ns.Party then
 	pointFormat({ key = "party", label = L["Party panel"], frame = G("PolestarPartyPanel"), settings = "trackers.party.scale",
@@ -1561,12 +1565,12 @@ ns.OnInit(function()
 end)
 
 ---------------------------------------------------------------------------
--- Settings: Guide > Window > Position
+-- Settings: Look > Guide window > Window > Position, with the window's own lock
 ---------------------------------------------------------------------------
 
 do
 	local ok, err = ns.RegisterOptions({
-		page = L["Guide"], tab = L["Window"], section = L["Position"],
+		page = L["Guide window"], tab = L["Window"], section = L["Position"],
 		controls = {
 			{ kind = "button", icon = "resize", button = L["Unlock"], label = L["Move frames"], new = "0.3.8",
 				help = L["A box over each of Polestar's frames (the guide window, the arrow, the buttons, the alerts and the trackers) to drag where you want it, with a grid and snapping. Also /polestar unlock."],

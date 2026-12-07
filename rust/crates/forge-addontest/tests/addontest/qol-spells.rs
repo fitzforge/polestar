@@ -103,6 +103,28 @@ fn a_ding_with_three_new_spells_tells_those_three_with_their_cost() {
 }
 
 #[test]
+fn a_higher_rank_of_a_talent_spell_waits_for_the_talent_however_many_ranks_up() {
+	// Binding Heal: rank 1 is the talent (401937), ranks 2 to 4 the trainer's at 32, 38 and 44 (#4700).
+	let out = run_qol(
+		r#"
+		Polestar.QoL.SetClassSpells({ PRIEST = "32=1240770:100:2:401937;38=1240771:100:3:1240770;44=1240772:100:4:1240771" })
+		levelUp(38)
+		emit(#cards)
+		KNOWN[401937] = true
+		cards = {}
+		levelUp(38)
+		emit(ids(cards[1] and cards[1].spells))
+		KNOWN[1240770] = true
+		cards = {}
+		levelUp(38)
+		emit(ids(cards[1] and cards[1].spells))"#,
+	);
+	assert_eq!(out[0], 0, "no talent: rank 3 is not offered");
+	assert_eq!(out[1], json!([1240771]), "talent known, rank 2 not trained yet: rank 3 counts");
+	assert_eq!(out[2], json!([1240771]), "rank 2 known: rank 3");
+}
+
+#[test]
 fn a_level_with_nothing_new_shows_no_card_and_a_rank_after_a_missed_one_still_counts() {
 	let out = run_qol(
 		r#"
@@ -430,7 +452,7 @@ fn the_level_up_card_shows_the_spells_their_cost_the_trainer_and_hides_by_itself
 		emit(card())
 		emit(#stub.sounds)
 		stub.advance(31)
-		emit(card().shown)"#,
+		emit(card().shown and card().title or false)"#,
 	);
 	let c = &out[0];
 	assert_eq!(c["shown"], true, "{c}");
@@ -441,7 +463,9 @@ fn the_level_up_card_shows_the_spells_their_cost_the_trainer_and_hides_by_itself
 	assert_eq!(c["route"], "Class trainer: High Priestess Laurena, Stormwind City.", "{c}");
 	assert_eq!(c["act"], "Show me");
 	assert_eq!(out[1], 0, "a quiet card: no chime");
-	assert_eq!(out[2], false, "gone by itself");
+	// Gone by itself; a class quest card waiting behind it (a level 10 Priest's Divine Grace, its giver placed
+	// since #2472) may come up next.
+	assert_ne!(out[2], "3 new spells to train", "gone by itself");
 }
 
 #[test]
@@ -522,8 +546,9 @@ fn costs_leave_zero_units_out() {
 	assert_eq!(out[0], json!(["64s", "1g 5c", "0c", "12g 34s 56c"]));
 }
 
+// #2843: the guide's own training stop wins wherever it is ahead; with none ahead, the planner's trainer.
 #[test]
-fn the_guides_own_training_stop_within_ten_steps_wins_over_the_planners_trainer_as_on_the_training_banner() {
+fn the_guides_own_training_stop_ahead_wins_over_the_planners_trainer_as_on_the_training_banner() {
 	let out = run_ui(
 		r#"
 		uistub.plannerTrainer = { npc = 3171, npcName = "Thotar", map = 1411, x = 51.8, y = 43.5 }
@@ -537,6 +562,10 @@ fn the_guides_own_training_stop_within_ten_steps_wins_over_the_planners_trainer_
 		CT.Hide()
 		uistub.trainStop = { 14, "Thunder Bluff" }
 		Polestar.Fire("LEVELUP_SPELLS", { level = 20, spells = spells(2), cost = 200, money = 1000 })
+		emit(card().route)
+		CT.Hide()
+		uistub.trainStop = { false }
+		Polestar.Fire("LEVELUP_SPELLS", { level = 20, spells = spells(2), cost = 200, money = 1000 })
 		emit(card())
 		CT.Act()
 		emit(lastCall("SetTarget"))"#,
@@ -546,11 +575,12 @@ fn the_guides_own_training_stop_within_ten_steps_wins_over_the_planners_trainer_
 	assert_eq!(near["buttons"], false, "no arrow to another trainer: {near}");
 	assert_eq!(near["laterFirst"], true, "Later leads the row: {near}");
 	assert_eq!(out[1], "Your guide's current step trains you.");
-	let far = &out[2];
-	assert_eq!(far["route"], "Class trainer: Thotar, Durotar.", "{far}");
-	assert_eq!(far["act"], "Show me");
+	assert_eq!(out[2], "The guide trains you in 14 steps (Thunder Bluff).", "a stop further ahead still wins");
+	let none = &out[3];
+	assert_eq!(none["route"], "Class trainer: Thotar, Durotar.", "{none}");
+	assert_eq!(none["act"], "Show me");
 	// Show me aims where the training banner's Show does: the advice's trainer.
-	assert_eq!(out[3], json!(["SetTarget", 1411, 51.8, 43.5, "Thotar"]));
+	assert_eq!(out[4], json!(["SetTarget", 1411, 51.8, 43.5, "Thotar"]));
 }
 
 #[test]

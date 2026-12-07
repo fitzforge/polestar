@@ -1051,3 +1051,150 @@ fn t_3021_duskwood_only_offers_viktori_while_carrying_the_bronze_tube() {
 	assert!(offered("", "174", 0).is_empty(), "holding the quest does not pay for it");
 	assert!(offered("174", "175", 0).is_empty(), "the player already paid");
 }
+
+// #3880 (Fitz on preview5): a level-25 Orc who skipped The Barrens (02) opened The Barrens & Stonetalon Mountains
+// (04); its report read "Isha Awak [hidden: needs Mahren Skyseer from The Barrens & Stonetalon Mountains]" and
+// "Betrayal from Within [hidden: needs Betrayal from Within from ...]": both named a quest this same guide accepts.
+// The hides are right (Mahren Skyseer 874 needs 02's Cry of the Thunderhawk 913; Betrayal from Within 879 needs
+// 02's Blood Shards of Agamaggan 5052), but a left-out accept names the first quest down its chain that this guide
+// does not take and the guide that gives it, never one of this guide's own, whether the plan reached it fresh or
+// through accepts an update passed (CharState().gone, read as this guide's own feeder steps).
+fn hidden_3880(gone: bool) -> Value {
+	let dir = forge_addontest::run::addons_dir();
+	let mark = if gone {
+		r#"
+local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+local G, passed = Polestar.Guides.Get("forever/horde/04-the-barrens"), {}
+for _, step in ipairs(G.steps) do
+	local ids, hit = {}, {}
+	for i, goal in ipairs(step.goals) do
+		ids[i] = goal.t .. ":" .. tostring(goal.quest or goal.npc or goal.item or goal.spell or goal.object or goal.faction or goal.achievement or goal.level or goal.location or goal.map or "")
+		if goal.t == "accept" and (goal.quest == 874 or goal.quest == 879) then hit[ids[i]] = true end
+	end
+	if next(hit) then passed[h(table.concat(ids, ","))] = hit end
+end
+Polestar.CharState().gone = { ["forever/horde/04-the-barrens"] = passed }"#
+	} else {
+		""
+	};
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: r#"local w = stub.world
+w.race, w.faction, w.class, w.className, w.level = "Orc", "Horde", "WARRIOR", "WARRIOR", 25"#
+			.into(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"]), Addon::dir("Polestar_Guides", dir.join("Polestar_Guides")), Addon::dir("Polestar_Guides_Horde", dir.join("Polestar_Guides_Horde"))],
+		script: format!(
+			r#"
+E = Polestar.Engine
+for id, b in pairs(Polestar.MapFrames.era) do stub.world.addMap(id, b) end
+stub.login(); stub.advance(0.25)
+{mark}
+E.SetGuide("forever/horde/04-the-barrens"); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.25)
+local g, own, out = E.GetGuide(), {{}}, {{ own = {{}} }}
+for _, step in ipairs(Polestar.Guides.Get("forever/horde/04-the-barrens").steps) do
+	for _, goal in ipairs(step.goals) do if goal.t == "accept" and goal.quest then own[goal.quest] = true end end
+end
+for q, h in pairs(g.hidden or {{}}) do
+	if own[h.need] then out.own[#out.own + 1] = q .. " needs " .. h.need end
+	if q == 873 or q == 906 then out[tostring(q)] = {{ need = h.need, title = h.needTitle or false, from = h.from or false }} end
+end
+emit(out)"#
+		),
+		..Default::default()
+	})
+	.remove(0)
+}
+
+#[test]
+fn a_left_out_accept_names_the_earlier_guide_s_quest_it_lacks_never_one_of_its_own_guide_3880() {
+	let fresh = hidden_3880(false);
+	let passed = hidden_3880(true);
+	for (gone, out) in [(false, &fresh), (true, &passed)] {
+		assert_eq!(out["own"], json!({}), "gone={gone}: no hidden line names a quest this guide accepts: {out}");
+		for q in ["873", "906"] {
+			assert_eq!(out[q]["from"], "The Barrens", "gone={gone} {q}: the quest it lacks comes from The Barrens: {out}");
+			assert!(out[q]["title"].is_string(), "gone={gone} {q}: {out}");
+		}
+	}
+	assert_eq!(fresh["873"], json!({ "need": 913, "title": "Cry of the Thunderhawk", "from": "The Barrens" }), "{fresh}");
+	assert_eq!(fresh["906"], json!({ "need": 5052, "title": "Blood Shards of Agamaggan", "from": "The Barrens" }), "{fresh}");
+	assert_eq!((&fresh["873"], &fresh["906"]), (&passed["873"], &passed["906"]), "the same line whether an update passed 874 and 879 or not");
+}
+
+// #3925 (Fitz, 24 Nov): an optional class chain (items only, not on the worth-it list: Core/ClassQuestList.lua) is
+// never required. Senani's two accepts, here a class chain listed optional, bring no feeder: the hunt stays out and
+// the two accepts are left out with their hand-ins. A player who holds one of them has the chain under way: it stays.
+#[test]
+fn an_optional_class_chain_brings_no_feeder_and_is_left_out_unless_under_way_3925() {
+	const OPTIONAL: &str = r#"
+Polestar.ClassQuestList = { OptionalGuide = function() return false end, OptionalQuest = function(q) return q == 23 or q == 24 end }
+Polestar.ClassRewards = { rewards = {}, quests = { [23] = { 1024, 23, 0 }, [24] = { 1024, 23, 0 } } }
+"#;
+	let fresh = run("", NEAR, &format!("{OPTIONAL}{OPEN}\nemit(r)"));
+	assert_eq!(
+		fresh["shape"],
+		json!([
+			"Zoram'gar Outpost <test/05 3> accept:216",
+			"Thistlefur Village <test/05 4> kill:216",
+			"Zoram'gar Outpost <test/05 5> turnin:216",
+			"Zoram'gar Outpost accept:6442 accept:99",
+			"Splintertree Post accept:25",
+			"Karang Amakkar goto accept:6621",
+			"Night Run turnin:25",
+		]),
+		"{fresh}"
+	);
+	assert_eq!(fresh["hidden"], json!([23, 24]), "{fresh}");
+	let held = run("w.onQuest(23, {})", NEAR, &format!("{OPTIONAL}{OPEN}\nemit(r)"));
+	assert!(held["shape"].as_array().unwrap().iter().any(|s| s.as_str().unwrap().contains("turnin:23")), "the chain under way keeps its hand-in: {held}");
+	assert!(!held["hidden"].as_array().unwrap().iter().any(|q| q == 23), "{held}");
+}
+
+// #4703 (Lenny): Scarlet Diversions came into the Azshara guide as a feeder from the Felwood guide with its tent and
+// its hand-in, but not the Flame in a Bottle from the Box of Incendiaries: that collect names no quest, so the plan
+// never took it, and the player stood at the tents with nothing to torch them. An untied collect of an item a quest's
+// goal of the same guide uses goes with that quest, from the step whose `when` holds: the giver's, beside the
+// accept, for a character without it; the crate's own step for one who holds it; none for one who already carries
+// the item (its step would be hidden, but its cost would count against the chain).
+#[test]
+fn t_4703_a_feeder_quest_brings_the_untied_collect_of_the_item_it_uses() {
+	for (setup, want) in [
+		("w.onQuest(920, {})\n", json!(["Box <test/earlier 2> collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+		("", json!(["Derrington <test/earlier 1> accept:920 collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+		("w.onQuest(920, {})\nw.items[777] = 1\n", json!(["Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+	] {
+		let out = run(
+			setup,
+			NEAR,
+			r#"
+local A = 1440
+local function at(t, q, pre)
+	return { t = t, quest = q, title = "Diversions", map = A, x = 71, y = 64, pre = pre, qlvl = 26 }
+end
+local flame = { t = "collect", item = 777, itemName = "Flame", map = A, x = 71, y = 64 }
+assert(Polestar.RegisterGuide({ id = "test/earlier", pack = "test", title = "Earlier", faction = "Horde", minLevel = 26, maxLevel = 30, next = "test/later", steps = {
+	{ title = "Derrington", when = { { k = "onquest", neg = true, q = { 920 } } }, goals = { at("accept", 920), flame } },
+	{ title = "Box", when = { { k = "onquest", q = { 920 } }, { k = "has", neg = true, n = 1, item = 777 } }, goals = { flame } },
+	{ title = "Tents", goals = { { t = "use", item = 777, itemName = "Flame", quest = 920, oi = 1, map = A, x = 72, y = 65 }, at("complete", 920) } },
+	{ title = "Bulwark", goals = { { t = "turnin", quest = 920, title = "Diversions", npc = 55501, map = A, x = 71, y = 64 } } },
+} }))
+Polestar.RegisterGuide({ id = "test/later", pack = "test", title = "Later", faction = "Horde", minLevel = 26, maxLevel = 30, steps = {
+	{ title = "Later", goals = { at("accept", 930, { 920 }) } },
+} })
+-- The Codex: the quest is handed in to Derrington, whom the later guide never visits.
+Polestar.Codex = Polestar.Codex or {}
+Polestar.Codex.Quest = function(id) return { id = id, title = "Quest " .. id, faction = "H", ["end"] = id == 920 and { npc = { 55501 } } or nil } end
+E.SetGuide("test/later"); flush()
+local out = {}
+for i, step in ipairs(E.GetGuide().steps) do
+	local q = {}
+	for _, goal in ipairs(step.goals) do q[#q + 1] = goal.t .. (goal.quest and (":" .. goal.quest) or "") end
+	out[i] = step.title .. (step.feeder and (" <" .. step.feeder .. " " .. step.feederStep .. ">") or "") .. " " .. table.concat(q, " ")
+end
+emit(out)
+"#,
+		);
+		assert_eq!(out, want, "setup: {setup}");
+	}
+}

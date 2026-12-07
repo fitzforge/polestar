@@ -37,6 +37,7 @@ emit({
 	way = SLASH_POLESTARWAY1 ~= nil,
 	recorderSlash = SlashCmdList.POLESTARREC ~= nil,
 	recorderCommand = type(PolestarRecorder_Command),
+	commandBox = type(Polestar.UI.ShowCommandBox),
 	menus = #__menus,
 	special = #special,
 	openMap = Polestar.Compat.CanOpenWorldMap(),
@@ -100,6 +101,7 @@ fn with_the_gamepad_interface_polestar_keeps_to_its_own_windows_and_its_minimap_
 		"no slash command, menu entry, UISpecialFrames entry or world map opened from addon code"
 	);
 	assert_eq!(r["recorderCommand"], "function", "the Recorder's page in Polestar's options still runs its commands");
+	assert_eq!(r["commandBox"], "function", "the command box runs Polestar's commands in place of the slash commands");
 	assert_eq!(r["minimapButton"], true, "the minimap button, on by default");
 }
 
@@ -143,8 +145,9 @@ const ALLOWED: &[(&str, usize, &str)] = &[
 	("Polestar/Nav/Journey.lua", 8, "the map's canvas click handler and /way, neither with the gamepad interface, and the same handler on the maps MapCanvas.Add hands over; wayTaken only reads"),
 	("Polestar/Nav/Nearby.lua", 3, "the tracking menus, not with the gamepad interface"),
 	("Polestar/Maps/Services.lua", 3, "the service tracking menus, not with the gamepad interface"),
-	("Polestar/UI/QuestLinks.lua", 3, "the quest menus, not with the gamepad interface"),
+	("Polestar/UI/QuestLinks.lua", 5, "the quest menus and quest details button, not with the gamepad interface"),
 	("Polestar/UI/GuideFrameMenu.lua", 2, "the quest log menu's pin entry, not with the gamepad interface"),
+	("Polestar/UI/GuideFrameBanner.lua", 3, "the question before skipping a grind that leaves you behind (GF.SkipStep, #4948), a popup only without the gamepad interface (with it, chat and a second skip)"),
 	("Polestar/QoL/QoL.lua", 2, "dialogs closed for the player (QoL.ClosePopup), never with the gamepad interface (its focus owns them)"),
 	("Polestar/Quests/DeleteWarning.lua", 2, "a line added to the delete dialog, never with the gamepad interface (its focus owns the dialogs)"),
 	("Polestar/Quests/SellWarning.lua", 4, "the buyback question, never with the gamepad interface (its focus owns the dialogs)"),
@@ -156,9 +159,10 @@ const ALLOWED: &[(&str, usize, &str)] = &[
 	("Polestar/UI/GameMenu.lua", 1, "the game menu's Polestar button closes the menu (HideUIPanel); never with the gamepad interface, which gets no button"),
 	("Polestar/UI/OptionsLoader.lua", 2, "closing the game's Settings panel, never with the gamepad interface or in combat"),
 	("Polestar/UI/Gamepad.lua", 3, "a window's override bindings, only with the keyboard and mouse interface; the gamepad interface's focused window only read (a field, never a call)"),
-	("Polestar/QoL/Buttons.lua", 4, "the step key's interact stage binds its keys over, never with the gamepad interface; Buttons.PingLine only reads the client's /ping word (SLASH_PING1, a string) for a macro the player's own click runs"),
+	("Polestar/QoL/Buttons.lua", 5, "the step key's interact stage binds its keys over, never with the gamepad interface; Buttons.PingLine and Buttons.MarkCommand only read the client's /ping and target marker words (SLASH_PING1, SLASH_TARGET_MARKER1-4, strings) for a macro the player's own click runs"),
 	("Polestar_Recorder/Commands.lua", 3, "/psrec, not with the gamepad interface"),
 	("Polestar_Recorder/Panel.lua", 1, "the Recorder window's Escape entry, not with the gamepad interface"),
+	("Polestar_Diagnostics/Diagnostics.lua", 2, "/psdiag, not with the gamepad interface"),
 ];
 
 fn lua_files(dir: &Path) -> Vec<PathBuf> {
@@ -182,8 +186,8 @@ fn lua_files(dir: &Path) -> Vec<PathBuf> {
 fn every_reach_into_the_game_s_ui_is_guarded_for_the_gamepad_interface_and_listed() {
 	let reaches = regex::Regex::new(&format!(r"\b({})\b", REACHES.join("|"))).unwrap();
 	let comment = regex::Regex::new(r"(^|\s)--.*$").unwrap();
-	// Polestar_Arcade is Freedoom Arcade, a program of its own with its own commands: Polestar never loads it
-	// with the gamepad interface on (Maps/Arcade.lua).
+	// Polestar_Arcade is Freedoom Arcade, a program of its own with its own commands: with the gamepad interface on
+	// Polestar loads it for Tetris alone (Maps/Arcade.lua) and it registers none of them (src/main.lua; tests/gamepad-arcade.test.js).
 	let skip = regex::Regex::new(r"^Polestar_(Names_|Guides|Arcade$)").unwrap();
 	let addons = addons_dir();
 	let mut found: BTreeMap<String, usize> = BTreeMap::new();

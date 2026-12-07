@@ -15,15 +15,29 @@
 --       (a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
 --       a child quest's `parent`: the quest its giver wants in the log, nil when none or
 --       the pack predates it; a quest's `direct`: true when it is handed in at
---       one talk, never in the log (Bloodpetal Sprouts, #2686);
+--       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
+--       when the game offers it again once handed in (A Broken Trap), nil otherwise or
+--       when the pack predates it;
+--       a quest's `kind`: "solo" | "class" | "profession" | "dungeon" | "raid" |
+--       "group-elite" | "pvp" | "event" | "repeatable" ("solo" when the pack has no
+--       mark, as a pack predating it); `logArea`: the AreaTable id the quest log files
+--       it under and `logZone` that zone's uiMap (nil for a class, profession or
+--       event sort, or an instance; Thunder Bluff's quests under 1456 while their
+--       givers stand on Mulgore's 1412); `seen`: true when established players were
+--       offered it on Forever (recordings), nil otherwise; `money`: the copper it
+--       pays and `rep` = { { faction, value }, ... } the reputation it gives
+--       (Forever's web quest lists; nil: not known, 0 or {}: none);
 --       an event objective's `map`, `x`, `y`, `f`: where it is done, when known;
 --       a talk objective's `id`: the NPC to speak to, absent from packs before it;
 --       an NPC's or object's spawns { map, x, y, f, z }: z the height of its
 --       spawn there, nil when not known or the pack predates it)
 --   Codex.FollowUps(questId) -> { quest, ... }   -- the quests whose pre or preAny names it
 --   Codex.Spell(spellId) -> { id, kind, item, name, class } | nil
+--   Codex.Profession(skillLine) -> { id, name, ranks = { { minSkill, max, A = { npc, ... }, H = { ... } } },
+--       trainerSkill = { [npc] = skill } } | nil   -- ranks may be empty when the pack records only recipe teachers
 --   Codex.RecipeItems(spellId) -> { itemId, ... } | nil   -- the recipe items that teach a craft
 --       (each recipe item's record names its spell), in pack order; built on the first ask (#2505)
+--   Codex.RecipeTrainers(spellId) -> { npcId, ... } | nil -- exact teachers; absent in older packs
 --   Codex.Name(kind, id) -> name | nil   -- no decoding; "item" spans every item kind,
 --                                           "npc" npc + rare, "object" object + treasure
 --   Codex.EnglishName(kind, id) -> name | nil   -- as Name, always the pack's English (a
@@ -33,7 +47,9 @@
 --       "\2" .. folded .. "\1" .. id .. "," .. quality .. "," .. status .. "," .. #name .. "\n"
 --       (folded = Search.Fold(name) without its leading space; status r|n|'')
 --   Codex.WithRole(role) -> { npcId, ... } sorted (role as in npc.roles: "vendor",
---       "trainer:164" profession trainers by skillLine, "class:MAGE" class trainers)
+--       "trainer:164" profession trainers by skillLine, "class:MAGE" class trainers); "vendor" and
+--       "repair" leave out an NPC whose selling waits on a quest not handed in yet (npc.vendorAfter, #3138:
+--       Zorbin Fandazzle after Zapped Giants), read again after each hand-in
 --   Codex.Loot(kind, id) -> { itemId, ... }   -- kind "rare" | "npc" (npc + rare) | "treasure" |
 --       "object" (object + treasure); what rares and treasures drop, best-known first
 --       (capped); empty table when unknown
@@ -199,6 +215,11 @@ local STRING_FIELD = { instance = true }
 
 -- s: a talk-to objective (an NPC to speak to); `t` alone is the tame flag.
 local OBJECTIVE = { k = "kill", i = "item", o = "object", e = "event", s = "talk" }
+-- A quest's kind by its K field's code (the Codex build's pack.rs kind_code).
+local QUEST_KIND = {
+	c = "class", p = "profession", d = "dungeon", r = "raid", g = "group-elite", v = "pvp", e = "event",
+	y = "repeatable",
+}
 
 ---------------------------------------------------------------------------
 -- Decoding helpers
@@ -323,8 +344,14 @@ local function decodeItem(group, id, s)
 	return rec
 end
 
+-- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
+-- [;v<quest>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
+-- s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
+-- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants).
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local vendorAfter
+	if n >= 8 and sub(t[n], 1, 1) == "v" then vendorAfter, n = tonumber(sub(t[n], 2)), n - 1 end
 	local title
 	if n >= 8 and sub(t[n], 1, 1) == "t" then title, n = unesc(sub(t[n], 2)), n - 1 end
 	local heights
@@ -342,6 +369,9 @@ local function decodeNpc(group, id, s)
 		rare = find(flags, "r", 1, true) ~= nil,
 		elite = find(flags, "e", 1, true) ~= nil,
 		boss = find(flags, "b", 1, true) ~= nil,
+		ghostOnly = find(flags, "g", 1, true) ~= nil or nil,
+		rareSpawn = find(flags, "s", 1, true) ~= nil or nil,
+		vendorAfter = vendorAfter,
 		instance = unesc(t[5]),
 		roles = roles,
 		subName = title,
@@ -374,7 +404,7 @@ local function decodeQuest(group, id, s)
 	local t, n = split(s, ";")
 	local rec = {
 		id = id, title = nameOf(group, id),
-		level = tonumber(t[1]), minLevel = tonumber(t[2]),
+		level = tonumber(t[1]), minLevel = tonumber(t[2]), kind = "solo",
 		faction = t[3] ~= "" and t[3] or nil,
 		races = tonumber(t[4]), classes = tonumber(t[5]), zone = tonumber(t[6]),
 		start = { npc = numbers(t[7]), object = numbers(t[8]), item = numbers(t[9]) },
@@ -414,15 +444,57 @@ local function decodeQuest(group, id, s)
 		elseif f == "d" then
 			-- Handed in at one talk, never in the log (#2686: Bloodpetal Sprouts).
 			rec.direct = true
+		elseif lead == "v" then
+			-- One of a set its giver offers one at a time (#3601: Pix's weekly In Demand quests): v<set name>.
+			rec.rotation = unesc(sub(f, 2))
+		elseif f == "n" then
+			-- No recording has shown it on Forever yet (the Nightmare Incursion missions).
+			rec.unseen = true
+		elseif f == "y" then
+			-- Offered again once handed in (A Broken Trap).
+			rec.repeatable = true
+		elseif lead == "K" then
+			-- What kind of quest it is (the Codex build's questlog.rs): K<code>;
+			-- none: "solo".
+			rec.kind = QUEST_KIND[sub(f, 2)] or rec.kind
+		elseif lead == "Z" then
+			-- Where the quest log files it: Z<AreaTable id>,<uiMap> (the map
+			-- empty for an instance): Thunder Bluff's quests under Thunder
+			-- Bluff, though their givers stand on Mulgore's map.
+			local _, _, area, map = find(f, "^Z(%d+),(%d*)$")
+			rec.logArea, rec.logZone = tonumber(area), tonumber(map)
+		elseif f == "S" then
+			-- Established players were offered it on Forever (recordings).
+			rec.seen = true
+		elseif lead == "M" then
+			-- The money it pays, copper (Forever's web quest lists): M<copper>.
+			rec.money = tonumber(sub(f, 2))
+		elseif lead == "R" then
+			-- The reputation it gives: R<faction>,<amount>,...; R alone: none.
+			local rep, list = {}, numbers(sub(f, 2))
+			for i = 1, #list - 1, 2 do rep[#rep + 1] = { faction = list[i], value = list[i + 1] } end
+			rec.rep = rep
+		elseif f == "w" then
+			-- Its objective must be done before something wears off (Mother's
+			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
+			rec.timed = true
 		elseif f == "t" then
 			-- The kill objective before it is a beast to tame (Taming the Beast).
 			local o = rec.objectives[#rec.objectives]
 			if o then o.tame = true end
 		elseif lead == "a" then
-			-- The kill objective before it is done by using this item on the
-			-- NPC (the Codex build's useItem, #2468): a<item>.
+			-- The kill or event objective before it is done by using this item
+			-- (the Codex build's useItem: on the NPC, #2468; at the event's
+			-- place, #4270: the Pile of Pylon Parts at each pylon): a<item>.
 			local o = rec.objectives[#rec.objectives]
 			if o then o.useItem = tonumber(sub(f, 2)) end
+		elseif lead == "j" then
+			-- What that use spends, gathered before it (the Codex build's
+			-- reagent, #4270: four Coalesced Mana Crystals from the Unstable
+			-- Mana Rifts for each pylon): j<item>,<count>,<npc>.
+			local o = rec.objectives[#rec.objectives]
+			local _, _, item, count, npc = find(f, "^j(%d+),(%d+),(%d+)$")
+			if o and item then o.reagent = { item = tonumber(item), count = tonumber(count), npc = tonumber(npc) } end
 		elseif lead == "m" then
 			-- The kill objective before it is of a target this item calls up
 			-- (the Codex build's summonItem, #2326: Yeh'kinya's Bramble on a dead
@@ -434,6 +506,12 @@ local function decodeQuest(group, id, s)
 			-- bramble is used on, dead): g<npc>,<npc>...
 			local o = rec.objectives[#rec.objectives]
 			if o then o.summonOn = numbers(sub(f, 2)) end
+		elseif lead == "f" then
+			-- The items the item objective before it is made from, that the
+			-- quest needs (the Codex build's madeFrom, #4148: the Essence of
+			-- Hakkar fills the Egg of Hakkar): f<item>,<item>...
+			local o = rec.objectives[#rec.objectives]
+			if o then o.madeFrom = numbers(sub(f, 2)) end
 		elseif lead == "p" then
 			-- Where the objective before it is done (an event's area): p<map>,<x>,<y>,<f>.
 			local o = rec.objectives[#rec.objectives]
@@ -476,7 +554,9 @@ local function decodeInstance(group, id, s)
 	if t[5] and t[5] ~= "" then
 		local e = split(t[5], ",")
 		-- approx: the client's corpse point (where a ghost returns), not the way in.
-		rec.entrance = { map = tonumber(e[1]), x = tonumber(e[2]) / 10, y = tonumber(e[3]) / 10, f = e[4] ~= "" and e[4] or nil, approx = e[5] == "a" or nil }
+		-- The main door's optional height follows the Alliance triplet when present.
+		local z = tonumber(e[e[8] and 9 or 6])
+		rec.entrance = { map = tonumber(e[1]), x = tonumber(e[2]) / 10, y = tonumber(e[3]) / 10, f = e[4] ~= "" and e[4] or nil, approx = e[5] == "a" or nil, z = z }
 		-- The Alliance's own way in (the City of Dalaran): an Alliance character's entrance.
 		if e[8] and ns.Compat.GetPlayerFaction() == "Alliance" then
 			rec.entrance = { map = tonumber(e[6]), x = tonumber(e[7]) / 10, y = tonumber(e[8]) / 10 }
@@ -513,11 +593,30 @@ local function decodeSpell(group, id, s)
 	return { id = id, name = (N and N.Spell(id)) or nameOf(group, id), kind = unesc(t[1]), item = tonumber(t[2]), class = unesc(t[3]) }
 end
 
+local function ids(s)
+	local out = {}
+	for v in gmatch(s or "", "%d+") do out[#out + 1] = tonumber(v) end
+	return out
+end
+
+local function decodeProfession(group, id, s)
+	local t, n = split(s, ";")
+	local ranks = {}
+	for i = 1, n - 1 do
+		local f = split(t[i], ",")
+		ranks[i] = { minSkill = tonumber(f[1]) or 0, max = tonumber(f[2]) or 0, A = ids(f[3]), H = ids(f[4]) }
+	end
+	local gates, g = {}, numbers(t[n])
+	for i = 1, #g - 1, 2 do gates[g[i]] = g[i + 1] end
+	return { id = id, name = nameOf(group, id), ranks = ranks, trainerSkill = gates }
+end
+
 local DECODE = {
 	item = decodeItem, mount = decodeItem, pet = decodeItem, recipe = decodeItem, tabard = decodeItem,
 	npc = decodeNpc, rare = decodeNpc,
 	object = decodeObject, treasure = decodeObject,
 	quest = decodeQuest, instance = decodeInstance, faction = decodeFaction, spell = decodeSpell,
+	profession = decodeProfession,
 }
 
 ---------------------------------------------------------------------------
@@ -729,6 +828,19 @@ function Codex.Spell(id)
 	return get("spell", id)
 end
 
+function Codex.Profession(line)
+	line = tonumber(line)
+	if not (line and ready()) then return nil end
+	return get("profession", line)
+end
+
+function Codex.RecipeTrainers(spell)
+	spell = tonumber(spell)
+	if not (spell and ready()) then return nil end
+	local teachers = nameOf("recipeTrainer", spell)
+	return teachers and numbers(teachers) or nil
+end
+
 -- spellId -> the recipe items whose record names it (field 3 of an item record:
 -- quality and flags; required level; spell), read off the raw records without
 -- decoding them; kept on Codex.recipeIndex until another recipe chunk registers.
@@ -807,13 +919,43 @@ function Codex.Loot(kind, id)
 	return rec and rec.loot or EMPTY
 end
 
+-- The NPCs of the "vendorAfter" index whose quest (npc.vendorAfter) is not
+-- handed in yet: they don't sell yet, so "vendor" and "repair" leave them out.
+local SELLS = { vendor = true, repair = true }
+local function notSelling()
+	local out
+	for _, id in ipairs(numbers(nameOf("role", "vendorAfter"))) do
+		local npc = Codex.Npc(id)
+		local q = npc and npc.vendorAfter
+		if q and not ns.Compat.IsQuestCompleted(q) then
+			out = out or {}
+			out[id] = true
+		end
+	end
+	return out
+end
+
 function Codex.WithRole(role)
 	if role == nil or not ready() then return {} end
 	local hit = roleCache[role]
 	if hit then return hit end
 	hit = numbers(nameOf("role", role))
+	local skip = SELLS[role] and notSelling()
+	if skip then
+		local kept = {}
+		for _, id in ipairs(hit) do
+			if not skip[id] then kept[#kept + 1] = id end
+		end
+		hit = kept
+	end
 	roleCache[role] = hit
 	return hit
+end
+-- A hand-in may open a shop (vendorAfter): the vendor lists are read again.
+if ns.RegisterEvent then
+	ns.RegisterEvent("QUEST_TURNED_IN", function()
+		roleCache.vendor, roleCache.repair = nil, nil
+	end)
 end
 
 -- flags ("" or quality digit, then status letter) -> quality, status

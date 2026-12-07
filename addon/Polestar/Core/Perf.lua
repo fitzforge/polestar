@@ -31,7 +31,8 @@
 -- ("#3/14"). The game's profiler's figures count every Polestar frame's
 -- scripts, so far above what the handlers add up to, the time is in code the
 -- probe does not wrap (a bare OnUpdate or C_Timer: UI/NameTargets.lua's
--- watcher, Alts/Snapshot.lua's write, Nav/Journey.lua's tell).
+-- watcher, Nav/Journey.lua's tell, a hooksecurefunc hook). An OnUpdate made
+-- after login goes by its frame's name ("OnUpdate under Minimap").
 --
 -- /polestar perf report shows it all to copy; /polestar report carries a
 -- compact section (Perf.ReportLines). Nothing personal: no names, realms or
@@ -47,6 +48,7 @@ ns.Perf = Perf
 local SPIKE_MS = 2
 local FRAME_MS = 5
 local HITCH_MS = 50
+local BIG = 5
 local RING = 200
 local SAMPLE_EVERY = 5
 local TOP_K = 5
@@ -66,7 +68,10 @@ local clock
 local startedAt, stoppedAt
 local cost -- the probe's own cost per call, ms
 local stats, sites, calls
-local ring, ringHead, ringCount, spikes, slowFrames
+-- bigFrames: the BIG largest frames of HITCH_MS or more (Polestar's handlers, or the profiler's figure for Polestar
+-- and Polestar_Nav), largest first, kept whatever the ring drops (#3881: a 27-minute session's 826 ms frame had
+-- left the ring of the last RING spikes long before the report, so the report named none).
+local ring, ringHead, ringCount, spikes, slowFrames, bigFrames
 local hitches
 local depth, debt, childMs = 0, 0, {}
 -- This frame's handlers (the outermost ones) and its three slowest.
@@ -121,7 +126,40 @@ end
 -- Runs fn through the plain SafeCall and times it. The probe's own work
 -- inside a handler (its children's bookkeeping, noting where timers are
 -- made) is `debt`, taken off the handler's time.
+local noteSite
+-- An OnUpdate script made after login while the probe was off has no made-at
+-- name: it is named by the frame it runs on, or that frame's nearest named
+-- ancestor ("OnUpdate under Minimap"), once each. (Fitz's 0.4.4 probes showed
+-- the minimap route lines' driver as "timer ?": 14 s in 35 minutes.) A timer's
+-- callback has no frame and stays as it was.
+local function nameByFrame(fn, f)
+	if type(f) ~= "table" or type(f.GetObjectType) ~= "function" then return end
+	local t = clock()
+	local x, hops, name = f, 0, nil
+	while x and hops < 8 and not name do
+		local n = x.GetName and x:GetName()
+		if n then
+			name = (hops == 0 and "OnUpdate on " or "OnUpdate under ") .. n
+		else
+			x, hops = x.GetParent and x:GetParent(), hops + 1
+		end
+	end
+	sites[fn] = name or "OnUpdate on an unnamed frame"
+	debt = debt + (clock() - t)
+end
 local function timed(fn, kind, where, ...)
+	-- ns.SafeCall's callers pass functions made anywhere (a module's method, a
+	-- follower): noted where they are called from, once each ("call ?" before).
+	-- A button's click (Theme/Widgets.lua W.Button, through SafeCall) goes by its label: "call click Search".
+	if kind == 4 and sites[fn] == nil then
+		local b = ...
+		if type(b) == "table" and rawget(b, "psClick") then
+			local label = b.Label and b.Label.GetText and b.Label:GetText()
+			sites[fn] = "click " .. ((type(label) == "string" and label ~= "") and label or "a button")
+		end
+	end
+	if kind == 4 and sites[fn] == nil and not ns.MadeAt(fn) then noteSite(fn) end
+	if kind == 3 and sites[fn] == nil and not ns.MadeAt(fn) then nameByFrame(fn, (...)) end
 	local d = depth + 1
 	depth = d
 	childMs[d] = 0
@@ -168,6 +206,14 @@ end
 local NAV = "Polestar_Nav"
 local navLoaded
 
+-- What happened in a frame outside the handlers the probe wraps, for a slow
+-- frame no handler accounts for (#3640: a 416 ms frame came with no name):
+-- the addons loaded in it (ADDON_LOADED) and the memory a collection freed.
+local frameLoads, lastKB = {}, nil
+local function onLoaded(_, event, name)
+	if event == "ADDON_LOADED" and #frameLoads < 4 then frameLoads[#frameLoads + 1] = tostring(name) end
+end
+
 -- Once a frame: the frame's handlers against the profiler's figures.
 local function onFrame()
 	local mine, nav, all, app
@@ -184,15 +230,34 @@ local function onFrame()
 		if app > hitches.worst then hitches.worst = app end
 		if ours then hitches.ours = hitches.ours + 1 end
 	end
+	local kb = collectgarbage("count")
 	if ours then
 		slowFrames = slowFrames + 1
 		local e = { t = now(), slow = true, ms = fSum, calls = fCalls, mine = mine, nav = nav, all = all, app = app, top = {} }
 		for i = 1, 3 do
 			if fKey[i] then e.top[i] = place({ key = fKey[i], kind = fKind[i], where = fWhere[i], ms = fMs[i] }) end
 		end
+		local outside = (mine or 0) + (nav or 0) - fSum
+		if outside >= 1 then e.outside = outside end
+		if #frameLoads > 0 then e.loads = table.concat(frameLoads, ",") end
+		-- The Lua heap's change since the last frame: a collection freed it, or the work allocated (time outside the
+		-- handlers that allocated nothing was in the client's own calls, not Lua).
+		if lastKB and lastKB - kb >= 1024 then e.freedKB = lastKB - kb elseif lastKB and kb - lastKB >= 1024 then e.grewKB = kb - lastKB end
 		context(e)
 		push(e)
+		local size = max(fSum, (mine or 0) + (nav or 0))
+		if size >= HITCH_MS then
+			e.size = size
+			local i = #bigFrames + 1
+			while i > 1 and bigFrames[i - 1].size < size do i = i - 1 end
+			if i <= BIG then
+				table.insert(bigFrames, i, e)
+				bigFrames[BIG + 1] = nil
+			end
+		end
 	end
+	lastKB = kb
+	if #frameLoads > 0 then frameLoads = {} end
 	clearFrame()
 end
 
@@ -256,7 +321,7 @@ local function sample()
 	topSlow = top(M.CountTimeOver10Ms) or topSlow
 end
 
-local function noteSite(fn)
+noteSite = function(fn)
 	if type(fn) ~= "function" or sites[fn] ~= nil then return end
 	local t = clock()
 	sites[fn] = type(debugstack) == "function" and ns.OurSite(debugstack(2, 12, 0) or "", SKIP) or false
@@ -298,7 +363,7 @@ end
 
 local function reset()
 	stats, sites, calls = {}, setmetatable({}, { __mode = "k" }), 0
-	ring, ringHead, ringCount, spikes, slowFrames = {}, 0, 0, 0, 0
+	ring, ringHead, ringCount, spikes, slowFrames, bigFrames = {}, 0, 0, 0, 0, {}
 	hitches = { n = 0, ours = 0, worst = 0 }
 	base, last, overall, game, topPeak, topSlow = {}, {}, nil, nil, nil, nil
 	depth, debt = 0, 0
@@ -348,6 +413,9 @@ function Perf.Start()
 	ns.SetProbe(timed)
 	watcher = watcher or CreateFrame("Frame")
 	watcher:SetScript("OnUpdate", onFrame)
+	watcher:SetScript("OnEvent", onLoaded)
+	watcher:RegisterEvent("ADDON_LOADED")
+	frameLoads, lastKB = {}, nil
 	-- Not ns.NewTicker: the probe's own sampling stays out of what it times.
 	sampler = C_Timer.NewTicker(SAMPLE_EVERY, function() call(sample) end)
 	return true
@@ -360,6 +428,7 @@ function Perf.Stop()
 	ns.SetProbe(nil)
 	unwrapMaking()
 	watcher:SetScript("OnUpdate", nil)
+	watcher:UnregisterEvent("ADDON_LOADED")
 	if sampler then sampler:Cancel() end
 	sampler = nil
 	call(sample)
@@ -447,6 +516,10 @@ local function spikeText(e)
 			s = s .. fmt(" (profiler: Polestar %s%s, addons %s, game %s)", ms1(e.mine), e.nav and (", Polestar_Nav " .. ms1(e.nav)) or "", ms1(e.all), ms1(e.app))
 		end
 		if #tops > 0 then s = s .. ": " .. concat(tops, ", ") end
+		if e.outside then s = s .. fmt("; %s ms outside the handlers", ms1(e.outside)) end
+		if e.loads then s = s .. "; loaded " .. e.loads end
+		if e.freedKB then s = s .. fmt("; garbage collected %.1f MB", e.freedKB / 1024) end
+		if e.grewKB then s = s .. fmt("; Lua memory grew %.1f MB", e.grewKB / 1024) end
 	else
 		s = fmt("%s %s ms (own %s)", handler(e.key, e.kind, e.where, nil, e.at, e.of), ms1(e.ms), ms1(e.own))
 		if e.depth > 1 then s = s .. " nested" end
@@ -519,7 +592,7 @@ function Perf.ReportLines()
 	local out = { headLine() }
 	local w = worst(list, false)
 	if w then out[#out + 1] = "  worst call: " .. spikeText(w) end
-	local f = worst(list, true)
+	local f = bigFrames[1] or worst(list, true)
 	if f then out[#out + 1] = "  worst frame: " .. spikeText(f) end
 	local totals, parts = byTotal(), {}
 	for i = 1, math.min(3, #totals) do
@@ -571,6 +644,10 @@ function Perf.ReportText()
 		end
 		if list[#list].guide then out[#out + 1] = "Guide at the last spike: " .. tostring(list[#list].guide) end
 	end
+	if #bigFrames > 0 then
+		out[#out + 1] = fmt("Largest frames (%d ms or more, largest first):", HITCH_MS)
+		for _, e in ipairs(bigFrames) do out[#out + 1] = fmt("  %s %s", duration(e.t), spikeText(e)) end
+	end
 	names = nil
 	return concat(out, "\n")
 end
@@ -608,7 +685,178 @@ ns.RegisterCommand("perf", function(rest)
 	elseif arg == "reset" then
 		Perf.Reset()
 		ns.Print(L["Perf probe: measurements cleared."])
+	elseif arg == "login" then
+		-- What this session's login cost (Core/Perf.lua's login times), measured whether the probe ran or not.
+		local text = ns.LoginTimes and ns.LoginTimes.Text()
+		if text then ns.Fire("SHOW_COPY", L["Polestar login times"], text) end
 	else
 		ns.Print(L["/polestar perf: on, off, report or reset"])
+		ns.Print(L["/polestar perf login: what this login or /reload cost Polestar"])
 	end
 end, L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"], true)
+
+---------------------------------------------------------------------------
+-- Login times
+---------------------------------------------------------------------------
+
+-- What a login or /reload cost Polestar, taken every session without asking
+-- (a clock read around each lifecycle callback and each addon Polestar loads,
+-- Core/Init.lua's ns.LoginStamps, and one OnUpdate for the first WINDOW
+-- seconds in the world), so a player who finds logging in slow can send real
+-- numbers: /polestar perf login shows them to copy, and /polestar report
+-- carries them when the login was slow (UI/Report.lua; LoginTimes.Slow).
+--
+--   LoginTimes.Lines() -> { line, ... } | nil before Polestar's files are done
+--     Polestar's files (and saved variables) and the Lua memory they grew by;
+--     the setup (ADDON_LOADED) and login (PLAYER_LOGIN) stages and their
+--     slowest callbacks by file and line; the addons Polestar loaded, each
+--     with its time and memory, and when for one loaded after the first
+--     WINDOW seconds in the world (a walking map loaded on the first walk);
+--     the first WINDOW seconds in the world: frames, the slowest, those over
+--     50 and 100 ms, the Lua memory then and after, and the game's addon
+--     profiler's figures for Polestar when the client has it.
+--   LoginTimes.Text() -> the lines as one text, with a heading
+--   LoginTimes.Slow() -> whether Polestar's files, setup and login took
+--     SLOW_MS or more together, an addon it loaded took LOAD_MS or more, or a
+--     frame of the first WINDOW seconds in the world went over 100 ms
+--
+-- Nothing personal: no names, realms or positions.
+do
+	local LoginTimes = {}
+	ns.LoginTimes = LoginTimes
+
+	local WINDOW = 10 -- seconds watched after the first PLAYER_ENTERING_WORLD
+	LoginTimes.SLOW_MS, LoginTimes.LOAD_MS = 1000, 250
+	local times = ns.LoginStamps
+	local stamp = debugprofilestop
+
+	local function ms(v)
+		if type(v) ~= "number" then return "?" end
+		if v >= 1000 then return fmt("%.1f s", v / 1000) end
+		return fmt("%d ms", floor(v + 0.5))
+	end
+
+	local function mb(kb, sign)
+		if type(kb) ~= "number" then return "?" end
+		return fmt(sign and "%+.1f MB" or "%.1f MB", kb / 1024)
+	end
+
+	local function since(t)
+		local s = floor(t / 1000 + 0.5)
+		if s < 60 then return s .. "s" end
+		return fmt("%dm%02ds", floor(s / 60), s % 60)
+	end
+
+	-- A callback by its file and line ("Core/Engine.lua:21777").
+	local function where(fn)
+		if type(fn) ~= "function" or not (debug and debug.getinfo) then return "?" end
+		local ok, info = pcall(debug.getinfo, fn, "S")
+		if not ok or type(info) ~= "table" then return "?" end
+		local src = tostring(info.source or ""):gsub("\\", "/")
+		src = src:match("AddOns/" .. ADDON .. "/(.+)$") or src:match("([^/]+/[^/]+)$") or src
+		return src .. ":" .. tostring(info.linedefined or "?")
+	end
+
+	local function slowest(stage)
+		local s = times[stage]
+		if not s then return nil end
+		local out = {}
+		for i, e in ipairs(s.slow) do out[i] = where(e.fn) .. " " .. ms(e.ms) end
+		return concat(out, ", ")
+	end
+
+	-- The first WINDOW seconds in the world.
+	local watch
+	local function profilerFigures()
+		local P, M = C_AddOnProfiler, Enum and Enum.AddOnProfilerMetric
+		if not (P and M and P.GetAddOnMetric and M.PeakTime and M.CountTimeOver50Ms) then return nil end
+		if P.IsEnabled and not P.IsEnabled() then return nil end
+		local ok1, peak = pcall(P.GetAddOnMetric, ADDON, M.PeakTime)
+		local ok2, over = pcall(P.GetAddOnMetric, ADDON, M.CountTimeOver50Ms)
+		if not (ok1 and ok2 and type(peak) == "number" and type(over) == "number") then return nil end
+		return { peak = peak, over50 = over }
+	end
+
+	-- The watch ends after WINDOW seconds, or sooner when Polestar is hidden
+	-- (nothing of Polestar's runs an OnUpdate while hidden): `hidden` then.
+	local function finish(hidden)
+		local w = times.world
+		if not w or w.done then return end
+		w.done, w.hidden = true, hidden or nil
+		if watch then watch:SetScript("OnUpdate", nil) end
+		w.afterKB = collectgarbage("count")
+		w.profiler = profilerFigures()
+	end
+
+	local function onUpdate(_, elapsed)
+		local w = times.world
+		local d = (elapsed or 0) * 1000
+		w.frames = w.frames + 1
+		if d > w.worst then w.worst, w.worstAt = d, w.seconds end
+		if d > 50 then w.over50 = w.over50 + 1 end
+		if d > 100 then w.over100 = w.over100 + 1 end
+		w.seconds = w.seconds + (elapsed or 0)
+		if w.seconds >= WINDOW then finish() end
+	end
+
+	ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()
+		if times.world or not stamp then return end
+		times.world = { at = stamp(), kb = collectgarbage("count"), frames = 0, seconds = 0, worst = 0, worstAt = 0, over50 = 0, over100 = 0 }
+		if ns.Hidden and ns.Hidden() then return finish(true) end
+		watch = watch or CreateFrame("Frame")
+		watch:SetScript("OnUpdate", onUpdate)
+	end)
+	ns.On("POLESTAR_HIDDEN", function(hidden) if hidden then finish(true) end end)
+
+	function LoginTimes.Lines()
+		if not times.files then return nil end
+		local out = {}
+		local head = fmt("Login: Polestar's files %s %s", ms(times.files), mb(times.filesKB, true))
+		if times.init then head = head .. " · setup " .. ms(times.init.ms) end
+		if times.login then head = head .. " · login " .. ms(times.login.ms) end
+		local w = times.world
+		if w and times.start then head = head .. " · in the world " .. ms(w.at - times.start) .. " after the first file" end
+		out[1] = head
+		local parts = {}
+		local s = slowest("login")
+		if s and s ~= "" then parts[#parts + 1] = "login: " .. s end
+		s = slowest("init")
+		if s and s ~= "" then parts[#parts + 1] = "setup: " .. s end
+		if #parts > 0 then out[#out + 1] = "  slowest " .. concat(parts, "; ") end
+		local loads = {}
+		for _, e in ipairs(times.loads) do
+			local later = w and e.at and e.at - w.at > WINDOW * 1000 and (" at " .. since(e.at - w.at)) or ""
+			loads[#loads + 1] = fmt("%s %s %s%s", e.name, ms(e.ms), mb(e.kb, true), later)
+		end
+		if #loads > 0 then out[#out + 1] = "  loaded " .. concat(loads, ", ") end
+		if w then
+			local line = fmt("  first %d s in the world: %d frames, slowest %s at %.1f s, %d over 50 ms, %d over 100 ms · Lua %s",
+				WINDOW, w.frames, ms(w.worst), w.worstAt, w.over50, w.over100, mb(w.kb))
+			if w.afterKB then line = line .. " -> " .. mb(w.afterKB) end
+			if w.profiler then line = line .. fmt(" · profiler: Polestar peak %s, %d frame%s over 50 ms", ms(w.profiler.peak), w.profiler.over50, w.profiler.over50 == 1 and "" or "s") end
+			if w.hidden then
+				line = line .. fmt(" (watched %.1f s: Polestar was hidden)", w.seconds)
+			elseif not w.done then
+				line = line .. " (still watching)"
+			end
+			out[#out + 1] = line
+		end
+		return out
+	end
+
+	function LoginTimes.Slow()
+		if not times.files then return false end
+		local own = times.files + (times.init and times.init.ms or 0) + (times.login and times.login.ms or 0)
+		if own >= LoginTimes.SLOW_MS then return true end
+		for _, e in ipairs(times.loads) do
+			if (e.ms or 0) >= LoginTimes.LOAD_MS then return true end
+		end
+		return times.world ~= nil and times.world.over100 > 0
+	end
+
+	function LoginTimes.Text()
+		local lines = LoginTimes.Lines()
+		if not lines then return nil end
+		return "Polestar " .. tostring(ns.version or "dev") .. " login times\n" .. concat(lines, "\n")
+	end
+end

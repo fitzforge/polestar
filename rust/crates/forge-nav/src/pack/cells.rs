@@ -87,6 +87,9 @@ pub struct CellGrid {
 	pub links: FxHashMap<u32, Vec<u32>>,
 	/// After finish: cluster -> its sorted nodes with links.
 	pub linked_of: FxHashMap<u32, Vec<u32>>,
+	/// The hub bits (HUB_ALLIANCE, HUB_HORDE) of every global cell (gx * GH + gy) a hub's disk touches (mark_hubs),
+	/// whether or not our grid has a surface there: Leffe's maps take them (pack/leffe.rs our_hubs, #3830).
+	pub hub_cells: FxHashMap<u32, u8>,
 }
 
 impl CellGrid {
@@ -113,6 +116,7 @@ impl CellGrid {
 			pairs: Vec::new(),
 			links: FxHashMap::default(),
 			linked_of: FxHashMap::default(),
+			hub_cells: FxHashMap::default(),
 		}
 	}
 
@@ -263,6 +267,7 @@ impl CellGrid {
 
 	/// ORs hub bits into every surface of global cell (gx, gy).
 	fn add_hub(&mut self, gx: i64, gy: i64, bits: u8) {
+		*self.hub_cells.entry((gx as usize * self.gh + gy as usize) as u32).or_default() |= bits;
 		let Some((s, l)) = self.at(gx, gy) else { return };
 		let cl = &mut self.clusters[s];
 		if cl.val[l] != 0 {
@@ -964,7 +969,8 @@ pub fn cell_grid(tiles: &[(u32, u32)], load: &dyn Fn(u32, u32) -> Result<LoadedT
 	Ok((cg, st))
 }
 
-/// The hub bits: every cell a hub's disk touches, on every surface of the cell. -> cells marked.
+/// The hub bits: every cell a hub's disk touches, on every surface of the cell; none for a road passage's hub
+/// (hubs.rs Passage: the only road through a hostile post, listed but priced as open ground). -> cells marked.
 pub fn mark_hubs(cg: &mut CellGrid, hubs: &[Hub]) -> usize {
 	let cs = T / cg.c as f64;
 	let x0 = cg.cx0 as f64 * T;
@@ -976,7 +982,7 @@ pub fn mark_hubs(cg: &mut CellGrid, hubs: &[Hub]) -> usize {
 			"Horde" => HUB_HORDE,
 			_ => 0,
 		};
-		if bits == 0 {
+		if bits == 0 || hub.passage {
 			continue;
 		}
 		let mut cells: rustc_hash::FxHashSet<(i64, i64)> = Default::default();

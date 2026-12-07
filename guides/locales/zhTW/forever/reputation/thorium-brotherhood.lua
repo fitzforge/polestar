@@ -22,7 +22,7 @@ return {
 	["{npc:14621} is elite"] = "{npc:14621}是精英",
 
 	-- Step 2: Golems and Dark Iron dwarves
-	["Golems and Dark Iron dwarves"] = "",
+	["Golems and Dark Iron dwarves"] = "魔像和黑鐵矮人",
 	-- {area:1446} Thorium Point · {item:18959} Smithing Tuyere · {item:18960} Lookout's Spyglass
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem · Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster · Dark Iron Steamsmiths = {npc:5840} Dark Iron Steamsmith · Dark Iron Lookouts = {npc:8566} Dark Iron Lookout
 	["Heavy War Golems and the Dark Iron Taskmasters and Slavers work all over the floor of the Cauldron below {area:1446}. The {item:18959} drops from Dark Iron Steamsmiths at the furnaces in the middle, the {item:18960} from Dark Iron Lookouts on the southern ridges: about one in ten of each."] = "重型戰爭傀儡以及黑鐵監工和奴隸販子在{area:1446}下方的火山口地面上四處活動。{item:18959}由中部熔爐處的黑鐵蒸汽鐵匠掉落，{item:18960}由南部山脊上的黑鐵瞭望員掉落：各約十分之一。",
@@ -113,7 +113,7 @@ return {
 	-- {item:11000} Shadowforge Key
 	["The {item:11000}"] = "{item:11000}",
 	-- {npc:12944} Lokhtos Darkbargainer · {npc:8888} Franclorn Forgewright · {area:1445} Blackrock Mountain · {npc:9056} Fineous Darkvire · {area:1584} Blackrock Depths · {item:10999} Ironfel · {item:11000} Shadowforge Key
-	["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost in the middle of {area:1445}: only the dead see him, so die in the mountain and walk to his tomb as a spirit. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}; place it on {npc:8888}'s monument in the Shrine of Thaurissan and the {item:11000} falls out. {area:1584} is a five-player dungeon: group up."] = "可選，但能省掉以後每次去{npc:12944}時的“法律之環”戰鬥。{npc:8888}是{area:1445}中央的幽靈：只有死者才能看見他，所以在山裡死掉，以靈魂狀態走到他的墓前。他會派你去{area:1584}找{npc:9056}，後者必定掉落{item:10999}；把它放到索瑞森神殿裡{npc:8888}的紀念碑上，{item:11000}就會掉出來。{area:1584}是五人地城：請組隊。",
+	["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost at his tomb in the middle of {area:1445} whom only the dead see. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}, and {npc:8888}'s monument in the Shrine of Thaurissan takes it and gives the {item:11000}. {area:1584} is a five-player dungeon."] = "",
 	-- {npc:8888} Franclorn Forgewright
 	["{npc:8888}, as a ghost"] = "{npc:8888}，以靈魂狀態",
 	-- {item:10999} Ironfel · {npc:9056} Fineous Darkvire · {area:1584} Blackrock Depths
@@ -154,11 +154,12 @@ return {
 	-- {npc:12944} Lokhtos Darkbargainer
 	["{npc:12944} to Exalted"] = "{npc:12944} 到崇拜",
 	-- {item:17012} Core Leather · {item:11370} Dark Iron Ore · {npc:227939} The Molten Core · {item:19165} Flarecore Leggings · {item:19157} Chromatic Gauntlets · {item:19162} Corehound Belt · {item:19163} Molten Belt · {item:17013} Dark Iron Leggings · {item:19164} Dark Iron Gauntlets · {item:16988} Fiery Chain Shoulders · {item:19166} Black Amnesty · {item:273577} Enchant Weapon - Mighty Intellect · {item:19170} Ebon Hand · {item:20039} Dark Iron Boots
-	["Revered to Exalted is 21,000 more: 105 cores or Bloods, 280 {item:17012} or 4,200 {item:11370}. {npc:227939} materials come from the raid, so a guild or the auction house does most of the work. Revered opens {item:19165} 9g, {item:19157} 9g, {item:19162} 9g, {item:19163} 9g, {item:17013} 18g, {item:19164} 8g, {item:16988} 20g, {item:19166} 7g, Blackfury 7g and {item:273577} 10g. Exalted opens the epic weapon plans {item:19170}, Blackguard and Nightfall (12g each) and {item:20039} 8g."] = "",
+	["Revered to Exalted is 21,000 more: 105 cores or Bloods, 280 {item:17012} or 4,200 {item:11370}. {npc:227939} materials come from the raid, so a guild or the auction house does most of the work. Revered opens {item:19165} 9g, {item:19157} 9g, {item:19162} 9g, {item:19163} 9g, {item:17013} 18g, {item:19164} 8g, {item:16988} 20g, {item:19166} 7g, Blackfury 7g and {item:273577} 10g. Exalted opens the epic weapon plans {item:19170}, Blackguard and Nightfall (12g each) and {item:20039} 8g."] = "從崇敬到崇拜還需21,000：105個核心或鮮血、280張 {item:17012}，或4,200塊 {item:11370}。{npc:227939} 材料來自團隊副本，因此主要靠公會或拍賣行解決。崇敬後可購買 {item:19165} 9金幣、{item:19157} 9金幣、{item:19162} 9金幣、{item:19163} 9金幣、{item:17013} 18金幣、{item:19164} 8金幣、{item:16988} 20金幣、{item:19166} 7金幣、黑色怒火 7金幣和 {item:273577} 10金幣。崇拜後可購買史詩武器圖紙 {item:19170}、黑色衛士和德拉克·奈特弗（各12金幣），以及 {item:20039} 8金幣。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to Burninate"] = "回到博恩奈特那裡",
 	-- ["Keep turning in {area:2717} materials and {item:11099} at Lokhtos until Exalted."] = "持續在羅克圖斯處繳交{area:2717}材料和{item:11099}，直到崇拜。",
+	-- ["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost in the middle of {area:1445}: only the dead see him, so die in the mountain and walk to his tomb as a spirit. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}; place it on {npc:8888}'s monument in the Shrine of Thaurissan and the {item:11000} falls out. {area:1584} is a five-player dungeon: group up."] = "可選，但能省掉以後每次去{npc:12944}時的“法律之環”戰鬥。{npc:8888}是{area:1445}中央的幽靈：只有死者才能看見他，所以在山裡死掉，以靈魂狀態走到他的墓前。他會派你去{area:1584}找{npc:9056}，後者必定掉落{item:10999}；把它放到索瑞森神殿裡{npc:8888}的紀念碑上，{item:11000}就會掉出來。{area:1584}是五人地城：請組隊。",
 	-- ["Restoring Fiery Flux Supplies repeats in three versions: {item:3356}, Iron Bars or {item:4234}, each with Coal and an {item:18944}. Incendosaurs (level 47-49) in the north of {zone:1427} drop a scale every time; Burninate himself sells Coal."] = "「熾熱助熔劑的補給」有三種版本可重複：{item:3356}、鐵錠或{item:4234}，每種都要加上煤塊和一個{item:18944}。{zone:1427}北部的燻火龍（47-49級）每次都會掉落鱗片；博恩奈特本人有賣煤塊。",
 	-- ["The plans lie in the {area:1443} of the Cauldron, guarded by {object:147516} dwarves. {object:147516} dwarves also drop {item:18945}, which Burninate takes for Gaining Acceptance."] = "設計圖在大熔爐的{area:1443}裡，由{object:147516}矮人看守。{object:147516}矮人也會掉落{item:18945}，博恩奈特在「獲得信任」任務中收取它。",
 	-- ["The {area:2717} materials carry the rest: Fiery Cores drop from Firewalkers, Flameguards and Firelords, and Lava Cores from Lava Elementals, Lava Reavers and Molten Destroyers there. {item:11382} comes from Molten Destroyers and rarely elsewhere."] = "{area:2717}的材料負責剩下的部分：熾熱之核由那裡的火焰行者、烈焰守衛和火焰之王掉落，熔岩之核由熔岩元素、熔岩掠奪者和熔核摧毀者掉落。{item:11382}來自熔核摧毀者，其他地方很少見。",

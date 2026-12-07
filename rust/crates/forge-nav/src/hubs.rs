@@ -19,7 +19,9 @@
 //!
 //! Forever's own NPCs, the ones classic-db lacks (add_forever: forever-db's npc and spawn tables), join them: a guard
 //! by its name alone (no ExtraFlags), a service NPC by its codex roles and quests (#1961: Forever's Dalaran, its Kirin
-//! Tor guards hostile to the Horde, was no hub).
+//! Tor guards hostile to the Horde, was no hub). One with no faction template (most of Forever's new zones' NPCs)
+//! takes its side from the codex's friendliness, friendly to one side only (#3830: Riverglades' Rog'mar and Farholde
+//! Keep, Mount Hyjal's camps were no hubs).
 //!
 //! hubs.json: { 0: [hub], 1: [hub], 2991: [hub], build, rev, maps, rules }; hub = { id, side, name, areaId,
 //! guards, services, disks: [[x, y, r]] } (x north, y west).
@@ -48,6 +50,8 @@ const LINK: f64 = 60.0;
 const JOIN: f64 = 100.0;
 const MIN_GUARDS: usize = 1;
 const MIN_SERVICES: usize = 4;
+/// The other side's guards and service NPCs within LINK yd that make a cluster a shared camp, no hub.
+const SHARED: usize = 2;
 
 /// CSV text -> rows (header names -> fields).
 pub fn csv_rows(text: &str) -> Vec<FxHashMap<String, String>> {
@@ -150,7 +154,8 @@ pub fn guard_name(name: &str) -> bool {
 	})
 }
 
-/// A creature template -> (side, guard) or None (hubs.js roleOf).
+/// A creature template -> (side, guard) or None (hubs.js roleOf). A template with a `side` (add_forever: a Forever NPC
+/// with no faction template) is that side's; any other is judged by its faction template.
 pub fn role_of(t: &Value, h: &Hostility) -> Option<(&'static str, bool)> {
 	if !t.is_object() {
 		return None;
@@ -160,11 +165,22 @@ pub fn role_of(t: &Value, h: &Hostility) -> Option<(&'static str, bool)> {
 	if extra & EXTRA_INVISIBLE != 0 {
 		return None;
 	}
-	let (a, hh) = h.of(n("faction") as u32)?;
-	if a == hh {
-		return None;
-	}
-	let side = if hh { "Alliance" } else { "Horde" };
+	let side = match t["side"].as_str() {
+		Some("Alliance") => "Alliance",
+		Some("Horde") => "Horde",
+		Some(_) => return None,
+		None => {
+			let (a, hh) = h.of(n("faction") as u32)?;
+			if a == hh {
+				return None;
+			}
+			if hh {
+				"Alliance"
+			} else {
+				"Horde"
+			}
+		}
+	};
 	let min = n("minLevel");
 	let guard = if extra & EXTRA_GUARD != 0 { min >= MIN_GUARD_LEVEL } else { guard_name(t["name"].as_str().unwrap_or("")) && min >= MIN_NAMED_GUARD_LEVEL };
 	if guard {
@@ -228,10 +244,14 @@ fn near(a: &[Pt], b: &[Pt], r: f64) -> bool {
 	a.iter().any(|p| b.iter().any(|q| js_hypot(p.x - q.x, p.y - q.y) <= r))
 }
 
-fn side_hubs(points: &[Pt]) -> Vec<Vec<Pt>> {
+/// One side's hubs on a map (`other`: the other side's guards and service NPCs there). A cluster with SHARED or more of
+/// the other side's within JOIN yd of its members is a camp both sides share (Mount Hyjal's Elderwild: the Alliance and
+/// Horde outposts side by side, their quest givers 64 yd apart), no enemy town.
+fn side_hubs(points: &[Pt], other: &[Pt]) -> Vec<Vec<Pt>> {
 	let is_hub = |g: &Vec<Pt>| {
 		let guards = g.iter().filter(|p| p.guard).count();
-		guards >= MIN_GUARDS || g.len() - guards >= MIN_SERVICES
+		let shared = other.iter().filter(|q| g.iter().any(|p| js_hypot(p.x - q.x, p.y - q.y) <= JOIN)).count();
+		(guards >= MIN_GUARDS || g.len() - guards >= MIN_SERVICES) && shared < SHARED
 	};
 	let mut hubs: Vec<Vec<Pt>> = clusters(points, LINK).into_iter().filter(is_hub).collect();
 	loop {
@@ -315,6 +335,44 @@ fn slug(s: &str) -> String {
 	}
 }
 
+/// A road passage (hub-passages.json, compiled in): a hostile post the only road between two parts of a continent
+/// runs through. Every hub of `side` on `map` whose disks `road` crosses is written with "passage": true, and its
+/// disks price no walk (pack mark_hubs, cost.rs Ground, router.js readHubs): the walk keeps to the road.
+pub struct Passage {
+	pub id: String,
+	pub side: String,
+	pub map: u32,
+	pub road: Vec<[f64; 2]>,
+}
+
+/// The road passages of hub-passages.json.
+pub fn passages() -> Vec<Passage> {
+	let v: Value = serde_json::from_str(include_str!("hub-passages.json")).expect("hub-passages.json");
+	let num = |q: &Value, k: usize| q[k].as_f64().expect("hub-passages.json: a road point is [x, y]");
+	v["passages"]
+		.as_array()
+		.expect("hub-passages.json: passages")
+		.iter()
+		.map(|p| Passage {
+			id: p["id"].as_str().expect("hub-passages.json: id").to_string(),
+			side: p["side"].as_str().expect("hub-passages.json: side").to_string(),
+			map: p["map"].as_u64().expect("hub-passages.json: map") as u32,
+			road: p["road"].as_array().expect("hub-passages.json: road").iter().map(|q| [num(q, 0), num(q, 1)]).collect(),
+		})
+		.collect()
+}
+
+/// Whether the polyline `road` comes within a disk [x, y, r] (a point of it at most r from the centre).
+pub fn road_crosses(road: &[[f64; 2]], d: &[f64; 3]) -> bool {
+	road.windows(2).any(|w| {
+		let ([ax, ay], [bx, by]) = (w[0], w[1]);
+		let (dx, dy) = (bx - ax, by - ay);
+		let l2 = dx * dx + dy * dy;
+		let t = if l2 > 0.0 { (((d[0] - ax) * dx + (d[1] - ay) * dy) / l2).clamp(0.0, 1.0) } else { 0.0 };
+		(ax + dx * t - d[0]).hypot(ay + dy * t - d[1]) <= d[2]
+	})
+}
+
 fn tenth(v: f64) -> f64 {
 	let r = js_round(v * 10.0) / 10.0;
 	if r == 0.0 {
@@ -372,7 +430,7 @@ pub fn build_hubs(i: &HubsIn) -> Result<Vec<(u32, Vec<Value>)>, String> {
 	for &c in i.maps {
 		let mut hubs: Vec<(String, String, u32, usize, usize, Vec<[f64; 3]>)> = Vec::new();
 		for (si, side) in ["Alliance", "Horde"].into_iter().enumerate() {
-			for members in side_hubs(&points[&c][si]) {
+			for members in side_hubs(&points[&c][si], &points[&c][1 - si]) {
 				let (area_id, name) = name_of(c, &members, i, &areas);
 				let guards = members.iter().filter(|p| p.guard).count();
 				let mut seen = rustc_hash::FxHashSet::default();
@@ -389,6 +447,7 @@ pub fn build_hubs(i: &HubsIn) -> Result<Vec<(u32, Vec<Value>)>, String> {
 		}
 		hubs.sort_by(|a, b| locale_cmp(&a.0, &b.0).then_with(|| locale_cmp(&a.1, &b.1)).then(a.5[0][0].partial_cmp(&b.5[0][0]).unwrap()).then(a.5[0][1].partial_cmp(&b.5[0][1]).unwrap()));
 		let mut used: FxHashMap<String, usize> = FxHashMap::default();
+		let ps = passages();
 		let list = hubs
 			.into_iter()
 			.map(|(side, name, area_id, guards, services, disks)| {
@@ -404,6 +463,9 @@ pub fn build_hubs(i: &HubsIn) -> Result<Vec<(u32, Vec<Value>)>, String> {
 				m.insert("guards".into(), json!(guards));
 				m.insert("services".into(), json!(services));
 				m.insert("disks".into(), Value::Array(disks.iter().map(|d| Value::Array(d.iter().map(|&v| jnum(v)).collect())).collect()));
+				if ps.iter().any(|p| p.map == c && p.side == side && disks.iter().any(|d| road_crosses(&p.road, d))) {
+					m.insert("passage".into(), json!(true));
+				}
 				Value::Object(m)
 			})
 			.collect();
@@ -499,20 +561,40 @@ pub fn forever_flags(npcs: &Value, quests: &Value) -> FxHashMap<u64, i64> {
 	out
 }
 
+/// The side of each Forever NPC the codex has friendly to one side only (data/forever npcs.json `faction`: "A" the
+/// Alliance's, "H" the Horde's; "AH" and none are no side's): { npc id: side }.
+pub fn forever_sides(npcs: &Value) -> FxHashMap<u64, &'static str> {
+	let mut out = FxHashMap::default();
+	for (id, n) in npcs.as_object().into_iter().flatten() {
+		let Ok(id) = id.parse::<u64>() else { continue };
+		match n["faction"].as_str() {
+			Some("A") => out.insert(id, "Alliance"),
+			Some("H") => out.insert(id, "Horde"),
+			_ => None,
+		};
+	}
+	out
+}
+
 /// Forever's own NPCs for build_hubs: each row of forever-db's npc table (`npcs`: id, name, level_min, faction_template,
-/// rank) whose id classic-db's templates lack, with a faction template and a level, gets a template in
-/// creature_template.json's shape (`flags` its NpcFlags, forever_flags; no ExtraFlags, so a guard by its name and
-/// MIN_NAMED_GUARD_LEVEL), and its spawns from forever-db's spawn table (`spawn_rows`: kind "npc", id, map, x, y) in
-/// spawnz.json's. -> how many NPCs it added.
-pub fn add_forever(templates: &mut Value, spawns: &mut Value, npcs: &[Value], spawn_rows: &[Value], flags: &FxHashMap<u64, i64>) -> usize {
+/// rank) whose id classic-db's templates lack, with a level and a faction template or a side (`sides`, forever_sides),
+/// gets a template in creature_template.json's shape (`flags` its NpcFlags, forever_flags; no ExtraFlags, so a guard by
+/// its name and MIN_NAMED_GUARD_LEVEL; `side` when it has no faction template), and its spawns from forever-db's spawn
+/// table (`spawn_rows`: kind "npc", id, map, x, y) in spawnz.json's. -> how many NPCs it added.
+pub fn add_forever(templates: &mut Value, spawns: &mut Value, npcs: &[Value], spawn_rows: &[Value], flags: &FxHashMap<u64, i64>, sides: &FxHashMap<u64, &'static str>) -> usize {
 	let mut added: FxHashMap<u64, Vec<Value>> = FxHashMap::default();
 	for r in npcs {
-		let (Some(id), Some(faction), true) = (r["id"].as_u64(), r["faction_template"].as_u64(), r["level_min"].is_number()) else { continue };
+		let (Some(id), true) = (r["id"].as_u64(), r["level_min"].is_number()) else { continue };
 		let key = id.to_string();
 		if templates.get(&key).is_some_and(Value::is_object) {
 			continue;
 		}
-		let t = json!({ "name": r["name"].as_str().unwrap_or(""), "faction": faction, "npcFlags": flags.get(&id).copied().unwrap_or(0), "extraFlags": 0, "rank": r["rank"].as_u64().unwrap_or(0), "minLevel": r["level_min"] });
+		let mut t = json!({ "name": r["name"].as_str().unwrap_or(""), "faction": 0, "npcFlags": flags.get(&id).copied().unwrap_or(0), "extraFlags": 0, "rank": r["rank"].as_u64().unwrap_or(0), "minLevel": r["level_min"] });
+		match (r["faction_template"].as_u64(), sides.get(&id)) {
+			(Some(faction), _) => t["faction"] = json!(faction),
+			(None, Some(side)) => t["side"] = json!(side),
+			(None, None) => continue,
+		}
 		if let Some(m) = templates.as_object_mut() {
 			m.insert(key, t);
 			added.insert(id, Vec::new());
@@ -538,10 +620,11 @@ pub fn rules() -> Value {
 	json!({
 		"guard": format!("one side's (hostile to the other side's players only) with ExtraFlags & 0x{EXTRA_GUARD:x} and MinLevel >= {MIN_GUARD_LEVEL}, or named /\\b({names})\\b/ and MinLevel >= {MIN_NAMED_GUARD_LEVEL}"),
 		"service": format!("one side's, not a guard, NpcFlags & 0x{SERVICE_FLAGS:x} (quest giver, vendor, flight master, trainer, innkeeper, banker, repair)"),
-		"hub": format!("single linkage at {LINK} yd; a cluster with >= {MIN_GUARDS} guard or >= {MIN_SERVICES} service NPCs is a hub; hubs of one side within {JOIN} yd are listed as one (a naming merge: their disks unchanged, none added)"),
+		"hub": format!("single linkage at {LINK} yd; a cluster with >= {MIN_GUARDS} guard or >= {MIN_SERVICES} service NPCs is a hub, unless >= {SHARED} of the other side's guards and service NPCs stand within {JOIN} yd of it (a camp both sides share); hubs of one side within {JOIN} yd are listed as one (a naming merge: their disks unchanged, none added)"),
 		"name": "AreaTable: the capital (Flags_0 & 0x100) at least half the spawns stand in (chunk area or zone map), else the subzone under the centroid, else the most common subzone, else the zone",
 		"disks": format!("{GUARD_RADIUS} yd around a guard, {SERVICE_RADIUS} yd around a service NPC"),
-		"forever": "Forever's own NPCs (forever-db's npc and spawn tables, the ids classic-db lacks): a guard by its name, a service NPC by its codex roles (vendor, flight master, trainer, innkeeper, banker, repair) or as a quest's giver",
+		"forever": "Forever's own NPCs (forever-db's npc and spawn tables, the ids classic-db lacks): a guard by its name, a service NPC by its codex roles (vendor, flight master, trainer, innkeeper, banker, repair) or as a quest's giver; one with no faction template is the side the codex has it friendly to, when only one",
+		"passage": "a hub of `side` whose disks a road passage's road crosses (hub-passages.json: the only road through a hostile post) is written with passage true: listed, its disks price no walk",
 	})
 }
 

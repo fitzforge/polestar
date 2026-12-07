@@ -823,7 +823,10 @@ fn the_route_line_draws_the_walks_sketch_while_its_search_is_still_out() {
 // continents): a journey to the other continent searches and measures only the walks on the player's own, so only its
 // part of Polestar_Nav loads (Polestar_Nav_EK in Brill, its regions inside it, unpacked as its walks touch them); the
 // walk at the far end keeps the planner's straight estimate. The other part loads once the player is there
-// (Nav/Walk.lua canSearch, Path.Resident). No other addon loads: 0.4.2's region addons are gone (#3396).
+// (Nav/Walk.lua canSearch, Path.Resident). No other walking-map addon loads: 0.4.2's region addons are gone (#3396).
+// Only Polestar_Nav's parts are counted: the level-up to 20 runs the dungeon card's check (UI/DungeonToast.lua), which
+// loads the Codex by design once no class quest card holds the level-up (#3940 made the Warrior's level-20 chain
+// optional, so nothing does any more).
 #[test]
 fn a_journey_to_the_other_continent_loads_only_the_players_continents_walking_maps_the_other_part_on_arrival() {
 	skip_unless_ready!();
@@ -837,7 +840,7 @@ fn a_journey_to_the_other_continent_loads_only_the_players_continents_walking_ma
 		w.faction = "Horde"
 		local loads, asked = {}, {}
 		local load = C_AddOns.LoadAddOn
-		C_AddOns.LoadAddOn = function(name) loads[#loads + 1] = name return load(name) end
+		C_AddOns.LoadAddOn = function(name) if name:find("^Polestar_Nav") then loads[#loads + 1] = name end return load(name) end
 		for _, name in ipairs({ "FindMany", "FindCoarse", "FindCost" }) do
 			local real = E[name]
 			E[name] = function(map, ...) asked[map] = (asked[map] or 0) + 1 return real(map, ...) end
@@ -1637,6 +1640,48 @@ emit(out)"#
 	assert!(out["zephras"].as_f64().is_some_and(|c| c > 100.0), "Zephras Isle routes on its map ({})", out["zephras"]);
 }
 
+// #4515 (Malifax) on the shipped maps: they call the Marsh Flesheaters' spot at the west end of the Misty Reed Strand
+// (Swamp of Sorrows 62.00,83.30, z 12.1) the Blasted Lands, 25 yd from the Swamp's own ground. From west of Stonard
+// (35.55,62.39) a plan before the player's walk is measured (no walkCost: the first plan, or one after moving on) went
+// by the pass into the Blasted Lands and back; with the strand's own crossing it walks across the swamp, measured or not.
+#[test]
+fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_the_blasted_lands_pass_4515() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.setLevel(47)
+		local function at(map, x, y)
+			local c, pos = C_Map.GetWorldPosFromMapPos(map, CreateVector2D(x / 100, y / 100))
+			return c, pos.x, pos.y
+		end
+		w.moveTo(1435, 35.55, 62.39)
+		w.z = 28
+		N.SetTarget(1435, 62.00, 83.30, "Kill Marsh Flesheater", "e", nil, 12.1)
+		for _ = 1, 100 do stub.advance(0.05); aim() end -- the walking maps around are read
+		local c, tx, ty = at(1435, 62.00, 83.30)
+		local _, sx, sy = at(1435, 35.55, 62.39)
+		local function plan(walkCost)
+			local legs = N.PlanRoute({ c = c, map = 1435, wx = sx, wy = sy, z = 28, faction = 2, level = 47, speed = 7,
+				target = { c = c, map = 1435, wx = tx, wy = ty, z = 12.1, label = "Kill Marsh Flesheater" }, walkCost = walkCost })
+			local out = {}
+			for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind .. "|" .. l.label .. (l.crossing and ("|" .. l.crossing) or "") end
+			return out
+		end
+		emit({ zone = N.danger.ZoneAt(c, tx, ty), estimate = plan(nil),
+			measured = plan(function(_, _, _, start) if start then return 1114, 1114 end return 1250, 1250 end) })"#,
+		true,
+	);
+	assert_eq!(out["zone"], 1419, "the walking maps put the spot in the Blasted Lands");
+	// Across the swamp to the strand's own crossing (data/crossings.json), never through the pass near Stonard.
+	for key in ["estimate", "measured"] {
+		let legs: Vec<&str> = out[key].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
+		assert!(legs.iter().all(|l| l.starts_with("walk|")), "{key}: walks only: {legs:?}");
+		assert!(!legs.iter().any(|l| l.ends_with("|carbonite-blasted-lands--swamp-of-sorrows")), "{key}: not by the Blasted Lands pass: {legs:?}");
+		assert_eq!(legs.last().copied(), Some("walk|Kill Marsh Flesheater"), "{key}: {legs:?}");
+	}
+}
+
 // From the Crossroads to Ashenvale 40,70, Sun Rock looks close across the ridge.
 // Hold the ticket until the ground is priced, then draw the shorter checked
 // Splintertree walk rather than the straight line from either landing.
@@ -2110,6 +2155,39 @@ fn t_1784_floor_walked_onto_silverpines_covered_bridge_from_the_south_bank_the_w
 	assert!((f(&out["z"]) - 56.0).abs() <= 3.0, "the walk starts on the deck ({})", out["z"]);
 	assert!(f(&out["south"]) >= 838.0, "and never turns back south off the bridge ({})", out["south"]);
 	assert!(f(&out["top"]) <= 59.0, "nor stands on the roof ({})", out["top"]);
+}
+
+// Menethil Harbor's long pier (its deck at 6-8, the sea at 0 in every cell under it). With the floor unknown on the
+// deck (standing still while the ship came in, then a step), seed took the lowest surface: the sea under the pier.
+// The arrow's walk to the dock's board point then swam out to the shore and walked the pier back to the player, and
+// the minimap drew that loop. Out of the water (IsSwimming false) the sea is no floor where the deck lies over it.
+fn floor_pier(swimming: bool) -> Value {
+	let script = r#"
+		Polestar.Set("nav.travel", false)
+		w.setLevel(30)
+		w.faction = "Alliance"
+		IsSwimming = function() return @SWIM end
+		N.SetTarget(1437, 20, 50, "Inland")
+		place(1437, -3755, -637, 0)
+		stub.advance(3)
+		aim()
+		walkTo(1437, { { -3735, -608 } })
+		local f = walkFor(1437, -3717.7, -584.4, "Boat to Auberdine", 4.9)
+		emit({ z = f.from[3] or false, yards = floor(length(f.points or {})) })"#
+		.replace("@SWIM", if swimming { "true" } else { "false" });
+	run(&format!("{FLOOR_WALK}{script}"), true)
+}
+
+#[test]
+fn floor_on_menethils_pier_out_of_the_water_the_walk_to_the_board_point_starts_on_the_deck_not_the_sea_under_it() {
+	skip_unless_ready!();
+	let out = floor_pier(false);
+	eprintln!("on the deck: from z {}, {} yd", out["z"], out["yards"]);
+	assert!((f(&out["z"]) - 6.0).abs() <= 3.0, "searched from the deck ({})", out["z"]);
+	assert!(f(&out["yards"]) < 40.0, "straight along the deck, not out to the shore and back ({} yd)", out["yards"]);
+	let out = floor_pier(true);
+	eprintln!("swimming: from z {}, {} yd", out["z"], out["yards"]);
+	assert!(f(&out["z"]).abs() <= 1.0, "swimming under the pier, the sea is the floor ({})", out["z"]);
 }
 
 // The pattern sweep's worst Undercity start (hop|forever/class/rogue/plundering-the-plunderers|17, real z -62.2, its
@@ -3567,7 +3645,9 @@ fn a_later_walks_failed_search_answered_before_its_sketch_is_kept_and_raises_no_
 /// floor (30) it costs x3 at 26: both travel plans walk, the floor's with fewer yards of Alterac, as in 0.4.1.1 (Main,
 /// 2026-11-21, Fitz: "go back to our original danger pathing"; 0.4.2's guarded-crossing approaches, which kept both
 /// plans on the southern border's road, went with the enemy-ground veto). The walking-only arrow to the same marker
-/// still crosses Alterac, but spends fewer yards there when priced at x3.
+/// crosses Alterac unpriced (the P10) and spends fewer yards there when priced at x3: since #3830 none, as the walk
+/// also keeps out of Dalaran's Kirin Tor guards (hostile to the Horde, #1961), which the walking maps price now, and
+/// goes round by Silverpine. The x3 is a price the walk weighs, not a wall: the unpriced walk still crosses.
 #[test]
 fn zone_danger_1490_alterac_counts_from_its_danger_floor_at_level_26_the_walk_to_modera_crosses_less_of_it() {
 	skip_unless_ready!();
@@ -3584,7 +3664,7 @@ fn zone_danger_1490_alterac_counts_from_its_danger_floor_at_level_26_the_walk_to
 	assert!(alterac(&now) < alterac(&before), "fewer yards of Alterac Mountains: {} with the floor, {} without", alterac(&now), alterac(&before));
 	let direct = tarren_mill_walk(26, to, false, Some(false));
 	let unweighted = tarren_mill_walk(26, to, true, Some(false));
-	assert!(alterac(&direct) > 0.0 && alterac(&direct) < alterac(&unweighted), "soft cost, not exclusion: {direct} vs {unweighted}");
+	assert!(alterac(&unweighted) > 0.0 && alterac(&direct) < alterac(&unweighted), "soft cost, not exclusion: {direct} vs {unweighted}");
 	assert!(f(&direct["price"]) > f(&unweighted["price"]), "the walking engine must charge for traversing Alterac");
 }
 
@@ -3874,6 +3954,59 @@ fn issue_2156_with_the_goblin_transponder_the_way_to_gnomeregan_from_booty_bay_i
 	assert!(!without.iter().any(|l| l.starts_with("portal|")), "no Goblin Transponder, no Transpolyporter: {}", without.join(", "));
 }
 
+/// The way a level `level` Troll with the flight points `taxi` known is guided from `from` to `to` (uiMap, x, y):
+/// the route's legs, "kind|label", and its seconds; `transponder` puts the Goblin Transponder in the bags.
+fn horde_journey(level: u32, taxi: &str, from: (u32, f64, f64), to: (u32, f64, f64), transponder: bool) -> (Vec<String>, f64) {
+	let script = format!(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Troll", "Troll"
+		w.setLevel({level})
+		Polestar.CharState().flags.taxi = {{ {taxi} }}
+		Polestar.CharState().flags.taxiSeen = {{ [0] = true, [1] = true }}
+		{tp}
+		local _, bx, by = C.MapToWorld({fm}, {fx}, {fy})
+		place({fm}, bx, by, nil)
+		N.SetTarget({tm}, {tx}, {ty}, "Target")
+		for _ = 1, 600 do stub.advance(0.05); aim() end
+		local legs, ci = N.GetRoute()
+		local route, total = {{}}, 0
+		for i = ci or 1, legs and #legs or 0 do
+			route[#route + 1] = legs[i].kind .. "|" .. legs[i].label
+			total = total + (legs[i].seconds or 0)
+		end
+		emit({{ route = route, total = total }})"#,
+		tp = if transponder { "w.addItem(9173, 1)" } else { "" },
+		fm = from.0,
+		fx = from.1,
+		fy = from.2,
+		tm = to.0,
+		tx = to.1,
+		ty = to.2,
+	);
+	let out = run(&script, true);
+	(strs(&out["route"]), f(&out["total"]))
+}
+
+/// Discord (Horde players, 29 Nov): under-levelled Horde get to Gnomeregan by Scooty's pad. Gnomeregan's pick-up
+/// guide now gets them the Goblin Transponder first (Sovik in Orgrimmar, then Scooty: dungeons-pickup.rs); with it
+/// in the bags, a level 25 Troll at Sovik (Orgrimmar 75.49,25.36) who knows Kargath is guided by the Grom'gol
+/// zeppelin, the Booty Bay flight and the pad (about 10 minutes), not by Kargath and the walk through the Badlands,
+/// Loch Modan and Dun Morogh (about 29).
+#[test]
+fn with_the_goblin_transponder_a_level_25_horde_in_orgrimmar_goes_to_gnomeregan_by_scootys_pad_not_the_badlands() {
+	skip_unless_ready!();
+	let taxi = "[11] = true, [13] = true, [17] = true, [18] = true, [20] = true, [21] = true, [22] = true, [23] = true, [25] = true, [29] = true";
+	let (sovik, door) = ((1454, 75.49, 25.36), (1426, 24.3, 39.8));
+	let (with, with_s) = horde_journey(25, taxi, sovik, door, true);
+	let (without, without_s) = horde_journey(25, taxi, sovik, door, false);
+	let show = format!("with ({with_s} s): {}\nwithout ({without_s} s): {}", with.join(", "), without.join(", "));
+	assert!(with.iter().any(|l| l == "fly|Fly to Booty Bay") && with.iter().any(|l| l == "portal|Take the portal to Gnomeregan"), "the pad: {show}");
+	assert!(!with.iter().any(|l| l == "fly|Fly to Kargath"), "not the Badlands: {show}");
+	assert!(without.iter().any(|l| l == "fly|Fly to Kargath") && !without.iter().any(|l| l.starts_with("portal|")), "no Transponder: the old way: {show}");
+	assert!(with_s + 900.0 < without_s, "the pad saves over 15 minutes: {show}");
+}
+
 /// #1242 (joshvette001) / #1829 (derschroeb): on the way to the Deeprun Tram in Stormwind, the arrow led up into the
 /// Keep's Royal Gallery. The tram's Stormwind end lies down its building in the Dwarven District, past the door
 /// (66.47,34.03 on the game's map), under the gallery; the walking grid let the walk from the street south of the door
@@ -4046,6 +4179,44 @@ fn darkcloud_pinnacle_the_routes_to_the_document_chest_and_the_grimtotem_camps_k
 	assert!(crossing("camps") <= 1, "from the lift's top: across once");
 	assert_eq!((crossing("chest"), crossing("mesa")), (0, 0), "on the pinnacle: no crossing");
 	assert!(f(&out["chest"]["low"]) > 70.0, "the arrow's walk to the chest stays on the pinnacle (lowest {})", out["chest"]["low"]);
+}
+
+// #3644 (0.4.2.2, the Barrens, Horde): from the ledge under Walton's camp (39.95,12.37) the walk to Walton
+// (41.97,11.44) climbed the face under the camp, 44 yd up in 52 yd, which players can't climb. Players' recordings
+// go south to 39.5,14.3 and up the switchback north-east by 40.5,12.9. The walking maps cut the face and join the
+// switchback, so the walk turns south first: it reaches 13.0 or further south before it climbs to the camp.
+#[test]
+fn the_walk_to_walton_from_the_ledge_under_his_camp_takes_the_switchback_not_the_face_3644() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(26)
+		w.faction = "Horde"
+		w.moveTo(1413, 39.95, 12.37)
+		w.z = nil
+		for _ = 1, 10 do aim(); stub.advance(0.05) end
+		for i = #finds, 1, -1 do finds[i] = nil end
+		N.SetTarget(1413, 41.97, 11.44, "Walton", "e")
+		for _ = 1, 300 do aim(); stub.advance(0.05) end
+		local c = C_Map.GetWorldPosFromMapPos(1413, CreateVector2D(0.5, 0.5))
+		-- The southmost point of the arrow's own walks, in the Barrens' map percent.
+		local south, n = false, 0
+		for _, rec in ipairs(finds) do
+			for _, pt in ipairs(rec.points or {}) do
+				local _, y = C.WorldToMap(c, pt.x, pt.y, 1413)
+				n = n + 1
+				if y and (not south or y > south) then south = y end
+			end
+		end
+		local legs, L, ci = {}, N.GetRoute()
+		for i = ci or 1, #(L or {}) do legs[#legs + 1] = L[i].kind .. "|" .. tostring(L[i].label) end
+		emit({ south = south, points = n, legs = legs })"#,
+		true,
+	);
+	let legs = strs(&out["legs"]);
+	assert!(legs.last().is_some_and(|x| x == "walk|Walton"), "the route ends with the walk to Walton ({legs:?})");
+	assert!(f(&out["points"]) > 0.0, "the arrow searched its walk");
+	assert!(f(&out["south"]) >= 13.0, "the walk turns south to the switchback first (southmost {})", out["south"]);
 }
 
 // #1543's near walk where the walking engine finds it long or none (the 0.3.7 border sweep's worst pairs): the route
@@ -4797,4 +4968,532 @@ fn border_sweep() {
 	let stalled = results.iter().filter(|r| r["stalled"].as_f64().is_some()).count();
 	let flips: f64 = results.iter().map(|r| r["flips"].as_f64().unwrap_or(0.0)).sum();
 	eprintln!("border sweep: {} starts, {arrived} arrived, {stalled} stalled, {flips} flips -> {out_file}", results.len());
+}
+
+/// #4227 (Winnersville), an Alliance level 47 at Southshore with Aerie Peak's flight path known, to Rhapsody Shindigger
+/// (The Hinterlands 26.84,48.45). Steps, as players take them: the target is set at Southshore's flight master; a flight
+/// to Menethil Harbor and the flight back (Travel.TakeOff and Travel.Landed, as the taxi's start and end call them);
+/// then the walk into Southshore to where he stood (54.82,53.39). `back`: also back at Southshore's flight master.
+/// The route's legs (kind|label|seconds) after each.
+fn southshore_menethil_and_back(back: bool) -> Value {
+	run(
+		&format!(
+			r#"
+		w.faction = "Alliance"
+		w.setLevel(47)
+		Polestar.Set("nav.routeStyle", "fastest")
+		local known = {{}}
+		for _, id in ipairs({{ 2, 4, 5, 6, 7, 8, 12, 14, 16, 19, 43, 45, 66, 71, 3276 }}) do known[id] = true end
+		Polestar.CharState().flags.taxi = known
+		Polestar.CharState().flags.taxiSeen = {{ [0] = true }}
+		local T = N.travel
+		local southshore, menethil = N.GetTaxiNode(14), N.GetTaxiNode(7)
+		local function settle()
+			T.Replan()
+			for _ = 1, 400 do stub.advance(0.05); aim() end
+			local legs, ci = N.GetRoute()
+			local list = {{}}
+			for i = ci or 1, #(legs or {{}}) do list[#list + 1] = legs[i].kind .. "|" .. tostring(legs[i].label) .. "|" .. tostring(legs[i].seconds) end
+			return list
+		end
+		place(1424, southshore.wx, southshore.wy)
+		N.SetTarget(1425, 26.84, 48.45, "Rhapsody Shindigger")
+		local out = {{ start = settle() }}
+		T.TakeOff()
+		place(1437, menethil.wx, menethil.wy)
+		T.Landed()
+		out.menethil = settle()
+		T.TakeOff()
+		place(1424, southshore.wx, southshore.wy)
+		T.Landed()
+		local c, wx, wy = C.MapToWorld(1424, 54.82, 53.39)
+		place(1424, wx, wy)
+		out.town = settle()
+		if {back} then
+			place(1424, southshore.wx, southshore.wy)
+			out.back = settle()
+		end
+		emit(out)"#
+		),
+		true,
+	)
+}
+
+/// His travel line was "Ride to The Hinterlands 3:01 · Ride to The Hinterlands 1:15 · Turn in “Rhapsody Shindigger”
+/// 1:51": the flight to Menethil and back left Southshore's flight master behind (Travel.Behind, #1890), for good
+/// with that target, so the route rode round into the Hinterlands. A flight master left behind counts again once
+/// the player is back at it: landed there, or standing within its LEARN_FP yards.
+#[test]
+fn travel_4227_back_at_southshore_after_a_flight_to_menethil_the_route_flies_to_aerie_peak() {
+	skip_unless_ready!();
+	let out = southshore_menethil_and_back(true);
+	let flies = |k: &str| strs(&out[k]).iter().any(|l| l.starts_with("fly|Fly to Aerie Peak"));
+	assert!(flies("start"), "from Southshore's flight master it flies to Aerie Peak: {}", out["start"]);
+	assert!(flies("town"), "after Menethil and back, from where he stood in Southshore, it flies again: {}", out["town"]);
+	assert!(flies("back"), "and at the flight master: {}", out["back"]);
+}
+
+/// #1890 still holds away from it: right after the flight from Southshore lands at Menethil Harbor, the route to
+/// Rhapsody never flies from Southshore or through it.
+#[test]
+fn travel_4227_a_flight_master_left_behind_stays_out_while_the_player_is_away_from_it_1890() {
+	skip_unless_ready!();
+	let out = southshore_menethil_and_back(false);
+	let legs = strs(&out["menethil"]);
+	assert!(!legs.is_empty(), "a route from Menethil Harbor");
+	assert!(legs.iter().all(|l| !l.contains("Southshore")), "no leg names Southshore: {}", legs.join(" / "));
+}
+
+/// #4413 (cjtylr), an Alliance level 54 Hunter at Talrendis Point (Azshara 11.41,76.45) to hand in Haze of Evil to
+/// Muigin at Marshal's Refuge (Un'Goro Crater 42.90,9.60), with the 13 flight paths the report lists on Kalimdor. The
+/// target is set at Gadgetzan's flight master and the player flies away to Talrendis Point (Travel.TakeOff and
+/// Travel.Landed, as the taxi's start and end call them), so Gadgetzan is left behind for that target (#1890).
+/// Gadgetzan was then left out of the plans whole, and with it every flight to Marshal's Refuge, which the Alliance
+/// reach only by way of Gadgetzan: the reported travel line was "Fly to Thalanaar 6:48 · Ride to Thousand Needles … ·
+/// Ride to Tanaris 10:16 … · Ride to Un'Goro Crater …". The flight to Marshal's Refuge passes over Gadgetzan; it never
+/// lands there or leaves from it.
+#[test]
+fn travel_4413_a_flight_master_left_behind_is_still_flown_over_talrendis_point_flies_to_marshals_refuge() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.setLevel(54)
+		w.learnSkill(762, "Riding", 75, 75)
+		local known = {}
+		for _, id in ipairs({ 26, 27, 28, 31, 32, 33, 37, 39, 41, 49, 64, 79, 80 }) do known[id] = true end
+		Polestar.CharState().flags.taxi = known
+		Polestar.CharState().flags.taxiSeen = { [1] = true }
+		local T = N.travel
+		local gadgetzan, talrendis = N.GetTaxiNode(39), N.GetTaxiNode(64)
+		local function settle()
+			T.Replan()
+			for _ = 1, 400 do stub.advance(0.05); aim() end
+			local legs, ci = N.GetRoute()
+			local list = {}
+			for i = ci or 1, #(legs or {}) do
+				local l, stops = legs[i], {}
+				for _, s in ipairs(l.stops or {}) do stops[#stops + 1] = s.id end
+				list[#list + 1] = { leg = l.kind .. "|" .. tostring(l.label), stops = stops }
+			end
+			return list
+		end
+		place(1446, gadgetzan.wx, gadgetzan.wy, gadgetzan.z)
+		N.SetTarget(1449, 42.90, 9.60, "Muigin", "l")
+		T.TakeOff()
+		place(1447, talrendis.wx, talrendis.wy, talrendis.z)
+		T.Landed()
+		w.moveTo(1447, 11.41, 76.45)
+		w.z = nil
+		emit(settle())"#,
+		true,
+	);
+	let legs: Vec<String> = out.as_array().expect("a route").iter().map(|l| l["leg"].as_str().unwrap_or("").to_string()).collect();
+	assert!(legs.iter().all(|l| !l.contains("Thalanaar") && !l.starts_with("walk|Ride to Tanaris")), "no flight to Thalanaar, no ride through Tanaris: {}", legs.join(" / "));
+	let fly = out.as_array().unwrap().iter().find(|l| l["leg"].as_str().is_some_and(|s| s.starts_with("fly|"))).unwrap_or_else(|| panic!("a flight: {}", legs.join(" / ")));
+	assert_eq!(fly["leg"], "fly|Fly to Marshal's Refuge", "{}", legs.join(" / "));
+	let stops: Vec<i64> = fly["stops"].as_array().unwrap().iter().map(|s| s.as_i64().unwrap()).collect();
+	assert_eq!((stops.first(), stops.last()), (Some(&64), Some(&79)), "from Talrendis Point to Marshal's Refuge: {stops:?}");
+	assert!(stops[1..stops.len() - 1].contains(&39), "over Gadgetzan: {stops:?}");
+	assert_eq!(legs.last().map(String::as_str), Some("walk|Muigin"), "then the walk to Muigin: {}", legs.join(" / "));
+}
+
+/// #4035 (Dillon, Human Priest 45, 0.4.2.2): the Magenta Cap Clusters grow in the Uldaman dig's tunnels under the
+/// Badlands' northern edge, below ground the walking maps give to Loch Modan (the hills above them). 0.4.2.2's planner
+/// put such a target in Loch Modan, so from the Badlands it sent the player up the pass into Loch Modan and back
+/// ("Ride to Loch Modan" twice) and the arrow stayed on the pass. Since #3018's rule (a walk the engine measured into a
+/// target from its own map's zone competes) the route walks in by the dig's mouth: from the middle of the Badlands and
+/// from Kargath, no leg goes through the Loch Modan crossing and a leg ends at the dig's mouth.
+#[test]
+fn t_4035_from_the_badlands_the_route_to_the_uldaman_dig_s_magenta_caps_goes_in_by_the_dig_s_mouth_not_through_loch_modan() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.race, w.raceName = "Human", "Human"
+		w.setLevel(45)
+		local MOUTH = { -6089.9, -3175.2 } -- the dig's mouth, Badlands 44.06, 12.08
+		local function route(px, py, tx, ty, tz)
+			N.ClearTarget()
+			local _, v = C_Map.GetWorldPosFromMapPos(1418, CreateVector2D(px / 100, py / 100))
+			place(1418, v.x, v.y, 0)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			N.SetTarget(1418, tx, ty, "Magenta Cap Clusters", "e", nil, tz)
+			for _ = 1, 200 do N.Sample(); stub.advance(0.05) end
+			local legs, ci = N.GetRoute()
+			local r = { legs = {}, crossing = false, mouth = false }
+			for i = ci or 1, #(legs or {}) do
+				local l = legs[i]
+				r.legs[#r.legs + 1] = l.kind .. "|" .. (l.step or "")
+				if l.crossing or l.step == "crossing" then r.crossing = true end
+				if l.to and l.to.wx and dist(l.to.wx, l.to.wy, MOUTH[1], MOUTH[2]) < 15 then r.mouth = true end
+			end
+			return r
+		end
+		emit({ middle = route(42.0, 40.0, 36.04, 12.84, 207.4), kargath = route(5.0, 47.0, 37.49, 15.09, 220.4) })"#,
+		true,
+	);
+	for from in ["middle", "kargath"] {
+		assert_eq!(out[from]["crossing"], false, "from {from}: no leg through the Loch Modan crossing: {out}");
+		assert_eq!(out[from]["mouth"], true, "from {from}: the route goes in by the dig's mouth: {out}");
+	}
+}
+
+/// #4186 (Meta, Scourge Paladin 55, 0.4.2.2): bound for Winterspring through Timbermaw Hold, the arrow and the minimap
+/// line pointed back to the tunnel's Felwood mouth the whole way through, until the player stood by the Winterspring
+/// exit. The crossing joined Felwood to Winterspring at the mouth, so a player past it, inside the tunnel (still
+/// Felwood), was routed back to it. The crossings to Winterspring and to Moonglade now take their Felwood end inside
+/// the tunnel, past where the ways part. Walking the tunnel from the mouth to the exit, no route leads back to the mouth.
+#[test]
+fn t_4186_walking_timbermaw_hold_s_tunnel_to_winterspring_the_route_never_leads_back_to_the_felwood_mouth() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Undead"
+		w.setLevel(55)
+		local MOUTH = { 6812.9, -2094.1 } -- the tunnel's Felwood mouth, Felwood 64.97, 8.36
+		local _, a = C_Map.GetWorldPosFromMapPos(1448, CreateVector2D(0.6300, 0.0900))
+		local _, b = C_Map.GetWorldPosFromMapPos(1448, CreateVector2D(0.6813, 0.0539))
+		local pts
+		Polestar_NavEngine.Find(1, { x = a.x, y = a.y }, { x = b.x, y = b.y, z = 590 }, function(p) pts = p end, { profile = "Horde" })
+		for _ = 1, 400 do if pts then break end stub.advance(0.05) end
+		place(1448, a.x, a.y, 0)
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		stub.advance(1)
+		N.Sample()
+		N.SetTarget(1452, 28.00, 34.60, "Into Winterspring", "e")
+		for _ = 1, 100 do N.Sample(); stub.advance(0.05) end
+		local r = { points = pts and #pts or 0, back = {}, inside = 0 }
+		local x, y, passed = a.x, a.y, false
+		for i = 2, #(pts or {}) do
+			local p = pts[i]
+			local n = math.max(1, math.ceil(dist(x, y, p.x, p.y) / 1.4))
+			for k = 1, n do
+				local px, py = x + (p.x - x) * k / n, y + (p.y - y) * k / n
+				place(N.danger.ZoneAt(1, px, py) or 1448, px, py, 0)
+				N.Sample()
+				stub.advance(0.2)
+			end
+			x, y = p.x, p.y
+			if dist(x, y, MOUTH[1], MOUTH[2]) < 30 then passed = true end
+			if passed and dist(x, y, MOUTH[1], MOUTH[2]) > 60 then
+				r.inside = r.inside + 1
+				local legs, ci = N.GetRoute()
+				local l = legs and legs[ci or 1]
+				if l and l.to and l.to.wx and dist(l.to.wx, l.to.wy, MOUTH[1], MOUTH[2]) < 30 then r.back[#r.back + 1] = i end
+			end
+		end
+		r.backs, r.back = #r.back, table.concat(r.back, ",")
+		emit(r)"#,
+		true,
+	);
+	assert!(f(&out["points"]) > 10.0, "the tunnel's walk is found: {out}");
+	assert!(f(&out["inside"]) > 10.0, "the walk passes the mouth and goes on inside: {out}");
+	assert_eq!(f(&out["backs"]), 0.0, "inside the tunnel, no route leads back to the Felwood mouth: {out}");
+}
+
+/// The Sapphires of Aku'Mai (quest 6563; Fitz's in-game check): the crystals grow in the tunnels under
+/// the Zoram Strand, below the sunken ruins at its north end, which players reach by the stairs into the ruins' pit and
+/// a swim under a wall. The guide's way in, a goto at the top of those stairs (14.5,14.2), had been reached earlier,
+/// so from Zoram'gar, 700 yd off, the arrow and the route line went straight north over the strand at the crystal and
+/// never re-planned (the straight line after a reached way in, Walk.FollowsGoto); and the walking maps join the pit
+/// to the strand but not to the tunnels, so no walk reached a crystal at its height. Now a way in counts only while
+/// the player is near it or past it, and the tunnels are an approach chain (`blackfathom-sunken-ruins`, its mouth at
+/// the top of the stairs): from where the player stood, for the guide's spawn spot with no height and for a crystal
+/// at its height, the route goes to the stairs and follows the chain down; walking down it (the client puts the
+/// player on Kalimdor's map below), the route stays in the tunnels and never leads back up.
+#[test]
+fn sapphires_of_aku_mai_from_the_zoram_strand_the_route_goes_down_the_sunken_ruins_stairs_and_through_the_tunnels() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Undead"
+		w.setLevel(26)
+		local MOUTH = { 4127.5, 867.3 } -- the top of the stairs into the sunken ruins, Ashenvale 14.44, 14.19
+		-- The guide: the ruins' goto (reached), then the collect.
+		local guide = { steps = {
+			{ goals = { { t = "goto", map = 1440, x = 14.5, y = 14.2, f = "e" } } },
+			{ goals = { { t = "collect", map = 1440, x = 13.59, y = 13.14, z = -16.1, f = "e" } } },
+		} }
+		Polestar.Engine.GetGuide = function() return guide end
+		Polestar.Engine.GoalDone = function(s, g) return s == 1 and g == 1 end
+		local function world(x, y) local _, v = C_Map.GetWorldPosFromMapPos(1440, CreateVector2D(x / 100, y / 100)); return v.x, v.y end
+		local function route()
+			local legs, ci = N.GetRoute()
+			local r = { legs = {}, mouth = false, chain = 0 }
+			for i = ci or 1, #(legs or {}) do
+				local l = legs[i]
+				r.legs[#r.legs + 1] = l.kind .. "|" .. (l.step or "")
+				if l.to and l.to.wx and dist(l.to.wx, l.to.wy, MOUTH[1], MOUTH[2]) < 10 then r.mouth = true end
+				if l.step == "chain" then r.chain = r.chain + 1 end
+			end
+			r.first = legs and legs[ci or 1] and legs[ci or 1].to and dist(legs[ci or 1].to.wx, legs[ci or 1].to.wy, MOUTH[1], MOUTH[2]) < 10 or false
+			r.follows = N.walk.FollowsGoto(N.GetTarget())
+			return r
+		end
+		local function from(tx, ty, tz)
+			Polestar.Fire("WAYPOINT_CHANGED", nil)
+			N.ClearTarget()
+			stub.advance(0.1)
+			local x, y = world(13.26, 32.10) -- where Fitz stood, south on the strand
+			place(1440, x, y, 0)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			Polestar.Fire("WAYPOINT_CHANGED", { map = 1440, x = tx, y = ty, z = tz, f = "e", label = "Collect Sapphire of Aku'Mai",
+				stepIndex = 2, goalIndex = 1, kind = "collect", r = 5 })
+			for _ = 1, 300 do N.Sample(); stub.advance(0.05) end
+			return route()
+		end
+		local out = { spot = from(13.17, 13.49, nil), crystal = from(13.59, 13.14, -16.1), down = {} }
+		-- Down the stairs and through the tunnels along the chain, a step at a time (the floor followed, no height
+		-- from the client), the target a crystal further in.
+		local path = { {14.44,14.19}, {14.49,13.66}, {13.98,13.44}, {13.84,14.09}, {13.76,13.77}, {13.48,13.22}, {13.19,12.9}, {13.33,12.57}, {13.6,11.9} }
+		local x, y = world(path[1][1], path[1][2])
+		place(1440, x, y, 0)
+		stub.advance(1)
+		N.Sample()
+		Polestar.Fire("WAYPOINT_CHANGED", { map = 1440, x = 13.84, y = 11.79, f = "e", label = "Collect Sapphire of Aku'Mai", stepIndex = 2, goalIndex = 1, kind = "collect", r = 5 })
+		for _ = 1, 100 do N.Sample(); stub.advance(0.05) end
+		for i = 2, #path do
+			local nx, ny = world(path[i][1], path[i][2])
+			local n = math.max(1, math.ceil(dist(x, y, nx, ny) / 1.4))
+			for k = 1, n do
+				place(i >= 5 and 1414 or 1440, x + (nx - x) * k / n, y + (ny - y) * k / n, 0)
+				N.Sample()
+				stub.advance(0.2)
+			end
+			x, y = nx, ny
+			for _ = 1, 20 do N.Sample(); stub.advance(0.05) end
+			if i >= 5 then out.down[#out.down + 1] = route().mouth end
+		end
+		emit(out)"#,
+		true,
+	);
+	for target in ["spot", "crystal"] {
+		assert_eq!(out[target]["follows"], false, "{target}: 700 yd from the reached way in, no straight line from there: {out}");
+		assert_eq!(out[target]["first"], true, "{target}: the first leg is the walk to the top of the stairs into the sunken ruins: {out}");
+		assert!(f(&out[target]["chain"]) >= 3.0, "{target}: the route follows the chain down to the tunnels: {out}");
+	}
+	assert!(out["down"].as_array().is_some_and(|d| d.len() == 5 && d.iter().all(|m| m == false)), "walking down, never back up to the stairs: {out}");
+}
+
+/// #4457 (Yeeshak, 0.4.3.1), Azshara: the way down from Archmage Xylem's tower (3980,-4761, 305 yd up) is Nyrill's
+/// Return Trip at the top of the plateau, which lands beside Sanath Lim-yo (the way up is Sanath's teleport, #4366).
+/// The travel data had only the way up, so the arrow to Jediga walked down the cliffs ("Through the pass to Bear's
+/// Head", 270 yd through the mountain; the reporter's steps on the cliffs were "where the map says blocked"). Now the
+/// route walks to Nyrill on the plateau, asks him, and walks on from Sanath's camp: no walk of the route goes below
+/// the plateau.
+#[test]
+fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_the_return_trip_not_the_cliffs_4457() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Tauren", "Tauren"
+		w.setLevel(57)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		place(1447, 3980.4, -4761.3, 304.8) -- Archmage Xylem's door, the report's first spot
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		stub.advance(1)
+		N.Sample()
+		N.SetTarget(1447, 22.43, 51.46, "Jediga", "e")
+		for _ = 1, 400 do N.Sample(); stub.advance(0.05) end
+		local legs, ci = N.GetRoute()
+		local r = { legs = {}, low = math.huge, searches = 0 }
+		for i = ci or 1, #(legs or {}) do r.legs[#r.legs + 1] = legs[i].kind .. "|" .. legs[i].label end
+		-- The walks searched from the tower to Nyrill (3777, -4619): the lowest height any of them reaches. The planner
+		-- also prices the walk all the way to Jediga, which does go down the cliffs, to prefer the teleport to it.
+		for _, rec in ipairs(finds) do
+			if rec.points and rec.from[3] and rec.from[3] > 215 and dist(rec.to[1], rec.to[2], 3777, -4619) < 40 then
+				r.searches = r.searches + 1
+				for _, p in ipairs(rec.points) do if p.z and p.z < r.low then r.low = p.z end end
+			end
+		end
+		emit(r)"#,
+		true,
+	);
+	assert_eq!(out["legs"], serde_json::json!(["walk|Walk to Nyrill", "portal|Ask Nyrill to teleport you to Sanath Lim-yo's camp", "walk|Jediga"]), "to Nyrill, ask him, then on to Jediga: {out}");
+	assert!(f(&out["searches"]) >= 1.0, "the walk to Nyrill is searched on the maps: {out}");
+	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
+}
+
+// ---- floor while walking (#4953): tools/lib/nav/eval/pathing.json's `walk` routes ----
+
+/// One walk route of tools/lib/nav/eval/pathing.json walked by a player with no height from the game, as on Forever.
+/// The route's line is the engine's (Path.FindSync, Balanced, from and to with the route's heights, as `nav eval` draws
+/// it), cut every 2 yd; each sample's floor is the map's surface nearest the line's height there (within 3 yd, else the
+/// line's height), indoors when that surface is of an indoor class outside the open-sky capitals (Stormwind, Orgrimmar,
+/// Thunder Bluff, Darnassus: IsIndoors is false on their streets). The player stands on the target's guide spot's
+/// way: placed at each sample 0.25 s apart on the smallest zone map holding it, the target set at the route's end with
+/// its height (a guide goal at an NPC). Each step records the floor Polestar tracks (Walk.Floor), the arrow's state
+/// and aim, and the aim's height on the arrow's last path. Emits { line, steps = [{ x, y, z, indoors, fz, state, ax,
+/// ay, az }], finds, final }.
+const FLOORWALK: &str = r#"
+local R = __ROUTE__
+local OPEN_SKY = { [1453] = true, [1454] = true, [1456] = true, [1457] = true }
+local function worldEnd(e)
+	if e.uiMap then
+		local c, pos = C_Map.GetWorldPosFromMapPos(e.uiMap, CreateVector2D(e.x / 100, e.y / 100))
+		return c, pos.x, pos.y, e.z
+	end
+	return R.map, e[1], e[2], e[3]
+end
+-- The smallest zone map (type 3) holding the world point, else the continent's map.
+local function mapAt(c, x, y)
+	local best, area
+	for id, m in pairs(w.maps) do
+		if m.c == c and m.top and (m.mapType or 3) == 3 then
+			local inX = (x - m.top) * (x - m.bottom) <= 0
+			local inY = (y - m.left) * (y - m.right) <= 0
+			local a = math.abs((m.bottom - m.top) * (m.right - m.left))
+			if inX and inY and (not area or a < area) then best, area = id, a end
+		end
+	end
+	return best or (c == 0 and 1415 or 1414)
+end
+local c, fx, fy, fz = worldEnd(R.from)
+local _, tx, ty, tz = worldEnd(R.to)
+w.faction = R.profile or (c == 0 and "Alliance" or "Horde")
+w.setLevel(60)
+local startMap = mapAt(c, fx, fy)
+place(startMap, fx, fy, 0)
+local goalMap = mapAt(c, tx, ty)
+local gx, gy = C.WorldToMap(c, tx, ty, goalMap)
+assert(N.SetTarget(goalMap, gx, gy, "Goal", nil, "npc", tz))
+for _ = 1, 600 do aim(); stub.advance(0.05); if finds[#finds] and finds[#finds].done then break end end
+local line = E.FindSync(c, { x = fx, y = fy, z = fz }, { x = tx, y = ty, z = tz }, { profile = w.faction, style = "balanced" })
+if not line or #line < 2 then emit({ line = false }); return end
+-- The samples: every 2 yd of the line, on the map's surface nearest the line's height.
+local out, T = {}, {}
+for i = 2, #line do
+	local a, b = line[i - 1], line[i]
+	local n = math.max(1, math.ceil(dist(a.x, a.y, b.x, b.y) / 2))
+	for s = (i == 2 and 0 or 1), n do
+		local t = s / n
+		local x, y = a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t
+		local zl = (a.z and b.z) and a.z + (b.z - a.z) * t or a.z or b.z
+		local k
+		for _ = 1, 40 do
+			k = E.SurfacesAt(c, x, y, out)
+			if k then break end
+			stub.advance(0.05)
+		end
+		local z, indoors, gap = zl, false, 3
+		for j = 1, k or 0 do
+			if zl and math.abs(out[j] - zl) <= gap then z, gap, indoors = out[j], math.abs(out[j] - zl), out[-j] >= 2 end
+		end
+		local m = mapAt(c, x, y)
+		T[#T + 1] = { x = x, y = y, z = z, indoors = indoors and not OPEN_SKY[m], map = m }
+	end
+end
+-- The height on the arrow's last answered path at its point nearest (x, y).
+local function pathZ(x, y)
+	local rec
+	for k = #finds, 1, -1 do if finds[k].done and finds[k].points then rec = finds[k]; break end end
+	if not rec then return nil end
+	local best, bz = math.huge, nil
+	for k = 2, #rec.points do
+		local a, b = rec.points[k - 1], rec.points[k]
+		local dx, dy = b.x - a.x, b.y - a.y
+		local l2 = dx * dx + dy * dy
+		local t = l2 > 0 and math.max(0, math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / l2)) or 0
+		local d = dist(a.x + dx * t, a.y + dy * t, x, y)
+		if d < best and a.z and b.z then best, bz = d, a.z + (b.z - a.z) * t end
+	end
+	return bz
+end
+local steps = {}
+for i, p in ipairs(T) do
+	w.indoors = p.indoors
+	place(p.map, p.x, p.y, 0)
+	stub.advance(0.25)
+	local a = aim()
+	local tracked = N.walk.Floor(c, p.x, p.y)
+	steps[i] = { x = r1(p.x), y = r1(p.y), z = p.z and r1(p.z), indoors = p.indoors, fz = tracked and r1(tracked), state = a.state,
+		ax = a.x and r1(a.x), ay = a.y and r1(a.y), az = a.x and r1(pathZ(a.x, a.y)) }
+end
+emit({ line = true, c = c, steps = steps, finds = #finds, final = aim().state })
+"#;
+
+/// The floor while walking, per walk route: right (within 4 yd of the floor walked on, Nav/Walk.lua's RISE), wrong,
+/// unknown (Walk.Floor nil), whether the arrow said Arrived at the end.
+fn floorwalk_counts(steps: &[Value]) -> (usize, usize, usize) {
+	let (mut right, mut wrong, mut unknown) = (0, 0, 0);
+	for s in steps {
+		match (s["fz"].as_f64(), s["z"].as_f64()) {
+			(Some(fz), Some(z)) if (fz - z).abs() <= 4.0 => right += 1,
+			(Some(_), Some(_)) => wrong += 1,
+			_ => unknown += 1,
+		}
+	}
+	(right, wrong, unknown)
+}
+
+/// Every `walk` route of tools/lib/nav/eval/pathing.json walked with no height from the game (FLOORWALK). The floor
+/// Polestar tracks may only get better: per route, no fewer steps on the right floor, no more on a wrong one, and a walk
+/// that arrived still arrives, against tools/lib/nav/eval/floorwalk-known.json (that list only improves: lower it in the
+/// pull request that makes a walk better). POLESTAR_FLOORWALK_OUT=<file> also writes every step, for
+/// tools/lib/nav/eval/floorwalk.js to judge the arrow's legs on our grid.
+#[test]
+fn floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildings_never_gets_worse_4953() {
+	skip_unless_ready!();
+	let root = addons_dir().parent().unwrap().to_path_buf();
+	let eval = root.join("tools/lib/nav/eval");
+	let corpus: Value = serde_json::from_str(&std::fs::read_to_string(eval.join("pathing.json")).unwrap()).unwrap();
+	let known: Value = serde_json::from_str(&std::fs::read_to_string(eval.join("floorwalk-known.json")).unwrap()).unwrap();
+	let mut report = serde_json::Map::new();
+	let mut worse = Vec::new();
+	let mut better = Vec::new();
+	for r in corpus["routes"].as_array().unwrap().iter().filter(|r| r["walk"] == true) {
+		let id = r["id"].as_str().unwrap();
+		let out = run(&FLOORWALK.replace("__ROUTE__", &to_lua(r)), true);
+		let k = &known["routes"][id];
+		assert!(k.is_object(), "{id}: not in floorwalk-known.json");
+		if out["line"] == false {
+			if k["line"] != false {
+				worse.push(format!("{id}: no line any more"));
+			}
+			report.insert(id.into(), out);
+			continue;
+		}
+		let steps = out["steps"].as_array().unwrap();
+		let (right, wrong, unknown) = floorwalk_counts(steps);
+		let arrived = out["final"] == "arrived";
+		let (kr, kw) = (k["right"].as_u64().unwrap_or(0) as usize, k["wrong"].as_u64().unwrap_or(0) as usize);
+		eprintln!("floorwalk {id}: {right}/{} right, {wrong} wrong, {unknown} unknown, {} searches, {}", steps.len(), out["finds"], out["final"]);
+		if right < kr || wrong > kw || (k["arrived"] == true && !arrived) {
+			worse.push(format!("{id}: right {right} (known {kr}), wrong {wrong} (known {kw}), arrived {arrived} (known {})", k["arrived"]));
+		} else if right > kr || wrong < kw || (k["arrived"] != true && arrived) {
+			better.push(format!("{id}: right {right}, wrong {wrong}, unknown {unknown}, arrived {arrived}"));
+		}
+		report.insert(id.into(), out);
+	}
+	if let Some(file) = std::env::var("POLESTAR_FLOORWALK_OUT").ok().filter(|f| !f.is_empty()) {
+		std::fs::write(file, serde_json::to_string(&report).unwrap()).unwrap();
+	}
+	if !better.is_empty() {
+		eprintln!("better than floorwalk-known.json (lower it): {better:?}");
+	}
+	assert!(worse.is_empty(), "the floor while walking got worse: {worse:?}");
+}
+
+/// A JSON value as a Lua table constructor.
+fn to_lua(v: &Value) -> String {
+	match v {
+		Value::Null => "nil".into(),
+		Value::Bool(b) => b.to_string(),
+		Value::Number(n) => js(n.as_f64().unwrap()),
+		Value::String(s) => lua_string(s),
+		Value::Array(a) => format!("{{ {} }}", a.iter().map(to_lua).collect::<Vec<_>>().join(", ")),
+		Value::Object(o) => format!("{{ {} }}", o.iter().map(|(k, v)| format!("[{}] = {}", lua_string(k), to_lua(v))).collect::<Vec<_>>().join(", ")),
+	}
 }

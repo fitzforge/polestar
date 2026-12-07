@@ -111,13 +111,15 @@ return {
 	["From the quest data: back west to {npc:5397} in {area:606}. She needs Tears of Theradras: {npc:253713}, the Voice of Theradras, keeps them in the cave in the south of the village, past {npc:253140}. Ask her for them on {npc:5397}'s behalf and bring three back. {npc:253140} takes {quest:92812} on the way."] = "依任務資料：向西回到{area:606}的{npc:5397}那裡。她需要瑟萊德絲之淚：瑟萊德絲之聲{npc:253713}把它們放在村莊南部的洞穴裡，要經過{npc:253140}。代{npc:5397}向她索取，帶回三個。途中{npc:253140}會收下{quest:92812}。",
 	-- {npc:253713} Mulara
 	["{npc:253713}, in the cave"] = "{npc:253713}，在洞穴裡",
-	["three Tears of Theradras"] = "三個瑟萊德絲之淚",
+	-- {npc:253713} Mulara
+	["three Tears of Theradras, in {npc:253713}'s cave"] = "三顆瑟拉達斯之淚，在{npc:253713}的洞穴裡",
 
 	-- Step 15: Gelkis: Test Your Theory
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "吉爾吉斯：{quest:93045}",
-	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:256061} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "依任務資料：{npc:5397}會給你她的法杖和一個{item:6071}。把它們組合成{item:256061}，帶到村莊東邊不遠水池旁的儀式地點，驅散{item:255945}上的詛咒。然後再向東去找{npc:253177}。",
+	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
+	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "依任務資料：{npc:5397}會給你她的法杖和一個{item:6071}。把它們組合成{item:256061}，帶到村莊東邊不遠水池旁的儀式地點，驅散{item:255945}上的詛咒。然後再向東去找{npc:253177}。"
+	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "在水池旁驅散{item:255945}的詛咒",
 
@@ -129,9 +131,9 @@ return {
 
 	-- Step 17: Gelkis: the heart of the valley
 	["Gelkis: the heart of the valley"] = "吉爾吉斯：山谷中心",
-	-- {npc:253177} Nerlokh · {npc:253446} Haggard Bones · {item:256061} Uthek's Draenethyst Staff
-	-- plural, as words: Gelkis Captives = {npc:253431} Gelkis Captive · Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["From the quest data: east of {npc:253177}, in the heart of the valley, the Magram hold Gelkis Captives: free five. Among them lie {npc:253446}, failed summons stuck in the ground: lay eight to rest with {item:256061}, which the quest gives you. Corpsefeeders and Magram Necrokhans, elite and level 45, walk the valley and attack a friend of the Gelkis: let them pass before you pull."] = "依任務資料：在{npc:253177}東邊的山谷中心，瑪格拉姆關押著吉爾吉斯俘虜：救出五名。他們之間躺著{npc:253446}，是卡在地裡的失敗召喚物：用任務給你的{item:256061}讓八具安息。45級精英食屍者和瑪格拉姆死靈可汗在山谷中走動，會攻擊吉爾吉斯的朋友：等他們走過再拉怪。",
+	-- {npc:253446} Haggard Bones
+	-- plural, as words: Magram Necrokhans = {npc:253274} Magram Necrokhan
+	["The {npc:253446} are failed summons stuck in the ground. Corpsefeeders and Magram Necrokhans, level 45 elites, patrol the valley and attack friends of the Gelkis."] = "",
 	-- {npc:253446} Haggard Bones
 	["Lay {npc:253446} to rest"] = "讓{npc:253446}安息",
 	-- plural, as words: Gelkis Captives = {npc:253431} Gelkis Captive
@@ -163,7 +165,7 @@ return {
 	["Gelkis: {npc:5601}"] = "吉爾吉斯：{npc:5601}",
 	-- {npc:5601} Khan Jehn · {area:604} Magram Village · {npc:253177} Nerlokh · {npc:5397} Uthek the Wise · {item:271801} Abandoned Ferocity · {item:271802} Bludgeon of Betrayed Virtues · {item:271805} Thrice-Damned Effigy
 	-- plural, as words: Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["From the quest data: {npc:5601} (level 37) leads the Magram from the west side of {area:604}, north-east of {npc:253177}. The village is hostile to a friend of the Gelkis, and two Magram Necrokhans, elite and level 45, stand a little west of the khan. {npc:5397} pays 6,000, a title, and your pick of three rare level 35 weapons: {item:271801} (two-handed axe: Strength, Stamina, Agility), {item:271802} (one-handed mace: Strength, Stamina, Agility) or {item:271805} (off-hand: Spirit, Intellect, Stamina). The quest costs the Magram 30,000."] = "",
+	["From the quest data: {npc:5601} (level 37) leads the Magram from the west side of {area:604}, north-east of {npc:253177}. The village is hostile to a friend of the Gelkis, and two Magram Necrokhans, elite and level 45, stand a little west of the khan. {npc:5397} pays 6,000, a title, and your pick of three rare level 35 weapons: {item:271801} (two-handed axe: Strength, Stamina, Agility), {item:271802} (one-handed mace: Strength, Stamina, Agility) or {item:271805} (off-hand: Spirit, Intellect, Stamina). The quest costs the Magram 30,000."] = "根據任務資料：{npc:5601}（37級）在 {area:604} 西側、{npc:253177} 東北方統領瑪格拉姆。該村莊對吉爾吉斯的朋友懷有敵意，可汗西邊不遠處還站著兩名45級精英瑪格拉姆死靈可汗。{npc:5397} 會獎勵6,000點聲望、一個頭銜，以及三件35級稀有武器中的一件：{item:271801}（雙手斧：力量、耐力、敏捷）、{item:271802}（單手錘：力量、耐力、敏捷）或 {item:271805}（副手：精神、智力、耐力）。該任務會扣除瑪格拉姆30,000聲望。",
 
 	-- Step 22: Gelkis: totems to Exalted
 	["Gelkis: totems to Exalted"] = "吉爾吉斯：圖騰衝崇拜",
@@ -245,7 +247,7 @@ return {
 	["Magram: {quest:92873}"] = "瑪格拉姆：{quest:92873}",
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
-	["From the quest data: {npc:253136} gives you a {item:254870}. He laid out two skeletons on the hill just east of his post: put the staff to use there, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "依任務資料：{npc:253136}會給你一根{item:254870}。他在崗哨東邊不遠的山丘上擺了兩具骷髏：在那裡使用法杖，新生的不死掠奪者會給你精心詛咒的骨頭。",
+	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "精心詛咒的骨頭：新生的不死掠奪者",
 
@@ -257,9 +259,9 @@ return {
 
 	-- Step 35: Magram: the heart of the valley
 	["Magram: the heart of the valley"] = "瑪格拉姆：山谷中心",
-	-- {npc:253136} Orgrul · {npc:253446} Haggard Bones
-	-- plural, as words: Gelkis Captives = {npc:253431} Gelkis Captive · Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["From the quest data: south-east of {npc:253136}, in the heart of the valley, the Magram keep Gelkis Captives: kill five. The {npc:253446} there are failed summons stuck in the ground: raise ten with the Enhanced Necromancy Staff Orgrul gave you, and kill the ones that fight back. Corpsefeeders, elite and level 45, walk the valley and attack anyone; the Magram Necrokhans, elite too, leave a friend of the Magram alone."] = "依任務資料：在{npc:253136}東南方的山谷中心，瑪格拉姆關押著吉爾吉斯俘虜：殺死五名。那裡的{npc:253446}是卡在地裡的失敗召喚物：用奧格魯給你的強化死靈法杖喚起十具，並殺掉反擊的那些。45級精英食屍者在山谷中走動，會攻擊任何人；同為精英的瑪格拉姆死靈可汗則不會理會瑪格拉姆的朋友。",
+	-- {npc:253446} Haggard Bones
+	-- plural, as words: Magram Necrokhans = {npc:253274} Magram Necrokhan
+	["The {npc:253446} are failed summons stuck in the ground, and some fight back once raised. Corpsefeeders (level 45 elites) attack anyone, while the elite Magram Necrokhans leave friends of the Magram alone."] = "",
 	-- {npc:253446} Haggard Bones
 	["Raise or slay {npc:253446}"] = "喚起或殺死{npc:253446}",
 
@@ -303,7 +305,7 @@ return {
 	-- {quest:93196} Khan Jehn
 	["Magram: {quest:93196}"] = "瑪格拉姆：{quest:93196}",
 	-- {item:257517} Ultimate Necromancy Staff · {area:604} Magram Village · {quest:93196} Khan Jehn · {item:271800} Scavenged Magram Armament · {item:271803} Greatstaff of the Necrokhans · {item:271804} Soulsplatter Mace
-	["From the quest data: take the {item:257517} to the ritual site, a tent by the lake in the middle of {area:604}, and raise {quest:93196}. The risen khan takes the quest: 6,000, a title, and your pick of three rare level 35 weapons: {item:271800} (polearm: Stamina, attack power, Agility), {item:271803} (staff: Intellect, Stamina, Spirit) or {item:271804} (main-hand mace: Intellect, Stamina, Spirit). The quest costs the Gelkis 30,000."] = "",
+	["From the quest data: take the {item:257517} to the ritual site, a tent by the lake in the middle of {area:604}, and raise {quest:93196}. The risen khan takes the quest: 6,000, a title, and your pick of three rare level 35 weapons: {item:271800} (polearm: Stamina, attack power, Agility), {item:271803} (staff: Intellect, Stamina, Spirit) or {item:271804} (main-hand mace: Intellect, Stamina, Spirit). The quest costs the Gelkis 30,000."] = "根據任務資料：把{item:257517}帶到儀式地點，即{area:604}中央湖邊的一頂帳篷，復活{quest:93196}。復活的可汗接收任務：獎勵6,000聲望、一個頭銜，以及三件35級精良武器任選一件：{item:271800}（長柄武器：耐力、攻擊強度、敏捷）、{item:271803}（法杖：智力、耐力、精神）或{item:271804}（主手錘：智力、耐力、精神）。該任務會扣除吉爾吉斯30,000聲望。",
 	-- {quest:93196} Khan Jehn
 	["raise {quest:93196} at the tent by the lake"] = "在湖邊的帳篷復活{quest:93196}",
 
@@ -316,4 +318,11 @@ return {
 	["The totem recipes"] = "圖騰配方",
 	-- {quest:93224} Carved Centaur Totems · {item:273613} Enchant Bracer - Lesser Agility · {item:250941} Greater Frenzy Potion · {item:250538} Hard Gold Gauntlet · {item:250606} Iron Morningstar · {item:252462} Mystic Thick Armor Kit · {item:253973} Silk Reagent Bag · {item:10011} Stormcloth Gloves · {item:274490} Centaur Hoofwarmers · {item:269900} Centaur Banner Deployment Device · {item:269902} Hoof-Shaped Foot Pedal
 	["Both quartermasters sell the same 12 recipes for {quest:93224}, no standing needed: {item:273613} and - Lesser Healing Power; Greater Spellblasting and {item:250941}; {item:250538} and {item:250606} plans; {item:252462}, {item:253973}, {item:10011} and {item:274490} patterns; the {item:269900} and {item:269902} schematics. Keep the totems you need for them before you hand the rest in."] = "兩名軍需官都出售相同的12種配方，用{quest:93224}兌換，不需要聲望：{item:273613}和附魔護腕 - 次級治療能量；強效法爆藥水和{item:250941}；{item:250538}和{item:250606}設計圖；{item:252462}、{item:253973}、{item:10011}和{item:274490}圖樣；以及{item:269900}和{item:269902}結構圖。交出其餘圖騰之前，先留下兌換所需的份量。",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["From the quest data: east of {npc:253177}, in the heart of the valley, the Magram hold Gelkis Captives: free five. Among them lie {npc:253446}, failed summons stuck in the ground: lay eight to rest with {item:256061}, which the quest gives you. Corpsefeeders and Magram Necrokhans, elite and level 45, walk the valley and attack a friend of the Gelkis: let them pass before you pull."] = "依任務資料：在{npc:253177}東邊的山谷中心，瑪格拉姆關押著吉爾吉斯俘虜：救出五名。他們之間躺著{npc:253446}，是卡在地裡的失敗召喚物：用任務給你的{item:256061}讓八具安息。45級精英食屍者和瑪格拉姆死靈可汗在山谷中走動，會攻擊吉爾吉斯的朋友：等他們走過再拉怪。",
+	-- ["From the quest data: south-east of {npc:253136}, in the heart of the valley, the Magram keep Gelkis Captives: kill five. The {npc:253446} there are failed summons stuck in the ground: raise ten with the Enhanced Necromancy Staff Orgrul gave you, and kill the ones that fight back. Corpsefeeders, elite and level 45, walk the valley and attack anyone; the Magram Necrokhans, elite too, leave a friend of the Magram alone."] = "依任務資料：在{npc:253136}東南方的山谷中心，瑪格拉姆關押著吉爾吉斯俘虜：殺死五名。那裡的{npc:253446}是卡在地裡的失敗召喚物：用奧格魯給你的強化死靈法杖喚起十具，並殺掉反擊的那些。45級精英食屍者在山谷中走動，會攻擊任何人；同為精英的瑪格拉姆死靈可汗則不會理會瑪格拉姆的朋友。",
+	-- ["From the quest data: {npc:253136} gives you a {item:254870}. He laid out two skeletons on the hill just east of his post: put the staff to use there, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "依任務資料：{npc:253136}會給你一根{item:254870}。他在崗哨東邊不遠的山丘上擺了兩具骷髏：在那裡使用法杖，新生的不死掠奪者會給你精心詛咒的骨頭。",
+	-- ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "依任務資料：{npc:5397}會給你她的法杖和一個{item:6071}。把它們組合成{item:256061}，帶到村莊東邊不遠水池旁的儀式地點，驅散{item:255945}上的詛咒。然後再向東去找{npc:253177}。",
+	-- ["three Tears of Theradras"] = "三個瑟萊德絲之淚",
 }

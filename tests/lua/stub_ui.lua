@@ -311,7 +311,7 @@ local function view(i)
 		goals[g] = v
 	end
 	local out = { index = i, title = step.title, note = step.note, image = step.image, status = stepStatus(i), goals = goals, skipped = uistub.skipped[i] or false,
-		along = step.along, label = step.label, why = step.why }
+		along = step.along, label = step.label, why = step.why, chosen = step.chosen }
 	out.groups, out.focus = groupsOf(goals)
 	out.current = currentOf(out)
 	return out
@@ -523,12 +523,12 @@ function Engine.GuideTrainStop()
 	if not t then return nil end
 	return t[1], t[2]
 end
--- The real rule (Core/Engine.lua Engine.TrainingAdvice) over the stub's stop;
--- uistub.plannerTrainer: the planner's pick (unset: none, the notice's is used).
-Engine.TRAIN_GUIDE_NEAR = 10
+-- The real rule (Core/Engine.lua Engine.TrainingAdvice) over the stub's stop:
+-- the guide's own stop wherever it is ahead (#2843); uistub.plannerTrainer:
+-- the planner's pick (unset: none, the notice's is used).
 function Engine.TrainingAdvice()
 	local steps, title = Engine.GuideTrainStop()
-	if type(steps) == "number" and steps <= Engine.TRAIN_GUIDE_NEAR then
+	if type(steps) == "number" then
 		return { steps = steps, title = title, guide = true }
 	end
 	return { steps = steps, title = title, trainer = uistub.plannerTrainer }
@@ -682,6 +682,12 @@ function Engine.GroupQuestion()
 	if not g or Polestar.CharState().groupQuests[g.quest] ~= nil then return nil end
 	return g.quest, g.title
 end
+-- Engine.GroupDoing: the stub's group question while it is answered "do".
+function Engine.GroupDoing()
+	local g = uistub.groupQuestion
+	if g and Polestar.CharState().groupQuests[g.quest] == "do" then return g.quest, g.title end
+	return nil
+end
 function Engine.GroupAnswer(q) return Polestar.CharState().groupQuests[q] end
 function Engine.AnswerGroup(q, answer)
 	record("AnswerGroup", q, answer)
@@ -733,6 +739,13 @@ function Guides.Levels(g, faction) return uistub.realGuides.Levels(g, faction or
 -- Experimental guides and guides in Forever's new zones (the Forever mark): the real registry's rules.
 function Guides.IsExperimental(g) return uistub.realGuides.IsExperimental(g) end
 function Guides.InForeverZone(g) return uistub.realGuides.InForeverZone(g) end
+-- The scenes' guides carry their steps: a look reads nothing in (Guides.Peek).
+function Guides.Peek(id)
+	local g = Guides.Get(id)
+	return g and g.steps, false
+end
+function Guides.Unpeek() end
+function Guides.StepsDeferred() return false end
 
 local Nav = {}
 function Nav.SetTarget(map, x, y, label, f, stop, z)
@@ -804,6 +817,9 @@ local MAPS = {
 -- Anything the real Core asks that the UI scenes do not model answers nil
 -- (no position, no quest state), the way an unknown client value would.
 local Compat = setmetatable({}, { __index = function() return function() return nil end end })
+-- No secret values here: a value reads as itself, as the real Compat passes a readable one through.
+function Compat.IsSecret() return false end
+function Compat.Readable(v) return v end
 function Compat.GetItemCount() return 0 end
 function Compat.IsQuestCompleted() return false end
 function Compat.IsOnQuest() return false end
@@ -853,14 +869,15 @@ function uistub.install(opts)
 			arrowColor = false, arrowNearColor = false })
 	end
 	if Polestar.GetDefault("behavior.autoAccept") == nil then
-		Polestar.RegisterDefaults("behavior", { autoAccept = true, autoTurnin = true, guideEnd = "ask", autoSelectGuide = true, skipGrey = false, offerClassQuests = true, groupQuests = "ask", dungeons = "skip" })
+		Polestar.RegisterDefaults("behavior", { autoAccept = true, autoTurnin = true, guideEnd = "ask", autoSelectGuide = true, skipGrey = true, offerClassQuests = true, groupQuests = "ask", dungeons = "skip" })
 	end
-	-- An account and a character that have seen the welcome and the newest
-	-- notes, so neither opens over windows under test; ui-welcome.rs and
-	-- ui-whatsnew.rs restore the saved values.
+	-- An account and a character that have seen the welcome, the newest
+	-- notes and the 0.4.3 layout card, so none opens over windows under test;
+	-- ui-welcome.rs, ui-whatsnew.rs and ui-layout-card.rs restore the saved values.
 	Polestar.DB().welcomeSeen = 1
 	Polestar.CharState().welcomeSeen = 1
 	Polestar.DB().whatsNewSeen = Polestar.UI.WhatsNew and Polestar.UI.WhatsNew.LATEST or nil
+	Polestar.DB().layoutCardSeen = Polestar.UI.LayoutCard and Polestar.UI.LayoutCard.VERSION or nil
 end
 
 -- Show guide `id` at step `step` in the active tab (opening a first tab).

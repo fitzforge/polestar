@@ -13,8 +13,8 @@ const path = require('node:path');
 const { buildTravel, writeTravel } = require('../tools/lib/travel/build');
 const { validateCrossings, readCrossingsFile, crossingsLua } = require('../tools/lib/travel/crossings');
 const { Frames } = require('../tools/lib/travel/geo');
-const { planRoute } = require('../tools/lib/travel/route');
-const { ROOT } = require('./helpers/lua');
+const { planRoute, plannerLua } = require('../tools/lib/travel/route');
+const { ROOT, runAddon } = require('./helpers/lua');
 const { tmpdir } = require('./helpers/tmp');
 const { quiet, fakeAddons } = require('./helpers/cli');
 const install = require('../tools/commands/install');
@@ -141,6 +141,74 @@ test('an area may give a height range (z): a place only the portals that land in
 	const lua = crossingsLua({ crossings: [], open: [], chains: [], areas: set.areas }, frames, { complete: true, live: {} }).join('\n');
 	assert.match(lua, /\{ id = "chamber", name = "Chamber", map = 1453, c = 0, top = -8975, bottom = -9030, left = 900, right = 840, zmin = 10, zmax = 50 \},/);
 	assert.match(lua, /\{ id = "flat", name = "Flat", map = 1453, c = 0, top = -8368.5, bottom = -8458.1, left = 1246.5, right = 1112.1 \},/);
+});
+
+test('Zephras Isle routes between Valanaar and the Rohashi Spires via portals (#1766)', () => {
+	const live = { 2521: { c: 2991, top: 4956.25, bottom: 1247.917, left: 4231.25, right: -1331.25 } };
+	const spires = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'crossings.json'), 'utf8')).areas.find((a) => a.id === 'rohashi-spires');
+	const base = { schema: 1, areas: [spires] };
+	const crossingFrames = frames.withForever(live);
+	const set = validateCrossings(base, crossingFrames);
+	assert.deepEqual(set.errors, []);
+	assert.deepEqual(
+		validateCrossings({ ...base, areas: [{ ...spires, z: undefined }] }, crossingFrames).errors,
+		['areas[0] (rohashi-spires): subzone must be a positive AreaTable id and requires z'],
+	);
+	const generated = crossingsLua(set, crossingFrames, { complete: true, live }).find((line) => line.includes('id = "rohashi-spires"'));
+	assert.ok(fs.readFileSync(path.join(ROOT, 'addon', 'Polestar', 'Nav', 'TravelData.lua'), 'utf8').includes(generated));
+
+	const { emitted: [routes] } = runAddon({ script: plannerLua() + `
+		local N = ns.Nav
+		local liveSubzone
+		ns.Compat = {
+			GetAreaName = function(id) return id == 16630 and "Localized Rohashi Spires" end,
+			GetZoneText = function() return "Zephras Isle", liveSubzone end,
+		}
+		local function point(wx, wy, z)
+			return { c = 2991, map = 2521, wx = wx, wy = wy, z = z, label = "Target" }
+		end
+		local function route(from, to, subzone)
+			local p = point(from.wx, from.wy, from.z)
+			liveSubzone = subzone
+			p.target, p.faction, p.place = to, 1, N.travel.Inside(p.c, p.wx, p.wy)
+			local steps = {}
+			for _, leg in ipairs(N.PlanRoute(p) or {}) do
+				steps[#steps + 1] = leg.transport and leg.transport.id or leg.kind
+			end
+			return steps
+		end
+		local inn = point(2263.6, 771.9)
+		local shrine = point(3089.5, 584.5, 844.3)
+		local landing = point(3079.8, 426.5)
+		local terrace = point(2981.6, 54.9)
+		local underSpires = point(3083.5, 393.1, 695)
+		local down = route(terrace, inn, "Localized Rohashi Spires")
+		local onSpires = N.travel.place
+		local ground = route(underSpires, shrine, "Shrine of Akir")
+		local leftSpires = N.travel.place == nil
+		N.travel.Placed(shrine.c, shrine.wx, shrine.wy)
+		liveSubzone = "Localized Rohashi Spires"
+		local arrived = N.travel.Placed(landing.c, landing.wx + 4, landing.wy)
+		liveSubzone = "Valanaar"
+		local returned = N.travel.Placed(2991, 2000.7, 543.3)
+		emit({
+			up = route(inn, terrace),
+			landing = route(inn, landing),
+			down = down, onSpires = onSpires, leftSpires = leftSpires,
+			ground = ground,
+			groundGoal = route(shrine, underSpires),
+			arrived = arrived, returned = returned,
+		})
+	` });
+	assert.deepEqual(routes.up, ['walk', 'portal-rohashi-spires', 'walk']);
+	assert.deepEqual(routes.landing, ['walk', 'portal-rohashi-spires', 'walk']);
+	assert.deepEqual(routes.down, ['portal-valanaar', 'walk']);
+	assert.equal(routes.onSpires, 'rohashi-spires');
+	assert.equal(routes.leftSpires, true);
+	assert.deepEqual(routes.ground, ['walk']);
+	assert.deepEqual(routes.groundGoal, ['walk']);
+	assert.equal(routes.arrived, true);
+	assert.equal(routes.returned, true);
 });
 
 test('the crossings file is optional; a broken one stops the build with its errors', async () => {
@@ -277,7 +345,8 @@ test('travel import keeps the open borders of the file it replaces, and says whe
 // The shipped crossings (data/crossings.json, in TravelData.lua),
 // on the real maps when this checkout has them built.
 const SHIPPED = require('../tools/lib/travel/build').SHIPPED_CROSSINGS;
-const realData = fs.existsSync(path.join(DATA, 'map-frames.json')) || 'data/forever not built (forge data build)';
+// (the planner reads travel.json too, which the public data does not have)
+const realData = require('./helpers/data').needs('map-frames.json', 'zones.json', 'travel.json') || true;
 
 // Fitz, 2026-10-16: from the Barrens (61.66,35.46) to his map marker by
 // Astranaar (Ashenvale 41.21,47.97), a Horde character who knows Ratchet,
@@ -324,4 +393,28 @@ test('shipped crossings: Elwynn Forest to Duskwood walks over their border, not 
 		const legs = planRoute({ from, to });
 		assert.deepEqual(legs.map((l) => [l.kind, l.to.map]), [['walk', 1431]], legText(legs));
 	}
+});
+
+// Fitz (#4756): from north Mulgore (44.4,18.7 on the live map: 44.79,6.64 on
+// the Era frame) to Grimtotem Post (Stonetalon Mountains 75.6,86.8), a level
+// 55 Horde character with Kalimdor's Horde flight paths walked to the pass,
+// turned back to Thunder Bluff and flew to Sun Rock Retreat: Mulgore had no
+// crossing to the Stonetalon Mountains. The pass is a few hundred yards short
+// of the camp.
+test('shipped crossings: from north Mulgore to Grimtotem Post the walk goes through the north pass, not by flight (#4756)', { skip: realData === true ? false : realData }, () => {
+	const mapFrames = JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8'));
+	const real = new Frames(mapFrames.era, JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8'))).withForever(mapFrames.forever);
+	const v = validateCrossings(JSON.parse(fs.readFileSync(SHIPPED, 'utf8')), real);
+	assert.deepEqual(v.errors, []);
+	const known = ['Thunder Bluff', 'Orgrimmar', 'Crossroads', 'Sun Rock Retreat', 'Freewind Post', 'Shadowprey Village', 'Gadgetzan', 'Camp Mojache', 'Valormok', 'Bloodvenom Post', 'Everlook', 'Brackenwall Village', "Zoram'gar Outpost", 'Splintertree Post', 'Moonglade', 'Cenarion Hold', 'Camp Taurajo', "Marshal's Refuge", 'Ratchet'];
+	// (11.2 yd/s: a level 55's riding speed, 60% over the 7 yd/s run)
+	const legs = planRoute({ from: { map: 1412, x: 44.79, y: 6.64 }, to: { map: 1442, x: 75.6, y: 86.8 }, faction: 'Horde', known, speed: 11.2 });
+	assert.ok(!legs.some((l) => l.kind === 'fly'), legText(legs));
+	const pass = v.crossings.find((c) => c.a.map === 1412 && c.b.map === 1442);
+	assert.ok(pass, 'a Mulgore - Stonetalon Mountains crossing');
+	const at = (p, end) => Math.hypot(p.wx - end.wx, p.wy - end.wy) < 1;
+	const through = legs.findIndex((l) => l.kind === 'walk' && at(l.to, pass.a));
+	assert.ok(through >= 0, `a walk reaches the Mulgore side of the pass: ${legText(legs)}`);
+	assert.ok(at(legs[through + 1].to, pass.b), 'and goes on to its Stonetalon side');
+	assert.ok(legs.every((l) => l.kind === 'walk' && (l.to.map === 1412 || l.to.map === 1442)), legText(legs));
 });

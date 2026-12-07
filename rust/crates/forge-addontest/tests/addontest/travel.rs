@@ -353,6 +353,49 @@ fn issue_1603_a_measured_road_walk_never_beats_a_faster_flight_and_a_near_tie_wa
 	assert_eq!(out["slope"], json!(["fly|59", "walk|4"]));
 }
 
+// #3482 (Buzzbox 827 in Auberdine, 20 yd off on the pier no walk reaches): with no walk from the player to the target
+// (the engine found none: noDirect), the player's straight walk was left out and a detour ending in a walk nobody
+// measured won: by the flight master and a flight, its last walk priced straight from the landing. An unmeasured walk
+// into the target now costs at least the player's own straight walk (x1.25), which is offered at that price: a goal
+// 20 yd off is walked to; a far one is flown to only where the landing's walk into it was measured.
+#[test]
+fn with_no_walk_from_the_player_an_unmeasured_last_walk_never_beats_walking_straight_at_the_target_3482() {
+	let out = run(r#"
+		local function plan(from, to, landing)
+			local legs = N.PlanRoute({ c = 0, wx = 0, wy = from, faction = 1, level = nav.level, known = { [1] = true, [2] = true }, speed = 7,
+				target = { c = 0, wx = 0, wy = to, label = "Buzzbox" }, noDirect = true,
+				walkCost = function(_, x, y, start)
+					if start then return false end
+					if landing and x == 0 and y == -800 then return landing, landing end
+				end })
+			local out = {}
+			for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind end
+			return table.concat(out, " ")
+		end
+		emit({ near = plan(600, 580), farMeasured = plan(700, -780, 20), farUnmeasured = plan(700, -780) })"#);
+	assert_eq!(out["near"], "walk", "20 yd off: walked to, no detour");
+	assert_eq!(out["farMeasured"], "walk fly walk", "a flight whose landing's walk in was measured still wins");
+	assert_eq!(out["farUnmeasured"], "walk", "an unmeasured last walk never wins over walking at it");
+}
+
+// #2812: the search kept one arrival per place, and an arrival on foot may not walk on where the walk into it went
+// (#1694). From a cliff top whose walk down the walking maps measure the long way round (5,000 yd), East Hold's flight
+// master 150 yd off was reached on foot first, so a flight landing there later, which may walk on, was dropped as
+// dearer: "teleport, fly, walk" was never found and the plan walked from the teleport's landing instead. Each place
+// now keeps its arrivals by what they may do next.
+#[test]
+fn a_flight_master_first_reached_on_foot_still_takes_a_flight_s_landing_that_walks_on_2812() {
+	let out = run(r#"
+		local legs = N.PlanRoute({ c = 0, wx = 0, wy = -650, faction = 1, level = nav.level, known = { [1] = true, [2] = true }, speed = 7,
+			target = { c = 0, wx = 0, wy = -1000, label = "Camp" },
+			teleports = { { spell = 3561, name = "Teleport: West Hold", to = { c = 0, wx = 0, wy = 780 }, cast = 10, ready = 0 } },
+			walkCost = function(_, _, _, start) if start then return 5000, 5000 end end })
+		local out = {}
+		for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind end
+		emit({ route = table.concat(out, " ") })"#);
+	assert_eq!(out["route"], "teleport walk fly walk");
+}
+
 #[test]
 fn never_flies_through_a_node_the_character_does_not_know_or_cannot_use() {
 	let out = run(r#"
@@ -660,6 +703,27 @@ fn the_arrow_follows_the_legs_walk_act_at_the_flight_master_re_plan_on_landing()
 }
 
 #[test]
+fn named_flight_paths_follow_additions_and_replacements_of_travel_data() {
+	let out = run(r#"
+		local flags = Polestar.CharState().flags
+		flags.fp = { ["WEST HOLD, TESTSHIRE"] = true }
+		local function matches()
+			flags.taxi = {}
+			local found = N.GetKnownTaxiNodes()
+			return { found[1] == true, found[4] == true, found[5] == true }
+		end
+		local function node(id)
+			return { id, 0, 0, 790, 9000, 10.5, 50, 1, "West Hold, Testshire" }
+		end
+		local first = matches()
+		N.RegisterTravelData({ taxi = { node(4) } })
+		local appended = matches()
+		N.RegisterTravelData({ taxi = { node(5) } }, true)
+		emit({ first, appended, matches() })"#);
+	assert_eq!(out, json!([[true, false, false], [true, true, false], [false, false, true]]));
+}
+
+#[test]
 fn opening_the_flight_map_records_known_nodes_and_re_plans() {
 	let out = run(r#"
 		nav.place(0, 790)
@@ -700,11 +764,12 @@ fn flight_masters_not_known_count_as_missing_only_once_a_flight_map_opened_on_th
 	assert_eq!(out["listed"], json!(""), "listed: known (the Horde's roost is never one to learn)");
 }
 
-// A character that opened a flight map on a continent before the seen continents were kept keeps its lines: they
-// start, once, from the flight paths it already knows (each came from a flight map there). One that knows none starts
-// with none.
+// Only a flight map marks a continent seen (#3632, #3062, "it keeps forgetting the person has a flight path"): a flight
+// path known some other way (here West Hold, from a landing or a lost save restored in part) leaves the continent
+// unseen, so East Hold is one the character may have, never one to walk to and learn. Until 0.4.3 the seen continents
+// were made from the known nodes, and that one node made every other flight master there missing.
 #[test]
-fn the_seen_continents_start_from_the_flight_paths_already_known_1795() {
+fn a_continent_is_seen_only_once_a_flight_map_opened_there_not_from_a_node_known_otherwise_3632() {
 	let run_saved = |saved: &str| -> Value {
 		emitted(&RunAddon {
 			stubs: vec!["stub_nav.lua"],
@@ -716,7 +781,7 @@ fn the_seen_continents_start_from_the_flight_paths_already_known_1795() {
 				r#"
 				local ids = {}
 				for _, node in ipairs(N.UnknownTaxiOn(0, {})) do ids[#ids + 1] = node.id end
-				emit({ seen = N.GetTaxiSeen()[0] == true, unknown = table.concat(ids, ","), kept = Polestar.CharState().flags.taxiSeen ~= nil })"#
+				emit({ seen = N.GetTaxiSeen()[0] == true, unknown = table.concat(ids, ","), maybe = N.TaxiMaybe(2) })"#
 			),
 			..Default::default()
 		})
@@ -724,15 +789,220 @@ fn the_seen_continents_start_from_the_flight_paths_already_known_1795() {
 	};
 	assert_eq!(
 		run_saved("PolestarCharDB = { schema = 1, flags = { taxi = { [1] = true } } }"),
-		json!({ "seen": true, "unknown": "2", "kept": true }),
-		"West Hold known: a flight map opened on its continent"
+		json!({ "seen": false, "unknown": "", "maybe": true }),
+		"West Hold known without a flight map: East Hold may be known"
 	);
-	assert_eq!(run_saved("PolestarCharDB = { schema = 1 }"), json!({ "seen": false, "unknown": "", "kept": true }));
+	assert_eq!(
+		run_saved("PolestarCharDB = { schema = 1, flags = { taxi = { [1] = true }, taxiSeen = { [0] = true } } }"),
+		json!({ "seen": true, "unknown": "2", "maybe": false }),
+		"a flight map opened there before: East Hold missing, as before"
+	);
+}
+
+// A flight lands at a flight master the character has: known (Travel.Landed), whatever the saved data said.
+#[test]
+fn a_landing_marks_its_flight_master_known_3632() {
+	let out = run(r#"
+		known(1)
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		nav.place(0, 790)
+		nav.taxi = true
+		stub.advance(1.5)
+		nav.place(0, -795)
+		nav.taxi = false
+		stub.advance(1.5)
+		emit({ east = Polestar.CharState().flags.taxi[2] == true })"#);
+	assert_eq!(out["east"], true);
+}
+
+// The known flight paths live twice: in the character's saved data and account-wide by character
+// (PolestarFlightsDB[<its GUID>], its own file). A lost or reset PolestarCharDB keeps them from the second copy, and a
+// copy under the "Name-Realm" key of 0.4.3 and before is moved to the GUID's (#4647).
+#[test]
+fn the_known_flight_paths_survive_a_lost_character_save_from_the_account_wide_copy_3632() {
+	let run_saved = |saved: &str| -> Value {
+		emitted(&RunAddon {
+			stubs: vec!["stub_nav.lua"],
+			before: GUID.into(),
+			addons: vec![nav()],
+			saved: vec![("Polestar".into(), saved.into())],
+			login: true,
+			script: format!(
+				"{PRELUDE}\nnav.faction = \"Alliance\"\nnav.useTravelWorld(nil)\n{}",
+				r#"
+				local flags = Polestar.CharState().flags
+				local m = PolestarFlightsDB and PolestarFlightsDB[stub.guid]
+				emit({ east = flags.taxi[2] == true, seen = flags.taxiSeen[0] == true, mirrored = m ~= nil and m.known == flags.taxi,
+					byName = PolestarFlightsDB["Testchar-Test Realm"] ~= nil })"#
+			),
+		})
+		.remove(0)
+	};
+	assert_eq!(
+		run_saved(
+			r#"PolestarCharDB = { schema = 1 }
+PolestarFlightsDB = { ["Player-1-00000001"] = { known = { [2] = true }, seen = { [0] = true } } }"#
+		),
+		json!({ "east": true, "seen": true, "mirrored": true, "byName": false }),
+		"the character's save lost: the account-wide copy fills it"
+	);
+	assert_eq!(
+		run_saved(
+			r#"PolestarCharDB = { schema = 1 }
+PolestarFlightsDB = { ["Testchar-Test Realm"] = { known = { [2] = true }, seen = { [0] = true } } }"#
+		),
+		json!({ "east": true, "seen": true, "mirrored": true, "byName": false }),
+		"a copy from before, by name: taken, and moved to the character's GUID"
+	);
+	assert_eq!(
+		run_saved("PolestarCharDB = { schema = 1, flags = { taxi = { [2] = true } } }"),
+		json!({ "east": true, "seen": false, "mirrored": true, "byName": false }),
+		"no copy yet: made from the character's"
+	);
+}
+
+// The character's GUID, the saved flight paths' owner (Travel.Mirror); stub_nav has none.
+const GUID: &str = r#"stub.guid = "Player-1-00000001"
+function UnitGUID(unit) if unit == "player" then return stub.guid end end"#;
+
+// #4647 (Amar, Night Elf Warrior 14, 0.4.3.1): "Fly to Booty Bay" from Stormwind for a character who had neither
+// flight path. The client gives a character made with a deleted one's name the old one's per-character saved file,
+// and the account-wide copy of the known flight paths was kept by "Name-Realm", so both carried the old character's
+// flight paths into the new one. Here the old character logs in (a flight path saved, a flight master's name in the
+// Engine's list too), is deleted, and a new one with the same name and a new GUID logs in on the same files.
+#[test]
+fn a_new_character_with_a_deleted_ones_name_starts_with_none_of_its_flight_paths_4647() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_nav.lua"],
+		before: GUID.into(),
+		addons: vec![nav()],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, flags = { taxi = { [1] = true }, taxiSeen = { [0] = true }, fp = { ["East Hold, Testshire"] = true } } }"#.into())],
+		login: true,
+		script: format!(
+			"{PRELUDE}\nnav.faction = \"Alliance\"\nnav.useTravelWorld(nil)\n{}",
+			r#"
+			local function state()
+				local known = N.GetKnownTaxiNodes()
+				return { west = known[1] == true, east = known[2] == true, seen = Polestar.CharState().flags.taxiSeen[0] == true }
+			end
+			local old = state()
+			-- Deleted; a new character with the same name logs in on the same saved files.
+			stub.guid = "Player-1-00000002"
+			N.travel.Mirror()
+			local new = state()
+			-- What it learns from then on is its own, in both copies.
+			Polestar.CharState().flags.taxi[2] = true
+			N.travel.Mirror()
+			local m = PolestarFlightsDB[stub.guid]
+			emit({ old = old, new = new, learnt = m ~= nil and m.known[2] == true })"#
+		),
+	})
+	.remove(0);
+	assert_eq!(
+		out,
+		json!({ "old": { "west": true, "east": true, "seen": true }, "new": { "west": false, "east": false, "seen": false }, "learnt": true }),
+		"the new character knows none of the old one's flight paths"
+	);
+}
+
+// #4651 (RealMonk, Orc Hunter 52, 0.4.3.1): at Freewind Post, bound for Un'Goro Crater, the route rode through Tanaris
+// though he knew Gadgetzan; his travel line ("Ride the elevator down 0:20 · Ride to Tanaris 4:44 · Ride to Tanaris
+// 0:50 ...", "faster with the flight path at Cenarion Hold") is the plan after a flight to Gadgetzan and back with that
+// target. Each flight left its departure behind (#1890), and landing back at Freewind Post brought only Freewind Post
+// back (#4227), so Gadgetzan stayed out. Here: West Hold to East Hold and back, then the walk away from the flight
+// master; the target is East Hold's Kobolds, which the route flew to from there before.
+#[test]
+fn back_where_the_trip_flew_from_the_route_flies_again_to_where_it_had_been_4651() {
+	let out = run(r#"
+		known(1, 2)
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		local r = { start = route() }
+		local function fly(from, to)
+			nav.place(0, from)
+			nav.taxi = true
+			stub.advance(1.5)
+			nav.place(0, to)
+			nav.taxi = false
+			stub.advance(1.5)
+		end
+		fly(790, -795)
+		r.there = route()
+		fly(-795, 790)
+		nav.place(0, 600)
+		N.travel.Replan()
+		r.back = route()
+		emit(r)"#);
+	let flown = json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]);
+	assert_eq!(out["start"], flown, "{out}");
+	assert_eq!(out["there"], json!(["walk|Kobolds"]), "landed at East Hold: the Kobolds on foot, no flight back (#1890)");
+	assert_eq!(out["back"], flown, "back at West Hold: the flight to East Hold again");
+}
+
+// #5001 (Feels, Skyborne Druid 54, 0.4.4.2): at Freewind Post, bound for Nazeer Bloodpike at Brackenwall Village, the
+// route rode through the Barrens into Dustwallow Marsh though he knew Brackenwall's flight path ("Ride to The Barrens
+// 0:04 · Ride to The Barrens 0:18 · Ride to Dustwallow Marsh 1:36 ..."). A flight away from Brackenwall with that target
+// set leaves Brackenwall's flight master behind (#1890), and a flight master left behind was never flown to again for
+// that target, the one the target stands by included. Here: the Kobolds by East Hold, the player's own flight from East
+// Hold to West Hold, then the walk away from West Hold's flight master.
+#[test]
+fn the_flight_master_by_the_target_is_flown_to_again_after_a_flight_away_from_it_5001() {
+	let out = run(r#"
+		known(1, 2)
+		nav.place(0, -700)
+		target(0, -780, "Kobolds")
+		local r = { start = route() }
+		nav.place(0, -795)
+		nav.taxi = true
+		stub.advance(1.5)
+		nav.place(0, 790)
+		nav.taxi = false
+		stub.advance(1.5)
+		nav.place(0, 600)
+		N.travel.Replan()
+		r.away = route()
+		emit(r)"#);
+	assert_eq!(out["start"], json!(["walk|Kobolds"]), "{out}");
+	assert_eq!(out["away"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "flown back to the Kobolds' own flight master, not walked: {out}");
+}
+
+// A flight map forgets a known flight path only where it proves it missing: a node one flight from one it lists, on its
+// continent, that it doesn't list (#3290: known nodes were only ever added). The other faction's stays.
+#[test]
+fn a_flight_map_forgets_a_known_node_one_flight_from_a_listed_one_that_it_does_not_list_3290() {
+	let out = run(r#"
+		known(1, 2, 3)
+		nav.taxiMap = { mapID = 1415, nodes = { 1 } }
+		stub.fire("TAXIMAP_OPENED", 1)
+		local t = Polestar.CharState().flags.taxi
+		emit({ west = t[1] == true, east = t[2] == true, third = t[3] == true })"#);
+	assert_eq!(out["west"], true);
+	assert_eq!(out["east"], false, "one flight from West Hold, not listed: missing");
+	assert_eq!(out["third"], true, "the Horde roost: not this character's, not the map's to say");
+}
+
+// A long walk a flight would beat with a flight path Polestar doesn't know of (a flight map opened there, East Hold not
+// on it): the walk stands, and Nav.FlightHint names East Hold ("Faster if you have the flight path at East Hold").
+#[test]
+fn a_long_walk_a_flight_would_beat_names_the_flight_path_it_would_need() {
+	let out = run(r#"
+		known(1)
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		local walk, hint = route(), N.FlightHint()
+		known(1, 2)
+		target(0, -780, "Kobolds")
+		emit({ walk = walk, flown = route(), hint = hint and hint.name or false, after = N.FlightHint() and N.FlightHint().name or false })"#);
+	assert_eq!(out["walk"], json!(["walk|Kobolds"]), "{out}");
+	assert_eq!(out["flown"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "{out}");
+	assert_eq!(out["hint"], "East Hold, Testshire", "{out}");
+	assert_eq!(out["after"], false, "known: flown, no hint");
 }
 
 // #1795, the plan: on a continent where no flight map has opened yet for this character, a flight master Polestar
 // doesn't know may be one the character learnt before Polestar ran. The plan flies there like a known one (each
-// landing there costing 60 s more, never forbidden) and the leg says so (`maybe`); Auberdine to Astranaar is this,
+// landing there costing 15 s more, never forbidden) and the leg says so (`maybe`); Auberdine to Astranaar is this,
 // here West Hold to East Hold. Once a flight map has opened on that continent without East Hold, the character lacks
 // it: walked, as before.
 #[test]
@@ -755,6 +1025,26 @@ fn an_unseen_continent_plans_a_flight_to_a_flight_master_the_player_may_have_179
 	assert_eq!(out["unseen"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]));
 	assert_eq!(out["maybe"], true, "the flight lands where the player may not have the flight path");
 	assert_eq!(out["seen"], json!(["walk|Kobolds"]), "a flight map opened there without East Hold: walked");
+}
+
+// Fitz's example: on a continent no flight map has opened on, a flight master 50 yd away the character may never have
+// visited and a goal 200 yd past another one: the plan walks the 50 yd, learns the flight path there (if it is new) and
+// flies to the assumed one, never the 1,700 yd walk; the leg says to learn it. With the near one known: just the flight.
+#[test]
+fn an_unseen_continent_walks_to_the_near_flight_master_learns_it_and_flies_to_the_assumed_one() {
+	let out = run(r#"
+		local flags = Polestar.CharState().flags
+		known()
+		flags.taxiSeen = {}
+		nav.place(0, 740)
+		target(0, -1000, "Kobolds")
+		local r = { fresh = route() }
+		known(1)
+		target(0, -1000, "Kobolds")
+		r.startKnown = route()
+		emit(r)"#);
+	assert_eq!(out["fresh"], json!(["walk|Walk to the flight master", "fly|Learn the flight path at West Hold, then fly to East Hold", "walk|Kobolds"]), "{out}");
+	assert_eq!(out["startKnown"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "{out}");
 }
 
 // The first flight map on that continent settles it, even when it adds no flight path: West Hold's map, without East
@@ -791,6 +1081,79 @@ fn a_flight_master_in_a_zone_far_above_the_character_is_not_one_it_may_have_1795
 		emit({ far = far, near = route() })"#);
 	assert_eq!(out["far"], json!(["walk|Kobolds"]), "a zone from level 30: never been there at 10");
 	assert_eq!(out["near"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "from 15: maybe");
+}
+
+// A flight master on a continent no flight map has opened on is one the character may have (#1795) only where it has
+// been: the flight master's spot explored on the world map (C_MapExplorationInfo). Never there, it can't have the
+// flight path: the plan never flies there (it may still walk there, learn it and fly on), and a guide's flight to it
+// is led as travel (Nav.TaxiMaybe false). Explored since (the next zone change asks again): flown as before.
+#[test]
+fn an_unseen_continent_flies_only_to_a_flight_master_where_the_character_has_been() {
+	let out = run(r#"
+		known(1)
+		Polestar.CharState().flags.taxiSeen = {}
+		nav.explored = { [9000] = function(x) return x < 50 end } -- the west of Testshire only: never at East Hold
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		local r = { never = route(), neverMaybe = N.TaxiMaybe(2) }
+		nav.explored = { [9000] = true }
+		stub.fire("ZONE_CHANGED")
+		target(0, -780, "Kobolds")
+		r.been, r.beenMaybe = route(), N.TaxiMaybe(2)
+		emit(r)"#);
+	assert_eq!(out["never"], json!(["walk|Kobolds"]), "never at East Hold: no flight there: {out}");
+	assert_eq!(out["neverMaybe"], false, "{out}");
+	assert_eq!(out["been"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "been there: maybe, flown: {out}");
+	assert_eq!(out["beenMaybe"], true, "{out}");
+}
+
+// The report (Cozy Sleeping Bag, 0.4.4): an Alliance character with no flight paths, who had never opened a flight
+// map in the Eastern Kingdoms, was sent from Stormwind by the tram to Ironforge to fly to Menethil Harbor. Never in
+// the Wetlands, it can't have that flight path: no flight to Menethil. Explored there (a returning player whose flight
+// paths were learnt before Polestar ran, #1795): flown, as before. Once a flight map has opened (Stormwind's, without
+// Menethil Harbor), the real list: no flight there either. The shipped travel data.
+#[test]
+fn a_character_never_in_the_wetlands_is_not_flown_to_menethil_harbor() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level = "Alliance", 20
+		local flags = Polestar.CharState().flags
+		flags.taxi, flags.taxiSeen = {}, {}
+		nav.maps[1437] = { c = 0, left = -389.583, right = -4525, top = -2147.917, bottom = -4904.167, name = "Wetlands" }
+		nav.maps[1429] = { c = 0, left = 1535.417, right = -1935.417, top = -7939.583, bottom = -10254.166, name = "Elwynn Forest" }
+		nav.maps[1426] = { c = 0, left = 1802.083, right = -3122.917, top = -3877.083, bottom = -7160.417, name = "Dun Morogh" }
+		nav.maps[1453] = { c = 0, left = 1722.92, right = -14.584, top = -7995.83, bottom = -9154.17, name = "Stormwind City" }
+		local sw = nav.maps[1453]
+		local px, py = -8830, 620 -- Stormwind's Trade District
+		nav.place(px, py, 0)
+		function nav.Compat.GetPlayerMapPosition()
+			return 1453, (py - sw.left) / (sw.right - sw.left) * 100, (px - sw.top) / (sw.bottom - sw.top) * 100
+		end
+		local wl, tx, ty = nav.maps[1437], -3700, -900 -- in the Wetlands, east of Menethil Harbor
+		local function plan()
+			N.SetTarget(1437, (ty - wl.left) / (wl.right - wl.left) * 100, (tx - wl.top) / (wl.bottom - wl.top) * 100, "Menethil Harbor")
+			local out = {}
+			for _, l in ipairs(N.GetRoute() or {}) do
+				if l.kind == "fly" then out[#out + 1] = "fly:" .. tostring(l.to and l.to.id) else out[#out + 1] = l.kind end
+			end
+			return table.concat(out, ",") .. ","
+		end
+		nav.explored = { [1429] = true, [1426] = true } -- Elwynn (Stormwind) and Dun Morogh (Ironforge), not the Wetlands
+		local r = { never = plan() }
+		nav.explored[1437] = true
+		stub.fire("ZONE_CHANGED")
+		r.been = plan()
+		nav.taxiMap = { mapID = 1415, nodes = { 2 } }
+		stub.fire("TAXIMAP_OPENED", 1)
+		r.listed = plan()
+		emit(r)"#,
+	);
+	let never = out["never"].as_str().unwrap_or("");
+	assert!(!never.is_empty() && !never.contains("fly:7,"), "never in the Wetlands: no flight to Menethil Harbor (7): {out}");
+	assert!(out["been"].as_str().unwrap_or("").contains("fly:7,"), "explored there: flown to Menethil Harbor: {out}");
+	let listed = out["listed"].as_str().unwrap_or("");
+	assert!(!listed.is_empty() && !listed.contains("fly:7,"), "Stormwind's flight map without it: not flown: {out}");
 }
 
 // A flight path learnt with the game's "New flight path discovered" (at its flight master, within 60 yd) is known:
@@ -920,8 +1283,8 @@ fn changing_the_target_replans_and_turning_travel_off_preserves_the_players_walk
 		emit(r)"#);
 	assert_eq!(out["first"], 3);
 	assert_eq!(out["second"], json!(["walk|Target"]));
-	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
-	assert_eq!(out["off"], json!([true, "travel", "Target\nThe last steps here aren't mapped"]));
+	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2.
+	assert_eq!(out["off"], json!([true, "travel", "Target"]));
 	assert_eq!(out["unmapped"], json!(["travel"]), "turning off travel alone points straight, saying why");
 	assert_eq!(out["compass"], json!([true, "travel", 0, -1380]), "the direct bearing is available when the player turns walking maps off too");
 	assert_eq!(out["on"], 3);
@@ -942,6 +1305,26 @@ fn world_map_shows_the_final_target_pin_plus_the_route_waypoints() {
 		end
 		emit(r)"#);
 	assert_eq!(out, json!([["nav.target", "Kobolds", "1380 yd", 22.4], ["nav.route", "Fly to East Hold", "Travel route, step 1/3", 13.5], ["nav.route", "Kobolds", "Travel route, step 2/3", 13.5],]));
+}
+
+// The route and the target are what a continent's map keeps (the dense layers leave it).
+#[test]
+fn a_continent_map_keeps_the_final_target_pin_and_the_route_waypoints() {
+	let out = run(r#"
+		known(1, 2)
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		nav.maps[9010] = { c = 0, top = 3000, bottom = -3000, left = 3000, right = -3000, name = "Mainland" }
+		C_Map.GetMapInfo = function(map) return { mapID = map, mapType = map == 9010 and 2 or 3 } end
+		nav.showWorldMap(9010)
+		local r = {}
+		for _, pin in ipairs(nav.pins()) do
+			local tip = nav.tooltipOf(pin)
+			r[#r + 1] = pin.data.layer.name .. "|" .. tostring(tip[1]) .. "|" .. tostring(tip[2] or false)
+		end
+		table.sort(r)
+		emit(r)"#);
+	assert_eq!(out, json!(["nav.route|Fly to East Hold|Travel route, step 1/3", "nav.route|Kobolds|Travel route, step 2/3", "nav.target|Kobolds|1380 yd"]));
 }
 
 #[test]
@@ -1091,6 +1474,53 @@ fn a_boat_end_with_a_board_point_the_walk_ends_on_the_deck_and_arriving_there_bo
 	assert_eq!(out["landed"], json!(["walk|Docks quest"]));
 }
 
+// #3538: a boat, zeppelin or airship is ridden like a flight. Boarded at the deck, the leg reads "Take the boat to
+// X" with the departure; once the ship is under way (off the deck, carried or past LEAVE) it reads "Riding the boat to
+// X", the arrow aims at the far dock (not back at the one left), and the time left is the ride's own (60 s here) from
+// there, its wait over. Walking about the deck before it leaves changes nothing.
+#[test]
+fn under_way_the_ride_says_where_it_goes_aims_at_the_far_dock_and_counts_the_ride_down_3538() {
+	let out = run(r#"
+		N.RegisterTravelData({ build = "test", taxi = {}, flights = {}, inns = {},
+			transports = { { id = "boat-test", kind = "boat", faction = 3, ab = 60, ba = 60, waitA = 30, waitB = 30,
+				a = { "Testshire Docks", 0, -900, 0, 9000, 50, 95, "e", nil, { wx = -900, wy = 70, z = 5.9 } },
+				b = { "Farland Pier", 1, 400, 0, 9001, 50, 10, "e", nil, { wx = 400, wy = 70, z = 4.5 } } } } }, true)
+		local T = N.travel
+		local r = {}
+		nav.place(0, 0, 1)
+		target(-800, 100, "Docks quest")
+		stub.advance(0.2)
+		local function now()
+			local mode, c, x, y = T.Aim(Polestar.Compat.GetPlayerWorldPosition())
+			local legs, ci = N.GetRoute()
+			return { ci, T.CurrentLabel(), mode, c, x, y, math.floor(T.Remaining() + 0.5) - legs[#legs].seconds }
+		end
+		nav.place(400, 70, 1)                            -- on the deck
+		stub.advance(0.2)
+		r.deck = now()
+		nav.place(390, 100, 1)                           -- walking about the deck, 30 yd off: not under way
+		stub.advance(0.2)
+		r.about = now()
+		nav.place(250, 70, 1)                            -- under way: 150 yd out
+		stub.advance(1.2)
+		r.underway = now()
+		nav.place(-500, 70)                              -- the other continent, nearing Testshire
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		stub.advance(1.2)
+		r.nearing = now()
+		emit(r)"#);
+	let label = |v: &Value| v[1].as_str().unwrap().split('\n').next().unwrap().to_string();
+	assert_eq!(out["deck"][0], 2);
+	assert_eq!(label(&out["deck"]), "Take the boat to Testshire Docks", "at the deck: take the boat");
+	assert_eq!(json!([out["deck"][3], out["deck"][4], out["deck"][5]]), json!([1, 400, 70]), "the arrow at the deck boarded");
+	assert_eq!(label(&out["about"]), "Take the boat to Testshire Docks", "about the deck: still waiting");
+	assert_eq!(out["underway"][1], "Riding the boat to Testshire Docks");
+	assert_eq!(json!([out["underway"][2], out["underway"][3], out["underway"][4], out["underway"][5]]), json!(["instruction", 0, -900, 70]), "the arrow at the far dock");
+	let left = out["underway"][6].as_i64().unwrap();
+	assert!((58..=60).contains(&left), "the ride's own 60 s from here, its wait over: {left}");
+	assert_eq!(out["nearing"][1], "Riding the boat to Testshire Docks", "still the ride across the loading screen");
+}
+
 // Igotthis rode the Deeprun Tram toward Duskwood and the arrow vanished: the tram is a map of its own (Map 369,
 // no UiMap), so the client gives no player position on the ride. The arrow keeps the ride's caption and glyph,
 // and points again on arrival.
@@ -1184,4 +1614,105 @@ fn a_class_flight_node_flies_that_class_alone_with_no_path_learnt() {
 		emit({ warrior = warrior, druid = route() })"#);
 	assert_eq!(out["warrior"], json!(["walk|Kobolds"]));
 	assert!(out["druid"].as_array().unwrap().iter().any(|l| l.as_str().is_some_and(|s| s.starts_with("fly|"))), "{}", out["druid"]);
+}
+
+// The live route's walks are timed at the character's own ground speed (Travel.GroundSpeed): mounted, a way with
+// more riding is no dearer than it is. cjtylr (#3913, Human Hunter 53, Farholde Keep known): from Stormwind's Trade
+// District to Fizzledowser in Gadgetzan the arrow flew to Booty Bay for the boat to Ratchet and the flight on, though
+// on a mount the flight to Farholde Keep, the ride to Powderfuse Port and the boat to Steamwheedle Port is two minutes
+// sooner; every walk was timed as if run.
+#[test]
+fn a_mounted_character_is_routed_by_its_mount_speed_stormwind_to_gadgetzan() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level = "Alliance", 53
+		local flags = Polestar.CharState().flags
+		flags.taxi, flags.taxiSeen = {}, { [0] = true, [1] = true }
+		for _, node in ipairs(N.GetTravelData().taxi) do
+			if not node.class and (node.faction == 1 or node.faction == 3) then flags.taxi[node.id] = true end
+		end
+		-- Fizzledowser (npc 7724) at Tanaris 50.18, 27.49; the player in the Trade District, Stormwind 71.06, 72.50.
+		nav.era[1446] = { c = 1, top = -5875, bottom = -10475, left = -218.75, right = -7118.75 }
+		nav.place(-8835.6, 488.2, 0)
+		function nav.Compat.GetPlayerMapPosition() return 1453, 71.06, 72.5 end
+		local function way(rank)
+			function nav.Compat.GetSkillRank(line) if line == 762 and rank > 0 then return rank, rank end end
+			N.SetTarget(1446, 50.18, 27.49, "Fizzledowser", "e")
+			N.travel.Replan()
+			local out = {}
+			for _, leg in ipairs(N.GetRoute() or {}) do
+				out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.to.id or leg.kind == "boat" and ">" .. leg.transport.id or "")
+			end
+			return table.concat(out, ",")
+		end
+		emit({ foot = way(0), apprentice = way(75), journeyman = way(150) })"#,
+	);
+	assert_eq!(out["foot"], "walk,fly>19,walk,boat>boat-bootybay-ratchet,walk,fly>39,walk", "on foot, as before: {out}");
+	for k in ["apprentice", "journeyman"] {
+		assert_eq!(out[k], "walk,fly>3276,walk,boat>boat-tanaris-powderfuse,walk", "{k}: by Farholde Keep: {out}");
+	}
+}
+
+// xaring (#3920, Tauren Druid 58, every flight path known): from Moonglade to Mourning's Rest in Mount Hyjal the
+// arrow walked, 24 minutes, though Faustron's flight to the Tainted Foothills takes 11. The walk was priced by its
+// straight line (2,999 yd x1.25: 9 minutes; the measure of the walks into the goal prices its 16 nearest places,
+// and the player was not among them), and its real length (10,090 yd along the arrow's own path) never reached the
+// planner. Now the arrow's path measuring the walk far longer than priced plans the way again with that length,
+// and later plans keep it (less the ground covered since: the player walking off toward the goal itself is no
+// nearer along the path than that); a teleport forgets it.
+#[test]
+fn a_walk_the_arrows_path_finds_far_longer_plans_again_moonglade_to_mount_hyjal() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level, nav.class = "Horde", 58, "DRUID"
+		local flags = Polestar.CharState().flags
+		flags.taxi, flags.taxiSeen = {}, { [0] = true, [1] = true }
+		for _, node in ipairs(N.GetTravelData().taxi) do
+			if not node.class and (node.faction == 2 or node.faction == 3) then flags.taxi[node.id] = true end
+		end
+		-- Mount Hyjal 26.8, 57.8 (Mourning's Rest); the player in Moonglade at 52, 40.
+		nav.maps[2482] = { c = 1, top = 6304.166, bottom = 3989.583, left = -922.916, right = -4395.834 }
+		nav.place(7875.8, -2581.6, 1)
+		function nav.Compat.GetPlayerMapPosition() return 1450, 52, 40 end
+		N.SetTarget(2482, 26.8, 57.8, "Forgotten Soldier")
+		N.travel.Replan()
+		local function kinds()
+			local out = {}
+			for _, leg in ipairs(N.GetRoute() or {}) do out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id or "") end
+			return table.concat(out, ",")
+		end
+		local first = kinds()
+		-- The arrow's own path into the goal lands: 10,090 yd from where the player stands, no chokepoint on it.
+		local tc, tx, ty = N.GetTargetWorld()
+		N.travel.SplitWalk(tc, tx, ty, {}, 10090)
+		local measured = N.GetRoute()[1].seconds
+		N.travel:Refresh()
+		local legs = N.GetRoute()
+		local after, total = kinds(), legs[1].seconds + legs[1].rest
+		-- Walking off straight toward the goal for 30 s (10 yd a second), each second's tick, then planned again.
+		for i = 1, 30 do
+			local f = i * 10 / 2999
+			nav.place(7875.8 + (tx - 7875.8) * f, -2581.6 + (ty + 2581.6) * f, 1)
+			stub.advance(1)
+			N.travel:Refresh()
+		end
+		N.travel.Replan()
+		local onWay = kinds()
+		-- A teleport to the Tainted Foothills' flight master: no ground of the player's, the walk from there unknown.
+		local tf = N.GetTaxiNode(3242)
+		nav.place(tf.wx, tf.wy, 1)
+		stub.advance(1)
+		N.travel:Refresh()
+		N.travel.Replan()
+		emit({ first = first, measured = measured, after = after, total = total, onWay = onWay, teleported = kinds() })"#,
+	);
+	assert_eq!(out["first"], "walk", "priced straight, the walk: {out}");
+	assert_eq!(out["measured"], 1441, "10,090 yd at run speed: {out}");
+	let after = out["after"].as_str().unwrap_or("");
+	assert!(after.starts_with("walk,fly>69,"), "walked to Faustron and flown: {out}");
+	assert!(out["total"].as_f64().unwrap() < 900.0, "well under the walk's 24 minutes: {out}");
+	assert_ne!(out["onWay"], "walk", "300 yd on, the walk straight to the goal is still priced by its path: {out}");
+	assert_eq!(out["teleported"], "walk", "from the Tainted Foothills, the walk: {out}");
 }

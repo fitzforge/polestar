@@ -27,15 +27,17 @@ pub const FOREVER: Product = Product {
 	key: "wow_classic_beta",
 	family: forever_family,
 	tables: &["UiMap", "UiMapAssignment", "AreaTable"],
-	optional: &["ChrRaces", "ChrClasses", "CharBaseInfo", "Faction", "Map", "ItemSparse"],
+	optional: &["ChrRaces", "ChrClasses", "CharBaseInfo", "Faction", "Map", "LoadingScreens", "ItemSparse"],
 };
 /// sim-v2 also reads Item (mount vendors), SpellName (training's spell names) and SpellEffect (the
-/// creatures spells summon: camp bots are no vendors).
+/// creatures spells summon: camp bots are no vendors). SkillLineAbility comes with SpellName: a guide
+/// compile or lint over data that lists SpellName reads both beside it (forge-guide's
+/// `check_pinned_tables`), so a fresh `forge data build` (a pack's CI) has them (#3572).
 pub const FOREVER_SIM: Product = Product {
 	key: "wow_classic_beta",
 	family: forever_family,
 	tables: &["UiMap", "UiMapAssignment", "AreaTable"],
-	optional: &["ChrRaces", "ChrClasses", "CharBaseInfo", "Faction", "Map", "ItemSparse", "Item", "SpellName", "SpellEffect"],
+	optional: &["ChrRaces", "ChrClasses", "CharBaseInfo", "Faction", "Map", "LoadingScreens", "ItemSparse", "Item", "SpellName", "SkillLineAbility", "SpellEffect"],
 };
 /// `data classspells` (class_spells.rs): spell names, their rank text and the class/race masks.
 pub const CLASS_SPELLS: Product = Product { key: "wow_classic_beta", family: forever_family, tables: &["SpellName", "Spell", "SkillLineAbility"], optional: &[] };

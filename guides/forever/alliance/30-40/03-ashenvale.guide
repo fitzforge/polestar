@@ -36,8 +36,6 @@ next forever/alliance/30-40/04-stranglethorn-vale
 # which gives Passage to Booty Bay (1040) for the next guide.
 
 step Fly to Menethil Harbor
-  zone Stormwind City
-  goto 66.3,62.7 "Stormwind flight master"
   fly "Menethil Harbor"
   zone Wetlands
 
@@ -134,6 +132,7 @@ step Myriam Moonsinger
 step Henrig Lonebrow's Journal
   zone Thousand Needles
   tip Down the Great Lift into Thousand Needles. Careful: wait on the platform until the lift is level with it before you step on, and stay on it until it stops; the drop beside it kills. Henrig Lonebrow's Journal lies a couple of hundred yards north-east of the lift's foot, in Darkcloud Pinnacle, where the Grimtotems (25-27) camp.
+  collect 5791 @31.3,28.1
   accept 1100 @31.3,28.1                  -- Henrig Lonebrow's Journal: for Falfindel Waywarder, just past Highperch
 
 step Highperch

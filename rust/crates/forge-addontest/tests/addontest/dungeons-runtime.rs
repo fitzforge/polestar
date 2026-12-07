@@ -144,6 +144,55 @@ fn maraudon_lists_rot_and_regret_with_its_existing_quest_facts() {
 	}
 }
 
+#[test]
+fn gnomeregan_lists_the_ring_follow_ups_for_both_sides() {
+	// #4279: Gnome Improvement (Alliance) and Nogg's Ring Redo (Horde) follow Return of the Ring,
+	// whose ring comes from Gnomeregan's Sparklematic; their givers, enders and objectives are in
+	// Ironforge and Orgrimmar, so no rule places them and the hand-in guide left them out.
+	// Facts from Forever's quest data (2947-2950).
+	let mut c = codex();
+	c["instances"]["gnomeregan"] = json!({ "name": "Gnomeregan", "map": 90 });
+	c["quests"]["2948"] = json!({
+		"title": "Gnome Improvement", "level": 35, "pre": [2947],
+		"start": { "npc": [6826] }, "end": { "npc": [6826] },
+		"objectives": [{ "type": "item", "id": 2842 }, { "type": "item", "id": 1206 }]
+	});
+	c["quests"]["2947"] = json!({
+		"title": "Return of the Ring", "level": 34, "pre": [2945],
+		"start": { "object": [142487] }, "end": { "npc": [6826] }
+	});
+	c["quests"]["2950"] = json!({
+		"title": "Nogg's Ring Redo", "level": 35, "pre": [2949],
+		"start": { "npc": [3412] }, "end": { "npc": [3412] },
+		"objectives": [{ "type": "item", "id": 2842 }, { "type": "item", "id": 1206 }]
+	});
+	c["quests"]["2949"] = json!({
+		"title": "Return of the Ring", "level": 34, "pre": [2945],
+		"start": { "object": [142487] }, "end": { "npc": [3412] }
+	});
+	c["npcs"]["6826"] = json!({ "name": "Talvash del Kissel" });
+	c["npcs"]["3412"] = json!({ "name": "Nogg" });
+	c["items"]["2842"] = json!({ "name": "Silver Bar" });
+	c["items"]["1206"] = json!({ "name": "Moss Agate" });
+	let mut i = inputs();
+	let before = journal_json(&i, &c);
+	assert_eq!(ids(&before["dungeons"]["gnomeregan"]["quests"]), json!([]));
+	let table: Value = serde_json::from_str(&std::fs::read_to_string(forge_addontest::run::root().join("data/codex/journal-quests.json")).unwrap()).unwrap();
+	i["journalQuests"] = table["quests"].clone();
+	let after = journal_json(&i, &c);
+	let page = &after["dungeons"]["gnomeregan"];
+	assert_eq!(ids(&page["quests"]), json!([2948, 2950]));
+	for (id, giver, pre) in [(2948, 6826, 2947), (2950, 3412, 2949)] {
+		let q = page_quest(page, id);
+		assert_eq!(q["start"]["id"], giver, "giver of {id}");
+		assert_eq!(q["finish"]["id"], giver, "ender of {id}");
+		assert_eq!(q["chain"], json!([pre]), "lead-in of {id}");
+	}
+	for key in before["dungeons"].as_object().unwrap().keys().filter(|k| *k != "gnomeregan") {
+		assert_eq!(after["dungeons"][key], before["dungeons"][key], "unrelated page {key}");
+	}
+}
+
 fn num(x: f64) -> Value {
 	if x.fract() == 0.0 && x.abs() < 1e15 {
 		json!(x as i64)
@@ -707,6 +756,51 @@ D.GuideToPoint({ map = 1437, x = 50.7, y = 61.1, z = 140 }, "Excavation Site: We
 D.GuideToPoint({ map = 1413, x = 46, y = 36.4 }, "Wailing Caverns", "dungeon")
 emit(nav)"#);
 	assert_eq!(out, json!([["Excavation Site: Wetlands", 140], ["Wailing Caverns", false]]));
+}
+
+// #3348: Blackrock Mountain has a door on each side, open to both factions, and the arrow sent everyone to the Searing
+// Gorge one: a player in Burning Steppes walked through the mountain, out of that door and back in. An entrance's other
+// doors (the curated table's `doors`, forge-data instances.rs) ride into the journal, and Dungeons.Entrance, Get and
+// GuideTo take the door nearest the player on their continent; off the continent, the main door.
+#[test]
+fn the_arrow_takes_the_entrance_door_nearer_the_player_3348() {
+	let mut c = codex();
+	c["instances"]["deadmines"]["entrance"] = json!({ "map": 1436, "x": 42.5, "y": 71.7, "f": null, "doors": [{ "map": 1436, "x": 60, "y": 20 }] });
+	let j = journal_json(&inputs(), &c);
+	assert_eq!(j["dungeons"]["deadmines"]["entrance"]["doors"], json!([{ "map": 1436, "x": 60, "y": 20 }]));
+	assert!(j["dungeons"]["wailing-caverns"]["entrance"].get("doors").is_none(), "none without one");
+	let text = emit_journal(&journal(&inputs(), &c));
+	let pack = write_codex_pack(&c, &CodexOpts { extra_files: vec![("Dungeons1.lua".into(), text)], ..Default::default() });
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: pack.stub_lua.clone(),
+		addons: vec![Addon::files("Polestar", &FILES)],
+		script: r#"stub.login()
+local D, w = Polestar.Dungeons, stub.world
+w.addMap(1436, { name = "Westfall", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1413, { name = "The Barrens", c = 1, left = 1500, right = -1500, top = 500, bottom = -1500 })
+D.Load()
+local nav = {}
+Polestar.Nav = {
+	SetTarget = function(map, x, y, label) nav[#nav + 1] = { map, x, y } return true end,
+	StartTrip = function() end,
+}
+local function at(map, x, y) w.moveTo(map, x, y) return { D.Entrance("deadmines") } end
+local near = at(1436, 58, 22)
+local get = D.Get("deadmines").entrance
+D.GuideTo("deadmines")
+local main = at(1436, 44, 70)
+local away = at(1413, 60, 20)
+emit({ near = near, get = { get.map, get.x, get.y }, main = main, away = away, nav = nav })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["near"], json!([1436, 60, 20]), "beside the other door: that door");
+	assert_eq!(out["get"], json!([1436, 60, 20]), "the page's entrance too");
+	assert_eq!(out["nav"], json!([[1436, 60, 20]]), "and the arrow");
+	assert_eq!(out["main"], json!([1436, 42.5, 71.7]), "beside the main door: the main door");
+	assert_eq!(out["away"], json!([1436, 42.5, 71.7]), "on another continent: the main door");
 }
 
 #[test]

@@ -119,7 +119,7 @@ pub fn node_class(surface_flags: u8, tslope: u8, road: bool, area_city: bool, hu
 	base | (hub_bits & (HUB_ALLIANCE | HUB_HORDE))
 }
 
-/// A hub of hubs.json: { id, side, name, areaId, disks: [[x, y, r]] }.
+/// A hub of hubs.json: { id, side, name, areaId, disks: [[x, y, r]], passage? }.
 #[derive(Clone, Debug)]
 pub struct Hub {
 	pub id: Value,
@@ -128,6 +128,8 @@ pub struct Hub {
 	/// Number(areaId) || 0.
 	pub area_id: f64,
 	pub disks: Vec<[f64; 3]>,
+	/// A road passage's hub (hubs.rs Passage): listed, but its disks mark no cell (cells.rs mark_hubs).
+	pub passage: bool,
 }
 
 impl Hub {
@@ -143,6 +145,7 @@ impl Hub {
 			name: v["name"].clone(),
 			area_id: if area.is_nan() { 0.0 } else { area },
 			disks: v["disks"].as_array().into_iter().flatten().map(|d| [0, 1, 2].map(|i| d[i].as_f64().unwrap_or(f64::NAN))).collect(),
+			passage: v["passage"] == true,
 		}
 	}
 }
@@ -430,8 +433,12 @@ pub fn pack_nav(i: &PackIn) -> Result<Pack, String> {
 					"grid joins {c}: {} ways ({} his maps make already, {} refused, {} with a fall that hurts kept, his maps making no other way), {} floors, {} arcs, {} entrances, {} edges, {} components joined, in {} clusters",
 					j.ways, j.walkable, j.refused, j.falls, j.floors, j.arcs, j.entrances, j.edges, j.merged, j.clusters
 				));
+				log(&format!("hub bits {c}: {} nodes take ours (hubs.json), in {} clusters, {} entrance edges priced again", s.hub_nodes, s.hub_clusters, s.hub_edges));
 				cg.areas = used;
 				let mut lj = json!({ "floors": s.floors, "droppedFloors": s.dropped_floors, "jumps": s.jumps, "drops": s.drops, "climbs": s.climbs, "arcs": s.arcs, "droppedEdges": s.dropped, "closedSteps": s.closed, "areaSurfaces": s.areas });
+				if s.hub_nodes > 0 {
+					lj["hubBits"] = json!({ "nodes": s.hub_nodes, "clusters": s.hub_clusters, "edges": s.hub_edges });
+				}
 				if !ways.is_empty() {
 					lj["joins"] =
 						json!({ "ways": j.ways, "refused": j.refused, "falls": j.falls, "floors": j.floors, "arcs": j.arcs, "entrances": j.entrances, "edges": j.edges, "components": j.merged });
@@ -439,7 +446,7 @@ pub fn pack_nav(i: &PackIn) -> Result<Pack, String> {
 				let k = &j.cuts;
 				if k.cuts > 0 {
 					log(&format!(
-						"cuts {c}: {} cuts, {} moves up taken out, {} arcs down put back, {} entrance edges dearer, {} gone, in {} clusters",
+						"cuts {c}: {} cuts, {} moves taken out, {} arcs down put back, {} entrance edges dearer, {} gone, in {} clusters",
 						k.cuts, k.moves, k.arcs, k.dearer, k.gone, k.clusters
 					));
 					lj["cuts"] = json!({ "cuts": k.cuts, "moves": k.moves, "arcs": k.arcs, "dearer": k.dearer, "gone": k.gone });

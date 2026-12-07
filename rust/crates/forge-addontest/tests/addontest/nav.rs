@@ -704,14 +704,7 @@ fn a_target_a_floor_above_or_below_is_not_arrived_at_and_the_arrow_shows_up_or_d
 		emit(seen)"#);
 	assert_eq!(
 		out,
-		json!([
-			["unmapped", "up", true, false, "The last steps here aren't mapped", false, 0],
-			["unmapped", "down"],
-			["unmapped", false, false, 0],
-			["arrived", true, false, true, 1],
-			["arrived", true, 1],
-			["arrived", true, 1]
-		])
+		json!([["unmapped", "up", true, false, "5 yd", false, 0], ["unmapped", "down"], ["unmapped", false, false, 0], ["arrived", true, false, true, 1], ["arrived", true, 1], ["arrived", true, 1]])
 	);
 }
 
@@ -773,6 +766,8 @@ fn a_near_walk_probe_measures_only_a_complete_path_to_the_requested_floor() {
 		local start, goal = { x = 0, y = 0, z = 12 }, { x = 20, y = 0, z = 14 }
 		probe()
 		request.answer(nil, "no safe walking route", {})
+		-- (no policy said no: asked once more without the goal's height, #2270; that one fails too)
+		request.answer(nil, "no safe walking route", {})
 		probe()
 		request.answer({start, goal}, 20, { reached = goal })
 		probe()
@@ -787,7 +782,7 @@ fn a_near_walk_probe_measures_only_a_complete_path_to_the_requested_floor() {
 		out[#out + 1] = { request.from.z, request.to.z }
 		request.answer({ start, { x = 0, y = 15, z = 12 }, goal }, 100, {})
 		emit(out)"#);
-	assert_eq!(out, json!([[false, 1], [false, 1], [false, 1], [false, 1], [false, 1], [false, 1], [12, 14], [40, 1]]));
+	assert_eq!(out, json!([[false, 2], [false, 1], [false, 1], [false, 1], [false, 1], [false, 1], [12, 14], [40, 1]]));
 }
 
 #[test]
@@ -900,6 +895,41 @@ fn a_walk_measure_deferred_in_combat_starts_with_the_current_policy_and_goal_flo
 		W:Refresh()
 		emit({ queued, calls, profile, level, floor })"#);
 	assert_eq!(out, json!([true, 1, "Horde", 27, 30]));
+}
+
+// Next clicked again and again (or hand-ins one after another): each new target cut the running measure short and
+// started its own batch, a few slices each, thrown away at the next click. A target that cuts a measure short now
+// waits until the targets have held still Walk.measureQuiet seconds; the plan keeps its estimates meanwhile, and only
+// the last target is measured. A target that cuts nothing short is measured at once, as before.
+#[test]
+fn targets_changing_fast_measure_only_the_last_one_and_a_single_target_at_once() {
+	let out = run(r#"
+		local W = N.walk
+		local places = { { wx = 0, wy = 0, start = true }, { wx = 50, wy = 0 } }
+		local asks, cancels, done = {}, 0, nil
+		N.Path = { FindMany = function(_, from, _, cb) asks[#asks + 1], done = from.x, cb return {} end, Cancel = function() cancels = cancels + 1 end }
+		local function click(wx)
+			target(wx, 0)
+			local c, gx, gy = N.GetTargetWorld()
+			W.Measure(c, gx, gy, false, places)
+			return gx
+		end
+		click(600)
+		local single = #asks
+		local last
+		for i = 1, 4 do
+			stub.advance(0.1)
+			last = click(600 + i * 100)
+		end
+		local during = #asks
+		stub.advance(0.6)
+		local after = #asks
+		-- The last one's measure lands; the next click cuts nothing short and is measured at once.
+		stub.advance(2)
+		done({ 50, 40 }, nil, { yards = { 50, 40 } })
+		click(2000)
+		emit({ single, during, after, asks[after] == last, cancels, #asks - after })"#);
+	assert_eq!(out, json!([1, 1, 2, true, 1, 1]), "one batch for the first target, none while the targets change, one for the last");
 }
 
 #[test]
@@ -1086,7 +1116,7 @@ fn a_skin_s_own_dart_and_edge_stand_in_for_polestar_s_tinted_never_the_baked_gol
 }
 
 // The game's looks draw their own waypoint arrow and map pins, through the parts a skin addon gives (Skin API 2's
-// media, read by Theme.SkinMedia; Polestar_Looks/Parts.lua): Classic the world map's arrow (the vanilla silver arrow,
+// media, read by Theme.SkinMedia; Theme/Looks/Parts.lua): Classic the world map's arrow (the vanilla silver arrow,
 // the client's sharpest) and the minimap's dark disc, WoW Forever its quest arrow and the campaign quest's shield,
 // Blizzard Polestar's own dart in the damage meter's light grey (its accent), edged in its black, and the quest
 // marker. The client's darts show in their own colours with no edge while far; every dart is tinted up close and in
@@ -1324,7 +1354,8 @@ fn an_area_target_is_arrived_anywhere_inside_it_shows_the_distance_to_its_edge_o
 		stub.advance(0.2); snap()                     -- 200 yd from the centre: 140 to the edge
 		nav.place(150, 0); stub.advance(0.2); snap()  -- 50 from the centre: inside
 		nav.place(260, 0); stub.advance(0.2); snap()  -- 60 on the far side: on the edge
-		nav.place(125, 0); stub.advance(0.2); snap()  -- 75: 15 past the edge
+		nav.place(125, 0); stub.advance(0.2); snap()  -- 75: 15 past the edge, still arrived on open ground (#3828)
+		nav.place(65, 0); stub.advance(0.2); snap()   -- 135: 75 past the edge, past Nav.NEAR_LINE: on the way again
 		nav.showWorldMap(9000)
 		local areas = nav.pins("areas")
 		local r = { seen = seen, areas = #areas }
@@ -1343,7 +1374,8 @@ fn an_area_target_is_arrived_anywhere_inside_it_shows_the_distance_to_its_edge_o
 			["travel", "140 yd", "Kill Bristlebacks", 140],
 			["arrived", "Arrived", "Kill Bristlebacks", 0],
 			["arrived", "Arrived", "Kill Bristlebacks", 0],
-			["travel", "15 yd", "Kill Bristlebacks", 15]
+			["arrived", "Arrived", "Kill Bristlebacks", 15],
+			["travel", "75 yd", "Kill Bristlebacks", 75]
 		])
 	);
 	assert_eq!(out["areas"], 1);
@@ -1391,6 +1423,55 @@ fn an_area_objective_never_says_arrived_inside_a_spot_the_arrow_says_to_search_h
 		.concat(),
 	);
 	assert_eq!(out, json!([["travel", "140 yd", "Collect Raptor Head", false, false], ["search", "Search here", "Collect Raptor Head", "Click the arrow for the next spot", true]]));
+}
+
+// #3828 (flep): "if it's a big area to farm mobs for a quest, it keeps re-appearing when I move a bit away from the
+// actual point". Arrived in a kill goal's spawn area, the arrow stays down while the player stays within
+// Nav.NEAR_LINE (60) yards of the area on open ground, the area where no route line is drawn either (#3690), also
+// when the goal moves on to another of its spawn areas there, with no second chime. It comes back on leaving that
+// ground or on a new goal; indoors, as before, a few yards past the area's edge.
+#[test]
+fn arrived_in_a_kill_area_the_arrow_stays_down_while_the_player_stays_near_it_on_open_ground() {
+	let out = run_compass(
+		r#"
+		local function kill(wx, wy, extra)
+			local t = { kind = "kill", area = 40, quest = 7 }
+			for k, v in pairs(extra or {}) do t[k] = v end
+			return wp(wx, wy, "Kill Boar", t)
+		end
+		local seen = {}
+		local function snap(what) seen[#seen + 1] = { what, A.GetMode(), #stub.sounds } end
+		nav.setWaypoint(kill(200, 0))
+		stub.advance(0.2); snap("on the way")
+		nav.place(170, 0); stub.advance(0.2); snap("in the area")
+		nav.place(110, 0); stub.advance(0.2); snap("50 yd out")
+		nav.setWaypoint(kill(150, 60, { spot = 2 }))
+		stub.advance(0.2); snap("its next area, 32 yd off")
+		nav.place(110, -80); stub.advance(0.2); snap("100 yd off")
+		nav.place(150, 60); stub.advance(0.2); snap("in that area")
+		nav.place(110, 0); stub.advance(0.2); snap("32 yd out")
+		nav.setWaypoint(kill(150, 60, { goalIndex = 2, quest = 8 }))
+		stub.advance(0.2); snap("a new goal")
+		IsIndoors = function() return true end
+		nav.place(150, 60); stub.advance(0.2); snap("indoors, in it")
+		nav.place(150, 0); stub.advance(0.2); snap("indoors, 20 yd out")
+		emit(seen)"#,
+	);
+	assert_eq!(
+		out,
+		json!([
+			["on the way", "travel", 0],
+			["in the area", "arrived", 1],
+			["50 yd out", "arrived", 1],
+			["its next area, 32 yd off", "arrived", 1],
+			["100 yd off", "travel", 1],
+			["in that area", "arrived", 2],
+			["32 yd out", "arrived", 2],
+			["a new goal", "travel", 2],
+			["indoors, in it", "arrived", 3],
+			["indoors, 20 yd out", "travel", 3]
+		])
+	);
 }
 
 #[test]
@@ -1453,6 +1534,32 @@ fn the_world_map_marks_every_other_spot_of_an_area_objective_clicking_one_search
 	assert_eq!(out["spot"], 3);
 	assert_eq!(out["after"], 2, "marks rebuilt around the new spot");
 	assert_eq!(out["off"], 0);
+}
+
+// The target's other spots are a dense layer (Pins' `dense`): a continent's map shows the target and not every spot,
+// the zone's map shows them all.
+#[test]
+fn a_continent_map_shows_the_target_and_not_every_other_spot_of_an_area_objective() {
+	let out = run(&[
+		SEARCH,
+		r#"
+		nav.maps[9010] = { c = 0, top = 3000, bottom = -3000, left = 3000, right = -3000, name = "Mainland" }
+		nav.setWaypoint(searchWp(1))
+		C_Map.GetMapInfo = function(map) return { mapID = map, mapType = map == 9010 and 2 or 3 } end
+		local function layers()
+			local names = {}
+			for _, pin in ipairs(nav.pins()) do names[#names + 1] = pin.data.layer.name end
+			table.sort(names)
+			return table.concat(names, " ")
+		end
+		nav.showWorldMap(9010)
+		local r = { continent = layers() }
+		nav.showWorldMap(9000)
+		r.zone = layers()
+		emit(r)"#,
+	]
+	.concat());
+	assert_eq!(out, json!({ "continent": "nav.target", "zone": "nav.spots nav.spots nav.target" }));
 }
 
 #[test]
@@ -2730,8 +2837,9 @@ fn the_eta_closing_speed_ignores_out_of_band_refreshes() {
 	);
 	let secs: Vec<f64> = out["etas"].as_array().unwrap().iter().map(|t| mmss(text(t))).collect();
 	let expected = num(&out["dist"]) / 7.0;
+	// Over a minute the time is shown in 5 s steps (#4209): within one step.
 	for s in &secs {
-		assert!((s - expected).abs() <= 4.0, "ETA {s} s vs {expected:.0} s ({})", out["etas"]);
+		assert!((s - expected).abs() <= 5.0, "ETA {s} s vs {expected:.0} s ({})", out["etas"]);
 	}
 }
 
@@ -2784,9 +2892,63 @@ fn the_steps_ahead_get_numbered_pins_fading_with_distance_steps_together_share_o
 	assert!((out["2"]["alpha"].as_f64().unwrap() - 0.35).abs() < 1e-9, "the third step ahead is the faintest");
 }
 
+// #3580: a step ahead meant for a group (an escort) or that asks for care carries the guide window's two-heads mark on
+// its numbered pin too (UI.StepMark, the same rule), top-right, in the warning colour for a group and muted for care;
+// its reason in the tooltip. A pin two steps share takes the group's. A step with neither has none.
+#[test]
+fn a_step_ahead_for_a_group_carries_the_two_heads_mark_on_its_numbered_pin_3580() {
+	// The guide window's rule itself (UI/UI.lua's StepMark) and the theme's colours and media; UI.lua reads Compat at
+	// load, so Init.lua's namespace gets the stub's (as nav-handoff.rs does).
+	let before = r#"
+do
+	local load = loadfile
+	function loadfile(file)
+		local chunk, err = load(file)
+		if not chunk or not file:match("[/\\]Polestar[/\\]Core[/\\]Init%.lua$") then return chunk, err end
+		return function(name, ns)
+			chunk(name, ns)
+			ns.Compat = stub.nav.Compat
+			ns.Compat.Readable = ns.Compat.Readable or function(v) return v end
+			ns.Compat.AddOnPresent = ns.Compat.AddOnPresent or function() return false end
+		end
+	end
+end"#;
+	let files = ["Core/Init.lua", "Theme/Theme.xml", "Nav/Nav.xml", "UI/UI.lua"];
+	let script = format!(
+		"{PRELUDE}{}",
+		r#"
+		local views = {
+			[1] = { status = "current", goals = { { map = 1429, x = 40, y = 40, status = "active" } } },
+			[2] = { title = "Escort", status = "upcoming", goals = { { map = 1429, x = 42, y = 65, status = "pending", escort = true } } },
+			[3] = { title = "Elites", status = "upcoming", goals = { { map = 1429, x = 60, y = 20, status = "pending", party = { kind = "elite", near = true } } } },
+			[4] = { title = "Plain", status = "upcoming", goals = { { map = 1429, x = 20, y = 80, status = "pending" } } },
+			[5] = { title = "Shared", status = "upcoming", goals = { { map = 1429, x = 60.1, y = 20.1, status = "pending", escort = true } } },
+		}
+		Polestar.Engine = { GetLiveStep = function() return 1 end, GetStepCount = function() return 5 end, GetStepView = function(i) return views[i] end }
+		Polestar.Set("ui.upcoming", 4)
+		local pins = N.upcoming.Build()
+		local T = Polestar.Theme
+		local warn, muted = { T.Color("warning") }, { T.Color("textMuted") }
+		local out = {}
+		for i, p in ipairs(pins) do
+			local c = p.corner
+			out[i] = { text = p.text, state = c and c.state or false, tex = c and c.tex == T.Media("icon-group") or false,
+				warn = c and c.color[1] == warn[1] and c.color[2] == warn[2] and c.color[3] == warn[3] or false, tip = p.tooltip }
+		end
+		emit(out)"#
+	);
+	let out = emitted(&RunAddon { stubs: vec!["stub_nav.lua"], before: before.into(), addons: vec![Addon::files("Polestar", &files)], login: true, script, ..Default::default() }).remove(0);
+	assert_eq!(out[0]["state"], "group", "{out}");
+	assert_eq!(out[0]["tex"], true);
+	assert_eq!(out[0]["warn"], true);
+	assert_eq!(out[0]["tip"], "Step 2: Escort (Group, or careful: an escort that can go wrong)", "the reason in the tooltip");
+	assert_eq!((out[1]["text"].as_str(), out[1]["state"].as_str()), (Some("3+"), Some("group")), "careful and group on one pin: the group's");
+	assert_eq!(out[2]["state"], false);
+}
+
 // #3197 (Vesper): with the guide's pins on too, a later step's numbered pin sat under the pin of the same place (the
 // numbered layer drew lowest of all). It draws over the guide's own pins (the step's goals 10, spawn spots 15-20, While
-// you're here 40, Nav/Layers.lua) and under the travel route's stops (50) and the arrow's target (100).
+// you're here 40, Nav/Layers.lua), and since #4127 over the travel route's stops (50) and the arrow's target (100) too.
 #[test]
 fn the_numbered_pins_draw_over_the_guide_pins_of_the_same_place_3197() {
 	let out = run(r#"
@@ -2798,5 +2960,93 @@ fn the_numbered_pins_draw_over_the_guide_pins_of_the_same_place_3197() {
 		local pins = N.upcoming.Build()
 		emit({ priority = pins[1].priority })"#);
 	let p = out["priority"].as_f64().unwrap();
-	assert!(p > 40.0 && p < 50.0, "over the goal, spot and While you're here pins, under the route's stops: {p}");
+	assert!(p > 100.0, "over the goal, spot, While you're here, route stop and target pins: {p}");
+}
+
+// #4127 (Vesper): the arrow's target on the place of a step ahead (the next step at the same place) covered that
+// step's number: the numbered layer drew under the target. Drawn on both surfaces, the number lands over the target.
+#[test]
+fn a_step_aheads_number_draws_over_the_arrows_target_at_the_same_place_4127() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local views = {
+			[1] = { status = "current", goals = { { map = 1429, x = 10, y = 10, status = "active" } } },
+			[2] = { title = "Kobolds", status = "upcoming", goals = { { map = m, x = x, y = y, status = "pending" } } },
+		}
+		Polestar.Engine = { GetLiveStep = function() return 1 end, GetStepCount = function() return 2 end, GetStepView = function(i) return views[i] end }
+		Polestar.Set("nav.upcomingPins", true)
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local order = {}
+		for i, f in ipairs(Pins.GetWorldFrames()) do order[f.data.layer.name] = i end
+		local level = {}
+		for _, name in ipairs({ "nav.target", "nav.upcoming" }) do
+			local f = Pins.GetMinimapFrames(name)[1]
+			level[name] = f and f:GetFrameLevel() or false
+		end
+		emit({ order = order, level = level })"#);
+	let (o, l) = (&out["order"], &out["level"]);
+	assert!(o["nav.target"].is_number() && o["nav.upcoming"].is_number(), "both on the world map: {out}");
+	assert!(num(&o["nav.upcoming"]) > num(&o["nav.target"]), "world map: the number draws after the target: {out}");
+	assert!(l["nav.target"].is_number() && l["nav.upcoming"].is_number(), "both on the minimap: {out}");
+	assert!(num(&l["nav.upcoming"]) > num(&l["nav.target"]), "minimap: the number's frame level is over the target's: {out}");
+}
+
+// #2993 (imp): the arrow's target at the place of a travel route's stop (the flight master by the target) showed two pin
+// glyphs on one medallion. Every world-map pin was at one frame level, so which glyph and medallion won where two pins
+// met was the game's to say. A frame level a priority now, as the minimap's: the pin of a higher priority is a level
+// over every lower one, pins of one priority share a level.
+#[test]
+fn world_map_pins_stack_a_frame_level_a_priority_so_the_target_covers_the_route_stop_2993() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local at = function(priority) return { map = m, x = x, y = y, icon = "map:stop", priority = priority } end
+		Pins.SetLayer("test.stop", { at(50) }, { world = true })
+		Pins.SetLayer("test.other", { at(50) }, { world = true })
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local level = {}
+		for _, f in ipairs(Pins.GetWorldFrames()) do level[f.data.layer.name] = f:GetFrameLevel() end
+		emit(level)"#);
+	assert!(out["test.stop"].is_number() && out["nav.target"].is_number(), "both on the world map: {out}");
+	assert!(num(&out["nav.target"]) > num(&out["test.stop"]), "the target's frame is over the route stop's: {out}");
+	assert_eq!(out["test.stop"], out["test.other"], "pins of one priority share a level: {out}");
+}
+
+// #3631 (imp): While you're here handed in step 90's quest while the guide was at step 86, and step 90's numbered
+// pin stayed on the map: the layer was redrawn only when the guide's own step changed. A quest-log event redraws it
+// (debounced); with the pins off nothing is asked.
+#[test]
+fn a_later_step_done_out_of_turn_loses_its_numbered_pin_on_the_quest_log_event_3631() {
+	let out = run(r#"
+		local views = {
+			[1] = { status = "current", goals = { { map = 1429, x = 40, y = 40, status = "active" } } },
+			[2] = { title = "Goldshire", status = "upcoming", goals = { { map = 1429, x = 42, y = 65, status = "pending" } } },
+			[3] = { title = "Mine", status = "upcoming", goals = { { map = 1429, x = 38, y = 80, status = "pending" } } },
+		}
+		local builds = 0
+		Polestar.Engine = { GetLiveStep = function() return 1 end, GetStepCount = function() return 3 end,
+			GetStepView = function(i) builds = builds + 1; return views[i] end }
+		local shown
+		Polestar.Pins = { SetLayer = function(_, pins) shown = {} for i, p in ipairs(pins) do shown[i] = p.text end end,
+			ClearLayer = function() shown = {} end }
+		Polestar.Set("nav.upcomingPins", true)
+		stub.advance(0.1)
+		local before = shown
+		views[2].status = "done"
+		stub.fire("QUEST_TURNED_IN", 90, 0, 0)
+		stub.fire("QUEST_LOG_UPDATE")
+		stub.advance(0.6)
+		local after = shown
+		Polestar.Set("nav.upcomingPins", false)
+		stub.advance(0.1)
+		builds = 0
+		stub.fire("QUEST_LOG_UPDATE")
+		stub.advance(0.6)
+		emit({ before = before, after = after, offBuilds = builds })"#);
+	assert_eq!(out["before"], json!(["2", "3"]));
+	assert_eq!(out["after"], json!(["3"]), "the done step's pin goes without a step change");
+	assert_eq!(out["offBuilds"], 0, "pins off: the quest log's events build nothing");
 }

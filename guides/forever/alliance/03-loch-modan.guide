@@ -208,6 +208,7 @@ step Mountaineer Ylva
 # have no way into it, so this goto is its door on the south-east side, where players' recordings
 # walk in, not his spot (#1506).
 step The tunnel post
+  keep door the walking maps have no way into Algaz Station's bunker: its south-east door first (#1506)
   tip West to the dwarven post at the tunnel to Dun Morogh.
   goto 23.5,75.6 "Algaz Station"
 
@@ -264,6 +265,15 @@ step Henze Faulk
   tip From the bridge, head north to Stone Cairn Lake. Henze Faulk lies south of the lake: use the Symbol of Life on him. The Defias Rogue Wizards around him carry the Defias Script.
   use 6866 quest 1786.1 @72.6,51.41 map 1429 era only Human -- Use the Symbol of Life on Henze Faulk
   turnin 1786 only Human -- Henze Faulk
+  accept 1787 only Human
+  collect 6846 quest 1787.1 only Human -- Defias Script: Defias Rogue Wizards
+
+step Henze Faulk
+  only Human,Paladin
+  zone Elwynn Forest
+  when turnedin 1786
+  when available 1787
+  tip Henze Faulk is already raised: take the next part of The Tome of Divinity from him, south of Stone Cairn Lake. The Defias Rogue Wizards around him carry the Defias Script.
   accept 1787 only Human
   collect 6846 quest 1787.1 only Human -- Defias Script: Defias Rogue Wizards
 
@@ -528,7 +538,7 @@ step Lakeshire
 step Fly to Stormwind
   when !zone "Darkshore"
   zone Redridge Mountains
-  tip Back to Auberdine for Darkshore's southern loops: the gryphon to Stormwind, then the boat from the harbour. Hearthstone ready (bound in Auberdine since the first Darkshore visit)? Use it instead: these steps drop once you are in Darkshore.
+  tip Back to Auberdine for Darkshore's southern loops: the gryphon to Stormwind, then the boat from the harbour. The hearthstone is bound in Auberdine since the first Darkshore visit, and these steps drop once you are in Darkshore.
   goto 25.5,59.4 "Lakeshire flight master" live
   fly "Stormwind"
 
@@ -544,6 +554,14 @@ step Baros Alexston
   zone Stormwind City
   tip Baros Alexston stands at the east side of Cathedral Square, on the way from the Dwarven District to the harbour.
   turnin 97914                                -- Baros Alexston: Thundris' letter from Auberdine
+  accept 97926 optional                       -- For Thundris Windweaver, where the boat lands
+
+step Baros Alexston
+  when turnedin 97914
+  when available 97926
+  when !zone "Darkshore"
+  zone Stormwind City
+  tip Thundris' letter is already with Baros Alexston: his reply waits at the east side of Cathedral Square.
   accept 97926 optional                       -- For Thundris Windweaver, where the boat lands
 
 step Gazin Tenorm

@@ -63,10 +63,22 @@ fn emit_codex(codex: &Value) -> Vec<(String, String)> {
 			V::obj()
 		}
 	};
-	let (items, npcs, objects, quests, instances, zones, factions, spells, meta, frames) =
-		(part("items"), part("npcs"), part("objects"), part("quests"), part("instances"), part("zones"), part("factions"), part("spells"), part("meta"), part("frames"));
+	let (items, npcs, objects, quests, instances, zones, factions, spells, meta, frames, professions) =
+		(part("items"), part("npcs"), part("objects"), part("quests"), part("instances"), part("zones"), part("factions"), part("spells"), part("meta"), part("frames"), part("professions"));
 	emit_pack(
-		&PackCodex { items: &items, npcs: &npcs, objects: &objects, quests: &quests, instances: &instances, zones: &zones, factions: &factions, spells: &spells, meta: &meta, frames: &frames },
+		&PackCodex {
+			items: &items,
+			npcs: &npcs,
+			objects: &objects,
+			quests: &quests,
+			instances: &instances,
+			zones: &zones,
+			factions: &factions,
+			spells: &spells,
+			meta: &meta,
+			frames: &frames,
+			professions: &professions,
+		},
 		"1",
 		&V::Null,
 		&[],
@@ -426,7 +438,7 @@ emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), s
 
 #[test]
 fn a_complete_install_of_one_version_says_nothing_at_login_the_optional_data_packs_may_be_absent() {
-	let out = login_with(&[("Polestar", None), ("Polestar_Guides", None), ("Polestar_Codex", None), ("Polestar_Options", None), ("Polestar_Looks", None)]);
+	let out = login_with(&[("Polestar", None), ("Polestar_Guides", None), ("Polestar_Codex", None), ("Polestar_FreeMode", None), ("Polestar_Options", None)]);
 	assert_eq!(out["missing"], "");
 	assert_eq!(out["stale"], "");
 	assert_eq!(len(&out["said"]), 0);
@@ -434,7 +446,7 @@ fn a_complete_install_of_one_version_says_nothing_at_login_the_optional_data_pac
 
 #[test]
 fn a_missing_codex_and_a_guides_folder_from_an_old_zip_are_named_once_in_chat_with_how_to_reinstall() {
-	let out = login_with(&[("Polestar", None), ("Polestar_Guides", Some("0.2.1")), ("Polestar_QuestDB", None), ("Polestar_Options", None), ("Polestar_Looks", None)]);
+	let out = login_with(&[("Polestar", None), ("Polestar_Guides", Some("0.2.1")), ("Polestar_QuestDB", None), ("Polestar_FreeMode", None), ("Polestar_Options", None)]);
 	assert_eq!(out["missing"], "Polestar_Codex");
 	assert_eq!(out["stale"], "Polestar_Guides 0.2.1");
 	assert_eq!(out["said"].as_array().unwrap().len(), 1);
@@ -443,13 +455,43 @@ fn a_missing_codex_and_a_guides_folder_from_an_old_zip_are_named_once_in_chat_wi
 	assert!(is_match(said, r#"delete every Polestar folder.*not "Source code""#));
 }
 
+// #3507: a 0.4.3 zip copied over 0.4.2.2 leaves the folders 0.4.3 folded into others (the looks, a skin, a race
+// part, the experimental guides): an older version each, but no mixed install. One line names them to delete. The
+// Skin API's example and another author's skin addon (an older version of their own) are neither folded nor stale.
+#[test]
+fn the_folders_0_4_3_folded_left_from_an_older_install_get_one_line_to_delete_them_and_no_mixed_install() {
+	let out = emitted(&RunAddon {
+		before: r#"stub.addons = { { name = "Polestar" }, { name = "Polestar_Guides" }, { name = "Polestar_Codex" }, { name = "Polestar_FreeMode" }, { name = "Polestar_Options" },
+	{ name = "Polestar_Looks" }, { name = "Polestar_Skin_Vellum" }, { name = "Polestar_Guides_Orc" }, { name = "Polestar_Experimental" }, { name = "Polestar_Skin_Example" },
+	{ name = "Polestar_Skin_Joes" } }
+for _, n in ipairs({ "Polestar_Looks", "Polestar_Skin_Vellum", "Polestar_Guides_Orc", "Polestar_Experimental", "Polestar_Skin_Example", "Polestar_Skin_Joes" }) do stub.addonMeta[n] = { Version = "0.4.2.2" } end"#
+			.into(),
+		addons: vec![files()],
+		login: true,
+		script: r#"
+local missing, stale, _, _, folded = Polestar.Data.CheckInstall()
+local said = {}
+for _, m in ipairs(stub.messages) do if m:find("Polestar no longer uses these folders", 1, true) or m:find("mixed", 1, true) then said[#said + 1] = m end end
+emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), folded = folded, said = said, vellum = Polestar.Data.Folded("Polestar_Skin_Vellum"), example = Polestar.Data.Folded("Polestar_Skin_Example"), joes = Polestar.Data.Folded("Polestar_Skin_Joes") })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["missing"], "");
+	assert_eq!(out["stale"], "");
+	assert_eq!(out["folded"], json!(["Polestar_Experimental", "Polestar_Guides_Orc", "Polestar_Looks", "Polestar_Skin_Vellum"]));
+	assert_eq!(out["said"].as_array().unwrap().len(), 1);
+	assert!(out["said"][0].as_str().unwrap().contains("(Polestar_Experimental, Polestar_Guides_Orc, Polestar_Looks, Polestar_Skin_Vellum): since 0.4.3 they are inside Polestar"));
+	assert_eq!((out["vellum"].as_bool(), out["example"].as_bool(), out["joes"].as_bool()), (Some(true), Some(false), Some(false)), "the example and another author's skin are not ours to delete");
+}
+
 // Our guides' part for the player's faction (format 8) ships in every release: without it the player has no
 // leveling guides, so a copy that left it out is named like a missing Codex. The other faction's is never.
 #[test]
 fn a_missing_faction_part_of_our_guides_is_named_at_login_the_other_faction_s_is_not() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
-		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_Options\" }, { name = \"Polestar_Looks\" }, { name = \"Polestar_Guides_Alliance\" } }\nstub.world.faction = \"Horde\""
+		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_FreeMode\" }, { name = \"Polestar_Options\" }, { name = \"Polestar_Guides_Alliance\" } }\nstub.world.faction = \"Horde\""
 			.into(),
 		addons: vec![files()],
 		login: true,
@@ -1090,7 +1132,10 @@ fn buildcodex_writes_deterministic_json_and_a_pack_whose_memory_it_measures() {
 	let b = build_n(2);
 	let mut files: Vec<&str> = a.json.iter().map(|(f, _)| f.as_str()).collect();
 	files.sort();
-	assert_eq!(files, vec!["factions.json", "frames.json", "instances.json", "items.json", "journal.json", "meta.json", "npcs.json", "objects.json", "quests.json", "spells.json", "zones.json"]);
+	assert_eq!(
+		files,
+		vec!["factions.json", "frames.json", "instances.json", "items.json", "journal.json", "meta.json", "npcs.json", "objects.json", "professions.json", "quests.json", "spells.json", "zones.json"]
+	);
 	for (f, text) in a.json.iter().filter(|(f, _)| f != "meta.json") {
 		let other = &b.json.iter().find(|(g, _)| g == f).unwrap_or_else(|| panic!("no {f}")).1;
 		assert_eq!(text, other, "{f}");
@@ -1310,4 +1355,70 @@ fn mergecodex_a_forever_list_row_gives_the_level_of_an_npc_nothing_else_does_onl
 	let npcs = &codex["npcs"];
 	assert_eq!(json!([npcs["7747"]["level"], npcs["7747"]["levelMax"], npcs["7747"]["rare"], npcs["7747"]["boss"]]), json!([9, 10, false, false]));
 	assert_eq!(npcs["4730"]["level"], 35, "the data's level stays");
+}
+
+// A quest's kind, where the quest log files it, whether players were offered it on Forever and what it pays reach
+// Lookup's Codex.Quest from the build: Mother's Milk is a dungeon quest under Blackrock Spire (no zone map), Preparation
+// for Ceremony a Thunder Bluff quest though its giver stands on Mulgore's map, Concerted Efforts a PvP quest, The Lunar
+// Festival an event quest (the players' clients' sort); `seen` from three players, `unseen` gone once any counted
+// player was offered the quest; money and reputation from the web lists, absent when unknown, 0 or {} when none.
+#[test]
+fn codex_quest_carries_kind_log_zone_seen_money_and_rep_from_the_build_to_lua() {
+	use forge_data::codex::questlog::{areas_of, Cached};
+	let mut s = synthetic();
+	let q = |id: i64, title: &str, zone: i64, extra: Value| {
+		let mut r = json!({ "id": id, "title": title, "level": 60, "minLevel": 55, "races": null, "classes": null, "start": { "npc": [4730], "object": [], "item": [] }, "end": { "npc": [4730], "object": [] }, "pre": [], "objectives": [], "zone": zone });
+		for (k, v) in extra.as_object().unwrap() {
+			r[k] = v.clone();
+		}
+		r
+	};
+	s.forever["quests"]["4866"] = q(4866, "Mother's Milk", 1428, json!({ "area": 1583, "unseen": true, "web": { "zone": 1583, "type": 81, "money": 18000, "rep": [] } }));
+	s.forever["quests"]["744"] = q(744, "Preparation for Ceremony", 1412, json!({ "area": 1638 }));
+	s.forever["quests"]["8385"] =
+		q(8385, "Concerted Efforts", 1416, json!({ "area": 1537, "repeatable": true, "unseen": true, "web": { "zone": 1537, "type": 41, "money": 0, "rep": [[730, 150], [509, 100], [890, 100]] } }));
+	s.forever["quests"]["8870"] = q(8870, "The Lunar Festival", 1438, json!({ "event": 7 }));
+	s.forever["zones"]["1456"] = json!({ "id": 1456, "name": "Thunder Bluff", "areaId": 1638 });
+	let mut t = Tables::default();
+	put(&mut t, "AreaTable", &[&[("ID", "1583"), ("ParentAreaID", "0"), ("ContinentID", "0")], &[("ID", "1638"), ("ParentAreaID", "0"), ("ContinentID", "1")]]);
+	put(&mut t, "Map", &[&[("ID", "229"), ("InstanceType", "1"), ("AreaTableID", "1583")]]);
+	s.client.areas = areas_of(&t);
+	s.client.quest_cache = Some([(8870, Cached { sort: Some(366), ..Default::default() })].into_iter().collect());
+	let mut inp = inputs(s);
+	inp.learned.seen = parse_json(r#"{"744":{"voters":4,"counted":3,"status":"trusted"},"8385":{"voters":2,"counted":1,"status":"gap"}}"#).unwrap();
+	let codex = codex_json(&merge_codex(&inp));
+	let qs = &codex["quests"];
+	assert_eq!(qs["4866"]["kind"], "dungeon");
+	assert_eq!((qs["4866"]["logArea"].clone(), qs["4866"]["logZone"].clone()), (json!(1583), Value::Null), "an instance's area: no zone map");
+	assert_eq!(qs["4866"]["unseen"], true, "no player was offered it");
+	assert_eq!(qs["8385"]["unseen"], Value::Null, "one counted player was offered it: shown on Forever, not yet seen");
+	let pack = write_codex_pack(&codex, &CodexOpts::default());
+	let out = run(
+		r#"
+Polestar.Codex.Load()
+local out = {}
+for _, id in ipairs({ 4866, 744, 8385, 8870, 176 }) do
+	local r = Polestar.Codex.Quest(id)
+	out[tostring(id)] = { kind = r.kind, logArea = r.logArea or false, logZone = r.logZone or false, seen = r.seen or false,
+		unseen = r.unseen or false, money = r.money or false, rep = r.rep or false, zone = r.zone }
+end
+emit(out)
+"#,
+		"",
+		Some(&pack),
+	);
+	let o = &out[0];
+	assert_eq!(norm(&o["4866"]), norm(&json!({ "kind": "dungeon", "logArea": 1583, "logZone": false, "seen": false, "unseen": true, "money": 18000, "rep": [], "zone": 1428 })), "rep known: none");
+	assert_eq!(
+		o["744"],
+		json!({ "kind": "solo", "logArea": 1638, "logZone": 1456, "seen": true, "unseen": false, "money": false, "rep": false, "zone": 1412 }),
+		"Thunder Bluff's, given on Mulgore's map; no web row: money and rep unknown"
+	);
+	assert_eq!(
+		o["8385"],
+		json!({ "kind": "pvp", "logArea": 1537, "logZone": false, "seen": false, "unseen": false, "money": 0, "zone": 1416,
+			"rep": [{ "faction": 730, "value": 150 }, { "faction": 509, "value": 100 }, { "faction": 890, "value": 100 }] })
+	);
+	assert_eq!((o["8870"]["kind"].clone(), o["8870"]["logArea"].clone()), (json!("event"), json!(false)), "filed under the Lunar Festival sort");
+	assert_eq!(o["176"]["kind"], "solo", "nothing marks it: solo");
 }

@@ -123,16 +123,16 @@ return {
 	-- Step 21: Draconic for Dummies, Volume II
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}, Volume II"] = "{quest:8597}，第二卷",
-	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity · {npc:11811} Narain Soothfancy
+	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity
 	-- plural, as words: Felguard Elites = {npc:8717} Felguard Elite · Doomguard Commanders = {npc:12396} Doomguard Commander
-	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} 需要 {quest:8597} 第二卷的八个章节：来源包括 {npc:15552} 在 {area:2079} 的房屋（他是 63 级精英，带守卫，需要团队）、{zone:1419} 的地狱卫士精英、末日守卫指挥官和恐惧魔王、{area:2255} 南边的赫达琳恶魔，以及 {zone:1458} 的一本书。接任务时，{npc:11811} 会给你装订用的书壳。",
+	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "{quest:8620} 需要 {quest:8597} 第二卷的八个章节。可以在 {area:2079} 的 {npc:15552} 家中找他取得（他是63级精英，有守卫，属于团队内容）。其他来源是 {zone:1419} 的地狱卫士精英、末日守卫指挥官和恐惧魔王、{area:2255} 南边的赫达琳恶魔，以及 {zone:1458} 里的一本书。",
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}: Volume II"] = "{quest:8597}：第二卷",
 
 	-- Step 22: Dirge Quikcleave's Chops
 	-- {npc:8125} Dirge Quikcleave
 	["{npc:8125}'s Chops"] = "{npc:8125} 的肉排",
-	-- {npc:8125} Dirge Quikcleave · {item:9061} Goblin Rocket Fuel · {item:8150} Deeprock Salt · {npc:11811} Narain Soothfancy · {item:18562} Elementium Ore · {item:21136} Arcanite Buoy · {object:180669} Swirling Maelstrom (no name in this language: may be words) · {zone:1447} Azshara · {area:1227} Bay of Storms · {npc:15571} Maws · {item:21137} Blue Scepter Shard
+	-- {npc:8125} Dirge Quikcleave · {item:9061} Goblin Rocket Fuel · {item:8150} Deeprock Salt · {npc:11811} Narain Soothfancy · {item:18562} Elementium Ore · {item:21136} Arcanite Buoy · {object:180669} Swirling Maelstrom · {zone:1447} Azshara · {area:1227} Bay of Storms · {npc:15571} Maws · {item:21137} Blue Scepter Shard
 	-- plural, as words: Arcanite Bars = {item:12360} Arcanite Bar · Azerothian Diamonds = {item:12800} Azerothian Diamond · Blue Sapphires = {item:12361} Blue Sapphire
 	["{npc:8125} wants 20 {item:9061} and 20 {item:8150} with the meat. {npc:11811} then wants 20 Arcanite Bars, 10 {item:18562}, 10 Azerothian Diamonds and 10 Blue Sapphires, and gives you an {item:21136}: placed at the {object:180669} in {zone:1447}'s {area:1227}, it calls up {npc:15571}, a level 63 boss for a raid. {npc:15571} drops the {item:21137} for one raider on the quest each kill."] = "{npc:8125} 要求在肉之外再交20份 {item:9061} 和20份 {item:8150}。随后 {npc:11811} 需要20块奥金锭、10份 {item:18562}、10颗艾泽拉斯钻石和10颗蓝宝石，并给你一个 {item:21136}：放在 {zone:1447} 的 {area:1227} 内的 {object:180669} 处，可召出63级团队首领 {npc:15571}。每次击杀 {npc:15571}，只会为一名接有任务的团队成员掉落 {item:21137}。",
 	-- {item:12360} Arcanite Bar
@@ -257,4 +257,7 @@ return {
 	["At Exalted, {npc:15192} gives the last ring of your path: The Protector of Kalimdor, The Qiraji Conqueror or The Grand Invoker. Bring the Revered ring; 100 reputation."] = "崇拜时，{npc:15192} 会给予所选路线的最后一枚戒指：卡利姆多的保护者、其拉虫人的征服者或虔诚的祈求者。带上崇敬时的戒指；奖励100点声望。",
 	-- {npc:15192} Anachronos
 	["{npc:15192}: the Exalted ring quest of your path"] = "{npc:15192}：你所选路线的崇拜戒指任务。",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} 需要 {quest:8597} 第二卷的八个章节：来源包括 {npc:15552} 在 {area:2079} 的房屋（他是 63 级精英，带守卫，需要团队）、{zone:1419} 的地狱卫士精英、末日守卫指挥官和恐惧魔王、{area:2255} 南边的赫达琳恶魔，以及 {zone:1458} 的一本书。接任务时，{npc:11811} 会给你装订用的书壳。",
 }

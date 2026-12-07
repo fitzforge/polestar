@@ -8,25 +8,25 @@
 return {
 	-- Guide
 	-- {item:211527} Cozy Sleeping Bag · {item:221498} Old Toolbox
-	["A trail of hidden notes across both continents: the {item:211527} at the end, a 12-slot {item:221498} on the way."] = "",
+	["A trail of hidden notes across both continents: the {item:211527} at the end, a 12-slot {item:221498} on the way."] = "Un rastro de notas escondidas por los dos continentes: el {item:211527} al final, y una {item:221498} de 12 casillas en el camino.",
 
 	-- Step 1: The note in Westfall
 	-- {zone:1436} Westfall
-	["The note in {zone:1436}"] = "",
+	["The note in {zone:1436}"] = "La nota en {zone:1436}",
 	-- {zone:1436} Westfall
-	["The chain opens at level 14. A burned-out campfire in western {zone:1436}, with a nailed plank beside it."] = "",
+	["The chain opens at level 14. A burned-out campfire in western {zone:1436}, with a nailed plank beside it."] = "La cadena se abre en el nivel 14. Una hoguera apagada en el oeste de {zone:1436}, con una tabla clavada al lado.",
 
 	-- Step 2: Its twin in the Barrens
 	-- {zone:1413} Barrens
-	["Its twin in the {zone:1413}"] = "",
+	["Its twin in the {zone:1413}"] = "Su gemela en {zone:1413}",
 	-- {zone:1413} Barrens
-	["The note's \"twin land\" is the {zone:1413}: the same burned-out campfire stands in the southern {zone:1413}."] = "",
+	["The note's \"twin land\" is the {zone:1413}: the same burned-out campfire stands in the southern {zone:1413}."] = "La \"tierra gemela\" de la nota es {zone:1413}: la misma hoguera apagada está en el sur de {zone:1413}.",
 
 	-- Step 3: The note in the Barrens
 	-- {zone:1413} Barrens
-	["The note in the {zone:1413}"] = "",
+	["The note in the {zone:1413}"] = "La nota en {zone:1413}",
 	-- {zone:1413} Barrens
-	["The chain opens at level 14. A burned-out campfire in the southern {zone:1413}, with a nailed plank beside it."] = "",
+	["The chain opens at level 14. A burned-out campfire in the southern {zone:1413}, with a nailed plank beside it."] = "La cadena se abre en el nivel 14. Una hoguera apagada en el sur de {zone:1413}, con una tabla clavada al lado.",
 
 	-- Step 4: Along the coast to Westfall
 	-- {zone:1436} Westfall
@@ -37,9 +37,9 @@ return {
 
 	-- Step 5: Its twin in Westfall
 	-- {zone:1436} Westfall
-	["Its twin in {zone:1436}"] = "",
+	["Its twin in {zone:1436}"] = "Su gemela en {zone:1436}",
 	-- {zone:1436} Westfall
-	["The note's \"twin land\" is {zone:1436}: the same burned-out campfire stands in western {zone:1436}."] = "",
+	["The note's \"twin land\" is {zone:1436}: the same burned-out campfire stands in western {zone:1436}."] = "La \"tierra gemela\" de la nota es {zone:1436}: la misma hoguera apagada está en el oeste de {zone:1436}.",
 
 	-- Step 6: Stonetalon from the north
 	["Stonetalon from the north"] = "Sierra Espolón desde el norte",
@@ -48,11 +48,11 @@ return {
 
 	-- Step 7: Stonetalon Mountains
 	-- {area:460} Sun Rock Retreat · {zone:1442} Stonetalon Mountains · {object:424005} Pocket Litter
-	["The next hideout is a small camp in the hills north-west of {area:460}, in the middle of the {zone:1442}. Leave the road where a path climbs west into the hills and follow it to the camp; the {object:424005} lies on a crate beside its tent."] = "",
-	["Path into the hills"] = "",
+	["The next hideout is a small camp in the hills north-west of {area:460}, in the middle of the {zone:1442}. Leave the road where a path climbs west into the hills and follow it to the camp; the {object:424005} lies on a crate beside its tent."] = "El siguiente escondite es un campamento pequeño en las colinas al noroeste de {area:460}, en el centro de {zone:1442}. Deja el camino donde un sendero sube al oeste hacia las colinas y síguelo hasta el campamento; el {object:424005} está sobre una caja junto a su tienda.",
+	["Path into the hills"] = "Sendero hacia las colinas",
 
 	-- Step 8: A hundred paces north
-	["A hundred paces north"] = "",
+	["A hundred paces north"] = "Cien pasos al norte",
 	-- {object:424005} Pocket Litter · {object:424012} Mound of Dirt
 	["From the {object:424005} walk to the camp's western edge, where the arrow points first, and drop carefully down the steep slope north to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "",
 	["The drop to the ledge"] = "",
@@ -65,25 +65,37 @@ return {
 
 	-- Step 10: The dam in Loch Modan
 	-- {zone:1432} Loch Modan
-	["The dam in {zone:1432}"] = "",
+	["The dam in {zone:1432}"] = "La presa de {zone:1432}",
 	-- {area:146} Stonewrought Dam
-	["The figurine is on a ledge just below the top of the {area:146}, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "",
+	["The figurine is on a ledge just below the top of the {area:146}, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "La figurilla está en una cornisa justo debajo de lo alto de {area:146}, en su cara norte. Bájate despacio; caminar hacia atrás evita que te pases de la cornisa.",
 
-	-- Step 11: Out of the river
+	-- Step 11: The dam in Loch Modan
+	-- {area:836} Dun Algaz
+	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "",
+
+	-- Step 12: Out of the river
 	["Out of the river"] = "Sal del río",
-	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, hacia 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar si está vinculada a {area:272}.",
+	-- {zone:1437} Wetlands · {area:880} Thandol Span
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, hacia 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar si está vinculada a {area:272}."
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
 	["West bank, before the waterfall"] = "Orilla oeste, antes de la cascada",
 	["West bank"] = "Orilla oeste",
 
-	-- Step 12: Thoradin's Wall
+	-- Step 13: Out of the river
+	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, hacia 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar si está vinculada a {area:272}."
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+
+	-- Step 14: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
 	["At the gate in {area:1057} between Arathi and {area:287}, turn north and follow the wall on the {area:287} side to a fallen cart leaning against it. Jump up the cart and its ladder onto the wall, then over the rocks to the hidden camp. Some characters cannot fit under the cargo netting at the camp; another race or a smaller form gets through."] = "En la puerta de {area:1057}, entre Arathi y {area:287}, gira al norte y sigue la muralla por el lado de {area:287} hasta un carro volcado apoyado en ella. Salta al carro y sube por su escalera a la muralla, luego por las rocas hasta el campamento oculto. Algunos personajes no caben bajo la red de carga del campamento; otra raza o una forma más pequeña sí pasa.",
-	["Fallen cart"] = "",
+	["Fallen cart"] = "Carro volcado",
 
-	-- Step 13: The hidden camp
-	["The hidden camp"] = "",
+	-- Step 15: The hidden camp
+	["The hidden camp"] = "El campamento escondido",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, hacia 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar si está vinculada a {area:272}.",
 	-- ["Round {area:1702}"] = "Rodea {area:1702}",
+	-- ["Walk north through the camp and drop carefully down the steep slope to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "Camina al norte por el campamento y baja con cuidado por la pendiente empinada hasta el {object:424012} en la cornisa de abajo. Si fallas el salto solo te deslizas: pégate al acantilado y vuelve a subir caminando.",
 }

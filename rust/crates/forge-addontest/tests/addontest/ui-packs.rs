@@ -76,7 +76,7 @@ end
 function shownText(fs) return fs:IsShown() and fs:GetText() or false end
 function navDot()
 	for _, b in ipairs(PolestarOptions.navButtons) do
-		if b:IsShown() and b.psKey == "guidepacks" then return b.Dot:IsShown() end
+		if b:IsShown() and b.psKey == "guidepacks" then return rawget(b, "Dot") ~= nil and b.Dot:IsShown() end
 	end
 end
 "#;
@@ -295,8 +295,9 @@ fn a_refused_pack_s_id_and_addon_kept_as_given_print_literally_in_the_row_title_
 
 #[test]
 fn the_source_wraps_on_its_own_line_under_the_website_box_at_the_row_s_full_width() {
+	// Long enough to wrap at the 16:9 settings window's row width.
 	let long =
-		"Written from my own play on a fresh character, every quest done in the order the route takes them, with the shortest walks between the givers and every flight path picked up on the way";
+		"Written from my own play on a fresh character, every quest done in the order the route takes them, with the shortest walks between the givers, every flight path picked up on the way and every inn along the road set as home before a long run";
 	let out = run_with(
 		r#"
 		openPage()
@@ -353,7 +354,7 @@ fn the_navigation_dot_shows_while_a_pack_has_problems_and_goes_with_them() {
 			stub.login()
 			Polestar.UI.ShowOptions("guide")
 			local dot
-			for _, b in ipairs(PolestarOptions.navButtons) do if b:IsShown() and b.psKey == "guidepacks" then dot = b.Dot:IsShown() end end
+			for _, b in ipairs(PolestarOptions.navButtons) do if b:IsShown() and b.psKey == "guidepacks" then dot = rawget(b, "Dot") ~= nil and b.Dot:IsShown() end end
 			emit({ dot = dot, problems = Polestar.Guides.ProblemCount() })"#
 			.into(),
 		..Default::default()

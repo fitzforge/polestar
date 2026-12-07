@@ -36,8 +36,8 @@ return {
 	["{item:15882}, from the {object:177790}"] = "{item:15882}，來自{object:177790}",
 
 	-- Step 6: Pendant of the Sea Lion
-	-- {spell:18960} Teleport: Moonglade · {area:2362} Shrine of Remulos · {item:15883} Half Pendant of Aquatic Agility · {zone:1450} Moonglade · {npc:11802} Dendrite Starblaze · {npc:11800} Silva Fil'naveth · {area:2361} Nighthaven · {area:702} Rut'theran Village
-	["Cast {spell:18960}. With both halves in your bags, stand by the {area:2362} on the north-west shore and use the {item:15883} to join them, then cast {spell:18960} again (it works inside {zone:1450}) to land by {npc:11802}. He stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Afterwards {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "施放{spell:18960}。把兩半都放在揹包裡，站在西北岸的{area:2362}旁，使用{item:15883}把它們拼合，然後再次施放{spell:18960}（在{zone:1450}內有效）降落到{npc:11802}身旁。他在自己那棟樓的樓上：從裡面上樓，箭頭分不清樓層。之後，{area:2361}中央的{npc:11800}會把德魯伊直接送到{area:702}。",
+	-- {spell:18960} Teleport: Moonglade · {zone:1450} Moonglade · {npc:11802} Dendrite Starblaze · {npc:11800} Silva Fil'naveth · {area:2361} Nighthaven · {area:702} Rut'theran Village
+	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "",
 	-- {item:15885} Pendant of the Sea Lion
 	["{item:15885}: join the halves at the shrine"] = "{item:15885}：在神殿組合兩半",
 
@@ -60,7 +60,7 @@ return {
 
 	-- Step 11: Half Pendant of Aquatic Agility
 	-- {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff · {area:1637} Orgrimmar · {object:177794} Strange Lockbox · {area:382} Sludge Fen
-	["Take {npc:11798}'s flight to {area:1638} and fly on to {area:1637}. The {object:177794} lies underwater in the {area:382} pond, a short walk out of {area:1637}'s west gate, in front of a wooden wall. The Venture Co. there are quick to join a fight: come in from the west to avoid most of them."] = "",
+	["Take {npc:11798}'s flight to {area:1638} and fly on to {area:1637}. The {object:177794} lies underwater in the {area:382} pond, a short walk out of {area:1637}'s west gate, in front of a wooden wall. The Venture Co. there are quick to join a fight: come in from the west to avoid most of them."] = "乘坐{npc:11798}的航班前往{area:1638}，再飛往{area:1637}。從{area:1637}西門步行一小段路即可到達{area:382}，{object:177794}就在池塘水下的一面木牆前。那裡的風險投資公司成員很容易加入戰鬥，從西面接近可避開大部分敵人。",
 	-- {item:15883} Half Pendant of Aquatic Agility · {object:177794} Strange Lockbox
 	["{item:15883}, from the {object:177794}"] = "{item:15883}，來自{object:177794}",
 
@@ -72,17 +72,19 @@ return {
 
 	-- Step 13: Half Pendant of Aquatic Endurance
 	-- {object:177844} Strange Lockbox · {area:228} Sepulcher · {spell:18960} Teleport: Moonglade
-	["The {object:177844} lies at the bottom of very deep water off the coast north-west of the {area:228}, beside an air fissure where you can breathe: watch your breath on the way down. Then {spell:18960} takes you straight back."] = "",
+	["The {object:177844} lies at the bottom of very deep water off the coast north-west of the {area:228}, beside an air fissure where you can breathe: watch your breath on the way down. Then {spell:18960} takes you straight back."] = "{object:177844}在{area:228}西北海岸外的深水底部，旁邊有可供呼吸的氣泡裂隙，下潛時注意呼吸條。拿到後用{spell:18960}直接返回。",
 	-- {item:15882} Half Pendant of Aquatic Endurance · {object:177844} Strange Lockbox
 	["{item:15882}, from the {object:177844}"] = "{item:15882}，來自{object:177844}",
 
 	-- Step 14: Pendant of the Sea Lion
-	-- {spell:18960} Teleport: Moonglade · {area:2362} Shrine of Remulos · {item:15883} Half Pendant of Aquatic Agility · {zone:1450} Moonglade · {npc:11802} Dendrite Starblaze · {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff
-	["Cast {spell:18960}. With both halves in your bags, stand by the {area:2362} on the north-west shore and use the {item:15883} to join them, then cast {spell:18960} again (it works inside {zone:1450}) to land by {npc:11802}. He stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:11798} flies druids to {area:1638}."] = "施放{spell:18960}。把兩半都放在揹包裡，站在西北岸的{area:2362}旁，使用{item:15883}把它們拼合，然後再次施放{spell:18960}（在{zone:1450}內有效）降落到{npc:11802}身旁。他在自己那棟樓的樓上：從裡面上樓，箭頭分不清樓層。{npc:11798}會把德魯伊送到{area:1638}。",
+	-- {spell:18960} Teleport: Moonglade · {zone:1450} Moonglade · {npc:11802} Dendrite Starblaze · {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff
+	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11798} flies druids to {area:1638}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Cast {spell:18960}. Join the two halves into the {item:15885} near the {area:2362}, on the north-west shore of the lake, then see {npc:11802} in {area:2361}. Fly to {area:702} afterwards."] = "施放{spell:18960}。在湖的西北岸、{area:2362}附近把兩半組合成{item:15885}，然後去{area:2361}找{npc:11802}。之後飛往{area:702}。",
 	-- ["Cast {spell:18960}. Join the two halves into the {item:15885} near the {area:2362}, on the north-west shore of the lake, then see {npc:11802} in {area:2361}. {npc:11798} flies druids to {area:1638}."] = "施放{spell:18960}。在湖的西北岸、{area:2362}附近把兩半組合成{item:15885}，然後去{area:2361}找{npc:11802}。{npc:11798}會載德魯伊飛往{area:1638}。",
+	-- ["Cast {spell:18960}. With both halves in your bags, stand by the {area:2362} on the north-west shore and use the {item:15883} to join them, then cast {spell:18960} again (it works inside {zone:1450}) to land by {npc:11802}. He stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Afterwards {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "施放{spell:18960}。把兩半都放在揹包裡，站在西北岸的{area:2362}旁，使用{item:15883}把它們拼合，然後再次施放{spell:18960}（在{zone:1450}內有效）降落到{npc:11802}身旁。他在自己那棟樓的樓上：從裡面上樓，箭頭分不清樓層。之後，{area:2361}中央的{npc:11800}會把德魯伊直接送到{area:702}。",
+	-- ["Cast {spell:18960}. With both halves in your bags, stand by the {area:2362} on the north-west shore and use the {item:15883} to join them, then cast {spell:18960} again (it works inside {zone:1450}) to land by {npc:11802}. He stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:11798} flies druids to {area:1638}."] = "施放{spell:18960}。把兩半都放在揹包裡，站在西北岸的{area:2362}旁，使用{item:15883}把它們拼合，然後再次施放{spell:18960}（在{zone:1450}內有效）降落到{npc:11802}身旁。他在自己那棟樓的樓上：從裡面上樓，箭頭分不清樓層。{npc:11798}會把德魯伊送到{area:1638}。",
 	-- ["Cast {spell:18960}. {npc:11802} is in {area:2361}. Shrine Baubles lie in the containers on the floor of {area:656}, below {area:2361}: take one to the {area:2362} on the north-west shore, use it there and speak to {npc:11799}."] = "施放{spell:18960}。{npc:11802}在{area:2361}。神殿靈珠在{area:2361}下方{area:656}湖底的容器裡：拿一個到西北岸的{area:2362}，在那裡使用它，然後與{npc:11799}交談。",
 	-- ["Cast {spell:18960}. {npc:11802} is in {area:2361}. The Shrine Baubles lie on the bed of {area:656} and fade within minutes: swim one straight to the {area:2362} on the north-west shore, use it there and speak to {npc:11799}."] = "施放{spell:18960}。{npc:11802}在{area:2361}。神殿靈珠躺在{area:656}的湖底，幾分鐘內就會消失：拿到一個後直接游到西北岸的{area:2362}，在那裡使用它，然後與{npc:11799}交談。",
 	-- ["Fly from {area:2361} to {area:442}. The {object:177792} lies under the water off the north coast, west of the {area:443}."] = "從{area:2361}飛往{area:442}。{object:177792}在北岸外的水下，{area:443}西邊。",

@@ -88,12 +88,14 @@ next forever/horde/30-40/03-stranglethorn-vale
 # ---------------------------------------------------------------- Orgrimmar
 
 step Zeppelin to Orgrimmar
+  skipto freewind-post when !onquest 96,1146,1150
   when !zone "Durotar"
   when !zone "Orgrimmar"
   zone Tirisfal Glades
   goto 60.7,58.8 "Zeppelin to Orgrimmar"
 
 step Alliance Relations
+  skipto freewind-post when !onquest 96,1146,1150
   when level>=30
   zone Orgrimmar
   tip The zeppelin lands at the tower outside Orgrimmar's main gate. Craven Drok walks the Drag: if he isn't at the arrow, look along its streets to the south-west. Keldran stands in the Valley of Spirits on the west side of the city.
@@ -102,18 +104,21 @@ step Alliance Relations
   accept 1432                         -- for Takata Steelblade in Desolace, later in this guide
 
 step Orgrimmar trainers
+  skipto freewind-post when !onquest 96,1146,1150
   only Hunter,Shaman
   zone Orgrimmar
   tip Train while you are in the city.
   train class
 
 step Searn Firewarder
+  skipto freewind-post when !onquest 96,1146,1150
   only Shaman
   zone Orgrimmar
   tip Searn Firewarder stands in the Valley of Wisdom.
   accept 1531                         -- Searn Firewarder: for Prate Cloudseer by Freewind Post, later in this guide
 
 step Fly to the Crossroads
+  skipto freewind-post when !onquest 96,1146,1150
   when !turnedin 1145
   when !onquest 1145
   zone Orgrimmar
@@ -123,6 +128,7 @@ step Fly to the Crossroads
   zone The Barrens
 
 step Korran
+  skipto freewind-post when !onquest 96,1146,1150
   when !turnedin 1145
   zone The Barrens
   tip Korran stands beside the Crossroads flight master.
@@ -143,10 +149,12 @@ step Belgrom Rockmaul
   accept 1146                         -- for Moktar Krin in the Shimmering Flats, later in this guide
 
 step Orgrimmar flight master
+  skipto freewind-post when !onquest 96,1146,1150
   zone Orgrimmar
   goto 45.3,63.7 "Orgrimmar flight master"
 
 step Thunder Bluff
+  skipto freewind-post when !onquest 96,1146,1150
   only Druid
   zone Thunder Bluff
   tip Fly from Orgrimmar to Thunder Bluff and train with Turak Runetotem on Elder Rise; fly on to Freewind Post from there.
@@ -154,6 +162,7 @@ step Thunder Bluff
   train class
 
 step Islen Waterseer
+  skipto freewind-post when !onquest 96,1146,1150
   only Shaman
   zone The Barrens
   tip Fly from Orgrimmar to Ratchet. Islen Waterseer camps on the coast a short walk south of the town; fly on to Freewind Post from Ratchet.
@@ -161,6 +170,7 @@ step Islen Waterseer
   turnin 96                           -- Islen Waterseer: Healing Stream Totem and your Water Totem
 
 step Fly to Freewind Post
+  skipto freewind-post when !onquest 96,1146,1150
   only Druid
   zone Thunder Bluff
   goto 46.7,49.9 "Thunder Bluff flight master"
@@ -168,6 +178,7 @@ step Fly to Freewind Post
   zone Thousand Needles
 
 step Fly to Freewind Post
+  skipto freewind-post when !onquest 96,1146,1150
   only Shaman
   zone The Barrens
   goto 63.1,37.1 "Ratchet flight master"
@@ -175,6 +186,7 @@ step Fly to Freewind Post
   zone Thousand Needles
 
 step Fly to Freewind Post
+  skipto freewind-post when !onquest 96,1146,1150
   only Warrior,Hunter,Rogue,Priest,Paladin,Mage,Warlock
   zone Orgrimmar
   fly "Freewind Post"
@@ -183,6 +195,7 @@ step Fly to Freewind Post
 # ---------------------------------------------------------------- Freewind Post
 
 step Prate Cloudseer
+  label freewind-post
   only Shaman
   zone Thousand Needles
   tip Prate Cloudseer hides in a small cave in the canyon wall north-east of the post, on the way east.
@@ -248,6 +261,13 @@ step Moktar Krin
   turnin 1146                         -- Moktar Krin
   accept 1147
 
+step Moktar Krin
+  when turnedin 1146
+  when available 1147
+  zone Thousand Needles
+  tip The Swarm Grows' second part is already handed in: take the third part from Moktar Krin, on the north-western edge of the salt flats.
+  accept 1147
+
 step Mirage Raceway
   zone Thousand Needles
   tip The goblins and gnomes of the Mirage Raceway are neutral and give quests to both factions.
@@ -295,6 +315,7 @@ step The southern flats
 
 step The Rustmaul Dig Site
   zone Thousand Needles
+  when onquest 1147
   tip West of them the silithid swarm the dig site. Searchers and Hive Drones walk among the mounds; the Invaders (34-35) stay inside the hive cave. The first silithid you kill drops a Cracked Silithid Carapace: open it.
   tip Careful: Hive Drones call for help when they fall to 20% health, and the Silithid Ravager (37, rare) walks the dig: take the Searchers and Drones (32-34) outside first, then pull the Invaders (34-35) one at a time from the cave mouth.
   kill 4130 quest 1147.1 @69.8,83.3 map 1441
@@ -381,7 +402,8 @@ step Ethel Rethor
 
 step Thunder Axe Fortress
   zone Desolace
-  tip Head east to Thunder Axe Fortress. Beat a Burning Blade cultist down, then use the Burning Gem on it before it dies to fill one Infused Burning Gem. The Burning Blade Seer stands on the fortress's top floor with the Sceptre. The cultists also drop a Flayed Demon Skin now and then (1-5%); if one drops, read it. Leave the red Hand of Iruxos Crystal for now: its Demon Spirit is 37, and the second Desolace visit comes back for it.
+  tip Thunder Axe Fortress is to the east. The Burning Gem fills one Infused Burning Gem from a Burning Blade cultist brought low before it dies. The Burning Blade Seer stands on the fortress's top floor with the Sceptre. The cultists also drop a Flayed Demon Skin now and then (1-5%), which starts a quest. The red Hand of Iruxos Crystal waits: its Demon Spirit is 37, and the second Desolace visit comes back for it.
+  use 6436 quest 1435.1 @55.0,26.5
   collect 6435 quest 1435 @55.0,26.5
   collect 15750 quest 5741 @55.2,30.1 -- On the top floor
   collect 20310 x1 optional
@@ -461,7 +483,7 @@ step Ethel Rethor
 
 step Rackmore's Log
   zone Desolace
-  tip Rackmore's Log lies on the ground just south-west of Azore's tower, on the way down to the shore: read it. Its two keys drop only while you have the quest.
+  tip Rackmore's Log lies on the ground just south-west of Azore's tower, on the way down to the shore, and its two keys drop only while its quest is in the log.
   accept 6161 object 177787           -- Rackmore's Log
 
 step Clam beds

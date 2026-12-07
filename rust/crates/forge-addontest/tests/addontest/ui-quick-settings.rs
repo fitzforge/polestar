@@ -43,7 +43,7 @@ fn the_menu_s_entry_before_options_opens_the_popover_by_the_button_with_the_mid_
 		local built = PolestarQuickSettings ~= nil
 		GF.menuButton:Click()
 		local items, first = menuItems(), nil
-		for i, t in ipairs(items) do if t == "Options" then first = items[i - 1] end end
+		for i, t in ipairs(items) do if t == "Settings" then first = items[i - 1] end end
 		W.HideMenu()
 		menuPick("Quick settings")
 		local P = PolestarQuickSettings
@@ -62,9 +62,9 @@ fn the_menu_s_entry_before_options_opens_the_popover_by_the_button_with_the_mid_
 	assert_eq!(out["anchored"], true, "it opens by the menu button");
 	assert_eq!(out["relPoint"], "BOTTOMRIGHT");
 	assert_eq!(out["width"], 280);
-	assert_eq!(out["keys"], json!(["ui.locked", "ui.opacity", "nav.arrow", "behavior.autoAccept", "behavior.autoTurnin", "nav.routeLines"]));
+	assert_eq!(out["keys"], json!(["ui.locked", "ui.opacity", "nav.arrow", "behavior.autoAccept", "behavior.autoTurnin", "ui.compactParty", "nav.routeLines"]));
 	assert_eq!(out["rowH"], 32);
-	assert_eq!(out["labels"], json!(["Lock window", "Opacity", "Auto turn-in"]));
+	assert_eq!(out["labels"], json!(["Lock window", "Opacity", "Auto turn-in guide quests"]));
 	assert_eq!(out["all"], "All settings\u{2026}");
 }
 

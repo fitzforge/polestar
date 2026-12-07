@@ -26,6 +26,21 @@ fn learn_with(sessions: &[String], quests: &str, corrections: &str, verdicts: &V
 /// `learn_with` where `scope` is the Forever-new quests, `all_spots` learns every quest's objective spots and `eg`
 /// are EG Link's objective positions.
 fn learn_in(sessions: &[String], quests: &str, corrections: &str, verdicts: &Verdicts, scope: &dyn Fn(i64) -> bool, all_spots: bool, eg: Option<&[crate::players::EgTick]>) -> (Output, V) {
+	learn_over(sessions, quests, corrections, verdicts, scope, all_spots, eg, None)
+}
+
+/// `learn_in` with the snapshot `previous` (the last quests.json) given.
+#[allow(clippy::too_many_arguments)]
+fn learn_over(
+	sessions: &[String],
+	quests: &str,
+	corrections: &str,
+	verdicts: &Verdicts,
+	scope: &dyn Fn(i64) -> bool,
+	all_spots: bool,
+	eg: Option<&[crate::players::EgTick]>,
+	previous: Option<&V>,
+) -> (Output, V) {
 	let cfg = Config { exclude: FxHashSet::default(), min_build: None, establish: OPEN, min_voters: 3 };
 	let mut frames = FxHashMap::default();
 	frames.insert(1426, (1000.0, 1000.0));
@@ -46,7 +61,7 @@ fn learn_in(sessions: &[String], quests: &str, corrections: &str, verdicts: &Ver
 	for (i, s) in sessions.iter().enumerate() {
 		l.add(&format!("s{i}.json"), s);
 	}
-	let out = l.finish(&data, (None, 0, 0), None);
+	let out = l.finish(&data, (None, 0, 0), previous);
 	let q = parse_json(&out.quests).unwrap();
 	(out, q)
 }
@@ -111,6 +126,27 @@ fn offered_without_it_contradicts_and_the_two_thirds_rule_decides() {
 	assert_eq!(q.get("900").get("notPre").at(0).get("status").as_str(), Some("trusted"));
 	let q = learn(&s[..2], &quests(r#","preAll":[800]"#));
 	assert_eq!(q.get("900").get("notPre").at(0).get("status").as_str(), Some("gap"), "two players don't override our data");
+}
+
+// #3359: a learn run on the data a build made with the last snapshot's notPre applied (800 no longer 900's
+// prerequisite) keeps the fact, judged again on the recordings; a correction setting the prerequisites wins.
+#[test]
+fn a_learn_over_data_the_build_corrected_keeps_the_not_pre_facts_it_applied() {
+	let s: Vec<String> = ["c1", "c2", "c3"].iter().map(|c| session(c, &format!("{c}x"), &[r#"{"t":0,"e":"session","lvl":5}"#.into(), window(110.0, "900", ""), turnin(500.0, 800)])).collect();
+	let first = learn(&s, &quests(r#","preAll":[800]"#));
+	assert_eq!(first.get("900").get("notPre").at(0).get("value").num(), 800.0);
+	let open = |_q: i64| true;
+	let over = |corrections: &str| learn_over(&s, &quests(r#","pre":[],"preAll":[]"#), corrections, &Verdicts::default(), &open, false, None, Some(&first)).1;
+	let again = over("{}");
+	assert_eq!(again.get("900").get("notPre").at(0).get("value").num(), 800.0, "{}", again.get("900"));
+	assert_eq!(again.get("900").get("notPre").at(0).get("status").as_str(), Some("trusted"));
+	assert!(learn_over(&s, &quests(r#","pre":[],"preAll":[]"#), "{}", &Verdicts::default(), &open, false, None, None).1.get("900").get("notPre").is_undef(), "without the snapshot: the bug's drop");
+	assert!(over(r#"{"quests":{"900":{"set":{"pre":[]}}}}"#).get("900").get("notPre").is_undef(), "a correction's prerequisites stand");
+	// A prerequisite the recordings no longer contradict is not kept for the snapshot's sake.
+	let refused: Vec<String> = ["c1", "c2", "c3"].iter().map(|c| session(c, &format!("{c}x"), &unlock(10.0, &[]))).collect();
+	let judged = learn_over(&refused, &quests(r#","pre":[],"preAll":[]"#), "{}", &Verdicts::default(), &open, false, None, Some(&first)).1;
+	assert!(judged.get("900").get("notPre").is_undef(), "{}", judged.get("900"));
+	assert_eq!(pre_of(&judged), vec![(800.0, "trusted".into())]);
 }
 
 #[test]
@@ -331,18 +367,18 @@ fn the_codex_takes_recorded_prerequisites_and_objective_spots() {
 	let without = merge_codex(&inputs(Snapshot::default())).quests.get("900");
 	assert_eq!(stringify(&without.get("pre"), None), "[]");
 	assert!(without.get("objectives").at(0).get("map").is_undef());
-	let codex = merge_codex(&inputs(Snapshot { quests: snapshot.clone(), corrections: V::obj() })).quests.get("900");
+	let codex = merge_codex(&inputs(Snapshot { quests: snapshot.clone(), corrections: V::obj(), ..Default::default() })).quests.get("900");
 	assert_eq!(stringify(&codex.get("pre"), None), "[800]");
 	let o = codex.get("objectives").at(0);
 	assert_eq!((o.get("map").num(), o.get("x").num(), o.get("y").num(), o.get("provisional").truthy()), (1426.0, 61.0, 62.0, true));
 	// A correction's prerequisites stand.
 	let corrections = parse_json(r#"{"quests":{"900":{"set":{"pre":[]}}}}"#).unwrap();
-	let codex = merge_codex(&inputs(Snapshot { quests: snapshot.clone(), corrections })).quests.get("900");
+	let codex = merge_codex(&inputs(Snapshot { quests: snapshot.clone(), corrections, ..Default::default() })).quests.get("900");
 	assert_eq!(stringify(&codex.get("pre"), None), "[]");
 	// A correction that sets the objectives (their kinds and ids, as Riverglades' kill credits) gives no place:
 	// the recorded spot still places the line (Krol'dok Stronghold's Sickening Lights had no place at all).
 	let corrections = parse_json(r#"{"quests":{"900":{"set":{"objectives":[{"type":"kill","id":272603,"count":5,"text":"[DNT] Kill Credit"}]}}}}"#).unwrap();
-	let codex = merge_codex(&inputs(Snapshot { quests: snapshot, corrections })).quests.get("900");
+	let codex = merge_codex(&inputs(Snapshot { quests: snapshot, corrections, ..Default::default() })).quests.get("900");
 	let o = codex.get("objectives").at(0);
 	assert_eq!((o.get("map").num(), o.get("x").num(), o.get("y").num()), (1426.0, 61.0, 62.0));
 }
@@ -363,4 +399,57 @@ fn clone_forever(f: &crate::codex::Forever) -> crate::codex::Forever {
 		spawnz: V::Null,
 		dungeons: V::Null,
 	}
+}
+
+/// An escort of quest 900 run from `on` to `off` (the client's `escort` events), then `end` ("complete",
+/// "fail" or none) at `off`.
+fn escort_run(on: f64, off: f64, end: Option<&str>) -> Vec<String> {
+	let mut ev = vec![format!(r#"{{"t":{on},"e":"escort","q":900,"on":true}}"#), format!(r#"{{"t":{off},"e":"escort","q":900,"on":false}}"#)];
+	if let Some(e) = end {
+		ev.push(format!(r#"{{"t":{},"e":"{e}","q":900}}"#, off + 1.0));
+	}
+	ev
+}
+
+// #3439: escorts.json says how long players' runs of an escort take (each player's median completed run, then the
+// median of those) and how often they fail (failed of the runs whose end is known); trusted from three counted
+// players with a completed run.
+#[test]
+fn escorts_say_the_median_time_of_a_completed_run_and_the_share_that_failed() {
+	let s = vec![
+		session("c1", "c1x", &[escort_run(10.0, 610.0, Some("complete")), escort_run(1000.0, 1100.0, Some("fail"))].concat()),
+		session("c2", "c2x", &escort_run(10.0, 730.0, Some("complete"))),
+		session("c3", "c3x", &[escort_run(10.0, 790.0, Some("complete")), escort_run(900.0, 950.0, None)].concat()),
+	];
+	let out = learn_with(&s, &quests(""), "{}", &Verdicts::default()).0;
+	let e = parse_json(&out.escorts).unwrap().get("900");
+	assert_eq!(e.get("seconds").num(), 720.0, "{}", out.escorts);
+	assert_eq!(e.get("failed").num(), 0.25, "1 of 4 runs whose end is known");
+	assert_eq!((e.get("runs").num(), e.get("voters").num(), e.get("counted").num()), (4.0, 3.0, 3.0));
+	assert_eq!(e.get("status").as_str(), Some("trusted"));
+	let two = learn_with(&s[..2], &quests(""), "{}", &Verdicts::default()).0;
+	assert_eq!(parse_json(&two.escorts).unwrap().get("900").get("status").as_str(), Some("gap"), "two players: not trusted");
+}
+
+// seen.json: a quest is seen on Forever once three counted players were offered it (a giver's window listed it, or
+// they accepted it), or one vouched player was; fewer make a gap; counts only, with what they were made from.
+#[test]
+fn seen_says_which_quests_three_counted_players_were_offered_or_accepted() {
+	let offer = r#"{"t":10,"e":"offer","npc":50,"available":[900]}"#.to_string();
+	let accept = r#"{"t":20,"e":"accept","q":800,"npc":51}"#.to_string();
+	let s = vec![session("c1", "c1x", &[offer.clone(), accept.clone()]), session("c2", "c2x", std::slice::from_ref(&offer)), session("c3", "c3x", &[offer.clone(), offer.clone()])];
+	let out = learn_with(&s, &quests(""), "{}", &Verdicts::default()).0;
+	let seen = parse_json(&out.seen).unwrap();
+	let f = |q: &str| (seen.get(q).get("voters").num(), seen.get(q).get("counted").num(), seen.get(q).get("status").as_str().map(str::to_string));
+	assert_eq!(f("900"), (3.0, 3.0, Some("trusted".into())), "{}", out.seen);
+	assert_eq!(f("800"), (1.0, 1.0, Some("gap".into())), "one player accepted it");
+	assert_eq!((seen.get("meta").get("sessions").num(), seen.get("meta").get("minVoters").num()), (3.0, 3.0));
+	assert!(!out.seen.contains("c1x") && !out.seen.contains("\"c1\""), "no contributor or character: {}", out.seen);
+	// The maintainer's own recordings are vouched: one is enough.
+	let own = learn_with(&[session("local", "me", std::slice::from_ref(&offer))], &quests(""), "{}", &Verdicts::default()).0;
+	assert_eq!(parse_json(&own.seen).unwrap().get("900").get("status").as_str(), Some("trusted"));
+	// The Codex takes the trusted ones as `seen`, and drops `unseen` once any counted player was offered the quest.
+	let snap = |seen: &str| Snapshot { seen: parse_json(seen).unwrap(), ..Default::default() };
+	let s = snap(&out.seen);
+	assert_eq!((s.seen("900"), s.seen("800"), s.seen("700")), (Some(true), Some(false), None));
 }

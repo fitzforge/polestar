@@ -79,7 +79,10 @@ next forever/horde/05-stonetalon-mountains
 #
 # Group quests: WANTED: Bruuz (92706, `when group 92706`, #639) and Gerenzo's Orders (1090, `when group 1090`,
 # #1370: Piznik's five-minute defence in the Windshear Mine, quest level 22, lost solo at 23 and 25 in players'
-# recordings). Owatanka (884), Lakota'mani (883)
+# recordings). Supplies for the Crossroads (5041) and The Disruption Ends (872), Thork's crates and Kreenig
+# Snarlsnout, are group choices too (`when group`): both stand among the Razormane camp's Flesheaters and
+# Berserkers (18-19, elite), and 5 of 19 recorded 0.4.x players who did The Disruption Ends died in the camp.
+# Disrupt the Attacks (871, the camp's western half) stays solo with its tip. Owatanka (884), Lakota'mani (883)
 # and the Rogue's Mission: Possible But Not Probable (2478, Gallywix is elite) are optional.
 #
 # Wailing Caverns (`when dungeon "Wailing Caverns"`, dungeons in the route): for a character who
@@ -136,11 +139,22 @@ step Razor Hill
   zone Durotar
   tip Leave Orgrimmar by the main gate and follow the road south through Durotar. Before it turns west to the Southfury River bridge, step east into Razor Hill: Takrin Pathseeker stands on the west side of town, Orgnil Soulscar in the middle.
   accept 840 only Tauren,Undead,Skyborne -- Takrin Pathseeker: Kargal Battlescar at Far Watch Post, on the way
+
+step Orgnil Soulscar
+  zone Durotar
+  when complete 99051
+  tip Orgnil Soulscar stands in the middle of Razor Hill.
   turnin 99051 only Orc,Troll         -- Orgnil Soulscar: Threat from Below, from Durotar's naga beach
 
 step The Barrens
   zone The Barrens
   goto 62.3,19.4 "Far Watch Post"
+
+step Uzzek
+  zone The Barrens
+  when complete 1498
+  tip Uzzek stands at Far Watch Post with Kargal Battlescar and Ak'Zeloth.
+  turnin 1498 only Orc,Troll,Warrior  -- Uzzek
 
 step Far Watch Post
   zone The Barrens
@@ -148,15 +162,21 @@ step Far Watch Post
   turnin 840                          -- Kargal Battlescar
   accept 842
   turnin 809 only Orc,Troll           -- Ak'Zeloth, beside Kargal: from Neeru Fireblade in Orgrimmar
-  turnin 1498 only Orc,Troll,Warrior  -- Uzzek
   accept 1502 only Orc,Troll,Warrior
 
 step Far Watch Post
   only Tauren,Warrior
-  when onquest 1498
+  when complete 1498
   zone The Barrens
   tip Leave Orgrimmar by the main gate and follow the road south through Durotar, then west over the Southfury River bridge: Uzzek stands at Far Watch Post just above it, on the road to the Crossroads.
   turnin 1498                         -- Uzzek
+
+step Far Watch Post
+  only Tauren,Warrior
+  when turnedin 1498
+  when available 1502
+  zone The Barrens
+  tip Uzzek stands at Far Watch Post, just above the Southfury River bridge.
   accept 1502
 
 # ---------------------------------------------------------------- The Crossroads
@@ -173,9 +193,14 @@ step The Crossroads
   accept 848
   turnin 6365                         -- Devrak, on the tower
   getfp "Crossroads"
-  accept 5041                         -- Thork
-  accept 871
+  accept 871                          -- Thork
   accept 867                          -- Darsok Swiftdagger: the harpies come later, in the Dry Hills
+
+step Thork
+  only Orc,Troll
+  when group 5041
+  tip These are elite mobs: grouping up is encouraged, look for people to do it with. Thork's supply crates lie in the Razormane camp's north-east, among the Flesheaters and Berserkers (18-19, elite): it needs a group of 3. Skip it if you are alone.
+  accept 5041                         -- Thork, on the tower
 
 # ---------------------------------------------------------------- Razormane camp
 
@@ -196,11 +221,17 @@ step Razormane camp
 step Razormane camp: Thork's quilboar
   only Orc,Troll,Warrior,Shaman
   zone The Barrens
-  tip While you are in the camp: Thork's Water Seekers and Thornweavers in its western half, the Hunters in the middle, the supply crates at its eastern end.
+  tip While you are in the camp: Thork's Water Seekers and Thornweavers in its western half, the Hunters in the middle, and, if you took his supplies with a group, the supply crates at its eastern end.
   tip Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand in the camp's north-east, beside the supply crates: pull the quilboar away from them one at a time.
   kill 3267 quest 871.1
   kill 3268 quest 871.2
   kill 3265 quest 871.3
+
+step Thork's supply crates
+  only Orc,Troll,Warrior,Shaman
+  when group 5041
+  when onquest 5041
+  tip With your group: the supply crates sit at the camp's eastern end. Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand beside the crates.
   collect 12708 quest 5041.1 @58.8,25.8
 
 step Durotar
@@ -212,9 +243,10 @@ step Durotar
 step Telf Joolam
   only Orc,Troll,Tauren,Shaman
   zone Durotar
-  tip Back east over the bridge and up the trail to Telf's shrine again. Telf makes Fire Sapta from the tar and pouch. Use it by the brazier next to him to reveal the Minor Manifestation of Fire, kill it for the Glowing Ember, then place the ember in the brazier.
+  tip Telf's shrine is back east over the bridge and up the trail, and he makes Fire Sapta from the tar and pouch. The Sapta shows the Minor Manifestation of Fire by the brazier next to him, and its Glowing Ember goes into the brazier.
   turnin 1525
   accept 1526
+  use 6636 quest 1526.1 @38.5,58.9 map 1411
   collect 6655 quest 1526.1
   turnin 1526
   accept 1527
@@ -247,10 +279,14 @@ step The Crossroads
   accept 869                          -- Gazrog
   getfp "Crossroads"
   turnin 98024 only Skyborne          -- Thork, at the top of the tower
-  accept 5041
   accept 871                          -- Thork
   accept 867                          -- Darsok Swiftdagger: the harpies come later, in the Dry Hills
   accept 870                          -- Tonga Runetotem
+
+step Thork
+  when group 5041
+  tip These are elite mobs: grouping up is encouraged, look for people to do it with. Thork's supply crates lie in the Razormane camp's north-east, among the Flesheaters and Berserkers (18-19, elite): it needs a group of 3. Skip it if you are alone.
+  accept 5041                         -- Thork, on the tower
 
 step Raptor Heads as you go
   along until q869
@@ -267,13 +303,18 @@ step Plainstrider Beaks as you go
 # ---------------------------------------------------------------- East: the Razormane and Far Watch
 
 step Razormane camp
-  tip In the camp, Water Seekers and Thornweavers hold the western half, Hunters the middle; the supply crates sit at its eastern end.
+  tip In the camp, Water Seekers and Thornweavers hold the western half, Hunters the middle; the supply crates (with a group only) sit at its eastern end.
   tip Plainstriders here count toward the beaks.
   tip Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand in the camp's north-east, beside the supply crates: pull the quilboar away from them one at a time.
   kill 3267 quest 871.1
   kill 3268 quest 871.2
-  collect 12708 quest 5041.1 @58.8,25.8
   kill 3265 quest 871.3
+
+step Thork's supply crates
+  when group 5041
+  when onquest 5041
+  tip With your group: the supply crates sit at the camp's eastern end. Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand beside the crates.
+  collect 12708 quest 5041.1 @58.8,25.8
 
 step Finish the Plainstrider Beaks
   when !has 5087 x7
@@ -285,8 +326,15 @@ step The Crossroads
   turnin 844                          -- Sergra Darkthorn
   accept 845
   turnin 871                          -- Thork
-  turnin 5041
-  accept 872
+
+step Thork
+  when group 5041
+  turnin 5041                          -- Thork
+
+step Thork
+  when group 872
+  tip These are elite mobs: grouping up is encouraged, look for people to do it with. Kreenig Snarlsnout and the Geomancers and Defenders of The Disruption Ends stand in the camp's eastern half, among the Flesheaters and Berserkers (18-19, elite): it needs a group of 3. Skip it if you are alone.
+  accept 872                          -- Thork
 
 step The Zhevra
   tip Zhevra Runners graze along the road east toward Ratchet: take their hooves on the way out.
@@ -345,6 +393,7 @@ step Regthar Deathgate
 step The Barrens: kill these as you meet them
   zone The Barrens
   tip The pools lie just north of Regthar. Walk into the water to explore them; the Laden Mushrooms for Helbrim grow around them. Kill every Kolkar you pass for bracers. Barak Kodobane stands in the Kolkar camp west of the pools.
+  tip Careful: the Kolkar stand in packs around their camp west of the pools, and the Stormers cast from range: pull them one at a time from the edge. When anyone starts Regthar's Counterattack!, Kolkar Invaders (16-17) and Warlord Krom'zar (20, elite) charge his watch post: keep away from it until the attack is over.
   collect 5030 quest 855.1
   complete 870 @45.3,22.8
   collect 5012 quest 848.1
@@ -378,6 +427,7 @@ step Samophlange
 # ---------------------------------------------------------------- North-east loop
 
 step The Disruption Ends
+  when group 872
   tip Back to the Razormane camp. Geomancers and Defenders hold its eastern half; Kreenig Snarlsnout walks among them. Careful: Razormane Flesheaters and Berserkers (18-19) are elites in the camp's north-east, near Kreenig and the supply crates, and Chol'aruk (20, elite) lies in the cave under Thorn Hill beside them: pull Kreenig and the quilboar away from them one at a time, and leave the cave alone unless you are in a group.
   kill 3266 quest 872.2
   kill 3269 quest 872.1
@@ -394,13 +444,16 @@ step The Crossroads
   turnin 903                          -- Sergra Darkthorn
   accept 881
   turnin 848                          -- Apothecary Helbrim
-  turnin 872                          -- Thork
   turnin 867                          -- Darsok Swiftdagger
   accept 875
   accept 4921                         -- Mankrik: his wife lies at the north edge of the Bristleback camps, later
   accept 899                          -- Mankrik
   turnin 870                          -- Tonga Runetotem
   accept 877                          -- Tonga Runetotem: the bubbling fissure at the Stagnant Oasis, on the Verog pass
+
+step Thork
+  when group 872
+  turnin 872                          -- Thork
 
 step Gur'ak
   when group 97003
@@ -442,8 +495,8 @@ step Echeyakee
 
 step Finish the Raptor Heads
   when !has 5062 x12
-  tip Still short of twelve? Sunscale Lashtails and Screechers roam the plains north-east of the Crossroads, on the way back south from Echeyakee's lair.
-  collect 5062 quest 869.1 @55.0,23.5 map 1413 era
+  tip Still short of twelve? Sunscale Screechers are thickest on the open plains just north of Echeyakee's lair: finish there, then head back south-west to the Crossroads, keeping west of the Razormane camp.
+  collect 5062 quest 869.1 @56.5,13.5 map 1413 era
 
 step The Crossroads
   label q869
@@ -536,9 +589,13 @@ step Ratchet
 
 # ---------------------------------------------------------------- South-west: the Raptor Grounds, then the beach
 step Raptor nests
-  tip South-west from Ratchet across the plains to the Raptor Grounds: the three nests sit together south-west of the oasis, and Sunscale Scytheclaws guard them. Each nest needs a Sunscale Feather: kill Sunscale raptors (most drop one) until you have three, then use a feather at each nest.
+  tip Sunscale Scytheclaws guard the three nests. Most Sunscale raptors drop a Sunscale Feather, and each nest takes one.
+  collect 5165 x3
+  use 5165 quest 905.1 @52.6,46.1 map 1413
   interact 6907 quest 905.1
+  use 5165 quest 905.2 @52.0,46.5 map 1413
   interact 6908 quest 905.2
+  use 5165 quest 905.3 @52.5,46.6 map 1413
   interact 6906 quest 905.3
 
 step Raptor Grounds: kill these as you meet them
@@ -582,7 +639,8 @@ step The Crossroads
 
 step Dreadmist Peak
   only Tauren,Skyborne,Druid
-  tip Head north from the Crossroads to Dreadmist Peak and fill the Empty Dreadmist Peak Sampler at the Dreadmist Peak Pool, then back to Tonga Runetotem in the Crossroads. No Herbalism? Hula'mahi beside him sells Earthroot, three at a time until he restocks.
+  tip Hula'mahi beside Tonga Runetotem sells Earthroot, three at a time until he restocks.
+  use 15842 quest 6127.1 @48.4,18.9 only Tauren,Skyborne
   collect 15843 quest 6127.1 @48.4,18.9 only Tauren,Skyborne -- Filled Dreadmist Peak Sampler
   turnin 6127 only Tauren,Skyborne -- Tonga Runetotem
   accept 6128 only Tauren,Skyborne
@@ -667,9 +725,11 @@ step the Crossroads
 
 step Verog the Dervish
   zone The Barrens
-  tip Verog doesn't wander on his own: he comes out when you kill the Kolkar centaurs at the Stagnant Oasis, south-east of the Crossroads. Keep killing them around the oasis until he appears. Test Tonga's seeds at the bubbling fissure on the oasis' east bank while you are there.
+  tip Verog doesn't wander on his own: he comes out when you kill the Kolkar centaurs at the Stagnant Oasis.
   collect 5023 quest 851.1
+  use 5068 quest 877.1 @55.6,42.8
   interact 3737 quest 877.1           -- Underwater
+  use 15826 quest 6129.1 @56.9,39.0 map 1413 only Tauren,Skyborne,Druid
   kill 12296 quest 6129.1 "Cure Sickly Gazelle" only Tauren,Skyborne,Druid -- Sickly Gazelle: use the Curative Animal Salve on them; they roam the plains all around the Crossroads
 
 step Bristleback camps
@@ -1057,9 +1117,10 @@ step Cry of the Thunderhawk
 step Brine
   only Shaman
   zone The Barrens
-  tip Brine's hut stands on the ridge above the quilboar watering hole, south of Camp Taurajo: fill the Empty Brown Waterskin at the watering hole below it.
+  tip Brine's hut is on the ridge above the quilboar watering hole, south of Camp Taurajo.
   turnin 1530                         -- Brine
   accept 1535
+  use 7766 quest 1535.1 @44.3,76.8
   collect 7769 quest 1535.1 @44.3,76.8 -- Fill the Empty Brown Waterskin at the quilboar watering hole
   turnin 1535
   accept 1536                         -- Keep it: the Spring Well is beside Tarren Mill, on the Hillsbrad guide

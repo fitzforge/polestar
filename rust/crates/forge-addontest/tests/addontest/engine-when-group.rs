@@ -237,6 +237,17 @@ fn skip_passes_the_step_and_its_turn_in_goes_with_it_do_keeps_the_quest_on_the_r
 	assert_eq!(done[0], json!({ "at": 1, "s1": "current", "q": false }));
 }
 
+// "do" is never final: while the route is at the quest's step, Engine.GroupDoing names it, for the banner's
+// "No group? Skip it"; skipped, the route goes on without it.
+#[test]
+fn a_do_answer_names_the_quest_at_its_step_and_a_later_skip_passes_it() {
+	let out =
+		run(opts(r#"emit(E.GroupDoing() or false); E.AnswerGroup(7, "do"); flush(); emit({ E.GroupDoing() }); E.AnswerGroup(7, "skip"); flush(); emit({ at = at(), q = E.GroupDoing() or false })"#));
+	assert_eq!(out[0], json!(false), "unanswered: asked, not doing");
+	assert_eq!(out[1][0], json!(7));
+	assert_eq!(out[2], json!({ "at": 3, "q": false }));
+}
+
 #[test]
 fn the_answer_is_kept_per_character_and_asked_for_no_more() {
 	let out = run(Opts { saved: json!({ "schema": 1, "guide": "test/group", "groupQuests": { "7": "skip" } }), ..opts("emit({ at = at(), q = E.GroupQuestion() or false })") });
@@ -276,7 +287,7 @@ fn a_group_quest_the_answer_skips_is_said_when_the_route_passes_its_steps_once_a
 	let all = run(Opts { guide: LATER_GUIDE, db: r#"PolestarDB = { schema = 1, settings = { behavior = { groupQuests = "skip" } } }; "#, ..opts(HAND_IN_783) });
 	assert_eq!(
 		all[0],
-		json!({ "before": 1, "at": 4, "events": [{ "from": 2, "to": 4, "quests": ["7:group:Group quest: Options, Automation, Group quests skips them all"] }] }),
+		json!({ "before": 1, "at": 4, "events": [{ "from": 2, "to": 4, "quests": ["7:group:Group quest: Settings, Automation, Group quests skips them all"] }] }),
 		"its accept and turn-in steps pass with one notice"
 	);
 	// This one answered skip (Discovery, Group quests).

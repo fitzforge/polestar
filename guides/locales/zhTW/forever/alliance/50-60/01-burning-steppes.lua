@@ -6,6 +6,10 @@
 -- A token marked "no name in this language" would show in English: write that name in Chinese (traditional) words instead.
 -- The comments are rewritten by sync.
 return {
+	-- Guide
+	-- {area:3197} Chillwind Camp · {zone:1428} Burning Steppes · {zone:1419} Blasted Lands · {zone:1447} Azshara
+	["{area:3197} first, then the {zone:1428} and the {zone:1419}, then {zone:1447}."] = "先去{area:3197}，再去{zone:1428}和{zone:1419}，然後是{zone:1447}。",
+
 	-- Step 1: To Ironforge
 	-- {zone:1455} Ironforge
 	["To {zone:1455}"] = "前往{zone:1455}",
@@ -48,29 +52,29 @@ return {
 	-- {area:271} Southshore
 	["Fly to {area:271}"] = "飛往{area:271}",
 
-	-- Step 9: The Super Snapper FX
+	-- Step 10: The Super Snapper FX
 	-- {item:9328} Super Snapper FX · {zone:1425} Hinterlands · {area:307} Overlook Cliffs
 	["Gammerita need not die: target her and use the {item:9328}. She is a level 48 elite, so keep your distance.\nGammerita walks the {zone:1425} shore below the {area:307}, from the arrow south to about 75,66 and north to about 82,52: if she isn't at the arrow, follow the shore."] = "",
 	-- {item:9328} Super Snapper FX
 	["the {item:9328} on Gammerita: no kill"] = "",
 
-	-- Step 10: Fly to Southshore
+	-- Step 11: Fly to Southshore
 	-- {area:348} Aerie Peak
 	["{area:348} flight master"] = "{area:348}飛行管理員",
 
-	-- Step 11: Orphan Matron Aria
+	-- Step 12: Orphan Matron Aria
 	-- {area:271} Southshore · {area:279} Dalaran · {npc:34365} Orphan Matron Aria · {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep
 	["Ride north from {area:271} into Alterac and west to the walls of {area:279}: {npc:34365} stands outside them. Her quest goes to {npc:266524} in {area:1438}, where this guide flies later."] = "從{area:271}向北騎進奧特蘭克，再往西到{area:279}的城牆：{npc:34365}站在城牆外。她的任務要交給{area:1438}的{npc:266524}，本指南之後會飛到那裡。",
 
-	-- Step 12: Western Plaguelands
+	-- Step 13: Western Plaguelands
 	-- {area:271} Southshore · {area:3197} Chillwind Camp
 	["Ride north from {area:271} up the road through Alterac to {area:3197}."] = "從{area:271}沿路向北騎行，穿過奧特蘭克前往{area:3197}。",
 
-	-- Step 13: Chillwind Camp
+	-- Step 14: Chillwind Camp
 	-- {npc:10838} Commander Ashlam Valorfist
 	["{npc:10838} stands in the middle of the camp."] = "{npc:10838}站在營地中央。",
 
-	-- Step 14: Sorrow Hill: kill these as you meet them
+	-- Step 15: Sorrow Hill: kill these as you meet them
 	-- {area:197} Sorrow Hill
 	["{area:197}: kill these as you meet them"] = "{area:197}：遇到就殺",
 	-- {npc:10411} Eye of Naxxramas
@@ -78,83 +82,83 @@ return {
 	-- was: ["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones.\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髏撕掠者和流涎食屍鬼在營地北面的田野遊蕩；這裡的天災怪都會掉落天災石。\n注意：這些亡靈從很遠就能發現你，拉怪時附近的亡靈會加入戰鬥。\n注意：{npc:10411}（3個重生點，15分鐘重新出現）脫離戰鬥後會隱形，戰鬥一開始就會呼叫石翼石像鬼。"
 	["Skeletal Flayers and Slavering Ghouls (50) roam the fields north of the camp; all the Scourge here drop Scourgestones.\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "",
 
-	-- Step 15: Chillwind Camp
+	-- Step 16: Chillwind Camp
 	["Ride back south to the camp."] = "向南騎回營地。",
 	-- {area:199} Felstone Field · {zone:1422} Western Plaguelands
 	["keep it: the {area:199} cauldron waits for the {zone:1422} guide"] = "",
 
-	-- Step 16: Fly to Morgan's Vigil
+	-- Step 17: Fly to Morgan's Vigil
 	-- {area:2418} Morgan's Vigil
 	["Fly to {area:2418}"] = "飛往{area:2418}",
 	-- {area:3197} Chillwind Camp
 	["{area:3197} flight master"] = "{area:3197}飛行管理員",
 
-	-- Step 17: Fly to Lakeshire
+	-- Step 18: Fly to Lakeshire
 	-- {area:69} Lakeshire
 	["Fly to {area:69}"] = "飛往{area:69}",
 
-	-- Step 18: Morgan's Vigil flight master
+	-- Step 19: Morgan's Vigil flight master
 	-- {area:2418} Morgan's Vigil
 	["{area:2418} flight master"] = "{area:2418}飛行管理員",
 	-- {area:69} Lakeshire · {zone:1428} Burning Steppes · {area:2418} Morgan's Vigil
 	["Ride east out of {area:69} and up the pass into the {zone:1428}: {area:2418} stands at the top."] = "向東騎出{area:69}，沿山口上行進入{zone:1428}：{area:2418}就在頂端。",
 
-	-- Step 19: Morgan's Vigil
+	-- Step 20: Morgan's Vigil
 	-- {area:2418} Morgan's Vigil
 	["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge."] = "{area:2418}位於燃燒平原東南部，在從赤脊山上來那條山道的頂端。",
 
-	-- Step 20: Dreadmaul Rock
+	-- Step 21: Dreadmaul Rock
 	-- {area:249} Dreadmaul Rock · {npc:9602} Hahk'Zor · {npc:9604} Gorgon'och
 	-- plural, as words: Firegut Ogres = {npc:7033} Firegut Ogre · Escaped Core Hounds = {npc:227746} Escaped Core Hound
 	["The Firegut ogres hold the great rock north of the Vigil, with the Brutes on its east side.\nCareful: the Firegut Ogres are 50 and the Ogre Mages 51, but the Brutes on the rock's east side are 52: take the ogres on the near side first and pull the Brutes one at a time.\nCareful: Escaped Core Hounds (level 60) roam the Steppes, a few on the slopes west and south of {area:249}: pull the ogres on the rock itself and look around before each pull.\nCareful: the Firegut chiefs {npc:9602} and {npc:9604} (54) stand on the rock's east side among the Brutes: leave them be."] = "",
 	-- {npc:7034} Firegut Ogre Mage
 	["{npc:7034}, below ground"] = "{npc:7034}，地下",
 
-	-- Step 21: Morgan's Vigil
+	-- Step 22: Morgan's Vigil
 	-- {npc:9177} Oralius · {npc:9176} Gor'tesh · {area:254} Blackrock Mountain
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion
 	["{npc:9177}' next tasks ({npc:9176}, and fifty Blackrock Medallions) send you among the Blackrock orcs of 55-58 at the foot of {area:254}: skip them."] = "{npc:9177}的後續任務（{npc:9176}，以及五十個黑石獎章）會讓你深入{area:254}山腳下55-58級的黑石獸人之間：跳過它們。",
 
-	-- Step 22: Flame Crest
+	-- Step 23: Flame Crest
 	-- {area:251} Flame Crest
 	["Follow the road west, then climb north to the goblin camp on {area:251}."] = "沿著道路向西走，然後向北爬上{area:251}的哥布林營地。",
 
-	-- Step 23: Ruins of Thaurissan: kill these as you meet them
+	-- Step 24: Ruins of Thaurissan: kill these as you meet them
 	-- {area:250} Ruins of Thaurissan
 	["{area:250}: kill these as you meet them"] = "{area:250}：遇到就殺",
 	-- {item:12284} Draco-Incarcinatrix 900 · {npc:7047} Black Broodling · {area:251} Flame Crest · {npc:8981} Malfunctioning Reaver · {npc:7040} Black Dragonspawn
 	-- was: ["Use the {item:12284} on a {npc:7047} on the slopes east of {area:251} just before it dies, then loot the essence it leaves.\nCareful: a {npc:8981} (level 56, rare) walks the slopes by the broodlings, and the {npc:7040} and Wyrmkin around them are elite: use the Incarcinatrix on a broodling at the edge and look around before each pull."] = "在{area:251}東邊山坡上的{npc:7047}快死時對它使用{item:12284}，然後拾取它留下的精華。\n小心：一隻{npc:8981}（56級，稀有）在小龍附近的山坡上走動，周圍的{npc:7040}和龍人都是精英：對邊緣的小龍使用採集器，每次拉怪前先看看四周。"
 	["Use the {item:12284} on a {npc:7047} on the slopes east of {area:251} just before it dies, then loot the essence it leaves.\nCareful: a {npc:8981} (level 56, rare) walks the slopes by the broodlings, Volchan (60, a rare fire elemental) roams the hills east of {area:251}, and the {npc:7040} and Wyrmkin around them are elite: use the Incarcinatrix on a broodling at the edge and look around before each pull."] = "",
 
-	-- Step 24: Ruins of Thaurissan
+	-- Step 25: Ruins of Thaurissan
 	-- {area:250} Ruins of Thaurissan · {area:251} Flame Crest · {npc:8978} Thauris Balgarr · {object:147516} Dark Iron
 	-- plural, as words: War Reavers = {npc:7039} War Reaver · Thaurissan Firewalkers = {npc:7037} Thaurissan Firewalker
 	["The relics are the carved stones scattered through the {area:250} around {area:251}: click them until the information is recovered. Take the ones on the ruins' southern edge, nearest {area:251}.\nCareful: the ruins' War Reavers and Thaurissan Firewalkers are 53-55, and {npc:8978} (57) holds the {object:147516} camp south-west of {area:251}: take the relics at the edge of the ruins, pull one at a time, and keep away from the camp."] = "聖物是散落在{area:251}周圍{area:250}中的雕刻石塊：點擊它們直到取回資訊。拿遺跡南緣、最靠近{area:251}的那些。\n小心：遺跡的戰爭搶奪者和索瑞森馭火者是53-55級，{npc:8978}（57級）佔據{area:251}西南方的{object:147516}營地：在遺跡邊緣拿聖物，一次拉一隻，並遠離營地。",
 
-	-- Step 25: Flame Crest
+	-- Step 26: Flame Crest
 	-- {quest:4808} Felnok Steelspring · {area:2255} Everlook · {zone:1452} Winterspring
 	["Ends with {quest:4808} in {area:2255}, {zone:1452}: keep it"] = "在{zone:1452}的{area:2255}交給{quest:4808}：保留此任務",
 
-	-- Step 26: Cyrus Therepentous
+	-- Step 27: Cyrus Therepentous
 	-- {item:10569} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous
 	["Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "",
 	["Below ground"] = "地下",
 	-- {item:10575} Black Dragonflight Molt
 	["{item:10575}, from the hoard"] = "{item:10575}，從寶藏中取得",
 
-	-- Step 28: A Taste of Flame
+	-- Step 29: A Taste of Flame
 	-- {npc:9461} Frenzied Black Drake
 	-- was: ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:9461} is a level 54 elite: most classes solo it at level 56, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "這些是精英怪：建議組隊，找人一起做。{npc:9461}是54級精英：大多數職業在56級可以單挑，但你可能需要幫助。如果你獨自一人就跳過：路線會讓你把經驗刷回來。"
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:9461} is a level 54 elite: most classes solo it at level 56, but you may need help. Skip it if you are alone."] = "",
 
-	-- Step 30: Morgan's Vigil
+	-- Step 31: Morgan's Vigil
 	["Ride back east along the road to the Vigil."] = "沿著道路向東騎回摩根的崗哨。",
 
-	-- Step 31: Fly to Nethergarde Keep
+	-- Step 32: Fly to Nethergarde Keep
 	-- {area:1438} Nethergarde Keep
 	["Fly to {area:1438}"] = "飛往{area:1438}",
 
-	-- Step 32: Ambassador Ardalan
+	-- Step 33: Ambassador Ardalan
 	-- {area:1438} Nethergarde Keep
 	["Ardalan is inside {area:1438}."] = "阿達藍在{area:1438}裡面。",
 	-- {npc:266524} Lieutenant Connar · {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
@@ -166,36 +170,32 @@ return {
 	-- {npc:3546} Bernie Heisten · {quest:87295} Deflective Surface
 	["{npc:3546}: {quest:87295}, the scales come from the basilisks ahead"] = "{npc:3546}：{quest:87295}，鱗片來自前方的蜥蜴",
 
-	-- Step 33: Swamp of Sorrows
+	-- Step 34: Swamp of Sorrows
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:10996} Fallen Hero · {area:75} Stonard
 	["Ride north out of the {zone:1419} into the {zone:1435}: the {npc:10996} stands by the road from the {zone:1419}. Keep clear of {area:75}, the Horde town to the north-east."] = "向北騎出{zone:1419}進入{zone:1435}：{npc:10996}站在從{zone:1419}過來的道路旁。遠離東北方的部落城鎮{area:75}。",
 
-	-- Step 34: Fallen Hero of the Horde
+	-- Step 35: Fallen Hero of the Horde
 	["Listen to his tale, then ride back south to Kum'isha."] = "聽完他的故事，然後向南騎回庫米莎那裡。",
 
-	-- Step 35: Back to the Blasted Lands
+	-- Step 36: Back to the Blasted Lands
 	-- {zone:1419} Blasted Lands
 	["Back to the {zone:1419}"] = "回到{zone:1419}",
 
-	-- Step 36: Blasted Lands: kill these as you meet them
+	-- Step 37: Blasted Lands: kill these as you meet them
 	-- {zone:1419} Blasted Lands
-	["{zone:1419}: kill these as you meet them"] = "",
+	["{zone:1419}: kill these as you meet them"] = "{zone:1419}：沿途擊殺以下目標",
 	-- {zone:1419} Blasted Lands · {npc:5982} Black Slayer · {npc:221740} Calefactus the Unleashed · {npc:247015} Vek'zol · {npc:8301} Clack the Reaver · {npc:8298} Akubar the Seer · {area:1440} Serpent's Coil · {item:8244} Flawless Draenethyst Sphere
 	-- plural, as words: Starving Snickerfangs = {npc:5984} Starving Snickerfang · Scorpok Stingers = {npc:5988} Scorpok Stinger · Ashmane Boars = {npc:5992} Ashmane Boar · Redstone Basilisks = {npc:5990} Redstone Basilisk · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
 	["Ride back south into the {zone:1419} for the bloodmages' beasts: Starving Snickerfangs roam the dry hills south of the bloodmages' camp, Scorpok Stingers scuttle across the middle of the north and {npc:5982} vultures circle over all of it. Ashmane Boars and Redstone Basilisks share the slopes south-west of the keep.\nCareful: two elites roam here: {npc:221740} (50) in the middle of the zone around 44,34, and {npc:247015} (55) on the ridge around 39,32. When you see one, hunt somewhere else.\nCareful: {npc:8301} (53, a rare scorpid) walks the north around 47,36, {npc:8298} (54, rare) the middle around 45,48, and Snickerfang Matriarchs (60) roam the ground east of here, between Kum'isha's hill and the {area:1440} (about 54-62, 31-47): give them room.\nAny mob here may drop a {item:8244}: keep it for Kum'isha."] = "",
 	-- {item:8244} Flawless Draenethyst Sphere
 	["{item:8244}, a rare drop"] = "",
 
-	-- Step 38: Kum'isha the Collector
+	-- Step 39: Kum'isha the Collector
 	-- {area:2517} Rise of the Defiler · {zone:1419} Blasted Lands · {npc:7664} Razelikh the Defiler · {spell:2691} Mana Burn · {spell:8255} Strong Cleave · {object:141891} Razelikh's Tear · {spell:10854} Flames of Chaos · {npc:247015} Vek'zol
 	-- plural, as words: Imperfect Draenethyst Fragments = {item:10593} Imperfect Draenethyst Fragment
 	["Kum'isha waits at the {area:2517}, the hill south-west of the keep. The {zone:1419} mobs on the way drop the Imperfect Draenethyst Fragments; bring her what you have. Come at her hill straight from the keep, along the road, and leave by the same way.\nCareful: Felcular, {npc:7664} and Ilifar are all level 60 elites. Razelikh casts {spell:2691}, {spell:8255} and Decimate, and as its health drops it adds {object:141891}, {spell:10854} and then Enrage at 15%.\nCareful: {npc:247015}, a level 55 elite, stands by Kum'isha's hill (about 50,35) and to the west (about 39,32), and the Dreadmaul and Shadowsworn camps around it are 53-55: take the fragments from the mobs on the way from the keep, not beside him."] = "收藏家庫米沙在{area:2517}等你，就是要塞西南方的山丘。路上的{zone:1419}怪物會掉落不完美的德萊尼水晶碎片；把你有的都交給她。從要塞沿著道路直接前往她的山丘，再從原路離開。\n小心：菲庫拉、{npc:7664}和伊利法都是60級精英。拉瑟萊克會施放{spell:2691}、{spell:8255}和殘殺，血量下降時還會加上{object:141891}、{spell:10854}，並在15%時狂怒。\n小心：55級精英{npc:247015}站在庫米沙的山丘旁（約50,35）和西邊（約39,32），周圍的恐槌和暗誓營地是53-55級：在從要塞過來的路上向怪物收集碎片，不要在他旁邊打。",
 	-- {npc:7363} Kum'isha the Collector
 	["{npc:7363} walks around here: look inside the circle on the map"] = "{npc:7363}在這附近走動：看地圖上的圓圈內",
-
-	-- Step 39: Kum'isha the Collector
-	-- {zone:1419} Blasted Lands · {item:8244} Flawless Draenethyst Sphere
-	["A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too."] = "",
 
 	-- Step 40: Sergeant Danneth
 	-- {area:1440} Serpent's Coil · {area:1438} Nethergarde Keep · {npc:7728} Kirith the Damned · {npc:7666} Archmage Allistarj
@@ -304,9 +304,8 @@ return {
 	-- Step 65: The Ruins of Eldarath
 	-- {area:1221} Ruins of Eldarath
 	["The {area:1221}"] = "{area:1221}",
-	-- {area:1221} Ruins of Eldarath · {item:13815} Some Rune · {item:10445} Drawing Kit
-	-- was: ["The Spitelash naga of the {area:1221} carry {item:13815}. {npc:8507}'s four runes stand among the ruins: use his {item:10445} on each."] = "{area:1221}的惡鞭納迦身上帶著{item:13815}。{npc:8507}的四塊符文石立在遺跡之間：對每一塊使用他的{item:10445}。"
-	["The Spitelash naga of the {area:1221} carry {item:13815}. Tymor's runes stand among the ruins: use his {item:10445} on each."] = "",
+	-- {area:1221} Ruins of Eldarath
+	["Spitelash naga guard the {area:1221}."] = "",
 
 	-- Step 66: Lord Sarthiss
 	-- {npc:239939} Lord Sarthiss
@@ -352,19 +351,23 @@ return {
 	-- plural, as words: Spitelash Sirens = {npc:6195} Spitelash Siren
 	["The Spitelash Sirens wander the ruins and the beach around the {area:1223}, just south of {npc:8395}. Only the Sirens carry the coral, not the Screamers."] = "恨鱗海妖在{area:1223}周圍的廢墟和海灘遊蕩，就在{npc:8395}以南。只有海妖帶著珊瑚，尖嘯者沒有。",
 
-	-- Step 79: Archmage Xylem
+	-- Step 79: Sanath Lim-yo
+	-- {npc:8395} Sanath Lim-yo
+	["Back north to {npc:8395}'s camp at the foot of the cliff and get off your mount: he teleports you up to Xylem again."] = "",
+
+	-- Step 80: Archmage Xylem
 	-- {npc:8395} Sanath Lim-yo
 	["Back up through {npc:8395}'s teleport."] = "再次透過{npc:8395}的傳送上去。",
 	-- {area:1417} Sunken Temple
 	["Xylem's last task, Destroy Morphaz, is in the {area:1417}: skip it."] = "克希雷姆的最後一個任務“消滅莫法茲”在{area:1417}：跳過。",
 
-	-- Step 81: Ravencrest Monument
+	-- Step 82: Ravencrest Monument
 	-- {zone:1447} Azshara · {npc:8392} Pilot Xiggs Fuselighter · {item:10444} Standard Issue Flare Gun
 	["Swim to the small island off the southern tip of {zone:1447}. If {npc:8392} isn't there, fire your {item:10444} to signal him, and wait for him to land."] = "游到{zone:1447}南端外海的小島。如果{npc:8392}不在那裡，發射你的{item:10444}向他發出信號，然後等他降落。",
 	-- {zone:1455} Ironforge · {zone:1422} Western Plaguelands
 	["Tymor in {zone:1455}, on the {zone:1422} guide's {zone:1455} stop: keep it"] = "",
 
-	-- Step 82: Talrendis Point
+	-- Step 83: Talrendis Point
 	-- {area:3137} Talrendis Point · {zone:1448} Felwood
 	["Back to Truesong at {area:3137}: {zone:1448}, the next guide, is a short ride west."] = "",
 
@@ -384,6 +387,7 @@ return {
 	-- ["For {zone:1453}: keep it"] = "給{zone:1453}：保留此任務",
 	-- ["From the {area:442} dock, fly to {area:415}."] = "從{area:442}碼頭飛往{area:415}。",
 	-- ["Help her escape the camp"] = "幫助她逃出營地",
+	-- ["If you skipped {quest:4022}, grind here to level 52.08 to stay on the route's plan. Or, with a group, run the {area:1417} dungeon instead."] = "如果跳過了{quest:4022}，就在這裡刷到52.08級，以跟上路線進度。也可以組隊去{area:1417}地下城。",
 	-- ["Level 51.3 on the way north"] = "往北途中升到51.3級",
 	-- ["Level 52 at {area:249}"] = "在{area:249}升到52級",
 	-- ["Level 52.08"] = "52.08級",

@@ -2,13 +2,15 @@
 //! tools/lib/professions/extract.js; schema: docs/ARCHITECTURE.md, Toolchain -> Reference data).
 //!
 //! A recipe is a SkillLineAbility row of a profession skill line whose spell creates an item
-//! (SpellEffect 24) or enchants one (53). yellow/grey are the trivial ranks, green their floored
-//! mean. The orange threshold comes from the recipe item (RequiredSkillRank), 1 for recipes known
+//! (SpellEffect 24) or enchants one (53). yellow/grey are the trivial ranks (grey as players' recordings
+//! show it where the table is off, CHECKED_GREY), green their floored mean. The orange threshold comes
+//! from the recipe item (RequiredSkillRank), 1 for recipes known
 //! with the skill, else the skill a sniffed Forever trainer list asks for it (with its cost), else
 //! the skill a player's trainer window showed (CHECKED_LEARN, learnedAtFrom "in-game"), else
 //! MinSkillLineRank, else Classic's trainer skill moved as far as Forever moved the yellow rank
 //! (learnedAtEstimated, learnedAtFrom "classic"), else yellow (learnedAtEstimated). AcquireMethod 3
-//! (retired) and Season of Discovery recipes are left out.
+//! (retired) and Season of Discovery recipes are left out, not those Forever teaches itself (tables.rs
+//! season_spells).
 
 use forge_guide::js::{Arr, Obj, V};
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -41,7 +43,7 @@ const ESTIMATE_GAP: i64 = 0;
 /// recipe's colours). They win over the estimates, which these show can be off (#1553: Una's window,
 /// Thunder Bluff, 2026-11-10: Thick Leather and Cured Thick Hide at 175 and Dusky Bracers at 170, where the
 /// estimate said 155; Thick Armor Kit 175 and Guardian Gloves 165 as estimated).
-const CHECKED_LEARN: [(i64, i64, &str); 19] = [
+const CHECKED_LEARN: [(i64, i64, &str); 21] = [
 	(20650, 175, "in-game"), // Thick Leather (#1553)
 	(10482, 175, "in-game"), // Cured Thick Hide (#1553)
 	(10487, 175, "in-game"), // Thick Armor Kit (#1553)
@@ -62,12 +64,24 @@ const CHECKED_LEARN: [(i64, i64, &str); 19] = [
 	(1255114, 100, "recordings"), // Trapper's Leather Pants
 	(1255115, 100, "recordings"), // Brawler's Leather Pants
 	(1249631, 120, "recordings"), // Magenta Dye (the estimate said its yellow, 130)
+	(12072, 200, "recordings"),   // Black Mageweave Headband (learned at 200, 206 and 209; the estimate said 190, #3923)
+	(10548, 205, "recordings"),   // Nightscape Pants (9 people learned it at 205 from Drakk Stonehand or Hahrana Ironhide, none below; the estimate said 210)
 	(13028, 175, "classic"),      // Goldthorn Tea (no world DB list; Classic's 175, colours unchanged)
 ];
 
 /// The learn skill seen for `spell` and where (CHECKED_LEARN), if any.
 fn checked_learn(spell: i64) -> Option<(i64, &'static str)> {
 	CHECKED_LEARN.iter().find(|(s, ..)| *s == spell).map(|&(_, skill, from)| (skill, from))
+}
+
+/// Grey ranks players' recordings show where the client table is off: spell, grey (green follows as the mean of
+/// yellow and grey). Coarse Grinding Stone: the table says grey at 75, but crafts at 75-89 still gave points (54 of
+/// 256, 9 to 14 people in each 5 skill) and none from 90 on (0 of 1,419), at the rate a grey of 90 predicts.
+const CHECKED_GREY: [(i64, i64); 1] = [(3326, 90)];
+
+/// The grey rank players' recordings show for `spell` (CHECKED_GREY), if any.
+fn checked_grey(spell: i64) -> Option<i64> {
+	CHECKED_GREY.iter().find(|(s, _)| *s == spell).map(|&(_, g)| g)
 }
 
 /// Official hotfixes the client tables predate: spell, learn skill, yellow, green, grey. The Tanning Rack
@@ -236,7 +250,7 @@ fn num(n: i64) -> V {
 /// Adds a trainer to { Alliance, Horde } trainer lists (a rank's and the profession's; ascending, once
 /// each) on the sides its npcs.json faction serves; an NPC of no side, without spawns (Vaelan, linked
 /// to the mining list in Blackrock Spire) or not in npcs.json is left out.
-fn add_trainer(rank: &V, prof: &V, ctx: &Ctx, creature: i64) {
+fn add_trainer(lists: &[&V], ctx: &Ctx, creature: i64) {
 	let npc = ctx.npcs.get(&creature.to_string());
 	if npc.get("spawns").keys().is_empty() {
 		return;
@@ -247,7 +261,7 @@ fn add_trainer(rank: &V, prof: &V, ctx: &Ctx, creature: i64) {
 		Some("AH") => &["Alliance", "Horde"],
 		_ => return,
 	};
-	for lists in [rank, prof] {
+	for lists in lists {
 		for side in sides {
 			let mut ids: Vec<f64> = lists.get(side).items().iter().map(|v| v.num()).collect();
 			if ids.contains(&(creature as f64)) {
@@ -290,7 +304,7 @@ fn extract_recipe(ix: &Ix, row: &Ability, ctx: &Ctx) -> Result<Recipe, &'static 
 			return Err("season");
 		}
 	}
-	let (yellow, grey) = (row.low, row.high);
+	let (yellow, grey) = (row.low, checked_grey(spell).unwrap_or(row.high));
 	// Recipe items (Item ClassID 9) whose use teaches the spell, in items.json only.
 	let mut recipe_items: Vec<i64> = Vec::new();
 	for &id in ix.taught_by.get(&spell).map(Vec::as_slice).unwrap_or(&[]) {
@@ -667,6 +681,18 @@ fn js_trim(s: &str) -> &str {
 /// extractProfessions(tables, { items, npcs, objects, stock, season, trainers }).
 pub fn extract(t: &Tables, ctx: &Ctx) -> Extracted {
 	let ix = index(t);
+	// Reverse the positive Forever lists once, including Effect 36 teaching wrappers.
+	let mut recipe_teachers: FxHashMap<i64, Vec<i64>> = FxHashMap::default();
+	// Older rows supply a teacher only when that creature has no sniffed list of its own.
+	let fallback = ctx.trainer_any.iter().filter(|(creature, _)| !ctx.trainer_lists.contains_key(*creature));
+	for (&creature, spells) in ctx.trainer_lists.iter().chain(fallback) {
+		for spell in spells {
+			recipe_teachers.entry(*spell).or_default().push(creature);
+			for effect in ix.effects.get(spell).into_iter().flatten().filter(|e| e.effect == 36 && e.trigger > 0) {
+				recipe_teachers.entry(effect.trigger).or_default().push(creature);
+			}
+		}
+	}
 	let finder = Finder::new(ctx.npcs);
 	let mut warnings = Vec::new();
 	let mut report = Vec::new();
@@ -699,6 +725,17 @@ pub fn extract(t: &Tables, ctx: &Ctx) -> Extracted {
 			}
 		}
 		recipes.sort_by(|a, b| a.learned_at.cmp(&b.learned_at).then(a.yellow.unwrap_or(0).cmp(&b.yellow.unwrap_or(0))).then(a.spell.cmp(&b.spell)));
+		// A profession/rank trainer need not teach this recipe (#4214). Keep only positive
+		// Forever list evidence, including the teaching spell's Effect 36 wrapper.
+		for recipe in &recipes {
+			let teachers = V::obj();
+			for creature in recipe_teachers.get(&recipe.spell).into_iter().flatten() {
+				add_trainer(&[&teachers], ctx, *creature);
+			}
+			if !teachers.keys().is_empty() {
+				recipe.obj.set("trainers", teachers);
+			}
+		}
 		for r in &recipes {
 			if let Some(item) = r.item {
 				let o = Obj::new();
@@ -736,7 +773,7 @@ pub fn extract(t: &Tables, ctx: &Ctx) -> Extracted {
 						}
 						for (creature, spells) in ctx.trainer_lists {
 							if spells.iter().any(teaches) {
-								add_trainer(&rk.get("trainers"), &tr.trainers, ctx, *creature);
+								add_trainer(&[&rk.get("trainers"), &tr.trainers], ctx, *creature);
 							}
 						}
 					}
@@ -764,7 +801,9 @@ pub fn extract(t: &Tables, ctx: &Ctx) -> Extracted {
 		let mut gated: Vec<(i64, f64)> = ctx.trainer_skill.iter().filter(|(_, &(l, _))| l == id).map(|(&c, &(_, k))| (c, k)).collect();
 		gated.sort_by_key(|&(c, _)| c);
 		for (c, k) in gated {
-			let listed = ["Alliance", "Horde"].iter().any(|s| tr.trainers.get(s).items().iter().any(|v| v.num() == c as f64));
+			let listed = ["Alliance", "Horde"]
+				.iter()
+				.any(|s| tr.trainers.get(s).items().iter().any(|v| v.num() == c as f64) || recipes.iter().any(|r| r.obj.get("trainers").get(s).items().iter().any(|v| v.num() == c as f64)));
 			if listed {
 				skill.set(&c.to_string(), V::Num(k));
 			}
@@ -819,5 +858,26 @@ mod checked_learn_tests {
 		assert_eq!(checked_learn(1249631), Some((120, "recordings")), "Magenta Dye: learned at 120");
 		assert_eq!(checked_learn(13028), Some((175, "classic")), "Goldthorn Tea: Classic's 175");
 		assert_eq!(HOTFIXES[0], (1263031, 125, 125, 127, 130), "Tanning Rack at 125");
+	}
+
+	// #3923: Daryl Stack teaches Black Mageweave Headband from Tailoring 200; the Classic-based estimate said 190, so the
+	// Tailoring guide sent players to him at 197.
+	#[test]
+	fn black_mageweave_headband_is_learned_at_200_3923() {
+		assert_eq!(checked_learn(12072), Some((200, "recordings")));
+	}
+
+	// Players' recordings: Coarse Grinding Stone gives points to 89 (the table's grey says 75).
+	#[test]
+	fn coarse_grinding_stone_gives_points_to_89() {
+		assert_eq!(checked_grey(3326), Some(90));
+		assert_eq!(checked_grey(3320), None, "Rough Grinding Stone: the table's grey stands");
+	}
+
+	// Players' recordings: 9 people learned Nightscape Pants at 205 from the Artisan trainers, none below (the
+	// estimate said 210).
+	#[test]
+	fn nightscape_pants_is_learned_at_205() {
+		assert_eq!(checked_learn(10548), Some((205, "recordings")));
 	}
 }

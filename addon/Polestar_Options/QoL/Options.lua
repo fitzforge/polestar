@@ -11,6 +11,9 @@ local QoL = ns.QoL
 if not (QoL and ns.RegisterOptions) then return end
 
 local QUESTING, QOL = L["Questing"], L["Quality of Life"]
+local GUIDE = L["Guide"]
+-- A reference to the setting's home row (UI.Options.Ref).
+local Ref = ns.Widgets.Ref
 
 -- toggle: the section's on/off, in its header.
 local function register(page, tab, section, controls, toggle)
@@ -31,28 +34,31 @@ local function targetOff() return not QoL.On("targetButton") end
 local function itemButtonOff() return not QoL.On("itemButton") end
 local function flightMarkOff() return not QoL.On("flightHighlight") end
 
--- The eight raid icons, by the client's names, then a new one each press.
+-- The eight raid icons, by the client's names, then a new one each press, then none.
 local function markChoices()
 	local list = {}
 	for i = 1, 8 do
 		list[i] = { value = tostring(i), label = "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_" .. i .. ":0|t " .. (_G["RAID_TARGET_" .. i] or i) }
 	end
 	list[9] = { value = "cycle", label = L["A new one each press"] }
+	list[10] = { value = "none", label = L["None"] }
 	return list
 end
 
--- Controls shown on two pages: on their home page and on Quality of Life,
--- where players look for conveniences (Fitz, 2026-11-05). One setting, two
--- places: both read and write the same key. Each call makes fresh tables, as
--- the registry keeps per-control state (rows, caches).
+-- Controls shown on two pages: their home row on Questing (Instant quest
+-- text, Hide combat errors, Faster auto-loot and Hide the game's quest
+-- tracker on Quality of Life > Game: game options), and a reference on
+-- Quality of Life, where players look for conveniences (Fitz, 2026-11-05).
+-- Each call makes fresh tables, as the registry keeps per-control state
+-- (rows, caches).
 local C = {}
 function C.autoAccept()
-	return { kind = "toggle", key = "behavior.autoAccept", label = L["Accept guide quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
-		search = "auto accept, auto quest, accept quests automatically, autoaccept, pick up quests" }
+	return { kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
+		search = "auto-accept, auto accept, auto quest, accept quests automatically, autoaccept, pick up quests, accept guide quests" }
 end
 function C.autoTurnin()
-	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Turn in guide quests"], help = L["Never picks between rewards. Hold Shift to skip."],
-		search = "auto turn in, auto complete, hand in quests automatically, turnin, autoturnin, complete quests" }
+	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Never picks between rewards. Hold Shift to skip."],
+		search = "auto turn-in, auto turn in, auto complete, hand in quests automatically, turnin, autoturnin, complete quests, turn in guide quests" }
 end
 function C.instantQuestText()
 	return { kind = "toggle", key = "qol.instantQuestText", label = L["Instant quest text"],
@@ -90,7 +96,7 @@ end
 function C.itemButton()
 	return { kind = "toggle", key = "qol.itemButton", label = L["Quest item button"],
 		help = L["A button for the current step's quest item, with count, cooldown and range. Bind it under Key Bindings > AddOns."],
-		search = "use item, quest item, keybind, hotkey, item bar" }
+		search = "use item, quest item, keybind, hotkey, item bar, quest item button, show, hide" }
 end
 -- 0.3.7's quest-starting loot on the item button (QoL/QuestLoot.lua) and the
 -- tracker kept to an instance's quests inside it: shown once their settings
@@ -111,19 +117,19 @@ function C.stepInteract()
 		search = "interact, interact key, talk, loot, one button, keybind, hotkey" }
 end
 -- The Hearthstone's two buttons, each its own switch, side by side wherever
--- both show (the action set's Hearthstone, the travel button under the
+-- both show (the action set's Hearthstone, the travel button on the
 -- arrow): their labels say which is which. The travel button's row is the
 -- Nav module's setting (Nav/Prompts.lua), here when it is loaded.
-local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."]
-local TRAVEL_HELP = L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
+local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."]
+local TRAVEL_HELP = L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
 function C.hearthButton()
 	return { kind = "toggle", key = "qol.hearthButton", label = L["Hearthstone in the button set"], help = HEARTH_HELP,
-		search = "hearth, hearthstone, hs, hs button, hearth button, action button, keybind, hotkey" }
+		search = "hearth, hearthstone, hs, hs button, hearth button, action button, keybind, hotkey, teleport, astral recall, moonglade" }
 end
 function C.castPrompt()
 	local Nav = ns.Nav
 	if not (Nav and Nav.prompts) then return nil end
-	local c = { kind = "toggle", key = "nav.castPrompt", label = L["Travel button under the arrow"], help = TRAVEL_HELP,
+	local c = { kind = "toggle", key = "nav.castPrompt", label = L["Travel button on the arrow"], help = TRAVEL_HELP,
 		search = "hearth, hearthstone, hs, hs button, teleport, portal, cast button, travel spell, arrow" }
 	return Nav.HandoffOption and Nav.HandoffOption(c) or c
 end
@@ -133,8 +139,6 @@ local function hearthPair(list)
 	list[#list + 1] = C.castPrompt()
 	return list
 end
--- The Buttons page's rows of the pair (QoL/ButtonsOptions.lua, loaded after).
-QoL.HearthOptions = { hearth = C.hearthButton, travel = C.castPrompt, hearthHelp = HEARTH_HELP }
 
 -- Questing > Buttons: the action buttons (the quest item button and its
 -- quest-starting loot on one line, the Hearthstone's two side by side on
@@ -146,8 +150,12 @@ actionRows[#actionRows + 1] = { kind = "toggle", key = "qol.bagGlow", label = L[
 	search = "bags, glow, quest item, inventory" }
 for _, c in ipairs({
 	{ kind = "toggle", key = "qol.rareButton", label = L["Rare button"],
-		help = L["Shows a button that targets a rare Polestar spotted nearby, until it dies or is out of sight. Bindable."], search = "rare elite, target rare, keybind" },
+		help = L["Shows a button that targets a rare Polestar spotted nearby, until it dies or is out of sight. Bindable."], search = "rare elite, target rare, keybind, hotkey, rare button, show, hide" },
 	C.stepInteract(),
+	-- Mirrors the arrow's "Hide the arrow with the guide" (nav.hideArrowWithGuide), on by default.
+	{ kind = "toggle", key = "qol.hideButtonsWithGuide", label = L["Hide the buttons with the guide"], new = "0.4.5",
+		help = L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."],
+		search = "hide with guide, guide hidden, window closed, keep buttons, action buttons, target button, quest item, rare button, show, hide" },
 	-- How they look (size, layout, text, opacity...) is the Buttons page's (QoL/ButtonsOptions.lua).
 	{ kind = "button", icon = "palette", button = L["Open"], label = L["Button look"], new = "0.3.8",
 		help = L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."],
@@ -160,12 +168,12 @@ register(QUESTING, L["Buttons"], L["Action buttons"], actionRows)
 
 register(QUESTING, L["Buttons"], L["Targeting"], {
 	{ kind = "toggle", key = "qol.targetButton", label = L["Target button"],
-		help = L["Lists the current step's mobs, or the NPCs it sends you to when it has no mob, with their portraits and what they drop; click a name to target that one. Its key binding targets the first one close by."], search = "target macro, target list, find mob, keybind, hotkey" },
+		help = L["Lists the current step's mobs, or the NPCs it sends you to when it has no mob, with their portraits and what they drop; click a name to target that one. Its key binding targets the first one close by."], search = "target macro, target list, find mob, keybind, hotkey, target button, show, hide" },
 	{ kind = "toggle", key = "qol.targetSimple", label = L["Simple target button"], disabled = targetOff, child = true,
 		help = L["Targets the current step's mobs by name, or the NPCs it sends you to when it has no mob; each click moves to the next name. Bindable."], search = "target list, cycle, next name" },
 	{ kind = "toggle", key = "qol.targetPlate", label = L["Show who it targets"], disabled = function() return targetOff() or not QoL.On("targetSimple") end, child = true,
 		help = L["The target button's icon shows what you do next: talk, accept, turn in, kill or loot, a skull for an elite, rare or boss, or their face once you have seen them. Their name sits beside it, green for a friendly NPC, red for a mob, gold for an elite or rare, with small icons for the names after it."],
-		search = "target icon, target name, portrait, npc name, elite, boss" },
+		search = "target icon, target name, portrait, npc name, elite, boss, plate, who it targets" },
 	{ kind = "slider", key = "qol.targetRows", label = L["Names in the target list"], min = 1, max = 8, step = 1,
 		format = function(v) return tostring(math.floor(v + 0.5)) end,
 		disabled = function() return targetOff() or QoL.On("targetSimple") end, child = true,
@@ -192,17 +200,28 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 		help = L["When the target button's names change, one line in chat lists them (\"Targeting: ...\"). Only you see it."],
 		search = "target chat, announce target, targeting" },
 	{ kind = "toggle", key = "qol.guideNameTarget", label = L["Click objectives to target"],
-		help = L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] },
+		help = L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] },
 	{ kind = "toggle", key = "qol.markTarget", label = L["Mark what they target"],
 		help = L["The target button and the step key put a raid icon on the mob and the NPC they target; out of combat, a press that finds neither clears your target. Pressing again never takes an icon off. In a party you don't lead, only a unit with no icon gets one; in a raid, only when you lead or assist."],
 		search = "raid marker, raid icon, skull, star, mark target" },
-	{ kind = "toggle", key = "qol.pingTarget", label = L["Ping what they target"],
-		help = L["The target button and the step key ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. The rare buttons always ping."],
-		search = "ping, ping target, group ping" },
-	{ kind = "dropdown", key = "qol.markMob", label = L["Icon on mobs"], choices = markChoices, disabled = markOff,
+	-- The icons follow Mark what they target, under it.
+	{ kind = "dropdown", key = "qol.markMob", label = L["Icon on mobs"], choices = markChoices, disabled = markOff, child = true,
 		help = L["A new one each press skips the NPCs' icon and leaves a mob that has one as it is."], search = "raid marker, raid icon, skull" },
-	{ kind = "dropdown", key = "qol.markNpc", label = L["Icon on NPCs"], choices = markChoices, disabled = markOff,
+	{ kind = "dropdown", key = "qol.markNpc", label = L["Icon on NPCs"], choices = markChoices, disabled = markOff, child = true,
 		help = L["A new one each press, so the last few NPCs keep theirs. Every press counts, even one that marks nothing."], search = "raid marker, raid icon, star" },
+	{ kind = "toggle", key = "qol.pingTarget", label = L["Ping what they target"],
+		help = L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."],
+		search = "ping, pings, pinging, ping target, ping mob, ping npc, ping quest, group ping, party ping, point out, callout, show my group, right click ping" },
+	{ kind = "toggle", key = "qol.targetMacro", label = L["PolestarTarget macro"], new = "0.4.5",
+		help = L["On, Polestar makes an account macro named PolestarTarget (/macro, General) for an action bar or a controller button: it targets the step's mobs and NPCs, and Polestar rewrites it as the step changes. Off, the macro is taken away again. It needs one free account macro slot; with none, chat says so and nothing is made.\n\nDefault: off."],
+		search = "macro, action bar, controller, gamepad, target macro, polestartarget" },
+	-- The right click's ping as keys (Bindings.xml): unbound until the player picks one.
+	{ kind = "binding", action = "CLICK PolestarTargetButton:RightButton", label = L["Target and ping"],
+		help = L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."],
+		search = "ping, keybind, key binding, hotkey" },
+	{ kind = "binding", action = "CLICK PolestarStepButton:RightButton", label = L["Step button and ping"],
+		help = L["A key that does what the step key does and pings the mob or NPC it targets for your group."],
+		search = "ping, keybind, key binding, hotkey" },
 })
 
 -- Questing > Rewards & gear: the reward panel, and gear offered after a kill, a chest or a merchant.
@@ -221,51 +240,130 @@ register(QUESTING, L["Quests"], L["Faster questing"], {
 	-- Accepting and turning in the guide's quests (behavior.*, Core/Engine.lua): here with the other questing helpers.
 	C.autoAccept(),
 	C.autoTurnin(),
-	C.instantQuestText(),
+	-- Its home is Quality of Life > Game, with the game's other options.
+	Ref("toggle", "qol.instantQuestText"),
 	C.skipGossip(),
 	{ kind = "toggle", key = "qol.stepGossip", label = L["Pick what the step asks for"],
 		help = L["At the step's NPC, picks the chat option the guide names, or opens the goods or training the step needs. Only on the step the guide is at. Hold Shift to choose yourself."],
 		search = "gossip, dialog, chat option, auto talk" },
-	C.fastLoot(),
-	C.hideErrors(),
+	-- Its home is Quality of Life > Game, with Hide combat errors: neither is about quests.
+	Ref("toggle", "qol.fastLoot"),
+	Ref("toggle", "qol.hideErrors"),
 })
 
--- The game's tracker and quest log, before the quest database's rows (Quests/Options.lua).
-register(QUESTING, L["Quests"], L["Quest log and tooltips"], {
-	C.hideQuestTracker(),
+-- The game's tracker and quest log, before the quest log's rows of Quests/Options.lua.
+register(QUESTING, L["Quests"], L["Quest log"], {
+	Ref("toggle", "qol.hideQuestTracker"),
 	{ kind = "button", button = L["Show"], label = L["Clean up quest log"],
 		help = L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."],
 		onClick = function() ns.Fire("SHOW_QUEST_ROOM") end },
-	-- Quests/AuctionBuys.lua and UI/AuctionBuys.lua: the guide's card, the reminder in a town and the list.
-	{ kind = "toggle", key = "qol.auctionBuys", label = L["Auction house buys"],
-		help = L["Lists the quest items you can buy at an auction house instead of farming them: tradeable, sold by no vendor, and slow to farm or dropped by nothing. A card when a guide opens, and a reminder once per visit to a town with an auction house. The guide window's menu lists them too."],
-		search = "auction house, ah, auctioneer, buy, materials, shopping list, quest items, reagents" },
 	C.instanceTrack(),
 })
 
-register(QOL, L["Quests"], L["Faster questing"], { C.autoAccept(), C.autoTurnin(), C.instantQuestText(), C.skipGossip(), C.fastLoot(), C.hideErrors() })
-register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
-	C.rewardAutoPick(), C.rewardEquip(), C.itemButton(), C.questLoot(), C.stepInteract(), C.hideQuestTracker(), C.instanceTrack(),
+-- Quest items: Quests/AuctionBuys.lua and UI/AuctionBuys.lua (the guide's card, the reminder in a town and the
+-- list), with the bag marks and the buy-back offer of Quests/Options.lua.
+register(QUESTING, L["Quests"], L["Quest items"], {
+	{ kind = "toggle", key = "qol.auctionBuys", label = L["Quest items to buy at the auction house"],
+		help = L["Lists the quest items you can buy at an auction house instead of farming them: tradeable, sold by no vendor, and slow to farm or dropped by nothing. A card when a guide opens, and a reminder once per visit to a town with an auction house. The guide window's menu lists them too."],
+		search = "auction house, ah, auctioneer, buy, materials, shopping list, quest items, reagents" },
 })
 
--- Flight masters, after the flight timer (Maps/Options.lua).
+-- References to the questing helpers' rows on Questing and Game, on Quality of Life's Quests tab.
+register(QOL, L["Quests"], L["Faster questing"], {
+	Ref("toggle", "behavior.autoAccept"), Ref("toggle", "behavior.autoTurnin"), Ref("toggle", "qol.skipGossip"),
+})
+register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
+	Ref("toggle", "qol.rewardAutoPick"), Ref("toggle", "qol.rewardEquip"), Ref("toggle", "qol.itemButton"),
+	Ref("toggle", "qol.questLoot", { child = true }), Ref("toggle", "qol.stepInteract"), Ref("toggle", "qol.instanceTrack"),
+})
+
+-- Tooltips: a reference to every setting that adds a line to a game tooltip,
+-- by what the tooltip is of, each with the link to its home (`essentials`,
+-- UI/Essentials.lua). A reference with no home registered is left out (the
+-- talent plan while it is coming soon).
+-- Each row's sample (UI/Options.lua, O.ShowSample): a game tooltip with the
+-- line the setting adds, in the words and colours its module writes it
+-- (Quests/Tooltips.lua, Gear/Tooltip.lua, Lookup/Spotter.lua, QoL/Marks.lua),
+-- on a mob, NPC or item of the first levels.
+do
+	local Ref = ns.Widgets.Ref
+	local function col(name) return ns.Theme.Color(name) end
+	local function own(left, right, lc, rc)
+		local lr, lg, lb = col(lc)
+		local rr, rg, rb = col(rc or lc)
+		return { left, right, lr, lg, lb, rr, rg, rb, own = true }
+	end
+	local GREY, WHITE, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
+	local function title(text, c) return { text, c[1], c[2], c[3] } end
+	local function base(text) return { text, nil, 1, 1, 1 } end
+	local SAMPLES = {
+		["qol.questTooltips"] = function()
+			return { title = title("Kobold Vermin", HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
+				own("Kobold Camp Cleanup:", L["Kill"] .. " Kobold Vermin 4/10", "quest", "textDim") } }
+		end,
+		["qol.questDropChance"] = function()
+			return { title = title("Young Wolf", HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
+				own("Wolves Across the Border:", "Tough Wolf Meat 3/8  40%", "quest", "textDim") } }
+		end,
+		["qol.questTooltipsNpc"] = function()
+			return { title = title("Marshal McBride", FRIEND), lines = { own("Kobold Camp Cleanup:", L["Turn in"], "quest", "success") } }
+		end,
+		["gear.tooltip"] = function()
+			return { title = title("Worn Shortsword", WHITE), lines = { base(_G.INVTYPE_WEAPON or "One-Hand"),
+				own(L["Polestar"], (ns.Gear and ns.Gear.GainText and ns.Gear.GainText(12) or "+12%") .. " " .. L["upgrade"], "textDim", "success") } }
+		end,
+		["gear.pickTooltip"] = function()
+			return { title = title("Worn Shortsword", WHITE), lines = { base(_G.INVTYPE_WEAPON or "One-Hand"), own(L["Best pick"], "Kobold Camp Cleanup", "textDim", "success") } }
+		end,
+		["lookup.tooltip"] = function()
+			return { title = title("Linen Cloth", WHITE), lines = { own(L["From"] .. " Defias Thug", nil, "textDim"), own(L["Alt-click: guide me"], nil, "textMuted") } }
+		end,
+		["lookup.mounts"] = function()
+			return { title = title(UnitName and UnitName("player") or "", WHITE), lines = {
+				own(L["Mount"] .. ": Brown Horse", nil, "textDim"), own(L["/pole mount: how to get it"], nil, "textMuted") } }
+		end,
+		["qol.itemMarks"] = function()
+			return { title = title("Broken Fang", GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
+		end,
+	}
+	-- Whether a setting's home is registered in this build: the talent plan's
+	-- only while it is out (Talents.SOON); every other always.
+	local function homed(key)
+		if key:find("^talents%.") then return ns.Talents ~= nil and not ns.Talents.SOON end
+		return true
+	end
+	-- The references of `list` ({ key, child }) whose home is registered.
+	local function refs(list)
+		local out = {}
+		for _, e in ipairs(list) do
+			if homed(e[1]) then out[#out + 1] = Ref("toggle", e[1], { essentials = true, child = e[2] or nil, sample = SAMPLES[e[1]] }) end
+		end
+		return out
+	end
+	local function section(name, list)
+		local controls = refs(list)
+		if #controls > 0 then register(QOL, L["Tooltips"], name, controls) end
+	end
+	section(L["Quests"], { { "qol.questTooltips" }, { "qol.questDropChance", true }, { "qol.questTooltipsNpc", true },
+		{ "qol.questTooltipsReplace", true } })
+	-- Items, mounts and the talent plan in one section: a section of one row
+	-- breaks the page's layout rules (ui_options).
+	section(L["Items"], { { "gear.tooltip" }, { "gear.pickTooltip" }, { "lookup.tooltip" }, { "qol.itemMarks" },
+		{ "lookup.mounts" }, { "talents.tooltip" } })
+end
+
+-- Flight masters, after the flight timer (Maps/Options.lua). The route's
+-- mark and its auto-take only follow the guide: Guide > Arrow & routes.
 register(QOL, L["Travel"], L["Flights"], {
 	{ kind = "toggle", key = "qol.flightAutoOpen", label = L["Open the flight map"],
 		help = L["Talking to a flight master opens the map directly. Hold Shift for the gossip."], search = "flight, taxi, flight path, gryphon, wind rider, fly" },
-	{ kind = "toggle", key = "qol.flightHighlight", label = L["Mark the route's destination"],
-		help = L["Marks where the travel route flies next on the flight map. You still choose the flight."], search = "flight, taxi, flight path, highlight destination" },
-	-- 0.3.7: shown once its setting is registered.
-	{ kind = "toggle", key = "qol.flightAutoTake", label = L["Take the marked flight"], disabled = flightMarkOff, child = true,
-		help = L["When the flight map opens, flies to the marked destination. Hold Shift at the flight master to choose yourself."], search = "flight, taxi, flight path, auto fly, take flight" },
 })
 
--- The Hearthstone's two buttons side by side, after the transport alerts and
--- the nearby services (Nav/Options.lua).
-register(QOL, L["Travel"], L["Hearth and travel"], hearthPair({
-	{ kind = "toggle", key = "qol.autoBind", label = L["Set your home at the guide's inn"],
-		help = L["When the step sets your home and you talk to its innkeeper, binds your Hearthstone there. Never at another inn. Hold Shift to skip."],
-		search = "hearth, hearthstone, bind, inn, innkeeper, home" },
-}))
+-- The Hearthstone's two buttons side by side, after the nearby services
+-- (Nav/Options.lua): references to their rows on Questing > Buttons.
+register(QOL, L["Travel"], L["Hearth and travel"], {
+	Ref("toggle", "qol.hearthButton"), Ref("toggle", "nav.castPrompt"),
+})
 
 register(QOL, L["Travel"], L["Death"], {
 	{ kind = "toggle", key = "qol.deathHelper", label = L["Corpse or Spirit Healer"],
@@ -304,9 +402,6 @@ register(QOL, L["Vendors"], L["Merchants"], {
 		search = "repair, auto repair, autorepair, durability, broken gear, vendor" },
 	{ kind = "toggle", key = "qol.repairGuild", label = L["Guild bank first"], disabled = repairOff, child = true,
 		help = help("repairGuild", L["When your guild rank may, the guild bank pays for repairs and your money covers the rest."]), search = "guild repair, repair" },
-	{ kind = "toggle", key = "qol.buyGoals", label = L["Buy for the guide"],
-		help = L["When the step asks you to buy something and the merchant sells it, buys what you still need after selling and repairing. Optional buys and anything over 50g are left to you. Hold Shift to skip."],
-		search = "auto buy, purchase, shopping, vendor" },
 })
 
 local function restockSlider(kind, label, step, help)
@@ -333,7 +428,7 @@ register(QOL, L["Vendors"], L["Bags"], {
 	{ kind = "toggle", key = "qol.bagSpace", label = L["Bag space"],
 		help = L["When your bags are nearly full, a button shows the free slots and the cheapest junk in them, and while the step collects something the guide window says so too. Press twice to delete that junk: grey items, or common ones you marked as junk. Bindable."],
 		search = "bags, full bags, free slots, inventory, delete junk, destroy" },
-	{ kind = "slider", key = "qol.bagsLow", label = L["Nearly full at"], min = 0, max = 10, step = 1, disabled = function() return not QoL.On("bagSpace") end,
+	{ kind = "slider", key = "qol.bagsLow", label = L["Nearly full at"], min = 0, max = 10, step = 1, child = true, disabled = function() return not QoL.On("bagSpace") end,
 		format = function(v) return string.format(v == 1 and L["%d slot"] or L["%d slots"], math.floor(v + 0.5)) end,
 		help = L["How many free slots or fewer count as nearly full."] },
 	{ kind = "toggle", key = "qol.spareBag", label = L["Equip a spare bag first"], child = true, disabled = function() return not QoL.On("bagSpace") end,
@@ -343,7 +438,7 @@ register(QOL, L["Vendors"], L["Bags"], {
 		help = L["Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it, and again to clear it. Junk is sold with the grey items; a kept item is never sold or deleted."]
 			.. " " .. L["Or bind keys for it in Key Bindings, Polestar: Mark as junk and Mark to keep mark the item under the cursor, and take that mark off again."],
 		search = "bags, junk, mark junk, keep item, protect item, sell list, keybind, key binding, hotkey" },
-	{ kind = "toggle", key = "qol.itemMarksClick", label = L["Ctrl+Alt-click cycles"], disabled = function() return not QoL.On("itemMarks") end,
+	{ kind = "toggle", key = "qol.itemMarksClick", label = L["Ctrl+Alt-click cycles"], child = true, disabled = function() return not QoL.On("itemMarks") end,
 		help = L["Ctrl+Alt-click an item to mark it as junk, again to keep it, and again to clear it. Turn it off to mark items only with the Mark as junk and Mark to keep keys."],
 		search = "bags, junk, mark junk, keep item, ctrl alt click, modifier click" },
 })
@@ -351,7 +446,7 @@ register(QOL, L["Vendors"], L["Bags"], {
 -- After the trainer reminders (UI/Options.lua). The level-up card and the old
 -- ranks are 0.3.7's (QoL/Spells.lua): shown once
 -- their settings are registered; Forget kept ranks with QoL.Spells there.
-register(QOL, L["Vendors"], L["Trainers"], {
+register(QOL, L["Leveling"], L["Trainers"], {
 	{ kind = "toggle", key = "qol.ridingReminder", label = L["Riding reminder"],
 		help = L["At level 40 and 60, if you have not learned riding yet, says the cost in chat (with any Honored discount) and points the arrow at your race's riding trainer when you can afford it. Warlocks and Alliance Paladins are sent to their free-mount quest NPC instead. Once per tier per character."],
 		search = "mount, riding, horse, epic mount, level 40, level 60" },
@@ -368,21 +463,45 @@ register(QOL, L["Vendors"], L["Trainers"], {
 		onClick = function() if QoL.Spells then QoL.Spells.ForgetKept(); QoL.Spells.CheckRanks(true) end end },
 })
 
--- The XP tracker, 0.3.7's Boosted Rest line under the guide window's XP line, the session's reset.
-register(QOL, L["Trackers & map"], L["Experience"], {
-	{ kind = "toggle", key = "qol.xpTracker", label = L["XP tracker"],
-		help = L["XP per hour, time, kills and quests to level, and level splits (/pole xp)."], search = "experience, xp per hour, exp, leveling speed, time to level" },
+-- The settings that only change how the guide guides: Guide > Automation
+-- (the step's errands), Arrow & routes (the flight mark), While you play
+-- (the level the guide wants).
+register(GUIDE, L["Arrow & routes"], L["Routes"], {
+	{ kind = "toggle", key = "qol.flightHighlight", label = L["Mark the route's destination"],
+		help = L["Marks where the travel route flies next on the flight map. You still choose the flight."], search = "flight, taxi, flight path, highlight destination" },
+	-- 0.3.7: shown once its setting is registered.
+	{ kind = "toggle", key = "qol.flightAutoTake", label = L["Take the marked flight"], disabled = flightMarkOff, child = true,
+		help = L["When the flight map opens, flies to the marked destination. Hold Shift at the flight master to choose yourself."], search = "flight, taxi, flight path, auto fly, take flight" },
+})
+register(GUIDE, L["Automation"], L["Step errands"], {
+	{ kind = "toggle", key = "qol.buyGoals", label = L["Buy for the guide"],
+		help = L["When the step asks you to buy something and the merchant sells it, buys what you still need after selling and repairing. Optional buys and anything over 50g are left to you. Hold Shift to skip."],
+		search = "auto buy, purchase, shopping, vendor" },
+	{ kind = "toggle", key = "qol.autoBind", label = L["Set your home at the guide's inn"],
+		help = L["When the step sets your home and you talk to its innkeeper, binds your Hearthstone there. Never at another inn. Hold Shift to skip."],
+		search = "hearth, hearthstone, bind, inn, innkeeper, home" },
+})
+register(GUIDE, L["While you play"], L["Level pace"], {
 	{ kind = "toggle", key = "qol.xpTargetMark", label = L["Guide level on the XP bar"],
 		help = L["A mark at the end of the game's XP bar with the level the guide wants you to reach before it moves on, and how many levels away that is when it is more than one."],
-		search = "experience bar, exp bar, target level" },
+		search = "experience bar, exp bar, target level, guide level" },
+})
+
+-- Leveling: the XP bar's marks (Experience), then the XP tracker, a
+-- module's switch in its card's header with the session's reset.
+local XP = L["Leveling"]
+register(QOL, XP, L["Experience"], {
 	{ kind = "toggle", key = "qol.questXPOverlay", label = L["Completed quest XP"],
 		help = L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."], search = "quest xp, experience bar, turn in" },
-	{ kind = "toggle", key = "qol.boostedRest", label = L["Boosted Rest status"],
+	{ kind = "toggle", key = "qol.boostedRest", label = L["Boosted Rest timer"],
 		help = L["How long the campfire's Boosted Rest lasts and the Cozy Sleeping Bag's cooldown, under the guide window's XP line; your party's Boosted Rest in the party panel."],
 		search = "boosted rest, campfire, sit, rested, sleeping bag, camp, cozy sleeping bag" },
+})
+register(QOL, XP, L["XP tracker"], {
 	{ kind = "button", icon = "reset", button = L["Reset"], label = L["Reset session"], help = L["Start this session's XP per hour from zero."], search = "xp, experience",
 		onClick = function() if QoL.XP then QoL.XP.ResetSession() end end },
-})
+}, { kind = "toggle", key = "qol.xpTracker", label = L["XP tracker"],
+	help = L["XP per hour, time, kills and quests to level, and level splits (/pole xp)."], search = "experience, xp per hour, exp, leveling speed, time to level" })
 
 -- The game's own sharpening of its resampled image (the client CVar
 -- ResampleAlwaysSharpen; most visible with Render Scale under 100%). No
@@ -391,8 +510,9 @@ register(QOL, L["Trackers & map"], L["Experience"], {
 -- at login, on a profile load, a reset or an import (set(nil), which a reset
 -- and a right-click send, does nothing). In combat the write waits for the
 -- fight to end. A client without the CVar has no row. Its section holds the
--- other rows that set the game's own client too (second homes: Instant quest
--- text, Forever's CVar; Hide combat errors; Hide the game's quest tracker).
+-- other rows that set the game's own client too, whose home it is (Instant
+-- quest text, Forever's CVar; Hide combat errors; Hide the game's quest
+-- tracker).
 local SHARPEN = "ResampleAlwaysSharpen"
 local function readCVar(name)
 	if C_CVar and C_CVar.GetCVar then return C_CVar.GetCVar(name) end
@@ -429,5 +549,9 @@ register(QOL, L["Game"], L["Game options"], {
 			return readCVar(SHARPEN) == "1"
 		end,
 		set = setSharpen },
-	C.instantQuestText(), C.hideErrors(), C.hideQuestTracker(),
+	C.instantQuestText(), C.hideErrors(), C.fastLoot(), C.hideQuestTracker(),
+	-- Enchanting your own gear (QoL/Enchant.lua).
+	{ kind = "toggle", key = "qol.autoReplaceEnchant", label = L["Replace enchants without asking"],
+		help = L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."],
+		search = "enchant, enchanting, replace enchant, overwrite, confirm, scroll, professions" },
 })

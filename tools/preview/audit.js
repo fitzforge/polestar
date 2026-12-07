@@ -5,7 +5,9 @@
 // on the test client stub, with the playground driver's geometry
 // (tools/play/driver.lua) so the addon places its frames from real
 // positions. Each run logs in with the look saved (PolestarDB) and the UI
-// scale set, as a player does, and checks the surface as built, then again
+// scale set, as a player does (on a pool of `jobs` long-lived Lua processes,
+// tools/lib/luapool.js: each run in a fresh environment, the addon's files
+// parsed once per process), and checks the surface as built, then again
 // after a repaint (as a change of scale or of a setting makes): a first
 // paint that differs from a later one shows either way (#1802). For each
 // surface, scale and state:
@@ -41,12 +43,10 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
 const P = require('../commands/preview');
 const fit = require('./fit');
 const { resolve, readTGA } = require('./render');
-const { buildProgram, parseEmitted } = require('../../tests/helpers/lua');
-const { findLua } = require('../lib/lua');
+const { LuaPool } = require('../lib/luapool');
 const { ROOT } = require('../lib/paths');
 // The Share tab's profile in use and its two states, as the studio draws them.
 const SHARE = require('../studio/scenarios/profile-share');
@@ -56,7 +56,9 @@ const AUDIT_LUA = path.join(__dirname, 'audit.lua');
 const MEDIA = path.join(ROOT, 'addon', 'Polestar', 'Media');
 
 // The bundled looks: Polestar's own and its built-in ones, the game's looks
-// (Polestar_Looks), and the skins in the download (addon/Polestar_Skin_*).
+// (Polestar/Theme/Looks), and our skins (addon/Polestar_Skins/Skins/<skin>):
+// one folder, loaded whole as the client loads it.
+const OWN_SKINS = 'Polestar_Skins';
 const LOOKS = [
 	{ id: 'polestar', name: 'Polestar' },
 	{ id: 'halo', name: 'Halo' },
@@ -64,15 +66,15 @@ const LOOKS = [
 	{ id: 'forever', name: 'WoW Forever' },
 	{ id: 'blizzard', name: 'Blizzard' },
 	{ id: 'classic', name: 'Classic' },
-	{ id: 'vellum', name: 'Vellum', addon: 'Polestar_Skin_Vellum' },
-	{ id: 'lumen', name: 'Lumen', addon: 'Polestar_Skin_Lumen' },
-	{ id: 'beacon', name: 'Beacon', addon: 'Polestar_Skin_Beacon' },
-	{ id: 'aurora', name: 'Aurora', addon: 'Polestar_Skin_Aurora' },
-	{ id: 'hairline', name: 'Hairline', addon: 'Polestar_Skin_Hairline' },
-	{ id: 'umbra', name: 'Umbra', addon: 'Polestar_Skin_Umbra' },
-	{ id: 'waymark', name: 'Waymark', addon: 'Polestar_Skin_Waymark' },
-	{ id: 'lanterns', name: 'Lanterns', addon: 'Polestar_Skin_Lanterns' },
-	{ id: 'sheen', name: 'Sheen', addon: 'Polestar_Skin_Sheen' },
+	{ id: 'vellum', name: 'Vellum', addon: OWN_SKINS },
+	{ id: 'lumen', name: 'Lumen', addon: OWN_SKINS },
+	{ id: 'beacon', name: 'Beacon', addon: OWN_SKINS },
+	{ id: 'aurora', name: 'Aurora', addon: OWN_SKINS },
+	{ id: 'hairline', name: 'Hairline', addon: OWN_SKINS },
+	{ id: 'umbra', name: 'Umbra', addon: OWN_SKINS },
+	{ id: 'waymark', name: 'Waymark', addon: OWN_SKINS },
+	{ id: 'lanterns', name: 'Lanterns', addon: OWN_SKINS },
+	{ id: 'sheen', name: 'Sheen', addon: OWN_SKINS },
 ];
 
 // The game's UI scale (UIParent's): the rule's three.
@@ -83,7 +85,9 @@ const SCALES = [0.64, 1, 1.5];
 // their own grounds, Theme.LEGIBLE).
 const MIN_CONTRAST = 3;
 
-const GUIDE = ['PolestarGuideFrame'];
+// The guide window and the window of cards a layout stacks above it (Atlas's
+// PolestarGuideFrameCards), each string measured against its own.
+const GUIDE = ['PolestarGuideFrame', 'PolestarGuideFrameCards'];
 const CARD = [...GUIDE, 'PolestarClassToast'];
 const TABS = 'uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 } }, 1)';
 
@@ -94,7 +98,9 @@ function scene(file, index) {
 	if (!s || !s.panels[index]) throw new Error(`audit: no preview panel ${file}#${index}`);
 	const p = s.panels[index];
 	if (/ui\.skin/.test(p.script || '')) throw new Error(`audit: ${file}#${index} picks a look itself`);
-	return p;
+	// The guide window's cards above it (GUIDE) go with it.
+	const roots = p.roots || [];
+	return roots.includes(GUIDE[0]) ? { ...p, roots: [...roots, ...GUIDE.filter((r) => !roots.includes(r))] } : p;
 }
 
 // The surfaces. `family: 'guide'`: the guide window and what sits on it or
@@ -128,6 +134,12 @@ Polestar.UI.UpdateCard.Show(true)`,
 	},
 	{ key: 'guide', title: 'the guide window: three tabs and their closes, the step', family: 'guide', ...scene('guide.svg', 0) },
 	{ key: 'guide-hub', title: 'the guide window on a hub step', family: 'guide', ...scene('guide.svg', 1) },
+	{ key: 'guide-kind-profession', title: "a profession guide's window: the slim skill line, a get step with its ways, the folded shopping list (0.4.4)", family: 'guide', ...scene('guide-kind-profession.svg', 0) },
+	{ key: 'guide-kind-profession-compact', title: "a profession guide's window in compact mode (0.4.4)", family: 'guide', ...scene('guide-kind-profession.svg', 1) },
+	{ key: 'guide-kind-pair', title: "a paired profession guide's window: two skill lines over a get step (0.4.4)", family: 'guide', ...scene('guide-kind-pair.svg', 0) },
+	{ key: 'guide-kind-pair-compact', title: "a paired profession guide's window in compact mode: both skills on one line (0.4.4)", family: 'guide', ...scene('guide-kind-pair.svg', 1) },
+	{ key: 'guide-kind-buy', title: "a profession guide's get step with the Auction House picked, priced (0.4.4)", family: 'guide', ...scene('guide-kind-profession-states.svg', 0) },
+	{ key: 'guide-kind-rep', title: "a reputation guide's window: the standing, the turn-in, More reputation (0.4.4)", family: 'guide', ...scene('guide-kind-rep.svg', 0) },
 	{ key: 'guide-card', title: "a class quest's card in the guide window", family: 'guide', ...scene('guide-class-card.svg', 0) },
 	{
 		key: 'banner-closed', title: 'the closed tab banner (Reopen) on the guide window', family: 'guide', roots: GUIDE,
@@ -167,6 +179,12 @@ T.Show({ t = "kill", here = "goal", verb = "Kill", subject = "Kobold Vermin", ya
 assert(Polestar.Arcade.Open(), "the game did not open")`,
 	},
 	{
+		key: 'sky-jewels-window', title: "Sky Jewels' window from Polestar_Arcade (0.4.3)", roots: ['PolestarSkyJewels'], files: P.MODULE_FILES, needs: 'Polestar.Arcade',
+		script: `math.randomseed(1)
+stub.addons[#stub.addons + 1] = { name = "Polestar_Arcade", reason = "DEMAND_LOADED" }
+assert(Polestar.Arcade.Open("skyjewels"), "the game did not open")`,
+	},
+	{
 		key: 'dialog-confirm', title: 'the confirm dialog', roots: ['PolestarModal'],
 		script: `${TABS}
 Polestar.Widgets.Modal({ title = "Reset this guide?", text = "Your check-offs in this guide are cleared.", action = "Reset", danger = true, onAccept = function() end })`,
@@ -177,6 +195,13 @@ Polestar.Widgets.Modal({ title = "Reset this guide?", text = "Your check-offs in
 	{ key: 'report', title: 'the report window', ...scene('report.svg', 0) },
 	{ key: 'copy', title: 'the copy window', ...scene('report.svg', 1) },
 	{ key: 'picker', title: 'the guide list', ...scene('picker.svg', 0) },
+	// The Free mode section's three pages (Main page off and on, Your quests off and on, About), and the guide window in Free mode.
+	{ key: 'free-main-off', title: 'Free mode, Main page, off (the hero, Activate)', ...scene('free-mode.svg', 0) },
+	{ key: 'free-main-on', title: 'Free mode, Main page, on (the state line, Turn off)', ...scene('free-mode.svg', 1) },
+	{ key: 'free-quests-off', title: 'Free mode, Your quests, off (the order it would take, Activate)', ...scene('free-mode.svg', 2) },
+	{ key: 'free-quests-on', title: 'Free mode, Your quests, on: the route', ...scene('free-mode.svg', 3) },
+	{ key: 'free-about', title: 'Free mode, About Free mode', ...scene('free-mode.svg', 4) },
+	{ key: 'guide-free', title: 'the guide window in Free mode: its tab, the start line, the why line', family: 'guide', ...scene('guide-free.svg', 0) },
 	{ key: 'settings-guide', title: 'the settings window: Guide', ...scene('options.svg', 0) },
 	{ key: 'settings-theme', title: 'the settings window: Colour', ...scene('settings-theme.svg', 0) },
 	{ key: 'settings-guidewindow', title: 'the settings window: Window', ...scene('settings-guidewindow.svg', 0) },
@@ -199,10 +224,22 @@ ${SHARE.STATES[state]}`,
 
 const q = (s) => JSON.stringify(String(s));
 
-// PolestarDB as a player who picked `look` has it: the look, the welcome and
-// this version's notes seen.
-function savedFor(look) {
-	return `PolestarDB = { schema = 1, welcomeSeen = 99, settings = { ui = { skin = ${q(look.id)} } } }
+// The layouts an audit pass may pick (Theme.RegisterLayout): the id saved as
+// ui.layout and the folder that registers it (our skins' folder), loaded
+// after Polestar and the look.
+const LAYOUTS = { atlas: { id: 'atlas', addon: OWN_SKINS } };
+
+// The guide window's tab styles an audit pass may pick (guideWindow.tabStyle;
+// all but underline are drawn by Polestar/UI/TabStyles).
+const TAB_STYLES = ['underline', 'switcher', 'edge', 'strip'];
+
+// PolestarDB as a player who picked `look` (and `layout`, a LAYOUTS entry, and
+// `tabStyle`) has it: the look, the layout, the tab style, the welcome and this
+// version's notes seen.
+function savedFor(look, layout, tabStyle) {
+	const ui = `skin = ${q(look.id)}${layout ? `, layout = ${q(layout.id)}` : ''}`;
+	const gw = tabStyle ? `, guideWindow = { tabStyle = ${q(tabStyle)} }` : '';
+	return `PolestarDB = { schema = 1, welcomeSeen = 99, settings = { ui = { ${ui} }${gw} } }
 do local WN = Polestar.UI and Polestar.UI.WhatsNew; if WN and WN.LATEST then PolestarDB.whatsNewSeen = WN.LATEST end end`;
 }
 
@@ -226,42 +263,32 @@ function filesFor(look, surface) {
 // The Lua run of one look on one surface at UI scale `scale`, set before
 // login: the addon builds and places everything at that scale, as at a
 // player's login (a later change of scale repaints, and would hide a first
-// paint's mistakes).
-function program(look, surface, prelude, scale) {
+// paint's mistakes). programOptions: buildProgram's options for it.
+function programOptions(look, surface, prelude, scale, layout, tabStyle) {
 	const missing = surface.needs ? `do local v = _G; for k in (${q(surface.needs)}):gmatch("[^.]+") do v = type(v) == "table" and v[k] or nil end; if v == nil then error(${q(`missing ${surface.needs}`)}, 0) end end\n` : '';
-	return buildProgram({
+	return {
 		stubs: surface.stubs || ['stub_ui.lua'],
 		before: [P.panelBefore(surface, prelude), `dofile(${q(DRIVER)})`, `dofile(${q(AUDIT_LUA)})`].join('\n'),
-		addons: [{ name: 'Polestar', files: filesFor(look, surface) }, ...(surface.addons || []), ...(look.addon ? [look.addon] : [])],
-		saved: { Polestar: savedFor(look) },
+		addons: [...new Set([{ name: 'Polestar', files: filesFor(look, surface) }, ...(surface.addons || []), ...(look.addon ? [look.addon] : []), ...(layout ? [layout.addon] : [])])],
+		saved: { Polestar: savedFor(look, layout, tabStyle) },
 		script: `UIParent:SetScale(${scale})\n${surface.stubs ? '' : 'uistub.install()\n'}stub.login()\nstub.advance(1)\n${missing}${surface.script}\nstub.advance(1)\naudit.dump(${q(surface.key)}, ${scale})`,
-	});
+	};
 }
 
-// One look on one surface at one scale: its dumps (at login, after a
-// repaint), or its error.
-function run(look, surface, prelude, scale) {
-	return new Promise((done) => {
-		const file = path.join(os.tmpdir(), `polestar-audit-${process.pid}-${look.id}-${surface.key}-${scale}-${Math.random().toString(36).slice(2)}.lua`);
-		fs.writeFileSync(file, program(look, surface, prelude, scale));
-		const child = spawn(findLua(), [file], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-		const out = [];
-		let err = '';
-		child.stdout.on('data', (d) => out.push(d));
-		child.stderr.on('data', (d) => (err += d));
-		child.on('close', (code) => {
-			fs.rmSync(file, { force: true });
-			const stdout = Buffer.concat(out).toString('utf8');
-			if (code !== 0) {
-				// The error, without the interpreter's name, the traceback or the
-				// generated script's own path.
-				const why = (err.trim() || stdout.trim().split('\n').slice(-3).join(' ')).split(/\s*stack traceback:/)[0];
-				return done({ error: why.replace(/^\S*lua\S*: /, '').replace(/\S*polestar-audit-[^\s:]*\.lua:\d+: /g, '').split('\n').slice(0, 2).join(' | ') });
-			}
-			const dumps = parseEmitted(stdout).filter((e) => e && e.objects);
-			done(dumps.length ? { dumps } : { error: 'no dump emitted' });
-		});
-	});
+// One look on one surface at one scale, on one of the pool's processes: its
+// dumps (at login, after a repaint), or its error.
+async function run(pool, look, surface, prelude, scale, layout, tabStyle) {
+	let emitted;
+	try {
+		({ emitted } = await pool.runAddon(programOptions(look, surface, prelude, scale, layout, tabStyle)));
+	} catch (e) {
+		// The error after what the run wrote to stderr (as a lone Lua prints
+		// them), without the traceback or the generated script's own path.
+		const why = `${e.stderr || ''}${e.message.replace(/^Lua failed \(in pool\):\n/, '')}`.split(/\s*stack traceback:/)[0];
+		return { error: why.trim().replace(/\S*polestar-pool-[^\s:]*\.lua:\d+: /g, '').split('\n').slice(0, 2).join(' | ') };
+	}
+	const dumps = emitted.filter((e) => e && e.objects);
+	return dumps.length ? { dumps } : { error: 'no dump emitted' };
 }
 
 // ---------------------------------------------------------------------------
@@ -544,7 +571,9 @@ function analyze(dump, surface, fonts) {
 			const h = Math.min(t.y1, ir.y + ir.h) - Math.max(t.y0, ir.y);
 			if (w > 0.5 && h > 0.5) add('close', describe(b), `its mark lies over "${s.plain.trim().slice(0, 30)}"`);
 		}
-		if (!kit || surface.family !== 'guide') continue;
+		// A menu bar's glyph ("Hide window" in the guide window's menu) is drawn
+		// at the bar's size like its neighbours: no window's close to match.
+		if (!kit || surface.family !== 'guide' || b.barIcon) continue;
 		const s = scaleOf(b);
 		const target = b.tabClose ? rects.get(b.id).w / s : ink.art ? look.iconBtn + 2 : look.guideIcon;
 		if (ink.size > target + 0.5) add('close', describe(b), `${ink.size.toFixed(1)} units drawn, the ${b.tabClose ? 'tab close target' : ink.art ? "card's close" : "window's icon glyph"} is ${target}`);
@@ -577,24 +606,35 @@ function merge(look, surface, perScale) {
 	return [...by.values()];
 }
 
-async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, jobs = Math.max(1, Math.min(4, os.cpus().length - 1)), slack = 1.15, onRun = null } = {}) {
+// `layout`: a LAYOUTS id, picked by the player before login on every run (none: Polestar's own).
+// `tabStyle`: a TAB_STYLES entry, picked the same way (none: the default).
+async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, layout = null, tabStyle = null, jobs = Math.max(1, Math.min(4, os.cpus().length - 1)), slack = 1.15, onRun = null } = {}) {
+	const lay = layout ? LAYOUTS[layout] : null;
+	if (layout && !lay) throw new Error(`audit: no layout ${layout}`);
+	if (tabStyle && !TAB_STYLES.includes(tabStyle)) throw new Error(`audit: no tab style ${tabStyle}`);
 	const fonts = fit.fontsFor(slack);
 	const prelude = P.metricsLua(fonts);
 	const tasks = [];
 	for (const look of looks) for (const surface of surfaces) for (const scale of scales) tasks.push({ look, surface, scale, found: null });
 	const runs = [];
+	const pool = new LuaPool({ size: Math.min(jobs, tasks.length) });
 	let next = 0;
 	const worker = async () => {
 		while (next < tasks.length) {
 			const task = tasks[next++];
 			const { look, surface, scale } = task;
 			const t0 = Date.now();
-			const r = await run(look, surface, prelude, scale);
+			const r = await run(pool, look, surface, prelude, scale, lay, tabStyle);
 			task.found = r.error ? [{ check: 'shown', where: surface.roots.join(', '), detail: `could not be built: ${r.error}` }] : r.dumps.flatMap((d) => analyze(d, surface, fonts).map((f) => ({ ...f, state: d.extra.state })));
 			// The look itself in use: a look the run fell back from is not checked at all.
 			for (const d of r.dumps || []) {
 				const drawn = d.extra.look && d.extra.look.skin;
 				if (drawn && drawn !== look.id) task.found.push({ check: 'error', where: 'the look', detail: `${look.id} did not apply: ${drawn} drew the surface`, state: d.extra.state });
+				const laid = (d.extra.look && d.extra.look.layout) || null;
+				if (lay && laid !== lay.id) task.found.push({ check: 'error', where: 'the layout', detail: `${lay.id} did not apply: ${laid || "Polestar's own"} laid the surface out`, state: d.extra.state });
+				// The style picked, wherever the window draws tabs in a style (none in compact mode's underline).
+				const style = d.extra.look && d.extra.look.tabStyle;
+				if (tabStyle && style && style !== tabStyle && !(tabStyle === 'strip' && style === 'edge')) task.found.push({ check: 'error', where: 'the tab style', detail: `${tabStyle} did not apply: the tabs were drawn as ${style}`, state: d.extra.state });
 			}
 			const ms = Date.now() - t0;
 			runs.push({ look: look.id, surface: surface.key, scale, ms });
@@ -604,6 +644,7 @@ async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, jobs
 	try {
 		await Promise.all(Array.from({ length: Math.min(jobs, tasks.length) }, worker));
 	} finally {
+		pool.close();
 		P.cleanupPacks();
 	}
 	// In the looks' and surfaces' order, each one's scales merged.
@@ -617,9 +658,9 @@ async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, jobs
 
 const line = (f) => `${f.look} · ${f.surface} · ${f.check} · ${f.where}: ${f.detail}${f.scales.length < SCALES.length ? ` (at ${f.scales.join(', ')})` : ''}${f.states.length < STATES.length ? ` (${f.states[0] === 'login' ? 'at login' : 'after a repaint'})` : ''}`;
 
-module.exports = { audit, analyze, program, run, LOOKS, SURFACES, SCALES, MIN_CONTRAST, line };
+module.exports = { audit, analyze, programOptions, LOOKS, SURFACES, SCALES, LAYOUTS, TAB_STYLES, MIN_CONTRAST, line };
 
-// node tools/preview/audit.js [look ...] [--surface key,...] [--scale s,...] [--jobs n]: the findings, one per line.
+// node tools/preview/audit.js [look ...] [--surface key,...] [--scale s,...] [--layout id] [--tab-style s] [--jobs n]: the findings, one per line.
 if (require.main === module) {
 	const args = process.argv.slice(2);
 	const opt = (k) => {
@@ -629,10 +670,12 @@ if (require.main === module) {
 	const only = opt('--surface');
 	const at = opt('--scale');
 	const jobs = Number(opt('--jobs')) || undefined;
+	const layout = opt('--layout');
+	const tabStyle = opt('--tab-style');
 	const looks = args.length ? LOOKS.filter((l) => args.includes(l.id)) : LOOKS;
 	const surfaces = only ? SURFACES.filter((s) => only.split(',').includes(s.key)) : SURFACES;
 	const scales = at ? at.split(',').map(Number) : SCALES;
-	audit({ looks, surfaces, scales, jobs, onRun: (l, s, scale, ms) => process.stderr.write(`${l.id}/${s.key}@${scale} ${ms} ms\n`) }).then(({ findings }) => {
+	audit({ looks, surfaces, scales, layout, tabStyle, jobs, onRun: (l, s, scale, ms) => process.stderr.write(`${l.id}/${s.key}@${scale} ${ms} ms\n`) }).then(({ findings }) => {
 		for (const f of findings) console.log(line(f));
 		console.log(`${findings.length} findings`);
 	});

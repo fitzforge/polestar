@@ -153,12 +153,23 @@ local function directTravelCost(from, to)
 end
 ns.DirectTravelCost = directTravelCost
 
-function ns.TravelCost(from, to)
+-- `from` nil: the player where they stand, the way the arrow would take them:
+-- flights they know from here and the Hearthstone or a teleport when it pays
+-- (Nav.EstimateTravel's own player estimate); a point never counts those.
+-- `coarse` (the player only): kept by the player's coarse position for the
+-- next ranking of the same places (Nav.EstimateTravelCoarse).
+function ns.TravelCost(from, to, coarse)
 	local nav = ns.Nav
-	if nav and nav.EstimateTravel then
+	local estimate = coarse and from == nil and nav and nav.EstimateTravelCoarse
+	if estimate then
+		local ok, s = pcall(estimate, to)
+		if ok and type(s) == "number" then return s end
+	elseif nav and nav.EstimateTravel then
 		local ok, s = pcall(nav.EstimateTravel, from, to)
 		if ok and type(s) == "number" then return s end
 	end
+	from = from or ns.PlayerPoint()
+	if not from then return nil end
 	return directTravelCost(from, to)
 end
 
@@ -175,6 +186,14 @@ end
 
 local function isNum(v) return type(v) == "number" end
 local function isStr(v) return type(v) == "string" and v ~= "" end
+-- A specialisation's list of spells (the `spec` goal and predicate, format 12): two or more spell ids.
+local function isSpecs(v)
+	if type(v) ~= "table" or #v < 2 then return false end
+	for i = 1, #v do
+		if not isNum(v[i]) then return false end
+	end
+	return true
+end
 
 -- verb -> { field = checker }
 local REQUIRED = {
@@ -187,7 +206,7 @@ local REQUIRED = {
 	equip = { item = isNum, itemName = isStr },
 	kill = { target = isStr },
 	collect = { item = isNum, itemName = isStr },
-	["goto"] = { map = isNum, x = isNum, y = isNum },
+	["goto"] = {}, -- `map`, `x` and `y`, or `candidates` for `goto … nearest` (format 12)
 	talk = { npc = isNum, npcName = isStr },
 	interact = { object = isNum, objName = isStr },
 	use = { item = isNum, itemName = isStr },
@@ -208,6 +227,10 @@ local REQUIRED = {
 	note = { text = isStr },
 	skill = { skill = isStr, level = isNum },
 	learn = { spell = isNum, spellName = isStr },
+	-- A specialisation to pick (format 12): the spell, and every spell of which a character learns one (`specs`).
+	spec = { spell = isNum, spellName = isStr, specs = isSpecs },
+	-- One way of the guide's choice (format 13): its key and its label.
+	way = { way = isStr, text = isStr },
 	cast = { spell = isNum, spellName = isStr },
 	buff = { spell = isNum, spellName = isStr },
 	craft = { spell = isNum, spellName = isStr },
@@ -298,6 +321,12 @@ local function checkWhen(list)
 		elseif k == "knows" then
 			-- A spell id (format 5).
 			if not isNum(p.spell) then return false end
+		elseif k == "spec" then
+			-- A specialisation's spell and its list (format 12).
+			if not (isNum(p.spell) and isSpecs(p.specs)) then return false end
+		elseif k == "way" then
+			-- A way of the guide's choice, by its key (format 13).
+			if not isStr(p.way) then return false end
 		elseif k == "taxi" then
 			-- A flight point by name, with its taxi node when the compiler knew it (format 10).
 			if not (isStr(p.name) and (p.node == nil or isNum(p.node))) then return false end
@@ -516,9 +545,12 @@ local function checkGoal(goal)
 		return "bad gather"
 	end
 	if goal.text ~= nil and type(goal.text) ~= "string" then return "bad text" end
+	if goal.currentLog ~= nil and (goal.currentLog ~= true or goal.t ~= "turnin") then return "bad currentLog" end
 	if goal.t == "rep" and (goal.standing < 1 or goal.standing > 8) then return "standing outside 1-8" end
 	-- `either` (format 11): one of its step's set.
 	if goal.either ~= nil and goal.either ~= true then return "bad either" end
+	-- `lure` (format 11): an optional `use` of a fishing lure for its step's waters (Engine Own.lureShown).
+	if goal.lure ~= nil and not (goal.lure == true and goal.t == "use") then return "bad lure" end
 	-- Points inside a `rep` goal's standing, and a `buff` or `equip` goal's `off` (format 11).
 	if goal.points ~= nil and not (goal.t == "rep" and isNum(goal.points) and goal.points >= 1) then return "bad points" end
 	if goal.off ~= nil and not ((goal.t == "buff" or goal.t == "equip") and goal.off == true) then return "bad off" end
@@ -536,6 +568,9 @@ local function checkGoal(goal)
 	end
 	if goal.t == "sethome" and not isStr(goal.location) and type(goal.candidates) ~= "table" then
 		return "sethome needs location"
+	end
+	if goal.t == "goto" and type(goal.candidates) ~= "table" and not (isNum(goal.map) and isNum(goal.x) and isNum(goal.y)) then
+		return "goto needs map, x, y"
 	end
 	if goal.candidates ~= nil then
 		if type(goal.candidates) ~= "table" or #goal.candidates == 0 then return "bad candidates" end
@@ -628,8 +663,15 @@ local function validate(def)
 	if def.next ~= nil and not isStr(def.next) then return "bad next" end
 	if def.faction ~= nil and not isStr(def.faction) then return "bad faction" end
 	if def.category ~= nil and not isStr(def.category) then return "bad category" end
+	if def.kind ~= nil and not isStr(def.kind) then return "bad kind" end
 	if def.pitch ~= nil and not isStr(def.pitch) then return "bad pitch" end
 	if def.folder ~= nil and not isStr(def.folder) then return "bad folder" end
+	if def.skillLines ~= nil then
+		if type(def.skillLines) ~= "table" or #def.skillLines < 1 then return "bad skillLines" end
+		for i = 1, #def.skillLines do
+			if not isNum(def.skillLines[i]) then return "bad skillLines" end
+		end
+	end
 	if def.collects ~= nil then
 		if type(def.collects) ~= "table" then return "bad collects" end
 		for i = 1, #def.collects do
@@ -753,16 +795,19 @@ Guides.Validate = validate
 ---------------------------------------------------------------------------
 
 -- Every format Polestar has shipped (docs/PACK_FORMAT.md, "Versioning").
-Guides.FORMATS = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true }
+Guides.FORMATS = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, [12] = true, [13] = true }
 -- Pack ids only Polestar's own packs may give (forge-guide's RESERVED_IDS and
 -- format.js's have the same): a pack registering one is refused, unless it
 -- comes from the addon the id belongs to (RESERVED_ADDON: ours,
--- Polestar_Guides, and our experimental guides, Polestar_Experimental).
+-- Polestar_Guides, and our experimental guides, Polestar itself: they are
+-- compiled into Polestar/Experimental/, #3507).
 -- Lookup's and the imported guides' packs register as their files load,
 -- before any pack can.
 Guides.RESERVED = { guides = true, forever = true, lookup = true, draft = true, polestar = true, imported = true, ["polestar-experimental"] = true }
 local OFFICIAL_ADDON = "Polestar_Guides"
-local RESERVED_ADDON = { guides = OFFICIAL_ADDON, ["polestar-experimental"] = "Polestar_Experimental" }
+local RESERVED_ADDON = { guides = OFFICIAL_ADDON, ["polestar-experimental"] = ADDON }
+-- The folder inside Polestar's own of a pack it registers itself (forge-guide's OwnExtra dir).
+local INSIDE = { ["polestar-experimental"] = "Experimental" }
 
 -- Is pack id `id` reserved, and `addon` not the addon it belongs to?
 local function reservedAgainst(id, addon)
@@ -773,7 +818,7 @@ end
 -- addons: pack id -> the setting that shows them (on by default). Their
 -- guides are listed with ours (UI/Picker.lua: Leveling, in their band),
 -- never on the Community guides page (Guides.Packs leaves their own record
--- out). Polestar_Experimental is one: its guides are shown unless the
+-- out). The experimental guides are one: they are shown unless the
 -- player switched them off (Options, Guide: Show experimental guides).
 Guides.OWN_EXTRA = { ["polestar-experimental"] = "behavior.experimentalGuides" }
 ns.RegisterDefaults("behavior", { experimentalGuides = true })
@@ -791,7 +836,7 @@ local find = string.find
 
 -- Does pack `packId` own guide id `guideId`? Ours (`guides`) owns forever/
 -- and draft/, the internal `lookup` pack lookup/, the `imported` pack (guides
--- pasted on the Import page, Core/Import.lua) every `<author>/` that is a
+-- pasted in Settings, Community guides, Core/Import.lua) every `<author>/` that is a
 -- valid pack id no one reserved, every other pack `<id>/`.
 function Guides.OwnsId(packId, guideId)
 	if type(packId) ~= "string" or type(guideId) ~= "string" then return false end
@@ -916,7 +961,7 @@ function ns.RegisterPack(meta)
 		r.status = "on"
 		return true
 	end
-	-- The guides pasted on the Import page (Core/Import.lua), registered as
+	-- The guides pasted in Settings, Community guides (Core/Import.lua), registered as
 	-- its file loads, before any pack can: listed in the guide menu as
 	-- "Imported", never on the Community guides page, never suggested.
 	if id == "imported" and meta.imported and not packs[id] then
@@ -979,22 +1024,26 @@ end
 -- def: a compiled guide (ARCHITECTURE, "Guide data"); def.pack names its
 -- registered pack, which must own def.id. A pack registering one of its own
 -- ids again replaces that guide in its first slot. -> ok, err
--- A step's picture is a file in the pack's addon folder: its texture path
+-- A step's picture is a file in the pack's addon folder (a pack Polestar
+-- registers itself: its folder inside Polestar's, INSIDE): its texture path
 -- from the addon that registered the pack. A pack without an addon folder
 -- (imported guides, Lookup's) has no files, so shows none.
 function Own.stepImages(steps, r)
+	local home = r and r.addon and (r.addon == ADDON and INSIDE[r.id] and (ADDON .. "\\" .. INSIDE[r.id]) or r.addon)
 	for _, step in ipairs(steps) do
 		local image = step.image
 		if image then
-			image.texture = r and r.addon and ("Interface\\AddOns\\" .. r.addon .. "\\" .. (image.file:gsub("/", "\\"))) or nil
+			image.texture = home and ("Interface\\AddOns\\" .. home .. "\\" .. (image.file:gsub("/", "\\"))) or nil
 		end
 	end
 end
 
 ---------------------------------------------------------------------------
 -- Deferred steps. A race part's guide (docs/PACK_FORMAT.md, "Race parts")
--- carries its steps as one Lua source string, `stepsSrc` (`return { ... }`),
--- with `stepCount`: a guide nobody opens costs its string, not its tables.
+-- and a side-shelf guide of our pack (every guide that is not a leveling
+-- guide: class, profession, reputation, collectible...; "Format 8") carry
+-- their steps as one Lua source string, `stepsSrc` (`return { ... }`), with
+-- `stepCount`: a guide nobody opens costs its string, not its tables.
 -- The first read of `def.steps` runs it (Guides.Steps): the steps are
 -- checked, their pictures placed, their texts put in the client's language
 -- and escaped, as at registration. Guides.Release drops them again (the
@@ -1003,20 +1052,25 @@ end
 
 Own.live = {} -- guide id -> true while its deferred steps are in
 
-function Guides.Steps(def)
-	local steps = rawget(def, "steps")
-	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
+-- A deferred guide's source run and checked: -> its steps as written, or nil
+-- (the pack's problem noted) when refused.
+function Own.readSource(def)
 	-- Pure data (local tables and `return { ... }`): run in an empty environment,
 	-- so text that slipped past escaping can't reach the game's or Polestar's globals.
 	local fn = loadstring(def.stepsSrc, "=" .. tostring(def.id))
 	local ok, list = false, nil
 	if fn then setfenv(fn, {}); ok, list = pcall(fn) end
 	local err = not (ok and type(list) == "table") and "bad steps" or Own.validateSteps(list)
-	if err then
-		local r = packs[def.pack]
-		if r then problem(r, "guide-refused", (L["Guide %s was refused: %s."]):format(escape(def.id), escape(err)), def.id) end
-		list = { { title = def.title, goals = { { t = "note", text = L["This guide could not be read."] } } } }
-	end
+	if not err then return list end
+	local r = packs[def.pack]
+	if r then problem(r, "guide-refused", (L["Guide %s was refused: %s."]):format(escape(def.id), escape(err)), def.id) end
+	return nil
+end
+
+function Guides.Steps(def)
+	local steps = rawget(def, "steps")
+	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
+	local list = Own.readSource(def) or { { title = def.title, goals = { { t = "note", text = L["This guide could not be read."] } } } }
 	Own.stepImages(list, packs[def.pack])
 	Own.packedGoals(list)
 	Own.trainZones(list, packs[def.pack])
@@ -1025,6 +1079,19 @@ function Guides.Steps(def)
 	escapeTree(list, {}, ID_KEYS)
 	Own.live[def.id] = true
 	return list
+end
+
+-- Guide def's steps for a scan that reads only what the steps ask for
+-- (their verbs, quests, `only`), never their texts: the steps when they are
+-- in; a deferred guide's as its source writes them, nothing prepared and
+-- nothing kept (no pictures placed, texts put in the client's language or
+-- escaped, and the guide not live: Guides.Steps' work, about half a read's
+-- time); nil when refused. Read-only: the scan must not keep the steps or
+-- goals themselves.
+function Guides.ReadSteps(def)
+	local steps = rawget(def, "steps")
+	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
+	return Own.readSource(def)
 end
 
 Own.DEFERRED = { __index = function(def, k) if k == "steps" then return Guides.Steps(def) end end }
@@ -1053,6 +1120,28 @@ function Own.sweep()
 end
 ns.On("TABS_CHANGED", Own.sweep)
 ns.On("GUIDE_CHANGED", Own.sweep)
+
+-- Whether guide def carries deferred steps (read in on first use).
+function Guides.StepsDeferred(def)
+	return type(def) == "table" and type(rawget(def, "stepsSrc")) == "string"
+end
+
+-- Guide `id`'s steps for one look (an index, a check, the guide menu's
+-- facts): -> steps | nil, fresh. `fresh`: a deferred guide's steps were read
+-- in for this look; Guides.Unpeek(id, fresh) gives them back after, unless a
+-- tab shows the guide by then. What the caller keeps must not be the steps
+-- or goals themselves (they would stay in memory): copy what it needs.
+function Guides.Peek(id)
+	local def = Guides.Get(id)
+	if not def then return nil, false end
+	local fresh = Guides.StepsDeferred(def) and rawget(def, "steps") == nil
+	return def.steps, fresh
+end
+
+function Guides.Unpeek(id, fresh)
+	local E = ns.Engine
+	if fresh and not (E and E.TabIds and E.TabIds()[id]) then Guides.Release(id) end
+end
 
 -- Whether the player's class is among `classes` (a race part's guide of one
 -- class route registers only for that class: its other classes' routes are
@@ -1192,13 +1281,12 @@ local function packState(id)
 	return type(p) == "table" and p or nil
 end
 
--- Packs whose addon the client loads only on demand (## LoadOnDemand: 1;
--- Polestar's own Polestar_Experimental is one): pack id -> its addon. Such a
--- community pack is off until the player switches it on on the Community
--- guides page; one of Polestar's extra packs is on until its setting is
--- switched off (Guides.OWN_EXTRA). Its addon loads then, and at every login
--- while it stays on (Own.loadDemand), so one left off costs its row and
--- nothing more.
+-- Packs whose addon the client loads only on demand (## LoadOnDemand: 1):
+-- pack id -> its addon. Such a community pack is off until the player
+-- switches it on on the Community guides page; its addon loads then, and at
+-- every login while it stays on (Own.loadDemand), so one left off costs its
+-- row and nothing more. Polestar's extra packs load with Polestar (since
+-- 0.4.3, #3507), shown until their setting is switched off (Guides.OWN_EXTRA).
 Own.demand = {}
 
 -- Is pack `id` shown? Internal packs always are; one of Polestar's extra
@@ -1341,12 +1429,46 @@ end
 Own.demandFailed = {} -- addon -> why it did not load (Data.Pack's reason)
 Own.demandWaiting = {} -- pack id -> true while its load waits for the fight to end
 
+-- Polestar's own extra packs' guides (forge-guide's OwnExtra: compiled into
+-- a folder inside Polestar's own since 0.4.3, #3507): their Guides.lua hands
+-- them over in one function, run the first time the pack is shown (at login
+-- while it is, or when the player switches it on), as the load-on-demand
+-- folder they had loaded then.
+Own.deferred = {} -- pack id -> the function that registers its guides, until it runs
+function ns.DeferGuides(packId, fn)
+	if type(packId) ~= "string" or type(fn) ~= "function" or not Guides.OWN_EXTRA[packId] then return end
+	local r = packs[packId]
+	if not (r and Own.ownExtra(r)) then return end
+	Own.deferred[packId] = fn
+	Own.demand[packId] = r.addon
+end
+
+-- Whether pack `id`'s guides still wait to come in (Polestar.DeferGuides).
+function Guides.Deferred(id)
+	return Own.deferred[id] ~= nil
+end
+
 -- Loads the addon of on-demand pack `id` when it is switched on, listed from
 -- its TOC (not in yet) and the client can load it, never in combat (Data.Pack;
 -- PLAYER_REGEN_ENABLED loads it after the fight). Its files register the pack
 -- and its guides, and the scan then lists it as registered, or says why it did
--- not load. -> whether guides came in
+-- not load. One of Polestar's own extra packs runs its deferred guides
+-- instead (Polestar.DeferGuides). -> whether guides came in
 function Own.loadDemand(id)
+	local deferred = Own.deferred[id]
+	if deferred then
+		if not packShown(id) then return false end
+		-- Never in a fight, as an addon's load: once it ends.
+		if InCombatLockdown and InCombatLockdown() then
+			Own.demandWaiting[id] = true
+			return false
+		end
+		Own.demandWaiting[id], Own.deferred[id] = nil, nil
+		local count = #order
+		local ok, err = pcall(deferred)
+		if not ok then ns.Debug("Guides: " .. id .. ": " .. tostring(err)) end
+		return #order > count
+	end
 	local name = Own.demand[id]
 	local r = name and installed[name]
 	if not r then return false end
@@ -1375,9 +1497,8 @@ function Own.loadDemandAll()
 end
 
 -- One of Polestar's extra packs whose setting changed (the Options toggle,
--- Guides.SetPackShown, a reset or another profile): its record follows, its
--- addon loads when it comes on (never in a fight: after it), and the guide
--- menu hears of it. Before login the login does all of that.
+-- Guides.SetPackShown, a reset or another profile): its record follows and
+-- the guide menu hears of it. Before login the login does that.
 Own.extraShown = {} -- pack id -> shown when last applied
 function Own.extraChanged(id)
 	local shown = packShown(id)
@@ -1482,7 +1603,8 @@ function Guides.ScanInstalled()
 	local player = C.Readable(UnitGUID and UnitGUID("player")) or C.Readable(UnitName and UnitName("player")) or nil
 	for i = 1, A.GetNumAddOns() do
 		local name, _, _, _, reason = A.GetAddOnInfo(i)
-		local id = type(name) == "string" and meta(name, "X-Polestar-Pack") or nil
+		-- Polestar_Experimental left installed from before 0.4.3 is no pack (Data.Folded).
+		local id = type(name) == "string" and not ns.Data.Folded(name) and meta(name, "X-Polestar-Pack") or nil
 		if id then
 			if reason == "DEMAND_LOADED" or Own.isDemand(name) then Own.markDemand(id, name) end
 			local r = registeredBy(name)
@@ -1551,9 +1673,25 @@ end
 -- only for a saved tab of one of its guides (Own.loadForSaved): the guide
 -- menu never lists them (Guides.OtherFaction). Their guides register into the
 -- pack. A load the faction (not known yet) or combat put off is done at
--- login or after the fight.
+-- login or after the fight. Polestar's own faction parts carry their races'
+-- guides and legs themselves (#3507: Guides_<race>.lua, Legs_<race>.lua, each
+-- starting with Polestar.IsPlayerRace): such a pack has no race part to load,
+-- and a Polestar_Guides_<race> folder left from before 0.4.3 stays unloaded.
 local FACTIONS = { "Alliance", "Horde" }
 local partsWaiting = {} -- pack addon -> true while its parts' load is put off
+local racesCarried = {} -- pack addon -> true once its faction part carried its races' files
+local partLoading -- the pack addon whose faction part is loading
+
+-- Is the player of race `race` (a race file: UnitRace's second return)? A
+-- race file in a faction part asks before it registers anything, so a
+-- player keeps only their own race's guides and legs. A race not known yet
+-- answers true (the legs of one guide are the same for every race that
+-- follows it).
+function ns.IsPlayerRace(race)
+	if partLoading then racesCarried[partLoading] = true end
+	local mine = UnitRace and ns.Compat.Readable((select(2, UnitRace("player"))))
+	return type(mine) ~= "string" or mine == "" or mine == race
+end
 
 local function loadParts(name)
 	local faction = ns.Compat.GetPlayerFaction()
@@ -1565,11 +1703,13 @@ local function loadParts(name)
 	for _, f in ipairs(FACTIONS) do
 		-- A faction still unknown at login (none the client names): both.
 		if not faction or f == faction then
+			partLoading = name
 			local _, reason = ns.Data.Pack(name .. "_" .. f)
+			partLoading = nil
 			if reason == "combat" then partsWaiting[name] = true end
 		end
 	end
-	if partsWaiting[name] or not UnitRace then return end
+	if partsWaiting[name] or racesCarried[name] or not UnitRace then return end
 	local _, race = UnitRace("player")
 	race = ns.Compat.Readable(race)
 	if type(race) ~= "string" or race == "" then return end
@@ -1594,16 +1734,6 @@ local function registering(fn)
 		end
 	end
 	return true
-end
-
--- Loads both faction parts of every pack that has them. Never in combat
--- (Data.Pack; a later call loads them).
-function Own.loadFactions()
-	for _, r in ipairs(records) do
-		if r.addon and loaded[r.addon] and accepted(r) then
-			for _, f in ipairs(FACTIONS) do ns.Data.Pack(r.addon .. "_" .. f) end
-		end
-	end
 end
 
 -- Whether `next` option `id` of guide `from` is the other side's guide in
@@ -1728,29 +1858,42 @@ function Guides.List()
 	return out
 end
 
--- Where a guide starts: its first goal with coordinates (cached).
+-- Where a guide starts for a character (`player`: Compat.GetPlayerInfo()'s,
+-- the player's by default): its first goal with coordinates that is for
+-- them, in a step that is for them (`only`: an Undead's Silverpine does not
+-- start at the Orgrimmar flight master its Orc, Troll and Tauren take,
+-- #3344). Cached per guide and character kind.
 local startOf = setmetatable({}, { __mode = "k" })
-local function guideStart(g)
-	local p = startOf[g]
+local function guideStart(g, player)
+	player = player or ns.Compat.GetPlayerInfo()
+	local who = tostring(player.race) .. "|" .. tostring(player.class) .. "|" .. tostring(player.faction)
+	local mine = startOf[g]
+	if not mine then
+		mine = {}
+		startOf[g] = mine
+	end
+	local p = mine[who]
 	if p == nil then
 		p = false
 		for _, step in ipairs(g.steps) do
-			for _, goal in ipairs(step.goals) do
-				if goal.map and goal.x and goal.y then
-					p = { map = goal.map, x = goal.x, y = goal.y, f = goal.f }
-					break
+			if Guides.Matches(step.only, player) then
+				for _, goal in ipairs(step.goals) do
+					if goal.map and goal.x and goal.y and Guides.Matches(goal.only, player) then
+						p = { map = goal.map, x = goal.x, y = goal.y, f = goal.f }
+						break
+					end
 				end
 			end
 			if p then break end
 		end
-		startOf[g] = p
+		mine[who] = p
 	end
 	return p or nil
 end
 Guides.Start = guideStart
 
 -- Packs never suggested and never part of the route, whatever Suggest
--- guides from says: Polestar's experimental guides (Polestar_Experimental,
+-- guides from says: Polestar's experimental guides (Polestar/Experimental/,
 -- alpha) are listed with ours in the guide menu, with an "Experimental"
 -- chip, and followed only when the player opens one there or picks its zone
 -- where a route choice offers it.
@@ -1898,7 +2041,7 @@ function Guides.ExperimentalLoadable(id)
 	local e = Own.experimental[id]
 	local r = e and Guides.Pack(e.pack)
 	if not (r and accepted(r)) then return false end
-	if r.tocOnly then return true end
+	if r.tocOnly or Own.deferred[r.id] then return true end
 	return guides[id] ~= nil
 end
 
@@ -1964,7 +2107,7 @@ local function rank(packId, player, here, zone)
 				local specific = ((g.races and #g.races > 0) or (g.classes and #g.classes > 0)) and 0 or 1
 				local inZone = ((here and g.zone == here.map) or (zone and g.zoneName == zone)) and 0 or 1
 				local band = math.huge
-				local start = here and guideStart(g)
+				local start = here and guideStart(g, player)
 				if start then
 					local cost = ns.TravelCost(here, start)
 					if cost then band = math.floor(cost / TRAVEL_TIE) end
@@ -2036,20 +2179,57 @@ function Guides.DropImported(id)
 end
 
 -- Guide ids a cutover retired (Polestar.RetireGuides(packId, ids), from a
--- pack's retired.json): a saved tab of one opens its successor, that pack's
--- leveling guide for the player now (Guides.Successor), so a character keeps
--- a guide across the cutover; its progress is read again from the quest log.
+-- pack's retired.json): a saved tab of one opens its successor, the guide it
+-- became when retired.json names one (`ids["<old id>"] = "<new id>"`), else
+-- that pack's leveling guide for the player now (Guides.Successor), so a
+-- character keeps a guide across the cutover; its progress is read again
+-- from the quest log.
 local retired = {} -- id -> pack id
+local retiredTo = {} -- id -> the guide it became
 
 function ns.RetireGuides(packId, list)
 	if type(packId) ~= "string" or type(list) ~= "table" then return end
 	for _, id in ipairs(list) do
 		if type(id) == "string" then retired[id] = packId end
 	end
+	for id, to in pairs(list) do
+		if type(id) == "string" and type(to) == "string" and retired[id] == packId then retiredTo[id] = to end
+	end
 end
 
 function Guides.IsRetired(id)
 	return retired[id] ~= nil
+end
+
+-- The guide ids each faction part of a pack registers (Polestar.PartGuides(
+-- packId, { [key] = "\n<id>\n<id>\n" }), written into Polestar's own pack's
+-- Guides.lua): key "<faction>" for every race, "<faction>_<race file>" for one
+-- race. A saved tab loads the other faction's part only for an id its key for
+-- the character lists (Own.loadForSaved, #3924).
+local partGuides = {} -- pack id -> { [key] = string }
+
+function ns.PartGuides(packId, index)
+	if type(packId) ~= "string" or type(index) ~= "table" then return end
+	local kept = {}
+	for k, ids in pairs(index) do
+		if type(k) == "string" and type(ids) == "string" then kept[k] = ids end
+	end
+	partGuides[packId] = kept
+end
+
+-- Whether faction part `faction` of pack `packId` registers guide `id` for a
+-- player of race `race` (a race file; nil: unknown, any race).
+function Own.partHas(packId, faction, id, race)
+	local index = partGuides[packId]
+	if not index then return false end
+	local line = "\n" .. id .. "\n"
+	local all = index[faction]
+	if all and all:find(line, 1, true) then return true end
+	for k, ids in pairs(index) do
+		local f, r = k:match("^([^_]+)_(.+)$")
+		if f == faction and (race == nil or r == race) and ids:find(line, 1, true) then return true end
+	end
+	return false
 end
 
 -- Baked legs (pack format 7; docs/PACK_FORMAT.md, "Format 7"): a race part's
@@ -2084,12 +2264,16 @@ function Guides.Legs(id)
 	return bakedLegs[id]
 end
 
--- The successor of a retired guide id: its pack's best leveling guide for
--- the player at their level (as Suggestions ranks a pack's). nil for an id that is
--- not retired, or a guide still registered under it.
+-- The successor of a retired guide id: the guide it became when that one is
+-- registered and not the other faction's, else its pack's best leveling
+-- guide for the player at their level (as Suggestions ranks a pack's). nil
+-- for an id that is not retired, or a guide still registered under it.
 function Guides.Successor(id)
 	if not retired[id] or guides[id] then return nil end
-	local fitting, best = rank(retired[id], ns.Compat.GetPlayerInfo(), ns.PlayerPoint(), ns.Compat.GetZoneText())
+	local player = ns.Compat.GetPlayerInfo()
+	local to = retiredTo[id]
+	if to and guides[to] and not Guides.OtherFaction(guides[to], player) then return to end
+	local fitting, best = rank(retired[id], player, ns.PlayerPoint(), ns.Compat.GetZoneText())
 	return fitting[1] or best
 end
 
@@ -2146,23 +2330,153 @@ function Guides.FirstGuide()
 	return fitting[1]
 end
 
--- A saved tab of a guide no part has brought in (the other faction's, from
--- before the guide menu listed only the character's side): the parts of both
--- factions come in, so the tab is back where it was when the Engine restores
+-- A saved tab of a guide no part has brought in: the other faction's part of
+-- its pack comes in when that part has the guide for this character (the
+-- pack's PartGuides index; a tab from before the guide menu listed only the
+-- character's side), so the tab is back where it was when the Engine restores
 -- the tabs; it says whose guide it is and is not routed (Engine.OtherFaction).
+-- A tab of a guide no part has (renamed or taken out, and not retired) loads
+-- nothing: it waits as an absent tab (#3924: such a tab loaded both faction
+-- parts at every login).
 function Own.loadForSaved()
 	local s = ns.CharState and ns.CharState()
 	if type(s) ~= "table" then return end
-	local function absent(id)
-		if type(id) ~= "string" or guides[id] or retired[id] then return false end
+	local mine = ns.Compat.GetPlayerFaction()
+	local race = UnitRace and ns.Compat.Readable((select(2, UnitRace("player"))))
+	if type(race) ~= "string" or race == "" then race = nil end
+	local want, names = {}, {}
+	local function need(id)
+		if type(id) ~= "string" or guides[id] or retired[id] then return end
 		for _, r in ipairs(records) do
-			if r.addon and accepted(r) and ownsId(r.id, id) then return true end
+			if r.addon and loaded[r.addon] and accepted(r) and ownsId(r.id, id) then
+				for _, f in ipairs(FACTIONS) do
+					local name = r.addon .. "_" .. f
+					if f ~= mine and not want[name] and Own.partHas(r.id, f, id, race) then
+						want[name] = true
+						names[#names + 1] = name
+					end
+				end
+			end
 		end
-		return false
 	end
-	local missing = absent(s.guide)
-	for _, id in ipairs(type(s.tabs) == "table" and s.tabs or {}) do missing = missing or absent(id) end
-	if missing then Own.loadFactions() end
+	need(s.guide)
+	for _, id in ipairs(type(s.tabs) == "table" and s.tabs or {}) do need(id) end
+	for _, name in ipairs(names) do ns.Data.Pack(name) end
+end
+
+---------------------------------------------------------------------------
+-- Guide kinds (docs/GUIDE_FORMAT.md, "Guide kind"): what the guide window
+-- shows for a guide. A guide's `kind` (compiled from its header), else its
+-- category's. Each kind leaves parts of the window and entries of its menu
+-- out (a part or entry not named is shown); `lead` puts menu entries first.
+-- Parts: "xp" (the XP line), "pace" (the route's pace), "skillBar" (the
+-- profession's skill, off unless a kind turns it on), "whileHereQuests"
+-- (While you're here rows of quests),
+-- "stillToDo" (Still to do rows), "shoppingList" (a profession guide's folded
+-- shopping list). A part may be decided by the guide: a function of it (a
+-- guide that levels one gathering profession has no shopping list: its tools
+-- and lures are steps). Menu entries: "free" (Free mode), "handins"
+-- (Hand in finished quests), "questLog" (Clean up quest log), "trainer" (the
+-- profession's nearest trainer).
+-- A part's own setting (guideWindow.xpLine, .pace, .stillToDo) still turns it off for every kind (GF.KindHas).
+-- "handin" is a dungeon's hand-in trip's (Dungeons/Handin.lua), not a guide header's: the parts a Lookup guide
+-- has, and the next-run choice on the stop that offers a quest for another run (UI/GuideFrameKindDungeon.lua).
+---------------------------------------------------------------------------
+
+local GuideKinds = {}
+ns.GuideKinds = GuideKinds
+
+GuideKinds.KINDS = {
+	leveling = {},
+	profession = {
+		parts = { xp = false, pace = false, skillBar = true, whileHereQuests = false, stillToDo = false,
+			shoppingList = function(def) return not GuideKinds.GatheringOnly(def) end },
+		menu = { free = false, handins = false, questLog = false },
+		lead = { "trainer" },
+	},
+	reputation = { parts = { pace = false } },
+	dungeon = { parts = { pace = false } },
+	class = { parts = { pace = false } },
+	collectible = { parts = { pace = false } },
+	exploration = { parts = { pace = false } },
+	misc = { parts = { pace = false } },
+	handin = { parts = { pace = false } },
+}
+-- Parts a kind shows only when it says so.
+GuideKinds.OFF_BY_DEFAULT = { skillBar = true }
+GuideKinds.BY_CATEGORY = {
+	Leveling = "leveling", Professions = "profession", Reputation = "reputation", Dungeons = "dungeon", Class = "class",
+	Collectibles = "collectible", Exploration = "exploration", Miscellaneous = "misc", Legacy = "misc",
+}
+
+-- The kind of guide `def` (a guide table or its id): its own `kind` when
+-- Polestar knows it, else its category's; "leveling" with no category, "misc"
+-- for a category Polestar does not know.
+function GuideKinds.Of(def)
+	if type(def) == "string" then def = Guides.Get(def) end
+	if type(def) ~= "table" then return "leveling" end
+	if GuideKinds.KINDS[def.kind] then return def.kind end
+	if def.category == nil then return "leveling" end
+	return GuideKinds.BY_CATEGORY[def.category] or "misc"
+end
+
+-- Whether kind `kind` shows window part `part`; `def`, the guide in view, for a part the guide decides.
+function GuideKinds.Has(kind, part, def)
+	local k = GuideKinds.KINDS[kind] or GuideKinds.KINDS.leveling
+	local v = k.parts and k.parts[part]
+	if type(v) == "function" then return v(def) and true or false end
+	if v ~= nil then return v end
+	return not GuideKinds.OFF_BY_DEFAULT[part]
+end
+
+-- Whether kind `kind`'s guide menu has entry `entry`.
+function GuideKinds.Menu(kind, entry)
+	local k = GuideKinds.KINDS[kind] or GuideKinds.KINDS.leveling
+	return not (k.menu and k.menu[entry] == false)
+end
+
+-- The menu entries kind `kind` puts first, in order (none for most kinds).
+function GuideKinds.Lead(kind)
+	local k = GuideKinds.KINDS[kind] or GuideKinds.KINDS.leveling
+	return k.lead or {}
+end
+
+-- The skill lines a profession guide levels, up to two: its `skillLines` (a paired guide's: the gathering skill,
+-- then the crafting one), else the one its sections name (a `section` for a profession band), else its first
+-- `skill`, `train` or `craft … until` goal's; none when it has no skill line. -> line, second line
+function GuideKinds.SkillLine(def)
+	if type(def) ~= "table" then return nil end
+	local lines = def.skillLines
+	if type(lines) == "table" and type(lines[1]) == "number" then
+		return lines[1], type(lines[2]) == "number" and lines[2] or nil
+	end
+	for _, s in ipairs(type(def.sections) == "table" and def.sections or {}) do
+		if type(s.skillLine) == "number" then return s.skillLine end
+	end
+	for _, step in ipairs(type(def.steps) == "table" and def.steps or {}) do
+		for _, g in ipairs(step.goals or {}) do
+			if type(g.skillLine) == "number" and (g.t == "skill" or g.t == "train" or g.untilSkill) then return g.skillLine end
+		end
+	end
+	return nil
+end
+
+-- The gathering professions' skill lines: Mining, Herbalism, Skinning, Fishing.
+GuideKinds.GATHERING = { [186] = true, [182] = true, [393] = true, [356] = true }
+
+-- Whether profession guide `def` levels gathering professions and nothing else: one, or a paired guide's two
+-- gathering ones (Herbalism + Mining); a pair with a crafting profession is not.
+function GuideKinds.GatheringOnly(def)
+	if type(def) ~= "table" then return false end
+	local lines = type(def.skillLines) == "table" and def.skillLines or nil
+	if lines and #lines > 1 then
+		for _, l in ipairs(lines) do
+			if GuideKinds.GATHERING[l] ~= true then return false end
+		end
+		return true
+	end
+	local line = (lines and lines[1]) or GuideKinds.SkillLine(def)
+	return GuideKinds.GATHERING[line] == true
 end
 
 ns.OnLogin(function()

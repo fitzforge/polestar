@@ -63,12 +63,17 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 	let out = run(r#"
 		local out = {}
 		for _, spec in ipairs(Polestar.Widgets.OptionsRegistry) do
-			if spec.page == "Quality of Life" or spec.page == "Questing" then
+			-- The guiding-only conveniences (buying and binding for a step, the flight master's) sit on the Guide page.
+			local guide = spec.page == "Guide"
+			if spec.page == "Quality of Life" or spec.page == "Questing" or guide then
 				-- A feature's switch in its section's header counts with the rows.
 				local list = { spec.toggle }
 				for _, c in ipairs(spec.controls) do list[#list + 1] = c end
+				-- A reference (W.Ref) stands for its home row elsewhere, which has the label and help.
 				for _, c in ipairs(list) do
-					out[#out + 1] = { key = c.key, kind = c.kind, label = c.label, help = c.help, page = spec.page, tab = spec.tab, section = spec.section }
+					if not c.ref and not (guide and not (c.key or ""):find("^qol%.")) then
+						out[#out + 1] = { key = c.key, kind = c.kind, label = c.label, help = c.help, page = spec.page, tab = spec.tab, section = spec.section }
+					end
 				end
 			end
 		end
@@ -79,7 +84,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 			"rewardHighlight", "rewardAutoPick", "flightAutoOpen", "flightHighlight", "flightAutoTake", "deathHelper", "instantQuestText",
 			"skipGossip", "fastLoot", "declineDuels", "repairGuild", "hideErrors", "autoReleasePvP", "declineGuildInvites",
 			"declinePartyStrangers", "acceptPartyFriends", "acceptSummon", "acceptResurrect", "buyGoals",
-			"rewardEquip", "autoBind", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
+			"rewardEquip", "autoBind", "autoReplaceEnchant", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
 			"questLoot", "instanceTrack" }) do keys[k] = Polestar.GetDefault("qol." .. k) end
 		emit(keys)
 	"#);
@@ -100,7 +105,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 	for c in specs.as_array().unwrap() {
 		let name = if truthy(&c["key"]) { text(&c["key"]) } else { text(&c["label"]) };
 		assert!(truthy(&c["label"]) && truthy(&c["help"]), "{name} has label and help");
-		assert!(c["page"] == "Questing" || c["page"] == "Quality of Life");
+		assert!(c["page"] == "Questing" || c["page"] == "Quality of Life" || c["page"] == "Guide");
 		assert!(truthy(&c["tab"]) && truthy(&c["section"]));
 	}
 	assert_eq!(defaults["rewardAutoPick"], false, "auto-pick is off by default");
@@ -109,6 +114,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 	assert_eq!(defaults["rewardEquip"], false, "wearing rewards is off by default");
 	assert_eq!(defaults["spareBag"], false, "equipping a spare bag is off by default");
 	assert_eq!(defaults["autoBind"], false, "binding the Hearthstone is off by default");
+	assert_eq!(defaults["autoReplaceEnchant"], false, "replacing an enchant without asking is off by default");
 	assert_eq!(defaults["hideQuestTracker"], false, "the game's quest tracker shows by default");
 	assert_eq!(defaults["sellJunk"], true);
 }
@@ -122,7 +128,7 @@ fn quest_item_button_the_current_use_goal_item_else_a_quest_log_item_else_a_usab
 	let out = run(r#"
 		local b = PolestarQuestItemButton
 		q.items[900] = { name = "Torch", classID = 12, spell = 11 }
-		q.items[901] = { name = "Quest Wand", classID = 12 }
+		q.items[901] = { name = "Quest Wand", classID = 12, spell = 14 }
 		q.items[902] = { name = "Bag Quest Thing", classID = 12, spell = 12 }
 		q.items[903] = { name = "Bethor's Potion", classID = 12, spell = 13 }
 		q.addItem(0, 1, 900, 2)
@@ -169,6 +175,81 @@ fn quest_item_button_the_current_use_goal_item_else_a_quest_log_item_else_a_usab
 	assert_eq!(out[4], json!(["item:902", true]));
 	assert_eq!(out[5], json!(["nil", false]));
 	assert_eq!(out[6], json!(["nil", false]));
+}
+
+// #4109 (Seeping Corruption, quest 3568): the quest hands over the Box of Empty Vials (10695) and the vials come out
+// of it. They are consumables, not quest-class items, and the button offered the Trowel of the next step's While
+// you're here row instead. Any usable item the step's quest handed over is offered, whatever its class; one that
+// can't be used (the box, opened by a right-click) is passed over.
+#[test]
+fn quest_item_button_offers_a_usable_item_of_any_class_the_step_s_quest_handed_over_4109() {
+	let out = run(r#"
+		local b = PolestarQuestItemButton
+		q.items[10695] = { name = "Box of Empty Vials", classID = 15 }
+		q.items[10687] = { name = "Empty Vial Labeled #1", classID = 0, spell = 16 }
+		q.items[4000] = { name = "Light Leather", classID = 7, spell = 17 }
+		Polestar.QuestDB = { IsLoaded = function() return true end, HandsOver = function(quest, item) return quest == 3568 and (item == 10695 or item == 10687) end }
+		q.addItem(0, 1, 4000, 1)
+		q.addItem(0, 2, 10695, 1)
+		q.addItem(0, 3, 10687, 1)
+		q.step({ { t = "collect", item = 10691, quest = 3568, oi = 1 } })
+		emit({ b:GetAttribute("item") or "nil", b:IsShown() })
+	"#);
+	assert_eq!(out[0], json!(["item:10687", true]), "the vial, past an item of no quest and the box");
+}
+
+// Tanaris Field Sampling (654) hands over the Field Testing Kit (8523) at the accept and asks for it back: the
+// Untested Samples its hyenas, basilisks and scorpids drop (9437, 9439, 9442) are tested against it when used. The
+// kit is never offered, even where the client gives it an item spell; a sample in the bags is, by the step's `use`
+// goal, and on a step without one as an item the quest needs (sourceItem and requiredItems: QuestDB.HandsOver).
+// With no sample the item button stays hidden and the step key targets the mobs that drop one. A quest log item
+// with no item spell is never offered either.
+#[test]
+fn quest_item_button_offers_tanaris_untested_sample_never_the_field_testing_kit_it_is_tested_against() {
+	let out = run(r#"
+		local b, B = PolestarQuestItemButton, QoL.Buttons
+		local function key()
+			local k, v = B.StepAction()
+			if k == "target" then return { k, v[1] } end
+			return { k or false, v or false }
+		end
+		q.items[8523] = { name = "Field Testing Kit", classID = 12, spell = 1 }
+		q.items[9439] = { name = "Untested Hyena Sample", classID = 12, spell = 11760 }
+		q.items[9450] = { name = "Quest Wand", classID = 12 }
+		Polestar.QuestDB = {
+			IsLoaded = function() return true end,
+			HandsOver = function(quest, item) return quest == 654 and (item == 8523 or item == 9437 or item == 9439 or item == 9442) end,
+			Asks = function(quest, item) return quest == 654 and (item == 8523 or item == 9438 or item == 9440 or item == 9441) end,
+		}
+		local hyenas = { { npc = 5426, npcName = "Blisterpaw Hyena" }, { npc = 5425, npcName = "Starving Blisterpaw" } }
+		local rows = {
+			{ t = "collect", item = 9439, itemName = "Untested Hyena Sample", fromNpcs = hyenas },
+			{ t = "use", item = 9439, quest = 654, oi = 2 },
+			{ t = "collect", item = 9441, quest = 654, oi = 2 },
+		}
+		-- only the kit in the bags: no item, the key targets the hyenas
+		q.addItem(0, 1, 8523, 1)
+		q.step(rows)
+		emit({ b:IsShown(), b:GetAttribute("item") or false, key(), B.TargetNames()[1] or false })
+		-- a sample looted: the use goal's item, on the button and the key
+		q.addItem(0, 2, 9439, 1)
+		rows[1].status = "done"
+		q.step(rows)
+		emit({ b:IsShown(), b:GetAttribute("item") or false, key() })
+		-- a step with only the sample counts (no use goal): the sample, never the kit before it in the bags
+		q.step({ { t = "collect", item = 9441, quest = 654, oi = 2 } })
+		emit({ b:IsShown(), b:GetAttribute("item") or false })
+		-- the sample used: a quest log item with no item spell is not offered, nor is the kit
+		q.bags[0].slots[2] = nil
+		q.specialItems[654] = 9450
+		q.addItem(0, 3, 9450, 1)
+		q.step({ { t = "collect", item = 9441, quest = 654, oi = 2 } })
+		emit({ b:IsShown(), b:GetAttribute("item") or false })
+	"#);
+	assert_eq!(out[0], json!([false, false, ["target", "Blisterpaw Hyena"], "Blisterpaw Hyena"]), "the kit alone: no button, the key targets");
+	assert_eq!(out[1], json!([true, "item:9439", ["item", 9439]]), "the sample: on the button and the key");
+	assert_eq!(out[2], json!([true, "item:9439"]), "no use goal: the sample the quest needs, not the kit");
+	assert_eq!(out[3], json!([false, false]), "no item spell, or the kit: nothing");
 }
 
 #[test]
@@ -242,8 +323,8 @@ fn secure_buttons_changes_during_combat_wait_for_player_regen_enabled_display_st
 		q.combat(false)
 		emit({ b:GetAttribute("item"), t:GetAttribute("macrotext"), b:GetScale(), b.itemID, b.Count:GetText() })
 	"#);
-	assert_eq!(out[0], json!(["item:900", "/cleartarget [nocombat]\n/targetexact Murloc\n/cleartarget [dead]", 1, 900]));
-	assert_eq!(out[1], json!(["item:903", "/cleartarget [nocombat]\n/targetexact Gnoll\n/cleartarget [dead]", 1.4, 903, "4"]));
+	assert_eq!(out[0], json!(["item:900", "/cleartarget [nocombat][dead]\n/targetexact Murloc\n/cleartarget [dead]", 1, 900]));
+	assert_eq!(out[1], json!(["item:903", "/cleartarget [nocombat][dead]\n/targetexact Gnoll\n/cleartarget [dead]", 1.4, 903, "4"]));
 }
 
 #[test]
@@ -396,13 +477,33 @@ fn target_button_kill_targets_and_questdb_droppers_preferred_name_first_each_cli
 		q.step({ { t = "goto", map = 9000, x = 1, y = 1 } })
 		emit({ t:GetAttribute("macrotext") or "nil", t:IsShown() })
 	"#);
-	assert_eq!(out[0], "/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]");
-	assert_eq!(out[1], json!(["macro", "/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/targetexact [noexists] Kobold Laborer\n/cleartarget [dead]", "Kobold Vermin"]));
+	assert_eq!(out[0], "/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]");
+	assert_eq!(
+		out[1],
+		json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/targetexact [noexists] Kobold Laborer\n/cleartarget [dead]", "Kobold Vermin"])
+	);
 	assert_eq!(out[2], out[1][1]);
-	assert_eq!(out[3], json!(["/cleartarget [nocombat]\n/targetexact Kobold Laborer\n/cleartarget [dead]\n/targetexact [noexists] Kobold Vermin\n/cleartarget [dead]", "Kobold Laborer"]));
+	assert_eq!(out[3], json!(["/cleartarget [nocombat][dead]\n/targetexact Kobold Laborer\n/cleartarget [dead]\n/targetexact [noexists] Kobold Vermin\n/cleartarget [dead]", "Kobold Laborer"]));
 	assert_eq!(out[4], out[3][0], "no macro change in combat");
-	assert_eq!(out[5], "/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/targetexact [noexists] Kobold Laborer\n/cleartarget [dead]", "cycled once combat ended");
+	assert_eq!(out[5], "/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/targetexact [noexists] Kobold Laborer\n/cleartarget [dead]", "cycled once combat ended");
 	assert_eq!(out[6], json!(["nil", false]));
+}
+
+#[test]
+fn target_button_leaves_quest_log_events_out_of_its_mob_targets() {
+	let out = run(r#"
+		set("targetSimple", true)
+		local B, button = Polestar.QoL.Buttons, PolestarTargetButton
+		local event = { t = "kill", quest = 7081, oi = 1, logLine = true, target = "Graveyard Assaulted" }
+		q.step({ event })
+		emit({ #B.TargetNames(), button:IsShown() })
+		q.step({ event, { t = "kill", target = "Kobold Vermin" }, { t = "kill", npc = 40, target = "Kobold Miner" } })
+		emit(table.concat(B.TargetNames(), "|"))
+		emit(button:GetAttribute("macrotext") or "")
+	"#);
+	assert_eq!(out[0], json!([0, false]));
+	assert_eq!(out[1], "Kobold Vermin|Kobold Miner");
+	assert!(!text(&out[2]).contains("Graveyard Assaulted"));
 }
 
 #[test]
@@ -579,7 +680,7 @@ fn step_key_one_binding_does_the_step_s_next_action_the_npc_the_quest_item_the_m
 		local s = PolestarStepButton
 		local function now() return { s:GetAttribute("type") or "nil", s:GetAttribute("item") or s:GetAttribute("macrotext") or "nil" } end
 		q.items[900] = { name = "Torch" }
-		q.items[901] = { name = "Quest Wand", classID = 12 }
+		q.items[901] = { name = "Quest Wand", classID = 12, spell = 14 }
 		q.items[6948] = { name = "Hearthstone" }
 		q.addItem(0, 1, 900, 1)
 		q.addItem(0, 2, 6948, 1)
@@ -623,11 +724,11 @@ fn step_key_one_binding_does_the_step_s_next_action_the_npc_the_quest_item_the_m
 		emit(now())
 		emit(s:IsShown())
 	"#);
-	assert_eq!(out[0], json!(["macro", "/cleartarget [nocombat]\n/targetexact Marshal McBride\n/cleartarget [dead]"]));
-	assert_eq!(out[1], json!(["macro", "/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/targetexact [noexists] Kobold Worker\n/cleartarget [dead]"]));
+	assert_eq!(out[0], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Marshal McBride\n/cleartarget [dead]"]));
+	assert_eq!(out[1], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/targetexact [noexists] Kobold Worker\n/cleartarget [dead]"]));
 	assert_eq!(
 		out[2],
-		json!(["macro", "/cleartarget [nocombat]\n/targetexact Kobold Worker\n/cleartarget [dead]\n/targetexact [noexists] Kobold Vermin\n/cleartarget [dead]"]),
+		json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Kobold Worker\n/cleartarget [dead]\n/targetexact [noexists] Kobold Vermin\n/cleartarget [dead]"]),
 		"a press moves to the next name"
 	);
 	assert_eq!(out[3], json!(["item", "item:900"]));
@@ -635,9 +736,9 @@ fn step_key_one_binding_does_the_step_s_next_action_the_npc_the_quest_item_the_m
 	assert_eq!(out[5], json!(["item", "item:6948"]));
 	assert_eq!(out[6], json!(["item", "item:901"]));
 	assert_eq!(out[7], json!(["nil", "nil"]));
-	assert_eq!(out[8], json!(["macro", "/cleartarget [nocombat]\n/targetexact Murloc\n/cleartarget [dead]"]));
-	assert_eq!(out[9], json!(["macro", "/cleartarget [nocombat]\n/targetexact Murloc\n/cleartarget [dead]"]), "no change in combat");
-	assert_eq!(out[10], json!(["macro", "/cleartarget [nocombat]\n/targetexact Marshal Dughan\n/cleartarget [dead]"]));
+	assert_eq!(out[8], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Murloc\n/cleartarget [dead]"]));
+	assert_eq!(out[9], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Murloc\n/cleartarget [dead]"]), "no change in combat");
+	assert_eq!(out[10], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]"]));
 	assert_eq!(out[11], false, "a key only: no button on screen");
 }
 
@@ -662,10 +763,10 @@ fn step_key_the_route_s_own_goals_come_before_optional_ones_and_an_npc_name_with
 		q.step({ { t = "talk", npc = 241, npcName = "Marshal\tDughan" } })
 		emit(now())
 	"#);
-	assert_eq!(out[0], json!(["macro", "/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]"]), "an optional accept does not take the key");
-	assert_eq!(out[1], json!(["macro", "/cleartarget [nocombat]\n/targetexact Marshal Dughan\n/cleartarget [dead]"]));
-	assert_eq!(out[2], json!(["macro", "/cleartarget [nocombat]\n/targetexact Marshal McBride\n/cleartarget [dead]"]), "optional goals still count once the route's are done");
-	assert_eq!(out[3], json!(["macro", "/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]"]), "the unsafe NPC goal is passed over");
+	assert_eq!(out[0], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]"]), "an optional accept does not take the key");
+	assert_eq!(out[1], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]"]));
+	assert_eq!(out[2], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Marshal McBride\n/cleartarget [dead]"]), "optional goals still count once the route's are done");
+	assert_eq!(out[3], json!(["macro", "/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]"]), "the unsafe NPC goal is passed over");
 	assert_eq!(out[4], json!(["nil", "nil"]), "a tab is a control character too: no macro");
 }
 
@@ -837,14 +938,14 @@ fn step_key_while_you_re_here_names_past_the_macro_limit_are_left_out_never_the_
 	let out = run(&format!(
 		"{HERE_ROWS}{}",
 		r#"
-		-- 31 bytes a name: the macro holds three (240 bytes), not four (316).
+		-- 31 bytes a name: the macro holds three (246 bytes), not four (322).
 		local long = string.rep("W", 30)
 		q.step({ { t = "kill", target = long .. "1" }, { t = "kill", target = long .. "2" } })
 		rows({ { t = "kill", subject = long .. "3" }, { t = "kill", subject = long .. "4" } })
 		emit({ #PolestarStepButton:GetAttribute("macrotext"), (names():gsub("W", "")) })
 	"#
 	));
-	assert_eq!(out[0], json!([240, "1, 2, 3"]));
+	assert_eq!(out[0], json!([246, "1, 2, 3"]));
 }
 
 #[test]
@@ -936,7 +1037,7 @@ fn mark_target_switched_off_on_the_target_button_and_step_key_put_a_skull_on_a_l
 		for i = 1, 5 do long[i] = string.rep("N", 50) .. i end
 		emit(Polestar.QoL.Buttons.TargetMacro(long, 1, "/tm [@target,harm,nodead] !8"))
 	"#);
-	let plain = |name: &str| format!("/cleartarget [nocombat]\n/targetexact {name}\n/cleartarget [dead]");
+	let plain = |name: &str| format!("/cleartarget [nocombat][dead]\n/targetexact {name}\n/cleartarget [dead]");
 	assert_eq!(out[0], json!([plain("Kobold Vermin"), plain("Kobold Vermin")]), "switched off");
 	// Cleared first: when no name is in range, nothing is left targeted to mark.
 	// Not in a fight, where clearing the target would stop melee and Auto Shot.
@@ -946,12 +1047,16 @@ fn mark_target_switched_off_on_the_target_button_and_step_key_put_a_skull_on_a_l
 	assert_eq!(out[3], plain("Marshal Dughan").as_str(), "turned off again");
 	let long = text(&out[4]);
 	assert!(long.len() <= 255, "fits a macro");
-	assert!(long.starts_with(&format!("/cleartarget [nocombat]\n/targetexact {}1\n", "N".repeat(50))), "the preferred name stays first when names are dropped");
+	assert!(long.starts_with(&format!("/cleartarget [nocombat][dead]\n/targetexact {}1\n", "N".repeat(50))), "the preferred name stays first when names are dropped");
 	assert!(long.ends_with("\n/cleartarget [dead]\n/tm [@target,harm,nodead] !8"), "and the mark stays last");
 }
 
+// The target button, its rows and the step key: a left click targets (and marks), a right click does the same and
+// pings for the group (Fitz, 2026-11-27, from uNBEx's idea), whatever "Ping what they target" says (off by default:
+// the left click pings too only with it on). Both macros are attributes: macrotext / macrotext2. The rare button
+// always pings.
 #[test]
-fn mark_on_ping_off_by_default_the_target_button_and_step_key_ping_mobs_and_npcs_when_on_the_rare_button_always_pings_the_mark_last() {
+fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_left_click_never_does_the_rare_button_always_pings_the_mark_last() {
 	let script = r#"
 		local t, s, r = PolestarTargetButton, PolestarStepButton, PolestarRareButton
 		local nearby = { "Thuros Lightfingers" }
@@ -959,46 +1064,48 @@ fn mark_on_ping_off_by_default_the_target_button_and_step_key_ping_mobs_and_npcs
 		q.step({ { t = "kill", target = "Kobold Vermin", quest = 7, oi = 1 } })
 		Polestar.Fire("RARE_NEARBY")
 		stub.runTimers()
-		local defaults = { Polestar.GetDefault("qol.pingTarget"), Polestar.GetDefault("qol.markTarget") }
-		set("pingTarget", false)
-		set("markTarget", false)
-		emit({ defaults, t:GetAttribute("macrotext"), s:GetAttribute("macrotext"), r:GetAttribute("macrotext") })
-		set("pingTarget", true)
-		emit({ t:GetAttribute("macrotext"), s:GetAttribute("macrotext") })
+		local function both(b) return { b:GetAttribute("macrotext"), b:GetAttribute("macrotext2"), b:GetAttribute("type"), b:GetAttribute("type2") } end
+		emit({ Polestar.GetDefault("qol.pingTarget"), Polestar.GetDefault("qol.markTarget"), r:GetAttribute("macrotext"), r:GetAttribute("macrotext2") or false })
+		emit({ both(t), both(s) })
 		set("markTarget", true)
-		emit({ t:GetAttribute("macrotext"), s:GetAttribute("macrotext") })
+		emit({ both(t), both(s) })
 		q.step({ { t = "turnin", quest = 9, npc = 240, npcName = "Marshal Dughan" } })
-		emit({ t:GetAttribute("macrotext"), s:GetAttribute("macrotext") })
+		emit({ both(t), both(s) })
 		local long = {}
 		for i = 1, 5 do long[i] = string.rep("N", 50) .. i end
 		emit(Polestar.QoL.Buttons.TargetMacro(long, 1, "/tm [@target,harm,nodead] !8", Polestar.QoL.Buttons.PingLine()))
 	"#;
-	let plain = |name: &str| format!("/cleartarget [nocombat]\n/targetexact {name}\n/cleartarget [dead]");
+	let plain = |name: &str| format!("/cleartarget [nocombat][dead]\n/targetexact {name}\n/cleartarget [dead]");
 	let out = run_with(script, "SLASH_PING1 = \"/ping\"", None);
 	let ping = |name: &str| plain(name) + "\n/ping [@target]";
 	assert_eq!(
 		out[0],
-		json!([[false, true], plain("Kobold Vermin"), plain("Kobold Vermin"), ping("Thuros Lightfingers")]),
-		"ping off and mark on by default (Fitz, 2026-11-13); with both off, no ping; the rare button always pings"
+		json!([false, true, ping("Thuros Lightfingers"), false]),
+		"Ping what they target is off by default, marking on (Fitz, 2026-11-13), the rare button always pings on its left click"
 	);
-	assert_eq!(out[1], json!([ping("Kobold Vermin"), ping("Kobold Vermin")]));
-	let marked = ping("Kobold Vermin") + "\n/tm [@target,harm,nodead] !8";
-	assert_eq!(out[2], json!([marked, marked]), "the ping right after the target, the mark last");
-	let star = ping("Marshal Dughan") + "\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1";
-	assert_eq!(out[3], json!([star, star]), "an NPC goal's NPC is pinged too, the star last");
+	let both = |left: &str, right: &str| json!([[left, right, "macro", "macro"], [left, right, "macro", "macro"]]);
+	assert_eq!(out[1], both(&plain("Kobold Vermin"), &ping("Kobold Vermin")), "left: no ping; right: the same with the ping, at once (no setting)");
+	let marked = plain("Kobold Vermin") + "\n/tm [@target,harm,nodead] !8";
+	let pinged = ping("Kobold Vermin") + "\n/tm [@target,harm,nodead] !8";
+	assert_eq!(out[2], both(&marked, &pinged), "the ping right after the target, the mark last");
+	let star = "\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1";
+	assert_eq!(out[3], both(&(plain("Marshal Dughan") + star), &(ping("Marshal Dughan") + star)), "an NPC goal's NPC is pinged too, the star last");
 	let long = text(&out[4]);
 	assert!(long.len() <= 255, "fits a macro");
 	assert!(long.ends_with("\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8"), "names are dropped, never the ping or the mark");
-	// A localized command word is used as the client gives it; without the command, no ping line at all.
+	// A localized command word is used as the client gives it; without the command, the right click does what the left one does.
 	let out = run_with(script, "SLASH_PING1 = \"/пинг\"", None);
-	assert_eq!(out[1][0], json!(plain("Kobold Vermin") + "\n/пинг [@target]"));
+	assert_eq!(out[1][0][1], json!(plain("Kobold Vermin") + "\n/пинг [@target]"));
+	assert_eq!(out[1][0][0], json!(plain("Kobold Vermin")), "the left click stays plain");
 	let out = run_with(script, "SLASH_PING1 = nil", None);
-	assert_eq!(out[1], json!([plain("Kobold Vermin"), plain("Kobold Vermin")]));
-	assert_eq!(out[0][3], json!(plain("Thuros Lightfingers")));
+	assert_eq!(out[1], both(&plain("Kobold Vermin"), &plain("Kobold Vermin")));
+	assert_eq!(out[0][2], json!(plain("Thuros Lightfingers")));
 }
 
+// The right click ping is the player's own explicit act: it goes out whatever the group (the raid's own callouts stay
+// the raid's: a raid member without lead or assist still gets no raid icon, but the ping is a click away).
 #[test]
-fn ping_what_they_target_in_a_raid_only_the_leader_and_assistants_ping_from_the_target_button_and_step_key_the_rare_button_still_does() {
+fn right_click_pings_in_a_group_and_in_a_raid_whoever_leads_the_left_click_and_the_rare_button_as_they_were() {
 	let out = run_with(
 		r#"
 		local t, s, r = PolestarTargetButton, PolestarStepButton, PolestarRareButton
@@ -1008,9 +1115,11 @@ fn ping_what_they_target_in_a_raid_only_the_leader_and_assistants_ping_from_the_
 		function IsInGroup() return g.party or g.raid end
 		function UnitIsGroupLeader() return g.lead end
 		function UnitIsGroupAssistant() return g.assist end
-		local function has(b) return (b:GetAttribute("macrotext") or ""):find("/ping", 1, true) ~= nil end
-		local function now() stub.fire("GROUP_ROSTER_UPDATE") stub.runTimers() return { has(t), has(s), has(r) } end
-		set("pingTarget", true)
+		local function has(b, attr) return (b:GetAttribute(attr) or ""):find("/ping", 1, true) ~= nil end
+		local function now()
+			stub.fire("GROUP_ROSTER_UPDATE") stub.runTimers()
+			return { { has(t, "macrotext"), has(t, "macrotext2") }, { has(s, "macrotext"), has(s, "macrotext2") }, { has(r, "macrotext"), has(r, "macrotext2") } }
+		end
 		q.step({ { t = "kill", target = "Kobold Vermin", quest = 7, oi = 1 } })
 		Polestar.Fire("RARE_NEARBY")
 		emit(now())
@@ -1024,10 +1133,161 @@ fn ping_what_they_target_in_a_raid_only_the_leader_and_assistants_ping_from_the_
 		"SLASH_PING1 = \"/ping\"",
 		None,
 	);
-	assert_eq!(out[0], json!([true, true, true]), "alone");
-	assert_eq!(out[1], json!([true, true, true]), "a party member who doesn't lead");
-	assert_eq!(out[2], json!([false, false, true]), "a raid member without lead or assist: only the rare button");
-	assert_eq!(out[3], json!([true, true, true]), "an assistant");
+	let always = json!([[false, true], [false, true], [true, false]]);
+	for (i, who) in ["alone", "a party member who doesn't lead", "a raid member without lead or assist", "an assistant"].iter().enumerate() {
+		assert_eq!(out[i], always, "{who}: the target button and the step key ping on the right click only, the rare button on its left");
+	}
+}
+
+// In a fight the attributes stand as they were (the secure frames refuse changes), both clicks still run what was
+// prepared, and the change lands when the fight ends.
+#[test]
+fn right_click_and_left_click_macros_stand_in_a_fight_and_both_clicks_run_them_the_new_names_follow_after_it() {
+	let out = run_with(
+		r#"
+		local t, s = PolestarTargetButton, PolestarStepButton
+		q.step({ { t = "kill", target = "Kobold Vermin", quest = 7, oi = 1 } })
+		stub.runTimers()
+		local function both(b) return { b:GetAttribute("macrotext"), b:GetAttribute("macrotext2"), b:GetAttribute("type"), b:GetAttribute("type2") } end
+		local function ran(b, mouse)
+			for k in pairs(q.ran) do rawset(q.ran, k, nil) end
+			q.mouseClick(b, mouse)
+			return q.ran[1] and q.ran[1][2] or false
+		end
+		local before = { both(t), both(s) }
+		q.combat(true)
+		q.step({ { t = "kill", target = "Hogger", quest = 8, oi = 1 } })
+		stub.runTimers()
+		emit({ before = before, during = { both(t), both(s) } })
+		emit({ left = ran(t, "LeftButton"), right = ran(t, "RightButton"), stepLeft = ran(s, "LeftButton"), stepRight = ran(s, "RightButton") })
+		q.combat(false)
+		stub.runTimers()
+		emit({ both(t), both(s) })
+	"#,
+		"SLASH_PING1 = \"/ping\"",
+		None,
+	);
+	assert_eq!(out[0]["during"], out[0]["before"], "in combat the attributes are unchanged");
+	let plain = |name: &str| format!("/cleartarget [nocombat][dead]\n/targetexact {name}\n/cleartarget [dead]");
+	let ping = |name: &str| plain(name) + "\n/ping [@target]";
+	assert_eq!(out[1]["left"], json!(plain("Kobold Vermin")), "a left click in combat: the prepared macro, no ping");
+	assert_eq!(out[1]["right"], json!(ping("Kobold Vermin")), "a right click in combat: the prepared ping macro");
+	assert_eq!(out[1]["stepLeft"], json!(plain("Kobold Vermin")));
+	assert_eq!(out[1]["stepRight"], json!(ping("Kobold Vermin")));
+	let after = json!([[plain("Hogger"), ping("Hogger"), "macro", "macro"], [plain("Hogger"), ping("Hogger"), "macro", "macro"]]);
+	assert_eq!(out[2], after, "the new names land when the fight ends");
+}
+
+// A right click on a living unit of one of the names takes the next one of that name, as the left click does
+// (Buttons.WireCycle), with the ping; the prepared macros come back after the press.
+#[test]
+fn right_click_on_a_living_unit_of_the_name_cycles_to_the_next_one_with_the_ping_and_the_macros_come_back() {
+	let out = run_with(
+		r#"
+		local t = PolestarTargetButton
+		q.step({ { t = "kill", target = "Kobold Vermin", quest = 7, oi = 1 } })
+		stub.runTimers()
+		local prepared = { t:GetAttribute("macrotext"), t:GetAttribute("macrotext2") }
+		q.target = { name = "Kobold Vermin", hostile = true }
+		local seen
+		q.ran = setmetatable({}, { __newindex = function(tbl, k, v) rawset(tbl, k, v) seen = { v[2], t:GetAttribute("macrotext"), t:GetAttribute("macrotext2") } end })
+		q.mouseClick(t, "RightButton")
+		emit({ prepared = prepared, during = seen, after = { t:GetAttribute("macrotext"), t:GetAttribute("macrotext2") } })
+	"#,
+		"SLASH_PING1 = \"/ping\"",
+		None,
+	);
+	let o = &out[0];
+	let keep = "/targetexact Kobold Vermin\n/cleartarget [dead]\n/ping [@target]";
+	assert_eq!(o["during"][0], json!(keep), "the press keeps the target out of the clear and pings");
+	assert_eq!(o["during"][1], o["prepared"][0], "the left click's macro is not touched by a right click");
+	assert_eq!(o["after"], o["prepared"], "both prepared macros are back after the press");
+}
+
+// #4252 ("Polestar has been blocked from an action only available to the Blizzard UI" with the game's ping hotkey,
+// also on a click in the target list): the game's ping key can be a mouse button, and a press of it over a Polestar
+// secure button used to fire that button's click, so its PreClick/PostClick hooks and their calls. The buttons now
+// answer the left and the right button only: any other mouse button runs nothing, calls no raid icon function and
+// leaves the macros alone, in a fight and out of it.
+#[test]
+fn secure_buttons_answer_only_the_left_and_the_right_button_so_the_game_s_ping_key_on_a_mouse_button_runs_nothing_4252() {
+	let out = run_with(
+		r#"
+		set("markTarget", true)
+		q.step({ { t = "kill", target = "Kobold Vermin", quest = 7, oi = 1 } })
+		Polestar.Rares = { Nearby = function() return { "Thuros Lightfingers" } end }
+		Polestar.Fire("RARE_NEARBY")
+		stub.runTimers()
+		local calls = 0
+		function SetRaidTarget() calls = calls + 1 end
+		local B = Polestar.QoL.Buttons
+		local names = { PolestarTargetButton, PolestarStepButton, PolestarRareButton, PolestarQuestItemButton, PolestarHearthButton, B.rows[1] }
+		local clicks = {}
+		for i, b in ipairs(names) do
+			local keys = {}
+			for k in pairs(b.clicks) do keys[#keys + 1] = k end
+			table.sort(keys)
+			clicks[i] = table.concat(keys, ",")
+		end
+		local snapshot = {}
+		for i, b in ipairs(names) do snapshot[i] = (b:GetAttribute("macrotext") or "") .. "|" .. (b:GetAttribute("macrotext2") or "") end
+		local function sweep(label)
+			local o = {}
+			for _, mouse in ipairs({ "Button4", "Button5", "MiddleButton" }) do
+				for _, b in ipairs(names) do
+					for k in pairs(q.ran) do rawset(q.ran, k, nil) end
+					q.target = { name = "Harvest Sentry", hostile = true, guid = "S", mark = 5 }
+					q.mouseClick(b, mouse)
+					if q.ran[1] then o[#o + 1] = label .. " " .. mouse .. " " .. b:GetName() end
+				end
+			end
+			return o
+		end
+		local ran = sweep("calm")
+		q.combat(true)
+		for _, v in ipairs(sweep("fight")) do ran[#ran + 1] = v end
+		q.combat(false)
+		local unchanged = true
+		for i, b in ipairs(names) do
+			if snapshot[i] ~= (b:GetAttribute("macrotext") or "") .. "|" .. (b:GetAttribute("macrotext2") or "") then unchanged = false end
+		end
+		emit({ clicks = clicks, ran = ran, calls = calls, unchanged = unchanged })
+	"#,
+		"SLASH_PING1 = \"/ping\"",
+		None,
+	);
+	let o = &out[0];
+	assert_eq!(o["clicks"].as_array().unwrap().len(), 6, "the target button, the step key, the rare button, the quest item, the Hearthstone and a target list row");
+	for (i, clicks) in o["clicks"].as_array().unwrap().iter().enumerate() {
+		assert_eq!(clicks, "LeftButtonDown,LeftButtonUp,RightButtonDown,RightButtonUp", "button {i} is registered for the left and the right button only");
+	}
+	assert!(o["ran"] == json!({}) || o["ran"] == json!([]), "no other mouse button runs an action: {}", o["ran"]);
+	assert_eq!(o["calls"], json!(0), "none of their hooks calls SetRaidTarget");
+	assert_eq!(o["unchanged"], json!(true), "the macros are left alone");
+}
+
+// "Ping what they target" (qol.pingTarget) is back in 0.4.4.2 (0.4.4 had dropped it with a migration, which is gone
+// too): a 0.4.3.1 save that has it on keeps it, in the settings in use and in the saved profiles, and the left click
+// pings again. (The whole addon: the migration registry is Core/Profiles.lua's.)
+#[test]
+fn a_saved_ping_what_they_target_survives_the_load_no_migration_drops_it() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: "SLASH_PING1 = \"/ping\"".into(),
+		addons: vec![Addon::name("Polestar")],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { qol = { pingTarget = true } }, profiles = { Alt = { qol = { pingTarget = true } } } }".into())],
+		login: true,
+		script: r#"
+			emit({
+				on = Polestar.Get("qol.pingTarget"),
+				alt = PolestarDB.profiles.Alt.qol.pingTarget,
+				migration = PolestarDB.migrations and PolestarDB.migrations.pingTargetGone or false,
+				ping = Polestar.QoL.Buttons.QuestPingLine() or false,
+			})
+		"#
+		.into(),
+	});
+	assert_eq!(out[0], json!({ "on": true, "alt": true, "migration": false, "ping": "/ping [@target]" }), "the saved value stays, no migration ran");
 }
 
 #[test]
@@ -1058,12 +1318,12 @@ fn mark_target_the_icon_for_mobs_and_for_npcs_is_a_setting_a_new_one_each_press_
 		q.step({ { t = "turnin", quest = 9, npc = 240, npcName = "Marshal Dughan" } })
 		emit(s:GetAttribute("macrotext"))
 	"#);
-	assert_eq!(out[0], "/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/tm [@target,harm,nodead] !7");
+	assert_eq!(out[0], "/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]\n/tm [@target,harm,nodead] !7");
 	assert_eq!(out[1], json!(["~1", "~2", "~3", "~4", "~5", "~6", "~8", "~1"]), "cycles, skipping the mobs' icon");
 	assert_eq!(out[2], json!(["~2", "~2"]), "the target button and the step key share the cycle");
 	assert_eq!(out[3], "~2", "one count for both kinds: the NPC press after the mob's goes on from it");
 	assert_eq!(
-		out[4], "/cleartarget [nocombat]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1",
+		out[4], "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1",
 		"an unknown setting falls back to the star"
 	);
 }
@@ -1297,8 +1557,8 @@ fn target_button_a_name_with_a_line_break_or_other_control_character_never_reach
 		emit(Polestar.QoL.Buttons.TargetMacro({ "Kobold Laborer", "Bad\n/run X()" }, 2))
 	"#);
 	assert_eq!(out[0], json!(["nil", false]), "only unsafe names: no macro, no button");
-	assert_eq!(out[1], "/cleartarget [nocombat]\n/targetexact Kobold Laborer\n/cleartarget [dead]");
-	assert_eq!(out[2], "/cleartarget [nocombat]\n/targetexact Kobold Laborer\n/cleartarget [dead]", "TargetMacro itself drops an unsafe name");
+	assert_eq!(out[1], "/cleartarget [nocombat][dead]\n/targetexact Kobold Laborer\n/cleartarget [dead]");
+	assert_eq!(out[2], "/cleartarget [nocombat][dead]\n/targetexact Kobold Laborer\n/cleartarget [dead]", "TargetMacro itself drops an unsafe name");
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -1401,14 +1661,14 @@ fn target_button_a_corpse_is_never_left_selected_the_first_living_match_wins_the
 
 	// Past the macro limit the last names in click order go; the preferred one stays first.
 	assert!(long.len() <= 255, "{} characters", long.len());
-	assert!(is_match(long, r"^/cleartarget \[nocombat\]\n/targetexact Defias Pathstalker\n/cleartarget \[dead\]\n/targetexact \[noexists\] Defias Highwayman\n"));
+	assert!(is_match(long, r"^/cleartarget \[nocombat\]\[dead\]\n/targetexact Defias Pathstalker\n/cleartarget \[dead\]\n/targetexact \[noexists\] Defias Highwayman\n"));
 	assert!(!is_match(long, r"Defias Smuggler"));
 }
 
 #[test]
 fn target_button_step_key_and_rows_a_press_on_a_living_one_of_their_names_moves_on_to_the_next_one_of_that_name() {
 	// A player on Discord (2026-11-17): pressing again should take the next mob of the kind when the first one is
-	// tagged. /targetexact moves on only while the target already has the name, and "/cleartarget [nocombat]"
+	// tagged. /targetexact moves on only while the target already has the name, and "/cleartarget [nocombat][dead]"
 	// undid that, so every press out of combat took the nearest one again.
 	let out = run(r#"
 		q.step({ { t = "kill", target = "Kobold Vermin", quest = 7, oi = 1 }, { t = "kill", target = "Kobold Worker", quest = 7, oi = 2 } })
@@ -1444,7 +1704,7 @@ fn target_button_step_key_and_rows_a_press_on_a_living_one_of_their_names_moves_
 		emit(out)
 	"#);
 	let o = &out[0];
-	let clear = "/cleartarget [nocombat]\n";
+	let clear = "/cleartarget [nocombat][dead]\n";
 	let vw = "/targetexact Kobold Vermin\n/cleartarget [dead]\n/targetexact [noexists] Kobold Worker\n/cleartarget [dead]";
 	let wv = "/targetexact Kobold Worker\n/cleartarget [dead]\n/targetexact [noexists] Kobold Vermin\n/cleartarget [dead]";
 	let applied = format!("{clear}{vw}");
@@ -1493,6 +1753,89 @@ fn target_button_step_key_and_rows_a_press_on_a_living_one_of_their_names_moves_
 	assert_eq!(play_macro_unit(&format!("{clear}{worker}"), &units, Some(a), false), Some(a), "the old macro took the nearest one again");
 }
 
+// #2968 (Emil, Riverglades): in a fight the target macro leaves a living target alone (clearing it cuts melee and
+// Auto Shot), so a press that found none of its names keeps the Harvest Sentry the player had, and the macro's /tm
+// line puts the skull on it. #4201 (RoadBlock) then #4449 (Drasi, "ADDON FORBIDDEN: SetRaidTarget()" from the
+// PostClick put-back, on a press InCombatLockdown() let through): SetRaidTarget is protected for addon code, in more
+// cases than combat lockdown, so no Polestar code calls it any more. The mark is the secure macro's /tm line alone,
+// and a stray skull stays where the macro put it. The stub (tests/lua/stub_qol.lua) counts every SetRaidTarget call
+// from the addon's Lua as the game's refusal (q.forbidden), here for the left click, the key and the right click of
+// the target button, the step key, a target list row and the rare button, in a fight, out of it and with the
+// lockdown just ended. The macro is played as the client would: `to` is where the press leaves the target (false:
+// cleared, nil: kept), then the /tm line marks a living hostile one.
+#[test]
+fn no_click_of_a_target_button_calls_set_raid_target_so_the_left_click_is_never_forbidden_2968_4201_4449() {
+	let out = run(r#"
+		set("markTarget", true)
+		q.step({ { t = "kill", target = "Kobold Vermin", quest = 7, oi = 1 }, { t = "kill", target = "Kobold Worker", quest = 7, oi = 2 } })
+		Polestar.Rares = { Nearby = function() return { "Thuros Lightfingers" } end }
+		Polestar.Fire("RARE_NEARBY")
+		stub.runTimers()
+		local to
+		-- What the client answers for the target (the old put-back read these).
+		local guid = UnitGUID
+		function UnitGUID(unit)
+			if unit == "target" then return type(q.target) == "table" and q.target.guid or nil end
+			return guid and guid(unit)
+		end
+		function GetRaidTargetIndex(unit) if unit == "target" and type(q.target) == "table" then return q.target.mark end end
+		q.ran = setmetatable({}, { __newindex = function(t, k, v)
+			rawset(t, k, v)
+			if to ~= nil then q.target = to end
+			local u = q.target
+			if type(v[2]) == "string" and v[2]:find("\n/tm [@target,harm,nodead] !8", 1, true) and type(u) == "table" and u.hostile and not u.dead then u.mark = 8 end
+		end })
+		local B = Polestar.QoL.Buttons
+		local buttons = { PolestarTargetButton, PolestarStepButton, B.rows[1], PolestarRareButton }
+		local function press(b, mouse, target, moved)
+			to, q.target = moved, target
+			for k in pairs(q.ran) do rawset(q.ran, k, nil) end
+			if mouse == "key" then q.keyClick(b) else q.mouseClick(b, mouse) end
+			local u = q.target
+			return { target = type(u) == "table" and u.name or false, mark = type(u) == "table" and u.mark or false, ran = rawget(q.ran, 1) ~= nil }
+		end
+		local function sentry(mark) return { name = "Harvest Sentry", hostile = true, guid = "S", mark = mark } end
+		local function sweep()
+			for _, b in ipairs(buttons) do
+				for _, mouse in ipairs({ "key", "LeftButton", "RightButton" }) do press(b, mouse, sentry()) end
+			end
+		end
+		local out = {}
+		-- Out of combat the macro clears a stray target first; with the lockdown just ended (the macro read a fight)
+		-- it is left, and the skull the macro puts on it stays.
+		sweep()
+		out.calmCleared = press(PolestarTargetButton, "LeftButton", sentry(), false)
+		out.justEnded = press(PolestarTargetButton, "LeftButton", sentry())
+		out.justEndedMoon = press(PolestarTargetButton, "LeftButton", sentry(5))
+		q.combat(true)
+		sweep()
+		out.stray = press(PolestarTargetButton, "LeftButton", sentry())
+		out.strayKey = press(PolestarTargetButton, "key", sentry())
+		out.moved = press(PolestarTargetButton, "LeftButton", sentry(), { name = "Kobold Vermin", hostile = true, guid = "V" })
+		out.kept = press(PolestarTargetButton, "LeftButton", { name = "Kobold Worker", hostile = true, guid = "W" })
+		out.step = press(PolestarStepButton, "LeftButton", sentry())
+		out.right = press(PolestarTargetButton, "RightButton", sentry())
+		out.row = press(B.rows[1], "LeftButton", sentry())
+		q.combat(false)
+		out.forbidden = #q.forbidden
+		emit(out)
+	"#);
+	let o = &out[0];
+	assert_eq!(o["forbidden"], json!(0), "#4449: no click of any of them calls SetRaidTarget, in a fight or out of it");
+	for case in ["calmCleared", "justEnded", "justEndedMoon", "stray", "strayKey", "moved", "kept", "step", "right", "row"] {
+		assert_eq!(o[case]["ran"], json!(true), "{case}: the macro ran");
+	}
+	assert_eq!(o["calmCleared"]["target"], json!(false), "out of a fight the press starts from nothing");
+	assert_eq!(o["justEnded"]["mark"], json!(8), "the stray skull stays: nothing takes it off from addon code");
+	assert_eq!(o["justEndedMoon"]["mark"], json!(8), "the macro's skull replaces the moon, and stays");
+	for case in ["stray", "strayKey", "step", "right", "row"] {
+		assert_eq!(o[case]["target"], json!("Harvest Sentry"), "{case}: the kept target");
+		assert_eq!(o[case]["mark"], json!(8), "{case}: in a fight the skull stays");
+	}
+	assert_eq!(o["moved"]["mark"], json!(8), "a Kobold Vermin the press found keeps the skull");
+	assert_eq!(o["kept"]["mark"], json!(8), "a Kobold Worker kept (one of its names) keeps the skull");
+}
+
 #[test]
 fn rare_button_targets_the_rares_in_range_comes_up_and_goes_with_them_each_click_cycles_off_with_its_setting() {
 	let out = run(r#"
@@ -1525,7 +1868,7 @@ fn rare_button_targets_the_rares_in_range_comes_up_and_goes_with_them_each_click
 	assert_eq!(out[0], json!(["nil", false]));
 	// #373's macro: from nothing out of combat, the preferred name first, corpses passed over.
 	let mac = |names: &[&str]| {
-		let mut lines = vec!["/cleartarget [nocombat]".to_string()];
+		let mut lines = vec!["/cleartarget [nocombat][dead]".to_string()];
 		for (i, n) in names.iter().enumerate() {
 			lines.push(format!("/targetexact {}{n}", if i > 0 { "[noexists] " } else { "" }));
 			lines.push("/cleartarget [dead]".to_string());
@@ -1548,17 +1891,19 @@ fn rare_button_the_founder_in_front_targets_him_by_full_name_then_first_name_and
 		Polestar.Rares = { Nearby = function() return nearby end, IsFounder = function(n) return n == "Fitz Polestar" end }
 		Polestar.Fire("RARE_NEARBY")
 		stub.runTimers()
-		emit({ b:GetAttribute("type"), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
+		-- The founder's wave is on type1 alone (a plain left click, #4987), a rare's macro on type.
+		local function types() return { b:GetAttribute("type") or false, b:GetAttribute("type1") or false } end
+		emit({ types(), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		emit({ Polestar.QoL.Buttons.FounderMacro("Bad\n/run X()") or "nil" })
 	"#);
 	let founder = "/cleartarget [nocombat]\n/targetexact Fitz Polestar\n/targetexact [noexists] Fitz\n/wave";
-	assert_eq!(out[0], json!(["macro", founder, true, "Fitz Polestar"]));
-	assert_eq!(out[1], "/cleartarget [nocombat]\n/targetexact Hogger\n/cleartarget [dead]", "a rare in front: its own macro, the founder left out");
-	assert_eq!(out[2], founder, "and back to him");
+	assert_eq!(out[0], json!([[false, "macro"], founder, true, "Fitz Polestar"]));
+	assert_eq!(out[1], json!([["macro", false], "/cleartarget [nocombat][dead]\n/targetexact Hogger\n/cleartarget [dead]"]), "a rare in front: its own macro on type, the founder left out");
+	assert_eq!(out[2], json!([[false, "macro"], founder]), "and back to him");
 	assert_eq!(out[3], json!(["nil"]));
 }
 
@@ -2149,12 +2494,16 @@ fn target_button_names_the_step_s_npc_goals_when_it_has_no_mob_the_arrow_s_goal_
 	);
 	assert_eq!(
 		out[0],
-		json!(["/cleartarget [nocombat]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/targetexact [noexists] Deputy Willem\n/cleartarget [dead]", ["Marshal Dughan", "Deputy Willem"], true])
+		json!([
+			"/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/targetexact [noexists] Deputy Willem\n/cleartarget [dead]",
+			["Marshal Dughan", "Deputy Willem"],
+			true
+		])
 	);
 	assert_eq!(out[1], json!([["Deputy Willem", "Marshal Dughan"], "Deputy Willem"]), "the arrow's goal first");
 	assert_eq!(out[2], json!(["Kobold Vermin"]));
 	assert_eq!(out[3], 0);
-	assert_eq!(out[4], "/cleartarget [nocombat]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1", "an NPC takes the NPC mark");
+	assert_eq!(out[4], "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1", "an NPC takes the NPC mark");
 }
 
 #[test]
@@ -2214,7 +2563,7 @@ fn target_button_in_combat_the_macro_waits_but_the_picture_still_updates_and_mat
 	assert_eq!(out[1][1]["face"], "Kobold Vermin");
 	assert_eq!(out[1][1]["badge"], "icon-elite");
 	assert_eq!(out[1][1]["label"], "quest");
-	assert_eq!(out[2][0], "/cleartarget [nocombat]\n/targetexact Marshal Dughan\n/cleartarget [dead]");
+	assert_eq!(out[2][0], "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]");
 	assert_eq!(out[2][1]["name"], "Marshal Dughan");
 	assert_eq!(out[2][1]["icon"], "icon-turnin");
 }
@@ -2425,9 +2774,9 @@ fn target_button_while_you_re_here_mobs_before_the_step_s_npc_beyond_the_radius_
 		LOOK,
 		TARGET_HERE_ROWS,
 		r#"
-		set("pingTarget", true)
 		set("markTarget", true)
-		local function macro() return t:GetAttribute("macrotext") end
+		-- The right click's macro (macrotext2): the same names and marks with the ping.
+		local function macro() return t:GetAttribute("macrotext2") end
 		local function at(wx) q.player = { c = 0, wx = wx, wy = 0 }; stub.advance(1.1) end
 		"#,
 		SVEN_STEP,
@@ -2454,8 +2803,8 @@ fn target_button_while_you_re_here_mobs_before_the_step_s_npc_beyond_the_radius_
 	.concat();
 	let out = run_with(&script, "SLASH_PING1 = \"/ping\"", None);
 	let mob_first =
-		"/cleartarget [nocombat]\n/targetexact Skeletal Fiend\n/cleartarget [dead]\n/targetexact [noexists] Sven Yorgen\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] !1";
-	let npc_first = "/cleartarget [nocombat]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/targetexact [noexists] Skeletal Fiend\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] !1";
+		"/cleartarget [nocombat][dead]\n/targetexact Skeletal Fiend\n/cleartarget [dead]\n/targetexact [noexists] Sven Yorgen\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] !1";
+	let npc_first = "/cleartarget [nocombat][dead]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/targetexact [noexists] Skeletal Fiend\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] !1";
 	assert_eq!(out[0], "Sven Yorgen", "no rows: the NPC alone");
 	assert_eq!(out[1], json!(["Skeletal Fiend, Sven Yorgen", "Skeletal Fiend", mob_first]), "200 yd from Sven: the row's mob first, pinged, each kind with its own mark (#2152)");
 	assert_eq!(out[2], json!(["Sven Yorgen, Skeletal Fiend", "Sven Yorgen", npc_first]), "100 yd: Sven first, pinged, each kind with its own mark");
@@ -2471,32 +2820,38 @@ fn step_key_while_you_re_here_mobs_before_the_step_s_npc_beyond_the_radius_after
 	let script = [
 		HERE_ROWS,
 		r#"
-		set("pingTarget", true)
+		-- The right click's macro (macrotext2): the same names with the ping.
 		local s = PolestarStepButton
 		local function at(wx) q.player = { c = 0, wx = wx, wy = 0 }; stub.advance(1.1) end
 		"#,
 		SVEN_STEP,
 		r#"
-		emit({ names(), s:GetAttribute("macrotext") })
+		emit({ names(), s:GetAttribute("macrotext2") })
 		rows({ { t = "kill", subject = "Skeletal Fiend" } })
-		emit({ names(), s:GetAttribute("macrotext") })
+		emit({ names(), s:GetAttribute("macrotext2") })
 		at(100)
-		emit({ names(), s:GetAttribute("macrotext") })
+		emit({ names(), s:GetAttribute("macrotext2") })
 		at(-10)
 		emit(names())
 	"#,
 	]
 	.concat();
 	let out = run_with(&script, "SLASH_PING1 = \"/ping\"", None);
-	assert_eq!(out[0], json!(["Sven Yorgen", "/cleartarget [nocombat]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/ping [@target]"]), "no rows: the NPC keeps the key, pinged");
+	assert_eq!(out[0], json!(["Sven Yorgen", "/cleartarget [nocombat][dead]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/ping [@target]"]), "no rows: the NPC keeps the key, pinged");
 	assert_eq!(
 		out[1],
-		json!(["Skeletal Fiend, Sven Yorgen", "/cleartarget [nocombat]\n/targetexact Skeletal Fiend\n/cleartarget [dead]\n/targetexact [noexists] Sven Yorgen\n/cleartarget [dead]\n/ping [@target]"]),
+		json!([
+			"Skeletal Fiend, Sven Yorgen",
+			"/cleartarget [nocombat][dead]\n/targetexact Skeletal Fiend\n/cleartarget [dead]\n/targetexact [noexists] Sven Yorgen\n/cleartarget [dead]\n/ping [@target]"
+		]),
 		"200 yd: the row's mob first, pinged"
 	);
 	assert_eq!(
 		out[2],
-		json!(["Sven Yorgen, Skeletal Fiend", "/cleartarget [nocombat]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/targetexact [noexists] Skeletal Fiend\n/cleartarget [dead]\n/ping [@target]"]),
+		json!([
+			"Sven Yorgen, Skeletal Fiend",
+			"/cleartarget [nocombat][dead]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/targetexact [noexists] Skeletal Fiend\n/cleartarget [dead]\n/ping [@target]"
+		]),
 		"100 yd: Sven first, pinged too"
 	);
 	assert_eq!(out[3], "Skeletal Fiend, Sven Yorgen", "210 yd: the mob first again");
@@ -2860,7 +3215,8 @@ fn xp_mark_on_by_default_on_quality_of_life_trackers_and_map_experience() {
 		end
 		emit({ default = Polestar.GetDefault("qol.xpTargetMark"), where = found or "none" })
 	"#);
-	assert_eq!(out[0], json!({ "default": true, "where": { "page": "Quality of Life", "tab": "Trackers & map", "section": "Experience" } }));
+	// A guiding-only convenience: the mark sits with the level pace on the Guide page.
+	assert_eq!(out[0], json!({ "default": true, "where": { "page": "Guide", "tab": "While you play", "section": "Level pace" } }));
 }
 
 #[test]
@@ -2876,7 +3232,8 @@ fn options_open_the_quest_log_cleanup_from_quest_log_and_tooltips() {
 		if found then found.c.onClick(); found.c = nil end
 		emit({ where = found or "none", asked = asked or false })
 	"#);
-	assert_eq!(out[0], json!({ "where": { "page": "Questing", "tab": "Quests", "section": "Quest log and tooltips" }, "asked": true }));
+	// Quests' sections follow the player's journey: the cleanup sits in Quest log.
+	assert_eq!(out[0], json!({ "where": { "page": "Questing", "tab": "Quests", "section": "Quest log" }, "asked": true }));
 }
 
 // ---------------------------------------------------------------------------
@@ -2950,6 +3307,25 @@ fn merchant_a_grey_item_a_quest_still_needs_is_not_sold() {
 	assert!(out[1].as_array().unwrap().contains(&json!(5)), "item 5 stays in the bags");
 }
 
+// #3979 (FeelTheGurn): ten Singing Blue Crystals, grey, farmed for a guide on the route but not the active tab's,
+// went with the junk. A grey item a guide ahead uses (the tooltip's "Don't sell, used in guides") stays.
+#[test]
+fn merchant_a_grey_item_a_guide_ahead_uses_is_not_sold() {
+	let out = run(&[
+		BAGS,
+		r#"
+		q.engine.itemGuides = { [5] = { { guide = { id = "later", title = "Later", steps = {} } } } }
+		q.openMerchant()
+		stub.advance(2)
+		emit(q.sold)
+	"#,
+	]
+	.concat());
+	let mut sold: Vec<i64> = out[0].as_array().unwrap().iter().map(|v| v.as_i64().unwrap()).collect();
+	sold.sort();
+	assert_eq!(sold, vec![1, 1, 1, 1, 1], "the Ruined Pelt (5) stays");
+}
+
 #[test]
 fn merchant_a_slot_changed_between_ticks_is_re_checked_and_never_sold() {
 	let out = run(&[
@@ -2982,17 +3358,20 @@ fn merchant_never_sells_an_item_a_later_step_keeps_names_the_sellable_ones_first
 		r#"
 		-- The guide keeps Ruined Pelt (grey) for step 14, Linen Cloth for step 9 and a valueless quest item for step 3.
 		q.engine.kept = { [5] = 14, [2] = 9, [4] = 3 }
-		local before = { QoL.KeptLine(2) }
+		-- Its tooltip block (QoL.KeptLines): the guide that uses Linen Cloth, under a header that warns at a merchant.
+		q.engine.itemGuides = { [2] = { { guide = { id = "g", title = "Guide", steps = {} }, step = 9 } } }
+		local function header(id) local b = QoL.KeptLines(id); return b and b.header[1] or false end
+		local before = header(2)
 		q.openMerchant()
 		stub.advance(2)
 		local sold = {}
 		for _, id in ipairs(q.sold) do sold[id] = (sold[id] or 0) + 1 end
-		local open = { QoL.KeptLine(2) }
+		local open = header(2)
 		q.closeMerchant()
 		emit({
 			pelt = sold[5] or 0, fangs = sold[1] or 0,
 			warned = printed("Linen Cloth.*Ruined Pelt.*: later steps of the guide need them"),
-			before = before[1], open = open[1], after = QoL.KeptLine(2), none = QoL.KeptLine(3) or false,
+			before = before, open = open, after = header(2), none = header(3),
 		})
 	"#,
 	]
@@ -3001,9 +3380,9 @@ fn merchant_never_sells_an_item_a_later_step_keeps_names_the_sellable_ones_first
 		out[0],
 		json!({
 			"pelt": 0, "fangs": 5, "warned": true,
-			"before": "Kept for the guide: step 9 needs it",
-			"open": "Don't sell: the guide needs it at step 9",
-			"after": "Kept for the guide: step 9 needs it",
+			"before": "Used in guides:",
+			"open": "Don't sell, used in guides:",
+			"after": "Used in guides:",
 			"none": false,
 		})
 	);
@@ -4463,6 +4842,22 @@ fn flight_gossip_opens_the_flight_map_taxi_icon_or_known_flight_master_shift_and
 	assert_eq!(out[5], 0);
 }
 
+// #3428: since 0.4.2 (#3088) a quest on offer that no guide takes held nothing back, so at Devrak (The Crossroads)
+// the flight map opened over his own Ride to Orgrimmar. The flight map waits again while the flight master offers
+// any quest; the bind keeps #3088's rule (issue_3088_an_off_route_quest_on_offer_does_not_hold_the_bind_back).
+#[test]
+fn issue_3428_a_flight_master_s_own_quest_on_offer_keeps_the_flight_map_closed() {
+	let out = run(r#"
+		local TAXI = { gossipOptionID = 77, name = "Show me where I can fly.", icon = 132057, orderIndex = 0 }
+		q.openGossip(3615, { options = { TAXI }, availableQuests = { { questID = 99000 } } })
+		local offered = #calls("SelectOption")
+		q.calls = {}
+		q.openGossip(3615, { options = { TAXI } })
+		emit({ offered = offered, none = calls("SelectOption") })
+	"#);
+	assert_eq!(out[0], json!({ "offered": 0, "none": [77] }));
+}
+
 #[test]
 fn flight_marks_the_route_s_next_flight_destination_else_the_fly_goal_never_takes_the_flight() {
 	let out = run(r#"
@@ -4674,6 +5069,56 @@ fn bind_at_the_step_s_innkeeper_picks_the_bind_option_and_confirms_the_bind_off_
 	assert_eq!(out[2], 92);
 	assert_eq!(out[3], json!({ "binder": 20, "cleared": 20, "closed": 1 }));
 	assert_eq!(out[4], 90);
+}
+
+// ---------------------------------------------------------------------------
+// Replacing an enchant on your own gear
+// ---------------------------------------------------------------------------
+
+// Enchanting an item that already has an enchant: the game's question (the event, then Blizzard's popup of the same
+// name). replace(event) counts what answered it and whether the popup closed.
+const REPLACE: &str = r#"
+local function replace(event)
+	q.calls = {}
+	q.showPopup(event); stub.fire(event, "Minor Stamina", "Lesser Agility"); stub.runTimers()
+	local open = q.shownPopups[event] ~= nil
+	q.shownPopups[event] = nil
+	return { scroll = #calls("ReplaceEnchant"), tradeskill = #calls("ReplaceTradeskillEnchant"), closed = #calls("StaticPopup_Hide"), open = open }
+end
+"#;
+
+#[test]
+fn replace_enchant_answers_the_game_s_question_on_your_own_gear_off_by_default_never_in_a_trade_or_with_shift() {
+	let out = run(&[
+		REPLACE,
+		r#"
+		emit({ answer = replace("REPLACE_ENCHANT"), watching = QoL.Watching("REPLACE_ENCHANT") })
+		set("autoReplaceEnchant", true)
+		emit({ answer = replace("REPLACE_ENCHANT"), said = printed("Replaced Minor Stamina with Lesser Agility."), watching = QoL.Watching("REPLACE_ENCHANT") })
+		emit(replace("REPLACE_TRADESKILL_ENCHANT"))
+		-- In a trade window the item is someone else's.
+		emit(replace("TRADE_REPLACE_ENCHANT"))
+		stub.keys.shift = true
+		emit(replace("REPLACE_ENCHANT"))
+		stub.keys.shift = false
+		-- Names the client keeps secret: the answer still, a line without them.
+		local secret = issecretvalue
+		issecretvalue = function(v) return v == "Minor Stamina" end
+		emit({ answer = replace("REPLACE_ENCHANT"), said = printed("Replaced the enchant.") })
+		issecretvalue = secret
+		set("autoReplaceEnchant", false)
+		emit({ answer = replace("REPLACE_ENCHANT"), watching = QoL.Watching("REPLACE_ENCHANT") })
+	"#,
+	]
+	.concat());
+	let none = json!({ "scroll": 0, "tradeskill": 0, "closed": 0, "open": true });
+	assert_eq!(out[0], json!({ "answer": none.clone(), "watching": false }), "off by default: the game asks");
+	assert_eq!(out[1], json!({ "answer": { "scroll": 1, "tradeskill": 0, "closed": 1, "open": false }, "said": true, "watching": true }));
+	assert_eq!(out[2], json!({ "scroll": 0, "tradeskill": 1, "closed": 1, "open": false }), "from the profession window");
+	assert_eq!(out[3], none, "a trade window is left to the player");
+	assert_eq!(out[4], none, "Shift held: the game asks");
+	assert_eq!(out[5], json!({ "answer": { "scroll": 1, "tradeskill": 0, "closed": 1, "open": false }, "said": true }), "secret names");
+	assert_eq!(out[6], json!({ "answer": none, "watching": false }), "turned off again");
 }
 
 // #1965: Menethil Harbor's step binds at Innkeeper Helbrek, then buys a Flagon of Dwarven Honeymead from him. The
@@ -5568,39 +6013,89 @@ fn full_addon_qol_loads_with_every_module_and_creates_its_buttons_at_login() {
 }
 
 #[test]
-fn breath_off_by_default_on_it_warns_at_10_and_4_seconds_left_while_breath_runs_down_and_clears_when_the_timer_stops() {
+fn breath_warns_once_at_ten_and_four_seconds_for_each_dive() {
 	let out = run(r#"
-		local ms = 30000
-		GetMirrorTimerProgress = function(t) if t == "BREATH" then return ms end end
 		local flashes = 0
 		FlashClientIcon = function() flashes = flashes + 1 end
-		local function warned() return { sounds = #stub.sounds, flashes = flashes } end
-		stub.fire("MIRROR_TIMER_START", "BREATH", 30000, 30000, -1, false, "Breath")
-		ms = 9000; stub.advance(0.5)
-		local off = warned()
+		local function start(value, scale)
+			stub.fire("MIRROR_TIMER_START", "BREATH", value, 30000, scale, 0, "Breath")
+		end
+		start(3000, -1)
+		emit(#stub.sounds)
 		set("breathWarning", true)
-		ms = 30000
-		stub.fire("MIRROR_TIMER_START", "BREATH", 30000, 30000, -1, false, "Breath")
-		ms = 15000; stub.advance(0.5)
-		local early = warned()
-		ms = 9000; stub.advance(0.5)
-		local ten = warned()
-		ms = 8000; stub.advance(0.5)
-		local once = warned()
-		ms = 3500; stub.advance(0.5)
-		local four = warned()
-		stub.fire("MIRROR_TIMER_STOP", "BREATH")
-		ms = 30000
-		stub.fire("MIRROR_TIMER_START", "BREATH", 9000, 30000, 10, false, "Breath")
-		ms = 9000; stub.advance(0.5)
-		emit({ off = off, early = early, ten = ten, once = once, four = four, refill = warned() })
+		for _, elapsed in ipairs({ false, true }) do
+			local progress = elapsed and 0 or 30000
+			GetMirrorTimerProgress = function(t) if t == "BREATH" then return progress end end
+			local before, beforeFlash = #stub.sounds, flashes
+			local marks = {}
+			local function mark()
+				table.insert(marks, { #stub.sounds - before, flashes - beforeFlash })
+			end
+			local function advance(seconds, left)
+				progress = elapsed and (30000 - left) or left
+				stub.advance(seconds)
+				mark()
+			end
+			start(30000, -1)
+			mark()
+			advance(19.75, 10250)
+			advance(0.51, 9740)
+			advance(5.49, 4250)
+			advance(0.51, 3740)
+			advance(1, 2740)
+			stub.fire("MIRROR_TIMER_STOP", "BREATH")
+			emit(marks)
+		end
 	"#);
-	assert_eq!(out[0]["off"], json!({ "sounds": 0, "flashes": 0 }));
-	assert_eq!(out[0]["early"], json!({ "sounds": 0, "flashes": 0 }));
-	assert_eq!(out[0]["ten"], json!({ "sounds": 1, "flashes": 1 }));
-	assert_eq!(out[0]["once"], json!({ "sounds": 1, "flashes": 1 }), "said once at 10 seconds");
-	assert_eq!(out[0]["four"], json!({ "sounds": 2, "flashes": 2 }));
-	assert_eq!(out[0]["refill"], json!({ "sounds": 2, "flashes": 2 }), "breath filling back up says nothing");
+	assert_eq!(out[0], 0, "off by default");
+	let marks = json!([[0, 0], [0, 0], [1, 1], [1, 1], [2, 2], [2, 2]]);
+	assert_eq!(out[1], marks, "progress counts down");
+	assert_eq!(out[2], marks, "a second dive warns again whatever the progress call reads");
+}
+
+#[test]
+fn breath_warns_at_ten_and_four_seconds_when_the_start_value_exceeds_the_max() {
+	let out = run(r#"
+		set("breathWarning", true)
+		stub.fire("MIRROR_TIMER_START", "BREATH", 70000, 60000, -1, 0, "Breath")
+		for _, seconds in ipairs({ 59.75, 0.5, 5.5, 0.5 }) do
+			stub.advance(seconds)
+			emit(#stub.sounds)
+		end
+	"#);
+	assert_eq!(out, vec![json!(0), json!(1), json!(1), json!(2)]);
+}
+
+#[test]
+fn breath_uses_the_current_value_and_drain_rate_and_waits_while_paused_or_refilling() {
+	let out = run(r#"
+		set("breathWarning", true)
+		local function start(value, scale, paused)
+			stub.fire("MIRROR_TIMER_START", "BREATH", value, 60000, scale, paused, "Breath")
+		end
+		GetMirrorTimerProgress = function() return 0 end
+		start(21500, -2, 1)
+		stub.advance(12)
+		emit(#stub.sounds)
+		stub.fire("MIRROR_TIMER_PAUSE", "BREATH", 0)
+		stub.advance(1.01)
+		emit(#stub.sounds)
+		stub.fire("MIRROR_TIMER_PAUSE", "BREATH", 1)
+		stub.advance(8)
+		emit(#stub.sounds)
+		stub.fire("MIRROR_TIMER_PAUSE", "BREATH", 0)
+		stub.advance(6.25)
+		emit(#stub.sounds)
+		start(3000, 10, 0)
+		stub.advance(4)
+		emit(#stub.sounds)
+		start(10000, -1, false)
+		emit(#stub.sounds)
+		stub.fire("MIRROR_TIMER_STOP", "BREATH")
+		stub.advance(12)
+		emit(#stub.sounds)
+	"#);
+	assert_eq!(out, vec![json!(0), json!(1), json!(1), json!(2), json!(2), json!(3), json!(3)]);
 }
 
 #[test]
@@ -5700,6 +6195,82 @@ fn rest_a_real_change_fires_changed_and_the_minute_redraw_does_not() {
 	"#);
 	assert_eq!(out[0], 1, "the same aura twice: one change");
 	assert_eq!(out[1], json!([2, true, false, "Boosted Rest: 2m"]), "the redraw at the minute is no change");
+}
+
+// UNIT_AURA reads only the aura (never bag count/cooldown), bag events read only the bag (never auras),
+// sub-second float jitter in expirationTime / cooldown end fires no QOL_REST_UPDATED, small campfire shifts
+// wait for a real renewal (>=5 s) before broadcasting changed=true, and secret aura times stay safe.
+#[test]
+fn rest_splits_aura_and_bag_reads_and_ignores_subsecond_timer_jitter() {
+	let out = run(r#"
+		local R, C = QoL.Rest, Polestar.Compat
+		local seen = {}
+		Polestar.On("QOL_REST_UPDATED", function(changed) seen[#seen + 1] = changed end)
+		local auraCalls, countCalls, cdCalls = 0, 0, 0
+		local origAura = C_UnitAuras.GetPlayerAuraBySpellID
+		local origCount, origCd = C.GetItemCount, C.GetItemCooldown
+		C_UnitAuras.GetPlayerAuraBySpellID = function(...) auraCalls = auraCalls + 1; return origAura(...) end
+		C.GetItemCount = function(...) countCalls = countCalls + 1; return origCount(...) end
+		C.GetItemCooldown = function(...) cdCalls = cdCalls + 1; return origCd(...) end
+
+		local now = GetTime()
+		q.auras[1229451] = { spellId = 1229451, duration = 3600, expirationTime = now + 2500 }
+		stub.fire("UNIT_AURA", "player")
+		local onAura = { aura = auraCalls, count = countCalls, cd = cdCalls, events = #seen, last = seen[#seen] }
+
+		auraCalls, countCalls, cdCalls = 0, 0, 0
+		q.addItem(0, 1, 211527, 1)
+		q.cooldowns[211527] = { now - 60, 780 }
+		stub.fire("BAG_UPDATE_DELAYED")
+		stub.fire("BAG_UPDATE_COOLDOWN")
+		local onBag = { aura = auraCalls, count = countCalls, cd = cdCalls, events = #seen, last = seen[#seen] }
+
+		-- Sub-second float jitter on aura expirationTime and bag cooldown fires 0 extra events.
+		local beforeJitter = #seen
+		q.auras[1229451].expirationTime = now + 2500.2
+		stub.fire("UNIT_AURA", "player")
+		q.auras[1229451].expirationTime = now + 2499.85
+		stub.fire("UNIT_AURA", "player")
+		q.cooldowns[211527] = { now - 59.75, 780 }
+		stub.fire("BAG_UPDATE_COOLDOWN")
+		local afterJitter = #seen
+
+		-- Small campfire shift (+3 s, within the same minute) keeps Left() accurate without changed=true;
+		-- a second +3 s (+6 s total from the last announced end) fires changed=true.
+		q.auras[1229451].expirationTime = now + 2503
+		stub.fire("UNIT_AURA", "player")
+		local afterSmall = { events = #seen, left = math.floor(R.Left() + 0.5) }
+		q.auras[1229451].expirationTime = now + 2506
+		stub.fire("UNIT_AURA", "player")
+		local afterRenew = { events = #seen, last = seen[#seen], left = math.floor(R.Left() + 0.5) }
+
+		-- Secret expirationTime in combat reads as on without an end time and never throws.
+		local SECRET = 987654
+		local origSecret = issecretvalue
+		issecretvalue = function(v) return v == SECRET end
+		q.auras[1229451] = { spellId = 1229451, duration = 3600, expirationTime = SECRET }
+		stub.fire("UNIT_AURA", "player")
+		local secretState = { left = R.Left(), part = R.Parts()[1] }
+		issecretvalue = origSecret
+
+		C_UnitAuras.GetPlayerAuraBySpellID = origAura
+		C.GetItemCount, C.GetItemCooldown = origCount, origCd
+		emit({
+			onAura = onAura, onBag = onBag,
+			jitterEvents = afterJitter - beforeJitter,
+			afterSmall = afterSmall, afterRenew = afterRenew,
+			secretState = secretState,
+		})
+	"#);
+	let r = &out[0];
+	assert_eq!(r["onAura"], json!({ "aura": 1, "count": 0, "cd": 0, "events": 1, "last": true }), "UNIT_AURA reads only aura: {r}");
+	assert_eq!(r["onBag"]["aura"], 0, "bag events never query auras: {r}");
+	assert!(r["onBag"]["count"].as_i64().unwrap() >= 1 && r["onBag"]["cd"].as_i64().unwrap() >= 1, "bag events read bag & cooldown: {r}");
+	assert_eq!(r["onBag"]["events"], 2, "bag cooldown start fires once: {r}");
+	assert_eq!(r["jitterEvents"], 0, "sub-second float jitter fires no QOL_REST_UPDATED: {r}");
+	assert_eq!(r["afterSmall"], json!({ "events": 2, "left": 2503 }), "small shift updates Left() without spurious broadcast: {r}");
+	assert_eq!(r["afterRenew"], json!({ "events": 3, "last": true, "left": 2506 }), "cumulative >=5 s renewal fires changed=true: {r}");
+	assert_eq!(r["secretState"], json!({ "left": true, "part": "Boosted Rest: on" }), "secret expirationTime stays safe: {r}");
 }
 
 #[test]

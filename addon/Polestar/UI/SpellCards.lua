@@ -55,7 +55,8 @@ local waiting = {} -- kind -> notice
 function SC.ShowTrainer(t)
 	local N = ns.Nav
 	if not (t and t.map and t.x and N and N.SetTarget) then return false end
-	N.StartTrip(N.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"])
+	N.StartTrip(N.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"], nil,
+		t.npcName and { name = t.npcName, id = t.npc } or nil)
 	CT().Hide()
 	return true
 end
@@ -107,7 +108,7 @@ function SC.LevelModel(n)
 	end
 	m.off = { label = L["Turn these off"], run = function()
 		ns.Set("qol.levelUpSpells", false)
-		ns.Print(L["Level-up spell cards are off. Turn them back on under Options > Quality of Life > Vendors > Trainers."])
+		ns.Print(L["Level-up spell cards are off. Turn them back on under Settings > Quality of Life > Leveling > Trainers."])
 	end }
 	return m
 end
@@ -147,7 +148,7 @@ function SC.RanksModel(n)
 	end
 	m.off = { label = L["Turn these off"], run = function()
 		ns.Set("qol.oldRanks", false)
-		ns.Print(L["Old rank cards are off. Turn them back on under Options > Quality of Life > Vendors > Trainers."])
+		ns.Print(L["Old rank cards are off. Turn them back on under Settings > Quality of Life > Leveling > Trainers."])
 	end }
 	return m
 end

@@ -29,9 +29,12 @@
 -- the facing, the zoom, its size or shape), as the game redraws the minimap
 -- (a slower rate lags the terrain and jitters): Polestar.Pins reports those
 -- frames (Pins.WatchMinimapView) from its own sampling, so the line reads
--- nothing more and sleeps with the pins' driver. A 10 Hz driver (20 Hz for
--- flowing dots, 30 Hz for sparkles) redraws for the route and the animation,
--- and only when something changed since the last draw. No draw allocates.
+-- nothing more and sleeps with the pins' driver. A route, setting or theme
+-- change draws it at once. Its own driver runs only while the line moves on
+-- its own: 20 Hz for flowing dots, 30 Hz for sparkles and the draw-in, from
+-- the view Pins last handed over (no read); a flow tick moves the dots along
+-- the kept layout (Strokes.Flow) and projects nothing. A still line on a
+-- still minimap costs no per-frame work. No draw allocates.
 --
 -- nav.routeLines turns the lines on; nav.worldPins and nav.minimapPins pick
 -- the surfaces, as for Nav's pins, and nav.minimapRoute takes the line (not
@@ -56,6 +59,12 @@
 -- tracking blips and quest marks into the minimap's own picture, under every
 -- frame laid over it, so no frame level puts the line under them.
 --
+-- nav.dangerLine (off by default) adds, under the walk, the way the walk did
+-- not take: the stretch of the straight line through each hostile town it goes
+-- round, as a red dotted line with a cross, labelled "Danger: <town>" on the world map. Only
+-- the re-routed walks carry one (geometry leg.danger); display only, in the
+-- line and dots styles (the sparkle style draws none).
+--
 -- nav.lineStyle picks the look: "line" (the default for a new account) draws
 -- each walk as one continuous line nav.lineWidth px thick over a soft
 -- shadow, the walked stretch fading behind the player (nav.walkedFade),
@@ -68,8 +77,9 @@
 -- (Maps/RouteSparkle.lua: where each one sits and how it twinkles), on the
 -- same two frames, each from its own pool of star and halo textures. They
 -- move, so both surfaces redraw them about 30 times a second while they
--- show; with OpenMap's stitched world map on, the world map places them
--- through OpenMapAPI.CanvasFromWorldPos, above OpenMap's art. A draw looks
+-- show. With OpenMap's stitched world map on, the world map places every
+-- style (lines, dots, sparkles) through OpenMapAPI.CanvasFromWorldPos, past
+-- the map under the view's centre and above OpenMap's art. A sparkle draw looks
 -- only along the stretches of the route that reach the minimap's face or the
 -- map's canvas (Sparkle.Spans; the route projected on the map once per
 -- route, map or size), so its cost follows the sparkles shown, not the
@@ -80,7 +90,7 @@ local Nav, Strokes, Sparkle = ns.Nav, ns.RouteStrokes, ns.RouteSparkle
 -- Without Nav there is no route (and no nav.* setting to show).
 if not (Nav and Nav.GetRouteGeometry and Strokes) then return end
 
-local type, ipairs, pairs, abs, cos, sin, floor, pcall = type, ipairs, pairs, math.abs, math.cos, math.sin, math.floor, pcall
+local type, ipairs, pairs, abs, cos, sin, floor, pcall, format = type, ipairs, pairs, math.abs, math.cos, math.sin, math.floor, pcall, string.format
 
 local RouteLines = {}
 ns.RouteLines = RouteLines
@@ -99,7 +109,8 @@ ns.RegisterDefaults("nav", { routeLines = true, lineStyle = "line", lineWidth = 
 	-- the draw-in, and the dark outline (or shadow) under every stroke.
 	walkColor = false, flightColor = false, boatColor = false, zeppelinColor = false, tramColor = false,
 	worldRoute = true, worldRouteAlpha = 1, laterAlpha = Strokes.LATER_ALPHA, walkedFade = true, routeChevrons = false, flightDash = true,
-	dotSize = Strokes.DOT, dotSpacing = Strokes.SPACING, drawIn = true, lineOutline = 1 })
+	dotSize = Strokes.DOT, dotSpacing = Strokes.SPACING, drawIn = true, lineOutline = 1,
+	dangerLine = false })
 if Sparkle then ns.RegisterDefaults("nav", Sparkle.DEFAULTS) end
 
 -- The styles, in the order the welcome and Options offer them.
@@ -160,7 +171,8 @@ local LIVE_REACH = 60
 local JUMP = { hearth = true, teleport = true, portal = true }
 
 -- Theme tokens per leg kind (the same as the travel pins': Maps/TravelPins.lua).
-local TOKEN = { walk = "arrow", flight = "success", boat = "npc", zeppelin = "place", airship = "place", tram = "object", lift = "object" }
+local DANGER_RED = { 0.94, 0.16, 0.16 }
+local TOKEN = { walk = "arrow", flight = "success", boat = "npc", zeppelin = "place", airship = "place", tram = "object", lift = "object", danger = "danger" }
 local colors = {}
 for kind in pairs(TOKEN) do colors[kind] = { 1, 1, 1 } end
 local under = { 0.02, 0.03, 0.06 }
@@ -198,6 +210,8 @@ ns.OnInit(keepDots)
 ---------------------------------------------------------------------------
 
 local paths = {}          -- Strokes.Path per drawable leg, in travel order
+local guesses = {}        -- those of them drawn straight, no walking path known (dashed in every style, #3418)
+local dangers = {}        -- the danger stretches drawn (nav.dangerLine): { c, x1, y1, x2, y2, name, later }, for the world map's labels
 local marks = {}          -- world map stop marks: c, wx, wy, radius (px), ...
 local markCount = 0
 local goalC, goalX, goalY -- the route's end
@@ -221,9 +235,11 @@ local function sparklePhase(now)
 	return phase + (now - phaseAt) * (sparkleStyle and sparkleStyle.flow or 0)
 end
 
--- Where the lines draw (world map, minimap): nowhere while Polestar is hidden.
+-- Where the lines draw (world map, minimap): nowhere while Polestar is hidden,
+-- nor while the guide window is with nav.hidePinsWithGuide on.
 local function surfaces()
 	if not ns.Get("nav.routeLines") or ns.Hidden() then return false, false end
+	if Nav and Nav.PinsHiddenWithGuide and Nav.PinsHiddenWithGuide() then return false, false end
 	return (ns.Get("nav.worldPins") and ns.Get("nav.worldRoute") ~= false) and true or false,
 		(ns.Get("nav.minimapPins") and ns.Get("nav.minimapRoute") ~= false) and true or false
 end
@@ -237,12 +253,15 @@ end
 
 local function rebuild()
 	for i = #paths, 1, -1 do paths[i] = nil end
+	for i = #guesses, 1, -1 do guesses[i] = nil end
+	for i = #dangers, 1, -1 do dangers[i] = nil end
 	markCount, goalC, live = 0, nil, nil
 	local geometry = Nav and Nav.GetRouteGeometry and Nav.GetRouteGeometry()
 	local legs = type(geometry) == "table" and geometry.legs or nil
 	if not legs then return end
 	local data = Nav.GetTravelData and Nav.GetTravelData()
 	local seenCurrent = false
+	local wantDanger, danger = ns.Get("nav.dangerLine") and true or false, dangers
 	for _, leg in ipairs(legs) do
 		local pts = type(leg.pts) == "table" and leg.pts or {}
 		local later = seenCurrent and not leg.current
@@ -254,6 +273,14 @@ local function rebuild()
 				for i, p in ipairs(pts) do nodes[i] = nodeAt(data, p[1], p[2], p[3]) end
 			end
 			paths[#paths + 1] = Strokes.Path(leg.kind, pts, later, ns.FlightTracks, nodes, leg.straight)
+			-- The way round a hostile town: its straight stretch through the town, drawn after the legs.
+			if wantDanger and type(leg.danger) == "table" then
+				for _, d in ipairs(leg.danger) do
+					if type(d) == "table" and d.c and d.x1 and d.y1 and d.x2 and d.y2 and (d.x1 ~= d.x2 or d.y1 ~= d.y2) then
+						danger[#danger + 1] = { c = d.c, x1 = d.x1, y1 = d.y1, x2 = d.x2, y2 = d.y2, name = d.name, later = later }
+					end
+				end
+			end
 		end
 		local last = pts[#pts]
 		if last then
@@ -264,6 +291,10 @@ local function rebuild()
 		end
 	end
 	if markCount > 0 then marks[markCount * 4] = GOAL_MARK end
+	for _, p in ipairs(paths) do if p.guess then guesses[#guesses + 1] = p end end
+	for _, d in ipairs(dangers) do
+		paths[#paths + 1] = Strokes.Path("danger", { { d.c, d.x1, d.y1 }, { d.c, d.x2, d.y2 } }, d.later)
+	end
 end
 
 -- The player's world position, or nil when unknown or unreadable (secret:
@@ -367,7 +398,12 @@ end
 local function rebuildRuns()
 	for i = #runs, 1, -1 do runs[i], runFrom[i] = nil, nil end
 	if not sparkling then return end
-	for i, run in ipairs(Sparkle.Paths(paths, sparkleStyle.later)) do runs[i] = run end
+	-- The sparkles follow the walks and rides; the danger stretches are no way.
+	local ways = {}
+	for _, path in ipairs(paths) do
+		if path.kind ~= "danger" then ways[#ways + 1] = path end
+	end
+	for i, run in ipairs(Sparkle.Paths(ways, sparkleStyle.later)) do runs[i] = run end
 	sparkleProgress()
 end
 
@@ -383,6 +419,14 @@ function RouteLines.Drawable(leg)
 		if b[1] ~= a[1] or b[2] ~= a[2] or b[3] ~= a[3] then return true end
 	end
 	return false
+end
+
+-- Whether the lines draw anywhere (the world map or the minimap): their own
+-- switch, whatever the arrow's (Nav/Journey.lua samples for them while the
+-- arrow is hidden, #3828).
+function RouteLines.Shown()
+	local world, minimap = surfaces()
+	return world or minimap
 end
 
 -- Whether the lines stand in for the trail: on, and a leg they can draw.
@@ -479,6 +523,16 @@ end
 -- reapply their appearance even if the theme returned the same RGB values.
 local themeRevision = 0
 
+-- A pooled line's ends, set only when they moved (a flow tick moves the
+-- dots; the strokes around them hold still).
+local function place(region, owner, x1, y1, x2, y2)
+	if x1 ~= region.psRouteX1 or y1 ~= region.psRouteY1 or x2 ~= region.psRouteX2 or y2 ~= region.psRouteY2 then
+		region.psRouteX1, region.psRouteY1, region.psRouteX2, region.psRouteY2 = x1, y1, x2, y2
+		region:SetStartPoint("TOPLEFT", owner, x1, y1)
+		region:SetEndPoint("TOPLEFT", owner, x2, y2)
+	end
+end
+
 -- owner.opacity (nav.worldRouteAlpha, nav.minimapRouteAlpha) fades every
 -- stroke; nav.lineOutline sets how strongly the outline (or the line's soft
 -- shadow) shows under it, none at 0. count: the strokes to show (default:
@@ -510,8 +564,7 @@ local function paint(owner, strokes, count)
 		if thickness > 0 and outlineK > 0 then
 			local k = (soft and SOFT_ALPHA or UNDER_ALPHA) * outlineK
 			strokeLook(outline, under, alpha * (k < 1 and k or 1), thickness, true)
-			outline:SetStartPoint("TOPLEFT", owner, x1 - ux, y1 - uy)
-			outline:SetEndPoint("TOPLEFT", owner, x2 + ux, y2 + uy)
+			place(outline, owner, x1 - ux, y1 - uy, x2 + ux, y2 + uy)
 			if not outline.psRouteVisible then
 				outline:Show()
 				outline.psRouteVisible = true
@@ -522,8 +575,7 @@ local function paint(owner, strokes, count)
 			outline.psRouteVisible = false
 		end
 		strokeLook(line, strokes.color[index], alpha, strokes.width[index], false)
-		line:SetStartPoint("TOPLEFT", owner, x1, y1)
-		line:SetEndPoint("TOPLEFT", owner, x2, y2)
+		place(line, owner, x1, y1, x2, y2)
 		if themeChanged or index > owner.used then line:Show() end
 	end
 	for index = n + 1, owner.used do
@@ -539,6 +591,7 @@ local function newOwner(owner)
 	-- Per sparkle: its colour (the table, and the revision it was set at:
 	-- route colours change in place with the theme) and whether its halo shows.
 	owner.stars, owner.halos, owner.sparkles, owner.tints, owner.tinted, owner.glows = {}, {}, 0, {}, {}, {}
+	owner.labels, owner.labelsShown = {}, 0
 	return owner
 end
 
@@ -561,6 +614,52 @@ local function look(v, surface, scale)
 	-- read as notches; the draw-in and the fading tail show the way.
 	v.scale, v.chevrons, v.chevronColor = scale, chevronsOn, under
 	return worldAlpha
+end
+
+---------------------------------------------------------------------------
+-- Danger labels: "Danger: <town>" at the middle of each danger stretch on the
+-- world map (nav.dangerLine), one pooled text each, created on demand and only
+-- ever hidden. The text keeps its size on screen while the canvas zooms under it.
+---------------------------------------------------------------------------
+
+local LABEL_SIZE, LABEL_RISE = 11, 12 -- the rise clears the cross at the stretch's middle
+
+-- b: the map's bounds (c, left, top, kx, ky), or nil to hide every label.
+local function paintLabels(pin, b, width, height, zoom)
+	local labels, shown = pin.labels, 0
+	if b then
+		local T = ns.Theme
+		local size = LABEL_SIZE / (zoom > 0 and zoom or 1)
+		for _, d in ipairs(dangers) do
+			if d.c == b.c and d.name then
+				shown = shown + 1
+				local fs = labels[shown]
+				if not fs then
+					fs = pin:CreateFontString(nil, "OVERLAY")
+					labels[shown] = fs
+				end
+				if fs.size ~= size then
+					fs.size = size
+					if T and T.SetFace then
+						T.SetFace(fs, (T.FontSpec("body")), size, "OUTLINE")
+					elseif not fs:GetFont() then
+						fs:SetFontObject("GameFontNormalSmall")
+					end
+				end
+				local mx = ((d.y1 + d.y2) / 2 - b.left) * b.kx
+				local my = ((d.x1 + d.x2) / 2 - b.top) * b.ky
+				fs:ClearAllPoints()
+				fs:SetPoint("BOTTOM", pin, "TOPLEFT", mx * width, -my * height + LABEL_RISE / (zoom > 0 and zoom or 1))
+				fs:SetText(format(L["Danger: %s"], d.name))
+				local c = colors.danger
+				fs:SetTextColor(c[1], c[2], c[3])
+				fs:SetAlpha(1)
+				fs:Show()
+			end
+		end
+	end
+	for i = shown + 1, pin.labelsShown do labels[i]:Hide() end
+	pin.labelsShown = shown
 end
 
 ---------------------------------------------------------------------------
@@ -704,22 +803,40 @@ local function openMap()
 	return ok and stitched and O or nil
 end
 
+-- A world point on OpenMap's stitched map (stitched: OpenMap's API, while it
+-- stitches) as fractions of the world map's canvas, or nil; drawn from LO to
+-- HI of them, past the map where the view shows beyond it.
+local stitched
+local STITCHED_LO, STITCHED_HI = -1, 2
+local function stitchedPoint(c, x, y)
+	local ok, u, v = pcall(stitched.CanvasFromWorldPos, c, x, y)
+	if ok and type(u) == "number" and type(v) == "number" then return u, v end
+end
+
+-- The level of a world map frame of the route's (view: its map's view; O:
+-- OpenMap's API while it stitches): under every pin, above OpenMap's art.
+local function pinLevel(view, O)
+	local level = view:Level("PIN_FRAME_LEVEL_QUEST_BLOB")
+	if O and type(O.ArtTopLevel) == "function" then
+		local ok, top = pcall(O.ArtTopLevel)
+		if ok and type(top) == "number" and top + 1 > level then level = top + 1 end
+	end
+	return level
+end
+
 -- What the open map shows as a projector (O: OpenMap's API while it
 -- stitches): project(c, wx, wy) -> canvas fractions u, v or nil; the canvas
 -- units a yard spans near (c, wx, wy); the range of u, v worth drawing in.
 local function projector(O, mapID, c, wx, wy, width, height)
 	if O then
-		local project = function(pc, x, y)
-			local ok, u, v = pcall(O.CanvasFromWorldPos, pc, x, y)
-			if ok and type(u) == "number" and type(v) == "number" then return u, v end
-		end
-		local u1, v1 = project(c, wx, wy)
-		local u2, v2 = project(c, wx + 100, wy)
+		stitched = O
+		local u1, v1 = stitchedPoint(c, wx, wy)
+		local u2, v2 = stitchedPoint(c, wx + 100, wy)
 		if not (u1 and u2) then return nil end
 		local du, dv = (u2 - u1) * width, (v2 - v1) * height
 		local perYard = math.sqrt(du * du + dv * dv) / 100
 		if perYard <= 0 then return nil end
-		return project, perYard, -1, 2
+		return stitchedPoint, perYard, STITCHED_LO, STITCHED_HI
 	end
 	local b = mapID and boundsOf(mapID)
 	if not b then return nil end
@@ -820,12 +937,7 @@ local function drawWorldSparkles(pin)
 		return
 	end
 	pin:SetSize(width, height)
-	local level = view:Level("PIN_FRAME_LEVEL_QUEST_BLOB")
-	local O = P.O
-	if O and type(O.ArtTopLevel) == "function" then
-		local ok, top = pcall(O.ArtTopLevel)
-		if ok and type(top) == "number" and top + 1 > level then level = top + 1 end
-	end
+	local level = pinLevel(view, P.O)
 	if pin:GetFrameLevel() ~= level then pin:SetFrameLevel(level) end
 	local zoom = view.scale and view.scale > 0 and view.scale or 1
 	mapSparkles(pin, runs, runFrom, P, width, height, zoom, (view.alpha or 1) * worldAlpha)
@@ -833,48 +945,73 @@ end
 
 local function drawWorld(pin)
 	local view, worldStrokes = pin.view, pin.strokes
+	-- The sparkles: no line but a walk with no walking path known, drawn dashed over them (#3418).
 	if sparkling then
-		if pin.used > 0 then
-			worldStrokes.n = 0
-			paint(pin, worldStrokes)
-		end
 		drawWorldSparkles(pin)
-		pin.revision = revision
-		return
+		if #guesses == 0 then
+			if pin.used > 0 then
+				worldStrokes.n = 0
+				paint(pin, worldStrokes)
+			end
+			paintLabels(pin, nil)
+			pin.revision = revision
+			return
+		end
+	else
+		finishSparkles(pin, 0)
 	end
-	finishSparkles(pin, 0)
 	local mapID = view.mapID
-	local b = mapID and boundsOf(mapID)
-	if not b then
+	-- On OpenMap's stitched map the world map frame's map is only the zone under
+	-- the view's centre, the zones around it OpenMap's: the route is placed
+	-- through OpenMap and drawn past that map, the whole of it in view (clipped
+	-- to that zone, the rest of a flight showed only once the map under the
+	-- view held it all).
+	local O = view.map == WorldMapFrame and openMap() or nil
+	local b = not O and mapID and boundsOf(mapID)
+	if not (O or b) then
 		worldStrokes.n = 0
 		paint(pin, worldStrokes)
+		paintLabels(pin, nil)
 		return
 	end
 	local width, height = view.width, view.height
 	pin:SetSize(width, height)
+	local level = pinLevel(view, O)
+	if pin:GetFrameLevel() ~= level then pin:SetFrameLevel(level) end
 	local zoom = view.scale
 	local v = mapView
-	v.c, v.left, v.top, v.kx, v.ky = b.c, b.left, b.top, b.kx, b.ky
+	if O then
+		stitched = O
+		v.c, v.project, v.lo, v.hi = nil, stitchedPoint, STITCHED_LO, STITCHED_HI
+	else
+		v.c, v.left, v.top, v.kx, v.ky, v.project = b.c, b.left, b.top, b.kx, b.ky, nil
+	end
 	v.width, v.height, v.small = width, height, isSmall(mapID)
 	pin.opacity = look(v, "world", pin:GetEffectiveScale())
 	-- Polestar's pins keep their size on screen while the canvas zooms under them.
 	local vm, n = v.marks, 0
 	for i = 1, markCount * 4, 4 do
-		if marks[i] == b.c then
-			vm[n * 3 + 1] = (marks[i + 2] - b.left) * b.kx
-			vm[n * 3 + 2] = (marks[i + 1] - b.top) * b.ky
-			vm[n * 3 + 3] = marks[i + 3] / zoom
+		local fx, fy
+		if O then
+			fx, fy = stitchedPoint(marks[i], marks[i + 1], marks[i + 2])
+		elseif marks[i] == b.c then
+			fx, fy = (marks[i + 2] - b.left) * b.kx, (marks[i + 1] - b.top) * b.ky
+		end
+		if fx then
+			vm[n * 3 + 1], vm[n * 3 + 2], vm[n * 3 + 3] = fx, fy, marks[i + 3] / zoom
 			n = n + 1
 		end
 	end
-	v.markCount = n
+	v.markCount = sparkling and 0 or n
 	-- The walk being walked starts at the player, with or without the minimap.
 	local pc, px, py = playerPosition()
 	advance(pc, px, py)
 	pin.drawnX, pin.drawnY = px, py
-	v.from, v.fromIndex, v.fromC, v.fromX, v.fromY = live ~= nil, live, liveC, liveX, liveY
-	Strokes.Map(worldStrokes, paths, v)
-	paint(pin, worldStrokes)
+	v.from, v.fromIndex, v.fromC, v.fromX, v.fromY = live ~= nil and (not sparkling or guesses[1] == paths[1]), live, liveC, liveX, liveY
+	Strokes.Map(worldStrokes, sparkling and guesses or paths, v)
+	-- (Among the sparkles the dashes are drawn whole: the draw-in belongs to the lines' own styles.)
+	paint(pin, worldStrokes, sparkling and worldStrokes.n or nil)
+	if sparkling then paintLabels(pin, nil) else paintLabels(pin, b, width, height, zoom) end
 	pin.revision = revision
 end
 
@@ -882,6 +1019,8 @@ end
 -- player has walked on along the current walk.
 local WORLD_INTERVAL, WORLD_MOVED = 0.25, 10
 local function worldTick(pin, elapsed)
+	-- (Under OpenMap's own view the map's canvas doesn't show: its stand-in map's pin draws instead, Nav/MapCanvas.lua.)
+	if pin.view.covered then return end
 	pin.elapsed = (pin.elapsed or 0) + elapsed
 	if sparkling then
 		if pin.elapsed < SPARKLE_INTERVAL then return end
@@ -1051,6 +1190,10 @@ local function trailPhase()
 	return (sparkleClock() * trailPace / dotSpacing) % 1
 end
 
+-- The minimap's view as last read or handed over (Pins.WatchMinimapView
+-- hands over every change): the driver's ticks draw from it and read nothing.
+local seen = { ok = false }
+
 -- given: pc .. square come from Pins' sampling of the view (WatchMinimapView).
 local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	local C = ns.Compat
@@ -1058,6 +1201,7 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
 		radius, facing, square = ns.Pins.MinimapView()
 	end
+	seen.ok, seen.c, seen.x, seen.y, seen.radius, seen.facing, seen.square = pc ~= nil, pc, px, py, radius, facing, square
 	-- An unreadable (secret) position or facing hides the line, with no error (NAV_QA C5).
 	local secret = C and C.IsSecret
 	if secret and (secret(pc) or secret(px) or secret(py) or secret(radius) or secret(facing)) then
@@ -1071,16 +1215,20 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	end
 	-- mm covers the minimap (SetAllPoints): its size is the minimap's.
 	local width, height, scale = Minimap:GetWidth(), Minimap:GetHeight(), mm:GetEffectiveScale()
+	-- The sparkles: no line but a walk with no walking path known, drawn dashed over them (#3418).
 	if sparkling then
-		if minimapStrokes.n > 0 then
-			minimapStrokes.n = 0
-			paint(mm, minimapStrokes)
-		end
-		last.revision = nil
 		drawMinimapSparkles(pc, px, py, radius, facing, square, width, height)
-		return
+		if #guesses == 0 then
+			if minimapStrokes.n > 0 then
+				minimapStrokes.n = 0
+				paint(mm, minimapStrokes)
+			end
+			last.revision = nil
+			return
+		end
+	else
+		finishSparkles(mm, 0)
 	end
-	finishSparkles(mm, 0)
 	local phase = trailPhase()
 	if not force and last.c == pc and last.x == px and last.y == py and last.radius == radius and last.facing == facing
 		and last.square == square and last.width == width and last.height == height and last.scale == scale
@@ -1098,11 +1246,21 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	v.c, v.x, v.y, v.radius, v.facing, v.square = pc, px, py, radius, facing, square
 	v.width, v.height = width, height
 	mm.opacity = look(v, "minimap", scale)
-	v.goalC, v.goalX, v.goalY, v.goalRadius = goalC, goalX, goalY, MINIMAP_GOAL
-	v.phase = phase
-	v.from, v.fromIndex, v.fromC, v.fromX, v.fromY = live ~= nil, live, liveC, liveX, liveY
-	Strokes.Minimap(minimapStrokes, paths, v)
-	paint(mm, minimapStrokes)
+	v.goalC, v.goalX, v.goalY, v.goalRadius = not sparkling and goalC or nil, goalX, goalY, MINIMAP_GOAL
+	-- The flowing dots: their segments kept, so a flow tick only moves them (Strokes.Flow).
+	v.phase, v.record = phase, crawling()
+	v.from, v.fromIndex, v.fromC, v.fromX, v.fromY = live ~= nil and (not sparkling or guesses[1] == paths[1]), live, liveC, liveX, liveY
+	Strokes.Minimap(minimapStrokes, sparkling and guesses or paths, v)
+	paint(mm, minimapStrokes, sparkling and minimapStrokes.n or nil)
+end
+
+-- Whether the minimap's line moves on its own (the sparkles, the draw-in,
+-- the flowing dots): only then does the driver run. Everything else it
+-- shows changes with the minimap's view (WatchMinimapView), the route or a
+-- setting, each of which draws it at once: standing still with a still line
+-- costs no per-frame work.
+local function animating()
+	return sparkling or drawingIn() or crawling()
 end
 
 local function tick(_, elapsed)
@@ -1117,9 +1275,21 @@ local function tick(_, elapsed)
 			progressAt = now
 			sparkleProgress()
 		end
+	elseif not growing and crawling() and last.revision == revision then
+		-- Nothing but the flow changed since the layout (a change to the view, the
+		-- route or a setting lays it out at once): the dots move along it.
+		local phase = trailPhase()
+		if phase == last.phase then return end
+		if Strokes.Flow(minimapStrokes, phase) then
+			last.phase = phase
+			paint(mm, minimapStrokes)
+			return
+		end
 	end
-	drawMinimap(false)
+	drawMinimap(false, seen.ok, seen.c, seen.x, seen.y, seen.radius, seen.facing, seen.square)
 	if growing and mm:IsShown() then paint(mm, minimapStrokes) end
+	-- The draw-in over (or the style changed under it): the driver sleeps.
+	if not animating() then driver:Hide() end
 end
 
 local function ensureMinimap()
@@ -1130,6 +1300,7 @@ local function ensureMinimap()
 	mm:EnableMouse(false)
 	driver = ns.CreateFrameUnder("Frame", nil, mm)
 	driver:SetScript("OnUpdate", ns.Safe(tick))
+	driver:Hide()
 	return true
 end
 
@@ -1155,6 +1326,8 @@ local function refreshMinimap()
 	if not ensureMinimap() then return end
 	mm:Show()
 	drawMinimap(true)
+	elapsedSince = 0
+	driver:SetShown(animating())
 	ns.Pins.WatchMinimapView("routeLines", onMinimapView)
 end
 
@@ -1240,6 +1413,8 @@ end
 function RouteLines.DefaultColor(kind)
 	local tint = kind == "walk" and RouteLines.DOT_COLORS[ns.Get("nav.dotColor")]
 	if tint then return tint[1], tint[2], tint[3] end
+	-- Danger: one saturated red on every look; the themes' soft salmon vanishes on green ground.
+	if kind == "danger" then return DANGER_RED[1], DANGER_RED[2], DANGER_RED[3] end
 	local T = ns.Theme
 	if T and T.Color and TOKEN[kind] then return T.Color(TOKEN[kind]) end
 	return 1, 1, 1
@@ -1295,9 +1470,17 @@ ns.On("POLESTAR_HIDDEN", function()
 	refreshMinimap()
 end)
 
+-- The guide window shown or hidden (ui.shown, an instance hide): the lines
+-- go and come back with it while nav.hidePinsWithGuide is on.
+local function guideShown()
+	if ns.IsLoggedIn() and ns.Get("nav.hidePinsWithGuide") then RouteLines.Refresh() end
+end
+ns.On("GUIDE_SHOWN", guideShown)
+
 local WATCH = {
 	["nav.routeLines"] = true, ["nav.worldPins"] = true, ["nav.minimapPins"] = true, ["nav.minimapRoute"] = true, ["nav.worldRoute"] = true,
-	["nav"] = true, [""] = true, ["nav.lineStyle"] = true, ["nav.sparkleLater"] = true,
+	["nav"] = true, [""] = true, ["nav.lineStyle"] = true, ["nav.sparkleLater"] = true, ["nav.dangerLine"] = true,
+	["nav.hidePinsWithGuide"] = true,
 	-- Reduce motion turns sparkles into dots.
 	["ui"] = true, ["ui.reduceMotion"] = true,
 }
@@ -1311,6 +1494,7 @@ local LOOK = {
 for _, key in pairs(RouteLines.COLOR_KEYS) do LOOK["nav." .. key] = true end
 ns.On("SETTING_CHANGED", function(path)
 	if not ns.IsLoggedIn() then return end
+	if path == "ui.shown" then return guideShown() end
 	if WATCH[path] then
 		recolor()
 		RouteLines.Refresh()
@@ -1345,7 +1529,7 @@ ns.OnLogin(function()
 			if not v then return end
 			views[#views + 1] = v
 			refreshView(v)
-		end)
+		end, true)
 	end
 	-- Blizzard_WorldMap may load after login: watch the map when it does,
 	-- as Polestar.Pins does (review P3-8).

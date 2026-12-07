@@ -172,10 +172,10 @@ version throughout.
 
    ```sh
    forge release version 0.2.0
-   forge data build --kb --questie <AddOns folder of the QuestieDB to use> --recordings <the recordings archive>   # fetches the sources first (forge data sources)
+   forge data build --kb --strict-placeholders --questie <AddOns folder of the QuestieDB to use> --recordings <the recordings archive>   # fetches the sources first (forge data sources); stops on a placeholder name a player would read
    forge data questdb
    forge data itemdb && forge data gear
-   forge data sources --only builders && forge data codex   # release-safe inputs only
+   forge data sources --only builders && forge data professions && forge data codex   # release-safe inputs only; professions.json before the Codex, which reads it
    forge release credits                     # Guiding Stars: data/credits.json + merged or folded PRs + issues (needs gh) + translators; --release-ref <branch> when HEAD isn't the release
    forge guide lint
    forge guide compile
@@ -183,15 +183,25 @@ version throughout.
    ```
 
    `experimental/` holds Polestar Experimental: guides for Forever's new
-   zones in testing, a pack of Polestar's own that ships in the zip as
-   `Polestar_Experimental`, loaded on demand and off until a player chooses
-   one of its guides at a route choice or switches it on under Options >
-   Community guides (PACK_FORMAT.md, "Polestar's own extra packs"). `forge
+   zones in testing, a pack of Polestar's own that ships in the zip inside
+   `Polestar` (`Polestar/Experimental`; its own folder until 0.4.3), on until
+   a player switches it off under Options > Guide > Show experimental guides
+   (PACK_FORMAT.md, "Polestar's own extra packs"). `forge
    release version` sets its `pack.json` with `guides/pack.json`, and `forge
    release pack` builds it again and stops on an error in it. `forge guide
    compile` reads it too: Polestar_Guides carries the index of the
    experimental guides our route choices offer, so compile both after an
    edit to either.
+
+   `forge data build` does not build `data/forever/professions.json`: it
+   keeps the one the data folder holds, which may come from another forge
+   or other sources. `forge data professions` builds it from this checkout's
+   forge, the data just built and the source cache, before the Codex reads
+   it (the Lookup's recipes and the trainers who teach each one, #4214) and
+   the guides compile against it. `forge release pack` refuses data whose
+   `professions.json` is not that build, naming the professions that
+   differ, and `forge data professions --check` runs the same check on
+   its own (on the signed data too, before it ships).
 
    `Polestar_QuestDB` is not in the repository (it is ignored, like the
    Codex): build it with `forge data questdb` on every release machine
@@ -199,6 +209,19 @@ version throughout.
    folders (`Polestar_<locale>`: guide texts and names) are committed; rebuild
    their names with `forge data names` when the data changed, and their
    subzone names with `forge data subzones` when the walking maps did.
+
+   After `forge release version`, record the release's settings window:
+   `(cd rust && SETTINGS_CONTROLS_RECORD=1 cargo test -p forge-addontest
+   --test addontest the_manifest_records)` lists every control the window
+   gained since the last release in
+   `rust/crates/forge-addontest/tests/addontest/settings-controls.json` under
+   this version, and commit it. The settings coverage test fails until it
+   is done, and from then on fails when a later build drops one of those
+   controls without retiring it there (`_retired`: the release, why, and
+   `to`, the control that took its place). A retired setting must still be
+   found where it went: a settings search for its old label lists `to`
+   first (put the old label in `to`'s `search` terms), and the release's
+   notes name the old label (#5080).
 
    Compile after `forge release version`, never before: `forge release
    version` writes the TOCs, but the guide pack's version in
@@ -212,10 +235,16 @@ version throughout.
 
    After the last change to a leveling guide, regenerate
    `addon/Polestar/Core/LegacySteps.lua` with every release players may
-   update from as an `--old` (each `vX.Y.Z` tag's `guides`, the last release
-   included): `git archive <tag> guides | tar -x -C <dir>/<tag>`, then
-   `node tools/legacy-steps.js --old <dir>/v0.3.4/guides ... --old
-   <dir>/<last release>/guides`, and commit it. The mapping above reads a
+   update from as an `--old` (each `vX.Y.Z` tag's `addon` folder, the last
+   release included): `git archive <tag> addon | tar -x -C <dir>/<tag>`,
+   then `forge guide legacy-steps --old <dir>/v0.3.4/addon ... --old
+   <dir>/<last release>/addon`, and commit it. It reads each release's
+   steps from the guides that release shipped (its
+   `Polestar_Guides*/Guides.lua`), never from its guide sources: a save
+   holds the keys of the steps as they shipped, and a later compiler or
+   data could name some of them differently. The current guides are
+   compiled from `guides/` with `--data` (default `data/forever`): pass
+   the release's reference data. The mapping above reads a
    save's changed steps from it: a step it does not list keeps no check-off,
    skip or saved view, and nothing in its stretch passes behind the player;
    its `ns.LegacyMovedIn` (the quests each guide now offers that a release
@@ -228,6 +257,19 @@ version throughout.
    every flight point of the committed file (the Forever ones need the
    Forever build's TaxiNodes and TaxiPath in `data/sources`: `forge data
    sources --only builders`): check `git diff` before committing.
+
+   The class-quest cards' data, `addon/Polestar/UI/ClassRewards.lua`, is
+   built from the data and the Class guides' `reward` lines, and nothing
+   else rebuilds it: it went unchanged from 0.4.3.1 while 0.4.4 brought the
+   Dungeon Set 2 guides, which then had no card (#4856). After the data
+   build and the last change to a Class guide, check it:
+
+   ```sh
+   node tools/polestar.js classrewards build --check   # exit 1: out of date
+   ```
+
+   When it is out of date, rebuild it (`classrewards build`), read the
+   diff (only the chains whose data or guides changed move) and commit it.
 
    Pass `--recordings` with the maintainer's recordings archive (pulled and
    re-sessioned just before: `forge record pull`, `forge record resession`).
@@ -343,6 +385,18 @@ version throughout.
    rust/scripts/timing-budgets.sh
    ```
 
+   Then the memory budgets, the release's one move of them (CI.md, "Memory
+   budgets"): run the memory tests three times on the frozen tree, the
+   login figure at a checkout path of the post-merge runner's length, and
+   set every budget to its highest figure plus 3 % in one pull request into
+   the release branch, with one table (budget, measured, old budget, new
+   budget, headroom):
+
+   ```sh
+   cargo test -p forge-addontest --test addontest -- options_memory guides_memory questdb_memory nav_memory names_memory memory_session new_in_forever --test-threads 1 --nocapture
+   node --test tests/legs-memory.test.js
+   ```
+
    Then the reported-problems gate: every player-reported problem that was
    fixed stays fixed. It runs the tests `tests/reported-gate.json` names for
    each confirmed report, the whole of `tests/guides-reported.test.js`, the
@@ -361,7 +415,11 @@ version throughout.
    Then the pin coverage guard: every issue closed as completed has a test
    that names it (in `tests/reported-gate.json`, or a test mentioning `#N`),
    and every route, guide and place record still names a quest some guide
-   has. The gaps known when the guard came in are listed with why in
+   has. An issue labelled `released:<tag>` for a release already out (at or
+   before `package.json`'s version, which step 7 bumps after the gates) is
+   that release's fix, not this one's: a report closed as already fixed
+   carries the older release's label (CONTRIBUTING.md, "How a report is
+   handled"). The gaps known when the guard came in are listed with why in
    `tests/pin-coverage.json`; anything else fails:
 
    ```sh
@@ -396,16 +454,24 @@ version throughout.
    Then the levels guard: every leveling guide's `levels` header says the
    levels the route brings a player there (per faction where a guide is
    shared). `data/route-levels.json` holds each guide's arrival and exit
-   from the level model; refresh it from the same model runs the danger
-   gate read, then run its test:
+   from the level model, and where players' recordings start and finish it
+   (`recorded`: established people's medians, guides with 3 or more);
+   refresh it from the same model runs the danger gate read and the
+   recordings archive, then run its test:
 
    ```sh
-   node tools/route-levels.js --levels <Alliance.json>,<Horde.json>
+   node tools/route-levels.js --levels <Alliance.json>,<Horde.json> --archive <the recordings archive> --verdicts <the audit's verdict.json>
    node --test tests/route-levels.test.js
    ```
 
-   The refresh prints every guide whose arrival or exit moved by half a
-   level or more. A header passes when its first level is the arrival
+   The same run writes the addon's copy, `addon/Polestar/Core/RouteLevels.lua`:
+   the guide menu's details say under a leveling guide's levels where players
+   start and finish it (recorded, else the model's). `--since <version>` moves
+   the recordings' window (the file's `recordedSince`) once a release reshapes
+   the route.
+
+   The refresh prints every guide whose arrival, exit or recorded start or
+   finish moved by half a level or more. A header passes when its first level is the arrival
    floored or rounded and its last the exit floored or rounded (57.7 reads
    57 or 58). A failing guide gets its header fixed by hand (in the guide
    and its `forge/seed/` copy, with its pitch if the pitch quotes the range,
@@ -419,9 +485,9 @@ version throughout.
 4. Pack and check the archives:
 
    ```sh
-   rm -rf dist && forge release pack     # stops naming any leveling guide whose legs are stale or missing; add --bake --grid <canon grid> --leffe <Leffe's maps> to bake them
+   rm -rf dist && forge release pack     # stops naming any leveling guide whose legs are stale or missing (add --bake --grid <canon grid> --leffe <Leffe's maps> to bake them), and on a professions.json this forge does not build from the data (step 2)
    (cd dist && sha256sum -c SHA256SUMS)
-   unzip -l dist/Polestar-0.2.0.zip      # Polestar_Codex/ with its LICENSE-DATA.txt, Polestar_Nav/ with its LICENSE and CREDITS.md, and Polestar_Experimental/ are listed
+   unzip -l dist/Polestar-0.2.0.zip      # Polestar_Codex/ with its LICENSE-DATA.txt, Polestar_Nav/ with its LICENSE and CREDITS.md, and Polestar/Experimental/ are listed
    forge nav check                       # Polestar_Nav's walking maps match its PACK.json
    ```
 
@@ -501,7 +567,7 @@ version throughout.
 
    ```sh
    forge changelog build 0.2.0     # writes "## 0.2.0 (<today>)", deletes the fragments
-   git add CHANGELOG.md changes package.json guides/pack.json experimental/pack.json addon/Polestar addon/Polestar_Guides addon/Polestar_Experimental addon/Polestar_ItemDB addon/Polestar_Nav addon/Polestar_Recorder
+   git add CHANGELOG.md changes package.json guides/pack.json experimental/pack.json addon/Polestar addon/Polestar_Guides addon/Polestar_ItemDB addon/Polestar_Nav addon/Polestar_Recorder
    git commit -m "Release: 0.2.0"
    git switch main && git merge --ff-only release/0.2.0
    git tag -a v0.2.0 -m "Polestar 0.2.0" main
@@ -537,6 +603,18 @@ version throughout.
    update" or any other size or hype claim, in any of the texts. Promise
    only what works in the zip that ships, data packs included.
 
+   The GitHub notes end with a generated `## Contributors` section that tags
+   every GitHub login that contributed to this release (the range from the
+   previous release tag to the release ref: pull request authors, translators
+   included, co-authors, reporters of the issues it closes, shipped ideas;
+   never the maintainer or bots), so GitHub lists them on the release. It
+   `@mention`s real people, who are notified when the release is published:
+   check the list `forge release notes` prints (each login with why) before
+   publishing, and keep the section as generated (a name to add or drop goes
+   into `data/credits.json` `github` or `exclude`, so the next release does
+   the same). The public-text rule covers it like the rest: run
+   `node tools/public-text.js dist/notes-0.2.0.md` over the notes.
+
    Then the two Discord texts, built from the final notes (not the
    fragments), each post under 3,900 characters, covering the addon and
    the Polestar Client and Recorder together:
@@ -551,7 +629,8 @@ version throughout.
      fit: post 1 "# Polestar 0.2.0 Patch Notes", the date, the notes'
      first sentence in bold, the rest of the opening and "## How to
      update"; then "## For players" over as many posts as it takes; the
-     last post the thanks. Leave out the contributor section.
+     last post the thanks. Leave out the changelog's contributor entries (the
+     Contributors section is the GitHub notes' only).
 
 9. Close the issues the release fixes (its issue list and the milestone's
    closed-by-PR issues still open) BEFORE publishing: the Discord release
@@ -579,6 +658,15 @@ version throughout.
     type Release: CurseForge's app lists a project only once it has one) and
     refresh the project description: the steps and settings are in
     [docs/curseforge/README.md](curseforge/README.md).
+
+11. Copy the release's signed data into `releases/<tag>/` on the
+    maintainers' runner: `$POLESTAR_DATA/releases/v0.2.0/forever` (a copy
+    of the signed `data/forever` the release was built and gated on) with
+    `sources/` beside it (links to the data's sources). The weekly
+    route-health run plays the last release's guides on that data
+    (`polestar flow-diff --base-data`): on newer data they may name quests
+    the data has dropped since, and the release's side would not compile.
+    Without the folder the run says the flow check did not run.
 
 
 ## Patch releases

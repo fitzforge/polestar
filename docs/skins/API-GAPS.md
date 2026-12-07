@@ -141,10 +141,16 @@ author, and a suggested fix, or that it is done and how. Items marked
     the grounds, on the other bases nothing does. Suggested: measure the
     resolver's palette once per answer and note a shortfall in the debug
     log, without refusing (a resolver cannot be refused after the fact).
-25. **The quest's own level is not on a goal row.** A dense row (count,
-    level, distance on each goal) can read the count (`progress`) and where
-    it is (`map`, `x`, `y`) from the goal the `guideRow` hook gets, and the
-    level range of the spot chosen (`lvl`) for kill and collect goals, but
-    not the quest's level. Suggested: add the compiled quest level to the
-    step view's goal (the Engine has it as the guide's `qlvl`), documented
-    with the other fields.
+25. **The quest's own level is not on a goal row**, and stays off it: the
+    guide window shows no quest level anywhere (#3438), in any layout
+    (#3876 took Atlas's `[24]` after its goals' quests out). A layout
+    reads the count (`progress`), where it is (`map`, `x`, `y`) and the
+    level range of the spot chosen (`lvl`) for kill and collect goals from
+    the goal the `guideRow` hook gets.
+26. **A region's model is not handed to a layout.** Atlas reads two things the
+    Skin API does not give it to place the guide kinds' regions: whether the
+    trainer's rank is due (`GuideFrame.RegionModel("trainer").due`, so only a
+    due rank goes to a card) and the regions the window placed in its card
+    (`GuideFrame.PlacedRegions()`, so the steps before stand over the first
+    one). Suggested: hand a region's model to `guidePlace` (a fifth argument)
+    and the card's first region to `guideRender`'s parts.

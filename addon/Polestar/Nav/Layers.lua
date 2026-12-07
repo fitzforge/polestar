@@ -4,19 +4,22 @@
 --   nav.route   where the travel route changes mode: flight masters, docks, the inn (world map)
 --   nav.goals   the current step's other open goals; click one to point the arrow there (world map)
 --   nav.spots   the target's other spawn places, small marks (other places it spawns fainter);
---               click one to search there next (world map). A target of exact points
+--               click one to search there next (zone maps; a continent shows the target and its regions, not
+--               every spot); nav.spawnSpots off hides them. A target of exact points
 --               (Engine.SpotsExact: an object's spawns, a mob at a few fixed places, #1944)
 --               marks every point on the minimap too, those checked lately fainter
 --   nav.areas   the regions the target's goal spawns in, in the arrow's colour (world
 --               map + minimap)
 --   nav.goalAreas  the regions the step's other open goals spawn in, fainter, in the
 --               goals' colour (world map); a goal of exact points marks each point instead
+-- the node spawn markers of every open gathering guide's step (Nav/Nodes.lua, on the same surfaces),
 -- and the trail (Pins.SetTrail): dots from the player along the travel route's lines (each
 -- leg's start where the mode changes, and its end), broken at a Hearthstone (a jump, not a
 -- path) and across continents; without a route, straight to the target (both surfaces).
 -- nav.worldPins / nav.minimapPins switch Nav's layers on each surface; nav.trailDots the trail,
 -- which stands in only while Maps/RouteLines.lua draws no route (nav.routeLines off), and
--- nav.minimapRoute keeps it off the minimap.
+-- nav.minimapRoute keeps it off the minimap. With nav.hidePinsWithGuide on, hiding the
+-- guide window takes them off both surfaces (Nav.PinsHiddenWithGuide).
 
 local ADDON, ns = ...
 local Nav = ns.Nav
@@ -56,7 +59,7 @@ end
 -- The target's look (Options > Map pins): nav.targetPinSize scales it (its
 -- cap on screen with it), nav.targetGlow its halo, nav.targetPulse makes the
 -- halo breathe (Pins' `pulse`).
-ns.RegisterDefaults("nav", { targetPinSize = 1, targetGlow = true, targetPulse = false })
+ns.RegisterDefaults("nav", { targetPinSize = 1, targetGlow = true, targetPulse = false, spawnSpots = true })
 Layers.TARGET_SCALE = 1.4
 
 -- The target pin's look: glow, pulse, its size setting (grow) and its layer's scale.
@@ -74,9 +77,10 @@ local function updateTarget(world, minimap)
 		return
 	end
 	-- A guide goal's spawn areas are its regions (nav.areas), which cover the
-	-- spot the target sits in; any other area target shows its own disc.
+	-- spot the target sits in; a gathering area's arrow leads into a subzone
+	-- (no disc); any other area target shows its own disc.
 	local goal = target.area and goalOf(target)
-	local area = not (goal and goal.spots) and target.area or nil
+	local area = not (goal and goal.spots) and not target.areaCand and target.area or nil
 	local glow, pulse, grow, scale = Layers.TargetLook()
 	-- The target wears the arrow's colour (Theme "arrow": the accent unless
 	-- the player picked their own), so map and arrow agree.
@@ -96,7 +100,7 @@ local function updateSpots(world, minimap)
 	local target = Nav.GetTarget()
 	local spots = target and target.spots
 	minimap = minimap and spots and target.exact or false
-	if not (spots and (world or minimap)) then
+	if not (spots and (world or minimap)) or ns.Get("nav.spawnSpots") == false then
 		Pins.ClearLayer(SPOTS)
 		return
 	end
@@ -123,7 +127,7 @@ local function updateSpots(world, minimap)
 			}
 		end
 	end
-	Pins.SetLayer(SPOTS, pins, { world = world, minimap = minimap })
+	Pins.SetLayer(SPOTS, pins, { world = world, minimap = minimap, dense = true })
 end
 
 -- A leg that ends at a chokepoint (leg.choke = { kind, name }, Travel.lua)
@@ -194,7 +198,9 @@ local function updateGoals(world, index, view)
 	local pins = {}
 	-- The step's goals, then the Along the way list's (Engine.GetAlong: along
 	-- steps and pinned quests, #644). The While you're here line has its own
-	-- layer (updateHere).
+	-- layer (updateHere). A hand-in gets no pin: the game marks a finished
+	-- quest's NPC on the map itself (its "?"); the arrow and its target marker
+	-- still lead there when it is the goal the arrow is on.
 	local list, own = view.goals, #view.goals
 	if Engine.GetAlong then
 		list = {}
@@ -204,7 +210,7 @@ local function updateGoals(world, index, view)
 		end
 	end
 	for i, goal in ipairs(list) do
-		if goal.map and goal.x and goal.y and (goal.status == "active" or goal.status == "pending")
+		if goal.map and goal.x and goal.y and goal.t ~= "turnin" and (goal.status == "active" or goal.status == "pending")
 			and not (target and target.map == goal.map and target.x == goal.x and target.y == goal.y) then
 			local text = goal.text
 			pins[#pins + 1] = {
@@ -422,24 +428,28 @@ local function updateHere(world, minimap)
 	for _, e in ipairs(lines) do
 		local v, i = e.v, e.i
 		local text = v.hereText
-		pins[#pins + 1] = {
-			map = v.map, x = v.x, y = v.y, f = v.f, icon = "map:pin", color = { r, g, b, 1 }, glow = true, priority = 40,
-			ping = v.appeared, label = text,
-			tooltip = function(tip)
-				tip:SetText(L["While you're here:"] .. " " .. (text or ""))
-				tip:AddLine(L["Click to point the arrow here"], 0.7, 0.7, 0.7)
-			end,
-			-- Through the Engine; while paused, which drops its waypoint from the
-			-- arrow, a plain point (as an Along the way goal's pin).
-			onClick = function(button)
-				if button ~= "LeftButton" then return end
-				if ns.PauseHides("arrow") then
-					Nav.SetTarget(v.map, v.x, v.y, text, v.f)
-				elseif Engine.AimWhileHere then
-					Engine.AimWhileHere(i)
-				end
-			end,
-		}
+		-- A hand-in line gets no mark, as a step's hand-in gets no pin (updateGoals); its NPC's spawn areas (one who
+		-- walks about: the circle the line tells the player to look inside, #3019) still draw.
+		if v.here ~= "turnin" then
+			pins[#pins + 1] = {
+				map = v.map, x = v.x, y = v.y, f = v.f, icon = "map:pin", color = { r, g, b, 1 }, glow = true, priority = 40,
+				ping = v.appeared, label = text,
+				tooltip = function(tip)
+					tip:SetText(L["While you're here:"] .. " " .. (text or ""))
+					tip:AddLine(L["Click to point the arrow here"], 0.7, 0.7, 0.7)
+				end,
+				-- Through the Engine; while paused, which drops its waypoint from the
+				-- arrow, a plain point (as an Along the way goal's pin).
+				onClick = function(button)
+					if button ~= "LeftButton" then return end
+					if ns.PauseHides("arrow") then
+						Nav.SetTarget(v.map, v.x, v.y, text, v.f)
+					elseif Engine.AimWhileHere then
+						Engine.AimWhileHere(i)
+					end
+				end,
+			}
+		end
 		local goal = Engine.AlongGoal and Engine.AlongGoal(v.step, v.index)
 		local places = placesOf(goal)
 		if places and places == goal then
@@ -450,7 +460,11 @@ local function updateHere(world, minimap)
 			end
 		end
 	end
-	Pins.SetLayer(HERE, pins, { world = world, minimap = minimap, edge = true })
+	if #pins > 0 then
+		Pins.SetLayer(HERE, pins, { world = world, minimap = minimap, edge = true })
+	else
+		Pins.ClearLayer(HERE)
+	end
 	if #areas > 0 then
 		Pins.SetLayer(HERE_AREAS, areas, { world = world, minimap = minimap, minimapAreas = true })
 	else
@@ -513,10 +527,17 @@ local function updateTrail(world, minimap)
 end
 
 local function surfaces()
+	if Nav.PinsHiddenWithGuide() then return false, false end
 	return ns.Get("nav.worldPins") and true or false, ns.Get("nav.minimapPins") and true or false
 end
 
-function Layers.Update()
+-- An update put off for combat: false, "state" (the layers but the node spawn markers) or true (all of them).
+local pendingCombatUpdate = false
+
+-- nodes: the node spawn markers too (Nav/Nodes.lua); an AREA_CHANGED for the player's standing in an area alone
+-- ("state": inside or out, mined out) leaves them, as the kinds shown stay the same.
+local function update(nodes)
+	pendingCombatUpdate = false
 	local world, minimap = surfaces()
 	-- Paused with "Hide the step's map pins while paused" (pause.map): the
 	-- step's goals, their areas and the while-here pins go; the target's pin
@@ -532,9 +553,13 @@ function Layers.Update()
 	updateGoals(steps and world, index, view)
 	updateSpots(world, minimap)
 	updateAreas(steps and world, steps and minimap, index, view)
+	local N = Nav.nodes
+	if nodes and N and N.Update then N.Update(steps and world, steps and minimap) end
 	updateHere(steps and world, steps and minimap)
 	updateTrail(world, minimap)
 end
+
+function Layers.Update() update(true) end
 
 -- The route moved on to its next leg: its stops and trail start there.
 local function onAdvanced()
@@ -547,13 +572,32 @@ Layers.OnTarget = Layers.Update
 Layers.OnSettings = Layers.Update
 Layers.OnTheme = Layers.Update
 
-ns.On("STEP_UPDATED", Layers.Update)
-ns.On("ROUTE_CHANGED", Layers.Update)
-ns.On("WHILE_HERE_CHANGED", Layers.Update)
+local function deferrable(nodes)
+	local C = ns.Compat
+	if C and C.InCombat and C.InCombat() then
+		pendingCombatUpdate = (pendingCombatUpdate == true or nodes) and true or "state"
+		return
+	end
+	if nodes then Layers.Update() else update(false) end
+end
+local function onCombatDeferrableUpdate() deferrable(true) end
+
+ns.On("STEP_UPDATED", onCombatDeferrableUpdate)
+ns.On("ROUTE_CHANGED", onCombatDeferrableUpdate)
+ns.On("WHILE_HERE_CHANGED", onCombatDeferrableUpdate)
+ns.On("AREA_CHANGED", function(what) deferrable(what ~= "state") end)
+ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
+	-- A full update through Layers.Update (what other code wraps and counts); a "state" one without the markers.
+	if pendingCombatUpdate == true then Layers.Update() elseif pendingCombatUpdate then update(false) end
+end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "pause.map" or path == "pause" then Layers.Update() end
+	if path == "pause.map" or path == "pause" then Layers.Update()
+	elseif (path == "ui.shown" or path == "ui") and ns.Get("nav.hidePinsWithGuide") then Layers.Update() end
 end)
+-- The guide window shown or hidden (an instance hide too, ns.GuideShown): the
+-- pins go and come back with it while nav.hidePinsWithGuide is on.
+ns.On("GUIDE_SHOWN", function() if ns.Get("nav.hidePinsWithGuide") then Layers.Update() end end)
 ns.On("ROUTE_ADVANCED", onAdvanced)
 ns.On("NAV_ROUTE_GEOMETRY", function()
 	local world, minimap = surfaces()

@@ -38,6 +38,8 @@ ns.RegisterDefaults("nav", {
 	arrowEta = true,
 	-- Hiding the guide window (ui.shown) hides the arrow too (Nav.HiddenWithGuide).
 	hideArrowWithGuide = false,
+	-- Hiding the guide window hides the guide's map pins and route lines too (Nav.PinsHiddenWithGuide).
+	hidePinsWithGuide = false,
 	worldPins = true,
 	minimapPins = true,
 	minimapRoute = true, -- the route line (or trail) on the minimap; off keeps the pin (Maps/RouteLines.lua, Nav/Layers.lua)
@@ -235,7 +237,13 @@ local tZ         -- its height: the target's `z` (a guide goal, candidate or spa
 local tDock      -- true when (tX, tY, tZ) is a ship's boarding spot the goal was moved to (dockPoint), else nil
 local arrived = false
 local wetBounds, wetNew
+local viaTold    -- the via target whose reaching was told (NAV_VIA_REACHED), once per target
 local wetReach, exactPoint, pointAnnounced -- shared one-shot announcement for a measured visit
+-- The point the arrival last chimed at, until the player leaves it (Nav.Sample) or the arrow has no target (apply):
+-- a new target at that very point (the next recipe at the same trainer, the next goal at the same NPC, the same
+-- waypoint taken again at login) is no new arrival, so no second chime (#4689: a chime per recipe while standing at
+-- the trainer). Only the sound: the arrival itself (NAV_ARRIVED, a trip's end) is the new target's as before.
+local chimed -- { c, x, y, z, leave }
 local function number(v)
 	return not (issecretvalue and issecretvalue(v)) and type(v) == "number" and v > -math.huge and v < math.huge
 end
@@ -340,6 +348,15 @@ local function engineTarget()
 	return engineWp
 end
 
+-- The Engine's waypoint for the same area goal at another of its spawn areas (Spots: the nearest one, or the next
+-- after a dwell), not a search: no new target for the arrival (#3828). A search (an area objective spread over its
+-- spots) moves on to the next spot on purpose, and the arrow leads there.
+local function sameAreaGoal(a, b)
+	return a ~= nil and b ~= nil and a.stepIndex ~= nil and a.stepIndex == b.stepIndex and a.goalIndex ~= nil
+		and a.goalIndex == b.goalIndex and a.kind == b.kind and a.quest == b.quest and not b.search
+		and (tonumber(a.area) or 0) > 0 and (tonumber(b.area) or 0) > 0
+end
+
 local function apply(shouldAnnounce)
 	local new = hold or override or engineTarget() or nil
 	if new == NOTHING then new = nil end
@@ -348,8 +365,11 @@ local function apply(shouldAnnounce)
 	if hold and new == target then return end
 	if pointAnnounced and not (new and number(new.x) and number(new.y) and number(new.map) and number(new.z) and not (issecretvalue and issecretvalue(new.r))
 		and samePoint(target, new) and target.z == new.z and target.kind == new.kind and target.f == new.f and target.r == new.r) then pointAnnounced = false end
+	-- Arrived in an area goal's spawn area, the goal moving on to another of its areas: still arrived while the
+	-- player is near it (Nav.Sample), no second chime.
+	arrived = arrived and sameAreaGoal(target, new) or false
+	if not new then chimed = nil end
 	target = new
-	arrived = false
 	resolve()
 	updateTicker()
 	-- Plan before the arrow and pins hear about the new target.
@@ -521,16 +541,18 @@ local function inInstance()
 end
 
 -- `t`: what Nav.SetTarget just returned; `name`: the place, said on arrival;
--- `label`: what it is ("Repair", "Dungeon"). -> the trip, or nil when `t`
--- is not the arrow's own waypoint.
-function Nav.StartTrip(t, name, label, ends)
+-- `label`: what it is ("Repair", "Dungeon"); `npc`: { name, id } of the NPC
+-- the trip goes to, when it goes to one (the target button names it first,
+-- #4872). -> the trip, or nil when `t` is not the arrow's own waypoint.
+function Nav.StartTrip(t, name, label, ends, npc)
 	if not (t and Nav.IsOverride() and target == t) then return nil end
-	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance() }
+	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance(),
+		npc = type(npc) == "table" and type(npc.name) == "string" and npc or nil }
 	ns.Fire("NAV_TRIP", trip)
 	return trip
 end
 
--- The trip under way: { target, name, label, ends, inside }, or nil.
+-- The trip under way: { target, name, label, ends, inside, npc }, or nil.
 function Nav.Trip()
 	if trip and not (Nav.IsOverride() and target == trip.target) then trip = nil end
 	return trip
@@ -583,9 +605,20 @@ end
 --   when facing is unknown)
 ---------------------------------------------------------------------------
 
-local function playArrival()
+local SAME_POINT = 1 -- yards: goals at one NPC or object are at the same point (chimed)
+
+-- `here`: a chime for the target's point (tC, tX, tY, tZ) with radius `r`; nil for a gathering area's.
+local function playArrival(here, r)
+	if here then
+		if chimed and chimed.c == tC and (chimed.x - tX) ^ 2 + (chimed.y - tY) ^ 2 <= SAME_POINT * SAME_POINT
+			and not (chimed.z and tZ and abs(chimed.z - tZ) > FLOOR_GAP) then return end
+		r = r or Nav.DEFAULT_RADIUS
+		chimed = { c = tC, x = tX, y = tY, z = tZ, leave = r + max(5, r * 0.5) }
+	end
 	if not ns.Get("nav.arrivalSound") or (Nav.HandedOff and Nav.HandedOff()) then return end
-	-- The arrow's own sound: it plays while hiding Polestar keeps the arrow.
+	-- The arrow's own sound: it plays while hiding Polestar keeps the arrow, not while the arrow is off or hidden
+	-- with the guide (the route lines sample then, Nav/Journey.lua: #3828).
+	if not ns.Get("nav.arrow") or (Nav.HiddenWithGuide and Nav.HiddenWithGuide()) then return end
 	ns.PlaySound((SOUNDKIT and SOUNDKIT.MAP_PING) or 3175, "SFX", true)
 end
 
@@ -671,7 +704,7 @@ end
 local function announcePoint()
 	if pointAnnounced then return end
 	pointAnnounced = true
-	playArrival()
+	playArrival(true, target.r)
 	pcall(ns.Fire, "NAV_ARRIVED", target)
 end
 
@@ -757,6 +790,29 @@ local function sample()
 		if leg and leg.kind ~= "walk" then return "instruction" end
 		return "nopos"
 	end
+	-- Left the point the arrival chimed at: the next arrival there chimes again.
+	if chimed and (pc ~= chimed.c or (px - chimed.x) ^ 2 + (py - chimed.y) ^ 2 > chimed.leave * chimed.leave) then chimed = nil end
+
+	-- A gathering area (the Engine's waypoint `areaCand`): arrived anywhere in it (its subzone, or open ground near
+	-- its nodes: Engine.InArea, which keeps the player in it a little past where they left it), however they got
+	-- there (walking in, a flight landing at a master inside it, a boat or a zeppelin), with or without a route still
+	-- planned, and the arrow rests there (`roam`: no needle, the area's line). One chime per visit (Nav.roamArea:
+	-- the area the player is in, kept across the Engine's new waypoint tables for it).
+	local ac = target.areaCand
+	local E = ns.Engine
+	if ac and E and E.InArea and E.InArea(target, pc, px, py) then
+		target.roam = true
+		if Nav.roamArea ~= ac then
+			Nav.roamArea = ac
+			playArrival()
+		end
+		arrived = true
+		return "arrived", 0
+	end
+	if target.roam or Nav.roamArea then
+		target.roam, Nav.roamArea = nil, nil
+		arrived = false
+	end
 
 	local T = Nav.travel
 	if T and T.Active and T.Active() then
@@ -818,7 +874,15 @@ local function sample()
 			floorHint = z < tZ and "up" or "down"
 		end
 	end
-	if exact then
+	if target.via then
+		-- A via (a leveling guide's hidden step of places only on the way to the live step's work, #4467) is no
+		-- arrival: no chime, never "arrived". Reaching it, on its floor, tells the Engine this frame
+		-- (NAV_VIA_REACHED(target): Own.viaReachedAt), which aims on at once.
+		if dist <= r and not floorHint and viaTold ~= target then
+			viaTold = target
+			pcall(ns.Fire, "NAV_VIA_REACHED", target)
+		end
+	elseif exact then
 		local reach = math.min(r,5)
 		arrived = false
 		if dist <= 20 or pointAnnounced then
@@ -832,16 +896,22 @@ local function sample()
 			end
 		end
 	elseif arrived then
-		if dist > r + max(5, r * 0.5) or floorHint then
+		local leave = r + max(5, r * 0.5)
+		-- In an area target (a kill step's spawn area), the arrival holds while the player stays within
+		-- Nav.NEAR_LINE yards of it on open ground, where no route line is drawn either (Nav.NearOpenArea): the
+		-- arrow no longer comes back each time the fight moves a few yards out of the area (#3828, flep).
+		if area and area > 0 and not (IsIndoors and IsIndoors()) then leave = max(leave, Nav.NEAR_LINE) end
+		if dist > leave or floorHint then
 			arrived = false
 			-- Without a height, a departure on the map is the real one (re-arms the chime).
-			if flat and dist > r + max(5, r * 0.5) then pointAnnounced = false end
+			if flat and dist > leave then pointAnnounced = false end
 		end
 	elseif dist <= r and not floorHint then
 		arrived = true
 		-- One chime per visit, measured with a height or without (pointAnnounced: the visit the height measured).
 		if not (flat and pointAnnounced) then
-			playArrival()
+			-- A spawn area is reached anywhere in it, not at its point: no same-point rule (chimed).
+			if area and area > 0 then playArrival() else playArrival(true, r) end
 			-- NAV_ARRIVED(target): once per arrival (Nav/Nearby.lua ends its trip).
 			pcall(ns.Fire, "NAV_ARRIVED", target)
 		end
@@ -917,8 +987,24 @@ local function groundLeg()
 	return T and T.Active() and T.CurrentLeg() or nil
 end
 
+-- An area objective (a kill's or a collect's spawn area: target.search) within Nav.NEAR_LINE yards on open ground,
+-- its walk no longer than Nav.NEAR_BEND times the straight way: the arrow alone, no route line (#3641 E: in Hillsbrad
+-- Fields a line looped round the farm for a 79 yd target the player was already walking to through the field).
+Nav.NEAR_LINE, Nav.NEAR_BEND = 60, 1.25
+function Nav.NearOpenArea()
+	if not (target and target.search and tC) or (IsIndoors and IsIndoors()) then return false end
+	local C = ns.Compat
+	local pc, px, py = C.GetPlayerWorldPosition()
+	if pc ~= tC then return false end
+	local d = math.sqrt((tX - px) ^ 2 + (tY - py) ^ 2)
+	if d > Nav.NEAR_LINE then return false end
+	local W = Nav.walk
+	local left = W and W.LiveLeft and W.LiveLeft(tC, tX, tY)
+	return left ~= nil and left <= d * Nav.NEAR_BEND + 5
+end
 function Nav.CanDrawGroundApproach(c, x, y, gx, gy)
 	if not target then return false end
+	if Nav.NearOpenArea() then return false end
 	if refusedTarget == target and refusedLeg == groundLeg() then return false end
 	local W = Nav.walk
 	local T = Nav.travel
@@ -959,8 +1045,19 @@ local function recordSample(sampled, state, ...)
 	return state, ...
 end
 
+-- A via target (#4467): the yards count on from the via to the live step's work (`rest`, straight), so the
+-- number is the way left to the work, never to the hint on the way; not on a routed leg (its own yards).
+local function toWork(state, dist, ...)
+	local rest = target and target.via and target.rest
+	if rest and dist and (state == "travel" or state == "routing") then
+		local T = Nav.travel
+		if not (T and T.Active and T.Active()) then dist = dist + rest end
+	end
+	return state, dist, ...
+end
+
 function Nav.Sample()
-	return recordSample(target, sample())
+	return recordSample(target, toWork(sample()))
 end
 
 -- "up" or "down" while the player is near the target but a floor below or
@@ -1134,7 +1231,7 @@ function Nav.SayHandedOff()
 	if H and H.Yielding and H.Yielding() then
 		ns.Print(L["Shortest Path Forever is guiding a journey of its own. Polestar's arrow comes back when it ends."])
 	else
-		ns.Print(L["Shortest Path Forever is guiding. Turn off \"Hand guiding to Shortest Path Forever\" (Options, Integrations) to use Polestar's arrow."])
+		ns.Print(L["Shortest Path Forever is guiding. Turn off \"Hand guiding to Shortest Path Forever\" (Settings, Integrations) to use Polestar's arrow."])
 	end
 	return true
 end
@@ -1159,6 +1256,29 @@ end
 -- Polestar takes the arrow by ns.ArrowHidden, not by this.
 function Nav.HiddenWithGuide()
 	if ns.GuideWindowOn() or not ns.Get("nav.hideArrowWithGuide") then return false end
+	return hold == nil
+end
+
+-- Polestar hidden with nothing of its way on screen (#4841): the arrow hidden
+-- with it (ns.ArrowHidden) and no other addon following the target
+-- (Nav.Followed, Nav/Journey.lua). The walking router then starts no search
+-- (Nav/Walk.lua: what it would have asked is owed, as in combat) and the
+-- Engine ranks no candidates again (Own.onContextEvent); showing it, or
+-- keeping the arrow, asks what the way shown needs. Never idle while the
+-- flight map takes the route's flight by itself (qol.flightAutoTake): the
+-- route is acted on then, and a flight picked on straight estimates can be
+-- the wrong one (#1728).
+function Nav.Idle()
+	if ns.Get("qol.flightAutoTake") then return false end
+	return ns.ArrowHidden() and not (Nav.Followed and Nav.Followed())
+end
+
+-- The same for the guide's pins and route lines on the world map and the
+-- minimap (Nav/Layers.lua, Maps/RouteLines.lua): only with
+-- nav.hidePinsWithGuide on, and never while the arrow is held, so the way
+-- back to your corpse stays on the map.
+function Nav.PinsHiddenWithGuide()
+	if ns.GuideWindowOn() or not ns.Get("nav.hidePinsWithGuide") then return false end
 	return hold == nil
 end
 

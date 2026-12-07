@@ -47,20 +47,20 @@ return {
 
 	-- Step 6: Northshire: the Nibbled-On Book
 	-- {quest:91741} Nibbled-On Book
-	["Northshire: the {quest:91741}"] = "",
+	["Northshire: the {quest:91741}"] = "Valle de Villanorte: la {quest:91741}",
 	-- {quest:91741} Nibbled-On Book
-	["Right-click the {quest:91741} a kobold dropped: it starts its quest."] = "",
+	["Right-click the {quest:91741} a kobold dropped: it starts its quest."] = "Haz clic derecho en la {quest:91741} que soltó un kobold: inicia su misión.",
 
 	-- Step 7: Northshire: Brother Paxton's books
 	-- {npc:951} Brother Paxton
-	["Northshire: {npc:951}'s books"] = "",
+	["Northshire: {npc:951}'s books"] = "Valle de Villanorte: los libros de {npc:951}",
 
 	-- Step 8: Northshire: Echo Ridge, Garrick Padfoot and the vineyard
 	-- {npc:103} Garrick Padfoot
 	["Northshire: Echo Ridge, {npc:103} and the vineyard"] = "Villanorte: Cresta del Eco, {npc:103} y el viñedo",
 	-- {area:34} Echo Ridge Mine · {npc:103} Garrick Padfoot · {quest:3904} Milly's Harvest · {object:83763} Stolen Books
 	-- plural, as words: Kobold Workers = {npc:257} Kobold Worker
-	["The Kobold Workers are in {area:34} north of the abbey; {npc:103} stands in the Defias camp east of the vineyard; {quest:3904} crates lie in the vineyard; the rats carrying the {object:83763} run about the abbey grounds."] = "Los obreros kóbold están en {area:34}, al norte de la abadía; {npc:103} está en el campamento Defias al este del viñedo; las cajas de {quest:3904} están en el viñedo; las ratas que llevan los {object:83763} corren por los terrenos de la abadía.",
+	["The Kobold Workers are in {area:34} north of the abbey; {npc:103} stands in the Defias camp east of the vineyard; {quest:3904} crates lie in the vineyard; the rats carrying the {object:83763} run about the abbey grounds."] = "Los trabajadores kóbold están en {area:34}, al norte de la abadía; {npc:103} está en el campamento Defias al este del viñedo; las cajas de {quest:3904} están en el viñedo; las ratas que llevan los {object:83763} corren por los terrenos de la abadía.",
 
 	-- Step 9: Northshire: second hand-in
 	["Northshire: second hand-in"] = "Villanorte: segunda entrega",
@@ -145,14 +145,14 @@ return {
 	["Eastvale: the work"] = "Vallefresno del Este: el trabajo",
 	-- {area:91} Tower of Azora · {area:54} Jasperlode Mine
 	-- plural, as words: Prowlers = {npc:118} Prowler · Young Forest Bears = {npc:822} Young Forest Bear · Kobold Geomancers = {npc:476} Kobold Geomancer
-	["The murlocs along the river south of the bridge drop the fins; Prowlers and Young Forest Bears roam the woods; the Defias around the Brackwell farm and the {area:91} carry the bandanas; the enchanting supplies lie in their camps north of the tower; the Kobold Geomancers dig at {area:54}; the tools and the river finds lie along the river north of the logging camp."] = "Los múrlocs a lo largo del río al sur del puente sueltan las aletas; los merodeadores y osos del bosque jóvenes recorren el bosque; los Defias alrededor de la granja Brackwell y {area:91} llevan los pañuelos; los suministros de encantamiento están en sus campamentos al norte de la torre; los geomantes kóbold cavan en {area:54}; las herramientas y los hallazgos del río están a lo largo del río al norte del campamento maderero.",
+	["The murlocs along the river south of the bridge drop the fins; Prowlers and Young Forest Bears roam the woods; the Defias around the Brackwell farm and the {area:91} carry the bandanas; the enchanting supplies lie in their camps north of the tower; the Kobold Geomancers dig at {area:54}; the tools and the river finds lie along the river north of the logging camp."] = "Los múrlocs a lo largo del río al sur del puente sueltan las aletas; los merodeadores y osos del bosque jóvenes recorren el bosque; los Defias alrededor de la granja Brackwell y {area:91} llevan los pañuelos; los suministros de encantamiento están en sus campamentos al norte de la torre; los geománticos kóbold cavan en {area:54}; las herramientas y los hallazgos del río están a lo largo del río al norte del campamento maderero.",
 
 	-- Step 24: Eastvale: hand in
 	["Eastvale: hand in"] = "Vallefresno del Este: entregas",
 
 	-- Step 25: Eastvale: Defias Rogue Wizards
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["Eastvale: Defias Rogue Wizards"] = "Vallefresno del Este: magos renegados Defias",
+	["Eastvale: Defias Rogue Wizards"] = "Vallefresno del Este: zahoríes bribones de Defias",
 	["opens with Thomas' report"] = "se abre con el informe de Thomas",
 	-- {item:780} Torn Murloc Fin
 	["{item:780}, from the murlocs south of the bridge"] = "{item:780}, de los múrlocs al sur del puente",
@@ -176,7 +176,7 @@ return {
 
 	-- Step 29: A Donation of Silk
 	-- {item:4306} Silk Cloth · {area:94} Raven Hill
-	["{item:4306} drops from humanoids level 23 to 40: Syndicate in Alterac and Arathi, the Defias of Duskwood's {area:94}, Stranglethorn's trolls."] = "{item:4306} lo sueltan los humanoides de nivel 23 a 40: el Sindicato en Alterac y Arathi, los Defias de {area:94} en el Bosque del Ocaso, los trols de Tuercespina.",
+	["{item:4306} drops from humanoids level 23 to 40: Syndicate in Alterac and Arathi, the Defias of Duskwood's {area:94}, Stranglethorn's trolls."] = "{item:4306} lo sueltan los humanoides de nivel 23 a 40: la Hermandad en Alterac y Arathi, los Defias de {area:94} en el Bosque del Ocaso, los trols de Tuercespina.",
 
 	-- Step 30: A Donation of Mageweave
 	-- {item:4338} Mageweave Cloth · {zone:1446} Tanaris · {zone:1444} Feralas · {zone:1418} Badlands
@@ -194,8 +194,8 @@ return {
 	-- Step 33: Andorhal and Felstone Field
 	-- {area:199} Felstone Field
 	["Andorhal and {area:199}"] = "Andorhal y {area:199}",
-	-- {item:12815} Beacon Torch · {npc:11075} Cauldron Lord Bilemaw · {area:199} Felstone Field · {npc:10778} Janice Felstone · {faction:72} Stormwind
-	["Mark the four watchtowers around Andorhal, north of the camp, with the {item:12815} at each door. {npc:11075} guards the cauldron at {area:199}, west of Andorhal; his key opens it. {npc:10778}'s ghost wanders by the Felstone farmhouse, and her parcel lies inside: it goes to {faction:72} for 150 more."] = "Marca las cuatro atalayas alrededor de Andorhal, al norte del campamento, con la {item:12815} en cada puerta. {npc:11075} vigila el caldero de {area:199}, al oeste de Andorhal; su llave lo abre. El fantasma de {npc:10778} vaga junto a la granja de los Campopiedra, y su paquete está adentro: va a {faction:72} por 150 más.",
+	-- {npc:11075} Cauldron Lord Bilemaw · {area:199} Felstone Field · {npc:10778} Janice Felstone
+	["{npc:11075} guards the cauldron at {area:199}, west of Andorhal, and {npc:10778}'s parcel is inside the Felstone farmhouse."] = "",
 	-- {npc:10902} Andorhal Tower One · {item:12815} Beacon Torch
 	["Mark {npc:10902} with the {item:12815}"] = "Marca {npc:10902} con la {item:12815}",
 	-- {npc:10903} Andorhal Tower Two · {item:12815} Beacon Torch
@@ -248,7 +248,7 @@ return {
 	-- Step 42: Morgan's Vigil: Dragonkin Menace
 	-- {npc:9562} Helendis Riverhorn · {area:2418} Morgan's Vigil · {zone:1428} Burning Steppes · {quest:4183} The True Masters · {area:69} Lakeshire · {object:2117} Stormwind Keep · {faction:72} Stormwind · {zone:1457} Darnassus · {npc:7044} Black Drake · {npc:7040} Black Dragonspawn · {npc:7041} Black Wyrmkin
 	-- plural, as words: Black Broodlings = {npc:7047} Black Broodling
-	["{npc:9562} at {area:2418}, in the south-east of the {zone:1428}, starts {quest:4183}: a chain to {area:69} and {object:2117}, 175 {faction:72} and 175 {zone:1457} reputation (level 54). The Black Broodlings and the {npc:7044} live on the slopes north of the Vigil; the {npc:7040} and {npc:7041} west of it, in the middle of the zone."] = "{npc:9562}, en {area:2418}, en el sureste de {zone:1428}, inicia {quest:4183}: una cadena que va a {area:69} y {object:2117}, 175 de reputación con {faction:72} y 175 con {zone:1457} (nivel 54). Las crías negras y los {npc:7044} viven en las laderas al norte del Vigía; los {npc:7040} y {npc:7041}, al oeste, en el centro de la zona.",
+	["{npc:9562} at {area:2418}, in the south-east of the {zone:1428}, starts {quest:4183}: a chain to {area:69} and {object:2117}, 175 {faction:72} and 175 {zone:1457} reputation (level 54). The Black Broodlings and the {npc:7044} live on the slopes north of the Vigil; the {npc:7040} and {npc:7041} west of it, in the middle of the zone."] = "{npc:9562}, en {area:2418}, en el sureste de {zone:1428}, inicia {quest:4183}: una cadena que va a {area:69} y {object:2117}, 175 de reputación con {faction:72} y 175 con {zone:1457} (nivel 54). Las estirpes negras y los {npc:7044} viven en las laderas al norte del Vigía; los {npc:7040} y {npc:7041}, al oeste, en el centro de la zona.",
 
 	-- Step 43: Lakeshire: Magistrate Solomon
 	-- {npc:344} Magistrate Solomon · {area:69} Lakeshire
@@ -262,7 +262,7 @@ return {
 
 	-- Step 45: Lakeshire: Solomon again
 	-- {area:69} Lakeshire
-	["{area:69}: Solomon again"] = "{area:69}: Solomon otra vez",
+	["{area:69}: Solomon again"] = "{area:69}: Solomón otra vez",
 	-- {area:1584} Blackrock Depths · {npc:9023} Marshal Windsor · {faction:72} Stormwind · {area:1583} Blackrock Spire · {npc:11878} Nathanos Blightcaller · {zone:1423} Eastern Plaguelands · {area:2057} Scholomance
 	["With a group the chain goes on into {area:1584}: {npc:9023}, Jail Break! and The Great Masquerade back in {faction:72} pay about 750 {faction:72} more, Maxwell's Mission (Lower {area:1583}) 250, Delivery to Ridgewell 135. Order Must Be Restored ({npc:11878} in the {zone:1423}) pays 200, The Key to {area:2057} 200; Onyxia's head 400 and Nefarian's 200 when the raids open."] = "Con un grupo, la cadena sigue en {area:1584}: {npc:9023}, ¡Fuga de la prisión! y La gran mascarada, de vuelta en {faction:72}, pagan unos 750 más con {faction:72}, La misión de Maxwell ({area:1583} inferior) 250, Entrega para Ridgewell 135. Hay que restaurar el orden ({npc:11878} en {zone:1423}) paga 200, La llave de {area:2057} 200; la cabeza de Onyxia 400 y la de Nefarian 200 cuando abran las bandas.",
 
@@ -289,6 +289,7 @@ return {
 	-- ["Dunemaul ogres (level 45-48) drop it here. The Auction House works too."] = "Los ogros Machacaduna (nivel 45-48) lo sueltan aquí. La casa de subastas también sirve.",
 	-- ["Keep handing in {quest:7796} until {faction:72} is Exalted. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "Sigue entregando {quest:7796} hasta que {faction:72} sea Exaltado. {item:14047}: Adeptos oscuros y Magos oscuros (nivel 58-60) en {zone:1423}, o la casa de subastas.",
 	-- ["Keep handing in {quest:7796}, 20 {item:14047} at a time. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "Sigue entregando {quest:7796}, 20 de {item:14047} cada vez. {item:14047}: Adeptos oscuros y Magos oscuros (nivel 58-60) en {zone:1423}, o la casa de subastas.",
+	-- ["Mark the four watchtowers around Andorhal, north of the camp, with the {item:12815} at each door. {npc:11075} guards the cauldron at {area:199}, west of Andorhal; his key opens it. {npc:10778}'s ghost wanders by the Felstone farmhouse, and her parcel lies inside: it goes to {faction:72} for 150 more."] = "Marca las cuatro atalayas alrededor de Andorhal, al norte del campamento, con la {item:12815} en cada puerta. {npc:11075} vigila el caldero de {area:199}, al oeste de Andorhal; su llave lo abre. El fantasma de {npc:10778} vaga junto a la granja de los Campopiedra, y su paquete está adentro: va a {faction:72} por 150 más.",
 	-- ["Riverpaw Bandits and Taskmasters (level 16-18) drop it here. The Auction House works too."] = "Los Bandidos Zarparrío y los Capataces Zarparrío (nivel 16-18) lo sueltan aquí. La casa de subastas también sirve.",
 	-- ["Syndicate Mercenaries at Stromgarde (level 31-32) drop it here. The Auction House works too."] = "Los Mercenarios de la Hermandad en Stromgarde (nivel 31-32) lo sueltan aquí. La casa de subastas también sirve.",
 	-- ["{npc:14722} takes cloth for {faction:72} in {zone:1453}. The first donations of Wool, Silk, Mageweave and {item:14047} (60 cloth each) are done once and give the most reputation per cloth; after them, {quest:7796} repeats until Exalted. Exalted with another race's city lets you buy that race's mounts. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:14722} acepta paño para {faction:72} en {zone:1453}. Las primeras donaciones de Paño de lana, Paño de seda, Paño de tejido mágico y {item:14047} (60 paños cada una) se hacen una sola vez y dan la mayor reputación por paño; después, {quest:7796} se repite hasta Exaltado. Ser Exaltado con la ciudad de otra raza te permite comprar las monturas de esa raza. La ventaja Diplomático del Legado de Forever aumenta la reputación obtenida.",

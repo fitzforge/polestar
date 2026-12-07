@@ -29,11 +29,11 @@ return {
 	-- {faction:72} Stormwind
 	["{faction:72} errands"] = "{faction:72} 跑腿任务",
 	-- {faction:72} Stormwind
-	["Optional: four quick deliveries inside {faction:72} for 200 reputation in about five minutes. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "可选：{faction:72}城内四个简短的送货任务，约五分钟可获得200点声望。在Forever中，这些旧任务在任何等级都提供全额声望。跳过此步骤即可跳过这个任务点。",
+	["Optional: four quick deliveries inside {faction:72} for 200 reputation in about five minutes. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "可选：{faction:72}城内四个简短的送货任务，约五分钟可获得200点声望。在无限服，这些旧任务在任何等级都提供全额声望。跳过此步骤即可跳过这个任务点。",
 
 	-- Step 3: Northshire Valley
 	-- {area:87} Goldshire · {npc:823} Deputy Willem · {npc:197} Marshal McBride · {area:24} Northshire Abbey
-	["Optional: the Human start valley north of {area:87}: about 1,600 reputation in 40 minutes at 60, the best rate of the hubs. {npc:823} and {npc:197} stand at {area:24}. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "可选：{area:87}北面的人类起始山谷，60级时用40分钟可获得约1,600点声望，是这些任务区中效率最高的。{npc:823}和{npc:197}在{area:24}。Forever中，无论角色等级多少，这些旧任务都提供全额声望。跳过本步骤即可跳过整个任务区。",
+	["Optional: the Human start valley north of {area:87}: about 1,600 reputation in 40 minutes at 60, the best rate of the hubs. {npc:823} and {npc:197} stand at {area:24}. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "可选：{area:87}北面的人类起始山谷，60级时用40分钟可获得约1,600点声望，是这些任务区中效率最高的。{npc:823}和{npc:197}在{area:24}。在无限服，无论角色等级多少，这些旧任务都提供全额声望。跳过本步骤即可跳过整个任务区。",
 
 	-- Step 4: Northshire: kobolds, wolves and bandanas
 	["Northshire: kobolds, wolves and bandanas"] = "北郡：狗头人、狼与头巾",
@@ -47,13 +47,13 @@ return {
 
 	-- Step 6: Northshire: the Nibbled-On Book
 	-- {quest:91741} Nibbled-On Book
-	["Northshire: the {quest:91741}"] = "",
+	["Northshire: the {quest:91741}"] = "北郡：{quest:91741}",
 	-- {quest:91741} Nibbled-On Book
-	["Right-click the {quest:91741} a kobold dropped: it starts its quest."] = "",
+	["Right-click the {quest:91741} a kobold dropped: it starts its quest."] = "右键点击狗头人掉落的{quest:91741}：它会开启任务。",
 
 	-- Step 7: Northshire: Brother Paxton's books
 	-- {npc:951} Brother Paxton
-	["Northshire: {npc:951}'s books"] = "",
+	["Northshire: {npc:951}'s books"] = "北郡：{npc:951}的书",
 
 	-- Step 8: Northshire: Echo Ridge, Garrick Padfoot and the vineyard
 	-- {npc:103} Garrick Padfoot
@@ -73,7 +73,7 @@ return {
 	-- Step 11: Northshire: last hand-in
 	["Northshire: last hand-in"] = "北郡：最后一次交还任务",
 	-- {object:563442} Kobold Tracks (no name in this language: may be words)
-	["{object:563442}, east of the abbey"] = "{object:563442}，位于修道院东面",
+	["{object:563442}, east of the abbey"] = "狗头人足迹，位于修道院东面",
 
 	-- Step 12: Northshire: the books end in Goldshire
 	-- {area:87} Goldshire
@@ -161,7 +161,7 @@ return {
 	-- {area:717} Stockade
 	["{area:717}: two quests"] = "{area:717}：两个任务",
 	-- {area:717} Stockade · {faction:72} Stormwind · {object:2101} Mage Quarter · {npc:1719} Warden Thelwater · {npc:1721} Nikova Raskol · {object:2100} Old Town · {npc:1696} Targorr the Dread · {npc:859} Guard Berton · {area:69} Lakeshire · {npc:1663} Dextren Ward · {npc:270} Councilman Millstipe · {area:42} Darkshire · {npc:639} Edwin VanCleef · {area:1581} Deadmines
-	["Optional: the {area:717} is {faction:72}'s prison, a dungeon in the canals of the {object:2101}. At 60 you clear it alone in ten minutes: 300 reputation. {npc:1719} stands at the gate, {npc:1721} in {object:2100}. Two more {area:717} quests start outside the city, 100 each, if you pass by: What Comes Around... ({npc:1696}) from {npc:859} in {area:69} and Crime and Punishment ({npc:1663}) from {npc:270} in {area:42}. (The Stockade Riots, 100 more, needs the Unsent Letter from {npc:639} in the {area:1581} first.) Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "可选：{area:717}是{faction:72}的监狱，副本入口位于{object:2101}的运河旁。60级可在十分钟内单刷，获得300点声望。{npc:1719}站在大门旁，{npc:1721}在{object:2100}。城外还有两个{area:717}任务，顺路可接，每个100点声望：{area:69}的{npc:859}提供“伸张正义”（{npc:1696}），{area:42}的{npc:270}提供“罪与罚”（{npc:1663}）。（另有“监狱暴动”，再奖励100点，但需先取得{area:1581}中{npc:639}掉落的未寄出的信。）在Forever中，这些旧任务在任何等级都提供全额声望。跳过此步骤即可跳过这个任务点。",
+	["Optional: the {area:717} is {faction:72}'s prison, a dungeon in the canals of the {object:2101}. At 60 you clear it alone in ten minutes: 300 reputation. {npc:1719} stands at the gate, {npc:1721} in {object:2100}. Two more {area:717} quests start outside the city, 100 each, if you pass by: What Comes Around... ({npc:1696}) from {npc:859} in {area:69} and Crime and Punishment ({npc:1663}) from {npc:270} in {area:42}. (The Stockade Riots, 100 more, needs the Unsent Letter from {npc:639} in the {area:1581} first.) Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "可选：{area:717}是{faction:72}的监狱，副本入口位于{object:2101}的运河旁。60级可在十分钟内单刷，获得300点声望。{npc:1719}站在大门旁，{npc:1721}在{object:2100}。城外还有两个{area:717}任务，顺路可接，每个100点声望：{area:69}的{npc:859}提供“伸张正义”（{npc:1696}），{area:42}的{npc:270}提供“罪与罚”（{npc:1663}）。（另有“监狱暴动”，再奖励100点，但需先取得{area:1581}中{npc:639}掉落的未寄出的信。）在无限服，这些旧任务在任何等级都提供全额声望。跳过此步骤即可跳过这个任务点。",
 
 	-- Step 27: Inside the Stockade
 	-- {area:717} Stockade
@@ -194,8 +194,8 @@ return {
 	-- Step 33: Andorhal and Felstone Field
 	-- {area:199} Felstone Field
 	["Andorhal and {area:199}"] = "安多哈尔和{area:199}",
-	-- {item:12815} Beacon Torch · {npc:11075} Cauldron Lord Bilemaw · {area:199} Felstone Field · {npc:10778} Janice Felstone · {faction:72} Stormwind
-	["Mark the four watchtowers around Andorhal, north of the camp, with the {item:12815} at each door. {npc:11075} guards the cauldron at {area:199}, west of Andorhal; his key opens it. {npc:10778}'s ghost wanders by the Felstone farmhouse, and her parcel lies inside: it goes to {faction:72} for 150 more."] = "在营地北边安多哈尔周围的四座哨塔门口，分别使用 {item:12815} 做标记。{npc:11075} 看守着安多哈尔西边 {area:199} 的大锅；他的钥匙可以打开大锅。{npc:10778} 的鬼魂在费尔斯通农舍旁游荡，她的包裹就在屋内：送到 {faction:72}，还能获得 150 点声望。",
+	-- {npc:11075} Cauldron Lord Bilemaw · {area:199} Felstone Field · {npc:10778} Janice Felstone
+	["{npc:11075} guards the cauldron at {area:199}, west of Andorhal, and {npc:10778}'s parcel is inside the Felstone farmhouse."] = "{npc:11075} 看守着安多哈尔以西、{area:199} 的瘟疫之锅。{npc:10778} 的包裹在费尔斯通农舍里。",
 	-- {npc:10902} Andorhal Tower One · {item:12815} Beacon Torch
 	["Mark {npc:10902} with the {item:12815}"] = "用{item:12815}标记{npc:10902}",
 	-- {npc:10903} Andorhal Tower Two · {item:12815} Beacon Torch
@@ -290,6 +290,7 @@ return {
 	-- ["Dunemaul ogres (level 45-48) drop it here. The Auction House works too."] = "这里的砂槌食人魔（45-48级）会掉落。也可以去拍卖行购买。",
 	-- ["Keep handing in {quest:7796} until {faction:72} is Exalted. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "继续交还{quest:7796}，直到{faction:72}达到崇拜。{item:14047}：{zone:1423}的黑暗教徒和暗影法师（58-60级），或拍卖行。",
 	-- ["Keep handing in {quest:7796}, 20 {item:14047} at a time. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "继续交还{quest:7796}，每次20块{item:14047}。{item:14047}：{zone:1423}的黑暗教徒和暗影法师（58-60级），或拍卖行。",
+	-- ["Mark the four watchtowers around Andorhal, north of the camp, with the {item:12815} at each door. {npc:11075} guards the cauldron at {area:199}, west of Andorhal; his key opens it. {npc:10778}'s ghost wanders by the Felstone farmhouse, and her parcel lies inside: it goes to {faction:72} for 150 more."] = "在营地北边安多哈尔周围的四座哨塔门口，分别使用 {item:12815} 做标记。{npc:11075} 看守着安多哈尔西边 {area:199} 的大锅；他的钥匙可以打开大锅。{npc:10778} 的鬼魂在费尔斯通农舍旁游荡，她的包裹就在屋内：送到 {faction:72}，还能获得 150 点声望。",
 	-- ["Optional: eastern Elwynn, around {npc:261} on the bridge and the {area:91}, about 1,000 reputation (200 at a fifth) in 40 minutes at 60. In Classic, quests 6+ levels below you pay less (a fifth at 60); a Forever beta report says they paid in full. Your first turn-in shows which: if it pays a fifth, skip these hubs. Skip this step to skip the hub."] = "可选：艾尔文森林东部，桥上的 {npc:261} 及 {area:91} 周围，60 级时约 40 分钟可得 1,000 点声望（按五分之一计算则为 200 点）。经典怀旧服中，比你低 6 级及以上的任务会减少奖励（60 级时只有五分之一）；一份无限测试服报告称仍有全额奖励。第一次交还就能看出实际情况：如果只有五分之一，就跳过这些任务点。跳过本步骤即可略过此任务点。",
 	-- ["Optional: four quick deliveries inside {faction:72} for 200 reputation (40 at a fifth) in about five minutes. In Classic, quests 6+ levels below you pay less (a fifth at 60); a Forever beta report says they paid in full. Your first turn-in shows which: if it pays a fifth, skip these hubs. Skip this step to skip the hub."] = "可选：{faction:72} 城内四个快捷送货任务，约五分钟可获得 200 点声望（按五分之一计算为 40 点）。在经典旧世中，比你低至少 6 级的任务声望奖励会减少（60 级时降至五分之一）；一份无限测试版报告称，任务仍提供全额声望。第一次交还任务时就能看出：如果只给五分之一，就跳过这些任务点。跳过本步骤即可跳过这个任务点。",
 	-- ["Optional: the Human start valley north of {area:87}: about 1,600 reputation (320 at a fifth) in 40 minutes at 60, the best rate of the hubs. {npc:823} and {npc:197} stand at {area:24}. In Classic, quests 6+ levels below you pay less (a fifth at 60); a Forever beta report says they paid in full. Your first turn-in shows which: if it pays a fifth, skip these hubs. Skip this step to skip the hub."] = "可选：{area:87} 北侧的人类起始山谷，60 级时花约 40 分钟可获得约 1,600 点声望（按五分之一计算为 320 点），是各任务点中效率最高的。{npc:823} 和 {npc:197} 站在 {area:24}。在经典旧世中，比你低至少 6 级的任务声望奖励会减少（60 级时降至五分之一）；一份无限测试版报告称，任务仍提供全额声望。第一次交还任务时就能看出：如果只给五分之一，就跳过这些任务点。跳过本步骤即可跳过这个任务点。",

@@ -14,6 +14,10 @@ local floor, max, min, format, type, ipairs, pairs, tonumber = math.floor, math.
 
 local TR = UI.Trackers
 local NEW = "0.3.8"
+-- The trackers' switches have their home on the pages of what they track
+-- (Quality of Life, Questing, Guide); these pages show references to them
+-- (UI.Options.Ref), each in its section's header or on its row.
+local Ref = W.Ref
 local FADED = TR.FADED
 local num = TR.Num
 
@@ -57,6 +61,10 @@ local BUILD = {
 		local f = PP.NewPanel(parent)
 		f.Fill = function(self) PP.FillRows(self, demoParty()) end
 		return f
+	end,
+	dungeon = function(parent)
+		local DT = UI.DungeonTracker
+		return DT and DT.NewSandbox and DT.NewSandbox(parent) or nil
 	end,
 }
 
@@ -234,7 +242,8 @@ end
 -- What lights each tracker with a setting's row: its whole panel, its bar,
 -- its main line, its other lines; its switch's own.
 local PANEL_KEYS = { "scale", "width", "alpha", "bgAlpha", "bg", "borderSize", "border", "combat", "instance" }
-local SWITCH = { flight = { "maps.flightTimer" }, instances = { "maps.instances", "maps.instanceDisplay" }, party = { "party.panel" } }
+local SWITCH = { flight = { "maps.flightTimer" }, instances = { "maps.instances", "maps.instanceDisplay" }, party = { "party.panel" },
+	dungeon = { "trackers.dungeon.enabled" } }
 local function lightTracker(s, kind, f, fight)
 	local t, k = f.psTracker, "trackers." .. kind .. "."
 	for _, key in ipairs(PANEL_KEYS) do s:Light(k .. key, f) end
@@ -253,6 +262,8 @@ local function lightTracker(s, kind, f, fight)
 	s:Light(k .. "outline", unpack(titles))
 	s:Light(k .. "bodySize", unpack(bodies))
 	if kind == "flight" then s:Light("trackers.flight.format", t.titles[1]) end
+	-- The dungeon tracker's list (what is left): the whole panel.
+	if kind == "dungeon" then s:Light("trackers.dungeon.compact", f) end
 end
 
 -- A band of trackers (UI.Preview.Band): kinds (their sandbox panels), with
@@ -263,7 +274,7 @@ end
 -- one its setting draws. A tab's own tracker with a fight rule has "In a
 -- fight" in Play's place: its fight look, faded or gone, for a moment.
 -- s.Tracker, s.Journey, s.XP: its parts, for the tests.
-local NAMES = { flight = L["Flight timer"], instances = L["Instance tracker"], party = L["Party panel"] }
+local NAMES = { flight = L["Flight timer"], instances = L["Instance tracker"], party = L["Party panel"], dungeon = L["Dungeon tracker"] }
 local WATCH = { "trackers.", "maps.flightTimer", "maps.instances", "party.panel", "nav.journeySteps", "qol.xpTargetMark", "ui." }
 -- The choice a setting draws, where its key does not say (trackers.<kind>.*).
 local OWNER = { ["nav.journeySteps"] = "journey", ["qol.xpTargetMark"] = "xp", ["maps.flightTimer"] = "flight",
@@ -384,7 +395,7 @@ end
 -- "party" | "all" (Essentials: its dropdown picks the tracker, the journey
 -- or the level mark)
 function TR.Preview(view, tab)
-	if tab == "all" then return trackerBand(view, { "flight", "instances", "party" }, { pick = true }) end
+	if tab == "all" then return trackerBand(view, { "flight", "instances", "party", "dungeon" }, { pick = true }) end
 	return trackerBand(view, { tab }, { journey = tab == "flight", xp = tab == "instances" })
 end
 
@@ -498,8 +509,7 @@ local TRAVEL = L["Travel"]
 panelPage(TRAVEL, "flight", L["flight timer"], {
 	section = L["Flight timer"], preview = function(view) return TR.Preview(view, "flight") end, move = "flightTimer",
 	subtitle = L["The flight timer, the journey, the instance tracker, the guide's mark on the XP bar and the party panel: their size, look and when they show."],
-	toggle = { kind = "toggle", key = "maps.flightTimer", label = L["Flight timer"], search = "flight, taxi, timer, time left", needs = function() return ns.Maps end,
-		help = L["While flying, shows the destination and the time left. Learns each route's real duration for this character; drag to move."] },
+	toggle = Ref("toggle", "maps.flightTimer", { label = L["Flight timer"], needs = function() return ns.Maps end }),
 }, { bar = true, noRules = true, titleLabel = L["Time size"], titleHelp = L["The size of the time against Polestar's text size."],
 	format = { kind = "dropdown", key = "trackers.flight.format", label = L["Time shows"], new = NEW,
 		help = string.format(L["The time left (with %s while it is an estimate), how far along the flight is, or both."], Theme.Approx()),
@@ -509,13 +519,11 @@ panelPage(TRAVEL, "flight", L["flight timer"], {
 local function journeyOff() return not ns.Get("nav.journeySteps") end
 register({ tab = TRAVEL, section = L["Journey"],
 	controls = {
-		{ kind = "toggle", key = "nav.journeySteps", label = L["Journey"], needs = function() return ns.Nav end,
-			search = "journey, route steps, travel, legs, flights, boats",
-			help = L["The route's steps in the guide window with a time for each, counting down: walks, lifts, boats and flights. Click the current step to skip it."] },
+		Ref("toggle", "nav.journeySteps", { label = L["Journey"], needs = function() return ns.Nav end }),
 		{ kind = "slider", key = "trackers.journey.rows", label = L["Steps listed"], min = 2, max = 12, step = 1, format = "%d", new = NEW,
 			help = L["How many of the route's steps the journey lists; the rest are counted on one line."],
-			search = "rows, lines, max lines, how many, steps, legs, journey, longer, shorter", disabled = journeyOff },
-		{ kind = "toggle", key = "trackers.journey.numbers", label = L["Numbers"], new = NEW, disabled = journeyOff,
+			search = "rows, lines, max lines, how many, steps, legs, journey, longer, shorter", disabled = journeyOff, child = true },
+		{ kind = "toggle", key = "trackers.journey.numbers", label = L["Numbers"], new = NEW, disabled = journeyOff, child = true,
 			help = L["The number before each of the journey's steps."],
 			search = "numbers, numbering, index, journey" },
 	} })
@@ -524,23 +532,18 @@ register({ tab = TRAVEL, section = L["Journey"],
 local INST = L["Instances & XP"]
 panelPage(INST, "instances", L["instance tracker"], {
 	section = L["Instance tracker"], preview = function(view) return TR.Preview(view, "instances") end, move = "instances",
-	toggle = { kind = "toggle", key = "maps.instances", label = L["Track instances"], search = "dungeon, instance lockout, instance cap, reset, runs",
-		needs = function() return ns.Maps end,
-		help = L["Records dungeon and raid entries, time and experience per run. /pole instances lists them."] },
+	toggle = Ref("toggle", "maps.instances", { label = L["Track instances"], needs = function() return ns.Maps end }),
 	controls = {
-		{ kind = "toggle", key = "maps.instanceDisplay", label = L["Display"], needs = function() return ns.Maps end,
-			search = "compact display, tracker, panel, show",
-			help = L["Shows the hourly instance count and the current run while it matters; drag to move."] },
+		Ref("toggle", "maps.instanceDisplay", { needs = function() return ns.Maps end }),
 	},
 }, { titleLabel = L["Count size"], titleHelp = L["The size of the instance count against Polestar's text size."] })
 local function labelOff() return TR.Get("xp", "label") == false end
 local function markOff() return not ns.Get("qol.xpTargetMark") end
 register({ tab = INST, section = L["Level mark"],
 	controls = {
-		{ kind = "toggle", key = "qol.xpTargetMark", label = L["Guide level"], needs = function() return ns.QoL end,
-			search = "experience bar, exp bar, target level, guide level on the xp bar",
-			help = L["A mark at the end of the game's XP bar with the level the guide wants you to reach before it moves on, and how many levels away that is when it is more than one."] },
-		{ kind = "slider", key = "trackers.xp.tickWidth", disabled = markOff, label = L["Mark width"], min = 1, max = 6, step = 1, format = px, new = NEW,
+		Ref("toggle", "qol.xpTargetMark", { label = L["Guide level"], needs = function() return ns.QoL end }),
+		-- Under the guide's level mark: they matter only with it on.
+		{ kind = "slider", key = "trackers.xp.tickWidth", disabled = markOff, child = true, label = L["Mark width"], min = 1, max = 6, step = 1, format = px, new = NEW,
 			help = L["How wide the mark on the bar is, and its colour with its label's (the swatch; the accent when reset)."],
 			search = "tick, mark, width, thicker, thin, colour, xp bar, experience",
 			extras = {
@@ -549,11 +552,11 @@ register({ tab = INST, section = L["Level mark"],
 					search = "tick, mark, colour, color, xp bar, experience",
 					shown = function() return Theme.Accent() end, source = function() return L["Accent"] end },
 			} },
-		{ kind = "toggle", key = "trackers.xp.label", label = L["Show the level"], new = NEW, disabled = markOff,
+		{ kind = "toggle", key = "trackers.xp.label", label = L["Show the level"], new = NEW, disabled = markOff, child = true,
 			help = L["The guide's level beside the mark (\"Guide: 14 (2 levels)\"). Off: the mark alone."],
 			search = "label, text, level, guide level, xp bar" },
 		{ kind = "slider", key = "trackers.xp.labelSize", label = L["Level text"], min = 0.7, max = 1.8, step = 0.05, format = pct, new = NEW,
-			disabled = function() return markOff() or labelOff() end,
+			disabled = function() return markOff() or labelOff() end, child = true,
 			help = L["The size of the guide's level beside the mark; its outline: the cog."],
 			search = "label, text, level, guide level, font size, bigger text, outline, xp bar",
 			more = {
@@ -567,11 +570,25 @@ register({ tab = INST, section = L["Level mark"],
 local PARTY = L["Party panel"]
 panelPage(PARTY, "party", L["party panel"], {
 	section = L["Party panel"], preview = function(view) return TR.Preview(view, "party") end, move = "party",
-	toggle = { kind = "toggle", key = "party.panel", label = L["Party panel"], search = "party, group, members, steps, sync",
-		needs = function() return ns.Party end,
-		help = L["A small panel with your party members who run Polestar: their level, step and what they still need. Opens by itself in a party."] },
+	toggle = Ref("toggle", "party.panel", { label = L["Party panel"], needs = function() return ns.Party end }),
 }, { minW = 200, maxW = 460, guideRule = true, titleLabel = L["Name size"],
 	titleHelp = L["The size of the members' names and the panel's title against Polestar's text size."] })
+
+-- Dungeon tracker (UI/DungeonTracker.lua): inside a dungeon or raid where
+-- you hold its quests; docked in the guide window when that is shown there.
+local DUNGEON = L["Dungeon tracker"]
+local function dungeonOff() return TR.Get("dungeon", "enabled") == false end
+panelPage(DUNGEON, "dungeon", L["dungeon tracker"], {
+	section = L["Dungeon tracker"], preview = function(view) return TR.Preview(view, "dungeon") end, move = "dungeonTracker",
+	toggle = { kind = "toggle", key = "trackers.dungeon.enabled", label = L["Dungeon tracker"], new = "0.4.4",
+		help = L["Inside a dungeon or raid where you hold its quests: what is left for them and what to loot. It docks into the guide window when that is shown."],
+		search = "dungeon, raid, instance, quests, loot, tracker, objectives" },
+	controls = {
+		{ kind = "toggle", key = "trackers.dungeon.compact", label = L["Only what's left"], new = "0.4.4", disabled = dungeonOff,
+			help = L["Only the objectives still open."],
+			search = "compact, small, short, objectives, dungeon tracker" },
+	},
+}, { minW = 220, maxW = 460, titleLabel = L["Heading size"], titleHelp = L["The size of the dungeon's name and the headings against Polestar's text size."] })
 
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab): three sizes of the trackers as picture
@@ -582,7 +599,7 @@ panelPage(PARTY, "party", L["party panel"], {
 local O = UI.Options
 if O and O.PresetCards and O.Ref then
 	local R = O.Ref
-	local PANELS = { "flight", "instances", "party" }
+	local PANELS = { "flight", "instances", "party", "dungeon" }
 	-- A preset's card: the flight timer as the preset paints it (its own
 	-- builder and TR.ApplyLook, at a share of its scale so a bigger one shows
 	-- bigger), fitted to the card.
@@ -630,8 +647,10 @@ if O and O.PresetCards and O.Ref then
 		R("slider", "trackers.flight.scale", { label = L["Flight timer"], disabled = off("maps.flightTimer"), extras = { R("toggle", "maps.flightTimer") } }),
 		R("slider", "trackers.instances.scale", { label = L["Instance tracker"], disabled = off("maps.instances"), extras = { R("toggle", "maps.instances") } }),
 		R("slider", "trackers.party.scale", { label = L["Party panel"], disabled = off("party.panel"), extras = { R("toggle", "party.panel") } }),
+		R("slider", "trackers.dungeon.scale", { label = L["Dungeon tracker"], disabled = function() return TR.Get("dungeon", "enabled") == false end,
+			extras = { R("toggle", "trackers.dungeon.enabled") } }),
 		R("dropdown", "trackers.flight.format"),
-		R("slider", "trackers.journey.rows", { label = L["Journey"], disabled = off("nav.journeySteps"), extras = { R("toggle", "nav.journeySteps") } }),
-		R("toggle", "qol.xpTargetMark"),
+		R("slider", "trackers.journey.rows", { label = L["Journey"], disabled = off("nav.journeySteps"), extras = { R("toggle", "nav.journeySteps", { label = L["Journey"] }) } }),
+		R("toggle", "qol.xpTargetMark", { label = L["Guide level"] }),
 	} })
 end

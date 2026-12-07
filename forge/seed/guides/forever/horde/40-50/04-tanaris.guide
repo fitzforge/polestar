@@ -83,7 +83,7 @@ step Gadgetzan
   accept 992                            -- Senior Surveyor Fizzledowser
 
 step Sandsorrow Watch
-  tip West of Gadgetzan, use the Untapped Dowsing Widget beside the water hole in the troll camp.
+  tip The water hole is in the Sandfury troll camp west of Gadgetzan.
   collect 8585 quest 992.1 @39.0,29.2
 
 step Gadgetzan
@@ -117,10 +117,20 @@ step Thistleshrub Valley
   kill 5485 quest 3362.2
   collect 8428 quest 2605.1 @29.2,66.1
   collect 8623 optional                 -- OOX-17/TN Distress Beacon, a rare drop
+  accept 351 optional
+
+step Tooga
+  tip Tooga, a little turtle, wanders the west edge of the Thistleshrub Valley between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone.
+  loop
+  goto 28.59,67.38 map 1446
+  goto 30.23,70.7 map 1446
+  goto 29.8,73.9 map 1446
+  goto 30.31,64.56 map 1446
+  goto 29.47,60.44 map 1446
+  accept 1560                                    -- Tooga
 
 step Tooga's escort
-  tip Tooga waits in the valley. Walk him all the way to his wife Torta in Steamwheedle Port, north-east across the desert: stay close, slow down for him and fight off what attacks him. Do not mount or hearth out of his reach. Yeh'kinya stands in the port too.
-  accept 1560 @30.2,70.7 map 1446                -- Tooga
+  tip Walk Tooga all the way to his wife Torta in Steamwheedle Port, north-east across the desert: stay close, slow down for him and fight off what attacks him. Do not mount or hearth out of his reach. Yeh'kinya stands in the port too.
   complete 1560
   turnin 1560                           -- Torta, Steamwheedle Port
   turnin 3520                           -- Yeh'kinya
@@ -146,11 +156,11 @@ step Scrimshank's gear
   collect 8593 quest 10.1 @56.0,71.2
 
 step OOX-17/TN
+  when onquest 351,648
   tip Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to Steamwheedle Port; its reward waits with Oglethorpe in Booty Bay.
-  accept 351 optional
-  turnin 351 optional                   -- Homing Robot OOX-17/TN
-  accept 648 optional
-  complete 648 optional
+  turnin 351                            -- Homing Robot OOX-17/TN
+  accept 648
+  complete 648
 
 step Gadgetzan
   hearth "Gadgetzan"
@@ -226,6 +236,7 @@ step The Cauldron
   kill 5846 quest 7729.1
   kill 5844 quest 7729.2
   collect 11818 optional                -- Grimesilt Outhouse Key, a rare drop
+  accept 4451 optional
 
 step Kalaran Windblade
   turnin 3442
@@ -256,9 +267,9 @@ step Dark Iron Lookouts
   collect 18960 quest 7728.2
 
 step The Key to Freedom
+  when onquest 4451
   tip Only with the Grimesilt Outhouse Key: back east to the Wooden Outhouse at the dig site.
-  accept 4451 optional
-  turnin 4451 optional object 173265
+  turnin 4451 object 173265
 
 step Thorium Point
   tip Ride back north to Thorium Point.

@@ -43,7 +43,7 @@ and the rules follow it:
 
 | Input | What may enter the repository and the releases |
 |---|---|
-| MIT (pfQuest, ForeverLevelingBiS, wowsims) | Derived data, with attribution (THIRD_PARTY.md) |
+| MIT (pfQuest, wowsims) | Derived data, with attribution (THIRD_PARTY.md) |
 | QuestieDB (no licence file; its maintainers ask that it be treated as all rights reserved) | Facts only, credited, in the shipped packs (the compiled guides, `Polestar_QuestDB`, `Polestar_Codex`); `data build --no-questie` builds without them if the maintainers ask |
 | Web sources (Forever's quest data, warcraft.wiki.gg, the Forever databases) | Facts only, each with its source: corrections, `entrances.json`, `repgates.json`, `attunements.json`, `journal-quests.json`, the web caches in `data/sources/web/` (incl. its dungeon and raid quest lists) |
 | GPL-2.0, no licence or All Rights Reserved addons (AtlasLoot, DungeonJournal, RareScanner, Attune) | Nothing: the importer code only, read by `forge data codex --local-extras` for the parity comparison (Attune: by `codex attune`, the local comparison of dungeon quests and attunements); its output stays local and `pack` refuses it |
@@ -55,7 +55,7 @@ their versions in its `meta`.
 ## Data layer
 
 - Importers: `tools/lib/consume/<addon>.js` for the Codex and gear sources
-  (AtlasLoot, ForeverLevelingBiS, RareScanner, wowsims), sharing one
+  (AtlasLoot, RareScanner, wowsims), sharing one
   Lua-literal reader (`lua.js`); QuestieDB is read by `forge data build`,
   DungeonJournal by `forge data dungeons`. Each returns plain JSON. Web sources are
   cached under `data/sources/` and only fetched when asked.
@@ -126,7 +126,9 @@ world; they never introduce another look.
 Small windows outside the hub share its look: the guide window, the route
 choice, the welcome for new characters (`UI/Welcome.lua`), the copy window
 (`UI/Copy.lua`, `PolestarCopy`: text to copy, such as `/polestar where`'s
-lines), the report window (`UI/Report.lua`, `PolestarReport`: the guide
+lines), the command box (`UI/CommandBox.lua`, `PolestarCommandBox`: Polestar's
+commands typed in a box of its own, for the gamepad interface, which has no
+slash commands), the report window (`UI/Report.lua`, `PolestarReport`: the guide
 window's bug writes a report on the step on screen to paste on the Polestar
 Discord) and the rare alert. Options carries a Community guides page
 (`UI/Packs.lua`) and a Gamepad page (`UI/GamepadGuide.lua`); every window

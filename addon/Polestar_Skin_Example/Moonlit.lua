@@ -230,6 +230,60 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 			items[#items + 1] = { separator = true }
 			items[#items + 1] = { text = "Moonlit", icon = "star", disabled = true }
 		end,
+		-- A goal of the step about to be listed as a row: true takes it out
+		-- of the window's rows for the skin to show (an optional goal on a
+		-- card of its own). Moonlit lists every goal in the window.
+		guideTakes = function(goal)
+			return false
+		end,
+		-- The step's header (Name, Where, Why, Level, Icon), laid out: the
+		-- answer is its height. Moonlit keeps Polestar's.
+		guidePerson = function(person, width, height)
+			return height
+		end,
+		-- How far in from the window's left edge a part starts: "card" (the
+		-- step's card) or "upnext". Moonlit keeps both at the edge.
+		guideInset = function(name)
+			return 0
+		end,
+		-- An Up next row once painted (Num, Icon, Text), with the step it
+		-- shows and that step's number. Rows are pooled: a skin sets every
+		-- piece it uses each time. Moonlit leaves them as Polestar paints them.
+		guideUpRow = function(row, view, index)
+		end,
+		-- A row of a guide kind's region (a profession guide's materials, a
+		-- reputation guide's turn-ins, a dungeon guide's bosses), once
+		-- painted: `item` is the item or quest it shows; info says its kind
+		-- ("supply", "more", "ready", "boss", "objective"), whether
+		-- it is done and whether it is the row the step works on. Rows are
+		-- pooled: a skin sets every piece it uses each time. A moonline under
+		-- the row, brighter on the current one, gone once it is done.
+		guideKindRow = function(row, item, info)
+			moonline(row, "moon", "accent2", info.current and 0.8 or 0.35, true):SetShown(not info.done)
+		end,
+		-- A guide kind's meter ("skill": a profession's rank; "rep": a
+		-- standing), once painted; `frac` is the share of its value, 0 to 1.
+		-- A moonline under it as long as that share.
+		guideMeter = function(meter, info)
+			local line = moonline(meter, "moon", "accent2", 0.8, true)
+			line:ClearAllPoints()
+			line:SetPoint("BOTTOMLEFT", meter, "BOTTOMLEFT", 0, 0)
+			line:SetWidth(math.max(1, (meter:GetWidth() or 0) * (info.frac or 0)))
+		end,
+		-- Whether a part shows the skin's way: "tip" (in compact mode),
+		-- "done" (finished goals kept in place), "upnextHead", "goalScroll",
+		-- "classCardLater"; `default` is Polestar's own choice. A name the
+		-- skin does not know gets its default back. Moonlit keeps them all.
+		guideShows = function(name, default)
+			return default
+		end,
+		-- A gap or height in the window's layout: "upRow", "lastRow",
+		-- "upnextFoot", "upAbove", "tipPad", "tipGap", "xpRow", "xpRoom",
+		-- "litInset"; `px` is Polestar's own (the player's sizes on it). Answer
+		-- a number of 0 or more, or nil to keep px. Moonlit keeps them all.
+		guideSpace = function(name, px)
+			return nil
+		end,
 		-- The cards on the guide window: "headsup" (a class quest or dungeon
 		-- heads-up) and "classcard" (the class quest card in the window);
 		-- parts: titles, bodies (the strings Polestar sizes), accents.
@@ -250,5 +304,13 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		actionButton = function(button, kind, parts, hover)
 			moonline(button, "moon", hover and "accent" or "accent2", hover and 1 or 0.45, true)
 		end,
+		-- The dungeon tracker's parts, at each of its layouts: "loot" and
+		-- "quests". Answer true to place one yourself (a layout's cards do);
+		-- Moonlit leaves them in the tracker and draws its line over the loot.
+		-- A newer hook (0.4.4): offered only where Polestar has it, so an older
+		-- Polestar still takes the skin.
+		trackerPlace = Theme.HasCapability("surfaces.trackerPlace") and function(name, frame, width, height)
+			if name == "loot" then moonline(frame, "moon") end
+		end or nil,
 	},
 }))

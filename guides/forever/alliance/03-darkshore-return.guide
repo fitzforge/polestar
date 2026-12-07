@@ -62,18 +62,22 @@ step The Grove of the Ancients
   turnin 1003                                 -- Buzzbox 525
 
 step The Master's Glaive
-  tip Moonstalker Sires prowl the woods around the glaive. The Twilight Tome sits at the bottom of the crater; Therylune stands on its north side. For Onu's quest, use the Phial of Scrying at the bottom of the crater: it makes the Scrying Bowl, and you hand the quest in to the bowl.
+  tip Moonstalker Sires prowl the woods around the glaive. The Twilight Tome is at the bottom of the crater, and the Phial of Scrying makes the Scrying Bowl that takes Onu's quest.
   collect 5386 quest 986                      -- Fine Moonstalker Pelts
-  accept 945                                  -- Therylune
-  complete 945                                -- Escort her out of the glaive; Therysil takes the turn-in in Ashenvale
   accept 968 optional                         -- Only if a Disciple or Thug dropped Book: The Powers Below: right-click it
-  complete 944
+  use 5251 quest 944.1 @38.48,86.45 map 1439 era
+  complete 944 @38.48,86.45 map 1439 era
   turnin 944                                  -- The Scrying Bowl
   accept 949
   turnin 949                                  -- The Twilight Tome
   accept 950
   accept 98042                                -- The Twilight Tome, once it has The Twilight Camp
   collect 279279 quest 98042                  -- Peerless Eye: Twilight Disciples and Thugs
+
+step Therylune
+  tip Therylune stands on the north side of the crater: escort her out of the glaive. Therysil takes the turn-in in Ashenvale.
+  accept 945                                  -- Therylune
+  complete 945                                -- Escort her out of the glaive; Therysil takes the turn-in in Ashenvale
 
 step Prospector Remtravel
   tip Remtravel's Excavation lies on the coast south of Murkdeep's beach. Protect the prospector while he searches for the fossil.
@@ -168,11 +172,15 @@ step Back south
   turnin 98013                                -- Arbal
 
 step Volcor
-  tip Volcor hides in the hills east of the Master's Glaive. Help him back to the road; he fights on his way out. Terenthis takes the escort in Auberdine on the next visit there.
+  tip Blackwood Den is in the hills east of the Master's Glaive.
   turnin 993                                  -- Volcor, inside Blackwood Den
+  use 15826 quest 6124.1 @43.5,83.4 map 1439 only NightElf,Skyborne,Druid
+  kill 12298 quest 6124.1 "Cure Sickly Deer" only NightElf,Skyborne,Druid -- Sickly Deer: use the Curative Animal Salve on them; they roam all of Darkshore
+
+step Escort Volcor
+  tip Help Volcor back to the road; he fights on his way out. Terenthis takes the escort in Auberdine on the next visit there.
   accept 994
   complete 994 @41.7,81.5                     -- His walk ends at the road, where Grimclaw waits
-  kill 12298 quest 6124.1 "Cure Sickly Deer" only NightElf,Skyborne,Druid -- Sickly Deer: use the Curative Animal Salve on them; they roam all of Darkshore
 
 step Auberdine
   only Druid
@@ -199,6 +207,7 @@ step The Great Cat Spirit
 # this goto is its door on the south side (players' recordings walk in there), not his spot (#1338).
 step Darnassus
   only NightElf,Skyborne,Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Mathrengyl Bearwalker"
 
@@ -259,9 +268,23 @@ step Trial of the Sea Lion
   when onquest 272
   when has 15882
   when has 15883
-  tip Both half pendants in your bags (the Westfall half from your last Westfall visit, the Darkshore half from the north coast): stand by the Shrine of Remulos on the north-west shore of the lake and use a half to join them, then take the pendant to Dendrite Starblaze with the Cat Form hand-in. Dendrite stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
+  use 15883 quest 272.1 @36.0,41.4
   collect 15885 quest 272.1                   -- Pendant of the Sea Lion: join the halves at the Shrine of Remulos
+
+step Pendant of the Sea Lion
+  only NightElf,Skyborne,Druid
+  zone Moonglade
+  when onquest 272
+  when has 15885
+  tip Dendrite Starblaze is upstairs in his building, and the arrow cannot tell the floors apart.
   turnin 272                                  -- Dendrite Starblaze
+
+step Dendrite Starblaze
+  only NightElf,Skyborne,Druid
+  zone Moonglade
+  when turnedin 272
+  when available 5061
+  tip The Pendant of the Sea Lion is already with Dendrite Starblaze: take Aquatic Form from him, upstairs in his building.
   accept 5061                                 -- Dendrite Starblaze: Aquatic Form, for Mathrengyl Bearwalker
 
 step Back to Dendrite
@@ -277,6 +300,7 @@ step Back to Dendrite
 # The druids' building's door, as above (#1338).
 step Darnassus
   only NightElf,Skyborne,Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Mathrengyl Bearwalker"
 
