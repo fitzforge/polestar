@@ -345,11 +345,14 @@ local function decodeItem(group, id, s)
 end
 
 -- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
--- [;v<quest>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
+-- [;v<quest>][;w<wing>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
 -- s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
--- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants).
+-- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants);
+-- w: the wing of its instance it is in (Dire Maul's east, west or north, #5460).
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local wing
+	if n >= 8 and sub(t[n], 1, 1) == "w" then wing, n = unesc(sub(t[n], 2)), n - 1 end
 	local vendorAfter
 	if n >= 8 and sub(t[n], 1, 1) == "v" then vendorAfter, n = tonumber(sub(t[n], 2)), n - 1 end
 	local title
@@ -373,6 +376,7 @@ local function decodeNpc(group, id, s)
 		rareSpawn = find(flags, "s", 1, true) ~= nil or nil,
 		vendorAfter = vendorAfter,
 		instance = unesc(t[5]),
+		wing = wing,
 		roles = roles,
 		subName = title,
 		loot = numbers(t[7]),
@@ -380,11 +384,14 @@ local function decodeNpc(group, id, s)
 	}
 end
 
--- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>] (the instance an
--- object lies in, last: Upper Blackrock Spire's Rookery Eggs).
+-- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>][;w<wing>] (the instance an
+-- object lies in: Upper Blackrock Spire's Rookery Eggs; the wing of it: Dire Maul's, #5460).
 local function decodeObject(group, id, s)
 	local t, n = split(s, ";")
-	local instance
+	local wing, instance
+	if n >= 3 and sub(t[n], 1, 1) == "w" then
+		wing, n = unesc(sub(t[n], 2)), n - 1
+	end
 	if n >= 3 and sub(t[n], 1, 1) == "i" then
 		instance, n = unesc(sub(t[n], 2)), n - 1
 	end
@@ -396,7 +403,7 @@ local function decodeObject(group, id, s)
 	end
 	local heights
 	heights, n = heightsField(t, n)
-	return { id = id, name = nameOf(group, id), treasure = t[1] == "1", mailbox = mailbox, instance = instance,
+	return { id = id, name = nameOf(group, id), treasure = t[1] == "1", mailbox = mailbox, instance = instance, wing = wing,
 		faction = faction, loot = numbers(t[2]), spawns = decodeSpawns(t, 3, n, heights) }
 end
 

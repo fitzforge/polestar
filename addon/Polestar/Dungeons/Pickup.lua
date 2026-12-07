@@ -1,6 +1,7 @@
 -- Polestar.Dungeons, picking up a dungeon's quests: which of a page's quests
 -- this character can take before the run, what comes before each one, and a
--- guide that collects them on a travel route and ends at the entrance. The
+-- guide that collects them on a travel route and ends at the entrance (the
+-- door of the wing its quests are in, where the instance has one per wing). The
 -- guide is a Lookup planner kind ("pickup", Lookup/Guide.lua): registered as
 -- "lookup/pickup/<key>", opened in a new tab, rebuilt after /reload.
 --
@@ -1155,6 +1156,19 @@ function Dungeons.PickupPlan(key, offer)
 		plan.carried = carried
 	end
 	plan = crumbsFirst(dropDetours(plan, from, p), key)
+	-- The way in is the door of the wings the run's quests are done in, where the instance has one per wing
+	-- (Dire Maul's portals, #5460: Lethtendris's Web ends at the East portal, not the North one by the main point);
+	-- the nearest of those doors when they span several, the nearest door when no wing is known.
+	local wings
+	local function addWings(pq)
+		local qw = Dungeons.QuestWings(key, pq)
+		if not qw then return end
+		wings = wings or {}
+		for w in pairs(qw) do wings[w] = true end
+	end
+	for _, t in ipairs(plan.take) do addWings(t.quest) end
+	for _, pq in ipairs(plan.carried) do addWings(pq) end
+	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance end
 	-- A quest in the log whose items come from objects at its giver, missing
 	-- from the bags, still takes the guide to that giver (#4042: Blueleaf
 	-- Tubers carried, and the crate, manual and stick left in Ratchet). Not
