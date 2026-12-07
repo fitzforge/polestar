@@ -9280,7 +9280,7 @@ Polestar.Free.State() -> CharState().free ; Polestar.Free.IsBackTarget(guideId) 
 Polestar.Free.Pin(questID, on) ; Polestar.Free.Pinned() -> questID | nil
 Polestar.Free.LeaveOut(questID, on) ; Polestar.Free.LeftOut() -> { questID, ... }
 Polestar.Free.SetPick("balanced" | "near" | "xp") -- setting free.pick
-Polestar.Free.Pick() -> rule ; Polestar.Free.NextPick(rule?) -> rule ; Polestar.Free.PickLabel(rule) -> text ; Polestar.Free.PickRule(rule) -> text
+Polestar.Free.Pick() -> rule ; Polestar.Free.NextPick(rule?) -> rule ; Polestar.Free.PickLabel(rule) -> text ; Polestar.Free.PickRule(rule) -> text  -- at the level cap (Free.Maxed() -> bool) the "xp" order is Best rewards first
 Polestar.Free.Why() -> text | nil              -- "Why <quest> first: <reasons>", the last plan's
 Polestar.Free.Reasons(rows, i) -> text | nil   -- why rows[i] comes where it does ("ready to hand in · most XP for the trip")
 Polestar.Free.Route() -> rows, info            -- the quests in Free mode's order: the last plan's while on, else the plan Start would make
@@ -9291,7 +9291,7 @@ Polestar.Free.Steps(from?) -> steps, info       -- a plan as it stands (info.row
 Polestar.Free.Plan(force?)                      -- plan again when what it reads moved
 Polestar.Free.MenuItems() ; Polestar.Free.RowItems(questID) -- the guide window's menu rows; a quest line's right-click rows
 Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .Effort(lines, ready, level) -- Order.lua, pure
-/polestar free [on | off | back | balanced | nearest | xp]
+/polestar free [on | off | back | balanced | nearest | xp | rewards]
 ```
 
 - **Steps.** One per held quest (the log as listed, plus quests under a folded
@@ -9338,7 +9338,24 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   **Nearest first**: the travel less 10 s for each other quest's place within
   150 yd (at most 3) and 6 s for a hand-in; after the first, each next quest
   is the nearest to the last one's place, tier by tier. **Most XP a minute**:
-  XP times 60 over the travel and the work left. The last plan's first quest
+  XP times 60 over the travel and the work left. **At the level cap**
+  (`Free.Maxed`: the player at `Levels.MAX_LEVEL`) XP is worth nothing, so a
+  quest's gain (Order.lua's `gain`, its XP below the cap) is what its rewards
+  are worth there, in copper (`Order.REWARDS`): 50 silver for any quest done,
+  its money (the Codex's `money`), 20 copper a point of reputation (the
+  Codex's `rep`) with a faction not Exalted yet (`GetFactionInfoByID`), 5 gold
+  for a gear upgrade among its rewards (`Gear.IsUpgrade`), else what the best
+  choice and the fixed rewards sell for; money or reputation the data does
+  not know counts the median of the held quests that know it. Balanced then
+  weighs that with the time (with nothing known between them, the shortest
+  trip first), the third order reads "Best rewards first" (the setting's
+  value stays `xp`; `/polestar free rewards` picks it) with its why "best
+  rewards for the trip", no "About N XP a minute" note, a hand-in shows the
+  quest's money in place of its XP, and the page's XP column (the same width)
+  the reward that weighs most (`Free.Reward(row) -> text, tooltip line`): its
+  money ("1g 20s"), "+250 rep" (the faction in the row's tooltip), the
+  upgrade arrow and "upgrade", what its items sell for, or "—" ("Reward not
+  known yet", or nothing given). The last plan's first quest
   stays first while it scores within 1.2 times the best and 6 s (nearest;
   balanced and most XP: a rate within a fifth), so a few yards never flip the
   arrow. A pinned quest (`CharState().free.pin`) comes first, with no zone hint
