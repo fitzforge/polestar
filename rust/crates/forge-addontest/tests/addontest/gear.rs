@@ -37,6 +37,8 @@ const FIXTURE: &str = r#"{
 	[9081] = "13 20 15 2 2 15 agi1 dmin5 dmax9 speed2000",
 	[9082] = "22 25 0 2 2 13 agi10 dmin20 dmax30 speed2000",
 	[9083] = "13 45 40 2 2 13 agi10 dmin20 dmax30 speed2000",
+	[9090] = "21 25 0 2 2 7 str5 dmin25 dmax47 speed2800 skill182 skillRank100",
+	[9091] = "21 25 0 2 2 7 str5 dmin25 dmax47 speed2800 skill2941 skillRank85",
 }"#;
 
 // Troll by default: a race with no gear trait (racials have their own tests).
@@ -925,6 +927,51 @@ fn tooltip_line_upgrade_and_downgrade_percentages_empty_slot_later_level_skipped
 	assert!(c(1, 0) > c(1, 1), "downgrade is red");
 }
 
+// The real quest database with A Lost Master's record as the 0.4.4.2 release ships it (Polestar_QuestDB/Quests.lua):
+// field 19, the items it hands over, is the Enchanted Moonstalker Cloak (5387), whose entry is the shipped ItemDB's
+// (addon/Polestar_ItemDB/Items.lua). Quest 9100 is the test's own: it asks for the 9002 helm and hands nothing over.
+#[test]
+fn tooltip_line_none_on_gear_a_quest_in_the_log_hands_over_back_when_the_quest_leaves_the_log_issue_5269() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_gear.lua"],
+		before: "w = stub.world; g = stub.gear
+w.class, w.className, w.classID, w.level = \"WARRIOR\", \"Warrior\", 1, 30
+w.race, w.raceName, w.raceID, w.faction = \"Troll\", \"Troll\", 8, \"Horde\""
+			.into(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Quests/QuestDB.lua", "Gear/Gear.xml"])],
+		login: true,
+		script: [
+			"G = Polestar.Gear\nPolestar.ItemDB.Register({ schema = 1, build = \"test\" }, ",
+			FIXTURE,
+			")\n",
+			r#"
+		Polestar.ItemDB.Register(nil, { [5387] = "16 20 0 2 4 1 sta3 armor17 uniq1" })
+		local Q = Polestar.QuestDB
+		g.equip(1, "item:9001")
+		w.accept(993); w.accept(9100)
+		emit(g.showTooltip(GameTooltip, "item:5387"))
+		Q.SetMeta({})
+		Q.AddChunk("quests", 993, 993, "\n993\t'A Lost Master;20;10;77;;1;3693;3692;;986;;;1439;;;;;1;5387\n")
+		Q.AddChunk("quests", 9100, 9100, "\n9100\t'Helm Wanted;20;10;77;;1;3693;3693;;;;{2,9002,1;1439\n")
+		Polestar.Fire("QUESTDB_LOADED")
+		emit({ Q.HandsOver(993, 5387), Q.HandsOver(9100, 9002), Q.Asks(9100, 9002) })
+		emit(g.showTooltip(GameTooltip, "item:5387"))
+		emit(g.showTooltip(GameTooltip, "item:9002"))
+		w.abandon(993)
+		emit(g.showTooltip(GameTooltip, "item:5387"))
+	"#,
+		]
+		.concat(),
+		..Default::default()
+	});
+	let scored = "Scored for Arms until you spend talent points";
+	assert_eq!(out[0], json!(["Polestar | upgrade (empty slot)", scored]), "before the quest database loads, the line is as before");
+	assert_eq!(out[1], json!([true, false, true]), "the shipped record hands over the cloak; the test quest only asks for the helm");
+	assert_eq!(out[2], json!({}), "the cloak A Lost Master hands over, while it is in the log: no line");
+	assert_eq!(out[3], json!(["Polestar | +62% upgrade · Head", scored]), "the helm a quest in the log only asks for keeps its line");
+	assert_eq!(out[4], json!(["Polestar | upgrade (empty slot)", scored]), "A Lost Master abandoned: the line is back");
+}
+
 #[test]
 fn tooltip_line_the_slot_is_the_client_s_own_word_backslot_chestslot_apart_from_the_back_button_and_the_boss_chest() {
 	let out = run(
@@ -1462,4 +1509,66 @@ fn item_data_arriving_redoes_the_answers_built_from_that_item_and_no_others() {
 	assert_eq!(out[2], json!(["items"]), "the item's own data wipes the answers built from it");
 	assert_eq!(out[3], true, "and the answer reads the new stats");
 	assert_eq!(out[4], 1);
+}
+
+// #5404: Phytoblade (2263) requires Herbalism 100 (ItemSparse RequiredSkill 182, RequiredSkillRank 100).
+#[test]
+fn itemdb_reads_the_required_profession_skill_and_rank_issue_5404() {
+	let out = run(r#"local r = Polestar.ItemDB.Get(9090); emit({ r.skill, r.skillRank, r.stats.skill == nil, r.stats.skillRank == nil })"#, Opts::default());
+	assert_eq!(out[0], json!([182, 100, true, true]));
+}
+
+#[test]
+fn an_item_needing_a_profession_rank_the_character_lacks_is_no_upgrade_on_any_gear_surface_issue_5404() {
+	let out = run(
+		r#"
+		w.learnSkill(43, "Swords", 100, 150)
+		g.equip(16, "item:9030")
+		local function snapshot()
+			local c = G.CompareToEquipped("item:9090")
+			local _, _, best = G.RankChoices({ "item:9090", "item:9033" })
+			emit({ usable = c.usable, reason = c.reason or false, up = G.IsUpgrade("item:9090"),
+				fills = G.FillsEmptySlot("item:9090"), scored = G.ScoreItem("item:9090") ~= nil,
+				arrow = G.Bags.IsUpgrade("item:9090"), best = best,
+				tooltip = g.showTooltip(GameTooltip, "item:9090") })
+		end
+		snapshot()
+		w.learnSkill(182, "Herbalism", 50, 150); snapshot()
+		w.skillUp(182, 100); snapshot()
+	"#,
+		Opts::default(),
+	);
+	for i in 0..2 {
+		let r = &out[i];
+		assert_eq!(
+			json!([r["usable"], r["reason"], r["up"], r["fills"], r["scored"], r["arrow"], r["best"]]),
+			json!([false, "profession", false, false, false, false, 2]),
+			"no Herbalism, then Herbalism 50 ({i})"
+		);
+		assert!(text(&r["tooltip"][0]).contains("profession skill too low"), "{i}");
+	}
+	let r = &out[2];
+	assert_eq!(json!([r["usable"], r["reason"], r["up"], r["scored"], r["arrow"], r["best"]]), json!([true, false, true, true, true, 1]), "Herbalism 100");
+	assert!(text(&r["tooltip"][0]).contains("upgrade"));
+}
+
+#[test]
+fn a_profession_requirement_is_not_held_against_an_item_while_the_skill_list_is_unknown_issue_5404() {
+	for (name, before, item, expected) in [
+		("no skill listed yet", "", 9090, json!([true, false, true])),
+		("no skill API", "w.unsupport('skill')", 9090, json!([true, false, true])),
+		("a skill line Polestar does not read", "w.learnSkill(43, 'Swords', 100, 150)", 9091, json!([true, false, true])),
+		("skills listed, no Herbalism", "w.learnSkill(43, 'Swords', 100, 150)", 9090, json!([false, "profession", false])),
+	] {
+		let out = run(
+			&format!(
+				r#"{before}
+				g.equip(16, "item:9030")
+				local c = G.CompareToEquipped("item:{item}")
+				emit({{ c.usable, c.reason or false, (G.IsUpgrade("item:{item}")) }})"#
+			),
+			Opts::default(),
+		);
+		assert_eq!(out[0], expected, "{name}");
+	}
 }
