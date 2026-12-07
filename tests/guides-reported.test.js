@@ -20482,6 +20482,20 @@ test('The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the alt
 	assert.equal(others.s, hand.s - 2, 'after the other Aerie Peak hand-ins');
 });
 
+// #4935 (Mev, Discord): a level 24 Priest died to Ilkrud Magthrull (The Tower of Althalaxx, 973) more than once and
+// finished him only with a second player, while every other part of 06-ashenvale was easy, and the step gave no
+// warning. He is level 24 and not elite; two Felslayers (22-23) stand about ten yards from him and he summons
+// voidwalkers below half health. The step's tip now warns, names the guards and says a friend helps.
+test('Ashenvale (#4935): the Ilkrud Magthrull step warns of his guards and his summons', { skip }, () => {
+	const list = goals(ASHENVALE);
+	const tome = list[at(list, "collect 5533 (Ilkrud Magthrull's Tome)", (g) => g.t === 'collect' && g.item === 5533)];
+	const text = [tome.step.note, tome.step.tip].flat().filter(Boolean).join(' ');
+	assert.match(text, /Careful:[^"]*Felslayers[^"]*Ilkrud \(24\)/, 'the Careful tip names the guards and his level');
+	assert.match(text, /bring a friend/, 'it says a friend helps');
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	assert.ok(fixes.some((f) => f.issue === 4935 && f.at?.quest === 973 && /Careful:/.test(f.tip || '')), 'and its record');
+});
+
 // #4750 (Fyurie, 0.4.3.1, Feralas): Nearest Repair Vendor led to Quartermaster Valdane at the Twin Colossals, and
 // there was no such NPC. He and the Duskwood, Ashenvale and Hinterlands quartermasters stand in the Nightmare Incursion camps
 // whose Field Captains no recording shows on Forever, and none has a recorded merchant window. The corrections clear
