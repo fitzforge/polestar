@@ -592,11 +592,11 @@ fn sources_meta(inputs: &Inputs) -> V {
 		));
 	}
 	// Which wing of an instance each NPC and object is in (entrances.json `wings`: Dire Maul's, #5460).
-	let nw = util::oentries(&inputs.entrance_table).iter().filter(|(_, e)| e.get("wings").truthy()).count();
-	if nw > 0 && inputs.atlasloot.is_none() {
+	let winged: Vec<String> = util::oentries(&inputs.entrance_table).into_iter().filter(|(_, e)| e.get("wings").truthy()).map(|(k, _)| k.to_string()).collect();
+	if !winged.is_empty() && inputs.atlasloot.is_none() {
 		out.push(source(
 			"Curated instance wings (data/codex/entrances.json `wings`): CMaNGOS classic-db creature and gameobject spawns (https://github.com/cmangos/classic-db), warcraft.wiki.gg, Polestar Recorder sessions",
-			V::str(&format!("{nw} instances")),
+			V::str(&winged.join(", ")),
 			V::str("CMaNGOS classic-db: GPL-3.0, used as facts (which wing each NPC and object is in), each table with its source"),
 		));
 	}
