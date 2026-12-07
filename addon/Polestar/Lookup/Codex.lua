@@ -17,7 +17,8 @@
 --       the pack predates it; a quest's `direct`: true when it is handed in at
 --       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
 --       when the game offers it again once handed in (A Broken Trap), nil otherwise or
---       when the pack predates it;
+--       when the pack predates it; its `byLetter`: true when its giver offers it only
+--       once a letter has come, after a visit to a capital city (Fool Me Twice, #5228);
 --       a quest's `kind`: "solo" | "class" | "profession" | "dungeon" | "raid" |
 --       "group-elite" | "pvp" | "event" | "repeatable" ("solo" when the pack has no
 --       mark, as a pack predating it); `logArea`: the AreaTable id the quest log files
@@ -453,6 +454,10 @@ local function decodeQuest(group, id, s)
 		elseif f == "y" then
 			-- Offered again once handed in (A Broken Trap).
 			rec.repeatable = true
+		elseif f == "b" then
+			-- Offered only once a letter has come, after a visit to a capital
+			-- city (Fahrad's Fool Me Twice, #5228).
+			rec.byLetter = true
 		elseif lead == "K" then
 			-- What kind of quest it is (the Codex build's questlog.rs): K<code>;
 			-- none: "solo".

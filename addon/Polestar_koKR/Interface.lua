@@ -882,6 +882,14 @@
 --   About %s for %d at your level.
 --   %d %s already made
 
+-- Machine-translated, to be reviewed (the drop chance on guide window goals, 5 Dec 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   Drop chance on goals
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
+
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -1497,7 +1505,6 @@ L["Nearest %s: %s, %s."] = "가장 가까운 %s: %s, %s."
 L["No profession called %s."] = "%s 전문 기술이 없습니다."
 L["Nearby services"] = "주변 시설"
 L["Nearest"] = "가장 가까운 곳"
-L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "가장 가까운 상급자, 직업 상급자, 수리, 마법 재료, 상인, 여관주인, 은행, 경매장, 비행 조련사 또는 야수 관리인을 화살표로 가리킴"
 L["Nearby services in map menus"] = "지도 메뉴에 주변 시설"
 L["The world map's and minimap's tracking menus find the nearest trainer, vendor, inn, bank and more (/polestar near)."] = "지도와 미니맵의 추적 메뉴에서 가장 가까운 상급자, 상인, 여관, 은행 등을 찾습니다 (/polestar near)."
 L["Weapon master"] = "무기 전문가"
@@ -1529,6 +1536,8 @@ L["Bows & guns"] = "활 및 총"
 L["Mailbox"] = "우체통"
 L["Transmogrifier"] = "형상변환사"
 L["No %s for your side."] = "내 진영에 해당하는 %s 없음."
+-- L["Battlemaster"] = ""
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "오른쪽 클릭: 이 구간 건너뛰기."
@@ -4668,8 +4677,8 @@ L["None to hand in"] = "제출할 퀘스트 없음"
 L["Quest log is clean"] = "퀘스트 목록이 깨끗함"
 L["Clean up quest log"] = "퀘스트 목록 정리"
 L["Grey: no XP any more"] = "회색: 더 이상 경험치 없음"
-L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "경로에 필요 없는 퀘스트입니다: 경로가 완료하지 않거나 더 이상 경험치를 주지 않습니다. 포기는 먼저 게임 자체 창에서 확인합니다."
-L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "퀘스트 목록에서 경로에 필요 없는 퀘스트를 보여 줍니다: 경로가 완료하지 않는 퀘스트와 더 이상 경험치를 주지 않는 회색 퀘스트입니다. 각각 먼저 확인하는 포기 버튼이 있습니다. 그런 퀘스트가 있는 동안 가이드 창 메뉴에도 나타납니다."
+L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "경로에 필요 없는 퀘스트입니다: 경로가 완료하지 않거나 더 이상 경험치를 주지 않습니다. 포기는 먼저 게임 자체 창에서 확인합니다."
+L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "퀘스트 목록에서 경로에 필요 없는 퀘스트를 보여 줍니다: 경로가 완료하지 않는 퀘스트와 더 이상 경험치를 주지 않는 회색 퀘스트입니다. 각각 먼저 확인하는 포기 버튼이 있습니다. 그런 퀘스트가 있는 동안 가이드 창 메뉴에도 나타납니다."
 L["Where it is turned in is not known"] = "제출 장소를 알 수 없음"
 L["Finished quests you're still carrying"] = "아직 들고 있는 완료된 퀘스트"
 L["The route hands in every finished quest in your log."] = "경로에서 퀘스트 목록의 완료된 퀘스트를 모두 제출합니다."
@@ -5631,6 +5640,10 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
+L["Drop chance on goals"] = "목표에 획득 확률 표시"
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "퀘스트 아이템을 모으는 목표는 그 아래 줄에 아이템의 드롭 확률을 보여줍니다: \"Found all over this area: 39 spots · drops 20%\"."
+L["Drop chance %s"] = "드롭 확률 %s"
+L["drops %s"] = "드롭 확률 %s"
 -- L["Cards"] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."] = ""
 -- L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = ""
@@ -7189,6 +7202,7 @@ L["Change it later with %s"] = "나중에 %s(으)로 바꿀 수 있습니다"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표 아래 이동 버튼, 떠 있는 버튼과 미니맵 버튼."
 -- L["Paused for two hours without a dungeon: Polestar resumed."] = "던전 없이 2시간 동안 일시 정지되어 Polestar가 다시 시작했습니다."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "가장 가까운 상급자, 직업 상급자, 수리, 마법 재료, 상인, 여관주인, 은행, 경매장, 비행 조련사 또는 야수 관리인을 화살표로 가리킴"
 -- L["Your class quest is done. Back to %s."] = "직업 퀘스트를 마쳤습니다. %s(으)로 돌아갑니다."
 -- L["Close and return"] = "닫고 돌아가기"
 -- L["Get it from %s, %s."] = "%s에게서 받으십시오, %s."

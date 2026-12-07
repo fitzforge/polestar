@@ -1558,6 +1558,7 @@ Polestar.Hooks.AddLine(tooltip, left, right?, r, g, b, rr, rg, rb)
 
 Polestar.BagSlots.Painter(owner, fn(button, view, itemID, link))  -- view "client" or "ellesmere"; one painter per owner, in registration order through SafeCall
 Polestar.BagSlots.Widget(owner, id, label, show, make, corner)  -- show(details) -> bool, make(button) -> region; Baganator and BagSmith, registered once each
+Polestar.BagSlots.Paint(button, bag, slot, link)  -- another addon's bag button as it fills it (Polestar.API.PaintBagButton): every painter, view "client"; kept weakly and repainted by Redraw while shown
 Polestar.BagSlots.Redraw(owner)  -- that owner's shown client slots and active corner widgets; EllesmereUI's shown slots with every painter
 
 Polestar.Search.Query(text, opts) -> results, counts, more   -- opts = { kinds, limit = 60, perKind, offset, subtitles = false }
@@ -1747,7 +1748,7 @@ as on a bag item (`W.ItemClick`: Shift links, Ctrl tries it on, Alt guides;
 | `hearth` | `location` | `area` | zone or subzone equals the client's name of `area` (without one, `location`), else manual; latched once it lands in its live step. A step whose only goals are `hearth` is hidden and passed over (`Own.hearthOnly`, see "Steps the character has"). Its view's `hearthText` (`Own.hearthPlan`): with the Hearthstone waiting or missing, the time left and, where `Nav.EstimateTravel(nil, inn, nil, true)` knows the trip, "set off now" (trip ≤ wait + its 15 s cast) or "wait for it"; ready, "travel there" when the trip is within `Nav.HEARTH_SECONDS + Nav.HEARTH_MARGIN` or under `Nav.HEARTH_MIN_TRIP` (the planner's own long-haul rule), the arrow then leading to the inn as while it waits |
 | `die` | `location`, `map`, `x`, `y` | — | back alive (never a ghost) within `Own.DIE_RADIUS` (40 yd) of the Spirit Healer; applies only while `Own.deathskips()`: `behavior.deathskips` on (Options, Automation > Guides, "Use deathskips"; off by default) and not Hardcore (`C_GameRules.IsHardcoreActive`), else its step passes |
 | `getfp` | `location` | `npc`, `npcName`, `node`, `area` | with `node`: that taxi node among the known ones (`flags.taxi`, recorded by Nav/Travel.lua from the flight map); without: taxi map opened at a flight master of that name (persisted in `flags.fp`); else manual |
-| `fly` | `location` | `area`, `node` | as `hearth`, including the in-step latch (`node`: the flight point, named in the client's language where no `area` names the place). On a travel step (`Own.transitKind`: open goals all `fly`/`goto`) its last open `fly` or `goto` goal's view carries `purposeText` (0.3.7, #1588, `Own.travelPurpose`), shown under it: the first of the next `PURPOSE_STEPS` (6) steps with open quest work for the character, "For Sputtervalve's quests" (one NPC or object taking or handing in), "For quests from X and Y" (two; "X, Y and more"), else the quests whose objectives it does ("For “The Tear of the Moons”"); only on the live or viewed step |
+| `fly` | `location` | `area`, `node` | as `hearth`, including the in-step latch (`node`: the flight point, named in the client's language where no `area` names the place). On a travel step (`Own.transitKind`: open goals all `fly`/`goto`) its last open `fly` or `goto` goal's view carries `purposeText` (0.3.7, #1588, `Own.travelPurpose`), shown under it: the first of the next `PURPOSE_STEPS` (6) steps with open quest work for the character, "For Sputtervalve's quests" (one NPC or object taking or handing in), "For quests from X and Y" (two; "X, Y and more"), else the quests whose objectives it does ("For “The Tear of the Moons”"); only on the live or viewed step. A step with a `purpose` of its own (a generated guide's: its line, or false for none, as Free mode's zone hint) is not read off the steps after it |
 | `enter` | `location` | `area`, `map`, `x`, `y` | zone or subzone equals the client's name of `area` (without one, `location`), as `hearth` without the hearthstone: the in-step latch keeps it once its live step had it (`latchable`, so passing it keeps it too); the coordinates only make its waypoint |
 | `train` | — | `npc`, `npcName`, `text` | a spell learned (LEARNED_SPELL_IN_SKILL_LINE) while the trainer's window is open during this step: that NPC (`npc`), one of the candidates for the character's class (`candidates` with `classes`), or, for `train class`, a class trainer of the character's class; the window opening alone is no check-off (Fitz); else manual |
 | `buy` | `item`, `itemName` | `count`, `npc`, `npcName` | item count ≥ `count` (default 1) |
@@ -4110,12 +4111,14 @@ window, or on a gossip window with options of its own (a vendor, trainer or
 innkeeper). A quest the guide still wants at that NPC is taken on the next
 talk.
 
-With `behavior.spokenDelay` on (the default; Options, Integrations, Spoken,
-shown and honoured only while Spoken Quests is installed) each quest or
+With `behavior.spokenDelay` on (the default; Options, Integrations, Spoken or
+Wayfarer, shown and honoured only while a voiceover addon is installed:
+`Automation.VoiceAddon`, Spoken Quests or Wayfarer's `WayfarerRU`) each quest or
 gossip window waits 200 ms before automation acts on it, and `QoL/Rewards.lua`'s reward pick waits the same
-(`Automation.Delay`). Spoken Quests records a quest page in its own handler of
-the event that opened the window; it loads after Polestar, so an accept made
-in Polestar's handler leaves it nothing to record and the page is never read.
+(`Automation.Delay`). Both voiceover addons record a quest page in their own
+handler of the event that opened the window; they load after Polestar, so an
+accept made in Polestar's handler leaves them nothing to record and the page
+is never read.
 Everything is decided when the wait ends, so Shift held then skips the action.
 A newer window replaces the wait, and only a close of its own kind drops it:
 `QUEST_FINISHED` for a quest window, `GOSSIP_CLOSED` for a gossip window, since
@@ -4855,7 +4858,8 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   `MENU_MINIMAP_TRACKING`): kinds trainer (profession, by skill line, or any),
   class, weapon (a weapon skill's line, or any), repair, reagents, vendor,
   food, general, arrows, bullets, ranged, innkeeper, bank, mailbox, auction,
-  flight, stable. Food, arrows, bullets and ranged are vendors by what they sell:
+  flight, stable, battlemaster.
+  Food, arrows, bullets and ranged are vendors by what they sell:
   `forge data codex` gives every NPC an item lists as its vendor a role from
   the item's class and subclass (`sells_role` in forge-data's
   `codex/merge.rs`, with `sellsRole` in `tools/lib/codex/build.js` in step:
@@ -9846,7 +9850,11 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   made and 0.25 for an NPC on the way that takes 2+ finished quests; a
   finished quest's stop counts every finished quest that NPC takes; while
   another open quest is within 45 s, a stop further than that also costs 4
-  times its walk (the way back). Each stop scores the better of itself and
+  times its walk (the way back); and while open quests remain within 150 s,
+  a stop further than 45 s from each of them also costs the way from it back
+  to the nearest of them, at 0.4 of a walk's weight (`area`, `back`;
+  #b41c680e: A New Ore Sample's hand-in a flight away came before Steelsnap
+  and the agave around the player). Each stop scores the better of itself and
   itself with the best next stop from its place; after the first, each next
   quest scores from the last one's place, tier by tier.
   **Nearest first**: the travel less 10 s for each other quest's place within
@@ -9902,10 +9910,13 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   the zone with the most quests for the trip (its count over 1 + the straight
   walk's minutes / 5, zones on the player's continent first) the character can
   take now (side, race, class,
-  profession, a level above grey and at most 3 above the player, prerequisites
+  profession, a level above grey and at most 3 above the player, seen on
+  Forever (not the Codex's `unseen`, #5391), prerequisites
   done, not done or held, a giver of its side with a spawn; scanned 300 Codex
   quests a frame, once per level), the hub the giver with the most others
   within 150 yd. None while the player stands within 150 yd of such a hub.
+  Its step's `purpose = false`: its goal has no "For …" line read off the
+  steps after it (`Own.travelPurpose`; #5347), which it does not lead to.
 - **Plans.** A plan reads the held quests, each one's ready state and finished
   lines, the pin, the quests left out, the rule, the level and the map; it
   runs 0.3 s after a quest-log event, a level-up or a zone change when any of
@@ -9922,6 +9933,19 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   from take-off stands, and the landing (`PLAYER_CONTROL_GAINED` off the
   taxi) plans again from the ground. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
+- **Stops** (#5078, `Order.Stops`, `Order.STOP`). Quests still open on the
+  same mobs, or whose open objectives lie within 120 yd of one another both
+  ways, in one tier, are one stop: one step named by its place (the area the
+  character has explored there, `Compat.ExploredAreaName`: "Roguefeather
+  Den"; else its zone), "2 quests" on the line under it (the step's
+  `quests`, the view's), each quest's name a `heading` note (painted as a
+  quest's name, no glyph) over its objectives still to do there, and no
+  hand-ins (a quest finished changes
+  the plan, and its hand-in is a stop of its own). The stop takes its first
+  quest's place in the order; the arrow never flips between its quests as
+  kills count. A finished quest, or a group's quest waiting for a group, is
+  never part of one. Skipping the stop's step skips all its quests; a click on
+  it pins its first.
 - **Skips.** A quest whose step the player skips (`Engine.Skip`) stays skipped
   through every plan, a zone change and a /reload, and comes last in the list,
   so the arrow never goes back to it: the character keeps the skipped quests
@@ -12134,6 +12158,29 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 - **Per-character UI state** in `CharState().ui`: `recentGuides` (ids, newest
   first, at most 10), `favoriteGuides` (id -> true), `pickerSelected` (id).
 
+### Guide window drop chance (`UI.GoalDropChance`, `ui.goalDropChance`)
+
+An open `collect` goal with an `item` says how often the item drops on its
+line under the text (`UI.GoalSubline`), after where it is found: "Found all
+over this area: 39 spots  ·  drops 20%", or "Drops 20%" as the line's first
+part. The goal's own line and its count are left alone, so the chance never
+reads as progress. It shows wherever that line does: the guide window's rows
+(in every layout), "while here" rows, the step list and the row tooltips. A
+done or skipped goal has none. An item-starter row (`UI.ReadingGoal`, "Kill
+Shadumbra for Shadumbra's Head") is such a collect goal, so it has one until
+the item is in the bags.
+
+The number comes from `QuestDB.DropChanceRange(item, goal.fromId)`: the goal's
+own mob when the item lists it, else the lowest and highest chance over the
+listed droppers the data places (`QuestDB.HasSpawns`; an unknown 0 left out).
+A goal naming a second mob (`fromAlsoId`) that the item lists too gives the
+range over the two. `QuestDB.ChanceText` writes it ("20%", "5–40%", "0.25%");
+the quest tooltips use it as well. It needs the quest database running.
+
+It has its own switch, `ui.goalDropChance` (Guide window > Parts > Step text,
+default on), and reads nothing from any other addon: it shows whether or not
+Questie is loaded.
+
 ### Step browser
 
 `UI/StepList.lua` (`UI.StepList`) lists every step of the guide in the
@@ -12244,6 +12291,13 @@ the reported step's list ("Left out here: title (quest) · why", five at most,
 cut early when the report is too long).
 
 ### Journey panel
+
+A layout or a skin reaches the panel through the Skin API: its frame is
+`Theme.GuideParts().journey` (`Head`, `Dest`, `More`, `Rows` on it by name,
+set by `build`; `journeyPart` in `UI/GuideFrameLayout.lua` adds it to the
+window's parts), `guidePlace` is asked for `"journey"`, and `JP.Refresh` ends
+by calling the hook `guideJourney(journey)`, since a route of the same shape
+gets no layout of the window (`unmoved`) and so no `guideLayout`.
 
 `UI/JourneyPanel.lua` (`UI.JourneyPanel`; adapted from Shortest Path
 Forever's journey tracker with Cillian Berragan's permission) shows the

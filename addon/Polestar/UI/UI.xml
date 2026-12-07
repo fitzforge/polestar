@@ -54,6 +54,7 @@
 	<Script file="Copy.lua"/>
 	<Script file="CommandBox.lua"/>
 	<Script file="QuestRoom.lua"/>
+	<Script file="Upgrades.lua"/>
 	<Script file="GearScales.lua"/>
 	<Script file="GearAdjust.lua"/>
 	<Script file="Report.lua"/>
