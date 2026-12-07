@@ -81,6 +81,7 @@ local defaults = {
 	flightAutoTake = false,  -- take the guide's flight as soon as the flight map opens (QoL/Flight.lua, #1621)
 	stepGossip = true,       -- pick the gossip option the live step asks for, open goods or training for its buy and train goals (QoL/Gossip.lua)
 	autoBind = false,        -- bind the Hearthstone at the step's innkeeper
+	autoReplaceEnchant = false, -- answer "Replace enchant?" on your own gear (QoL/Enchant.lua, #3126)
 	deathHelper = true,
 	breathWarning = false,   -- red screen edge, sound and taskbar flash as breath runs out (QoL/Breath.lua)
 	instantQuestText = true,
@@ -636,6 +637,12 @@ end
 function Client.SellPrice(item)
 	if not (item and C_Item and C_Item.GetItemInfo) then return nil end
 	return (select(11, C_Item.GetItemInfo(item)))
+end
+
+-- The item's link, nil while uncached.
+function Client.ItemLink(item)
+	if not (item and C_Item and C_Item.GetItemInfo) then return nil end
+	return (select(2, C_Item.GetItemInfo(item)))
 end
 
 function Client.ItemIDFromLink(link)

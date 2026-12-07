@@ -33,9 +33,9 @@ const ROOT = path.join(__dirname, '..', '..');
 const ADDONS = process.env.POLESTAR_ADDON_DIR ? path.resolve(process.env.POLESTAR_ADDON_DIR) : path.join(ROOT, 'addon');
 const STUBS = path.join(ROOT, 'tests', 'lua');
 // Polestar's load-on-demand addons runAddon loads when the addon asks (C_AddOns.LoadAddOn): the quest-log
-// modes (Polestar_FreeMode: Free mode, the hand-in planner), settings window (Polestar_Options), our skins and layouts (Polestar_Skins) and Freedoom Arcade (Polestar_Arcade: the
-// first Play) and the group finder (Polestar_GroupFinder: on at login, or turned on).
-const LOAD_ON_DEMAND = ['Polestar_FreeMode', 'Polestar_Options', 'Polestar_Skins', 'Polestar_Arcade', 'Polestar_GroupFinder'];
+// modes (Polestar_FreeMode: Free mode, the hand-in planner), settings window (Polestar_Options), our skins and layouts (Polestar_Skins), Freedoom Arcade (Polestar_Arcade: the
+// first Play), the ground trail (Polestar_GroundTrail: when it is turned on or its introduction opens) and the group finder (Polestar_GroupFinder: on at login, or turned on).
+const LOAD_ON_DEMAND = ['Polestar_FreeMode', 'Polestar_Options', 'Polestar_Skins', 'Polestar_Arcade', 'Polestar_GroundTrail', 'Polestar_GroupFinder'];
 
 function norm(p) {
 	return p.replace(/\\/g, '/');

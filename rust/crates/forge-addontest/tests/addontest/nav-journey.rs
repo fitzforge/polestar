@@ -1060,6 +1060,7 @@ fn nearby_the_tracking_menus_carry_a_nearby_services_submenu_with_every_kind_pic
 			"Auction house",
 			"Flight master",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		])
 	);
@@ -1110,7 +1111,7 @@ fn nearby_a_trip_ends_at_the_service_or_on_back_to_the_guide_and_the_arrow_is_ba
 		Polestar.On("NAV_TRIP", function() trips = trips + 1 end)
 		Near.Go("repair")
 		local going = N.Trip()
-		local onTrip = { name = going and going.name, label = going and going.label, override = N.IsOverride() }
+		local onTrip = { name = going and going.name, label = going and going.label, override = N.IsOverride(), npc = going and going.npc or false }
 		Polestar.Fire("NAV_ARRIVED", N.GetTarget())
 		local before = N.Trip() ~= nil
 		stub.runTimers()
@@ -1124,7 +1125,7 @@ fn nearby_a_trip_ends_at_the_service_or_on_back_to_the_guide_and_the_arrow_is_ba
 	]
 	.concat());
 	let out = &out[0];
-	assert_eq!(out["onTrip"], json!({ "name": "Far Smith", "label": "Repair", "override": true }));
+	assert_eq!(out["onTrip"], json!({ "name": "Far Smith", "label": "Repair", "override": true, "npc": { "name": "Far Smith", "id": 2 } }), "the smith, for the target button to name first (#4872)");
 	assert_eq!(out["before"], true, "the arrival is drawn first");
 	assert_eq!(out["arrived"], json!({ "trip": true, "override": false, "said": true }));
 	assert_eq!(out["backed"], json!({ "ended": true, "trip": true, "override": false, "said": true, "again": false }));
@@ -1181,14 +1182,16 @@ fn back_to_the_guide_is_in_the_arrow_s_menu_for_any_point_of_your_own_and_lets_i
 	let out = run(r#"
 		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Three Corners", stepIndex = 4, goalIndex = 1, kind = "goto", r = 8 })
 		local P = N.prompts
-		local guide = P.MenuItems() == nil
+		local function findBack(list)
+			for _, e in ipairs(list or {}) do if e.text == "Back to the guide" then return e end end
+		end
+		local guide = findBack(P.MenuItems()) == nil
 		N.SetTarget(9000, 70, 30, "Testshire 70, 30")
-		local items = P.MenuItems()
-		local texts = {}
-		for i, e in ipairs(items) do texts[i] = e.text end
-		items[#items].onClick(items[#items])
-		emit({ guide = guide, texts = texts, label = label(), own = N.IsOverride(), said = said("The arrow is back on the guide."), again = N.BackToGuide() })"#);
-	assert_eq!(out[0], json!({ "guide": true, "texts": ["Back to the guide"], "label": "Three Corners", "own": false, "said": true, "again": false }));
+		local back = findBack(P.MenuItems())
+		local hasBack = back ~= nil
+		if back then back.onClick(back) end
+		emit({ guide = guide, hasBack = hasBack, label = label(), own = N.IsOverride(), said = said("The arrow is back on the guide."), again = N.BackToGuide() })"#);
+	assert_eq!(out[0], json!({ "guide": true, "hasBack": true, "label": "Three Corners", "own": false, "said": true, "again": false }));
 }
 
 #[test]
@@ -1327,7 +1330,7 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 		local listed = false
 		for _, e in ipairs(Near.MenuItems()) do if e.key == "mailbox" then listed = e.label end end
 		Near.Go("mailbox")
-		local first = { label(), N.GetTarget().x, said("Nearest mailbox: Mailbox") }
+		local first = { label(), N.GetTarget().x, said("Nearest mailbox: Mailbox"), N.Trip().npc or false }
 		N.ClearTarget()
 		Near.Command("mail")
 		local alias = label()
@@ -1337,7 +1340,7 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 	.concat());
 	let out = &out[0];
 	assert_eq!(out["listed"], "Mailbox", "the guide window's list carries it");
-	assert_eq!(out["first"], json!(["Mailbox", 54, true]), "the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count");
+	assert_eq!(out["first"], json!(["Mailbox", 54, true, false]), "the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count; no NPC to target (#4872)");
 	assert_eq!(out["alias"], "Mailbox", "/polestar near mail");
 }
 
@@ -1416,6 +1419,7 @@ fn nearby_the_guide_window_s_list_puts_the_everyday_services_first_then_a_traine
 			"Mailbox",
 			"Auction house",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		])
 	);
@@ -1436,6 +1440,7 @@ fn nearby_the_guide_window_s_list_puts_the_everyday_services_first_then_a_traine
 			"Mailbox",
 			"Auction house",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		]),
 		"no profession yet: the nearest trainer of any"

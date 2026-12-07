@@ -525,12 +525,16 @@ local function cardEnter(card)
 	card.psHover = true
 	paintCard(card)
 	simpleTip(card)
+	local row = card.psRow
+	if row and row.psOnCardEnter then row.psOnCardEnter(card) end
 end
 
 local function cardLeave(card)
 	card.psHover = nil
 	paintCard(card)
 	hideTip(card)
+	local row = card.psRow
+	if row and row.psOnCardLeave then row.psOnCardLeave(card) end
 end
 
 local function pickCard(row, value)
@@ -727,7 +731,7 @@ local function cardsRefresh(self)
 end
 
 function W.Cards(parent, label, path, choices, desc, opts)
-	local row = settingRow(parent, label, desc)
+	local row = settingRow(parent, label, desc, true)
 	row.psChoices = choices
 	row.psGet, row.psSet = opts and opts.get, opts and opts.set
 	-- opts.art = { w, h }: bigger pictures (the skin cards' miniatures);
@@ -748,8 +752,6 @@ function W.Cards(parent, label, path, choices, desc, opts)
 			if not cardOff(ch) then return pickCard(self, ch.value) end
 		end
 	end)
-	row:SetScript("OnEnter", rowEnter)
-	row:SetScript("OnLeave", hideTip)
 	row.Refresh = cardsRefresh
 	return W.Bind(row, path)
 end

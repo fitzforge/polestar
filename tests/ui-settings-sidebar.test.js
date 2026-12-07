@@ -343,7 +343,7 @@ test('sidebar marks: New on new pages and groups, no changed dot', () => {
 		end
 		local look = navRow("b:look")
 		emit({ anyChanged = anyChanged, newKeys = newKeys,
-			marked = (look.Changed:IsShown() or look.Dot:IsShown()) and true or false })`,
+			marked = ((rawget(look, "Changed") and look.Changed:IsShown()) or (rawget(look, "Dot") and look.Dot:IsShown())) and true or false })`,
 	'PolestarDB = { settings = {}, optionsLayout = "grouped" }');
 	assert.equal(out.anyChanged, false);
 	assert.ok(out.newKeys.includes('b:look'), `a group with new settings is marked (${out.newKeys})`);

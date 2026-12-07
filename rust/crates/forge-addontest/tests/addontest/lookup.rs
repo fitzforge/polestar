@@ -1686,14 +1686,14 @@ fn options_the_lookup_tab_of_discovery_and_its_defaults() {
 			end
 		end
 		emit(out)
-		emit({ Polestar.Get("lookup.enabled"), Polestar.Get("lookup.tooltip"), Polestar.Get("lookup.altClick"), Polestar.Get("lookup.mounts") })
+		emit({ Polestar.Get("lookup.enabled"), Polestar.Get("lookup.tooltip"), Polestar.Get("lookup.altClick"), Polestar.Get("lookup.ctrlAltClick"), Polestar.Get("lookup.mounts") })
 	"#,
 		&Opts { files: &["Core/Core.xml", "Theme/Theme.xml", "Lookup/Lookup.xml", "../Polestar_Options/Lookup/Options.lua"], ..Default::default() },
 	));
 	let keys: Vec<Value> = arr(&controls).iter().map(|c| c["key"].clone()).collect();
-	assert_eq!(keys, ["lookup.enabled", "lookup.tooltip", "lookup.altClick", "lookup.mounts"]);
+	assert_eq!(keys, ["lookup.enabled", "lookup.tooltip", "lookup.altClick", "lookup.ctrlAltClick", "lookup.mounts"]);
 	assert!(arr(&controls).iter().all(|c| c["kind"] == "toggle" && truthy(&c["label"]) && truthy(&c["help"])));
-	assert_eq!(defaults, json!([true, true, true, true]));
+	assert_eq!(defaults, json!([true, true, true, false, true]));
 }
 
 // Mokii's report (#2943): Tirion Fordring has a spawn on Western Plaguelands' map from the Classic data (Era frame)
@@ -1712,4 +1712,20 @@ fn an_era_spawn_at_the_same_place_as_a_live_spawn_on_another_map_is_the_live_one
 		emit({ twin = twin.map, apart = apart.map, unplaced = unplaced.map })"#)
 	.remove(0);
 	assert_eq!(out, json!({ "twin": 9002, "apart": 9001, "unplaced": 9002 }));
+}
+
+// #5363 (Skyborne Druid 51, Alliance, 0.4.4.2): the Satchel of Potions' Lookup guide sent an Alliance character
+// to Orgrimmar for Changing Tastes, a Horde quest, because no source was available and the guide fell back to the
+// first guideable one. The fallback still takes a source the character can't use yet (a level, a prerequisite), but
+// never one of another faction, race or class.
+#[test]
+fn the_best_source_never_falls_back_to_another_faction_s_race_s_or_class_s_quest_5363() {
+	let out = run(r#"
+		local B = Polestar.Lookup.BestSource
+		local horde = { guideable = true, available = false, why = "faction" }
+		local race = { guideable = true, available = false, why = "race" }
+		local later = { guideable = true, available = false, why = "level" }
+		emit({ none = B({ horde, race }) == nil, later = B({ horde, later }) == later })"#)
+	.remove(0);
+	assert_eq!(out, json!({ "none": true, "later": true }));
 }
