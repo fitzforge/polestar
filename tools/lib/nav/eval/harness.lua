@@ -11,15 +11,38 @@
 -- queries.jsonl, one JSON object per line ([x, y, z] points in UnitPosition's frame, z null when unknown):
 --   {"type":"route","id":..,"map":0,"from":[x,y,z],"to":[x,y,z],"floors":[z,...]|null,"reach":yd|null,"profile":null|"Alliance"|"Horde","style":"fastest"|"balanced"|"roads","level":n|null,"danger":{"<uiMapID>":mult}|null}
 --   (floors: the start's from.floors, Path.Find's: a start without a height kept to the surfaces within 10 yd of one)
---   {"type":"many","id":..,"map":0,"from":[x,y,z],"targets":[[x,y,z],...],"reach":yd|null,"reverse":bool|null,"profile":..,"style":..}
+--   {"type":"many","id":..,"map":0,"from":[x,y,z],"targets":[[x,y,z],...],"reach":yd|null,"reverse":bool|null,"profile":..,"style":..,"keep":bool|null,"sync":bool|null}
 --   (reach: the goal's, for a route; the source's, for a batch: Path.lua's `reach`, the nearest surface on that point's
---   level within reach yards when no walk reaches its own floor; reverse: the batch's walks from the targets to from)
+--   level within reach yards when no walk reaches its own floor; reverse: the batch's walks from the targets to from;
+--   keep: the caches of the queries before stay, as the router's own budgets keep them, instead of being cleared;
+--   sync: through Path.FindManySync, in one go, instead of Path.FindMany's job)
+--   {"type":"audit","id":..,"map":0,"pts":[[x,y,z|null],...],"profile":..,"style":..,"keep":bool|null,"dirs":"in"|"out"|null}
+--   (where each point stands on the maps, and whether its floor joins its cluster's entrances walking in, out or both
+--   (null): nav eval --reach, reach.js; a direction not asked reads null)
 --   {"type":"surfaces","id":..,"map":0,"at":[x,y]}  (Path.SurfacesAt: {"n","format","surfaces":[{"z","marks","area","name"}]})
 --   {"type":"trailfloor","id":..,"map":0,"at":[x,y],"reach":4,"near":z|null}  (Path.TrailFloor: {"z","weight"}, null without a trail layer)
+--   {"type":"walkcheck","id":..,"map":0,"pts":[x1,y1,x2,y2,...]}  (steps between neighbouring places, or a place alone
+--   with x2 == x1 and y2 == y1: can the maps walk them? tools/lib/nav/walked-joins.js)
 -- out.jsonl: an init line ({"type":"init","files":n,"loadMs":..,"packedKB":..,"profiles":bool}), then one line per
 -- query:
 --   {"type":"route","id","ok","reason","cost","yards","ms","warmMs","kb","pts":[[x,y,z],...],"hubs","wet","zones","endZones","reached","goal"}
 --   {"type":"many","id","ok","reason","costs":[cost|false,...],"yards":[..]|null,"ms","kb","reached"}
+--   {"type":"walkcheck","id","r":[..],"na":[..],"nb":[..],"za":[..],"zb":[..]} per step: r 1 the maps walk straight from a surface at the
+--   start to the end (Path.Sight with walls passing: only walls, cliffs, floor changes, water and hostile towns block),
+--   2 not straight but a search (as either side walks) reaches the end within 3 x the step + 12 yd of walk (a
+--   detour, a drop or a jump), 0 neither,
+--   -1 no surface at the start or the end, -2 no data; na, nb the surfaces at the start and the end; za the start's
+--   surface the walk was tried from (the first one when none walks), zb the end's surface nearest it (false where
+--   there is none)
+--   {"type":"audit","id","pts":[..]} per point: {"why":"outside"|"offmesh"} when the router can't place it, else
+--   {"node":[x,y,z] the surface it stands on (Path.lua's pointNode: the cell's middle and the surface's height),
+--   "n" its surfaces (one with a height; every floor of its cell without), "inMoved"/"outMoved" true when every one of
+--   them reaches no entrance of its cluster walking in (a goal's tree) / out (a start's), so the router moves it to a
+--   node that does (settle: the goal rescue), "inDry"/"outDry" true when even that finds none; "inTo"/"inToZ" how
+--   far (yd, height and all / in height alone) the rescue moves the nearest of them walking in and "inAt" [x, y, z]
+--   the node it moves to (null when not moved); "marks" its surface's (Path.SurfacesAt: 1 water, 2 indoor), "area"
+--   its area's name, "zs" every surface's height of its cell, "zone" the point's zone (Path.ZoneAt: a uiMapID, null
+--   for none)}
 -- reached: [x, y, z] where a walk with a reach ended instead of its point's own floor (job.reached), else null.
 -- yards and hubs are the router's own (job.yards, job.hubs) when it returns them, null otherwise. A search runs
 -- through Path.Find / Path.FindMany with the frame pump driven here and no frame budget, from cleared caches: ms is
@@ -435,16 +458,26 @@ local function many(q)
 	-- so both ends' zones are exempt as on the arrow.
 	local danger = dangerOf(q.map, from, q.to and point(q.map, q.to) or from, q.level, q.danger)
 	errors = {}
-	if WARM ~= "warm" then
+	if WARM ~= "warm" and not q.keep then
 		Path.ClearCaches()
 		collectgarbage("collect")
 	end
 	local got
 	local start = clock()
-	Path.FindMany(q.map, from, targets, function(costs, reason, job)
-		got = { costs = costs, reason = reason, job = job, ms = clock() - start, kb = collectgarbage("count") }
-	end, opts(q.profile, q.style, danger), q.reverse == true)
-	drain()
+	if q.sync then
+		-- Path.FindManySync: the batch in one go, no job and so no Path.jobBudget (PathJobs.lua: a job stops at 1,000,000
+		-- expansions and leaves the places it has not priced unpriced, written below as false)
+		local ok, costs, reason, _, yards = pcall(Path.FindManySync, q.map, from, targets, opts(q.profile, q.style, danger), q.reverse == true)
+		if not ok then
+			costs, reason, yards = {}, "error: " .. tostring(costs), nil
+		end
+		got = { costs = costs, reason = reason, job = { yards = yards }, ms = clock() - start, kb = collectgarbage("count") }
+	else
+		Path.FindMany(q.map, from, targets, function(costs, reason, job)
+			got = { costs = costs, reason = reason, job = job, ms = clock() - start, kb = collectgarbage("count") }
+		end, opts(q.profile, q.style, danger), q.reverse == true)
+		drain()
+	end
 	local parts, yards = {}, "null"
 	local costs = got and got.costs or {}
 	for i = 1, n do
@@ -502,6 +535,208 @@ local function trailFloor(q)
 	return string.format('{"type":"trailfloor","id":%s,"z":%s,"weight":%s}', quote(q.id), num(z, "%.2f"), num(w, "%d"))
 end
 
+
+-- Players' walked steps against the maps (walkcheck above): the clusters each step touches are decoded first (Sight
+-- and SurfacesAt read decoded clusters only).
+local function walkcheck(q)
+	local map, P = q.map, q.pts
+	local rs, na, nb, za, zb = {}, {}, {}, {}, {}
+	local t, a, u, b = {}, {}, {}, {}
+	local function decode(x, y)
+		if Path.Prefetch(map, x, y) then drain() end
+	end
+	for i = 1, #P, 4 do
+		local x1, y1, x2, y2 = P[i], P[i + 1], P[i + 2], P[i + 3]
+		decode(x1, y1)
+		decode(x2, y2)
+		-- nil: a cluster not decoded yet (the map's part loading on its first use): decode and ask again
+		local n = Path.SurfacesAt(map, x1, y1, t, a)
+		if n == nil then
+			drain()
+			decode(x1, y1)
+			n = Path.SurfacesAt(map, x1, y1, t, a)
+		end
+		local m = Path.SurfacesAt(map, x2, y2, u, b)
+		if m == nil then
+			drain()
+			decode(x2, y2)
+			m = Path.SurfacesAt(map, x2, y2, u, b)
+		end
+		n, m = n or 0, m or 0
+		local r, from = -1, nil
+		if n > 0 and m > 0 then
+			from = t[1]
+			if x1 == x2 and y1 == y2 then
+				r = 1
+			else
+				r = 0
+				for s = 1, n do
+					decode(x1, y1)
+					decode(x2, y2)
+					local ok = Path.Sight(map, x1, y1, t[s], x2, y2, nil, nil, true)
+					if ok then
+						r, from = 1, t[s]
+						break
+					elseif ok == nil then
+						r = -2
+					end
+				end
+				if r ~= 1 then
+					-- a walk of at most 3 x the step + 12 yd, as either side walks (a town's ground is priced by profile)
+					local d = math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
+					for s = 1, n do
+						local to = nil
+						for q = 1, m do
+							if to == nil or math.abs(u[q] - t[s]) < math.abs(to - t[s]) then to = u[q] end
+						end
+						for _, side in ipairs({ "Alliance", "Horde" }) do
+							local ok, pts, cost, _, job = pcall(Path.FindSync, map, { map = map, x = x1, y = y1, z = t[s] }, { map = map, x = x2, y = y2, z = to }, opts(side, "balanced"))
+							local yards = ok and pts and cost and (type(job) == "table" and type(job.yards) == "number" and job.yards or cost)
+							if yards and yards <= 3 * d + 12 then
+								r, from = 2, t[s]
+								break
+							end
+						end
+						if r == 2 then break end
+					end
+				end
+			end
+		end
+		local near = false
+		if from then
+			for s = 1, m do
+				if near == false or math.abs(u[s] - from) < math.abs(near - from) then near = u[s] end
+			end
+		end
+		local k = #rs + 1
+		rs[k], na[k], nb[k] = r, n, m
+		za[k], zb[k] = from and num(from, "%.2f") or "false", near and num(near, "%.2f") or "false"
+	end
+	return string.format('{"type":"walkcheck","id":%s,"r":[%s],"na":[%s],"nb":[%s],"za":[%s],"zb":[%s]}', quote(q.id), table.concat(rs, ","),
+		table.concat(na, ","), table.concat(nb, ","), table.concat(za, ","), table.concat(zb, ","))
+end
+
+-- The router's own locals an audit reads (Path.lua's pointNode, surfaces, weights and connect), found by name among
+-- the upvalues of the closures Path.FindManySync and Path.FindSync reach.
+local internals
+local function internal()
+	if internals then
+		return internals
+	end
+	local want = { connect = true, pointNode = true, surfaces = true, weights = true }
+	internals = {}
+	local seen, queue, i = {}, { Path.FindManySync, Path.FindSync }, 1
+	while queue[i] do
+		local f = queue[i]
+		i = i + 1
+		if not seen[f] then
+			seen[f] = true
+			local j = 1
+			while true do
+				local name, v = debug.getupvalue(f, j)
+				if not name then
+					break
+				end
+				if type(v) == "function" then
+					if want[name] and not internals[name] then
+						internals[name] = v
+					end
+					queue[#queue + 1] = v
+				end
+				j = j + 1
+			end
+		end
+	end
+	for name in pairs(want) do
+		assert(internals[name], "audit: the router has no local " .. name)
+	end
+	return internals
+end
+
+-- Where each point stands on the maps and whether its floor joins its cluster's entrances (audit above). A floor
+-- whose tree reaches no entrance is one the router moves the point off (settle): a walk "found" to it ends elsewhere.
+local function audit(q)
+	local I = internal()
+	local G = ns.PathGrid
+	errors = {}
+	if WARM ~= "warm" and not q.keep then
+		Path.ClearCaches()
+		collectgarbage("collect")
+	end
+	local map = q.map
+	local st = G.State(map)
+	local rows = {}
+	local t, a = {}, {}
+	local n = q.pts.n or #q.pts
+	for i = 1, n do
+		local p = point(map, q.pts[i])
+		local m = st and Path.SurfacesAt(map, p.x, p.y, t, a)
+		if st and m == nil then
+			drain()
+			m = Path.SurfacesAt(map, p.x, p.y, t, a)
+		end
+		local k, node, why
+		if st then
+			k, node, why = I.pointNode(st, p)
+		end
+		if not node then
+			rows[i] = string.format('{"why":%s}', quote(why or "nodata"))
+		else
+			local mult = I.weights(st, q.profile, q.style, nil)
+			local swim = st.swim
+			local C = st.C
+			local function xyz(n)
+				local c = G.cellOf(st, k, n)
+				return st.x0 + (math.floor(k / st.ny) * C + math.floor(c / C) + 0.5) * st.cs, st.y0 + ((k % st.ny) * C + c % C + 0.5) * st.cs, G.zOf(G.grid(st, k), n)
+			end
+			local x, y, z = xyz(node)
+			local nodes = I.surfaces(st, k, node, p.z, nil)
+			local inMoved, outMoved, inDry, outDry = true, true, true, true
+			local wantIn, wantOut = q.dirs ~= "out", q.dirs ~= "in"
+			-- inTo, inToZ: how far (yd, height and all; height alone) the rescue moves the nearest of them walking in
+			local inTo, inToZ, inAt
+			for _, s in ipairs(nodes) do
+				local _, edges, e
+				if wantIn then
+					_, edges, _, _, e = I.connect(st, swim, mult, k, s, true, p.z)
+					if e.node == e.asked then
+						inMoved = false
+					elseif next(edges) ~= nil then
+						local ax, ay, az = xyz(e.asked)
+						local bx, by, bz = xyz(e.node)
+						local d = math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2 + (az - bz) ^ 2)
+						if not inTo or d < inTo then inTo, inToZ, inAt = d, math.abs(az - bz), string.format("[%s,%s,%s]", num(bx, "%.1f"), num(by, "%.1f"), num(bz, "%.2f")) end
+					end
+					if next(edges) ~= nil then inDry = false end
+				end
+				if wantOut then
+					_, edges, _, _, e = I.connect(st, swim, mult, k, s, nil, p.z)
+					if e.node == e.asked then outMoved = false end
+					if next(edges) ~= nil then outDry = false end
+				end
+			end
+			local function flag(b, want)
+				return want and tostring(b) or "null"
+			end
+			-- The node's own surface among its cell's (SurfacesAt at the node's middle): marks and area.
+			m = Path.SurfacesAt(map, x, y, t, a) or 0
+			local marks, area, zs = 0, nil, {}
+			for s = 1, m do
+				zs[s] = num(t[s], "%.1f")
+				if math.abs(t[s] - z) < 0.05 then
+					marks, area = t[-s] or 0, Path.AreaName and Path.AreaName(map, a[s] or 0)
+				end
+			end
+			local zone = zoned(map) and Path.ZoneAt(map, p.x, p.y) or nil
+			rows[i] = string.format('{"node":[%s,%s,%s],"n":%d,"inMoved":%s,"outMoved":%s,"inDry":%s,"outDry":%s,"inTo":%s,"inToZ":%s,"inAt":%s,"marks":%d,"area":%s,"zs":[%s],"zone":%s}',
+				num(x, "%.1f"), num(y, "%.1f"), num(z, "%.2f"), #nodes, flag(inMoved, wantIn), flag(outMoved, wantOut), flag(inDry, wantIn), flag(outDry, wantOut),
+				inMoved and wantIn and inTo and num(inTo, "%.1f") or "null", inMoved and wantIn and inTo and num(inToZ, "%.1f") or "null", inMoved and wantIn and inAt or "null", marks, quote(area), table.concat(zs, ","), zone and num(zone, "%d") or "null")
+		end
+	end
+	local reason = #errors > 0 and quote("error: " .. table.concat(errors, "; ")) or "null"
+	return string.format('{"type":"audit","id":%s,"reason":%s,"pts":[%s]}', quote(q.id), reason, table.concat(rows, ","))
+end
+
 local out = assert(io.open(OUT, "w"))
 out:write(string.format('{"type":"init","files":%d,"loadMs":%.0f,"packedKB":%.0f,"profiles":%s}\n', nfiles, loadMs, packedKB, tostring(profiles)))
 out:flush()
@@ -517,6 +752,10 @@ for line in io.lines(QUERIES) do
 			text = surfaces(q)
 		elseif q.type == "trailfloor" then
 			text = trailFloor(q)
+		elseif q.type == "walkcheck" then
+			text = walkcheck(q)
+		elseif q.type == "audit" then
+			text = audit(q)
 		else
 			text = string.format('{"type":"error","id":%s,"reason":%s}', quote(q.id), quote("unknown query type " .. tostring(q.type)))
 		end

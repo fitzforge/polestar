@@ -143,6 +143,20 @@ end
 
 /// The real addon: a `class` of `race` (`faction`) at `level`, in the world's maps; `script` runs after login.
 pub fn run(faction: &str, race: &str, class: &str, level: u32, script: &str) -> Option<Value> {
+	run_with(faction, race, class, level, script, false)
+}
+
+/// As [`run`], with the shipped walking maps (addon/Polestar_Nav and its continent parts, loaded on demand as the client
+/// loads them): the planner prices each walk into the target by the engine's measure, as in the game.
+fn run_walking(faction: &str, race: &str, class: &str, level: u32, script: &str) -> Option<Value> {
+	if !forge_addontest::run::addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
+		return None;
+	}
+	run_with(faction, race, class, level, script, true)
+}
+
+fn run_with(faction: &str, race: &str, class: &str, level: u32, script: &str, walking: bool) -> Option<Value> {
 	let maps = maps()?;
 	let raceid = match race {
 		"Human" => 1,
@@ -151,15 +165,69 @@ pub fn run(faction: &str, race: &str, class: &str, level: u32, script: &str) -> 
 		"Tauren" => 6,
 		other => panic!("no race id for {other}"),
 	};
-	let before = format!(
+	let mut before = format!(
 		"local w = stub.world\n{maps}w.race, w.raceName, w.raceID, w.faction = \"{race}\", \"{race}\", {raceid}, \"{faction}\"\nw.class, w.className = \"{}\", \"{}\"\nw.level = {level}\nw.moveTo(1411, 51, 41)\n",
 		class.to_uppercase(),
 		class
 	);
-	let script = format!("stub.login()\nstub.fire(\"QUEST_LOG_UPDATE\")\n{HELPERS}\n{script}");
+	let mut stubs = vec!["stub_world.lua"];
+	if walking {
+		let files = forge_addontest::run::toc_files("Polestar_Nav").expect("Polestar_Nav");
+		let list = files.iter().map(|p| forge_addontest::lua_string(&p.to_string_lossy())).collect::<Vec<_>>().join(", ");
+		// The packed maps' client build; UnitPosition from the live map frame, as nav-e2e.rs has it.
+		before.push_str(&format!(
+			r#"stub.clientBuild = "70532"
+stub.packs.Polestar_Nav = {{ {list} }}
+function UnitPosition(unit)
+	if unit ~= "player" or not w.map or w.inInstance then return nil end
+	local c, pos = C_Map.GetWorldPosFromMapPos(w.map, CreateVector2D(w.x / 100, w.y / 100))
+	if not c then return nil end
+	return pos.x, pos.y, w.z, c
+end
+"#
+		));
+		stubs.extend(["stub_encoding.lua", "stub_packs.lua"]);
+	}
+	let script = format!("stub.login()\nstub.fire(\"QUEST_LOG_UPDATE\")\n{HELPERS}\n{}\n{script}", if walking { WALKING } else { "" });
 	let addons = vec![Addon::name("Polestar"), Addon::files("Polestar_Guides", &["MapFrames.lua"])];
-	Some(emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons, script, ..Default::default() }).remove(0))
+	Some(emitted(&RunAddon { stubs, before, addons, script, ..Default::default() }).remove(0))
 }
+
+/// Lua helpers for [`run_walking`]: `walked(spec)` is `trial(spec)` once the engine's measures of the walks into the
+/// target are in (frames run, the plan made again), with spec.f (the target's map frame) and spec.z (its height);
+/// `resident(to)` plans a walk at `to` first, so its continent's walking maps are loaded, as they are for a player who
+/// has been there this session (Polestar measures walks only on loaded maps).
+const WALKING: &str = r#"
+function frames(n) for _ = 1, n do stub.advance(0.05) end end
+-- A world point { map, c, wx, wy[, z] } -> { map, x, y } on the client's frame of that map, and its height.
+function goal(t)
+	local x, y = Polestar.Compat.WorldToMap(t[2], t[3], t[4], t[1])
+	return { t[1], x, y }, t[5]
+end
+function resident(to)
+	w.spells, w.items[17031] = {}, nil
+	w.moveTo(to[1], to[2], to[3])
+	N.SetTarget(to[1], to[2], to[3], "Here")
+	frames(40)
+end
+function walked(spec)
+	w.spells = {}
+	for _, id in ipairs(spec.spells or {}) do w.spells[id] = true end
+	w.items[17031] = (spec.runes or 0) > 0 and spec.runes or nil
+	flights(spec.flights or "all")
+	w.moveTo(spec.from[1], spec.from[2], spec.from[3])
+	N.SetTarget(spec.to[1], spec.to[2], spec.to[3], "Target", spec.f, nil, spec.z)
+	N.travel.Replan()
+	frames(200)
+	N.travel.Replan()
+	frames(20)
+	local legs, ci = N.GetRoute()
+	local out = {}
+	for i = ci or 1, legs and #legs or 0 do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label end
+	local first = legs and legs[ci or 1]
+	return { legs = out, first = out[1] or false, seconds = first and math.floor(first.seconds + first.rest + 0.5) or nil }
+end
+"#;
 
 fn horde_mage(level: u32, script: &str) -> Option<Value> {
 	run("Horde", "Orc", "Mage", level, script)
@@ -618,6 +686,131 @@ fn case_6_a_shaman_casts_astral_recall_to_the_bind_point_when_the_hearthstone_is
 	assert!(out["stoneReady"]["first"].as_str().unwrap().starts_with("hearth"), "both ready, the Hearthstone is used first: {out}");
 	assert!(!out["noSpell"]["legs"].as_array().unwrap().iter().any(|l| l.as_str().unwrap().starts_with("teleport")), "{out}");
 	assert!(!out["nearBind"]["legs"].as_array().unwrap().iter().any(|l| l.as_str().unwrap().starts_with("teleport")), "{out}");
+}
+
+/// #4992: a Mage's city teleports with the shipped walking maps, from far away to people across each city, the target's
+/// continent's maps loaded (as after any stop there this session: Polestar measures the walks into a target only on
+/// loaded maps). `froms` = Lua { name = { at = { map, x, y }, flights = "all"|"none" }, ... }; `targets` = Lua
+/// { name = { map, c, wx, wy, z, the city whose teleport the route casts first }, ... }. Every route casts that
+/// teleport first and never rides `never`; one into Stormwind goes on up the Wizard's Sanctum's portal, from the
+/// chamber the spell lands in.
+fn city_casts(faction: &str, race: &str, froms: &str, targets: &str, never: &[&str]) {
+	let book = lua_list(&mage_book(faction, 50));
+	let Some(out) = run_walking(
+		faction,
+		race,
+		"Mage",
+		50,
+		&format!(
+			r#"
+		local book, r = {book}, {{}}
+		local targets = {targets}
+		for _, t in pairs(targets) do resident(goal(t)) end
+		for fname, f in pairs({froms}) do
+			for tname, t in pairs(targets) do
+				local to, z = goal(t)
+				local got = walked{{ from = f.at, to = to, z = z, spells = book, runes = 1, flights = f.flights }}
+				got.city = t[6]
+				r[fname .. ">" .. tname] = got
+			end
+		end
+		emit(r)"#
+		),
+	) else {
+		return;
+	};
+	for (k, t) in out.as_object().expect("trials") {
+		let city = t["city"].as_str().unwrap();
+		let legs: Vec<&str> = list(&t["legs"]).iter().map(|l| l.as_str().unwrap()).collect();
+		assert_eq!(t["first"], format!("teleport|Cast Teleport: {city}"), "{k}: {t}");
+		for kind in never {
+			assert!(!legs.iter().any(|l| l.starts_with(&format!("{kind}|"))), "{k}: no {kind} leg: {t}");
+		}
+		if city == "Stormwind" {
+			assert!(legs.contains(&"portal|Take the portal to Wizard's Sanctum tower"), "{k}: up out of the chamber: {t}");
+		}
+	}
+}
+
+// The report: from Kalimdor to Stormwind, Teleport: Darnassus and two boats instead of Teleport: Stormwind. Its
+// landing lies in the Wizard's Sanctum's chamber (z 29.6), which no walking map has: planned without its height, as the
+// street above, the walking maps refused every walk from it, so the planner flew from Ironforge, took the boat, or
+// found no route at all. Ironforge's landing, in the Hall of Mysteries, was refused as a start the maps do not bear out.
+#[test]
+fn case_7_an_alliance_mage_casts_teleport_stormwind_or_ironforge_to_people_across_the_city_with_the_walking_maps() {
+	city_casts(
+		"Alliance",
+		"Human",
+		r#"{ auberdine = { at = { 1439, 37, 44 }, flights = "all" }, darnassus = { at = { 1457, 40, 50 }, flights = "none" } }"#,
+		r#"{
+			flightMaster = { 1453, 0, -8835.8, 490.1, 109.7, "Stormwind" }, shaw = { 1453, 0, -8815.3, 362.3, 109.6, "Stormwind" },
+			keep = { 1453, 0, -8552.6, 729.5, 108.8, "Stormwind" }, tradeDistrict = { 1453, 0, -8773.7, 709.9, 99.6, "Stormwind" },
+			bink = { 1455, 0, -4613, -929, 501.2, "Ironforge" }, gryth = { 1455, 0, -4821.1, -1152.4, 502.3, "Ironforge" },
+		}"#,
+		&["boat", "fly", "tram"],
+	);
+}
+
+// Teleport: Orgrimmar's landing (the server's spot, 16 yd over the ground the walking maps have there) was refused as a
+// start the maps do not bear out, so a Horde Mage flew in from Thunder Bluff, or found no route without flight paths.
+// The Undercity's and Thunder Bluff's stay as they were.
+#[test]
+fn case_7_a_horde_mage_casts_teleport_orgrimmar_undercity_or_thunder_bluff_to_people_across_the_city_with_the_walking_maps() {
+	city_casts(
+		"Horde",
+		"Orc",
+		r#"{ crossroads = { at = { 1413, 51, 30 }, flights = "none" }, gromgol = { at = { 1434, 32, 29 }, flights = "all" } }"#,
+		r#"{
+			doras = { 1454, 1, 1676.3, -4313.4, 61.7, "Orgrimmar" }, thrall = { 1454, 1, 1920.1, -4125.7, 43, "Orgrimmar" },
+			garrett = { 1458, 0, 1567.1, 266.3, -43, "Undercity" }, tal = { 1456, 1, -1196.7, 26.1, 177, "Thunder Bluff" },
+		}"#,
+		&["fly", "zeppelin"],
+	);
+}
+
+// After the cast the player stands in the chamber, where the game gives no height and no subzone tells it apart from
+// the Sanctum's floors above: the teleport's own landing places them there (Travel.place), so the arrow sends them
+// to the portal up, and the portal's ride is over only once it has taken them up (#4992).
+#[test]
+fn case_7_after_teleport_stormwind_the_arrow_takes_the_portal_up_out_of_the_chamber() {
+	let book = lua_list(&mage_book("Alliance", 50));
+	let Some(out) = run_walking(
+		"Alliance",
+		"Human",
+		"Mage",
+		50,
+		&format!(
+			r#"
+		local r = {{}}
+		local T, C = N.travel, Polestar.Compat
+		local to, z = goal{{ 1453, 0, -8835.8, 490.1, 109.7 }}
+		resident(to)
+		r.planned = walked{{ from = {{ 1439, 37, 44 }}, to = to, z = z, spells = {book}, runes = 1 }}
+		-- Stand at a world point; a second of the arrow's samples there.
+		local function at(c, wx, wy, map)
+			local x, y = C.WorldToMap(c, wx, wy, map)
+			w.moveTo(map, x, y)
+			for _ = 1, 20 do N.Sample(); stub.advance(0.05) end
+			local legs, ci = N.GetRoute()
+			local leg = legs and legs[ci]
+			return {{ place = T.place or false, leg = leg and (leg.kind .. "|" .. leg.label) or false }}
+		end
+		-- The loading screen, then the spell's spot.
+		frames(40)
+		r.landed = at(0, -9003.5, 870, 1453)
+		r.portal = at(0, -9023.3, 892.4, 1453)
+		r.up = at(0, -9014.9, 873.3, 1453)
+		emit(r)"#
+		),
+	) else {
+		return;
+	};
+	assert_eq!(out["planned"]["first"], "teleport|Cast Teleport: Stormwind", "{out}");
+	assert_eq!(out["landed"]["place"], "wizards-sanctum-chamber", "the landing is in the chamber: {out}");
+	assert!(out["landed"]["leg"].as_str().unwrap().starts_with("walk|"), "to the portal: {out}");
+	assert_eq!(out["portal"]["leg"], "portal|Take the portal to Wizard's Sanctum tower", "{out}");
+	assert_eq!(out["up"]["place"], false, "out of the chamber: {out}");
+	assert!(out["up"]["leg"].as_str().unwrap().starts_with("walk|"), "walking on from the tower's top: {out}");
 }
 
 /// The real addon with a shipped faction route loaded (addon/Polestar_Guides_<faction>) and a Mage in it.
