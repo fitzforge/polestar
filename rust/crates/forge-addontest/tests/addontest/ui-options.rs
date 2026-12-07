@@ -712,7 +712,7 @@ fn the_sidebar_page_list_never_reaches_the_version_line_it_scrolls_the_selected_
 			for _, b in ipairs(F.navButtons) do
 				if b:IsShown() then
 					if b:GetParent() ~= sf.Child then clipped = false end
-					if b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
+					if rawget(b, "Bar") and b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
 				end
 			end
 			return { floor = floor, foot = math.min(statusTop, chipTop), overflow = content > view, clipped = clipped,
@@ -1451,6 +1451,29 @@ fn search_for_ping_finds_ping_what_they_target_and_the_two_ping_bindings_first_a
 	let mut keys: Vec<String> = ids("keybind ping").into_iter().take(2).collect();
 	keys.sort();
 	assert_eq!(keys, ["Step button and ping", "Target and ping"], "\"keybind ping\": the two bindings lead: {:?}", ids("keybind ping"));
+}
+
+// The quest automation switches are "Auto-accept guide quests" and "Auto turn-in guide quests", as in Quick settings (#4858):
+// "accept", "turn in" and "auto" still find them, and so do their old names, "Accept guide quests" and "Turn in
+// guide quests".
+#[test]
+fn search_finds_auto_accept_quests_and_auto_turn_in_quests_by_their_words_and_their_old_names() {
+	let out = run_mods(
+		"",
+		r#"
+		local out = {}
+		for _, q in ipairs({ "accept", "turn in", "auto", "auto-accept", "auto turn-in", "accept guide quests", "turn in guide quests" }) do
+			out[q] = { top = top(q).key, keys = keys(q) }
+		end
+		emit(out)"#,
+	);
+	assert_eq!(out["accept"]["top"], "behavior.autoAccept", "{}", out["accept"]);
+	// "turn" is a filler word and "turn in" also names the arrow's turn and the turn-in markers, so it is found, not first.
+	assert!(includes(&out["turn in"]["keys"], "behavior.autoTurnin"), "{}", out["turn in"]);
+	assert!(includes(&out["auto"]["keys"], "behavior.autoAccept") && includes(&out["auto"]["keys"], "behavior.autoTurnin"), "{}", out["auto"]);
+	for (q, key) in [("auto-accept", "behavior.autoAccept"), ("auto turn-in", "behavior.autoTurnin"), ("accept guide quests", "behavior.autoAccept"), ("turn in guide quests", "behavior.autoTurnin")] {
+		assert_eq!(out[q]["top"], key, "{q}: {}", out[q]);
+	}
 }
 
 // #4274 and #4786: the searches players type find the shopping list's button ("mats", "materials", "shopping") and
@@ -2495,7 +2518,7 @@ fn new_settings_put_a_ring_on_their_row_and_one_on_their_page_until_opened_gone_
 		end
 		local function mark()
 			local b = navRow("Fake pins")
-			if not b.Changed:IsShown() then return false end
+			if not (rawget(b, "Changed") and b.Changed:IsShown()) then return false end
 			return tostring(b.Changed:GetTexture()):match("ring$") and "ring" or "dot"
 		end
 		local before = mark()
@@ -2536,7 +2559,7 @@ fn a_page_s_changed_dot_shows_a_setting_off_its_default_under_a_section_that_is_
 		r#"
 		local function dot()
 			for _, b in ipairs(PolestarOptions.navButtons) do
-				if b:IsShown() and b.Label:GetText() == "Fake pins" then return b.Changed:IsShown() end
+				if b:IsShown() and b.Label:GetText() == "Fake pins" then return rawget(b, "Changed") ~= nil and b.Changed:IsShown() end
 			end
 			return "no row"
 		end

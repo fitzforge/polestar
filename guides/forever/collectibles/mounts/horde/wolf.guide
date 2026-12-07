@@ -14,8 +14,15 @@ zone Orgrimmar
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first wolf is free
+# through two quests: Kildar's Learning to Ride (97194, learn Riding), handed in
+# to Ogunaro Wolfrunner, then Ogunaro Wolfrunner's Your First Riding Wolf
+# (96994: talk to each wolf on show, pick one as the reward). Players'
+# recordings to 2026-11-19: 11 people took Learning to Ride and 11 Your First
+# Riding Wolf, all Orcs; no race's trainer or vendor offered its quests to 11
+# people of other races at 40 or more. Every race's mount quests close each
+# other: one free first mount per character.
+# ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Wolf Riding (825;
 # MountCapability), which SkillLineAbility gives only Orcs with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -27,10 +34,22 @@ zone Orgrimmar
 
 step Learn to ride
   zone Orgrimmar
-  tip Kildar and Ogunaro Wolfrunner's kennel are in Orgrimmar's Valley of Honor. At 40 Kildar teaches Riding to Orcs for 100g (10% less at Honored with Orgrimmar), and it comes with a wolf. Other races learn Riding, with their own first mount, at their own race's riding trainer.
+  tip Kildar and Ogunaro Wolfrunner's kennel are in Orgrimmar's Valley of Honor. At 40 Kildar teaches Riding to Orcs for 100g (10% less at Honored with Orgrimmar). Take Kildar's quest, Learning to Ride, as you train: it sends you to Ogunaro Wolfrunner for your free first wolf. Other races learn Riding, and get their own free first mount, at their own race's riding trainer.
   level 40
+  accept 97194 only Orc               -- Kildar: Learning to Ride
   train 4752 only Orc                 -- Kildar, riding trainer
   skill Riding 75
+
+step Your free wolf
+  only Orc
+  tip Ogunaro Wolfrunner takes Learning to Ride and offers Your First Riding Wolf: talk to each wolf at the kennel, then go back to Ogunaro Wolfrunner and pick the one you like as your reward. It's one free mount per character.
+  turnin 97194                        -- Ogunaro Wolfrunner
+  accept 96994                        -- Ogunaro Wolfrunner: Your First Riding Wolf
+  talk 267299 quest 96994.1           -- Brown Riding Wolf
+  talk 267300 quest 96994.2           -- Dire Riding Wolf
+  talk 267301 quest 96994.3           -- Timber Riding Wolf
+  talk 267302 quest 96994.4           -- Black Riding Wolf
+  turnin 96994                        -- pick your wolf
 
 step Wolf Riding for other races
   only Tauren,Troll,Undead,Skyborne
@@ -40,7 +59,7 @@ step Wolf Riding for other races
   train 4752                          -- Kildar, Wolf Riding
 
 step Pick a colour
-  tip Ogunaro Wolfrunner sells the other colours (20g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first wolf is free through the quest above. Ogunaro Wolfrunner sells the other colours (20g each in the Forever client): buy any you want, or none.
   vendor 3362                         -- Ogunaro Wolfrunner
   buy 1132 npc 3362 optional          -- Horn of the Timber Wolf, 20g
   buy 5665 npc 3362 optional          -- Horn of the Dire Wolf, 20g
