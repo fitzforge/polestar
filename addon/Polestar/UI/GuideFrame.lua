@@ -4308,6 +4308,9 @@ GF.Part(function(GF)
 		-- Along the way: goals of along steps the route has passed. Shown only
 		-- while one is open (fillAlong).
 		along = CreateFrame("Frame", nil, body)
+		-- Its rows by name on it, for a skin's or a layout's hooks (Theme.GuideParts().along.Rows), as
+		-- While you're here's (here.Rows) and the steps before's (last.Rows) are.
+		along.Rows = alongRows
 		along.Rule = W.Divider(along)
 		along.Rule:SetPoint("TOPLEFT", along, "TOPLEFT", PAD, 0)
 		along.Rule:SetPoint("TOPRIGHT", along, "TOPRIGHT", -PAD, 0)
