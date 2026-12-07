@@ -620,7 +620,6 @@ ns.UI.GuideFrame.Part(function(GF)
 				or string.format(L["On the way to %s (%s)."], n.name or "", n.label or ""))
 			placeLink(banner.Jump, L["Back to the guide"], 0, -4)
 			banner.Close:Hide()
-			banner.Close:Show()
 		elseif kind == "outlevel" then
 			banner.Icon:SetTexture(Theme.Media("icon-level"))
 			-- Finished quests the route hands in before the guide the jump goes to
