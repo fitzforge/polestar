@@ -365,7 +365,7 @@ test('every check next requires reports for a merge group, from a workflow that 
 	const mq = workflow('merge-queue.yml');
 	assert.match(mq, /^on:\n {2}merge_group:\n\n/m, 'merge-queue.yml starts on merge groups only');
 	assert.doesNotMatch(mq, /actions\/checkout|uses:/, 'merge-queue.yml runs no code from the repository');
-	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push' && github\.ref != 'refs\/heads\/next'$/m, 'the release builds run on pushes to main and tags only: not for merge groups, nor on next, where each merge waited hours for a macOS runner');
+	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push' && \(github\.ref == 'refs\/heads\/main' \|\| startsWith\(github\.ref, 'refs\/tags\/'\)\)$/m, 'the release builds run on pushes to main and tags only: not for merge groups, nor on next, where each merge waited hours for a macOS runner, nor on a batch pre-test');
 });
 
 // A guide edited without `forge i18n guides sync` leaves stale translations; on the public data a text can read
@@ -461,7 +461,7 @@ test("forge's cache key: every rust/ file but forge-addontest's own tests, from 
 // saves no Rust cache.
 test("forge.yml: a push to next's jobs on the polestar-next runners, everything else on GitHub's", () => {
 	const text = workflow('forge.yml');
-	const NEXT = "${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('[\"self-hosted\", \"polestar-next\"]') || 'ubuntu-latest' }}";
+	const NEXT = "${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('[\"self-hosted\", \"polestar-next\"]') || 'ubuntu-latest' }}";
 	for (const name of ['lane', 'rust', 'addontest', 'check', 'msrv', 'wasm']) assert.match(jobOf(text, name), new RegExp(`^ {4}runs-on: ${NEXT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'), `${name} on polestar-next for next's pushes`);
 	assert.match(jobOf(text, 'addontest-bin'), /^ {4}runs-on: ubuntu-latest$/m, "the addon tests' build on GitHub's runners");
 	for (const name of ['rust', 'msrv', 'wasm']) {
@@ -471,4 +471,16 @@ test("forge.yml: a push to next's jobs on the polestar-next runners, everything 
 		assert.match(job, /- uses: Swatinem\/rust-cache@[^\n]*\n {8}with:\n(?: {10}.*\n)*? {10}save-if: \$\{\{ runner\.environment == 'github-hosted' \}\}\n/, `${name}: no Rust cache saved from the self-hosted runner`);
 	}
 	assert.match(jobOf(text, 'msrv'), /if \[ "\$RUNNER_ENVIRONMENT" = self-hosted \]; then rustup run "\$rv" rustc --version; else rustup toolchain install/, 'MSRV: the self-hosted runner only checks the toolchain is there');
+});
+
+// The merge train's batch pre-test: a batch merged onto next and pushed as train/<head>-<time> runs ci.yml and forge.yml
+// as a push to next does (forge.yml's jobs on the polestar-next runners), but builds no release and saves no cache: its
+// caches would only crowd out next's.
+test('a batch pre-test (train/**) runs CI and Forge as a push to next, with no release build and no cache saved', () => {
+	for (const f of ['ci.yml', 'forge.yml']) {
+		const text = workflow(f);
+		assert.match(text, /^ {2}push:\n {4}branches: \[main, next, "train\/\*\*"\]$/m, `${f}: pushes to train/** start it`);
+		for (const m of text.matchAll(/- uses: Swatinem\/rust-cache@[^\n]*\n {8}with:\n((?: {10}.*\n)*)/g)) assert.match(m[1], /save-if: \$\{\{ (?:!startsWith\(github\.ref, 'refs\/heads\/train\/'\)|runner\.environment == 'github-hosted') \}\}/, `${f}: a Rust cache saved from a train/ push`);
+		for (const m of text.matchAll(/^ {8}if: (.*)\n {8}uses: actions\/cache\/save@/gm)) assert.match(m[1], /!startsWith\(github\.ref, 'refs\/heads\/train\/'\)/, `${f}: a cache saved from a train/ push: ${m[1]}`);
+	}
 });
