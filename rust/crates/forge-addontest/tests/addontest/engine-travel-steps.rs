@@ -242,8 +242,12 @@ Polestar.RegisterGuide({ id = "test/away", pack = "test", title = "Felwood", min
 } })
 "#;
 	let back = r#"{ title = "Everlook", goals = { { t = "accept", quest = 9002, title = "B", npc = 11118, map = 1452, x = 61.36, y = 38.83 } } },"#;
+	// The flight paths are the character's from before login (saved): the only guide registered starts at login, and
+	// known() after it found step 1 led as travel to a landing Polestar took as missing (no flight map seen, Felwood
+	// never explored, #5044); learning its flight path then passed the step, as it should in play.
+	let saved = "PolestarCharDB = { flags = { taxi = { [26] = true, [27] = true, [49] = true, [52] = true, [64] = true, [65] = true }, taxiSeen = { [0] = true, [1] = true } } }";
 	let keep = |later: &str| {
-		run(NIGHTHAVEN, "w.bind(\"Everlook\")\nw.addItem(6948, 1)", &away.replace("BACK", later), "known(26, 27, 49, 52, 64, 65)\nE.SetGuide(\"test/away\"); stub.advance(1)\nemit(look())").unwrap()
+		run(NIGHTHAVEN, &format!("w.bind(\"Everlook\")\nw.addItem(6948, 1)\n{saved}"), &away.replace("BACK", later), "E.SetGuide(\"test/away\"); stub.advance(1)\nemit(look())").unwrap()
 	};
 	let (with, without) = (keep(back), keep(""));
 	assert_eq!(json!([with["map"], with["keep"]]), json!([1448, true]), "{with}");
