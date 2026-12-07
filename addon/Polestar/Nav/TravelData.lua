@@ -1357,6 +1357,7 @@ N.RegisterCrossings({
 		{ id = "westfall--stranglethorn-vale-river", a = { map = 1436, c = 0, wx = -11199, wy = 462, r = 30 }, b = { map = 1434, c = 0, wx = -11204.9, wy = 430.3, r = 30 } },
 		{ id = "alterac-mountains--silverpine-forest-lake", a = { map = 1416, c = 0, wx = 699, wy = -0.9, r = 30 }, b = { map = 1421, c = 0, wx = 648.9, wy = 53, r = 30 } },
 		{ id = "mulgore--stonetalon-mountains-north-pass", a = { map = 1412, c = 1, wx = -403.1, wy = -88.8, r = 30 }, b = { map = 1442, c = 1, wx = -357.2, wy = -134.9, r = 30 } },
+		{ id = "swamp-of-sorrows--blasted-lands-misty-reed-strand", a = { map = 1435, c = 0, wx = -10894.6, wy = -3700.1, r = 30 }, b = { map = 1419, c = 0, wx = -10894.5, wy = -3639.9, r = 30 } },
 	},
 	-- zone a, zone b, one way (1: a -> b only)
 	open = {

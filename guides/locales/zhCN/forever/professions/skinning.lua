@@ -14,60 +14,60 @@ return {
 
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
-	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags; every corpse needs it."] = "",
+	["Buy a {item:7005}"] = "购买{item:7005}",
+	["A tool: it stays in your bags; every corpse needs it."] = "剥皮需要随身带着小刀，放在背包里即可。",
 
 	-- Step 3: Skin beasts of level 1-10 until 50
-	["Skin beasts of level 1-10 until 50"] = "",
-	["Starting-area beasts give points all the way to 75."] = "",
+	["Skin beasts of level 1-10 until 50"] = "给 1-10 级野兽剥皮 至 50",
+	["Starting-area beasts give points all the way to 75."] = "给出生区域的野兽剥皮，技能可以练到 75 点。",
 
 	-- Step 4: Train Journeyman Skinning
 	-- {skill:393} Skinning
-	["Train Journeyman {skill:393}"] = "",
+	["Train Journeyman {skill:393}"] = "学习中级{skill:393}",
 	["Needs skill 50; starting-area trainers stop at 75."] = "需要技能达到 50。新手区的训练师只教到 75。",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
-	["Skin beasts of level 1-15 until 75"] = "",
+	["Skin beasts of level 1-15 until 75"] = "给 1-15 级野兽剥皮 至 75",
 
 	-- Step 6: Skin beasts of level 1-17 until 100
-	["Skin beasts of level 1-17 until 100"] = "",
-	["Higher beasts become skinnable as the skill rises."] = "",
+	["Skin beasts of level 1-17 until 100"] = "给 1-17 级野兽剥皮 至 100",
+	["Higher beasts become skinnable as the skill rises."] = "技能提高后，就能给等级更高的野兽剥皮。",
 
 	-- Step 7: Skin beasts of level 10-20 until 125
-	["Skin beasts of level 10-20 until 125"] = "",
+	["Skin beasts of level 10-20 until 125"] = "给 10-20 级野兽剥皮 至 125",
 
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
+	["Train Expert {skill:393}"] = "学习高级{skill:393}",
 	["Needs skill 125; no points past 150 without it."] = "需要技能达到 125。学会后技能才能超过 150。",
 
 	-- Step 9: Skin beasts of level 13-25 until 150
-	["Skin beasts of level 13-25 until 150"] = "",
-	["They come back fast."] = "",
+	["Skin beasts of level 13-25 until 150"] = "给 13-25 级野兽剥皮 至 150",
+	["They come back fast."] = "这里的野兽刷新很快。",
 
 	-- Step 10: Skin beasts of level 16-30 until 175
-	["Skin beasts of level 16-30 until 175"] = "",
-	["The cave yetis come back fast."] = "",
+	["Skin beasts of level 16-30 until 175"] = "给 16-30 级野兽剥皮 至 175",
+	["The cave yetis come back fast."] = "洞里的雪人刷新很快。",
 
 	-- Step 11: Skin beasts of level 18-35 until 200
-	["Skin beasts of level 18-35 until 200"] = "",
+	["Skin beasts of level 18-35 until 200"] = "给 18-35 级野兽剥皮 至 200",
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Train Artisan {skill:393}"] = "学习专家级{skill:393}",
+	["Needs skill 200; no points past 225 without it."] = "需要技能达到 200，学习后才能突破 225。",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
-	["Skin beasts of level 21-40 until 225"] = "",
+	["Skin beasts of level 21-40 until 225"] = "给 21-40 级野兽剥皮 至 225",
 
 	-- Step 14: Skin beasts of level 35-45 until 250
-	["Skin beasts of level 35-45 until 250"] = "",
+	["Skin beasts of level 35-45 until 250"] = "给 35-45 级野兽剥皮 至 250",
 
 	-- Step 15: Skin beasts of level 40-50 until 275
-	["Skin beasts of level 40-50 until 275"] = "",
+	["Skin beasts of level 40-50 until 275"] = "给 40-50 级野兽剥皮 至 275",
 
 	-- Step 16: Skin beasts of level 48-55 until 300
-	["Skin beasts of level 48-55 until 300"] = "",
+	["Skin beasts of level 48-55 until 300"] = "给 48-55 级野兽剥皮 至 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} (character level 5); the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it."] = "本阵营的任何{skill:393}训练师都能教授初级{skill:393}（角色等级5级）；箭头指向最近的训练师。从商业供应商或杂货商处购买一把{item:7005}：放在背包里，没有它就无法剥皮。",
