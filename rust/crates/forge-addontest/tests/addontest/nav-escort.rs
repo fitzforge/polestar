@@ -63,12 +63,16 @@ Polestar.Set("nav.navRouting", false)
 "#;
 
 fn run(questdb: bool, script: &str) -> Value {
+	run_guide(GUIDE, questdb, script)
+}
+
+fn run_guide(guide: &str, questdb: bool, script: &str) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
 		addons: vec![Addon::name("Polestar")],
 		saved: vec![("Polestar".into(), r#"PolestarDB = { schema = 1, settings = { behavior = { autoAccept = false } } }; PolestarCharDB = { schema = 1, guide = "test/lakota" }"#.into())],
-		script: [TEST_PACK, TEST_SOURCE, ADD_RECORDS_LUA, GUIDE, if questdb { QUESTDB } else { "" }, HELPERS, script].join("\n"),
+		script: [TEST_PACK, TEST_SOURCE, ADD_RECORDS_LUA, guide, if questdb { QUESTDB } else { "" }, HELPERS, script].join("\n"),
 		..Default::default()
 	})
 	.remove(0)
@@ -199,4 +203,37 @@ fn failed_the_arrow_leads_back_to_her_with_the_respawn_note_until_taken_again() 
 	}
 	assert_eq!(out[2]["wp"]["escort"], 10646, "taken again, the escort leads: {}", out[2]);
 	assert_eq!(out[2]["wp"]["warning"], false, "{}", out[2]);
+}
+
+// Shacklef0rd's report (#4507): Kolkar Crag's step is Pal'juh's escort and the three attack plans among the tents.
+// With the escort taken, the arrow went to the nearest plan, away from Pal'juh, and she was left to fail. While the
+// escort runs, the step's other work, however near, waits: the arrow says whom to escort and leads to the walk's end.
+const GUIDE_WITH_PLANS: &str = r#"
+Polestar.RegisterGuide({ id = "test/lakota", pack = "test", title = "Lakota", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Escort Lakota Windsong", goals = {
+		{ t = "accept", quest = 4904, title = "Free at Last", npc = 10646, npcName = "Lakota Windsong", map = 1441, x = 37.95, y = 26.45, escort = true },
+		{ t = "complete", quest = 4904, title = "Free at Last", escort = true, objs = { { text = "Escort Lakota Windsong from the Darkcloud Pinnacle.", count = 1 } } },
+		{ t = "interact", quest = 786, title = "Thwarting Kolkar Aggression", object = 3192, objName = "Attack Plan: Orgrimmar", oi = 3, map = 1441, x = 38.2, y = 27.1 },
+		{ t = "interact", quest = 786, title = "Thwarting Kolkar Aggression", object = 3190, objName = "Attack Plan: Sen'jin Village", oi = 2, map = 1441, x = 39.0, y = 28.0 },
+	} },
+	{ title = "Thalia Amberhide", goals = {
+		{ t = "turnin", quest = 4904, title = "Free at Last", npc = 10645, npcName = "Thalia Amberhide", map = 1441, x = 45.96, y = 51.54 },
+	} },
+	{ title = "Later", goals = { { t = "level", level = 99 } } },
+} })
+"#;
+
+#[test]
+fn with_other_work_of_the_step_nearer_the_arrow_stays_on_the_escort_4507() {
+	let out = run_guide(
+		GUIDE_WITH_PLANS,
+		true,
+		r#"w.accept(786, { { type = "object", required = 1, fulfilled = 0, text = "Attack Plan: Valley of Trials" },
+			{ type = "object", required = 1, fulfilled = 0, text = "Attack Plan: Sen'jin Village" },
+			{ type = "object", required = 1, fulfilled = 0, text = "Attack Plan: Orgrimmar" } }); flush()
+		take(); emit(arrow())"#,
+	);
+	assert_eq!(out["wp"]["label"], "Escort Lakota Windsong", "not a plan 10 yd away: {out}");
+	assert_eq!(out["wp"]["escort"], 10646, "{out}");
+	assert_eq!((out["wp"]["x"].as_f64(), out["wp"]["y"].as_f64()), (Some(45.5), Some(50.0)), "where the walk ends: {out}");
 }

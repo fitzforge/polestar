@@ -1828,6 +1828,16 @@
 		] },
 		"3996": { "tests": [
 			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
+		] },
+		"4392": { "tests": [
+			{ "node": "tests/profession-trainers.test.js", "test": "brodrigz's and Kira's reports (#4392, #4731): Barbaric Shoulders is learned only from Telonis and Una" }
+		] },
+		"4731": {"same": 4392},
+		"4563": { "tests": [
+			{ "node": "tests/profession-trainers.test.js", "test": "cjtylr's report (#4563): Artisan Leatherworking at Drakk Stonehand is placed on the Hinterlands' map" }
+		] },
+		"4507": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-escort.rs", "test": "with_other_work_of_the_step_nearer_the_arrow_stays_on_the_escort_4507" }
 		] }
 	},
 	"seedDrift": {
