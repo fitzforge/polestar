@@ -211,6 +211,41 @@ function Q.UsesOnly(questID, itemID)
 	return Q.HandsOver(questID, itemID) and not Q.Asks(questID, itemID)
 end
 
+-- Whether a quest in the log hands over item itemID (Q.HandsOver): the
+-- quest's, not gear to keep, as the Enchanted Moonstalker Cloak A Lost Master
+-- hands over. The bag arrow (Gear/Bags.lua), the tooltip's upgrade line
+-- (Gear/Tooltip.lua) and the offer to wear it (QoL/Wear.lua) leave such an
+-- item alone (#5269). False while the database is not loaded; this never
+-- loads it. The log's quests and each item's answer are kept until the quest
+-- log, the bags or the database change.
+do
+	local logQuests -- the log's quest ids at the last ask; nil: read again
+	local held = {} -- itemID -> bool against logQuests
+	function Q.LogHandsOver(itemID)
+		if not (itemID and data.meta) then return false end
+		local hit = held[itemID]
+		if hit ~= nil then return hit end
+		if not logQuests then logQuests = ns.Compat.GetLogQuests() end
+		hit = false
+		for i = 1, #logQuests do
+			if Q.HandsOver(logQuests[i], itemID) then
+				hit = true
+				break
+			end
+		end
+		held[itemID] = hit
+		return hit
+	end
+	local function forget()
+		logQuests = nil
+		for k in pairs(held) do held[k] = nil end
+	end
+	for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "BAG_UPDATE_DELAYED" }) do
+		ns.RegisterEvent(ev, forget)
+	end
+	ns.On("QUESTDB_LOADED", forget)
+end
+
 -- A ref is an NPC id (> 0) or an object id (< 0), as in start/finish lists.
 local function entityRecord(ref)
 	if ref > 0 then return data.npcs[ref] end

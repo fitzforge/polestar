@@ -93,9 +93,16 @@ local function lists(list, value)
 	return false
 end
 
+-- Quest `quest`'s class data, or nil. While the table is not built yet (it
+-- builds at its first read, UI/ClassRewards.lua), a quest not among the class
+-- quests' ids is answered without building it: the guide window asks for
+-- every step it draws.
 local function entry(quest)
 	local d = ns.ClassRewards
-	return quest and d and d.quests and d.quests[quest] or nil
+	if not (quest and d) then return nil end
+	local ids = ns.ClassQuestIds
+	if getmetatable(d) and ids and not ids:find("%f[%d]" .. quest .. "%f[%D]") then return nil end
+	return d.quests and d.quests[quest] or nil
 end
 
 local function player()
