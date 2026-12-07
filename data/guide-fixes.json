@@ -8549,8 +8549,8 @@
 				"goal": "objective",
 				"objective": 1
 			},
-			"tip": "Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of Northfold Manor; the Enforcers stay in the cave there.",
-			"note": "Horde 30-40 audit (2026-11-09): the Boulderfist Ogres (2562) spawn at Arathi 31-38,40-50 and the Enforcers (2564) at 31-35,43-47, south of Northfold Manor (32,28), not south-east of it; the Enforcers are in the cave (the guide already marks them below ground).",
+			"tip": "Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there.",
+			"note": "Horde 30-40 audit (2026-11-09): the Boulderfist Ogres (2562) spawn at Arathi 31-38,40-50 and the Enforcers (2564) at 31-35,43-47, south of Northfold Manor (32,28), not south-east of it; the Enforcers are in the cave (the guide already marks them below ground). #5531: the camp is north of the road, not south: the road from Thoradin's Wall runs at about 52 across 31-37 (the walking maps' road layer, Arathi's own frame), below every ogre and enforcer spawn (39.5-50.3).",
 			"source": [
 				{
 					"kind": "pfquest",
