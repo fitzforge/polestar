@@ -33,13 +33,10 @@ const LOGIN_BASE: f64 = 11003.0;
 /// character, so the runner's longer checkout reads 17 to 25 KiB more than a local run of the same tree. A table
 /// whose keys pass a power of two doubles its hash part, so the login can jump by tens of KiB at once (Engine.lua's
 /// `Own` at 512 keys, the class cards' 1,034 class quests).
-/// Between freezes, the Group Finder's settings page (#4482, 0.4.5: Polestar_Options/Quests/GroupFinder.lua, its
-/// text row) added its own measured cost, local runs on next and with it: loaded 2,777 to 2,833 (+56, budget
-/// +60), opened 4,643 to 4,720 (+77, +90), peak 5,972 to 6,084 (+112, +120). The 0.4.5 freeze sets them anew.
 const LOGIN: f64 = 16728.0;
-const LOADED: f64 = 2875.0;
-const OPENED: f64 = 4736.0;
-const PEAK: f64 = 6179.0;
+const LOADED: f64 = 2815.0;
+const OPENED: f64 = 4646.0;
+const PEAK: f64 = 6059.0;
 
 fn n(v: &Value) -> f64 {
 	v.as_f64().unwrap_or_else(|| panic!("not a number: {v}"))
