@@ -10,11 +10,13 @@
 --     leftover quest item no quest in the log asks for (red border,
 --     Q.IsDeletableLeftover, #4272): those count as junk too, but only
 --     once no grey or junk item is left (a quest item has no sell price, so
---     it would always be the cheapest). Its worth
---     is what a merchant pays for the stack (Client.SlotSellPrice: less for a
---     damaged item, #3997; an item without a price is worth
---     nothing; one whose price the client
---     has not loaded yet goes last).
+--     it would always be the cheapest). Its worth is the
+--     higher of what a merchant pays for the stack (Client.SlotSellPrice: less
+--     for a damaged item, #3997; an item without a price is worth nothing) and
+--     what the auction house gives for that many (Materials.Price: a search the
+--     player made, else Auctionator's, and the other price addons the Materials
+--     layer reads, when they are installed). One whose merchant price the
+--     client has not loaded yet goes last.
 --   * while the live step has an open collect goal, the guide window's
 --     banner says so and offers the same delete (Space.Banner).
 --   * a spare bag comes first (qol.spareBag, off by default; #2369): when a
@@ -25,6 +27,9 @@
 -- link: the first arms that item for ARM seconds, the second deletes it
 -- only if the slot, item, stack count and value still match. A changed
 -- suggestion needs a fresh confirmation.
+--
+-- The pick is read again when the step or guide changes too: a step that needed an item protects it
+-- (QoL.Kept), and the item is offered again once the step is done.
 --
 -- Fires BAG_SPACE when the free count, the spare bag, the cheapest junk or
 -- the armed item changes.
@@ -81,6 +86,14 @@ local function candidate(info, bag, slot)
 	return Marks.Junk(info.itemID) and info.quality ~= nil and info.quality <= Client.QUALITY_COMMON
 end
 
+-- What the stack fetches at the auction house, in copper: the price the materials' layer knows (a search the
+-- player made, else Auctionator's, and whatever other price addons it reads); 0 when it has none.
+local function auctionValue(id, count)
+	local M = ns.Materials
+	local price = M and M.Price and M.Price(id, count)
+	return type(price) == "number" and price or 0
+end
+
 -- The cheapest junk in the bags: { bag, slot, id, count, value, link } or nil.
 -- A leftover quest item only when no grey or junk item is left.
 function Space.Cheapest(pending)
@@ -101,6 +114,9 @@ function Space.Cheapest(pending)
 					value = price and price * count or huge
 					if price == nil and pending then pending[info.itemID] = true end
 				end
+				-- What the auction house gives for that many, when more than the merchant pays.
+				local auction = auctionValue(info.itemID, count)
+				if auction > value then value = auction end
 				if not best or value < bestValue then
 					best = { bag = bag, slot = slot, id = info.itemID, count = count, value = value, link = info.hyperlink }
 					bestValue = value
@@ -269,6 +285,10 @@ ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, id, success)
 	refreshSoon()
 end)
 ns.On("ITEM_MARKS", refreshSoon)
+-- What a later step needs (QoL.Kept) is never junk, and changes with the step, not with the bags.
+QoL.OnStep(refreshSoon)
+-- A search the player made, or Auctionator's scan, changed what a stack fetches.
+ns.On("MATERIALS_PRICES", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "" or path == "qol" or path == "qol.bagSpace" or path == "qol.bagsLow" or path == "qol.spareBag" then refreshSoon() end
 end)
