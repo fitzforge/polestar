@@ -56,7 +56,7 @@
     "forever/horde/40-50/04-tanaris.guide": "2d4e07e6bb1257b915f7af6ed6c37067c640788798df245b310f9fa56dbf21d4",
     "forever/horde/40-50/05-the-hinterlands.guide": "da846e306c145a28d8f15c4bf17d7196d5b3b8e44668b1b167d90889378a1f82",
     "forever/horde/40-50/06-azshara.guide": "abd54b06a6e73c3b38e2400996625f96f955b136dd67afd2cb717ff8f5eb0cfc",
-    "forever/horde/50-60/01-un-goro-crater.guide": "9324691424012601c68673ffa50c352d77ced3f7adc581bcc913057584a191dd",
+    "forever/horde/50-60/01-un-goro-crater.guide": "b2b95e4e64c49525792ba711b6f62316d6589ebc8c9e65e83ce6e0254756f168",
     "forever/horde/50-60/02-felwood.guide": "8c2890c3dbe34516c9d71e7e6a7247379801c2d50a457c51804f7acd3ef900c8",
     "forever/horde/50-60/03-winterspring.guide": "b89a681f1ea56c964a5216bb12e1fec123610178e5d141b6ddb391021f97b364",
     "forever/horde/50-60/04-azshara.guide": "8071d425c7382e672d7140d1ecdc3e2ae7ec8bda86214ad3d0aeddc7bd0d355a",
@@ -68,6 +68,6 @@
     "forever/horde/tauren/01-mulgore.guide": "a81a390d064b217c6ed1bb544f73479acf69970a6b3c9c3112813c45d1706d1e",
     "forever/horde/troll/01-durotar.guide": "1baabf31887f15d024e5fabc4e4f3e9f29dd81d7c94ab61ab003f72792af7225",
     "forever/horde/undead/01-tirisfal-glades.guide": "ef0d1d66d269ff8dfd0c9bc768d6505f895841e445cb1ee37d30e2f1759526d5",
-    "legs.json": "4e583ee10a1d7a2917aa3eaf5793e42e5fc550d77593a9aa163db117274d5da6"
+    "legs.json": "f3e3ea56268aa16e9f665b70086634b72de84c7544384f13da892d249b670863"
   }
 }

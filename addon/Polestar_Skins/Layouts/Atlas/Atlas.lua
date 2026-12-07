@@ -538,7 +538,7 @@ on("guideLayout", function() return 8 end)
 -- moves on), Optional (this step's extras), Training due, the party line
 -- (the group on this very step, its wait). 5 apart, each on the window's own
 -- ground (a frame painted as the guide window, so the skin in use colours
--- it), each with a close ×. The class quest heads-up sits on top of them
+-- it), each with a close ×. The heads-up card sits on top of them
 -- (guideAnchor). The Journey is a card joined to the window's foot.
 ---------------------------------------------------------------------------
 
@@ -972,7 +972,8 @@ local function foldButton(b)
 	return f
 end
 
--- A folded card: its heading and count, a chevron; a click opens it.
+-- A folded card: its heading and count, a chevron at its right edge; a
+-- click opens it.
 local function foldStrip(stack, key, text, count, info)
 	stack.folds = stack.folds or {}
 	local f = stack.folds[key]
@@ -998,9 +999,11 @@ local function foldStrip(stack, key, text, count, info)
 	capsLabel(f.Label)
 	f.Label:SetText(Core.upper(text or "") .. ((count and count > 0) and ("  \194\183  " .. count) or ""))
 	local y = cardHead(f, f.Label)
+	-- At the right edge, level with the card's × (shown on hover): its 10 px icon in an 18 px button 4 in from the
+	-- corner, so its top 8 down; the chevron stands left of it.
 	f.Chevron:SetVertexColor(Theme.Color("textMuted"))
 	f.Chevron:ClearAllPoints()
-	f.Chevron:SetPoint("LEFT", f.Label, "LEFT", math.ceil(f.Label:GetStringWidth() or 0) + 6, 0)
+	f.Chevron:SetPoint("TOPRIGHT", f, "TOPRIGHT", -24, -8)
 	f:SetHeight(cardFoot(y))
 	return f
 end
@@ -2107,13 +2110,19 @@ local function layoutStack(parts)
 	for _, strip in pairs(stack.folds or {}) do strip:Hide() end
 	-- A card that folds (While you're here, Along the way, Optional, Party):
 	-- folded, its heading alone on a strip of Atlas's own; open, its heading
-	-- folds it. `count`: its rows.
+	-- folds it. `count`: its rows. A folded card goes under a hidden frame,
+	-- still shown: the window places only its shown parts, so a hidden one
+	-- would drop out of the stack, strip and all, on the next layout.
 	local function fold(key, f, close, label, count)
 		local info = stores[f] and stores[f].info and stores[f].info.psTip or nil
 		if not (label and label:IsShown()) then
 			add(f, close)
 		elseif folded(key) then
-			f:Hide()
+			if not stack.psAway then
+				stack.psAway = CreateFrame("Frame", nil, stack)
+				stack.psAway:Hide()
+			end
+			f:SetParent(stack.psAway)
 			add(foldStrip(stack, key, label:GetText(), count, info), close)
 		else
 			add(f, close)
@@ -3549,6 +3558,8 @@ local function spec(hooks)
 			["guideWindow.lookupButton"] = false,
 			-- Up next starts open on the rail; folded, the rail shows its heading.
 			["ui.upcomingOpen"] = true,
+			-- Transparent: the title and the tabs stay on screen, not only under the pointer.
+			["ui.barShown"] = true,
 			["guideWindow.allStepsButton"] = true,
 			["guideWindow.lastSteps"] = 1,
 			["guideWindow.stepNumberSize"] = 0.75,

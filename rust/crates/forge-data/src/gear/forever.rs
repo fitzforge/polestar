@@ -31,7 +31,7 @@ use rustc_hash::FxHashMap;
 
 use super::client::Tables;
 use super::leveling::{encode, Rec};
-use crate::itemdb::{add, equip_stats, index_tables, int, skip_name, Stats, EQUIPPABLE};
+use crate::itemdb::{add, equip_stats, index_tables, int, required_skill, skip_name, Stats, EQUIPPABLE};
 use crate::jsv::{col_num, col_str, Row, Rows};
 
 /// Forever stat types (ItemModType) -> Polestar stat keys.
@@ -291,6 +291,7 @@ pub fn extract(t: &Tables) -> Extracted {
 			dmin: weapon.map(|w| w.0),
 			dmax: weapon.map(|w| w.1),
 			speed: weapon.map(|_| int(row, "ItemDelay") as f64),
+			skill: required_skill(row),
 		});
 	}
 	items.sort_by(|a, b| a.id.total_cmp(&b.id));
@@ -391,7 +392,7 @@ mod tests {
 					("StatModifier_bonusStat_0", "-1"),
 					("Flags_4", "768"),
 				]),
-				// a sword: 10 DPS x 2.0 s, variance 0.6 -> 14-26
+				// a sword: 10 DPS x 2.0 s, variance 0.6 -> 14-26; Herbalism 100 to wear (#5404)
 				row(&[
 					("ID", "3"),
 					("Display_lang", "Sword"),
@@ -402,6 +403,8 @@ mod tests {
 					("DmgVariance", "0.6"),
 					("AllowableClass", "-1"),
 					("MaxCount", "1"),
+					("RequiredSkill", "182"),
+					("RequiredSkillRank", "100"),
 					("StatModifier_bonusStat_0", "-1"),
 					("Flags_4", "0"),
 				]),
@@ -418,16 +421,21 @@ mod tests {
 		t.push(("SpellEffect", vec![row(&[("SpellID", "900"), ("Effect", "6"), ("EffectAura", "85"), ("EffectBasePointsF", "3"), ("EffectMiscValue_0", "0"), ("EffectIndex", "0")])]));
 		let ex = extract(&tables(t));
 		let enc: Vec<String> = ex.items.iter().map(encode).collect();
-		assert_eq!(enc, vec!["20 25 20 2 4 1 int4 armor16 crit0.43 spellCrit0.43 mpr3", "17 25 0 2 2 10 sp18 heal18 dmin37 dmax57 speed3800", "13 25 0 2 2 7 dmin14 dmax26 speed2000 uniq1"]);
+		assert_eq!(
+			enc,
+			vec!["20 25 20 2 4 1 int4 armor16 crit0.43 spellCrit0.43 mpr3", "17 25 0 2 2 10 sp18 heal18 dmin37 dmax57 speed3800", "13 25 0 2 2 7 dmin14 dmax26 speed2000 uniq1 skill182 skillRank100"]
+		);
 		assert_eq!(ex.skipped.into_iter().collect::<Vec<_>>(), vec![("name", 1), ("slot", 1)]);
 		// The addon reads what encode writes, decimals included.
-		let back = crate::gear::leveling::decode(1.0, &enc[0]).unwrap();
-		assert_eq!(encode(&back), enc[0]);
+		for e in &enc {
+			let back = crate::gear::leveling::decode(1.0, e).unwrap();
+			assert_eq!(&encode(&back), e);
+		}
 	}
 
 	#[test]
 	fn the_overlay_holds_forever_only_and_changed_items() {
-		let rec = |id: f64, ilvl: f64| Rec {
+		let rec = |id: f64, ilvl: f64, skill: Option<(f64, f64)>| Rec {
 			id,
 			inv: V::Num(1.0),
 			ilvl: V::Num(ilvl),
@@ -441,10 +449,12 @@ mod tests {
 			dmin: None,
 			dmax: None,
 			speed: None,
+			skill,
 		};
-		let era: FxHashMap<u64, Rec> = [(1, rec(1.0, 10.0)), (2, rec(2.0, 10.0))].into_iter().collect();
-		let (out, c) = overlay(&[rec(1.0, 10.0), rec(2.0, 12.0), rec(3.0, 5.0)], &era);
-		assert_eq!(out.iter().map(|r| r.id).collect::<Vec<_>>(), vec![2.0, 3.0]);
-		assert_eq!(c, Overlay { new_items: 1, retuned: 1, unchanged: 1 });
+		let era: FxHashMap<u64, Rec> = [(1, rec(1.0, 10.0, None)), (2, rec(2.0, 10.0, None)), (4, rec(4.0, 10.0, Some((164.0, 210.0))))].into_iter().collect();
+		// Item 4: Forever asks a lower Blacksmithing rank than Era (#5404).
+		let (out, c) = overlay(&[rec(1.0, 10.0, None), rec(2.0, 12.0, None), rec(3.0, 5.0, None), rec(4.0, 10.0, Some((164.0, 185.0)))], &era);
+		assert_eq!(out.iter().map(|r| r.id).collect::<Vec<_>>(), vec![2.0, 3.0, 4.0]);
+		assert_eq!(c, Overlay { new_items: 1, retuned: 2, unchanged: 1 });
 	}
 }

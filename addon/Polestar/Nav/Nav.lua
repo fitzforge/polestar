@@ -541,16 +541,18 @@ local function inInstance()
 end
 
 -- `t`: what Nav.SetTarget just returned; `name`: the place, said on arrival;
--- `label`: what it is ("Repair", "Dungeon"). -> the trip, or nil when `t`
--- is not the arrow's own waypoint.
-function Nav.StartTrip(t, name, label, ends)
+-- `label`: what it is ("Repair", "Dungeon"); `npc`: { name, id } of the NPC
+-- the trip goes to, when it goes to one (the target button names it first,
+-- #4872). -> the trip, or nil when `t` is not the arrow's own waypoint.
+function Nav.StartTrip(t, name, label, ends, npc)
 	if not (t and Nav.IsOverride() and target == t) then return nil end
-	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance() }
+	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance(),
+		npc = type(npc) == "table" and type(npc.name) == "string" and npc or nil }
 	ns.Fire("NAV_TRIP", trip)
 	return trip
 end
 
--- The trip under way: { target, name, label, ends, inside }, or nil.
+-- The trip under way: { target, name, label, ends, inside, npc }, or nil.
 function Nav.Trip()
 	if trip and not (Nav.IsOverride() and target == trip.target) then trip = nil end
 	return trip

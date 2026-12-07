@@ -3323,6 +3323,30 @@
 		},
 		"note": "Mor'zul Bloodbringer: starts with Spackle Thornberry (npc 5520), Martha Strain (npc 5753), Kurgul (npc 5815) and Jubahl Corpseseeker (npc 6382); as its giver the merged data also listed Greshka (npc 12807)."
 	},
+	"7643": {
+		"set": {
+			"pre": [
+				7640,
+				7642
+			],
+			"preAll": [
+				7640,
+				7642
+			],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5184 (bosse-forever, 0.4.4.2): with Grimand's Finest Work (7648) handed in and Exorcising Terrordale (7640) not, Lord Grayson Shadowbreaker did not offer Ancient Equine Spirit; the report was filed with Exorcising Terrordale in the log at 0/25; the reporter's quest log has Ancient Equine Spirit taken one second after Exorcising Terrordale was handed in (2 Dec 2026, 16:47:45 and 16:47:46 UTC)"
+			},
+			{
+				"kind": "cmangos",
+				"ref": "classic-db quest facts: 7643 prev 7642, 7641 prev 7640"
+			}
+		],
+		"note": "Ancient Equine Spirit (7643, Lord Grayson Shadowbreaker) opens only once Exorcising Terrordale (7640) is handed in as well as Collection of Goods (7642). The data had Collection of Goods only, which in Classic came after Exorcising Terrordale through The Work of Grimand Elmore (7641); on Forever the reporter took The Work of Grimand Elmore straight after Lord Grayson Shadowbreaker (7638), before Exorcising Terrordale, so While you're here offered Ancient Equine Spirit at Lord Grayson before he would give it (#5184)."
+	},
 	"7652": {
 		"set": {
 			"skillLevel": 240
@@ -21231,6 +21255,14 @@
 		],
 		"note": "Thwarting Kolkar Aggression (786) has no prerequisite on Forever: Lar Prowltusk offers it to players who never did A Strategic Alliance (785). The merged data still listed that quest as a prerequisite."
 	},
+	"787": {
+		"set": { "breadcrumbFor": 788 },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5208 (TadusPro, 0.4.3.1): a Troll Priest with Cutting Teeth (788) flagged complete and The New Horde (787) not complete could not pick 787 up" },
+			{ "kind": "eg", "ref": "players' caches (EG Link) server quest data, builds 1.60.1.70170 to 70450: 787 and Your Place in the World (4641) both name 788 as their next quest" }
+		],
+		"note": "The New Horde (787, Eitrigg in Orgrimmar) is a lead-in to Cutting Teeth (788), as Your Place in the World (4641) is: it ends at Gornek, who starts 788, the server names 788 as the next quest of both, and a player who had finished 788 without it could no longer take it (#5208). The merged data had no breadcrumb link for 787, only for 4641, so the Orgrimmar and Darkspear reputation guides kept asking for 787 after 788 was done. Not checked: whether Eitrigg still offers 787 while 788 is only in the log."
+	},
 	"1716": {
 		"set": { "pre": [], "preAny": [] },
 		"source": [
@@ -23287,5 +23319,42 @@
 			}
 		],
 		"note": "Eluvi'ana (97029, Zephras Isle) is handed in at one talk with Ealaane Nimbuswalker while carrying the Ancient Skyborne Blade (264501, from an Ancient Sword), and never enters the log; she offers it only with the blade in the bags. The quest's guide in Lookup asked players to accept it first, after The Ancient Hilt (#4581)."
+	},
+	"8961": {
+		"set": {
+			"objectives": [
+				{ "type": "item", "id": 21987, "count": 1, "text": "Incendicite of Incendius" },
+				{ "type": "item", "id": 21988, "count": 1, "text": "Ember of Emberseer" },
+				{ "type": "item", "id": 279415, "count": 1, "text": "Ash of Asharell" },
+				{ "type": "item", "id": 22014, "count": 1, "text": "Hallowed Brazier" }
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06; excluded contributors left out): 2 people (both established) ran Three Kings of Flame; the log listed Incendicite of Incendius, Ember of Emberseer, Ash of Asharell and Hallowed Brazier at the accept, and line 3 ticked on a loot right after a kill of Executor Asharell (270451)" },
+			{ "kind": "questie", "ref": "QuestieDB Forever: Ash of Asharell (279415) is a quest item dropped by Executor Asharell (270451)" },
+			{ "kind": "in-game-check", "ref": "#5280, #5369" }
+		],
+		"note": "Three Kings of Flame (8961): Forever replaced the Cinder of Cynders (21989, the Duke of Cynders in Silithus) with the Ash of Asharell (279415) from Executor Asharell in the Burning Steppes. The Dungeon Set 2 guides sent players to Silithus for the Duke (#5280, #5369)."
+	},
+	"96674": {
+		"set": {
+			"objectives": [
+				{
+					"type": "event",
+					"id": null,
+					"count": 6,
+					"text": "Escaped Sheep",
+					"map": 2482,
+					"f": "l",
+					"x": 15.8,
+					"y": 52.7
+				}
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06; excluded contributors left out): 19 people ran Ewe Wandered Off; its one line, Escaped Sheep x6, ticked 74 times for 18 of them, every time beside Mirt (Mount Hyjal 15.8,52.7), and nobody killed an Escaped Sheep (265962)" },
+			{ "kind": "in-game-check", "ref": "#5209" }
+		],
+		"note": "Ewe Wandered Off (96674): the Escaped Sheep are gathered and brought back to Mirt, and the line ticks as each one reaches him. The merged data had it as a kill of the sheep, so Lookup and While you're here said \"Kill Escaped Sheep\" (#5209)."
 	}
 }

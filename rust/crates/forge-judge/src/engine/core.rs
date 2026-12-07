@@ -1084,15 +1084,18 @@ impl<'a> Sim<'a> {
 	}
 
 	/// Own.fpKnown: a getfp goal's or `taxi` predicate's flight path is known. The stub records no flight map's
-	/// nodes (CharState().flags.taxi), so one with a node never is; else by name among the opened flight maps.
+	/// nodes (CharState().flags.taxi), so one with a node never is; else by name among the opened flight maps, the
+	/// town alone or its first words ("Chillwind" for "Chillwind Camp, Western Plaguelands").
 	fn fp_known(&self, node: Option<u32>, location: Option<&str>) -> bool {
 		if node.is_some() {
 			return false;
 		}
 		let want = location.unwrap_or("").to_lowercase();
+		let words = format!("{want} ");
 		self.fp.iter().any(|n| {
 			let n = n.to_lowercase();
-			n == want || n.split(',').next() == Some(want.as_str())
+			let town = n.split(',').next().unwrap_or("");
+			n == want || town == want || town.starts_with(&words)
 		})
 	}
 

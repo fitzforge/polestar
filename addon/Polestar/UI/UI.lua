@@ -42,7 +42,7 @@ ns.RegisterDefaults("ui", {
 	combat = "show", -- "show" | "fade" | "hide"; steady by default, a fade on every pull distracts
 	instance = "hide", -- "show" | "hide": in dungeons, raids, battlegrounds and arenas, until the player opens it there; hidden by default, a healer asked for it out of the way
 	reduceMotion = false,
-	classCardSound = true, -- the class-quest card's and the class quest heads-up's chime (UI/ClassCard.lua, UI/ClassToast.lua)
+	classCardSound = true, -- the class-quest card's and the heads-up card's chime (UI/ClassCard.lua, UI/ClassToast.lua)
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
 	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
@@ -187,6 +187,23 @@ end
 function UI.GuideRange(g)
 	if UI.Category(g) == "Professions" then return nil end
 	return UI.GuideLevels(g)
+end
+
+-- Where players start and finish leveling guide g, on the side that plays it (its own faction, else the player's;
+-- Core/RouteLevels.lua): what enough players' recordings show ("From players' recordings: most start around 46.4
+-- and finish around 48.1."; how many people is kept in the data, not said), else what the level model expects
+-- ("Expected from our route model: start around 46.3, finish around 47.5."), or nil: not one of Polestar's own
+-- leveling guides, or neither is known for it.
+function UI.GuideRouteLine(g)
+	local R = ns.RouteLevels
+	local side = R and type(g) == "table" and (g.faction or ns.Compat.GetPlayerFaction())
+	if not side then return nil end
+	local arrive, exit, start, finish = R.Get(side, g.id)
+	if start and finish then
+		return format(L["From players' recordings: most start around %s and finish around %s."], ns.Decimal(start, 1), ns.Decimal(finish, 1))
+	end
+	if not (arrive and exit) then return nil end
+	return format(L["Expected from our route model: start around %s, finish around %s."], ns.Decimal(arrive, 1), ns.Decimal(exit, 1))
 end
 
 -- A profession's own icon, the client's art (its Apprentice spell's: Mining's pickaxe, Alchemy's flask), by its

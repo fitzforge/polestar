@@ -78,8 +78,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   **Use <Pattern: X>** (`use <item>`, the guide window's item button; the step holds `when !knows <spell>`, so
   it passes once the recipe is known). Every recipe from an item (plans, patterns, formulas, manuals) is used
   this way. A recipe first learned in an earlier section is learned or used again in each later section that
-  crafts it, for a player who starts there; that step too holds `when !knows <spell>`, so a player who knows the
-  recipe never sees it.
+  crafts it, for a player who starts there; that step too holds `when !knows <spell>`, so a player who knows
+  the recipe never sees it. A recipe vendors sell whose Use (a repeat, or the first after a book seller's
+  visit) is in a later section than its last Buy is bought again first, in that section, held the same way.
 - **Go to an anvil** (`goto … nearest` over the stations of the recipe's spell focus, `stations.json`, in
   towns with a trainer or tool seller), before a craft that needs one unless the step before was a craft
   there; the engine finishes it on arrival at any of them. A cooking fire's step is also finished by placing a
