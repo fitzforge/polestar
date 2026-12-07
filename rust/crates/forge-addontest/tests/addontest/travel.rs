@@ -642,7 +642,7 @@ fn a_hearth_instruction_shows_the_hearthstone_glyph_on_the_arrow_dial() {
 		target(-520, -690, "Innkeeper quest")
 		stub.advance(0.2)
 		emit({ A.GetMode(), A.distText:GetText(), A.dial:IsShown(), A.legIcon:IsShown(), (A.legIcon:GetTexture() or ""):match("[^\\]+$") })"#);
-	assert_eq!(out, json!(["instruction", "Hearth to Testshire Inn: saves 10 min", true, true, "icon-hearth"]));
+	assert_eq!(out, json!(["instruction", "Hearth to Testshire Inn: saves 10 min", true, true, "travel-hearth"]));
 }
 
 #[test]
@@ -695,7 +695,7 @@ fn the_arrow_follows_the_legs_walk_act_at_the_flight_master_re_plan_on_landing()
 	assert_eq!(out["walk"][2], "Walk to the flight master");
 	assert!(is_match(text(&out["walk"][3]), r"^\d+:\d\d total$"));
 	assert!((out["walk"][4].as_f64().unwrap().abs() - std::f64::consts::PI / 2.0).abs() < 1e-3, "points west at the flight master");
-	assert_eq!(out["at"], json!(["instruction", "Fly to East Hold", "Kobolds", true, "icon-fly"]), "the dial shows the flight glyph");
+	assert_eq!(out["at"], json!(["instruction", "Fly to East Hold", "Kobolds", true, "travel-fly"]), "the dial shows the flight glyph");
 	assert_eq!(out["flying"], false);
 	assert_eq!(out["landed"], json!(["travel", "15 yd", "Kobolds"]));
 	assert_eq!(out["route"], json!(["walk|Kobolds"]));
@@ -1547,11 +1547,11 @@ fn on_the_tram_with_no_player_position_the_arrow_keeps_the_ride_caption_and_resu
 		stub.fire("ZONE_CHANGED_NEW_AREA")
 		stub.advance(1.2); r.arrived = snap()
 		emit(r)"#);
-	let ride = json!([true, "instruction", "Take the tram to Southgate", "Nightbane Shadow Weavers", true, true, "icon-boat", "tram|Take the tram to Southgate, walk|Nightbane Shadow Weavers"]);
+	let ride = json!([true, "instruction", "Take the tram to Southgate", "Nightbane Shadow Weavers", true, true, "travel-tram", "tram|Take the tram to Southgate, walk|Nightbane Shadow Weavers"]);
 	assert_eq!(out["door"], ride);
 	assert_eq!(out["riding"], ride, "the ride keeps its caption with no position");
 	assert_eq!(out["later"], ride);
-	assert_eq!(out["arrived"], json!([true, "travel", "55 yd", "Nightbane Shadow Weavers", true, false, "icon-boat", "walk|Nightbane Shadow Weavers"]));
+	assert_eq!(out["arrived"], json!([true, "travel", "55 yd", "Nightbane Shadow Weavers", true, false, "travel-tram", "walk|Nightbane Shadow Weavers"]));
 }
 
 #[test]
