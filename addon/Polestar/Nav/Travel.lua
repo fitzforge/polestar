@@ -3142,9 +3142,10 @@ local keepLive -- (old, i, progress, fresh, target, pc, px, py) -> keep the live
 -- shown until then is the one before it, as through that frame; the plan is the one the ask would have made then
 -- (dirty as it was: a soft one stays soft).
 Travel.FIGHT_PLAN_DELAY = 0.1
-local planSoon = false
-local function plannedSoon()
-	planSoon = false
+-- The plan asked for in a fight: pending until it is made (one local for both: the main chunk's locals are at the limit).
+local soon = { pending = false }
+function soon.run()
+	soon.pending = false
 	if dirty then Travel.Replan(true) end
 end
 function Travel.Replan(now)
@@ -3155,9 +3156,9 @@ function Travel.Replan(now)
 	local C = ns.Compat
 	if not now and C and C.InCombat and C.InCombat() then
 		dirty = dirty or true
-		if not planSoon then
-			planSoon = true
-			ns.After(Travel.FIGHT_PLAN_DELAY, plannedSoon)
+		if not soon.pending then
+			soon.pending = true
+			ns.After(Travel.FIGHT_PLAN_DELAY, soon.run)
 		end
 		return
 	end
