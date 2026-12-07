@@ -1,39 +1,48 @@
 -- Polestar.Dungeons, the run inside: which of the instance's bosses died this
--- run, what a dead boss dropped that a quest in the log still needs, and the
+-- run, what a dead boss dropped that a quest still needs or starts, and the
 -- instance's quests with their live counts. The dungeon tracker's model
 -- (UI/DungeonTracker.lua; docs/DESIGN.md, "The Dungeon Tracker").
 --
 --   Dungeons.Run.Key() -> key | nil   -- the dungeon or raid the player is inside (a party or raid
 --       instance with a page, Dungeons.ForMap), nil outside
 --   Dungeons.Run.Model([now]) -> tracker | nil   -- nil outside, and inside while the log holds no
---       quest for the instance (unless trackers.dungeon.bossesAlone):
---       tracker = { key, name, bossesDone, bossesTotal, elapsed,
+--       quest for the instance and no loot reminder waits (nothing for a quest here):
+--       tracker = { key, name,
 --         loot = { { item, itemName, boss, quest, questTitle, how, need, untilAt } },   -- newest first
 --         quests = { { id, title, done, objectives = { { text, cur, max, done, boss, pending } } } },
---         bosses = { { order, name, npc, state = "dead"|"next"|"ahead", role,
---                      ties = { { how, item, itemName, quest, pending } } } },
 --         use = { { item, quest } } }
 --       quests: Dungeons.Quests(key) in the log, and the log's other quests whose objectives
 --       name this instance's bosses or the items they drop; objectives from the quest log
 --       (its lines, live), each with the boss that serves it (by the page's objective facts,
---       else the Codex quest's). bossesTotal: the encounters (the bosses without a role);
---       the rare and optional ones follow them. ties: what the boss gives the quests you hold:
---       "kill", "item" (it drops an objective's item), "starts" (it drops the item that starts
---       a quest you haven't done). use: the items the held quests' objectives are used with
+--       else the Codex quest's). use: the items the held quests' objectives are used with
 --       (the Codex's `useItem`) that are in the bags.
 --   Dungeons.Run.Killed(boss[, now])   -- a boss died: checks it off and, for each of its `item`
 --       ties to a quest in the log that still needs that item (and each `starts` tie to a
 --       quest neither done nor held, its item not in the bags), a loot reminder
 --   Dungeons.Run.LOOT_SECONDS, Dungeons.Run.LOOT_MAX
+--   Dungeons.Run.BackIn(key) -> true | nil   -- the player stepped out of dungeon `key` before the run was
+--       over, so its pick-up guide's way in leads back in (#4869: out to repair, after a wipe, waiting for
+--       the group). nil inside it, and once the run is over: the last encounter boss of its page down this
+--       run, no quest of its page left in the log with objectives open, out for longer than Run.RESUME (an
+--       instance left that long has reset, as Maps/Instances.lua counts runs), the instance's run reset
+--       ("<name> has been reset.", Maps' run record), another dungeon entered, or another guide opened since
+--       (GUIDE_PLACED).
+--   Dungeons.Run.RESUME
 --
 -- A boss dies: ENCOUNTER_END with success, by its `encounter` id; a boss
--- without one: UNIT_DIED of its npc in the combat log (listened to only inside
--- an instance whose page has such a boss). A reminder goes when the bags hold
+-- without one: UNIT_DIED of its npc (listened to only inside an instance whose
+-- page has such a boss; its GUID is secret where the client keeps unit
+-- identity, and then the boss stays unchecked). Never the combat log: Forever
+-- closes it to addons (a callback event), and registering it draws the game's
+-- "blocked from an action" warning. A reminder goes when the bags hold
 -- what the quest needs (BAG_UPDATE, QUEST_LOG_UPDATE), after LOOT_SECONDS, or
 -- when the next boss is pulled (ENCOUNTER_START). Kept per character:
--- CharState().dungeonRun = { key, entered, dead = { [order] = true } }, so a
+-- CharState().dungeonRun = { key, entered, dead = { [order] = true }, left, gone }, so a
 -- reload or a corpse run keeps its checks; a new run (Maps' instance run,
--- entered at another time) starts over. Fires DUNGEON_RUN_CHANGED(key).
+-- entered at another time; without Maps' record, one entered more than RESUME
+-- after the last was left) starts over. left: when the player stepped out
+-- (server time), nil inside; gone: another guide was opened since (BackIn).
+-- Fires DUNGEON_RUN_CHANGED(key).
 
 local ADDON, ns = ...
 local L = ns.L
@@ -46,6 +55,7 @@ Dungeons.Run = Run
 
 Run.LOOT_SECONDS = 180
 Run.LOOT_MAX = 3
+Run.RESUME = 3600 -- seconds: an instance left this long has reset on its own (Maps/Instances.lua's RESUME)
 
 local TRACKED = { party = true, raid = true }
 local key -- the instance the player is in
@@ -242,46 +252,16 @@ function build(t)
 	prune(t)
 	local bosses = Dungeons.Bosses(key)
 	local hs = heldQuests(bosses)
-	local UI = ns.UI
-	if #hs == 0 and not (UI and UI.Trackers and UI.Trackers.Get("dungeon", "bossesAlone")) then return nil end
-	local m = { key = key, name = d.name, bossesDone = 0, bossesTotal = 0, loot = loot, quests = {}, bosses = {}, use = {} }
-	local St = ns.Maps and ns.Maps.GetInstanceStatus and ns.Maps.GetInstanceStatus()
-	m.elapsed = St and St.run and ns.Maps.RunSeconds(St.run, St.now) or nil
-	local open = {}
+	if #hs == 0 and #loot == 0 then return nil end
+	local m = { key = key, name = d.name, loot = loot, quests = {}, use = {} }
 	for _, h in ipairs(hs) do
 		local done = C().IsQuestReadyForTurnIn(h.id) and true or false
 		m.quests[#m.quests + 1] = { id = h.id, title = titleOf(h.id, h.q), done = done, objectives = objectives(h, bosses) }
 		if not done then
-			open[h.id] = true
 			for _, f in ipairs(facts(h.q)) do
 				if f.useItem and itemCount(f.useItem) > 0 then m.use[#m.use + 1] = { item = f.useItem, quest = h.id } end
 			end
 		end
-	end
-	-- Encounters first in kill order, then the rare and optional ones.
-	local dead, nextSet = state().dead, false
-	local ordered = {}
-	for _, b in ipairs(bosses) do if not b.role then ordered[#ordered + 1] = b end end
-	for _, b in ipairs(bosses) do if b.role then ordered[#ordered + 1] = b end end
-	for _, b in ipairs(ordered) do
-		local isDead = dead[b.order] and true or false
-		local st = "ahead"
-		if isDead then st = "dead" elseif not nextSet and not b.role then st, nextSet = "next", true end
-		if not b.role then
-			m.bossesTotal = m.bossesTotal + 1
-			if isDead then m.bossesDone = m.bossesDone + 1 end
-		end
-		local ties = {}
-		for _, tie in ipairs(b.quests or {}) do
-			local id = tie.id
-			local mine = ((tie.how == "item" or tie.how == "kill") and open[id])
-				or (tie.how == "starts" and not (held(id) or C().IsQuestCompleted(id)))
-			if mine then
-				ties[#ties + 1] = { how = tie.how, item = tie.item, itemName = tie.item and (C().GetItemName(tie.item) or tie.itemName) or nil,
-					quest = id, pending = tie.item and pendingFor(id, tie.item) or false }
-			end
-		end
-		m.bosses[#m.bosses + 1] = { order = b.order, name = b.name, npc = b.npc, state = st, role = b.role, ties = ties }
 	end
 	return m
 end
@@ -298,9 +278,8 @@ local function bossBy(field, value)
 	return nil
 end
 
-local function onDied()
-	local _, sub, _, _, _, _, _, guid = CombatLogGetCurrentEventInfo()
-	if sub ~= "UNIT_DIED" or type(guid) ~= "string" or (issecretvalue and issecretvalue(guid)) then return end
+local function onDied(_, guid)
+	if type(guid) ~= "string" or (issecretvalue and issecretvalue(guid)) then return end
 	local kind, _, _, _, _, id = strsplit("-", guid)
 	if kind ~= "Creature" then return end
 	local b = bossBy("npc", tonumber(id))
@@ -311,7 +290,7 @@ local listening = false
 local function listen(on)
 	if on == listening then return end
 	listening = on
-	if on then ns.RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED", onDied) else ns.UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED", onDied) end
+	if on then ns.RegisterEvent("UNIT_DIED", onDied) else ns.UnregisterEvent("UNIT_DIED", onDied) end
 end
 
 local function where()
@@ -321,6 +300,15 @@ local function where()
 	return Dungeons.ForMap(C().GetInstanceMapID())
 end
 
+local function serverNow() return C().Now() end
+local timed = false -- the way back in's end is timed this session (check)
+
+-- The Engine weighs the pick-up guide's way in again (Run.BackIn may have turned).
+local function backInChanged()
+	local E = ns.Engine
+	if E and E.RequestUpdate then E.RequestUpdate() end
+end
+
 local function check()
 	local was = key
 	key = where()
@@ -328,22 +316,84 @@ local function check()
 		local s = state()
 		local St = ns.Maps and ns.Maps.GetInstanceStatus and ns.Maps.GetInstanceStatus()
 		local entered = St and St.run and St.run.entered or nil
-		if s.key ~= key or (entered and s.entered ~= entered) then
-			s.key, s.entered, s.dead = key, entered, {}
+		if s.key ~= key or (entered and s.entered ~= entered) or (not entered and s.left and serverNow() - s.left > Run.RESUME) then
+			s.key, s.entered, s.dead, s.gone = key, entered, {}, nil
 			loot = {}
 		end
-		local needLog = false
+		s.left = nil
+		local needDeaths = false
 		for _, b in ipairs(Dungeons.Bosses(key)) do
-			if b.npc and not b.encounter then needLog = true; break end
+			if b.npc and not b.encounter then needDeaths = true; break end
 		end
-		listen(needLog)
+		listen(needDeaths)
 	else
 		listen(false)
 		loot = {}
+		-- Stepped out of the run (or out at login): the way back in stands until Run.RESUME after
+		-- that, then the guide is told (once a session, besides each time the player steps out).
+		local s = ns.CharState().dungeonRun
+		if type(s) ~= "table" then s = nil end
+		if s and was and s.key == was then s.left = serverNow() end
+		local left = s and s.left and Run.RESUME - (serverNow() - s.left)
+		if left and left >= 0 and (was or not timed) and ns.After then
+			timed = true
+			ns.After(left + 1, backInChanged)
+		end
 	end
 	if was ~= key or key then changed() end
 end
 Run.Check = check
+
+-- The memo of Run.BackIn: one answer a frame (the Engine asks on each evaluation).
+local backKey, backAt, backAnswer
+
+-- Whether the run of dungeon k is over by its record: its instance run reset
+-- (Maps/Instances.lua's run record, matched by when it was entered), its last
+-- encounter boss down, or no quest of its page left in the log with
+-- objectives open.
+local function runOver(s, k)
+	local runs = s.entered and ns.CharState().instanceRuns
+	if type(runs) == "table" then
+		for i = #runs, 1, -1 do
+			local r = runs[i]
+			if type(r) == "table" and r.entered == s.entered then
+				if r.reset then return true end
+				break
+			end
+		end
+	end
+	local last
+	for _, b in ipairs(Dungeons.Bosses(k)) do
+		if not b.role and (not last or (b.order or 0) > (last.order or 0)) then last = b end
+	end
+	if last and type(s.dead) == "table" and s.dead[last.order] then return true end
+	for _, q in ipairs(Dungeons.Quests(k)) do
+		if held(q.id) and not C().IsQuestReadyForTurnIn(q.id) then return false end
+	end
+	return true
+end
+
+function Run.BackIn(k)
+	if not k or k == key then return nil end
+	local s = ns.CharState().dungeonRun
+	if type(s) ~= "table" or s.key ~= k or not s.left or s.gone then return nil end
+	if serverNow() - s.left > Run.RESUME then return nil end
+	local t = now()
+	if backKey == k and backAt == t then return backAnswer end
+	backKey, backAt, backAnswer = k, t, (not runOver(s, k)) or nil
+	return backAnswer
+end
+
+-- Another guide opened (not this dungeon's pick-up guide, rebuilt): the run is
+-- no longer the pick-up guide's to lead back to.
+ns.On("GUIDE_PLACED", function(guideId)
+	local s = ns.CharState().dungeonRun
+	if type(s) ~= "table" or not s.key or s.gone then return end
+	local Lk = ns.Lookup
+	if Lk and Lk.GuideId and guideId == Lk.GuideId("pickup", s.key) then return end
+	s.gone = true
+	backInChanged()
+end)
 
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", check)
 ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", check)
@@ -366,7 +416,3 @@ local function recount()
 end
 ns.RegisterEvent("BAG_UPDATE_DELAYED", recount)
 ns.RegisterEvent("QUEST_LOG_UPDATE", recount)
--- A tracker setting (bossesAlone) changes what the model holds.
-ns.On("SETTING_CHANGED", function(path)
-	if path == "" or path == "trackers" or (type(path) == "string" and path:sub(1, 17) == "trackers.dungeon.") then rev = rev + 1 end
-end)

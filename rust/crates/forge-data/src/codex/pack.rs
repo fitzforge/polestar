@@ -503,7 +503,57 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("unseen").truthy() {
 		parts.push("n".into());
 	}
+	// Done before something wears off (merge.rs `public_timed`: Mother's Milk's poison): `w`. An older reader skips it
+	// (no objective kind is w).
+	if rec.get("timed").truthy() {
+		parts.push("w".into());
+	}
+	// Offered again once handed in (quests.json `repeatable`: A Broken Trap): `y`. An older reader skips it (no objective
+	// kind is y).
+	if rec.get("repeatable").truthy() {
+		parts.push("y".into());
+	}
+	// What kind of quest it is (questlog.rs): K<code>, none for solo. Upper case, as every field below: an older reader
+	// skips them (no objective kind is upper case).
+	if let Some(code) = rec.get("kind").as_str().and_then(kind_code) {
+		parts.push(format!("K{code}"));
+	}
+	// Where the quest log files it: Z<AreaTable id>,<uiMap>, the map empty when the area lies on none (an instance).
+	if rec.get("logArea").num() > 0.0 {
+		parts.push(format!("Z{},{}", num(&rec.get("logArea"))?, num(&rec.get("logZone"))?));
+	}
+	// Established players were offered it on Forever (data/recorded/seen.json): `S`.
+	if rec.get("seen").truthy() {
+		parts.push("S".into());
+	}
+	// What it pays (Forever's web quest lists): M<copper>, and R<faction>,<amount>,... (`R` alone: no reputation).
+	// Each absent when unknown.
+	if !rec.get("money").is_nullish() {
+		parts.push(format!("M{}", num(&rec.get("money"))?));
+	}
+	if rec.get("rep").is_arr() {
+		let mut r = Vec::new();
+		for p in rec.get("rep").items() {
+			r.push(format!("{},{}", num(&p.at(0))?, num(&p.at(1))?));
+		}
+		parts.push(format!("R{}", r.join(",")));
+	}
 	Ok(parts.join(";"))
+}
+
+/// A quest kind's pack code (Codex.lua `QUEST_KIND`); None for solo, which has no field.
+fn kind_code(kind: &str) -> Option<char> {
+	Some(match kind {
+		"class" => 'c',
+		"profession" => 'p',
+		"dungeon" => 'd',
+		"raid" => 'r',
+		"group-elite" => 'g',
+		"pvp" => 'v',
+		"event" => 'e',
+		"repeatable" => 'y',
+		_ => return None,
+	})
 }
 
 fn boss_ref(b: &V) -> Result<String, String> {
@@ -1097,5 +1147,29 @@ mod tests {
 		};
 		assert!(encode_quest(&quest(r#", "unseen": true"#)).unwrap().ends_with(";n"));
 		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "n"));
+	}
+
+	#[test]
+	fn a_quest_done_before_something_wears_off_carries_w() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 4866, "level": 60, "minLevel": 55, "faction": null, "races": null, "classes": null, "zone": 1428, "start": {{ "npc": [9563], "object": [], "item": [] }}, "end": {{ "npc": [9563], "object": [] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "timed": true"#)).unwrap().ends_with(";w"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "w"));
+	}
+
+	#[test]
+	fn a_repeatable_quest_carries_y() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 1193, "level": 60, "minLevel": 56, "faction": null, "races": null, "classes": null, "zone": 2557, "start": {{ "npc": [], "object": [179485], "item": [] }}, "end": {{ "npc": [], "object": [179485] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "repeatable": true"#)).unwrap().ends_with(";y"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "y"));
 	}
 }

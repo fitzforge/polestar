@@ -84,7 +84,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 			"rewardHighlight", "rewardAutoPick", "flightAutoOpen", "flightHighlight", "flightAutoTake", "deathHelper", "instantQuestText",
 			"skipGossip", "fastLoot", "declineDuels", "repairGuild", "hideErrors", "autoReleasePvP", "declineGuildInvites",
 			"declinePartyStrangers", "acceptPartyFriends", "acceptSummon", "acceptResurrect", "buyGoals",
-			"rewardEquip", "autoBind", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
+			"rewardEquip", "autoBind", "autoReplaceEnchant", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
 			"questLoot", "instanceTrack" }) do keys[k] = Polestar.GetDefault("qol." .. k) end
 		emit(keys)
 	"#);
@@ -114,6 +114,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 	assert_eq!(defaults["rewardEquip"], false, "wearing rewards is off by default");
 	assert_eq!(defaults["spareBag"], false, "equipping a spare bag is off by default");
 	assert_eq!(defaults["autoBind"], false, "binding the Hearthstone is off by default");
+	assert_eq!(defaults["autoReplaceEnchant"], false, "replacing an enchant without asking is off by default");
 	assert_eq!(defaults["hideQuestTracker"], false, "the game's quest tracker shows by default");
 	assert_eq!(defaults["sellJunk"], true);
 }
@@ -1051,8 +1052,9 @@ fn mark_target_switched_off_on_the_target_button_and_step_key_put_a_skull_on_a_l
 }
 
 // The target button, its rows and the step key: a left click targets (and marks), a right click does the same and
-// pings for the group (Fitz, 2026-11-27, from uNBEx's idea: it replaces the "Ping what they target" setting). Both
-// macros are attributes: macrotext / macrotext2. The rare button always pings.
+// pings for the group (Fitz, 2026-11-27, from uNBEx's idea), whatever "Ping what they target" says (off by default:
+// the left click pings too only with it on). Both macros are attributes: macrotext / macrotext2. The rare button
+// always pings.
 #[test]
 fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_left_click_never_does_the_rare_button_always_pings_the_mark_last() {
 	let script = r#"
@@ -1063,7 +1065,7 @@ fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_lef
 		Polestar.Fire("RARE_NEARBY")
 		stub.runTimers()
 		local function both(b) return { b:GetAttribute("macrotext"), b:GetAttribute("macrotext2"), b:GetAttribute("type"), b:GetAttribute("type2") } end
-		emit({ Polestar.GetDefault("qol.pingTarget") == nil, Polestar.GetDefault("qol.markTarget"), r:GetAttribute("macrotext"), r:GetAttribute("macrotext2") or false })
+		emit({ Polestar.GetDefault("qol.pingTarget"), Polestar.GetDefault("qol.markTarget"), r:GetAttribute("macrotext"), r:GetAttribute("macrotext2") or false })
 		emit({ both(t), both(s) })
 		set("markTarget", true)
 		emit({ both(t), both(s) })
@@ -1076,7 +1078,11 @@ fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_lef
 	let plain = |name: &str| format!("/cleartarget [nocombat][dead]\n/targetexact {name}\n/cleartarget [dead]");
 	let out = run_with(script, "SLASH_PING1 = \"/ping\"", None);
 	let ping = |name: &str| plain(name) + "\n/ping [@target]";
-	assert_eq!(out[0], json!([true, true, ping("Thuros Lightfingers"), false]), "the setting is gone, marking is on by default (Fitz, 2026-11-13), the rare button always pings on its left click");
+	assert_eq!(
+		out[0],
+		json!([false, true, ping("Thuros Lightfingers"), false]),
+		"Ping what they target is off by default, marking on (Fitz, 2026-11-13), the rare button always pings on its left click"
+	);
 	let both = |left: &str, right: &str| json!([[left, right, "macro", "macro"], [left, right, "macro", "macro"]]);
 	assert_eq!(out[1], both(&plain("Kobold Vermin"), &ping("Kobold Vermin")), "left: no ping; right: the same with the ping, at once (no setting)");
 	let marked = plain("Kobold Vermin") + "\n/tm [@target,harm,nodead] !8";
@@ -1260,41 +1266,28 @@ fn secure_buttons_answer_only_the_left_and_the_right_button_so_the_game_s_ping_k
 	assert_eq!(o["unchanged"], json!(true), "the macros are left alone");
 }
 
-// "Ping what they target" (qol.pingTarget) is gone, replaced by the right click: an old save that has it loads,
-// silently drops the value from the settings in use and from the saved profiles, keeps its other settings, and the
-// buttons work as new. (The whole addon: the migration registry is Core/Profiles.lua's.)
+// "Ping what they target" (qol.pingTarget) is back in 0.4.4.2 (0.4.4 had dropped it with a migration, which is gone
+// too): a 0.4.3.1 save that has it on keeps it, in the settings in use and in the saved profiles, and the left click
+// pings again. (The whole addon: the migration registry is Core/Profiles.lua's.)
 #[test]
-fn the_ping_what_they_target_setting_is_gone_an_old_save_loads_and_drops_its_value_silently() {
+fn a_saved_ping_what_they_target_survives_the_load_no_migration_drops_it() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
+		before: "SLASH_PING1 = \"/ping\"".into(),
 		addons: vec![Addon::name("Polestar")],
-		saved: vec![(
-			"Polestar".into(),
-			"PolestarDB = { schema = 1, settings = { qol = { pingTarget = true, trainAll = true } }, profiles = { Alt = { qol = { pingTarget = false, trainAll = true } } } }".into(),
-		)],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { qol = { pingTarget = true } }, profiles = { Alt = { qol = { pingTarget = true } } } }".into())],
 		login: true,
 		script: r#"
-			local s = PolestarDB.settings.qol
-			local alt = PolestarDB.profiles.Alt.qol
-			local said = false
-			for _, m in ipairs(stub.messages) do if m:find("[Pp]ing") then said = true end end
 			emit({
-				gone = Polestar.GetDefault("qol.pingTarget") == nil and s.pingTarget == nil and alt.pingTarget == nil,
-				kept = { s.trainAll, alt.trainAll },
-				ran = PolestarDB.migrations.pingTargetGone,
-				silent = not said,
-				button = PolestarTargetButton ~= nil,
+				on = Polestar.Get("qol.pingTarget"),
+				alt = PolestarDB.profiles.Alt.qol.pingTarget,
+				migration = PolestarDB.migrations and PolestarDB.migrations.pingTargetGone or false,
+				ping = Polestar.QoL.Buttons.QuestPingLine() or false,
 			})
 		"#
 		.into(),
-		..Default::default()
 	});
-	let o = &out[0];
-	assert_eq!(o["gone"], json!(true), "no default, and the saved value is dropped from the settings and the profiles");
-	assert_eq!(o["kept"], json!([true, true]), "the other settings stay");
-	assert_eq!(o["ran"], json!(true), "the migration ran once");
-	assert_eq!(o["silent"], json!(true), "without a word");
-	assert_eq!(o["button"], json!(true), "the buttons load");
+	assert_eq!(out[0], json!({ "on": true, "alt": true, "migration": false, "ping": "/ping [@target]" }), "the saved value stays, no migration ran");
 }
 
 #[test]
@@ -1898,17 +1891,19 @@ fn rare_button_the_founder_in_front_targets_him_by_full_name_then_first_name_and
 		Polestar.Rares = { Nearby = function() return nearby end, IsFounder = function(n) return n == "Fitz Polestar" end }
 		Polestar.Fire("RARE_NEARBY")
 		stub.runTimers()
-		emit({ b:GetAttribute("type"), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
+		-- The founder's wave is on type1 alone (a plain left click, #4987), a rare's macro on type.
+		local function types() return { b:GetAttribute("type") or false, b:GetAttribute("type1") or false } end
+		emit({ types(), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		emit({ Polestar.QoL.Buttons.FounderMacro("Bad\n/run X()") or "nil" })
 	"#);
 	let founder = "/cleartarget [nocombat]\n/targetexact Fitz Polestar\n/targetexact [noexists] Fitz\n/wave";
-	assert_eq!(out[0], json!(["macro", founder, true, "Fitz Polestar"]));
-	assert_eq!(out[1], "/cleartarget [nocombat][dead]\n/targetexact Hogger\n/cleartarget [dead]", "a rare in front: its own macro, the founder left out");
-	assert_eq!(out[2], founder, "and back to him");
+	assert_eq!(out[0], json!([[false, "macro"], founder, true, "Fitz Polestar"]));
+	assert_eq!(out[1], json!([["macro", false], "/cleartarget [nocombat][dead]\n/targetexact Hogger\n/cleartarget [dead]"]), "a rare in front: its own macro on type, the founder left out");
+	assert_eq!(out[2], json!([[false, "macro"], founder]), "and back to him");
 	assert_eq!(out[3], json!(["nil"]));
 }
 
@@ -3310,6 +3305,25 @@ fn merchant_a_grey_item_a_quest_still_needs_is_not_sold() {
 	sold.sort();
 	assert_eq!(sold, vec![1, 1, 1, 1, 1]);
 	assert!(out[1].as_array().unwrap().contains(&json!(5)), "item 5 stays in the bags");
+}
+
+// #3979 (FeelTheGurn): ten Singing Blue Crystals, grey, farmed for a guide on the route but not the active tab's,
+// went with the junk. A grey item a guide ahead uses (the tooltip's "Don't sell, used in guides") stays.
+#[test]
+fn merchant_a_grey_item_a_guide_ahead_uses_is_not_sold() {
+	let out = run(&[
+		BAGS,
+		r#"
+		q.engine.itemGuides = { [5] = { { guide = { id = "later", title = "Later", steps = {} } } } }
+		q.openMerchant()
+		stub.advance(2)
+		emit(q.sold)
+	"#,
+	]
+	.concat());
+	let mut sold: Vec<i64> = out[0].as_array().unwrap().iter().map(|v| v.as_i64().unwrap()).collect();
+	sold.sort();
+	assert_eq!(sold, vec![1, 1, 1, 1, 1], "the Ruined Pelt (5) stays");
 }
 
 #[test]
@@ -5057,6 +5071,56 @@ fn bind_at_the_step_s_innkeeper_picks_the_bind_option_and_confirms_the_bind_off_
 	assert_eq!(out[4], 90);
 }
 
+// ---------------------------------------------------------------------------
+// Replacing an enchant on your own gear
+// ---------------------------------------------------------------------------
+
+// Enchanting an item that already has an enchant: the game's question (the event, then Blizzard's popup of the same
+// name). replace(event) counts what answered it and whether the popup closed.
+const REPLACE: &str = r#"
+local function replace(event)
+	q.calls = {}
+	q.showPopup(event); stub.fire(event, "Minor Stamina", "Lesser Agility"); stub.runTimers()
+	local open = q.shownPopups[event] ~= nil
+	q.shownPopups[event] = nil
+	return { scroll = #calls("ReplaceEnchant"), tradeskill = #calls("ReplaceTradeskillEnchant"), closed = #calls("StaticPopup_Hide"), open = open }
+end
+"#;
+
+#[test]
+fn replace_enchant_answers_the_game_s_question_on_your_own_gear_off_by_default_never_in_a_trade_or_with_shift() {
+	let out = run(&[
+		REPLACE,
+		r#"
+		emit({ answer = replace("REPLACE_ENCHANT"), watching = QoL.Watching("REPLACE_ENCHANT") })
+		set("autoReplaceEnchant", true)
+		emit({ answer = replace("REPLACE_ENCHANT"), said = printed("Replaced Minor Stamina with Lesser Agility."), watching = QoL.Watching("REPLACE_ENCHANT") })
+		emit(replace("REPLACE_TRADESKILL_ENCHANT"))
+		-- In a trade window the item is someone else's.
+		emit(replace("TRADE_REPLACE_ENCHANT"))
+		stub.keys.shift = true
+		emit(replace("REPLACE_ENCHANT"))
+		stub.keys.shift = false
+		-- Names the client keeps secret: the answer still, a line without them.
+		local secret = issecretvalue
+		issecretvalue = function(v) return v == "Minor Stamina" end
+		emit({ answer = replace("REPLACE_ENCHANT"), said = printed("Replaced the enchant.") })
+		issecretvalue = secret
+		set("autoReplaceEnchant", false)
+		emit({ answer = replace("REPLACE_ENCHANT"), watching = QoL.Watching("REPLACE_ENCHANT") })
+	"#,
+	]
+	.concat());
+	let none = json!({ "scroll": 0, "tradeskill": 0, "closed": 0, "open": true });
+	assert_eq!(out[0], json!({ "answer": none.clone(), "watching": false }), "off by default: the game asks");
+	assert_eq!(out[1], json!({ "answer": { "scroll": 1, "tradeskill": 0, "closed": 1, "open": false }, "said": true, "watching": true }));
+	assert_eq!(out[2], json!({ "scroll": 0, "tradeskill": 1, "closed": 1, "open": false }), "from the profession window");
+	assert_eq!(out[3], none, "a trade window is left to the player");
+	assert_eq!(out[4], none, "Shift held: the game asks");
+	assert_eq!(out[5], json!({ "answer": { "scroll": 1, "tradeskill": 0, "closed": 1, "open": false }, "said": true }), "secret names");
+	assert_eq!(out[6], json!({ "answer": none, "watching": false }), "turned off again");
+}
+
 // #1965: Menethil Harbor's step binds at Innkeeper Helbrek, then buys a Flagon of Dwarven Honeymead from him. The
 // step's gossip opened his goods for the buy, and the bind the arrow asked for was gone. The bind comes first: with
 // automatic binding off, his gossip stays open for the player; once bound, the buy opens the goods.
@@ -6131,6 +6195,82 @@ fn rest_a_real_change_fires_changed_and_the_minute_redraw_does_not() {
 	"#);
 	assert_eq!(out[0], 1, "the same aura twice: one change");
 	assert_eq!(out[1], json!([2, true, false, "Boosted Rest: 2m"]), "the redraw at the minute is no change");
+}
+
+// UNIT_AURA reads only the aura (never bag count/cooldown), bag events read only the bag (never auras),
+// sub-second float jitter in expirationTime / cooldown end fires no QOL_REST_UPDATED, small campfire shifts
+// wait for a real renewal (>=5 s) before broadcasting changed=true, and secret aura times stay safe.
+#[test]
+fn rest_splits_aura_and_bag_reads_and_ignores_subsecond_timer_jitter() {
+	let out = run(r#"
+		local R, C = QoL.Rest, Polestar.Compat
+		local seen = {}
+		Polestar.On("QOL_REST_UPDATED", function(changed) seen[#seen + 1] = changed end)
+		local auraCalls, countCalls, cdCalls = 0, 0, 0
+		local origAura = C_UnitAuras.GetPlayerAuraBySpellID
+		local origCount, origCd = C.GetItemCount, C.GetItemCooldown
+		C_UnitAuras.GetPlayerAuraBySpellID = function(...) auraCalls = auraCalls + 1; return origAura(...) end
+		C.GetItemCount = function(...) countCalls = countCalls + 1; return origCount(...) end
+		C.GetItemCooldown = function(...) cdCalls = cdCalls + 1; return origCd(...) end
+
+		local now = GetTime()
+		q.auras[1229451] = { spellId = 1229451, duration = 3600, expirationTime = now + 2500 }
+		stub.fire("UNIT_AURA", "player")
+		local onAura = { aura = auraCalls, count = countCalls, cd = cdCalls, events = #seen, last = seen[#seen] }
+
+		auraCalls, countCalls, cdCalls = 0, 0, 0
+		q.addItem(0, 1, 211527, 1)
+		q.cooldowns[211527] = { now - 60, 780 }
+		stub.fire("BAG_UPDATE_DELAYED")
+		stub.fire("BAG_UPDATE_COOLDOWN")
+		local onBag = { aura = auraCalls, count = countCalls, cd = cdCalls, events = #seen, last = seen[#seen] }
+
+		-- Sub-second float jitter on aura expirationTime and bag cooldown fires 0 extra events.
+		local beforeJitter = #seen
+		q.auras[1229451].expirationTime = now + 2500.2
+		stub.fire("UNIT_AURA", "player")
+		q.auras[1229451].expirationTime = now + 2499.85
+		stub.fire("UNIT_AURA", "player")
+		q.cooldowns[211527] = { now - 59.75, 780 }
+		stub.fire("BAG_UPDATE_COOLDOWN")
+		local afterJitter = #seen
+
+		-- Small campfire shift (+3 s, within the same minute) keeps Left() accurate without changed=true;
+		-- a second +3 s (+6 s total from the last announced end) fires changed=true.
+		q.auras[1229451].expirationTime = now + 2503
+		stub.fire("UNIT_AURA", "player")
+		local afterSmall = { events = #seen, left = math.floor(R.Left() + 0.5) }
+		q.auras[1229451].expirationTime = now + 2506
+		stub.fire("UNIT_AURA", "player")
+		local afterRenew = { events = #seen, last = seen[#seen], left = math.floor(R.Left() + 0.5) }
+
+		-- Secret expirationTime in combat reads as on without an end time and never throws.
+		local SECRET = 987654
+		local origSecret = issecretvalue
+		issecretvalue = function(v) return v == SECRET end
+		q.auras[1229451] = { spellId = 1229451, duration = 3600, expirationTime = SECRET }
+		stub.fire("UNIT_AURA", "player")
+		local secretState = { left = R.Left(), part = R.Parts()[1] }
+		issecretvalue = origSecret
+
+		C_UnitAuras.GetPlayerAuraBySpellID = origAura
+		C.GetItemCount, C.GetItemCooldown = origCount, origCd
+		emit({
+			onAura = onAura, onBag = onBag,
+			jitterEvents = afterJitter - beforeJitter,
+			afterSmall = afterSmall, afterRenew = afterRenew,
+			secretState = secretState,
+		})
+	"#);
+	let r = &out[0];
+	assert_eq!(r["onAura"], json!({ "aura": 1, "count": 0, "cd": 0, "events": 1, "last": true }), "UNIT_AURA reads only aura: {r}");
+	assert_eq!(r["onBag"]["aura"], 0, "bag events never query auras: {r}");
+	assert!(r["onBag"]["count"].as_i64().unwrap() >= 1 && r["onBag"]["cd"].as_i64().unwrap() >= 1, "bag events read bag & cooldown: {r}");
+	assert_eq!(r["onBag"]["events"], 2, "bag cooldown start fires once: {r}");
+	assert_eq!(r["jitterEvents"], 0, "sub-second float jitter fires no QOL_REST_UPDATED: {r}");
+	assert_eq!(r["afterSmall"], json!({ "events": 2, "left": 2503 }), "small shift updates Left() without spurious broadcast: {r}");
+	assert_eq!(r["afterRenew"], json!({ "events": 3, "last": true, "left": 2506 }), "cumulative >=5 s renewal fires changed=true: {r}");
+	assert_eq!(r["secretState"], json!({ "left": true, "part": "Boosted Rest: on" }), "secret expirationTime stays safe: {r}");
 }
 
 #[test]

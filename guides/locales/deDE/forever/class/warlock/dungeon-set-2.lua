@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Deathmist Raiment (Dungeon Set 2)"] = "Gewand des Todesnebels (Dungeonset 2)",
 	["The level 60 upgrade of your Dreadmist Raiment: a long chain, most of it dungeon runs for a group."] = "Die Aufwertung deiner Gewandung des Schreckensnebels auf Stufe 60: eine lange Questreihe, größtenteils Dungeonläufe für eine Gruppe.",
-	["Deathmist Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Dreadmist Raiment piece"] = "Gewand des Todesnebels: das Dungeonset 2 deiner Klasse, acht Teile, jedes eingetauscht gegen sein Teil des Schreckensnebelgewands",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -62,18 +61,18 @@ return {
 	-- Step 10: Scorched Ectoplasm
 	-- {area:2738} Southwind Village
 	-- plural, as words: Tortured Druids = {npc:12178} Tortured Druid
-	["Tortured Druids and Sentinels (level 55-57, not elite) haunt {area:2738}, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes."] = "",
+	["Tortured Druids and Sentinels (level 55-57, not elite) haunt {area:2738}, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes."] = "Die Gequälten Druiden und Schildwachen spuken in {area:2738} (Stufe 55-57, keine Elite; Silithiden können beim Tod dazukommen). Ektoplasma droppt nur von einem Geist, der im Leuchten des Destillierers stirbt, das ein paar Minuten hält.",
 
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936} und {item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "{npc:7523} und {npc:7524} schweben um {area:2251} herum (Stufe 54-56, keine Elite), und Ektoplasma droppt nur von einem Geist, der im Leuchten des Destillierers stirbt. {npc:16015} verkauft die Rute (40 Gold) in der Höhle am Eingang von {area:2256}, mit Elite-Dämonen in der Schlucht dahinter. {quest:8928} verlangt sie später, der Kauf jetzt erspart dir den Rückweg.",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant · Eyeless Watchers = {npc:8539} Eyeless Watcher · Death Singers = {npc:8542} Death Singer · Hate Shriekers = {npc:8541} Hate Shrieker
-	["Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around {area:2272} in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it."] = "",
+	["Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around {area:2272} in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it."] = "Unsichtbare Diener, Augenlose Beobachter, Todessänger und Hassschreier (Stufe 55-59, keine Elite) lassen es fallen, viele davon um {area:2272} im Nordosten. Ektoplasma droppt nur von einem Geist, der im Leuchten des Destillierers stirbt, das ein paar Minuten hält, und die Furcht der Schreier kann dich daraus tragen.",
 
 	-- Step 13: Mux Manascrambler: Magma Lord Bokk
 	["Bring the distiller back with the ectoplasm: it is handed in too."] = "Bring den Destillierer mit dem Ektoplasma zurück: Er wird ebenfalls abgegeben.",
@@ -98,7 +97,7 @@ return {
 
 	-- Step 18: Anthion Harmon
 	-- {npc:16016} Anthion Harmon · {area:2279} Stratholme · {item:22115} Extra-Dimensional Ghost Revealer
-	["{npc:16016}'s ghost is on the bridge before {area:2279}'s main gate, and only the {item:22115} shows him."] = "",
+	["{npc:16016}'s ghost is on the bridge before {area:2279}'s main gate, and only the {item:22115} shows him."] = "Der Geist von {npc:16016} steht auf der Brücke vor dem Haupttor von {area:2279}, und nur mit {item:22115} siehst du ihn.",
 
 	-- Step 19: Dead Man's Plea
 	-- {quest:8945} Dead Man's Plea · {npc:16016} Anthion Harmon · {npc:16031} Ysida Harmon · {npc:10440} Baron Rivendare · {area:2279} Stratholme
@@ -146,8 +145,7 @@ return {
 
 	-- Step 29: The Challenge
 	-- {npc:16032} Falrin Treeshaper · {item:21986} Banner of Provocation · {area:1584} Blackrock Depths
-	-- was: ["{npc:16032} finishes the {item:21986}: plant it in the Ring of Law in {area:1584}."] = "{npc:16032} stellt {item:21986} fertig: Platziere es im Ring des Gesetzes in {area:1584}."
-	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "",
+	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "{npc:16032} stellt {item:21986} für den Ring des Gesetzes in {area:1584} fertig.",
 
 	-- Step 30: Blackrock Depths: the Ring of Law
 	-- {area:1584} Blackrock Depths
@@ -163,16 +161,15 @@ return {
 
 	-- Step 34: Bodley
 	-- {npc:16033} Bodley · {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {quest:8961} Three Kings of Flame · {item:21987} Incendicite of Incendius · {npc:9017} Lord Incendius · {area:1584} Blackrock Depths · {item:21988} Ember of Emberseer · {npc:9816} Pyroguard Emberseer · {item:21989} Cinder of Cynders · {npc:15206} Duke of Cynders · {zone:1451} Silithus · {item:22014} Hallowed Brazier · {faction:529} Argent Dawn
-	-- was: ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}: use the Ghost Revealer there. {quest:8961} wants the {item:21987} ({npc:9017} in {area:1584}), the {item:21988} ({npc:9816} in Upper Blackrock Spire), the {item:21989} (the {npc:15206} in {zone:1451}) and a {item:22014} from the {faction:529}."] = "Der Geist von {npc:16033} steht auf dem Felsvorsprung vor dem Portal nach {area:1583}, hoch oben in {area:254}: Benutze dort den Geisterenthüller. {quest:8961} verlangt {item:21987} ({npc:9017} in {area:1584}), {item:21988} ({npc:9816} in der Oberen Schwarzfelsspitze), {item:21989} ({npc:15206} in {zone:1451}) und {item:22014} von {faction:529}."
-	["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:21989} (the {npc:15206}, {zone:1451}) and a {item:22014} from the {faction:529}."] = "",
+	["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:21989} (the {npc:15206}, {zone:1451}) and a {item:22014} from the {faction:529}."] = "Der Geist von {npc:16033} steht auf dem Felsvorsprung vor dem Portal nach {area:1583}, hoch oben in {area:254}, und nur mit dem Geisterenthüller siehst du ihn. {quest:8961} verlangt {item:21987} ({npc:9017}, {area:1584}), {item:21988} ({npc:9816}, Obere Schwarzfelsspitze), {item:21989} ({npc:15206}, {zone:1451}) und {item:22014} von {faction:529}.",
 
 	-- Step 36: Honored with the Argent Dawn
 	-- {faction:529} Argent Dawn
 	["Honored with the {faction:529}"] = "Wohlwollend bei {faction:529}",
 	-- {item:22014} Hallowed Brazier · {item:12846} Argent Dawn Commission · {area:2279} Stratholme · {area:2057} Scholomance · {area:2268} Light's Hope Chapel
-	["The {item:22014} is sold only at Honored. The Scourge drop Scourgestones for the Argent officers only while the {item:12846} is worn. Every Scourge kill in the Plaguelands counts, {area:2279} and {area:2057} undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each."] = "",
+	["The {item:22014} is sold only at Honored. The Scourge drop Scourgestones for the Argent officers only while the {item:12846} is worn. Every Scourge kill in the Plaguelands counts, {area:2279} and {area:2057} undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each."] = "{item:22014} wird erst ab Wohlwollend verkauft. Die Geißel lässt Geißelsteine nur fallen, solange du {item:12846} trägst, und die Offiziere der Argentumdämmerung nehmen sie gegen Ruf zurück. Jeder Geißel-Kill in den Pestländern zählt, die Untoten in {area:2279} und {area:2057} geben bis Wohlwollend je 5, und die Dungeonquests von {area:2268} je 100-200.",
 	-- {item:12846} Argent Dawn Commission
-	["{item:12846}, while you fight the Scourge"] = "",
+	["{item:12846}, while you fight the Scourge"] = "{item:12846}, solange du gegen die Geißel kämpfst",
 
 	-- Step 37: Hallowed Brazier
 	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:813} Bulwark
@@ -256,6 +253,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Alliance Warlocks: Polestar's quest data doesn't know Forever's {quest:84193} for you yet, so the guide stops here for you until it does. Take it from {npc:16016} and give {npc:230319} your three pieces. {npc:230319} then sends you to {npc:16033}'s ghost in {area:254} (Ghost Revealer): {quest:8961}, your class's two components and two summons, {area:2079}, {quest:8994} and {npc:16042} in Upper Blackrock Spire, then back to her for Saving the Best for Last, which takes your {item:16698} and {item:16700}."] = "Allianz-Hexenmeister: Die Questdaten von Polestar kennen {quest:84193} von Forever für dich noch nicht, daher endet der Guide für dich hier, bis sie es tun. Nimm die Quest bei {npc:16016} an und gib {npc:230319} deine drei Teile. {npc:230319} schickt dich dann zum Geist von {npc:16033} in {area:254} (Geisterenthüller): {quest:8961}, die zwei Komponenten und zwei Beschwörungen deiner Klasse, {area:2079}, {quest:8994} und {npc:16042} in der Oberen Schwarzfelsspitze, dann zurück zu ihr für „Das Beste zum Schluss“, die dir {item:16698} und {item:16700} abnimmt.",
 	-- ["Back to {npc:16016} at {area:2279}'s gate (Ghost Revealer). {quest:84193} takes your {item:16704}: {npc:10436} in {area:2279} (about 18%), your {item:16699}: {npc:10440} in {area:2279} (about 10%), and your {item:16701}: {npc:10503} in {area:2057} (about 17%)."] = "Zurück zu {npc:16016} am Tor von {area:2279} (Geisterenthüller). {quest:84193} nimmt dein {item:16704}: {npc:10436} in {area:2279} (etwa 18 %), dein {item:16699}: {npc:10440} in {area:2279} (etwa 10 %), und dein {item:16701}: {npc:10503} in {area:2057} (etwa 17 %).",
+	-- ["Deathmist Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Dreadmist Raiment piece"] = "Gewand des Todesnebels: das Dungeonset 2 deiner Klasse, acht Teile, jedes eingetauscht gegen sein Teil des Schreckensnebelgewands",
 	-- ["Polestar's quest data doesn't know Forever's Saving the Best for Last for the {npc:235043} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16698} and {item:16700}."] = "Die Questdaten von Polestar kennen Forevers Das Beste kommt zum Schluss für {npc:235043} noch nicht, daher kann dieser Guide es nicht verfolgen: {npc:230317} sollte es dir jetzt anbieten. Nimm es bei ihm an und gib ihm dein {item:16698} und {item:16700}.",
 	-- ["Saving the Best for Last takes your {item:16698}: {npc:1853} in {area:2057} (about 12%), and your {item:16700}: {npc:10363} in Upper Blackrock Spire (about 12%)."] = "Das Beste kommt zum Schluss nimmt dein {item:16698}: {npc:1853} in {area:2057} (etwa 12 %), und dein {item:16700}: {npc:10363} in der Oberen Schwarzfelsspitze (etwa 12 %).",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "Die Gequälten Druiden und Schildwachen spuken in {area:2738} in {zone:1451} (Stufe 55-57, keine Elite; Silithiden können beim Tod dazukommen). Stell {item:21946} zwischen den Geistern auf, zieh sie in sein Leuchten und töte sie dort, während du selbst darin stehst: Ektoplasma droppt nur von einem Geist, der im Leuchten stirbt. Es hält ein paar Minuten, dann stell es erneut auf.",

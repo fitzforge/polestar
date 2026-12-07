@@ -9,6 +9,11 @@
 
 local ADDON, ns = ...
 Polestar = ns
+-- What the login costs Polestar, taken every session (Core/Perf.lua's login times
+-- reads it): when its files began to load (debugprofilestop) and the Lua
+-- heap then; below, each lifecycle stage and its slowest callbacks, and the
+-- addons Polestar loads (ns.NoteLoad).
+ns.LoginStamps = { start = debugprofilestop and debugprofilestop() or nil, startKB = collectgarbage("count"), loads = {} }
 
 ns.name = ADDON
 ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "dev"
@@ -116,10 +121,34 @@ function ns.Decimal(x, places)
 	return (s:gsub("%.", function() return mark end))
 end
 
--- The coins' symbols, gold, silver, copper: the client's own
--- (GOLD_AMOUNT_SYMBOL...; German "G", "S", "K"), else Polestar's translated "g s c".
+-- The coins' symbols, gold, silver, copper, as the game draws money
+-- (GetMoneyString): the coin icons while its colorblind mode is off, the
+-- letters while it is on. The letters are the client's own
+-- (GOLD_AMOUNT_SYMBOL...; German "G", "S", "K"), else Polestar's translated
+-- "g s c". The mode is ENABLE_COLORBLIND_MODE, else the colorblindMode CVar
+-- (before the UI sets the global); a client that tells neither gets the
+-- letters. Asked at each call, so turning the mode on or off shows at the
+-- next redraw.
+local COIN_ICONS = {
+	"|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t",
+	"|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t",
+	"|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+}
+local function colorblindMode()
+	local mode = ENABLE_COLORBLIND_MODE
+	if mode == nil then
+		local get = (C_CVar and C_CVar.GetCVar) or GetCVar
+		if get then
+			local ok, v = pcall(get, "colorblindMode")
+			if ok then mode = v end
+		end
+	end
+	if mode == nil then return true end
+	return tostring(mode) == "1"
+end
 local function coin(client, own) return type(client) == "string" and client ~= "" and client or own end
 function ns.CoinSymbols()
+	if not colorblindMode() then return COIN_ICONS[1], COIN_ICONS[2], COIN_ICONS[3] end
 	return coin(GOLD_AMOUNT_SYMBOL, L["g"]), coin(SILVER_AMOUNT_SYMBOL, L["s"]), coin(COPPER_AMOUNT_SYMBOL, L["c"])
 end
 
@@ -490,6 +519,9 @@ function ns.GamepadUI() return gamepadUI end
 -- sounds are silent; the engine, party sync and the Recorder run on. With
 -- "Keep the arrow when hidden" (PolestarCharDB.hideKeepsArrow) the arrow,
 -- its travel button and its arrival chime stay (Polestar.ArrowHidden).
+-- Hidden, the engine follows the quest log but ranks no candidate goal
+-- again, and with the arrow hidden too the walking router searches nothing
+-- (#4841, Nav.Idle); showing Polestar ranks and measures what it shows.
 --
 -- Polestar's frames on UIParent hang off one layer of its own,
 -- Polestar.UIParent (PolestarUIParent: the screen's size, at UIParent's
@@ -624,8 +656,9 @@ end
 -- paused outside (at: ns.Now() then), "inside" in a dungeon, raid,
 -- battleground or arena (map: its instance map id, when the client gives
 -- it); nil not paused. Core/Pause.lua watches the way in and out and
--- resumes, and ends an armed pause two hours after `at` wherever the player
--- is (a timer); POLESTAR_PAUSED(state | nil, why) says it changed.
+-- resumes, and ends an armed pause pause.lasts after `at` (two hours unless
+-- the player picked another length, or never) wherever the player is (a
+-- timer); POLESTAR_PAUSED(state | nil, why) says it changed.
 ---------------------------------------------------------------------------
 
 -- Instances that count, as the guide window's instance rule has them.
@@ -1294,9 +1327,10 @@ function ns.DragWindow(handle, frame, opts)
 	end)
 end
 
--- The guide window's on/off (ui.shown): the action buttons, the party panel
--- and the rare and transport alerts go with it, the arrow only with
--- nav.hideArrowWithGuide on (Nav.HiddenWithGuide). An instance hide
+-- The guide window's on/off (ui.shown): the party panel and the rare and
+-- transport alerts go with it, the action buttons only with
+-- qol.hideButtonsWithGuide on (the default; QoL.Buttons.Shown), the arrow
+-- only with nav.hideArrowWithGuide on (Nav.HiddenWithGuide). An instance hide
 -- (ui.instance "hide") takes them too; a combat hide leaves them. Hiding
 -- Polestar takes them all, and so does the pause (ns.PauseHides).
 local awayInside = false
@@ -1438,6 +1472,9 @@ function ns.CharState()
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
 	-- reset forgets it, and so does a pack update that changes the guide's steps (checkShape).
 	if type(s.guideDone) ~= "table" then s.guideDone = {} end
+	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
+	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
+	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
 	checkedChar = s
 	return s
 end
@@ -1474,8 +1511,56 @@ end
 
 function ns.IsLoggedIn() return loggedIn end
 
+local stamp = debugprofilestop
+local SLOWEST = 4
+-- A lifecycle queue run, each callback timed (two clock reads each): the
+-- stage's time since t0 and its SLOWEST slowest callbacks, slowest first,
+-- into ns.LoginStamps[stage].
+local function runQueue(queue, stage, t0)
+	if not (stamp and t0) then
+		for i = 1, #queue do call(queue[i]) end
+		return
+	end
+	local slow = {}
+	for i = 1, #queue do
+		local t = stamp()
+		call(queue[i])
+		local ms = stamp() - t
+		local at = #slow + 1
+		while at > 1 and slow[at - 1].ms < ms do at = at - 1 end
+		if at <= SLOWEST then
+			table.insert(slow, at, { fn = queue[i], ms = ms })
+			slow[SLOWEST + 1] = nil
+		end
+	end
+	ns.LoginStamps[stage] = { ms = stamp() - t0, slow = slow }
+end
+
+-- A load-on-demand addon Polestar loaded (Data.Pack, the item database, the
+-- language folder, Polestar_Nav's continent parts): its name, the time the
+-- load took, the Lua heap it grew by, and when (debugprofilestop). The first
+-- MAX_LOADS of the session.
+local MAX_LOADS = 16
+function ns.NoteLoad(name, ms, kb)
+	local loads = ns.LoginStamps.loads
+	if #loads < MAX_LOADS then loads[#loads + 1] = { name = name, ms = ms, kb = kb, at = stamp and stamp() } end
+end
+
+-- pcall(load, name) (load: C_AddOns.LoadAddOn), the load noted when it
+-- happened. -> pcall's returns
+function ns.LoadNoted(load, name)
+	local t, kb = stamp and stamp(), collectgarbage("count")
+	local ok, loaded, reason = pcall(load, name)
+	if ok and loaded and t then ns.NoteLoad(name, stamp() - t, collectgarbage("count") - kb) end
+	return ok, loaded, reason
+end
+
 local function onAddonLoaded(_, name)
 	if name ~= ADDON then return end
+	local t0, times = stamp and stamp(), ns.LoginStamps
+	-- Polestar's files and its saved variables, from the first file.
+	if t0 and times.start then times.files = t0 - times.start end
+	times.filesKB = collectgarbage("count") - times.startKB
 	ns.UnregisterEvent("ADDON_LOADED", onAddonLoaded)
 	newAccount = type(PolestarDB) ~= "table" or PolestarDB == madeDB
 	DB()
@@ -1489,15 +1574,16 @@ local function onAddonLoaded(_, name)
 	initialized = true
 	local queue = initQueue
 	initQueue = nil
-	for i = 1, #queue do call(queue[i]) end
+	runQueue(queue, "init", t0)
 end
 
 local function onLogin()
+	local t0 = stamp and stamp()
 	ns.UnregisterEvent("PLAYER_LOGIN", onLogin)
 	loggedIn = true
 	local queue = loginQueue
 	loginQueue = nil
-	for i = 1, #queue do call(queue[i]) end
+	runQueue(queue, "login", t0)
 	noteMaking = false
 end
 

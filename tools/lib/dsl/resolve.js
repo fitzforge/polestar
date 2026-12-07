@@ -1060,6 +1060,10 @@ function resolveGuide(ast, data, diag, opts = {}) {
 	// shown in the guide menu. Display only: an item's name from the line,
 	// else items.json (an id with neither is an error); a spell needs its name.
 	if (h.reward) {
+		// A guide with more than one choice line (one piece of each slot, a cut per spec) numbers its choice
+		// entries by line (`group`), so the guide menu shows each line as a row of its own; with one choice
+		// line they stay one list, as before.
+		const choiceLines = [...new Set(h.reward.filter((e) => e.choice).map((e) => e.line))];
 		guide.reward = h.reward.map((e) => {
 			if (e.text !== undefined) return { text: e.text };
 			if (e.spell !== undefined) {
@@ -1072,7 +1076,10 @@ function resolveGuide(ast, data, diag, opts = {}) {
 			if (!name) err(e.line, `reward item ${e.item} is not in data; give its name: \`${e.item} "Item name"\``, FIND_ID_HINT);
 			else out.itemName = name;
 			setIf(out, 'quality', e.quality);
-			if (e.choice) out.choice = true;
+			if (e.choice) {
+				out.choice = true;
+				if (choiceLines.length > 1) out.group = choiceLines.indexOf(e.line) + 1;
+			}
 			return out;
 		});
 	}
@@ -1109,6 +1116,7 @@ function resolveGuide(ast, data, diag, opts = {}) {
 			// `done` names a step of the guide being played; the options are also listed from other guides.
 			if (p.k === 'done') err(p.line, '`done` checks a step of the guide being played: it cannot decide a `next` option', 'use a predicate on the character, such as `turnedin <quest>`');
 			else if (p.k === 'group') err(p.line, '`group` asks the player at a step of the guide: it cannot decide a `next` option', 'put `when group <quest>` on the steps of that quest');
+			else if (p.k === 'way') err(p.line, '`way` is the pick made in the guide being played: it cannot decide a `next` option', 'offer the guides of each way with a predicate on the character');
 			else guide.nextWhen[id] = resolveWhen([p], endZone ? endZone.id : null, null, data, warn, guideSides, err);
 		}
 	}
@@ -1336,6 +1344,7 @@ function resolveGuide(ast, data, diag, opts = {}) {
 	if (guide.steps.some((s) => !optIn(s) && s.goals.some(needs))) guide.group = true;
 	gotoHeights(data, guide.steps);
 	checkLabels(ast.steps, err);
+	checkWays(ast.steps, err);
 	checkAlongGoals(guide.steps, warn);
 	checkBackground(ast.steps, guide.steps, err);
 	checkMaterials(guide.steps, warn);
@@ -1407,6 +1416,30 @@ function checkLabels(steps, err) {
 		}
 		for (const p of [...(s.when || []), ...(s.skipto || []).map((k) => k.when)]) {
 			if (p.k === 'done' && !labels.has(p.label)) err(p.line, `unknown label "${p.label}"`, 'name a step with `label <name>`');
+		}
+	});
+}
+
+// A guide's `way` goals are its one choice (docs/GUIDE_FORMAT.md, "Ways"): all in one step, each key once, each
+// `either` when there are several (one pick is the choice), and every `when way <key>` names one of them.
+function checkWays(steps, err) {
+	const ways = new Map(); // key -> line
+	let at = null; // the step of the first way
+	steps.forEach((s, i) => {
+		for (const g of s.goals || []) {
+			if (g.verb !== 'way') continue;
+			if (at === null) at = i;
+			else if (at !== i) err(g.line, 'a guide offers one choice of ways: put every `way` goal in one step', `the first is on line ${ways.values().next().value}`);
+			if (ways.has(g.way)) err(g.line, `duplicate way "${g.way}" (first at line ${ways.get(g.way)})`);
+			else ways.set(g.way, g.line);
+		}
+	});
+	if (at !== null && ways.size > 1) {
+		for (const g of steps[at].goals) if (g.verb === 'way' && !g.either) err(g.line, `\`way ${g.way}\` is one of the step's ways: mark it \`either\``);
+	}
+	steps.forEach((s) => {
+		for (const p of [...(s.when || []), ...(s.skipto || []).map((k) => k.when)]) {
+			if (p && p.k === 'way' && !ways.has(p.way)) err(p.line, `unknown way "${p.way}"`, 'offer it in the guide with `way <key> "<Label>"`');
 		}
 	});
 }
@@ -1628,6 +1661,9 @@ function resolveWhen(list, zoneId, levels, data, warn, sides, err) {
 				else err(p.line, `spell ${p.spell} is no profession specialisation; \`spec\` takes ${specChoices()}`);
 				break;
 			}
+			case 'way':
+				w.way = p.way;
+				break;
 			case 'buff':
 				w.spell = p.spell;
 				break;
@@ -1702,7 +1738,7 @@ function resolveWhen(list, zoneId, levels, data, warn, sides, err) {
 	const key = (p) => JSON.stringify({ ...p, neg: undefined, line: undefined });
 	for (const p of list) {
 		if (p.k !== 'level' && list.some((o) => o !== p && !!o.neg !== !!p.neg && key(o) === key(p))) {
-			warn(p.line, `the step asks for \`${p.k}\` and \`!${p.k}\` of the same ${p.k === 'has' || p.k === 'upgrade' ? 'item' : p.k === 'onquest' || p.k === 'complete' || p.k === 'turnedin' || p.k === 'available' || p.k === 'group' ? 'quest' : p.k === 'dungeon' ? 'dungeon' : p.k === 'done' ? 'step' : p.k === 'skill' ? 'profession and rank' : p.k === 'cooldown' ? (p.item ? 'item' : 'spell') : p.k === 'knows' ? 'spell' : p.k === 'spec' ? 'specialisation' : p.k === 'taxi' ? 'flight path' : 'place'}: no character sees it`);
+			warn(p.line, `the step asks for \`${p.k}\` and \`!${p.k}\` of the same ${p.k === 'has' || p.k === 'upgrade' ? 'item' : p.k === 'onquest' || p.k === 'complete' || p.k === 'turnedin' || p.k === 'available' || p.k === 'group' ? 'quest' : p.k === 'dungeon' ? 'dungeon' : p.k === 'done' ? 'step' : p.k === 'skill' ? 'profession and rank' : p.k === 'cooldown' ? (p.item ? 'item' : 'spell') : p.k === 'knows' ? 'spell' : p.k === 'spec' ? 'specialisation' : p.k === 'way' ? 'way' : p.k === 'taxi' ? 'flight path' : 'place'}: no character sees it`);
 			break;
 		}
 	}
@@ -2328,6 +2364,16 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 				setIf(goal, 'npcName', optionalName('npc', g.npc));
 				candidates = [{ kind: 'npc', id: g.npc }];
 				checkKinds = candidates;
+			}
+			break;
+		}
+		case 'way': {
+			// One way of the guide's choice: its key (the pick `when way` reads), its label (the row), its icon item.
+			goal.way = g.way;
+			if (g.text === undefined) err(ln, `\`way ${g.way}\` needs a label: way ${g.way} "<Label>"`);
+			if (g.item !== undefined) {
+				goal.item = g.item;
+				setIf(goal, 'itemName', optionalName('item', g.item));
 			}
 			break;
 		}

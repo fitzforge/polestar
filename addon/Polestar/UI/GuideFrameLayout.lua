@@ -81,6 +81,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
+	local TIP_IN = 16
 	local function layoutCard(width)
 		local tipOpen = GF.TipOpen()
 		local y = 0
@@ -111,6 +112,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = y + oh
 			end
 		end
+		-- The regions that head the card (GF.REGIONS_TOP: a profession guide's skill line), over the steps before,
+		-- the room over them a look's own (GF.Space "headTop", none by Polestar's own).
+		local headTop = GF.Space("headTop", 0)
+		local headY = GF.LayoutRegions(width, y + headTop, true)
+		if headY > y + headTop then y = headY end
 		-- A profession guide's skill-range heading over the step (fillCard).
 		local sec = card.Section
 		if sec:IsShown() then
@@ -203,16 +209,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
-			-- A profession guide's tip stays one line (its tooltip holds the rest: UI/GuideFrame.lua).
-			local open = tipOpen and not tip.psLine
-			tip.Text:SetWidth(cw - 18)
+			-- A profession guide's tip is always open (UI/GuideFrame.lua).
+			local open = tipOpen or tip.psLine and true or false
+			-- A profession guide's tip is part of the step's task: in by the areas' indent (TIP_IN), under the title row.
+			local tipIn = tip.psLine and TIP_IN or 0
+			tip.Text:SetWidth(cw - 18 - tipIn)
 			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
 			-- room they take: a line break used to draw lines past the one line the tip made room for, over
-			-- the rows under it ("Next step"). Opened, all of it. A profession guide's one-line tip keeps its
-			-- text as UI/GuideFrame.lua set it.
+			-- the rows under it ("Next step"). Opened, all of it.
 			local note = tip.psNote
 			local lines = 1
-			if note and not tip.psLine then
+			if note then
 				local text
 				if open then text = note else text, lines = foldNote(note) end
 				tip.Text:SetText(text)
@@ -234,7 +241,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local pic = open and tip.psImage or nil
 			if pic then
 				local aspect = (pic.w and pic.h) and pic.w / pic.h or PICTURE_ASPECT
-				local iw = max(1, width - TEXT_X - PAD)
+				local iw = max(1, width - TEXT_X - PAD - tipIn)
 				local ih = iw / aspect
 				if ih > PICTURE_MAX_H then ih, iw = PICTURE_MAX_H, PICTURE_MAX_H * aspect end
 				iw, ih = floor(iw + 0.5), floor(ih + 0.5)
@@ -249,7 +256,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			tip:SetHeight(h)
 			if not claimed("tip", tip, width, h) then
 				tip:ClearAllPoints()
-				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", 0, -gap)
+				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", tipIn, -gap)
 				tip:SetPoint("TOPRIGHT", goals, "BOTTOMRIGHT", 0, -gap)
 				y = y + gap + h
 				below = tip
@@ -322,6 +329,27 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 	end
 
+	-- A link of the empty page, centred at y: one line hugging its text, or
+	-- wrapped to cw when its text is wider (#4835: "1 quest in your log
+	-- carries on to a later guide" in a narrow window). -> its height
+	local function placeLink(link, y, cw)
+		local l = link.Label
+		l:SetWidth(0)
+		local w = l:GetStringWidth()
+		local wraps = w > cw
+		l:SetWordWrap(wraps)
+		if wraps then
+			l:SetWidth(cw)
+			l:SetJustifyH("CENTER")
+			link:SetSize(cw, max(20, math.ceil(l:GetStringHeight())))
+		else
+			link:SetSize(floor(w + 0.5), 20)
+		end
+		link:ClearAllPoints()
+		link:SetPoint("TOP", empty, "TOP", 0, y)
+		return link:GetHeight()
+	end
+
 	local function layoutEmpty(width)
 		local cw = width - PAD * 4
 		local y = -26
@@ -336,20 +364,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		empty.Text:ClearAllPoints()
 		empty.Text:SetPoint("TOP", empty, "TOP", 0, y)
 		y = y - empty.Text:GetStringHeight() - 18
-		-- A finished guide's quest lines (GF.EndQuestLines), 20px each, under the text.
+		-- A finished guide's quest lines (GF.EndQuestLines), 20px each (more
+		-- when one wraps), under the text.
 		local lines = empty.Carried:IsShown() or empty.Stray:IsShown()
 		if lines then
 			y = y + 10
-			if empty.Carried:IsShown() then
-				empty.Carried:ClearAllPoints()
-				empty.Carried:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - 20 - 2
-			end
-			if empty.Stray:IsShown() then
-				empty.Stray:ClearAllPoints()
-				empty.Stray:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - 20 - 2
-			end
+			if empty.Carried:IsShown() then y = y - placeLink(empty.Carried, y, cw) - 2 end
+			if empty.Stray:IsShown() then y = y - placeLink(empty.Stray, y, cw) - 2 end
 			y = y - 10
 		end
 		-- What the guide's conditions left out (GF.EndQuestLines), wrapped to the card.
@@ -380,24 +401,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			y = y - empty.Secondary:GetHeight()
 		end
 		local skips = pn and pn.skips()
-		if skips and skips:IsShown() then
-			skips:ClearAllPoints()
-			skips:SetPoint("TOP", empty, "TOP", 0, y)
-			y = y - 20
-		end
+		if skips and skips:IsShown() then y = y - placeLink(skips, y, cw) end
 		local other = pn and pn.other()
-		if other and other:IsShown() then
-			other:ClearAllPoints()
-			other:SetPoint("TOP", empty, "TOP", 0, y)
-			y = y - 20
-		end
+		if other and other:IsShown() then y = y - placeLink(other, y, cw) end
 		-- "Or follow your own quests: Free mode" (Lookup/Free.lua), last.
 		local free = rawget(empty, "FreeLink")
-		if free and free:IsShown() then
-			empty.FreeLink:ClearAllPoints()
-			empty.FreeLink:SetPoint("TOP", empty, "TOP", 0, y - 10)
-			y = y - 10 - 20
-		end
+		if free and free:IsShown() then y = y - 10 - placeLink(free, y - 10, cw) end
 		y = y - 24
 		empty:SetHeight(-y)
 		return -y
@@ -689,6 +698,33 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- behind Skip (notably in compact mode with one guide, where no strip shows).
 		-- A layout that sets the row out itself (nav.psFitTitle) sizes and hides the title.
 		nav.Title:SetShown((not showStrip or not steps) and GF.On("guideTitle") and nav.Title:GetText() ~= nil and nav.Title:GetText() ~= "" and (nav.psFitTitle or titleW >= 40))
+		-- Unskip all (the step browser open, a step skipped): left of the icons, in
+		-- the room the title leaves; never at the title's cost.
+		local all = nav.UnskipAll
+		if all then
+			local E = ns.Engine
+			local SL = UI.StepList
+			local want = SL and SL.On() and state == "steps" and E and E.SkippedSteps and #E.SkippedSteps() > 0 or false
+			-- The glyph and its label, or the glyph alone where the row is tight (its tooltip names it).
+			local fullW, bareW = floor(4 + 11 + 4 + all.Label:GetStringWidth() + 6 + 0.5), 4 + 11 + 6
+			-- Left of what GF.AnchorHeader leaves leftmost: Skip, else the last header button shown.
+			local leftOf = nav.Skip:IsShown() and nav.Skip or nav.Menu
+			if leftOf == nav.Menu then
+				for _, b in ipairs(nav.psButtons) do if b:IsShown() then leftOf = b end end
+			end
+			local titleNeed = nav.Title:IsShown() and min(nav.Title:GetStringWidth(), titleW) or 0
+			local room = titleW - 8 - titleNeed
+			local allW = (nav.psFitTitle or room >= fullW) and fullW or bareW
+			if want and not nav.psFitTitle and room < allW then want = false end
+			all.Label:SetShown(allW == fullW)
+			all:SetShown(want)
+			if want then
+				all:SetWidth(allW)
+				all:ClearAllPoints()
+				all:SetPoint("RIGHT", leftOf, "LEFT", -2, 0)
+				titleW = titleW - allW - 8
+			end
+		end
 		if not nav.psFitTitle then nav.Title:SetWidth(max(40, titleW)) end
 		card:SetWidth(width)
 
@@ -747,7 +783,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			y = stack(empty, y, layoutEmpty(width))
 			y = stackJourney(y, width)
 		end
-		if GF.party.psText and not isCompact and state == "steps" and not list then
+		-- Compact mode keeps it while the group holds the step, so a step
+		-- that waits says why and offers "Go on without them"; with
+		-- ui.compactParty, always.
+		if GF.party.psText and (not isCompact or GF.party.psHolding or ns.Get("ui.compactParty")) and state == "steps" and not list then
 			GF.party:Show()
 			y = place("party", GF.party, y, GF.party:GetHeight(), width)
 		else
@@ -768,6 +807,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- down; its answer is the height they take.
 		local ran, extra = GF.HookValue("guideLayout", GF.SkinParts(), width, y)
 		if ran and type(extra) == "number" and extra > 0 then y = y + extra end
+		-- The class quest card under the window steps past what the layout hung there (F.psBelow).
+		if UI.ClassToast and UI.ClassToast.FollowBelow then UI.ClassToast.FollowBelow() end
 		local showFoot = (state == "steps" or state == "complete" or state == "skippedout") and GF.On("progress")
 			and GF.Shows("progressFoot", true)
 		foot:SetShown(showFoot)
@@ -813,6 +854,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		GF.PaintProgress(false)
 		if GF.live and UI.NameTargets then UI.NameTargets.Refresh() end
 		GF.PaintShades()
+		-- The heads-up card onto the skin's edge, should it have changed (ClassToast.Refit).
+		if GF.live and UI.ClassToast and UI.ClassToast.Refit then UI.ClassToast.Refit() end
 	end
 
 	-- Where the window's parts sit, for a host that shows only some of it (the

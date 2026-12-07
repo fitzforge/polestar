@@ -738,3 +738,61 @@ emit({{ live = E.GetLiveStep() or false, copy = E.GetStepView(3).status }})"#
 	assert_eq!(out["live"], 5, "at 103's hand-in, where the player was: {out}");
 	assert_eq!(out["copy"], "na", "the update's repeated accept passes behind the player: {out}");
 }
+
+// 0.4.3.1 -> 0.4.4, Mining (Discord, Mining 203): the guide was rebuilt and no earlier release's steps list a
+// profession guide's, so of the save's steps only its train-only step (Artisan) matched one (Learn Mining, also
+// `train:`). The changed steps after that kept step ran to the guide's end, but read as one step long: the rest of
+// the guide read as added, passed behind the player, and the guide ended at Artisan. Unknown to the end, nothing
+// passes: the player is at the first skill they have not reached, as a fresh open puts them.
+const PROFESSION: &str = r#"
+local function train(rank, top) return { t = "train", skill = "Mining", skillLine = 186, rank = rank, rankMax = top } end
+local function skill(n) return { t = "skill", skill = "Mining", skillLine = 186, level = n } end
+Polestar.RegisterGuide({ id = "test/mining", pack = "test", title = "Mining", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Learn Mining", goals = { train(1, 75) } },
+	{ title = "Mine until 65", goals = { skill(65) } },
+	{ title = "Train Journeyman", goals = { train(2, 150) } },
+	{ title = "Mine until 125", goals = { skill(125) } },
+	{ title = "Train Expert", goals = { train(3, 225) } },
+	{ title = "Mine until 200", goals = { skill(200) } },
+	{ title = "Train Artisan", goals = { train(4, 300) } },
+	{ title = "Mine until 230", goals = { skill(230) } },
+	{ title = "Mine until 300", goals = { skill(300) } },
+} })
+"#;
+
+#[test]
+fn changed_steps_after_the_last_kept_one_that_no_release_lists_never_pass_mining_0431() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}\nw.level = 60; w.learnSkill(186, \"Mining\", 203, 300)"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![(
+			"Polestar".to_string(),
+			r#"local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+local OLD = { "train:,buy:2901", "goto:1429,skill:50", "train:,learn:1230161", "goto:1429,skill:125", "train:,learn:3307",
+	"goto:1418,skill:200", "train:", "goto:1418,skill:230", "goto:1423,skill:300" }
+local keys = {}
+for i, p in ipairs(OLD) do keys[i] = h(p) end
+PolestarCharDB = { schema = 1, tabs = { "test/mining" }, activeTab = 1, shapes = { ["test/mining"] = "9-1" }, stepKeys = { ["test/mining"] = keys } }"#
+				.to_string(),
+		)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{PROFESSION}
+E = Polestar.Engine
+Polestar.LegacyStepsLoad = function() return {{}} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local status = {{}}
+for i = 1, #E.GetGuide().steps do status[i] = E.GetStepView(i).status end
+emit({{ live = E.GetLiveStep() or false, status = status, done = (PolestarCharDB.guideDone or {{}})["test/mining"] or false }})"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["live"], 8, "at Mining 230, the first skill not reached: {out}");
+	assert_eq!(out["status"][7], "current", "{out}");
+	assert_eq!(out["status"][8], "upcoming", "the rest of the guide stays: {out}");
+	assert_eq!(out["done"], false, "{out}");
+}

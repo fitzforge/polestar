@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Feralheart Raiment (Dungeon Set 2)"] = "야성심장 의복 (던전 세트 2)",
 	["The level 60 upgrade of your Wildheart Raiment: a long chain, most of it dungeon runs for a group."] = "야생의 심장 의복의 60레벨 강화: 긴 연계 퀘스트이며 대부분 파티로 도는 던전입니다.",
-	["Feralheart Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Wildheart Raiment piece"] = "야성심장 의복: 내 직업의 던전 세트 2입니다. 8부위이며 각각 해당 부위의 거친심장 의복과 교환합니다",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -67,8 +66,8 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936}와(과) {item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -254,6 +253,7 @@ return {
 	["{quest:84203} takes your {item:16720}: {npc:1853} in {area:2057} (about 11%), and your {item:16706}: {npc:10363} in Upper Blackrock Spire (about 12%)."] = "{quest:84203}에는 {item:16720}({area:2057}의 {npc:1853}, 약 11%)과 {item:16706}(검은바위 첨탑 상층의 {npc:10363}, 약 12%)이(가) 필요합니다.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Feralheart Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Wildheart Raiment piece"] = "야성심장 의복: 내 직업의 던전 세트 2입니다. 8부위이며 각각 해당 부위의 거친심장 의복과 교환합니다",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1451}의 {area:2738}에 고통받는 드루이드와 파수꾼이 출몰합니다(55-57레벨, 비정예. 죽을 때 실리시드가 합류할 수 있음). 유령들 사이에 {item:21946}을(를) 설치하고 그 빛 안으로 끌어와 처치하세요. 본인도 빛 안에 서 있어야 합니다. 원형질은 빛 안에서 죽은 유령에게서만 떨어집니다. 몇 분 지속되니 끝나면 다시 설치하세요.",
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1423}의 유령과 밴시(보이지 않는 하인, 눈 없는 감시자, 죽음의 가수, 증오의 비명자. 55-59레벨, 비정예)가 떨어뜨립니다. 북동쪽 {area:2272}이(가) 좋은 장소입니다. 비명자는 공포를 거니 증류기 가까이에서 싸우세요. 유령들 사이에 {item:21946}을(를) 설치하고 그 빛 안으로 끌어와 처치하세요. 본인도 빛 안에 서 있어야 합니다. 원형질은 빛 안에서 죽은 유령에게서만 떨어집니다. 몇 분 지속되니 끝나면 다시 설치하세요.",
 	-- ["The {item:22014} is sold only to Honored. Take the {item:12846} ({npc:10840} at {area:3197}, {npc:10839} at the Bulwark, or {npc:11039} at {area:2268}) and wear it: Scourgestones then drop from the Scourge, and the Argent officers take them back for reputation. Every Scourge kill in the Plaguelands counts, {area:2279}'s and {area:2057}'s undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each. Polestar's Argent Dawn Reputation guide (Reputation) walks it step by step."] = "{item:22014}은(는) 우호적 이상에게만 판매됩니다. {item:12846}을(를) 받아({area:3197}의 {npc:10840}, 보루의 {npc:10839}, 또는 {area:2268}의 {npc:11039}) 착용하세요. 그러면 스컬지에게서 스컬지석이 떨어지고, 은빛 여명회 장교들이 이를 받고 평판을 줍니다. 역병지대의 모든 스컬지 처치가 인정되며, {area:2279}와(과) {area:2057}의 언데드는 우호적까지 마리당 5를 주고, {area:2268}의 던전 퀘스트는 각각 100-200을 줍니다. Polestar의 은빛 여명회 평판 가이드(평판)가 단계별로 안내합니다.",

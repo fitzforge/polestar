@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Deathmist Raiment (Dungeon Set 2)"] = "죽음안개 의복 (던전 세트 2)",
 	["The level 60 upgrade of your Dreadmist Raiment: a long chain, most of it dungeon runs for a group."] = "공포안개 의복의 60레벨 강화: 긴 연계 퀘스트이며 대부분 파티로 도는 던전입니다.",
-	["Deathmist Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Dreadmist Raiment piece"] = "죽음안개 의복: 내 직업의 던전 세트 2입니다. 8부위이며 각각 해당 부위의 공포안개 의복과 교환합니다",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -67,8 +66,8 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936}와(과) {item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -256,6 +255,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Alliance Warlocks: Polestar's quest data doesn't know Forever's {quest:84193} for you yet, so the guide stops here for you until it does. Take it from {npc:16016} and give {npc:230319} your three pieces. {npc:230319} then sends you to {npc:16033}'s ghost in {area:254} (Ghost Revealer): {quest:8961}, your class's two components and two summons, {area:2079}, {quest:8994} and {npc:16042} in Upper Blackrock Spire, then back to her for Saving the Best for Last, which takes your {item:16698} and {item:16700}."] = "얼라이언스 흑마법사: Polestar의 퀘스트 데이터는 아직 Forever의 {quest:84193}을(를) 알지 못하므로, 반영될 때까지 가이드는 여기서 멈춥니다. {npc:16016}에게서 퀘스트를 받고 {npc:230319}에게 방어구 세 부위를 주세요. 그러면 {npc:230319}이(가) {area:254}에 있는 {npc:16033}의 유령에게 보냅니다(유령 탐지기 필요). {quest:8961}, 직업별 재료 두 가지와 소환 두 번, {area:2079}, {quest:8994}, 검은바위 첨탑 상층의 {npc:16042}을(를) 거친 뒤 그녀에게 돌아가 '최고는 마지막에'를 진행하세요. 이 퀘스트에서 {item:16698}과(와) {item:16700}을(를) 가져갑니다.",
 	-- ["Back to {npc:16016} at {area:2279}'s gate (Ghost Revealer). {quest:84193} takes your {item:16704}: {npc:10436} in {area:2279} (about 18%), your {item:16699}: {npc:10440} in {area:2279} (about 10%), and your {item:16701}: {npc:10503} in {area:2057} (about 17%)."] = "{area:2279} 입구의 {npc:16016}에게 돌아가세요(유령 탐지기). {quest:84193}에는 {item:16704}: {area:2279}의 {npc:10436}(약 18%), {item:16699}: {area:2279}의 {npc:10440}(약 10%), {item:16701}: {area:2057}의 {npc:10503}(약 17%)이(가) 필요합니다.",
+	-- ["Deathmist Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Dreadmist Raiment piece"] = "죽음안개 의복: 내 직업의 던전 세트 2입니다. 8부위이며 각각 해당 부위의 공포안개 의복과 교환합니다",
 	-- ["Polestar's quest data doesn't know Forever's Saving the Best for Last for the {npc:235043} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16698} and {item:16700}."] = "Polestar의 퀘스트 데이터가 아직 {npc:235043}용 Forever의 '최고는 마지막에'를 모르므로 이 가이드가 추적할 수 없습니다. 이제 {npc:230317}이(가) 퀘스트를 줄 것입니다. 그에게 받고 {item:16698}과(와) {item:16700}을(를) 건네세요.",
 	-- ["Saving the Best for Last takes your {item:16698}: {npc:1853} in {area:2057} (about 12%), and your {item:16700}: {npc:10363} in Upper Blackrock Spire (about 12%)."] = "'최고는 마지막에'에는 {item:16698}({area:2057}의 {npc:1853}, 약 12%)과 {item:16700}(검은바위 첨탑 상층의 {npc:10363}, 약 12%)이 필요합니다.",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1451}의 {area:2738}에 고통받는 드루이드와 파수꾼이 출몰합니다(55-57레벨, 비정예. 죽을 때 실리시드가 합류할 수 있음). 유령들 사이에 {item:21946}을(를) 설치하고 그 빛 안으로 끌어와 처치하세요. 본인도 빛 안에 서 있어야 합니다. 원형질은 빛 안에서 죽은 유령에게서만 떨어집니다. 몇 분 지속되니 끝나면 다시 설치하세요.",

@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Darkmantle Armor (Dungeon Set 2)"] = "Доспехи Темной мантии (подземельный комплект 2)",
 	["The level 60 upgrade of your Shadowcraft Armor: a long chain, most of it dungeon runs for a group."] = "Улучшение комплекта «Доспехи Тьмы» до 60-го уровня: длинная цепочка, в основном походы в подземелья группой.",
-	["Darkmantle Armor: your class's Dungeon Set 2, eight pieces, each traded for its Shadowcraft Armor piece"] = "Доспехи Темной мантии: подземельный комплект 2 вашего класса, восемь частей, каждая обменивается на соответствующую часть комплекта «Доспехи мастера теней»",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -67,8 +66,8 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936} и {item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -257,6 +256,7 @@ return {
 	["{quest:84207} takes your {item:16707}: {npc:1853} in {area:2057} (about 11%), and your {item:16721}: {npc:10363} in Upper Blackrock Spire (about 10%)."] = "{quest:84207} забирает {item:16707}: {npc:1853} в подземелье {area:2057} (около 11%), и {item:16721}: {npc:10363} в Верхней части пика Черной горы (около 10%).",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Darkmantle Armor: your class's Dungeon Set 2, eight pieces, each traded for its Shadowcraft Armor piece"] = "Доспехи Темной мантии: подземельный комплект 2 вашего класса, восемь частей, каждая обменивается на соответствующую часть комплекта «Доспехи мастера теней»",
 	-- ["Polestar's quest data doesn't know Forever's {quest:84200} for the {npc:235044} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16707} and {item:16721}."] = "Данные заданий Polestar пока не знают задание Forever {quest:84200} для {npc:235044}, поэтому гайд не может его отслеживать: {npc:230317} должен предложить его сейчас. Возьмите его у него и отдайте ему {item:16707} и {item:16721}.",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "Измученные друиды и часовые бродят в месте {area:2738} в зоне {zone:1451} (55-57-й уровень, не элита; после их смерти могут появиться силитиды). Поставьте {item:21946} среди призраков, затащите их в его сияние и убейте там, стоя в нем сами: эктоплазма падает только с призрака, погибшего в сиянии. Оно длится несколько минут, затем поставьте снова.",
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "Его роняют призраки и банши зоны {zone:1423} (незримые слуги, безглазые наблюдатели, певицы смерти, вопящие ненавистницы; 55-59-й уровень, не элита); хорошее место — {area:2272} на северо-востоке. Вопящие пугают: сражайтесь рядом с дистиллятором. Поставьте {item:21946} среди призраков, затащите их в его сияние и убейте там, стоя в нем сами: эктоплазма падает только с призрака, погибшего в сиянии. Оно длится несколько минут, затем поставьте снова.",

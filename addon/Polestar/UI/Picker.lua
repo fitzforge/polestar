@@ -105,6 +105,7 @@ local OTHER_TABS = 3 -- other tabs listed on Home before "Show all N"
 local ART_H = SH.top -- the art ends on the tab row's hairline
 local DPAD = SH.side -- details pane inset, the sidebar's
 local FACT_W, FACT_GAP = 84, 10 -- the facts' label column and row gap
+local SM = 4 -- how far the details scroll reaches past the facts, left and top
 local RECENT_MAX = 10
 local SUGGEST_MAX = 5
 local DOT = "  \194\183  "
@@ -357,10 +358,48 @@ function P.OptionalReward(g)
 	if first.spell then return (CC.RewardName({ spell = first.spell, spellName = first.spellName, show = "spell" })) end
 	local items, names = {}, {}
 	for _, e in ipairs(g.reward) do
-		if type(e) ~= "table" or not e.item or (#items > 0 and not (first.choice and e.choice)) then break end
+		if type(e) ~= "table" or not e.item or (#items > 0 and not (first.choice and e.choice and e.group == first.group)) then break end
 		items[#items + 1], names[#names + 1] = e.item, e.itemName or ("#" .. e.item)
 	end
 	return (CC.RewardName({ items = items, itemNames = names, choice = first.choice }))
+end
+
+-- A guide's `reward` entries -> those given outright, the choices, and the
+-- choice rows: one list per choice line (`group`) when there are several
+-- (a piece of each slot, a cut per spec: one of each row), else nil and the
+-- choices are one choice of one, as they were before `group`.
+function P.RewardParts(reward)
+	local get, choose, rows, at, grouped = {}, {}, {}, {}, 0
+	for _, e in ipairs(reward) do
+		if type(e) == "table" then
+			if e.choice then
+				choose[#choose + 1] = e
+				if e.group then
+					if not at[e.group] then
+						rows[#rows + 1] = {}
+						at[e.group] = #rows
+					end
+					local row = rows[at[e.group]]
+					row[#row + 1] = e
+					grouped = grouped + 1
+				end
+			else
+				get[#get + 1] = e
+			end
+		end
+	end
+	return get, choose, (#rows > 1 and grouped == #choose) and rows or nil
+end
+
+-- A choice row's names together, as the class-quest card writes a choice
+-- ("Feralheart Cap, Cowl, Faceguard or Headdress"). list: entries, names:
+-- their names -> text
+function P.ChoiceName(list, names)
+	local CC = UI.ClassCard
+	if not (CC and CC.RewardName) then return table.concat(names, ", ") end
+	local items = {}
+	for j, e in ipairs(list) do items[j] = e.item end
+	return (CC.RewardName({ items = items, itemNames = names, choice = true }))
 end
 
 -- The folder a guide is listed under -> label, sort key, id. A guide's own
@@ -1075,9 +1114,26 @@ local function paintFolder(f, text, count, id, inline, mark)
 	folderPaint(f, false)
 end
 
+-- A guide row's right-click (one with no tab card's menu): mark it finished
+-- (the player moved on before its end) or not finished
+-- (Engine.SetGuideFinished). Open in a tab, its steps say: the row is off.
+function P.guideMenu(row)
+	local E, g = ns.Engine, row.psGuide
+	if not (E and E.SetGuideFinished and g) then return end
+	local done = guideState(g.id) == "done"
+	local open = false
+	for _, t in ipairs(tabsInfo() or {}) do if t.guideId == g.id then open = true end end
+	W.ShowMenu(row, {
+		{ text = done and L["Mark as not finished"] or L["Mark as finished"], icon = done and "reset" or "check", disabled = open,
+			tip = open and L["Open in a tab: its steps say when it is finished."] or nil, onClick = function()
+			if E.SetGuideFinished(g.id, not done) then P.Render() end
+		end },
+	}, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -2 })
+end
+
 local function rowClick(self, button)
 	if button == "RightButton" then
-		if self.psIndex then cardMenu(self) end
+		if self.psIndex then cardMenu(self) elseif self.psGuide then P.guideMenu(self) end
 		return
 	end
 	if self.psGuide then P.Select(self.psGuide.id) end
@@ -1690,18 +1746,18 @@ local function factRow(i)
 	local f = details.Facts[i]
 	if f then return f end
 	f = {}
-	f.Label = W.Text(details, "small", "textMuted")
+	f.Label = W.Text(details.Scroll.Child, "small", "textMuted")
 	f.Label:SetWidth(FACT_W - 8) -- 8px clear of the value; a long label wraps
 	f.Label:SetWordWrap(true)
 	f.Label:SetJustifyH("LEFT")
 	f.Label:SetJustifyV("TOP")
-	f.Value = W.Text(details, "note", "text")
+	f.Value = W.Text(details.Scroll.Child, "note", "text")
 	f.Value:SetWidth(DETAIL_W - DPAD * 2 - FACT_W)
 	f.Value:SetJustifyH("LEFT")
 	f.Value:SetJustifyV("TOP")
 	f.Value:SetWordWrap(true)
 	-- Over a value cut short (Quests in, Passes through): the whole of it on hover.
-	f.Hit = CreateFrame("Frame", nil, details)
+	f.Hit = CreateFrame("Frame", nil, details.Scroll.Child)
 	f.Hit:SetAllPoints(f.Value)
 	f.Hit:SetScript("OnEnter", W.SimpleTip)
 	f.Hit:SetScript("OnLeave", W.HideTip)
@@ -1741,7 +1797,7 @@ end
 local function rewardTile(i)
 	local t = details.Rewards[i]
 	if t then return t end
-	t = CreateFrame("Button", nil, details)
+	t = CreateFrame("Button", nil, details.Scroll.Child)
 	t:SetSize(DETAIL_W - DPAD * 2 - FACT_W, REWARD_H)
 	W.Hover(t)
 	t.Well = CreateFrame("Frame", nil, t)
@@ -1768,17 +1824,41 @@ local function hexRGB(hex)
 	return tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255
 end
 
+-- An item entry's name in the client's language, else the compiled one.
+local function rewardName(e)
+	return ns.Names.Item(e.item) or e.itemName or (L["Item"] .. " " .. e.item)
+end
+
+-- An item entry's quality colour -> r, g, b (0-1) | nil: the cached item's,
+-- else the compiled `quality`'s.
+local function qualityRGB(e)
+	local C = ns.Compat
+	local q = e.item and ((C.GetItemQuality and C.GetItemQuality(e.item)) or e.quality)
+	return hexRGB(q and C.ItemQualityHex and C.ItemQualityHex(q) or "")
+end
+
+-- The text of choice row i: the line's names together.
+local function choiceText(i)
+	local fs = details.ChoiceTexts[i]
+	if fs then return fs end
+	fs = W.Text(details.Scroll.Child, "note", "item")
+	fs:SetJustifyH("LEFT")
+	fs:SetWordWrap(true)
+	if fs.SetMaxLines then fs:SetMaxLines(2) end
+	details.ChoiceTexts[i] = fs
+	return fs
+end
+
 -- Paints tile t for reward entry e -> the name shown.
 local function paintReward(t, e)
 	local C = ns.Compat
 	t.psReward = e
-	local icon, name, hex
+	local icon, name, r, g, b
 	if e.item then
 		W.PrefetchItem(e.item)
 		icon = C.ItemIcon and C.ItemIcon(e.item)
-		name = ns.Names.Item(e.item) or e.itemName or (L["Item"] .. " " .. e.item)
-		local q = (C.GetItemQuality and C.GetItemQuality(e.item)) or e.quality
-		hex = q and C.ItemQualityHex and C.ItemQualityHex(q)
+		name = rewardName(e)
+		r, g, b = qualityRGB(e)
 	elseif e.spell then
 		W.PrefetchSpell(e.spell)
 		icon = C.SpellIcon and C.SpellIcon(e.spell)
@@ -1796,7 +1876,6 @@ local function paintReward(t, e)
 		t.Icon:SetTexCoord(0, 1, 0, 1)
 		W.Color(t.Icon, "textMuted")
 	end
-	local r, g, b = hexRGB(hex or "")
 	if r then
 		Theme.Border(t.Well, r, g, b, 0.9)
 		W.Uncolor(t.Name)
@@ -1890,6 +1969,12 @@ local function buildDetails()
 	d.LeadWhy:SetJustifyV("TOP")
 	d.LeadWhy:SetWidth(DETAIL_W - DPAD * 2)
 	d.LeadWhy:Hide()
+	-- Where players usually start and finish a leveling guide, under the chips (UI.GuideRouteLine).
+	d.RouteLine = W.Text(d, "note", "textDim")
+	d.RouteLine:SetWordWrap(true)
+	d.RouteLine:SetJustifyV("TOP")
+	d.RouteLine:SetWidth(DETAIL_W - DPAD * 2)
+	d.RouteLine:Hide()
 	-- What a leveling guide is worth in levels; hovering opens its panel
 	-- (UI/LevelTip.lua) on the window.
 	d.XP = UI.LevelTip.Chip(d, win)
@@ -1900,21 +1985,22 @@ local function buildDetails()
 	d.Prog:SetWidth(inner)
 	-- The facts, under a hairline (factRow).
 	d.FactRule = W.Divider(d)
+	d.Scroll = W.Scroll(d) -- the facts, credits, pitch, pros and cons
 	d.Facts = {}
 	d.Rewards = {}
+	d.ChoiceTexts = {}
 	-- Credits under the facts: who wrote it and, for a pack's guide, the
 	-- pack; the pack's source on its own line.
-	d.Credits = W.Text(d, "small", "textMuted")
+	d.Credits = W.Text(d.Scroll.Child, "small", "textMuted")
 	d.Credits:SetWordWrap(true)
 	d.Credits:SetJustifyH("LEFT")
 	d.Credits:SetWidth(inner)
-	d.Source = W.Text(d, "note", "textDim")
+	d.Source = W.Text(d.Scroll.Child, "note", "textDim")
 	d.Source:SetWordWrap(true)
 	d.Source:SetJustifyH("LEFT")
 	d.Source:SetWidth(inner)
 
 	-- Pitch, pros and cons scroll between the facts and the buttons.
-	d.Scroll = W.Scroll(d)
 	d.Pitch = W.Text(d.Scroll.Child, "note", "textDim")
 	d.Pitch:SetWordWrap(true)
 	d.Pitch:SetJustifyV("TOP")
@@ -1926,6 +2012,18 @@ local function buildDetails()
 	d.NewTab = W.Button(d, L["Open in new tab"], function() load(P.Selected(), true) end, { height = 32, icon = "plus" })
 	d.NewTab:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD)
 	d.Load:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", DPAD, DPAD)
+	-- Over them: what the guide holds for you (Engine.GuideTally), and Mark as
+	-- finished at the right (Engine.SetGuideFinished).
+	d.Mark = W.Button(d, L["Mark as finished"], function()
+		local E, g = ns.Engine, P.Selected()
+		if not (E and E.SetGuideFinished and g) then return end
+		if E.SetGuideFinished(g, not (guideState(g) == "done")) then P.Render() end
+	end, { height = 24 })
+	d.Mark:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD + 32 + 10)
+	d.Tally = W.Text(d, "small", "textDim")
+	d.Tally:SetJustifyH("LEFT")
+	d.Tally:SetWordWrap(false)
+	d.Tally:SetPoint("LEFT", d, "BOTTOMLEFT", DPAD, DPAD + 32 + 10 + 12)
 
 	-- Nothing selected yet.
 	d.EmptyTitle = W.Text(d, "display", "text")
@@ -1978,12 +2076,13 @@ local function renderDetails(byId, tabs, active)
 	local id = P.Selected()
 	local g = id and byId[id]
 	local E = ns.Engine
-	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source }
+	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source, d.Mark, d.Tally }
 	if not g then
 		d.psArt = ZoneArt.Paint(d.Art, nil, nil, nil, 1)
 		for _, p in ipairs(parts) do p:Hide() end
 		d.LeadHead:Hide()
 		d.LeadWhy:Hide()
+		d.RouteLine:Hide()
 		for _, c in ipairs(d.Chips) do c:Hide() end
 		UI.LevelTip.Set(d.XP, nil)
 		for _, f in ipairs(d.Facts) do
@@ -2071,15 +2170,29 @@ local function renderDetails(byId, tabs, active)
 	if type(g.races) == "table" then for _, race in ipairs(g.races) do addChip(UI.RaceName(race)) end end
 	if type(g.classes) == "table" then for _, cl in ipairs(g.classes) do addChip(UI.ClassName(cl)) end end
 	for i = n + 1, #d.Chips do d.Chips[i]:Hide() end
-	y = y + (line + 1) * W.CHIP_H + line * 6 + 16
+	y = y + (line + 1) * W.CHIP_H + line * 6
+	-- A leveling guide's levels are where the route keeps you, not where it starts and ends ("Tanaris 46-48" read as
+	-- "takes you from 46 to 48"): under the chips, where players usually start and finish it.
+	local routeLine = UI.GuideRouteLine(g)
+	d.RouteLine:SetShown(routeLine ~= nil)
+	if routeLine then
+		d.RouteLine:SetText(routeLine)
+		d.RouteLine:ClearAllPoints()
+		d.RouteLine:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -(y + 8))
+		y = y + 8 + d.RouteLine:GetStringHeight()
+	end
+	y = y + 16
 
 	-- Progress: GetGuideState, plus the tab's step when it is open.
 	local state, done, total = guideState(g.id)
 	local tabIndex, tab
 	for i, t in ipairs(tabs or {}) do if t.guideId == g.id then tabIndex, tab = i, t end end
+	-- What the guide holds for you (Engine.GuideTally): the tally over the buttons, and a guide
+	-- marked finished by hand says so, beside a tally that may say it isn't done.
+	local tally = E and E.GuideTally and E.GuideTally(g.id)
 	local label
 	if state == "done" then
-		label = L["Finished"]
+		label = tally and tally.marked and L["Marked as finished"] or L["Finished"]
 	elseif tab then
 		label = tab.stepIndex and string.format(L["Open in tab %d  \194\183  step %d of %d"], tabIndex, tab.stepNumber or tab.stepIndex, tab.stepTotal or tab.stepCount or 0)
 			or string.format(L["Open in tab %d"], tabIndex)
@@ -2109,18 +2222,17 @@ local function renderDetails(byId, tabs, active)
 	-- and `why`), then steps, the quests this character takes, the zones it
 	-- quests in and those it passes through (each in route order), where the
 	-- guide leads. Reward entries are tiles: those given outright under
-	-- "Reward", a choice under "Choose one".
+	-- "Reward", a choice under "Choose one"; several choice lines (P.RewardParts)
+	-- under "Choose one per row", a row each.
 	local facts, info = {}, guideFacts(g)
 	if type(g.reward) == "table" then
-		local get, choose = {}, {}
-		for _, e in ipairs(g.reward) do
-			if type(e) == "table" then
-				local list = e.choice and choose or get
-				list[#list + 1] = e
-			end
-		end
+		local get, choose, rows = P.RewardParts(g.reward)
 		if #get > 0 then facts[#facts + 1] = { L["Reward"], rewards = get } end
-		if #choose > 0 then facts[#facts + 1] = { L["Choose one"], rewards = choose } end
+		if rows then
+			facts[#facts + 1] = { L["Choose one per row"], rows = rows }
+		elseif #choose > 0 then
+			facts[#facts + 1] = { L["Choose one"], rewards = choose }
+		end
 	end
 	if type(g.why) == "string" and g.why ~= "" then facts[#facts + 1] = { L["Why"], g.why } end
 	-- A Class guide: the same heads-up the class-quest card gives (QoL/ClassQuests.lua).
@@ -2153,8 +2265,19 @@ local function renderDetails(byId, tabs, active)
 	d.FactRule:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -y)
 	d.FactRule:SetPoint("TOPRIGHT", d, "TOPRIGHT", -DPAD, -y)
 	d.FactRule:SetShown(#facts > 0)
-	local shownFacts, shownRewards, nTiles = {}, {}, 0
+	local shownFacts, shownRewards, nTiles, nTexts = {}, {}, 0, 0
 	if #facts > 0 then y = y + 1 + 16 end
+	-- From here down (facts, credits, pitch, pros, cons) the pane scrolls
+	-- above the buttons, so a long reward list never runs under them. `at`
+	-- places a region at the pane's x and y in the scroll's content.
+	-- Over the tally's row (Mark as finished) and the buttons.
+	local bottom = DPAD + 32 + 16 + (E and E.SetGuideFinished and (24 + 10) or 0)
+	-- The scroll reaches SM past the facts on the left and top, so no glyph
+	-- overhang of a label or name is clipped by its edge.
+	local y0, child = y - SM, d.Scroll.Child
+	local function at(region, x, ry)
+		region:SetPoint("TOPLEFT", child, "TOPLEFT", x - DPAD + SM, -(ry - y0))
+	end
 	-- The label column: FACT_W, or wider by what a label's longest word
 	-- needs ("Choisissez-en"), so a label wraps between words only.
 	local factW = FACT_W
@@ -2171,7 +2294,7 @@ local function renderDetails(byId, tabs, active)
 		row.Value:SetWidth(valueW)
 		if f.rewards then
 			-- The label sits on the first tile's text line.
-			row.Label:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -(y + (REWARD_H - row.Label:GetStringHeight()) / 2))
+			at(row.Label, DPAD, y + (REWARD_H - row.Label:GetStringHeight()) / 2)
 			row.Value:Hide()
 			row.Hit:Hide()
 			local names = {}
@@ -2180,8 +2303,9 @@ local function renderDetails(byId, tabs, active)
 				local t = rewardTile(nTiles)
 				t:SetWidth(valueW)
 				t.Name:SetWidth(valueW - REWARD_H - 8)
+				t.Name:Show()
 				t:ClearAllPoints()
-				t:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD + factW, -y)
+				at(t, DPAD + factW, y)
 				names[k] = paintReward(t, e)
 				shownRewards[#shownRewards + 1] = { kind = e.item and "item" or e.spell and "spell" or "text", id = e.item or e.spell, name = names[k], choice = e.choice and true or nil }
 				t:Show()
@@ -2189,6 +2313,51 @@ local function renderDetails(byId, tabs, active)
 			end
 			y = y + FACT_GAP
 			shownFacts[i] = { f[1], table.concat(names, ", ") }
+		elseif f.rows then
+			-- One row per choice line: its tiles side by side, then the line's
+			-- names together ("Feralheart Cap, Cowl, Faceguard or Headdress").
+			at(row.Label, DPAD, y + (REWARD_H - row.Label:GetStringHeight()) / 2)
+			row.Value:Hide()
+			row.Hit:Hide()
+			local lines = {}
+			for k, list in ipairs(f.rows) do
+				nTexts = nTexts + 1
+				local fs = choiceText(nTexts)
+				local x = #list * (REWARD_H + REWARD_GAP) + 4
+				fs:SetWidth(valueW - x)
+				local names = {}
+				for j, e in ipairs(list) do
+					names[j] = rewardName(e)
+				end
+				local text = P.ChoiceName(list, names)
+				fs:SetText(text)
+				local r, gg, b = qualityRGB(list[1])
+				if r then
+					W.Uncolor(fs)
+					fs:SetTextColor(Theme.Legible(r, gg, b))
+				else
+					W.Color(fs, "item")
+				end
+				local h = max(REWARD_H, fs:GetStringHeight())
+				for j, e in ipairs(list) do
+					nTiles = nTiles + 1
+					local t = rewardTile(nTiles)
+					t:SetWidth(REWARD_H)
+					t:ClearAllPoints()
+					at(t, DPAD + factW + (j - 1) * (REWARD_H + REWARD_GAP), y + (h - REWARD_H) / 2)
+					paintReward(t, e)
+					t.Name:Hide()
+					shownRewards[#shownRewards + 1] = { kind = "item", id = e.item, name = names[j], choice = true, row = k }
+					t:Show()
+				end
+				fs:ClearAllPoints()
+				at(fs, DPAD + factW + x, y + (h - fs:GetStringHeight()) / 2)
+				fs:Show()
+				lines[k] = text
+				y = y + h + (k < #f.rows and REWARD_GAP or 0)
+			end
+			y = y + FACT_GAP
+			shownFacts[i] = { f[1], table.concat(lines, "; ") }
 		else
 			W.Color(row.Value, f[3] or "text")
 			local cut = false
@@ -2197,9 +2366,9 @@ local function renderDetails(byId, tabs, active)
 			row.Hit.psTipLines = cut and { table.concat(f[2], ARROW) } or nil
 			row.Hit:SetShown(cut)
 			row.Hit:EnableMouse(cut)
-			row.Label:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -(y + 1))
+			at(row.Label, DPAD, y + 1)
 			row.Value:ClearAllPoints()
-			row.Value:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD + factW, -y)
+			at(row.Value, DPAD + factW, y)
 			row.Value:Show()
 			y = y + max(row.Value:GetStringHeight(), row.Label:GetStringHeight()) + FACT_GAP
 			shownFacts[i] = { f[1], row.Value:GetText() }
@@ -2211,6 +2380,7 @@ local function renderDetails(byId, tabs, active)
 		d.Facts[i].Hit:Hide()
 	end
 	for i = nTiles + 1, #d.Rewards do d.Rewards[i]:Hide() end
+	for i = nTexts + 1, #d.ChoiceTexts do d.ChoiceTexts[i]:Hide() end
 	if #facts > 0 then y = y - FACT_GAP + 20 end
 
 	-- Credits, and the pack's source.
@@ -2220,25 +2390,23 @@ local function renderDetails(byId, tabs, active)
 	if credits then
 		d.Credits:SetText(credits)
 		d.Credits:ClearAllPoints()
-		d.Credits:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -y)
+		at(d.Credits, DPAD, y)
 		y = y + d.Credits:GetStringHeight() + 6
 	end
 	if source then
 		d.Source:SetText("\226\128\156" .. source .. "\226\128\157")
 		d.Source:ClearAllPoints()
-		d.Source:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -y)
+		at(d.Source, DPAD, y)
 		y = y + d.Source:GetStringHeight() + 6
 	end
 	if credits or source then y = y + 10 end
 
 	-- Pitch, pros, cons.
-	local bottom = DPAD + 32 + 16
 	d.Scroll:ClearAllPoints()
-	d.Scroll:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -y)
+	d.Scroll:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD - SM, -y0)
 	d.Scroll:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD + 10, bottom)
-	local child = d.Scroll.Child
-	child:SetWidth(inner)
-	local cy = 0
+	child:SetWidth(inner + SM)
+	local cy = y - y0
 	-- Put the quest's matching steps first; the guide's pitch follows them.
 	local pitch = g.pitch
 	if questContext then
@@ -2263,7 +2431,7 @@ local function renderDetails(byId, tabs, active)
 	if type(pitch) == "string" and pitch ~= "" then
 		d.Pitch:SetText(pitch)
 		d.Pitch:ClearAllPoints()
-		d.Pitch:SetPoint("TOPLEFT", child, "TOPLEFT", 0, -cy)
+		d.Pitch:SetPoint("TOPLEFT", child, "TOPLEFT", SM, -cy)
 		d.Pitch:Show()
 		cy = cy + d.Pitch:GetStringHeight() + 14
 	else
@@ -2274,11 +2442,11 @@ local function renderDetails(byId, tabs, active)
 		for i, text in ipairs(type(items) == "table" and items or {}) do
 			local b = bullet(list, i, glyph, color, textColor, size)
 			b.Glyph:ClearAllPoints()
-			b.Glyph:SetPoint("TOPLEFT", child, "TOPLEFT", (12 - size) / 2, -(cy + 2 + (12 - size) / 2))
+			b.Glyph:SetPoint("TOPLEFT", child, "TOPLEFT", SM + (12 - size) / 2, -(cy + 2 + (12 - size) / 2))
 			b.Text:SetText(text)
 			b.Text:SetWidth(inner - 20)
 			b.Text:ClearAllPoints()
-			b.Text:SetPoint("TOPLEFT", child, "TOPLEFT", 20, -cy)
+			b.Text:SetPoint("TOPLEFT", child, "TOPLEFT", SM + 20, -cy)
 			b.Glyph:Show()
 			b.Text:Show()
 			cy = cy + b.Text:GetStringHeight() + 7
@@ -2293,7 +2461,7 @@ local function renderDetails(byId, tabs, active)
 	local pros = lines(d.Pros, g.pros, "check", "success", "text", 12)
 	if pros > 0 and type(g.cons) == "table" and #g.cons > 0 then cy = cy + 4 end
 	lines(d.Cons, g.cons, "cross", "textMuted", "textDim", 9)
-	W.SetScrollContent(d.Scroll, cy + 8, win:GetHeight() - y - bottom)
+	W.SetScrollContent(d.Scroll, cy + 8, win:GetHeight() - y0 - bottom)
 	-- Another guide (or another quest's search) reads from the top; the same
 	-- one drawn again (a tab's progress, a guide registering) keeps the
 	-- place the player scrolled to.
@@ -2319,7 +2487,36 @@ local function renderDetails(byId, tabs, active)
 		setButtonWidth(d.Load, inner)
 		setPrimary(d.Load, true)
 	end
+	-- The tally: steps done and skipped (open in a tab), else quests done and
+	-- steps skipped; Mark as finished or not, none for a guide open in a tab.
+	local tallyText
+	if tally then
+		local bits = {}
+		if tally.steps and tally.steps > 0 then
+			bits[1] = string.format(L["%d of %d steps done"], tally.stepsDone or 0, tally.steps)
+			if tally.skipped > 0 then bits[2] = string.format(L["%d skipped"], tally.skipped) end
+		else
+			if tally.quests > 0 then bits[1] = string.format(L["%d of %d quests done"], tally.questsDone, tally.quests) end
+			if tally.skipped > 0 then bits[#bits + 1] = string.format(L["%d steps skipped"], tally.skipped) end
+		end
+		tallyText = table.concat(bits, DOT)
+	end
+	if E and E.SetGuideFinished then
+		local done = state == "done"
+		W.SetButtonText(d.Mark, done and L["Mark as not finished"] or L["Mark as finished"])
+		setButtonWidth(d.Mark, nil)
+		-- Open in a tab, its steps say when it is finished: no button, the tally the row's width.
+		d.Mark.psTip = done and L["Takes the guide's check off the list."] or L["Moved on before its end? The list shows it finished."]
+		d.Mark:SetShown(not tab)
+		d.Tally:SetText(tallyText or "")
+		d.Tally:SetWidth(math.max(40, inner - (tab and 0 or d.Mark:GetWidth() + 8)))
+		d.Tally:SetShown(tallyText ~= nil and tallyText ~= "")
+	else
+		d.Mark:Hide()
+		d.Tally:Hide()
+	end
 	P.detail = { id = g.id, art = d.psArt, state = state, tab = tabIndex, label = label, frac = frac, facts = shownFacts,
+		tally = tallyText, mark = d.Mark:IsShown() and d.Mark.Label and d.Mark.Label:GetText() or nil, markOn = d.Mark:IsShown() and true or false,
 		reward = #shownRewards > 0 and shownRewards or nil, credits = credits, source = source }
 end
 
@@ -3012,9 +3209,11 @@ local function build()
 	win = W.Shell("PolestarPicker", {
 		width = WIN_W, height = WIN_H, sidebar = SIDE_W,
 		rail = true, title = L["Guides"], scalePath = "ui.pickerScale", scaleButton = true, scaleLabel = L["Guides scale"],
-		scaleTip = L["The guides window only. Click to pick a size; right-click to reset."], searchPlaceholder = HUB_SEARCH,
-		onSearch = onSearch,
+		scaleTip = L["The guides window only: its scale and its text size. Right-click resets the scale."], searchPlaceholder = HUB_SEARCH,
+		onSearch = onSearch, textPath = "ui.pickerTextSize", textLabel = L["Text size"],
 	})
+	-- Its text follows its own size (ui.pickerTextSize), as the guide window's does.
+	Theme.TextScope(win, "ui.pickerTextSize")
 	P.frame = win
 	UI.Report.SidebarLink(win)
 	-- Special thanks to: a name drawn anew each time the window opens, at the

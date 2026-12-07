@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Beastmaster Armor (Dungeon Set 2)"] = "Armure de maître des bêtes (Ensemble de donjon 2)",
 	["The level 60 upgrade of your Beaststalker Armor: a long chain, most of it dungeon runs for a group."] = "L'amélioration de niveau 60 de votre Armure de traqueur de bêtes : une longue chaîne, surtout faite de donjons en groupe.",
-	["Beastmaster Armor: your class's Dungeon Set 2, eight pieces, each traded for its Beaststalker Armor piece"] = "Armure de maître des bêtes : l'Ensemble de donjon 2 de votre classe, huit pièces, chacune échangée contre sa pièce de l'Armure de traqueur de bêtes",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -67,8 +66,8 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936} et {item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -256,6 +255,7 @@ return {
 	["{quest:84204} takes your {item:16677}: {npc:1853} in {area:2057} (about 13%), and your {item:16674}: {npc:10363} in Upper Blackrock Spire (about 11%)."] = "{quest:84204} prend votre {item:16677} : {npc:1853} à {area:2057} (environ 13 %), et votre {item:16674} : {npc:10363} au sommet du pic Rochenoire (environ 11 %).",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Beastmaster Armor: your class's Dungeon Set 2, eight pieces, each traded for its Beaststalker Armor piece"] = "Armure de maître des bêtes : l'Ensemble de donjon 2 de votre classe, huit pièces, chacune échangée contre sa pièce de l'Armure de traqueur de bêtes",
 	-- ["Polestar's quest data doesn't know Forever's {quest:84196} for the {npc:235049} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16677} and {item:16674}."] = "Les données de quête de Polestar ne connaissent pas encore la quête de Forever {quest:84196} pour {npc:235049}, ce Guide ne peut donc pas la suivre : {npc:230317} devrait vous la proposer maintenant. Acceptez-la et remettez-lui vos {item:16677} et {item:16674}.",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "Les Druides torturés et Sentinelles torturées hantent {area:2738} en {zone:1451} (niveau 55-57, non élites ; des silithides peuvent surgir à leur mort). Posez le {item:21946} parmi les fantômes, attirez-les dans sa lueur et tuez-les là, en vous tenant vous-même dedans : l'ectoplasme ne tombe que d'un fantôme mort dans la lueur. Elle dure quelques minutes, puis reposez-le.",
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "Les fantômes et banshees de {zone:1423} (Serviteurs invisibles, Guetteurs sans yeux, Chanteuses de mort, Hurleuses de haine ; niveau 55-59, non élites) en lâchent ; {area:2272} au nord-est est un bon endroit. Les hurleuses provoquent la peur : combattez près du distillateur. Posez le {item:21946} parmi les fantômes, attirez-les dans sa lueur et tuez-les là, en vous tenant vous-même dedans : l'ectoplasme ne tombe que d'un fantôme mort dans la lueur. Elle dure quelques minutes, puis reposez-le.",

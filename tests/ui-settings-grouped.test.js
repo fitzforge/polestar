@@ -450,7 +450,7 @@ test('Move frames is in ··· and opens unlock mode; the new page shows no foot
 		for _, side in ipairs({ "left", "right" }) do
 			for _, b in ipairs(f.footerButtons[side]) do if b:IsShown() then foot[#foot + 1] = b.Label:GetText() end end
 		end
-		local item = O.Grouped.MenuItems()[2]
+		local item = O.Grouped.MenuItems()[1]
 		item.onClick()
 		local M = Polestar.Movers
 		local unlocked, away = M.IsUnlocked(), not f:IsShown()

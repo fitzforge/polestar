@@ -1970,6 +1970,16 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 		}
 	}
 	if h.get("reward").truthy() {
+		// A guide with more than one choice line (one piece of each slot, a cut per spec) numbers its choice
+		// entries by line (`group`), so the guide menu shows each line as a row of its own; with one choice
+		// line they stay one list, as before.
+		let mut choice_lines: Vec<f64> = Vec::new();
+		for e in h.get("reward").items() {
+			let line = e.get("line").num();
+			if e.get("choice").truthy() && !choice_lines.contains(&line) {
+				choice_lines.push(line);
+			}
+		}
 		let mut list = Vec::new();
 		for e in h.get("reward").items() {
 			if !e.get("text").is_undef() {
@@ -2000,6 +2010,10 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 			set_if(&out, "quality", e.get("quality"));
 			if e.get("choice").truthy() {
 				out.set("choice", true);
+				if choice_lines.len() > 1 {
+					let line = e.get("line").num();
+					out.set("group", (choice_lines.iter().position(|&l| l == line).unwrap_or(0) + 1) as f64);
+				}
 			}
 			list.push(out);
 		}
@@ -2063,6 +2077,9 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 					r.err(&p.get("line"), "`done` checks a step of the guide being played: it cannot decide a `next` option", Some("use a predicate on the character, such as `turnedin <quest>`"))
 				}
 				Some("group") => r.err(&p.get("line"), "`group` asks the player at a step of the guide: it cannot decide a `next` option", Some("put `when group <quest>` on the steps of that quest")),
+				Some("way") => {
+					r.err(&p.get("line"), "`way` is the pick made in the guide being played: it cannot decide a `next` option", Some("offer the guides of each way with a predicate on the character"))
+				}
 				_ => {
 					let zid = if end_zone.truthy() { end_zone.get("id") } else { V::Null };
 					let w = resolve_when(&vec![p.clone()].into(), &zid, None, &guide_sides, r);
@@ -2439,6 +2456,7 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 	}
 	crate::heights::goto_heights(r.data, &gsteps.items());
 	check_labels(&steps, r);
+	check_ways(&steps, r);
 	check_along_goals(&gsteps.items(), r);
 	check_background(&steps, &gsteps.items(), r);
 	check_materials(&gsteps.items(), r);
@@ -2530,6 +2548,52 @@ fn check_labels(steps: &[V], r: &mut R) {
 		for p in preds {
 			if p.get("k").as_str() == Some("done") && !labels.contains_key(&p.get("label").to_js_string()) {
 				r.err(&p.get("line"), format!("unknown label \"{}\"", p.get("label")), Some("name a step with `label <name>`"));
+			}
+		}
+	}
+}
+
+/// A guide's `way` goals are its one choice (docs/GUIDE_FORMAT.md, "Ways"): all in one step, each key once, each
+/// `either` when there are several (one pick is the choice), and every `when way <key>` names one of them.
+fn check_ways(steps: &[V], r: &mut R) {
+	let mut ways: Vec<(String, V)> = Vec::new(); // key, line
+	let mut at: Option<usize> = None; // the step of the first way
+	for (i, s) in steps.iter().enumerate() {
+		for g in s.get("goals").items() {
+			if g.get("verb").as_str() != Some("way") {
+				continue;
+			}
+			match at {
+				None => at = Some(i),
+				Some(a) if a != i => {
+					let first = format!("the first is on line {}", ways[0].1);
+					r.err(&g.get("line"), "a guide offers one choice of ways: put every `way` goal in one step", Some(first.as_str()));
+				}
+				_ => {}
+			}
+			let key = g.get("way").to_js_string();
+			if let Some((_, line)) = ways.iter().find(|(k, _)| *k == key) {
+				let msg = format!("duplicate way \"{key}\" (first at line {line})");
+				r.err(&g.get("line"), msg, None);
+			} else {
+				ways.push((key, g.get("line")));
+			}
+		}
+	}
+	if let Some(a) = at {
+		if ways.len() > 1 {
+			for g in steps[a].get("goals").items() {
+				if g.get("verb").as_str() == Some("way") && !g.get("either").truthy() {
+					r.err(&g.get("line"), format!("`way {}` is one of the step's ways: mark it `either`", g.get("way")), None);
+				}
+			}
+		}
+	}
+	for s in steps {
+		let preds: Vec<V> = s.get("when").items().into_iter().chain(s.get("skipto").items().iter().map(|k| k.get("when"))).collect();
+		for p in preds {
+			if p.get("k").as_str() == Some("way") && !ways.iter().any(|(k, _)| *k == p.get("way").to_js_string()) {
+				r.err(&p.get("line"), format!("unknown way \"{}\"", p.get("way")), Some("offer it in the guide with `way <key> \"<Label>\"`"));
 			}
 		}
 	}
@@ -2867,6 +2931,9 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 			"knows" | "buff" => {
 				w.set("spell", p.get("spell"));
 			}
+			"way" => {
+				w.set("way", p.get("way"));
+			}
 			"spec" => {
 				w.set("spell", p.get("spell"));
 				match spec_spells(&p.get("spell")) {
@@ -2990,6 +3057,7 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 				}
 				"knows" => "spell",
 				"spec" => "specialisation",
+				"way" => "way",
 				"taxi" => "flight path",
 				_ => "place",
 			};
@@ -3916,6 +3984,17 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 					set_if(&goal, "npcName", optional_name(r, "npc", &g.get("npc")));
 					candidates = vec![cand("npc", g.get("npc"))];
 					check_kinds = Some(candidates.clone());
+				}
+			}
+			"way" => {
+				// One way of the guide's choice: its key (the pick `when way` reads), its label (the row), its icon item.
+				goal.set("way", g.get("way"));
+				if g.get("text").is_undef() {
+					r.err(&ln, format!("`way {}` needs a label: way {} \"<Label>\"", g.get("way"), g.get("way")), None);
+				}
+				if !g.get("item").is_undef() {
+					goal.set("item", g.get("item"));
+					set_if(&goal, "itemName", optional_name(r, "item", &g.get("item")));
 				}
 			}
 			"learn" | "craft" => {

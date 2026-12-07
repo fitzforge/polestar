@@ -62,7 +62,6 @@ module.exports = {
 	guide: { id: 'forever/horde/07-ashenvale' },
 	settings: { 'behavior.offerClassQuests': false, 'nav.arrow': false },
 	window: [1440, 760],
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	shots,

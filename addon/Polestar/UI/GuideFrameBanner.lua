@@ -193,8 +193,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		if dq then return "dungeon", dq end
 		-- After "No group? Skip it": the quests kept in the log, until closed.
 		if ns.dungeonRoute and notices.dungeonKept then return "dungeonKept", notices.dungeonKept end
+		-- Its step still the one skipped: Free mode's next plan may put another quest at that number.
 		local k = notices.stepSkip
-		if k and g ~= nil and g.id == k.guideId and (not view or view.index ~= k.step) then return "stepSkip", k end
+		local kstep = k and g ~= nil and g.id == k.guideId and g.steps and g.steps[k.step]
+		if kstep and kstep.title == k.title and (not view or view.index ~= k.step) then return "stepSkip", k end
 		local s = notices.skipped
 		if s and g ~= nil and g.id == s.guideId and E.GetStepIndex() == s.to then return "skipped", s end
 		-- At the live step's group quest answered "do": "No group? Skip it" (closed: for that quest, this session).
@@ -233,13 +235,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		if bags then return "bags", bags end
 		local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
 		if wear then return "wear", wear end
-		-- Free mode (Lookup/Free.lua) just started: one line saying so, until
-		-- closed; gone until the next start (FREE_MODE). The way back and the
-		-- order are in the window's menu and on the Free mode page.
-		local FM = ns.Free
-		if FM and g ~= nil and FM.IsGuide(g.id) and notices.freeWelcome then
-			return "free", true
-		end
 		-- A newer Polestar (UI/UpdateCard.lua): last, so it waits for every other.
 		local UC = UI.UpdateCard
 		local up = UC and UC.Banner and UC.Banner()
@@ -248,10 +243,51 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	GF.BannerNotice = bannerNotice
 
-	-- Skip the step on screen (the navigator's Skip, the menu).
+	-- Skip the step on screen (the navigator's Skip, the menu, /polestar
+	-- skip). A grind step that would leave the player more than a level under
+	-- the quests after it (Engine.SkipWarning, #4948) asks first: "Skip this
+	-- grind? The next quests are level 44, you are 42." (Skip it / Cancel; the
+	-- answer skips only the step it was asked for). With the gamepad interface,
+	-- which has no such window, it says so in chat and a second skip within
+	-- SKIP_AGAIN seconds skips. -> true when it skipped, "asked" when it asked,
+	-- nil with nothing to skip.
+	local SKIP_POPUP, SKIP_AGAIN = "POLESTAR_SKIP_GRIND", 10
+	local skipArmed = nil -- { id, step, at }: the gamepad's warning, waiting for its second skip
+	local function skipNow(E)
+		skipArmed = nil
+		return E.Skip() and true or nil
+	end
 	function GF.SkipStep()
 		local E = Engine()
-		if E and E.Skip and E.GetGuide and E.GetGuide() then E.Skip() end
+		local g = E and E.Skip and E.GetGuide and E.GetGuide()
+		if not g then return nil end
+		local w = E.SkipWarning and E.SkipWarning()
+		if not w then return skipNow(E) end
+		local s = E.GetStepIndex and E.GetStepIndex()
+		local text = string.format(L["Skip this grind? The next quests are level %d, you are %d."], w.level, w.you)
+		if ns.GamepadUI() or not (StaticPopupDialogs and StaticPopup_Show) then
+			local a = skipArmed
+			if a and a.id == g.id and a.step == s and GetTime() - a.at < SKIP_AGAIN then return skipNow(E) end
+			skipArmed = { id = g.id, step = s, at = GetTime() }
+			ns.Print(text .. " " .. string.format(L["Skip again within %d seconds to skip it."], SKIP_AGAIN))
+			return "asked"
+		end
+		StaticPopupDialogs[SKIP_POPUP] = StaticPopupDialogs[SKIP_POPUP] or {
+			text = "%s",
+			button1 = L["Skip it"],
+			button2 = CANCEL,
+			OnAccept = function(_, data)
+				local E2 = Engine()
+				local now = E2 and E2.GetGuide and E2.GetGuide()
+				if now and data and now.id == data.id and E2.GetStepIndex() == data.step then skipNow(E2) end
+			end,
+			timeout = 0,
+			whileDead = true,
+			hideOnEscape = true,
+			preferredIndex = 3,
+		}
+		StaticPopup_Show(SKIP_POPUP, text, nil, { id = g.id, step = s })
+		return "asked"
 	end
 
 	-- Look at step i through Prev and Next, which change nothing (Goto would
@@ -338,11 +374,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			end)
 		end)
 
-		-- PLAYER_SKIPPED_QUEST(questID, title): a quest skipped from its line's
+		-- PLAYER_SKIPPED_QUEST(questID, title, ownUndo): a quest skipped from its line's
 		-- menu; the card has moved on, so the banner offers the undo for
-		-- SKIPPED_SECONDS (the quest's accept keeps its own Undo).
-		ns.On("PLAYER_SKIPPED_QUEST", function(questID, title)
-			if not F or type(questID) ~= "number" then return end
+		-- SKIPPED_SECONDS (the quest's accept keeps its own Undo). Not for a skip
+		-- whose caller shows its own undo (ownUndo: the hand-in trip's "Left out: …").
+		ns.On("PLAYER_SKIPPED_QUEST", function(questID, title, ownUndo)
+			if not F or type(questID) ~= "number" or ownUndo then return end
 			local notice = { quest = questID, title = title }
 			notices.questSkip = notice
 			if ns.IsLoggedIn() then GF.Layout() end
@@ -813,17 +850,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			local w = placeLink(banner.Jump, L["Wear it"], 0, -4)
 			placeLink(banner.Later, L["Not this one"], w + 10, -4)
 			banner.Close:Show()
-		elseif kind == "free" then
-			-- Free mode just started: what it is, once; no links (the way back
-			-- and the order are in the menu and on the Free mode page).
-			banner.Icon:SetTexture(Theme.Media("icon-freemode"))
-			banner.Text:SetText(L["You're in Free mode: your own quests, planned for you."])
-			banner.Jump:Hide()
-			banner.Later:Hide()
-			banner.Close:Show()
-			local h = floor(9 + banner.Text:GetStringHeight() + 9 + 0.5)
-			banner:SetHeight(h)
-			return h
 		elseif kind == "update" then
 			banner.Icon:SetTexture(Theme.Media("reset"))
 			banner.Text:SetText(UI.UpdateCard.BannerText(n))
@@ -937,7 +963,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			local advice = E and E.TrainingAdvice and E.TrainingAdvice() or {}
 			local t, nav2 = not advice.guide and (advice.trainer or n.trainer) or nil, ns.Nav
 			if t and t.map and t.x and nav2 and nav2.SetTarget then
-				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"])
+				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"], nil,
+					t.npcName and { name = t.npcName, id = t.npc } or nil)
 			end
 		elseif kind == "riding" then
 			notices.riding = nil
@@ -951,7 +978,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			else
 				local t, nav2 = n.trainer, ns.Nav
 				if t and t.map and t.x and nav2 and nav2.SetTarget then
-					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"])
+					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"], nil,
+						t.npcName and { name = t.npcName, id = t.npc } or nil)
 				end
 			end
 			local R = ns.QoL and ns.QoL.Riding
@@ -1040,8 +1068,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Dismiss()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Dismiss()
-		elseif kind == "free" then
-			notices.freeWelcome = nil
 		elseif kind == "update" then
 			UI.UpdateCard.DismissBanner()
 		elseif kind == "fresh" then
@@ -1147,12 +1173,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("CLASS_QUEST_READY", function(notice)
 			if not F then return end
 			notices.classQuest = notice
-			if ns.IsLoggedIn() then GF.Layout() end
-		end)
-		-- FREE_MODE(on): Free mode started (its welcome line, once) or stopped.
-		ns.On("FREE_MODE", function(on)
-			if not F then return end
-			notices.freeWelcome = on and true or nil
 			if ns.IsLoggedIn() then GF.Layout() end
 		end)
 		-- ROUTE_CHANGED(legs): a flight the route takes from, through or to a flight
