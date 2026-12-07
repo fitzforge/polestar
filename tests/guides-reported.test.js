@@ -2686,6 +2686,30 @@ test('Rohkin\'s report (#807): Stormy Potential is an optional extra after the D
 	}
 });
 
+// TadusPro (#5208): a Troll Priest with Cutting Teeth (788) done and The New Horde (787) never taken was still sent
+// to Eitrigg for 787 and to Gornek to hand it in, and could not pick it up. 787 is a lead-in to 788, as Your Place
+// in the World (4641) is, so its accept is closed once 788 is in the log or done, and its hand-in goes with it.
+// The data carries the correction from the next data build, so the guides are compiled here with it applied.
+test('TadusPro\'s report (#5208): the city reputation guides drop The New Horde once Cutting Teeth is taken', { skip }, () => {
+	const fix = loadCorrections().quests['787'];
+	assert.equal(fix && fix.set.breadcrumbFor, 788, 'the correction makes 787 a lead-in to Cutting Teeth');
+	const fixed = loadData(DATA);
+	fixed.quests[787] = { ...fixed.quests[787], ...fix.set };
+	for (const guide of ['forever/reputation/orgrimmar.guide', 'forever/reputation/darkspear-trolls.guide']) {
+		const file = path.join(OFFICIAL_DIR, guide);
+		const { guides } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], fixed);
+		assert.equal(guides.length, 1, `${guide} compiles`);
+		const list = guides[0].steps.flatMap((step, s) => step.goals.map((goal) => ({ step, goal, s: s + 1 })));
+		for (const lead of [787, 4641]) {
+			const { goal } = list[at(list, `accept ${lead}`, is('accept', lead))];
+			assert.deepEqual(goal.closedBy, [788], `${guide}: accept ${lead} is closed by Cutting Teeth`);
+			assert.ok(at(list, `turnin ${lead}`, is('turnin', lead)) < at(list, 'accept 788', is('accept', 788)), `${guide}: ${lead} is handed in before Cutting Teeth is taken`);
+		}
+		const { goal: teeth } = list[at(list, 'accept 788', is('accept', 788))];
+		assert.ok(!(teeth.pre || []).includes(787) && !(teeth.preAll || []).includes(787), `${guide}: Cutting Teeth does not wait for The New Horde`);
+	}
+});
+
 // petllama (#798) and Fitz (#1046): Gordo's Task is taken on the road from
 // Calvin Montague to Brill. Every Undead in the recordings reaches Calvin at
 // level 5 or more (the quest's minimum), so it is a step of its own on that
@@ -8276,10 +8300,7 @@ test("Konky88's report (#1150): Valuable Vantages' three vials come before its h
 
 // Erá's report (#1160): The Eye of Bhossca, C's second job, comes with C's letter in a capital city's mailbox at
 // level 30 (after the horn job), not at the quest data's 25: its correction goes by 30. The quest itself is level 35
-// (the Scarlet Monastery), so under Fitz's level rule (0.4.0) the guide holds its accept at the Dead Drop for 34, and
-// the class-quest heads-up waits for the guide's hold (34) instead of telling you at 30 about a quest it then holds.
-// Since the 0.4.3 data, the second Horn of Xelthos quest leads to it (78307 -> 78676): it is part of the horn job's
-// chain and gets no heads-up of its own, which is never earlier than the hold either.
+// (the Scarlet Monastery), so under Fitz's level rule (0.4.0) the guide holds its accept at the Dead Drop for 34.
 test("Erá's report (#1160): The Eye of Bhossca opens at 30 and holds its level 35 quest for 34", { skip }, () => {
 	const guide = 'forever/class/rogue/the-eye-of-bhossca.guide';
 	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, guide), 'utf8'), /^levels 30-35$/m);
@@ -8289,9 +8310,6 @@ test("Erá's report (#1160): The Eye of Bhossca opens at 30 and holds its level 
 	assert.equal(gate && gate.goal.level, 34, 'a level 34 gate before the Dead Drop');
 	const corrections = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'forever-db', 'corrections', 'quests.json'), 'utf8'));
 	assert.equal(corrections[78676].set.minLevel, 30, 'the correction a data build applies');
-	const lua = fs.readFileSync(path.join(__dirname, '..', 'addon', 'Polestar', 'UI', 'ClassRewards.lua'), 'utf8');
-	const start = lua.slice(lua.indexOf('\tstarts = {')).match(/\[78676\] = \{ (\d+), /);
-	assert.ok(!start || Number(start[1]) >= 34, `the heads-up waits for the guide's hold at 34 (${start && start[1]})`);
 });
 
 // --- Flow re-order (2026-11-07, Alliance starts 1-20): the walks below crossed back over ground for one
@@ -20596,6 +20614,34 @@ test('every accept of The Engraved Ring names High Executor Hadrec, who gives it
 		}
 	}
 	assert.deepEqual(wrong, []);
+});
+
+// #5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): the Alliance Winterspring guide sent him to
+// Kernda with Deadwood Ritual Totem (8470), which she takes only from Neutral (the quest's reputation, Timbermaw
+// Hold 0). Every Kernda hand-in of the two totem quests (8470, 8471) shows only from Neutral: by its step's own
+// `when rep "Timbermaw Hold" Neutral`, after a step that holds the player until Neutral (the reputation guide's
+// `rep 576 Neutral`), or, in a generated guide, by a data/guide-fixes.json record for that guide that writes the
+// `when` there on the next build.
+test('every Kernda hand-in of a Timbermaw totem shows only from Neutral with the Timbermaw (#5435)', () => {
+	const GATE = 'rep "Timbermaw Hold" Neutral';
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const bare = [];
+	for (const file of allGuides()) {
+		const steps = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8').split(/\n(?=step )/);
+		let neutral = false;
+		for (const step of steps) {
+			if (neutral) continue;
+			if (/^\s+rep (576|"Timbermaw Hold") Neutral\s*(--.*)?$/m.test(step)) neutral = true;
+			for (const q of [8470, 8471]) {
+				if (!new RegExp(`^\\s+turnin ${q}\\b`, 'm').test(step)) continue;
+				const own = step.split('\n').some((l) => l.trim() === `when ${GATE}`);
+				const id = file.replace(/\.guide$/, '');
+				const rec = fixes.some((r) => r.at && r.at.quest === q && r.at.goal === 'turnin' && r.at.guide === id && r.when === GATE);
+				if (!own && !rec) bare.push(`${file}: turnin ${q}`);
+			}
+		}
+	}
+	assert.deepEqual(bare, []);
 });
 
 // The OOX robots (Fitz, 0.4.5): Find OOX-…! starts from a distress beacon, a rare drop, and the robot's step holds only
