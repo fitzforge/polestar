@@ -77,7 +77,9 @@ local TURN = { snappy = 48, smooth = 24, gentle = 12 }
 local CLOSE_RANGE = 250      -- yards over which the colour shifts toward success (nav.arrowNearRange)
 local DIAL = 64
 
--- Sprite sheet layout; must match tools/media/nav/arrow3d.js LAYOUT.
+-- Sprite sheet layout; must match tools/media/nav/arrow3d.js LAYOUT. Its
+-- twin arrow3d-hd (LAYOUT_HD) has cells twice the size on the same grid, so
+-- a frame's texture coordinates are the same on both (dialSharp).
 local FRAMES, COLS, CELL, SHEET = 100, 10, 102, 1024
 local TWO_PI = 2 * pi
 local STEP = TWO_PI / FRAMES
@@ -407,6 +409,30 @@ local function dialRotate(d, a)
 		d.facet:SetRotation(a)
 		d.glow:SetRotation(a)
 	end
+end
+
+-- The 3D sheets sharp at the size the dial is drawn (#5223: soft at 1440p).
+-- A cell is CELL pixels: drawn larger than HD_AT pixels on screen (1440p, a
+-- big arrow scale, 1080p at the game's own UI scale) the arrow takes the
+-- sheets at twice the size, else the small ones (a big sheet drawn small
+-- shimmers). Only the 3D style loads the big ones. Called when the arrow's
+-- size or style changes or the screen's does, never per frame; a swap draws
+-- the frames again (dialRotate).
+local HD_AT = CELL * 1.25
+local function dialSharp(d)
+	local Theme = ns.Theme
+	local px = SPRITE * (Theme and Theme.PixelsPerUnit and Theme.PixelsPerUnit(d.dial) or 1)
+	local hd = d.style == "3d" and px > HD_AT
+	if hd == (d.hd or false) then return false end
+	d.hd = hd
+	local body = MEDIA .. (hd and "arrow3d-hd" or "arrow3d")
+	local spec = MEDIA .. (hd and "arrow3d-hd-spec" or "arrow3d-spec")
+	d.sheet:SetTexture(body)
+	d.sheet2:SetTexture(body)
+	d.sheetSpec:SetTexture(spec)
+	d.sheetSpec2:SetTexture(spec)
+	d.shownFrame, d.nextFrame, d.mix = -1, -1, -1
+	return true
 end
 
 -- The skin in use's own dart and its edge (media.dart, media.dartEdge:
@@ -1622,6 +1648,17 @@ end
 ns.RegisterEvent("PLAYER_REGEN_DISABLED", function() inCombat = true; applyAlpha() end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function() inCombat = false; applyAlpha() end)
 
+-- The 3D sheets for the arrow's size on screen (dialSharp), drawn again
+-- after a swap.
+local function sharpen()
+	if dialSharp(D) then
+		setRotation(curAngle)
+		tint(tintR, tintG, tintB)
+	end
+end
+ns.RegisterEvent("UI_SCALE_CHANGED", sharpen)
+ns.RegisterEvent("DISPLAY_SIZE_CHANGED", sharpen)
+
 function Arrow:OnSettings()
 	frame:SetScale(clamp(ns.Get("nav.arrowScale"), 0.5, 2, 1))
 	applyAlpha()
@@ -1629,6 +1666,7 @@ function Arrow:OnSettings()
 	showEta = ns.Get("nav.arrowEta") and true or false
 	if not showEta and mode == "travel" then hideEta() end
 	applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
+	sharpen()
 	applyLook()
 	applyPosition()
 	self:Refresh()
