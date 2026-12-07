@@ -55,7 +55,9 @@
 --       preTitles), so the Engine tells "Requires X first" when the route no
 --       longer brings X, and a giver's window that does not list the quest
 --       for that reason passes it (#1406: Gryan Stoutmantle's The Defias
---       Brotherhood after The Defias Traitor's step was skipped)
+--       Brotherhood after The Defias Traitor's step was skipped); a quest
+--       offered only once a letter has come (byLetter, #5228) gets a note
+--       on the goal saying how the letter comes
 --   Lookup.SpawnZ(kind, id, point) -> z | nil
 --       the height of NPC or object `id`'s Codex spawn at point { map, x, y, f }
 --       (kind "npc" | "object"): its spawn on that map and frame nearest the
@@ -168,10 +170,15 @@ function Lookup.CuratedGuide(kind, id)
 		return nil
 	end
 	local player = ns.Compat.GetPlayerInfo()
-	-- The suggestion source's guides first, then ours: one this character can
-	-- follow, never another faction's, class's or race's (#2462).
-	local source = ns.Guides.SuggestSource()
-	local from = source == "guides" and { "guides" } or { source, "guides" }
+	-- The selected suggestion sources' guides in order, then ours as fallback:
+	-- one this character can follow, never another faction's, class's or race's (#2462).
+	local selected = ns.Guides.SuggestSelected and ns.Guides.SuggestSelected() or { ns.Guides.SuggestSource() }
+	local from, hasGuides = {}, false
+	for i = 1, #selected do
+		from[i] = selected[i]
+		if selected[i] == "guides" then hasGuides = true end
+	end
+	if not hasGuides then from[#from + 1] = "guides" end
 	local list = ns.Guides.List()
 	for _, pack in ipairs(from) do
 		for _, h in ipairs(list) do
@@ -279,11 +286,16 @@ end
 -- a known spawn is, unless that source rarely gives it (under INSIDE_CHANCE
 -- percent: Razorgore's 1.5% Nexus Crystal is no errand) -> point, its name
 -- (an inside source only), the best source's spawns (a placed source only),
--- the best placed source's NPC record (a drop only).
-local function itemSpot(itemId, from, inside, direct)
+-- the best placed source's NPC record (a drop only). The best placed source
+-- is the one whose spawns give the most of the `need` items still wanted: its
+-- chance times as many of its spawns as items are wanted (#5229: ten Rage Scar
+-- Yeti Hides come from the eight yetis of the Rage Scar cave at 26%, not from
+-- the one Lurking Feral Scar at 37%; one item still goes to the best chance).
+local function itemSpot(itemId, from, inside, direct, need)
 	local C = Codex()
 	local item = C.Item(itemId)
 	if not item then return nil end
+	need = math.max(1, tonumber(need) or 1)
 	-- best[1]: the best placed source that needs no group; best[2]: the best of all.
 	local best, placed, placedChance, placedName = {}, nil, nil, nil
 	for _, src in ipairs(item.sources or {}) do
@@ -295,8 +307,9 @@ local function itemSpot(itemId, from, inside, direct)
 		end
 		local chance = src.chance or 0
 		if rec and rec.spawns and #rec.spawns > 0 then
+			local yield = chance * math.min(#rec.spawns, need)
 			for i = soloSource(kind, rec, src.chance) and 1 or 2, 2 do
-				if not best[i] or chance > best[i].chance then best[i] = { rec = rec, kind = kind, chance = chance } end
+				if not best[i] or yield > best[i].yield then best[i] = { rec = rec, kind = kind, yield = yield } end
 			end
 		elseif kind and inside and not best[2] and (src.chance == nil or chance >= INSIDE_CHANCE) and (not placed or chance > placedChance) then
 			local p = inside(kind, id)
@@ -306,6 +319,26 @@ local function itemSpot(itemId, from, inside, direct)
 	local b = best[1] or best[2]
 	if b then return Lookup.Nearest(b.rec.spawns, from, direct), nil, b.rec.spawns, b.kind == "npc" and b.rec or nil end
 	return placed, placedName
+end
+
+-- The nearest seller of an item, of those this character may deal with
+-- (Lookup.SideOK) and whose shop is open (not waiting on a quest: the Codex's
+-- vendorAfter, #3138) -> { id, name, spawn } | nil.
+local function vendorFor(itemId, from, direct)
+	local C, K = Codex(), ns.Compat
+	local item = C.Item(itemId)
+	local p = Lookup.PlayerInfo()
+	local best
+	for _, src in ipairs(item and item.sources or {}) do
+		local npc = src.type == "vendor" and src.npc and C.Npc(src.npc)
+		if npc and Lookup.SideOK(npc.faction, p) and not (npc.vendorAfter and not K.IsQuestCompleted(npc.vendorAfter)) then
+			local s, t = Lookup.Nearest(npc.spawns, from, direct)
+			if s and (not best or (t and (not best.t or t < best.t))) then
+				best = { id = src.npc, name = npc.name or npcName(src.npc), spawn = s, t = t }
+			end
+		end
+	end
+	return best
 end
 
 -- Who gives a quest item, on its collect goal (`from`, `fromId`, `fromKind`,
@@ -585,6 +618,15 @@ function Lookup.AcceptPre(goal, q)
 		title(parent)
 	end
 	goal.preTitles = titles
+	-- A quest its giver offers only once a letter has come (the Codex's
+	-- byLetter: Fahrad's Fool Me Twice, #5228): the letter reaches the
+	-- mailbox on a visit to a capital city after the level and the earlier
+	-- quests, which no game call shows, so the goal itself says so (compact
+	-- mode folds the step's tip away). The quest stays to do.
+	if q and q.byLetter then
+		local text = L["Offered only after a letter: once you have the level and the earlier quests, visit a capital city and the letter arrives in its mailbox."]
+		goal.note = goal.note and (text .. " " .. goal.note) or text
+	end
 	return goal
 end
 
@@ -821,7 +863,7 @@ local function questStep(q, from, isTarget, opts)
 			end
 		elseif o.type == "item" and o.id then
 			local name = (C.Name("item", o.id)) or o.text or itemName(o.id)
-			local s, source, spawns, dropper = itemSpot(o.id, here, inside, direct)
+			local s, source, spawns, dropper = itemSpot(o.id, here, inside, direct, count)
 			if source then mark(s, name) end
 			-- Made from an item the quest needs (the Codex's madeFrom), with no
 			-- place of its own: where that one comes from, so the arrow leaves
@@ -829,19 +871,29 @@ local function questStep(q, from, isTarget, opts)
 			-- of Hakkar from inside the Sunken Temple).
 			for _, from in ipairs(not s and not (o.map and o.x and o.y) and o.madeFrom or {}) do
 				local fromName = (C.Name("item", from)) or itemName(from)
-				s, source, spawns, dropper = itemSpot(from, here, inside, direct)
+				s, source, spawns, dropper = itemSpot(from, here, inside, direct, count)
 				if source then mark(s, fromName) end
 				if s then break end
 			end
-			if not s then
-				-- Nothing places a source: the objective's own place, where
-				-- players' recordings show it collected (A Dynamite Plan's
-				-- Rough Dynamite at Stormwind's auctioneers), and how it is had.
-				if o.map and o.x and o.y then s = o end
-				made[#made + 1] = madeLine(o.id, name)
+			-- Sold, with nothing that drops or holds it placed: bought from the
+			-- nearest seller this character may deal with, as a hand guide's
+			-- `buy` (#5348: A Shifty Merchant's Fel Elemental Rod, sold by Vi'el
+			-- in Darkwhisper Gorge, left the arrow 12,000 yards away).
+			local seller = not s and vendorFor(o.id, here, direct)
+			if seller then
+				goals[#goals + 1] = at({ t = "buy", item = o.id, itemName = name, npc = seller.id, npcName = seller.name,
+					quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title }, seller.spawn)
+			else
+				if not s then
+					-- Nothing places a source: the objective's own place, where
+					-- players' recordings show it collected (A Dynamite Plan's
+					-- Rough Dynamite at Stormwind's auctioneers), and how it is had.
+					if o.map and o.x and o.y then s = o end
+					made[#made + 1] = madeLine(o.id, name)
+				end
+				goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
+					quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
 			end
-			goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
-				quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
 		elseif o.type == "talk" and o.id then
 			-- Speak to an NPC (Hidden Enemies: Neeru Fireblade): the engine counts it by the
 			-- quest's objective line, so it holds the step until done.
@@ -1592,7 +1644,7 @@ end
 -- Opens guideId in a tab. A generated guide already open is reloaded in its
 -- own tab (the tab holds the guide table it was opened with). Six tabs open:
 -- nil, "tabs" (its callers say "Six tabs is the limit"), as the guide menu
--- and the class heads-up do; the active tab, often the leveling guide, is
+-- and the class guide banner do; the active tab, often the leveling guide, is
 -- never replaced (#1328).
 local function openTab(guideId, rebuilt)
 	local E = ns.Engine

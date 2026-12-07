@@ -508,18 +508,23 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("timed").truthy() {
 		parts.push("w".into());
 	}
+	// Offered only once a letter has come, after a visit to a capital city (quests.json `byLetter`: Fool Me Twice,
+	// #5228): `b`. An older reader skips it (no objective kind is b).
+	if rec.get("byLetter").truthy() {
+		parts.push("b".into());
+	}
 	// Offered again once handed in (quests.json `repeatable`: A Broken Trap): `y`. An older reader skips it (no objective
 	// kind is y).
 	if rec.get("repeatable").truthy() {
 		parts.push("y".into());
 	}
 	// The instance whose first visit opens its offer (merge.rs `public_enter_first`, #5278: A Reliquary of Purity after a
-	// Dire Maul visit): b<instance map id>. An older reader skips it (no objective kind is b).
+	// Dire Maul visit): E<instance map id>. Upper case: an older reader skips it (no objective kind is upper case).
 	if rec.get("enterFirst").num() > 0.0 {
-		parts.push(format!("b{}", num(&rec.get("enterFirst"))?));
+		parts.push(format!("E{}", num(&rec.get("enterFirst"))?));
 	}
 	// What it needs in the bags that it does not give (merge.rs `public_bring`, #5218: Fire Plume Forged's 2 Thorium
-	// Bars): z<item>,<count>,<item>,<count>... An older reader skips it (no objective kind is z).
+	// Bars): B<item>,<count>,<item>,<count>... Upper case, as above.
 	let bring = rec.get("bring").items();
 	if !bring.is_empty() {
 		let mut v = Vec::new();
@@ -527,7 +532,7 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 			v.push(num(&b.get("item"))?);
 			v.push(num(&b.get("count"))?);
 		}
-		parts.push(format!("z{}", v.join(",")));
+		parts.push(format!("B{}", v.join(",")));
 	}
 	// What kind of quest it is (questlog.rs): K<code>, none for solo. Upper case, as every field below: an older reader
 	// skips them (no objective kind is upper case).
@@ -1187,5 +1192,18 @@ mod tests {
 		};
 		assert!(encode_quest(&quest(r#", "repeatable": true"#)).unwrap().ends_with(";y"));
 		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "y"));
+	}
+
+	// #5228: Fahrad offers Fool Me Twice only once a letter has come, after a visit to a capital city.
+	#[test]
+	fn a_quest_offered_after_a_letter_carries_b_5228() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 80526, "level": 50, "minLevel": 45, "faction": null, "races": null, "classes": 8, "zone": 36, "start": {{ "npc": [6707], "object": [], "item": [] }}, "end": {{ "npc": [6707], "object": [] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "byLetter": true"#)).unwrap().ends_with(";b"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "b"));
 	}
 }

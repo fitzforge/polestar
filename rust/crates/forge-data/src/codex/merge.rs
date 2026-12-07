@@ -2438,6 +2438,11 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if rot.as_str().is_some_and(|s| !s.trim().is_empty()) {
 				o.set("rotation", rot);
 			}
+			// Its giver offers it only once a letter has come, after a visit to a capital city (quests.json `byLetter`:
+			// Fool Me Twice, #5228): an accept built from the Codex says so on its goal.
+			if q.get("byLetter").truthy() {
+				o.set("byLetter", true);
+			}
 			// What kind of quest it is and where the quest log files it (questlog.rs): `kind` always, `logArea` (the
 			// AreaTable id the log's header names) and `logZone` (that zone's map) when the log files it under a zone.
 			let cached = cl.and_then(|c| c.quest_cache.as_ref()).and_then(|m| m.get(&id));
