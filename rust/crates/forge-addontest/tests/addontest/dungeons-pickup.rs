@@ -1954,6 +1954,51 @@ emit({ raw = raw, viewed = viewed, hex = Polestar.Theme and Polestar.Theme.Hex a
 	assert_eq!(out["viewed"], json!([true]), "the goal view carries the mark to the window: {out}");
 }
 
+// #5476 (大地瓜, Blackmaw Hold's pick-up guide) and #5151: Lorekeeper Nok and Gatekeeper Rageroar are Timbermaw and
+// give their quests only from Neutral, but the guide sent a Hostile character to them. A page quest whose Codex
+// record asks a standing (repFaction, repStanding) the character lacks is no pick-up yet: the guide does not lead
+// to its giver and says what it waits for; at that standing it is taken as before.
+#[test]
+fn a_quest_whose_giver_asks_a_standing_waits_for_it_5476() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["90612"] = json!({
+		"id": 90612, "name": "Lorekeeper Nok", "level": 55, "levelMax": null, "faction": "AH", "rare": false, "elite": false, "boss": false,
+		"instance": null, "roles": [], "spawns": [{ "map": 1421, "x": 42, "y": 42, "f": "e" }],
+	});
+	c["quests"]["90681"] = json!({
+		"id": 90681, "title": "Quest 90681", "level": 22, "minLevel": 15, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [90612], "object": [], "item": [] }, "end": { "npc": [90612], "object": [] },
+		"objectives": [{ "type": "kill", "id": 90611, "count": 1, "text": "Dark Iron Dwarf" }],
+		"pre": [], "zone": 1421, "rewards": [], "choices": [], "preAny": [], "repFaction": 576, "repStanding": 4,
+	});
+	i["forever"]["quests"]["90681"] = json!({ "area": 209 });
+	let pack = pack_of(&c, &i);
+	let script = |standing: i32| {
+		k(&format!(
+			r#"
+stub.world.factions[576] = {{ name = "Timbermaw Hold", standing = {standing}, barMin = 0, barMax = 3000, value = 0 }}
+D.PickUp("{{KEY}}")
+local g = Polestar.Engine.GetGuide()
+local accepts, notes = {{}}, {{}}
+for _, step in ipairs(g.steps) do
+	for _, goal in ipairs(step.goals) do
+		if goal.t == "accept" and goal.quest == 90681 then accepts[#accepts + 1] = goal.quest end
+		if goal.t == "note" and tostring(goal.text):find("90681", 1, true) then notes[#notes + 1] = goal.text end
+	end
+end
+emit({{ accepts = accepts, notes = notes }})"#
+		))
+	};
+	let hostile = run(&pack, &script(2), Opts { ..Default::default() }).remove(0);
+	assert_eq!(hostile["accepts"], json!({}), "no trip to a giver who won't talk: {hostile}");
+	let line = hostile["notes"][0].as_str().unwrap_or_default();
+	assert!(line.starts_with("Comes back at Neutral with ") && line.ends_with("\u{201c}Quest 90681\u{201d}"), "it says what it waits for: {hostile}");
+	let neutral = run(&pack, &script(4), Opts { ..Default::default() }).remove(0);
+	assert_eq!(neutral["accepts"], json!([90681]), "at Neutral it is a pick-up: {neutral}");
+}
+
 // The dungeon sweep (2026-11-08): the Stockade pick-up guide of an Alliance character who had not run the
 // Deadmines sent them to "accept" The Unsent Letter (373), which only Edwin VanCleef's drop starts, before Bazil
 // Thredd (389); Scholomance's and Stratholme's left bare "First do the quest Finkle Einhorn, At Your Service!"
