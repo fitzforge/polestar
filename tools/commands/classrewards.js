@@ -558,10 +558,13 @@ function toLua({ quests, rewards, starts = [] }) {
 	return [
 		header('lua', 'classrewards build', 'data/forever/quests.json, TrinityCore quest_template (data/sources/forever-tdb), the client tables and the guides\' `reward` lines'),
 		'-- What each class quest chain gives, for the class-quest card (UI/ClassCard.lua).',
+		'-- Built at the first read of a field of ns.ClassRewards (a class quest\'s card or heads-up, the Engine asking',
+		'-- whether a quest is of an optional class chain): until then the login holds only this file\'s code, not its',
+		'-- tables, and once built the function that made them goes.',
 		'',
 		'local ADDON, ns = ...',
 		'',
-		'ns.ClassRewards = {',
+		'local function build() return {',
 		'\t-- kind: "ability" | "pet" | "mount" (a spell); "weapon" | "armor" | "item" (items, a choice when `choice`)',
 		'\trewards = {',
 		...rrows,
@@ -579,7 +582,13 @@ function toLua({ quests, rewards, starts = [] }) {
 			return `\t\t[${s.q}] = { ${s.minLevel}, g = { ${g} }, r = { ${r} } },`;
 		}),
 		'\t},',
-		'}',
+		'} end',
+		'',
+		'ns.ClassRewards = setmetatable({}, { __index = function(t, k)',
+		'\tsetmetatable(t, nil)',
+		'\tfor key, v in pairs(build()) do t[key] = v end',
+		'\treturn rawget(t, k)',
+		'end })',
 		'',
 	].join('\n');
 }
