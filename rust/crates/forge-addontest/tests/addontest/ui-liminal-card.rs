@@ -36,7 +36,8 @@ fn run(script: &str) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		addons: vec![Addon::name("Polestar")],
-		script: format!("{TEST_PACK}\n{GUIDE}\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{script}"),
+		// A character who has had Install: no card waits for it (UI/ClassToast.lua holds one back while Install is due).
+		script: format!("{TEST_PACK}\n{GUIDE}\nPolestar.CharState().welcomeSeen = 1\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{script}"),
 		..Default::default()
 	})
 	.remove(0)
