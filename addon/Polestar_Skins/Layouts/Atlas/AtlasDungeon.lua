@@ -20,14 +20,15 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 
 	local holders = setmetatable({}, { __mode = "k" }) -- tracker frame -> { holder, cards = { name -> card } }
 	local flat = setmetatable({}, { __mode = "k" }) -- the tracker's own amber cards, flattened into their Atlas card
-	local HEAD_H = 24
+	local HEAD_H = 28
+	local FOOT = 4 -- under a card's last row
 	local GAP = 6
 	local ORDER = { loot = 1, quests = 2 }
 
 	local function holderOf(tracker)
 		local h = holders[tracker]
 		if h then return h end
-		h = { cards = {}, placed = {}, tracker = tracker }
+		h = { cards = {}, placed = {}, tracker = tracker, ground = {} }
 		h.frame = CreateFrame("Frame", tracker:GetName() == "PolestarDungeonTracker" and "PolestarAtlasDungeonCards" or nil, tracker)
 		h.frame:SetHeight(1)
 		holders[tracker] = h
@@ -49,11 +50,19 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		end
 	end
 
+	-- The tracker's ground as the player set it (opacity, colour, border), for its cards: never its own
+	-- frame's bareness, which only says that frame is the cards' anchor (UI/DungeonTracker.lua).
+	local function groundOf(h)
+		local t, g = h.tracker, h.ground
+		g.psBgAlpha, g.psBgColor, g.psNoBorder = t.psBgAlpha, t.psBgColor, t.psNoBorder
+		return g
+	end
+
 	local function cardOf(h, name, tracker)
 		local c = h.cards[name]
 		if not c then
 			c = CreateFrame("Frame", nil, h.frame)
-			Core.cardDress(c, tracker)
+			Core.cardDress(c, groundOf(h))
 			c.Head = c:CreateFontString(nil, "OVERLAY")
 			Theme.Font(c.Head, "caption")
 			c.Head:SetPoint("TOPLEFT", c, "TOPLEFT", 12, -8)
@@ -64,7 +73,7 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 			if tracker.psDrag and P.DragWindow then P.DragWindow(c, tracker, tracker.psDrag) end
 			h.cards[name] = c
 		end
-		Core.cardDress(c, tracker)
+		Core.cardDress(c, groundOf(h))
 		return c
 	end
 
@@ -75,10 +84,6 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		return nil
 	end
 
-	-- The room a section keeps over its rows for its own heading (UI/DungeonTracker.lua's
-	-- layout): the card's heading stands there instead.
-	local OWN_HEAD = { loot = 0, quests = 24 }
-
 	-- Lays the cards out in order, each the height its section asked.
 	local function stackCards(h)
 		anchorHolder(h)
@@ -86,8 +91,11 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		for _, name in ipairs({ "loot", "quests" }) do
 			local c, part = h.cards[name], h.placed[name]
 			if c and part and part:IsShown() then
-				local up = HEAD_H - OWN_HEAD[name]
-				local ch = up + (part.psCardH or 0)
+				-- The card's heading stands in the room the section kept over its rows for its own
+				-- (part.psHeadH, UI/DungeonTracker.lua's layout: none with Only what's left), so the rows start
+				-- under it.
+				local up = HEAD_H - (rawget(part, "psHeadH") or 0)
+				local ch = up + (part.psCardH or 0) + FOOT
 				c:ClearAllPoints()
 				c:SetPoint("TOPLEFT", h.frame, "TOPLEFT", 0, -y)
 				c:SetPoint("TOPRIGHT", h.frame, "TOPRIGHT", 0, -y)
@@ -134,6 +142,15 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		if not ORDER[name] then return nil end
 		local tracker = trackerOf(part)
 		if not tracker then return nil end
+		-- An emptied part (hidden: nothing left in it): its card goes, and the tracker's head comes back.
+		if not part:IsShown() then
+			local h = holders[tracker]
+			if h and h.placed[name] then
+				h.placed[name] = nil
+				stackCards(h)
+			end
+			return nil
+		end
 		local h = holderOf(tracker)
 		local c = cardOf(h, name, tracker)
 		local DT = P.UI and P.UI.DungeonTracker

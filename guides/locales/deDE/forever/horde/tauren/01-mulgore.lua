@@ -295,7 +295,7 @@ return {
 
 	-- Step 57: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
-	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "",
+	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "{npc:269068} will Taurenweihrauch, gemacht aus vier Teilen, die {npc:3014}, die Kräuterhändlerin, {npc:3012}, die Händlerin für Verzauberkunstbedarf, {npc:3005}, der Händler für Lederverarbeitungsbedarf, und {npc:3027}, der Händler für Kochbedarf, verkaufen.",
 	-- {npc:2987} Eyahn Eagletalon · {npc:269068} Eylah Sunhorn
 	["{npc:2987}, beside {npc:269068}"] = "{npc:2987}, neben {npc:269068}",
 	-- {item:278079} Bundle of Herbs · {npc:3014} Nida Winterhoof
@@ -366,7 +366,7 @@ return {
 
 	-- Step 78: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
-	["The {object:177525}"] = "{object:177525}",
+	["The {object:177525}"] = "Der {object:177525}",
 	-- {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
 	["The stone stands in the pass out of {zone:1412}, on your way east. Use the {item:15710} there and defeat Lunaclaw."] = "Der Stein steht im Pass aus {zone:1412} hinaus, auf deinem Weg nach Osten. Benutze dort {item:15710} und besiege Mondklaue.",
 
@@ -435,7 +435,7 @@ return {
 
 	-- Step 97: Rezlak
 	-- {npc:3293} Rezlak
-	["Back to {npc:3293} by the road."] = "Zurück zu {npc:3293} an der Straße.",
+	["Back to {npc:3293} by the road."] = "Zurück zu {npc:3293} am Weg.",
 
 	-- Step 98: To Orgrimmar
 	-- {zone:1454} Orgrimmar
