@@ -5523,7 +5523,6 @@ L["Fixed: the window is always the height below; drag its grip to resize it like
 L["Fixed"] = "Фиксированная"
 L["Follows the step"] = "По шагу"
 L["Height"] = "Высота"
-L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "В пикселях и как доля экрана: нажмите на число, чтобы ввести пиксели, или тяните уголок окна. Изменение в режиме Автоматически переключает на Фиксированную. Длинный шаг прокручивается."
 L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."] = "При фиксированной высоте: сразу под последней целью, в свободном месте после нее (над целями при Расти вверх) или у края окна."
 L["Under the last goal"] = "Под последней целью"
 L["On the window's edge"] = "У края окна"
@@ -5624,6 +5623,7 @@ L["The rare alert, the transport banner, the heads-up card and the class quest c
 -- L["Card chime"] = ""
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = ""
 
+-- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Трекер подземелья"
 L["Only what's left"] = "Только оставшееся"
@@ -7060,3 +7060,4 @@ L["Change it later with %s"] = "Изменить позже можно кома�
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Свободный режим: следовать своим заданиям (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Если рядом нет заданий, первой идет зона с наибольшим числом заданий для вашего уровня, а стрелка ведет к тем, кто их дает."
 -- L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."
+-- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "В пикселях и как доля экрана: нажмите на число, чтобы ввести пиксели, или тяните уголок окна. Изменение в режиме Автоматически переключает на Фиксированную. Длинный шаг прокручивается."

@@ -1175,7 +1175,8 @@ by and to restyle (capability `guideParts`): `window`, `strip` (the tabs),
 edge style's tabs), `tabSide` (the Down the left side style's tabs; each of
 these three is nil until its style is first drawn, and is in the parts from that layout's
 `guideLayout` on), `nav` (the step bar),
-`body`, `card` (the step), `last` (the steps before this one over the header, as many as
+`body` (the parts under the bars; the scroll child of `view`, its area
+between the bars, which scrolls it past the height cap), `view`, `card` (the step), `last` (the steps before this one over the header, as many as
 `guideWindow.lastSteps` asks, 0 to 5, and never more than come before:
 `psCount` the rows shown, `Rows` the rows, pooled, the oldest first, each
 with `psIndex` the step, `psStatus` `"done"`, `"skipped"` or the step's

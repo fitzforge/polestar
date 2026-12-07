@@ -1548,6 +1548,20 @@ Polestar.UI.GuideFrame.UpdateXP()`;
 }
 const ATLAS = [{ name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
 const GUIDE_CARDS = ['PolestarGuideFrame', 'PolestarGuideFrameCards'];
+// A long step under a small height cap (#3007): nine goals, the last current, a long tip kept open, five steps of
+// Up next; Maximum height at 20 % of the screen.
+const CAP_SCENE = `local function G(t, f) f.t = t; return f end
+local goals = {}
+for i = 1, 9 do goals[i] = G("kill", { verb = "Kill", subject = "Mottled Boar " .. i, subjectKind = "npc", npc = 3098 + i, progress = { cur = 0, max = 8 }, status = i == 9 and "active" or "pending" }) end
+local steps = { { title = "Valley of Trials", goals = goals, note = "Kobolds wander the mine entrance. Pull them one at a time; the vermin hit softly but come in pairs. Keep the boars' tusks for the next camp, and sell the rest in Razor Hill." } }
+for i = 2, 8 do steps[i] = { title = "Later step " .. i, goals = { G("kill", { verb = "Kill", subject = "Boar " .. i, subjectKind = "npc", npc = 3000 + i, status = "pending" }) } } end
+uistub.guides["test/cap"] = { id = "test/cap", pack = "guides", title = "Durotar", faction = "Horde", category = "Leveling", minLevel = 1, maxLevel = 12, zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = steps }
+table.insert(uistub.order, "test/cap")
+Polestar.Set("ui.upcoming", 5)
+Polestar.Set("ui.notesOpen", true)
+Polestar.Set("ui.maxHeight", 0.2)
+uistub.setGuide("test/cap", 1)
+stub.advance(1)`;
 // The farm spots' and towns' names (the preview's maps have none of their own).
 const KIND_MAPS = `local KIND_MAPS = { [1433] = "Redridge Mountains", [1431] = "Duskwood", [1453] = "Stormwind City" }
 local mapName = Polestar.Compat.GetMapName
@@ -1903,6 +1917,14 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 			trackerPanel(trackerFloat(`Polestar.Set("trackers.dungeon.scale", ${s})`)),
 			trackerPanel(trackerDocked(`Polestar.Set("ui.scale", ${s})`), GUIDE),
 		]),
+	},
+	{
+		file: 'guide-height-cap.svg',
+		title: 'Guide window at a small Maximum height (20 % of the screen) on a long step, its tip open and Up next: the whole window keeps to the cap, the body scrolled to the current goal, its bar at the right; Standard, then the Atlas layout (#3007)',
+		panels: [
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: CAP_SCENE },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${CAP_SCENE}` },
+		],
 	},
 	{
 		file: 'guide-left-out.svg',
