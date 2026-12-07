@@ -301,7 +301,13 @@ function DT.Layout(v, width, compact)
 	local pending, y, onCards = {}, 0, false
 	local function put(name, sec, ph)
 		sec:SetHeight(max(1, ph))
-		if ph <= 0 then sec:Hide(); return end
+		if ph <= 0 then
+			-- Empty: hidden, and offered all the same so a layout takes away what it placed for it (Atlas's card,
+			-- which the head coming back would stand over); its answer does not count.
+			sec:Hide()
+			claimed(name, sec, width, 0)
+			return
+		end
 		sec:Show()
 		if claimed(name, sec, width, ph) then
 			if name == "quests" then onCards = true end
@@ -344,6 +350,9 @@ function DT.Layout(v, width, compact)
 		q.Right:SetPoint("TOPRIGHT", q, "TOPRIGHT", -pad, -5)
 		qy = s(24)
 	end
+	-- The room kept over the rows for that heading (none with Only what's left, or at the player's larger
+	-- type its scaled size): a layout that stands its own heading there (Atlas's card) reads it.
+	q.psHeadH = qy
 	q.Label:SetShown(any and not compact)
 	q.Right:SetShown(any and not compact)
 	qy = layoutLines(q, width, pad, qy, k)
@@ -396,8 +405,14 @@ local function paint(m, force)
 		deferred = true
 		return
 	end
-	-- Its parts on cards of a layout's own (Atlas): the cards carry the dungeon, the frame is only their anchor.
-	frame:SetHeight(frame.psHeadless and 1 or max(HEAD, h))
+	-- Its parts on cards of a layout's own (Atlas): the cards carry the dungeon, the frame is only their anchor,
+	-- and bare: a skin's frame one pixel high would stand its corners over the cards.
+	local bare = frame.psHeadless or nil
+	if frame.psBare ~= bare then
+		frame.psBare = bare
+		Theme.Repaint(frame)
+	end
+	frame:SetHeight(bare and 1 or max(HEAD, h))
 end
 
 local function buildFrame()

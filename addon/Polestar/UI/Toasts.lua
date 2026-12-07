@@ -109,7 +109,7 @@ local function ownGround(frame)
 	if r and d and d.bg and d.bg:IsShown() then d.bg:SetVertexColor(r, g, b, frame.psBgAlpha or Theme.GroundAlpha()) end
 	local br, bg, bb, ba = rgba(get("border"))
 	local size = floor(min(6, max(0, tonumber(get("borderSize")) or 0)) + 0.5)
-	if br or size > 0 then
+	if (br or size > 0) and not frame.psBare then
 		if not br then br, bg, bb, ba = Theme.Color("windowBorder") end
 		if size < 1 then
 			local _, own = Theme.WindowBorder()
