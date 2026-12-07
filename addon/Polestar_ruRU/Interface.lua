@@ -865,6 +865,14 @@
 --   About %s for %d at your level.
 --   %d %s already made
 
+-- Machine-translated, to be reviewed (the drop chance on guide window goals, 5 Dec 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   Drop chance on goals
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
+
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -1480,7 +1488,6 @@ L["Nearest %s: %s, %s."] = "Ближайший: %s — %s, %s."
 L["No profession called %s."] = "Нет профессии %s."
 L["Nearby services"] = "Ближайшие услуги"
 L["Nearest"] = "Ближайшее"
-L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "Навести стрелку на ближайшего учителя, учителя классовых навыков, ремонт, реагенты, торговца, хозяина таверны, банк, аукцион, распорядителя полетов или хозяина стойл"
 L["Nearby services in map menus"] = "Ближайшие услуги в меню карт"
 L["The world map's and minimap's tracking menus find the nearest trainer, vendor, inn, bank and more (/polestar near)."] = "Меню отслеживания на карте и мини-карте находят ближайших учителя, торговца, таверну, банк и прочее (/polestar near)."
 L["Weapon master"] = "Мастер оружия"
@@ -1512,6 +1519,8 @@ L["Bows & guns"] = "Луки и ружья"
 L["Mailbox"] = "Почтовый ящик"
 L["Transmogrifier"] = "Трансмогрификатор"
 L["No %s for your side."] = "Нет: %s для вашей стороны."
+-- L["Battlemaster"] = ""
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "ПКМ — пропустить этот участок."
@@ -4650,8 +4659,8 @@ L["None to hand in"] = "Нечего сдавать"
 L["Quest log is clean"] = "Журнал заданий чист"
 L["Clean up quest log"] = "Очистить журнал заданий"
 L["Grey: no XP any more"] = "Серое: опыта больше нет"
-L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "Маршруту они не нужны: он их не сдаёт, или они больше не дают опыта. «Отказаться» сначала спрашивает в окне самой игры."
-L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Показывает задания в журнале, которые маршруту не нужны: те, что он никогда не сдаёт, и серые, которые больше не дают опыта. У каждого есть кнопка «Отказаться», которая сначала спрашивает. Пока такие есть, это есть и в меню окна гайда."
+L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "Маршруту они не нужны: он их не сдаёт, или они больше не дают опыта. «Отказаться» сначала спрашивает в окне самой игры."
+L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Показывает задания в журнале, которые маршруту не нужны: те, что он никогда не сдаёт, и серые, которые больше не дают опыта. У каждого есть кнопка «Отказаться», которая сначала спрашивает. Пока такие есть, это есть и в меню окна гайда."
 L["Where it is turned in is not known"] = "Неизвестно, где сдать"
 L["Finished quests you're still carrying"] = "Выполненные задания, которые вы ещё не сдали"
 L["The route hands in every finished quest in your log."] = "Маршрут сдаёт все выполненные задания из вашего журнала."
@@ -5605,6 +5614,10 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
+L["Drop chance on goals"] = "Шанс добычи у целей"
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "Цель собрать предмет для задания показывает в строке под ней, как часто он выпадает: \"Found all over this area: 39 spots · drops 20%\"."
+L["Drop chance %s"] = "Шанс выпадения %s"
+L["drops %s"] = "шанс выпадения %s"
 -- L["Cards"] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."] = ""
 -- L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = ""
@@ -7179,6 +7192,7 @@ L["Change it later with %s"] = "Изменить позже можно кома�
 -- L["Do or skip what's left, and you choose where to go next."] = "Выполните или пропустите оставшееся, и выберите, куда идти дальше."
 -- L["Do or skip what's left, and the next guide follows."] = "Выполните или пропустите оставшееся, и продолжит следующий гайд."
 -- L["Do or skip what's left, and the guide ends."] = "Выполните или пропустите оставшееся, и гайд закончится."
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "Навести стрелку на ближайшего учителя, учителя классовых навыков, ремонт, реагенты, торговца, хозяина таверны, банк, аукцион, распорядителя полетов или хозяина стойл"
 -- L["Your class quest is done. Back to %s."] = "Классовое задание выполнено. Назад к «%s»."
 -- L["Close and return"] = "Закрыть и вернуться"
 -- L["Get it from %s, %s."] = "Возьмите его у NPC %s, %s."

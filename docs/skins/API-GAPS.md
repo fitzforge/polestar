@@ -154,3 +154,32 @@ author, and a suggested fix, or that it is done and how. Items marked
     (`GuideFrame.PlacedRegions()`, so the steps before stand over the first
     one). Suggested: hand a region's model to `guidePlace` (a fifth argument)
     and the card's first region to `guideRender`'s parts.
+27. **Two parts wrote or laid themselves out with no word to the layout:
+    done.** The Journey writes its rows anew for a route of the same shape
+    as the last without a layout of the window, and While you're here lays
+    itself out alone when a distance changes and its height holds; neither
+    was followed by `guideLayout`, so a layout that had moved a row's pieces
+    (a right-aligned one: the glyph before its text) had them wrong until
+    the next step. The Journey was not among `Theme.GuideParts()` either,
+    though `guidePlace` was asked for it: Atlas reads `UI.JourneyPanel`, which
+    another addon's layout may not. Now `guideJourney(journey)` runs after
+    the Journey wrote its rows and `guideHere(here, width)` after While
+    you're here laid its rows out, `GuideParts().journey` is the panel's
+    frame with its pieces by name on it (`Head`, `Dest`, `More`, `Rows`),
+    and `guidePlace`'s `"journey"` is documented (capability
+    `guideParts.journey`).
+28. **A layout could not lay the heads-up card out its way: done.** `card`
+    is a skin's hook and runs when the card's look is applied; the card
+    lays its pieces out again every time it is placed on the window's edge,
+    after that, and nothing was called then. A layout that changes the
+    window's structure (its alignment, say) had the card beside it keep
+    Polestar's. Now `cardLayout(frame, kind, width)` runs each time the
+    card laid itself out, a skin's hook and a layout's, with the card's
+    pieces documented by name; the height the hook leaves the card is the
+    one the placing uses.
+29. **Along the way's rows were not among the parts: done.** `GuideParts()`
+    gave the `along` frame alone, so a layout that restyles its rows looked
+    for them among the frame's children; While you're here's (`here.Rows`)
+    and the steps before's (`last.Rows`) were handed over. Now
+    `along.Rows` is its pool of rows, documented with the moments it
+    changes (a layout lays the rows out, a render writes their words).

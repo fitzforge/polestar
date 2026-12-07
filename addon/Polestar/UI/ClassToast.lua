@@ -355,8 +355,18 @@ local function compactLayout(f, width)
 	f:SetHeight(floor(CPAD * 2 + h + 0.5))
 end
 
+-- The layout's and the skin's turn, once the card's pieces stand where Polestar puts them (Skin API 2,
+-- hooks.cardLayout(frame, kind, width)): every placing, filling and repaint comes through here, so a layout that
+-- moves the pieces does it again each time; the height it leaves the card is the one CT.Place reads next.
+local function laidOut(f, width)
+	if Theme.SkinHooks and Theme.SkinHooks("cardLayout") then Theme.SkinHook("cardLayout", f, "headsup", width) end
+end
+
 function layout(f, width)
-	if compactOn() then return compactLayout(f, width) end
+	if compactOn() then
+		compactLayout(f, width)
+		return laidOut(f, width)
+	end
 	if f.psModel then showParts(f, f.psModel) end
 	-- The icons back from the compact card: those holding a spell or an item.
 	for _, b in ipairs(f.SpellRow) do b:SetShown(b.spell ~= nil) end
@@ -498,6 +508,7 @@ function layout(f, width)
 	end
 	y = y + prev:GetHeight() + PAD
 	f:SetHeight(floor(y + 0.5))
+	laidOut(f, width)
 end
 
 -- Where the card goes when its place is "free" and it was never moved: the

@@ -240,6 +240,7 @@ ns.RegisterCommand("where", function()
 end, L["Print your map and position as guide lines"])
 
 ns.RegisterCommand("questlog", function() ns.Fire("SHOW_QUEST_ROOM") end, L["List the quests in your log the route never hands in"])
+ns.RegisterCommand("upgrades", function() ns.Fire("SHOW_UPGRADES") end, L["List gear upgrades ahead on your route"])
 
 ns.RegisterCommand("report", function() ns.Fire("SHOW_REPORT") end, L["Report a problem with the step on screen"])
 ns.RegisterCommand("discord", function() ns.Fire("SHOW_DISCORD") end, L["The invite to the Polestar Discord"])
