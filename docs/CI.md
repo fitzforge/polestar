@@ -166,7 +166,7 @@ down to the figure plus 3 % in the same pull request; one 3 to 10 % over it
 stays. Between freezes no budget is raised: a change that crosses one finds
 what grew and trims it, or waits for the freeze.
 
-One exception so far, Fitz approved: the guide pack's budgets moved between
+Exceptions, Fitz approved: the guide pack's budgets moved between
 the 0.4.3 and 0.4.4 freezes for the Tier 0.5 class guides (#4248, #4300;
 26 Nov 2026: "360 KB is tiny"). Measured with both, three runs reading the
 same (KiB):
@@ -211,6 +211,11 @@ local one, so it reads the login 17 to 25 KiB higher. The login budget is
 set on the runner's figure: measure it with the checkout mounted at a path
 of the runner's length, or add that difference to a local run. The other
 figures move by 5 KiB at most.
+
+Between the 0.4.4 and 0.4.5 freezes the core at login's budget went from
+16,728 to 16,792 KiB (+64; Fitz's OK, 7 Dec 2026): next 9813554ac7 read
+16,728 on the runner, over nothing but its own budget, after the PRs merged
+that day used up its last room. The 0.4.5 freeze sets it anew.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,
