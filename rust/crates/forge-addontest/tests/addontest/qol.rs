@@ -177,6 +177,52 @@ fn quest_item_button_the_current_use_goal_item_else_a_quest_log_item_else_a_usab
 	assert_eq!(out[6], json!(["nil", false]));
 }
 
+#[test]
+fn quest_item_button_hides_the_soulstone_once_a_small_favor_is_ready_to_turn_in() {
+	let out = run(r#"
+		local b = PolestarQuestItemButton
+		local function sample()
+			emit({ b:IsShown(), b:GetAttribute("item") or false })
+		end
+		local soulstone = 268646
+		q.items[soulstone] = { name = "Amberhall's Soulstone", classID = 12, spell = 14 }
+		q.addItem(0, 1, soulstone, 1)
+		q.log[96009], q.log[94907] = true, true
+		local ready = { [96009] = true }
+		C_QuestLog.ReadyForTurnIn = function(quest) return ready[quest] end
+		Polestar.QuestDB = {
+			IsLoaded = function() return true end,
+			HandsOver = function(quest, item) return quest == 94907 and item == soulstone end,
+		}
+		local turnins = { { t = "turnin", quest = 96009 }, { t = "turnin", quest = 94907 } }
+		local function setReady(value)
+			ready[94907] = value
+			stub.fire("QUEST_LOG_UPDATE")
+			stub.runTimers()
+			sample()
+		end
+
+		q.specialItems[94907] = soulstone
+		q.step(turnins)
+		sample()
+		setReady(true)
+
+		q.specialItems[94907] = nil
+		setReady(false)
+		setReady(true)
+
+		q.step({ { t = "use", quest = 94907, item = soulstone } })
+		sample()
+	"#);
+	let shown = json!([true, "item:268646"]);
+	let hidden = json!([false, false]);
+	assert_eq!(out[0], shown, "the log item is available while the quest is unfinished");
+	assert_eq!(out[1], hidden, "the log item is hidden when the quest becomes ready");
+	assert_eq!(out[2], shown, "the bag fallback still serves an unfinished quest");
+	assert_eq!(out[3], hidden, "the bag fallback also hides the ready quest's item");
+	assert_eq!(out[4], shown, "an explicit use goal can still ask for the item");
+}
+
 // #4109 (Seeping Corruption, quest 3568): the quest hands over the Box of Empty Vials (10695) and the vials come out
 // of it. They are consumables, not quest-class items, and the button offered the Trowel of the next step's While
 // you're here row instead. Any usable item the step's quest handed over is offered, whatever its class; one that

@@ -11,7 +11,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { runAddon } = require('./helpers/lua');
+const { runAddon, ROOT } = require('./helpers/lua');
 const { namesPack } = require('./helpers/names');
 const { tmpdir } = require('./helpers/tmp');
 const { DATA_DIR } = require('./helpers/dsl');
@@ -349,4 +349,55 @@ Polestar.GuideTexts.Refresh(g)
 emit({ old[1] == nil, g.title, g.steps[1].note, g.steps[1].goals[1].text })`,
 	});
 	assert.deepEqual(emitted, [[true, 'Voyage', 'Suite', 'Suite']]);
+});
+
+// #5454: a full garbage collection goes over every Lua object the client holds, so the pause it makes grows
+// with their number more than with their bytes. A translated client keeps our pack's translations of every
+// guide; kept as { english = translation } tables they were two strings a text and a table a guide (French:
+// 18,429 objects for 283 guides; with the whole addon logged in, the French client's full collection 1.4-1.8 ms
+// slower in one process). Each guide's translations are now one string, unpacked while its texts are written:
+// two objects a guide (its id and that string) and the pack's own texts.
+test('a translated client holds our guide translations as two Lua objects a guide (#5454)', () => {
+	for (const locale of ['frFR', 'zhCN']) {
+		const file = path.join(ROOT, 'addon', `Polestar_${locale}`, 'Texts.lua');
+		const text = fs.readFileSync(file, 'utf8');
+		const guides = (text.match(/^t\.guides\[/gm) || []).length;
+		const packTexts = (text.match(/^t\.pack = \{\n([\s\S]*?)^\}/m)[1].match(/^\t\[/gm) || []).length;
+		const [held] = runAddon({
+			before: `function GetLocale() return ${JSON.stringify(locale)} end`,
+			stubs: ['stub_world.lua'],
+			addons: ['Polestar'],
+			script: `
+-- Tables, strings and functions reachable from the globals and the registry.
+local function objects()
+	collectgarbage("collect"); collectgarbage("collect")
+	local seen, n, stack = {}, 0, { _G, debug.getregistry() }
+	while #stack > 0 do
+		local o = table.remove(stack)
+		local t = type(o)
+		if (t == "table" or t == "string" or t == "function") and not seen[o] then
+			seen[o] = true
+			n = n + 1
+			if t == "table" then
+				for k, v in next, o do stack[#stack + 1] = k; stack[#stack + 1] = v end
+				stack[#stack + 1] = getmetatable(o)
+			elseif t == "function" then
+				for i = 1, 255 do
+					local name, v = debug.getupvalue(o, i)
+					if not name then break end
+					stack[#stack + 1] = v
+				end
+			end
+		end
+	end
+	return n
+end
+local before = objects()
+assert(loadfile(${JSON.stringify(file)}))("Polestar_${locale}", {})
+emit(objects() - before)`,
+		}).emitted;
+		assert.ok(guides > 200 && packTexts > 10, `${locale}: Texts.lua translates our guides (${guides}) and the pack's texts (${packTexts})`);
+		const budget = 2 * guides + 2 * packTexts + 8;
+		assert.ok(held <= budget, `${locale}: the translations of ${guides} guides hold ${held} Lua objects, over ${budget}`);
+	}
 });
