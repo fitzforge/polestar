@@ -14,7 +14,7 @@ return {
 
 	-- Step 2: WRIGGLE.
 	-- {npc:269452} Excitable Slime · {npc:4612} Boyle · {quest:97583} WRIGGLE.
-	["An {npc:269452}, a little critter in the canal water beside {npc:4612}, offers {quest:97583} only after many /dance emotes at it, and it takes the sludge only while it still dances."] = "{npc:269452} 是 {npc:4612} 旁边运河水里的一种小动物。反复对它使用 /dance，它才会给你 {quest:97583}。只有趁它还在跳舞时才能交营养丰富的泥浆怪淤泥。",
+	["An {npc:269452}, a little critter in the canal water beside {npc:4612}, offers {quest:97583} only after many /dance emotes at it, and it takes the sludge only while it still dances."] = "{npc:269452} 是 {npc:4612} 旁边运河水里的一种小动物。反复对它使用 /dance，等它给你任务「{quest:97583}」后，趁它还在跳舞时交营养丰富的泥浆怪淤泥。",
 	-- {npc:269452} Excitable Slime · {quest:97583} WRIGGLE.
 	["/dance at an {npc:269452} until it dances back and offers {quest:97583}"] = "对一只 {npc:269452} 反复使用 /dance，直到它也跳起舞来并给你 {quest:97583}",
 	["/dance with the slime again if it seems tired"] = "如果软泥怪看起来累了，再对它使用 /dance",
