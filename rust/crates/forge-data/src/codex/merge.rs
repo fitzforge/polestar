@@ -12,7 +12,7 @@ use super::client::ClientItem;
 use super::instances::{build_instances, Ctx};
 use super::spawns::{spawns_of, spawns_v};
 use super::util::{by_num, int, junk, key, kstr, math_round, norm_name, nums, oentries, opt, or_m1, ord, round1, slug};
-use super::Inputs;
+use super::{questlog, Inputs};
 
 const RANK: [(&str, f64); 12] = [
 	("recordings", 0.0),
@@ -2268,6 +2268,17 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 		}
 	};
 	let list_or_empty = |v: V| if v.truthy() { v } else { V::arr() };
+	// The client's areas (none without its tables) and data/forever zones.json's areaId -> uiMap (the lowest uiMap of
+	// an area two maps share), for each quest's log zone.
+	let no_areas = questlog::Areas::default();
+	let areas = cl.map_or(&no_areas, |c| &c.areas);
+	let mut area_maps: FxHashMap<i64, i64> = FxHashMap::default();
+	for (id, z) in oentries(zones_in) {
+		if let (Some(a), Ok(m)) = (int(&z.get("areaId")).filter(|a| *a > 0.0), id.parse::<i64>()) {
+			let e = area_maps.entry(a as i64).or_insert(m);
+			*e = (*e).min(m);
+		}
+	}
 	for id in quest_ids {
 		let idf = id as f64;
 		let ids = key(idf);
@@ -2396,10 +2407,37 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if q.get("byLetter").truthy() {
 				o.set("byLetter", true);
 			}
-			// No recording has shown it on Forever yet (quests.json `unseen`, dropped by the data build once one does):
-			// Lookup marks it "Not seen on Forever yet".
-			if q.get("unseen").truthy() {
+			// What kind of quest it is and where the quest log files it (questlog.rs): `kind` always, `logArea` (the
+			// AreaTable id the log's header names) and `logZone` (that zone's map) when the log files it under a zone.
+			let cached = cl.and_then(|c| c.quest_cache.as_ref()).and_then(|m| m.get(&id));
+			let log_area = questlog::log_area(&q, cached, &corrected);
+			o.set("kind", questlog::kind_of(&q, cached, log_area, areas, &corrected));
+			if let Some(a) = log_area {
+				o.set("logArea", a as f64);
+				if let Some(m) = questlog::log_zone(a, areas, &area_maps) {
+					o.set("logZone", m as f64);
+				}
+			}
+			// Players were offered it on Forever: established players, as many as a trusted fact needs (data/recorded/
+			// seen.json, `forge record learn`).
+			let seen = inputs.learned.seen(&ids);
+			if seen == Some(true) {
+				o.set("seen", true);
+			}
+			// No recording has shown it on Forever yet (quests.json `unseen`, dropped by the data build once one does,
+			// and here once any counted player was offered it): Lookup marks it "Not seen on Forever yet".
+			if q.get("unseen").truthy() && seen.is_none() {
 				o.set("unseen", true);
+			}
+			// What it pays, as Forever's web quest lists give it (quests.json `web`): `money` in copper and `rep`
+			// [[faction, amount], ...]. Each absent when unknown (no list has the quest), never none.
+			let web = q.get("web");
+			if let Some(m) = int(&web.get("money")) {
+				o.set("money", m);
+			}
+			if web.get("rep").is_arr() {
+				let rep: Vec<V> = web.get("rep").items().iter().filter_map(|p| Some(nums(&[int(&p.at(0))?, int(&p.at(1))?]))).collect();
+				o.set("rep", V::from(rep));
 			}
 			if int(&q.get("xp")).is_some_and(|x| x > 0.0) {
 				o.set("xp", int(&q.get("xp")).unwrap());
