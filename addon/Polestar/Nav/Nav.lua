@@ -551,16 +551,18 @@ local function inInstance()
 end
 
 -- `t`: what Nav.SetTarget just returned; `name`: the place, said on arrival;
--- `label`: what it is ("Repair", "Dungeon"). -> the trip, or nil when `t`
--- is not the arrow's own waypoint.
-function Nav.StartTrip(t, name, label, ends)
+-- `label`: what it is ("Repair", "Dungeon"); `npc`: { name, id } of the NPC
+-- the trip goes to, when it goes to one (the target button names it first,
+-- #4872). -> the trip, or nil when `t` is not the arrow's own waypoint.
+function Nav.StartTrip(t, name, label, ends, npc)
 	if not (t and Nav.IsOverride() and target == t) then return nil end
-	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance() }
+	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance(),
+		npc = type(npc) == "table" and type(npc.name) == "string" and npc or nil }
 	ns.Fire("NAV_TRIP", trip)
 	return trip
 end
 
--- The trip under way: { target, name, label, ends, inside }, or nil.
+-- The trip under way: { target, name, label, ends, inside, npc }, or nil.
 function Nav.Trip()
 	if trip and not (Nav.IsOverride() and target == trip.target) then trip = nil end
 	return trip
@@ -1265,6 +1267,20 @@ end
 function Nav.HiddenWithGuide()
 	if ns.GuideWindowOn() or not ns.Get("nav.hideArrowWithGuide") then return false end
 	return hold == nil
+end
+
+-- Polestar hidden with nothing of its way on screen (#4841): the arrow hidden
+-- with it (ns.ArrowHidden) and no other addon following the target
+-- (Nav.Followed, Nav/Journey.lua). The walking router then starts no search
+-- (Nav/Walk.lua: what it would have asked is owed, as in combat) and the
+-- Engine ranks no candidates again (Own.onContextEvent); showing it, or
+-- keeping the arrow, asks what the way shown needs. Never idle while the
+-- flight map takes the route's flight by itself (qol.flightAutoTake): the
+-- route is acted on then, and a flight picked on straight estimates can be
+-- the wrong one (#1728).
+function Nav.Idle()
+	if ns.Get("qol.flightAutoTake") then return false end
+	return ns.ArrowHidden() and not (Nav.Followed and Nav.Followed())
 end
 
 -- The same for the guide's pins and route lines on the world map and the

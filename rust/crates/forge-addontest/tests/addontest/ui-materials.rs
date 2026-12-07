@@ -154,3 +154,66 @@ fn a_materials_tooltip_counts_what_the_material_rows_count() {
 	assert_eq!(out["wool"], json!([[0, 50, "Tailoring 75-150"]]));
 	assert_eq!(out["untracked"], json!(false));
 }
+
+// #4274: the shopping list opens away from the Auction House too: the guide window's menu has "Shopping list (N)"
+// while a profession guide with materials runs (N its materials still to buy), and the craft step's shopping list
+// line a button; both open the same window with the guide's materials. A guide with no materials has no entry.
+#[test]
+fn the_shopping_list_opens_from_the_guide_menu_and_the_craft_steps_shopping_line_4274() {
+	let out = run_in(
+		WORLD,
+		GUIDE,
+		r#"
+		local AU, GF, F = Polestar.UI.AuctionBuys, Polestar.UI.GuideFrame
+		local function shown()
+			F = PolestarAuctionBuys
+			local rows = {}
+			for _, row in ipairs(F and F.mrows or {}) do if row:IsShown() then rows[#rows + 1] = plain(row.Title:GetText()) end end
+			return { F ~= nil and F:IsShown(), rows }
+		end
+		local item = AU.ShoppingMenuItem()
+		r.menu = item and item.text or false
+		item.onClick(); stub.advance(0.5)
+		r.fromMenu = shown()
+		F:Hide()
+		E.Goto(4); stub.advance(0.5)
+		GF.Render(); GF.Layout()
+		local shopping = GF.RegionFrame("shopping")
+		r.button = shopping and shopping:IsShown() and shopping.Head.Open:IsShown() or false
+		if shopping then shopping.Head.Open:Click(); stub.advance(0.5) end
+		r.fromStep = shown()
+		Polestar.RegisterGuide({ id = "test/plain", pack = "test", title = "Plain", minLevel = 1, maxLevel = 10,
+			steps = { { goals = { { t = "accept", quest = 783, title = "A Threat Within" } } } } })
+		E.SetGuide("test/plain"); stub.advance(1)
+		r.plain = AU.ShoppingMenuItem() or false
+		"#,
+	);
+	assert_eq!(out["menu"], "Shopping list (2)", "Light Leather in 1-75 and Wool Cloth in 75-150: the Linen Cloth is gathered");
+	let want = json!([true, ["10 Light Leather", "50 Wool Cloth"]]);
+	assert_eq!(out["fromMenu"], want);
+	assert_eq!(out["button"], true, "the craft step's shopping list line has the button");
+	assert_eq!(out["fromStep"], want);
+	assert_eq!(out["plain"], json!(false), "no entry for a guide without materials");
+}
+
+// #4274 (Main's review): under the materials, what they come to from the prices Polestar has seen (the searches made
+// through the list): all priced, "about" their sum; some not yet, the sum for how many of them; none, no line.
+#[test]
+fn the_shopping_list_totals_the_materials_it_has_prices_for_4274() {
+	let out = run(r#"
+		local AU = Polestar.UI.AuctionBuys
+		AU.Show(); stub.advance(0.5)
+		local F = PolestarAuctionBuys
+		local function line() return F.MatTotal:IsShown() and plain(F.MatTotal:GetText()) or false end
+		r.none = line()
+		M.NoteSearch(2318, { { price = 100, quantity = 20 } }); AU.Layout()
+		r.some = line()
+		M.NoteSearch(2592, { { price = 50, quantity = 60 } }); AU.Layout()
+		r.all = line()
+		"#);
+	assert_eq!(out["none"], json!(false), "no price seen: no line");
+	let some = out["some"].as_str().unwrap();
+	assert!(some.starts_with("Materials: about ") && some.ends_with(" for 1 of 2 (others not priced yet)"), "{some}");
+	let all = out["all"].as_str().unwrap();
+	assert!(all.starts_with("Materials: about ") && !all.contains(" of "), "{all}");
+}
