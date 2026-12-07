@@ -10,7 +10,6 @@ return {
 	-- {quest:6063} Taming the Beast
 	["{quest:6063} (Alliance)"] = "{quest:6063} (Allianz)",
 	-- {item:15911} Taming Rod · {spell:1515} Tame Beast · {spell:5149} Beast Training
-	-- was: ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "Dein eigener Begleiter mit Stufe 10: Drei Übungszähmungen mit {item:15908} bringen dir {spell:1515} bei, dann {spell:5149}."
 	["Your own pet at 10: three practice tames with a {item:15911} teach {spell:1515}, then {spell:5149}."] = "Dein eigener Begleiter mit Stufe 10: Drei Übungszähmungen mit {item:15911} bringen dir {spell:1515} bei, dann {spell:5149}.",
 
 	-- Step 1: Elayaa Easewind

@@ -829,10 +829,14 @@ local function stopsOf(plan, follow)
 			-- (whenever the route likes: the items need nothing taken), then
 			-- its hand-in, after the turn-ins it waits on.
 			local need = deps
+			-- Its errand carries the quest's Codex `how` as the step's note, as a
+			-- carried quest's does: what the items are for (#5408: Bloodpetal
+			-- Sprouts, picked from plants for a quest that never shows in the log).
+			local how = type(f.rec.how) == "string" and f.rec.how ~= "" and f.rec.how or nil
 			if f.errand then
 				local k = "r" .. f.rec.id
 				local r = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = f.errand[1],
-					outP = f.errand[#f.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = f })
+					outP = f.errand[#f.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = f, note = how })
 				need = { byKey[r.key] }
 				for _, i in ipairs(deps) do need[#need + 1] = i end
 			end
@@ -862,8 +866,9 @@ local function stopsOf(plan, follow)
 			if f.errand then
 				local first, last = f.errand[1], f.errand[#f.errand]
 				local k = "r" .. f.rec.id .. "<" .. s.key
+				local how = type(f.rec.how) == "string" and f.rec.how ~= "" and f.rec.how or nil
 				before = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = first, outP = last,
-					deps = { byKey[s.key] }, talks = {}, turnins = {}, accepts = {}, errand = f })
+					deps = { byKey[s.key] }, talks = {}, turnins = {}, accepts = {}, errand = f, note = how })
 			end
 			-- A follow-up handed in on the way: after it, at its ender.
 			if f.ender then

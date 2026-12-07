@@ -532,6 +532,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			local over = max(0, SIDE_PAD - 1 + w - SIDE_W + seam)
 			b:SetHitRectInsets(right and over or 0, right and 0 or over, 0, 0)
 		end
+		-- Over the window's own rows: the part of a tab that reaches in (the seam, the active one's pixel) takes
+		-- the click, not the step's header beside it (Free mode's, at the top since its banner went).
+		s:SetFrameLevel(F:GetFrameLevel() + 20)
 		local y = SIDE_PAD
 		for i = 1, n do
 			local b = s.tabs[i]

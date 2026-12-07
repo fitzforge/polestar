@@ -61,7 +61,6 @@ return {
 
 	-- Step 12: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
-	-- was: ["The flight lands at {area:541}: {npc:8737} stands by the cave a few steps from the flight master, {npc:9117} inside it."] = "飞抵{area:541}。{npc:8737}站在洞口旁，离飞行管理员只有几步远。{npc:9117}在洞里。"
 	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "飞抵 {area:541}。{npc:8737} 站在洞口旁，离飞行管理员只有几步远。{npc:9117} 在洞里。",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}：在地下",

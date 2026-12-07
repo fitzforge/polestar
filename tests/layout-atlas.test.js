@@ -555,6 +555,19 @@ emit({ area = area ~= nil, sub = railSub, rail = railAlt, compactAlt = row.Alt:I
 	assert.ok(!/spots/.test(String(out.compactSub)), `compact sub: ${out.compactSub}`);
 });
 
+// The spots line goes under Atlas; a drop chance after it on the same line (UI.GoalSubline) stays.
+test('an area goal under Atlas keeps its drop chance when its spots line goes', () => {
+	const out = hooks(`
+local row = parts.rows[1]
+local goal = { index = 1, t = "collect", text = "Goretusk Snout", subject = "Goretusk Snout", spots = 39, spread = true, status = "active", quest = 22 }
+local area = Polestar.UI.AreaLine(goal)
+row.Sub:SetText(area .. "  ·  drops 37–40%")
+row.Sub:Show()
+h.guideRow(row, goal, { current = true })
+emit({ sub = row.Sub:IsShown() and row.Sub:GetText() or false })`);
+	assert.equal(out.sub, 'Drops 37–40%');
+});
+
 test("While you're here keeps its line: no step line or × of its own, the count by the distance", () => {
 	const out = hooks(`
 local GF = Polestar.UI.GuideFrame
@@ -668,6 +681,36 @@ emit(out)`,
 	assert.equal(out.player, false, "the player's choice wins");
 	assert.equal(out.skinOk, false);
 	assert.match(String(out.skinWhy), /not a setting a layout can default/);
+});
+
+// Transparent under Atlas: the title and the tabs stay on screen with the
+// pointer off the window (ui.barShown by Atlas's default); the player's
+// choice wins.
+test('Atlas keeps a transparent window\'s title and tabs shown at rest; the player can turn it off', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF = Polestar.Theme, Polestar.UI.GuideFrame
+Polestar.Set("ui.style", "transparent")
+GF.Watch()
+local function rest()
+	local side = GF.TabStyleFrames() and GF.TabStyleFrames().side
+	return { title = T.GuideParts().nav.Title:GetAlpha(), tabs = side and side:IsShown() and side:GetAlpha() or false, setting = Polestar.Get("ui.barShown") }
+end
+local out = { own = rest() }
+T.SetLayout("atlas")
+out.atlas = rest()
+Polestar.Set("ui.barShown", false)
+out.player = rest()
+out.stored = Polestar.GetStored("ui.barShown")
+emit(out)`,
+	}).emitted;
+	assert.deepEqual(out.own, { title: 0, tabs: false, setting: false }, "Polestar's own layout: the title fades at rest");
+	assert.deepEqual(out.atlas, { title: 1, tabs: 1, setting: true }, 'Atlas: the title and the strip tabs stay shown');
+	// The title is not checked here: Atlas's header repaints its colour on each layout, which puts its alpha back.
+	assert.deepEqual({ tabs: out.player.tabs, setting: out.player.setting }, { tabs: 0, setting: false }, "the player's choice wins");
+	assert.equal(out.stored, false);
 });
 
 // The steps before (guideWindow.lastSteps, Polestar's part `last`): 1 by
