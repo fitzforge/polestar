@@ -228,6 +228,30 @@ test('a retry that selects the same friendly namesake leaves it unmarked and unp
 	}
 });
 
+// Whether a second /targetexact moves on from a friendly namesake is the
+// client's: where it does not (this model always returns the first match), a
+// press is still no worse than the plain lookups were. The friendly one is
+// cleared, never kept, and the names after it are tried as before: another
+// kill goal's mob, and a dropper of a collect goal.
+test('a retry stuck on a friendly namesake clears it and still tries the names after it', () => {
+	const rows = run(`
+		local pet = unit("Hatefury Hellcaller")
+		q.step({ { t = "kill", target = "Hatefury Hellcaller" }, { t = "kill", target = "Hatefury Rogue" } })
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			world(pet, unit(pet.name, true), unit("Hatefury Rogue", true)); emit(click(button))
+			world(pet); emit(click(button))
+		end
+		q.step({ { t = "kill", target = "Hatefury Hellcaller" }, { t = "collect", item = 950, itemName = "Candle", npc = 300, npcName = "Kobold Laborer" } })
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			world(pet, unit("Kobold Laborer", true)); emit(click(button))
+		end
+		emit(pet.mark)
+	`);
+	const petMark = rows.pop();
+	assert.deepEqual(rows.map((r) => r.name), ['Hatefury Rogue', false, 'Hatefury Rogue', false, 'Kobold Laborer', 'Kobold Laborer']);
+	assert.equal(petMark, 0, 'the friendly namesake is never marked');
+});
+
 test('a kill of an NPC friendly to the character by its goal\'s mark targets it alone', () => {
 	const rows = run(`
 		local side = "Horde"
