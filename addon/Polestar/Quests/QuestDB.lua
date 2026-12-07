@@ -34,6 +34,7 @@ ns.RegisterDefaults("qol", {
 	questBagMarks = true, -- a quest mark on bag items a quest (in the log or ahead in the guide) still needs
 	nameplateIcons = false, -- quest icon on nameplates of objective mobs
 	nameplateIconSide = "left", -- ... left or right of the health bar, or above the name
+	nameplateShow = "both", -- ... the task's icon (sword or bag) and the progress, or only one of them
 	questLevels = true, -- "[12]" before quest titles the client lists without a level (gossip, greeting, details)
 	questGuides = true, -- which guides pick up, work or hand in a quest: tooltips, quest details, a mark after quest titles
 	guideHighlight = true, -- the active guide step's quests stand out on the maps
@@ -415,6 +416,39 @@ function Q.GetDropChance(itemID, npcID)
 		if rec[1 + 2 * k] == npcID then return rec[2 + 2 * k] end
 	end
 	return nil
+end
+
+-- How often item itemID drops for a goal, in percent: lo, hi (equal when one
+-- chance). From npcID when the item lists it; else over the listed droppers
+-- the data places somewhere (Q.HasSpawns), a chance of 0 (unknown) left out.
+-- nil when no chance is known.
+function Q.DropChanceRange(itemID, npcID)
+	local rec = itemID and data.items[itemID]
+	if not rec then return nil end
+	local own = npcID and Q.GetDropChance(itemID, npcID)
+	if own and own > 0 then return own, own end
+	local lo, hi
+	for k = 1, rec[2] or 0 do
+		local npc, chance = rec[1 + 2 * k], rec[2 + 2 * k]
+		if chance and chance > 0 and Q.HasSpawns(npc) then
+			if not lo or chance < lo then lo = chance end
+			if not hi or chance > hi then hi = chance end
+		end
+	end
+	return lo, hi
+end
+
+-- A drop chance in percent as text, written as the Lookup window writes its
+-- sources' chances (UI/Lookup.lua, Percent): "66%", "4.5%", "0.25%"; with hi
+-- above lo, a range: "5–40%".
+local function percent(chance)
+	if chance >= 10 then return ("%d"):format(math.floor(chance + 0.5)) end
+	return (("%.2f"):format(chance):gsub("0+$", ""):gsub("%.$", ""))
+end
+
+function Q.ChanceText(lo, hi)
+	if hi and percent(hi) ~= percent(lo) then return percent(lo) .. "\226\128\147" .. percent(hi) .. "%" end
+	return percent(lo) .. "%"
 end
 
 -- The same for an object the item comes out of (a chest, a plant).

@@ -45,7 +45,7 @@ return {
 	-- Step 7: Back to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Back to {area:1637}"] = "Zurück nach {area:1637}",
-	["Crossroads flight master"] = "Flugmeister am Wegekreuz",
+	["Crossroads flight master"] = "Flugmeister des Wegekreuzes",
 
 	-- Step 8: Belgrom Rockmaul
 	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor
@@ -228,7 +228,7 @@ return {
 
 	-- Step 44: Thunder Axe Fortress
 	-- {area:599} Thunder Axe Fortress · {item:6436} Burning Gem · {item:6435} Infused Burning Gem · {npc:13019} Burning Blade Seer · {item:20310} Flayed Demon Skin · {object:176581} Hand of Iruxos Crystal · {npc:11876} Demon Spirit · {zone:1443} Desolace
-	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "",
+	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "{area:599} liegt im Osten. Das {item:6436} füllt ein {item:6435} aus einem Kultisten der Brennenden Klinge, den du vor seinem Tod schwer verletzt hast. {npc:13019} steht im obersten Stockwerk der Festung mit dem Zepter. Die Kultisten lassen auch ab und zu ein {item:20310} fallen (1-5%), das eine Quest startet. Das rote {object:176581} wartet: Sein {npc:11876} ist 37, und der zweite Besuch in {zone:1443} holt es nach.",
 	["On the top floor"] = "Im obersten Stockwerk",
 
 	-- Step 45: Sargeron
@@ -294,7 +294,7 @@ return {
 
 	-- Step 55: Rackmore's Log
 	-- {object:177787} Rackmore's Log · {npc:11863} Azore Aldamort
-	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "",
+	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "{object:177787} liegt auf dem Boden unmittelbar südwestlich von {npc:11863}s Turm, auf dem Weg zum Strand, und seine zwei Schlüssel fallen nur, solange seine Quest im Log ist.",
 
 	-- Step 56: Clam beds
 	["Clam beds"] = "Muschelbänke",

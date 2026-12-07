@@ -31,7 +31,8 @@ return {
 	-- {quest:96830} Farsight Guided · {npc:244512} Ortak Lomgok · {area:16848} Elderwild
 	["{quest:96830}: for {npc:244512} in {area:16848}, later in this guide; keep it"] = "{quest:96830}: für {npc:244512} in {area:16848}, später in diesem Guide; behalte ihn",
 
-	-- Step 3: Loose Cog
+	-- Step 3: Pick up the loose cog
+	["Pick up the loose cog"] = "Heb das lose Zahnrad auf",
 	-- {npc:256222} Ketharas
 	["The cog lies by the path south-west of the camp, on your way to {npc:256222}."] = "Das Zahnrad liegt am Pfad südwestlich des Lagers, auf dem Weg zu {npc:256222}.",
 
@@ -96,7 +97,7 @@ return {
 	-- Step 15: Ketharas's shrine
 	-- {npc:256222} Ketharas
 	["{npc:256222}'s shrine"] = "Der Schrein von {npc:256222}",
-	["The shrine is a pair of standing stones west of the Hermit's Abode."] = "",
+	["The shrine is a pair of standing stones west of the Hermit's Abode."] = "Der Schrein ist ein Paar aufrecht stehender Steine westlich von Hermit's Abode.",
 
 	-- Step 17: The ancients' outpost
 	-- {npc:248366} Fraxinus
@@ -152,7 +153,7 @@ return {
 	-- Step 33: The bone pile
 	["The bone pile"] = "Der Knochenhaufen",
 	-- {npc:264306} Awakened Fel Ash Slime
-	["Handing the quest in at the pile wakes the {npc:264306}, a level 58 elite that hits hard."] = "",
+	["Handing the quest in at the pile wakes the {npc:264306}, a level 58 elite that hits hard."] = "Die Abgabe der Quest am Haufen weckt den {npc:264306}, einen Elite der Stufe 58, der hart zuschlägt.",
 
 	-- Step 34: Amalgamated Marrow
 	-- {npc:264306} Awakened Fel Ash Slime
@@ -270,7 +271,7 @@ return {
 
 	-- Step 59: Fenwick's survival pack
 	["Fenwick's survival pack"] = "Fenwicks Überlebensrucksack",
-	["His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins."] = "",
+	["His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins."] = "Sein Rucksack fiel direkt nördlich des Baumes. Seine Sicherheitssperre entlädt sich zwischen den zwei Abgaben in etwa einer halben Minute.",
 
 	-- Step 60: Brerufa
 	-- {npc:256978} Brerufa
@@ -340,9 +341,10 @@ return {
 	["Owl feathers"] = "Eulenschwingen",
 	-- {npc:264089} Eluneth · {area:16848} Elderwild
 	-- plural, as words: Hyjal Owls = {npc:249053} Hyjal Owl · Death Wailers = {npc:249226} Death Wailer
-	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "",
+	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "Die Hyjal-Eulen nisten an den Hängen zwischen {npc:264089} und Barkskin Burrow: Ihre Federn sind für {area:16848}. Die Nester der Eulen sind klein und liegen niedrig am Boden, jedes mit einer Feder; die Hyjal-Eulen lassen sie auch fallen, bei etwa zwei von fünf Kills, also töte die Eulen, an denen du zwischen den Nestern vorbeikommst.\nVorsicht: Todesheuler (61, seltene Elite) schweben über die westlichen Hänge: mach einen großen Bogen um sie.\nVorsicht: Grimroot, ein Elite-Baumhirte (Stufe 60), läuft an den Hängen neben {npc:264089}. Er lässt dich in Ruhe, solange du ihn nicht angreifst: Tu es nicht, und zieh die Eulen aus seinem Weg.",
 
-	-- Step 77: Unmarked Grave
+	-- Step 77: Examine the unmarked grave
+	["Examine the unmarked grave"] = "Untersuche das namenlose Grab",
 	-- {area:16868} Mourning's Rest
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener
 	["At the northern end of {area:16868}: something has dug up the grave. The Fleshflay Raveners around it carry what was taken."] = "Am nördlichen Ende von {area:16868}: Etwas hat das Grab ausgegraben. Die Fleischschinderräuber darum tragen das mit, was gestohlen wurde.",
@@ -404,7 +406,7 @@ return {
 
 	-- Step 90: The overlook
 	["The overlook"] = "Der Aussichtspunkt",
-	["The veteran's spirit appears only once the scabbard is used."] = "",
+	["The veteran's spirit appears only once the scabbard is used."] = "Der Geist des Veteranen erscheint erst, wenn die Scheide benutzt wurde.",
 
 	-- Step 91: Shalla'kal and Galvinquam Leafsyre
 	-- {npc:255683} Shalla'kal · {npc:267109} Galvinquam Leafsyre
@@ -488,7 +490,8 @@ return {
 	-- {npc:255683} Shalla'kal · {npc:267109} Galvinquam Leafsyre
 	["North to {npc:255683}, then {npc:267109} in the ruins south of her."] = "Nach Norden zu {npc:255683}, dann zu {npc:267109} in den Ruinen südlich von ihr.",
 
-	-- Step 111: Corrupted Growth
+	-- Step 111: Inspect the corrupted growth
+	["Inspect the corrupted growth"] = "Untersuche den verderbten Auswuchs",
 	-- {area:16867} Shrine of Aviana · {npc:260825} Phoebe Highfeather
 	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "Von der Wiege nach Osten in Richtung {area:16867}, wo die Wurmflügel-Harpyien nisten: Ein verderbtes Gewächs am westlichen Hang des Schreins startet einen Quest für {npc:260825}.",
 	["remove the corrupted knots on the trees just north-west of the shrine, on your way"] = "entferne die verderbten Knollen an den Bäumen knapp nordwestlich des Schreins, auf dem Weg",
@@ -577,7 +580,7 @@ return {
 	-- Step 131: Bethra'zel the Feeble
 	-- {npc:263394} Bethra'zel the Feeble · {npc:252457} Mazzogore · {npc:267439} Doomguard Xarkul · {area:16866} Dae'gun
 	-- plural, as words: Legion Hulks = {npc:249238} Legion Hulk
-	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "",
+	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "{npc:263394} und {npc:252457} sind Elite der Stufe 60, bis {npc:263394} ausgesaugt ist. {npc:267439}, ein Elite der Stufe 61, patrouilliert diese Ecke von {area:16866}.\nLegionskolosse (seltene Elite der Stufe 60) streifen durch die Lager von {area:16866}.",
 
 	-- Step 132: Maerion Thaelemaches
 	-- {npc:267097} Maerion Thaelemaches · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble · {npc:267439} Doomguard Xarkul
@@ -585,8 +588,9 @@ return {
 	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "Zurück nach Nordosten zu {npc:267097}, in die Ecke von {area:16866}, in der {npc:263394} steht: Die Besudelnden Bluthunde um ihn herum lassen alle Dornen fallen, die du noch brauchst.\nVorsicht: Legion Hulks (60, seltene Eliten) stampfen durch die Lager von {area:16866}, und {npc:267439}, ein Elite (Stufe 61), läuft durch diese Ecke: Lass sie in Ruhe.",
 
 	-- Step 133: Mazzogore
-	-- {npc:263426} Mazzogore the Weak · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
-	["South-west to {npc:263426}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Nach Südwesten zu {npc:263426}, in der Mitte von {area:16866}: Entleere ihn zuerst mit dem Auge, wie {npc:263394}, dann töte ihn. Unentleert ist er ein Elite der Stufe 60.\nVorsicht: Schreckenswächter (Elite, 58-59) stehen um ihn herum: Zieh ihn zu dir heraus.",
+	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
+	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Nach Südwesten zu {npc:252457}, in der Mitte von {area:16866}: Entleere ihn zuerst mit dem Auge, wie {npc:263394}, dann töte ihn. Unentleert ist er ein Elite der Stufe 60.\nVorsicht: Schreckenswächter (Elite, 58-59) stehen um ihn herum: Zieh ihn zu dir heraus.",
+	["Weaken him first"] = "Schwäche ihn zuerst",
 
 	-- Step 134: Elaena Moonwhisper
 	-- {quest:96025} As the Crow Flies · {npc:254915} Thisalee Crow
@@ -678,8 +682,7 @@ return {
 	-- Step 158: The Blackthorne camps
 	["The Blackthorne camps"] = "Die Blackthorne-Lager",
 	-- {npc:260674} Ve'han Talongrasp · {npc:40833} Tiala Whitemane
-	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nUse {npc:40833}'s staff on a Pact member to strip its ward, then kill it, ten times: pick Cultists and Adepts, whom Thisalee wants dead too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Die Blackthorne-Kultisten lagern auf den Hängen nordöstlich des Gipfels (Stufe 60, mit Kundschafter der Blackthornen, Priestern und einem Kurier unter ihnen: Zieh vorsichtig). {npc:260674}, ein Elite (Stufe 60), der sie anführt, steht unter ihnen: Lass ihn in Ruhe. Ghansurok, eine Chimäre (Elite, Stufe 61), streift auch über den Grat nördlich der Lager.\nBenutze den Stab von {npc:40833} auf einem Mitglied des Pakts, um seine Schutzkraft zu brechen, dann töte es, zehnmal: Such dir Kultisten und Adepten, die Thisalee ebenfalls tot will. Die Kultisten tragen den Kris, die Adepten den Stab; die Dornensamen liegen in den Wäldern dort, und die Hippogryphen und Chimären streifen über die Hänge ringsum. In unseren Aufzeichnungen noch nicht abgeschlossen: Wenn hier etwas nicht stimmt, sag es uns."
-	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "",
+	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Die Kultisten der Schwarzdornen lagern an den Hängen nordöstlich des Gipfels (Stufe 60, mit Elite-Läufern, Priestern und einem Kurier dazwischen: vorsichtig ziehen). {npc:260674}, ein Elite (Stufe 60), der sie anführt, steht zwischen ihnen: Lass ihn in Ruhe. Ghansurok, eine Elite-Chimäre (Stufe 61), streift auch über den Kamm nördlich der Lager.\nDer Stab von {npc:40833} entfernt den Schutz eines Paktmitglieds, und Kultisten und Adepten zählen auch für Thisalee. Die Kultisten tragen den Kris und die Adepten den Stab; die Dornensamen liegen dort in den Wäldern, und Hippogryphen und Chimären streifen über alle Hänge ringsum. In unseren Aufzeichnungen noch nicht vollständig: Wenn hier etwas nicht stimmt, sag es uns.",
 
 	-- Step 159: The Blackthorne camps
 	-- {npc:260674} Ve'han Talongrasp

@@ -43,6 +43,8 @@
 --       an NPC or object this character may use: Hamuul Runetotem and Nara
 --       Wildmane before Leaders of the Fang; the Damp Note's Allegiance to
 --       the Old Gods before the one that sends the player after Lorgus Jett),
+--       or, before one only the instance completes, ready to hand in in the log
+--       to such an NPC or object (The Ancient Egg before The God Hakkar, #5357),
 --       which are then done on the way as its prerequisites; one with a
 --       prerequisite the guide cannot start out here waits until that one is
 --       in the log or done (neither taken nor `later`): one an item starts
@@ -486,6 +488,19 @@ local function outsideFirst(r, nextRec, from, p, e)
 	return a ~= nil and b ~= nil and a + b <= Dungeons.PICKUP_DETOUR * 60
 end
 
+-- Whether a chain quest of this page is ready to hand in, in the log, to an NPC or object this character may
+-- use, so it is handed in on the way and the next quest of the chain taken before the way in (the caller
+-- checks that one needs the instance): The Ancient Egg, its egg filled out in the Hinterlands, to Yeh'kinya,
+-- who then gives The God Hakkar, whose essence only the Sunken Temple gives (#5357). Left to the hand-in
+-- guide, that follow-up came only after the run, as "Next run": a second run for a quest this one could do.
+-- A follow-up out in the world (Return to Dalar after Arugal Must Die) stays the hand-in guide's: after the
+-- run, the pick-up guide would come back for it (#2765).
+local function readyOut(r, from, p)
+	if not (inLog(r.id) and ns.Compat.IsQuestReadyForTurnIn(r.id)) then return false end
+	local e = LK().QuestEnd(r["end"], from, p)
+	return (e and e.spawn and not e.hostile) and true or false
+end
+
 -- Whether the pick-up guide can start chain quest r out here, as its step
 -- (Lookup.QuestStep) would: a turn-in with a place, and a giver with one or
 -- the item that starts it, in the bags or given by a quest before it in the
@@ -512,6 +527,28 @@ local function startable(r, before, from, p)
 	return false
 end
 
+-- Where the Codex says an item comes from, as insideOnly reads it: within (a mob or object of an instance, or
+-- one with no place at all that names its instance), outside (a vendor, a craft, a source the Codex does not
+-- hold, a mob or object placed out in the world).
+local function itemWhere(itemId)
+	local C = ns.Codex
+	local it = C.Item(itemId)
+	local within, outside = false, false
+	for _, src in ipairs(it and it.sources or {}) do
+		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
+		if (src.type == "drop" or src.type == "object") and src.instance then
+			within = true -- the Codex names its instance, even for an object it holds no record of (#2883)
+		elseif not x then
+			outside = true -- a vendor, a craft, a source the Codex does not hold
+		elseif x.instance then
+			within = true
+		elseif x.spawns and #x.spawns > 0 then
+			outside = true
+		end
+	end
+	return within, outside
+end
+
 -- Whether one of chain quest r's objectives can only be done inside an
 -- instance, so not on a pick-up guide's way: a kill or talk of an NPC, or an
 -- object to use, the Codex places in an instance and nowhere outside (Upper
@@ -522,6 +559,11 @@ end
 -- Scholomance for Menethil's Gift (Kirtonos the Herald, Doctor Theolen
 -- Krastinov) and after dungeon armour for Just Compensation (Bracers of
 -- Valor): over five hours of "picking up" on the route planner's estimate.
+-- An item with no source of its own that is made from parts (the Codex's
+-- madeFrom, as Dungeons.WorkLeft reads it) is one when every part is, by
+-- the same rule: The God Hakkar's Filled Egg of Hakkar, made from the
+-- Essence of Hakkar that only NPCs of the Sunken Temple drop (#5357). One
+-- part out in the world makes it none.
 -- An objective the Codex knows nothing of is not one.
 local function insideOnly(r)
 	local C = ns.Codex
@@ -532,19 +574,12 @@ local function insideOnly(r)
 		elseif o.type == "object" and o.id then
 			if inside(C.Object(o.id)) then return true end
 		elseif o.type == "item" and o.id then
-			local it = C.Item(o.id)
-			local sources = it and it.sources or {}
-			local within, outside = false, false
-			for _, src in ipairs(sources) do
-				local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
-				if (src.type == "drop" or src.type == "object") and src.instance then
-					within = true -- the Codex names its instance, even for an object it holds no record of (#2883)
-				elseif not x then
-					outside = true -- a vendor, a craft, a source the Codex does not hold
-				elseif x.instance then
-					within = true
-				elseif x.spawns and #x.spawns > 0 then
-					outside = true
+			local within, outside = itemWhere(o.id)
+			if not (within or outside) and type(o.madeFrom) == "table" and #o.madeFrom > 0 then
+				within = true
+				for _, part in ipairs(o.madeFrom) do
+					local pIn, pOut = itemWhere(part)
+					if not pIn or pOut then within = false; break end
 				end
 			end
 			if within and not outside then return true end
@@ -1083,9 +1118,10 @@ function Dungeons.PickupPlan(key, offer)
 						-- A follow-up of another quest here is taken after the
 						-- run, unless it is an errand (or a delivery of an item
 						-- that drops outside, or one done out in the world at the
-						-- NPC who gives the next: outsideFirst) done on the way; a
+						-- NPC who gives the next: outsideFirst, or one ready to
+						-- hand in already: readyOut) done on the way; a
 						-- prerequisite this character can never take blocks it.
-						local outFirst = chain[i + 1] and insideOnly(chain[i + 1]) and outsideFirst(r, chain[i + 1], from, p, d.entrance)
+						local outFirst = chain[i + 1] and insideOnly(chain[i + 1]) and (outsideFirst(r, chain[i + 1], from, p, d.entrance) or readyOut(r, from, p))
 						if (onPage[r.id] and not (errand(r, from, p) or dropErrand(key, r, from, p) or outFirst)) or NOT_YOURS[Lk.QuestBlock(r, p)] then ok = false end
 						-- One it is too low for, now and by the dungeon's
 						-- lowest level, puts it off as its own level would: Fury

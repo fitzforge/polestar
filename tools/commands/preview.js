@@ -1358,12 +1358,10 @@ leveling("preview/whirlwind", "Alterac Mountains", 1416, "Alterac Mountains", {
 	} },
 })
 uistub.player.race, uistub.player.level = "NightElf", 20`;
-// The class quest heads-up (UI/ClassToast.lua) on the guide window: an Orc
-// Warlock levelling in Durotar reaches 10 (the Voidwalker; a class guide for
-// it opens in a tab), and an Undead one in Tirisfal (no class guide: "Show
-// me" points the arrow at Ageron Kargal). Steps written for the preview.
-const CLASS_TOAST = `local function G(t, f) f.t = t; return f end
-local MAPS = { [1411] = "Durotar", [1420] = "Tirisfal Glades" }
+// The heads-up card's scene (UI/ClassToast.lua): a Durotar guide on the
+// guide window. Steps written for the preview.
+const TOAST_SCENE = `local function G(t, f) f.t = t; return f end
+local MAPS = { [1411] = "Durotar" }
 local mapName = Polestar.Compat.GetMapName
 Polestar.Compat.GetMapName = function(id) return MAPS[id] or mapName(id) end
 local function add(g) uistub.guides[g.id] = g; table.insert(uistub.order, g.id) end
@@ -1374,22 +1372,9 @@ add({ id = "preview/durotar", pack = "guides", title = "Durotar", faction = "Hor
 		G("collect", { verb = "Collect", subject = "Thunder Lizard Horn", subjectKind = "item", item = 5143, progress = { cur = 3, max = 6 }, map = 1411, x = 39.6, y = 26.4, status = "active" }),
 	} },
 	{ title = "Razor Hill", goals = { G("turnin", { verb = "Turn in", subject = "Lizard Horns", subjectKind = "quest", quest = 815, npc = 3139, npcName = "Gar'Thok", map = 1411, x = 51.9, y = 43.5, status = "pending" }) } },
-	{ title = "Orgrimmar", only = { classes = { "WARLOCK" } }, goals = { G("accept", { verb = "Accept", subject = "Gan'rul's Summons", subjectKind = "quest", quest = 1506, npc = 3294, npcName = "Ophek", map = 1411, x = 54.4, y = 41.3, status = "pending" }) } },
-} })
-add({ id = "preview/class/warlock-voidwalker", pack = "guides", title = "Warlock: Voidwalker", category = "Class", classes = { "WARLOCK" }, faction = "Horde", minLevel = 10, maxLevel = 12,
-	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = {
-	{ title = "Ophek", goals = { G("accept", { verb = "Accept", subject = "Gan'rul's Summons", subjectKind = "quest", quest = 1506, npcName = "Ophek", status = "active" }) } },
-} })
-add({ id = "preview/tirisfal", pack = "guides", title = "Tirisfal Glades", faction = "Horde", races = { "Scourge" }, minLevel = 1, maxLevel = 13, category = "Leveling",
-	zone = 1420, zoneName = "Tirisfal Glades", author = "Polestar", version = 1, steps = {
-	{ title = "Calvin Montague", goals = { G("turnin", { verb = "Turn in", subject = "A Rogue's Deal", subjectKind = "quest", quest = 590, npc = 6784, npcName = "Calvin Montague", map = 1420, x = 38.4, y = 56.4, status = "active" }) } },
-	{ title = "Brill", goals = { G("goto", { verb = "Go to", subject = "Brill", subjectKind = "place", map = 1420, x = 61.0, y = 52.0, status = "pending" }) } },
-} })
-uistub.player.class, uistub.player.level, uistub.player.faction = "WARLOCK", 10, "Horde"`;
-const ORC_TOAST = `${CLASS_TOAST}; uistub.player.race = "Orc"; uistub.openTabs({ { "preview/durotar", 1 } }, 1); Polestar.UI.ClassToast.Show(1506)`;
-const UNDEAD_TOAST = `${CLASS_TOAST}; uistub.player.race = "Scourge"; uistub.openTabs({ { "preview/tirisfal", 1 } }, 1); Polestar.UI.ClassToast.Show(1478)`;
+} })`;
 // The dungeon heads-up (UI/DungeonToast.lua) for the dungeons fixture's level 20 Tauren: Wailing Caverns.
-const DUNGEON_TOAST = `${CLASS_TOAST}
+const DUNGEON_TOAST = `${TOAST_SCENE}
 ${DUNGEONS_SETUP}
 uistub.openTabs({ { "preview/durotar", 1 } }, 1)
 local DT = Polestar.UI.DungeonToast
@@ -2176,6 +2161,18 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 		],
 	},
 	{
+		file: 'ground-trail.svg',
+		title: 'The ground trail: its introduction (the Ground trail page\'s Introduction row, /polestar trail intro), as it opens and with the trail on in the Breadcrumbs look; Settings, Ground trail, and the same page with the trail\'s waypoint switched off',
+		panels: [
+			// With the navigation module, which the trail's settings belong to.
+			{ roots: ['PolestarTrailIntro'], files: WELCOME_ROUTE_FILES, script: 'Polestar.WorldTrail.ShowIntro()' },
+			{ roots: ['PolestarTrailIntro'], files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.WorldTrail.ApplyPreset("breadcrumbs"); Polestar.WorldTrail.ShowIntro()' },
+			{ roots: OPTIONS, files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.UI.ShowOptions("groundtrail")' },
+			// The trail on without its waypoint: the page's one warning, a row with a button.
+			{ roots: OPTIONS, files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.Set("nav.worldTrailWaypoint", false); Polestar.UI.ShowOptions("groundtrail")' },
+		],
+	},
+	{
 		file: 'guide-professions.svg',
 		title: 'Profession and reputation guides: chosen trainer with alternatives, skill bar, reputation bar',
 		panels: [
@@ -2290,15 +2287,6 @@ Polestar.UI.Picker.Select("forever/class/shaman/call-of-earth-horde")`),
 			{ roots: GUIDE, script: `Polestar.Set("ui.scheme", "night"); ${WARRIOR_CARD}` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.style", "transparent"); ${DRUID_CARD}; ${HOVER}` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${WARRIOR_CARD}` },
-		],
-		backdrop: 'terrain',
-	},
-	{
-		file: 'guide-class-toast.svg',
-		title: 'The class quest heads-up on the guide window: an Orc Warlock reaching 10 (its class guide opens in a new tab), and an Undead one in Night (no class guide: Show me)',
-		panels: [
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: ORC_TOAST },
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.scheme", "night"); ${UNDEAD_TOAST}` },
 		],
 		backdrop: 'terrain',
 	},
@@ -2576,11 +2564,10 @@ end`,
 	},
 	{
 		file: 'skins-hearth.svg',
-		title: 'Hearth: a class quest\'s card, the class and dungeon heads-ups on the guide window and the rare alert, all in Polestar\'s own art (a walnut board lit from above, parchment text, copper hairlines, an ember accent)',
+		title: 'Hearth: a class quest\'s card, the dungeon heads-up on the guide window and the rare alert, all in Polestar\'s own art (a walnut board lit from above, parchment text, copper hairlines, an ember accent)',
 		backdrop: 'terrain',
 		panels: [
 			{ roots: GUIDE, script: `Polestar.Set("ui.skin", "hearth"); ${DRUID_CARD}` },
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.skin", "hearth"); ${ORC_TOAST}` },
 			{ dungeons: true, roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.skin", "hearth"); ${DUNGEON_TOAST}` },
 			{ rares: true, files: RARES_FILES, roots: TOAST, script: raresScene('Polestar.Set("ui.skin", "hearth"); Polestar.Fire("RARE_SPOTTED", Polestar.Rares.AlertOf({ source = "nameplate", kind = "rare", id = 471, name = "Mother Fang", level = 10, classification = "rareelite" }, nil, false)); stub.advance(12)') },
 		],
