@@ -285,3 +285,53 @@ fn search_finds_a_shown_pack_s_guide_by_title_and_not_once_the_pack_is_hidden() 
 	);
 	assert_eq!(out, json!({ "shown": true, "hidden": false, "back": true }));
 }
+
+#[test]
+fn multi_pack_suggestions_put_each_pack_s_top_guide_first_polestar_winning_ties_5361() {
+	let out = run(
+		r#"
+		-- Register extra narrow Horde guides in Polestar so a single pack would
+		-- otherwise crowd out Joe's Routes, and verify #1 from each ticked pack
+		-- comes first, with Polestar winning equal rank ties.
+		Polestar.RegisterGuide({ id = "forever/horde2", pack = "guides", title = "Horde 2", faction = "Horde", minLevel = 1, maxLevel = 20,
+			steps = { { goals = { { t = "level", level = 20 } } } } })
+		Polestar.RegisterGuide({ id = "joe/b", pack = "joe", title = "Joe B", faction = "Horde", minLevel = 1, maxLevel = 20,
+			steps = { { goals = { { t = "level", level = 20 } } } } })
+		Polestar.Set("behavior.suggestFrom", { "joe", "guides" })
+		local s = G.Suggestions()
+		local top = G.Suggest()
+		local sel = G.SuggestSelected()
+		emit({ suggestions = s, top = top, selected = sel })
+	"#,
+		"",
+	);
+	assert_eq!(out["selected"], json!(["joe", "guides"]));
+	assert_eq!(out["top"], out["suggestions"][0], "Guides.Suggest() matches Suggestions()[1]");
+	assert_eq!(out["suggestions"], json!(["forever/horde", "joe/a", "forever/horde2", "joe/b"]), "each ticked pack's #1 comes first (Polestar winning equal ties), then the rest");
+}
+
+#[test]
+fn suggest_from_migration_turns_a_saved_string_into_a_list_5361() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".into(), r#"PolestarDB = { schema = 1, settings = { behavior = { suggestFrom = "joe" } } }"#.into())],
+		login: true,
+		script: r#"emit({ migrated = Polestar.Get("behavior.suggestFrom") })"#.into(),
+		..Default::default()
+	})[0]
+		.clone();
+	assert_eq!(out["migrated"], json!(["joe"]));
+
+	let out_default = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".into(), r#"PolestarDB = { schema = 1, settings = { behavior = { suggestFrom = "guides" } } }"#.into())],
+		login: true,
+		script: r#"emit({ migrated = Polestar.Get("behavior.suggestFrom"), selected = Polestar.Guides.SuggestSelected() })"#.into(),
+		..Default::default()
+	})[0]
+		.clone();
+	assert_eq!(out_default["migrated"], json!(["guides"]));
+	assert_eq!(out_default["selected"], json!(["guides"]));
+}

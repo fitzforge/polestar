@@ -180,7 +180,7 @@ end
 -- drawn once as it is made), the heads-up card, the rare alert and the names
 -- card, those it has.
 function lightParts(f, G, heads, toast, card)
-	local guide = rawget(f, "Guide")
+	local guide = (G and G.WindowBox) or rawget(f, "Guide")
 	local surfaces = { guide, heads, toast, card }
 	local win = PolestarOptions
 	-- The scene's window: its open tab, the "1 done" line, the current goal
@@ -192,7 +192,7 @@ function lightParts(f, G, heads, toast, card)
 		local C, P = G.Copy, G.Copy.parts
 		S = { window = G.Window, band = P.band, person = P.person, strip = P.strip, nav = P.nav, tip = P.tip, foot = P.foot,
 			up = P.upnext, tab = C.tabs[1], done = C.lines[1], current = C.rows[1], collect = C.rows[2], next = C.lines[2] }
-		f:Hot(S.window, "ui.bgOpacity")
+		f:Hot(G.WindowBox or S.window, "ui.bgOpacity")
 		f:Hot(S.band, "ui.starAlpha")
 		f:Hot(S.person.Name, "ui.headingFont")
 		f:Hot(S.collect and S.collect.Sub, "ui.textMutedColor")
