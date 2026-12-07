@@ -596,7 +596,7 @@ return {
 
 	-- Step 114: Fly to Auberdine
 	-- {area:702} Rut'theran Village · {area:442} Auberdine
-	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = " Durch das Portal zurück zu {area:702} und fliege zu {area:442} für das Boot.",
+	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "Durch das Portal zurück zu {area:702} und fliege zu {area:442} für das Boot.",
 
 	-- Step 116: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman

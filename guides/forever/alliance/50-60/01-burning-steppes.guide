@@ -589,6 +589,7 @@ step Ogtinc
   turnin 8256 only Priest -- Ogtinc
 
 step Ravencrest Monument
+  when turnedin 3451
   tip Swim to the small island off the southern tip of Azshara. If Pilot Xiggs Fuselighter isn't there, fire your Standard Issue Flare Gun to signal him, and wait for him to land.
   turnin 3449
   accept 3461                         -- Tymor in Ironforge, on the Western Plaguelands guide's Ironforge stop: keep it
