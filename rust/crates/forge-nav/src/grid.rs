@@ -416,6 +416,14 @@ impl Grid {
 		t
 	}
 
+	/// The AreaTable area of the ground chunk under a world point (a tile's 16 x 16 chunks, 33 yd each: `Tile::areas`,
+	/// as walker.rs `zone_at` reads it), None off the grid's tiles or where the chunk has none.
+	pub fn chunk_area(&self, c: u32, wx: f64, wy: f64) -> Option<u16> {
+		let (col, row, i, j) = cell_of(wx, wy);
+		let t = self.tile(c, col, row)?;
+		t.areas.get((((j >> 4) << 4) + (i >> 4)) as usize).copied().filter(|&a| a != 0)
+	}
+
 	pub fn graph(&self, c: u32) -> Option<Arc<Graph>> {
 		if let Some(g) = self.graphs.lock().get(&c) {
 			return g.clone();

@@ -256,11 +256,12 @@ struct Placed {
 pub type ZoneAt<'a> = &'a dyn Fn(f64, f64, f64) -> Option<i64>;
 
 /// One copy per spawn on a continent's map: a spawn listed on a continent's map and on a zone's or a
-/// city's stays off the continent's. With `zone_at`, one spot listed on two zones' or cities' maps
-/// keeps only the copy on the map of the zone the point stands in (#2875: the Ancient Egg lies in The
-/// Hinterlands, and Arathi Highlands' rectangle reaches over the border); where the ground names
-/// neither map, or without `zone_at`, both stay (which holds the point is then the sources' to say:
-/// merge.rs keeps QuestieDB's beside a city's). A map left without `pts` takes its `more`, or goes.
+/// city's stays off the continent's. With `zone_at`, one spot listed on two zones' maps keeps only the
+/// copy on the map of the zone the point stands in (#2875: the Ancient Egg lies in The Hinterlands, and
+/// Arathi Highlands' rectangle reaches over the border); where the ground names neither map, or without
+/// `zone_at`, both stay. A city's map and its zone's keep theirs (the ground's chunk is the terrain's, the
+/// Ruins of Lordaeron over the Undercity: which holds the point is the sources' to say, and merge.rs keeps
+/// QuestieDB's beside a city's). A map left without `pts` takes its `more`, or goes.
 /// `frame_of(map, f)`: the frame a map's points are in. -> the new spawns and the points dropped,
 /// None when nothing changes.
 pub fn drop_map_copies(spawns: &V, frame_of: &dyn Fn(i64, &str) -> Option<Frame>, zone_at: Option<ZoneAt>) -> Option<(V, usize)> {
@@ -275,9 +276,16 @@ pub fn drop_map_copies(spawns: &V, frame_of: &dyn Fn(i64, &str) -> Option<Frame>
 		.collect();
 	// outer[a][b]: map a is a continent's and map b a zone's or a city's.
 	let outer: Vec<Vec<bool>> = (0..frames.len()).map(|a| (0..frames.len()).map(|b| continent(frames[a].as_ref()) && frames[b].is_some() && !continent(frames[b].as_ref())).collect()).collect();
-	// side[a][b]: maps a and b are both a zone's or a city's (the ground may say which holds a spot).
+	// side[a][b]: maps a and b are both a zone's, neither a city's (the ground may say which holds a spot).
 	let side: Vec<Vec<bool>> = (0..frames.len())
-		.map(|a| (0..frames.len()).map(|b| a != b && zone_at.is_some() && frames[a].is_some() && frames[b].is_some() && !continent(frames[a].as_ref()) && !continent(frames[b].as_ref())).collect())
+		.map(|a| {
+			(0..frames.len())
+				.map(|b| {
+					let zone = |f: Option<&Frame>| f.is_some() && !continent(f) && !city(f);
+					a != b && zone_at.is_some() && zone(frames[a].as_ref()) && zone(frames[b].as_ref())
+				})
+				.collect()
+		})
 		.collect();
 	if !outer.iter().chain(&side).flatten().any(|x| *x) {
 		return None;
