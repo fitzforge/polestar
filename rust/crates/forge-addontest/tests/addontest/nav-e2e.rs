@@ -5326,6 +5326,43 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
 }
 
+// #4752 (Rek, Krol'dok Stronghold's pick-up guide): from the mine's mouth players use (27.60,36.84 in the
+// Riverglades), the Ogre Miners' goal was their Codex place, the middle of their spawns (26.6,34.3) with no height:
+// it lies in the rock between the mine's tunnels, where the grid has only the hill's floors (244 to 250), so the
+// walk went over the hill. The place now stands on the nearest miner (26.97,34.68, at 181.6 on the mine's floor)
+// and is walked to in through the mouth.
+#[test]
+fn krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Scourge"
+		w.setLevel(44)
+		place(2548, -7657.8, -3230.3, 180)
+		stub.advance(1)
+		local function walk(x, y, z)
+			N.ClearTarget()
+			local before = #finds
+			N.SetTarget(2548, x, y, "Ogre Miner", nil, "npc", z)
+			for _ = 1, 400 do aim(); stub.advance(0.05); if #finds > before and finds[#finds].done then break end end
+			local rec = finds[#finds]
+			local pts = rec and rec.points
+			local yards, top = 0, 0
+			for i = 2, #(pts or {}) do yards = yards + dist(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y) end
+			for _, p in ipairs(pts or {}) do if p.z and p.z > top then top = p.z end end
+			return { yards = math.floor(yards + 0.5), top = top, n = pts and #pts or 0 }
+		end
+		emit({ miner = walk(26.97, 34.68, 181.6), middle = walk(26.6, 34.3, nil) })"#,
+		true,
+	);
+	let miner = &out["miner"];
+	assert!(f(&miner["n"]) >= 2.0, "a walk: {out}");
+	assert!(f(&miner["top"]) < 200.0, "in through the mouth, never over the hill (240 to 250): {out}");
+	assert!(f(&miner["yards"]) <= 150.0, "about 120 yd: {out}");
+	assert!(f(&out["middle"]["top"]) > 200.0, "to the middle of the spawns, the walk goes over the hill: {out}");
+}
+
 // ---- floor while walking (#4953): tools/lib/nav/eval/pathing.json's `walk` routes ----
 
 /// One walk route of tools/lib/nav/eval/pathing.json walked by a player with no height from the game, as on Forever.

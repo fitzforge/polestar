@@ -1830,6 +1830,11 @@
 		] },
 		"3996": { "tests": [
 			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
+		] },
+		"4752": { "tests": [
+			{ "cargo": "forge-data", "target": "lib", "file": "rust/crates/forge-data/src/codex/heights.rs", "test": "a_group_s_middle_moves_onto_its_nearest_spawn_and_takes_its_height_4752" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup-codex.rs", "test": "rek_s_report_krol_dok_s_ogre_miners_goal_stands_on_the_mine_s_floor_4752" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752" }
 		] }
 	},
 	"seedDrift": {
