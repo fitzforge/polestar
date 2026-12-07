@@ -252,31 +252,32 @@ emit({ guides = guides, lookup = lookup, back = back, gameLookup = gameLookup, g
 // Its click lists the sizes, the current one ticked (a saved size between the
 // steps listed too); a pick sets it (100 % back to the default), right-click
 // resets, the wheel steps by 5 % inside 70-140 %.
-test('the Guides scale button opens the sizes, the current one ticked; a pick, right-click and the wheel set it', () => {
+test('the Guides scale button opens the scale and text size sliders; right-click and the wheel still set the scale', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
 		login: true,
 		script: `
-local W = Polestar.Widgets
 Polestar.Set("ui.pickerScale", 0.75)
 Polestar.UI.ShowPicker()
 local f = PolestarPicker
 local t = f.HeaderTools
-local items
-local show = W.ShowMenu
-W.ShowMenu = function(anchor, list, opts) items = list return show(anchor, list, opts) end
-local function sizes()
-	t:Click("LeftButton")
-	local out = {}
-	for _, it in ipairs(items) do out[#out + 1] = (it.checked and "*" or "") .. it.text end
-	return out
-end
-local r = { first = sizes() }
-items[6].onClick()
-r.picked = { Polestar.Get("ui.pickerScale"), f:GetScale(), sizes() }
-for _, it in ipairs(items) do if it.text == "100%" then it.onClick() end end
-r.default = { Polestar.Get("ui.pickerScale"), PolestarDB.settings.ui and PolestarDB.settings.ui.pickerScale }
+t:Click("LeftButton")
+local pop = t.Sizes
+local r = { open = pop:IsShown(), rows = { pop.rows.scale ~= nil, pop.rows.text ~= nil } }
+local _, rel = pop:GetPoint(1)
+r.under = rel == t
+-- The text slider sets the window's own text size: its strings follow it, not ui.textSize.
+local T = Polestar.Theme
+r.scale = { T.TextScale("ui.pickerTextSize") }
+local before = select(2, f.Title:GetFont())
+Polestar.Set("ui.pickerTextSize", 1.2)
+stub.advance(0.5)
+r.scale[2] = T.TextScale("ui.pickerTextSize")
+r.grew = select(2, f.Title:GetFont()) > before
+r.global = Polestar.Get("ui.textSize")
+t:Click("LeftButton")
+r.closed = pop:IsShown()
 Polestar.Set("ui.pickerScale", 1.3)
 t:Click("RightButton")
 r.reset = Polestar.Get("ui.pickerScale")
@@ -287,12 +288,67 @@ stub.RunScript(t, "OnMouseWheel", -1)
 r.down = Polestar.Get("ui.pickerScale")
 emit(r)`,
 	}).emitted;
-	assert.deepEqual(out.first, ['70%', '*75%', '80%', '90%', '100%', '110%', '120%', '130%', '140%']);
-	assert.equal(out.picked[0], 1.1);
-	assert.equal(out.picked[1], 1.1, 'the window rescales');
-	assert.deepEqual(out.picked[2], ['70%', '80%', '90%', '100%', '*110%', '120%', '130%', '140%'], 'a size on the steps: no extra row');
-	assert.deepEqual(out.default, [1], '100 % is the default, nothing stored (emit drops the nil)');
+	assert.equal(out.open, true);
+	assert.deepEqual(out.rows, [true, true], 'the scale and the text size');
+	assert.equal(out.under, true, 'under the button');
+	assert.deepEqual(out.scale, [1, 1.2]);
+	assert.equal(out.grew, true, "the window's title grows with it");
+	assert.equal(out.global, 1, 'the other windows keep theirs');
+	assert.equal(out.closed, false, 'the button again closes it');
 	assert.equal(out.reset, 1);
 	assert.equal(out.top, 1.4, 'held at 140 %');
 	assert.equal(out.down, 1.35);
+});
+
+// The panel goes with the window, and Escape closes it.
+test('the Guides size panel hides with the Guides window and closes on Escape', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+Polestar.UI.ShowPicker()
+local f = PolestarPicker
+local t = f.HeaderTools
+t:Click("LeftButton")
+local pop = t.Sizes
+local r = { open = pop:IsShown() }
+f:Hide()
+r.afterHide = pop:IsShown()
+r.catcher = pop.Catcher:IsShown()
+local esc = false
+for _, n in ipairs(UISpecialFrames or {}) do if _G[n] == pop then esc = true end end
+r.escape = esc
+emit(r)`,
+	}).emitted;
+	assert.deepEqual([out.open, out.afterHide, out.catcher], [true, false, false], JSON.stringify(out));
+	assert.equal(out.escape, true, 'listed for Escape');
+});
+
+// Every text size runs 50 % to 150 %; no string is drawn under 6 px.
+test('text sizes clamp to 50-150 % and a small role at 50 % stays at 6 px or more', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local T = Polestar.Theme
+local r = {}
+Polestar.Set("ui.pickerTextSize", 0.2); r.lo = T.TextScale("ui.pickerTextSize")
+Polestar.Set("ui.pickerTextSize", 3); r.hi = T.TextScale("ui.pickerTextSize")
+Polestar.Set("ui.pickerTextSize", 0.5); r.half = T.TextScale("ui.pickerTextSize")
+Polestar.Set("ui.smallSize", 0.7)
+r.small = select(2, T.FontSpec("caption", 0.5))
+r.body = select(2, T.FontSpec("body", 0.5))
+Polestar.UI.ShowPicker()
+local t = PolestarPicker.HeaderTools
+t:Click("LeftButton")
+local s = t.Sizes.rows.text
+r.min, r.max = s.Slider:GetMinMaxValues()
+emit(r)`,
+	}).emitted;
+	assert.deepEqual([out.lo, out.hi, out.half], [0.5, 1.5, 0.5]);
+	assert.ok(out.small >= 6, `caption at 50 % is ${out.small} px`);
+	assert.ok(out.body >= 6 && out.body < 13, `body at 50 % is ${out.body} px`);
+	assert.deepEqual([out.min, out.max], [0.5, 1.5], 'the slider runs 50-150 %');
 });
