@@ -3167,8 +3167,6 @@ L["Choose this reward:"] = "Wähle diese Belohnung:"
 L["Search every item, mount, pet, NPC and quest, and see where it comes from (/pole lookup)."] = "Durchsuche jeden Gegenstand, jedes Reittier, Haustier, jeden NPC und jede Quest und sieh, woher sie kommen (/pole lookup)."
 L["Sources on item tooltips"] = "Quellen auf Gegenstands-Tooltips"
 L["The best one or two places to get an item, ranked for this character."] = "Die besten ein oder zwei Orte, einen Gegenstand zu bekommen, für diesen Charakter sortiert."
-L["Alt-click an item for a guide"] = "Alt-Klick auf einen Gegenstand für einen Guide"
-L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt-Klick auf einen Gegenstandslink, Taschengegenstand oder Beute öffnet einen Guide, der ihn besorgt."
 L["Spot other players' mounts"] = "Reittiere anderer Spieler erkennen"
 L["Name the mount of a player you target or point at, and where it comes from (/pole mount)."] = "Nennt das Reittier eines Spielers, den du anvisierst oder auf den du zeigst, und woher es kommt (/pole mount)."
 L["From"] = "Von"
@@ -5977,6 +5975,14 @@ L["The quest you reach soonest first, its neighbours after it."] = "Die Quest, d
 L["Start quest guide"] = "Quest-Guide starten"
 L["Click to show quest guide actions."] = "Klicken, um die Aktionen des Quest-Guides zu zeigen."
 
+-- Lookup/Spotter.lua
+-- L["Ctrl+Alt-click: guide me"] = ""
+
+-- Lookup/Options.lua
+-- L["Click an item for a guide"] = ""
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it. You can require Ctrl as well below."] = ""
+-- L["Require Ctrl+Alt-click"] = ""
+-- L["Use Ctrl+Alt-click for Lookup instead of Alt-click. This replaces Ctrl+Alt-click item marking; the marking keys still work."] = ""
 -- Handins.lua
 L["Travel time to this hand-in is unknown. Its location is still shown."] = "Die Reisezeit zu dieser Abgabe ist unbekannt. Ihr Ort wird trotzdem angezeigt."
 L["Hand-ins without a known location"] = "Abgaben ohne bekannten Ort"
@@ -6574,6 +6580,8 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 -- L["Layout"] = "Layout"
 -- L["Your current design"] = "Dein aktuelles Design"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "Deine eigenen Quests als Guide, in einem eigenen Tab: Der Pfeil führt zur nächsten, dann zur folgenden (/polestar free)."
+-- L["Alt-click an item for a guide"] = "Alt-Klick auf einen Gegenstand für einen Guide"
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt-Klick auf einen Gegenstandslink, Taschengegenstand oder Beute öffnet einen Guide, der ihn besorgt."
 -- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "Ein Klick auf eine Zielzeile oder eine NPC-Überschrift visiert außerhalb des Kampfes auch den NPC an, mit denselben Markierungseinstellungen wie der Ziel-Button. Das ersetzt dein aktuelles Ziel; eine erfolglose Suche hebt es auf."
 -- L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "Zwei Wege, Guides von anderen in Polestar zu holen. Wähle den passenden."
 -- L["Community addon"] = "Community-Addon"
