@@ -446,6 +446,17 @@ test('#5401: a kept craft of a material the route also gets waits for its band\'
 	}
 });
 
+// #5401 (willsarg): the other way round, "Get 25 Light Leather" counted 25 in the bags, so the 35 kept from the
+// craft met it before any was got. A get whose material earlier crafts left in the bags counts the bags' total.
+test('#5401: a get of a material the bags already hold from kept crafts counts those too', () => {
+	for (const name of ['leatherworking', 'skinning-leatherworking'].filter(exists)) {
+		const get = stepsOf(read(name)).find((s) => /^(Get|Skin beasts for) 25 Light Leather$/.test(s.title));
+		assert.ok(get, `${name}: the get of 25 Light Leather`);
+		const counts = get.goals.filter((g) => /^(collect|auction) 2318 /.test(`${g.verb} ${g.rest}`)).map((g) => /\bx(\d+)\b/.exec(g.rest)[1]);
+		assert.ok(counts.length && counts.every((n) => n === '60'), `${name}:${get.line}: the 35 kept and the 25 got (${counts})`);
+	}
+});
+
 test('pair gathering rows name what is gathered: the herbs, ore or beasts of the loops', () => {
 	const rows = (name) => stepsOf(read(name)).map((s) => s.title);
 	const herb = rows('herbalism-alchemy').filter((t) => /^Gather .* until Herbalism \d+$/.test(t));

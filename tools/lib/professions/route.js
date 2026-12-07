@@ -794,8 +794,11 @@ function routeGuide(name, data, opts = {}) {
 			}
 			const bar = !!(areasFor(item) || {}).smelt;
 			const why = forWhat(group, item, bar);
-			const own = spare ? ` ${spare} more come from your own crafts.` : '';
-			step('get', `Get ${countOf(n, item)}`, { tip: (why + own).length <= TIP_MAX ? why + own : why, lines: getLines(item, n), extra: { items: [{ item, count: n }], bands: group } });
+			// Its goals count what the bags must hold, the crafts' kept ones too: counting the get alone, the 35
+			// Light Leather kept from the craft met "Get 25 Light Leather" before any was got (#5401). The tip says
+			// so where it fits ("For 20 Embossed Leather Gloves; your 35 count too.").
+			const own = spare ? `${why.replace(/\.$/, '')}; your ${spare} count too.` : why;
+			step('get', `Get ${countOf(n, item)}`, { tip: own.length <= TIP_MAX ? own : why, lines: getLines(item, n + spare), extra: { items: [{ item, count: n, held: spare }], bands: group } });
 		}
 	};
 	// A get's why line: the crafts it is for (each recipe once), and the plans a quest hands over for it.
