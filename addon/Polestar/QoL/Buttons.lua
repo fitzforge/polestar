@@ -1827,6 +1827,39 @@ function TL.extras(n)
 	end
 end
 
+-- On the way to an NPC the player picked (Nav.Trip's npc: a nearby service
+-- such as Repair, a trainer), that NPC first among the names, as an NPC
+-- goal's (#4872): the arrow leads there, so the target button and the list
+-- name it. A name already there moves to the front; a new one takes the
+-- last place when the names are full.
+function TL.tripFirst()
+	local Nav = ns.Nav
+	local trip = Nav and Nav.Trip and Nav.Trip()
+	local who = trip and trip.npc
+	-- In the client's language by its id where Polestar.Names has it (a
+	-- nearby service's name is the Codex's).
+	local N = ns.Names
+	local name = who and ((who.id and N and N.Npc and N.Npc(who.id)) or who.name)
+	if not Buttons.MacroSafeName(name) then return end
+	local n, at = #names, nil
+	for k = 1, n do
+		if names[k] == name then at = k end
+	end
+	if not at then
+		at = math.min(n + 1, TL.cap)
+		names[at], nameVerb[at], nameNpc[at], nameSpecial[at] = name, "talk", who.id, false
+		-- No goal of its own: no names left over for its row.
+		TL.more[at] = wipe(TL.more[at] or {})
+		TL.moreMark[at] = wipe(TL.moreMark[at] or {})
+		if TL.keep and not TL.info[name] then TL.info[name] = { npc = who.id } end
+	end
+	for _, list in ipairs({ names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark }) do
+		local v = list[at]
+		for k = at, 2, -1 do list[k] = list[k - 1] end
+		list[1] = v
+	end
+end
+
 -- Names for the target button (reused lists): one from each open goal in
 -- guide order, the arrow's goal first, then the next from each, up to cap
 -- (default MAX_NAMES; the target list asks for qol.targetRows, at most
@@ -1835,8 +1868,9 @@ end
 -- when the caller has them. npcs: on a step with no mob of its own to name
 -- (the Along the way goals' do not count, #4884), the step's own NPC goals'
 -- NPCs (the target button; the step key and its loot check want mobs only),
--- then the Along the way goals' mobs. here: after the step's own mobs (or
--- with none), the mobs of the While you're here rows the same way, nearest
+-- then the Along the way goals' mobs; and in front of all of them, the NPC
+-- of a trip the player picked (TL.tripFirst, #4872). here: after the
+-- step's own mobs (or with none), the mobs of the While you're here rows the same way, nearest
 -- row first (the arrow's row first). After the step's NPCs too, while the
 -- player is within the While you're here radius of one of them; farther
 -- from all of them, the Along the way and the rows' mobs come first and the
@@ -1961,6 +1995,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		local firstStepNpc = aimedNpc and goalNames[1][1] and 2 or 1
 		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark) end
 	end
+	if npcs then TL.tripFirst() end
 	TL.keep = false
 	return names, nameVerb, nameNpc, nameSpecial, TL.more
 end
@@ -1994,10 +2029,11 @@ local OTHER = { mob = "npc", npc = "mob" }
 -- an NPC's icon is not the next mob's.
 local presses = 0
 
--- A mark setting as an icon 1-8, "cycle", or the kind's default.
+-- A mark setting as an icon 1-8, "cycle", "none" (that kind is never
+-- marked), or the kind's default.
 local function markSetting(kind)
 	local v = ns.Get(MARK_KEY[kind])
-	if v == "cycle" then return v end
+	if v == "cycle" or v == "none" then return v end
 	v = tonumber(v)
 	return v and v >= 1 and v <= 8 and v == math.floor(v) and v or MARK_DEFAULT[kind]
 end
@@ -2056,6 +2092,7 @@ local function markLine(kind, unit)
 	local right = Buttons.MarkRight()
 	if not right then return nil end
 	local icon = markSetting(kind)
+	if icon == "none" then return nil end
 	if icon ~= "cycle" then return Buttons.MarkCommand() .. " " .. unit .. (right == "set" and " !" or " ~") .. icon end
 	local other, icons = markSetting(OTHER[kind]), {}
 	for i = 1, 8 do
@@ -2070,10 +2107,12 @@ function Buttons.MarkLine(kind) return markLine(kind, MARK_UNIT[kind]) end
 -- line, then the NPC's on a target that cannot be attacked alone. The two
 -- never both match, so a hostile result gets the mob's icon and a friendly
 -- one the NPC's; a neutral NPC, which can be attacked, gets the mob's. nil
--- while marking is off or not allowed.
+-- while marking is off or not allowed; one kind's line alone while the other
+-- is set to no icon.
 function Buttons.MixedMarkLines()
-	local mob = Buttons.MarkLine("mob")
-	return mob and (mob .. "\n" .. markLine("npc", "[@target,noharm,nodead]"))
+	local mob, npc = Buttons.MarkLine("mob"), markLine("npc", "[@target,noharm,nodead]")
+	if mob and npc then return mob .. "\n" .. npc end
+	return mob or npc
 end
 
 -- After a press with kind's mark: true when the next press puts on a new icon.
@@ -2171,7 +2210,7 @@ function Buttons.MarkedMacro(list, first, kindOf, ping, keep)
 	local kind = kindOf(first)
 	local mark = Buttons.MarkLine(kind)
 	local text = Buttons.TargetMacro(list, first, mark, ping, keep)
-	if not (text and mark) then return text, kind, false end
+	if not (text and (mark or Buttons.MixedMarkLines())) then return text, kind, false end
 	local held = select(2, text:gsub("/targetexact", ""))
 	for k = 2, held do
 		if kindOf((first - 2 + k) % #list + 1) ~= kind then
@@ -2686,37 +2725,42 @@ do
 		return drawn == false
 	end
 
-	-- A folded row's macro holds only the names that fit in a macro. The first
-	-- of the list that comes close is put first in a new macro, so the click
-	-- targets the one the row shows; out of combat (a frame later, never from
-	-- inside a secure run), in a fight once it ends.
+	-- A macro holds only the names that fit in it (about three or four). The
+	-- first of the list that comes close is put first in a new macro, for the
+	-- target button (and its key) and a folded row alike, so a press tries the
+	-- mob beside the player before names further down the list (#3824,
+	-- Shuurajou: a Hatefury Shadowstalker next to them, past the three names
+	-- the key's macro held); out of combat (a frame later, never from inside a
+	-- secure run), in a fight once it ends.
 	local refold = QoL.Coalesce(function() if Buttons.target then applyTarget(Buttons.target) end end)
 
 	local function paintFaces()
+		-- (The simple button cycles by hand instead: its order is the player's.)
+		local list = simple() and {} or target.list
+		local units = #list > 1 and closeUnits() or nil
+		if units then
+			local close
+			for k = 1, #list do
+				if units[list[k]] then
+					close = list[k]
+					break
+				end
+			end
+			-- None close any more: back to the list's own order.
+			if close ~= target.foldFirst then
+				target.foldFirst = close
+				refold()
+			end
+		elseif target.foldFirst and #list == 0 then
+			target.foldFirst = nil
+		end
 		if not (TL.rows[1] and TL.rows[1].applied) then return end
 		characterLeft, characterBottom, characterRight, characterTop = characterRect()
-		local units = closeUnits()
+		units = units or closeUnits()
 		-- A folded row shows the first of its macro's names that is close, else
 		-- its first: plain text and textures, so it follows in combat too.
 		local r1 = TL.rows[1]
 		if r1.names then
-			local close
-			for k = 1, #r1.all do
-				if units[r1.all[k]] then
-					close = r1.all[k]
-					break
-				end
-			end
-			if close then
-				if r1.names[1] ~= close and target.foldFirst ~= close then
-					target.foldFirst = close
-					refold()
-				end
-			elseif target.foldFirst then
-				-- None close any more: back to the list's own order.
-				target.foldFirst = nil
-				refold()
-			end
 			local pick = r1.names[1]
 			for k = 1, #r1.names do
 				if units[r1.names[k]] then
@@ -2769,6 +2813,7 @@ do
 		for i = 1, #TL.rows do
 			if TL.rows[i].applied and paintRowFace(TL.rows[i], units) then wait = true end
 		end
+		TL.hearHealth()
 		-- A model waiting for its creature: the faces again in a second.
 		if wait and not TL.faceRetry then
 			TL.faceRetry = true
@@ -2806,14 +2851,25 @@ do
 		local row = TL.rows[1]
 		if row and row:IsVisible() and characterModel and characterModel:IsVisible() then paintFacesSoon() end
 	end)
-	for _, event in ipairs({ "PLAYER_TARGET_CHANGED", "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "UNIT_NAME_UPDATE" }) do
-		ns.RegisterEvent(event, paintFacesSoon)
+	ns.RegisterEvent("PLAYER_TARGET_CHANGED", paintFacesSoon)
+	-- A player's nameplate or name changes nothing the rows show (closeUnits
+	-- passes players over); a crowded town sends one for every player walking
+	-- by. A unit the client keeps secret repaints.
+	local function unitChanged(_, unit)
+		if type(unit) == "string" and UnitIsPlayer then
+			local player = UnitIsPlayer(unit)
+			if not ns.Compat.IsSecret(player) and player then return end
+		end
+		paintFacesSoon()
+	end
+	for _, event in ipairs({ "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "UNIT_NAME_UPDATE" }) do
+		ns.RegisterEvent(event, unitChanged)
 	end
 	-- A mob that dies stays the target (or keeps its nameplate a moment), and no
 	-- event above says so; its health does. Only for a unit that makes a row close,
 	-- and only once it reads dead: a living one's health changes every frame of a
 	-- fight and changes nothing the rows show (an unreadable answer repaints).
-	ns.RegisterEvent("UNIT_HEALTH", function(_, unit)
+	local function healthChanged(_, unit)
 		unit = ns.Compat.Readable(unit)
 		if not unit then return end
 		for i = 1, #TL.rows do
@@ -2822,7 +2878,27 @@ do
 				return paintFacesSoon()
 			end
 		end
-	end)
+	end
+	-- Heard only while a row has a close unit (paintRowFace, after each paint of
+	-- the faces): with none, no unit's health repaints anything, and a crowded
+	-- town's every unit sends its own.
+	local hearing = false
+	function TL.hearHealth()
+		local any = false
+		for i = 1, #TL.rows do
+			if TL.rows[i].closeUnit then
+				any = true
+				break
+			end
+		end
+		if any == hearing then return end
+		hearing = any
+		if any then
+			ns.RegisterEvent("UNIT_HEALTH", healthChanged)
+		else
+			ns.UnregisterEvent("UNIT_HEALTH", healthChanged)
+		end
+	end
 
 	-- A goal's have/need count ("3/8"), or nil.
 	local function countText(info)
@@ -3453,8 +3529,12 @@ do
 		if TL.anchor and not Buttons.Shown() then TL.anchor:Hide() end
 		QoL.Secure("target", function()
 			local list = target.list
-			-- The list keeps its order: only the single button cycles.
+			-- The list keeps its order: only the single button cycles. A name that
+			-- came close goes first (target.foldFirst, #3824).
 			local cycle = simple() and target.cycle or 1
+			for k = 1, simple() and 0 or #list do
+				if list[k] == target.foldFirst then cycle = k end
+			end
 			-- A fallback of the other kind takes its own kind's mark (#2152); a
 			-- right click pings what it finds, a mob and an NPC goal's NPC alike
 			-- (Fitz, 2026-11-13), and the left click too with "Ping what they
@@ -3552,8 +3632,9 @@ local function targetTooltip(b, tip)
 		end
 		tip:AddLine(target.list[i], r, g, bl)
 	end
-	if QoL.On("markTarget") and target.list[1] then
-		local right, icon = Buttons.MarkRight(), markSetting(targetKind())
+	local tipIcon = target.list[1] and markSetting(targetKind())
+	if QoL.On("markTarget") and tipIcon and tipIcon ~= "none" then
+		local right, icon = Buttons.MarkRight(), tipIcon
 		icon = icon == "cycle" and L["a new icon each press"]
 			or ("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_" .. icon .. ":0|t " .. (_G["RAID_TARGET_" .. icon] or icon))
 		if right == "set" then
@@ -4353,6 +4434,8 @@ ns.On("QUEST_LOOT_CHANGED", refreshSoon)
 ns.On("DUNGEON_RUN_CHANGED", refreshSoon)
 -- The target button names the arrow's goal first.
 ns.On("WAYPOINT_CHANGED", refreshSoon)
+-- A trip's NPC goes first among the names, and leaves with it (#4872).
+ns.On("NAV_TRIP", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if not itemButton or type(path) ~= "string" then return end
 	local all = path == ""

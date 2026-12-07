@@ -54,7 +54,7 @@ Language.CHOICES = { FOLLOW, ENGLISH, "deDE", "esES", "esMX", "frFR", "koKR", "p
 local function loadFolder(pack)
 	local load = C_AddOns and C_AddOns.LoadAddOn
 	if not (pack and load) then return end
-	local ok, loaded, reason = pcall(load, pack)
+	local ok, loaded, reason = ns.LoadNoted(load, pack)
 	if not (ok and Readable(loaded)) then
 		ns.Log("Locale: " .. pack .. " not loaded: " .. tostring(ok and Readable(reason) or loaded))
 	end

@@ -222,7 +222,7 @@ return {
 	["For 25 Cured Heavy Hides."] = "",
 
 	-- Step 46: Learn Cured Heavy Hide
-	["Taught at 125, earlier in the guide."] = "",
+	["Taught at 125, earlier in the guide."] = "Du lernst das schon früher im Guide bei 125.",
 
 	-- Step 47: Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
@@ -376,7 +376,7 @@ return {
 	-- Step 80: Craft 36 Nightscape Pants until 235
 	-- {item:8193} Nightscape Pants
 	["Craft 36 {item:8193} until 235"] = "",
-	["No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "Nach 225 gibt es keine Punkte mehr, bis du die Ausbildung zum Fachmann abgeschlossen hast.",
 
 	-- Step 81: Choose your specialisation
 	["Choose your specialisation"] = "Wähle deine Spezialisierung",
