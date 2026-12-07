@@ -645,7 +645,7 @@ frame:SetSize(WIDTH, DIAL + TEXT_H)
 frame:SetFrameStrata("MEDIUM")
 frame:SetClampedToScreen(true)
 frame:SetMovable(true)
-frame:EnableMouse(true) -- always movable: drag the arrow anywhere (Shift-drag with ui.lockHud on)
+frame:EnableMouse(true) -- movable: drag the arrow anywhere (Shift-drag with ui.lockHud on); not while faded out in combat (applyAlpha)
 frame:RegisterForDrag("LeftButton")
 frame:Hide()
 
@@ -1642,12 +1642,23 @@ frame:HookScript("OnMouseUp", function(_, button)
 	if button == "LeftButton" and not dragged and not ns.DragMoved(frame) then Nav.NextSpot() end
 end)
 
--- Opacity: nav.arrowAlpha, times nav.arrowCombatAlpha in combat.
+-- Opacity: nav.arrowAlpha, times nav.arrowCombatAlpha in combat. Faded out
+-- (combat opacity 0) the arrow lets the mouse through: no click to the next
+-- spot, drag or tooltip from a frame nobody sees (#5248). The frame is the
+-- addon's own, not a protected one, so its mouse may change in combat.
 local inCombat = InCombatLockdown and InCombatLockdown() and true or false
 local function applyAlpha()
 	local a = clamp(ns.Get("nav.arrowAlpha"), 0.1, 1, 1)
 	if inCombat then a = a * clamp(ns.Get("nav.arrowCombatAlpha"), 0, 1, 1) end
 	frame:SetAlpha(a)
+	local takesMouse = a > 0
+	if takesMouse == frame:IsMouseEnabled() then return end
+	frame:EnableMouse(takesMouse)
+	if not takesMouse then
+		ns.StopDrag(true, frame) -- a move under way ends where it is, saved
+		mover:Hide()
+		if GameTooltip:GetOwner() == frame then GameTooltip:Hide() end
+	end
 end
 ns.RegisterEvent("PLAYER_REGEN_DISABLED", function() inCombat = true; applyAlpha() end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function() inCombat = false; applyAlpha() end)
