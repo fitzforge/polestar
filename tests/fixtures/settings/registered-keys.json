@@ -483,6 +483,7 @@
 	"trackers.dungeon.instance",
 	"trackers.dungeon.outline",
 	"trackers.dungeon.scale",
+	"trackers.dungeon.style",
 	"trackers.dungeon.titleSize",
 	"trackers.dungeon.width",
 	"trackers.flight.alpha",
