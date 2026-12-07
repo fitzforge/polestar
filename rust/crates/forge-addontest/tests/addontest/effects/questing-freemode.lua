@@ -5,17 +5,20 @@
 -- west, 2,400 XP) and Gnoll Ears (6 Gnoll Ears at 8%). What each row changes is what Free mode's tab lists.
 local w, E, dungeons
 local function free() return Polestar.Free end
--- Free mode's steps as its tab holds them: each step's title, and each collect's note.
+-- Free mode's steps as its tab holds them: each step's title (a stop of several quests: its quests in order, the
+-- names over their objectives), and each collect's note.
 local function steps()
 	local out = {}
 	for i = 1, E.GetStepCount() do
 		local v = E.GetStepView(i)
-		local notes = {}
+		local notes, heads = {}, {}
 		for _, g in ipairs(v.goals) do
+			if g.heading then heads[#heads + 1] = g.text end
 			if g.note then notes[#notes + 1] = g.note end
 			if g.rewards and g.rewards.xp then notes[#notes + 1] = g.rewards.xp .. " XP" end
 		end
-		out[#out + 1] = v.title .. (#notes > 0 and (" (" .. table.concat(notes, "; ") .. ")") or "")
+		local title = v.title .. (#heads > 0 and (": " .. table.concat(heads, ", ")) or "")
+		out[#out + 1] = title .. (#notes > 0 and (" (" .. table.concat(notes, "; ") .. ")") or "")
 	end
 	return table.concat(out, " / ")
 end
@@ -37,9 +40,9 @@ return {
 		stub.advance(1)
 	end,
 	probes = {
-		-- The order: balanced (the gnolls, then the boars), nearest first (the gnolls, then their ears) or the most
-		-- XP a minute first (the boars).
-		["free.pick"] = { prepare = on, probe = steps },
+		-- The order: balanced or nearest first (the gnolls' stop, Gnoll Trouble and Gnoll Ears, then the boars) or the
+		-- most XP a minute first (the boars).
+		["free.pick"] = { value = "xp", prepare = on, probe = steps },
 		-- With nothing in the log to lead to, the zone hint is the step (never ahead of the player's own quests).
 		["free.hints"] = { prepare = function()
 			-- Away from the camp's givers (standing at a hub, taking its quests is next, no hint).
@@ -83,15 +86,17 @@ return {
 			SOUNDKIT = kit
 			return log() - before
 		end,
-		-- Boar Hunt as a dungeon's quest (its Dungeons mark, stubbed here): alone, Only first in a group puts it after
-		-- the others; Order normally leaves it where its XP and walk put it.
+		-- Boar Hunt as a dungeon's quest (its Dungeons mark, stubbed here), by the most XP a minute (which puts it
+		-- first): alone, Only first in a group puts it after the others; Order normally leaves it first.
 		["free.group"] = { prepare = function()
 			dungeons = Polestar.Dungeons
 			Polestar.Dungeons = setmetatable({ QuestMark = function(q) if q == 7002 then return { key = "wailing-caverns" } end end,
 				Get = function(key) return { key = key, name = "Wailing Caverns", kind = "dungeon" } end }, { __index = dungeons })
+			Polestar.Set("free.pick", "xp")
 			on()
 		end, cleanup = function()
 			Polestar.Dungeons = dungeons
+			Polestar.Set("free.pick", "balanced")
 			free().Plan(true)
 			stub.advance(1)
 		end, probe = function()

@@ -27,19 +27,18 @@ return {
 	-- Step 4: The brown waterskin
 	["The brown waterskin"] = "Der braune Wasserschlauch",
 	-- {npc:258203} Hervdana Saegrund · {object:147516} Dark Iron
-	-- was: ["Fill the {item:265732} at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Fülle {item:265732} am Fuß der Wasserfälle unterhalb der Höhle von {npc:258203}, dort wo das Süßwasser auf das Brackwasser trifft. In der Nähe der Fälle streifen {object:147516}-Zwerge umher."
-	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "",
+	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Die Quelle liegt am Grund der Wasserfälle unter {npc:258203}s Höhle, wo Süßwasser auf das salzige Wasser trifft. {object:147516} Zwerge streifen nahe den Wasserfällen.",
 
 	-- Step 6: The red waterskin
 	["The red waterskin"] = "Der rote Wasserschlauch",
 	-- {area:71} Stonewatch Falls · {area:68} Lake Everstill · {npc:258203} Hervdana Saegrund
 	-- plural, as words: Murloc Nightcrawlers = {npc:544} Murloc Nightcrawler
-	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "",
+	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "{area:71} tritt am Ostende von Redridge aus von {area:68} heraus, und Murloc-Nachtwühler sammeln sich am Fuß. Verschwindet die Haut ohne zu zählen, gibt {npc:258203} eine neue, wenn die Quest erneut angenommen wird.",
 
 	-- Step 8: The blue waterskin
 	["The blue waterskin"] = "Der blaue Wasserschlauch",
 	-- {area:150} Menethil Harbor · {area:442} Auberdine · {zone:1439} Darkshore · {zone:1440} Ashenvale
-	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "",
+	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "Das Boot von {area:150} geht nach {area:442} in {zone:1439}, nördlich von {zone:1440}.",
 
 	-- Step 9: Hervdana Saegrund
 	-- {item:7810} Vial of Purest Water · {npc:258043} Norric Lochthane

@@ -2402,6 +2402,11 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if rot.as_str().is_some_and(|s| !s.trim().is_empty()) {
 				o.set("rotation", rot);
 			}
+			// Its giver offers it only once a letter has come, after a visit to a capital city (quests.json `byLetter`:
+			// Fool Me Twice, #5228): an accept built from the Codex says so on its goal.
+			if q.get("byLetter").truthy() {
+				o.set("byLetter", true);
+			}
 			// What kind of quest it is and where the quest log files it (questlog.rs): `kind` always, `logArea` (the
 			// AreaTable id the log's header names) and `logZone` (that zone's map) when the log files it under a zone.
 			let cached = cl.and_then(|c| c.quest_cache.as_ref()).and_then(|m| m.get(&id));
@@ -2423,6 +2428,11 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			// and here once any counted player was offered it): Lookup marks it "Not seen on Forever yet".
 			if q.get("unseen").truthy() && seen.is_none() {
 				o.set("unseen", true);
+			}
+			// The item that calls its ender up wherever it is used (quests.json `endItem`: Talvash's Phial of Scrying
+			// for Find the Gems, #5239), so the hand-in guide hands it in where the player stands.
+			if let Some(item) = whole_id(&q.get("endItem")) {
+				o.set("endItem", item);
 			}
 			// What it pays, as Forever's web quest lists give it (quests.json `web`): `money` in copper and `rep`
 			// [[faction, amount], ...]. Each absent when unknown (no list has the quest), never none.
@@ -2984,6 +2994,19 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert!(codex.quests.get("4866").get("timed").truthy());
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
+	}
+
+	// Find the Gems (2201) is handed in at Talvash's Scrying Bowl, which Talvash's Phial of Scrying calls up wherever
+	// it is used (#5239): the quest's `endItem` ships, so the hand-in guide hands it in where the player stands.
+	#[test]
+	fn a_quest_whose_ender_an_item_calls_up_keeps_that_item_5239() {
+		let quests = r#"{
+			"2201": { "id": 2201, "title": "Find the Gems", "objectives": [], "endItem": 7667 },
+			"2202": { "id": 2202, "title": "Plain", "objectives": [] }
+		}"#;
+		let codex = merge_codex(&inputs(quests, "{}"));
+		assert_eq!(codex.quests.get("2201").get("endItem").num(), 7667.0);
+		assert!(codex.quests.get("2202").get("endItem").is_nullish());
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which

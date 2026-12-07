@@ -511,7 +511,7 @@ for _, c in ipairs({
 	{ kind = "toggle", key = "toasts.classcard.note", label = L["Note"], new = NEW,
 		help = L["The line under the trip: only you see the card, and the guide carries the quest."],
 		search = "note, only you see this, text, line, hint, class quest card" },
-	Ref("toggle", "ui.classCardSound", { label = L["Chime"] }),
+	Ref("toggle", "ui.classCardSound", { label = L["Card chime"] }),
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
 
@@ -631,7 +631,7 @@ if O and O.PresetCards and O.Ref then
 	} })
 	register({ tab = ESSENTIALS, section = L["Sound"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
 		R("dropdown", "rares.soundKit"), R("toggle", "nav.alertSound", { label = L["Transport sound"] }),
-		R("toggle", "ui.classCardSound", { label = L["Class quest chime"] }),
+		R("toggle", "ui.classCardSound", { label = L["Card chime"] }),
 	} })
 else
 	allAlerts()
