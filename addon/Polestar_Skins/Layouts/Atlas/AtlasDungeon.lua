@@ -50,11 +50,12 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		end
 	end
 
-	-- The tracker's ground as the player set it (opacity, colour, border), for its cards: never its own
-	-- frame's bareness, which only says that frame is the cards' anchor (UI/DungeonTracker.lua).
+	-- The tracker's ground as the player set it (opacity, colour, border; bare with its Transparent style,
+	-- psClear: UI/Trackers.lua), for its cards: never its own frame's bareness, which also says that frame is
+	-- only the cards' anchor (UI/DungeonTracker.lua).
 	local function groundOf(h)
 		local t, g = h.tracker, h.ground
-		g.psBgAlpha, g.psBgColor, g.psNoBorder = t.psBgAlpha, t.psBgColor, t.psNoBorder
+		g.psBare, g.psBgAlpha, g.psBgColor, g.psNoBorder = t.psClear, t.psBgAlpha, t.psBgColor, t.psNoBorder
 		return g
 	end
 
@@ -74,6 +75,10 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 			h.cards[name] = c
 		end
 		Core.cardDress(c, groundOf(h))
+		-- Their headings outlined on no ground, as the tracker's own text is.
+		local clear = tracker.psClear and true or false
+		Theme.SetOutline(c.Head, clear)
+		Theme.SetOutline(c.Right, clear)
 		return c
 	end
 

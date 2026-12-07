@@ -406,13 +406,14 @@ local function paint(m, force)
 		return
 	end
 	-- Its parts on cards of a layout's own (Atlas): the cards carry the dungeon, the frame is only their anchor,
-	-- and bare: a skin's frame one pixel high would stand its corners over the cards.
-	local bare = frame.psHeadless or nil
+	-- and bare: a skin's frame one pixel high would stand its corners over the cards. Transparent (psClear, its
+	-- style: UI/Trackers.lua) is bare at its full height.
+	local bare = (frame.psHeadless or frame.psClear) or nil
 	if frame.psBare ~= bare then
 		frame.psBare = bare
 		Theme.Repaint(frame)
 	end
-	frame:SetHeight(bare and 1 or max(HEAD, h))
+	frame:SetHeight(frame.psHeadless and 1 or max(HEAD, h))
 end
 
 local function buildFrame()
