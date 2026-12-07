@@ -28,8 +28,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local card, other, skips, carried
 	GF.Bind(function(p)
 		empty = p.empty
-		if card or not empty then return end
-		card = UI.NextCard.Create(empty, { text = GF.Text })
+		if other or not empty then return end
 		other = W.Link(empty, L["Other guides"], function(b) if b.psAction then b.psAction() end end, { role = "note" })
 		other.psTip = L["Open the guide menu"]
 		other.psAction = function() UI.ShowPicker() end
@@ -53,15 +52,23 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- scrim (the Here panel's, GF.PaintHerePanel) and outlines the links. Run
 	-- on each Paint and on a style change (GF.ApplyStyle).
 	function PN.Style()
-		if not card then return end
+		if not other then return end
 		local clear = GF.Transparent and GF.Transparent() or false
-		UI.NextCard.Style(card, clear)
+		if card then UI.NextCard.Style(card, clear) end
 		for _, l in ipairs({ other, skips, carried.More }) do
 			if l and l.Label then Theme.SetOutline(l.Label, clear and GF.Outline and GF.Outline() or nil) end
 		end
 	end
 
-	function PN.card() return card end
+	-- The card, made the first time a page shows it (a window that never ends a guide, the Looks preview's
+	-- copy, makes no painting).
+	function PN.card()
+		if not card and empty then
+			card = UI.NextCard.Create(empty, { text = GF.Text })
+			card:Hide()
+		end
+		return card
+	end
 	function PN.other() return other end
 	function PN.skips() return skips end
 	function PN.carried() return carried end
@@ -100,11 +107,16 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- nextGuide: the guide to offer (nil: only the links); fromId: the guide
 	-- that ended.
 	function PN.Paint(nextGuide, fromId)
-		if not card then return end
+		if not other then return end
 		other:Show()
 		paintSkips()
+		if not nextGuide then
+			if card then card:Hide() end
+			PN.Style()
+			return
+		end
+		local card = PN.card()
 		PN.Style()
-		if not nextGuide then card:Hide() return end
 		local fx, fy = focus(nextGuide.id)
 		local level = UnitLevel and UnitLevel("player")
 		local E = ns.Engine
@@ -121,7 +133,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A route choice to make (Engine.GetRouteChoice): the card names the ways
 	-- on, on the recommended one's painting, and opens the choice.
 	function PN.Choice(fromId)
-		if not card then return end
+		if not other then return end
 		other:Show()
 		paintSkips()
 		PN.Style()
@@ -135,7 +147,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			names[#names + 1] = o.zoneName or o.title or o.id
 		end
 		rec = rec or opts[1]
-		if not rec then card:Hide() return end
+		if not rec then
+			if card then card:Hide() end
+			return
+		end
+		local card = PN.card()
+		PN.Style()
 		local g = rec and ns.Guides.Get(rec.id)
 		local fx, fy
 		if g then fx, fy = focus(g.id) end
