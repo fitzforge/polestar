@@ -243,10 +243,51 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	GF.BannerNotice = bannerNotice
 
-	-- Skip the step on screen (the navigator's Skip, the menu).
+	-- Skip the step on screen (the navigator's Skip, the menu, /polestar
+	-- skip). A grind step that would leave the player more than a level under
+	-- the quests after it (Engine.SkipWarning, #4948) asks first: "Skip this
+	-- grind? The next quests are level 44, you are 42." (Skip it / Cancel; the
+	-- answer skips only the step it was asked for). With the gamepad interface,
+	-- which has no such window, it says so in chat and a second skip within
+	-- SKIP_AGAIN seconds skips. -> true when it skipped, "asked" when it asked,
+	-- nil with nothing to skip.
+	local SKIP_POPUP, SKIP_AGAIN = "POLESTAR_SKIP_GRIND", 10
+	local skipArmed = nil -- { id, step, at }: the gamepad's warning, waiting for its second skip
+	local function skipNow(E)
+		skipArmed = nil
+		return E.Skip() and true or nil
+	end
 	function GF.SkipStep()
 		local E = Engine()
-		if E and E.Skip and E.GetGuide and E.GetGuide() then E.Skip() end
+		local g = E and E.Skip and E.GetGuide and E.GetGuide()
+		if not g then return nil end
+		local w = E.SkipWarning and E.SkipWarning()
+		if not w then return skipNow(E) end
+		local s = E.GetStepIndex and E.GetStepIndex()
+		local text = string.format(L["Skip this grind? The next quests are level %d, you are %d."], w.level, w.you)
+		if ns.GamepadUI() or not (StaticPopupDialogs and StaticPopup_Show) then
+			local a = skipArmed
+			if a and a.id == g.id and a.step == s and GetTime() - a.at < SKIP_AGAIN then return skipNow(E) end
+			skipArmed = { id = g.id, step = s, at = GetTime() }
+			ns.Print(text .. " " .. string.format(L["Skip again within %d seconds to skip it."], SKIP_AGAIN))
+			return "asked"
+		end
+		StaticPopupDialogs[SKIP_POPUP] = StaticPopupDialogs[SKIP_POPUP] or {
+			text = "%s",
+			button1 = L["Skip it"],
+			button2 = CANCEL,
+			OnAccept = function(_, data)
+				local E2 = Engine()
+				local now = E2 and E2.GetGuide and E2.GetGuide()
+				if now and data and now.id == data.id and E2.GetStepIndex() == data.step then skipNow(E2) end
+			end,
+			timeout = 0,
+			whileDead = true,
+			hideOnEscape = true,
+			preferredIndex = 3,
+		}
+		StaticPopup_Show(SKIP_POPUP, text, nil, { id = g.id, step = s })
+		return "asked"
 	end
 
 	-- Look at step i through Prev and Next, which change nothing (Goto would
@@ -922,7 +963,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			local advice = E and E.TrainingAdvice and E.TrainingAdvice() or {}
 			local t, nav2 = not advice.guide and (advice.trainer or n.trainer) or nil, ns.Nav
 			if t and t.map and t.x and nav2 and nav2.SetTarget then
-				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"])
+				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"], nil,
+					t.npcName and { name = t.npcName, id = t.npc } or nil)
 			end
 		elseif kind == "riding" then
 			notices.riding = nil
@@ -936,7 +978,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			else
 				local t, nav2 = n.trainer, ns.Nav
 				if t and t.map and t.x and nav2 and nav2.SetTarget then
-					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"])
+					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"], nil,
+						t.npcName and { name = t.npcName, id = t.npc } or nil)
 				end
 			end
 			local R = ns.QoL and ns.QoL.Riding
