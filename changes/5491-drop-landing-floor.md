@@ -1,7 +1,8 @@
 ---
 section: players
 ---
-- Walking without a height from the game: after a walk's drop down a ledge
-  (the Undercity Apothecarium's down to Master Apothecary Faranell), the floor
-  Polestar tracks is the landing's at once, not the one above for the next few
-  yards (#5491).
+- Walking indoors without a height from the game: the floor Polestar tracks
+  now follows you down a ledge (the Undercity Apothecarium's drop to Master
+  Apothecary Faranell) and up stairs (Feathermoon's inn to Ginro
+  Hearthkindle), and a walk to an upstairs NPC keeps its floor once yours is
+  known. More of these walks now end in "Arrived" (#5491).
