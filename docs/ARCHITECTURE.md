@@ -3018,16 +3018,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   name, `Own.respawnNote`), from the failure until the quest is taken again
   (`Own.escortFailed`). The arrow wraps a target's warning at its own width
   with two more lines for it.
-- **An escort under way** (#5009, `Own.escortAim`): while the live step's
-  current goal is an escort's work (compiled `escort`, not the accept) and
-  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
-  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
-  It leads to where the walk ends: the quest's event objective in the quest
-  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
-  goal's own place, else its quest's fallback place (`Own.questPlace`: the
-  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
-  before; failed, its goals are lost as above. The arrow's part is under
-  Nav ("Escorts").
+- **An escort under way** (#5009, `Own.escortAim`): while an escort's work
+  (compiled `escort`, not the accept; layoutOf's `escortWork`) in any step of
+  the loaded guide applies, is not done and its quest is in the log and not
+  failed (`Own.escortUnderway`: the live step's first; #5446, an escort taken
+  ahead of its step, only while it walks, `Own.escortWalking`: taken this
+  session at most its quest's time limit or `ESCORT_CAP`, 15 minutes, ago,
+  or after a /reload while its NPC is in sight; one sitting in the log holds
+  nothing), the live step's waypoint is the escort's, ahead of the
+  step's own work: its label is "Escort <NPC>" (the NPC of the quest's accept,
+  by `Names.Npc`) and it carries `escort`, that NPC's id. It leads to where
+  the walk ends: the quest's event objective in the quest database
+  (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the goal's own
+  place, else its quest's fallback place in its step (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). `Engine.EscortRunning`
+  says the same (the travel planner walks). Done, the route goes on as
+  before; failed, its goals are lost as above. The arrow's part is under Nav
+  ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
