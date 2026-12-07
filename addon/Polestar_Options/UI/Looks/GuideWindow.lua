@@ -342,7 +342,7 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
@@ -368,6 +368,8 @@ function UI.GuideWindowScene(band)
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
 			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
+			-- The cards stand round the window: the window lights.
+			["guideWindow.cardsPlace"] = window,
 		}) do
 			light(key, parts)
 		end
@@ -509,7 +511,7 @@ local SPECS = {
 		{ kind = "slider", key = "ui.scale", label = L["Scale"], min = 0.6, max = 1.6, step = 0.05, format = percent,
 			help = L["The whole guide window, text and all."],
 			search = "size, bigger, smaller, zoom, scale, huge, tiny, window scale" },
-		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.8, max = 1.4, step = 0.05, format = percent, new = NEW,
+		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.5, max = 1.5, step = 0.05, format = percent, new = NEW,
 			help = L["The size of the guide window's text, apart from its scale and the rest of Polestar's text (Theme > Text). The class quest card keeps that general size. Changes at once. Right-click to reset."],
 			search = "text size, font size, bigger text, smaller text, readability, larger, huge, tiny, guide text" },
 		{ kind = "slider", key = "ui.width", label = L["Width"], min = 260, max = 560, step = 10, format = "%d",
@@ -530,6 +532,10 @@ local SPECS = {
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
 			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.compact") end,
+			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, party line" },
 	} },
 	{ page = PAGE, tab = L["Window"], section = L["Behaviour"], controls = {
 		{ kind = "dropdown", key = "ui.combat", label = L["In combat"], help = L["What the window does while you fight."],
@@ -794,6 +800,21 @@ local SPECS = {
 				{ value = "folded", label = L["Under the window, folded"] },
 				{ value = "rail", label = L["On the timeline"] },
 				{ value = "foot", label = L["In the foot"] },
+			} },
+		{ kind = "dropdown", key = "guideWindow.cardsPlace", label = L["Cards"], new = "0.4.5",
+			-- Only a layout that stacks cards round the window (its defaults name it) offers it.
+			disabled = function()
+				local T = ns.Theme
+				local id = T and T.LayoutId and T.LayoutId()
+				local info = id and T.LayoutInfo and T.LayoutInfo(id)
+				return not (info and info.defaults and info.defaults["guideWindow.cardsPlace"])
+			end,
+			offWhy = L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."],
+			help = L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."],
+			search = "cards, popups, notices, optional, while you're here, along the way, above, below, under the window",
+			choices = {
+				{ value = "above", label = L["Above the window"] },
+				{ value = "below", label = L["Below the window"] },
 			} },
 	} },
 	-- The Still to do rows over Along the way (#3303).

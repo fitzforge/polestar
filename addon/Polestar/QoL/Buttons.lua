@@ -1994,10 +1994,11 @@ local OTHER = { mob = "npc", npc = "mob" }
 -- an NPC's icon is not the next mob's.
 local presses = 0
 
--- A mark setting as an icon 1-8, "cycle", or the kind's default.
+-- A mark setting as an icon 1-8, "cycle", "none" (that kind is never
+-- marked), or the kind's default.
 local function markSetting(kind)
 	local v = ns.Get(MARK_KEY[kind])
-	if v == "cycle" then return v end
+	if v == "cycle" or v == "none" then return v end
 	v = tonumber(v)
 	return v and v >= 1 and v <= 8 and v == math.floor(v) and v or MARK_DEFAULT[kind]
 end
@@ -2056,6 +2057,7 @@ local function markLine(kind, unit)
 	local right = Buttons.MarkRight()
 	if not right then return nil end
 	local icon = markSetting(kind)
+	if icon == "none" then return nil end
 	if icon ~= "cycle" then return Buttons.MarkCommand() .. " " .. unit .. (right == "set" and " !" or " ~") .. icon end
 	local other, icons = markSetting(OTHER[kind]), {}
 	for i = 1, 8 do
@@ -2070,10 +2072,12 @@ function Buttons.MarkLine(kind) return markLine(kind, MARK_UNIT[kind]) end
 -- line, then the NPC's on a target that cannot be attacked alone. The two
 -- never both match, so a hostile result gets the mob's icon and a friendly
 -- one the NPC's; a neutral NPC, which can be attacked, gets the mob's. nil
--- while marking is off or not allowed.
+-- while marking is off or not allowed; one kind's line alone while the other
+-- is set to no icon.
 function Buttons.MixedMarkLines()
-	local mob = Buttons.MarkLine("mob")
-	return mob and (mob .. "\n" .. markLine("npc", "[@target,noharm,nodead]"))
+	local mob, npc = Buttons.MarkLine("mob"), markLine("npc", "[@target,noharm,nodead]")
+	if mob and npc then return mob .. "\n" .. npc end
+	return mob or npc
 end
 
 -- After a press with kind's mark: true when the next press puts on a new icon.
@@ -2171,7 +2175,7 @@ function Buttons.MarkedMacro(list, first, kindOf, ping, keep)
 	local kind = kindOf(first)
 	local mark = Buttons.MarkLine(kind)
 	local text = Buttons.TargetMacro(list, first, mark, ping, keep)
-	if not (text and mark) then return text, kind, false end
+	if not (text and (mark or Buttons.MixedMarkLines())) then return text, kind, false end
 	local held = select(2, text:gsub("/targetexact", ""))
 	for k = 2, held do
 		if kindOf((first - 2 + k) % #list + 1) ~= kind then
@@ -2686,37 +2690,42 @@ do
 		return drawn == false
 	end
 
-	-- A folded row's macro holds only the names that fit in a macro. The first
-	-- of the list that comes close is put first in a new macro, so the click
-	-- targets the one the row shows; out of combat (a frame later, never from
-	-- inside a secure run), in a fight once it ends.
+	-- A macro holds only the names that fit in it (about three or four). The
+	-- first of the list that comes close is put first in a new macro, for the
+	-- target button (and its key) and a folded row alike, so a press tries the
+	-- mob beside the player before names further down the list (#3824,
+	-- Shuurajou: a Hatefury Shadowstalker next to them, past the three names
+	-- the key's macro held); out of combat (a frame later, never from inside a
+	-- secure run), in a fight once it ends.
 	local refold = QoL.Coalesce(function() if Buttons.target then applyTarget(Buttons.target) end end)
 
 	local function paintFaces()
+		-- (The simple button cycles by hand instead: its order is the player's.)
+		local list = simple() and {} or target.list
+		local units = #list > 1 and closeUnits() or nil
+		if units then
+			local close
+			for k = 1, #list do
+				if units[list[k]] then
+					close = list[k]
+					break
+				end
+			end
+			-- None close any more: back to the list's own order.
+			if close ~= target.foldFirst then
+				target.foldFirst = close
+				refold()
+			end
+		elseif target.foldFirst and #list == 0 then
+			target.foldFirst = nil
+		end
 		if not (TL.rows[1] and TL.rows[1].applied) then return end
 		characterLeft, characterBottom, characterRight, characterTop = characterRect()
-		local units = closeUnits()
+		units = units or closeUnits()
 		-- A folded row shows the first of its macro's names that is close, else
 		-- its first: plain text and textures, so it follows in combat too.
 		local r1 = TL.rows[1]
 		if r1.names then
-			local close
-			for k = 1, #r1.all do
-				if units[r1.all[k]] then
-					close = r1.all[k]
-					break
-				end
-			end
-			if close then
-				if r1.names[1] ~= close and target.foldFirst ~= close then
-					target.foldFirst = close
-					refold()
-				end
-			elseif target.foldFirst then
-				-- None close any more: back to the list's own order.
-				target.foldFirst = nil
-				refold()
-			end
 			local pick = r1.names[1]
 			for k = 1, #r1.names do
 				if units[r1.names[k]] then
@@ -3485,8 +3494,12 @@ do
 		if TL.anchor and not Buttons.Shown() then TL.anchor:Hide() end
 		QoL.Secure("target", function()
 			local list = target.list
-			-- The list keeps its order: only the single button cycles.
+			-- The list keeps its order: only the single button cycles. A name that
+			-- came close goes first (target.foldFirst, #3824).
 			local cycle = simple() and target.cycle or 1
+			for k = 1, simple() and 0 or #list do
+				if list[k] == target.foldFirst then cycle = k end
+			end
 			-- A fallback of the other kind takes its own kind's mark (#2152); a
 			-- right click pings what it finds, a mob and an NPC goal's NPC alike
 			-- (Fitz, 2026-11-13), and the left click too with "Ping what they
@@ -3584,8 +3597,9 @@ local function targetTooltip(b, tip)
 		end
 		tip:AddLine(target.list[i], r, g, bl)
 	end
-	if QoL.On("markTarget") and target.list[1] then
-		local right, icon = Buttons.MarkRight(), markSetting(targetKind())
+	local tipIcon = target.list[1] and markSetting(targetKind())
+	if QoL.On("markTarget") and tipIcon and tipIcon ~= "none" then
+		local right, icon = Buttons.MarkRight(), tipIcon
 		icon = icon == "cycle" and L["a new icon each press"]
 			or ("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_" .. icon .. ":0|t " .. (_G["RAID_TARGET_" .. icon] or icon))
 		if right == "set" then

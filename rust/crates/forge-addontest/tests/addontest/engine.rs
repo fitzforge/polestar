@@ -602,6 +602,51 @@ Polestar.RegisterGuide({ id = "test/trial", pack = "test", title = "Trial", zone
 	assert_eq!(doing, json!({ "before": { "index": 2, "collect": "active" }, "looted": "done" }), "on the trial: the bags count");
 }
 
+// #4356 (Wyn, 0.4.3.1, Mulgore): Thunderhorn Water Well gathers Tender Strider Meat (untied collect) and the next step
+// in Bloodhoof Village feeds it to Kyle (`use 287505 quest 99411.1`). A character who had already fed Kyle and handed
+// the quest in was still asked to farm the meat. `Own.usedLaterDone` scans later applying steps too.
+#[test]
+fn an_untied_collect_whose_item_is_used_on_a_later_step_is_done_once_that_use_is_4356() {
+	const KYLE: &str = r#"
+Polestar.RegisterGuide({ id = "test/kyle", pack = "test", title = "Mulgore", zone = 1412, steps = {
+	{ title = "Thunderhorn Water Well", goals = {
+		{ t = "collect", item = 287505, itemName = "Tender Strider Meat", count = 1, map = 1412, x = 45.3, y = 48.4 },
+	} },
+	{ title = "Bloodhoof Village", goals = {
+		{ t = "use", item = 287505, itemName = "Tender Strider Meat", quest = 99411, oi = 1, map = 1412, x = 47.8, y = 63.1 },
+		{ t = "turnin", quest = 99411, title = "Kyle's Gone Missing!", npc = 23618, map = 1412, x = 48.3, y = 53.1 },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#;
+	let turned_in = run1(Run {
+		guides: KYLE,
+		before: "w.complete({ 99411 })",
+		script: r#"E.SetGuide("test/kyle"); flush(); emit({ index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status })"#,
+		..Default::default()
+	});
+	assert_eq!(turned_in, json!({ "index": 3, "collect": "done" }), "quest handed in before: collect does not hold step 1");
+	let fed = run1(Run {
+		guides: KYLE,
+		before: "w.onQuest(99411, { 1 }); w.progress(99411, 1, 1)",
+		script: r#"E.SetGuide("test/kyle"); flush(); emit({ index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status })"#,
+		..Default::default()
+	});
+	assert_eq!(fed, json!({ "index": 2, "collect": "done" }), "Kyle already fed: skips step 1 to turnin");
+	let doing = run1(Run {
+		guides: KYLE,
+		before: "w.onQuest(99411, { 1 })",
+		script: r#"
+			E.SetGuide("test/kyle"); flush()
+			local before = { index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status }
+			stub.world.addItem(287505, 1); flush()
+			emit({ before = before, after = { index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status } })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(doing, json!({ "before": { "index": 1, "collect": "active" }, "after": { "index": 2, "collect": "done" } }), "on the quest: bags count");
+}
+
 // #2633 (Redrett, 0.4.0, Riverglades): Fetch 'n' Fletch's step collects a Wood Bundle (no quest) and uses it to
 // fletch one of 20 spears (`use … quest 95951.1`). The first bundle latched the collect done for the rest of the
 // step, so after each use the arrow stayed on the fletching spot instead of going back to the woodpiles. An untied

@@ -5550,5 +5550,17 @@
 			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template, creature or npc_vendor row for 222408" }
 		],
 		"note": "The Shadowtooth Emissary is not in Forever: only QuestieDB places this vendor, at the Emerald Sanctuary in Felwood, and \"sell before heading out\" sent a Horde player to an empty spot there (#5418). No place and no vendor role, so nothing sends players to it."
+	},
+	"267304": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 8 Horde Skyborne and 8 Alliance Skyborne talked to it for Your First Riding Galestrider (96996, line 1) at Genn Fairweather's stables"
+			}
+		],
+		"note": "Empyrean Galestrider, one of the Galestriders on show at Genn Fairweather's stables in Valanaar, is there for every Skyborne, Horde and Alliance; the merged data had it as an Alliance NPC, so a guide for both sides could not send a Horde Skyborne to it."
 	}
 }

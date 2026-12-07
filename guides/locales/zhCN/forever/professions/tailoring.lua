@@ -375,7 +375,7 @@ return {
 	-- {item:14504} Pattern: Runecloth Shoulders
 	["Buy {item:14504} at the Auction House"] = "",
 	["A world drop: with it, the shoulders reach 300."] = "",
-	["None listed, or too dear"] = "",
+	["None listed, or too dear"] = "拍卖行没货或太贵",
 
 	-- Step 87: Buy Pattern: Wizardweave Turban at the Auction House
 	-- {item:14505} Pattern: Wizardweave Turban
