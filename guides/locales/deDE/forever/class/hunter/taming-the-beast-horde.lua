@@ -100,7 +100,7 @@ return {
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
 	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "",
 	-- {item:267272} Taming Rod
-	["Use the {item:267272} on a living crawler"] = "",
+	["Use the {item:267272} on a living crawler"] = "Benutze {item:267272} an einem lebenden Kriecher",
 	-- {npc:254588} Windsong Crawler
 	["Tame {npc:254588}"] = "Zähme {npc:254588}",
 
