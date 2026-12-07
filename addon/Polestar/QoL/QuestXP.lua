@@ -167,15 +167,21 @@ end
 -- counts. A click flips one and opens the menu again, so several can be
 -- flipped in a row. Polestar's own menu (Widgets.ShowMenu), never the game's
 -- dropdown, and nothing on the bar but a hooked script: no secure frame is
--- touched, in combat or out.
+-- touched, in combat or out. A counted row: its name in the text colour and
+-- its XP in the bar's sage; a left-out one all in textDim, hovered or not,
+-- its tick slot empty (the menu keeps the slot on every row).
+local SAGE_HEX = format("%02x%02x%02x", math.floor(SAGE_R * 255 + 0.5), math.floor(SAGE_G * 255 + 0.5), math.floor(SAGE_B * 255 + 0.5))
 function QuestXP.MenuItems()
 	local off, items = leftOut(), {}
 	items[1] = { heading = true, text = L["Quests that count on the XP bar"] }
 	for _, id in ipairs(ready) do
 		local q = id
+		local title, xp = C.GetQuestTitle(q) or format("#%d", q), rewards[q] or 0
+		local out = off[q] == true
 		items[#items + 1] = {
-			text = format("%s  |cff9a9a9a+%d|r", C.GetQuestTitle(q) or format("#%d", q), rewards[q] or 0),
-			checked = not off[q],
+			text = out and format("%s  +%d", title, xp) or format("%s  |cff%s+%d|r", title, SAGE_HEX, xp),
+			checked = not out,
+			color = out and "textDim" or nil,
 			onClick = function() QuestXP.SetCounted(q, off[q] == true) end,
 		}
 	end

@@ -293,15 +293,19 @@ local rows = {}
 for _, it in ipairs(P.MenuItems()) do rows[#rows + 1] = (it.heading and "#" or (it.checked and "x " or "- ")) .. it.text end
 emit({ left = left, opened = #seen, owner = seen[1] == bar, rows = rows })
 P.MenuItems()[2].onClick()
-emit({ total = P.total, count = P.count, left = P.left, off = PolestarCharDB.questXPOff[11] == true, reopened = #seen, shown = P.frame:IsShown() })
+local row = P.MenuItems()[2]
+emit({ total = P.total, count = P.count, left = P.left, off = PolestarCharDB.questXPOff[11] == true, reopened = #seen, shown = P.frame:IsShown(),
+	row = { text = row.text, checked = row.checked, color = row.color } })
 stub.RunScript(bar, "OnEnter")
 emit(GameTooltip.lines)
 P.MenuItems()[2].onClick()
 emit({ total = P.total, count = P.count, left = P.left, off = PolestarCharDB.questXPOff[11] == nil })
 `);
 	assert.deepEqual(menu, { left: 0, opened: 1, owner: true,
-		rows: ['#Quests that count on the XP bar', 'x Quest 11  |cff9a9a9a+250|r', 'x Quest 14  |cff9a9a9a+100|r'] });
-	assert.deepEqual(after, { total: 100, count: 1, left: 1, off: true, reopened: 2, shown: true });
+		rows: ['#Quests that count on the XP bar', 'x Quest 11  |cff5b9550+250|r', 'x Quest 14  |cff5b9550+100|r'] });
+	// A left-out row reads apart at a glance: all in textDim, no tick (its slot stays).
+	assert.deepEqual(after, { total: 100, count: 1, left: 1, off: true, reopened: 2, shown: true,
+		row: { text: 'Quest 11  +250', checked: false, color: 'textDim' } });
 	assert.ok(tip.some((line) => line.includes('Completed quests') && line.includes('1')), tip.join('\n'));
 	assert.ok(tip.some((line) => line.includes('+100')), tip.join('\n'));
 	assert.ok(tip.includes('1 left out'), tip.join('\n'));
