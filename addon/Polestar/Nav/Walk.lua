@@ -2434,6 +2434,20 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 			if #pick > MEASURE_MAX then pick[#pick], far[#far] = nil, nil end
 		end
 	end
+	-- The player's own walk is always measured when in reach: with 16 nearer places (flight masters, docks, crossing
+	-- ends) it dropped out, and the planner priced it by its straight line, up a cliff no walk climbs. It takes the
+	-- farthest place's slot, so the batch searches no more places than before.
+	for _, p in ipairs(places) do
+		if p.start then
+			local dx, dy = p.wx - x, p.wy - y
+			local d, kept = dx * dx + dy * dy, false
+			for _, q in ipairs(pick) do
+				if q == p then kept = true end
+			end
+			if d <= reach and not kept then pick[#pick], far[#far] = p, d end
+			break
+		end
+	end
 	local chosen = MEASURE_CHOSEN * MEASURE_CHOSEN
 	for _, p in ipairs(places) do
 		if p.chosen and not p.start then
