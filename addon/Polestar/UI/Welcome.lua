@@ -3405,8 +3405,16 @@ function WEL.Page()
 	return current, F.psAt, F.psCount, title
 end
 
+-- Due and still unseen: open. Seen meanwhile (shown on request, or marked
+-- by another window): nothing is due any more, and the windows that waited
+-- for it go on (WELCOME_CLOSED), as Busy no longer holds them.
 function try()
-	if pending == "asked" or (pending and not seen()) then open(pending, true) end
+	if pending == "asked" or (pending and not seen()) then
+		open(pending, true)
+	elseif pending then
+		pending = nil
+		ns.Fire("WELCOME_CLOSED")
+	end
 end
 
 -- Hidden to make way for another window or a fight, not closed: it comes

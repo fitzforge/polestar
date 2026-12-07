@@ -156,11 +156,11 @@ step Scrimshank's gear
   collect 8593 quest 10.1 @56.0,71.2
 
 step OOX-17/TN
-  when onquest 351
+  when onquest 351,648
   tip Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to Steamwheedle Port; its reward waits with Oglethorpe in Booty Bay.
-  turnin 351 optional                   -- Homing Robot OOX-17/TN
-  accept 648 optional
-  complete 648 optional
+  turnin 351                            -- Homing Robot OOX-17/TN
+  accept 648
+  complete 648
 
 step Gadgetzan
   hearth "Gadgetzan"
