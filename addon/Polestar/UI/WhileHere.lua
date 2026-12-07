@@ -3,8 +3,7 @@
 -- the step, in every mode and style (UI/GuideFrame.lua, GF.FillHere;
 -- Core/Engine.lua, Engine.GetWhileHereList). While the window is
 -- hidden, a new line comes as this one small card near the top of
--- the screen instead (with behavior.whileHereToast on; off, only the panel
--- lists it): the accent edge and the verb's glyph, "While you're
+-- the screen instead: the accent edge and the verb's glyph, "While you're
 -- here" in the accent, then what to do and how far. In the house look it
 -- wears the alerts' anatomy instead (Nav/Alerts.lua's banner): the night
 -- band, the glyph in a ring, "While you're here · 15 yd" over what to do,
@@ -26,8 +25,7 @@
 -- -12 dB. Regenerate it with tools/sounds/while-here-chime.py.
 --
 -- It has no look of its own: it wears the theme and the shared toast style
--- (UI/Toasts.lua, `shared`), the house look's band included. Whether it shows
--- (behavior.whileHereToast), how long it stays (toasts.whilehere.seconds, both on
+-- (UI/Toasts.lua, `shared`), the house look's band included. How long it stays (toasts.whilehere.seconds, on
 -- the Guide page's Dynamic Questing section) and its place
 -- (toasts.whilehere.point, the movers) are the player's; it lines up with the
 -- other alerts while they stack.
@@ -306,8 +304,7 @@ ns.On("WHILE_HERE_CHANGED", function()
 	if not ns.IsLoggedIn() then return end
 	T.Chime()
 	-- Hidden or paused, Polestar keeps no toast for later: the window's panel lists the line when it is back.
-	-- Nor with the toast turned off (behavior.whileHereToast).
-	if not ns.Get("behavior.whileHereToast") or windowShows() or ns.Hidden() or ns.PauseHides("nagging") then return end
+	if windowShows() or ns.Hidden() or ns.PauseHides("nagging") then return end
 	shownKey = new.appeared
 	T.Show(new)
 end)
@@ -329,16 +326,8 @@ ns.On("POLESTAR_PAUSED", function()
 end)
 
 -- Moved from elsewhere (reset, the movers): the toast on screen follows.
--- Turned off: the toast on screen goes.
 ns.On("SETTING_CHANGED", function(path)
-	if not (f and f:IsShown()) then return end
-	if (path == "behavior.whileHereToast" or path == "behavior" or path == "") and not ns.Get("behavior.whileHereToast") then
-		token = token + 1
-		shownKey = nil
-		f:Hide()
-		return
-	end
-	if path == "toasts.whilehere.point" or path == "toasts" or path == "" then place() end
+	if (path == "toasts.whilehere.point" or path == "toasts" or path == "") and f and f:IsShown() then place() end
 end)
 
 -- Another look while it shows: laid out again in that one.

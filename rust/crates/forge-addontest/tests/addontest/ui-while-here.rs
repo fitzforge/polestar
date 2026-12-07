@@ -374,30 +374,6 @@ fn with_the_window_hidden_one_small_toast_says_it_once() {
 	assert_eq!(out[2], json!({ "again": said, "after": false, "engine": true }));
 }
 
-// "Toast for a new suggestion" off (behavior.whileHereToast): with the window hidden no toast comes, and the line is
-// still the Engine's (the window's panel lists it once the window is back); turned off while a toast shows, it goes.
-#[test]
-fn with_the_toast_turned_off_no_toast_comes_and_one_on_screen_goes() {
-	let off = run(
-		r#"Polestar.Set("ui.shown", false); Polestar.Set("behavior.whileHereToast", false)"#,
-		r#"
-		w.moveTo(1429, 47.6, 37.6); stub.advance(1.1)
-		emit({ toast = toast(), line = E.GetWhileHere() ~= nil })
-	"#,
-	);
-	assert_eq!(off[0], json!({ "toast": false, "line": true }));
-	let going = run(
-		r#"Polestar.Set("ui.shown", false)"#,
-		r#"
-		w.moveTo(1429, 47.6, 37.6); stub.advance(1.1)
-		local before = toast() ~= false
-		Polestar.Set("behavior.whileHereToast", false); stub.advance(0.1)
-		emit({ before = before, after = toast() })
-	"#,
-	);
-	assert_eq!(going[0], json!({ "before": true, "after": false }));
-}
-
 // Fitz, 0.3.5: in the compact window the panel did not show at all. It shows in every mode and style of the window,
 // normal and compact, standard and transparent, growing down, growing up and with the bars at the bottom: two
 // suggestions are two visible rows with their text, distance and close button, inside the window; compact drops
