@@ -6,10 +6,14 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-function command(name) {
-	const file = path.join(__dirname, '..', '..', 'tools', 'commands', `${name}.js`);
-	if (!fs.existsSync(file)) return [null, `tools/commands/${name}.js is not in this checkout (sparse?) - this test drives that command`];
+function tool(rel) {
+	const file = path.join(__dirname, '..', '..', 'tools', rel);
+	if (!fs.existsSync(file)) return [null, `tools/${rel} is not in this checkout (sparse?) - this test drives it`];
 	return [require(file), false];
 }
 
-module.exports = { command };
+function command(name) {
+	return tool(`commands/${name}.js`);
+}
+
+module.exports = { command, tool };

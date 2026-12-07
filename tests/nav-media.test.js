@@ -6,7 +6,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const media = require('../tools/media/nav');
+const { command, tool } = require('./helpers/commands');
+const [media, skipMedia] = tool('media/nav.js');
 const { ROOT, runAddon } = require('./helpers/lua');
 const { tmpdir } = require('./helpers/tmp');
 
@@ -29,7 +30,7 @@ function tmpRoot() {
 	return tmpdir('polestar-nav-media-');
 }
 
-test('generate() writes uncompressed 32-bit power-of-two TGAs into Media/Nav', () => {
+test('generate() writes uncompressed 32-bit power-of-two TGAs into Media/Nav', { skip: skipMedia }, () => {
 	const root = tmpRoot();
 	try {
 		const files = media.generate(root);
@@ -52,7 +53,7 @@ test('generate() writes uncompressed 32-bit power-of-two TGAs into Media/Nav', (
 	}
 });
 
-test('the 3D sheets: one lit frame per heading, neutral grey, clean margins, matching spec sheet', () => {
+test('the 3D sheets: one lit frame per heading, neutral grey, clean margins, matching spec sheet', { skip: skipMedia }, () => {
 	const root = tmpRoot();
 	try {
 		media.generate(root);
@@ -120,7 +121,7 @@ test('the 3D sheets: one lit frame per heading, neutral grey, clean margins, mat
 	}
 });
 
-test('the arrow points up, centred, and stays inside the rotation circle', () => {
+test('the arrow points up, centred, and stays inside the rotation circle', { skip: skipMedia }, () => {
 	const root = tmpRoot();
 	try {
 		media.generate(root);
@@ -139,7 +140,7 @@ test('the arrow points up, centred, and stays inside the rotation circle', () =>
 	}
 });
 
-test('every texture the Nav UI puts on screen is shipped in the addon', () => {
+test('every texture the Nav UI puts on screen is shipped in the addon', { skip: skipMedia }, () => {
 	const [used] = runAddon({
 		stubs: ['stub_nav.lua'],
 		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }],
