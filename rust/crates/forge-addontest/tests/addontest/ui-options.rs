@@ -712,7 +712,7 @@ fn the_sidebar_page_list_never_reaches_the_version_line_it_scrolls_the_selected_
 			for _, b in ipairs(F.navButtons) do
 				if b:IsShown() then
 					if b:GetParent() ~= sf.Child then clipped = false end
-					if b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
+					if rawget(b, "Bar") and b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
 				end
 			end
 			return { floor = floor, foot = math.min(statusTop, chipTop), overflow = content > view, clipped = clipped,
@@ -2518,7 +2518,7 @@ fn new_settings_put_a_ring_on_their_row_and_one_on_their_page_until_opened_gone_
 		end
 		local function mark()
 			local b = navRow("Fake pins")
-			if not b.Changed:IsShown() then return false end
+			if not (rawget(b, "Changed") and b.Changed:IsShown()) then return false end
 			return tostring(b.Changed:GetTexture()):match("ring$") and "ring" or "dot"
 		end
 		local before = mark()
@@ -2559,7 +2559,7 @@ fn a_page_s_changed_dot_shows_a_setting_off_its_default_under_a_section_that_is_
 		r#"
 		local function dot()
 			for _, b in ipairs(PolestarOptions.navButtons) do
-				if b:IsShown() and b.Label:GetText() == "Fake pins" then return b.Changed:IsShown() end
+				if b:IsShown() and b.Label:GetText() == "Fake pins" then return rawget(b, "Changed") ~= nil and b.Changed:IsShown() end
 			end
 			return "no row"
 		end

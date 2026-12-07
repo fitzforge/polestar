@@ -822,7 +822,7 @@ finish(7001, 5)
 local function nav()
 	local items = {}
 	for _, b in ipairs(PolestarPicker.navButtons) do
-		if b:IsShown() then items[#items + 1] = { b.psKey, b.Count:IsShown() and b.Count:GetText() or "" } end
+		if b:IsShown() then items[#items + 1] = { b.psKey, rawget(b, "Count") and b.Count:IsShown() and b.Count:GetText() or "" } end
 	end
 	return items
 end

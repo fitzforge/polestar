@@ -494,6 +494,9 @@ local BUILTIN = {
 			children = {
 				H({ kind = "toggle", key = "nav.teleports", label = L["Class teleports"], help = L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."],
 					search = "teleport, portal, mage, druid, moonglade, shaman, astral recall" }),
+				-- Nav/LiminalScroll.lua and UI/LiminalCard.lua (#4341).
+				H({ kind = "toggle", key = "nav.liminalScroll", label = L["Liminal Passage tips"], help = L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."],
+					search = "liminal passage, scroll, mage, teleport, party, inn, auction house, travel" }),
 				-- 0.3.7's detour captions in the journey (Nav/Journey.lua).
 				H({ kind = "toggle", key = "nav.detourCaption", label = L["Detour captions"], help = L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."],
 					search = "detour, enemy town, hostile town, avoid, go round, journey" }),
@@ -581,6 +584,8 @@ for _, list in ipairs({
 	declare(QOL, "qualityoflife", "qol-toggles", 50, L["Small conveniences: questing, travel, invitations, merchants, bags and trackers."], {
 		-- References to conveniences whose home is Questing: players look for them here (Fitz, 2026-11-05).
 		{ L["Quests"], { L["Faster questing"], L["Rewards, buttons and tracker"] } },
+		-- References to every setting that adds a line to a game tooltip (QoL/Options.lua), each linking home.
+		{ L["Tooltips"], { L["Quests"], L["Items"], L["Mounts"], L["Talents"] } },
 		{ L["Vendors"], { L["Merchants"], L["Restock"], L["Bags"] } },
 		{ L["Travel"], { L["Flights"], L["Death"], L["Hearth and travel"] } },
 		-- What changes as you level: the XP bar's marks, the XP tracker (its switch in its card's header), the
@@ -1672,8 +1677,13 @@ local function rowOf(view, c)
 	-- (f:Focus(key), optional); off them, the lights go out.
 	if not view.psSearch then
 		local function off() O.PreviewFocus(nil) end
-		w:HookScript("OnEnter", function() O.PreviewFocus(c.key) end)
-		w:HookScript("OnLeave", off)
+		if c.kind == "cards" then
+			w.psOnCardEnter = function() O.PreviewFocus(c.key) end
+			w.psOnCardLeave = off
+		else
+			w:HookScript("OnEnter", function() O.PreviewFocus(c.key) end)
+			w:HookScript("OnLeave", off)
+		end
 		for _, x in ipairs(extras or {}) do
 			-- Move stands for the row's own setting.
 			x:HookScript("OnEnter", function(self) O.PreviewFocus(self.psControl and self.psControl.key or c.key) end)
@@ -1684,8 +1694,56 @@ local function rowOf(view, c)
 			cog:HookScript("OnLeave", off)
 		end
 	end
+	-- A sample (c.sample): a game tooltip beside the row while the pointer is on it.
+	if c.sample then
+		w:HookScript("OnEnter", function() O.ShowSample(w, c) end)
+		w:HookScript("OnLeave", function() O.HideSample(w) end)
+	end
 	view.cache[c] = w
 	return w
+end
+
+-- A setting's sample (c.sample() -> { title = { text, r, g, b }, lines =
+-- { { left, right, lr, lg, lb, rr, rg, rb, own = true }, ... } }): a game
+-- tooltip (GameTooltipTemplate, so it wears the game's own tooltip) at the
+-- right of its row, the lines Polestar adds (`own`) muted and "Off" at its
+-- foot while the setting is off, "Preview" while on; drawn again as the
+-- setting changes under the pointer.
+do
+	local shownRow, shownC
+	local function frame()
+		local tip = _G.PolestarSampleTooltip
+		if not tip and CreateFrame then tip = CreateFrame("GameTooltip", "PolestarSampleTooltip", UIParent, "GameTooltipTemplate") end
+		return tip
+	end
+	local function draw(row, c)
+		local tip = frame()
+		local ok, s = pcall(c.sample)
+		if not (tip and ok and type(s) == "table") then return end
+		local on = W.Enabled(row) and ns.Get(c.key) and true or false
+		local mr, mg, mb = Theme.Color("textMuted")
+		tip:SetOwner(row, "ANCHOR_RIGHT")
+		local t = s.title or {}
+		tip:AddLine(t[1] or "", t[2] or 1, t[3] or 1, t[4] or 1)
+		for _, l in ipairs(s.lines or {}) do
+			local lr, lg, lb, rr, rg, rb = l[3] or 1, l[4] or 1, l[5] or 1, l[6] or 1, l[7] or 1, l[8] or 1
+			if l.own and not on then lr, lg, lb, rr, rg, rb = mr, mg, mb, mr, mg, mb end
+			if l[2] then tip:AddDoubleLine(l[1], l[2], lr, lg, lb, rr, rg, rb) else tip:AddLine(l[1], lr, lg, lb, true) end
+		end
+		tip:AddLine(on and L["Preview"] or L["Off"], mr, mg, mb)
+		ns.Theme.TipDots(tip)
+		tip:Show()
+		shownRow, shownC = row, c
+	end
+	function O.ShowSample(row, c) draw(row, c) end
+	function O.HideSample(row)
+		local tip = frame()
+		if tip and (not row or row == shownRow) then tip:Hide() end
+		shownRow, shownC = nil, nil
+	end
+	ns.On("SETTING_CHANGED", function()
+		if shownRow and shownC then draw(shownRow, shownC) end
+	end)
 end
 
 -- The vertical hairline between two halves (pooled per view), on a layer of
@@ -2625,25 +2683,30 @@ local searchView
 local byte, find = string.byte, string.find
 
 -- Folding: ASCII lower case, Latin accents dropped (é -> e, ß -> ss), Cyrillic capitals lowered.
+-- Its table is made at the first fold (a search), not as the window loads.
 local fold
 do
-	local FOLD = {}
+	local FOLD
 	local function span(from, to, out)
 		for b = from, to do FOLD[string.char(195, b)] = out end
 	end
-	span(128, 133, "a"); span(134, 134, "ae"); span(135, 135, "c"); span(136, 139, "e"); span(140, 143, "i")
-	span(144, 144, "d"); span(145, 145, "n"); span(146, 150, "o"); span(152, 152, "o"); span(153, 156, "u")
-	span(157, 157, "y"); span(158, 158, "th"); span(159, 159, "ss")
-	span(160, 165, "a"); span(166, 166, "ae"); span(167, 167, "c"); span(168, 171, "e"); span(172, 175, "i")
-	span(176, 176, "d"); span(177, 177, "n"); span(178, 182, "o"); span(184, 184, "o"); span(185, 188, "u")
-	span(189, 189, "y"); span(190, 190, "th"); span(191, 191, "y")
-	FOLD["\197\146"], FOLD["\197\147"] = "oe", "oe"
-	for b = 144, 159 do FOLD[string.char(208, b)] = string.char(208, b + 32) end -- А-П
-	for b = 160, 175 do FOLD[string.char(208, b)] = string.char(209, b - 32) end -- Р-Я
-	FOLD["\208\129"] = "\209\145" -- Ё
+	local function folds()
+		FOLD = {}
+		span(128, 133, "a"); span(134, 134, "ae"); span(135, 135, "c"); span(136, 139, "e"); span(140, 143, "i")
+		span(144, 144, "d"); span(145, 145, "n"); span(146, 150, "o"); span(152, 152, "o"); span(153, 156, "u")
+		span(157, 157, "y"); span(158, 158, "th"); span(159, 159, "ss")
+		span(160, 165, "a"); span(166, 166, "ae"); span(167, 167, "c"); span(168, 171, "e"); span(172, 175, "i")
+		span(176, 176, "d"); span(177, 177, "n"); span(178, 182, "o"); span(184, 184, "o"); span(185, 188, "u")
+		span(189, 189, "y"); span(190, 190, "th"); span(191, 191, "y")
+		FOLD["\197\146"], FOLD["\197\147"] = "oe", "oe"
+		for b = 144, 159 do FOLD[string.char(208, b)] = string.char(208, b + 32) end -- А-П
+		for b = 160, 175 do FOLD[string.char(208, b)] = string.char(209, b - 32) end -- Р-Я
+		FOLD["\208\129"] = "\209\145" -- Ё
+		return FOLD
+	end
 
 	function fold(s)
-		return (s:lower():gsub("[\195\197\208][\128-\191]", FOLD))
+		return (s:lower():gsub("[\195\197\208][\128-\191]", FOLD or folds()))
 	end
 end
 
@@ -2656,52 +2719,50 @@ local SPELLING = { color = "colour", colors = "colours", gray = "grey", meter = 
 -- show me ..."): they add to a control's score when one of its words is the
 -- same, and are not required. English always (players type it on every
 -- client), and the client's own language's question words (QUESTION, below).
--- A contraction's pieces ("don't": don, t) are filler too.
+-- A contraction's pieces ("don't": don, t) are filler too. Filled at the
+-- first word looked up (a search), not as the window loads: the QUESTION
+-- block below sets its metatable.
 local FILLER = {}
-for w in ([[a an the of to in on at and or for my me i is it how do can turn off enable disable toggle set setting settings
-	option options where want show does did are am be was what why when which who make get change find stop go there way you your
-	we us please would could should will need just this that its from anymore s t m d ll re ve don doesn didn won isn aren
-	cant dont doesnt wont isnt im ive]]):gmatch("%S+") do FILLER[w] = true end
--- Those asking to switch something on or off: a toggle comes before a
--- slider or a choice that matches as well (scoreOf, WEIGHT.SWITCH).
-for w in ("off enable disable toggle stop show"):gmatch("%S+") do FILLER[w] = "switch" end
 
 -- Hint words a player types for a kind of change, and the words settings
 -- use for it: a query word that matches nothing of a control's own tries
 -- the others of its group ("bigger pins" finds Numbered pin size; "see
--- through" finds an opacity). Counted below a word's own match.
-local SYN = {}
-do
-local SYNONYMS = {
-	"bigger big larger large size sizes scale huge tiny smaller small enlarge shrink zoom grow",
-	"colour colours tint hue tone",
-	"transparent transparency opacity alpha seethrough translucent faint fade faded",
-	"font fonts text letters typeface type writing",
-	"move moving position positions drag unlock anchor place placement reposition",
-	"pin pins marker markers icon icons numbered mark marks medallion blip blips",
-	"border borders edge edges frame outline",
-	"background backing ground bg backdrop",
-	"sound sounds audio chime ding noise mute muted quiet silence silent",
-	"hide hidden show shown visible visibility",
-	"animation animations motion animated effects",
-	"arrow pointer compass dart",
-	"line lines route routes path trail dots",
-	"spacing padding gap gaps margin",
-	"toast toasts alert alerts notification notifications popup banner",
-	"thickness thick thicker thin width wider",
-	"glow shine light",
-	"ping pings pinging callout signal",
-}
-for _, group in ipairs(SYNONYMS) do
-	local words = {}
-	for w in group:gmatch("%S+") do words[#words + 1] = w end
-	for _, w in ipairs(words) do
-		local list = SYN[w] or {}
-		for _, o in ipairs(words) do if o ~= w then list[#list + 1] = o end end
-		SYN[w] = list
+-- through" finds an opacity). Counted below a word's own match. Each word's
+-- list is made at the first word looked up (a search), not as the window
+-- loads.
+local SYN = setmetatable({}, { __index = function(syn, key)
+	setmetatable(syn, nil)
+	local SYNONYMS = {
+		"bigger big larger large size sizes scale huge tiny smaller small enlarge shrink zoom grow",
+		"colour colours tint hue tone",
+		"transparent transparency opacity alpha seethrough translucent faint fade faded",
+		"font fonts text letters typeface type writing",
+		"move moving position positions drag unlock anchor place placement reposition",
+		"pin pins marker markers icon icons numbered mark marks medallion blip blips",
+		"border borders edge edges frame outline",
+		"background backing ground bg backdrop",
+		"sound sounds audio chime ding noise mute muted quiet silence silent",
+		"hide hidden show shown visible visibility",
+		"animation animations motion animated effects",
+		"arrow pointer compass dart",
+		"line lines route routes path trail dots",
+		"spacing padding gap gaps margin",
+		"toast toasts alert alerts notification notifications popup banner",
+		"thickness thick thicker thin width wider",
+		"glow shine light",
+		"ping pings pinging callout signal",
+	}
+	for _, group in ipairs(SYNONYMS) do
+		local words = {}
+		for w in group:gmatch("%S+") do words[#words + 1] = w end
+		for _, w in ipairs(words) do
+			local list = syn[w] or {}
+			for _, o in ipairs(words) do if o ~= w then list[#list + 1] = o end end
+			syn[w] = list
+		end
 	end
-end
-end
+	return rawget(syn, key)
+end })
 -- Phrases read as one hint word. First the punctuation a question carries
 -- outside ASCII (¿ ¡ « » quotes, dashes, the ellipsis, CJK ？！，。、：；
 -- and brackets) as spaces, so "¿cómo" is "como" and "箭头？" is "箭头".
@@ -2740,11 +2801,24 @@ do
 			一下 嗎 呢 我 把]] },
 	}
 	local own = QUESTION[GetLocale and GetLocale() or "enUS"]
-	if type(own) == "string" then
-		for w in own:gmatch("%S+") do FILLER[w] = true end
-	elseif own then
+	if type(own) == "table" then
 		for w in own.split:gmatch("%S+") do PHRASES[#PHRASES + 1] = { w, " " } end
+		own = nil
 	end
+	setmetatable(FILLER, { __index = function(filler, key)
+		setmetatable(filler, nil)
+		for w in ([[a an the of to in on at and or for my me i is it how do can turn off enable disable toggle set setting settings
+			option options where want show does did are am be was what why when which who make get change find stop go there way you your
+			we us please would could should will need just this that its from anymore s t m d ll re ve don doesn didn won isn aren
+			cant dont doesnt wont isnt im ive]]):gmatch("%S+") do filler[w] = true end
+		-- Those asking to switch something on or off: a toggle comes before a
+		-- slider or a choice that matches as well (scoreOf, WEIGHT.SWITCH).
+		for w in ("off enable disable toggle stop show"):gmatch("%S+") do filler[w] = "switch" end
+		if own then
+			for w in own:gmatch("%S+") do filler[w] = true end
+		end
+		return rawget(filler, key)
+	end })
 end
 -- On and off words read as the toggle's own word, at the word's own weight:
 -- "hide the arrow" asks for Show arrow, off.
@@ -4890,6 +4964,8 @@ local function build()
 		},
 	})
 	O.frame = win
+	-- Its text: the general size, and its own on top (the header's size button).
+	Theme.TextScope(win, "ui.menuTextSize")
 	O.Dropdown.Attach(win)
 	applySize()
 	UI.Report.SidebarLink(win)

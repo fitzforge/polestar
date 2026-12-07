@@ -239,12 +239,12 @@ step Scrimshank's gear
   collect 8593 quest 10.1 @56.0,71.2  -- Below ground
 
 step OOX-17/TN
-  when onquest 351
+  when onquest 351,648
   tip Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to Steamwheedle Port; its reward waits with Oglethorpe in Booty Bay.
   tip Careful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44.
-  turnin 351 optional                   -- Homing Robot OOX-17/TN
-  accept 648 optional
-  complete 648 optional
+  turnin 351                            -- Homing Robot OOX-17/TN
+  accept 648
+  complete 648
 
 step Tanaris Field Sampling
   tip A sample can fail, so it can take several tries to get eight of each.
