@@ -1152,6 +1152,50 @@ function city.Node(pc, px, py, n)
 	return best
 end
 
+-- A drop the walk's path takes where the player is (a drop join: the Undercity Apothecarium's down to Faranell,
+-- #5491): the path's height on the segments around the follower's cursor (idx - 1 to idx + 1, never a later turn of
+-- the path that runs under the player), within city.ON_PATH yd of the player, when one of those segments falls
+-- more than RISE and steeper than it runs (a drop, not stairs or a ramp); else nil.
+city.ON_PATH = 3
+function city.DropZ(pc, px, py)
+	if pc ~= gc or count < 2 then return nil end
+	local lo, hi = math.max(2, idx - 1), math.min(count, idx + 1)
+	local steep = false
+	local best, bz = city.ON_PATH * city.ON_PATH, nil
+	for k = lo, hi do
+		local za, zb = ptsZ[k - 1], ptsZ[k]
+		if za and zb then
+			local ax, ay = ptsX[k - 1], ptsY[k - 1]
+			local dx, dy = ptsX[k] - ax, ptsY[k] - ay
+			local l2 = dx * dx + dy * dy
+			local fall = za - zb
+			if fall > RISE and fall * fall > l2 then steep = true end
+			local t = l2 > 0 and ((px - ax) * dx + (py - ay) * dy) / l2 or 0
+			if t < 0 then t = 0 elseif t > 1 then t = 1 end
+			local ex, ey = ax + dx * t - px, ay + dy * t - py
+			local d2 = ex * ex + ey * ey
+			if d2 <= best then best, bz = d2, za + (zb - za) * t end
+		end
+	end
+	return steep and bz or nil
+end
+
+-- After such a drop (city.DropZ), where the path runs more than RISE under the followed floor: the read surface
+-- nearest the path's height within RISE of it (and no deeper than the follow's DROP, 60), else nil. The follow alone
+-- kept the floor above for some 6 yd after the landing, while the overhang's surface was still read over the player
+-- and nearer the floor followed than the landing.
+function city.Drop(pc, px, py, n)
+	local pz = floorZ and city.DropZ(pc, px, py)
+	if not (pz and pz < floorZ - RISE) then return nil end
+	local best, gap = nil, RISE
+	for i = 1, n do
+		local z = surf[i]
+		local d = abs(z - pz)
+		if d <= gap and z >= floorZ - 60 then best, gap = z, d end
+	end
+	return best
+end
+
 local function track(P, pc, px, py)
 	local now = GetTime()
 	aimAt = now
@@ -1231,7 +1275,7 @@ local function track(P, pc, px, py)
 		if z ~= nil and abs(z - floorZ) > ZTOL then
 			floorZ, onX, onY = z, px, py
 		else
-			local f = city.Node(pc, px, py, n) or city.Talk(pc, px, py, n) or follow(n, bridgeDeck(pc, px, py))
+			local f = city.Node(pc, px, py, n) or city.Talk(pc, px, py, n) or city.Drop(pc, px, py, n) or follow(n, bridgeDeck(pc, px, py))
 			if f ~= nil then
 				floorZ, onX, onY = f, px, py
 			else

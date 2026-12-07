@@ -49,8 +49,8 @@
 			"arrived": true
 		},
 		"b-uc-norman-zinge": {
-			"right": 217,
-			"wrong": 8,
+			"right": 221,
+			"wrong": 4,
 			"arrived": true
 		},
 		"b-uc-zinge-norman": {
@@ -152,8 +152,8 @@
 			"arrived": false
 		},
 		"uc-zinge-4721": {
-			"right": 83,
-			"wrong": 8,
+			"right": 87,
+			"wrong": 4,
 			"arrived": true
 		},
 		"feathermoon-ginro-4400": {
