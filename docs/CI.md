@@ -218,7 +218,11 @@ figures move by 5 KiB at most.
 Between the 0.4.4 and 0.4.5 freezes the core at login's budget went from
 16,728 to 16,792 KiB (+64; Fitz's OK, 7 Dec 2026): next 9813554ac7 read
 16,728 on the runner, over nothing but its own budget, after the PRs merged
-that day used up its last room. The 0.4.5 freeze sets it anew.
+that day used up its last room. The 0.4.5 freeze sets it anew. Fitz's OK,
+8 Dec: #5552 Sounds section, +7 KiB peak: the runner read the settings'
+peak at 6,066 against 6,059, and its budget went to 6,070 (+11). With
+#5104's raise (Group Finder page, 6,059 to 6,155, +96), whichever of the two
+lands second sums both: 6,059 + 96 + 11 = 6,166.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,

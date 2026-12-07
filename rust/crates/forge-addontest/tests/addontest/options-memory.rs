@@ -37,7 +37,8 @@ const LOGIN_BASE: f64 = 11003.0;
 const LOGIN: f64 = 16792.0;
 const LOADED: f64 = 2815.0;
 const OPENED: f64 = 4646.0;
-const PEAK: f64 = 6059.0;
+/// The settings' peak +11 KiB (6,059 to 6,070), Fitz's OK, 8 Dec: #5552 Sounds section (the runner read 6,066).
+const PEAK: f64 = 6070.0;
 
 fn n(v: &Value) -> f64 {
 	v.as_f64().unwrap_or_else(|| panic!("not a number: {v}"))
