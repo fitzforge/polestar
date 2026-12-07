@@ -271,8 +271,6 @@ fn docked_with_the_window_hidden_the_set_floats_and_docks_again_when_it_shows() 
 fn docked_every_shown_button_lies_inside_the_strip_and_off_again_each_is_back_on_its_own_point() {
 	let out = run(r#"
 		kobolds()
-		for _, b in ipairs({ B.item, B.hearth, B.bag }) do b:Show() end
-		stub.runTimers()
 		local function points()
 			local out = { holder = { B.Holder():GetPoint(1) } }
 			for _, k in ipairs({ "target", "item", "hearth", "bag" }) do out[k] = { B[k]:GetPoint(1) } end
@@ -281,6 +279,9 @@ fn docked_every_shown_button_lies_inside_the_strip_and_off_again_each_is_back_on
 		end
 		local before, h0 = points(), F:GetHeight()
 		Polestar.Set("qol.buttonDock", true)
+		stub.runTimers()
+		-- Up only once docked (a refresh before would hide them again: no quest item, no bag to clear).
+		for _, b in ipairs({ B.item, B.hearth, B.bag }) do b:Show() end
 		stub.runTimers()
 		local strip = F:GetHeight() - h0
 		local _, _, _, hx, hy = B.Holder():GetPoint(1)
