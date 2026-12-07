@@ -13,464 +13,464 @@ return {
 
 	-- Step 2: Buy 28 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 28 {item:2320}"] = "",
+	["Buy 28 {item:2320}"] = "Kaufe 28 {item:2320}",
 	-- plural, as words: Linen Belts = {item:7026} Linen Belt
-	["For 28 Linen Belts."] = "",
+	["For 28 Linen Belts."] = "Für 28 Leinengürtel.",
 
 	-- Step 3: Get 60 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 60 {item:2589}"] = "",
-	["For 30 Bolts of Linen Cloth."] = "",
+	["Get 60 {item:2589}"] = "Besorge 60 {item:2589}",
+	["For 30 Bolts of Linen Cloth."] = "Für 30 Rollen Leinenstoff.",
 
 	-- Step 4: Craft 30 Bolts of Linen Cloth · keep them for the belts
-	["Craft 30 Bolts of Linen Cloth · keep them for the belts"] = "",
+	["Craft 30 Bolts of Linen Cloth · keep them for the belts"] = "Stelle 30 Leinenballen her · behalte sie für die Gürtel",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 30."] = "",
+	["They take {skill:197} to about 30."] = "Sie bringen {skill:197} auf etwa 30.",
 
 	-- Step 5: Learn Linen Belt
 	-- {spell:8776} Linen Belt
-	["Learn {spell:8776}"] = "",
+	["Learn {spell:8776}"] = "Lerne {spell:8776}",
 
 	-- Step 6: Craft 28 Linen Belts until 55
 	-- plural, as words: Linen Belts = {item:7026} Linen Belt
-	["Craft 28 Linen Belts until 55"] = "",
+	["Craft 28 Linen Belts until 55"] = "Stelle 28 Leinengürtel her, bis 55",
 
 	-- Step 7: Buy 82 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 82 {item:2321}"] = "",
-	["For the crafts to 140."] = "",
+	["Buy 82 {item:2321}"] = "Kaufe 82 {item:2321}",
+	["For the crafts to 140."] = "Für die Herstellungen bis 140.",
 
 	-- Step 8: Buy 10 Blue Dye
 	-- {item:6260} Blue Dye
-	["Buy 10 {item:6260}"] = "",
+	["Buy 10 {item:6260}"] = "Kaufe 10 {item:6260}",
 	-- plural, as words: Azure Silk Hoods = {item:7048} Azure Silk Hood
-	["For 5 Azure Silk Hoods."] = "",
+	["For 5 Azure Silk Hoods."] = "Für 5 himmelblaue Seidenhauben.",
 
 	-- Step 9: Get 111 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 111 {item:2592}"] = "",
-	["For 37 Bolts of Woolen Cloth."] = "",
+	["Get 111 {item:2592}"] = "Besorge 111 {item:2592}",
+	["For 37 Bolts of Woolen Cloth."] = "Für 37 Wollstoffrollen.",
 
 	-- Step 10: Train Journeyman Tailoring
 	-- {skill:197} Tailoring
-	["Train Journeyman {skill:197}"] = "",
+	["Train Journeyman {skill:197}"] = "Ausbildung zum Gesellen: {skill:197}",
 
 	-- Step 11: Learn Bolt of Woolen Cloth
 	-- {spell:2964} Bolt of Woolen Cloth
-	["Learn {spell:2964}"] = "",
+	["Learn {spell:2964}"] = "Lerne {spell:2964}",
 
 	-- Step 12: Learn Woolen Cape
 	-- {spell:2402} Woolen Cape
-	["Learn {spell:2402}"] = "",
-	["For 80-95: taught now, saving a trip."] = "",
+	["Learn {spell:2402}"] = "Lerne {spell:2402}",
+	["For 80-95: taught now, saving a trip."] = "Für 80-95: jetzt lernen, das erspart einen Weg.",
 
 	-- Step 13: Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
-	["Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders"] = "",
-	["No points past 75 until Journeyman."] = "",
+	["Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders"] = "Stelle 37 Wollballen her · behalte sie für die Umhänge und Schultern",
+	["No points past 75 until Journeyman."] = "Ab 75 gibt es keine Punkte mehr, bis du Geselle wirst.",
 
 	-- Step 14: Learn Woolen Cape
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "Du lernst das schon früher im Guide bei 55.",
 
 	-- Step 15: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
-	["Craft 22 Woolen Capes until 95"] = "",
-	["These carry on from wherever the bolts left you."] = "",
+	["Craft 22 Woolen Capes until 95"] = "Stelle 22 Wollumhänge her, bis 95",
+	["These carry on from wherever the bolts left you."] = "Diese machen dort weiter, wo die Ballen aufgehört haben.",
 
 	-- Step 16: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
-	["Learn {spell:3848}"] = "",
+	["Learn {spell:3848}"] = "Lerne {spell:3848}",
 
 	-- Step 17: Craft 5 Double-stitched Woolen Shoulders until 100
 	-- {spell:3848} Double-stitched Woolen Shoulders
-	["Craft 5 {spell:3848} until 100"] = "",
+	["Craft 5 {spell:3848} until 100"] = "Stelle 5 {spell:3848} her, bis 100",
 
 	-- Step 18: Get 220 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 220 {item:4306}"] = "",
-	["For 55 Bolts of Silk Cloth."] = "",
+	["Get 220 {item:4306}"] = "Besorge 220 {item:4306}",
+	["For 55 Bolts of Silk Cloth."] = "Für 55 Seidenballen.",
 
 	-- Step 19: Learn Bolt of Silk Cloth
 	-- {spell:3839} Bolt of Silk Cloth
-	["Learn {spell:3839}"] = "",
+	["Learn {spell:3839}"] = "Lerne {spell:3839}",
 
 	-- Step 20: Craft 55 Bolts of Silk Cloth · keep them for the hoods and packs
-	["Craft 55 Bolts of Silk Cloth · keep them for the hoods and packs"] = "",
+	["Craft 55 Bolts of Silk Cloth · keep them for the hoods and packs"] = "Stelle 55 Seidenstoffrollen her · behalte sie für die Kapuzen und Beutel",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 120."] = "",
+	["They take {skill:197} to about 120."] = "Sie bringen {skill:197} auf etwa 120.",
 
 	-- Step 21: Learn Azure Silk Hood
 	-- {spell:8760} Azure Silk Hood
-	["Learn {spell:8760}"] = "",
+	["Learn {spell:8760}"] = "Lerne {spell:8760}",
 
 	-- Step 22: Craft 5 Azure Silk Hoods until 125
 	-- plural, as words: Azure Silk Hoods = {item:7048} Azure Silk Hood
-	["Craft 5 Azure Silk Hoods until 125"] = "",
+	["Craft 5 Azure Silk Hoods until 125"] = "Stelle 5 Azurblaue Seidenkapuzen her, bis 125",
 
 	-- Step 23: Get 30 Heavy Leather
 	-- {item:4234} Heavy Leather
-	["Get 30 {item:4234}"] = "",
+	["Get 30 {item:4234}"] = "Besorge 30 {item:4234}",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
-	["For 15 Small Silk Packs."] = "",
+	["For 15 Small Silk Packs."] = "Für 15 kleine Seidenbeutel.",
 
 	-- Step 24: Learn Small Silk Pack
 	-- {spell:3813} Small Silk Pack
-	["Learn {spell:3813}"] = "",
+	["Learn {spell:3813}"] = "Lerne {spell:3813}",
 
 	-- Step 25: Craft 15 Small Silk Packs until 140
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
-	["Craft 15 Small Silk Packs until 140"] = "",
+	["Craft 15 Small Silk Packs until 140"] = "Stelle 15 Kleine Seidenpacks her, bis 140",
 
 	-- Step 26: Buy 40 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 40 {item:2321}"] = "",
+	["Buy 40 {item:2321}"] = "Kaufe 40 {item:2321}",
 	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
-	["For 20 Crimson Silk Vests."] = "",
+	["For 20 Crimson Silk Vests."] = "Für 20 scharlachrote Seidenwesten.",
 
 	-- Step 27: Buy 74 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 74 {item:2604}"] = "",
-	["For the crafts to 200."] = "",
+	["Buy 74 {item:2604}"] = "Kaufe 74 {item:2604}",
+	["For the crafts to 200."] = "Für die Herstellungen bis 200.",
 
 	-- Step 28: Buy 100 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 100 {item:4291}"] = "",
+	["Buy 100 {item:4291}"] = "Kaufe 100 {item:4291}",
 
 	-- Step 29: Get 115 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 115 {item:4338}"] = "",
-	["For 23 Bolts of Mageweave."] = "",
+	["Get 115 {item:4338}"] = "Besorge 115 {item:4338}",
+	["For 23 Bolts of Mageweave."] = "Für 23 Magierstoffballen.",
 
 	-- Step 30: Train Expert Tailoring
 	-- {skill:197} Tailoring
-	["Train Expert {skill:197}"] = "",
+	["Train Expert {skill:197}"] = "Ausbildung zum Experten: {skill:197}",
 
 	-- Step 31: Learn Bolt of Mageweave
 	-- {spell:3865} Bolt of Mageweave
-	["Learn {spell:3865}"] = "",
+	["Learn {spell:3865}"] = "Lerne {spell:3865}",
 
 	-- Step 32: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
-	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "",
+	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "Stelle 23 Rollen Magiergewebe her · behalte sie für die Beinlinge bei 185",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "",
+	["They take {skill:197} to about 150."] = "Sie bringen {skill:197} auf etwa 150.",
 
 	-- Step 33: Get 320 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 320 {item:4306}"] = "",
-	["For 80 Bolts of Silk Cloth."] = "",
+	["Get 320 {item:4306}"] = "Besorge 320 {item:4306}",
+	["For 80 Bolts of Silk Cloth."] = "Für 80 Seidenstoffrollen.",
 
 	-- Step 34: Learn Bolt of Silk Cloth
-	["Taught at 100, earlier in the guide."] = "",
+	["Taught at 100, earlier in the guide."] = "Du lernst das schon früher im Guide bei 100.",
 
 	-- Step 35: Craft 80 Bolts of Silk Cloth
-	["Craft 80 Bolts of Silk Cloth"] = "",
-	["Parts for the vests; no skill points from these."] = "",
+	["Craft 80 Bolts of Silk Cloth"] = "Stelle 80 Seidenballen her",
+	["Parts for the vests; no skill points from these."] = "Teile für die Westen; diese geben keine Punkte.",
 
 	-- Step 36: Learn Crimson Silk Vest
 	-- {spell:8791} Crimson Silk Vest
-	["Learn {spell:8791}"] = "",
+	["Learn {spell:8791}"] = "Lerne {spell:8791}",
 
 	-- Step 37: Craft 20 Crimson Silk Vests until 170
 	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
-	["Craft 20 Crimson Silk Vests until 170"] = "",
+	["Craft 20 Crimson Silk Vests until 170"] = "Stelle 20 scharlachrote Seidenwesten her, bis 170",
 
 	-- Step 38: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 272 {item:4306}"] = "",
-	["For 68 Bolts of Silk Cloth."] = "",
+	["Get 272 {item:4306}"] = "Besorge 272 {item:4306}",
+	["For 68 Bolts of Silk Cloth."] = "Für 68 Seidenballen.",
 
 	-- Step 40: Craft 68 Bolts of Silk Cloth
-	["Craft 68 Bolts of Silk Cloth"] = "",
-	["Parts for the pantaloons; no skill points from these."] = "",
+	["Craft 68 Bolts of Silk Cloth"] = "Stelle 68 Seidenstoffrollen her",
+	["Parts for the pantaloons; no skill points from these."] = "Teile für die Pantalons; diese geben keine Punkte.",
 
 	-- Step 41: Learn Crimson Silk Pantaloons
 	-- {spell:8799} Crimson Silk Pantaloons
-	["Learn {spell:8799}"] = "",
+	["Learn {spell:8799}"] = "Lerne {spell:8799}",
 
 	-- Step 42: Learn Black Mageweave Leggings
 	-- {spell:12049} Black Mageweave Leggings
-	["Learn {spell:12049}"] = "",
-	["For 185-200: taught now, saving a trip."] = "",
+	["Learn {spell:12049}"] = "Lerne {spell:12049}",
+	["For 185-200: taught now, saving a trip."] = "Für 185–200: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 43: Craft 17 Crimson Silk Pantaloons until 185
 	-- {item:7062} Crimson Silk Pantaloons
-	["Craft 17 {item:7062} until 185"] = "",
+	["Craft 17 {item:7062} until 185"] = "Stelle 17 {item:7062} her, bis 185",
 
 	-- Step 44: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 105 {item:4338}"] = "",
-	["For 21 Bolts of Mageweave."] = "",
+	["Get 105 {item:4338}"] = "Besorge 105 {item:4338}",
+	["For 21 Bolts of Mageweave."] = "Für 21 Magiestoffballen.",
 
 	-- Step 45: Learn Bolt of Mageweave
-	["Taught at 140, earlier in the guide."] = "",
+	["Taught at 140, earlier in the guide."] = "Du lernst das schon früher im Guide bei 140.",
 
 	-- Step 46: Craft 21 Bolts of Mageweave
-	["Craft 21 Bolts of Mageweave"] = "",
-	["Parts for the leggings; no skill points from these."] = "",
+	["Craft 21 Bolts of Mageweave"] = "Stelle 21 Rollen Magiergewebe her",
+	["Parts for the leggings; no skill points from these."] = "Teile für die Beinlinge; diese geben keine Punkte.",
 
 	-- Step 47: Learn Black Mageweave Leggings
-	["Taught at 170, earlier in the guide."] = "",
+	["Taught at 170, earlier in the guide."] = "Du lernst das schon früher im Guide bei 170.",
 
 	-- Step 48: Craft 22 Black Mageweave Leggings until 200
 	-- {item:9999} Black Mageweave Leggings
-	["Craft 22 {item:9999} until 200"] = "",
-	["Yellow all the way: short of 200? A few more do it."] = "",
+	["Craft 22 {item:9999} until 200"] = "Stelle 22 {item:9999} her, bis 200",
+	["Yellow all the way: short of 200? A few more do it."] = "Gelb durchgehend: Reicht es nicht bis 200? Ein paar mehr genügen.",
 
 	-- Step 49: Buy 44 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Buy 44 {item:8343}"] = "",
-	["For the crafts to 280."] = "",
+	["Buy 44 {item:8343}"] = "Kaufe 44 {item:8343}",
+	["For the crafts to 280."] = "Für die Herstellungen bis 280.",
 
 	-- Step 50: Buy 34 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 34 {item:2604}"] = "",
+	["Buy 34 {item:2604}"] = "Kaufe 34 {item:2604}",
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
-	["For 17 Red Mageweave Bags."] = "",
+	["For 17 Red Mageweave Bags."] = "Für 17 rote Magiergewebebeutel.",
 
 	-- Step 51: Buy 74 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 74 {item:14341}"] = "",
+	["Buy 74 {item:14341}"] = "Kaufe 74 {item:14341}",
 
 	-- Step 52: Get 75 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 75 {item:4338}"] = "",
-	["For 15 Bolts of Mageweave."] = "",
+	["Get 75 {item:4338}"] = "Besorge 75 {item:4338}",
+	["For 15 Bolts of Mageweave."] = "Für 15 Magierstoffrollen.",
 
 	-- Step 53: Train Artisan Tailoring
 	-- {skill:197} Tailoring
-	["Train Artisan {skill:197}"] = "",
+	["Train Artisan {skill:197}"] = "Ausbildung zum Fachmann: {skill:197}",
 
 	-- Step 54: Learn Black Mageweave Shoulders
 	-- {spell:12074} Black Mageweave Shoulders
-	["Learn {spell:12074}"] = "",
-	["For 200-205: taught now, saving a trip."] = "",
+	["Learn {spell:12074}"] = "Lerne {spell:12074}",
+	["For 200-205: taught now, saving a trip."] = "Für 200–205: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 55: Learn Red Mageweave Bag
 	-- {spell:12079} Red Mageweave Bag
-	["Learn {spell:12079}"] = "",
-	["For 215-225: taught now, saving a trip."] = "",
+	["Learn {spell:12079}"] = "Lerne {spell:12079}",
+	["For 215-225: taught now, saving a trip."] = "Für 215–225: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 57: Craft 15 Bolts of Mageweave
-	["Craft 15 Bolts of Mageweave"] = "",
-	["Parts for the shoulders; no skill points from these."] = "",
+	["Craft 15 Bolts of Mageweave"] = "Stelle 15 Magiestoffballen her",
+	["Parts for the shoulders; no skill points from these."] = "Teile für die Schultern; diese geben keine Punkte.",
 
 	-- Step 58: Craft 5 Black Mageweave Shoulders until 205
 	-- {item:10027} Black Mageweave Shoulders
-	["Craft 5 {item:10027} until 205"] = "",
+	["Craft 5 {item:10027} until 205"] = "Stelle 5 {item:10027} her, bis 205",
 
 	-- Step 59: Get 115 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 115 Runecloths"] = "",
-	["For 23 Bolts of Runecloth."] = "",
+	["Get 115 Runecloths"] = "Besorge 115 Runenstoff",
+	["For 23 Bolts of Runecloth."] = "Für 23 Runenstoffballen.",
 
 	-- Step 60: Learn Bolt of Runecloth
 	-- {spell:18401} Bolt of Runecloth
-	["Learn {spell:18401}"] = "",
+	["Learn {spell:18401}"] = "Lerne {spell:18401}",
 
 	-- Step 61: Craft 23 Bolts of Runecloth · keep them for the belts at 225
-	["Craft 23 Bolts of Runecloth · keep them for the belts at 225"] = "",
+	["Craft 23 Bolts of Runecloth · keep them for the belts at 225"] = "Stelle 23 Rollen Runenstoff her · behalte sie für die Gürtel bei 225",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 215."] = "",
+	["They take {skill:197} to about 215."] = "Sie bringen {skill:197} auf etwa 215.",
 
 	-- Step 62: Get 340 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 340 {item:4338}"] = "",
-	["For 68 Bolts of Mageweave."] = "",
+	["Get 340 {item:4338}"] = "Besorge 340 {item:4338}",
+	["For 68 Bolts of Mageweave."] = "Für 68 Magierstoffrollen.",
 
 	-- Step 64: Craft 68 Bolts of Mageweave
-	["Craft 68 Bolts of Mageweave"] = "",
-	["Parts for the bags; no skill points from these."] = "",
+	["Craft 68 Bolts of Mageweave"] = "Stelle 68 Rollen Magiergewebe her",
+	["Parts for the bags; no skill points from these."] = "Teile für die Taschen; diese geben keine Punkte.",
 
 	-- Step 65: Learn Red Mageweave Bag
-	["Taught at 200, earlier in the guide."] = "",
+	["Taught at 200, earlier in the guide."] = "Du lernst das schon früher im Guide bei 200.",
 
 	-- Step 66: Craft 17 Red Mageweave Bags until 225
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
-	["Craft 17 Red Mageweave Bags until 225"] = "",
-	["Yellow all the way; the belts next carry on."] = "",
+	["Craft 17 Red Mageweave Bags until 225"] = "Stelle 17 Rote Magierstoffbeutel her, bis 225",
+	["Yellow all the way; the belts next carry on."] = "Gelb durchgehend; die Gürtel machen danach weiter.",
 
 	-- Step 67: Get 245 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 245 Runecloths"] = "",
-	["For 49 Bolts of Runecloth."] = "",
+	["Get 245 Runecloths"] = "Besorge 245 Runenstoff",
+	["For 49 Bolts of Runecloth."] = "Für 49 Runenstoffrollen.",
 
 	-- Step 68: Learn Bolt of Runecloth
-	["Taught at 205, earlier in the guide."] = "",
+	["Taught at 205, earlier in the guide."] = "Du lernst das schon früher im Guide bei 205.",
 
 	-- Step 69: Craft 49 Bolts of Runecloth
-	["Craft 49 Bolts of Runecloth"] = "",
-	["Parts for the belts; no skill points from these."] = "",
+	["Craft 49 Bolts of Runecloth"] = "Stelle 49 Ballen Runenstoff her",
+	["Parts for the belts; no skill points from these."] = "Teile für die Gürtel; diese geben keine Punkte.",
 
 	-- Step 70: Learn Runecloth Belt
 	-- {spell:18402} Runecloth Belt
-	["Learn {spell:18402}"] = "",
+	["Learn {spell:18402}"] = "Lerne {spell:18402}",
 
 	-- Step 71: Craft 24 Runecloth Belts until 240
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["Craft 24 Runecloth Belts until 240"] = "",
-	["No points past 225 until Artisan is trained."] = "",
+	["Craft 24 Runecloth Belts until 240"] = "Stelle 24 Runenstoffgürtel her, bis 240",
+	["No points past 225 until Artisan is trained."] = "Nach 225 gibt es keine Punkte mehr, bis du die Ausbildung zum Fachmann abgeschlossen hast.",
 
 	-- Step 72: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 220 Runecloths"] = "",
-	["For 44 Bolts of Runecloth."] = "",
+	["Get 220 Runecloths"] = "Besorge 220 Runenstoff",
+	["For 44 Bolts of Runecloth."] = "Für 44 Runenstoffrollen.",
 
 	-- Step 73: Get 44 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 44 {item:8170}"] = "",
+	["Get 44 {item:8170}"] = "Besorge 44 {item:8170}",
 	-- {item:13863} Runecloth Gloves
-	["For 11 {item:13863}."] = "",
+	["For 11 {item:13863}."] = "Für 11 {item:13863}.",
 
 	-- Step 75: Craft 44 Bolts of Runecloth
-	["Craft 44 Bolts of Runecloth"] = "",
-	["Parts for the gloves; no skill points from these."] = "",
+	["Craft 44 Bolts of Runecloth"] = "Stelle 44 Runenstoffballen her",
+	["Parts for the gloves; no skill points from these."] = "Teile für die Handschuhe; diese geben keine Punkte.",
 
 	-- Step 76: Buy Pattern: Runecloth Gloves · Qia
 	-- {item:14481} Pattern: Runecloth Gloves · {npc:11189} Qia
-	["Buy {item:14481} · {npc:11189}"] = "",
+	["Buy {item:14481} · {npc:11189}"] = "Kaufe {item:14481} · {npc:11189}",
 	-- {area:2255} Everlook · {zone:1452} Winterspring
-	["In the {area:2255} bank building, {zone:1452}."] = "",
+	["In the {area:2255} bank building, {zone:1452}."] = "Im Bankgebäude von {area:2255}, {zone:1452}.",
 
 	-- Step 77: Use Pattern: Runecloth Gloves
 	-- {item:14481} Pattern: Runecloth Gloves
-	["Use {item:14481}"] = "",
+	["Use {item:14481}"] = "Benutze {item:14481}",
 	-- {item:13863} Runecloth Gloves
-	["It teaches {item:13863}."] = "",
+	["It teaches {item:13863}."] = "Es bringt dir {item:13863} bei.",
 
 	-- Step 78: Craft 11 Runecloth Gloves until 250
 	-- {item:13863} Runecloth Gloves
-	["Craft 11 {item:13863} until 250"] = "",
+	["Craft 11 {item:13863} until 250"] = "Stelle 11 {item:13863} her, bis 250",
 
 	-- Step 79: Get 975 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 975 Runecloths"] = "",
-	["For 195 Bolts of Runecloth."] = "",
+	["Get 975 Runecloths"] = "Besorge 975 Runenstoff",
+	["For 195 Bolts of Runecloth."] = "Für 195 Runenstoffballen.",
 
 	-- Step 80: Get 39 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
-	["Get 39 {item:14227}"] = "",
+	["Get 39 {item:14227}"] = "Besorge 39 {item:14227}",
 	-- {item:254123} Runecloth Cuffs
-	["For 39 {item:254123}."] = "",
+	["For 39 {item:254123}."] = "Für 39 {item:254123}.",
 
 	-- Step 82: Craft 195 Bolts of Runecloth
-	["Craft 195 Bolts of Runecloth"] = "",
-	["Parts for the cuffs; no skill points from these."] = "",
+	["Craft 195 Bolts of Runecloth"] = "Stelle 195 Ballen Runenstoff her",
+	["Parts for the cuffs; no skill points from these."] = "Teile für die Manschetten; diese geben keine Punkte.",
 
 	-- Step 83: Buy Pattern: Runecloth Cuffs · Pexmit
 	-- {item:254124} Pattern: Runecloth Cuffs · {npc:266901} Pexmit
-	["Buy {item:254124} · {npc:266901}"] = "",
+	["Buy {item:254124} · {npc:266901}"] = "Kaufe {item:254124} · {npc:266901}",
 	-- {npc:266901} Pexmit · {zone:2482} Mount Hyjal
-	["{npc:266901} roams {zone:2482}. It binds when picked up."] = "",
+	["{npc:266901} roams {zone:2482}. It binds when picked up."] = "{npc:266901} streift durch {zone:2482}. Er ist gebunden, sobald du ihn aufnimmst.",
 
 	-- Step 84: Use Pattern: Runecloth Cuffs
 	-- {item:254124} Pattern: Runecloth Cuffs
-	["Use {item:254124}"] = "",
+	["Use {item:254124}"] = "Benutze {item:254124}",
 	-- {item:254123} Runecloth Cuffs
-	["It teaches {item:254123}."] = "",
+	["It teaches {item:254123}."] = "Es bringt dir {item:254123} bei.",
 
 	-- Step 85: Craft 39 Runecloth Cuffs until 280
 	-- {item:254123} Runecloth Cuffs
-	["Craft 39 {item:254123} until 280"] = "",
+	["Craft 39 {item:254123} until 280"] = "Stelle 39 {item:254123} her, bis 280",
 
 	-- Step 86: Buy Pattern: Runecloth Shoulders at the Auction House
 	-- {item:14504} Pattern: Runecloth Shoulders
-	["Buy {item:14504} at the Auction House"] = "",
-	["A world drop: with it, the shoulders reach 300."] = "",
+	["Buy {item:14504} at the Auction House"] = "Kaufe {item:14504} im Auktionshaus",
+	["A world drop: with it, the shoulders reach 300."] = "Ein Welt-Drop: Damit erreichen die Schultern 300.",
 	["None listed, or too dear"] = "Nicht aufgeführt oder zu teuer",
 
 	-- Step 87: Buy Pattern: Wizardweave Turban at the Auction House
 	-- {item:14505} Pattern: Wizardweave Turban
-	["Buy {item:14505} at the Auction House"] = "",
-	["A rarer world drop: with it, the turbans reach 300."] = "",
+	["Buy {item:14505} at the Auction House"] = "Kaufe {item:14505} im Auktionshaus",
+	["A rarer world drop: with it, the turbans reach 300."] = "Ein seltener Weltabwurf: Damit erreichen die Turbane 300.",
 
 	-- Step 88: Use Pattern: Runecloth Shoulders
 	-- {item:14504} Pattern: Runecloth Shoulders
-	["Use {item:14504}"] = "",
+	["Use {item:14504}"] = "Benutze {item:14504}",
 	-- {item:13867} Runecloth Shoulders
-	["It teaches {item:13867}."] = "",
+	["It teaches {item:13867}."] = "Es bringt dir {item:13867} bei.",
 
 	-- Step 89: Use Pattern: Wizardweave Turban
 	-- {item:14505} Pattern: Wizardweave Turban
-	["Use {item:14505}"] = "",
+	["Use {item:14505}"] = "Benutze {item:14505}",
 	-- {item:14130} Wizardweave Turban
-	["It teaches {item:14130}."] = "",
+	["It teaches {item:14130}."] = "Es bringt dir {item:14130} bei.",
 
 	-- Step 90: Buy 58 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 58 {item:14341}"] = "",
+	["Buy 58 {item:14341}"] = "Kaufe 58 {item:14341}",
 	-- {item:13867} Runecloth Shoulders
-	["For 58 {item:13867}."] = "",
+	["For 58 {item:13867}."] = "Für 58 {item:13867}.",
 
 	-- Step 91: Get 2030 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 2030 Runecloths"] = "",
-	["For 406 Bolts of Runecloth."] = "",
+	["Get 2030 Runecloths"] = "Besorge 2030 Runenstoff",
+	["For 406 Bolts of Runecloth."] = "Für 406 Runenstoffballen.",
 
 	-- Step 92: Get 232 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 232 {item:8170}"] = "",
+	["Get 232 {item:8170}"] = "Besorge 232 {item:8170}",
 
 	-- Step 93: Get 116 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
-	["Get 116 {item:14227}"] = "",
+	["Get 116 {item:14227}"] = "Besorge 116 {item:14227}",
 
 	-- Step 95: Craft 406 Bolts of Runecloth
-	["Craft 406 Bolts of Runecloth"] = "",
+	["Craft 406 Bolts of Runecloth"] = "Stelle 406 Ballen Runenstoff her",
 
 	-- Step 96: Craft 58 Runecloth Shoulders until 300
 	-- {item:13867} Runecloth Shoulders
-	["Craft 58 {item:13867} until 300"] = "",
+	["Craft 58 {item:13867} until 300"] = "Stelle 58 {item:13867} her, bis 300",
 
 	-- Step 97: Buy 58 Rune Thread
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
-	["For 58 Wizardweave Turbans."] = "",
+	["For 58 Wizardweave Turbans."] = "Für 58 Zauberstoffturbane.",
 
 	-- Step 98: Get 1740 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 1740 Runecloths"] = "",
-	["For 348 Bolts of Runecloth."] = "",
+	["Get 1740 Runecloths"] = "Besorge 1740 Runenstoff",
+	["For 348 Bolts of Runecloth."] = "Für 348 Ballen Runenstoff.",
 
 	-- Step 99: Get 58 Star Ruby
 	-- {item:7910} Star Ruby
-	["Get 58 {item:7910}"] = "",
+	["Get 58 {item:7910}"] = "Besorge 58 {item:7910}",
 
 	-- Step 100: Get 232 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 232 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 232 {item:11176} · Disenchant: Professions tab (K by default)"] = "Besorge 232 {item:11176} · Entzaubern: Berufe-Reiter (Standard: K)",
 
 	-- Step 102: Craft 348 Bolts of Runecloth
-	["Craft 348 Bolts of Runecloth"] = "",
-	["Parts for the turbans; no skill points from these."] = "",
+	["Craft 348 Bolts of Runecloth"] = "Stelle 348 Rollen Runenstoff her",
+	["Parts for the turbans; no skill points from these."] = "Teile für die Turbane; diese geben keine Punkte.",
 
 	-- Step 103: Craft 58 Wizardweave Turbans until 300
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
-	["Craft 58 Wizardweave Turbans until 300"] = "",
+	["Craft 58 Wizardweave Turbans until 300"] = "Stelle 58 Hexerzwirnturbane her, bis 300",
 
 	-- Step 104: Buy 31 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 31 {item:14341}"] = "",
+	["Buy 31 {item:14341}"] = "Kaufe 31 {item:14341}",
 	-- {item:254123} Runecloth Cuffs
-	["For 31 {item:254123}."] = "",
+	["For 31 {item:254123}."] = "Für 31 {item:254123}.",
 
 	-- Step 105: Get 775 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 775 Runecloths"] = "",
-	["For 155 Bolts of Runecloth."] = "",
+	["Get 775 Runecloths"] = "Besorge 775 Runenstoff",
+	["For 155 Bolts of Runecloth."] = "Für 155 Runenstoffballen.",
 
 	-- Step 106: Get 31 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
-	["Get 31 {item:14227}"] = "",
+	["Get 31 {item:14227}"] = "Besorge 31 {item:14227}",
 
 	-- Step 108: Craft 155 Bolts of Runecloth
-	["Craft 155 Bolts of Runecloth"] = "",
-	["Parts for the last cuffs; no skill points from these."] = "",
+	["Craft 155 Bolts of Runecloth"] = "Stelle 155 Rollen Runenstoff her",
+	["Parts for the last cuffs; no skill points from these."] = "Teile für die letzten Manschetten; diese geben keine Punkte.",
 
 	-- Step 109: Use Pattern: Runecloth Cuffs
-	["Taught at 250, earlier in the guide."] = "",
+	["Taught at 250, earlier in the guide."] = "Du lernst das schon früher im Guide bei 250.",
 
 	-- Step 110: Craft 31 Runecloth Cuffs until 290
 	-- {item:254123} Runecloth Cuffs
-	["Craft 31 {item:254123} until 290"] = "",
-	["Then only the two Auction House patterns reach 300."] = "",
+	["Craft 31 {item:254123} until 290"] = "Stelle 31 {item:254123} her, bis 290",
+	["Then only the two Auction House patterns reach 300."] = "Dann kommst du nur mit den zwei Schnittmustern aus dem Auktionshaus auf 300.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["124 {item:14227} for {item:13867}: it drops from {npc:11739} (level 57-59) at the marked spot, or buy it at the Auction House."] = "124 {item:14227} für {item:13867}: Droppt bei {npc:11739} (Stufe 57-59) an der markierten Stelle, oder kauf es im Auktionshaus.",

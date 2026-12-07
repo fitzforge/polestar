@@ -17,8 +17,9 @@
 //     danger ({ "<uiMapID>": multiplier }, null for none) is laid over that table (adds zones or replaces them)
 //   sweepQueries({ geo, taxi, guides, profiles }) -> one `many` query per zone with located guide goals
 //     and profile: from the zone's flight master open to that side (else its first goal) to every goal
-//   evaluate({ navDir, corpus, sweep, geo, taxi, guides, grid, layers, walls, lua, zoneLevels, log }) -> the eval report
-//     (walls: a grid folder each drawn line is checked on at 2.08 yd, metrics.js; null: not checked)
+//   evaluate({ navDir, corpus, sweep, geo, taxi, guides, grid, layers, walls, walked, lua, zoneLevels, log }) -> the eval report
+//     (walls: a grid folder each drawn line is checked on at 2.08 yd, metrics.js; null: not checked; walked: the
+//     walked ground, metrics.js)
 //     { navDir, lua, init, routes: [{ ...route, result, metrics, expect }], sweep: [...], summary }
 //
 // A folder without its own Polestar_Nav.toc, Routing or API.lua (a `nav pack --out` folder holds only Nav/ and
@@ -177,13 +178,14 @@ function sweepQueries({ geo, taxi, guides, profiles = PROFILES, style = 'balance
 		for (const profile of profiles) {
 			const fm = (taxi || []).find((n) => n.map === zone && n.c === c && TAXI_SIDES[profile].includes(n.faction));
 			const from = fm ? [fm.wx, fm.wy, null] : targets[0];
-			queries.push({ type: 'many', id: `${c}|${zone}|${profile}`, map: c, zone, profile, style, hub: fm ? fm.name : 'first goal', from, targets });
+			// in one go (sync): a batch through Path.FindMany's job stops at Path.jobBudget, its unpriced goals written false
+			queries.push({ type: 'many', id: `${c}|${zone}|${profile}`, map: c, zone, profile, style, hub: fm ? fm.name : 'first goal', from, targets, sync: true });
 		}
 	}
 	return queries;
 }
 
-function evaluate({ navDir, corpus, sweep = false, style = 'balanced', geo, taxi, guides, grid = null, layers = {}, walls = null, lua = findInterpreter(), zoneLevels = null, log = () => {} }) {
+function evaluate({ navDir, corpus, sweep = false, style = 'balanced', geo, taxi, guides, grid = null, layers = {}, walls = null, walked = null, lua = findInterpreter(), zoneLevels = null, log = () => {} }) {
 	const routes = resolveRoutes(corpus.routes, geo);
 	const many = sweep ? sweepQueries({ geo, taxi, guides, style }) : [];
 	log(`nav eval: ${routes.length} routes${sweep ? `, ${many.length} zone sweeps` : ''} on ${navDir} (${lua})`);
@@ -195,7 +197,7 @@ function evaluate({ navDir, corpus, sweep = false, style = 'balanced', geo, taxi
 	const cps = routes.some((r) => r.expect.some((e) => e.type === 'chokepoint')) ? require('./chokepoints').load(navDir) : null;
 	const out = routes.map((r) => {
 		const { type, id, ...result } = byId.get(`route|${r.id}`);
-		const m = result.ok ? metrics(result, { grid, layers, map: r.map, walls }) : null;
+		const m = result.ok ? metrics(result, { grid, layers, map: r.map, walls, walked }) : null;
 		const route = { ...r, result, metrics: m };
 		return { ...route, verdicts: evaluateExpectations({ ...route, chokepoints: cps ? cps[r.map] || [] : null }) };
 	});
