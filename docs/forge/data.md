@@ -352,6 +352,7 @@ Without `--kb`, `data/forever/` gets:
 | `factions.json`, `races.json`, `instances.json` | factions and reactions, races and classes, dungeon and raid areas |
 | `spawnz.json` | spawn heights (z) for NPCs and objects |
 | `moves.json` | the ground each walking NPC's spawn covers (classic-db's random and waypoint movement): its centre and radius |
+| `patrols.json` | for each NPC with 1 to 3 spawn places, the lines it walks (the Forever TDB's, QuestieDB's and classic-db's waypoint paths) and the route it leads on an escort (classic-db's `script_waypoint`), in world yards; `forge data codex --recordings` scores them on players' sightings and the Codex keeps the one they back (forge-data patrols.rs) |
 | `meta.json` | the sources, their versions and licences, counts, and the build time |
 
 `--built-at ISO` (or `SOURCE_DATE_EPOCH`) fixes the timestamp in `meta.json`, so two builds of the same

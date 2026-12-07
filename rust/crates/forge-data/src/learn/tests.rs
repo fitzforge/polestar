@@ -340,6 +340,7 @@ fn the_codex_takes_recorded_prerequisites_and_objective_spots() {
 		instances: V::Null,
 		spawnz: V::Null,
 		dungeons: V::Null,
+		patrols: V::Null,
 	};
 	let inputs = |learned: Snapshot| Inputs {
 		forever: clone_forever(&forever),
@@ -398,6 +399,7 @@ fn clone_forever(f: &crate::codex::Forever) -> crate::codex::Forever {
 		instances: V::Null,
 		spawnz: V::Null,
 		dungeons: V::Null,
+		patrols: V::Null,
 	}
 }
 

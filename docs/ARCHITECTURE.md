@@ -12626,6 +12626,15 @@ moves.json    { npc: { "<id>": [[instanceMap, x, y, cx, cy, r], ...] } }   (CMaN
               yards of the ground the walk covers; walks under 20 yd left out; one id per line; a goal at an NPC
               whose spawn walks there gets the walk as its spawn spot, forge-guide walks.rs, and the writer's
               "walks around" note)
+patrols.json  { "<npc>": { at: [[c, x, y], ...], tdb|questie|cmangos|escort: [[c, closed, x, y, x, y, ...], ...] } }
+              (forge-data patrols.rs: every NPC with 1 to 3 spawn places (`at`, world yards) and a path in a source: the
+              Forever TDB's waypoint_path_node (the spawn's creature_addon path, else its creature_template_addon one),
+              QuestieDB's npc `waypoints`, classic-db's creature_movement (by spawn, else creature_movement_template path
+              0, creature_spawn_entry's spawns too) and, as `escort`, its script_waypoint route; `closed` 1 for a loop.
+              `forge data codex --recordings` scores each source on the counted sessions' sightings into
+              data/codex/recorded.json `patrols` ({ "<npc>": { source: [people who met it, near the line, along it, far
+              from it] } }); the Codex merge keeps the best backed source's lines (3+ people near and along, few far, 100 yd
+              or more across), thinned to 5 yd, as the NPC's `paths`)
 meta.json     { builtAt, sources: [ { name, url, revision, license } ], counts: { ... }, liveFrameMaps: [uiMapIDs],
                 questie: { notInStore: [quest ids], changedFields: { field: count } } }
 dungeons.json { source: { name, addon, title, version, author, license }, dungeons: [ { key, name, levels: { min, max },

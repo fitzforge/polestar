@@ -200,7 +200,21 @@ fn other(cmd: &str, args: Vec<String>) -> Result<(), Fail> {
 					eprintln!("warning: no recordings audit verdicts (--verdicts): only the recordings' config.json exclude applies, and no one is merged into one person");
 				}
 				let file = root.join("data").join("codex").join(forge_data::codex::recorded::FILE);
-				let (text, summary) = forge_data::codex::recorded::export(&dir, verdicts.as_deref())?;
+				// The data build's NPC paths, scored on the sightings (data/forever/patrols.json and its map frames).
+				let data = get("--data").map(abs).unwrap_or_else(|| root.join("data").join("forever"));
+				let read = |f: &str| -> Result<Option<forge_guide::js::V>, String> {
+					let p = data.join(f);
+					if !p.is_file() {
+						return Ok(None);
+					}
+					let t = std::fs::read_to_string(&p).map_err(|e| format!("{}: {e}", p.display()))?;
+					forge_guide::js::parse_json(&t).map(Some).map_err(|e| format!("{}: {e}", p.display()))
+				};
+				let (patrols, frames) = (read("patrols.json")?, read("map-frames.json")?);
+				if patrols.is_none() {
+					eprintln!("warning: no {} (run `forge data build` first): no patrol lines are scored", data.join("patrols.json").display());
+				}
+				let (text, summary) = forge_data::codex::recorded::export(&dir, verdicts.as_deref(), patrols.as_ref().zip(frames.as_ref()))?;
 				std::fs::write(&file, text).map_err(|e| format!("{}: {e}", file.display()))?;
 				eprintln!("wrote {} from the recordings in {}: {summary}", file.display(), dir.display());
 			}

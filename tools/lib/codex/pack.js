@@ -40,8 +40,9 @@
 //              w world minLevel,maxLevel
 //              d/o may append ,<escaped quest-id list> AFTER from: all quests
 //              must be held or done. Older readers ignore that extra field.
-//   npc      level;levelMax;faction;flags(r e b);instance;roles;loot;<spawns>...[;t<subName>]
+//   npc      level;levelMax;faction;flags(r e b);instance;roles;loot;<spawns>...[;t<subName>][;p<path>...]
 //            spawns = map,f,x,y,x,y...   (one group per map); loot = item,item,...
+//            path = kind(w walk|e escort route),closed(1|0),map,f,x,y,x,y... (one field per path, last)
 //   object   treasure(1|empty);loot;<spawns>...[;m<faction>][;i<instance>]
 //            t/m/i tails contain no commas, so older spawn readers skip them.
 //            m marks a mailbox; faction is A/H/AH, or empty when unknown/hostile.
@@ -244,10 +245,15 @@ function encodeSpawns(spawns) {
 	return [...groups.values()].map((g) => g.join(','));
 }
 
+// [{ kind, closed, map, f, pts: [x, y, ...] }] -> ["pkind,closed,map,f,x,y,...", ...] (forge's codex pack.rs).
+function encodePaths(paths) {
+	return (paths || []).map((p) => 'p' + [p.kind, p.closed ? 1 : 0, num(p.map), p.f || '', ...p.pts.map(coord)].join(','));
+}
+
 function encodeNpc(rec) {
 	const flags = `${rec.rare ? 'r' : ''}${rec.elite ? 'e' : ''}${rec.boss ? 'b' : ''}`;
 	const head = [num(rec.level), num(rec.levelMax), rec.faction || '', flags, esc(rec.instance), (rec.roles || []).map(esc).join(','), list(rec.loot)];
-	return [...head, ...encodeSpawns(rec.spawns), ...(rec.subName ? ['t' + esc(rec.subName)] : [])].join(';');
+	return [...head, ...encodeSpawns(rec.spawns), ...(rec.subName ? ['t' + esc(rec.subName)] : []), ...encodePaths(rec.paths)].join(';');
 }
 
 function encodeObject(rec) {

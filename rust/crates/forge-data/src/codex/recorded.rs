@@ -96,7 +96,16 @@ struct Gather {
 	rewards: BTreeMap<i64, IndexMap<String, (u8, V)>>,
 	/// instance map -> person -> (start, level) of their first run that killed a boss.
 	dungeons: BTreeMap<i64, IndexMap<usize, (f64, f64)>>,
+	/// The NPCs' paths to score (patrols.json, map-frames.json) and, per NPC and source, what each
+	/// person's sightings showed (patrols.rs bits).
+	patrols: Option<Patrols>,
 	counted: usize,
+}
+
+struct Patrols {
+	index: crate::patrols::Index,
+	frames: V,
+	marks: BTreeMap<i64, BTreeMap<usize, IndexMap<usize, u8>>>,
 }
 
 /// What reading the sessions found besides their facts: the snapshot's `meta`.
@@ -189,6 +198,17 @@ impl Gather {
 					self.quest_loot.window(k, id, p, &ev, &seen);
 					for item in seen {
 						*l.items.entry(item).or_default().entry(p).or_insert(0.0) += 1.0;
+					}
+				}
+				Some("unit" | "kill") => {
+					let (Some(pt), Some(npc)) = (self.patrols.as_mut(), pos_int(&ev.get("npc"))) else { continue };
+					let (Some(map), Some(x), Some(y)) = (ev.get("map").as_num(), ev.get("x").as_num(), ev.get("y").as_num()) else { continue };
+					if !pt.index.npcs.contains_key(&npc) {
+						continue;
+					}
+					let Some((c, wx, wy)) = crate::patrols::map_to_world(&pt.frames, map, x, y) else { continue };
+					for (src, bits) in pt.index.mark(npc, c, wx, wy) {
+						*pt.marks.entry(npc).or_default().entry(src).or_default().entry(p).or_insert(0) |= bits;
 					}
 				}
 				Some("vendor") => {
@@ -297,6 +317,19 @@ impl Gather {
 			dg.set(&inst.to_string(), V::Obj(e));
 		}
 		out.set("dungeons", V::Obj(dg));
+		// Per NPC with a path and each of its sources: [people who met it, near the line, along it, far from it].
+		if let Some(pt) = &self.patrols {
+			let po = Obj::new();
+			for (npc, by_src) in &pt.marks {
+				let e = Obj::new();
+				for (src, people) in by_src {
+					let n = |b: u8| people.values().filter(|v| **v & b != 0).count() as f64;
+					e.set(&pt.index.npcs[npc].sources[*src].0, crate::jsv::nums(&[n(crate::patrols::SEEN), n(crate::patrols::NEAR), n(crate::patrols::ALONG), n(crate::patrols::FAR)]));
+				}
+				po.set(&npc.to_string(), V::Obj(e));
+			}
+			out.set("patrols", V::Obj(po));
+		}
 		V::Obj(out)
 	}
 }
@@ -357,7 +390,8 @@ fn people(heads: &[Head], counts: &[bool], v: &Verdicts) -> Vec<(String, bool)> 
 
 /// `forge data codex --recordings <dir> [--verdicts <verdict.json>]`: the snapshot of the recordings
 /// in `dir` (`verdicts`: the recordings audit's), as the file's text, and a line saying what it read.
-pub fn export(dir: &Path, verdicts: Option<&Path>) -> Result<(String, String), String> {
+/// `patrols`: patrols.json and map-frames.json of the data build, to score the NPCs' paths.
+pub fn export(dir: &Path, verdicts: Option<&Path>, patrols: Option<(&V, &V)>) -> Result<(String, String), String> {
 	let cfg = read_config(dir)?;
 	let v = match verdicts {
 		Some(f) => read_verdicts(f)?,
@@ -397,7 +431,7 @@ pub fn export(dir: &Path, verdicts: Option<&Path>) -> Result<(String, String), S
 	let counts = establish_heads(&mut heads, cfg.establish);
 	let who = people(&heads, &counts, &v);
 	// What the sessions that count saw, one session at a time.
-	let mut g = Gather::default();
+	let mut g = Gather { patrols: patrols.map(|(p, f)| Patrols { index: crate::patrols::Index::new(p), frames: f.clone(), marks: BTreeMap::new() }), ..Gather::default() };
 	for (i, (person, counted)) in kept.iter().zip(&who) {
 		if !*counted {
 			continue;
@@ -552,6 +586,24 @@ mod tests {
 		assert_eq!(s(&snap.get("rewards").get("8")), r#"{"items":[3],"choices":[],"voters":1,"trusted":false}"#, "a tie keeps the first recorded list");
 		assert_eq!(s(&snap.get("rewards").get("9")), r#"{"items":[5],"choices":[],"voters":1,"trusted":false}"#);
 		assert_eq!(s(&snap.get("meta")), r#"{"sessions":5,"counted":4,"voters":3,"excluded":0,"verdicts":null,"minVoters":3,"minWindows":10,"through":null}"#);
+	}
+
+	// Steelsnap walks a loop south-west of his spawn in Thousand Needles: three players meet him out on
+	// it, two at his spawn (one of them also out on it), so four were near the line and three along it.
+	// CMaNGOS's other path lies far from where anyone met him.
+	#[test]
+	fn the_snapshot_scores_each_source_of_a_patrol_on_where_counted_players_met_the_mob() {
+		let patrols = parse_json(r#"{"4548":{"at":[[1,-4547.2,-1216.3]],"tdb":[[1,1,-4547.2,-1216.3,-4897.5,-1112.4,-4691.7,-1257]],"cmangos":[[1,1,-3000,-3000,-3100,-3000,-3100,-3100]]}}"#).unwrap();
+		let frames = parse_json(r#"{"era":{},"forever":{"1441":{"c":1,"left":-433.333,"right":-4833.333,"top":-3966.667,"bottom":-6900}}}"#).unwrap();
+		let out_on_it = r#"{"e":"unit","npc":4548,"react":"hostile","map":1441,"x":17.08,"y":28.22}"#;
+		let at_spawn = r#"{"e":"kill","npc":4548,"map":1441,"x":17.79,"y":19.79}"#;
+		let mut g = Gather { patrols: Some(Patrols { index: crate::patrols::Index::new(&patrols), frames, marks: BTreeMap::new() }), ..Gather::default() };
+		for (who, ev) in [("p1", out_on_it), ("p2", out_on_it), ("p3", out_on_it), ("p3", at_spawn), ("p4", at_spawn)] {
+			g.add(who, &session(who, true, ev).rec);
+		}
+		let snap = g.finish(&Read { sessions: 5, excluded: 0, through: 0.0, verdicts: None, min_voters: 3 });
+		assert_eq!(stringify(&snap.get("patrols"), None), r#"{"4548":{"tdb":[4,4,3,0],"cmangos":[4,0,0,3]}}"#);
+		assert_eq!(crate::patrols::pick(&snap.get("patrols").get("4548"), 3), Some("tdb"));
 	}
 
 	#[test]
@@ -920,7 +972,7 @@ mod tests {
 			r#"{"generated":"2026-11-11-2300","contributors":{"aaaa":{"status":"ok","person":"p1"},"bbbb":{"status":"watch","person":"p1"},"cccc":{"status":"suspect","person":"p2"},"dddd":{"status":"ok","person":"p3"}},"rerolled":{}}"#,
 		)
 		.unwrap();
-		let snap = |v: Option<&Path>| parse_json(&export(&dir, v).unwrap().0).unwrap();
+		let snap = |v: Option<&Path>| parse_json(&export(&dir, v, None).unwrap().0).unwrap();
 		let s = |v: &V| stringify(v, None);
 		assert_eq!(s(&snap(None).get("vendors")), r#"{"945":{"2130":{"voters":4,"trusted":true}}}"#, "without the verdicts: four players");
 		let with = snap(Some(&verdicts));

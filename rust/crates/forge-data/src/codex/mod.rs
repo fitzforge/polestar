@@ -115,6 +115,8 @@ pub struct Forever {
 	pub spawnz: V,
 	/// dungeons.json (a --local-extras build only; null otherwise).
 	pub dungeons: V,
+	/// patrols.json (null when absent): the NPCs' paths, drawn where data/codex/recorded.json's `patrols` back them (crate::patrols).
+	pub patrols: V,
 }
 
 pub struct Inputs {
@@ -438,6 +440,7 @@ pub fn load_inputs(opts: &Options, log: &dyn Fn(&str)) -> Result<Inputs, String>
 		instances: or_obj(j("instances.json", true)?),
 		spawnz: j("spawnz.json", true)?,
 		dungeons: if opts.local_extras { j("dungeons.json", true)? } else { V::Null },
+		patrols: j("patrols.json", true)?,
 	};
 	// Forever's cached web facts, release builds only.
 	let web = if opts.local_extras { None } else { Some(load_web(&opts.sources_dir)?) };

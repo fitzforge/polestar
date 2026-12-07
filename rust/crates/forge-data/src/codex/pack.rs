@@ -358,9 +358,20 @@ fn encode_npc(rec: &V) -> Result<String, String> {
 	if rec.get("subName").truthy() {
 		parts.push(format!("t{}", esc(&rec.get("subName"))));
 	}
-	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>, last.
+	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>.
 	if rec.get("vendorAfter").num() > 0.0 {
 		parts.push(format!("v{}", num(&rec.get("vendorAfter"))?));
+	}
+	// The line it walks (w) or the escort route it leads (e), last, one field each (crate::patrols):
+	// p<kind>,<1 loop|0 ends>,map,frame,x,y,x,y... in the spawns' coordinates.
+	for p in rec.get("paths").items() {
+		let f = p.get("f");
+		let mut s = format!("p{},{},{},{}", p.get("kind").to_js_string(), if p.get("closed").truthy() { 1 } else { 0 }, num(&p.get("map"))?, if f.truthy() { f.to_js_string() } else { String::new() });
+		for c in p.get("pts").items() {
+			s.push(',');
+			s.push_str(&coord(&c));
+		}
+		parts.push(s);
 	}
 	Ok(parts.join(";"))
 }
@@ -1076,6 +1087,16 @@ mod tests {
 		assert_eq!(npc(r#", "ghostOnly": true"#), "60;;AH;g;;;", "Franclorn Forgewright: seen only by the dead");
 		assert_eq!(npc(r#", "vendorAfter": 7003"#), "60;;AH;;;;;v7003", "Zorbin Fandazzle sells after Zapped Giants");
 		assert_eq!(npc(r#", "rareSpawn": true"#), "60;;AH;s;;;", "#4388: Pexmit, a rare spawn both sides deal with");
+	}
+
+	#[test]
+	fn an_npc_s_paths_follow_its_other_fields_one_field_each() {
+		let rec = forge_guide::js::parse_json(
+			r#"{ "id": 4548, "level": 30, "levelMax": null, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "spawns": [{ "map": 1441, "x": 17.8, "y": 19.8, "f": "e" }], "vendorAfter": 7003,
+			"paths": [{ "kind": "w", "closed": true, "map": 1441, "f": "e", "pts": [17.8, 19.8, 15.4, 31.7, 18.7, 24.7] }, { "kind": "e", "closed": false, "map": 1441, "f": null, "pts": [10, 10, 12.5, 10] }] }"#,
+		)
+		.unwrap();
+		assert_eq!(encode_npc(&rec).unwrap(), "30;;;;;;;1441,e,178,198;v7003;pw,1,1441,e,178,198,154,317,187,247;pe,0,1441,,100,100,125,100");
 	}
 
 	#[test]

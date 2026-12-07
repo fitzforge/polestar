@@ -75,6 +75,7 @@ fn inputs(rows: &Value) -> Result<Inputs, String> {
 		instances: V::Null,
 		spawnz: V::Null,
 		dungeons: V::Null,
+		patrols: V::Null,
 	};
 	Ok(Inputs {
 		forever,

@@ -37,6 +37,16 @@ pub fn moves_source() -> V {
 	V::Obj(o)
 }
 
+pub fn paths_source() -> V {
+	let o = Obj::new();
+	o.set("name", "CMaNGOS classic-db: creature waypoint paths and escort routes");
+	o.set("url", db_url());
+	o.set("revision", DB_REV);
+	o.set("license", "GPL-3.0; the waypoints of a creature's walk (creature_movement) and of an escort's route (script_waypoint) only, used as facts: the Codex draws the line a named mob walks or an escort takes, only where players' recordings show it there");
+	o.set("copyright", "CMaNGOS (https://github.com/cmangos/classic-db)");
+	V::Obj(o)
+}
+
 pub fn counts_source() -> V {
 	let o = Obj::new();
 	o.set("name", "CMaNGOS classic-db: quest objective counts");
@@ -296,61 +306,7 @@ const AT_SPAWN_YD: f64 = 5.0;
 /// a spawn with ordinary mobs, as extract_spawn_heights reads them): each of them walks that spawn's walk.
 /// The columns are found by name.
 fn extract_moves(lines: impl Iterator<Item = String>) -> V {
-	let mut c = Columns::default();
-	// (entry, guid, map, x, y, spawndist, movement type)
-	let mut spawns: Vec<(i64, i64, f64, f64, f64, f64, f64)> = Vec::new();
-	// Spawns whose creatures creature_spawn_entry names (id 0), by guid, and its (guid, entry) rows.
-	let mut pooled: rustc_hash::FxHashMap<i64, (f64, f64, f64, f64, f64)> = Default::default();
-	let mut spawn_entries: Vec<(i64, i64)> = Vec::new();
-	// Waypoints (x, y, wait in ms).
-	let mut by_guid: rustc_hash::FxHashMap<i64, Vec<(f64, f64, f64)>> = Default::default();
-	let mut by_entry: rustc_hash::FxHashMap<i64, Vec<(f64, f64, f64)>> = Default::default();
-	// A wait the dump has no column for, or no value in, is none.
-	let wait = |s: &str| Some(num(s)).filter(|w| w.is_finite() && *w > 0.0).unwrap_or(0.0);
-	for line in lines {
-		if c.see(&line) {
-			continue;
-		}
-		if line.starts_with("INSERT INTO `creature` VALUES") {
-			let at = |n: &str, f: i64| c.at("creature", n, f);
-			let (ig, ii, im, ix, idist, imt) = (at("guid", 0), at("id", 1), at("map", 2), at("position_x", 4), at("spawndist", 10), at("MovementType", 11));
-			for r in tuples(&line) {
-				let (map, mt, entry) = (num(get(&r, im)), num(get(&r, imt)), num(get(&r, ii)));
-				if (map != 0.0 && map != 1.0) || (mt != 1.0 && mt != 2.0) {
-					continue;
-				}
-				let (guid, spawn) = (num(get(&r, ig)) as i64, (map, num(get(&r, ix)), num(get(&r, ix + 1)), num(get(&r, idist)), mt));
-				if entry > 0.0 {
-					spawns.push((entry as i64, guid, spawn.0, spawn.1, spawn.2, spawn.3, spawn.4));
-				} else if entry == 0.0 {
-					pooled.insert(guid, spawn);
-				}
-			}
-		} else if line.starts_with("INSERT INTO `creature_spawn_entry` VALUES") {
-			let (ig, ie) = (c.at("creature_spawn_entry", "guid", 0), c.at("creature_spawn_entry", "entry", 1));
-			for r in tuples(&line) {
-				spawn_entries.push((num(get(&r, ig)) as i64, num(get(&r, ie)) as i64));
-			}
-		} else if line.starts_with("INSERT INTO `creature_movement` VALUES") {
-			let (ii, ix, iw) = (c.at("creature_movement", "Id", 0), c.at("creature_movement", "PositionX", 2), c.at("creature_movement", "WaitTime", -1));
-			for r in tuples(&line) {
-				by_guid.entry(num(get(&r, ii)) as i64).or_default().push((num(get(&r, ix)), num(get(&r, ix + 1)), wait(get(&r, iw))));
-			}
-		} else if line.starts_with("INSERT INTO `creature_movement_template` VALUES") {
-			let t = "creature_movement_template";
-			let (ie, ip, ix, iw) = (c.at(t, "Entry", 0), c.at(t, "PathId", 1), c.at(t, "PositionX", 3), c.at(t, "WaitTime", -1));
-			for r in tuples(&line) {
-				if num(get(&r, ip)) == 0.0 {
-					by_entry.entry(num(get(&r, ie)) as i64).or_default().push((num(get(&r, ix)), num(get(&r, ix + 1)), wait(get(&r, iw))));
-				}
-			}
-		}
-	}
-	for (guid, entry) in spawn_entries {
-		if let Some(&(map, x, y, dist, mt)) = pooled.get(&guid).filter(|_| entry > 0) {
-			spawns.push((entry, guid, map, x, y, dist, mt));
-		}
-	}
+	let Walkers { spawns, by_guid, by_entry, .. } = read_walkers(lines);
 	let round = |v: f64| {
 		let r = crate::jsv::math_round(v * 10.0) / 10.0;
 		if r == 0.0 {
@@ -392,6 +348,122 @@ fn extract_moves(lines: impl Iterator<Item = String>) -> V {
 	let res = Obj::new();
 	res.set("npc", V::Obj(t));
 	V::Obj(res)
+}
+
+/// The walking spawns, their waypoints and the escort routes of the dump (extract_moves, extract_paths).
+#[derive(Default)]
+struct Walkers {
+	/// (entry, guid, map, x, y, spawndist, movement type) of every spawn on maps 0 and 1 that walks.
+	spawns: Vec<(i64, i64, f64, f64, f64, f64, f64)>,
+	/// Waypoints (x, y, wait in ms) by spawn (`creature_movement`) and by creature (template path 0).
+	by_guid: rustc_hash::FxHashMap<i64, Vec<(f64, f64, f64)>>,
+	by_entry: rustc_hash::FxHashMap<i64, Vec<(f64, f64, f64)>>,
+	/// The map of each creature's first spawn on maps 0 and 1, walking or not.
+	map_of: rustc_hash::FxHashMap<i64, f64>,
+	/// `script_waypoint`: entry -> path -> (point, x, y).
+	escorts: std::collections::BTreeMap<i64, std::collections::BTreeMap<i64, Vec<(f64, f64, f64)>>>,
+}
+
+/// Lines -> [`Walkers`]. A spawn whose `id` is 0 takes its creatures from `creature_spawn_entry`. The
+/// columns are found by name.
+fn read_walkers(lines: impl Iterator<Item = String>) -> Walkers {
+	let mut w = Walkers::default();
+	let mut c = Columns::default();
+	// Spawns whose creatures creature_spawn_entry names (id 0), by guid, and its (guid, entry) rows.
+	let mut pooled: rustc_hash::FxHashMap<i64, (f64, f64, f64, f64, f64)> = Default::default();
+	let mut spawn_entries: Vec<(i64, i64)> = Vec::new();
+	// A wait the dump has no column for, or no value in, is none.
+	let wait = |s: &str| Some(num(s)).filter(|w| w.is_finite() && *w > 0.0).unwrap_or(0.0);
+	for line in lines {
+		if c.see(&line) {
+			continue;
+		}
+		if line.starts_with("INSERT INTO `creature` VALUES") {
+			let at = |n: &str, f: i64| c.at("creature", n, f);
+			let (ig, ii, im, ix, idist, imt) = (at("guid", 0), at("id", 1), at("map", 2), at("position_x", 4), at("spawndist", 10), at("MovementType", 11));
+			for r in tuples(&line) {
+				let (map, mt, entry) = (num(get(&r, im)), num(get(&r, imt)), num(get(&r, ii)));
+				if map != 0.0 && map != 1.0 {
+					continue;
+				}
+				let (guid, spawn) = (num(get(&r, ig)) as i64, (map, num(get(&r, ix)), num(get(&r, ix + 1)), num(get(&r, idist)), mt));
+				if entry > 0.0 {
+					w.map_of.entry(entry as i64).or_insert(map);
+					if mt == 1.0 || mt == 2.0 {
+						w.spawns.push((entry as i64, guid, spawn.0, spawn.1, spawn.2, spawn.3, spawn.4));
+					}
+				} else if entry == 0.0 {
+					pooled.insert(guid, spawn);
+				}
+			}
+		} else if line.starts_with("INSERT INTO `creature_spawn_entry` VALUES") {
+			let (ig, ie) = (c.at("creature_spawn_entry", "guid", 0), c.at("creature_spawn_entry", "entry", 1));
+			for r in tuples(&line) {
+				spawn_entries.push((num(get(&r, ig)) as i64, num(get(&r, ie)) as i64));
+			}
+		} else if line.starts_with("INSERT INTO `creature_movement` VALUES") {
+			let (ii, ix, iw) = (c.at("creature_movement", "Id", 0), c.at("creature_movement", "PositionX", 2), c.at("creature_movement", "WaitTime", -1));
+			for r in tuples(&line) {
+				w.by_guid.entry(num(get(&r, ii)) as i64).or_default().push((num(get(&r, ix)), num(get(&r, ix + 1)), wait(get(&r, iw))));
+			}
+		} else if line.starts_with("INSERT INTO `creature_movement_template` VALUES") {
+			let t = "creature_movement_template";
+			let (ie, ip, ix, iw) = (c.at(t, "Entry", 0), c.at(t, "PathId", 1), c.at(t, "PositionX", 3), c.at(t, "WaitTime", -1));
+			for r in tuples(&line) {
+				if num(get(&r, ip)) == 0.0 {
+					w.by_entry.entry(num(get(&r, ie)) as i64).or_default().push((num(get(&r, ix)), num(get(&r, ix + 1)), wait(get(&r, iw))));
+				}
+			}
+		} else if line.starts_with("INSERT INTO `script_waypoint` VALUES") {
+			let t = "script_waypoint";
+			let (ie, ip, ipt, ix) = (c.at(t, "Entry", 0), c.at(t, "PathId", 1), c.at(t, "Point", 2), c.at(t, "PositionX", 3));
+			for r in tuples(&line) {
+				let route = w.escorts.entry(num(get(&r, ie)) as i64).or_default().entry(num(get(&r, ip)) as i64).or_default();
+				route.push((num(get(&r, ipt)), num(get(&r, ix)), num(get(&r, ix + 1))));
+			}
+		}
+	}
+	for (guid, entry) in spawn_entries {
+		if let Some(&(map, x, y, dist, mt)) = pooled.get(&guid).filter(|_| entry > 0) {
+			w.map_of.entry(entry).or_insert(map);
+			if mt == 1.0 || mt == 2.0 {
+				w.spawns.push((entry, guid, map, x, y, dist, mt));
+			}
+		}
+	}
+	w
+}
+
+/// Lines -> { walks: { entry: [walk...] }, escorts: { entry: [walk] } } (patrols.rs `Walk`: [map,
+/// closed, x, y...]): each waypoint walker's path as extract_moves finds it (the spawn's
+/// `creature_movement`, else the creature's template path 0), walked round (closed), once per
+/// different path; and each escort's `script_waypoint` route (its path 0, else its first) in point
+/// order, on the map of the escort's spawn, not closed.
+fn extract_paths(lines: impl Iterator<Item = String>) -> V {
+	use crate::patrols::{push_unique, Walk};
+	let w = read_walkers(lines);
+	let mut walks: std::collections::BTreeMap<i64, Vec<Walk>> = Default::default();
+	for &(entry, guid, map, ..) in w.spawns.iter().filter(|s| s.6 == 2.0) {
+		let Some(path) = w.by_guid.get(&guid).or_else(|| w.by_entry.get(&entry)) else { continue };
+		push_unique(walks.entry(entry).or_default(), Walk { c: map, closed: true, pts: path.iter().map(|p| (p.0, p.1)).collect() });
+	}
+	let wo = Obj::new();
+	for (entry, list) in walks.iter().filter(|(_, l)| !l.is_empty()) {
+		wo.set(&entry.to_string(), arr(list.iter().map(Walk::to_v).collect()));
+	}
+	let eo = Obj::new();
+	for (entry, routes) in &w.escorts {
+		let (Some(&map), Some(route)) = (w.map_of.get(entry), routes.get(&0).or_else(|| routes.values().next())) else { continue };
+		let mut route = route.clone();
+		route.sort_by(|a, b| a.0.total_cmp(&b.0));
+		if route.len() >= 2 {
+			eo.set(&entry.to_string(), arr(vec![Walk { c: map, closed: false, pts: route.iter().map(|p| (p.1, p.2)).collect() }.to_v()]));
+		}
+	}
+	let out = Obj::new();
+	out.set("walks", V::Obj(wo));
+	out.set("escorts", V::Obj(eo));
+	V::Obj(out)
 }
 
 /// moves.json's text: one id per line.
@@ -949,6 +1021,11 @@ pub fn load_moves(sources: &Path) -> Result<String, String> {
 	Ok(serialize_moves(&cached_extract(sources, "moves.3.json", &|lines| Ok(serialize_moves(&extract_moves(lines))))?))
 }
 
+/// Creature waypoint paths and escort routes (paths.json; see extract_paths): the data build's patrols.
+pub fn load_paths(sources: &Path) -> Result<V, String> {
+	cached_extract(sources, "paths.json", &|lines| Ok(format!("{}\n", stringify(&extract_paths(lines), None))))
+}
+
 pub fn load_quest_counts(sources: &Path) -> Result<V, String> {
 	cached_extract(sources, "quest_counts.json", &|lines| Ok(format!("{}\n", stringify(&extract_quest_counts(lines)?, None))))
 }
@@ -1042,6 +1119,7 @@ pub fn extract_text(sources: &Path, name: &str) -> Result<String, String> {
 		"quest_facts.json" => format!("{}\n", stringify(&extract_quest_facts(lines)?, None)),
 		"creature_template.json" => format!("{}\n", stringify(&extract_creature_templates(lines)?, None)),
 		"moves.3.json" => serialize_moves(&extract_moves(lines)),
+		"paths.json" => format!("{}\n", stringify(&extract_paths(lines), None)),
 		_ => return Err(format!("no CMaNGOS extract named {name}")),
 	})
 }
@@ -1059,6 +1137,7 @@ pub fn extract_all(sources: &Path, dir: &Path) -> Result<(), String> {
 	w("escort_paths.json", format!("{}\n", stringify(&extract_escort_paths(dump_lines(&dump)?)?, None)))?;
 	w("quest_facts.json", format!("{}\n", stringify(&extract_quest_facts(dump_lines(&dump)?)?, None)))?;
 	w("moves.3.json", serialize_moves(&extract_moves(dump_lines(&dump)?)))?;
+	w("paths.json", format!("{}\n", stringify(&extract_paths(dump_lines(&dump)?), None)))?;
 	Ok(())
 }
 
