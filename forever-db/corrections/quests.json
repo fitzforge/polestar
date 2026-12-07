@@ -21255,6 +21255,14 @@
 		],
 		"note": "Thwarting Kolkar Aggression (786) has no prerequisite on Forever: Lar Prowltusk offers it to players who never did A Strategic Alliance (785). The merged data still listed that quest as a prerequisite."
 	},
+	"787": {
+		"set": { "breadcrumbFor": 788 },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5208 (TadusPro, 0.4.3.1): a Troll Priest with Cutting Teeth (788) flagged complete and The New Horde (787) not complete could not pick 787 up" },
+			{ "kind": "eg", "ref": "players' caches (EG Link) server quest data, builds 1.60.1.70170 to 70450: 787 and Your Place in the World (4641) both name 788 as their next quest" }
+		],
+		"note": "The New Horde (787, Eitrigg in Orgrimmar) is a lead-in to Cutting Teeth (788), as Your Place in the World (4641) is: it ends at Gornek, who starts 788, the server names 788 as the next quest of both, and a player who had finished 788 without it could no longer take it (#5208). The merged data had no breadcrumb link for 787, only for 4641, so the Orgrimmar and Darkspear reputation guides kept asking for 787 after 788 was done. Not checked: whether Eitrigg still offers 787 while 788 is only in the log."
+	},
 	"1716": {
 		"set": { "pre": [], "preAny": [] },
 		"source": [

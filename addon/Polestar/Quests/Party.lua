@@ -28,7 +28,8 @@
 --
 -- Where you are: "1P|<live step>|<Polestar version>|<pack id>|<pack
 -- version>|<guide id>" (step 0: none), sent with sharing on when the live
--- step or guide changes (debounced) and with every snapshot. Clients that
+-- step or guide changes (debounced; one the client refused is tried again
+-- 10 s later, up to 5 times) and with every snapshot. Clients that
 -- predate it drop it as malformed. It gives a once-a-session notice when a
 -- member runs another Polestar version or a newer guide pack. Right after it goes
 -- "2P|<step key>|<guide id>" (Party.StepKey: the step by what it holds, not
@@ -41,11 +42,18 @@
 -- Sync to my guide: "2G|<step key>|<guide id>" asks the party
 -- to move to your step; each member gets an accept/decline prompt, never
 -- an automatic move, and answers "2A|<y|n|x|=>" (accepted, declined, cannot:
--- no such guide or step for them, already there). Accepting opens the guide
+-- no such guide or step for them, already there); a "cannot" comes after
+-- "2X|<g|c|s>", which says why (no such guide shown, not for their
+-- character, no such step) and which older clients drop. Step keys of a
+-- guide the Engine planned for the character are its registered steps'
+-- (keysOf), so two characters' plans agree. Before every "2P|" and "2G|"
+-- goes "2K|<n>|<work>" (Party.EncodeHint: the step's quest work, or the
+-- next step's n steps on; before "2P|" only while a member runs another
+-- release or pack version, hintWanted), which older clients drop: a member whose copy
+-- lacks the key (another version of the guide) finds the step by it
+-- (Party.StepByHint), and the prompt says so. Accepting opens the guide
 -- (another tab when needed) and skips the steps up to it (Engine.SkipUpTo);
 -- ticks and skips the member had stay. Once per SYNC_GAP seconds each way.
--- Step keys of a guide the Engine planned for the character are its
--- registered steps' (keysOf), so two characters' plans agree.
 --
 -- Who you are: "2U|<level>|<XP %>|<class id>|<race id>|<Polestar
 -- version>", version 2, which every version-1 decoder (Decode, DecodePos)
@@ -315,6 +323,22 @@ function Party.DecodeAnswer(text)
 	return code and ANSWERS[code] and code or nil
 end
 
+-- Why a member cannot follow a sync request, sent right before its "2A|x":
+-- "2X|g" no such guide shown for them (not installed, or its pack off),
+-- "2X|c" the guide is not for their character, "2X|s" their copy lacks the
+-- step. Every older decoder drops it, and an older sender gets the "x"
+-- alone. What follows the code (a later version's "|...") is ignored.
+local WHYS = { g = true, c = true, s = true }
+function Party.EncodeWhy(code)
+	return WHYS[code] and (UNIT_VERSION .. "X|" .. code) or nil
+end
+function Party.DecodeWhy(text)
+	if type(text) ~= "string" then return nil end
+	local code, rest = text:match("^" .. UNIT_VERSION .. "X|(%a)(.*)$")
+	if not code or (rest ~= "" and rest:sub(1, 1) ~= "|") then return nil end
+	return WHYS[code] and code or nil
+end
+
 -- Boosted Rest: seconds left (rounded up), true (on, no end given), or nil
 -- (off) -> the "2B|" message.
 function Party.EncodeRest(left)
@@ -437,6 +461,117 @@ end
 function Party.StepAt(g, key)
 	local k = keysOf(g)
 	return k and type(key) == "string" and k.at[key] or nil
+end
+
+-- A step's quest work for the "2K|" hint: "a<quest>" an accept, "t<quest>"
+-- a hand-in, "w<quest>" other work for it; once each, in goal order.
+local HINT_VERBS = { accept = "a", turnin = "t" }
+local hintCache = setmetatable({}, { __mode = "k" })
+local function questsOf(g)
+	local steps = type(g) == "table" and g.steps
+	if type(steps) ~= "table" then return nil end
+	local c = hintCache[steps]
+	if c then return c end
+	c = {}
+	for i, step in ipairs(steps) do
+		local list, seen = {}, {}
+		for _, goal in ipairs(type(step.goals) == "table" and step.goals or {}) do
+			local q = tonumber(goal.quest)
+			if q and q > 0 and q == math.floor(q) then
+				local x = (HINT_VERBS[goal.t] or "w") .. q
+				if not seen[x] then seen[x], list[#list + 1] = true, x end
+			end
+		end
+		c[i] = list
+	end
+	hintCache[steps] = c
+	return c
+end
+
+-- The "2K|" hint for step i of guide g, sent before its "2P|" or "2G|": what
+-- the step does, so a member whose copy lacks its key (another version of
+-- the guide) can still find it. A step with no quest work hints the next
+-- one that has some, up to HINT_LOOK steps on, with how far: "2K|<n>|<work>,
+-- ...". nil when none is that near. Cut to MAX_BYTES; MAX_QUESTS at most.
+local HINT_LOOK = 3
+function Party.EncodeHint(g, i)
+	local c = questsOf(g)
+	if not (c and tonumber(i)) then return nil end
+	for n = 0, HINT_LOOK do
+		local list = c[i + n]
+		if not list then return nil end
+		if #list > 0 then
+			local head = UNIT_VERSION .. "K|" .. n .. "|"
+			local parts, size = {}, #head
+			for _, x in ipairs(list) do
+				local extra = (#parts > 0 and 1 or 0) + #x
+				if #parts >= MAX_QUESTS or size + extra > Party.MAX_BYTES then break end
+				parts[#parts + 1], size = x, size + extra
+			end
+			return head .. concat(parts, ",")
+		end
+	end
+	return nil
+end
+
+-- The "2K|" message -> { ahead = n, work = { "a33", ... } }, or nil. What
+-- follows the list (a later version's "|...") is ignored.
+function Party.DecodeHint(text)
+	if type(text) ~= "string" then return nil end
+	local n, body, rest = text:match("^" .. UNIT_VERSION .. "K|(%d)|([atw%d,]+)(.*)$")
+	if not n or (rest ~= "" and rest:sub(1, 1) ~= "|") then return nil end
+	local work = {}
+	for x in (body .. ","):gmatch("([^,]*),") do
+		if not x:match("^[atw]%d+$") or #work >= MAX_QUESTS then return nil end
+		work[#work + 1] = x
+	end
+	return { ahead = tonumber(n), work = work }
+end
+
+-- The step of guide g that hint `hint` (Party.DecodeHint) names: the one
+-- whose quest work is most like it (at least half of the larger of the two
+-- in common), the nearest to step `near` (the member's number, when known)
+-- among equals, then back by the hint's `ahead`; nil when none is alike.
+function Party.StepByHint(g, hint, near)
+	local c = questsOf(g)
+	if not (c and type(hint) == "table" and type(hint.work) == "table" and #hint.work > 0) then return nil end
+	local want = {}
+	for _, x in ipairs(hint.work) do want[x] = true end
+	local best, bestScore, bestDist
+	for j, list in ipairs(c) do
+		if #list > 0 then
+			local same = 0
+			for _, x in ipairs(list) do
+				if want[x] then same = same + 1 end
+			end
+			local score = same / math.max(#list, #hint.work)
+			if same > 0 and score >= 0.5 then
+				local dist = tonumber(near) and math.abs(j - near) or j
+				if not best or score > bestScore or (score == bestScore and dist < bestDist) then
+					best, bestScore, bestDist = j, score, dist
+				end
+			end
+		end
+	end
+	if not best then return nil end
+	return math.max(1, best - (tonumber(hint.ahead) or 0))
+end
+
+-- The step of guide g a member's `at` ({ key, guide, hint, near }) is on:
+-- by its key, else by its hint (Party.StepByHint); and whether it took the
+-- hint. The hint's answer is kept on `at` for g's steps (the party line
+-- asks on every redraw).
+function Party.StepFor(g, at)
+	if type(at) ~= "table" then return nil end
+	local t = Party.StepAt(g, at.key)
+	if t then return t, false end
+	if not at.hint then return nil end
+	local steps = type(g) == "table" and g.steps
+	if at.hintSteps ~= steps then
+		at.hintSteps, at.hintStep = steps, Party.StepByHint(g, at.hint, at.near) or false
+	end
+	if at.hintStep then return at.hintStep, true end
+	return nil
 end
 
 -- A guide id without a converter's "-<8 hex>" tail
@@ -617,11 +752,17 @@ function Party.MyPos()
 	end
 	at = at or step
 	return { step = step, key = at and Party.StepKey(g, at) or nil, addon = ns.version, pack = g.pack or "",
-		packVersion = pack and pack.version and tostring(pack.version) or "", guide = g.id }
+		packVersion = pack and pack.version and tostring(pack.version) or "", guide = g.id,
+		hint = at and Party.EncodeHint(g, at) or nil }
 end
 
 local posSent -- the "1P|" and "2P|" texts the party last got from us
 local posPending = false
+-- A place the client refused (its throttle, an instance's lockdown) is tried
+-- again POS_RETRY seconds later, up to POS_TRIES times: a member left on
+-- one step would otherwise show the party their step before, until the next.
+local POS_RETRY, POS_TRIES = 10, 5
+local posTries = 0
 
 -- What you did (the "2D|" message): the quests of the active guide's steps
 -- from DONE_BACK before the live step to DONE_AHEAD after it (the last
@@ -670,6 +811,10 @@ end
 -- Our position to the party, unless it already has this one (`force`: with
 -- a snapshot, which a member who just joined needs): "1P|", then "2P|" when
 -- the live step has a key, then what we did ("2D|") when that changed.
+-- (below) whether a member may have another copy of your guide, so your
+-- place goes out with its "2K|" hint.
+local hintWanted
+
 local function sendPos(force)
 	posPending = false
 	if force then doneSent = nil end
@@ -677,11 +822,21 @@ local function sendPos(force)
 	local pos = Party.MyPos()
 	local text = Party.EncodePos(pos)
 	if not text then return end
-	local msgs = { text, Party.EncodeAt(pos) }
+	local msgs = { text }
+	-- The hint before the key: a member reads the key with it.
+	if pos.hint and Party.EncodeAt(pos) and hintWanted(pos) then msgs[#msgs + 1] = pos.hint end
+	msgs[#msgs + 1] = Party.EncodeAt(pos)
 	local all = concat(msgs, "\n")
 	if all ~= posSent or force then
-		if send(msgs) ~= #msgs then return end
-		posSent = all
+		if send(msgs) ~= #msgs then
+			if posTries < POS_TRIES and C_Timer then
+				posTries = posTries + 1
+				-- Not forced: a place that went out meanwhile is not sent twice.
+				ns.After(POS_RETRY, function() if not posPending then sendPos(false) end end)
+			end
+			return
+		end
+		posSent, posTries = all, 0
 	end
 	sendDone()
 end
@@ -872,17 +1027,40 @@ end
 -- Sync to my guide: when we last asked and whom (answers count from them
 -- for ANSWER_WINDOW seconds), when each member last asked us, and the
 -- request on our prompt ({ key, name, at }).
-local sync = { asked = {}, heardAt = {} }
+local sync = { asked = {}, heardAt = {}, why = {}, hint = {} }
 local SYNC_POPUP = "POLESTAR_PARTY_SYNC"
+local ourModal -- (below) whether the shown W.Modal is our sync prompt
+-- Each member's Polestar version (a release's) as last heard, by roster
+-- key: a failed sync says it when it is not yours.
+local peerVersion = {}
+
+-- Whether your place's "2K|" hint is worth a message: some member who has
+-- spoken Polestar runs another release than yours, or one not heard yet,
+-- or another version of your guide's pack. With everyone on yours the key
+-- alone finds the step, and a snapshot's burst stays a message shorter
+-- (the client refuses addon messages past its throttle).
+hintWanted = function(pos)
+	for key in pairs(spoken) do
+		local v = peerVersion[key]
+		if not v or v ~= ns.version then return true end
+		local m = members[key]
+		local p = m and m.pos
+		-- Their place not heard yet (or showing off): their pack is unknown.
+		if not p then return true end
+		if pos and p.pack == pos.pack and p.packVersion ~= pos.packVersion then return true end
+	end
+	return false
+end
 
 local function forgetAll()
 	local had = next(members) ~= nil or next(roster) ~= nil or next(gone) ~= nil
 	roster, lastSent, members, owed, shared, askOwed, posSent, unitSent, doneSent = {}, {}, {}, nil, false, false, nil, nil, nil
-	gone, units, released, spoken, helloOwed, helloTries = {}, {}, {}, {}, false, 0
-	sync.asked, sync.heardAt = {}, {}
+	gone, units, released, spoken, helloOwed, helloTries, posTries = {}, {}, {}, {}, false, 0, 0
+	sync.asked, sync.heardAt, sync.why, sync.hint, sync.helloAt, peerVersion = {}, {}, {}, {}, nil, {}
 	if sync.pending then
 		sync.pending = nil
 		if StaticPopup_Hide then StaticPopup_Hide(SYNC_POPUP) end
+		if ourModal() then ns.Widgets.HideModal() end
 	end
 	if wantLive then wantLive() end
 	if had then progressChanged() end
@@ -996,6 +1174,7 @@ end
 -- their hello, "1P|" or "2U|".
 local toldVersion = {} -- roster key -> the version said
 local function noticeVersion(key, name, version)
+	if release(version) then peerVersion[key] = version end
 	if not ns.Get("party.show") or not release(version) or not release(ns.version) or toldVersion[key] == version then return end
 	local newer = Party.Newer(version, ns.version)
 	if not (newer or Party.Newer(ns.version, version)) then return end
@@ -1065,8 +1244,12 @@ local SYNC_GAP = 30 -- seconds between our requests, and between a member's to u
 local ANSWER_WINDOW = 300 -- seconds an answer to our request counts
 local NOTE_MAX = 6 -- quests a prompt's note names, then "and N more"
 
-local function answer(code)
-	if grouped() then send({ Party.EncodeAnswer(code) }) end
+local function answer(code, why)
+	if not grouped() then return end
+	local msgs = { Party.EncodeAnswer(code) }
+	-- Why not, first: an older sender drops it and gets the "x" alone.
+	if code == "x" and Party.EncodeWhy(why) then table.insert(msgs, 1, Party.EncodeWhy(why)) end
+	send(msgs)
 end
 
 -- The member under roster key `key` as Engine.StepHiddenFor takes them:
@@ -1093,13 +1276,13 @@ end
 
 -- What accepting a sync to `at` ({ key, guide }, Party.DecodeAt) from a
 -- member `who` ({ class, race, faction }; nil: as you) would do for you, or
--- nil when you cannot follow it (no such guide, not one for your
--- character, or your copy lacks the step): { guide, step (its index in your
--- copy), who, switch (another tab: the guide is not the active one), same
--- (on that step already: no step you both have between), ahead (your live
--- step is past it: nothing moves), passed (quests the move leaves behind:
--- an accept you have not taken, work or a turn-in you have not done, on the
--- steps it skips; the sender is past them), done (the quests you did
+-- nil and why when you cannot follow it ("g" no such guide shown, "c" not
+-- one for your character, "s" your copy lacks the step): { guide, step
+-- (its index in your copy), who, switch (another tab: the guide is not the
+-- active one), same (on that step already: no step you both have between),
+-- ahead (your live step is past it: nothing moves), passed (quests the
+-- move leaves behind: an accept you have not taken, work or a turn-in you
+-- have not done, on the steps it skips; the sender is past them), done (the quests you did
 -- already that your guide passes there) }; passed and done are lists of
 -- goals, one per quest. The steps the member does not have (your class's,
 -- your race's) are never skipped (Engine.SkipUpTo's keep).
@@ -1109,15 +1292,15 @@ function Party.SyncOffer(at, who)
 	-- Another build of the guide you are on (Party.SameGuide): yours.
 	local on = E.GetGuide and E.GetGuide()
 	if type(at) == "table" and on and on.id ~= at.guide and (not g or not Party.StepAt(g, at.key)) and Party.SameGuide(on, at.guide, at.key) then g = on end
-	if not g then return nil end
+	if not g then return nil, "g" end
 	local me = C.GetPlayerInfo()
-	if not (G.GuideMatches(g, me) or G.OtherStart(g, me)) then return nil end
-	local t = Party.StepAt(g, at.key)
-	if not t then return nil end
+	if not (G.GuideMatches(g, me) or G.OtherStart(g, me)) then return nil, "c" end
+	local t, byHint = Party.StepFor(g, at)
+	if not t then return nil, "s" end
 	local cur = E.GetGuide()
 	local active = cur ~= nil and cur.id == g.id
 	local live = active and E.GetLiveStep() or nil
-	local offer = { guide = g, step = t, who = who, switch = not active, passed = {}, done = {} }
+	local offer = { guide = g, step = t, who = who, switch = not active, passed = {}, done = {}, byHint = byHint }
 	if live and Party.SharedSteps(g, live, t, who) == 0 then
 		offer.same = true
 		return offer
@@ -1183,6 +1366,7 @@ function Party.SyncPrompt(name, offer)
 	local title = step and step.title
 	if type(title) ~= "string" or title == "" then title = L["Step %d"]:format((E.StepNumberOf(offer.guide, offer.step))) end
 	lines[#lines + 1] = L["Their step: %s"]:format(title)
+	if offer.byHint then lines[#lines + 1] = L["Your copy of the guide differs from theirs: this is your step with the same quests."] end
 	if offer.ahead then lines[#lines + 1] = L["You're past their step: your guide stays where you are."] end
 	if #offer.passed > 0 then
 		lines[#lines + 1] = L["%s is past these, which you haven't done: %s"]:format(name, questList(offer.passed))
@@ -1191,8 +1375,31 @@ function Party.SyncPrompt(name, offer)
 	return concat(lines, "\n\n")
 end
 
+-- With the gamepad interface the game's popups belong to its own focus
+-- (ns.GamepadUI): the prompt is Polestar's dialog instead (W.Modal, which the
+-- gamepad navigates; `unasked`, so it waits to be taken), unless another of
+-- Polestar's dialogs is up. -> whether it shows.
+ourModal = function()
+	local f = sync.modalFrame
+	return f ~= nil and f:IsShown() and f.psSpec ~= nil and f.psSpec == sync.modalSpec
+end
 local function showPrompt(text, req)
-	if ns.GamepadUI() or not (StaticPopupDialogs and StaticPopup_Show) then return false end
+	if ns.GamepadUI() then
+		local W = ns.Widgets
+		if not (W and W.Modal and W.ModalShown) or (W.ModalShown() and not ourModal()) then return false end
+		local spec = {
+			title = ns.L["Party"], text = text, unasked = true,
+			action = ACCEPT or ns.L["OK"], cancel = DECLINE or ns.L["Cancel"],
+			onAccept = function() Party.AcceptSync(req) end,
+			onCancel = function() Party.DeclineSync(req) end,
+			-- Another of Polestar's dialogs took its place: no.
+			onReplaced = function() Party.DeclineSync(req) end,
+		}
+		sync.modalSpec = spec
+		sync.modalFrame = W.Modal(spec)
+		return true
+	end
+	if not (StaticPopupDialogs and StaticPopup_Show) then return false end
 	StaticPopupDialogs[SYNC_POPUP] = StaticPopupDialogs[SYNC_POPUP] or {
 		text = "%s",
 		button1 = ACCEPT or YES,
@@ -1209,6 +1416,32 @@ local function showPrompt(text, req)
 	return true
 end
 
+-- " They run Polestar 0.4.3; you run 0.4.4." when the member under roster
+-- key `key` was heard on another release than yours; "" otherwise. Guides
+-- change between releases: a step one copy has can be gone from the other.
+local function versionNote(key)
+	local theirs, mine = peerVersion[key], ns.version
+	if not (theirs and release(mine)) or theirs == mine then return "" end
+	return " " .. ns.L["They run Polestar %s; you run %s."]:format(theirs, mine)
+end
+
+-- The chat line for a sync request from `name` (roster key `key`, to `at`)
+-- that you cannot follow, `why` as Party.SyncOffer gives it.
+local function cantFollow(key, name, why, at)
+	local L = ns.L
+	local text
+	if why == "g" then
+		text = L["%s asked you to sync to their guide (%s), but you don't have it, or its guide pack is off."]:format(name, (tostring(at and at.guide or "?"):gsub("|", "||")))
+	elseif why == "c" then
+		text = L["%s asked you to sync to their guide, but it isn't for your character."]:format(name)
+	elseif why == "s" then
+		text = L["%s asked you to sync to their guide, but your copy of it lacks their step."]:format(name)
+	else
+		text = L["%s asked you to sync to their guide, but it isn't for your character or your copy lacks their step."]:format(name)
+	end
+	return text .. versionNote(key)
+end
+
 -- A member's "2G|": once per SYNC_GAP from each, a prompt (never an
 -- automatic move); "x" back when you cannot follow it, "=" when you are on
 -- that step already. A newer request takes the prompt over. With the
@@ -1220,10 +1453,10 @@ local function onSyncRequest(key, name, at)
 	if last and now - last < SYNC_GAP then return end
 	sync.heardAt[key] = now
 	local who = memberWho(key)
-	local offer = Party.SyncOffer(at, who)
+	local offer, why = Party.SyncOffer(at, who)
 	if not offer then
-		answer("x")
-		ns.Print(ns.L["%s asked you to sync to their guide, but it isn't for your character or your copy lacks their step."]:format(name))
+		answer("x", why)
+		ns.Print(cantFollow(key, name, why, at))
 		return
 	end
 	if offer.same then return answer("=") end
@@ -1246,9 +1479,9 @@ function Party.AcceptSync(req)
 	if not req or req ~= sync.pending then return false end
 	sync.pending = nil
 	local E = ns.Engine
-	local offer = Party.SyncOffer(req.at, req.who)
+	local offer, why = Party.SyncOffer(req.at, req.who)
 	if not offer then
-		answer("x")
+		answer("x", why)
 		return false
 	end
 	local cur = E.GetGuide()
@@ -1257,7 +1490,7 @@ function Party.AcceptSync(req)
 		answer("n")
 		return false
 	end
-	local t = Party.StepAt(E.GetGuide(), req.at.key)
+	local t = Party.StepFor(E.GetGuide(), req.at)
 	-- The steps they do not have (your class's own) stay yours.
 	if t then E.SkipUpTo(t, function(step) return E.StepHiddenFor(step, req.who) end) end
 	answer("y")
@@ -1276,15 +1509,30 @@ end
 -- An answer to our request, from a member we asked within ANSWER_WINDOW.
 local function onSyncAnswer(key, name, code)
 	local at = sync.asked[key]
-	if not at or GetTime() - at > ANSWER_WINDOW then return end
+	if not at or GetTime() - at > ANSWER_WINDOW then
+		sync.why[key] = nil
+		return
+	end
 	sync.asked[key] = nil
 	local L = ns.L
+	local why = sync.why[key]
+	sync.why[key] = nil
 	if code == "y" then
 		ns.Print(L["%s synced to your guide."]:format(name))
 	elseif code == "n" then
 		ns.Print(L["%s declined to sync."]:format(name))
 	elseif code == "x" then
-		ns.Print(L["%s can't sync: your guide isn't for their character, or their copy lacks your step."]:format(name))
+		local text
+		if why == "g" then
+			text = L["%s can't sync: they don't have your guide, or its guide pack is off for them."]:format(name)
+		elseif why == "c" then
+			text = L["%s can't sync: your guide isn't for their character."]:format(name)
+		elseif why == "s" then
+			text = L["%s can't sync: their copy of your guide lacks your step."]:format(name)
+		else
+			text = L["%s can't sync: your guide isn't for their character, or their copy lacks your step."]:format(name)
+		end
+		ns.Print(text .. versionNote(key))
 	else
 		ns.Print(L["%s is already on your step."]:format(name))
 	end
@@ -1292,7 +1540,8 @@ end
 
 -- "Sync to my guide" (the party panel's button, /polestar party sync): asks
 -- every member who runs Polestar to move to your live step. Once per
--- SYNC_GAP; says in chat what happened. True when it went out. A guide
+-- SYNC_GAP; says in chat what happened. True when it went out. With nobody
+-- heard yet it says hello again instead (once per SYNC_GAP). A guide
 -- Polestar builds for your character ("lookup/<kind>/<id>": a dungeon's
 -- pick-up run, a Lookup guide, Free mode) is not asked for: the others'
 -- copies lack it, and theirs would hold other steps (#4787).
@@ -1300,6 +1549,14 @@ function Party.RequestSync()
 	local L = ns.L
 	if not grouped() or next(spoken) == nil then
 		ns.Print(L["No one else in your party has been heard running Polestar yet."])
+		-- A hello they missed (a loading screen when it went out) is said
+		-- again, once per SYNC_GAP: whoever answers is heard.
+		local now = GetTime()
+		if grouped() and (ns.Get("party.share") or ns.Get("party.show")) and not (sync.helloAt and now - sync.helloAt < SYNC_GAP)
+			and send({ Party.EncodeHello(false) }) == 1 then
+			sync.helloAt = now
+			ns.Print(L["Asked your party again: try once more in a few seconds."])
+		end
 		return false
 	end
 	local pos = Party.MyPos()
@@ -1319,7 +1576,8 @@ function Party.RequestSync()
 		ns.Print(wait == 1 and L["You asked a moment ago: wait 1 second."] or L["You asked a moment ago: wait %d seconds."]:format(wait))
 		return false
 	end
-	if send({ text }) ~= 1 then
+	local msgs = pos.hint and { pos.hint, text } or { text }
+	if send(msgs) ~= #msgs then
 		ns.Print(L["The game didn't send it: try again in a moment."])
 		return false
 	end
@@ -1375,6 +1633,8 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 	if pos and ns.Update then ns.Update.NotePeer(pos.addon) end
 	if pos then
 		heard(key, false)
+		-- Its "2K|" and "2P|" follow: a hint from before is not theirs.
+		sync.hint[key] = nil
 		if not ns.Get("party.show") then return end
 		-- Its "2P|" follows (a 0.3.5 member sends none): until then, the number.
 		local m = memberFor(key, short)
@@ -1384,13 +1644,30 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		progressChanged()
 		return
 	end
+	local hint = Party.DecodeHint(text)
+	if hint then
+		-- For the "2P|" or "2G|" right after it.
+		heard(key, false)
+		sync.hint[key] = hint
+		return
+	end
 	local at, request = Party.DecodeAt(text)
 	if at then
 		heard(key, false)
+		at.hint, sync.hint[key] = sync.hint[key], nil
+		local m = members[key]
+		local p = m and m.pos
+		if p and p.guide == at.guide then at.near = p.step end
 		if request then return onSyncRequest(key, short, at) end
 		if not ns.Get("party.show") then return end
 		memberFor(key, short).at = at
 		progressChanged()
+		return
+	end
+	local why = Party.DecodeWhy(text)
+	if why then
+		heard(key, false)
+		sync.why[key] = why
 		return
 	end
 	local code = Party.DecodeAnswer(text)
@@ -1874,12 +2151,26 @@ function Party.Debug()
 	add(("sent %d, last %s result %s; received %d, from party members %d, last sender %s"):format(diag.sends, tostring(diag.lastSend),
 		tostring(diag.lastResult), diag.heard, diag.matched, tostring(diag.lastSender)))
 	local me = C.UnitFullName("player")
-	add(("you %s"):format(tostring(me)))
+	local pos = Party.MyPos()
+	add(("you %s, guide %s step %s key %s"):format(tostring(me), tostring(pos and pos.guide), tostring(pos and pos.step), tostring(pos and pos.key)))
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
 	local n = GetNumSubgroupMembers and GetNumSubgroupMembers() or 0
 	for i = 1, n do
 		local key = memberKey("party" .. i)
-		add(("party%d %s: in roster %s, spoke Polestar %s"):format(i, key == false and "(secret)" or tostring(key),
-			tostring(key and roster[key] ~= nil or false), tostring(key and spoken[key] or false)))
+		local line = ("party%d %s: in roster %s, spoke Polestar %s"):format(i, key == false and "(secret)" or tostring(key),
+			tostring(key and roster[key] ~= nil or false), tostring(key and spoken[key] or false))
+		-- Their version, guide and step key, and where that step is in your copy.
+		local m = key and members[key]
+		local at = m and m.at
+		if key and peerVersion[key] then line = line .. ", version " .. peerVersion[key] end
+		if at then
+			local t, byHint
+			if g and g.id == at.guide then t, byHint = Party.StepFor(g, at) end
+			line = line .. (", guide %s key %s, your step %s"):format(tostring(at.guide), tostring(at.key),
+				t and (byHint and (t .. " by its quests") or tostring(t)) or "none")
+		end
+		add(line)
 	end
 	return out
 end
@@ -2001,7 +2292,7 @@ end
 local function theirStep(m, g, mine)
 	local at = m.at
 	if at and Party.SameGuide(g, at.guide, at.key) then
-		local i = Party.StepAt(g, at.key)
+		local i = Party.StepFor(g, at)
 		if i then return i end
 	end
 	local p = m.pos
@@ -2173,6 +2464,9 @@ function Party.Roster()
 				dead = (UnitIsDeadOrGhost and UnitIsDeadOrGhost(unit)) and true or false,
 				far = farAway(unit),
 			}
+			-- Another release than yours: their copies of your guides can differ.
+			local v = peerVersion[key]
+			if v and release(ns.version) and v ~= ns.version then row.version = v end
 			if m then
 				local p = m.pos
 				if p and g and (p.guide == g.id or (m.at and Party.SameGuide(g, m.at.guide, m.at.key))) then
