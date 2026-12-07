@@ -8541,8 +8541,9 @@ flight timer and the instance tracker are set under Quality of Life.
   are retained for coordinate projection and navigation. Optional escaped
   `t<title>` NPC, `m<faction>` mailbox and `i<instance>` object tails (the
   instance an object lies in: the pick-up guides leave out a prerequisite that
-  uses one) extend the packed records; older readers skip these comma-free
-  fields, and older packs stay readable.
+  uses one), and the `w<wing>` NPC and object tail (the wing of its instance it
+  is in: Dire Maul's east, west or north) extend the packed records; older
+  readers skip these comma-free fields, and older packs stay readable.
   Reads run in batches of 100 outside combat, the first time the world map
   opens with the layer on (at once when its minimap icons are on), never at
   login, so the Codex stays unloaded until then; filters reuse the records
@@ -13087,7 +13088,16 @@ was already built without it.
   gives it to the arrow, so the walk ends at the door. Every
   NPC placed in an instance (`npcs.json` `instances`, from QuestieDB and
   recordings, or the web database's `location` naming an `AreaTable` area of the
-  instance's map) belongs to it: its drops carry the instance. An instance's
+  instance's map) belongs to it: its drops carry the instance. Where an
+  instance's wings each have their own way in (Dire Maul's East, West and
+  North portals), the table entry's `doors` carry their `wing` and its
+  `wings` list which wing each NPC and object is in (CMaNGOS classic-db's
+  spawns, cross-checked against warcraft.wiki.gg and players' recordings);
+  the Codex's records of that instance take it (`wing`, packed as a `w<wing>`
+  tail), and `Dungeons.EntranceFor(key, wings)` sends Lookup's targets
+  (`Dungeons.InsideEntrance`, the instance drop rows) and the pick-up guide
+  (`Dungeons.QuestWings`) to that wing's door, the nearest door only when
+  the wing is unknown. An instance's
   boss or mob the data ranks rare is not a rare unless RareScanner lists it.
   `--local-extras` takes the instances from AtlasLoot and `dungeons.json`
   instead.
