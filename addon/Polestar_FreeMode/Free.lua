@@ -975,11 +975,30 @@ local function rebuild()
 	return E.ReloadTab(GID) ~= nil
 end
 
--- Plans again when what a plan reads moved (force: whatever it reads).
+-- On a flight (#b41c680e): a plan measures every walk from where the player
+-- is, and mid-air that is wherever the flight path runs (the zone border it
+-- just crossed), so a plan there could put a quest by the flight path first
+-- and keep it after landing, with nothing on the ground to plan again (the
+-- map the same, the quests the same). So no plan for what a flight passes
+-- through (a zone change, a level): the plan from before take-off stands,
+-- and the landing plans again from where the player stands (the hold keeps
+-- the quest they flew for). `aloft`: a plan waits for the landing.
+local aloft = false
+local function onTaxi()
+	local K = ns.Compat
+	return K.IsOnTaxi and K.IsOnTaxi() or false
+end
+
+-- Plans again when what a plan reads moved (force: whatever it reads; a
+-- player's own choice, made in flight too).
 function Free.Plan(force)
 	if not Free.IsOn() then return end
 	local C = Codex()
 	if not (C and C.IsLoaded()) then return end
+	if onTaxi() then
+		aloft = true
+		if not force then return end
+	end
 	if not force and planned == signature() then return end
 	rebuild()
 end
@@ -1030,6 +1049,20 @@ end)
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "GROUP_ROSTER_UPDATE" }) do
 	ns.RegisterEvent(event, changed)
 end
+-- The flight landed (the control back, off the taxi): plan from the ground.
+-- A flight taken while Free mode had no plan to make still lands where every
+-- walk differs from take-off's, so the taxi's start is noted too.
+ns.RegisterEvent("PLAYER_CONTROL_LOST", function()
+	if open then ns.After(1, function() if onTaxi() then aloft = true end end) end
+end)
+local function landed()
+	if not (open and aloft) then return end
+	-- The control can come back a moment before the client says the taxi is over.
+	if onTaxi() then return ns.After(1, landed) end
+	aloft = false
+	Free.Plan(true)
+end
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", landed)
 -- A party member's quests (party sync): one sharing a group's quest lets it come first.
 ns.On("PARTY_PROGRESS", changed)
 -- The skips (and their Undo) since the last plan, saved for the character

@@ -205,7 +205,7 @@ return {
 	-- Step 41: The Twilight cult
 	["The Twilight cult"] = "Der Schattenhammerkult",
 	-- {area:16723} Sunnyglade · {npc:263613} Brother Lowley · {area:16724} Farholde Keep · {item:4338} Mageweave Cloth · {npc:256899} Chogg'Zac · {npc:263380} Ghostmaw
-	["The cultists fill the streets and fields of {area:16723}, and any of them can drop the charms, pages and finger bones.\n{npc:263613} in {area:16724} asks for twenty {item:4338} later, and the cultists drop it.\nDanger: {npc:256899}, an elite level 41 ogre, walks the western streets of {area:16723} around 44-47,47-52. More players died here than anywhere else in the zone.\n{npc:263380}, a level 42 elite from the river, can wander up from the south-western fields."] = "",
+	["The cultists fill the streets and fields of {area:16723}, and any of them can drop the charms, pages and finger bones.\n{npc:263613} in {area:16724} asks for twenty {item:4338} later, and the cultists drop it.\nDanger: {npc:256899}, an elite level 41 ogre, walks the western streets of {area:16723} around 44-47,47-52. More players died here than anywhere else in the zone.\n{npc:263380}, a level 42 elite from the river, can wander up from the south-western fields."] = "Die Kultisten füllen die Straßen und Felder von {area:16723}, und jeder von ihnen kann die Amulette, Seiten und Fingerknochen fallen lassen.\n{npc:263613} in {area:16724} bittet später um zwanzig {item:4338}, und die Kultisten lassen es fallen.\nGefahr: {npc:256899}, ein Elite-Oger der Stufe 41, läuft durch die westlichen Straßen von {area:16723} um 44-47,47-52. Hier sind mehr Spieler gestorben als irgendwo sonst in der Zone.\n{npc:263380}, ein Elite der Stufe 42 aus dem Fluss, kann von den südwestlichen Feldern heraufwandern.",
 	-- {item:269990} Crystal Catalyst
 	["fill the {item:269990} at the ritual circles"] = "fülle den {item:269990} an den Ritualkreisen",
 	-- {item:266148} Farmers' Mementos
@@ -215,7 +215,7 @@ return {
 	["{quest:94885}: only if a cultist dropped the log"] = "{quest:94885}: nur falls ein Kultist das Logbuch fallen gelassen hat",
 
 	-- Step 42: Loose Soil
-	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "",
+	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "Die lockere Erde liegt im Nordosten, westlich von Elbrims Hof, und jedes Grab nimmt ein Andenken.",
 	-- {object:621813} Loose Soil (no name in this language: may be words) · {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
 	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "{object:621813}, westlich von Elbrims Bauernhof: jeder Grab nimmt eines der {item:266148}, die die Twilight Raiders fallen lassen",
@@ -516,7 +516,7 @@ return {
 	-- {area:16724} Farholde Keep
 	["Back to {area:16724}"] = "Zurück nach {area:16724}",
 	-- {area:16724} Farholde Keep
-	["The hearthstone is bound at {area:16724}'s inn."] = "",
+	["The hearthstone is bound at {area:16724}'s inn."] = "Der Ruhestein ist im Gasthaus von {area:16724} gebunden.",
 
 	-- Step 103: Farholde Keep
 	-- {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall

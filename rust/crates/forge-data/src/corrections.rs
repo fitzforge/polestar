@@ -1579,12 +1579,15 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 				return;
 			}
 			Some("knows") => return,
+			// A standing with a faction (#5435: Kernda takes the Timbermaw totems from Neutral), as the
+			// guides' own `when rep "Timbermaw Hold" Neutral`.
+			Some("rep") if !text.starts_with('!') => return,
 			_ => {}
 		}
 	}
 	ck.err(
 		at,
-		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q` or `[!]has I [xN]`", show(when)),
+		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q`, `[!]has I [xN]` or `rep <Faction> <Standing>`", show(when)),
 	);
 }
 
@@ -1598,7 +1601,8 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 /// `when: "level>=N"`: the goal's step shows only from that level (optional work above the level the route
 /// plays it at, #977); `when: "onquest Q[,Q...]"`: only while one of the quests is in the log; `when: "[!]knows S"`:
 /// only while the character knows (or, with `!`, does not know) spell S (#1867: a camp item already learned);
-/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952). `at: { guide,
+/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952);
+/// `when: "rep <Faction> <Standing>"`: only from that standing (#5435: Kernda takes the Timbermaw totems from Neutral). `at: { guide,
 /// goal: fly, fly }` (a `when` only, #1676): the flight step `fly "<fly>"` of that guide (`guide` its id), e.g.
 /// a trip only those quests need. `background: { title, tip?, mobs: [npc], mention?, finish: { title, tip?, map, x, y } }`
 /// (an objective only, #1135): a zone-wide, slow collection: the writer lists the objective on the way
@@ -2545,7 +2549,18 @@ mod tests {
 		let src = r#""source": { "kind": "in-game-check", "ref": "issue #3596" }, "note": "checked""#;
 		let record = |condition: &str, extra: &str| format!(r#"{{ "fixes": [ {{ "id": "condition", "at": {{ "quest": 10, "goal": "accept" }}, "when": {condition}{extra}, {src} }} ] }}"#);
 		for extra in ["", r#", "tip": "A tip.""#] {
-			for good in [r#""level>=14.5""#, r#""group 10""#, r#""!group 10""#, r#""has 40""#, r#""has 40 x2""#, r#""onquest 10,11""#, r#""!complete 11""#, r#""!knows 123""#] {
+			for good in [
+				r#""level>=14.5""#,
+				r#""group 10""#,
+				r#""!group 10""#,
+				r#""has 40""#,
+				r#""has 40 x2""#,
+				r#""onquest 10,11""#,
+				r#""!complete 11""#,
+				r#""!knows 123""#,
+				r#""rep \"Timbermaw Hold\" Neutral""#,
+				r#""rep 576 Friendly""#,
+			] {
 				let f = record_findings(None, Some(&record(good, extra)));
 				assert!(f.is_empty(), "{good} {extra}: {f:?}");
 			}
@@ -2560,6 +2575,9 @@ mod tests {
 				r#""!!complete 10""#,
 				r#""onquest 10,""#,
 				r#""onquest 12""#,
+				r#""rep \"Timbermaw Hold\"""#,
+				r#""rep \"Timbermaw Hold\" Friendlyish""#,
+				r#""!rep \"Timbermaw Hold\" Neutral""#,
 				"null",
 				"42",
 			] {

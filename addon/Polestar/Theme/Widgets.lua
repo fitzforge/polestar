@@ -3741,7 +3741,13 @@ end
 -- holds that word, in any case.
 --   W.Modal({ title, text, icon = glyph, action = label, danger = true,
 --             onAccept = fn, cancel = label, onCancel = fn,
---             alt = label, onAlt = fn, typeToConfirm = word }) -> the dialog
+--             alt = label, onAlt = fn, typeToConfirm = word,
+--             unasked = true, onReplaced = fn }) -> the dialog
+-- onReplaced: another W.Modal took the dialog while this one was up (its
+-- onCancel does not run then).
+-- The gamepad navigates it as one of Polestar's windows (Gamepad.Register;
+-- B cancels); `unasked`: it showed on its own (a party member's request), so
+-- over the game it waits for the player to take the gamepad (G.Open).
 --   W.HideModal(), W.ModalShown()
 ---------------------------------------------------------------------------
 
@@ -3785,6 +3791,8 @@ local modalSerial = 0
 local function closeModal(accept)
 	local spec, serial = modal.psSpec, modalSerial
 	local fn = spec and (accept == "alt" and spec.onAlt or accept == true and spec.onAccept or (not accept and spec.onCancel))
+	-- Answered: a dialog its choice opens does not replace it (onReplaced).
+	modal.psAnswered = spec
 	local ok, err = true, nil
 	if fn then ok, err = pcall(fn) end
 	if modalSerial == serial then modal:Hide() end
@@ -3871,12 +3879,26 @@ local function buildModal()
 	end)
 	s:HookScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
 	modal = s
+	-- The box shows and hides with the scrim, so it is shown only while the
+	-- dialog is; it, not the scrim, is the gamepad's window, so its hints go
+	-- under it (the scrim's foot is the screen's).
+	box:Hide()
+	s:HookScript("OnShow", function() box:Show() end)
+	s:HookScript("OnHide", function() box:Hide() end)
+	local G = ns.Gamepad
+	if G and G.Register then
+		G.Register(box, {
+			unasked = function() return modal.psSpec ~= nil and modal.psSpec.unasked == true end,
+			back = function() closeModal(false) end,
+		})
+	end
 end
 
 function W.Modal(spec)
 	if not modal then buildModal() end
 	W.HideMenu()
 	local box = modal.Box
+	local old = modal:IsShown() and modal.psSpec ~= modal.psAnswered and modal.psSpec or nil
 	modalSerial = modalSerial + 1
 	modal.psSpec = spec
 	local x = MODAL_PAD
@@ -3929,6 +3951,10 @@ function W.Modal(spec)
 	modal:Show()
 	modal:Raise()
 	if spec.typeToConfirm then word:SetFocus() end
+	if old and old ~= spec and old.onReplaced then
+		local ok, err = pcall(old.onReplaced)
+		if not ok then geterrorhandler()(err) end
+	end
 	return modal
 end
 

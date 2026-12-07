@@ -511,3 +511,20 @@ test('walking into the radius of the step\'s NPC puts it before the Along the wa
 	`);
 	assert.deepEqual(rows.map(outcome), [['Sunscale Lashtail', 8, 1], ['Gazlowe', 1, 1]]);
 });
+
+// #5222 (imp): at Muigin, with "Accept Muigin and Larion" still open, the target button named the Bloodpetal mobs
+// of the same quest's collect. Until the quest is taken they drop nothing for it: the giver is named instead. A mob
+// goal of another quest in the step still names its mobs.
+test('the target button names the giver of a quest still to take, not that quest\'s mobs (#5222)', () => {
+	const [toTake, other] = run(`
+		local muigin = { t = "accept", npcName = "Muigin", quest = 4141, map = 9000, x = 92, y = 92 }
+		local petals = function(q) return { t = "collect", itemName = "Bloodpetal", quest = q,
+			fromNpcs = { { npc = 6510, npcName = "Bloodpetal Flayer" } } } end
+		q.step({ muigin, petals(4141) })
+		emit(B.TargetNames(nil, nil, true, true))
+		q.step({ muigin, petals(4140) })
+		emit(B.TargetNames(nil, nil, true, true))
+	`);
+	assert.deepEqual(toTake, ['Muigin']);
+	assert.deepEqual(other, ['Bloodpetal Flayer']);
+});

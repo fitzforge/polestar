@@ -13519,10 +13519,11 @@ do
 				},
 				{
 					title = "{quest:3822}",
-					note = "{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back.",
+					note = "{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back.",
 					when = { { k = "onquest", q = { 3822 } }, { k = "level", op = ">=", n = 53 } },
 					goals = {
-						{ t = "collect", quest = 3822, title = "Krom'Grul", item = 11058, itemName = "Sha'ni's Nose-Ring", count = 1, oi = 1, map = 1428, x = 79.66, y = 47.43, z = 173.9, f = "e", spotsPacked = "83.04,45.97,,47", note = "Below ground", from = "Krom'Grul", fromKind = "npc", fromId = 8977, fromNpcs = { { npc = 8977, npcName = "Krom'Grul" } } },
+						{ t = "goto", text = "{quest:3821} cave", map = 1428, x = 82.7, y = 38.9, f = "e" },
+						{ t = "collect", quest = 3822, title = "Krom'Grul", item = 11058, itemName = "Sha'ni's Nose-Ring", count = 1, oi = 1, map = 1428, x = 79.7, y = 47.4, z = 173.9, f = "e", spotsPacked = "83.04,45.97,,47", note = "Below ground", from = "Krom'Grul", fromKind = "npc", fromId = 8977, fromNpcs = { { npc = 8977, npcName = "Krom'Grul" } } },
 					},
 				},
 				{
@@ -15243,7 +15244,7 @@ do
 					note = "{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs.",
 					goals = {
 						{ t = "goto", text = "{area:2264}", area = 2264, map = 1423, x = 52.3, y = 58.2, r = 150 },
-						{ t = "talk", quest = 5211, title = "Defenders of Darrowshire", npc = 11064, npcName = "Darrowshire Spirit", oi = 1, text = "Free Darrowshire Spirits: talk to them", map = 1423, x = 57.27, y = 33.65, spotsPacked = "57.7,33.8,,40,2;59.8,33.4,,40,3;36.4,27.4,,40,2;35,23.9,,40,1;33.1,28.4,,40,1;29.2,25.4,,40,2;27.9,21.2,,40,1;31.2,21.4,,40,1;33.7,18.1,,49,3;16.1,26.8,,40,1;14.4,25,,40,6;12.2,25.2,,40,1" },
+						{ t = "talk", quest = 5211, title = "Defenders of Darrowshire", npc = 11064, npcName = "Darrowshire Spirit", oi = 1, text = "Free Darrowshire Spirits: talk to them", map = 1423, x = 53.4, y = 56.8, note = "each spirit rises where a {npc:8530}, {npc:8531} or {npc:8532} dies: talk to it before it fades" },
 						{ t = "kill", quest = 5211, title = "Defenders of Darrowshire", target = "Cannibal Ghoul", npc = 8530, map = 1423, x = 36.21, y = 25.94, z = 125.3, spotsPacked = "36.2,25.9,125.3,55,1;36.1,20.8,130.8,55,2;36.3,16.8,139.1,55,3;31.4,17.1,149.8,55,2;30.8,22.6,123.9,55,2;32.1,27.5,131.9,55,4;26.8,26.3,115.5,55,3;23.3,21.8,142.3,55,2;21.5,26.5,112.4,81,4;13.6,24.9,110.9,97,6;18.5,14.3,157.6,55,2", spread = true, lvl = 55, optional = true, note = "{npc:8530}: a {npc:11064} rises where one dies" },
 						{ t = "kill", quest = 5211, title = "Defenders of Darrowshire", target = "Gibbering Ghoul", npc = 8531, map = 1423, x = 52.71, y = 54.82, z = 74.4, spotsPacked = "53.4,56.8,73.6,76,4;52.2,62.1,82.5,51,3;52.7,54.8,74.4,15,1,1", lvl = 57, optional = true, note = "{npc:8531}: leaves a spirit too" },
 						{ t = "kill", quest = 5211, title = "Defenders of Darrowshire", target = "Diseased Flayer", npc = 8532, map = 1423, x = 57.02, y = 34.04, spotsPacked = "57,32,76.4,57,9;59.9,31.4,,50,5;68.2,38.4,75.2,56,5;70.1,36.1,,40,4;72.4,30.7,,40,2;76.4,35.9,,40,3;69.1,46.3,83.8,50,6;67.2,42.8,81,64,13;34.4,40,179.1,40,4;31.9,44,178.5,56,7;31,47.7,174.3,57,10;28.8,52.5,123.2,54,5;58.8,33.2,75.9,40,8,1;57.7,28.6,84.8,51,6,1;72,33.6,162.5,45,7,1;74.3,36.3,,40,4,1;74.4,32.1,,48,6,1;35.8,43,,40,2,1", spread = true, lvl = 59, optional = true, note = "{npc:8532}: leaves a spirit too" },
