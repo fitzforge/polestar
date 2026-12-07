@@ -16783,6 +16783,50 @@
 			"pr": 3284
 		},
 		{
+			"id": "5435-winterspring-kernda-deadwood-totem-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 8470,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): Kernda would not take Deadwood Ritual Totem (8470), and the Alliance Winterspring guide's Kernda step held only `when onquest 8470`. Kernda takes the totem from Neutral with the Timbermaw, as the step's own tip says; every other Kernda hand-in in the guides (Alliance and Horde Felwood, Horde Eastern Plaguelands and Felwood, and the Timbermaw Hold reputation guide after its Neutral goal) already shows only from Neutral. The step now does too.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 8470 reputation Timbermaw Hold (576) 0 (Neutral); item 20741 starts it"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5435: the hand-in refused at Unfriendly"
+				}
+			],
+			"issue": 5435
+		},
+		{
+			"id": "5435-winterspring-kernda-winterfall-totem-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 8471,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): Kernda would not take Winterfall Ritual Totem (8471), and the Alliance Winterspring guide's Kernda step held only `when onquest 8471`. Kernda takes the totem from Neutral with the Timbermaw, as the step's own tip says; every other Kernda hand-in in the guides (Alliance and Horde Felwood, Horde Eastern Plaguelands and Felwood, and the Timbermaw Hold reputation guide after its Neutral goal) already shows only from Neutral. The step now does too.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 8471 reputation Timbermaw Hold (576) 0 (Neutral); item 20742 starts it"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5435: the hand-in refused at Unfriendly"
+				}
+			],
+			"issue": 5435
+		},
+		{
 			"id": "horde-searing-gorge-flames-casing-level-52",
 			"faction": "Horde",
 			"at": {
