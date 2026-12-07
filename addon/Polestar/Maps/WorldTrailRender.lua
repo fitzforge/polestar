@@ -416,6 +416,8 @@ local function trackMouse(elapsed)
 		if enabled then
 			local id = (GP.GetActiveDeviceID and call(GP.GetActiveDeviceID)) or (GP.GetCombinedDeviceID and call(GP.GetCombinedDeviceID))
 			local st = id and call(GP.GetDeviceMappedState, id) or call(GP.GetDeviceMappedState)
+			-- The client makes a new table for each read: the jump check (jumpKeyDown) uses this one.
+			pad.state, pad.stateAt = st, clock
 			if type(st) == "table" and type(st.sticks) == "table" then
 				if pad.dev ~= id or pad.stickCount ~= st.stickCount then
 					pad.dev, pad.stickCount, pad.camIdx, pad.moveIdx = id, st.stickCount, nil, nil
@@ -635,8 +637,12 @@ local function jumpKeyDown()
 	-- binding of JUMP (and PAD1 when Gamepad UI is active without an explicit PAD binding).
 	local GP = C_GamePad
 	if GP and GP.GetDeviceMappedState and GP.ButtonBindingToIndex and (mouse.pad.active or (ns.GamepadUI and ns.GamepadUI())) then
-		local id = (GP.GetActiveDeviceID and call(GP.GetActiveDeviceID)) or (GP.GetCombinedDeviceID and call(GP.GetCombinedDeviceID))
-		local st = id and call(GP.GetDeviceMappedState, id) or call(GP.GetDeviceMappedState)
+		local pad = mouse.pad
+		local st = pad.stateAt == clock and pad.state
+		if not st then
+			local id = (GP.GetActiveDeviceID and call(GP.GetActiveDeviceID)) or (GP.GetCombinedDeviceID and call(GP.GetCombinedDeviceID))
+			st = id and call(GP.GetDeviceMappedState, id) or call(GP.GetDeviceMappedState)
+		end
 		if type(st) == "table" and type(st.buttons) == "table" then
 			readable = true
 			local sawPad = false
@@ -720,10 +726,13 @@ end
 -- Yaw and pitch from the marker for a waypoint `dz` above the feet. When the
 -- marker's distance is longer than the flat distance to it (a distance
 -- measured in 3D) the height is that difference instead: the two heights it
--- could be, the one keeping the camera's pitch steadiest wins.
+-- could be, the one keeping the camera's pitch steadiest wins. The solution is
+-- the one table `solved` (and solveHeld's `pitchHeld`), filled again each paint:
+-- a solve runs on every paint the marker is in view. `scratch`: a trial camera.
+local solved, pitchHeld, scratch = {}, {}, {}
 local function solveWithHeight(rx, ry, d3, ax, ay, zoom, focal, width, height, yaw0, dz)
 	local d2 = math.sqrt(rx * rx + ry * ry)
-	local best
+	local found = false
 	local h = d3 and d3 > d2 + 1 and math.sqrt(d3 * d3 - d2 * d2) or 0
 	-- Above or below is not chosen afresh where this place has been found to lie on one side (`dz`, the height
 	-- it is expected at): chosen by the steadier tilt each time, a drag that tilts the view by about as much as
@@ -735,16 +744,23 @@ local function solveWithHeight(rx, ry, d3, ax, ay, zoom, focal, width, height, y
 	local keep = camState.stale and camState.usual or camState.pitch
 	local apart
 	local pivot = Trail.PivotHeight()
-	for _, z in ipairs(side and { side, -side } or h > 0 and { h, -h } or { dz }) do
+	-- The heights tried: the known side first, then the other; both ways round with none known; else dz.
+	local first = side or (h > 0 and h) or dz
+	local tries = (side or h > 0) and 2 or 1
+	for i = 1, tries do
+		local z = i == 1 and first or -first
 		local yaw, pitch, miss = Trail.SolveCamera(rx, ry, ax, ay, zoom, focal, width, height, yaw0, camState.pitch, false, z, pivot)
 		if yaw and miss <= 4 then
 			local jump = math.abs(pitch - keep)
-			if best then apart = math.abs(pitch - best.pitch) end
-			if not best or jump < best.jump then best = { yaw = yaw, pitch = pitch, miss = miss, dz = z, jump = jump } end
+			if found then apart = math.abs(pitch - solved.pitch) end
+			if not found or jump < solved.jump then
+				found = true
+				solved.yaw, solved.pitch, solved.miss, solved.dz, solved.jump = yaw, pitch, miss, z, jump
+			end
 			if side then break end
 		end
 	end
-	return best, h > 0, apart
+	return found and solved or nil, h > 0, apart
 end
 
 -- With the pitch held: the yaw, and the height the marker then stands at.
@@ -755,10 +771,11 @@ local function solveHeld(rx, ry, ax, ay, zoom, focal, width, height, yaw0, dz)
 		local _
 		yaw, _, miss = Trail.SolveCamera(rx, ry, ax, ay, zoom, focal, width, height, yaw or yaw0, camState.pitch, true, dz, pivot)
 		if not yaw or miss > 4 then return nil end
-		dz = Trail.HeightAt(Trail.Camera(yaw, camState.pitch, zoom, focal, width, height, pivot), rx, ry, ay)
+		dz = Trail.HeightAt(Trail.Camera(yaw, camState.pitch, zoom, focal, width, height, pivot, scratch), rx, ry, ay)
 		if not dz then return nil end
 	end
-	return { yaw = yaw, pitch = camState.pitch, miss = miss, dz = dz }
+	pitchHeld.yaw, pitchHeld.pitch, pitchHeld.miss, pitchHeld.dz = yaw, camState.pitch, miss, dz
+	return pitchHeld
 end
 
 -- The flat distance to a place `away` yards off through the air and `dz` above or below.
@@ -929,7 +946,7 @@ local function tiltContradicted(c, px, py, path, yaw, zoom, focal, width, height
 	if gc ~= c then return false end
 	local rx, ry = gx - px, gy - py
 	local pivot = Trail.PivotHeight()
-	local cam = Trail.Camera(yaw, camState.pitch, zoom, focal, width, height, pivot)
+	local cam = Trail.Camera(yaw, camState.pitch, zoom, focal, width, height, pivot, scratch)
 	local sx, sy, depth = Trail.Project(cam, rx, ry, camState.markZ or 0)
 	if not sx or depth < 5 then return false end
 	local top = height - Trail.PIN_INSET
@@ -948,7 +965,7 @@ local function tiltContradicted(c, px, py, path, yaw, zoom, focal, width, height
 			local lo, hi = camState.pitch, LOOK_DOWN
 			for _ = 1, 14 do
 				local mid = (lo + hi) / 2
-				_, y = Trail.Project(Trail.Camera(yaw, mid, zoom, focal, width, height, pivot), rx, ry, hz)
+				_, y = Trail.Project(Trail.Camera(yaw, mid, zoom, focal, width, height, pivot, scratch), rx, ry, hz)
 				if y and y < top then lo = mid else hi = mid end
 			end
 			return false, hi
@@ -1050,7 +1067,14 @@ local function pauseCameraTracking()
 	mouse.dy, mouse.dragged, mouse.blind, mouse.facing, mouse.pitch, mouse.leftWorld = 0, nil, nil, nil, nil, nil
 	local pad = mouse.pad
 	pad.dx, pad.dy, pad.dragged, pad.stepDx, pad.stepDy, pad.stepDragged, pad.looking, pad.facing = 0, 0, nil, 0, 0, nil, false, nil
-	for _, s in ipairs({ mouse.turns, mouse.tilts, pad.turns, pad.tilts }) do s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil end
+	local s = mouse.turns
+	s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil
+	s = mouse.tilts
+	s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil
+	s = pad.turns
+	s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil
+	s = pad.tilts
+	s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil
 end
 
 local function reckoned(zoom, measured)
@@ -1361,26 +1385,25 @@ local GROW_W = 2.2        -- growing in about a second and a half
 local GROW_HOLD = 0.5     -- seconds more must be in view before the trail grows
 local sight = { cutAt = nil, pending = nil, target = nil, drawn = nil, v = 0, at = -1, over = 0, visible = nil }
 
+-- Whether the point `a` yards along the path is in view from (ox, oy, oz) (Terrain.Sees; bx, by: the player, for
+-- a ray from the camera), or nil when its ground is not known.
+local function seesAt(path, a, ox, oy, oz, eyeIndoor, fl, bx, by)
+	local gz = profileAt(a)
+	if not gz then return nil end
+	local wx, wy = Trail.PointAt(path, a)
+	return Terrain.Sees(ox, oy, oz, wx, wy, gz + 1, eyeIndoor, fl, bx, by)
+end
+
 local function evaluateSight(path, px, py, along, maxLen, cam)
 	local fl = heights.floor
 	if not fl then return nil, true end
 	local eyeIndoor = IsIndoors and IsIndoors() and true or false
-	local ox, oy, oz, boom = px, py, fl + EYE, false
-	if cam then
-		ox, oy, oz = px + cam.x, py + cam.y, fl + cam.z
-		boom = true
-	end
-	local function sees(a)
-		local gz = profileAt(a)
-		if not gz then return nil end
-		local wx, wy = Trail.PointAt(path, a)
-		if boom then return Terrain.Sees(ox, oy, oz, wx, wy, gz + 1, eyeIndoor, fl, px, py) end
-		return Terrain.Sees(ox, oy, oz, wx, wy, gz + 1, eyeIndoor, fl)
-	end
+	local ox, oy, oz, bx, by = px, py, fl + EYE, nil, nil
+	if cam then ox, oy, oz, bx, by = px + cam.x, py + cam.y, fl + cam.z, px, py end
 	local visible, blockedAt = 0, nil
 	local d = SIGHT_STEP
 	while d <= maxLen do
-		local s = sees(along + d)
+		local s = seesAt(path, along + d, ox, oy, oz, eyeIndoor, fl, bx, by)
 		if s == nil then return visible, true end
 		if s then
 			visible, blockedAt = d, nil
@@ -1389,7 +1412,7 @@ local function evaluateSight(path, px, py, along, maxLen, cam)
 			local lo, hi = visible, blockedAt
 			for _ = 1, 2 do
 				local mid = (lo + hi) / 2
-				local m = sees(along + mid)
+				local m = seesAt(path, along + mid, ox, oy, oz, eyeIndoor, fl, bx, by)
 				if m == nil then break end
 				if m then lo = mid else hi = mid end
 			end
@@ -1650,6 +1673,131 @@ function Render.ResetGround()
 	dropFades()
 end
 
+-- One sparkle point of this paint's trail (Trail.Emit's fn): its glints, placed and kept. A file-level function
+-- reading this paint's values from `emitting` (drawCamera fills it), not a closure made on every paint.
+local emitting = {}
+local function emitOne(wx, wy, k, nx, ny, fade)
+	local e = emitting
+	local phase, spacing, start, along, stop, length, loose = e.phase, e.spacing, e.start, e.along, e.stop, e.length, e.loose
+	local offX, offY, baseZ, px, py, d2, slope, up = e.offX, e.offY, e.baseZ, e.px, e.py, e.d2, e.slope, e.up
+	local cam, lift, width, height, near, size, limit = e.cam, e.lift, e.width, e.height, e.near, e.size, e.limit
+	local rec, reveal, zoom, db, used, kept = e.rec, e.reveal, e.zoom, e.db, e.used, e.kept
+	local a = (k + phase) * spacing
+	local head = (a - start) / FADE_IN
+	if head < fade then fade = head end
+	local m = 1 - (a - along) / MERGE
+	if m > 0 then
+		m = m * m * (3 - 2 * m)
+		wx, wy = wx + offX * m, wy + offY * m
+	end
+	if a > stop then return false end
+	local tail = (stop - a) / (3 * spacing)
+	if tail < fade then fade = tail end
+	fade = fade * Trail.DistanceFade(a - along, length, db.groundFade)
+	if loose > 0.001 then
+		local far = 2 * (stop - a) / length
+		if far < 1 then fade = fade * (1 - loose + loose * (far > 0 and far or 0)) end
+	end
+	-- The ground here, once for all of this point's glints.
+	local pz = baseZ and profileAt(a)
+	-- XY merge and lateral scatter remain best-effort visuals, not sampled
+	-- ground away from the route. Do not extrapolate Z beyond strip coverage.
+	if heights.path and not pz then return false end
+	-- Near the character the trail is a wide volumetric stream of floating sparkles and
+	-- fairy dust; ahead it gently tapers into a luminous thread and fades away.
+	local u = (a - along) / length
+	if u < 0 then u = 0 elseif u > 1 then u = 1 end
+	local taper = 1 - u
+	local width2 = db.groundWidth * (0.18 + 0.82 * taper * taper)
+	-- Fractional slot count so outermost motes dissolve smoothly instead of popping out.
+	local extraFloat = db.groundWidth * 2.8 * (1 - u * 0.85)
+	local extra = math.ceil(extraFloat)
+	local tx, ty = ny, -nx
+	local buoyancy, maxFloat, animated = camState.buoyancy, camState.maxFloat, camState.animated
+	for j = 0, extra do
+		local slotFade = j == 0 and 1 or math.min(1, extraFloat - (j - 1))
+		if slotFade > 0.02 then
+			local id = j == 0 and k or k * 16 + j + 100000
+			local alpha, scale, rotation, side = Trail.Sparkle(id, clock, style, fade * slotFade)
+			if alpha > 0.01 then
+				local h5 = Trail.Hash(id, 5)
+				local h6 = Trail.Hash(id, 6)
+				local h7 = Trail.Hash(id, 7)
+				local h8 = Trail.Hash(id, 8)
+				local h9 = Trail.Hash(id, 9)
+				local lat, fwd, mul, floatZ = side * style.jitter, 0, 1, 0
+				local mote, hue, crest = false, 0, 0
+				if j == 0 then
+					-- Ground-anchored core starlight glint: keeps the chosen look's exact tint
+					-- and locks 3D depth to the path while gentle wave sway breathes life into
+					-- the ribbon; Height offset raises both core and floating dust together.
+					if buoyancy > 0.01 and animated then
+						local sway = math.sin(clock * 1.1 + k * 0.65) * 0.14 * taper
+						lat = lat + sway * buoyancy
+					end
+				else
+					-- Floating magical dust & mini glints: two natural layers (soft rising
+					-- micro-dust motes and crisp tiny sparkles) shimmering off the core.
+					hue = h8 * 2 - 1
+					crest = scale > 0.95 and (scale - 0.95) / 0.25 or 0
+					if crest > 1 then crest = 1 end
+					mote = h9 < 0.55
+					local life = animated and ((clock * (0.32 + 0.38 * h7) + h5) % 1) or h5
+					local lifeFade = animated and (0.28 + 0.72 * math.sin(life * math.pi)) or 1
+					alpha = alpha * lifeFade
+					local swirl = animated and math.sin(clock * (0.85 + 0.6 * h8) + h6 * 6.2832) * 0.22 or 0
+					local spread = (h5 * 2 - 1) * width2 + swirl * buoyancy
+					-- Rising motes drift slightly outward as they ascend.
+					lat = spread * (1 + 0.25 * life * buoyancy)
+					fwd = (h6 - 0.5) * spacing + (animated and (life - 0.5) * 0.35 * buoyancy or 0)
+					mul = mote and (0.38 + 0.30 * h7) or (0.52 + 0.34 * h7)
+					scale = scale * mul
+					if buoyancy > 0.01 then
+						floatZ = (0.14 + (0.32 + 0.64 * h8) * life) * buoyancy
+					end
+				end
+				if floatZ > maxFloat then floatZ = maxFloat end
+				if alpha > 0.01 then
+					local ox, oy = wx + nx * lat + tx * fwd - px, wy + ny * lat + ty * fwd - py
+					local hz
+					if pz then
+						hz = pz - baseZ
+					else
+						local way = math.sqrt(ox * ox + oy * oy) / d2
+						hz = slope * (way < 1 and way or 1) - up
+					end
+					local sx, sy, depth = Trail.Project(cam, ox, oy, hz + lift + floatZ)
+					if sx and sx >= 0 and sy >= 0 and sx <= width and sy <= height then
+						local ds = near / depth
+						if ds > 1.6 then ds = 1.6 end
+						local s = size * scale * ds
+						if s >= 2.5 then
+							used = used + 1
+							local dim = ds * (zoom > 2 and zoom + 3 or 5) / near -- the far end dims, whatever the zoom
+							-- Soft dissolve near the sprite ceiling instead of hard mid-air clipping.
+							local capFade = (limit > 16 and used > limit - 12) and ((limit - used + 1) / 12) or 1
+							local finalAlpha = alpha * (0.45 + 0.55 * (dim < 1 and dim or 1)) * reveal * capFade
+							local flatHalo = buoyancy < 0.1
+							place(gr, used, "BOTTOMLEFT", sx, sy, s, finalAlpha, rotation, flatHalo, crest, hue, mote)
+							kept = kept + 1
+							local q = rec[kept]
+							if not q then
+								q = {}
+								rec[kept] = q
+							end
+							q.x, q.y, q.id, q.fade, q.mul = ox + px, oy + py, id, fade * slotFade * reveal * capFade, mul
+							q.flat, q.crest, q.hue, q.mote, q.floatZ = flatHalo, crest, hue, mote, floatZ
+							if pz then q.z, q.rel = pz, nil else q.z, q.rel = nil, hz + up end
+							if used >= limit then e.used, e.kept = used, kept return false end
+						end
+					end
+				end
+			end
+		end
+	end
+	e.used, e.kept = used, kept
+end
+
 local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 	local db = NS.db
 	trackCamera()
@@ -1813,7 +1961,8 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 	camState.loose = loose
 	-- (The tilt goes flat as the trail shortens, and is the one read again the moment something reads it.)
 	if camState.adrift and pitch > camState.flatView then pitch = pitch + (camState.flatView - pitch) * loose end
-	local cam = Trail.Camera(yaw, pitch, zoom, focal, width, height, Trail.PivotHeight())
+	-- One camera table, filled again each paint (until then it is the last paint's: fromMarker reads it).
+	local cam = Trail.Camera(yaw, pitch, zoom, focal, width, height, Trail.PivotHeight(), camState.cam)
 	camState.cam = cam
 	-- A raised trail is never drawn above the camera's own height: from a
 	-- camera low on the ground it would hang in a view turned up at the sky.
@@ -1893,121 +2042,13 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 	-- origin) and begins somewhere else each time it is sampled again: counted from there, every sparkle
 	-- would take another number and another place, and the whole trail would be laid afresh.
 	local phase = groundPhase - (path.origin or 0) / spacing
-	Trail.Emit(path, start, spacing, phase, SCAN_LIMIT, function(wx, wy, k, nx, ny, fade)
-		local a = (k + phase) * spacing
-		local head = (a - start) / FADE_IN
-		if head < fade then fade = head end
-		local m = 1 - (a - along) / MERGE
-		if m > 0 then
-			m = m * m * (3 - 2 * m)
-			wx, wy = wx + offX * m, wy + offY * m
-		end
-		if a > stop then return false end
-		local tail = (stop - a) / (3 * spacing)
-		if tail < fade then fade = tail end
-		fade = fade * Trail.DistanceFade(a - along, length, db.groundFade)
-		if loose > 0.001 then
-			local far = 2 * (stop - a) / length
-			if far < 1 then fade = fade * (1 - loose + loose * (far > 0 and far or 0)) end
-		end
-		-- The ground here, once for all of this point's glints.
-		local pz = baseZ and profileAt(a)
-		-- XY merge and lateral scatter remain best-effort visuals, not sampled
-		-- ground away from the route. Do not extrapolate Z beyond strip coverage.
-		if heights.path and not pz then return false end
-		-- Near the character the trail is a wide volumetric stream of floating sparkles and
-		-- fairy dust; ahead it gently tapers into a luminous thread and fades away.
-		local u = (a - along) / length
-		if u < 0 then u = 0 elseif u > 1 then u = 1 end
-		local taper = 1 - u
-		local width2 = db.groundWidth * (0.18 + 0.82 * taper * taper)
-		-- Fractional slot count so outermost motes dissolve smoothly instead of popping out.
-		local extraFloat = db.groundWidth * 2.8 * (1 - u * 0.85)
-		local extra = math.ceil(extraFloat)
-		local tx, ty = ny, -nx
-		local buoyancy, maxFloat, animated = camState.buoyancy, camState.maxFloat, camState.animated
-		for j = 0, extra do
-			local slotFade = j == 0 and 1 or math.min(1, extraFloat - (j - 1))
-			if slotFade > 0.02 then
-				local id = j == 0 and k or k * 16 + j + 100000
-				local alpha, scale, rotation, side = Trail.Sparkle(id, clock, style, fade * slotFade)
-				if alpha > 0.01 then
-					local h5 = Trail.Hash(id, 5)
-					local h6 = Trail.Hash(id, 6)
-					local h7 = Trail.Hash(id, 7)
-					local h8 = Trail.Hash(id, 8)
-					local h9 = Trail.Hash(id, 9)
-					local lat, fwd, mul, floatZ = side * style.jitter, 0, 1, 0
-					local mote, hue, crest = false, 0, 0
-					if j == 0 then
-						-- Ground-anchored core starlight glint: keeps the chosen look's exact tint
-						-- and locks 3D depth to the path while gentle wave sway breathes life into
-						-- the ribbon; Height offset raises both core and floating dust together.
-						if buoyancy > 0.01 and animated then
-							local sway = math.sin(clock * 1.1 + k * 0.65) * 0.14 * taper
-							lat = lat + sway * buoyancy
-						end
-					else
-						-- Floating magical dust & mini glints: two natural layers (soft rising
-						-- micro-dust motes and crisp tiny sparkles) shimmering off the core.
-						hue = h8 * 2 - 1
-						crest = scale > 0.95 and (scale - 0.95) / 0.25 or 0
-						if crest > 1 then crest = 1 end
-						mote = h9 < 0.55
-						local life = animated and ((clock * (0.32 + 0.38 * h7) + h5) % 1) or h5
-						local lifeFade = animated and (0.28 + 0.72 * math.sin(life * math.pi)) or 1
-						alpha = alpha * lifeFade
-						local swirl = animated and math.sin(clock * (0.85 + 0.6 * h8) + h6 * 6.2832) * 0.22 or 0
-						local spread = (h5 * 2 - 1) * width2 + swirl * buoyancy
-						-- Rising motes drift slightly outward as they ascend.
-						lat = spread * (1 + 0.25 * life * buoyancy)
-						fwd = (h6 - 0.5) * spacing + (animated and (life - 0.5) * 0.35 * buoyancy or 0)
-						mul = mote and (0.38 + 0.30 * h7) or (0.52 + 0.34 * h7)
-						scale = scale * mul
-						if buoyancy > 0.01 then
-							floatZ = (0.14 + (0.32 + 0.64 * h8) * life) * buoyancy
-						end
-					end
-					if floatZ > maxFloat then floatZ = maxFloat end
-					if alpha > 0.01 then
-						local ox, oy = wx + nx * lat + tx * fwd - px, wy + ny * lat + ty * fwd - py
-						local hz
-						if pz then
-							hz = pz - baseZ
-						else
-							local way = math.sqrt(ox * ox + oy * oy) / d2
-							hz = slope * (way < 1 and way or 1) - up
-						end
-						local sx, sy, depth = Trail.Project(cam, ox, oy, hz + lift + floatZ)
-						if sx and sx >= 0 and sy >= 0 and sx <= width and sy <= height then
-							local ds = near / depth
-							if ds > 1.6 then ds = 1.6 end
-							local s = size * scale * ds
-							if s >= 2.5 then
-								used = used + 1
-								local dim = ds * (zoom > 2 and zoom + 3 or 5) / near -- the far end dims, whatever the zoom
-								-- Soft dissolve near the sprite ceiling instead of hard mid-air clipping.
-								local capFade = (limit > 16 and used > limit - 12) and ((limit - used + 1) / 12) or 1
-								local finalAlpha = alpha * (0.45 + 0.55 * (dim < 1 and dim or 1)) * reveal * capFade
-								local flatHalo = buoyancy < 0.1
-								place(gr, used, "BOTTOMLEFT", sx, sy, s, finalAlpha, rotation, flatHalo, crest, hue, mote)
-								kept = kept + 1
-								local q = rec[kept]
-								if not q then
-									q = {}
-									rec[kept] = q
-								end
-								q.x, q.y, q.id, q.fade, q.mul = ox + px, oy + py, id, fade * slotFade * reveal * capFade, mul
-								q.flat, q.crest, q.hue, q.mote, q.floatZ = flatHalo, crest, hue, mote, floatZ
-								if pz then q.z, q.rel = pz, nil else q.z, q.rel = nil, hz + up end
-								if used >= limit then return false end
-							end
-						end
-					end
-				end
-			end
-		end
-	end)
+	local e = emitting
+	e.phase, e.spacing, e.start, e.along, e.stop, e.length, e.loose = phase, spacing, start, along, stop, length, loose
+	e.offX, e.offY, e.baseZ, e.px, e.py, e.d2, e.slope, e.up = offX, offY, baseZ, px, py, d2, slope, up
+	e.cam, e.lift, e.width, e.height, e.near, e.size, e.limit = cam, lift, width, height, near, size, limit
+	e.rec, e.reveal, e.zoom, e.db, e.used, e.kept = rec, reveal, zoom, db, used, kept
+	Trail.Emit(path, start, spacing, phase, SCAN_LIMIT, emitOne)
+	used, kept = e.used, e.kept
 	rec.n, rec.seen, rec.level, rec.ground = kept, clock, reveal, baseZ and baseZ - up or nil
 	return drawFades(cam, px, py, baseZ, up, lift, width, height, zoom, used)
 end

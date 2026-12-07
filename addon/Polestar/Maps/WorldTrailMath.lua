@@ -213,7 +213,8 @@ function Trail.Focal(fov, height)
 	return height / 2 / math.tan(v)
 end
 
-function Trail.Camera(yaw, pitch, zoom, focal, width, height, pivot)
+-- out: a table to fill and return (the painter keeps a few and fills them each paint); a new one without it.
+function Trail.Camera(yaw, pitch, zoom, focal, width, height, pivot, out)
 	local cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
 	zoom = zoom and zoom > 0 and zoom or 0
 	local fx, fy, fz = cp * cy, cp * sy, -sp
@@ -229,13 +230,13 @@ function Trail.Camera(yaw, pitch, zoom, focal, width, height, pivot)
 		local back = Trail.pivotInPlace and sqrt(zoom * zoom - drop * drop) or drop / fz * cp
 		x, y, z = -back * cy, -back * sy, Trail.CAMERA_FLOOR
 	end
-	return {
-		x = x, y = y, z = z,
-		fx = fx, fy = fy, fz = fz,
-		rx = sy, ry = -cy, rz = 0,
-		ux = sp * cy, uy = sp * sy, uz = cp,
-		focal = focal, w = width, h = height,
-	}
+	out = out or {}
+	out.x, out.y, out.z = x, y, z
+	out.fx, out.fy, out.fz = fx, fy, fz
+	out.rx, out.ry, out.rz = sy, -cy, 0
+	out.ux, out.uy, out.uz = sp * cy, sp * sy, cp
+	out.focal, out.w, out.h = focal, width, height
+	return out
 end
 
 -- Screen x, y (pixels from the bottom left) and depth (yards along the view) of
@@ -336,18 +337,21 @@ end
 
 -- Yaw and pitch putting the point (gx, gy, gz) at screen (ax, ay), from a
 -- starting guess; with pitchFixed only the yaw moves. gz defaults to 0. Returns yaw, pitch and
--- the miss in pixels, or nil when it cannot be solved.
+-- the miss in pixels, or nil when it cannot be solved. Every trial camera is
+-- the one table `trial`: a solve runs on each paint the marker is in view.
+local trial = {}
+local function miss(a, b, zoom, focal, width, height, pivot, gx, gy, gz, ax, ay)
+	local sx, sy = Trail.Project(Trail.Camera(a, b, zoom, focal, width, height, pivot, trial), gx, gy, gz)
+	if not sx then return nil end
+	return sx - ax, sy - ay
+end
 function Trail.SolveCamera(gx, gy, ax, ay, zoom, focal, width, height, yaw, pitch, pitchFixed, gz, pivot)
 	local h = 1e-4
-	local function miss(a, b)
-		local sx, sy = Trail.Project(Trail.Camera(a, b, zoom, focal, width, height, pivot), gx, gy, gz or 0)
-		if not sx then return nil end
-		return sx - ax, sy - ay
-	end
+	gz = gz or 0
 	for _ = 1, 8 do
-		local ex, ey = miss(yaw, pitch)
+		local ex, ey = miss(yaw, pitch, zoom, focal, width, height, pivot, gx, gy, gz, ax, ay)
 		if not ex then return nil end
-		local ax1, ay1 = miss(yaw + h, pitch)
+		local ax1, ay1 = miss(yaw + h, pitch, zoom, focal, width, height, pivot, gx, gy, gz, ax, ay)
 		if not ax1 then return nil end
 		local j11, j21 = (ax1 - ex) / h, (ay1 - ey) / h
 		local dyaw, dpitch
@@ -355,7 +359,7 @@ function Trail.SolveCamera(gx, gy, ax, ay, zoom, focal, width, height, yaw, pitc
 			if abs(j11) < 1e-6 then return nil end
 			dyaw, dpitch = -ex / j11, 0
 		else
-			local bx1, by1 = miss(yaw, pitch + h)
+			local bx1, by1 = miss(yaw, pitch + h, zoom, focal, width, height, pivot, gx, gy, gz, ax, ay)
 			if not bx1 then return nil end
 			local j12, j22 = (bx1 - ex) / h, (by1 - ey) / h
 			local det = j11 * j22 - j12 * j21
@@ -370,7 +374,7 @@ function Trail.SolveCamera(gx, gy, ax, ay, zoom, focal, width, height, yaw, pitc
 		if pitch > 1.45 then pitch = 1.45 elseif pitch < -1.2 then pitch = -1.2 end
 		if abs(dyaw) < 1e-6 and abs(dpitch) < 1e-6 then break end
 	end
-	local ex, ey = miss(yaw, pitch)
+	local ex, ey = miss(yaw, pitch, zoom, focal, width, height, pivot, gx, gy, gz, ax, ay)
 	if not ex then return nil end
 	return yaw, pitch, sqrt(ex * ex + (pitchFixed and 0 or ey * ey))
 end

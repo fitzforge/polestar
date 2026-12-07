@@ -259,6 +259,14 @@ local RUN = 2               -- blocked cells in a row that block a ray (a lone t
 -- the game keeps the boom clear; the rest of the ray, beside the player too,
 -- is tested.
 local BOOM = 2
+-- A run of `solid` cells with nothing walkable, the ray at least as low as `lowest` over it, is a wall or rock if
+-- the ground `after` it is about as high as the ground before it (or higher) and the ray went low over it; it is
+-- the drop below a ledge or a steep bank if the ground after is lower: the ray passes over it.
+local function isWall(solid, after, ground, lowest)
+	if solid < RUN then return false end
+	if after < ground - 3 then return lowest < after end
+	return lowest < ground + WALL
+end
 function Terrain.Sees(ex, ey, ez, tx, ty, tz, eyeIndoor, groundZ, bx, by)
 	local dx, dy = tx - ex, ty - ey
 	local len = sqrt(dx * dx + dy * dy)
@@ -273,15 +281,6 @@ function Terrain.Sees(ex, ey, ez, tx, ty, tz, eyeIndoor, groundZ, bx, by)
 	local run, lastKey = 0, nil          -- blocked cells in a row (walls the maps draw, hills)
 	local solid, solidKey, lowest = 0, nil, huge -- a run of cells with nothing walkable, undecided
 	local ground = groundZ or (ez - 2)   -- the ground the ray last passed over
-	-- A run of cells with nothing walkable is a wall or rock if the ground
-	-- after it is about as high as before (or higher) and the ray went low
-	-- over it; it is the drop below a ledge or a steep bank if the ground after
-	-- is lower: the ray passes over it.
-	local function wall(after)
-		if solid < RUN then return false end
-		if after < ground - 3 then return lowest < after end
-		return lowest < ground + WALL
-	end
 	while t < len - STEP do
 		local f = t / len
 		local sx, sy = ex + dx * f, ey + dy * f
@@ -319,7 +318,7 @@ function Terrain.Sees(ex, ey, ez, tx, ty, tz, eyeIndoor, groundZ, bx, by)
 			if above and under then above = false end -- a hall's high ceiling, not rock
 			local after = top or (above and hr + ABOVE) or (hr - BELOW)
 			if solid > 0 then
-				if wall(after) then return false end
+				if isWall(solid, after, ground, lowest) then return false end
 				solid, solidKey, lowest = 0, nil, huge
 			end
 			local open
@@ -339,7 +338,7 @@ function Terrain.Sees(ex, ey, ez, tx, ty, tz, eyeIndoor, groundZ, bx, by)
 		end
 		t = t + STEP
 	end
-	if solid > 0 and wall(tz - 1) then return false end
+	if solid > 0 and isWall(solid, tz - 1, ground, lowest) then return false end
 	return true
 end
 
