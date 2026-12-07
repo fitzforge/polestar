@@ -756,3 +756,23 @@ emit(out)
 	// The object's id and kind stay (Dungeons/Pickup.lua atGiver, Engine latchCast); only the line leaves it out.
 	assert.deepEqual(froms, [["Collect 一捆干草", 90202, "object"], ["Collect 燕麦 from Sack of Oats", 90203, "object"]]);
 });
+
+// #5408 (imp): a follow-up handed in at one talk (the Codex's `direct`: Bloodpetal Sprouts, from plants on the
+// ground, never in the log) is a collect step and then its hand-in; its step says what the items are for (the
+// Codex's how), as a carried quest's work does.
+test("a direct follow-up's errand carries its how on the step (#5408)", () => {
+	const [steps] = run(`
+OBJECTS[90202] = { id = 90202, name = "Shard Sprout", spawns = { { map = 1454, x = 40, y = 80 } } }
+ITEMS[90302] = { id = 90302, name = "Shard Sprout", sources = { { type = "object", object = 90202, chance = 100 } } }
+QUESTS[90402] = quest(90402, "Shard Sprouts", 90101, { { type = "item", id = 90302, count = 3, text = "Shard Sprout" } },
+	"Pick three Shard Sprouts by the gate, then bring them to Uthel'nay: he takes them in one talk.")
+QUESTS[90402].direct, QUESTS[90402].pre = true, { 7068 }
+C.FollowUps = function(id) if id == 7068 then return { QUESTS[90402] } end return {} end
+on(7068, true)
+emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
+`);
+	const titles = steps.map((s) => s.title).join(' | ');
+	const sprouts = at(steps, (s) => s.title === 'Shard Sprouts');
+	assert.ok(sprouts >= 0, titles);
+	assert.equal(steps[sprouts].note, "Pick three Shard Sprouts by the gate, then bring them to Uthel'nay: he takes them in one talk.");
+});
