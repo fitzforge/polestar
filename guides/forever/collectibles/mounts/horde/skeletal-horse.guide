@@ -14,8 +14,16 @@ zone Tirisfal Glades
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first skeletal horse is
+# free through two quests: Velma Warnam's Learning to Ride (97203, learn
+# Riding), handed in to Zachariah Post, then Zachariah Post's A Steed in Death
+# as They Were in Life (96997: talk to each skeletal horse on show, pick one as
+# the reward). Players' recordings to 2026-11-19: 21 people took Learning to
+# Ride and 18 A Steed in Death as They Were in Life, all Undead; no race's
+# trainer or vendor offered its quests to 11 people of other races at 40 or
+# more. Every race's mount quests close each other: one free first mount per
+# character.
+# ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Undead Horsemanship (10906;
 # MountCapability), which SkillLineAbility gives only Undead with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -30,10 +38,22 @@ zone Tirisfal Glades
 
 step Learn to ride
   zone Tirisfal Glades
-  tip Velma Warnam and Zachariah Post's stable are in Brill, Tirisfal Glades. At 40 Velma Warnam teaches Riding to Undead for 100g (10% less at Honored with Undercity), and it comes with a skeletal horse. Other races learn Riding, with their own first mount, at their own race's riding trainer.
+  tip Velma Warnam and Zachariah Post's stable are in Brill, Tirisfal Glades. At 40 Velma Warnam teaches Riding to Undead for 100g (10% less at Honored with Undercity). Take Velma Warnam's quest, Learning to Ride, as you train: it sends you to Zachariah Post for your free first skeletal horse. Other races learn Riding, and get their own free first mount, at their own race's riding trainer.
   level 40
+  accept 97203 only Undead            -- Velma Warnam: Learning to Ride
   train 4773 only Undead              -- Velma Warnam, riding trainer
   skill Riding 75
+
+step Your free skeletal horse
+  only Undead
+  tip Zachariah Post takes Learning to Ride and offers A Steed in Death as They Were in Life: talk to each skeletal horse at the stable, then go back to Zachariah Post and pick the one you like as your reward. It's one free mount per character.
+  turnin 97203                        -- Zachariah Post
+  accept 96997                        -- Zachariah Post: A Steed in Death as They Were in Life
+  talk 267357 quest 96997.1           -- Red Skeletal Horse
+  talk 267364 quest 96997.2           -- Brown Skeletal Horse
+  talk 267358 quest 96997.3           -- Blue Skeletal Horse
+  talk 267354 quest 96997.4           -- Black Skeletal Horse
+  turnin 96997                        -- pick your skeletal horse
 
 step Undead Horsemanship for other races
   only Orc,Tauren,Troll,Skyborne
@@ -43,7 +63,7 @@ step Undead Horsemanship for other races
   train 4773                          -- Velma Warnam, Undead Horsemanship
 
 step Pick a colour
-  tip Zachariah Post sells the other colours (20g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first skeletal horse is free through the quest above. Zachariah Post sells the other colours (20g each in the Forever client): buy any you want, or none.
   vendor 4731                         -- Zachariah Post
   buy 13331 npc 4731 optional         -- Red Skeletal Horse, 20g
   buy 13332 npc 4731 optional         -- Blue Skeletal Horse, 20g

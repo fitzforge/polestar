@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 29] = [
+const QUEST_FIELDS: [&str; 31] = [
 	"title",
 	"level",
 	"minLevel",
@@ -570,6 +570,10 @@ const QUEST_FIELDS: [&str; 29] = [
 	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
 	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
 	"unseen",
+	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
+	"kind",
+	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
+	"area",
 ];
 
 struct Ck<'a> {
@@ -859,9 +863,14 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 		for (k, v) in set.entries() {
 			let a = format!("{at}.set.{k}");
 			match &*k {
-				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" => {
+				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" | "area" => {
 					if !(v.is_nullish() || v.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(&a, format!("{} must be a whole number or null", show(&v)));
+					}
+				}
+				"kind" => {
+					if !v.as_str().is_some_and(|s| crate::codex::questlog::KINDS.contains(&s)) {
+						ck.err(&a, format!("kind is one of {}", crate::codex::questlog::KINDS.join(", ")));
 					}
 				}
 				"title" | "objectiveText" => {
@@ -2388,6 +2397,16 @@ mod tests {
 		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "unseen": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
 		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "unseen": "yes" }}, {src} }} }} }}"#)), None, None);
 		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
+	// A quest's kind and log area for the Codex: one of its kinds, a whole AreaTable id.
+	#[test]
+	fn kind_is_one_of_the_codex_kinds_and_area_a_whole_number() {
+		let src = r##""source": { "kind": "in-game-check", "ref": "#1" }, "note": "the quest log says so""##;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "group-elite", "area": 1638 }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "elite", "area": "Thunder Bluff" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 2, "{bad:?}");
 	}
 
 	#[test]

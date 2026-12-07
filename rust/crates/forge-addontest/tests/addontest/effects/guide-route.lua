@@ -102,5 +102,9 @@ return {
 			open("test/reset")
 			E.Skip(); flush()
 		end, probe = function() return E.GetLiveStep() end },
+		-- The shopping list's window (UI/AuctionBuys.lua, #4274): shut, or open.
+		["Guide:Shopping list"] = { press = true, prepare = function() if PolestarAuctionBuys then PolestarAuctionBuys:Hide() end end,
+			probe = function() return PolestarAuctionBuys ~= nil and PolestarAuctionBuys:IsShown() or false end,
+			cleanup = function() if PolestarAuctionBuys then PolestarAuctionBuys:Hide() end end },
 	},
 }

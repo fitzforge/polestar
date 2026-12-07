@@ -251,14 +251,28 @@ fn test_creature(npcs: &V, id: f64) -> bool {
 	name.as_str().is_some_and(|n| RE.with(|r| r.is_match(n)) || forge_guide::placeholder::banned(n))
 }
 
-/// Sorted top-N sources from { "<id>": chance } (ties by id), the ones `keep` takes.
-fn top_sources(drops: &V, cap: usize, keep: impl Fn(f64) -> bool) -> Vec<(f64, f64)> {
-	let mut out: Vec<(f64, f64)> = if drops.is_object() {
-		drops.entries().into_iter().map(|(k, c)| (forge_guide::js::str_to_num(&k), round_chance(c.num()))).filter(|(id, _)| id.is_finite() && keep(*id)).collect()
+/// Whether the data puts NPC `id` anywhere players can meet it: a spawn on a map, or an instance (dungeon bosses
+/// and their mobs have no map spawns). The data keeps droppers that no spawn and no instance places, mostly from
+/// sources that list a creature Forever doesn't have, often at 100 % (Centaur Ear, #4842: four rare centaurs and two
+/// others with neither, at 100 %, filled six of its eight places ahead of every Kolkar and Magram centaur).
+fn placed_creature(npcs: &V, id: f64) -> bool {
+	let n = npcs.get(&num_str(id));
+	let filled = |v: V| v.as_obj().is_some_and(|o| !o.is_empty()) || v.as_arr().is_some_and(|a| !a.is_empty());
+	filled(n.get("spawns")) || filled(n.get("instances"))
+}
+
+/// Sorted top-N sources from { "<id>": chance }, the ones `keep` takes: those `placed` holds before the others, then
+/// best chance first, ties by id.
+fn top_sources(drops: &V, cap: usize, keep: impl Fn(f64) -> bool, placed: impl Fn(f64) -> bool) -> Vec<(f64, f64)> {
+	let mut out: Vec<(f64, f64, bool)> = if drops.is_object() {
+		drops.entries().into_iter().map(|(k, c)| (forge_guide::js::str_to_num(&k), round_chance(c.num()))).filter(|(id, _)| id.is_finite() && keep(*id)).map(|(id, c)| (id, c, placed(id))).collect()
 	} else {
 		Vec::new()
 	};
 	out.sort_by(|a, b| {
+		if a.2 != b.2 {
+			return b.2.cmp(&a.2);
+		}
 		let d = b.1 - a.1;
 		if d != 0.0 && !d.is_nan() {
 			return d.partial_cmp(&0.0).unwrap();
@@ -266,7 +280,7 @@ fn top_sources(drops: &V, cap: usize, keep: impl Fn(f64) -> bool) -> Vec<(f64, f
 		a.0.partial_cmp(&b.0).unwrap()
 	});
 	out.truncate(cap);
-	out
+	out.into_iter().map(|(id, c, _)| (id, c)).collect()
 }
 
 /// What comes out of each box: box id -> its contents, ascending (items.json `containers` lists the boxes an item
@@ -492,8 +506,8 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 			warnings.push(format!("item {id} referenced by a quest is missing from items.json"));
 			continue;
 		}
-		let droppers = top_sources(&field(&it, "drops", "npc"), o.max_droppers, |n| !test_creature(&npcs, n));
-		let obj_sources = top_sources(&field(&it, "drops", "object"), o.max_object_sources, |_| true);
+		let droppers = top_sources(&field(&it, "drops", "npc"), o.max_droppers, |n| !test_creature(&npcs, n), |n| placed_creature(&npcs, n));
+		let obj_sources = top_sources(&field(&it, "drops", "object"), o.max_object_sources, |_| true, |_| true);
 		let mut vendors = list(&it.get("vendors"));
 		vendors.sort_by(|a, b| a.partial_cmp(b).unwrap());
 		vendors.truncate(o.max_vendors);

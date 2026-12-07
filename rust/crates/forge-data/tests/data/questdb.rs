@@ -238,12 +238,36 @@ fn a_nameless_dropper_reads_a_fallback_name() {
 		drops["object"].as_object_mut().unwrap().insert("7983211".into(), Value::Null);
 	});
 	let out = build(&dir, &root(), &Options::default()).unwrap();
-	assert_eq!(out.db.items[&750], vals(json!(["Tough Wolf Meat", 2, 1982, 95, 299, 80, 1, 7983211, 0])), "both stay sources");
+	assert_eq!(out.db.items[&750], vals(json!(["Tough Wolf Meat", 2, 299, 80, 1982, 95, 1, 7983211, 0])), "both stay sources (1982, with no spawn, after 299)");
 	assert_eq!(out.db.npcs[&1982], vals(json!(["Unnamed creature"])));
 	assert_eq!(out.db.objects[&7983211], vals(json!(["Unnamed object"])));
 	for w in ["npc 1982", "object 7983211"] {
 		assert!(out.warnings.iter().any(|x| x.contains(w) && x.contains("no name")), "{w}: {:?}", out.warnings);
 	}
+}
+
+// Centaur Ear (6067, #4842): the data lists four rare centaurs and two other creatures that no spawn or instance
+// places, at 100 %, beside the Kolkar and Magram centaurs players loot the ears from (20-35 %). Best chance first,
+// those six took six of the eight places, and the quest's tooltips, target list and markers missed the centaurs
+// in the world. A dropper the data places (a spawn, or an instance for a dungeon's mobs) comes first; one it
+// doesn't only fills what is left.
+#[test]
+fn a_dropper_no_spawn_or_instance_places_comes_after_the_ones_in_the_world_4842() {
+	let dir = data_with("unplaced-droppers", |raw| {
+		let npcs = raw.get_mut("npcs.json").unwrap().as_object_mut().unwrap();
+		npcs.insert("10236".into(), json!({ "id": 10236, "name": "Wep", "level": 33, "spawns": [] }));
+		npcs.insert("4704".into(), json!({ "id": 4704, "name": "Maraudine Pack Runner", "level": 34, "spawns": {} }));
+		npcs.insert("3636".into(), json!({ "id": 3636, "name": "Deviate Ravager", "level": 18, "spawns": [], "instances": [43] }));
+		let drops = raw.get_mut("items.json").unwrap()["772"]["drops"]["npc"].as_object_mut().unwrap();
+		drops.insert("10236".into(), json!(100));
+		drops.insert("4704".into(), json!(100));
+		drops.insert("3636".into(), json!(30));
+	});
+	let two = build(&dir, &root(), &Options { max_droppers: 2, ..Options::default() }).unwrap();
+	assert_eq!(two.db.items[&772][1..6], vals(json!([2, 6, 40, 3636, 30])), "the spawned dropper, then the dungeon's");
+	assert!(!two.db.npcs.contains_key(&10236) && !two.db.npcs.contains_key(&4704), "no unplaced dropper pulled in");
+	let all = build(&dir, &root(), &Options::default()).unwrap();
+	assert_eq!(all.db.items[&772][1..12], vals(json!([5, 6, 40, 3636, 30, 40, 20.5, 4704, 100, 10236, 100])), "the unplaced ones fill the rest");
 }
 
 #[test]

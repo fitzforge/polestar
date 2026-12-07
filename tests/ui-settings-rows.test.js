@@ -161,3 +161,24 @@ test('a card title takes the skin\'s cardTitle colour: brightened text by defaul
 	}
 	assert.ok(near(out.own.halo[0], [1, 1, 1]), 'Halo: its title is its text, so the bright end');
 });
+
+test('indented child sliders under a switch line up with unindented sliders above them (#4312)', () => {
+	const out = onPage(`{
+		{ kind = "slider", key = "ui.scale", label = "Top slider", min = 0.7, max = 1.4, step = 0.05 },
+		{ kind = "toggle", key = "ui.compact", label = "Parent switch", children = {
+			{ kind = "slider", key = "ui.textSize", label = "Child slider", min = 0.7, max = 1.4, step = 0.05 },
+		} },
+	}`, `local top, child = rows["ui.scale"], rows["ui.textSize"]
+		local function sliderPos(r)
+			local _, _, _, rx = r:GetPoint(1)
+			local _, _, _, vx = r.Value:GetPoint(1)
+			return { rowX = rx, indent = rawget(r, "psIndent") or 0, width = r:GetWidth(),
+				rightEdge = rx + r:GetWidth() + vx }
+		end
+		emit({ top = sliderPos(top), child = sliderPos(child) })`,
+	'Polestar.Set("ui.compact", true)');
+	assert.ok(out.child.indent > 0, `child row is indented (${out.child.indent})`);
+	assert.equal(out.child.rowX, out.top.rowX + out.child.indent, 'child row shifts right by its indent');
+	assert.equal(out.child.rightEdge, out.top.rightEdge,
+		`child slider value edge (${out.child.rightEdge}) aligns with unindented slider (${out.top.rightEdge})`);
+});
