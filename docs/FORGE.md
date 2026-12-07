@@ -662,6 +662,7 @@ print the forge command to run):
 | `forge nav grid`, `prepare`, `pack`, `check`, `layers` | the walking grid, the walk graphs, Polestar_Nav's maps and their ground layers |
 | `forge release version`, `pack`, `notes`, `credits` | the version, the release zips, the release notes, the Guiding Stars page |
 | `forge changelog add`, `check`, `show`, `build` | the changelog fragments in `changes/` |
+| `forge diag report` | the report of a play session Polestar Diagnostics recorded: every frame of 50 ms or more and its cause ([addon/README.md](../addon/README.md)) |
 | `forge record import`, `pull`, `resession`, `learn` | players' recordings: the archive, and what it teaches about the quests Forever added ([forge/learn.md](forge/learn.md)) |
 
 `forge <command> --help` gives each one's options. The contributor tools `playtest`, `find`,

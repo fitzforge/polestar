@@ -868,6 +868,12 @@
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
+
+-- Machine-translated, to be reviewed (the guide menu's line on where players start and finish a leveling guide,
+-- 2 Dec 2026): translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   From players' recordings: most start around %s and finish around %s.
+--   Expected from our route model: start around %s, finish around %s.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "ruRU") then return end
 local L = ns.L
@@ -1100,6 +1106,7 @@ L["For %s, later on your route."] = "Для «%s», дальше по маршр
 L["kill %s as you meet them"] = "убивайте %s, когда встретите"
 L["Escort, about %d min"] = "Сопровождение, около %d мин."
 L["Escort"] = "Сопровождение"
+L["Escort %s"] = "Сопроводите: %s"
 L["%s; 1 in %d runs fails"] = "%s; проваливается 1 раз из %d"
 L["%s. Optional: the route doesn't need it."] = "%s. Необязательно: маршруту это не нужно."
 L["Kept for %s"] = "Оставлено для «%s»"
@@ -1140,6 +1147,9 @@ L["South %s"] = "%s, юг"
 L["Southwest %s"] = "%s, юго-запад"
 L["West %s"] = "%s, запад"
 L["Northwest %s"] = "%s, северо-запад"
+L["%s: %s %d/%d"] = "%s: %s %d/%d"
+L["%s drops it"] = "Выпадает с: %s"
+L["Your %s guide asks for it: what you loot counts there."] = "Это нужно гайду «%s»: добыча засчитывается там."
 L["Back into"] = "Вернуться в"
 
 -- Core/Automation.lua
@@ -1275,6 +1285,10 @@ L["Polestar is paused: the arrow follows the guide again once you leave the dung
 L["Fish here until %d"] = "Рыбачьте здесь до %d"
 L["Fish here"] = "Рыбачьте здесь"
 L["Search here"] = "Ищите здесь"
+L["Stay with her"] = "Держитесь рядом с ней"
+L["Stay with him"] = "Держитесь рядом с ним"
+L["Stay close"] = "Держитесь рядом"
+L["%s to go"] = "ещё %s"
 L["Arrived"] = "На месте"
 L["Click the arrow for the next spot"] = "Щелкните стрелку для следующей точки"
 L["Unknown zone"] = "Неизвестная зона"
@@ -2234,6 +2248,7 @@ L["/pole mount: how to get it"] = "/pole mount: как получить"
 L["No mount found on your target or mouseover."] = "У цели или под курсором нет транспорта."
 L["Look up your target's mount"] = "Узнать транспорт цели"
 L["Search guides, items, mounts, NPCs and quests"] = "Поиск гайдов, предметов, транспорта, NPC и заданий"
+-- L["Ctrl+Alt-click: guide me"] = ""
 
 -- Lookup/Options.lua
 L["Discovery"] = "Открытия"
@@ -2241,10 +2256,12 @@ L["How to get anything"] = "Как получить что угодно"
 L["Search every item, mount, pet, NPC and quest, and see where it comes from (/pole lookup)."] = "Ищите любой предмет, транспорт, питомца, NPC и задание и узнавайте, откуда они (/pole lookup)."
 L["Sources on item tooltips"] = "Источники в подсказках"
 L["The best one or two places to get an item, ranked for this character."] = "Одно-два лучших места получения предмета для этого персонажа."
-L["Alt-click an item for a guide"] = "Alt-щелчок по предмету — гайд"
-L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt-щелчок по ссылке, предмету в сумке или добыче открывает гайд к его получению."
 L["Spot other players' mounts"] = "Узнавать транспорт игроков"
 L["Name the mount of a player you target or point at, and where it comes from (/pole mount)."] = "Называет транспорт игрока в цели или под курсором и откуда он (/pole mount)."
+-- L["Click an item for a guide"] = ""
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it. You can require Ctrl as well below."] = ""
+-- L["Require Ctrl+Alt-click"] = ""
+-- L["Use Ctrl+Alt-click for Lookup instead of Alt-click. This replaces Ctrl+Alt-click item marking; the marking keys still work."] = ""
 
 -- Dungeons/Dungeons.lua
 L["Dungeon quests, bosses and entrances"] = "Задания, боссы и входы подземелий"
@@ -2368,6 +2385,7 @@ L["Mage"] = "Маг"
 L["Warlock"] = "Чернокнижник"
 L["Druid"] = "Друид"
 L["Escort: if the NPC is not there, wait for it to respawn"] = "Сопровождение: если NPC нет на месте, дождитесь его появления"
+L["If %s isn't there, wait for the respawn"] = "Если %s нет на месте, дождитесь появления"
 L["Need a group? Press %s for the group finder."] = "Нужна группа? Нажмите %s, чтобы открыть поиск группы."
 L["Need a group? Open the group finder."] = "Нужна группа? Откройте поиск группы."
 L["%s XP to go"] = "Осталось %s XP"
@@ -2416,6 +2434,8 @@ L["or %s"] = "или %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Необязательно: купить на аукционе (/polestar ah)"
 -- L["%s, outside the instance"] = ""
 -- L["Starts the quest %s"] = ""
+L["From players' recordings: most start around %s and finish around %s."] = "По записям игроков: большинство начинает примерно на уровне %s и заканчивает примерно на уровне %s."
+L["Expected from our route model: start around %s, finish around %s."] = "По нашей модели маршрута: начало примерно на уровне %s, конец примерно на уровне %s."
 
 -- UI/GuideFrame.lua
 L["Location"] = "Место"
@@ -2817,7 +2837,6 @@ L["Load it anyway? They stay in your log, and the guide lists who takes each in.
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "Эта зона появилась в Forever. Ее гайд экспериментальный и еще в работе: спасибо, что пробуете его."
 L["This zone is new in Forever."] = "Эта зона появилась в Forever."
 L["Suggested"] = "Рекомендуемый"
-L["The guides window only. Click to pick a size; right-click to reset."] = "Только окно гайдов. Нажмите, чтобы выбрать размер; правый клик — сброс."
 L["Quests in"] = "Задания в"
 L["Passes through"] = "Проходит через"
 L["Tools"] = "Инструменты"
@@ -2970,6 +2989,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "Подз
 L["Levels %s"] = "Уровни %s"
 L["1 dungeon"] = "1 подземелье"
 L["%d dungeons"] = "Подземелий: %d"
+L["Dungeons: %s."] = "Подземелья: %s."
 L["Level not known"] = "Уровень неизвестен"
 L["No dungeon by that name"] = "Нет подземелья с таким названием"
 L["Nothing here yet"] = "Здесь пока пусто"
@@ -3584,6 +3604,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "Насколько близко к центру области появления нужно быть, чтобы показать подсказку. Она исчезает чуть дальше."
 L["Flight paths you pass"] = "Маршруты полета по пути"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "Также дружественный распорядитель полетов рядом с вами, чей маршрут полета вы еще не изучили. Если изучить его, более поздний шаг гайда для него тоже будет отмечен."
+L["Flight paths: how far out of your way"] = "Маршруты полета: насколько в стороне"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "Сколько секунд лишнего пути может стоить распорядитель полетов, чей маршрут полета вы еще не изучили: до него и обратно на маршрут. Распорядитель в городе, где вы находитесь, показывается всегда; 0 — только такие."
 L["Detour captions"] = "Подписи об обходе"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "Под пешим участком пути пишет, когда он обходит город другой фракции: «Обход: Южнобережье». Только пишет: маршрут и стрелка не меняются."
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "Ручные отметки и пропуски, текущий гайд, начиная с последнего продвижения по заданиям."
@@ -3688,6 +3710,8 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+L["Items for your other guides"] = "Предметы для других гайдов"
+L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "А также предмет, который нужен другой открытой вкладке гайда на её текущем шаге (мясо для гайда по кулинарии, предмет для задания), если его роняют существа рядом с вами. Добыча засчитывается там."
 -- L["A pause outside a dungeon lasts"] = ""
 -- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
 -- L["Until I resume it"] = ""
@@ -4579,7 +4603,6 @@ L["Lists the quests in your log the route doesn't need: those it never hands in,
 L["Where it is turned in is not known"] = "Неизвестно, где сдать"
 L["Finished quests you're still carrying"] = "Выполненные задания, которые вы ещё не сдали"
 L["The route hands in every finished quest in your log."] = "Маршрут сдаёт все выполненные задания из вашего журнала."
-L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Выполнены, но маршрут впереди их не сдаёт: здесь указано, кому сдать каждое. «Вести меня» проведёт к ним, начиная с ближайшего. Серое задание почти не даёт опыта: отмените его, если не будете проходить мимо."
 L["Finished quests you're still carrying (%d)"] = "Выполненные задания, которые вы ещё не сдали (%d)"
 L["Hand in your finished quests"] = "Сдайте выполненные задания"
 L["Handed in in %s"] = "Сдается в гайде %s"
@@ -4590,8 +4613,6 @@ L["Every quest in your log is part of your route."] = "Все задания в 
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "Ни один гайд вашего маршрута их не берет, не выполняет и не сдает. Оставьте нужные; «Отказаться» сначала спросит в окне самой игры."
 L["Finished: no guide of your route hands it in"] = "Выполнено: ни один гайд вашего маршрута его не сдает"
 L["Not in any guide of your route"] = "Нет ни в одном гайде вашего маршрута"
-L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "«Вести меня» открывает порядок пути для всех выполненных заданий в журнале, включая отложенные для следующего гайда."
-L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Каждое выполненное задание в журнале, включая задания на вашем маршруте. «Вести меня» оценивает порядок пути; задания без известного места остаются в списке для сдачи вручную. Серое задание почти не дает опыта."
 -- L["Click to open its dungeon page."] = ""
 
 -- UI/ClassCard.lua
@@ -4702,6 +4723,14 @@ L["Level %d · Dungeon"] = "Уровень %d · Подземелье"
 L["Or run %s (%s) with a group: 1 quest to pick up first."] = "Или пройдите %s (%s) в группе: сначала возьмите 1 задание."
 L["Or run %s (%s) with a group: %d quests to pick up first."] = "Или пройдите %s (%s) в группе. Сначала возьмите задания: %d."
 L["Or run %s (%s) with a group for a faster climb."] = "Или пройдите %s (%s) в группе, чтобы качаться быстрее."
+L["Run %s (%s) with a group: 1 quest, %s toward level %d."] = "Пройдите %s (%s) в группе: 1 задание, %s к уровню %d."
+L["Run %s (%s) with a group: %d quests, %s toward level %d."] = "Пройдите %s (%s) в группе. Заданий: %d, %s к уровню %d."
+L["Run %s (%s) with a group: 1 quest to pick up first."] = "Пройдите %s (%s) в группе: сначала возьмите 1 задание."
+L["Run %s (%s) with a group: %d quests to pick up first."] = "Пройдите %s (%s) в группе. Сначала возьмите задания: %d."
+L["Run %s (%s) with a group for a faster climb to level %d."] = "Пройдите %s (%s) в группе, чтобы быстрее достичь уровня %d."
+L["grind %s at your pace"] = "гринд %s в вашем темпе"
+L["Skip this grind? The next quests are level %d, you are %d."] = "Пропустить этот гринд? Следующие задания %d уровня, а у вас %d."
+L["Skip again within %d seconds to skip it."] = "Пропустите еще раз в течение %d с, чтобы пропустить его."
 
 -- UI/WhileHere.lua
 L["While you're here"] = "Пока вы здесь"
@@ -6744,6 +6773,8 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["Max height"] = "Макс. высота"
 -- L["%s: on this step"] = "%s: на этом шаге"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "Ваши собственные задания как гайд, на отдельной вкладке: стрелка ведет к ближайшему, затем к следующему (/polestar free)."
+-- L["Alt-click an item for a guide"] = "Alt-щелчок по предмету — гайд"
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt-щелчок по ссылке, предмету в сумке или добыче открывает гайд к его получению."
 -- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "Щелчок по строке задачи или заголовку NPC вне боя также выбирает этого NPC целью, с теми же настройками меток, что и у кнопки цели. Текущая цель при этом заменяется; неудачный поиск сбрасывает её."
 -- L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "Два способа добавить в Polestar чужие гайды. Выберите подходящий."
 -- L["Community addon"] = "Аддон сообщества"

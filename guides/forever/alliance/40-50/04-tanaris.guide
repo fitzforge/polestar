@@ -137,7 +137,7 @@ step Ship Schedules
 
 step Security Chief Bilgewhizzle
   when onquest 2876
-  turnin 2876 optional                -- Security Chief Bilgewhizzle, inside
+  turnin 2876                         -- Security Chief Bilgewhizzle, inside
 
 step Noonshade Ruins
   tip Careful: Thieves cast Disarm. Rogues stay hidden with Sneak. Assassins use Execute when your health is at 20% or lower.

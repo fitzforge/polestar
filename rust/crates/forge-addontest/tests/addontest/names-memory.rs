@@ -24,12 +24,13 @@ const BUDGET: [(&str, f64, f64); 2] = [("deDE", 1131.0, 1162.0), ("ruRU", 1971.0
 /// 2026-11-26 (#4143) read deDE 64 / 68, ruRU 107 / 112, within 3 to 10 % of them, so they stay (docs/CI.md,
 /// "Memory budgets").
 const SUBZONE_BUDGET: [(&str, f64, f64); 2] = [("deDE", 68.0, 73.0), ("ruRU", 115.0, 119.0)];
-/// KiB a German client holds at login for its folder's Subzones.lua (the whole addon at login with the folder
-/// and without that file), measured here on 2026-11-14: 15,946 with it, 15,881 without, +66; the budget is that
-/// and about 5 % (+64 on 2026-11-26, #4143: it stays). The difference moves in steps of a table's growth, not with
-/// the subzones alone: on 2026-12-02 the same tree measured +64 without UI/RowItems.lua and +74 with it (#4991),
-/// code that has nothing to do with subzones; 80 leaves room for one such step.
-const SUBZONE_LOGIN: f64 = 80.0;
+/// KiB a German client holds at login for its folder's Subzones.lua: what the heap gives back, after login,
+/// once Polestar.Names lets go of the subzone chunks (the memory they alone hold), so code elsewhere that moves a
+/// shared table or the string table over a growth step cannot move it. (The whole heap with the file less the
+/// heap without it read +66 on 2026-11-14 and +64 on 2026-11-26, then +74 with an unrelated new UI file.)
+/// Measured here on next 2026-12-02: 63.7 (the same with 6,000 unrelated strings and keys added); the budget is
+/// that and 3 % (docs/CI.md, "Memory budgets").
+const SUBZONE_LOGIN: f64 = 66.0;
 
 /// Loads the committed `file` of locale's language folder on a client of that language, as its TOC does, and
 /// emits { resident, peak, probe } (`probe`: a Lua expression read after the load).
@@ -92,18 +93,31 @@ fn the_subzone_names_stay_within_their_memory_budget_2244() {
 }
 
 /// A German client's whole addon at login, its language folder loaded as Core/Locale.lua loads it (the folder's
-/// `files`, in TOC order): { kib (two full collects), loads (the folder's), apothecarium (Names.Get of a row) }.
-fn german_login(files: &[std::path::PathBuf]) -> serde_json::Value {
+/// `files`, in TOC order), `extra` Lua run before the addon: { subzones (KiB the subzone chunks alone hold: the heap after full collects, less the
+/// heap once Polestar.Names drops them), loads (the folder's), apothecarium (Names.Get of a row) }.
+fn german_login(files: &[std::path::PathBuf], extra: &str) -> serde_json::Value {
 	let list = files.iter().map(|f| lua_string(&f.to_string_lossy())).collect::<Vec<_>>().join(", ");
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua", "stub_packs.lua"],
-		before: format!("function GetLocale() return \"deDE\" end\nstub.packs.Polestar_deDE = {{ {list} }}"),
+		before: format!("function GetLocale() return \"deDE\" end\nstub.packs.Polestar_deDE = {{ {list} }}\n{extra}"),
 		addons: vec![Addon::name("Polestar")],
 		login: true,
 		script: r#"
 stub.advance(1)
-local function full() collectgarbage("collect"); collectgarbage("collect"); return collectgarbage("count") end
-emit({ kib = full(), loads = stub.packLoads.Polestar_deDE or 0, apothecarium = Polestar.Names.Get("subzone", 141154) or false })"#
+local apothecarium = Polestar.Names.Get("subzone", 141154) or false
+-- Four collects: the first ones also halve the lexer's buffer, which loading the chunks grew.
+local function full() for _ = 1, 4 do collectgarbage("collect") end return collectgarbage("count") end
+-- Names.lua's chunk store (its upvalue `chunks`), its subzone chunks and their weak cache let go.
+local store
+for i = 1, 50 do
+	local name, v = debug.getupvalue(Polestar.Names.AddChunk, i)
+	if not name then break end
+	if name == "chunks" then store = v end
+end
+assert(store and store.chunks, "Names.AddChunk keeps its chunks in an upvalue `chunks`")
+local held = full()
+store.chunks.subzone, store.cache.subzone = nil, nil
+emit({ subzones = held - full(), loads = stub.packLoads.Polestar_deDE or 0, apothecarium = apothecarium })"#
 			.into(),
 		..Default::default()
 	})
@@ -118,11 +132,17 @@ fn a_german_client_s_subzone_names_cost_at_most_their_budget_at_login_2244() {
 	let all = toc_files("Polestar_deDE").unwrap();
 	assert!(all.iter().any(|f| f.ends_with("Subzones.lua")), "the folder's TOC lists Subzones.lua");
 	let without: Vec<std::path::PathBuf> = all.iter().filter(|f| !f.ends_with("Subzones.lua")).cloned().collect();
-	let (with, none) = (german_login(&all), german_login(&without));
+	let (with, none) = (german_login(&all, ""), german_login(&without, ""));
 	assert_eq!((&with["loads"], &none["loads"]), (&serde_json::json!(1), &serde_json::json!(1)), "the folder loads once at login");
 	assert_eq!(with["apothecarium"], "Das Apothekarium");
 	assert_eq!(none["apothecarium"], false);
-	let (w, n) = (with["kib"].as_f64().unwrap(), none["kib"].as_f64().unwrap());
-	eprintln!("deDE at login: {w:.0} KiB with Subzones.lua, {n:.0} without: {:+.0} (budget {SUBZONE_LOGIN})", w - n);
-	assert!(w - n <= SUBZONE_LOGIN, "a German client's subzone names at login: {:.0} KiB, over {SUBZONE_LOGIN}", w - n);
+	let (w, n) = (with["subzones"].as_f64().unwrap(), none["subzones"].as_f64().unwrap());
+	eprintln!("deDE at login: the subzone chunks hold {w:.1} KiB (budget {SUBZONE_LOGIN}); without Subzones.lua {n:.1}");
+	assert!(n.abs() < 1.0, "without Subzones.lua no subzone chunk is held: {n:.1} KiB");
+	assert!(w > 20.0, "the subzone chunks are measured: {w:.1} KiB");
+	assert!(w <= SUBZONE_LOGIN, "a German client's subzone names at login: {w:.1} KiB, over {SUBZONE_LOGIN}");
+	// Unrelated memory (thousands of new strings and a table's keys, as other code adds) leaves the figure as it is.
+	let ballast = "local t = {} for i = 1, 6000 do t[\"ballast\" .. i] = { i } end _G.__ballast = t";
+	let shifted = german_login(&all, ballast)["subzones"].as_f64().unwrap();
+	assert!((shifted - w).abs() < 0.5, "the measure moved with unrelated memory: {w:.1} KiB, {shifted:.1} with it");
 }
