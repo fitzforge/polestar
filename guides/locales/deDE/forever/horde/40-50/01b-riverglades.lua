@@ -469,7 +469,6 @@ return {
 	-- Step 98: The ogre mine
 	["The ogre mine"] = "Die Ogermine",
 	-- plural, as words: Twilight Enforcers = {npc:256800} Twilight Enforcer
-	-- was: ["North of the camps the cult works ogre miners in a mine: talk five of them into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Nördlich der Lager lässt der Kult Ogerminenarbeiter in einer Mine schuften: Überrede fünf von ihnen, sich gegen ihre Herren zu erheben.\nVorsicht: Twilight-Vollstrecker (Elite, Stufe 45) laufen auf ihrem Weg durch die Lager am Mineneingang vorbei. Warte, bis einer vorbei ist, bevor du hineingehst."
 	["North of the camps the cult works ogre miners in a mine, and five of them can be talked into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Nördlich der Lager lässt der Kult Ogerbergarbeiter in einer Mine schuften, und fünf von ihnen lassen sich überreden, sich gegen ihre Herren zu erheben.\nVorsicht: Vollstrecker des Schattenhammers (Elite, Stufe 45) laufen auf ihrem Weg durch die Lager am Mineneingang vorbei. Warte, bis einer vorbei ist, bevor du hineingehst.",
 	-- plural, as words: Ogre Miners = {npc:260995} Ogre Miner
 	["recruit five Ogre Miners"] = "Rekrutiere fünf Ogerminenarbeiter",

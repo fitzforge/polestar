@@ -908,6 +908,8 @@ L["Another addon is keeping the guide window out of sight. Some UI addons show t
 L["Another addon is keeping the arrow out of sight. Some UI addons lead the way with their own arrow or route instead: turn that off in that addon to get it back."] = "다른 애드온이 화살표를 가리고 있습니다. 일부 UI 애드온은 대신 자체 화살표나 경로로 길을 안내합니다. 그 애드온에서 이 기능을 끄면 다시 나타납니다."
 L["Polestar is out of sight"] = "Polestar가 가려져 있음"
 L["Another addon is hiding the guide window or the arrow. The chat says how to get it back."] = "다른 애드온이 가이드 창이나 화살표를 숨기고 있습니다. 되돌리는 방법은 채팅창에 있습니다."
+-- L["%s m"] = ""
+-- L["%s yd"] = ""
 
 -- Core/Data.lua
 L["%s not installed"] = "%s 미설치"
@@ -1640,10 +1642,13 @@ L["Your own quests as a guide, in a tab of its own: the arrow takes them in the 
 -- L["Group and dungeon quests"] = ""
 -- L["Only first in a group"] = ""
 -- L["Order normally"] = ""
--- L["Only first in a group: a dungeon, raid or group quest comes after the quests you can do alone, until someone in your party has it too. Order normally: it takes its place like any other quest. A quest you pin comes first either way."] = ""
--- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 -- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 -- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
+-- L["Nameplate shows"] = ""
+-- L["The task's icon (a sword to kill, a bag to loot) and your progress, or only one of them."] = ""
+-- L["Icon and progress"] = ""
+-- L["Icon only"] = ""
+-- L["Progress only"] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s 완료"
@@ -1718,6 +1723,15 @@ L["Up to 10 hidden addon whispers a session, to players of your faction you targ
 L["You asked a moment ago: wait 1 second."] = "방금 요청했습니다: 1초 기다리십시오."
 L["With %s"] = "함께: %s"
 -- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
+-- L["Your copy of the guide differs from theirs: this is your step with the same quests."] = ""
+-- L["They run Polestar %s; you run %s."] = ""
+-- L["%s asked you to sync to their guide (%s), but you don't have it, or its guide pack is off."] = ""
+-- L["%s asked you to sync to their guide, but it isn't for your character."] = ""
+-- L["%s asked you to sync to their guide, but your copy of it lacks their step."] = ""
+-- L["%s can't sync: they don't have your guide, or its guide pack is off for them."] = ""
+-- L["%s can't sync: your guide isn't for their character."] = ""
+-- L["%s can't sync: their copy of your guide lacks your step."] = ""
+-- L["Asked your party again: try once more in a few seconds."] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "큰 향상"
@@ -1953,6 +1967,8 @@ L["Dragging the Polestar mark in combat places the buttons after the fight."] = 
 L["Press to equip"] = "눌러서 착용"
 L["Press to equip it."] = "누르면 착용합니다."
 -- L["Click to disenchant it."] = ""
+-- L["%s ×%d"] = ""
+-- L["Targets any of: %s"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "레벨 %d"
@@ -4673,6 +4689,11 @@ L["Not in any guide of your route"] = "경로의 어떤 가이드에도 없음"
 -- L["Guide me to this hand-in"] = ""
 -- L["Your route leaves these finished quests behind. Pick a quest's arrow for its hand-in. Guide me to all includes every finished quest in your log. Grey quests give almost no XP any more. Abandon them if you won't pass by."] = ""
 -- L["Pick a quest's arrow for its hand-in. Guide me to all estimates a travel order for every finished quest in your log. Unknown locations stay listed for manual hand-in. Grey quests give almost no XP any more."] = ""
+-- L["Select all"] = ""
+-- L["Abandon selected (%d)"] = ""
+-- L["Abandon selected"] = ""
+-- L["From %s (guide you left)"] = ""
+-- L["Behind you (%s)"] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "새 능력"
@@ -6608,6 +6629,7 @@ L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 -- L["Ctrl+Alt-click an item in your bags to add it here."] = ""
 -- L["Junk (%d)"] = ""
 -- L["Keep (%d)"] = ""
+
 -- Nav/WorldTrail.lua
 L["Stardust"] = "별가루"
 L["A short, wide drift of gold that starts a few steps ahead of you. The default."] = "몇 걸음 앞에서 시작하는 짧고 넓은 금빛 흐름. 기본값입니다."
@@ -6671,6 +6693,8 @@ L["Introduction"] = "소개"
 L["What the ground trail is, with its switch and four looks to try, each previewed."] = "지면 길잡이가 무엇인지, 켜기 스위치와 미리 볼 수 있는 모양 네 가지와 함께 보여 줍니다."
 L["Reset ground trail"] = "지면 길잡이 초기화"
 L["Reset only ground-trail settings and the saved custom look. Turns the ground trail off; map trails and other Polestar settings are unchanged."] = "지면 길잡이 설정과 저장한 모양만 초기화합니다. 지면 길잡이는 꺼지며, 지도 경로와 다른 Polestar 설정은 그대로입니다."
+-- L["Flow toward goal"] = ""
+-- L["Most sparkles shown"] = ""
 
 -- Intro.lua
 L["Optional sparkles on the ground ahead of you, along your route."] = "경로를 따라 앞쪽 바닥에 표시되는 선택형 반짝임."

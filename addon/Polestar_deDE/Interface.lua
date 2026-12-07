@@ -993,6 +993,8 @@ L["Another addon is keeping the guide window out of sight. Some UI addons show t
 L["Another addon is keeping the arrow out of sight. Some UI addons lead the way with their own arrow or route instead: turn that off in that addon to get it back."] = "Ein anderes Addon hält den Pfeil verborgen. Manche UI-Addons weisen den Weg stattdessen mit ihrem eigenen Pfeil oder ihrer eigenen Route: Schalte das in diesem Addon aus, um ihn zurückzubekommen."
 L["Polestar is out of sight"] = "Polestar ist verborgen"
 L["Another addon is hiding the guide window or the arrow. The chat says how to get it back."] = "Ein anderes Addon verbirgt das Guide-Fenster oder den Pfeil. Im Chat steht, wie du es zurückbekommst."
+-- L["%s m"] = ""
+-- L["%s yd"] = ""
 
 -- Core/Search.lua
 L["Guides"] = "Guides"
@@ -3015,10 +3017,13 @@ L["Name the Polestar guides that pick up, work or hand in a quest: on its toolti
 -- L["Group and dungeon quests"] = ""
 -- L["Only first in a group"] = ""
 -- L["Order normally"] = ""
--- L["Only first in a group: a dungeon, raid or group quest comes after the quests you can do alone, until someone in your party has it too. Order normally: it takes its place like any other quest. A quest you pin comes first either way."] = ""
--- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 -- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 -- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
+-- L["Nameplate shows"] = ""
+-- L["The task's icon (a sword to kill, a bag to loot) and your progress, or only one of them."] = ""
+-- L["Icon and progress"] = ""
+-- L["Icon only"] = ""
+-- L["Progress only"] = ""
 
 -- UI/Packs.lua (the pack report lines stay English: authors read them)
 L["turned off in the AddOns list"] = "in der AddOn-Liste ausgeschaltet"
@@ -3492,6 +3497,15 @@ L["Up to 10 hidden addon whispers a session, to players of your faction you targ
 L["You asked a moment ago: wait 1 second."] = "Du hast gerade erst gefragt: Warte 1 Sekunde."
 L["With %s"] = "Mit %s"
 L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = "Dein Guide ist für deinen Charakter gebaut (der Aufnahmedurchgang eines Dungeons, ein Nachschlage-Guide oder der freie Modus), deshalb kann sich deine Gruppe nicht darauf synchronisieren: Jeder öffnet seinen eigenen."
+-- L["Your copy of the guide differs from theirs: this is your step with the same quests."] = ""
+-- L["They run Polestar %s; you run %s."] = ""
+-- L["%s asked you to sync to their guide (%s), but you don't have it, or its guide pack is off."] = ""
+-- L["%s asked you to sync to their guide, but it isn't for your character."] = ""
+-- L["%s asked you to sync to their guide, but your copy of it lacks their step."] = ""
+-- L["%s can't sync: they don't have your guide, or its guide pack is off for them."] = ""
+-- L["%s can't sync: your guide isn't for their character."] = ""
+-- L["%s can't sync: their copy of your guide lacks your step."] = ""
+-- L["Asked your party again: try once more in a few seconds."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Aufzug nach %s"
@@ -3950,6 +3964,8 @@ L["Dragging the Polestar mark in combat places the buttons after the fight."] = 
 L["Press to equip"] = "Drücken zum Anlegen"
 L["Press to equip it."] = "Drücken, um es anzulegen."
 L["Click to disenchant it."] = "Klicken, um es zu entzaubern."
+-- L["%s ×%d"] = ""
+-- L["Targets any of: %s"] = ""
 
 -- Core/Import.lua
 L["Imported"] = "Importiert"
@@ -4397,6 +4413,11 @@ L["Click to open its dungeon page."] = "Klicken, um die Dungeon-Seite zu öffnen
 -- L["Guide me to this hand-in"] = ""
 -- L["Your route leaves these finished quests behind. Pick a quest's arrow for its hand-in. Guide me to all includes every finished quest in your log. Grey quests give almost no XP any more. Abandon them if you won't pass by."] = ""
 -- L["Pick a quest's arrow for its hand-in. Guide me to all estimates a travel order for every finished quest in your log. Unknown locations stay listed for manual hand-in. Grey quests give almost no XP any more."] = ""
+-- L["Select all"] = ""
+-- L["Abandon selected (%d)"] = ""
+-- L["Abandon selected"] = ""
+-- L["From %s (guide you left)"] = ""
+-- L["Behind you (%s)"] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NEUE FÄHIGKEIT"
@@ -6384,6 +6405,7 @@ L["Click to use it."] = "Zum Benutzen klicken."
 -- L["Ctrl+Alt-click an item in your bags to add it here."] = ""
 -- L["Junk (%d)"] = ""
 -- L["Keep (%d)"] = ""
+
 -- Nav/WorldTrail.lua
 L["Stardust"] = "Sternenstaub"
 L["A short, wide drift of gold that starts a few steps ahead of you. The default."] = "Ein kurzer, breiter Goldschleier, der ein paar Schritte vor dir beginnt. Die Standardeinstellung."
@@ -6447,6 +6469,8 @@ L["Introduction"] = "Einführung"
 L["What the ground trail is, with its switch and four looks to try, each previewed."] = "Was die Bodenspur ist, mit ihrem Schalter und vier Aussehen zum Ausprobieren, jedes mit Vorschau."
 L["Reset ground trail"] = "Bodenspur zurücksetzen"
 L["Reset only ground-trail settings and the saved custom look. Turns the ground trail off; map trails and other Polestar settings are unchanged."] = "Setzt nur die Einstellungen der Bodenspur und das gespeicherte eigene Aussehen zurück. Schaltet die Bodenspur aus; Kartenspuren und andere Polestar-Einstellungen bleiben unverändert."
+-- L["Flow toward goal"] = ""
+-- L["Most sparkles shown"] = ""
 
 -- Intro.lua
 L["Optional sparkles on the ground ahead of you, along your route."] = "Optionale Funken auf dem Boden vor dir, entlang deiner Route."

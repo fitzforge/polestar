@@ -891,6 +891,8 @@ L["Another addon is keeping the guide window out of sight. Some UI addons show t
 L["Another addon is keeping the arrow out of sight. Some UI addons lead the way with their own arrow or route instead: turn that off in that addon to get it back."] = "Другой аддон скрывает стрелку. Некоторые аддоны интерфейса указывают путь своей стрелкой или маршрутом: отключите это в том аддоне, чтобы вернуть стрелку."
 L["Polestar is out of sight"] = "Polestar скрыт"
 L["Another addon is hiding the guide window or the arrow. The chat says how to get it back."] = "Другой аддон скрывает окно гайда или стрелку. В чате написано, как их вернуть."
+-- L["%s m"] = ""
+-- L["%s yd"] = ""
 
 -- Core/Data.lua
 L["%s not installed"] = "%s не установлен"
@@ -1623,10 +1625,13 @@ L["Your own quests as a guide, in a tab of its own: the arrow takes them in the 
 -- L["Group and dungeon quests"] = ""
 -- L["Only first in a group"] = ""
 -- L["Order normally"] = ""
--- L["Only first in a group: a dungeon, raid or group quest comes after the quests you can do alone, until someone in your party has it too. Order normally: it takes its place like any other quest. A quest you pin comes first either way."] = ""
--- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 -- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 -- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
+-- L["Nameplate shows"] = ""
+-- L["The task's icon (a sword to kill, a bag to loot) and your progress, or only one of them."] = ""
+-- L["Icon and progress"] = ""
+-- L["Icon only"] = ""
+-- L["Progress only"] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s: готово"
@@ -1701,6 +1706,15 @@ L["Up to 10 hidden addon whispers a session, to players of your faction you targ
 L["You asked a moment ago: wait 1 second."] = "Вы уже просили только что: подождите 1 секунду."
 L["With %s"] = "С %s"
 -- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
+-- L["Your copy of the guide differs from theirs: this is your step with the same quests."] = ""
+-- L["They run Polestar %s; you run %s."] = ""
+-- L["%s asked you to sync to their guide (%s), but you don't have it, or its guide pack is off."] = ""
+-- L["%s asked you to sync to their guide, but it isn't for your character."] = ""
+-- L["%s asked you to sync to their guide, but your copy of it lacks their step."] = ""
+-- L["%s can't sync: they don't have your guide, or its guide pack is off for them."] = ""
+-- L["%s can't sync: your guide isn't for their character."] = ""
+-- L["%s can't sync: their copy of your guide lacks your step."] = ""
+-- L["Asked your party again: try once more in a few seconds."] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "большое улучшение"
@@ -1936,6 +1950,8 @@ L["Dragging the Polestar mark in combat places the buttons after the fight."] = 
 L["Press to equip"] = "Нажмите, чтобы надеть"
 L["Press to equip it."] = "Нажмите, чтобы надеть это."
 -- L["Click to disenchant it."] = ""
+-- L["%s ×%d"] = ""
+-- L["Targets any of: %s"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Уровень %d"
@@ -4657,6 +4673,11 @@ L["Not in any guide of your route"] = "Нет ни в одном гайде ва
 -- L["Guide me to this hand-in"] = ""
 -- L["Your route leaves these finished quests behind. Pick a quest's arrow for its hand-in. Guide me to all includes every finished quest in your log. Grey quests give almost no XP any more. Abandon them if you won't pass by."] = ""
 -- L["Pick a quest's arrow for its hand-in. Guide me to all estimates a travel order for every finished quest in your log. Unknown locations stay listed for manual hand-in. Grey quests give almost no XP any more."] = ""
+-- L["Select all"] = ""
+-- L["Abandon selected (%d)"] = ""
+-- L["Abandon selected"] = ""
+-- L["From %s (guide you left)"] = ""
+-- L["Behind you (%s)"] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "НОВАЯ СПОСОБНОСТЬ"
@@ -6591,6 +6612,7 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["Ctrl+Alt-click an item in your bags to add it here."] = ""
 -- L["Junk (%d)"] = ""
 -- L["Keep (%d)"] = ""
+
 -- Nav/WorldTrail.lua
 L["Stardust"] = "Звёздная пыль"
 L["A short, wide drift of gold that starts a few steps ahead of you. The default."] = "Короткая широкая золотая дымка, начинающаяся в нескольких шагах впереди. По умолчанию."
@@ -6654,6 +6676,8 @@ L["Introduction"] = "Знакомство"
 L["What the ground trail is, with its switch and four looks to try, each previewed."] = "Что такое след на земле: его переключатель и четыре вида для пробы, каждый с предпросмотром."
 L["Reset ground trail"] = "Сбросить след на земле"
 L["Reset only ground-trail settings and the saved custom look. Turns the ground trail off; map trails and other Polestar settings are unchanged."] = "Сбрасывает только настройки следа на земле и сохранённый свой вид. Выключает след на земле; следы на карте и другие настройки Polestar не меняются."
+-- L["Flow toward goal"] = ""
+-- L["Most sparkles shown"] = ""
 
 -- Intro.lua
 L["Optional sparkles on the ground ahead of you, along your route."] = "Необязательные искры на земле впереди вас, вдоль вашего маршрута."

@@ -27,7 +27,6 @@ return {
 	-- Step 4: The brown waterskin
 	["The brown waterskin"] = "Der braune Wasserschlauch",
 	-- {npc:258203} Hervdana Saegrund · {object:147516} Dark Iron
-	-- was: ["Fill the {item:265732} at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Fülle {item:265732} am Fuß der Wasserfälle unterhalb der Höhle von {npc:258203}, dort wo das Süßwasser auf das Brackwasser trifft. In der Nähe der Fälle streifen {object:147516}-Zwerge umher."
 	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Die Quelle liegt am Grund der Wasserfälle unter {npc:258203}s Höhle, wo Süßwasser auf das salzige Wasser trifft. {object:147516} Zwerge streifen nahe den Wasserfällen.",
 
 	-- Step 6: The red waterskin
