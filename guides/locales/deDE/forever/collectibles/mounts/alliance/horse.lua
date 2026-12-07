@@ -12,21 +12,21 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Reiten lernen",
 	-- {npc:4732} Randal Hunter · {npc:384} Katie Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {skill:762} Riding · {faction:72} Stormwind · {quest:97170} Learning to Ride
-	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 40 {npc:4732} teaches {skill:762} to Humans for 100g (10% less at Honored with {faction:72}). Take his quest, {quest:97170}, as you train: it sends you to {npc:384} for your free first horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 40 {npc:4732} teaches {skill:762} to Humans for 100g (10% less at Honored with {faction:72}). Take his quest, {quest:97170}, as you train: it sends you to {npc:384} for your free first horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4732} und das Pferdegehege von {npc:384} liegen in {area:88} im östlichen {zone:1429}. Mit 40 lehrt {npc:4732} {skill:762} Menschen für 100g (10% weniger bei Wohlwollend mit {faction:72}). Nimm seine Quest, {quest:97170}, beim Training an: Sie schickt dich zu {npc:384} für dein kostenloses erstes Pferd. Andere Rassen lernen {skill:762} und bekommen ihr eigenes kostenloses erstes Reittier beim Reitlehrer ihrer eigenen Rasse.",
 	-- {npc:4732} Randal Hunter
 	["{npc:4732}, riding trainer"] = "{npc:4732}, Reitlehrer",
 
 	-- Step 2: Learning to Ride to Katie Hunter
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
-	["{quest:97170} to {npc:384}"] = "",
+	["{quest:97170} to {npc:384}"] = "{quest:97170} zu {npc:384}",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
-	["{npc:384}, at the horse pen, takes {quest:97170} and then gives you your first horse for free through her quest."] = "",
+	["{npc:384}, at the horse pen, takes {quest:97170} and then gives you your first horse for free through her quest."] = "{npc:384} am Pferdegehege nimmt {quest:97170} an und gibt dir dann über ihre Quest dein erstes Pferd kostenlos.",
 
 	-- Step 3: Your free horse
-	["Your free horse"] = "",
+	["Your free horse"] = "Dein kostenloses Pferd",
 	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:268313} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
-	["{npc:384}'s {quest:97045}: talk to each of the three horses in her pen, then go back to her and pick the one you like as your reward. It's one free mount per character. Want the {npc:268313}? It isn't one of hers: skip this step and take {npc:1460}'s {quest:97045} in {area:150} instead (the next-but-one step)."] = "",
-	["pick your horse"] = "",
+	["{npc:384}'s {quest:97045}: talk to each of the three horses in her pen, then go back to her and pick the one you like as your reward. It's one free mount per character. Want the {npc:268313}? It isn't one of hers: skip this step and take {npc:1460}'s {quest:97045} in {area:150} instead (the next-but-one step)."] = "{quest:97045} von {npc:384}: Sprich mit jedem der drei Pferde in ihrem Gehege, geh dann zu ihr zurück und wähle das aus, das dir als Belohnung gefällt. Es ist ein kostenloses Reittier pro Charakter. Willst du den {npc:268313}? Er gehört nicht zu ihren: Überspringe diesen Schritt und nimm stattdessen {quest:97045} von {npc:1460} in {area:150} (der übernächste Schritt).",
+	["pick your horse"] = "wähle dein Pferd aus",
 
 	-- Step 4: Horse Riding for other races
 	-- {spell:824} Horse Riding
@@ -37,7 +37,7 @@ return {
 	-- Step 5: Pick a colour
 	["Pick a colour"] = "Wähle eine Farbe",
 	-- {npc:384} Katie Hunter
-	["Your first horse is free through {npc:384}'s quest. She sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first horse is free through {npc:384}'s quest. She sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Dein erstes Pferd ist kostenlos über die Quest von {npc:384}. Sie verkauft die anderen Farben (je 20g im Forever-Client): Kauf, welche du willst, oder keine.",
 	-- {item:2414} Pinto Bridle
 	["{item:2414}, 20g"] = "{item:2414}, 20g",
 	-- {item:5655} Chestnut Mare Bridle
@@ -47,18 +47,18 @@ return {
 
 	-- Step 6: Your free Black Stallion
 	-- {npc:268313} Black Stallion
-	["Your free {npc:268313}"] = "",
+	["Your free {npc:268313}"] = "Dein kostenloser {npc:268313}",
 	-- {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands · {quest:97171} Your First Horse · {npc:268313} Black Stallion · {npc:384} Katie Hunter
-	["{npc:1460}, at the stables of {area:150} in the {zone:1437}, gives his own {quest:97171}, with the {npc:268313} among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped {npc:384}'s."] = "",
+	["{npc:1460}, at the stables of {area:150} in the {zone:1437}, gives his own {quest:97171}, with the {npc:268313} among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped {npc:384}'s."] = "{npc:1460} an den Ställen von {area:150} in den {zone:1437} gibt dir seine eigene {quest:97171}, mit dem {npc:268313} unter den Auswahlmöglichkeiten: Sprich mit jedem seiner Pferde, geh dann zu ihm zurück und wähle ihn aus. Es ist dasselbe eine kostenlose Reittier pro Charakter, also nur, wenn du das von {npc:384} übersprungen hast.",
 	-- {npc:268313} Black Stallion
-	["pick the {npc:268313}"] = "",
+	["pick the {npc:268313}"] = "wähle den {npc:268313} aus",
 
 	-- Step 7: Black Stallion in Menethil Harbor
 	-- {npc:268313} Black Stallion · {area:150} Menethil Harbor
-	["{npc:268313} in {area:150}"] = "",
+	["{npc:268313} in {area:150}"] = "{npc:268313} in {area:150}",
 	-- {npc:268313} Black Stallion · {npc:384} Katie Hunter · {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands
 	-- was: ["The {npc:5404} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "Das {npc:5404} gibt es nicht bei {npc:384}: {npc:1460} verkauft es in den Ställen von {area:150} in den {zone:1437} (20g im Forever-Client). Überspringe das, es sei denn, du willst genau diese Farbe."
-	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "",
+	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "Den {npc:268313} gibt es nicht bei {npc:384}: {npc:1460} verkauft ihn in den Ställen von {area:150} in den {zone:1437} (20g im Forever-Client). Überspringe das, es sei denn, du willst genau diese Farbe.",
 	-- {item:2411} Black Stallion Bridle · {npc:1460} Unger Statforth
 	["{item:2411}, 20g, {npc:1460}"] = "{item:2411}, 20g, {npc:1460}",
 
