@@ -635,9 +635,12 @@ end
 -- in its step works with (the quest database's handed-over items,
 -- QuestDB.HandsOver: the Shrine Bauble Trial of the Lake takes to the Shrine
 -- of Remulos, #2670) -> that accept, so the line waits with its quest as a
--- quest's starting item does (#1531). Nil without the quest database (it
--- loads on demand: read live, remembered per goal once it has answered) or
--- for a goal of no step of the loaded guide.
+-- quest's starting item does (#1531). With no such accept (the quest taken in
+-- an earlier guide), the first later goal of the step whose quest hands the
+-- item over: Felwood's Package of Empty Ooze Containers waits with A Little
+-- Slime Goes a Long Way's jars, taken in Searing Gorge (#5352). Nil without
+-- the quest database (it loads on demand: read live, remembered per goal once
+-- it has answered) or for a goal of no step of the loaded guide.
 Own.usedFor = setmetatable({}, { __mode = "k" })
 function Own.usedBy(goal)
 	if goal.quest or not goal.item or not (goal.t == "collect" or goal.t == "use") or not guide then return nil end
@@ -647,9 +650,18 @@ function Own.usedBy(goal)
 	local s = layoutOf(guide).stepOf[goal]
 	if not (s and Q and Q.IsLoaded()) then return nil end
 	hit = false
+	local after = false
 	for _, a in ipairs(guide.steps[s].goals) do
-		if a == goal then break end
-		if a.t == "accept" and a.quest and Q.HandsOver(a.quest, goal.item) then hit = a end
+		if a == goal then
+			if hit then break end
+			after = true
+		elseif a.quest and Q.HandsOver(a.quest, goal.item) then
+			if not after and a.t == "accept" then hit = a end
+			if after and a.t ~= "accept" and a.t ~= "abandon" then
+				hit = a
+				break
+			end
+		end
 	end
 	Own.usedFor[goal] = hit
 	return hit or nil
@@ -5966,15 +5978,19 @@ function Own.usedLaterDone(s, g, goal)
 	return done
 end
 
--- Whether a later goal of step s is for a quest that uses the item untied
--- collect goal g gathers without asking for it (QuestDB.UsesOnly), with that
--- quest ready to hand in or handed in (a `complete` or `turnin` also by its own
--- state): the collect is then done too. The quest's objective is what the item
--- becomes (seven Living Rot ground into To Kill With Purpose's Coagulated Rot,
--- #3565; Pamela's Doll joined from its head and two sides, the step's `collect`
--- of the doll, #3556; Witherbark Skulls on Nimboya's Pike; the two halves of
--- the Good Luck Charm), so a character who gathered and used the item before
--- the step came up was sent back for more.
+-- Whether a later goal of step s, or of a step after it, is for a quest that
+-- uses the item untied collect goal g gathers without asking for it
+-- (QuestDB.UsesOnly), with that quest ready to hand in or handed in (a
+-- `complete` or `turnin` of step s also by its own state): the collect is then
+-- done too. The quest's objective is what the item becomes (seven Living Rot
+-- ground into To Kill With Purpose's Coagulated Rot, #3565; Pamela's Doll
+-- joined from its head and two sides, the step's `collect` of the doll,
+-- #3556; Witherbark Skulls on Nimboya's Pike; the two halves of the Good Luck
+-- Charm), so a character who gathered and used the item before the step came
+-- up was sent back for more; or what the item is given to in the next step
+-- (Mulgore's Tender Strider Meat, fed to Kyle in Bloodhoof Village, #5430).
+-- The later steps' quests are read once per goal (usesFor).
+Own.usesFor = setmetatable({}, { __mode = "k" })
 function Own.usedQuestDone(s, g, goal)
 	local Q = ns.QuestDB
 	if not (goal.item and Q and Q.IsLoaded()) then return false end
@@ -5987,6 +6003,21 @@ function Own.usedQuestDone(s, g, goal)
 			if questDone(q) or C.IsQuestReadyForTurnIn(q) then return true end
 			if (later.t == "complete" or later.t == "turnin") and goalDone(s, j, later) then return true end
 		end
+	end
+	local uses = Own.usesFor[goal]
+	if uses == nil then
+		uses = {}
+		for t = s + 1, #guide.steps do
+			for _, later in ipairs(guide.steps[t].goals) do
+				local q = later.quest
+				if q and later.t ~= "accept" and Q.UsesOnly(q, goal.item) then uses[#uses + 1] = later end
+			end
+		end
+		Own.usesFor[goal] = uses
+	end
+	for _, later in ipairs(uses) do
+		local q = later.quest
+		if goalApplies(later) and (questDone(q) or C.IsQuestReadyForTurnIn(q)) then return true end
 	end
 	return false
 end

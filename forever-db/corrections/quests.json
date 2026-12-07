@@ -23320,6 +23320,12 @@
 		],
 		"note": "Eluvi'ana (97029, Zephras Isle) is handed in at one talk with Ealaane Nimbuswalker while carrying the Ancient Skyborne Blade (264501, from an Ancient Sword), and never enters the log; she offers it only with the blade in the bags. The quest's guide in Lookup asked players to accept it first, after The Ancient Hilt (#4581)."
 	},
+	"7181": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "rec.py offers 13840 (archive to 2026-12-06, excluded contributors left out): Warmaster Laggrond refused The Legend of Korrak to 9 people (9 established) who could take it, at levels 52 to 60, and never offered it; rec.py quest 7181: 0 runs"}, {"kind": "in-game-check", "ref": "#5379: a level 51 Orc Hunter at Warmaster Laggrond was not offered it"}],
+		"note": "The Legend of Korrak (Warmaster Laggrond, Alterac Mountains): no recording shows it offered or taken on Forever, and every window of its giver refused it; kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it." },
+	"8263": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "rec.py offers 15126 (archive to 2026-12-06, excluded contributors left out): Rutherford Twing refused Defiler's Basic Care Package to 51 people (50 established) who could take it and never offered it; rec.py quest 8263: 0 runs"}, {"kind": "in-game-check", "ref": "#5271: a level 36 Orc Rogue at Rutherford Twing was not offered it"}],
+		"note": "Defiler's Basic Care Package (Rutherford Twing, Hammerfall): no recording shows it offered or taken on Forever, and every window of its giver refused it; kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it." },
 	"8961": {
 		"set": {
 			"objectives": [
