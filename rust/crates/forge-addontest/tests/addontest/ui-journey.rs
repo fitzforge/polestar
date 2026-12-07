@@ -492,3 +492,88 @@ fn a_new_plan_of_the_same_shape_repaints_the_rows_without_laying_the_window_out_
 	assert_eq!(col(longer, "text"), json!(["Walk to The Great Lift, Top", "Ride the elevator down", "Walk to Silithus", "Walk to Cenarion Hold"]));
 	assert_eq!(*layouts, 1, "a row more: laid out once");
 }
+
+// WoW UI scaling returns pixel-snapped 32-bit floats from GetHeight() (e.g. h + 1e-5 after SetHeight(h)):
+// 1 Hz countdown ticks on a sub-line row must not trigger GF.Layout() or repaint unchanged chevron/wait
+// colours, collapsed ticks update only the header and refresh rows on expand, and genuine sub-line height or
+// theme changes still relayout and repaint.
+#[test]
+fn float_drift_on_sub_line_rows_does_not_relayout_every_tick_and_collapsed_ticks_skip_hidden_rows() {
+	let out = run(r#"
+		local origGetH = {}
+		for i, r in ipairs(JP.rows) do
+			origGetH[i] = r.GetHeight
+			r.GetHeight = function(self) return origGetH[i](self) + 1e-5 end
+		end
+		GF.Layout()
+		local iconSets, timeColorSets, rowTimeSets = 0, 0, 0
+		local origIconSet = JP.head.Icon.SetTexture
+		JP.head.Icon.SetTexture = function(self, ...) iconSets = iconSets + 1; return origIconSet(self, ...) end
+		local r1, r2 = JP.rows[1], JP.rows[2]
+		local origColorSet = r1.Time.SetTextColor
+		r1.Time.SetTextColor = function(self, ...) timeColorSets = timeColorSets + 1; return origColorSet(self, ...) end
+		local origTimeSet = r1.Time.SetFormattedText
+		r1.Time.SetFormattedText = function(self, ...) rowTimeSets = rowTimeSets + 1; return origTimeSet(self, ...) end
+
+		LAYOUTS = 0
+		for i = 1, 10 do
+			R.ps = 670 - i
+			stub.advance(1)
+		end
+		local steady = { layouts = LAYOUTS, iconSets = iconSets, timeColorSets = timeColorSets, time = r1.Time:GetText() }
+
+		-- Same-shape replan under float drift still skips GF.Layout().
+		local copy = {}
+		for i, l in ipairs(R.legs) do
+			local c = {}
+			for k, v in pairs(l) do c[k] = v end
+			copy[i] = c
+		end
+		R.legs = copy
+		Polestar.Fire("ROUTE_CHANGED", R.legs)
+		local replanLayouts = LAYOUTS
+
+		-- Collapsed: 1 Hz ticks update the header countdown, skip hidden row formatting, and never relayout.
+		JP.head:Click()
+		local iconAfterClose = iconSets
+		LAYOUTS, rowTimeSets = 0, 0
+		for i = 1, 3 do
+			R.ps = 600 - i * 5
+			stub.advance(1)
+		end
+		local collapsed = { layouts = LAYOUTS, rowTimeSets = rowTimeSets, headTime = JP.head.Time:GetText() }
+
+		-- Expanding repaints chevron and immediately updates row times before showing the list.
+		JP.head:Click()
+		local expanded = { rowTimeSets = rowTimeSets, row1Time = r1.Time:GetText(), iconSets = iconSets - iconAfterClose }
+
+		-- Genuine sub-line height change (German wrap in narrow window) still triggers GF.Layout().
+		PolestarGuideFrame:SetWidth(300); GF.Layout(); stub.advance(0.1)
+		local hBefore = origGetH[2](r2)
+		LAYOUTS = 0
+		Polestar.L["average wait %s"] = "durchschnittliche Wartezeit %s"
+		Polestar.L["%s \194\183 ride %s"] = "%s \194\183 Fahrt %s"
+		Polestar.Fire("NAV_TRANSIT")
+		local wrapped = { layouts = LAYOUTS, grew = origGetH[2](r2) > hBefore }
+
+		-- Theme refresh (force=true) repaints chevron texture and wait colours.
+		local iconBeforeTheme, colorBeforeTheme = iconSets, timeColorSets
+		JP.Refresh(true)
+		local themed = { iconSets = iconSets - iconBeforeTheme, timeColorSets = timeColorSets - colorBeforeTheme }
+
+		JP.head.Icon.SetTexture = origIconSet
+		r1.Time.SetTextColor = origColorSet
+		r1.Time.SetFormattedText = origTimeSet
+		for i, fn in pairs(origGetH) do JP.rows[i].GetHeight = fn end
+		emit({ steady = steady, replanLayouts = replanLayouts, collapsed = collapsed, expanded = expanded, wrapped = wrapped, themed = themed })"#);
+	let s = &out[0];
+	assert_eq!(s["steady"], json!({ "layouts": 0, "iconSets": 0, "timeColorSets": 0, "time": "11:00" }), "10 ticks under float drift: {s}");
+	assert_eq!(s["replanLayouts"], 0, "same-shape replan under float drift skips layout: {s}");
+	assert_eq!(s["collapsed"], json!({ "layouts": 0, "rowTimeSets": 0, "headTime": "35:23" }), "collapsed ticks update header only: {s}");
+	assert!(s["expanded"]["rowTimeSets"].as_i64().unwrap() >= 1, "expand refreshes row times: {s}");
+	assert_eq!(s["expanded"]["row1Time"], "9:45", "expanded row shows fresh countdown: {s}");
+	assert!(s["expanded"]["iconSets"].as_i64().unwrap() >= 1, "expand updates chevron texture: {s}");
+	assert_eq!(s["wrapped"], json!({ "layouts": 1, "grew": true }), "real sub-line wrap still relayouts: {s}");
+	assert!(s["themed"]["iconSets"].as_i64().unwrap() >= 1, "force/theme repaints chevron: {s}");
+	assert!(s["themed"]["timeColorSets"].as_i64().unwrap() >= 1, "force/theme repaints wait colour: {s}");
+}

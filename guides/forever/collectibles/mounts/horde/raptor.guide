@@ -14,8 +14,15 @@ zone Durotar
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first raptor is free
+# through two quests: Xar'Ti's Learning to Ride (97200, learn Riding), handed in
+# to Zjolnir, then Zjolnir's Your First Riding Raptor (96989: talk to each
+# raptor on show, pick one as the reward). Players' recordings to 2026-11-19: 8
+# people took Learning to Ride and 8 Your First Riding Raptor, all Trolls; no
+# race's trainer or vendor offered its quests to 11 people of other races at 40
+# or more. Every race's mount quests close each other: one free first mount per
+# character.
+# ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Raptor Riding (10861;
 # MountCapability), which SkillLineAbility gives only Trolls with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -27,10 +34,21 @@ zone Durotar
 
 step Learn to ride
   zone Durotar
-  tip Xar'Ti and Zjolnir's raptors are in Sen'jin Village on the Durotar coast. At 40 Xar'Ti teaches Riding to Trolls for 100g (10% less at Honored with Darkspear Trolls), and it comes with a raptor. Other races learn Riding, with their own first mount, at their own race's riding trainer.
+  tip Xar'Ti and Zjolnir's raptors are in Sen'jin Village on the Durotar coast. At 40 Xar'Ti teaches Riding to Trolls for 100g (10% less at Honored with Darkspear Trolls). Take Xar'Ti's quest, Learning to Ride, as you train: it sends you to Zjolnir for your free first raptor. Other races learn Riding, and get their own free first mount, at their own race's riding trainer.
   level 40
+  accept 97200 only Troll             -- Xar'Ti: Learning to Ride
   train 7953 only Troll               -- Xar'Ti, riding trainer
   skill Riding 75
+
+step Your free raptor
+  only Troll
+  tip Zjolnir takes Learning to Ride and offers Your First Riding Raptor: talk to each raptor beside him, then go back to Zjolnir and pick the one you like as your reward. It's one free mount per character.
+  turnin 97200                        -- Zjolnir
+  accept 96989                        -- Zjolnir: Your First Riding Raptor
+  talk 267291 quest 96989.1           -- Emerald Riding Raptor
+  talk 267297 quest 96989.2           -- Turquoise Riding Raptor
+  talk 267298 quest 96989.3           -- Violet Riding Raptor
+  turnin 96989                        -- pick your raptor
 
 step Raptor Riding for other races
   only Orc,Tauren,Undead,Skyborne
@@ -40,7 +58,7 @@ step Raptor Riding for other races
   train 7953                          -- Xar'Ti, Raptor Riding
 
 step Pick a colour
-  tip Zjolnir sells the other colours (20g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first raptor is free through the quest above. Zjolnir sells the other colours (20g each in the Forever client): buy any you want, or none.
   vendor 7952                         -- Zjolnir
   buy 8588 npc 7952 optional          -- Whistle of the Emerald Raptor, 20g
   buy 8591 npc 7952 optional          -- Whistle of the Turquoise Raptor, 20g

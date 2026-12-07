@@ -10,6 +10,9 @@
 --       guides list their quests); one that fits the character first
 --   Lookup.BuildGuide(kind, id, ranked) -> def | nil, reason
 --       ranked: a row of Lookup.Sources(kind, id), its index, or nil (best)
+--       A quest reward's collect carries `rewardOf`, the awarding quest.
+--       It follows that quest's availability and counts the reward in the
+--       bags.
 --   Lookup.Guide(kind, id, index) -> guideId | nil, reason
 --       curated when one collects it (index nil), else built from source
 --       `index` (default: the best available guideable one), registered
@@ -165,10 +168,15 @@ function Lookup.CuratedGuide(kind, id)
 		return nil
 	end
 	local player = ns.Compat.GetPlayerInfo()
-	-- The suggestion source's guides first, then ours: one this character can
-	-- follow, never another faction's, class's or race's (#2462).
-	local source = ns.Guides.SuggestSource()
-	local from = source == "guides" and { "guides" } or { source, "guides" }
+	-- The selected suggestion sources' guides in order, then ours as fallback:
+	-- one this character can follow, never another faction's, class's or race's (#2462).
+	local selected = ns.Guides.SuggestSelected and ns.Guides.SuggestSelected() or { ns.Guides.SuggestSource() }
+	local from, hasGuides = {}, false
+	for i = 1, #selected do
+		from[i] = selected[i]
+		if selected[i] == "guides" then hasGuides = true end
+	end
+	if not hasGuides then from[#from + 1] = "guides" end
 	local list = ns.Guides.List()
 	for _, pack in ipairs(from) do
 		for _, h in ipairs(list) do
@@ -1262,7 +1270,8 @@ function Lookup.DropQuestSteps(src, player, from, direct)
 end
 
 local function dropSteps(ctx, row)
-	if (ns.Compat.GetItemCount(ctx.id, true) or 0) > 0 then return {} end
+	-- A recipe fetched as a prerequisite still only needs to be owned.
+	if not ctx.sourceGuide and (ns.Compat.GetItemCount(ctx.id, true) or 0) > 0 then return {} end
 	return Lookup.DropQuestSteps(row.src, ctx.player, ctx.from)
 end
 
@@ -1536,11 +1545,23 @@ function Lookup.BuildGuide(kind, id, ranked)
 	local name = entityName(kind, entity) or tostring(id)
 	local ctx = {
 		kind = kind, id = ITEM_KINDS[kind] and tonumber(id) or id, name = name, entity = entity,
-		player = Lookup.PlayerInfo(), from = ns.PlayerPoint(),
+		player = Lookup.PlayerInfo(), from = ns.PlayerPoint(), sourceGuide = ITEM_KINDS[kind],
 	}
 	local steps, err = build(ctx, row)
 	if not steps then return nil, err end
 	if #steps == 0 then return nil, "noguide" end
+	-- Opt in on the requested item's acquisition, after the builder added any
+	-- prerequisite steps. Quest rewards and reputation rows without a vendor
+	-- have no purchase, loot, gift or craft window of their own.
+	if ctx.sourceGuide then
+		local goals = steps[#steps].goals
+		local goal = goals[#goals]
+		local source = row.type
+		if goal.t == "buy" or source == "drop" or source == "object" or source == "gift" or source == "craft" then
+			goal.fresh = true
+			if source == "gift" then goal.npc = row.src.npc end
+		end
+	end
 	return placeGuide({
 		id = Lookup.GuideId(kind, id),
 		pack = "lookup",
@@ -1568,7 +1589,7 @@ end
 -- Opens guideId in a tab. A generated guide already open is reloaded in its
 -- own tab (the tab holds the guide table it was opened with). Six tabs open:
 -- nil, "tabs" (its callers say "Six tabs is the limit"), as the guide menu
--- and the class heads-up do; the active tab, often the leveling guide, is
+-- and the class guide banner do; the active tab, often the leveling guide, is
 -- never replaced (#1328).
 local function openTab(guideId, rebuilt)
 	local E = ns.Engine
@@ -1640,10 +1661,11 @@ end)
 -- Alt-click
 ---------------------------------------------------------------------------
 
-local function altOnly()
+local function lookupClick()
 	if not (IsAltKeyDown and IsAltKeyDown()) then return false end
 	if IsShiftKeyDown and IsShiftKeyDown() then return false end
-	if IsControlKeyDown and IsControlKeyDown() then return false end
+	local ctrl = IsControlKeyDown and IsControlKeyDown() or false
+	if ctrl ~= (ns.Get("lookup.ctrlAltClick") and true or false) then return false end
 	if GetMouseButtonClicked then
 		local button = GetMouseButtonClicked()
 		if button and button ~= "" and button ~= "LeftButton" then return false end
@@ -1652,7 +1674,7 @@ local function altOnly()
 end
 
 function Lookup.OnItemClick(link, itemID)
-	if not (enabled() and ns.Get("lookup.altClick") and altOnly()) then return end
+	if not (enabled() and ns.Get("lookup.altClick") and lookupClick()) then return end
 	local C = Codex()
 	if C and not C.IsLoaded() then C.Load() end
 	local item = C and C.IsLoaded() and C.Item(itemID)

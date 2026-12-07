@@ -82,7 +82,7 @@ pub const STEP_KEYS: [&str; 12] = ["title", "note", "image", "label", "only", "w
 pub const IMAGE_KEYS: [&str; 3] = ["file", "w", "h"];
 /// A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order (`node`, a
 /// `taxi` predicate's flight master, sits where no other predicate has a value).
-pub const WHEN_KEYS: [&str; 23] = [
+pub const WHEN_KEYS: [&str; 24] = [
 	"k",
 	"neg",
 	"op",
@@ -106,12 +106,13 @@ pub const WHEN_KEYS: [&str; 23] = [
 	"standing",
 	"points",
 	"specs",
+	"way",
 ];
 // Keys only the profession/reputation/exploration/achievement verbs use sit
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 96] = [
+pub const GOAL_KEYS: [&str; 97] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
@@ -120,6 +121,8 @@ pub const GOAL_KEYS: [&str; 96] = [
 	"spellName",
 	// A `spec` goal's spells, of which a character learns one (format 12).
 	"specs",
+	// A `way` goal's key, the pick `when way` reads (format 13).
+	"way",
 	// A `buff` or `equip` goal the other way round: done while the aura is gone or the item is not worn (format 11).
 	"off",
 	"faction",

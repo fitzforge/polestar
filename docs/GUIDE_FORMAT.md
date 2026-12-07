@@ -166,7 +166,7 @@ A step must contain at least one goal.
 | `sethome` | `"Location"` or `nearest` | Inn location as the game names it (the bind location it reports), e.g. `"Goldshire"`. Without `npc` the compiler names the inn's innkeeper, so the arrow leads to them ("What the compiler fills in"); `npc <id>` picks one yourself. `sethome nearest` binds at the nearest own-faction inn when the step comes up. Lint warns about a location no inn has (`polestar find --kind inn`). Completes on every client language: binding at the inn's innkeeper, or a bind location the client names as the inn's area (see "Places by ID"). A player with "Set your home at the guide's inn" on (Quality of Life, Travel; off by default) has Polestar bind and confirm when they talk to that innkeeper (for `nearest`, any innkeeper the compiler listed for it), never at another inn. |
 | `hearth` | `"Location"` | Done when the zone or subzone where you land has that name: an inn's location or the zone it is in, in the client's language when the compiler finds its area ("Places by ID"). Arriving any other way counts too (a flight that lands there), but not while a flight passes over it. The Hearthstone and quest item buttons are hidden during a flight. Lint warns about any other name. A step with nothing but `hearth` is not shown: hearthing is no step of its own, the guide moves on to the next step, and the arrow's route there takes the Hearthstone when it saves a long haul (the trip without it at least 3 minutes, at least 2 saved), wherever the Hearthstone is bound. Beside other goals, while the Hearthstone is on cooldown (or not in the bags), the goal says how long until it is ready and the arrow leads to that inn on foot, so a "Hearthstone on cooldown?" note is not needed. Where Polestar knows the trip there (walks, flights and boats as the arrow plans them), it says whether to set off now (the trip takes no longer than the wait) or wait for the Hearthstone, and with the Hearthstone ready but the trip under 8 minutes or saving under 5, it suggests travelling there and keeping the Hearthstone, the arrow leading the way. Bound at another inn (as `sethome` tells, from the inns Polestar knows), the goal says where it is bound first, and the arrow leads to the step's inn the same way. None of this holds the step: arriving checks the goal off either way. |
 | `die` | `"Graveyard"` | A deathskip: die on purpose, release and take the Spirit Healer's resurrection at that graveyard (the name is what the guide window shows). Needs `@x,y` at the graveyard's Spirit Healer, which lint checks against the healers' spawns; the arrow leads there. Done once the player is back alive within 40 yards of it, never as a ghost standing there. Only for players who turned on "Use deathskips" (Options, Automation, Guides; off by default, and always off on a Hardcore character): for everyone else the goal does not apply, its step passes and the next step's travel takes them there, so the guide must read right without it. A guide that uses it is written in pack format 5. |
-| `getfp` | `"Location"` | Discover a flight path: the flight point's name (`"Stormwind, Elwynn"`) or its part before the comma (`"Stormwind"`). The compiler adds its taxi node, so it completes on every client language ("Places by ID"), and without `npc` that node's flight master, so the arrow leads to them ("What the compiler fills in"); `npc <id>` picks one yourself. Lint warns about a name no flight point has (`polestar find --kind flight`). |
+| `getfp` | `"Location"` | Discover a flight path: the flight point's name (`"Stormwind, Elwynn"`) or its part before the comma (`"Stormwind"`), or that part's first words when only one flight point starts with them (`"Chillwind"` for `"Chillwind Camp, Western Plaguelands"`, as imported guides write it). The compiler adds its taxi node, so it completes on every client language ("Places by ID"), and without `npc` that node's flight master, so the arrow leads to them ("What the compiler fills in"); `npc <id>` picks one yourself. Lint warns about a name no flight point has (`polestar find --kind flight`). |
 | `fly` | `"Location"` | Take a flight: the flight point's town (`"Stormwind"`), as the flight map picks the node by it. Done when the zone or subzone where you land has that name (in the client's language when the compiler finds its area, "Places by ID"), or, with the taxi node the compiler adds, on arriving within 30 yards of that flight point's flight master off the taxi, whatever the zone text calls the place (`"Crossroads"` lands in "The Crossroads", `"Stormwind"` in "Stormwind City"; Polestar 0.3.6). Lint warns about a name that is no flight point's town, inn location or zone they are in. A step of only gotos and a flight is a way to its landing: with the arrow's route on, the arrow leads to the landing (the town's flight master for the character's side when the compiler named none), the route picks the way (the Hearthstone, a flight, a boat, the road) and the step reads it ("Hearth to Everlook"); getting there any way finishes it. A walk to a boat, zeppelin, tram or portal reads and leads the same way to the crossing's far end (Polestar 0.4.4). |
 | `enter` | `"Location"` | Be in a zone or an area: done once the zone or subzone text reads that name (`"Darnassus"`, `"Goldshire"`; in the client's language when the compiler finds its area, "Places by ID"), on the ground (a flight passing over it doesn't count, landing there does), and kept once the step had it, so walking on does not reopen it. Coordinates (`@x,y`) only point the arrow there. Lint warns about a name that is no zone or area of the client's tables. |
 | `train` | `[npcId]`, `<Profession> [Rank]`, or `class` | `train First Aid` / `train Mining Expert`: the nearest own-faction trainer of that profession and rank (`Apprentice`, `Journeyman`, `Expert`, `Artisan`; ranks taught by a book or quest point at its vendor or quest giver). Without a rank: the highest rank whose minimum skill (0/50/125/225) the last earlier `skill` (or `craft … until`) target for that profession in the guide reaches, Apprentice when there is none, and always above a rank the guide already trained. `train class`: the nearest trainer of the player's class. Resolved at runtime from the player's faction and position. |
@@ -181,6 +181,7 @@ A step must contain at least one goal.
 | `skill` | `<Profession> <N>` | Reach skill rank N (`Alchemy`, `Blacksmithing`, `Enchanting`, `Engineering`, `Herbalism`, `Leatherworking`, `Mining`, `Skinning`, `Tailoring`, `Cooking`, `Fishing`, `First Aid`, quoted when multi-word). With `nearest`, the step's `goto` points are the places to do it and the arrow leads to the one nearest the player (see Smart targets): `skill Fishing 50 nearest` beside a `goto` on each starting area's shore. |
 | `learn` | `<spellId> ["Name"]` | Learn a recipe or spell (trainer or recipe item); name from `professions.json`, else, for a spell a skill line teaches (a class spell, a talent; a profession's recipe still needs `professions.json`), from the client's spell tables of the data's build. A trainer-taught spell points at every trainer of its rank (a smart target; `npc <id>` fixes one, `npc <id>,<id>,…` names the trainers who teach it, of either faction, and the arrow takes the nearest of the character's); `learn <spellId> nearest` for a recipe sold by vendors sends the player to the closest own-faction vendor of the recipe item. |
 | `spec` | `<spellId> ["Name"]` | Pick a profession specialisation: Armorsmith 9788 or Weaponsmith 9787; Master Axesmith 17041, Hammersmith 17040 or Swordsmith 17039; Gnomish Engineer 20219 or Goblin Engineer 20222; Dragonscale 10656, Elemental 10658 or Tribal Leatherworking 10660 (any other spell is an error). Done once the character knows that spell, or knows none of its choice and the player picked it in the guide window: the row is a choice, clicked to pick it (again to take the pick back) until a spell of the choice is learned. The pick is kept per character for the choice, in every guide. `npc <id>`: who starts it, where the row's Guide me leads. Marked `either`, a step's `spec` goals are the choice itself: see "Specialisations". |
+| `way` | `<key> "<Label>"` | One way of the guide's choice (a profession guide's "Cook what you kill" or "Fish or buy them"): the row the player clicks to pick it, the label on it, `item <id>` its icon, the line after ` -- ` under it. Done while it is the player's pick, kept per character and guide (a /reload keeps it); clicked again, the pick is taken back. The key is lower-case letters, digits and `-`, a letter first. A guide offers one choice: every `way` goal in one step, each `either` when there are several. See "Ways". |
 | `cast` | `<spellId> ["Name"]` | Cast a spell (a campfire, a class teleport, a racial): done when the player's own cast of that spell succeeds while the goal is open, in the step the guide is at or an along step listed under it; a cast before that does not count, and the tick is kept. Name from `professions.json` (a recipe), else give it: a spell in neither is an error. |
 | `buff` | `<spellId> ["Name"]` | Have an aura (a buff or a debuff) on the character: a blessing, an elixir's effect, a disguise a quest hands out. Done while the aura of that spell id is on the player, and kept once its step had it, so an aura that runs out before the step's other goals are done does not reopen it. With `off` the goal is the other way round: done while the aura is gone (wait out Resurrection Sickness, click a disguise off). The name is the client's for a spell its tables know, else give it: a spell in neither is an error. Coordinates only point the arrow. On a client that cannot read auras the player ticks it. Pack format 11. |
 | `craft` | `<spellId> ["Name"]` | Craft a recipe; `x<N>` crafts, or `until <N>` = until the recipe's profession reaches N. |
@@ -303,6 +304,7 @@ step Back to Gornek
 | `cooldown item <item>`, `cooldown spell <spell>` | the item or spell is on cooldown, the global cooldown aside: `when !cooldown item 6948` while the Hearthstone is ready. Polestar looks again when the cooldown runs out |
 | `knows <spell>` | the character knows the spell: in the spellbook, or a profession recipe learned. `when !knows 100` is for the step that trains Charge, so a character who has it passes on |
 | `spec <spell>` | the character knows that specialisation, or knows none of its choice and picked it (a `spec` goal's row): `when spec 9788` is for an armorsmith's steps, `when !spec 9788` for everyone else's. The spell is one the `spec` goal takes |
+| `way <key>` | the player picked that way of the guide's choice (a `way` goal's row): `when way meat` for the steps of the meat way, `when !way meat` for everyone else's. No pick yet: no `way` holds. The key is one a `way` goal of the guide offers; not on a `next` line. A step with `way` in its `when` is never stored as it passes: the player may switch, and the route follows the new pick |
 | `taxi "<Flight point>"` | the character knows that flight path, named as for `getfp` (the town, or the flight point's full name). `when taxi "Ironforge"` is for the flight a character with the Ironforge flight path takes, `when !taxi "Ironforge"` for the walk the others take. Polestar counts a flight path known once it has seen it on the flight map, on the world map's flight points or learnt ("New flight path discovered"); before that the character reads as not knowing it, so make the `!taxi` way one that works for everyone |
 | `rep <Faction> <Standing>[+<points>]` | the standing with the faction is that or higher, the faction and standing written as for the `rep` goal (`when rep "Argent Dawn" Honored`); with points, that many points into the standing or any higher one (`when !rep "Timbermaw Hold" Neutral+1500`). A faction the character has not met is below every standing |
 | `buff <spell>` | the character has the aura of that spell id, a buff or a debuff (`when !buff 1126` while the blessing is not on) |
@@ -788,6 +790,44 @@ learned spell decides: a character who already has one never sees the step
 and goes straight to that specialisation's steps. A pack with `spec` is
 written in pack format 12 (Polestar 0.4.4 and later).
 
+## Ways
+
+A guide that can be played more than one way asks first: a step of `way`
+goals, each `either`, each with its label, its icon item and a line on what
+it means. The steps of each way carry `when way <key>`; steps every way
+shares (training a rank, reading a book) carry none.
+
+```
+step How do you get your ingredients?
+  way meat "Cook what you kill while leveling" item 769 either -- Meat from the beasts on your route
+  way fish "Fish or buy at the Auction House" item 6291 either -- Fish you catch or buy
+  note "Switch any time: pick the other way on this step."
+
+section Cooking 1-50
+
+step Get 55 Chunk of Boar Meat
+  when way meat
+  collect 769 x55 nearest gather levels 1-10
+  auction 769 x55
+
+step Get 55 Raw Brilliant Smallfish
+  when way fish
+  auction 6291 x55
+```
+
+Until the player picks, the route waits at the choice step and the arrow
+leads nowhere. The pick is kept per character and guide, so a /reload or
+another session goes on down the same way. The player can come back to the
+step and click the other way at any time: steps gated on `way` are never
+stored as the route passes them, so the route goes to the new way's first
+step still open at the player's skill or level, and what was done on the old
+way (ticks, items in the bags, recipes, ranks) stays. Clicking the picked way
+again takes the pick back and the guide asks again. In a profession guide
+the step shows as a choice ("Pick one way", a row per way with its icon and
+line); elsewhere as the step's rows. A pack with `way` is written in pack
+format 13 (Polestar 0.4.5 and later); an older Polestar refuses the pack as
+too new.
+
 ## Part of an objective
 
 A quest objective is one line of the quest log, and a goal with `quest Q.O`
@@ -1079,7 +1119,7 @@ guide, a warning. For Polestar's own guides the `keep` comes from a
 | spawn areas `spots` | every goal placed at an NPC or object that spawns at more than one place, hand-placed `@x,y` goals whose target the data also knows, and kill, collect and interact goals players' recordings place: see "Spawn areas" below |
 | group content `group` | elite work, dungeon and raid quests and goals on an instance map: see "Group content" below |
 | escort `escort` | the accept, `complete` and objective goals of an escort quest: see "Escort quests" below |
-| repeatable hand-in `repeatable` | a `turnin` (not `direct`) of a quest `quests.json` marks repeatable: the game never marks it completed, so Polestar stores the hand-in, one per goal, and counts the accept and work of the same quest before it, back to the previous turn-in of it, done with it (Zorbin's Ultra-Shrinker quests, #3334) |
+| repeatable hand-in `repeatable` | a `turnin` (not `direct`) of a quest `quests.json` marks repeatable: the game never marks it completed, so Polestar stores the hand-in, one per goal, and counts the accept and work of the same quest before it, back to the previous turn-in of it, done with it (Zorbin's Ultra-Shrinker quests, #3334); with no stored hand-in, it also counts as handed in while the quest is out of the log and a later `collect <item> quest Q.O` of its step, for another quest and one of its `rewards` items, has its objective counted or its quest done in the game (a tick on the collect does not count: Bailor's Ore Shipment and Jordan's Refined Ore Shipment, #5197) |
 | later hand-in `carriedTo` | `complete` and objective goals of a quest only a later guide of the chain hands in: see "Quests carried to a later guide" below |
 | placeholder target `logLine` | a `kill` or `talk` on one of the game's placeholder targets (a "[DNT] Kill Credit", "PvP Graveyard Credit Marker", "Trigger Ichman", #2614): its `npc` is dropped, `target` (`npcName`) is the name the placeholder carries ("[DNT] Kill Credit: Twilight Thrall" -> "Twilight Thrall"), else the objective's own text, else the goal's note, and the guide window reads it by its quest-log line. None of the three is an error. A `complete`'s `objs` leave out a placeholder's text the same way |
 | fresh start `fresh` | a leveling guide that other leveling guides lead to: how much of its quest XP follows on from their quests: see "Fresh starts" below |
@@ -1634,13 +1674,10 @@ Written only from 10%; there is nothing to write in the guide.
 In the game the share left to a character is `share` scaled by the part of
 `needs` they have neither done, nor in the log, nor taken on the way (a
 lead-in step Polestar put in), nor grey for them. From 30% (in whole
-percent), below the guide's top level and with `from` a guide for them, the
-guide window says while the guide's live step is in its first third: "Some
-of this guide's quests follow on from <guide>. Start there for the full set,
-or carry on here; the guide fills in with nearby quests.", with "Open
-<guide>", which opens that guide in a new tab. Taken or dismissed, it
-is gone for that guide until the next session. "Suggested for you" lists
-such a guide after the others of its zone and travel band.
+percent), below the guide's top level and with `from` a guide for them,
+"Suggested for you" lists such a guide after the others of its zone and
+travel band. (Up to 0.4.4 the guide window also said so near the guide's
+start, with a button to `from`; 0.4.5 took that note out.)
 
 ## Validation
 

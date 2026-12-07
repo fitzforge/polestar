@@ -51,7 +51,7 @@ test('the new page lists groups, each open on its pages, and a page shows its ow
 		emit({ groups = groups, open = open, guidingPages = tree.guiding, crumb = O.frame.Title:GetText(), page = p.key,
 			tab = t.name, tabs = tabs, lookHas = lookHas, navKey = G.NavKey() })`);
 	assert.deepEqual(out.groups, ['b:guiding', 'b:qol', 'b:look', 'b:setup', 'b:addons'], 'About and Guiding Stars stand at the foot, not as a group');
-	assert.deepEqual(out.guidingPages, ['guide', 'questing', 'map', 'discovery']);
+	assert.deepEqual(out.guidingPages, ['guide', 'questing', 'map', 'groundtrail', 'discovery']);
 	assert.deepEqual(out.open, out.guidingPages, 'the group shown, Guiding, lists its pages');
 	assert.equal(out.crumb, 'Guiding › Questing');
 	assert.equal(out.page, 'questing');
@@ -141,7 +141,7 @@ test('the switch lays the open window out in groups and back, with the same rows
 		emit({ nav = nav, on = on, look = look, changed = changed, titles = titles, back = back,
 			stepped = stepped, steppedTab = steppedTab.name, jumped = jumped,
 			off = { layout = PolestarDB.optionsLayout or false, title = O.frame.Title:GetText() } })`);
-	assert.deepEqual(out.nav, ['b:guiding', 'guide', 'questing', 'map', 'discovery', 'b:qol', 'b:look', 'b:setup', 'b:addons', 'about', 'thanks', 'profile'],
+	assert.deepEqual(out.nav, ['b:guiding', 'guide', 'questing', 'map', 'groundtrail', 'discovery', 'b:qol', 'b:look', 'b:setup', 'b:addons', 'about', 'thanks', 'profile'],
 		'five groups, Guiding open on its pages, then About, Guiding Stars and the profile at the foot');
 	assert.equal(out.on.layout, 'grouped', 'the choice is saved for the account');
 	assert.equal(out.on.title, 'Guiding › Guide', 'the Guide page stays on screen');
@@ -227,10 +227,12 @@ test("a long tab shows no section index under its tabs, and no empty run past it
 	assert.ok(out.range + out.view <= out.bottom + 64, `no empty run past the last section (${out.range} + ${out.view} vs ${out.bottom})`);
 });
 
-// Closing the window after a Guide window or Look setting changed offers a
-// reload (recommended, skippable); a Guiding or Arrow setting doesn't, nor
-// does the window stepping aside for Move frames.
-test('closing after a Guide window or Look change offers a reload; Guiding and Arrow changes do not', () => {
+// Closing the window after a setting flagged `reload` changed offers a reload
+// (recommended, skippable); a Guiding or Arrow setting doesn't, nor does a
+// Guide window or Look setting that applies live (no flag), nor does the
+// window stepping aside for Move frames. No shipped setting is flagged yet,
+// so the test flags ui.width, a Guide window setting, as one that needs it.
+test('closing after a flagged setting changed offers a reload; live and other changes do not', () => {
 	const [out] = run(`
 		local G = O.Grouped
 		local W = Polestar.Widgets
@@ -249,13 +251,20 @@ test('closing after a Guide window or Look change offers a reload; Guiding and A
 		Polestar.UI.ShowOptions("guide")
 		Polestar.Set("ui.scale", 1.2)
 		O.frame:Hide(); G._offerReload()
+		local live = #asked
+		O.HomeControl("ui.width").reload = true
+		Polestar.UI.ShowOptions("guide")
+		Polestar.Set("ui.width", 400)
+		O.frame:Hide(); G._offerReload()
 		local look = #asked
 		O.frame:Hide(); G._offerReload()
+		O.HomeControl("ui.width").reload = nil
 		W.Modal = modal
-		emit({ guiding = guiding, arrow = arrow, look = look, again = #asked, first = asked[1] })`);
+		emit({ guiding = guiding, arrow = arrow, live = live, look = look, again = #asked, first = asked[1] })`);
 	assert.equal(out.guiding, 0, 'a Guiding setting asks nothing');
 	assert.equal(out.arrow, 0, 'an Arrow setting asks nothing');
-	assert.equal(out.look, 1, 'a Guide window or Look setting asks once');
+	assert.equal(out.live, 0, 'a Guide window or Look setting that applies live asks nothing');
+	assert.equal(out.look, 1, 'a setting flagged reload asks once');
 	assert.equal(out.again, 1, 'and not again with nothing new');
 	assert.deepEqual(out.first, { title: 'Reload to finish?', action: 'Reload UI', cancel: 'Not now' });
 });
@@ -450,7 +459,7 @@ test('Move frames is in ··· and opens unlock mode; the new page shows no foot
 		for _, side in ipairs({ "left", "right" }) do
 			for _, b in ipairs(f.footerButtons[side]) do if b:IsShown() then foot[#foot + 1] = b.Label:GetText() end end
 		end
-		local item = O.Grouped.MenuItems()[2]
+		local item = O.Grouped.MenuItems()[1]
 		item.onClick()
 		local M = Polestar.Movers
 		local unlocked, away = M.IsUnlocked(), not f:IsShown()

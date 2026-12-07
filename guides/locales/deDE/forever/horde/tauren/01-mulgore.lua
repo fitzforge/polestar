@@ -82,14 +82,14 @@ return {
 
 	-- Step 14: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
-	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "",
+	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "Nur der {item:6635} zeigt den {npc:5891}, auf der Mesa östlich des Lagers.",
 	-- {npc:5888} Seer Ravenfeather · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:5888}: {npc:5873} and your {item:5175}"] = "{npc:5888}: {npc:5873} und dein {item:5175}",
 
 	-- Step 15: Kaga Wildhoof
 	-- {npc:265810} Kaga Wildhoof · {area:222} Bloodhoof Village · {area:220} Red Cloud Mesa · {spell:1229451} Boosted Rest · {zone:1456} Thunder Bluff · {zone:1413} Barrens
 	-- was: ["Follow the road north out of {area:220}. {npc:265810} waits on the road just south of {area:222}; /sit by her campfire until you get {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "Folge der Straße nach Norden aus {area:220} hinaus. {npc:265810} wartet an der Straße direkt südlich von {area:222}; /sit an ihrem Lagerfeuer, bis du {spell:1229451} bekommst. Mit einem erlernten Beruf bietet Kaga auch dessen Camping 101 an, das sein Lehrer annimmt: im Dorf der Bluthufe, beim Stopp in {zone:1456} oder im Westen von {zone:1413} für Ingenieurskunst."
-	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "",
+	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "{npc:265810} wartet an der Straße direkt südlich von {area:222}, wenn du {area:220} nach Norden verlässt, und am Lagerfeuer bei ihr zu sitzen gibt {spell:1229451}. Hast du einen Beruf gelernt, bietet Kaga auch dessen Camping 101 an, das der Lehrer dieses Berufs annimmt: in Bloodhoof, beim Halt in {zone:1456} oder für Ingenieurskunst im Westen von {zone:1413}.",
 	-- {spell:1229451} Boosted Rest
 	["/sit by Kaga's campfire until you get {spell:1229451}"] = "/sit an Kagas Lagerfeuer, bis du {spell:1229451} bekommst",
 
@@ -255,7 +255,7 @@ return {
 	-- Step 50: Dwarven Digging
 	-- {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["The dwarves of the {area:404} carry the Prospector's Picks."] = "",
+	["The dwarves of the {area:404} carry the Prospector's Picks."] = "Die Zwerge von {area:404} tragen die Spitzhacken der Prospektoren.",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703}, an der Schmiede der Ausgrabungsstätte",
 
@@ -295,7 +295,7 @@ return {
 
 	-- Step 57: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
-	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "",
+	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "{npc:269068} will Taurenweihrauch, gemacht aus vier Teilen, die {npc:3014}, die Kräuterhändlerin, {npc:3012}, die Händlerin für Verzauberkunstbedarf, {npc:3005}, der Händler für Lederverarbeitungsbedarf, und {npc:3027}, der Händler für Kochbedarf, verkaufen.",
 	-- {npc:2987} Eyahn Eagletalon · {npc:269068} Eylah Sunhorn
 	["{npc:2987}, beside {npc:269068}"] = "{npc:2987}, neben {npc:269068}",
 	-- {item:278079} Bundle of Herbs · {npc:3014} Nida Winterhoof
@@ -366,7 +366,7 @@ return {
 
 	-- Step 78: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
-	["The {object:177525}"] = "{object:177525}",
+	["The {object:177525}"] = "Der {object:177525}",
 	-- {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
 	["The stone stands in the pass out of {zone:1412}, on your way east. Use the {item:15710} there and defeat Lunaclaw."] = "Der Stein steht im Pass aus {zone:1412} hinaus, auf deinem Weg nach Osten. Benutze dort {item:15710} und besiege Mondklaue.",
 
@@ -435,7 +435,7 @@ return {
 
 	-- Step 97: Rezlak
 	-- {npc:3293} Rezlak
-	["Back to {npc:3293} by the road."] = "Zurück zu {npc:3293} an der Straße.",
+	["Back to {npc:3293} by the road."] = "Zurück zu {npc:3293} am Weg.",
 
 	-- Step 98: To Orgrimmar
 	-- {zone:1454} Orgrimmar

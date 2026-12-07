@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 29] = [
+const QUEST_FIELDS: [&str; 31] = [
 	"title",
 	"level",
 	"minLevel",
@@ -570,6 +570,10 @@ const QUEST_FIELDS: [&str; 29] = [
 	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
 	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
 	"unseen",
+	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
+	"kind",
+	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
+	"area",
 ];
 
 struct Ck<'a> {
@@ -859,9 +863,14 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 		for (k, v) in set.entries() {
 			let a = format!("{at}.set.{k}");
 			match &*k {
-				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" => {
+				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" | "area" => {
 					if !(v.is_nullish() || v.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(&a, format!("{} must be a whole number or null", show(&v)));
+					}
+				}
+				"kind" => {
+					if !v.as_str().is_some_and(|s| crate::codex::questlog::KINDS.contains(&s)) {
+						ck.err(&a, format!("kind is one of {}", crate::codex::questlog::KINDS.join(", ")));
 					}
 				}
 				"title" | "objectiveText" => {
@@ -1570,12 +1579,15 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 				return;
 			}
 			Some("knows") => return,
+			// A standing with a faction (#5435: Kernda takes the Timbermaw totems from Neutral), as the
+			// guides' own `when rep "Timbermaw Hold" Neutral`.
+			Some("rep") if !text.starts_with('!') => return,
 			_ => {}
 		}
 	}
 	ck.err(
 		at,
-		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q` or `[!]has I [xN]`", show(when)),
+		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q`, `[!]has I [xN]` or `rep <Faction> <Standing>`", show(when)),
 	);
 }
 
@@ -1589,7 +1601,8 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 /// `when: "level>=N"`: the goal's step shows only from that level (optional work above the level the route
 /// plays it at, #977); `when: "onquest Q[,Q...]"`: only while one of the quests is in the log; `when: "[!]knows S"`:
 /// only while the character knows (or, with `!`, does not know) spell S (#1867: a camp item already learned);
-/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952). `at: { guide,
+/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952);
+/// `when: "rep <Faction> <Standing>"`: only from that standing (#5435: Kernda takes the Timbermaw totems from Neutral). `at: { guide,
 /// goal: fly, fly }` (a `when` only, #1676): the flight step `fly "<fly>"` of that guide (`guide` its id), e.g.
 /// a trip only those quests need. `background: { title, tip?, mobs: [npc], mention?, finish: { title, tip?, map, x, y } }`
 /// (an objective only, #1135): a zone-wide, slow collection: the writer lists the objective on the way
@@ -2378,6 +2391,16 @@ mod tests {
 		assert_eq!(bad.len(), 1, "{bad:?}");
 	}
 
+	// A quest's kind and log area for the Codex: one of its kinds, a whole AreaTable id.
+	#[test]
+	fn kind_is_one_of_the_codex_kinds_and_area_a_whole_number() {
+		let src = r##""source": { "kind": "in-game-check", "ref": "#1" }, "note": "the quest log says so""##;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "group-elite", "area": 1638 }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "elite", "area": "Thunder Bluff" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 2, "{bad:?}");
+	}
+
 	#[test]
 	fn a_profession_rank_is_a_whole_number_2752() {
 		let src = r#""source": { "kind": "tdb", "ref": "quest_template_addon" }, "note": "the lower rank""#;
@@ -2526,7 +2549,18 @@ mod tests {
 		let src = r#""source": { "kind": "in-game-check", "ref": "issue #3596" }, "note": "checked""#;
 		let record = |condition: &str, extra: &str| format!(r#"{{ "fixes": [ {{ "id": "condition", "at": {{ "quest": 10, "goal": "accept" }}, "when": {condition}{extra}, {src} }} ] }}"#);
 		for extra in ["", r#", "tip": "A tip.""#] {
-			for good in [r#""level>=14.5""#, r#""group 10""#, r#""!group 10""#, r#""has 40""#, r#""has 40 x2""#, r#""onquest 10,11""#, r#""!complete 11""#, r#""!knows 123""#] {
+			for good in [
+				r#""level>=14.5""#,
+				r#""group 10""#,
+				r#""!group 10""#,
+				r#""has 40""#,
+				r#""has 40 x2""#,
+				r#""onquest 10,11""#,
+				r#""!complete 11""#,
+				r#""!knows 123""#,
+				r#""rep \"Timbermaw Hold\" Neutral""#,
+				r#""rep 576 Friendly""#,
+			] {
 				let f = record_findings(None, Some(&record(good, extra)));
 				assert!(f.is_empty(), "{good} {extra}: {f:?}");
 			}
@@ -2541,6 +2575,9 @@ mod tests {
 				r#""!!complete 10""#,
 				r#""onquest 10,""#,
 				r#""onquest 12""#,
+				r#""rep \"Timbermaw Hold\"""#,
+				r#""rep \"Timbermaw Hold\" Friendlyish""#,
+				r#""!rep \"Timbermaw Hold\" Neutral""#,
 				"null",
 				"42",
 			] {
