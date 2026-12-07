@@ -153,7 +153,7 @@ return {
 	["Mosshoof Coursers"] = "Mooshufrenner",
 	-- {area:1225} Ursolan · {item:235509} Satyrweed Tincture
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser · Thunderhead Skystormers = {npc:6378} Thunderhead Skystormer
-	["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}, and the {item:235509} works on one brought low, three times."] = "",
+	["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}, and the {item:235509} works on one brought low, three times."] = "Die Moosfellrenner (52-53) und Donnerkopf-Himmelsstürmer (50-52) grasen gleich östlich von {area:1225}, und {item:235509} wirkt dreimal auf einen, der schwer angeschlagen ist.",
 
 	-- Step 34: Furze
 	-- {npc:235909} Furze
@@ -201,7 +201,7 @@ return {
 	["Friendly to Honored is 6,000: 1,200 kills. Keep all feathers and beads. Honored opens at {npc:11557}: {item:19445} (3 gold), and for 2 gold 20 silver each {item:19202} and {item:19044} ({skill:165}) and {item:19047} ({skill:197})."] = "Von Freundlich bis Wohlwollend sind es 6.000: 1.200 Kills. Behalte alle Federn und Perlen. Wohlwollend öffnet bei {npc:11557}: {item:19445} (3 Gold), und für je 2 Gold 20 Silber {item:19202} und {item:19044} ({skill:165}) und {item:19047} ({skill:197}).",
 
 	-- Step 45: Honored to Revered
-	["Honored to Revered"] = "Wohlwollend bis Respektvoll",
+	["Honored to Revered"] = "Von Wohlwollend bis Respektvoll",
 	["Honored to Revered is 12,000: 2,400 kills, the last ones that count. Kills stop at 11,999 of 12,000 Honored and never tip you into Revered: when they stop, hand in one set of 5 feathers or beads to cross over. Saving every feather and bead pays off now: about 4,800 kills from the start to the end of Honored leave you with about 2,100 feathers and beads, and that is all of Revered to Exalted. Turning them in early would cost you about 2,400 more kills."] = "Von Wohlwollend bis Respektvoll sind es 12.000: 2.400 Kills, die letzten, die zählen. Kills hören bei 11.999 von 12.000 Wohlwollend auf und kippen dich nie in Respektvoll: Wenn sie aufhören, gib einen Satz von 5 Federn oder Perlen ab, um hinüberzukommen. Jetzt zahlt es sich aus, jede Feder und jede Perle aufgehoben zu haben: etwa 4.800 Kills vom Start bis zum Ende von Wohlwollend lassen dir etwa 2.100 Federn und Perlen, und das ist ganz Respektvoll bis Ehrfürchtig. Sie früh abzugeben würde dich etwa 2.400 Kills mehr kosten.",
 	-- {item:19445} Formula: Enchant Weapon - Agility · {skill:333} Enchanting
 	["{item:19445} ({skill:333}), 3 gold"] = "{item:19445} ({skill:333}), 3 Gold",
@@ -211,7 +211,7 @@ return {
 	["{quest:8469}: or 5 beads"] = "{quest:8469}: oder 5 Perlen",
 
 	-- Step 46: Revered to Exalted
-	["Revered to Exalted"] = "Respektvoll bis Ehrfürchtig",
+	["Revered to Exalted"] = "Von Respektvoll bis Ehrfürchtig",
 	-- {npc:15395} Nafien · {npc:11554} Grazle · {npc:11556} Salfa · {npc:14342} Ragepaw · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall · {npc:11557} Meilosh · {item:19204} Pattern: Heavy Timbermaw Boots · {item:19049} Timbermaw Brawlers · {skill:165} Leatherworking · {item:19050} Mantle of the Timbermaw · {skill:197} Tailoring
 	["Kills stopped at the end of Honored. Revered to Exalted is 21,000: 420 turn-ins, 2,100 feathers and beads. Hand in the feathers to {npc:15395} at the tunnel or {npc:11554} in the south, the beads to {npc:11556}, five at a time. The named furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) still count. Revered opens at {npc:11557}, for 4 gold each: {item:19204} and {item:19049} ({skill:165}) and {item:19050} ({skill:197})."] = "Die Kills haben am Ende von Wohlwollend aufgehört. Von Respektvoll bis Ehrfürchtig sind es 21.000: 420 Abgaben, 2.100 Federn und Perlen. Gib die Federn bei {npc:15395} am Tunnel oder {npc:11554} im Süden ab, die Perlen bei {npc:11556}, je fünf auf einmal. Die benannten Furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) zählen weiter. Respektvoll öffnet bei {npc:11557}, für je 4 Gold: {item:19204} und {item:19049} ({skill:165}) und {item:19050} ({skill:197}).",
 	-- {quest:8467} Feathers for Nafien
@@ -223,12 +223,11 @@ return {
 
 	-- Step 47: The Root of All Evil
 	-- {npc:11555} Gorn One Eye · {npc:11557} Meilosh · {quest:8481} The Root of All Evil · {item:21144} Demon Summoning Torch · {npc:10738} High Chief Winterfall · {npc:15623} Xandivious · {item:21326} Defender of the Timbermaw
-	-- was: ["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: plant his {item:21144} in the mouth of {npc:10738}'s cave and defeat the demon {npc:15623} (level 62, elite: bring a group). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "Bei Ehrfürchtig gibt dir {npc:11555}, im Tunnel bei {npc:11557}, {quest:8481}: Pflanze seine {item:21144} in die Mündung der Höhle von {npc:10738} und besiege den Dämon {npc:15623} (Stufe 62, Elite: bring eine Gruppe mit). Die Belohnung ist {item:21326}, ein Schmuckstück, das einen Verbündeten der Holzschlunds ruft, und 200 Ruf."
-	["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: his {item:21144}, planted in the mouth of {npc:10738}'s cave, calls the demon {npc:15623} (level 62, elite, a group's fight). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "",
+	["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: his {item:21144}, planted in the mouth of {npc:10738}'s cave, calls the demon {npc:15623} (level 62, elite, a group's fight). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "Bei Ehrfürchtig gibt {npc:11555} im Tunnel bei {npc:11557} {quest:8481}: Sein {item:21144}, am Eingang der Höhle von {npc:10738} aufgestellt, ruft den Dämon {npc:15623} (Stufe 62, Elite, ein Kampf für eine Gruppe). Die Belohnung ist {item:21326}, ein Schmuckstück, das einen Verbündeten der Holzschlundfeste ruft, und 200 Ruf.",
 
 	-- Step 48: Xandivious
 	-- {area:2244} Winterfall Village · {npc:15623} Xandivious
-	["{area:2244}, the cave at the back, with furbolgs around its mouth. The torch planted there calls {npc:15623}, and the Essence is in his Demon Bag."] = "",
+	["{area:2244}, the cave at the back, with furbolgs around its mouth. The torch planted there calls {npc:15623}, and the Essence is in his Demon Bag."] = "{area:2244}, die Höhle ganz hinten, mit Furbolgs um den Eingang. Die dort aufgestellte Fackel ruft {npc:15623}, und die Essenz liegt in seinem Dämonenbeutel.",
 	-- {npc:15623} Xandivious
 	["{npc:15623}, 25 reputation"] = "{npc:15623}, 25 Ruf",
 

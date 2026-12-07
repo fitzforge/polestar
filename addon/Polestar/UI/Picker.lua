@@ -3416,7 +3416,7 @@ ns.On("GUIDE_CHANGED", function(id)
 	end)
 end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "ui.pickerCollapsed" or path == "" or path == "ui" then P.Render() end
+	if path == "ui.pickerCollapsed" or path == "behavior.suggestFrom" or path == "behavior" or path == "" or path == "ui" then P.Render() end
 end)
 local function guidesChanged()
 	factCache = {}

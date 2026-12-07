@@ -241,18 +241,23 @@ end
 -- A distance in yards (the game's unit) as the player reads it, in the unit
 -- of the nav.distanceUnit setting: "120 yd", or "110 m" and "1.2 km" from
 -- 1000 m. opts.round = 5 rounds to the nearest 5 (the rares' toasts);
--- opts.compact = true writes yards from 1000 as "1.2k yd".
+-- opts.compact = true writes yards from 1000 as "1.2k yd"; opts.decimals = 1
+-- keeps tenths for controls such as ground-trail spacing and height.
 local YARD_METRES = 0.9144
 function ns.FormatDistance(yards, opts)
-	local round = opts and opts.round or 1
+	local decimal = opts and opts.decimals == 1
+	local round = opts and opts.round or (decimal and 0.1 or 1)
 	if ns.Get("nav.distanceUnit") == "metres" then
 		local m = yards * YARD_METRES
 		local n = math.floor(m / round + 0.5) * round
 		if n >= 1000 then return L["%s km"]:format(ns.Decimal(m / 1000, 1)) end
+		if decimal then return L["%s m"]:format(ns.Decimal(n, 1)) end
 		return L["%d m"]:format(n)
 	end
 	if opts and opts.compact and yards >= 1000 then return L["%sk yd"]:format(ns.Decimal(yards / 1000, 1)) end
-	return L["%d yd"]:format(math.floor(yards / round + 0.5) * round)
+	local shown = math.floor(yards / round + 0.5) * round
+	if decimal then return L["%s yd"]:format(ns.Decimal(shown, 1)) end
+	return L["%d yd"]:format(shown)
 end
 
 -- True when the character has the riding skill, so an overland leg reads
@@ -1471,6 +1476,8 @@ function ns.CharState()
 	-- Guide id -> true: the guides finished as the catch-up passed them whole with quests of them not done
 	-- (Engine.GetGuideState's "passed", #5389), forgotten as guideDone.
 	if type(s.guidePassed) ~= "table" then s.guidePassed = {} end
+	-- Retired in 0.4.5 with the class quest heads-up card: the chains it had told of and the tabs its Class guides were opened from.
+	s.classToastSeen, s.classReturn = nil, nil
 	checkedChar = s
 	return s
 end

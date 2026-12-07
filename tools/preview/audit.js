@@ -108,7 +108,6 @@ function scene(file, index) {
 // card's size. `needs`: the Lua module the surface is built from (missing:
 // the surface fails, it is never skipped).
 const SURFACES = [
-	{ key: 'card-class', title: 'the class quest card above the guide window', family: 'guide', ...scene('guide-class-toast.svg', 0) },
 	{ key: 'card-dungeon', title: 'the dungeon heads-up above the guide window', family: 'guide', ...scene('guide-dungeon-toast.svg', 0) },
 	{
 		// The cards as the game raises them: QoL/Spells.lua's LEVELUP_SPELLS and
@@ -192,6 +191,7 @@ Polestar.Widgets.Modal({ title = "Reset this guide?", text = "Your check-offs in
 	{ key: 'route-choice', title: 'the route choice window', ...scene('route-choice.svg', 0) },
 	{ key: 'welcome', title: 'the welcome window', ...scene('welcome.svg', 0) },
 	{ key: 'whats-new', title: "What's new", ...scene('whats-new.svg', 0) },
+	{ key: 'trail-intro', title: "the ground trail's introduction", ...scene('ground-trail.svg', 0) },
 	{ key: 'report', title: 'the report window', ...scene('report.svg', 0) },
 	{ key: 'copy', title: 'the copy window', ...scene('report.svg', 1) },
 	{ key: 'picker', title: 'the guide list', ...scene('picker.svg', 0) },
@@ -206,6 +206,7 @@ Polestar.Widgets.Modal({ title = "Reset this guide?", text = "Your check-offs in
 	{ key: 'settings-theme', title: 'the settings window: Colour', ...scene('settings-theme.svg', 0) },
 	{ key: 'settings-guidewindow', title: 'the settings window: Window', ...scene('settings-guidewindow.svg', 0) },
 	{ key: 'settings-alerts', title: 'the settings window: Alerts', ...scene('settings-alerts.svg', 0) },
+	{ key: 'settings-groundtrail', title: 'the settings window: Ground trail', ...scene('ground-trail.svg', 2) },
 	// The Profiles page's Share tab: Make a string with the Guide window's list
 	// open and a long string made, scrolled to the string's well; a friend's
 	// string pasted, its changes open (yours, theirs).
