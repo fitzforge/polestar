@@ -67,7 +67,7 @@ test('Home with nothing open: Start here is the card (no second one); the detail
 	assert.equal(out.eyebrow, 'START HERE');
 });
 
-test('Home with tabs open: the card sits under the active tab card, ahead of Other tabs, Start opens a new tab, the list does not repeat it', () => {
+test('Home with tabs open: the card sits under the active tab card, ahead of Other tabs, Start loads it beside Open in new tab, the list does not repeat it', () => {
 	const [out] = run(`${HEAD}
 		uistub.openTabs({ { WEST, 3 }, { uistub.darkshore or "forever/alliance/03-darkshore", 2 } }, 1)
 		UI.ShowPicker()
@@ -79,14 +79,18 @@ test('Home with tabs open: the card sits under the active tab card, ahead of Oth
 		end
 		local _, _, _, _, cardY = c:GetPoint(1)
 		local _, _, _, _, heroY = P.hero:GetPoint(1)
+		local second = c.Secondary:IsShown() and c.Secondary.Label:GetText()
 		c.Primary:Click()
-		emit({ before = before, rows = rows, cardY = cardY, heroY = heroY, tabs = #Polestar.Engine.GetTabs() })`);
+		emit({ before = before, rows = rows, cardY = cardY, heroY = heroY, second = second, tabs = #Polestar.Engine.GetTabs(),
+			loaded = Polestar.Engine.GetGuide() and Polestar.Engine.GetGuide().id })`);
 	assert.equal(out.before.card, true);
-	assert.equal(out.before.cardWhy, out.before.why);
+	assert.ok(out.before.cardWhy.startsWith(out.before.why), `the card leads with why: ${out.before.cardWhy}`);
 	assert.equal(out.before.lead, 1);
 	assert.equal(out.rows.includes(out.before.pn), false, 'the card guide is not a row too');
 	assert.equal(out.cardY, out.heroY - 114 - 24, 'one section gap under the tab card');
-	assert.equal(out.tabs, 3);
+	assert.equal(out.second, 'Open in new tab');
+	assert.equal(out.tabs, 2, 'Start loads it in the tab it is in, as Load guide does');
+	assert.equal(out.loaded, out.before.pn);
 });
 
 test('the top suggestion already open, or nothing that fits: no card, no mark, no lead', () => {

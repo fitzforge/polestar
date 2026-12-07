@@ -6013,7 +6013,7 @@ L["Other guides"] = "Другие гайды"
 L["Review %d skipped"] = "Просмотреть пропущенные: %d"
 L["Next in your route · your level %d"] = "Следующий по маршруту · ваш уровень %d"
 L["Next in your route"] = "Следующий по маршруту"
-L["A later guide"] = "Один из следующих гайдов"
+L["A later guide"] = "Следующий гайд"
 
 -- UI/GuideFrameWindow.lua
 L["The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window."] = "Окно гайда скрывается в подземельях и на полях боя. %s Изменить: Настройки > Окно гайда."

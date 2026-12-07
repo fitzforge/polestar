@@ -219,7 +219,7 @@ fn more_than_three_carried_quests_show_three_rows_and_more_opens_the_list() {
 		local GF, list = UI.GuideFrame, {}
 		for i = 1, 8 do list[i] = { quest = 900 + i, title = "Carried " .. i, guideId = "test/b" } end
 		E.CarriedQuests = function() return list end
-		GF.Layout(); flush()
+		GF.Render(); GF.Layout(); flush()
 		local c = GF.PlayNext.carried()
 		local r = { rows = #carriedRows(), more = c.More:IsShown() and plain(c.More.Label:GetText()) or false,
 			leftOut = rawget(GF.parts.empty, "LeftOut") ~= nil }

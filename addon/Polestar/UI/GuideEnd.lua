@@ -270,7 +270,8 @@ local function layout(m)
 	F.Text:SetPoint("TOP", F, "TOP", 0, -y)
 	F.Text:Show()
 	y = y + F.Text:GetStringHeight()
-	local text, warns = m.next and GE.StandingText(m.standing)
+	local text, warns
+	if m.next then text, warns = GE.StandingText(m.standing) end
 	if text then
 		F.Standing:SetText(warns and ("|c" .. Theme.Hex("warning") .. text .. "|r") or text)
 		F.Standing:ClearAllPoints()

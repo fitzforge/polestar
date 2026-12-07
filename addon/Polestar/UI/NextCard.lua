@@ -30,7 +30,7 @@ UI.NextCard = NC
 local PAD = 14
 local BUTTON_H = 22
 local MIN_H = { normal = 112, quiet = 96 } -- the card's least height: room for the painting
-local MAX_TITLE_LINES = 2
+local MAX_TITLE_LINES = 3
 
 local function shadow(fs)
 	W.Painter(fs, function(t)
