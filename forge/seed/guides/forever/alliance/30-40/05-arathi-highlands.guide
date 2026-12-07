@@ -367,7 +367,7 @@ step Kor'gresh Coldrage
 
 step Foggy MacKreel
   zone Arathi Highlands
-  tip South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, Travel Form, Aspect of the Cheetah, Ghost Wolf, or a Swiftness Potion for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.
+  tip South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge; jump down to him from its north end. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.
   accept 647
 
 step Skuerto
