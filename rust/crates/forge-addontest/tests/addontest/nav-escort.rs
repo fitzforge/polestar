@@ -251,19 +251,19 @@ Polestar.RegisterGuide({ id = "test/ringo", pack = "test", title = "Ringo", minL
 RINGO_OBJ = { { type = "event", required = 1, fulfilled = 0, text = "Escort Ringo" } }
 "#;
 
-// An escort sitting in the log ahead of its step that isn't under way (in the log at login, no accept seen this
-// session: one that starts later from gossip, or one left) holds nothing: the arrow stays on the route's step and the
-// planner may ride. After a /reload mid-escort, it runs again once its NPC is in sight.
+// An escort sitting in the log ahead of its step that isn't under way (in the log with no accept seen this session:
+// one that starts later from gossip, or one left) holds nothing: the arrow stays on the route's step and the planner
+// may ride. After a /reload mid-escort, it runs again once its NPC is in sight (Escort.HOLD seconds on).
 #[test]
 fn an_escort_in_the_log_ahead_of_its_step_runs_only_while_under_way_or_its_npc_is_in_sight_5446() {
 	let out = run(
 		false,
 		&[
-			"w.onQuest(4491, RINGO_OBJ)",
 			RINGO,
 			r#"E.SetGuide("test/ringo"); flush()
+		w.onQuest(4491, RINGO_OBJ); flush()
 		local r = { stale = { running = E.EscortRunning(), wp = arrow().wp } }
-		w.units.target = w.npcGUID(9999); stub.fire("PLAYER_TARGET_CHANGED"); stub.advance(0.3); flush()
+		w.units.target = w.npcGUID(9999); stub.fire("PLAYER_TARGET_CHANGED"); stub.advance(2.5); flush()
 		r.seen = { running = E.EscortRunning(), wp = arrow().wp }
 		emit(r)"#,
 		]
