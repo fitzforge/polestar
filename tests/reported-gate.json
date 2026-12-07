@@ -1828,6 +1828,20 @@
 		] },
 		"3996": { "tests": [
 			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
+		] },
+		"5061": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/free-mode.rs", "test": "the_zone_hint_leaves_out_quests_never_seen_on_forever_5061" }
+		] },
+		"5055": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine.rs", "test": "a_book_a_later_hand_in_still_asks_for_holds_the_route_behind_later_quest_work_5055" }
+		] },
+		"5059": { "tests": [
+			{ "node": "tests/codex-entrances.test.js", "test": "the curated table: Uldaman lists its three recorded ways in (#5059)" }
+		] },
+		"3859": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#3859: forever/horde/30-40/01-hillsbrad-foothills.guide opened without the previous guide's last hand-in jumps to its own zone" },
+			{ "node": "tests/guides-reported.test.js", "test": "#3859: forever/alliance/04-redridge-mountains.guide opened without the previous guide's last hand-in jumps to its own zone" },
+			{ "node": "tests/guides-reported.test.js", "test": "#3859: Hillsbrad Foothills 30-40 (Horde) opened fresh starts in Tarren Mill; off the previous guide it keeps the Barrens road" }
 		] }
 	},
 	"seedDrift": {
