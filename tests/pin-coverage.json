@@ -864,6 +864,14 @@
 		"4309": {
 			"title": "Faster way",
 			"why": "HOLDS (nav): fixed by 0.4.4.2's walking maps, checked on them from the report's spot in Razor Hill (z 28): the walk goes straight up the hill to the tower door and up its stairs to Furl Scornbrow (180 yd), where players' recordings go; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4661": {
+			"title": "Wailing Caverns Quests Location - Nalpak",
+			"why": "HOLDS (nav): fixed in the walking maps (#5185 and #5191 in #5520: the Wailing Caverns ledge gets the way in from the north players walk up to Nalpak's cave, barrens-wailing-caverns-ledge-north in rust/crates/forge-nav/src/pack/joins.json); no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"5355": {
+			"title": "Wrong path to the Undercity Apothecary",
+			"why": "HOLDS (nav): fixed in the walking maps (#5492 in #5520: the drop undercity-apothecarium-drop in rust/crates/forge-nav/src/pack/joins.json, 30 of 31 recorded players); held by the nav eval pathing case uc-apothecarium-faranell-5355 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
 		}
 	},
 	"records": {
