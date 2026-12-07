@@ -991,6 +991,54 @@
 				"y": 14.68,
 				"radius": 30
 			}
+		},
+		{
+			"id": "winterspring--mount-hyjal",
+			"source": "Mount Hyjal's way in on foot, from Winterspring at the zone's east edge: in players' recordings (7 Dec 2026) 103 people walked into Mount Hyjal here and 10 walked out, and nobody walked in or out anywhere else but once. The Mount Hyjal end is the first recorded spot past the border (world 4604,-3879, on Forever's map frame: Mount Hyjal has no Era frame); the Winterspring end is 75 yd east, where the walking maps' zone turns to Winterspring (world 4572,-3952)",
+			"a": {
+				"map": 1452,
+				"x": 51.2,
+				"y": 83.69,
+				"radius": 30
+			},
+			"b": {
+				"map": 2482,
+				"x": 85.12,
+				"y": 73.45,
+				"radius": 30
+			}
+		},
+		{
+			"id": "desolace--shendralas-north",
+			"source": "Shen'dralas's north way in from Desolace, east of Gelkis Village: in players' recordings (7 Dec 2026) 183 people walked in here and 220 out; the ends are the last recorded spots on each side (world -1958,1352 in Desolace; -1980,1349 in Shen'dralas, on Forever's map frame: Shen'dralas has no Era frame). Besides these two ways and one out to Mulgore's west edge, nobody walked over Shen'dralas's borders",
+			"a": {
+				"map": 1443,
+				"x": 64.09,
+				"y": 80.39,
+				"radius": 30
+			},
+			"b": {
+				"map": 2652,
+				"x": 32.98,
+				"y": 5.85,
+				"radius": 30
+			}
+		},
+		{
+			"id": "desolace--shendralas-west",
+			"source": "Shen'dralas's west way in from Desolace, south-east of Gelkis Village: in players' recordings (7 Dec 2026) 231 people walked in here and 168 out; the ends are the last recorded spots on each side (world -2193,1608 in Desolace; -2206,1594 in Shen'dralas, on Forever's map frame)",
+			"a": {
+				"map": 1443,
+				"x": 58.39,
+				"y": 88.23,
+				"radius": 30
+			},
+			"b": {
+				"map": 2652,
+				"x": 21.02,
+				"y": 22.39,
+				"radius": 30
+			}
 		}
 	],
 	"open": [
