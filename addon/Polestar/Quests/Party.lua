@@ -44,6 +44,8 @@
 -- no such guide or step for them, already there). Accepting opens the guide
 -- (another tab when needed) and skips the steps up to it (Engine.SkipUpTo);
 -- ticks and skips the member had stay. Once per SYNC_GAP seconds each way.
+-- Step keys of a guide the Engine planned for the character are its
+-- registered steps' (keysOf), so two characters' plans agree.
 --
 -- Who you are: "2U|<level>|<XP %>|<class id>|<race id>|<Polestar
 -- version>", version 2, which every version-1 decoder (Decode, DecodePos)
@@ -368,22 +370,57 @@ end
 -- steps table -> { of = { [index] = key }, at = { [key] = index } }; a key
 -- is the hash of the step's goals, with ".<n>" for the nth step of the guide
 -- that hashes the same (two identical gotos).
+--
+-- A guide the Engine planned for the character (Engine's Own.rebuilt:
+-- `base` the guide as registered, `fromBase` its step -> the plan's) is
+-- keyed by the registered guide: the plan drops the goals of quests this
+-- character can't take and puts in feeder steps, which differ between two
+-- characters on the same guide, so its own goals would give the same step
+-- another key on each. A registered step the plan left out is found at the
+-- next step it kept; a feeder step gets its own goals' key with ".f<n>".
 local stepKeys = setmetatable({}, { __mode = "k" })
+local function stepHash(step)
+	local parts = {}
+	for j, goal in ipairs(type(step.goals) == "table" and step.goals or {}) do parts[j] = goalSig(goal) end
+	return hash(concat(parts, ";"))
+end
 local function keysOf(g)
 	local steps = type(g) == "table" and g.steps
 	if type(steps) ~= "table" then return nil end
 	local k = stepKeys[steps]
 	if k then return k end
 	k = { of = {}, at = {} }
-	local seen = {}
-	for i, step in ipairs(steps) do
-		local parts = {}
-		for j, goal in ipairs(type(step.goals) == "table" and step.goals or {}) do parts[j] = goalSig(goal) end
-		local h = hash(concat(parts, ";"))
-		local n = (seen[h] or 0) + 1
-		seen[h] = n
-		local key = n > 1 and (h .. "." .. n) or h
-		k.of[i], k.at[key] = key, i
+	local base, from = rawget(g, "base"), rawget(g, "fromBase")
+	local bk = type(base) == "table" and base ~= g and type(from) == "table" and keysOf(base) or nil
+	if bk then
+		local nextKept
+		for b = #base.steps, 1, -1 do
+			local key, i = bk.of[b], from[b]
+			if i then
+				k.of[i], k.at[key], nextKept = key, i, i
+			elseif nextKept then
+				k.at[key] = nextKept
+			end
+		end
+		local seen = {}
+		for i, step in ipairs(steps) do
+			if not k.of[i] then
+				local h = stepHash(step)
+				local n = (seen[h] or 0) + 1
+				seen[h] = n
+				local key = h .. ".f" .. n
+				k.of[i], k.at[key] = key, i
+			end
+		end
+	else
+		local seen = {}
+		for i, step in ipairs(steps) do
+			local h = stepHash(step)
+			local n = (seen[h] or 0) + 1
+			seen[h] = n
+			local key = n > 1 and (h .. "." .. n) or h
+			k.of[i], k.at[key] = key, i
+		end
 	end
 	stepKeys[steps] = k
 	return k
@@ -561,8 +598,9 @@ local function sendQuests(ids, now, snapshot, asks)
 end
 
 -- Where you are: the active guide, its live step, the step's key
--- (Party.StepKey) and the versions (pos as Party.EncodePos and EncodeAt
--- take it), or nil without a guide.
+-- (Party.StepKey; on a feeder step, the next registered step's) and the
+-- versions (pos as Party.EncodePos and EncodeAt take it), or nil without a
+-- guide.
 function Party.MyPos()
 	local E = ns.Engine
 	local g = E and E.GetGuide and E.GetGuide()
@@ -570,7 +608,15 @@ function Party.MyPos()
 	local G = ns.Guides
 	local pack = g.pack and G and G.Pack and G.Pack(g.pack)
 	local step = E.GetLiveStep and E.GetLiveStep() or nil
-	return { step = step, key = step and Party.StepKey(g, step) or nil, addon = ns.version, pack = g.pack or "",
+	-- A feeder step (keysOf's ".f<n>", from another guide, put in for you)
+	-- is in no other plan but one like yours: the party is told the
+	-- registered step it comes before.
+	local at = step
+	while at and (Party.StepKey(g, at) or ""):find("%.f%d+$") do
+		at = g.steps[at + 1] and at + 1 or nil
+	end
+	at = at or step
+	return { step = step, key = at and Party.StepKey(g, at) or nil, addon = ns.version, pack = g.pack or "",
 		packVersion = pack and pack.version and tostring(pack.version) or "", guide = g.id }
 end
 

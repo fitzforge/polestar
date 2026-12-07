@@ -508,3 +508,51 @@ emit({ P.SameGuide(g, TWIN, k5), P.SameGuide(g, G, nil), P.SameGuide(g, "forever
 	assert_eq!(out[4], json!([true]), "the copy has your title and shares the step");
 	assert_eq!(out[5], json!([true, true, false, false, false, false]));
 }
+
+#[test]
+fn sync_step_keys_of_a_guide_planned_for_the_character_are_its_registered_steps() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+local Gs = Polestar.Guides
+local base = Gs.Get(G)
+-- The Engine's plan for a character (Own.rebuilt): step 2 without its accept
+-- of quest 7, a feeder step after it, the Warrior step left out.
+local function copy(step, drop)
+	local c = {}
+	for k, v in pairs(step) do c[k] = v end
+	c.goals = {}
+	for _, goal in ipairs(step.goals) do
+		if goal.quest ~= drop then c.goals[#c.goals + 1] = goal end
+	end
+	return c
+end
+local g2 = {}
+for k, v in pairs(base) do if k ~= "steps" and k ~= "stepsSrc" then g2[k] = v end end
+local s = base.steps
+local feeder = { title = "Feeder", goals = { { t = "accept", quest = 9999 } }, feeder = "x", feederStep = 1 }
+g2.steps = { s[1], copy(s[2], 7), feeder, s[4], s[5], s[6] }
+g2.fromBase, g2.base = { [1] = 1, [2] = 2, [4] = 4, [5] = 5, [6] = 6 }, base
+Gs.Replace(G, g2)
+local k = function(i) return P.StepKey(base, i) end
+emit({
+	trimmed = P.StepKey(g2, 2) == k(2),
+	own = P.StepKey(g2, 4) == k(4),
+	left_out = P.StepAt(g2, k(3)),
+	feeder = P.StepKey(g2, 3):match("%.f1$") ~= nil,
+	offer = P.SyncOffer({ key = k(2), guide = G }) ~= nil,
+})
+-- On the feeder step, the party is told the registered step after it.
+E.GetGuide = function() return g2 end
+E.GetLiveStep = function() return 3 end
+local m = P.MyPos()
+emit({ m.step, m.key == k(4) })"#,
+	);
+	assert_eq!(
+		out[0],
+		json!({ "trimmed": true, "own": true, "left_out": 4, "feeder": true, "offer": true }),
+		"a step the plan trimmed keeps its registered key, so another character's request finds it; a step left out is found at the next kept one"
+	);
+	assert_eq!(out[1], json!([3, true]), "no other plan has the feeder step");
+}
