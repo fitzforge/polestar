@@ -18,7 +18,7 @@ return {
 
 	-- Step 3: Get 198 Rough Stone
 	-- {item:2835} Rough Stone
-	["Get 198 {item:2835}"] = "",
+	["Get 198 {item:2835}"] = "Besorge 198 {item:2835}",
 	["For the crafts to 75."] = "Für die Herstellungen bis 75.",
 
 	-- Step 4: Craft 30 Rough Sharpening Stones until 25
@@ -35,7 +35,7 @@ return {
 
 	-- Step 7: Get 120 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 120 {item:2836}"] = "",
+	["Get 120 {item:2836}"] = "Besorge 120 {item:2836}",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
 	["For 60 Coarse Grinding Stones."] = "Für 60 Grobe Schleifsteine.",
 
@@ -55,8 +55,8 @@ return {
 
 	-- Step 11: Get 91 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 91 Bronze Bars"] = "",
-	["For the crafts to 100. The bars, not the ore."] = "",
+	["Get 91 Bronze Bars"] = "Besorge 91 Bronzebarren",
+	["For the crafts to 100. The bars, not the ore."] = "Für die Herstellungen bis 100. Die Barren, nicht das Erz.",
 
 	-- Step 12: Learn Rough Bronze Leggings
 	-- {spell:2668} Rough Bronze Leggings
@@ -81,7 +81,7 @@ return {
 
 	-- Step 18: Get 90 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 90 {item:2838}"] = "",
+	["Get 90 {item:2838}"] = "Besorge 90 {item:2838}",
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
 	["For 30 Heavy Grinding Stones."] = "Für 30 Schwere Schleifsteine.",
 
@@ -97,9 +97,9 @@ return {
 
 	-- Step 21: Get 50 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 50 Bronze Bars"] = "",
+	["Get 50 Bronze Bars"] = "Besorge 50 Bronzebarren",
 	-- {spell:2672} Patterned Bronze Bracers
-	["For 10 {spell:2672}. The bars, not the ore."] = "",
+	["For 10 {spell:2672}. The bars, not the ore."] = "Für 10 {spell:2672}. Die Barren, nicht das Erz.",
 
 	-- Step 22: Learn Patterned Bronze Bracers
 	["Taught at 95, earlier in the guide."] = "Du lernst das schon früher im Guide bei 95.",
@@ -110,7 +110,7 @@ return {
 
 	-- Step 25: Get 120 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 120 Bronze Bars"] = "",
+	["Get 120 Bronze Bars"] = "Besorge 120 Bronzebarren",
 	-- {spell:3333} Silvered Bronze Gauntlets
 	["For 15 {spell:3333}."] = "Für 15 {spell:3333}.",
 
@@ -137,9 +137,9 @@ return {
 
 	-- Step 31: Get 240 Iron Bars
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Get 240 Iron Bars"] = "",
+	["Get 240 Iron Bars"] = "Besorge 240 Eisenbarren",
 	-- {spell:3501} Green Iron Bracers
-	["For 40 {spell:3501}. The bars, not the ore."] = "",
+	["For 40 {spell:3501}. The bars, not the ore."] = "Für 40 {spell:3501}. Die Barren, nicht das Erz.",
 
 	-- Step 32: Train Expert Blacksmithing
 	-- {skill:164} Blacksmithing
@@ -155,7 +155,7 @@ return {
 
 	-- Step 36: Get 60 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 60 {item:7912}"] = "",
+	["Get 60 {item:7912}"] = "Besorge 60 {item:7912}",
 	["For the crafts to 185."] = "Für die Herstellungen bis 185.",
 
 	-- Step 37: Learn Solid Grinding Stone
@@ -190,9 +190,9 @@ return {
 
 	-- Step 43: Get 75 Steel Bars
 	-- plural, as words: Steel Bars = {item:3859} Steel Bar
-	["Get 75 Steel Bars"] = "",
+	["Get 75 Steel Bars"] = "Besorge 75 Stahlbarren",
 	-- {item:6040} Golden Scale Bracers
-	["For 15 {item:6040}. The bars, not the ore."] = "",
+	["For 15 {item:6040}. The bars, not the ore."] = "Für 15 {item:6040}. Die Barren, nicht das Erz.",
 
 	-- Step 44: Learn Golden Scale Bracers
 	["Taught at 175, earlier in the guide."] = "Wird bei 175 beigebracht, weiter vorne im Guide.",
@@ -204,9 +204,9 @@ return {
 
 	-- Step 47: Get 204 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 204 Mithril Bars"] = "",
+	["Get 204 Mithril Bars"] = "Besorge 204 Mithrilbarren",
 	-- {item:7920} Mithril Plate Pants
-	["For 17 {item:7920}. The bars, not the ore."] = "",
+	["For 17 {item:7920}. The bars, not the ore."] = "Für 17 {item:7920}. Die Barren, nicht das Erz.",
 
 	-- Step 48: Learn Mithril Plate Pants
 	-- {spell:9931} Mithril Plate Pants
@@ -540,15 +540,15 @@ return {
 
 	-- Step 143: Get 148 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 148 {item:7912}"] = "",
+	["Get 148 {item:7912}"] = "Besorge 148 {item:7912}",
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["For 37 Solid Grinding Stones."] = "Für 37 Feste Schleifsteine.",
 
 	-- Step 144: Get 60 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 60 Mithril Bars"] = "",
+	["Get 60 Mithril Bars"] = "Besorge 60 Mithrilbarren",
 	-- {item:7969} Mithril Spurs
-	["For 15 {item:7969}. The bars, not the ore."] = "",
+	["For 15 {item:7969}. The bars, not the ore."] = "Für 15 {item:7969}. Die Barren, nicht das Erz.",
 
 	-- Step 146: Craft 37 Solid Grinding Stones
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
@@ -561,7 +561,7 @@ return {
 
 	-- Step 149: Get 16 Dense Stone
 	-- {item:12365} Dense Stone
-	["Get 16 {item:12365}"] = "",
+	["Get 16 {item:12365}"] = "Besorge 16 {item:12365}",
 	-- plural, as words: Dense Sharpening Stones = {item:12404} Dense Sharpening Stone
 	["For 16 Dense Sharpening Stones."] = "Für 16 Dichte Wetzsteine.",
 
@@ -575,15 +575,15 @@ return {
 
 	-- Step 152: Get 336 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 336 {item:7912}"] = "",
+	["Get 336 {item:7912}"] = "Besorge 336 {item:7912}",
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["For 84 Solid Grinding Stones."] = "Für 84 Feste Schleifsteine.",
 
 	-- Step 153: Get 112 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 112 Mithril Bars"] = "",
+	["Get 112 Mithril Bars"] = "Besorge 112 Mithrilbarren",
 	-- {item:7969} Mithril Spurs
-	["For 28 {item:7969}. The bars, not the ore."] = "",
+	["For 28 {item:7969}. The bars, not the ore."] = "Für 28 {item:7969}. Die Barren, nicht das Erz.",
 
 	-- Step 155: Craft 84 Solid Grinding Stones
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
@@ -595,9 +595,9 @@ return {
 
 	-- Step 158: Get 72 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 72 Mithril Bars"] = "",
+	["Get 72 Mithril Bars"] = "Besorge 72 Mithrilbarren",
 	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe
-	["For 6 Heavy Mithril Axes. The bars, not the ore."] = "",
+	["For 6 Heavy Mithril Axes. The bars, not the ore."] = "Für 6 schwere Mithriläxte. Die Barren, nicht das Erz.",
 
 	-- Step 159: Get 12 Citrine
 	-- {item:3864} Citrine
@@ -616,9 +616,9 @@ return {
 
 	-- Step 164: Get 100 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 100 Mithril Bars"] = "",
+	["Get 100 Mithril Bars"] = "Besorge 100 Mithrilbarren",
 	-- plural, as words: Mithril Coifs = {item:7931} Mithril Coif
-	["For 10 Mithril Coifs. The bars, not the ore."] = "",
+	["For 10 Mithril Coifs. The bars, not the ore."] = "Für 10 Mithril-Kapuzen. Die Barren, nicht das Erz.",
 
 	-- Step 165: Get 60 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -637,9 +637,9 @@ return {
 
 	-- Step 172: Get 154 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 154 Mithril Bars"] = "",
+	["Get 154 Mithril Bars"] = "Besorge 154 Mithrilbarren",
 	-- {item:7933} Heavy Mithril Boots
-	["For 11 {item:7933}. The bars, not the ore."] = "",
+	["For 11 {item:7933}. The bars, not the ore."] = "Für 11 {item:7933}. Die Barren, nicht das Erz.",
 
 	-- Step 173: Get 44 Thick Leather
 	-- {item:4304} Thick Leather
@@ -667,7 +667,7 @@ return {
 
 	-- Step 179: Get 150 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 150 Thorium Bars"] = "",
+	["Get 150 Thorium Bars"] = "Besorge 150 Thoriumbarren",
 	-- plural, as words: Imperial Plate Belts = {quest:7653} Imperial Plate Belt
 	["For 5 Imperial Plate Belts and the plans."] = "Für 5 Imperiale Plattengürtel und die Pläne.",
 
@@ -856,7 +856,7 @@ return {
 
 	-- Step 232: Get 560 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 560 Thorium Bars"] = "",
+	["Get 560 Thorium Bars"] = "Besorge 560 Thoriumbarren",
 	-- {item:12425} Imperial Plate Bracers
 	["For 27 {item:12425} and the plans."] = "Für 27 {item:12425} und die Pläne.",
 
@@ -943,9 +943,9 @@ return {
 
 	-- Step 254: Get 308 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 308 Thorium Bars"] = "",
+	["Get 308 Thorium Bars"] = "Besorge 308 Thoriumbarren",
 	-- {item:12419} Radiant Boots
-	["For 22 {item:12419}. The bars, not the ore."] = "",
+	["For 22 {item:12419}. The bars, not the ore."] = "Für 22 {item:12419}. Die Barren, nicht das Erz.",
 
 	-- Step 256: Craft 22 Radiant Boots until 290
 	-- {item:12419} Radiant Boots
@@ -958,9 +958,9 @@ return {
 
 	-- Step 258: Get 200 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 200 Thorium Bars"] = "",
+	["Get 200 Thorium Bars"] = "Besorge 200 Thoriumbarren",
 	-- {item:12420} Radiant Leggings
-	["For 10 {item:12420}. The bars, not the ore."] = "",
+	["For 10 {item:12420}. The bars, not the ore."] = "Für 10 {item:12420}. Die Barren, nicht das Erz.",
 
 	-- Step 259: Use Plans: Radiant Leggings
 	-- {item:12713} Plans: Radiant Leggings
@@ -980,7 +980,7 @@ return {
 
 	-- Step 267: Get 500 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 500 Thorium Bars"] = "",
+	["Get 500 Thorium Bars"] = "Besorge 500 Thoriumbarren",
 	-- {quest:7658} Imperial Plate Leggings
 	["For 10 {quest:7658} and the plans."] = "Für 10 {quest:7658} und die Pläne.",
 
@@ -1006,9 +1006,9 @@ return {
 
 	-- Step 273: Get 220 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 220 Thorium Bars"] = "",
+	["Get 220 Thorium Bars"] = "Besorge 220 Thoriumbarren",
 	-- {item:12425} Imperial Plate Bracers
-	["For 11 {item:12425}. The bars, not the ore."] = "",
+	["For 11 {item:12425}. The bars, not the ore."] = "Für 11 {item:12425}. Die Barren, nicht das Erz.",
 
 	-- Step 274: Use Plans: Imperial Plate Bracers
 	["Taught at 245, earlier in the guide."] = "Wird bereits früher im Guide bei 245 gelehrt.",
@@ -1025,9 +1025,9 @@ return {
 
 	-- Step 278: Get 702 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 702 Thorium Bars"] = "",
+	["Get 702 Thorium Bars"] = "Besorge 702 Thoriumbarren",
 	-- {item:12414} Thorium Leggings
-	["For 27 {item:12414}. The bars, not the ore."] = "",
+	["For 27 {item:12414}. The bars, not the ore."] = "Für 27 {item:12414}. Die Barren, nicht das Erz.",
 
 	-- Step 279: Use Plans: Thorium Leggings
 	-- {item:12704} Plans: Thorium Leggings
@@ -1047,7 +1047,7 @@ return {
 
 	-- Step 284: Get 720 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Get 720 Thorium Bars"] = "",
+	["Get 720 Thorium Bars"] = "Besorge 720 Thoriumbarren",
 	-- {quest:7654} Imperial Plate Boots
 	["For 20 {quest:7654} and the plans."] = "Für 20 {quest:7654} und die Pläne.",
 

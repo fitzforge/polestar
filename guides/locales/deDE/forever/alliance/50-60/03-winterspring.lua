@@ -259,7 +259,7 @@ return {
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Eskortiere {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
-	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "",
+	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "{npc:9999} wird auf dem Weg nach {area:541} ohnmächtig, und {item:11804} weckt ihn wieder.",
 
 	-- Step 51: Fly to Gadgetzan
 	-- {area:541} Marshal's Refuge
