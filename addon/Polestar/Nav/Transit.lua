@@ -42,6 +42,7 @@
 --       no walk, measures none and reads no floor meanwhile.
 --   Transit.LiftNear(c, wx, wy [, yards]) -> liftId, name (to show)
 --   Transit.Teleports(now) -> usable class teleports, see below
+--   Transit.Landings() -> where every class teleport of the travel data lands, known or not: { point, ... }
 -- Fires ns.Fire("NAV_TRANSIT", changed, own) when a sighting changes a
 -- timing or the usable teleports change: changed = { [service id] = kind }
 -- of the transports and lifts whose timing moved (nil: anything, e.g. the
@@ -79,7 +80,7 @@ local GCD = 1.5
 -- Data (TravelData.lua calls Register)
 ---------------------------------------------------------------------------
 
-local routes, services, teleportData = {}, {}, {}
+local routes, services, teleportData, landings = {}, {}, {}, {}
 local routeEnds, stopName = {}, {} -- [route] = service | { { name, area }, ... } (its ends); [route][stop index] = { name, area } | a landing's word
 local routeServices = {}           -- [route] = { [service id] = kind }: who a sighting retimes
 
@@ -113,13 +114,16 @@ local function dockName(d)
 	return d
 end
 
+-- An end: name, continent, wx, wy, uiMapID, x, y, frame, area; then the height it lands on, when the data has it (a
+-- class teleport's spell target: Teleport: Stormwind lands in the Wizard's Sanctum's chamber, 76 yd under the
+-- Mage Quarter, which no walk reaches, #4992).
 local function pointOf(t)
-	return t and { name = t[1], c = t[2], wx = t[3], wy = t[4], map = t[5], x = t[6], y = t[7], f = t[8] or "e", area = t[9] }
+	return t and { name = t[1], c = t[2], wx = t[3], wy = t[4], map = t[5], x = t[6], y = t[7], f = t[8] or "e", area = t[9], z = type(t[10]) == "number" and t[10] or nil }
 end
 
 function Transit.Register(d)
 	if type(d) ~= "table" then return end
-	routes, services, teleportData = d.routes or {}, d.services or {}, {}
+	routes, services, teleportData, landings = d.routes or {}, d.services or {}, {}, {}
 	routeEnds, stopName, routeServices = {}, {}, {}
 	-- Each car's frames: a loop's cars follow one another, each ending on a
 	-- jump frame (the Great Lift's two cars share a loop but not a place).
@@ -168,6 +172,7 @@ function Transit.Register(d)
 	end
 	for i, t in ipairs(d.teleports or {}) do
 		teleportData[i] = { spell = t.spell, name = t.name, cast = t.cast or 10, reagents = t.reagents, bind = t.bind, to = pointOf(t.to) }
+		if teleportData[i].to then landings[#landings + 1] = teleportData[i].to end
 	end
 end
 
@@ -930,6 +935,26 @@ function Transit.Teleports(now)
 		u.length = C and C.GetSpellBaseCooldown and C.GetSpellBaseCooldown(u.spell) or nil
 	end
 	return usable
+end
+
+-- Teleports this character knows and lacks a reagent for (Nav/RuneStop.lua):
+-- { { spell, name, cast, to, rune = the reagent's item id }, ... }.
+function Transit.MissingRunes()
+	local list = {}
+	if not ns.Get("nav.teleports") then return list end
+	for _, t in ipairs(teleportData) do
+		if t.reagents and t.to and known(t) and not stocked(t) then
+			local N = ns.Names
+			list[#list + 1] = { spell = t.spell, name = (N and N.Spell(t.spell)) or t.name, cast = t.cast, to = t.to, rune = t.reagents[1] }
+		end
+	end
+	return list
+end
+
+-- Where each class teleport lands, known or not (Travel.Placed: a teleport into a place only portals reach puts the
+-- player in it, as the portal down does). The list is Transit's own: read it, never change it.
+function Transit.Landings()
+	return landings
 end
 
 -- The usable set (and readiness) as a key, to notice a change.

@@ -48,6 +48,14 @@ test('only the data\'s class limit makes a class quest: a class guide\'s errand 
 	assert.deepEqual(starts.map((s) => s.q), [397]);
 });
 
+test('a quest that asks for a profession\'s skill is no class quest, whatever classes the data limits it to', () => {
+	// QuestieDB 1.1.5 limits the Horde's The Art of the Armorsmith (5301, Blacksmithing 200) to Warriors and Paladins.
+	const quests = { 5301: { ...quest(5301, -121, 40, BRACERS), classes: 1 | 2, skill: 164, skillLevel: 200 }, 10: quest(10, -61, 20, ROBE) };
+	const { starts, quests: out } = buildClassRewards({ quests, tdb: null, table, guides: [], npcs: { 1: giver }, objects: {}, races });
+	assert.deepEqual(out.map((e) => e.q), [10]);
+	assert.deepEqual(starts.map((s) => s.q), [10]);
+});
+
 // #2462 (TAKODACHI): a class guide holds each step to the player's level (Fitz's level rule, 0.4.0), so the heads-up
 // waits for the level the guide takes the chain's first quest at, not the quest's own minimum: a card never says
 // "ready" at a level the guide then holds you back from. A level 1 start stays at 1 (no heads-up at all).
@@ -138,4 +146,134 @@ test('a giver known only on the live frame gets the same place on the Era map', 
 	const at = (f) => buildClassRewards({ quests, tdb: null, table, guides: [], npcs: { 1: live }, objects: {}, races, frames: f }).starts[0].givers[0];
 	assert.deepEqual([at(frames).map, at(frames).x, at(frames).y], [1429, 42, 58]);
 	assert.equal(at(null).map, undefined, 'without the frames: no point, as before');
+});
+
+// #4856: a class guide's `reward item` line goes on the guide's quest that gives the item (any item its turn-in pays,
+// not only the first), never on another quest of the guide: a quest that pays something else keeps its own reward.
+test('a guide\'s item reward goes only on a quest that gives it, never on another quest of the guide (#4856)', () => {
+	const quests = {
+		20: { ...quest(20, -61, 20, ROBE), web: { zone: -61, items: [[ROBE, 1], [BLADE, 1]], choices: [] } }, // pays the blade second
+		21: quest(21, -61, 20, BRACERS), // the guide's last quest: pays bracers
+		22: { ...quest(22, -61, 20, ROBE), web: { zone: -61, items: [], choices: [] } }, // pays nothing the data knows
+	};
+	const guides = [
+		{ file: 'blade.guide', mask: 256, reward: { items: [BLADE] }, quests: [20, 21] },
+		{ file: 'robe.guide', mask: 256, reward: { items: [ROBE] }, quests: [22] }, // no quest of it gives the robe
+	];
+	const { rewards, quests: out } = buildClassRewards({ quests, tdb: null, table, guides, npcs: { 1: giver }, objects: {}, races });
+	const items = (q) => {
+		const r = out.find((e) => e.q === q).reward;
+		return r ? rewards[r - 1].items : null;
+	};
+	assert.deepEqual(items(20), [BLADE], 'the quest that pays the blade shows it');
+	assert.deepEqual(items(21), [BRACERS], 'the last quest keeps the bracers it pays');
+	assert.equal(items(22), null, 'no quest gives the robe: no robe on a quest that does not pay it');
+});
+
+// The narrow part of #4856's rule: a guide's spell still goes on its last quest when no quest's data teaches it
+// (Forever's own chains, such as Cat Form, have no TDB row), and the guide's other quests take it.
+test('a guide\'s spell no quest data teaches still goes on its last quest, and its unlinked quests take it (#4856)', () => {
+	const CAT = 768;
+	const none = (id) => ({ ...quest(id, -263, 20, ROBE), classes: 1024, web: { zone: -263, items: [], choices: [] } });
+	const quests = { 30: none(30), 31: none(31) };
+	const guides = [{ file: 'cat-form.guide', mask: 1024, reward: { spell: CAT }, quests: [30, 31] }];
+	const { rewards, quests: out } = buildClassRewards({ quests, tdb: null, table, guides, npcs: { 1: giver }, objects: {}, races });
+	for (const q of [30, 31]) {
+		const r = out.find((e) => e.q === q).reward;
+		assert.ok(r > 0, `${q} has a reward`);
+		assert.equal(rewards[r - 1].spell, CAT);
+	}
+});
+
+// #4856: Dungeon Set 2's Components of Importance (8962-8965, 8985-8988) are each one quest for a group of classes,
+// and every class's Dungeon Set 2 guide takes it. A quest shared with classes beyond the guide's own gets no guide
+// reward and joins no guide's chain: one class's set would show on another class's card.
+test('a quest shared with classes beyond the guide\'s own gets no guide reward and joins no guide\'s chain (#4856)', () => {
+	const MAGE_SPELL = 9001, PRIEST_SPELL = 9002;
+	const none = (id, classes) => ({ ...quest(id, -61, 58, ROBE), classes, web: { zone: -61, items: [], choices: [] } });
+	const quests = { 40: none(40, 128), 41: none(41, 16), 8962: none(8962, 128 | 16 | 256) };
+	const guides = [
+		{ file: 'mage/dungeon-set-2.guide', mask: 128, reward: { spell: MAGE_SPELL }, quests: [40, 8962] },
+		{ file: 'priest/dungeon-set-2.guide', mask: 16, reward: { spell: PRIEST_SPELL }, quests: [41, 8962] },
+	];
+	const { rewards, quests: out } = buildClassRewards({ quests, tdb: null, table, guides, npcs: { 1: giver }, objects: {}, races });
+	const of = (q) => out.find((e) => e.q === q);
+	assert.equal(rewards[of(40).reward - 1].spell, MAGE_SPELL);
+	assert.equal(rewards[of(41).reward - 1].spell, PRIEST_SPELL);
+	assert.equal(of(8962).reward, 0, 'the shared quest shows no class\'s reward');
+	assert.notEqual(of(8962).chain, of(40).chain, 'not in the mage guide\'s chain');
+	assert.notEqual(of(8962).chain, of(41).chain, 'not in the priest guide\'s chain');
+});
+
+// #4856: a guide whose `reward item` lines are a set (their items one ItemSparse ItemSet: Dungeon Set 2's eight
+// pieces) gives no single item as its reward; several item lines that are no set (Call of Fire's totems) keep the
+// first line's, and a guide whose first line is a spell keeps it, whatever item lines follow.
+test('a set reward (several `reward item` lines of one item set) is no guide reward; other item lines keep the first (#4856)', () => {
+	const path = require('node:path');
+	const { classGuides } = require('../tools/commands/classrewards');
+	const of = (cls, name) => classGuides(path.join(__dirname, '..', 'guides', 'forever', 'class', cls)).find((g) => g.file.replace(/\\/g, '/').endsWith(`/${name}.guide`));
+	for (const cls of ['druid', 'hunter', 'mage', 'paladin', 'priest', 'rogue', 'shaman', 'warlock', 'warrior']) {
+		const g = of(cls, 'dungeon-set-2');
+		assert.ok(g, `${cls} has a Dungeon Set 2 guide`);
+		assert.ok(g.reward && g.reward.lines && g.reward.lines.length > 1, `${cls}'s Dungeon Set 2 guide lists its pieces for the build`);
+	}
+	assert.deepEqual(of('rogue', 'poisons-alliance').reward, { spell: 2842 }, 'a spell first is the reward');
+	assert.deepEqual(of('warrior', 'quelserrar').reward, { items: [18348], choice: false }, 'one item line is the reward');
+	// The build's test: a set's pieces share one ItemSet; totems (no set), mixed sets or one line are no set.
+	const { isItemSet } = require('../tools/commands/classrewards');
+	const sets = new Map([[1101, 515], [1102, 515], [1103, 516], [1201, 0], [1202, 0]]);
+	assert.equal(isItemSet([1101, 1102], sets), true, 'Dungeon Set 2: one item set');
+	assert.equal(isItemSet([1201, 1202], sets), false, 'Call of Fire: totems of no set');
+	assert.equal(isItemSet([1101, 1103], sets), false, 'two sets are no single set');
+	assert.equal(isItemSet([1101], sets), false, 'one line is no set');
+	assert.equal(isItemSet(undefined, sets), false);
+	// Pieces the client's ItemSparse has no row for (Dungeon Set 2's, added after its build): a set when all are armour.
+	const armour = (i) => i < 3000;
+	assert.equal(isItemSet([2001, 2002], sets, armour), true, 'no rows, all armour: a set');
+	assert.equal(isItemSet([2001, 4001], sets, armour), false, 'no rows, not all armour: no set');
+});
+
+// #4856: `classrewards build --check` builds in memory and exits 1, writing nothing, when the file differs.
+test('classrewards build --check: 0 when the file is up to date, 1 (and nothing written) when it is stale (#4856)', async () => {
+	const fs = require('node:fs');
+	const os = require('node:os');
+	const path = require('node:path');
+	const cmd = require('../tools/commands/classrewards');
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'classrewards-'));
+	try {
+		const data = path.join(tmp, 'data'), sources = path.join(tmp, 'sources'), guidesDir = path.join(tmp, 'guides');
+		const tablesDir = path.join(sources, 'client-tables', '1.15.8.1');
+		for (const d of [data, tablesDir, guidesDir]) fs.mkdirSync(d, { recursive: true });
+		const json = (f, v) => fs.writeFileSync(path.join(data, f), JSON.stringify(v));
+		json('quests.json', { 10: quest(10, -61, 20, ROBE) });
+		json('npcs.json', { 1: giver });
+		json('objects.json', {});
+		json('races.json', races);
+		json('map-frames.json', {});
+		const csv = {
+			SpellEffect: 'SpellID,Effect,EffectTriggerSpell,EffectAura', SpellName: 'ID,Name_lang', SpellMisc: 'SpellID,SpellIconFileDataID',
+			Item: `ID,ClassID,SubclassID,IconFileDataID\n${ROBE},4,1,1`, ItemSparse: `ID,Display_lang\n${ROBE},Robe`, SkillLineAbility: 'Spell,ClassMask',
+		};
+		for (const [name, text] of Object.entries(csv)) fs.writeFileSync(path.join(tablesDir, `${name}.csv`), `${text}\n`);
+		const lua = path.join(tmp, 'ClassRewards.lua');
+		const args = ['--data', data, '--sources', sources, '--guides', guidesDir, '--lua', lua];
+		const quiet = async (argv) => {
+			const { log, error } = console;
+			console.log = console.error = () => {};
+			try {
+				return await cmd.run(argv);
+			} finally {
+				Object.assign(console, { log, error });
+			}
+		};
+		assert.equal(await quiet(['build', ...args]), 0);
+		const built = fs.readFileSync(lua, 'utf8');
+		assert.match(built, /\[10\] = \{ 256, 10, 1 \}/);
+		assert.equal(await quiet(['build', '--check', ...args]), 0, 'up to date');
+		fs.writeFileSync(lua, `${built}-- stale\n`);
+		assert.equal(await quiet(['build', '--check', ...args]), 1, 'stale');
+		assert.equal(fs.readFileSync(lua, 'utf8'), `${built}-- stale\n`, '--check writes nothing');
+	} finally {
+		fs.rmSync(tmp, { recursive: true, force: true });
+	}
 });

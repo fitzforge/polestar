@@ -449,10 +449,12 @@ A fix goes into a record the next build applies, whoever builds:
 | the check that pins it | `tests/guides-reported.test.js`, and the report's entry in `tests/reported-gate.json` (`npm run test:reported`) |
 | an arrow point: where an objective is done, or where a giver or ender stands; a road the target walks; an objective that needs its own goal line | `data/places.json` |
 | a step's tip, a goal's note (`goalNote`), an optional goal (`optional: true`), a `level` gate before a goal, or a `when` condition on the goal's step (also on a flight step with `at: { guide, goal: "fly", fly }`) | `data/guide-fixes.json` |
+| a hearthstone bind's note (`goalNote`, on `at: { goal: "sethome", sethome: "<inn>" }`, with an optional `guide`); word it with a floor word ("main floor", "one floor below") so the floor-note pass does not add "upstairs" | `data/guide-fixes.json` |
 | who a goal is for by race (`races`: `"all"` drops a stale race filter, a list sets one), on one goal or on every goal of the quest (`at.goal: "quest"`) | `data/guide-fixes.json` |
 | where a goal or a step goes: right after another goal (`follows`), a step split before a goal (`split`), a whole step moved or copied after another goal's step, into another guide too (`step`) | `data/guide-fixes.json` |
 | where the walk to a step ends (`way`): off a town of the other faction, or at a camp's edge; who makes the walk (`way.when`): only whoever carries the quest it leads to | `data/guide-fixes.json` |
 | a guide's top level in its header (`levels`, on `at: { goal: "levels", guide }`): where players leave it, when that is above where the route ends it | `data/guide-fixes.json` |
+| an action a tip used to describe, as goal rows of its own (`rows`: `{ before?: [line], after?: [line] }`, lines such as `use 9439 quest 654.2 @52.9,32.4 map 1446`, put right before or after the anchored goal line in its step, each once): an item to use, an object to click, something to wear, an NPC to talk to | `data/guide-fixes.json` |
 
 `forge data check-corrections` checks a guide-fix record's top-level `when` even when the record
 also sets a `tip`. For example, `group 7729` gates the Searing Gorge bounty on the player's group
@@ -482,9 +484,11 @@ each objective and its turn-in, so none of them holds the route later.
   { "id": "703-shendar-rathiril", "quest": 93461, "objective": 1, "write": true, "…": "…" } ] }
 ```
 
-`objective` is the objective's number (as in `quest 3505.3`), `"giver"` or `"ender"`. The point goes
+`objective` is the objective's number (as in `quest 3505.3`), `"giver"`, `"ender"` or `"complete"`. The point goes
 on the objective's goal line, on the `goto` right before it when the step leads there with one, or on
-the quest's bare `complete`. A `path` becomes a `loop` of `goto`s before the goal. `write: true`
+the quest's bare `complete`. `"complete"` puts it on the quest's `complete` line even when another
+line claims the objective (Corrupted Sabers: the kitten is let go at the moonwell by a `use … quest
+4506.1`, and the saber is clicked beside Winna, #4095). A `path` becomes a `loop` of `goto`s before the goal. `write: true`
 gives the objective its own goal line from the data (`kill`, `talk`, `interact` or `collect … quest
 Q.N`), in the objectives' order among the step's lines, before the bare `complete`, which goes once
 every objective has one. `label` sets that line's goal text. Lines written before the data knew
@@ -651,13 +655,14 @@ print the forge command to run):
 |---|---|
 | `forge guide compile`, `lint`, `check` | compile and lint a guide pack; read written guides as a player would |
 | `forge guide seed`, `publish`, `check-generated`, `rehash` | the seed, the generated leveling guides, their CI check, their manifests recomputed from the files |
-| `forge guide legacy-steps` | Core/LegacySteps.lua: earlier releases' steps, so an update mid-guide keeps the player's check-offs (docs/RELEASING.md) |
+| `forge guide legacy-steps` | Core/LegacySteps.lua: earlier releases' steps as they shipped (each tag's `addon/Polestar_Guides*/Guides.lua`), so an update mid-guide keeps the player's check-offs (docs/RELEASING.md) |
 | `forge data build`, `sources`, `check`, `check-corrections` | the reference data, its sources and its gates |
 | `forge data questdb`, `names`, `itemdb`, `codex`, `gear`, `talents`, `maps`, `trainers`, `travel`, `professions`, `dungeons` | the data addons and the generated Lua |
 | `forge data pack`, `fetch`, `publish` | the data pack for contributors, and the open Forever database |
 | `forge nav grid`, `prepare`, `pack`, `check`, `layers` | the walking grid, the walk graphs, Polestar_Nav's maps and their ground layers |
 | `forge release version`, `pack`, `notes`, `credits` | the version, the release zips, the release notes, the Guiding Stars page |
 | `forge changelog add`, `check`, `show`, `build` | the changelog fragments in `changes/` |
+| `forge diag report` | the report of a play session Polestar Diagnostics recorded: every frame of 50 ms or more and its cause ([addon/README.md](../addon/README.md)) |
 | `forge record import`, `pull`, `resession`, `learn` | players' recordings: the archive, and what it teaches about the quests Forever added ([forge/learn.md](forge/learn.md)) |
 
 `forge <command> --help` gives each one's options. The contributor tools `playtest`, `find`,

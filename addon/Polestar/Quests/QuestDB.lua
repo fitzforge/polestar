@@ -35,6 +35,7 @@ ns.RegisterDefaults("qol", {
 	nameplateIcons = false, -- quest icon on nameplates of objective mobs
 	nameplateIconSide = "left", -- ... left or right of the health bar, or above the name
 	questLevels = true, -- "[12]" before quest titles the client lists without a level (gossip, greeting, details)
+	questGuides = true, -- which guides pick up, work or hand in a quest: tooltips, quest details, a mark after quest titles
 	guideHighlight = true, -- the active guide step's quests stand out on the maps
 	guideDim = false, -- ... and every other quest marker dims while a guide runs
 })
@@ -173,7 +174,8 @@ function Q.TimeLimit(id)
 end
 
 -- Whether quest questID hands over item itemID when it is taken (Bethor's
--- Scroll for Thule Ravenclaw; never a reward). Allocation-free.
+-- Scroll for Thule Ravenclaw, or what comes out of a box it hands over:
+-- Seeping Corruption's vials, #4109; never a reward). Allocation-free.
 function Q.HandsOver(questID, itemID)
 	local r = data.quests[questID]
 	local v = r and r[QUEST_ITEMS]
@@ -207,6 +209,41 @@ end
 -- line counts it. False while the database is not loaded. Allocation-free.
 function Q.UsesOnly(questID, itemID)
 	return Q.HandsOver(questID, itemID) and not Q.Asks(questID, itemID)
+end
+
+-- Whether a quest in the log hands over item itemID (Q.HandsOver): the
+-- quest's, not gear to keep, as the Enchanted Moonstalker Cloak A Lost Master
+-- hands over. The bag arrow (Gear/Bags.lua), the tooltip's upgrade line
+-- (Gear/Tooltip.lua) and the offer to wear it (QoL/Wear.lua) leave such an
+-- item alone (#5269). False while the database is not loaded; this never
+-- loads it. The log's quests and each item's answer are kept until the quest
+-- log, the bags or the database change.
+do
+	local logQuests -- the log's quest ids at the last ask; nil: read again
+	local held = {} -- itemID -> bool against logQuests
+	function Q.LogHandsOver(itemID)
+		if not (itemID and data.meta) then return false end
+		local hit = held[itemID]
+		if hit ~= nil then return hit end
+		if not logQuests then logQuests = ns.Compat.GetLogQuests() end
+		hit = false
+		for i = 1, #logQuests do
+			if Q.HandsOver(logQuests[i], itemID) then
+				hit = true
+				break
+			end
+		end
+		held[itemID] = hit
+		return hit
+	end
+	local function forget()
+		logQuests = nil
+		for k in pairs(held) do held[k] = nil end
+	end
+	for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "BAG_UPDATE_DELAYED" }) do
+		ns.RegisterEvent(ev, forget)
+	end
+	ns.On("QUESTDB_LOADED", forget)
 end
 
 -- A ref is an NPC id (> 0) or an object id (< 0), as in start/finish lists.
@@ -692,29 +729,116 @@ function Q.StartedBy(itemID)
 	return startedBy[itemID]
 end
 
--- All known quests that start from, request, or use an item. Built only when
--- bag marks ask, and rebuilt if more quest chunks arrive.
-local itemQuests, itemQuestsOf
+-- All known quests that start from, request, or use an item. Built when bag
+-- marks first ask, and again once more quest chunks arrived, Q.ITEM_SLICE
+-- quests a frame, reading only startItem, objectives and items straight from
+-- the chunks' text (no quest record decoded, like fieldOfAll above). Until it
+-- is in an item has none (nil), and QUESTDB_ITEM_QUESTS says it is.
+Q.ITEM_SLICE = 100
+local itemQuests, itemQuestsOf, itemNext -- the index, the ids it is built from, the next id's place while building
+local itemCursor = {}
+
+local function addItemQuest(item, quest)
+	if not item then return end
+	local list = itemQuests[item]
+	if not list then list = {}; itemQuests[item] = list end
+	if list[#list] ~= quest then list[#list + 1] = quest end
+end
+
+local function skipFields(s, pos, n)
+	for _ = 1, n do
+		local sep = find(s, ";", pos, true)
+		if not sep then return nil end
+		pos = sep + 1
+	end
+	return pos
+end
+
+-- One number or a `{a,b,...` list in s[a..b], stopping at the first empty element as Each does.
+local function addRawItemField(s, a, b, quest)
+	if a > b then return end
+	if byte(s, a) == 123 then -- {
+		local p = a + 1
+		while p <= b do
+			local comma = find(s, ",", p, true)
+			local stop = (comma and comma <= b) and comma - 1 or b
+			local v = tonumber(sub(s, p, stop))
+			if v == nil then break end
+			addItemQuest(v, quest)
+			if not comma or comma > b then break end
+			p = comma + 1
+		end
+	else
+		addItemQuest(tonumber(sub(s, a, b)), quest)
+	end
+end
+
+-- `{kind,id,count,...` triples in s[a..b] (count or id may be empty, e.g. `{4,1,,2,901,`).
+local function addRawObjectives(s, a, b, quest)
+	if a >= b or byte(s, a) ~= 123 then return end -- {
+	local p = a + 1
+	while p <= b do
+		local c1 = find(s, ",", p, true)
+		if not c1 or c1 > b then return end
+		local isItem = (c1 - 1 == p) and byte(s, p) == 50 -- kind 2: item
+		local p2 = c1 + 1
+		if p2 > b then return end
+		local c2 = find(s, ",", p2, true)
+		local stop2 = (c2 and c2 <= b) and c2 - 1 or b
+		if isItem and p2 <= stop2 then
+			addItemQuest(tonumber(sub(s, p2, stop2)), quest)
+		end
+		if not c2 or c2 > b then return end
+		local c3 = find(s, ",", c2 + 1, true)
+		if not c3 or c3 > b then return end
+		p = c3 + 1
+	end
+end
+
+local function scanQuestItems(payload, quest)
+	local pos = skipFields(payload, 1, QUEST_START_ITEM - 1)
+	if not pos then return end
+	local sep = find(payload, ";", pos, true)
+	addRawItemField(payload, pos, sep and sep - 1 or #payload, quest)
+	if not sep then return end
+	pos = skipFields(payload, sep + 1, QUEST_OBJ - QUEST_START_ITEM - 1)
+	if not pos then return end
+	sep = find(payload, ";", pos, true)
+	addRawObjectives(payload, pos, sep and sep - 1 or #payload, quest)
+	if not sep then return end
+	pos = skipFields(payload, sep + 1, QUEST_ITEMS - QUEST_OBJ - 1)
+	if not pos then return end
+	sep = find(payload, ";", pos, true)
+	addRawItemField(payload, pos, sep and sep - 1 or #payload, quest)
+end
+
+local function itemSlice()
+	local ids, from = itemQuestsOf, itemNext
+	if not from then return end
+	local last = math.min(#ids, from + Q.ITEM_SLICE - 1)
+	for k = from, last do
+		local q = ids[k]
+		local payload = store:Raw("quests", q, itemCursor)
+		if payload then scanQuestItems(payload, q) end
+	end
+	if last < #ids then
+		itemNext = last + 1
+		ns.After(0, itemSlice)
+		return
+	end
+	itemNext = nil
+	itemCursor.text, itemCursor.id, itemCursor.at = nil, nil, nil
+	ns.Fire("QUESTDB_ITEM_QUESTS")
+end
 function Q.ItemQuests(itemID)
 	local ids = Q.QuestIds()
 	if itemQuestsOf ~= ids then
-		itemQuests, itemQuestsOf = {}, ids
-		local function add(item, quest)
-			if not item then return end
-			local list = itemQuests[item]
-			if not list then list = {}; itemQuests[item] = list end
-			if list[#list] ~= quest then list[#list + 1] = quest end
-		end
-		for _, q in ipairs(ids) do
-			local rec = data.quests[q]
-			for _, item in Each(rec and rec[QUEST_START_ITEM]) do add(item, q) end
-			for _, item in Each(rec and rec[QUEST_ITEMS]) do add(item, q) end
-			local obj = rec and rec[QUEST_OBJ]
-			if type(obj) == "table" then
-				for i, kind in pairs(obj) do if i % 3 == 1 and kind == 2 then add(obj[i + 1], q) end end
-			end
-		end
+		local building = itemNext ~= nil
+		itemQuests, itemQuestsOf, itemNext = {}, ids, 1
+		itemCursor.text, itemCursor.id, itemCursor.at = nil, nil, nil
+		if not building then ns.After(0, itemSlice) end
 	end
+	if itemNext then return nil end
 	return itemQuests[itemID]
 end
 

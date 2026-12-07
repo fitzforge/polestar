@@ -134,6 +134,22 @@ const TEXT = {
 			zhTW: 'Polestar 的一部分：設定視窗、外觀頁面及其預覽。開啟設定時載入。',
 		},
 	},
+	// The quest-log modes (#3701): Free mode and the finished-quest guide's planner, loaded when one opens.
+	Polestar_FreeMode: {
+		title: { deDE: 'Polestar-Freimodus', esES: 'Polestar: modo libre', esMX: 'Polestar: modo libre', frFR: 'Polestar : mode libre', koKR: 'Polestar 자유 모드', ptBR: 'Polestar: modo livre', ruRU: 'Polestar: свободный режим', zhCN: 'Polestar 自由模式', zhTW: 'Polestar 自由模式' },
+		notes: {
+			deDE: 'Teil von Polestar: der Freimodus, deine eigenen Quests als Guide, und der Guide zum Abgeben erledigter Quests. Wird geladen, wenn einer davon geöffnet wird.',
+			esES: 'Parte de Polestar: el modo libre, tus propias misiones como guía, y la guía para entregar tus misiones completadas. Se carga al abrir uno de ellos.',
+			esMX: 'Parte de Polestar: el modo libre, tus propias misiones como guía, y la guía para entregar tus misiones terminadas. Se carga al abrir uno de ellos.',
+			frFR: 'Fait partie de Polestar : le mode libre, vos propres quêtes comme guide, et le guide pour rendre vos quêtes terminées. Chargé à l\'ouverture de l\'un d\'eux.',
+			koKR: 'Polestar의 일부: 자유 모드(내가 받은 퀘스트를 가이드로)와 완료한 퀘스트 제출 가이드. 둘 중 하나를 열 때 불러옵니다.',
+			ptBR: 'Parte do Polestar: o modo livre, suas próprias missões como guia, e o guia para entregar suas missões concluídas. Carregado ao abrir um deles.',
+			ruRU: 'Часть Polestar: свободный режим, ваши собственные задания как гайд, и гайд для сдачи выполненных заданий. Загружается при открытии одного из них.',
+			zhCN: 'Polestar 的组成部分：自由模式（把你自己的任务当作指南）和交还已完成任务的指南。打开其中之一时加载。',
+			zhTW: 'Polestar 的一部分：自由模式（把你自己的任務當作指南）和繳交已完成任務的指南。開啟其中之一時載入。',
+		},
+	},
+
 	// Polestar's ten skins and the Atlas layout (one folder since 0.4.3, #3507): loaded with the first one used or listed.
 	Polestar_Skins: {
 		title: { deDE: 'Polestar-Skins', esES: 'Polestar: aspectos', esMX: 'Polestar: aspectos', frFR: 'Polestar : skins', koKR: 'Polestar 스킨', ptBR: 'Polestar: aparências', ruRU: 'Polestar: облики', zhCN: 'Polestar 皮肤', zhTW: 'Polestar 外觀主題' },
@@ -190,6 +206,21 @@ const TEXT = {
 			ruRU: 'Часть Polestar: игры, чтобы поиграть в полёте. Загружается, когда вы нажимаете «Играть».',
 			zhCN: 'Polestar 的组成部分：飞行途中可玩的游戏。点击“开始游戏”时加载。',
 			zhTW: 'Polestar 的一部分：飛行途中可玩的遊戲。點擊「開始遊戲」時載入。',
+		},
+	},
+	// Polestar Diagnostics (a maintainer's addon): in the repository only, never in a release.
+	Polestar_Diagnostics: {
+		title: { deDE: 'Polestar: Diagnose', esES: 'Polestar: diagnóstico', esMX: 'Polestar: diagnóstico', frFR: 'Polestar : diagnostic', koKR: 'Polestar 진단', ptBR: 'Polestar: diagnóstico', ruRU: 'Polestar: диагностика', zhCN: 'Polestar 诊断', zhTW: 'Polestar 診斷' },
+		notes: {
+			deDE: 'Zeichnet während einer Spielsitzung Bildzeiten, CPU und Speicher jedes Addons, Garbage Collection und Spielereignisse auf, um die Ursache von Rucklern zu finden. /psdiag',
+			esES: 'Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag',
+			esMX: 'Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag',
+			frFR: 'Enregistre pendant une session de jeu la durée des images, le processeur et la mémoire de chaque addon, le ramasse-miettes et les événements du jeu, pour trouver la cause des saccades. /psdiag',
+			koKR: '플레이 세션 동안 프레임 시간, 애드온별 CPU와 메모리, 가비지 컬렉션, 게임 이벤트를 기록해 끊김의 원인을 찾습니다. /psdiag',
+			ptBR: 'Grava durante uma sessão de jogo os tempos de quadro, a CPU e a memória de cada addon, a coleta de lixo e os eventos do jogo, para achar a causa dos travamentos. /psdiag',
+			ruRU: 'Записывает за игровую сессию время кадров, процессор и память каждого аддона, сборку мусора и игровые события, чтобы найти причину подтормаживаний. /psdiag',
+			zhCN: '在一次游戏过程中记录帧时间、每个插件的 CPU 和内存、垃圾回收和游戏事件，用于找出卡顿的原因。/psdiag',
+			zhTW: '在一次遊戲過程中記錄影格時間、每個插件的 CPU 與記憶體、垃圾回收和遊戲事件，用於找出卡頓的原因。/psdiag',
 		},
 	},
 	// The Skin API's example (docs/SKINS-API.md): in the repository only, never in a release.

@@ -299,13 +299,64 @@ emit({ N.Spell(458), N.Faction(72), N.Faction(529), N.Area(12), N.Instance(36), 
 }
 
 #[test]
+fn zhcn_area_names_use_the_official_labels_only_when_the_client_has_no_name() {
+	let out = run(Opts {
+		locale: Some("zhCN"),
+		before: "C_Map.GetAreaInfo = function() end".into(),
+		script: r#"
+local L = Polestar.L
+L["dungeon: The Drowned City"] = "沉没之城"
+L["dungeon: Alcaz Prison"] = "奥卡兹监狱"
+emit({ N.Get("area", 16550), N.Get("area", 16620), N.Area(123) or false })
+C_Map.GetAreaInfo = function(id) if id == 16550 then return "客户端地名" end end
+emit({ N.Area(16550), N.Area(16620) })
+N.SetLanguage("enUS")
+emit({ N.Area(16550) or false, N.Area(16620) or false })"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!(["沉没之城", "奥卡兹监狱", false]));
+	assert_eq!(out[1], json!(["客户端地名", "奥卡兹监狱"]));
+	assert_eq!(out[2], json!([false, false]));
+}
+
+#[test]
+fn zhcn_instance_labels_follow_the_map_pack_and_the_client_name() {
+	let out = run(Opts {
+		locale: Some("zhCN"),
+		before: r#"function GetRealZoneText() return "当前区域" end"#.into(),
+		script: r#"
+local L = Polestar.L
+L["dungeon: The Drowned City"] = "沉没之城"
+L["dungeon: Blackmaw Hold"] = "黑喉要塞"
+L["dungeon: Alcaz Prison"] = "奥卡兹监狱"
+L["dungeon: The Shaper's Terrace"] = "塑造者之台"
+L["dungeon: Krol'dok Stronghold"] = "克罗多克要塞"
+emit({ N.Instance(2970), N.Instance(2974), N.Instance(2994), N.Get("map", 3001), N.Instance(3039),
+  N.Instance(16550) or false, N.Instance(123) or false })
+function GetRealZoneText(id) return id == 2970 and "客户端地图名" or "当前区域" end
+emit(N.Instance(2970))
+N.AddChunk("zhCN", "map", 2970, 2970, "\n\n2970\t语言包地图名\n")
+emit(N.Instance(2970))
+N.SetLanguage("enUS")
+emit(N.Instance(2970) or false)"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!(["沉没之城", "黑喉要塞", "奥卡兹监狱", "塑造者之台", "克罗多克要塞", false, false]));
+	assert_eq!(out[1], json!("客户端地图名"));
+	assert_eq!(out[2], json!("语言包地图名"));
+	assert_eq!(out[3], json!(false));
+}
+
+#[test]
 fn the_language_folder_is_optional_never_reported_missing_named_when_it_is_from_another_version() {
 	let script = "local missing, stale = Polestar.Data.CheckInstall(); emit({ table.concat(missing, \",\"), table.concat(stale, \",\") })";
 	// A complete install for the stub's Alliance character: our guides' Alliance part too (format 8).
 	let check = |addons: &str| {
 		run(Opts {
 			before: format!(
-				r#"stub.addons = {{ {{ name = "Polestar" }}, {{ name = "Polestar_Guides" }}, {{ name = "Polestar_Guides_Alliance" }}, {{ name = "Polestar_Codex" }}, {{ name = "Polestar_Options" }}{addons} }}"#
+				r#"stub.addons = {{ {{ name = "Polestar" }}, {{ name = "Polestar_Guides" }}, {{ name = "Polestar_Guides_Alliance" }}, {{ name = "Polestar_Codex" }}, {{ name = "Polestar_FreeMode" }}, {{ name = "Polestar_Options" }}{addons} }}"#
 			),
 			script: script.into(),
 			..Default::default()
@@ -315,7 +366,7 @@ fn the_language_folder_is_optional_never_reported_missing_named_when_it_is_from_
 	assert_eq!(check(""), json!(["", ""]));
 	assert_eq!(check(r#", { name = "Polestar_frFR" }"#), json!(["", ""]));
 	let stale = run(Opts {
-		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Guides_Alliance\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_Options\" }, { name = \"Polestar_frFR\" } }\nstub.addonMeta[\"Polestar_frFR\"] = { Version = \"0.0.1\" }".into(),
+		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Guides_Alliance\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_FreeMode\" }, { name = \"Polestar_Options\" }, { name = \"Polestar_frFR\" } }\nstub.addonMeta[\"Polestar_frFR\"] = { Version = \"0.0.1\" }".into(),
 		script: script.into(),
 		..Default::default()
 	});

@@ -2183,6 +2183,42 @@
 			{
 				"a": [
 					"accept",
+					93737
+				],
+				"b": [
+					"accept",
+					97243
+				],
+				"faction": "Horde",
+				"why": "Zephras Isle, Shamans (a player on X, 0.4.3.1, 2026-11-28): Call of Fire is taken from Sessaria by the west gate at the end of the first Valanaar visit, on the way out to the orchard where Olariaan takes it, not on the Ayessa stop at the start of the visit: recorded Horde Skyborne reach Valanaar at level 9 and level 10 during that visit, so its level-10 wait comes after the visit's other quests rather than before them."
+			},
+			{
+				"a": [
+					"task",
+					97244
+				],
+				"b": [
+					"turnin",
+					93746
+				],
+				"faction": "Horde",
+				"why": "Zephras Isle, Shamans (a player on X, 0.4.3.1, 2026-11-28): Skypriest Faladiel stands 350 yd from Belathaan; her heart is taken on Belathaan's trip (Valanaar, Belathaan, Faladiel, Valanaar: 169 yd more than the trip alone), not on the East Pylon trip 20 minutes later."
+			},
+			{
+				"a": [
+					"turnin",
+					97257
+				],
+				"b": [
+					"turnin",
+					92871
+				],
+				"faction": "Horde",
+				"why": "Zephras Isle, Shamans (a player on X, 0.4.3.1, 2026-11-28): Call of Fire is finished from Valanaar right after Belathaan's trip (Olariaan, Kuramaa, Olariaan, the flame to the brazier: 2,591 yd), not from the turncoat's house after the East Pylon (2,719 yd more than the turncoat's round trip): in the flow audit the Searing Totem comes 26 minutes earlier (level 12.3 instead of 13.0) and the isle's walking is 1.5 km shorter."
+			},
+			{
+				"a": [
+					"accept",
 					94896
 				],
 				"b": [
@@ -6528,7 +6564,9 @@
 			{ "a": ["turnin", 589], "b": ["turnin", 573], "faction": "Horde", "why": "#3145: pay Kin'weelay and Far Seer Mok'thardin at Grom'gol on the way from the flight master to the Orgrimmar zeppelin. Either ready reward can be taken without waiting for the other." },
 			{ "a": ["task", 209, 0], "b": ["task", 598, 0], "faction": "Horde", "why": "#3124: carry both drop counts at the first Skullsplitter warrior camp (the warriors drop tusks and necklaces). The trophy piles remain on their own route." },
 			{ "a": ["accept", 2987], "b": ["turnin", 2981], "faction": "Horde", "why": "#3023: Camp Mojache is walked once on the first visit: the flight master, Orwin (2987) and the inn (sethome Camp Mojache, Innkeeper Greul) on the camp's south side, then Rok Orhan (2981), Uzer'i and Jangdor, Hadoken and Krueg to the north. The bind was taken between Jangdor and Hadoken, both on the north side, which walked the camp twice (npcs.json: Greul 74.73,45.26, Rok Orhan 73.46,45.86, Jangdor 74.39,42.92, Hadoken 74.87,42.54)." },
-			{ "a": ["turnin", 417], "b": ["turnin", 413], "faction": "Alliance", "why": "#3846: the Dun Morogh starts (Dwarf, Gnome) go to Pilot Hammerfoot at the North Gate Outpost (83.8,39.3; the corpse 79.7,36.2) on the road east, then down to the South Gate Outpost (86.3,48.9) and its tunnel into Loch Modan, instead of South Gate, North Gate and back to the South Gate. Nothing at the North Gate needs the Loch Modan side (94466's items come from the Loch Modan steps)." }
+			{ "a": ["turnin", 417], "b": ["turnin", 413], "faction": "Alliance", "why": "#3846: the Dun Morogh starts (Dwarf, Gnome) go to Pilot Hammerfoot at the North Gate Outpost (83.8,39.3; the corpse 79.7,36.2) on the road east, then down to the South Gate Outpost (86.3,48.9) and its tunnel into Loch Modan, instead of South Gate, North Gate and back to the South Gate. Nothing at the North Gate needs the Loch Modan side (94466's items come from the Loch Modan steps)." },
+			{ "a": ["accept", 303], "b": ["accept", 87491], "faction": "Alliance", "issue": "#3871", "why": "#3871 (Merkanex): Motley Garmason (The Dark Iron War) stands beside Rhag in the Dun Modr camp, so the group takes his quest on arrival, before Spark of Freedom's escort through the same elite Dark Iron ruins; taken after it, every Dark Iron killed on the escort counted for nothing. Players' recordings: of 49 people who took both, 48 took the war first; 21 Dark Iron kills (npc 1051-1054) fell between the escort's accept and the war's." },
+			{ "a": ["accept", 88756], "b": ["accept", 87491], "faction": "Alliance", "issue": "#3871", "why": "#3871 (Merkanex): Ashlan Stonesmirk (Bring Back a Bang) stands beside Rhag and Motley in the Dun Modr camp, so the group takes his quest on the same arrival, before Spark of Freedom's escort and Modr, rather than walking back into the camp for it afterwards." }
 		],
 		"notes": [
 			"Yendi's report (Herble's Bronze Tube before Look to the Stars) is the quest's own order: its buy is a task of 174, before the turn-in.",
@@ -12419,6 +12457,118 @@
 				"q": 97956,
 				"reason": "#2749 (Liquidor): Camping 101: Fishing (level 6 from 4, 270 XP; needs the profession at accept) from the campfire of Tirisfal (Eleanor), as a required accept in its own `when skill` step after the campfire's steps, handed to Clyde Kellen east of Brill, after the last Brill stop with the class trainers (players' recordings: 11 took it, 10 handed it in) in a `when onquest` step. Every Camping 101 a start's camp gives is in the route now (#2749, decided): a player without the profession never sees either step; one with it gets the trip to its trainer, even off the route.",
 				"issue": "#2749"
+			},
+			{
+				"q": 97170,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97170, for Humans only) is taken at Randal Hunter with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Katie Hunter beside the trainer once Riding is learned (players' recordings to 2026-11-19: 18 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97045,
+				"after": [
+					"turnin",
+					97170
+				],
+				"reason": "Alliance route, the free first mount: Your First Horse (97045) is Katie Hunter's free first mount for a Human who hands in Learning to Ride (97170): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 12 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97074,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97074, for Night Elves only) is taken at Jartsam with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Lelanai beside the trainer once Riding is learned (players' recordings to 2026-11-19: 25 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 95511,
+				"after": [
+					"turnin",
+					97074
+				],
+				"reason": "Alliance route, the free first mount: Your First Feline Friend (95511) is Lelanai's free first mount for a Night Elf who hands in Learning to Ride (97074): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 23 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97018,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97018, for Dwarves only) is taken at Ultham Ironhorn with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Veron Amberstill beside the trainer once Riding is learned (players' recordings to 2026-11-19: 16 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97017,
+				"after": [
+					"turnin",
+					97018
+				],
+				"reason": "Alliance route, the free first mount: Your First Riding Ram (97017) is Veron Amberstill's free first mount for a Dwarf who hands in Learning to Ride (97018): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 15 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97188,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97188, for Gnomes only) is taken at Binjy Featherwhistle with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Milli Featherwhistle beside the trainer once Riding is learned (players' recordings to 2026-11-19: 13 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97046,
+				"after": [
+					"turnin",
+					97188
+				],
+				"reason": "Alliance route, the free first mount: Your First Mechanostrider (97046) is Milli Featherwhistle's free first mount for a Gnome who hands in Learning to Ride (97188): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 13 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97194,
+				"reason": "Horde route, the free first mount: Learning to Ride (97194, for Orcs only) is taken at Kildar with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Ogunaro Wolfrunner beside the trainer once Riding is learned (players' recordings to 2026-11-19: 11 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96994,
+				"after": [
+					"turnin",
+					97194
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Wolf (96994) is Ogunaro Wolfrunner's free first mount for an Orc who hands in Learning to Ride (97194): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 10 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97200,
+				"reason": "Horde route, the free first mount: Learning to Ride (97200, for Trolls only) is taken at Xar'Ti with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Zjolnir beside the trainer once Riding is learned (players' recordings to 2026-11-19: 8 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96989,
+				"after": [
+					"turnin",
+					97200
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Raptor (96989) is Zjolnir's free first mount for a Troll who hands in Learning to Ride (97200): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 8 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97204,
+				"reason": "Horde route, the free first mount: Learning to Ride (97204, for Tauren only) is taken at Kar Stormsinger with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Harb Clawhoof beside the trainer once Riding is learned (players' recordings to 2026-11-19: 14 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96982,
+				"after": [
+					"turnin",
+					97204
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Kodo (96982) is Harb Clawhoof's free first mount for a Tauren who hands in Learning to Ride (97204): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 13 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97203,
+				"reason": "Horde route, the free first mount: Learning to Ride (97203, for Undead only) is taken at Velma Warnam with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Zachariah Post beside the trainer once Riding is learned (players' recordings to 2026-11-19: 19 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96997,
+				"after": [
+					"turnin",
+					97203
+				],
+				"reason": "Horde route, the free first mount: A Steed in Death as They Were in Life (96997) is Zachariah Post's free first mount for an Undead who hands in Learning to Ride (97203): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 18 people handed it in there; no other race was offered it).",
+				"issue": "-"
 			}
 		],
 		"skip": [
@@ -13116,6 +13266,12 @@
 				"faction": "Alliance",
 				"reason": "Crimson Crate Delivery (29, 1,200 XP) is James Halloran's breadcrumb to Howin Kindfeather, whose follow-up is Razormaw Needling (98245). Three players on 0.4.2.2 (#3782, #3783, #3786) found Halloran no longer offers it once Needling is done, and the route takes and hands in Needling at Howin on 06-wetlands' east loop before Crocs of the Sky (98072, its prerequisite) is handed in. Taking it before Needling would mean leaving Howin's raptors until after the last Menethil stop and walking back east, so it is left out of 06-wetlands and 30-40/01-hillsbrad-foothills.",
 				"issue": "#3782"
+			},
+			{
+				"q": 2521,
+				"faction": "Alliance",
+				"reason": "To Serve Kum'isha (2521) is the old version of the quest: in players' recordings Kum'isha the Collector refused it to 51 people of level 45 or more (38 established) and gave her Forever version (93685) only after The Found One (93684, from Magtoor in the Swamp of Sorrows). The Burning Steppes guide asked for 2521 when a Flawless Draenethyst Sphere dropped, a quest she never gives; the chain behind 93685 is not on the route.",
+				"issue": "#4597"
 			}
 		],
 		"revert": [

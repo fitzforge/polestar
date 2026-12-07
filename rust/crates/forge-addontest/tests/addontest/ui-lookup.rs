@@ -583,6 +583,46 @@ fn while_the_codex_loads_the_section_says_so_and_searches_again_once_it_has() {
 	assert_eq!(out["empty"], false);
 }
 
+#[test]
+fn items_waiting_for_combat_load_the_codex_when_the_hub_reopens_after_combat_ended_behind_it() {
+	let out = run(r#"
+		local loads = 0
+		stub.inCombat = true
+		lookupstub.loaded, lookupstub.reason = false, "combat"
+		Polestar.Codex.Load = function()
+			loads = loads + 1
+			if stub.inCombat then return false, "combat" end
+			lookupstub.loaded, lookupstub.reason = true, nil
+			Polestar.Fire("CODEX_LOADED")
+			return true
+		end
+		-- Like the real Search, a query that wants the Codex kinds loads the pack first.
+		local query = Polestar.Search.Query
+		Polestar.Search.Query = function(...)
+			if not lookupstub.loaded then Polestar.Codex.Load() end
+			return query(...)
+		end
+		UI.ShowLookup({ query = "fang" })
+		LK.SetKind("item")
+		local waiting = { kind = LK.shown.kind, rows = LK.shown.rows, codex = LK.root.CodexLine:GetText() }
+		local tried = loads
+		PolestarPicker:Hide()
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		local hidden = loads
+		UI.ShowPicker()
+		emit({ waiting = waiting, tried = tried, hidden = hidden, loads = loads, section = Polestar.UI.Picker.Section(),
+			kind = LK.shown.kind, rows = LK.shown.rows, codex = LK.root.CodexLine:GetText(), list = rowTexts(LK.results.Child) })"#);
+	assert_eq!(out["waiting"], json!({ "kind": "item", "rows": 0, "codex": "Codex loads after combat" }), "combat still says so while it lasts");
+	assert_eq!(out["hidden"], out["tried"], "nothing loads while the hub is hidden");
+	assert_eq!(out["section"], "Lookup");
+	assert_eq!(out["kind"], "item");
+	assert!(out["loads"].as_i64().unwrap() > out["tried"].as_i64().unwrap(), "the hub loads the Codex when it comes back");
+	assert_eq!(out["rows"], 1, "the items are listed: {out}");
+	assert_eq!(out["list"], json!(["Sabertooth Fang"]), "and drawn");
+	assert_eq!(out["codex"], "", "the combat line is gone");
+}
+
 // A French client whose names pack lands with results up: the search runs again and the rows take the client's
 // names.
 #[test]
@@ -707,6 +747,42 @@ fn a_quest_s_page_says_the_level_it_requires_in_the_warning_colour_while_the_cha
 	assert_eq!(out["below"], json!([["Level", "60"], ["Requires", "Level 60"], ["Faction", "Alliance"], ["Places", "None known"]]));
 	assert_eq!(out["warning"], true, "the requirement in the warning colour");
 	assert_eq!(out["at"], json!([["Level", "60"], ["Faction", "Alliance"], ["Places", "None known"]]), "at level 60: no line");
+}
+
+// The Nightmare Incursion missions: quests our data keeps that no recording or report has shown on Forever yet. The
+// Codex packs the data's `unseen` as `n`, and the quest's page says "Not seen on Forever yet" in the warning colour,
+// through the real Codex runtime; a quest without the flag has no such line.
+#[test]
+fn a_quest_no_recording_has_shown_says_not_seen_on_forever_yet_on_its_page() {
+	let mut codex = sample_codex();
+	codex["quests"]["176"]["unseen"] = json!(true);
+	let pack = write_codex_pack(&codex, &CodexOpts { ..Default::default() });
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		before: pack.stub_lua.clone(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Lookup/Lookup.xml", "UI/UI.xml"])],
+		script: r#"uistub.install()
+stub.login()
+local LK = Polestar.UI.Lookup
+local function status()
+	for i, f in ipairs(LK.detail.facts) do if f[1] == "Status" then return f[2], i end end
+end
+Polestar.Lookup.Show(nil, "quest", 176)
+local line, i = status()
+local r, g, b = LK.details.Facts[i or 1].Value:GetTextColor()
+local wr, wg, wb = Polestar.Theme.Color("warning")
+local unseen = { line = line or false, warning = r == wr and g == wg and b == wb, flag = Polestar.Codex.Quest(176).unseen or false }
+LK.Select(nil)
+Polestar.Lookup.Show(nil, "quest", 33)
+emit({ unseen = unseen, seen = status() or false, flag = Polestar.Codex.Quest(33).unseen or false })"#
+			.into(),
+		..Default::default()
+	});
+	let out = &out[0];
+	assert_eq!(out["unseen"], json!({ "line": "Not seen on Forever yet", "warning": true, "flag": true }), "{out}");
+	assert_eq!(out["seen"], false, "a quest without the flag has no Status line");
+	assert_eq!(out["flag"], false);
+	drop(pack);
 }
 
 #[test]

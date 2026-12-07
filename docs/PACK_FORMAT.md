@@ -16,7 +16,7 @@ The handbook is [PACKS.md](PACKS.md).
 [The addon](#the-addon) · [TOC fields](#toc-fields) ·
 [Rules Polestar enforces](#rules-polestar-enforces) ·
 [Polestar's own extra packs](#polestars-own-extra-packs) ·
-[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Import strings](#import-strings) · [Versioning](#versioning)
+[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Format 12](#format-12) · [Format 13](#format-13) · [Import strings](#import-strings) · [Versioning](#versioning)
 
 A community addon is an addon for World of Warcraft: Forever that depends
 on Polestar and registers guides with it. It is built from a pack: a folder
@@ -56,6 +56,7 @@ a parent.
 | `source` | no | where the guides come from, in the author's words; at most 200 characters |
 | `notes` | no | one line for the AddOns list, shown when the player points at the pack there; at most 200 characters (default "Community addon for Polestar by <author>") |
 | `folder` | no | the addon's folder name: 1 to 64 letters, digits, `_` and `-`, not `Polestar` and not starting with `Polestar_` (in any case: those are Polestar's own, [below](#polestars-own-extra-packs)); default `PolestarPack_` and the title in CamelCase (`Joe's Routes` → `PolestarPack_JoesRoutes`), or the id when the title has no letters or digits |
+| `load` | no | `on-demand`, for a large pack: each faction's guides are written into a part of their own (`<folder>_Alliance`, `<folder>_Horde`) that Polestar loads for a character of that faction, and every guide's steps as source, read when the guide is opened and given back when no tab shows it (as our pack's side shelves, [Format 8](#format-8)). The pack is then written in format 8 at least. A guide with a `class` header that goes into a race part registers only for that class, as in any pack; elsewhere it registers for every character. Without `load` the pack is one addon loaded whole. |
 
 Every value is a string on one line. A missing required field, or a value
 that breaks these rules, is a lint error; an unknown key is a warning; a `|`
@@ -129,8 +130,21 @@ folders where there were eleven).
 replaced. `Guides.lua` ends with `Polestar.RetireGuides("<pack id>", { ...
 })`, and a character whose saved tab holds one of them opens, at login, the
 pack's leveling guide for it now (the one the guide menu would suggest at
-its level), whose progress is read from the quest log. A retired id that is
-still one of the pack's guides warns.
+its level), whose progress is read from the quest log. An entry may name
+the guide an old id became instead, `{ "id": "<old id>", "to": "<new id>" }`
+(a guide moved to another folder): its saved tab opens that guide when the
+character's faction has it (`["<old id>"] = "<new id>"` in the call's table;
+a Polestar from before reads past it). A retired id that is still one of the
+pack's guides warns; a `to` that is none of them is an error. Polestar's own
+packs keep every id they have shipped in `guides/ids.json`: one that is no
+longer a guide must be retired (forge-guide's `retired_ids` test, #3924).
+
+**Faction part index.** Polestar's own pack's `Guides.lua` also lists the
+guide ids each faction part registers, `Polestar.PartGuides("guides", {
+["Alliance"] = "\n<id>\n...", ["Alliance_Human"] = "...", ... })` (a key per
+faction, and per faction and race for guides of one race), so a saved tab
+loads the other faction's part only for a guide that part has for the
+character; a tab of a guide no part has loads nothing (#3924).
 
 **Texts addons.** A pack whose `locales/<locale>/` folder holds translations
 (docs/TRANSLATING.md, "Guide texts") gets, beside its folder, one
@@ -543,6 +557,15 @@ skipto").
 { title = "The camp", label = "camp", goals = { ... } },
 ```
 
+`via = true` on a step (a leveling guide's step of places only, written by the
+compiler: docs/GUIDE_FORMAT.md, "Steps of places only"): no step of its own.
+Polestar 0.4.4 and later never stop at it, number it or show it, and lead the
+step after it by its place only while it is on the player's way; an older
+Polestar ignores the key and shows the step as written, so no format change is
+needed. `keep = "<kind>"` (`door`, `instance`, `boarding`, `phasing`,
+`safety`): a step of places only kept as a step; it passes once the step it
+leads to is done.
+
 `abandon` goal: `{ t = "abandon", quest = <id>, title = "<title>" }`. Done once
 the quest is out of the log (never taken, abandoned or turned in alike). A
 `quest` or `title` that is missing or of the wrong type refuses the guide. The
@@ -606,10 +629,13 @@ Guide keys (the compiler writes them in this order):
 | `minLevel`, `maxLevel` | no | numbers; with `factionLevels`, the span of both sides' ranges |
 | `factionLevels` | no | a guide both factions play with each side's own levels (GUIDE_FORMAT, "Levels per faction"): `{ Alliance = { min = 45, max = 46 }, Horde = { min = 47, max = 48 } }`. Polestar 0.4.0 reads the player's side's range wherever it uses a guide's levels (`Guides.Levels`); an older Polestar loads the pack and reads `minLevel`/`maxLevel`, so no new format (an import string carrying it needs 0.4.0, whose import reads the key). A side without its `min`/`max` numbers refuses the guide |
 | `category` | no | `"Leveling"` (default), `"Class"`, `"Professions"`, `"Reputation"`, `"Legacy"`, `"Exploration"`, `"Collectibles"`, `"Miscellaneous"`, `"Dungeons"`; the compiler passes another name through with a warning |
+| `kind` | no | what the guide window shows for the guide (GUIDE_FORMAT, "Guide kind"): `"leveling"`, `"profession"`, `"reputation"`, `"dungeon"`, `"class"`, `"collectible"`, `"exploration"`, `"misc"`; without it, the category's. Written only when the guide's header sets it; an older Polestar ignores it (an import string carrying it needs 0.4.4, whose import reads the key) |
+| `dungeon` | no | a `kind = "dungeon"` guide's dungeon: the Dungeons key whose picture, levels, quests to pick up and way in the window shows (else its title names it). An older Polestar ignores it |
+| `skillLines` | no | a profession guide's skill lines (GUIDE_FORMAT, "Guide kind", the `skills` header): `{ 393, 165 }`, a paired guide's gathering skill then its crafting skill. The guide window shows a skill meter for each of the first two; without it the window takes the skill of the guide's first section or skill goal. Written only when the guide's header sets it; an older Polestar ignores it (an import string carrying it needs 0.4.4, whose import reads the key). Not a list of numbers refuses the guide |
 | `folder` | no | the guide menu folder |
 | `keywords` | no | list of extra search words |
 | `collects` | no | list of item ids the guide obtains |
-| `reward` | no | format 2: what the guide's goal gives, shown first in the guide menu's details, in order: `{ item = 20536, itemName = "Soul Harvester", quality = 3, choice = true }` (an item; `choice` when one of several to choose from; the name shows in the client's quality colour when the item is cached, else the compiled `quality`'s), `{ spell = 23161, spellName = "Summon Dreadsteed" }` or `{ text = "Shen'dralar reputation" }`; an entry with none of `item`, `spell` or `text` refuses the guide |
+| `reward` | no | format 2: what the guide's goal gives, shown first in the guide menu's details, in order: `{ item = 20536, itemName = "Soul Harvester", quality = 3, choice = true }` (an item; `choice` when one of several to choose from; `group`, the number of its choice line, when the guide has several, each line a choice of its own shown as a row; the name shows in the client's quality colour when the item is cached, else the compiled `quality`'s), `{ spell = 23161, spellName = "Summon Dreadsteed" }` or `{ text = "Shen'dralar reputation" }`; an entry with none of `item`, `spell` or `text` refuses the guide |
 | `why` | no | format 2: one line on why the goal is worth doing, shown under the reward |
 | `zone`, `zoneName` | no | the default zone's uiMapID and name |
 | `next` | no | the id of the guide that follows: one of the pack's or one of Polestar's |
@@ -660,7 +686,7 @@ frame; absent: the live frame), `r` (arrival radius in yards), `spots`
 | `goto` | `map`, `x`, `y` | `text`, `r`, `area` |
 | `talk` | `npc`, `npcName` | `gossip`, `logLine` (then no `npc`) |
 | `interact` | `object`, `objName` | `title`, `quest`, `oi`, `spread`, `carriedTo` |
-| `use` | `item`, `itemName` | `title`, `quest`, `oi`, `fromNpcs`, `carriedTo` |
+| `use` | `item`, `itemName` | `title`, `quest`, `oi`, `fromNpcs`, `carriedTo`, `lure` (`true`, with `optional`: a fishing step's lure row, shown only at the step's waters while the pole wears no lure) |
 | `sethome` | `location`, or `candidates` | `npc`, `npcName`, `area` |
 | `hearth` | `location` | `area` |
 | `die` | `location`, `map`, `x`, `y` (format 5) | `f` |
@@ -678,7 +704,7 @@ frame; absent: the live frame), `r` (arrival radius in yards), `spots`
 | `task` | `text` (format 5) | — |
 | `note` | `text` | — |
 | `skill` | `skill`, `level` | `skillLine` |
-| `learn` | `spell`, `spellName` | `skillLine`, `npc`/`npcName`, `item`/`itemName`, `candidates` |
+| `learn` | `spell`, `spellName` | `skillLine`, `makes` (the item the recipe makes; the profession window draws its icon), `npc`/`npcName`, `item`/`itemName`, `candidates` |
 | `craft` | `spell`, `spellName` | `item`/`itemName`, `count`, `untilSkill`, `yellow`, `grey`, `skillLine`, `reagents = { { item, itemName, count } }` |
 | `rep` | `faction`, `factionName`, `standing` (1 to 8) | — |
 | `explore` | `map`, `x`, `y` | `text` |
@@ -691,7 +717,7 @@ The fields:
 | `quest`, `npc`, `object`, `item`, `spell`, `faction`, `achievement` | numeric ids |
 | `title`, `npcName`, `objName`, `itemName`, `spellName`, `factionName`, `achievementName`, `target` | names |
 | `count` | number to collect, kill or buy; on `craft`, the number of items to make |
-| `gather` | on a `collect` (format 10): the goal is its item's gather way in a profession guide, beside an `auction` goal that buys the same item; Polestar applies one of them per item, by what the player chose (gather, buy or mix: [Format 10](#format-10)). `true`, or what the way takes: `{ skill, skillLine, rank }` a profession at that rank, `{ min, max }` the levels of the mobs it drops from as the player levels |
+| `gather` | on a `collect` (format 10): the goal is its item's gather way in a profession guide, beside an `auction` goal that buys the same item; Polestar applies one of them per item: the player's pick on the step, else gathered when the character can ([Format 10](#format-10)). `true`, or what the way takes: `{ skill, skillLine, rank }` a profession at that rank, `{ min, max }` the levels of the mobs it drops from as the player levels |
 | `oi` | 1-based quest objective index (`C_QuestLog.GetQuestObjectives`) |
 | `minLevel` | the level an `accept` needs; `qlvl` the quest's level (number or string) |
 | `limit` | on an `accept` of a timed quest: the seconds it allows once taken (Dynamic Questing takes it early only when the walk to it still fits). Polestar 0.3.6 and later also say under the accept how long it allows, and count down from the accept with it when the client reports no timer (a delivery quest) |
@@ -824,8 +850,8 @@ strip change.
 ## Format 8
 
 Polestar's own pack (`guides`, the `Polestar_Guides` folder) is written for
-memory; a community addon is written as before. Format 8 is format 7 with two
-changes, read by Polestar 0.3.0 and later:
+memory; a community addon is written as before. Format 8 is format 7 with
+these changes, read by Polestar 0.3.0 and later:
 
 - **Packed spawn spots.** A goal carries its `spots` as one string,
   `spotsPacked = "<spot>;<spot>;..."`, each spot its `x`, `y`, `z`, `r`, `n`,
@@ -852,6 +878,18 @@ changes, read by Polestar 0.3.0 and later:
   tab holds a guide no loaded part has (the guide menu never lists the other
   side's guides). A character holds its own faction's guides and the
   factionless ones, not the other side's.
+
+- **Side shelves** (from Polestar 0.4.3). Every guide of the pack that is not
+  a leveling guide (class, profession, reputation, collectible, exploration,
+  ...) carries its steps as one Lua source string, `stepsSrc = "return { ...
+  }"`, with `stepCount` (and `groupQuests`), as a race part's guide does
+  ([Race parts](#the-addon)), but registers for every character (no
+  `Polestar.PartWants`): the guide menu lists it with its header alone, and
+  its steps are read in when it is opened in a tab, and given back when no
+  tab shows it. A look at the steps of many guides (the guide menu's facts
+  and quest search, the follow-up and closes indexes, the class-quest card)
+  reads a shelf guide in and gives it back (`Polestar.Guides.Peek`). Leveling
+  guides keep their steps as tables: the route's guides are read together.
 
 ## Format 10
 
@@ -883,10 +921,10 @@ A profession guide's materials (GUIDE_FORMAT.md, "Materials"):
 - **`gather`** on a `collect`: that collect is the item's gather way.
 - Per item, Polestar applies either its `gather` collects or its `auction`
   goals, never both: an item with only one of them always takes that one; for
-  the others the player's choice for the guide (gather, buy, or mix: per item,
-  by what the character can gather at its level and with its professions,
-  from `gather`'s `skill`/`skillLine`/`rank` and `min`/`max`) and their own
-  pick per item decide. A goal that does not apply is skipped like any goal
+  the others the player's pick per item on its step decides, else what the
+  character can gather at its level and with its professions (from
+  `gather`'s `skill`/`skillLine`/`rank` and `min`/`max`) is gathered and the
+  rest bought. A goal that does not apply is skipped like any goal
   for another character.
 
 ## Format 11
@@ -956,10 +994,73 @@ is refused.
 { t = "kill", quest = 7, title = "Kobold Camp Cleanup", target = "Kobold Vermin", npc = 6, count = 10, oi = 1, upto = 4 }
 ```
 
+## Format 12
+
+Format 11 with a **`goto` goal's `candidates`** (`goto … nearest` in a guide:
+places of one kind, such as a profession guide's anvils). The goal has no
+place of its own; the arrow leads to the candidate nearest the player that
+the character may use (`faction`, `races`, `classes`, as for a smart
+target), and arriving within the goal's radius of any of them finishes it.
+Polestar 0.4.4 and later read it; an older Polestar would wait at a `goto`
+with no place.
+
+```lua
+{ t = "goto", text = "Anvil", candidates = {
+	{ map = 1453, x = 63.1, y = 37.4, f = "e", faction = "A" },
+	{ map = 1454, x = 80.9, y = 23.7, f = "e", faction = "H" },
+} }
+```
+
+Format 12 also carries the **`spec` goal** and the **`spec` `when`
+predicate** (a profession specialisation, on a step, a `skipto` or a `next`
+option); an older Polestar would refuse a guide with them ("unknown verb",
+"bad when").
+
+`spec` goal: `{ t = "spec", spell = <spellId>, spellName = "<Name>", specs
+= { <spellId>, ... } }`, `specs` every spell of the specialisation's choice
+(two or more, ascending), of which a character learns one. Done once the
+character knows `spell`, or knows none of `specs` and the player picked
+`spell` (a click on its row: `Engine.ToggleGoal`), kept per character for
+the choice (`CharState().specPicks`, keyed by `specs`). A goal without a
+numeric `spell`, a string `spellName` or a `specs` list refuses the guide.
+
+`spec` predicate: `{ k = "spec", spell = <spellId>, specs = { ... } }`,
+holding as the goal is done.
+
+```lua
+{ title = "Choose your specialisation", goals = {
+	{ t = "spec", spell = 9788, spellName = "Armorsmith", specs = { 9787, 9788 }, npc = 5164, either = true },
+	{ t = "spec", spell = 9787, spellName = "Weaponsmith", specs = { 9787, 9788 }, npc = 11146, either = true },
+	{ t = "task", text = "Not now: no specialisation", either = true } } }
+{ title = "Accept The Art of the Armorsmith", when = { { k = "spec", spell = 9788, specs = { 9787, 9788 } } }, goals = { ... } }
+```
+
+## Format 13
+
+Format 12 with the **`way` goal** and the **`way` `when` predicate** (a
+guide's choice of ways, on a step or a `skipto`). Polestar 0.4.5 and later
+read it; an older Polestar refuses the pack as too new.
+
+`way` goal: `{ t = "way", way = "<key>", text = "<Label>", item = <itemId> }`,
+`item` optional (the row's icon). Done while the player's pick for the guide is
+`way` (a click on its row: `Engine.ToggleGoal`; clicked again, taken back),
+kept per character and guide (`CharState().wayPicks[guideId]`). A goal without
+a string `way` or `text` refuses the guide.
+
+`way` predicate: `{ k = "way", way = "<key>" }`, holding while the pick is
+`way`. A step with it in its `when` is never stored as the route passes it.
+
+```lua
+{ title = "How do you get your ingredients?", goals = {
+	{ t = "way", way = "meat", text = "Cook what you kill", item = 769, either = true },
+	{ t = "way", way = "fish", text = "Fish or buy them", item = 6291, either = true } } }
+{ title = "Get 55 Chunk of Boar Meat", when = { { k = "way", way = "meat" } }, goals = { ... } }
+```
+
 ## Import strings
 
-One compiled guide as one line of text, for a player to paste on Polestar's
-Import page instead of installing an addon (GUIDE_PACKS.md, "Import
+One compiled guide as one line of text, for a player to paste under Polestar's
+Settings, Community guides, Import a guide instead of installing an addon (GUIDE_PACKS.md, "Import
 strings"). `polestar export <file.guide>` writes it
 (`tools/lib/pack/importstring.js`); `addon/Polestar/Core/Import.lua` reads
 it.
@@ -1037,9 +1138,11 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   faction parts, Polestar's own pack only) by 0.3.0 and later, format 9
   (the `wait` goal) by 0.3.0 and later, format 10 (the `taxi` when
   predicate, the `auction` goal and a `collect`'s `gather`) by 0.4.0 and later,
-  and format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
+  format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
-  `equipped` and `indoors` when predicates) by 0.4.1 and later.
+  `equipped` and `indoors` when predicates) by 0.4.1 and later, format 12
+  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later, and format 13
+  (the `way` goal and when predicate) by 0.4.5 and later.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

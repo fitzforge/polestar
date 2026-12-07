@@ -10,7 +10,7 @@
 use forge_addontest::codex::{fixture, write_codex_pack, CodexOpts, CodexPack};
 use forge_addontest::playtest::SIMULATE;
 use forge_addontest::run::root;
-use forge_addontest::{emitted, lua_value, truthy, RunAddon};
+use forge_addontest::{emitted, lua_value, truthy, RunAddon, TEST_PACK};
 use serde_json::{json, Map, Value};
 
 const REAL: [(i64, i64); 3] = [(9001, 1429), (9002, 1436), (9003, 1438)];
@@ -141,6 +141,25 @@ fn ctx() -> Ctx {
 			{ "type": "event", "count": 1, "text": "Bottles delivered" },
 			{ "type": "kill", "id": 5014, "count": 1, "text": "Marsh Creeper" }
 		], "pre": [], "preAny": [], "zone": home, "rewards": [], "choices": [] });
+	// #4270: Powering the Pylons with what the Codex reads from our public mechanics: each pylon is a use of the
+	// Pylon Parts, which spends four Mana Crystals gathered from the Mana Rifts with the Mana Sieve (an item
+	// objective) first.
+	codex["npcs"]["5017"] = json!({ "id": 5017, "name": "Mana Rift", "level": 1, "levelMax": 1, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [],
+		"spawns": [{ "map": home, "x": 45, "y": 45, "f": "e" }, { "map": home, "x": 60, "y": 35, "f": "e" }] });
+	codex["npcs"]["5018"] = json!({ "id": 5018, "name": "Sieve Keeper", "level": 20, "levelMax": 20, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [],
+		"spawns": [{ "map": home, "x": 50, "y": 80, "f": "e" }] });
+	for (id, name) in [(8022, "Mana Sieve"), (8023, "Mana Crystal"), (8024, "Pylon Parts")] {
+		codex["items"][id.to_string().as_str()] = json!({ "id": id, "name": name, "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	}
+	codex["items"]["8022"]["sources"] = json!([{ "type": "drop", "npc": 5018, "chance": 100 }]);
+	let reagent = json!({ "item": 8023, "count": 4, "npc": 5017 });
+	codex["quests"]["7015"] = json!({ "id": 7015, "title": "Mana for the Pylons", "level": 18, "minLevel": 15, "faction": "A", "races": null, "classes": null,
+		"start": { "npc": [5008], "object": [], "item": [] }, "end": { "npc": [5008], "object": [] },
+		"objectives": [
+			{ "type": "item", "id": 8022, "count": 1, "text": "Mana Sieve" },
+			{ "type": "event", "count": 1, "text": "Western pylon repaired", "map": home, "x": 40, "y": 40, "f": "e", "useItem": 8024, "reagent": reagent },
+			{ "type": "event", "count": 1, "text": "Eastern pylon repaired", "map": home, "x": 70, "y": 30, "f": "e", "useItem": 8024, "reagent": reagent }
+		], "pre": [], "preAny": [], "zone": home, "rewards": [], "choices": [] });
 	let mut frames: Vec<(i64, Value)> = codex["frames"].as_object().unwrap().iter().map(|(k, f)| (k.parse::<i64>().unwrap(), f.clone())).collect();
 	frames.sort_by_key(|(id, _)| *id);
 	let maps = frames
@@ -167,6 +186,48 @@ fn world(c: &Ctx, tail: &str) -> String {
 	format!("{}\nlocal w = stub.world\n{}\n", c.pack.stub_lua, c.maps) + tail
 }
 
+#[test]
+fn quest_menu_starts_a_guide_or_opens_search_when_lookup_is_disabled() {
+	let c = ctx();
+	let r = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.level = 20\nw.moveTo({}, 50, 50)", c.home))
+			+ r#"
+questMenus = {}
+Menu = { ModifyMenu = function(tag, build) questMenus[tag] = build end }
+"#,
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local function questButtons()
+	local buttons = {}
+	questMenus.MENU_QUEST_MAP_LOG_TITLE({ questID = 7009 }, {
+		QueueDivider = function() end,
+		CreateButton = function(_, label, action) buttons[label] = action end,
+	})
+	return buttons
+end
+local label = "Polestar: Start quest guide"
+local start = questButtons()[label]
+start()
+local active = Polestar.Engine.GetGuide().id
+Polestar.Set("lookup.enabled", false)
+assert(questButtons()[label] == nil)
+Polestar.Compat.GetQuestTitle = function() return "Taming the Beast" end
+start()
+emit({ active = active, after = Polestar.Engine.GetGuide().id,
+	shown = PolestarPicker:IsShown(), query = Polestar.UI.Picker.Query() })
+"#
+		.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(r["active"], "lookup/quest/7009");
+	assert_eq!(r["after"], r["active"]);
+	assert_eq!(r["shown"], true);
+	assert_eq!(r["query"], "Taming the Beast");
+}
+
 const PLAY: &str = r#"
 stub.login()
 local id, why = Polestar.Lookup.Guide(@KIND@, @ID@, @INDEX@)
@@ -191,7 +252,7 @@ fn play(c: &Ctx, kind: &str, id: &Value, level: i64, setup: &str) -> (Value, Val
 		stubs: vec!["stub_world.lua"],
 		before: world(c, &format!("w.level = {level}\nw.moveTo({}, 50, 50)\n{setup}", c.home)),
 		addons: vec!["Polestar".into()],
-		script: PLAY.replace("@KIND@", &lua_value(&json!(kind))).replace("@ID@", &lua_value(id)).replace("@INDEX@", index) + SIMULATE,
+		script: PLAY.replace("@KIND@", &lua_value(&json!(kind))).replace("@ID@", &lua_value(id)).replace("@INDEX@", index) + SIMULATE.as_str(),
 		..Default::default()
 	});
 	let built = out.remove(0);
@@ -218,9 +279,161 @@ fn a_vendor_mount_go_to_the_vendor_and_buy_it() {
 }
 
 #[test]
+fn held_ankh_lookup_waits_for_a_purchase_at_keldric_boucher() {
+	// Forever Codex records for the reported item, vendor and Stormwind frame.
+	let mut codex = fixture("lookup.json");
+	codex["items"]["17030"] = json!({ "id": 17030, "name": "Ankh", "kind": "item", "quality": 1,
+		"sources": [{ "type": "vendor", "npc": 1257, "cost": 2000 }] });
+	codex["npcs"]["1257"] = json!({ "id": 1257, "name": "Keldric Boucher", "level": 30, "faction": "A", "roles": ["vendor"],
+		"spawns": [{ "map": 1453, "x": 62.8, "y": 75.03, "z": 96.2 }] });
+	codex["frames"]["1453"] = json!({ "c": 0, "left": 1380.971, "right": 36.701, "top": -8278.851, "bottom": -9175.205 });
+	codex["zones"]["1453"] = json!({ "id": 1453, "name": "Stormwind City" });
+	let pack = write_codex_pack(&codex, &CodexOpts::default());
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: pack.stub_lua.clone()
+			+ r#"
+local w = stub.world
+w.addMap(1453, { name = "Stormwind City", c = 0, left = 1380.971, right = 36.701, top = -8278.851, bottom = -9175.205 })
+w.moveTo(1453, 62.33, 70.65)
+w.items[17030] = 1
+"#,
+		addons: vec!["Polestar".into()],
+		script: [
+			TEST_PACK,
+			r#"
+stub.login()
+local P, w = Polestar, stub.world
+local E = P.Engine
+local id = assert(P.Lookup.Guide("item", 17030))
+local function status()
+	stub.advance(0.6)
+	local goals = E.GetStepView(1).goals
+	return { goals[1].status, goals[2].status, E.GetStepIndex() ~= nil }
+end
+local r = { reported = status() }
+w.moveTo(1453, 62.8, 75.03, 96.2)
+r.arrived = status()
+w.merchant(1257, { goods = { 17030 } })
+r.open = status()
+w.close()
+stub.advance(2.1)
+w.addItem(17030, 1)
+r.afterGrace = status()
+w.merchant(5001) -- a vendor from the fixture that sells no Ankh
+w.addItem(17030, 1)
+r.wrong = status()
+w.close()
+w.merchant(5001, { goods = { 17030 } }) -- another vendor that sells Ankh
+w.close()
+stub.advance(0.5)
+w.addItem(17030, 1) -- the purchase lands after the window closed
+r.bought = status()
+w.close()
+w.removeItem(17030)
+E.SetGuide(id)
+r.again = status()
+assert(P.RegisterGuide({ id = "test/ankh", pack = "test", title = "Ankh", steps = {
+	{ goals = { { t = "buy", item = 17030, itemName = "Ankh", count = 1 } } },
+} }))
+w.addItem(17030, 1)
+assert(E.SetGuide("test/ankh"))
+r.handwritten = E.GetStepView(1).goals[1].status
+emit(r)
+"#,
+		]
+		.join("\n"),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(
+		out,
+		json!({
+			"reported": ["active", "active", true], "arrived": ["done", "active", true],
+			"open": ["done", "active", true], "afterGrace": ["done", "active", true], "wrong": ["done", "active", true],
+			"bought": ["done", "done", false], "again": ["done", "done", false], "handwritten": "done"
+		})
+	);
+}
+
+#[test]
 fn a_drop_go_to_the_mob_kill_it_loot_the_item() {
 	let c = ctx();
 	assert_plays(&c, "item", 8004, json!([{ "title": "Bristle Boar", "goals": "goto kill collect" }]), "");
+}
+
+// Plays `script` on the drop Lookup guide for 8004 with one copy already held; `done()` reads its collect goal.
+fn held_drop_run(script: &str) -> Value {
+	let c = ctx();
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.moveTo({}, 50, 50)\nw.items[8004] = 1", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local w, E = stub.world, Polestar.Engine
+assert(Polestar.Lookup.Guide("item", 8004))
+local function done()
+	stub.advance(0.6)
+	return E.GetStepView(1).goals[3].status == "done"
+end
+"#
+		.to_string()
+			+ script,
+		..Default::default()
+	})
+	.remove(0)
+}
+
+#[test]
+fn held_drop_lookup_waits_for_an_increase_while_looting() {
+	let out = held_drop_run(
+		r#"
+local r = { held = done() }
+w.addItem(8004, 1)
+r.outside = done()
+stub.fire("LOOT_OPENED")
+r.open = done()
+stub.fire("LOOT_CLOSED")
+stub.advance(2.1)
+w.addItem(8004, 1)
+r.afterGrace = done()
+stub.fire("LOOT_OPENED")
+w.addItem(8004, 1)
+stub.fire("LOOT_CLOSED")
+r.looted = done()
+emit(r)
+"#,
+	);
+	assert_eq!(out, json!({ "held": false, "outside": false, "open": false, "afterGrace": false, "looted": true }));
+}
+
+#[test]
+fn held_drop_lookup_counts_loot_that_lands_after_the_window_closes() {
+	let out = held_drop_run(
+		r#"
+stub.fire("LOOT_OPENED")
+stub.fire("LOOT_CLOSED")
+stub.advance(0.5)
+w.addItem(8004, 1)
+emit({ trailing = done() })
+"#,
+	);
+	assert_eq!(out, json!({ "trailing": true }));
+}
+
+#[test]
+fn held_drop_lookup_counts_fast_loot_taken_before_the_window_opens() {
+	let out = held_drop_run(
+		r#"
+stub.fire("LOOT_READY", true)
+w.addItem(8004, 1)
+stub.fire("LOOT_OPENED")
+stub.fire("LOOT_CLOSED")
+emit({ fastLoot = done() })
+"#,
+	);
+	assert_eq!(out, json!({ "fastLoot": true }));
 }
 
 #[test]
@@ -269,6 +482,149 @@ fn a_quest_reward_every_prerequisite_one_of_the_any_of_ones_this_character_can_t
 		]),
 		"w.complete({ 7001 })",
 	);
+}
+
+#[test]
+fn a_quest_reward_waits_with_its_skipped_chain_4505() {
+	let c = ctx();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.level = 20\nw.moveTo({}, 50, 50)\nw.complete({{ 7004 }})", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+assert(Polestar.Lookup.Guide("item", 8001))
+local E = Polestar.Engine
+E.SkipQuest(7001)
+stub.advance(0.5)
+local function reward()
+	local step = E.GetStepView(#E.GetGuide().steps)
+	local goal = step.goals[#step.goals]
+	return { goal.status, goal.unavailable or false, goal.skippedWith or false }
+end
+emit({
+	reward = reward(),
+	live = E.GetLiveStep() or false, waypoint = E.GetWaypoint() ~= nil,
+})
+stub.world.onQuest(7002, {}, "The Saddler's Request")
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.5)
+emit(reward())
+E.SkipQuest(7002)
+emit(reward())
+E.SkipQuest(7002, false)
+stub.world.complete({ 7002 }) -- Turned in for a different choice, with no gloves in the bags.
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.5)
+emit(reward())"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0]["reward"], json!(["skipped", "pre", "Trouble in the Vale"]), "reward availability: {}", out[0]["reward"]);
+	assert_eq!(out[0]["live"], false);
+	assert_eq!(out[0]["waypoint"], false);
+	assert_eq!(out[1][1], false, "the reward is available with the quest in the log");
+	assert_eq!(out[2], json!(["skipped", "skipped", false]), "skipping the awarding quest wins");
+	assert_eq!(out[3], json!(["active", false, false]), "turning the quest in does not give the item");
+}
+
+#[test]
+fn a_reward_left_out_with_its_quest_is_explained_at_the_end_4505() {
+	let c = ctx();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.level = 20\nw.moveTo({}, 50, 50)\nw.complete({{ 7004 }})", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local id = assert(Polestar.Lookup.Guide("item", 8001))
+local E = Polestar.Engine
+E.SkipQuest(7001)
+stub.advance(0.5)
+local last = #E.GetGuide().steps
+local empty = Polestar.UI.GuideFrame.parts.empty
+emit({
+	step = E.GetStepView(last).status, state = E.GetGuideState(id),
+	alone = E.LeftOutHere(last, true)[1] or false, here = E.LeftOutHere(last)[1] or false,
+	report = table.concat(Polestar.UI.Report.Details().lines, "\n"),
+	title = empty:IsShown() and empty.Title:GetText() or false,
+	text = empty:IsShown() and empty.Text:GetText() or false,
+})
+local button = empty.Primary:IsShown() and empty.Primary
+local label = button and button.Label:GetText() or false
+if label == "Unskip it" then stub.RunScript(button, "OnClick", "LeftButton") end
+stub.advance(0.5)
+emit({ label = label, skipped = E.IsQuestSkipped(7001), live = E.GetLiveStep() or false })
+stub.world.complete({ 7001, 7002 })
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.5)
+local step = E.GetStepView(last)
+emit({ reward = step.goals[#step.goals].status, live = E.GetLiveStep() or false, last = last })"#
+			.into(),
+		..Default::default()
+	});
+	let skipped = &out[0];
+	assert_eq!(skipped["step"], "skipped", "the passed reward step was not done");
+	assert_eq!(skipped["state"], "started", "the guide did not complete");
+	let why = "Left out because you skipped “Trouble in the Vale”";
+	for row in [&skipped["alone"], &skipped["here"]] {
+		assert_eq!(row["quest"], 7002);
+		assert_eq!(row["title"], "The Saddler's Request");
+		assert_eq!(row["kind"], "pre");
+		assert_eq!(row["text"], why);
+		assert_eq!(row["fix"]["kind"], "unskip", "the skipped root must be actionable");
+		assert_eq!(row["fix"]["quest"], 7001);
+	}
+	let report = skipped["report"].as_str().unwrap();
+	assert!(report.contains(&format!("Left out here: The Saddler's Request (7002) · {why}")), "{report}");
+	assert!(!report.contains("the guide is complete"), "{report}");
+	assert!(!report.contains("Unskip it"), "{report}");
+	assert_eq!(skipped["title"], "Left out here");
+	assert_eq!(skipped["text"], format!("The Saddler's Request\n{why}"));
+	assert_eq!(out[1], json!({"label": "Unskip it", "skipped": false, "live": 1}));
+	assert_eq!(out[2]["reward"], "active");
+	assert_eq!(out[2]["live"], out[2]["last"]);
+}
+
+#[test]
+fn the_step_browser_brings_back_the_prerequisite_step_of_a_left_out_reward_4505() {
+	let c = ctx();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.level = 20\nw.moveTo({}, 50, 50)\nw.complete({{ 7004 }})", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local id = assert(Polestar.Lookup.Guide("item", 8001))
+local E, SL = Polestar.Engine, Polestar.UI.StepList
+E.SkipQuest(7010) -- An unrelated skip belongs to another quest.
+local first = assert(E.Skip())
+stub.advance(0.5)
+local last = #E.GetGuide().steps
+local row = E.LeftOutHere(last, true)[1]
+SL.Toggle(true)
+local card = SL.rowOf[last]
+local label
+for _, g in ipairs(card and card.G or {}) do
+	if g.Unskip:IsShown() then
+		label = g.Unskip.Label:GetText()
+		stub.RunScript(g.Unskip, "OnClick", "LeftButton")
+		break
+	end
+end
+stub.advance(0.5)
+emit({ fix = row and row.fix, label = label, live = E.GetLiveStep() or false, first = first,
+	stillSkipped = (Polestar.CharState().skipped[id] or {})[first] == true, otherSkip = E.IsQuestSkipped(7010) })"#
+			.into(),
+		..Default::default()
+	});
+	let out = &out[0];
+	assert_eq!(out["fix"]["kind"], "unskip", "the skipped prerequisite step must be actionable");
+	assert_eq!(out["fix"]["quest"], 7001);
+	assert_eq!(out["label"], "Unskip it");
+	assert_eq!(out["live"], out["first"]);
+	assert_eq!(out["stillSkipped"], false);
+	assert_eq!(out["otherSkip"], true);
 }
 
 #[test]
@@ -321,6 +677,89 @@ fn a_craft_learn_the_profession_at_its_trainer_skill_up_learn_the_recipe_craft()
 	let c = ctx();
 	assert_plays(&c, "item", 8005, json!([{ "title": "Tailoring", "goals": "train skill learn craft" }]), "");
 	assert_plays(&c, "item", 8005, json!([{ "title": "Tailoring", "goals": "learn craft" }]), r#"w.learnSkill(197, "Tailoring", 120, 150)"#);
+}
+
+#[test]
+fn held_craft_lookup_requires_the_matching_cast_to_succeed() {
+	let c = ctx();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.moveTo({}, 50, 50)\nw.learnSkill(197, 'Tailoring', 120, 150)\nw.learnSpell(9601)\nw.items[8005] = 1", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local w, E = stub.world, Polestar.Engine
+assert(Polestar.Lookup.Guide("item", 8005))
+local function done()
+	stub.advance(0.6)
+	return E.GetStepView(1).goals[1].status == "done"
+end
+local r = { held = done() }
+w.cast(9601)
+r.noStart = done()
+stub.fire("UNIT_SPELLCAST_START", "player", "first", 9601)
+w.addItem(8005, 1)
+r.pending = done()
+stub.fire("UNIT_SPELLCAST_INTERRUPTED", "player", "first", 9601)
+r.interrupted = done()
+stub.fire("UNIT_SPELLCAST_START", "player", "second", 9601)
+stub.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "second", 9601)
+r.noItem = done()
+stub.fire("UNIT_SPELLCAST_START", "player", "third", 9601)
+w.addItem(8005, 1)
+stub.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "different", 9601)
+r.wrongCast = done()
+stub.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "third", 9601)
+r.crafted = done()
+emit(r)
+"#
+		.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out, json!({ "held": false, "noStart": false, "pending": false, "interrupted": false, "noItem": false, "wrongCast": false, "crafted": true }));
+}
+
+#[test]
+fn held_gift_lookup_only_counts_the_giver_and_its_close_grace() {
+	let c = ctx();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.moveTo({}, 50, 50)\nw.items[8004] = 1", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local P, w = Polestar, stub.world
+assert(P.Codex.Load())
+P.Codex.Item(8004).sources = {{ type = "gift", npc = 5008 }}
+assert(P.Lookup.Guide("item", 8004))
+local function done()
+	stub.advance(0.6)
+	return P.Engine.GetStepView(1).goals[3].status == "done"
+end
+local r = { held = done() }
+w.gossip(5009)
+w.addItem(8004, 1)
+r.wrongNpc = done()
+w.close()
+w.gossip(5008)
+r.open = done()
+w.close()
+stub.advance(2.1)
+w.addItem(8004, 1)
+r.expired = done()
+w.gossip(5008)
+w.close()
+stub.advance(0.5)
+w.addItem(8004, 1)
+r.given = done()
+emit(r)
+"#
+		.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out, json!({ "held": false, "wrongNpc": false, "open": false, "expired": false, "given": true }));
 }
 
 // #2326 (Stompsville, Zul'Farrak's pick-up guide): Screecher Spirits read "Kill Screecher Spirit", though the spirit
@@ -433,6 +872,50 @@ fn a_quest_with_two_placed_events_has_a_goal_at_each_and_moves_on_as_each_ticks_
 	assert_eq!(got["before"][1], json!("active"), "the western pylon first: {}", got["before"]);
 	assert_eq!(got["after"][1], json!("done"), "{}", got["after"]);
 	assert_eq!(got["after"][2], json!("active"), "then the eastern one: {}", got["after"]);
+}
+
+// #4270 (imp, Maraudon's pick-up guide): Powering the Pylons never said to gather the four Coalesced Mana Crystals
+// each pylon's repair takes, and the arrow toured the pylons from wherever the player stood, the far one first. With
+// the Codex's use and reagent, each pylon is a use of the Pylon Parts with a gather of four crystals before it, from
+// the rifts: the Sieve first, then the crystals, then the western pylon, crystals again (the repair spent them),
+// then the eastern one, in the quest log's order, even standing beside the eastern pylon.
+#[test]
+fn each_pylon_gathers_the_crystals_its_repair_spends_then_uses_the_parts_in_the_log_s_order_4270() {
+	let c = ctx();
+	let got = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.level = 20\nw.moveTo({}, 70, 31)\n", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"stub.login()
+			local E, w = Polestar.Engine, stub.world
+			local id = Polestar.Lookup.Guide("quest", 7015)
+			local step = Polestar.Guides.Get(id).steps[1]
+			local goals = {}
+			for _, g in ipairs(step.goals) do
+				goals[#goals + 1] = table.concat({ g.t, tostring(g.item or ""), tostring(g.count or ""), tostring(g.oi or ""), tostring(g.npc or "") }, " ")
+			end
+			w.accept(7015, { { text = "Mana Sieve: 0/1", required = 1 }, { text = "Western pylon repaired: 0/1", required = 1 }, { text = "Eastern pylon repaired: 0/1", required = 1 } }); stub.advance(0.6)
+			local function now() return E.GetStepView(1).current or false end
+			local trail = { now() }
+			w.addItem(8022, 1); w.progress(7015, 1, 1); stub.advance(0.6)
+			trail[#trail + 1] = now()
+			w.addItem(8023, 4); stub.advance(0.6)
+			trail[#trail + 1] = now()
+			w.removeItem(8023); w.progress(7015, 2, 1); stub.advance(0.6)
+			trail[#trail + 1] = now()
+			w.addItem(8023, 4); stub.advance(0.6)
+			trail[#trail + 1] = now()
+			emit({ goals = goals, trail = trail })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(
+		got["goals"],
+		json!(["accept    5008", "collect 8022 1 1 ", "collect 8023 4  5017", "use 8024 1 2 ", "collect 8023 4  5017", "use 8024 1 3 ", "turnin    5008"]),
+		"a gather of four crystals from the rifts before each pylon's use"
+	);
+	assert_eq!(got["trail"], json!([2, 3, 4, 5, 6]), "Sieve, crystals, western pylon, crystals again, eastern pylon: {}", got["trail"]);
 }
 
 // #2505 (kaigltv, Hot Wolf Ribs): every recipe went to the profession trainer, though most are taught by a recipe

@@ -199,29 +199,26 @@ return {
 	["North from {area:16724}, past {area:16729} and across the river, to {area:16723}, the farm town the Twilight cult holds; keep clear of {area:16743}, the Horde's fort east of the town. {npc:259158} the kobold waits in a cage at the arrow, {npc:256831} below ground in a cave at the town's eastern edge (the entrance is at 50.0,46.0), and {npc:258697} waits at his farm on the north-eastern edge."] = "",
 	-- {npc:259158} Fuzzle · {quest:94961} Biting the Hand
 	["{npc:259158}: {quest:94961}, in his cage"] = "",
-	["the way in: she is below the town"] = "",
-	["Claire's cave"] = "",
+	["the way in: she is below the town"] = "вход: она под городом",
+	["Claire's cave"] = "Пещера Клэр",
 
 	-- Step 41: The Twilight cult
 	["The Twilight cult"] = "Сумеречный культ",
-	-- {area:16723} Sunnyglade · {item:266148} Farmers' Mementos · {item:4338} Mageweave Cloth · {npc:263613} Brother Lowley · {area:16724} Farholde Keep · {quest:94885} Field Marshal's Log · {npc:256899} Chogg'Zac · {npc:263380} Ghostmaw
-	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
-	-- was: ["The cultists fill the streets and fields of {area:16723}. Start at the ritual circles in the middle (fill Claire's catalyst there), work west through the burnt houses to the edge of town, then back north-east to the loose soil west of Elbrim's farm: bury the {item:266148} the Twilight Raiders drop there. The charms, pages and finger bones drop from the cultists.\nKeep the {item:4338} they drop: {npc:263613} in {area:16724} asks for twenty when you are back there. Now and then a cultist drops the {quest:94885}: right-click it to start the quest.\nCareful: {npc:256899}, an elite ogre (level 41), walks the western streets of {area:16723}, around 44-47,47-52. Pull the cultists out towards you and let him pass; players died here more than anywhere else in the zone.\n{npc:263380}, the river's elite (level 42), can wander up from the south-western fields: let him pass."] = "Культисты заполонили улицы и поля ({area:16723}). Начните с ритуальных кругов в центре (там наполните катализатор Клэр), пройдите на запад через сгоревшие дома до края городка, затем вернитесь на северо-восток к рыхлой земле к западу от фермы Элбрима: закопайте там {item:266148}, которые выпадают из Сумеречных грабителей. Амулеты, страницы и кости пальцев выпадают из культистов.\nСохраняйте {item:4338} с культистов: {npc:263613} ({area:16724}) попросит двадцать штук, когда вернетесь. Иногда из культиста выпадает {quest:94885}: нажмите на него правой кнопкой мыши, чтобы начать задание.\nОсторожно: {npc:256899}, элитный огр (41-й уровень), бродит по западным улицам ({area:16723}), около 44-47,47-52. Выманивайте культистов к себе и пропускайте его; здесь игроки гибли чаще, чем где-либо еще в зоне.\n{npc:263380}, речная элита (42-й уровень), может забрести с юго-западных полей: пропустите его."
-	["The cultists fill the streets and fields of {area:16723}. Start at the ritual circles in the middle (fill Claire's catalyst there), then work west through the burnt houses to the edge of town. The charms, pages and finger bones drop from the cultists; keep the {item:266148} the Twilight Raiders drop: five, one for each grave west of Elbrim's farm.\nKeep the {item:4338} they drop: {npc:263613} in {area:16724} asks for twenty when you are back there. Now and then a cultist drops the {quest:94885}: right-click it to start the quest.\nCareful: {npc:256899}, an elite ogre (level 41), walks the western streets of {area:16723}, around 44-47,47-52. Pull the cultists out towards you and let him pass; players died here more than anywhere else in the zone.\n{npc:263380}, the river's elite (level 42), can wander up from the south-western fields: let him pass."] = "",
+	-- {area:16723} Sunnyglade · {npc:263613} Brother Lowley · {area:16724} Farholde Keep · {item:4338} Mageweave Cloth · {npc:256899} Chogg'Zac · {npc:263380} Ghostmaw
+	["The cultists fill the streets and fields of {area:16723}, and any of them can drop the charms, pages and finger bones.\n{npc:263613} in {area:16724} asks for twenty {item:4338} later, and the cultists drop it.\nDanger: {npc:256899}, an elite level 41 ogre, walks the western streets of {area:16723} around 44-47,47-52. More players died here than anywhere else in the zone.\n{npc:263380}, a level 42 elite from the river, can wander up from the south-western fields."] = "",
 	-- {item:269990} Crystal Catalyst
 	["fill the {item:269990} at the ritual circles"] = "наполните {item:269990} у ритуальных кругов",
 	-- {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
-	["{item:266148}, from the Twilight Raiders: one for each grave"] = "",
+	["{item:266148}, from the Twilight Raiders: one for each grave"] = "{item:266148}, с сумеречных налетчиков ({npc:256952}): по одному на могилу",
 	-- {quest:94885} Field Marshal's Log
 	["{quest:94885}: only if a cultist dropped the log"] = "{quest:94885}: только если из культиста выпал журнал",
 
 	-- Step 42: Loose Soil
-	-- {item:266148} Farmers' Mementos
-	["Back north-east to the loose soil west of Elbrim's farm: bury the {item:266148} there, one in each grave."] = "",
+	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "",
 	-- {object:621813} Loose Soil (no name in this language: may be words) · {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
-	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "",
+	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "{object:621813}, к западу от фермы Элбрима: в каждую могилу – по одному {item:266148} с сумеречных налетчиков ({npc:256952})",
 
 	-- Step 43: Apprentice Claire
 	-- {area:16723} Sunnyglade
@@ -236,6 +233,8 @@ return {
 	-- Step 45: Fuzzle
 	-- {npc:259158} Fuzzle · {area:16723} Sunnyglade
 	["{npc:259158} wants out of {area:16723}: lead him west to his treasure at the edge of town and keep the cultists off him."] = "{npc:259158} хочет выбраться из города {area:16723}: отведите его на запад к его сокровищу на окраине и не подпускайте к нему культистов.",
+	-- {npc:259158} Fuzzle
+	["{npc:259158} in his cage"] = "",
 	-- {npc:259158} Fuzzle · {area:16723} Sunnyglade
 	["lead {npc:259158} out of {area:16723} to his treasure, west of the town"] = "выведите {npc:259158} из города {area:16723} к его сокровищу к западу от города",
 
@@ -388,13 +387,13 @@ return {
 	["The pirates' ships"] = "Корабли пиратов",
 	-- {quest:95124} Admiral Lamora · {npc:259758} Gul'gash
 	["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north. {quest:95124} (level 45) walks the middle ship's top deck; her loot chest is below deck. Keep an eye out for {npc:259758} on the way."] = "",
-	["on board, at the arrow"] = "",
+	["on board, at the arrow"] = "на борту, у стрелки",
 	-- {item:268505} Remote Explosive Charge
-	["Plant a {item:268505} on the southern ship"] = "",
+	["Plant a {item:268505} on the southern ship"] = "Установите {item:268505} на южном корабле",
 	-- {item:268505} Remote Explosive Charge
-	["Plant a {item:268505} on the middle ship"] = "",
+	["Plant a {item:268505} on the middle ship"] = "Установите {item:268505} на среднем корабле",
 	-- {item:268505} Remote Explosive Charge
-	["Plant a {item:268505} on the northern ship"] = "",
+	["Plant a {item:268505} on the northern ship"] = "Установите {item:268505} на северном корабле",
 
 	-- Step 74: Rotflesh Mushrooms
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom
@@ -429,9 +428,9 @@ return {
 
 	-- Step 80: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
-	["The {npc:260244} comes up when you call him: right-click the thing floating in the water at the arrow, in the shallows south-west of the port, and he surfaces there. {npc:257001}, an elite, walks the shore close by: give him room."] = "",
+	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "",
 	-- {item:268633} Sea Monster's Head
-	["{item:268633}, where the Threshadon surfaces when you call him"] = "",
+	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}, там, где всплывает трешадон, когда вы его зовете",
 
 	-- Step 82: The meadows
 	["The meadows"] = "Луга",
@@ -518,7 +517,7 @@ return {
 	-- {area:16724} Farholde Keep
 	["Back to {area:16724}"] = "Обратно: {area:16724}",
 	-- {area:16724} Farholde Keep
-	["Your hearthstone is bound at {area:16724}'s inn: use it, or ride back south to the keep."] = "Ваш камень возвращения привязан к таверне ({area:16724}): используйте его или езжайте обратно на юг к крепости.",
+	["The hearthstone is bound at {area:16724}'s inn."] = "",
 
 	-- Step 103: Farholde Keep
 	-- {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall
@@ -577,12 +576,16 @@ return {
 	["The next guide starts in the {zone:1418}, south of {zone:1432}: fly to {area:144}."] = "Следующий гайд начинается в зоне {zone:1418}, к югу от зоны {zone:1432}: летите в {area:144}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back north-east to the loose soil west of Elbrim's farm: bury the {item:266148} there, one in each grave."] = "Назад на северо-восток к рыхлой земле к западу от фермы Элбрима: закопайте там {item:266148}, по одному в каждую могилу.",
 	-- ["Before the second wave: its raiders and bombardiers (43-45) and the pirates' ships after them are a level over you below 44.4. Top up on the first camp's buccaneers and musketeers (41-43) at its south-west end, away from the port. {npc:259758}, a rare elite of level 49, roams these cliffs: if you see him, keep well away. Or, with a group, run the {area:1517} dungeon instead."] = "Перед второй волной: ее налетчики и бомбардиры (43-45), а за ними и корабли пиратов, на уровень выше вас, пока у вас меньше 44.4. Добейте уровень на флибустьерах и мушкетерах (41-43) первого лагеря у его юго-западного края, подальше от порта. По этим утесам бродит {npc:259758}, редкая элита 49 уровня: увидев его, держитесь подальше. Или, если есть группа, пройдите вместо этого подземелье {area:1517}.",
 	-- ["Level 44.4 on the Eastsea pirates"] = "Уровень 44.4 на пиратах Восточного моря",
 	-- ["North from {area:16724}, past {area:16729} and across the river, to {area:16723}, the farm town the Twilight cult holds; keep clear of {area:16743}, the Horde's fort east of the town. {npc:259158} the kobold hides in the middle of the town, {npc:256831} at its eastern edge, and {npc:258697} waits at his farm on the north-eastern edge."] = "На север от места {area:16724}, мимо {area:16729} и через реку, в {area:16723} – фермерский городок, захваченный Сумеречным культом; держитесь подальше от {area:16743}, ордынской крепости к востоку от городка. Кобольд {npc:259158} прячется в центре городка, {npc:256831} – на его восточной окраине, а {npc:258697} ждет на своей ферме на северо-восточной окраине.",
 	-- ["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north; {quest:95124} (level 45) stands by the middle one, with her loot chest beside her. Keep an eye out for {npc:259758} on the way."] = "Снова к утесам пиратов. Заложите заряды Виззбазза на три корабля, стоящих под лагерем, с юга на север; {quest:95124} (45 уровень) стоит у среднего, рядом с ней – ее сундук с добычей. По пути следите за NPC {npc:259758}.",
+	-- ["The cultists fill the streets and fields of {area:16723}. Start at the ritual circles in the middle (fill Claire's catalyst there), then work west through the burnt houses to the edge of town. The charms, pages and finger bones drop from the cultists; keep the {item:266148} the Twilight Raiders drop: five, one for each grave west of Elbrim's farm.\nKeep the {item:4338} they drop: {npc:263613} in {area:16724} asks for twenty when you are back there. Now and then a cultist drops the {quest:94885}: right-click it to start the quest.\nCareful: {npc:256899}, an elite ogre (level 41), walks the western streets of {area:16723}, around 44-47,47-52. Pull the cultists out towards you and let him pass; players died here more than anywhere else in the zone.\n{npc:263380}, the river's elite (level 42), can wander up from the south-western fields: let him pass."] = "Сектанты заполняют улицы и поля ({area:16723}). Начните с ритуальных кругов в центре (наполните там катализатор Клэр), затем двигайтесь на запад через сгоревшие дома к краю города. Амулеты, страницы и кости пальцев падают с сектантов; сохраняйте {item:266148} от сумеречных налетчиков: пять, по одному на каждую могилу к западу от фермы Элбрима.\nСохраняйте {item:4338}, которые с них падают: {npc:263613} ({area:16724}) попросит двадцать, когда вы вернетесь туда. Иногда сектант роняет {quest:94885}: щелкните правой кнопкой, чтобы начать задание.\nОсторожно: {npc:256899}, элитный огр (41-й уровень), ходит по западным улицам ({area:16723}) около 44-47,47-52. Выманивайте сектантов к себе и пропускайте его; здесь игроки погибали чаще, чем где-либо еще в зоне.\n{npc:263380}, речная элита (42-й уровень), может забрести с юго-западных полей: пропустите его.",
 	-- ["The cultists fill the streets and fields of {area:16723}. Start at the ritual circles in the middle (fill Claire's catalyst there), work west through the burnt houses to the edge of town, then back north-east to the loose soil west of Elbrim's farm: bury the {item:266148} the Twilight Raiders drop there. The charms, pages and finger bones drop from the cultists.\nKeep the {item:4338} they drop: {npc:263613} in {area:16724} asks for twenty when you are back there. Now and then a cultist drops the {quest:94885}: right-click it to start the quest.\nCareful: {npc:256899}, an elite ogre (level 41), walks the western streets of {area:16723}, around 44-47,47-52. Pull the cultists out towards you and let him pass; players died here more than anywhere else in the zone.\n{npc:263380}, the river's elite (level 42), can wander up from the south-western fields: let him pass."] = "Культисты заполонили улицы и поля ({area:16723}). Начните с ритуальных кругов в центре (там наполните катализатор Клэр), пройдите на запад через сгоревшие дома до края городка, затем вернитесь на северо-восток к рыхлой земле к западу от фермы Элбрима: закопайте там {item:266148}, которые выпадают из Сумеречных грабителей. Амулеты, страницы и кости пальцев выпадают из культистов.\nСохраняйте {item:4338} с культистов: {npc:263613} ({area:16724}) попросит двадцать штук, когда вернетесь. Иногда из культиста выпадает {quest:94885}: нажмите на него правой кнопкой мыши, чтобы начать задание.\nОсторожно: {npc:256899}, элитный огр (41-й уровень), бродит по западным улицам ({area:16723}), около 44-47,47-52. Выманивайте культистов к себе и пропускайте его; здесь игроки гибли чаще, чем где-либо еще в зоне.\n{npc:263380}, речная элита (42-й уровень), может забрести с юго-западных полей: пропустите его.",
+	-- ["The {npc:260244} comes up when you call him: right-click the thing floating in the water at the arrow, in the shallows south-west of the port, and he surfaces there. {npc:257001}, an elite, walks the shore close by: give him room."] = "{npc:260244} поднимается, когда вы его зовете: щелкните правой кнопкой по предмету, плавающему в воде у стрелки, на мелководье к юго-западу от порта, и он всплывет там. {npc:257001}, элита, ходит по берегу рядом: держитесь от него подальше.",
 	-- ["The {npc:260244} prowls the shallows south-west of the port, below the murlocs' beaches. {npc:257001}, an elite, walks the shore close by: give him room."] = "{npc:260244} рыщет по отмели к юго-западу от порта, ниже пляжей мурлоков. {npc:257001} (элита) ходит по берегу неподалеку: держитесь от него подальше.",
+	-- ["Your hearthstone is bound at {area:16724}'s inn: use it, or ride back south to the keep."] = "Ваш камень возвращения привязан к таверне ({area:16724}): используйте его или езжайте обратно на юг к крепости.",
 	-- ["the middle ship"] = "средний корабль",
 	-- ["the northern ship"] = "северный корабль",
 	-- ["the {object:707245} poster"] = "объявление «{object:707245}»",

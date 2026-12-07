@@ -3,6 +3,7 @@
 -- guide window, three guides open in tabs, on a step with three goals.
 local GF, F, P, Anim
 local TABS
+local PARTY -- ui.compactParty's probe: { the Party it stood in for }
 local function rgba(t) local r, g, b, a = t:GetVertexColor(); return { r, g, b, a } end
 local function size(fs) return select(2, fs:GetFont()) end
 local function flags(fs) return select(3, fs:GetFont()) or "" end
@@ -92,6 +93,21 @@ return {
 			probe = function() local p, rel, rp, _, y = P.foot:GetPoint(1); return { p, rp, rel == F, y } end },
 		["guideWindow.padding"] = one("rowTextX"),
 		["ui.compact"] = function() return { snapshot().person, snapshot().height } end,
+		-- A party line with no wait (the party stubbed): the compact window keeps it only with the switch on.
+		["ui.compactParty"] = { with = { ["ui.compact"] = true },
+			prepare = function()
+				PARTY = { Polestar.Party }
+				local real = Polestar.Party
+				Polestar.Party = setmetatable({ StepLine = function() return "2 of 3 on this step", false end },
+					{ __index = real or { Line = function() return nil end } })
+				GF.UpdateParty(); GF.Layout()
+			end,
+			probe = function() return GF.party:IsShown() end,
+			cleanup = function()
+				Polestar.Party = PARTY and PARTY[1]
+				PARTY = nil
+				GF.UpdateParty(); GF.Layout()
+			end },
 		["guideWindow.bgOpacity"] = function() return { snapshot().bgAlpha, rgba(F.psSkin.bg) } end,
 		["guideWindow.bgColor"] = function() return { snapshot().bgColor, rgba(F.psSkin.bg) } end,
 		["ui.opacity"] = one("alpha"),
@@ -137,6 +153,11 @@ return {
 		["guideWindow.skipButton"] = one("skip"),
 		["guideWindow.reportButton"] = one("report"),
 		["guideWindow.allStepsButton"] = function() return P.nav.AllSteps:IsShown() end,
+		["guideWindow.lookupButton"] = function() return P.nav.Lookup and P.nav.Lookup:IsShown() or false end,
+		["guideWindow.settingsButton"] = function() return P.nav.Settings and P.nav.Settings:IsShown() or false end,
+		["guideWindow.quickSettingsButton"] = function() return P.nav.QuickSettings and P.nav.QuickSettings:IsShown() or false end,
+		["guideWindow.handInButton"] = function() return P.nav.HandIn and P.nav.HandIn:IsShown() or false end,
+		["guideWindow.chooseGuideButton"] = function() return P.nav.ChooseGuide and P.nav.ChooseGuide:IsShown() or false end,
 		["guideWindow.titleSize"] = one("name"),
 		["guideWindow.lastSteps"] = function() return { P.last.psCount, snapshot().height } end,
 		["guideWindow.goalSize"] = one("rowText"),
@@ -201,6 +222,34 @@ return {
 			cleanup = function()
 				Polestar.Engine.GetBehind = nil
 				uistub.update()
+			end },
+		-- The quest log notices (#4112): three quests off the route (RoutePlan.OffRoute) as the card's cleanup line,
+		-- and a finished quest no guide ahead hands in (RoutePlan.Carried) as a row under the step. The off-route list
+		-- is read when the step changes: the step changes and comes back.
+		["guideWindow.questLogNotices"] = {
+			prepare = function()
+				local P = Polestar.RoutePlan
+				P.psOffRoute, P.psCarried = P.OffRoute, P.Carried
+				P.OffRoute = function() return { { quest = 1, title = "A" }, { quest = 2, title = "B" }, { quest = 3, title = "C" } } end
+				P.Carried = function() return { { quest = 4, title = "Finished", xp = 100 } } end
+				uistub.setStep(2)
+				uistub.setStep(3)
+			end,
+			probe = function()
+				local off, carried = false, false
+				for _, l in ipairs(GF.lines) do
+					if l:IsShown() and l.psRoom then off = l.Text:GetText() end
+				end
+				for _, r in ipairs(GF.alongRows) do
+					if r:IsShown() and r.psCarried then carried = r.Text:GetText() end
+				end
+				return { off, carried }
+			end,
+			cleanup = function()
+				local P = Polestar.RoutePlan
+				P.OffRoute, P.Carried, P.psOffRoute, P.psCarried = P.psOffRoute, P.psCarried, nil, nil
+				uistub.setStep(2)
+				uistub.setStep(3)
 			end },
 		["guideWindow.foldAnim"] = fold,
 		-- The step's "N left out here" line (Engine.LeftOutHere, the fake Engine's answer for the step).

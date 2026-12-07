@@ -671,19 +671,21 @@ async function playtest({ dir, manifest, official = false, filter = null, classe
 			let personas = personasFor(g, arriving.get(g.id));
 			personas = [...personas, ...classPersonas(data, g, personas)];
 			for (const { race, faction } of personas) {
-				for (const cls of classesFor(data, g, race, faction, classes)) {
+				for (const [cls, way] of classesFor(data, g, race, faction, classes).flatMap((c) => waysOf(g).map((x) => [c, x]))) {
 					const pre = chainDone(chained, g, { race, faction, cls }, groups, chosen);
 					const before = levelOffsetLua(levelOffset) + [
 						pre.done.length ? `w.complete(${luaValue(pre.done)})` : '',
 						...pre.carried.map((q) => `w.onQuest(${q}, {})`),
 						...pre.open.map((q) => `w.onQuest(${q}, ${luaValue(objectivesIn(g, q))})`),
 						...learnt,
+						// Each way of the guide's choice is played on its own (the simulated player picks PLAYTEST_WAY).
+						...(way ? [`PLAYTEST_WAY = ${luaValue(way)}`] : []),
 					].join('\n');
 					const k = results.length;
 					results.push(null);
 					pending.push(playGuideIn(pool, sim, g, { race, faction, cls, handOver, before, groups, dungeonMaps, openStartGates }).then(([out, hand]) => {
 						const { stuck, problems } = outcome(out, handOver, hand, { race, faction, cls });
-						results[k] = { guide: g.id, race, faction, cls, ok: !stuck && !problems.length, stuck, problems, landed: hand ? hand.guide || null : null };
+						results[k] = { guide: g.id, race, faction, cls, ...(way ? { way } : {}), ok: !stuck && !problems.length, stuck, problems, landed: hand ? hand.guide || null : null };
 						if (out.startGates) results[k].startGates = out.startGates;
 						flush();
 					}));
@@ -884,8 +886,15 @@ const raceName = (r) => RACE_NAMES[r] || r;
 
 // "ok  mini/a (Human Warrior)"; "stuck mini/a (Orc Warrior) at step 2
 // "Kobolds": goal 1 (kill) stays active".
+// The ways of guide g's choice (its `way` goals: docs/GUIDE_FORMAT.md, "Ways"), each played on its own; [null] for a
+// guide without one.
+function waysOf(g) {
+	const keys = g.steps.flatMap((s) => s.goals.filter((x) => x.t === 'way').map((x) => x.way));
+	return keys.length ? keys : [null];
+}
+
 function resultLines(r) {
-	const who = `${raceName(r.race)} ${titleCase(r.cls)}`;
+	const who = `${raceName(r.race)} ${titleCase(r.cls)}${r.way ? `, way ${r.way}` : ''}`;
 	const lines = (r.startGates || []).map((gate) => `${r.guide} (${who}): start gate opened: ${gate}`);
 	if (r.ok) return [...lines, `ok  ${r.guide} (${who})`];
 	if (r.stuck && r.stuck.handOver) lines.push(`stuck ${r.guide} (${who}) at hand-over to ${r.stuck.handOver}: ${r.stuck.reason}`);
@@ -1013,25 +1022,89 @@ local function ensureSkill(r, line)
 end
 -- A goal with candidates must have picked one the character may use: the
 -- player's faction (or both) and, when listed, race and class. NPC candidates
--- are matched by npc; farm spots (no npc) by the chosen position.
+-- are matched by npc; farm spots (no npc) by the chosen position; a farming
+-- loop by any point of its closed track (the arrow leads along it). A loop goal
+-- with no loop safe at the character's level yet has no place (its farm view
+-- says from which level one is): no pick to check. A gathering area goal's pick
+-- is the area the arrow leads into (Engine.AreaChoices: its current row; the
+-- waypoint is the way in, at its edge or a landing inside it, not the area's
+-- middle); with none safe yet (safeFrom) there is no pick to check.
 local wrongPick = {}
+local function onTrack(c, x, y)
+	local s = Polestar.Guides.CandidateSpots(c) or {}
+	for k = 1, #s do
+		local a, b = s[k], s[k % #s + 1]
+		local dx, dy = b.x - a.x, b.y - a.y
+		local l2 = dx * dx + dy * dy
+		local t = l2 > 0 and ((x - a.x) * dx + (y - a.y) * dy) / l2 or 0
+		if t >= -0.001 and t <= 1.001 and (x - a.x - t * dx) ^ 2 + (y - a.y - t * dy) ^ 2 < 0.01 then return true end
+	end
+	return false
+end
 local function checkPick(i, g, r)
 	if not r.candidates then return end
 	local tag = w.faction == "Horde" and "H" or "A"
 	local function bad(why) wrongPick[#wrongPick + 1] = ("step %d goal %d (%s): %s"):format(i, g.index, r.t, why) end
-	if not (g.npc or g.map) then return bad("no usable candidate for " .. w.faction) end
+	local E = Polestar.Engine
+	if E.IsAreaGoal and E.IsAreaGoal(r) then
+		local v = E.AreaChoices(i, g.index)
+		if not (v and v.list and v.list[1]) then
+			if v and v.safeFrom then return end
+			return bad("no usable area for " .. w.faction)
+		end
+		-- The waypoint lies in the area or at its edge (within AREA_NEAR map percent of its outline), or at one of a
+		-- water's fishing stands (its stands: the arrow leads there, on the shore the outline may leave out).
+		local function atArea(c)
+			if g.map ~= c.map or type(c.poly) ~= "string" then return false end
+			for x, y in tostring(c.stands or ""):gmatch("(-?[%d%.]+),(-?[%d%.]+)") do
+				if math.abs(g.x - tonumber(x)) < 0.02 and math.abs(g.y - tonumber(y)) < 0.02 then return true end
+			end
+			local pts = {}
+			for x, y in c.poly:gmatch("(-?[%d%.]+),(-?[%d%.]+)") do pts[#pts + 1] = { x = tonumber(x), y = tonumber(y) } end
+			local inside, near = false, false
+			for k = 1, #pts do
+				local a, b = pts[k], pts[k % #pts + 1]
+				if (a.y > g.y) ~= (b.y > g.y) and g.x < (b.x - a.x) * (g.y - a.y) / (b.y - a.y) + a.x then inside = not inside end
+				local dx, dy = b.x - a.x, b.y - a.y
+				local l2 = dx * dx + dy * dy
+				local t = l2 > 0 and math.max(0, math.min(1, ((g.x - a.x) * dx + (g.y - a.y) * dy) / l2)) or 0
+				if (g.x - a.x - t * dx) ^ 2 + (g.y - a.y - t * dy) ^ 2 < 1 then near = true end
+			end
+			return inside or near
+		end
+		for _, e in ipairs(v.list) do
+			if e.current then
+				local c = r.candidates[e.i]
+				if not (c and (c.faction or "AH"):find(tag, 1, true)) then
+					return bad(("leads into %s (%s) for %s"):format(tostring(c and c.area), tostring(c and c.faction), w.faction))
+				end
+				if g.map and not atArea(c) then
+					return bad(("the arrow is at %s %s,%s, not at its area %s (%s)"):format(tostring(g.map), tostring(g.x), tostring(g.y), tostring(c.area), tostring(c.map)))
+				end
+				return
+			end
+		end
+		return bad("no area the arrow leads into")
+	end
+	if not (g.npc or g.map) then
+		if type(g.farm) == "table" and g.farm.safeFrom then return end
+		return bad("no usable candidate for " .. w.faction)
+	end
 	local function picked(c)
 		if c.npc then return c.npc == g.npc end
-		return c.map == g.map and c.x == g.x and c.y == g.y
+		if c.map ~= g.map then return false end
+		if c.lap then return onTrack(c, g.x, g.y) end
+		return c.x == g.x and c.y == g.y
 	end
+	-- Two loops (one per faction) may share a stop: the pick is right when a usable one holds it.
+	local wrong
 	for _, c in ipairs(r.candidates) do
 		if picked(c) then
-			if not (c.faction or "AH"):find(tag, 1, true) then
-				bad(("picked %s (%s) for %s"):format(tostring(c.npcName), tostring(c.faction), w.faction))
-			end
-			return
+			if (c.faction or "AH"):find(tag, 1, true) then return end
+			wrong = wrong or c
 		end
 	end
+	if wrong then return bad(("picked %s (%s) for %s"):format(tostring(wrong.npcName), tostring(wrong.faction), w.faction)) end
 	bad(("picked %s, which is not a candidate"):format(g.npc and ("npc " .. g.npc) or (tostring(g.map) .. " " .. tostring(g.x) .. "," .. tostring(g.y))))
 end
 -- PERSONA restock: a step that leads to a source of an item its own hand-in
@@ -1162,6 +1235,17 @@ local function act(i, g, r)
 	elseif t == "learn" then
 		w.learnSpell(r.spell)
 		w.learnRecipe(r.spell)
+	elseif t == "spec" then
+		-- A specialisation: picked in the window (Engine.ToggleGoal), as a player clicks its row.
+		E.ToggleGoal(i, g.index)
+	elseif t == "way" then
+		-- A way of the guide's choice: picked in the window (Engine.ToggleGoal), as a player clicks its row; with
+		-- PLAYTEST_WAY, the way of that key (the playtest plays each way of a guide).
+		local gi = g.index
+		for k, x in ipairs(PLAYTEST_WAY and G.steps[i].goals or {}) do
+			if x.t == "way" and x.way == PLAYTEST_WAY then gi = k end
+		end
+		E.ToggleGoal(i, gi)
 	elseif t == "craft" then
 		if r.untilSkill then
 			local line = r.skillLine or r.skill

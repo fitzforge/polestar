@@ -10,7 +10,14 @@
 -- Forever chip), two per line. The sidebar holds the level bands (For your
 -- level, All dungeons, 10-20 ... 50-60, Raids) with counts; the faction
 -- filter sits at the right of the tab row. Only the cards in view get their
--- painting; the rest are painted as they scroll in.
+-- painting; the rest are painted as they scroll in. Each card has a checkbox
+-- in its painting's corner: the dungeons chosen (kept per character, in
+-- CharState().ui.dungeonsPicked) are one route. While two or more are, a bar
+-- at Home's foot says how many and offers "Pick up their quests"
+-- (Dungeons.PickUpAll: one guide to every chosen dungeon's quests, the
+-- shortest way from where the player stands), "Hand in their quests"
+-- (Dungeons.HandInAll) and Clear; the choice stays for the hand-in after the
+-- runs.
 --
 -- A dungeon page: the zone painting fills the header band with the name,
 -- the facts, a back chevron and the actions: "Hand in the quests" (shown
@@ -162,6 +169,24 @@ local function uiState()
 	return s.ui
 end
 
+-- The dungeons chosen for one route (the cards' checkboxes, DS.Pick), on one table: this file's main chunk is at its
+-- 190 locals (tests: syntax.rs, every_addon_lua_files_main_chunk_keeps_spare_locals).
+--   DS.Choice.BAR_H                -- the chosen dungeons' bar at Home's foot
+--   DS.Choice.list() -> { key, ... }   -- their keys, in the order chosen (CharState().ui.dungeonsPicked)
+--   DS.Choice.has(key) -> bool
+DS.Choice = { BAR_H = 52 }
+function DS.Choice.list()
+	local s = uiState()
+	if type(s.dungeonsPicked) ~= "table" then s.dungeonsPicked = {} end
+	return s.dungeonsPicked
+end
+function DS.Choice.has(key)
+	for _, k in ipairs(DS.Choice.list()) do
+		if k == key then return true end
+	end
+	return false
+end
+
 local function factionKey()
 	local f = uiState().dungeonsFaction
 	if f ~= "Alliance" and f ~= "Horde" and f ~= "All" then f = UI.PlayerFaction() or "All" end
@@ -184,34 +209,8 @@ local function hexOf(r, g, b)
 	return format("ff%02x%02x%02x", floor(r * 255 + 0.5), floor(g * 255 + 0.5), floor(b * 255 + 0.5))
 end
 
--- The client's difficulty colour for a quest level, as the quest log draws
--- it (GetQuestDifficultyColor; its QuestDifficultyColors by level gap
--- otherwise), lifted.
-local function difficulty(level, plevel)
-	local r, g, b
-	if type(level) == "number" then
-		if GetQuestDifficultyColor then
-			local ok, c = pcall(GetQuestDifficultyColor, level)
-			if ok and type(c) == "table" and type(c.r) == "number" and not secret(c.r) then r, g, b = c.r, c.g, c.b end
-		end
-		local t = not r and QuestDifficultyColors
-		if type(t) == "table" then
-			local d = level - plevel
-			local key
-			if d >= 5 then key = "impossible"
-			elseif d >= 3 then key = "verydifficult"
-			elseif d >= -4 then key = "difficult"
-			else
-				local C = ns.Compat
-				key = (C and C.IsQuestTrivial and C.IsQuestTrivial(level, plevel)) and "trivial" or "standard"
-			end
-			local c = t[key]
-			if type(c) == "table" and type(c.r) == "number" then r, g, b = c.r, c.g, c.b end
-		end
-	end
-	if not r then r, g, b = Theme.Color("quest") end
-	return lift(r, g, b)
-end
+-- The client's difficulty colour for a quest level, lifted (UI.QuestDifficulty).
+local difficulty = UI.QuestDifficulty
 
 local function paintRGB(fs, r, g, b)
 	W.Uncolor(fs)
@@ -557,6 +556,13 @@ local function card(i)
 	c.Forever = W.Chip(c)
 	c.Yours = W.Chip(c)
 	c:SetScript("OnClick", function(self) DS.Open(self.psKey) end)
+	-- Chosen for one route with other dungeons (DS.Pick), in the painting's corner.
+	c.Pick = W.Checkbox(c, function(self) DS.Pick(c.psKey, self:GetChecked() and true or false) end)
+	c.Pick:SetFrameLevel(c.Art.Over:GetFrameLevel() + 2)
+	c.Pick:SetPoint("TOPRIGHT", c.Art, "TOPRIGHT", -10, -10)
+	c.Pick.psTip = L["Choose it to pick up its quests on one route with the other dungeons you choose."]
+	c.Pick:SetScript("OnEnter", W.SimpleTip)
+	c.Pick:SetScript("OnLeave", W.HideTip)
 	cards[i] = c
 	return c
 end
@@ -963,6 +969,29 @@ function DS.Build(parent, shell)
 	home.EmptyNote:SetJustifyV("TOP")
 	home.EmptyNote:SetWidth(min(520, MW - PAD * 2))
 	home.EmptyNote:SetPoint("TOPLEFT", home.EmptyTitle, "BOTTOMLEFT", 0, -10)
+	-- The chosen dungeons (DS.Pick): a bar at the foot while two or more are.
+	local bar = CreateFrame("Frame", nil, home)
+	bar:SetHeight(DS.Choice.BAR_H)
+	bar:SetPoint("BOTTOMLEFT", home, "BOTTOMLEFT", 0, 0)
+	bar:SetPoint("BOTTOMRIGHT", home, "BOTTOMRIGHT", -4, 0)
+	bar:SetFrameLevel(home.Scroll:GetFrameLevel() + 10)
+	bar:EnableMouse(true)
+	Theme.Skin(bar, "panel")
+	bar.Clear = W.Button(bar, L["Clear"], function() DS.ClearPicks() end, { ghost = true, height = 28 })
+	bar.Clear:SetPoint("RIGHT", bar, "RIGHT", -PAD, 0)
+	bar.HandIn = W.Button(bar, L["Hand in their quests"], function() DS.HandInAll() end, { height = 28, icon = "icon-turnin" })
+	bar.HandIn:SetPoint("RIGHT", bar.Clear, "LEFT", -8, 0)
+	bar.HandIn.psTip = L["One guide that hands in the chosen dungeons' quests, the shortest way from where you stand. It opens in a new tab."]
+	bar.Pickup = W.Button(bar, L["Pick up their quests"], function() DS.PickUpAll() end, { primary = true, height = 28, icon = "icon-accept" })
+	bar.Pickup:SetPoint("RIGHT", bar.HandIn, "LEFT", -8, 0)
+	bar.Pickup.psTip = L["One guide to every chosen dungeon's quests, the shortest way from where you stand. It opens in a new tab."]
+	bar.Text = W.Text(bar, "label", "text")
+	bar.Text:SetWordWrap(false)
+	bar.Text:SetJustifyH("LEFT")
+	bar.Text:SetPoint("LEFT", bar, "LEFT", PAD, 0)
+	bar.Text:SetPoint("RIGHT", bar.Pickup, "LEFT", -12, 0)
+	bar:Hide()
+	home.PickBar = bar
 
 	pg = CreateFrame("Frame", nil, root)
 	pg:SetAllPoints(root)
@@ -1090,13 +1119,16 @@ end
 -- A dungeon's painting: its zone framed on the entrance, or the whole zone
 -- where only the zone is known (Forever's dungeons nobody has walked into
 -- yet), else its own loading screen (Dungeons.Art), so no dungeon shows the
--- bare night band. -> "entrance" | "zone" | "picture" | nil
-local function paintDungeon(art, d, index)
+-- bare night band. banner (a list card, the page header): the loading
+-- screen first (cropped around what it shows), the map's painting only where
+-- the client has none for it. -> "entrance" | "zone" | "picture" | nil
+local function paintDungeon(art, d, index, banner)
+	local pic = D().Art and D().Art(d.key)
+	if banner and pic and ZoneArt.Picture(art, pic) then return "picture" end
 	local e = d.entrance
 	if ZoneArt.Paint(art, e and e.map or d.zone, e and e.x, e and e.y, index) then
 		return (e and e.map) and "entrance" or "zone"
 	end
-	local pic = D().Art and D().Art(d.key)
 	if pic and ZoneArt.Picture then return ZoneArt.Picture(art, pic) and "picture" end
 	return nil
 end
@@ -1110,7 +1142,7 @@ function DS.PaintVisible()
 		local c = cards[i]
 		local key = c.psKey
 		if c.psPainted ~= key and c.psY < top + view + CARD_H and c.psY + CARD_H > top - CARD_H then
-			c.psArt = paintDungeon(c.Art, c.psEntry, i)
+			c.psArt = paintDungeon(c.Art, c.psEntry, i, true)
 			c.psPainted = key
 			shown.painted = (shown.painted or 0) + 1
 		end
@@ -1177,6 +1209,7 @@ end
 local function paintCard(c, d, f, plevel, key)
 	c.psKey, c.psEntry = d.key, d
 	c.Name:SetText(d.name)
+	c.Pick:SetChecked(DS.Choice.has(d.key))
 	local facts = {}
 	local lv = UI.LevelRange(d.minLevel, d.maxLevel)
 	if lv then facts[#facts + 1] = lv end
@@ -1307,8 +1340,24 @@ local function renderHome(plevel)
 		home.EmptyNote:SetText(filter ~= "" and L["Try part of the name, such as \226\128\156caverns\226\128\157."] or L["No dungeon in this band is known yet."])
 		y = 120
 	end
+	-- The chosen dungeons' bar, with room under the last cards for it.
+	local chosen = DS.Picked()
+	local bar = home.PickBar
+	if #chosen >= 2 then
+		local names = {}
+		for i, k in ipairs(chosen) do
+			local d = D().Get(k)
+			names[i] = d and d.name or k
+		end
+		bar.Text:SetText(format(L["%d dungeons chosen: %s"], #chosen, concat(names, ", ")))
+		bar:Show()
+		y = y + DS.Choice.BAR_H
+	else
+		bar:Hide()
+	end
 	W.SetScrollContent(home.Scroll, y + 8)
 	shown.view, shown.band, shown.cards, shown.heads, shown.painted = "home", key, #rows, nh, 0
+	shown.picked = #chosen
 	DS.PaintVisible()
 end
 
@@ -1319,7 +1368,7 @@ end
 local function pageHeader(d)
 	local art = pg.Art
 	local e = d.entrance
-	local painted = paintDungeon(art, d, 1)
+	local painted = paintDungeon(art, d, 1, true)
 	if painted == "entrance" then
 		placeOn(art.Entrance, art, e.x, e.y)
 		art.Entrance:Show()
@@ -1362,6 +1411,7 @@ local function pageHeader(d)
 		local guided = LKm and LKm.Guide
 		hd = { xs = Dg.QuestXP and Dg.QuestXP(d.key) or false,
 			plan = guided and Dg.PickupPlan and Dg.PickupPlan(d.key) or false,
+			keys = guided and Dg.KeyMissing and Dg.KeyMissing(d.key) and 1 or 0,
 			hplan = guided and Dg.HandinPlan and Dg.HandinPlan(d.key) or false }
 		m.header = hd
 	end
@@ -1379,11 +1429,15 @@ local function pageHeader(d)
 	local plan = hd.plan or nil
 	local hplan = hd.hplan or nil
 	local take = plan and #plan.take or 0
+	-- Quests in the log whose items wait at their giver (#4042) need the guide too.
+	local fetch = plan and #(plan.fetch or {}) or 0
 	local hand = hplan and #hplan.hand + #(hplan.errands or {}) or 0
 	local logged = hplan and #hplan.hand + #hplan.unfinished + #hplan.inside + #hplan.unplaced or 0
-	local lead = hand > 0 and "handin" or take > 0 and "pickup" or "go"
+	-- A key or attunement still missing is a pick-up too: the guide is its steps and the way in.
+	local keys = hd.keys or 0
+	local lead = hand > 0 and "handin" or (take > 0 or fetch > 0 or keys > 0) and "pickup" or "go"
 	local side = SIDE[UI.PlayerFaction() or ""]
-	local none = plan ~= nil and take == 0 and #Dg.Quests(d.key, side) > 0 and lead == "go"
+	local none = plan ~= nil and take == 0 and fetch == 0 and #Dg.Quests(d.key, side) > 0 and lead == "go"
 	-- The quests that wait for a level say so on the button and in its tip
 	-- (Dungeons.PickupLabel, WaitingLines: "3 now · 2 at level 16").
 	local waiting = plan and Dg.WaitingLines and Dg.WaitingLines(plan) or {}
@@ -1395,11 +1449,19 @@ local function pageHeader(d)
 		end
 		return lines
 	end
-	if take > 0 then
-		local lines = { format(take == 1 and L["A guide to the 1 quest here you can take, with what comes before it, ending at the entrance."]
-			or L["A guide to the %d quests here you can take, with what comes before them, ending at the entrance."], take) }
-		local carried = #plan.carried
-		if carried > 0 then lines[#lines + 1] = carried == 1 and L["1 more is in your log already."] or format(L["%d more are in your log already."], carried) end
+	if take > 0 or fetch > 0 or keys > 0 then
+		local lines
+		if take > 0 then
+			lines = { format(take == 1 and L["A guide to the 1 quest here you can take, with what comes before it, ending at the entrance."]
+				or L["A guide to the %d quests here you can take, with what comes before them, ending at the entrance."], take) }
+			local carried = #plan.carried
+			if carried > 0 then lines[#lines + 1] = carried == 1 and L["1 more is in your log already."] or format(L["%d more are in your log already."], carried) end
+		elseif fetch == 0 then
+			lines = { L["A guide to the key or attunement you still need, ending at the entrance."] }
+		else
+			lines = { fetch == 1 and L["A guide to the items 1 quest in your log needs from where it is given, ending at the entrance."]
+				or format(L["A guide to the items %d quests in your log need from where they are given, ending at the entrance."], fetch) }
+		end
 		withWaiting(lines)
 		lines[#lines + 1] = L["It opens in a new tab."]
 		for _, b in ipairs({ pg.Pickup, pg.PickupQuiet }) do
@@ -1426,7 +1488,7 @@ local function pageHeader(d)
 	pg.HandIn:SetShown(lead == "handin")
 	pg.HandInQuiet:SetShown(lead ~= "handin" and logged > 0)
 	pg.Pickup:SetShown(lead == "pickup")
-	pg.PickupQuiet:SetShown(lead == "handin" and take > 0)
+	pg.PickupQuiet:SetShown(lead == "handin" and (take > 0 or fetch > 0 or keys > 0))
 	pg.PickupNone:SetShown(none)
 	pg.Go:SetShown(go and lead == "go")
 	pg.GoQuiet:SetShown(go and lead ~= "go")
@@ -2554,6 +2616,55 @@ function DS.HandIn(key)
 	key = key or page
 	if not (key and Dg and Dg.HandIn) then return nil end
 	return openPlanned(Dg.HandIn, key, function() return Dg.HandinText(Dg.HandinPlan(key)) end)
+end
+
+-- The dungeons chosen for one route (the cards' checkboxes, kept per character):
+--   DS.Pick(key, on)  -- choose it (on) or not; Home shows its bar from two on
+--   DS.Picked() -> { key, ... }   -- the chosen ones that have a page, in level order (Dungeons.List)
+--   DS.ClearPicks()
+--   DS.PickUpAll() / DS.HandInAll()   -- their pick-up or hand-in guide (Dungeons.PickUpAll, HandInAll),
+--       in a new tab; nothing to do says so in chat. The choice stays: the hand-in after the runs is the
+--       same dungeons'.
+function DS.Pick(key, on)
+	if type(key) ~= "string" then return end
+	local chosen = DS.Choice.list()
+	for i = #chosen, 1, -1 do
+		if chosen[i] == key then table.remove(chosen, i) end
+	end
+	if on then chosen[#chosen + 1] = key end
+	refresh()
+end
+
+function DS.Picked()
+	local set = {}
+	for _, k in ipairs(DS.Choice.list()) do set[k] = true end
+	local out = {}
+	local Dg = D()
+	if not (Dg and Dg.Load and Dg.Load()) then return out end
+	for _, d in ipairs(list()) do
+		if set[d.key] then out[#out + 1] = d.key end
+	end
+	return out
+end
+
+function DS.ClearPicks()
+	local chosen = DS.Choice.list()
+	for i = #chosen, 1, -1 do chosen[i] = nil end
+	refresh()
+end
+
+function DS.PickUpAll()
+	local Dg = D()
+	local keys = DS.Picked()
+	if not (Dg and Dg.PickUpAll and #keys > 0) then return nil end
+	return openPlanned(Dg.PickUpAll, keys, function() return L["None of the chosen dungeons has a quest you can pick up now."] end)
+end
+
+function DS.HandInAll()
+	local Dg = D()
+	local keys = DS.Picked()
+	if not (Dg and Dg.HandInAll and #keys > 0) then return nil end
+	return openPlanned(Dg.HandInAll, keys, function() return L["None of the chosen dungeons' quests can be handed in yet."] end)
 end
 
 -- An attunement's guide (Dungeons.Attune), from the page's Attunement tab

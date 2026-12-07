@@ -22,6 +22,7 @@ pub mod memory;
 pub mod merge;
 pub mod pack;
 pub mod parity;
+pub mod questlog;
 pub mod rarescanner;
 pub mod recorded;
 pub mod spawns;
@@ -509,6 +510,11 @@ pub fn load_inputs(opts: &Options, log: &dyn Fn(&str)) -> Result<Inputs, String>
 		Err(e) => warnings.push(format!("Era client tables {ERA_BUILD}: {e}")),
 	}
 	cl.instances = Some(client::instance_facts(&tables, era_maps.as_deref()));
+	cl.quest_cache = questlog::load_quest_cache(&opts.sources_dir)?;
+	match &cl.quest_cache {
+		Some(qc) => log(&format!("{} quests in players' clients' quest caches (EG Link)", qc.len())),
+		None => warnings.push("EG Link's quest caches are not cached (forge data sources --only eglink): quest kinds and log zones from the web lists and QuestieDB alone".to_string()),
+	}
 	let guides = opts.root.join("guides");
 	let texts = guide_texts(&guides);
 	let lib = opts.root.join("data").join("codex");
@@ -662,6 +668,21 @@ fn sources_meta(inputs: &Inputs) -> V {
 				V::str("Blizzard Entertainment game data, facts only"),
 			));
 		}
+		if let Some(qc) = &cl.quest_cache {
+			out.push(source(
+				&format!("{} (quest log zones, sorts and types from players' clients' quest caches)", crate::players::EG_NAME),
+				V::from(format!("{} quests; {}", qc.len(), &crate::players::EG_COMMIT[..12])),
+				V::str(crate::players::EG_CREDIT),
+			));
+		}
+	}
+	let ns = inputs.learned.seen.keys().iter().filter(|k| k.parse::<i64>().is_ok()).count();
+	if ns > 0 {
+		out.push(source(
+			"Polestar Recorder sessions (data/recorded/seen.json): which quests established players were offered on Forever",
+			V::str(&format!("{ns} quests")),
+			V::str("Facts only (quest ids); counts of players, no player data"),
+		));
 	}
 	V::from(out)
 }
