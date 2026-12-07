@@ -714,6 +714,23 @@ and the navigation's own state run on, so Polestar comes back on the step the
 player reached; nothing it would have shown meanwhile is kept for later (no
 toast, alert, sound or ping waits).
 
+What only serves what Polestar shows waits while it is hidden (#4841). The
+engine follows the quest log (steps done, arrivals, the next step) but ranks
+no candidate goal again: a zone change, a landing or a level-up while hidden
+re-picks nothing in any tab (`Own.onContextEvent`, as on a taxi; a goal never
+ranked still ranks the first time, with the arrow kept the arrow's own goal
+ranks as before, and walking into another area of the waypoint's gathering
+goal ranks that goal alone, `Own.areaTick`), and the class trainer on the
+route keeps its last answer.
+With the arrow hidden too and no other addon following the target
+(`Nav.Idle()`: `ArrowHidden()` and not `Nav.Followed()`), the walking router
+starts no search: the travel planner's measures, the arrow's walk, the later
+walks and their shapes are owed, as in combat (`Nav/Walk.lua`), and the route
+is planned on its straight estimates. Showing Polestar ranks every tab once
+from where the player is then (`Own.onHidden`, before Nav hears
+`POLESTAR_HIDDEN`), so the owed measure is the new pick's; keeping the arrow
+while hidden ranks the arrow's goal and measures its way at once.
+
 How each surface hides:
 
 - Frames on the screen: every Polestar frame that would hang off `UIParent`

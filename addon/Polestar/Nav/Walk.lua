@@ -1376,7 +1376,8 @@ end
 -- mountain over the city.
 local function ask(P, pc, px, py, flat, terminal)
 	wanted, Walk.failHold = true, nil
-	if inCombat() then return end -- after combat, on the next sample
+	-- After combat, or once Polestar shows its way again (Nav.Idle), on the next sample.
+	if inCombat() or Nav.Idle() then return end
 	-- Carried (Transit.Carried: the skycutter to Dalaran): no walk from a point the ride leaves at once; on the
 	-- first sample after it.
 	local X = ns.Transit
@@ -1578,7 +1579,7 @@ end
 -- engine, the continent's maps not searchable, in combat).
 function Walk.Probe(pc, px, py, gx, gy, gz, callback, place, originZ)
 	local P = engine()
-	if not (P and pc and canSearch(P, pc)) or inCombat() then return nil end
+	if not (P and pc and canSearch(P, pc)) or inCombat() or Nav.Idle() then return nil end
 	local ghost = Nav.travel and Nav.travel.IsGhost and Nav.travel.IsGhost() or false
 	local o = opts(ghost, pc, px, py, gx, gy)
 	local sz, tracked = originZ, false
@@ -1930,7 +1931,7 @@ end
 -- actual stance. Never keep retrying because a player is standing still.
 function Walk.RefineTerminal(c,px,py,x,y,z)
 	if not isGoal(c,x,y) or gz~=z or token or wanted or failed or city.note or city.dropped
-		or ptsX.absoluteDry or inCombat() or (px-x)^2+(py-y)^2>20^2 then return end
+		or ptsX.absoluteDry or inCombat() or Nav.Idle() or (px-x)^2+(py-y)^2>20^2 then return end
 	if city.refineX and (px-city.refineX)^2+(py-city.refineY)^2<=4^2 then return end
 	local P=engine()
 	if not P or not P.FinalDrySight or not canSearch(P,c) or (ns.Transit and ns.Transit.Carried and ns.Transit.Carried()) then return end
@@ -2379,15 +2380,16 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 			break
 		end
 	end
-	-- In a fight, or while the targets have not held still since one cut a measure short (Walk.measureQuiet): owed,
-	-- the plan keeps its estimates until it starts (Walk.MeasureOwed).
+	-- In a fight, while Polestar is hidden with nothing of its way shown (Nav.Idle, #4841), or while the targets
+	-- have not held still since one cut a measure short (Walk.measureQuiet): owed, the plan keeps its estimates until
+	-- it starts (Walk.MeasureOwed).
 	-- While the targets settle the route is held as for a measure being taken (Travel.Waiting), its hold carried on
 	-- by the measure once taken.
 	local quiet = (Walk.quietUntil or 0) - GetTime()
-	if inCombat() or quiet > 0 then
+	if inCombat() or Nav.Idle() or quiet > 0 then
 		local was = measureOwed
 		measureOwed = { c = c, x = x, y = y, water = water, goalZ = goalZ, places = places }
-		if inCombat() then return false end
+		if inCombat() or Nav.Idle() then return false end
 		measureOwed.quiet = true
 		if was and was.quiet and was.c == c and was.x == x and was.y == y and was.goalZ == goalZ then
 			measureOwed.heldAt, measureOwed.gaveUp = was.heldAt, was.gaveUp
@@ -2662,7 +2664,7 @@ pumpLegs = function()
 		return
 	end
 	-- After the plan settles and the arrow's own search (its answer pumps again).
-	if measuring or token or wanted or inCombat() or arrowPending(legs, ci) then
+	if measuring or token or wanted or inCombat() or Nav.Idle() or arrowPending(legs, ci) then
 		legsWanted = true
 		return
 	end
@@ -2716,6 +2718,11 @@ pumpShapes = function()
 		nextLeg, nextKey, nextAt, whole = oneLeg, oneKey, oneAt, true
 	end
 	if not nextLeg then return end
+	-- Polestar hidden with nothing of its way shown (Nav.Idle): owed until it shows again (Walk:Refresh).
+	if Nav.Idle() then
+		shapesOwed = true
+		return
+	end
 	local mine, from, to = {}, nextLeg.from, nextLeg.to
 	local z = (nextAt == #legs and targetZ(to.c, to.wx, to.wy)) or to.z
 	shapeToken, shapeKey = mine, nextKey
@@ -3368,7 +3375,7 @@ end)
 -- for the target as it is now, if it is still the one owed.
 function Walk.MeasureOwed()
 	local o = measureOwed
-	if not o or inCombat() or not engine() then return end
+	if not o or inCombat() or Nav.Idle() or not engine() then return end
 	local left = (Walk.quietUntil or 0) - GetTime()
 	if left > 0 then return ns.After(left, Walk.MeasureOwed) end
 	measureOwed = nil
