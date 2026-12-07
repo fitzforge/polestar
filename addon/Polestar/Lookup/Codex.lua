@@ -345,11 +345,14 @@ local function decodeItem(group, id, s)
 end
 
 -- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
--- [;v<quest>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
+-- [;v<quest>][;c<count>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
 -- s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
--- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants).
+-- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants); c: how many spawn points it has
+-- (#5242: Lookup prices a drop from few spawns by their respawn).
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local spawnCount
+	if n >= 8 and sub(t[n], 1, 1) == "c" then spawnCount, n = tonumber(sub(t[n], 2)), n - 1 end
 	local vendorAfter
 	if n >= 8 and sub(t[n], 1, 1) == "v" then vendorAfter, n = tonumber(sub(t[n], 2)), n - 1 end
 	local title
@@ -372,6 +375,7 @@ local function decodeNpc(group, id, s)
 		ghostOnly = find(flags, "g", 1, true) ~= nil or nil,
 		rareSpawn = find(flags, "s", 1, true) ~= nil or nil,
 		vendorAfter = vendorAfter,
+		spawnCount = spawnCount,
 		instance = unesc(t[5]),
 		roles = roles,
 		subName = title,

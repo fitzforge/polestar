@@ -191,6 +191,16 @@ pub fn spawns_of(by_map: &V, zones: &V, frames: &V, exact: bool) -> Vec<Spawn> {
 	out
 }
 
+/// How many spawn points an entity has on the maps `zones` keeps (Undef: all), the reference data's `pts` and
+/// `more` alike: how many of it stand in the world, which the capped places of `spawns_of` no longer tell.
+pub fn spawn_count(by_map: &V, zones: &V) -> usize {
+	super::util::oentries(by_map)
+		.into_iter()
+		.filter(|(map, _)| !zones.is_object() || zones.get(map).truthy())
+		.map(|(_, s)| s.get("pts").items().len() + s.get("more").items().len())
+		.sum()
+}
+
 /// Spawns back from a record's `spawns` value.
 pub fn spawns_from(v: &V) -> Vec<Spawn> {
 	v.items().iter().map(|s| Spawn { map: s.get("map").num(), x: s.get("x").num(), y: s.get("y").num(), era: s.get("f").as_str() == Some("e") }).collect()
@@ -209,5 +219,16 @@ mod tests {
 		let by_map = forge_guide::js::parse_json(RIPTEAR).unwrap();
 		let spots: Vec<(f64, f64)> = spawns_of(&by_map, &V::Undef, &V::Undef, false).iter().map(|s| (s.x, s.y)).collect();
 		assert_eq!(spots, vec![(82.5, 44.8), (82.8, 40.8), (84.5, 48.7), (85.5, 44.2)]);
+	}
+
+	// #5242: the places are capped (four for Riptear's 24 points); the count is every point, `more` too, on the maps
+	// kept.
+	#[test]
+	fn the_spawn_count_is_every_point_on_the_maps_kept_5242() {
+		let by_map = forge_guide::js::parse_json(RIPTEAR).unwrap();
+		assert_eq!(spawn_count(&by_map, &V::Undef), 24);
+		let two = forge_guide::js::parse_json(r#"{"1417":{"pts":[[1,1],[2,2]],"more":[[3,3]]},"1425":{"pts":[[4,4]]}}"#).unwrap();
+		assert_eq!(spawn_count(&two, &V::Undef), 4);
+		assert_eq!(spawn_count(&two, &forge_guide::js::parse_json(r#"{"1417":true}"#).unwrap()), 3);
 	}
 }

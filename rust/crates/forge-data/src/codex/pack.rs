@@ -362,6 +362,10 @@ fn encode_npc(rec: &V) -> Result<String, String> {
 	if rec.get("vendorAfter").num() > 0.0 {
 		parts.push(format!("v{}", num(&rec.get("vendorAfter"))?));
 	}
+	// How many spawn points it has (#5242): c<count>, after v.
+	if rec.get("spawnCount").num() > 0.0 {
+		parts.push(format!("c{}", num(&rec.get("spawnCount"))?));
+	}
 	Ok(parts.join(";"))
 }
 
