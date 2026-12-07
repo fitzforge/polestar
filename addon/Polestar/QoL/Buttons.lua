@@ -2072,10 +2072,22 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	end
 	-- The step's own mobs. Only they (and the aimed row's) decide whether
 	-- its NPCs are named: an Along the way kill or collect does not (#4884).
+	-- Not the mobs of a quest whose accept in this step is still open: they
+	-- give nothing yet, and the giver the arrow leads to is named instead
+	-- (#5222: at Muigin, the button named the Bloodpetal mobs before Muigin
+	-- and Larion was taken).
+	local toTake
+	for g = 1, own do
+		local gv = goals[g]
+		if gv.t == "accept" and gv.quest and QoL.Open(gv) then
+			toTake = toTake or {}
+			toTake[gv.quest] = true
+		end
+	end
 	for g = 1, own do
 		local gv = goals[g]
 		local rg = raws and raws[g] or gv
-		if QoL.Open(gv) and mobGoal(gv, rg) then
+		if QoL.Open(gv) and mobGoal(gv, rg) and not (toTake and gv.quest and toTake[gv.quest]) then
 			newGoal(gv.t, stepIndex, g)
 			addGoalNames(gv, rg, qdb)
 			named = named or #goalNames[goalCount] > 0

@@ -284,11 +284,16 @@ end
 -- a known spawn is, unless that source rarely gives it (under INSIDE_CHANCE
 -- percent: Razorgore's 1.5% Nexus Crystal is no errand) -> point, its name
 -- (an inside source only), the best source's spawns (a placed source only),
--- the best placed source's NPC record (a drop only).
-local function itemSpot(itemId, from, inside, direct)
+-- the best placed source's NPC record (a drop only). The best placed source
+-- is the one whose spawns give the most of the `need` items still wanted: its
+-- chance times as many of its spawns as items are wanted (#5229: ten Rage Scar
+-- Yeti Hides come from the eight yetis of the Rage Scar cave at 26%, not from
+-- the one Lurking Feral Scar at 37%; one item still goes to the best chance).
+local function itemSpot(itemId, from, inside, direct, need)
 	local C = Codex()
 	local item = C.Item(itemId)
 	if not item then return nil end
+	need = math.max(1, tonumber(need) or 1)
 	-- best[1]: the best placed source that needs no group; best[2]: the best of all.
 	local best, placed, placedChance, placedName = {}, nil, nil, nil
 	for _, src in ipairs(item.sources or {}) do
@@ -300,8 +305,9 @@ local function itemSpot(itemId, from, inside, direct)
 		end
 		local chance = src.chance or 0
 		if rec and rec.spawns and #rec.spawns > 0 then
+			local yield = chance * math.min(#rec.spawns, need)
 			for i = soloSource(kind, rec, src.chance) and 1 or 2, 2 do
-				if not best[i] or chance > best[i].chance then best[i] = { rec = rec, kind = kind, chance = chance } end
+				if not best[i] or yield > best[i].yield then best[i] = { rec = rec, kind = kind, yield = yield } end
 			end
 		elseif kind and inside and not best[2] and (src.chance == nil or chance >= INSIDE_CHANCE) and (not placed or chance > placedChance) then
 			local p = inside(kind, id)
@@ -818,7 +824,7 @@ local function questStep(q, from, isTarget, opts)
 			end
 		elseif o.type == "item" and o.id then
 			local name = (C.Name("item", o.id)) or o.text or itemName(o.id)
-			local s, source, spawns, dropper = itemSpot(o.id, here, inside, direct)
+			local s, source, spawns, dropper = itemSpot(o.id, here, inside, direct, count)
 			if source then mark(s, name) end
 			-- Made from an item the quest needs (the Codex's madeFrom), with no
 			-- place of its own: where that one comes from, so the arrow leaves
@@ -826,7 +832,7 @@ local function questStep(q, from, isTarget, opts)
 			-- of Hakkar from inside the Sunken Temple).
 			for _, from in ipairs(not s and not (o.map and o.x and o.y) and o.madeFrom or {}) do
 				local fromName = (C.Name("item", from)) or itemName(from)
-				s, source, spawns, dropper = itemSpot(from, here, inside, direct)
+				s, source, spawns, dropper = itemSpot(from, here, inside, direct, count)
 				if source then mark(s, fromName) end
 				if s then break end
 			end
