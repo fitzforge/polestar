@@ -1856,15 +1856,19 @@ end
 -- one (`node`, among the nodes Nav/Travel.lua records from the flight map in
 -- CharState().flags.taxi), else by name: taxi node names read "Stormwind,
 -- Elwynn"; guides say "Stormwind". Also a `taxi` predicate's (its `name`).
+-- Imported guides shorten the town to its first words ("Chillwind" for
+-- "Chillwind Camp, Western Plaguelands"): those match too.
 function Own.fpKnown(goal)
 	if goal.node then
 		local taxi = ns.CharState().flags.taxi
 		return type(taxi) == "table" and taxi[goal.node] == true
 	end
 	local want = (goal.location or goal.name):lower()
+	local words = want .. " "
 	for name in pairs(fpTable()) do
 		local n = name:lower()
-		if n == want or n:match("^([^,]+)") == want then return true end
+		local town = n:match("^([^,]+)") or n
+		if n == want or town == want or town:sub(1, #words) == words then return true end
 	end
 	return false
 end

@@ -187,7 +187,7 @@ return {
 	-- {npc:10926} Pamela Redpath
 	["{npc:10926}'s doll"] = "{npc:10926}s Puppe",
 	-- {area:2262} Darrowshire
-	["The three doll pieces are in the ruined houses of {area:2262}. Picking one up can call out ghosts."] = "",
+	["The three doll pieces are in the ruined houses of {area:2262}. Picking one up can call out ghosts."] = "Die drei Teile der Puppe liegen in den zerstörten Häusern von {area:2262}. Beim Aufheben können Geister erscheinen.",
 	-- {item:12886} Pamela's Doll's Head
 	["{item:12886}; inside"] = "{item:12886}; drinnen",
 	-- {item:12888} Pamela's Doll's Right Side
@@ -393,7 +393,7 @@ return {
 	-- {area:2277} Plaguewood
 	["{area:2277}: kill these as you meet them"] = "{area:2277}: Töte sie, wenn du ihnen begegnest",
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
-	["The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous."] = "",
+	["The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous."] = "Die Rasenden Seuchenhunde sind Stufe 57-58, deshalb ist es gefährlich, mehr als einen zu ziehen.",
 
 	-- Step 73: Augustus the Touched
 	-- {npc:12384} Augustus the Touched · {area:2627} Terrordale · {npc:11140} Egan · {npc:16184} Nerubian Overseer · {area:2626} Terrorweb Tunnel

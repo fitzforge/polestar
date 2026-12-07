@@ -59,7 +59,7 @@ return {
 	-- Step 10: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
 	["Get 69 {item:10940} · Disenchant: Professions tab (K by default)"] = "Besorge 69 {item:10940} · Entzauberung: Berufe-Reiter (Standard: K)",
-	["For the crafts to 109."] = "",
+	["For the crafts to 109."] = "Für die Herstellungen bis 109.",
 
 	-- Step 11: Train Journeyman Enchanting
 	-- {skill:333} Enchanting
