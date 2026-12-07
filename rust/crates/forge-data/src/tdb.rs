@@ -12,7 +12,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 
 use crate::jsv::{arr, math_round, nums};
 
-pub const SCHEMA: f64 = 14.0;
+pub const SCHEMA: f64 = 15.0;
 pub const SNIFFED: i64 = 70000;
 const REPO_URL: &str = "https://github.com/advocaite/TrinityCore/tree/forever";
 const SPAWN_MAPS: &str = "0,1,2991,2997";
@@ -716,6 +716,7 @@ pub fn extract(file: &Path) -> Result<V, String> {
 	for (c, spells) in &any_list {
 		pa.set(&c.to_string(), nums(&spells.iter().map(|&s| s as f64).collect::<Vec<_>>()));
 	}
+	let paths = walks(&db)?;
 
 	let out = Obj::new();
 	out.set("schema", SCHEMA);
@@ -747,6 +748,42 @@ pub fn extract(file: &Path) -> Result<V, String> {
 	out.set("professionTrainers", pt);
 	out.set("professionTrainerSkill", pg);
 	out.set("professionTrainersAny", pa);
+	out.set("paths", paths);
+	Ok(V::Obj(out))
+}
+
+/// Creatures' waypoint paths -> { entry: [[map, closed, x, y, x, y...]...] } (patrols.rs `Walk`): every
+/// spawn on the open-world maps that walks a path (`MovementType` 2), the spawn's own path
+/// (`creature_addon`) else its creature's (`creature_template_addon`), `waypoint_path_node` in node
+/// order; `closed` 0 for a path walked back from its end (`waypoint_path.Flags` 1). A database
+/// without the waypoint tables gives none.
+fn walks(db: &rusqlite::Connection) -> Result<V, String> {
+	let has = |t: &str| db.query_row("select count(*) from sqlite_master where type = 'table' and name = ?", [t], |r| r.get::<_, i64>(0)).unwrap_or(0) > 0;
+	if !["waypoint_path", "waypoint_path_node", "creature_addon", "creature_template_addon"].iter().all(|t| has(*t)) {
+		return Ok(V::obj());
+	}
+	let err = |e: rusqlite::Error| e.to_string();
+	let mut nodes: FxHashMap<i64, Vec<(f64, f64)>> = FxHashMap::default();
+	let mut st = db.prepare("select PathId, PositionX, PositionY from waypoint_path_node order by PathId, NodeId").map_err(err)?;
+	let mut rows = st.query([]).map_err(err)?;
+	while let Some(r) = rows.next().map_err(err)? {
+		nodes.entry(r.get(0).map_err(err)?).or_default().push((r.get(1).map_err(err)?, r.get(2).map_err(err)?));
+	}
+	let back: FxHashSet<i64> = all(db, "select PathId from waypoint_path where Flags & 1", &[])?.iter().map(|r| r.i("PathId")).collect();
+	let sql = format!(
+		"select c.id e, c.map m, coalesce(nullif(a.PathId, 0), t.PathId) p from creature c left join creature_addon a on a.guid = c.guid \
+		 left join creature_template_addon t on t.entry = c.id where c.MovementType = 2 and c.map in ({SPAWN_MAPS}) order by c.id, c.guid"
+	);
+	let mut by: IndexMap<i64, Vec<crate::patrols::Walk>> = IndexMap::new();
+	for r in all(db, &sql, &[])? {
+		let Some(pts) = nodes.get(&r.i("p")).filter(|p| p.len() >= 2) else { continue };
+		let w = crate::patrols::Walk { c: r.n0("m"), closed: !back.contains(&r.i("p")), pts: pts.clone() };
+		crate::patrols::push_unique(by.entry(r.i("e")).or_default(), w);
+	}
+	let out = Obj::new();
+	for (e, ws) in by {
+		out.set(&e.to_string(), arr(ws.iter().map(|w| w.to_v()).collect()));
+	}
 	Ok(V::Obj(out))
 }
 
@@ -779,9 +816,9 @@ pub fn load(sources: &Path, db_file: &Path, log: &dyn Fn(&str)) -> Result<Option
 
 pub fn source_v() -> Obj {
 	let o = Obj::new();
-	o.set("name", "Forever TrinityCore world database (sniffed spawns, quest objectives, timers, loot, class and profession trainers)");
+	o.set("name", "Forever TrinityCore world database (sniffed spawns, quest objectives, timers, loot, class and profession trainers, creature waypoint paths)");
 	o.set("url", REPO_URL);
-	o.set("license", "GPL-2.0; used as facts: objective counts, quest time limits and next quests, sniffed spawn positions (gathering nodes too), sniffed drop rates, class trainer lists and costs, profession trainers' learn ranks and costs");
+	o.set("license", "GPL-2.0; used as facts: objective counts, quest time limits and next quests, sniffed spawn positions (gathering nodes too), sniffed drop rates, class trainer lists and costs, profession trainers' learn ranks and costs, creature waypoint paths (the line a named mob walks, drawn only where players' recordings show it there)");
 	o.set("copyright", "TrinityCore (https://www.trinitycore.org) and the advocaite/TrinityCore `forever` branch");
 	o
 }

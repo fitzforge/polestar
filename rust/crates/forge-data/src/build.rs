@@ -123,13 +123,9 @@ pub fn tdb_db_default(root: &Path) -> PathBuf {
 }
 
 fn tdb_source(revision: String) -> V {
-	obj_of(vec![
-		("name", s("Forever TrinityCore world database (sniffed spawns, quest objectives, timers, loot, class and profession trainers)")),
-		("url", s("https://github.com/advocaite/TrinityCore/tree/forever")),
-		("license", s("GPL-2.0; used as facts: objective counts, quest time limits and next quests, sniffed spawn positions (gathering nodes too), sniffed drop rates, class trainer lists and costs, profession trainers' learn ranks and costs")),
-		("copyright", s("TrinityCore (https://www.trinitycore.org) and the advocaite/TrinityCore `forever` branch")),
-		("revision", V::from(revision)),
-	])
+	let o = crate::tdb::source_v();
+	o.set("revision", V::from(revision));
+	V::Obj(o)
 }
 
 /// The vendors of the mounts a character can ride at `level` (Item ClassID 15 / SubclassID 5,
@@ -242,7 +238,7 @@ pub struct Output {
 	pub corrections: Vec<crate::corrections::Entry>,
 }
 
-const QUESTIE_LICENSE: &str = "No license file in Questie/Questie or Questie/QuestieDB; CurseForge lists GPL-3.0, and the maintainers ask that it be treated as all rights reserved (https://github.com/Questie/Questie/issues/4447). Read from the local install; facts only (quest, NPC, object and item facts, no code or text) ship in Polestar's packs, credited here, and come out if the maintainers ask (data build --no-questie).";
+const QUESTIE_LICENSE: &str = "No license file in Questie/Questie or Questie/QuestieDB; CurseForge lists GPL-3.0, and the maintainers ask that it be treated as all rights reserved (https://github.com/Questie/Questie/issues/4447). Read from the local install; facts only (quest, NPC, object and item facts, NPCs' waypoint paths among them; no code or text) ship in Polestar's packs, credited here, and come out if the maintainers ask (data build --no-questie).";
 
 /// Id-keyed table, one entry per line.
 pub fn serialize_table(o: &Obj) -> String {
@@ -470,6 +466,8 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Output, String> {
 	};
 
 	let mut qstats = None;
+	// QuestieDB's npc waypoint paths in world yards (patrols.json).
+	let mut questie_walks: rustc_hash::FxHashMap<i64, Vec<crate::patrols::Walk>> = Default::default();
 	let mut quest_counts = None;
 	if let Some(q) = &qz {
 		match crate::cmangos::load_quest_counts(&o.sources) {
@@ -516,6 +514,17 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Output, String> {
 			item_rules: true,
 		};
 		qstats = Some(apply_questie(&crate::merge::Tables { quests: &norm.quests, npcs: &norm.npcs, objects: &norm.objects, items: &norm.items }, q, &ctx));
+		let to_map = |area: f64| area_to_ui_map(area).map(|m| (m, if live(m) { "l" } else { "e" }));
+		let place = |m: i64, f: &str, x: f64, y: f64| to_world(m, f, x, y).map(|w| (w.c, w.wx, w.wy));
+		for (id, rec) in &q.npcs {
+			let w = rec.get("waypoints");
+			if w.truthy() {
+				let walks = crate::patrols::questie_walks(&w, &to_map, &place);
+				if !walks.is_empty() {
+					questie_walks.insert(*id, walks);
+				}
+			}
+		}
 	}
 
 	lap("questie merge");
@@ -775,6 +784,13 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Output, String> {
 		Ok(m) => Some(m),
 		Err(e) => {
 			warnings.push(format!("CMaNGOS classic-db creature walks unavailable ({e}); moves.json not written, so walking NPCs get no walk area"));
+			None
+		}
+	};
+	let cm_paths = match crate::cmangos::load_paths(&o.sources) {
+		Ok(p) => Some(p),
+		Err(e) => {
+			warnings.push(format!("CMaNGOS classic-db creature paths unavailable ({e}); patrols.json takes none from it"));
 			None
 		}
 	};
@@ -1067,6 +1083,41 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Output, String> {
 	if moves.is_some() {
 		sources.push(crate::cmangos::moves_source());
 	}
+	// The patrol lines' sources (patrols.json, the Codex's NPC paths).
+	let walks_of =
+		|v: Option<V>| move |id: i64| -> Vec<crate::patrols::Walk> { v.as_ref().map(|v| v.get(&id.to_string()).items().iter().filter_map(crate::patrols::Walk::of).collect()).unwrap_or_default() };
+	let tdb_walks = walks_of(tdb.as_ref().map(|t| t.get("paths")));
+	let cm_walks = walks_of(cm_paths.as_ref().map(|p| p.get("walks")));
+	let cm_escorts = walks_of(cm_paths.as_ref().map(|p| p.get("escorts")));
+	let qz_walks = |id: i64| questie_walks.get(&id).cloned().unwrap_or_default();
+	let places = |spawns: &V| -> Vec<(f64, f64, f64)> {
+		let mut out = Vec::new();
+		for (map, sp) in spawns.entries() {
+			let Ok(m) = map.parse::<i64>() else { continue };
+			let Some(fr) = frame_of(m, &sp.get("f").to_js_string()) else { continue };
+			for p in sp.get("pts").items().into_iter().chain(sp.get("more").items()) {
+				out.push((fr.c, fr.top + ((fr.bottom - fr.top) * p.num_at(1)) / 100.0, fr.left + ((fr.right - fr.left) * p.num_at(0)) / 100.0));
+			}
+		}
+		out
+	};
+	let srcs: [(&str, &dyn Fn(i64) -> Vec<crate::patrols::Walk>); 4] = [("tdb", &tdb_walks), ("questie", &qz_walks), ("cmangos", &cm_walks), ("escort", &cm_escorts)];
+	let patrols = crate::patrols::gather(&norm.npcs, &places, &srcs);
+	let patrol_count = |src: &str| patrols.entries().iter().filter(|(_, e)| e.get(src).truthy()).count();
+	if patrol_count("cmangos") + patrol_count("escort") > 0 {
+		sources.push(crate::cmangos::paths_source());
+	}
+	if patrol_count("tdb") > 0 {
+		tdb_used = true;
+	}
+	log(&format!(
+		"patrols: {} NPCs with paths (TDB {}, QuestieDB {}, CMaNGOS {}, escort routes {})",
+		patrols.len(),
+		patrol_count("tdb"),
+		patrol_count("questie"),
+		patrol_count("cmangos"),
+		patrol_count("escort")
+	));
 	if qstats.as_ref().is_some_and(|q| q.objective_counts_from_classic_db > 0) {
 		sources.push(crate::cmangos::counts_source());
 	}
@@ -1108,6 +1159,11 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Output, String> {
 	}
 	if let Some(m) = &moves {
 		files.push(("moves".into(), m.clone()));
+	}
+	if let V::Obj(p) = &patrols {
+		if !p.is_empty() {
+			files.push(("patrols".into(), serialize_table(p)));
+		}
 	}
 	if let Some(t) = &training_doc {
 		files.push(("training".into(), pretty(t)));

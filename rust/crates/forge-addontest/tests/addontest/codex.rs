@@ -737,6 +737,7 @@ fn inputs(s: Synth) -> Inputs {
 			instances: V::obj(),
 			spawnz: v(&f["spawnz"]),
 			dungeons: v(&f["dungeons"]),
+			patrols: V::Null,
 		},
 		atlasloot: s.atlasloot.as_ref().map(v),
 		rarescanner: s.rarescanner.as_ref().map(v),
