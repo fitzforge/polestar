@@ -412,6 +412,57 @@ local function push(t, id, o)
 	list[#list + 1] = o
 end
 
+-- An item objective's droppers and the objects that give it.
+local function indexItem(o)
+	push(index.item, o.id, o)
+	local r = Q.ItemRecord(o.id)
+	if not r then return end
+	local nd = r[2] or 0
+	for k = 1, nd do push(index.npc, r[1 + 2 * k], o) end
+	local j = 3 + 2 * nd
+	for k = 1, (r[j] or 0) do
+		local obj = r[j + 2 * k - 1]
+		push(index.object, obj, o)
+		-- Matched against the object tooltip's name: the client's language.
+		-- A record can have no name (QuestieDB lacks some): nothing to match.
+		local name = Q.EntityName(-obj)
+		if name then push(index.objectName, name, o) end
+	end
+end
+
+-- The items Polestar's current guide step still collects for a quest in the
+-- log that works with them without asking for them (no objective counts them:
+-- the step's `collect` names no quest, QuestDB.UsesOnly). Grim Message's only
+-- objective is placing the pike; the twenty Witherbark Skulls it takes are the
+-- step's, so their trolls had no nameplate icon or tooltip line (#4386; the
+-- spawn markers read the same, Maps/MobMarkers.lua stepUses). Each is an item
+-- objective of that quest for the indexes, counted as the step counts it, until
+-- the collect is done or skipped. -> { o, ... } and a key that changes with them.
+local stepUsed, stepUsedKey = {}, ""
+local function readStepUses()
+	for i = #stepUsed, 1, -1 do stepUsed[i] = nil end
+	local E = ns.Engine
+	local s = E and E.GetStepIndex and E.GetStepIndex()
+	local view = s and next(entries) and E.GetStepView(s, true)
+	if not view then return "" end
+	local key = ""
+	for _, g in ipairs(view.goals or {}) do
+		if g.t == "collect" and g.item and not g.quest and g.status ~= "done" and g.status ~= "skipped" and g.status ~= "na" then
+			for q, e in pairs(entries) do
+				if Q.UsesOnly(q, g.item) then
+					local p = g.progress
+					local cur, max = p and p.cur or 0, p and p.max or 1
+					stepUsed[#stepUsed + 1] = { q = q, entry = e, kind = KIND_ITEM, id = g.item, count = max,
+						name = entityName(KIND_ITEM, g.item), cur = cur, max = max, done = false, used = true }
+					key = key .. q .. ":" .. g.item .. ":" .. cur .. "/" .. max .. ";"
+					break
+				end
+			end
+		end
+	end
+	return key
+end
+
 local function rebuildIndex()
 	for _, t in pairs(index) do
 		for k in pairs(t) do t[k] = nil end
@@ -433,25 +484,23 @@ local function rebuildIndex()
 				push(index.object, o.id, o)
 				if o.name then push(index.objectName, o.name, o) end
 			elseif o.kind == KIND_ITEM then
-				push(index.item, o.id, o)
-				local r = Q.ItemRecord(o.id)
-				if r then
-					local nd = r[2] or 0
-					for k = 1, nd do push(index.npc, r[1 + 2 * k], o) end
-					local j = 3 + 2 * nd
-					for k = 1, (r[j] or 0) do
-						local obj = r[j + 2 * k - 1]
-						push(index.object, obj, o)
-						-- Matched against the object tooltip's name: the client's language.
-						-- A record can have no name (QuestieDB lacks some): nothing to match.
-						local name = Q.EntityName(-obj)
-						if name then push(index.objectName, name, o) end
-					end
-				end
+				indexItem(o)
 			end
 		end
 	end
+	stepUsedKey = readStepUses()
+	for i = 1, #stepUsed do indexItem(stepUsed[i]) end
 end
+
+-- The guide's step moved or its counts changed: what it collects for the log's
+-- quests is read again, and tooltips and nameplates with it.
+local function stepMoved()
+	if not running or not Q.IsLoaded() then return end
+	if readStepUses() == stepUsedKey then return end
+	rebuildIndex()
+	ns.Fire("QUESTDB_UPDATED")
+end
+for _, msg in ipairs({ "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED" }) do ns.On(msg, stepMoved) end
 
 -- Objectives (in the log) an NPC / item / object is for; nil when none.
 function Q.ObjectivesForNpc(id) return id and index.npc[id] or nil end

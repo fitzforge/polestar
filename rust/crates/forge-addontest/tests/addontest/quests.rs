@@ -1358,6 +1358,42 @@ emit(Q.NameplateIcons())
 	assert_eq!(out[2], json!({}), "empty");
 }
 
+// #4386 (gidi_, Grim Message): the quest's only objective is placing the pike; the twenty Witherbark Skulls it takes
+// are an item it uses, collected on the guide step's own `collect` (no quest), so the trolls had no nameplate icon.
+// While the step still collects an item a quest in the log uses without asking for it, the mobs that drop it are
+// marked for that quest, counted as the step counts them, until the collect is done.
+#[test]
+fn nameplate_icons_mark_the_droppers_of_an_item_the_step_collects_for_a_quest_that_uses_it_4386() {
+	let data = data_with(|raw| {
+		raw.get_mut("quests.json").unwrap()["95302"] = json!({ "id": 95302, "title": "Grim Note", "level": 5, "start": { "npc": [197], "object": [], "item": [] }, "end": { "npc": [197], "object": [] },
+			"pre": [], "excl": [], "requiredItems": [750], "objectives": [{ "type": "event", "count": 1, "text": "Place the note" }] });
+	});
+	let db = build_db(data.path());
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/grim", pack = "test", title = "Grim", minLevel = 1, maxLevel = 6,
+	steps = { { title = "Wolves", goals = { { t = "collect", item = 750, count = 5, itemName = "Tough Wolf Meat" }, { t = "complete", quest = 95302, title = "Grim Note" } } } } })
+w.accept(95302, { { text = "Place the note", type = "event", required = 1 } })
+Polestar.Engine.SetGuide("test/grim")
+stub.advance(0.3)
+sq.addPlate("nameplate1", 299)
+sq.addPlate("nameplate2", 6)
+emit(Q.NameplateIcons())
+emit(sq.hoverUnit(299))
+w.addItem(750, 5)
+stub.advance(0.6)
+emit(Q.NameplateIcons())
+"#,
+		"w.complete({ 783 }); w.titles[95302] = \"Grim Note\"",
+	);
+	assert_eq!(out[0], json!(["nameplate1"]), "the Young Wolf drops the meat; the Kobold Vermin does not");
+	assert!(out[1].to_string().contains("Tough Wolf Meat 0/5"), "its tooltip names the item and the step's count: {}", out[1]);
+	assert_eq!(out[2], json!({}), "no mark once the step has them all");
+}
+
 #[test]
 fn nameplate_icons_do_not_show_a_progress_count_the_client_shows_it_in_the_nameplate_name() {
 	let db = fixture();
