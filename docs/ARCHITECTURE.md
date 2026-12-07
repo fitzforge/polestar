@@ -9925,10 +9925,14 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   them moved (never per kill count), and at once on a pin, a leave-out or a
   `free.*` setting. It builds the guide again; a build that holds what the
   guide in the tab holds (the same quests in the same order, the same lines) is
-  left there, and any other takes the tab in place (`Engine.ReloadTab`: one
-  evaluation, the tab where it was and active as it was), as Lookup's
+  left there, and any other takes the tab in place the next frame
+  (`Engine.ReloadTab`: one evaluation, the tab where it was and active as it
+  was; the plan's travel estimates and the reload never share a frame, a
+  later plan in the same frame replacing the one waiting), as Lookup's
   generated guides reopen: placed from the quest log, the first open quest
-  live. On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
+  live. Its guide says `followsLog`: no quest of the log is off its route
+  (`RoutePlan.OffRoute` is empty at once; working out every guide's chain
+  anew after each plan was most of a plan's cost, #b41c680e's perf log). On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
   choice (a pin, a setting): a plan measures every walk from where the player
   is, and mid-air that is the flight path (#b41c680e: a zone change at the
   border put a quest by the path first and kept it after landing). The plan
