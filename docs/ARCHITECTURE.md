@@ -9382,8 +9382,9 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   names the guide it goes back to beside it ("Takes you back to <guide>", or
   "Leaves you with no guide open: pick one under Guides."), never on the
   button.
-- **Zone hints** (`free.hints`). With no quest placed, or the first more than
-  300 s away, the first step is "Quests for your level": a `goto` to the hub of
+- **Zone hints** (`free.hints`). While no quest in the log has a place to lead
+  to (an empty log, or none placed), and below the level cap, the first step
+  is "Quests for your level": a `goto` to the hub of
   the zone with the most quests for the trip (its count over 1 + the straight
   walk's minutes / 5, zones on the player's continent first) the character can
   take now (side, race, class,
