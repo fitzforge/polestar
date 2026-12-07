@@ -22,6 +22,7 @@ ns.RegisterDefaults("ui", {
 	growUp = false, -- pin the guide window by its bottom edge, so it grows upward
 	barsBottom = false, -- with growUp: tabs and navigator at the bottom, by the pinned edge
 	compact = false,
+	compactParty = false, -- compact mode: the party line always shows (off: only while the group holds the step)
 	style = "standard", -- "standard" | "transparent"
 	backing = "soft", -- transparent: "soft" (a light shade behind each line) | "dark" (a dark backing) | "none" (GuideFrame GF.SHADE, GF.VEIL)
 	barShown = false, -- transparent: the tabs and the step bar stay shown instead of only under the cursor
@@ -45,8 +46,8 @@ ns.RegisterDefaults("ui", {
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
 	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
-	textSize = 1, -- 0.8..1.4: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
-	guideTextSize = 1, -- 0.8..1.4: the same, for the guide window's text only (Theme.TextScope)
+	textSize = 1, -- 0.5..1.5: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
+	guideTextSize = 1, -- 0.5..1.5: the same, for the guide window's text only (Theme.TextScope)
 	scheme = "dusk", -- "dusk" | "night" | "graphite" | "ellesmere" (Polestar.Theme.SCHEMES)
 	accent = false, -- false: the scheme's (or EllesmereUI's) accent; { r, g, b }: your own
 	bgColor = false, -- false: the scheme's ground; { r, g, b }: your own
@@ -55,6 +56,8 @@ ns.RegisterDefaults("ui", {
 	classAccent = false, -- the accent follows the player's class colour
 	matchFont = false, -- with EllesmereUI: follow its font
 	menuScale = 1, -- the settings window (drawn at this x W.SETTINGS_SCALE_BASE)
+	pickerTextSize = 1, -- 0.5..1.5: the guides window's text only (Theme.TextScope)
+	menuTextSize = 1, -- 0.5..1.5: the settings window's text, against ui.textSize (Theme.TextScale)
 	pickerScale = 1, -- the guides window (a profile from before keeps its menuScale: migration "pickerScale", Theme.lua)
 	-- Every window's frame (Theme.WindowBorder, the "windowBorder" token):
 	border = true, -- the window border
@@ -184,6 +187,23 @@ end
 function UI.GuideRange(g)
 	if UI.Category(g) == "Professions" then return nil end
 	return UI.GuideLevels(g)
+end
+
+-- Where players start and finish leveling guide g, on the side that plays it (its own faction, else the player's;
+-- Core/RouteLevels.lua): what enough players' recordings show ("From players' recordings: most start around 46.4
+-- and finish around 48.1."; how many people is kept in the data, not said), else what the level model expects
+-- ("Expected from our route model: start around 46.3, finish around 47.5."), or nil: not one of Polestar's own
+-- leveling guides, or neither is known for it.
+function UI.GuideRouteLine(g)
+	local R = ns.RouteLevels
+	local side = R and type(g) == "table" and (g.faction or ns.Compat.GetPlayerFaction())
+	if not side then return nil end
+	local arrive, exit, start, finish = R.Get(side, g.id)
+	if start and finish then
+		return format(L["From players' recordings: most start around %s and finish around %s."], ns.Decimal(start, 1), ns.Decimal(finish, 1))
+	end
+	if not (arrive and exit) then return nil end
+	return format(L["Expected from our route model: start around %s, finish around %s."], ns.Decimal(arrive, 1), ns.Decimal(exit, 1))
 end
 
 -- A profession's own icon, the client's art (its Apprentice spell's: Mining's pickaxe, Alchemy's flask), by its
@@ -383,7 +403,9 @@ local PICKER_ONLY = { Favorites = true, Lookup = true }
 -- The guides Polestar plans as it goes that wear a glyph of their own, by
 -- planner kind (Lookup.GuideId): Free mode the running figure, the hand-in
 -- route the "?" of a quest to hand in.
-local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin" }
+-- Several dungeons' pick-up and hand-in guides (Dungeons.PickupsGuide, HandinsGuide) wear the dungeon mark, as one
+-- dungeon's do (their `dungeon` field: UI.CategoryIcon).
+local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin", pickups = "icon-dungeon", handins = "icon-dungeon" }
 
 -- A guide's own glyph (on its tab and in the window's header), or nil: a
 -- guide id, a guide, or none for the guide in the window.
@@ -969,13 +991,22 @@ function UI.CarriedLine(goal)
 end
 
 -- How to get the item a quest starts from, on the quest's one line (the
--- goal's `starter`): "Runed Scroll: kill Aean Swiftriver (rare elite)", then
--- "Runed Scroll: in your bags, right-click it". An item lying there as an
--- object of its own name: "Dirt-stained Map: pick it up". Without a known
--- source, the item's own note ("Runed Scroll: Aean Swiftriver").
+-- goal's `starter`). On the collect that stands for the quest until the
+-- item is in the bags (UI.ReadingGoal's `startsQuest`): "Starts the quest
+-- “Shadumbra's Head”", with the accept's note. On the accept: "Runed Scroll:
+-- in your bags, right-click it"; with the collect skipped, how the item is
+-- got: "Runed Scroll: kill Aean Swiftriver (rare elite)", an item lying
+-- there as an object of its own name "Dirt-stained Map: pick it up", without
+-- a known source the item's own note ("Runed Scroll: Aean Swiftriver").
 function UI.StarterLine(goal)
 	local s = goal.starter
 	if type(s) ~= "table" or goal.status == "done" or goal.status == "skipped" then return nil end
+	if goal.startsQuest then
+		local line = format(L["Starts the quest %s"], ns.Quoted(goal.startsQuest))
+		local note = goal.starterNote
+		if type(note) == "string" and note ~= "" then line = line .. "  \194\183  " .. note end
+		return line
+	end
 	local item = type(s.item) == "string" and s.item or ""
 	if s.held then return format(L["%s: in your bags, right-click it"], item) end
 	local src = s.source
@@ -992,18 +1023,16 @@ function UI.StarterLine(goal)
 end
 
 -- The goal a row paints. The collect that stands for a quest started by its
--- item (`starterOf`, docs/ARCHITECTURE.md "Tabs", the step view) is worded as that
--- quest's accept: its verb, title and note, no counter; everything else
--- (status, index, waypoint, spots) stays the collect's.
+-- item (`starterOf`, docs/ARCHITECTURE.md "Tabs", the step view) reads as
+-- the collect it is ("Kill Shadumbra for Shadumbra's Head", its counter and
+-- icon), never as the accept: until the item drops there is no quest to
+-- take. It carries the quest (its menu, tooltip and skip are the quest's),
+-- and the quest's title and note for the line saying the item starts it
+-- (UI.StarterLine). Once the item is in the bags the accept is the row.
 function UI.ReadingGoal(view, goal)
 	local a = goal.starterOf and view.goals[goal.starterOf]
 	if not a then return goal end
-	return setmetatable({
-		t = a.t, text = a.text, verb = a.verb, subject = a.subject, subjectKind = a.subjectKind,
-		quest = a.quest, note = a.note or false, optional = a.optional, progress = false, source = false, party = a.party,
-		escort = a.escort or false,
-		keptGreyText = a.keptGreyText,
-	}, { __index = goal })
+	return setmetatable({ quest = a.quest, startsQuest = a.subject, starterNote = a.note }, { __index = goal })
 end
 
 -- A material goal's line (the Engine's `materials`; Core/Materials.lua): what
@@ -1070,8 +1099,10 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if finder then parts[#parts + 1] = finder end
 	-- The instance count, never joined to the finder line: a line of its own, after the rest.
 	local cap = UI.InstanceCapLine(goal)
+	-- How to get a quest's item (on its accept); on the collect standing for the
+	-- quest, that the item starts it, after the collect's own detail (below).
 	local starter = UI.StarterLine(goal)
-	if starter then parts[#parts + 1] = starter end
+	if starter and not goal.startsQuest then parts[#parts + 1] = starter end
 	-- A `direct` hand-in: its giver offers it and takes it back in one talk.
 	if goal.directText then parts[#parts + 1] = goal.directText end
 	-- A hearth goal while the Hearthstone waits, or while travelling there
@@ -1079,8 +1110,15 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if goal.hearthText then parts[#parts + 1] = goal.hearthText end
 	-- A travel step's flight or walk: the work it leads to (#1588).
 	if goal.purposeText then parts[#parts + 1] = goal.purposeText end
-	-- A level goal: the XP still to earn.
-	if goal.xpLeft then parts[#parts + 1] = format(L["%s XP to go"], thousands(goal.xpLeft)) end
+	-- A level goal: the XP still to earn; when the dungeon leads the step for a
+	-- long grind (UI.DungeonToast.GrindLead, #4948), the grind's time at the
+	-- player's pace after it ("≈23h 10m": Theme.Approx, "~" in a face without "≈").
+	if goal.xpLeft then
+		parts[#parts + 1] = format(L["%s XP to go"], thousands(goal.xpLeft))
+		local DT, Q = UI.DungeonToast, ns.QoL
+		local seconds = DT and DT.GrindLeadSeconds and DT.GrindLeadSeconds(goal)
+		if seconds and Q and Q.Duration then parts[#parts + 1] = format(L["grind %s at your pace"], Theme.Approx() .. Q.Duration(seconds)) end
+	end
 	-- Finished quests the guide hands in before the level is needed (#1431):
 	-- what they give, or that they cover it ("hand in first").
 	if goal.xpLeft and (goal.readyXp or 0) > 0 then
@@ -1110,6 +1148,7 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	local note = goal.note
 	if note and source and (note == goal.source.name or note == goal.subject) then note = nil end
 	if note then parts[#parts + 1] = note end
+	if starter and goal.startsQuest then parts[#parts + 1] = starter end
 	local AU = UI.AuctionBuys
 	if AU and AU.CanBuyGoal(goal) then parts[#parts + 1] = L["Optional: buy at the auction house (/polestar ah)"] end
 	-- Party members' counts on this quest (Quests/Party.lua).
@@ -1244,6 +1283,18 @@ function UI.LeftOutGuide(q)
 	local Lk = ns.Lookup
 	if not (Lk and Lk.Guide and type(q) == "number") then return end
 	if not Lk.Guide("quest", q) and Lk.Show then Lk.Show(nil, "quest", q) end
+end
+
+-- "Unskip it" where a prerequisite was skipped (Engine.LeftOutHere, #4505).
+-- Step and goal indices belong to the guide that supplied the row.
+function UI.UnskipLeftOut(fix)
+	local E = ns.Engine
+	if not E then return end
+	if not fix.step then return E.SkipQuest and E.SkipQuest(fix.quest, false) end
+	local guide = E.GetGuide and E.GetGuide()
+	if not guide or guide.id ~= fix.guide then return end
+	if fix.goal then return E.SkipGoal and E.SkipGoal(fix.step, fix.goal, false) end
+	return E.Unskip and E.Unskip(fix.step)
 end
 
 -- The groups of a step view (docs/ARCHITECTURE.md, "Focus: one person at a

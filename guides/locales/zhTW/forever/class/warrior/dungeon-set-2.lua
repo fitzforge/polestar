@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Battlegear of Heroism (Dungeon Set 2)"] = "英勇戰甲（地城套裝2）",
 	["The level 60 upgrade of your Battlegear of Valor: a long chain, most of it dungeon runs for a group."] = "你的勇氣戰甲的60級升級：一條長任務鏈，大部分是需要小隊的地城。",
-	["Battlegear of Heroism: your class's Dungeon Set 2, eight pieces, each traded for its Battlegear of Valor piece"] = "英勇戰甲：你職業的地城套裝2，共八件，每件用對應的勇氣戰甲部件交換",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -67,8 +66,8 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936}和{item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -254,6 +253,7 @@ return {
 	["{quest:84210} takes your {item:16731}: {npc:1853} in {area:2057} (about 12%), and your {item:16730}: {npc:10363} in Upper Blackrock Spire (about 12%)."] = "{quest:84210}需要你的{item:16731}：{area:2057}的{npc:1853}（約12%），以及你的{item:16730}：黑石塔上層的{npc:10363}（約12%）。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Battlegear of Heroism: your class's Dungeon Set 2, eight pieces, each traded for its Battlegear of Valor piece"] = "英勇戰甲：你職業的地城套裝2，共八件，每件用對應的勇氣戰甲部件交換",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "受折磨的德魯伊和哨兵在{zone:1451}的{area:2738}遊蕩（55-57級，非精英；牠們死時可能有異種蟲加入）。把{item:21946}放在鬼魂之間，把牠們拉進光圈內擊殺，自己也站在光圈裡：只有死在光圈內的鬼魂才會掉落靈質。它持續幾分鐘，之後再放一次。",
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1423}的鬼魂和女妖（隱形僕從、無眼觀察者、死亡歌手、仇恨尖叫者；55-59級，非精英）會掉落它；東北的{area:2272}是好地點。尖叫者會恐懼：靠近蒸餾器戰鬥。把{item:21946}放在鬼魂之間，把牠們拉進光圈內擊殺，自己也站在光圈裡：只有死在光圈內的鬼魂才會掉落靈質。它持續幾分鐘，之後再放一次。",
 	-- ["The {item:22014} is sold only to Honored. Take the {item:12846} ({npc:10840} at {area:3197}, {npc:10839} at the Bulwark, or {npc:11039} at {area:2268}) and wear it: Scourgestones then drop from the Scourge, and the Argent officers take them back for reputation. Every Scourge kill in the Plaguelands counts, {area:2279}'s and {area:2057}'s undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each. Polestar's Argent Dawn Reputation guide (Reputation) walks it step by step."] = "{item:22014}只賣給尊敬以上。拿取{item:12846}（{area:3197}的{npc:10840}、亡者農場壁壘的{npc:10839}，或{area:2268}的{npc:11039}）並戴上：之後天譴軍會掉落天譴石，銀色黎明的軍官會收下換取聲望。瘟疫之地中每次擊殺天譴軍都算，{area:2279}和{area:2057}的不死生物到尊敬前每隻給5點，{area:2268}的地城任務每個給100-200點。Polestar的銀色黎明聲望指南（聲望）會一步步帶你完成。",

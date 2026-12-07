@@ -111,7 +111,7 @@ step Lost the Earth Sapta?
 step Kodo Rock
   only Tauren
   tip Kodo Rock is a small pillar on a low mound due east of Greatmother Hawkwind's well, east of the camp; it only shows from about fifteen yards away, and hostile boars graze around it. Stand beside it and drink the Earth Sapta, then speak to the Minor Manifestation of Earth before it fades (drink again if it does).
-  use 6635 @52.0,80.1                         -- Earth Sapta, beside Kodo Rock
+  use 6635 @51.9,80.3 map 1412 live           -- Earth Sapta, beside Kodo Rock
   turnin 1520                                 -- Minor Manifestation of Earth
   accept 1521                                 -- it hands you the Rough Quartz: keep it
 

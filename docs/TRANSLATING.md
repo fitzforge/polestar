@@ -426,6 +426,14 @@ writes.
   guide's file and `_pack.lua` for each language named (without one: each the
   pack has a folder for): every text in reading order, the translations kept,
   the lost ones moved to the end. `--pack <dir>` names another pack.
+  `--only <path,...>` writes just those guides' files (their paths in the
+  pack, `.guide` optional: `--only forever/alliance/02-westfall`), each as
+  the whole sync writes it (every guide is still read: the words of all of
+  them decide which names become tokens; the checks between guides, which
+  change no text, and the other files are skipped). `_pack.lua` (the pack's
+  title and its guides' folder names: a new folder needs the whole sync)
+  and the other files are left as they are; the checks between guides are
+  `forge guide lint`'s.
 - `forge i18n guides check [<locale>...]` fails on a file
   Lua cannot load, a translation that leaves out or adds a token or a line
   break, a stale translation, or a file no guide has. `lint` and `compile`

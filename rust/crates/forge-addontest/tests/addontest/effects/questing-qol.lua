@@ -152,6 +152,20 @@ return {
 			return after - before
 		end,
 		["qol.markTarget"] = function() return { macro(PolestarTargetButton), macro(PolestarStepButton) } end,
+		-- The left click's macro and the step key's take the /ping line (the right click's always has it).
+		["qol.pingTarget"] = function() return { macro(PolestarTargetButton), macro(PolestarStepButton) } end,
+		-- The PolestarTarget macro: made only with the setting on, from the step's mobs.
+		["qol.targetMacro"] = function()
+			local made = {}
+			GetNumMacros = function() return #made, 0 end
+			GetMacroInfo = function(i) local m = made[i]; if m then return m.name, m.icon, m.body end end
+			CreateMacro = function(name, icon, body) made[#made + 1] = { name = name, icon = icon, body = body }; return #made end
+			EditMacro = function(i, _, _, body) made[i].body = body; return i end
+			DeleteMacro = function(i) table.remove(made, i) end
+			QoL.UpdateTargetAccountMacro()
+			stub.runTimers()
+			return made[1] and made[1].name or false
+		end,
 		["qol.markMob"] = { with = { ["qol.markTarget"] = true }, probe = function() return macro(PolestarTargetButton) end },
 		["qol.markNpc"] = { with = { ["qol.markTarget"] = true }, probe = function()
 			npcStep()

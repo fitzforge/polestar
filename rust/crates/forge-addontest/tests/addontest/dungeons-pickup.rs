@@ -2778,6 +2778,43 @@ emit({ take = take, direct = page and page.direct or false, without = without, w
 	assert_eq!(out["with"], json!({ "t": "turnin", "direct": true, "npc": 90710 }), "with the ores: handed in at Pozzik, a direct turn-in");
 }
 
+// #3914 (Olivia, Blackrock Depths' hand-in guide): Master Smith Burninate takes Gaining Acceptance's Dark Iron
+// Residue only from one Friendly with the Thorium Brotherhood, and the hand-in guide sent her to him on the
+// residue alone. A direct page quest whose record names a standing is handed in only once it is held.
+#[test]
+fn a_page_quest_handed_in_at_one_talk_waits_for_the_standing_it_names_3914() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["90710"] = json!({
+		"id": 90710, "name": "Pozzik", "level": 30, "levelMax": null, "faction": "AH", "rare": false, "elite": false, "boss": false,
+		"instance": null, "roles": [], "spawns": [{ "map": 1458, "x": 60, "y": 40, "f": "e" }],
+	});
+	c["items"]["90720"] = json!({ "id": 90720, "name": "Indurium Ore", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	c["quests"]["90701"] = json!({
+		"id": 90701, "title": "Indurium Ore", "level": 25, "minLevel": 20, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [90710], "object": [], "item": [] }, "end": { "npc": [90710], "object": [] },
+		"objectives": [{ "type": "item", "id": 90720, "count": 4, "text": "Indurium Ore" }],
+		"pre": [], "zone": 1458, "rewards": [], "choices": [], "preAny": [], "repFaction": 59, "repStanding": 5,
+	});
+	i["forever"]["quests"]["90701"] = json!({ "area": 209, "direct": true });
+	let script = k(r#"
+stub.world.addItem(90720, 4)
+local def = D.HandinGuide("{KEY}")
+local found = false
+for _, s in ipairs(def and def.steps or {}) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 90701 then found = true end
+	end
+end
+emit(found)"#);
+	let pack = pack_of(&c, &i);
+	let neutral = run(&pack, &format!("stub.world.setRep(59, \"Thorium Brotherhood\", 4, 0, 0, 3000)\n{script}"), Opts::default()).remove(0);
+	assert_eq!(neutral, json!(false), "Neutral: not handed in");
+	let friendly = run(&pack, &format!("stub.world.setRep(59, \"Thorium Brotherhood\", 5, 3000, 3000, 9000)\n{script}"), Opts::default()).remove(0);
+	assert_eq!(friendly, json!(true), "Friendly: handed in");
+}
+
 // #1593 (Fitz, out of Ragefire Chasm in the Cleft of Shadow, 20 yd from Neeru Fireblade): the hand-in guide led
 // to Rahauro in Thunder Bluff first, 5,063 yd, and came back for Neeru later. A stop at hand (AT_HAND, 15 s of
 // travel from the player) now comes first, whatever the cheapest path from there. Here the cheapest open path
@@ -4055,4 +4092,252 @@ fn the_goblin_transponder_quest_is_done_whole_before_the_way_in_its_errand_first
 
 fn strs(v: &Value) -> Vec<String> {
 	v.as_array().map(|a| a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default()
+}
+
+// The guide window's skipped-quests region (Core/KindDungeon.lua M.skipped) lists what Dungeons.PickupPlan left out
+// because the player skipped it. The plan is the costly part (its travel estimates: 30-45 ms in Fitz's 0.4.4-rc2.4
+// probe), so the list is kept per dungeon until something it reads changes; it was built again every 30 s. One change
+// at a time, each made without the others' events: the list after it (a kept list would be wrong), and the plans
+// built for it.
+#[test]
+fn the_skipped_quests_list_is_kept_until_what_it_reads_changes() {
+	let pack = default_pack();
+	let out = &run(
+		&pack,
+		&k(r#"
+local E, w = Polestar.Engine, stub.world
+local view = { guide = { lookup = { kind = "pickup", id = "{KEY}" } } }
+local builds = 0
+local plan = D.PickupPlan
+D.PickupPlan = function(...) builds = builds + 1; return plan(...) end
+local function region()
+	builds = 0
+	local m = E.KindModel("skipped", view, "dungeon")
+	local ids = {}
+	for i, it in ipairs(m and m.items or {}) do ids[i] = it.quest end
+	table.sort(ids)
+	return { ids = ids, builds = builds }
+end
+local out = { none = region() }
+E.SkipQuest(1740); stub.advance(0.1)
+out.skip = region()
+stub.advance(60)
+out.later = region()
+-- Skipping a prerequisite (The Dalaran Inquiry) leaves out the page quests after it.
+E.SkipQuest(1011); stub.advance(0.1)
+out.skipChain = region()
+E.SkipQuest(1740, false); stub.advance(0.1)
+out.unskip = region()
+-- One of them taken: no longer left out, its follow-up still is (QUEST_ACCEPTED).
+w.accept(1014); stub.advance(0.1)
+out.accepted = region()
+-- Abandoned: left out again (QUEST_REMOVED).
+w.abandon(1014); stub.advance(0.1)
+out.abandoned = region()
+-- The prerequisite handed in (QUEST_TURNED_IN alone): the quests after it are no longer left out by it.
+w.completed[1011] = true
+stub.fire("QUEST_TURNED_IN", 1011, 0, 0); stub.advance(0.1)
+out.turnedIn = region()
+E.SkipQuest(1740); stub.advance(0.1)
+region()
+out.kept = region()
+-- A level (the chain's one-of prerequisites are chosen by it), compared at the draw: no event needed.
+w.level = 22
+out.level = region()
+-- A profession's rank (a quest for one); a weapon's skill-up changes nothing.
+w.learnSkill(43, "Swords", 50, 135); stub.advance(0.1)
+region()
+w.skillUp(43, 51); stub.advance(0.1)
+out.weapon = region()
+w.learnSkill(197, "Tailoring", 1, 75); stub.advance(0.1)
+out.profession = region()
+-- The quest database or the Codex loading (sides, profession lines the Codex lacks).
+Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.1)
+out.questdb = region()
+Polestar.Fire("CODEX_LOADED"); stub.advance(0.1)
+out.codex = region()
+emit(out)"#),
+		Opts::default(),
+	)[0];
+	// An empty Lua table comes out as {}.
+	let at = |k: &str| {
+		let ids = &out[k]["ids"];
+		(if ids.as_object().is_some_and(|o| o.is_empty()) { json!([]) } else { ids.clone() }, out[k]["builds"].as_i64().unwrap_or(-1))
+	};
+	assert_eq!(at("none"), (json!([]), 0), "no skip: no plan built: {out}");
+	assert_eq!(at("skip"), (json!([1740]), 1), "skipped: {out}");
+	assert_eq!(at("later"), (json!([1740]), 0), "a minute on, nothing changed: kept: {out}");
+	assert_eq!(at("skipChain"), (json!([1014, 1016, 1740]), 1), "a prerequisite skipped: the quests after it too: {out}");
+	assert_eq!(at("unskip"), (json!([1014, 1016]), 1), "unskipped: {out}");
+	assert_eq!(at("accepted"), (json!([1016]), 1), "one taken, its follow-up still left out: {out}");
+	assert_eq!(at("abandoned"), (json!([1014, 1016]), 1), "abandoned again: {out}");
+	assert_eq!(at("turnedIn"), (json!([]), 1), "the prerequisite handed in: {out}");
+	assert_eq!(at("kept"), (json!([1740]), 0), "{out}");
+	assert_eq!(at("level"), (json!([1740]), 1), "a level: built again: {out}");
+	assert_eq!(at("weapon"), (json!([1740]), 0), "a weapon's skill-up: kept: {out}");
+	assert_eq!(at("profession"), (json!([1740]), 1), "a profession learned: built again: {out}");
+	assert_eq!(at("questdb"), (json!([1740]), 1), "the quest database loaded: built again: {out}");
+	assert_eq!(at("codex"), (json!([1740]), 1), "the Codex loaded: built again: {out}");
+}
+
+// #4869: the pick-up guide ends at the entrance, and a player who stepped out before the run was over (to repair,
+// after a wipe, waiting for the group) found it on "Guide complete" with no way back to the step. Out of the
+// dungeon mid-run, the way in is live again ("Back into Shadowfang Keep", the arrow to the entrance), at the door
+// too until the player is inside; the guide completes again once the run is over: the last encounter boss down,
+// no quest of the dungeon left with objectives open, an hour out (the instance has reset), or another guide opened.
+const BACK_IN: &str = r#"
+local E, w = Polestar.Engine, stub.world
+D.PickUp("{KEY}")
+w.accept(1016, { 1 })
+stub.advance(0.6)
+local gid = E.GetGuide().id
+local function now()
+	local g, i = E.GetGuide(), E.GetStepIndex()
+	local line
+	for _, v in ipairs(i and E.GetStepView(i).goals or {}) do
+		if v.entrance then line = v.verb .. " " .. v.subject end
+	end
+	local wp = E.GetWaypoint()
+	return { guide = g and g.id == gid, step = i and (i == #g.steps and "last" or i) or false, line = line or false,
+		wp = (i and wp) and { wp.map, wp.x, wp.y } or false, inside = D.Run.Key() or false }
+end
+function enter()
+	w.inInstance = true
+	GetInstanceInfo = function() return "Shadowfang Keep", "party", 1, "Normal", 5, 0, false, 33 end
+	stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.6)
+end
+function leave()
+	w.inInstance = false
+	GetInstanceInfo = function() return "Silverpine Forest", "none", 0, "", 5, 0, false, 0 end
+	w.moveTo(1421, 50, 40)
+	stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.6)
+end
+function door() w.moveTo(1421, 44.8, 67.8); stub.advance(0.6) end
+-- Shadowfang Keep's page has no bosses in the fixture: two encounters and a rare after them.
+D.Bosses = function() return { { order = 1, name = "Rethilgore", encounter = 1 }, { order = 2, name = "Archmage Arugal", encounter = 2 }, { order = 3, name = "Rare", role = "rare" } } end
+"#;
+
+#[test]
+fn out_of_the_dungeon_mid_run_the_pick_up_guide_leads_back_in_and_completes_once_the_last_boss_is_down_4869() {
+	let pack = default_pack();
+	let out = run(
+		&pack,
+		&k(&format!(
+			"{BACK_IN}{}",
+			r#"
+local r = { way = now() }
+door(); r.door = now()
+enter(); r.inside = now()
+leave(); r.out = now()
+door(); r.outDoor = now()
+enter(); r.again = now()
+stub.fire("ENCOUNTER_END", 1, "Rethilgore", 1, 5, 1); stub.advance(0.6)
+leave(); r.firstBoss = now()
+enter()
+stub.fire("ENCOUNTER_END", 2, "Archmage Arugal", 1, 5, 1); stub.advance(0.6)
+leave(); r.over = now()
+emit(r)"#
+		)),
+		Opts { done: vec![1098, 1740, 1011, 1014], log: vec![1013], ..Default::default() },
+	)
+	.remove(0);
+	let entrance = json!([1421, 44.8, 67.8]);
+	let complete = json!({ "guide": true, "step": false, "line": false, "wp": false, "inside": false });
+	assert_eq!(out["way"], json!({ "guide": true, "step": "last", "line": "Enter Shadowfang Keep", "wp": entrance, "inside": false }), "{out}");
+	assert_eq!(out["door"], complete, "at the entrance the pick-up guide is done, as before: {out}");
+	assert_eq!(out["inside"]["step"], false, "{out}");
+	assert_eq!(out["inside"]["inside"], "shadowfang-keep", "{out}");
+	let back = json!({ "guide": true, "step": "last", "line": "Back into Shadowfang Keep", "wp": entrance, "inside": false });
+	assert_eq!(out["out"], back, "out mid-run: the way back in, the arrow to the entrance: {out}");
+	assert_eq!(out["outDoor"], back, "at the door it still leads in, until the player is inside: {out}");
+	assert_eq!(out["again"]["step"], false, "back inside: done again: {out}");
+	assert_eq!(out["firstBoss"], back, "the first boss down is no end of the run: {out}");
+	assert_eq!(out["over"], complete, "the last encounter boss down: the run is over, the guide complete: {out}");
+}
+
+#[test]
+fn the_way_back_in_ends_an_hour_out_with_the_dungeon_s_quests_done_or_with_another_guide_opened_4869() {
+	let pack = default_pack();
+	let out = run(
+		&pack,
+		&k(&format!(
+			"{BACK_IN}{}",
+			r#"
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/other", pack = "test", title = "Other", minLevel = 1, maxLevel = 60, steps = { { goals = { { t = "level", level = 60 } } } } })
+local r = {}
+door(); enter(); leave()
+r.out = now()
+stub.now = stub.now + D.Run.RESUME - 5; stub.advance(0.6)
+r.nearlyHour = now()
+stub.now = stub.now + 10; stub.advance(0.6)
+r.hour = now()
+-- A new run (entered more than an hour after the last was left): out of it mid-run, back in again.
+enter(); leave()
+r.newRun = now()
+-- Another guide opened, then the pick-up tab again: the run is not the pick-up guide's any more.
+E.OpenTab("test/other"); stub.advance(0.6)
+r.opened = tabIds()
+for i, t in ipairs(E.GetTabs()) do if t.guideId == "lookup/pickup/{KEY}" then E.SelectTab(i) end end
+stub.advance(0.6)
+r.otherGuide = now()
+-- Another new run, out of it mid-run; then the quests of the dungeon in the log finished: nothing left in there.
+stub.now = stub.now + D.Run.RESUME + 10; enter(); leave()
+r.again = now()
+w.finish(1013); w.finish(1016); stub.advance(0.6)
+r.questsDone = now()
+emit(r)"#
+		)),
+		Opts { done: vec![1098, 1740, 1011, 1014], log: vec![1013], ..Default::default() },
+	)
+	.remove(0);
+	let complete = json!({ "guide": true, "step": false, "line": false, "wp": false, "inside": false });
+	let back = json!({ "guide": true, "step": "last", "line": "Back into Shadowfang Keep", "wp": [1421, 44.8, 67.8], "inside": false });
+	assert_eq!(out["out"], back, "{out}");
+	assert_eq!(out["nearlyHour"], back, "{out}");
+	assert_eq!(out["hour"], complete, "an hour out: the instance has reset, the run is over: {out}");
+	assert_eq!(out["newRun"], back, "{out}");
+	assert_eq!(out["opened"], json!(["lookup/pickup/shadowfang-keep", "test/other"]), "{out}");
+	assert_eq!(out["otherGuide"], complete, "{out}");
+	assert_eq!(out["again"], back, "{out}");
+	assert_eq!(out["questsDone"], complete, "{out}");
+}
+
+// While you're here's dungeon pick-ups (Dungeons.TakeNow, behavior.whileHereDungeons) offer a planned quest only
+// once every quest of its chain is handed in: one still in the log holds it back, as the game does. A level 53 with
+// The Smoldering Ruins of Thaurissan (3701) in the log was offered Kharan Mighthammer (4341), which needs it handed
+// in (#5409). Here The Dalaran Inquiry (1011) in the log holds Arugal Must Die (1014) back; handed in, 1014 is offered.
+#[test]
+fn a_dungeon_quest_whose_prerequisite_is_still_in_the_log_is_no_pick_up_on_the_way_issue_5409() {
+	let pack = default_pack();
+	let script = r#"
+local list
+for _ = 1, 20 do list = D.TakeNow(21) end
+local ids = {}
+for i, t in ipairs(list) do ids[i] = t.quest end
+table.sort(ids)
+emit(ids)"#;
+	let held = run(&pack, script, Opts { done: vec![1098, 1010], log: vec![1013, 1011], ..Default::default() }).remove(0);
+	assert_eq!(held, json!([1740]), "1014 waits for 1011's hand-in: {held}");
+	let handed = run(&pack, script, Opts { done: vec![1098, 1010, 1011], log: vec![1013], ..Default::default() }).remove(0);
+	assert_eq!(handed, json!([1014, 1740]), "{handed}");
+}
+
+// A planned quest with two prerequisites side by side: the one in the log holds the planned quest back, and the other,
+// open with nothing before it, is still offered (#5409).
+#[test]
+fn a_prerequisite_in_the_log_does_not_hide_an_open_one_beside_it_issue_5409() {
+	let pack = pack_edited(|c, _| {
+		c["quests"]["2103"] = prereq(2103, "Sickening Lights", 1937, 9103);
+		c["quests"]["1014"]["pre"] = json!([1011, 2103]);
+	});
+	let script = r#"
+local list
+for _ = 1, 20 do list = D.TakeNow(21) end
+local ids = {}
+for i, t in ipairs(list) do ids[i] = t.quest end
+table.sort(ids)
+emit(ids)"#;
+	let out = run(&pack, script, Opts { done: vec![1098, 1010], log: vec![1013, 1011], ..Default::default() }).remove(0);
+	assert_eq!(out, json!([1740, 2103]), "2103 is offered, 1014 waits for 1011: {out}");
 }

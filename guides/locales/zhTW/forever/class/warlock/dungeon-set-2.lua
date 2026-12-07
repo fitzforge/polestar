@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Deathmist Raiment (Dungeon Set 2)"] = "死霧法衣（地城套裝2）",
 	["The level 60 upgrade of your Dreadmist Raiment: a long chain, most of it dungeon runs for a group."] = "你的恐怖之霧的60級升級：一條長任務鏈，大部分是需要小隊的地城。",
-	["Deathmist Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Dreadmist Raiment piece"] = "死霧法衣：你職業的地城套裝2，共八件，每件用對應的恐懼之霧法衣部件兌換",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -67,8 +66,8 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936}和{item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -256,6 +255,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Alliance Warlocks: Polestar's quest data doesn't know Forever's {quest:84193} for you yet, so the guide stops here for you until it does. Take it from {npc:16016} and give {npc:230319} your three pieces. {npc:230319} then sends you to {npc:16033}'s ghost in {area:254} (Ghost Revealer): {quest:8961}, your class's two components and two summons, {area:2079}, {quest:8994} and {npc:16042} in Upper Blackrock Spire, then back to her for Saving the Best for Last, which takes your {item:16698} and {item:16700}."] = "聯盟術士：Polestar的任務資料還不認得Forever為你提供的{quest:84193}，所以在資料更新前，指南會在這裡為你停下。從{npc:16016}那裡接取，然後把你的三件裝備交給{npc:230319}。接著{npc:230319}會派你去找{area:254}中{npc:16033}的鬼魂（需要顯靈器）：{quest:8961}、你職業的兩個材料和兩次召喚、{area:2079}、{quest:8994}，以及黑石塔上層的{npc:16042}，然後回到她那裡完成「好戲在後頭」，這會收走你的{item:16698}和{item:16700}。",
 	-- ["Back to {npc:16016} at {area:2279}'s gate (Ghost Revealer). {quest:84193} takes your {item:16704}: {npc:10436} in {area:2279} (about 18%), your {item:16699}: {npc:10440} in {area:2279} (about 10%), and your {item:16701}: {npc:10503} in {area:2057} (about 17%)."] = "回到{area:2279}門口的{npc:16016}（幽靈顯形器）。{quest:84193}收取你的{item:16704}：{area:2279}的{npc:10436}（約18%）、你的{item:16699}：{area:2279}的{npc:10440}（約10%），以及你的{item:16701}：{area:2057}的{npc:10503}（約17%）。",
+	-- ["Deathmist Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Dreadmist Raiment piece"] = "死霧法衣：你職業的地城套裝2，共八件，每件用對應的恐懼之霧法衣部件兌換",
 	-- ["Polestar's quest data doesn't know Forever's Saving the Best for Last for the {npc:235043} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16698} and {item:16700}."] = "Polestar的任務資料還不知道Forever中{npc:235043}的「留到最後」任務，所以本指南無法追蹤它：{npc:230317}現在應該會提供這個任務。從他那裡接取，並把你的{item:16698}和{item:16700}交給他。",
 	-- ["Saving the Best for Last takes your {item:16698}: {npc:1853} in {area:2057} (about 12%), and your {item:16700}: {npc:10363} in Upper Blackrock Spire (about 12%)."] = "「留到最後」需要你的{item:16698}：{area:2057}的{npc:1853}掉落（約12%），以及你的{item:16700}：黑石塔上層的{npc:10363}掉落（約12%）。",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "受折磨的德魯伊和哨兵在{zone:1451}的{area:2738}遊蕩（55-57級，非精英；牠們死時可能有異種蟲加入）。把{item:21946}放在鬼魂之間，把牠們拉進光圈內擊殺，自己也站在光圈裡：只有死在光圈內的鬼魂才會掉落靈質。它持續幾分鐘，之後再放一次。",

@@ -305,6 +305,111 @@ fn the_quest_timer_walks_the_log_once_until_the_quest_log_changes() {
 	}
 }
 
+// Engine.lua's Own.hereTick (every 0.5 s while hereOnN < HERE_SHOW) and Timed.lua (quest-log updates and its 5 s tick
+// while a timer runs) read Compat.QuestTimers: the quest log is walked once per quest-log change (shared with
+// QuestTimerRunning), without a duplicate GetTimeAllowed call on cache miss, while a timed quest's remaining seconds
+// and failure state are still read live and another unit's UNIT_QUEST_LOG_CHANGED does not invalidate the cache.
+#[test]
+fn quest_timers_walks_the_log_once_until_the_quest_log_changes_and_reads_live_countdowns() {
+	let out = run(r#"
+		GetQuestTimers = nil
+		local allowed, elapsed, failed, walks, timeCalls = {}, 10, false, 0, 0
+		C_QuestLog.GetNumQuestLogEntries = function() walks = walks + 1; return 2, 2 end
+		C_QuestLog.GetInfo = function(i) return ({ { questID = 0, isHeader = true }, { questID = 29 } })[i] end
+		C_QuestLog.GetTimeAllowed = function(q) timeCalls = timeCalls + 1; return allowed[q], elapsed end
+		C_QuestLog.IsOnQuest = function() return true end
+		C_QuestLog.ReadyForTurnIn = function() return false end
+		C_QuestLog.IsComplete = function() return false end
+		C_QuestLog.IsFailed = function() return failed end
+		local buf = {}
+		stub.fire("QUEST_LOG_UPDATE")
+		for _ = 1, 20 do C.QuestTimers(buf) end
+		local r = { emptyWalks = walks, emptyCount = next(buf) ~= nil }
+		-- Cache miss in QuestTimers with a timed quest calls GetTimeAllowed once (not twice) during the scan.
+		allowed[29] = 1800; stub.fire("QUEST_LOG_UPDATE")
+		local beforeMiss = timeCalls
+		C.QuestTimers(buf)
+		r.missTimeCalls = timeCalls - beforeMiss
+		r.t1 = buf[29]
+		r.running = C.QuestTimerRunning()
+		elapsed = 25; C.QuestTimers(buf); r.t2 = buf[29]
+		failed = true; C.QuestTimers(buf); r.failed = buf[29] == nil
+		r.sharedWalks = walks
+		-- Another unit's UNIT_QUEST_LOG_CHANGED does not invalidate the player's cached timed quests.
+		failed = false
+		local beforeParty = walks
+		stub.fire("UNIT_QUEST_LOG_CHANGED", "party1")
+		C.QuestTimers(buf)
+		r.partyDelta = walks - beforeParty
+		for _, e in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "UNIT_QUEST_LOG_CHANGED", "PLAYER_ENTERING_WORLD" }) do
+			allowed[29] = nil; stub.fire("QUEST_LOG_UPDATE"); C.QuestTimers(buf)
+			allowed[29] = 1800; stub.fire(e, "player")
+			C.QuestTimers(buf)
+			r[e] = buf[29]
+		end
+		emit(r)
+	"#);
+	assert_eq!(out["emptyWalks"], 1, "twenty untimed polls, one walk: {out}");
+	assert_eq!(out["emptyCount"], false);
+	assert_eq!(out["missTimeCalls"], 1, "cache miss in QuestTimers calls GetTimeAllowed once per quest: {out}");
+	assert_eq!(out["running"], true);
+	assert_eq!(out["t1"], 1790);
+	assert_eq!(out["t2"], 1775, "remaining seconds are still read live without re-walking");
+	assert_eq!(out["failed"], true, "failed quest drops immediately");
+	assert_eq!(out["sharedWalks"], 2, "QuestTimers and QuestTimerRunning share one walk per quest-log change: {out}");
+	assert_eq!(out["partyDelta"], 0, "party unit's UNIT_QUEST_LOG_CHANGED does not invalidate player cache: {out}");
+	for e in ["QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "UNIT_QUEST_LOG_CHANGED", "PLAYER_ENTERING_WORLD"] {
+		assert_eq!(out[e], 1775, "{e} invalidates the cached timed quest list");
+	}
+}
+
+// Secret quest-log entries or timer values in combat read as unknown without throwing or freezing an incomplete cache.
+#[test]
+fn quest_timers_handles_secret_values_without_throwing_or_poisoning_the_cache() {
+	let out = run(r#"
+		GetQuestTimers = nil
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		function issecretvalue(v) return rawequal(v, SECRET) end
+		local numEntries, questId, total, elapsed = SECRET, 29, 1800, 10
+		C_QuestLog.GetNumQuestLogEntries = function() return numEntries, numEntries end
+		C_QuestLog.GetInfo = function(i) return i == 1 and { questID = questId } or nil end
+		C_QuestLog.GetTimeAllowed = function(q) return q == 29 and total or nil, elapsed end
+		C_QuestLog.IsOnQuest = function() return true end
+		C_QuestLog.ReadyForTurnIn = function() return false end
+		C_QuestLog.IsComplete = function() return false end
+		C_QuestLog.IsFailed = function() return false end
+		local buf = {}
+		local r = {}
+		stub.fire("QUEST_LOG_UPDATE")
+		C.QuestTimers(buf)
+		r.secretNum = next(buf) == nil
+		numEntries, questId = 1, SECRET
+		C.QuestTimers(buf)
+		r.secretQuest = next(buf) == nil
+		questId, total = 29, SECRET
+		r.secretRunning = C.QuestTimerRunning()
+		C.QuestTimers(buf)
+		r.secretTotal = next(buf) == nil
+		total, elapsed = 1800, SECRET
+		C.QuestTimers(buf)
+		r.secretElapsed = buf[29]
+		elapsed = 40
+		C.QuestTimers(buf)
+		r.recovered = buf[29]
+		r.recoveredRunning = C.QuestTimerRunning()
+		emit(r)
+	"#);
+	assert_eq!(out["secretNum"], true, "secret entry count does not throw");
+	assert_eq!(out["secretQuest"], true, "secret questID does not throw");
+	assert_eq!(out["secretRunning"], false, "secret total does not throw in QuestTimerRunning");
+	assert_eq!(out["secretTotal"], true, "secret total does not throw in QuestTimers");
+	assert_eq!(out["secretElapsed"], 1800, "secret elapsed falls back to 0 without throwing");
+	assert_eq!(out["recovered"], 1760, "cache was not poisoned by earlier secret values");
+	assert_eq!(out["recoveredRunning"], true, "QuestTimerRunning recovers once values are readable");
+}
+
 #[test]
 fn getnpcid_parses_creature_and_object_guids_and_ignores_players() {
 	let out = run(r#"
@@ -781,4 +886,20 @@ fn an_frfr_kill_objective_labels_as_its_name_without_the_counts_or_the_grammar_e
 		C.ObjectiveLabel("Kobold Vermin slain: 3/10"),
 	})"#);
 	assert_eq!(out, json!(["Jeune loup", "Jeune loup", "Voyant novice des Sculpte-vents tué", "", "Peau de sanglier", "Kobold Vermin"]));
+}
+
+#[test]
+fn an_objective_label_without_a_colon_leaves_its_count_to_the_guide_window() {
+	let out = run(r#"emit({
+		C.ObjectiveLabel("Explora a conciencia el Poblado Peloescarcha 0/1"),
+		C.ObjectiveLabel("Explora a conciencia el Poblado Peloescarcha\194\1601 / 1 "),
+		C.ObjectiveLabel("3/5 Rebanacabezas Peloescarcha"),
+		C.ObjectiveLabel("0/1"),
+		C.ObjectiveLabel("Read page 2/5 of the journal"),
+		C.ObjectiveLabel("Find model X2/5"),
+	})"#);
+	assert_eq!(
+		out,
+		json!(["Explora a conciencia el Poblado Peloescarcha", "Explora a conciencia el Poblado Peloescarcha", "Rebanacabezas Peloescarcha", "", "Read page 2/5 of the journal", "Find model X2/5"])
+	);
 }
