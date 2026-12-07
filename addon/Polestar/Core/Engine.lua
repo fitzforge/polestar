@@ -6119,9 +6119,10 @@ function Own.goalDoneLive(s, g, goal)
 		-- done the chain was sent back to it). The session's turn-ins would
 		-- close every later goal of a repeatable at the first hand-in; one
 		-- hand-in closes one goal. A repeatable taken from the log
-		-- (`repeatable`, #3334) likewise, by its own latch alone.
+		-- (`repeatable`, #3334) likewise, by its own latch, or by its reward
+		-- counted in a later quest goal of its step (Own.rewardCollected, #5197).
 		if goal.direct then return (C.IsQuestCompleted(goal.quest) or Own.laterQuestDone(s, g)) and true or false end
-		if goal.repeatable then return C.IsQuestCompleted(goal.quest) and true or false end
+		if goal.repeatable then return (C.IsQuestCompleted(goal.quest) or Own.rewardCollected(s, goal)) and true or false end
 		return questDone(goal.quest) and true or false
 	elseif t == "complete" then
 		if questDone(goal.quest) or C.IsQuestReadyForTurnIn(goal.quest) then return true end
@@ -11671,8 +11672,36 @@ function Own.roundHanded(s, q)
 		local e = list[i]
 		if e.s >= s and e.goal.repeatable and goalApplies(e.goal) then
 			local m = manualFor(guide.id)
-			return m ~= nil and m[e.key] ~= nil
+			return (m ~= nil and m[e.key] ~= nil) or Own.rewardCollected(e.s, e.goal)
 		end
+	end
+	return false
+end
+
+-- Whether repeatable turn-in goal of step s hands over an item that a later
+-- `collect <item> quest Q.O` of its step, for another quest, counts: that
+-- objective fulfilled, or its quest done, is the round's reward delivered,
+-- so the round was handed in. Read from the game alone (objectiveState), never
+-- from a tick on the collect: a tick never stands for an accept (#739), and
+-- no goalDone, so steps that hand rewards to each other cannot loop. Not
+-- while the quest is in the log again: that round is still to do. A collect
+-- for its own quest never counts: one hand-in this session makes that quest
+-- read done (questDone) for every later round. For a
+-- repeatable with no stored hand-in (for example handed in while this guide
+-- was not open), since the client never flags a repeatable completed
+-- (Bailor's Ore Shipment's Refined Ore for The Test of Righteousness, #5197).
+function Own.rewardCollected(s, goal)
+	local items = goal.rewards and goal.rewards.items
+	if not items or Compat().IsOnQuest(goal.quest) then return false end
+	local goals, after = guide.steps[s].goals, false
+	for j = 1, #goals do
+		local later = goals[j]
+		if after and later.t == "collect" and later.quest and later.quest ~= goal.quest and goalApplies(later) then
+			for _, r in ipairs(items) do
+				if r.item == later.item and objectiveState(later) then return true end
+			end
+		end
+		if later == goal then after = true end
 	end
 	return false
 end
