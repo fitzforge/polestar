@@ -74,6 +74,7 @@ const GROUPS: &[Group] = &[
 	Group { name: "questing_gear", src: include_str!("effects/questing-gear.lua") },
 	Group { name: "questing_bagmarks", src: include_str!("effects/questing-bagmarks.lua") },
 	Group { name: "questing_freemode", src: include_str!("effects/questing-freemode.lua") },
+	Group { name: "questing_bindings", src: include_str!("effects/questing-bindings.lua") },
 	Group { name: "guide_window", src: include_str!("effects/guide-window.lua") },
 	Group { name: "guide_hud", src: include_str!("effects/guide-hud.lua") },
 	Group { name: "guide_nav", src: include_str!("effects/guide-nav.lua") },
@@ -92,6 +93,7 @@ const GROUPS: &[Group] = &[
 	Group { name: "trackers_travel", src: include_str!("effects/trackers-travel.lua") },
 	Group { name: "trackers_instances", src: include_str!("effects/trackers-instances.lua") },
 	Group { name: "trackers_party", src: include_str!("effects/trackers-party.lua") },
+	Group { name: "trackers_dungeon", src: include_str!("effects/trackers-dungeon.lua") },
 	Group { name: "pins_world", src: include_str!("effects/pins-world.lua") },
 	Group { name: "pins_spawns", src: include_str!("effects/pins-spawns.lua") },
 	Group { name: "pause", src: include_str!("effects/pause.lua") },
@@ -349,6 +351,10 @@ struct Env {
 	prelude: String,
 }
 
+// The whole addon's login, as a character who has had Install (UI/Welcome.lua): marked before the login, so Install
+// is never due, opens over the windows under test, or holds a heads-up card back (UI/ClassToast.lua).
+const WORLD_LOGIN: &str = "Polestar.CharState().welcomeSeen = 1\nstub.login()\n";
+
 fn env(name: &str) -> Env {
 	let page = |p: &str| forge_addontest::run::addons_dir().join(p).to_string_lossy().into_owned();
 	let nav = |files: &[&str], prelude: &str| Env { stubs: vec!["stub_nav.lua"], before: "", addons: vec![Addon::files("Polestar", files)], login: true, prelude: prelude.into() };
@@ -394,7 +400,7 @@ fn env(name: &str) -> Env {
 		// the settings' addon's list without it: the group's own list), registered before the settings window's
 		// addon loads, so Discovery > Dungeons has a row for each (Polestar_Options/Dungeons/Options.lua). Dungeons in
 		// the route turned on first: held back as they ship (Core/Init.lua's switch), no row shows.
-		"dungeonroute" => Env { prelude: format!("Polestar.dungeonRoute = true\nstub.advance(1)\n{DUNGEON_ROUTE_GUIDE}\nassert(Polestar.UI.LoadOptions())\n"), ..env("world") },
+		"dungeonroute" => Env { prelude: format!("{WORLD_LOGIN}Polestar.dungeonRoute = true\nstub.advance(1)\n{DUNGEON_ROUTE_GUIDE}\nassert(Polestar.UI.LoadOptions())\n"), ..env("world") },
 		// The real QoL against tests/lua/stub_qol.lua's client and its fake Engine, Nav and Pins (qol.rs,
 		// qol-items.rs, ui-look-buttons.rs), with its rows (the settings' addon's QoL/Options.lua) and the Buttons
 		// page that sets the action buttons' looks. The whole addon's guide window can't draw the fake Engine's
@@ -410,7 +416,13 @@ fn env(name: &str) -> Env {
 			prelude: "stub.advance(1)\n".into(),
 		},
 		// The whole addon on the world stub, the settings window's addon loaded.
-		_ => Env { stubs: vec!["stub_world.lua"], before: "", addons: vec![Addon::name("Polestar")], login: true, prelude: "stub.advance(1)\nassert(Polestar.UI.LoadOptions())\n".into() },
+		_ => Env {
+			stubs: vec!["stub_world.lua"],
+			before: "",
+			addons: vec![Addon::name("Polestar")],
+			login: false,
+			prelude: format!("{WORLD_LOGIN}stub.advance(1)\nassert(Polestar.UI.LoadOptions())\n"),
+		},
 	}
 }
 
@@ -704,6 +716,16 @@ fn questing_bagmarks() {
 }
 
 #[test]
+fn questing_freemode() {
+	check("questing_freemode");
+}
+
+#[test]
+fn questing_bindings() {
+	check("questing_bindings");
+}
+
+#[test]
 fn guide_window() {
 	check("guide_window");
 }
@@ -791,6 +813,11 @@ fn trackers_instances() {
 #[test]
 fn trackers_party() {
 	check("trackers_party");
+}
+
+#[test]
+fn trackers_dungeon() {
+	check("trackers_dungeon");
 }
 
 #[test]

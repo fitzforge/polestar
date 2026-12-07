@@ -450,6 +450,9 @@ fn keep_the_arrow_when_hidden_keeps_the_arrow_its_travel_button_and_chime_and_ta
 		nav.items[6948] = 1
 		local route = N.GetRoute
 		N.GetRoute = function() return { { kind = "hearth" }, { kind = "walk" } }, 1 end
+		-- The arrow on the hearth leg shows its icon on the dial ("instruction"): the travel button lies on it (#4975).
+		local mode = N.arrow.GetMode
+		N.arrow.GetMode = function() return N.arrow.frame:IsShown() and "instruction" or nil end
 		local function look()
 			stub.runTimers()
 			return { P.Wanted() ~= nil, P.button ~= nil and P.button:IsShown(), N.arrow.frame:IsShown() }
@@ -465,7 +468,7 @@ fn keep_the_arrow_when_hidden_keeps_the_arrow_its_travel_button_and_chime_and_ta
 		emit(look())
 		Polestar.SetHidden(false)
 		emit(look())
-		N.GetRoute = route
+		N.GetRoute, N.arrow.GetMode = route, mode
 		-- The chime: none from a hidden arrow, one from a kept one; every other sound stays silent.
 		local function target(wx, wy) local m, x, y = nav.mapPoint(wx, wy); N.SetTarget(m, x, y, "T") end
 		Polestar.SetHidden(true)
@@ -556,7 +559,22 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	),
 	("Polestar/Rares/Toast.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the rare card's secure Target button: let go of with the card"),
 	("Polestar/UI/NameTargets.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the guide's clickable names (secure): hidden with the window, out of combat (in a fight their driver hides them)"),
+	(
+		"Polestar/UI/RowItems.lua",
+		"UIParent",
+		2,
+		"POLESTAR_HIDDEN",
+		"the guide rows' item buttons (secure) and the frames blocking a stale one in a fight: over the icon under the pointer, let go of with the window out of combat",
+	),
+	(
+		"Polestar/UI/GuideFrameKindCraft.lua",
+		"UIParent",
+		1,
+		"POLESTAR_HIDDEN",
+		"the profession window's Open <Profession> button's holder (secure): hidden with its row, out of combat (in a fight its driver hides it)",
+	),
 	("Polestar/Theme/Widgets.lua", "UIParent", 2, "POLESTAR_HIDDEN", "the menu and its click-catcher: the ways back open it; one open as Polestar hides closes"),
+	("Polestar/UI/GuideFrameKindCraft.lua", "UIParent", 1, "secure:Hide()", "the profession card's Open button (secure): over the card out of combat, hidden with it"),
 	("Polestar/UI/Launcher.lua", "UIParent", 1, "PaintHidden", "the floating button: a way back, dimmed"),
 	("Polestar/UI/GameMenu.lua", "UIParent", 3, "SetHidden", "the game menu's Polestar button: a way back, in the game's own menu"),
 	(
@@ -570,12 +588,14 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	("Polestar/Maps/Coords.lua", "Minimap", 1, "Hidden", "the minimap coordinates: off while hidden"),
 	("Polestar/Nav/Pins.lua", "Minimap", 3, "Hidden", "the minimap's pins, trail and areas: nothing drawn while hidden"),
 	("Polestar/Maps/RouteLines.lua", "Minimap", 1, "Hidden", "the minimap's route line: off while hidden"),
+	("Polestar/Nav/Nodes.lua", "Minimap", 1, "Hidden", "the gathering spawn rings on the minimap: none while hidden"),
 	("Polestar/Maps/MobMarkers.lua", "parent", 1, "GuideShown", "the spawn markers on the minimap and the legend's swatches (on the world map, under its view's frame): drawn only with ns.GuideShown"),
 	("Polestar/Maps/MobMarkers.lua", "map", 1, "GuideShown", "the spawn markers' legend on the world map: shown only with ns.GuideShown"),
 	("Polestar/Maps/MobMarkers.lua", "legend", 1, "GuideShown", "the legend's rows: with the legend"),
 	("Polestar/Maps/MobMarkers.lua", "r", 1, "GuideShown", "a legend row's chevron: with its row"),
 	("Polestar/Maps/RouteLines.lua", "mm", 1, "Hidden", "its driver, under the line's frame"),
 	("Polestar/Nav/MapCanvas.lua", "canvas", 1, "POLESTAR_HIDDEN", "a map's view frame, every map drawing's parent: hidden while Polestar is"),
+	("Polestar/Nav/MapCanvas.lua", "c", 1, "drop", "the frame on OpenMap's own view: hidden with the world map's view (so while Polestar is)"),
 	("Polestar/Maps/WorldMap.lua", "owner", 1, "Hidden", "the world map's info bar: off while hidden"),
 	("Polestar/QoL/XPMark.lua", "bar", 1, "Hidden", "the guide level on the XP bar: off while hidden"),
 	("Polestar/QoL/QuestXP.lua", "bar", 1, "Hidden", "the completed quest XP overlay: off while hidden"),

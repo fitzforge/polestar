@@ -436,7 +436,8 @@ emit({ worst = worst / 100000, budget = Path.budget, pumps = pumps, decodes = (P
 
 // A search leaves its decoded clusters for the next one (a walk or measure from nearby reads the same clusters): a
 // second search over them, once the first is done and the queue empty, decodes nothing. After Path.restSeconds with
-// no search they are dropped (but the one the player stands in), and the same search decodes them again.
+// no search they are dropped (but the one the player stands in), and the same search decodes them again. Five minutes
+// since 0.4.4 (Fitz's pick): a walk asked 4 minutes after the last search (a craft between two trainers) decodes nothing.
 #[test]
 fn a_search_s_clusters_stay_decoded_for_the_next_search_until_the_router_has_rested_path_restseconds() {
 	let got = run(
@@ -452,19 +453,22 @@ local function walk()
 	return { found = got ~= nil and #got > 1, decodes = (Path.decodes or 0) - d0 }
 end
 local first = walk()
+stub.advance(240)
+local four = walk()
 stub.advance(Path.restSeconds - 5)
 local again = walk()
 stub.advance(Path.restSeconds + 1)
 local rested = walk()
-emit({ first = first, again = again, rested = rested, restSeconds = Path.restSeconds })"#,
+emit({ first = first, four = four, again = again, rested = rested, restSeconds = Path.restSeconds })"#,
 		"",
 		vec![Addon::name("Polestar_Nav")],
 	);
-	assert_eq!(got["restSeconds"], 60);
-	for k in ["first", "again", "rested"] {
+	assert_eq!(got["restSeconds"], 300);
+	for k in ["first", "four", "again", "rested"] {
 		assert_eq!(got[k]["found"], true, "{k}: {got}");
 	}
 	assert!(got["first"]["decodes"].as_i64().unwrap() > 0, "{got}");
+	assert_eq!(got["four"]["decodes"], 0, "the same walk 4 minutes later decodes nothing: {got}");
 	assert_eq!(got["again"]["decodes"], 0, "the same walk again within the rest decodes nothing: {got}");
 	assert!(got["rested"]["decodes"].as_i64().unwrap() > 0, "after the rest the clusters were dropped: {got}");
 }
@@ -640,7 +644,7 @@ end
 local first = walk({ x = -24.96, y = -878.613 }, { x = 2246.1, y = 239.8, z = 34.3 })
 local pooled = #pool()
 stub.advance(5)
-if EMPTY then S.Rest() end
+if EMPTY then local p = pool() for i = #p, 1, -1 do p[i] = nil end end
 local step = walk({ x = -651.7, y = 1270.2 }, { x = -635.2, y = 1186.6 })
 emit({ first = first, pooled = pooled, step = step })"#;
 
@@ -1407,6 +1411,14 @@ emit(got)"#,
 	assert_eq!(avoided.len(), 1);
 	assert_eq!((&avoided[0]["id"], &avoided[0]["name"], &avoided[0]["areaId"]), (&json!("alliance-southshore"), &json!("Southshore"), &json!(271)));
 	assert!(avoided[0]["x"].is_number() && avoided[0]["y"].is_number(), "the town has a place, for the walk piece that passes it");
+	// The straight way the walk did not take: the stretch of the line from start to goal inside the town, in the walk's
+	// own direction (the route lines draw it red).
+	let seg: Vec<f64> = avoided[0]["seg"].as_array().expect("a straight stretch through the town").iter().map(|v| v.as_f64().unwrap()).collect();
+	assert_eq!(seg.len(), 4);
+	let (x1, y1, x2, y2) = (seg[0], seg[1], seg[2], seg[3]);
+	assert!(x1 < -500.0 && x2 < x1 && x2 > -1200.0, "inside the walk, in its direction: {seg:?}");
+	assert!(((y2 - y1) / (x2 - x1) - (-540.0 - -560.0) / (-1200.0 - -500.0)).abs() < 1e-6, "on the straight line between its ends: {seg:?}");
+	assert!(((y1 - -560.0) / (x1 - -500.0) - (-540.0 - -560.0) / (-1200.0 - -500.0)).abs() < 1e-6, "on the straight line between its ends: {seg:?}");
 	assert_eq!(got["alliance"]["avoided"], json!({}), "the Alliance's own town is no detour");
 	assert_eq!(got["into"]["hubs"], json!([{ "id": "alliance-southshore", "name": "Southshore", "areaId": 271 }]));
 	assert_eq!(got["into"]["avoided"], json!({}), "a town the walk enters is not one it goes round");

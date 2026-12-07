@@ -5,14 +5,15 @@
 // parseGuide(text, file, diag) -> guide | null
 //   guide = { file, id, line, header: { ... }, lines: { <headerKey>: line, pros: [line], cons: [line], rewards: [line], nextOf: { <id>: line } }, steps: [step], sections?: [section] }
 //   (header.next: the `next` guide ids in order; header.nextWhen: { <id>: predicate with its line } for `next <id> when ...`)
-//   step  = { line, title, only, tip, image?, when?: [predicate], label?, along?, skipto?, section?, goals: [goal] }
+//   step  = { line, title, only, tip, image?, when?: [predicate], label?, along?, skipto?, keep?, section?, goals: [goal] }
 //   section = { line, skill, skillQuoted?, from, to, first } (a column-0 `section <Profession> <from>-<to>` line:
 //   a profession guide's skill range as a heading; `first`: the index in steps of its first step; a step's
 //   `section` is the 1-based index in guide.sections of the section it is under)
 //   (image: { path, ext, w, h, line }, images.js parseImagePath; w/h null unless written)
 //   (when: tools/lib/dsl/when.js predicates, each with its line; only on a step that has one;
 //   label: the step's name; along: true, or the label `along until` names; labelLine/alongLine: their lines;
-//   skipto: [{ to, when: predicate, line }], the step's `skipto <label> when <predicate>` lines in order)
+//   skipto: [{ to, when: predicate, line }], the step's `skipto <label> when <predicate>` lines in order;
+//   keep: { kind, reason, line }, its `keep <kind> <reason>` line)
 //   goal  = { line, verb, zone, note, ...positional/modifier fields }
 // `zone` on a goal is the zone spec in effect ({ name } | { map }, with line),
 // shared by every goal under the same header/step `zone` line.
@@ -26,7 +27,7 @@
 
 const { lexLine } = require('./lexer');
 const { parseConditions, FACTIONS } = require('./conditions');
-const { parseWhen, readStandingText, STANDINGS } = require('./when');
+const { parseWhen, readStandingText, STANDINGS, WAY_RE } = require('./when');
 const { readMoney } = require('./money');
 const { parseImagePath, parseImageSize } = require('./images');
 const { levelPoint } = require('../game/xp');
@@ -39,13 +40,19 @@ const COORD_RE = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/;
 // A step label (`label camp`, `along until camp`): letters, digits, `-` and `_`, as written.
 const LABEL_RE = /^[A-Za-z0-9_-]+$/;
 
-const HEADER_KEYS = ['guide', 'title', 'levels', 'zone', 'faction', 'race', 'class', 'next', 'category', 'folder', 'keywords', 'collects', 'reward', 'why', 'author', 'version', 'coords', 'pitch', 'pro', 'con'];
+const HEADER_KEYS = ['guide', 'title', 'levels', 'zone', 'faction', 'race', 'class', 'next', 'category', 'kind', 'skills', 'folder', 'keywords', 'collects', 'reward', 'why', 'author', 'version', 'coords', 'pitch', 'pro', 'con'];
 // Lines inside a step that are not goals.
 // `loop`: the step's `goto` points are the spawn areas of its kill, collect
 // and interact goals (resolve.js, applyLoop).
+// `area <zone> "<name>" …`: a gathering area its skill or collect goal may pick (parseAreaCandidate).
 // `skipto <label> when <predicate>`: when the route reaches the step and the
 // predicate holds, it jumps to the labelled step (resolve.js, checkLabels).
-const STEP_KEYS = ['zone', 'only', 'tip', 'image', 'when', 'label', 'along', 'background', 'skipto', 'loop'];
+// `keep <kind> <reason>`: a leveling guide's step of places only stays a step
+// of its own, for the reason given (resolve.js, markVias); KEEP_KINDS.
+const STEP_KEYS = ['zone', 'only', 'tip', 'image', 'when', 'label', 'along', 'background', 'skipto', 'loop', 'area', 'keep'];
+// Why a step of places only stays a step: a door or a cave's mouth the walking maps can't see, an instance's
+// entrance, a boarding whose timing the route can't plan, a phasing or event trigger, a spot to stand at for safety.
+const KEEP_KINDS = ['door', 'instance', 'boarding', 'phasing', 'safety'];
 
 // `group [N]`: the goal needs a group (of N players), shown in the guide window.
 // `either`: one of a set in its step; the step is done when any one of the set is.
@@ -69,10 +76,13 @@ const MODS = {
 	// `gather [<Profession> <rank>] [levels <min>-<max>]`: this bag count is its item's gather way (a profession
 	// guide's material, which the section's `auction` goal buys instead when the player chooses to buy it).
 	collect: [...COMMON, ...COORDS, 'npc', 'quest', 'count', 'nearest', 'anywhere', 'gather', 'upto'],
-	goto: [...COMMON, 'map', 'r', 'frame'],
+	// `goto x,y "Anvil" nearest`: one of the step's places (2+), the arrow takes the nearest (a station).
+	goto: [...COMMON, 'map', 'r', 'frame', 'nearest'],
 	talk: [...COMMON, ...COORDS, 'gossip', 'quest', 'upto'],
 	interact: [...COMMON, ...COORDS, 'quest', 'upto'],
-	use: [...COMMON, ...COORDS, 'quest', 'upto'],
+	// `use <item> anywhere`: used where the player stands (a crate to fill, a lure, a campfire kit): no place.
+	// `lure`: a fishing lure for the step's waters, shown only at one of them while the pole wears none.
+	use: [...COMMON, ...COORDS, 'quest', 'upto', 'anywhere', 'lure'],
 	sethome: [...COMMON, ...COORDS, 'npc'],
 	hearth: [...COMMON],
 	// `die "<Graveyard>" @x,y`: die and take the Spirit Healer's resurrection there (a deathskip).
@@ -84,8 +94,9 @@ const MODS = {
 	train: [...COMMON, ...COORDS, 'npc', 'gossip'],
 	buy: [...COMMON, ...COORDS, 'npc', 'count', 'nearest'],
 	// `auction <item> xN`: buy it at the Auction House (the arrow: the nearest auctioneer of the player's faction);
-	// applies while the player gets the item by buying it (Core/Materials.lua).
-	auction: ['text', 'optional', 'only', 'count'],
+	// applies while the player gets the item by buying it (Core/Materials.lua). `either` with a `task`: plans bought
+	// when the Auction House lists them, or "none listed" ticked.
+	auction: ['text', 'optional', 'only', 'count', 'either'],
 	vendor: [...COMMON, ...COORDS, 'npc', 'gossip'],
 	// `grind <npcId>`: the mob a level is reached on; the arrow leads to its nearest spawn area.
 	level: [...COMMON, 'grind'],
@@ -96,6 +107,11 @@ const MODS = {
 	// `skill <Profession> <N> nearest`: the step's `goto` points are its places; the arrow takes the nearest (#2529).
 	skill: [...COMMON, ...COORDS, 'nearest'],
 	learn: [...COMMON, ...COORDS, 'npc', 'item', 'nearest'],
+	// `spec <spellId>`: a profession specialisation the player picks (a row of the guide window); `npc`: who starts it.
+	spec: ['text', 'optional', 'only', 'either', ...COORDS, 'npc'],
+	// `way <key> "<Label>" [item <id>]`: one way of the guide's choice the player picks (a row of the guide window,
+	// kept per character and guide; `when way <key>` gates that way's steps); `item`: the row's icon.
+	way: ['text', 'only', 'either', 'item'],
 	// `cast <spellId> ["Name"]`: the player casts that spell while the goal is open.
 	cast: [...COMMON, ...COORDS],
 	craft: [...COMMON, ...COORDS, 'count', 'until'],
@@ -109,7 +125,7 @@ const MODS = {
 };
 const VERBS = Object.keys(MODS);
 const MOD_LABEL = { at: '@x,y', count: 'xN', text: '"text"', until: 'until <N>', upto: 'upto <N>', criteria: 'criteria <n>', frame: 'era`/`live', xp: 'xp <N>', money: 'money <amount>', group: 'group [N]', grind: 'grind <npcId>' };
-const MOD_WORDS = ['map', 'npc', 'object', 'item', 'quest', 'r', 'lvl', 'optional', 'only', 'until', 'criteria', 'era', 'live', 'nearest', 'anywhere', 'gather', 'reward', 'choose', 'xp', 'money', 'group', 'direct', 'gossip', 'grind', 'either', 'off', 'upto'];
+const MOD_WORDS = ['map', 'npc', 'object', 'item', 'quest', 'r', 'lvl', 'optional', 'only', 'until', 'criteria', 'era', 'live', 'nearest', 'anywhere', 'gather', 'reward', 'choose', 'xp', 'money', 'group', 'direct', 'gossip', 'grind', 'either', 'off', 'upto', 'lure'];
 // A party or raid: 2 to 40 players.
 const GROUP_MIN = 2;
 const GROUP_MAX = 40;
@@ -405,9 +421,20 @@ function parseGuide(text, file, diag) {
 			} else if (kw === 'image') {
 				parseImage(step, toks, ln, err);
 			} else if (kw === 'loop') {
-				if (toks.length > 1) err(ln, '`loop` takes nothing');
+				// Farming loops (`loop <zone> …`) gave way to gathering areas and fishing waters in 0.4.4.
+				if (toks.length > 1) err(ln, '`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> "<name>" …`)', 'area <zone> "<name>" … (docs/GUIDE_FORMAT.md, "Gathering areas")');
 				else if (step.loop) err(ln, 'duplicate `loop` in step');
 				else step.loop = ln;
+			} else if (kw === 'keep') {
+				const kind = toks.length > 1 && !toks[1].quoted ? toks[1].text.toLowerCase() : null;
+				const reason = toks.length > 2 ? unquoteRest(line, lex, 2) : null;
+				if (step.keep) err(ln, 'duplicate `keep` in step');
+				else if (!kind || !KEEP_KINDS.includes(kind)) err(ln, `\`keep\` needs a kind: ${KEEP_KINDS.join(', ')}`, 'keep <kind> <reason>');
+				else if (!reason) err(ln, `\`keep ${kind}\` needs its reason: keep ${kind} <why the step stays a step of its own>`);
+				else step.keep = { kind, reason, line: ln };
+			} else if (kw === 'area') {
+				const c = parseAreaCandidate(lex, ln, err);
+				if (c) (step.areas ||= []).push(c);
 			} else {
 				const tip = unquoteRest(line, lex, 1);
 				if (!tip) {
@@ -461,6 +488,151 @@ function parseGuide(text, file, diag) {
 	return guide;
 }
 
+// The words of an `area <zone> "<name>" …` line after its name.
+const AREA_WORDS = new Set(['near', 'lvl', 'count', 'lap', 'gain', 'yield', 'levels', 'items', 'only', 'live', 'starter', 'respawn', 'skill', 'nodes', 'beasts', 'stands', 'at']);
+const AREA_USAGE =
+	'usage: area <zone> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] [stands <x,y> …] at <x,y> <x,y> <x,y> …';
+
+// `area <zone or map <uiMapID>> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep>
+// [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>]
+// [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …`: a gathering area a `skill` or `collect`
+// goal of its step may pick at runtime (docs/GUIDE_FORMAT.md, "Gathering areas"; parse.rs parse_area_candidate).
+// `near`: the name is the subzone nearest open ground; `skill`: the profession rank it asks (a water's, where no fish
+// get away); `nodes`: the node kinds the step gathers there (their spawn markers); `beasts`: the creatures it skins
+// there, how many of each, most first; `at`: its outline (three corners or more); points in the Era frame unless
+// `live`.
+function parseAreaCandidate(lex, ln, err) {
+	const toks = lex.tokens;
+	const word = (t) => !t.quoted && AREA_WORDS.has(t.text.toLowerCase());
+	let i = 1;
+	while (i < toks.length && !toks[i].quoted && !word(toks[i])) i++;
+	let zone;
+	if (i === 1) {
+		err(ln, '`area` needs its zone first', AREA_USAGE);
+		return null;
+	} else if (!toks[1].quoted && toks[1].text.toLowerCase() === 'map') {
+		if (i !== 3 || !INT_RE.test(toks[2].text) || Number(toks[2].text) <= 0) {
+			err(ln, 'malformed `area map <uiMapID>`', AREA_USAGE);
+			return null;
+		}
+		zone = { map: Number(toks[2].text), line: ln };
+	} else {
+		zone = { name: toks.slice(1, i).map((t) => t.text).join(' '), line: ln };
+	}
+	if (!toks[i] || !toks[i].quoted || !toks[i].text.trim()) {
+		err(ln, '`area` needs its name in quotes after the zone', AREA_USAGE);
+		return null;
+	}
+	const out = { line: ln, zone, name: toks[i].text.trim() };
+	i++;
+	const points = (key) => {
+		const pts = [];
+		while (i < toks.length && !word(toks[i])) {
+			const [x, y, more] = toks[i].text.split(',');
+			if (more !== undefined || !NUM_RE.test(x || '') || !NUM_RE.test(y || '')) {
+				err(ln, `malformed \`${key}\` point "${toks[i].text}" in \`area\` (expected x,y)`, AREA_USAGE);
+				return null;
+			}
+			pts.push([Number(x), Number(y)]);
+			i++;
+		}
+		return pts;
+	};
+	while (i < toks.length) {
+		const w = toks[i].text.toLowerCase();
+		if (!word(toks[i])) {
+			err(ln, `unexpected "${toks[i].text}" in \`area\``, AREA_USAGE);
+			return null;
+		}
+		i++;
+		const key = w === 'at' ? 'poly' : w;
+		if (out[key] !== undefined) {
+			err(ln, `duplicate \`${w}\` in \`area\``);
+			return null;
+		}
+		if (w === 'near' || w === 'live' || w === 'starter') {
+			out[w] = true;
+		} else if (w === 'at' || w === 'stands') {
+			// `stands`: a water's fishing stands, land at its shore in cast range (the arrow's targets).
+			const pts = points(w);
+			if (!pts) return null;
+			if (w === 'stands' && !pts.length) {
+				err(ln, '`stands` in `area` needs one point or more: stands <x,y> …', AREA_USAGE);
+				return null;
+			}
+			out[key] = pts;
+		} else if (w === 'nodes') {
+			const t = toks[i];
+			const names = t && t.quoted ? t.text.split(',').map((n) => n.trim()) : [];
+			if (!names.length || names.some((n) => !n)) {
+				err(ln, '`nodes` in `area` needs the node kinds in quotes: nodes "<kind>,<kind>"', AREA_USAGE);
+				return null;
+			}
+			out.nodes = names;
+			i++;
+		} else if (w === 'beasts') {
+			const parts = toks[i] && !toks[i].quoted ? toks[i].text.split(',') : [];
+			if (!parts.length || parts.some((p) => !/^\d+:\d+$/.test(p) || Number(p.split(':')[0]) <= 0)) {
+				err(ln, '`beasts` in `area` needs <npc>:<count>[,<npc>:<count>…]', AREA_USAGE);
+				return null;
+			}
+			out.beasts = parts.join(',');
+			i++;
+		} else if (w === 'items') {
+			const ids = toks[i] && !toks[i].quoted ? toks[i].text.split(',') : [];
+			if (!ids.length || ids.some((x) => !INT_RE.test(x) || Number(x) <= 0)) {
+				err(ln, '`items` in `area` needs item ids: <id>[,<id>…]', AREA_USAGE);
+				return null;
+			}
+			out.items = ids.map(Number);
+			i++;
+		} else if (w === 'levels') {
+			const m = toks[i] && !toks[i].quoted ? toks[i].text.match(/^(\d+)-(\d+)$/) : null;
+			if (!m || Number(m[1]) > Number(m[2])) {
+				err(ln, '`levels` in `area` needs <min>-<max>', AREA_USAGE);
+				return null;
+			}
+			out.levels = [Number(m[1]), Number(m[2])];
+			i++;
+		} else if (w === 'only') {
+			const t = toks[i];
+			if (!t) {
+				err(ln, '`only` in `area` needs a condition list', AREA_USAGE);
+				return null;
+			}
+			const c = parseConditions(t.text.replace(/\s*,\s*/g, ','), 'any');
+			for (const e of c.errors) err(ln, e);
+			if (c.errors.length) return null;
+			out.only = c.value;
+			i++;
+		} else {
+			const t = toks[i];
+			const v = t && NUM_RE.test(t.text) ? Number(t.text) : NaN;
+			if (!(v > 0)) {
+				err(ln, `\`${w}\` in \`area\` needs a positive number`, AREA_USAGE);
+				return null;
+			}
+			out[w] = v;
+			i++;
+		}
+	}
+	if (!out.poly || out.poly.length < 3) {
+		err(ln, 'an `area` needs its outline: three points or more after `at`', AREA_USAGE);
+		return null;
+	}
+	for (const k of ['lvl', 'count', 'lap']) {
+		if (!out[k]) {
+			err(ln, `\`area\` needs \`${k}\``, AREA_USAGE);
+			return null;
+		}
+	}
+	if (!out.gain === !out.yield) {
+		err(ln, '`area` needs one of `gain` (skill points a sweep) or `yield` (items a sweep)', AREA_USAGE);
+		return null;
+	}
+	return out;
+}
+
 function parseZoneSpec(line, lex, ln, err) {
 	const toks = lex.tokens;
 	if (toks.length < 2) {
@@ -501,8 +673,23 @@ function parseHeader(guide, kw, line, lex, ln, err, warn) {
 		case 'pitch':
 		case 'why':
 		case 'folder':
+		case 'kind':
 			h[kw] = rest;
 			return;
+		case 'skills': {
+			// `skills Skinning, Leatherworking`: the skill lines a profession guide levels (a paired guide: both).
+			const names = rest.split(',').map((w) => w.trim().replace(/^"(.*)"$/, '$1'));
+			if (names.some((w) => !w)) {
+				err(ln, '`skills` has an empty entry (expected a comma list of professions)');
+				return;
+			}
+			if (new Set(names.map((w) => w.toLowerCase())).size !== names.length) {
+				err(ln, '`skills` names the same profession twice');
+				return;
+			}
+			h.skills = names;
+			return;
+		}
 		case 'keywords': {
 			// `keywords a, b, c`: extra search words for the guide menu.
 			const words = rest.split(',').map((w) => w.trim());
@@ -860,13 +1047,19 @@ function parsePositional(verb, goal, toks, line, lex, ln, err, spans) {
 		case 'learn':
 		case 'craft':
 		case 'buff':
-		case 'cast': {
+		case 'cast':
+		case 'spec': {
 			if (!t) return err(ln, `\`${verb}\` needs a spell id`), -1;
 			goal.spell = parseId(t, 'spell', ln, err);
 			if (goal.spell === null) return -1;
 			i++;
 			if (quotedAt(i)) goal.spellName = toks[i++].text;
 			return i;
+		}
+		case 'way': {
+			if (!t || t.quoted || !WAY_RE.test(t.text)) return err(ln, t && !t.quoted ? `malformed way "${t.text}" (lower-case letters, digits and -, a letter first)` : '`way` needs a key and a label: way <key> "<Label>"'), -1;
+			goal.way = t.text;
+			return i + 1;
 		}
 		case 'rep': {
 			const usage = '`rep` needs a faction and a standing: rep <Faction> <Standing> or rep <factionId> <Standing>';
@@ -1012,6 +1205,13 @@ function parseGoal(verb, line, lex, ln, err, warn) {
 			case 'item': {
 				if (!use(word)) return null;
 				if (goal[word] !== undefined) return err(ln, `\`${word}\` already given positionally`), null;
+				// `learn <spell> npc <id>,<id>…`: several trainers, the arrow takes the nearest of them.
+				const list = word === 'npc' && verb === 'learn' && toks[i + 1] && !toks[i + 1].quoted && /^\d+(,\d+)+$/.test(toks[i + 1].text);
+				if (list) {
+					goal.npcs = toks[i + 1].text.split(',').map(Number);
+					i += 2;
+					continue;
+				}
 				const v = intArg(i + 1, `${word} id`);
 				if (v === null) return null;
 				goal[word] = v;
@@ -1161,6 +1361,11 @@ function parseGoal(verb, line, lex, ln, err, warn) {
 				goal.direct = true;
 				i++;
 				continue;
+			case 'lure':
+				if (!use('lure')) return null;
+				goal.lure = true;
+				i++;
+				continue;
 			case 'upto': {
 				if (!use('upto')) return null;
 				const v = intArg(i + 1, 'count');
@@ -1226,4 +1431,4 @@ function parseGoal(verb, line, lex, ln, err, warn) {
 	return goal;
 }
 
-module.exports = { parseGuide, VERBS, MODS, MOD_WORDS, HEADER_KEYS, STEP_KEYS, ID_RE, RANKS, QUALITIES, STANDINGS };
+module.exports = { parseGuide, VERBS, MODS, MOD_WORDS, HEADER_KEYS, STEP_KEYS, KEEP_KINDS, ID_RE, RANKS, QUALITIES, STANDINGS };

@@ -189,6 +189,10 @@ local function elsewhere(active)
 				if g.id ~= active.id then routes[#routes + 1] = { plan = planOf(g), live = t.live, leveling = pass == 1 } end
 				local lk = g.lookup
 				if lk and (lk.kind == "pickup" or lk.kind == "handin") and lk.id ~= nil then keys[#keys + 1] = { key = lk.id, handin = lk.kind == "handin" } end
+				-- Several dungeons' pick-up or hand-in guide (Dungeons.PickupsGuide, HandinsGuide): each of them.
+				if lk and (lk.kind == "pickups" or lk.kind == "handins") and type(lk.id) == "string" then
+					for k in lk.id:gmatch("[^,]+") do keys[#keys + 1] = { key = k, handin = lk.kind == "handins" } end
+				end
 			end
 		end
 	end
@@ -358,6 +362,64 @@ function Plan.Unneeded()
 	return out
 end
 
+-- Whether guide g has an accept of quest q for this character: the title
+-- the accept gives q (false when it gives none), else nil.
+local function acceptIn(g, q, player)
+	local G = ns.Guides
+	for _, step in ipairs(g and g.steps or {}) do
+		if G.Matches(step.only, player) then
+			for _, goal in ipairs(step.goals or {}) do
+				if goal.t == "accept" and goal.quest == q and G.Matches(goal.only, player) then return goal.title or false end
+			end
+		end
+	end
+	return nil
+end
+
+-- The guide of the active tab's route that takes quest q (the Engine's
+-- "Not for you" line, #4158): the active guide when it has an accept of q,
+-- else the nearest guide before it on the route that does, else the first
+-- one after it. Looked up when asked, once per quest until Plan.Invalidate.
+-- -> its id, its title (its id when it has none) and the title its accept
+-- gives q (nil when it gives none), or nil (no guide of the route takes q,
+-- or no guide open).
+function Plan.TakenIn(q)
+	local E, G = ns.Engine, ns.Guides
+	local active = E and E.GetGuide and E.GetGuide()
+	if not (active and q) then return nil end
+	local plan = planOf(active)
+	plan.taken = plan.taken or {}
+	local hit = plan.taken[q]
+	if hit == nil then
+		hit = false
+		local here = plan.chapter or 0
+		local order = {}
+		for id, ch in pairs(plan.seen) do
+			if id ~= active.id then order[#order + 1] = { id = id, ch = ch } end
+		end
+		-- Before the active guide nearest first, then after it in route order.
+		table.sort(order, function(a, b)
+			local ab, bb = a.ch < here, b.ch < here
+			if ab ~= bb then return ab end
+			if ab then return a.ch > b.ch end
+			return a.ch < b.ch
+		end)
+		table.insert(order, 1, { id = active.id })
+		local player = ns.Compat.GetPlayerInfo() or {}
+		for _, o in ipairs(order) do
+			local g = o.id == active.id and active or G.Get(o.id)
+			local title = g and acceptIn(g, q, player)
+			if title ~= nil then
+				hit = { guide = o.id, title = g.title or o.id, quest = title or nil }
+				break
+			end
+		end
+		plan.taken[q] = hit
+	end
+	if not hit then return nil end
+	return hit.guide, hit.title, hit.quest
+end
+
 -- Whether an accept on the active tab's route, at its live step or after it,
 -- needs quest q first (the accept's `pre` or `preAny`).
 function Plan.OpensAhead(q)
@@ -463,11 +525,12 @@ local function finished(q)
 end
 
 -- The ready, non-failed quests in the current log, once each, in log order.
+-- With a quest id, consider just that log entry.
 -- Completion history is not readiness: a repeatable can be ready again.
-function Plan.Ready()
+function Plan.Ready(quest)
 	local C, out, seen, now = ns.Compat, {}, {}, GetTime()
 	for q, untilTime in pairs(turned) do if untilTime <= now then turned[q] = nil end end
-	for _, q in ipairs(C.GetLogQuests() or {}) do
+	for _, q in ipairs(C.GetLogQuests(quest and { [quest] = true }) or {}) do
 		if not seen[q] and not turned[q] and not C.IsQuestFailed(q) and finished(q) then
 			out[#out + 1], seen[q] = q, true
 		end
@@ -535,18 +598,19 @@ end
 -- from what the route's sums read (Levels.ForGuide): grey for the character;
 -- a loot it still needs that drops rarely (Levels.LootKills: RARE kills or
 -- more a drop); what it gives now (xpNow) against the level's XP, under LOW
--- low and from GOOD good. -> key ("grey" | "rare" | "low" | "good"), text,
--- xp (what it gives now | nil) | nil (nothing known). Never loads the Codex.
+-- low and from GOOD good. -> key ("grey" | "rare" | "low" | "good" | nil),
+-- text | nil, xp (what it gives now | nil): the xp even without a verdict.
+-- Never loads the Codex.
 local RARE, LOW, GOOD = 8, 0.04, 0.12
 local WORTH = { grey = L["Grey for your level"], rare = L["Rare drop, slow"],
 	low = L["Low XP for the walk"], good = L["Good XP: worth keeping"] }
 function Plan.Worth(q)
 	local C, X, Lv = ns.Compat, ns.Codex, ns.Levels
 	local level = (C.GetPlayerInfo() or {}).level
-	if grey(C, q, level) then return "grey", WORTH.grey end
 	local rec = X and X.Quest and X.Quest(q)
+	local xp = rec and level and xpNow(C, q, level) or nil
+	if grey(C, q, level) then return "grey", WORTH.grey, xp end
 	if not (rec and level) then return nil end
-	local xp = xpNow(C, q, level)
 	if Lv and Lv.LootKills and not C.IsQuestReadyForTurnIn(q) then
 		local have = C.GetQuestObjectives and C.GetQuestObjectives(q) or {}
 		for i, o in ipairs(rec.objectives or {}) do
@@ -561,7 +625,7 @@ function Plan.Worth(q)
 		if xp < need * LOW then return "low", WORTH.low, xp end
 		if xp >= need * GOOD then return "good", WORTH.good, xp end
 	end
-	return nil
+	return nil, nil, xp
 end
 
 -- The finished quests in the log that the active tab's route hands in from
@@ -700,17 +764,41 @@ end
 
 -- The quests in the log that no guide of the route uses (chainQuests of
 -- guide `id`, else the active tab's guide), nor any other open tab's chain
--- or a dungeon open in a tab: { { quest, title, ready }, ... } in log order
+-- or a dungeon open in a tab: { { quest, title, ready }, ... } in log order.
+-- A guide that is no leveling guide (a dungeon's, a hand-in, a Lookup or
+-- class guide) is a side trip: the log is judged against the character's
+-- leveling route too, the first leveling tab's, else the leveling guide for
+-- the character now (Guides.Suggest), not that guide alone (#3999: with only
+-- a dungeon tab open, every quest of the leveling route read as off-route)
 -- (ready: finished, to hand in). Picked up off the route; the player keeps
 -- or abandons them. nil when it can't say (no guide, a guide of a chain not
 -- loaded). Only when the end card or the guide-end window shows.
+-- With guideWindow.offRouteDungeons off (#4288), a dungeon's quest or one
+-- that leads to it (Dungeons.QuestMark, the dungeon mark) is left out: kept
+-- for a later run, not counted as off the route.
 function Plan.OffRoute(id)
 	local E, C, G = ns.Engine, ns.Compat, ns.Guides
 	local active = (id and G.Get(id)) or (E and E.GetGuide and E.GetGuide())
 	if not active then return nil end
 	local sets = { chainQuests(active) }
 	if not sets[1] then return nil end
-	for _, t in ipairs(E.TabLiveSteps and E.TabLiveSteps() or {}) do
+	local tabs = E.TabLiveSteps and E.TabLiveSteps() or {}
+	if not leveling(active) then
+		local route
+		for _, t in ipairs(tabs) do
+			if t.guide and leveling(t.guide) then route = t.guide; break end
+		end
+		if not route then
+			local suggested = G.Suggest and G.Suggest()
+			route = suggested and G.Get(suggested)
+			if route then
+				local set = chainQuests(route)
+				if not set then return nil end
+				sets[#sets + 1] = set
+			end
+		end
+	end
+	for _, t in ipairs(tabs) do
 		if t.guide and t.guide.id ~= active.id then
 			local set = chainQuests(t.guide)
 			if not set then return nil end
@@ -718,8 +806,10 @@ function Plan.OffRoute(id)
 		end
 	end
 	local dungeons, out = elsewhere(active).dungeons, {}
+	local D = ns.Dungeons
+	local skipDungeon = ns.Get("guideWindow.offRouteDungeons") == false and D and D.QuestMark
 	for _, q in ipairs(C.GetLogQuests() or {}) do
-		local used = dungeons[q] ~= nil
+		local used = dungeons[q] ~= nil or (skipDungeon and D.QuestMark(q) ~= nil) or false
 		for _, set in ipairs(sets) do
 			if used then break end
 			used = set[q] == true
@@ -729,7 +819,7 @@ function Plan.OffRoute(id)
 	return out
 end
 
-for _, event in ipairs({ "GUIDES_REGISTERED", "PACKS_CHANGED", "GUIDE_CHANGED", "ROUTE_CHOSEN", "CODEX_LOADED", "DUNGEON_ANSWERED" }) do
+for _, event in ipairs({ "GUIDES_REGISTERED", "PACKS_CHANGED", "ROUTE_CHOSEN", "CODEX_LOADED", "DUNGEON_ANSWERED" }) do
 	ns.On(event, Plan.Invalidate)
 end
 -- TABS_CHANGED comes after every step update of a tab (each goal ticked: a
@@ -747,6 +837,23 @@ ns.On("TABS_CHANGED", function(list)
 		if now[i] ~= tabGuides[i] then same = false; break end
 	end
 	tabGuides = now
+	if same then others = nil else Plan.Invalidate() end
+end)
+-- GUIDE_CHANGED: another tab came to the front, or a tab took another guide.
+-- A switch between the same open guides changes only which route is the
+-- active one (elsewhere); the routes and chain quests stay, as for
+-- TABS_CHANGED above. Rebuilding them on every switch walked every guide
+-- of each open tab's chain again: 17-24 ms of each tab switch.
+ns.On("GUIDE_CHANGED", function()
+	local E, G = ns.Engine, ns.Guides
+	local open = E and E.TabIds and E.TabIds() or {}
+	local n = 0
+	for _ in pairs(open) do n = n + 1 end
+	local same = n == #tabGuides
+	for i = 1, #tabGuides do
+		local g = tabGuides[i]
+		if not (g and open[g.id] and G.Get(g.id) == g) then same = false; break end
+	end
 	if same then others = nil else Plan.Invalidate() end
 end)
 -- "Dungeons in my route" (behavior.dungeons; a profile switch changes every setting).

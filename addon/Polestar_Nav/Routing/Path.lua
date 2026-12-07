@@ -196,7 +196,8 @@ end
 -- Terrain evidence needs the start's height, which Forever's client does not
 -- report, and it never covers the platforms and decks the maps leave out. So a
 -- start without it still departs from TravelData's own places (a flight master,
--- a dock or deck, the tram's ends, a portal's ends: the table is the evidence),
+-- a dock or deck, the tram's ends, a portal's ends, a class teleport's landing:
+-- the table is the evidence),
 -- and on open ground from a cell beside the player's on their storey: the node
 -- is not indoor ground (floors and walls stack there: a lift shaft's top, the
 -- Undercity's ring), no farther than the centre of a diagonal neighbour, no
@@ -355,7 +356,12 @@ end
 function Grid.costAt(tree, node)
 	return label(tree, node, PAGE + 1)
 end
-local pool, POOL = {}, 1
+-- Grid trees given up wait in the pool (POOL of them) for the next tree asked: an endpoint connection's, or a new
+-- search scratch's. A tree's pages are filled again, not grown key by key (a tree is 2-4 MB). Fitz's 0.4.4 probe at
+-- Red Cloud Mesa: the router grew 21 trees in two minutes of walking (13 endpoint trees, 6 for a new scratch), most
+-- of its 49 MB of garbage. The pool goes with the spare scratch (Search.Spare(nil): Path.spareSeconds after the router
+-- rests) and when it idles.
+local pool, POOL = {}, 4
 Path.treesMade = 0
 local function Tree()
 	local tree = table.remove(pool)
@@ -365,7 +371,7 @@ local function Tree()
 	end
 	return tree
 end
--- A tree given up (an endpoint tree st.endTrees no longer keeps) goes to the pool while it has room.
+-- A tree given up (an endpoint tree st.endTrees no longer keeps, a spare scratch's) goes to the pool while it has room.
 local function Release(tree)
 	if tree and #pool < POOL then
 		pool[#pool + 1] = tree
@@ -1358,6 +1364,32 @@ local function enters(a, b, disks)
 	return first
 end
 
+-- The stretch of the segment from a to b inside any of disks ({ x, y, r } each): the first fraction along it that is
+-- inside one and the last, within 0..1; nil when it is inside none.
+local function spanIn(a, b, disks)
+	local dx, dy = b.x - a.x, b.y - a.y
+	local A = dx * dx + dy * dy
+	if A <= 0 then
+		return nil
+	end
+	local first, last
+	for _, d in ipairs(disks) do
+		local fx, fy = a.x - d[1], a.y - d[2]
+		local B = 2 * (fx * dx + fy * dy)
+		local disc = B * B - 4 * A * (fx * fx + fy * fy - d[3] * d[3])
+		if disc >= 0 then
+			local root = sqrt(disc)
+			local t0, t1 = (-B - root) / (2 * A), (-B + root) / (2 * A)
+			t0, t1 = t0 < 0 and 0 or t0, t1 > 1 and 1 or t1
+			if t0 < t1 then
+				first = (not first or t0 < first) and t0 or first
+				last = (not last or t1 > last) and t1 or last
+			end
+		end
+	end
+	return first, last
+end
+
 -- The hubs (metadata D.hubs) hostile to profile that the drawn line enters: a point of it inside one of the hub's
 -- disks. -> { { id, name, areaId }, ... }, each hub once, in path order; {} without hubs or a profile.
 local function hubsOn(hubs, points, profile)
@@ -1393,7 +1425,8 @@ end
 -- The hostile hubs the walk goes round (display only; nothing here prices or changes the path): the ones the straight
 -- line between its ends would enter and the drawn line does not (it is not in entered, hubsOn's list), and that the
 -- drawn line passes within AVOID_NEAR yards of, so a bend the ground forced elsewhere is not called a detour.
--- -> { { id, name, areaId, x, y }, ... } in the order the straight line meets them (x, y: the town's place); {} without
+-- -> { { id, name, areaId, x, y, seg }, ... } in the order the straight line meets them (x, y: the town's place; seg:
+-- { x1, y1, x2, y2 }, the stretch of the straight line inside the town, the way the walk did not take); {} without
 -- hubs, a profile or a line.
 local AVOID_NEAR = 100
 
@@ -1446,7 +1479,10 @@ local function hubsAvoided(hubs, points, profile, entered)
 			sx, sy, n = sx + d[1], sy + d[2], n + 1
 		end
 		-- x, y: the town's place (the mean of its disks' centres), for the walk piece that passes it
-		out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId, x = n > 0 and sx / n or nil, y = n > 0 and sy / n or nil }
+		local a, b = points[1], points[#points]
+		local t0, t1 = spanIn(a, b, hit.hub.disks or {})
+		local seg = t0 and { a.x + (b.x - a.x) * t0, a.y + (b.y - a.y) * t0, a.x + (b.x - a.x) * t1, a.y + (b.y - a.y) * t1 } or nil
+		out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId, x = n > 0 and sx / n or nil, y = n > 0 and sy / n or nil, seg = seg }
 	end
 	return out
 end
@@ -1583,6 +1619,12 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	local st = State(map)
 	if not st then
 		return nil, "nodata"
+	end
+	-- A batch's place past its share of the batch (job.stopAt, Safe.many): stopped (job.stopHit), as at the ceiling
+	-- below, before another of its searches begins. (Grid.Expansions: run holds as many upvalues as Lua allows.)
+	if job and job.stopAt and Grid.Expansions() >= job.stopAt then
+		job.stopHit = true
+		return nil, "unreachable"
 	end
 	-- Walking on water is running, so the search weights water by 1 (and a format 1 map reads each edge's second
 	-- cost).
@@ -1812,6 +1854,13 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 			-- world only far away (the terrain buried under Stormwind's Trade District, reached by Leffe's maps only over
 			-- the mountains: 20 km) otherwise searched most of a continent's graph for seconds.
 			local detour = DETOUR * sqrt((to.x - from.x) ^ 2 + (to.y - from.y) ^ 2) + DETOUR_YD
+			-- A batch's place searched against the player's own walk (job.ceiling, Safe.many): once the cheapest open
+			-- vertex's cost plus its heuristic (which never overstates) passes the ceiling, every walk left costs more, and
+			-- the search stops (job.ceilingHit; job.ceilingFloor: the least such sum, which no walk left costs less than). Not on a
+			-- start tree cut at R under the ceiling: an entrance beyond R may still lead to a walk under it. A walk past the
+			-- detour costs at least its yards at the cheapest yard: when the ceiling is under that, the filtered search
+			-- (no detour, fewer vertices) can't find one under it either (job.ceilingDetour otherwise: Safe.find tries it).
+			local ceiling = job.ceiling and (not R or complete or job.ceiling <= R) and job.ceiling
 			local function relax(v, gv, yv, parent)
 				if not job.filtered and yv and yv > detour then
 					return
@@ -1864,6 +1913,19 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 					-- An abstract expansion (an entrance's edges, the clusters they reach decoded, a landing's grid
 					-- searches) can take far longer than a grid one: read the clock after each (#3640).
 					Path.Checkpoint()
+					if ceiling then
+						local f = ag[u] + (u == GOAL and 0 or h(u))
+						if f > ceiling then
+							job.ceilingHit = true
+							if not job.filtered and ceiling > detour * lower then job.ceilingDetour = true end
+							if not job.ceilingFloor or f < job.ceilingFloor then job.ceilingFloor = f end
+							return nil, "unreachable"
+						end
+					end
+					if job.stopAt and Grid.Expansions() >= job.stopAt then
+						job.stopHit = true
+						return nil, "unreachable"
+					end
 					if u == GOAL then
 						found = true
 						break
@@ -3397,6 +3459,15 @@ local function runAny(job)
 	return line, cost
 end
 
+-- With a ceiling (Safe.many), a search it stopped (solve.ceilingHit) counts as a failure, so every way Safe.find goes on
+-- after a walk it found dearer than the ceiling is searched too (the nearby surfaces of a goal's floor; the filtered
+-- search where a walk past the detour could cost less than the ceiling, solve.ceilingDetour): Safe.many then knows
+-- either that no walk costs at most the ceiling, or searches the place again without one.
+local function done(job, solve, ...)
+	job.ceilingHit, job.ceilingFloor, job.stopHit = solve.ceilingHit, solve.ceilingFloor, solve.stopHit
+	return ...
+end
+
 function Safe.find(job)
 	local from, to = job.from, job.to
 	local why
@@ -3407,7 +3478,8 @@ function Safe.find(job)
 	-- untouched (the scheduler uses it for priority between coroutine slices).
 	local solve = { map = job.map, from = from, to = to, waterWalking = job.waterWalking,
 		profile = job.profile, report = job.report or job.profile, style = job.style, danger = job.danger,
-		walkLevel = job.walkLevel, check = job.check, policy = job.policy, skipReport = job.costOnly }
+		walkLevel = job.walkLevel, check = job.check, policy = job.policy, skipReport = job.costOnly, ceiling = job.ceiling,
+		stopAt = job.stopAt }
 	repeat
 		solve.replan = nil
 		solve.endMiss, solve.endFloor, solve.yards, solve.reached, solve.localWalk = nil, nil, nil, nil, nil
@@ -3427,7 +3499,7 @@ function Safe.find(job)
 				and not retreats and Safe.line(solve,points,from,last) then
 				job.reached,job.yards,job.endFloor=stop,solve.yards,solve.endFloor
 				job.hubs,job.avoided,job.rescued=solve.hubs,solve.avoided,solve.rescued
-				return points,cost
+				return done(job, solve, points,cost)
 			end
 		end
 		if points and Safe.line(solve, points, from, to) then
@@ -3442,17 +3514,17 @@ function Safe.find(job)
 				job.walkChecked = true
 				job.yards, job.localWalk, job.endFloor = solve.yards, solve.localWalk, solve.endFloor
 				job.hubs, job.avoided, job.rescued = solve.hubs, solve.avoided, solve.rescued
-				if job.costOnly then return cost end
-				return points, cost
+				if job.costOnly then return done(job, solve, cost) end
+				return done(job, solve, points, cost)
 			end
 		end
 		job.blockedReason = solve.blockedReason or job.blockedReason
-		if not solve.replan and (solve.filtered or not solve.blockedReason) then break end
+		if solve.stopHit or not solve.replan and (solve.filtered or not (solve.blockedReason or solve.ceilingDetour)) then break end
 		solve.filtered = true
 		solve.vertices = solve.vertices or {}
 		tick()
 	until false
-	return nil, Safe.refusal
+	return done(job, solve, nil, Safe.refusal)
 end
 
 -- A batch's source at a height its places' walks can't reach though no policy says no (Foggy MacKreel on a broken
@@ -3463,6 +3535,14 @@ end
 -- every place not searched yet are left unpriced (costs[i] nil: the caller keeps its estimate, as for a place
 -- beyond its reach), never false. Once a place is priced, a walk does reach that floor, so a later failure is that
 -- place's own and stays false, as does a walk with no way at all (none without the height either).
+-- A source without a height has no floor to ask without, so no place's failure tells its own from the source's
+-- (#5132: Overlord Kilgar's fortress in the Riverglades, every floor at his point a pocket, so every flight
+-- landing and crossing of the continent was refused and the planner had no route at all, only a straight line). While
+-- no place is priced, a place of a batch of several whose walk runs dry with no policy saying no is held back
+-- (deferred: costs[i] nil meanwhile, as while it waits its turn). Once a place is priced, a walk does reach the
+-- source, so the held places' failures are their own: false. A batch that prices none leaves them unpriced, as
+-- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. A lone place (the
+-- player's own walk) stays a refusal.
 -- A batch that has spent Path.manyCap expansions stops before its next place: the places not priced yet are left
 -- unpriced (job.capped; costs[i] nil, the caller's estimates), never false. Whatever the maps hold that no rule above
 -- foresaw, a batch's search ends (#3605: before the pocket rule in run, 16 places ran to the detour bound, minutes of
@@ -3476,7 +3556,30 @@ end
 -- or reach of its own) takes that one's answer. Fitz's 0.4.3-rc probe (Sun Rock's turn-ins from the Charred Vale):
 -- the flight masters and inns of Desolace, the Barrens and Ashenvale, 3,500-7,200 yd of walk from the target while the
 -- player's own walk was 1,476, took 438,000 of the batch's 571,000 expansions, 19 s of 3 ms slices.
+-- Once the bound is priced, each later place's search stops as soon as its walk can't cost at most the bound
+-- (job.ceiling in run: Path.manyCeiling): that place is left unpriced too (job.pruned), with job.floors[i] the least
+-- its walk can cost (above the bound; the caller prices it so, never at an estimate under the bound). A place whose
+-- search the ceiling stopped and that still found a walk at most the bound some other way (a nearby surface, the
+-- filtered search) is searched again without the ceiling, so every walk priced is the one the full search finds.
+-- Fitz's 0.4.4 probe (Red Cloud Mesa to the Thunder Bluff trainer, the player's walk 2,548): three places' walks of
+-- 2,595 to 5,762 were searched to their ends; with the ceiling the batch searches about 15% less, the same route.
+-- Each place's search has a share of what the batch has left: Path.manyShare times an even split of the expansions
+-- under Path.manyCap among the places still to search (this one, those after it, those stopped), never under
+-- Path.manyShareMin (the most an ordinary walk's search takes, PathJobs.lua). A search past its share stops (job.stopAt
+-- in run; job.stopHit) and the place waits: once every other place has had its turn, the waiting ones are searched
+-- again in their order, each with a share of what is left, until none waits or the cap is spent (the places still
+-- waiting then are left unpriced, job.capped). No share for the last place to search, a `first` or `bound` one (each
+-- searched early for what it starts: the route offered while the batch goes on, the pruning and the ceiling), or any
+-- place while a source at a height has no place priced yet (the source's floor may join no walk: the rule above asks
+-- that of a search that ran dry, which a share would stop first). A stopped search prices nothing, so every walk
+-- priced is the one the full search finds; a place still waiting at the cap keeps its estimate, even one no walk
+-- joins. #4208 (a goal at Mourning's Rest in Mount Hyjal): both ends of the Ashenvale-Felwood road crossing, which no
+-- walk joins to the goal, spent 753,000 of the batch's expansions before the cap, and the places after them
+-- (Moonglade's flight master among them) kept their straight-line estimates.
 Path.manyCap = 1000000
+Path.manyCeiling = true
+Path.manyShare = 2
+Path.manyShareMin = 60000
 function Safe.many(job)
 	local why = Safe.setup(job)
 	local from = job.from
@@ -3504,11 +3607,19 @@ function Safe.many(job)
 		if lead[a] ~= lead[b] then return lead[a] < lead[b] end
 		return dist[a] < dist[b] or (dist[a] == dist[b] and a < b)
 	end)
-	local function search(target, source)
+	local function search(target, source, ceiling, stopAt)
 		local child = { map = job.map, from = job.reverse and target or source, to = job.reverse and source or target,
 			profile = job.profile, report = job.report, walkLevel = job.walkLevel, style = job.style, danger = job.danger,
-			waterWalking = job.waterWalking, costOnly = true, check = job.check, policy = job.policy }
-		return Safe.find(child), child
+			waterWalking = job.waterWalking, costOnly = true, check = job.check, policy = job.policy, ceiling = ceiling,
+			stopAt = stopAt }
+		local cost = Safe.find(child)
+		if cost and child.ceilingHit and not child.stopHit then return search(target, source, nil, stopAt) end
+		return cost, child
+	end
+	local floors = job.floors
+	-- Not searched or left yet.
+	local function open(i)
+		return job.costs[i] == nil and not (floors and floors[i]) and not job.unjoined and not job.capped
 	end
 	local D = PolestarPathData and PolestarPathData[job.map]
 	local cheapest = D and Grid.Classed(D) and math.min(Costs.MIN, Costs.Min(job.style)) or 1
@@ -3517,39 +3628,97 @@ function Safe.many(job)
 		local least = Path.LowerBound(job.map, from, target, job.style)
 		return least > bound and least / cheapest > boundYards
 	end
-	-- An earlier target at the same point, already answered: its index.
+	-- The places a share stopped (job.stopAt), waiting for their next turn (by target index).
+	local waiting, later = {}, nil
+	-- The places a source without a height failed to reach while no place was priced (by target index).
+	local deferred = {}
+	local multi = #job.targets > 1
+	-- An earlier target at the same point, already answered (or left at a floor, or waiting): its index.
 	local function twin(n, target)
 		if target.floors or target.reach then return nil end
 		for k = 1, n - 1 do
 			local j = order[k]
 			local q = job.targets[j]
-			if job.costs[j] ~= nil and q.x == target.x and q.y == target.y and q.z == target.z and not q.floors and not q.reach then return j end
+			if (job.costs[j] ~= nil or (floors and floors[j]) or waiting[j] or deferred[j]) and q.x == target.x and q.y == target.y and q.z == target.z and not q.floors and not q.reach then return j end
 		end
 		return nil
 	end
-	for n, i in ipairs(order) do
+	local function measure(n, left)
+		local i = order[n]
 		local target = job.targets[i]
-		if job.costs[i] == nil and not job.unjoined and not job.capped and Expansions() >= Path.manyCap then job.capped = true end
-		local same = job.costs[i] == nil and not job.unjoined and not job.capped and twin(n, target)
-		if same then
+		waiting[i] = nil
+		if open(i) and Expansions() >= Path.manyCap then job.capped = true end
+		local same = open(i) and twin(n, target)
+		if same and waiting[same] then
+			waiting[i], later[#later + 1] = true, n
+		elseif same and deferred[same] then
+			deferred[i] = true
+		elseif same then
 			job.costs[i], job.yards[i] = job.costs[same], job.yards[same]
+			if floors and floors[same] then floors[i] = floors[same] end
 			job.revision = job.revision + 1
-		elseif job.costs[i] == nil and not job.unjoined and not job.capped and beyond(target) then
+		elseif open(i) and beyond(target) then
 			job.pruned = true
-		elseif job.costs[i] == nil and not job.unjoined and not job.capped then
-			local cost, child = search(target, from)
-			if not cost and from.z and not any and not child.blockedReason and search(target, { x = from.x, y = from.y }) then
+		elseif open(i) then
+			local spent = Expansions()
+			local shared = left > 1 and not target.first and not target.bound and not (from.z and not any)
+			local stopAt = shared and spent + max(Path.manyShare * (Path.manyCap - spent) / left, Path.manyShareMin) or nil
+			local ceiling = Path.manyCeiling and bound and not target.first and not target.bound and bound or nil
+			local cost, child = search(target, from, ceiling, stopAt)
+			local unjoined
+			if not (cost or child.stopHit or child.ceilingHit) and from.z and not any and not child.blockedReason then
+				local other
+				unjoined, other = search(target, { x = from.x, y = from.y }, nil, stopAt)
+				if other.stopHit then child = other end
+			end
+			if child.stopHit then
+				-- Past its share: searched again once every other place has had its turn.
+				waiting[i], later[#later + 1] = true, n
+			elseif not cost and child.ceilingHit then
+				-- No walk from there costs at most the bound.
+				floors = floors or {}
+				job.floors, floors[i], job.pruned = floors, child.ceilingFloor, true
+				job.revision = job.revision + 1
+			elseif unjoined then
 				job.unjoined = true
+				job.revision = job.revision + 1
+			elseif not cost and not from.z and not any and multi and not child.blockedReason then
+				deferred[i] = true
 			else
 				if child.walkChecked then job.walkChecked = true end
 				job.costs[i], job.yards[i] = cost or false, cost and child.yards or false
 				if not cost then job.blockedReason = child.blockedReason or job.blockedReason end
 				if target.bound and cost then bound, boundYards = cost, child.yards or cost end
+				job.revision = job.revision + 1
 			end
-			job.revision = job.revision + 1
 		end
-		if job.costs[i] then any, job.valid = true, true end
+		if job.costs[i] and not any then
+			any, job.valid = true, true
+			if next(deferred) then
+				for j in pairs(deferred) do job.costs[j], job.yards[j] = false, false end
+				deferred = {}
+				job.revision = job.revision + 1
+			end
+		end
 		tick()
+	end
+	local turn = {}
+	for n = 1, #order do turn[n] = n end
+	repeat
+		later = {}
+		for k, n in ipairs(turn) do
+			-- The places still to search: this one, those after it in this turn, those it has stopped.
+			local left = 1 + #later
+			for m = k + 1, #turn do
+				if open(order[turn[m]]) then left = left + 1 end
+			end
+			measure(n, left)
+		end
+		turn = later
+	until #turn == 0 or job.capped
+	if not any and next(deferred) then
+		job.unjoined = true
+		job.revision = job.revision + 1
 	end
 	job.radius = huge
 	if not any and not job.unjoined and not job.capped then return job.costs, Safe.refusal, job.yards end
@@ -3677,7 +3846,8 @@ end
 -- target -> from costs, including the directed same-cluster water step. Format 1's abstract edges are symmetric;
 -- format 2's are directional (each priced the way out of its entrance, the class of the node it enters), and the
 -- reversed search reads the outbound costs, so a reversed cost is off by at most one entered step at each end.
--- Returns costs, reason, the expansion count and yards indexed like costs (FindMany's job.yards).
+-- Returns costs, reason, the expansion count, yards indexed like costs (FindMany's job.yards) and, for player
+-- routing, the floors of the places the bound's ceiling left (FindMany's job.floors; Safe.many).
 ---@param map number
 ---@param from SPFPoint
 ---@param targets SPFPoint[]
@@ -3688,15 +3858,17 @@ function Path.FindManySync(map, from, targets, opts, reverse)
 	Expansions(0)
 	local saved = scratch()
 	local waterWalking, profile, style, danger, _, walkLevel = options(opts)
-	local costs, reason, yards
+	local costs, reason, yards, floors
 	if walkLevel ~= nil then
-		costs, reason, yards = Safe.many({ map = map, from = from, targets = targets, waterWalking = waterWalking,
-			profile = profile, style = style, danger = danger, reverse = reverse, walkLevel = walkLevel, costs = {}, yards = {}, revision = 0 })
+		local job = { map = map, from = from, targets = targets, waterWalking = waterWalking,
+			profile = profile, style = style, danger = danger, reverse = reverse, walkLevel = walkLevel, costs = {}, yards = {}, revision = 0 }
+		costs, reason, yards = Safe.many(job)
+		floors = job.floors
 	else
 		costs, reason, yards = runManyReach(map, from, targets, waterWalking, reverse, nil, profile, style, danger)
 	end
 	scratch(saved)
-	return costs, reason, Expansions(), yards
+	return costs, reason, Expansions(), yards, floors
 end
 
 -- PathJobs.lua resumes start in a coroutine between scratch swaps; a finished search's scratch is kept as spare.
@@ -3705,18 +3877,20 @@ ns.PathSearch = {
 	start = start,
 	options = options,
 	scratch = scratch,
-	-- saved: a finished search's scratch, kept for the next; nil once the router is idle.
+	-- saved: a finished search's scratch, kept for the next; nil once the router is idle (the pool goes with it). A
+	-- spare another finished search's takes the place of gives its grid trees to the pool.
 	Spare = function(saved)
+		local old = spare
 		spare = saved
 		if not saved then
 			pool = {}
+		elseif old and old ~= saved then
+			local t = old[4]
+			Release(t.S)
+			Release(t.G)
+			Release(t.R)
+			for _, b in ipairs(t.B) do Release(b) end
 		end
-	end,
-	-- The queue emptied (PathJobs.lua's rest): what the pool holds goes (it fills while a run gives up more endpoint
-	-- trees than st.endTrees keeps: a batch, a start on several floors; a tree is 2-4 MB), and Grid.Rest then hands it
-	-- the newest start's tree (Release), one of the Path.restTrees kept between searches.
-	Rest = function()
-		pool = {}
 	end,
 	Release = Release,
 }

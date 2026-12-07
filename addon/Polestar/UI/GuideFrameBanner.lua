@@ -29,7 +29,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- it or Skip it, never dismissed), and after "No group? Skip it" the
 	-- dungeon's quests kept in the log; the step the player just skipped, with
 	-- its undo; why the guide just moved past a quest (while that step's guide
-	-- and next step are on screen); the step on screen when it is not the live
+	-- and next step are on screen); at the live step's group quest answered Do
+	-- it with a group, "No group? Skip it" (closed: for that quest, this
+	-- session); the step on screen when it is not the live
 	-- one (skipped: unskip it; looked at with ‹ ›: back to the live step); at a
 	-- chosen dungeon's run, until inside, "No group? Skip it", and a few steps
 	-- before it the start-looking line; then the end of a leveling
@@ -48,7 +50,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	---------------------------------------------------------------------------
 
 	local SKIPPED_SECONDS = 20 -- how long the "Skipped …" notices stay
-	local notices = { closedTab = nil, questSkip = nil, groupSkip = nil, stepSkip = nil, skipped = nil, away = nil, outlevel = nil, train = nil, riding = nil, classQuest = nil, dungeonKept = nil, soonSeen = nil, freshSeen = {}, taxiMap = nil }
+	local notices = { closedTab = nil, questSkip = nil, groupSkip = nil, groupDoSeen = nil, stepSkip = nil, skipped = nil, away = nil, outlevel = nil, train = nil, riding = nil, classQuest = nil, dungeonKept = nil, soonSeen = nil, freshSeen = {}, taxiMap = nil }
 	GF.notices = notices
 
 	-- The step on screen when it is not the live step: { guideId, index, live,
@@ -56,7 +58,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- skipped step that holds nothing for the character (the view's `why`:
 	-- passed because its condition failed, its quest not in the log) is not
 	-- offered back: unskipped, it would still hold nothing (#2847). The card
-	-- says why; the banner offers the way back to the live step.
+	-- says why; the banner offers the way back to the live step. One the
+	-- route passed whose condition holds now (the view's `passedHeld`, #4158)
+	-- says so, with its Unskip.
 	local function awayNotice(E, g)
 		local view = GF.View()
 		if not (E.GetLiveStep and view and g) then return nil end
@@ -64,7 +68,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not index or index ~= view.index or index == live then return nil end
 		local skipped = view.skipped and not view.why
 		if not skipped and not live then return nil end
-		local a = { guideId = g.id, index = index, live = live, skipped = skipped and true or false }
+		local a = { guideId = g.id, index = index, live = live, skipped = skipped and true or false, passed = skipped and view.passedHeld and view.passed or nil }
 		if notices.away == g.id .. ":" .. index then return nil end
 		return a
 	end
@@ -189,10 +193,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		if dq then return "dungeon", dq end
 		-- After "No group? Skip it": the quests kept in the log, until closed.
 		if ns.dungeonRoute and notices.dungeonKept then return "dungeonKept", notices.dungeonKept end
+		-- Its step still the one skipped: Free mode's next plan may put another quest at that number.
 		local k = notices.stepSkip
-		if k and g ~= nil and g.id == k.guideId and (not view or view.index ~= k.step) then return "stepSkip", k end
+		local kstep = k and g ~= nil and g.id == k.guideId and g.steps and g.steps[k.step]
+		if kstep and kstep.title == k.title and (not view or view.index ~= k.step) then return "stepSkip", k end
 		local s = notices.skipped
 		if s and g ~= nil and g.id == s.guideId and E.GetStepIndex() == s.to then return "skipped", s end
+		-- At the live step's group quest answered "do": "No group? Skip it" (closed: for that quest, this session).
+		local doq, dotitle
+		if E and E.GroupDoing then doq, dotitle = E.GroupDoing() end
+		if doq and notices.groupDoSeen ~= doq then return "groupDo", { quest = doq, title = dotitle } end
 		local a = E and awayNotice(E, g)
 		if a then return "away", a end
 		-- At a chosen dungeon's run, until inside: "No group? Skip it"; a few steps before it: start looking for a group.
@@ -225,12 +235,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		if bags then return "bags", bags end
 		local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
 		if wear then return "wear", wear end
-		-- Free mode (Lookup/Free.lua) shown: what leads the arrow, the way back to the
-		-- guide and the other order; until closed for the session.
-		local FM = ns.Free
-		if FM and g ~= nil and FM.IsGuide(g.id) and not notices.freeSeen then
-			return "free", { back = FM.ReturnTitle(), xp = ns.Get("free.pick") == "xp" }
-		end
 		-- A newer Polestar (UI/UpdateCard.lua): last, so it waits for every other.
 		local UC = UI.UpdateCard
 		local up = UC and UC.Banner and UC.Banner()
@@ -239,10 +243,51 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	GF.BannerNotice = bannerNotice
 
-	-- Skip the step on screen (the navigator's Skip, the menu).
+	-- Skip the step on screen (the navigator's Skip, the menu, /polestar
+	-- skip). A grind step that would leave the player more than a level under
+	-- the quests after it (Engine.SkipWarning, #4948) asks first: "Skip this
+	-- grind? The next quests are level 44, you are 42." (Skip it / Cancel; the
+	-- answer skips only the step it was asked for). With the gamepad interface,
+	-- which has no such window, it says so in chat and a second skip within
+	-- SKIP_AGAIN seconds skips. -> true when it skipped, "asked" when it asked,
+	-- nil with nothing to skip.
+	local SKIP_POPUP, SKIP_AGAIN = "POLESTAR_SKIP_GRIND", 10
+	local skipArmed = nil -- { id, step, at }: the gamepad's warning, waiting for its second skip
+	local function skipNow(E)
+		skipArmed = nil
+		return E.Skip() and true or nil
+	end
 	function GF.SkipStep()
 		local E = Engine()
-		if E and E.Skip and E.GetGuide and E.GetGuide() then E.Skip() end
+		local g = E and E.Skip and E.GetGuide and E.GetGuide()
+		if not g then return nil end
+		local w = E.SkipWarning and E.SkipWarning()
+		if not w then return skipNow(E) end
+		local s = E.GetStepIndex and E.GetStepIndex()
+		local text = string.format(L["Skip this grind? The next quests are level %d, you are %d."], w.level, w.you)
+		if ns.GamepadUI() or not (StaticPopupDialogs and StaticPopup_Show) then
+			local a = skipArmed
+			if a and a.id == g.id and a.step == s and GetTime() - a.at < SKIP_AGAIN then return skipNow(E) end
+			skipArmed = { id = g.id, step = s, at = GetTime() }
+			ns.Print(text .. " " .. string.format(L["Skip again within %d seconds to skip it."], SKIP_AGAIN))
+			return "asked"
+		end
+		StaticPopupDialogs[SKIP_POPUP] = StaticPopupDialogs[SKIP_POPUP] or {
+			text = "%s",
+			button1 = L["Skip it"],
+			button2 = CANCEL,
+			OnAccept = function(_, data)
+				local E2 = Engine()
+				local now = E2 and E2.GetGuide and E2.GetGuide()
+				if now and data and now.id == data.id and E2.GetStepIndex() == data.step then skipNow(E2) end
+			end,
+			timeout = 0,
+			whileDead = true,
+			hideOnEscape = true,
+			preferredIndex = 3,
+		}
+		StaticPopup_Show(SKIP_POPUP, text, nil, { id = g.id, step = s })
+		return "asked"
 	end
 
 	-- Look at step i through Prev and Next, which change nothing (Goto would
@@ -329,11 +374,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			end)
 		end)
 
-		-- PLAYER_SKIPPED_QUEST(questID, title): a quest skipped from its line's
+		-- PLAYER_SKIPPED_QUEST(questID, title, ownUndo): a quest skipped from its line's
 		-- menu; the card has moved on, so the banner offers the undo for
-		-- SKIPPED_SECONDS (the quest's accept keeps its own Undo).
-		ns.On("PLAYER_SKIPPED_QUEST", function(questID, title)
-			if not F or type(questID) ~= "number" then return end
+		-- SKIPPED_SECONDS (the quest's accept keeps its own Undo). Not for a skip
+		-- whose caller shows its own undo (ownUndo: the hand-in trip's "Left out: …").
+		ns.On("PLAYER_SKIPPED_QUEST", function(questID, title, ownUndo)
+			if not F or type(questID) ~= "number" or ownUndo then return end
 			local notice = { quest = questID, title = title }
 			notices.questSkip = notice
 			if ns.IsLoggedIn() then GF.Layout() end
@@ -406,6 +452,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- other kind is neutral. The accent stays the main action's.
 	GF.BANNER_ROLE = { bags = "warning", away = "npc", train = "npc", riding = "npc", skipped = "textMuted", questSkip = "textMuted" }
 	local onRight = 0 -- the width the action on the right takes, else 0
+	local jumpUnder = false -- the first action went under the text at its right (too long for the right, #4314)
 	local jumpY = -4 -- the row (offset under the text) the first action was placed for
 	local closeRoom = 24 -- the ×'s room at the right; 0 for a notice shown without it
 	local function placeLink(link, text, x, y)
@@ -415,6 +462,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		link.Label:SetText(text)
 		local right = link == banner.Jump and ns.Get("guideWindow.bannerLinks") == "right"
 		local room = right and floor(banner.Text:GetWidth() * 0.45) or floor(banner.Text:GetWidth() - x - 16)
+		-- On the right, a label longer than its room there goes under the text at the right, as wide as the text, not
+		-- cut short (#4314: Atlas's "Click again to delete it" read "Click again to…").
+		local under = right and link.Label:GetStringWidth() > room
+		if under then
+			right = false
+			room = floor(banner.Text:GetWidth() - 16)
+		end
 		if not right and x > 0 and link.Label:GetStringWidth() > room then
 			x, y = 0, y - 18 - 4
 			room = floor(banner.Text:GetWidth() - 16)
@@ -434,11 +488,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		if right then
 			link:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -(5 + closeRoom + 4), -7)
 			onRight = link:GetWidth() + 10
+		elseif under then
+			link:SetPoint("TOPRIGHT", banner.Text, "BOTTOMRIGHT", 0, y)
+			jumpUnder = true
 		else
-			if onRight > 0 then
+			if onRight > 0 or jumpUnder then
 				-- A second action: the first goes back under the text too, on
 				-- its own row (the second may have wrapped to the next one).
-				onRight = 0
+				onRight, jumpUnder = 0, false
 				banner.Jump:ClearAllPoints()
 				banner.Jump:SetPoint("TOPLEFT", banner.Text, "BOTTOMLEFT", 0, jumpY)
 			end
@@ -463,7 +520,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		banner.Jump.psDefault = (kind == "group" or kind == "lost" or kind == "dungeon" or kind == "dungeonRun") or nil -- the gamepad's first focus (UI/GamepadGuide.lua)
 		banner.Text:SetWidth(width - PAD * 2 - 21 - closeRoom)
 		secondRow = false
-		onRight = 0
+		onRight, jumpUnder = 0, false
 		jumpY = -4
 		local oneLine = false -- no link row under the text
 		-- The item the notice names, for its text's tooltip (banner.Item): the gear offer's, the spare bag's or the junk's.
@@ -573,6 +630,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			local w = placeLink(banner.Jump, L["Skip it"], 0, -4)
 			placeLink(banner.Later, L["Do it with a group"], w + 10, -4)
 			banner.Close:Hide()
+		elseif kind == "groupDo" then
+			-- A group quest answered "do", at the live step: the way out when no group comes.
+			banner.Icon:SetTexture(Theme.Media("icon-kill"))
+			local line = L["In your route: the guide takes you to it. Bring a group."]
+			banner.Text:SetText(string.format(L["Group quest: %s"], ns.Quoted(n.title) or "") .. "\n" .. line)
+			placeLink(banner.Jump, L["No group? Skip it"], 0, -4)
+			banner.Close:Show()
 		elseif kind == "dungeon" then
 			-- "Ask me": the first step of a dungeon not answered yet holds the route until Run it or Skip it.
 			banner.Icon:SetTexture(Theme.Media("icon-dungeon"))
@@ -602,7 +666,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif kind == "away" then
 			banner.Icon:SetTexture(Theme.Media(n.skipped and "skip" or (n.live and n.index > n.live and "chevron-right" or "chevron-left")))
 			if n.skipped then
-				banner.Text:SetText(L["You skipped this step."])
+				banner.Text:SetText(n.passed or L["You skipped this step."])
 				local w = placeLink(banner.Jump, L["Unskip it"], 0, -4)
 				-- The way back to the live step stays beside it (LaterBanner).
 				if n.live and n.live ~= n.index then
@@ -786,18 +850,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			local w = placeLink(banner.Jump, L["Wear it"], 0, -4)
 			placeLink(banner.Later, L["Not this one"], w + 10, -4)
 			banner.Close:Show()
-		elseif kind == "free" then
-			banner.Icon:SetTexture(Theme.Media("icon-explore"))
-			banner.Text:SetText(n.xp and L["Free mode: the arrow takes your own quests, the most XP a minute first."]
-				or L["Free mode: the arrow takes your own quests, nearest first."])
-			local other = n.xp and L["Nearest first"] or L["Most XP a minute first"]
-			if n.back then
-				local w = placeLink(banner.Jump, string.format(L["Return to %s"], n.back), 0, -4)
-				placeLink(banner.Later, other, w + 10, -4)
-			else
-				placeLink(banner.Jump, other, 0, -4)
-			end
-			banner.Close:Show()
 		elseif kind == "update" then
 			banner.Icon:SetTexture(Theme.Media("reset"))
 			banner.Text:SetText(UI.UpdateCard.BannerText(n))
@@ -861,6 +913,12 @@ ns.UI.GuideFrame.Part(function(GF)
 				E.AnswerGroup(n.quest, "skip")
 				if GF.live then groupSkipped(n.quest, n.title) end
 			end
+		elseif kind == "groupDo" then
+			-- No group after all: skipped, with the usual undo.
+			if E and E.AnswerGroup then
+				E.AnswerGroup(n.quest, "skip")
+				if GF.live then groupSkipped(n.quest, n.title) end
+			end
 		elseif kind == "groupSkip" then
 			-- Unanswered again: the step asks once more.
 			notices.groupSkip = nil
@@ -905,7 +963,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			local advice = E and E.TrainingAdvice and E.TrainingAdvice() or {}
 			local t, nav2 = not advice.guide and (advice.trainer or n.trainer) or nil, ns.Nav
 			if t and t.map and t.x and nav2 and nav2.SetTarget then
-				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"])
+				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"], nil,
+					t.npcName and { name = t.npcName, id = t.npc } or nil)
 			end
 		elseif kind == "riding" then
 			notices.riding = nil
@@ -919,7 +978,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			else
 				local t, nav2 = n.trainer, ns.Nav
 				if t and t.map and t.x and nav2 and nav2.SetTarget then
-					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"])
+					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"], nil,
+						t.npcName and { name = t.npcName, id = t.npc } or nil)
 				end
 			end
 			local R = ns.QoL and ns.QoL.Riding
@@ -934,8 +994,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Press()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Take()
-		elseif kind == "free" then
-			if n.back then ns.Free.Stop() else ns.Free.SetPick(n.xp and "near" or "xp") end
 		elseif kind == "update" then
 			UI.UpdateCard.Show(true)
 		end
@@ -959,9 +1017,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			GF.Layout()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Decline()
-			GF.Layout()
-		elseif kind == "free" then
-			ns.Free.SetPick(n.xp and "near" or "xp")
 			GF.Layout()
 		elseif kind == "away" and n.live then
 			-- A skipped step looked at: back to the live one, the skip kept.
@@ -987,6 +1042,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			notices.away = n.guideId .. ":" .. n.index
 		elseif kind == "group" or kind == "lost" or kind == "dungeon" or kind == "dungeonRun" or kind == "faction" then
 			-- a group quest, a lost one or a dungeon is answered, never dismissed
+		elseif kind == "groupDo" then
+			-- closed for this quest, this session
+			notices.groupDoSeen = n.quest
 		elseif kind == "dungeonSoon" then
 			-- closed for this dungeon's run
 			notices.soonSeen = n.map
@@ -1010,8 +1068,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Dismiss()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Dismiss()
-		elseif kind == "free" then
-			notices.freeSeen = true
 		elseif kind == "update" then
 			UI.UpdateCard.DismissBanner()
 		elseif kind == "fresh" then

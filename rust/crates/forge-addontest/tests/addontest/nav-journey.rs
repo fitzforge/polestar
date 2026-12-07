@@ -820,8 +820,8 @@ fn nearby_a_profession_trainer_teaches_the_next_rank_and_accepts_the_skill_3784(
 // and 63, each with its npc). Any other class standing beside them is sent to its side's own flight master
 // (Sindrayl, Faustron), a Druid to the nearer class one. First the addon's own travel data (Nav/TravelData.lua) names
 // the two by npc, then a small world: the grove's two class flight masters a few yards off, Sindrayl and Faustron
-// further away.
-fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
+// further away. `grove`: the two class flight masters' Codex records (their side, their spot).
+fn nearby_flight_in(faction: &str, class: &str, grove: &str) -> Vec<Value> {
 	run(&format!(
 		r#"
 		local cls = N.TaxiNpcClass or function() end
@@ -833,8 +833,7 @@ fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
 			{{ 69, 0, 0, 600, 9000, 20, 50, 2, "Glade, Testshire" }},
 		}} }}, true)
 		local npcs = {{
-			[7] = {{ id = 7, name = "Silva", faction = "A", spawns = {{ {{ map = 9000, x = 52, y = 50 }} }} }},
-			[8] = {{ id = 8, name = "Bunthen", faction = "H", spawns = {{ {{ map = 9000, x = 52.4, y = 50 }} }} }},
+			{grove}
 			[9] = {{ id = 9, name = "Sindrayl", faction = "A", spawns = {{ {{ map = 9000, x = 80, y = 50 }} }} }},
 			[10] = {{ id = 10, name = "Faustron", faction = "H", spawns = {{ {{ map = 9000, x = 20, y = 50 }} }} }},
 		}}
@@ -851,6 +850,14 @@ fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
 	))
 }
 
+const GROVE: &str = r#"
+			[7] = { id = 7, name = "Silva", faction = "A", spawns = { { map = 9000, x = 52, y = 50 } } },
+			[8] = { id = 8, name = "Bunthen", faction = "H", spawns = { { map = 9000, x = 52.4, y = 50 } } },"#;
+
+fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
+	nearby_flight_in(faction, class, GROVE)
+}
+
 #[test]
 fn nearby_flight_master_a_class_s_own_is_only_that_class_s_so_others_in_nighthaven_go_to_sindrayl_or_faustron() {
 	let real = json!(["DRUID", "DRUID", false]);
@@ -858,6 +865,20 @@ fn nearby_flight_master_a_class_s_own_is_only_that_class_s_so_others_in_nighthav
 	assert_eq!(nearby_flight("Horde", "WARRIOR"), vec![real.clone(), json!("Faustron")], "a Horde Warrior");
 	assert_eq!(nearby_flight("Alliance", "DRUID"), vec![real.clone(), json!("Silva")], "an Alliance Druid: hers, beside him");
 	assert_eq!(nearby_flight("Horde", "DRUID"), vec![real, json!("Bunthen")], "a Horde Druid");
+}
+
+// #4609 (Synn, a Skyborne Druid): the Codex gives the two grove flight masters no side (TDB faction 994, friendly
+// to all), and Bunthen stood a step nearer, so an Alliance Druid was sent to him; his taxi node (63) is the Horde's.
+// Each class flight master is its node's side's alone.
+#[test]
+fn nearby_flight_master_a_class_s_own_is_its_taxi_node_s_side_alone_when_the_codex_gives_none_4609() {
+	let grove = r#"
+			[7] = { id = 7, name = "Silva", spawns = { { map = 9000, x = 52.4, y = 50 } } },
+			[8] = { id = 8, name = "Bunthen", spawns = { { map = 9000, x = 52, y = 50 } } },"#;
+	let real = json!(["DRUID", "DRUID", false]);
+	assert_eq!(nearby_flight_in("Alliance", "DRUID", grove), vec![real.clone(), json!("Silva")], "an Alliance Druid: hers");
+	assert_eq!(nearby_flight_in("Horde", "DRUID", grove), vec![real.clone(), json!("Bunthen")], "a Horde Druid: his");
+	assert_eq!(nearby_flight_in("Alliance", "WARRIOR", grove), vec![real, json!("Sindrayl")], "an Alliance Warrior");
 }
 
 // A French client whose names pack lands after the first /polestar near: the Codex then names its NPCs in
@@ -1089,7 +1110,7 @@ fn nearby_a_trip_ends_at_the_service_or_on_back_to_the_guide_and_the_arrow_is_ba
 		Polestar.On("NAV_TRIP", function() trips = trips + 1 end)
 		Near.Go("repair")
 		local going = N.Trip()
-		local onTrip = { name = going and going.name, label = going and going.label, override = N.IsOverride() }
+		local onTrip = { name = going and going.name, label = going and going.label, override = N.IsOverride(), npc = going and going.npc or false }
 		Polestar.Fire("NAV_ARRIVED", N.GetTarget())
 		local before = N.Trip() ~= nil
 		stub.runTimers()
@@ -1103,7 +1124,7 @@ fn nearby_a_trip_ends_at_the_service_or_on_back_to_the_guide_and_the_arrow_is_ba
 	]
 	.concat());
 	let out = &out[0];
-	assert_eq!(out["onTrip"], json!({ "name": "Far Smith", "label": "Repair", "override": true }));
+	assert_eq!(out["onTrip"], json!({ "name": "Far Smith", "label": "Repair", "override": true, "npc": { "name": "Far Smith", "id": 2 } }), "the smith, for the target button to name first (#4872)");
 	assert_eq!(out["before"], true, "the arrival is drawn first");
 	assert_eq!(out["arrived"], json!({ "trip": true, "override": false, "said": true }));
 	assert_eq!(out["backed"], json!({ "ended": true, "trip": true, "override": false, "said": true, "again": false }));
@@ -1306,7 +1327,7 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 		local listed = false
 		for _, e in ipairs(Near.MenuItems()) do if e.key == "mailbox" then listed = e.label end end
 		Near.Go("mailbox")
-		local first = { label(), N.GetTarget().x, said("Nearest mailbox: Mailbox") }
+		local first = { label(), N.GetTarget().x, said("Nearest mailbox: Mailbox"), N.Trip().npc or false }
 		N.ClearTarget()
 		Near.Command("mail")
 		local alias = label()
@@ -1316,7 +1337,7 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 	.concat());
 	let out = &out[0];
 	assert_eq!(out["listed"], "Mailbox", "the guide window's list carries it");
-	assert_eq!(out["first"], json!(["Mailbox", 54, true]), "the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count");
+	assert_eq!(out["first"], json!(["Mailbox", 54, true, false]), "the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count; no NPC to target (#4872)");
 	assert_eq!(out["alias"], "Mailbox", "/polestar near mail");
 }
 

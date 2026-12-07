@@ -262,8 +262,8 @@ local function headroom(budget, now, t)
 	room = period - game - Path.headroomMargin
 	return math.max(low, math.min(budget, room))
 end
--- With the queue empty the router rests: Search.Rest empties the endpoint trees' pool, Grid.Rest trims the decoded
--- graph to Path.graphRestKB and keeps Path.restTrees endpoint trees (the newest start's in the pool, for the next
+-- With the queue empty the router rests: the grid trees' pool stays with the search scratch, Grid.Rest trims the
+-- decoded graph to Path.graphRestKB and keeps Path.restTrees endpoint trees (the newest start's in the pool, for the next
 -- search's first connection to fill), and decoded clusters, the decoder's scratch and the kept endpoint trees stay
 -- for the next search (a walk or measure from nearby reads the same clusters) until it has rested Path.restSeconds,
 -- then Grid.Idle drops them; the pool goes with the search scratch. The search scratch (Search.Spare: the
@@ -271,11 +271,15 @@ end
 -- Path.spareSeconds: the next search fills the same tables instead of growing new ones key by key. Until 0.3.4 every
 -- emptied queue dropped it, so a walk re-asked every few seconds (the player off the drawn line on a long walk) grew
 -- them again every time: about half of a re-search's garbage, ~1 MB a second on such a walk.
-Path.restSeconds = 60
+-- Five minutes (Fitz's pick for 0.4.4, from the harness's sessions): a crafting session in a capital asks a
+-- walk every 2-3 minutes and a gathering step stops for a minute or two between rounds; with a minute's rest each ask
+-- decoded the same pages again (city: 277 page decodes and 30.3 MB of garbage in 11 minutes, 191 and 21.5 MB kept 5
+-- minutes; gathering: 32.9 -> 26.7 MB). Kept while active: +3.5 to +7 MB, at most the decoded clusters' cap
+-- (Path.cacheKB) and the graph's rest size; given back after the five minutes as before after one.
+Path.restSeconds = 300
 Path.spareSeconds = 15
 local rests = 0 -- times the queue emptied: a later rest makes an earlier rest's timers stale
 local function rest()
-	Search.Rest()
 	Grid.Rest(Search.Release)
 	rests = rests + 1
 	local mine = rests
@@ -437,10 +441,38 @@ function Path.Busy()
 	return busy
 end
 
--- Next-frame scheduling; tests replace it.
+-- Next-frame scheduling; tests replace it. On a frame of Polestar_Nav's own, made as it loads, not C_Timer.After: the
+-- game's addon profiler blames a timer on the addon whose code path made it, so each pump, arming the next, passed
+-- the blame of whatever first asked for a search (Polestar's handler, or a skin's OnUpdate) on to every slice after
+-- it, and Polestar_Nav's own figure stayed 0 while its slices ran (Fitz's 0.4.4 probes: 3.7 s of slices in 5
+-- minutes counted to Polestar_Skins and Polestar). A frame's OnUpdate is blamed on the addon that made the frame.
+-- The callbacks run once each, the next frame, in the order asked.
+local due, spare = {}, {}
+local ticker
+if CreateFrame then
+	ticker = CreateFrame("Frame")
+	ticker:Hide()
+	ticker:SetScript("OnUpdate", function(self)
+		self:Hide()
+		local list = due
+		due, spare = spare, list
+		for i = 1, #list do
+			local fn = list[i]
+			list[i] = nil
+			local ok, err = pcall(fn)
+			if not ok then
+				geterrorhandler()(err)
+			end
+		end
+	end)
+end
 ---@param fn fun()
 function Path.after(fn)
-	C_Timer.After(0, fn)
+	if not ticker then
+		return C_Timer.After(0, fn)
+	end
+	due[#due + 1] = fn
+	ticker:Show()
 end
 
 local function enqueue(job)

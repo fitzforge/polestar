@@ -118,6 +118,68 @@ fn bag_button_deletes_only_on_a_second_press_within_five_seconds_and_only_the_it
 	assert_eq!(out[4], 1, "never with something on the cursor");
 }
 
+#[test]
+fn bag_button_requires_a_fresh_confirmation_when_the_same_stack_changes() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S = QoL.Space
+		q.items[1].price = 0
+		fill(0)
+		QoL.Marks.Set(2, "keep")
+		bagsChanged()
+
+		emit(S.Press())
+		q.addItem(0, 1, 1, 3)
+		emit(S.Press())
+		q.items[1].price = 9
+		emit(S.Press())
+		emit(#calls("DeleteCursorItem"))
+		emit(S.Press())
+		emit(q.deleted)
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], "armed");
+	assert_eq!(out[1], "armed", "a quantity change needs a new confirmation");
+	assert_eq!(out[2], "armed", "a price change needs a new confirmation");
+	assert_eq!(out[3], 0, "none of the changed stacks was deleted");
+	assert_eq!(out[4], "deleted", "the next press can delete the confirmed stack");
+	assert_eq!(out[5], json!([1]));
+}
+
+#[test]
+fn bag_button_tooltip_refreshes_when_the_stack_price_loads() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S, b = QoL.Space, QoL.Buttons.bag
+		q.items[1].price, q.items[1].uncached = 5117, true
+		fill(0)
+		QoL.Marks.Set(2, "keep")
+		bagsChanged()
+		stub.RunScript(b, "OnEnter")
+		emit(table.concat(GameTooltip.lines, " "):find("?", 1, true) ~= nil)
+		emit(S.Press())
+
+		q.items[1].uncached = false
+		stub.fire("GET_ITEM_INFO_RECEIVED", 1, true)
+		stub.advance(0.1)
+		emit(S.Junk().value)
+		emit(table.concat(GameTooltip.lines, " "):find("34", 1, true) ~= nil)
+		emit(S.Armed())
+		emit(S.Press())
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], true, "the open tooltip shows that the price is unknown");
+	assert_eq!(out[1], "armed");
+	assert_eq!(out[2], 10234, "the suggestion now has the full stack value");
+	assert_eq!(out[3], true, "the open tooltip shows the new price");
+	assert_eq!(out[4], false, "the newly priced stack is no longer armed");
+	assert_eq!(out[5], "armed", "the next press confirms the price now shown");
+}
+
 // #2369: with a bag in the bags and a bag slot empty, the bag button offered to delete junk instead of equipping the
 // bag. A bag that takes any item now comes first, on one press; a soul bag or a quiver is never offered, and with
 // every bag slot taken the button goes back to the junk.
@@ -608,6 +670,93 @@ fn wear_offers_new_gear_from_loot_puts_it_on_only_when_taken_and_remembers_a_no(
 	assert_eq!(out[6], true, "Gear advice off: no offers");
 }
 
+// The real quest database with A Lost Master's record as the 0.4.4.2 release ships it (Polestar_QuestDB/Quests.lua):
+// field 19, the items it hands over, is the Enchanted Moonstalker Cloak (5387). Quest 9001 is the test's own: it asks
+// for the bracers (17) and hands nothing over. The quest log lists quests in log order through C_QuestLog.GetInfo,
+// which stub_qol.lua leaves out.
+const WEAR_QUESTS: &str = r#"
+	local Q = Polestar.QuestDB
+	q.items[5387] = { name = "Enchanted Moonstalker Cloak", quality = 2, equipLoc = "INVTYPE_CLOAK" }
+	SLOT[5387] = 15
+	local order = {}
+	C_QuestLog.GetNumQuestLogEntries = function() return #order end
+	C_QuestLog.GetInfo = function(i) return order[i] and { questID = order[i] } or nil end
+	local function inLog(id) order[#order + 1] = id; q.log[id] = true end
+	local function leave(id)
+		for i = #order, 1, -1 do if order[i] == id then table.remove(order, i) end end
+		q.log[id] = nil
+	end
+	local function loadQuests()
+		Q.SetMeta({})
+		Q.AddChunk("quests", 993, 993, "\n993\t'A Lost Master;20;10;77;;1;3693;3692;;986;;;1439;;;;;1;5387\n")
+		Q.AddChunk("quests", 9001, 9001, "\n9001\t'Bracers Wanted;20;10;77;;1;3693;3693;;;;{2,17,1;1439\n")
+	end
+	local function gone(slot) q.bags[0].slots[slot] = nil; bagsChanged() end
+	local function offered() local o = QoL.Wear.Offer(); return o and o.id or false end
+	loot(1, 12) -- no upgrade; the bags have been looked at once
+"#;
+
+fn run_wear_quests(script: &str) -> Vec<Value> {
+	emitted(&RunAddon {
+		stubs: vec!["stub_qol.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Quests/QuestDB.lua", "QoL/QoL.xml"])],
+		before: String::new(),
+		saved: vec![],
+		login: true,
+		script: format!("{PRELUDE}{WEAR}{WEAR_QUESTS}{script}"),
+	})
+}
+
+#[test]
+fn wear_leaves_alone_gear_a_quest_in_the_log_hands_over_issue_5269() {
+	let out = run_wear_quests(
+		r#"
+		loadQuests()
+		emit({ Q.HandsOver(993, 5387), Q.HandsOver(9001, 17), Q.Asks(9001, 17) })
+		inLog(993); inLog(9001)
+		loot(2, 5387)
+		emit(offered())
+		loot(3, 17)
+		emit(offered())
+		QoL.Wear.Dismiss()
+		leave(993)
+		gone(2)
+		loot(2, 5387)
+		emit(offered())
+	"#,
+	);
+	assert_eq!(out[0], json!([true, false, true]), "the shipped record hands over the cloak; the test quest only asks for the bracers");
+	assert_eq!(out[1], false, "the cloak A Lost Master hands over, while it is in the log: not offered");
+	assert_eq!(out[2], 17, "gear a quest in the log only asks for is still offered");
+	assert_eq!(out[3], 5387, "with A Lost Master gone from the log, a new copy of the cloak is offered");
+}
+
+#[test]
+fn wear_withdraws_the_offer_when_the_quest_database_loads_or_the_quest_is_accepted_issue_5269() {
+	let out = run_wear_quests(
+		r#"
+		inLog(993)
+		loot(2, 5387)
+		emit(offered())
+		loadQuests()
+		Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.1)
+		emit(offered())
+
+		leave(993)
+		gone(2)
+		loot(2, 5387)
+		emit(offered())
+		inLog(993)
+		stub.fire("QUEST_ACCEPTED", 1, 993); stub.advance(0.1)
+		emit(offered())
+	"#,
+	);
+	assert_eq!(out[0], 5387, "before the quest database loads, nothing says the quest hands the cloak over");
+	assert_eq!(out[1], false, "the database loading withdraws the offer, with no bag event");
+	assert_eq!(out[2], 5387, "taken before the quest is in the log: offered");
+	assert_eq!(out[3], false, "the accept withdraws the offer, with no bag event");
+}
+
 #[test]
 fn wear_uses_the_clients_required_level_when_itemdb_is_out_of_date() {
 	let out = emitted(&RunAddon {
@@ -809,6 +958,24 @@ fn banner_bags_full_offers_the_two_click_delete_and_close_dismisses_it() {
 	assert_eq!(out[0], json!({ "shown": true, "text": "Your bags are full.  ·  Cheapest junk: [Broken Fang] x2 (14c)", "jump": "Delete it", "close": true }));
 	assert_eq!(out[1], "Click again to delete it");
 	assert_eq!(out[2], json!({ "shown": false, "log": ["press", "dismiss"] }));
+}
+
+// #4314 (Shuurajou, Atlas): with the action on the right (guideWindow.bannerLinks "right", Atlas's), the armed
+// "Click again to delete it" was cut at the right's room and read "Click again to…". A label longer than that room
+// goes under the text at the right, whole.
+#[test]
+fn banner_bags_with_the_action_on_the_right_the_armed_delete_link_reads_whole_4314() {
+	let out = run_ui(
+		r#"
+		Polestar.Set("guideWindow.bannerLinks", "right")
+		bags = { free = 0, junk = { id = 2, count = 2, value = 14, link = "[Broken Fang]" }, armed = false }
+		Polestar.Fire("BAG_SPACE")
+		B.Jump:Click()
+		local point, rel, relPoint = B.Jump:GetPoint(1)
+		emit({ text = B.Jump.Label:GetText(), cut = B.Jump.Label:IsTruncated(), point = point, under = rel == B.Text, relPoint = relPoint })
+	"#,
+	);
+	assert_eq!(out[0], json!({ "text": "Click again to delete it", "cut": false, "point": "TOPRIGHT", "under": true, "relPoint": "BOTTOMRIGHT" }));
 }
 
 // Without junk or a spare bag the notice is the news alone: one line, no link row under it.
