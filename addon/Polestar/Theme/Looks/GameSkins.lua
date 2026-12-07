@@ -1109,6 +1109,7 @@ local function checkbox(f, kit)
 	if d.check then
 		draw(d.check, kit, kit.checkOn)
 		Theme.TintArt(d.check)
+		if f.GetChecked then d.check:SetShown(f:GetChecked() and true or false) end
 	end
 	size()
 	local k = store(f)
