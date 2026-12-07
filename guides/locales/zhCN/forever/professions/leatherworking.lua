@@ -312,18 +312,18 @@ return {
 	["No points past 225 until Artisan is trained."] = "",
 
 	-- Step 65: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "选择专精",
 	["Mail for hunters and shamans"] = "",
 	["Fire and nature resistance"] = "",
 	-- {item:8345} Wolfshead Helm
 	["Druid leather, {item:8345}"] = "",
-	["Not now"] = "",
+	["Not now"] = "暂不选择",
 	-- {skill:165} Leatherworking
 	["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任务后即为最终选择。遗忘{skill:165}可将其重置。",
 
 	-- Step 66: Reach level 40
-	["Reach level 40"] = "",
-	["The quests ask for level 40."] = "",
+	["Reach level 40"] = "角色达到 40 级",
+	["The quests ask for level 40."] = "这些任务要求角色达到 40 级。",
 
 	-- Step 67: Accept Dragonscale Leatherworking
 	-- {quest:5141} Dragonscale Leatherworking
