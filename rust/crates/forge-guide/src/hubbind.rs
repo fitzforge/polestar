@@ -256,9 +256,7 @@ mod tests {
 
 	#[test]
 	fn a_town_the_steps_come_back_to_is_a_hub_and_a_one_pass_town_is_not() {
-		let g = guide(
-			r#"{ "faction": "Horde", "steps": [ { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] } ] }"#,
-		);
+		let g = guide(r#"{ "faction": "Horde", "steps": [ { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] }, { "goals": [] } ] }"#);
 		// Town, town, fields, town, fields, town, the other town once.
 		let p = pts(&[Some(0.0), Some(50.0), Some(1000.0), Some(10.0), Some(1000.0), Some(0.0), Some(5000.0)]);
 		let found = hubs(&g, &p, &[inn("Tarren Mill", 0.0, "H"), inn("Undercity", 5000.0, "H"), inn("Southshore", 0.0, "A")]);
@@ -267,9 +265,8 @@ mod tests {
 
 	#[test]
 	fn steps_for_one_class_or_a_group_choice_make_no_visit() {
-		let g = guide(
-			r#"{ "steps": [ { "goals": [] }, { "goals": [] }, { "only": { "classes": ["SHAMAN"] }, "goals": [] }, { "when": [ { "k": "group", "q": 541 } ], "goals": [] }, { "goals": [] } ] }"#,
-		);
+		let g =
+			guide(r#"{ "steps": [ { "goals": [] }, { "goals": [] }, { "only": { "classes": ["SHAMAN"] }, "goals": [] }, { "when": [ { "k": "group", "q": 541 } ], "goals": [] }, { "goals": [] } ] }"#);
 		let p = pts(&[Some(0.0), Some(1000.0), Some(0.0), Some(0.0), Some(1000.0)]);
 		assert!(hubs(&g, &p, &[inn("Tarren Mill", 0.0, "H")]).is_empty(), "one visit for everyone");
 	}
@@ -277,9 +274,8 @@ mod tests {
 	#[test]
 	fn the_lint_wants_the_bind_on_the_first_visit_or_a_hearthstone_line() {
 		let g = |bind_at: usize| -> V {
-			let steps: Vec<String> = (0..6)
-				.map(|k| if k == bind_at { r#"{ "goals": [ { "t": "sethome", "location": "Tarren Mill" } ] }"#.to_string() } else { r#"{ "goals": [] }"#.to_string() })
-				.collect();
+			let steps: Vec<String> =
+				(0..6).map(|k| if k == bind_at { r#"{ "goals": [ { "t": "sethome", "location": "Tarren Mill" } ] }"#.to_string() } else { r#"{ "goals": [] }"#.to_string() }).collect();
 			guide(&format!(r#"{{ "faction": "Horde", "steps": [ {} ] }}"#, steps.join(", ")))
 		};
 		let p = pts(&[Some(0.0), Some(20.0), Some(1000.0), Some(0.0), Some(1000.0), Some(0.0)]);
