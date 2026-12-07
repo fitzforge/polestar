@@ -5684,38 +5684,6 @@
 		],
 		"note": "Zalgo the Explorer (npc 222413) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
 	},
-	"222684": {
-		"set": { "roles": [], "spawns": {} },
-		"source": [
-			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Quartermaster Falinar (npc 222684), though its points are at Duskwood 45.6,51.2, where players pass" },
-			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 222684" }
-		],
-		"note": "Quartermaster Falinar (npc 222684) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
-	},
-	"222685": {
-		"set": { "roles": [], "spawns": {} },
-		"source": [
-			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Quartermaster Kyleen (npc 222685), though its points are at Ashenvale 89.4,40.4, where players pass" },
-			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 222685" }
-		],
-		"note": "Quartermaster Kyleen (npc 222685) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
-	},
-	"222686": {
-		"set": { "roles": [], "spawns": {} },
-		"source": [
-			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Quartermaster Alandra (npc 222686), though its points are at The Hinterlands 61.4,34.4, where players pass" },
-			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 222686" }
-		],
-		"note": "Quartermaster Alandra (npc 222686) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
-	},
-	"222687": {
-		"set": { "roles": [], "spawns": {} },
-		"source": [
-			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Quartermaster Valdane (npc 222687), though its points are at Feralas 48.4,12.4, where players pass" },
-			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 222687" }
-		],
-		"note": "Quartermaster Valdane (npc 222687) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
-	},
 	"224328": {
 		"set": { "roles": [], "spawns": {} },
 		"source": [
