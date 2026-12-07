@@ -20660,3 +20660,21 @@ for (const guide of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'fore
 		assert.ok(checked > 0, 'a riding trainer step');
 	});
 }
+
+// #5046 (Horde Felwood and Eastern Plaguelands): Kernda's Deadwood and Winterfall Ritual Totem hand-ins (8470, 8471)
+// sat alone in steps gated on carrying the totem's quest and on Neutral with the Timbermaw, written `optional`, and a
+// step of optional goals is done once it is reached, so a player holding the totem was never led to Kernda. The
+// hand-in is required there; the gates keep it from holding anyone below Neutral or without the quest.
+for (const [guide, quest] of [['forever/horde/50-60/02-felwood.guide', 8470], ['forever/horde/50-60/05-eastern-plaguelands.guide', 8471]]) {
+	test(`#5046: ${guide}: Kernda takes the totem (${quest}) as a required hand-in, only at Neutral and while carrying it`, { skip }, () => {
+		const g = compiled(guide);
+		const steps = g.steps.filter((s) => s.goals.some((x) => x.t === 'turnin' && x.quest === quest));
+		assert.equal(steps.length, 1, 'one Kernda hand-in');
+		const [step] = steps;
+		const goal = step.goals.find((x) => x.t === 'turnin' && x.quest === quest);
+		assert.ok(!goal.optional, 'required, so the step leads to Kernda');
+		const when = step.when || [];
+		assert.ok(when.some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(quest)), 'only while the quest is in the log');
+		assert.ok(when.some((p) => p.k === 'rep' && !p.neg), 'only at Neutral with the Timbermaw');
+	});
+}
