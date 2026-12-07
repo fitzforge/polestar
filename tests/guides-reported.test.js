@@ -4773,11 +4773,12 @@ test("Fitz's playtest: every goto at a boat, zeppelin or tram stop is on its dec
 // goto's 8 yd, and the arrow kept sending them on. The test above needs a navigation build and skips without
 // one; this one needs only travel.json: every goto at a transport stop with a boarding point (`board`, the deck or
 // pier the walk to the ship ends on) is within the 8 yd a goto completes in of that point.
-test('#2876: every goto at a boat or airship stop with a boarding point completes standing on it', { skip: skip || needs('travel.json', 'zones.json') }, () => {
+test('#2876: every goto at a boat or airship stop with a boarding point completes standing on it', { skip: skip || needs('travel.json', 'zones.json') }, (t) => {
 	const { Geo } = require('../tools/lib/planner/geo');
 	const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 	const geo = new Geo(read('map-frames.json'), read('zones.json'));
 	const stops = read('travel.json').transports.flatMap((t) => ['a', 'b'].map((side) => ({ id: `${t.id} (${t[side].name})`, ...t[side] }))).filter((s) => s.board);
+	if (!stops.length) return t.skip('travel.json has no boarding points (public build without navigation grid)');
 	const offenders = [];
 	let checked = 0;
 	for (const guide of allGuides()) {
@@ -20455,6 +20456,16 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	assert.equal(go.goal.map, duke.goal.map, 'the same map as the Duke');
 	const yd = dist(where(go.goal), where(duke.goal));
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
+});
+
+// #4750 (Fyurie, 0.4.3.1, Feralas): Nearest Repair Vendor led to Quartermaster Valdane at the Twin Colossals, and
+// there was no such NPC. He and the Duskwood, Ashenvale and Hinterlands quartermasters stand in the Nightmare Incursion camps
+// whose Field Captains no recording shows on Forever, and none has a recorded merchant window. The corrections clear
+// their roles; the built data carries it from the next data build on, so only the record is checked here.
+test('#4750: the Nightmare Incursion quartermasters (222684-222687) are no repairers or vendors', () => {
+	for (const id of [222684, 222685, 222686, 222687]) {
+		assert.deepEqual(((loadCorrections().npcs[id] || {}).set || {}).roles, [], `the correction clears npc ${id}'s roles`);
+	}
 });
 
 // #4825 (Petsq, 0.4.3.1): Feathers in Flight's goal read "Collect Hyjal Owl Feather from Hyjal Owl Nest", and the

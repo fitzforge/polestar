@@ -5912,9 +5912,11 @@ end
 // Phase A1 (CityPaths, 2026-11-18): with no height (a loading screen into the city, a cell whose levels lie apart) a
 // walk in a capital started on whichever surface was cheapest at the spot: 33-66% of recorded city walks started or
 // ended on another floor or under the city. There the floor people walk on (the trail floor within 4 yd) picks the
-// surface; outside the capitals nothing changes.
+// surface. Outside the capitals so does a building's the trail layer holds (nav city's areas, #4960), where it holds one
+// level there: with another 5-25 yd above or below and no NPC's height to choose by, nothing; where it has none,
+// nothing changes.
 #[test]
-fn city_a1_in_a_capital_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_outside_the_capitals_as_before() {
+fn city_a1_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_in_a_capital_and_in_a_building_with_one_level() {
 	let out = run(&[
 		FLOORS,
 		CITY,
@@ -5922,14 +5924,33 @@ fn city_a1_in_a_capital_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_o
 		local r = {}
 		-- The street (72) over the ground it was built on (40), 32 yd apart everywhere: seed cannot tell.
 		fake.surfaces = function() return { 40, 72 } end
-		fake.trail = function() return 72.5, 3 end
+		fake.trail = function(map, x, y) if x > 500 then return nil end return 72.5, 3 end
 		nav.place(0, 50)
 		r.city = startZ()
 		r.reach = fake.trailAsks[1] and fake.trailAsks[1].reach or false
-		-- Outside the capital (the trails have nothing there either way): unknown, searched without a height.
+		-- Outside the capital, where the trails have nothing: unknown, searched without a height.
 		nav.place(600, 50)
 		stub.advance(3)
 		r.outside = startZ()
+		-- A building outside the capitals the trail layer holds on one level: its trail floor, as in a capital.
+		local function levels(list)
+			return function(map, x, y, reach, near)
+				local best
+				for _, z in ipairs(list) do
+					if (not near or math.abs(z - near) <= 10) and not best then best = z end
+				end
+				return best, best and 3 or nil
+			end
+		end
+		fake.trail = levels({ 72.5 })
+		nav.place(640, 50)
+		stub.advance(3)
+		r.building = startZ()
+		-- One whose trails hold two levels 14 yd apart (a shop under a gallery): no guess.
+		fake.trail = levels({ 72.5, 86.5 })
+		nav.place(680, 50)
+		stub.advance(3)
+		r.twoLevels = startZ()
 		-- The trails silent in the capital: as before.
 		fake.trail = nil
 		nav.place(0, 60)
@@ -5941,6 +5962,8 @@ fn city_a1_in_a_capital_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_o
 	assert_eq!(out["city"], 72.5, "the surface the trail floor (72.5) says, the search from the trail floor itself");
 	assert_eq!(out["reach"], 4, "the floor people walk on within 4 yd");
 	assert_eq!(out["outside"], "none");
+	assert_eq!(out["building"], 72, "outside the capitals, a building's one trail level (72.5) seeds the floor on the surface at it");
+	assert_eq!(out["twoLevels"], "none", "two levels and no NPC to choose by: no hint");
 	assert_eq!(out["silent"], "none");
 }
 

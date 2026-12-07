@@ -542,6 +542,14 @@ local function copy(id, newId, k, v) local g = {} for key, val in pairs(U[id]) d
 U["forever/alliance/dwarf-gnome/01-dun-morogh"].races = { "Dwarf" }
 copy("forever/alliance/dwarf-gnome/01-dun-morogh", "forever/alliance/gnome/01-dun-morogh", "races", { "Gnome" })
 copy("forever/alliance/skyborne/01-zephras-isle", "forever/horde/skyborne/01-zephras-isle", "faction", "Horde")`;
+// Tanaris (Alliance) at its shipped levels and Shen'dralas, both factions' detour, for a level 46 Human with the guide
+// menu on Leveling (PICKER_SETUP's guides). The stub client's Compat answers nil for what it does not model: the
+// player's faction is uistub.player's.
+const ROUTE_LEVELS = `U["forever/alliance/40-50/04-tanaris"].minLevel, U["forever/alliance/40-50/04-tanaris"].maxLevel = 46, 48
+add("forever/40-50/shendralas", "Shen'dralas", nil, 45, 45, "Shen'dralas", 1444, 12)
+uistub.player.level = 46
+Polestar.Compat.GetPlayerFaction = function() return uistub.player.faction end
+Polestar.UI.ShowPicker(); Polestar.UI.Picker.SetCategory("Leveling")`;
 // Step pictures (GUIDE_FORMAT.md, `image`) on two sample steps, the field
 // step's beside its tip and one without a tip. A community addon ships its
 // own screenshots; the preview draws Polestar's own textures in their place.
@@ -2548,6 +2556,14 @@ end`,
 			{ levels: true, roots: PICKER, script: pickerScene(`${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`Polestar.Set("ui.skin", "halo"); Polestar.Set("ui.scheme", "graphite"); Polestar.Set("ui.accent", { 0.36, 0.78, 0.62 }); ${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`uistub.guides["forever/alliance/human/01-elwynn-forest"].minLevel = 6; ${TABS}; ${LEVELS}`) },
+		],
+	},
+	{
+		file: 'picker-route-levels.svg',
+		title: "Guide menu: Tanaris (Alliance) selected for a level 46 Human: under its Levels chip, where players' recordings start and finish it; Shen'dralas, which too few have recorded for the Alliance: where our route model expects you to start and finish (Core/RouteLevels.lua, data/route-levels.json)",
+		panels: [
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/alliance/40-50/04-tanaris")`) },
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/40-50/shendralas")`) },
 		],
 	},
 	{
