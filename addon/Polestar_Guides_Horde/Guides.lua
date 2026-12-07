@@ -13519,10 +13519,11 @@ do
 				},
 				{
 					title = "{quest:3822}",
-					note = "{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back.",
+					note = "{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back.",
 					when = { { k = "onquest", q = { 3822 } }, { k = "level", op = ">=", n = 53 } },
 					goals = {
-						{ t = "collect", quest = 3822, title = "Krom'Grul", item = 11058, itemName = "Sha'ni's Nose-Ring", count = 1, oi = 1, map = 1428, x = 79.66, y = 47.43, z = 173.9, f = "e", spotsPacked = "83.04,45.97,,47", note = "Below ground", from = "Krom'Grul", fromKind = "npc", fromId = 8977, fromNpcs = { { npc = 8977, npcName = "Krom'Grul" } } },
+						{ t = "goto", text = "{quest:3821} cave", map = 1428, x = 82.7, y = 38.9, f = "e" },
+						{ t = "collect", quest = 3822, title = "Krom'Grul", item = 11058, itemName = "Sha'ni's Nose-Ring", count = 1, oi = 1, map = 1428, x = 79.7, y = 47.4, z = 173.9, f = "e", spotsPacked = "83.04,45.97,,47", note = "Below ground", from = "Krom'Grul", fromKind = "npc", fromId = 8977, fromNpcs = { { npc = 8977, npcName = "Krom'Grul" } } },
 					},
 				},
 				{
