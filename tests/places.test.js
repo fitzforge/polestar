@@ -88,3 +88,19 @@ test('find --kind flight lists every flight point with its side, master and coor
 	assert.equal(none.result, 1);
 	assert.match(none.out, /is missing travel\.json/);
 });
+
+test('a getfp naming the first words of a town ("Chillwind", as imported guides write it) gets that one node; a part word or two towns get none', () => {
+	const { goalNode } = require('../tools/lib/dsl/places');
+	const nodes = [
+		{ id: 66, name: 'Chillwind Camp, Western Plaguelands', faction: 1, npc: 12596 },
+		{ id: 2, name: 'Stormwind, Elwynn', faction: 1, npc: 352 },
+		{ id: 900, name: 'Twin Rock, Somewhere', faction: 3 },
+		{ id: 901, name: 'Twin Falls, Elsewhere', faction: 3 },
+	];
+	const data = { flightNodes: () => nodes };
+	const node = (location) => goalNode(data, { t: 'getfp', location }, ['Alliance']);
+	assert.equal(node('Chillwind'), 66);
+	assert.equal(node('Stormwind'), 2, 'an exact town still wins');
+	assert.equal(node('Chill'), undefined, 'a part of a word names nothing');
+	assert.equal(node('Twin'), undefined, 'two towns start with it: neither');
+});

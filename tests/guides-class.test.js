@@ -17,7 +17,6 @@ const { parseGuide } = require('../tools/lib/dsl/parse');
 const { Diagnostics } = require('../tools/lib/dsl/diag');
 const { OFFICIAL_DIR } = require('../tools/lib/dsl/project');
 const { DATA, needs } = require('./helpers/data');
-const { command } = require('./helpers/commands');
 
 const DREADSTEED = 'forever/collectibles/mounts/neutral/warlock-dreadsteed.guide';
 const CHARGER = 'forever/collectibles/mounts/alliance/paladin-charger.guide';
@@ -195,51 +194,12 @@ test('reward spells are the client\'s: each id is in the Forever spell tables un
 	assert.ok(spells >= 30, `${spells} reward spells checked`);
 });
 
-// The level-up heads-up (UI/ClassToast.lua) offers "Open in a new tab" when a
-// Class guide for the character takes a quest of the chain it offers. Every
-// chain it can offer (the starts of classrewards build, level 2 and up) has
-// one for each race and class it is offered to, with a goal of the chain
-// that race and class can see.
-const { SOURCES } = require('../tools/lib/paths');
-const [classrewards, skipClassrewards] = command('classrewards');
-const RACE_NAME = { Scourge: 'Scourge', Undead: 'Scourge' };
-const listOk = (list, v) => !list || !list.length || list.some((x) => (RACE_NAME[x] || x).toUpperCase() === (RACE_NAME[v] || v).toUpperCase());
-test('every chain the level-up heads-up can offer opens a Class guide for each race and class it offers it to', { skip: skipClassrewards || needs('quests.json', 'npcs.json', 'objects.json', 'races.json') || (spellBuild ? false : 'no cached Forever client tables') }, () => {
-	load();
-	const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-	const tdbFile = path.join(SOURCES, 'forever-tdb', 'extract.json');
-	const tdb = fs.existsSync(tdbFile) ? JSON.parse(fs.readFileSync(tdbFile, 'utf8')) : null;
-	const races = read('races.json');
-	const built = classrewards.buildClassRewards({ quests, tdb, table: classrewards.tableFinder(SOURCES), guides: classrewards.classGuides(OFFICIAL_DIR), npcs: read('npcs.json'), objects: read('objects.json'), races });
-	const chainOf = new Map(built.quests.map((e) => [e.q, e.chain]));
-	const maskOf = new Map(built.quests.map((e) => [e.q, e.mask]));
-	const missing = [];
-	for (const s of built.starts) {
-		if (s.minLevel <= 1) continue;
-		const chain = chainOf.get(s.q);
-		for (const key of Object.keys(s.races)) {
-			const [race, side] = key.split(':');
-			const faction = side === 'A' ? 'Alliance' : 'Horde';
-			const playable = (races[race] && races[race][faction] && races[race][faction].classes) || [];
-			for (const cls of playable.filter((c) => maskOf.get(s.q) & CLASS_BIT[c[0] + c.slice(1).toLowerCase()])) {
-				const ok = GUIDES.some(({ ast }) => {
-					const h = ast.header;
-					if (h.category !== 'Class' || !listOk(h.classes, cls) || (h.faction && h.faction !== faction) || !listOk(h.races, race)) return false;
-					const sees = (only) => !only || (listOk(only.races, race) && listOk(only.classes, cls) && (!only.factions || only.factions.includes(faction)));
-					return ast.steps.some((st) => sees(st.only) && st.goals.some((g) => g.quest && chainOf.get(g.quest) === chain && sees(g.only)));
-				});
-				if (!ok) missing.push(`${s.q} ${quests[s.q] && quests[s.q].title} (${race} ${faction} ${cls})`);
-			}
-		}
-	}
-	assert.deepEqual(missing, []);
-});
-
 // QuestieDB 1.0.14 brought Terror of the Desert Skies (78830) as a Hunter quest (its Season of Discovery import) with
-// no prerequisite, so the heads-up offered it to Hunters at 26 with no guide for it. On Forever every class takes it,
-// after the drawing quest of the same name (78823): players' recordings have a Rogue and a Shaman taking it once they
-// handed the drawing to Hemet Nesingwary, and the server files it under the Badlands, not a class (corrections, 78830).
-test('Terror of the Desert Skies is no class quest and waits for the Primitive Drawing, so the heads-up offers no chain without a guide', { skip: needs('quests.json') }, () => {
+// no prerequisite, so the class quest heads-up of that time offered it to Hunters at 26 with no guide for it. On
+// Forever every class takes it, after the drawing quest of the same name (78823): players' recordings have a Rogue
+// and a Shaman taking it once they handed the drawing to Hemet Nesingwary, and the server files it under the
+// Badlands, not a class (corrections, 78830).
+test('Terror of the Desert Skies is no class quest and waits for the Primitive Drawing', { skip: needs('quests.json') }, () => {
 	load();
 	const q = quests[78830];
 	assert.ok(q, 'quest 78830 is in the data');
