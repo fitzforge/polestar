@@ -34,6 +34,7 @@ ns.RegisterDefaults("qol", {
 	questBagMarks = true, -- a quest mark on bag items a quest (in the log or ahead in the guide) still needs
 	nameplateIcons = false, -- quest icon on nameplates of objective mobs
 	nameplateIconSide = "left", -- ... left or right of the health bar, or above the name
+	nameplateShow = "both", -- ... the task's icon (sword or bag) and the progress, or only one of them
 	questLevels = true, -- "[12]" before quest titles the client lists without a level (gossip, greeting, details)
 	questGuides = true, -- which guides pick up, work or hand in a quest: tooltips, quest details, a mark after quest titles
 	guideHighlight = true, -- the active guide step's quests stand out on the maps

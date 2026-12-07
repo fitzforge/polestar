@@ -538,7 +538,7 @@ on("guideLayout", function() return 8 end)
 -- moves on), Optional (this step's extras), Training due, the party line
 -- (the group on this very step, its wait). 5 apart, each on the window's own
 -- ground (a frame painted as the guide window, so the skin in use colours
--- it), each with a close ×. The class quest heads-up sits on top of them
+-- it), each with a close ×. The heads-up card sits on top of them
 -- (guideAnchor). The Journey is a card joined to the window's foot.
 ---------------------------------------------------------------------------
 
@@ -3558,6 +3558,8 @@ local function spec(hooks)
 			["guideWindow.lookupButton"] = false,
 			-- Up next starts open on the rail; folded, the rail shows its heading.
 			["ui.upcomingOpen"] = true,
+			-- Transparent: the title and the tabs stay on screen, not only under the pointer.
+			["ui.barShown"] = true,
 			["guideWindow.allStepsButton"] = true,
 			["guideWindow.lastSteps"] = 1,
 			["guideWindow.stepNumberSize"] = 0.75,

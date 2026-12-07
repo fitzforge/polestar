@@ -162,15 +162,20 @@ function goalNode(data, goal, sides) {
 }
 
 // The one learnable taxi node whose name or town is `location` (ignoring
-// case) and that serves every faction in `sides`, or null.
+// case) and that serves every faction in `sides`, or null. With none, the
+// one whose town starts with it as whole words: imported guides write
+// "Chillwind" for "Chillwind Camp, Western Plaguelands".
 function namedNode(nodes, location, sides) {
 	const want = location.trim().toLowerCase();
 	const mask = (sides || []).reduce((m, s) => m | (SIDE_MASK[s] || 0), 0);
-	const named = nodes.filter((n) => {
+	const usable = nodes.filter((n) => learnable(n) && (n.faction & mask) === mask);
+	const named = usable.filter((n) => {
 		const full = String(n.name).toLowerCase();
-		return learnable(n) && (full === want || town(full) === want) && (n.faction & mask) === mask;
+		return full === want || town(full) === want;
 	});
-	return named.length === 1 ? named[0] : null;
+	if (named.length) return named.length === 1 ? named[0] : null;
+	const words = usable.filter((n) => town(String(n.name).toLowerCase()).startsWith(`${want} `));
+	return words.length === 1 ? words[0] : null;
 }
 
 // A getfp's flight master, or null: the npc of the one taxi node (travel.json)
