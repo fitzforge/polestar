@@ -7238,7 +7238,16 @@ Polestar.QuestDB.ObjectivesForNpc(id) / ObjectivesForItem(id) / ObjectivesForObj
                                -> { { q, kind, id, name, cur, max, done, entry = { q, title, ready } }, ... } | nil  -- quests in the log
 Polestar.QuestDB.GetMarkers(map [, "objectives"|"turnin"|"available"]) -> { pin, ... }
 Polestar.QuestDB.IsGuideQuest(q) -> bool                                         -- in the active guide's current step
+Polestar.QuestDB.LogHandsOver(itemID) -> bool   -- a quest in the log hands the item over (HandsOver); false while not loaded
 ```
+
+`LogHandsOver` is the one rule the bag upgrade arrow, Gear's tooltip upgrade
+line and the offer to wear new gear (QoL/Wear) read to leave alone gear a
+quest in the log hands over (the Enchanted Moonstalker Cloak, A Lost Master,
+#5269); gear a quest only asks for (`Asks`) is not in it. It never loads the
+database. The log's quest ids and each item's answer are kept until
+`QUEST_LOG_UPDATE`, `QUEST_ACCEPTED`, `QUEST_REMOVED`, `QUEST_TURNED_IN`,
+`BAG_UPDATE_DELAYED` or `QUESTDB_LOADED`.
 
 "Done" comes from `C_QuestLog.GetAllCompletedQuestIDs` (one call per available
 scan), else `C_QuestLog.IsQuestFlaggedCompleted` per quest. A scan rechecks every
@@ -7782,6 +7791,13 @@ Polestar.Gear.ShowWeightsSetting()                   -- Settings > Questing > Re
 Polestar.Gear.Bags.IsUpgrade(link) -> bool   -- what an arrow shows: Gear.IsUpgrade (or Forever Leveling BiS's IsUpgrade, below), with gear advice and gear.bagArrows on
 Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPDATED schedules it, at most every 0.2 s
 ```
+
+- **Quest gear.** No arrow, and no tooltip upgrade line (`Gear.TooltipLine`
+  answers nil), on an item a quest in the log hands over
+  (`QuestDB.LogHandsOver`, #5269). Once the quest database is loaded,
+  `QUEST_ACCEPTED`, `QUEST_REMOVED` (a hand-in or an abandon) and
+  `QUESTDB_LOADED` schedule the redraw too, so the arrow goes on an accept and
+  comes back when the quest leaves the log with the item still in the bags.
 
 - **The client's bags.** Core/BagSlots.lua post-hooks each container frame's `UpdateItems` (Mainline
   `ContainerFrame.lua`, which Forever loads) on the frame
@@ -9010,8 +9026,12 @@ Polestar.QoL.Equip.Placement(Gear, link) -> slot, pct | nil  -- shared with the 
   records them; the two count tables are reused in turn). A new copy of an
   item with an equip location (not a bag) that was not worn at the last
   scan is placed as a quest reward is; an upgrade becomes an offer. Left
-  alone: declined items, `QoL.Kept` items, junk-marked items, and a turn-in
-  item `Equip.Pending` says QoL/Equip.lua is putting on.
+  alone: declined items, `QoL.Kept` items, junk-marked items, a turn-in
+  item `Equip.Pending` says QoL/Equip.lua is putting on, and an item a quest
+  in the log hands over (`QuestDB.LogHandsOver`; none while the quest
+  database is not loaded, #5269). Besides the bag, equipment and mark events, a scan
+  runs on `QUEST_ACCEPTED` (while `qol.wearOffer` is on) and on
+  `QUESTDB_LOADED`, so such an offer goes once either says so.
 - **Offers** stand until taken, declined or dismissed, or until the item
   leaves the bags or stops being an upgrade (each scan re-places them).
   `WEAR_OFFER` fires when the first one changes. The guide window shows it
