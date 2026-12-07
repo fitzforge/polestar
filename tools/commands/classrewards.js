@@ -590,6 +590,12 @@ function toLua({ quests, rewards, starts = [] }) {
 		'\treturn rawget(t, k)',
 		'end })',
 		'',
+		'-- The class quests\' ids, so a guide step\'s goals can ask whether a quest is one without building the table',
+		'-- (UI/ClassCard.lua: the guide window asks at every render).',
+		'ns.ClassQuestIds = [[',
+		...Array.from({ length: Math.ceil(quests.length / 20) }, (_, i) => quests.slice(i * 20, i * 20 + 20).map((e) => e.q).join(' ')),
+		']]',
+		'',
 	].join('\n');
 }
 
