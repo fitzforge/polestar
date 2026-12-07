@@ -2937,10 +2937,10 @@ end
 
 local keepLive -- (old, i, progress, fresh, target, pc, px, py) -> keep the live route against the fresh plan (below sameWay)
 -- In a fight nothing is planned: the plan is owed (dirty) and made as the fight ends (PLAYER_REGEN_ENABLED, below). A
--- route for another target goes at once (no route, the arrow on the target as before any plan); the walk search and
--- the measures wait out the fight anyway (Routing/PathJobs.lua, Walk.Measure), so a plan made in it was made again
--- once they came in. Fitz's 0.4.3-rc probe: the kill that completed the Charred Vale's step planned Sun Rock's
--- turn-ins in the fight's frame, with the step's render and the While-here build.
+-- route for another target goes at once (no route, the arrow on the target as before any plan); the walk searches and
+-- the measures wait out the fight anyway (Nav/Walk.lua), so a plan made in it was made again once they came in. A soft
+-- replan owed (dirty "zone") stays soft for the same target. Fitz's 0.4.3-rc probe (#4121): the kill that completed
+-- the Charred Vale's step planned Sun Rock's turn-ins in the fight's frame, with the step's render.
 function Travel.Replan()
 	if onTaxi() then
 		dirty = true
@@ -2948,7 +2948,7 @@ function Travel.Replan()
 	end
 	local C = ns.Compat
 	if C and C.InCombat and C.InCombat() then
-		dirty = legsFor ~= Nav.GetTarget() or dirty or true
+		if not dirty or legsFor ~= Nav.GetTarget() then dirty = true end
 		if legs and legsFor ~= Nav.GetTarget() then
 			legs, ci, boarded, progressYards, remeasureOwed = nil, 1, false, nil, false
 			Travel.version = Travel.version + 1
