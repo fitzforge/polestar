@@ -14,7 +14,7 @@ return {
 
 	-- Step 2: Buy a Mining Pick
 	-- {item:2901} Mining Pick
-	["Buy a {item:2901}"] = "",
+	["Buy a {item:2901}"] = "Kaufe eine {item:2901}",
 	["A tool: it stays in your bags, and every vein needs it."] = "",
 
 	-- Step 3: Turn on Find Minerals · Professions tab (K by default)
@@ -29,8 +29,8 @@ return {
 	["{skill:186} it raises your skill; smelting takes you to 65."] = "",
 
 	-- Step 5: Go to a forge
-	["Go to a forge"] = "",
-	["Forge"] = "",
+	["Go to a forge"] = "Gehe zu einem Schmiede",
+	["Forge"] = "Schmiede",
 
 	-- Step 6: Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
@@ -44,16 +44,16 @@ return {
 
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
+	["Train Journeyman {skill:186}"] = "Ausbildung zum Gesellen: {skill:186}",
 	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
 	-- Step 9: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
-	["Learn {spell:3304}"] = "",
+	["Learn {spell:3304}"] = "Lerne {spell:3304}",
 
 	-- Step 10: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
-	["Learn {spell:2659}"] = "",
+	["Learn {spell:2659}"] = "Lerne {spell:2659}",
 
 	-- Step 11: Mine 70 Tin Ore
 	-- {item:2771} Tin Ore
@@ -79,13 +79,13 @@ return {
 
 	-- Step 16: Train Expert Mining
 	-- {skill:186} Mining
-	["Train Expert {skill:186}"] = "",
+	["Train Expert {skill:186}"] = "Ausbildung zum Experten: {skill:186}",
 	-- {skill:186} Mining
 	["Needs {skill:186} skill 125."] = "",
 
 	-- Step 17: Learn Smelt Iron
 	-- {spell:3307} Smelt Iron
-	["Learn {spell:3307}"] = "",
+	["Learn {spell:3307}"] = "Lerne {spell:3307}",
 
 	-- Step 18: Mine 20 Iron Ore
 	-- {item:2772} Iron Ore
@@ -115,7 +115,7 @@ return {
 
 	-- Step 24: Train Artisan Mining
 	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
+	["Train Artisan {skill:186}"] = "Ausbildung zum Fachmann: {skill:186}",
 	["Needs skill 200; no points past 225 without it."] = "",
 
 	-- Step 25: Mine Iron, Gold and Mithril until 230

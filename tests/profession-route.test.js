@@ -21,7 +21,7 @@ const { INSTRUCTION } = require('../tools/lib/professions/tips');
 
 // The guides a route builds: the crafting guide and the paired guide on top of it, and the gathering guides
 // (routes/<profession>.json with `"kind": "gathering"`, gathering/steps.js).
-const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'alchemy', 'herbalism-alchemy', 'tailoring', 'leatherworking', 'skinning-leatherworking', 'tailoring-enchanting', 'enchanting', 'engineering', 'mining-engineering', 'first-aid', 'cooking', 'mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'];
+const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'alchemy', 'herbalism-alchemy', 'tailoring', 'leatherworking', 'skinning-leatherworking', 'skinning-cooking', 'tailoring-enchanting', 'enchanting', 'engineering', 'mining-engineering', 'first-aid', 'cooking', 'mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'];
 const slugOf = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // The profession a routed guide levels by its route: the crafting one of a pair (its file name ends with it).
 const profOf = (d, name) => Object.values(d.professions).find((p) => p && p.recipes && name.endsWith(slugOf(p.name)) && (p.kind !== 'secondary' || name === slugOf(p.name)));
@@ -200,9 +200,10 @@ test('every step says what, where, how many and when it is done, on its own', ()
 	// A specialisation's row leads to its giver (`spec … npc`).
 	const placed = (g) => /^(train|buy|auction|turnin|accept|complete|vendor|spec)$/.test(g.verb) || (g.verb === 'learn') || (g.verb === 'goto') || (g.verb === 'collect' && /\b(gather|nearest)\b|@/.test(g.rest)) || (g.verb === 'skill');
 	// Goals that may sit anywhere: a craft (its station step comes before when it needs one), a level, a task,
-	// a skill, and what is done on the spot (equip the pole, put a lure on it, turn tracking on).
+	// a skill, and what is done on the spot (equip the pole, put a lure on it, turn tracking on, pick a way of the
+	// guide's choice).
 	// A recipe item used from the bags ("Use Recipe: X") needs no place: the buy step before it led to the seller.
-	const anywhere = (g) => /^(craft|level|task|skill|equip|use|cast)$/.test(g.verb);
+	const anywhere = (g) => /^(craft|level|task|skill|equip|use|cast|way)$/.test(g.verb);
 	// A craft until a skill says its count in the title ("Craft 30 Rough Sharpening Stones until 25", "Cook 55 Brilliant
 	// Smallfish until 50").
 	const counted = (g, s) => (g.verb === 'craft' && /\buntil \d+/.test(g.rest) ? /^(Craft|Cook) \d+ /.test(s.title) : !/^(buy|auction|collect|craft)$/.test(g.verb) || /\bx\d+\b/.test(g.rest));
@@ -484,7 +485,7 @@ test('pair gathering rows name what is gathered: the herbs, ore or beasts of the
 // get step offers no choice for them and the Shopping list holds only what is really bought. A crafting-only
 // guide still offers the Auction House beside the gathering.
 test('gathering and paired guides never offer to buy what their gathering profession gathers; crafting guides still do', () => {
-	const GATHERS = { mining: 'Mining', herbalism: 'Herbalism', skinning: 'Skinning', fishing: 'Fishing', 'mining-blacksmithing': 'Mining', 'mining-engineering': 'Mining', 'herbalism-alchemy': 'Herbalism', 'skinning-leatherworking': 'Skinning', 'fishing-cooking': 'Fishing' };
+	const GATHERS = { mining: 'Mining', herbalism: 'Herbalism', skinning: 'Skinning', fishing: 'Fishing', 'mining-blacksmithing': 'Mining', 'mining-engineering': 'Mining', 'herbalism-alchemy': 'Herbalism', 'skinning-leatherworking': 'Skinning', 'skinning-cooking': 'Skinning', 'fishing-cooking': 'Fishing' };
 	for (const [name, prof] of Object.entries(GATHERS).filter(([n]) => exists(n))) {
 		const text = read(name);
 		// Gathered: what a step gathers in its areas or loops (a rare find with none, Silver Ore, stays a buy).
@@ -608,4 +609,109 @@ test('specialisations: each option\'s quests are complete on both sides, behind 
 			}
 		}
 	}
+});
+
+// #5299 (Tom, 0.4.4.1): a player who loaded Alchemy at 225 had 195-225 passed, its Buy Recipe: Nature Protection
+// Potion step with it; the 225-235 section used the recipe with nothing to buy it. A section whose Use of a vendor
+// recipe comes after a Buy in an earlier section (a repeat, or the first Use after a book seller's visit) buys it
+// again first, held while the recipe is unknown. Synthetic data: no data/forever.
+const recipeRoute = () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const npc = (name, faction) => ({ name, faction, spawns: { 1453: [[50, 50]] } });
+	const data = {
+		npcs: { 10: npc('Trainer A', 'A'), 11: npc('Trainer H', 'H'), 20: npc('Seller', 'AH') },
+		items: { 4001: { name: 'Recipe: Potion Two', vendors: [20] }, 4002: { name: 'Recipe: Potion Three' }, 4003: { name: 'Recipe: Potion Four', vendors: [20] }, 4004: { name: 'Recipe: Potion Five', vendors: [20] }, 5001: { name: 'Expert Book', vendors: [20] }, 3002: { name: 'Herb A' }, 3003: { name: 'Herb B' }, 3004: { name: 'Herb C' }, 3005: { name: 'Herb D' }, 3006: { name: 'Herb E' } },
+		quests: { 900: { title: 'The Third Potion', minLevel: 1, objectives: [], start: { npc: [10] }, end: { npc: [10] } } },
+		professions: {
+			171: {
+				name: 'Alchemy',
+				trainers: { Alliance: [10], Horde: [11] },
+				ranks: [{ name: 'Apprentice', trainers: { Alliance: [10], Horde: [11] } }, { name: 'Expert', book: { item: 5001, vendors: { Alliance: [20], Horde: [20] } } }],
+				materials: {},
+				recipes: [
+					{ spell: 1001, name: 'Potion One', item: 2001, reagents: [{ item: 3003, count: 1 }], learnedAt: 1, source: 'trainer', cost: 10 },
+					{ spell: 1002, name: 'Potion Two', item: 2002, reagents: [{ item: 3002, count: 1 }], learnedAt: 20, recipeItem: 4001, source: 'item' },
+					{ spell: 1003, name: 'Potion Three', item: 2003, reagents: [{ item: 3004, count: 1 }], learnedAt: 20, recipeItem: 4002, source: 'item' },
+					{ spell: 1004, name: 'Potion Four', item: 2004, reagents: [{ item: 3005, count: 1 }], learnedAt: 100, recipeItem: 4003, source: 'item' },
+					{ spell: 1005, name: 'Potion Five', item: 2005, reagents: [{ item: 3006, count: 1 }], learnedAt: 100, recipeItem: 4004, source: 'item' },
+				],
+			},
+		},
+	};
+	const band = (from, to, recipe, mat, quests) => ({ from, to, recipe, count: to - from, mats: { [mat]: to - from }, ...(quests ? { quests } : {}) });
+	const route = {
+		profession: 'Alchemy',
+		tools: [],
+		materials: { 3002: ['auction'], 3003: ['auction'], 3004: ['auction'], 3005: ['auction'], 3006: ['auction'] },
+		recipes: { 4001: { Alliance: [20], Horde: [20], note: 'It binds when picked up.' }, 4003: { Alliance: [20], Horde: [20] }, 4004: { Alliance: [20], Horde: [20] } },
+		sections: [
+			{ rank: 'Apprentice', from: 1, to: 100, level: 1, teachers: { Alliance: [10], Horde: [11] }, route: [
+				band(1, 20, 1001, 3003),
+				band(20, 30, 1002, 3002),
+				band(30, 40, 1003, 3004, [900]),
+				band(40, 50, 1001, 3003),
+				// Two bands of one section craft Potion Two again: one Buy, one Use.
+				band(50, 55, 1002, 3002),
+				band(55, 60, 1002, 3002),
+				band(60, 70, 1003, 3004),
+				band(70, 100, 1001, 3003),
+			] },
+			// A rank from a book: its seller sells Potion Four's and Potion Five's recipes too, bought on that visit.
+			// Potion Five's first Use is in the visit's own section, Potion Four's in the section after.
+			{ rank: 'Expert', from: 100, to: 130, level: 1, by: { book: 5001, vendors: { Alliance: [20], Horde: [20] } }, teachers: { Alliance: [10], Horde: [11] }, route: [
+				band(100, 110, 1005, 3006),
+				band(110, 130, 1004, 3005),
+			] },
+		],
+	};
+	const text = routeGuide('Alchemy', data, { route }).text;
+	// Each section's steps: { title, lines } in order.
+	const sections = new Map();
+	let sec = null;
+	let cur = null;
+	for (const l of text.split('\n')) {
+		if (l.startsWith('section ')) sections.set((sec = l.slice(8)), []);
+		else if (sec && l.startsWith('step ')) sections.get(sec).push((cur = { title: l.slice(5), lines: [] }));
+		else if (cur && l.startsWith('  ')) cur.lines.push(l.trim());
+	}
+	return sections;
+};
+
+test('a section that uses a vendor recipe bought in an earlier section buys it again first, held while unknown (#5299)', () => {
+	const sections = recipeRoute();
+	const has = (s, re) => s.lines.some((l) => re.test(l));
+	const check = (name, item, spell, craft) => {
+		const steps = sections.get(name) || [];
+		const dump = steps.map((s) => s.lines.join(' / ')).join(' | ');
+		const buys = steps.map((s, i) => [s, i]).filter(([s]) => has(s, new RegExp(`^buy ${item} x1 `)));
+		const use = steps.findIndex((s) => has(s, new RegExp(`^use ${item}$`)));
+		const made = steps.findIndex((s) => s.lines.includes(craft));
+		assert.equal(buys.length, 1, `${name}: one Buy of ${item}: ${dump}`);
+		assert.ok(buys[0][0].lines.includes(`when !knows ${spell}`), `${name}: the Buy holds while ${spell} is unknown: ${dump}`);
+		assert.ok(buys[0][1] < use && use < made, `${name}: Buy, then Use, then the craft: ${dump}`);
+		assert.equal(steps.filter((s) => has(s, new RegExp(`^use ${item}$`))).length, 1, `${name}: one Use of ${item}`);
+	};
+	check('Alchemy 20-30', 4001, 1002, 'craft 1002 until 30');
+	// A repeat, two bands of the section crafting it.
+	check('Alchemy 50-60', 4001, 1002, 'craft 1002 until 55');
+	// A first Use after the book seller's visit in the section before.
+	assert.ok((sections.get('Alchemy 100-110') || []).some((s) => has(s, /^buy 4003 x1 /)), 'the book seller visit buys Potion Four\'s recipe');
+	check('Alchemy 110-130', 4003, 1004, 'craft 1004 until 130');
+	// A first Use in the book seller visit's own section: the visit's Buy is the only one.
+	check('Alchemy 100-110', 4004, 1005, 'craft 1005 until 110');
+});
+
+test('a repeat of a quest\'s recipe or a trainer\'s recipe buys nothing (#5299)', () => {
+	const sections = recipeRoute();
+	const all = [...sections.values()].flat();
+	// Potion Three's recipe comes from a quest, not a vendor: its repeat is a Use alone.
+	const third = sections.get('Alchemy 60-70') || [];
+	assert.ok(third.some((s) => s.lines.includes('use 4002')), 'Potion Three is used again in 60-70');
+	assert.ok(!all.some((s) => s.lines.some((l) => /^buy 4002 /.test(l))), 'no Buy of the quest recipe');
+	// Potion One is a trainer's: its repeat is the section's Learn, with no Buy step.
+	const fourth = sections.get('Alchemy 40-50') || [];
+	assert.deepEqual(fourth.filter((s) => !/^Get /.test(s.title)).map((s) => [s.title, s.lines]), [
+		['Learn Potion One', ['when !knows 1001', 'tip Taught at 1, earlier in the guide.', 'learn 1001 npc 10,11']],
+		['Craft 10 Potion Ones until 50', ['craft 1001 until 50']],
+	]);
 });

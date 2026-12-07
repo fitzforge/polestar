@@ -158,11 +158,12 @@ test('an area across a zone too high comes once the character knows a flight to 
 Polestar.Nav.RegisterTravelData({ taxi = { { 1, 1, -4000, -2250, 1412, 45, 80, 3, "Thunder Bluff" }, { 2, 1, -1000, -12000, 1411, 40, 20, 3, "Durotar" } } }, true)
 local known = { [1] = true }
 Polestar.CharState().flags.taxi = known
-stub.fire("ZONE_CHANGED")
+-- A zone change ranks the areas again (a subzone change where the last one was made does not: #5019).
+stub.fire("ZONE_CHANGED_NEW_AREA")
 stub.advance(0.6)
 local one = choices()
 known[2] = true
-stub.fire("ZONE_CHANGED")
+stub.fire("ZONE_CHANGED_NEW_AREA")
 stub.advance(0.6)
 emit({ before = before, one = one, both = choices() })`;
 	const out = engine([RIDGE, RED_CLOUD], { level: 7, at: [1412, 45, 84] }, script);
