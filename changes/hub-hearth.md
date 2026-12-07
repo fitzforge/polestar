@@ -9,8 +9,8 @@ section: players
   bind there, and Westfall binds Sentinel Hill on its first stop. The arrow
   then takes the Hearthstone back when it is ready and saves a long walk.
 - Hillsbrad Foothills (Horde, 29-31): for a character who skipped the 23-25
-  Hillsbrad guide, Darthalia's first errands now come along on the loops the
-  guide walks anyway (the fields on the way to the smithy, the peasants on
-  the yeti loop, the smithy on the way to the mine), instead of their own
-  trips out of Tarren Mill and back. The town hall and the mine's foreman are
-  left out for them, and the Durnholde Keep trip for The Rescue is gone (#5241).
+  Hillsbrad guide, Darthalia's first errands and Krusk's The Rescue now come
+  along on the loops the guide walks anyway (Durnholde Keep and the fields on
+  the river loop, the peasants on the yeti loop, the smithy on the way to the
+  mine), instead of their own trips out of Tarren Mill and back. The town hall
+  and the mine's foreman are left out for them (#5241).

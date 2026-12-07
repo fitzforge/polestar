@@ -1557,7 +1557,7 @@
 			{ "node": "tests/guides-floors.test.js", "test": "every guide's goal in ${b.name} comes after a goto at its way in (${b.issue})" }
 		] },
 		"2512": { "tests": [
-			{ "node": "tests/guides-reported.test.js", "test": "forever/horde/06-hillsbrad-foothills.guide: Acen's report (#2512): the jailors' keys before their locks" },
+			{ "node": "tests/guides-reported.test.js", "test": "forever/horde/30-40/01-hillsbrad-foothills.guide: Acen's report (#2512): the jailors' keys before their locks" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/compat.rs", "test": "getitemcount_counts_a_key_on_the_keyring_once_whether_the_client_counts_the_keyring_or_not" }
 		] },
 		"2672": { "tests": [

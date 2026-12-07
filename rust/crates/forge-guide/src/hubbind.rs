@@ -193,7 +193,7 @@ fn binds_at(guide: &V, names: &[String]) -> Vec<usize> {
 /// Whether a guide's text says why its Hearthstone stays bound elsewhere: a `# Hearthstone:` or `# Hearth:` line (an
 /// issue may come before the colon: `# Hearthstone (#4479): ...`).
 pub fn says_why(text: &str) -> bool {
-	text.lines().any(|l| crate::re!(r"^#\s*Hearth(stone)?\b[^:]{0,40}:").is_match(l.trim_start()))
+	text.lines().any(|l| crate::re!(r"^#\s*Hearth(stone)?\b[^:]{{0,40}}:").is_match(l.trim_start()))
 }
 
 /// `forge guide lint`'s hub rule (see the module's notes) over the leveling guides in `guides`.

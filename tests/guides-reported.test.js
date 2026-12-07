@@ -15032,13 +15032,14 @@ test('Horde Barrens 15-21: Apothecary Zamah only for Druids, taken right before 
 
 // creazy231's report (#1660): a Tauren Druid at 29 who skipped the 22-25 Hillsbrad guide opened Horde 30-40/01 with
 // Battle of Hillsbrad 532, 539, 541 and Infiltration 533 hidden ("needs Battle of Hillsbrad / The Rescue from Hillsbrad
-// Foothills"). The guide brings Battle of Hillsbrad 527-528 back for that character. Since #5241 (Fitz, Horde 30, 3 Dec:
-// "a lot of quests I'm repeating at this location") the catch-up rides the three loops the guide walks anyway, as each
-// part opens on the hand-in of the one before at Tarren Mill: the fields (527) on the loop to the smithy, the peasants
-// (528) on the yeti loop, the smithy (529) on the way to the mine. Players' recordings: catch-up characters walked out of
-// Tarren Mill and back 12 times in this guide (median, 10 people), the others 5 (10 people). The town hall (532) and the
-// mine's foreman (539) would be two more walks for them: their steps are only for whoever carries the part before. The
-// Rescue (498, 880 XP at 30, a Durnholde trip of its own) is left out: Infiltration (533) is taken without it.
+// Foothills"). The guide brings Battle of Hillsbrad 527-528 and The Rescue back for that character. Since #5241 (Fitz,
+// Horde 30, 3 Dec: "a lot of quests I'm repeating at this location") the catch-up rides the three loops the guide walks
+// anyway, as each part opens on the hand-in of the one before at Tarren Mill: The Rescue (Durnholde Keep, east of the
+// river) and the fields (527) on the river loop, the peasants (528) on the yeti loop, the smithy (529) on the way to the
+// mine. Players' recordings: catch-up characters walked out of Tarren Mill and back 12 times in this guide (median, 10
+// people), the others 5 (10 people). The town hall (532) and the mine's foreman (539) would be two more walks for them:
+// their steps are only for whoever carries the part before. The Rescue stays: the quest data gives Infiltration (533) it
+// as its prerequisite, and Durnholde is a short detour from the river.
 const HILLSBRAD_3040 = 'forever/horde/30-40/01-hillsbrad-foothills.guide';
 const TAUREN_DRUID_29 = { race: 'Tauren', raceName: 'Tauren', faction: 'Horde', cls: 'DRUID', className: 'Druid', level: 29 };
 // Per quest of the Hillsbrad chains: the statuses of its accept goals, and what the plan left out (guide.hidden).
@@ -15078,7 +15079,11 @@ test("#5241 (and #1660): Hillsbrad 30-40's catch-up rides the loops the guide wa
 	const smithy = first('the smithy for the catch-up', (g) => g.t === 'kill' && g.quest === 529, in528);
 	assert.ok(smithy < skulls, 'the catch-up smithy on the way to the mine');
 	for (const [i, q] of [[fields, 527], [peasants, 528], [smithy, 529]]) assert.ok(holdsQuest(list[i].step, q), `${q}'s work only while it is carried`);
-	assert.ok(!list.some(({ goal }) => goal.quest === 498), 'no Rescue: no trip to Durnholde Keep');
+	const river = first('the river loop', (g) => g.t === 'collect' && g.quest === 7321);
+	const lock = first("Durnholde's locks (498)", (g) => g.t === 'interact' && g.quest === 498);
+	const in498 = first('turnin 498', is('turnin', 498));
+	assert.ok(river < lock && lock < blossoms && blossoms < in498 && in498 < rod, 'The Rescue on the river loop: Durnholde between the river and the gnolls, handed in before the yeti loop');
+	assert.ok(holdsQuest(list[lock].step, 498) && holdsQuest(list[in498].step, 498), "Durnholde and Krusk's hand-in only while The Rescue is carried");
 	for (const { step, goal } of list.filter(({ goal }) => [532, 539].includes(goal.quest))) {
 		assert.ok([529, 532, 539].some((q) => holdsQuest(step, q)), `${goal.t} ${goal.quest}: only for a character carrying the part before`);
 	}
@@ -15184,18 +15189,27 @@ test("Kolbi's report (#1776): Hillsbrad 30-40's catch-up kills Dangerous!'s Kala
 	const stepOf = (pred, what) => list[at(list, what, pred)].step;
 	const kill = (npc, q, oi) => (g) => g.t === 'kill' && g.quest === q && g.oi === oi && g.npc === npc;
 	assert.ok(at(list, 'accept 567', is('accept', 567)) < at(list, 'Farmer Kalaba', kill(2451, 567, 4)), 'taken from the poster first');
-	assert.equal(stepOf(kill(2451, 567, 4), 'Farmer Kalaba'), stepOf(kill(2404, 529, 1), 'the smithy'), 'Kalaba with the smithy');
+	// Since #5241 the catch-up's fields (527) ride the loop to the town, so Kalaba, south-east of the town, comes with
+	// them for a catch-up character and with the smithy (529) for everyone else.
+	const stepsWith = (pred) => new Set(list.filter(({ goal }) => pred(goal)).map(({ step }) => step));
+	const kalaba = stepsWith(kill(2451, 567, 4));
+	for (const step of stepsWith(kill(2404, 529, 1))) assert.ok(kalaba.has(step), 'Kalaba with every smithy step');
+	for (const step of stepsWith(kill(2266, 527, 1))) assert.ok(kalaba.has(step), "Kalaba with the catch-up's fields");
 	assert.equal(stepOf(kill(2449, 567, 2), 'Citizen Wilkes'), stepOf(kill(2404, 529, 1), 'the smithy'), 'Wilkes at the smithy');
 	assert.equal(stepOf(kill(2448, 567, 1), 'the clerk'), stepOf(kill(2387, 532, 2), 'the town hall'), 'the clerk in the town hall, with 532');
-	assert.equal(stepOf(kill(2450, 567, 3), 'the miner'), stepOf(kill(2269, 539, 2), 'the mine'), 'the miner in the mine, with 539');
-	// Carried from the 22-25 guide with nothing killed, and Battle of Hillsbrad not done: every kill has an open step.
-	const carried = dangerousKills('w.onQuest(567, { 1, 1, 1, 1 })');
-	for (const oi of ['1', '2', '3', '4']) assert.ok(carried[oi] && !/skipped|na|done/.test(carried[oi]), `567.${oi} is open: ${carried[oi]}`);
-	// A character who did the 22-25 guide (529 handed in) sees no catch-up step: Kalaba and Wilkes are behind them.
+	const miner = at(list, 'the miner', kill(2450, 567, 3));
+	const foreman = at(list, "the mine's foreman (539)", kill(2269, 539, 2));
+	assert.ok(Math.abs(list[miner].s - list[foreman].s) <= 1, 'the miner in the mine, beside the foreman for 539');
+	// Carried from the 22-25 guide with nothing killed, Battle of Hillsbrad caught up to the smithy part (529): every
+	// kill has an open step.
+	const carried = dangerousKills('w.complete({ 527, 528 }); w.onQuest(529, { 1 }); w.onQuest(567, { 1, 1, 1, 1 })');
+	for (const oi of ['1', '2', '3', '4']) assert.ok(carried[oi] && carried[oi].split(',').some((s) => !/skipped|na|done/.test(s)), `567.${oi} is open: ${carried[oi]}`);
+	// A character who did the 22-25 guide and this guide's smithy (529 handed in) sees no catch-up step: Kalaba and
+	// Wilkes are behind them.
 	const followed = dangerousKills('w.complete({ 527, 528, 529, 498 }); w.onQuest(567, { { required = 1, fulfilled = 0 }, { required = 1, fulfilled = 1 }, { required = 1, fulfilled = 0 }, { required = 1, fulfilled = 1 } })');
-	assert.equal(followed['2'], 'na');
-	assert.equal(followed['4'], 'na');
-	for (const oi of ['1', '3']) assert.ok(!/skipped|na|done/.test(followed[oi]), `567.${oi} is open: ${followed[oi]}`);
+	assert.ok(/^(na,?)*$/.test(followed['2']), `no Wilkes step for them: ${followed['2']}`);
+	assert.ok(/^(na,?)*$/.test(followed['4']), `no Kalaba step for them: ${followed['4']}`);
+	for (const oi of ['1', '3']) assert.ok(followed[oi].split(',').some((s) => !/skipped|na|done/.test(s)), `567.${oi} is open: ${followed[oi]}`);
 });
 
 // Centaur reputation, Magram (Discord, 2026-11-10: "Magram rep missing from the guide"): the guide went to the Magram
@@ -18520,10 +18534,9 @@ test('#2673: Hillsbrad (Horde): the guide ends at Orgrimmar\'s wind rider master
 // and each needs its jailor's key (players' recordings: Jailor Eston's loot held the Dull Iron Key for 37 people,
 // Jailor Marlgen's the Burnished Gold Key for 40). The keys are goals of their own before the locks, on the same
 // step, Tog'thar's lock beside the jailors first and Drull's on the way back west. The keys sit on the keyring:
-// Compat.GetItemCount counts it (forge-addontest compat.rs). Since #5241 The Rescue is the 23-25 guide's alone (the
-// 30-40 guide's catch-up trip to Durnholde for it went), and its step there keeps the same order.
-test("forever/horde/06-hillsbrad-foothills.guide: Acen's report (#2512): the jailors' keys before their locks", { skip }, () => {
-	const list = goals('forever/horde/06-hillsbrad-foothills.guide');
+// Compat.GetItemCount counts it (forge-addontest compat.rs).
+test("forever/horde/30-40/01-hillsbrad-foothills.guide: Acen's report (#2512): the jailors' keys before their locks", { skip }, () => {
+	const list = goals('forever/horde/30-40/01-hillsbrad-foothills.guide');
 	const key = (item, npc) => {
 		const i = at(list, `collect ${item}`, (g) => g.t === 'collect' && g.item === item);
 		assert.equal(list[i].goal.fromId, npc, `collect ${item} leads to its jailor ${npc}`);
