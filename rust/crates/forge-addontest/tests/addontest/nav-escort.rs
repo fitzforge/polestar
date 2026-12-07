@@ -237,3 +237,68 @@ fn an_escort_taken_ahead_of_its_step_takes_the_arrow_while_it_runs_5446() {
 	assert_eq!(out["done"]["running"], false, "{out}");
 	assert!(!out["done"]["wp"]["escort"].as_bool().unwrap_or(false) && out["done"]["wp"]["escort"].as_i64().is_none(), "back to the route's own work: {out}");
 }
+
+// #5446's guide: Ringo's escort two steps on from the Northern Pylon, where the route is.
+const RINGO: &str = r#"
+Polestar.RegisterGuide({ id = "test/ringo", pack = "test", title = "Ringo", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Northern Pylon", goals = { { t = "goto", map = 1441, x = 20, y = 20, text = "Northern Pylon" } } },
+	{ title = "Escort Ringo", goals = {
+		{ t = "accept", quest = 4491, title = "A Little Help From My Friends", npc = 9999, npcName = "Ringo", map = 1441, x = 43.7, y = 8.3, escort = true },
+		{ t = "complete", quest = 4491, title = "A Little Help From My Friends", escort = true, map = 1441, x = 60, y = 30 },
+	} },
+	{ title = "Later", goals = { { t = "level", level = 99 } } },
+} })
+RINGO_OBJ = { { type = "event", required = 1, fulfilled = 0, text = "Escort Ringo" } }
+"#;
+
+// An escort sitting in the log ahead of its step that isn't under way (in the log at login, no accept seen this
+// session: one that starts later from gossip, or one left) holds nothing: the arrow stays on the route's step and the
+// planner may ride. After a /reload mid-escort, it runs again once its NPC is in sight.
+#[test]
+fn an_escort_in_the_log_ahead_of_its_step_runs_only_while_under_way_or_its_npc_is_in_sight_5446() {
+	let out = run(
+		false,
+		&[
+			"w.onQuest(4491, RINGO_OBJ)",
+			RINGO,
+			r#"E.SetGuide("test/ringo"); flush()
+		local r = { stale = { running = E.EscortRunning(), wp = arrow().wp } }
+		w.units.target = w.npcGUID(9999); stub.fire("PLAYER_TARGET_CHANGED"); stub.advance(0.3); flush()
+		r.seen = { running = E.EscortRunning(), wp = arrow().wp }
+		emit(r)"#,
+		]
+		.join("\n"),
+	);
+	assert_eq!(out["stale"]["running"], false, "{out}");
+	assert_eq!(out["stale"]["wp"]["at"], "1:1", "the route's own step: {out}");
+	assert_eq!(out["seen"]["running"], true, "Ringo in sight: {out}");
+	assert_eq!(out["seen"]["wp"]["escort"], 9999, "{out}");
+}
+
+// One taken now runs; it lets go once ESCORT_CAP has passed (15 minutes, the quest having no time limit of its own),
+// and at once when the escort fails.
+#[test]
+fn an_escort_taken_ahead_of_its_step_lets_go_after_the_cap_or_on_failure_5446() {
+	let out = run(
+		false,
+		&[
+			RINGO,
+			r#"E.SetGuide("test/ringo"); flush()
+		w.accept(4491, RINGO_OBJ); flush()
+		local r = { taken = E.EscortRunning() }
+		stub.advance(901); flush()
+		r.capped = { running = E.EscortRunning(), wp = arrow().wp }
+		stub.fire("QUEST_ACCEPTED", 4491); flush()
+		r.again = E.EscortRunning()
+		FAILED[4491] = true; flush()
+		r.failed = E.EscortRunning()
+		emit(r)"#,
+		]
+		.join("\n"),
+	);
+	assert_eq!(out["taken"], true, "{out}");
+	assert_eq!(out["capped"]["running"], false, "{out}");
+	assert_eq!(out["capped"]["wp"]["at"], "1:1", "back to the route's step: {out}");
+	assert_eq!(out["again"], true, "taken again: {out}");
+	assert_eq!(out["failed"], false, "{out}");
+}

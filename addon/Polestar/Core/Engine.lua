@@ -8906,11 +8906,50 @@ function Own.questPlace(cg, goals, groups, focus, s)
 	return nil
 end
 
+-- The NPC of escort quest q's accept (the one who walks) -> npc id, its
+-- name as the guide gives it | nil.
+function Own.escortNpc(q)
+	for _, a in ipairs(layoutOf(guide).accepts[q] or NONE) do
+		if a.goal.npc then return a.goal.npc, a.goal.npcName end
+	end
+	return nil
+end
+
+-- An escort taken ahead of its step counts as under way for at most its
+-- quest's time limit (the accept's `limit`), else ESCORT_CAP seconds.
+Own.ESCORT_CAP = 900
+-- When each quest was taken this session (QUEST_ACCEPTED): quest -> GetTime().
+Own.acceptedAt = {}
+
+-- Whether escort quest q, in the log ahead of its step, walks now: taken
+-- this session no longer ago than its time limit or ESCORT_CAP; after a
+-- /reload (no accept seen), only while its NPC is in sight (Nav/Escort.lua).
+-- An escort sitting in the log that isn't under way (one that starts later
+-- from gossip, or was left) holds nothing: not the arrow, not the planner's
+-- walking, not While you're here.
+function Own.escortWalking(q)
+	local at = Own.acceptedAt[q]
+	if at then
+		local cap = Own.ESCORT_CAP
+		for _, a in ipairs(layoutOf(guide).accepts[q] or NONE) do
+			if a.goal.limit then
+				cap = a.goal.limit
+				break
+			end
+		end
+		return GetTime() - at <= cap
+	end
+	local npc = Own.escortNpc(q)
+	local sight = ns.Nav and ns.Nav.escort
+	return npc ~= nil and sight ~= nil and sight.InSight(npc)
+end
+
 -- The escort under way, in any step of the loaded guide (#5446: Ringo's,
 -- taken at Spraggle Frock while the route was still at the Northern Pylon):
 -- an escort's work (layoutOf's `escortWork`: a goal with the compiled
 -- `escort` other than its accept) for this character, not done, its quest
--- in the log and not failed (the escorted NPC walks from the accept on). The
+-- in the log and not failed (the escorted NPC walks from the accept on).
+-- Ahead of the live step, only while it walks (Own.escortWalking). The
 -- live step's first, else the first in step order. -> s, g, goal | nil.
 function Own.escortUnderway()
 	if not guide then return nil end
@@ -8918,7 +8957,7 @@ function Own.escortUnderway()
 	for _, e in ipairs(layoutOf(guide).escortWork) do
 		local goal = e.goal
 		if (not found or e.s == computed) and C.IsOnQuest(goal.quest) and goalApplies(goal) and not Own.failedQuest(goal.quest)
-			and not goalDone(e.s, e.g, goal) then
+			and not goalDone(e.s, e.g, goal) and (e.s == computed or Own.escortWalking(goal.quest)) then
 			found = e
 			if e.s == computed then break end
 		end
@@ -8939,13 +8978,7 @@ function Own.escortAim()
 	local s, g, goal = Own.escortUnderway()
 	if not s then return nil end
 	local q = goal.quest
-	local npc, name
-	for _, a in ipairs(layoutOf(guide).accepts[q] or NONE) do
-		if a.goal.npc then
-			npc, name = a.goal.npc, a.goal.npcName
-			break
-		end
-	end
+	local npc, name = Own.escortNpc(q)
 	name = npc and ns.Names.Npc(npc) or name
 	if not name then return nil end
 	local e = Own.escortEnd(q)
@@ -14312,9 +14345,9 @@ function Engine.GroupDoing()
 	return nil
 end
 
--- Whether an escort runs: Own.escortUnderway, in any step of the loaded
--- guide (#5446), its quest in the log and not failed (the escorted NPC walks
--- from the accept on). The travel planner walks then: a Hearthstone,
+-- Whether an escort runs: Own.escortUnderway, the live step's or one taken
+-- ahead of its step while it walks (#5446, Own.escortWalking), its quest in
+-- the log and not failed. The travel planner walks then: a Hearthstone,
 -- teleport, flight or ride leaves the NPC behind and fails the quest.
 function Engine.EscortRunning()
 	return Own.escortUnderway() ~= nil
@@ -21982,7 +22015,7 @@ end)
 ns.RegisterEvent("QUEST_ACCEPTED", function(_, a, b)
 	local q = type(b) == "number" and b or a
 	if type(q) ~= "number" then return end
-	Own.removed[q], Own.wasFailed[q], Own.escortFailed[q] = nil, nil, nil
+	Own.removed[q], Own.wasFailed[q], Own.escortFailed[q], Own.acceptedAt[q] = nil, nil, nil, GetTime()
 	-- The cast belongs to the previous attempt. Keep the player's own ticks.
 	local cast = "item-cast:" .. q
 	for _, marks in pairs(ns.CharState().manual) do

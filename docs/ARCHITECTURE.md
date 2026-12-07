@@ -3011,7 +3011,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (compiled `escort`, not the accept; layoutOf's `escortWork`) in any step of
   the loaded guide applies, is not done and its quest is in the log and not
   failed (`Own.escortUnderway`: the live step's first; #5446, an escort taken
-  ahead of its step), the live step's waypoint is the escort's, ahead of the
+  ahead of its step, only while it walks, `Own.escortWalking`: taken this
+  session at most its quest's time limit or `ESCORT_CAP`, 15 minutes, ago,
+  or after a /reload while its NPC is in sight; one sitting in the log holds
+  nothing), the live step's waypoint is the escort's, ahead of the
   step's own work: its label is "Escort <NPC>" (the NPC of the quest's accept,
   by `Names.Npc`) and it carries `escort`, that NPC's id. It leads to where
   the walk ends: the quest's event objective in the quest database
