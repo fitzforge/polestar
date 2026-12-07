@@ -2965,7 +2965,7 @@ test('forever/reputation/timbermaw-hold.guide: the Blackmaw chain comes after Ne
 // and Gatekeeper Rageroar offers Blackmaw Reclamation only once it is handed in to him. Like the other elite quests
 // it is a group choice: Gorn One Eye's accept, the kill and the hand-in at Rageroar show only to a player who chose
 // to do it with a group, after Chieftain Bloodmaw (87346) is handed in.
-test('forever/reputation/timbermaw-hold.guide: Blackmaw Counter-Offensive is a group choice, after Chieftain Bloodmaw (#4883)', { skip }, () => {
+test('forever/reputation/timbermaw-hold.guide: Blackmaw Counter-Offensive is a group choice, after Chieftain Bloodmaw (#4883)', { skip }, (t) => {
 	const list = goals('forever/reputation/timbermaw-hold.guide');
 	const grouped = ({ step }) => (step.when || []).some((p) => p.k === 'group' && !p.neg && p.q === 86814);
 	const take = at(list, 'accept 86814', is('accept', 86814));
@@ -2974,6 +2974,8 @@ test('forever/reputation/timbermaw-hold.guide: Blackmaw Counter-Offensive is a g
 	assert.ok(at(list, 'turnin 87346', is('turnin', 87346)) < take, 'taken after Chieftain Bloodmaw is handed in');
 	assert.ok(take < kill && kill < hand, 'accept, Prince Halanox, then the hand-in');
 	for (const [name, i] of [['accept', take], ['kill', kill], ['turnin', hand]]) assert.ok(grouped(list[i]), `${name}: only with a group`);
+	// The Blackmaw quests are in the release data only (CI's public data predates them).
+	if (!data.quests[86814]) return t.skip('release data only: no Blackmaw Counter-Offensive in this data');
 	assert.deepEqual(data.quests[86814].end.npc, [236573], 'handed in to Gatekeeper Rageroar');
 });
 // #3974 follow-up: Scholomance (5533) needs level 55; the level model reached its accept on 04-western-plaguelands'
