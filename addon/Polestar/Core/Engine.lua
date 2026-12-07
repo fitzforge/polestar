@@ -6180,7 +6180,7 @@ function Own.goalDoneLive(s, g, goal)
 			elseif later.t ~= "note" and goalApplies(later) then
 				if goalDone(s, j, later) then return true end
 				leads = false
-			elseif later.quest and not later.optional and Guides.Matches(later.only, player) then
+			elseif later.quest and not later.optional and Guides.Matches(later.only, player) and layoutOf(guide).accepts[later.quest] then
 				gone = true
 			end
 		end
@@ -6191,7 +6191,9 @@ function Own.goalDoneLive(s, g, goal)
 		-- Muglash's naga brazier with Vorsha the Lasher left out). Another
 		-- race's or class's work after it keeps the rule below, and so does
 		-- optional work (a goto before it is where that work is, and holds:
-		-- the Wailing Caverns mound's Smart Drinks, tests/engine-placement.test.js).
+		-- the Wailing Caverns mound's Smart Drinks, tests/engine-placement.test.js)
+		-- and the work of a quest this guide never takes (picked up elsewhere:
+		-- it has not left the route; memory_session's fixture steps).
 		if leads and gone then return true end
 		-- The way into the next step (a cave's mouth, a dock): done once that
 		-- step's quest work is, so work done ahead of the guide never sends the
