@@ -17,8 +17,8 @@ return {
 
 	-- Step 3: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
-	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags, and skinning needs it."] = "",
+	["Buy a {item:7005}"] = "Kaufe ein {item:7005}",
+	["A tool: it stays in your bags, and skinning needs it."] = "Ein Werkzeug: Es bleibt in deinen Taschen, und du brauchst es für die Kürschnerei.",
 
 	-- Step 4: Buy 55 Mild Spices
 	-- {item:2678} Mild Spices
@@ -45,7 +45,7 @@ return {
 
 	-- Step 8: Train Journeyman Skinning
 	-- {skill:393} Skinning
-	["Train Journeyman {skill:393}"] = "",
+	["Train Journeyman {skill:393}"] = "Ausbildung zum Gesellen: {skill:393}",
 
 	-- Step 9: Skin beasts for 55 Stringy Wolf Meat
 	-- {item:2672} Stringy Wolf Meat
@@ -130,23 +130,23 @@ return {
 
 	-- Step 30: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-10 until {skill:393} 50"] = "",
+	["Skin beasts of level 1-10 until {skill:393} 50"] = "Häute Bestien der Stufe 1–10, bis du {skill:393} 50 erreichst",
 	-- {skill:393} Skinning
 	["The next areas need {skill:393} 50."] = "",
 
 	-- Step 31: Skin beasts of level 1-15 until Skinning 75
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-15 until {skill:393} 75"] = "",
+	["Skin beasts of level 1-15 until {skill:393} 75"] = "Häute Bestien der Stufe 1–15, bis du {skill:393} 75 erreichst",
 	-- {skill:393} Skinning
 	["The next crafts need {skill:393} 125."] = "",
 
 	-- Step 32: Skin beasts of level 1-17 until Skinning 100
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-17 until {skill:393} 100"] = "",
+	["Skin beasts of level 1-17 until {skill:393} 100"] = "Häute Bestien der Stufe 1–17, bis du {skill:393} 100 erreichst",
 
 	-- Step 33: Skin beasts of level 10-20 until Skinning 125
 	-- {skill:393} Skinning
-	["Skin beasts of level 10-20 until {skill:393} 125"] = "",
+	["Skin beasts of level 10-20 until {skill:393} 125"] = "Häute Bestien der Stufe 10-20, bis {skill:393} 125 erreicht ist",
 
 	-- Step 34: Skin beasts for 20 Big Bear Meat
 	-- {item:3730} Big Bear Meat
@@ -167,7 +167,7 @@ return {
 
 	-- Step 37: Train Expert Skinning
 	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
+	["Train Expert {skill:393}"] = "Ausbildung zum Experten: {skill:393}",
 
 	-- Step 39: Cook 20 Big Bear Steaks until 150
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
@@ -305,15 +305,15 @@ return {
 
 	-- Step 73: Skin beasts of level 13-25 until Skinning 150
 	-- {skill:393} Skinning
-	["Skin beasts of level 13-25 until {skill:393} 150"] = "",
+	["Skin beasts of level 13-25 until {skill:393} 150"] = "Häute Bestien der Stufe 13–25, bis du {skill:393} 150 erreichst",
 
 	-- Step 75: Skin beasts of level 16-30 until Skinning 175
 	-- {skill:393} Skinning
-	["Skin beasts of level 16-30 until {skill:393} 175"] = "",
+	["Skin beasts of level 16-30 until {skill:393} 175"] = "Häute Bestien der Stufe 16–30, bis du {skill:393} 175 erreichst",
 
 	-- Step 76: Skin beasts of level 18-35 until Skinning 200
 	-- {skill:393} Skinning
-	["Skin beasts of level 18-35 until {skill:393} 200"] = "",
+	["Skin beasts of level 18-35 until {skill:393} 200"] = "Häute Bestien der Stufe 18-35, bis {skill:393} 200 erreicht ist",
 
 	-- Step 77: Skin beasts for 55 Raptor Flesh
 	-- {item:12184} Raptor Flesh
@@ -338,7 +338,7 @@ return {
 
 	-- Step 81: Train Artisan Skinning
 	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
+	["Train Artisan {skill:393}"] = "Ausbildung zum Fachmann: {skill:393}",
 
 	-- Step 83: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
@@ -353,7 +353,7 @@ return {
 
 	-- Step 85: Skin beasts of level 35-40 until Skinning 225
 	-- {skill:393} Skinning
-	["Skin beasts of level 35-40 until {skill:393} 225"] = "",
+	["Skin beasts of level 35-40 until {skill:393} 225"] = "Häute Bestien der Stufe 35-40, bis {skill:393} 225 erreicht ist",
 	-- {skill:393} Skinning
 	["The next areas need {skill:393} 225."] = "",
 
@@ -434,19 +434,19 @@ return {
 
 	-- Step 102: Skin beasts of level 35-45 until Skinning 250
 	-- {skill:393} Skinning
-	["Skin beasts of level 35-45 until {skill:393} 250"] = "",
+	["Skin beasts of level 35-45 until {skill:393} 250"] = "Häute Bestien der Stufe 35–45, bis du {skill:393} 250 erreichst",
 	-- {skill:393} Skinning
 	["The next areas need {skill:393} 250."] = "",
 
 	-- Step 103: Skin beasts of level 41-50 until Skinning 275
 	-- {skill:393} Skinning
-	["Skin beasts of level 41-50 until {skill:393} 275"] = "",
+	["Skin beasts of level 41-50 until {skill:393} 275"] = "Häute Bestien der Stufe 41-50, bis {skill:393} 275 erreicht ist",
 	-- {skill:393} Skinning · {skill:185} Cooking
 	["{skill:393} 275 first: the guide ends with {skill:185}."] = "",
 
 	-- Step 104: Skin beasts of level 48-55 until Skinning 300
 	-- {skill:393} Skinning
-	["Skin beasts of level 48-55 until {skill:393} 300"] = "",
+	["Skin beasts of level 48-55 until {skill:393} 300"] = "Häute Bestien der Stufe 48–55, bis du {skill:393} 300 erreichst",
 	-- {skill:393} Skinning · {skill:185} Cooking
 	["{skill:393} 300 first: the guide ends with {skill:185}."] = "",
 
