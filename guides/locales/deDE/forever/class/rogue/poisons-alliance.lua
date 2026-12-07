@@ -18,7 +18,7 @@ return {
 	-- Step 2: Agent Kearnen
 	-- {npc:7053} Klaven Mortwake · {zone:1436} Westfall · {zone:1431} Duskwood · {item:8046} Kearnen's Journal
 	-- was: ["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. Read {item:8046} for the tower's layout if you like."] = "Kearnen versteckt sich getarnt an der Westseite eines großen Baums mit zwei kleinen Bäumen davor, nördlich des Defias-Turms von {npc:7053} im äußersten Osten von {zone:1436}, an der Grenze zu {zone:1431}. Lies {item:8046} für den Grundriss des Turms, wenn du magst."
-	["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. {item:8046} describes the tower's layout."] = "",
+	["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. {item:8046} describes the tower's layout."] = "Kearnen versteckt sich getarnt an der Westseite eines großen Baums mit zwei kleinen Bäumen davor, direkt nördlich des Defias-Turms von {npc:7053} im fernen Osten von {zone:1436}, am Rand von {zone:1431}. {item:8046} beschreibt den Aufbau des Turms.",
 
 	-- Step 3: Klaven's Tower, with a group
 	-- {quest:2359} Klaven's Tower

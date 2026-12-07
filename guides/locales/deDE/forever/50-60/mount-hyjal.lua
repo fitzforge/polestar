@@ -96,7 +96,7 @@ return {
 	-- Step 15: Ketharas's shrine
 	-- {npc:256222} Ketharas
 	["{npc:256222}'s shrine"] = "Der Schrein von {npc:256222}",
-	["The shrine is a pair of standing stones west of the Hermit's Abode."] = "",
+	["The shrine is a pair of standing stones west of the Hermit's Abode."] = "Der Schrein ist ein Paar aufrecht stehender Steine westlich von Hermit's Abode.",
 
 	-- Step 17: The ancients' outpost
 	-- {npc:248366} Fraxinus
@@ -152,7 +152,7 @@ return {
 	-- Step 33: The bone pile
 	["The bone pile"] = "Der Knochenhaufen",
 	-- {npc:264306} Awakened Fel Ash Slime
-	["Handing the quest in at the pile wakes the {npc:264306}, a level 58 elite that hits hard."] = "",
+	["Handing the quest in at the pile wakes the {npc:264306}, a level 58 elite that hits hard."] = "Die Abgabe der Quest am Haufen weckt den {npc:264306}, einen Elite der Stufe 58, der hart zuschlägt.",
 
 	-- Step 34: Amalgamated Marrow
 	-- {npc:264306} Awakened Fel Ash Slime
@@ -270,7 +270,7 @@ return {
 
 	-- Step 59: Fenwick's survival pack
 	["Fenwick's survival pack"] = "Fenwicks Überlebensrucksack",
-	["His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins."] = "",
+	["His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins."] = "Sein Rucksack fiel direkt nördlich des Baumes. Seine Sicherheitssperre entlädt sich zwischen den zwei Abgaben in etwa einer halben Minute.",
 
 	-- Step 60: Brerufa
 	-- {npc:256978} Brerufa
@@ -404,7 +404,7 @@ return {
 
 	-- Step 90: The overlook
 	["The overlook"] = "Der Aussichtspunkt",
-	["The veteran's spirit appears only once the scabbard is used."] = "",
+	["The veteran's spirit appears only once the scabbard is used."] = "Der Geist des Veteranen erscheint erst, wenn die Scheide benutzt wurde.",
 
 	-- Step 91: Shalla'kal and Galvinquam Leafsyre
 	-- {npc:255683} Shalla'kal · {npc:267109} Galvinquam Leafsyre
@@ -577,7 +577,7 @@ return {
 	-- Step 131: Bethra'zel the Feeble
 	-- {npc:263394} Bethra'zel the Feeble · {npc:252457} Mazzogore · {npc:267439} Doomguard Xarkul · {area:16866} Dae'gun
 	-- plural, as words: Legion Hulks = {npc:249238} Legion Hulk
-	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "",
+	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "{npc:263394} und {npc:252457} sind Elite der Stufe 60, bis {npc:263394} ausgesaugt ist. {npc:267439}, ein Elite der Stufe 61, patrouilliert diese Ecke von {area:16866}.\nLegionskolosse (seltene Elite der Stufe 60) streifen durch die Lager von {area:16866}.",
 
 	-- Step 132: Maerion Thaelemaches
 	-- {npc:267097} Maerion Thaelemaches · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble · {npc:267439} Doomguard Xarkul
