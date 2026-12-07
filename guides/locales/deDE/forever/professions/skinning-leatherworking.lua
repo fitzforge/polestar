@@ -376,7 +376,7 @@ return {
 	-- Step 80: Craft 36 Nightscape Pants until 235
 	-- {item:8193} Nightscape Pants
 	["Craft 36 {item:8193} until 235"] = "",
-	["No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "Nach 225 gibt es keine Punkte mehr, bis du die Ausbildung zum Fachmann abgeschlossen hast.",
 
 	-- Step 81: Choose your specialisation
 	["Choose your specialisation"] = "Wähle deine Spezialisierung",
