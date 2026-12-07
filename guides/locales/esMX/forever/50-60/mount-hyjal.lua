@@ -31,7 +31,8 @@ return {
 	-- {quest:96830} Farsight Guided · {npc:244512} Ortak Lomgok · {area:16848} Elderwild
 	["{quest:96830}: for {npc:244512} in {area:16848}, later in this guide; keep it"] = "{quest:96830}: para {npc:244512} en {area:16848}, más adelante en esta guía; consérvala",
 
-	-- Step 3: Loose Cog
+	-- Step 3: Pick up the loose cog
+	["Pick up the loose cog"] = "",
 	-- {npc:256222} Ketharas
 	["The cog lies by the path south-west of the camp, on your way to {npc:256222}."] = "El engranaje está junto al sendero al suroeste del campamento, de camino a {npc:256222}.",
 
@@ -342,7 +343,8 @@ return {
 	-- plural, as words: Hyjal Owls = {npc:249053} Hyjal Owl · Death Wailers = {npc:249226} Death Wailer
 	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "",
 
-	-- Step 77: Unmarked Grave
+	-- Step 77: Examine the unmarked grave
+	["Examine the unmarked grave"] = "",
 	-- {area:16868} Mourning's Rest
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener
 	["At the northern end of {area:16868}: something has dug up the grave. The Fleshflay Raveners around it carry what was taken."] = "En el extremo norte de {area:16868}: algo desenterró la tumba. Los Fleshflay Raveners de alrededor llevan lo que se llevaron.",
@@ -488,7 +490,8 @@ return {
 	-- {npc:255683} Shalla'kal · {npc:267109} Galvinquam Leafsyre
 	["North to {npc:255683}, then {npc:267109} in the ruins south of her."] = "Al norte, hasta {npc:255683}, y luego {npc:267109}, en las ruinas al sur de ella.",
 
-	-- Step 111: Corrupted Growth
+	-- Step 111: Inspect the corrupted growth
+	["Inspect the corrupted growth"] = "",
 	-- {area:16867} Shrine of Aviana · {npc:260825} Phoebe Highfeather
 	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "Al este de la Cuna, hacia el {area:16867}, donde anidan las arpías Alagusano: un brote corrupto en la ladera oeste del santuario inicia una misión para {npc:260825}.",
 	["remove the corrupted knots on the trees just north-west of the shrine, on your way"] = "quita los nudos corruptos de los árboles justo al noroeste del santuario, de camino",
@@ -585,8 +588,9 @@ return {
 	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "Al noreste, de vuelta con {npc:267097}, en la esquina de {area:16866} donde está {npc:263394}: los Defiling Hounds de alrededor sueltan las púas que todavía te falten.\nCuidado: los Legion Hulks (60, élites raros) pisotean los campamentos de {area:16866}, y {npc:267439}, un élite (nivel 61), recorre esta esquina: dales espacio.",
 
 	-- Step 133: Mazzogore
-	-- {npc:263426} Mazzogore the Weak · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
-	["South-west to {npc:263426}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Al suroeste, hasta {npc:263426}, en el medio de {area:16866}: drénalo primero con el ojo, como a {npc:263394}, y luego mátalo. Sin drenar, es un élite de nivel 60.\nCuidado: hay guardias apocalípticos (élites, 58-59) a su alrededor: atráelo hacia ti.",
+	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
+	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Al suroeste, hasta {npc:252457}, en el medio de {area:16866}: drénalo primero con el ojo, como a {npc:263394}, y luego mátalo. Sin drenar, es un élite de nivel 60.\nCuidado: hay guardias apocalípticos (élites, 58-59) a su alrededor: atráelo hacia ti.",
+	["Weaken him first"] = "",
 
 	-- Step 134: Elaena Moonwhisper
 	-- {quest:96025} As the Crow Flies · {npc:254915} Thisalee Crow

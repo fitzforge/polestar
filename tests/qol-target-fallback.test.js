@@ -711,3 +711,38 @@ test('a kill after a collect keeps the ordinary fallback and harm-only mark', ()
 		+ '/targetexact [noexists] Boar\n/cleartarget [dead]\n/targetexact [noexists] Bear\n/cleartarget [dead]\n/tm [@target,harm,nodead] !8');
 	assert.deepEqual(result, ['Bear', 0]);
 });
+
+// #5222 (imp): at Muigin, with "Accept Muigin and Larion" still open, the target button named the Bloodpetal mobs
+// of the same quest's collect. Until the quest is taken they drop nothing for it: the giver is named instead. A mob
+// goal of another quest in the step still names its mobs.
+test('the target button names the giver of a quest still to take, not that quest\'s mobs (#5222)', () => {
+	const [toTake, other] = run(`
+		local muigin = { t = "accept", npcName = "Muigin", quest = 4141, map = 9000, x = 92, y = 92 }
+		local petals = function(q) return { t = "collect", itemName = "Bloodpetal", quest = q,
+			fromNpcs = { { npc = 6510, npcName = "Bloodpetal Flayer" } } } end
+		q.step({ muigin, petals(4141) })
+		emit(B.TargetNames(nil, nil, true, true))
+		q.step({ muigin, petals(4140) })
+		emit(B.TargetNames(nil, nil, true, true))
+	`);
+	assert.deepEqual(toTake, ['Muigin']);
+	assert.deepEqual(other, ['Bloodpetal Flayer']);
+});
+
+// Past the 255-byte limit, what a target macro gives up first (#4433 and #4842 together): the group word's
+// /target line (a convenience) goes before any name, then names from the end; the preferred name and its kill
+// retry for a friendly namesake (#4433) stay. With room, the group word stays.
+test('past the macro limit the group word goes first, then names from the end; the kill retry stays', () => {
+	const [long, short] = run(`
+		local names = { "Ravenclaw Guardian Spirit", "Ravenclaw Apparition Elder", "Ravenclaw Drudger Thrall" }
+		emit(B.TargetMacro(names, 1, B.MarkLine("mob"), nil, nil, "kill", "Ravenclaw"))
+		emit(B.TargetMacro({ names[1] }, 1, B.MarkLine("mob"), nil, nil, "kill", "Ravenclaw"))
+	`);
+	assert.ok(long.length <= 255, long);
+	assert.ok(!long.includes('/target [noexists] Ravenclaw'), 'the group word went first: ' + long);
+	assert.ok(long.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), 'the retry stays: ' + long);
+	assert.ok(long.includes('/targetexact [dead][noharm] Ravenclaw Apparition Elder'), 'the second name stays: ' + long);
+	assert.ok(!long.includes('Ravenclaw Drudger Thrall'), 'the last name went next: ' + long);
+	assert.ok(short.includes('\n/target [noexists] Ravenclaw\n/cleartarget [dead]'), 'with room, the group word stays: ' + short);
+	assert.ok(short.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), short);
+});

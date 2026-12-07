@@ -2075,12 +2075,31 @@ function Guides.SuggestSources()
 	return out
 end
 
--- Where suggestions come from: behavior.suggestFrom when that pack can
--- (SuggestSources), else ours ("guides").
-function Guides.SuggestSource()
+-- The packs suggestions currently come from: behavior.suggestFrom (a list of
+-- pack ids, or a single string for legacy/test callers), filtered to eligible
+-- packs (canSuggest) and deduplicated in order; ours ("guides") when none fit.
+function Guides.SuggestSelected()
 	local from = ns.Get and ns.Get("behavior.suggestFrom")
-	if type(from) == "string" and canSuggest(from) then return from end
-	return "guides"
+	local out, seen = {}, {}
+	if type(from) == "string" then
+		if canSuggest(from) then out[1] = from end
+	elseif type(from) == "table" then
+		for i = 1, #from do
+			local id = from[i]
+			if type(id) == "string" and not seen[id] and canSuggest(id) then
+				seen[id] = true
+				out[#out + 1] = id
+			end
+		end
+	end
+	if #out == 0 then out[1] = "guides" end
+	return out
+end
+
+-- The lead suggestion source (the first of SuggestSelected), kept for
+-- single-source callers.
+function Guides.SuggestSource()
+	return Guides.SuggestSelected()[1]
 end
 
 -- Travel times this close count as a tie (the race's own chain wins).
@@ -2093,9 +2112,31 @@ local function less(a, b)
 	return false
 end
 
--- One pack's leveling guides for the player: the fitting ones, ranked, and
--- the best of the rest. -> fitting { id, ... }, best id | nil
-local function rank(packId, player, here, zone)
+-- Compare two ranked entries across packs: rank key fields 1..6 first (zone,
+-- travel band, fresh, specific, level span, minLevel), then packRank (0 for
+-- Polestar so it wins equal ties, else selection order), then registration
+-- index (key[7]).
+local function lessEntry(a, b)
+	local ak, bk = a.key, b.key
+	for i = 1, 6 do
+		if ak[i] ~= bk[i] then return ak[i] < bk[i] end
+	end
+	if a.packRank ~= b.packRank then return a.packRank < b.packRank end
+	return ak[7] < bk[7]
+end
+
+local function lessBest(a, b)
+	local ak, bk = a.key, b.key
+	for i = 1, 3 do
+		if ak[i] ~= bk[i] then return ak[i] < bk[i] end
+	end
+	if a.packRank ~= b.packRank then return a.packRank < b.packRank end
+	return ak[4] < bk[4]
+end
+
+-- One pack's leveling guides for the player: the fitting entries `{ id, key }`
+-- sorted by rank key, and the best fallback `{ id, key } | nil`.
+local function rankEntries(packId, player, here, zone)
 	local r = packs[packId]
 	if not (r and packVisible(r)) then return {}, nil end
 	local level = player.level or 1
@@ -2129,35 +2170,78 @@ local function rank(packId, player, here, zone)
 		end
 	end
 	table.sort(fitting, function(a, b) return less(a.key, b.key) end)
+	return fitting, best and { id = best, key = bestKey } or nil
+end
+
+-- One pack's leveling guides for the player, as plain ids (Guides.Successor).
+-- -> fitting { id, ... }, best id | nil
+local function rank(packId, player, here, zone)
+	local fitting, best = rankEntries(packId, player, here, zone)
 	local out = {}
 	for i = 1, #fitting do out[i] = fitting[i].id end
-	return out, best
+	return out, best and best.id or nil
+end
+
+-- Rank leveling guides across `selected` packs (ours filling in where none
+-- has a fitting guide): the #1 fitting guide from each selected pack comes
+-- first (sorted by rank key, Polestar winning equal ties), followed by the
+-- remaining fitting guides across all selected packs. -> { id, ... }
+local function rankSelected(selected, player, here, zone)
+	local leads, rest = {}, {}
+	local hasGuides = false
+	local bestEntry
+	for idx, packId in ipairs(selected) do
+		if packId == "guides" then hasGuides = true end
+		local pr = packId == "guides" and 0 or idx
+		local fitting, best = rankEntries(packId, player, here, zone)
+		if #fitting > 0 then
+			fitting[1].packRank = pr
+			leads[#leads + 1] = fitting[1]
+			for j = 2, #fitting do
+				fitting[j].packRank = pr
+				rest[#rest + 1] = fitting[j]
+			end
+		elseif best then
+			best.packRank = pr
+			if not bestEntry or lessBest(best, bestEntry) then bestEntry = best end
+		end
+	end
+	if #leads > 0 then
+		if #leads > 1 then table.sort(leads, lessEntry) end
+		if #rest > 1 then table.sort(rest, lessEntry) end
+		local out = {}
+		for i = 1, #leads do out[#out + 1] = leads[i].id end
+		for i = 1, #rest do out[#out + 1] = rest[i].id end
+		return out
+	end
+	if not hasGuides then
+		local ours, oursBest = rankEntries("guides", player, here, zone)
+		if #ours > 0 then
+			local out = {}
+			for i = 1, #ours do out[i] = ours[i].id end
+			return out
+		end
+		if oursBest then bestEntry = oursBest end
+	end
+	return { bestEntry and bestEntry.id or nil }
 end
 
 -- Leveling guides for the player, best first (category "Leveling" or none;
--- other categories are only ever picked by the player), from the suggestion
--- source (SuggestSource); where it has nothing for the player, ours fill in.
--- Faction/race/class must match. Every guide whose level range contains the
--- player's level, in this order: the player's current zone first, then the
--- nearest by travel (in 2-minute bands), then one whose quest XP mostly
--- follows on from an earlier guide the player has not done last
--- (Engine.FreshFor), then race- or class-specific (the race's own chain),
--- then the narrowest range, the lowest minLevel and registration order. If
--- none contains the level: the nearest upcoming guide, else the highest one
--- below, alone. -> { id, ... }
+-- other categories are only ever picked by the player), from the selected
+-- suggestion sources (SuggestSelected); where they have nothing for the
+-- player, ours fill in. Faction/race/class must match. With multiple packs
+-- selected, each pack's #1 fitting guide comes first (sorted by rank key,
+-- Polestar winning equal ties) followed by the remaining fitting guides.
+-- Within a pack, every guide whose level range contains the player's level
+-- orders by: current zone, nearest by travel (in 2-minute bands), fresh
+-- (Engine.FreshFor), race/class-specific, narrowest range, lowest minLevel
+-- and registration order. If none contains the level: the nearest upcoming
+-- guide, else the highest one below, alone. -> { id, ... }
 function Guides.Suggestions()
 	local player = ns.Compat.GetPlayerInfo()
 	local here = ns.PlayerPoint()
 	local zone = ns.Compat.GetZoneText()
-	local source = Guides.SuggestSource()
-	local fitting, best = rank(source, player, here, zone)
-	if #fitting > 0 then return fitting end
-	if source ~= "guides" then
-		local ours, oursBest = rank("guides", player, here, zone)
-		if #ours > 0 then return ours end
-		best = oursBest or best
-	end
-	return { best }
+	return rankSelected(Guides.SuggestSelected(), player, here, zone)
 end
 
 -- The best leveling guide for the player: the first of Suggestions().
@@ -2328,10 +2412,25 @@ function Guides.FirstGuide()
 	local p = {}
 	for k, v in pairs(ns.Compat.GetPlayerInfo()) do p[k] = v end
 	p.level = 1
-	local source = Guides.SuggestSource()
-	local fitting = rank(source, p, nil, nil)
-	if #fitting == 0 and source ~= "guides" then fitting = rank("guides", p, nil, nil) end
-	return fitting[1]
+	local selected = Guides.SuggestSelected()
+	local leads, hasGuides = {}, false
+	for idx, packId in ipairs(selected) do
+		if packId == "guides" then hasGuides = true end
+		local fitting = rankEntries(packId, p, nil, nil)
+		if #fitting > 0 then
+			fitting[1].packRank = packId == "guides" and 0 or idx
+			leads[#leads + 1] = fitting[1]
+		end
+	end
+	if #leads > 0 then
+		if #leads > 1 then table.sort(leads, lessEntry) end
+		return leads[1].id
+	end
+	if not hasGuides then
+		local ours = rankEntries("guides", p, nil, nil)
+		if #ours > 0 then return ours[1].id end
+	end
+	return nil
 end
 
 -- A saved tab of a guide no part has brought in: the other faction's part of
