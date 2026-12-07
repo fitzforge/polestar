@@ -2552,6 +2552,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   the option asks for them there (only the kinds the character gathers, in
   200 yd cells; `GATHER_CHANGED` after a skill opens or closes a kind), and
   `Gather.Nearest` measures only the cells within the radius, allocation-free.
+  Items for your other guides (0.4.5, #4942; `behavior.whileHereOtherTabs`,
+  on by default, Options' "Items for your other guides"): while the player
+  follows one tab, an open `collect` of another open tab's live step whose
+  item drops from creatures in reach is a line of kind "tab" after the quest
+  lines: "Cooking: Chunk of Boar Meat 12/55", under it the creature that drops
+  it. Its places are the goal's `candidates` (a crafting guide's material:
+  each creature that drops it, its place and level), else the goal's own place
+  and creatures (`Own.hereNpcsOf`); never creatures more than
+  `HERE_MOBS_ABOVE` levels above the player. In reach as an objective is
+  (radial: the radius, or one of its creatures seen around the player);
+  waypoint step `TAB_STEP`, -5, its goal a `tabitem` of its own moved to the
+  place its line measures to. One candidate per tab and item
+  (`Own.hereTab`, `Own.hereTabOf` kept across builds), built with the others
+  (`Own.hereTabBuild`, which reads each other tab's live step with `use`): a
+  bag change moves its count, a background tab's step moving on or a tab
+  opened or closed (`Own.hereTabsAt`) builds again; the poll only measures.
+  It goes once that tab's step has the item.
   Sell and repair before heading out (0.4.0, #2344, an idea of Caliber's;
   `behavior.whileHereVendors`, on by default, Options' "Sell and repair
   reminders"): when the route heads out (a live step with an open `fly` or
@@ -7125,6 +7142,45 @@ wrong one, or no longer arrives than `floorwalk-known.json` records.
 arrow's legs too (player to aim, as a drawn segment). `judge-pr.sh` runs
 both on a pull request against today's maps.
 
+**Every place players are sent (`nav eval --reach`).** The corpus walks a few
+hundred chosen routes; `reach.js` walks to every place the guides and the
+Codex send players: each located goal of the compiled guides (both sides,
+the steps of a race part's guide too), the Codex's flight masters,
+innkeepers, trainers, vendors, bankers, auctioneers and stable masters, the
+mailboxes and the ways into dungeons and raids, merged within 3 yd (and 3 yd
+of height); with `--walked`, every building or cave 3+ established players
+walked into (the walked ground's door layer, the place inside on the maps'
+indoor floor). A place without a height is tried on each dry floor of its
+cell, as `runAny` tries them. Each place is walked to from up to three starts
+60-300 yd out on ground players walk (without the walked ground: the maps'
+own single-floor outdoor ground 100 yd out), one reverse `FindManySync` per
+floor priced for no side, and from the nearest flight master of each side,
+one batch per flight master. The goal rescue never counts: the harness's
+`audit` asks the router's own `connect` (its locals, found among the
+upvalues of `Path.FindManySync`) whether the place's floor reaches an
+entrance of its cluster walking in; one that does not is a floor `settle`
+moves the goal off, so a walk "found" to it ends elsewhere (Scarlet
+Monastery's way in, #4368, was "found" so). A move of at most 5 yd
+(`ARRIVE`) still reaches the place; one of at most 15 yd on its level is
+counted apart, "beside" (the walk ends a few yards short: a counter, a
+stall). An unreachable place is looked at again: its floor walking out, a
+walk out of it and its cell without its height; its
+cause is one of off the maps, a wrong floor (a height none of the maps'
+floors there has), a pocket with no link, a missing stair or door link
+(indoors, or another floor of its cell reached), one way (left, never
+entered) or cut off further out. With the walked ground, the players' way
+from the first start (the walked columns' shortest way) measures a detour
+(1.5x it + 40 yd; without it 3x the straight line + 100 yd; either plus
+2 yd a yard climbed: a tower's stair winds inside a few columns) and, walked to
+point by point, where the maps lose it: the gap a join closes. Four harness
+processes (worker threads) share the queries in spatial order, each keeping
+its router's caches; the world takes under an hour on one heavy slot.
+`--baseline` (an earlier `--out`) fails on a place reachable there and not
+now. The batches go through `FindManySync`, which has no expansion budget: a
+batch through `Path.FindMany`'s job stops at `Path.jobBudget` (1,000,000
+expansions) and leaves the places it has not priced unpriced, which a
+`many` query without `sync` writes as unreachable (`--sweep` sends `sync` too).
+
 **Licence.** The folder is GPL-3.0-or-later with his copyright (`LICENSE`,
 `CREDITS.md`). It is code and data of a GPL program, not reference data:
 Polestar's guide-pack exception does not cover it, and nothing from it goes
@@ -9006,6 +9062,10 @@ Options). Everything is off with `lookup.enabled`; `lookup.tooltip`,
 ```lua
 Polestar.Codex.Load() / IsLoaded() / Meta()       -- the local Polestar_Codex pack through Data.Pack; CODEX_LOADED(meta)
 Polestar.Codex.Item(id) / Npc(id) / Object(id) / Quest(id) / Instance(key) / Zone(id) / Faction(id) / Spell(spellId) / Profession(skillLine)
+   -- a quest record's kind ("solo" | "class" | "profession" | "dungeon" | "raid" | "group-elite" | "pvp" | "event" | "repeatable"),
+   -- logArea (the AreaTable id the quest log files it under) and logZone (that zone's uiMap; nil for a sort or an instance),
+   -- seen (true: established players were offered it on Forever), money (copper) and rep = { { faction, value }, ... }
+   -- (nil: not known; 0 or {}: none). See "Quest kinds and log zones" in the Codex data section.
 Polestar.Codex.Name(kind, id) ; Codex.WithRole(role) ; Codex.Loot(kind, id) ; Codex.Each(kind, fn(id, name, quality, status))
 
 Polestar.Lookup.Sources(kind, id, direct) -> rows, entity  -- ranked for this character; direct: straight-line travel, no route plan (tooltips)
@@ -12595,6 +12655,40 @@ was already built without it.
   stock the pre-1.4 epic mounts were retired from. A curated guide's
   `collects` keeps an item obtainable, and Forever-only rows are trusted.
   Companions have no such client flag: a release build retires none.
+- Quest kinds and log zones (`rust/crates/forge-data/src/codex/questlog.rs`):
+  each quest's `kind`, `logArea`, `logZone`, `seen`, `money` and `rep`, for
+  Free mode (leaving dungeon and group quests out), a zone's quests and the
+  planners. `logArea` is the AreaTable id the quest log files the quest under
+  (its ZoneOrSort when positive): players' Forever clients' quest caches (EG
+  Link's `zoneAreaId`) first, then QuestieDB's `area`, then the web list's
+  zone page (which folds subzones into their zone); a correction's `area`
+  beats them all, and a quest the client files under a QuestSort (a class, a
+  profession, a holiday) has none. `logZone` is the uiMap of the zone that
+  area lies in (its own map in `zones.json`, else its parent area's:
+  Northshire Valley's quests are Elwynn Forest's), none for an instance's
+  area. It is not the giver's map (`zone`): Thunder Bluff's quests (area
+  1638, uiMap 1456) have their givers on Mulgore's map (1412), and Cairne's
+  Rites of the Earthmother is filed under Mulgore. `kind` is the first of: a
+  correction's `kind`; the QuestInfo (the clients' `questInfoId`, else the web
+  list's `type`: 1 Elite `group-elite`, 41 `pvp`, 62 and 83 `raid`, 81
+  `dungeon`, 82 `event`); the QuestSort (the clients' `categoryId`, else a
+  negative web zone: the classes `class`, the professions and Camping
+  `profession`, Seasonal, Darkmoon Faire, Ahn'Qiraj War, Lunar Festival,
+  Invasion, Midsummer, Nightmare Incursions and Blackrock Eruption `event`,
+  Legendary `raid`); a holiday (`event`); the log area's instance (the
+  client's Map `InstanceType` of the area's continent, or of the Map row
+  naming it its own: party `dungeon`, raid `raid`, battleground or arena
+  `pvp`); a profession skill; a single class bit; offered again
+  (`repeatable`, or the clients' daily or weekly flag); else `solo`. So
+  Mother's Milk is a dungeon quest filed under Blackrock Spire, Drakefire
+  Amulet a raid quest, Proving Grounds (Alterac Valley) and Concerted Efforts
+  PvP quests, The Lunar Festival an event quest. `seen`: established players
+  were offered it (`data/recorded/seen.json` `trusted`, docs/forge/learn.md);
+  the data's `unseen` mark is kept only while no counted player was. `money`
+  and `rep` (`[[faction, value], ...]`) come from the web lists only (4,137 of
+  6,196 quests), absent when the lists lack the quest. The pack writes them
+  as upper-case fields an older reader skips: `K<c|p|d|r|g|v|e|y>` (none for
+  solo), `Z<area>,<uiMap>`, `S`, `M<copper>`, `R<faction>,<value>,...`.
 
 - Parity (`tools/lib/codex/parity.js`): a release build compares itself,
   entity by entity, with the last `--local-extras` build in
