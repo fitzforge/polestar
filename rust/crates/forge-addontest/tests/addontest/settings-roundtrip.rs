@@ -40,6 +40,8 @@ if not NOGUIDE then
 end
 _G.ShortestPathForever = { API = { version = 1, Cancel = function() end, Navigate = function() end, NavigateRoute = function() end } }
 assert(Polestar.UI.LoadOptions())
+-- The ground trail's folder (Polestar_GroundTrail, on demand): its page's Look row lists the looks it holds.
+assert(Polestar.WorldTrail.Load())
 local T = Polestar.Theme
 C_AddOns.IsAddOnLoaded = function() return true end
 assert(T.RegisterSkin("audit", { name = "Audit", addon = "Test_Audit", variants = { { id = "a", name = "A" }, { id = "b", name = "B" } } }))

@@ -9,10 +9,19 @@ local R, W
 local function r3(v) return math.floor((v or 0) * 1000 + 0.5) / 1000 end
 -- A check with the trail on and still, under whatever else it names (`with`), with a value, prepare or cleanup of
 -- its own (`more`).
+-- Each check turns the trail on after the last turned it off, and the painter hears nothing while it is off: the
+-- view is taken as it was left (its tilt still known, as a moment off leaves it), so every check reads the whole
+-- trail and not the short one a view tilted unseen would give.
 local function still(probe, with, more)
 	local e = { with = { ["nav.worldTrail"] = true, ["nav.worldTrailFlow"] = 0 }, probe = probe }
 	for k, v in pairs(with or {}) do e.with[k] = v end
 	for k, v in pairs(more or {}) do e[k] = v end
+	local prepare = e.prepare
+	e.prepare = function()
+		local cam = R.CameraState()
+		cam.stale, cam.adrift, cam.exact, cam.loose = false, false, true, 0
+		if prepare then prepare() end
+	end
 	return e
 end
 -- How many sparkles are painted (false: none, the trail is not drawn).
