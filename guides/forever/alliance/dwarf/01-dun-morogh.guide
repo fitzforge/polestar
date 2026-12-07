@@ -318,7 +318,7 @@ step Rejold Barleybrew
 step The Grizzled Den
   tip Back to the Grizzled Den, the wendigo cave south-west of Kharanos where Mountaineer Gretchen camps. Flintfire's shipments lie on the cave floor, Mountaineer Cornelius is missing deep inside, and Frosthowl (level 9) keeps the Sack of Fish at the back.
   tip Careful: Wendigos, Elder Wendigos and Wendigo Shamans (up to level 8) stand close together inside the cave, so fights easily pull several at once; drawing them out one at a time with ranged attacks avoids this.
-  goto 42.57,54.68 live "The Grizzled Den"
+  goto 42.42,54.45 live "The Grizzled Den"
   collect 280413 quest 98321.1                -- Flintfire's Shipment
   collect 280426 quest 98326.1                -- Sack of Fish: Frosthowl, at the back
   collect 2671 quest 313.1                    -- Wendigo Mane

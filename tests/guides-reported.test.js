@@ -731,9 +731,11 @@ const CAVES = [
 	...DUN_MOROGHS.flatMap((guide) => [
 		// The troll cave's mouth as marked in game (thmastin, PR #16); players' reports put it near 26,79.
 		{ cave: 'the Coldridge troll cave', guide, target: (g) => g.t === 'collect' && g.item === 2004, mouth: { map: 1426, x: 26.93, y: 80.03 } },
-		// The Grizzled Den's mouth as marked in game (thmastin); Flintfire's shipments lie inside. Since the level tidy
-		// (0.4.0) Frosthowl's fish, at the back of the same den, is taken on this one visit (no second visit from Brewnall).
-		{ cave: 'the Grizzled Den', guide, target: (g) => g.t === 'collect' && g.item === 280413, mouth: { map: 1426, x: 42.57, y: 54.68 } },
+		// The Grizzled Den's mouth: first marked in game by thmastin at 42.57,54.68, on the slope where a player with no
+		// height from the game counted as arrived on the hill above (#5266); now the reporter's mouth, 42.42,54.45, on
+		// the den's own floors. Since the level tidy (0.4.0) Frosthowl's fish, at the back of the same den, is taken on
+		// this one visit (no second visit from Brewnall).
+		{ cave: 'the Grizzled Den', guide, target: (g) => g.t === 'collect' && g.item === 280413, mouth: { map: 1426, x: 42.42, y: 54.45 } },
 		// Frostmane Hold's mouth as marked in game (thmastin); its Headhunters guard the way in.
 		{ cave: 'Frostmane Hold', guide, target: (g) => g.t === 'kill' && g.quest === 287, mouth: { map: 1426, x: 25.1, y: 50.94 } },
 	]),
@@ -2990,6 +2992,17 @@ test('forever/reputation/timbermaw-hold.guide: the Blackmaw chain comes after Ne
 	for (const [q, pre] of [[86791, 86752], [86804, 86799], [86925, 86804], [86926, 86925], [86927, 86926], [86812, 86927], [86813, 86812], [86797, 86777], [86798, 86797], [87346, 86798]]) {
 		assert.ok(at(list, `turnin ${pre}`, is('turnin', pre)) < at(list, `accept ${q}`, is('accept', q)), `${q} after ${pre} is handed in`);
 	}
+});
+// #5435: Kernda takes the Ritual Totems only from Neutral with the Timbermaw, and the levelling guides send players
+// at 53-55 to this guide for it. Its Winterfall Village step held them at level 58 (Winterfall Activity, 8464) before
+// the Unfriendly-to-Neutral grind (level 53). No hold above 55 comes before the Neutral goal; Winterfall Village waits
+// for 58 after the Blackmaw part.
+test('forever/reputation/timbermaw-hold.guide: no level 58 hold before Neutral (#5435)', { skip }, () => {
+	const list = goals('forever/reputation/timbermaw-hold.guide');
+	const neutral = at(list, 'rep 576 Neutral', (g) => g.t === 'rep' && g.faction === 576 && g.standing === 4);
+	const holds = list.slice(0, neutral).filter(({ goal }) => goal.t === 'level' && goal.level > 55);
+	assert.deepEqual(holds.map(({ goal }) => goal.level), [], 'no level hold above 55 before Neutral');
+	assert.ok(at(list, 'kill 7439 quest 8464', (g) => g.t === 'kill' && g.quest === 8464) > neutral, 'Winterfall Village after Neutral');
 });
 // #3974 follow-up: Scholomance (5533) needs level 55; the level model reached its accept on 04-western-plaguelands'
 // third Chillwind Camp stop at 54.93 in 21 of 28 Alliance runs (refused). A level 55 hold sits right before the
@@ -20649,6 +20662,26 @@ for (const STV of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'foreve
 	const list = goals(STV);
 	const { goal } = list[at(list, 'collect 3917 (Singing Blue Crystal)', (g) => g.t === 'collect' && g.item === 3917)];
 	assert.ok(yards(goal, { map: 1434, x: 41.7, y: 43.9 }) < 60, `at the Venture Co. camp (${goal.x},${goal.y})`);
+});
+
+// #5420 (noktulo, Orc Shaman 16): the Horde Silverpine guide's `accept 440 -- Magistrate Sevren in Brill, ...`
+// read as if Sevren gives The Engraved Ring, but High Executor Hadrec (1952) gives it at the Sepulcher and Sevren
+// (1499) only takes it. Every accept of 440 names Hadrec in its note: the line's own, or, in a generated guide,
+// a data/guide-fixes.json goalNote record for that guide that writes it there on the next build.
+test('every accept of The Engraved Ring names High Executor Hadrec, who gives it (#5420)', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const wrong = [];
+	for (const file of allGuides()) {
+		const id = file.replace(/\.guide$/, '');
+		for (const line of fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8').split('\n')) {
+			const m = /^\s+accept 440\b[^-]*(?:--\s*(.*))?$/.exec(line);
+			if (!m) continue;
+			const rec = fixes.find((r) => r.at && r.at.quest === 440 && r.at.goal === 'accept' && (!r.at.guide || r.at.guide === id) && typeof r.goalNote === 'string');
+			const note = rec ? rec.goalNote : m[1] || '';
+			if (!note.startsWith('High Executor Hadrec')) wrong.push(`${file}: ${note}`);
+		}
+	}
+	assert.deepEqual(wrong, []);
 });
 
 // #5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): the Alliance Winterspring guide sent him to

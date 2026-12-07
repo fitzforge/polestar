@@ -36,7 +36,7 @@ ns.RegisterDefaults("behavior", {
 	deathskips = false, -- `die` goals (deathskips) apply; never on a Hardcore character (Own.deathskips)
 	warnClosing = false, -- name what an offered quest closes for good, and leave its accept to the player (Closes.lua)
 	closeSkipped = true, -- close the quest window the game opens after an auto accept/turn-in when it shows only quests the guide skips (Automation.lua)
-	spokenDelay = true, -- with Spoken Quests installed: wait before each automatic quest action, so it reads the window (Automation.Delay)
+	spokenDelay = true, -- with a voiceover addon installed (Spoken Quests, Wayfarer): wait before each automatic quest action, so it reads the window (Automation.Delay)
 	routeChoice = "ask", -- "ask" | "recommended": what happens where a guide offers several next zones
 	trainReminder = "2", -- "2" | "1" | "off": remind to visit the class trainer every 2 levels, every level, never
 	offerClassQuests = true, -- offer a Class guide in a tab when it opens for the character (QoL/ClassQuests.lua)
@@ -635,9 +635,12 @@ end
 -- in its step works with (the quest database's handed-over items,
 -- QuestDB.HandsOver: the Shrine Bauble Trial of the Lake takes to the Shrine
 -- of Remulos, #2670) -> that accept, so the line waits with its quest as a
--- quest's starting item does (#1531). Nil without the quest database (it
--- loads on demand: read live, remembered per goal once it has answered) or
--- for a goal of no step of the loaded guide.
+-- quest's starting item does (#1531). With no such accept (the quest taken in
+-- an earlier guide), the first later goal of the step whose quest hands the
+-- item over: Felwood's Package of Empty Ooze Containers waits with A Little
+-- Slime Goes a Long Way's jars, taken in Searing Gorge (#5352). Nil without
+-- the quest database (it loads on demand: read live, remembered per goal once
+-- it has answered) or for a goal of no step of the loaded guide.
 Own.usedFor = setmetatable({}, { __mode = "k" })
 function Own.usedBy(goal)
 	if goal.quest or not goal.item or not (goal.t == "collect" or goal.t == "use") or not guide then return nil end
@@ -647,9 +650,18 @@ function Own.usedBy(goal)
 	local s = layoutOf(guide).stepOf[goal]
 	if not (s and Q and Q.IsLoaded()) then return nil end
 	hit = false
+	local after = false
 	for _, a in ipairs(guide.steps[s].goals) do
-		if a == goal then break end
-		if a.t == "accept" and a.quest and Q.HandsOver(a.quest, goal.item) then hit = a end
+		if a == goal then
+			if hit then break end
+			after = true
+		elseif a.quest and Q.HandsOver(a.quest, goal.item) then
+			if not after and a.t == "accept" then hit = a end
+			if after and a.t ~= "accept" and a.t ~= "abandon" then
+				hit = a
+				break
+			end
+		end
 	end
 	Own.usedFor[goal] = hit
 	return hit or nil
@@ -5966,15 +5978,19 @@ function Own.usedLaterDone(s, g, goal)
 	return done
 end
 
--- Whether a later goal of step s is for a quest that uses the item untied
--- collect goal g gathers without asking for it (QuestDB.UsesOnly), with that
--- quest ready to hand in or handed in (a `complete` or `turnin` also by its own
--- state): the collect is then done too. The quest's objective is what the item
--- becomes (seven Living Rot ground into To Kill With Purpose's Coagulated Rot,
--- #3565; Pamela's Doll joined from its head and two sides, the step's `collect`
--- of the doll, #3556; Witherbark Skulls on Nimboya's Pike; the two halves of
--- the Good Luck Charm), so a character who gathered and used the item before
--- the step came up was sent back for more.
+-- Whether a later goal of step s, or of a step after it, is for a quest that
+-- uses the item untied collect goal g gathers without asking for it
+-- (QuestDB.UsesOnly), with that quest ready to hand in or handed in (a
+-- `complete` or `turnin` of step s also by its own state): the collect is then
+-- done too. The quest's objective is what the item becomes (seven Living Rot
+-- ground into To Kill With Purpose's Coagulated Rot, #3565; Pamela's Doll
+-- joined from its head and two sides, the step's `collect` of the doll,
+-- #3556; Witherbark Skulls on Nimboya's Pike; the two halves of the Good Luck
+-- Charm), so a character who gathered and used the item before the step came
+-- up was sent back for more; or what the item is given to in the next step
+-- (Mulgore's Tender Strider Meat, fed to Kyle in Bloodhoof Village, #5430).
+-- The later steps' quests are read once per goal (usesFor).
+Own.usesFor = setmetatable({}, { __mode = "k" })
 function Own.usedQuestDone(s, g, goal)
 	local Q = ns.QuestDB
 	if not (goal.item and Q and Q.IsLoaded()) then return false end
@@ -5987,6 +6003,21 @@ function Own.usedQuestDone(s, g, goal)
 			if questDone(q) or C.IsQuestReadyForTurnIn(q) then return true end
 			if (later.t == "complete" or later.t == "turnin") and goalDone(s, j, later) then return true end
 		end
+	end
+	local uses = Own.usesFor[goal]
+	if uses == nil then
+		uses = {}
+		for t = s + 1, #guide.steps do
+			for _, later in ipairs(guide.steps[t].goals) do
+				local q = later.quest
+				if q and later.t ~= "accept" and Q.UsesOnly(q, goal.item) then uses[#uses + 1] = later end
+			end
+		end
+		Own.usesFor[goal] = uses
+	end
+	for _, later in ipairs(uses) do
+		local q = later.quest
+		if goalApplies(later) and (questDone(q) or C.IsQuestReadyForTurnIn(q)) then return true end
 	end
 	return false
 end
@@ -8087,11 +8118,14 @@ function Own.purposeTitle(goal)
 end
 
 -- What travel step s is for (see above), or nil; only for goal g, its last
--- open fly or goto goal.
+-- open fly or goto goal. A step that says what it is for itself (`purpose`:
+-- its line, or false for none: Free mode's zone hint, whose next steps are
+-- not what it leads to, #5347) is not read off the steps after it.
 function Own.travelPurpose(s, g)
 	local steps = guide.steps
 	local step = steps[s]
 	if not (step and Own.transitKind(s)) then return nil end
+	if step.purpose ~= nil then return step.purpose or nil end
 	for j = #step.goals, 1, -1 do
 		local goal = step.goals[j]
 		if (goal.t == "fly" or goal.t == "goto") and goalApplies(goal) and not Own.goalSkipped(s, j) and not goalDone(s, j, goal) then
@@ -8183,6 +8217,10 @@ local function goalView(s, g, goal, stepStatus, group)
 		-- A line the window paints in the accent (a pick-up guide's "Comes
 		-- back at level N", Dungeons/Pickup.lua).
 		accent = goal.accent == true or nil,
+		-- A note that heads the goals after it (Free mode's stop of several
+		-- quests: each quest's name above its objectives), painted as a quest's
+		-- name, no glyph.
+		heading = goal.heading == true or nil,
 		map = map, x = x, y = y, f = f, z = z,
 		quest = goal.quest, oi = goal.oi, npc = npc, npcName = npcName, item = goal.item,
 		-- A learn goal's recipe makes this item: the profession window shows its icon and tooltip (UI/GuideFrame.lua, GF.RecipeArt).
@@ -16311,7 +16349,8 @@ function Own.stepView(i)
 	-- `image`: the step's picture ({ file, w, h, texture }, Guides.lua);
 	-- `why`: why the step holds nothing for this character now, one line
 	-- (Own.stepWhy); `chosen`: why a planner put the step here (Free mode's
-	-- first quest, step.chosen), one line; `section`: the skill-range
+	-- first quest, step.chosen), one line; `quests`: how many quests it is
+	-- for (step.quests); `section`: the skill-range
 	-- heading it is under (Engine.GetSection). The live travel step's title reads the way the
 	-- planner chose (Own.travelWay, #3922); a live step that carries the way
 	-- to its work reads "<title> · <zone>", with that way as its `travel`
@@ -16335,6 +16374,9 @@ function Own.stepView(i)
 		along = step.along, label = step.label,
 		why = (passed and not held) and passed or Own.stepWhy(step, goals),
 		chosen = type(step.chosen) == "string" and step.chosen or nil,
+		-- How many quests a planner's step is for (Free mode's stop of several
+		-- quests), said on the line under its title.
+		quests = type(step.quests) == "number" and step.quests or nil,
 		section = Engine.GetSection(i),
 	}
 end
