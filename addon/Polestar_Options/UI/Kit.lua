@@ -426,7 +426,7 @@ do
 		b.Icon:SetSize(16, 16)
 		if item.heading or item.group then return end
 		if sub then
-			b.Bar:Hide()
+			if rawget(b, "Bar") then b.Bar:Hide() end
 			b.Icon:Hide()
 			b.Label:ClearAllPoints()
 			b.Label:SetPoint("LEFT", b, "LEFT", SHELL.side + 28, 0)
@@ -440,12 +440,17 @@ do
 			b.Icon:SetSize(20, 20)
 			b.Icon:ClearAllPoints()
 			b.Icon:SetPoint("CENTER", b, "LEFT", (f.psSidebar or SHELL.sidebar) / 2, 0)
-			b.Count:Hide()
-			b.Dot:Hide()
-			b.Chevron:Hide()
-			b.Changed:ClearAllPoints()
-			b.Changed:SetPoint("CENTER", b.Icon, "TOPRIGHT", 2, 0)
-			b.Changed:SetShown(item.new == true)
+			-- The right edge's parts a row has made (W.NavPart) go; the
+			-- ring of new settings at the icon's corner.
+			if rawget(b, "Count") then b.Count:Hide() end
+			if rawget(b, "Dot") then b.Dot:Hide() end
+			if rawget(b, "Chevron") then b.Chevron:Hide() end
+			if item.new == true or rawget(b, "Changed") then
+				local m = W.NavPart(b, "Changed")
+				m:ClearAllPoints()
+				m:SetPoint("CENTER", b.Icon, "TOPRIGHT", 2, 0)
+				m:SetShown(item.new == true)
+			end
 		end
 	end
 
@@ -800,16 +805,20 @@ do
 		for _, f in ipairs(o.extras or {}) do
 			if f:IsShown() then put(f, f:GetWidth()) end
 		end
+		local edge = Theme.Metric("legendEdge", LEGEND.EDGE)
+		local edgeY = Theme.Metric("legendEdgeY", 0)
 		local right = placed and (x - LEGEND.GAP + LEGEND.PAD - LEGEND.INSET) or 0
 		lg.RightGround:ClearAllPoints()
-		lg.RightGround:SetPoint("TOPRIGHT", lg, "RIGHT", -LEGEND.INSET, 0)
-		lg.RightGround:SetSize(max(1, right), LEGEND.EDGE)
+		lg.RightGround:SetPoint("TOPRIGHT", lg, "RIGHT", -LEGEND.INSET, edgeY)
+		lg.RightGround:SetSize(max(1, right), edge)
 		lg.RightGround:SetShown(placed)
 		-- The title gives way to the right side, cut with an ellipsis.
 		local room = width - 2 * LEGEND.INSET - 2 * LEGEND.PAD - (placed and (right + LEGEND.GAP) or 0)
 		local tw = max(1, min(math.ceil(lg.Title:GetStringWidth()), room))
 		lg.Title:SetWidth(tw)
-		lg.TitleGround:SetSize(tw + 2 * LEGEND.PAD, LEGEND.EDGE)
+		lg.TitleGround:ClearAllPoints()
+		lg.TitleGround:SetPoint("TOPLEFT", lg, "LEFT", LEGEND.INSET, edgeY)
+		lg.TitleGround:SetSize(tw + 2 * LEGEND.PAD, edge)
 		return lg
 	end
 
@@ -843,6 +852,7 @@ do
 			self.psOpts = o or {}
 			return placeLegend(self)
 		end
+		W.Painter(lg, placeLegend)
 		return lg:Set(opts)
 	end
 end
