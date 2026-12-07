@@ -17,7 +17,7 @@ use std::{collections::BTreeMap, fs, io::Read, path::Path};
 const MANIFEST: &str = "Polestar_Nav/PACK.json";
 // The reviewed pack: forge nav pack with joins.json's four joins of #3098, #3618, #3495 and #3581 (Nav0_20 and
 // Nav0_21 unchanged from the 0.4.2 pack bcbe88bb), the 0.4.2 pack's appended layers kept.
-const SOURCE: &str = "dc51648718fbf356ef82de58ac9931a096b277a1b926cf50067cb93cdf295beb";
+const SOURCE: &str = "c9571e5a6cd6ccb58f43c4f1de7ffc40286e4266b747d46b71218cda1d85b9cd";
 const PARTS: [&str; 2] = ["Polestar_Nav_EK/Nav0_20.lua", "Polestar_Nav_EK/Nav0_21.lua"];
 const CLUSTER: usize = 471;
 const CELL: usize = 15594;
