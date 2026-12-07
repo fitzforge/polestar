@@ -66,8 +66,8 @@ return {
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936} und {item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "{spell:17735} und {npc:7524} schweben um {area:2251} herum (Stufe 54-56, keine Elite), und Ektoplasma droppt nur von einem Geist, der im Leuchten des Destillierers stirbt. {npc:16015} verkauft die Rute (40 Gold) in der Höhle am Eingang von {area:2256}, mit Elite-Dämonen in der Schlucht dahinter. {quest:8928} verlangt sie später, der Kauf jetzt erspart dir den Rückweg.",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "{npc:7523} und {npc:7524} schweben um {area:2251} herum (Stufe 54-56, keine Elite), und Ektoplasma droppt nur von einem Geist, der im Leuchten des Destillierers stirbt. {npc:16015} verkauft die Rute (40 Gold) in der Höhle am Eingang von {area:2256}, mit Elite-Dämonen in der Schlucht dahinter. {quest:8928} verlangt sie später, der Kauf jetzt erspart dir den Rückweg.",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
@@ -145,7 +145,6 @@ return {
 
 	-- Step 29: The Challenge
 	-- {npc:16032} Falrin Treeshaper · {item:21986} Banner of Provocation · {area:1584} Blackrock Depths
-	-- was: ["{npc:16032} finishes the {item:21986}: plant it in the Ring of Law in {area:1584}."] = "{npc:16032} stellt {item:21986} fertig: Platziere es im Ring des Gesetzes in {area:1584}."
 	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "{npc:16032} stellt {item:21986} für den Ring des Gesetzes in {area:1584} fertig.",
 
 	-- Step 30: Blackrock Depths: the Ring of Law
@@ -162,7 +161,6 @@ return {
 
 	-- Step 34: Bodley
 	-- {npc:16033} Bodley · {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {quest:8961} Three Kings of Flame · {item:21987} Incendicite of Incendius · {npc:9017} Lord Incendius · {area:1584} Blackrock Depths · {item:21988} Ember of Emberseer · {npc:9816} Pyroguard Emberseer · {item:21989} Cinder of Cynders · {npc:15206} Duke of Cynders · {zone:1451} Silithus · {item:22014} Hallowed Brazier · {faction:529} Argent Dawn
-	-- was: ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}: use the Ghost Revealer there. {quest:8961} wants the {item:21987} ({npc:9017} in {area:1584}), the {item:21988} ({npc:9816} in Upper Blackrock Spire), the {item:21989} (the {npc:15206} in {zone:1451}) and a {item:22014} from the {faction:529}."] = "Der Geist von {npc:16033} steht auf dem Felsvorsprung vor dem Portal nach {area:1583}, hoch oben in {area:254}: Benutze dort den Geisterenthüller. {quest:8961} verlangt {item:21987} ({npc:9017} in {area:1584}), {item:21988} ({npc:9816} in der Oberen Schwarzfelsspitze), {item:21989} ({npc:15206} in {zone:1451}) und {item:22014} von {faction:529}."
 	["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:21989} (the {npc:15206}, {zone:1451}) and a {item:22014} from the {faction:529}."] = "Der Geist von {npc:16033} steht auf dem Felsvorsprung vor dem Portal nach {area:1583}, hoch oben in {area:254}, und nur mit dem Geisterenthüller siehst du ihn. {quest:8961} verlangt {item:21987} ({npc:9017}, {area:1584}), {item:21988} ({npc:9816}, Obere Schwarzfelsspitze), {item:21989} ({npc:15206}, {zone:1451}) und {item:22014} von {faction:529}.",
 
 	-- Step 36: Honored with the Argent Dawn

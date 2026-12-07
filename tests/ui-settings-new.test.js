@@ -67,7 +67,7 @@ test('a new setting is a quiet ring on its row, its page one ring in the sidebar
 				for _, b in ipairs(PolestarOptions.navButtons) do if b:IsShown() and b.psKey == key then return b end end
 			end
 			local b = navRow("guidewindow")
-			local side = { count = b.Count:IsShown(), mark = b.Changed:IsShown() and tostring(b.Changed:GetTexture()):match("[^\\\\/]+$") or false }
+			local side = { count = rawget(b, "Count") ~= nil and b.Count:IsShown(), mark = rawget(b, "Changed") ~= nil and b.Changed:IsShown() and tostring(b.Changed:GetTexture()):match("[^\\\\/]+$") or false }
 			O.Select("guidewindow", Polestar.L["Window"])
 			local rows = O.Controls("guidewindow", Polestar.L["Window"])
 			local function ring(key) local r = rawget(rows[key], "NewRing") return r ~= nil and r:IsShown() end
