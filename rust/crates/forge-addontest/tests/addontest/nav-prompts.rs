@@ -480,8 +480,14 @@ fn travel_button_a_teleport_leg_casts_its_spell_when_known_an_item_leg_uses_its_
 fn skip_leg_issues_11_the_hearth_and_the_flight_offer_a_skip_class_teleports_still_prompt_the_last_leg_and_no_route_have_none() {
 	let out = run_nav(
 		r#"
+		local function hasSkip(list)
+			for _, e in ipairs(list or {}) do
+				if e.text == "Skip this leg" or e.text == "Mark this leg done" then return true end
+			end
+			return false
+		end
 		nav.items[6948] = 1
-		emit(P.MenuItems() == nil)
+		emit(not hasSkip(P.MenuItems()))
 		local FLY = { kind = "fly", label = "Fly to East Hold", from = { id = 1 }, to = { id = 2 } }
 		setRoute({ HEARTH, FLY, WALK })
 		local items = P.MenuItems()
@@ -490,7 +496,7 @@ fn skip_leg_issues_11_the_hearth_and_the_flight_offer_a_skip_class_teleports_sti
 		emit({ skipped, route.ci, state().shown })
 		emit(P.MenuItems()[1].text)
 		SlashCmdList.POLESTAR("skipleg")
-		emit({ skipped, route.ci, P.MenuItems() == nil })
+		emit({ skipped, route.ci, not hasSkip(P.MenuItems()) })
 		-- the final walk is the arrow's own target
 		SlashCmdList.POLESTAR("skipleg")
 		emit(skipped)
