@@ -118,7 +118,6 @@ return {
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "Gelkis: {quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
-	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Aus den Questdaten: {npc:5397} gibt dir ihren Stab und {item:6071}. Füge sie zu {item:256061} zusammen, bring ihn zum Ritualplatz am Teich gleich östlich des Dorfes und brich den Fluch auf {item:255945}. Dann wieder nach Osten zu {npc:253177}."
 	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Aus den Questdaten: {npc:5397} gibt dir ihren Stab und ein {item:6071}. Setze sie zu {item:258661} zusammen, nimm es zur Ritualstätte am Teich direkt östlich des Dorfes und löse den Fluch auf dem {item:255945}. Dann wieder nach Osten zu {npc:253177}.",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "Brich den Fluch auf {item:255945} am Teich",

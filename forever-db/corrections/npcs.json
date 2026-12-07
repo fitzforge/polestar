@@ -5596,6 +5596,14 @@
 		],
 		"note": "The Shadowtooth Emissary is not in Forever: only QuestieDB places this vendor, at the Emerald Sanctuary in Felwood, and \"sell before heading out\" sent a Horde player to an empty spot there (#5418). No place and no vendor role, so nothing sends players to it."
 	},
+	"270451": {
+		"set": { "spawns": { "1428": { "f": "l", "pts": [[72.6, 68.8]] } }, "rank": 1, "level": 62 },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06): 7 kills of Executor Asharell (npc 270451) by 4 people (all established), all in the Burning Steppes 72.0-72.8,68.1-69.3 (map 1428, median 72.6,68.8); a level 62 elite" },
+			{ "kind": "in-game-check", "ref": "#5280, #5369" }
+		],
+		"note": "Executor Asharell drops the Ash of Asharell for Three Kings of Flame (8961). Our data had him with no place, level or rank, so the Dungeon Set 2 guides could not send players to him (#5280, #5369)."
+	},
 	"267304": {
 		"set": {
 			"faction": "AH"

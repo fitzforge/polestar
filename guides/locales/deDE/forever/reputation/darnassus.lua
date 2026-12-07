@@ -104,7 +104,6 @@ return {
 	["The furbolg camp and the Rabid Thistle Bears are in the woods south of town, and the bones lie on the beach south of town. The relics come from the Highborne ghosts of the Ruins of Ameth'Aran to the south-east, where Anaya's ghost also walks, and the mushrooms grow in the {area:445} cave to the north-east."] = "Das Furbolglager und die Tollwütigen Distelbären sind in den Wäldern südlich des Dorfes, und die Knochen liegen am Strand südlich des Dorfes. Die Reliquien kommen von den Geistern der Hochgeborenen in den Ruins of Ameth'Aran im Südosten, wo auch Anayas Geist umherzieht, und die Pilze wachsen in der Höhle {area:445} im Nordosten.",
 	["the corrupt furbolg camp south of town"] = "das verderbte Furbolg-Lager südlich der Stadt",
 	-- {npc:2164} Rabid Thistle Bear · {item:7586} Tharnariun's Hope · {npc:3701} Tharnariun Treetender
-	-- was: ["{npc:2164}: use {quest:2139} on it and lead it back to {npc:3701}"] = "{npc:2164}: benutze {quest:2139} an ihm und führe ihn zurück zu {npc:3701}"
 	["{npc:2164}: use {item:7586} on it and lead it back to {npc:3701}"] = "{npc:2164}: benutze {item:7586} an ihm und führe ihn zu {npc:3701} zurück",
 	-- {npc:2164} Rabid Thistle Bear
 	["Capture a {npc:2164}"] = "Fange einen {npc:2164}",
