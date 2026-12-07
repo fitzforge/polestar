@@ -75,9 +75,9 @@ return {
 	["{item:3467}, from {npc:2427}"] = "{item:3467}, auprès de {npc:2427}",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
 	["{item:3499}, from {npc:2428}"] = "{item:3499}, auprès de {npc:2428}",
-	["Drull's ball and chain"] = "Boulet et chaîne de Drull",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain"] = "Boulet et chaîne de {npc:2238}",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "",
+	["Drull's ball and chain, on the way back west"] = "",
 	-- {item:5620} Vial of Innocent Blood
 	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
 	["{item:5620}, from the Syndicate Shadow Mages"] = "{item:5620}, sur les Mages de l'ombre du Syndicat",
@@ -205,6 +205,7 @@ return {
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Drull et {npc:2238} sont enchaînés dans les bâtiments de la cour de {area:275}. Leurs cadenas nécessitent des clés : {npc:2427} porte la {item:3467} et {npc:2428} la {item:3499}, tous deux dans le donjon. Tuez-les, puis ouvrez les deux cadenas.\nDepuis {area:272}, allez vers le sud-est dans les collines en direction de {area:275}. Des Voleurs et des Guetteurs tiennent les camps en chemin.",
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings; open both locks."] = "Drull et {npc:2238} sont enchaînés dans les bâtiments de la cour de {area:275} ; ouvrez les deux cadenas.",
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings; open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Drull et {npc:2238} sont enchaînés dans les bâtiments de la cour de {area:275} ; ouvrez les deux cadenas.\nDepuis {area:272}, allez vers le sud-est dans les collines en direction de {area:275}. Des Voleurs et des Guetteurs tiennent les camps en chemin.",
+	-- ["Drull's ball and chain"] = "Boulet et chaîne de Drull",
 	-- ["East along the foothills, then down into {area:272}."] = "À l'est le long des contreforts, puis descendez jusqu'à {area:272}.",
 	-- ["Fly from {zone:1456} to {area:378} and take the road south to the {area:1718} at the bottom of the {area:17}."] = "Volez des {zone:1456} jusqu'au {area:378} et prenez la route vers le sud jusqu'à {area:1718}, tout au bout des {area:17}.",
 	-- ["Fly to {area:392}"] = "Prendre un vol pour {area:392}",
@@ -270,6 +271,7 @@ return {
 	-- ["{npc:2215}: orders for {npc:270438}, on the way to Durnholde"] = "{npc:2215} : ordres pour {npc:270438}, sur la route de Fort-de-Durn",
 	-- ["{npc:2216}, inside: the {item:3502} grow south-west of Durnholde, on the walk there"] = "{npc:2216}, à l'intérieur : les {item:3502} poussent au sud-ouest de Fort-de-Durn, sur le chemin",
 	-- ["{npc:2230}, next to Lydon"] = "{npc:2230}, à côté de l'Apothicaire Lydon",
+	-- ["{npc:2238}'s ball and chain"] = "Boulet et chaîne de {npc:2238}",
 	-- ["{npc:2388}: the last guide binds here, so this usually ticks at once"] = "{npc:2388} : le guide précédent vous lie ici, cette étape se coche donc généralement aussitôt",
 	-- ["{npc:2451} walks around {area:286}: look inside the circle on the map"] = "{npc:2451} se promène autour de {area:286} : cherchez dans le cercle sur la carte",
 	-- ["{npc:270438}, once {quest:98094} is in"] = "{npc:270438}, une fois {quest:98094} rendue",

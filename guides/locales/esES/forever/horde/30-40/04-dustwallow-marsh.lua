@@ -136,8 +136,8 @@ return {
 	["Fly to {area:2408} from the flight master you are next to: {area:392}'s, or Brackenwall's if you had no errand in {area:392}."] = "Vuela a {area:2408} desde el maestro de vuelo que tengas al lado: el de {area:392}, o el de Murohelecho si no tenías nada que hacer en {area:392}.",
 
 	-- Step 26: Shadowprey Village
-	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook
-	["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624} y {npc:12340} están en el poblado.",
+	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook · {area:596} Kodo Graveyard
+	["{npc:11624} and {npc:12340} stand in the village. Bind your Hearthstone at the inn: it brings you back here from the {area:596} at the end of the visit."] = "",
 	-- {npc:12340} Drulzegar Skraghook · {area:599} Thunder Axe Fortress
 	["{npc:12340}: the Slitherblade of Sar'theris Strand, on the way back from {area:599}"] = "{npc:12340}: los Filoescurridizo de la Playa de Sar'theris, a la vuelta de {area:599}",
 	-- {npc:11624} Taiga Wisemane · {quest:5381} Hand of Iruxos · {area:599} Thunder Axe Fortress
@@ -207,7 +207,7 @@ return {
 
 	-- Step 40: Shadowprey
 	["Shadowprey"] = "",
-	["Hearth to Shadowprey: your hearthstone is still bound there."] = "Usa la piedra de hogar para volver a Cazasombras: sigue vinculada allí.",
+	["Hearth to Shadowprey: you bound it on your first stop there."] = "",
 
 	-- Step 41: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {zone:1454} Orgrimmar
@@ -245,6 +245,7 @@ return {
 	-- ["Darkfang spiders"] = "Arañas Colmilloumbrío",
 	-- ["For {npc:2519} at {object:3202}, in the next guide"] = "Para {npc:2519} en {object:3202}, en la siguiente guía",
 	-- ["Head east back to the {area:497}."] = "Vuelve al este a la {area:497}.",
+	-- ["Hearth to Shadowprey: your hearthstone is still bound there."] = "Usa la piedra de hogar para volver a Cazasombras: sigue vinculada allí.",
 	-- ["Hearth to {area:392}"] = "Usa la piedra de hogar para ir a {area:392}",
 	-- ["Kodo bones and ghosts"] = "Huesos de kodo y fantasmas",
 	-- ["Maraudine totems"] = "Tótems Maraudine",
@@ -268,6 +269,7 @@ return {
 	-- ["The next guide takes you back to {zone:1434}."] = "La siguiente guía te lleva de vuelta a {zone:1434}.",
 	-- ["West from the fortress to the coast at {area:598}: the Slitherblade Myrmidons, Naga and Sorceresses hold the beach. Pull them one at a time; the Sea Witches and Oracles (34-36) cast from range."] = "Ve al oeste desde la fortaleza hasta la costa de {area:598}: los Mirmidones Filozante, las nagas y las hechiceras ocupan la playa. Atráelos de uno en uno; las brujas del mar y los oráculos (34-36) lanzan hechizos a distancia.",
 	-- ["West to Shadowprey."] = "Ve al oeste a la Aldea Cazasombras.",
+	-- ["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624} y {npc:12340} están en el poblado.",
 	-- ["{npc:11626}'s caravan stops on the road at the edge of {area:602}. Escort it east past the coven; demons attack it twice."] = "La caravana de {npc:11626} se detiene en el camino al borde de {area:602}. Escóltala al este, más allá del aquelarre; los demonios la atacan dos veces.",
 	-- ["{npc:3391}: for {npc:4631} in {area:35}, on the first {area:35} stop of 40-50"] = "{npc:3391}: para {npc:4631} en {area:35}, en la primera parada en {area:35} de la guía 40-50",
 	-- ["{npc:4983} waits in the {area:2302} east of the village. Follow him to Reethe and keep him alive through the fight that breaks out."] = "{npc:4983} espera en {area:2302}, al este del poblado. Síguelo hasta Reethe y mantenlo con vida en la pelea que se desata.",

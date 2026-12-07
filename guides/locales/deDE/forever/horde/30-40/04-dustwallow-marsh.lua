@@ -136,8 +136,8 @@ return {
 	["Fly to {area:2408} from the flight master you are next to: {area:392}'s, or Brackenwall's if you had no errand in {area:392}."] = "Flieg nach {area:2408} vom Flugmeister, bei dem du gerade bist: dem in {area:392} oder dem in Brackenwall, falls du in {area:392} nichts zu erledigen hattest.",
 
 	-- Step 26: Shadowprey Village
-	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook
-	["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624} und {npc:12340} stehen im Dorf.",
+	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook · {area:596} Kodo Graveyard
+	["{npc:11624} and {npc:12340} stand in the village. Bind your Hearthstone at the inn: it brings you back here from the {area:596} at the end of the visit."] = "",
 	-- {npc:12340} Drulzegar Skraghook · {area:599} Thunder Axe Fortress
 	["{npc:12340}: the Slitherblade of Sar'theris Strand, on the way back from {area:599}"] = "{npc:12340}: die Naga der Zackenkämme am Strand von Sar'theris, auf dem Rückweg von {area:599}",
 	-- {npc:11624} Taiga Wisemane · {quest:5381} Hand of Iruxos · {area:599} Thunder Axe Fortress
@@ -205,7 +205,7 @@ return {
 
 	-- Step 40: Shadowprey
 	["Shadowprey"] = "Shadowprey",
-	["Hearth to Shadowprey: your hearthstone is still bound there."] = "Benutze deinen Ruhestein nach Schattenflucht: Er ist noch dort gebunden.",
+	["Hearth to Shadowprey: you bound it on your first stop there."] = "",
 
 	-- Step 41: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {zone:1454} Orgrimmar
@@ -260,6 +260,7 @@ return {
 	-- ["Head west back across the marsh. The Darkfang Venomspitters on the ridges north of Brackenwall drop the venom sacs. Theramore Infiltrators (35-36) sneak through the same woods: they are stealthed, so look closely.\nThe Darkmist spiders swarm the cavern mouth north-west of Brackenwall; every kind drops eyes.\nCareful: Darkfang Lurkers (level 36-37) use Sneak to stealth while out of combat and cast Poison once fighting.\nCareful: Stealthed spiders in the same area will attack you on sight.\nCareful: Darkmist Lurkers move about stealthed and use poison once in combat. The spiders stand close together, so adds are common; pulling single targets from the outer edge cuts down on them."] = "Geh nach Westen zurück über den Sumpf. Die Giftspucker der Darkfang auf den Kämmen nördlich von Brackenwall lassen die Giftbeutel fallen. Infiltratoren von Theramore (35-36) schleichen durch dieselben Wälder: Sie sind getarnt, also sieh genau hin.\nDie Spinnen der Darkmist schwärmen am Höhleneingang nordwestlich von Brackenwall; jede Art lässt Augen fallen.\nVorsicht: Darkfang-Lauerer (Stufe 36-37) benutzen Schleichen, um außerhalb des Kampfes getarnt zu bleiben, und wirken im Kampf Gift.\nVorsicht: Getarnte Spinnen im selben Gebiet greifen dich auf Sicht an.\nVorsicht: Darkmist-Lauerer bewegen sich getarnt und benutzen im Kampf Gift. Die Spinnen stehen dicht beieinander, daher sind Adds häufig; einzelne Ziele vom äußeren Rand zu ziehen verringert sie.",
 	-- ["Head west to {npc:11863}'s tower at {area:2405} on the north-west coast."] = "Geh nach Westen zum Turm von {npc:11863} bei {area:2405} an der Nordwestküste.",
 	-- ["Hearth to Shadowprey"] = "Ruhestein nach Shadowprey",
+	-- ["Hearth to Shadowprey: your hearthstone is still bound there."] = "Benutze deinen Ruhestein nach Schattenflucht: Er ist noch dort gebunden.",
 	-- ["Hearth to {area:392}"] = "Ruhestein nach {area:392}",
 	-- ["Kodo bones"] = "Kodoknochen",
 	-- ["Kodo bones and ghosts"] = "Kodoknochen und Geister",
@@ -293,6 +294,7 @@ return {
 	-- ["West of the post, the Maraudine centaurs hold the {area:607}. Every Maraudine can drop a {item:254432} and an ear for {npc:5395}'s {quest:1366}. Stay with the Maraudine (36-39) in the valley: the Magram's village in the south-east has the same drops, but its Necromancers (42-43) and Guardians (39-41) are well above you."] = "Westlich des Postens halten die Zentauren der Maraudine das {area:607}. Jeder Maraudine kann ein {item:254432} und ein Ohr für die {quest:1366} von {npc:5395} fallen lassen. Bleib bei den Maraudine (36-39) im Tal: Das Dorf der Magram im Südosten hat dieselbe Beute, aber seine Nekromanten (42-43) und Wächter (39-41) sind weit über deiner Stufe.",
 	-- ["West to Shadowprey."] = "Nach Westen nach Shadowprey.",
 	-- ["grind on {npc:4377}"] = "grinde an {npc:4377}",
+	-- ["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624} und {npc:12340} stehen im Dorf.",
 	-- ["{npc:11624} stands in the village."] = "{npc:11624} steht im Dorf.",
 	-- ["{npc:11626}'s caravan stops on the road at the edge of {area:602}. Escort it east past the coven; demons attack it twice."] = "Die Karawane von {npc:11626} hält auf der Straße am Rand von {area:602}. Eskortiere sie nach Osten am Koven vorbei; Dämonen greifen sie zweimal an.",
 	-- ["{npc:12277} is held in the Maraudine camp at the valley's western end; free her and escort her out east of the valley.\nCareful: The scripted groups are linked and only appear during the escort, so you cannot clear them in advance or pull them one at a time. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277} wird im Lager der Maraudine am westlichen Ende des Tals festgehalten; befreie sie und eskortiere sie östlich aus dem Tal.\nVorsicht: Die gescripteten Gruppen sind verbunden und erscheinen nur während der Eskorte, also kannst du sie nicht im Voraus räumen oder einzeln ziehen. Die normalen Zentauren auf dem Weg vor dem Start zu räumen hilft aber.",

@@ -4647,9 +4647,9 @@ do
 						{ t = "kill", quest = 549, title = "WANTED: Syndicate Personnel", target = "Syndicate Watchman", npc = 2261, count = 10, oi = 2, map = 1424, x = 67.05, y = 46.24, z = 65.8, f = "e", spotsPacked = "66.9,48,65.8,49,5;77.1,45.1,65.3,54,8;79.9,45.3,52.6,62,10;79.5,40.4,92.4,44,6;82.3,41.4,52.9,68,9;76.1,40.5,53.2,63,12;81.7,47.5,64.6,15,1,1", spread = true, lvl = 21, note = "{npc:2261} walks around here: look inside the circle on the map" },
 						{ t = "collect", item = 3467, itemName = "Dull Iron Key", map = 1424, x = 75.29, y = 41.73, f = "e", spotsPacked = "75.29,41.73,,0;79.6,41.83,88.1,0", lvl = 24, note = "{item:3467}, from {npc:2427}", from = "Jailor Eston", fromKind = "npc", fromId = 2427, fromNpcs = { { npc = 2427, npcName = "Jailor Eston" } } },
 						{ t = "collect", item = 3499, itemName = "Burnished Gold Key", map = 1424, x = 78, y = 40.16, f = "e", spotsPacked = "78.7,40.4,90.2,26,2", lvl = 24, note = "{item:3499}, from {npc:2428}", from = "Jailor Marlgen", fromKind = "npc", fromId = 2428, fromNpcs = { { npc = 2428, npcName = "Jailor Marlgen" } } },
-						{ t = "interact", quest = 498, title = "The Rescue", object = 1721, objName = "Locked ball and chain", oi = 1, map = 1424, x = 75.33, y = 41.5, z = 53.7, f = "e", note = "Drull's ball and chain" },
-						{ t = "interact", quest = 498, title = "The Rescue", object = 1722, objName = "Locked ball and chain", oi = 2, map = 1424, x = 79.79, y = 39.65, z = 92.1, f = "e", note = "{npc:2238}'s ball and chain" },
-						{ t = "collect", quest = 1066, title = "Blood of Innocents", item = 5620, itemName = "Vial of Innocent Blood", count = 5, oi = 1, map = 1424, x = 80.1, y = 39.73, z = 92.7, f = "e", spotsPacked = "78.9,40.1,88.2,44,5;75.9,41.5,52.6,40,5;80.6,44.3,52.9,63,7;80.3,46.9,54.1,40,2;82.7,40.1,65.4,40,2;66.02,47.75,67.2,51,3", spread = true, lvl = 22, note = "{item:5620}, from the Syndicate Shadow Mages", from = "Syndicate Shadow Mage", fromKind = "npc", fromId = 2244, fromNpcs = { { npc = 2244, npcName = "Syndicate Shadow Mage" } } },
+						{ t = "interact", quest = 498, title = "The Rescue", object = 1722, objName = "Locked ball and chain", oi = 2, map = 1424, x = 79.79, y = 39.65, z = 92.1, f = "e", note = "{npc:2238}'s ball and chain, beside the jailors" },
+						{ t = "interact", quest = 498, title = "The Rescue", object = 1721, objName = "Locked ball and chain", oi = 1, map = 1424, x = 75.33, y = 41.5, z = 53.7, f = "e", note = "Drull's ball and chain, on the way back west" },
+						{ t = "collect", quest = 1066, title = "Blood of Innocents", item = 5620, itemName = "Vial of Innocent Blood", count = 5, oi = 1, map = 1424, x = 76.01, y = 42.03, z = 52.6, f = "e", spotsPacked = "75.9,41.5,52.6,40,5;78.9,40.1,88.2,44,5;80.6,44.3,52.9,63,7;80.3,46.9,54.1,40,2;82.7,40.1,65.4,40,2;66.02,47.75,67.2,51,3", spread = true, lvl = 22, note = "{item:5620}, from the Syndicate Shadow Mages", from = "Syndicate Shadow Mage", fromKind = "npc", fromId = 2244, fromNpcs = { { npc = 2244, npcName = "Syndicate Shadow Mage" } } },
 					},
 				},
 				{
@@ -5819,8 +5819,9 @@ do
 			pitch = "For characters of 29 to 31: the {quest:527}, {area:272}'s errands and the gnolls of the foothills, all at or under your level.",
 			author = "Polestar",
 			version = 1,
-			names = { ["area:1497"] = "Undercity", ["area:1637"] = "Orgrimmar", ["area:228"] = "Sepulcher", ["area:271"] = "Southshore", ["area:272"] = "Tarren Mill", ["area:275"] = "Durnholde Keep", ["area:277"] = "Foothill Caverns", ["area:279"] = "Dalaran", ["area:286"] = "Hillsbrad Fields", ["area:287"] = "Hillsbrad", ["area:288"] = "Azurelode Mine", ["area:290"] = "Dun Garok", ["area:321"] = "Hammerfall", ["area:378"] = "Camp Taurajo", ["area:392"] = "Ratchet", ["area:439"] = "Shimmering Flats", ["area:484"] = "Freewind Post", ["item:277507"] = "Dalaran Sewer Key", ["item:3388"] = "Lesser Troll's Blood Elixir", ["item:3467"] = "Dull Iron Key", ["item:3499"] = "Burnished Gold Key", ["item:3502"] = "Mudsnout Blossoms", ["item:3692"] = "Hillsbrad Human Skull", ["item:3708"] = "Helcular's Rod", ["item:3712"] = "Turtle Meat", ["item:3713"] = "Soothing Spices", ["item:6637"] = "Water Sapta", ["item:7813"] = "Shard of Water", ["npc:2055"] = "Master Apothecary Faranell", ["npc:2215"] = "High Executor Darthalia", ["npc:2216"] = "Apothecary Lydon", ["npc:2229"] = "Krusk", ["npc:2238"] = "Tog'thar", ["npc:2249"] = "Ferocious Yeti", ["npc:2251"] = "Giant Yeti", ["npc:2267"] = "Hillsbrad Peasant", ["npc:2278"] = "Melisara", ["npc:2304"] = "Captain Ironhill", ["npc:2305"] = "Foreman Bonds", ["npc:232"] = "Farmer Ray", ["npc:2335"] = "Magistrate Burnside", ["npc:2393"] = "Christoph Jeffcoat", ["npc:2403"] = "Farmer Getz", ["npc:2404"] = "Blacksmith Verringtan", ["npc:2410"] = "Magus Wordeen Voidglare", ["npc:2418"] = "Deathguard Samsa", ["npc:2419"] = "Deathguard Humbert", ["npc:2425"] = "Varimathras", ["npc:2427"] = "Jailor Eston", ["npc:2428"] = "Jailor Marlgen", ["npc:2429"] = "Novice Thaivand", ["npc:2437"] = "Keeper Bel'varil", ["npc:2448"] = "Clerk Horrace Whitesteed", ["npc:2449"] = "Citizen Wilkes", ["npc:2450"] = "Miner Hackett", ["npc:2451"] = "Farmer Kalaba", ["npc:246848"] = "Kirin Tor Guard", ["npc:247126"] = "Atrexis the Grave Knight", ["npc:260093"] = "Garen Largo", ["npc:268743"] = "Rexxie Copperclutch", ["npc:270038"] = "Calder Gray", ["npc:2770"] = "Tallow", ["npc:3428"] = "Korran", ["npc:4483"] = "Moktar Krin", ["npc:4485"] = "Belgrom Rockmaul", ["npc:4949"] = "Thrall", ["npc:5895"] = "Minor Manifestation of Water", ["npc:5901"] = "Islen Waterseer", ["object:113791"] = "Brazier of Everfount", ["object:172957"] = "Valley of Wisdom", ["object:172958"] = "Valley of Honor", ["object:1736"] = "Shipment of Iron", ["object:1761"] = "Hillsbrad Proclamation", ["object:36070"] = "War Quarter", ["object:36073"] = "Rogues' Quarter", ["object:36082"] = "Magic Quarter", ["object:36126"] = "Royal Quarter", ["quest:1145"] = "The Swarm Grows", ["quest:513"] = "Elixir of Agony", ["quest:527"] = "Battle of Hillsbrad", ["quest:539"] = "Battle of Hillsbrad", ["quest:544"] = "Prison Break In", ["quest:547"] = "Humbert's Sword", ["quest:556"] = "Stone Tokens", ["quest:567"] = "Dangerous!", ["quest:7321"] = "Soothing Turtle Bisque", ["quest:93680"] = "Key to the City", ["quest:96986"] = "The Grave Knight", ["quest:97985"] = "Thundering Hearts", ["skill:171"] = "Alchemy", ["zone:1424"] = "Hillsbrad Foothills", ["zone:1437"] = "Wetlands", ["zone:1441"] = "Thousand Needles", ["zone:1454"] = "Orgrimmar", ["zone:1458"] = "Undercity" },
+			names = { ["area:1497"] = "Undercity", ["area:1637"] = "Orgrimmar", ["area:228"] = "Sepulcher", ["area:271"] = "Southshore", ["area:272"] = "Tarren Mill", ["area:275"] = "Durnholde Keep", ["area:277"] = "Foothill Caverns", ["area:279"] = "Dalaran", ["area:286"] = "Hillsbrad Fields", ["area:287"] = "Hillsbrad", ["area:288"] = "Azurelode Mine", ["area:290"] = "Dun Garok", ["area:321"] = "Hammerfall", ["area:378"] = "Camp Taurajo", ["area:392"] = "Ratchet", ["area:439"] = "Shimmering Flats", ["area:484"] = "Freewind Post", ["item:277507"] = "Dalaran Sewer Key", ["item:3388"] = "Lesser Troll's Blood Elixir", ["item:3467"] = "Dull Iron Key", ["item:3499"] = "Burnished Gold Key", ["item:3502"] = "Mudsnout Blossoms", ["item:3692"] = "Hillsbrad Human Skull", ["item:3708"] = "Helcular's Rod", ["item:3712"] = "Turtle Meat", ["item:3713"] = "Soothing Spices", ["item:6637"] = "Water Sapta", ["item:7813"] = "Shard of Water", ["npc:2055"] = "Master Apothecary Faranell", ["npc:2215"] = "High Executor Darthalia", ["npc:2216"] = "Apothecary Lydon", ["npc:2229"] = "Krusk", ["npc:2238"] = "Tog'thar", ["npc:2249"] = "Ferocious Yeti", ["npc:2251"] = "Giant Yeti", ["npc:2267"] = "Hillsbrad Peasant", ["npc:2278"] = "Melisara", ["npc:2304"] = "Captain Ironhill", ["npc:2305"] = "Foreman Bonds", ["npc:232"] = "Farmer Ray", ["npc:2335"] = "Magistrate Burnside", ["npc:2388"] = "Innkeeper Shay", ["npc:2393"] = "Christoph Jeffcoat", ["npc:2403"] = "Farmer Getz", ["npc:2404"] = "Blacksmith Verringtan", ["npc:2410"] = "Magus Wordeen Voidglare", ["npc:2418"] = "Deathguard Samsa", ["npc:2419"] = "Deathguard Humbert", ["npc:2425"] = "Varimathras", ["npc:2427"] = "Jailor Eston", ["npc:2428"] = "Jailor Marlgen", ["npc:2429"] = "Novice Thaivand", ["npc:2437"] = "Keeper Bel'varil", ["npc:2448"] = "Clerk Horrace Whitesteed", ["npc:2449"] = "Citizen Wilkes", ["npc:2450"] = "Miner Hackett", ["npc:2451"] = "Farmer Kalaba", ["npc:246848"] = "Kirin Tor Guard", ["npc:247126"] = "Atrexis the Grave Knight", ["npc:260093"] = "Garen Largo", ["npc:268743"] = "Rexxie Copperclutch", ["npc:270038"] = "Calder Gray", ["npc:2770"] = "Tallow", ["npc:3428"] = "Korran", ["npc:4483"] = "Moktar Krin", ["npc:4485"] = "Belgrom Rockmaul", ["npc:4949"] = "Thrall", ["npc:5895"] = "Minor Manifestation of Water", ["npc:5901"] = "Islen Waterseer", ["object:113791"] = "Brazier of Everfount", ["object:172957"] = "Valley of Wisdom", ["object:172958"] = "Valley of Honor", ["object:1736"] = "Shipment of Iron", ["object:1761"] = "Hillsbrad Proclamation", ["object:36070"] = "War Quarter", ["object:36073"] = "Rogues' Quarter", ["object:36082"] = "Magic Quarter", ["object:36126"] = "Royal Quarter", ["quest:1145"] = "The Swarm Grows", ["quest:513"] = "Elixir of Agony", ["quest:527"] = "Battle of Hillsbrad", ["quest:539"] = "Battle of Hillsbrad", ["quest:544"] = "Prison Break In", ["quest:547"] = "Humbert's Sword", ["quest:556"] = "Stone Tokens", ["quest:567"] = "Dangerous!", ["quest:7321"] = "Soothing Turtle Bisque", ["quest:93680"] = "Key to the City", ["quest:96986"] = "The Grave Knight", ["quest:97985"] = "Thundering Hearts", ["skill:171"] = "Alchemy", ["zone:1424"] = "Hillsbrad Foothills", ["zone:1437"] = "Wetlands", ["zone:1441"] = "Thousand Needles", ["zone:1454"] = "Orgrimmar", ["zone:1458"] = "Undercity" },
 			written = { ["Fly to the {area:228}. The {object:113791} stands on the hill just south-west of it: beat the Corrupt Manifestation of Water beside it, place its bracers in the brazier, speak to the {npc:5895} and keep the {item:7813} for {npc:5901}. Fly on to {area:272} from the {area:228}."] = "Fly to the Sepulcher. The Brazier of Everfount stands on the hill just south-west of it: beat the Corrupt Manifestation of Water beside it, place its bracers in the brazier, speak to the Minor Manifestation of Water and keep the Shard of Water for Islen. Fly on to Tarren Mill from the Sepulcher.", ["{area:228} flight master"] = "The Sepulcher flight master" },
+			fresh = { from = "forever/horde/06-hillsbrad-foothills", share = 31, xp = 48050, needs = { 528, 220, 93739 } },
 			steps = {
 				{
 					title = "{area:378} flight master",
@@ -5957,89 +5958,36 @@ do
 				},
 				{
 					title = "{area:272}",
-					note = "The {quest:567} poster hangs by the inn; {npc:2216} stands inside it. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it.",
+					note = "The {quest:567} poster hangs by the inn; {npc:2216} stands inside it, beside {npc:2388}: bind your Hearthstone here, it brings you back from the mine and the town hall. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it.",
 					goals = {
 						{ t = "accept", quest = 567, title = "Dangerous!", object = 2008, objName = "Dangerous!", minLevel = 19, qlvl = 28, map = 1424, x = 62.47, y = 19.72, z = 58.1, note = "{quest:567}, the poster by the inn" },
 						{ t = "accept", quest = 509, title = "Elixir of Agony", npc = 2216, npcName = "Apothecary Lydon", minLevel = 24, qlvl = 28, map = 1424, x = 61.41, y = 19.09, z = 57.6, note = "{npc:2216}, inside" },
+						{ t = "sethome", npc = 2388, npcName = "Innkeeper Shay", location = "Tarren Mill", area = 272, map = 1424, x = 62.63, y = 19.09, z = 57.2 },
 						{ t = "accept", quest = 7321, title = "Soothing Turtle Bisque", npc = 2393, npcName = "Christoph Jeffcoat", minLevel = 28, qlvl = 31, closedBy = { 555 }, endNpcs = { 2393 }, xp = 2500, preTitles = { [555] = "Soothing Turtle Bisque" }, map = 1424, x = 62.16, y = 19.17, z = 57.2, profLine = 185, profName = "Cooking", profRank = 1, note = "{npc:2393}: {quest:7321}, the Snapjaws of the river south of town" },
 						{ t = "buy", npc = 2393, npcName = "Christoph Jeffcoat", item = 3713, itemName = "Soothing Spices", map = 1424, x = 62.16, y = 19.17, z = 57.2, note = "{item:3713}, from {npc:2393}" },
 					},
 				},
 				{
 					title = "{npc:2215}",
-					note = "You missed Darthalia's first errands, from the 23-25 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide.",
-					when = { { k = "turnedin", neg = true, q = 528 } },
+					note = "You missed Darthalia's first errands, from the 23-25 {area:287} guide. They ride on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine.",
+					when = { { k = "turnedin", neg = true, q = 527 } },
 					goals = {
 						{ t = "accept", quest = 527, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 24, map = 1424, x = 62.34, y = 20.11, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
 					},
 				},
 				{
 					title = "{npc:2229}",
-					note = "{npc:2229} wants his two scouts freed from {area:275}.",
+					note = "{npc:2229}, inside the inn, wants his two scouts freed from {area:275}: it is on the river loop, east of the river.",
 					when = { { k = "turnedin", neg = true, q = 498 } },
 					goals = {
 						{ t = "accept", quest = 498, title = "The Rescue", npc = 2229, npcName = "Krusk", minLevel = 17, qlvl = 22, map = 1424, x = 63.07, y = 20.63, z = 56.3, spotsPacked = "63.2,20.7,56.3,15,2", note = "{npc:2229}, inside" },
 					},
 				},
 				{
-					title = "{area:286}",
-					note = "West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way.",
-					when = { { k = "turnedin", neg = true, q = 528 } },
-					goals = {
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmer", npc = 2266, count = 6, oi = 1, map = 1424, x = 36.38, y = 39.77, z = 54.3, f = "e", spotsPacked = "35.3,41,54.5,55,4;35,38,54.4,15,2;34.9,45.9,46.2,38,4;33,35.2,55.5,42,5;30.9,37.6,54.6,56,7", lvl = 24 },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmhand", npc = 2360, count = 6, oi = 2, map = 1424, x = 36.82, y = 39.58, z = 55.1, f = "e", spotsPacked = "35.1,40.7,54.6,61,11;35.2,38,54.5,15,2;32.5,35.6,54.9,28,3;30.7,37.7,54.6,46,7", lvl = 23 },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Ray", npc = 232, count = 1, oi = 3, map = 1424, x = 33.22, y = 34.76, z = 60.4, f = "e" },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Getz", npc = 2403, count = 1, oi = 4, map = 1424, x = 35.2, y = 38, f = "e", spotsPacked = "35.5,39.1,,30,4", lvl = 24 },
-					},
-				},
-				{
-					title = "{area:272}",
-					note = "Back east to {area:272}.",
-					when = { { k = "turnedin", neg = true, q = 528 } },
-					goals = {
-						{ t = "turnin", quest = 527, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
-						{ t = "accept", quest = 528, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 25, pre = { 527 }, preTitles = { [527] = "Battle of Hillsbrad" }, map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
-					},
-				},
-				{
-					title = "Hillsbrad Peasants",
-					note = "Back to the fields: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping.",
-					when = { { k = "turnedin", neg = true, q = 528 } },
-					goals = {
-						{ t = "kill", quest = 528, title = "Battle of Hillsbrad", target = "Hillsbrad Peasant", npc = 2267, count = 15, oi = 1, map = 1424, x = 35.41, y = 42.01, z = 55.1, f = "e", spotsPacked = "35,46,45.9,52,9;30.2,41.7,56.7,47,4;35.4,42,55.1,15,1,1;30.8,45.4,53.8,15,1,1", lvl = 25 },
-					},
-				},
-				{
-					title = "{area:272}",
-					when = { { k = "turnedin", neg = true, q = 528 } },
-					goals = {
-						{ t = "turnin", quest = 528, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
-					},
-				},
-				{
 					title = "{npc:2215}",
-					when = { { k = "turnedin", neg = true, q = 529 } },
+					when = { { k = "turnedin", q = 528 }, { k = "turnedin", neg = true, q = 529 } },
 					goals = {
-						{ t = "accept", quest = 529, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 26, pre = { 528 }, preTitles = { [528] = "Battle of Hillsbrad" }, map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
-					},
-				},
-				{
-					title = "{area:275}",
-					note = "South-east of Tarren Mill. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks.",
-					when = { { k = "turnedin", neg = true, q = 498 } },
-					goals = {
-						{ t = "collect", item = 3467, itemName = "Dull Iron Key", map = 1424, x = 75.29, y = 41.73, f = "e", spotsPacked = "75.29,41.73,,0;79.6,41.83,88.1,0", lvl = 24, note = "{item:3467}, from {npc:2427}", from = "Jailor Eston", fromKind = "npc", fromId = 2427, fromNpcs = { { npc = 2427, npcName = "Jailor Eston" } } },
-						{ t = "collect", item = 3499, itemName = "Burnished Gold Key", map = 1424, x = 78, y = 40.16, f = "e", spotsPacked = "78.7,40.4,90.2,26,2", lvl = 24, note = "{item:3499}, from {npc:2428}", from = "Jailor Marlgen", fromKind = "npc", fromId = 2428, fromNpcs = { { npc = 2428, npcName = "Jailor Marlgen" } } },
-						{ t = "interact", quest = 498, title = "The Rescue", object = 1722, objName = "Locked ball and chain", oi = 2, map = 1424, x = 79.79, y = 39.65, z = 92.1, f = "e", note = "{npc:2238}'s ball and chain" },
-						{ t = "interact", quest = 498, title = "The Rescue", object = 1721, objName = "Locked ball and chain", oi = 1, map = 1424, x = 75.33, y = 41.5, z = 53.7, f = "e", note = "Drull's ball and chain" },
-					},
-				},
-				{
-					title = "{npc:2229}",
-					note = "Back to {area:272}.",
-					when = { { k = "turnedin", neg = true, q = 498 } },
-					goals = {
-						{ t = "turnin", quest = 498, title = "The Rescue", npc = 2229, npcName = "Krusk", map = 1424, x = 63.35, y = 20.75, z = 56.3, spotsPacked = "63.2,20.7,56.3,15,2", note = "{npc:2229}, inside" },
+						{ t = "accept", quest = 529, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 26, pre = { 528 }, preTitles = { [528] = "Battle of Hillsbrad" }, map = 1424, x = 62.36, y = 20.52, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
 					},
 				},
 				{
@@ -6047,6 +5995,17 @@ do
 					note = "South from {area:272} along the river: Snapjaws (29-31) sun themselves on its banks all the way down to the hills above {area:271}. Some of them carry {item:3712}.",
 					goals = {
 						{ t = "collect", quest = 7321, title = "Soothing Turtle Bisque", item = 3712, itemName = "Turtle Meat", count = 10, oi = 1, map = 1424, x = 67.8, y = 28, f = "e", spotsPacked = "68.04,28.74,36.5,20,1,,31;65.9,37.8,33.5,80,3,,31;59.37,45.14,5.5,15,1,,31;56.4,49.5,,20;68.4,18.2,36.1,103,4,,31;72.62,7.61,32.2,24;75.37,3.89,35.3,87;56.1,53.9,6.5,72,3,1,31", spread = true, profLine = 185, profName = "Cooking", profRank = 1, note = "{item:3712}, from the Snapjaws", fromNpcs = { { npc = 2408, npcName = "Snapjaw" } } },
+					},
+				},
+				{
+					title = "{area:275}",
+					note = "From the river, east to {area:275}. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks; then south-west to the Mudsnout gnolls.",
+					when = { { k = "onquest", q = { 498 } } },
+					goals = {
+						{ t = "collect", item = 3467, itemName = "Dull Iron Key", map = 1424, x = 75.29, y = 41.73, f = "e", spotsPacked = "75.29,41.73,,0;79.6,41.83,88.1,0", lvl = 24, note = "{item:3467}, from {npc:2427}", from = "Jailor Eston", fromKind = "npc", fromId = 2427, fromNpcs = { { npc = 2427, npcName = "Jailor Eston" } } },
+						{ t = "collect", item = 3499, itemName = "Burnished Gold Key", map = 1424, x = 78, y = 40.16, f = "e", spotsPacked = "78.7,40.4,90.2,26,2", lvl = 24, note = "{item:3499}, from {npc:2428}", from = "Jailor Marlgen", fromKind = "npc", fromId = 2428, fromNpcs = { { npc = 2428, npcName = "Jailor Marlgen" } } },
+						{ t = "interact", quest = 498, title = "The Rescue", object = 1722, objName = "Locked ball and chain", oi = 2, map = 1424, x = 79.79, y = 39.65, z = 92.1, f = "e", note = "{npc:2238}'s ball and chain" },
+						{ t = "interact", quest = 498, title = "The Rescue", object = 1721, objName = "Locked ball and chain", oi = 1, map = 1424, x = 75.33, y = 41.5, z = 53.7, f = "e", note = "Drull's ball and chain" },
 					},
 				},
 				{
@@ -6065,9 +6024,21 @@ do
 					},
 				},
 				{
+					title = "{area:286}",
+					note = "West to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere. {npc:2451}, for {quest:567}, works the field south-east of the town.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way.",
+					when = { { k = "onquest", q = { 527 } } },
+					goals = {
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmer", npc = 2266, count = 6, oi = 1, map = 1424, x = 36.38, y = 39.77, z = 54.3, f = "e", spotsPacked = "35.3,41,54.5,55,4;35,38,54.4,15,2;34.9,45.9,46.2,38,4;33,35.2,55.5,42,5;30.9,37.6,54.6,56,7", lvl = 24 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmhand", npc = 2360, count = 6, oi = 2, map = 1424, x = 36.82, y = 39.58, z = 55.1, f = "e", spotsPacked = "35.1,40.7,54.6,61,11;35.2,38,54.5,15,2;32.5,35.6,54.9,28,3;30.7,37.7,54.6,46,7", lvl = 23 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Ray", npc = 232, count = 1, oi = 3, map = 1424, x = 33.22, y = 34.76, z = 60.4, f = "e" },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Getz", npc = 2403, count = 1, oi = 4, map = 1424, x = 35.2, y = 38, f = "e", spotsPacked = "35.5,39.1,,30,4", lvl = 24 },
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Farmer Kalaba", npc = 2451, count = 1, oi = 4, map = 1424, x = 35.88, y = 46.57, z = 46.1, f = "e", spotsPacked = "35.05,46.2,46.1,37,1" },
+					},
+				},
+				{
 					title = "The smithy",
 					note = "West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town; {npc:2451} works the field south-east of the town.",
-					when = { { k = "turnedin", neg = true, q = 529 } },
+					when = { { k = "onquest", q = { 529 } } },
 					goals = {
 						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Blacksmith Verringtan", npc = 2404, count = 1, oi = 1, map = 1424, x = 32.11, y = 44.42, z = 49.4, f = "e" },
 						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Hillsbrad Apprentice Blacksmith", npc = 2265, count = 4, oi = 2, map = 1424, x = 31.61, y = 44.48, z = 51.6, f = "e", spotsPacked = "32.32,45.51,48.2,31,3", lvl = 25 },
@@ -6077,11 +6048,34 @@ do
 					},
 				},
 				{
-					title = "{area:272}",
-					note = "Back east to {area:272}.",
+					title = "{npc:2229}",
+					note = "Back east to {area:272}: {npc:2229} is inside the inn.",
+					when = { { k = "onquest", q = { 498 } } },
 					goals = {
-						{ t = "turnin", quest = 529, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
-						{ t = "accept", quest = 532, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 26, pre = { 529 }, preTitles = { [529] = "Battle of Hillsbrad" }, map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
+						{ t = "turnin", quest = 498, title = "The Rescue", npc = 2229, npcName = "Krusk", map = 1424, x = 63.07, y = 20.63, z = 56.3, spotsPacked = "63.2,20.7,56.3,15,2", note = "{npc:2229}, inside" },
+					},
+				},
+				{
+					title = "{npc:2215}",
+					note = "Back east to {area:272}.",
+					when = { { k = "turnedin", neg = true, q = 528 } },
+					goals = {
+						{ t = "turnin", quest = 527, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.36, y = 20.52, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
+						{ t = "accept", quest = 528, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 25, pre = { 527 }, preTitles = { [527] = "Battle of Hillsbrad" }, map = 1424, x = 62.36, y = 20.52, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3", note = "the peasants, on the yeti loop" },
+					},
+				},
+				{
+					title = "{npc:2215}",
+					note = "Back east to {area:272}.",
+					when = { { k = "onquest", q = { 529 } }, { k = "onquest", neg = true, q = { 528 } } },
+					goals = {
+						{ t = "turnin", quest = 529, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.36, y = 20.52, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
+						{ t = "accept", quest = 532, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 26, pre = { 529 }, preTitles = { [529] = "Battle of Hillsbrad" }, map = 1424, x = 62.36, y = 20.52, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
+					},
+				},
+				{
+					title = "{area:272}",
+					goals = {
 						{ t = "turnin", quest = 509, title = "Elixir of Agony", npc = 2216, npcName = "Apothecary Lydon", map = 1424, x = 61.41, y = 19.09, z = 57.6, note = "{npc:2216}, inside" },
 						{ t = "accept", quest = 513, title = "Elixir of Agony", npc = 2216, npcName = "Apothecary Lydon", minLevel = 24, qlvl = 28, pre = { 509 }, preTitles = { [509] = "Elixir of Agony" }, map = 1424, x = 61.41, y = 19.09, z = 57.6, note = "for {npc:2055}, on the {zone:1458} stop at the end of this guide" },
 						{ t = "accept", quest = 552, title = "Helcular's Revenge", npc = 2429, npcName = "Novice Thaivand", minLevel = 29, qlvl = 33, map = 1424, x = 63.72, y = 19.56, z = 55.9, spotsPacked = "63.8,19.7,55.9,15,2", note = "{npc:2429}, in the town: {item:3708}, from the yetis on the way to the town hall" },
@@ -6096,8 +6090,17 @@ do
 					},
 				},
 				{
+					title = "Hillsbrad Peasants",
+					note = "South-west from the caverns to the fields east of {area:287} town: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa.",
+					when = { { k = "onquest", q = { 528 } } },
+					goals = {
+						{ t = "kill", quest = 528, title = "Battle of Hillsbrad", target = "Hillsbrad Peasant", npc = 2267, count = 15, oi = 1, map = 1424, x = 35.41, y = 42.01, z = 55.1, f = "e", spotsPacked = "35,46,45.9,52,9;30.2,41.7,56.7,47,4;35.4,42,55.1,15,1,1;30.8,45.4,53.8,15,1,1", lvl = 25 },
+					},
+				},
+				{
 					title = "Town hall",
 					note = "On to {area:287} town, south-west of the yeti caves. The town hall is on the town's west side: {npc:2335} (30) and {npc:2448} are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town. Every {area:287} human you kill from here on can drop a skull for Samsa: keep them.",
+					when = { { k = "onquest", q = { 532 } } },
 					goals = {
 						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Hillsbrad Councilman", npc = 2387, count = 5, oi = 2, map = 1424, x = 32.06, y = 42.43, z = 51.1, f = "e", spotsPacked = "29.9,41.9,59.1,48,7;32.1,42.4,51.1,15,1,1;32.4,46.4,48,15,1,1", lvl = 26 },
 						{ t = "interact", quest = 532, title = "Battle of Hillsbrad", object = 1761, objName = "Hillsbrad Proclamation", oi = 3, map = 1424, x = 29.73, y = 41.75, z = 61.5, f = "e", note = "{object:1761}, inside" },
@@ -6107,11 +6110,34 @@ do
 					},
 				},
 				{
-					title = "{area:272}",
+					title = "{npc:2448}",
+					note = "On into {area:287} town: {npc:2448}, for {quest:567}, is inside the town hall on the town's west side. Every {area:287} human you kill can drop a skull for Samsa: keep them.",
+					when = { { k = "onquest", neg = true, q = { 532 } }, { k = "onquest", q = { 567 } } },
+					goals = {
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Clerk Horrace Whitesteed", npc = 2448, count = 1, oi = 1, map = 1424, x = 29.51, y = 42.41, z = 59.1, f = "e", note = "Inside" },
+					},
+				},
+				{
+					title = "{npc:2215}",
 					note = "Back east to {area:272}.",
+					when = { { k = "onquest", q = { 528 } } },
+					goals = {
+						{ t = "turnin", quest = 528, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
+						{ t = "accept", quest = 529, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 26, pre = { 528 }, preTitles = { [528] = "Battle of Hillsbrad" }, map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3", note = "the smithy, on the way to the mine" },
+					},
+				},
+				{
+					title = "{npc:2215}",
+					note = "Back east to {area:272}.",
+					when = { { k = "onquest", q = { 532 } } },
 					goals = {
 						{ t = "turnin", quest = 532, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
 						{ t = "accept", quest = 539, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 28, pre = { 532 }, preTitles = { [532] = "Battle of Hillsbrad" }, map = 1424, x = 62.12, y = 20.32, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
+					},
+				},
+				{
+					title = "{area:272}",
+					goals = {
 						{ t = "turnin", quest = 552, title = "Helcular's Revenge", npc = 2429, npcName = "Novice Thaivand", map = 1424, x = 63.72, y = 19.56, z = 55.9, spotsPacked = "63.8,19.7,55.9,15,2" },
 						{ t = "note", text = "Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside {area:271}: leave it." },
 					},
@@ -6134,14 +6160,33 @@ do
 					},
 				},
 				{
+					title = "The smithy",
+					note = "West across the foothills to {area:287} town, on the way to the mine: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town.",
+					when = { { k = "onquest", q = { 529 } } },
+					goals = {
+						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Blacksmith Verringtan", npc = 2404, count = 1, oi = 1, map = 1424, x = 32.11, y = 44.42, z = 49.4, f = "e" },
+						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Hillsbrad Apprentice Blacksmith", npc = 2265, count = 4, oi = 2, map = 1424, x = 31.61, y = 44.48, z = 51.6, f = "e", spotsPacked = "32.32,45.51,48.2,31,3", lvl = 25 },
+						{ t = "collect", quest = 529, title = "Battle of Hillsbrad", item = 3564, itemName = "Shipment of Iron", count = 1, oi = 3, map = 1424, x = 32, y = 45.5, z = 49.9, f = "e", note = "Inside", from = "Shipment of Iron", fromKind = "object", fromId = 1736 },
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Citizen Wilkes", npc = 2449, count = 1, oi = 2, map = 1424, x = 30.6, y = 40.5, f = "e", note = "{npc:2449}, on the west side of the town" },
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Farmer Kalaba", npc = 2451, count = 1, oi = 4, map = 1424, x = 35.88, y = 46.57, z = 46.1, f = "e", spotsPacked = "35.05,46.2,46.1,37,1" },
+					},
+				},
+				{
 					title = "{area:288}",
 					note = "Head south-west past {area:287} town to the {area:288}. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; {npc:2305} (30) and {npc:2450} (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most {area:287} humans drop one.",
 					goals = {
 						{ t = "goto", text = "{area:288}", area = 288, map = 1424, x = 27.6, y = 59.6, f = "e" },
-						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Hillsbrad Miner", npc = 2269, count = 10, oi = 2, map = 1424, x = 26.99, y = 58.02, z = 7.1, f = "e", spotsPacked = "28.2,56.5,20.2,53,10;30.9,58.3,3.7,46,7;29.7,53.7,14.5,74,9;31.9,54.7,14.1,22,3;31.8,52.5,9.6,23,5", lvl = 27 },
 						{ t = "kill", quest = 567, title = "Dangerous!", target = "Miner Hackett", npc = 2450, count = 1, oi = 3, map = 1424, x = 31.8, y = 52.7, f = "e" },
+						{ t = "collect", quest = 546, title = "Souvenirs of Death", item = 3692, itemName = "Hillsbrad Human Skull", count = 30, oi = 1, map = 1424, x = 31.89, y = 52.4, z = 11.2, f = "e", spotsPacked = "31.5,53.4,11.2,40,2,,28;29.5,52.8,18.8,40,2,,28;29.5,56.5,15.2,46,5,,28;27.1,60.3,17,46,8,,28;34.9,45.9,46.2,40,4,,24;35.2,40.8,54.4,59,15,,24;35.1,38,54.5,40,4,,24;32.8,35.3,55.5,40,8,,24;66.3,47.3,64.5,52,12;75.7,41.1,52.6,70,18;79.2,40.9,88.2,61,17;82.3,41,52.9,49,11;81.1,45.5,52.8,63,17;78.2,45.4,52.6,63,15;30.8,37.7,54.6,58,14,1,24;67,50.4,57.5,40,3,1", spread = true, lvl = 22, note = "{item:3692}, from the Miners and every {area:287} human", fromNpcs = { { npc = 2503, npcName = "Hillsbrad Foreman" }, { npc = 2260, npcName = "Syndicate Rogue" }, { npc = 2261, npcName = "Syndicate Watchman" }, { npc = 2244, npcName = "Syndicate Shadow Mage" }, { npc = 2270, npcName = "Hillsbrad Sentry" }, { npc = 2360, npcName = "Hillsbrad Farmhand" }, { npc = 2266, npcName = "Hillsbrad Farmer" } }, fromNpcsAt = "1,6,7,5;1,6,7,5;1,6,7,5;5,1,6,7;7,6,1,5;6,7,1,5;6,7,1,5;7,6,1,5;2,3,4;3,4,2;3,4,2;3,4,2;3,4,2;3,2,4;6,7,1,5;2,3,4" },
+					},
+				},
+				{
+					title = "{npc:2305}",
+					note = "The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside.",
+					when = { { k = "onquest", q = { 539 } } },
+					goals = {
+						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Hillsbrad Miner", npc = 2269, count = 10, oi = 2, map = 1424, x = 31.49, y = 52.39, z = 9.6, f = "e", spotsPacked = "31.8,52.5,9.6,23,5;31.9,54.7,14.1,22,3;29.7,53.7,14.5,74,9;30.9,58.3,3.7,46,7;28.2,56.5,20.2,53,10", lvl = 27 },
 						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Foreman Bonds", npc = 2305, count = 1, oi = 1, map = 1424, x = 31.21, y = 56.01, z = 9.1, f = "e", note = "Inside {area:288}" },
-						{ t = "collect", quest = 546, title = "Souvenirs of Death", item = 3692, itemName = "Hillsbrad Human Skull", count = 30, oi = 1, map = 1424, x = 30.9, y = 56.26, z = 5.6, f = "e", spotsPacked = "29.5,56.5,15.2,46,5,,28;29.5,52.8,18.8,40,2,,28;31.5,53.4,11.2,40,2,,28;34.9,45.9,46.2,40,4,,24;35.2,40.8,54.4,59,15,,24;35.1,38,54.5,40,4,,24;32.8,35.3,55.5,40,8,,24;27.1,60.3,17,46,8,,28;66.3,47.3,64.5,52,12;75.7,41.1,52.6,70,18;79.2,40.9,88.2,61,17;82.3,41,52.9,49,11;81.1,45.5,52.8,63,17;78.2,45.4,52.6,63,15;30.8,37.7,54.6,58,14,1,24;67,50.4,57.5,40,3,1", spread = true, lvl = 22, note = "{item:3692}, from the Miners and every {area:287} human", fromNpcs = { { npc = 2503, npcName = "Hillsbrad Foreman" }, { npc = 2260, npcName = "Syndicate Rogue" }, { npc = 2261, npcName = "Syndicate Watchman" }, { npc = 2244, npcName = "Syndicate Shadow Mage" }, { npc = 2270, npcName = "Hillsbrad Sentry" }, { npc = 2360, npcName = "Hillsbrad Farmhand" }, { npc = 2266, npcName = "Hillsbrad Farmer" } }, fromNpcsAt = "1,6,7,5;1,6,7,5;1,6,7,5;7,6,1,5;6,7,1,5;6,7,1,5;7,6,1,5;5,1,6,7;2,3,4;3,4,2;3,4,2;3,4,2;3,4,2;3,2,4;6,7,1,5;2,3,4" },
 					},
 				},
 				{
@@ -6153,11 +6198,27 @@ do
 					},
 				},
 				{
+					title = "{npc:2215}",
+					note = "North-east back to {area:272}, passing well north of {area:271} (its guards are 55).",
+					when = { { k = "onquest", q = { 529 } } },
+					goals = {
+						{ t = "turnin", quest = 529, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.36, y = 20.52, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
+						{ t = "note", text = "Her next errands, the town hall and the mine's foreman, are two more walks out and back from here: this guide leaves them." },
+					},
+				},
+				{
+					title = "{npc:2215}",
+					note = "North-east back to {area:272}, passing well north of {area:271} (its guards are 55).",
+					when = { { k = "onquest", q = { 539 } } },
+					goals = {
+						{ t = "turnin", quest = 539, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.36, y = 20.52, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3", note = "{npc:2215}: her next {quest:539}, and {npc:2419}'s sword, are elite group quests at {area:290}: take them only with a group" },
+					},
+				},
+				{
 					title = "{area:272}",
 					note = "North-east back to {area:272}, passing well north of {area:271} (its guards are 55).",
 					goals = {
 						{ t = "turnin", quest = 7321, title = "Soothing Turtle Bisque", npc = 2393, npcName = "Christoph Jeffcoat", map = 1424, x = 62.16, y = 19.17, z = 57.2, profLine = 185, profName = "Cooking", profRank = 1 },
-						{ t = "turnin", quest = 539, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.34, y = 20.11, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3", note = "{npc:2215}: her next {quest:539}, and {npc:2419}'s sword, are elite group quests at {area:290}: take them only with a group" },
 						{ t = "turnin", quest = 567, title = "Dangerous!", npc = 2215, npcName = "High Executor Darthalia", map = 1424, x = 62.34, y = 20.11, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
 						{ t = "turnin", quest = 546, title = "Souvenirs of Death", npc = 2418, npcName = "Deathguard Samsa", map = 1424, x = 62, y = 19.75, z = 55.4 },
 						{ t = "accept", quest = 533, title = "Infiltration", npc = 2229, npcName = "Krusk", minLevel = 29, qlvl = 34, pre = { 498 }, preTitles = { [498] = "The Rescue" }, map = 1424, x = 63.07, y = 20.63, z = 56.3, spotsPacked = "63.2,20.7,56.3,15,2", note = "{npc:2229}, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)" },
@@ -6953,7 +7014,7 @@ do
 			next = "forever/horde/30-40/04-dustwallow-marsh",
 			author = "Polestar",
 			version = 1,
-			names = { ["area:100"] = "Nesingwary's Expedition", ["area:102"] = "Ruins of Zul'Kunda", ["area:104"] = "Vile Reef", ["area:1637"] = "Orgrimmar", ["area:1638"] = "Thunder Bluff", ["area:1639"] = "Elder Rise", ["area:2408"] = "Shadowprey Village", ["area:301"] = "The Savage Coast", ["area:35"] = "Booty Bay", ["area:37"] = "Lake Nazferiti", ["area:392"] = "Ratchet", ["area:439"] = "Shimmering Flats", ["item:2755"] = "Green Hills of Stranglethorn", ["item:277953"] = "Stolen Shipment", ["item:277957"] = "Primitive Key", ["item:3915"] = "Bloody Bone Necklace", ["item:4094"] = "Tablet Shard", ["item:4106"] = "Tumbled Crystal", ["item:4614"] = "Pendant of Myzrael", ["npc:1085"] = "Elder Stranglethorn Tiger", ["npc:1096"] = "Venture Co. Geologist", ["npc:1150"] = "River Crocolisk", ["npc:1152"] = "Snapjaw Crocolisk", ["npc:1713"] = "Elder Shadowmaw Panther", ["npc:2464"] = "Commander Aggro'gosh", ["npc:2465"] = "Far Seer Mok'thardin", ["npc:2495"] = "Drizzlik", ["npc:2496"] = "Baron Revilgaz", ["npc:2497"] = "Nimboya", ["npc:2498"] = "Crank Fizzlebub", ["npc:260429"] = "Venture Co. Agent", ["npc:268992"] = "Zimmix Sputterspark", ["npc:269175"] = "Carnivorous Weed", ["npc:2858"] = "Gringer", ["npc:3033"] = "Turak Runetotem", ["npc:3391"] = "Gazlowe", ["npc:4631"] = "Wharfmaster Lozgil", ["npc:5640"] = "Keldran", ["npc:588"] = "Bloodscalp Scout", ["npc:597"] = "Bloodscalp Berserker", ["npc:671"] = "Bloodscalp Headhunter", ["npc:681"] = "Young Stranglethorn Tiger", ["npc:682"] = "Stranglethorn Tiger", ["npc:683"] = "Young Panther", ["npc:684"] = "Shadowmaw Panther", ["npc:685"] = "Stranglethorn Raptor", ["npc:686"] = "Lashtail Raptor", ["npc:689"] = "Crystal Spine Basilisk", ["npc:716"] = "Barnil Stonepot", ["npc:717"] = "Ajeck Rouack", ["npc:729"] = "Sin'Dall", ["npc:737"] = "Kebok", ["npc:773"] = "Krazek", ["object:172961"] = "Valley of Spirits", ["object:3202"] = "Grom'gol", ["object:661516"] = "Thoroughly Scavenged Supplies", ["quest:1111"] = "Wharfmaster Dizzywig", ["quest:629"] = "The Vile Reef", ["quest:97328"] = "Anything of Value", ["zone:1434"] = "Stranglethorn Vale", ["zone:1435"] = "Swamp of Sorrows", ["zone:1454"] = "Orgrimmar", ["zone:1456"] = "Thunder Bluff" },
+			names = { ["area:100"] = "Nesingwary's Expedition", ["area:102"] = "Ruins of Zul'Kunda", ["area:104"] = "Vile Reef", ["area:1637"] = "Orgrimmar", ["area:1638"] = "Thunder Bluff", ["area:1639"] = "Elder Rise", ["area:2408"] = "Shadowprey Village", ["area:301"] = "The Savage Coast", ["area:35"] = "Booty Bay", ["area:37"] = "Lake Nazferiti", ["area:392"] = "Ratchet", ["area:439"] = "Shimmering Flats", ["item:2755"] = "Green Hills of Stranglethorn", ["item:277953"] = "Stolen Shipment", ["item:277957"] = "Primitive Key", ["item:3915"] = "Bloody Bone Necklace", ["item:4094"] = "Tablet Shard", ["item:4106"] = "Tumbled Crystal", ["item:4614"] = "Pendant of Myzrael", ["npc:1085"] = "Elder Stranglethorn Tiger", ["npc:1096"] = "Venture Co. Geologist", ["npc:1150"] = "River Crocolisk", ["npc:1152"] = "Snapjaw Crocolisk", ["npc:1713"] = "Elder Shadowmaw Panther", ["npc:2464"] = "Commander Aggro'gosh", ["npc:2465"] = "Far Seer Mok'thardin", ["npc:2495"] = "Drizzlik", ["npc:2496"] = "Baron Revilgaz", ["npc:2497"] = "Nimboya", ["npc:2498"] = "Crank Fizzlebub", ["npc:260429"] = "Venture Co. Agent", ["npc:268992"] = "Zimmix Sputterspark", ["npc:269175"] = "Carnivorous Weed", ["npc:2858"] = "Gringer", ["npc:3033"] = "Turak Runetotem", ["npc:3391"] = "Gazlowe", ["npc:4631"] = "Wharfmaster Lozgil", ["npc:5640"] = "Keldran", ["npc:5814"] = "Innkeeper Thulbek", ["npc:588"] = "Bloodscalp Scout", ["npc:597"] = "Bloodscalp Berserker", ["npc:671"] = "Bloodscalp Headhunter", ["npc:681"] = "Young Stranglethorn Tiger", ["npc:682"] = "Stranglethorn Tiger", ["npc:683"] = "Young Panther", ["npc:684"] = "Shadowmaw Panther", ["npc:685"] = "Stranglethorn Raptor", ["npc:686"] = "Lashtail Raptor", ["npc:689"] = "Crystal Spine Basilisk", ["npc:716"] = "Barnil Stonepot", ["npc:717"] = "Ajeck Rouack", ["npc:729"] = "Sin'Dall", ["npc:737"] = "Kebok", ["npc:773"] = "Krazek", ["object:172961"] = "Valley of Spirits", ["object:3202"] = "Grom'gol", ["object:661516"] = "Thoroughly Scavenged Supplies", ["quest:1111"] = "Wharfmaster Dizzywig", ["quest:629"] = "The Vile Reef", ["quest:97328"] = "Anything of Value", ["zone:1434"] = "Stranglethorn Vale", ["zone:1435"] = "Swamp of Sorrows", ["zone:1454"] = "Orgrimmar", ["zone:1456"] = "Thunder Bluff" },
 			written = { ["Escort {npc:268992}"] = "Escort Zimmix", ["Escort {npc:268992} out of the ruins and keep him alive: Lozgil takes the news once he is safe."] = "Escort Zimmix out of the ruins and keep him alive: Lozgil takes the news once he is safe.", ["Follow the road north out of {object:3202}; Nesingwary's hunting camp sits on the hill north-east of the river. {npc:773} wants it investigated: walk among its tents. From here on, keep every page of The {item:2755} you loot: {npc:716} takes them on your next Stranglethorn visit."] = "Follow the road north out of Grom'gol; Nesingwary's hunting camp sits on the hill north-east of the river. Krazek wants it investigated: walk among its tents. From here on, keep every page of The Green Hills of Stranglethorn you loot: Barnil takes them on your next Stranglethorn visit.", ["Lead {npc:268992} out of the ruins and keep him alive: Lozgil takes the news once he is safe."] = "Lead Zimmix out of the ruins and keep him alive: Lozgil takes the news once he is safe.", ["{npc:268992} is held at the east edge of the {area:102}; the Stolen Shipments lie among the ruins around him. The Bloodscalp Scouts, Hunters and Mystics (34-35) there carry his {item:277957}: {npc:4631} in {area:35} takes the shipments.\nCareful: Bloodscalp Berserkers and Headhunters (36-37) and Witch Doctors (37, casters) hold the ruins north and west of {npc:268992}, close to the northern shipments (around 24.9,9.6): pick the shipments in the southern ruins by {npc:268992} first, and pull one at a time if you go north."] = "Zimmix Sputterspark is held at the east edge of the Ruins of Zul'Kunda; the Stolen Shipments lie among the ruins around him. The Bloodscalp Scouts, Hunters and Mystics (34-35) there carry his Primitive Key: Wharfmaster Lozgil in Booty Bay takes the shipments.\nCareful: Bloodscalp Berserkers and Headhunters (36-37) and Witch Doctors (37, casters) hold the ruins north and west of Zimmix, close to the northern shipments (around 24.9,9.6): pick the shipments in the southern ruins by Zimmix first, and pull one at a time if you go north.", ["{npc:4631}: {npc:268992} is safe"] = "Wharfmaster Lozgil: Zimmix is safe" },
 			fresh = { from = "forever/horde/30-40/02-thousand-needles", share = 15, xp = 54050, needs = { 1436, 1178, 1111, 5762, 5763 } },
 			steps = {
@@ -7050,6 +7111,7 @@ do
 						{ t = "accept", quest = 629, title = "The Vile Reef", npc = 2519, npcName = "Kin'weelay", minLevel = 30, qlvl = 37, map = 1434, x = 32.18, y = 27.72, z = 3.2 },
 						{ t = "accept", quest = 596, title = "Bloody Bone Necklaces", npc = 2519, npcName = "Kin'weelay", minLevel = 30, qlvl = 37, map = 1434, x = 32.18, y = 27.72, z = 3.2 },
 						{ t = "getfp", npc = 1387, npcName = "Thysta", location = "Grom'gol", node = 20, map = 1434, x = 32.48, y = 29.26, z = 3.4 },
+						{ t = "sethome", npc = 5814, npcName = "Innkeeper Thulbek", location = "Grom'gol Base Camp", area = 117, map = 1434, x = 31.42, y = 29.71, z = 2.4, note = "{npc:5814}, by the flight master" },
 					},
 				},
 				{
@@ -7584,10 +7646,11 @@ do
 				},
 				{
 					title = "{area:2408}",
-					note = "{npc:11624} and {npc:12340} stand in the village.",
+					note = "{npc:11624} and {npc:12340} stand in the village. Bind your Hearthstone at the inn: it brings you back here from the {area:596} at the end of the visit.",
 					goals = {
 						{ t = "accept", quest = 6143, title = "Other Fish to Fry", npc = 12340, npcName = "Drulzegar Skraghook", minLevel = 32, qlvl = 36, map = 1443, x = 23.21, y = 72.88, z = 4.1, note = "{npc:12340}: the Slitherblade of Sar'theris Strand, on the way back from {area:599}" },
 						{ t = "accept", quest = 5381, title = "Hand of Iruxos", npc = 11624, npcName = "Taiga Wisemane", minLevel = 32, qlvl = 38, map = 1443, x = 25.69, y = 68.16, z = 49.1, note = "{npc:11624}: the {quest:5381}, at {area:599} later on this visit" },
+						{ t = "sethome", npc = 11106, npcName = "Innkeeper Sikewa", location = "Shadowprey Village", area = 2408, map = 1443, x = 24.03, y = 68.25, z = 46.6 },
 					},
 				},
 				{
@@ -7701,7 +7764,7 @@ do
 				},
 				{
 					title = "Shadowprey",
-					note = "Hearth to Shadowprey: your hearthstone is still bound there.",
+					note = "Hearth to Shadowprey: you bound it on your first stop there.",
 					goals = {
 						{ t = "turnin", quest = 5581, title = "Portals of the Legion", npc = 11624, npcName = "Taiga Wisemane", map = 1443, x = 25.69, y = 68.16, z = 49.1 },
 					},
@@ -7983,6 +8046,7 @@ do
 						{ t = "turnin", quest = 655, title = "Hammerfall", npc = 2706, npcName = "Tor'gan", map = 1417, x = 74.57, y = 36.27, z = 57.3 },
 						{ t = "accept", quest = 672, title = "Raising Spirits", npc = 2706, npcName = "Tor'gan", minLevel = 29, qlvl = 34, pre = { 655 }, preTitles = { [655] = "Hammerfall" }, map = 1417, x = 74.57, y = 36.27, z = 57.3 },
 						{ t = "accept", quest = 97539, title = "Silky Sutures", npc = 12920, npcName = "Doctor Gregory Victor", minLevel = 30, qlvl = 36, map = 1417, x = 73.27, y = 36.88, z = 63, note = "{npc:12920}, at the south gate. If {npc:12920} offers nothing, another player may be running his {skill:129} quest Triage: he can be busy for a few minutes. Wait, then talk to him again." },
+						{ t = "sethome", npc = 9501, npcName = "Innkeeper Adegwa", location = "Hammerfall", area = 321, map = 1417, x = 73.74, y = 32.62, z = 72.8 },
 					},
 				},
 				{
