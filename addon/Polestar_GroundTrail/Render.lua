@@ -2395,7 +2395,9 @@ end
 -- Started by Nav/WorldTrail.lua (the door) when the trail is on: at login, or when it is turned on. Nothing
 -- here hears the game while the trail is off, so a spell off after it was on is one in which the view may have
 -- been turned unseen (unwatched, as where the client does not say when a drag begins).
-function Render.Start()
+-- atLogin: started by the login itself, whose loading screen it then waits out (settle); turned on later, the
+-- world is already shown and it paints at once.
+function Render.Start(atLogin)
 	if started then return true end
 	started=true
 	if camState.unseen then
@@ -2414,7 +2416,7 @@ function Render.Start()
 	-- in degrees, written when the interface is reloaded or the character logs
 	-- out) and takes the view up from there: a better first tilt than a fixed
 	-- one, until a marker measures it. It is not kept current while playing:
-	-- read at the first start only, which waits out the loading screen as it did.
+	-- read at the first start only.
 	if not camState.savedRead then
 		camState.savedRead = true
 		local saved = tonumber(cvar("cameraSavedPitch"))
@@ -2423,8 +2425,8 @@ function Render.Start()
 			camState.steady = camState.pitch
 			if camState.pitch >= UP_VIEW then camState.usual = camState.pitch end
 		end
-		settle()
 	end
+	if atLogin then settle() end
 	Render.Rebuild()
 	return true
 end

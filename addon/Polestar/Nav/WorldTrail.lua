@@ -72,22 +72,23 @@ function W.Load()
 	return false
 end
 
--- W.db: the runtime snapshot of the settings (W.Settings, once the folder is loaded).
-function W.Refresh()
+-- W.db: the runtime snapshot of the settings (W.Settings, once the folder is loaded). atLogin: the login's own
+-- refresh (the painter then waits out the loading screen).
+function W.Refresh(atLogin)
 	local on = ns.Get("nav.worldTrail") and ns.IsLoggedIn()
 	if on then W.Load() end
 	if W.Settings then W.db = W.Settings() end
 	local R = W.Render
 	if not (R and R.Start) then return end
 	if on then
-		R.Start()
+		R.Start(atLogin)
 		R.Rebuild()
 	else
 		R.Stop()
 	end
 end
 ns.OnInit(W.Refresh)
-ns.OnLogin(W.Refresh)
+ns.OnLogin(function() W.Refresh(true) end)
 
 -- The introduction (Polestar_GroundTrail/Intro.lua), loading the folder first; asked for in a fight before it
 -- was loaded, it opens when the fight ends.
