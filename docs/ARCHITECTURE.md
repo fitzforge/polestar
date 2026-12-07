@@ -221,7 +221,7 @@ the nearest 5, `opts.compact` writes yards from 1000 as "1.2k yd"
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -1710,7 +1710,7 @@ as on a bag item (`W.ItemClick`: Shift links, Ctrl tries it on, Alt guides;
 | `turnin` | `quest`, `title` | `npc`/`npcName`, `object`/`objName`, `rewards = { choices = { { item, itemName, quality } }, items = { ... }, xp, money }` (copper), `direct`, with `direct` its giver's wait as an accept's (`pre`, `preAll`, `parent`) | completed; `direct` (never accepted): its QUEST_TURNED_IN during the step (latched) or the completed flag, not the session's turn-ins, so one hand-in of a repeatable closes one goal. It reads "Hand in" with `directText` ("<giver> offers it and takes it back in one talk: it never goes in your quest log", on `UI.GoalSubline`), and is orphaned only through the quest its giver waits on: one this guide accepts that the character neither has nor has done and does not take at or before the step (`Own.directOrphaned`: Unbagwa's Stranglethorn Fever 349 without Fin Fizracket's 348) |
 | `complete` | `quest`, `title` | — | ready for turn-in or completed |
 | `kill` | `target` | `npc`, `count`, `quest`, `oi` | its objective finished (the quest-log line named after `target`, else line `oi`), or quest ready/completed (not while the log lists no objectives yet, right after the accept); without `quest`: manual |
-| `collect` | `item`, `itemName` | `count`, `quest`, `oi`, `gather` (`true` or `{ skill, skillLine, rank, min, max }`: the item's gather way, applying only while its way is gather; see "Materials") | objective finished (the line named after the item, else `oi`) / quest ready (as `kill`) / completed; without `quest`: item count ≥ `count`, or, for a single item the step's next `accept … item` starts its quest with (paired as in the step view), that quest in the log or done (accepting uses the item up); for a single item a later `turnin` of the guide asks for (`QuestDB.Asks`, `Own.handInsOf`: a library book, #4280), also that quest handed in (not a `direct` or `repeatable` hand-in: the client never flags those completed, but the session's hand-ins (`turnedIn`) count for `questDone`, so one round would collect every later round's item; without the quest database, the bag count alone). The bank never counts: the hand-in takes the item from the bags |
+| `collect` | `item`, `itemName` | `count`, `quest`, `oi`, `gather` (`true` or `{ skill, skillLine, rank, min, max }`: the item's gather way, applying only while its way is gather; see "Materials"), `rewardOf` (the awarding quest, Lookup's item guides; the collect follows its accept's availability, #4505) | objective finished (the line named after the item, else `oi`) / quest ready (as `kill`) / completed; without `quest`: item count ≥ `count`, or, for a single item the step's next `accept … item` starts its quest with (paired as in the step view), that quest in the log or done (accepting uses the item up). A reward collect counts the item in the bags. |
 | `goto` | `map`, `x`, `y` | `text`, `r` (default 8 yd), `area` (its name in the client's language shows instead of `text`) | within radius, **or** gone into its `area` (subzone text equals the client's name of it, not the zone's, while indoors, after being seen elsewhere since the step came up; not for a goto after one into the same area in the step), **or** any later goal in the step is done, **or**, when only gotos, notes and goals that do not apply follow it in the step, the next step that applies is done with a quest goal of it done (`Own.nextStepDone`, counted as anchorStep counts: not a skipped step or one with `only`, not a goal with `only`; a cave's mouth or a dock ahead of work done ahead of the guide, #240) |
 | `talk` | `npc`, `npcName` | — | the player acts at that NPC during this step: a gossip option picked (`C_GossipInfo.SelectOption`/`SelectOptionByIndex`, `SelectGossipOption`, post-hooked), a quest accepted, completed or handed in there (`AcceptQuest`, `CompleteQuest`, `GetQuestReward`, QUEST_ACCEPTED / QUEST_TURNED_IN while its window is open or within 2 s of it closing), or its trainer, merchant or flight window opened; a gossip or quest window only opened is no check-off (#741); else manual |
 | `interact` | `object`, `objName` | `quest`, `oi` | objective state if `quest` (the line named after the object, else `oi`); else manual |
@@ -7770,6 +7770,10 @@ Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPD
   rating is defense skill, one for one. New stat keys: `haste`, `expertise`,
   `armorPen` (Gear.STAT_KEYS, PawnStats.lua's HasteRating, ExpertiseRating and
   ArmorPenetration).
+- **Spell penetration.** `spellPen` is points of the target's resistance, not
+  a rating: `ITEM_MOD_SPELL_PENETRATION_SHORT` and Pawn's SpellPenetration are
+  read one for one. No built-in spec weighs it (most levelling mobs resist no
+  school); a player weighs it with Adjust weights or a Pawn scale (#4301).
 - **Pawn scales in Pawn's unit.** A Pawn string weighs a rating per rating
   point; Polestar per 1%. `Gear.Pawn.Weights` multiplies a rating stat's
   weight by its rate (`Gear.RATING_RATE`, from `Gear.RATINGS`; to the
@@ -8413,6 +8417,33 @@ Polestar.QoL.Bind.OnGossip() -> bool         -- GOSSIP_SHOW (Toggles.lua: after 
   completes the goal from the bind as it does for one by hand
   (`HEARTHSTONE_BOUND`).
 
+### Replacing an enchant on your own gear — QoL/Enchant
+
+`QoL/Enchant.lua`, behind `qol.autoReplaceEnchant` (Quality of Life → Game →
+Game options; off by default, as it overwrites an enchant for the player,
+#3126).
+
+```lua
+Polestar.QoL.Enchant.ANSWER                    -- event -> the C_Item call its popup's Accept makes
+Polestar.QoL.Enchant.OnReplace(event, existing, replacement)  -- REPLACE_ENCHANT, REPLACE_TRADESKILL_ENCHANT
+```
+
+- Enchanting an item that already has an enchant fires `REPLACE_ENCHANT`
+  (a scroll or an item used on gear) or `REPLACE_TRADESKILL_ENCHANT` (cast
+  from the profession window), both with the names of the enchant on the
+  item and the new one, and Blizzard shows the popup of the same name. Its
+  Accept calls `C_Item.ReplaceEnchant()` or
+  `C_Item.ReplaceTradeskillEnchant()` (Blizzard_StaticPopup_Game
+  GameDialogDefs.lua and Mainline/GameDialogDefs.lua), and neither popup has
+  an OnCancel.
+- Registered only while the setting is on (`QoL.WhileOn`). Unless Shift is
+  held, it makes the same call inside the event (the first answer takes on
+  Forever's client, checked in game in #3126), closes the popup
+  (`QoL.ClosePopup`) and prints "Replaced <old> with <new>.", or "Replaced
+  the enchant." when the client keeps a name secret.
+- `TRADE_REPLACE_ENCHANT`, the same question in a trade window, is not
+  answered: the item is someone else's.
+
 ### The step key on the flight map — QoL/Flight, QoL/Buttons
 
 ```lua
@@ -9055,7 +9086,7 @@ Polestar.Lookup.AcceptPre(goal, quest) -> goal         -- the accept with the qu
   a guide would leave out level 40, riding and the gold, and read a rare drop
   as a plain kill. Only a curated mount guide is offered; a source picked on
   the Lookup page (an index) still builds its guide there.
-  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin` and `attune`) is
+  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin`, `pickups`, `handins` and `attune`) is
   built by its module's `build(id)` through the same `BuildGuide`/`Guide`
   path (no curated guide, not gated by `lookup.enabled`), registered and
   reopened the same way.
@@ -9557,6 +9588,21 @@ hand-in guide). It is a Lookup planner kind
 ADDON_LOADED like Lookup's own; it is gated by `dungeons.enabled`, not
 `lookup.enabled`.
 
+Several dungeons' pick-up guide (`Dungeons.PickupsGuide(id)`, planner kind
+`pickups`, `lookup/pickups/<key>,<key>,...`; `Dungeons.PickUpAll(keys)` opens
+it, one key being that dungeon's own guide) puts every chosen dungeon's
+`PickupPlan` and `OutsideWork` on one route: a quest two pages list is taken
+once, and a giver or prerequisite two dungeons share is one stop (the stops
+are keyed by quest and giver). The route is the pick-up guide's with no fixed
+end: from where the player stands, the cheapest path through every stop,
+ending at the last one (kept as `CharState().dungeonPickups[id]`, pruned to
+the guides open in tabs). Each dungeon's own lines (quests in the log, quests
+waiting for a level, skipped ones, a missing key or attunement, an item the
+run uses) are notes on the last step, named by the dungeon; a missing key's
+steps stay on its own guide. The first goal says when the takes are more than
+the log has room for. Its waiting quests get the level-up notice and pin as
+one dungeon's do.
+
 The hand-in guide is the run's other half (`addon/Polestar/Dungeons/Handin.lua`,
 planner kind `handin`, `lookup/handin/<key>`, `Dungeons.HandIn(key)`).
 `Dungeons.HandinPlan(key)` sorts the page's quests in the log: `hand`
@@ -9663,6 +9709,14 @@ page with objectives open, out less than `Run.RESUME`, the instance not reset,
 no other guide opened since) it is live again whatever arrival or latch stood,
 "Back into Shadowfang Keep" with the arrow to the entrance (#4869); the player's
 own tick still counts.
+Several dungeons' hand-in trip (`Dungeons.HandinsGuide(id)`, planner kind
+`handins`, `Dungeons.HandInAll(keys)`, in the place of their pick-up guide's
+tab when that one is open) is built by the same code (`handinSteps(keys)`;
+one dungeon's guide is it with one key): each plan placed as its own, then
+every plan's hand-ins, errands and follow-ups (a quest once) as one set of
+stops in one order (`CharState().dungeonHandins[id]`), the "handin" kind's
+regions as one dungeon's. It keeps up with the log the same way: stale when
+any of its dungeons is.
 
 Attunements and keys (`addon/Polestar/Dungeons/Attune.lua`, planner kind
 `attune`, `lookup/attune/<key>:<id>`). A page's `attunement` list (Codex,
@@ -11098,7 +11152,14 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   painting centred on the entrance (`List()` carries it; Home never decodes a
   page), name, levels, zone, quests for the filter, Forever and Your level
   chips; only the cards in view get their painting, the rest as they scroll
-  in. The hub search filters the cards by name; Enter opens the first. A page:
+  in. The hub search filters the cards by name; Enter opens the first. Each
+  card has a checkbox in its painting's corner: the dungeons chosen for one
+  route (`DS.Pick`, kept per character in `CharState().ui.dungeonsPicked`,
+  `DS.Choice`). From two chosen on, a bar at Home's foot names them in level
+  order (`DS.Picked`) with "Pick up their quests" (`DS.PickUpAll` ->
+  `Dungeons.PickUpAll`), "Hand in their quests" (`DS.HandInAll` ->
+  `Dungeons.HandInAll`) and Clear; the choice stays for the hand-in after the
+  runs. A page:
   the painting in the header band with the title drawn on it (the hub's own
   Title, Subtitle and Band are faded/hidden while a page shows and restored
   on Home and when the section hides), a back chevron and the actions, right
@@ -11486,7 +11547,8 @@ skill range (`section`, the view's `section` from `Engine.GetSection`) is a
 heading over the first card under it, the range the player's skill is in
 (`state` "current") in the accent colour, the others muted.
 A card whose step has quests left out (`Engine.LeftOutHere(i, true)`) ends in
-a muted "N left out here" line, each quest and why in its tooltip.
+a muted "N left out here" line, each quest and why in its tooltip. A skipped
+prerequisite also has an "Unskip it" link, even on a folded card.
 
 ### What the guide leaves out
 
@@ -11499,7 +11561,10 @@ unavailableText's wording), `when` (a step's `when` that fails,
 `Own.whenText`) and the plan's quests left out with their steps for a
 prerequisite from an earlier guide (`Own.hiddenAt`: at the step standing where
 their accept was). Fixes: `{ kind = "chain", quest }` (`UI.LeftOutGuide`:
-Lookup's guide to the quest through what it needs, else its Lookup page) and
+Lookup's guide to the quest through what it needs, else its Lookup page),
+`{ kind = "unskip", quest[, guide, step[, goal]] }` (#4505, the skipped
+prerequisite's quest id, with the guide and indices for a step or optional
+goal skip saved in the loaded guide), and
 `{ kind = "skipGrey" }` (the setting off; `SETTING_CHANGED` clears the
 catch-up's quests at once). It takes the step's own hidden quests (Skip grey
 quests, the catch-up, an accept waiting for a level) and the steps the route
@@ -11509,8 +11574,11 @@ a step or goal for another class or race, a dungeon run not taken, or a
 quest done. Kept per evaluation (`generation`) and level.
 The guide window's card (live window, `guideWindow.leftOut`, on by
 default) shows a dim "N left out here" line that opens in place to a line per
-quest ("title · why", "Guide me" on a `chain` fix) and "Turn off Skip grey
-quests"; under an open `level` goal, `Engine.GrindHint(i)`'s "You're 31: the
+quest ("title · why", "Guide me" on a `chain` fix, "Unskip it" on an
+`unskip` fix) and "Turn off Skip grey quests". The guide window also offers
+"Unskip it" when a skipped prerequisite leaves out a Lookup reward at the
+end of its guide.
+Under an open `level` goal, `Engine.GrindHint(i)`'s "You're 31: the
 quests after this are level 32–35" (the levels of the next
 `Own.GRIND_NEXT` accepts) and "Worth doing near here" (this guide's quests the
 character can take now with their giver within `Own.GRIND_NEAR_YD` of the player, a catch-up detour

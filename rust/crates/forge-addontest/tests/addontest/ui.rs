@@ -3412,6 +3412,69 @@ fn looking_at_another_step_than_the_live_one_offers_the_way_back_a_skipped_step_
 	assert_eq!(out["unskip"], json!(["Unskip", 3]));
 }
 
+// Unskip all is in the guide window's header while the step browser is open and a step is skipped, left of the
+// icons; the normal view has none. Its click asks first (W.Modal: "Unskip all N steps?", the singular for one); yes
+// calls Engine.UnskipAll, Cancel does not.
+#[test]
+fn unskip_all_shows_in_the_header_with_the_step_browser_open_and_asks_first() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 3)
+		local N = GF.parts.nav
+		local E = Polestar.Engine
+		local W = Polestar.Widgets
+		local list, calls = { 2, 3 }, 0
+		E.SkippedSteps = function() return list end
+		E.UnskipAll = function() calls = calls + 1; return #list end
+		local spec
+		local modal = W.Modal
+		W.Modal = function(s) spec = s return modal(s) end
+		GF.Render()
+		local normal = N.UnskipAll:IsShown()
+		UI.StepList.Toggle(true)
+		local open = { N.UnskipAll:IsShown(), N.UnskipAll.Label:GetText() }
+		local _, rel = N.UnskipAll:GetPoint(1)
+		local leftOfIcons = rel == N.Skip or rel == N.AllSteps or rel == N.Nearby or rel == N.Settings or rel == N.QuickSettings or rel == N.HandIn or rel == N.ChooseGuide or rel == N.Lookup
+		N.UnskipAll:Click()
+		local asked = { spec and spec.title, spec and spec.text, spec and spec.action, W.ModalShown(), calls }
+		W.HideModal()
+		local cancelled = calls
+		N.UnskipAll:Click()
+		spec.onAccept()
+		local accepted = calls
+		W.HideModal()
+		list = { 3 }
+		N.UnskipAll:Click()
+		local one = spec.title
+		W.HideModal()
+		-- With header buttons on, it stands left of the leftmost one, not of All steps.
+		Polestar.Set("guideWindow.chooseGuideButton", true)
+		GF.Render()
+		local leftmost = N.Skip:IsShown() and N.Skip or N.ChooseGuide
+		local _, rel2 = N.UnskipAll:GetPoint(1)
+		local withButtons = { N.UnskipAll:IsShown(), rel2 == leftmost, N.ChooseGuide:IsShown() }
+		Polestar.Set("guideWindow.chooseGuideButton", nil)
+		list = {}
+		GF.Render()
+		local none = N.UnskipAll:IsShown()
+		list = { 2 }
+		UI.StepList.Toggle(false)
+		local closed = N.UnskipAll:IsShown()
+		emit({ normal = normal, open = open, leftOfIcons = leftOfIcons, asked = asked, cancelled = cancelled,
+			accepted = accepted, one = one, withButtons = withButtons, none = none, closed = closed })"#)
+	.remove(0);
+	assert_eq!(out["normal"], false, "the normal view has no Unskip all: {out}");
+	assert_eq!(out["open"], json!([true, "Unskip all"]), "{out}");
+	assert_eq!(out["leftOfIcons"], true);
+	assert_eq!(out["asked"], json!(["Unskip all 2 steps?", "Each step comes back where it still applies.", "Unskip all", true, 0]));
+	assert_eq!(out["cancelled"], 0, "Cancel unskips nothing");
+	assert_eq!(out["accepted"], 1, "yes calls Engine.UnskipAll");
+	assert_eq!(out["one"], "Unskip the skipped step?");
+	assert_eq!(out["withButtons"][1], true, "left of the leftmost header button: {out}");
+	assert_eq!(out["withButtons"][2], true);
+	assert_eq!(out["none"], false, "nothing skipped: no Unskip all");
+	assert_eq!(out["closed"], false, "the step browser closed: none");
+}
+
 // #2847: a skipped step that holds nothing for the character (the view's `why`, its quest not in the log) offers the
 // way back to the live step, not an unskip that would bring back nothing.
 #[test]

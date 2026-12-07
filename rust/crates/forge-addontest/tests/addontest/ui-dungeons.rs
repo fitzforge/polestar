@@ -2586,3 +2586,49 @@ fn the_heads_up_s_button_picks_up_every_quest_the_game_gives_now_not_one_held_ba
 	// The quests of the dungeon's attunement (90001-90003) come before the way in: a key still missing is steps of its own.
 	assert_eq!(o["accepts"], json!([959, 1486, 90001, 90002, 90003]), "the guide it opens takes Trouble at the Docks too: {o}");
 }
+
+// The dungeons chosen for one route: each card's checkbox. From two on, Home's bar names them in level order, with
+// their pick-up and hand-in guides (Dungeons.PickUpAll, HandInAll: "Pick up their quests" opens the several
+// dungeons' guide in a tab); the choice is kept per character, and Clear empties it.
+#[test]
+fn chosen_dungeons_show_a_bar_from_two_on_in_level_order_kept_per_character_and_cleared() {
+	let out = run(r#"
+		Polestar.Dungeons.Open()
+		DS.SetBand("all")
+		local _, home = DS.Frames()
+		local none = { picked = DS.Shown().picked, bar = home.PickBar:IsShown() }
+		for _, c in ipairs(DS.cards) do
+			if c:IsShown() and c.psKey == "blackmaw-hold" then
+				c.Pick:SetChecked(true)
+				c.Pick:GetScript("OnClick")(c.Pick)
+			end
+		end
+		local one = { picked = DS.Picked(), bar = home.PickBar:IsShown() }
+		DS.Pick("wailing-caverns", true)
+		local checked = {}
+		for _, c in ipairs(DS.cards) do
+			if c:IsShown() then checked[#checked + 1] = c.Pick:GetChecked() and true or false end
+		end
+		local two = { picked = DS.Picked(), bar = home.PickBar:IsShown(), text = home.PickBar.Text:GetText(), checked = checked,
+			kept = { unpack(Polestar.CharState().ui.dungeonsPicked) }, shown = DS.Shown().picked }
+		-- The guide opens through Lookup (no tabs in this client): the kind and id it asks for.
+		local asked
+		Polestar.Lookup.Guide = function(kind, id) asked = "lookup/" .. kind .. "/" .. id; return asked end
+		local gid = DS.PickUpAll()
+		DS.ClearPicks()
+		emit({ none = none, one = one, two = two, gid = gid or false, cleared = #DS.Picked(), kept = #Polestar.CharState().ui.dungeonsPicked })"#);
+	let out = &out[0];
+	assert_eq!(out["none"]["picked"], 0);
+	assert_eq!(out["none"]["bar"], false);
+	assert_eq!(out["one"]["picked"], json!(["blackmaw-hold"]), "the card's checkbox chooses it");
+	assert_eq!(out["one"]["bar"], false, "one dungeon has its own page's buttons: no bar");
+	assert_eq!(out["two"]["picked"], json!(["wailing-caverns", "blackmaw-hold"]), "level order, whatever the order chosen");
+	assert_eq!(out["two"]["kept"], json!(["blackmaw-hold", "wailing-caverns"]));
+	assert_eq!(out["two"]["bar"], true);
+	assert_eq!(out["two"]["shown"], 2);
+	assert_eq!(out["two"]["text"], "2 dungeons chosen: Wailing Caverns, Blackmaw Hold");
+	assert_eq!(out["two"]["checked"], json!([false, true, true]), "The Deadmines, Wailing Caverns, Blackmaw Hold");
+	assert_eq!(out["gid"], "lookup/pickups/wailing-caverns,blackmaw-hold");
+	assert_eq!(out["cleared"], 0);
+	assert_eq!(out["kept"], 0);
+}

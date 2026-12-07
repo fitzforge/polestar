@@ -14,8 +14,16 @@ zone Elwynn Forest
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first horse is free
+# through two quests: Randal Hunter's Learning to Ride (97170, learn Riding),
+# handed in to Katie Hunter, then her Your First Horse (97045: inspect the three
+# horses in her pen, pick one as the reward). Players' recordings to
+# 2026-11-19: 18 people took Learning to Ride and 14 Your First Horse, all
+# Humans; Randal and Katie offered neither to a Dwarf or a Skyborne. Unger
+# Statforth in Menethil Harbor gives his own Your First Horse (97171) with the
+# Black Stallion among the choices: 5 people took it after Learning to Ride, 4
+# chose the Black Stallion. The quests close each other: one free mount per
+# character. ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Horse Riding (824;
 # MountCapability), which SkillLineAbility gives only Humans with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -29,10 +37,27 @@ zone Elwynn Forest
 
 step Learn to ride
   zone Elwynn Forest
-  tip Randal Hunter and Katie Hunter's horse pen are at Eastvale Logging Camp in eastern Elwynn Forest. At 40 Randal Hunter teaches Riding to Humans for 100g (10% less at Honored with Stormwind), and it comes with a horse. Other races learn Riding, with their own first mount, at their own race's riding trainer.
+  tip Randal Hunter and Katie Hunter's horse pen are at Eastvale Logging Camp in eastern Elwynn Forest. At 40 Randal Hunter teaches Riding to Humans for 100g (10% less at Honored with Stormwind). Take his quest, Learning to Ride, as you train: it sends you to Katie Hunter for your free first horse. Other races learn Riding, and get their own free first mount, at their own race's riding trainer.
   level 40
+  accept 97170 only Human             -- Randal Hunter: Learning to Ride
   train 4732 only Human               -- Randal Hunter, riding trainer
   skill Riding 75
+
+step Learning to Ride to Katie Hunter
+  only Human
+  tip Katie Hunter, at the horse pen, takes Learning to Ride and then gives you your first horse for free through her quest.
+  turnin 97170                        -- Katie Hunter
+
+step Your free horse
+  only Human
+  when !onquest 97171
+  when !turnedin 97171
+  tip Katie Hunter's Your First Horse: talk to each of the three horses in her pen, then go back to her and pick the one you like as your reward. It's one free mount per character. Want the Black Stallion? It isn't one of hers: skip this step and take Unger Statforth's Your First Horse in Menethil Harbor instead (the next-but-one step).
+  accept 97045                        -- Katie Hunter: Your First Horse
+  talk 267678 quest 97045.1           -- Pinto
+  talk 267674 quest 97045.2           -- Brown Horse
+  talk 267677 quest 97045.3           -- Chestnut Mare
+  turnin 97045                        -- pick your horse
 
 step Horse Riding for other races
   only Dwarf,NightElf,Gnome,Skyborne
@@ -42,11 +67,23 @@ step Horse Riding for other races
   train 4732                          -- Randal Hunter, Horse Riding
 
 step Pick a colour
-  tip Katie Hunter sells the other colours (20g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first horse is free through Katie Hunter's quest. She sells the other colours (20g each in the Forever client): buy any you want, or none.
   vendor 384                          -- Katie Hunter
   buy 2414 npc 384 optional           -- Pinto Bridle, 20g
   buy 5655 npc 384 optional           -- Chestnut Mare Bridle, 20g
   buy 5656 npc 384 optional           -- Brown Horse Bridle, 20g
+
+step Your free Black Stallion
+  only Human
+  when !turnedin 97045
+  zone Wetlands
+  tip Unger Statforth, at the stables of Menethil Harbor in the Wetlands, gives his own Your First Horse, with the Black Stallion among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped Katie Hunter's.
+  accept 97171                        -- Unger Statforth: Your First Horse
+  talk 268318 quest 97171.1           -- Pinto
+  talk 268314 quest 97171.2           -- Brown Horse
+  talk 268316 quest 97171.3           -- Chestnut Mare
+  talk 268313 quest 97171.4           -- Black Stallion
+  turnin 97171                        -- pick the Black Stallion
 
 step Black Stallion in Menethil Harbor
   zone Wetlands
