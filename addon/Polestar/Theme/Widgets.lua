@@ -1302,10 +1302,10 @@ end, true)
 -- A grid row: label left, bound by the control and wrapping onto more lines
 -- rather than cut, a faint hairline underneath, the description as the
 -- row's tooltip. W.LayoutRow sizes it.
-local function settingRow(parent, label, desc)
+local function settingRow(parent, label, desc, noHover)
 	local row = CreateFrame("Button", nil, parent)
 	row:SetHeight(W.RowH())
-	hoverTexture(row, 0.6)
+	if not noHover then hoverTexture(row, 0.6) end
 	row.Rule = W.Divider(row, false, 0.6)
 	row.Rule:SetPoint("BOTTOMLEFT", row, "BOTTOMLEFT", 0, 0)
 	row.Rule:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", 0, 0)
