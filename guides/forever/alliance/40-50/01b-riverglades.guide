@@ -201,7 +201,7 @@ step The coyote den
   collect 265738 quest 94617.1          -- Sootfur's Pelt
 
 step The lost horse
-  tip One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home.
+  tip One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one Lost Horse: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back.
   turnin 94618                          -- Lost Horse
   accept 94992                          -- Rescue Roundup
   complete 94992 @54.9,73.0             -- walk it back to Wheeler's Grange
@@ -407,7 +407,7 @@ step Sleebo Fizzlespout
   turnin 96067
 
 step Powderfuse Port
-  tip East down the road to Powderfuse Port, the goblins' harbour. Friz Frazzlespark keeps a stall at the west end of the docks; Gray Dawnbright, Innkeeper Zizplink and Fimbo Greasemitz are at the inn, and Wharfmaster Whizzbuzz works the north pier. Zizplink's drink needs three things the port's traders sell: the chum from Gritta Chumwater, the degreaser and the old poison from Kor'gar and Krikshank, by Friz's stall.
+  tip East down the road to Powderfuse Port, the goblins' harbour. Friz Frazzlespark keeps a stall at the west end of the docks. Gray Dawnbright, Innkeeper Zizplink and Fimbo Greasemitz are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from Gritta Chumwater, the degreaser and the old poison from Kor'gar and Krikshank, by Friz's stall.
   turnin 94928                          -- Friz Frazzlespark
   accept 95288                          -- Smuggler's Paradise
   accept 95059                          -- Frazzlespark's Crate: for Demar Brant in Farholde Keep, keep it
@@ -418,13 +418,16 @@ step Powderfuse Port
   buy 271654 npc 260560                 -- Expired Poison, from Krikshank
   accept 95121                          -- Fimbo Greasemitz: A Taste of the Sea
   accept 95254                          -- The WANTED! poster by the inn: Trapclaw
-  accept 95118                          -- Wharfmaster Whizzbuzz: Saltwater Savages
-  accept 95119                          -- Unfriendly Competition
 
 step WANTED: Old Rot-Chum
   when group 95120
   tip Old Rot-Chum is an elite (level 42) on the south shore: grouping up is advised.
   accept 95120                          -- The WANTED! poster by the inn
+
+step The north pier
+  tip Find Wharfmaster Whizzbuzz on the north pier.
+  accept 95118                          -- Wharfmaster Whizzbuzz: Saltwater Savages
+  accept 95119                          -- Unfriendly Competition
 
 step The murlocs, south-west
   tip South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts Terrors From the Deep for Argo Brinewhistle at the docks.

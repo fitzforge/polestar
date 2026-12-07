@@ -96,6 +96,9 @@ step Vul'Gol Ogre Mound: kill these as you meet them
 step Defias Strongbox
   tip The Defias camp lies in the south-west of Duskwood, south of Raven Hill near the Westfall border. The strongbox stands among the tents.
   collect 5947 quest 1244 @23.9,72.1      -- Defias Docket; inside
+  accept 79363 optional                   -- Only if a Lost Defender dropped Silvia's Sword: right-click it
+  kill 909 x7 quest 79363.1 optional      -- Defias Night Blade
+  kill 910 x2 quest 79363.2 optional      -- Defias Enchanter
 
 step Abercrombie
   turnin 134
@@ -110,6 +113,8 @@ step Raven Hill Cemetery: kill these as you meet them
   kill 785 quest 323                      -- Skeletal Warder
   kill 1110 quest 323                     -- Skeletal Raider
   kill 787 quest 323                      -- Skeletal Healer
+  accept 79362 optional                   -- Only if a Lost Knight dropped Grant's Shield: right-click it
+  collect 281146 quest 79362.1 optional   -- Grant's Mace, from the skeletons
 
 step The Weathered Grave
   tip The grave stands among the skeletons at the cemetery's north-west corner, on the way to Sven. Its quest and the next are talk-only, to Sirra Von'Indi and Commander Althea in Darkshire: level 35 quests, but no fight.
@@ -127,6 +132,8 @@ step Back to Darkshire
   turnin 225 optional
   accept 227 optional
   turnin 96138 optional                   -- Sirra Von'Indi
+  turnin 79362 optional                   -- Sirra Von'Indi
+  turnin 79363 optional                   -- Sirra Von'Indi
   accept 401
   turnin 401                              -- Wait a moment, then speak with her again
   accept 252
