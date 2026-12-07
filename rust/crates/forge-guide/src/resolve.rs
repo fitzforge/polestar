@@ -3610,7 +3610,18 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 						let f = sp.get("faction");
 						f.as_str() == Some("AH") || f.as_str() == Some(if s.as_str() == Some("Alliance") { "A" } else { "H" })
 					};
-					let spots: Vec<V> = crate::farmspots::farm_spots(data, &g.get("item")).items().into_iter().filter(|sp| sides.iter().any(|s| fits(sp, s))).collect();
+					let mut spots: Vec<V> = crate::farmspots::farm_spots(data, &g.get("item")).items().into_iter().filter(|sp| sides.iter().any(|s| fits(sp, s))).collect();
+					// `gather levels a-b` (a material from mobs of those levels, cloth): only spots whose mobs
+					// are of those levels, so the arrow never takes the nearest one past them (#5525: Mageweave
+					// at 35-50 led to the Blasted Lands' Shadowsworn, 52-53, who drop Runecloth). None in the
+					// band keeps them all.
+					if !g.get("gatherMin").is_undef() && !g.get("gatherMax").is_undef() {
+						let (lo, hi) = (g.get("gatherMin").num(), g.get("gatherMax").num());
+						let band: Vec<V> = spots.iter().filter(|sp| sp.get("lvl").get("min").num() <= hi && sp.get("lvl").get("max").num() >= lo).cloned().collect();
+						if !band.is_empty() {
+							spots = band;
+						}
+					}
 					if spots.is_empty() {
 						r.err(
 							&ln,
