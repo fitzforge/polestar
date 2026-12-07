@@ -9915,7 +9915,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   left there, and any other takes the tab in place (`Engine.ReloadTab`: one
   evaluation, the tab where it was and active as it was), as Lookup's
   generated guides reopen: placed from the quest log, the first open quest
-  live. While no Free mode tab is open the quest log's
+  live. On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
+  choice (a pin, a setting): a plan measures every walk from where the player
+  is, and mid-air that is the flight path (#b41c680e: a zone change at the
+  border put a quest by the path first and kept it after landing). The plan
+  from take-off stands, and the landing (`PLAYER_CONTROL_GAINED` off the
+  taxi) plans again from the ground. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
 - **Skips.** A quest whose step the player skips (`Engine.Skip`) stays skipped
   through every plan, a zone change and a /reload, and comes last in the list,
