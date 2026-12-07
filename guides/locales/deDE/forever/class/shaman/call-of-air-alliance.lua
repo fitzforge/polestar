@@ -34,28 +34,28 @@ return {
 
 	-- Step 6: Twisted Fire Totems
 	-- plural, as words: Twisted Fire Totems = {item:274044} Twisted Fire Totem
-	["Twisted Fire Totems"] = "Verdrehtes Feuertotem",
+	["Twisted Fire Totems"] = "Verdrehte Feuertotems",
 	-- {area:338} Angor Fortress · {zone:1418} Badlands · {npc:3560} Healing Ward
 	-- plural, as words: Twisted Fire Totems = {item:274044} Twisted Fire Totem · Fire Nova Totems = {npc:5879} Fire Nova Totem
 	["Five Twisted Fire Totems. The Stonevault troggs (Skullthumpers, Bonesnappers and Shamans, level 37-41) south of {area:338} in the {zone:1418} carry them; the Shamans drop Fire Nova Totems and a {npc:3560}, the Bonesnappers run for help when hurt. Respawn about five minutes."] = "Fünf Verdrehte Feuertotems. Die Stonevault-Troggs (Skullthumpers, Bonesnappers und Shamans, Stufe 37-41) südlich von {area:338} in den {zone:1418} tragen sie; die Shamans lassen Totem der Feuernova und einen {npc:3560} fallen, die Bonesnappers rufen bei Verletzung um Hilfe. Respawn etwa fünf Minuten.",
 
 	-- Step 7: Twisted Earth Totems
 	-- plural, as words: Twisted Earth Totems = {item:274045} Twisted Earth Totem
-	["Twisted Earth Totems"] = "Verdrehtes Erdtotem",
+	["Twisted Earth Totems"] = "Verdrehte Erdtotems",
 	-- {area:75} Stonard · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Twisted Earth Totems = {item:274045} Twisted Earth Totem · The Lost Ones = {npc:256028} The Lost One
 	["Five Twisted Earth Totems. The Lost Ones (murlocs, level 34-39) north and north-east of {area:75} in the {zone:1435} carry them; most run for help when hurt."] = "Fünf Verdrehte Erdtotems. Die Verlorenen (Murlocs, Stufe 34-39) nördlich und nordöstlich von {area:75} im {zone:1435} tragen sie; die meisten rufen bei Verletzung um Hilfe.",
 
 	-- Step 8: Twisted Water Totems
 	-- plural, as words: Twisted Water Totems = {item:274046} Twisted Water Totem
-	["Twisted Water Totems"] = "Verdrehtes Wassertotem",
+	["Twisted Water Totems"] = "Verdrehte Wassertotems",
 	-- {area:496} Brackenwall Village · {zone:1445} Dustwallow Marsh
 	-- plural, as words: Twisted Water Totems = {item:274046} Twisted Water Totem
 	["Five Twisted Water Totems. The Mirefin murlocs (level 35-38) north-east of {area:496} in northern {zone:1445} carry them."] = "Fünf Verdrehte Wassertotems. Die Mirefin-Murlocs (Stufe 35-38) nordöstlich von {area:496} im Norden von {zone:1445} tragen sie.",
 
 	-- Step 9: Twisted Air Totems
 	-- plural, as words: Twisted Air Totems = {item:274047} Twisted Air Totem
-	["Twisted Air Totems"] = "Verdrehtes Lufttotem",
+	["Twisted Air Totems"] = "Verdrehte Lufttotems",
 	-- {area:2408} Shadowprey Village · {zone:1443} Desolace · {spell:9654} Jumping Lightning
 	-- plural, as words: Twisted Air Totems = {item:274047} Twisted Air Totem
 	["Five Twisted Air Totems. The Maraudine centaurs (level 36-40) north and north-east of {area:2408} in western {zone:1443} carry them; the Scouts drop one nearly every other kill. Wranglers Net and Disarm, Windchasers heal, Stormers throw {spell:9654}: pull one at a time. Respawn about five minutes."] = "Fünf Verdrehte Lufttotems. Die Maraudine-Zentauren (Stufe 36-40) nördlich und nordöstlich von {area:2408} im Westen von {zone:1443} tragen sie; die Späher lassen bei fast jedem zweiten Kill eines fallen. Zänker werfen Netz und Entwaffnen, Windhetzer heilen, Sturmruferinnen werfen {spell:9654}: Zieh einen nach dem anderen. Respawn etwa fünf Minuten.",
@@ -64,7 +64,7 @@ return {
 	["The steam pools"] = "Die Dampfbecken",
 	-- {npc:259023} Veyric Thunderhame · {item:268582} Corrupted Totems · {zone:1441} Thousand Needles · {area:489} Thalanaar · {zone:1444} Feralas · {area:484} Freewind Post · {npc:216474} Ravaging Tempest · {item:212792} Eye of the Tempest
 	-- was: ["{npc:259023} hands you the {item:268582}. {zone:1441} is far: the boat to Theramore and the road west, or fly to {area:489} on the {zone:1444} border and head east into the canyon. Place the {item:268582} at the steam pools north-west of {area:484} to call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: bring at least one or two friends. The {item:212792} drops about every other kill, and every group member can loot it."] = "{npc:259023} gibt dir {item:268582}. {zone:1441} ist weit: das Boot nach Theramore und die Straße nach Westen, oder flieg nach {area:489} an der Grenze zu {zone:1444} und geh nach Osten in die Schlucht. Stelle {item:268582} an den Dampfbecken nordwestlich von {area:484} auf, um die verderbten Elementare und dann {npc:216474} herbeizurufen; Razormane-Quilboar mischen sich in den Kampf ein, während das Ritual läuft. Eine Gruppenquest: Bring mindestens einen oder zwei Freunde mit. {item:212792} fällt etwa bei jedem zweiten Kill, und jedes Gruppenmitglied kann es plündern."
-	["{npc:259023} hands over the {item:268582}. {zone:1441} is far: the boat to Theramore and the road west, or the flight to {area:489} on the {zone:1444} border and east into the canyon. The totems at the steam pools north-west of {area:484} call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: one or two friends at least. The {item:212792} drops about every other kill, and every group member can loot it."] = "",
+	["{npc:259023} hands over the {item:268582}. {zone:1441} is far: the boat to Theramore and the road west, or the flight to {area:489} on the {zone:1444} border and east into the canyon. The totems at the steam pools north-west of {area:484} call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: one or two friends at least. The {item:212792} drops about every other kill, and every group member can loot it."] = "{npc:259023} überreicht {item:268582}. {zone:1441} ist weit: das Boot nach Theramore und die Straße nach Westen oder der Flug zu {area:489} an der Grenze zu {zone:1444} und östlich in den Canyon. Die Totems an den Dampfstellen nordwestlich von {area:484} rufen die verdorbenen Elementare und dann {npc:216474}; Razormane-Quilboar schließen sich während des Rituals an. Gruppenquest: mindestens ein oder zwei Freunde. Das {item:212792} fällt etwa nach jedem zweiten Kill, und jedes Gruppenmitglied kann es mitnehmen.",
 	-- {item:212792} Eye of the Tempest · {npc:216474} Ravaging Tempest
 	["{item:212792}, from the {npc:216474}"] = "{item:212792}, vom {npc:216474}",
 

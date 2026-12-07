@@ -14,10 +14,10 @@ return {
 
 	-- Step 2: WRIGGLE.
 	-- {npc:269452} Excitable Slime · {npc:4612} Boyle · {quest:97583} WRIGGLE.
-	["An {npc:269452}, a little critter in the canal water beside {npc:4612}, offers {quest:97583} only after many /dance emotes at it, and it takes the sludge only while it still dances."] = "",
+	["An {npc:269452}, a little critter in the canal water beside {npc:4612}, offers {quest:97583} only after many /dance emotes at it, and it takes the sludge only while it still dances."] = "Ein {npc:269452}, ein kleines Tier im Kanalwasser neben {npc:4612}, bietet {quest:97583} erst nach vielen /dance-Emotes an, und es nimmt den Schlamm nur auf, solange es noch tanzt.",
 	-- {npc:269452} Excitable Slime · {quest:97583} WRIGGLE.
-	["/dance at an {npc:269452} until it dances back and offers {quest:97583}"] = "",
-	["/dance with the slime again if it seems tired"] = "",
+	["/dance at an {npc:269452} until it dances back and offers {quest:97583}"] = "/dance bei einem {npc:269452}, bis er zurücktanzt und {quest:97583} anbietet",
+	["/dance with the slime again if it seems tired"] = "Tanz noch einmal mit /dance mit dem Schleim, wenn er müde aussieht",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Find an {npc:269452}, a little critter in the canal water beside {npc:4612}, target it and /dance at it, again and again, until it dances back and offers {quest:97583}; this takes many tries. Hand in the sludge right away. If the slime seems tired, /dance with it again before you hand in."] = "Finde einen {npc:269452}, ein kleines Tierchen im Kanalwasser neben {npc:4612}, wähle es als Ziel und tippe wieder und wieder /dance darauf, bis es zurücktanzt und {quest:97583} anbietet; das braucht viele Versuche. Gib den Schlamm sofort ab. Wirkt der Schleim müde, tanze noch einmal mit ihm, bevor du abgibst.",
