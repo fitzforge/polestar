@@ -57,7 +57,6 @@ return {
 	-- {npc:268313} Black Stallion · {area:150} Menethil Harbor
 	["{npc:268313} in {area:150}"] = "{npc:268313} in {area:150}",
 	-- {npc:268313} Black Stallion · {npc:384} Katie Hunter · {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	-- was: ["The {npc:5404} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "Das {npc:5404} gibt es nicht bei {npc:384}: {npc:1460} verkauft es in den Ställen von {area:150} in den {zone:1437} (20g im Forever-Client). Überspringe das, es sei denn, du willst genau diese Farbe."
 	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "Den {npc:268313} gibt es nicht bei {npc:384}: {npc:1460} verkauft ihn in den Ställen von {area:150} in den {zone:1437} (20g im Forever-Client). Überspringe das, es sei denn, du willst genau diese Farbe.",
 	-- {item:2411} Black Stallion Bridle · {npc:1460} Unger Statforth
 	["{item:2411}, 20g, {npc:1460}"] = "{item:2411}, 20g, {npc:1460}",

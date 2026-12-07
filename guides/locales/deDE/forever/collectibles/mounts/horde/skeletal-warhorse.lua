@@ -39,7 +39,6 @@ return {
 	["{item:18791}, 200g"] = "{item:18791}, 200g",
 	-- {npc:276793} Ochre Skeletal Warhorse
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
-	-- was: ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "Die neuen grünen, dunklen und purpurnen Skelettpferde aus Forever und {npc:265653} (Stufe 60) haben noch keine bekannte Quelle."
 	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "Die neuen grünen, dunklen und purpurnen Skelettpferde aus Forever und {npc:276793} (Stufe 60) haben noch keine bekannte Quelle.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
