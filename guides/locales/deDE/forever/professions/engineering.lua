@@ -138,7 +138,7 @@ return {
 
 	-- Step 29: Get 50 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 50 Bronze Bars"] = "",
+	["Get 50 Bronze Bars"] = "Besorge 50 Bronzebarren",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
 	["For 25 Bronze Tubes. The bars, not the ore."] = "",
 
