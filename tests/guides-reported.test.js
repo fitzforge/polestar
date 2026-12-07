@@ -15103,6 +15103,23 @@ test("creazy231's report (#1660): a player who did the 22-25 Hillsbrad guide see
 	assert.ok(arrival && !/skipped|na/.test(arrival), `529 is open on arrival: ${out.accepts['529']}`);
 });
 
+// #5241: the catch-up takes 529 at the yeti loop's return, when the first return's 529 hand-in is already behind it;
+// that step must not pull the arrow back to Tarren Mill for a hand-in of a part not done yet (the smithy comes on the
+// way to the mine). Played to the end in the addon, as a catch-up character and as one who did the 22-25 guide.
+test('#5241: Hillsbrad 30-40 plays to the end for a catch-up character, the arrow never back for an unfinished 529', { skip }, () => {
+	const pack = buildSimPack([HILLSBRAD_3040]);
+	try {
+		const g = pack.guides.find((x) => x.id === HILLSBRAD_3040.slice(0, -6));
+		for (const [who, before] of [['catch-up', ''], ['did the 22-25 guide', 'w.complete({ 527, 528, 498 })']]) {
+			const [out] = playGuide(pack, g, { race: 'Orc', faction: 'Horde', cls: 'WARRIOR', before });
+			assert.equal(out.stuck, undefined, `${who}: ${JSON.stringify(out.stuck)}`);
+			assert.ok(out.done, `${who}: reaches the end`);
+		}
+	} finally {
+		pack.dispose();
+	}
+});
+
 // Second visits (#2635, from a Discord suggestion, 16 Nov): a character who starts the route between two visits to a
 // zone never had the first visit's chain starter, so the second visit's follow-ups were hidden (Test of Endurance,
 // 1150, in the Thousand Needles harpy den). Where the starter is quick, pays near-full XP and opens work on this

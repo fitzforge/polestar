@@ -289,8 +289,10 @@ step High Executor Darthalia
   turnin 527                          -- High Executor Darthalia
   accept 528                          -- the peasants, on the yeti loop
 
+# Not for the catch-up, which carries 528 here and takes 529 at the next stop: its 529 goes in at the last one.
 step High Executor Darthalia
   when onquest 529
+  when !onquest 528
   zone Hillsbrad Foothills
   tip Back east to Tarren Mill.
   turnin 529                          -- High Executor Darthalia
