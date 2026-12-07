@@ -32,7 +32,7 @@ function mapsLua() {
 const area = (map, name, [x1, y1, x2, y2], faction) => `{ map = ${map}, x = ${(x1 + x2) / 2}, y = ${(y1 + y2) / 2}, f = "e", faction = "${faction}", lvl = { min = 1, max = 1 }, lap = 300, yield = 10, count = 12, area = "${name}", items = "2770", poly = "${x1},${y1};${x2},${y1};${x2},${y2};${x1},${y2}" }`;
 
 // A character (`who`: faction, race, class, level, where on a map's Era percent, flight masters known by name, the
-// Hearthstone's inn, spells and items) with one gathering step whose only area is `cand`: the window's minutes for it,
+// Hearthstone's inn, spells, items and the zone maps it has explored whole) with one gathering step whose only area is `cand`: the window's minutes for it,
 // the planner's trip to where Guide me leads, and the journey's legs.
 function trip(who, cand) {
 	const known = JSON.stringify(who.fps || []).replace(/^\[/, '{').replace(/\]$/, '}');
@@ -52,6 +52,7 @@ w.level = ${who.level}
 w.bindLocation = ${JSON.stringify(who.bind || '')}
 ${(who.items || []).map((i) => `w.items[${i}] = 1`).join('\n')}
 ${(who.spells || []).map((s) => `w.spells[${s}] = true`).join('\n')}
+${(who.explored || []).map((m, i) => `w.addArea(${m}, 0, 0, 100, 100, ${9900 + i}); w.explore(${9900 + i})`).join('\n')}
 w.moveTo(${who.at.join(', ')})`,
 		addons: ['Polestar', { name: 'Polestar_Guides', files: ['MapFrames.lua'] }],
 		saved: { Polestar: 'PolestarDB = { schema = 1, settings = { nav = { navRouting = false } } }' },
@@ -115,8 +116,10 @@ test('boat: an Alliance character in Auberdine with a Wetlands area goes by the 
 	assert.ok(kinds(out).includes('boat'), `the journey takes the boat: ${JSON.stringify(out.legs)}`);
 });
 
+// The flight stops at the Crossroads or Camp Taurajo, flight paths Polestar doesn't know this character has: it may
+// have them only where it has been (Travel.TaxiExplored), here the whole Barrens.
 test('flight: from Freewind Post to an area by Ratchet the journey flies; its minutes are that flight, not the straight line', { skip }, () => {
-	const out = trip({ faction: 'Horde', race: 'Orc', level: 30, at: [1441, 45.6, 50.6], fps: ['Freewind Post, Thousand Needles', 'Ratchet, The Barrens'] },
+	const out = trip({ faction: 'Horde', race: 'Orc', level: 30, at: [1441, 45.6, 50.6], fps: ['Freewind Post, Thousand Needles', 'Ratchet, The Barrens'], explored: [1413] },
 		area(1413, 'The Merchant Coast', [60, 36, 64, 42], 'H'));
 	samePlannerTrip(out, 'flight');
 	assert.ok(kinds(out).includes('fly'), `the journey flies: ${JSON.stringify(out.legs)}`);

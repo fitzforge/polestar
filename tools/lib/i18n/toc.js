@@ -208,6 +208,21 @@ const TEXT = {
 			zhTW: 'Polestar 的一部分：飛行途中可玩的遊戲。點擊「開始遊戲」時載入。',
 		},
 	},
+	// Polestar Diagnostics (a maintainer's addon): in the repository only, never in a release.
+	Polestar_Diagnostics: {
+		title: { deDE: 'Polestar: Diagnose', esES: 'Polestar: diagnóstico', esMX: 'Polestar: diagnóstico', frFR: 'Polestar : diagnostic', koKR: 'Polestar 진단', ptBR: 'Polestar: diagnóstico', ruRU: 'Polestar: диагностика', zhCN: 'Polestar 诊断', zhTW: 'Polestar 診斷' },
+		notes: {
+			deDE: 'Zeichnet während einer Spielsitzung Bildzeiten, CPU und Speicher jedes Addons, Garbage Collection und Spielereignisse auf, um die Ursache von Rucklern zu finden. /psdiag',
+			esES: 'Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag',
+			esMX: 'Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag',
+			frFR: 'Enregistre pendant une session de jeu la durée des images, le processeur et la mémoire de chaque addon, le ramasse-miettes et les événements du jeu, pour trouver la cause des saccades. /psdiag',
+			koKR: '플레이 세션 동안 프레임 시간, 애드온별 CPU와 메모리, 가비지 컬렉션, 게임 이벤트를 기록해 끊김의 원인을 찾습니다. /psdiag',
+			ptBR: 'Grava durante uma sessão de jogo os tempos de quadro, a CPU e a memória de cada addon, a coleta de lixo e os eventos do jogo, para achar a causa dos travamentos. /psdiag',
+			ruRU: 'Записывает за игровую сессию время кадров, процессор и память каждого аддона, сборку мусора и игровые события, чтобы найти причину подтормаживаний. /psdiag',
+			zhCN: '在一次游戏过程中记录帧时间、每个插件的 CPU 和内存、垃圾回收和游戏事件，用于找出卡顿的原因。/psdiag',
+			zhTW: '在一次遊戲過程中記錄影格時間、每個插件的 CPU 與記憶體、垃圾回收和遊戲事件，用於找出卡頓的原因。/psdiag',
+		},
+	},
 	// The Skin API's example (docs/SKINS-API.md): in the repository only, never in a release.
 	Polestar_Skin_Example: {
 		title: { deDE: 'Polestar: Design-Beispiel', esES: 'Polestar: tema de ejemplo', esMX: 'Polestar: tema de ejemplo', frFR: "Polestar : habillage d'exemple", koKR: 'Polestar 스킨 예제', ptBR: 'Polestar: tema de exemplo', ruRU: 'Polestar: пример оформления', zhCN: 'Polestar 皮肤示例', zhTW: 'Polestar 皮膚範例' },

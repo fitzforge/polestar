@@ -133,6 +133,33 @@ fn target_list_the_button_keeps_its_order_on_every_click() {
 	assert_eq!(out[1], "Kobold Vermin");
 }
 
+// #3824 (Shuurajou): seven droppers, and the key's macro held only the first three, so a
+// Hatefury Shadowstalker beside them was never tried. A close name goes first in the button's macro.
+#[test]
+fn target_list_the_button_s_macro_tries_a_close_mob_past_what_it_holds_first() {
+	let out = run(r#"
+		local names = { "Hatefury Rogue", "Hatefury Felsworn", "Hatefury Betrayer", "Hatefury Hellcaller",
+			"Hatefury Trickster", "Hatefury Shadowstalker", "Prince Kellen" }
+		local goals = {}
+		for i, n in ipairs(names) do goals[i] = { t = "kill", target = n, npc = 100 + i } end
+		set("targetRows", 8)
+		q.step(goals)
+		local function first() return macro():match("^[^\n]+\n/targetexact ([^\n]+)") end
+		emit({ first(), macro():find("Shadowstalker", 1, true) ~= nil })
+		q.units.nameplate2 = { name = "Hatefury Shadowstalker" }
+		stub.fire("NAME_PLATE_UNIT_ADDED", "nameplate2")
+		stub.runTimers()
+		emit(first())
+		q.units.nameplate2 = nil
+		stub.fire("NAME_PLATE_UNIT_REMOVED", "nameplate2")
+		stub.runTimers()
+		emit(first())
+	"#);
+	assert_eq!(out[0], json!(["Hatefury Rogue", false]), "a macro holds only some of seven names");
+	assert_eq!(out[1], "Hatefury Shadowstalker", "the close one is tried first");
+	assert_eq!(out[2], "Hatefury Rogue", "back to the list's order once none is close");
+}
+
 #[test]
 fn target_list_a_row_click_with_a_new_mark_each_press_moves_the_mark_on_every_macro() {
 	let out = run(r#"
@@ -303,6 +330,56 @@ fn target_list_faces_are_models_by_id_over_a_crosshair_that_turns_green_while_on
 	assert_eq!(out[2], json!([[6, "green"], [257, "red"], [80, "red"]]));
 	assert_eq!(out[3], json!([6, "red"]));
 	assert_eq!(out[4], json!([80, "red"]));
+}
+
+// Players walking by in a town (their nameplates come and go, their names are read) paint no faces: the rows show
+// mobs only. A unit's health is heard only while a row has a close one (before: every player's, guard's and pet's
+// health change in town ran the handler).
+#[test]
+fn target_list_players_walking_by_paint_nothing_and_health_is_heard_only_while_a_mob_is_close() {
+	let out = run_with(
+		r#"
+		local scans = 0
+		local exists = UnitExists
+		UnitExists = function(unit)
+			if unit == "nameplate40" then scans = scans + 1 end
+			return exists(unit)
+		end
+		local function hears()
+			for _, f in ipairs(stub.frames) do
+				if f.events and f.events.UNIT_HEALTH then return true end
+			end
+			return false
+		end
+		kobolds()
+		stub.runTimers()
+		local before = scans
+		for i = 1, 30 do
+			local token = "nameplate" .. (i % 20 + 1)
+			q.units[token] = { name = "Player" .. i, player = true }
+			stub.fire("NAME_PLATE_UNIT_ADDED", token)
+			stub.fire("UNIT_NAME_UPDATE", token)
+			stub.runTimers()
+			stub.fire("NAME_PLATE_UNIT_REMOVED", token)
+			q.units[token] = nil
+			stub.runTimers()
+		end
+		emit({ scans = scans - before, hears = hears(), faces = faces() })
+		-- A Kobold Worker comes close: its health is heard. It dies: its health says so, and none is heard.
+		q.units.nameplate3 = { name = "Kobold Worker" }
+		stub.fire("NAME_PLATE_UNIT_ADDED", "nameplate3")
+		stub.runTimers()
+		emit({ hears = hears(), faces = faces() })
+		q.units.nameplate3.dead = true
+		stub.fire("UNIT_HEALTH", "nameplate3")
+		stub.runTimers()
+		emit({ hears = hears(), faces = faces() })
+	"#,
+		MODELS,
+	);
+	assert_eq!(out[0], json!({ "scans": 0, "hears": false, "faces": [[6, "red"], [257, "red"], [80, "red"]] }), "players walking by");
+	assert_eq!(out[1], json!({ "hears": true, "faces": [[6, "red"], [257, "green"], [80, "red"]] }), "a mob close");
+	assert_eq!(out[2], json!({ "hears": false, "faces": [[6, "red"], [257, "red"], [80, "red"]] }), "the mob dead");
 }
 
 #[test]

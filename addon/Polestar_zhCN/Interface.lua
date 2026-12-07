@@ -338,7 +338,6 @@
 --   A smarter arrow
 --   Walks that follow your own trail, boats and lifts it understands, flights it remembers, enemy towns it goes round.
 --   Guides named for their zones
---   Titles name the zones you quest in, in walking order. Camping 101 is in for every start-zone profession.
 --   Escorts are your choice
 --   Do it or Skip it, with how long other players' runs take and how often they fail.
 --   Windows your way
@@ -385,7 +384,6 @@
 -- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
 --   %d quests for your level, %d of them here.
 --   %d quests for your level, all here.
---   1 quest for your level: %s gives it.
 --   About %s XP a minute
 --   Bring back left-out quests (%d)
 --   Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off.
@@ -986,6 +984,7 @@ L["For %s, later on your route."] = "用于路线后面的 %s。"
 L["kill %s as you meet them"] = "遇到 %s 时顺手击杀"
 L["Escort, about %d min"] = "护送，约 %d 分钟"
 L["Escort"] = "护送"
+L["Escort %s"] = "护送%s"
 L["%s; 1 in %d runs fails"] = "%s；每 %d 次有 1 次失败"
 L["%s. Optional: the route doesn't need it."] = "%s。可选：路线不需要它。"
 L["Kept for %s"] = "留给 %s"
@@ -1015,6 +1014,7 @@ L["South %s"] = "%s南部"
 L["Southwest %s"] = "%s西南部"
 L["West %s"] = "%s西部"
 L["Northwest %s"] = "%s西北部"
+L["Back into"] = "返回"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "选择一个奖励以完成交还。"
@@ -1149,6 +1149,10 @@ L["Polestar is paused: the arrow follows the guide again once you leave the dung
 L["Fish here until %d"] = "在此钓鱼直到%d"
 L["Fish here"] = "在此钓鱼"
 L["Search here"] = "在此搜索"
+L["Stay with her"] = "跟紧她"
+L["Stay with him"] = "跟紧他"
+L["Stay close"] = "跟紧"
+L["%s to go"] = "还有 %s"
 L["Arrived"] = "已到达"
 L["Click the arrow for the next spot"] = "点击箭头前往下一地点"
 L["Unknown zone"] = "未知地区"
@@ -1555,6 +1559,7 @@ L["Party sync is on: you and your party see each other's quest progress. Turn it
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "每次登录最多发送 10 条隐藏的插件密语，对象是你在主城、战斗和地下城之外选中或鼠标指向的同阵营玩家，并回复他们发来的询问：只包含版本号，以便 Polestar 在有新版本时告诉你。关闭：不发送也不回复。"
 L["You asked a moment ago: wait 1 second."] = "你刚刚已询问过：请等待 1 秒。"
 L["With %s"] = "与 %s 一起"
+-- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "大幅提升"
@@ -1719,10 +1724,10 @@ L["Deeprun Tram to %s"] = "矿道地铁前往%s"
 L["Flight master, known"] = "飞行管理员，已知"
 L["Flight master, not discovered"] = "飞行管理员，未发现"
 L["Neutral"] = "中立"
-L["Flights from here"] = "从此处出发的航班"
+L["Flights from here"] = "可飞往"
 L["(not discovered)"] = "（未发现）"
 L["From %s"] = "来自%s"
-L["Ride"] = "乘坐时长"
+L["Ride"] = "用时"
 L["Departs about every"] = "班次间隔约"
 L["Inn"] = "旅店"
 L["Your Hearthstone is bound here"] = "你的炉石绑定在此处"
@@ -1995,9 +2000,7 @@ L["Button look"] = "按钮外观"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "这些按钮的大小、间距、布局、底板、文字、不透明度和发光，可在“按钮”页面中设置并实时预览。"
 L["Targeting"] = "选取目标"
 L["Rewards, buttons and tracker"] = "奖励、按钮和追踪器"
-L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "当路线的下一段是炉石、传送或传送门时，箭头下方出现一个按钮来施放它。右键点击箭头可跳过这一段。动作按钮中的炉石有自己的开关：关闭这个不会关闭那个。"
 L["Hearthstone in the button set"] = "动作按钮中的炉石"
-L["Travel button under the arrow"] = "箭头下方的旅行按钮"
 L["Game"] = "游戏"
 L["Game options"] = "游戏选项"
 L["Increase game image quality"] = "提高游戏画质"
@@ -2028,7 +2031,11 @@ L["Equip a spare bag first"] = "先装备备用背包"
 L["When your bags are nearly full and a bag sits in them while a bag slot is empty, the bag button and the guide window offer to put it on before any junk. Nothing happens until you press."] = "背包快满时，如果还有空的背包栏位，且背包里有备用背包，背包按钮和指南窗口会优先提示装备备用背包。按下按钮才会装备。"
 L["Step errands"] = "步骤杂务"
 L["Level pace"] = "升级节奏"
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
+-- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+-- L["Travel button on the arrow"] = ""
+-- L["Hide the buttons with the guide"] = ""
+-- L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "仅限联盟"
@@ -2101,6 +2108,7 @@ L["/pole mount: how to get it"] = "/pole mount：获取方法"
 L["No mount found on your target or mouseover."] = "目标或鼠标指向的单位没有坐骑。"
 L["Look up your target's mount"] = "查询目标的坐骑"
 L["Search guides, items, mounts, NPCs and quests"] = "搜索指南、物品、坐骑、NPC和任务"
+-- L["Ctrl+Alt-click: guide me"] = ""
 
 -- Lookup/Options.lua
 L["Discovery"] = "发现"
@@ -2108,10 +2116,12 @@ L["How to get anything"] = "万物获取方法"
 L["Search every item, mount, pet, NPC and quest, and see where it comes from (/pole lookup)."] = "搜索任意物品、坐骑、宠物、NPC和任务，查看其来源（/pole lookup）。"
 L["Sources on item tooltips"] = "物品提示显示来源"
 L["The best one or two places to get an item, ranked for this character."] = "获取物品的最佳一两处来源，按当前角色排序。"
-L["Alt-click an item for a guide"] = "Alt+点击物品获取指南"
-L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt+点击物品链接、背包物品或拾取物品，打开获取它的指南。"
 L["Spot other players' mounts"] = "识别其他玩家的坐骑"
 L["Name the mount of a player you target or point at, and where it comes from (/pole mount)."] = "显示你选中或指向的玩家的坐骑名称及来源（/pole mount）。"
+-- L["Click an item for a guide"] = ""
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it. You can require Ctrl as well below."] = ""
+-- L["Require Ctrl+Alt-click"] = ""
+-- L["Use Ctrl+Alt-click for Lookup instead of Alt-click. This replaces Ctrl+Alt-click item marking; the marking keys still work."] = ""
 
 -- Dungeons/Dungeons.lua
 L["Dungeon quests, bosses and entrances"] = "地下城任务、首领和入口"
@@ -2161,8 +2171,8 @@ L["None of this dungeon's quests is in your log."] = "任务日志中没有此�
 L["Not finished yet: %s."] = "尚未完成：%s。"
 L["Turned in inside the dungeon: %s."] = "在地下城内交还：%s。"
 L["Where it is turned in is not known: %s."] = "交还地点未知：%s。"
--- L["Next run: %s in %s."] = ""
--- L["Hand it in to %s."] = ""
+L["Next run: %s in %s."] = "下次进本：%s（%s）。"
+L["Hand it in to %s."] = "把任务交给%s。"
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "%s在%s内掉落。"
@@ -2235,6 +2245,7 @@ L["Mage"] = "法师"
 L["Warlock"] = "术士"
 L["Druid"] = "德鲁伊"
 L["Escort: if the NPC is not there, wait for it to respawn"] = "护送：如果 NPC 不在，请等待其重生"
+L["If %s isn't there, wait for the respawn"] = "如果 %s 不在，请等待其重生"
 L["Need a group? Press %s for the group finder."] = "需要队伍？按 %s 打开寻求组队。"
 L["Need a group? Open the group finder."] = "需要队伍？打开寻求组队。"
 L["%s XP to go"] = "还差 %s XP"
@@ -2281,7 +2292,8 @@ L["A long farm: most of it drops as you level"] = "耗时很长：大部分会�
 L["or the Auction House"] = "或拍卖行"
 L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "可选：在拍卖行购买（/polestar ah）"
--- L["%s, outside the instance"] = ""
+L["%s, outside the instance"] = "%s（副本外）"
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Left out: %s"] = "此处略过：%s"
@@ -2561,8 +2573,9 @@ L["Pick up quests and Free mode leads you to them."] = "接取任务，自由模
 L["Quests picked up"] = "任务已接取"
 L["After the run: hand them in and take the follow-ups."] = "副本结束后：交还任务并接取后续任务。"
 L["the same, until %d"] = "同上，直到%d"
--- L["%s · %d of %d"] = ""
+L["%s · %d of %d"] = "%s · %d/%d"
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "你在%s"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"
@@ -2683,7 +2696,6 @@ L["Load it anyway? They stay in your log, and the guide lists who takes each in.
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "此地区为 Forever 新增。其指南为实验性，仍在完善中：感谢你的试用。"
 L["This zone is new in Forever."] = "此地区为 Forever 新增。"
 L["Suggested"] = "推荐"
-L["The guides window only. Click to pick a size; right-click to reset."] = "仅限指南窗口。点击选择大小；右键点击重置。"
 L["Quests in"] = "任务地区"
 L["Passes through"] = "途经"
 L["Tools"] = "工具"
@@ -2835,6 +2847,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "%d 个�
 L["Levels %s"] = "等级 %s"
 L["1 dungeon"] = "1 个地下城"
 L["%d dungeons"] = "%d 个地下城"
+L["Dungeons: %s."] = "地下城：%s。"
 L["Level not known"] = "等级未知"
 L["No dungeon by that name"] = "没有此名称的地下城"
 L["Nothing here yet"] = "这里暂无内容"
@@ -3453,6 +3466,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "你需要离其刷新区域中心多近，推荐才会出现。稍微走远一点后它会再次消失。"
 L["Flight paths you pass"] = "途经的飞行路线"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "也包括附近你尚未学会其飞行路线的友方飞行管理员。学会后，指南中之后对应的步骤也会一并完成。"
+L["Flight paths: how far out of your way"] = "飞行路线：可偏离路线多远"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "前往你尚未学会其飞行路线的飞行管理员允许额外步行的秒数（前往再回到路线上）。你所在城镇中的总会显示；设为 0 则只显示这些。"
 L["Detour captions"] = "绕行说明"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "在行程中的步行路段下方，说明它何时绕开敌对阵营的城镇：“绕开南海镇”。只是提示：路线和箭头保持不变。"
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "当前指南中，从最近一次任务进度起的手动勾选和跳过。"
@@ -3553,6 +3568,10 @@ L["Routes may start with a Teleport spell you know when it is faster: a mage's c
 L["Say when I've outlevelled a guide"] = "我的等级超过指南时提醒"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "当你的等级超过指南的等级时，在指南窗口显示提醒，每个指南每次登录一次，并附上适合你等级的指南。关闭：不提醒；指南保持不变。"
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "对于没有传送符文的法师，当购买并传送比路线更快时，也显示附近出售符文的商人。"
+-- L["A pause outside a dungeon lasts"] = ""
+-- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
+-- L["Until I resume it"] = ""
+-- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "团队通知"
@@ -3590,6 +3609,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "战斗中卡片无法选中目标。请使用稀有怪按钮。"
 L["Wave"] = "挥手"
 L["Click Target again to target the rare, or use the rare button."] = "再次点击“目标”以选中稀有怪，或使用稀有怪按钮。"
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1分钟"
@@ -4440,7 +4460,6 @@ L["Lists the quests in your log the route doesn't need: those it never hands in,
 L["Where it is turned in is not known"] = "交还地点未知"
 L["Finished quests you're still carrying"] = "仍未交还的已完成任务"
 L["The route hands in every finished quest in your log."] = "路线会交还日志中所有已完成的任务。"
-L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "已完成，但后续路线不会交还：这里列出每个任务交给谁。“指引我”会带你去，从最近的开始。灰色任务几乎不再给予经验：如果不会路过，就放弃它。"
 L["Finished quests you're still carrying (%d)"] = "仍未交还的已完成任务（%d）"
 L["Hand in your finished quests"] = "交还已完成的任务"
 L["Handed in in %s"] = "在%s中交还"
@@ -4451,8 +4470,6 @@ L["Every quest in your log is part of your route."] = "任务日志中的所有�
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "路线中没有任何指南会接取、完成或交还这些任务。保留你想要的；“放弃”会先在游戏自身的窗口中确认。"
 L["Finished: no guide of your route hands it in"] = "已完成：路线中没有指南会交还它"
 L["Not in any guide of your route"] = "不在你路线中的任何指南里"
-L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "“指引我”会为任务日志中所有已完成的任务打开路线顺序，包括留给之后指南的任务。"
-L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "任务日志中每个已完成的任务，包括你路线上的任务。“指引我”会估算路线顺序；位置未知的任务仍留在列表中供手动交还。灰色任务几乎不再给经验。"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "新技能"
@@ -4504,6 +4521,10 @@ L["1 step left in %s"] = "%s 还剩 1 个步骤"
 L["Do or skip what's left, and you choose where to go next."] = "完成或跳过剩下的内容，然后由你选择下一步去哪。"
 L["Do or skip what's left, and the next guide follows."] = "完成或跳过剩下的内容，然后进入下一个指南。"
 L["Do or skip what's left, and the guide ends."] = "完成或跳过剩下的内容，然后指南结束。"
+-- L["Level %s: right on time"] = ""
+-- L["1 level ahead"] = ""
+-- L["%s levels ahead"] = ""
+-- L["%s levels behind: the next guide's quests will be harder"] = ""
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "点击选中并标记 %s（战斗外）。"
@@ -4558,6 +4579,14 @@ L["Level %d · Dungeon"] = "%d级 · 地下城"
 L["Or run %s (%s) with a group: 1 quest to pick up first."] = "或组队去%s（%s）：先接 1 个任务。"
 L["Or run %s (%s) with a group: %d quests to pick up first."] = "或组队去%s（%s）：先接 %d 个任务。"
 L["Or run %s (%s) with a group for a faster climb."] = "或组队去%s（%s），升级更快。"
+L["Run %s (%s) with a group: 1 quest, %s toward level %d."] = "组队去%s（%s）：1 个任务，%s，朝 %d 级。"
+L["Run %s (%s) with a group: %d quests, %s toward level %d."] = "组队去%s（%s）：%d 个任务，%s，朝 %d 级。"
+L["Run %s (%s) with a group: 1 quest to pick up first."] = "组队去%s（%s）：先接 1 个任务。"
+L["Run %s (%s) with a group: %d quests to pick up first."] = "组队去%s（%s）：先接 %d 个任务。"
+L["Run %s (%s) with a group for a faster climb to level %d."] = "组队去%s（%s），更快升到 %d 级。"
+L["grind %s at your pace"] = "按你的速度刷怪 %s"
+L["Skip this grind? The next quests are level %d, you are %d."] = "跳过这次刷怪？接下来的任务是 %d 级，你是 %d 级。"
+L["Skip again within %d seconds to skip it."] = "在 %d 秒内再跳过一次即可跳过。"
 
 -- UI/WhileHere.lua
 L["While you're here"] = "顺便完成"
@@ -4634,7 +4663,7 @@ L["Caves, cities, flights and more. Found something off? Type %s."] = "洞穴、
 L["A smarter arrow"] = "更聪明的箭头"
 L["Walks that follow your own trail, boats and lifts it understands, flights it remembers, enemy towns it goes round."] = "路线会沿着你自己走过的路；能识别船只和电梯，记得你的飞行路线，并绕开敌方城镇。"
 L["Guides named for their zones"] = "按地区命名的指南"
-L["Titles name the zones you quest in, in walking order. Camping 101 is in for every start-zone profession."] = "标题写出你做任务的地区，按行进顺序排列。每个起始地区的所有专业都有 Camping 101。"
+L["Titles name the zones you quest in, in walking order. Camping 101 is in for every start-zone profession."] = "标题按行进顺序写出你做任务的地区。每个起始地区的每个专业都有露营 101。"
 L["Escorts are your choice"] = "护送任务由你决定"
 L["Do it or Skip it, with how long other players' runs take and how often they fail."] = "做或跳过，并显示其他玩家完成所需的时间和失败的频率。"
 L["Windows your way"] = "随你心意的窗口"
@@ -5050,8 +5079,8 @@ L["Bigger buttons with bigger names and key bindings."] = "更大的按钮，名
 L["The buttons side by side, their names below them."] = "按钮并排排列，名称在下方。"
 L["Quiet"] = "安静"
 L["Half seen out of combat, no glow and no background plate."] = "非战斗时半透明，不发光，没有背景底板。"
-L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "任务物品、炉石、目标和稀有怪按钮，箭头下方的旅行按钮，浮动按钮和小地图按钮。"
 L["The floating button's size. The switch beside it shows it: a small Polestar button you can put anywhere on the screen. Click to hide or show Polestar, right-click for a menu, drag to move it."] = "浮动按钮的大小。旁边的开关可显示它：一个可以放在屏幕任意位置的小 Polestar 按钮。点击可隐藏或显示 Polestar，右键点击打开菜单，拖动可移动。"
+-- L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = ""
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "已导入为 %s，正在使用。"
@@ -5705,7 +5734,6 @@ L["Open the guide window to resume."] = "打开指南窗口以恢复。"
 L["Type /polestar resume, or open the guide window."] = "输入 /polestar resume，或打开指南窗口。"
 L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."] = "Polestar 已暂停：箭头和指南窗口会让位。你活着离开地下城后，它会自动恢复。"
 L["Polestar is paused"] = "Polestar 已暂停"
-L["Paused for two hours without a dungeon: Polestar resumed."] = "已暂停两小时且未进入地下城：Polestar 已恢复。"
 L["Polestar resumed: the guide window is back."] = "Polestar 已恢复：指南窗口已重新显示。"
 L["Polestar resumed."] = "Polestar 已恢复。"
 L["Polestar resumed: you are back out of the dungeon."] = "Polestar 已恢复：你已离开地下城。"
@@ -5715,6 +5743,11 @@ L["Polestar is already paused."] = "Polestar 已处于暂停状态。"
 L["Usage: /polestar pause [on | off]"] = "用法：/polestar pause [on | off]"
 L["Pause the guide: the arrow and the guide window step aside, and it resumes by itself when you leave the dungeon alive (on, off)"] = "暂停指南：箭头和指南窗口会让位，你活着离开地下城后会自动恢复（on, off）"
 L["Resume a paused guide"] = "恢复已暂停的指南"
+-- L["1 hour"] = ""
+-- L["2 hours"] = ""
+-- L["4 hours"] = ""
+-- L["8 hours"] = ""
+-- L["Paused for %s without a dungeon: Polestar resumed."] = ""
 
 -- UI/StepList.lua
 L["Skipped for you"] = "已为你跳过"
@@ -5769,6 +5802,9 @@ L["Partial estimate for remaining quest items: %s"] = "剩余任务物品的部�
 L["Estimated total for remaining quest items: %s"] = "剩余任务物品的估计总价：%s"
 L["Auction House busy, try again"] = "拍卖行繁忙，请重试"
 L["Wait…"] = "请稍候…"
+-- L["Materials: about %s"] = ""
+-- L["Materials: about %s for %d of %d (others not priced yet)"] = ""
+-- L["Shopping list (%d)"] = ""
 
 -- UI/Materials.lua
 L["Open %s"] = "打开%s"
@@ -6040,7 +6076,7 @@ L["The hand-in guide could not load. Check that the Polestar_Codex addon is inst
 
 -- Free.lua
 L["Low drop rate: %s"] = "掉落率低：%s"
-L["1 quest for your level: %s gives it."] = "适合你等级的任务 1 个：由%s发布。"
+L["1 quest for your level: %s gives it."] = "适合你等级的任务有 1 个：是 %s 给的。"
 L["%d quests for your level, all here."] = "适合你等级的任务有 %d 个，全都在这里。"
 L["%d quests for your level, %d of them here."] = "适合你等级的任务有 %d 个，其中 %d 个在这里。"
 L["Quests for your level"] = "适合你等级的任务"
@@ -6105,8 +6141,6 @@ L["Your own quests, planned for you."] = "为你规划的你自己的任务。"
 -- Layouts/Atlas/Atlas.lua
 L["Get ahead, if possible"] = "可提前完成"
 L["Still open from steps you have passed"] = "往期未完成"
-L["1 quest off-guide"] = "1 个指南外任务"
-L["%d quests off-guide"] = "%d 个指南外任务"
 L["View"] = "查看"
 L["Training due"] = "职业训练"
 L["New spells at your class trainer"] = "职业训练师处有新法术可学"
@@ -6142,13 +6176,13 @@ L["Level %d: come back at %d"] = "等级 %d：%d 级再来"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "为你仍需要的钥匙或任务链准入提供的指引，终点是入口。"
 L["Review"] = "查看"
 L["Left out: you skipped them"] = "已略过：你跳过了它们"
--- L["This chain continues in another run"] = ""
--- L["Pick it up for my next run"] = ""
--- L["Take it from %s now."] = ""
--- L["Take it here now."] = ""
--- L["I'm done with this chain"] = ""
--- L["I'm done with this dungeon"] = ""
--- L["You can bring it back in the pick-up guide."] = ""
+L["This chain continues in another run"] = "这条任务链需要下次进本继续"
+L["Pick it up for my next run"] = "接下任务，下次进本做"
+L["Take it from %s now."] = "现在找%s接取。"
+L["Take it here now."] = "现在就地接取。"
+L["I'm done with this chain"] = "不再提示这条任务链"
+L["I'm done with this dungeon"] = "不再提示这个地下城"
+L["You can bring it back in the pick-up guide."] = "可在任务接取指南里恢复显示。"
 
 -- UI/DungeonTracker.lua
 L["All %d quests ready to turn in: hand them in after the run"] = "全部 %d 个任务可交还：打完后交还"
@@ -6234,7 +6268,7 @@ L["None in your bags"] = "背包里没有"
 L["Your item button and step key disenchant the first one."] = "点击物品按钮或按步骤快捷键，可分解第一件。"
 L["Guide me leads the arrow to the nearest auctioneer."] = "点击「指引我」，箭头会指向最近的拍卖师。"
 L["Click to skip the step."] = "点击跳过此步骤"
--- L["Next \194\183 click its icon on your screen"] = ""
+L["Next \194\183 click its icon on your screen"] = "下一件 · 点击屏幕上的物品图标"
 L["%s, level %d-%d"] = "%s，%d-%d级"
 L["%s, level %d"] = "%s，%d级"
 L["%d beasts, level %d-%d"] = "%d只野兽，%d-%d级"
@@ -6262,6 +6296,7 @@ L["from level %d"] = "%d级起"
 L["Click to pick it"] = "点击选择"
 L["Off in Settings"] = "已在设置中关闭"
 L["Show this guide's node spawns"] = "显示此指南的刷新点"
+-- L["Open the shopping list"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
@@ -6291,10 +6326,13 @@ L["Beast"] = "野兽"
 L["%s spawns on your map"] = "%s刷新点显示在地图上"
 
 -- Core/KindDungeon.lua
--- L["+%s, about %s XP"] = ""
+L["+%s, about %s XP"] = "+%s，约 %s 经验"
 -- L["+%s"] = ""
--- L["Run %d of %d: %s is done inside %s."] = ""
--- L["%s is done inside %s."] = ""
+L["Run %d of %d: %s is done inside %s."] = "第 %d/%d 趟：%s在%s内完成。"
+L["%s is done inside %s."] = "%s在%s内完成。"
+
+-- UI/RowItems.lua
+-- L["Click to use it."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -6580,6 +6618,8 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["Max height"] = "最大高度"
 -- L["%s: on this step"] = "%s：在此步骤"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "把你自己的任务当作指南，在单独的标签页中：箭头指向最近的任务，然后是下一个（/polestar free）。"
+-- L["Alt-click an item for a guide"] = "Alt+点击物品获取指南"
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt+点击物品链接、背包物品或拾取物品，打开获取它的指南。"
 -- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "在战斗外点击任务目标行或 NPC 标题时，也会选中该 NPC，并使用与目标按钮相同的标记设置。这会替换你当前的目标；搜索失败时会清除目标。"
 -- L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "将他人的指南加入 Polestar 有两种方式。选择适合的一种。"
 -- L["Community addon"] = "社区插件"
@@ -6633,6 +6673,8 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["Free mode takes this quest first, whatever the order."] = "无论顺序如何，自由模式都会先做这个任务。"
 -- L["Leave out of Free mode"] = "从自由模式中排除"
 -- L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."] = "自由模式不再列出此任务。菜单中的“恢复被排除的任务”会重新列出它。"
+-- L["1 quest off-guide"] = "1 个指南外任务"
+-- L["%d quests off-guide"] = "%d 个指南外任务"
 -- L["Start Free mode"] = "开始自由模式"
 -- L["Your quests in Free mode"] = "自由模式中的任务"
 -- L["With your quest, Free mode starts with %s."] = "自由模式将从你的任务%s开始。"
@@ -6776,3 +6818,9 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["in kill order"] = "按击杀顺序"
 -- L["loot it"] = "去拾取"
 -- L["starts a quest"] = "开始任务"
+-- L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "当路线的下一段是炉石、传送或传送门时，箭头下方出现一个按钮来施放它。右键点击箭头可跳过这一段。动作按钮中的炉石有自己的开关：关闭这个不会关闭那个。"
+-- L["Travel button under the arrow"] = "箭头下方的旅行按钮"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
+-- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "任务物品、炉石、目标和稀有怪按钮，箭头下方的旅行按钮，浮动按钮和小地图按钮。"
+-- L["Paused for two hours without a dungeon: Polestar resumed."] = "已暂停两小时且未进入地下城：Polestar 已恢复。"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"

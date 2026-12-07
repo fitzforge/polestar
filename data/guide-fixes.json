@@ -23896,6 +23896,74 @@
 				{ "kind": "in-game-check", "ref": "#4583: the same pattern; see 4583-riverglades-vargas-hand-in-gate" }
 			],
 			"issue": 4583
+		},
+		{
+			"id": "darrowshire-spirits-rise-from-kills-note",
+			"faction": "Horde",
+			"at": { "quest": 5211, "goal": "objective", "objective": 1 },
+			"goalNote": "each spirit rises where a Cannibal Ghoul, Gibbering Ghoul or Diseased Flayer dies: talk to it before it fades",
+			"note": "Defenders of Darrowshire: the talk line read only Free Darrowshire Spirits: talk to them, with the three kills that leave the spirits as optional lines below it, so a player at the arrow looked for spirits standing in the world (a follow-up to #3309). The line's note says where they come from.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "Iroh Hulk (Horde Hunter 57, 0.4.3 with next at c352d8ff8): on Corin's Crossing's step the arrow left the town for 57.3,33.7, in the north-east, and said Arrived there with no spirit in sight" },
+				{ "kind": "questie", "ref": "Darrowshire Spirit (11064) has no spawn of its own: one rises where a Cannibal Ghoul (8530), Gibbering Ghoul (8531) or Diseased Flayer (8532) dies; the step's Gibbering Ghoul kill line has its spots at 53.4,56.8 and 52.2,62.1, in Corin's Crossing" }
+			],
+			"issue": 3309
+		},
+		{
+			"id": "4436-ravencrest-monument-flare-gun-gate",
+			"faction": "Alliance",
+			"at": { "quest": 3449, "goal": "turnin", "guide": "forever/alliance/50-60/01-burning-steppes" },
+			"when": "turnedin 3451",
+			"note": "#4436: Pilot Xiggs Fuselighter at Ravencrest Monument only lands to take Arcane Runes (3449) when signalled with the Standard Issue Flare Gun (10444), which Xiggs in Ironforge hands out with Signal for Pickup (3451) on the Searing Gorge guide's Ironforge stop. A player who missed that stop was sent swimming to the island and stranded. The hand-in step shows only once Signal for Pickup is handed in: gated on the quest, not on carrying the gun, so the step stays while the gun is fired on the island (the repeatable Signal for Pickup, 3483, hands out another, so the gun may be used up).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4436 (Feeshy, 0.4.3.1): sent to Ravencrest Monument to turn in Arcane Runes (3449) without the Standard Issue Flare Gun (10444)" },
+				{ "kind": "pfquest", "ref": "3451 Signal for Pickup and its repeatable 3483, both at Xiggs Fuselighter (8517) in Ironforge; 10444's only source is 8517" }
+			],
+			"issue": 4436
+		},
+		{
+			"id": "item-start-row-lonebrows-journal",
+			"faction": "Alliance",
+			"at": { "quest": 1100, "goal": "accept", "guide": "forever/alliance/30-40/03-ashenvale" },
+			"rows": { "before": ["collect 5791 @31.3,28.1"] },
+			"note": "Lonebrow's Journal (1100) starts from Henrig Lonebrow's Journal (5791), picked up from the journal lying in Darkcloud Pinnacle (object 19861). The step had only the accept, which read \"Accept\" with nothing to pick up first; with the collect right before it the row reads as the pick-up and says the journal starts the quest, then as the accept once it is in the bags.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 77 people took 1100, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-note-scrap",
+			"faction": "Horde",
+			"at": { "quest": 95884, "goal": "accept", "guide": "forever/horde/05-stonetalon-mountains" },
+			"rows": { "before": ["collect 271343"] },
+			"note": "The Offering Stone (95884) starts from the Note Scrap (271343), a drop of the Ravenclaw undead at Beren's Peril. The step had only the accept, which read \"Accept\" with nothing to loot first; with the collect right before it the row reads as the loot and says the scrap starts the quest, then as the accept once it is in the bags.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 88 people took 95884, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-oox-17-beacon-horde",
+			"faction": "Horde",
+			"at": { "quest": 351, "goal": "accept", "guide": "forever/horde/40-50/04-tanaris" },
+			"follows": { "quest": 2605, "goal": "objective", "objective": 1 },
+			"note": "Find OOX-17/TN! (351) starts from the OOX-17/TN Distress Beacon (8623), a rare drop of Tanaris's mobs that the Thistleshrub Valley step collects. The accept stood in the robot's step, where a player without the beacon read \"Accept\" with nothing to get; beside the beacon's collect it is one row (the loot, then the accept once the beacon is in the bags), and the robot's step holds only a player on the quest, as the Alliance robot steps do.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 96 people took 351, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-outhouse-key-horde",
+			"faction": "Horde",
+			"at": { "quest": 4451, "goal": "accept", "guide": "forever/horde/40-50/04-tanaris" },
+			"follows": { "quest": 3442, "goal": "objective", "objective": 1 },
+			"note": "The Key to Freedom (4451) starts from the Grimesilt Outhouse Key (11818), a rare drop of Searing Gorge's Dark Iron dwarves that the gorge's field step collects. The accept stood in the outhouse step, where a player without the key read \"Accept\" with nothing to get; beside the key's collect it is one row (the loot, then the accept once the key is in the bags), and the outhouse step holds only a player on the quest, as the Alliance Searing Gorge guide does.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 74 people took 4451, none at an NPC's window" }
+			],
+			"pr": 4951
 		}
 	]
 }

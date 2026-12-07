@@ -242,6 +242,7 @@ local function clearData()
 	Travel.places = {}
 	pathZone, zoneVersion = {}, zoneVersion + 1
 	Travel.zoneOfPoint, Travel.dockChain = {}, {}
+	Travel.exploredTaxi = {}
 end
 
 -- replace: drop what was registered before (tests and tools use it).
@@ -933,15 +934,25 @@ local function planBody(p, S)
 	-- (its flights go only to known ones): Ironforge's beside a player who has Menethil Harbor (#1174). Its flight
 	-- leg reads "Learn the flight path at X, then fly to Y".
 	-- maybeV[v]: one the player may have though Polestar doesn't know it (p.maybe: on a continent no flight map
-	-- has opened on yet, p.seen, #1795), on the start's or the target's continent: flown to and from like a known
-	-- one, each landing there costing more (MAYBE, below), never forbidden; the first flight map there settles it.
-	local taxiV, learnV, maybeV = {}, {}, {}
+	-- has opened on yet, p.seen, #1795, in a place the character has been), on the start's or the target's
+	-- continent: flown to and from like a known one, each landing there costing more (MAYBE, below), never
+	-- forbidden; the first flight map there settles it. One where the character has never been is a learnV one.
+	-- passV[v]: a known flight master skipped or left behind for this target (p.skip), the start not back at it:
+	-- never walked to, flown from or landed at, but a flight may pass over it on its way on. Left out of the plans
+	-- whole, it took every flight beyond it too: Gadgetzan flown away from with Muigin the target, the route from
+	-- Talrendis Point flew to Thalanaar and rode through Tanaris into Un'Goro Crater (#4413), where the flight to
+	-- Marshal's Refuge, by Theramore and Gadgetzan, lands beside him.
+	local taxiV, learnV, maybeV, passV = {}, {}, {}, {}
 	local skip, maybe, seen, level = p.skip, p.maybe, p.seen, p.level
 	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
 		if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
 			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
 			and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
-			-- skipped, or left behind, the start not back at it and the target not by it: never flown from or through
+			-- skipped, or left behind, the start not back at it and the target not by it: flown over only
+			if known[node.id] and allowed(node.faction, faction, node.class) then
+				local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
+				taxiV[node.id], passV[v] = v, true
+			end
 		elseif not allowed(node.faction, faction, node.class) then
 			-- the other faction's, or another class's
 		elseif known[node.id] or node.class then
@@ -956,7 +967,7 @@ local function planBody(p, S)
 		end
 	end
 	local boarding = p.liveTaxi and not walkOnly and not p.noFlights and Travel.BoardingAt(p.c, p.wx, p.wy, p.z, faction)
-	if boarding and not taxiV[boarding.node.id] then boarding = nil end
+	if boarding and not (taxiV[boarding.node.id] and not passV[taxiV[boarding.node.id]]) then boarding = nil end
 	local rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = {}, {}, {}, {}, {}, {}
 	for _, t in ipairs(walkOnly and {} or transports) do
 		if allowed(t.faction, faction) and not (skip and skip.transports[t]) then
@@ -1186,7 +1197,7 @@ local function planBody(p, S)
 		for v = 1, keys do
 			-- A place only portals reach has no floor on the walking maps: its walks are drawn straight, never measured.
 			-- The start is measured inside a chain too: its measured walk to the target is offered beside the chain.
-			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not Travel.places[vzone[v]] then
+			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not passV[v] and not Travel.places[vzone[v]] then
 				-- Keep the player's floor and each authored landing/waypoint floor in
 				-- both the measurement request and the lookup. XY can name two decks.
 				local ref = dockEnd[v] or vref[v]
@@ -1415,7 +1426,7 @@ local function planBody(p, S)
 		return false
 	end
 	local function relax(v, d, t, how)
-		if d >= dist[v] then return end
+		if d >= dist[v] or (passV[v] and how ~= FLY) then return end
 		local s = v
 		if how == WALK then
 			s = v + n
@@ -1559,6 +1570,8 @@ local function planBody(p, S)
 				end
 			elseif learnV[u] then
 				-- a flight master not learnt yet: flown out of only, never walked on from (#989's portal stays the way up)
+			elseif passV[u] then
+				-- skipped or left behind: flown over only (below), never walked on from
 			elseif sealed(u) then
 				-- explicit links only (below); a start inside a chain also the walking engine's own walk to the
 				-- target when it measured one (#3449: in Ban'ethil Barrow Den, whose walking maps join it now, the
@@ -1604,14 +1617,14 @@ local function planBody(p, S)
 				if tw[u] and not back and mapZone and zu == mapZone then walk(u, 2, tw[u] / speed, ty[u] / speed, du, tu) end
 			end
 			along = true
-			local ex = extra[u]
+			local ex = not passV[u] and extra[u]
 			if ex then
 				for i = 1, #ex - 1, 2 do
 					if not (ex[i] == 2 and stranded[u]) then straight(u, ex[i], ex[i + 1] * walkRate, du, tu) end
 				end
 			end
 			local lk = links[u]
-			if lk and not learnV[u] then
+			if lk and not learnV[u] and not passV[u] then
 				for i = 1, #lk - 1, 2 do
 					if not (lk[i] == 2 and stranded[u]) then straight(u, lk[i], lk[i + 1] * walkRate, du, tu) end
 				end
@@ -1658,7 +1671,7 @@ local function planBody(p, S)
 					for i = 1, #fl - 1, 2 do direct[fl[i]] = fl[i + 1] end
 					for id in pairs(boarding.reachable) do
 						local v = taxiV[id]
-						if v then
+						if v and not passV[v] then
 							local s
 							if direct[id] then
 								s = Travel.FlightLegSeconds(direct[id])
@@ -1991,16 +2004,43 @@ local function seenSet()
 	return flags.taxiSeen
 end
 
+-- The capitals' own maps have no explored areas (no world map overlays): their zone's map has one for the city.
+Travel.CITY_ZONE = { [1453] = 1429, [1454] = 1411, [1455] = 1426, [1456] = 1412, [1457] = 1438, [1458] = 1420 }
+-- Node id -> whether its spot is explored (true stays; anything else is asked again after a zone change, onZone).
+Travel.exploredTaxi = {}
+
+-- Whether the character has been where flight master `node` stands: its spot explored on the world map
+-- (C_MapExplorationInfo, through Compat.IsAreaExploredAt). -> true, false, or nil when the client can't tell.
+function Travel.TaxiExplored(node)
+	local cache = Travel.exploredTaxi
+	local e = cache[node.id]
+	if e == nil then
+		local C = ns.Compat
+		local map = Travel.CITY_ZONE[node.map] or node.map
+		local x, y
+		if C and C.IsAreaExploredAt and C.WorldToMap then x, y = C.WorldToMap(node.c, node.wx, node.wy, map) end
+		if x then e = C.IsAreaExploredAt(map, x, y) end
+		if e == nil then e = "unknown" end
+		cache[node.id] = e
+	end
+	if e == "unknown" then return nil end
+	return e
+end
+
 -- A flight master the character may have though Polestar doesn't know it (#1795): on a
 -- continent no flight map has opened on yet for it (`seen` lacks it), in a zone whose level
--- range starts at most 5 levels above the character's (a capital's has none), so never one
--- far beyond where it has been. The planner flies to it at a cost (planRoute's maybeV) and
--- the first flight map on that continent settles it. Faction and class are the caller's.
+-- range starts at most 5 levels above the character's (a capital's has none), and where the
+-- character has been (Travel.TaxiExplored; a client that can't tell: anywhere). A flight master
+-- in a place the character has never been is one it can't have: until 0.4.5 a character with no
+-- flight paths was sent from Stormwind by the tram to Ironforge to fly to Menethil Harbor. The
+-- planner flies to it at a cost (planRoute's maybeV) and the first flight map on that continent
+-- settles it. Faction and class are the caller's.
 local function maybeTaxi(node, seen, level)
 	if seen[node.c] then return false end
 	local M = ns.Maps
 	local min = level and M and M.GetZoneLevels and M.GetZoneLevels(node.map)
-	return not min or min <= level + 5
+	if min and min > level + 5 then return false end
+	return Travel.TaxiExplored(node) ~= false
 end
 
 local playerFaction = 0
@@ -2376,7 +2416,7 @@ end
 local legs          -- current plan, or nil
 local ci = 1        -- current leg
 local boarded = false
-local boardDeadline = 0
+local board = { deadline = 0, ownMove = nil }
 local floorless = false -- the plan was made with the player's floor unknown (Walk.Floor, Walk.Floors): planned again once it is known
 local atLift = false -- the walk the arrow is on ends at a lift and the player is at its landing (boardingRide)
 local dirty = false
@@ -2901,8 +2941,8 @@ function Travel.Replan()
 	-- the live route stays unless the fresh plan goes another way and saves keep.SAVES seconds (keepLive).
 	local soft = dirty == "zone"
 	local old, was, oldCi, oldBoarded, oldProgress, oldSince, oldOwed = legs, legs and legs[ci], ci, boarded, progressYards, legSince, remeasureOwed
-	local oldFloorless = floorless
-	legs, ci, boarded, dirty, progressYards, legSince, remeasureOwed = nil, 1, false, false, nil, GetTime(), false
+	local oldFloorless, oldMoveSince = floorless, board.ownMove
+	legs, ci, boarded, dirty, progressYards, legSince, remeasureOwed, board.ownMove = nil, 1, false, false, nil, GetTime(), false, nil
 	local target = Nav.GetTarget()
 	if skipFor ~= target then
 		skipFor = nil
@@ -2915,7 +2955,7 @@ function Travel.Replan()
 	if soft and keepLive(old, oldCi, oldProgress, legs, target, pc, px, py) then
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
 		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		return
 	end
@@ -2924,7 +2964,7 @@ function Travel.Replan()
 	-- crossing drew the whole route again (its layers, the walk, the strokes: ~2.5 ms each).
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
 		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
@@ -3513,7 +3553,7 @@ end
 
 local function advance()
 	ci = ci + 1
-	boarded, atLift = false, false
+	boarded, atLift, board.ownMove = false, false, nil
 	progressYards, legSince = nil, GetTime()
 	Travel.version = Travel.version + 1
 	ns.Fire("ROUTE_ADVANCED", legs, ci)
@@ -4103,7 +4143,8 @@ end
 -- route leaves from the flight master within LEARN_FP yards of where it took off. Travel.Landed leaves it out, but
 -- not after a flight that came down within LEARN_FP yards of it: one that never got away), a ride's boat, zeppelin,
 -- tram or portal once it has arrived (Travel.Aim). From Stormwind the route flew to Sentinel Hill, and on landing it
--- planned the flight back, and there the flight to Sentinel Hill again (#1890). Another target may use them again. A
+-- planned the flight back, and there the flight to Sentinel Hill again (#1890). A flight master left out is still flown
+-- over on a flight beyond it, never landed at or left from (planBody's passV, #4413). Another target may use them again. A
 -- flight master left behind counts again once the player is back at it: landed there (Travel.Landed, and with it
 -- every flight master the trip left behind, #4651), or standing within LEARN_FP yards of it (planBody: from there,
 -- flying from it goes nowhere it has been). From Southshore a flight to Menethil Harbor and back left Southshore out,
@@ -4230,6 +4271,57 @@ function Travel.Placed(pc, px, py)
 	s.c, s.x, s.y, s.t = pc, px, py, now
 	Travel.Inside(pc, px, py)
 	return Travel.place ~= was
+end
+
+function board.arrived(leg, pc, px, py)
+	local to, placed = leg.to, leg.place
+	if placed ~= nil then return Travel.place == (placed or nil) end
+	return to ~= nil and pc ~= nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE
+end
+
+function board.clear(leg)
+	boarded, board.ownMove, dirty = false, nil, true
+	if leg.underway then
+		leg.underway = nil
+		Travel.version = Travel.version + 1
+	end
+end
+
+-- Update dock boarding and catch early disembarks (#4595): swimming past
+-- BOARD or after departure, walking past LEAVE inland under own power, or
+-- running on dry ground past 5 s without being carried or riding.
+function board.check(leg, d)
+	local C, X = ns.Compat, ns.Transit
+	local swimming = C and C.IsSwimming and C.IsSwimming() == true or false
+	local ownSpeed = C and C.GetPlayerSpeed and C.GetPlayerSpeed()
+	local carried = X and X.Carried and X.Carried() or false
+	local onRide = X and X.Riding and X.Riding(transitNow()) ~= nil or false
+	if not boarded then
+		board.ownMove = nil
+		if d <= BOARD and not swimming then
+			boarded = true
+			board.deadline = GetTime() + 2 * (leg.seconds + 60)
+		elseif d > LEAVE then
+			dirty = true
+		end
+		return
+	end
+	local now = GetTime()
+	if now > board.deadline then
+		dirty = true
+	elseif swimming and (leg.underway or d > BOARD) then
+		board.clear(leg)
+	elseif not leg.underway and d > LEAVE and not carried and not onRide and ownSpeed ~= nil and ownSpeed > 0 then
+		board.clear(leg)
+	elseif leg.underway and not swimming and not carried and not onRide and ownSpeed ~= nil and ownSpeed > 0 then
+		if not board.ownMove then
+			board.ownMove = now
+		elseif now - board.ownMove >= 5 then
+			board.clear(leg)
+		end
+	else
+		board.ownMove = nil
+	end
 end
 
 function Travel.Aim(pc, px, py)
@@ -4362,7 +4454,7 @@ function Travel.Aim(pc, px, py)
 				-- loading screen, where Travel.Placed sees no jump: the leg's own landing places them.
 				Travel.place = placed
 				advance()
-			elseif (placed ~= nil and Travel.place == (placed or nil)) or (placed == nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE) then
+			elseif board.arrived(leg, pc, px, py) then
 				Travel.Behind(nil, leg.transport)
 				advance()
 			elseif kind == "hearth" or kind == "teleport" then
@@ -4370,14 +4462,7 @@ function Travel.Aim(pc, px, py)
 			else
 				local from = leg.from
 				local d = yards(pc, px, py, from.c, from.wx, from.wy)
-				if not boarded and d <= BOARD then
-					boarded = true
-					boardDeadline = GetTime() + 2 * (leg.seconds + 60)
-				elseif boarded and GetTime() > boardDeadline then
-					dirty = true
-				elseif not boarded and d > LEAVE then
-					dirty = true
-				end
+				board.check(leg, d)
 				-- Off the dock it boarded at, carried (Transit.Carried: moved with no speed of one's own) or past LEAVE:
 				-- under way (#3538). The leg says where it goes, the arrow aims at the far dock, and the time left is
 				-- the ride's own from here (its wait is over).
@@ -4570,7 +4655,7 @@ function Travel.Remeasured()
 	local fresh, pc, px, py, owed = plan(target, now and (now.kind == "hearth" or now.bind) and legsFor == target)
 	if not fresh then
 		if not Travel.RefusedTail(legs, ci, pc, px, py) then return false end
-		legs, ci, boarded, progressYards = nil, 1, false, nil
+		legs, ci, boarded, progressYards, board.ownMove = nil, 1, false, nil, nil
 	elseif sameWay(fresh, 1, legs, ci) then
 		if not takePrices(fresh) then return false end
 	elseif owed and not Travel.RefusedTail(legs, ci, pc, px, py) then
@@ -4580,7 +4665,7 @@ function Travel.Remeasured()
 		-- it flew a player at Camp Taurajo back to the Crossroads (#1728).
 		return false
 	else
-		legs, ci, boarded, progressYards, legSince = fresh, 1, false, nil, GetTime()
+		legs, ci, boarded, progressYards, legSince, board.ownMove = fresh, 1, false, nil, GetTime(), nil
 		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
 		legsFor = target
 		pricePaths()
@@ -4646,6 +4731,14 @@ function Travel:Refresh()
 	end
 	wasTaxi = taxiNow
 	if taxiNow or not Nav.GetTarget() or not ns.Get("nav.travel") then return end
+	if riding() then
+		local leg, C = legs[ci], ns.Compat
+		local pc, px, py
+		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+		if pc and leg.from and not board.arrived(leg, pc, px, py) then
+			board.check(leg, yards(pc, px, py, leg.from.c, leg.from.wx, leg.from.wy))
+		end
+	end
 	-- A quest timer or an escort started or ended: the Hearthstone and teleports
 	-- come in or go out (and with an escort, every ride).
 	if timedCheck then
@@ -4731,6 +4824,11 @@ function Travel.SameSpot(event)
 end
 
 local function onZone(event)
+	-- A new subzone may be newly explored: flight masters not explored yet are asked again (Travel.TaxiExplored).
+	local explored = Travel.exploredTaxi
+	for id, e in pairs(explored) do
+		if e ~= true then explored[id] = nil end
+	end
 	if riding() then return end
 	-- A subzone change on a lift ride (the ride leg current, the player within LIFT_LEAVE of its boarding landing) is the
 	-- ride itself. Planned again there, with no height from the client the walk started on the boarding floor, a few

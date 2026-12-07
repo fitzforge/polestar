@@ -34,13 +34,14 @@ local function targetOff() return not QoL.On("targetButton") end
 local function itemButtonOff() return not QoL.On("itemButton") end
 local function flightMarkOff() return not QoL.On("flightHighlight") end
 
--- The eight raid icons, by the client's names, then a new one each press.
+-- The eight raid icons, by the client's names, then a new one each press, then none.
 local function markChoices()
 	local list = {}
 	for i = 1, 8 do
 		list[i] = { value = tostring(i), label = "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_" .. i .. ":0|t " .. (_G["RAID_TARGET_" .. i] or i) }
 	end
 	list[9] = { value = "cycle", label = L["A new one each press"] }
+	list[10] = { value = "none", label = L["None"] }
 	return list
 end
 
@@ -116,11 +117,11 @@ function C.stepInteract()
 		search = "interact, interact key, talk, loot, one button, keybind, hotkey" }
 end
 -- The Hearthstone's two buttons, each its own switch, side by side wherever
--- both show (the action set's Hearthstone, the travel button under the
+-- both show (the action set's Hearthstone, the travel button on the
 -- arrow): their labels say which is which. The travel button's row is the
 -- Nav module's setting (Nav/Prompts.lua), here when it is loaded.
-local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."]
-local TRAVEL_HELP = L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
+local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."]
+local TRAVEL_HELP = L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
 function C.hearthButton()
 	return { kind = "toggle", key = "qol.hearthButton", label = L["Hearthstone in the button set"], help = HEARTH_HELP,
 		search = "hearth, hearthstone, hs, hs button, hearth button, action button, keybind, hotkey, teleport, astral recall, moonglade" }
@@ -128,7 +129,7 @@ end
 function C.castPrompt()
 	local Nav = ns.Nav
 	if not (Nav and Nav.prompts) then return nil end
-	local c = { kind = "toggle", key = "nav.castPrompt", label = L["Travel button under the arrow"], help = TRAVEL_HELP,
+	local c = { kind = "toggle", key = "nav.castPrompt", label = L["Travel button on the arrow"], help = TRAVEL_HELP,
 		search = "hearth, hearthstone, hs, hs button, teleport, portal, cast button, travel spell, arrow" }
 	return Nav.HandoffOption and Nav.HandoffOption(c) or c
 end
@@ -272,6 +273,81 @@ register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
 	Ref("toggle", "qol.rewardAutoPick"), Ref("toggle", "qol.rewardEquip"), Ref("toggle", "qol.itemButton"),
 	Ref("toggle", "qol.questLoot", { child = true }), Ref("toggle", "qol.stepInteract"), Ref("toggle", "qol.instanceTrack"),
 })
+
+-- Tooltips: a reference to every setting that adds a line to a game tooltip,
+-- by what the tooltip is of, each with the link to its home (`essentials`,
+-- UI/Essentials.lua). A reference with no home registered is left out (the
+-- talent plan while it is coming soon).
+-- Each row's sample (UI/Options.lua, O.ShowSample): a game tooltip with the
+-- line the setting adds, in the words and colours its module writes it
+-- (Quests/Tooltips.lua, Gear/Tooltip.lua, Lookup/Spotter.lua, QoL/Marks.lua),
+-- on a mob, NPC or item of the first levels.
+do
+	local Ref = ns.Widgets.Ref
+	local function col(name) return ns.Theme.Color(name) end
+	local function own(left, right, lc, rc)
+		local lr, lg, lb = col(lc)
+		local rr, rg, rb = col(rc or lc)
+		return { left, right, lr, lg, lb, rr, rg, rb, own = true }
+	end
+	local GREY, WHITE, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
+	local function title(text, c) return { text, c[1], c[2], c[3] } end
+	local function base(text) return { text, nil, 1, 1, 1 } end
+	local SAMPLES = {
+		["qol.questTooltips"] = function()
+			return { title = title("Kobold Vermin", HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
+				own("Kobold Camp Cleanup:", L["Kill"] .. " Kobold Vermin 4/10", "quest", "textDim") } }
+		end,
+		["qol.questDropChance"] = function()
+			return { title = title("Young Wolf", HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
+				own("Wolves Across the Border:", "Tough Wolf Meat 3/8  40%", "quest", "textDim") } }
+		end,
+		["qol.questTooltipsNpc"] = function()
+			return { title = title("Marshal McBride", FRIEND), lines = { own("Kobold Camp Cleanup:", L["Turn in"], "quest", "success") } }
+		end,
+		["gear.tooltip"] = function()
+			return { title = title("Worn Shortsword", WHITE), lines = { base(_G.INVTYPE_WEAPON or "One-Hand"),
+				own(L["Polestar"], (ns.Gear and ns.Gear.GainText and ns.Gear.GainText(12) or "+12%") .. " " .. L["upgrade"], "textDim", "success") } }
+		end,
+		["gear.pickTooltip"] = function()
+			return { title = title("Worn Shortsword", WHITE), lines = { base(_G.INVTYPE_WEAPON or "One-Hand"), own(L["Best pick"], "Kobold Camp Cleanup", "textDim", "success") } }
+		end,
+		["lookup.tooltip"] = function()
+			return { title = title("Linen Cloth", WHITE), lines = { own(L["From"] .. " Defias Thug", nil, "textDim"), own(L["Alt-click: guide me"], nil, "textMuted") } }
+		end,
+		["lookup.mounts"] = function()
+			return { title = title(UnitName and UnitName("player") or "", WHITE), lines = {
+				own(L["Mount"] .. ": Brown Horse", nil, "textDim"), own(L["/pole mount: how to get it"], nil, "textMuted") } }
+		end,
+		["qol.itemMarks"] = function()
+			return { title = title("Broken Fang", GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
+		end,
+	}
+	-- Whether a setting's home is registered in this build: the talent plan's
+	-- only while it is out (Talents.SOON); every other always.
+	local function homed(key)
+		if key:find("^talents%.") then return ns.Talents ~= nil and not ns.Talents.SOON end
+		return true
+	end
+	-- The references of `list` ({ key, child }) whose home is registered.
+	local function refs(list)
+		local out = {}
+		for _, e in ipairs(list) do
+			if homed(e[1]) then out[#out + 1] = Ref("toggle", e[1], { essentials = true, child = e[2] or nil, sample = SAMPLES[e[1]] }) end
+		end
+		return out
+	end
+	local function section(name, list)
+		local controls = refs(list)
+		if #controls > 0 then register(QOL, L["Tooltips"], name, controls) end
+	end
+	section(L["Quests"], { { "qol.questTooltips" }, { "qol.questDropChance", true }, { "qol.questTooltipsNpc", true },
+		{ "qol.questTooltipsReplace", true } })
+	-- Items, mounts and the talent plan in one section: a section of one row
+	-- breaks the page's layout rules (ui_options).
+	section(L["Items"], { { "gear.tooltip" }, { "gear.pickTooltip" }, { "lookup.tooltip" }, { "qol.itemMarks" },
+		{ "lookup.mounts" }, { "talents.tooltip" } })
+end
 
 -- Flight masters, after the flight timer (Maps/Options.lua). The route's
 -- mark and its auto-take only follow the guide: Guide > Arrow & routes.
@@ -471,4 +547,8 @@ register(QOL, L["Game"], L["Game options"], {
 		end,
 		set = setSharpen },
 	C.instantQuestText(), C.hideErrors(), C.fastLoot(), C.hideQuestTracker(),
+	-- Enchanting your own gear (QoL/Enchant.lua).
+	{ kind = "toggle", key = "qol.autoReplaceEnchant", label = L["Replace enchants without asking"],
+		help = L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."],
+		search = "enchant, enchanting, replace enchant, overwrite, confirm, scroll, professions" },
 })
