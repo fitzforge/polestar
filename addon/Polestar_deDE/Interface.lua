@@ -1012,6 +1012,7 @@ L["Treasures"] = "Schätze"
 L["Polestar"] = "Polestar"
 L["Item"] = "Gegenstand"
 L["Your ranged damage uses this weapon's stats, not its damage"] = "Dein Fernkampfschaden nutzt die Werte dieser Waffe, nicht ihren Schaden"
+-- L["profession skill too low"] = ""
 
 -- Lookup/Guide.lua
 L["NPC"] = "NPC"
@@ -2812,6 +2813,7 @@ L["A key that does what the step key does and pings the mob or NPC it targets fo
 -- L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."] = ""
 -- L["PolestarTarget macro"] = ""
 -- L["On, Polestar makes an account macro named PolestarTarget (/macro, General) for an action bar or a controller button: it targets the step's mobs and NPCs, and Polestar rewrites it as the step changes. Off, the macro is taken away again. It needs one free account macro slot; with none, chat says so and nothing is made.\n\nDefault: off."] = ""
+-- L["Opens a window with the items you marked as junk and the ones you marked to keep, where you can switch a mark or take it off."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Gesehen"
@@ -4328,6 +4330,9 @@ L["Marked to keep"] = "Zum Behalten markiert"
 L["Point at an item to mark it."] = "Zeige mit der Maus auf einen Gegenstand, um ihn zu markieren."
 L["Marked as junk (%s clears it)"] = "Als Plunder markiert (%s hebt es auf)"
 L["Marked to keep (%s clears it)"] = "Zum Behalten markiert (%s hebt es auf)"
+-- L["Cleared %d marks."] = ""
+-- L["Say which marks to clear: /polestar marks clear junk, keep or all."] = ""
+-- L["The items you marked as junk or to keep"] = ""
 
 -- QoL/Space.lua
 L["Deleted %s."] = "%s gelöscht."
@@ -5508,6 +5513,9 @@ L["Every tracker bigger, its text with it."] = "Jeder Tracker größer, samt Tex
 L["The time left (with %s while it is an estimate), how far along the flight is, or both."] = "Die Restzeit (mit %s, solange sie geschätzt ist), wie weit der Flug ist, oder beides."
 L["Inside a dungeon or raid where you hold its quests: what is left for them and what to loot. It docks into the guide window when that is shown."] = "In einem Dungeon oder Schlachtzug, dessen Quests du hast: was für sie noch offen ist und was du looten sollst. Er dockt am Guide-Fenster an, wenn dieses angezeigt wird."
 L["Only the objectives still open."] = "Nur die noch offenen Ziele."
+-- L["Its style sets it: choose Theme to change it."] = ""
+-- L["Solid"] = ""
+-- L["Theme: the %s as the theme draws it, at the Background and Border below. Transparent: no background or border, its text outlined. Solid: a background at full opacity and a border."] = ""
 
 -- UI/Movers.lua
 L["%d, %d"] = "%d, %d"
@@ -6374,6 +6382,23 @@ L["Click to use it."] = "Zum Benutzen klicken."
 -- QoL/TargetAccountMacro.lua
 -- L["No free account macro slot for the %s macro: delete one in /macro and it is made then."] = ""
 -- L["Made the %s macro in your account macros (/macro, General): drag it to an action bar."] = ""
+
+-- UI/Marks.lua
+-- L["Marked items"] = ""
+-- L["Clear all"] = ""
+-- L["Take the mark off"] = ""
+-- L["Keep"] = ""
+-- L["Mark it to keep instead: never sold or deleted"] = ""
+-- L["Junk"] = ""
+-- L["Mark it as junk instead"] = ""
+-- L["kept for now: a later step needs it"] = ""
+-- L["Junk and keep marks are off, so Polestar ignores these. Turn them on again under Settings > Quality of Life > Vendors."] = ""
+-- L["No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it."] = ""
+-- L["No items are marked. Press the Mark as junk or Mark to keep key over an item in your bags."] = ""
+-- L["Junk is sold and cleared from your bags along with your grey items. Items to keep never are."] = ""
+-- L["Ctrl+Alt-click an item in your bags to add it here."] = ""
+-- L["Junk (%d)"] = ""
+-- L["Keep (%d)"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
