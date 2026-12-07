@@ -528,6 +528,13 @@ test('Daily Delivery is closed by Young Crocolisk Skins, its breadcrumb target (
 	assert.deepEqual(closedByOf(469, quests), [484]);
 });
 
+// TadusPro's report (#5208): with Cutting Teeth done and The New Horde never taken, The New Horde could not be picked
+// up. The server names Cutting Teeth as the next quest of both The New Horde and Your Place in the World.
+test('The New Horde is closed by Cutting Teeth, its breadcrumb target (#5208)', () => {
+	const quests = { 787: { id: 787, ...corrections.quests[787].set }, 788: { id: 788 } };
+	assert.deepEqual(closedByOf(787, quests), [788]);
+});
+
 // J's report (#1643): Connor Rivers stops offering James Hyal once They Call Him Smiling Jim is handed in (the world
 // DB's quest conditions), so the correction closes it on 1282 as well as on the quest it leads to.
 test('James Hyal is closed by They Call Him Smiling Jim as well as by its second part (#1643)', () => {
@@ -922,6 +929,16 @@ test("Champion's Hall quartermasters sell and repair gear, but offer no inn or a
 // Sweep of NPCs sharing every spawn point with another: this stall is the only one that takes turns.
 test('The Crossroads stall that changes by the day gives no Auction House or bank goal (#3112)', () => {
 	for (const npc of [258878, 258880]) assert.deepEqual(corrections.npcs[npc].set.roles, [], `npc ${npc}`);
+});
+
+// #5282: the repair reminder sent a Horde player in Tarren Mill to Zixil (3537), who walks the Southshore to Tarren
+// Mill road (data/npc-floors.json: players opened his window at 13 spots about 735 yd end to end) and was not there;
+// Ott (3539), the weaponsmith who stays in Tarren Mill, repairs. Nearby only leaves out wanderers that are rares.
+test('Zixil, who walks the Hillsbrad road, is no sell or repair stop (#5282)', () => {
+	assert.deepEqual(corrections.npcs[3537].set.roles, []);
+	const floors = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'npc-floors.json'), 'utf8')).npcs.filter((n) => n.npc === 3537);
+	const far = Math.max(...floors.flatMap((a) => floors.map((b) => Math.hypot(a.wx - b.wx, a.wy - b.wy))));
+	assert.ok(floors.length >= 5 && far > 500, `Zixil's recorded spots: ${floors.length}, ${Math.round(far)} yd apart`);
 });
 
 // #3032: Nearby services' nearest vendor led to Orphan Matron Nightingale, whose vendor flag carries only the
