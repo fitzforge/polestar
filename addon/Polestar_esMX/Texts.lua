@@ -844,6 +844,7 @@ t.guides["forever/alliance/05-duskwood"] = (function() return {
 		["{npc:604}, for {quest:58}"] = "{npc:604}, para {quest:58}",
 		["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171} está en la Catedral de la Luz, junto a {npc:6173}.",
 		["{npc:6171}: Redemption"] = "{npc:6171}: Redención",
+		["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, en la taberna",
 		["{npc:893}, at {npc:311}'s camp"] = "{npc:893}, en el campamento de {npc:311}",
 		["{object:1561}, beside him"] = "{object:1561}, a su lado",
 		["{quest:177}: the ogres of Vul'Gol, on your {zone:1431} return"] = "{quest:177}: los ogros de Vul'Gol, en tu vuelta a {zone:1431}",

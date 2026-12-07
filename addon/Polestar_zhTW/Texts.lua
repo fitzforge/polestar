@@ -587,6 +587,7 @@ t.guides["forever/alliance/05-duskwood"] = (function() return {
 		["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}：毒藥，以及{item:18160}",
 		["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}站在光明大教堂裡，在{npc:6173}旁邊。",
 		["{npc:6171}: Redemption"] = "{npc:6171}：救贖",
+		["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}，在旅店",
 		["{npc:893}, at {npc:311}'s camp"] = "{npc:893}，在{npc:311}的營地",
 		["{quest:2607}: {npc:7207}, in the cellar of the Barracks"] = "{quest:2607}：{npc:7207}，在兵營地下室",
 		["{quest:337}: a rare drop from {zone:1431}'s mobs"] = "{quest:337}：{zone:1431}怪物的稀有掉落",

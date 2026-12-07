@@ -466,6 +466,7 @@ t.guides["forever/alliance/05-duskwood"] = (function() return {
 		["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}: 독, {item:18160}",
 		["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}은(는) 빛의 대성당 안, {npc:6173} 옆에 서 있습니다.",
 		["{npc:6171}: Redemption"] = "{npc:6171}: 구원",
+		["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, 여관",
 		["{npc:893}, at {npc:311}'s camp"] = "{npc:893}, {npc:311}의 야영지",
 		["{quest:2607}: {npc:7207}, in the cellar of the Barracks"] = "{quest:2607}: {npc:7207}, 병영 지하실",
 		["{quest:337}: a rare drop from {zone:1431}'s mobs"] = "{quest:337}: {zone:1431} 몹이 드물게 떨어뜨림",

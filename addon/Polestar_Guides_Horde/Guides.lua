@@ -5969,7 +5969,7 @@ do
 				},
 				{
 					title = "{npc:2215}",
-					note = "You missed Darthalia's first errands, from the 23-25 {area:287} guide. They ride on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine.",
+					note = "You missed Darthalia's first errands, from the 23-25 {area:287} guide. They come along on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine.",
 					when = { { k = "turnedin", neg = true, q = 527 } },
 					goals = {
 						{ t = "accept", quest = 527, title = "Battle of Hillsbrad", npc = 2215, npcName = "High Executor Darthalia", minLevel = 19, qlvl = 24, map = 1424, x = 62.34, y = 20.11, z = 54.5, spotsPacked = "62.3,20.3,54.5,15,3" },
@@ -6182,10 +6182,11 @@ do
 				},
 				{
 					title = "{npc:2305}",
-					note = "The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside.",
+					note = "The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first.",
 					when = { { k = "onquest", q = { 539 } } },
 					goals = {
-						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Hillsbrad Miner", npc = 2269, count = 10, oi = 2, map = 1424, x = 31.49, y = 52.39, z = 9.6, f = "e", spotsPacked = "31.8,52.5,9.6,23,5;31.9,54.7,14.1,22,3;29.7,53.7,14.5,74,9;30.9,58.3,3.7,46,7;28.2,56.5,20.2,53,10", lvl = 27 },
+						{ t = "goto", text = "{area:288}", area = 288, map = 1424, x = 27.6, y = 59.6, f = "e" },
+						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Hillsbrad Miner", npc = 2269, count = 10, oi = 2, map = 1424, x = 26.99, y = 58.02, z = 7.1, f = "e", spotsPacked = "28.2,56.5,20.2,53,10;30.9,58.3,3.7,46,7;29.7,53.7,14.5,74,9;31.9,54.7,14.1,22,3;31.8,52.5,9.6,23,5", lvl = 27 },
 						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Foreman Bonds", npc = 2305, count = 1, oi = 1, map = 1424, x = 31.21, y = 56.01, z = 9.1, f = "e", note = "Inside {area:288}" },
 					},
 				},

@@ -778,6 +778,7 @@ t.guides["forever/alliance/05-duskwood"] = (function() return {
 		["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}: Venenos y {item:18160}",
 		["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171} está en la Catedral de la Luz, junto a {npc:6173}.",
 		["{npc:6171}: Redemption"] = "{npc:6171}: Redención",
+		["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, Mesón del Cuervo Escarlata",
 		["{npc:893}, at {npc:311}'s camp"] = "{npc:893}, en el campamento de {npc:311}",
 		["{quest:2607}: {npc:7207}, in the cellar of the Barracks"] = "{quest:2607}: {npc:7207}, en el sótano del Cuartel",
 		["{quest:337}: a rare drop from {zone:1431}'s mobs"] = "{quest:337}: botín poco frecuente de los enemigos de {zone:1431}",

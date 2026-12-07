@@ -98,7 +98,7 @@ return {
 
 	-- Step 17: High Executor Darthalia
 	-- {area:287} Hillsbrad
-	["You missed Darthalia's first errands, from the 23-25 {area:287} guide. They ride on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine."] = "",
+	["You missed Darthalia's first errands, from the 23-25 {area:287} guide. They come along on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine."] = "",
 
 	-- Step 18: Krusk
 	-- {npc:2229} Krusk · {area:275} Durnholde Keep
@@ -221,8 +221,8 @@ return {
 	["{item:3692}, from the Miners and every {area:287} human"] = "",
 
 	-- Step 41: Foreman Bonds
-	-- {npc:2305} Foreman Bonds
-	["The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside."] = "",
+	-- {npc:2305} Foreman Bonds · {area:288} Azurelode Mine
+	["The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first."] = "",
 	-- {area:288} Azurelode Mine
 	["Inside {area:288}"] = "在{area:288}裡面",
 

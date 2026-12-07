@@ -212,7 +212,7 @@ step Tarren Mill
 step High Executor Darthalia
   when !turnedin 527
   zone Hillsbrad Foothills
-  tip You missed Darthalia's first errands, from the 23-25 Hillsbrad guide. They ride on this guide's loops: the fields on the way to Hillsbrad town, the peasants on the yeti loop, the smithy on the way to the mine.
+  tip You missed Darthalia's first errands, from the 23-25 Hillsbrad guide. They come along on this guide's loops: the fields on the way to Hillsbrad town, the peasants on the yeti loop, the smithy on the way to the mine.
   accept 527                          -- High Executor Darthalia
 
 step Krusk
@@ -393,7 +393,8 @@ step Azurelode Mine
 step Foreman Bonds
   when onquest 539
   zone Hillsbrad Foothills
-  tip The same tunnels: Darthalia's Miners and Foreman Bonds (30), deep inside.
+  tip The same tunnels: Darthalia's Miners and Foreman Bonds (30), deep inside. The miners work inside the Azurelode Mine, below the hill: go in at its mouth on the west side, where the arrow leads first.
+  goto 27.6,59.6 "Azurelode Mine"
   kill 2269 quest 539.2
   kill 2305 quest 539.1               -- Inside Azurelode Mine
 
