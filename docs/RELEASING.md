@@ -210,6 +210,19 @@ version throughout.
    their names with `forge data names` when the data changed, and their
    subzone names with `forge data subzones` when the walking maps did.
 
+   After `forge release version`, record the release's settings window:
+   `(cd rust && SETTINGS_CONTROLS_RECORD=1 cargo test -p forge-addontest
+   --test addontest the_manifest_records)` lists every control the window
+   gained since the last release in
+   `rust/crates/forge-addontest/tests/addontest/settings-controls.json` under
+   this version, and commit it. The settings coverage test fails until it
+   is done, and from then on fails when a later build drops one of those
+   controls without retiring it there (`_retired`: the release, why, and
+   `to`, the control that took its place). A retired setting must still be
+   found where it went: a settings search for its old label lists `to`
+   first (put the old label in `to`'s `search` terms), and the release's
+   notes name the old label (#5080).
+
    Compile after `forge release version`, never before: `forge release
    version` writes the TOCs, but the guide pack's version in
    `Polestar_Guides/Pack.lua` comes from the compile. The Engine maps a save
@@ -244,6 +257,19 @@ version throughout.
    every flight point of the committed file (the Forever ones need the
    Forever build's TaxiNodes and TaxiPath in `data/sources`: `forge data
    sources --only builders`): check `git diff` before committing.
+
+   The class-quest cards' data, `addon/Polestar/UI/ClassRewards.lua`, is
+   built from the data and the Class guides' `reward` lines, and nothing
+   else rebuilds it: it went unchanged from 0.4.3.1 while 0.4.4 brought the
+   Dungeon Set 2 guides, which then had no card (#4856). After the data
+   build and the last change to a Class guide, check it:
+
+   ```sh
+   node tools/polestar.js classrewards build --check   # exit 1: out of date
+   ```
+
+   When it is out of date, rebuild it (`classrewards build`), read the
+   diff (only the chains whose data or guides changed move) and commit it.
 
    Pass `--recordings` with the maintainer's recordings archive (pulled and
    re-sessioned just before: `forge record pull`, `forge record resession`).
@@ -428,16 +454,24 @@ version throughout.
    Then the levels guard: every leveling guide's `levels` header says the
    levels the route brings a player there (per faction where a guide is
    shared). `data/route-levels.json` holds each guide's arrival and exit
-   from the level model; refresh it from the same model runs the danger
-   gate read, then run its test:
+   from the level model, and where players' recordings start and finish it
+   (`recorded`: established people's medians, guides with 3 or more);
+   refresh it from the same model runs the danger gate read and the
+   recordings archive, then run its test:
 
    ```sh
-   node tools/route-levels.js --levels <Alliance.json>,<Horde.json>
+   node tools/route-levels.js --levels <Alliance.json>,<Horde.json> --archive <the recordings archive> --verdicts <the audit's verdict.json>
    node --test tests/route-levels.test.js
    ```
 
-   The refresh prints every guide whose arrival or exit moved by half a
-   level or more. A header passes when its first level is the arrival
+   The same run writes the addon's copy, `addon/Polestar/Core/RouteLevels.lua`:
+   the guide menu's details say under a leveling guide's levels where players
+   start and finish it (recorded, else the model's). `--since <version>` moves
+   the recordings' window (the file's `recordedSince`) once a release reshapes
+   the route.
+
+   The refresh prints every guide whose arrival, exit or recorded start or
+   finish moved by half a level or more. A header passes when its first level is the arrival
    floored or rounded and its last the exit floored or rounded (57.7 reads
    57 or 58). A failing guide gets its header fixed by hand (in the guide
    and its `forge/seed/` copy, with its pitch if the pitch quotes the range,

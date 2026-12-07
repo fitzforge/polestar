@@ -10,135 +10,135 @@ return {
 	-- {skill:186} Mining
 	["Learn {skill:186}"] = "学习{skill:186}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "无角色等级要求。也可用{zone:2521}的书学习。",
 
 	-- Step 2: Buy a Mining Pick
 	-- {item:2901} Mining Pick
-	["Buy a {item:2901}"] = "",
-	["A tool: it stays in your bags, and every vein needs it."] = "",
+	["Buy a {item:2901}"] = "购买{item:2901}",
+	["A tool: it stays in your bags, and every vein needs it."] = "开采任何矿点都需要这件工具，放在背包里即可。",
 
 	-- Step 3: Turn on Find Minerals · Professions tab (K by default)
 	-- {spell:2580} Find Minerals
-	["Turn on {spell:2580} · Professions tab (K by default)"] = "",
-	["Veins show on the minimap; dying turns it off."] = "",
+	["Turn on {spell:2580} · Professions tab (K by default)"] = "开启{spell:2580} · 专业标签页（默认快捷键 K）",
+	["Veins show on the minimap; dying turns it off."] = "矿点会显示在小地图上，死亡后追踪会关闭。",
 
 	-- Step 4: Mine 140 Copper Ore
 	-- {item:2770} Copper Ore
-	["Mine 140 {item:2770}"] = "",
+	["Mine 140 {item:2770}"] = "采集{item:2770} ×140",
 	-- {skill:186} Mining
-	["{skill:186} it raises your skill; smelting takes you to 65."] = "",
+	["{skill:186} it raises your skill; smelting takes you to 65."] = "开采这些矿点能提升{skill:186}，再熔炼可练到 65。",
 
 	-- Step 5: Go to a forge
-	["Go to a forge"] = "",
-	["Forge"] = "",
+	["Go to a forge"] = "前往熔炉",
+	["Forge"] = "熔炉",
 
 	-- Step 6: Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "",
+	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "熔炼铜锭 ×140 · 留 70 块熔炼青铜 · 专业标签页（默认快捷键 K）",
 	-- {item:2840} Copper Bar
-	["A point a bar to 25; Bronze takes a {item:2840} each."] = "",
+	["A point a bar to 25; Bronze takes a {item:2840} each."] = "每熔炼一块铜锭涨一点，直到技能达到 25；每次熔炼青铜需要一块{item:2840}。",
 
 	-- Step 7: Mine Chunk of Amber and Copper until 65
-	["Mine Chunk of Amber and Copper until 65"] = "",
-	["Only if the smelting left you short of 65."] = "",
+	["Mine Chunk of Amber and Copper until 65"] = "开采琥珀块和铜矿 至 65",
+	["Only if the smelting left you short of 65."] = "熔炼后技能还没到 65 时才做这一步。",
 
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Train Journeyman {skill:186}"] = "学习中级{skill:186}",
+	["Needs skill 50; starting-area trainers stop at 75."] = "需要技能达到 50。新手区的训练师只教到 75。",
 
 	-- Step 9: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
-	["Learn {spell:3304}"] = "",
+	["Learn {spell:3304}"] = "学习{spell:3304}",
 
 	-- Step 10: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
-	["Learn {spell:2659}"] = "",
+	["Learn {spell:2659}"] = "学习{spell:2659}",
 
 	-- Step 11: Mine 70 Tin Ore
 	-- {item:2771} Tin Ore
-	["Mine 70 {item:2771}"] = "",
+	["Mine 70 {item:2771}"] = "采集{item:2771} ×70",
 	-- {skill:186} Mining
 	-- plural, as words: Tin Veins = {object:1732} Tin Vein
-	["Tin Veins need {skill:186} skill 65."] = "",
+	["Tin Veins need {skill:186} skill 65."] = "开采锡矿需要{skill:186}达到 65。",
 
 	-- Step 13: Smelt 70 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "",
-	["Tin stops giving points at 75; Bronze needs all 70."] = "",
+	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "熔炼锡锭 ×70 · 专业标签页（默认快捷键 K）",
+	["Tin stops giving points at 75; Bronze needs all 70."] = "熔炼锡锭到 75 就不再涨点，熔炼青铜需要用完这 70 块锡锭。",
 
 	-- Step 14: Smelt 70 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "",
+	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "熔炼青铜锭 ×70 · 专业标签页（默认快捷键 K）",
 	-- {item:2840} Copper Bar · {item:3576} Tin Bar
-	["A {item:2840} and a {item:3576} each. You end up near 105."] = "",
+	["A {item:2840} and a {item:3576} each. You end up near 105."] = "每次各消耗一块{item:2840}和一块{item:3576}，最后技能约为 105。",
 
 	-- Step 15: Mine Copper and Tin until 125
-	["Mine Copper and Tin until 125"] = "",
-	["Cave mobs respawn fast: best well above their level."] = "",
+	["Mine Copper and Tin until 125"] = "开采铜矿和锡矿 至 125",
+	["Cave mobs respawn fast: best well above their level."] = "洞里的怪物刷新很快，最好等角色等级明显高于怪物时再进去。",
 
 	-- Step 16: Train Expert Mining
 	-- {skill:186} Mining
-	["Train Expert {skill:186}"] = "",
+	["Train Expert {skill:186}"] = "学习高级{skill:186}",
 	-- {skill:186} Mining
-	["Needs {skill:186} skill 125."] = "",
+	["Needs {skill:186} skill 125."] = "需要{skill:186}达到 125。",
 
 	-- Step 17: Learn Smelt Iron
 	-- {spell:3307} Smelt Iron
-	["Learn {spell:3307}"] = "",
+	["Learn {spell:3307}"] = "学习{spell:3307}",
 
 	-- Step 18: Mine 20 Iron Ore
 	-- {item:2772} Iron Ore
-	["Mine 20 {item:2772}"] = "",
+	["Mine 20 {item:2772}"] = "采集{item:2772} ×20",
 	-- {skill:186} Mining
 	-- plural, as words: Iron Deposits = {object:1735} Iron Deposit
-	["Iron Deposits need {skill:186} skill 125."] = "",
+	["Iron Deposits need {skill:186} skill 125."] = "开采铁矿石需要{skill:186}达到 125。",
 
 	-- Step 20: Smelt 20 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "",
-	["A point every time up to 130; you end near 138."] = "",
+	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "熔炼铁锭 ×20 · 专业标签页（默认快捷键 K）",
+	["A point every time up to 130; you end near 138."] = "技能达到 130 前每次熔炼都涨一点，最后约为 138。",
 
 	-- Step 21: Mine Tin, Silver and Iron until 155
-	["Mine Tin, Silver and Iron until 155"] = "",
-	["No smelt gives points from 140 to 155."] = "",
+	["Mine Tin, Silver and Iron until 155"] = "开采锡矿、银矿和铁矿 至 155",
+	["No smelt gives points from 140 to 155."] = "技能从 140 到 155 这段，熔炼不会涨点。",
 
 	-- Step 22: Mine Tin, Silver and Iron until 175
-	["Mine Tin, Silver and Iron until 175"] = "",
-	["Iron still gives points all the way to 175."] = "",
+	["Mine Tin, Silver and Iron until 175"] = "开采锡矿、银矿和铁矿 至 175",
+	["Iron still gives points all the way to 175."] = "开采铁矿仍能涨点，一直到 175。",
 
 	-- Step 23: Mine Iron, Gold and Mithril until 200
-	["Mine Iron, Gold and Mithril until 200"] = "",
+	["Mine Iron, Gold and Mithril until 200"] = "开采铁矿、金矿和秘银矿 至 200",
 	-- {skill:186} Mining
 	-- plural, as words: Mithril Deposits = {object:2040} Mithril Deposit
-	["Mithril Deposits need {skill:186} skill 175."] = "",
+	["Mithril Deposits need {skill:186} skill 175."] = "开采秘银矿脉需要{skill:186}达到 175。",
 
 	-- Step 24: Train Artisan Mining
 	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Train Artisan {skill:186}"] = "学习专家级{skill:186}",
+	["Needs skill 200; no points past 225 without it."] = "需要技能达到 200，学习后才能突破 225。",
 
 	-- Step 25: Mine Iron, Gold and Mithril until 230
-	["Mine Iron, Gold and Mithril until 230"] = "",
+	["Mine Iron, Gold and Mithril until 230"] = "开采铁矿、金矿和秘银矿 至 230",
 
 	-- Step 26: Mine Gold, Mithril and Truesilver until 245
-	["Mine Gold, Mithril and Truesilver until 245"] = "",
+	["Mine Gold, Mithril and Truesilver until 245"] = "开采金矿、秘银矿和真银矿 至 245",
 	-- {skill:186} Mining
 	-- plural, as words: Truesilver Deposits = {object:2047} Truesilver Deposit
-	["Truesilver Deposits need {skill:186} skill 230."] = "",
+	["Truesilver Deposits need {skill:186} skill 230."] = "开采真银矿石需要{skill:186}达到 230。",
 
 	-- Step 27: Mine Mithril, Truesilver and Small Thorium until 275
-	["Mine Mithril, Truesilver and Small Thorium until 275"] = "",
+	["Mine Mithril, Truesilver and Small Thorium until 275"] = "开采秘银矿、真银矿和瑟银矿脉 至 275",
 	-- {skill:186} Mining
 	-- plural, as words: Small Thorium Veins = {object:324} Small Thorium Vein
-	["Small Thorium Veins need {skill:186} skill 245."] = "",
+	["Small Thorium Veins need {skill:186} skill 245."] = "开采瑟银矿脉需要{skill:186}达到 245。",
 
 	-- Step 28: Mine Dark Iron, Truesilver, Small Thorium and Rich Thorium until 300
 	-- {object:147516} Dark Iron
-	["Mine {object:147516}, Truesilver, Small Thorium and Rich Thorium until 300"] = "",
+	["Mine {object:147516}, Truesilver, Small Thorium and Rich Thorium until 300"] = "开采{object:147516}、真银矿、瑟银矿脉和富瑟银矿 至 300",
 	-- {skill:186} Mining
 	-- plural, as words: Rich Thorium Veins = {object:175404} Rich Thorium Vein
-	["Rich Thorium Veins need {skill:186} skill 275."] = "",
+	["Rich Thorium Veins need {skill:186} skill 275."] = "开采富瑟银矿需要{skill:186}达到 275。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:186} trainer of your faction teaches Apprentice {skill:186} (character level 5); the arrow picks the nearest. Buy a {item:2901} from a trade goods or general vendor: keep it in your bags, you cannot mine without it."] = "本阵营任何{skill:186}训练师都能传授初级{skill:186}（角色等级5）；箭头会指向最近的一位。从商品商人或杂货商处购买一把{item:2901}：放在背包里，没有它就无法采矿。",

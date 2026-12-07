@@ -6,6 +6,7 @@ default-members = [
 	"crates/forge-addontest",
 	"crates/forge-core",
 	"crates/forge-data",
+	"crates/forge-diag",
 	"crates/forge-gamedata",
 	"crates/forge-guide",
 	"crates/forge-i18n",

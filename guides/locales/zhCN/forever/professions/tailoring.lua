@@ -9,468 +9,468 @@ return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
 	["Learn {skill:197}"] = "学习{skill:197}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy 28 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 28 {item:2320}"] = "",
+	["Buy 28 {item:2320}"] = "购买{item:2320} ×28",
 	-- plural, as words: Linen Belts = {item:7026} Linen Belt
-	["For 28 Linen Belts."] = "",
+	["For 28 Linen Belts."] = "用于制作 28 条亚麻腰带。",
 
 	-- Step 3: Get 60 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 60 {item:2589}"] = "",
-	["For 30 Bolts of Linen Cloth."] = "",
+	["Get 60 {item:2589}"] = "获取{item:2589} ×60",
+	["For 30 Bolts of Linen Cloth."] = "用于制作 30 卷亚麻布卷。",
 
 	-- Step 4: Craft 30 Bolts of Linen Cloth · keep them for the belts
-	["Craft 30 Bolts of Linen Cloth · keep them for the belts"] = "",
+	["Craft 30 Bolts of Linen Cloth · keep them for the belts"] = "制作 30 卷亚麻布卷 · 留作制作腰带的材料",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 30."] = "",
+	["They take {skill:197} to about 30."] = "这一批可把{skill:197}练到约 30 点。",
 
 	-- Step 5: Learn Linen Belt
 	-- {spell:8776} Linen Belt
-	["Learn {spell:8776}"] = "",
+	["Learn {spell:8776}"] = "学习{spell:8776}",
 
 	-- Step 6: Craft 28 Linen Belts until 55
 	-- plural, as words: Linen Belts = {item:7026} Linen Belt
-	["Craft 28 Linen Belts until 55"] = "",
+	["Craft 28 Linen Belts until 55"] = "制作 28 条亚麻腰带 至 55",
 
 	-- Step 7: Buy 82 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 82 {item:2321}"] = "",
-	["For the crafts to 140."] = "",
+	["Buy 82 {item:2321}"] = "购买{item:2321} ×82",
+	["For the crafts to 140."] = "用于将技能练到 140 点。",
 
 	-- Step 8: Buy 10 Blue Dye
 	-- {item:6260} Blue Dye
-	["Buy 10 {item:6260}"] = "",
+	["Buy 10 {item:6260}"] = "购买{item:6260} ×10",
 	-- plural, as words: Azure Silk Hoods = {item:7048} Azure Silk Hood
-	["For 5 Azure Silk Hoods."] = "",
+	["For 5 Azure Silk Hoods."] = "用于制作 5 条碧蓝丝质头巾。",
 
 	-- Step 9: Get 111 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 111 {item:2592}"] = "",
-	["For 37 Bolts of Woolen Cloth."] = "",
+	["Get 111 {item:2592}"] = "获取{item:2592} ×111",
+	["For 37 Bolts of Woolen Cloth."] = "用于制作 37 卷毛布卷。",
 
 	-- Step 10: Train Journeyman Tailoring
 	-- {skill:197} Tailoring
-	["Train Journeyman {skill:197}"] = "",
+	["Train Journeyman {skill:197}"] = "学习中级{skill:197}",
 
 	-- Step 11: Learn Bolt of Woolen Cloth
 	-- {spell:2964} Bolt of Woolen Cloth
-	["Learn {spell:2964}"] = "",
+	["Learn {spell:2964}"] = "学习{spell:2964}",
 
 	-- Step 12: Learn Woolen Cape
 	-- {spell:2402} Woolen Cape
-	["Learn {spell:2402}"] = "",
-	["For 80-95: taught now, saving a trip."] = "",
+	["Learn {spell:2402}"] = "学习{spell:2402}",
+	["For 80-95: taught now, saving a trip."] = "用于 80-95 点，现在学可少跑一趟。",
 
 	-- Step 13: Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
-	["Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders"] = "",
-	["No points past 75 until Journeyman."] = "",
+	["Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders"] = "制作 37 卷毛布卷 · 留着制作斗篷和护肩",
+	["No points past 75 until Journeyman."] = "学会中级裁缝后，技能才能超过 75 点。",
 
 	-- Step 14: Learn Woolen Cape
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "指南前面已安排在 55 点时学习。",
 
 	-- Step 15: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
-	["Craft 22 Woolen Capes until 95"] = "",
-	["These carry on from wherever the bolts left you."] = "",
+	["Craft 22 Woolen Capes until 95"] = "制作 22 件毛纺斗篷 至 95",
+	["These carry on from wherever the bolts left you."] = "做完布卷后，从当前技能点继续练。",
 
 	-- Step 16: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
-	["Learn {spell:3848}"] = "",
+	["Learn {spell:3848}"] = "学习{spell:3848}",
 
 	-- Step 17: Craft 5 Double-stitched Woolen Shoulders until 100
 	-- {spell:3848} Double-stitched Woolen Shoulders
-	["Craft 5 {spell:3848} until 100"] = "",
+	["Craft 5 {spell:3848} until 100"] = "制作{spell:3848} ×5 至 100",
 
 	-- Step 18: Get 220 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 220 {item:4306}"] = "",
-	["For 55 Bolts of Silk Cloth."] = "",
+	["Get 220 {item:4306}"] = "获取{item:4306} ×220",
+	["For 55 Bolts of Silk Cloth."] = "用于制作 55 卷丝绸卷。",
 
 	-- Step 19: Learn Bolt of Silk Cloth
 	-- {spell:3839} Bolt of Silk Cloth
-	["Learn {spell:3839}"] = "",
+	["Learn {spell:3839}"] = "学习{spell:3839}",
 
 	-- Step 20: Craft 55 Bolts of Silk Cloth · keep them for the hoods and packs
-	["Craft 55 Bolts of Silk Cloth · keep them for the hoods and packs"] = "",
+	["Craft 55 Bolts of Silk Cloth · keep them for the hoods and packs"] = "制作 55 卷丝绸卷 · 留着制作头巾和背包",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 120."] = "",
+	["They take {skill:197} to about 120."] = "这一批可把{skill:197}练到约 120 点。",
 
 	-- Step 21: Learn Azure Silk Hood
 	-- {spell:8760} Azure Silk Hood
-	["Learn {spell:8760}"] = "",
+	["Learn {spell:8760}"] = "学习{spell:8760}",
 
 	-- Step 22: Craft 5 Azure Silk Hoods until 125
 	-- plural, as words: Azure Silk Hoods = {item:7048} Azure Silk Hood
-	["Craft 5 Azure Silk Hoods until 125"] = "",
+	["Craft 5 Azure Silk Hoods until 125"] = "制作 5 条碧蓝丝质头巾 至 125",
 
 	-- Step 23: Get 30 Heavy Leather
 	-- {item:4234} Heavy Leather
-	["Get 30 {item:4234}"] = "",
+	["Get 30 {item:4234}"] = "获取{item:4234} ×30",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
-	["For 15 Small Silk Packs."] = "",
+	["For 15 Small Silk Packs."] = "用于制作 15 个丝绸小包。",
 
 	-- Step 24: Learn Small Silk Pack
 	-- {spell:3813} Small Silk Pack
-	["Learn {spell:3813}"] = "",
+	["Learn {spell:3813}"] = "学习{spell:3813}",
 
 	-- Step 25: Craft 15 Small Silk Packs until 140
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
-	["Craft 15 Small Silk Packs until 140"] = "",
+	["Craft 15 Small Silk Packs until 140"] = "制作 15 个丝绸小包 至 140",
 
 	-- Step 26: Buy 40 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 40 {item:2321}"] = "",
+	["Buy 40 {item:2321}"] = "购买{item:2321} ×40",
 	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
-	["For 20 Crimson Silk Vests."] = "",
+	["For 20 Crimson Silk Vests."] = "用于制作 20 件深红丝质外衣。",
 
 	-- Step 27: Buy 74 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 74 {item:2604}"] = "",
-	["For the crafts to 200."] = "",
+	["Buy 74 {item:2604}"] = "购买{item:2604} ×74",
+	["For the crafts to 200."] = "用于将技能练到 200 点。",
 
 	-- Step 28: Buy 100 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 100 {item:4291}"] = "",
+	["Buy 100 {item:4291}"] = "购买{item:4291} ×100",
 
 	-- Step 29: Get 115 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 115 {item:4338}"] = "",
-	["For 23 Bolts of Mageweave."] = "",
+	["Get 115 {item:4338}"] = "获取{item:4338} ×115",
+	["For 23 Bolts of Mageweave."] = "用于制作 23 卷魔纹布卷。",
 
 	-- Step 30: Train Expert Tailoring
 	-- {skill:197} Tailoring
-	["Train Expert {skill:197}"] = "",
+	["Train Expert {skill:197}"] = "学习高级{skill:197}",
 
 	-- Step 31: Learn Bolt of Mageweave
 	-- {spell:3865} Bolt of Mageweave
-	["Learn {spell:3865}"] = "",
+	["Learn {spell:3865}"] = "学习{spell:3865}",
 
 	-- Step 32: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
-	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "",
+	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "制作 23 卷魔纹布卷 · 留到 185 点制作护腿",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "",
+	["They take {skill:197} to about 150."] = "这一批可把{skill:197}练到约 150 点。",
 
 	-- Step 33: Get 320 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 320 {item:4306}"] = "",
-	["For 80 Bolts of Silk Cloth."] = "",
+	["Get 320 {item:4306}"] = "获取{item:4306} ×320",
+	["For 80 Bolts of Silk Cloth."] = "用于制作 80 卷丝绸卷。",
 
 	-- Step 34: Learn Bolt of Silk Cloth
-	["Taught at 100, earlier in the guide."] = "",
+	["Taught at 100, earlier in the guide."] = "指南前面已安排在 100 点时学习。",
 
 	-- Step 35: Craft 80 Bolts of Silk Cloth
-	["Craft 80 Bolts of Silk Cloth"] = "",
-	["Parts for the vests; no skill points from these."] = "",
+	["Craft 80 Bolts of Silk Cloth"] = "制作 80 卷丝绸卷",
+	["Parts for the vests; no skill points from these."] = "留作制作外衣的材料，做布卷不会涨技能。",
 
 	-- Step 36: Learn Crimson Silk Vest
 	-- {spell:8791} Crimson Silk Vest
-	["Learn {spell:8791}"] = "",
+	["Learn {spell:8791}"] = "学习{spell:8791}",
 
 	-- Step 37: Craft 20 Crimson Silk Vests until 170
 	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
-	["Craft 20 Crimson Silk Vests until 170"] = "",
+	["Craft 20 Crimson Silk Vests until 170"] = "制作 20 件深红丝质外衣 至 170",
 
 	-- Step 38: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 272 {item:4306}"] = "",
-	["For 68 Bolts of Silk Cloth."] = "",
+	["Get 272 {item:4306}"] = "获取{item:4306} ×272",
+	["For 68 Bolts of Silk Cloth."] = "用于制作 68 卷丝绸卷。",
 
 	-- Step 40: Craft 68 Bolts of Silk Cloth
-	["Craft 68 Bolts of Silk Cloth"] = "",
-	["Parts for the pantaloons; no skill points from these."] = "",
+	["Craft 68 Bolts of Silk Cloth"] = "制作 68 卷丝绸卷",
+	["Parts for the pantaloons; no skill points from these."] = "留作制作长裤的材料，做布卷不会涨技能。",
 
 	-- Step 41: Learn Crimson Silk Pantaloons
 	-- {spell:8799} Crimson Silk Pantaloons
-	["Learn {spell:8799}"] = "",
+	["Learn {spell:8799}"] = "学习{spell:8799}",
 
 	-- Step 42: Learn Black Mageweave Leggings
 	-- {spell:12049} Black Mageweave Leggings
-	["Learn {spell:12049}"] = "",
-	["For 185-200: taught now, saving a trip."] = "",
+	["Learn {spell:12049}"] = "学习{spell:12049}",
+	["For 185-200: taught now, saving a trip."] = "用于 185-200 点，现在学可少跑一趟。",
 
 	-- Step 43: Craft 17 Crimson Silk Pantaloons until 185
 	-- {item:7062} Crimson Silk Pantaloons
-	["Craft 17 {item:7062} until 185"] = "",
+	["Craft 17 {item:7062} until 185"] = "制作{item:7062} ×17 至 185",
 
 	-- Step 44: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 105 {item:4338}"] = "",
-	["For 21 Bolts of Mageweave."] = "",
+	["Get 105 {item:4338}"] = "获取{item:4338} ×105",
+	["For 21 Bolts of Mageweave."] = "用于制作 21 卷魔纹布卷。",
 
 	-- Step 45: Learn Bolt of Mageweave
-	["Taught at 140, earlier in the guide."] = "",
+	["Taught at 140, earlier in the guide."] = "指南前面已安排在 140 点时学习。",
 
 	-- Step 46: Craft 21 Bolts of Mageweave
-	["Craft 21 Bolts of Mageweave"] = "",
-	["Parts for the leggings; no skill points from these."] = "",
+	["Craft 21 Bolts of Mageweave"] = "制作 21 卷魔纹布卷",
+	["Parts for the leggings; no skill points from these."] = "留作制作护腿的材料，做布卷不会涨技能。",
 
 	-- Step 47: Learn Black Mageweave Leggings
-	["Taught at 170, earlier in the guide."] = "",
+	["Taught at 170, earlier in the guide."] = "指南前面已安排在 170 点时学习。",
 
 	-- Step 48: Craft 22 Black Mageweave Leggings until 200
 	-- {item:9999} Black Mageweave Leggings
-	["Craft 22 {item:9999} until 200"] = "",
-	["Yellow all the way: short of 200? A few more do it."] = "",
+	["Craft 22 {item:9999} until 200"] = "制作{item:9999} ×22 至 200",
+	["Yellow all the way: short of 200? A few more do it."] = "这一段配方始终是黄色，没到 200 点就再做几件。",
 
 	-- Step 49: Buy 44 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Buy 44 {item:8343}"] = "",
-	["For the crafts to 280."] = "",
+	["Buy 44 {item:8343}"] = "购买{item:8343} ×44",
+	["For the crafts to 280."] = "用于将技能练到 280 点。",
 
 	-- Step 50: Buy 34 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 34 {item:2604}"] = "",
+	["Buy 34 {item:2604}"] = "购买{item:2604} ×34",
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
-	["For 17 Red Mageweave Bags."] = "",
+	["For 17 Red Mageweave Bags."] = "用于制作 17 个红色魔纹包。",
 
 	-- Step 51: Buy 74 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 74 {item:14341}"] = "",
+	["Buy 74 {item:14341}"] = "购买{item:14341} ×74",
 
 	-- Step 52: Get 75 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 75 {item:4338}"] = "",
-	["For 15 Bolts of Mageweave."] = "",
+	["Get 75 {item:4338}"] = "获取{item:4338} ×75",
+	["For 15 Bolts of Mageweave."] = "用于制作 15 卷魔纹布卷。",
 
 	-- Step 53: Train Artisan Tailoring
 	-- {skill:197} Tailoring
-	["Train Artisan {skill:197}"] = "",
+	["Train Artisan {skill:197}"] = "学习专家级{skill:197}",
 
 	-- Step 54: Learn Black Mageweave Shoulders
 	-- {spell:12074} Black Mageweave Shoulders
-	["Learn {spell:12074}"] = "",
-	["For 200-205: taught now, saving a trip."] = "",
+	["Learn {spell:12074}"] = "学习{spell:12074}",
+	["For 200-205: taught now, saving a trip."] = "用于 200-205 点，现在学可少跑一趟。",
 
 	-- Step 55: Learn Red Mageweave Bag
 	-- {spell:12079} Red Mageweave Bag
-	["Learn {spell:12079}"] = "",
-	["For 215-225: taught now, saving a trip."] = "",
+	["Learn {spell:12079}"] = "学习{spell:12079}",
+	["For 215-225: taught now, saving a trip."] = "用于 215-225 点，现在学可少跑一趟。",
 
 	-- Step 57: Craft 15 Bolts of Mageweave
-	["Craft 15 Bolts of Mageweave"] = "",
-	["Parts for the shoulders; no skill points from these."] = "",
+	["Craft 15 Bolts of Mageweave"] = "制作 15 卷魔纹布卷",
+	["Parts for the shoulders; no skill points from these."] = "留作制作护肩的材料，做布卷不会涨技能。",
 
 	-- Step 58: Craft 5 Black Mageweave Shoulders until 205
 	-- {item:10027} Black Mageweave Shoulders
-	["Craft 5 {item:10027} until 205"] = "",
+	["Craft 5 {item:10027} until 205"] = "制作{item:10027} ×5 至 205",
 
 	-- Step 59: Get 115 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 115 Runecloths"] = "",
-	["For 23 Bolts of Runecloth."] = "",
+	["Get 115 Runecloths"] = "获取 115 块符文布",
+	["For 23 Bolts of Runecloth."] = "用于制作 23 卷符文布卷。",
 
 	-- Step 60: Learn Bolt of Runecloth
 	-- {spell:18401} Bolt of Runecloth
-	["Learn {spell:18401}"] = "",
+	["Learn {spell:18401}"] = "学习{spell:18401}",
 
 	-- Step 61: Craft 23 Bolts of Runecloth · keep them for the belts at 225
-	["Craft 23 Bolts of Runecloth · keep them for the belts at 225"] = "",
+	["Craft 23 Bolts of Runecloth · keep them for the belts at 225"] = "制作 23 卷符文布卷 · 留到 225 点制作腰带",
 	-- {skill:197} Tailoring
-	["They take {skill:197} to about 215."] = "",
+	["They take {skill:197} to about 215."] = "这一批可把{skill:197}练到约 215 点。",
 
 	-- Step 62: Get 340 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 340 {item:4338}"] = "",
-	["For 68 Bolts of Mageweave."] = "",
+	["Get 340 {item:4338}"] = "获取{item:4338} ×340",
+	["For 68 Bolts of Mageweave."] = "用于制作 68 卷魔纹布卷。",
 
 	-- Step 64: Craft 68 Bolts of Mageweave
-	["Craft 68 Bolts of Mageweave"] = "",
-	["Parts for the bags; no skill points from these."] = "",
+	["Craft 68 Bolts of Mageweave"] = "制作 68 卷魔纹布卷",
+	["Parts for the bags; no skill points from these."] = "留作制作背包的材料，做布卷不会涨技能。",
 
 	-- Step 65: Learn Red Mageweave Bag
-	["Taught at 200, earlier in the guide."] = "",
+	["Taught at 200, earlier in the guide."] = "指南前面已安排在 200 点时学习。",
 
 	-- Step 66: Craft 17 Red Mageweave Bags until 225
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
-	["Craft 17 Red Mageweave Bags until 225"] = "",
-	["Yellow all the way; the belts next carry on."] = "",
+	["Craft 17 Red Mageweave Bags until 225"] = "制作 17 个红色魔纹包 至 225",
+	["Yellow all the way; the belts next carry on."] = "这一段配方始终是黄色，接下来可以做腰带继续练。",
 
 	-- Step 67: Get 245 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 245 Runecloths"] = "",
-	["For 49 Bolts of Runecloth."] = "",
+	["Get 245 Runecloths"] = "获取 245 块符文布",
+	["For 49 Bolts of Runecloth."] = "用于制作 49 卷符文布卷。",
 
 	-- Step 68: Learn Bolt of Runecloth
-	["Taught at 205, earlier in the guide."] = "",
+	["Taught at 205, earlier in the guide."] = "指南前面已安排在 205 点时学习。",
 
 	-- Step 69: Craft 49 Bolts of Runecloth
-	["Craft 49 Bolts of Runecloth"] = "",
-	["Parts for the belts; no skill points from these."] = "",
+	["Craft 49 Bolts of Runecloth"] = "制作 49 卷符文布卷",
+	["Parts for the belts; no skill points from these."] = "留作制作腰带的材料，做布卷不会涨技能。",
 
 	-- Step 70: Learn Runecloth Belt
 	-- {spell:18402} Runecloth Belt
-	["Learn {spell:18402}"] = "",
+	["Learn {spell:18402}"] = "学习{spell:18402}",
 
 	-- Step 71: Craft 24 Runecloth Belts until 240
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["Craft 24 Runecloth Belts until 240"] = "",
-	["No points past 225 until Artisan is trained."] = "",
+	["Craft 24 Runecloth Belts until 240"] = "制作 24 条符文布腰带 至 240",
+	["No points past 225 until Artisan is trained."] = "学了这一专业的大师级后，技能才能超过 225 点。",
 
 	-- Step 72: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 220 Runecloths"] = "",
-	["For 44 Bolts of Runecloth."] = "",
+	["Get 220 Runecloths"] = "获取 220 块符文布",
+	["For 44 Bolts of Runecloth."] = "用于制作 44 卷符文布卷。",
 
 	-- Step 73: Get 44 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 44 {item:8170}"] = "",
+	["Get 44 {item:8170}"] = "获取{item:8170} ×44",
 	-- {item:13863} Runecloth Gloves
-	["For 11 {item:13863}."] = "",
+	["For 11 {item:13863}."] = "用于制作{item:13863} ×11。",
 
 	-- Step 75: Craft 44 Bolts of Runecloth
-	["Craft 44 Bolts of Runecloth"] = "",
-	["Parts for the gloves; no skill points from these."] = "",
+	["Craft 44 Bolts of Runecloth"] = "制作 44 卷符文布卷",
+	["Parts for the gloves; no skill points from these."] = "留作制作手套的材料，做布卷不会涨技能。",
 
 	-- Step 76: Buy Pattern: Runecloth Gloves · Qia
 	-- {item:14481} Pattern: Runecloth Gloves · {npc:11189} Qia
-	["Buy {item:14481} · {npc:11189}"] = "",
+	["Buy {item:14481} · {npc:11189}"] = "购买{item:14481} · {npc:11189}",
 	-- {area:2255} Everlook · {zone:1452} Winterspring
-	["In the {area:2255} bank building, {zone:1452}."] = "",
+	["In the {area:2255} bank building, {zone:1452}."] = "在{area:2255}的银行大楼里，位于{zone:1452}。",
 
 	-- Step 77: Use Pattern: Runecloth Gloves
 	-- {item:14481} Pattern: Runecloth Gloves
-	["Use {item:14481}"] = "",
+	["Use {item:14481}"] = "使用{item:14481}",
 	-- {item:13863} Runecloth Gloves
-	["It teaches {item:13863}."] = "",
+	["It teaches {item:13863}."] = "使用后学会制作{item:13863}。",
 
 	-- Step 78: Craft 11 Runecloth Gloves until 250
 	-- {item:13863} Runecloth Gloves
-	["Craft 11 {item:13863} until 250"] = "",
+	["Craft 11 {item:13863} until 250"] = "制作{item:13863} ×11 至 250",
 
 	-- Step 79: Get 975 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 975 Runecloths"] = "",
-	["For 195 Bolts of Runecloth."] = "",
+	["Get 975 Runecloths"] = "获取 975 块符文布",
+	["For 195 Bolts of Runecloth."] = "用于制作 195 卷符文布卷。",
 
 	-- Step 80: Get 39 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
-	["Get 39 {item:14227}"] = "",
+	["Get 39 {item:14227}"] = "获取{item:14227} ×39",
 	-- {item:254123} Runecloth Cuffs
-	["For 39 {item:254123}."] = "",
+	["For 39 {item:254123}."] = "用于制作{item:254123} ×39。",
 
 	-- Step 82: Craft 195 Bolts of Runecloth
-	["Craft 195 Bolts of Runecloth"] = "",
-	["Parts for the cuffs; no skill points from these."] = "",
+	["Craft 195 Bolts of Runecloth"] = "制作 195 卷符文布卷",
+	["Parts for the cuffs; no skill points from these."] = "留作制作护腕的材料，做布卷不会涨技能。",
 
 	-- Step 83: Buy Pattern: Runecloth Cuffs · Pexmit
 	-- {item:254124} Pattern: Runecloth Cuffs · {npc:266901} Pexmit
-	["Buy {item:254124} · {npc:266901}"] = "",
+	["Buy {item:254124} · {npc:266901}"] = "购买{item:254124} · {npc:266901}",
 	-- {npc:266901} Pexmit · {zone:2482} Mount Hyjal
-	["{npc:266901} roams {zone:2482}. It binds when picked up."] = "",
+	["{npc:266901} roams {zone:2482}. It binds when picked up."] = "{npc:266901}会在{zone:2482}四处走动。图样拾取后绑定。",
 
 	-- Step 84: Use Pattern: Runecloth Cuffs
 	-- {item:254124} Pattern: Runecloth Cuffs
-	["Use {item:254124}"] = "",
+	["Use {item:254124}"] = "使用{item:254124}",
 	-- {item:254123} Runecloth Cuffs
-	["It teaches {item:254123}."] = "",
+	["It teaches {item:254123}."] = "使用后学会制作{item:254123}。",
 
 	-- Step 85: Craft 39 Runecloth Cuffs until 280
 	-- {item:254123} Runecloth Cuffs
-	["Craft 39 {item:254123} until 280"] = "",
+	["Craft 39 {item:254123} until 280"] = "制作{item:254123} ×39 至 280",
 
 	-- Step 86: Buy Pattern: Runecloth Shoulders at the Auction House
 	-- {item:14504} Pattern: Runecloth Shoulders
-	["Buy {item:14504} at the Auction House"] = "",
-	["A world drop: with it, the shoulders reach 300."] = "",
-	["None listed, or too dear"] = "",
+	["Buy {item:14504} at the Auction House"] = "在拍卖行购买{item:14504}",
+	["A world drop: with it, the shoulders reach 300."] = "图样为世界掉落，做护肩可以练到 300 点。",
+	["None listed, or too dear"] = "拍卖行没货或太贵",
 
 	-- Step 87: Buy Pattern: Wizardweave Turban at the Auction House
 	-- {item:14505} Pattern: Wizardweave Turban
-	["Buy {item:14505} at the Auction House"] = "",
-	["A rarer world drop: with it, the turbans reach 300."] = "",
+	["Buy {item:14505} at the Auction House"] = "在拍卖行购买{item:14505}",
+	["A rarer world drop: with it, the turbans reach 300."] = "这张图样的世界掉落更稀有，做头巾可以练到 300 点。",
 
 	-- Step 88: Use Pattern: Runecloth Shoulders
 	-- {item:14504} Pattern: Runecloth Shoulders
-	["Use {item:14504}"] = "",
+	["Use {item:14504}"] = "使用{item:14504}",
 	-- {item:13867} Runecloth Shoulders
-	["It teaches {item:13867}."] = "",
+	["It teaches {item:13867}."] = "使用后学会制作{item:13867}。",
 
 	-- Step 89: Use Pattern: Wizardweave Turban
 	-- {item:14505} Pattern: Wizardweave Turban
-	["Use {item:14505}"] = "",
+	["Use {item:14505}"] = "使用{item:14505}",
 	-- {item:14130} Wizardweave Turban
-	["It teaches {item:14130}."] = "",
+	["It teaches {item:14130}."] = "使用后学会制作{item:14130}。",
 
 	-- Step 90: Buy 58 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 58 {item:14341}"] = "",
+	["Buy 58 {item:14341}"] = "购买{item:14341} ×58",
 	-- {item:13867} Runecloth Shoulders
-	["For 58 {item:13867}."] = "",
+	["For 58 {item:13867}."] = "用于制作{item:13867} ×58。",
 
 	-- Step 91: Get 2030 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 2030 Runecloths"] = "",
-	["For 406 Bolts of Runecloth."] = "",
+	["Get 2030 Runecloths"] = "获取 2030 块符文布",
+	["For 406 Bolts of Runecloth."] = "用于制作 406 卷符文布卷。",
 
 	-- Step 92: Get 232 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 232 {item:8170}"] = "",
+	["Get 232 {item:8170}"] = "获取{item:8170} ×232",
 
 	-- Step 93: Get 116 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
-	["Get 116 {item:14227}"] = "",
+	["Get 116 {item:14227}"] = "获取{item:14227} ×116",
 
 	-- Step 95: Craft 406 Bolts of Runecloth
-	["Craft 406 Bolts of Runecloth"] = "",
+	["Craft 406 Bolts of Runecloth"] = "制作 406 卷符文布卷",
 
 	-- Step 96: Craft 58 Runecloth Shoulders until 300
 	-- {item:13867} Runecloth Shoulders
-	["Craft 58 {item:13867} until 300"] = "",
+	["Craft 58 {item:13867} until 300"] = "制作{item:13867} ×58 至 300",
 
 	-- Step 97: Buy 58 Rune Thread
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
-	["For 58 Wizardweave Turbans."] = "",
+	["For 58 Wizardweave Turbans."] = "用于制作 58 条巫纹头巾。",
 
 	-- Step 98: Get 1740 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 1740 Runecloths"] = "",
-	["For 348 Bolts of Runecloth."] = "",
+	["Get 1740 Runecloths"] = "获取 1740 块符文布",
+	["For 348 Bolts of Runecloth."] = "用于制作 348 卷符文布卷。",
 
 	-- Step 99: Get 58 Star Ruby
 	-- {item:7910} Star Ruby
-	["Get 58 {item:7910}"] = "",
+	["Get 58 {item:7910}"] = "获取{item:7910} ×58",
 
 	-- Step 100: Get 232 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 232 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 232 {item:11176} · Disenchant: Professions tab (K by default)"] = "获取{item:11176} ×232 · 分解：专业技能页（默认 K 键）",
 
 	-- Step 102: Craft 348 Bolts of Runecloth
-	["Craft 348 Bolts of Runecloth"] = "",
-	["Parts for the turbans; no skill points from these."] = "",
+	["Craft 348 Bolts of Runecloth"] = "制作 348 卷符文布卷",
+	["Parts for the turbans; no skill points from these."] = "留作制作头巾的材料，做布卷不会涨技能。",
 
 	-- Step 103: Craft 58 Wizardweave Turbans until 300
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
-	["Craft 58 Wizardweave Turbans until 300"] = "",
+	["Craft 58 Wizardweave Turbans until 300"] = "制作 58 条巫纹头巾 至 300",
 
 	-- Step 104: Buy 31 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 31 {item:14341}"] = "",
+	["Buy 31 {item:14341}"] = "购买{item:14341} ×31",
 	-- {item:254123} Runecloth Cuffs
-	["For 31 {item:254123}."] = "",
+	["For 31 {item:254123}."] = "用于制作{item:254123} ×31。",
 
 	-- Step 105: Get 775 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 775 Runecloths"] = "",
-	["For 155 Bolts of Runecloth."] = "",
+	["Get 775 Runecloths"] = "获取 775 块符文布",
+	["For 155 Bolts of Runecloth."] = "用于制作 155 卷符文布卷。",
 
 	-- Step 106: Get 31 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
-	["Get 31 {item:14227}"] = "",
+	["Get 31 {item:14227}"] = "获取{item:14227} ×31",
 
 	-- Step 108: Craft 155 Bolts of Runecloth
-	["Craft 155 Bolts of Runecloth"] = "",
-	["Parts for the last cuffs; no skill points from these."] = "",
+	["Craft 155 Bolts of Runecloth"] = "制作 155 卷符文布卷",
+	["Parts for the last cuffs; no skill points from these."] = "留作制作最后一批护腕的材料，做布卷不会涨技能。",
 
 	-- Step 109: Use Pattern: Runecloth Cuffs
-	["Taught at 250, earlier in the guide."] = "",
+	["Taught at 250, earlier in the guide."] = "指南前面已安排在 250 点时学习。",
 
 	-- Step 110: Craft 31 Runecloth Cuffs until 290
 	-- {item:254123} Runecloth Cuffs
-	["Craft 31 {item:254123} until 290"] = "",
-	["Then only the two Auction House patterns reach 300."] = "",
+	["Craft 31 {item:254123} until 290"] = "制作{item:254123} ×31 至 290",
+	["Then only the two Auction House patterns reach 300."] = "接下来要靠拍卖行里的那两张图样才能练到 300 点。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["124 {item:14227} for {item:13867}: it drops from {npc:11739} (level 57-59) at the marked spot, or buy it at the Auction House."] = "为 {item:13867} 准备124份 {item:14227}：标记位置的 {npc:11739}（57—59级）会掉落，也可从拍卖行购买。",

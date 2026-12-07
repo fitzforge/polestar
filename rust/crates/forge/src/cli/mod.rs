@@ -5,6 +5,7 @@
 use std::sync::OnceLock;
 
 pub mod data;
+pub mod diag;
 pub mod doctor;
 pub mod gamedata;
 pub mod guide;
@@ -259,6 +260,7 @@ fn help(name: &str) -> Option<String> {
 {}",
 			data::USAGE
 		),
+		"diag" => diag::USAGE.to_string(),
 		"doctor" => doctor::USAGE.to_string(),
 		"gamedata" => gamedata::USAGE.to_string(),
 		"guide" => GUIDE_HELP.to_string(),
@@ -320,6 +322,7 @@ pub fn run(name: &str, rest: &[String]) -> Option<std::process::ExitCode> {
 	let _ = ARGS.set(argv);
 	Some(match name {
 		"data" => done(data::main),
+		"diag" => done(diag::main),
 		"doctor" => doctor::main(),
 		"gamedata" => done(gamedata::main),
 		"guide" => done(guide::main),

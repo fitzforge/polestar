@@ -62,6 +62,8 @@ function M.SetGradient(self, orientation, minColor, maxColor)
 	self.gradient = { orientation = orientation, min = rgba(minColor), max = rgba(maxColor) }
 end
 function M.SetDesaturation(self, v) self.desaturation = v end
+-- The on/off form (a greyed icon: an item not in the bags) is full desaturation.
+function M.SetDesaturated(self, v) self.desaturation = v and 1 or 0 end
 -- A frame without an explicit level sits one above its parent, as in the
 -- client (and as render.js orders them).
 function M.GetFrameLevel(self)
