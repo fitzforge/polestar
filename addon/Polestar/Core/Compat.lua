@@ -303,6 +303,17 @@ function Compat.GetRunSpeed()
 	return type(run) == "number" and run or nil
 end
 
+-- The player's current movement speed in yd/s (GetUnitSpeed's first value: 0
+-- while standing still, including on a moving ship or lift), or nil when the
+-- client keeps it secret or does not say.
+function Compat.GetPlayerSpeed()
+	if not GetUnitSpeed then return nil end
+	local ok, speed = pcall(GetUnitSpeed, "player")
+	if not ok then return nil end
+	speed = readable(speed)
+	return type(speed) == "number" and speed or nil
+end
+
 -- A spell's cooldown as GetTime start and duration; 0, 0 when it is ready
 -- or the client keeps it secret.
 function Compat.GetSpellCooldown(spellID)
