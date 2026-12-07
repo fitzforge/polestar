@@ -291,7 +291,10 @@ route run), so the gates never queue behind pull requests. Two more take
 a push to `next`'s `forge.yml` jobs (`polestar-next`) but the addon tests'
 build, whose binaries the pull requests reuse on GitHub's runners: `next`'s
 run, which the next batch of merges waits for, never queues behind pull
-requests' runs there. Only code from
+requests' runs there. A push to a `train/` branch is a batch pre-test: the
+next batch of merges merged onto `next` and tested before any of it
+merges. It runs `ci.yml` and `forge.yml` as a push to `next` does, but
+builds no release and saves no cache. Only code from
 this repository's own branches runs there: the `Release data` job runs for
 a pull request whose head branch is in this repository and that changes
 the data (`data/`, `forever-db/`) once it is not a draft (marking a draft
