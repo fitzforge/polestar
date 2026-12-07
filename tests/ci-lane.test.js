@@ -494,6 +494,7 @@ test("the commit whose push last started forge.yml: next's merge, even one whose
 	assert.equal(forgePushCommit('next', path.join(dir, '.git')), later);
 	const r = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'ci-lane.js'), '--forge-commit', 'next', '--git-dir', path.join(dir, '.git')], { encoding: 'utf8' });
 	assert.equal(r.stdout.trim(), later, r.stderr);
+});
 
 // A push to next runs forge.yml's jobs on the self-hosted runners for next (polestar-next), never behind pull requests'
 // runs on GitHub's runners; pull requests, merge groups, main and tags stay on GitHub's. The addon tests' build stays
