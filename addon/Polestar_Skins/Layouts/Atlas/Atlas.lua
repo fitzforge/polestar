@@ -3558,6 +3558,8 @@ local function spec(hooks)
 			["guideWindow.lookupButton"] = false,
 			-- Up next starts open on the rail; folded, the rail shows its heading.
 			["ui.upcomingOpen"] = true,
+			-- Transparent: the title and the tabs stay on screen, not only under the pointer.
+			["ui.barShown"] = true,
 			["guideWindow.allStepsButton"] = true,
 			["guideWindow.lastSteps"] = 1,
 			["guideWindow.stepNumberSize"] = 0.75,
