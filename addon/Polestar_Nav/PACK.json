@@ -73,7 +73,7 @@
 			},
 			"areas": 1894,
 			"occupiedFloor": {
-				"sourceManifestSha256": "9c8854b5763fcdc0a1fa45c79858f736c48f43a5d52feb0986a3180957c686da",
+				"sourceManifestSha256": "1a6cb6c9f41f9f4652a1b7b2d9fa06905226791da36c431477d54a38622645d5",
 				"cluster": 471,
 				"cell": 15594,
 				"layer": 1,
@@ -221,11 +221,11 @@
 					"edges": 8833
 				},
 				"joins": {
-					"ways": 233,
+					"ways": 235,
 					"refused": 11,
 					"falls": 16,
 					"floors": 53,
-					"arcs": 378,
+					"arcs": 380,
 					"entrances": 6,
 					"edges": 26435,
 					"components": 32
@@ -237,7 +237,7 @@
 					"dearer": 24,
 					"gone": 115
 				},
-				"places": 679,
+				"places": 683,
 				"unplaced": 6,
 				"unreachedFloors": 82189,
 				"unreachedBases": 61574,
@@ -252,8 +252,8 @@
 			"components": 3384,
 			"clampedCosts": 0,
 			"maxDegree": 63,
-			"rawBytes": 51269437,
-			"packedBytes": 25809646,
+			"rawBytes": 51269447,
+			"packedBytes": 25809654,
 			"files": 51,
 			"hubs": 94,
 			"roads": {
@@ -366,7 +366,7 @@
 		"Polestar_Nav_Kalimdor/Nav1_12.lua": "1a178a038d37e4a34409662bf60e6d2117ba5f92ecc09a72bbc0ee62de6bc632",
 		"Polestar_Nav_Kalimdor/Nav1_13.lua": "df1625cadf685d0d04f398185051c8012df260fdd1026bab051fb10331b263b6",
 		"Polestar_Nav_Kalimdor/Nav1_14.lua": "06811ae3b55fc31ab6c48cfb7e0ef5df8efc1e6d626c61e23c1a64da214a131b",
-		"Polestar_Nav_Kalimdor/Nav1_15.lua": "0856859d3fd28a4c243df13f57933e5639a3659698e0d140003b83d53955307d",
+		"Polestar_Nav_Kalimdor/Nav1_15.lua": "532b05d2a7c8033a4de6614f9b79dbe3a90c851f9d83f7e74a63cd0182204b83",
 		"Polestar_Nav_Kalimdor/Nav1_16.lua": "fdef88cc0b7f4da8b1584c88db08d7ad64c40a6c5a8f96cb49561a1160c38ccc",
 		"Polestar_Nav_Kalimdor/Nav1_17.lua": "f67120820491fcf2a0aea52ea8f2aa1919a44659a3bbdf5ab7ffee1a32b0029a",
 		"Polestar_Nav_Kalimdor/Nav1_18.lua": "8654151cfae909f790992a0a0832f079544b3c4d4b26ec03955b84f6bbe680fa",
@@ -542,7 +542,7 @@
 	},
 	"import": {
 		"command": "node tools/lib/nav/import-regions.js",
-		"manifestSha256": "7976fd30f8242b0f6971fa6b824a871f56ec7c37b138f1b83b43b9a91a6551b9",
+		"manifestSha256": "4e233b9a7f5d3dd940d4a4d524af0816f63103d7696590965df12110112bc14a",
 		"terminalSha256": {
 			"0": "38288a037e6fb2397f1cd26f36cd9f8bfa74a743508c3408e12db62ff40cff7a",
 			"1": "823b7365bf07629fc79c187decf2921f18e6dd518255b9ad1266d5814e842a75",
@@ -565,9 +565,9 @@
 			"data/forever/spawnz.json": "266d149082242e4fd987107099ebfcf8ebbece8b4078349ca9af9f82dc214036",
 			"data/sources/wago/1.60.1.70888/AreaTable.csv": "6e34c93426bf9ba46dfc8f7dd1b140bb556c1bf2a6ace8a1a3556f434c8c6989",
 			"data/crossings.json": "e5d971ccd1c6f01b51fe0b5a12ce5e6e6610b0681954e93c939326b70ffd0e5a",
-			"joins.json": "c285c3ae3d68971c43b3ab4b3f5e92e9c4ccac4f81fe8a18b74135d3107f3564"
+			"joins.json": "c28899a75851b73cb4e8acf8a2aef9978ec20a910ab82e733d1a89d2bd219514"
 		},
-		"packManifestSha256": "954c56f3c95d3923eadfc97751d02fed94a685ada6fd5edf78604989400dccbb",
+		"packManifestSha256": "6beb3503d3f6e5a0808d795883c31a32e0d23474caa22202a2a01bc3ce0c0a82",
 		"graft": {
 			"baseManifestSha256": "bcbe88bbe5a93e8d483150433273ca606721c35d84570d8c8525825f2bec3088",
 			"plainManifestSha256": "03b28056dafa3619f6241105d73b2a42a18ff454cd3fa54720b04242572db1db",
@@ -577,7 +577,7 @@
 				"Polestar_Nav_Kalimdor/TerminalGround.lua"
 			]
 		},
-		"derivedManifestSha256": "9c8854b5763fcdc0a1fa45c79858f736c48f43a5d52feb0986a3180957c686da",
-		"rebuiltManifestSha256": "7976fd30f8242b0f6971fa6b824a871f56ec7c37b138f1b83b43b9a91a6551b9"
+		"derivedManifestSha256": "1a6cb6c9f41f9f4652a1b7b2d9fa06905226791da36c431477d54a38622645d5",
+		"rebuiltManifestSha256": "4e233b9a7f5d3dd940d4a4d524af0816f63103d7696590965df12110112bc14a"
 	}
 }
