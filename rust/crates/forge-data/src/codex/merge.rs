@@ -2259,7 +2259,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				for id in ids.items() {
 					let r = recs.get(&kstr(&id));
 					if r.truthy() && r.get("instance").as_str() == Some(&*key) {
-						r.set("wing", V::str(&*wing));
+						r.set("wing", V::str(&wing));
 					}
 				}
 			}
