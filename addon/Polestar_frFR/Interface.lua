@@ -6326,6 +6326,7 @@ L["Refining the travel order. Travel times are estimates."] = "Affinage de l'ord
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "Les estimations de trajet sont incomplètes. L'ordre utilise les estimations disponibles et des distances approximatives."
 L["Waiting for your quest log."] = "En attente de votre journal de quêtes."
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "Le guide des quêtes à rendre n'a pas pu se charger. Vérifiez que l'addon Polestar_Codex est installé et activé."
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "Butin rare : %s"

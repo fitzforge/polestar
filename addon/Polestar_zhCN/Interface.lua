@@ -6183,6 +6183,7 @@ L["Refining the travel order. Travel times are estimates."] = "正在优化路�
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "路程估算不完整。顺序使用现有的估算和大致距离。"
 L["Waiting for your quest log."] = "正在等待你的任务日志。"
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "交还任务指南无法加载。请检查插件 Polestar_Codex 是否已安装并启用。"
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "掉落率低：%s"

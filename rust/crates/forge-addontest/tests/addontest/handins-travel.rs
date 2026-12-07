@@ -155,3 +155,28 @@ emit({before=before,after=checkpoints,count=order and #order or 0,partial=partia
 	assert_eq!(out["count"], 3);
 	assert_eq!(out["partial"], true);
 }
+
+// #5429 (a druid in Gadgetzan): Teleport: Moonglade put Teldrassil's hand-in first, then the way back to the two
+// hand-ins in Tanaris, as only the player's first leg could take the teleport. A class teleport has no cooldown: from
+// the near stops it serves as well, so they come first. Here: the player by West Hold with two hand-ins beside them,
+// and two across the sea in Farland, one by where a class teleport lands and one at the boat's pier.
+#[test]
+fn a_class_teleport_serves_the_far_stops_after_the_near_ones() {
+	let out = run(r#"
+local N, nav, R = Polestar.Nav, stub.nav, Polestar.HandinRoute
+nav.faction = 'Alliance'; nav.useTravelWorld(); nav.place(0, 790)
+Polestar.Compat.IsSpellKnown = function(id) return id == 18960 end
+Polestar.Transit.Register({ teleports = { { cast = 10, name = 'Teleport: Grove', spell = 18960, to = { 'Farland Grove', 1, 100, 0, 9001, 50, 40, 'l' } } } })
+local stops = {}
+for i, p in ipairs({ { map = 9001, x = 50, y = 80 }, { map = 9001, x = 50, y = 10 }, { map = 9000, x = 10.5, y = 40 }, { map = 9000, x = 10.5, y = 30 } }) do
+	stops[i] = { key = tostring(i), inP = p, outP = p, deps = {} }
+end
+local order
+R.Refine(stops, { map = 9000, x = 10.5, y = 50 }, function() return true end, function(o) order = o end)
+for _ = 1, 600 do if order then break end; stub.advance(0.05) end
+emit({ order = order or false })
+"#);
+	let order: Vec<u64> = out["order"].as_array().expect("an order").iter().map(|v| v.as_u64().unwrap()).collect();
+	assert_eq!(&order[..2], &[3, 4], "the two hand-ins beside the player first, not the grove the teleport reaches: {order:?}");
+	assert_eq!(order[2], 1, "then the teleport to the grove, from where the near ones are done: {order:?}");
+}
