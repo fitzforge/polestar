@@ -183,12 +183,12 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 	// The ground trail (#705): its painter and introduction, loaded when the trail is turned on or its introduction opens.
 	(
 		"Polestar_GroundTrail",
-		["Polestar-Bodenspur", "Polestar: rastro en el suelo", "Polestar: rastro en el suelo", "Polestar : piste au sol", "Polestar 지면 길잡이", "Polestar: rastro no chão", "Polestar: след на земле", "Polestar 地面轨迹", "Polestar 地面軌跡"],
+		["Polestar-Bodenspur", "Polestar: rastro en el suelo", "Polestar: rastro en el suelo", "Polestar : traînée au sol", "Polestar 지면 길잡이", "Polestar: rastro no chão", "Polestar: след на земле", "Polestar 地面轨迹", "Polestar 地面軌跡"],
 		[
 			"Teil von Polestar: die Bodenspur, Funken vor dir entlang deiner Route. Wird geladen, wenn du sie einschaltest.",
 			"Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.",
 			"Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.",
-			"Fait partie de Polestar : la piste au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l'activez.",
+			"Fait partie de Polestar : la traînée au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l'activez.",
 			"Polestar의 일부: 지면 길잡이, 경로를 따라 앞쪽 바닥에 반짝임을 그립니다. 켤 때 불러옵니다.",
 			"Parte do Polestar: o rastro no chão, brilhos à sua frente ao longo da rota. Carregado ao ativá-lo.",
 			"Часть Polestar: след на земле, искры впереди вдоль вашего маршрута. Загружается, когда вы его включаете.",

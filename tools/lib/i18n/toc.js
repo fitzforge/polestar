@@ -152,12 +152,12 @@ const TEXT = {
 
 	// The ground trail (#705): its painter and introduction, loaded when the trail is turned on or its introduction opens.
 	Polestar_GroundTrail: {
-		title: { deDE: 'Polestar-Bodenspur', esES: 'Polestar: rastro en el suelo', esMX: 'Polestar: rastro en el suelo', frFR: 'Polestar : piste au sol', koKR: 'Polestar 지면 길잡이', ptBR: 'Polestar: rastro no chão', ruRU: 'Polestar: след на земле', zhCN: 'Polestar 地面轨迹', zhTW: 'Polestar 地面軌跡' },
+		title: { deDE: 'Polestar-Bodenspur', esES: 'Polestar: rastro en el suelo', esMX: 'Polestar: rastro en el suelo', frFR: 'Polestar : traînée au sol', koKR: 'Polestar 지면 길잡이', ptBR: 'Polestar: rastro no chão', ruRU: 'Polestar: след на земле', zhCN: 'Polestar 地面轨迹', zhTW: 'Polestar 地面軌跡' },
 		notes: {
 			deDE: 'Teil von Polestar: die Bodenspur, Funken vor dir entlang deiner Route. Wird geladen, wenn du sie einschaltest.',
 			esES: 'Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.',
 			esMX: 'Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.',
-			frFR: 'Fait partie de Polestar : la piste au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l\'activez.',
+			frFR: 'Fait partie de Polestar : la traînée au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l\'activez.',
 			koKR: 'Polestar의 일부: 지면 길잡이, 경로를 따라 앞쪽 바닥에 반짝임을 그립니다. 켤 때 불러옵니다.',
 			ptBR: 'Parte do Polestar: o rastro no chão, brilhos à sua frente ao longo da rota. Carregado ao ativá-lo.',
 			ruRU: 'Часть Polestar: след на земле, искры впереди вдоль вашего маршрута. Загружается, когда вы его включаете.',

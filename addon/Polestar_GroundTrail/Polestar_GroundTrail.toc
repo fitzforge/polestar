@@ -7,8 +7,8 @@
 ## Notes-esES: Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.
 ## Title-esMX: Polestar: rastro en el suelo
 ## Notes-esMX: Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.
-## Title-frFR: Polestar : piste au sol
-## Notes-frFR: Fait partie de Polestar : la piste au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l'activez.
+## Title-frFR: Polestar : traînée au sol
+## Notes-frFR: Fait partie de Polestar : la traînée au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l'activez.
 ## Title-koKR: Polestar 지면 길잡이
 ## Notes-koKR: Polestar의 일부: 지면 길잡이, 경로를 따라 앞쪽 바닥에 반짝임을 그립니다. 켤 때 불러옵니다.
 ## Title-ptBR: Polestar: rastro no chão
