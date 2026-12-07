@@ -454,3 +454,21 @@ test("forge's cache key: every rust/ file but forge-addontest's own tests, from 
 		assert.notEqual(key(), before, `${rel} changes it`);
 	}
 });
+
+// A push to next runs forge.yml's jobs on the self-hosted runners for next (polestar-next), never behind pull requests'
+// runs on GitHub's runners; pull requests, merge groups, main and tags stay on GitHub's. The addon tests' build stays
+// there for every event: its binaries are cached for the pull requests. A self-hosted job installs no toolchain and
+// saves no Rust cache.
+test("forge.yml: a push to next's jobs on the polestar-next runners, everything else on GitHub's", () => {
+	const text = workflow('forge.yml');
+	const NEXT = "${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('[\"self-hosted\", \"polestar-next\"]') || 'ubuntu-latest' }}";
+	for (const name of ['lane', 'rust', 'addontest', 'check', 'msrv', 'wasm']) assert.match(jobOf(text, name), new RegExp(`^ {4}runs-on: ${NEXT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'), `${name} on polestar-next for next's pushes`);
+	assert.match(jobOf(text, 'addontest-bin'), /^ {4}runs-on: ubuntu-latest$/m, "the addon tests' build on GitHub's runners");
+	for (const name of ['rust', 'msrv', 'wasm']) {
+		const job = jobOf(text, name);
+		for (const m of job.matchAll(/- uses: dtolnay\/rust-toolchain@[^\n]*\n {8}if: ([^\n]*)/g)) assert.match(m[1], /^runner\.environment == 'github-hosted'/, `${name}: no toolchain install on the self-hosted runner`);
+		assert.ok(!/- uses: dtolnay\/rust-toolchain@[^\n]*\n {8}with:/.test(job), `${name}: every toolchain install is GitHub's runners' only`);
+		assert.match(job, /- uses: Swatinem\/rust-cache@[^\n]*\n {8}with:\n(?: {10}.*\n)*? {10}save-if: \$\{\{ runner\.environment == 'github-hosted' \}\}\n/, `${name}: no Rust cache saved from the self-hosted runner`);
+	}
+	assert.match(jobOf(text, 'msrv'), /if \[ "\$RUNNER_ENVIRONMENT" = self-hosted \]; then rustup run "\$rv" rustc --version; else rustup toolchain install/, 'MSRV: the self-hosted runner only checks the toolchain is there');
+});
