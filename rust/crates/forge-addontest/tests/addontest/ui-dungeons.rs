@@ -649,6 +649,8 @@ fn a_page_with_quests_to_pick_up_pick_up_the_quests_is_the_primary_action_the_en
 		emit({ pickup = shown(pg.Pickup), go = shown(pg.Go), quiet = shown(pg.GoQuiet), none = shown(pg.PickupNone), corner = corner(),
 			tip = { pg.Pickup.psTip, pg.Pickup.psTipLines } })
 		done[1486], done[959] = true, true
+		-- The key is owned too (a key still missing would keep the guide: its steps, then the way in).
+		done[90003], done[90004] = true, true
 		stub.fire("QUEST_TURNED_IN", 1486)
 		stub.fire("QUEST_TURNED_IN", 959)
 		DS.Render()
@@ -687,6 +689,8 @@ fn pick_up_the_quests_says_how_many_now_and_how_many_wait_for_a_level_the_tip_li
 			local b = p.Pickup:IsShown() and p.Pickup or p.PickupNone
 			return { label = b.Label:GetText(), tip = b.psTipLines, width = b:GetWidth() > b.Label:GetStringWidth() }
 		end
+		-- The fixture's Wailing Caverns key is owned: a key still missing is a pick-up of its own.
+		done[90003], done[90004] = true, true
 		local at17 = page(17)
 		local at19 = page(19)
 		done[1486] = true
@@ -780,8 +784,8 @@ fn a_finished_pick_up_guide_offers_the_hand_in_while_the_dungeons_quests_are_in_
 	assert_eq!(
 		out[0],
 		json!({
-			"title": "Guide complete",
-			"text": "After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there.",
+			"title": "Quests picked up",
+			"text": "After the run: hand them in and take the follow-ups.",
 			"primary": "Hand in the quests",
 			"secondary": "Choose a guide",
 			"asked": ["wailing-caverns"],
@@ -1054,18 +1058,58 @@ fn map_the_entrance_on_its_zone_with_the_quest_givers_there() {
 		Polestar.Dungeons.Open("wailing-caverns")
 		DS.SetTab("map")
 		local _, _, pg = DS.Frames()
-		emit({ shown = DS.Shown(), note = pg.MapNote:GetText(), art = pg.MapArt:IsShown(), blocks = (function() for _, b in ipairs(DS.blocks) do if b:IsShown() then return true end end return false end)() })"#);
+		local art = pg.MapArt
+		emit({ shown = DS.Shown(), note = pg.MapNote:GetText(), art = art:IsShown(), toggle = rawget(pg, "MapToggle") ~= nil, pic = art.psPic ~= nil and art.psPic:IsShown(), marker = art.Entrance:IsShown(), blocks = (function() for _, b in ipairs(DS.blocks) do if b:IsShown() then return true end end return false end)() })"#);
 	let out = &out[0];
 	assert_eq!(out["shown"]["map"], "entrance");
 	assert_eq!(out["shown"]["givers"], 2, "Nalpak (two quests) and Crane Operator Bigglefuzz; the shard starts inside");
 	assert!(is_match(out["note"].as_str().unwrap(), r"^The entrance, on The Barrens \(46\.0, 36\.4\)\."), "{}", out["note"]);
 	assert_eq!(out["art"], true);
+	assert_eq!((&out["toggle"], &out["pic"], &out["marker"]), (&json!(false), &json!(false), &json!(true)), "the Map tab is the map alone: no loading screen, no toggle, the entrance marked");
 	assert_eq!(out["blocks"], false, "the other tabs\u{2019} rows are hidden");
+}
+
+// The list cards and the page header wear the dungeon's loading screen (Wailing Caverns' own file, 131882, cropped
+// around its focus with the aspect kept); a dungeon the client gives none (an instance on a continent's own screen)
+// keeps its zone's painting there.
+#[test]
+fn the_cards_and_the_page_header_wear_the_loading_screen_and_the_zone_art_where_there_is_none() {
+	let out = run(r#"
+		C_Map = C_Map or {}
+		C_Map.GetMapArtLayers = function(id) if id == 1413 then return { { layerWidth = 1002, layerHeight = 668, tileWidth = 256, tileHeight = 256 } } end return {} end
+		C_Map.GetMapArtLayerTextures = function(id) if id == 1413 then local t = {} for i = 1, 12 do t[i] = 100 + i end return t end return {} end
+		local function head(art) return { pic = art.psPic ~= nil and art.psPic:IsShown(), file = art.psPic and art.psPic.texture, band = art.Band:IsShown() } end
+		local function card(key)
+			Polestar.Dungeons.Open()
+			DS.SetFaction("All")
+			DS.SetBand("all")
+			for _, c in ipairs(DS.cards) do c.psPainted = nil end
+			DS.PaintVisible()
+			for _, c in ipairs(DS.cards) do if c:IsShown() and c.psKey == key then return { art = c.psArt, pic = c.Art.psPic ~= nil and c.Art.psPic:IsShown(), file = c.Art.psPic and c.Art.psPic.texture } end end
+		end
+		local out = {}
+		Polestar.Dungeons.Open("wailing-caverns")
+		local _, _, pg = DS.Frames()
+		out.wcHead, out.wcMarker = head(pg.Art), pg.Art.Entrance:IsShown()
+		out.wcCard = card("wailing-caverns")
+		Polestar.Dungeons.ArtFiles.narrow[43] = nil
+		Polestar.Dungeons.Art = function() return nil end
+		Polestar.Dungeons.Open("wailing-caverns")
+		out.zoneHead, out.zoneMarker = head(pg.Art), pg.Art.Entrance:IsShown()
+		out.zoneCard = card("wailing-caverns")
+		emit(out)"#);
+	let out = &out[0];
+	assert_eq!(out["wcHead"], json!({ "pic": true, "file": 131882, "band": false }), "the header: the loading screen");
+	assert_eq!(out["wcMarker"], false);
+	assert_eq!(out["wcCard"], json!({ "art": "picture", "pic": true, "file": 131882 }), "the card too");
+	assert_eq!(out["zoneHead"]["pic"], false, "no screen: the header keeps the zone's painting");
+	assert_eq!((&out["zoneHead"]["band"], &out["zoneMarker"]), (&json!(false), &json!(true)));
+	assert_eq!((&out["zoneCard"]["art"], &out["zoneCard"]["pic"]), (&json!("entrance"), &json!(false)), "and the card");
 }
 
 // Fitz, 2026-11-14 (the 50-60 band: "Missing game art for these zones"): Forever's Blackmaw Hold and The
 // Shaper's Terrace showed the bare night band and no zone. A dungeon whose door nobody has recorded takes the zone
-// the client's areas name it in (Blackmaw Hold: Azshara): its card and page paint that zone and name it, and the Map
+// the client's areas name it in (Blackmaw Hold: Azshara): its facts and page name it, and the Map
 // tab says the door isn't known yet but where the dungeon lies. One with no zone at all (Alcaz Prison) wears its own
 // loading screen (Dungeons.Art), never the bare night band.
 #[test]
@@ -1107,7 +1151,7 @@ fn a_dungeon_without_a_known_door_paints_its_zone_and_names_it_else_its_loading_
 		Some(pack_of(&codex, &inputs)),
 	);
 	let out = &out[0];
-	assert_eq!((&out["bmArt"], &out["bmBand"]), (&json!("zone"), &json!(false)), "Blackmaw Hold's card: Azshara's painting");
+	assert_eq!((&out["bmArt"], &out["bmBand"]), (&json!("picture"), &json!(false)), "Blackmaw Hold's card: its loading screen");
 	assert!(out["bmStats"].as_str().unwrap().contains("Azshara"), "{}", out["bmStats"]);
 	assert!(out["bmSub"].as_str().unwrap().contains("Azshara"), "the page header names the zone: {}", out["bmSub"]);
 	assert_eq!(out["bmHeadBand"], false);
@@ -2037,7 +2081,7 @@ fn pick_up_the_quests_opens_the_dungeons_pick_up_guide_in_a_new_tab() {
 	));
 	assert_eq!(
 		out[0],
-		json!({ "active": "lookup/pickup/wailing-caverns", "tabs": ["forever/alliance/human/01-elwynn-forest", "lookup/pickup/wailing-caverns"], "accepts": [959, 1486], "card": false, "ui": true })
+		json!({ "active": "lookup/pickup/wailing-caverns", "tabs": ["forever/alliance/human/01-elwynn-forest", "lookup/pickup/wailing-caverns"], "accepts": [959, 1486, 90001, 90002, 90003], "card": false, "ui": true })
 	);
 }
 
@@ -2453,6 +2497,65 @@ fn of_the_dungeons_with_quests_the_line_prefers_the_one_whose_quest_givers_are_n
 	assert_eq!(out[0], json!({ "deadminesNearer": "deadmines:1", "cavernsNearer": "wailing-caverns:2", "onlyQuests": "wailing-caverns:1" }));
 }
 
+// #4948 (Riverglades, "Level 44 at the pirates": about 5,800 XP an hour, nearly 23 hours to go): when the grind would
+// take over an hour at the player's pace (the XP tracker's rate), the dungeon leads the step, its line above the level
+// goal's row with what its quests give toward the level, and the goal's row follows with the grind's time. A short
+// grind stays as it was: the goal's row, then "Or run ...", no time. Once it leads it keeps leading down to 50
+// minutes, so a rate moving a little around the hour does not swap the rows at every kill. With no rate (the
+// tracker off, or nothing earned yet), as it was. The step's 4,200 XP to go: at 3,000 XP an hour 1h 24m.
+#[test]
+fn t_4948_a_grind_of_over_an_hour_leads_with_the_dungeon_and_the_grind_follows_with_its_time() {
+	let mut files: Vec<&str> = FILES.to_vec();
+	files.push("QoL/QoL.xml");
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		before: pack().stub_lua,
+		addons: vec![Addon::files("Polestar", &files)],
+		script: format!(
+			r#"uistub.install()
+stub.login()
+{SETUP}
+{GRIND}
+Polestar.Codex.Load()
+grindGuide("t/grind")
+local rate = 3000
+Polestar.QoL.GetXPStats = function() return rate and {{ rate = rate }} or nil end
+-- The level goal's row: what it reads under it, and whether the dungeon line sits above it (the row hangs under it).
+local function card()
+	show("t/grind")
+	local d = dungeonLine()
+	for _, r in ipairs(GF.rows) do
+		if r:IsShown() and r.psGoal and r.psGoal.t == "level" then
+			local _, over = r:GetPoint(1)
+			return {{ line = d and d.Text:GetText() or false, first = d ~= nil and over == d, sub = r.Sub:IsShown() and r.Sub:GetText() or false }}
+		end
+	end
+end
+local out = {{ long = card() }}
+rate = 6000; out.short = card()
+rate = 4500; out.under = card()
+rate = 3000; card(); rate = 4500; out.kept = card()
+rate = 5500; out.back = card()
+rate = nil; out.none = card()
+emit(out)"#
+		),
+		..Default::default()
+	});
+	let long = &out[0]["long"];
+	let line = long["line"].as_str().unwrap().to_string();
+	assert!(line.starts_with("Run Wailing Caverns (17–24) with a group: 2 quests, +"), "{line}");
+	assert!(line.ends_with(" toward level 21."), "{line}");
+	assert_eq!(long["first"], json!(true), "the dungeon leads: its line above the level goal's row");
+	assert_eq!(long["sub"], json!("4,200 XP to go  ·  grind ≈1h 24m at your pace"));
+	let as_today = json!({ "line": WC_LINE, "first": false, "sub": "4,200 XP to go" });
+	assert_eq!(out[0]["short"], as_today, "42 minutes: the grind first, then Or run, no time");
+	assert_eq!(out[0]["under"], as_today, "56 minutes, not leading before: as today");
+	assert_eq!(out[0]["kept"]["first"], json!(true), "56 minutes after leading: it keeps leading");
+	assert_eq!(out[0]["kept"]["sub"], json!("4,200 XP to go  ·  grind ≈56m at your pace"));
+	assert_eq!(out[0]["back"], as_today, "46 minutes: back as it was");
+	assert_eq!(out[0]["none"], as_today, "no rate");
+}
+
 // #3063 (Swiftfyre, 0.4.1.1): Maraudon's Corruption of Earth and Seed is given from 45, but the heads-up's "Pick up the
 // quests" held it back until 50 (one level under its quest level): the heads-up opened the pick-up guide by its own
 // offer rule. Since 0.4.3 that rule only decides when the heads-up is due; its button opens the guide the dungeon's
@@ -2486,5 +2589,52 @@ fn the_heads_up_s_button_picks_up_every_quest_the_game_gives_now_not_one_held_ba
 	);
 	let o = &out[0];
 	assert!(o["offer"].as_i64().is_some_and(|l| l > 20), "the heads-up's rule would hold Trouble at the Docks back at 20: {o}");
-	assert_eq!(o["accepts"], json!([959, 1486]), "the guide it opens takes Trouble at the Docks too: {o}");
+	// The quests of the dungeon's attunement (90001-90003) come before the way in: a key still missing is steps of its own.
+	assert_eq!(o["accepts"], json!([959, 1486, 90001, 90002, 90003]), "the guide it opens takes Trouble at the Docks too: {o}");
+}
+
+// The dungeons chosen for one route: each card's checkbox. From two on, Home's bar names them in level order, with
+// their pick-up and hand-in guides (Dungeons.PickUpAll, HandInAll: "Pick up their quests" opens the several
+// dungeons' guide in a tab); the choice is kept per character, and Clear empties it.
+#[test]
+fn chosen_dungeons_show_a_bar_from_two_on_in_level_order_kept_per_character_and_cleared() {
+	let out = run(r#"
+		Polestar.Dungeons.Open()
+		DS.SetBand("all")
+		local _, home = DS.Frames()
+		local none = { picked = DS.Shown().picked, bar = home.PickBar:IsShown() }
+		for _, c in ipairs(DS.cards) do
+			if c:IsShown() and c.psKey == "blackmaw-hold" then
+				c.Pick:SetChecked(true)
+				c.Pick:GetScript("OnClick")(c.Pick)
+			end
+		end
+		local one = { picked = DS.Picked(), bar = home.PickBar:IsShown() }
+		DS.Pick("wailing-caverns", true)
+		local checked = {}
+		for _, c in ipairs(DS.cards) do
+			if c:IsShown() then checked[#checked + 1] = c.Pick:GetChecked() and true or false end
+		end
+		local two = { picked = DS.Picked(), bar = home.PickBar:IsShown(), text = home.PickBar.Text:GetText(), checked = checked,
+			kept = { unpack(Polestar.CharState().ui.dungeonsPicked) }, shown = DS.Shown().picked }
+		-- The guide opens through Lookup (no tabs in this client): the kind and id it asks for.
+		local asked
+		Polestar.Lookup.Guide = function(kind, id) asked = "lookup/" .. kind .. "/" .. id; return asked end
+		local gid = DS.PickUpAll()
+		DS.ClearPicks()
+		emit({ none = none, one = one, two = two, gid = gid or false, cleared = #DS.Picked(), kept = #Polestar.CharState().ui.dungeonsPicked })"#);
+	let out = &out[0];
+	assert_eq!(out["none"]["picked"], 0);
+	assert_eq!(out["none"]["bar"], false);
+	assert_eq!(out["one"]["picked"], json!(["blackmaw-hold"]), "the card's checkbox chooses it");
+	assert_eq!(out["one"]["bar"], false, "one dungeon has its own page's buttons: no bar");
+	assert_eq!(out["two"]["picked"], json!(["wailing-caverns", "blackmaw-hold"]), "level order, whatever the order chosen");
+	assert_eq!(out["two"]["kept"], json!(["blackmaw-hold", "wailing-caverns"]));
+	assert_eq!(out["two"]["bar"], true);
+	assert_eq!(out["two"]["shown"], 2);
+	assert_eq!(out["two"]["text"], "2 dungeons chosen: Wailing Caverns, Blackmaw Hold");
+	assert_eq!(out["two"]["checked"], json!([false, true, true]), "The Deadmines, Wailing Caverns, Blackmaw Hold");
+	assert_eq!(out["gid"], "lookup/pickups/wailing-caverns,blackmaw-hold");
+	assert_eq!(out["cleared"], 0);
+	assert_eq!(out["kept"], 0);
 }

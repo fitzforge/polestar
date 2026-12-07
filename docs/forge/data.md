@@ -159,7 +159,7 @@ it from. A cached file is never fetched again: client-table builds and pinned co
 | Part | What it fetches |
 |---|---|
 | `wago` | the game's tables `forge data build` reads, as CSV (wago.tools): the Classic Era build's map and faction tables, the Forever build's when no client is installed, the QuestXP table |
-| `builders` | the other builders' tables: itemdb's Classic Era item tables, the Codex's, professions' and travel's, and the pinned builds of the talent trees and the map overlays |
+| `builders` | the other builders' tables: itemdb's Classic Era item tables, the Codex's, professions' and travel's, and the pinned builds of the talent trees, the map overlays and the dungeons' loading screens |
 | `pfquest` | the open quest database's checkout, at its pinned commit |
 | `eglink`, `forever-vo` | players' game caches and dialog captures, at their pinned commits (read by `--kb`) |
 | `cmangos` | the open Classic server database dump, checked against its pinned sha256 |
@@ -429,7 +429,7 @@ first.
 |---|---|---|
 | `forge data trainers` | `data/forever/trainers.json`, `addon/Polestar/Core/ClassTrainers.lua` | a curated list of class trainers, every `train <npc> only <Class>` step in `guides/`, and recorded trainer visits |
 | `forge data travel` | `data/forever/travel.json`, `addon/Polestar/Nav/TravelData.lua`, `addon/Polestar/Maps/FlightPaths.lua`; the local `Polestar_Travel` addon when `data/local/crossings.json` exists | flight paths (the Classic Era client's, as they are, and the flight points the Forever client adds with their flights), boats and zeppelins with their timetables, inns, zone crossings (`data/crossings.json`), recorded paths, and the walking grid (`--grid DIR`, or `--grid none`) |
-| `forge data professions` | `data/forever/professions.json` (or `--out FILE`) | the game's profession tables, items, NPCs and vendor stock |
+| `forge data professions` | `data/forever/professions.json` (or `--out FILE`); `--check` writes nothing and fails when the data folder's file is not this build of it (`forge release pack` checks the same, RELEASING.md step 2) | the game's profession tables, items, NPCs and vendor stock |
 | `forge data dungeons` | `data/forever/dungeons.json` (or `--out FILE`) | a dungeon journal addon installed in your client (`--source DIR`); only facts (ids, names, levels, places, rewards, chains), none of its text |
 | `forge data codex` | `data/forever/codex/*.json` and `addon/Polestar_Codex` | `data/forever`, the game's tables, Polestar's guides and curated tables, the recorded item sources `data/codex/recorded.json` (`--recordings DIR` rewrites it first from a recordings folder) |
 | `forge data gear` | `addon/Polestar_ItemDB/…`, `addon/Polestar/Gear/SpecData.lua`, `data/forever/gear/report.json` | the Forever client's tables (`--build`, cached wago.tools tables) with the server's hotfix rows (`data/sources/hotfix/<build>/`, from `forge gamedata hotfix`), the Codex (`data/forever/codex`: which quests reward which gear), Polestar's item database and weights |
@@ -442,9 +442,10 @@ first.
 | `forge data talents build` | `addon/Polestar/Talents/Builds.lua`; `check` fails when it is out of date or a plan breaks a rule | the plans in `talents/forever/*.json` and the Forever client's trait tables at a pinned build |
 | `forge data maps build` | `addon/Polestar/Maps/ZoneLevels.lua` | `data/forever` (npcs, zones, map frames) |
 | `forge data maps overlays` | `addon/Polestar/UI/ZoneArtOverlays.lua` | the Forever client's map-art tables at a pinned build |
+| `forge data maps art` | `addon/Polestar/Dungeons/ArtFiles.lua` | the Forever client's Map and LoadingScreens tables at a pinned build |
 | `forge data newquests` | `addon/Polestar/Quests/NewQuestIds.lua` (the "New in Forever" mark's ids; `--check` fails when it is out of date) | `data/forever/quests.json` and the QuestV2 tables of a pinned Classic Era and Forever build: a quest neither pfQuest nor the Era client holds is new |
 
-`itemdb`, `subzones`, `talents`, `maps overlays` and `newquests` fetch a missing table into `data/sources` unless `--offline`;
+`itemdb`, `subzones`, `talents`, `maps overlays`, `maps art` and `newquests` fetch a missing table into `data/sources` unless `--offline`;
 `codex`, `professions` and `travel` read the cache only: `forge data sources --only builders` fills it.
 
 Codex and gear are addon side products. They are not route inputs.
@@ -485,7 +486,7 @@ single-file form, and a checkout without the folder still has its
 
 | Section (file) | Keyed by | What an entry can do |
 |---|---|---|
-| `quests` | quest ID | `set`: replace fields (races, classes, prerequisites, objectives, `sourceItem`: the item the quest hands over when taken, …); `escort`: `true` or `false` when the quest's own text gets it wrong; `direct`: `true` or `false` for a quest handed in on the spot from its giver's window, never in the log (the knowledge base sets `true` from the Forever TDB's quest type 0; the writer then writes only `turnin <id> direct`, #1699); `unseen`: `true` for a quest the data keeps that no recording or player report has shown on Forever yet (the Nightmare Incursion missions): the Codex packs it (`n`) and Lookup's quest page says "Not seen on Forever yet"; `forge data build` drops it from a quest a recording shows (any `recorder` tag in its `source`); `remove: true`, alone: the quest is not in the game, so it leaves the data and every other quest's link to it (`pre`, `preAny`, `preAll`, `excl`, `next`, breadcrumbs, `children`, `parent`) goes |
+| `quests` | quest ID | `set`: replace fields (races, classes, prerequisites, objectives, `sourceItem`: the item the quest hands over when taken, …); `escort`: `true` or `false` when the quest's own text gets it wrong; `direct`: `true` or `false` for a quest handed in on the spot from its giver's window, never in the log (the knowledge base sets `true` from the Forever TDB's quest type 0; the writer then writes only `turnin <id> direct`, #1699); `unseen`: `true` for a quest the data keeps that no recording or player report has shown on Forever yet (the Nightmare Incursion missions): the Codex packs it (`n`) and Lookup's quest page says "Not seen on Forever yet"; `forge data build` drops it from a quest a recording shows (any `recorder` tag in its `source`), and the Codex once any counted player was offered it (`data/recorded/seen.json`); `kind`: the Codex's kind of the quest (`solo`, `class`, `profession`, `dungeon`, `raid`, `group-elite`, `pvp`, `event` or `repeatable`) where the client's tables say wrong; `area`: the AreaTable id the quest log files it under (the Codex's `logArea` and `logZone`, docs/ARCHITECTURE.md "Quest kinds and log zones"); `remove: true`, alone: the quest is not in the game, so it leaves the data and every other quest's link to it (`pre`, `preAny`, `preAll`, `excl`, `next`, breadcrumbs, `children`, `parent`) goes |
 | `npcs`, `objects` | NPC or object ID | `set`: replace fields (an elite or rare `rank`; an NPC's `roles`, such as `["flightmaster"]` for a flight master the merged data has without its role, so `forge data travel` matches it to its flight point; an object's `lock: { item }`, the key that opens it); `addSpawns`: `{ "<uiMapID>": { f, pts } }` adds a map's spawn points, or replaces that map's points |
 | `items` | item ID | `removeDrops`: `{ npc: [ids], object: [ids] }`; `removeVendors`: `[ids]` (drop wrong sources the merge kept); `addDrops`: `{ npc: [ids], object: [ids] }` (droppers every source missed, such as recorded loot; added with no rate, a listed one keeps its rate); `dropRequires`: `{ npc: { "<id>": [quest ids] }, object: { "<id>": [quest ids] } }` (source-specific loot requirements; each quest must be held or completed) |
 | `mechanics` | quest ID | `params`: `[{ kind, … }]` adds or replaces a mechanic (for example `delayed-offer` with `after`, `npc`, `sec`); `steps`: `{ "<n>": { set } }` changes step `n` |
@@ -625,6 +626,12 @@ Collecting Kelp (112):
 It is merged over the private mechanics layers by their rules: the kind gains the source `public`;
 it drives the route when it is high or another source agrees; the server's data can refute a kind,
 and a refuted kind is not added. A step with the same `n` as a known step replaces it.
+
+The steps' `fact`s, in step order, are the quest's `how` in the Codex (the note on Lookup's steps). One
+pair of steps is read for its ids too: a `collect` step with an NPC `target`, an `item` and a `count`,
+followed by a `use-item` step with no target, makes each of the quest's event objectives a use of the
+second step's item, with the gather before it (Powering the Pylons, 96018: four Coalesced Mana
+Crystals from the Unstable Mana Rifts before each pylon, then the Pile of Pylon Parts at it).
 
 Hand-checked fixes that win over every layer and always drive the route live in
 `forever-db/corrections/mechanics.json`, by quest id, each with its `source` and `note`: `params`

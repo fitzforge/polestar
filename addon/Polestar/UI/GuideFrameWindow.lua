@@ -174,6 +174,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.backing"] = function() GF.ApplyStyle() end,
 		["ui.locked"] = function() GF.ApplyLock() end,
 		["ui.compact"] = function() GF.ApplyCompact() end,
+		["ui.compactParty"] = function() GF.Layout() end,
 		["ui.width"] = function() GF.ApplyWidth() end,
 		-- With Grow upward the room above the bottom edge sets the window's height.
 		["ui.pos"] = function() GF.ApplyPosition(); if ns.Get("ui.growUp") or ns.Get("ui.heightMode") == "auto" then GF.Layout() end end,
@@ -196,15 +197,21 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.combat"] = function() GF.ApplyVisibility(); GF.ApplyAlpha(false) end,
 		["ui.font"] = function() GF.Layout() end,
 		["nav.nearbyButton"] = function()
-			GF.ApplyNearby()
+			GF.ApplyHeader()
 			GF.Layout()
 		end,
 	}
 
-	-- The Nearby services button, while nav.nearbyButton is on; Skip sits left
-	-- of whichever button is right of it.
-	function GF.ApplyNearby()
+	-- The header's actions the player puts there (guideWindow.lookupButton,
+	-- nav.nearbyButton and the menu's own: Settings, Quick settings, Hand in,
+	-- Choose guide); off, the guide menu has them. Skip sits left of the last.
+	function GF.ApplyHeader()
+		nav.Lookup:SetShown(GF.On("lookupButton"))
 		nav.Nearby:SetShown(ns.Get("nav.nearbyButton") ~= false)
+		nav.Settings:SetShown(GF.On("settingsButton"))
+		nav.QuickSettings:SetShown(UI.QuickSettings ~= nil and GF.On("quickSettingsButton"))
+		nav.HandIn:SetShown(GF.On("handInButton"))
+		nav.ChooseGuide:SetShown(GF.On("chooseGuideButton"))
 		anchorSkip()
 	end
 
@@ -218,7 +225,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			GF.ApplyPosition()
 		end
 		GF.ApplyLock()
-		GF.ApplyNearby()
+		GF.ApplyHeader()
 		GF.ApplyWidth()
 		GF.ApplyAlpha(false)
 		GF.ApplyStyle()

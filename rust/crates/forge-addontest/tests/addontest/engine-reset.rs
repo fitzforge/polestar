@@ -137,15 +137,15 @@ fn issue_4111_reset_everything_forgets_the_saved_view_and_the_held_quest_of_the_
 	assert_eq!(out[0], json!({ "pin": false, "lost": false, "otherPin": true, "otherLost": true, "asked": false }));
 }
 
-// The slash commands (#4111): `reset` is Reset everything, `resetfrom` the reset the guide had before.
+// The slash commands (#4111): `reset` is the reset the guide always had, `resetall` Reset everything.
 #[test]
-fn issue_4111_the_reset_command_clears_everything_and_resetfrom_keeps_what_is_behind_the_progress() {
+fn issue_4111_the_reset_command_keeps_what_is_behind_the_progress_and_resetall_clears_everything() {
 	let out = run(&format!(
 		r#"{PLAYED}
-		Polestar.RunCommand("resetfrom"); flush(); stub.advance(11)
+		Polestar.RunCommand("reset"); flush(); stub.advance(11)
 		emit(state())
 		E.Skip(); E.ToggleGoal(3, 1); flush()
-		Polestar.RunCommand("reset"); flush(); stub.advance(11)
+		Polestar.RunCommand("resetall"); flush(); stub.advance(11)
 		emit(state())"#
 	));
 	assert_eq!(out[0], json!({ "live": 6, "skipped": "2", "manual": "3:1" }));

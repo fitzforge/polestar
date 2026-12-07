@@ -750,6 +750,250 @@
 		},
 		"note": "Ayessa Dawnsinger is Elite on Forever; QuestieDB's Forever store gives every Forever npc rank 0."
 	},
+	"251997": {
+		"set": {
+			"faction": "A"
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "creature_template faction 3562, the faction of the City of Dalaran's people: 28 of them (Dominique Stefano, Charles Worth, Harold Winston and others) are Alliance in the merged data"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-11-28: Norvin Alderman's merchant window opened by 7 people, all Alliance (Human, Gnome, Night Elf); no Horde character met him"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4569 (Strider, 0.4.3.1): a Horde character can't get into Dalaran to buy Pattern: Azure Silk Cloak from him"
+			}
+		],
+		"note": "Norvin Alderman, the cloak vendor in the City of Dalaran, serves the Alliance like the city's other people. The merged data had no side for him, so the Tailoring guide offered him to the Horde for Pattern: Azure Silk Cloak (#4569)."
+	},
+	"252063": {
+		"addSpawns": {
+			"2482": {
+				"f": "l",
+				"pts": [
+					[
+						21.6,
+						64.9
+					],
+					[
+						22.7,
+						66.8
+					],
+					[
+						23.2,
+						63.6
+					],
+					[
+						23.3,
+						65.0
+					],
+					[
+						23.4,
+						68.8
+					],
+					[
+						23.8,
+						70.7
+					],
+					[
+						24.1,
+						68.7
+					],
+					[
+						24.3,
+						62.8
+					],
+					[
+						24.3,
+						66.8
+					],
+					[
+						24.3,
+						71.1
+					],
+					[
+						25.2,
+						61.4
+					],
+					[
+						25.2,
+						73.5
+					],
+					[
+						25.6,
+						74.4
+					],
+					[
+						26.4,
+						73.8
+					],
+					[
+						26.9,
+						74.3
+					],
+					[
+						27.3,
+						59.3
+					],
+					[
+						27.3,
+						61.3
+					],
+					[
+						27.9,
+						63.1
+					],
+					[
+						28.4,
+						74.6
+					],
+					[
+						28.5,
+						58.9
+					],
+					[
+						28.8,
+						61.2
+					],
+					[
+						29.1,
+						62.3
+					],
+					[
+						29.8,
+						57.9
+					],
+					[
+						30.5,
+						81.3
+					],
+					[
+						30.8,
+						57.5
+					],
+					[
+						30.8,
+						59.5
+					],
+					[
+						30.9,
+						74.4
+					],
+					[
+						31.3,
+						60.7
+					],
+					[
+						31.5,
+						82.3
+					],
+					[
+						31.7,
+						73.6
+					],
+					[
+						33.0,
+						82.9
+					],
+					[
+						33.1,
+						69.0
+					],
+					[
+						33.1,
+						70.9
+					],
+					[
+						33.2,
+						75.1
+					],
+					[
+						33.5,
+						67.5
+					],
+					[
+						33.7,
+						72.7
+					],
+					[
+						34.3,
+						82.5
+					],
+					[
+						35.1,
+						67.2
+					],
+					[
+						35.1,
+						74.7
+					],
+					[
+						35.2,
+						68.5
+					],
+					[
+						35.3,
+						71.3
+					],
+					[
+						35.9,
+						72.7
+					],
+					[
+						35.9,
+						76.8
+					],
+					[
+						36.5,
+						74.6
+					],
+					[
+						36.6,
+						67.6
+					],
+					[
+						36.6,
+						68.7
+					],
+					[
+						36.9,
+						73.2
+					],
+					[
+						37.1,
+						71.0
+					],
+					[
+						38.2,
+						70.1
+					],
+					[
+						38.5,
+						68.7
+					],
+					[
+						39.0,
+						67.0
+					]
+				]
+			}
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings 2026-11-11 to 2026-12-01: 1,527 kills of Deadwood Den Guardian (252063) by 67 people (50 established), all on Mount Hyjal (map 2482) at 21-39,57-83; the points are the medians of the 2x2 squares where 3 or more people killed them (1,508 of the kills)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4696"
+			}
+		],
+		"note": "Deadwood Den Guardians (252063), the kills for Balance Through Strength (93952), stand all through the Deadwood Den on Mount Hyjal, from 21,65 to 39,67 and south to 31-34,82. Our data had one point (37.86,68.42), so the spawn markers and the target list showed almost none of them (#4696). These replace that point."
+	},
 	"252475": {
 		"set": {
 			"rank": 1
@@ -789,6 +1033,30 @@
 			"ref": "creature_template Classification"
 		},
 		"note": "Fallen Necromancer is Elite on Forever; QuestieDB's Forever store gives every Forever npc rank 0."
+	},
+	"256438": {
+		"addSpawns": {
+			"2548": {
+				"f": "l",
+				"pts": [
+					[
+						41.2,
+						62.9
+					]
+				]
+			}
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4944: the reporter stood at him at 41.15,62.94 live"
+			},
+			{
+				"kind": "recording",
+				"ref": "data/npc-floors.json: all 41 people who opened his window stood at world -8502,-3886, which is 41.12,62.95 live on map 2548"
+			}
+		],
+		"note": "Halligan Turner (npc 256438), the foreman at Turner's Logging Camp who gives Unsavory Plant Food (94842), Stolen Saws (94931) and From Seed to Sprout (94843), stands at 41.2,62.9 in the live map frame (Riverglades, map 2548). The compiled Riverglades guide put him at 40.71,63.43, about 25 yards south-west, so the arrow stopped short of him (#4944). Replaces the map's existing points."
 	},
 	"256734": {
 		"addSpawns": {
@@ -4947,6 +5215,35 @@
 		],
 		"note": "Doomkin is not a rare players meet on Forever: no recorded player saw it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rares list."
 	},
+	"222684": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-11-19, 388 people): no merchant window from Quartermaster Falinar (npc 222684), while 16 other Duskwood vendors have one" }
+		],
+		"note": "Quartermaster Falinar stands in Duskwood's Nightmare Incursion camp beside Field Captain Palandar (221471), whose missions the corrections already mark as not seen on Forever. The data made him an everyday repairer and vendor, so Nearby's repair and vendor searches could send players to the empty camp, as they did with Feralas's quartermaster (#4750). No roles; a merchant window players record brings them back."
+	},
+	"222685": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01): no player ever saw Quartermaster Kyleen (npc 222685), friendly or hostile, and none has a merchant window from her" }
+		],
+		"note": "Quartermaster Kyleen stands in Ashenvale's Nightmare Incursion camp, the same as the Duskwood, Hinterlands and Feralas quartermasters (#4750). No player in the recordings has met her, in a zone many pass through, so Nearby's repair and vendor searches pass over her too. No roles; a merchant window players record brings them back."
+	},
+	"222686": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-11-19, 388 people): no merchant window from Quartermaster Alandra (npc 222686), while 12 other Hinterlands vendors have one" }
+		],
+		"note": "Quartermaster Alandra stands in the Hinterlands' Nightmare Incursion camp beside Field Captain Korlian (221479), whose missions the corrections already mark as not seen on Forever. The data made her an everyday repairer and vendor, so Nearby's repair and vendor searches could send players to the empty camp, as they did with Feralas's quartermaster (#4750). No roles; a merchant window players record brings them back."
+	},
+	"222687": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#4750" },
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-11-19, 388 people): no merchant window from Quartermaster Valdane (npc 222687), while 24 other Feralas vendors have one, two of them at the Twin Colossals; no player ever saw him" }
+		],
+		"note": "Quartermaster Valdane stands in Feralas's Nightmare Incursion camp at the Twin Colossals (48.4,12.4) beside Field Captain Arunnel (221480), whose missions the corrections already mark as not seen on Forever. A player sent there by Nearest Repair Vendor found no such NPC (#4750). No roles, so the repair and vendor searches pass over him; a merchant window players record brings them back."
+	},
 	"222726": {
 		"set": { "rank": 0 },
 		"source": [
@@ -5274,5 +5571,17 @@
 			{ "kind": "questie", "ref": "QuestieDB 1.1.5: rank 2 (1.1.2: none)" }
 		],
 		"note": "Sabella No-Eyes is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
+	},
+	"267304": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 8 Horde Skyborne and 8 Alliance Skyborne talked to it for Your First Riding Galestrider (96996, line 1) at Genn Fairweather's stables"
+			}
+		],
+		"note": "Empyrean Galestrider, one of the Galestriders on show at Genn Fairweather's stables in Valanaar, is there for every Skyborne, Horde and Alliance; the merged data had it as an Alliance NPC, so a guide for both sides could not send a Horde Skyborne to it."
 	}
 }

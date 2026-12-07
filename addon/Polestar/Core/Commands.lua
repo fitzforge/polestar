@@ -37,9 +37,11 @@ BINDING_NAME_POLESTAR_MARK_KEEP = L["Mark to keep"]
 -- so they can only be set through _G.
 _G["BINDING_NAME_CLICK PolestarQuestItemButton:LeftButton"] = L["Use quest item"]
 _G["BINDING_NAME_CLICK PolestarTargetButton:LeftButton"] = L["Target quest mob"]
+_G["BINDING_NAME_CLICK PolestarTargetButton:RightButton"] = L["Target and ping"]
 _G["BINDING_NAME_CLICK PolestarRareButton:LeftButton"] = L["Target rare"]
 _G["BINDING_NAME_CLICK PolestarHearthButton:LeftButton"] = L["Use Hearthstone"]
 _G["BINDING_NAME_CLICK PolestarStepButton:LeftButton"] = L["Use the step button"]
+_G["BINDING_NAME_CLICK PolestarStepButton:RightButton"] = L["Step button and ping"]
 _G["BINDING_NAME_CLICK PolestarTravelButton:LeftButton"] = L["Use the travel button"]
 _G["BINDING_NAME_CLICK PolestarBagButton:LeftButton"] = L["Delete cheapest junk"]
 
@@ -108,21 +110,26 @@ ns.RegisterCommand("prev", function()
 end, L["Look at the step before"])
 
 ns.RegisterCommand("skip", function()
-	if needGuide() and not Engine.Skip() then ns.Print(L["Nothing to skip: the guide has no step open."]) end
+	if not needGuide() then return end
+	-- Through the window's skip, which asks first before a grind that leaves you behind (#4948).
+	local GF = ns.UI and ns.UI.GuideFrame
+	local done
+	if GF and GF.SkipStep then done = GF.SkipStep() else done = Engine.Skip() end
+	if not done then ns.Print(L["Nothing to skip: the guide has no step open."]) end
 end, L["Skip the step shown, for good (the window offers the undo)"])
 
--- Both clear the guide's marks, the first all of them (#4111), the second the ones from the last quest progress on (#1764).
+-- Both clear the guide's marks: `reset` the ones from the last quest progress on (#1764), `resetall` all of them (#4111).
 ns.RegisterCommand("reset", function()
-	if not needGuide() then return end
-	Engine.ResetProgress(true)
-	ns.Print(L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."])
-end, L["Clear ticks and skips for the current guide"])
-
-ns.RegisterCommand("resetfrom", function()
 	if not needGuide() then return end
 	Engine.ResetProgress()
 	ns.Print(L["Cleared ticks, skips and the step you were looking at for this guide."])
-end, L["Reset from here: clear ticks and skips from your last quest progress on"])
+end, L["Clear ticks and skips for the current guide"])
+
+ns.RegisterCommand("resetall", function()
+	if not needGuide() then return end
+	Engine.ResetProgress(true)
+	ns.Print(L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."])
+end, L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"])
 
 ns.RegisterCommand("guide", function(rest)
 	local id = rest and rest:match("^%s*(%S+)")
@@ -160,6 +167,11 @@ ns.RegisterCommand("status", function()
 			local mark = goal.status == "done" and "|cff4fd1c5[x]|r " or "[ ] "
 			local progress = goal.progress and (" (%d/%d)"):format(goal.progress.cur, goal.progress.max) or ""
 			DEFAULT_CHAT_FRAME:AddMessage("  " .. mark .. goal.text .. progress)
+			if goal.progress and goal.objectiveLines and #goal.objectiveLines > 1 then
+				for _, o in ipairs(goal.objectiveLines) do
+					DEFAULT_CHAT_FRAME:AddMessage(("      %s (%d/%d)"):format(o.text, o.cur, o.max))
+				end
+			end
 		end
 	end
 end, L["Show the current guide and step"], true)

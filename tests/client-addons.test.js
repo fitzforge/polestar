@@ -39,7 +39,7 @@ test('a compatible routine guide update offers Update all without addon updates'
 });
 
 test('blocked guides and states that cannot be updated do not offer Update all', () => {
-	const products = ['noGame', 'unknown', 'unavailable', 'install', 'upToDate'].map((status) => ({ status }));
+	const products = ['noGame', 'unknown', 'unavailable', 'foreign', 'install', 'upToDate'].map((status) => ({ status }));
 	const packs = ['install', 'upToDate', 'unlisted', 'noGame', 'replaced', 'disabled', 'removed'].map((status) => pack({ status }));
 	packs.push(pack({ blocked: 'This guide does not match the game version.' }));
 	assert.equal(updateAllCount(snapshot(products, packs)), 0);

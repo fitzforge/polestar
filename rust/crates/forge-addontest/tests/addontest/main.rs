@@ -5,6 +5,8 @@ mod alts;
 mod api;
 #[path = "auction-buys.rs"]
 mod auction_buys;
+#[path = "auction-search.rs"]
+mod auction_search;
 mod automation;
 #[path = "automation-accept-off.rs"]
 mod automation_accept_off;
@@ -38,8 +40,11 @@ mod core;
 mod data_addons;
 #[path = "death-arrow.rs"]
 mod death_arrow;
+mod diagnostics;
 #[path = "docs-packs.rs"]
 mod docs_packs;
+#[path = "dsl-areas.rs"]
+mod dsl_areas;
 #[path = "dsl-farm.rs"]
 mod dsl_farm;
 #[path = "dsl-gossip-wait.rs"]
@@ -48,6 +53,8 @@ mod dsl_gossip_wait;
 mod dsl_guide_reward;
 #[path = "dsl-loop.rs"]
 mod dsl_loop;
+#[path = "dsl-loops.rs"]
+mod dsl_loops;
 #[path = "dsl-rewards.rs"]
 mod dsl_rewards;
 #[path = "dsl-shared-candidates.rs"]
@@ -210,6 +217,8 @@ mod engine_tabs;
 mod engine_talk;
 #[path = "engine-training.rs"]
 mod engine_training;
+#[path = "engine-travel-steps.rs"]
+mod engine_travel_steps;
 #[path = "engine-unavailable.rs"]
 mod engine_unavailable;
 #[path = "engine-upgrade.rs"]
@@ -218,6 +227,8 @@ mod engine_upgrade;
 mod engine_upgrade_twice;
 #[path = "engine-vendor.rs"]
 mod engine_vendor;
+#[path = "engine-via-steps.rs"]
+mod engine_via_steps;
 #[path = "engine-wait.rs"]
 mod engine_wait;
 #[path = "engine-waypoint-keys.rs"]
@@ -248,6 +259,8 @@ mod faction_guides;
 mod flight_map_notice;
 #[path = "free-mode.rs"]
 mod free_mode;
+#[path = "free-mode-menu.rs"]
+mod free_mode_menu;
 mod gamepad;
 #[path = "gamepad-ui.rs"]
 mod gamepad_ui;
@@ -300,10 +313,14 @@ mod lookup_codex;
 mod lookup_elites;
 #[path = "lookup-guides.rs"]
 mod lookup_guides;
+#[path = "lookup-skyborne.rs"]
+mod lookup_skyborne;
 #[path = "lookup-tooltip-performance.rs"]
 mod lookup_tooltip_performance;
 #[path = "lua-helper-paths.rs"]
 mod lua_helper_paths;
+#[path = "mage-teleports.rs"]
+mod mage_teleports;
 mod maps;
 #[path = "maps-arcade.rs"]
 mod maps_arcade;
@@ -323,22 +340,34 @@ mod names_memory;
 #[path = "names-shown.rs"]
 mod names_shown;
 mod nav;
+#[path = "nav-arrival-trainer.rs"]
+mod nav_arrival_trainer;
+#[path = "nav-arrow-eta.rs"]
+mod nav_arrow_eta;
 #[path = "nav-arrow-look.rs"]
 mod nav_arrow_look;
 #[path = "nav-crossings.rs"]
 mod nav_crossings;
 #[path = "nav-e2e.rs"]
 mod nav_e2e;
+#[path = "nav-escort.rs"]
+mod nav_escort;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
+#[path = "nav-hearth.rs"]
+mod nav_hearth;
 #[path = "nav-journey.rs"]
 mod nav_journey;
+#[path = "nav-liminal-scroll.rs"]
+mod nav_liminal_scroll;
 #[path = "nav-load.rs"]
 mod nav_load;
 #[path = "nav-mapcanvas.rs"]
 mod nav_mapcanvas;
 #[path = "nav-maps.rs"]
 mod nav_maps;
+#[path = "nav-measure-pocket.rs"]
+mod nav_measure_pocket;
 #[path = "nav-memory.rs"]
 mod nav_memory;
 #[path = "nav-pack.rs"]
@@ -386,6 +415,8 @@ mod packs_registry;
 #[path = "packs-visibility.rs"]
 mod packs_visibility;
 mod party;
+#[path = "party-card.rs"]
+mod party_card;
 #[path = "party-chat.rs"]
 mod party_chat;
 #[path = "party-group.rs"]
@@ -395,13 +426,29 @@ mod party_pair;
 #[path = "party-sync.rs"]
 mod party_sync;
 mod pause;
+#[path = "perf-bag-eval.rs"]
+mod perf_bag_eval;
+#[path = "perf-batch-share.rs"]
+mod perf_batch_share;
+#[path = "perf-guide-switch.rs"]
+mod perf_guide_switch;
+#[path = "perf-measure-ceiling.rs"]
+mod perf_measure_ceiling;
+#[path = "perf-pick-memo.rs"]
+mod perf_pick_memo;
 #[path = "perf-probe.rs"]
 mod perf_probe;
+#[path = "perf-router.rs"]
+mod perf_router;
+#[path = "perf-zone-repick.rs"]
+mod perf_zone_repick;
 mod placeholders;
 mod profiles;
 mod qol;
 #[path = "qol-bagglow.rs"]
 mod qol_bagglow;
+#[path = "qol-disenchant.rs"]
+mod qol_disenchant;
 #[path = "qol-items.rs"]
 mod qol_items;
 #[path = "qol-loot-track.rs"]
@@ -414,6 +461,8 @@ mod qol_spells;
 mod qol_target_list;
 #[path = "quest-links.rs"]
 mod quest_links;
+#[path = "quest-races.rs"]
+mod quest_races;
 #[path = "questdb-memory.rs"]
 mod questdb_memory;
 mod quests;
@@ -438,7 +487,11 @@ mod recorder_progress;
 #[path = "recorder-route.rs"]
 mod recorder_route;
 mod release;
+#[path = "restricted-api.rs"]
+mod restricted_api;
 mod riding;
+#[path = "route-cast.rs"]
+mod route_cast;
 #[path = "route-experimental.rs"]
 mod route_experimental;
 #[path = "route-plan.rs"]
@@ -512,6 +565,8 @@ mod ui_layers;
 mod ui_layout_card;
 #[path = "ui-left-out.rs"]
 mod ui_left_out;
+#[path = "ui-liminal-card.rs"]
+mod ui_liminal_card;
 #[path = "ui-long-translations.rs"]
 mod ui_long_translations;
 #[path = "ui-look-buttons.rs"]
@@ -578,6 +633,8 @@ mod ui_update;
 mod ui_welcome;
 #[path = "ui-whatsnew.rs"]
 mod ui_whatsnew;
+#[path = "ui-when-passed.rs"]
+mod ui_when_passed;
 #[path = "ui-while-here.rs"]
 mod ui_while_here;
 #[path = "ui-window-drag.rs"]
