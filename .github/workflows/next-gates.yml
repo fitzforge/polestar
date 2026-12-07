@@ -51,7 +51,7 @@ jobs:
       - name: Forge cache key
         id: forgekey
         run: |
-          rust=$(git rev-parse HEAD:rust)
+          rust=$(git ls-tree -r --full-tree HEAD rust | grep -vF rust/crates/forge-addontest/tests/ | git hash-object --stdin)
           stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
           echo "key=forge-quick-Linux-$rust-$stub" >> "$GITHUB_OUTPUT"
 
