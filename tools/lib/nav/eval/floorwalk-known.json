@@ -39,13 +39,13 @@
 			"arrived": false
 		},
 		"b-feathermoon-shyria-ginro": {
-			"right": 58,
-			"wrong": 8,
+			"right": 59,
+			"wrong": 21,
 			"arrived": false
 		},
 		"b-feathermoon-ginro-shyria": {
-			"right": 36,
-			"wrong": 11,
+			"right": 70,
+			"wrong": 9,
 			"arrived": true
 		},
 		"b-uc-norman-zinge": {
@@ -157,9 +157,9 @@
 			"arrived": true
 		},
 		"feathermoon-ginro-4400": {
-			"right": 0,
+			"right": 22,
 			"wrong": 0,
-			"arrived": false
+			"arrived": true
 		},
 		"goldshire-crowe-2856": {
 			"right": 65,
