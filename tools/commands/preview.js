@@ -542,6 +542,14 @@ local function copy(id, newId, k, v) local g = {} for key, val in pairs(U[id]) d
 U["forever/alliance/dwarf-gnome/01-dun-morogh"].races = { "Dwarf" }
 copy("forever/alliance/dwarf-gnome/01-dun-morogh", "forever/alliance/gnome/01-dun-morogh", "races", { "Gnome" })
 copy("forever/alliance/skyborne/01-zephras-isle", "forever/horde/skyborne/01-zephras-isle", "faction", "Horde")`;
+// Tanaris (Alliance) at its shipped levels and Shen'dralas, both factions' detour, for a level 46 Human with the guide
+// menu on Leveling (PICKER_SETUP's guides). The stub client's Compat answers nil for what it does not model: the
+// player's faction is uistub.player's.
+const ROUTE_LEVELS = `U["forever/alliance/40-50/04-tanaris"].minLevel, U["forever/alliance/40-50/04-tanaris"].maxLevel = 46, 48
+add("forever/40-50/shendralas", "Shen'dralas", nil, 45, 45, "Shen'dralas", 1444, 12)
+uistub.player.level = 46
+Polestar.Compat.GetPlayerFaction = function() return uistub.player.faction end
+Polestar.UI.ShowPicker(); Polestar.UI.Picker.SetCategory("Leveling")`;
 // Step pictures (GUIDE_FORMAT.md, `image`) on two sample steps, the field
 // step's beside its tip and one without a tip. A community addon ships its
 // own screenshots; the preview draws Polestar's own textures in their place.
@@ -586,6 +594,12 @@ const PAD_UI = ['PolestarPadRing', 'PolestarPadHints', 'PolestarPadBadge'];
 const PAD_GUIDE = [...GUIDE, ...PAD_UI];
 const PAD_OPTIONS = [...OPTIONS, ...PAD_UI];
 const HOVER = 'PolestarGuideFrame.IsMouseOver = function() return true end; Polestar.UI.GuideFrame.HoverIn()';
+// Step 3 with a Use row (the Toxin Extractor, `have` of them in the bags; the client's icons, item 750 none held):
+// the items' own icons on their rows (UI/RowItems.lua, #4991).
+const ROW_ITEMS = (have) => `table.insert(uistub.guides[uistub.elwynn].steps[3].goals, 4, { t = "use", verb = "Use", subject = "Toxin Extractor", subjectKind = "item", item = 900, quest = 7,
+	text = "Use Toxin Extractor", progress = { cur = 2, max = 5 }, map = 1429, x = 47.0, y = 36.0, status = "active" })
+Polestar.Compat.ItemIcon = function(id) return ({ [900] = 134776, [750] = 133970 })[id] end
+Polestar.Compat.GetItemCount = function(id) return id == 900 and ${have} or 0 end`;
 // One "While you're here" row: step 7's Kobold Workers, 60 yd away.
 const WHILE_HERE = 'local v = { step = 7, index = 1, here = "goal", yards = 60 }; for k, x in pairs(uistub.goal(7, 1)) do if v[k] == nil then v[k] = x end end; Polestar.Engine.GetWhileHereList = function() return { v } end; Polestar.UI.GuideFrame.HereChanged(); stub.advance(1)';
 const RECORDER = `stub.addonsLoaded.Polestar_Recorder = true
@@ -2073,6 +2087,16 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 		],
 	},
 	{
+		file: 'guide-row-items.svg',
+		title: "Items on guide rows (#4991): a Use row wears the item's own icon (in the bags) and the collect row its item's, greyed while none is in the bags; the item gone, the Use row greyed too; compact; Atlas",
+		panels: [
+			{ roots: GUIDE, script: `${ROW_ITEMS(3)}; ${TABS}` },
+			{ roots: GUIDE, script: `${ROW_ITEMS(0)}; ${TABS}` },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${ROW_ITEMS(3)}; ${TABS}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${ROW_ITEMS(3)}; ${TABS}` },
+		],
+	},
+	{
 		file: 'guide-compact.svg',
 		title: 'Compact mode: standard and transparent',
 		panels: [
@@ -2557,6 +2581,14 @@ end`,
 			{ levels: true, roots: PICKER, script: pickerScene(`${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`Polestar.Set("ui.skin", "halo"); Polestar.Set("ui.scheme", "graphite"); Polestar.Set("ui.accent", { 0.36, 0.78, 0.62 }); ${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`uistub.guides["forever/alliance/human/01-elwynn-forest"].minLevel = 6; ${TABS}; ${LEVELS}`) },
+		],
+	},
+	{
+		file: 'picker-route-levels.svg',
+		title: "Guide menu: Tanaris (Alliance) selected for a level 46 Human: under its Levels chip, where players' recordings start and finish it; Shen'dralas, which too few have recorded for the Alliance: where our route model expects you to start and finish (Core/RouteLevels.lua, data/route-levels.json)",
+		panels: [
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/alliance/40-50/04-tanaris")`) },
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/40-50/shendralas")`) },
 		],
 	},
 	{

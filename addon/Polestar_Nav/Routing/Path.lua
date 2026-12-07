@@ -356,7 +356,12 @@ end
 function Grid.costAt(tree, node)
 	return label(tree, node, PAGE + 1)
 end
-local pool, POOL = {}, 1
+-- Grid trees given up wait in the pool (POOL of them) for the next tree asked: an endpoint connection's, or a new
+-- search scratch's. A tree's pages are filled again, not grown key by key (a tree is 2-4 MB). Fitz's 0.4.4 probe at
+-- Red Cloud Mesa: the router grew 21 trees in two minutes of walking (13 endpoint trees, 6 for a new scratch), most
+-- of its 49 MB of garbage. The pool goes with the spare scratch (Search.Spare(nil): Path.spareSeconds after the router
+-- rests) and when it idles.
+local pool, POOL = {}, 4
 Path.treesMade = 0
 local function Tree()
 	local tree = table.remove(pool)
@@ -366,7 +371,7 @@ local function Tree()
 	end
 	return tree
 end
--- A tree given up (an endpoint tree st.endTrees no longer keeps) goes to the pool while it has room.
+-- A tree given up (an endpoint tree st.endTrees no longer keeps, a spare scratch's) goes to the pool while it has room.
 local function Release(tree)
 	if tree and #pool < POOL then
 		pool[#pool + 1] = tree
@@ -1359,6 +1364,32 @@ local function enters(a, b, disks)
 	return first
 end
 
+-- The stretch of the segment from a to b inside any of disks ({ x, y, r } each): the first fraction along it that is
+-- inside one and the last, within 0..1; nil when it is inside none.
+local function spanIn(a, b, disks)
+	local dx, dy = b.x - a.x, b.y - a.y
+	local A = dx * dx + dy * dy
+	if A <= 0 then
+		return nil
+	end
+	local first, last
+	for _, d in ipairs(disks) do
+		local fx, fy = a.x - d[1], a.y - d[2]
+		local B = 2 * (fx * dx + fy * dy)
+		local disc = B * B - 4 * A * (fx * fx + fy * fy - d[3] * d[3])
+		if disc >= 0 then
+			local root = sqrt(disc)
+			local t0, t1 = (-B - root) / (2 * A), (-B + root) / (2 * A)
+			t0, t1 = t0 < 0 and 0 or t0, t1 > 1 and 1 or t1
+			if t0 < t1 then
+				first = (not first or t0 < first) and t0 or first
+				last = (not last or t1 > last) and t1 or last
+			end
+		end
+	end
+	return first, last
+end
+
 -- The hubs (metadata D.hubs) hostile to profile that the drawn line enters: a point of it inside one of the hub's
 -- disks. -> { { id, name, areaId }, ... }, each hub once, in path order; {} without hubs or a profile.
 local function hubsOn(hubs, points, profile)
@@ -1394,7 +1425,8 @@ end
 -- The hostile hubs the walk goes round (display only; nothing here prices or changes the path): the ones the straight
 -- line between its ends would enter and the drawn line does not (it is not in entered, hubsOn's list), and that the
 -- drawn line passes within AVOID_NEAR yards of, so a bend the ground forced elsewhere is not called a detour.
--- -> { { id, name, areaId, x, y }, ... } in the order the straight line meets them (x, y: the town's place); {} without
+-- -> { { id, name, areaId, x, y, seg }, ... } in the order the straight line meets them (x, y: the town's place; seg:
+-- { x1, y1, x2, y2 }, the stretch of the straight line inside the town, the way the walk did not take); {} without
 -- hubs, a profile or a line.
 local AVOID_NEAR = 100
 
@@ -1447,7 +1479,10 @@ local function hubsAvoided(hubs, points, profile, entered)
 			sx, sy, n = sx + d[1], sy + d[2], n + 1
 		end
 		-- x, y: the town's place (the mean of its disks' centres), for the walk piece that passes it
-		out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId, x = n > 0 and sx / n or nil, y = n > 0 and sy / n or nil }
+		local a, b = points[1], points[#points]
+		local t0, t1 = spanIn(a, b, hit.hub.disks or {})
+		local seg = t0 and { a.x + (b.x - a.x) * t0, a.y + (b.y - a.y) * t0, a.x + (b.x - a.x) * t1, a.y + (b.y - a.y) * t1 } or nil
+		out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId, x = n > 0 and sx / n or nil, y = n > 0 and sy / n or nil, seg = seg }
 	end
 	return out
 end
@@ -3500,6 +3535,14 @@ end
 -- every place not searched yet are left unpriced (costs[i] nil: the caller keeps its estimate, as for a place
 -- beyond its reach), never false. Once a place is priced, a walk does reach that floor, so a later failure is that
 -- place's own and stays false, as does a walk with no way at all (none without the height either).
+-- A source without a height has no floor to ask without, so no place's failure tells its own from the source's
+-- (#5132: Overlord Kilgar's fortress in the Riverglades, every floor at his point a pocket, so every flight
+-- landing and crossing of the continent was refused and the planner had no route at all, only a straight line). While
+-- no place is priced, a place of a batch of several whose walk runs dry with no policy saying no is held back
+-- (deferred: costs[i] nil meanwhile, as while it waits its turn). Once a place is priced, a walk does reach the
+-- source, so the held places' failures are their own: false. A batch that prices none leaves them unpriced, as
+-- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. A lone place (the
+-- player's own walk) stays a refusal.
 -- A batch that has spent Path.manyCap expansions stops before its next place: the places not priced yet are left
 -- unpriced (job.capped; costs[i] nil, the caller's estimates), never false. Whatever the maps hold that no rule above
 -- foresaw, a batch's search ends (#3605: before the pocket rule in run, 16 places ran to the detour bound, minutes of
@@ -3587,13 +3630,16 @@ function Safe.many(job)
 	end
 	-- The places a share stopped (job.stopAt), waiting for their next turn (by target index).
 	local waiting, later = {}, nil
+	-- The places a source without a height failed to reach while no place was priced (by target index).
+	local deferred = {}
+	local multi = #job.targets > 1
 	-- An earlier target at the same point, already answered (or left at a floor, or waiting): its index.
 	local function twin(n, target)
 		if target.floors or target.reach then return nil end
 		for k = 1, n - 1 do
 			local j = order[k]
 			local q = job.targets[j]
-			if (job.costs[j] ~= nil or (floors and floors[j]) or waiting[j]) and q.x == target.x and q.y == target.y and q.z == target.z and not q.floors and not q.reach then return j end
+			if (job.costs[j] ~= nil or (floors and floors[j]) or waiting[j] or deferred[j]) and q.x == target.x and q.y == target.y and q.z == target.z and not q.floors and not q.reach then return j end
 		end
 		return nil
 	end
@@ -3605,6 +3651,8 @@ function Safe.many(job)
 		local same = open(i) and twin(n, target)
 		if same and waiting[same] then
 			waiting[i], later[#later + 1] = true, n
+		elseif same and deferred[same] then
+			deferred[i] = true
 		elseif same then
 			job.costs[i], job.yards[i] = job.costs[same], job.yards[same]
 			if floors and floors[same] then floors[i] = floors[same] end
@@ -3634,6 +3682,8 @@ function Safe.many(job)
 			elseif unjoined then
 				job.unjoined = true
 				job.revision = job.revision + 1
+			elseif not cost and not from.z and not any and multi and not child.blockedReason then
+				deferred[i] = true
 			else
 				if child.walkChecked then job.walkChecked = true end
 				job.costs[i], job.yards[i] = cost or false, cost and child.yards or false
@@ -3642,7 +3692,14 @@ function Safe.many(job)
 				job.revision = job.revision + 1
 			end
 		end
-		if job.costs[i] then any, job.valid = true, true end
+		if job.costs[i] and not any then
+			any, job.valid = true, true
+			if next(deferred) then
+				for j in pairs(deferred) do job.costs[j], job.yards[j] = false, false end
+				deferred = {}
+				job.revision = job.revision + 1
+			end
+		end
 		tick()
 	end
 	local turn = {}
@@ -3659,6 +3716,10 @@ function Safe.many(job)
 		end
 		turn = later
 	until #turn == 0 or job.capped
+	if not any and next(deferred) then
+		job.unjoined = true
+		job.revision = job.revision + 1
+	end
 	job.radius = huge
 	if not any and not job.unjoined and not job.capped then return job.costs, Safe.refusal, job.yards end
 	return job.costs, nil, job.yards
@@ -3816,18 +3877,20 @@ ns.PathSearch = {
 	start = start,
 	options = options,
 	scratch = scratch,
-	-- saved: a finished search's scratch, kept for the next; nil once the router is idle.
+	-- saved: a finished search's scratch, kept for the next; nil once the router is idle (the pool goes with it). A
+	-- spare another finished search's takes the place of gives its grid trees to the pool.
 	Spare = function(saved)
+		local old = spare
 		spare = saved
 		if not saved then
 			pool = {}
+		elseif old and old ~= saved then
+			local t = old[4]
+			Release(t.S)
+			Release(t.G)
+			Release(t.R)
+			for _, b in ipairs(t.B) do Release(b) end
 		end
-	end,
-	-- The queue emptied (PathJobs.lua's rest): what the pool holds goes (it fills while a run gives up more endpoint
-	-- trees than st.endTrees keeps: a batch, a start on several floors; a tree is 2-4 MB), and Grid.Rest then hands it
-	-- the newest start's tree (Release), one of the Path.restTrees kept between searches.
-	Rest = function()
-		pool = {}
 	end,
 	Release = Release,
 }

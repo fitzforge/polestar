@@ -33,12 +33,44 @@ use forge_addontest::{emitted, Addon, RunAddon};
 /// Measured on next f5bd74406e with the reference data built 2026-11-24 (2026-11-26, #4143; three runs reading
 /// the same): resident 1,420, peak 1,471, read 1,810. Each budget is that figure plus 3 % (docs/CI.md, "Memory
 /// budgets").
-/// `read` carries one doubling of the string table (256 KiB, the module comment) that the pack alone does not
-/// cause: the table is the whole addon's (#3762).
-const BUDGET: [(&str, f64); 3] = [("resident", 1470.0), ("peak", 1520.0), ("read", 1870.0)];
+/// `read` with the string table pre-grown (BALLAST, #3762): the doubling the whole addon's table took during the
+/// reads is gone, so `read` is the pack's own figure, 1,555 KiB on the same data (resident 1,420 and peak 1,471,
+/// as before; three runs, 2026-11-25); 1,600 is about 3 % over it.
+const BUDGET: [(&str, f64); 3] = [("resident", 1470.0), ("peak", 1520.0), ("read", 1600.0)];
 
 /// Records read between full collects while `read` is measured.
 const READ_BATCH: usize = 256;
+
+/// The string table pre-grown before `base` (#3762), so no figure holds one of its doublings (the module
+/// comment): strings are interned one by one, with the collector stopped, until the memory count jumps by more
+/// than a string's worth, the table's doubling to twice the slots it had (8 bytes a slot). The interned strings
+/// then fill half the new table and stay alive (`ballast`) through the measurement: a collect never halves the
+/// table (that needs under a quarter live), and the pack's strings have half the slots to grow into before
+/// the next doubling. The ballast's own array grows when its count passes a power of two; those steps are
+/// passed over. `slots`: the table's size found, for the log.
+const BALLAST: &str = r#"
+local ballast, slots = {}, nil
+do
+	full()
+	collectgarbage("stop")
+	local last, cap, i = collectgarbage("count"), 1, 0
+	while not slots and i < 4000000 do
+		i = i + 1
+		ballast[i] = "polestar ballast " .. i
+		local now = collectgarbage("count")
+		if i - 1 == cap then
+			cap = cap * 2
+		elseif i > 1 and now - last > 32 then
+			-- The jump is the old slots' 8 bytes each, and the string's own few: the power of two under it.
+			local old = 1
+			while old * 2 * 8 <= (now - last) * 1024 do old = old * 2 end
+			slots = old * 2
+		end
+		last = now
+	end
+	collectgarbage("restart")
+	assert(slots, "the string table never doubled")
+end"#;
 
 #[test]
 fn the_quest_database_stays_within_its_memory_budget_693() {
@@ -53,6 +85,7 @@ fn the_quest_database_stays_within_its_memory_budget_693() {
 local Q = Polestar.QuestDB
 local files = {files}
 local function full() collectgarbage("collect"); collectgarbage("collect"); return collectgarbage("count") end
+{ballast}
 local base = full()
 collectgarbage("stop")
 for _, f in ipairs(files) do assert(loadfile(f))("Polestar_QuestDB", {{}}) end
@@ -69,14 +102,16 @@ for i, q in ipairs(ids) do
 end
 collectgarbage("restart")
 local read = full() - base
-emit({{ resident = resident, peak = peak, read = read, quests = n, loaded = Q.IsLoaded() }})"#,
+emit({{ resident = resident, peak = peak, read = read, quests = n, loaded = Q.IsLoaded(), slots = slots, kept = #ballast }})"#,
 		files = db.lua_files(),
-		batch = READ_BATCH
+		batch = READ_BATCH,
+		ballast = BALLAST
 	);
 	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua", "stub_quests.lua"], addons: vec![Addon::name("Polestar")], script, ..Default::default() });
 	let m = &out[0];
 	assert_eq!(m["quests"], db.out.db.quests.len(), "every quest reads back");
 	assert_eq!(m["loaded"], true);
+	eprintln!("string table: {} slots, {} ballast strings", m["slots"], m["kept"]);
 	let mut over = vec![];
 	for (k, budget) in BUDGET {
 		let v = m[k].as_f64().unwrap();

@@ -14,8 +14,16 @@ zone Tirisfal Glades
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first skeletal warhorse
+# is free through two quests, as at 40: Velma Warnam's Swift as the Wind (99208,
+# learn Journeyman Riding), handed in to Zachariah Post, then Zachariah Post's
+# An Epic Ride (99211: talk to each armored mount on show, pick one as the
+# reward). The trainers' quest text says so ("will provide you with a free mount
+# once you have completed your training"), and players' recordings to 2026-11-19
+# show it: 8 people took Swift as the Wind (Dwarf, Night Elf, Orc, Tauren,
+# Troll), and the Dwarf, the Orc and the Tauren took An Epic Ride at their own
+# race's vendor, talked to each mount and picked one.
+# ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Undead Horsemanship (10906;
 # MountCapability), which SkillLineAbility gives only Undead with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -27,10 +35,21 @@ zone Tirisfal Glades
 
 step Journeyman Riding
   zone Tirisfal Glades
-  tip Velma Warnam and Zachariah Post's stable are in Brill, Tirisfal Glades. At 60 Velma Warnam teaches Journeyman Riding to Undead for 1,000g (10% less at Honored with Undercity); Blizzard says it comes with a mount. Other races train it at their own race's riding trainer. Each skeletal warhorse costs 200g here.
+  tip Velma Warnam and Zachariah Post's stable are in Brill, Tirisfal Glades. At 60 Velma Warnam teaches Journeyman Riding to Undead for 1,000g (10% less at Honored with Undercity). Take Velma Warnam's quest, Swift as the Wind, as you train: it sends you to Zachariah Post for your free first skeletal warhorse. Other races train it at their own race's riding trainer. More skeletal warhorses cost 200g each here.
   level 60
+  accept 99208 npc 4773 only Undead   -- Velma Warnam: Swift as the Wind
   train 4773 only Undead              -- Velma Warnam, riding trainer
   skill Riding 150
+
+step Your free skeletal warhorse
+  only Undead
+  tip Zachariah Post takes Swift as the Wind and offers An Epic Ride: talk to each armored skeletal horse at the stable, then go back to Zachariah Post and pick the one you like as your reward.
+  turnin 99208 npc 4731               -- Zachariah Post
+  accept 99211 npc 4731               -- Zachariah Post: An Epic Ride
+  talk 276793 quest 99211.1           -- Ochre Skeletal Warhorse
+  talk 276797 quest 99211.2           -- Purple Skeletal Warhorse
+  talk 276796 quest 99211.3           -- Green Skeletal Warhorse
+  turnin 99211 npc 4731               -- pick your skeletal warhorse
 
 step Undead Horsemanship for other races
   only Orc,Tauren,Troll,Skyborne
@@ -40,7 +59,7 @@ step Undead Horsemanship for other races
   train 4773                          -- Velma Warnam, Undead Horsemanship
 
 step Pick a colour
-  tip Zachariah Post sells the other colours (200g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first skeletal warhorse is free through the quest above. Zachariah Post sells the other colours (200g each in the Forever client): buy any you want, or none.
   vendor 4731                         -- Zachariah Post
   buy 13334 npc 4731 optional         -- Green Skeletal Warhorse, 200g
   buy 18791 npc 4731 optional         -- Purple Skeletal Warhorse, 200g
