@@ -1114,9 +1114,26 @@ local function paintFolder(f, text, count, id, inline, mark)
 	folderPaint(f, false)
 end
 
+-- A guide row's right-click (one with no tab card's menu): mark it finished
+-- (the player moved on before its end) or not finished
+-- (Engine.SetGuideFinished). Open in a tab, its steps say: the row is off.
+function P.guideMenu(row)
+	local E, g = ns.Engine, row.psGuide
+	if not (E and E.SetGuideFinished and g) then return end
+	local done = guideState(g.id) == "done"
+	local open = false
+	for _, t in ipairs(tabsInfo() or {}) do if t.guideId == g.id then open = true end end
+	W.ShowMenu(row, {
+		{ text = done and L["Mark as not finished"] or L["Mark as finished"], icon = done and "reset" or "check", disabled = open,
+			tip = open and L["Open in a tab: its steps say when it is finished."] or nil, onClick = function()
+			if E.SetGuideFinished(g.id, not done) then P.Render() end
+		end },
+	}, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -2 })
+end
+
 local function rowClick(self, button)
 	if button == "RightButton" then
-		if self.psIndex then cardMenu(self) end
+		if self.psIndex then cardMenu(self) elseif self.psGuide then P.guideMenu(self) end
 		return
 	end
 	if self.psGuide then P.Select(self.psGuide.id) end
@@ -1989,6 +2006,18 @@ local function buildDetails()
 	d.NewTab = W.Button(d, L["Open in new tab"], function() load(P.Selected(), true) end, { height = 32, icon = "plus" })
 	d.NewTab:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD)
 	d.Load:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", DPAD, DPAD)
+	-- Over them: what the guide holds for you (Engine.GuideTally), and Mark as
+	-- finished at the right (Engine.SetGuideFinished).
+	d.Mark = W.Button(d, L["Mark as finished"], function()
+		local E, g = ns.Engine, P.Selected()
+		if not (E and E.SetGuideFinished and g) then return end
+		if E.SetGuideFinished(g, not (guideState(g) == "done")) then P.Render() end
+	end, { height = 24 })
+	d.Mark:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD + 32 + 10)
+	d.Tally = W.Text(d, "small", "textDim")
+	d.Tally:SetJustifyH("LEFT")
+	d.Tally:SetWordWrap(false)
+	d.Tally:SetPoint("LEFT", d, "BOTTOMLEFT", DPAD, DPAD + 32 + 10 + 12)
 
 	-- Nothing selected yet.
 	d.EmptyTitle = W.Text(d, "display", "text")
@@ -2041,7 +2070,7 @@ local function renderDetails(byId, tabs, active)
 	local id = P.Selected()
 	local g = id and byId[id]
 	local E = ns.Engine
-	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source }
+	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source, d.Mark, d.Tally }
 	if not g then
 		d.psArt = ZoneArt.Paint(d.Art, nil, nil, nil, 1)
 		for _, p in ipairs(parts) do p:Hide() end
@@ -2140,9 +2169,12 @@ local function renderDetails(byId, tabs, active)
 	local state, done, total = guideState(g.id)
 	local tabIndex, tab
 	for i, t in ipairs(tabs or {}) do if t.guideId == g.id then tabIndex, tab = i, t end end
+	-- What the guide holds for you (Engine.GuideTally): the tally over the buttons, and a guide
+	-- marked finished by hand says so, beside a tally that may say it isn't done.
+	local tally = E and E.GuideTally and E.GuideTally(g.id)
 	local label
 	if state == "done" then
-		label = L["Finished"]
+		label = tally and tally.marked and L["Marked as finished"] or L["Finished"]
 	elseif tab then
 		label = tab.stepIndex and string.format(L["Open in tab %d  \194\183  step %d of %d"], tabIndex, tab.stepNumber or tab.stepIndex, tab.stepTotal or tab.stepCount or 0)
 			or string.format(L["Open in tab %d"], tabIndex)
@@ -2220,7 +2252,8 @@ local function renderDetails(byId, tabs, active)
 	-- From here down (facts, credits, pitch, pros, cons) the pane scrolls
 	-- above the buttons, so a long reward list never runs under them. `at`
 	-- places a region at the pane's x and y in the scroll's content.
-	local bottom = DPAD + 32 + 16
+	-- Over the tally's row (Mark as finished) and the buttons.
+	local bottom = DPAD + 32 + 16 + (E and E.SetGuideFinished and (24 + 10) or 0)
 	-- The scroll reaches SM past the facts on the left and top, so no glyph
 	-- overhang of a label or name is clipped by its edge.
 	local y0, child = y - SM, d.Scroll.Child
@@ -2436,7 +2469,36 @@ local function renderDetails(byId, tabs, active)
 		setButtonWidth(d.Load, inner)
 		setPrimary(d.Load, true)
 	end
+	-- The tally: steps done and skipped (open in a tab), else quests done and
+	-- steps skipped; Mark as finished or not, none for a guide open in a tab.
+	local tallyText
+	if tally then
+		local bits = {}
+		if tally.steps and tally.steps > 0 then
+			bits[1] = string.format(L["%d of %d steps done"], tally.stepsDone or 0, tally.steps)
+			if tally.skipped > 0 then bits[2] = string.format(L["%d skipped"], tally.skipped) end
+		else
+			if tally.quests > 0 then bits[1] = string.format(L["%d of %d quests done"], tally.questsDone, tally.quests) end
+			if tally.skipped > 0 then bits[#bits + 1] = string.format(L["%d steps skipped"], tally.skipped) end
+		end
+		tallyText = table.concat(bits, DOT)
+	end
+	if E and E.SetGuideFinished then
+		local done = state == "done"
+		W.SetButtonText(d.Mark, done and L["Mark as not finished"] or L["Mark as finished"])
+		setButtonWidth(d.Mark, nil)
+		-- Open in a tab, its steps say when it is finished: no button, the tally the row's width.
+		d.Mark.psTip = done and L["Takes the guide's check off the list."] or L["Moved on before its end? The list shows it finished."]
+		d.Mark:SetShown(not tab)
+		d.Tally:SetText(tallyText or "")
+		d.Tally:SetWidth(math.max(40, inner - (tab and 0 or d.Mark:GetWidth() + 8)))
+		d.Tally:SetShown(tallyText ~= nil and tallyText ~= "")
+	else
+		d.Mark:Hide()
+		d.Tally:Hide()
+	end
 	P.detail = { id = g.id, art = d.psArt, state = state, tab = tabIndex, label = label, frac = frac, facts = shownFacts,
+		tally = tallyText, mark = d.Mark:IsShown() and d.Mark.Label and d.Mark.Label:GetText() or nil, markOn = d.Mark:IsShown() and true or false,
 		reward = #shownRewards > 0 and shownRewards or nil, credits = credits, source = source }
 end
 
@@ -3129,9 +3191,11 @@ local function build()
 	win = W.Shell("PolestarPicker", {
 		width = WIN_W, height = WIN_H, sidebar = SIDE_W,
 		rail = true, title = L["Guides"], scalePath = "ui.pickerScale", scaleButton = true, scaleLabel = L["Guides scale"],
-		scaleTip = L["The guides window only. Click to pick a size; right-click to reset."], searchPlaceholder = HUB_SEARCH,
-		onSearch = onSearch,
+		scaleTip = L["The guides window only: its scale and its text size. Right-click resets the scale."], searchPlaceholder = HUB_SEARCH,
+		onSearch = onSearch, textPath = "ui.pickerTextSize", textLabel = L["Text size"],
 	})
+	-- Its text follows its own size (ui.pickerTextSize), as the guide window's does.
+	Theme.TextScope(win, "ui.pickerTextSize")
 	P.frame = win
 	UI.Report.SidebarLink(win)
 	-- Special thanks to: a name drawn anew each time the window opens, at the
