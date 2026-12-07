@@ -749,6 +749,7 @@
 		{"token": "npc:260443", "name": "达兹卡·影眠", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "944795e6b4db702e1529756499e39890e1589084c277c022bc9243a2ef676c69", "ref": 4707},
 		{"token": "npc:260993", "name": "克拉格罗格", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
 		{"token": "npc:260995", "name": "食人魔矿工", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:264089", "name": "伊露尼斯", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "de3e02760b7140adf5488355c79befff46792f7fcd1dd6e214f72b1687ca8407", "ref": 5226},
 		{"token": "npc:264149", "name": "不稳定的法力裂隙", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
 		{"token": "npc:266862", "name": "青壮苍牙野猪", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
 		{"token": "npc:276009", "name": "阿瓦拉", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "944795e6b4db702e1529756499e39890e1589084c277c022bc9243a2ef676c69", "ref": 4707}

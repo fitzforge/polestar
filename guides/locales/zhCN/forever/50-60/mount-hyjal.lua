@@ -340,7 +340,7 @@ return {
 	["Owl feathers"] = "猫头鹰羽毛",
 	-- {npc:264089} Eluneth · {area:16848} Elderwild
 	-- plural, as words: Hyjal Owls = {npc:249053} Hyjal Owl · Death Wailers = {npc:249226} Death Wailer
-	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "",
+	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "海加尔猫头鹰栖息在{npc:264089}和树皮地洞之间的山坡上，羽毛要带去{area:16848}。猫头鹰的巢很小，位置贴近地面，每个巢里都有一根羽毛。猫头鹰也会掉落羽毛，概率约四成，找巢时可以顺路击杀遇到的猫头鹰。\n小心，61 级稀有精英死亡哀嚎者在西侧山坡上游荡，尽量绕开。\n小心，60 级精英树人晦根在{npc:264089}附近的山坡上巡逻。只要你不攻击它，它就不会主动攻击。把猫头鹰引离它的巡逻路线再打。",
 
 	-- Step 77: Unmarked Grave
 	-- {area:16868} Mourning's Rest
