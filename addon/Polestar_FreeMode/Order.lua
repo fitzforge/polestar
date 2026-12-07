@@ -6,9 +6,10 @@
 --   Order.Why(rows, rule) -> { { key, n? }, ... }      -- the 1-3 strongest reasons for rows[1]
 --   Order.Effort(lines, ready) -> seconds              -- the work left in a quest
 --
--- A row: { quest, ready, xp, effort, travel, place, hard, later, started,
--- open, mobs, ender } (Free.lua's questRow): travel the walking planner's
--- seconds to its next place; later a group's quest that may not come first
+-- A row: { quest, ready, gain, effort, travel, place, hard, later, started,
+-- open, mobs, ender } (Free.lua's questRow): gain what the quest pays (its
+-- XP; at the level cap, what its rewards are worth, Order.REWARDS); travel
+-- the walking planner's seconds to its next place; later a group's quest that may not come first
 -- now; open the places of its open objectives; mobs a set of the mobs
 -- its open objectives are had from ("n<id>"); ender the hand-in NPC's key while
 -- it is ready. dist(a, b) -> the straight line's seconds between two places
@@ -89,6 +90,20 @@ Order.BALANCED = {
 	leave = 4,
 }
 
+-- At the level cap XP is worth nothing, so a quest's gain is what its
+-- rewards are worth there, in copper (Free.lua's rewardValue): `base` for
+-- any quest done, so with nothing else between them the time decides; its
+-- money; `rep` copper a point of reputation with a faction not Exalted yet;
+-- `upgrade` for a gear upgrade among its rewards (the best choice, or a
+-- fixed reward), else what the best choice and the fixed rewards sell for.
+-- Money or reputation the data does not know counts the median of the
+-- quests that know it, so a gap neither wins nor sinks a quest.
+Order.REWARDS = {
+	base = 5000,
+	rep = 20,
+	upgrade = 50000,
+}
+
 -- The seconds of work left in a quest at the player's `level`: per count left
 -- of each open line ({ finished, type, numRequired, numFulfilled }, the
 -- client's).
@@ -142,7 +157,7 @@ local function balanced(rows, dist)
 	local B = Order.BALANCED
 	local xps = {}
 	for _, r in ipairs(rows) do
-		if r.xp and r.xp > 0 then xps[#xps + 1] = r.xp end
+		if r.gain and r.gain > 0 then xps[#xps + 1] = r.gain end
 	end
 	sort(xps)
 	local fill = #xps > 0 and xps[floor((#xps + 1) / 2)] or B.xp
@@ -155,7 +170,7 @@ local function balanced(rows, dist)
 				s = { n = 0, xp = 0, row = r }
 				stops[r.ender] = s
 			end
-			s.n, s.xp = s.n + 1, s.xp + (r.xp or fill)
+			s.n, s.xp = s.n + 1, s.xp + (r.gain or fill)
 			if r.travel and (not s.row.travel or r.travel < s.row.travel) then s.row = r end
 		end
 	end
@@ -164,7 +179,7 @@ local function balanced(rows, dist)
 		if not o.ready and o.travel and o.travel <= B.here then here = here + 1 end
 	end
 	for _, r in ipairs(rows) do
-		local b = { gain = r.xp or fill, work = r.effort or 0, share = 0, way = false, stop = 1, leave = 0 }
+		local b = { gain = r.gain or fill, work = r.effort or 0, share = 0, way = false, stop = 1, leave = 0 }
 		r.bal = b
 		if r.ready then
 			local s = r.ender and stops[r.ender]
@@ -251,7 +266,7 @@ function Order.Sort(rows, rule, pin, last, dist)
 			end
 		end
 		local t = r.travel or CROSS
-		r.rate = (r.xp or 0) * 60 / max(1, t + (r.effort or 0))
+		r.rate = (r.gain or 0) * 60 / max(1, t + (r.effort or 0))
 		if rule == "xp" then
 			-- Higher rate first: a score as low as the rate is high.
 			r.score = -r.rate

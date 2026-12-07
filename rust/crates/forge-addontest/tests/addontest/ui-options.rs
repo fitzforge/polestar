@@ -273,6 +273,17 @@ fn integrations_lists_questie_only_when_it_is_installed_or_loaded_else_says_none
 		+ SHOW));
 	assert_eq!(installed["headers"], json!(["Questie"]));
 	assert_eq!(installed["toggle"], true);
+
+	// Turned off in the AddOns list for this character: the client still reads it as loadable, its enable
+	// state is none, and the page has no Questie card.
+	let off = run(&(r#"
+		table.insert(stub.addons, { name = "Questie", enabled = false })
+		function C_AddOns.DoesAddOnExist(name) return name == "Questie" end
+		"#
+	.to_string()
+		+ SHOW));
+	assert_eq!(off["empty"], true);
+	assert_eq!(off["toggle"], false);
 }
 
 // Players and macros still type the old page names (/polestar options navigation); each lands on the page and
@@ -1451,6 +1462,29 @@ fn search_for_ping_finds_ping_what_they_target_and_the_two_ping_bindings_first_a
 	let mut keys: Vec<String> = ids("keybind ping").into_iter().take(2).collect();
 	keys.sort();
 	assert_eq!(keys, ["Step button and ping", "Target and ping"], "\"keybind ping\": the two bindings lead: {:?}", ids("keybind ping"));
+}
+
+// The quest automation switches are "Auto-accept guide quests" and "Auto turn-in guide quests", as in Quick settings (#4858):
+// "accept", "turn in" and "auto" still find them, and so do their old names, "Accept guide quests" and "Turn in
+// guide quests".
+#[test]
+fn search_finds_auto_accept_quests_and_auto_turn_in_quests_by_their_words_and_their_old_names() {
+	let out = run_mods(
+		"",
+		r#"
+		local out = {}
+		for _, q in ipairs({ "accept", "turn in", "auto", "auto-accept", "auto turn-in", "accept guide quests", "turn in guide quests" }) do
+			out[q] = { top = top(q).key, keys = keys(q) }
+		end
+		emit(out)"#,
+	);
+	assert_eq!(out["accept"]["top"], "behavior.autoAccept", "{}", out["accept"]);
+	// "turn" is a filler word and "turn in" also names the arrow's turn and the turn-in markers, so it is found, not first.
+	assert!(includes(&out["turn in"]["keys"], "behavior.autoTurnin"), "{}", out["turn in"]);
+	assert!(includes(&out["auto"]["keys"], "behavior.autoAccept") && includes(&out["auto"]["keys"], "behavior.autoTurnin"), "{}", out["auto"]);
+	for (q, key) in [("auto-accept", "behavior.autoAccept"), ("auto turn-in", "behavior.autoTurnin"), ("accept guide quests", "behavior.autoAccept"), ("turn in guide quests", "behavior.autoTurnin")] {
+		assert_eq!(out[q]["top"], key, "{q}: {}", out[q]);
+	}
 }
 
 // #4274 and #4786: the searches players type find the shopping list's button ("mats", "materials", "shopping") and

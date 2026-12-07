@@ -53,12 +53,12 @@ end
 -- (rows, caches).
 local C = {}
 function C.autoAccept()
-	return { kind = "toggle", key = "behavior.autoAccept", label = L["Accept guide quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
-		search = "auto accept, auto quest, accept quests automatically, autoaccept, pick up quests" }
+	return { kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
+		search = "auto-accept, auto accept, auto quest, accept quests automatically, autoaccept, pick up quests, accept guide quests" }
 end
 function C.autoTurnin()
-	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Turn in guide quests"], help = L["Never picks between rewards. Hold Shift to skip."],
-		search = "auto turn in, auto complete, hand in quests automatically, turnin, autoturnin, complete quests" }
+	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Never picks between rewards. Hold Shift to skip."],
+		search = "auto turn-in, auto turn in, auto complete, hand in quests automatically, turnin, autoturnin, complete quests, turn in guide quests" }
 end
 function C.instantQuestText()
 	return { kind = "toggle", key = "qol.instantQuestText", label = L["Instant quest text"],
@@ -212,6 +212,9 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 	{ kind = "toggle", key = "qol.pingTarget", label = L["Ping what they target"],
 		help = L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."],
 		search = "ping, pings, pinging, ping target, ping mob, ping npc, ping quest, group ping, party ping, point out, callout, show my group, right click ping" },
+	{ kind = "toggle", key = "qol.targetMacro", label = L["PolestarTarget macro"], new = "0.4.5",
+		help = L["On, Polestar makes an account macro named PolestarTarget (/macro, General) for an action bar or a controller button: it targets the step's mobs and NPCs, and Polestar rewrites it as the step changes. Off, the macro is taken away again. It needs one free account macro slot; with none, chat says so and nothing is made.\n\nDefault: off."],
+		search = "macro, action bar, controller, gamepad, target macro, polestartarget" },
 	-- The right click's ping as keys (Bindings.xml): unbound until the player picks one.
 	{ kind = "binding", action = "CLICK PolestarTargetButton:RightButton", label = L["Target and ping"],
 		help = L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."],
@@ -438,6 +441,11 @@ register(QOL, L["Vendors"], L["Bags"], {
 	{ kind = "toggle", key = "qol.itemMarksClick", label = L["Ctrl+Alt-click cycles"], child = true, disabled = function() return not QoL.On("itemMarks") end,
 		help = L["Ctrl+Alt-click an item to mark it as junk, again to keep it, and again to clear it. Turn it off to mark items only with the Mark as junk and Mark to keep keys."],
 		search = "bags, junk, mark junk, keep item, ctrl alt click, modifier click" },
+	{ kind = "button", button = L["Show"], label = L["Marked items"],
+		help = L["Opens a window with the items you marked as junk and the ones you marked to keep, where you can switch a mark or take it off."],
+		search = "bags, junk, keep, marks, marked items, list, protect item, sell list, clear marks",
+		needs = function() return QoL.Marks ~= nil end,
+		onClick = function() if QoL.Marks then QoL.Marks.Show() end end },
 })
 
 -- After the trainer reminders (UI/Options.lua). The level-up card and the old
