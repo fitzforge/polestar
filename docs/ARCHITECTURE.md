@@ -247,8 +247,8 @@ at }`, at most 50, 7 days).
 guides, by the instance's Map id: true runs it, false skips it (`Engine.ChooseDungeon`, `when dungeon`);
 the setting `behavior.dungeons` ("skip", the default, the solo route; "ask"; "run") answers the rest
 ("Dungeons in my route", Options, Guide, Automation). Unanswered with "ask", the first
-`when dungeon` step with work now holds the route (`Engine.DungeonQuestion`); `Engine.DungeonSoon` is a chosen
-run a few open steps ahead (start looking for a group) and `Engine.SkipDungeon` answers "skip" at the run.
+`when dungeon` step with work now holds the route (`Engine.DungeonQuestion`); `Engine.SkipDungeon` answers "skip"
+at the run.
 All of it is held back while `ns.dungeonRoute` (Core/Init.lua) is false, as this version ships: every dungeon
 reads Skip whatever is saved (`Own.dungeonAnswer`), `Engine.ChooseDungeon` writes nothing, `Engine.GuideDungeons`
 lists none and `Engine.DungeonRouteOn()` is false, so no window offers the choice; the saved values are kept.
@@ -2087,13 +2087,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   step of the guide's plan), nor grey for them (#3879: the quest's level from
   `from`'s accept), and from `FRESH_NOTE` (30) percent in whole percent,
   below the guide's top level and with `from` a guide for this character,
-  returns `{ guideId, from, fromTitle, share }`. `Engine.FreshStart()`
-  is the active guide's once the quest log is in, while its live step is in
-  the guide's first third: the guide window's "fresh" banner, an offer with
-  no percent and no minutes ("Some of this guide's quests follow on from X.
-  Start there for the full set, or carry on here; the guide fills in with
-  nearby quests.", "Open X" opens it in a new tab; taken or dismissed, gone
-  for that guide for the session).
+  returns `{ guideId, from, fromTitle, share }`; "Suggested for you" ranks
+  such a guide after the others (`Guides.Suggestions`). (0.4.0 to 0.4.4 also
+  said so in the guide window's banner near the guide's start; 0.4.5 took
+  that note out.)
 - **Out-levelled guides.** When the player's level exceeds the active guide's
   top (`maxLevel`, or their side's `factionLevels` one: `Guides.Levels`) by
   `Engine.OUTGROWN` (3) or more (`Engine.Outgrown`; a Class guide by
@@ -2182,7 +2179,7 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   into `Core/ClassQuestList.lua`: their guide ids and the quests only they
   take, each a space-separated string (`OptionalGuide(id)`,
   `OptionalQuest(q)`: about 4 KiB at login, held to the core's budget).
-  An optional chain is never offered, has no level-up heads-up and no class
+  An optional chain is never offered, has no class
   card outside its own guide, is never a leveling guide's feeder, and is
   listed in the guide menu's optional class quests with its reward named; a
   guide the list does not name (a community pack's) is alerted for as before.
@@ -11349,7 +11346,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   among them. A step or goal `only <Class>` is a route choice and a Class
   guide carries open errands, so neither makes a class quest. No card for a
   chain whose reward the character already knows or owns
-  (`ClassToast.RewardKnown`), nor, outside its own Class guide, for an
+  (`ClassCard.RewardKnown`), nor, outside its own Class guide, for an
   optional chain (`ClassCard.OptionalChain`, #3925). In the class colour
   (`Theme.ClassColor`; text lifted with `Theme.Legible`): border, 4 px
   stripe, a left-to-right glow; the chain's reward icon in a ring
@@ -11393,38 +11390,22 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   never stands for the quest; "This <quest> isn't in your quest log yet:
   the one you have is another quest of that name" while another quest of
   the guide by that name is in the log).
-- **Class quest heads-up** (`UI/ClassToast.lua`, `PolestarClassToast`): a
-  card that lives on the guide window: as wide as it, in its panel, border,
-  fonts and buttons, the class colour only on the stripe, the icon ring and
+- **Heads-up card** (`UI/ClassToast.lua`, `PolestarClassToast`; named for
+  the class quest heads-up it carried up to 0.4.4): a card that lives on the
+  guide window: as wide as it, in its panel, border, fonts and buttons, a
+  model's class colour (else the accent) only on the stripe, the icon ring and
   the small header. It slides up from behind the window's top edge (a fade
   under `ui.reduceMotion`), follows the window, flips below it when the
   screen has no room above (rechecked after a drag), or when above it would
   cover the quest buttons or their target list (`Buttons.Covers`, rechecked on
   `QUEST_BUTTONS_PLACED`, #2629: fired once a frame at most, the card placed
   again only when the covered boxes changed, #2772), and hides with it. It
-  shows for a chain of the character's class whose start has a giver for
-  its race and side (`starts[q].r`, "<race>:<A|H>"), not a level-1 one (learned
-  at the start), opening at the new level (PLAYER_LEVEL_UP) or in the last
-  two levels (login), its reward not known or owned (IsPlayerSpell /
-  IsSpellKnown; GetItemCount with the bank), no quest of its chain done or in
-  the log, not an optional chain (`ClassToast.Optional`: its Class guide is
-  listed optional, #3925), once per chain per character (`classToastSeen`; the same reward
-  from another giver counts as told). "<reward> ready" ("Voidwalker ready": a summon by what it summons), "Get it
-  from <giver>, <zone>." and "Your route takes you there at <step>." when the
-  loaded leveling guide has a step for the chain ahead. It always offers an
-  action: "Open in a new tab" when a Class guide takes the chain
-  (Engine.OpenTab, the guide menu's path, then `Engine.Goto` to the first
-  step accepting the quest, else the first open goal of its chain; the tab
-  it came from is kept in `classReturn`, and the finished guide offers
-  "Close and return"), else "Show me" (Nav.SetTarget on the giver). "Later"
-  and the close button dismiss. Chime with `ui.classCardSound`.
-  `/polestar classtoast [quest]` shows it again. `classrewards build` writes
-  `starts`: each rewarded chain's first quest with its givers, and for each
-  race and side the start and giver it takes for the reward: a giver in the
-  race's home (its starting zone or capital), else one in no race's home,
-  else one in another race's (Skyborne use the Night Elves' and Tauren's).
-- **Dungeon heads-up** (`UI/DungeonToast.lua`, #836): the class quest
-  heads-up's card (`UI.ClassToast.ShowCard(model)`, a model with its own
+  carries the other modules' heads-ups (`UI.ClassToast.ShowCard(model)`): a
+  model's own action (`act`; none: Later leads the row), "Later" and the
+  close button dismiss. Chime with `ui.classCardSound` ("Card chime"), unless
+  the model is `quiet`.
+- **Dungeon heads-up** (`UI/DungeonToast.lua`, #836): the heads-up card
+  (`UI.ClassToast.ShowCard(model)`, a model with its own
   `act`, `more` and `off` buttons and no class: the accent's stripe, ring and
   header; on a window too narrow for them, the chip goes under the header,
   Later and the "stop" button take a row under the actions, and a button
@@ -11498,7 +11479,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   not; then where to train, from `Engine.TrainingAdvice()` as the training
   reminder banner says it (Class-training reminder above): the guide's own
   training stop when it is within 10 steps ("The guide trains you in 6
-  steps (Orgrimmar).", no button: `m.noAct`, Later leads the row), else the
+  steps (Orgrimmar).", no button: no `m.act`, Later leads the row), else the
   planner's class trainer and **Show me** (`Nav.SetTarget`, as the banner's
   Show), and no
   trainer line at all while the guide window's training reminder banner is up;
@@ -11538,7 +11519,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   its source. Our own dev build hears nothing. With nothing known and no
   Client check of the last 7 days vouching for this build, one first run 21
   days ago or more (`update.since`) is "old".
-  The card is the class quest heads-up's (`UI.ClassToast.ShowCard`, the
+  The card is the heads-up card (`UI.ClassToast.ShowCard`, the
   model's `later = { label, run }` renaming Later): "POLESTAR UPDATE",
   "Polestar 0.3.7 is out", "You're on 0.3.6." (two or more behind: "You're
   on 0.3.5, 2 updates behind: fixes for the quests and arrow issues players
@@ -12212,8 +12193,8 @@ character can take now with their giver within `Own.GRIND_NEAR_YD` of the player
 included; a click shows the first one's step), then, in a guide that is no
 leveling guide (a class, item or profession guide) waiting `LEVEL_BACK` (2)
 levels or more ahead, "Level with <leveling guide> meanwhile: this guide picks
-up at level N" (`GF.LevelBack`: the tab the class quest heads-up opened it
-from, else an open leveling guide's tab, else `Engine.StartingGuide()` for a
+up at level N" (`GF.LevelBack`: an open leveling guide's tab, else
+`Engine.StartingGuide()` for a
 new tab; a click shows that tab or opens it, the guide waiting keeps its own),
 before the dungeon line (`UI.DungeonToast.GrindLine`: "Or run Wailing
 Caverns (17–24) with a group: 2 quests to pick up first."). When the grind
