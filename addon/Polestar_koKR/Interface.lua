@@ -2989,6 +2989,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "던전 %
 L["Levels %s"] = "레벨 %s"
 L["1 dungeon"] = "던전 1개"
 L["%d dungeons"] = "던전 %d개"
+L["Dungeons: %s."] = "던전: %s."
 L["Level not known"] = "레벨 알 수 없음"
 L["No dungeon by that name"] = "그 이름의 던전 없음"
 L["Nothing here yet"] = "아직 아무것도 없음"

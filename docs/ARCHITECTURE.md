@@ -9057,7 +9057,7 @@ Polestar.Lookup.AcceptPre(goal, quest) -> goal         -- the accept with the qu
   a guide would leave out level 40, riding and the gold, and read a rare drop
   as a plain kill. Only a curated mount guide is offered; a source picked on
   the Lookup page (an index) still builds its guide there.
-  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin` and `attune`) is
+  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin`, `pickups`, `handins` and `attune`) is
   built by its module's `build(id)` through the same `BuildGuide`/`Guide`
   path (no curated guide, not gated by `lookup.enabled`), registered and
   reopened the same way.
@@ -9518,6 +9518,21 @@ hand-in guide). It is a Lookup planner kind
 ADDON_LOADED like Lookup's own; it is gated by `dungeons.enabled`, not
 `lookup.enabled`.
 
+Several dungeons' pick-up guide (`Dungeons.PickupsGuide(id)`, planner kind
+`pickups`, `lookup/pickups/<key>,<key>,...`; `Dungeons.PickUpAll(keys)` opens
+it, one key being that dungeon's own guide) puts every chosen dungeon's
+`PickupPlan` and `OutsideWork` on one route: a quest two pages list is taken
+once, and a giver or prerequisite two dungeons share is one stop (the stops
+are keyed by quest and giver). The route is the pick-up guide's with no fixed
+end: from where the player stands, the cheapest path through every stop,
+ending at the last one (kept as `CharState().dungeonPickups[id]`, pruned to
+the guides open in tabs). Each dungeon's own lines (quests in the log, quests
+waiting for a level, skipped ones, a missing key or attunement, an item the
+run uses) are notes on the last step, named by the dungeon; a missing key's
+steps stay on its own guide. The first goal says when the takes are more than
+the log has room for. Its waiting quests get the level-up notice and pin as
+one dungeon's do.
+
 The hand-in guide is the run's other half (`addon/Polestar/Dungeons/Handin.lua`,
 planner kind `handin`, `lookup/handin/<key>`, `Dungeons.HandIn(key)`).
 `Dungeons.HandinPlan(key)` sorts the page's quests in the log: `hand`
@@ -9624,6 +9639,14 @@ page with objectives open, out less than `Run.RESUME`, the instance not reset,
 no other guide opened since) it is live again whatever arrival or latch stood,
 "Back into Shadowfang Keep" with the arrow to the entrance (#4869); the player's
 own tick still counts.
+Several dungeons' hand-in trip (`Dungeons.HandinsGuide(id)`, planner kind
+`handins`, `Dungeons.HandInAll(keys)`, in the place of their pick-up guide's
+tab when that one is open) is built by the same code (`handinSteps(keys)`;
+one dungeon's guide is it with one key): each plan placed as its own, then
+every plan's hand-ins, errands and follow-ups (a quest once) as one set of
+stops in one order (`CharState().dungeonHandins[id]`), the "handin" kind's
+regions as one dungeon's. It keeps up with the log the same way: stale when
+any of its dungeons is.
 
 Attunements and keys (`addon/Polestar/Dungeons/Attune.lua`, planner kind
 `attune`, `lookup/attune/<key>:<id>`). A page's `attunement` list (Codex,
@@ -11072,7 +11095,14 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   painting centred on the entrance (`List()` carries it; Home never decodes a
   page), name, levels, zone, quests for the filter, Forever and Your level
   chips; only the cards in view get their painting, the rest as they scroll
-  in. The hub search filters the cards by name; Enter opens the first. A page:
+  in. The hub search filters the cards by name; Enter opens the first. Each
+  card has a checkbox in its painting's corner: the dungeons chosen for one
+  route (`DS.Pick`, kept per character in `CharState().ui.dungeonsPicked`,
+  `DS.Choice`). From two chosen on, a bar at Home's foot names them in level
+  order (`DS.Picked`) with "Pick up their quests" (`DS.PickUpAll` ->
+  `Dungeons.PickUpAll`), "Hand in their quests" (`DS.HandInAll` ->
+  `Dungeons.HandInAll`) and Clear; the choice stays for the hand-in after the
+  runs. A page:
   the painting in the header band with the title drawn on it (the hub's own
   Title, Subtitle and Band are faded/hidden while a page shows and restored
   on Home and when the section hides), a back chevron and the actions, right

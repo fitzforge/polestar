@@ -2234,6 +2234,7 @@ L["%d dungeons  \194\183  every quest, where it starts and what it gives"] = "%d
 L["Levels %s"] = "Niveles %s"
 L["1 dungeon"] = "1 calabozo"
 L["%d dungeons"] = "%d calabozos"
+L["Dungeons: %s."] = "Calabozos: %s."
 L["Level not known"] = "Nivel desconocido"
 L["No dungeon by that name"] = "Ningún calabozo con ese nombre"
 L["Nothing here yet"] = "Aún no hay nada aquí"

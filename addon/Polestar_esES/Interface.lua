@@ -2989,6 +2989,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "%d mazmo
 L["Levels %s"] = "Niveles %s"
 L["1 dungeon"] = "1 mazmorra"
 L["%d dungeons"] = "%d mazmorras"
+L["Dungeons: %s."] = "Mazmorras: %s."
 L["Level not known"] = "Nivel desconocido"
 L["No dungeon by that name"] = "Ninguna mazmorra con ese nombre"
 L["Nothing here yet"] = "Aún no hay nada aquí"

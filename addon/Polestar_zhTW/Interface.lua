@@ -2989,6 +2989,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "%d 個�
 L["Levels %s"] = "等級 %s"
 L["1 dungeon"] = "1 個地城"
 L["%d dungeons"] = "%d 個地城"
+L["Dungeons: %s."] = "地城：%s。"
 L["Level not known"] = "等級未知"
 L["No dungeon by that name"] = "沒有此名稱的地城"
 L["Nothing here yet"] = "這裡還沒有東西"
