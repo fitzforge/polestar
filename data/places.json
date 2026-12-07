@@ -3386,6 +3386,20 @@
 				{ "kind": "pfquest", "ref": "item 3917 drops: Venture Co. Strip Miner 674, Foreman 675, Surveyor 676 and Tinkerer 677 (about 40-44 % each); their spawns on map 1434 centre near 41.7, 43.9 by the Crystalvein Mine (era frame). Foreman Cozzle 4723 at 42.6, 18.4 is listed with no drop rate" }
 			],
 			"pr": 5004
+		},
+		{
+			"id": "3996-kromgrul-in-the-cave",
+			"faction": "Horde",
+			"quest": 3822,
+			"objective": 1,
+			"at": { "map": 1428, "x": 79.7, "y": 47.4, "frame": "era" },
+			"note": "Sha'ni's Nose-Ring drops from Krom'Grul, who stands inside the caves of Dreadmaul Rock at his spawn (79.7,47.4, on the cave floor). The goal's point sat on the hill above the cave (83.04,45.97), and the arrow led on top of the rock.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3996 (Meta, 0.4.2.2): the arrow led onto Dreadmaul Rock above the cave; the cave entrance at 82.71,38.86 and Krom'Grul inside at 79.82,47.49, read with /polestar where" },
+				{ "kind": "pfquest", "ref": "Krom'Grul (8977) spawns in the Burning Steppes at 79.66,47.43 (our NPC data)" },
+				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
+			],
+			"issue": 3996
 		}
 	]
 }

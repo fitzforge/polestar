@@ -15,7 +15,8 @@
 --      one; else the English;
 --   2. with every token filled by the game's name in that language
 --      (Polestar.Names for quests, NPCs, objects, items, spells, factions
---      and areas; the client's map name for a zone; L for a profession),
+--      and areas; the client's map name for a zone; the client's skill line
+--      or L for a skill),
 --      else by its English.
 -- In English, a text the guide's `written` holds (one that
 -- spells a name otherwise than its token's English: "Dalinda") as the
@@ -93,7 +94,13 @@ end
 -- A token's name in the language shown, or nil.
 local function localName(kind, id, en)
 	if kind == "zone" then return ns.Names.Localised() and ns.Names.Native() and ns.Compat.GetMapName(id) or nil end
-	if kind == "skill" then return L[en] end
+	if kind == "skill" then
+		local name = ns.Names.Native() and ns.Compat.GetSkillLineName(id)
+		if name then return name end
+		-- L[en] translates every skill; Lockpicking is named here as well
+		-- because no profession list declares it for the translators.
+		return en == "Lockpicking" and L["Lockpicking"] or L[en]
+	end
 	if kind == "spell" or kind == "faction" or kind == "area" then return ns.Names.Get(kind, id) end
 	return ns.Names.Cached(kind, id)
 end
