@@ -2675,25 +2675,30 @@ local searchView
 local byte, find = string.byte, string.find
 
 -- Folding: ASCII lower case, Latin accents dropped (é -> e, ß -> ss), Cyrillic capitals lowered.
+-- Its table is made at the first fold (a search), not as the window loads.
 local fold
 do
-	local FOLD = {}
+	local FOLD
 	local function span(from, to, out)
 		for b = from, to do FOLD[string.char(195, b)] = out end
 	end
-	span(128, 133, "a"); span(134, 134, "ae"); span(135, 135, "c"); span(136, 139, "e"); span(140, 143, "i")
-	span(144, 144, "d"); span(145, 145, "n"); span(146, 150, "o"); span(152, 152, "o"); span(153, 156, "u")
-	span(157, 157, "y"); span(158, 158, "th"); span(159, 159, "ss")
-	span(160, 165, "a"); span(166, 166, "ae"); span(167, 167, "c"); span(168, 171, "e"); span(172, 175, "i")
-	span(176, 176, "d"); span(177, 177, "n"); span(178, 182, "o"); span(184, 184, "o"); span(185, 188, "u")
-	span(189, 189, "y"); span(190, 190, "th"); span(191, 191, "y")
-	FOLD["\197\146"], FOLD["\197\147"] = "oe", "oe"
-	for b = 144, 159 do FOLD[string.char(208, b)] = string.char(208, b + 32) end -- А-П
-	for b = 160, 175 do FOLD[string.char(208, b)] = string.char(209, b - 32) end -- Р-Я
-	FOLD["\208\129"] = "\209\145" -- Ё
+	local function folds()
+		FOLD = {}
+		span(128, 133, "a"); span(134, 134, "ae"); span(135, 135, "c"); span(136, 139, "e"); span(140, 143, "i")
+		span(144, 144, "d"); span(145, 145, "n"); span(146, 150, "o"); span(152, 152, "o"); span(153, 156, "u")
+		span(157, 157, "y"); span(158, 158, "th"); span(159, 159, "ss")
+		span(160, 165, "a"); span(166, 166, "ae"); span(167, 167, "c"); span(168, 171, "e"); span(172, 175, "i")
+		span(176, 176, "d"); span(177, 177, "n"); span(178, 182, "o"); span(184, 184, "o"); span(185, 188, "u")
+		span(189, 189, "y"); span(190, 190, "th"); span(191, 191, "y")
+		FOLD["\197\146"], FOLD["\197\147"] = "oe", "oe"
+		for b = 144, 159 do FOLD[string.char(208, b)] = string.char(208, b + 32) end -- А-П
+		for b = 160, 175 do FOLD[string.char(208, b)] = string.char(209, b - 32) end -- Р-Я
+		FOLD["\208\129"] = "\209\145" -- Ё
+		return FOLD
+	end
 
 	function fold(s)
-		return (s:lower():gsub("[\195\197\208][\128-\191]", FOLD))
+		return (s:lower():gsub("[\195\197\208][\128-\191]", FOLD or folds()))
 	end
 end
 
@@ -2706,52 +2711,50 @@ local SPELLING = { color = "colour", colors = "colours", gray = "grey", meter = 
 -- show me ..."): they add to a control's score when one of its words is the
 -- same, and are not required. English always (players type it on every
 -- client), and the client's own language's question words (QUESTION, below).
--- A contraction's pieces ("don't": don, t) are filler too.
+-- A contraction's pieces ("don't": don, t) are filler too. Filled at the
+-- first word looked up (a search), not as the window loads: the QUESTION
+-- block below sets its metatable.
 local FILLER = {}
-for w in ([[a an the of to in on at and or for my me i is it how do can turn off enable disable toggle set setting settings
-	option options where want show does did are am be was what why when which who make get change find stop go there way you your
-	we us please would could should will need just this that its from anymore s t m d ll re ve don doesn didn won isn aren
-	cant dont doesnt wont isnt im ive]]):gmatch("%S+") do FILLER[w] = true end
--- Those asking to switch something on or off: a toggle comes before a
--- slider or a choice that matches as well (scoreOf, WEIGHT.SWITCH).
-for w in ("off enable disable toggle stop show"):gmatch("%S+") do FILLER[w] = "switch" end
 
 -- Hint words a player types for a kind of change, and the words settings
 -- use for it: a query word that matches nothing of a control's own tries
 -- the others of its group ("bigger pins" finds Numbered pin size; "see
--- through" finds an opacity). Counted below a word's own match.
-local SYN = {}
-do
-local SYNONYMS = {
-	"bigger big larger large size sizes scale huge tiny smaller small enlarge shrink zoom grow",
-	"colour colours tint hue tone",
-	"transparent transparency opacity alpha seethrough translucent faint fade faded",
-	"font fonts text letters typeface type writing",
-	"move moving position positions drag unlock anchor place placement reposition",
-	"pin pins marker markers icon icons numbered mark marks medallion blip blips",
-	"border borders edge edges frame outline",
-	"background backing ground bg backdrop",
-	"sound sounds audio chime ding noise mute muted quiet silence silent",
-	"hide hidden show shown visible visibility",
-	"animation animations motion animated effects",
-	"arrow pointer compass dart",
-	"line lines route routes path trail dots",
-	"spacing padding gap gaps margin",
-	"toast toasts alert alerts notification notifications popup banner",
-	"thickness thick thicker thin width wider",
-	"glow shine light",
-	"ping pings pinging callout signal",
-}
-for _, group in ipairs(SYNONYMS) do
-	local words = {}
-	for w in group:gmatch("%S+") do words[#words + 1] = w end
-	for _, w in ipairs(words) do
-		local list = SYN[w] or {}
-		for _, o in ipairs(words) do if o ~= w then list[#list + 1] = o end end
-		SYN[w] = list
+-- through" finds an opacity). Counted below a word's own match. Each word's
+-- list is made at the first word looked up (a search), not as the window
+-- loads.
+local SYN = setmetatable({}, { __index = function(syn, key)
+	setmetatable(syn, nil)
+	local SYNONYMS = {
+		"bigger big larger large size sizes scale huge tiny smaller small enlarge shrink zoom grow",
+		"colour colours tint hue tone",
+		"transparent transparency opacity alpha seethrough translucent faint fade faded",
+		"font fonts text letters typeface type writing",
+		"move moving position positions drag unlock anchor place placement reposition",
+		"pin pins marker markers icon icons numbered mark marks medallion blip blips",
+		"border borders edge edges frame outline",
+		"background backing ground bg backdrop",
+		"sound sounds audio chime ding noise mute muted quiet silence silent",
+		"hide hidden show shown visible visibility",
+		"animation animations motion animated effects",
+		"arrow pointer compass dart",
+		"line lines route routes path trail dots",
+		"spacing padding gap gaps margin",
+		"toast toasts alert alerts notification notifications popup banner",
+		"thickness thick thicker thin width wider",
+		"glow shine light",
+		"ping pings pinging callout signal",
+	}
+	for _, group in ipairs(SYNONYMS) do
+		local words = {}
+		for w in group:gmatch("%S+") do words[#words + 1] = w end
+		for _, w in ipairs(words) do
+			local list = syn[w] or {}
+			for _, o in ipairs(words) do if o ~= w then list[#list + 1] = o end end
+			syn[w] = list
+		end
 	end
-end
-end
+	return rawget(syn, key)
+end })
 -- Phrases read as one hint word. First the punctuation a question carries
 -- outside ASCII (¿ ¡ « » quotes, dashes, the ellipsis, CJK ？！，。、：；
 -- and brackets) as spaces, so "¿cómo" is "como" and "箭头？" is "箭头".
@@ -2790,11 +2793,24 @@ do
 			一下 嗎 呢 我 把]] },
 	}
 	local own = QUESTION[GetLocale and GetLocale() or "enUS"]
-	if type(own) == "string" then
-		for w in own:gmatch("%S+") do FILLER[w] = true end
-	elseif own then
+	if type(own) == "table" then
 		for w in own.split:gmatch("%S+") do PHRASES[#PHRASES + 1] = { w, " " } end
+		own = nil
 	end
+	setmetatable(FILLER, { __index = function(filler, key)
+		setmetatable(filler, nil)
+		for w in ([[a an the of to in on at and or for my me i is it how do can turn off enable disable toggle set setting settings
+			option options where want show does did are am be was what why when which who make get change find stop go there way you your
+			we us please would could should will need just this that its from anymore s t m d ll re ve don doesn didn won isn aren
+			cant dont doesnt wont isnt im ive]]):gmatch("%S+") do filler[w] = true end
+		-- Those asking to switch something on or off: a toggle comes before a
+		-- slider or a choice that matches as well (scoreOf, WEIGHT.SWITCH).
+		for w in ("off enable disable toggle stop show"):gmatch("%S+") do filler[w] = "switch" end
+		if own then
+			for w in own:gmatch("%S+") do filler[w] = true end
+		end
+		return rawget(filler, key)
+	end })
 end
 -- On and off words read as the toggle's own word, at the word's own weight:
 -- "hide the arrow" asks for Show arrow, off.
