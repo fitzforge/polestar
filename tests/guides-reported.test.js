@@ -20516,6 +20516,20 @@ test("Duskwood (#4178): Grant's Shield and Silvia's Sword are taken in Duskwood 
 	}
 });
 
+// #4952 (Shuurajou, Discord): at the Riverglades step "The lost horse" there was no Lost Horse (259254) to hand
+// Wheeler's Fleeing Steeds (94618) to, and the step did not say it can be away; it came back later at the same spot.
+// It has one spawn and gives the escort Rescue Roundup (94992), so it is gone while someone leads it home. The step's
+// tip now says to wait for it.
+test('Riverglades (#4952): the Lost Horse step says to wait when the horse is away', { skip }, () => {
+	const list = goals('forever/alliance/40-50/01b-riverglades.guide');
+	const hand = list[at(list, "turnin 94618 (Wheeler's Fleeing Steeds)", (g) => g.t === 'turnin' && g.quest === 94618)];
+	const text = [hand.step.note, hand.step.tip].flat().filter(Boolean).join(' ');
+	assert.match(text, /only one Lost Horse/, 'the tip says there is one horse');
+	assert.match(text, /wait a few minutes/, 'and to wait for it');
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	assert.ok(fixes.some((f) => f.issue === 4952 && f.at?.quest === 94618 && f.at?.goal === 'turnin' && /wait a few minutes/.test(f.tip || '')), 'and its record');
+});
+
 // #4750 (Fyurie, 0.4.3.1, Feralas): Nearest Repair Vendor led to Quartermaster Valdane at the Twin Colossals, and
 // there was no such NPC. He and the Duskwood, Ashenvale and Hinterlands quartermasters stand in the Nightmare Incursion camps
 // whose Field Captains no recording shows on Forever, and none has a recorded merchant window. The corrections clear
