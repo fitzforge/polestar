@@ -60,7 +60,8 @@ local function codexReady()
 	if not (X and X.IsLoaded and X.WithRole and X.Npc) then return false, "missing" end
 	if not X.IsLoaded() then
 		if InCombatLockdown and InCombatLockdown() then return false, "combat" end
-		local ok, why = X.Load and X.Load()
+		local ok, why = false, "missing"
+		if X.Load then ok, why = X.Load() end
 		if not ok then return false, why or "error" end
 	end
 	return #X.WithRole("vendor") > 0 or false, #X.WithRole("vendor") > 0 and nil or "empty"
@@ -132,7 +133,10 @@ local function buildServices()
 	for _, d in ipairs(defs) do
 		for _, p in ipairs(d.phrases) do entries[#entries + 1] = { phrase = p, padded = " " .. p .. " ", len = #p, def = d } end
 	end
-	table.sort(entries, function(a, b) return a.len ~= b.len and a.len > b.len or a.phrase < b.phrase end)
+	table.sort(entries, function(a, b)
+		if a.len ~= b.len then return a.len > b.len end
+		return a.phrase < b.phrase
+	end)
 	serviceCache = entries
 	return entries
 end
@@ -369,8 +373,10 @@ local function buildTravelPlaces()
 		if X and X.IsLoaded and X.IsLoaded() and X.Each then X.Each("zone", function(id, name) maps[id] = name end) end
 		for map, eng in pairs(maps) do
 			local c, wx, wy = Nav.ZoneMiddle(map)
-			local x, y = c and C.WorldToMap(c, wx, wy, map)
-			if x and y then add({ kind = "zone", id = map, name = zoneName(map) or eng, kindLabel = L["Zone"], icon = "icon-explore", aliases = { eng }, map = map, x = x, y = y, c = c, wx = wx, wy = wy }) end
+			if c then
+				local x, y = C.WorldToMap(c, wx, wy, map)
+				if x and y then add({ kind = "zone", id = map, name = zoneName(map) or eng, kindLabel = L["Zone"], icon = "icon-explore", aliases = { eng }, map = map, x = x, y = y, c = c, wx = wx, wy = wy }) end
+			end
 		end
 	end
 	travelPlaceCache = places
@@ -421,7 +427,10 @@ local function rankCandidates(raw, here, estimate, limit)
 	end
 	table.sort(kept, function(a, b)
 		local fa, fb = isFast[a] and 0 or 1, isFast[b] and 0 or 1
-		if tier[a] ~= tier[b] then return fa ~= fb and fa < fb or tier[a] < tier[b] end
+		if tier[a] ~= tier[b] then
+			if fa ~= fb then return fa < fb end
+			return tier[a] < tier[b]
+		end
 		if dist[a] ~= dist[b] then return dist[a] < dist[b] end
 		return (a.name or "") < (b.name or "")
 	end)
