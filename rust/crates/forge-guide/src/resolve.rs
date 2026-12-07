@@ -3664,7 +3664,7 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				}
 				// The sources the goal names (`from`, `fromAlso`) among `cands` (located) and `srcs` (all the item's):
 				// (top, the second named beside it).
-				let pick_names = |cands: &[V], srcs: &[V]| -> Option<(V, Option<V>)> {
+				let pick_names = |cands: &[V], srcs: &[V]| -> Option<(V, Option<V>, usize)> {
 					let widespread = cands.iter().filter(|s| num(s, "chance") >= 2.0).count() > MAX_NAMED_SOURCES;
 					let split = elite_split(data, cands, &ctx.sides, pass_rares);
 					let normal = match &split {
@@ -3696,7 +3696,10 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 						return None;
 					}
 					let next = named.get(1).filter(|n| n.get("kind").strict_eq(&named[0].get("kind")) && (num(n, "chance") >= 50.0 || few)).cloned();
-					Some((named[0].clone(), next))
+					// The others that drop it as well as those two (#5516: Wastewander Water Pouch, seven Wastewanders at
+					// about 50%, the objective named two of them and read as if only those carried it): counted, "or 5 more".
+					let more = if next.is_some() { named.iter().skip(2).filter(|n| n.get("kind").strict_eq(&named[0].get("kind")) && num(n, "chance") >= 50.0).count() } else { 0 };
+					Some((named[0].clone(), next, more))
 				};
 				// The goal is placed on the step's map when a source spawns there (pick_spawn), so a better dropper
 				// elsewhere is not one it sends the player to: then the names come from the sources there (#2275: Call
@@ -3705,12 +3708,12 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				let zmap = if !g.get("coordMap").is_undef() { g.get("coordMap") } else { zone_map.clone() };
 				let on_zmap = |s: &V| !zmap.is_nullish() && data.spawns(&s.get("kind").to_js_string(), &s.get("id")).iter().any(|sp| sp.get("map").strict_eq(&zmap));
 				let mut names = pick_names(&candidates, &sources);
-				if names.as_ref().is_some_and(|(top, _)| !on_zmap(top)) && candidates.iter().any(&on_zmap) {
+				if names.as_ref().is_some_and(|(top, _, _)| !on_zmap(top)) && candidates.iter().any(&on_zmap) {
 					let here: Vec<V> = candidates.iter().filter(|s| on_zmap(s)).cloned().collect();
 					let here_srcs: Vec<V> = sources.iter().filter(|s| on_zmap(s)).cloned().collect();
 					names = pick_names(&here, &here_srcs);
 				}
-				if let Some((top, next)) = names {
+				if let Some((top, next, more)) = names {
 					let rec = if top.get("kind").as_str() == Some("npc") { data.npc(&top.get("id")) } else { data.object(&top.get("id")) };
 					if rec.truthy() && rec.get("name").truthy() {
 						goal.set("from", rec.get("name").to_js_string());
@@ -3729,6 +3732,9 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 							if nrec.truthy() && nrec.get("name").truthy() && nrec.get("name").to_js_string() != goal.get("from").to_js_string() {
 								goal.set("fromAlso", nrec.get("name").to_js_string());
 								goal.set("fromAlsoId", next.get("id"));
+								if more > 0 {
+									goal.set("fromMore", more as f64);
+								}
 							}
 						}
 					}

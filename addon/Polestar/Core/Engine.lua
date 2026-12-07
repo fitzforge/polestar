@@ -7967,7 +7967,7 @@ local function goalText(goal, verb, subject, detail, kind, noBar)
 	local fromKind = goal.fromKind or "npc"
 	local nameOf = fromKind == "object" and ns.Names.Object or ns.Names.Npc
 	local src = goal.from and {
-		name = nameOf(goal.fromId) or goal.from, also = goal.fromAlso and (nameOf(goal.fromAlsoId) or goal.fromAlso),
+		name = nameOf(goal.fromId) or goal.from, also = goal.fromAlso and (nameOf(goal.fromAlsoId) or goal.fromAlso), more = goal.fromAlso and goal.fromMore or nil,
 		kind = fromKind, rank = goal.fromRank,
 		enemy = fromKind == "npc" and not (goal.fromFaction == "AH"
 			or (goal.fromFaction == "A" and player and player.faction == "Alliance")
@@ -7990,7 +7990,8 @@ local function goalText(goal, verb, subject, detail, kind, noBar)
 		local who = src.name
 		local rank = src.rank and ({ L["elite"], L["rare elite"], L["boss"], L["rare"] })[src.rank]
 		if rank then who = who .. " (" .. rank .. ")" end
-		if src.also then who = L["%s or %s"]:format(who, src.also) end
+		-- Many alike (#5516: seven Wastewanders drop the water pouches): "Kill A, B or 5 more for …".
+		if src.also then who = src.more and L["%s, %s or %d more"]:format(who, src.also, src.more) or L["%s or %s"]:format(who, src.also) end
 		src.inText = true
 		if src.enemy then return L["Kill %s for %s"]:format(who, item), src end
 		return L["Collect %s from %s"]:format(item, who), src

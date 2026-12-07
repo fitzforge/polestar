@@ -244,6 +244,28 @@ fn an_item_whose_only_sources_are_two_mobs_names_both_at_any_chance() {
 	assert!(last_goal(&data, &["  collect 95125 x2"]).get("from").is_none(), "one chance known, one not: the 20% bar holds");
 }
 
+// #5516 (Vulkan, Wastewander Water Pouch): seven Wastewanders drop the pouches at about 50%, and the line named two
+// of them, reading as if only those carried it. The two are named and the others at 50% or more counted
+// (`fromMore`: "Kill A, B or 2 more"); two alone carry no count.
+#[test]
+fn more_sources_at_50_percent_beside_the_two_named_are_counted_5516() {
+	let t = core_with(|t| {
+		let npcs = t.get_mut("npcs").unwrap();
+		for (id, name, x) in [(95070, "Wastewander Thief", 40.0), (95071, "Wastewander Rogue", 41.0), (95072, "Wastewander Assassin", 42.0), (95073, "Wastewander Shadow Mage", 43.0)] {
+			npcs[id.to_string()] = json!({ "id": id, "name": name, "level": 45, "faction": null, "spawns": { "1429": { "f": "e", "pts": camp(x, 40.0) } } });
+		}
+		let items = t.get_mut("items").unwrap();
+		items["95130"] = item(95130, "Wastewander Water Pouch", json!({ "95070": 52, "95071": 51, "95072": 50.5, "95073": 50.2 }));
+		items["95131"] = item(95131, "Wastewander Scarf", json!({ "95070": 52, "95071": 51, "95072": 10 }));
+	});
+	let data = data_from(&t, Value::Null, Value::Null);
+	let pouch = last_goal(&data, &["  collect 95130 x5"]);
+	assert_eq!(json!([pouch["from"], pouch["fromAlso"], pouch["fromMore"]]), json!(["Wastewander Thief", "Wastewander Rogue", 2]));
+	let scarf = last_goal(&data, &["  collect 95131 x5"]);
+	assert_eq!(json!([scarf["from"], scarf["fromAlso"]]), json!(["Wastewander Thief", "Wastewander Rogue"]));
+	assert!(scarf.get("fromMore").is_none(), "the third under 50%: no count");
+}
+
 // #2275 (thmastin, Dwarf Shaman 12, Call of Fire in Loch Modan): the step read "Kill Razormane Water Seeker or
 // Razormane Thornweaver for Fire Tar", the Barrens' droppers at 75%, though the goal stood among Loch Modan's Tunnel
 // Rat Geomancers, the item's droppers there (the data has no chance for them). The goal is placed on the step's map
