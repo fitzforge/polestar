@@ -14,10 +14,10 @@
 --     ends or is renewed, the bag's cooldown starts or ends, or the setting
 --     moves; false for the minute redraws
 --
--- The client is read on UNIT_AURA (player), BAG_UPDATE_COOLDOWN and
--- BAG_UPDATE_DELAYED, registered only while the setting is on. While a
--- minute count shows, one timer per minute redraws the line from the times
--- already read; it asks the client nothing.
+-- The client is read on UNIT_AURA (player, aura only), BAG_UPDATE_COOLDOWN and
+-- BAG_UPDATE_DELAYED (bag and cooldown only), registered only while the setting
+-- is on. While a minute count shows, one timer per minute redraws the line from
+-- the times already read; it asks the client nothing.
 --
 -- Client: C_UnitAuras.GetPlayerAuraBySpellID (AuraData.expirationTime),
 -- C_Container.GetItemCooldown and C_Item.GetItemCount through Compat
@@ -28,7 +28,7 @@ local L = ns.L
 local QoL = ns.QoL
 local readable = ns.Compat.Readable
 
-local type, ceil, floor, format = type, math.ceil, math.floor, string.format
+local abs, type, ceil, floor, format = math.abs, type, math.ceil, math.floor, string.format
 
 local Rest = {}
 QoL.Rest = Rest
@@ -36,9 +36,13 @@ QoL.Rest = Rest
 Rest.SPELL = 1229451 -- Boosted Rest, from sitting by a campfire
 Rest.BAG = 211527    -- Cozy Sleeping Bag
 local GCD = 1.5      -- a cooldown this short is the global cooldown
+local JITTER = 0.5   -- ignore sub-second float jitter in expirationTime / cooldown end
+local RENEW_MIN = 5  -- shift needed before a renewal counts as a party-visible change
 
 local expires        -- GetTime() when Boosted Rest ends; true: on without an end; nil: off
 local bagEnds        -- GetTime() when the bag's cooldown ends; 0: ready; nil: no bag
+local sharedExpires  -- last `expires` announced with QOL_REST_UPDATED(true)
+local sharedBagEnds  -- last `bagEnds` announced with QOL_REST_UPDATED(true)
 
 local function enabled() return QoL.On("boostedRest") end
 
@@ -46,7 +50,8 @@ local function readAura()
 	local A = C_UnitAuras
 	if not (A and A.GetPlayerAuraBySpellID) then return nil end
 	local ok, aura = pcall(A.GetPlayerAuraBySpellID, Rest.SPELL)
-	if not ok or type(aura) ~= "table" then return nil end
+	aura = ok and readable(aura) or nil
+	if type(aura) ~= "table" then return nil end
 	local at = readable(aura.expirationTime)
 	if type(at) == "number" and at > 0 then return at end
 	return true
@@ -127,20 +132,55 @@ local function nextMinute()
 	end)
 end
 
-local function refresh(force)
-	local e, b = enabled() and readAura() or nil, enabled() and readBag() or nil
-	if not force and e == expires and b == bagEnds then return end
-	expires, bagEnds = e, b
-	ns.Fire("QOL_REST_UPDATED", true)
+local function sameTime(a, b, tol)
+	if a == b then return true end
+	return type(a) == "number" and type(b) == "number" and a > 0 and b > 0 and abs(a - b) < tol
+end
+
+local function shownMinute(ends)
+	if type(ends) ~= "number" or ends <= 0 then return nil end
+	local left = ends - GetTime()
+	return left > 0 and minutes(left) or nil
+end
+
+local function apply(e, b, force)
+	local eMoved = not sameTime(e, expires, JITTER)
+	local bMoved = not sameTime(b, bagEnds, JITTER)
+	if not force and not eMoved and not bMoved then return end
+	local oldMinE, oldMinB = shownMinute(expires), shownMinute(bagEnds)
+	if eMoved or force then expires = e end
+	if bMoved or force then bagEnds = b end
+	if force or not sameTime(expires, sharedExpires, RENEW_MIN) or not sameTime(bagEnds, sharedBagEnds, RENEW_MIN) then
+		sharedExpires, sharedBagEnds = expires, bagEnds
+		ns.Fire("QOL_REST_UPDATED", true)
+		nextMinute()
+		return
+	end
+	if shownMinute(expires) ~= oldMinE or shownMinute(bagEnds) ~= oldMinB then
+		ns.Fire("QOL_REST_UPDATED", false)
+	end
 	nextMinute()
+end
+
+local function refreshAura()
+	apply(enabled() and readAura() or nil, bagEnds, false)
+end
+
+local function refreshBag()
+	apply(expires, enabled() and readBag() or nil, false)
+end
+
+local function refresh(force)
+	local on = enabled()
+	apply(on and readAura() or nil, on and readBag() or nil, force)
 end
 Rest.Refresh = refresh
 
 QoL.WhileOn("boostedRest", "UNIT_AURA", function(_, unit)
-	if unit == "player" then refresh(false) end
+	if unit == "player" then refreshAura() end
 end, "player")
-QoL.WhileOn("boostedRest", "BAG_UPDATE_COOLDOWN", function() refresh(false) end)
-QoL.WhileOn("boostedRest", "BAG_UPDATE_DELAYED", function() refresh(false) end)
+QoL.WhileOn("boostedRest", "BAG_UPDATE_COOLDOWN", refreshBag)
+QoL.WhileOn("boostedRest", "BAG_UPDATE_DELAYED", refreshBag)
 ns.OnLogin(function() refresh(true) end)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "qol.boostedRest" or path == "qol" or path == "" then refresh(true) end
