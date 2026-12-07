@@ -33,6 +33,8 @@
 //   --github                                also lane=<lane>, areas=<list> and tests=<files> (with --forge,
 //                                           forge=<run|tests|addon|skip>) to $GITHUB_OUTPUT, the reasons to
 //                                           $GITHUB_STEP_SUMMARY
+//   node tools/ci-lane.js --forge-commit <ref> [--git-dir <dir>]
+//                                           the commit on <ref> whose push last started forge.yml (forgePushCommit)
 //
 // A changed file is documentation when it is under docs/ or .github/ISSUE_TEMPLATE/, or a .md at the
 // repository's root or under .github/, and nothing the full lane runs reads it: no Node test
@@ -42,6 +44,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 // Run in every lane (`npm test` holds them too): each reads every tracked file, documentation included.
 const DOCS_TESTS = ['tests/wording.test.js', 'tests/nameguard.test.js', 'tests/svg-assets.test.js'];
@@ -160,7 +163,23 @@ function guideTextLocales(files) {
 	return [...out].sort();
 }
 
+// The commit on `ref` (next) whose push last started forge.yml: the newest commit on its first-parent line that changes
+// a FORGE_PATHS path (forge.yml's push trigger lists the same). A push to next is one of its own merge commits, the
+// first-parent line. Without --first-parent git simplifies away a merge whose tree equals its pull request's head (the
+// pull request had merged next in) and names the pull request's own commit, which no push ran on: whoever waits for
+// that run waits for ever. gitDir: the repository (default: the current one).
+function forgePushCommit(ref, gitDir = null) {
+	const args = [...(gitDir ? ['--git-dir', gitDir] : []), 'log', '-1', '--first-parent', '--format=%H', ref, '--', ...FORGE_PATHS];
+	return execFileSync('git', args, { encoding: 'utf8' }).trim();
+}
+
 function main(argv) {
+	const fc = argv.indexOf('--forge-commit');
+	if (fc >= 0) {
+		const gd = argv.indexOf('--git-dir');
+		console.log(forgePushCommit(argv[fc + 1], gd >= 0 ? argv[gd + 1] : null));
+		return 0;
+	}
 	const github = argv.includes('--github');
 	const forge = argv.includes('--forge');
 	const at = argv.indexOf('--files');
@@ -182,4 +201,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };
+module.exports = { lane, forgeLane, forgePushCommit, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };

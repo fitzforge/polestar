@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
+const { lane, forgeLane, forgePushCommit, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
 const { tmpdir } = require('./helpers/tmp');
 
 const ROOT = path.join(__dirname, '..');
@@ -453,4 +453,45 @@ test("forge's cache key: every rust/ file but forge-addontest's own tests, from 
 		put(rel, `changed ${rel}`);
 		assert.notEqual(key(), before, `${rel} changes it`);
 	}
+});
+
+// The commit whose push to next last started forge.yml, as a check of next's runs looks it up. A pull request that
+// merged next in before it was merged makes a merge commit whose tree equals the pull request's head: that merge is
+// next's commit (its push ran forge.yml), not the pull request's own commit, which no push ran on.
+test("the commit whose push last started forge.yml: next's merge, even one whose tree equals its pull request's head", () => {
+	const dir = tmpdir('ci-lane-push-');
+	const git = (...args) => {
+		const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', '-c', 'init.defaultBranch=next', ...args], { cwd: dir, encoding: 'utf8' });
+		assert.equal(r.status, 0, r.stderr);
+		return r.stdout.trim();
+	};
+	const commit = (rel, text) => {
+		fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+		fs.writeFileSync(path.join(dir, rel), text);
+		git('add', '-A');
+		git('commit', '-qm', rel);
+		return git('rev-parse', 'HEAD');
+	};
+	git('init', '-q');
+	commit('rust/a.rs', 'a');
+	git('checkout', '-qb', 'pr');
+	const own = commit('rust/b.rs', 'b');
+	git('checkout', '-q', 'next');
+	commit('docs/CI.md', 'not a forge path');
+	// The pull request merges next in, then next merges the pull request: the merge's tree is the pull request's head.
+	git('checkout', '-q', 'pr');
+	git('merge', '-q', '--no-edit', 'next');
+	git('checkout', '-q', 'next');
+	git('merge', '-q', '--no-ff', '--no-edit', 'pr');
+	const merge = git('rev-parse', 'HEAD');
+	assert.equal(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', 'pr^{tree}'), 'the merge is the pull request\'s tree');
+	assert.equal(git('log', '-1', '--format=%H', 'next', '--', ...FORGE_PATHS), own, 'without --first-parent git names the pull request\'s own commit');
+	assert.equal(forgePushCommit('next', path.join(dir, '.git')), merge);
+	// A later commit outside forge.yml's paths leaves it on the merge; one in them moves it.
+	commit('docs/CI.md', 'still not a forge path');
+	assert.equal(forgePushCommit('next', path.join(dir, '.git')), merge);
+	const later = commit('addon/Polestar/x.lua', 'x');
+	assert.equal(forgePushCommit('next', path.join(dir, '.git')), later);
+	const r = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'ci-lane.js'), '--forge-commit', 'next', '--git-dir', path.join(dir, '.git')], { encoding: 'utf8' });
+	assert.equal(r.stdout.trim(), later, r.stderr);
 });
