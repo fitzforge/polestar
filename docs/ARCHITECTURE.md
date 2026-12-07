@@ -38,6 +38,7 @@ one into the other. The addons:
 | `Polestar_Travel` (`addon/Polestar_Travel/`) | Zone crossings for the travel planner, from an optional local crossings file; loaded with Polestar | `travel build` | no (local, gitignored) | no, never packaged (Nav, "Travel planner and zone crossings") |
 | `Polestar_Options` (`addon/Polestar_Options/`) | The settings window, its Look pages and previews, the Profiles page and profile strings, Move frames; loaded on demand the first time the settings open (`UI/OptionsLoader.lua` is its door in the core) | hand-written | yes | yes |
 | `Polestar_FreeMode` (`addon/Polestar_FreeMode/`) | The quest-log modes: Free mode (`Free.lua`, #3701) and the finished-quest guide's planner (`Route.lua`, `Handins.lua`, #2486). Opening or restoring either guide loads it; the core keeps their doors (`Lookup/Free.lua`, `Lookup/Handins.lua`) and the guide menu's count of ready quests. | hand-written | yes | yes |
+| `Polestar_GroundTrail` (`addon/Polestar_GroundTrail/`) | The ground trail (#705): its camera math (`Math.lua`), heights and line of sight from the walking maps (`Terrain.lua`), the painter (`Render.lua`) and its introduction (`Intro.lua`). Loaded when the trail is on at login or is turned on, or its introduction is asked for, never in combat; the core keeps its door (`Nav/WorldTrail.lua`: the settings, the looks, `/polestar trail`), so with the trail off none of it is in memory and it has no frame or event. | hand-written | yes | yes |
 | `Polestar_Skins` (`addon/Polestar_Skins/`) | The ten skins that ship (`Skins/<Name>/`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen, Atlas, on the Skin API, named in its TOC's `## X-Polestar-Skin`) and the guide window's layout Atlas on Skin API 2 (`Layouts/Atlas/`, `## X-Polestar-Layout`: the step on a timeline with cards above the window, a beta), each its own addon before 0.4.3; loaded on demand when one of them is wanted (`Theme.LoadSkinAddon`: the saved skin or layout at login, a pick, the settings listing the skins); `Polestar_Skin_Example` never ships (docs/SKINS-API.md) | hand-written | yes | yes |
 | `Polestar_Arcade` (`addon/Polestar_Arcade/`) | The games offered on flights by `Maps/Arcade.lua` (one picker, `arcade.game`), loaded on demand the first time Play is pressed. Freedoom Arcade by petllama, a program of its own (GPL-2.0-or-later, its `LICENSE` and `CREDITS.md`): his DOOM engine port and three Freedoom levels; Polestar talks to it only through `LoadAddOn` and `FreedoomArcadeAPI`. Sky Jewels by RikyZ90 (`games/skyjewels/`, GPL-3.0-only, its `CREDITS.md`), a match-three game with 60 levels, progress in `PolestarCharDB.skyJewels`; Tetris by beemerwt (`games/tetris/`, GPL-3.0-only, its `LICENSE`), its run and best score in `Polestar_TetrisDB`. Each hands `Arcade.Register` its `Open`, `Close` and `IsOpen`. The folder is never loaded when the standalone `FreedoomArcade` addon is installed and enabled (one engine, the same globals): then Freedoom Arcade is the only game offered | `git subtree` of github.com/petllama/FreedoomArcade with our commits on top; assets by its `tools/build_assets.py` and `tools/subset.py`; Sky Jewels' levels by `tools/sky-jewels.lua`, its textures by `tools/media/sky-jewels.js` | yes | yes |
 | `Polestar_Recorder` (`addon/Polestar_Recorder/`) | The optional standalone recorder of play sessions, for authoring | hand-written | yes | yes, as its own zip |
@@ -178,7 +179,7 @@ Messages:
 | `SHOW_WELCOME` | page or nil | About's Install tile, the settings search's Install result, `/polestar install` (and `/polestar welcome`) → UI/Welcome.lua (Install) |
 | `SHOW_WHATSNEW` | — | About's "What's new", `/polestar whatsnew` → UI/WhatsNew.lua |
 | `WELCOME_CLOSED` | — | UI/Welcome.lua, Install closed (not stepped aside) → UI/WhatsNew.lua |
-| `SHOW_TRAIL_INTRO` | — | `/polestar trail intro`, the Ground trail page's "Introduction" → UI/WorldTrailIntro.lua |
+| `SHOW_TRAIL_INTRO` | — | `/polestar trail intro`, the Ground trail page's "Introduction" → Nav/WorldTrail.lua (loads Polestar_GroundTrail, then its Intro.lua) |
 | `SHOW_COPY` | title, text | `/polestar where` → UI/Copy.lua |
 | `SHOW_COMMAND_BOX` | text or nil | the minimap button's menu and the Gamepad page of the settings (gamepad interface) → UI/CommandBox.lua |
 | `SHOW_REPORT` | — | `/polestar report` → UI/Report.lua |
@@ -5494,18 +5495,32 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   surface, and sets a texture's colour or shows it only when that changes:
   its cost follows the sparkles shown, not the route's length. On OpenMap's
   stitched world map they are placed as the lines are (above).
-- Ground trail (`Nav/WorldTrail.lua`, `Maps/WorldTrailMath.lua`,
-  `Maps/WorldTrailTerrain.lua`, `Maps/WorldTrailRender.lua`; its settings page,
+- Ground trail (`Nav/WorldTrail.lua`, the door; `Polestar_GroundTrail/Math.lua`,
+  `Terrain.lua`, `Render.lua` and `Intro.lua`, loaded on demand; its settings page,
   `Polestar_Options/Nav/WorldTrailOptions.lua`):
   `ns.WorldTrail`, a camera-estimated in-world sparkle trail. `nav.worldTrail`
-  defaults off for fresh and upgrading accounts. Its master switch and controls
+  defaults off for fresh and upgrading accounts. Off, it costs nothing but the
+  door's code: `Polestar_GroundTrail` is not loaded, and no frame, event,
+  message handler or `OnUpdate` of the trail exists (`tests/nav-world-trail-off.test.js`).
+  The door (`WorldTrail.Load`, `WorldTrail.Refresh`) loads the folder through
+  `Data.Pack` when the trail is on at login or is turned on, or its
+  introduction is asked for (`WorldTrail.ShowIntro`), never in combat (asked
+  for in a fight, after it), says once a session when the folder is missing,
+  and starts the painter (`Render.Start`: its events and messages) or stops it
+  (`Render.Stop`: every one let go, the route and the ground read for it
+  forgotten; the code stays until the next reload). The painter hears nothing
+  while stopped, so a spell off longer than a moment is one in which the view
+  may have been tilted unseen: the saved tilt is no longer taken for exact.
+  On, a paint makes no new tables (its cameras, solutions and sparkle function
+  are filled again; the gamepad's state is read once a paint): a few hundred
+  bytes of garbage a paint, from what the client returns. Its master switch and controls
   are a page of their own in the settings' Guiding group, after Map (key
   `groundtrail`, one tab, Trail; the switch in the header of its first
   section; a plain page, since a Look page is a live preview band), which
   `/polestar trail` opens, with no duplicate switch under Guide.
   Nothing offers the trail by itself, and Install has no row for it: an
   off-by-default feature has its switch on its own page. The page's
-  "Introduction" opens the trail's introduction (`UI/WorldTrailIntro.lua`,
+  "Introduction" opens the trail's introduction (`Polestar_GroundTrail/Intro.lua`,
   under "Windows" below), which turns nothing on.
   All `nav.worldTrail*` settings are independent of map-line settings.
   The painter follows `ns.GuideShown()`: explicit guide hiding clears its
@@ -5533,9 +5548,11 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   `set`): it reads `CurrentLook()`, and its right-click, `set(nil)`, puts the
   default look back. `WorldTrail.QUICK` are the four
   looks offered as cards where there is no room for a list.
-  `Nav.walk.WorldTrail()` exposes a read-only snapshot copied when navigation
-  actually accepts a baked walking leg, plus detached progress from its last
-  follower update. What it is built from (the snapshot, the guide,
+  `Nav.walk.WorldTrail()` exposes a read-only snapshot of the baked walking leg
+  navigation accepted, copied the first time the trail asks for it after the
+  leg was taken (`Walk.trail.snapshot`, the step's leg decoded again where the
+  decoder has moved on: the arrow's walk itself copies nothing), plus its last
+  follower update's progress in one table filled again on each call. What it is built from (the snapshot, the guide,
   target and walk it was accepted for, a generation counter, the time of the
   last Aim) is one table on the module, `Nav.walk.trail`, private to
   Nav/Walk.lua: that file's main chunk is at the cap of locals the suite
@@ -5544,8 +5561,8 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   and Clear invalidate it. When a replan replaces an equivalent ordinary walk,
   fresh native follower progress can rebind the same accepted path and target;
   the getter remains closed until that update. Split/handmade walks are not
-  bound in this version. The getter neither decodes another leg nor advances
-  navigation, starts a search or reads terrain.
+  bound in this version. Past its first call for a leg the getter neither
+  decodes a leg nor advances navigation, starts a search or reads terrain.
   The renderer rechecks eligibility each paint. Baked XY and strip heights use
   the original decoded 2D cumulative distance and fractional trim offset, not
   global nearest-point reprojection, 3D distance or a smoothed path. Heights are
@@ -11942,7 +11959,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   door in `UI/OptionsLoader.lua`: `O.JumpTo`, after the fight when asked in
   one before the settings have loaded). A note with no setting stays text.
   About's "What's new" and `/polestar whatsnew` open it again.
-- **The ground trail's introduction** (`UI/WorldTrailIntro.lua`, frame
+- **The ground trail's introduction** (`Polestar_GroundTrail/Intro.lua`, frame
   `PolestarTrailIntro`, `SHOW_TRAIL_INTRO`): Install's look from its
   building blocks (`UI.Welcome.Kit`), as What's new is: 600 wide, centred,
   a compact night hero with "Ground trail" and a line on what it is; the

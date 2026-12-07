@@ -749,6 +749,15 @@ its source is in [apps/client](apps/client).
   as a line, dots or sparkles, with their own colour, opacity and size;
   flights show dashed (Options, Guide, Arrow & routes, Line style; a switch
   takes them off the minimap).
+- **A ground trail (beta)**, off until you turn it on (Settings, Ground trail,
+  or `/polestar trail`): sparkles on the ground a few steps ahead of you, along
+  the same walking route the arrow follows, in one of eight looks or one you
+  save yourself. The game does not tell an addon how the camera is tilted, so
+  while it is on Polestar sets the game's waypoint where the route leads and
+  reads the angle from its marker ("Use the game's waypoint for the trail", on
+  by default; off, the trail is drawn short once you move the camera). Where it
+  lies is an estimate, and it does not know every wall. Off, it costs nothing:
+  its folder, `Polestar_GroundTrail`, is not even loaded.
 - **Zone crossings.** Walks between zones go through the real tunnels,
   passes, bridges and gates (Carbonite's zone connections), one waypoint at a
   time ("Go to Ashenvale"): from Sun Rock Retreat to Astranaar through the
