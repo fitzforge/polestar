@@ -48,13 +48,14 @@ assert(T.RegisterLayout("probe", { api = 2, name = "Probe", addon = "Polestar_Te
 		calls = calls + 1
 		seen.frame, seen.kind, seen.width, seen.own = frame, kind, width, frame:GetHeight()
 		seen.pieces = frame.Title ~= nil and frame.Head ~= nil and frame.Giver ~= nil and frame.Route ~= nil
-			and frame.Close ~= nil and frame.Later ~= nil and frame.Open ~= nil and frame.ShowMe ~= nil
+			and frame.Close ~= nil and frame.Later ~= nil and frame.Act ~= nil and frame.More ~= nil
 		-- (a layout of its own takes 40 more)
 		frame:SetHeight(seen.own + 40)
 	end,
 } }))
 assert(T.SetLayout("probe"))
-CT.Show(1506)
+-- (next has no class quest card any more: a heads-up that carries its own action, as the dungeon and update ones do)
+CT.ShowCard({ head = "Heads-up", title = "Gan'rul's Summons", giver = "Ophek", route = "Durotar", act = { label = "Open", run = function() end } })
 stub.advance(1)
 local out = {
 	capability = T.HasCapability("surfaces.cardLayout"),
