@@ -656,6 +656,59 @@ fn target_list_names_in_the_target_list_sets_how_many_rows_show_the_simple_butto
 }
 
 #[test]
+fn target_list_on_the_way_to_an_npc_the_player_picked_names_that_npc_first_until_the_trip_ends() {
+	// #4872: "On the way to Harick Boulderdrum (Repair)": the arrow leads to
+	// him, so the target button and its list name him first.
+	let out = run(r#"
+		local trip
+		q.Nav.Trip = function() return trip end
+		local function go(t)
+			trip = t
+			Polestar.Fire("NAV_TRIP", t)
+			stub.runTimers()
+		end
+		local function names()
+			local out = {}
+			for i, r in ipairs(rows()) do out[i] = r[1] end
+			return out
+		end
+		kobolds()
+		emit(names())
+		go({ name = "Harick Boulderdrum", label = "Repair", npc = { name = "Harick Boulderdrum", id = 900 } })
+		emit(names())
+		emit({ B.rows[1]:GetAttribute("macrotext"), B.rows[1].kind, B.TargetInfo("Harick Boulderdrum").npc })
+		-- The list full: he takes the last place.
+		set("targetRows", 3)
+		emit(names())
+		set("targetRows", 5)
+		-- A trip to a name the list has already: it moves to the front.
+		go({ name = "Kobold Worker", label = "Somewhere", npc = { name = "Kobold Worker", id = 257 } })
+		emit(names())
+		-- A trip to no NPC (a dungeon, a mailbox) changes nothing.
+		go({ name = "The Deadmines", label = "Dungeon" })
+		emit(names())
+		-- Back to the guide.
+		go(nil)
+		emit(names())
+		-- A name in the client's language by its id: /targetexact needs the client's.
+		Polestar.Names = Polestar.Names or {}
+		local npc = Polestar.Names.Npc
+		Polestar.Names.Npc = function(id) if id == 901 then return "Grimand Elmore (de)" end return npc and npc(id) end
+		go({ name = "Grimand Elmore", label = "Repair", npc = { name = "Grimand Elmore", id = 901 } })
+		emit(names()[1])
+	"#);
+	let step = json!(["Kobold Vermin", "Kobold Worker", "Kobold Laborer"]);
+	assert_eq!(out[0], step);
+	assert_eq!(out[1], json!(["Harick Boulderdrum", "Kobold Vermin", "Kobold Worker", "Kobold Laborer"]));
+	assert_eq!(out[2], json!(["/cleartarget [nocombat][dead]\n/targetexact Harick Boulderdrum\n/cleartarget [dead]", "npc", 900]), "an NPC's row");
+	assert_eq!(out[3], json!(["Harick Boulderdrum", "Kobold Vermin", "Kobold Worker"]));
+	assert_eq!(out[4], json!(["Kobold Worker", "Kobold Vermin", "Kobold Laborer"]));
+	assert_eq!(out[5], step);
+	assert_eq!(out[6], step);
+	assert_eq!(out[7], "Grimand Elmore (de)");
+}
+
+#[test]
 fn target_list_a_row_also_targets_its_goal_s_names_that_took_no_row_and_shows_the_one_that_is_close() {
 	// #4126: four goals take four rows, the fifth goes to the first of three
 	// creatures that drop the hearts; the other two have no row of their own.
@@ -2368,4 +2421,37 @@ fn target_list_a_quest_log_line_names_no_creature_4500() {
 	"#);
 	assert_eq!(out[0], json!(["Kobold Vermin"]), "only the creature: the quest-log line names none");
 	assert_eq!(out[1], json!([false, true]), "a click on the line's name targets nothing; a creature's still does");
+}
+
+#[test]
+fn target_list_on_a_trip_each_row_keeps_its_own_goal_s_names_that_took_no_row() {
+	// #4872 with #4126: the trip NPC goes first and the rows behind it move
+	// down; each keeps the names its goal left over, and the NPC's row has none.
+	let out = run(r#"
+		local trip
+		q.Nav.Trip = function() return trip end
+		Polestar.QuestDB.GetObjectiveMobs = function(quest, oi)
+			if quest == 8 and oi == 1 then
+				return { "Giant Bear", "Ferocious Bear", "Old Grimjaw" }, { { id = 501, chance = 60 }, { id = 502, chance = 55 }, { id = 503, chance = 40 } }
+			end
+		end
+		local goals = {}
+		for i, n in ipairs({ "Wolf", "Boar", "Crab", "Hawk" }) do goals[i] = { t = "kill", target = n, npc = 100 + i } end
+		goals[5] = { t = "collect", item = 960, itemName = "Bear Heart", quest = 8, oi = 1 }
+		q.step(goals)
+		set("targetRows", 6)
+		trip = { name = "Harick Boulderdrum", label = "Repair", npc = { name = "Harick Boulderdrum", id = 900 } }
+		Polestar.Fire("NAV_TRIP", trip)
+		stub.runTimers()
+		local out = {}
+		for i, r in ipairs(rows()) do out[i] = { r[1], B.rows[i]:GetAttribute("macrotext") } end
+		emit(out)
+	"#);
+	let rows = out[0].as_array().unwrap();
+	assert_eq!(rows[0], json!(["Harick Boulderdrum", "/cleartarget [nocombat][dead]\n/targetexact Harick Boulderdrum\n/cleartarget [dead]"]), "the trip NPC's row: his name alone");
+	assert_eq!(rows[5][0], "Giant Bear");
+	let bear = rows[5][1].as_str().unwrap();
+	// (Six rows: the Ferocious Bear had the sixth before the trip, which the trip NPC takes now.)
+	assert!(bear.contains("Old Grimjaw"), "the bear row still tries its goal's name that took no row: {bear}");
+	assert_eq!(rows[4], json!(["Hawk", "/cleartarget [nocombat][dead]\n/targetexact Hawk\n/cleartarget [dead]"]), "a goal with one name: its row as before");
 }

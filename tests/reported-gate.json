@@ -1830,6 +1830,9 @@
 			{ "node": "tests/guides-reported.test.js", "test": "#5241 (and #1660): Hillsbrad 30-40's catch-up rides the loops the guide walks anyway" },
 			{ "node": "tests/guides-reported.test.js", "test": "forever/horde/30-40/01-hillsbrad-foothills.guide: binds Tarren Mill on arrival (Fitz, 2026-12-03)" },
 			{ "node": "tests/guides-reported.test.js", "test": "#5241: Hillsbrad 30-40 plays to the end for a catch-up character, the arrow never back for an unfinished 529" }
+		] },
+		"3996": { "tests": [
+			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
 		] }
 	},
 	"seedDrift": {
