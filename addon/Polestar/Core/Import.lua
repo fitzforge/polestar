@@ -239,7 +239,7 @@ local GOAL = rec({
 	map = N, x = N, y = N, z = N, f = S, r = N,
 	spots = list(rec({ x = N, y = N, z = N, r = N, n = N, alt = B, lvl = N })),
 	spread = B, lvl = N, optional = B, only = ONLY, profLine = N, profName = S, profRank = N, note = S,
-	from = S, fromKind = S, fromRank = N, fromFaction = S, fromAlso = S, fromId = N, fromAlsoId = N,
+	from = S, fromKind = S, fromRank = N, fromFaction = S, fromAlso = S, fromId = N, fromAlsoId = N, fromMore = N,
 	fromNpcs = list(rec({ npc = N, npcName = S })), fromNpcsAt = S,
 	-- A gathering area (`area <zone> "<name>" …`, Polestar 0.4.4): its respawn, starter flag, name (`area`, `aid`, `near`),
 	-- nodes up (`count`), beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`),

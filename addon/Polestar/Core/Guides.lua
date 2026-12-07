@@ -601,6 +601,7 @@ local function checkGoal(goal)
 	if goal.fromAlso ~= nil and not isStr(goal.fromAlso) then return "bad fromAlso" end
 	if goal.fromId ~= nil and not isNum(goal.fromId) then return "bad fromId" end
 	if goal.fromAlsoId ~= nil and not isNum(goal.fromAlsoId) then return "bad fromAlsoId" end
+	if goal.fromMore ~= nil and not isNum(goal.fromMore) then return "bad fromMore" end
 	if goal.fromKind ~= nil and goal.fromKind ~= "npc" and goal.fromKind ~= "object" then return "bad fromKind" end
 	if goal.fromRank ~= nil and not isNum(goal.fromRank) then return "bad fromRank" end
 	if goal.fromFaction ~= nil and goal.fromFaction ~= "A" and goal.fromFaction ~= "H" and goal.fromFaction ~= "AH" then
