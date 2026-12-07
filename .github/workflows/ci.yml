@@ -11,12 +11,13 @@ on:
 permissions:
   contents: read
 
-# A pull request's newer push replaces its older run. Pushes to main and next
-# run to the end, so every merge commit gets a result and a run of merges
-# shows which one broke the branch.
+# A pull request's newer push replaces its older run, and so does a newer push
+# to next: the merge train pushes a batch of merges in a minute or two and
+# waits for its last commit's run, which an older merge's run held back by
+# a whole run and the hosted runners it took. Pushes to main run to the end.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/next' }}
 
 # Lanes (tools/ci-lane.js, docs/CI.md "Lanes"): a pull request that changes
 # documentation alone gets the checks every tracked file gets (wording, names,
@@ -98,7 +99,10 @@ jobs:
       - name: Forge cache key
         id: forgekey
         if: steps.lane.outputs.lane != 'docs' && steps.lane.outputs.lane != 'bot'
-        run: echo "key=forge-quick-${{ runner.os }}-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git ls-tree -r --full-tree HEAD rust | grep -vF rust/crates/forge-addontest/tests/ | git hash-object --stdin)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=forge-quick-${{ runner.os }}-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Forge (cache)
         id: forgecache
