@@ -42,6 +42,8 @@ QS.ROWS = {
 	{ kind = "toggle", key = "nav.arrow", label = L["Arrow"], help = L["Points to the current goal."] },
 	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept"], help = L["Accepts the guide's quests when you talk to their givers."] },
 	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in"], help = L["Hands in the guide's quests when you talk to their NPCs."] },
+	{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"],
+		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] },
 	{ kind = "toggle", key = "nav.routeLines", label = L["Route lines"], help = L["The way to the goal on the world map and the minimap."] },
 }
 
