@@ -620,7 +620,8 @@ function Nearby.Go(key, line)
 	-- A trip (Nav.StartTrip): it ends at the service, or on "Back to the guide".
 	local target = Nav.SetTarget(place.map, place.x, place.y, name, place.f, BY_KEY[key].stop, place.z)
 	if not target then return false end
-	Nav.StartTrip(target, name, kindLabel(key, line, rank))
+	-- The NPC (not a mailbox) for the target button to name first (#4872).
+	Nav.StartTrip(target, name, kindLabel(key, line, rank), nil, not BY_KEY[key].object and place.name and { name = place.name, id = place.id } or nil)
 	local zone = ns.Compat.GetMapName(place.map) or "?"
 	local Q = ns.QoL
 	local time = seconds and Q and Q.Duration and Q.Duration(seconds)
