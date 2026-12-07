@@ -9,64 +9,64 @@ return {
 	-- Step 1: Learn Engineering
 	-- {skill:202} Engineering
 	["Learn {skill:202}"] = "{skill:202} lernen",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer
-	["Buy a {item:5956}"] = "",
-	["A tool: it stays in your bags; most recipes need it."] = "",
+	["Buy a {item:5956}"] = "Kaufe einen {item:5956}",
+	["A tool: it stays in your bags; most recipes need it."] = "Ein Werkzeug: Es bleibt in deinen Taschen; die meisten Rezepte brauchen es.",
 
 	-- Step 3: Get 56 Rough Stone
 	-- {item:2835} Rough Stone
 	["Get 56 {item:2835}"] = "",
 	-- {spell:3918} Rough Blasting Powder
-	["For 56 {spell:3918}."] = "",
+	["For 56 {spell:3918}."] = "Für 56 {spell:3918}.",
 
 	-- Step 4: Craft 56 Rough Blasting Powder · keep them for the bombs at 56
 	-- {spell:3918} Rough Blasting Powder
-	["Craft 56 {spell:3918} · keep them for the bombs at 56"] = "",
+	["Craft 56 {spell:3918} · keep them for the bombs at 56"] = "Stelle 56 {spell:3918} her · behalte sie für die Bomben bei 56",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 35."] = "",
+	["They take {skill:202} to about 35."] = "Sie bringen {skill:202} auf etwa 35.",
 
 	-- Step 5: Get 34 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
 	["Get 34 Copper Bars"] = "",
 	-- {item:6219} Arclight Spanner
-	["For 28 Handfuls of Copper Bolts and 1 {item:6219}."] = "",
+	["For 28 Handfuls of Copper Bolts and 1 {item:6219}."] = "Für 28 Handvoll Kupferbolzen und 1 {item:6219}.",
 
 	-- Step 6: Learn Handful of Copper Bolts
 	-- {spell:3922} Handful of Copper Bolts
-	["Learn {spell:3922}"] = "",
+	["Learn {spell:3922}"] = "Lerne {spell:3922}",
 
 	-- Step 7: Go to an anvil
-	["Go to an anvil"] = "",
-	["Anvil"] = "",
+	["Go to an anvil"] = "Geh zu einem Amboss",
+	["Anvil"] = "Amboss",
 
 	-- Step 8: Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56
-	["Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56"] = "",
+	["Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56"] = "Stelle 28 Handvoll Kupferbolzen her · behalte sie für die Bomben bei 56",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 55."] = "",
+	["They take {skill:202} to about 55."] = "Sie bringen {skill:202} auf etwa 55.",
 
 	-- Step 9: Learn Arclight Spanner
 	-- {spell:7430} Arclight Spanner
-	["Learn {spell:7430}"] = "",
+	["Learn {spell:7430}"] = "Lerne {spell:7430}",
 
 	-- Step 11: Craft 1 Arclight Spanner
 	-- {item:6219} Arclight Spanner
-	["Craft 1 {item:6219}"] = "",
-	["A tool: it stays in your bags; many recipes need it."] = "",
+	["Craft 1 {item:6219}"] = "Stelle 1 {item:6219} her",
+	["A tool: it stays in your bags; many recipes need it."] = "Ein Werkzeug: Es bleibt in deinen Taschen; viele Rezepte brauchen es.",
 
 	-- Step 12: Buy 25 Weak Flux
 	-- {item:2880} Weak Flux
-	["Buy 25 {item:2880}"] = "",
+	["Buy 25 {item:2880}"] = "Kaufe 25 {item:2880}",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
-	["For 25 Bronze Tubes."] = "",
+	["For 25 Bronze Tubes."] = "Für 25 Bronzeröhren.",
 
 	-- Step 13: Get 28 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 28 {item:2589}"] = "",
+	["Get 28 {item:2589}"] = "Besorge 28 {item:2589}",
 	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
-	["For 28 Rough Copper Bombs."] = "",
+	["For 28 Rough Copper Bombs."] = "Für 28 Grobe Kupferbomben.",
 
 	-- Step 14: Get 28 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
@@ -76,117 +76,117 @@ return {
 
 	-- Step 15: Train Journeyman Engineering
 	-- {skill:202} Engineering
-	["Train Journeyman {skill:202}"] = "",
+	["Train Journeyman {skill:202}"] = "Ausbildung zum Gesellen: {skill:202}",
 
 	-- Step 16: Learn Rough Copper Bomb
 	-- {spell:3923} Rough Copper Bomb
-	["Learn {spell:3923}"] = "",
+	["Learn {spell:3923}"] = "Lerne {spell:3923}",
 
 	-- Step 18: Craft 28 Rough Copper Bombs until 75
 	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
-	["Craft 28 Rough Copper Bombs until 75"] = "",
+	["Craft 28 Rough Copper Bombs until 75"] = "Stelle 28 Raue Kupferbomben her, bis 75",
 
 	-- Step 19: Get 51 Coarse Stone
 	-- {item:2836} Coarse Stone
 	["Get 51 {item:2836}"] = "",
 	-- {spell:3929} Coarse Blasting Powder
-	["For 51 {spell:3929}."] = "",
+	["For 51 {spell:3929}."] = "Für 51 {spell:3929}.",
 
 	-- Step 20: Learn Coarse Blasting Powder
 	-- {spell:3929} Coarse Blasting Powder
-	["Learn {spell:3929}"] = "",
+	["Learn {spell:3929}"] = "Lerne {spell:3929}",
 
 	-- Step 21: Learn Coarse Dynamite
 	-- {spell:3931} Coarse Dynamite
-	["Learn {spell:3931}"] = "",
-	["For 90-100: taught now, saving a trip."] = "",
+	["Learn {spell:3931}"] = "Lerne {spell:3931}",
+	["For 90-100: taught now, saving a trip."] = "Für 90–100: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 22: Craft 51 Coarse Blasting Powder · keep them for the dynamite at 90
 	-- {spell:3929} Coarse Blasting Powder
-	["Craft 51 {spell:3929} · keep them for the dynamite at 90"] = "",
+	["Craft 51 {spell:3929} · keep them for the dynamite at 90"] = "Stelle 51 {spell:3929} her · behalte sie für das Dynamit bei 90",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 90."] = "",
+	["They take {skill:202} to about 90."] = "Sie bringen {skill:202} auf etwa 90.",
 
 	-- Step 23: Get 17 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 17 {item:2589}"] = "",
+	["Get 17 {item:2589}"] = "Besorge 17 {item:2589}",
 	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
-	["For 17 Coarse Dynamites."] = "",
+	["For 17 Coarse Dynamites."] = "Für 17 Grobe Dynamite.",
 
 	-- Step 24: Learn Coarse Dynamite
-	["Taught at 75, earlier in the guide."] = "",
+	["Taught at 75, earlier in the guide."] = "Du lernst das schon früher im Guide bei 75.",
 
 	-- Step 25: Craft 17 Coarse Dynamites until 100
 	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
-	["Craft 17 Coarse Dynamites until 100"] = "",
+	["Craft 17 Coarse Dynamites until 100"] = "Stelle 17 Grobe Dynamite her, bis 100",
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
-	["Green from 97; the Silver Contacts next carry on."] = "",
+	["Green from 97; the Silver Contacts next carry on."] = "Grün ab 97; die Silberkontakte machen danach weiter.",
 
 	-- Step 26: Get 5 Silver Bars
 	-- plural, as words: Silver Bars = {item:2842} Silver Bar
-	["Get 5 Silver Bars"] = "",
+	["Get 5 Silver Bars"] = "Besorge 5 Silberbarren",
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
-	["For 5 Silver Contacts."] = "",
+	["For 5 Silver Contacts."] = "Für 5 Silberkontakte.",
 
 	-- Step 27: Learn Silver Contact
 	-- {spell:3973} Silver Contact
-	["Learn {spell:3973}"] = "",
+	["Learn {spell:3973}"] = "Lerne {spell:3973}",
 
 	-- Step 28: Craft 5 Silver Contacts until 105
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
-	["Craft 5 Silver Contacts until 105"] = "",
+	["Craft 5 Silver Contacts until 105"] = "Stelle 5 Silberkontakte her, bis 105",
 
 	-- Step 29: Get 50 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 50 Bronze Bars"] = "",
+	["Get 50 Bronze Bars"] = "Besorge 50 Bronzebarren",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
 	["For 25 Bronze Tubes. The bars, not the ore."] = "",
 
 	-- Step 30: Learn Bronze Tube
 	-- {spell:3938} Bronze Tube
-	["Learn {spell:3938}"] = "",
+	["Learn {spell:3938}"] = "Lerne {spell:3938}",
 
 	-- Step 32: Craft 25 Bronze Tubes · keep 10 for the scopes at 125
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
-	["Craft 25 Bronze Tubes · keep 10 for the scopes at 125"] = "",
+	["Craft 25 Bronze Tubes · keep 10 for the scopes at 125"] = "Stelle 25 Bronzeröhren her · behalte 10 für die Zielfernrohre bei 125",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 125."] = "",
+	["They take {skill:202} to about 125."] = "Sie bringen {skill:202} auf etwa 125.",
 
 	-- Step 33: Get 10 Moss Agate
 	-- {item:1206} Moss Agate
-	["Get 10 {item:1206}"] = "",
+	["Get 10 {item:1206}"] = "Besorge 10 {item:1206}",
 	-- plural, as words: Standard Scopes = {spell:3978} Standard Scope
-	["For 10 Standard Scopes."] = "",
+	["For 10 Standard Scopes."] = "Für 10 Standard-Zielfernrohre.",
 
 	-- Step 34: Learn Standard Scope
 	-- {spell:3978} Standard Scope
-	["Learn {spell:3978}"] = "",
+	["Learn {spell:3978}"] = "Lerne {spell:3978}",
 
 	-- Step 35: Learn Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
-	["Learn {spell:3945}"] = "",
-	["For parts later: taught now, saving a trip."] = "",
+	["Learn {spell:3945}"] = "Lerne {spell:3945}",
+	["For parts later: taught now, saving a trip."] = "Für Teile später: jetzt lernen, das erspart einen Weg.",
 
 	-- Step 36: Learn Whirring Bronze Gizmo
 	-- {spell:3942} Whirring Bronze Gizmo
-	["Learn {spell:3942}"] = "",
-	["For 135-150: taught now, saving a trip."] = "",
+	["Learn {spell:3942}"] = "Lerne {spell:3942}",
+	["For 135-150: taught now, saving a trip."] = "Für 135–150: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 37: Craft 10 Standard Scopes until 135
 	-- plural, as words: Standard Scopes = {spell:3978} Standard Scope
-	["Craft 10 Standard Scopes until 135"] = "",
+	["Craft 10 Standard Scopes until 135"] = "Stelle 10 Standard-Zielfernrohre her, bis 135",
 
 	-- Step 38: Get 40 Heavy Stone
 	-- {item:2838} Heavy Stone
 	["Get 40 {item:2838}"] = "",
 	-- {spell:3945} Heavy Blasting Powder
-	["For 40 {spell:3945}."] = "",
+	["For 40 {spell:3945}."] = "Für 40 {spell:3945}.",
 
 	-- Step 39: Get 15 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 15 {item:2592}"] = "",
+	["Get 15 {item:2592}"] = "Besorge 15 {item:2592}",
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["For 15 Whirring Bronze Gizmos."] = "",
+	["For 15 Whirring Bronze Gizmos."] = "Für 15 summende Bronzegadgets.",
 
 	-- Step 40: Get 30 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
@@ -195,24 +195,24 @@ return {
 	["For 15 Whirring Bronze Gizmos. The bars, not the ore."] = "",
 
 	-- Step 41: Learn Heavy Blasting Powder
-	["Taught at 125, earlier in the guide."] = "",
+	["Taught at 125, earlier in the guide."] = "Du lernst das schon früher im Guide bei 125.",
 
 	-- Step 42: Craft 40 Heavy Blasting Powder · keep them for the sheep and grenades
 	-- {spell:3945} Heavy Blasting Powder
-	["Craft 40 {spell:3945} · keep them for the sheep and grenades"] = "",
-	["These give points too."] = "",
+	["Craft 40 {spell:3945} · keep them for the sheep and grenades"] = "Stelle 40 {spell:3945} her · behalte sie für die Schafe und Granaten",
+	["These give points too."] = "Auch diese geben Punkte.",
 
 	-- Step 45: Craft 15 Whirring Bronze Gizmos · keep them for the sheep at 160
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["Craft 15 Whirring Bronze Gizmos · keep them for the sheep at 160"] = "",
+	["Craft 15 Whirring Bronze Gizmos · keep them for the sheep at 160"] = "Stelle 15 summende Bronzegadgets her · behalte sie für die Schafe bei 160",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 150."] = "",
+	["They take {skill:202} to about 150."] = "Sie bringen {skill:202} auf etwa 150.",
 
 	-- Step 46: Get 15 Medium Leather
 	-- {item:2319} Medium Leather
-	["Get 15 {item:2319}"] = "",
+	["Get 15 {item:2319}"] = "Besorge 15 {item:2319}",
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["For 15 Bronze Frameworks."] = "",
+	["For 15 Bronze Frameworks."] = "Für 15 Bronzegestelle.",
 
 	-- Step 48: Get 30 Bronze Bars
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
@@ -220,68 +220,68 @@ return {
 
 	-- Step 49: Train Expert Engineering
 	-- {skill:202} Engineering
-	["Train Expert {skill:202}"] = "",
+	["Train Expert {skill:202}"] = "Ausbildung zum Experten: {skill:202}",
 
 	-- Step 50: Learn Bronze Framework
 	-- {spell:3953} Bronze Framework
-	["Learn {spell:3953}"] = "",
+	["Learn {spell:3953}"] = "Lerne {spell:3953}",
 
 	-- Step 51: Learn Explosive Sheep
 	-- {spell:3955} Explosive Sheep
-	["Learn {spell:3955}"] = "",
-	["For 160-175: taught now, saving a trip."] = "",
+	["Learn {spell:3955}"] = "Lerne {spell:3955}",
+	["For 160-175: taught now, saving a trip."] = "Für 160–175: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 52: Craft 15 Bronze Frameworks · keep them for the sheep next
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["Craft 15 Bronze Frameworks · keep them for the sheep next"] = "",
+	["Craft 15 Bronze Frameworks · keep them for the sheep next"] = "Stelle 15 Bronzegerüste her · behalte sie für die Schafe danach",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 160."] = "",
+	["They take {skill:202} to about 160."] = "Sie bringen {skill:202} auf etwa 160.",
 
 	-- Step 53: Get 30 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 30 {item:2592}"] = "",
+	["Get 30 {item:2592}"] = "Besorge 30 {item:2592}",
 	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
-	["For 15 Explosive Sheeps."] = "",
+	["For 15 Explosive Sheeps."] = "Für 15 Explosive Schafe.",
 
 	-- Step 54: Learn Explosive Sheep
-	["Taught at 150, earlier in the guide."] = "",
+	["Taught at 150, earlier in the guide."] = "Du lernst das schon früher im Guide bei 150.",
 
 	-- Step 56: Craft 15 Explosive Sheeps until 175
 	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
-	["Craft 15 Explosive Sheeps until 175"] = "",
+	["Craft 15 Explosive Sheeps until 175"] = "Stelle 15 Explosive Schafe her, bis 175",
 	-- {quest:3526} Goblin Engineering
-	["{quest:3526} at 200 asks for 5 of these."] = "",
+	["{quest:3526} at 200 asks for 5 of these."] = "{quest:3526} verlangt bei 200 fünf davon.",
 
 	-- Step 57: Get 122 Solid Stone
 	-- {item:7912} Solid Stone
 	["Get 122 {item:7912}"] = "",
 	-- {item:10505} Solid Blasting Powder
-	["For 61 {item:10505}."] = "",
+	["For 61 {item:10505}."] = "Für 61 {item:10505}.",
 
 	-- Step 58: Learn Solid Blasting Powder
 	-- {spell:12585} Solid Blasting Powder
-	["Learn {spell:12585}"] = "",
+	["Learn {spell:12585}"] = "Lerne {spell:12585}",
 
 	-- Step 59: Learn Gyromatic Micro-Adjustor
 	-- {spell:12590} Gyromatic Micro-Adjustor
-	["Learn {spell:12590}"] = "",
-	["For 193-194: taught now, saving a trip."] = "",
+	["Learn {spell:12590}"] = "Lerne {spell:12590}",
+	["For 193-194: taught now, saving a trip."] = "Für 193–194: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 60: Learn Iron Grenade
 	-- {spell:3962} Iron Grenade
-	["Learn {spell:3962}"] = "",
-	["For 194-195: taught now, saving a trip."] = "",
+	["Learn {spell:3962}"] = "Lerne {spell:3962}",
+	["For 194-195: taught now, saving a trip."] = "Für 194–195: Wenn du es jetzt lernst, sparst du einen Weg.",
 
 	-- Step 61: Craft 61 Solid Blasting Powder · keep them for the triggers and bombs
 	-- {item:10505} Solid Blasting Powder
-	["Craft 61 {item:10505} · keep them for the triggers and bombs"] = "",
+	["Craft 61 {item:10505} · keep them for the triggers and bombs"] = "Stelle 61 {item:10505} her · behalte sie für die Zünder und Bomben",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 193."] = "",
+	["They take {skill:202} to about 193."] = "Sie bringen {skill:202} auf etwa 193.",
 
 	-- Step 62: Buy 4 Coal
-	["Buy 4 Coal"] = "",
+	["Buy 4 Coal"] = "Kaufe 4 Kohle",
 	-- {item:3859} Steel Bar
-	["Smelting {item:3859} takes 1 Coal a bar."] = "",
+	["Smelting {item:3859} takes 1 Coal a bar."] = "Zum Schmelzen von {item:3859} brauchst du 1 Kohle je Barren.",
 
 	-- Step 63: Get 4 Steel Bars
 	-- plural, as words: Steel Bars = {item:3859} Steel Bar
@@ -290,13 +290,13 @@ return {
 	["For 1 {item:10498}. The bars, not the ore."] = "",
 
 	-- Step 64: Learn Gyromatic Micro-Adjustor
-	["Taught at 175, earlier in the guide."] = "",
+	["Taught at 175, earlier in the guide."] = "Wird bei 175 beigebracht, weiter vorne im Guide.",
 
 	-- Step 66: Craft 1 Gyromatic Micro-Adjustor until 194
 	-- {item:10498} Gyromatic Micro-Adjustor
-	["Craft 1 {item:10498} until 194"] = "",
+	["Craft 1 {item:10498} until 194"] = "Stelle 1 {item:10498} her, bis 194",
 	-- {skill:202} Engineering
-	["A tool: some {skill:202} recipes need it in your bags."] = "",
+	["A tool: some {skill:202} recipes need it in your bags."] = "Ein Werkzeug: Manche Rezepte aus {skill:202} brauchen es in deinen Taschen.",
 
 	-- Step 67: Get 3 Iron Bars
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
@@ -306,335 +306,335 @@ return {
 
 	-- Step 68: Get 3 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 3 {item:4306}"] = "",
+	["Get 3 {item:4306}"] = "Besorge 3 {item:4306}",
 	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
-	["For 3 Iron Grenades."] = "",
+	["For 3 Iron Grenades."] = "Für 3 Eisengranaten.",
 
 	-- Step 71: Craft 3 Iron Grenades until 195
 	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
-	["Craft 3 Iron Grenades until 195"] = "",
+	["Craft 3 Iron Grenades until 195"] = "Stelle 3 Eisengranaten her, bis 195",
 
 	-- Step 72: Get 18 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 18 Mithril Bars"] = "",
+	["Get 18 Mithril Bars"] = "Besorge 18 Mithrilbarren",
 	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
 	["For 6 Mithril Tubes. The bars, not the ore."] = "",
 
 	-- Step 73: Learn Mithril Tube
 	-- {spell:12589} Mithril Tube
-	["Learn {spell:12589}"] = "",
+	["Learn {spell:12589}"] = "Lerne {spell:12589}",
 
 	-- Step 75: Craft 6 Mithril Tubes until 200
 	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
-	["Craft 6 Mithril Tubes until 200"] = "",
+	["Craft 6 Mithril Tubes until 200"] = "Stelle 6 Mithrilrohre her, bis 200",
 	-- {spell:20220} Gnomish Engineering
-	["{spell:20220} at 200 asks for 6 of these."] = "",
+	["{spell:20220} at 200 asks for 6 of these."] = "Bei 200 verlangt {spell:20220} 6 davon.",
 
 	-- Step 76: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "Wähle deine Spezialisierung",
 	-- {area:976} Gadgetzan
-	["Gadgets, {area:976} teleporter"] = "",
+	["Gadgets, {area:976} teleporter"] = "Gadgets, Teleporter nach {area:976}",
 	-- {area:2255} Everlook
-	["Bombs, {area:2255} teleporter"] = "",
-	["Not now"] = "",
+	["Bombs, {area:2255} teleporter"] = "Bomben, Teleporter in {area:2255}",
+	["Not now"] = "Noch nicht",
 	-- {skill:202} Engineering
 	["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:202} zu verlernen setzt es zurück.",
 
 	-- Step 77: Reach level 30
-	["Reach level 30"] = "",
-	["The quests ask for level 30."] = "",
+	["Reach level 30"] = "Erreiche Stufe 30",
+	["The quests ask for level 30."] = "Die Quests verlangen Stufe 30.",
 
 	-- Step 78: Accept Gnome Engineering
 	-- {quest:3632} Gnome Engineering
-	["Accept {quest:3632}"] = "",
+	["Accept {quest:3632}"] = "Nimm {quest:3632} an",
 
 	-- Step 79: Hand in Gnome Engineering
 	-- {quest:3632} Gnome Engineering
-	["Hand in {quest:3632}"] = "",
+	["Hand in {quest:3632}"] = "Gib {quest:3632} ab",
 
 	-- Step 80: Accept The Pledge of Secrecy
 	-- {quest:3640} The Pledge of Secrecy
-	["Accept {quest:3640}"] = "",
+	["Accept {quest:3640}"] = "Nimm {quest:3640} an",
 
 	-- Step 81: Use Overspark's Pledge of Secrecy
 	-- {item:10793} Overspark's Pledge of Secrecy
-	["Use {item:10793}"] = "",
+	["Use {item:10793}"] = "Benutze {item:10793}",
 
 	-- Step 82: Hand in The Pledge of Secrecy
 	-- {quest:3640} The Pledge of Secrecy
-	["Hand in {quest:3640}"] = "",
+	["Hand in {quest:3640}"] = "Gib {quest:3640} ab",
 
 	-- Step 83: Accept Show Your Work
 	-- {quest:3641} Show Your Work
-	["Accept {quest:3641}"] = "",
+	["Accept {quest:3641}"] = "Nimm {quest:3641} an",
 
 	-- Step 84: Accept Gnome Engineering
 	-- {quest:3637} Gnome Engineering
-	["Accept {quest:3637}"] = "",
+	["Accept {quest:3637}"] = "Nimm {quest:3637} an",
 
 	-- Step 85: Hand in Gnome Engineering
 	-- {quest:3637} Gnome Engineering
-	["Hand in {quest:3637}"] = "",
+	["Hand in {quest:3637}"] = "Gib {quest:3637} ab",
 
 	-- Step 86: Accept The Pledge of Secrecy
 	-- {quest:3642} The Pledge of Secrecy
-	["Accept {quest:3642}"] = "",
+	["Accept {quest:3642}"] = "Nimm {quest:3642} an",
 
 	-- Step 87: Use Oglethorpe's Pledge of Secrecy
 	-- {item:10794} Oglethorpe's Pledge of Secrecy
-	["Use {item:10794}"] = "",
+	["Use {item:10794}"] = "Benutze {item:10794}",
 
 	-- Step 88: Hand in The Pledge of Secrecy
 	-- {quest:3642} The Pledge of Secrecy
-	["Hand in {quest:3642}"] = "",
+	["Hand in {quest:3642}"] = "Gib {quest:3642} ab",
 
 	-- Step 89: Accept Show Your Work
 	-- {quest:3643} Show Your Work
-	["Accept {quest:3643}"] = "",
+	["Accept {quest:3643}"] = "Nimm {quest:3643} an",
 
 	-- Step 90: Get 18 Mithril Bars
 	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
-	["For 6 Mithril Tubes."] = "",
+	["For 6 Mithril Tubes."] = "Für 6 Mithrilrohre.",
 
 	-- Step 93: Craft 6 Mithril Tubes
 	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
-	["Craft 6 Mithril Tubes"] = "",
+	["Craft 6 Mithril Tubes"] = "Stelle 6 Mithrilrohre her",
 
 	-- Step 94: Get 6 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 6 Bronze Bars"] = "",
+	["Get 6 Bronze Bars"] = "Besorge 6 Bronzebarren",
 	-- {spell:3938} Bronze Tube
-	["For 1 {spell:3938}."] = "",
+	["For 1 {spell:3938}."] = "Für 1 {spell:3938}.",
 
 	-- Step 95: Get 1 Weak Flux
 	-- {item:2880} Weak Flux
-	["Get 1 {item:2880}"] = "",
+	["Get 1 {item:2880}"] = "Besorge 1 {item:2880}",
 
 	-- Step 96: Get 1 Jade
 	-- {item:1529} Jade
-	["Get 1 {item:1529}"] = "",
+	["Get 1 {item:1529}"] = "Besorge 1 {item:1529}",
 	-- {spell:3979} Accurate Scope
-	["For 1 {spell:3979}."] = "",
+	["For 1 {spell:3979}."] = "Für 1 {spell:3979}.",
 
 	-- Step 97: Get 1 Citrine
 	-- {item:3864} Citrine
-	["Get 1 {item:3864}"] = "",
+	["Get 1 {item:3864}"] = "Besorge 1 {item:3864}",
 
 	-- Step 98: Get 6 Iron Bars
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Get 6 Iron Bars"] = "",
+	["Get 6 Iron Bars"] = "Besorge 6 Eisenbarren",
 	-- plural, as words: Iron Struts = {spell:3958} Iron Strut
-	["For 2 Iron Struts."] = "",
+	["For 2 Iron Struts."] = "Für 2 Eisenstreben.",
 
 	-- Step 99: Get 1 Gold Bar
 	-- {item:3577} Gold Bar
-	["Get 1 {item:3577}"] = "",
+	["Get 1 {item:3577}"] = "Besorge 1 {item:3577}",
 	-- {item:10558} Gold Power Core
-	["For 1 {item:10558}."] = "",
+	["For 1 {item:10558}."] = "Für 1 {item:10558}.",
 
 	-- Step 100: Get 2 Medium Leather
 	-- {item:2319} Medium Leather
-	["Get 2 {item:2319}"] = "",
+	["Get 2 {item:2319}"] = "Besorge 2 {item:2319}",
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["For 2 Bronze Frameworks."] = "",
+	["For 2 Bronze Frameworks."] = "Für 2 Bronzegestelle.",
 
 	-- Step 101: Get 2 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 2 {item:2592}"] = "",
+	["Get 2 {item:2592}"] = "Besorge 2 {item:2592}",
 
 	-- Step 102: Get 8 Heavy Leather
 	-- {item:4234} Heavy Leather
-	["Get 8 {item:4234}"] = "",
-	["For 2 Advanced Target Dummies."] = "",
+	["Get 8 {item:4234}"] = "Besorge 8 {item:4234}",
+	["For 2 Advanced Target Dummies."] = "Für 2 Fortgeschrittene Übungspuppen.",
 
 	-- Step 105: Craft 1 Bronze Tube
 	-- {spell:3938} Bronze Tube
-	["Craft 1 {spell:3938}"] = "",
+	["Craft 1 {spell:3938}"] = "Stelle 1 {spell:3938} her",
 
 	-- Step 106: Buy Schematic: Accurate Scope · Mazk Snipeshot
 	-- {item:13310} Schematic: Accurate Scope · {npc:2685} Mazk Snipeshot
-	["Buy {item:13310} · {npc:2685}"] = "",
+	["Buy {item:13310} · {npc:2685}"] = "Kaufe {item:13310} · {npc:2685}",
 
 	-- Step 107: Use Schematic: Accurate Scope
 	-- {item:13310} Schematic: Accurate Scope
-	["Use {item:13310}"] = "",
+	["Use {item:13310}"] = "Benutze {item:13310}",
 
 	-- Step 108: Craft 1 Accurate Scope
 	-- {spell:3979} Accurate Scope
-	["Craft 1 {spell:3979}"] = "",
+	["Craft 1 {spell:3979}"] = "Stelle 1 {spell:3979} her",
 
 	-- Step 109: Learn Iron Strut
 	-- {spell:3958} Iron Strut
-	["Learn {spell:3958}"] = "",
+	["Learn {spell:3958}"] = "Lerne {spell:3958}",
 
 	-- Step 111: Craft 2 Iron Struts
 	-- plural, as words: Iron Struts = {spell:3958} Iron Strut
-	["Craft 2 Iron Struts"] = "",
+	["Craft 2 Iron Struts"] = "Stelle 2 Eisenstreben her",
 
 	-- Step 113: Craft 2 Bronze Frameworks
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["Craft 2 Bronze Frameworks"] = "",
+	["Craft 2 Bronze Frameworks"] = "Stelle 2 Bronzegerüste her",
 
 	-- Step 114: Learn Gold Power Core
 	-- {spell:12584} Gold Power Core
-	["Learn {spell:12584}"] = "",
+	["Learn {spell:12584}"] = "Lerne {spell:12584}",
 
 	-- Step 116: Craft 1 Gold Power Core
 	-- {item:10558} Gold Power Core
-	["Craft 1 {item:10558}"] = "",
+	["Craft 1 {item:10558}"] = "Stelle 1 {item:10558} her",
 
 	-- Step 117: Learn Gyrochronatom
 	-- {spell:3961} Gyrochronatom
-	["Learn {spell:3961}"] = "",
+	["Learn {spell:3961}"] = "Lerne {spell:3961}",
 
 	-- Step 119: Craft 2 Gyrochronatoms
 	-- plural, as words: Gyrochronatoms = {spell:3961} Gyrochronatom
-	["Craft 2 Gyrochronatoms"] = "",
+	["Craft 2 Gyrochronatoms"] = "Stelle 2 Gyrochronatome her",
 
 	-- Step 120: Learn Advanced Target Dummy
 	-- {spell:3965} Advanced Target Dummy
-	["Learn {spell:3965}"] = "",
+	["Learn {spell:3965}"] = "Lerne {spell:3965}",
 
 	-- Step 122: Craft 2 Advanced Target Dummies
-	["Craft 2 Advanced Target Dummies"] = "",
+	["Craft 2 Advanced Target Dummies"] = "Stelle 2 Fortgeschrittene Schießscheiben her",
 
 	-- Step 123: Hand in Show Your Work
 	-- {quest:3641} Show Your Work
-	["Hand in {quest:3641}"] = "",
+	["Hand in {quest:3641}"] = "Gib {quest:3641} ab",
 
 	-- Step 124: Hand in Show Your Work
 	-- {quest:3643} Show Your Work
-	["Hand in {quest:3643}"] = "",
+	["Hand in {quest:3643}"] = "Gib {quest:3643} ab",
 
 	-- Step 126: Accept Goblin Engineering
 	-- {quest:4181} Goblin Engineering
-	["Accept {quest:4181}"] = "",
+	["Accept {quest:4181}"] = "Nimm {quest:4181} an",
 
 	-- Step 127: Accept Goblin Engineering
 	-- {quest:3633} Goblin Engineering
-	["Accept {quest:3633}"] = "",
+	["Accept {quest:3633}"] = "Nimm {quest:3633} an",
 
 	-- Step 128: Hand in Goblin Engineering
 	-- {quest:4181} Goblin Engineering
-	["Hand in {quest:4181}"] = "",
+	["Hand in {quest:4181}"] = "Gib {quest:4181} ab",
 
 	-- Step 129: Hand in Goblin Engineering
 	-- {quest:3633} Goblin Engineering
-	["Hand in {quest:3633}"] = "",
+	["Hand in {quest:3633}"] = "Gib {quest:3633} ab",
 
 	-- Step 130: Accept The Pledge of Secrecy
 	-- {quest:3638} The Pledge of Secrecy
-	["Accept {quest:3638}"] = "",
+	["Accept {quest:3638}"] = "Nimm {quest:3638} an",
 
 	-- Step 131: Use Nixx's Pledge of Secrecy
 	-- {item:10792} Nixx's Pledge of Secrecy
-	["Use {item:10792}"] = "",
+	["Use {item:10792}"] = "Benutze {item:10792}",
 
 	-- Step 132: Hand in The Pledge of Secrecy
 	-- {quest:3638} The Pledge of Secrecy
-	["Hand in {quest:3638}"] = "",
+	["Hand in {quest:3638}"] = "Gib {quest:3638} ab",
 
 	-- Step 133: Accept Show Your Work
 	-- {quest:3639} Show Your Work
-	["Accept {quest:3639}"] = "",
+	["Accept {quest:3639}"] = "Nimm {quest:3639} an",
 
 	-- Step 134: Get 30 Iron Bars
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Get 30 Iron Bars"] = "",
+	["Get 30 Iron Bars"] = "Besorge 30 Eisenbarren",
 	-- plural, as words: Big Iron Bombs = {spell:3967} Big Iron Bomb
-	["For 10 Big Iron Bombs."] = "",
+	["For 10 Big Iron Bombs."] = "Für 10 Große Eisenbomben.",
 
 	-- Step 135: Get 30 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 30 {item:2838}"] = "",
+	["Get 30 {item:2838}"] = "Besorge 30 {item:2838}",
 	-- {spell:3945} Heavy Blasting Powder
-	["For 30 {spell:3945}."] = "",
+	["For 30 {spell:3945}."] = "Für 30 {spell:3945}.",
 
 	-- Step 136: Get 2 Silver Bars
 	-- plural, as words: Silver Bars = {item:2842} Silver Bar
-	["Get 2 Silver Bars"] = "",
+	["Get 2 Silver Bars"] = "Besorge 2 Silberbarren",
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
-	["For 2 Silver Contacts."] = "",
+	["For 2 Silver Contacts."] = "Für 2 Silberkontakte.",
 
 	-- Step 137: Get 20 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 20 {item:7912}"] = "",
+	["Get 20 {item:7912}"] = "Besorge 20 {item:7912}",
 	-- {item:10505} Solid Blasting Powder
-	["For 10 {item:10505}."] = "",
+	["For 10 {item:10505}."] = "Für 10 {item:10505}.",
 
 	-- Step 138: Get 10 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 10 {item:4306}"] = "",
+	["Get 10 {item:4306}"] = "Besorge 10 {item:4306}",
 	-- plural, as words: Solid Dynamites = {item:10507} Solid Dynamite
-	["For 10 Solid Dynamites."] = "",
+	["For 10 Solid Dynamites."] = "Für 10 Feste Dynamite.",
 
 	-- Step 140: Craft 30 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
-	["Craft 30 {spell:3945}"] = "",
+	["Craft 30 {spell:3945}"] = "Stelle 30 {spell:3945} her",
 
 	-- Step 142: Craft 2 Silver Contacts
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
-	["Craft 2 Silver Contacts"] = "",
+	["Craft 2 Silver Contacts"] = "Stelle 2 Silberkontakte her",
 
 	-- Step 143: Learn Big Iron Bomb
 	-- {spell:3967} Big Iron Bomb
-	["Learn {spell:3967}"] = "",
+	["Learn {spell:3967}"] = "Lerne {spell:3967}",
 
 	-- Step 145: Craft 10 Big Iron Bombs
 	-- plural, as words: Big Iron Bombs = {spell:3967} Big Iron Bomb
-	["Craft 10 Big Iron Bombs"] = "",
+	["Craft 10 Big Iron Bombs"] = "Stelle 10 Große Eisenbomben her",
 
 	-- Step 147: Craft 10 Solid Blasting Powder
 	-- {item:10505} Solid Blasting Powder
-	["Craft 10 {item:10505}"] = "",
+	["Craft 10 {item:10505}"] = "Stelle 10 {item:10505} her",
 
 	-- Step 148: Learn Solid Dynamite
 	-- {spell:12586} Solid Dynamite
-	["Learn {spell:12586}"] = "",
+	["Learn {spell:12586}"] = "Lerne {spell:12586}",
 
 	-- Step 149: Craft 10 Solid Dynamites
 	-- plural, as words: Solid Dynamites = {item:10507} Solid Dynamite
-	["Craft 10 Solid Dynamites"] = "",
+	["Craft 10 Solid Dynamites"] = "Stelle 10 Feste Dynamite her",
 
 	-- Step 150: Get 10 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 10 {item:2838}"] = "",
+	["Get 10 {item:2838}"] = "Besorge 10 {item:2838}",
 	-- {spell:3945} Heavy Blasting Powder
-	["For 10 {spell:3945}."] = "",
+	["For 10 {spell:3945}."] = "Für 10 {spell:3945}.",
 
 	-- Step 151: Get 20 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 20 Bronze Bars"] = "",
+	["Get 20 Bronze Bars"] = "Besorge 20 Bronzebarren",
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["For 5 Bronze Frameworks."] = "",
+	["For 5 Bronze Frameworks."] = "Für 5 Bronzegerüste.",
 
 	-- Step 152: Get 5 Medium Leather
 	-- {item:2319} Medium Leather
-	["Get 5 {item:2319}"] = "",
+	["Get 5 {item:2319}"] = "Besorge 5 {item:2319}",
 
 	-- Step 153: Get 20 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 20 {item:2592}"] = "",
+	["Get 20 {item:2592}"] = "Besorge 20 {item:2592}",
 
 	-- Step 155: Craft 10 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
-	["Craft 10 {spell:3945}"] = "",
+	["Craft 10 {spell:3945}"] = "Stelle 10 {spell:3945} her",
 
 	-- Step 157: Craft 5 Bronze Frameworks
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["Craft 5 Bronze Frameworks"] = "",
+	["Craft 5 Bronze Frameworks"] = "Stelle 5 Bronzegestelle her",
 
 	-- Step 160: Craft 5 Whirring Bronze Gizmos
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["Craft 5 Whirring Bronze Gizmos"] = "",
+	["Craft 5 Whirring Bronze Gizmos"] = "Stelle 5 summende Bronzegadgets her",
 
 	-- Step 163: Craft 5 Explosive Sheeps
 	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
-	["Craft 5 Explosive Sheeps"] = "",
+	["Craft 5 Explosive Sheeps"] = "Stelle 5 Explosive Schafe her",
 
 	-- Step 164: Hand in Show Your Work
 	-- {quest:3639} Show Your Work
-	["Hand in {quest:3639}"] = "",
+	["Hand in {quest:3639}"] = "Gib {quest:3639} ab",
 
 	-- Step 165: Get 21 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
@@ -644,63 +644,63 @@ return {
 
 	-- Step 166: Get 21 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 21 {item:4338}"] = "",
+	["Get 21 {item:4338}"] = "Besorge 21 {item:4338}",
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
-	["For 21 Unstable Triggers."] = "",
+	["For 21 Unstable Triggers."] = "Für 21 Instabile Zünder.",
 
 	-- Step 167: Train Artisan Engineering
 	-- {skill:202} Engineering
-	["Train Artisan {skill:202}"] = "",
+	["Train Artisan {skill:202}"] = "Ausbildung zum Fachmann: {skill:202}",
 
 	-- Step 168: Learn Unstable Trigger
 	-- {spell:12591} Unstable Trigger
-	["Learn {spell:12591}"] = "",
+	["Learn {spell:12591}"] = "Lerne {spell:12591}",
 
 	-- Step 170: Craft 21 Unstable Triggers · keep 20 for the bombs at 238
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
-	["Craft 21 Unstable Triggers · keep 20 for the bombs at 238"] = "",
+	["Craft 21 Unstable Triggers · keep 20 for the bombs at 238"] = "Stelle 21 Instabile Zünder her · behalte 20 für die Bomben bei 238",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 215."] = "",
+	["They take {skill:202} to about 215."] = "Sie bringen {skill:202} auf etwa 215.",
 
 	-- Step 171: Get 120 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 120 Mithril Bars"] = "",
+	["Get 120 Mithril Bars"] = "Besorge 120 Mithrilbarren",
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
 	["For 40 Mithril Casings. The bars, not the ore."] = "",
 
 	-- Step 172: Learn Mithril Casing
 	-- {spell:12599} Mithril Casing
-	["Learn {spell:12599}"] = "",
+	["Learn {spell:12599}"] = "Lerne {spell:12599}",
 
 	-- Step 174: Craft 40 Mithril Casings · keep them for the bombs at 238
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
-	["Craft 40 Mithril Casings · keep them for the bombs at 238"] = "",
+	["Craft 40 Mithril Casings · keep them for the bombs at 238"] = "Stelle 40 Mithrilhüllen her · behalte sie für die Bomben bei 238",
 	-- {skill:202} Engineering
-	["They take {skill:202} to about 238."] = "",
+	["They take {skill:202} to about 238."] = "Sie bringen {skill:202} auf etwa 238.",
 
 	-- Step 175: Learn Hi-Explosive Bomb
 	-- {spell:12619} Hi-Explosive Bomb
-	["Learn {spell:12619}"] = "",
+	["Learn {spell:12619}"] = "Lerne {spell:12619}",
 
 	-- Step 177: Craft 20 Hi-Explosive Bombs until 250
 	-- plural, as words: Hi-Explosive Bombs = {item:10562} Hi-Explosive Bomb
-	["Craft 20 Hi-Explosive Bombs until 250"] = "",
+	["Craft 20 Hi-Explosive Bombs until 250"] = "Stelle 20 Hochexplosive Bomben her, bis 250",
 
 	-- Step 178: Get 88 Dense Stone
 	-- {item:12365} Dense Stone
 	["Get 88 {item:12365}"] = "",
 	-- {item:15992} Dense Blasting Powder
-	["For 44 {item:15992}."] = "",
+	["For 44 {item:15992}."] = "Für 44 {item:15992}.",
 
 	-- Step 179: Learn Dense Blasting Powder
 	-- {spell:19788} Dense Blasting Powder
-	["Learn {spell:19788}"] = "",
+	["Learn {spell:19788}"] = "Lerne {spell:19788}",
 
 	-- Step 180: Craft 44 Dense Blasting Powder until 260
 	-- {item:15992} Dense Blasting Powder
-	["Craft 44 {item:15992} until 260"] = "",
+	["Craft 44 {item:15992} until 260"] = "Stelle 44 {item:15992} her, bis 260",
 	-- {item:15997} Thorium Shells
-	["The {item:15997} at 286 use 14, with those plans."] = "",
+	["The {item:15997} at 286 use 14, with those plans."] = "Mit diesen Plänen verbrauchst du 14 davon für die {item:15997} bei 286.",
 
 	-- Step 181: Get 84 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
@@ -710,40 +710,40 @@ return {
 
 	-- Step 182: Get 28 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 28 Runecloths"] = "",
+	["Get 28 Runecloths"] = "Besorge 28 Runenstoff",
 	-- plural, as words: Thorium Widgets = {item:15994} Thorium Widget
-	["For 28 Thorium Widgets."] = "",
+	["For 28 Thorium Widgets."] = "Für 28 Thorium-Widgets.",
 
 	-- Step 183: Buy Schematic: Thorium Widget · Gearcutter Cogspinner
 	-- {item:16042} Schematic: Thorium Widget · {npc:5175} Gearcutter Cogspinner
-	["Buy {item:16042} · {npc:5175}"] = "",
+	["Buy {item:16042} · {npc:5175}"] = "Kaufe {item:16042} · {npc:5175}",
 
 	-- Step 184: Buy Schematic: Thorium Widget · Sovik
 	-- {item:16042} Schematic: Thorium Widget · {npc:3413} Sovik
-	["Buy {item:16042} · {npc:3413}"] = "",
+	["Buy {item:16042} · {npc:3413}"] = "Kaufe {item:16042} · {npc:3413}",
 
 	-- Step 185: Use Schematic: Thorium Widget
 	-- {item:16042} Schematic: Thorium Widget
-	["Use {item:16042}"] = "",
+	["Use {item:16042}"] = "Benutze {item:16042}",
 	-- {item:15994} Thorium Widget
-	["It teaches {item:15994}."] = "",
+	["It teaches {item:15994}."] = "Es bringt dir {item:15994} bei.",
 
 	-- Step 187: Craft 28 Thorium Widgets until 286
 	-- plural, as words: Thorium Widgets = {item:15994} Thorium Widget
-	["Craft 28 Thorium Widgets until 286"] = "",
+	["Craft 28 Thorium Widgets until 286"] = "Stelle 28 Thorium-Dinger her, bis 286",
 
 	-- Step 188: Buy Schematic: Thorium Shells at the Auction House
 	-- {item:16051} Schematic: Thorium Shells
-	["Buy {item:16051} at the Auction House"] = "",
+	["Buy {item:16051} at the Auction House"] = "Kaufe {item:16051} im Auktionshaus",
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Saves 62 Thorium Bars; each craft makes 200 shells."] = "",
-	["None listed, or too dear"] = "",
+	["Saves 62 Thorium Bars; each craft makes 200 shells."] = "Das spart dir 62 Thoriumbarren; jede Herstellung ergibt 200 Geschosse.",
+	["None listed, or too dear"] = "Nicht aufgeführt oder zu teuer",
 
 	-- Step 189: Use Schematic: Thorium Shells
 	-- {item:16051} Schematic: Thorium Shells
-	["Use {item:16051}"] = "",
+	["Use {item:16051}"] = "Benutze {item:16051}",
 	-- {item:15997} Thorium Shells
-	["It teaches {item:15997}."] = "",
+	["It teaches {item:15997}."] = "Es bringt dir {item:15997} bei.",
 
 	-- Step 190: Get 28 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
@@ -753,7 +753,7 @@ return {
 
 	-- Step 192: Craft 14 Thorium Shells until 300
 	-- {item:15997} Thorium Shells
-	["Craft 14 {item:15997} until 300"] = "",
+	["Craft 14 {item:15997} until 300"] = "Stelle 14 {item:15997} her, bis 300",
 
 	-- Step 193: Get 90 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
@@ -763,22 +763,22 @@ return {
 
 	-- Step 194: Buy Schematic: Thorium Tube · Xizzer Fizzbolt or Kor'gar
 	-- {item:16047} Schematic: Thorium Tube · {npc:11185} Xizzer Fizzbolt · {npc:260565} Kor'gar
-	["Buy {item:16047} · {npc:11185} or {npc:260565}"] = "",
+	["Buy {item:16047} · {npc:11185} or {npc:260565}"] = "Kaufe {item:16047} · {npc:11185} oder {npc:260565}",
 
 	-- Step 195: Buy Schematic: Thorium Tube · Xizzer Fizzbolt
 	-- {item:16047} Schematic: Thorium Tube · {npc:11185} Xizzer Fizzbolt
-	["Buy {item:16047} · {npc:11185}"] = "",
+	["Buy {item:16047} · {npc:11185}"] = "Kaufe {item:16047} · {npc:11185}",
 
 	-- Step 196: Use Schematic: Thorium Tube
 	-- {item:16047} Schematic: Thorium Tube
-	["Use {item:16047}"] = "",
+	["Use {item:16047}"] = "Benutze {item:16047}",
 	-- {item:16000} Thorium Tube
-	["It teaches {item:16000}."] = "",
+	["It teaches {item:16000}."] = "Es bringt dir {item:16000} bei.",
 
 	-- Step 198: Craft 15 Thorium Tubes until 300
 	-- plural, as words: Thorium Tubes = {item:16000} Thorium Tube
-	["Craft 15 Thorium Tubes until 300"] = "",
-	["Yellow from 295: short of 300? A few more do it."] = "",
+	["Craft 15 Thorium Tubes until 300"] = "Stelle 15 Thoriumröhren her, bis 300",
+	["Yellow from 295: short of 300? A few more do it."] = "Gelb ab 295: Reicht es nicht bis 300? Ein paar mehr genügen.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["100 {item:2841} for {item:6533} and {spell:3953}: {skill:186}: smelt {item:2840} and {item:3576}."] = "100 {item:2841} für {item:6533} und {spell:3953}: {skill:186}: {item:2840} und {item:3576} schmelzen.",

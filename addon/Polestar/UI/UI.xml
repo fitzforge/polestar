@@ -4,6 +4,7 @@
 	<Script file="ZoneArt.lua"/>
 	<Script file="ZoneArtOverlays.lua"/>
 	<Script file="NameTargets.lua"/>
+	<Script file="RowItems.lua"/>
 	<Script file="GuideFrame.lua"/>
 	<Script file="GuideFrameTabs.lua"/>
 	<Script file="GuideFrameTabStyles.lua"/>
@@ -33,6 +34,7 @@
 	<Script file="SpellCards.lua"/>
 	<Script file="UpdateCard.lua"/>
 	<Script file="AuctionBuys.lua"/>
+	<Script file="LiminalCard.lua"/>
 	<Script file="JourneyPanel.lua"/>
 	<Script file="GamepadGuide.lua"/>
 	<Script file="GearPick.lua"/>

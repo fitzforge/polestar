@@ -31,23 +31,32 @@ return {
 	-- Step 4: Riding with Genn Fairweather
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
 	["{skill:762} with {npc:265756}"] = "{skill:762} con {npc:265756}",
-	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne learn {skill:762} from {npc:265756} himself for 100g, and it comes with a Galestrider. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Los Cielonato aprenden {skill:762} con el propio {npc:265756} por 100 de oro, y viene con un zancavientos. Está en {area:17684}, en {area:16638}, cerca de los muelles de los barcos celestes.",
+	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {area:17684} Fairweather Stables · {area:16638} Valanaar
+	["Skyborne learn {skill:762} from {npc:265756} himself for 100g. Take his quest, {quest:97205}, as you train: once you've trained he gives you your first Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}, instructor de equitación",
 
-	-- Step 5: Galestrider Riding for other races
+	-- Step 5: Your free Galestrider
+	["Your free Galestrider"] = "",
+	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
+	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "",
+	["talk to each Galestrider at the stables"] = "",
+	["pick your Galestrider"] = "",
+
+	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
 	["{spell:1285849} for other races"] = "{spell:1285849} para otras razas",
 	-- {spell:1285849} Galestrider Riding · {skill:762} Riding · {npc:265756} Genn Fairweather
 	["Any race can buy Galestriders, but riding one also takes {spell:1285849}, which only the Skyborne get with {skill:762}. Other races can learn it too, but how is not known yet: in Classic another race's riding needed Exalted with its home faction, here the High Order (Alliance) or the Windshapers (Horde). Ask {npc:265756} before you buy."] = "Cualquier raza puede comprar zancavientos, pero para montar uno también hace falta {spell:1285849}, que solo los Cielonato reciben con {skill:762}. Las demás razas también pueden aprenderla, pero todavía no se sabe cómo: en Classic la equitación de otra raza pedía Exaltado con su facción de origen, aquí la Alta Orden (Alianza) o los Formavientos (Horda). Pregúntale a {npc:265756} antes de comprar.",
 
-	-- Step 6: Genn Fairweather
+	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756} está en {area:17684}, en {area:16638}, el pueblo portuario de la isla, cerca de los muelles de los barcos celestes. El cliente de Forever lista cada zancavientos a 20 de oro; elige uno.",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Galestrider is free through his quest above; the Forever client lists each Galestrider at 20g."] = "",
 	["20g"] = "20 o",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Galestriders need level 40 and {skill:762} ({spell:1285849} comes with it in the Forever client). Any riding trainer of your faction teaches it; see the Level 40 mount guides for where."] = "Los Zancavientos requieren nivel 40 y {skill:762} ({spell:1285849} viene incluida en el cliente de Forever). Cualquier instructor de equitación de tu facción la enseña; consulta dónde en las guías de monturas de nivel 40.",
+	-- ["Skyborne learn {skill:762} from {npc:265756} himself for 100g, and it comes with a Galestrider. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Los Cielonato aprenden {skill:762} con el propio {npc:265756} por 100 de oro, y viene con un zancavientos. Está en {area:17684}, en {area:16638}, cerca de los muelles de los barcos celestes.",
+	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756} está en {area:17684}, en {area:16638}, el pueblo portuario de la isla, cerca de los muelles de los barcos celestes. El cliente de Forever lista cada zancavientos a 20 de oro; elige uno.",
 	-- ["{npc:265756} is in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756} está en {area:16638}, el pueblo portuario de la isla, cerca de los muelles de los barcos celestes. El cliente de Forever vende cada Zancavientos a 20 o; elige uno.",
 }

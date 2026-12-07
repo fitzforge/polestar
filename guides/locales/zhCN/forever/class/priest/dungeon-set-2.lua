@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Vestments of the Virtuous (Dungeon Set 2)"] = "美德套装（地下城套装2）",
 	["The level 60 upgrade of your Vestments of the Devout: a long chain, most of it dungeon runs for a group."] = "虔诚套装的60级升级：一条长任务链，大部分需要小队刷地下城。",
-	["Vestments of the Virtuous: your class's Dungeon Set 2, eight pieces, each traded for its Vestments of the Devout piece"] = "美德套装：你职业的地下城套装2，共八件，每件用对应的虔诚套装部件兑换",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -62,18 +61,18 @@ return {
 	-- Step 10: Scorched Ectoplasm
 	-- {area:2738} Southwind Village
 	-- plural, as words: Tortured Druids = {npc:12178} Tortured Druid
-	["Tortured Druids and Sentinels (level 55-57, not elite) haunt {area:2738}, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes."] = "",
+	["Tortured Druids and Sentinels (level 55-57, not elite) haunt {area:2738}, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes."] = "被折磨的德鲁伊和被折磨的哨兵（55-57 级，非精英）在 {area:2738} 游荡。它们死后，异种蝎可能加入战斗。只有在灵质提纯器光圈内死去的幽灵才会掉落灵质。光圈持续几分钟。",
 
 	-- Step 11: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936}和{item:21939}",
-	-- {spell:17735} Suffering · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {spell:17735} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "{area:2251} 一带的 {npc:7523} 和 {npc:7524} 都是 54-56 级的非精英怪物。只有在灵质提纯器光圈内死去的幽灵才会掉落灵质。{npc:16015} 在 {area:2256} 入口处的洞穴里出售恶魔元素之杖（40 金币），洞穴后方的峡谷里有精英恶魔。后续任务 {quest:8928} 需要这根杖，现在买下可以省得再跑一趟。",
 
 	-- Step 12: Stable Ectoplasm
 	-- {area:2272} Northdale
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant · Eyeless Watchers = {npc:8539} Eyeless Watcher · Death Singers = {npc:8542} Death Singer · Hate Shriekers = {npc:8541} Hate Shrieker
-	["Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around {area:2272} in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it."] = "",
+	["Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around {area:2272} in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it."] = "无影仆从、无眼观察者、死亡歌手和憎恨吟唱者（55-59 级，非精英）都会掉落灵质，其中许多在东北部的 {area:2272} 一带。只有在灵质提纯器光圈内死去的幽灵才会掉落灵质。光圈持续几分钟，憎恨吟唱者的恐惧效果可能让你跑出光圈。",
 
 	-- Step 13: Mux Manascrambler: Magma Lord Bokk
 	["Bring the distiller back with the ectoplasm: it is handed in too."] = "把蒸馏器连同灵质一起带回来：它也要交还。",
@@ -98,7 +97,7 @@ return {
 
 	-- Step 18: Anthion Harmon
 	-- {npc:16016} Anthion Harmon · {area:2279} Stratholme · {item:22115} Extra-Dimensional Ghost Revealer
-	["{npc:16016}'s ghost is on the bridge before {area:2279}'s main gate, and only the {item:22115} shows him."] = "",
+	["{npc:16016}'s ghost is on the bridge before {area:2279}'s main gate, and only the {item:22115} shows him."] = "{npc:16016} 的幽灵在 {area:2279} 正门前的桥上，只有使用 {item:22115} 才能看见他。",
 
 	-- Step 19: Dead Man's Plea
 	-- {quest:8945} Dead Man's Plea · {npc:16016} Anthion Harmon · {npc:16031} Ysida Harmon · {npc:10440} Baron Rivendare · {area:2279} Stratholme
@@ -146,8 +145,7 @@ return {
 
 	-- Step 29: The Challenge
 	-- {npc:16032} Falrin Treeshaper · {item:21986} Banner of Provocation · {area:1584} Blackrock Depths
-	-- was: ["{npc:16032} finishes the {item:21986}: plant it in the Ring of Law in {area:1584}."] = "{npc:16032} 会完成 {item:21986}：把它插在 {area:1584} 的秩序竞技场中。"
-	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "",
+	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "{npc:16032} 会做好 {item:21986}，供你在 {area:1584} 的秩序竞技场使用。",
 
 	-- Step 30: Blackrock Depths: the Ring of Law
 	-- {area:1584} Blackrock Depths
@@ -163,16 +161,15 @@ return {
 
 	-- Step 34: Bodley
 	-- {npc:16033} Bodley · {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {quest:8961} Three Kings of Flame · {item:21987} Incendicite of Incendius · {npc:9017} Lord Incendius · {area:1584} Blackrock Depths · {item:21988} Ember of Emberseer · {npc:9816} Pyroguard Emberseer · {item:21989} Cinder of Cynders · {npc:15206} Duke of Cynders · {zone:1451} Silithus · {item:22014} Hallowed Brazier · {faction:529} Argent Dawn
-	-- was: ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}: use the Ghost Revealer there. {quest:8961} wants the {item:21987} ({npc:9017} in {area:1584}), the {item:21988} ({npc:9816} in Upper Blackrock Spire), the {item:21989} (the {npc:15206} in {zone:1451}) and a {item:22014} from the {faction:529}."] = "{npc:16033} 的灵魂站在 {area:254} 高处、{area:1583} 传送门前的平台上：在那里使用灵魂显形器。{quest:8961} 需要 {item:21987}（{area:1584} 的 {npc:9017}）、{item:21988}（黑石塔上层的 {npc:9816}）、{item:21989}（{zone:1451} 的 {npc:15206}），以及来自 {faction:529} 的一个 {item:22014}。"
-	["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:21989} (the {npc:15206}, {zone:1451}) and a {item:22014} from the {faction:529}."] = "",
+	["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:21989} (the {npc:15206}, {zone:1451}) and a {item:22014} from the {faction:529}."] = "{npc:16033} 的幽灵站在 {area:254} 内高处、{area:1583} 传送门前的平台上，只有使用超维度幽灵显形器才能看见他。{quest:8961} 需要 {item:21987}（{area:1584} 的 {npc:9017}）、{item:21988}（黑石塔上层的 {npc:9816}）、{item:21989}（{zone:1451} 的 {npc:15206}），以及从 {faction:529} 获得的一个 {item:22014}。",
 
 	-- Step 36: Honored with the Argent Dawn
 	-- {faction:529} Argent Dawn
 	["Honored with the {faction:529}"] = "{faction:529} 声望达到尊敬",
 	-- {item:22014} Hallowed Brazier · {item:12846} Argent Dawn Commission · {area:2279} Stratholme · {area:2057} Scholomance · {area:2268} Light's Hope Chapel
-	["The {item:22014} is sold only at Honored. The Scourge drop Scourgestones for the Argent officers only while the {item:12846} is worn. Every Scourge kill in the Plaguelands counts, {area:2279} and {area:2057} undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each."] = "",
+	["The {item:22014} is sold only at Honored. The Scourge drop Scourgestones for the Argent officers only while the {item:12846} is worn. Every Scourge kill in the Plaguelands counts, {area:2279} and {area:2057} undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each."] = "在银色黎明的声望达到尊敬后，才能购买 {item:22014}。只有佩戴 {item:12846} 时，天灾军团的敌人才会掉落可交给银色黎明军官的天灾石。在瘟疫之地击杀任何天灾军团的敌人都能获得声望。达到尊敬前，{area:2279} 和 {area:2057} 的亡灵每击杀一只可获得 5 点声望。{area:2268} 的地下城任务每个奖励 100-200 点声望。",
 	-- {item:12846} Argent Dawn Commission
-	["{item:12846}, while you fight the Scourge"] = "",
+	["{item:12846}, while you fight the Scourge"] = "与天灾军团作战时佩戴 {item:12846}",
 
 	-- Step 37: Hallowed Brazier
 	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:813} Bulwark
@@ -263,6 +260,7 @@ return {
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1423} 的鬼魂和女妖（无影仆从、无眼观察者、死亡歌手、憎恨吟唱者；55-59级，非精英）会掉落它；东北部的 {area:2272} 是个好地点。憎恨吟唱者会恐惧：靠近蒸馏器作战。把 {item:21946} 放在鬼魂之间，把它们拉进光晕里击杀，你自己也站在光晕中：只有死在光晕内的鬼魂才会掉落灵质。它持续几分钟，之后再放置一次。",
 	-- ["The {item:22014} is sold only to Honored. Take the {item:12846} ({npc:10840} at {area:3197}, {npc:10839} at the {area:813}, or {npc:11039} at {area:2268}) and wear it: Scourgestones then drop from the Scourge, and the Argent officers take them back for reputation. Every Scourge kill in the Plaguelands counts, {area:2279}'s and {area:2057}'s undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each. Polestar's Argent Dawn Reputation guide (Reputation) walks it step by step."] = "{item:22014} 只卖给尊敬声望的玩家。领取 {item:12846}（{area:3197} 的 {npc:10840}、{area:813} 的 {npc:10839}，或 {area:2268} 的 {npc:11039}）并装备它：之后天灾军团会掉落天灾石，银色黎明的军官会回收它们并给予声望。在瘟疫之地击杀任何天灾怪物都算数，{area:2279} 和 {area:2057} 的亡灵每只给5点，直到尊敬，{area:2268} 的地下城任务每个给100-200点。Polestar 的银色黎明声望指南（声望）会一步步带你完成。",
 	-- ["The {spell:17735} and {npc:7524} drift around {area:2251} in {zone:1452} (level 54-56, not elite). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again. While you are in {zone:1452}, buy the {item:21939} (40 gold) from {npc:16015}, an imp in the cave at the mouth of {area:2256} in the far south: keep to the right-hand wall to slip past the elite demons in the gorge. {quest:8928} asks for it later, and this saves the trip back."] = "{spell:17735} 和 {npc:7524} 在 {zone:1452} 的 {area:2251} 一带游荡（54-56级，非精英）。把 {item:21946} 放在鬼魂中间，将它们拉进光芒范围内击杀，你自己也要站在光芒里：只有在光芒中死亡的鬼魂才会掉落灵质。它持续几分钟，到时再放一次。在 {zone:1452} 期间，顺便从 {npc:16015} 处购买 {item:21939}（40金），他是一只小鬼，位于最南端 {area:2256} 入口处的洞穴里：沿右侧岩壁走，可以绕过峡谷中的精英恶魔。{quest:8928} 稍后会需要它，这样可以省去往返一趟。",
+	-- ["Vestments of the Virtuous: your class's Dungeon Set 2, eight pieces, each traded for its Vestments of the Devout piece"] = "美德套装：你职业的地下城套装2，共八件，每件用对应的虔诚套装部件兑换",
 	-- ["{npc:16016}'s ghost waits on the bridge before {area:2279}'s main gate, at the north end of the {zone:1423}. Use the {item:22115} there to see him."] = "{npc:16016} 的鬼魂在 {zone:1423} 北端、{area:2279} 正门前的桥上等你。在那里使用 {item:22115} 才能看见他。",
 	-- ["{npc:16032} finishes the {item:21986}: plant it in the Ring of Law in {area:1584}."] = "{npc:16032} 会完成 {item:21986}：把它插在 {area:1584} 的秩序竞技场中。",
 	-- ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}: use the Ghost Revealer there. {quest:8961} wants the {item:21987} ({npc:9017} in {area:1584}), the {item:21988} ({npc:9816} in Upper Blackrock Spire), the {item:21989} (the {npc:15206} in {zone:1451}) and a {item:22014} from the {faction:529}."] = "{npc:16033} 的灵魂站在 {area:254} 高处、{area:1583} 传送门前的平台上：在那里使用灵魂显形器。{quest:8961} 需要 {item:21987}（{area:1584} 的 {npc:9017}）、{item:21988}（黑石塔上层的 {npc:9816}）、{item:21989}（{zone:1451} 的 {npc:15206}），以及来自 {faction:529} 的一个 {item:22014}。",

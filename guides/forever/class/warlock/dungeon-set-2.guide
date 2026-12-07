@@ -6,8 +6,19 @@ folder Warlock
 levels 58-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, Deathmist Raiment, Dreadmist Raiment, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
-reward text Deathmist Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Dreadmist Raiment piece
+reward item 226909
+reward item 226912
+reward item 226906
+reward item 226907
+reward item 226911
+reward item 226905
+reward item 226910
+reward item 226908
 why The level 60 upgrade of your Dreadmist Raiment: a long chain, most of it dungeon runs for a group.
+
+# Reward: the eight pieces, helm to boots. Ids: items.json, the set pieces Deliana and Mokvar sell (Anthion's
+# Parting Words and Saving the Best for Last pay five of them in quests.json); each piece's slot from the
+# client's Item table.
 
 # The Dungeon Set 2 chain, Forever's copies for this class on each side (data/forever quests.json with
 # forever-db/corrections): An Earnest Proposition, A Supernatural Device (8922/8923), The Ectoplasmic
@@ -108,7 +119,7 @@ step Scorched Ectoplasm
 
 step Frozen Ectoplasm and the Fel Elemental Rod
   zone Winterspring
-  tip The Suffering and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
+  tip The Suffering Highborne and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
   level 59
   use 21946 quest 8924.2 @52.9,42.8 map 1452
   collect 21936 quest 8924.2

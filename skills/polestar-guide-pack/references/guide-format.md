@@ -100,6 +100,7 @@ otherwise, the place modifiers `@x,y`, `map`, `r`, `era` / `live`.
 | `skill <Profession> <N>` | Reach skill N (`"First Aid"` quoted). With `nearest`, the step's `goto` points (two or more) are the places to do it and the arrow takes the nearest | `nearest` |
 | `learn <spell> ["Name"]` | Learn a recipe or spell | `npc`, `item`, `nearest` |
 | `spec <spell> ["Name"]` | Pick a profession specialisation (a row the player clicks, kept per character; done once known or picked) | `npc`, `either`, no `group` |
+| `way <key> "<Label>"` | One way of the guide's choice, asked first (a row the player clicks, kept per character and guide; done while picked; switchable). All of a guide's ways in one step, each `either` | `item` (its icon), `either`, no `optional`, no `group`, no place modifiers |
 | `cast <spellId> ["Name"]` | Cast that spell while the goal is open (Polestar 0.3.0); name it unless it is a recipe in the data | coordinates |
 | `buff <spellId> ["Name"]` | Have that aura (a buff or a debuff) on the character; kept once the step had it. With `off`: done while it is gone. Name it unless the client's spell tables know it (Polestar 0.4.1) | `off` |
 | `equip <item> ["Name"]` | Wear an item; kept once the step had it. With `off`: done while it is not worn (Polestar 0.4.1) | `off`, no `group` |
@@ -181,7 +182,9 @@ seen yet counts as unknown, so make the `!taxi` way work for everyone),
 or higher, or that many points into it), `buff <spell>` (the character has
 that aura), `equipped <item>` (the character wears the item), `indoors` (in a
 cave, a mine or a building), `spec <spell>` (the character knows that
-profession specialisation, or picked it on a `spec` goal's row); `!` in front of any but
+profession specialisation, or picked it on a `spec` goal's row), `way <key>` (the
+player picked that way of the guide's choice; never stored as the route passes, so a
+switch takes effect); `!` in front of any but
 `level` and `money` turns it around. Once the route has passed the step, the
 outcome stays. A pack with `when` (on a step or a `next` line), `along` or
 `label` needs Polestar 0.2.6; with `money`, `task`, `enter`, `cast`, `abandon`, `destroy` or `die` goals, a `when money`,
@@ -190,7 +193,8 @@ outcome stays. A pack with `when` (on a step or a `next` line), `along` or
 a `when taxi` predicate, Polestar 0.4.0; with `either`, `upto`, a `buff`,
 `deposit` or `equip` goal, points on a `rep` goal, or a `when rep`, `when
 buff`, `when equipped` or `when indoors` predicate, Polestar 0.4.1; with a
-`spec` goal, a `when spec` predicate or `goto … nearest`, Polestar 0.4.4.
+`spec` goal, a `when spec` predicate or `goto … nearest`, Polestar 0.4.4; with a
+`way` goal or a `when way` predicate, Polestar 0.4.5.
 
 ## How guides read (Polestar 0.4.4)
 

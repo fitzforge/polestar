@@ -254,11 +254,13 @@ local GOAL = rec({
 	direct = B, repeatable = B, escort = B, escortSecs = N, escortFail = N, gossip = N, seconds = N, either = B, lure = B, off = B, points = N, upto = N,
 	-- A `spec` goal's spells, of which a character learns one (format 12).
 	specs = LN,
+	-- A `way` goal's key (format 13).
+	way = S,
 	objs = list(rec({ text = S, count = N })), startItem = N, startItemName = S, carriedTo = S,
 })
 -- A step's `when` predicates and a `next` option's (format 4; Guides.Validate checks each kind's keys).
 local WHEN = rec({ k = S, neg = B, op = S, n = N, frac = N, q = NL, item = N, spell = N, name = S, label = S, area = N, node = N, map = N, skillLine = N, minLevel = N, pre = LN, preAll = LN, closedBy = LN, parent = N,
-	faction = N, standing = N, points = N, specs = LN })
+	faction = N, standing = N, points = N, specs = LN, way = S })
 -- A step's picture: read so a string carries the guide as its addon does, but
 -- an imported guide has no addon folder holding the file, so it shows none.
 local IMAGE = rec({ file = S, w = N, h = N })
@@ -268,7 +270,7 @@ local STEP = rec({ title = S, note = S, image = IMAGE, label = S, only = ONLY, w
 local LEVELS = rec({ min = N, max = N })
 local GUIDE = rec({
 	id = S, title = S, faction = S, races = LS, classes = LS, minLevel = N, maxLevel = N, factionLevels = rec({ Alliance = LEVELS, Horde = LEVELS }), category = S, kind = S, skillLines = LN, folder = S, keywords = LS,
-	collects = LN, reward = list(rec({ item = N, itemName = S, quality = N, choice = B, spell = N, spellName = S, text = S })),
+	collects = LN, reward = list(rec({ item = N, itemName = S, quality = N, choice = B, group = N, spell = N, spellName = S, text = S })),
 	why = S, zone = N, zoneName = S, next = S, nextChoices = LS, nextWhen = { map = list(WHEN) }, pitch = S, pros = LS, cons = LS, author = S, version = N, group = B,
 	names = { map = SM }, written = { map = S }, sections = list(rec({ skill = S, skillLine = N, from = N, to = N })),
 	fresh = rec({ from = S, share = N, xp = N, needs = LN }), steps = list(STEP),

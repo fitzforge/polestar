@@ -436,6 +436,21 @@
 			]
 		},
 		{
+			"id": "4863-way-lights-hope-chapel",
+			"faction": "Horde",
+			"at": { "quest": 6021, "goal": "accept", "guide": "forever/horde/50-60/05-eastern-plaguelands" },
+			"way": {
+				"at": { "map": 1423, "x": 81.4, "y": 59.7, "frame": "era" },
+				"label": "Light's Hope Chapel"
+			},
+			"note": "The walk to the first Light's Hope Chapel stop ended at 71.0,52.0 typed as Era-frame numbers, which are Forever-frame ones: about 450 yd west-north-west of the chapel. It ends inside the chapel, where Duke Nicholas Zverenhoff, Carlin Redpath and Betina Bigglezink stand (Forever frame 71.54-71.6,49.95-50.04, Era 81.3-81.4,59.7-59.8).",
+			"source": [
+				{ "kind": "client", "ref": "npcs.json spawns on map 1423 (live frame): Duke Nicholas Zverenhoff 11039 71.54,49.96, Carlin Redpath 11063 71.6,49.95, Betina Bigglezink 11035 71.55,50.04; map-frames.json era and forever bounds of 1423" },
+				{ "kind": "in-game-check", "ref": "#4863: the arrow ended west of the chapel" }
+			],
+			"issue": 4863
+		},
+		{
 			"id": "audit-4985-mulgris-inside",
 			"faction": "Horde",
 			"at": {
@@ -16788,6 +16803,83 @@
 			"pr": 3284
 		},
 		{
+			"id": "4850-velarok-flames-casing-hand-in-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3452, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "The Flame's Casing is carried from 40-50/04 (Tanaris); its Symbol of Ragnaros step shows from level 52 (horde-searing-gorge-flames-casing-level-52), so under 52 a hand-in with no gate sent the player to Velarok at 0/1. The hand-in shows from 52 too; under it the route rides on to Blackrock Mountain with the quest carried.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: an Orc Hunter just at 52 (0%) stood on Velarok's hand-in step with 3452 at 0/1; the Symbol step had been passed under 52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-velarok-torch-talk-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3453, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-velarok-torch-hand-in-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3453, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-sentry-braziers-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3463, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-squire-maltrake-hoard-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3463, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4924-krom-grul-level-53",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=53",
+			"note": "Krom'Grul (3822) is offered by the game from level 48, in Sha'ni Proudtusk's window right after Sha'ni Proudtusk (3821) is handed in, while the guide takes it from 53 (horde-50-60-tidy-kromgrul-53). His step waits for 53 too, so a character who takes it there under 53 carries it instead of being sent at Krom'Grul (54).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4924: an Orc Hunter at 52 (36%) stood on Thal'trak's hand-in step with 3822 at 0/1" }
+			],
+			"issue": 4924
+		},
+		{
+			"id": "4924-thaltrak-krom-grul-hand-in-ready",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "complete 3822",
+			"note": "#4924: Thal'trak's hand-in of Krom'Grul shows only with Sha'ni's Nose-Ring in hand. A character who took the quest from Sha'ni's window after the guide had passed Krom'Grul's step was sent to Kargath at 0/1.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4924: see 4924-krom-grul-level-53" }
+			],
+			"issue": 4924
+		},
+		{
 			"id": "horde-booty-bay-stoleys-debt-level-40",
 			"faction": "Horde",
 			"at": {
@@ -23928,6 +24020,87 @@
 				{ "kind": "in-game-check", "ref": "#4583: the same pattern; see 4583-riverglades-vargas-hand-in-gate" }
 			],
 			"issue": 4583
+		},
+		{
+			"id": "darrowshire-spirits-rise-from-kills-note",
+			"faction": "Horde",
+			"at": { "quest": 5211, "goal": "objective", "objective": 1 },
+			"goalNote": "each spirit rises where a Cannibal Ghoul, Gibbering Ghoul or Diseased Flayer dies: talk to it before it fades",
+			"note": "Defenders of Darrowshire: the talk line read only Free Darrowshire Spirits: talk to them, with the three kills that leave the spirits as optional lines below it, so a player at the arrow looked for spirits standing in the world (a follow-up to #3309). The line's note says where they come from.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "Iroh Hulk (Horde Hunter 57, 0.4.3 with next at c352d8ff8): on Corin's Crossing's step the arrow left the town for 57.3,33.7, in the north-east, and said Arrived there with no spirit in sight" },
+				{ "kind": "questie", "ref": "Darrowshire Spirit (11064) has no spawn of its own: one rises where a Cannibal Ghoul (8530), Gibbering Ghoul (8531) or Diseased Flayer (8532) dies; the step's Gibbering Ghoul kill line has its spots at 53.4,56.8 and 52.2,62.1, in Corin's Crossing" }
+			],
+			"issue": 3309
+		},
+		{
+			"id": "4436-ravencrest-monument-flare-gun-gate",
+			"faction": "Alliance",
+			"at": { "quest": 3449, "goal": "turnin", "guide": "forever/alliance/50-60/01-burning-steppes" },
+			"when": "turnedin 3451",
+			"note": "#4436: Pilot Xiggs Fuselighter at Ravencrest Monument only lands to take Arcane Runes (3449) when signalled with the Standard Issue Flare Gun (10444), which Xiggs in Ironforge hands out with Signal for Pickup (3451) on the Searing Gorge guide's Ironforge stop. A player who missed that stop was sent swimming to the island and stranded. The hand-in step shows only once Signal for Pickup is handed in: gated on the quest, not on carrying the gun, so the step stays while the gun is fired on the island (the repeatable Signal for Pickup, 3483, hands out another, so the gun may be used up).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4436 (Feeshy, 0.4.3.1): sent to Ravencrest Monument to turn in Arcane Runes (3449) without the Standard Issue Flare Gun (10444)" },
+				{ "kind": "pfquest", "ref": "3451 Signal for Pickup and its repeatable 3483, both at Xiggs Fuselighter (8517) in Ironforge; 10444's only source is 8517" }
+			],
+			"issue": 4436
+		},
+		{
+			"id": "item-start-row-lonebrows-journal",
+			"faction": "Alliance",
+			"at": { "quest": 1100, "goal": "accept", "guide": "forever/alliance/30-40/03-ashenvale" },
+			"rows": { "before": ["collect 5791 @31.3,28.1"] },
+			"note": "Lonebrow's Journal (1100) starts from Henrig Lonebrow's Journal (5791), picked up from the journal lying in Darkcloud Pinnacle (object 19861). The step had only the accept, which read \"Accept\" with nothing to pick up first; with the collect right before it the row reads as the pick-up and says the journal starts the quest, then as the accept once it is in the bags.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 77 people took 1100, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-note-scrap",
+			"faction": "Horde",
+			"at": { "quest": 95884, "goal": "accept", "guide": "forever/horde/05-stonetalon-mountains" },
+			"rows": { "before": ["collect 271343"] },
+			"note": "The Offering Stone (95884) starts from the Note Scrap (271343), a drop of the Ravenclaw undead at Beren's Peril. The step had only the accept, which read \"Accept\" with nothing to loot first; with the collect right before it the row reads as the loot and says the scrap starts the quest, then as the accept once it is in the bags.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 88 people took 95884, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-oox-17-beacon-horde",
+			"faction": "Horde",
+			"at": { "quest": 351, "goal": "accept", "guide": "forever/horde/40-50/04-tanaris" },
+			"follows": { "quest": 2605, "goal": "objective", "objective": 1 },
+			"note": "Find OOX-17/TN! (351) starts from the OOX-17/TN Distress Beacon (8623), a rare drop of Tanaris's mobs that the Thistleshrub Valley step collects. The accept stood in the robot's step, where a player without the beacon read \"Accept\" with nothing to get; beside the beacon's collect it is one row (the loot, then the accept once the beacon is in the bags), and the robot's step holds only a player on the quest, as the Alliance robot steps do.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 96 people took 351, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-outhouse-key-horde",
+			"faction": "Horde",
+			"at": { "quest": 4451, "goal": "accept", "guide": "forever/horde/40-50/04-tanaris" },
+			"follows": { "quest": 3442, "goal": "objective", "objective": 1 },
+			"note": "The Key to Freedom (4451) starts from the Grimesilt Outhouse Key (11818), a rare drop of Searing Gorge's Dark Iron dwarves that the gorge's field step collects. The accept stood in the outhouse step, where a player without the key read \"Accept\" with nothing to get; beside the key's collect it is one row (the loot, then the accept once the key is in the bags), and the outhouse step holds only a player on the quest, as the Alliance Searing Gorge guide does.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 74 people took 4451, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "3996-kromgrul-cave-mouth",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "objective", "objective": 1 },
+			"way": { "at": { "map": 1428, "x": 82.7, "y": 38.9, "frame": "era" }, "label": "Dreadmaul Rock cave" },
+			"note": "The walk to Krom'Grul ends at the cave mouth on Dreadmaul Rock's north side, where the reporter went in, before the arrow points into the cave at him.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3996 (Meta, 0.4.2.2): the arrow led onto Dreadmaul Rock above the cave; the cave entrance at 82.71,38.86 and Krom'Grul inside at 79.82,47.49, read with /polestar where" },
+				{ "kind": "pfquest", "ref": "Krom'Grul (8977) spawns in the Burning Steppes at 79.66,47.43 (our NPC data)" },
+				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
+			],
+			"issue": 3996
 		}
 	]
 }

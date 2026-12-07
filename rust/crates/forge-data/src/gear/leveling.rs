@@ -84,6 +84,9 @@ pub struct Rec {
 	pub dmin: Option<f64>,
 	pub dmax: Option<f64>,
 	pub speed: Option<f64>,
+	/// The profession skill line and rank the item requires (ItemSparse RequiredSkill,
+	/// RequiredSkillRank): `skill<line> skillRank<rank>`.
+	pub skill: Option<(f64, f64)>,
 }
 
 impl Rec {
@@ -125,6 +128,10 @@ pub fn encode(rec: &Rec) -> String {
 	if rec.unique {
 		parts.push("uniq1".into());
 	}
+	if let Some((line, rank)) = rec.skill {
+		parts.push(format!("skill{}", num_str(line)));
+		parts.push(format!("skillRank{}", num_str(rank)));
+	}
 	parts.join(" ")
 }
 
@@ -132,7 +139,8 @@ pub fn encode(rec: &Rec) -> String {
 pub fn decode(id: f64, s: &str) -> Result<Rec, String> {
 	let parts: Vec<&str> = s.split(' ').collect();
 	let n = |i: usize| V::Num(parts.get(i).map(|p| str_to_num(p)).unwrap_or(f64::NAN));
-	let mut rec = Rec { id, inv: n(0), ilvl: n(1), req: n(2), quality: n(3), cls: n(4), sub: n(5), allow: V::Num(0.0), unique: false, stats: Vec::new(), dmin: None, dmax: None, speed: None };
+	let mut rec =
+		Rec { id, inv: n(0), ilvl: n(1), req: n(2), quality: n(3), cls: n(4), sub: n(5), allow: V::Num(0.0), unique: false, stats: Vec::new(), dmin: None, dmax: None, speed: None, skill: None };
 	for tok in parts.iter().skip(6) {
 		let split = tok.find(|c: char| !c.is_ascii_alphabetic()).unwrap_or(tok.len());
 		let (name, num) = tok.split_at(split);
@@ -149,6 +157,8 @@ pub fn decode(id: f64, s: &str) -> Result<Rec, String> {
 			"speed" => rec.speed = Some(v),
 			"cls" => rec.allow = V::Num(v),
 			"uniq" => rec.unique = v == 1.0,
+			"skill" => rec.skill = Some((v, rec.skill.map_or(0.0, |s| s.1))),
+			"skillRank" => rec.skill = Some((rec.skill.map_or(0.0, |s| s.0), v)),
 			_ => rec.set_stat(untoken(name), v),
 		}
 	}
