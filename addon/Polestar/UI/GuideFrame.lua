@@ -1112,7 +1112,8 @@ GF.Part(function(GF)
 			W.Uncolor(r.Icon)
 			r.Icon:SetVertexColor(1, 1, 1, 1)
 		else
-			r.Icon:SetTexture(done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
+			-- A heading (Free mode's quest name over its objectives) has no glyph.
+			r.Icon:SetTexture((not goal.heading) and (done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t)) or nil)
 			r.Icon:SetTexCoord(0, 1, 0, 1)
 			if skipped then
 				W.Color(r.Icon, "textMuted", 0.8)
@@ -1171,7 +1172,14 @@ GF.Part(function(GF)
 		-- colour, and its line says so. A goal marked `accent` (a pick-up
 		-- guide's "Comes back at level N") takes the look's accent.
 		local warn = goal.pinOpen and not done and not skipped
-		W.Color(r.Text, (done or skipped) and "textMuted" or (warn and "warning" or (goal.accent and "accent") or (aside and "textDim" or "text")))
+		W.Color(r.Text, (done or skipped) and "textMuted" or (warn and "warning" or (goal.accent and "accent") or (goal.heading and "quest") or (aside and "textDim" or "text")))
+		-- A heading is small, in the font of the line under a step's title.
+		local role = goal.heading and "small" or "goal"
+		if r.psRole ~= role and (r.psRole or role ~= "goal") then
+			Theme.Font(r.Text, role)
+			GF.SizeAs(r.Text, goal.heading and "detail" or "goal")
+			r.psRole = role
+		end
 		local sub = UI.GoalSubline(goal, person.Where:IsShown() and person.psPlace and person.psPlace.map or nil, noParty, noMissing, noEscort, noFinder)
 		if goal.unavailable and noReason then sub = nil end
 		if warn then
@@ -2033,6 +2041,11 @@ GF.Part(function(GF)
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
+		-- A planner's step for several quests (Free mode's stop) says how many.
+		if view.quests and kind == "here" then
+			local n = string.format(L["%d quests"], view.quests)
+			where = where and (where .. " \194\183 " .. n) or n
+		end
 		person.Where:SetText(where or "")
 		person.Where:SetShown(where ~= nil)
 		person.psPlace = place

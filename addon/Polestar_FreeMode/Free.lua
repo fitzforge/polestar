@@ -688,12 +688,41 @@ end
 local lastFirst, lastWhy -- the first quest of the last plan (the hold), and why it is first
 local lastRows, lastInfo -- the last plan built: its quests in order (the page's route)
 
--- The quest a step of Free mode's guide is for (none for a hint).
-local function stepQuest(step)
+-- The quests a step of Free mode's guide is for, a set (a stop of several
+-- quests, #5078); none for a hint.
+local function stepQuests(step)
+	local out = {}
 	for _, g in ipairs(step and step.goals or {}) do
-		if g.quest then return g.quest end
+		if g.quest then out[g.quest] = true end
 	end
-	return nil
+	return out
+end
+
+-- One step for a stop of several quests (#5078): named by its place (the
+-- explored area there: "Roguefeather Den", else its zone), how many quests
+-- on the line under it; each quest's name heads its objectives still to do
+-- there (the hand-ins wait: each quest becomes a stop of its own once it is
+-- ready, the plan changing with it). A stop of one quest is that quest's own
+-- step.
+local function stopStep(stop)
+	if #stop == 1 then return stop[1].step end
+	local goals, notes = {}, {}
+	for _, r in ipairs(stop) do
+		goals[#goals + 1] = { t = "note", text = r.title, heading = true }
+		for _, g in ipairs(r.step.goals) do
+			if g.t ~= "turnin" and g.t ~= "complete" then goals[#goals + 1] = g end
+		end
+		if r.step.note then notes[#notes + 1] = r.step.note end
+	end
+	local K, p = ns.Compat, stop[1].place
+	local x, y = p and p.x, p and p.y
+	if p and p.f == "e" and K.MapToWorld and K.WorldToMap then
+		-- The client's map is live coordinates; the place's frame may be Era's.
+		local c, wx, wy = K.MapToWorld(p.map, p.x, p.y, "e")
+		if c then x, y = K.WorldToMap(c, wx, wy, p.map) end
+	end
+	local title = p and (x and K.ExploredAreaName(p.map, x, y) or K.MapName(p.map)) or stop[1].title
+	return { title = title, quests = #stop, goals = goals, note = #notes > 0 and concat(notes, " ") or nil, chosen = stop[1].step.chosen }
 end
 
 -- The quests whose step the player skipped in Free mode's list (Engine.Skip),
@@ -708,8 +737,8 @@ local function skippedQuests()
 	if held and held.reorders then
 		local sk, skip = ns.CharState().skipped[GID], f.skip or {}
 		for s, step in ipairs(held.steps) do
-			local q = stepQuest(step)
-			if q then skip[q] = (type(sk) == "table" and sk[s] == true) or nil end
+			local on = type(sk) == "table" and sk[s] == true or nil
+			for q in pairs(stepQuests(step)) do skip[q] = on end
 		end
 		f.skip = next(skip) and skip or nil
 	end
@@ -756,6 +785,9 @@ function Free.Steps(from)
 	fillWorth(rows, skipped)
 	local rule = pick()
 	rows = Order.Sort(rows, rule, f.pin, lastFirst, direct)
+	-- Quests done at one place, one stop (#5078); the first quest stays first.
+	local stops
+	rows, stops = Order.Stops(rows, direct)
 	local steps, info = {}, { rows = rows, why = whyText(rows, rule, f.pin), quests = {} }
 	local first = rows[1]
 	-- The zone hint is a walk somewhere, never ahead of the player's own quests
@@ -786,8 +818,10 @@ function Free.Steps(from)
 			local because = reasons(rows, 1, rule, f.pin)
 			r.step.chosen = because and format(L["Why first: %s"], because) or nil
 		end
-		steps[#steps + 1] = r.step
-		info.quests[#steps] = r.quest
+	end
+	for _, stop in ipairs(stops) do
+		steps[#steps + 1] = stopStep(stop)
+		info.quests[#steps] = stop[1].quest
 	end
 	-- The quests skipped come last, in the log's order, still skipped: the
 	-- arrow never goes back to one, and a click on it (or the skip's Undo)
@@ -1171,7 +1205,7 @@ local function unskip(q)
 	local sk = held and ns.CharState().skipped[GID]
 	if type(sk) ~= "table" then return end
 	for s, step in ipairs(held.steps) do
-		if stepQuest(step) == q then sk[s] = nil end
+		if stepQuests(step)[q] then sk[s] = nil end
 	end
 	if not next(sk) then ns.CharState().skipped[GID] = nil end
 end

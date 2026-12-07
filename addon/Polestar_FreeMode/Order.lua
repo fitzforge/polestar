@@ -4,6 +4,7 @@
 --
 --   Order.Sort(rows, rule, pin, last, dist) -> rows   -- rule "balanced" | "near" | "xp"
 --   Order.Why(rows, rule) -> { { key, n? }, ... }      -- the 1-3 strongest reasons for rows[1]
+--   Order.Stops(rows, dist) -> rows, stops             -- quests done at one place, one stop (#5078)
 --   Order.Effort(lines, ready) -> seconds              -- the work left in a quest
 --
 -- A row: { quest, ready, gain, effort, travel, place, hard, later, started,
@@ -334,6 +335,41 @@ function Order.Sort(rows, rule, pin, last, dist)
 		end
 	end
 	return rows
+end
+
+-- Quests on the same mobs, or whose open objectives lie within STOP.yards of
+-- one another, are one stop (#5078: Test of Endurance's Grenka and Stop the
+-- Screeching's harpies at Roguefeather Den): done together, the arrow never
+-- flips between them. Of the sorted rows, each still open one gathers the
+-- open ones after it in its tier that share its place both ways (its next
+-- place near one of theirs and theirs near its), never a finished quest
+-- (its hand-in is a stop of its own) nor a group's quest waiting for one;
+-- the stop takes the first's place in the order. -> rows (the stops' quests
+-- in order), stops ({ { row, ... }, ... } in order, one row for a lone quest).
+Order.STOP = { yards = 120 }
+
+function Order.Stops(rows, dist)
+	local Y = Order.STOP.yards
+	local function open(r) return not r.ready and not r.later and r.place ~= nil end
+	local used, stops, out = {}, {}, {}
+	for i, r in ipairs(rows) do
+		if not used[i] then
+			used[i] = true
+			local stop = { r }
+			if open(r) then
+				for j = i + 1, #rows do
+					local o = rows[j]
+					if not used[j] and open(o) and o.tier == r.tier and shares(r, o, Y, dist) and shares(o, r, Y, dist) then
+						used[j] = true
+						stop[#stop + 1] = o
+					end
+				end
+			end
+			stops[#stops + 1] = stop
+			for _, x in ipairs(stop) do out[#out + 1] = x end
+		end
+	end
+	return out, stops
 end
 
 -- The 1-3 strongest reasons the first row is first, strongest first: { key,
