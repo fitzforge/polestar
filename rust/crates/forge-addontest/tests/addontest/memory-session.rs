@@ -25,7 +25,9 @@
 //! are Lua tables in this stub, so "built once" reads far above the client's own figure); the third round's churn:
 //! hub 616 (3 dungeons), 50 steps 25,367 (14 MB of it Compat's map-to-world vectors, one pair per position read),
 //! guide menu 240. ONE_TIME: two rounds built 75,717 over login at the 0.4.4 code freeze (2026-11-29; 72,110 on
-//! next f5bd74406e, 2026-11-26), plus 3 %, rounded up.
+//! next f5bd74406e, 2026-11-26), plus 3 %, rounded up. Between freezes, the Group Finder's settings page (#4482,
+//! 0.4.5) added what it builds in the settings round: 76,494 on next, 77,836 with it (+1,342), ONE_TIME +1,350.
+//! The 0.4.5 freeze sets it anew.
 
 use crate::ui_dungeons::pack;
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -33,7 +35,7 @@ use serde_json::Value;
 use std::sync::LazyLock;
 
 const KEPT_GROWTH: f64 = 1024.0;
-const ONE_TIME: f64 = 78_000.0;
+const ONE_TIME: f64 = 79_350.0;
 const HUB_KIB: f64 = 680.0;
 const STEPS_KIB: f64 = 28_000.0;
 const MENU_KIB: f64 = 265.0;

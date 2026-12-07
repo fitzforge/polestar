@@ -228,7 +228,7 @@ Polestar.Engine.SetGuide("test/kobolds")
 stub.advance(1)
 local function button()
 	for _, r in ipairs(Polestar.Theme.GuideParts().rows or {}) do
-		if r:IsShown() and r.psGoal and r.psGoal.quest == 7 and r.psGoal.t == "kill" then return r.Finder end
+		if r:IsShown() and r.psGoal and r.psGoal.quest == 7 and r.psGoal.t == "kill" then return r.psFinder end
 	end
 end
 emit(button() ~= nil and button():IsShown())
