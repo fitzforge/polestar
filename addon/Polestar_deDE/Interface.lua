@@ -424,7 +424,6 @@
 --   With your %d quests, Free mode starts with %s.
 --   With your quest, Free mode starts with %s.
 --   You pick up quests
---   You're in Free mode: your own quests, planned for you.
 --   Your own quests, planned for you.
 --   Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads.
 --   Your quests in Free mode
@@ -5639,7 +5638,6 @@ L["Escort: %s"] = "Eskorte: %s"
 L["Do it"] = "Machen"
 L["Nearest first"] = "Nächste zuerst"
 L["Most XP a minute first"] = "Meiste EP pro Minute zuerst"
-L["You're in Free mode: your own quests, planned for you."] = "Du bist im Freimodus: deine eigenen Quests, für dich geplant."
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Drück %s zum Fortsetzen oder öffne das Guide-Fenster."
@@ -6817,3 +6815,4 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 -- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "Ausgewogen: die EP einer Quest im Verhältnis zu Weg und verbleibender Arbeit, mehr für eine schon begonnene Quest, für Quests mit demselben Ort oder denselben Gegnern und für Abgaben auf dem Weg. Nächste zuerst: die Quest, die du am schnellsten erreichst, danach ihre Nachbarn. Meiste EP pro Minute zuerst: die EP einer Quest im Verhältnis zu Weg und Arbeit, die sie kostet."
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Freimodus: deinen eigenen Quests folgen (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Ist keine Quest in der Nähe, kommt das Gebiet mit den meisten Quests für deine Stufe zuerst, der Pfeil zu seinen Questgebern."
+-- L["You're in Free mode: your own quests, planned for you."] = "Du bist im Freimodus: deine eigenen Quests, für dich geplant."

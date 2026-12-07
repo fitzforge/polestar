@@ -9418,10 +9418,8 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   ("Order: balanced", "Order: nearest first", "Order: most XP a minute first",
   the one in use checked) and "Bring back left-out quests (N)"; with no guide
   open, the empty card's "Or follow your own quests: Free mode".
-  When Free mode starts (`FREE_MODE` true) the banner says once "You're in Free
-  mode: your own quests, planned for you." with its × and no links; closed, it
-  is gone until the next start (a saved tab coming back after /reload is no
-  start). Free mode's tab and, in Atlas, the window's header glyph are the
+  Starting Free mode shows no banner: its tab and the step's "Why first:" line
+  say it. Free mode's tab and, in Atlas, the window's header glyph are the
   running figure (`icon-freemode`, `UI.GuideGlyph`); the hand-in route's tab
   wears the "?" (`icon-turnin`). A quest line's right-click has Pin to the top
   / Unpin and Leave out of Free mode in place of Skip this quest. Settings:
