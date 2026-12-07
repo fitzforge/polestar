@@ -708,10 +708,7 @@ fn every_sound_polestar_plays_goes_through_polestar_play_sound() {
 	// Arcade's own games...) but Freedoom Arcade's engine, whose game sounds are its own (its sound switch, the
 	// game's volume): Polestar_Arcade's src/ and its test tools.
 	let call = regex::Regex::new(r"(^|[^.\w])PlaySound(File)?\s*[(,]").unwrap();
-	let folders: Vec<String> = std::fs::read_dir(addons_dir())
-		.unwrap()
-		.filter_map(|e| e.ok().filter(|e| e.path().is_dir()).map(|e| e.file_name().to_string_lossy().into_owned()))
-		.collect();
+	let folders: Vec<String> = std::fs::read_dir(addons_dir()).unwrap().filter_map(|e| e.ok().filter(|e| e.path().is_dir()).map(|e| e.file_name().to_string_lossy().into_owned())).collect();
 	let mut direct = Vec::new();
 	for (file, lines) in addon_code(&folders) {
 		if file == "Polestar/Core/Init.lua" || file.starts_with("Polestar_Arcade/src/") || file.starts_with("Polestar_Arcade/tools/") {
