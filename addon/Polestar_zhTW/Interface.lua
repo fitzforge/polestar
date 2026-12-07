@@ -1626,6 +1626,10 @@ L["Your own quests as a guide, in a tab of its own: the arrow takes them in the 
 L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任務給的經驗與路程和剩餘工作相比；已經開始的任務、地點或怪物相同的任務、以及順路繳交的任務排得更前。最近的優先：最快能到達的任務，然後是它附近的任務。每分鐘經驗最多的優先：任務給的經驗與路程和所需工作相比。"
 -- L["Guides for each quest"] = ""
 -- L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = ""
+-- L["Group and dungeon quests"] = ""
+-- L["Only first in a group"] = ""
+-- L["Order normally"] = ""
+-- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s 已完成"
@@ -6236,6 +6240,7 @@ L["Turn on Free mode"] = "開啟自由模式"
 L["Turn off Free mode"] = "關閉自由模式"
 L["Takes you back to %s"] = "將帶你回到%s"
 L["Leaves you with no guide open: pick one under Guides."] = "關閉後不會開啟任何指南：請在「指南」中選擇一個。"
+-- L["Needs a group"] = ""
 
 -- Page.lua
 L["Hand in finished quests"] = "繳交已完成的任務"
