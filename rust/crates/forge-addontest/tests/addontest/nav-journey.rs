@@ -1060,6 +1060,7 @@ fn nearby_the_tracking_menus_carry_a_nearby_services_submenu_with_every_kind_pic
 			"Auction house",
 			"Flight master",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		])
 	);
@@ -1418,6 +1419,7 @@ fn nearby_the_guide_window_s_list_puts_the_everyday_services_first_then_a_traine
 			"Mailbox",
 			"Auction house",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		])
 	);
@@ -1438,6 +1440,7 @@ fn nearby_the_guide_window_s_list_puts_the_everyday_services_first_then_a_traine
 			"Mailbox",
 			"Auction house",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		]),
 		"no profession yet: the nearest trainer of any"

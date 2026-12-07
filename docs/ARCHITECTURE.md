@@ -4856,7 +4856,8 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   `MENU_MINIMAP_TRACKING`): kinds trainer (profession, by skill line, or any),
   class, weapon (a weapon skill's line, or any), repair, reagents, vendor,
   food, general, arrows, bullets, ranged, innkeeper, bank, mailbox, auction,
-  flight, stable. Food, arrows, bullets and ranged are vendors by what they sell:
+  flight, stable, battlemaster.
+  Food, arrows, bullets and ranged are vendors by what they sell:
   `forge data codex` gives every NPC an item lists as its vendor a role from
   the item's class and subclass (`sells_role` in forge-data's
   `codex/merge.rs`, with `sellsRole` in `tools/lib/codex/build.js` in step:
