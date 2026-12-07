@@ -519,9 +519,9 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 		parts.push("y".into());
 	}
 	// The instance whose first visit opens its offer (merge.rs `public_enter_first`, #5278: A Reliquary of Purity after a
-	// Dire Maul visit): E<instance map id>. Upper case: an older reader skips it (no objective kind is upper case).
+	// Dire Maul visit): V<instance map id>. Upper case: an older reader skips it (no objective kind is upper case).
 	if rec.get("enterFirst").num() > 0.0 {
-		parts.push(format!("E{}", num(&rec.get("enterFirst"))?));
+		parts.push(format!("V{}", num(&rec.get("enterFirst"))?));
 	}
 	// What it needs in the bags that it does not give (merge.rs `public_bring`, #5218: Fire Plume Forged's 2 Thorium
 	// Bars): B<item>,<count>,<item>,<count>... Upper case, as above.

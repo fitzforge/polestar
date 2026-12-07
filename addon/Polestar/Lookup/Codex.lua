@@ -463,8 +463,8 @@ local function decodeQuest(group, id, s)
 			-- Offered only once a letter has come, after a visit to a capital
 			-- city (Fahrad's Fool Me Twice, #5228).
 			rec.byLetter = true
-		elseif lead == "E" then
-			-- The instance whose first visit opens its offer (A Reliquary of Purity after Dire Maul, #5278): E<instance>.
+		elseif lead == "V" then
+			-- The instance whose first visit opens its offer (A Reliquary of Purity after Dire Maul, #5278): V<instance>.
 			rec.enterFirst = tonumber(sub(f, 2))
 		elseif lead == "B" then
 			-- What it needs in the bags that it does not give (Fire Plume Forged's 2 Thorium Bars, #5218):
