@@ -2793,6 +2793,31 @@ fn a_book_handed_in_is_collected_and_a_banked_one_is_not_4280_library_books() {
 	assert_eq!(state("w.complete({ 79093 })", false), json!([1, "active", "pending"]));
 }
 
+// #4280, the bank: a banked book still has to come out before the librarian offers its quest, so it is not
+// collected, but its row says so and leads to the nearest banker, as a material waiting in the bank does.
+#[test]
+fn a_banked_book_s_row_leads_to_the_bank_4280_library_books() {
+	let guides = format!("{NORTHSHIRE}{BOOKS}");
+	let script = r#"
+			local w = stub.world
+			{DB}
+			Polestar.Materials.Nearest = function(kind)
+				if kind == "bank" then return { id = 2455, name = "Olivia Burnside", map = 1453, x = 57.4, y = 72.6 } end
+			end
+			w.addItem(208860, 1); w.deposit(208860); w.removeItem(208860)
+			E.SetGuide("test/books"); flush()
+			local g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text, g.detail or false, g.npcName or false, g.map and { g.map, g.x, g.y } or false })
+			w.addItem(208860, 1); flush()
+			g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text })
+		"#
+	.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	assert_eq!(out[0], json!(["pending", "Take Rumi of Gnomeregan: The Collected Works", "from your bank", "Olivia Burnside", [1453, 57.4, 72.6]]));
+	assert_eq!(out[1][0], "done", "taken out: in the bags");
+}
+
 #[test]
 fn the_route_passes_a_book_handed_in_before_4280_library_books() {
 	let guides = format!("{NORTHSHIRE}{BOOKS}");
