@@ -13,14 +13,14 @@ return {
 	-- Step 1: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {area:2249} Frostwhisper Gorge
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "",
+	["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "{npc:11118} im Gasthaus von {area:2255} hat mehr Post für dich: die Eisdistel-Yetis in den Hügeln südöstlich der Stadt tragen sie. Behalte sie für den letzten Guide, dessen Ritt zurück nach Norden von {area:2249} durch diese Hügel führt.",
 
 	-- Step 2: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
-	["Back from {zone:2482}"] = "",
+	["Back from {zone:2482}"] = "Zurück aus {zone:2482}",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {npc:7583} Sprinkle · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
-	["Yugrek, the Horde flight master"] = "",
+	["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Zurück von {zone:2482}: Flieg von {area:2255} nach {area:976} für {npc:9299}, {npc:7583} und Pestlezugg, dann weiter nach {area:541} und {zone:1451}.",
+	["Yugrek, the Horde flight master"] = "Yugrek, der Horde-Flugmeister",
 
 	-- Step 3: Gaeriyan
 	-- {item:11243} Videre Elixir · {area:976} Gadgetzan · {npc:9299} Gaeriyan
@@ -28,7 +28,7 @@ return {
 
 	-- Step 4: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
-	["{npc:9299} has already met you: drink the {item:11243} at the graveyard just east of {area:976} and find him, as a ghost, in the rocky crevice due north of it."] = "{npc:9299} hat dich schon getroffen: Trink {item:11243} auf dem Friedhof direkt östlich von {area:976} und finde ihn als Geist in der Felsspalte genau nördlich davon.",
+	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "{npc:9299} ist dir bereits begegnet. Er ist nur als Geist zu sehen, nachdem du {item:11243} getrunken hast, in der Felsspalte direkt nördlich des Friedhofs gleich östlich von {area:976}.",
 
 	-- Step 5: Sprinkle
 	-- {item:12928} Umi's Mechanical Yeti · {npc:7583} Sprinkle · {area:976} Gadgetzan · {npc:10977} Quixxil · {npc:10978} Legacki
@@ -45,7 +45,7 @@ return {
 
 	-- Step 9: Gaeriyan
 	-- {object:148504} A Conspicuous Gravestone · {area:976} Gadgetzan · {npc:8737} Linken
-	["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "",
+	["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Wieder belebt, geh zu {object:148504} auf dem Friedhof direkt östlich von {area:976} und benutze es: Es nimmt die Quest an. {npc:8737}s Schwert geht zurück an {npc:8737} in Un'Goro: Behalte es.",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} geht zurück zu {npc:8737} in Un'Goro: Behalte sie.",
 
@@ -61,16 +61,16 @@ return {
 
 	-- Step 12: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
-	["The flight lands at {area:541}: {npc:8737} stands by the cave a few steps from the flight master, {npc:9117} inside it."] = "",
+	-- was: ["The flight lands at {area:541}: {npc:8737} stands by the cave a few steps from the flight master, {npc:9117} inside it."] = "Der Flug landet in {area:541}: {npc:8737} steht ein paar Schritte vom Flugmeister entfernt bei der Höhle, {npc:9117} drinnen."
+	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "Der Flug landet in {area:541}: {npc:8737} steht ein paar Schritte vom Flugmeister entfernt bei der Höhle, {npc:9117} drinnen.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, unter der Erde",
 	-- {quest:3942} Linken's Memory · {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	-- was: ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the next guide's way through {zone:1448}."] = "Behalte {quest:3942}: {npc:9116} ist im Refugium ({area:2479}), auf dem Weg des nächsten Guides durch den {zone:1448}."
-	["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "",
+	["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "Behalte {quest:3942}: {npc:9116} ist am {area:2479}, auf dem Weg des letzten Guides durch {zone:1448}.",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
-	["Use {item:12928} on {npc:10977}"] = "",
+	["Use {item:12928} on {npc:10977}"] = "Benutze {item:12928} auf {npc:10977}",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
-	["Scare {npc:10977} with {item:12928}"] = "",
+	["Scare {npc:10977} with {item:12928}"] = "Erschrecke {npc:10977} mit {item:12928}",
 
 	-- Step 13: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus · {npc:13220} Layo Starstrike
@@ -82,12 +82,11 @@ return {
 
 	-- Step 16: Cenarion Hold
 	-- {area:3077} Valor's Rest · {npc:15189} Beetix Ficklespragg
-	-- was: ["Ride west to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Reite nach Westen zur ummauerten Festung mitten in der Wüste. {npc:15189} steht oben in seinem Gebäude: Geh drinnen hinauf, der Pfeil kann die Stockwerke nicht unterscheiden."
-	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "",
+	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Reite von {area:3077} nach Westen zur ummauerten Festung in der Mitte der Wüste. {npc:15189} steht oben in seinem Gebäude: geh drinnen hoch, der Pfeil kann die Stockwerke nicht unterscheiden.",
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
-	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "",
+	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Köche mit 285 {skill:185} oder mehr: {npc:15174}, der Wirt, bei dem du gerade deinen Ruhestein gebunden hast, will vom Sandwurm-Rezept des Twilight's Hammer hören; das Kochbuch liegt im Außenposten westlich des Hold, wohin dieser Führer später führt.",
 
 	-- Step 18: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
@@ -97,8 +96,7 @@ return {
 
 	-- Step 19: Twilight Base Camp
 	-- plural, as words: Dust Stormers = {npc:11744} Dust Stormer · Desert Rumblers = {npc:11746} Desert Rumbler · Whirling Invaders = {npc:14455} Whirling Invader
-	-- was: ["The glowing tablet fragments lie around the Twilight camp in the far north-west; the Dust Stormers and Desert Rumblers there drop them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "Die leuchtenden Tafelbruchstücke liegen um das Lager des Schattenhammers im äußersten Nordwesten; die Staubstürmer und Wüstenrumpler dort lassen sie auch fallen. Vorsicht: Die größten Wüstenrumpler und die Wirbelnden Eindringlinge sind Stufe 58: Zieh sie einzeln."
-	["The glowing tablet fragments lie on the ground around the Twilight camp in the far north-west: pick them up. The Dust Stormers and Desert Rumblers there may carry them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "",
+	["The glowing tablet fragments lie on the ground around the Twilight camp in the far north-west: pick them up. The Dust Stormers and Desert Rumblers there may carry them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "Die leuchtenden Tafelfragmente liegen auf dem Boden rings um das Dämmerungslager im äußersten Nordwesten: hebe sie auf. Die Staubstürmer und Wüstenbeben dort können sie ebenfalls tragen. Vorsicht: die größten Beben und die wirbelnden Eindringlinge sind 58: zieh sie einzeln.",
 
 	-- Step 20: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
@@ -109,9 +107,9 @@ return {
 	-- plural, as words: Hive'Ashi Ambushers = {npc:13301} Hive'Ashi Ambusher
 	["Back to Southwind and climb the tower. Stirring the hive at the top brings out Hive'Ashi Ambushers; one carries the {item:17346}."] = "Zurück zum Südwindposten und steig auf den Turm. Wenn du oben den Bau aufscheuchst, kommen Wegelagerer des Ashischwarms heraus; einer trägt {item:17346}.",
 	-- {quest:8308} Brann Bronzebeard's Lost Letter · {area:2742} Hive'Ashi
-	["{quest:8308}: now and then a {area:2742} silithid carries one; right-click it if it drops"] = "",
+	["{quest:8308}: now and then a {area:2742} silithid carries one; right-click it if it drops"] = "{quest:8308}: hin und wieder trägt ein Silithid aus {area:2742} eines bei; Rechtsklick, falls es fällt",
 	-- {npc:15170} Rutgar Glyphshaper
-	["for {npc:15170} at Bronzebeard's Encampment, later in this guide"] = "",
+	["for {npc:15170} at Bronzebeard's Encampment, later in this guide"] = "für {npc:15170} im Bronzebeard's Encampment, später in diesem Guide",
 
 	-- Step 23: Hermit Ortell
 	-- {area:3447} Ortell's Hideout
@@ -151,7 +149,7 @@ return {
 
 	-- Step 30: Sandy Cookbook
 	-- {object:180503} Sandy Cookbook · {npc:15174} Calandrath
-	["The {object:180503} lies in the outpost: read it and take its torn page back to {npc:15174}."] = "",
+	["The {object:180503} lies in the outpost, and its torn page goes back to {npc:15174}."] = "{object:180503} liegt im Außenposten, und die herausgerissene Seite geht zurück an {npc:15174}.",
 
 	-- Step 31: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg · {npc:15190} Noggle Ficklespragg
@@ -161,37 +159,36 @@ return {
 
 	-- Step 32: Calandrath
 	-- {npc:15174} Calandrath · {object:180503} Sandy Cookbook
-	["{npc:15174}, the innkeeper, takes the {object:180503}'s torn page."] = "",
+	["{npc:15174}, the innkeeper, takes the {object:180503}'s torn page."] = "{npc:15174}, der Wirt, nimmt die zerrissene Seite des {object:180503} entgegen.",
 
 	-- Step 33: Wanted: Deathclasp
 	-- {npc:15196} Deathclasp
-	["Wanted: {npc:15196}"] = "",
+	["Wanted: {npc:15196}"] = "Gesucht: {npc:15196}",
 	-- {npc:15196} Deathclasp · {npc:15190} Noggle Ficklespragg · {npc:15182} Vish Kozus
-	["{npc:15196}, Terror of the Sands, is a level 59 elite scorpid patrolling the mountains by {npc:15190}'s satchel, at your level: a group choice. The wanted poster stands in the middle of the Hold; {npc:15182} pays out."] = "",
+	["{npc:15196}, Terror of the Sands, is a level 59 elite scorpid patrolling the mountains by {npc:15190}'s satchel, at your level: a group choice. The wanted poster stands in the middle of the Hold; {npc:15182} pays out."] = "{npc:15196}, Terror of the Sands, ist ein Skorpid der Stufe 59, ein Elite, der bei {npc:15190}s Rucksack durch die Berge patrouilliert, auf deinem Level: eine Gruppenaufgabe. Das Kopfgeldbrett steht in der Mitte des Horts; {npc:15182} zahlt aus.",
 
 	-- Step 34: Hermit Ortell
 	-- {area:3447} Ortell's Hideout · {area:2738} Southwind Village
-	["Ride south-east to {area:3447}, in the mountains south of {area:2738}."] = "",
+	["Ride south-east to {area:3447}, in the mountains south of {area:2738}."] = "Reite nach Südosten zu {area:3447}, in den Bergen südlich von {area:2738}.",
 
 	-- Step 35: Noggle's Lost Satchel
 	-- {npc:15196} Deathclasp
-	-- was: ["The satchel lies in the mountains of the far south, past Bronzebeard's Encampment. Deathclasp, an elite scorpid, patrols near it: grab it while he is away."] = "Der Ranzen liegt in den Bergen im äußersten Süden, hinter Bronzebeards Lager. Totenstachel, ein Eliteskorpid, patrouilliert in der Nähe: Schnapp ihn dir, während er weg ist."
-	["The satchel lies in the mountains of the far south, past Bronzebeard's Encampment. {npc:15196}, an elite scorpid, patrols near it: grab it while he is away."] = "",
+	["The satchel lies in the mountains of the far south, past Bronzebeard's Encampment. {npc:15196}, an elite scorpid, patrols near it: grab it while he is away."] = "Der Ranzen liegt in den Bergen im äußersten Süden, hinter Bronzebeard's Encampment. {npc:15196}, ein Elite-Skorpid, patrouilliert in der Nähe: Schnapp ihn dir, während er weg ist.",
 
 	-- Step 36: Deathclasp
 	-- {npc:15196} Deathclasp
-	["With your group: {npc:15196} walks the mountains around the satchel. Pull him away from the other scorpids."] = "",
+	["With your group: {npc:15196} walks the mountains around the satchel. Pull him away from the other scorpids."] = "Mit deiner Gruppe: {npc:15196} läuft in den Bergen um den Rucksack herum. Zieh ihn von den anderen Skorpiden weg.",
 
 	-- Step 37: Dearest Natalia
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper
 	["{npc:15171} and {npc:15170} camp at Bronzebeard's Encampment, just north of the satchel's mountains. Question them: go through each one's whole conversation; there is no need to fight them."] = "{npc:15171} und {npc:15170} lagern im Lager von Bronzebeard, direkt nördlich der Berge der Tasche. Befrage sie: Geh jedes ganze Gespräch durch; du musst sie nicht bekämpfen.",
 	-- {npc:15170} Rutgar Glyphshaper
-	["{npc:15170}, if Brann's letter dropped for you"] = "",
+	["{npc:15170}, if Brann's letter dropped for you"] = "{npc:15170}, falls du Branns Brief erhalten hast",
 
 	-- Step 38: Twilight Base Camp
 	-- {npc:15306} Bor Wildmane · {area:2739} Twilight Base Camp · {area:3425} Cenarion Hold
 	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text · Twilight Avengers = {npc:11880} Twilight Avenger
-	["Collect twenty Encrypted Twilight Texts, ten for {npc:15306} and ten for Ortell. The {area:2739} holds only elementals: the texts drop from the Twilight's Hammer cultists of the Vanguard in the far south-west, the Post in the west and the Outpost west of {area:3425}. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "",
+	["Collect twenty Encrypted Twilight Texts, ten for {npc:15306} and ten for Ortell. The {area:2739} holds only elementals: the texts drop from the Twilight's Hammer cultists of the Vanguard in the far south-west, the Post in the west and the Outpost west of {area:3425}. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "Sammle zwanzig Verschlüsselte Texte der Twilight, zehn für {npc:15306} und zehn für Ortell. Der {area:2739} enthält nur Elementare: Die Texte fallen von den Kultisten der Twilight's Hammer der Vorhut im äußersten Südwesten, dem Posten im Westen und dem Außenposten westlich von {area:3425}. Nimm sie von den Rächern der Twilight und den Geolords; lass die Flammenhäscher und Steinrufer (59-60) aus.",
 	-- {npc:15306} Bor Wildmane
 	["ten for each quest: {npc:15306} takes his ten before Ortell"] = "zehn für jede Quest: {npc:15306} nimmt seine zehn vor Ortell",
 
@@ -208,7 +205,7 @@ return {
 
 	-- Step 41: Vish Kozus
 	-- {npc:15182} Vish Kozus · {npc:15196} Deathclasp
-	["{npc:15182}, Captain of the Guard, pays out for {npc:15196}'s pincer."] = "",
+	["{npc:15182}, Captain of the Guard, pays out for {npc:15196}'s pincer."] = "{npc:15182}, Hauptmann der Wache, zahlt für {npc:15196}s Schere.",
 
 	-- Step 43: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
@@ -216,16 +213,15 @@ return {
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
-	-- was: ["Through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "Durch den Pass und nach Osten entlang der nördlichen Klippen nach {area:541}. {npc:9997} steht neben dem Flugmeister."
-	["You missed this on the Un'Goro guide's loop: through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "",
+	["You missed this on the Un'Goro guide's loop: through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "Du hast das auf der Runde des Un'Goro-Guides verpasst: durch den Pass und nach Osten entlang der nördlichen Klippen nach {area:541}. {npc:9997} steht neben dem Flugmeister.",
 
 	-- Step 46: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
-	["You missed this on the Un'Goro guide's loop: {npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "",
+	["You missed this on the Un'Goro guide's loop: {npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "Das hast du beim Loop des Un'Goro-Guides verpasst: {npc:10302}, der Goblin, sitzt bei {area:543}, gleich östlich des Pylons.",
 
 	-- Step 47: Krakle's Thermometer
-	-- {area:537} Fire Plume Ridge · {npc:10541} Krakle's Thermometer · {npc:10302} Krakle
-	["Ride east to {area:537}, climb it and use {npc:10541} at the lava vent near the top, then ride back west to {npc:10302}."] = "Reite nach Osten zum Ort {area:537}, steig hinauf und benutze {npc:10541} am Lavaschlot nahe dem Gipfel; reite dann zurück nach Westen zu {npc:10302}.",
+	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
+	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "Der Lavaschlot liegt nahe dem Gipfel von {area:537}, östlich von {npc:10302}.",
 
 	-- Step 48: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
@@ -241,13 +237,13 @@ return {
 
 	-- Step 51: Torwa Pathfinder
 	-- {quest:4301} The Mighty U'cha · {area:541} Marshal's Refuge
-	["{quest:4301}: his north-east cave is on your way back here from {area:541}"] = "",
+	["{quest:4301}: his north-east cave is on your way back here from {area:541}"] = "{quest:4301}: seine nordöstliche Höhle liegt auf deinem Rückweg hierher von {area:541}",
 	-- {npc:9684} Lar'korwi
-	["Keep the bait for {npc:9684}'s lair, next (he is level 56)."] = "",
+	["Keep the bait for {npc:9684}'s lair, next (he is level 56)."] = "Behalte den Köder für {npc:9684}s Höhle, als Nächstes (er ist Stufe 56).",
 
 	-- Step 52: Lar'korwi
 	-- {item:11568} Torwa's Pouch · {npc:9684} Lar'korwi
-	["Open {item:11568}: it holds the meat and the pheromone mixture. {npc:9684}'s lair is the bone-strewn valley just south of the pylon: place the meat among the bones, then use the mixture on it to call {npc:9684}. He is level 56 and hits hard, so start at full health."] = "",
+	["{item:11568} holds the meat and the pheromone mixture. {npc:9684} is level 56 and hits hard."] = "In {item:11568} kommen das Fleisch und die Pheromonmischung. {npc:9684} ist Stufe 56 und trifft hart.",
 
 	-- Step 53: Ringo
 	-- {npc:9999} Ringo
@@ -257,20 +253,19 @@ return {
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Eskortiere {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
-	["Lead {npc:9999} north to {area:541}. When he faints, use {item:11804} on him to wake him."] = "Führ {npc:9999} nach Norden nach {area:541}. Wenn er ohnmächtig wird, benutze {item:11804} an ihm, um ihn zu wecken.",
+	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "{npc:9999} wird auf dem Weg nach {area:541} ohnmächtig, und {item:11804} weckt ihn wieder.",
 
 	-- Step 56: The Mighty U'cha
 	-- {area:541} Marshal's Refuge · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder
-	["From {area:541} ride east to the cave in the crater's north-east corner: {npc:9622} (55) sits at its back among his gorillas, well under you now. Then south down the crater's east side to {npc:9619}."] = "",
+	["From {area:541} ride east to the cave in the crater's north-east corner: {npc:9622} (55) sits at its back among his gorillas, well under you now. Then south down the crater's east side to {npc:9619}."] = "Von {area:541} aus reite nach Osten zur Höhle in der Nordostecke des Kraters: {npc:9622} (55) sitzt hinten in ihr unter seinen Gorillas, jetzt deutlich unter dir. Dann nach Süden die Ostseite des Kraters hinab zu {npc:9619}.",
 
 	-- Step 58: Tanaris
 	-- {npc:9619} Torwa Pathfinder · {area:541} Marshal's Refuge · {area:976} Gadgetzan
-	["{npc:9619}'s corner has no flight master: ride north to {area:541} and fly to {area:976}."] = "",
+	["{npc:9619}'s corner has no flight master: ride north to {area:541} and fly to {area:976}."] = "In {npc:9619}s Ecke gibt es keinen Flugmeister: Reite nach Norden nach {area:541} und fliege nach {area:976}.",
 
 	-- Step 59: Gadgetzan
 	-- {quest:2741} The Super Egg-O-Matic · {area:976} Gadgetzan
-	-- was: ["Fly to {area:976}. Still carrying {quest:2741}? The machine stands in the middle of town."] = "Flieg nach {area:976}. Hast du {quest:2741} noch dabei? Die Maschine steht mitten in der Stadt."
-	["Still carrying {quest:2741}? The machine stands in the middle of {area:976}."] = "",
+	["Still carrying {quest:2741}? The machine stands in the middle of {area:976}."] = "Hast du {quest:2741} noch dabei? Die Maschine steht mitten in {area:976}.",
 
 	-- Step 62: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
@@ -310,6 +305,7 @@ return {
 	-- ["Keep the bait: {npc:9684} is level 56, and the second loop passes his lair."] = "Behalte den Köder: {npc:9684} ist Stufe 56, und die zweite Runde führt an seinem Unterschlupf vorbei.",
 	-- ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the next guide's way through {zone:1448}."] = "Behalte {quest:3942}: {npc:9116} ist im Refugium ({area:2479}), auf dem Weg des nächsten Guides durch den {zone:1448}.",
 	-- ["Knights and magi work the {area:192}; the medics and hunters camp south of it. Set {npc:11615}'s termite barrel down in the middle of the lumber mill while you are there.\nCareful: a {npc:10996}, a level 58-59 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}: give it room."] = "Ritter und Magier arbeiten im {area:192}; die Sanitäter und Jäger lagern südlich davon. Stell dabei {npc:11615}s Termitenfass mitten im Sägewerk ab.\nVorsicht: Ein {npc:10996}, ein Elite der Stufe 58-59, kann am Holzfällerlager stehen, wie an vielen anderen Stellen der {zone:1422}: Halte Abstand.",
+	-- ["Lead {npc:9999} north to {area:541}. When he faints, use {item:11804} on him to wake him."] = "Führ {npc:9999} nach Norden nach {area:541}. Wenn er ohnmächtig wird, benutze {item:11804} an ihm, um ihn zu wecken.",
 	-- ["Level 57"] = "Stufe 57",
 	-- ["Level 58"] = "Stufe 58",
 	-- ["Level 59.14"] = "Stufe 59,14",
@@ -319,10 +315,12 @@ return {
 	-- ["Mark {npc:10904} with the {item:12815}"] = "Markiere {npc:10904} mit der {item:12815}",
 	-- ["Mark {npc:10905} with the {item:12815}"] = "Markiere {npc:10905} mit der {item:12815}",
 	-- ["North to the lumber camp; set the termite barrel down in the middle of the mill."] = "Nach Norden zum Holzlager Northridge; stell das Fass mit Pestland-Termiten mitten in der Mühle ab.",
+	-- ["Open {item:11568}: it holds the meat and the pheromone mixture. {npc:9684}'s lair is the bone-strewn valley just south of the pylon: place the meat among the bones, then use the mixture on it to call {npc:9684}. He is level 56 and hits hard, so start at full health."] = "Öffne {item:11568}: Er enthält das Fleisch und die Pheromonmischung. {npc:9684}s Höhle ist das knochenübersäte Tal direkt südlich des Pylons: Lege das Fleisch zwischen die Knochen und benutze die Mischung darauf, um {npc:9684} zu rufen. Er ist Stufe 56 und schlägt hart zu, beginne also mit voller Gesundheit.",
 	-- ["Pamela and the {area:2261}"] = "Pamela und {area:2261}",
 	-- ["Radley and Durgen"] = "Radley und Durgen",
 	-- ["Ride east across the plaguelands to the chapel."] = "Reite nach Osten durch die Pestländer zur Kapelle.",
 	-- ["Ride east along the road to the {area:152} on the border."] = "Reite die Straße entlang nach Osten zum {area:152} an der Grenze.",
+	-- ["Ride east to {area:537}, climb it and use {npc:10541} at the lava vent near the top, then ride back west to {npc:10302}."] = "Reite nach Osten zum Ort {area:537}, steig hinauf und benutze {npc:10541} am Lavaschlot nahe dem Gipfel; reite dann zurück nach Westen zu {npc:10302}.",
 	-- ["Ride east to {npc:1855}'s hut by the {area:2619} and hear him out."] = "Reite nach Osten zu {npc:1855}s Hütte am Fluss {area:2619} und hör ihn an.",
 	-- ["Ride north-east to {area:2276} by {area:2275}: the high elf Rangers, Pathstriders and Woodsmen guard it and the Registry lies inside. Careful: the Pathstriders are 57-58 but the Rangers reach 60: pull one at a time and take the Rangers last."] = "Reite nach Nordosten zu {area:2276} bei {area:2275}: Die hochelfischen Waldläufer, Pfadschreiter und Holzfäller bewachen es, und das Register liegt drinnen. Vorsicht: Die Pfadschreiter sind 57-58, aber die Waldläufer bis 60: Zieh sie einzeln und nimm die Waldläufer zuletzt.",
 	-- ["Ride north-east to {area:3447}."] = "Reite nach Nordosten zu {area:3447}.",
@@ -345,6 +343,7 @@ return {
 	-- ["Take the zeppelin from the tower outside {area:1637} to {zone:1420} and ride into the {zone:1458}. Lady Sylvanas holds the {object:36126}."] = "Nimm den Zeppelin vom Turm vor {area:1637} nach {zone:1420} und reite nach {zone:1458}. Fürstin Sylvanas hält das {object:36126}.",
 	-- ["The Dredge Crushers (57-58) of the south-east are two over you below 57. First top up to 57 on the Dredge Strikers (55-56) on the sands east of {area:3425}, where Sand Skitterers and Stonelash Scorpids (54-56) roam among them, away from the Silithid Darters of the northern sands. Or, with a group, run the {area:1583} dungeon (Lower) or the {quest:838} dungeon instead."] = "Die Baggerbrecher (57-58) im Südosten sind unter Stufe 57 zwei Stufen über dir. Steig zuerst bei den Baggerschlägern (55-56) im Sand östlich von {area:3425} auf 57 auf, wo zwischen ihnen Sandhuscher und Steinpanzerskorpide (54-56) umherstreifen, abseits der Silithid Darters im nördlichen Sand. Oder geh mit einer Gruppe stattdessen in den Dungeon {area:1583} (unterer Teil) oder den Dungeon {quest:838}.",
 	-- ["The Spirits of Southwind"] = "Die Geister von Southwind",
+	-- ["The flight lands at {area:541}: {npc:8737} stands by the cave a few steps from the flight master, {npc:9117} inside it."] = "Der Flug landet in {area:541}: {npc:8737} steht ein paar Schritte vom Flugmeister entfernt bei der Höhle, {npc:9117} drinnen.",
 	-- ["The glowing tablet fragments lie around the Twilight camp in the far north-west; the Dust Stormers and Desert Rumblers there drop them too."] = "Die leuchtenden Tafelbruchstücke liegen um das Lager der Twilight im äußersten Nordwesten; die Staubstürmer und Wüstenrumpler dort lassen sie auch fallen.",
 	-- ["The glowing tablet fragments lie around the Twilight camp in the far north-west; the Dust Stormers and Desert Rumblers there drop them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "Die leuchtenden Tafelbruchstücke liegen um das Lager des Schattenhammers im äußersten Nordwesten; die Staubstürmer und Wüstenrumpler dort lassen sie auch fallen. Vorsicht: Die größten Wüstenrumpler und die Wirbelnden Eindringlinge sind Stufe 58: Zieh sie einzeln.",
 	-- ["The lake for {quest:5845}"] = "Der See für {quest:5845}",
@@ -356,6 +355,7 @@ return {
 	-- ["The wooden sign beside {npc:9997}"] = "Das Holzschild neben {npc:9997}",
 	-- ["The {object:177675} is just behind the {area:2261}."] = "{object:177675} liegt gleich hinter {area:2261}.",
 	-- ["The {object:177675} is just south, behind the {area:2261}."] = "{object:177675} liegt gleich südlich, hinter {area:2261}.",
+	-- ["The {object:180503} lies in the outpost: read it and take its torn page back to {npc:15174}."] = "Das {object:180503} liegt im Außenposten: lies es und bringe die zerrissene Seite zurück zu {npc:15174}.",
 	-- ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:11897} is a level 60 elite: skip it if you are alone."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {npc:11897} ist ein Elite der Stufe 60: Überspring ihn, wenn du allein bist.",
 	-- ["Through the pass and east along the northern cliffs to {area:541}. {npc:8737} stands by the cave; {npc:9117} is inside it."] = "Durch den Pass und nach Osten entlang der nördlichen Klippen zu {area:541}. {npc:8737} steht bei der Höhle; {npc:9117} ist drinnen.",
 	-- ["Through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "Durch den Pass und nach Osten entlang der nördlichen Klippen nach {area:541}. {npc:9997} steht neben dem Flugmeister.",
@@ -392,6 +392,7 @@ return {
 	-- ["{npc:1855}'s next task, Of Lost Honor, is not on this route. Skip it."] = "{npc:1855}s nächste Aufgabe, Von verlorener Ehre, ist nicht auf dieser Route. Überspring sie.",
 	-- ["{npc:8565} walks around {area:2276}: look inside the circle on the map"] = "{npc:8565} läuft um {area:2276} herum: schau in den Kreis auf der Karte",
 	-- ["{npc:9117} is inside the cave."] = "{npc:9117} ist in der Höhle.",
+	-- ["{npc:9299} has already met you: drink the {item:11243} at the graveyard just east of {area:976} and find him, as a ghost, in the rocky crevice due north of it."] = "{npc:9299} hat dich schon getroffen: Trink {item:11243} auf dem Friedhof direkt östlich von {area:976} und finde ihn als Geist in der Felsspalte genau nördlich davon.",
 	-- ["{npc:9619} now asks for {npc:9622}'s pelt, back in the north-east cave: skip it."] = "{npc:9619} will jetzt das Fell von {npc:9622}, zurück in der nordöstlichen Höhle: Überspringe es.",
 	-- ["{npc:9684}'s lair is just south of the pylon. Use {npc:9619}'s bait there; {npc:9684} is level 56 and hits hard, so start at full health."] = "Der Unterschlupf von {npc:9684} liegt gleich südlich des Pylons. Benutze dort {npc:9619}s Köder; {npc:9684} ist Stufe 56 und schlägt hart zu, also fang mit voller Gesundheit an.",
 	-- ["{quest:105}'s shard lies at {npc:1852}'s feet, in the middle of Andorhal: he is a level 61 elite with elite Skeletal Warlords about him, a fight for a group."] = "Der Splitter für {quest:105} liegt zu Füßen von {npc:1852}, mitten in Andorhal: Er ist ein Elite der Stufe 61, umgeben von Skeletal Warlords (Elite), ein Kampf für eine Gruppe.",

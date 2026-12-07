@@ -40,7 +40,7 @@ return {
 	-- Step 5: The Path of the Righteous
 	-- {quest:8301} The Path of the Righteous · {area:3425} Cenarion Hold · {area:2743} Hive'Zora · {area:2744} Hive'Regal
 	-- plural, as words: Silithid Carapace Fragments = {item:20384} Silithid Carapace Fragment · Hive'Ashi Workers = {npc:11721} Hive'Ashi Worker
-	["{quest:8301} wants 200 Silithid Carapace Fragments. Every hive silithid drops one to three on most kills: the Hive'Ashi Workers, Stingers, Swarmers and Defenders north and north-west of {area:3425}, and those of {area:2743} in the west and {area:2744} in the south. Almost all of them are elites of level 57 to 60: one at a time solo, faster in a group."] = "{quest:8301} pide 200 fragmentos de caparazón silítido. Cada silítido de colmena suelta de uno a tres en la mayoría de las muertes: las obreras, aguijoneros, enjambradores y defensores de Colmen'Ashi al norte y noroeste de {area:3425}, y los de {area:2743} en el oeste y {area:2744} en el sur. Casi todos son élites de nivel 57 a 60: de a uno solo, más rápido en grupo.",
+	["{quest:8301} wants 200 Silithid Carapace Fragments. Every hive silithid drops one to three on most kills: the Hive'Ashi Workers, Stingers, Swarmers and Defenders north and north-west of {area:3425}, and those of {area:2743} in the west and {area:2744} in the south. Almost all of them are elites of level 57 to 60: one at a time solo, faster in a group."] = "{quest:8301} pide 200 trozos de caparazón de silítido. Cada silítido de colmena suelta de uno a tres en la mayoría de las muertes: las obreras, aguijoneros, enjambradores y defensores de Colmen'Ashi al norte y noroeste de {area:3425}, y los de {area:2743} en el oeste y {area:2744} en el sur. Casi todos son élites de nivel 57 a 60: de a uno solo, más rápido en grupo.",
 
 	-- Step 6: Hated to Neutral
 	["Hated to Neutral"] = "De Odiado a Neutral",
@@ -123,9 +123,10 @@ return {
 	-- Step 21: Draconic for Dummies, Volume II
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}, Volume II"] = "{quest:8597}, volumen II",
-	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity · {npc:11811} Narain Soothfancy
+	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity
 	-- plural, as words: Felguard Elites = {npc:8717} Felguard Elite · Doomguard Commanders = {npc:12396} Doomguard Commander
-	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} necesita los ocho capítulos de {quest:8597}, volumen II: de {npc:15552} en su casa de {area:2079} (un élite de nivel 63 con guardias, banda), los guardias viles de élite, comandantes de la Guardia Apocalíptica y señores del terror de {zone:1419}, las Hederine al sur de {area:2255} y un libro en {zone:1458}. {npc:11811} te da la encuadernación cuando aceptas.",
+	-- was: ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} necesita los ocho capítulos de {quest:8597}, volumen II: de {npc:15552} en su casa de {area:2079} (un élite de nivel 63 con guardias, banda), los guardias viles de élite, comandantes de la Guardia Apocalíptica y señores del terror de {zone:1419}, las Hederine al sur de {area:2255} y un libro en {zone:1458}. {npc:11811} te da la encuadernación cuando aceptas."
+	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "",
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}: Volume II"] = "{quest:8597}: volumen II",
 
@@ -249,7 +250,7 @@ return {
 	-- Step 40: Revered to Exalted
 	["Revered to Exalted"] = "De Reverenciado a Exaltado",
 	-- {npc:15727} C'Thun · {quest:8801} C'Thun's Legacy · {npc:15379} Caelestrasz
-	["Revered to Exalted is 21,000: 21 artifacts or 42 insignias, with {npc:15727}'s 2,500 a week. {npc:15727}'s eye starts {quest:8801} for {npc:15379} (200, and 200 Cenarion Circle). At Exalted Anachronos gives the last ring: The Protector of Kalimdor, The Qiraji Conqueror or The Grand Invoker."] = "De Reverenciado a Exaltado son 21.000: 21 artefactos o 42 insignias, con los 2.500 de {npc:15727} por semana. El ojo de {npc:15727} inicia {quest:8801} para {npc:15379} (200, y 200 con el Círculo Cenarion). En Exaltado, Anachronos da el último anillo: el Protector de Kalimdor, el Conquistador qiraji o el Gran Invocador.",
+	["Revered to Exalted is 21,000: 21 artifacts or 42 insignias, with {npc:15727}'s 2,500 a week. {npc:15727}'s eye starts {quest:8801} for {npc:15379} (200, and 200 Cenarion Circle). At Exalted Anachronos gives the last ring: The Protector of Kalimdor, The Qiraji Conqueror or The Grand Invoker."] = "De Reverenciado a Exaltado son 21.000: 21 artefactos o 42 insignias, con los 2.500 de {npc:15727} por semana. El ojo de {npc:15727} inicia {quest:8801} para {npc:15379} (200, y 200 con el Círculo Cenarion). En Exaltado, Anacronos da el último anillo: el Protector de Kalimdor, el Conquistador qiraji o el Gran Invocador.",
 
 	-- Step 41: The Exalted ring
 	["The Exalted ring"] = "El anillo de Exaltado",
@@ -259,5 +260,6 @@ return {
 	["{npc:15192}: the Exalted ring quest of your path"] = "{npc:15192}: la misión del anillo de Exaltado de tu senda",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} necesita los ocho capítulos de {quest:8597}, volumen II: de {npc:15552} en su casa de {area:2079} (un élite de nivel 63 con guardias, banda), los guardias viles de élite, comandantes de la Guardia Apocalíptica y señores del terror de {zone:1419}, las Hederine al sur de {area:2255} y un libro en {zone:1458}. {npc:11811} te da la encuadernación cuando aceptas.",
 	-- ["{quest:8735} wants a fragment from each of the four Dragons of Nightmare portals: elite dragonkin at the {zone:1440}, {zone:1444} and {zone:1425} portals (5% each) and the {npc:15625} in {zone:1431}. Raid content."] = "{quest:8735} pide un fragmento de cada uno de los cuatro portales de los Dragones de la Pesadilla: dragonantes élite en los portales de {zone:1440}, {zone:1444} y {zone:1425} (5% cada uno) y el {npc:15625} en {zone:1431}. Contenido de banda.",
 }

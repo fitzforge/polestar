@@ -19,11 +19,14 @@
 	<Script file="Engine.lua"/>
 	<Script file="API.lua"/>
 	<Script file="Materials.lua"/>
+	<Script file="KindCraft.lua"/>
 	<Script file="Gather.lua"/>
 	<Script file="GatherData.lua"/>
+	<Script file="NodeData.lua"/>
 	<Script file="RoutePlan.lua"/>
 	<Script file="ClassTrainers.lua"/>
 	<Script file="ClassQuestList.lua"/>
+	<Script file="RouteLevels.lua"/>
 	<Script file="ProfessionTrainers.lua"/>
 	<Script file="Closes.lua"/>
 	<Script file="Unlocks.lua"/>
@@ -32,4 +35,5 @@
 	<Script file="Pause.lua"/>
 	<Script file="Update.lua"/>
 	<Script file="Perf.lua"/>
+	<Script file="KindDungeon.lua"/>
 </Ui>

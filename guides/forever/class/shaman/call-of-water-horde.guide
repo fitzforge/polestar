@@ -25,6 +25,10 @@ why The Water Totem that lets you place water totems, and Healing Stream Totem w
 # the Corrupt Minor Manifestation of Water (level 22, Frost Shock and Frost
 # Nova, one spawn, 3 min 10 s respawn), the Ruins of Stardust island and the
 # Sepulcher shortcut.
+# Levels (#4710), as every class guide's: a step waits until its quest is at
+# most one level above you. Islen's letter and Brine's first errand open the
+# chain at 20, the Watering Hole (22) and the Spring Well (22) wait for 21,
+# and only the Ruins of Stardust and the brazier (both 23) for 22.
 # The four openers (1528 Searn Firewarder in Orgrimmar, 1529 Xanis Flameweaver
 # in Thunder Bluff, 2985 Swart in Razor Hill, 2986 Narm Skychaser in Bloodhoof
 # Village) exclude one another; the steps take the city trainers' and hand in
@@ -54,31 +58,31 @@ step Xanis Flameweaver
 step Islen Waterseer
   zone The Barrens
   tip Islen is not in Ratchet: take the small coast road south from Ratchet past the pirate camp and over a low hill; her fishing hut, with a shark strung up outside, stands by the water before the pirate ship. If you reach the ship you went too far.
-  level 22
+  level 20
   goto 65.8,43.8 "Islen Waterseer"
 
 step
   when onquest 1528
-  level 22
+  level 20
   turnin 1528                                 -- Islen Waterseer: Searn's letter
 
 step
   when onquest 1529
-  level 22
+  level 20
   turnin 1529                                 -- Islen Waterseer: Xanis' letter
 
 step
   when onquest 2985
-  level 22
+  level 20
   turnin 2985                                 -- Islen Waterseer: Swart's letter
 
 step
   when onquest 2986
-  level 22
+  level 20
   turnin 2986                                 -- Islen Waterseer: Narm's letter
 
 step Islen Waterseer
-  level 22
+  level 20
   accept 1530
 
 step Brine
@@ -89,7 +93,7 @@ step Brine
 
 step The Quilboar Watering Hole
   tip The muddy pond below Brine's hut. Step right into the puddle before you use the Empty Brown Waterskin (too far away and it refuses). Filling it calls a hostile Razormane Pathfinder (level 20): kill it, and watch for the quilboar hunter by the pond, who may start shooting afterwards.
-  level 22
+  level 21
   use 7766 quest 1535.1 @44.3,76.8            -- Empty Brown Waterskin, standing in the puddle
   collect 7769 quest 1535.1                   -- Filled Brown Waterskin
 
@@ -144,14 +148,15 @@ step The Brazier of Everfount
   collect 7812 quest 63.1                     -- Corrupt Manifestation's Bracers
 
 step The Minor Manifestation of Water
-  tip Click the Brazier of Everfount to place the bracers and the drops. A few seconds later the pure Minor Manifestation of Water rises on the stone in the middle of the pool: speak to it while the Sapta Sight lasts (drink again by the stone if it has worn off). It gives you the Shard of Water for Islen. Gone before you could speak to it? Back at Islen ask for Call of Water (a fresh Water Sapta for Tiev Mordune, who stands just west of the shrine): hand it to Tiev, stay close while he calls the spirit back, then speak to it.
+  tip The Brazier of Everfount takes the bracers and the drops. A few seconds later the pure Minor Manifestation of Water rises on the stone in the middle of the pool: seen only while the Sapta Sight lasts, and it gives the Shard of Water for Islen. If it is gone first, Islen's Call of Water gives a fresh Water Sapta for Tiev Mordune, just west of the shrine, who calls the spirit back.
   turnin 63                                   -- Brazier of Everfount
   accept 100
+  use 6637
   turnin 100                                  -- Minor Manifestation of Water
   accept 96
 
 step Islen Waterseer
   zone The Barrens
   tip Back to Islen south of Ratchet. Keep the Water Totem in your bags for good: every water totem needs it.
-  level 22
+  level 20
   turnin 96 reward 5177                       -- Islen Waterseer: Healing Stream Totem and your Water Totem

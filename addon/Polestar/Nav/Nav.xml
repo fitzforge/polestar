@@ -4,8 +4,10 @@
 	<Script file="MapCanvas.lua"/>
 	<Script file="Pins.lua"/>
 	<Script file="Regions.lua"/>
+	<Script file="Escort.lua"/>
 	<Script file="Arrow.lua"/>
 	<Script file="Layers.lua"/>
+	<Script file="Nodes.lua"/>
 	<Script file="Upcoming.lua"/>
 	<Script file="Bridges.lua"/>
 	<Script file="Transit.lua"/>
@@ -21,6 +23,7 @@
 	<Script file="Journey.lua"/>
 	<Script file="Nearby.lua"/>
 	<Script file="RuneStop.lua"/>
+	<Script file="LiminalScroll.lua"/>
 	<Script file="Prompts.lua"/>
 	<Script file="Alerts.lua"/>
 	<Script file="Handoff.lua"/>

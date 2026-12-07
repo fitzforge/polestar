@@ -55,7 +55,10 @@ local function createButton(i)
 	end
 	local b = CreateFrame("Button", nil, holder, "SecureActionButtonTemplate")
 	b:Hide()
-	b:RegisterForClicks("AnyUp", "AnyDown")
+	-- Left and right (the right one is the row's own action) and the middle one's
+	-- release (it opens the quest log, #3281); no other button: the game's ping key
+	-- can be a mouse button (#4252).
+	b:RegisterForClicks("LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown", "MiddleButtonUp")
 	b:SetAttribute("useOnKeyDown", false)
 	b:SetAttribute("type1", "macro")
 	b:SetScript("OnEnter", enter)
@@ -80,7 +83,10 @@ local function createButton(i)
 				ns.Print(message)
 			end
 		end
-		if mouse == "LeftButton" or (mouse == "RightButton" and self.psRight) then ownerScript(self, "OnClick", mouse) end
+		-- Rows handle right-click and middle-click. The NPC heading takes only left-click.
+		if mouse == "LeftButton" or (self.psRight and (mouse == "RightButton" or mouse == "MiddleButton")) then
+			ownerScript(self, "OnClick", mouse)
+		end
 		-- Navigation can change the step and reuse this overlay. Advance the
 		-- kind whose macro just ran, after the ordinary click has finished.
 		if ran then ns.QoL.Buttons.AdvanceMark(kind) end
