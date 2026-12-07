@@ -23977,6 +23977,28 @@
 				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
 			],
 			"issue": 3996
+		},
+		{
+			"id": "4712-sylessa-upstairs-accept",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "accept", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside James Halloran by the docks",
+			"note": "Sylessa stands on the upper floor of the building next to James Halloran, not outside beside him; the reporter and a player's walking tour up the stairs show her there (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
+		},
+		{
+			"id": "4712-sylessa-upstairs-turnin",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "turnin", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside him",
+			"note": "As the accept: Sylessa is on the upper floor of the building next to James Halloran (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
 		}
 	]
 }

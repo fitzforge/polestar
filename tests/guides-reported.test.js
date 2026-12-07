@@ -20678,3 +20678,12 @@ for (const [guide, quest] of [['forever/horde/50-60/02-felwood.guide', 8470], ['
 		assert.ok(when.some((p) => p.k === 'rep' && !p.neg), 'only at Neutral with the Timbermaw');
 	});
 }
+
+// #4712 (rhldr): Sylessa Duskwhisper, who gives and takes Bloom of the Heavens (98208), is upstairs in the building
+// beside James Halloran by Menethil's docks; the notes put her outside beside him.
+test('#4712: forever/alliance/06-wetlands.guide: Sylessa Duskwhisper is upstairs in the building beside James Halloran', { skip }, () => {
+	const g = compiled('forever/alliance/06-wetlands.guide');
+	const notes = g.steps.flatMap((s) => s.goals.filter((x) => x.quest === 98208 && (x.t === 'accept' || x.t === 'turnin')).map((x) => x.note || ''));
+	assert.equal(notes.length, 2, 'her accept and hand-in');
+	for (const n of notes) assert.match(n, /upstairs in the building beside/, n);
+});
