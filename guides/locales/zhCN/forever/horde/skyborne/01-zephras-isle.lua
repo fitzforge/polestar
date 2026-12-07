@@ -454,7 +454,6 @@ return {
 
 	-- Step 102: Valanaar
 	-- {npc:251968} Ayessa Dawnsinger · {area:16638} Valanaar · {zone:1412} Mulgore · {npc:259119} Alaana Stormwalker
-	-- was: ["{npc:251968} sends you on to Kalimdor. Once you have trained, board the skycutter at the dock on {area:16638}'s south-west edge: it flies to northern {zone:1412}, where {npc:259119} waits."] = "{npc:251968} 会让你继续前往卡利姆多。学好技能后，到 {area:16638} 西南边缘的码头登上空艇：它会飞往 {zone:1412} 北部，{npc:259119} 在那里等候。"
 	["{npc:251968} sends you on to Kalimdor. The skycutter at the dock on {area:16638}'s south-west edge flies to northern {zone:1412}, where {npc:259119} waits."] = "{npc:251968} 会派你前往卡利姆多。从 {area:16638} 西南边缘的码头乘空艇飞往 {zone:1412} 北部，{npc:259119} 在那里等你。",
 
 	-- Step 104: Leave Zephras Isle to Mulgore
@@ -527,7 +526,6 @@ return {
 	-- {zone:1454} Orgrimmar
 	["To {zone:1454}"] = "前往{zone:1454}",
 	-- {zone:1454} Orgrimmar · {quest:95350} Welcome to Azeroth · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
-	-- was: ["From {npc:3293}'s camp, go on to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454}: Thrall takes {quest:95350}, and the zeppelin leaves for {zone:1420} and {zone:1421}."] = "从{npc:3293}的营地继续走几百码，到{zone:1454}正门。下一段路线从{zone:1454}开始：把{quest:95350}交给萨尔，再乘飞艇前往{zone:1420}和{zone:1421}。"
 	["Back north up the road to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454}: Thrall takes {quest:95350}, and the zeppelin leaves for {zone:1420} and {zone:1421}."] = "沿路向北返回 {zone:1454} 正门，只有几百码。下一篇指南从 {zone:1454} 开始，把 {quest:95350} 交给萨尔，再搭飞艇前往 {zone:1420} 和 {zone:1421}。",
 	-- {zone:1454} Orgrimmar · {object:172982} Valley of Strength
 	["{zone:1454}'s {object:172982}"] = "{zone:1454}的{object:172982}",
