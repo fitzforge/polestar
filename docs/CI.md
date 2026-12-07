@@ -14,7 +14,9 @@ What a pull request starts depends on what it changes. `Tests` (`ci.yml`),
 checks `next` requires, report on every pull request; the other workflows
 start only on their paths. A newer push to a pull request cancels the runs
 of the older one (`tests/ci-lane.test.js` holds every pull request workflow
-to it); a newer push to `next` cancels `ci.yml`'s and `forge.yml`'s older
+to it). A draft runs the cheap checks alone: `Tests` takes the
+docs lane and `Format, lints, tests` checks the Rust format; both report, and
+marking it ready for review starts everything on its changes' lanes; a newer push to `next` cancels `ci.yml`'s and `forge.yml`'s older
 runs too, so a batch of merges is tested on its last commit at once rather
 than after its first commit's whole run. Pushes to `main` run to the end. None of them runs on the maintainers' machine: a pull request never
 waits on it. `Base branch` also fails a commit made as the maintainers'
