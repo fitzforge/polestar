@@ -82,7 +82,7 @@ return {
 
 	-- Step 14: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
-	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "",
+	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "Nur der {item:6635} zeigt den {npc:5891}, auf der Mesa östlich des Lagers.",
 	-- {npc:5888} Seer Ravenfeather · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:5888}: {npc:5873} and your {item:5175}"] = "{npc:5888}: {npc:5873} und dein {item:5175}",
 
@@ -255,7 +255,7 @@ return {
 	-- Step 50: Dwarven Digging
 	-- {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["The dwarves of the {area:404} carry the Prospector's Picks."] = "",
+	["The dwarves of the {area:404} carry the Prospector's Picks."] = "Die Zwerge von {area:404} tragen die Spitzhacken der Prospektoren.",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703}, an der Schmiede der Ausgrabungsstätte",
 
