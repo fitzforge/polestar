@@ -899,6 +899,7 @@ fn travel_button_stands_past_the_arrow_s_text_follows_it_as_it_grows_and_stands_
 		emit({ one = one[2], two = two, above = { state().shown, pastText() } })
 	"#
 	));
+	let out = &out[0];
 	assert_eq!(out["one"], json!([0, 8]), "8 units under the text");
 	assert_eq!(out["two"], json!([true, [0, 8]]), "the text grew: still 8 units under it");
 	assert_eq!(out["above"], json!([true, [0, 8]]), "the text over the dial: 8 units over it");
@@ -939,7 +940,7 @@ fn travel_button_says_hearth_a_teleport_s_name_or_use_the_item_with_its_key_or_g
 		usable[18960] = true
 		setRoute({ tele(18960), WALK })
 		local moonglade = face()
-		C_Item.GetItemNameByID = function(id) if id == 17690 then return "Frostwolf Insignia Rank 1" end end
+		Polestar.Compat.GetItemName = function(id) if id == 17690 then return "Frostwolf Insignia Rank 1" end end
 		nav.items[17690] = 1
 		setRoute({ { kind = "teleport", item = 17690, label = "Use the Frostwolf insignia", to = { c = 0, wx = 0, wy = 0 } }, WALK })
 		local item = face()
@@ -948,6 +949,7 @@ fn travel_button_says_hearth_a_teleport_s_name_or_use_the_item_with_its_key_or_g
 		emit({ hearth = hearth, moonglade = moonglade, item = item, pad = face(), chipKeys = chipKeys or false })
 	"#
 	));
+	let out = &out[0];
 	assert_eq!(out["hearth"], json!({ "label": "Hearth", "live": true, "key": "H", "chip": false }));
 	assert_eq!(out["moonglade"]["label"], "Teleport: Moonglade");
 	assert_eq!(out["item"]["label"], "Use Frostwolf Insignia Rank 1");
@@ -986,6 +988,7 @@ fn travel_button_greys_and_counts_down_on_a_cooldown_while_the_arrow_keeps_the_l
 		emit({ cooling = cooling, ready = { face(), dialState() } })
 	"#
 	));
+	let out = &out[0];
 	let cooling = &out["cooling"];
 	assert_eq!(cooling[0]["label"], "Hearthstone ready in 4:12", "{cooling}");
 	assert_eq!(cooling[0]["live"], false, "greyed while it waits: {cooling}");
@@ -1007,7 +1010,7 @@ fn travel_button_in_a_fight_stays_as_it_was_greyed_while_it_cant_act_and_changes
 		"{CASTS}{FACE}{}",
 		r#"
 		local fighting = false
-		C_Item.IsUsableItem = function(id) return not (id == 6948 and fighting) end
+		IsUsableItem = function(id) return not (id == 6948 and fighting) end
 		nav.items[6948] = 1
 		learn(18960)
 		usable[18960] = true
@@ -1023,6 +1026,7 @@ fn travel_button_in_a_fight_stays_as_it_was_greyed_while_it_cant_act_and_changes
 		emit({ before = before, fight = hearthInFight, changed = changed, after = { state(), face() } })
 	"#
 	));
+	let out = &out[0];
 	let hearth = json!({ "exists": true, "shown": true, "type1": "item", "item": "item:6948", "spell": false });
 	assert_eq!(out["before"][0], hearth);
 	assert_eq!(out["before"][1]["live"], true);
