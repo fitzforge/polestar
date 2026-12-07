@@ -2028,6 +2028,7 @@ function Buttons.AccountTargetNames(view, raw)
 	wipe(nameVerb)
 	wipe(nameNpc)
 	wipe(nameSpecial)
+	wipe(TL.nameSide)
 	wipe(nameSeen)
 	goalCount = 0
 	if not view then view, raw = QoL.CurrentStep() end
@@ -2058,7 +2059,7 @@ function Buttons.AccountTargetNames(view, raw)
 		end
 	end
 	arrowFirst(1)
-	interleave(1, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	interleave(1, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen)
 	local first = goalCount + 1
 	for g = own + 1, #goals do
 		local gv, rg = goals[g], raws and raws[g] or goals[g]
@@ -2071,7 +2072,7 @@ function Buttons.AccountTargetNames(view, raw)
 		end
 	end
 	arrowFirst(first)
-	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen)
 	first = goalCount + 1
 	if E and E.GetWhileHereList and E.AlongGoal then
 		for _, gv in ipairs(E.GetWhileHereList()) do
@@ -2086,7 +2087,7 @@ function Buttons.AccountTargetNames(view, raw)
 		end
 	end
 	arrowFirst(first)
-	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen)
 	return names
 end
 
