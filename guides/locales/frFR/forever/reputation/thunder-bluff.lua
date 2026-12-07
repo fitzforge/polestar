@@ -166,6 +166,8 @@ return {
 	["{npc:10807}, elite"] = "{npc:10807}, élite",
 	-- {item:12733} Sacred Frostsaber Meat
 	["{item:12733}, from the frostsabers"] = "{item:12733}, sur les sabres-de-givre",
+	-- {object:103819} Stone of Shy-Rotam (no name in this language: may be words) · {quest:5056} Shy-Rotam
+	["At the {object:103819}: summons {quest:5056}"] = "",
 
 	-- Step 29: Bloodvenom Post: Trull Failbane
 	-- {npc:10306} Trull Failbane · {area:1997} Bloodvenom Post · {zone:1452} Winterspring

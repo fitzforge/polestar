@@ -87,6 +87,36 @@ test("the part lane runs the Node tests its changes can break: a guide's the gui
 	assert.ok(!lane(['data/x.json'], { select: reads('tests/other.test.js'), exists: () => false }).tests.includes('tests/other.test.js'));
 });
 
+// forge-addontest's own tests (crates/forge-addontest/tests/): forge does not build them (the forge cache key leaves
+// them out), so a change to them alone takes the part lane and runs the Node tests that read them. Any other Rust beside
+// them (the crate's source or manifest, another crate, the lock file, the compiler's fixtures) is the full lane.
+test("the addon's Rust tests alone take the part lane with the Node tests that read them; any other Rust beside them the full lane", () => {
+	for (const [files, areas] of [
+		[['rust/crates/forge-addontest/tests/addontest/qol.rs'], ['addontest']],
+		[['rust/crates/forge-addontest/tests/addontest/main.rs', 'rust/crates/forge-addontest/tests/scenes/fights.rs'], ['addontest']],
+		[['rust/crates/forge-addontest/tests/addontest/qol.rs', 'addon/Polestar/QoL/Buttons.lua', 'changes/x.md'], ['addontest', 'changes', 'lua']],
+	]) {
+		const r = lane(files);
+		assert.equal(r.lane, 'part', `${files.join(', ')}: ${r.reasons.join('; ')}`);
+		assert.deepEqual(r.areas, areas, files.join(', '));
+	}
+	const own = lane(['rust/crates/forge-addontest/tests/addontest/qol.rs']);
+	for (const t of [...DOCS_TESTS, 'tests/profile-budget.test.js']) assert.ok(own.tests.includes(t), `runs ${t}: ${own.tests.join(' ')}`);
+	for (const files of [
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-addontest/src/run.rs'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-addontest/Cargo.toml'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/Cargo.lock'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge/src/main.rs'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'tests/fixtures/dsl/x.guide'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'tests/helpers/cli.js'],
+		['rust/crates/forge-addontest/testsuite.rs'],
+		['rust/crates/forge/tests/i18n_cli.rs'],
+	]) {
+		const r = lane(files);
+		assert.equal(r.lane, 'full', `${files.join(', ')}: ${r.reasons.join('; ')}`);
+	}
+});
+
 test('a document the full lane reads leaves the docs lane: a Node test reads it, or ci.yml checks it', () => {
 	const cheatsheet = lane(['docs/GUIDE_CHEATSHEET.md']);
 	assert.equal(cheatsheet.lane, 'part');
@@ -189,6 +219,39 @@ test("forge.yml's lane: Rust runs everything, the rest of its paths the Lua test
 	}
 });
 
+// The tests lane: a change whose Rust is only addontest's own tests (crates/forge-addontest/tests/) needs those tests'
+// format and Clippy and the addon's Lua tests, not the Rust suites, MSRV and wasm32. Any other Rust path beside them
+// (the crate's source or manifest, another crate, the lock file, a document the Rust tests read) is the full lane.
+test("forge.yml's tests lane: only addontest's own tests among the Rust, anything else Rust beside them runs everything", () => {
+	for (const files of [
+		['rust/crates/forge-addontest/tests/addontest/qol.rs'],
+		['rust/crates/forge-addontest/tests/addontest/main.rs', 'rust/crates/forge-addontest/tests/addontest/new-test.rs', 'addon/Polestar/QoL/Buttons.lua', 'changes/x.md'],
+		['rust/crates/forge-addontest/tests/scenes/fights.rs', 'guides/forever/horde/02-the-barrens.guide', 'tests/lua/stub.lua'],
+	]) {
+		const r = forgeLane(files);
+		assert.equal(r.forge, 'tests', `${files.join(', ')}: ${r.reasons.join('; ')}`);
+	}
+	for (const files of [
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-addontest/src/run.rs'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-addontest/Cargo.toml'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/Cargo.lock'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'rust/crates/forge-guide/src/emit.rs'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', 'docs/forge/routes.md'],
+		['rust/crates/forge-addontest/tests/addontest/qol.rs', '.github/workflows/forge.yml'],
+		['rust/crates/forge-addontest/testsuite.rs'],
+		['rust/crates/forge/tests/i18n_cli.rs'],
+	]) {
+		const r = forgeLane(files);
+		assert.equal(r.forge, 'run', `${files.join(', ')}: ${r.reasons.join('; ')}`);
+	}
+	const text = workflow('forge.yml');
+	const bin = /^ {2}addontest-bin:\n((?: {4}.*\n|\s*\n)*)/m.exec(text)[1];
+	assert.match(bin, /^ {6}- name: Format and Clippy \(the addon tests\)\n {8}if: needs\.lane\.outputs\.forge == 'tests'\n {8}run: \|\n {10}cargo fmt -p forge-addontest --check\n {10}cargo clippy -p forge-addontest --all-targets --profile quick --locked -- -D warnings\n/m, 'the tests lane lints the addon tests');
+	const check = /^ {2}check:\n((?: {4}.*\n|\s*\n)*)/m.exec(text)[1];
+	assert.match(check, /^ {12}tests\)\n {14}need "Addon tests build[^"]*" "\$BIN"\n {14}need "Addon tests" "\$ADDON"\n/m, 'the check waits for the addon tests build (with the lint) and the addon tests');
+	for (const name of ['rust', 'msrv', 'wasm']) assert.match(new RegExp(`^ {2}${name}:\\n((?: {4}.*\\n|\\s*\\n)*)`, 'm').exec(text)[1], /^ {4}if: needs\.lane\.outputs\.forge == 'run'$/m, `${name}: the run lane only`);
+});
+
 test("forge.yml's Format, lints, tests: reports on every pull request, the base's lane decides, each job runs in its lane", () => {
 	const text = workflow('forge.yml');
 	assert.match(text, /^ {2}pull_request:\s*$/m, 'every pull request starts forge.yml');
@@ -202,7 +265,7 @@ test("forge.yml's Format, lints, tests: reports on every pull request, the base'
 	for (const name of ['rust', 'addontest']) assert.match(check, new RegExp(`needs\\.${name}\\.result`), `the check reads ${name}'s result`);
 	assert.equal(jobSteps(text, 'check').length, 1, 'the check checks out and runs nothing');
 	for (const name of ['rust', 'msrv', 'wasm']) assert.match(job(name), /^ {4}if: needs\.lane\.outputs\.forge == 'run'$/m, `${name} runs in the run lane only`);
-	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon'$/m);
+	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon' \|\| needs\.lane\.outputs\.forge == 'tests'$/m);
 	assert.match(job('addontest'), /^ {4}needs: \[lane, addontest-bin\]$/m);
 	assert.match(job('rust'), /--exclude forge-addontest/, 'the Rust suites leave the Lua tests to the addontest jobs');
 });
@@ -260,9 +323,26 @@ test('every pull request workflow cancels its run for the same pull request when
 		const group = /^concurrency:\n {2}group: (.*)\n {2}cancel-in-progress: (.*)$/m.exec(text);
 		assert.ok(group, `${f}: a workflow-level concurrency group with cancel-in-progress`);
 		assert.match(group[1], /github\.ref|pull_request\.number/, `${f}: one group per pull request`);
-		assert.ok(["true", "${{ github.event_name == 'pull_request' }}"].includes(group[2]), `${f}: cancel-in-progress for pull requests (${group[2]})`);
+		assert.ok(["true", "${{ github.event_name == 'pull_request' }}", "${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/next' }}"].includes(group[2]), `${f}: cancel-in-progress for pull requests (${group[2]})`);
 	}
 	assert.ok(seen.includes('ci.yml') && seen.includes('forge.yml') && seen.includes('pr-base.yml'), seen.join(', '));
+});
+
+// The runs the merge train waits on (CI's Tests, Forge's jobs) for next's newest commit: a newer push to next cancels
+// the older run, so the last commit of a batch starts at once instead of after its first merge's whole run. Pushes to
+// main still run to the end.
+test("a newer push to next cancels CI's and Forge's older run; main's run to the end", () => {
+	for (const f of ['ci.yml', 'forge.yml']) {
+		const [, group, cancel] = /^concurrency:\n {2}group: (.*)\n {2}cancel-in-progress: (.*)$/m.exec(workflow(f));
+		assert.match(group, /\$\{\{ github\.ref \}\}/, `${f}: one group per branch`);
+		const expr = /^\$\{\{ (.*) \}\}$/.exec(cancel)[1];
+		const cancels = (event_name, ref) => expr.split(' || ').some((term) => (term === "github.event_name == 'pull_request'" && event_name === 'pull_request') || (term === "github.ref == 'refs/heads/next'" && ref === 'refs/heads/next'));
+		assert.ok(expr.split(' || ').every((term) => ["github.event_name == 'pull_request'", "github.ref == 'refs/heads/next'"].includes(term)), `${f}: ${expr}`);
+		assert.equal(cancels('push', 'refs/heads/next'), true, `${f}: next`);
+		assert.equal(cancels('pull_request', 'refs/pull/1/merge'), true, `${f}: a pull request`);
+		assert.equal(cancels('push', 'refs/heads/main'), false, `${f}: main`);
+		assert.equal(cancels('push', 'refs/tags/forge-v1.0.0'), false, `${f}: a tag`);
+	}
 });
 
 // The checks next requires (docs/RELEASING.md, "Branch rules"), by the workflow that reports each for a merge group.
@@ -285,22 +365,92 @@ test('every check next requires reports for a merge group, from a workflow that 
 	const mq = workflow('merge-queue.yml');
 	assert.match(mq, /^on:\n {2}merge_group:\n\n/m, 'merge-queue.yml starts on merge groups only');
 	assert.doesNotMatch(mq, /actions\/checkout|uses:/, 'merge-queue.yml runs no code from the repository');
-	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push'$/m, 'the release builds run on pushes only, not for merge groups');
+	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push' && github\.ref != 'refs\/heads\/next'$/m, 'the release builds run on pushes to main and tags only: not for merge groups, nor on next, where each merge waited hours for a macOS runner');
+});
+
+// A guide edited without `forge i18n guides sync` leaves stale translations; on the public data a text can read
+// differently on both sides, so Tests cannot tell, and only the post-merge gates' release data did (#5065). Release
+// data (the self-hosted runner) now starts on a guide or texts change too and, when no data changed, runs the guide
+// texts check alone, failing on any error: its plan step, run here on a change list.
+test('Release data starts on guide and texts changes and runs only the guide texts check when no data changed', () => {
+	const text = workflow('ci-release-data.yml');
+	const paths = /^ {2}pull_request:\n(?: {4}.*\n)*? {4}paths:\n((?: {6}- .*\n)+)/m.exec(text)[1].split('\n').filter(Boolean).map((l) => JSON.parse(l.replace(/^ {6}- /, '')));
+	for (const p of ['data/**', 'forever-db/**', 'guides/**', 'experimental/**', 'addon/Polestar_*/Texts.lua']) assert.ok(paths.includes(p), `${p}: ${paths}`);
+	const plan = /^ {6}- name: What to run\n(?: {8}.*\n)*? {8}run: \|\n((?: {10}.*\n)+)/m.exec(text)[1].replace(/^ {10}/gm, '');
+	const tmp = tmpdir('release-data-plan-');
+	const run = (changed, env) => {
+		const out = path.join(tmp, 'out.txt');
+		fs.writeFileSync(out, '');
+		fs.writeFileSync(path.join(tmp, 'changed.txt'), changed.join('\n') + '\n');
+		const r = spawnSync('bash', ['-e', '-c', plan], { cwd: ROOT, env: { ...process.env, RUNNER_TEMP: tmp, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: path.join(tmp, 'summary.md'), ...env }, encoding: 'utf8' });
+		assert.equal(r.status, 0, r.stdout + r.stderr);
+		return Object.fromEntries(fs.readFileSync(out, 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)));
+	};
+	const guide = run(['guides/forever/class/rogue/poisons-alliance.guide', 'changes/x.md'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported.test.js', LOCALES: 'all' });
+	assert.deepEqual(guide, { data: 'no', files: '', run: 'yes' }, 'a guide alone: the texts check, no tests');
+	assert.deepEqual(run(['guides/locales/deDE/forever/horde/02-the-barrens.lua'], { EVENT: 'pull_request', LANE: 'part', TESTS: '', LOCALES: 'deDE' }), { data: 'no', files: '', run: 'yes' });
+	const data = run(['forever-db/corrections/quests.json', 'guides/forever/horde/02-the-barrens.guide'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported.test.js', LOCALES: 'all' });
+	assert.equal(data.data, 'yes');
+	assert.equal(data.run, 'yes');
+	assert.equal(run(['guides/x.guide'], { EVENT: 'push', LANE: 'full', TESTS: '', LOCALES: 'all' }).data, 'yes', 'a push runs everything');
+	assert.match(text, /- name: Guide texts\n(?: {8}.*\n)*? {8}run: tools\/ci-guide-texts\.sh "" "\$LOCALES"\n/, 'the texts check fails on any error, as the post-merge gates');
+	assert.match(text, /- name: Route integrity\n {8}id: route\n {8}if: .*steps\.plan\.outputs\.data == 'yes'/, 'the route gate runs for data changes, as before');
 });
 
 // The forge and addon test binary caches are keyed by git's ids of the rust/ tree and the client stub's
 // simulate.lua, read from the checked-out commit: instant, where hashFiles('rust/**') read every file and timed
 // out at 120 s on a busy self-hosted runner. Every workflow computes them alike, so one run's cache serves the others.
+// forge's key leaves out forge-addontest's own tests, which forge does not build: a pull request that changes only
+// them takes next's forge (the part lane, above); the addon test binaries embed them, so theirs is the whole tree.
+const FORGE_RUST = "rust=$(git ls-tree -r --full-tree HEAD rust | grep -vF rust/crates/forge-addontest/tests/ | git hash-object --stdin)";
 test('the forge and addon test binary cache keys are git object ids of rust/ and the stub, alike in every workflow', () => {
-	const want = (prefix) => `run: |\n${' '.repeat(10)}rust=$(git rev-parse HEAD:rust)\n${' '.repeat(10)}stub=$(git rev-parse HEAD:tests/lua/simulate.lua)\n${' '.repeat(10)}echo "key=${prefix}-$rust-$stub" >> "$GITHUB_OUTPUT"\n`;
+	const want = (prefix, rust) => `run: |\n${' '.repeat(10)}${rust}\n${' '.repeat(10)}stub=$(git rev-parse HEAD:tests/lua/simulate.lua)\n${' '.repeat(10)}echo "key=${prefix}-$rust-$stub" >> "$GITHUB_OUTPUT"\n`;
 	const seen = [];
 	for (const f of fs.readdirSync(WORKFLOWS).filter((n) => /\.ya?ml$/.test(n))) {
 		const text = workflow(f);
 		assert.doesNotMatch(text, /hashFiles\('rust\/\*\*'/, `${f}: no hashFiles walk over rust/`);
 		for (const m of text.matchAll(/key=(forge-quick|addontest-bin)-(\$\{\{ runner\.os \}\}|Linux)-/g)) {
-			assert.ok(text.includes(want(`${m[1]}-${m[2]}`)), `${f}: the ${m[1]} key from git's ids`);
+			const rust = m[1] === 'forge-quick' ? FORGE_RUST : 'rust=$(git rev-parse HEAD:rust)';
+			assert.ok(text.includes(want(`${m[1]}-${m[2]}`, rust)), `${f}: the ${m[1]} key from git's ids`);
 			seen.push(`${f} ${m[1]}`);
 		}
 	}
-	for (const f of ['ci.yml forge-quick', 'ci-data.yml forge-quick', 'next-gates.yml forge-quick', 'forge.yml addontest-bin', 'next-gates.yml addontest-bin']) assert.ok(seen.includes(f), `${f}: ${seen}`);
+	for (const f of ['ci.yml forge-quick', 'ci-data.yml forge-quick', 'ci-release-data.yml forge-quick', 'next-gates.yml forge-quick', 'route-health.yml forge-quick', 'forge.yml addontest-bin', 'next-gates.yml addontest-bin']) assert.ok(seen.includes(f), `${f}: ${seen}`);
+	assert.equal(areaOf('rust/crates/forge-addontest/tests/addontest/x.rs'), 'addontest', 'the folder the key leaves out is the part lane\'s');
+});
+
+// The forge key changes with any file of rust/ but forge-addontest's own tests, and with nothing under those.
+test("forge's cache key: every rust/ file but forge-addontest's own tests, from any folder", () => {
+	const dir = tmpdir('ci-lane-key-');
+	const git = (...args) => {
+		const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], { cwd: dir, encoding: 'utf8' });
+		assert.equal(r.status, 0, r.stderr);
+		return r.stdout;
+	};
+	const put = (rel, text) => {
+		fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+		fs.writeFileSync(path.join(dir, rel), text);
+		git('add', '-A');
+		git('commit', '-qm', rel);
+	};
+	const key = (cwd = dir) => {
+		const r = spawnSync('bash', ['-eo', 'pipefail', '-c', `${FORGE_RUST}; echo "$rust"`], { cwd, encoding: 'utf8' });
+		assert.equal(r.status, 0, r.stderr);
+		return r.stdout.trim();
+	};
+	git('init', '-q');
+	put('rust/crates/forge/src/main.rs', 'a');
+	put('rust/crates/forge-addontest/src/lib.rs', 'a');
+	put('rust/crates/forge-addontest/tests/addontest/qol.rs', 'a');
+	const base = key();
+	assert.match(base, /^[0-9a-f]{40}$/);
+	assert.equal(key(path.join(dir, 'rust')), base, 'the same from rust/, the working directory of the build steps');
+	put('rust/crates/forge-addontest/tests/addontest/qol.rs', 'b');
+	put('rust/crates/forge-addontest/tests/scenes/new.rs', 'a');
+	assert.equal(key(), base, 'the addon tests do not change it');
+	for (const rel of ['rust/crates/forge-addontest/src/lib.rs', 'rust/crates/forge-addontest/Cargo.toml', 'rust/Cargo.lock', 'rust/crates/forge/src/main.rs', 'rust/crates/forge-addontest/testsuite.rs']) {
+		const before = key();
+		put(rel, `changed ${rel}`);
+		assert.notEqual(key(), before, `${rel} changes it`);
+	}
 });
