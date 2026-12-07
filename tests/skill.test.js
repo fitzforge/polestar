@@ -197,7 +197,8 @@ test("the Goals table's last column lists exactly the modifiers each verb takes"
 		// Beyond the common ones: the verb's own modifiers, as written.
 		const own = allowed.filter((m) => !COMMON.includes(m) && !PLACE.includes(m)).map(label);
 		const placeNamed = named.filter((n) => ['@x,y', 'map', 'r', 'era', 'live'].includes(n));
-		const ownNamed = named.filter((n) => !placeNamed.includes(n) && n !== '"text"' && n !== 'group' && n !== 'either');
+		// A common one the column says the verb lacks ("no `optional`") is no modifier of its own.
+		const ownNamed = named.filter((n) => !placeNamed.includes(n) && n !== '"text"' && n !== 'group' && n !== 'either' && !col.includes(`no \`${n}\``));
 		assert.deepEqual(ownNamed.sort(), own.sort(), `${verb}: ${col}`);
 		const place = allowed.filter((m) => PLACE.includes(m));
 		if (/no place modifiers/.test(col)) assert.deepEqual(place, [], verb);

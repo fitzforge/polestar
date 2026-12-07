@@ -17,6 +17,7 @@ const PAIRS = [
 	['mining-blacksmithing', 'Mining', 'Blacksmithing'],
 	['mining-engineering', 'Mining', 'Engineering'],
 	['skinning-leatherworking', 'Skinning', 'Leatherworking'],
+	['skinning-cooking', 'Skinning', 'Cooking'],
 	['fishing-cooking', 'Fishing', 'Cooking'],
 	['tailoring-enchanting', 'Tailoring', 'Enchanting'],
 ];
