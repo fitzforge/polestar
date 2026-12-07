@@ -20463,6 +20463,16 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
 });
 
+// #4750 (Fyurie, 0.4.3.1, Feralas): Nearest Repair Vendor led to Quartermaster Valdane at the Twin Colossals, and
+// there was no such NPC. He and the Duskwood, Ashenvale and Hinterlands quartermasters stand in the Nightmare Incursion camps
+// whose Field Captains no recording shows on Forever, and none has a recorded merchant window. The corrections clear
+// their roles; the built data carries it from the next data build on, so only the record is checked here.
+test('#4750: the Nightmare Incursion quartermasters (222684-222687) are no repairers or vendors', () => {
+	for (const id of [222684, 222685, 222686, 222687]) {
+		assert.deepEqual(((loadCorrections().npcs[id] || {}).set || {}).roles, [], `the correction clears npc ${id}'s roles`);
+	}
+});
+
 // #4825 (Petsq, 0.4.3.1): Feathers in Flight's goal read "Collect Hyjal Owl Feather from Hyjal Owl Nest", and the
 // player found the nests hard to spot and the feathers coming from the owls. Both give it: players' loot recordings
 // (data/codex/recorded.json) have the nest (object 577746) at 100% and the Hyjal Owl (npc 249053) at about 41%, 15
