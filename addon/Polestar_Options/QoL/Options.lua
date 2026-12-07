@@ -441,6 +441,11 @@ register(QOL, L["Vendors"], L["Bags"], {
 	{ kind = "toggle", key = "qol.itemMarksClick", label = L["Ctrl+Alt-click cycles"], child = true, disabled = function() return not QoL.On("itemMarks") end,
 		help = L["Ctrl+Alt-click an item to mark it as junk, again to keep it, and again to clear it. Turn it off to mark items only with the Mark as junk and Mark to keep keys."],
 		search = "bags, junk, mark junk, keep item, ctrl alt click, modifier click" },
+	{ kind = "button", button = L["Show"], label = L["Marked items"],
+		help = L["Opens a window with the items you marked as junk and the ones you marked to keep, where you can switch a mark or take it off."],
+		search = "bags, junk, keep, marks, marked items, list, protect item, sell list, clear marks",
+		needs = function() return QoL.Marks ~= nil end,
+		onClick = function() if QoL.Marks then QoL.Marks.Show() end end },
 })
 
 -- After the trainer reminders (UI/Options.lua). The level-up card and the old
