@@ -14,8 +14,16 @@ zone Elwynn Forest
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first swift horse is free
+# through two quests, as at 40: Randal Hunter's Swift as the Wind (99206, learn
+# Journeyman Riding), handed in to Katie Hunter, then Katie Hunter's An Epic
+# Ride (99213: talk to each armored mount on show, pick one as the reward). The
+# trainers' quest text says so ("will provide you with a free mount once you
+# have completed your training"), and players' recordings to 2026-11-19 show it:
+# 8 people took Swift as the Wind (Dwarf, Night Elf, Orc, Tauren, Troll), and
+# the Dwarf, the Orc and the Tauren took An Epic Ride at their own race's
+# vendor, talked to each mount and picked one.
+# ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Horse Riding (824;
 # MountCapability), which SkillLineAbility gives only Humans with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -27,10 +35,21 @@ zone Elwynn Forest
 
 step Journeyman Riding
   zone Elwynn Forest
-  tip Randal Hunter and Katie Hunter's horse pen are at Eastvale Logging Camp in eastern Elwynn Forest. At 60 Randal Hunter teaches Journeyman Riding to Humans for 1,000g (10% less at Honored with Stormwind); Blizzard says it comes with a mount. Other races train it at their own race's riding trainer. Each swift horse costs 200g here.
+  tip Randal Hunter and Katie Hunter's horse pen are at Eastvale Logging Camp in eastern Elwynn Forest. At 60 Randal Hunter teaches Journeyman Riding to Humans for 1,000g (10% less at Honored with Stormwind). Take Randal Hunter's quest, Swift as the Wind, as you train: it sends you to Katie Hunter for your free first swift horse. Other races train it at their own race's riding trainer. More swift horses cost 200g each here.
   level 60
+  accept 99206 npc 4732 only Human    -- Randal Hunter: Swift as the Wind
   train 4732 only Human               -- Randal Hunter, riding trainer
   skill Riding 150
+
+step Your free swift horse
+  only Human
+  tip Katie Hunter takes Swift as the Wind and offers An Epic Ride: talk to each armored horse in her pen, then go back to Katie Hunter and pick the one you like as your reward.
+  turnin 99206 npc 384                -- Katie Hunter
+  accept 99213 npc 384                -- Katie Hunter: An Epic Ride
+  talk 276785 quest 99213.1           -- Swift Brown Steed
+  talk 276786 quest 99213.2           -- Swift Palomino
+  talk 276787 quest 99213.3           -- Swift White Steed
+  turnin 99213 npc 384                -- pick your swift horse
 
 step Horse Riding for other races
   only Dwarf,NightElf,Gnome,Skyborne
@@ -40,7 +59,7 @@ step Horse Riding for other races
   train 4732                          -- Randal Hunter, Horse Riding
 
 step Pick a colour
-  tip Katie Hunter sells the other colours (200g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first swift horse is free through the quest above. Katie Hunter sells the other colours (200g each in the Forever client): buy any you want, or none.
   vendor 384                          -- Katie Hunter
   buy 18776 npc 384 optional          -- Swift Palomino, 200g
   buy 18777 npc 384 optional          -- Swift Brown Steed, 200g

@@ -525,6 +525,9 @@ function ns.GamepadUI() return gamepadUI end
 -- sounds are silent; the engine, party sync and the Recorder run on. With
 -- "Keep the arrow when hidden" (PolestarCharDB.hideKeepsArrow) the arrow,
 -- its travel button and its arrival chime stay (Polestar.ArrowHidden).
+-- Hidden, the engine follows the quest log but ranks no candidate goal
+-- again, and with the arrow hidden too the walking router searches nothing
+-- (#4841, Nav.Idle); showing Polestar ranks and measures what it shows.
 --
 -- Polestar's frames on UIParent hang off one layer of its own,
 -- Polestar.UIParent (PolestarUIParent: the screen's size, at UIParent's
@@ -1475,6 +1478,9 @@ function ns.CharState()
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
 	-- reset forgets it, and so does a pack update that changes the guide's steps (checkShape).
 	if type(s.guideDone) ~= "table" then s.guideDone = {} end
+	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
+	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
+	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
 	checkedChar = s
 	return s
 end
