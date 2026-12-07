@@ -49,7 +49,9 @@ local function projected()
  local w,h=UIParent:GetWidth(),UIParent:GetHeight()
  local at=W.markerAt
  -- W.focalScale: a game whose view is that much wider or narrower than the painter takes it to be.
- local x,y=T.Project(T.Camera(W.yaw,W.pitch,W.zoom,T.Focal(90,h)*(W.focalScale or 1),w,h),(at and at[1] or 200)-W.px,(at and at[2] or 0)-W.py,W.markerZ or 0)
+ -- One camera table, so the stub's marker makes no garbage of its own (the painter's is measured).
+ W.cam=T.Camera(W.yaw,W.pitch,W.zoom,T.Focal(90,h)*(W.focalScale or 1),w,h,nil,W.cam)
+ local x,y=T.Project(W.cam,(at and at[1] or 200)-W.px,(at and at[2] or 0)-W.py,W.markerZ or 0)
  return x,y,w,h
 end
 local function offScreen()
