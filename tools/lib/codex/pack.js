@@ -305,7 +305,9 @@ function encodeQuest(rec) {
 	const seen = rec.seen ? ['S'] : [];
 	const money = rec.money === null || rec.money === undefined ? [] : [`M${num(rec.money)}`];
 	const gives = Array.isArray(rec.rep) ? [`R${rec.rep.map((p) => `${num(p[0])},${num(p[1])}`).join(',')}`] : [];
-	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent, ...unseen, ...kind, ...log, ...seen, ...money, ...gives].join(';');
+	// The item that calls its ender up wherever it is used: `E`, as the data build's encoder (forge-data codex/pack.rs) writes it.
+	const endItem = rec.endItem > 0 ? [`E${num(rec.endItem)}`] : [];
+	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent, ...unseen, ...kind, ...log, ...seen, ...money, ...gives, ...endItem].join(';');
 }
 
 // A quest kind's pack code (Codex.lua QUEST_KIND); solo has none.

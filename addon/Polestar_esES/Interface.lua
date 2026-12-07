@@ -1540,6 +1540,7 @@ L["No %s for your side."] = "No hay %s para tu bando."
 -- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
+L["travel button: Hearth"] = "Piedra de hogar"
 L["Right-click to skip this leg."] = "Clic derecho para saltar este tramo."
 L["No travel leg to skip."] = "No hay ningún tramo de viaje que saltar."
 L["Skip this leg"] = "Saltar este tramo"
@@ -2211,8 +2212,8 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "Encargos del paso"
 L["Level pace"] = "Ritmo de nivel"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
--- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
--- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "Tu piedra de hogar en el juego de botones de acción, junto a los botones de objeto de misión y de objetivo, cuando la guía dice que uses la piedra; y cuando el siguiente tramo de la ruta es un teletransporte de clase o la piedra de hogar, ese hechizo (el botón de viaje bajo la flecha también lo lanza). Asignable a una tecla. El botón de viaje tiene su propio interruptor: desactivar este deja aquel activado."
+L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Cuando el siguiente tramo de la ruta es tu piedra de hogar, un teletransporte o un objeto, un botón bajo el texto de la flecha lo lanza («Piedra de hogar», «Teletransporte: Orgrimmar»), en gris con el tiempo restante mientras se recarga. Asignable a una tecla. Clic derecho en la flecha o en el botón para saltar el tramo. La piedra de hogar del juego de botones tiene su propio interruptor: desactivar este deja aquel activado."
 -- L["Travel button on the arrow"] = ""
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
@@ -6304,6 +6305,7 @@ L["Refining the travel order. Travel times are estimates."] = "Afinando el orden
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "Las estimaciones de viaje están incompletas. El orden usa las estimaciones disponibles y distancias aproximadas."
 L["Waiting for your quest log."] = "Esperando a tu registro de misiones."
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "La guía de entregas no se pudo cargar. Comprueba que el accesorio Polestar_Codex está instalado y activado."
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "Botín poco frecuente: %s"
