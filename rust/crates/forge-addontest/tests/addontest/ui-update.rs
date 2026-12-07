@@ -13,10 +13,8 @@ const FILES: [&str; 3] = ["Core/Core.xml", "Theme/Theme.xml", "UI/UI.xml"];
 const EPOCH: i64 = 1_791_000_000;
 const DAY: i64 = 86_400;
 
-// The class quest heads-up stays out of these (its own tests cover it). This build is 0.3.6, from its TOC
-// (`before`), so the version first seen at load is 0.3.6 too.
+// This build is 0.3.6, from its TOC (`before`), so the version first seen at load is 0.3.6 too.
 const HEAD: &str = r#"uistub.install()
-Polestar.UI.ClassToast.Check = function() return false end
 local U, UC, CT, GF = Polestar.Update, Polestar.UI.UpdateCard, Polestar.UI.ClassToast, Polestar.UI.GuideFrame
 local function card()
 	local f = CT.frame

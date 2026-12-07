@@ -167,7 +167,7 @@ return {
 	-- {item:12733} Sacred Frostsaber Meat
 	["{item:12733}, from the frostsabers"] = "{item:12733}，来自霜刃豹。",
 	-- {object:103819} Stone of Shy-Rotam (no name in this language: may be words) · {quest:5056} Shy-Rotam
-	["At the {object:103819}: summons {quest:5056}"] = "",
+	["At the {object:103819}: summons {quest:5056}"] = "在希洛塔姆之石旁使用，召唤{quest:5056}。",
 
 	-- Step 29: Bloodvenom Post: Trull Failbane
 	-- {npc:10306} Trull Failbane · {area:1997} Bloodvenom Post · {zone:1452} Winterspring

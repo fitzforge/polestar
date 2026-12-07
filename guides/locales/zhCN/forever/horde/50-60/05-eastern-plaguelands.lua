@@ -217,6 +217,8 @@ return {
 	-- {item:15447} Living Rot
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant
 	["{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs."] = "{item:15447} 会在 10 分钟内变质。无影仆从的生命值降到 40% 时会向 25 码内的怪物求援，脱离战斗时会隐形。在镇里触发求援，可能会引来一大群怪物。",
+	-- {npc:8530} Cannibal Ghoul · {npc:8531} Gibbering Ghoul · {npc:8532} Diseased Flayer
+	["each spirit rises where a {npc:8530}, {npc:8531} or {npc:8532} dies: talk to it before it fades"] = "",
 	-- plural, as words: Darrowshire Spirits = {npc:11064} Darrowshire Spirit
 	["Free Darrowshire Spirits: talk to them"] = "解放达隆郡之魂：与它们交谈",
 	-- {npc:8530} Cannibal Ghoul · {npc:11064} Darrowshire Spirit

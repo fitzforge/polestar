@@ -36,13 +36,13 @@ ns.RegisterDefaults("pause", { map = false, automation = false, lasts = "2h" })
 
 -- pause.lasts' choices (the Options list has the same): seconds an armed
 -- pause waits for a dungeon before it resumes, false for never (the player
--- resumes it), and what the chat line calls it. An unknown value reads as the
+-- resumes it), and the key to translate when the notice is printed. An unknown value reads as the
 -- default.
 local LASTS = {
-	["1h"] = { 60 * 60, L["1 hour"] },
-	["2h"] = { 2 * 60 * 60, L["2 hours"] },
-	["4h"] = { 4 * 60 * 60, L["4 hours"] },
-	["8h"] = { 8 * 60 * 60, L["8 hours"] },
+	["1h"] = { 60 * 60, "1 hour" },
+	["2h"] = { 2 * 60 * 60, "2 hours" },
+	["4h"] = { 4 * 60 * 60, "4 hours" },
+	["8h"] = { 8 * 60 * 60, "8 hours" },
 	never = { false },
 }
 
@@ -194,7 +194,7 @@ ns.On("POLESTAR_PAUSED", function(state, why)
 	-- instance it waits out keep it away (ns.GuideShown), and the line says less.
 	local back = ns.GuideShown()
 	if why == "expired" then
-		ns.Print(L["Paused for %s without a dungeon: Polestar resumed."]:format(lasts()[2]))
+		ns.Print(L["Paused for %s without a dungeon: Polestar resumed."]:format(L[lasts()[2]]))
 	elseif why == "window" and not ns.Hidden() then
 		-- The window was asked for, and shows (UI/UI.lua, GuideFrame's APPLY).
 		ns.Print(L["Polestar resumed: the guide window is back."])

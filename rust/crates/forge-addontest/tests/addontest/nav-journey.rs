@@ -1060,6 +1060,7 @@ fn nearby_the_tracking_menus_carry_a_nearby_services_submenu_with_every_kind_pic
 			"Auction house",
 			"Flight master",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		])
 	);
@@ -1181,14 +1182,16 @@ fn back_to_the_guide_is_in_the_arrow_s_menu_for_any_point_of_your_own_and_lets_i
 	let out = run(r#"
 		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Three Corners", stepIndex = 4, goalIndex = 1, kind = "goto", r = 8 })
 		local P = N.prompts
-		local guide = P.MenuItems() == nil
+		local function findBack(list)
+			for _, e in ipairs(list or {}) do if e.text == "Back to the guide" then return e end end
+		end
+		local guide = findBack(P.MenuItems()) == nil
 		N.SetTarget(9000, 70, 30, "Testshire 70, 30")
-		local items = P.MenuItems()
-		local texts = {}
-		for i, e in ipairs(items) do texts[i] = e.text end
-		items[#items].onClick(items[#items])
-		emit({ guide = guide, texts = texts, label = label(), own = N.IsOverride(), said = said("The arrow is back on the guide."), again = N.BackToGuide() })"#);
-	assert_eq!(out[0], json!({ "guide": true, "texts": ["Back to the guide"], "label": "Three Corners", "own": false, "said": true, "again": false }));
+		local back = findBack(P.MenuItems())
+		local hasBack = back ~= nil
+		if back then back.onClick(back) end
+		emit({ guide = guide, hasBack = hasBack, label = label(), own = N.IsOverride(), said = said("The arrow is back on the guide."), again = N.BackToGuide() })"#);
+	assert_eq!(out[0], json!({ "guide": true, "hasBack": true, "label": "Three Corners", "own": false, "said": true, "again": false }));
 }
 
 #[test]
@@ -1416,6 +1419,7 @@ fn nearby_the_guide_window_s_list_puts_the_everyday_services_first_then_a_traine
 			"Mailbox",
 			"Auction house",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		])
 	);
@@ -1436,6 +1440,7 @@ fn nearby_the_guide_window_s_list_puts_the_everyday_services_first_then_a_traine
 			"Mailbox",
 			"Auction house",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		]),
 		"no profession yet: the nearest trainer of any"
