@@ -307,11 +307,7 @@ fn a_guide_the_catch_up_passed_whole_is_done_for_the_list_only_once_all_its_ques
 		emit({ guide = E.GetGuide().id, low = state, short = short or false, saved = PolestarCharDB.guidePassed["test/low"] or false,
 			done = PolestarCharDB.guideDone["test/low"] or false })"#,
 	);
-	assert_eq!(
-		passed,
-		json!({ "guide": "test/mid", "low": "passed", "short": 2, "saved": true, "done": false }),
-		"passed with grey quests never done (102, 104): passed, not done"
-	);
+	assert_eq!(passed, json!({ "guide": "test/mid", "low": "passed", "short": 2, "saved": true, "done": false }), "passed with grey quests never done (102, 104): passed, not done");
 	let by_hand = run(DONE, GUIDES, &on(), r#"E.SetGuide("test/low"); flush(); emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false, low = E.GetGuideState("test/low") })"#);
 	assert_eq!(by_hand, json!({ "guide": "test/low", "at": false, "low": "passed" }), "opened by hand: it stays, passed");
 	// Over a reload: still passed; once its quests are all done, done.
