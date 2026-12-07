@@ -255,7 +255,7 @@ register(QUESTING, L["Quests"], L["Faster questing"], {
 register(QUESTING, L["Quests"], L["Quest log"], {
 	Ref("toggle", "qol.hideQuestTracker"),
 	{ kind = "button", button = L["Show"], label = L["Clean up quest log"],
-		help = L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."],
+		help = L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."],
 		onClick = function() ns.Fire("SHOW_QUEST_ROOM") end },
 	C.instanceTrack(),
 })

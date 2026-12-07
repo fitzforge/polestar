@@ -737,6 +737,14 @@
 --   About %s for %d at your level.
 --   %d %s already made
 
+-- Machine-translated, to be reviewed (the drop chance on guide window goals, 5 Dec 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   Drop chance on goals
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
+
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -1355,7 +1363,6 @@ L["Nearest %s: %s, %s."] = "最近的%s：%s，%s。"
 L["No profession called %s."] = "没有名为 %s 的专业。"
 L["Nearby services"] = "附近服务"
 L["Nearest"] = "最近"
-L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "将箭头指向最近的训练师、职业训练师、修理、材料、商人、旅店老板、银行、邮箱、拍卖行、飞行管理员或兽栏管理员"
 L["Nearby services in map menus"] = "地图菜单中的附近服务"
 L["The world map's and minimap's tracking menus find the nearest trainer, vendor, inn, bank and more (/polestar near)."] = "地图和微缩地图的追踪菜单可查找最近的训练师、商人、旅店、银行等（/polestar near）。"
 L["Weapon master"] = "武器大师"
@@ -1387,6 +1394,8 @@ L["Bows & guns"] = "弓和枪"
 L["Mailbox"] = "邮箱"
 L["Transmogrifier"] = "幻化师"
 L["No %s for your side."] = "没有适合你阵营的%s。"
+-- L["Battlemaster"] = ""
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "右键点击跳过这一段。"
@@ -4532,8 +4541,8 @@ L["None to hand in"] = "没有要交还的任务"
 L["Quest log is clean"] = "任务日志已清理"
 L["Clean up quest log"] = "清理任务日志"
 L["Grey: no XP any more"] = "灰色：不再给予经验"
-L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "路线不需要这些任务：它从不交付，或已不再给予经验。放弃会先在游戏自己的窗口中确认。"
-L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "列出任务日志中路线不需要的任务：它从不交付的，以及不再给予经验的灰色任务。每个都有一个会先确认的放弃按钮。只要有这样的任务，指南窗口的菜单里也有此项。"
+L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "路线不需要这些任务：它从不交付，或已不再给予经验。放弃会先在游戏自己的窗口中确认。"
+L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "列出任务日志中路线不需要的任务：它从不交付的，以及不再给予经验的灰色任务。每个都有一个会先确认的放弃按钮。只要有这样的任务，指南窗口的菜单里也有此项。"
 L["Where it is turned in is not known"] = "交还地点未知"
 L["Finished quests you're still carrying"] = "仍未交还的已完成任务"
 L["The route hands in every finished quest in your log."] = "路线会交还日志中所有已完成的任务。"
@@ -5487,6 +5496,10 @@ L["XP line"] = "经验行"
 L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "步骤下方的一行：每小时经验、升级时间和你的节奏。强化休息保留自己的一行。"
 L["Quest log notices"] = "任务日志提示"
 L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "关于任务日志的提示行：不在你路线上的任务（在步骤中以及指南完成时），以及之后没有指南会接收的已完成任务。关闭后，指南窗口的菜单中仍有“清理任务日志”和“交还已完成的任务”。"
+L["Drop chance on goals"] = "目标显示掉落几率"
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "收集任务物品的目标会在其下方一行显示该物品的掉落几率：\"Found all over this area: 39 spots · drops 20%\"。"
+L["Drop chance %s"] = "掉落几率 %s"
+L["drops %s"] = "掉落几率 %s"
 -- L["Cards"] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."] = ""
 -- L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = ""
@@ -7074,6 +7087,7 @@ L["Change it later with %s"] = "以后可用 %s 更改"
 -- L["Keep or abandon them"] = "保留或放弃"
 -- L["Each with its Abandon button, which asks in the game's own window first."] = "每个任务都有“放弃”按钮，会先在游戏自身的窗口中确认。"
 -- L["%s · at level %d"] = "%s · %d级"
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "将箭头指向最近的训练师、职业训练师、修理、材料、商人、旅店老板、银行、邮箱、拍卖行、飞行管理员或兽栏管理员"
 -- L["Your class quest is done. Back to %s."] = "你的职业任务已完成。返回%s。"
 -- L["Close and return"] = "关闭并返回"
 -- L["Get it from %s, %s."] = "从%s处获取（%s）。"

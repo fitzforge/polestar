@@ -3160,6 +3160,28 @@
 			"issue": 2025
 		},
 		{
+			"id": "5420-silverpine-engraved-ring-giver",
+			"faction": "Horde",
+			"at": {
+				"quest": 440,
+				"goal": "accept",
+				"guide": "forever/horde/03-silverpine-forest"
+			},
+			"goalNote": "High Executor Hadrec, below ground: for Magistrate Sevren in Brill, on the way to the zeppelin at the end",
+			"note": "#5420: the accept's note named only Magistrate Sevren, who takes The Engraved Ring in Brill, so it read as if he gives it. High Executor Hadrec gives it at the Sepulcher, right after Rot Hide Clues; the report's own goal line has npc 1952.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 440 The Engraved Ring: start npc 1952 (High Executor Hadrec), end npc 1499 (Magistrate Sevren); npcs.json 1952 at Silverpine 43.4,40.9, 1499 at Tirisfal 61.3,50.8"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5420: the reporter took The Engraved Ring from High Executor Hadrec (goal line npc 1952 at Silverpine 43.29,40.89)"
+				}
+			],
+			"issue": 5420
+		},
+		{
 			"id": "1575-darkshore-althalaxx-voidcallers",
 			"faction": "Alliance",
 			"at": { "quest": 966, "goal": "objective", "objective": 1 },
