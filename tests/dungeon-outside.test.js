@@ -170,8 +170,8 @@ emit({ missing = D.KeyMissing(INSIDE), rows = rows, entrance = entrance, steps =
 	assert.equal(out.missing, true, 'the pick-up button stays available for a missing mallet');
 	assert.deepEqual(out.rows, [
 		['collect', 9241, 1425, 48.6, 68],
-		['use', 9241, 1425, 58.5, 77.5],
-		['collect', 9240, 1425, 58.5, 77.5],
+		['use', 9241, 1425, 59.6, 77.8],
+		['collect', 9240, 1425, 59.6, 77.8],
 	]);
 	assert.equal(out.entrance, 3, 'two acquisition steps before the entrance');
 	assert.equal(out.steps, 3, 'the standalone guide\'s usage-only epilogue is left out');

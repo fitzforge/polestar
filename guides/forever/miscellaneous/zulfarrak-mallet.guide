@@ -9,12 +9,11 @@ levels 45-60
 zone map 1425
 author pickuperast
 
-# The mallet has no quest-log chain: Qiaga drops item 9241, which is used
-# at the Jintha'Alor altar to create item 9240. Do not invent quest IDs.
-# Classic item mechanics: https://www.wowhead.com/classic/item=9241/sacred-mallet
-# and https://www.wowhead.com/classic/item=9240/mallet-of-zulfarrak.
-# Coordinates need verification against Forever reference data and in game.
-# Not play-tested on Forever yet.
+# The mallet has no quest-log chain: Qiaga the Keeper (7996) drops the Sacred
+# Mallet (9241), and using it at the altar on top of Jintha'Alor makes the
+# Mallet of Zul'Farrak (9240, spell 11435 "Create Mallet of Zul'Farrak"). The
+# altar point is where 20+ players cast it in their recordings (59.56-59.77,
+# 77.66-78.01 on The Hinterlands' map).
 
 step The Sacred Mallet
   when !has 9240
@@ -25,8 +24,8 @@ step The Sacred Mallet
 step Create the Mallet of Zul'Farrak
   when !has 9240
   tip Jintha'Alor lies east of the Altar of Zul. The ramps and stairs lead through the terraces to the altar at the top, outside the cave. The Sacred Mallet turns into the finished mallet here.
-  use 9241 "Sacred Mallet" @58.5,77.5 optional group
-  collect 9240 "Mallet of Zul'Farrak" x1 @58.5,77.5 group
+  use 9241 "Sacred Mallet" @59.6,77.8 optional group
+  collect 9240 "Mallet of Zul'Farrak" x1 @59.6,77.8 group
 
 step Summoning Gahz'rilla
   tip One player with the mallet is enough for the group, and it can be reused on later runs. The Gahz'rilla quest from Wizzle Brassbolts at the Mirage Raceway in Thousand Needles rewards a Carrot on a Stick.
