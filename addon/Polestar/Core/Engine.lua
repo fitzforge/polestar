@@ -1148,8 +1148,11 @@ end
 -- least the "minimum upgrade" better than what is worn) rates the item an
 -- upgrade. When it cannot judge (gear advice off, the item's stats or the
 -- spec's weights unknown) the item counts as one, so the step is shown and
--- the player decides.
+-- the player decides. The advice reads the bags and the gear as a whole
+-- (Own.upgradeAsked): once a guide has asked for it, every bag change and
+-- every new verdict (GEAR_UPDATED) is weighed.
 function Own.isUpgrade(item)
+	Own.upgradeAsked = true
 	local G, link = ns.Gear, "item:" .. item
 	if not (G and G.IsEnabled and G.IsEnabled() and G.CompareToEquipped(link)) then return true end
 	return G.IsUpgrade(link) and true or false
@@ -5953,6 +5956,22 @@ goalDone = function(s, g, goal)
 	row[g] = { a, b, c, d, e, goal = goal }
 	return a, b, c, d, e
 end
+-- Where the player stands against the run of a dungeon pick-up guide's way in (goal.run, the
+-- dungeon's key): "in" inside that dungeon, "back" out of it before the run is over
+-- (Dungeons.Run.BackIn: the way leads back in), nil otherwise or for another goal.
+function Own.backIn(goal)
+	local R = goal.run and ns.Dungeons and ns.Dungeons.Run
+	if not R then return nil end
+	if R.Key() == goal.run then return "in" end
+	return R.BackIn(goal.run) and "back" or nil
+end
+
+-- The player's own tick on goal g of step s (not a result the Engine latched).
+function Own.ticked(s, g)
+	local m = ns.CharState().manual[guide.id]
+	return m ~= nil and m[Own.key(s, g)] == "tick"
+end
+
 function Own.goalDoneLive(s, g, goal)
 	local t = goal.t
 	local C = Compat()
@@ -5962,6 +5981,14 @@ function Own.goalDoneLive(s, g, goal)
 	-- earlier attempt is in completion history or has a stored check-off.
 	-- Keep questDone's history intact for prerequisites and predicates.
 	if t == "turnin" and goal.currentLog then return not C.IsOnQuest(goal.quest) end
+	-- A dungeon pick-up guide's way in (`run`: Dungeons/Pickup.lua): done inside the dungeon however the
+	-- player got in; out of it before the run is over it leads back in, whatever arrival or latch stood,
+	-- unless the player ticked it (Own.backIn, #4869).
+	if goal.run then
+		local back = Own.backIn(goal)
+		if back == "in" then return true end
+		if back == "back" and not Own.ticked(s, g) then return false end
+	end
 	if t ~= "accept" and checked(s, g) then return true end
 	local now = Own.passedNow[guide.id]
 	if now and now[Own.key(s, g)] then return true end
@@ -7685,8 +7712,9 @@ local function describe(goal, s)
 		local zone, onTo = Own.onThroughZone(s, goal)
 		if zone then return "", L["On through %s to %s"]:format(zone, onTo), "text", mapName end
 		-- A dungeon's way in (`entrance`: the dungeon guides' and Lookup's
-		-- generated goal, its text the dungeon's name): "Enter Wailing Caverns".
-		if goal.entrance and goal.text then return L["Enter"], goal.text, "place", mapName end
+		-- generated goal, its text the dungeon's name): "Enter Wailing Caverns"; out of it mid-run, a
+		-- pick-up guide's "Back into Shadowfang Keep" (Own.backIn).
+		if goal.entrance and goal.text then return Own.backIn(goal) == "back" and L["Back into"] or L["Enter"], goal.text, "place", mapName end
 		if place or goal.text then return L["Go to"], place or goal.text, "place", mapName end
 		local lx, ly = liveXY(goal)
 		return L["Go to"], ("%.1f, %.1f"):format(lx or goal.x, ly or goal.y), "place", mapName
@@ -9459,6 +9487,25 @@ function Own.matchSteps(old, new)
 	return map
 end
 
+-- Old step index -> new index for a guide that orders its steps anew on each
+-- build (`reorders`: Free mode's plan, one step per quest): each step whose
+-- key is the only one of its kind in both lists, wherever it moved, so a
+-- skip or a tick goes with its quest.
+function Own.matchKeys(old, new)
+	local seen, at = {}, {}
+	for j, k in ipairs(new) do
+		seen[k] = (seen[k] or 0) + 1
+		at[k] = j
+	end
+	local once = {}
+	for _, k in ipairs(old) do once[k] = (once[k] or 0) + 1 end
+	local map = {}
+	for i, k in ipairs(old) do
+		if once[k] == 1 and seen[k] == 1 then map[i] = at[k] end
+	end
+	return map
+end
+
 -- Polestar.API.ReplaceSteps' match (Engine.ReplaceSteps) of guide `from`'s
 -- steps with the new list `g`'s, by their keys (verbs and ids), never by
 -- number. The steps before the live step `live` (done, skipped, or not for
@@ -9910,7 +9957,7 @@ local function checkShape(g)
 	if stored ~= nil and stored ~= h then
 		local old = s.stepKeys[g.id]
 		-- Saved before step keys existed: nothing to match them by, all dropped.
-		local map = type(old) == "table" and Own.matchSteps(old, Own.stepKeys(g)) or {}
+		local map = type(old) == "table" and (g.reorders and Own.matchKeys or Own.matchSteps)(old, Own.stepKeys(g)) or {}
 		-- An update that changed the guide (Own.updated): its new steps behind
 		-- the player pass for them (Own.passAdded). Once: the save is stamped
 		-- with this version below. Any error in that mapping puts the save
@@ -9941,6 +9988,15 @@ local function checkShape(g)
 		if type(s.guideEnds) == "table" then s.guideEnds[g.id] = nil end
 		-- Its finish in the guide list is the old guide's too (checkShape, 0.3.5 reused ids).
 		if type(s.guideDone) == "table" then s.guideDone[g.id] = nil end
+	end
+	-- A guide that orders its steps anew on each build (`reorders`) says which
+	-- of them are skipped itself (`skipped`, { [step] = true }): Free mode keeps
+	-- the player's skips by quest, so they hold across its plans and a /reload,
+	-- whatever number each quest's step has now.
+	if g.reorders and stored ~= h then
+		local sk = {}
+		for i, v in pairs(type(g.skipped) == "table" and g.skipped or NONE) do sk[i] = v end
+		s.skipped[g.id] = next(sk) and sk or nil
 	end
 	s.shapes[g.id] = h
 	s.shapeVersions[g.id] = Own.packVersion(g)
@@ -18661,14 +18717,27 @@ end
 -- What changes the candidates: the quest log, a turn-in (it opens the
 -- quests after it: pick-ups), the level, the bags (the item a use or a
 -- click needs, or a step fetches for its own later goal: Own.hereCarries,
--- Own.hereAfterOwn), the player's pins, ticks and skips, a new
+-- Own.hereAfterOwn; Own.bagsChanged), the player's pins, ticks and skips, a new
 -- zone (which also ends the zone stay: dismissed lines may come back), the
 -- settings, and a spell or recipe learned (a pick-up's step `when !knows`: a
 -- camp item closes its Camping 101, #4613).
 function Own.hereChanged() Own.hereDirty = true end
-for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "PLAYER_LEVEL_UP", "BAG_UPDATE_DELAYED" }) do
+for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(event, Own.hereChanged)
 end
+-- The bags changed: an evaluation (and the candidates again) only when an
+-- item count or worn state something has read reads differently now
+-- (Compat.ItemsChanged), or once a guide reads the bags some way those do
+-- not cover (Own.upgradeAsked: `when upgrade`). Any other bag change leaves
+-- every answer the guide stands on as it was: an item no step asks about,
+-- looted, sold or moved, costs no evaluation (at Tailoring and Enchanting's
+-- step 28, about 100 ms of the harness's time each).
+function Own.bagsChanged()
+	if not (Compat().ItemsChanged() or Own.upgradeAsked) then return end
+	Own.hereDirty = true
+	requestUpdate()
+end
+ns.RegisterEvent("BAG_UPDATE_DELAYED", Own.bagsChanged)
 for _, event in ipairs({ "NEW_RECIPE_LEARNED", "LEARNED_SPELL_IN_SKILL_LINE" }) do
 	ns.RegisterEvent(event, function()
 		Own.hereDirty = true
@@ -20253,7 +20322,9 @@ function Engine.Next()
 end
 
 -- Look at step i: a jump back or ahead that changes nothing, except that a
--- skipped step jumped to is open again.
+-- skipped step jumped to is open again. Fires PLAYER_CHOSE_STEP(guideId,
+-- step) after the evaluation when the view is on another step than the live
+-- one: the player picked it (Free mode takes its quest first).
 function Engine.Goto(i)
 	if not guide or type(i) ~= "number" or not guide.steps[i] then return end
 	refreshPlayer()
@@ -20273,6 +20344,7 @@ function Engine.Goto(i)
 	computed = comp
 	Own.view(i)
 	evaluate()
+	if pin and guide then ns.Fire("PLAYER_CHOSE_STEP", guide.id, pin) end
 end
 
 -- One applicable step back, done, skipped or open alike: a look at it like
@@ -20983,7 +21055,7 @@ end
 -- skips any a client build does not know.
 for _, event in ipairs({
 	"QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_LOG_UPDATE", "QUEST_WATCH_UPDATE",
-	"BAG_UPDATE_DELAYED", "PLAYER_ENTERING_WORLD", "PLAYER_MONEY",
+	"PLAYER_ENTERING_WORLD", "PLAYER_MONEY", -- the bags: Own.bagsChanged
 	-- level (a point inside a level: `level 12.5`)
 	"PLAYER_XP_UPDATE",
 	-- skill / craft
@@ -21024,7 +21096,11 @@ ns.On("QOL_HEARTH_CHANGED", onUpdateEvent)
 ns.On("TIMED_PULL", onUpdateEvent) -- a timed hand-in pulled forward or let go (Own.timedAim)
 
 -- New gear verdicts (equipment, spec, level, item data): `when upgrade`.
-ns.On("GEAR_UPDATED", onUpdateEvent)
+-- One for the bags is weighed through Own.bagsChanged (the verdicts read
+-- them only once a guide asked for one: Own.upgradeAsked).
+ns.On("GEAR_UPDATED", function(what)
+	if what ~= "bags" or Own.upgradeAsked then requestUpdate() end
+end)
 
 -- Party progress (Quests/Party.lua): the group's wait holds the live step,
 -- its turn-ins and the arrow (Own.partyHold, Own.partyAim).

@@ -322,7 +322,7 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(tabsOf(out, 'questing'), ['Quests', 'Rewards & gear', 'Buttons', 'Group']);
 	assert.deepEqual(sectionsOf(out, 'questing', 'Quests'), ['Faster questing', 'Quest log', 'Quest data', 'Quest items', 'Free mode']);
 	assert.deepEqual(sectionsOf(out, 'questing', 'Buttons'), ['Action buttons', 'Targeting']);
-	assert.deepEqual(sectionsOf(out, 'questing', 'Group'), ['Group', 'Party chat']);
+	assert.deepEqual(sectionsOf(out, 'questing', 'Group'), ['Group', 'Party chat', 'Free mode']);
 
 	// By name: pr/settings-essentials puts an Essentials tab before them.
 	assert.deepEqual(tabsOf(out, 'qualityoflife').filter((n) => n !== 'Essentials'), ['Quests', 'Vendors', 'Travel', 'Leveling', 'Social', 'Game']);
