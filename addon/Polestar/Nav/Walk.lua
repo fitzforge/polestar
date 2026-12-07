@@ -507,7 +507,7 @@ function Walk.Clear()
 	gc, gx, gy, gzFor, gz, count, idx, wanted, failed, hubs, shape = nil, nil, nil, nil, nil, 0, 1, false, false, nil, nil
 	Walk.blockedReason = nil
 	Walk.checkedOnly, ptsX.checkedPolicy = nil, nil
-	city.goal, city.dropped, city.flat = nil, nil, nil
+	city.goal, city.dropped, city.flat, city.blindDrop = nil, nil, nil, nil
 	city.Note(false)
 	landX, landY = nil, nil
 	for k in pairs(Walk.dropped) do Walk.dropped[k] = nil end
@@ -1526,11 +1526,16 @@ local function ask(P, pc, px, py, flat, terminal)
 		-- Span, #3553): asked once more without its height, as before strict searches, and the arrow says the last
 		-- steps aren't mapped (city.dropped). A policy refusal stays final; so does a capital's goal at its height
 		-- (city.goal, or a target set on a capital's own map: a floor of Ironforge or the Undercity is never walked to
-		-- without its height, which goes round by the gate and over the mountain).
+		-- without its height, which goes round by the gate and over the mountain). Asked from no height at all (the
+		-- floor not known yet), the miss may be the start's, not the goal's: the re-ask once the floor is known
+		-- (floorAsk) takes the goal's height back (city.blindDrop). From Shyria's inn at Feathermoon, the first search
+		-- to Ginro upstairs started on no floor and found none; the goal's height went for good, and the arrow led
+		-- under him on the ground floor (b-feathermoon-shyria-ginro), though from the inn's floor the walk goes up.
 		local tgt = Nav.GetTarget()
 		if not got and reason == "no safe walking route" and z and not inCity and not city.CAPITAL[tgt and tgt.map or 0]
 			and not terminal and not Walk.checkedOnly and not (type(answer) == "table" and answer.blockedReason) then
 			gz, city.dropped = nil, true
+			city.blindDrop = sz == nil and floors == nil or nil
 			ask(P, pc, px, py, flat)
 			return
 		end
@@ -1893,7 +1898,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		Nav.follow.Reset(fstate)
 		-- In a capital a goal without a height ends on the trail floor at it (city.GoalZ) and is never asked again
 		-- without its height (city.goal); a goal with a height keeps it.
-		city.goal, city.dropped, city.flat = city.At(goalC, goalX, goalY), nil, nil
+		city.goal, city.dropped, city.flat, city.blindDrop = city.At(goalC, goalX, goalY), nil, nil, nil
 		gzFor, gz = tz, tz or (city.goal and city.GoalZ(P, goalC, goalX, goalY)) or nil
 		city.Note(false)
 		askedAt = -huge
@@ -1907,6 +1912,8 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		-- Ruling 36b: arrived (login, hearth, a landing) or off ambiguous ground,
 		-- the floor found after a search without a height: once more with it.
 		floorAsk = false
+		if city.blindDrop and type(gzFor) == "number" then gz, city.dropped = gzFor, nil end
+		city.blindDrop = nil
 		ask(P, pc, px, py)
 	elseif failed then
 		local dx, dy = px - failX, py - failY
