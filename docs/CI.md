@@ -16,7 +16,10 @@ start only on their paths. A newer push to a pull request cancels the runs
 of the older one (`tests/ci-lane.test.js` holds every pull request workflow
 to it); a newer push to `next` cancels `ci.yml`'s and `forge.yml`'s older
 runs too, so a batch of merges is tested on its last commit at once rather
-than after its first commit's whole run. Pushes to `main` run to the end. None of them runs on the maintainers' machine: a pull request never
+than after its first commit's whole run. Pushes to `main` run to the end. A draft runs the cheap checks alone:
+`Tests` takes the docs lane and `Format, lints, tests` checks the Rust
+format; both report, and marking it ready for review starts everything on
+its changes' lanes. None of them runs on the maintainers' machine: a pull request never
 waits on it. `Base branch` also fails a commit made as the maintainers'
 account whose author or committer email is not the account's GitHub noreply
 address (read through the API; contributors' own addresses are not checked).
@@ -287,7 +290,14 @@ sources and is never published: it stays on the maintainers' machine, where
 two self-hosted runners hold a read-only copy: one for pull requests
 (labels `self-hosted`, `polestar-data`) and one for the gates on the merged
 tree (`polestar-gates`: [After a merge](#after-a-merge) and the weekly
-route run), so the gates never queue behind pull requests. Only code from
+route run), so the gates never queue behind pull requests. Two more take
+a push to `next`'s `forge.yml` jobs (`polestar-next`) but the addon tests'
+build, whose binaries the pull requests reuse on GitHub's runners: `next`'s
+run, which the next batch of merges waits for, never queues behind pull
+requests' runs there. A push to a `train/` branch is a batch pre-test: the
+next batch of merges merged onto `next` and tested before any of it
+merges. It runs `ci.yml` and `forge.yml` as a push to `next` does, but
+builds no release and saves no cache. Only code from
 this repository's own branches runs there: the `Release data` job runs for
 a pull request whose head branch is in this repository and that changes
 the data (`data/`, `forever-db/`) once it is not a draft (marking a draft

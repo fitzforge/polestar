@@ -2362,6 +2362,22 @@
 		],
 		"note": "Uninspected Shipment is the banker face of the same travelling goblin stall as Auctioneer Quickcoin: there one day in three. No roles, so bank goals and Nearby services go to a bank that is always open (#3112)."
 	},
+	"3537": {
+		"set": {
+			"roles": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "data/npc-floors.json: players opened Zixil's window at 13 spots along the Southshore to Tarren Mill road, from world -681.8,-546.8 to -24.5,-877.0 (about 735 yd end to end; 3 to 59 people a spot)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5282 (Blame4rk): sent to repair at Zixil in Tarren Mill, he was not there and Ott (3539) was the repairer at 60.43,26.30; foggel on the same report: Zixil is the wandering merchant"
+			}
+		],
+		"note": "Zixil, Merchant Supreme, walks the road between Southshore and Tarren Mill, so he is often not where the data's one spawn point (Hillsbrad 55.4,34.7) or his last stop puts him. Nearby services and the repair reminder led players to him and found nobody (#5282); Nearby only leaves out wanderers that are rares (#3432). No roles: sell and repair stops go to a merchant who stays put (Ott in Tarren Mill for the Horde). He stays on the vendor lists of the items he sells."
+	},
 	"259254": {
 		"addSpawns": {
 			"2548": {
@@ -5572,6 +5588,21 @@
 		],
 		"note": "Sabella No-Eyes is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
 	},
+	"10856": {
+		"set": { "faction": "H" },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5284 (CalmTempest, Human Paladin 41, Alliance): Argent Quartermaster Hasana at the Bulwark talks to an Alliance character but offers no repair, with hostile NPCs around her; Argent Quartermaster Lightspark at Chillwind Camp repairs for the same character" }
+		],
+		"note": "Argent Quartermaster Hasana stands with the Forsaken at the Bulwark and serves the Horde: Nearby's repair row sent Alliance players to her because the merged data had her for both sides (AH). Lightspark, Chillwind Camp's quartermaster, stays AH until a Horde check says whether he refuses them."
+	},
+	"270451": {
+		"set": { "spawns": { "1428": { "f": "l", "pts": [[72.6, 68.8]] } }, "rank": 1, "level": 62 },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06): 7 kills of Executor Asharell (npc 270451) by 4 people (all established), all in the Burning Steppes 72.0-72.8,68.1-69.3 (map 1428, median 72.6,68.8); a level 62 elite" },
+			{ "kind": "in-game-check", "ref": "#5280, #5369" }
+		],
+		"note": "Executor Asharell drops the Ash of Asharell for Three Kings of Flame (8961). Our data had him with no place, level or rank, so the Dungeon Set 2 guides could not send players to him (#5280, #5369)."
+	},
 	"267304": {
 		"set": {
 			"faction": "AH"
@@ -5583,5 +5614,13 @@
 			}
 		],
 		"note": "Empyrean Galestrider, one of the Galestriders on show at Genn Fairweather's stables in Valanaar, is there for every Skyborne, Horde and Alliance; the merged data had it as an Alliance NPC, so a guide for both sides could not send a Horde Skyborne to it."
+	},
+	"259013": {
+		"set": { "faction": "AH" },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5405: Resaan Nimbuswalker is a dead body the player interacts with for Resaan's Heirloom, not a creature to kill" },
+			{ "kind": "tdb", "ref": "creature_template 259013 faction 35, the faction template of Ealaane Nimbuswalker (259012), who gives The Fate of a Loved One (94897) to both factions" }
+		],
+		"note": "Resaan Nimbuswalker (npc 259013) lies dead in the Ruins of Ban'aethal on Zephras Isle; Resaan's Heirloom (266434) for The Fate of a Loved One (94897) is got by interacting with his body (#5405). The compiled collect goal carried no side for him, so the addon counted him as hostile, and both factions' Zephras Isle guides read \"Kill Resaan Nimbuswalker for Resaan's Heirloom\"."
 	}
 }
