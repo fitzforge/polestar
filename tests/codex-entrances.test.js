@@ -179,29 +179,43 @@ test("chooseEntrance: a table entry's other doors ride along as entrance.doors, 
 	}
 });
 
-// #5460: Dire Maul's three wings each have their own portal in the courtyard. Each door carries its wing, which rides
-// along on entrance.doors, and the table lists the wing of every NPC and object the Codex places inside, each in one
-// wing only, so the arrow to Lethtendris goes to the East portal, not the North one.
-test("the curated table: Dire Maul has a door per wing, and every NPC and object it lists is in one wing (#5460)", () => {
-	const d = loadEntranceTable()['dire-maul'];
+// #5460: Dire Maul's three wings each have their own portal in the courtyard; the Scarlet Monastery's four wings their
+// own door in the monastery, Stratholme's two sides the main gate and the service entrance. Each door carries its wing,
+// which rides along on entrance.doors, and the table lists the wing of every NPC and object the Codex places inside, each
+// in one wing only, so the arrow to Lethtendris goes to Dire Maul's East portal, not the North one.
+function wingTable(key, name, want) {
+	const d = loadEntranceTable()[key];
 	const doors = Object.fromEntries(d.doors.map((x) => [x.wing, [x.map, x.x, x.y]]));
-	assert.deepEqual(doors, { east: [1444, 64.8, 30], west: [1444, 60.3, 30.1], north: [1444, 62.7, 24.9] });
-	for (const x of d.doors) assert.ok(isSourceCitation(x.source) && x.note, `${x.wing}: a source and a note`);
-	assert.deepEqual(chooseEntrance({ name: 'Dire Maul', table: d }).doors.map((x) => x.wing), ['east', 'west', 'north'], 'the wings ride along');
+	assert.deepEqual(doors, want);
+	for (const x of d.doors) assert.ok(isSourceCitation(x.source) && x.note, `${key} ${x.wing}: a source and a note`);
+	assert.deepEqual(chooseEntrance({ name, table: d }).doors.map((x) => x.wing), Object.keys(want), 'the wings ride along');
 	assert.match(d.wings.source, /^https:\/\/github\.com\/cmangos\/classic-db\//);
 	assert.ok(d.wings.note);
 	for (const kind of ['npc', 'object']) {
 		const seen = new Set();
 		for (const [wing, ids] of Object.entries(d.wings[kind])) {
-			assert.ok(doors[wing], `${kind} wing ${wing} has a door`);
+			assert.ok(doors[wing], `${key} ${kind} wing ${wing} has a door`);
 			for (const id of ids) {
-				assert.ok(!seen.has(id), `${kind} ${id} in one wing only`);
+				assert.ok(!seen.has(id), `${key} ${kind} ${id} in one wing only`);
 				seen.add(id);
 			}
 		}
 	}
-	const wingOf = (id) => Object.keys(d.wings.npc).find((w) => d.wings.npc[w].includes(id));
+	return (id) => Object.keys(d.wings.npc).find((w) => d.wings.npc[w].includes(id));
+}
+
+test("the curated table: Dire Maul has a door per wing, and every NPC and object it lists is in one wing (#5460)", () => {
+	const wingOf = wingTable('dire-maul', 'Dire Maul', { east: [1444, 64.8, 30], west: [1444, 60.3, 30.1], north: [1444, 62.7, 24.9] });
 	assert.deepEqual([14327, 11501, 11496].map(wingOf), ['east', 'north', 'west'], 'Lethtendris, King Gordok, Immol\'thar');
+});
+
+test('the curated table: the Scarlet Monastery has a door per wing, Stratholme one per side (#5460)', () => {
+	const sm = wingTable('scarlet-monastery', 'Scarlet Monastery', { graveyard: [1420, 84.9, 30.7], library: [1420, 85.3, 32.1], armory: [1420, 85.6, 31.6], cathedral: [1420, 85.3, 30.7] });
+	assert.deepEqual([4543, 6487, 3975, 3977].map(sm), ['graveyard', 'library', 'armory', 'cathedral'], 'Bloodmage Thalnos, Arcanist Doan, Herod, Whitemane');
+	const strat = wingTable('stratholme', 'Stratholme', { live: [1423, 26.6, 10.6], undead: [1423, 41.6, 16] });
+	assert.deepEqual([10813, 10811, 10440, 10435].map(strat), ['live', 'live', 'undead', 'undead'], 'Balnazzar, Archivist Galford, Baron Rivendare, Magistrate Barthilas');
+	const t = loadEntranceTable().stratholme;
+	assert.deepEqual(chooseEntrance({ name: 'Stratholme', table: t, recorded: [{ map: 1423, x: 26.3, y: 18.3, n: 50 }] }).x, 26.6, "the main gate players walk in at, not the Recorder's point 222 yd south");
 });
 
 test('the curated table: the City of Dalaran sends the Alliance in through Cantrips & Crows, inside the city', () => {
