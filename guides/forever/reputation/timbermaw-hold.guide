@@ -317,6 +317,7 @@ step Prince Halanox
   when group 86814
   when onquest 86814
   zone Azshara
+  level 55
   tip Prince Halanox is elite (level 55) and waits in the Legashi Stronghold, east of Ursolan: grouping up is advised.
   use 235518 quest 86814.1 @66.58,18.6  -- Timbermaw War Banner: where players' recordings saw the objective done
   kill 235892 quest 86814.1           -- Prince Halanox
