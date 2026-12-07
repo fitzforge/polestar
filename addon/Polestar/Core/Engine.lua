@@ -56,6 +56,7 @@ ns.RegisterDefaults("behavior", {
 	whileHereSellSlots = 4, -- ... sell when fewer bag slots are free than this or than the next steps' loot (0-16; 0: the loot alone)
 	whileHereRepairPercent = 30, -- ... repair when an equipped piece is under this share of its durability (0-90; 0: never)
 	whileHereSound = true, -- a soft chime for each line that appears, at least 5 s apart (UI/WhileHere.lua)
+	whileHereToast = true, -- a new line shows as a toast while the guide window is hidden (UI/WhileHere.lua); off: only the window's panel lists it
 	whileHereStepKey = true, -- the step key also targets the lines' mobs, after the step's own (QoL/Buttons.lua, Buttons.HereNames)
 })
 

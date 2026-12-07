@@ -2653,7 +2653,7 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   `WHILE_HERE_CHANGED` (a line came, its count changed, it went) and
   `WHILE_HERE_MOVED(yards, i)`. The window draws them between the step's goals and
   "Then:" (`GF.FillHere`, in every mode and style), the toast says it with the window hidden
-  (UI/WhileHere.lua), and a line that appears (a new `appeared`, a line
+  (UI/WhileHere.lua; off with `behavior.whileHereToast`), and a line that appears (a new `appeared`, a line
   coming back too, whichever row it takes) plays a soft chime, "star twinkle"
   (`behavior.whileHereSound`, `Media/Sounds/while-here.ogg`, our own
   synthesized file, `tools/sounds/while-here-chime.py`, on the SFX channel, at least 5 s apart so several at once chime once; a line already up never chimes again). Nav/Layers
@@ -10632,9 +10632,12 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   `UI.WhileHereToast`) says a new line once, slides down into place as it
   fades in, and leaves after 8 s (`toasts.whilehere.seconds`, Stays for in
   the Guide page's Dynamic Questing section; held under the cursor) or with
+  the line; with `behavior.whileHereToast` off ("Toast for a new
+  suggestion" there) it never shows and the window's panel alone lists
   the line. It has no look of its own (0.3.8): the theme's and the shared
-  toast style (`UI.Toasts.Attach(..., { shared = true })`); only its time and
-  its place (`toasts.whilehere.point`, a mover) are the player's. In the
+  toast style (`UI.Toasts.Attach(..., { shared = true })`); only whether it
+  shows, its time and its place (`toasts.whilehere.point`, a mover) are the
+  player's. In the
   house look (`Theme.House("toastBand")`) a band over the card says it in the
   alerts' anatomy (`W.Night`, the glyph in a ring, the rim): 360 wide,
   "While you're here · 15 yd" over the line, which wraps onto a second one;
