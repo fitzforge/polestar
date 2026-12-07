@@ -296,6 +296,8 @@ function encodeQuest(rec) {
 	const xp = rec.xp > 0 ? [`x${num(rec.xp)}`] : [];
 	const skill = rec.skill > 0 ? [`l${num(rec.skill)},${num(rec.skillLevel)}`] : [];
 	const parent = rec.parent > 0 ? [`u${num(rec.parent)}`] : [];
+	// No recording has shown it on Forever yet: `n`, as the data build's encoder (forge-data codex/pack.rs) writes it.
+	const unseen = rec.unseen ? ['n'] : [];
 	// The upper-case fields, as the Rust packer (forge-data codex/pack.rs) writes them: K<kind code> (none for solo),
 	// Z<log area>,<log uiMap>, S (seen on Forever), M<copper>, R<faction>,<value>,... (absent: unknown).
 	const kind = QUEST_KIND[rec.kind] ? [`K${QUEST_KIND[rec.kind]}`] : [];
@@ -303,7 +305,7 @@ function encodeQuest(rec) {
 	const seen = rec.seen ? ['S'] : [];
 	const money = rec.money === null || rec.money === undefined ? [] : [`M${num(rec.money)}`];
 	const gives = Array.isArray(rec.rep) ? [`R${rec.rep.map((p) => `${num(p[0])},${num(p[1])}`).join(',')}`] : [];
-	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent, ...kind, ...log, ...seen, ...money, ...gives].join(';');
+	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent, ...unseen, ...kind, ...log, ...seen, ...money, ...gives].join(';');
 }
 
 // A quest kind's pack code (Codex.lua QUEST_KIND); solo has none.

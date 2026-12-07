@@ -104,6 +104,7 @@ step The western pylon
   accept 92914 object 577959
 
 step Bristleback Retreat: the eastern pylon
+  keep phasing riding up to the eastern pylon ticks Strange Pylons' Eastern pylon found (#5279)
   tip East along the valley road to the quilboar of Bristleback Retreat: the second pylon stands at the eastern end of their camp. A Corpsefeeder (level 45, elite) walks this road: let it pass. The Bristlebacks (levels 42-43) attack on sight; Kog'thug the Brave (level 43, elite) and his bodyguards hold the south side of the camp.
   goto 73.2,23.2 "the eastern pylon" r 15
 
@@ -149,7 +150,7 @@ step The temple: the Mana Sieve
 step Unstable Mana Rifts: mana for the western pylon
   when onquest 96018
   when !done western-pylon-repaired
-  tip The Unstable Mana Rifts are the floating sparks along the road north, and with the Mana Sieve in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up.
+  tip Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the Mana Sieve in your bags. The rifts are along the road north. Each repair uses four crystals.
   collect 255667 x4 npc 264149 @46.32,42.94 -- Coalesced Mana Crystal, from the Unstable Mana Rifts with the Mana Sieve
 
 step The road south of the western pylon
@@ -171,7 +172,7 @@ step The western pylon: repair it
 step Unstable Mana Rifts: mana for the eastern pylon
   when onquest 96018
   when !complete 96018
-  tip The western repair used up the crystals, and the Pile of Pylon Parts needs four more Coalesced Mana Crystals for the next repair.
+  tip Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the Mana Sieve in your bags. Gather four more for the eastern repair.
   collect 255667 x4 npc 264149        -- Coalesced Mana Crystal, from the Unstable Mana Rifts with the Mana Sieve
 
 step Bristleback Retreat: repair the eastern pylon

@@ -120,7 +120,6 @@ return {
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "Lager von {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning
-	-- was: ["Rimtori's camp is at the east end of the base camp. Read the {object:151286} there: on Forever the Sin'dorei Tome beside it then asks for the seals of the camp's three officers."] = "Rimtoris Lager ist am Ostende des Stützpunkts. Lies dort {object:151286}: Auf Forever verlangt der Sin'dorei-Foliant daneben dann die Siegel der drei Offiziere des Lagers."
 	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "Rimtoris Lager liegt am Ostende des Stützpunkts. Auf Forever verlangt der Sin'dorei-Foliant neben {object:151286} danach die Siegel der drei Offiziere des Lagers.",
 
 	-- Step 24: Seals of the Sin'dorei

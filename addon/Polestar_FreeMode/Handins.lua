@@ -104,7 +104,7 @@ local function render(p, quest)
 		local warning = L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."]
 		steps[1].note = steps[1].note and (steps[1].note .. " " .. warning) or warning
 	end
-	return { title = p.title, steps = steps }
+	return { title = p.title, steps = steps, followsLog = true }
 end
 
 local function same(plan, ids)
