@@ -12134,6 +12134,29 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 - **Per-character UI state** in `CharState().ui`: `recentGuides` (ids, newest
   first, at most 10), `favoriteGuides` (id -> true), `pickerSelected` (id).
 
+### Guide window drop chance (`UI.GoalDropChance`, `ui.goalDropChance`)
+
+An open `collect` goal with an `item` says how often the item drops on its
+line under the text (`UI.GoalSubline`), after where it is found: "Found all
+over this area: 39 spots  ·  drops 20%", or "Drops 20%" as the line's first
+part. The goal's own line and its count are left alone, so the chance never
+reads as progress. It shows wherever that line does: the guide window's rows
+(in every layout), "while here" rows, the step list and the row tooltips. A
+done or skipped goal has none. An item-starter row (`UI.ReadingGoal`, "Kill
+Shadumbra for Shadumbra's Head") is such a collect goal, so it has one until
+the item is in the bags.
+
+The number comes from `QuestDB.DropChanceRange(item, goal.fromId)`: the goal's
+own mob when the item lists it, else the lowest and highest chance over the
+listed droppers the data places (`QuestDB.HasSpawns`; an unknown 0 left out).
+A goal naming a second mob (`fromAlsoId`) that the item lists too gives the
+range over the two. `QuestDB.ChanceText` writes it ("20%", "5–40%", "0.25%");
+the quest tooltips use it as well. It needs the quest database running.
+
+It has its own switch, `ui.goalDropChance` (Guide window > Parts > Step text,
+default on), and reads nothing from any other addon: it shows whether or not
+Questie is loaded.
+
 ### Step browser
 
 `UI/StepList.lua` (`UI.StepList`) lists every step of the guide in the
