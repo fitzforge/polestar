@@ -365,7 +365,7 @@ local function decodeNpc(group, id, s)
 		local r, m = split(t[6], ",")
 		for i = 1, m do roles[i] = unesc(r[i]) end
 	end
-	return {
+	local rec = {
 		id = id, name = nameOf(group, id),
 		level = tonumber(t[1]), levelMax = tonumber(t[2]),
 		faction = t[3] ~= "" and t[3] or nil,
@@ -375,13 +375,16 @@ local function decodeNpc(group, id, s)
 		ghostOnly = find(flags, "g", 1, true) ~= nil or nil,
 		rareSpawn = find(flags, "s", 1, true) ~= nil or nil,
 		vendorAfter = vendorAfter,
-		spawnCount = spawnCount,
 		instance = unesc(t[5]),
 		roles = roles,
 		subName = title,
 		loot = numbers(t[7]),
 		spawns = decodeSpawns(t, 8, n, heights),
 	}
+	-- Set after: a 17th key in the constructor doubles every record's hash part (16 to 32 slots, about 7 MiB with
+	-- every NPC decoded); set here it takes a slot a nil field above left free.
+	rec.spawnCount = spawnCount
+	return rec
 end
 
 -- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>] (the instance an
