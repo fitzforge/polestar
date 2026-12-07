@@ -3995,12 +3995,11 @@ end
 local NAV_ROW = 36
 
 -- A row's parts that only some rows show, each made the first time its row
--- shows it (navPart; W.NavPart for the settings window's own rows): the
--- active row's wash and bar, the count, the warning dot, a group's chevron and
--- the changed mark. The settings sidebar's 25 rows show a handful of them;
--- making all six for every row cost the window about 320 KiB as it opened.
--- rawget(b, name) is nil until then.
-local navPart
+-- shows it (W.NavPart): the active row's wash and bar, the count, the
+-- warning dot, a group's chevron and the changed mark. The settings
+-- sidebar's 25 rows show a handful of them; making all six for every row
+-- cost the window about 320 KiB as it opened. rawget(b, name) is nil until
+-- then. (A field of W: this file's main chunk is at its locals budget.)
 do
 	local MAKE = {}
 	-- The selected row: in the house style an accent wash fading out to the
@@ -4068,7 +4067,7 @@ do
 	end
 
 	-- Row b's part `name`, made now if the row has none yet.
-	function navPart(b, name)
+	function W.NavPart(b, name)
 		local t = rawget(b, name)
 		if not t then
 			t = MAKE[name](b)
@@ -4076,7 +4075,6 @@ do
 		end
 		return t
 	end
-	W.NavPart = navPart
 end
 
 local function navButton(f, i)
@@ -4139,6 +4137,7 @@ W.NavParts = {}
 
 local function navRow(b, item, on)
 	b.psKey, b.psItem, b.psOn = item.key, item, on
+	local navPart = W.NavPart
 	-- The right edge's parts keep their place on the sidebar when the rows
 	-- end at the scroll bar (W.ShellNav): their margin gives up that strip,
 	-- down to 12 clear of the bar (a game look's bar is wide).
