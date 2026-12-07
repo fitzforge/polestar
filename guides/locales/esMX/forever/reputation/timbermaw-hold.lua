@@ -43,24 +43,11 @@ return {
 	-- {zone:1452} Winterspring · {npc:11556} Salfa
 	["Walk through the tunnel to its {zone:1452} mouth; {npc:11556} stands just outside. Do not attack any Timbermaw: each one costs 25 reputation."] = "Cruza el túnel hasta su boca del lado de {zone:1452}; {npc:11556} está justo afuera. No ataques a ningún Fauces de Madera: cada uno cuesta 25 de reputación.",
 
-	-- Step 8: Winterfall Village
-	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
-	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} está en el este de {zone:1452}, justo pasando {area:2255}. Guarda cada {item:21383} que saquees (10 de reputación cada una más adelante). Los chamanes, vigías del cubil y ursas comparten sus puntos de aparición, así que mata a todos los fúrbolgs de la aldea para que aparezcan los que necesitas; más ursas recorren la cresta justo al suroeste de la aldea. {npc:10199} (raro) y {npc:10738}, en la cueva del fondo, dan 25 hasta Exaltado. Alianza: Intrusión Nevada de los Entrenadores de sables de invierno pide los mismos chamanes y ursas.",
-	-- {npc:10199} Grizzle Snowpaw
-	["{npc:10199}, rare"] = "{npc:10199}, raro",
-	-- {npc:10738} High Chief Winterfall
-	["{npc:10738}, elite"] = "{npc:10738}, élite",
-
-	-- Step 9: Back to Salfa
-	-- {npc:11556} Salfa
-	["Back to {npc:11556}"] = "Vuelve con {npc:11556}",
-	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
-	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} y {quest:8469} ya están abiertas: 50 de reputación por 5 plumas o 5 cuentas, cuantas veces quieras. No las entregues todavía.",
-
-	-- Step 10: Unfriendly to Neutral
+	-- Step 8: Unfriendly to Neutral
 	["Unfriendly to Neutral"] = "De Adverso a Neutral",
-	-- {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village
-	["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "De Adverso a Neutral son 3.000: unas 540 muertes más después de estas misiones. Tres campamentos: los Muertobosque del norte junto a la boca del túnel del lado de {zone:1448}; los campamentos Nevada alrededor de {area:2246} y {area:2243}, justo al sur y sureste de {npc:11556} (los abrecaminos dan 6 por muerte, los vigías del cubil y los totémicos 5, la caminata más corta hasta una entrega); y {area:2244} en el este. Elige el menos concurrido. Guarda todas las plumas y cuentas.",
+	-- {quest:8464} Winterfall Activity · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village
+	-- was: ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "De Adverso a Neutral son 3.000: unas 540 muertes más después de estas misiones. Tres campamentos: los Muertobosque del norte junto a la boca del túnel del lado de {zone:1448}; los campamentos Nevada alrededor de {area:2246} y {area:2243}, justo al sur y sureste de {npc:11556} (los abrecaminos dan 6 por muerte, los vigías del cubil y los totémicos 5, la caminata más corta hasta una entrega); y {area:2244} en el este. Elige el menos concurrido. Guarda todas las plumas y cuentas."
+	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "",
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	["Deadwood Headdress Feathers: keep them"] = "Plumas de penacho de Muertobosque: guárdalas",
 	-- {item:21383} Winterfall Spirit Beads
@@ -69,25 +56,25 @@ return {
 	-- plural, as words: Winterfall Pathfinders = {npc:7442} Winterfall Pathfinder
 	["Winterfall Pathfinders, {area:2246}"] = "Abrecaminos Nevada, {area:2246}",
 
-	-- Step 11: Deadwood Ritual Totem
+	-- Step 9: Deadwood Ritual Totem
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood
 	-- plural, as words: Mana Potions = {item:3827} Mana Potion
 	["The northern Deadwood rarely drop a {quest:8470} (about 3%). From Neutral, {npc:11558} takes it in the tunnel, on the {zone:1448} side: 150 reputation and two Major Healing and Mana Potions."] = "Los Muertobosque del norte sueltan muy de vez en cuando un {quest:8470} (más o menos el 3%). Desde Neutral, {npc:11558} lo acepta en el túnel, del lado de {zone:1448}: 150 de reputación y dos pociones de sanación y de maná superiores.",
 
-	-- Step 12: Kernda: the Deadwood totem
+	-- Step 10: Kernda: the Deadwood totem
 	-- {npc:11558} Kernda
 	["{npc:11558}: the Deadwood totem"] = "{npc:11558}: el tótem de Deadwood",
 
-	-- Step 13: Winterfall Ritual Totem
+	-- Step 11: Winterfall Ritual Totem
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda
 	-- plural, as words: Mana Potions = {item:3827} Mana Potion
 	["The Winterfall furbolgs rarely drop a {quest:8471} (3-4%). {npc:11558} takes it in the tunnel too: 150 reputation and three Major Healing and Mana Potions."] = "Los fúrbolgs Nevada sueltan muy de vez en cuando un {quest:8471} (3-4%). {npc:11558} también lo acepta en el túnel: 150 de reputación y tres pociones de sanación y de maná superiores.",
 
-	-- Step 14: Kernda: the Winterfall totem
+	-- Step 12: Kernda: the Winterfall totem
 	-- {npc:11558} Kernda
 	["{npc:11558}: the Winterfall totem"] = "{npc:11558}: el tótem de Winterfall",
 
-	-- Step 15: To Azshara
+	-- Step 13: To Azshara
 	-- {zone:1447} Azshara
 	["To {zone:1447}"] = "A {zone:1447}",
 	-- {area:1225} Ursolan · {zone:1447} Azshara · {npc:11555} Gorn One Eye · {faction:576} Timbermaw Hold · {area:1237} Valormok · {area:3137} Talrendis Point · {npc:235903} Ekkal
@@ -95,87 +82,101 @@ return {
 	-- {npc:235903} Ekkal
 	["{npc:235903}'s camp"] = "Campamento de {npc:235903}",
 
-	-- Step 16: Ekkal
+	-- Step 14: Ekkal
 	-- {npc:235903} Ekkal · {zone:1447} Azshara · {area:1219} Legashi Encampment
 	-- plural, as words: Legashi Satyrs = {npc:6200} Legashi Satyr
 	["{npc:235903} camps by the road in the middle of {zone:1447}. His satyrs come first: the Legashi Satyrs, Rogues and Hellcallers (51-53) of the {area:1219}, north-east of him."] = "{npc:235903} acampa junto al camino en el centro de {zone:1447}. Sus sátiros van primero: los Sátiros, Pícaros y Clamainfernos Legashi (51-53) de {area:1219}, al noreste de él.",
 
-	-- Step 17: The Legashi Encampment
+	-- Step 15: The Legashi Encampment
 	-- {area:1219} Legashi Encampment
 	["The {area:1219}"] = "{area:1219}",
 
-	-- Step 20: Ursolan
+	-- Step 18: Ursolan
 	-- {area:1225} Ursolan · {npc:235909} Furze · {npc:236573} Gatekeeper Rageroar · {npc:235906} Elder Bramblesnap
 	["Ride north up the road to {area:1225}. {npc:235909} sits on the camp's south-east side; {npc:236573} and {npc:235906} stand together on its west side."] = "Cabalga al norte por el camino hasta {area:1225}. {npc:235909} se sienta en el lado sureste del campamento; {npc:236573} y {npc:235906} están juntos en su lado oeste.",
 
-	-- Step 21: The Legashi Cauldron
+	-- Step 19: The Legashi Cauldron
 	-- {object:506307} Legashi Cauldron (no name in this language: may be words)
 	["The {object:506307}"] = "{object:506307}",
 	-- {area:1219} Legashi Encampment
 	["Ride east to the {area:1219}: the satyrs' cauldron stands in the middle of their camp."] = "Cabalga al este hasta {area:1219}: el caldero de los sátiros está en el centro de su campamento.",
 
-	-- Step 22: The Legashi Encampment
+	-- Step 20: The Legashi Encampment
 	["Any of the encampment's satyrs may carry the recipe."] = "Cualquiera de los sátiros del campamento puede llevar la receta.",
 
-	-- Step 24: Satyrweed
+	-- Step 22: Satyrweed
 	-- plural, as words: Satyrweed Brambles = {object:507746} Satyrweed Bramble
 	["The Satyrweed Brambles grow all around the encampment."] = "Las zarzas ({object:507746}) crecen todo alrededor del campamento.",
 
-	-- Step 25: Korsa
+	-- Step 23: Korsa
 	-- {area:16234} Legashi Stronghold · {npc:236770} Korsa
 	["East to the {area:16234}: {npc:236770}, the missing Blackmaw scout, waits outside it."] = "Al este hasta {area:16234}: {npc:236770}, que desapareció explorando para los Faucenegra, espera afuera.",
 
-	-- Step 26: Graal
+	-- Step 24: Graal
 	-- {npc:237007} Graal · {npc:235892} Prince Halanox
 	["{npc:237007} is held at the north end of the stronghold: free {npc:237007} and see the breakout through. Careful: {npc:235892} (55, elite) stands just south of there, around 67,19."] = "Retienen a {npc:237007} en el extremo norte del bastión: libera a {npc:237007} y acompaña la fuga hasta el final. Cuidado: {npc:235892} (55, élite) está justo al sur de ahí, alrededor de 67,19.",
 
-	-- Step 27: The Legashi Stronghold: kill these as you meet them
+	-- Step 25: The Legashi Stronghold: kill these as you meet them
 	-- {area:16234} Legashi Stronghold
 	["The {area:16234}: kill these as you meet them"] = "{area:16234}: mata a estos según te los encuentres",
 	-- {npc:235892} Prince Halanox
 	["The Hellraisers, Soulstealers and Blackguards (53-54) hold the stronghold. Careful: {npc:235892} (55, elite) stands at its north-east end, around 67,19: leave him be."] = "Los Hellraisers, Soulstealers y Blackguards (53-54) ocupan el bastión. Cuidado: {npc:235892} (55, élite) está en su extremo noreste, alrededor de 67,19: déjalo en paz.",
 
-	-- Step 28: Master Feardred
+	-- Step 26: Master Feardred
 	-- {quest:86777} Master Feardred · {item:235471} Fel Mote
 	["{quest:86777} (53) walks the stronghold's south side; the {item:235471} floats nearby."] = "{quest:86777} (53) recorre el lado sur del bastión; la {item:235471} flota cerca.",
 
-	-- Step 30: The Legashi Cauldron
+	-- Step 28: The Legashi Cauldron
 	["Back west to the cauldron."] = "De vuelta al oeste hasta el caldero.",
 
-	-- Step 31: Ursolan
+	-- Step 29: Ursolan
 	-- {area:1225} Ursolan
 	["Back west to {area:1225}."] = "De vuelta al oeste hasta {area:1225}.",
 	-- {npc:11555} Gorn One Eye · {faction:576} Timbermaw Hold
 	["For {npc:11555} in {faction:576}, at the end of this part"] = "Para {npc:11555} en {faction:576}, al final de esta parte",
 
-	-- Step 32: Mosshoof Coursers
+	-- Step 30: Mosshoof Coursers
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
 	["Mosshoof Coursers"] = "Trotadores Pezuñamusgo",
 	-- {area:1225} Ursolan · {item:235509} Satyrweed Tincture
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser · Thunderhead Skystormers = {npc:6378} Thunderhead Skystormer
 	["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}, and the {item:235509} works on one brought low, three times."] = "",
 
-	-- Step 34: Furze
+	-- Step 32: Furze
 	-- {npc:235909} Furze
 	["Give {npc:235909} the panacea."] = "Dale la panacea a {npc:235909}.",
 
-	-- Step 36: To Timbermaw Hold
+	-- Step 34: To Timbermaw Hold
 	-- {area:1769} Timbermaw Hold
 	["To {area:1769}"] = "A {area:1769}",
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post · {area:1998} Talonbranch Glade
 	["Back to {zone:1448}: fly to {area:1997} (Horde) or {area:1998} (Alliance) and ride north up the road to the {zone:1448} mouth of the tunnel."] = "De vuelta a {zone:1448}: vuela a {area:1997} (Horda) o {area:1998} (Alianza) y cabalga al norte por el camino hasta la boca del túnel del lado de {zone:1448}.",
 
-	-- Step 37: Gorn One Eye
+	-- Step 35: Gorn One Eye
 	-- {npc:11555} Gorn One Eye · {npc:11558} Kernda · {npc:11557} Meilosh
 	["{npc:11555} stands just inside the tunnel, by {npc:11558} and {npc:11557}."] = "{npc:11555} está justo dentro del túnel, junto a {npc:11558} y {npc:11557}.",
 
-	-- Step 38: Chieftain Bloodmaw
+	-- Step 36: Chieftain Bloodmaw
 	-- {npc:9462} Chieftain Bloodmaw
 	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "{npc:9462} (55-56) dirige a los Muertobosque del Poblado Zarpavil, justo al oeste del túnel.",
 
-	-- Step 39: Gorn One Eye
+	-- Step 37: Gorn One Eye
 	-- {zone:1447} Azshara · {npc:235892} Prince Halanox
 	["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "Su siguiente tarea, Blackmaw Counter-Offensive, te manda de vuelta a {zone:1447} contra {npc:235892}, un élite de nivel 55: lleva a un amigo.",
+
+	-- Step 38: Winterfall Village
+	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
+	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} está en el este de {zone:1452}, justo pasando {area:2255}. Guarda cada {item:21383} que saquees (10 de reputación cada una más adelante). Los chamanes, vigías del cubil y ursas comparten sus puntos de aparición, así que mata a todos los fúrbolgs de la aldea para que aparezcan los que necesitas; más ursas recorren la cresta justo al suroeste de la aldea. {npc:10199} (raro) y {npc:10738}, en la cueva del fondo, dan 25 hasta Exaltado. Alianza: Intrusión Nevada de los Entrenadores de sables de invierno pide los mismos chamanes y ursas.",
+	-- {npc:10199} Grizzle Snowpaw
+	["{npc:10199}, rare"] = "{npc:10199}, raro",
+	-- {npc:10738} High Chief Winterfall
+	["{npc:10738}, elite"] = "{npc:10738}, élite",
+
+	-- Step 39: Back to Salfa
+	-- {npc:11556} Salfa
+	["Back to {npc:11556}"] = "Vuelve con {npc:11556}",
+	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
+	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} y {quest:8469} ya están abiertas: 50 de reputación por 5 plumas o 5 cuentas, cuantas veces quieras. No las entregues todavía.",
 
 	-- Step 40: Neutral to Friendly
 	["Neutral to Friendly"] = "De Neutral a Amistoso",
@@ -243,6 +244,7 @@ return {
 	-- ["Keep turning in feathers and beads until Exalted."] = "Sigue entregando plumas y cuentas hasta Exaltado.",
 	-- ["The northern Deadwood (level 53-55) hold the camps just south of the tunnel. Keep their feathers too."] = "Los Muertobosque del norte (nivel 53-55) ocupan los campamentos justo al sur del túnel. Guarda también sus plumas.",
 	-- ["The northern Deadwood camps by the tunnel are the densest feather spot (35% drop chance there). Hand feathers to {npc:15395} at the tunnel, or to {npc:11554} in the south."] = "Los campamentos Muertobosque del norte junto al túnel son el mejor lugar para plumas (35% de probabilidad allí). Entrega las plumas a {npc:15395} en el túnel, o a {npc:11554} en el sur.",
+	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "De Adverso a Neutral son 3.000: unas 540 muertes más después de estas misiones. Tres campamentos: los Muertobosque del norte junto a la boca del túnel del lado de {zone:1448}; los campamentos Nevada alrededor de {area:2246} y {area:2243}, justo al sur y sureste de {npc:11556} (los abrecaminos dan 6 por muerte, los vigías del cubil y los totémicos 5, la caminata más corta hasta una entrega); y {area:2244} en el este. Elige el menos concurrido. Guarda todas las plumas y cuentas.",
 	-- ["{area:2244} sits on the eastern side of {zone:1452}. Keep every {item:21383} you loot: {npc:11556} takes them."] = "{area:2244} está en el lado este de {zone:1452}. Guarda cada {item:21383} que obtengas: {npc:11556} los acepta.",
 	-- ["{area:2244}, the cave at the back. Clear the furbolgs around the mouth first, plant the torch, kill {npc:15623} and loot the Essence from his Demon Bag."] = "{area:2244}, la cueva del fondo. Despeja primero los fúrbolgs de la entrada, coloca la antorcha, mata a {npc:15623} y saquea la Esencia de su bolsa demoníaca.",
 	-- ["{faction:576} starts out Hostile, and its furbolgs in the tunnels attack until you reach Unfriendly. Every Deadwood and Winterfall furbolg you kill raises it, so the quests below pay twice. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:576} empieza en Hostil, y sus fúrbolgs de los túneles atacan hasta que llegues a Adverso. Cada fúrbolg Muertobosque y Nevada que mates la sube, así que las misiones de abajo rinden el doble. La ventaja Diplomático del Legado de Forever aumenta la reputación obtenida.",
