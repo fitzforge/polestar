@@ -6530,6 +6530,7 @@ L["The quest log's open and close sounds as Free mode turns on and off."] = "Os 
 L["Game menu click"] = "Clique no menu do jogo"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "O clique do botão do Polestar no menu do jogo, como fazem os próprios botões do menu."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Um toque curto quando chega um cartão de aviso, e na primeira vez que aparece o cartão de uma série de missões de classe. Desligado enquanto os efeitos sonoros do jogo estiverem desligados."
+L["Rare alert sound"] = "Som do alerta de raro"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Voltar para %s"

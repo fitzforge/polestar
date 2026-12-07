@@ -6612,6 +6612,7 @@ L["The quest log's open and close sounds as Free mode turns on and off."] = "自
 L["Game menu click"] = "遊戲選單點擊音"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "遊戲選單中 Polestar 按鈕的點擊音，與選單本身按鈕的點擊音相同。"
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "提醒卡片出現時，以及職業任務鏈的卡片首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
+L["Rare alert sound"] = "稀有警示音效"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"

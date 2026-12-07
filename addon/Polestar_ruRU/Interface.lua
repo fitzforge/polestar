@@ -6595,6 +6595,7 @@ L["The quest log's open and close sounds as Free mode turns on and off."] = "З�
 L["Game menu click"] = "Щелчок в игровом меню"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Щелчок кнопки Polestar в игровом меню, как щелкают собственные кнопки меню."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при появлении карточки-напоминания и при первом показе карточки цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
+L["Rare alert sound"] = "Звук оповещения о редком"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"

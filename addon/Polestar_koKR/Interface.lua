@@ -6612,6 +6612,7 @@ L["The quest log's open and close sounds as Free mode turns on and off."] = "자
 L["Game menu click"] = "게임 메뉴 클릭"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "게임 메뉴에 있는 Polestar 버튼의 클릭 소리로, 메뉴의 다른 버튼과 같은 소리입니다."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "사전 알림 카드가 나타날 때와 직업 연계 퀘스트 카드가 처음 표시될 때 울리는 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
+L["Rare alert sound"] = "희귀 알림 소리"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
