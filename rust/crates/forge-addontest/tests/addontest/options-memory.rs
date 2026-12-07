@@ -139,7 +139,10 @@ emit({ during = during, shown = PolestarOptions:IsShown(), text = PolestarOption
 
 #[test]
 fn the_settings_windows_memory_is_paid_only_after_it_opens_and_stays_within_its_budget() {
-	let out = run(r#"
+	// Three fresh runs, the median figure each: one run's GC count wobbles by a few KiB (hash-table growth,
+	// checkout path lengths), and a budget figured to the KiB (#5473 opened 4646 KiB against a 4646 budget)
+	// must not trip on that wobble. The budgets themselves do not move mid-freeze.
+	let script = r#"
 local base = full()
 collectgarbage("stop")
 assert(Polestar.UI.LoadOptions())
@@ -149,18 +152,28 @@ local loaded = full() - base
 Polestar.Fire("SHOW_OPTIONS")
 stub.advance(0.5)
 local opened = full() - base
-emit({ core = base, loaded = loaded, opened = opened, peak = peak, shown = PolestarOptions:IsShown() })"#);
-	assert_eq!(out["shown"], true);
+emit({ core = base, loaded = loaded, opened = opened, peak = peak, shown = PolestarOptions:IsShown() })"#;
+	let mut runs = vec![];
+	for _ in 0..3 {
+		let out = run(script);
+		assert_eq!(out["shown"], true);
+		runs.push(out);
+	}
+	let median = |k: &str| {
+		let mut v: Vec<f64> = runs.iter().map(|o| n(&o[k])).collect();
+		v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+		v[1]
+	};
 	let mut over = vec![];
 	for (k, budget) in [("loaded", LOADED), ("opened", OPENED), ("peak", PEAK)] {
-		let v = n(&out[k]);
-		eprintln!("Polestar_Options {k}: {v:.0} KiB (budget {budget}; core at login {:.0})", n(&out["core"]));
+		let v = median(k);
+		eprintln!("Polestar_Options {k}: {v:.0} KiB median of 3 (budget {budget}; core at login {:.0})", median("core"));
 		if v > budget {
 			over.push(format!("{k} {v:.0} KiB > {budget}"));
 		}
 	}
 	// A real cost moved out of the login (the window's code is not a few lines).
-	assert!(n(&out["loaded"]) > 200.0, "the window's addon holds the window: {}", out["loaded"]);
+	assert!(median("loaded") > 200.0, "the window's addon holds the window: {}", median("loaded"));
 	assert!(over.is_empty(), "over budget: {}", over.join(", "));
 }
 
