@@ -681,7 +681,12 @@
 			"rewards": [],
 			"choices": [],
 			"preAny": [],
-			"xp": 250
+			"xp": 250,
+			"kind": "solo",
+			"logArea": 9,
+			"logZone": 1429,
+			"seen": true,
+			"money": 0
 		},
 		"176": {
 			"id": 176,
@@ -740,7 +745,11 @@
 			"preAny": [
 				7,
 				783
-			]
+			],
+			"kind": "group-elite",
+			"logArea": 12,
+			"logZone": 1429,
+			"money": 0
 		}
 	},
 	"instances": {

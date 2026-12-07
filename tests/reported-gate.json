@@ -1828,6 +1828,9 @@
 		] },
 		"4928": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in" }
+		] },
+		"3996": { "tests": [
+			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
 		] }
 	},
 	"seedDrift": {
