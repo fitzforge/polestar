@@ -888,6 +888,13 @@ function C_AddOns.GetAddOnInfo(name)
 	local enabled = q.installed[name] == true or stub.addonsLoaded[name] == true
 	return name, name, "", enabled, enabled and nil or "DISABLED", "INSECURE"
 end
+-- 2 (on for every character) while enabled, 0 while disabled, as the client
+-- gives it for an addon that has not loaded yet.
+local enableState = C_AddOns.GetAddOnEnableState
+function C_AddOns.GetAddOnEnableState(name, character)
+	if q.installed[name] == nil and not stub.addonsLoaded[name] then return enableState(name, character) end
+	return (q.installed[name] or stub.addonsLoaded[name]) and 2 or 0
+end
 
 ---------------------------------------------------------------------------
 -- Engine, Nav, Pins fakes and the map half of Compat
