@@ -1503,13 +1503,16 @@ NPC's or object's (its spawn, or your `@x,y` at it):
   The records come from players' recordings, where at least two sessions
   doing such a goal near its point stood indoors three times as often as
   outdoors and the walking grid has one indoor floor there: a mine's or
-  cave's floor no NPC or object gives.
+  cave's floor no NPC or object gives. A record can also say a spot is
+  outdoors, above a cave: the walk to the Fleshflay Raveners, which have no
+  spawn heights, went into the furbolgs' cave under them (#5204).
 
 The same rule gives a height, each from its own point, to the other spawn
 places of such a goal (`spots`: a place within 15 yards of one of its spawns;
 the centre of a camp farther from each, the nearest of its spawns within the
 camp's own radius: the Incendosaurs' camps in the tunnels under Searing Gorge
-lie 19 to 26 yards from their nearest spawn, #4352) and to every candidate of a
+lie 19 to 26 yards from their nearest spawn, #4352; a spot no spawn gives a
+height, a record of `data/goal-heights.json` within 5 yards of it) and to every candidate of a
 smart target (`nearest`, class and profession trainers, by the candidate's
 own NPC), so the walk to the place or NPC the arrow picks ends on its floor
 too. Any other `goto`, `explore` (places), `collect … nearest`'s farm spots
