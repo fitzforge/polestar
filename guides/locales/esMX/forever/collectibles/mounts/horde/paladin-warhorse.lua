@@ -24,5 +24,5 @@ return {
 
 	-- Step 3: Summon Warhorse
 	-- {npc:246378} Danitha Morr · {area:16602} Bandarion Keep · {quest:94971} A Paladin's Steed · {spell:1279399} Summon Warhorse
-	["{npc:246378}, upstairs in {area:16602}, offers {quest:94971} at 40: accept it and hand it straight back. It teaches you {spell:1279399} and Apprentice Riding together, so you need no horse and no riding trainer."] = "{npc:246378}, en el piso de arriba de {area:16602}, ofrece {quest:94971} a nivel 40: acéptala y entrégala de inmediato. Te enseña {spell:1279399} y a montar al mismo tiempo, así que no necesitas caballo ni instructor de equitación.",
+	["{npc:246378}, upstairs in {area:16602}, offers {quest:94971} at 40: accept it and hand it straight back. It teaches you {spell:1279399} and Apprentice Riding together, so you need no horse and no riding trainer."] = "{npc:246378}, en el piso de arriba de {area:16602}, ofrece {quest:94971} a nivel 40: acéptala y entrégala de inmediato. Te enseña {spell:1279399} y Aprendiz jinete al mismo tiempo, así que no necesitas caballo ni instructor de equitación.",
 }

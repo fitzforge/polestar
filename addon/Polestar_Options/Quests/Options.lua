@@ -22,6 +22,10 @@ local function objectivesOff() return not ns.Get("qol.questDB") or not ns.Get("q
 local function areasOff() return objectivesOff() or ns.Get("qol.objectiveSpots") == "icons" end
 local function guideOff() return not ns.Get("qol.questDB") or not ns.Get("qol.guideHighlight") end
 local function platesOff() return not ns.Get("qol.questDB") or not ns.Get("qol.nameplateIcons") end
+-- Why the nameplate rows of another section are grey (their tooltip).
+local function platesWhy()
+	return string.format(L["Turn on %s first."], L["Nameplate icons"])
+end
 local function tooltipsOff() return not ns.Get("qol.questDB") or not ns.Get("qol.questTooltips") end
 
 -- "Your level", "+5", "Any level" at the top of the slider.
@@ -71,6 +75,11 @@ if Q then
 					help = L["Enlarge and light up the markers of the quests in your guide's current step."] },
 				{ kind = "toggle", key = "qol.guideDim", label = L["Dim other quests"], disabled = guideOff, child = true,
 					help = L["While a guide runs, fade every quest marker that is not part of its current step."] },
+				-- Questing > Quests > Nameplate icons' cog links here (that tab holds 22 settings at most).
+				{ kind = "dropdown", key = "qol.nameplateShow", label = L["Nameplate shows"], disabled = platesOff, offWhy = platesWhy,
+					search = "nameplates, counter, progress, quest icon, sword, bag, hide icon, hide count",
+					help = L["The task's icon (a sword to kill, a bag to loot) and your progress, or only one of them."],
+					choices = { { value = "both", label = L["Icon and progress"] }, { value = "icon", label = L["Icon only"] }, { value = "count", label = L["Progress only"] } } },
 			},
 		},
 		-- Quest data: the database's switch in its card's header (Quests/QuestDB.lua),
@@ -93,11 +102,15 @@ if Q then
 					search = "duplicate, twice, double, native, blizzard",
 					help = L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] },
 				{ kind = "toggle", key = "qol.nameplateIcons", label = L["Nameplate icons"], disabled = dbOff, search = "nameplates, quest mobs, plates, progress",
-					help = L["Show a quest icon and your progress, like 3/10, on nameplates of mobs you still need."] },
-				{ kind = "dropdown", key = "qol.nameplateIconSide", label = L["Nameplate icon position"], disabled = platesOff, child = true,
-					search = "nameplates, move icon, overlap, quest icon, counter",
-					help = L["Where the quest icon and your progress sit on a nameplate: left or right of the health bar, or above the name. Move them if another addon's icon covers them."],
-					choices = { { value = "left", label = L["Left"] }, { value = "right", label = L["Right"] }, { value = "above", label = L["Above"] } } },
+					help = L["Show a quest icon and your progress, like 3/10, on nameplates of mobs you still need."],
+					more = {
+						{ kind = "dropdown", key = "qol.nameplateIconSide", label = L["Position"], disabled = platesOff,
+							search = "nameplates, move icon, overlap, quest icon, counter",
+							help = L["Where the quest icon and your progress sit on a nameplate: left or right of the health bar, or above the name. Move them if another addon's icon covers them."],
+							choices = { { value = "left", label = L["Left"] }, { value = "right", label = L["Right"] }, { value = "above", label = L["Above"] } } },
+						-- At home under Map > Guide & quests > Quest markers (this tab holds 22 settings at most).
+						Ref("dropdown", "qol.nameplateShow", { label = L["Show"], disabled = platesOff }),
+					} },
 			},
 		},
 		-- Quest items: what bags and buying do with a quest's items (QoL adds the auction house's row).
@@ -138,13 +151,29 @@ if ns.Free then
 			{ kind = "button", icon = "icon-freemode", button = L["Open"], label = L["Free mode"], search = SEARCH,
 				help = L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."],
 				onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("main") end end },
-			{ kind = "dropdown", key = "free.pick", label = L["Which quest first"], search = SEARCH,
-				choices = { { value = "balanced", label = L["Balanced"] }, { value = "near", label = L["Nearest first"] }, { value = "xp", label = L["Most XP a minute first"] } },
-				help = L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] },
-			{ kind = "toggle", key = "free.hints", label = L["Zone hints"], search = SEARCH .. ", zone, where to quest",
-				help = L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] },
+			{ kind = "dropdown", key = "free.pick", label = L["Which quest first"], search = SEARCH .. ", rewards, gold, reputation, level 60, max level",
+				-- At the level cap the third order is the best rewards (the door's Free.PickLabel).
+				choices = function()
+					local out = {}
+					for _, r in ipairs(ns.Free.ORDERS) do out[#out + 1] = { value = r, label = ns.Free.PickLabel(r) } end
+					return out
+				end,
+				help = L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] },
+			{ kind = "toggle", key = "free.hints", label = L["Zone hints"], search = SEARCH .. ", zone, where to quest, travel steps, go to",
+				help = L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] },
 			{ kind = "toggle", key = "free.details", label = L["XP and drop rates"], search = SEARCH .. ", drop chance",
 				help = L["The XP each hand-in pays, and a collect whose items rarely drop says so."] },
+		},
+	})
+	if not ok and geterrorhandler then geterrorhandler()(err) end
+	-- Its group and dungeon quests, in the Group tab's Group section with the party's settings (the Quests tab is
+	-- full).
+	ok, err = ns.RegisterOptions({
+		page = L["Questing"], tab = L["Group"], section = L["Group"],
+		controls = {
+			{ kind = "dropdown", key = "free.group", label = L["Group and dungeon quests"], search = SEARCH .. ", group, dungeon, raid, party",
+				choices = { { value = "party", label = L["Only first in a group"] }, { value = "normal", label = L["Order normally"] } },
+				help = L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] },
 		},
 	})
 	if not ok and geterrorhandler then geterrorhandler()(err) end

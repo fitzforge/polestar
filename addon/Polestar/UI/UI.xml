@@ -32,8 +32,10 @@
 	<Script file="ClassToast.lua"/>
 	<Script file="DungeonToast.lua"/>
 	<Script file="SpellCards.lua"/>
+	<Script file="TrainerPanel.lua"/>
 	<Script file="UpdateCard.lua"/>
 	<Script file="AuctionBuys.lua"/>
+	<Script file="LiminalCard.lua"/>
 	<Script file="JourneyPanel.lua"/>
 	<Script file="GamepadGuide.lua"/>
 	<Script file="GearPick.lua"/>
@@ -58,6 +60,7 @@
 	<Script file="Packs.lua"/>
 	<Script file="Import.lua"/>
 	<Script file="Thanks.lua"/>
+	<Script file="Marks.lua"/>
 	<Script file="OptionsLoader.lua"/>
 	<Script file="Toasts.lua"/>
 	<Script file="Trackers.lua"/>

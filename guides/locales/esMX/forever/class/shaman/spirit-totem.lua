@@ -34,7 +34,7 @@ return {
 	["{item:7068}: Burning Exiles"] = "{item:7068}: Exiliados ardientes",
 	-- {item:7067} Elemental Earth
 	-- plural, as words: Rumbling Exiles = {npc:2592} Rumbling Exile
-	["{item:7067}: Rumbling Exiles"] = "{item:7067}: Exiliados resonadores",
+	["{item:7067}: Rumbling Exiles"] = "{item:7067}: Exiliados estruendosos",
 	-- {item:7070} Elemental Water · {zone:1447} Azshara
 	-- plural, as words: Cresting Exiles = {npc:2761} Cresting Exile
 	["{item:7070}: Cresting Exiles, or {zone:1447}'s water patches"] = "{item:7070}: exiliados encrestados ({npc:2761}), o los charcos de agua de {zone:1447}",
@@ -47,7 +47,7 @@ return {
 	["Spider eye and bear claw"] = "Ojo de araña y garra de oso",
 	-- {area:813} Bulwark · {zone:1422} Western Plaguelands · {area:3197} Chillwind Camp · {item:20610} Bloodshot Spider Eye · {spell:3427} Infected Wound · {item:20611} Thick Black Claw · {area:159} Brill
 	-- plural, as words: Venom Mist Lurkers = {npc:1822} Venom Mist Lurker · Diseased Black Bears = {npc:1815} Diseased Black Bear · Carrion Vultures = {npc:1809} Carrion Vulture · Plague Lurkers = {npc:1824} Plague Lurker
-	["Eight of each. Fly or ride to the {area:813} and on to the west edge of the {zone:1422}, north-west of {area:3197}: the Venom Mist Lurkers (level 50-51, they poison) give the {item:20610} and the Diseased Black Bears (level 51-52, {spell:3427}) the {item:20611}, one kill in five each; the two Carrion Vultures there drop either. The bigger Diseased Grizzlies and Plague Lurkers further east almost never drop them. A few bears and lurkers also roam south-east of {area:159} in Tirisfal."] = "Ocho de cada uno. Vuela o ve a {area:813} y sigue hasta el borde oeste de {zone:1422}, al noroeste de {area:3197}: los acechadores Bruma Venenosa (nivel 50-51, envenenan) dan {item:20610} y los osos negros enfermos (nivel 51-52, {spell:3427}) {item:20611}, una muerte de cada cinco cada uno; los dos buitres carroñeros de ahí sueltan cualquiera. Los osos pardos enfermos y los acechadores de la peste, más grandes, más al este, casi nunca los sueltan. Algunos osos y acechadores también rondan al sureste de {area:159}, en Tirisfal.",
+	["Eight of each. Fly or ride to the {area:813} and on to the west edge of the {zone:1422}, north-west of {area:3197}: the Venom Mist Lurkers (level 50-51, they poison) give the {item:20610} and the Diseased Black Bears (level 51-52, {spell:3427}) the {item:20611}, one kill in five each; the two Carrion Vultures there drop either. The bigger Diseased Grizzlies and Plague Lurkers further east almost never drop them. A few bears and lurkers also roam south-east of {area:159} in Tirisfal."] = "Ocho de cada uno. Vuela o ve a {area:813} y sigue hasta el borde oeste de {zone:1422}, al noroeste de {area:3197}: los rondadores Brumatósigo (nivel 50-51, envenenan) dan {item:20610} y los osos negros malsanos (nivel 51-52, {spell:3427}) {item:20611}, una muerte de cada cinco cada uno; los dos buitres carroñeros de ahí sueltan cualquiera. Los osos pardos enfermos y los rondadores de peste, más grandes, más al este, casi nunca los sueltan. Algunos osos y acechadores también rondan al sureste de {area:159}, en Tirisfal.",
 
 	-- Step 7: The Sunken Temple
 	-- {area:1417} Sunken Temple

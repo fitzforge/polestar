@@ -117,10 +117,10 @@ return {
 
 	-- Step 27: Laughing Sisters
 	-- plural, as words: Laughing Sisters = {npc:4054} Laughing Sister
-	["Laughing Sisters"] = "Hermanas risueñas",
+	["Laughing Sisters"] = "Hermanas sonrientes",
 	-- {area:426} Raynewood Retreat · {npc:12677} Shadumbra · {npc:4721} Zangen Stonehoof · {item:5867} Etched Phial
 	-- plural, as words: Laughing Sisters = {npc:4054} Laughing Sister
-	["The Laughing Sisters, dryads, wander {area:426} around {npc:12677}'s woods; one of them drops {npc:4721}'s {item:5867}, which can take several kills."] = "Las Hermanas risueñas, dríades, deambulan por {area:426} alrededor del bosque de {npc:12677}; una de ellas suelta {item:5867} de {npc:4721}, lo que puede requerir varias muertes.",
+	["The Laughing Sisters, dryads, wander {area:426} around {npc:12677}'s woods; one of them drops {npc:4721}'s {item:5867}, which can take several kills."] = "Las Hermanas sonrientes, dríades, deambulan por {area:426} alrededor del bosque de {npc:12677}; una de ellas suelta {item:5867} de {npc:4721}, lo que puede requerir varias muertes.",
 	-- {item:5867} Etched Phial · {npc:4054} Laughing Sister
 	["{item:5867}, from a {npc:4054}"] = "{item:5867}, de una {npc:4054}",
 
@@ -136,7 +136,7 @@ return {
 
 	-- Step 30: Mystral Lake
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
-	["Befouled Water Elementals drift around the lake's shores; the gazebo stands on the island, overlooking the Alliance outpost."] = "Los elementales de agua contaminados flotan por las orillas del lago; el mirador está en la isla, frente al puesto de la Alianza.",
+	["Befouled Water Elementals drift around the lake's shores; the gazebo stands on the island, overlooking the Alliance outpost."] = "Los elementales de agua podrida flotan por las orillas del lago; el mirador está en la isla, frente al puesto de la Alianza.",
 	["Underwater"] = "Bajo el agua",
 	["Gazebo"] = "Mirador",
 
@@ -379,7 +379,7 @@ return {
 	["Gravelsnout kobolds and {quest:1131}"] = "Kóbolds Gravamorro y {quest:1131}",
 	-- {quest:1131} Steelsnap · {npc:3441} Melor Stonehoof
 	-- plural, as words: Gravelsnout Diggers = {npc:4113} Gravelsnout Digger · Pesterhide Snarlers = {npc:4249} Pesterhide Snarler
-	["North-west of Whitereach Post the Gravelsnout Diggers and Surveyors dig in the far western hills; one of them drops the ore sample. {quest:1131}, a lone hyena, prowls the same hills with the Pesterhide Snarlers: his rib is {npc:3441}'s.\nCareful: {quest:1131} is level 30 and the kobolds 28-29: pull them one at a time."] = "Al noroeste de Whitereach Post, los cavadores y supervisores Gravamorro excavan en las colinas del extremo oeste; uno de ellos suelta la muestra de mineral. {quest:1131}, una hiena solitaria, merodea por las mismas colinas con los gruñidores Pestillejo: su costilla es para {npc:3441}.\nCuidado: {quest:1131} es de nivel 30 y los kóbolds de 28-29: atráelos de uno en uno.",
+	["North-west of Whitereach Post the Gravelsnout Diggers and Surveyors dig in the far western hills; one of them drops the ore sample. {quest:1131}, a lone hyena, prowls the same hills with the Pesterhide Snarlers: his rib is {npc:3441}'s.\nCareful: {quest:1131} is level 30 and the kobolds 28-29: pull them one at a time."] = "Al noroeste del Campamento del Tramo Blanco, los cavadores y supervisores Gravamorro excavan en las colinas del extremo oeste; uno de ellos suelta la muestra de mineral. {quest:1131}, una hiena solitaria, merodea por las mismas colinas con los gruñidores Pestillejo: su costilla es para {npc:3441}.\nCuidado: {quest:1131} es de nivel 30 y los kóbolds de 28-29: atráelos de uno en uno.",
 	-- plural, as words: Gravelsnout Diggers = {npc:4113} Gravelsnout Digger
 	["Ore Sample, from the Gravelsnout Diggers and Surveyors"] = "Muestra de mineral, de los cavadores y supervisores Gravamorro",
 
@@ -389,7 +389,7 @@ return {
 
 	-- Step 87: Roguefeather Den
 	-- {area:487} Roguefeather Den · {npc:4877} Jandia · {npc:4490} Grenka Bloodscreech · {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
-	["South of Darkcloud Pinnacle the Screeching harpies hold {area:487}; {npc:4877}'s stolen supplies lie on the ground around it.\nCareful: the harpies (28-29) stand in packs and the Windcallers cast from range: pull at the edge. {npc:4490} (31) waits deeper in the den: leave her for {npc:2986}'s {quest:1150} at about 30, in the next guide."] = "Al sur de Darkcloud Pinnacle, las arpías estridentes ocupan {area:487}; los suministros robados de {npc:4877} están en el suelo a su alrededor.\nCuidado: las arpías (28-29) están en grupos y las clamavientos lanzan hechizos a distancia: atráelas desde el borde. {npc:4490} (31) espera más adentro en la guarida: déjala para {quest:1150} de {npc:2986}, a nivel 30 aprox., en la siguiente guía.",
+	["South of Darkcloud Pinnacle the Screeching harpies hold {area:487}; {npc:4877}'s stolen supplies lie on the ground around it.\nCareful: the harpies (28-29) stand in packs and the Windcallers cast from range: pull at the edge. {npc:4490} (31) waits deeper in the den: leave her for {npc:2986}'s {quest:1150} at about 30, in the next guide."] = "Al sur de la Cumbre de la Nube Negra, las arpías estridentes ocupan {area:487}; los suministros robados de {npc:4877} están en el suelo a su alrededor.\nCuidado: las arpías (28-29) están en grupos y las clamavientos lanzan hechizos a distancia: atráelas desde el borde. {npc:4490} (31) espera más adentro en la guarida: déjala para {quest:1150} de {npc:2986}, a nivel 30 aprox., en la siguiente guía.",
 	-- {quest:98069} Stolen Freewind Supplies
 	["{quest:98069}, on the ground around the den"] = "{quest:98069}, en el suelo alrededor de la guarida",
 

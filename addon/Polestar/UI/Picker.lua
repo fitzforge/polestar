@@ -1969,6 +1969,12 @@ local function buildDetails()
 	d.LeadWhy:SetJustifyV("TOP")
 	d.LeadWhy:SetWidth(DETAIL_W - DPAD * 2)
 	d.LeadWhy:Hide()
+	-- Where players usually start and finish a leveling guide, under the chips (UI.GuideRouteLine).
+	d.RouteLine = W.Text(d, "note", "textDim")
+	d.RouteLine:SetWordWrap(true)
+	d.RouteLine:SetJustifyV("TOP")
+	d.RouteLine:SetWidth(DETAIL_W - DPAD * 2)
+	d.RouteLine:Hide()
 	-- What a leveling guide is worth in levels; hovering opens its panel
 	-- (UI/LevelTip.lua) on the window.
 	d.XP = UI.LevelTip.Chip(d, win)
@@ -2076,6 +2082,7 @@ local function renderDetails(byId, tabs, active)
 		for _, p in ipairs(parts) do p:Hide() end
 		d.LeadHead:Hide()
 		d.LeadWhy:Hide()
+		d.RouteLine:Hide()
 		for _, c in ipairs(d.Chips) do c:Hide() end
 		UI.LevelTip.Set(d.XP, nil)
 		for _, f in ipairs(d.Facts) do
@@ -2163,7 +2170,18 @@ local function renderDetails(byId, tabs, active)
 	if type(g.races) == "table" then for _, race in ipairs(g.races) do addChip(UI.RaceName(race)) end end
 	if type(g.classes) == "table" then for _, cl in ipairs(g.classes) do addChip(UI.ClassName(cl)) end end
 	for i = n + 1, #d.Chips do d.Chips[i]:Hide() end
-	y = y + (line + 1) * W.CHIP_H + line * 6 + 16
+	y = y + (line + 1) * W.CHIP_H + line * 6
+	-- A leveling guide's levels are where the route keeps you, not where it starts and ends ("Tanaris 46-48" read as
+	-- "takes you from 46 to 48"): under the chips, where players usually start and finish it.
+	local routeLine = UI.GuideRouteLine(g)
+	d.RouteLine:SetShown(routeLine ~= nil)
+	if routeLine then
+		d.RouteLine:SetText(routeLine)
+		d.RouteLine:ClearAllPoints()
+		d.RouteLine:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -(y + 8))
+		y = y + 8 + d.RouteLine:GetStringHeight()
+	end
+	y = y + 16
 
 	-- Progress: GetGuideState, plus the tab's step when it is open.
 	local state, done, total = guideState(g.id)
@@ -3397,7 +3415,7 @@ ns.On("GUIDE_CHANGED", function(id)
 	end)
 end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "ui.pickerCollapsed" or path == "" or path == "ui" then P.Render() end
+	if path == "ui.pickerCollapsed" or path == "behavior.suggestFrom" or path == "behavior" or path == "" or path == "ui" then P.Render() end
 end)
 local function guidesChanged()
 	factCache = {}

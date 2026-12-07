@@ -1537,6 +1537,79 @@ emit(Q.NameplateCount("nameplate1"))
 	assert_eq!(out[2], json!("3/10"), "the count still shows");
 }
 
+// The icon says the task, as the guide's steps do: a sword for a mob to kill,
+// a bag for one that drops a quest item, the sword when it counts for both.
+// qol.nameplateShow leaves out the progress ("icon") or the icon ("count",
+// the progress in the icon's place; a plate with no progress carries nothing).
+// With Questie installed the icons stay Polestar's own: nothing is read from its folder.
+#[test]
+fn nameplate_icons_show_the_task_and_the_progress_or_one_of_them() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+local function blizzard(plate)
+	local uf = CreateFrame("Frame", nil, plate)
+	plate.UnitFrame = uf
+	uf.healthBar = CreateFrame("StatusBar", nil, uf)
+	uf.healthBar:SetSize(120, 8)
+	uf.healthBar.label = "bar"
+end
+local function seen()
+	sq.removePlate("nameplate1")
+	sq.addPlate("nameplate1", 6, false, blizzard)
+	stub.advance(0.1)
+	local f = Q.NameplateIcon("nameplate1")
+	if not (f and f:IsShown()) then return "none" end
+	local tex = f.tex:IsShown() and (f.tex:GetTexture() or "?"):match("([^\\]+)$") or "no icon"
+	local cp, cr, crp, cx = f.count:GetPoint(1)
+	return { icon = tex, count = Q.NameplateCount("nameplate1") or "no count", at = cp .. " " .. (cr == f and "icon" or "?") .. " " .. crp .. " " .. cx }
+end
+emit(Polestar.GetDefault("qol.nameplateShow"))
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+stub.advance(0.3)
+emit(seen())
+w.accept(7, { { text = "Kobold Vermin slain: 3/10", type = "monster", required = 10 } })
+w.progress(7, 1, 3)
+stub.advance(0.3)
+emit(seen())
+Polestar.Set("qol.nameplateShow", "icon")
+emit(seen())
+Polestar.Set("qol.nameplateShow", "count")
+emit(seen())
+Polestar.Set("qol.nameplateIconSide", "right")
+emit(seen())
+-- one kill, no progress to show: nothing on the plate with the icon off
+w.accept(7, { { text = "Kobold Vermin slain: 0/1", type = "monster", required = 1 } })
+w.abandon(60)
+stub.advance(0.3)
+emit(seen())
+Polestar.Set("qol.nameplateShow", "both")
+emit(seen())
+-- Questie installed: still Polestar's own sword and bag
+local loaded = C_AddOns.IsAddOnLoaded
+C_AddOns.IsAddOnLoaded = function(name) return name == "Questie" or loaded(name) end
+emit(seen())
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+w.abandon(7)
+stub.advance(0.3)
+emit(seen())
+"#,
+		"w.complete({ 783 })",
+	);
+	assert_eq!(out[0], json!("both"));
+	assert_eq!(out[1], json!({ "icon": "plate-collect", "count": "0/8", "at": "RIGHT icon LEFT -2" }), "a loot: the bag");
+	assert_eq!(out[2], json!({ "icon": "plate-kill", "count": "3/10 · 0/8", "at": "RIGHT icon LEFT -2" }), "a kill and a loot: the sword");
+	assert_eq!(out[3], json!({ "icon": "plate-kill", "count": "no count", "at": "RIGHT icon LEFT -2" }), "icon only");
+	assert_eq!(out[4], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "RIGHT icon RIGHT 0" }), "progress only, in the icon's place");
+	assert_eq!(out[5], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "LEFT icon LEFT 0" }), "right of the bar");
+	assert_eq!(out[6], json!("none"), "progress only and none to show");
+	assert_eq!(out[7], json!({ "icon": "plate-kill", "count": "no count", "at": "LEFT icon RIGHT 2" }));
+	assert_eq!(out[8]["icon"], json!("plate-kill"), "Polestar's sword, Questie or not");
+	assert_eq!(out[9]["icon"], json!("plate-collect"), "Polestar's bag, Questie or not");
+}
+
 #[test]
 fn turning_the_database_off_clears_every_layer() {
 	let db = fixture();
@@ -1601,7 +1674,7 @@ emit(other)
 			"nameplateIconSide": "left", "questLevels": true, "guideHighlight": true, "guideDim": false,
 		})
 	);
-	assert_eq!(out[1]["Questing"], json!(["qol.questDB+help", "qol.questTooltips+help", "qol.nameplateIcons+help", "qol.nameplateIconSide+help", "qol.questLevels+help"]));
+	assert_eq!(out[1]["Questing"], json!(["qol.questDB+help", "qol.questTooltips+help", "qol.nameplateIcons+help", "qol.questLevels+help"]));
 	assert_eq!(
 		out[1]["Map"],
 		json!([
@@ -2006,9 +2079,9 @@ emit({{ look(), centre().focus }})
 	assert_eq!(alpha(&out[1][0]), vec![0.6], "the step's quest: full");
 }
 
-// The full-scan indexes (the item tooltip's "Starts a quest", the loot line, closes, follow-ups) read the one
-// field they need from the data's text: no quest record is decoded to build them (that cost ~55 ms and ~6 MB of
-// garbage each on the full database, in the frame that first asked).
+// The full-scan indexes (the item tooltip's "Starts a quest", the loot line, closes, follow-ups, and the
+// leftover bag-mark item index) read only the fields they need from the data's text: no quest record is decoded
+// to build them (that cost ~55 ms and ~6 MB of garbage each on the full database, in the frame that first asked).
 #[test]
 fn the_quest_indexes_are_built_without_decoding_a_record_and_answer_as_before() {
 	let db = fixture();
@@ -2018,8 +2091,16 @@ fn the_quest_indexes_are_built_without_decoding_a_record_and_answer_as_before() 
 local mt = getmetatable(Q._data.quests)
 local get, reads = mt.__index, 0
 mt.__index = function(t, id) reads = reads + 1; return get(t, id) end
+Q.ITEM_SLICE = 3
 local answers = { started = Q.StartedBy(1972), closed14 = Q.ClosedBy(14), closed15 = Q.ClosedBy(15),
 	after783 = Q.FollowUps(783), after33 = Q.FollowUps(33), after60 = Q.FollowUps(60), none = Q.StartedBy(4) or false }
+Q.ItemQuests(750)
+local frames = 0
+while Q.ItemQuests(750) == nil and frames < 20 do stub.frameTimers(); frames = frames + 1 end
+answers.item750 = Q.ItemQuests(750)
+answers.item1972 = Q.ItemQuests(1972)
+answers.item772 = Q.ItemQuests(772)
+answers.itemNone = Q.ItemQuests(4) or false
 mt.__index = get
 emit(reads)
 emit(answers)
@@ -2027,7 +2108,14 @@ emit(answers)
 		"",
 	);
 	assert_eq!(out[0], 0, "no record decoded");
-	assert_eq!(out[1], json!({ "started": [17], "closed14": [15], "closed15": [14], "after783": [7], "after33": [19], "after60": [19], "none": false }));
+	assert_eq!(
+		out[1],
+		json!({
+			"started": [17], "closed14": [15], "closed15": [14],
+			"after783": [7], "after33": [19], "after60": [19], "none": false,
+			"item750": [33], "item1972": [17], "item772": [19, 60], "itemNone": false
+		})
+	);
 }
 
 // #2535, #2539, #2543: a quest done by talking to a friendly NPC (The True Masters' Ragged John) is a talk objective
