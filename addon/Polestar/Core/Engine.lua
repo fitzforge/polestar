@@ -5242,9 +5242,23 @@ function Own.useItemName(goal)
 	return ns.Names.Item(id) or goal.startItemName
 end
 
+-- Items that stand in for one another in a buy or an equip: for the Fishing
+-- Pole, any fishing pole (#5183: a Strong Fishing Pole in the bags or in hand
+-- held the fishing guides at "Buy Fishing Pole").
+Own.ALIKE = { [6256] = { 6256, 6365, 6366, 6367, 12225, 19022, 19970 } }
+-- How many of item (or of what stands in for it, Own.ALIKE) the bags hold, and
+-- the hands for a stand-in.
+function Own.alikeCount(item)
+	local C, list = Compat(), Own.ALIKE[item]
+	if not list then return C.GetItemCount(item) end
+	local n = 0
+	for _, id in ipairs(list) do n = n + (C.GetItemCount(id) or 0) + (C.IsItemEquipped(id) and 1 or 0) end
+	return n
+end
+
 local function countState(goal)
 	local need = Own.needOf(goal)
-	local have = Compat().GetItemCount(goal.item)
+	local have = goal.t == "buy" and Own.alikeCount(goal.item) or Compat().GetItemCount(goal.item)
 	return have >= need, have < need and have or need, need
 end
 
@@ -6224,6 +6238,9 @@ function Own.goalDoneLive(s, g, goal)
 		-- The item is worn; `off`: it is not.
 		if isManual(goal) then return false end
 		local worn = C.IsItemEquipped(goal.item)
+		for _, id in ipairs(worn == false and Own.ALIKE[goal.item] or NONE) do
+			if C.IsItemEquipped(id) then worn = true end
+		end
 		if worn == nil then return false end
 		return worn ~= (goal.off == true)
 	elseif t == "money" then
