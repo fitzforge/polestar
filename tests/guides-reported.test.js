@@ -8403,6 +8403,18 @@ test(`${ARATHI}: Fyurie's report (#1319): MacKreel's Moonshine is taken after Ko
 	for (const i of [accept, turnin]) assert.ok(!list[i].goal.only?.races, `${list[i].goal.t} 647 is open to every Alliance race`);
 });
 
+// --- #4788 (BestOfLazy, cameronmoten's #4043): the jump down to Foggy MacKreel on the broken Thandol Span needs a speed
+// boost. Players of all nine classes take the quest (54 people in recordings), so the pickup stays for everyone and its tip
+// names a boost per class and a Swiftness Potion for the rest, and how to pass it without one.
+test(`${ARATHI}: BestOfLazy's report (#4788): MacKreel's pickup names a speed boost for every class`, { skip }, () => {
+	const list = goals(ARATHI);
+	const accept = list[at(list, 'accept 647', is('accept', 647))];
+	const tips = [accept.step.note, accept.step.tip].flat().filter(Boolean).join(' ');
+	for (const boost of ['Sprint', 'Travel Form', 'Aspect of the Cheetah', 'Swiftness Potion']) assert.ok(tips.includes(boost), `the tip names ${boost}: ${tips}`);
+	assert.ok(tips.includes('skip this step'), 'and what to do without one');
+	assert.ok(!accept.goal.only?.classes && !accept.step.only?.classes, 'no class filter');
+});
+
 // --- Timed-quest check (2026-11-08, #1319's pattern): A Meal Served Cold (212) must be back with Angus Stern in Stormwind
 // within 30 minutes. The route took it in Stormwind in 30-40/05 and handed it in two guides later: it always ran out. Left out.
 test('A Meal Served Cold (30-minute limit) is in no leveling guide', { skip }, () => {
