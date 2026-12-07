@@ -110,7 +110,7 @@ return {
 
 	-- Step 21: The Legashi Cauldron
 	-- {object:506307} Legashi Cauldron (no name in this language: may be words)
-	["The {object:506307}"] = "{object:506307}",
+	["The {object:506307}"] = "雷加斯锅炉",
 	-- {area:1219} Legashi Encampment
 	["Ride east to the {area:1219}: the satyrs' cauldron stands in the middle of their camp."] = "向东前往{area:1219}。萨特的大锅在营地中央。",
 

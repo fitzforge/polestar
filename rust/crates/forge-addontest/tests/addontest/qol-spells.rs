@@ -423,7 +423,7 @@ local function card()
 	return { shown = on, kind = m and m.kind or nil, title = on and f.Title:GetText() or nil, giver = on and f.Giver:IsShown() and f.Giver:GetText() or nil,
 		route = on and f.Route:IsShown() and f.Route:GetText() or nil, icons = icons, more = on and f.SpellMore:IsShown() and f.SpellMore:GetText() or nil,
 		act = on and f.Act:IsShown() and (f.Act.Label and f.Act.Label:GetText() or f.Act:GetText()) or nil,
-		buttons = on and (f.Act:IsShown() or f.Open:IsShown() or f.ShowMe:IsShown()) or false,
+		buttons = on and f.Act:IsShown() or false,
 		laterFirst = on and select(2, f.Later:GetPoint(1)) == f or false }
 end
 local function lastCall(name)

@@ -1,8 +1,7 @@
 //! A leveling guide's `fresh` header: how much of its quest XP follows on from earlier guides of the route,
 //! for a character who opens it fresh (none of those guides' quests done). Computed after validation from the
 //! guides compiled together and written into the compiled guide (docs/GUIDE_FORMAT.md, "What the compiler
-//! fills in"). Polestar's Engine reads it for the guide window's fresh-start note (Engine.FreshStart) and
-//! "Suggested for you" (Guides.Suggestions).
+//! fills in"). Polestar's Engine reads it (Engine.FreshFor) for "Suggested for you" (Guides.Suggestions).
 //!
 //! For guide G with leveling guides chaining into it (`next`, every route choice; up to FRESH_BACK guides
 //! back), each hand-in of G (its first per quest) counts its quest's XP (the data's, else the hand-in's own

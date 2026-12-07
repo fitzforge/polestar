@@ -20,6 +20,9 @@ local function movedTo(path, v)
 	if path == "ui.menuScale" and type(v) == "number" then
 		return math.min(1.4, math.max(0.7, v / 0.92))
 	end
+	if path == "behavior.suggestFrom" and type(v) == "string" then
+		return v == "guides" and { "guides" } or { v }
+	end
 	return v
 end
 "#;
