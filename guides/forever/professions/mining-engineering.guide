@@ -611,6 +611,11 @@ step Craft 5 Silver Contacts until 105
 
 section Engineering 105-125
 
+step Buy 25 Weak Flux
+  when !has 2880 x25
+  tip For 25 Bronze Tubes.
+  buy 2880 x25 nearest
+
 step Mine 25 Copper Ore and 25 Tin Ore
   tip For 25 Bronze Tubes.
   collect 2770 x25 gather Mining 65

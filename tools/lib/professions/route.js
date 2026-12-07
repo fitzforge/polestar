@@ -9,7 +9,9 @@
 // never levelled a profession):
 //   Learn <Profession>            train <Profession> Apprentice (the nearest trainer)
 //   Buy a <tool>                  buy <tool> x1 nearest, where the route says (at the first trainer visit)
-//   Buy N <vendor good>           buy <item> xN nearest: a group of crafts' vendor goods, in that group's section
+//   Buy N <vendor good>           buy <item> xN nearest: a list's vendor goods at its first section; again in each
+//                                 later group's section `when !has <item> xN` (that group's own need), for a
+//                                 player who joined past the first
 //   Get N <material>              the material's ways as choice rows: `collect … gather` with the gathering
 //                                 guides' areas, `collect … nearest` farm spots, `auction`; sized to the
 //                                 crafts up to the next trainer visit (gets of one material merge across
@@ -806,10 +808,12 @@ function routeGuide(name, data, opts = {}) {
 		const extra = bar ? ' The bars, not the ore.' : '';
 		return text.length + extra.length <= TIP_MAX ? text + extra : text;
 	};
-	// A group's vendor goods, bought at one stop before its first craft.
+	// A list's vendor goods, bought at one stop before its first craft; with `restock`, a later group's, each
+	// step only while the bags hold fewer than the group needs (`when !has`): the player who bought the list's
+	// up front carries them on and passes it, one who joined past the first section is told (#5199).
 	// Bands for some characters only (`only`) buy for those: one stop per set of characters, theirs.
 	// Every character's bands (no `only`) are bought with each set's when the sets cover every race: one stop each.
-	const vendorSteps = (all) => {
+	const vendorSteps = (all, restock = false) => {
 		const was = curOnly;
 		const sets = [...new Set(all.map((b) => b.only || null))];
 		const covered = new Set(sets.filter(Boolean).flatMap(onlyRaces));
@@ -819,7 +823,7 @@ function routeGuide(name, data, opts = {}) {
 			curOnly = onlyJoin(was, only) || null;
 			const need = new Map();
 			for (const b of list) for (const [k, n] of Object.entries(b.mats || {})) if (vendorOnly(k)) need.set(Number(k), (need.get(Number(k)) || 0) + n);
-			for (const [item, n] of need) step('buy', `Buy ${countOf(n, item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`] });
+			for (const [item, n] of need) step('buy', `Buy ${countOf(n, item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`], also: restock ? [`!has ${item} x${n}`] : [] });
 		}
 		curOnly = was;
 	};
@@ -1002,19 +1006,19 @@ function routeGuide(name, data, opts = {}) {
 		trained.add(sec.rank);
 	};
 	const trained = new Set();
-	// A list of bands in order, a section per group: per group its vendor goods (in the section of the crafts that
-	// use them: the engine passes a section once the skill is past its end, #5199), its gets, the rank when it is
-	// due (after the first gets, so one trip to the trainer trains it and learns the recipe; Apprentice first), the
-	// learns, quests, stations and crafts.
+	// A list of bands in order, a section per group: the list's vendor goods up front, and each later group's
+	// again in its own section for a player who has not got them (the engine passes a section once the skill is
+	// past its end, #5199); per group its gets, the rank when it is due (after the first gets, so one trip to the
+	// trainer trains it and learns the recipe; Apprentice first), the learns, quests, stations and crafts.
 	let prevOnly = null; // the `only` of the last group written
 	const runList = (sec, list) => {
 		curSec = sec;
-		groups(list).forEach((g) => {
+		groups(list).forEach((g, i) => {
 			if (!curWay) specSteps();
 			const real = g.filter((b) => !b.make);
 			if (real.length) section(real[0].from, real[real.length - 1].to);
 			if (!trained.has(sec.rank) && sec.rank === 'Apprentice') trainStep(sec);
-			vendorSteps(g);
+			vendorSteps(i === 0 ? list : g, i > 0);
 			if (g[0].disenchant) return disenchantStep(g[0]);
 			// A group of bands for some characters (`only`): its steps are theirs; a station steps' run starts again.
 			const only = g[0].only || null;

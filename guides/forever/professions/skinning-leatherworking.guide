@@ -280,6 +280,11 @@ step Craft 35 Light Leather · keep it for the gloves
 
 section Leatherworking 30-40
 
+step Buy 10 Salt
+  when !has 4289 x10
+  tip For 10 Cured Light Hides.
+  buy 4289 x10 nearest
+
 step Get 10 Light Hides
   tip For 10 Cured Light Hides.
   auction 783 x10
@@ -292,6 +297,11 @@ step Craft 10 Cured Light Hides · keep them for the pants at 70
   craft 3816 x10
 
 section Leatherworking 40-60
+
+step Buy 40 Coarse Thread
+  when !has 2320 x40
+  tip For 20 Embossed Leather Gloves.
+  buy 2320 x40 nearest
 
 step Skin beasts for 25 Light Leather
   tip For 20 Embossed Leather Gloves.
@@ -457,6 +467,11 @@ step Craft 10 Embossed Leather Pants until 80
 
 section Leatherworking 80-95
 
+step Buy 20 Salt
+  when !has 4289 x20
+  tip For 20 Cured Medium Hides.
+  buy 4289 x20 nearest
+
 step Get 20 Medium Hides
   tip For 20 Cured Medium Hides.
   auction 4232 x20
@@ -469,6 +484,11 @@ step Craft 20 Cured Medium Hides · keep them for the belts at 105
   craft 3817 x20
 
 section Leatherworking 95-105
+
+step Buy 44 Coarse Thread
+  when !has 2320 x44
+  tip For 22 Fine Leather Belts.
+  buy 2320 x44 nearest
 
 step Skin beasts of level 10-20 until Skinning 125
   tip Part of what the next crafts need; the rest after.
@@ -589,6 +609,16 @@ step Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts
 
 section Leatherworking 105-125
 
+step Buy 40 Fine Thread
+  when !has 2321 x40
+  tip For 20 Dark Leather Belts.
+  buy 2321 x40 nearest
+
+step Buy 20 Gray Dye
+  when !has 4340 x20
+  tip For 20 Dark Leather Belts.
+  buy 4340 x20 nearest
+
 step Learn Dark Leather Belt
   learn 3766 npc 5564,5127,11081,3365,4588,11084
 
@@ -632,6 +662,11 @@ step Craft 8 Heavy Leather · keep it for the shoulders at 150
 
 section Leatherworking 130-143
 
+step Buy 75 Salt
+  when !has 4289 x75
+  tip For 25 Cured Heavy Hides.
+  buy 4289 x75 nearest
+
 step Get 25 Heavy Hides
   tip For 25 Cured Heavy Hides.
   auction 4235 x25
@@ -646,6 +681,11 @@ step Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
   craft 3818 x25
 
 section Leatherworking 143-150
+
+step Buy 32 Fine Thread
+  when !has 2321 x32
+  tip For 8 Hillman's Leather Gloves.
+  buy 2321 x32 nearest
 
 step Skin beasts of level 16-30 until Skinning 175
   tip Part of what the next crafts need; the rest after.
@@ -895,6 +935,11 @@ step Craft 10 Guardian Gloves until 175
 
 section Leatherworking 175-185
 
+step Buy 20 Fine Thread
+  when !has 2321 x20
+  tip For 10 Barbaric Harness.
+  buy 2321 x20 nearest
+
 step Skin beasts for 140 Heavy Leather
   tip For 10 Barbaric Harness.
   collect 4234 x140 gather Skinning 200
@@ -938,6 +983,11 @@ step Craft 10 Barbaric Harness until 185
   craft 6661 until 185
 
 section Leatherworking 185-205
+
+step Buy 44 Silken Thread
+  when !has 4291 x44
+  tip For 22 Nightscape Headbands.
+  buy 4291 x44 nearest
 
 step Skin beasts for 110 Thick Leather
   tip For 22 Nightscape Headbands.
@@ -2122,6 +2172,16 @@ step Hand in Tribal Leatherworking
 
 section Leatherworking 235-265
 
+step Buy 36 Black Dye
+  when !has 2325 x36
+  tip For 36 Wicked Leather Gauntlets.
+  buy 2325 x36 nearest
+
+step Buy 36 Rune Thread
+  when !has 14341 x36
+  tip For 36 Wicked Leather Gauntlets.
+  buy 14341 x36 nearest
+
 step Skin beasts for 288 Rugged Leather
   tip For 36 Wicked Leather Gauntlets.
   collect 8170 x288 gather Skinning 275
@@ -2160,6 +2220,11 @@ step Craft 36 Wicked Leather Gauntlets until 265
   craft 19049 until 265
 
 section Leatherworking 265-300
+
+step Buy 49 Rune Thread
+  when !has 14341 x49
+  tip For 49 Runic Leather Headbands.
+  buy 14341 x49 nearest
 
 step Skin beasts for 686 Rugged Leather
   tip For 49 Runic Leather Headbands.

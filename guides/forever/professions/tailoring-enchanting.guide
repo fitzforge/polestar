@@ -139,6 +139,11 @@ step Craft 30 Bolts of Linen Cloth · keep them for the belts
 
 section Tailoring 30-55
 
+step Buy 28 Coarse Thread
+  when !has 2320 x28
+  tip For 28 Linen Belts.
+  buy 2320 x28 nearest
+
 step Learn Linen Belt
   learn 8776 npc 1103,1300,1346,1703,2627,4159,4193,5153,5567,11050,11052,251972,251991,252380,2399,2855,3004,3363,3484,3523,3704,4576,11048,11049,11051
 
@@ -166,6 +171,11 @@ step Disenchant green items until 20 · Disenchant: Professions tab (K by defaul
   skill Enchanting 20 "Disenchant greens you have" either -- from quests and mobs
   task "Buy cheap greens" either -- Auction House · item level 5-15
   task "Skip to the bracer enchants" either -- They get you to 20
+
+step Buy 18 Motes of Magic
+  when !has 247786 x18
+  tip For 18 Enchant Bracer - Inferior Stamina.
+  buy 247786 x18 nearest
 
 step Craft 18 Enchant Bracer - Inferior Stamina until 20
   tip Only if disenchanting didn't get you to 20.
@@ -221,6 +231,11 @@ step Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
 
 section Tailoring 80-100
 
+step Buy 32 Fine Thread
+  when !has 2321 x32
+  tip For the crafts to 100.
+  buy 2321 x32 nearest
+
 step Learn Woolen Cape
   when !knows 2402
   tip Taught at 55, earlier in the guide.
@@ -252,6 +267,16 @@ step Craft 55 Bolts of Silk Cloth · keep them for the hoods and packs
 
 section Tailoring 120-125
 
+step Buy 5 Fine Thread
+  when !has 2321 x5
+  tip For 5 Azure Silk Hoods.
+  buy 2321 x5 nearest
+
+step Buy 10 Blue Dye
+  when !has 6260 x10
+  tip For 5 Azure Silk Hoods.
+  buy 6260 x10 nearest
+
 step Learn Azure Silk Hood
   learn 8760 npc 5567,5153,4159,3363,11049,3004
 
@@ -259,6 +284,11 @@ step Craft 5 Azure Silk Hoods until 125
   craft 8760 until 125
 
 section Tailoring 125-140
+
+step Buy 45 Fine Thread
+  when !has 2321 x45
+  tip For 15 Small Silk Packs.
+  buy 2321 x45 nearest
 
 step Get 30 Heavy Leather
   tip For 15 Small Silk Packs.
@@ -401,6 +431,16 @@ step Craft 20 Enchant Boots - Minor Stamina until 150
 
 section Tailoring 150-170
 
+step Buy 40 Fine Thread
+  when !has 2321 x40
+  tip For 20 Crimson Silk Vests.
+  buy 2321 x40 nearest
+
+step Buy 40 Red Dye
+  when !has 2604 x40
+  tip For 20 Crimson Silk Vests.
+  buy 2604 x40 nearest
+
 step Get 320 Silk Cloth
   tip For 80 Bolts of Silk Cloth.
   collect 4306 x320 nearest gather levels 25-45
@@ -422,6 +462,16 @@ step Craft 20 Crimson Silk Vests until 170
   craft 8791 until 170
 
 section Tailoring 170-185
+
+step Buy 34 Red Dye
+  when !has 2604 x34
+  tip For 17 Crimson Silk Pantaloons.
+  buy 2604 x34 nearest
+
+step Buy 34 Silken Thread
+  when !has 4291 x34
+  tip For 17 Crimson Silk Pantaloons.
+  buy 4291 x34 nearest
 
 step Get 272 Silk Cloth
   tip For 68 Bolts of Silk Cloth.
@@ -448,6 +498,11 @@ step Craft 17 Crimson Silk Pantaloons until 185
   craft 8799 until 185
 
 section Tailoring 185-200
+
+step Buy 66 Silken Thread
+  when !has 4291 x66
+  tip For 22 Black Mageweave Leggings.
+  buy 4291 x66 nearest
 
 step Get 105 Mageweave Cloth
   tip For 21 Bolts of Mageweave.
@@ -537,6 +592,16 @@ step Craft 23 Bolts of Runecloth · keep them for the belts at 225
 
 section Tailoring 215-225
 
+step Buy 34 Red Dye
+  when !has 2604 x34
+  tip For 17 Red Mageweave Bags.
+  buy 2604 x34 nearest
+
+step Buy 34 Heavy Silken Thread
+  when !has 8343 x34
+  tip For 17 Red Mageweave Bags.
+  buy 8343 x34 nearest
+
 step Get 340 Mageweave Cloth
   tip For 68 Bolts of Mageweave.
   collect 4338 x340 nearest gather levels 35-50
@@ -601,6 +666,16 @@ step Craft 1 Runed Golden Rod
 
 section Enchanting 151-200
 
+step Buy 16 Leaded Vials
+  when !has 3372 x16
+  tip For 16 Minor Mana Oils.
+  buy 3372 x16 nearest
+
+step Buy 32 Maple Seeds
+  when !has 17034 x32
+  tip For 16 Minor Mana Oils.
+  buy 17034 x32 nearest
+
 step Get 60 Soul Dust · Disenchant: Professions tab (K by default)
   tip For the crafts to 200.
   collect 11083 x60 anywhere gather Enchanting 1 levels 21-30
@@ -660,6 +735,16 @@ step Craft 1 Runed Truesilver Rod
 
 section Enchanting 201-225
 
+step Buy 25 Leaded Vials
+  when !has 3372 x25
+  tip For 25 Lesser Wizard Oils.
+  buy 3372 x25 nearest
+
+step Buy 50 Stranglethorn Seeds
+  when !has 17035 x50
+  tip For 25 Lesser Wizard Oils.
+  buy 17035 x50 nearest
+
 step Get 30 Vision Dust · Disenchant: Professions tab (K by default)
   tip For the crafts to 225. Your greens give about 30.
   collect 11137 x30 anywhere gather Enchanting 1 levels 31-40
@@ -691,6 +776,11 @@ step Craft 5 Enchant Cloak - Greater Defense until 225
 
 section Tailoring 225-240
 
+step Buy 24 Rune Thread
+  when !has 14341 x24
+  tip For 24 Runecloth Belts.
+  buy 14341 x24 nearest
+
 step Get 245 Runecloths
   tip For 49 Bolts of Runecloth.
   collect 14047 x245 nearest gather levels 45-60
@@ -713,6 +803,11 @@ step Craft 24 Runecloth Belts until 240
   craft 18402 until 240
 
 section Tailoring 240-250
+
+step Buy 11 Rune Thread
+  when !has 14341 x11
+  tip For 11 Runecloth Gloves.
+  buy 14341 x11 nearest
 
 step Get 220 Runecloths
   tip For 44 Bolts of Runecloth.
@@ -755,6 +850,11 @@ step Craft 11 Runecloth Gloves until 250
   craft 18417 until 250
 
 section Tailoring 250-280
+
+step Buy 39 Rune Thread
+  when !has 14341 x39
+  tip For 39 Runecloth Cuffs.
+  buy 14341 x39 nearest
 
 step Get 975 Runecloths
   tip For 195 Bolts of Runecloth.
@@ -840,6 +940,11 @@ step Craft 34 Enchant Gloves - Agility until 250
 
 section Enchanting 250-270
 
+step Buy 26 Crystal Vials
+  when !has 8925 x26
+  tip For 26 Lesser Mana Oils.
+  buy 8925 x26 nearest
+
 step Get 26 Purple Lotus
   tip For 26 Lesser Mana Oils.
   collect 8831 x26 gather Herbalism 210
@@ -899,6 +1004,11 @@ step Craft 5 Enchant Shield - Greater Stamina until 275
 
 section Enchanting 275-295
 
+step Buy 26 Crystal Vials
+  when !has 8925 x26
+  tip For 26 Wizard Oils.
+  buy 8925 x26 nearest
+
 step Get 52 Firebloom
   tip For 26 Wizard Oils.
   collect 4625 x52 gather Herbalism 210
@@ -929,6 +1039,16 @@ step Get 48 Dream Dust · Disenchant: Professions tab (K by default)
   tip For 8 Enchant Shield - Greater Stamina.
   collect 11176 x48 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x48
+
+step Buy Formula: Enchant Shield - Greater Stamina · Mythrin'dir
+  when !knows 20017
+  only Alliance
+  buy 16217 x1 npc 4229
+
+step Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
+  when !knows 20017
+  only Horde
+  buy 16217 x1 npc 4561
 
 step Use Formula: Enchant Shield - Greater Stamina
   when !knows 20017
@@ -1108,6 +1228,13 @@ step Craft 155 Bolts of Runecloth
   when !knows 18450
   tip Parts for the last cuffs; no skill points from these.
   craft 18401 x155
+
+step Buy Pattern: Runecloth Cuffs · Pexmit
+  when !knows 18449
+  when !knows 18450
+  when !knows 1257487
+  tip Pexmit roams Mount Hyjal. It binds when picked up.
+  buy 254124 x1 npc 266901
 
 step Use Pattern: Runecloth Cuffs
   when !knows 18449

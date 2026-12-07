@@ -354,10 +354,11 @@ test('a route whose counts the data does not bear out fails the build, naming th
 	assert.throws(() => checkRoute(wrong, prof, d), /Saru Steelfury does not serve the Alliance/);
 });
 
-// #5199: the engine passes a section once the skill is past its end, so vendor goods bought in an earlier section
+// #5199: the engine passes a section once the skill is past its end, so vendor goods bought only up front
 // (Leaded Vials and Maple Seeds under Enchanting 150-151 for the Minor Mana Oils of 151-165) were never asked of a
-// player already past it. Each is bought in the section of the crafts that use it. Synthetic data: no data/forever.
-test('vendor goods are bought in the section of the crafts that use them (#5199)', () => {
+// player already past that section. The list's goods are still bought up front, and each later group's section buys
+// its own again only while the bags hold fewer (`when !has`). Synthetic data: no data/forever.
+test('vendor goods are bought up front, and again in a later section only for a player without them (#5199)', () => {
 	const { routeGuide } = require('../tools/lib/professions/route');
 	const npc = (name, faction) => ({ name, faction, spawns: { 1453: [[50, 50]] } });
 	const data = {
@@ -397,16 +398,23 @@ test('vendor goods are bought in the section of the crafts that use them (#5199)
 		}
 		return undefined;
 	};
-	// Each section buys only its own crafts' vials; together they are the rank's 40.
+	// The rank's 40 vials up front; each oil's section again for its own, only without them.
 	const buys = [];
 	let sec = null;
+	let when = null;
 	for (const l of text.split('\n')) {
 		if (l.startsWith('section ')) sec = l.slice(8);
+		if (l.startsWith('step ')) when = null;
+		const w = /^ {2}when (.*)$/.exec(l);
+		if (w) when = w[1];
 		const m = /^ {2}buy 3001 x(\d+) nearest$/.exec(l);
-		if (m) buys.push([sec, Number(m[1])]);
+		if (m) buys.push([sec, Number(m[1]), when]);
 	}
-	assert.deepEqual(buys, [['Enchanting 20-50', 30], ['Enchanting 50-70', 10]], 'the vials are bought where each oil is crafted');
-	assert.equal(buys.reduce((n, [, c]) => n + c, 0), 40);
+	assert.deepEqual(buys, [
+		['Enchanting 1-20', 40, null],
+		['Enchanting 20-50', 30, '!has 3001 x30'],
+		['Enchanting 50-70', 10, '!has 3001 x10'],
+	], "the vials up front, then each oil's section only for a player without them");
 	assert.equal(sectionOf(/^ {2}craft 1002 until 50$/), 'Enchanting 20-50');
 	assert.equal(sectionOf(/^ {2}craft 1003 until 70$/), 'Enchanting 50-70');
 });
