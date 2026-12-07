@@ -158,19 +158,3 @@ fn an_english_client_reads_the_data_s_objectives_as_before() {
 	assert!(lines[1].starts_with("Tomas"), "{lines:?}");
 	assert!(lines[2].contains("Sit near the campfire (Optional)") && lines[2].contains("Gain the Boosted Rest buff"), "{lines:?}");
 }
-
-#[test]
-fn the_class_quest_card_names_its_giver_in_the_client_s_words_and_points_the_arrow_at_that_name() {
-	let script = r#"
-local w = stub.world
-w.class, w.className, w.race, w.raceName, w.faction = "WARLOCK", "Warlock", "Scourge", "Undead", "Horde"
-w.level = 10
-local m = Polestar.UI.ClassToast.Model(1478)
-emit({ giver = m and m.giver or false, who = m and m.who or false })"#;
-	let ru = run(Some("ruRU"), script).remove(0);
-	assert!(shown(&ru["giver"]).contains("Агерон Каргал"), "{ru}");
-	assert_eq!(ru["who"], "Агерон Каргал");
-	let en = run(None, script).remove(0);
-	assert!(shown(&en["giver"]).contains("Ageron Kargal"), "{en}");
-	assert_eq!(en["who"], "Ageron Kargal");
-}

@@ -2,8 +2,8 @@
 // Which class quest chains Polestar alerts for (#3925; Fitz, 24 Nov 2026: "a
 // rule on what is worth alerting for and what's not", a hand-written list, no
 // gear scoring). data/codex/class-quests.json names, for every Class guide,
-// why the class quest banner (QoL/ClassQuests.lua), the level-up heads-up
-// (UI/ClassToast.lua) and the class card (UI/ClassCard.lua) speak up for it:
+// why the class quest banner (QoL/ClassQuests.lua) and the class card
+// (UI/ClassCard.lua) speak up for it:
 // a spell, an ability, a mount, a key, an unlock, or an item chain on the
 // hand-picked worth-it list (the Whirlwind Axe). Every other chain is
 // optional: no alert, listed in the guide menu under its class's optional
@@ -141,8 +141,6 @@ const SIDES = {
 	Horde: [['WARRIOR', 'Orc'], ['PALADIN', 'Scourge'], ['HUNTER', 'Orc'], ['ROGUE', 'Orc'], ['PRIEST', 'Troll'], ['SHAMAN', 'Orc'], ['MAGE', 'Scourge'], ['WARLOCK', 'Orc'], ['DRUID', 'Tauren']],
 };
 
-const lua = (list) => `{ ${list.map(([c, r]) => `{ "${c}", "${r}" }`).join(', ')} }`;
-
 function shipped(faction, script) {
 	const [c, r] = SIDES[faction][0];
 	return runAddon({
@@ -153,80 +151,6 @@ function shipped(faction, script) {
 		login: true,
 		script,
 	}).emitted[0];
-}
-
-// The level-up heads-up's scene per class: every chain it would tell a level 60 character of (Candidates "any",
-// nothing learned or done yet), by Class guide; then the same with no list, which adds the optional chains back.
-function headsUp(faction) {
-	return shipped(faction, `
-local CT, w = Polestar.UI.ClassToast, stub.world
-local function scene(class, race)
-	w.class, w.race, w.raceName = class, race, race
-	Polestar.CharState().classToastSeen = nil
-	local ids, seen = {}, {}
-	for _, q in ipairs(CT.Candidates(60, "any")) do
-		local id = CT.ClassGuide(q) or ("quest " .. q)
-		if not seen[id] then seen[id] = true; ids[#ids + 1] = id end
-	end
-	table.sort(ids)
-	return ids
-end
-local out = {}
-for _, cr in ipairs(${lua(SIDES[faction])}) do
-	local list = Polestar.ClassQuestList
-	local on = scene(cr[1], cr[2])
-	Polestar.ClassQuestList = nil
-	local off = scene(cr[1], cr[2])
-	Polestar.ClassQuestList = list
-	out[cr[1]] = { on = on, off = off }
-end
-emit(out)`);
-}
-
-const HEADS_UP = {
-	Alliance: {
-		DRUID: { on: ['aquatic-form', 'bear-form', 'cat-form', 'cure-poison'], dropped: ['bloodpetal-poison'] },
-		HUNTER: { on: ['taming-the-beast-alliance'], dropped: ['rhokdelar', 'the-hunters-charm'] },
-		MAGE: { on: ['arcane-refreshment', 'celestial-orb', 'polymorph-pig'], dropped: ['astral-knot-garment', 'destroy-morphaz', 'mages-wand', 'manaweave-robe', 'quest 82084', 'staff-or-orb-alliance'] },
-		PALADIN: { on: ['alliance/paladin-charger', 'alliance/paladin-warhorse', 'tome-of-divinity', 'verigans-fist'], dropped: ['cloak-of-the-divine-storm', 'holy-mightstone'] },
-		PRIEST: { on: ['divine-grace-and-feedback'], dropped: ['benediction', 'blood-of-morphaz', 'priest-robes-alliance'] },
-		ROGUE: { on: ['poisons-alliance'], dropped: ['blade-of-cunning-alliance', 'certificate-of-thievery', 'the-azure-key'] },
-		SHAMAN: { on: ['call-of-air-alliance', 'call-of-fire-alliance', 'call-of-water-alliance'], dropped: [] },
-		WARLOCK: {
-			on: ['felhunter-alliance', 'incubus-alliance', 'neutral/warlock-dreadsteed', 'neutral/warlock-felsteed', 'voidwalker-alliance'],
-			dropped: ['dread-mage-hat', 'enchanted-gold-bloodrobe', 'impsys-request', 'orb-of-orahil', 'orb-of-soranruk', 'shard-of-the-green-flame', 'tome-of-sacrifice'],
-		},
-		WARRIOR: { on: ['haggards-weapons', 'whirlwind-weapon'], dropped: ['fire-hardened-armor', 'voodoo-feathers'] },
-	},
-	Horde: {
-		DRUID: { on: ['aquatic-form', 'bear-form', 'cat-form', 'cure-poison'], dropped: ['bloodpetal-poison'] },
-		HUNTER: { on: ['taming-the-beast-horde'], dropped: ['rhokdelar', 'the-hunters-charm'] },
-		MAGE: { on: ['arcane-refreshment', 'celestial-orb', 'polymorph-pig'], dropped: ['destroy-morphaz', 'ju-ju-heaps', 'mages-wand', 'nether-lace-garment', 'quest 82084', 'spellfire-robes'] },
-		PALADIN: { on: ['horde/paladin-warhorse', 'lumina-windsinger'], dropped: [] },
-		PRIEST: { on: ['hex-of-weakness-and-shadowguard'], dropped: ['benediction', 'blood-of-morphaz', 'priest-robes-horde'] },
-		ROGUE: { on: ['poisons-horde'], dropped: ['blade-of-cunning-horde', 'plundering-the-plunderers', 'the-azure-key'] },
-		SHAMAN: { on: ['call-of-air-horde', 'call-of-earth-horde', 'call-of-fire-horde', 'call-of-water-horde'], dropped: ['darkreaver', 'spirit-totem'] },
-		WARLOCK: {
-			on: ['felhunter-horde', 'incubus-horde', 'neutral/warlock-dreadsteed', 'neutral/warlock-felsteed', 'voidwalker-horde'],
-			dropped: ['enchanted-gold-bloodrobe', 'impsys-request', 'orb-of-orahil', 'orb-of-soranruk', 'shard-of-the-green-flame', 'tome-of-sacrifice'],
-		},
-		WARRIOR: { on: ['heirloom-weapon', 'whirlwind-weapon'], dropped: ['brutal-armor', 'voodoo-feathers'] },
-	},
-};
-
-for (const faction of Object.keys(SIDES)) {
-	test(`the level-up heads-up per class (${faction}): spells, abilities, mounts and the worth-it chains; never an optional one`, () => {
-		const out = headsUp(faction);
-		const got = {};
-		for (const [c, v] of Object.entries(out)) {
-			const on = v.on.map(short).sort();
-			got[c] = { on, dropped: v.off.map(short).filter((id) => !on.includes(id)).sort() };
-			for (const id of on) assert.ok(PINNED[c].prompted.includes(id), `${faction} ${c}: ${id} is alerted for`);
-			// A chain with no Class guide ("quest <id>", e.g. 82084's Personal Spellbook) drops out when it gives only an item.
-			for (const id of got[c].dropped) assert.ok(PINNED[c].optional.includes(id) || /^quest \d+$/.test(id), `${faction} ${c}: only an optional chain drops out (${id})`);
-		}
-		assert.deepEqual(got, HEADS_UP[faction]);
-	});
 }
 
 test('the class quest banner never offers the robe; it offers the Whirlwind chain; the #3845 cap still holds', () => {

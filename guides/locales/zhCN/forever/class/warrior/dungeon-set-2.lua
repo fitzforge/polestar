@@ -179,7 +179,7 @@ return {
 	-- {area:1584} Blackrock Depths
 	["{area:1584} and Upper Blackrock Spire"] = "{area:1584}与黑石塔上层",
 	-- {npc:9017} Lord Incendius · {object:174825} Black Anvil (no name in this language: may be words) · {area:1584} Blackrock Depths · {npc:9816} Pyroguard Emberseer
-	["{npc:9017} guards the {object:174825} in {area:1584} (a group of five). {npc:9816} is the first boss of Upper Blackrock Spire, a group of up to ten. Each player with the quest loots their own."] = "{npc:9017} 守卫着 {area:1584} 中的 {object:174825}（五人小队）。{npc:9816} 是黑石塔上层的第一个首领，最多十人小队。每个有任务的玩家各自拾取。",
+	["{npc:9017} guards the {object:174825} in {area:1584} (a group of five). {npc:9816} is the first boss of Upper Blackrock Spire, a group of up to ten. Each player with the quest loots their own."] = "{npc:9017} 守卫着 {area:1584} 中的 黑铁砧（五人小队）。{npc:9816} 是黑石塔上层的第一个首领，最多十人小队。每个有任务的玩家各自拾取。",
 	-- {npc:9816} Pyroguard Emberseer
 	["{npc:9816}, Upper Blackrock Spire"] = "{npc:9816}，黑石塔上层",
 

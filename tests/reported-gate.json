@@ -1164,7 +1164,6 @@
 			{ "node": "tests/data-corrections.test.js", "test": "the Dalaran traitors stand in the camp south of their Classic spot, where players kill them (#1633)" }
 		] },
 		"1639": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/class-quests.rs", "test": "show_me_carries_the_giver_s_codex_height_so_a_giver_in_a_stacked_town_is_sought_on_its_floor_1639" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/maps-services.rs", "test": "a_service_pin_s_waypoint_keeps_the_spawn_s_height_1639" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-journey.rs", "test": "nearby_a_codex_spawn_s_height_reaches_the_arrow_so_a_city_npc_under_the_lifts_is_not_sought_on_the_floor_above_1639" }
 		] },
