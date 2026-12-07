@@ -3136,23 +3136,28 @@ local function plan(target, held)
 end
 
 local keepLive -- (old, i, progress, fresh, target, pc, px, py) -> keep the live route against the fresh plan (below sameWay)
--- In a fight nothing is planned: the plan is owed (dirty) and made as the fight ends (PLAYER_REGEN_ENABLED, below). A
--- route for another target goes at once (no route, the arrow on the target as before any plan); the walk searches and
--- the measures wait out the fight anyway (Nav/Walk.lua), so a plan made in it was made again once they came in. A soft
--- replan owed (dirty "zone") stays soft for the same target. Fitz's 0.4.3-rc probe (#4121): the kill that completed
--- the Charred Vale's step planned Sun Rock's turn-ins in the fight's frame, with the step's render.
-function Travel.Replan()
+-- In a fight a plan is made FIGHT_PLAN_DELAY seconds after it was asked for, once for every ask in between, off the
+-- frame that asked: the kill that completed a step planned the next step's route in the frame of its evaluation and
+-- of the step's render (Fitz's 0.4.3-rc probe, #4121, the Charred Vale's step and Sun Rock's turn-ins). The route
+-- shown until then is the one before it, as through that frame; the plan is the one the ask would have made then
+-- (dirty as it was: a soft one stays soft).
+Travel.FIGHT_PLAN_DELAY = 0.1
+local planSoon = false
+local function plannedSoon()
+	planSoon = false
+	if dirty then Travel.Replan(true) end
+end
+function Travel.Replan(now)
 	if onTaxi() then
 		dirty = true
 		return
 	end
 	local C = ns.Compat
-	if C and C.InCombat and C.InCombat() then
-		if not dirty or legsFor ~= Nav.GetTarget() then dirty = true end
-		if legs and legsFor ~= Nav.GetTarget() then
-			legs, ci, boarded, progressYards, remeasureOwed = nil, 1, false, nil, false
-			Travel.version = Travel.version + 1
-			ns.Fire("ROUTE_CHANGED", nil)
+	if not now and C and C.InCombat and C.InCombat() then
+		dirty = dirty or true
+		if not planSoon then
+			planSoon = true
+			ns.After(Travel.FIGHT_PLAN_DELAY, plannedSoon)
 		end
 		return
 	end
@@ -5128,10 +5133,6 @@ ns.RegisterEvent("TAXIMAP_CLOSED", function()
 end)
 ns.RegisterEvent("PLAYER_LEAVING_WORLD", function() Travel.taxiOffer = nil end)
 ns.RegisterEvent("UI_INFO_MESSAGE", onInfoMessage)
--- The plan a fight owed (Travel.Replan).
-ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
-	if dirty and not onTaxi() and Nav.GetTarget() and ns.Get("nav.travel") then Travel.Replan() end
-end)
 
 -- The known flight paths and the continents a flight map has shown, kept a second time account-wide by character
 -- (PolestarFlightsDB[<the character's GUID>]: its own saved file, which neither a profile reset nor a lost or reset
