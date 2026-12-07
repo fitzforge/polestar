@@ -1716,8 +1716,6 @@ L["or %s"] = "oder %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Optional: im Auktionshaus kaufen (/polestar ah)"
 L["Starts the quest %s"] = "Startet die Quest %s"
 L["%s, outside the instance"] = "%s, außerhalb der Instanz"
--- L["%s, outside the instance"] = ""
--- L["Starts the quest %s"] = ""
 L["From players' recordings: most start around %s and finish around %s."] = "Laut Aufzeichnungen von Spielern beginnen die meisten bei etwa Stufe %s und sind am Ende etwa Stufe %s."
 L["Expected from our route model: start around %s, finish around %s."] = "Erwartet laut unserem Routenmodell: Beginn bei etwa Stufe %s, Ende bei etwa Stufe %s."
 
@@ -2420,6 +2418,8 @@ L["Dungeon quests you pass"] = "Dungeon-Quests im Vorbeigehen"
 L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = "Auch die Quest eines Dungeons oder die erste Quest ihrer Questreihe, wenn du an ihrem Geber vorbeikommst: für einen Dungeon bis zu 10 Stufen voraus, solange dein Questlog 5 freie Plätze hat. Jetzt angenommen, liegt sie in deinem Questlog, wenn du ankommst."
 L["Hide the pins with the guide"] = "Pins mit dem Guide ausblenden"
 L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = "Wenn das Guide-Fenster ausgeblendet ist, auch die Pins und Routenlinien des Guides auf der Weltkarte und der Minikarte ausblenden."
+-- L["Liminal Passage tips"] = ""
+-- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Bereit zur Abgabe"
@@ -6331,6 +6331,26 @@ L["Click to use it."] = "Zum Benutzen klicken."
 -- QoL/Enchant.lua
 -- L["Replaced %s with %s."] = ""
 -- L["Replaced the enchant."] = ""
+
+-- Core/Names.lua
+-- L["dungeon: The Drowned City"] = ""
+-- L["dungeon: Blackmaw Hold"] = ""
+-- L["dungeon: Alcaz Prison"] = ""
+-- L["dungeon: The Shaper's Terrace"] = ""
+-- L["dungeon: Krol'dok Stronghold"] = ""
+
+-- Core/GuideTexts.lua
+-- L["Lockpicking"] = ""
+
+-- UI/LiminalCard.lua
+-- L["Liminal Passage tips are off. Turn them back on under Settings > Guide > Arrow & routes > Routes."] = ""
+-- L["LIMINAL PASSAGE"] = ""
+-- L["Use a Scroll of Liminal Passage"] = ""
+-- L["%s rests at %s. The scroll takes you there and saves about %s on this trip."] = ""
+-- L["You and your party member must both rest in an inn or a city, out of combat."] = ""
+-- L["Buy Scrolls of Liminal Passage"] = ""
+-- L["A Mage can teleport to a party member who rests in an inn or a city. You carry no scroll, and this trip is long."] = ""
+-- L["The auction house sells them."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
