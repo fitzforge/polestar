@@ -2882,6 +2882,19 @@ local function plan(target, held)
 		places = places,
 	}
 	local route = Nav.PlanRoute(plan)
+	-- A target no measured walk reaches from anywhere (heightless, its batch priced no place: Walk.Dry, #5160): a way
+	-- of walks alone is only the straight line, and there the arrow points straight and says why (Nav.noWalk, #3409,
+	-- Fitz's ruling), with no route offered. A ride towards it stays: the flight, then the last stretch straight.
+	if route and W and W.Dry and W.Dry(tc, twx, twy, ghost, tz) then
+		local rides = false
+		for _, leg in ipairs(route) do
+			if leg.kind ~= "walk" then
+				rides = true
+				break
+			end
+		end
+		if not rides then route = nil end
+	end
 	Travel.FlightHint(plan, route)
 	-- The route rides to a landing and walks on from there, the walk still the
 	-- straight estimate while the target's walks are measured (a landing past
