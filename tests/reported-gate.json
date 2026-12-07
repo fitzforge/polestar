@@ -1841,6 +1841,12 @@
 		"3859": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "#3859: ${guide} opened without the previous guide's last hand-in jumps to its own zone" },
 			{ "node": "tests/guides-reported.test.js", "test": "#3859: Hillsbrad Foothills 30-40 (Horde) opened fresh starts in Tarren Mill; off the previous guide it keeps the Barrens road" }
+		] },
+		"4280": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine.rs", "test": "a_banked_book_s_row_leads_to_the_bank_4280_library_books" }
+		] },
+		"4386": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quests.rs", "test": "nameplate_icons_mark_the_droppers_of_an_item_the_step_collects_for_a_quest_that_uses_it_4386" }
 		] }
 	},
 	"seedDrift": {
