@@ -407,10 +407,15 @@ end
 -- may roam yet: a later step in the step list): every area of the step and every kind they hold, whatever the rank,
 -- so its line names its kinds as the current step's does rather than the title's one sentence. -> { name } (maybe
 -- empty), { NodeData index } beside it
-local function nodeKinds(view, line, whole)
+local function nodeKinds(view, line, whole, only)
 	local N = ns.Nodes
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
-	if whole then
+	if only then
+		-- One area's own kinds (its `nodes`, KC.AreaAction).
+		local kinds = {}
+		for name in tostring(only):gmatch("[^,]+") do kinds[#kinds + 1] = name end
+		wants = { { line = line, kinds = kinds } }
+	elseif whole then
 		local G = access().guide()
 		local step = G and view and G.steps[view.index]
 		local kinds, seen = {}, {}
@@ -580,6 +585,32 @@ function KC.GatherAction(view, goal, areas)
 	if line == 393 then return string.format(L["Skin %s"], words) end
 	if line == 182 then return string.format(L["Gather %s"], words) end
 	return string.format(L["Mine %s"], words)
+end
+
+-- The action a herb or ore gathering goal's chosen area offers, by that area's own kinds (its `nodes`): "Gather
+-- Kingsblood and Wild Steelbloom" where the step's first herbs grow elsewhere (#5471: the arrow's label named Royal
+-- Mage, Briarthorn and Stranglekelp, and led to Terral's Watch, where Kingsblood and Wild Steelbloom grow). nil
+-- without nodes, or none the client can name.
+function KC.AreaAction(goal, c)
+	local line = goal and goal.skillLine
+	if not (c and c.nodes and (line == 182 or line == 186)) then return nil end
+	local names = nodeKinds(nil, line, true, c.nodes)
+	if #names == 0 then return nil end
+	local words
+	if line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") then
+		-- As KC.GatherObject words them: "Copper and Tin Veins", else each plural ("Chunks of Amber").
+		local stems, veins = {}, true
+		for i, n in ipairs(names) do
+			stems[i] = n:match("^(.-) Vein$")
+			if not stems[i] then veins = false end
+		end
+		if veins then
+			words = andList(stems) .. " Veins"
+		else
+			for i, n in ipairs(names) do names[i] = plural(n) end
+		end
+	end
+	return string.format(line == 182 and ns.L["Gather %s"] or ns.L["Mine %s"], words or andList(names))
 end
 
 -- What a gathering skill goal yields, the item its action row wears (never the profession's icon, which is the skill
