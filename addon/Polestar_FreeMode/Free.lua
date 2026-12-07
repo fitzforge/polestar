@@ -538,10 +538,11 @@ function Free.Steps(from)
 	end
 	local rule = pick()
 	rows = Order.Sort(rows, rule, f.pin, lastFirst, direct)
-	local steps, info = {}, { rows = rows, why = whyText(rows, rule, f.pin) }
+	local steps, info = {}, { rows = rows, why = whyText(rows, rule, f.pin), quests = {} }
 	local first = rows[1]
+	-- A quest the player pinned (or picked in the list) leads, however far: no hint before it.
 	local far = not (first and first.place and first.travel and first.travel <= FAR_SECONDS)
-	if far and ns.Get("free.hints") then
+	if far and ns.Get("free.hints") and not (first and first.quest == f.pin) then
 		local h = hintStep(from)
 		if h then
 			steps[1] = h
@@ -561,6 +562,7 @@ function Free.Steps(from)
 			r.step.chosen = because and format(L["Why first: %s"], because) or nil
 		end
 		steps[#steps + 1] = r.step
+		info.quests[#steps] = r.quest
 	end
 	if #steps == 0 then
 		steps[1] = { title = L["Free mode"], goals = { { t = "note", text = L["Pick up quests and Free mode leads you to them."] } } }
@@ -589,6 +591,8 @@ end
 -- Each guide Free.Build made -> what it held as built (fieldsOf: registering
 -- it escapes its texts in place).
 local builtAs = setmetatable({}, { __mode = "k" })
+-- Each guide Free.Build made -> its steps' quests ({ [step] = questID }, none for a hint).
+local questsOf = setmetatable({}, { __mode = "k" })
 
 -- The planner's build (the door registers the kind and loads this first).
 function Free.Build()
@@ -599,6 +603,7 @@ function Free.Build()
 	lastRows, lastInfo = info.rows, info
 	local def = { title = L["Free mode"], steps = steps, category = "Lookup" }
 	builtAs[def] = fieldsOf(steps, 1)
+	questsOf[def] = info.quests
 	return def
 end
 
@@ -876,6 +881,18 @@ function Free.Pin(q, on)
 	changed()
 end
 
+-- A quest's step the player picks in Free mode's list (Engine.Goto: a click
+-- on it) is their choice of what to do now: pinned, so it stays first across
+-- every plan (a quest's progress, a zone change, a /reload) until it is
+-- handed in, abandoned or unpinned. A plan would otherwise place the tab
+-- afresh at its first quest and drop the view.
+ns.On("PLAYER_CHOSE_STEP", function(guideId, s)
+	if guideId ~= GID then return end
+	local quests = questsOf[ns.Guides.Get(GID) or false]
+	local q = quests and quests[s]
+	if q and saved().pin ~= q then Free.Pin(q, true) end
+end)
+
 function Free.LeaveOut(q, on)
 	local f = saved()
 	f.out[q] = on and true or nil
@@ -1044,7 +1061,7 @@ function Free.RowItems(q)
 	if not (g and g.id == GID) then return nil end
 	local pinned = saved().pin == q
 	return {
-		{ text = pinned and L["Unpin"] or L["Pin to the top"], icon = "flag", tip = L["Free mode takes this quest first, whatever the order."],
+		{ text = pinned and L["Unpin"] or L["Pin to the top"], icon = "pin", tip = L["Free mode takes this quest first, whatever the order."],
 			onClick = function() Free.Pin(q, not pinned) end },
 		{ text = L["Leave out of Free mode"], icon = "close", tip = L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."],
 			onClick = function() Free.LeaveOut(q, true) end },
