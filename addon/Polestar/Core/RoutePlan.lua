@@ -615,18 +615,19 @@ end
 -- from what the route's sums read (Levels.ForGuide): grey for the character;
 -- a loot it still needs that drops rarely (Levels.LootKills: RARE kills or
 -- more a drop); what it gives now (xpNow) against the level's XP, under LOW
--- low and from GOOD good. -> key ("grey" | "rare" | "low" | "good"), text,
--- xp (what it gives now | nil) | nil (nothing known). Never loads the Codex.
+-- low and from GOOD good. -> key ("grey" | "rare" | "low" | "good" | nil),
+-- text | nil, xp (what it gives now | nil): the xp even without a verdict.
+-- Never loads the Codex.
 local RARE, LOW, GOOD = 8, 0.04, 0.12
 local WORTH = { grey = L["Grey for your level"], rare = L["Rare drop, slow"],
 	low = L["Low XP for the walk"], good = L["Good XP: worth keeping"] }
 function Plan.Worth(q)
 	local C, X, Lv = ns.Compat, ns.Codex, ns.Levels
 	local level = (C.GetPlayerInfo() or {}).level
-	if grey(C, q, level) then return "grey", WORTH.grey end
 	local rec = X and X.Quest and X.Quest(q)
+	local xp = rec and level and xpNow(C, q, level) or nil
+	if grey(C, q, level) then return "grey", WORTH.grey, xp end
 	if not (rec and level) then return nil end
-	local xp = xpNow(C, q, level)
 	if Lv and Lv.LootKills and not C.IsQuestReadyForTurnIn(q) then
 		local have = C.GetQuestObjectives and C.GetQuestObjectives(q) or {}
 		for i, o in ipairs(rec.objectives or {}) do
@@ -641,7 +642,7 @@ function Plan.Worth(q)
 		if xp < need * LOW then return "low", WORTH.low, xp end
 		if xp >= need * GOOD then return "good", WORTH.good, xp end
 	end
-	return nil
+	return nil, nil, xp
 end
 
 -- The finished quests in the log that the active tab's route hands in from

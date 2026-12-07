@@ -155,15 +155,20 @@ local function dungeonButton(r, quest)
 end
 
 -- A Make room or Not part of your route row: its plain-word worth
--- (RoutePlan.Worth) on the row, else why the route leaves it; the tooltip
--- has both and what it gives now. -> row line, tooltip lines
+-- (RoutePlan.Worth) on the row, else why the route leaves it; the XP it gives
+-- now in the row's right column; the tooltip has them all. -> row line,
+-- tooltip lines, XP text | nil
 local function worthWhy(quest, status)
 	local P, _, worth, xp = ns.RoutePlan
 	if P.Worth then _, worth, xp = P.Worth(quest) end
 	local tip = { status }
 	if worth and worth ~= status then tip[2] = worth end
-	if xp and xp > 0 then tip[#tip + 1] = L["%s XP"]:format(ns.Thousands(xp)) end
-	return worth or status, tip
+	local gives
+	if xp and xp > 0 then
+		gives = L["%s XP"]:format(ns.Thousands(xp))
+		tip[#tip + 1] = gives
+	end
+	return worth or status, tip, gives
 end
 
 local function row(i)
@@ -182,6 +187,11 @@ local function row(i)
 	r.Why:SetPoint("TOPLEFT", r.Title, "BOTTOMLEFT", 0, -2)
 	r.Why:SetJustifyH("LEFT")
 	r.Why:SetWordWrap(false)
+	-- The XP the quest gives (worthWhy), where known: left of the row's buttons.
+	r.XP = W.Text(r, "note", "textDim")
+	r.XP:SetJustifyH("RIGHT")
+	r.XP:SetWordWrap(false)
+	r.XP:Hide()
 	r.GuideMe = W.IconButton(r, "icon-goto", 24, L["Guide me to this hand-in"], function()
 		if UI.GuideCarried(r.psQuest) then F:Hide() end
 	end)
@@ -344,7 +354,7 @@ function UI.LayoutQuestRoom()
 			r:SetWidth(rowW)
 			r.Title:SetText(u.title or ("#" .. u.quest))
 			r.psTip = nil
-			local known = false
+			local xp, known = nil, false
 			if sec.kind == "later" then
 				-- A later guide hands it in: kept, no Abandon.
 				local why
@@ -353,7 +363,7 @@ function UI.LayoutQuestRoom()
 				r.Abandon:Hide()
 			elseif sec.kind == "offroute" then
 				local why
-				why, r.psTip = worthWhy(u.quest, u.ready and L["Finished: no guide of your route hands it in"] or L["Not in any guide of your route"])
+				why, r.psTip, xp = worthWhy(u.quest, u.ready and L["Finished: no guide of your route hands it in"] or L["Not in any guide of your route"])
 				r.Why:SetText(why)
 				r.Abandon:Show()
 			elseif carried then
@@ -369,14 +379,19 @@ function UI.LayoutQuestRoom()
 				r.Abandon:SetShown(u.grey)
 			else
 				local why
-				if u.status == "grey" then why = WHY.grey else why, r.psTip = worthWhy(u.quest, WHY[u.status]) end
+				if u.status == "grey" then
+					why = WHY.grey
+					xp = select(3, worthWhy(u.quest, why))
+				else
+					why, r.psTip, xp = worthWhy(u.quest, WHY[u.status])
+				end
 				r.Why:SetText(why)
 				r.Abandon:Show()
 			end
 			-- The visible buttons, right to left: on the finished-quest lists the
 			-- quest's Guide me (only where its hand-in's place is known: no arrow
 			-- that leads nowhere) takes the right edge and other icons go to its
-			-- left, then Abandon. Both lines fit to the left of them all.
+			-- left, then Abandon. The XP left of them all; both lines fit to its left.
 			dungeonButton(r, u.quest)
 			r.GuideMe:SetShown(carried and known)
 			local right, buttonW = nil, 0
@@ -386,6 +401,15 @@ function UI.LayoutQuestRoom()
 					if right then b:SetPoint("RIGHT", right, "LEFT", -6, 0) else b:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
 					right, buttonW = b, buttonW + b:GetWidth() + (buttonW > 0 and 6 or 8)
 				end
+			end
+			r.XP:ClearAllPoints()
+			r.XP:SetText(xp or "")
+			r.XP:SetShown(xp ~= nil)
+			if xp then
+				if right then r.XP:SetPoint("RIGHT", right, "LEFT", -8, 0) else r.XP:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
+				local xpW = math.ceil(r.XP:GetStringWidth())
+				r.XP:SetWidth(xpW)
+				buttonW = buttonW + xpW + 8
 			end
 			local textW = rowW - buttonW
 			r.Title:SetWidth(textW)
