@@ -1024,6 +1024,12 @@
 			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
 		},
 		"5097": {
+			"kinds": [
+				{ "kind": "use-item-on-mob", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "use-item-on-mob", "item": 12815, "npcs": [10902, 10903, 10904, 10905] }
+			],
 			"steps": [
 				{
 					"n": 1,
@@ -1033,9 +1039,15 @@
 					"confidence": "high"
 				}
 			],
-			"note": "All Along the Watchtowers (5097, the Alliance's Scholomance key): its four objectives are tower markers marked with the Beacon Torch (12815). Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers."
+			"note": "All Along the Watchtowers (5097, the Alliance's Scholomance key): its four objectives are tower markers marked with the Beacon Torch (12815). Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers. The game stores each mark as a kill credit of the tower's marker (Andorhal Tower One to Four, 10902-10905), so Lookup's Key to Scholomance and Scholomance pick-up guides said \"Kill Andorhal Tower One\" (#4346, Aireil; #4896); the use-item-on-mob kind and its params make each line a use of the torch at that tower, as the maintainer confirmed on #4346."
 		},
 		"5098": {
+			"kinds": [
+				{ "kind": "use-item-on-mob", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "use-item-on-mob", "item": 12815, "npcs": [10902, 10903, 10904, 10905] }
+			],
 			"steps": [
 				{
 					"n": 1,
@@ -1045,7 +1057,7 @@
 					"confidence": "high"
 				}
 			],
-			"note": "All Along the Watchtowers (5098, the Horde's Scholomance key): as 5097. Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers."
+			"note": "All Along the Watchtowers (5098, the Horde's Scholomance key): as 5097. Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers. Its kind and params are 5097's: each tower's kill credit is a use of the torch there (#4346)."
 		},
 		"4241": {
 			"steps": [
@@ -1274,6 +1286,15 @@
 				}
 			],
 			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
+		},
+		"5163": {
+			"kinds": [
+				{ "kind": "use-item-on-mob", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "use-item-on-mob", "item": 12928, "npcs": [10978, 7583, 10977] }
+			],
+			"note": "Are We There, Yeti? (5163): its three objectives are kill credits of Legacki (10978), Sprinkle (7583) and Quixxil (10977), each given by releasing Umi's Mechanical Yeti (12928, the quest's source item; its use is spell 17166, Release Umi's Yeti, in the client's item tables) beside them. Source: players' in-game recordings to 2026-11-27, as in the guide-fixes records for Legacki and Quixxil: every tick of each line came within 3 s of a cast of 17166; the maintainer confirmed on #4408 that Legacki is scared, not killed. Lookup's quest page said \"Kill Legacki\"; the kind and params make each line a use of the yeti."
 		}
 	}
 }

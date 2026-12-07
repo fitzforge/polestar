@@ -33,6 +33,9 @@ professions, items, npcs, objects). Run \`compile\` afterwards. The rules every
 profession guide keeps: docs/forge/professions.md.
 gathering check: builds them in memory and exits 1 when a committed guide
 differs (writes nothing).
+--only <name,...> (build and check): those guides alone (mining, fishing-cooking,
+...: the file names without .guide), each as the whole build writes it; the
+others are not built, written or compared.
 gathering abundance: rewrites tools/lib/professions/gathering/node-abundance.json,
 the nodes of each kind a zone holds at once, from the spawn pools of the
 Forever TrinityCore world database (data/local/forever-tdb/world.sqlite).
@@ -69,6 +72,7 @@ the Skinning loops take only those.
   --from <file>        the node table to convert (import only)
   --report <file>      the merge's counts per kind and zone (nodes only)
   --stdout             print the guides instead of writing them (build only)
+  --only <name,...>    build or check only these guides (build and check)
   --check              compare instead of writing (spots and spawns only)`;
 
 function fail(msg) {
@@ -120,7 +124,7 @@ function runGathering(rest) {
 	let values;
 	let positionals;
 	try {
-		({ values, positionals } = parseArgs({ args: rest, options: { data: { type: 'string' }, stdout: { type: 'boolean' }, tdb: { type: 'string' }, recordings: { type: 'string' }, check: { type: 'boolean' }, from: { type: 'string' }, report: { type: 'string' } }, allowPositionals: true, strict: true }));
+		({ values, positionals } = parseArgs({ args: rest, options: { data: { type: 'string' }, stdout: { type: 'boolean' }, tdb: { type: 'string' }, recordings: { type: 'string' }, check: { type: 'boolean' }, from: { type: 'string' }, report: { type: 'string' }, only: { type: 'string' } }, allowPositionals: true, strict: true }));
 	} catch (err) {
 		return fail(err.message);
 	}
@@ -135,6 +139,15 @@ function runGathering(rest) {
 	if (values.from && mode !== 'import') return fail('--from goes with gathering import');
 	if (mode === 'import' && !values.from) return fail('gathering import needs --from <file>');
 	if (values.report && mode !== 'nodes') return fail('--report goes with gathering nodes');
+	if (values.only !== undefined && mode !== 'build' && mode !== 'check') return fail('--only goes with gathering build or check');
+	let only = null;
+	if (values.only !== undefined) {
+		const { guideNames } = require('../lib/professions/gathering/build');
+		const names = guideNames();
+		only = new Set(values.only.split(',').map((s) => s.trim().replace(/\.guide$/, '')).filter(Boolean));
+		const unknown = [...only].filter((n) => !names.includes(n));
+		if (!only.size || unknown.length) return fail(`--only: ${unknown.length ? `no generated guide named ${unknown.join(', ')}` : 'no guide named'} (the names: ${names.join(', ')})`);
+	}
 	if (mode === 'import') return writeImport(path.resolve(values.from));
 	const { context } = require('../lib/professions/gathering/common');
 	const ctx = context(values.data ? path.resolve(values.data) : undefined);
@@ -161,7 +174,7 @@ function runGathering(rest) {
 	}
 	const { buildAll, OUT_DIR } = require('../lib/professions/gathering/build');
 	const notes = [];
-	const files = buildAll(ctx, notes);
+	const files = buildAll(ctx, notes, only);
 	for (const n of notes) console.error(`note: ${n}`);
 	if (values.stdout) {
 		for (const [name, text] of Object.entries(files)) process.stdout.write(`==> ${name}\n${text}\n`);

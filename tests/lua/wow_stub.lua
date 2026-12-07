@@ -10,9 +10,9 @@
 --
 --   stub.fire(event, ...)    deliver a game event to every frame registered for it (a frame registered with
 --                            RegisterUnitEvent only when the event's first argument is one of its units)
---   stub.advance(seconds)    move the clock frame by frame (0.05 s): OnUpdate scripts, then the timers due as
---                            the frame starts; one a timer makes for now (C_Timer.After(0)) runs next frame,
---                            as in the client
+--   stub.advance(seconds[, step]) move the clock frame by frame (0.05 s, or `step`): OnUpdate scripts, then the
+--                            timers due as the frame starts; one a timer makes for now (C_Timer.After(0)) runs
+--                            next frame, as in the client
 --   stub.runTimers()         run timers due now, and the ones they make for now, to the end
 --   stub.addonLoaded(name)   fire ADDON_LOADED(name)
 --   stub.login()             PLAYER_LOGIN then PLAYER_ENTERING_WORLD(true, false)
@@ -23,6 +23,7 @@
 --   stub.mouseClick(f, ran[, mouse]) the client's mouse click: OnEnter, then the press and the release
 --   stub.keyClick(f, ran)    a CLICK binding's key press and release (no hover)
 --   stub.forbidden           every RegisterEvent the client forbids addon code ("RegisterEvent:<event>")
+--   stub.serialize(value)    -> Lua source for a SavedVariables round trip
 --
 -- Animation groups finish synchronously: Play() runs OnPlay then OnFinished.
 -- WoW's global trig helpers (sin, cos, atan2, ...) take and return degrees, as
@@ -667,8 +668,8 @@ function stub.frameTimers()
 	end
 end
 
-function stub.advance(seconds)
-	local step = 0.05
+function stub.advance(seconds, step)
+	step = step or 0.05
 	local remaining = seconds or 0
 	repeat
 		local dt = math.min(step, remaining)
@@ -1333,6 +1334,45 @@ end
 function GetAddOnMemoryUsage(name) return memoryRead[name] or 0 end
 
 ---------------------------------------------------------------------------
+-- SavedVariables round trip
+---------------------------------------------------------------------------
+
+local function serialize(v, out)
+	local t = type(v)
+	if t == "table" then
+		out[#out + 1] = "{"
+		local keys = {}
+		for k in pairs(v) do keys[#keys + 1] = k end
+		table.sort(keys, function(a, b)
+			if type(a) == type(b) then return a < b end
+			return type(a) == "number"
+		end)
+		for _, k in ipairs(keys) do
+			out[#out + 1] = "["
+			serialize(k, out)
+			out[#out + 1] = "]="
+			serialize(v[k], out)
+			out[#out + 1] = ","
+		end
+		out[#out + 1] = "}"
+	elseif t == "string" then
+		out[#out + 1] = ("%q"):format(v)
+	elseif t == "number" then
+		out[#out + 1] = ("%.17g"):format(v)
+	elseif t == "boolean" then
+		out[#out + 1] = tostring(v)
+	else
+		out[#out + 1] = "nil"
+	end
+end
+
+function stub.serialize(v)
+	local out = {}
+	serialize(v, out)
+	return table.concat(out)
+end
+
+---------------------------------------------------------------------------
 -- A fake EllesmereUI, matching its SKINNING_API.md (apiVersion 3)
 ---------------------------------------------------------------------------
 
@@ -1454,8 +1494,12 @@ function emit(v) io.write("@@JSON ", stub.json(v), "\n") end
 -- its mouse arguments for an addon's button (SecureTemplates.xml), so mouse
 -- and key alike act on the press when useOnKeyDown -- the attribute, else the
 -- ActionButtonUseKeyDown CVar (stub.cvars) -- is true, else on the release;
--- "type1".."typeN" answers only that button, "type" any. Each action goes in
--- ran as { type, macrotext or item or spell }; PreClick and PostClick run on
+-- Attributes are looked up as SecureButton_GetModifiedAttribute does, with
+-- the held modifiers (stub.keys, "alt-ctrl-shift-") and the button's digit:
+-- "<mod>type1", "*type1", "<mod>type*", "*type*", then "type". So "type1"
+-- alone answers only that button with no modifier held, "type" any click.
+-- Each action goes in ran as { type, macrotext or item or spell }; PreClick
+-- and PostClick run on
 -- every event delivered. A plain button gets OnClick per event while enabled.
 -- A mouse click enters the button first (OnEnter; the cursor stays on it).
 local registerForClicks = Methods.RegisterForClicks
@@ -1477,9 +1521,16 @@ local function deliver(f, ran, mouse)
 				local onDown
 				if attr == nil then onDown = GetCVarBool("ActionButtonUseKeyDown") else onDown = attr and true or false end
 				if onDown == down then
-					local kind = f:GetAttribute("type" .. (digit or "")) or f:GetAttribute("type")
+					local prefix = (stub.keys.alt and "alt-" or "") .. (stub.keys.ctrl and "ctrl-" or "") .. (stub.keys.shift and "shift-" or "")
+					local suffix = digit or ""
+					local function attr(k)
+						for _, name in ipairs({ prefix .. k .. suffix, "*" .. k .. suffix, prefix .. k .. "*", "*" .. k .. "*", k }) do
+							local v = f:GetAttribute(name)
+							if v ~= nil then return v end
+						end
+					end
+					local kind = attr("type")
 					if kind then
-						local function attr(k) return digit and f:GetAttribute(k .. digit) or f:GetAttribute(k) end
 						ran[#ran + 1] = { kind, attr("macrotext") or attr("item") or attr("spell") or false }
 					end
 				end

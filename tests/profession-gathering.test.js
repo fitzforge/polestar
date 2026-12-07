@@ -670,6 +670,7 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 		'mining-blacksmithing.guide',
 		'mining-engineering.guide',
 		'mining.guide',
+		'skinning-cooking.guide',
 		'skinning-leatherworking.guide',
 		'skinning.guide',
 		'tailoring-enchanting.guide',
@@ -687,6 +688,7 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 	for (const [file, skillLines] of [
 		['fishing-cooking', [356, 185]],
 		['skinning-leatherworking', [393, 165]],
+		['skinning-cooking', [393, 185]],
 		['mining-blacksmithing', [186, 164]],
 		// Herbalism + Mining: Herbalism first, as its title (its sections, its glyph on the tab).
 		['herbalism-mining', [182, 186]],
