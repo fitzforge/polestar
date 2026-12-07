@@ -1839,8 +1839,7 @@
 			{ "node": "tests/codex-entrances.test.js", "test": "the curated table: Uldaman lists its three recorded ways in (#5059)" }
 		] },
 		"3859": { "tests": [
-			{ "node": "tests/guides-reported.test.js", "test": "#3859: forever/horde/30-40/01-hillsbrad-foothills.guide opened without the previous guide's last hand-in jumps to its own zone" },
-			{ "node": "tests/guides-reported.test.js", "test": "#3859: forever/alliance/04-redridge-mountains.guide opened without the previous guide's last hand-in jumps to its own zone" },
+			{ "node": "tests/guides-reported.test.js", "test": "#3859: ${guide} opened without the previous guide's last hand-in jumps to its own zone" },
 			{ "node": "tests/guides-reported.test.js", "test": "#3859: Hillsbrad Foothills 30-40 (Horde) opened fresh starts in Tarren Mill; off the previous guide it keeps the Barrens road" }
 		] }
 	},
