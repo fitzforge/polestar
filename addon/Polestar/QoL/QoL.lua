@@ -84,6 +84,7 @@ local defaults = {
 	autoReplaceEnchant = false, -- answer "Replace enchant?" on your own gear (QoL/Enchant.lua, #3126)
 	deathHelper = true,
 	breathWarning = false,   -- red screen edge, sound and taskbar flash as breath runs out (QoL/Breath.lua)
+	breathWarningSound = true, -- the breath warning's raid-warning sound (QoL/Breath.lua)
 	instantQuestText = true,
 	skipGossip = true,
 	fastLoot = true,

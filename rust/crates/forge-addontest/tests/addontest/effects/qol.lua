@@ -246,6 +246,15 @@ return {
 			stub.advance(0.1)
 			return flashes - before
 		end,
+		-- Breath runs under the ten-second mark with the warning on: the raid warning sound.
+		["qol.breathWarningSound"] = { with = { ["qol.breathWarning"] = true }, probe = function()
+			local before = #stub.sounds
+			stub.fire("MIRROR_TIMER_START", "BREATH", 9000, 30000, -1, false, "Breath")
+			stub.advance(0.5)
+			stub.fire("MIRROR_TIMER_STOP", "BREATH")
+			stub.advance(0.1)
+			return #stub.sounds - before
+		end },
 		["qol.autoReleasePvP"] = function()
 			q.calls = {}
 			s.battleground = true

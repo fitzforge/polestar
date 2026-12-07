@@ -45,6 +45,7 @@ Quests\Options.lua
 Gear\Options.lua
 Theme\SkinPicker.lua
 UI\Options.lua
+UI\Sounds.lua
 UI\SearchDropdown.lua
 UI\Presets.lua
 UI\Profiles.lua

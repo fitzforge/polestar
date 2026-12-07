@@ -1052,6 +1052,7 @@ end)
 -- them), so every way to turn it on or off sounds it once, and only then.
 -- The quest log's open and close, as the Classic Era client names them.
 local function chime(on)
+	if not ns.Get("free.sound") then return end
 	local kit = SOUNDKIT or {}
 	pcall(ns.PlaySound, on and (kit.IG_QUEST_LOG_OPEN or 844) or (kit.IG_QUEST_LOG_CLOSE or 845), "SFX")
 end

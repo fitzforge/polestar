@@ -132,6 +132,17 @@ return {
 			stub.advance(1.1)
 			return n
 		end,
+		-- The same five minutes on: the alert's sound (its chat line stays either way).
+		["qol.questTimerSound"] = function()
+			local before = #stub.sounds
+			w.accept(3364, {}, "Scalding Mornbrew Delivery")
+			stub.advance(1.1)
+			jump(299)
+			local n = #stub.sounds - before
+			w.abandon(3364)
+			stub.advance(1.1)
+			return n
+		end,
 		-- The auction house list opened (UI/AuctionBuys.lua): the line under its title, what the quests need from
 		-- an auction house (nothing: a vendor sells the candles) or that the buys are off.
 		["qol.auctionBuys"] = function()

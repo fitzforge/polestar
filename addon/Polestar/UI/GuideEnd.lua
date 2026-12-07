@@ -516,7 +516,7 @@ function GE.Show(info)
 	layout(m)
 	if chime then
 		local C = UI.ClassCard
-		if C and C.GameSoundOn and C.GameSoundOn() then
+		if ns.Get("ui.guideEndSound") and C and C.GameSoundOn and C.GameSoundOn() then
 			pcall(ns.PlaySound, (SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE) or 878, "SFX")
 		end
 	end
