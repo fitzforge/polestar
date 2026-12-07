@@ -283,14 +283,34 @@ local function platesOn()
 	return Q.IsRunning() and ns.Get("qol.nameplateIcons")
 end
 
+-- -> needed, the open objective the icon shows: a kill before a loot, as the
+-- sword says more than the bag when the mob counts for both.
 local function needsKill(npcID)
 	local list = npcID and Q.ObjectivesForNpc(npcID)
 	if not list then return false end
+	local first
 	for i = 1, #list do
 		local o = list[i]
-		if not o.done and not o.entry.ready then return true, o end
+		if not o.done and not o.entry.ready then
+			if o.kind == 1 then return true, o end
+			first = first or o
+		end
 	end
+	if first then return true, first end
 	return false
+end
+
+-- The task's glyph and its tint (qol.nameplateIcons): a sword for a mob to
+-- kill, a bag for one that drops a quest item, as the guide's steps draw them,
+-- with a dark rim so they read on bright ground (plate-*, tools/media/ui.js).
+-- Always Polestar's own icons: nothing is read from another addon's folder.
+local TASK_ICON = { [1] = { "plate-kill", "danger" }, [2] = { "plate-collect", "quest" } }
+
+-- What a plate shows (qol.nameplateShow): the icon and the progress, one of them.
+local SHOWS = { both = true, icon = true, count = true }
+local function plateShows()
+	local s = ns.Get("qol.nameplateShow")
+	return SHOWS[s] and s or "both"
 end
 
 -- The counts of the objectives the mob is still needed for, by quest:
@@ -472,9 +492,18 @@ end
 
 -- The progress goes on the far side of the icon from the bar: left of it
 -- when the icon is left of the bar, right of it otherwise.
+-- With the icon off (qol.nameplateShow "count") the progress takes its place.
 local function placeCount(f, side)
 	f.count:ClearAllPoints()
-	if side == "left" then
+	if plateShows() == "count" then
+		if side == "left" then
+			f.count:SetPoint("RIGHT", f, "RIGHT", 0, 0)
+		elseif side == "above" then
+			f.count:SetPoint("BOTTOM", f, "BOTTOM", 0, 0)
+		else
+			f.count:SetPoint("LEFT", f, "LEFT", 0, 0)
+		end
+	elseif side == "left" then
 		f.count:SetPoint("RIGHT", f, "LEFT", -COUNT_GAP, 0)
 	else
 		f.count:SetPoint("LEFT", f, "RIGHT", COUNT_GAP, 0)
@@ -591,17 +620,32 @@ local function updatePlate(unit)
 			end)
 		end
 	end
-	-- All objectives on nameplates are mobs to kill or loot: show the game's skull.
-	local skullTex = ns.Theme and ns.Theme.Media and ns.Theme.Media("icon-skull")
-		or "Interface\\TargetingFrame\\UI-RaidTargetingIcon_8"
-	f.tex:SetTexture(skullTex)
-	f.tex:SetVertexColor(1, 1, 1, 1)
+	-- Every objective on a nameplate is a mob to kill or loot: its task's glyph.
+	local shows = plateShows()
+	local T = ns.Theme
+	if shows == "count" then
+		f.tex:Hide()
+	elseif T and T.Media and T.Color then
+		local look = TASK_ICON[o.kind] or TASK_ICON[1]
+		f.tex:SetTexture(T.Media(look[1]))
+		f.tex:SetVertexColor(T.Color(look[2]))
+		f.tex:Show()
+	else
+		f.tex:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_8")
+		f.tex:SetVertexColor(1, 1, 1, 1)
+		f.tex:Show()
+	end
 	-- Show our count left of the bar only when no other addon is already showing
 	-- an "N/M" FontString on the plate (e.g. EllesmereUINameplates classText).
 	-- Walk plate + children to depth 3; skip our own frames via isIcon.
 	-- Also skip when icon is in the no-bar fallback (sits near the name).
 	local plate = f._hasBar and plateFor(unit) or nil
-	local text = plate and not hasExternalCount(plate, 3) and countText(npc) or nil
+	local text = shows ~= "icon" and plate and not hasExternalCount(plate, 3) and countText(npc) or nil
+	-- Progress only, and none to show (a single kill or item): nothing on the plate.
+	if shows == "count" and not text then
+		release(unit)
+		return
+	end
 	if text then
 		local tc = Q.Color("text")
 		f.count:SetTextColor(tc.r, tc.g, tc.b, tc.a or 1)
@@ -689,7 +733,8 @@ local function replaceIcons()
 end
 
 ns.On("SETTING_CHANGED", function(path)
-	if path == "qol.nameplateIconSide" or path == "qol" or path == "" then replaceIcons() end
+	if path == "qol.nameplateIconSide" or path == "qol.nameplateShow" or path == "qol" or path == "" then replaceIcons() end
+	if path == "qol.nameplateShow" then refreshPlates() end
 	if path == "qol.nameplateIcons" or path == "qol.questTooltips" or path == "qol.questDB" or path == "qol" or path == "" then refreshAll() end
 end)
 ns.On("POLESTAR_HIDDEN", refreshPlates)
