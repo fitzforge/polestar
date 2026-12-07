@@ -1470,6 +1470,9 @@ function ns.CharState()
 	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
 	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
 	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
+	-- Quest id -> true: completed quests the player left out of the XP bar's quest XP (QoL/QuestXP.lua, its
+	-- right-click menu); forgotten when the quest leaves the log.
+	if type(s.questXPOff) ~= "table" then s.questXPOff = {} end
 	checkedChar = s
 	return s
 end

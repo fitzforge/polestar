@@ -221,7 +221,7 @@ the nearest 5, `opts.compact` writes yards from 1000 as "1.2k yd"
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, questXPOff = { [questID] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -8837,6 +8837,34 @@ Polestar.QoL.XPMark.frame                                -- the mark, once made
   the same section, #3304: XP an hour, time to level and the pace all go,
   and under Atlas the level and percent; Boosted Rest keeps its line).
   Re-read with the XP row, on those switches and on `STEP_CHANGED`.
+
+### Completed quest XP on the XP bar — QoL/QuestXP
+
+```lua
+Polestar.QoL.QuestXP.total, .count, .left              -- XP and number of the ready quests that count; how many are left out
+Polestar.QoL.QuestXP.Refresh()                           -- scan (when the log changed) and draw now
+Polestar.QoL.QuestXP.SetCounted(questID, counted)        -- count a ready quest again, or leave it out
+Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu's rows (Widgets.ShowMenu)
+```
+
+- **Overlay** (`qol.questXPOverlay`, Quality of Life > Leveling >
+  Experience): the reward XP of every quest in the log ready to hand in, as
+  a sage tint on the game's XP bar after its fill, "+1 level" over it when
+  it reaches the next level, and lines in the bar's tooltip (completed
+  quests, pending XP, XP after turn-ins).
+- **Which quests count**: right-clicking the bar (or its rested tick) opens
+  Polestar's own menu (`Widgets.ShowMenu`, never the game's dropdown) with
+  the ready quests and their XP, each ticked while it counts. A click flips
+  one and opens the menu again. A quest left out drops from the tint and the
+  totals; the tooltip says "N left out" and, while any quest is ready,
+  "Right-click to choose which quests count". The choices are per character
+  (`PolestarCharDB.questXPOff`, quest id -> true) and go when the quest
+  leaves the log (handed in or abandoned; a log read with no entries, at
+  login, forgets nothing). The bar gets hooked `OnEnter`, `OnLeave` and
+  `OnMouseUp` scripts only; no secure frame is touched.
+- **Updates**: a quest-log change marks the list dirty; the log is listed
+  again only when a quest comes or goes, and a kill's `QUEST_LOG_UPDATE`
+  reuses the list and the rewards read (nothing made per event).
 
 ### Boosted Rest status — QoL/Rest
 

@@ -22,13 +22,15 @@ function GetAppropriateTooltip() return GameTooltip end
 
 // options: the settings window's QoL rows too (Polestar_Options/QoL/Options.lua: the rows load with the
 // settings window, not at login).
-function run(script, options) {
+// opts.saved: PolestarCharDB as a /reload restores it; opts.alloc: the allocation counter (stub_alloc.lua).
+function run(script, options, opts = {}) {
 	const addons = [{ name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'Theme/Theme.xml', 'QoL/QoL.xml'] }];
 	if (options) addons.push({ name: 'Polestar_Options', files: ['UI/Kit.lua', 'QoL/Options.lua'] });
 	return runAddon({
-		stubs: ['stub_qol.lua'],
+		stubs: opts.alloc ? ['stub_qol.lua', 'stub_alloc.lua'] : ['stub_qol.lua'],
 		before,
 		addons,
+		saved: opts.saved ? { Polestar: opts.saved } : undefined,
 		login: true,
 		script: String.raw`
 local q, P = stub.qol, Polestar.QoL.QuestXP
@@ -274,4 +276,92 @@ Polestar.Set("qol.questXPOverlay", true); stub.runTimers()
 emit({ total = P.total, count = P.count, shown = P.frame:IsShown() })
 `);
 	assert.deepEqual(ready, { total: 350, count: 2, shown: true });
+});
+
+// A player request (nox1zero): finished dungeon quests that can't be handed in yet are left out by a right-click
+// on the bar, so it shows what the player will really get. Ready here: 11 (250 XP) and 14 (100 XP); 13 gives none.
+test('a quest left out from the right-click menu drops from the bar and the totals, and the tooltip says so', () => {
+	const [menu, after, tip, back] = run(String.raw`
+local W = Polestar.Widgets
+local seen = {}
+local show = W.ShowMenu
+W.ShowMenu = function(owner, items, opts) seen[#seen + 1] = owner; return show(owner, items, opts) end
+stub.RunScript(bar, "OnMouseUp", "LeftButton")
+local left = #seen
+stub.RunScript(bar, "OnMouseUp", "RightButton")
+local rows = {}
+for _, it in ipairs(P.MenuItems()) do rows[#rows + 1] = (it.heading and "#" or (it.checked and "x " or "- ")) .. it.text end
+emit({ left = left, opened = #seen, owner = seen[1] == bar, rows = rows })
+P.MenuItems()[2].onClick()
+emit({ total = P.total, count = P.count, left = P.left, off = PolestarCharDB.questXPOff[11] == true, reopened = #seen, shown = P.frame:IsShown() })
+stub.RunScript(bar, "OnEnter")
+emit(GameTooltip.lines)
+P.MenuItems()[2].onClick()
+emit({ total = P.total, count = P.count, left = P.left, off = PolestarCharDB.questXPOff[11] == nil })
+`);
+	assert.deepEqual(menu, { left: 0, opened: 1, owner: true,
+		rows: ['#Quests that count on the XP bar', 'x Quest 11  |cff9a9a9a+250|r', 'x Quest 14  |cff9a9a9a+100|r'] });
+	assert.deepEqual(after, { total: 100, count: 1, left: 1, off: true, reopened: 2, shown: true });
+	assert.ok(tip.some((line) => line.includes('Completed quests') && line.includes('1')), tip.join('\n'));
+	assert.ok(tip.some((line) => line.includes('+100')), tip.join('\n'));
+	assert.ok(tip.includes('1 left out'), tip.join('\n'));
+	assert.ok(tip.includes('Right-click to choose which quests count'), tip.join('\n'));
+	assert.deepEqual(back, { total: 350, count: 2, left: 0, off: true });
+});
+
+test('with every ready quest left out the bar shows none, and the tooltip still offers the menu', () => {
+	const [state, tip] = run(String.raw`
+P.SetCounted(11, false); P.SetCounted(14, false)
+emit({ total = P.total, left = P.left, shown = P.frame:IsShown() })
+stub.RunScript(bar, "OnEnter")
+emit(GameTooltip.lines)
+`);
+	assert.deepEqual(state, { total: 0, left: 2, shown: false });
+	assert.ok(tip.includes('2 left out') && tip.includes('Right-click to choose which quests count'), tip.join('\n'));
+});
+
+test('a quest left out stays out after a /reload, and is forgotten once it leaves the log', () => {
+	const [saved] = run(String.raw`
+P.SetCounted(11, false)
+emit(stub.serialize(PolestarCharDB))
+`);
+	const [reloaded, removed] = run(String.raw`
+emit({ total = P.total, count = P.count, left = P.left, off = PolestarCharDB.questXPOff[11] == true })
+q.log[11] = nil
+stub.fire("QUEST_REMOVED", 11); stub.runTimers()
+emit({ off = PolestarCharDB.questXPOff[11] == nil, left = P.left })
+`, false, { saved: `PolestarCharDB = ${saved}` });
+	assert.deepEqual(reloaded, { total: 100, count: 1, left: 1, off: true });
+	assert.deepEqual(removed, { off: true, left: 0 });
+});
+
+test('a choice for a quest that left the log while Polestar was off goes at the next listing, not before the log is read', () => {
+	const [kept, gone] = run(String.raw`
+PolestarCharDB.questXPOff[99] = true
+-- A log not read yet (no entries, as at login) forgets nothing.
+local ids = q.ids
+q.ids = {}
+stub.fire("QUEST_DATA_LOAD_RESULT", 1, true); stub.runTimers()
+emit({ kept = PolestarCharDB.questXPOff[99] == true })
+q.ids = ids
+stub.fire("QUEST_DATA_LOAD_RESULT", 1, true); stub.runTimers()
+emit({ gone = PolestarCharDB.questXPOff[99] == nil })
+`);
+	assert.deepEqual([kept, gone], [{ kept: true }, { gone: true }]);
+});
+
+test('a quest log update allocates no more with a quest left out than without', () => {
+	const [kib] = run(String.raw`
+local function updates()
+	for _ = 1, 50 do stub.fire("QUEST_LOG_UPDATE"); stub.runTimers() end
+end
+updates()
+local _, plain = stub.alloc.measure(updates)
+P.SetCounted(11, false)
+updates()
+local _, out = stub.alloc.measure(updates)
+emit({ plain = plain, out = out, left = P.left })
+`, false, { alloc: true });
+	assert.equal(kib.left, 1);
+	assert.ok(kib.out <= kib.plain + 0.1, `${kib.out} KiB with one left out, ${kib.plain} KiB without (50 updates)`);
 });
