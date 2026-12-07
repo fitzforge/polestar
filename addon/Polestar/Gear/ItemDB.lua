@@ -40,9 +40,9 @@ local type, tonumber, pcall, pairs = type, tonumber, pcall, pairs
 local floor = math.floor
 local sub, concat = string.sub, table.concat
 
--- Each Register's entries packed in one string (#5454: 10,400 strings of their own, every one gone over by each
--- full garbage collection): { text, at = { [id] = start * SPAN + length, or false for an entry that is no
--- string } }, a later Register's over an earlier one's. nil until the first Register.
+-- Entries packed in one string (#5454: Items.lua's alone were 10,400 strings of their own, every one gone over by
+-- each full garbage collection): { text, at = { [id] = start * SPAN + length, or false for an entry that is no
+-- string } }. `chunks`: each Register's, a later one's over an earlier one's; nil until the first Register.
 local chunks, meta
 local SPAN = 16777216
 local parsed = {} -- id -> record | false
@@ -50,8 +50,8 @@ local tried = false
 
 local UNTOKEN = { mpr = "mp5", hpr = "hp5" }
 
-function DB.Register(m, items)
-	if type(items) ~= "table" then return end
+-- { [id] = string } -> its packed form.
+local function pack(items)
 	local parts, at, n, pos = {}, {}, 0, 1
 	for id, s in pairs(items) do
 		if type(s) == "string" then
@@ -63,8 +63,21 @@ function DB.Register(m, items)
 			at[id] = false
 		end
 	end
+	return { text = concat(parts, "", 1, n), at = at }
+end
+
+-- A packed table's entry for id: the string, false when the entry is no string, nil when there is none.
+local function cut(c, id)
+	local v = c.at[id]
+	if not v then return v end
+	local start = floor(v / SPAN)
+	return sub(c.text, start, start + v % SPAN - 1)
+end
+
+function DB.Register(m, items)
+	if type(items) ~= "table" then return end
 	chunks = chunks or {}
-	chunks[#chunks + 1] = { text = concat(parts, "", 1, n), at = at }
+	chunks[#chunks + 1] = pack(items)
 	meta = type(m) == "table" and m or meta
 	for id in pairs(parsed) do parsed[id] = nil end
 	if ns.Fire then ns.Fire("ITEMDB_LOADED", meta) end
@@ -73,13 +86,8 @@ end
 -- Item id's entry string, the latest Register's; nil when none is a string.
 local function entry(id)
 	for i = #chunks, 1, -1 do
-		local c = chunks[i]
-		local v = c.at[id]
-		if v ~= nil then
-			if not v then return nil end
-			local start = floor(v / SPAN)
-			return sub(c.text, start, start + v % SPAN - 1)
-		end
+		local s = cut(chunks[i], id)
+		if s ~= nil then return s or nil end
 	end
 	return nil
 end
@@ -154,12 +162,16 @@ end
 -- Leveling sources (Forever.lua)
 ---------------------------------------------------------------------------
 
+-- The leveling data as registered, but for its `names`, `src` and `quests` (id -> string), packed (pack).
 local lev, levMeta
 local srcCache, questCache = {}, {}
+local PACKED = { names = true, src = true, quests = true }
 
 function DB.RegisterLeveling(m, data)
 	if type(data) ~= "table" then return end
-	lev, levMeta = data, type(m) == "table" and m or nil
+	lev = {}
+	for k, v in pairs(data) do lev[k] = PACKED[k] and type(v) == "table" and pack(v) or v end
+	levMeta = type(m) == "table" and m or nil
 	srcCache, questCache = {}, {}
 	if ns.Fire then ns.Fire("ITEMDB_LOADED", meta) end
 end
@@ -184,7 +196,7 @@ end
 function DB.ItemName(id)
 	id = tonumber(id)
 	local d = leveling()
-	return ns.Names.Item(id) or (d and d.names and d.names[id]) or nil
+	return ns.Names.Item(id) or (d and d.names and cut(d.names, id)) or nil
 end
 
 -- Zones are AreaTable areas.
@@ -216,7 +228,7 @@ function DB.Quest(id)
 	if not (id and d and d.quests) then return nil end
 	local q = questCache[id]
 	if q == nil then
-		local s = d.quests[id]
+		local s = cut(d.quests, id)
 		q = type(s) == "string" and parseQuest(d, id, s) or false
 		questCache[id] = q
 	end
@@ -229,7 +241,7 @@ function DB.Sources(id)
 	if not (id and d and d.src) then return nil end
 	local list = srcCache[id]
 	if list == nil then
-		local s = d.src[id]
+		local s = cut(d.src, id)
 		list = false
 		if type(s) == "string" then
 			list = {}
