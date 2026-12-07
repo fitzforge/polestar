@@ -505,7 +505,6 @@
 --   With your %d quests, Free mode starts with %s.
 --   With your quest, Free mode starts with %s.
 --   You pick up quests
---   You're in Free mode: your own quests, planned for you.
 --   Your own quests, planned for you.
 --   Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads.
 --   Your quests in Free mode
@@ -1493,7 +1492,6 @@ L["Replace the game's quest lines"] = "替换游戏的任务行"
 L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] = "若 Polestar 已在怪物或物体的悬浮提示中列出某项任务，就隐藏游戏自带的对应条目，避免重复显示。组队时会保留游戏自带条目，以便查看队友的任务进度。"
 L["Which quest first"] = "先做哪个任务"
 L["Zone hints"] = "地区提示"
-L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近没有任务时，适合你等级任务最多的地区排在最前，箭头指向发布任务的人。"
 L["XP and drop rates"] = "经验和掉落率"
 L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "每次交任务获得的经验，以及物品很少掉落的收集目标会注明。"
 L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "把你自己的任务当作指南，在单独的标签页中：箭头按路程上完成最多的顺序带你去，或最近的优先，或每分钟经验最多的优先。可在它的主页、指南窗口的菜单中或用 /polestar free 开启和关闭。"
@@ -1501,6 +1499,7 @@ L["Your own quests as a guide, in a tab of its own: the arrow takes them in the 
 -- L["Group and dungeon quests"] = ""
 -- L["Only first in a group"] = ""
 -- L["Order normally"] = ""
+-- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 -- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
 
 -- Quests/Party.lua
@@ -5743,7 +5742,6 @@ L["Escort: %s"] = "护送：%s"
 L["Do it"] = "去做"
 L["Nearest first"] = "最近的优先"
 L["Most XP a minute first"] = "每分钟经验最多的优先"
-L["You're in Free mode: your own quests, planned for you."] = "你正处于自由模式：为你规划的你自己的任务。"
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "按 %s 恢复，或打开指南窗口。"
@@ -6867,4 +6865,7 @@ L["%s is done inside %s."] = "%s在%s内完成。"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
 -- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任务给的经验与路程和剩余工作相比；已经开始的任务、地点或怪物相同的任务、以及顺路交还的任务排得更前。最近的优先：最快能到达的任务，然后是它附近的任务。每分钟经验最多的优先：任务给的经验与路程和所需工作相比。"
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "自由模式：跟随你自己的任务（on、off、balanced、nearest、xp）"
+-- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近没有任务时，适合你等级任务最多的地区排在最前，箭头指向发布任务的人。"
+-- L["You're in Free mode: your own quests, planned for you."] = "你正处于自由模式：为你规划的你自己的任务。"
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任务给的经验与路程和剩余工作相比；已经开始的任务、地点或怪物相同的任务、以及顺路交还的任务排得更前。最近的优先：最快能到达的任务，然后是它附近的任务。每分钟经验最多的优先：任务给的经验与路程和所需工作相比。"
 -- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任务给的经验与路程和剩余工作相比；已经开始的任务、地点或怪物相同的任务、以及顺路交还的任务排得更前。最近的优先：最快能到达的任务，然后是它附近的任务。每分钟经验最多的优先：任务给的经验与路程和所需工作相比。"

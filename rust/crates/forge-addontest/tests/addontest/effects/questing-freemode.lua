@@ -40,15 +40,21 @@ return {
 		-- The order: balanced (the gnolls, then the boars), nearest first (the gnolls, then their ears) or the most
 		-- XP a minute first (the boars).
 		["free.pick"] = { prepare = on, probe = steps },
-		-- Far from every quest (Merrow Fields' far corner, over 2,800 yd off: more than 300 s), the zone hint comes first.
+		-- With nothing in the log to lead to, the zone hint is the step (never ahead of the player's own quests).
 		["free.hints"] = { prepare = function()
+			-- Away from the camp's givers (standing at a hub, taking its quests is next, no hint).
+			for _, q in ipairs({ 7001, 7002, 7005 }) do w.abandon(q) end
 			w.moveTo(9002, 98, 98)
 			on()
 			free().Plan(true)
 			stub.advance(1)
 		end, cleanup = function()
-			-- Back at the camp; moving plans nothing by itself, so the next probe starts from a plan made here.
+			-- The quests back, at the camp; the next probe starts from a plan made with them.
 			w.moveTo(9001, 50, 50)
+			w.accept(7001, { { text = "Ridge Gnoll slain: 0/5", required = 5 } }, "Gnoll Trouble")
+			w.accept(7002, { { text = "Boar Tusk: 0/4", required = 4, type = "item" } }, "Boar Hunt")
+			w.accept(7005, { { text = "Gnoll Ear: 0/6", required = 6, type = "item" } }, "Gnoll Ears")
+			stub.advance(1)
 			free().Plan(true)
 			stub.advance(1)
 		end, probe = function()

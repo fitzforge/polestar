@@ -235,13 +235,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		if bags then return "bags", bags end
 		local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
 		if wear then return "wear", wear end
-		-- Free mode (Lookup/Free.lua) just started: one line saying so, until
-		-- closed; gone until the next start (FREE_MODE). The way back and the
-		-- order are in the window's menu and on the Free mode page.
-		local FM = ns.Free
-		if FM and g ~= nil and FM.IsGuide(g.id) and notices.freeWelcome then
-			return "free", true
-		end
 		-- A newer Polestar (UI/UpdateCard.lua): last, so it waits for every other.
 		local UC = UI.UpdateCard
 		local up = UC and UC.Banner and UC.Banner()
@@ -857,17 +850,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			local w = placeLink(banner.Jump, L["Wear it"], 0, -4)
 			placeLink(banner.Later, L["Not this one"], w + 10, -4)
 			banner.Close:Show()
-		elseif kind == "free" then
-			-- Free mode just started: what it is, once; no links (the way back
-			-- and the order are in the menu and on the Free mode page).
-			banner.Icon:SetTexture(Theme.Media("icon-freemode"))
-			banner.Text:SetText(L["You're in Free mode: your own quests, planned for you."])
-			banner.Jump:Hide()
-			banner.Later:Hide()
-			banner.Close:Show()
-			local h = floor(9 + banner.Text:GetStringHeight() + 9 + 0.5)
-			banner:SetHeight(h)
-			return h
 		elseif kind == "update" then
 			banner.Icon:SetTexture(Theme.Media("reset"))
 			banner.Text:SetText(UI.UpdateCard.BannerText(n))
@@ -1086,8 +1068,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Dismiss()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Dismiss()
-		elseif kind == "free" then
-			notices.freeWelcome = nil
 		elseif kind == "update" then
 			UI.UpdateCard.DismissBanner()
 		elseif kind == "fresh" then
@@ -1193,12 +1173,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("CLASS_QUEST_READY", function(notice)
 			if not F then return end
 			notices.classQuest = notice
-			if ns.IsLoggedIn() then GF.Layout() end
-		end)
-		-- FREE_MODE(on): Free mode started (its welcome line, once) or stopped.
-		ns.On("FREE_MODE", function(on)
-			if not F then return end
-			notices.freeWelcome = on and true or nil
 			if ns.IsLoggedIn() then GF.Layout() end
 		end)
 		-- ROUTE_CHANGED(legs): a flight the route takes from, through or to a flight
