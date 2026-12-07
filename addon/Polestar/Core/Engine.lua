@@ -12886,8 +12886,16 @@ local function evaluateLoaded(active)
 	if logReady and not gate then Own.retakeAsk() end
 	Own.pruneWaits()
 	computed = gate and gate.step or computeCurrent()
-	-- A passed step whose `when` turned behind the live step stays passed (Own.settlePending).
-	if not gate and Own.settlePending(wasComputed, computed) then computed = computeCurrent() end
+	-- A passed step whose `when` turned behind the live step stays passed (Own.settlePending). Each one stored
+	-- moves the live step on, maybe to another that turned in the same event (Hillsbrad's steps 25 and 28, both
+	-- `when onquest 529`): settled until none is left, at most once a step.
+	if not gate then
+		local left = #guide.steps
+		while left > 0 and Own.settlePending(wasComputed, computed) do
+			computed = computeCurrent()
+			left = left - 1
+		end
+	end
 	-- Placed once the quest log could be read (it can lag PLAYER_LOGIN).
 	local wasPlacing = placing
 	if placing and (logReady or GetTime() >= placing) then placing = nil end
