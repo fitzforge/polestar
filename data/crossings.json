@@ -958,6 +958,39 @@
 				"y": 36.35,
 				"radius": 30
 			}
+		},
+		{
+			"id": "mulgore--stonetalon-mountains-north-pass",
+			"source": "The pass north out of Mulgore into the Stonetalon Mountains (towards Grimtotem Post and Malaka'jin): the walking maps' chokepoint there (Polestar_Nav Chokepoints.lua, a pass at world -380.1,-111.8, 30 yd); the ends are its two sides (world -403.1,-88.8 in Mulgore; -357.2,-134.9 in the Stonetalon Mountains, past the south edge of its Era map)",
+			"a": {
+				"map": 1412,
+				"x": 41.59,
+				"y": 3.8,
+				"radius": 30
+			},
+			"b": {
+				"map": 1442,
+				"x": 69.23,
+				"y": 100.54,
+				"offMap": true,
+				"radius": 30
+			}
+		},
+		{
+			"id": "swamp-of-sorrows--blasted-lands-misty-reed-strand",
+			"source": "The west end of the Misty Reed Strand, where the walking maps' zone field turns from the Swamp of Sorrows to the Blasted Lands along the shore (sampled every 20 yd: the border runs north-south about 25-40 yd east of the Marsh Flesheaters' spot, Swamp of Sorrows 62.00,83.30); the ends are its two sides on the strand (world -10894.6,-3700.1 in the Swamp; -10894.5,-3639.9 on the Blasted Lands side, #4515)",
+			"a": {
+				"map": 1435,
+				"x": 64.4,
+				"y": 83.3,
+				"radius": 30
+			},
+			"b": {
+				"map": 1419,
+				"x": 71.59,
+				"y": 14.68,
+				"radius": 30
+			}
 		}
 	],
 	"open": [

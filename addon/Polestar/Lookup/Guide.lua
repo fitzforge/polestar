@@ -10,6 +10,9 @@
 --       guides list their quests); one that fits the character first
 --   Lookup.BuildGuide(kind, id, ranked) -> def | nil, reason
 --       ranked: a row of Lookup.Sources(kind, id), its index, or nil (best)
+--       A quest reward's collect carries `rewardOf`, the awarding quest.
+--       It follows that quest's availability and counts the reward in the
+--       bags.
 --   Lookup.Guide(kind, id, index) -> guideId | nil, reason
 --       curated when one collects it (index nil), else built from source
 --       `index` (default: the best available guideable one), registered
@@ -344,7 +347,18 @@ local function itemFrom(goal, itemId)
 	local few = #located <= 2
 	local top, second = located[1], located[2]
 	if not (few or top.chance >= NAMED_CHANCE) then return goal end
-	goal.from, goal.fromId, goal.fromKind = top.rec.name, top.id, top.kind
+	-- An object with the item's own name is the item lying there (#4929, the
+	-- Bundle of Hay): the line names no source. Engine's goalText leaves it
+	-- out when `from` is the item's name, as in a compiled guide; the names
+	-- are compared here in English, since the item reads in the client's
+	-- language and an object no names pack has stays English. Its id and
+	-- kind stay: the pick-up guide reads an object source by the giver
+	-- (Dungeons/Pickup.lua atGiver, #2439) and a summon's cast ticks it
+	-- (Engine latchCast). (A mob of the item's name stays named: the target
+	-- button and free mode lead to it by its id.)
+	local english = top.kind == "object" and goal.itemName and C.EnglishName and C.EnglishName("object", top.id)
+	local itself = english and english == C.EnglishName("item", itemId)
+	goal.from, goal.fromId, goal.fromKind = itself and goal.itemName or top.rec.name, top.id, top.kind
 	if top.kind == "npc" then
 		local r = top.rec
 		goal.fromRank = (r.boss and 3) or (r.rare and r.elite and 2) or (r.elite and 1) or (r.rare and 4) or nil
@@ -713,7 +727,13 @@ local function questStep(q, from, isTarget, opts)
 	end
 	accept.minLevel = q.minLevel
 	Lookup.AcceptPre(accept, q)
-	goals[1] = accept
+	-- A quest handed in on the spot from its giver's window, never in the log
+	-- (the Codex's `direct`): no accept, its items gathered first and counted
+	-- in the bags, then the hand-in, which carries the accept's level and
+	-- prerequisites (#4581: Ealaane offers Eluvi'ana only once the Ancient
+	-- Skyborne Blade is in the bags, and takes it at once).
+	local handIn = q.direct and giver and giver.npc and true or false
+	if not handIn then goals[1] = accept end
 	local here = giver and giver.spawn or from
 	local event, eventAt = nil, nil
 	-- Objectives with no target the data names (events) share one `complete`
@@ -813,7 +833,7 @@ local function questStep(q, from, isTarget, opts)
 				made[#made + 1] = madeLine(o.id, name)
 			end
 			goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
-				quest = q.id, oi = oi, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
+				quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
 		elseif o.type == "talk" and o.id then
 			-- Speak to an NPC (Hidden Enemies: Neeru Fireblade): the engine counts it by the
 			-- quest's objective line, so it holds the step until done.
@@ -866,7 +886,12 @@ local function questStep(q, from, isTarget, opts)
 	if event then
 		table.insert(goals, eventAt, at({ t = "complete", quest = q.id, title = q.title, text = event.text }, event))
 	end
-	goals[#goals + 1] = endGoal("turnin", q, finish, opts and opts.needed)
+	local turnin = endGoal("turnin", q, finish, opts and opts.needed)
+	if handIn then
+		turnin.direct, turnin.minLevel = true, accept.minLevel
+		turnin.pre, turnin.preAll = accept.pre, accept.preAll
+	end
+	goals[#goals + 1] = turnin
 	local step = { title = q.title, goals = goals }
 	-- How the quest is done beyond its objectives (the Codex's `how`, our
 	-- public words: Powering the Pylons' mana from the rifts, #2714), first.
@@ -1240,7 +1265,8 @@ function Lookup.DropQuestSteps(src, player, from, direct)
 end
 
 local function dropSteps(ctx, row)
-	if (ns.Compat.GetItemCount(ctx.id, true) or 0) > 0 then return {} end
+	-- A recipe fetched as a prerequisite still only needs to be owned.
+	if not ctx.sourceGuide and (ns.Compat.GetItemCount(ctx.id, true) or 0) > 0 then return {} end
 	return Lookup.DropQuestSteps(row.src, ctx.player, ctx.from)
 end
 
@@ -1514,11 +1540,23 @@ function Lookup.BuildGuide(kind, id, ranked)
 	local name = entityName(kind, entity) or tostring(id)
 	local ctx = {
 		kind = kind, id = ITEM_KINDS[kind] and tonumber(id) or id, name = name, entity = entity,
-		player = Lookup.PlayerInfo(), from = ns.PlayerPoint(),
+		player = Lookup.PlayerInfo(), from = ns.PlayerPoint(), sourceGuide = ITEM_KINDS[kind],
 	}
 	local steps, err = build(ctx, row)
 	if not steps then return nil, err end
 	if #steps == 0 then return nil, "noguide" end
+	-- Opt in on the requested item's acquisition, after the builder added any
+	-- prerequisite steps. Quest rewards and reputation rows without a vendor
+	-- have no purchase, loot, gift or craft window of their own.
+	if ctx.sourceGuide then
+		local goals = steps[#steps].goals
+		local goal = goals[#goals]
+		local source = row.type
+		if goal.t == "buy" or source == "drop" or source == "object" or source == "gift" or source == "craft" then
+			goal.fresh = true
+			if source == "gift" then goal.npc = row.src.npc end
+		end
+	end
 	return placeGuide({
 		id = Lookup.GuideId(kind, id),
 		pack = "lookup",
@@ -1618,10 +1656,11 @@ end)
 -- Alt-click
 ---------------------------------------------------------------------------
 
-local function altOnly()
+local function lookupClick()
 	if not (IsAltKeyDown and IsAltKeyDown()) then return false end
 	if IsShiftKeyDown and IsShiftKeyDown() then return false end
-	if IsControlKeyDown and IsControlKeyDown() then return false end
+	local ctrl = IsControlKeyDown and IsControlKeyDown() or false
+	if ctrl ~= (ns.Get("lookup.ctrlAltClick") and true or false) then return false end
 	if GetMouseButtonClicked then
 		local button = GetMouseButtonClicked()
 		if button and button ~= "" and button ~= "LeftButton" then return false end
@@ -1630,7 +1669,7 @@ local function altOnly()
 end
 
 function Lookup.OnItemClick(link, itemID)
-	if not (enabled() and ns.Get("lookup.altClick") and altOnly()) then return end
+	if not (enabled() and ns.Get("lookup.altClick") and lookupClick()) then return end
 	local C = Codex()
 	if C and not C.IsLoaded() then C.Load() end
 	local item = C and C.IsLoaded() and C.Item(itemID)
