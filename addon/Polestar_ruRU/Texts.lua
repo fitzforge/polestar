@@ -6578,7 +6578,6 @@ t.guides["forever/horde/50-60/01-un-goro-crater"] = (function() return {
 		["{npc:9998}, at the refuge entrance"] = "{npc:9998}, у входа в лагерь",
 		["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "Работа задания {quest:2995} не входит в этот гайд: сожгите {object:144073}, записи и отчеты в лагерях эльфов вокруг места {area:350}, в гайде «{zone:1425} и {zone:1419}» (его шаг «Высокодолье»). Загрузите тот гайд ради стрелок.",
 		["{quest:3453} lies on the ground at {npc:8479}'s feet; {quest:3462} stands beside him."] = "Задание «{quest:3453}» лежит на земле у ног NPC {npc:8479}; задание «{quest:3462}» стоит рядом с ним.",
-		["{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822} бродит по пещерам и штольням ({quest:3821}); если его нет, бейте огров у входов, пока он не вернется.",
 		["{quest:4081}: the Anvilrage dwarves, inside"] = "{quest:4081}: дворфы из клана Гнева Наковальни, внутри",
 		["{zone:1449}: kill these as you meet them"] = "{zone:1449}: убивайте их по пути",
 		["{zone:1454} flight master"] = "Распорядитель полетов: {zone:1454}",

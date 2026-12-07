@@ -8248,7 +8248,6 @@ t.guides["forever/horde/50-60/01-un-goro-crater"] = (function() return {
 		["{object:175894}, beside the house; inside"] = "{object:175894}, junto a la casa; dentro",
 		["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "El trabajo de {quest:2995} no está en esta guía: quema {object:144073}, las notas y los registros en los campamentos élficos alrededor de {area:350}, en la guía de {zone:1425} y {zone:1419} (su paso de Vallealto). Carga esa guía para las flechas.",
 		["{quest:3453} lies on the ground at {npc:8479}'s feet; {quest:3462} stands beside him."] = "{quest:3453} está en el suelo a los pies de {npc:8479}; {quest:3462} está a su lado.",
-		["{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822} recorre las cuevas y túneles de mina de {quest:3821}; si no está, limpia los ogros de las entradas hasta que vuelva.",
 		["{quest:4081}: the Anvilrage dwarves, inside"] = "{quest:4081}: los enanos Yunquefuria, dentro",
 		["{zone:1449}: kill these as you meet them"] = "{zone:1449}: mata a estos según te los encuentres",
 		["{zone:1454} flight master"] = "Maestro de vuelo de {zone:1454}",
