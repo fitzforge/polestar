@@ -441,7 +441,10 @@ end
 
 -- Whether auto-pick may take a reward from the panel of `quest` now.
 local function mayTake(gen, quest)
-	-- Not while the pause holds the quest automation (pause.automation).
+	-- Not while the pause holds the quest automation (pause.automation), nor
+	-- for a quest whose reward the player chose ahead (QoL/RewardPicks.lua).
+	local P = QoL.RewardPicks
+	if P and P.On() and P.Get(quest) then return false end
 	return gen == generation and quest and questID() == quest and QoL.On("rewardAutoPick") and not QoL.Shift() and not ns.PauseHides("automation")
 end
 

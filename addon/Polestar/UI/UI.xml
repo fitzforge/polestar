@@ -36,6 +36,7 @@
 	<Script file="JourneyPanel.lua"/>
 	<Script file="GamepadGuide.lua"/>
 	<Script file="GearPick.lua"/>
+	<Script file="RewardChoice.lua"/>
 	<Script file="LevelTip.lua"/>
 	<Script file="Picker.lua"/>
 	<Script file="QuestLinks.lua"/>

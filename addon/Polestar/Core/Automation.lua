@@ -8,9 +8,11 @@
 -- steps, or of the guides after the loaded one, at the NPC the player talks
 -- to (Engine.WantsQuest: Own.aheadWants, with its guards: gates, level,
 -- timers, the log's room); a reward with
--- several choices is always
--- left to the player, as are quests that cost money or flag for PvP, and
--- (behavior.warnClosing) quests that close another one for good.
+-- several choices is left to the player unless one was chosen ahead
+-- (qol.rewardPreselect, QoL/RewardPicks.lua: such a quest is handed in
+-- with that item whatever the step and behavior.autoTurnin), as are quests
+-- that cost money or flag for PvP, and (behavior.warnClosing) quests that
+-- close another one for good.
 --
 -- After an accept or turn-in of its own, the game often opens the NPC's next
 -- window by itself: the follow-up of the quest just handed in, or the NPC's
@@ -93,6 +95,26 @@ local function wantsTurnIn(q)
 	return wantsDirect(q)
 end
 
+-- The reward chosen ahead for a quest in the log (QoL/RewardPicks.lua,
+-- qol.rewardPreselect): itemID, or nil. Picking it is the player's word to
+-- hand that quest in, whatever the guide's step and behavior.autoTurnin.
+local function chosenReward(q)
+	local P = ns.QoL and ns.QoL.RewardPicks
+	if not (P and q and q ~= 0 and P.On()) then return nil end
+	if not ns.Compat.IsOnQuest(q) then return nil end
+	return P.Get(q)
+end
+
+local function mayHandInChosen()
+	return not suppressed() and not automationPaused()
+end
+
+-- Whether automation hands in q now: the guide's turn-in, or a chosen reward.
+local function handsIn(q)
+	if canTurnIn() and wantsTurnIn(q) then return true end
+	return chosenReward(q) ~= nil and mayHandInChosen()
+end
+
 -- The debug log's lines for the quests a window offers that auto-accept
 -- leaves (ns.Debug: chat only with /polestar debug on; a report carries the
 -- last lines, so one short line per quest), each with why
@@ -152,7 +174,7 @@ end
 local function guideTakes(q)
 	if not (q and q ~= 0) then return false end
 	local C, E = ns.Compat, ns.Engine
-	if C.IsOnQuest(q) then return E.WantsQuest("turnin", q) end
+	if C.IsOnQuest(q) then return E.WantsQuest("turnin", q) or chosenReward(q) ~= nil end
 	if E.WantsQuest("direct", q) then return true end
 	return E.WantsQuest("accept", q) and not C.IsQuestCompleted(q)
 end
@@ -251,25 +273,30 @@ local function onDetail()
 end
 
 local function onProgress()
-	if not canTurnIn() then return end
 	local q = questID()
-	if not wantsTurnIn(q) then return end
+	if not handsIn(q) then return end
 	if IsQuestCompletable and IsQuestCompletable() and CompleteQuest then CompleteQuest() end
 end
 
 local function onComplete()
-	if not canTurnIn() then return end
 	local q = questID()
-	if not wantsTurnIn(q) then return end
+	if not handsIn(q) then return end
 	local choices = GetNumQuestChoices and GetNumQuestChoices() or 0
+	local take = choices == 1 and 1 or 0
 	if choices > 1 then
-		ns.Notice(L["Choose a reward to finish the turn-in."])
-		return
+		-- The reward chosen ahead, when the panel offers it.
+		local chosen = mayHandInChosen() and chosenReward(q)
+		local P = ns.QoL and ns.QoL.RewardPicks
+		take = chosen and P and P.PanelIndex(chosen)
+		if not take then
+			ns.Notice(L["Choose a reward to finish the turn-in."])
+			return
+		end
 	end
 	local money = GetQuestMoneyToGet and GetQuestMoneyToGet() or 0
 	if money and money > 0 then return end -- costs gold: leave the confirmation to the player
 	noteActed()
-	if GetQuestReward then GetQuestReward(choices == 1 and 1 or 0) end
+	if GetQuestReward then GetQuestReward(take) end
 end
 
 -- The quest ids a greeting panel offers.
@@ -303,19 +330,19 @@ end
 -- they often unlock the follow-up to accept.
 local function onGreeting()
 	local turnin, accept = canTurnIn(), canAccept()
-	if not (turnin or accept) then
-		noteLeft("greeting", greetingOffers())
-		return false
-	end
 	local numActive = GetNumActiveQuests and GetNumActiveQuests() or 0
-	if turnin and GetActiveTitle and GetActiveQuestID and SelectActiveQuest then
+	if GetActiveTitle and GetActiveQuestID and SelectActiveQuest then
 		for i = 1, numActive do
 			local _, isComplete = GetActiveTitle(i)
-			if isComplete and wantsTurnIn(GetActiveQuestID(i)) then
+			if isComplete and handsIn(GetActiveQuestID(i)) then
 				SelectActiveQuest(i)
 				return true
 			end
 		end
+	end
+	if not (turnin or accept) then
+		noteLeft("greeting", greetingOffers())
+		return false
 	end
 	local numAvailable = GetNumAvailableQuests and GetNumAvailableQuests() or 0
 	if (accept or turnin) and GetAvailableQuestInfo and SelectAvailableQuest then
@@ -337,11 +364,11 @@ local function onGossip()
 	local G = C_GossipInfo
 	if not G then return false end
 	local turnin, accept = canTurnIn(), canAccept()
-	if turnin and G.GetActiveQuests and G.SelectActiveQuest then
+	if G.GetActiveQuests and G.SelectActiveQuest then
 		local active = G.GetActiveQuests() or {}
 		for i = 1, #active do
 			local info = active[i]
-			if info.isComplete and wantsTurnIn(info.questID) then
+			if info.isComplete and handsIn(info.questID) then
 				G.SelectActiveQuest(info.questID)
 				return true
 			end

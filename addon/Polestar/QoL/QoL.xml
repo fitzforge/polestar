@@ -21,6 +21,7 @@
 	<Script file="Spells.lua"/>
 	<Script file="ClassSpells.lua"/>
 	<Script file="Rewards.lua"/>
+	<Script file="RewardPicks.lua"/>
 	<Script file="Equip.lua"/>
 	<Script file="Wear.lua"/>
 	<Script file="Flight.lua"/>

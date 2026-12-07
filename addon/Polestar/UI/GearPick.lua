@@ -8,11 +8,15 @@
 --   Reward: Thornroot Club +12% · at turn-in
 --                                 on an accept goal, when the pick is an upgrade: muted
 --
+--   Your choice: Thornroot Club   a reward chosen ahead (QoL/RewardPicks.lua), with or without gear advice
+--
 -- The item name is in its quality colour. Hover shows the item's tooltip
 -- (with Gear's upgrade lines and the weights they were scored with) and
--- what a click does; a click opens Stat weights (Settings > Questing >
--- Rewards & gear, #2035), a modified click links the item (the client's
--- HandleModifiedItemClick: chat link, dressing room).
+-- what a click does. On a turn-in goal whose quest has reward choices to
+-- choose ahead (qol.rewardPreselect), a click opens the reward chooser
+-- (UI/RewardChoice.lua); otherwise it opens Stat weights (Settings >
+-- Questing > Rewards & gear, #2035). A modified click links the item (the
+-- client's HandleModifiedItemClick: chat link, dressing room).
 --
 -- GuideFrame calls the two hooks for every goal row (agreed with the UI owner):
 --   UI.GearPick.Paint(row, goal)                -- after the row's subline is set
@@ -33,7 +37,25 @@ local LINE_H = 16
 local GAP = 3
 local CHEVRON = 10
 
+-- The reward chosen ahead for an open turn-in goal's quest: itemID or nil.
+local function chosenFor(goal)
+	local P = ns.QoL and ns.QoL.RewardPicks
+	if not (P and P.On() and goal.t == "turnin" and goal.quest) then return nil end
+	if goal.status == "done" or goal.status == "skipped" then return nil end
+	return P.Get(goal.quest)
+end
+
+-- Whether a click on the line opens the reward chooser for this goal.
+local function choosable(goal)
+	local P = ns.QoL and ns.QoL.RewardPicks
+	if not (P and P.On() and goal and goal.t == "turnin" and goal.quest and UI.RewardChoice) then return false end
+	local list = P.Choices(goal.quest)
+	return list ~= nil and #list >= 2
+end
+
 local function pickFor(goal)
+	local chosen = chosenFor(goal)
+	if chosen then return { chosen = true, entry = { id = chosen } } end
 	local Gear = ns.Gear
 	if not (Gear and Gear.QuestPick and Gear.IsEnabled() and ns.Get("gear.rewards")) then return nil end
 	if (goal.t ~= "turnin" and goal.t ~= "accept") or not goal.quest then return nil end
@@ -85,10 +107,15 @@ local function clickHint(tip)
 	tip:AddLine(L["Click: choose the stat weights"], r, g, b)
 end
 
+local function chooseHint(tip)
+	local r, g, b = Theme.TipColor("textMuted")
+	tip:AddLine(L["Click: choose your reward for the turn-in"], r, g, b)
+end
+
 local function onEnter(self)
 	local e = self.psEntry
 	if not e then return end
-	W.ItemTip(self, e.id, clickHint)
+	W.ItemTip(self, e.id, self.psChoosable and chooseHint or clickHint)
 	if UI.GuideFrame and UI.GuideFrame.HoverIn then UI.GuideFrame.HoverIn() end
 end
 
@@ -99,6 +126,7 @@ end
 local function onClick(self)
 	local e = self.psEntry
 	if not e or W.ItemClick(e.id) then return end
+	if self.psChoosable and self.psQuest and UI.RewardChoice.Show(self.psQuest) then return end
 	local Gear = ns.Gear
 	if Gear and Gear.ShowWeightsSetting then Gear.ShowWeightsSetting() end
 end
@@ -135,9 +163,16 @@ function GP.Paint(row, goal)
 	local f = frameOf(row)
 	local e = pick.entry
 	f.psEntry = e
+	f.psQuest = goal.quest
+	f.psChoosable = choosable(goal)
 	local name = "|c" .. qualityHex(itemQuality(e.id)) .. itemName(e.id) .. "|r"
 	f.Text:ClearAllPoints()
-	if goal.t == "accept" then
+	if pick.chosen then
+		f.Chevron:Hide()
+		f.Gain:Hide()
+		f.Text:SetPoint("LEFT", f, "LEFT", 0, 0)
+		f.Text:SetText(L["Your choice"] .. ": " .. name)
+	elseif goal.t == "accept" then
 		f.Chevron:Hide()
 		f.Gain:Hide()
 		f.Text:SetPoint("LEFT", f, "LEFT", 0, 0)

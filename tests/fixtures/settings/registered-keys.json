@@ -377,6 +377,7 @@
 	"qol.rewardAutoPick",
 	"qol.rewardEquip",
 	"qol.rewardHighlight",
+	"qol.rewardPreselect",
 	"qol.ridingReminder",
 	"qol.sellJunk",
 	"qol.skipGossip",
