@@ -544,12 +544,6 @@ local CLIENT_STATS = {
 	ITEM_MOD_ATTACK_POWER_SHORT = "ap", ITEM_MOD_RANGED_ATTACK_POWER_SHORT = "rap",
 	ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = "sp",
 	ITEM_MOD_SPELL_HEALING_DONE_SHORT = "heal",
-	-- One school's spell damage, as a random "of Holy Wrath" suffix gives it:
-	-- the client lists it apart from spell damage, "+20 Holy Spell Damage"
-	-- (#2373).
-	ITEM_MOD_ARCANE_SPELL_DAMAGE_DONE_SHORT = "spArcane", ITEM_MOD_FIRE_SPELL_DAMAGE_DONE_SHORT = "spFire",
-	ITEM_MOD_FROST_SPELL_DAMAGE_DONE_SHORT = "spFrost", ITEM_MOD_HOLY_SPELL_DAMAGE_DONE_SHORT = "spHoly",
-	ITEM_MOD_NATURE_SPELL_DAMAGE_DONE_SHORT = "spNature", ITEM_MOD_SHADOW_SPELL_DAMAGE_DONE_SHORT = "spShadow",
 	ITEM_MOD_MANA_REGENERATION_SHORT = "mp5", ITEM_MOD_POWER_REGEN0_SHORT = "mp5",
 	ITEM_MOD_HEALTH_REGEN_SHORT = "hp5", ITEM_MOD_HEALTH_REGENERATION_SHORT = "hp5",
 	ITEM_MOD_DEFENSE_SKILL_RATING_SHORT = "defense", -- 1 rating = 1 defense skill (combatratings)
@@ -558,6 +552,21 @@ local CLIENT_STATS = {
 	-- (#4301).
 	ITEM_MOD_SPELL_PENETRATION_SHORT = "spellPen",
 }
+
+-- A school bonus can have several client key spellings. Prefer Forever's
+-- reported key when more than one spelling is present (#5334).
+local SCHOOL_DAMAGE_KEY_PRIORITY = {}
+local SCHOOL_DAMAGE_SUFFIXES = { "_SPELL_DAMAGE_DONE_SHORT", "_DAMAGE_SHORT", "_DAMAGE_DONE_SHORT" }
+for school, stat in pairs({
+	ARCANE = "spArcane", FIRE = "spFire", FROST = "spFrost",
+	HOLY = "spHoly", NATURE = "spNature", SHADOW = "spShadow",
+}) do
+	for priority, suffix in ipairs(SCHOOL_DAMAGE_SUFFIXES) do
+		local key = "ITEM_MOD_" .. school .. suffix
+		CLIENT_STATS[key] = stat
+		SCHOOL_DAMAGE_KEY_PRIORITY[key] = priority
+	end
+end
 Gear.CLIENT_STATS = CLIENT_STATS
 
 -- Forever's combat ratings: C_Item.GetItemStats gives an item's rating
@@ -621,12 +630,21 @@ local function clientStats(link)
 	local t = Client.ItemStats(link)
 	if not t or next(t) == nil then return nil end
 	local out
+	local schoolPriorities
 	for k, v in pairs(t) do
 		if type(v) == "number" and readable(v) then
 			local key, rating = CLIENT_STATS[k], RATINGS[k]
 			if key then
 				out = out or {}
-				out[key] = (out[key] or 0) + v
+				local priority = SCHOOL_DAMAGE_KEY_PRIORITY[k]
+				if priority then
+					schoolPriorities = schoolPriorities or {}
+					if priority > (schoolPriorities[key] or 0) then
+						out[key], schoolPriorities[key] = v, priority
+					end
+				else
+					out[key] = (out[key] or 0) + v
+				end
 			elseif rating then
 				out = out or {}
 				for _, to in ipairs(rating[1]) do out[to] = (out[to] or 0) + v / rating[2] end
