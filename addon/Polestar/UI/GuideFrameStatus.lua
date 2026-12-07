@@ -182,14 +182,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		local panel = UI.PartyPanel and UI.PartyPanel.Frame and UI.PartyPanel.Frame()
 		local text, holding, state
 		if P and P.StepLine then text, holding, state = P.StepLine(panel ~= nil and panel:IsShown()) end
-		local was = GF.party.psText
+		local was, wasHolding = GF.party.psText, GF.party.psHolding
 		GF.party.psText, GF.party.psHolding, GF.party.psState = text, holding and true or false, state
 		if text then GF.party.Text:SetText(text) end
 		local goOn = GF.party.GoOn
 		goOn:SetShown(holding and true or false)
 		GF.party.Text:SetPoint("RIGHT", holding and goOn or GF.party, holding and "LEFT" or "RIGHT", holding and -8 or -PAD, 0)
 		-- A new line may also bring a closed card back (Atlas), so it lays out too.
-		if was ~= text then GF.Layout() end
+		if was ~= text or wasHolding ~= GF.party.psHolding then GF.Layout() end
 	end
 	if GF.live then
 		for _, msg in ipairs({ "PARTY_PROGRESS", "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED", "PARTY_PANEL_TOGGLED" }) do

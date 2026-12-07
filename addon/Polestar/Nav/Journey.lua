@@ -495,6 +495,8 @@ local function any(field)
 end
 
 function Nav.FollowerPins() return any("pin") end
+-- Another addon follows the target: hiding Polestar leaves its way working (Nav.Idle).
+function Nav.Followed() return next(followers) ~= nil end
 function Nav.FollowerShows() return any("shows") end
 
 -- The arrow's samples (Nav.Sample) are what follow the player's floor

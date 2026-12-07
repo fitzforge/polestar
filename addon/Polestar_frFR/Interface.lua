@@ -898,6 +898,12 @@
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
+
+-- Machine-translated, to be reviewed (the guide menu's line on where players start and finish a leveling guide,
+-- 2 Dec 2026): translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   From players' recordings: most start around %s and finish around %s.
+--   Expected from our route model: start around %s, finish around %s.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "frFR") then return end
 local L = ns.L
@@ -1130,6 +1136,7 @@ L["For %s, later on your route."] = "Pour %s, plus loin sur votre itinéraire."
 L["kill %s as you meet them"] = "tuez %s quand vous les croisez"
 L["Escort, about %d min"] = "Escorte, environ %d min"
 L["Escort"] = "Escorte"
+L["Escort %s"] = "Escortez %s"
 L["%s; 1 in %d runs fails"] = "%s ; 1 tentative sur %d échoue"
 L["%s. Optional: the route doesn't need it."] = "%s. Facultative : l'itinéraire n'en a pas besoin."
 L["Kept for %s"] = "Gardée pour %s"
@@ -1305,6 +1312,10 @@ L["Polestar is paused: the arrow follows the guide again once you leave the dung
 L["Fish here until %d"] = "Pêchez ici jusqu'à %d"
 L["Fish here"] = "Pêchez ici"
 L["Search here"] = "Cherchez ici"
+L["Stay with her"] = "Restez avec elle"
+L["Stay with him"] = "Restez avec lui"
+L["Stay close"] = "Restez à proximité"
+L["%s to go"] = "encore %s"
 L["Arrived"] = "Arrivé"
 L["Click the arrow for the next spot"] = "Cliquez sur la flèche pour le point suivant"
 L["Unknown zone"] = "Zone inconnue"
@@ -2259,6 +2270,7 @@ L["/pole mount: how to get it"] = "/pole mount : comment l'obtenir"
 L["No mount found on your target or mouseover."] = "Aucune monture sur votre cible ou sous la souris."
 L["Look up your target's mount"] = "Rechercher la monture de votre cible"
 L["Search guides, items, mounts, NPCs and quests"] = "Rechercher guides, objets, montures, PNJ et quêtes"
+-- L["Ctrl+Alt-click: guide me"] = ""
 
 -- Lookup/Options.lua
 L["Discovery"] = "Découverte"
@@ -2266,10 +2278,12 @@ L["How to get anything"] = "Comment tout obtenir"
 L["Search every item, mount, pet, NPC and quest, and see where it comes from (/pole lookup)."] = "Recherchez chaque objet, monture, mascotte, PNJ et quête, et voyez sa provenance (/pole lookup)."
 L["Sources on item tooltips"] = "Sources dans les bulles d'objet"
 L["The best one or two places to get an item, ranked for this character."] = "Le ou les deux meilleurs endroits pour obtenir un objet, classés pour ce personnage."
-L["Alt-click an item for a guide"] = "Alt-clic sur un objet pour un guide"
-L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt-clic sur un lien d'objet, un objet des sacs ou du butin ouvre un guide pour l'obtenir."
 L["Spot other players' mounts"] = "Repérer les montures des joueurs"
 L["Name the mount of a player you target or point at, and where it comes from (/pole mount)."] = "Nomme la monture d'un joueur ciblé ou survolé, et sa provenance (/pole mount)."
+-- L["Click an item for a guide"] = ""
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it. You can require Ctrl as well below."] = ""
+-- L["Require Ctrl+Alt-click"] = ""
+-- L["Use Ctrl+Alt-click for Lookup instead of Alt-click. This replaces Ctrl+Alt-click item marking; the marking keys still work."] = ""
 
 -- Dungeons/Dungeons.lua
 L["Dungeon quests, bosses and entrances"] = "Quêtes, boss et entrées des donjons"
@@ -2393,6 +2407,7 @@ L["Mage"] = "Mage"
 L["Warlock"] = "Démoniste"
 L["Druid"] = "Druide"
 L["Escort: if the NPC is not there, wait for it to respawn"] = "Escorte : si le PNJ n'est pas là, attendez qu'il réapparaisse"
+L["If %s isn't there, wait for the respawn"] = "Si %s n'est pas là, attendez sa réapparition"
 L["Need a group? Press %s for the group finder."] = "Besoin d'un groupe ? Appuyez sur %s pour la recherche de groupe."
 L["Need a group? Open the group finder."] = "Besoin d'un groupe ? Ouvrez la recherche de groupe."
 L["%s XP to go"] = "Encore %s XP"
@@ -2441,6 +2456,8 @@ L["or %s"] = "ou %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Facultatif : acheter à l'hôtel des ventes (/polestar ah)"
 -- L["%s, outside the instance"] = ""
 -- L["Starts the quest %s"] = ""
+L["From players' recordings: most start around %s and finish around %s."] = "D'après les enregistrements des joueurs : la plupart commencent vers le niveau %s et finissent vers le niveau %s."
+L["Expected from our route model: start around %s, finish around %s."] = "Prévu par notre modèle d'itinéraire : début vers le niveau %s, fin vers le niveau %s."
 
 -- UI/GuideFrame.lua
 L["Location"] = "Lieu"
@@ -2842,7 +2859,6 @@ L["Load it anyway? They stay in your log, and the guide lists who takes each in.
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "Cette zone est nouvelle dans Forever. Son guide est expérimental et encore en chantier : merci de l'essayer."
 L["This zone is new in Forever."] = "Cette zone est nouvelle dans Forever."
 L["Suggested"] = "Suggéré"
-L["The guides window only. Click to pick a size; right-click to reset."] = "La fenêtre des guides seulement. Cliquez pour choisir une taille ; clic droit pour réinitialiser."
 L["Quests in"] = "Quêtes dans"
 L["Passes through"] = "Traverse"
 L["Tools"] = "Outils"
@@ -2995,6 +3011,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "%d donjo
 L["Levels %s"] = "Niveaux %s"
 L["1 dungeon"] = "1 donjon"
 L["%d dungeons"] = "%d donjons"
+L["Dungeons: %s."] = "Donjons : %s."
 L["Level not known"] = "Niveau inconnu"
 L["No dungeon by that name"] = "Aucun donjon de ce nom"
 L["Nothing here yet"] = "Rien ici pour l'instant"
@@ -3609,6 +3626,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "À quelle distance du centre de sa zone d'apparition vous devez être pour qu'une suggestion s'affiche. Elle disparaît un peu plus loin."
 L["Flight paths you pass"] = "Trajet aérien sur votre chemin"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "Aussi un maître de vol amical près de vous dont vous n'avez pas encore appris le trajet aérien. L'apprendre coche aussi l'étape prévue plus tard pour lui dans le guide."
+L["Flight paths: how far out of your way"] = "Trajet aérien : détour maximal"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "Les secondes de marche en plus que peut coûter un maître de vol dont vous n'avez pas encore appris le trajet aérien, jusqu'à lui et retour sur votre chemin. Un maître de vol dans la ville où vous êtes s'affiche toujours ; 0 s'en tient à ceux-là."
 L["Detour captions"] = "Légendes de contournement"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "Sous une marche du trajet, indique quand elle contourne une ville de l'autre faction : « Contourne Austrivage ». Ce n'est qu'une indication : l'itinéraire et la flèche restent les mêmes."
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "Coches manuelles et étapes passées, guide actuel, à partir de votre dernière progression de quête."
@@ -4604,7 +4623,6 @@ L["Lists the quests in your log the route doesn't need: those it never hands in,
 L["Where it is turned in is not known"] = "On ne sait pas où la rendre"
 L["Finished quests you're still carrying"] = "Quêtes terminées que vous gardez encore"
 L["The route hands in every finished quest in your log."] = "L'itinéraire rend toutes les quêtes terminées de votre journal."
-L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Terminées, et l'itinéraire à venir ne les rend jamais : voici à qui rendre chacune. « Me guider » vous y mène, la plus proche d'abord. Une quête grise ne donne presque plus d'XP : abandonnez-la si vous ne passez pas par là."
 L["Finished quests you're still carrying (%d)"] = "Quêtes terminées que vous gardez encore (%d)"
 L["Hand in your finished quests"] = "Rendre vos quêtes terminées"
 L["Handed in in %s"] = "Rendue dans %s"
@@ -4615,8 +4633,6 @@ L["Every quest in your log is part of your route."] = "Chaque quête de votre jo
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "Aucun guide de votre itinéraire ne les prend, ne les fait ni ne les rend. Gardez celles que vous voulez ; Abandonner demande d'abord dans la fenêtre du jeu."
 L["Finished: no guide of your route hands it in"] = "Terminée : aucun guide de votre itinéraire ne la rend"
 L["Not in any guide of your route"] = "Dans aucun guide de votre itinéraire"
-L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "« Me guider » ouvre un ordre de trajet pour toutes les quêtes terminées de votre journal, y compris celles gardées pour un guide ultérieur."
-L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Chaque quête terminée de votre journal, y compris celles de votre itinéraire. « Me guider » estime un ordre de trajet ; les quêtes sans emplacement connu restent listées pour être rendues à la main. Une quête grise ne rapporte presque plus de XP."
 -- L["Click to open its dungeon page."] = ""
 
 -- UI/ClassCard.lua
@@ -4727,6 +4743,14 @@ L["Level %d · Dungeon"] = "Niveau %d · Donjon"
 L["Or run %s (%s) with a group: 1 quest to pick up first."] = "Ou faites %s (%s) en groupe : 1 quête à prendre avant."
 L["Or run %s (%s) with a group: %d quests to pick up first."] = "Ou faites %s (%s) en groupe : %d quêtes à prendre avant."
 L["Or run %s (%s) with a group for a faster climb."] = "Ou faites %s (%s) en groupe pour monter plus vite."
+L["Run %s (%s) with a group: 1 quest, %s toward level %d."] = "Faites %s (%s) en groupe : 1 quête, %s vers le niveau %d."
+L["Run %s (%s) with a group: %d quests, %s toward level %d."] = "Faites %s (%s) en groupe : %d quêtes, %s vers le niveau %d."
+L["Run %s (%s) with a group: 1 quest to pick up first."] = "Faites %s (%s) en groupe : 1 quête à prendre avant."
+L["Run %s (%s) with a group: %d quests to pick up first."] = "Faites %s (%s) en groupe : %d quêtes à prendre avant."
+L["Run %s (%s) with a group for a faster climb to level %d."] = "Faites %s (%s) en groupe pour atteindre plus vite le niveau %d."
+L["grind %s at your pace"] = "farmer %s à votre rythme"
+L["Skip this grind? The next quests are level %d, you are %d."] = "Passer ce farm ? Les quêtes suivantes sont de niveau %d, vous êtes niveau %d."
+L["Skip again within %d seconds to skip it."] = "Passez à nouveau dans les %d secondes pour le passer."
 
 -- UI/WhileHere.lua
 L["While you're here"] = "Tant que vous êtes là"
@@ -6799,6 +6823,8 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["Max height"] = "Hauteur max."
 -- L["%s: on this step"] = "%s : à cette étape"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "Vos propres quêtes comme guide, dans un onglet à part : la flèche mène à la plus proche, puis à la suivante (/polestar free)."
+-- L["Alt-click an item for a guide"] = "Alt-clic sur un objet pour un guide"
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "Alt-clic sur un lien d'objet, un objet des sacs ou du butin ouvre un guide pour l'obtenir."
 -- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "Un clic sur une ligne d'objectif ou sur le nom d'un PNJ en tête cible aussi ce PNJ hors combat, avec les mêmes réglages de marquage que le bouton de ciblage. Cela remplace votre cible actuelle ; une recherche infructueuse la retire."
 -- L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "Deux façons d'ajouter à Polestar les guides de quelqu'un d'autre. Choisissez celle qui convient."
 -- L["Community addon"] = "Addon communautaire"

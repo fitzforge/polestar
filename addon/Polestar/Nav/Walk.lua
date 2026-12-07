@@ -204,6 +204,8 @@
 --     current, choke }, ... } } or nil without a target or while handed off
 --     (Nav.HandedOff); NAV_ROUTE_GEOMETRY on change.
 --     kind: walk | flight | boat | zeppelin | airship | tram | portal | hearth | teleport | lift.
+--     danger (a walk that goes round a hostile town; display only): { { name, c, x1, y1, x2, y2 }, ... }, the
+--     stretch of the straight way through each town the walk left (leg.hubs.avoided), for the route lines' red dashes.
 --
 -- Every search goes with opts { waterWalking, profile, style, danger }: the
 -- player's faction (Compat.GetPlayerFaction; none when neutral or unread),
@@ -589,9 +591,11 @@ local REASK = 5           -- seconds after a flat ask within which a floor found
 --   city.Hint(P, c, x, y): where the walking floor has none, the floor there: the trail floor (Path.TrailFloor, the
 --     surface most walked within TRAIL yd, from the recordings: 3+ people) on the level of the NPC beside the player
 --     (Nav/NpcFloor.lua: talked to, targeted or in a nameplate within 15 s, its spawn within 30 yd), else the trail
---     floor, else that NPC's height; nil with none. Outside the capitals (no trail layer there): a flight's landing's
---     height, else the NPC whose window the player just opened (NpcFloor.Talked: Booty Bay's docks, huts and bank
---     stack 4-6 floors, #2215). The floor follow seeds on the read
+--     floor, else that NPC's height; nil with none. Outside the capitals: a flight's landing's height, else the NPC
+--     whose window the player just opened (NpcFloor.Talked: Booty Bay's docks, huts and bank stack 4-6 floors,
+--     #2215), else the trail floor where the layer holds the place (the buildings of nav city's areas, #4960) and has
+--     no other level 5-25 yd above or below it (city.UNSURE: with no NPC's height to choose by, the busiest of two
+--     floors is a guess: Finespindle's shop at 502-504 under the Great Forge's ring at 511). The floor follow seeds on the read
 --     surface nearest it (city.Pick, within ZTOL, on a candidate floor when any are followed); a search from the
 --     player starts from it (startZ, city.Start: read again after MOVE_HINT yd or EVERY s).
 --   A goal there without a height (a map click, a place) ends on the trail floor within TRAIL yd of it (city.GoalZ).
@@ -683,11 +687,22 @@ function city.LandZ(c, x, y)
 	return city.landZ
 end
 
+-- Outside the capitals, a trail floor with another level this far above or below it (each kept within TrailFloor's 10 yd
+-- of it: 5-25 yd) is no hint.
+city.UNSURE = 15
 -- (with a landing's or an NPC's height, the trail floor only within RISE of it: the trails' busiest level within ZTOL
 -- can be another one, the Undercity's ring 5 yd under Harbinger Balthazad's platform)
 function city.Hint(P, c, x, y)
 	local F = Nav.npcFloor
-	if not city.Here(c, x, y) then return city.LandZ(c, x, y) or (F and F.Talked and F.Talked(c, x, y)) or nil end
+	if not city.Here(c, x, y) then
+		local nz = city.LandZ(c, x, y) or (F and F.Talked and F.Talked(c, x, y)) or nil
+		if nz or not (P and P.TrailFloor) then return nz end
+		local ok, tz = pcall(P.TrailFloor, c, x, y, city.TRAIL)
+		if not (ok and type(tz) == "number") then return nil end
+		-- Another level 5-25 yd above or below (TrailFloor's near keeps those within 10 yd of it): no hint.
+		if P.TrailFloor(c, x, y, city.TRAIL, tz + city.UNSURE) or P.TrailFloor(c, x, y, city.TRAIL, tz - city.UNSURE) then return nil end
+		return tz
+	end
 	local nz = city.LandZ(c, x, y) or (F and F.Near and F.Near(c, x, y)) or nil
 	if P and P.TrailFloor then
 		local ok, tz = pcall(P.TrailFloor, c, x, y, city.TRAIL, nz)
@@ -1240,9 +1255,9 @@ end
 
 -- The height a walk from the player at (px, py) starts from: the client's,
 -- else the tracked floor (in a capital, the trail floor within 5 yd of it:
--- city.Settle), else in a capital (not while candidate floors are
--- followed indoors: the search starts on them) the floor the trails or an NPC
--- beside the player say (city.Start); nil, tracked (any but the client's: a
+-- city.Settle), else (not while candidate floors are followed indoors: the
+-- search starts on them) the floor a landing, the trails or an NPC beside the
+-- player say (city.Start); nil, tracked (any but the client's: a
 -- search with it that finds nothing is asked once more without it), hinted.
 local function startZ(pc, px, py)
 	local z = playerZ(pc)
@@ -1374,7 +1389,8 @@ end
 -- mountain over the city.
 local function ask(P, pc, px, py, flat, terminal)
 	wanted, Walk.failHold = true, nil
-	if inCombat() then return end -- after combat, on the next sample
+	-- After combat, or once Polestar shows its way again (Nav.Idle), on the next sample.
+	if inCombat() or Nav.Idle() then return end
 	-- Carried (Transit.Carried: the skycutter to Dalaran): no walk from a point the ride leaves at once; on the
 	-- first sample after it.
 	local X = ns.Transit
@@ -1576,7 +1592,7 @@ end
 -- engine, the continent's maps not searchable, in combat).
 function Walk.Probe(pc, px, py, gx, gy, gz, callback, place, originZ)
 	local P = engine()
-	if not (P and pc and canSearch(P, pc)) or inCombat() then return nil end
+	if not (P and pc and canSearch(P, pc)) or inCombat() or Nav.Idle() then return nil end
 	local ghost = Nav.travel and Nav.travel.IsGhost and Nav.travel.IsGhost() or false
 	local o = opts(ghost, pc, px, py, gx, gy)
 	local sz, tracked = originZ, false
@@ -1928,7 +1944,7 @@ end
 -- actual stance. Never keep retrying because a player is standing still.
 function Walk.RefineTerminal(c,px,py,x,y,z)
 	if not isGoal(c,x,y) or gz~=z or token or wanted or failed or city.note or city.dropped
-		or ptsX.absoluteDry or inCombat() or (px-x)^2+(py-y)^2>20^2 then return end
+		or ptsX.absoluteDry or inCombat() or Nav.Idle() or (px-x)^2+(py-y)^2>20^2 then return end
 	if city.refineX and (px-city.refineX)^2+(py-city.refineY)^2<=4^2 then return end
 	local P=engine()
 	if not P or not P.FinalDrySight or not canSearch(P,c) or (ns.Transit and ns.Transit.Carried and ns.Transit.Carried()) then return end
@@ -2377,15 +2393,16 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 			break
 		end
 	end
-	-- In a fight, or while the targets have not held still since one cut a measure short (Walk.measureQuiet): owed,
-	-- the plan keeps its estimates until it starts (Walk.MeasureOwed).
+	-- In a fight, while Polestar is hidden with nothing of its way shown (Nav.Idle, #4841), or while the targets
+	-- have not held still since one cut a measure short (Walk.measureQuiet): owed, the plan keeps its estimates until
+	-- it starts (Walk.MeasureOwed).
 	-- While the targets settle the route is held as for a measure being taken (Travel.Waiting), its hold carried on
 	-- by the measure once taken.
 	local quiet = (Walk.quietUntil or 0) - GetTime()
-	if inCombat() or quiet > 0 then
+	if inCombat() or Nav.Idle() or quiet > 0 then
 		local was = measureOwed
 		measureOwed = { c = c, x = x, y = y, water = water, goalZ = goalZ, places = places }
-		if inCombat() then return false end
+		if inCombat() or Nav.Idle() then return false end
 		measureOwed.quiet = true
 		if was and was.quiet and was.c == c and was.x == x and was.y == y and was.goalZ == goalZ then
 			measureOwed.heldAt, measureOwed.gaveUp = was.heldAt, was.gaveUp
@@ -2660,7 +2677,7 @@ pumpLegs = function()
 		return
 	end
 	-- After the plan settles and the arrow's own search (its answer pumps again).
-	if measuring or token or wanted or inCombat() or arrowPending(legs, ci) then
+	if measuring or token or wanted or inCombat() or Nav.Idle() or arrowPending(legs, ci) then
 		legsWanted = true
 		return
 	end
@@ -2714,6 +2731,11 @@ pumpShapes = function()
 		nextLeg, nextKey, nextAt, whole = oneLeg, oneKey, oneAt, true
 	end
 	if not nextLeg then return end
+	-- Polestar hidden with nothing of its way shown (Nav.Idle): owed until it shows again (Walk:Refresh).
+	if Nav.Idle() then
+		shapesOwed = true
+		return
+	end
 	local mine, from, to = {}, nextLeg.from, nextLeg.to
 	local z = (nextAt == #legs and targetZ(to.c, to.wx, to.wy)) or to.z
 	shapeToken, shapeKey = mine, nextKey
@@ -3178,6 +3200,21 @@ local function ownLine(legs, i, ci, P)
 end
 
 local function build(ground)
+	-- The straight stretches through the towns a walk leg goes round (leg.hubs.avoided's seg), on continent c.
+	local function dangerOf(leg, c)
+		local avoided = leg.kind == "walk" and type(leg.hubs) == "table" and leg.hubs.avoided
+		if type(avoided) ~= "table" then return nil end
+		local list
+		for _, town in ipairs(avoided) do
+			local s = town.seg
+			if c and type(s) == "table" and #s == 4 then
+				list = list or {}
+				list[#list + 1] = { name = town.name, c = c, x1 = s[1], y1 = s[2], x2 = s[3], y2 = s[4] }
+			end
+		end
+		return list
+	end
+
 	local out = {}
 	local E = engine()
 	local T = Nav.travel
@@ -3241,7 +3278,7 @@ local function build(ground)
 				pt(pts, to.c, to.wx, to.wy)
 			end
 			-- straight: a walk drawn straight, no walking path known for it (the route lines draw it paler; display only).
-			out[#out + 1] = { kind = KIND[leg.kind] or leg.kind, pts = pts, current = i == ci, choke = leg.choke, straight = straight }
+			out[#out + 1] = { kind = KIND[leg.kind] or leg.kind, pts = pts, current = i == ci, choke = leg.choke, straight = straight, danger = dangerOf(leg, from.c) }
 		end
 	else
 		local tc, tx, ty = Nav.GetTargetWorld()
@@ -3351,7 +3388,7 @@ end)
 -- for the target as it is now, if it is still the one owed.
 function Walk.MeasureOwed()
 	local o = measureOwed
-	if not o or inCombat() or not engine() then return end
+	if not o or inCombat() or Nav.Idle() or not engine() then return end
 	local left = (Walk.quietUntil or 0) - GetTime()
 	if left > 0 then return ns.After(left, Walk.MeasureOwed) end
 	measureOwed = nil
