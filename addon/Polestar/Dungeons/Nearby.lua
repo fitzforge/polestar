@@ -13,7 +13,9 @@
 --       `level` and that the character has not outgrown (its maxLevel), not a
 --       city dungeon of the other faction, by its pick-up plan
 --       (Dungeons.PickupPlan): a planned quest itself when nothing comes
---       before it, else the first open quest of its chain. A quest the game
+--       before it, else the first open quest of its chain; the planned quest
+--       waits while a quest of its chain is in the log (the game offers what
+--       comes after it only once it is handed in, #5409). A quest the game
 --       gives only from a higher level waits for it: no "!" over the giver.
 --       Built one dungeon a call (each dungeon's plan is a pick-up guide's
 --       worth of work: all at once, the rebuilds after an auto accept or
@@ -69,24 +71,27 @@ local function step(w)
 	local level, seen, out = w.level, w.seen, w.out
 	local plan = Dungeons.PickupPlan(d.key)
 	for _, t in ipairs(plan and plan.take or {}) do
-		-- The first open quest of its chain, else the planned quest itself. A prerequisite still in the log (not
-		-- ready to hand in) is the chain's next work, not a pick-up: nothing is taken until it is done (#5403: The
-		-- Final Tablets offered while The Lost Tablets of Mosh'aru was open).
-		local id, rec, giver, first, busy
+		-- The first open quest of its chain, else the planned quest itself.
+		-- One of the chain still in the log, not ready to hand in, holds the
+		-- planned quest back (#5409: Kharan Mighthammer offered with The
+		-- Smoldering Ruins of Thaurissan in the log; #5403: The Final Tablets
+		-- offered while The Lost Tablets of Mosh'aru was open); once it is
+		-- ready, the planned quest is the pick-up after its hand-in. An open
+		-- quest of the chain is still looked at: one that waits for the quest
+		-- in the log fails PreDone, one on another branch can be taken.
+		local id, rec, giver, first, held
 		for _, r in ipairs(t.pre or {}) do
-			if open(r.id) then
+			if ns.Compat.IsOnQuest(r.id) then
+				if not ns.Compat.IsQuestReadyForTurnIn(r.id) then held = true end
+			elseif open(r.id) then
 				first = r
-				break
-			end
-			if ns.Compat.IsOnQuest(r.id) and not ns.Compat.IsQuestReadyForTurnIn(r.id) then
-				busy = true
 				break
 			end
 		end
 		if first then
 			id, rec = first.id, first
 			if Dungeons.PreDone(first) then giver = Dungeons.Giver({ id = id }, w.from, first) end
-		elseif not busy then
+		elseif not held then
 			id, rec, giver = t.quest.id, t.rec, t.giver
 		end
 		local lowest = (rec and rec.minLevel) or (not first and t.quest.minLevel) or 1
