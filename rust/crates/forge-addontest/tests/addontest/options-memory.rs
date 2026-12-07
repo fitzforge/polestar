@@ -34,8 +34,8 @@ const LOGIN_BASE: f64 = 11003.0;
 /// whose keys pass a power of two doubles its hash part, so the login can jump by tens of KiB at once (Engine.lua's
 /// `Own` at 512 keys, the class cards' 1,034 class quests). Between freezes, the login budget +64 KiB (16,728 to 16,792;
 /// Fitz's OK, 7 Dec 2026): next 9813554ac7 read 16,728 on the runner, the last PRs merged having used up its room.
-/// The settings' addon loaded +32 KiB (2,815 to 2,847) and its peak +96 (6,059 to 6,155), Fitz's OK, 7 Dec 2026
-/// (#5104 Group Finder beside the ground trail): its page read 2,838 loaded and 6,148 at peak on the runner.
+/// The settings' addon loaded +32 KiB (2,815 to 2,847) and its peak +96 (6,059 to 6,155), Fitz's OK, 7 Dec: #5104 Group
+/// Finder settings page beside the ground trail (the runner read 2,838 loaded and 6,148 at peak).
 const LOGIN: f64 = 16792.0;
 const LOADED: f64 = 2847.0;
 const OPENED: f64 = 4646.0;
