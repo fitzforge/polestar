@@ -58,7 +58,7 @@ jobs:
   # the script, runs everything.
   lane:
     name: Forge lane
-    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/next' || github.head_ref == 'fix/next-lane') && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     outputs:
       forge: ${{ steps.lane.outputs.forge }}
@@ -104,7 +104,7 @@ jobs:
     name: Rust suites
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/next' || github.head_ref == 'fix/next-lane') && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -232,7 +232,7 @@ jobs:
   addontest:
     name: Addon tests ${{ matrix.shard }}/3
     needs: [lane, addontest-bin]
-    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/next' || github.head_ref == 'fix/next-lane') && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -276,7 +276,7 @@ jobs:
     name: Format, lints, tests
     needs: [lane, rust, addontest-bin, addontest]
     if: ${{ !cancelled() }}
-    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/next' || github.head_ref == 'fix/next-lane') && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Lane
@@ -318,7 +318,7 @@ jobs:
     name: Minimum Rust version
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/next' || github.head_ref == 'fix/next-lane') && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -348,7 +348,7 @@ jobs:
     name: wasm32 build
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/next' || github.head_ref == 'fix/next-lane') && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
