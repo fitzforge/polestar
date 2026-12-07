@@ -1540,6 +1540,7 @@ L["No %s for your side."] = "내 진영에 해당하는 %s 없음."
 -- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
+L["travel button: Hearth"] = "귀환석"
 L["Right-click to skip this leg."] = "오른쪽 클릭: 이 구간 건너뛰기."
 L["No travel leg to skip."] = "건너뛸 이동 구간이 없습니다."
 L["Skip this leg"] = "이 구간 건너뛰기"
@@ -2211,8 +2212,8 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "단계 심부름"
 L["Level pace"] = "레벨 속도"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
--- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
--- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "길잡이가 귀환하라고 할 때 퀘스트 아이템 버튼과 대상 버튼 옆, 행동 버튼 세트에 있는 귀환석입니다. 경로의 다음 구간이 직업 순간이동이나 귀환석이면 그 주문입니다(화살표 아래의 이동 버튼으로도 사용 가능). 단축키 지정 가능. 이동 버튼은 별도의 스위치가 있습니다: 이것을 꺼도 그것은 켜진 채로 남습니다."
+L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "경로의 다음 구간이 귀환석, 순간이동 또는 아이템이면 화살표 글자 아래의 버튼으로 사용합니다(“귀환석”, “순간이동: 오그리마”). 재사용 대기 중에는 남은 시간과 함께 회색으로 표시됩니다. 단축키 지정 가능. 화살표나 버튼을 오른쪽 클릭하면 구간을 건너뜁니다. 버튼 세트의 귀환석은 별도의 스위치가 있습니다: 이것을 꺼도 그것은 켜진 채로 남습니다."
 -- L["Travel button on the arrow"] = ""
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
@@ -6314,6 +6315,7 @@ L["Refining the travel order. Travel times are estimates."] = "이동 순서를 
 L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "이동 추정이 완전하지 않습니다. 가능한 추정치와 대략적인 거리로 순서를 정합니다."
 L["Waiting for your quest log."] = "퀘스트 목록을 기다리는 중입니다."
 L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "퀘스트 제출 가이드를 불러오지 못했습니다. Polestar_Codex 애드온이 설치되어 켜져 있는지 확인하세요."
+-- L["Use %s where you stand, then hand the quest in."] = ""
 
 -- Free.lua
 L["Low drop rate: %s"] = "낮은 획득 확률: %s"

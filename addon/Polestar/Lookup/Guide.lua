@@ -1687,6 +1687,19 @@ end
 
 -- Saved tabs of generated guides come back after /reload: rebuild them
 -- before the Engine reopens the saved tabs at login.
+local function replanPickupsAtWorldEntry(pickups)
+	local E = ns.Engine
+	if not (E and ns.PlayerPoint()) then return end
+	for _, tab in ipairs(E.GetTabs()) do
+		local gid = tab.guideId
+		if pickups[gid] and ns.Guides.Get(gid) == pickups[gid] then
+			local kind, id = Lookup.ParseGuideId(gid)
+			local def = Lookup.BuildGuide(kind, id)
+			if def and register(def) then E.ReloadTab(gid) end
+		end
+	end
+end
+
 ns.OnInit(function()
 	local s = ns.CharState()
 	local ids = {}
@@ -1695,12 +1708,23 @@ ns.OnInit(function()
 	end
 	ids[#ids + 1] = s.guide
 	local C = Codex()
+	local pickups = {}
 	for _, gid in ipairs(ids) do
 		local kind, id = Lookup.ParseGuideId(gid)
 		if kind and (planners[kind] or enabled()) and C and not ns.Guides.Get(gid) and C.Load() then
+			local missingPosition = kind == "pickup" and not ns.PlayerPoint()
 			local def = Lookup.BuildGuide(kind, id)
-			if def and def.id == gid then register(def) end
+			if def and def.id == gid and register(def) and missingPosition then pickups[gid] = def end
 		end
+	end
+	if next(pickups) then
+		-- At a cold login the pickup planner can only use the saved stop order.
+		-- Replan once after the world opens, where the client can give a position.
+		local function onWorldEntry()
+			ns.UnregisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
+			ns.After(0, function() replanPickupsAtWorldEntry(pickups) end)
+		end
+		ns.RegisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
 	end
 end)
 

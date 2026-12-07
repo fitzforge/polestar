@@ -1013,6 +1013,36 @@ emit({ tabs = s.tabs, order = s.dungeonPickup and s.dungeonPickup["{KEY}"] or fa
 	assert_eq!(after["steps"], json!(from_undercity()));
 }
 
+// #4993: on cold login the client can supply the player position only when the world opens.
+#[test]
+fn restored_pickup_route_uses_the_login_position_4993() {
+	let pack = default_pack();
+	let first = run(
+		&pack,
+		&k(r#"
+assert(D.PickUp("{KEY}"))
+emit(Polestar.CharState().dungeonPickup["{KEY}"])"#),
+		Opts::default(),
+	)
+	.remove(0);
+	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ {GID:?} }}, activeTab = 1, dungeonPickup = {{ [{KEY:?}] = {} }} }}", lua_value(&first));
+	let [map, x, y] = BARRENS;
+	let cold = format!(
+		r#"{saved}
+local fire = stub.fire
+stub.fire = function(event, ...)
+	if event == "PLAYER_ENTERING_WORLD" then stub.world.moveTo({map}, {x}, {y}) end
+	return fire(event, ...)
+end"#
+	);
+	let script = r#"local g = Polestar.Engine.GetGuide()
+emit({ tabs = tabIds(), active = g and g.id or false, steps = describe(g) })"#;
+	let login = run(&pack, script, Opts { at: None, saved: Some(cold), ..Default::default() }).remove(0);
+	let reload = run(&pack, script, Opts { at: Some(BARRENS), saved: Some(saved), ..Default::default() }).remove(0);
+	assert_eq!(reload, json!({ "tabs": [GID], "active": GID, "steps": barrens_first() }));
+	assert_eq!(login, reload, "the route plans from the Barrens on both cold login and reload");
+}
+
 #[test]
 fn nothing_left_to_pick_up_pickup_says_so_and_builds_no_guide() {
 	let pack = default_pack();
