@@ -2815,6 +2815,57 @@ fn the_route_passes_a_book_handed_in_before_4280_library_books() {
 	assert_eq!(json!(out), json!([1, 2, 5]));
 }
 
+// #5055 (launion12-svg, a community guide's library books): a book's untied collect sat behind quest work the player
+// had done further on (Thelsamar's errand here), so the route passed it like a stop on the way and latched it; at the
+// librarian later there was no quest to take. A collect of an item a later hand-in still asks for holds until the
+// item is in the bags or that quest is handed in, and a latch the route stored on it does not count; a hand-in that is
+// not the character's (another class's here) does not hold it.
+const BOOKS_ROUTE: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/books-route", pack = "test", title = "Books on the way", category = "Leveling", faction = "Alliance", minLevel = 1, maxLevel = 60, zone = 1432,
+	steps = {
+		{ title = "Loch Modan", goals = {
+			{ t = "collect", item = 208860, itemName = "Rumi of Gnomeregan: The Collected Works", map = 1432, x = 35.58, y = 48.92 },
+		} },
+		{ title = "Thelsamar", goals = {
+			{ t = "accept", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+			{ t = "turnin", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+		} },
+		{ title = "The library", only = { classes = { "{CLASS}" } }, goals = {
+			{ t = "accept", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.96, y = 86.35 },
+			{ t = "turnin", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.91, y = 86.31 },
+		} },
+		{ goals = { { t = "level", level = 60 } } },
+	},
+})
+"#;
+
+#[test]
+fn a_book_a_later_hand_in_still_asks_for_holds_the_route_behind_later_quest_work_5055() {
+	let state = |class: &str, setup: &str| {
+		let guides = format!("{NORTHSHIRE}{}", BOOKS_ROUTE.replace("{CLASS}", class));
+		let script = r#"
+			local w = stub.world
+			{DB}
+			w.complete({ 9501 })
+			{SETUP}
+			E.SetGuide("test/books-route"); flush()
+			local first = E.GetStepIndex()
+			w.addItem(208860, 1); flush()
+			emit({ first, E.GetStepIndex() })
+		"#
+		.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA))
+		.replace("{SETUP}", setup);
+		run1(Run { guides: &guides, full: true, script: &script, ..Default::default() })
+	};
+	// The errand past the book done, no book: the route waits at the book; with it in the bags, on to the library.
+	assert_eq!(state("WARRIOR", ""), json!([1, 3]));
+	// A save the route had already latched the book in (the report's `manual["103:4"] = true`): still owed.
+	assert_eq!(state("WARRIOR", r#"Polestar.CharState().manual["test/books-route"] = { ["1:1"] = true }"#), json!([1, 3]));
+	// The library step is another class's: nothing on this character's route asks for the book, it passes.
+	assert_eq!(state("MAGE", ""), json!([4, 4]));
+}
+
 // A repeatable handed in straight from its giver's window (`turnin … direct`: Mortal Champions, one Qiraji Lord's
 // Insignia each time) is handed in again further on: its first round does not collect the next insignia.
 const INSIGNIAS: &str = r#"
