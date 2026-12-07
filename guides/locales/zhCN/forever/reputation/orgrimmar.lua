@@ -205,7 +205,6 @@ return {
 	-- Step 34: Around the Crossroads
 	["Around the Crossroads"] = "十字路口周边",
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill · {npc:10668} Beaten Corpse · {area:378} Camp Taurajo
-	-- was: ["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south: right-click it. Raptors and plainstriders are everywhere."] = "钢鬃营地和补给箱在镇子东北面；精英野猪{npc:267307}待在那里的{area:1699}洞穴深处。巫翼鹰身人的巢穴在西北远处。{npc:10668}的尸体位于南部、{area:378}东北面：右键点击。迅猛龙和陆行鸟到处都有。"
 	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "钢鬃营地和补给箱都在镇子东北方，精英野猪 {npc:267307} 在那里的 {area:1699} 洞穴深处。巫翼鹰身人远在西北方筑巢。{npc:10668} 躺在区域南部、{area:378} 的东北方。迅猛龙和陆行鸟到处都有。",
 	-- {npc:10668} Beaten Corpse
 	["{npc:10668}: right-click it"] = "{npc:10668}：右键点击它。",
