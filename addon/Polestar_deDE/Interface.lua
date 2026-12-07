@@ -2987,6 +2987,10 @@ L["Your own quests as a guide, in a tab of its own: the arrow takes them in the 
 L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "Ausgewogen: die EP einer Quest im Verhältnis zu Weg und verbleibender Arbeit, mehr für eine schon begonnene Quest, für Quests mit demselben Ort oder denselben Gegnern und für Abgaben auf dem Weg. Nächste zuerst: die Quest, die du am schnellsten erreichst, danach ihre Nachbarn. Meiste EP pro Minute zuerst: die EP einer Quest im Verhältnis zu Weg und Arbeit, die sie kostet."
 -- L["Guides for each quest"] = ""
 -- L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = ""
+-- L["Group and dungeon quests"] = ""
+-- L["Only first in a group"] = ""
+-- L["Order normally"] = ""
+-- L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = ""
 
 -- UI/Packs.lua (the pack report lines stay English: authors read them)
 L["turned off in the AddOns list"] = "in der AddOn-Liste ausgeschaltet"
@@ -6036,6 +6040,7 @@ L["Turn on Free mode"] = "Freimodus einschalten"
 L["Turn off Free mode"] = "Freimodus ausschalten"
 L["Takes you back to %s"] = "Bringt dich zurück zu %s"
 L["Leaves you with no guide open: pick one under Guides."] = "Danach ist kein Guide offen: Wähle einen unter Guides."
+-- L["Needs a group"] = ""
 
 -- Page.lua
 L["Hand in finished quests"] = "Erledigte Quests abgeben"

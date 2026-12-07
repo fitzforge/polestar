@@ -535,9 +535,12 @@ local function entries(list, byQuest, on, info, visible)
 	for i, row in ipairs(list) do
 		local q = byQuest[row.quest] or {}
 		local done, total, lines = progressOf(row.quest)
+		-- A group's quest says so first ("Dungeon: Blackrock Spire", "Needs a group").
+		local w = why[i]
+		if row.tag then w = w and (row.tag .. " \194\183 " .. w) or row.tag end
 		out[i] = {
 			n = i, quest = row.quest, title = row.title, level = row.qlvl or q.level, plevel = plevel,
-			why = why[i], whyAll = Free.Reasons(list, i), ready = row.ready, done = done, total = total, lines = lines,
+			why = w, whyAll = Free.Reasons(list, i), ready = row.ready, done = done, total = total, lines = lines,
 			travel = row.travel, xp = row.xp, zone = q.zoneName, pinned = pin == row.quest,
 			current = on and i == 1 and not info.hint or false, ender = row.ender, enderName = row.enderName,
 			placeZone = row.ready and row.place and row.place.map and ns.Compat.MapName(row.place.map) or nil,

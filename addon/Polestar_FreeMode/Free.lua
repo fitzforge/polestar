@@ -225,6 +225,67 @@ local function dropChance(id)
 	return best or group
 end
 
+-- Whether a quest takes a group: an objective on an elite or a boss, or
+-- inside an instance (a friendly one is no fight), or one the Codex marks
+-- elite for this side. Read from the quest's record, once it is known.
+local groupOf = {}
+local function takesGroup(q, rec)
+	local known = groupOf[q]
+	if known ~= nil then return known end
+	if not rec then return false end
+	local C, code = Codex(), Lookup.PlayerInfo().code
+	local group = false
+	for _, o in ipairs(rec.objectives or {}) do
+		local npc = o.type == "kill" and C.Npc(o.id) or nil
+		if npc and (npc.elite or npc.boss or npc.instance) and not npc.faction then group = true end
+		local mark = o.elites and code and o.elites[code]
+		if mark and mark.rank then group = true end
+	end
+	groupOf[q] = group
+	return group
+end
+
+-- What a quest still to do takes beyond the player alone -> "dungeon" |
+-- "raid" | "group", and the dungeon's or raid's name; nil for a quest one
+-- player does. The Codex's kind of the quest when it has one; else one of a
+-- dungeon's or raid's own quests (the Dungeons mark: Mother's Milk is
+-- Blackrock Spire's, though its one objective is placed outside it), or an
+-- objective takesGroup reads as a group's.
+local GROUP_KINDS = { dungeon = "dungeon", raid = "raid", ["group-elite"] = "group" }
+local function groupKind(q, rec)
+	local D = ns.Dungeons
+	local mark = D and D.QuestMark and D.QuestMark(q)
+	local d = mark and not mark.quest and not mark.breadcrumb and D.Get and D.Get(mark.key) or nil
+	local k = rec and GROUP_KINDS[rec.kind]
+	if not k and mark and not mark.quest and not mark.breadcrumb then k = (d and d.kind == "raid") and "raid" or "dungeon" end
+	if not k and takesGroup(q, rec) then k = "group" end
+	if not k then return nil end
+	return k, k ~= "group" and d and d.name or nil
+end
+
+-- Whether a quest that takes a group may come first: with free.group
+-- "normal" (Order normally), always; with "party" (the default), only while
+-- a party member running Polestar has it too (party sync's members: one
+-- without Polestar is not known to have it, so a group forming or breaking
+-- moves nothing else). Else it ranks after the quests one player does
+-- (Order.lua's last tier), pinned or not: a pin goes first whatever it is.
+local function groupFirst(q)
+	if ns.Get("free.group") == "normal" then return true end
+	local P = ns.Party
+	if not (P and P.Members and IsInGroup and IsInGroup()) then return false end
+	for _, m in ipairs(P.Members()) do
+		if type(m.quests) == "table" and m.quests[q] then return true end
+	end
+	return false
+end
+
+-- The line a group's quest says so by, before its step's note.
+local function groupTag(kind, name)
+	if kind == "dungeon" then return name and format(L["Dungeon: %s"], name) or L["Dungeon"] end
+	if kind == "raid" then return name and format(L["Raid: %s"], name) or L["Raid"] end
+	return L["Needs a group"]
+end
+
 local function questXP(rec, qlvl, level)
 	if not (rec and type(rec.xp) == "number" and rec.xp > 0) then return nil end
 	local share = ns.Levels and ns.Levels.Share
@@ -289,6 +350,17 @@ local function questRow(q, from, p, details)
 		goals[#goals + 1] = { t = "complete", quest = q, title = title }
 	end
 	row.step = { title = title, goals = goals, note = built and built.note or nil }
+	-- A dungeon's, a raid's or a group's quest still to do (its hand-in is
+	-- anyone's): tagged, and last (`later`) unless it may come first.
+	if not ready then
+		local kind, name = groupKind(q, rec)
+		if kind then
+			row.group, row.tag = kind, groupTag(kind, name)
+			row.later = not groupFirst(q) or nil
+			local note = row.step.note
+			row.step.note = note and (row.tag .. ". " .. note) or row.tag
+		end
+	end
 	-- Its next place: the hand-in when ready, else the open objective the
 	-- player reaches soonest (straight lines among them, the walk to the one).
 	-- Balanced reads the rest too: every open place, the mobs the open lines
@@ -674,13 +746,23 @@ function Free.IsOn()
 end
 
 -- What a plan reads, as a string: the quests, each one's ready state and
--- finished lines, the pin, those left out, the rule, the level, the map.
+-- finished lines, the pin, those left out, the rule, the level, the map,
+-- how group quests are ordered and which quests a party member has too.
 local function signature()
 	local K, f = ns.Compat, saved()
 	local parts = { pick(), tostring(f.pin), tostring(ns.Compat.GetPlayerLevel and K.GetPlayerLevel() or ""),
-		tostring((ns.PlayerPoint() or {}).map), ns.Get("free.hints") and "h" or "", ns.Get("free.details") and "d" or "", tostring(hint.level) }
+		tostring((ns.PlayerPoint() or {}).map), ns.Get("free.hints") and "h" or "", ns.Get("free.details") and "d" or "", tostring(hint.level),
+		tostring(ns.Get("free.group")) }
+	local P = ns.Party
+	local members = P and P.Members and IsInGroup and IsInGroup() and P.Members() or {}
 	for _, q in ipairs(heldQuests()) do
 		local s = q .. (f.out[q] and "o" or "")
+		for _, m in ipairs(members) do
+			if type(m.quests) == "table" and m.quests[q] then
+				s = s .. "p"
+				break
+			end
+		end
 		if K.IsQuestReadyForTurnIn(q) then
 			s = s .. "r"
 		else
@@ -825,9 +907,11 @@ ns.RegisterEvent("QUEST_LOG_UPDATE", function()
 	logRead = true
 	changed()
 end)
-for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP" }) do
+for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "GROUP_ROSTER_UPDATE" }) do
 	ns.RegisterEvent(event, changed)
 end
+-- A party member's quests (party sync): one sharing a group's quest lets it come first.
+ns.On("PARTY_PROGRESS", changed)
 -- The skips (and their Undo) since the last plan, saved for the character
 -- now: a /reload's first plan has nothing else to read them from.
 ns.On("PLAYER_SKIPPED_STEP", function(guideId)
@@ -987,26 +1071,6 @@ end
 -- and the quick actions that leave out many at once (Page.lua)
 ---------------------------------------------------------------------------
 
--- Whether a quest takes a group: an objective on an elite or a boss, or
--- inside an instance (a friendly one is no fight), or one the Codex marks
--- elite for this side. Read from the quest's record, once it is known.
-local groupOf = {}
-local function takesGroup(q, rec)
-	local known = groupOf[q]
-	if known ~= nil then return known end
-	if not rec then return false end
-	local C, code = Codex(), Lookup.PlayerInfo().code
-	local group = false
-	for _, o in ipairs(rec.objectives or {}) do
-		local npc = o.type == "kill" and C.Npc(o.id) or nil
-		if npc and (npc.elite or npc.boss or npc.instance) and not npc.faction then group = true end
-		local mark = o.elites and code and o.elites[code]
-		if mark and mark.rank then group = true end
-	end
-	groupOf[q] = group
-	return group
-end
-
 -- Every quest in the log -> { { quest, title, level, zone (map id) | nil,
 -- zoneName | nil, ready, group (a quest still to do that takes a group), out,
 -- pinned }, ... }: those in the loop first, by zone, level and title, then
@@ -1027,7 +1091,7 @@ function Free.Quests()
 			zone = rec and rec.zone or nil,
 			zoneName = rec and rec.zone and K.MapName(rec.zone) or nil,
 			ready = ready,
-			group = not ready and takesGroup(q, rec),
+			group = not ready and (groupKind(q, rec)) or nil,
 			out = f.out[q] and true or false,
 			pinned = f.pin == q,
 		}

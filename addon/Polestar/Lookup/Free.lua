@@ -37,6 +37,9 @@ ns.RegisterDefaults("free", {
 	pick = "balanced",
 	hints = true, -- with no quest near, the zone with the most quests for your level first
 	details = true, -- the XP of each hand-in and a collect's low drop rate on its line
+	-- Dungeon, raid and group quests: "party" (first only while a party member has it too, else after the
+	-- quests one player does) or "normal" (ordered as any other)
+	group = "party",
 })
 
 -- The orders, in the order the window's switch steps through them.
