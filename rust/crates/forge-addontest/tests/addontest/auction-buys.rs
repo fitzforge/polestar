@@ -190,7 +190,8 @@ fn run_with(db: &QuestDb, before: &str, saved: &str, script: &str) -> Vec<Value>
 		before: format!("stub.quests.dbFiles = {}\n{WORLD}\n{before}", db.lua_files()),
 		addons: vec![Addon::name("Polestar")],
 		saved: vec![("Polestar".into(), saved.into())],
-		script: format!("{TEST_PACK}\n{GUIDE}\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{script}"),
+		// A character who has had Install: it never holds the cards back (UI/ClassToast.lua).
+		script: format!("{TEST_PACK}\n{GUIDE}\nPolestar.CharState().welcomeSeen = 1\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{script}"),
 		..Default::default()
 	})
 }
@@ -600,7 +601,7 @@ fn the_card_waits_for_the_focus_binding_and_the_list_takes_the_gamepad() {
 		before: format!("stub.quests.dbFiles = {}\n{WORLD}", db.lua_files()),
 		addons: vec![Addon::name("Polestar")],
 		script: format!(
-			"{TEST_PACK}\n{GUIDE}\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{}",
+			"{TEST_PACK}\n{GUIDE}\nPolestar.CharState().welcomeSeen = 1\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{}",
 			r#"
 local G = Polestar.Gamepad
 Polestar.Set("gamepad.withMouse", true)

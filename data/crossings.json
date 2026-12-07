@@ -975,6 +975,22 @@
 				"offMap": true,
 				"radius": 30
 			}
+		},
+		{
+			"id": "swamp-of-sorrows--blasted-lands-misty-reed-strand",
+			"source": "The west end of the Misty Reed Strand, where the walking maps' zone field turns from the Swamp of Sorrows to the Blasted Lands along the shore (sampled every 20 yd: the border runs north-south about 25-40 yd east of the Marsh Flesheaters' spot, Swamp of Sorrows 62.00,83.30); the ends are its two sides on the strand (world -10894.6,-3700.1 in the Swamp; -10894.5,-3639.9 on the Blasted Lands side, #4515)",
+			"a": {
+				"map": 1435,
+				"x": 64.4,
+				"y": 83.3,
+				"radius": 30
+			},
+			"b": {
+				"map": 1419,
+				"x": 71.59,
+				"y": 14.68,
+				"radius": 30
+			}
 		}
 	],
 	"open": [

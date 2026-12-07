@@ -973,7 +973,7 @@ emit({ goals = goals, place = p and table.concat({ p.map, p.x, p.y }, " ") or fa
 	let out = f.run(&pk, scene, "Horde", "Tauren");
 	assert_eq!(out[0]["goals"], json!(["collect 1413 46 36.4", "turnin 1413 52.2 31.9"]), "the head at the caverns' entrance");
 	assert_eq!(out[0]["place"], json!("1413 46 36.4"), "Free mode leads to the entrance");
-	assert_eq!(out[0]["note"], json!("Head of Kresh: inside Wailing Caverns."), "the step says what is inside where");
+	assert_eq!(out[0]["note"], json!("Dungeon: Wailing Caverns. Head of Kresh: inside Wailing Caverns."), "the step says it is the dungeon's quest, and what is inside where");
 	// Already inside Wailing Caverns: not sent back out to its door; the head keeps the objective's own spot.
 	let inside = format!("stub.world.inInstance = true\nfunction GetInstanceInfo() return \"Wailing Caverns\", \"party\", 1, \"Normal\", 5, 0, false, 43 end\n{scene}");
 	let out = f.run(&pk, &inside, "Horde", "Tauren");

@@ -1146,6 +1146,49 @@ fn empty_states_no_guides_no_guide_open_with_suggestion_guide_complete() {
 	);
 }
 
+// #4836 (a player on CurseForge: "Went to Mount Hyjal for the first time, and the addon told me it was already
+// completed"): the finished guide's page stays up while the player travels on, and arriving in the zone of the
+// guide it offers next turns it into that guide's start, "You're in Westfall" over the card's Start, the finished
+// guide's line under it. Out of that zone again it is "Guide complete"; a zone change that changes neither leaves
+// the page as it is (no redraw).
+#[test]
+fn arriving_in_the_next_guide_s_zone_turns_the_complete_page_into_that_guide_s_start_4836() {
+	let out = run(r#"
+		local zone = 1429
+		Polestar.Compat.GetUnitZone = function(unit) return unit == "player" and zone or nil end
+		Polestar.Engine.StartNext = function(from) uistub.calls[#uistub.calls + 1] = { "StartNext", from } end
+		local renders, render = 0, GF.Render
+		GF.Render = function(...) renders = renders + 1; return render(...) end
+		local function state()
+			local e, pn = GF.parts.empty, GF.PlayNext.card()
+			return { title = e.Title:GetText(), text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")),
+				glyph = e.Glyph:GetTexture():match("([%w-]+)$"), playNext = pn:IsShown() and pn.Start:IsShown() and pn.Title:GetText() or false,
+				renders = renders }
+		end
+		local function go(z) zone = z; stub.fire("ZONE_CHANGED_NEW_AREA"); return state() end
+		uistub.setGuide(uistub.elwynn, 3)
+		uistub.complete()
+		renders = 0
+		local r = { done = state(), elsewhere = go(1426), arrived = go(1436), within = go(1436) }
+		GF.PlayNext.card().Start:Click()
+		r.start = lastCall("StartNext") or false
+		r.left = go(1429)
+		emit(r)"#)
+	.remove(0);
+	assert_eq!(out["done"]["title"], "Guide complete", "{out}");
+	assert_eq!(out["done"]["glyph"], "check", "{out}");
+	assert_eq!(out["elsewhere"], out["done"], "another zone: the page as it was, not drawn again: {out}");
+	let arrived = &out["arrived"];
+	assert_eq!(arrived["title"], "You're in Westfall", "{out}");
+	assert_eq!(arrived["text"], "Elwynn Forest (1–13) is done.", "the finished guide's line stays under it: {out}");
+	assert_eq!(arrived["glyph"], "icon-goto", "{out}");
+	assert!(is_match(text(&arrived["playNext"]), r"^Westfall"), "the card with its Start: {out}");
+	assert_eq!(arrived["renders"], 1, "drawn once on arrival: {out}");
+	assert_eq!(out["within"]["renders"], 1, "a zone change inside it: not drawn again: {out}");
+	assert_eq!(out["start"], json!(["StartNext", "forever/alliance/human/01-elwynn-forest"]), "{out}");
+	assert_eq!(out["left"]["title"], "Guide complete", "out of the zone: the complete page again: {out}");
+}
+
 #[test]
 fn tab_strip_one_tab_per_open_guide_select_close_move_and_opens_the_picker_for_a_new_tab() {
 	let out = run(r#"
@@ -2311,6 +2354,89 @@ fn an_xp_update_that_changes_nothing_in_the_row_does_not_lay_the_window_out_agai
 	assert!(out["h"].as_f64().unwrap() > out["one"].as_f64().unwrap(), "still on two lines: {out}");
 }
 
+// Sub-pixel float drift from UI scaling in xp:GetHeight() and repeated unchanged QOL_REST_UPDATED/UpdateXP
+// calls do not re-set text or re-lay out the guide window; external writes to xp.Text (such as Atlas's
+// prefix) do not cause height oscillation in GF.XPHeight; and hovering after OnShow's no-arg GF.UpdateXP()
+// sees the fresh summary even when the visible line did not change.
+#[test]
+fn xp_status_ignores_subpixel_height_drift_and_skips_unchanged_redraws() {
+	let out = run(r#"
+		local stats = { rate = 3400, maxed = false }
+		local rest = {}
+		local summaryCalls = 0
+		Polestar.QoL = {
+			GetXPStats = function() return stats end,
+			XP = {
+				Short = function(n) return string.format("%.1fk", n / 1000) end,
+				Summary = function(s) summaryCalls = summaryCalls + 1; return "Rate " .. (s and s.rate or 0) end,
+			},
+			Rest = { Parts = function() return rest end },
+		}
+		local paceText = "On pace for level 14"
+		local pace = GF.PaceText
+		GF.PaceText = function() return paceText end
+		uistub.setGuide(uistub.elwynn, 3)
+		Polestar.Fire("QOL_XP_UPDATED", stats)
+		local xp = GF.xp
+		local one = GF.XPROW.h
+		local layouts, textSets, restSets = 0, 0, 0
+		local origLayout, origTextSet, origRestSet, origGetH = GF.Layout, xp.Text.SetText, xp.Rest.SetText, xp.GetHeight
+		GF.Layout = function(...) layouts = layouts + 1; return origLayout(...) end
+		xp.Text.SetText = function(self, ...) textSets = textSets + 1; return origTextSet(self, ...) end
+		xp.Rest.SetText = function(self, ...) restSets = restSets + 1; return origRestSet(self, ...) end
+		xp.GetHeight = function(self) return origGetH(self) + 0.0001 end
+		summaryCalls = 0
+		-- Repeated unchanged rest updates under sub-pixel height drift: zero layouts, zero SetText, zero Summary.
+		Polestar.Fire("QOL_REST_UPDATED", false)
+		Polestar.Fire("QOL_REST_UPDATED", true)
+		local quiet = { layouts = layouts, textSets = textSets, restSets = restSets, summaries = summaryCalls }
+		-- New single-line text under sub-pixel height drift: one SetText (XPHeight does not re-set), zero layouts,
+		-- and Q.XP.Summary stays off the UpdateXP hot path.
+		stats = { rate = 4200, maxed = false }
+		Polestar.Fire("QOL_XP_UPDATED", stats)
+		local sameHeight = { layouts = layouts, textSets = textSets, summaries = summaryCalls }
+		-- External/Atlas prefix on xp.Text must not make GF.XPHeight measure the wider prefixed text and oscillate.
+		origTextSet(xp.Text, "Level 14  \194\183  50%  \194\183  Extra Atlas Prefix Text  \194\183  " .. xp.psLine)
+		local atlasH = GF.XPHeight(F:GetWidth())
+		-- Long text that wraps onto two lines: real height change lays out once.
+		paceText = "Behind by 2.4 levels for level 25.2 by step 96: grind ~1h 10m before then"
+		Polestar.Fire("QOL_XP_UPDATED", stats)
+		local wrapped = { layouts = layouts, h = origGetH(xp) }
+		-- Boosted Rest line appears: real height change lays out once more.
+		rest = { "Boosted Rest: 42m" }
+		Polestar.Fire("QOL_REST_UPDATED", true)
+		local withRest = { layouts = layouts, restSets = restSets, restShown = xp.Rest:IsShown() }
+		-- Hidden XP gain while the visible line stays unchanged (xpLine off with Boosted Rest alone), followed by
+		-- OnShow's no-arg GF.UpdateXP(): 0 extra layouts, and hovering shows the fresh summary.
+		Polestar.Set("guideWindow.xpLine", false)
+		local layoutsBeforeShow = layouts
+		stats = { rate = 9900, maxed = false }
+		GF.UpdateXP()
+		local onShowLayouts = layouts - layoutsBeforeShow
+		local summariesBeforeHover = summaryCalls
+		stub.RunScript(xp, "OnEnter")
+		local hover = {
+			onShowLayouts = onShowLayouts,
+			summariesBeforeHover = summariesBeforeHover,
+			summariesAfterHover = summaryCalls,
+			tip = GameTooltip.lines,
+		}
+		GF.Layout, GF.PaceText = origLayout, pace
+		xp.Text.SetText, xp.Rest.SetText, xp.GetHeight = origTextSet, origRestSet, origGetH
+		emit({ one = one, quiet = quiet, sameHeight = sameHeight, atlasH = atlasH, wrapped = wrapped, withRest = withRest, hover = hover })"#)
+	.remove(0);
+	assert_eq!(out["quiet"], json!({ "layouts": 0, "textSets": 0, "restSets": 0, "summaries": 0 }), "{out}");
+	assert_eq!(out["sameHeight"], json!({ "layouts": 0, "textSets": 1, "summaries": 0 }), "single-line text update sets text once and skips layout & summary despite sub-pixel drift: {out}");
+	assert_eq!(out["atlasH"], out["one"], "external prefix on xp.Text does not make GF.XPHeight oscillate: {out}");
+	assert_eq!(out["wrapped"]["layouts"], 1, "wrapping to two lines lays out: {out}");
+	assert!(out["wrapped"]["h"].as_f64().unwrap() > out["one"].as_f64().unwrap(), "two-line height grew: {out}");
+	assert_eq!(out["withRest"], json!({ "layouts": 2, "restSets": 1, "restShown": true }), "rest line lays out: {out}");
+	assert_eq!(out["hover"]["onShowLayouts"], 0, "no-arg OnShow UpdateXP with unchanged line skips layout: {out}");
+	assert_eq!(out["hover"]["summariesBeforeHover"], 0, "Summary is not computed on UpdateXP hot path: {out}");
+	assert_eq!(out["hover"]["summariesAfterHover"], 1, "Summary is computed lazily on hover: {out}");
+	assert!(out["hover"]["tip"].as_array().unwrap().iter().any(|l| l == "Rate 9900"), "hover after no-arg UpdateXP shows fresh summary: {}", out["hover"]["tip"]);
+}
+
 // Where the player stands (GF.PaceText over Levels.Pace, whose sums levels.rs checks): always one line, calm
 // when on pace (up to a level short: Fitz, 0.3.6, a few bars short is no warning) or when a `level` goal ahead
 // grinds the gap, in the warning colour when more than a level short with nothing in the guide making it up;
@@ -3418,6 +3544,69 @@ fn looking_at_another_step_than_the_live_one_offers_the_way_back_a_skipped_step_
 	assert_eq!(out["back"], json!(["Goto", 3]));
 	assert_eq!(out["skipped"], json!(["You skipped this step.", "Unskip it", false]));
 	assert_eq!(out["unskip"], json!(["Unskip", 3]));
+}
+
+// Unskip all is in the guide window's header while the step browser is open and a step is skipped, left of the
+// icons; the normal view has none. Its click asks first (W.Modal: "Unskip all N steps?", the singular for one); yes
+// calls Engine.UnskipAll, Cancel does not.
+#[test]
+fn unskip_all_shows_in_the_header_with_the_step_browser_open_and_asks_first() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 3)
+		local N = GF.parts.nav
+		local E = Polestar.Engine
+		local W = Polestar.Widgets
+		local list, calls = { 2, 3 }, 0
+		E.SkippedSteps = function() return list end
+		E.UnskipAll = function() calls = calls + 1; return #list end
+		local spec
+		local modal = W.Modal
+		W.Modal = function(s) spec = s return modal(s) end
+		GF.Render()
+		local normal = N.UnskipAll:IsShown()
+		UI.StepList.Toggle(true)
+		local open = { N.UnskipAll:IsShown(), N.UnskipAll.Label:GetText() }
+		local _, rel = N.UnskipAll:GetPoint(1)
+		local leftOfIcons = rel == N.Skip or rel == N.AllSteps or rel == N.Nearby or rel == N.Settings or rel == N.QuickSettings or rel == N.HandIn or rel == N.ChooseGuide or rel == N.Lookup
+		N.UnskipAll:Click()
+		local asked = { spec and spec.title, spec and spec.text, spec and spec.action, W.ModalShown(), calls }
+		W.HideModal()
+		local cancelled = calls
+		N.UnskipAll:Click()
+		spec.onAccept()
+		local accepted = calls
+		W.HideModal()
+		list = { 3 }
+		N.UnskipAll:Click()
+		local one = spec.title
+		W.HideModal()
+		-- With header buttons on, it stands left of the leftmost one, not of All steps.
+		Polestar.Set("guideWindow.chooseGuideButton", true)
+		GF.Render()
+		local leftmost = N.Skip:IsShown() and N.Skip or N.ChooseGuide
+		local _, rel2 = N.UnskipAll:GetPoint(1)
+		local withButtons = { N.UnskipAll:IsShown(), rel2 == leftmost, N.ChooseGuide:IsShown() }
+		Polestar.Set("guideWindow.chooseGuideButton", nil)
+		list = {}
+		GF.Render()
+		local none = N.UnskipAll:IsShown()
+		list = { 2 }
+		UI.StepList.Toggle(false)
+		local closed = N.UnskipAll:IsShown()
+		emit({ normal = normal, open = open, leftOfIcons = leftOfIcons, asked = asked, cancelled = cancelled,
+			accepted = accepted, one = one, withButtons = withButtons, none = none, closed = closed })"#)
+	.remove(0);
+	assert_eq!(out["normal"], false, "the normal view has no Unskip all: {out}");
+	assert_eq!(out["open"], json!([true, "Unskip all"]), "{out}");
+	assert_eq!(out["leftOfIcons"], true);
+	assert_eq!(out["asked"], json!(["Unskip all 2 steps?", "Each step comes back where it still applies.", "Unskip all", true, 0]));
+	assert_eq!(out["cancelled"], 0, "Cancel unskips nothing");
+	assert_eq!(out["accepted"], 1, "yes calls Engine.UnskipAll");
+	assert_eq!(out["one"], "Unskip the skipped step?");
+	assert_eq!(out["withButtons"][1], true, "left of the leftmost header button: {out}");
+	assert_eq!(out["withButtons"][2], true);
+	assert_eq!(out["none"], false, "nothing skipped: no Unskip all");
+	assert_eq!(out["closed"], false, "the step browser closed: none");
 }
 
 // #2847: a skipped step that holds nothing for the character (the view's `why`, its quest not in the log) offers the
