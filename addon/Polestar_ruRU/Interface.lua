@@ -1523,6 +1523,7 @@ L["No %s for your side."] = "Нет: %s для вашей стороны."
 -- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
+L["travel button: Hearth"] = "Камень возвращения"
 L["Right-click to skip this leg."] = "ПКМ — пропустить этот участок."
 L["No travel leg to skip."] = "Нет участка пути для пропуска."
 L["Skip this leg"] = "Пропустить участок"
@@ -2195,8 +2196,8 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "Поручения шага"
 L["Level pace"] = "Темп уровней"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
--- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
--- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "Ваш камень возвращения в наборе кнопок действий, рядом с кнопками предмета задания и цели, когда гид велит вернуться домой; а когда следующий отрезок маршрута — классовый телепорт или камень возвращения, это заклинание (кнопка пути под стрелкой тоже его применяет). Можно назначить клавишу. У кнопки пути свой переключатель: выключив этот, вы оставите тот включённым."
+L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Когда следующий отрезок маршрута — ваш камень возвращения, телепорт или предмет, его применяет кнопка под текстом стрелки («Камень возвращения», «Телепортация: Оргриммар»); пока он восстанавливается, она серая и показывает оставшееся время. Можно назначить клавишу. Щелчок правой кнопкой по стрелке или кнопке пропускает отрезок. У камня возвращения в наборе кнопок свой переключатель: выключив этот, вы оставите тот включённым."
 -- L["Travel button on the arrow"] = ""
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""

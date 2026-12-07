@@ -1540,6 +1540,7 @@ L["No %s for your side."] = "沒有適合你陣營的%s。"
 -- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = ""
 
 -- Nav/Prompts.lua
+L["travel button: Hearth"] = "爐石"
 L["Right-click to skip this leg."] = "右鍵點擊以跳過這一段。"
 L["No travel leg to skip."] = "沒有可跳過的旅行段。"
 L["Skip this leg"] = "跳過這一段"
@@ -2211,8 +2212,8 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "步驟雜務"
 L["Level pace"] = "升級節奏"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
--- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
--- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "當指南要你使用爐石時，行動按鈕組中位於任務物品與目標按鈕旁的爐石；當路線的下一段是職業傳送或爐石時，則為該法術（箭頭下方的旅行按鈕也可施放）。可綁定按鍵。旅行按鈕有自己的開關：關閉此項不會關閉那一項。"
+L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "當路線的下一段是你的爐石、傳送或物品時，箭頭文字下方的按鈕可施放它（「爐石」「傳送：奧格瑪」），冷卻時變灰並顯示剩餘時間。可綁定按鍵。右鍵點擊箭頭或按鈕可跳過該段。按鈕組中的爐石有自己的開關：關閉此項不會關閉那一項。"
 -- L["Travel button on the arrow"] = ""
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""

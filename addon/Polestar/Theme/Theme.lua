@@ -2563,8 +2563,11 @@ local SKIN_PAINT = {
 		inset = function(f)
 			fill(f):SetVertexColor(1, 1, 1, 0.04)
 		end,
+		-- Over its own window a faint wash; psOnWorld (the travel button under
+		-- the arrow, Nav/Prompts.lua) stands on the game world, bright ground
+		-- too: Halo's solid menu ground, so its words read there.
 		button = function(f)
-			fill(f):SetVertexColor(Theme.Color("control"))
+			fill(f):SetVertexColor(Theme.Color(f.psOnWorld and "menuBg" or "control"))
 			Theme.Border(f, Theme.Color("border"))
 			hoverWash(f)
 		end,

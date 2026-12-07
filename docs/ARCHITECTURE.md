@@ -6960,16 +6960,28 @@ window re-reads it each second; `STEP_UPDATED` only at the end) and the
 arrow count it down (`Travel.LegLabel`: "Wait 4:12 for your Hearthstone, then
 hearth to Razor Hill"; `Travel.WaitText`: "Hearthstone ready in 4:12"). A
 hearth or teleport leg shows the Hearthstone's or the spell's own icon in the
-Journey and the arrow (`Travel.LegIcon`), and the Hearthstone button's slot
-offers its cast (QoL/Buttons.lua `Buttons.RouteCast`; a guide's `hearth`
-goal first). The arrow's icon casts it too: the travel button
-(`Nav/Prompts.lua`, #4975) is a see-through secure button over the dial's
-icon while the arrow is in its "instruction" mode, castable by the same rule as
-the slot (`Transit.Teleports`: known, with the reagent or a talent that does
-away with it), and stays when the slot offers the same cast. While the dial
-doesn't show the leg's icon (another addon's arrow guiding, an instance, the
-arrow not shown) it is a tile of its own just under the arrow's spot, so the
-button and its "Use the travel button" binding work on every cast leg.
+Journey (`Travel.LegIcon`); the arrow's dial never shows the game's icon: every
+leg to act on wears the house's glyph for its way of travel
+(`Arrow.LegGlyph`: Media/UI travel-hearth, -recall for Astral Recall,
+-moonglade for Teleport: Moonglade, -teleport, -portal, -fly, -boat,
+-zeppelin, -airship, -tram, -lift; `tools/media/travel.js`, 64 px), in the
+arrow's colour with the dial's glow behind it, drawn at `Arrow.LEG_ICON_SIZE`
+(0.6) of the dial, greyed while the leg waits. The
+Hearthstone button's slot offers its cast (QoL/Buttons.lua `Buttons.RouteCast`;
+a guide's `hearth` goal first), and so does the travel button
+(`Nav/Prompts.lua`, #4975), castable by the same rule as the slot
+(`Transit.Teleports`: known, with the reagent or a talent that does away with
+it), which stays when the slot offers the same cast: a secure house button just
+past the arrow's text (`Arrow.TextExtent`; over the text with
+`nav.arrowTextPos` "above", under the arrow's foot while it is hidden) saying
+what it does ("Hearth", the spell's name, "Use <item>") with its key (a
+gamepad button's chip while the gamepad is in use). While the leg waits it
+greys and counts down (`Travel.WaitText`) and the arrow's caption keeps the
+leg's own words (`Prompts.Shown`). It is filled, moved, sized, shown and hidden
+only out of combat; in a fight its words and colours still follow: greyed while
+the game won't take the cast (IsUsableItem / IsUsableSpell) or the route asks
+for another one, the change landing as the fight ends. Its "Use the travel
+button" binding works on every cast leg, whichever arrow guides.
 
 **Data.** `node tools/polestar.js travel build` writes TravelData.lua
 (committed: flight masters and flight times, boats, zeppelins, the tram and

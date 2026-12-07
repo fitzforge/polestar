@@ -3575,7 +3575,8 @@ function Travel.WaitText(leg)
 end
 
 -- The icon of what a leg casts: the teleport's spell, the Hearthstone; nil for other legs or while the client
--- gives none (the caller keeps its glyph). The Journey and the arrow show it.
+-- gives none (the caller keeps its glyph). The Journey shows it; the arrow's dial wears the house's glyph
+-- (Nav/Arrow.lua Arrow.LegGlyph).
 function Travel.LegIcon(leg)
 	if type(leg) ~= "table" then return nil end
 	local C = ns.Compat
