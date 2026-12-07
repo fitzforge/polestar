@@ -89,6 +89,18 @@ Order.BALANCED = {
 	-- (the way back for the ones left).
 	here = 45,
 	leave = 4,
+	-- The trip back (#b41c680e: from Freewind Post, A New Ore Sample's
+	-- hand-in a flight away at Camp Taurajo came before Steelsnap and the
+	-- agave in Thousand Needles, and the way back after it): while open
+	-- quests remain within `area` seconds of the player, a stop further than
+	-- `here` from each of them also costs the way from it back to the nearest
+	-- of them, times `back` (a second of it counted as `walk` seconds of
+	-- work). With nothing left in the area the far stops come in their own
+	-- order, the lookahead pairing those on one trip. Replayed (balreplay,
+	-- levels 1-60): 15,389 → 15,412 XP an hour on the tuning half, 15,467 →
+	-- 15,460 on the test half; Fitz's log 1,242 → 1,095 s of travel.
+	area = 150,
+	back = 0.4,
 }
 
 -- At the level cap XP is worth nothing, so a quest's gain is what its
@@ -210,6 +222,21 @@ local function balanced(rows, dist)
 		local t = r.travel
 		local others = here - ((not r.ready and t and t <= B.here) and 1 or 0)
 		if t and t > B.here and others > 0 then b.leave = t * B.leave end
+		if t and t > B.here and r.place and B.back > 0 then
+			local ret
+			for _, o in ipairs(rows) do
+				if o ~= r and not o.ready and o.place and o.travel and o.travel <= B.area then
+					local d = dist(r.place, o.place) or CROSS
+					-- One near the stop is done from there, no way back for it.
+					if d <= B.here then
+						ret = nil
+						break
+					end
+					if not ret or d < ret then ret = d end
+				end
+			end
+			if ret then b.leave = max(b.leave, ret * B.walk * B.back) end
+		end
 	end
 end
 
