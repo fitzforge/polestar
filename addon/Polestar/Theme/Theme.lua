@@ -1544,12 +1544,15 @@ function Theme.FontKey()
 	return f
 end
 
--- The text size against every role's own (ui.textSize, 0.8 to 1.4): the
+-- The text size against every role's own (ui.textSize, 0.5 to 1.5): the
 -- window scale leaves the text as it is, this only the text. `key` names
--- another setting of the same kind (a window's own, Theme.TextScope).
+-- another setting of the same kind (a window's own, Theme.TextScope); one in
+-- ui.menuTextSize (the settings window's) sizes against the general size
+-- instead of in its place: the general Text size is set there.
 function Theme.TextScale(key)
 	local v = tonumber(get(key or "ui.textSize")) or 1
-	return math.max(0.8, math.min(1.4, v))
+	if key == "ui.menuTextSize" then v = v * (tonumber(get("ui.textSize")) or 1) end
+	return math.max(0.5, math.min(1.5, v))
 end
 
 -- The text scopes (Theme.TextScope) and the font repaint check (Fonts.moved) in one table: this
@@ -1676,7 +1679,8 @@ function Theme.FontSpec(role, scale)
 	local bump = r ~= role and 1 or 0
 	local k = scale or Theme.TextScale()
 	if HEADING_ROLES[role] then k = k * nudge("ui.headingSize") elseif SMALL_ROLES[role] then k = k * nudge("ui.smallSize") end
-	local size = math.floor((spec[2] + bump) * k * 2 + 0.5) / 2
+	-- Never under 6 px: the game draws smaller faces badly (a small role at 50 %).
+	local size = math.max(6, math.floor((spec[2] + bump) * k * 2 + 0.5) / 2)
 	local outline = Theme.OutlineFlags()
 	-- Headings may take a face of their own; "body" (the default) is the
 	-- body's, EllesmereUI's included.
@@ -3325,7 +3329,7 @@ function Theme.RetextLater(frame)
 end
 
 local LOOKS = {
-	["ui.accent"] = true, ["ui.font"] = true, ["ui.textSize"] = true, ["ui.guideTextSize"] = true, ["ui.skin"] = true, ["ui.scheme"] = true, ["ui.bgColor"] = true, ["ui.bgOpacity"] = true,
+	["ui.accent"] = true, ["ui.font"] = true, ["ui.textSize"] = true, ["ui.guideTextSize"] = true, ["ui.pickerTextSize"] = true, ["ui.menuTextSize"] = true, ["ui.skin"] = true, ["ui.scheme"] = true, ["ui.bgColor"] = true, ["ui.bgOpacity"] = true,
 	["ui.brightness"] = true, ["ui.matchAccent"] = true, ["ui.classAccent"] = true, ["ui.matchFont"] = true,
 	["ui.border"] = true, ["ui.borderColor"] = true, ["ui.borderAccent"] = true, ["ui.borderSize"] = true,
 	["ui.band"] = true, ["ui.shadow"] = true, ["nav.arrowColor"] = true, ["nav.arrowNearColor"] = true, ["nav.mapIcons"] = true,

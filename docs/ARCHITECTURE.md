@@ -714,6 +714,23 @@ and the navigation's own state run on, so Polestar comes back on the step the
 player reached; nothing it would have shown meanwhile is kept for later (no
 toast, alert, sound or ping waits).
 
+What only serves what Polestar shows waits while it is hidden (#4841). The
+engine follows the quest log (steps done, arrivals, the next step) but ranks
+no candidate goal again: a zone change, a landing or a level-up while hidden
+re-picks nothing in any tab (`Own.onContextEvent`, as on a taxi; a goal never
+ranked still ranks the first time, with the arrow kept the arrow's own goal
+ranks as before, and walking into another area of the waypoint's gathering
+goal ranks that goal alone, `Own.areaTick`), and the class trainer on the
+route keeps its last answer.
+With the arrow hidden too and no other addon following the target
+(`Nav.Idle()`: `ArrowHidden()` and not `Nav.Followed()`), the walking router
+starts no search: the travel planner's measures, the arrow's walk, the later
+walks and their shapes are owed, as in combat (`Nav/Walk.lua`), and the route
+is planned on its straight estimates. Showing Polestar ranks every tab once
+from where the player is then (`Own.onHidden`, before Nav hears
+`POLESTAR_HIDDEN`), so the owed measure is the new pick's; keeping the arrow
+while hidden ranks the arrow's goal and measures its way at once.
+
 How each surface hides:
 
 - Frames on the screen: every Polestar frame that would hang off `UIParent`
@@ -7772,6 +7789,10 @@ Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPD
   rating is defense skill, one for one. New stat keys: `haste`, `expertise`,
   `armorPen` (Gear.STAT_KEYS, PawnStats.lua's HasteRating, ExpertiseRating and
   ArmorPenetration).
+- **Spell penetration.** `spellPen` is points of the target's resistance, not
+  a rating: `ITEM_MOD_SPELL_PENETRATION_SHORT` and Pawn's SpellPenetration are
+  read one for one. No built-in spec weighs it (most levelling mobs resist no
+  school); a player weighs it with Adjust weights or a Pawn scale (#4301).
 - **Pawn scales in Pawn's unit.** A Pawn string weighs a rating per rating
   point; Polestar per 1%. `Gear.Pawn.Weights` multiplies a rating stat's
   weight by its rate (`Gear.RATING_RATE`, from `Gear.RATINGS`; to the
@@ -8415,6 +8436,33 @@ Polestar.QoL.Bind.OnGossip() -> bool         -- GOSSIP_SHOW (Toggles.lua: after 
   completes the goal from the bind as it does for one by hand
   (`HEARTHSTONE_BOUND`).
 
+### Replacing an enchant on your own gear — QoL/Enchant
+
+`QoL/Enchant.lua`, behind `qol.autoReplaceEnchant` (Quality of Life → Game →
+Game options; off by default, as it overwrites an enchant for the player,
+#3126).
+
+```lua
+Polestar.QoL.Enchant.ANSWER                    -- event -> the C_Item call its popup's Accept makes
+Polestar.QoL.Enchant.OnReplace(event, existing, replacement)  -- REPLACE_ENCHANT, REPLACE_TRADESKILL_ENCHANT
+```
+
+- Enchanting an item that already has an enchant fires `REPLACE_ENCHANT`
+  (a scroll or an item used on gear) or `REPLACE_TRADESKILL_ENCHANT` (cast
+  from the profession window), both with the names of the enchant on the
+  item and the new one, and Blizzard shows the popup of the same name. Its
+  Accept calls `C_Item.ReplaceEnchant()` or
+  `C_Item.ReplaceTradeskillEnchant()` (Blizzard_StaticPopup_Game
+  GameDialogDefs.lua and Mainline/GameDialogDefs.lua), and neither popup has
+  an OnCancel.
+- Registered only while the setting is on (`QoL.WhileOn`). Unless Shift is
+  held, it makes the same call inside the event (the first answer takes on
+  Forever's client, checked in game in #3126), closes the popup
+  (`QoL.ClosePopup`) and prints "Replaced <old> with <new>.", or "Replaced
+  the enchant." when the client keeps a name secret.
+- `TRADE_REPLACE_ENCHANT`, the same question in a trade window, is not
+  answered: the item is someone else's.
+
 ### The step key on the flight map — QoL/Flight, QoL/Buttons
 
 ```lua
@@ -9057,7 +9105,7 @@ Polestar.Lookup.AcceptPre(goal, quest) -> goal         -- the accept with the qu
   a guide would leave out level 40, riding and the gold, and read a rare drop
   as a plain kill. Only a curated mount guide is offered; a source picked on
   the Lookup page (an index) still builds its guide there.
-  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin` and `attune`) is
+  A planner kind (`RegisterPlanner`, letters only; Dungeons' `pickup`, `handin`, `pickups`, `handins` and `attune`) is
   built by its module's `build(id)` through the same `BuildGuide`/`Guide`
   path (no curated guide, not gated by `lookup.enabled`), registered and
   reopened the same way.
@@ -9518,6 +9566,21 @@ hand-in guide). It is a Lookup planner kind
 ADDON_LOADED like Lookup's own; it is gated by `dungeons.enabled`, not
 `lookup.enabled`.
 
+Several dungeons' pick-up guide (`Dungeons.PickupsGuide(id)`, planner kind
+`pickups`, `lookup/pickups/<key>,<key>,...`; `Dungeons.PickUpAll(keys)` opens
+it, one key being that dungeon's own guide) puts every chosen dungeon's
+`PickupPlan` and `OutsideWork` on one route: a quest two pages list is taken
+once, and a giver or prerequisite two dungeons share is one stop (the stops
+are keyed by quest and giver). The route is the pick-up guide's with no fixed
+end: from where the player stands, the cheapest path through every stop,
+ending at the last one (kept as `CharState().dungeonPickups[id]`, pruned to
+the guides open in tabs). Each dungeon's own lines (quests in the log, quests
+waiting for a level, skipped ones, a missing key or attunement, an item the
+run uses) are notes on the last step, named by the dungeon; a missing key's
+steps stay on its own guide. The first goal says when the takes are more than
+the log has room for. Its waiting quests get the level-up notice and pin as
+one dungeon's do.
+
 The hand-in guide is the run's other half (`addon/Polestar/Dungeons/Handin.lua`,
 planner kind `handin`, `lookup/handin/<key>`, `Dungeons.HandIn(key)`).
 `Dungeons.HandinPlan(key)` sorts the page's quests in the log: `hand`
@@ -9624,6 +9687,14 @@ page with objectives open, out less than `Run.RESUME`, the instance not reset,
 no other guide opened since) it is live again whatever arrival or latch stood,
 "Back into Shadowfang Keep" with the arrow to the entrance (#4869); the player's
 own tick still counts.
+Several dungeons' hand-in trip (`Dungeons.HandinsGuide(id)`, planner kind
+`handins`, `Dungeons.HandInAll(keys)`, in the place of their pick-up guide's
+tab when that one is open) is built by the same code (`handinSteps(keys)`;
+one dungeon's guide is it with one key): each plan placed as its own, then
+every plan's hand-ins, errands and follow-ups (a quest once) as one set of
+stops in one order (`CharState().dungeonHandins[id]`), the "handin" kind's
+regions as one dungeon's. It keeps up with the log the same way: stale when
+any of its dungeons is.
 
 Attunements and keys (`addon/Polestar/Dungeons/Attune.lua`, planner kind
 `attune`, `lookup/attune/<key>:<id>`). A page's `attunement` list (Codex,
@@ -11072,7 +11143,14 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   painting centred on the entrance (`List()` carries it; Home never decodes a
   page), name, levels, zone, quests for the filter, Forever and Your level
   chips; only the cards in view get their painting, the rest as they scroll
-  in. The hub search filters the cards by name; Enter opens the first. A page:
+  in. The hub search filters the cards by name; Enter opens the first. Each
+  card has a checkbox in its painting's corner: the dungeons chosen for one
+  route (`DS.Pick`, kept per character in `CharState().ui.dungeonsPicked`,
+  `DS.Choice`). From two chosen on, a bar at Home's foot names them in level
+  order (`DS.Picked`) with "Pick up their quests" (`DS.PickUpAll` ->
+  `Dungeons.PickUpAll`), "Hand in their quests" (`DS.HandInAll` ->
+  `Dungeons.HandInAll`) and Clear; the choice stays for the hand-in after the
+  runs. A page:
   the painting in the header band with the title drawn on it (the hub's own
   Title, Subtitle and Band are faded/hidden while a page shows and restored
   on Home and when the section hides), a back chevron and the actions, right

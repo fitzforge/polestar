@@ -34,13 +34,14 @@ local function targetOff() return not QoL.On("targetButton") end
 local function itemButtonOff() return not QoL.On("itemButton") end
 local function flightMarkOff() return not QoL.On("flightHighlight") end
 
--- The eight raid icons, by the client's names, then a new one each press.
+-- The eight raid icons, by the client's names, then a new one each press, then none.
 local function markChoices()
 	local list = {}
 	for i = 1, 8 do
 		list[i] = { value = tostring(i), label = "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_" .. i .. ":0|t " .. (_G["RAID_TARGET_" .. i] or i) }
 	end
 	list[9] = { value = "cycle", label = L["A new one each press"] }
+	list[10] = { value = "none", label = L["None"] }
 	return list
 end
 
@@ -546,4 +547,8 @@ register(QOL, L["Game"], L["Game options"], {
 		end,
 		set = setSharpen },
 	C.instantQuestText(), C.hideErrors(), C.fastLoot(), C.hideQuestTracker(),
+	-- Enchanting your own gear (QoL/Enchant.lua).
+	{ kind = "toggle", key = "qol.autoReplaceEnchant", label = L["Replace enchants without asking"],
+		help = L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."],
+		search = "enchant, enchanting, replace enchant, overwrite, confirm, scroll, professions" },
 })

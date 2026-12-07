@@ -4569,7 +4569,12 @@ function Own.areaTick(goal, pc, px, py)
 		local h = p and Own.areaHere(goal, p.list)
 		if h and h ~= c and Own.areaTried[goal] ~= h then
 			Own.areaTried[goal] = h
-			contextGen = contextGen + 1
+			-- Hidden (#4841): this goal alone, the other tabs' picks wait for Polestar to show (Own.onContextEvent).
+			if ns.Hidden() then
+				picks[goal], Own.contextOwed = nil, true
+			else
+				contextGen = contextGen + 1
+			end
 			c = chosen(goal)
 			inside = c == h
 			changed, again, state = true, true, false
@@ -12170,7 +12175,7 @@ end
 -- trainLevel) or learns a flight (a flight map closed with more flight
 -- masters known), which is what can change the answer. On a flight nobody
 -- can act on the answer: the pick of the zone the player left stands,
--- whatever the zones flown over.
+-- whatever the zones flown over; so while Polestar is hidden.
 function Own.trainLevel(level) return level and level - level % 2 end
 function Own.knownFlights()
 	local Nav, n = ns.Nav, 0
@@ -12183,6 +12188,8 @@ function Own.trainerOnRouteKept(list, tier)
 	local map = here and here.map
 	local level = Own.trainLevel(player and player.level)
 	local k = Own.trainPicks
+	-- Polestar hidden (#4841): nobody sees the answer either; the last one stands until it shows again.
+	if k and k.last ~= nil and ns.Hidden() then return k.last or nil end
 	if not (k and k.guide == guide and k.level == level) then
 		k = { guide = guide, level = level, flights = Own.knownFlights(), byMap = {} }
 		Own.trainPicks = k
@@ -20788,6 +20795,45 @@ function Engine.Unskip(i)
 	return true
 end
 
+-- The steps of the loaded guide the player skipped (the window's "You
+-- skipped this step"; not a `skipto` jump, nor a `when` step the route passed:
+-- Own.passedBy), ascending. -> { step, ... }
+function Engine.SkippedSteps()
+	local out = {}
+	local sk = guide and skippedFor(guide.id)
+	if not sk then return out end
+	-- A step the route passed for the character (Own.passedBy, #4158) is the step browser's "Not for you", not a
+	-- skip of the player's.
+	for s in ipairs(guide.steps) do
+		if sk[s] == true and not Own.passedBy(s) then out[#out + 1] = s end
+	end
+	return out
+end
+
+-- Every skipped step back at once (the "You skipped this step" line's
+-- Unskip all): each skip and what it stored go (Own.skipRestore), and, unlike
+-- Unskip, no step is kept: each `when` is read afresh, so a step that applies
+-- now comes back and a branch the route passed stays out (it is stored again
+-- once passed). Returns how many skips it took back.
+function Engine.UnskipAll()
+	local list = Engine.SkippedSteps()
+	if #list == 0 then return 0 end
+	refreshPlayer()
+	placing = nil
+	local id = guide.id
+	for _, i in ipairs(list) do
+		local sk = skippedFor(id)
+		if sk and sk[i] == true then
+			sk[i] = nil
+			Own.skipRestore(id, i)
+		end
+	end
+	local sk = skippedFor(id)
+	if sk and not next(sk) then ns.CharState().skipped[id] = nil end
+	evaluate()
+	return #list
+end
+
 -- The player's step skip that left the rest of the loaded guide out
 -- (#1372): with no live step, the first step skipped by hand (a skip of a
 -- step with `when` may be a failed condition stored as one, and a `skipto`
@@ -21692,8 +21738,15 @@ end
 -- made, re-picks nothing either: a doorway or a building's stairs send both
 -- events with each step in or out (#5019). Either way the evaluation runs:
 -- a goal that completes on entering a place still completes on the event.
+-- While Polestar is hidden (#4841) nobody sees a pick either: a change that
+-- would re-pick is owed instead (each candidate goal's route plans, every
+-- tab), but the arrow's own goal while the arrow is kept (Nav.Idle false),
+-- and showing Polestar ranks everything once, from where the player is then
+-- (Own.onHidden). A step reached meanwhile still ranks its goals the first
+-- time: that is the step, not a re-pick.
 Own.CONTEXT_MOVED = 50
 Own.contextAt = nil -- { map, c, x, y }: where the last zone change re-picked
+Own.contextOwed = false
 function Own.sameContext(event)
 	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
 	local at, C = Own.contextAt, Compat()
@@ -21701,16 +21754,57 @@ function Own.sameContext(event)
 	local c, x, y = C.GetPlayerWorldPosition()
 	return c ~= nil and c == at.c and ((x - at.x) ^ 2 + (y - at.y) ^ 2) ^ 0.5 < Own.CONTEXT_MOVED
 end
+-- The re-pick happens here and now: remember where (Own.sameContext).
+function Own.contextHere()
+	local C = Compat()
+	local map = C.GetPlayerMapPosition()
+	local c, x, y = C.GetPlayerWorldPosition()
+	Own.contextAt = map and c and { map = map, c = c, x = x, y = y } or nil
+end
 function Own.onContextEvent(event)
 	if not (event and event:find("^ZONE_CHANGED") and Compat().IsOnTaxi()) and not Own.sameContext(event) then
-		contextGen = contextGen + 1
-		local C = Compat()
-		local map = C.GetPlayerMapPosition()
-		local c, x, y = C.GetPlayerWorldPosition()
-		Own.contextAt = map and c and { map = map, c = c, x = x, y = y } or nil
+		if ns.Hidden() then
+			Own.contextOwed = true
+			local N = ns.Nav
+			local wg = not (N and N.Idle and N.Idle()) and Own.waypointGoal()
+			if wg then picks[wg] = nil end
+		else
+			contextGen = contextGen + 1
+			Own.contextHere()
+		end
 	end
 	requestUpdate()
 end
+
+-- The goal the active tab's waypoint (the arrow) leads to, or nil.
+function Own.waypointGoal()
+	local tab = tabs[activeIndex]
+	local g = tab and tab.guide
+	local step = g and waypoint and waypoint.stepIndex and g.steps[waypoint.stepIndex]
+	return step and waypoint.goalIndex and step.goals[waypoint.goalIndex] or nil
+end
+
+-- Polestar shown again, or the arrow kept while hidden (POLESTAR_HIDDEN):
+-- what was owed is ranked once, before the arrow's route measures anything
+-- (the Engine hears it before Nav: its new pick, not the old one, is what
+-- the walking router measures).
+function Own.onHidden()
+	if Own.contextOwed and not ns.Hidden() then
+		Own.contextOwed = false
+		contextGen = contextGen + 1
+		Own.contextHere()
+		if #tabs > 0 and ns.IsLoggedIn() then
+			evaluate()
+			return
+		end
+	elseif Own.contextOwed then
+		local N = ns.Nav
+		local wg = not (N and N.Idle and N.Idle()) and Own.waypointGoal()
+		if wg then picks[wg] = nil end
+	end
+	requestUpdate()
+end
+ns.On("POLESTAR_HIDDEN", Own.onHidden)
 for _, event in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_CONTROL_GAINED", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(event, Own.onContextEvent)
 end

@@ -354,6 +354,9 @@ GF.Part(function(GF)
 		-- Where the Journey goes: "inside" (under the step); a layout may offer
 		-- more ("joined", "folded", "rail", "foot": Polestar_Skins/Layouts/Atlas).
 		journeyStyle = "inside",
+		-- Where a layout's cards stand: "above" the window or "below" it
+		-- (offered by a layout that names it in its defaults: Atlas).
+		cardsPlace = "above",
 		-- A layout that keeps finished goals in place may fold them into
 		-- "✓ N done" out of compact mode too (offered by a layout that names
 		-- it in its defaults: Atlas); Polestar's own always folds them.
@@ -2679,6 +2682,23 @@ GF.Part(function(GF)
 			string.format(L["%s · %d/%d"], band, k, of), plain
 	end
 
+	-- Unskip all, asked first: "Unskip all N steps?" (Engine.UnskipAll on yes).
+	function GF.AskUnskipAll()
+		local E = Engine()
+		local n = E and E.SkippedSteps and #E.SkippedSteps() or 0
+		if n < 1 then return end
+		return W.Modal({
+			title = n == 1 and L["Unskip the skipped step?"] or string.format(L["Unskip all %d steps?"], n),
+			text = L["Each step comes back where it still applies."],
+			icon = "reset",
+			action = L["Unskip all"],
+			onAccept = function()
+				local E2 = Engine()
+				if E2 and E2.UnskipAll then E2.UnskipAll() end
+			end,
+		})
+	end
+
 	local function navigatorFor(guide, index)
 		local E = Engine()
 		if guide then
@@ -4103,6 +4123,31 @@ GF.Part(function(GF)
 		-- shown one sits left of the one before (GF.AnchorHeader). A layout
 		-- that sets the row out itself walks the same list.
 		nav.psButtons = { nav.Lookup, nav.Report, nav.Nearby, nav.AllSteps, nav.Settings, nav.QuickSettings, nav.HandIn, nav.ChooseGuide }
+		-- Unskip all: while the step browser is open and a step is skipped, a
+		-- quiet link left of the icons (GF.Layout places it and gives the title
+		-- the room first); its click asks first (GF.AskUnskipAll).
+		local all = CreateFrame("Button", nil, nav)
+		all:SetHeight(24)
+		all.Icon = W.Tex(all, "ARTWORK", "reset", "textDim")
+		all.Icon:SetSize(11, 11)
+		all.Icon:SetPoint("LEFT", all, "LEFT", 4, 0)
+		all.Label = GF.SizeAs(T(all, "small", "textDim"), "bar")
+		all.Label:SetPoint("LEFT", all.Icon, "RIGHT", 4, 0)
+		all.Label:SetText(L["Unskip all"])
+		all:SetScript("OnClick", function() GF.AskUnskipAll() end)
+		all:SetScript("OnEnter", function(self)
+			W.Color(self.Icon, "text")
+			W.Color(self.Label, "text")
+			W.Tooltip(self, "ANCHOR_BOTTOM", L["Unskip all"], { L["Every step you skipped in this guide comes back, where it still applies."] })
+			GF.HoverIn()
+		end)
+		all:SetScript("OnLeave", function(self)
+			W.Color(self.Icon, "textDim")
+			W.Color(self.Label, "textDim")
+			W.HideTooltip(self)
+		end)
+		all:Hide()
+		nav.UnskipAll = all
 		-- Skip: the 11px skip glyph and a Small label, a ghost button left of the
 		-- bug.
 		local skip = CreateFrame("Button", nil, nav)
@@ -4169,7 +4214,7 @@ GF.Part(function(GF)
 		-- Transparent chrome: the step number fades with its chevrons (nav.Steps
 		-- holds all three) and the title with them; a lone "3 / 8" over the world
 		-- would read as a stray number. Progress stays readable in the foot.
-		for _, c in ipairs({ nav.Menu, nav.Skip, nav.Steps, nav.Title }) do chrome[#chrome + 1] = c end
+		for _, c in ipairs({ nav.Menu, nav.UnskipAll, nav.Skip, nav.Steps, nav.Title }) do chrome[#chrome + 1] = c end
 		for _, c in ipairs(nav.psButtons) do chrome[#chrome + 1] = c end
 
 		-- Body

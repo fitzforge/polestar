@@ -189,6 +189,10 @@ local function elsewhere(active)
 				if g.id ~= active.id then routes[#routes + 1] = { plan = planOf(g), live = t.live, leveling = pass == 1 } end
 				local lk = g.lookup
 				if lk and (lk.kind == "pickup" or lk.kind == "handin") and lk.id ~= nil then keys[#keys + 1] = { key = lk.id, handin = lk.kind == "handin" } end
+				-- Several dungeons' pick-up or hand-in guide (Dungeons.PickupsGuide, HandinsGuide): each of them.
+				if lk and (lk.kind == "pickups" or lk.kind == "handins") and type(lk.id) == "string" then
+					for k in lk.id:gmatch("[^,]+") do keys[#keys + 1] = { key = k, handin = lk.kind == "handins" } end
+				end
 			end
 		end
 	end
@@ -521,11 +525,12 @@ local function finished(q)
 end
 
 -- The ready, non-failed quests in the current log, once each, in log order.
+-- With a quest id, consider just that log entry.
 -- Completion history is not readiness: a repeatable can be ready again.
-function Plan.Ready()
+function Plan.Ready(quest)
 	local C, out, seen, now = ns.Compat, {}, {}, GetTime()
 	for q, untilTime in pairs(turned) do if untilTime <= now then turned[q] = nil end end
-	for _, q in ipairs(C.GetLogQuests() or {}) do
+	for _, q in ipairs(C.GetLogQuests(quest and { [quest] = true }) or {}) do
 		if not seen[q] and not turned[q] and not C.IsQuestFailed(q) and finished(q) then
 			out[#out + 1], seen[q] = q, true
 		end

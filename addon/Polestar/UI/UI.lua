@@ -22,6 +22,7 @@ ns.RegisterDefaults("ui", {
 	growUp = false, -- pin the guide window by its bottom edge, so it grows upward
 	barsBottom = false, -- with growUp: tabs and navigator at the bottom, by the pinned edge
 	compact = false,
+	compactParty = false, -- compact mode: the party line always shows (off: only while the group holds the step)
 	style = "standard", -- "standard" | "transparent"
 	backing = "soft", -- transparent: "soft" (a light shade behind each line) | "dark" (a dark backing) | "none" (GuideFrame GF.SHADE, GF.VEIL)
 	barShown = false, -- transparent: the tabs and the step bar stay shown instead of only under the cursor
@@ -45,8 +46,8 @@ ns.RegisterDefaults("ui", {
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
 	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
-	textSize = 1, -- 0.8..1.4: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
-	guideTextSize = 1, -- 0.8..1.4: the same, for the guide window's text only (Theme.TextScope)
+	textSize = 1, -- 0.5..1.5: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
+	guideTextSize = 1, -- 0.5..1.5: the same, for the guide window's text only (Theme.TextScope)
 	scheme = "dusk", -- "dusk" | "night" | "graphite" | "ellesmere" (Polestar.Theme.SCHEMES)
 	accent = false, -- false: the scheme's (or EllesmereUI's) accent; { r, g, b }: your own
 	bgColor = false, -- false: the scheme's ground; { r, g, b }: your own
@@ -55,6 +56,8 @@ ns.RegisterDefaults("ui", {
 	classAccent = false, -- the accent follows the player's class colour
 	matchFont = false, -- with EllesmereUI: follow its font
 	menuScale = 1, -- the settings window (drawn at this x W.SETTINGS_SCALE_BASE)
+	pickerTextSize = 1, -- 0.5..1.5: the guides window's text only (Theme.TextScope)
+	menuTextSize = 1, -- 0.5..1.5: the settings window's text, against ui.textSize (Theme.TextScale)
 	pickerScale = 1, -- the guides window (a profile from before keeps its menuScale: migration "pickerScale", Theme.lua)
 	-- Every window's frame (Theme.WindowBorder, the "windowBorder" token):
 	border = true, -- the window border
@@ -383,7 +386,9 @@ local PICKER_ONLY = { Favorites = true, Lookup = true }
 -- The guides Polestar plans as it goes that wear a glyph of their own, by
 -- planner kind (Lookup.GuideId): Free mode the running figure, the hand-in
 -- route the "?" of a quest to hand in.
-local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin" }
+-- Several dungeons' pick-up and hand-in guides (Dungeons.PickupsGuide, HandinsGuide) wear the dungeon mark, as one
+-- dungeon's do (their `dungeon` field: UI.CategoryIcon).
+local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin", pickups = "icon-dungeon", handins = "icon-dungeon" }
 
 -- A guide's own glyph (on its tab and in the window's header), or nil: a
 -- guide id, a guide, or none for the guide in the window.

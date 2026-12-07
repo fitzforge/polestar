@@ -2393,6 +2393,111 @@ fn terrain_nothing_is_measured_in_combat_owed_until_it_ends_or_while_shortest_pa
 	assert_eq!(out["handedOff"], 1, "nothing more while handed off");
 }
 
+// #4841: Polestar hidden with its arrow (nothing of its way on screen) searches nothing while the player walks on: no
+// measure, no walk for the arrow, no later walk or shape. Shown again, the walks to the target are measured once,
+// and the route is the one a Polestar never hidden takes. With "Keep the arrow when hidden" the arrow's way is
+// measured as before, and turning it on while hidden asks for it at once.
+#[test]
+fn hidden_with_its_arrow_nothing_is_searched_while_walking_shown_again_the_target_is_measured_once() {
+	let out = run_many(
+		&[
+			TERRAIN,
+			r#"
+		local r = {}
+		Polestar.SetHidden(true)
+		nav.place(900, 900)
+		target(0, 0)
+		-- A minute of walking: the once-a-second tick, and the Engine's arrival poll sampling the target.
+		for i = 1, 60 do
+			nav.place(900 - i * 2, 900)
+			N.Sample()
+			N.Refresh()
+			stub.advance(1)
+		end
+		r.hidden = #fake.calls
+		r.hiddenLegs = N.GetRoute() ~= nil
+		nav.place(900, 900)
+		Polestar.SetHidden(false)
+		N.Refresh()
+		r.shown = #fake.of(true)
+		fake.settle(fake.of(true)[1], terrain)
+		r.after = route()
+		emit(r)"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out["hidden"], 0, "nothing searched while hidden: {out}");
+	assert_eq!(out["hiddenLegs"], true, "a route is still planned while hidden (on its estimates): {out}");
+	assert_eq!(out["shown"], 1, "shown again: one measure of the target: {out}");
+	assert_eq!(out["after"], json!({ "lands": "Road Roost, Testshire", "yards": 750, "seconds": 107, "engine": "cost" }), "the route a Polestar never hidden takes: {out}");
+}
+
+#[test]
+fn hidden_keeping_the_arrow_measures_the_arrow_s_target_and_keeping_it_while_hidden_asks_at_once() {
+	let out = run_many(
+		&[
+			TERRAIN,
+			r#"
+		local r = {}
+		Polestar.SetHidden(true)
+		Polestar.SetHideKeepsArrow(true)
+		nav.place(900, 900)
+		target(0, 0)
+		N.Refresh()
+		r.kept = #fake.of(true)
+		-- Each measure answered before the target moves on: a measure cut short holds the next one until the targets
+		-- have held still (Walk.measureQuiet).
+		fake.settle(fake.of(true)[1], terrain)
+		Polestar.SetHideKeepsArrow(false)
+		target(0, 50)
+		N.Refresh()
+		r.idle = #fake.of(true)
+		Polestar.SetHideKeepsArrow(true)
+		r.keptLater = #fake.of(true)
+		fake.settle(fake.of(true)[2], terrain)
+		-- Another addon following the target (Polestar.Nav.API.Follow) shows the way: its target is measured too.
+		Polestar.SetHideKeepsArrow(false)
+		target(0, -1000)
+		N.Refresh()
+		r.unfollowed = #fake.of(true)
+		N.API.Follow("Test", function() end)
+		N.Refresh()
+		r.followed = #fake.of(true)
+		emit(r)"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out["kept"], 1, "the kept arrow's target is measured: {out}");
+	assert_eq!(out["idle"], 1, "the arrow hidden again: the new target is not: {out}");
+	assert_eq!(out["keptLater"], 2, "keeping the arrow while hidden measures it at once: {out}");
+	assert_eq!(out["unfollowed"], 2, "hidden with its arrow: the next target is not measured: {out}");
+	assert_eq!(out["followed"], 3, "a follower shows the way: its target is measured: {out}");
+}
+
+// #4841: while the flight map takes the route's flight by itself (qol.flightAutoTake), hidden Polestar keeps measuring:
+// the route is acted on, and a flight picked on straight estimates can land at the wrong roost (#1728).
+#[test]
+fn hidden_with_the_flight_taken_by_itself_the_target_is_still_measured() {
+	let out = run_many(
+		&[
+			TERRAIN,
+			r#"
+		local r = {}
+		Polestar.Set("qol.flightAutoTake", true)
+		Polestar.SetHidden(true)
+		nav.place(900, 900)
+		target(0, 0)
+		N.Refresh()
+		r.idle = N.Idle()
+		r.measured = #fake.of(true)
+		emit(r)"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out["idle"], false, "not idle while flights are taken by themselves: {out}");
+	assert_eq!(out["measured"], 1, "the target is measured as when shown: {out}");
+}
+
 #[test]
 fn terrain_a_new_target_cancels_the_stale_measure_a_measured_target_is_kept_and_not_asked_again() {
 	let out = run_many(
@@ -3979,7 +4084,7 @@ fn detours_a_split_walk_shows_the_detour_on_the_one_piece_that_passes_the_town_e
 		"{}{}{}",
 		r#"
 		fake.hubs = { { id = 13, name = "Tarren Mill" } }
-		fake.avoided = { { id = 12, name = "Southshore", x = 0, y = -300 } }
+		fake.avoided = { { id = 12, name = "Southshore", x = 0, y = -300, seg = { 0, -280, 0, -320 } } }
 		"#,
 		split(),
 		r#"
@@ -3994,10 +4099,24 @@ fn detours_a_split_walk_shows_the_detour_on_the_one_piece_that_passes_the_town_e
 				if T.HubText(legs[i]) then entered = entered + 1 end
 			end
 		end
-		emit({ walks = walks, shown = shown, entered = entered, text = T.AvoidText(legs[shown[1] or 1]) or false, label = shown[1] and legs[shown[1]].label or false })"#
+		-- The route lines' red dashes: the same one piece carries the town's straight stretch.
+		local danger, drawn = {}, nil
+		local geometry = N.GetRouteGeometry()
+		for i, g in ipairs(geometry and geometry.legs or {}) do
+			if g.danger then
+				danger[#danger + 1] = i
+				drawn = g.danger[1]
+			end
+		end
+		emit({ walks = walks, shown = shown, entered = entered, text = T.AvoidText(legs[shown[1] or 1]) or false, label = shown[1] and legs[shown[1]].label or false,
+			geometry = geometry ~= nil, danger = danger, drawn = drawn or false })"#
 	));
 	assert_eq!(out["walks"], 4, "the bridge, the cave, the lift's foot and the target");
 	assert_eq!(out["shown"], json!([2]), "once, on the piece from the bridge to the cave mouth, which passes (0, -300)");
+	assert_eq!(out["geometry"], true);
+	assert_eq!(out["danger"].as_array().map(|d| d.len()), Some(1), "the route lines draw the stretch once, on one piece");
+	assert_eq!(out["drawn"]["name"], "Southshore");
+	assert_eq!((&out["drawn"]["x1"], &out["drawn"]["y1"], &out["drawn"]["x2"], &out["drawn"]["y2"]), (&json!(0), &json!(-280), &json!(0), &json!(-320)));
 	assert_eq!(out["text"], "Detour around Southshore");
 	assert_eq!(out["entered"], 4, "the town the path enters stays on every piece");
 }
