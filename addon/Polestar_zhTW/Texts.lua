@@ -8260,7 +8260,6 @@ t.guides["forever/horde/50-60/01-un-goro-crater"] = (function() return {
 		["{object:175894}, beside the house; inside"] = "{object:175894}，在小屋旁；室內",
 		["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "{quest:2995}的任務不在本指南中：在{area:350}周圍精靈營地裡燒掉{object:144073}、筆記和記錄，在{zone:1425}和{zone:1419}指南中（它的高原精靈步驟）。載入那份指南以取得箭頭。",
 		["{quest:3453} lies on the ground at {npc:8479}'s feet; {quest:3462} stands beside him."] = "{quest:3453}就放在{npc:8479}腳邊的地上；{quest:3462}站在他旁邊。",
-		["{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}在{quest:3821}的洞穴和礦坑隧道中走動；如果他不在，就清掉入口周圍的巨魔，直到他回來。",
 		["{quest:4081}: the Anvilrage dwarves, inside"] = "{quest:4081}：鐵怒矮人，在裡面",
 		["{zone:1449}: kill these as you meet them"] = "{zone:1449}：沿途擊殺以下目標",
 		["{zone:1454} flight master"] = "{zone:1454}的飛行管理員",

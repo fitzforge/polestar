@@ -116,7 +116,7 @@ return {
 
 	-- Step 30: Are We There, Yeti?
 	-- {npc:10978} Legacki · {area:2255} Everlook
-	["{npc:10978} is in {area:2255}, to the north."] = "",
+	["{npc:10978} is in {area:2255}, to the north."] = "{npc:10978} ist in {area:2255}, im Norden.",
 	-- {npc:10978} Legacki · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:10978} with {item:12928}"] = "Verscheuche {npc:10978} mit {item:12928}",
 

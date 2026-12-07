@@ -35,7 +35,7 @@ return {
 
 	-- Step 7: Dorius Stonetender
 	-- {area:247} Grimesilt Dig Site · {area:1959} Dustfire Valley · {object:175704} Singed Letter
-	["Dorius stands by the road beside the {area:247}. The escort runs north-east to {area:1959}, and the {object:175704} he leaves on the road takes the hand-in."] = "",
+	["Dorius stands by the road beside the {area:247}. The escort runs north-east to {area:1959}, and the {object:175704} he leaves on the road takes the hand-in."] = "Dorius steht am Weg neben {area:247}. Die Eskorte läuft nordöstlich zu {area:1959}, und der {object:175704}, den er auf dem Weg hinterlässt, übernimmt die Abgabe.",
 	-- {npc:8256} Curator Thorius · {zone:1455} Ironforge
 	["For {npc:8256} in {zone:1455}, at the end of this guide"] = "Für {npc:8256} in {zone:1455}, am Ende dieses Guides",
 
@@ -138,7 +138,7 @@ return {
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
 	["Sentry Braziers"] = "Wachkohlenbecken",
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
-	["The four Sentry Braziers sit along the rim of the Cauldron, from the south-west round to the south-east."] = "",
+	["The four Sentry Braziers sit along the rim of the Cauldron, from the south-west round to the south-east."] = "Die vier Wachkohlenbecken liegen am Rand des Kessels, vom Südwesten herum bis zum Südosten.",
 
 	-- Step 38: Level 48.98
 	["Level 48.98"] = "Stufe 48,98",
