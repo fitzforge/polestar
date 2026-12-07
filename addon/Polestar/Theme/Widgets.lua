@@ -3993,41 +3993,96 @@ end
 
 -- Navigation rows in the sidebar, on the nav scroll area's child.
 local NAV_ROW = 36
+
+-- A row's parts that only some rows show, each made the first time its row
+-- shows it (W.NavPart): the active row's wash and bar, the count, the
+-- warning dot, a group's chevron and the changed mark. The settings
+-- sidebar's 25 rows show a handful of them; making all six for every row
+-- cost the window about 320 KiB as it opened. rawget(b, name) is nil until
+-- then. (A field of W: this file's main chunk is at its locals budget.)
+do
+	local MAKE = {}
+	-- The selected row: in the house style an accent wash fading out to the
+	-- right (12 % to clear at 85 % of the row), elsewhere the selected wash
+	-- across the row (which ends at the scroll bar while the list scrolls).
+	function MAKE.Selected(b)
+		local f = b.psShell
+		local t = b:CreateTexture(nil, "BACKGROUND")
+		t:SetTexture(WHITE)
+		W.Painter(t, function(t)
+			t:ClearAllPoints()
+			t:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0)
+			t:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
+			if Theme.SkinKey() == "polestar" then
+				local r, g, bb = Theme.Accent()
+				t:SetWidth(((f.psSidebar or SHELL.sidebar) - 1) * 0.85)
+				gradient(t, r, g, bb, 0.12, r, g, bb, 0)
+			else
+				t:SetPoint("TOPRIGHT", b, "TOPRIGHT", 0, 0)
+				if t.SetGradient and CreateColor then
+					local r, g, bb, a = Theme.Wash("selected")
+					t:SetGradient("HORIZONTAL", CreateColor(r, g, bb, a), CreateColor(r, g, bb, a))
+				else
+					t:SetVertexColor(Theme.Wash("selected"))
+				end
+			end
+		end)
+		return t
+	end
+	function MAKE.Bar(b)
+		local t = b:CreateTexture(nil, "ARTWORK")
+		t:SetTexture(WHITE)
+		t:SetWidth(2)
+		t:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0)
+		t:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
+		W.Color(t, "accent")
+		return t
+	end
+	-- The parts at the right edge (count, warning dot, chevron) are placed by
+	-- navRow.
+	function MAKE.Count(b)
+		local t = W.Text(b, "number", "textMuted")
+		t:SetJustifyH("RIGHT")
+		return t
+	end
+	-- A warning dot: something on that page needs the player's attention.
+	function MAKE.Dot(b)
+		local t = b:CreateTexture(nil, "ARTWORK")
+		t:SetTexture(Theme.Media("circle"))
+		t:SetSize(6, 6)
+		W.Color(t, "warning")
+		return t
+	end
+	-- A group's fold chevron (down open, right folded).
+	function MAKE.Chevron(b)
+		local t = b:CreateTexture(nil, "ARTWORK")
+		t:SetSize(12, 12)
+		return t
+	end
+	-- Settings off their default on that page: a small accent dot.
+	function MAKE.Changed(b)
+		local t = W.Tex(b, "ARTWORK", "circle", "accent")
+		t:SetSize(6, 6)
+		return t
+	end
+
+	-- Row b's part `name`, made now if the row has none yet.
+	function W.NavPart(b, name)
+		local t = rawget(b, name)
+		if not t then
+			t = MAKE[name](b)
+			b[name] = t
+		end
+		return t
+	end
+end
+
 local function navButton(f, i)
 	local b = f.navButtons[i]
 	if b then return b end
 	b = CreateFrame("Button", nil, f.NavScroll.Child)
 	b:SetHeight(NAV_ROW)
 	hoverTexture(b)
-	-- The selected row: in the house style an accent wash fading out to the
-	-- right (12 % to clear at 85 % of the row), elsewhere the selected wash
-	-- across the row (which ends at the scroll bar while the list scrolls).
-	b.Selected = b:CreateTexture(nil, "BACKGROUND")
-	b.Selected:SetTexture(WHITE)
-	W.Painter(b.Selected, function(t)
-		t:ClearAllPoints()
-		t:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0)
-		t:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
-		if Theme.SkinKey() == "polestar" then
-			local r, g, bb = Theme.Accent()
-			t:SetWidth(((f.psSidebar or SHELL.sidebar) - 1) * 0.85)
-			gradient(t, r, g, bb, 0.12, r, g, bb, 0)
-		else
-			t:SetPoint("TOPRIGHT", b, "TOPRIGHT", 0, 0)
-			if t.SetGradient and CreateColor then
-				local r, g, bb, a = Theme.Wash("selected")
-				t:SetGradient("HORIZONTAL", CreateColor(r, g, bb, a), CreateColor(r, g, bb, a))
-			else
-				t:SetVertexColor(Theme.Wash("selected"))
-			end
-		end
-	end)
-	b.Bar = b:CreateTexture(nil, "ARTWORK")
-	b.Bar:SetTexture(WHITE)
-	b.Bar:SetWidth(2)
-	b.Bar:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0)
-	b.Bar:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
-	W.Color(b.Bar, "accent")
 	b.Icon = b:CreateTexture(nil, "ARTWORK")
 	b.Icon:SetSize(16, 16)
 	b.Icon:SetPoint("LEFT", b, "LEFT", SHELL.side, 0)
@@ -4038,24 +4093,6 @@ local function navButton(f, i)
 	b.Label:SetWordWrap(true)
 	b.Label:SetMaxLines(2)
 	b.Label:SetPoint("LEFT", b.Icon, "RIGHT", 12, 0)
-	-- The parts at the right edge (count, warning dot, chevron) are placed by
-	-- navRow.
-	b.Count = W.Text(b, "number", "textMuted")
-	b.Count:SetJustifyH("RIGHT")
-	-- A warning dot: something on that page needs the player's attention.
-	b.Dot = b:CreateTexture(nil, "ARTWORK")
-	b.Dot:SetTexture(Theme.Media("circle"))
-	b.Dot:SetSize(6, 6)
-	W.Color(b.Dot, "warning")
-	b.Dot:Hide()
-	-- A group's fold chevron (down open, right folded).
-	b.Chevron = b:CreateTexture(nil, "ARTWORK")
-	b.Chevron:SetSize(12, 12)
-	b.Chevron:Hide()
-	-- Settings off their default on that page: a small accent dot.
-	b.Changed = W.Tex(b, "ARTWORK", "circle", "accent")
-	b.Changed:SetSize(6, 6)
-	b.Changed:Hide()
 	b:SetScript("OnClick", function(self) if f.psOnNav and not self.psHeading then f.psOnNav(self.psKey) end end)
 	-- A row with a mark (item.markTip) says what the mark means; the settings
 	-- window's rail and long names add to that (W.NavRowEnter). A one-line row
@@ -4100,6 +4137,7 @@ W.NavParts = {}
 
 local function navRow(b, item, on)
 	b.psKey, b.psItem, b.psOn = item.key, item, on
+	local navPart = W.NavPart
 	-- The right edge's parts keep their place on the sidebar when the rows
 	-- end at the scroll bar (W.ShellNav): their margin gives up that strip,
 	-- down to 12 clear of the bar (a game look's bar is wide).
@@ -4109,27 +4147,47 @@ local function navRow(b, item, on)
 	b.Icon:ClearAllPoints()
 	b.Icon:SetPoint("LEFT", b, "LEFT", SHELL.side + (item.indent and NAV_INDENT or 0), 0)
 	b.Label:SetText(item.label)
-	b.Count:SetText(item.count or "")
-	b.Count:SetShown(item.count ~= nil and not empty)
-	b.Dot:SetShown(item.dot and true or false)
-	if item.dot then b.Count:Hide() end
+	-- Each part at the right edge is made when the row first shows it (the
+	-- count: when it first has one, 0 included); once made it is kept up as
+	-- any row's.
+	local dot = item.dot and true or false
+	local count = item.count ~= nil and not empty and not dot
+	if item.count ~= nil or rawget(b, "Count") then
+		local c = navPart(b, "Count")
+		c:SetText(item.count or "")
+		c:SetShown(count)
+		c:ClearAllPoints()
+		c:SetPoint("RIGHT", b, "RIGHT", -pad, 0)
+	end
+	if dot or rawget(b, "Dot") then
+		local d = navPart(b, "Dot")
+		d:SetShown(dot)
+		d:ClearAllPoints()
+		d:SetPoint("RIGHT", b, "RIGHT", -pad, 0)
+	end
 	b.psTip, b.psTipAnchor = item.markTip, "ANCHOR_RIGHT"
-	b.Count:ClearAllPoints()
-	b.Count:SetPoint("RIGHT", b, "RIGHT", -pad, 0)
-	b.Dot:ClearAllPoints()
-	b.Dot:SetPoint("RIGHT", b, "RIGHT", -pad, 0)
-	b.Chevron:ClearAllPoints()
-	b.Chevron:SetPoint("RIGHT", b, "RIGHT", -pad, 0)
+	local group = item.group and true or false
+	if group or rawget(b, "Chevron") then
+		local c = navPart(b, "Chevron")
+		c:ClearAllPoints()
+		c:SetPoint("RIGHT", b, "RIGHT", -pad, 0)
+		c:SetShown(group)
+	end
 	-- The changed dot, left of whatever stands at the right edge.
-	local edge = b.Dot:IsShown() and 6 or b.Count:IsShown() and math.ceil(textWidth(b.Count)) or 0
-	b.Changed:ClearAllPoints()
-	b.Changed:SetPoint("RIGHT", b, "RIGHT", -(pad + (edge > 0 and edge + 8 or 0)), 0)
+	local edge = dot and 6 or count and math.ceil(textWidth(b.Count)) or 0
 	local ring = item.new == true
-	b.Changed:SetTexture(Theme.Media(ring and "ring" or "circle"))
-	b.Changed:SetShown((ring or item.changed) and not item.group and true or false)
-	b.Chevron:SetShown(item.group and true or false)
-	b.Selected:SetShown(on)
-	b.Bar:SetShown(on)
+	local changed = (ring or item.changed) and not group and true or false
+	if changed or rawget(b, "Changed") then
+		local m = navPart(b, "Changed")
+		m:ClearAllPoints()
+		m:SetPoint("RIGHT", b, "RIGHT", -(pad + (edge > 0 and edge + 8 or 0)), 0)
+		m:SetTexture(Theme.Media(ring and "ring" or "circle"))
+		m:SetShown(changed)
+	end
+	if on or rawget(b, "Selected") then
+		navPart(b, "Selected"):SetShown(on)
+		navPart(b, "Bar"):SetShown(on)
+	end
 	-- The game's looks mark the row with their own selection art.
 	if Theme.KitRowLit(b, on, "navLit", 10) then
 		b.Selected:Hide()
@@ -4162,7 +4220,7 @@ local function navRow(b, item, on)
 		end
 	else
 		local reserve = edge > 0 and edge + 8 or 0
-		if b.Changed:IsShown() then reserve = reserve + 6 + 8 end
+		if changed then reserve = reserve + 6 + 8 end
 		b.Label:SetPoint("LEFT", b.Icon, "RIGHT", 12, 0)
 		if item.oneLine then
 			-- Its width set, not anchored, so it measures where it is cut.
