@@ -12459,6 +12459,16 @@
 				"issue": "#2749"
 			},
 			{
+				"q": 79362,
+				"reason": "#4178 (mgbagwojuanya): Grant's Shield (level 25, from 18, 2,000 XP, Alliance) was in no guide. It starts from the Grant's Shield item that Lost Knights (272291, 25) drop; they stand among the Raven Hill Cemetery skeletons (13-26,32-46) and on the hillside east and south-east of Darkshire (75-81), both places the Duskwood loop already works (The Night Watch, Rot Blossoms). Its Grant's Mace drops from the same Skeletal Horrors, Fiends and Healers (players' recordings: 14 people looted it from Horrors at about 5%, 6 from Fiends at about 3%, 3 from Healers; looted mostly at 80.7,59.8 and 22.8,43.5), and Sirra Von'Indi takes it in Darkshire (players' recordings: 51 people took it, with 48 hand-ins to her). The drop has no known chance, so the writer makes the accept optional, as for Merrick's Bow (96138).",
+				"issue": "#4178"
+			},
+			{
+				"q": 79363,
+				"reason": "#4178 (mgbagwojuanya): Silvia's Sword (level 27, from 18, 2,200 XP, Alliance), Grant's Shield's pair, was in no guide. It starts from the Silvia's Sword item that Lost Defenders (272284, 24) drop and asks for 7 Defias Night Blades (909, 25) and 2 Defias Enchanters (910, 26), who stand at Addle's Stead (20-24,70-73) and at 48-50,75-77, with Lost Defenders among them; players' recordings place the kills at 49.6,76.1 and 20.2,70.3. Sirra Von'Indi takes it in Darkshire (players' recordings: 20 people took it, with 16 hand-ins to her). Its level fits the Duskwood guide (27-29).",
+				"issue": "#4178"
+			},
+			{
 				"q": 97170,
 				"reason": "Alliance route, the free first mount: Learning to Ride (97170, for Humans only) is taken at Randal Hunter with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Katie Hunter beside the trainer once Riding is learned (players' recordings to 2026-11-19: 18 people handed it in there).",
 				"issue": "-"
