@@ -59,5 +59,16 @@ return {
 			w.close()
 			return n
 		end },
+		-- Paused out here (#4786), afresh for each read: the hour, counted an hour at a time, in which Polestar
+		-- resumes; never: still paused after ten.
+		["pause.lasts"] = { cleanup = resumed, probe = function()
+			resumed(); paused()
+			for h = 1, 10 do
+				stub.now = stub.now + 60 * 60
+				stub.runTimers()
+				if not Polestar.Paused() then return h end
+			end
+			return false
+		end },
 	},
 }

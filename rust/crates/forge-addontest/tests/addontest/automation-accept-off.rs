@@ -1,4 +1,4 @@
-//! "Accept guide quests" off (behavior.autoAccept false) with "Turn in guide quests" on and every other
+//! "Auto-accept guide quests" off (behavior.autoAccept false) with "Auto turn-in guide quests" on and every other
 //! default (Skip single-option gossip, Pick what the step asks for, Close offers the guide skips): the whole
 //! Polestar addon (QoL, Dungeons and UI loaded, not Core alone) never accepts a quest, at a quest window of
 //! the guide's, a gossip or greeting offering one, the follow-up the game opens after Polestar's own turn-in
