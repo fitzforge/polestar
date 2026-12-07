@@ -413,6 +413,8 @@ fn an_ender_an_item_calls_up_is_handed_in_where_the_player_stands_5239() {
 	let mut data = codex();
 	data["quests"]["7104"]["endItem"] = json!(7667);
 	data["quests"]["7104"]["how"] = json!("Use the phial wherever you are.");
+	// Both of the Codex's quest flags it could be confused with read back (byLetter is `b`, endItem `E`).
+	data["quests"]["7104"]["byLetter"] = json!(true);
 	data["items"]["7667"] = json!({ "id": 7667, "name": "Scrying Phial", "quality": 1, "sources": [] });
 	let script = r#"
 local id = assert(H.Start())
@@ -420,13 +422,16 @@ settle()
 local s = Polestar.Guides.Get(id).steps[1]
 local g = s.goals
 emit({ title = s.title, first = g[1].t, item = g[1].item or false, anywhere = g[1].anywhere or false, turnin = g[2] and g[2].quest or false,
-	map = (g[2] or g[1]).map or false, note = (g[2] or g[1]).note or false, steps = #Polestar.Guides.Get(id).steps })
+	map = (g[2] or g[1]).map or false, note = (g[2] or g[1]).note or false, steps = #Polestar.Guides.Get(id).steps,
+	endItem = Polestar.Codex.Quest(7104).endItem or false, byLetter = Polestar.Codex.Quest(7104).byLetter or false })
 "#;
 	let held = run_with(&data, "w.onQuest(7104, {}); w.onQuest(7101, {}); w.items[7667] = 1", None, script);
 	assert_eq!(held["title"], "Hollow Altar");
 	assert_eq!(held["first"], "use");
 	assert_eq!(held["item"], 7667);
 	assert_eq!(held["anywhere"], true);
+	assert_eq!(held["endItem"], 7667, "the Codex reads the item back");
+	assert_eq!(held["byLetter"], true, "and byLetter beside it");
 	assert_eq!(held["turnin"], 7104);
 	assert_eq!(held["map"], false, "no waypoint: where the player stands");
 	assert_eq!(held["note"], "Use the phial wherever you are.");

@@ -177,6 +177,52 @@ fn quest_item_button_the_current_use_goal_item_else_a_quest_log_item_else_a_usab
 	assert_eq!(out[6], json!(["nil", false]));
 }
 
+#[test]
+fn quest_item_button_hides_the_soulstone_once_a_small_favor_is_ready_to_turn_in() {
+	let out = run(r#"
+		local b = PolestarQuestItemButton
+		local function sample()
+			emit({ b:IsShown(), b:GetAttribute("item") or false })
+		end
+		local soulstone = 268646
+		q.items[soulstone] = { name = "Amberhall's Soulstone", classID = 12, spell = 14 }
+		q.addItem(0, 1, soulstone, 1)
+		q.log[96009], q.log[94907] = true, true
+		local ready = { [96009] = true }
+		C_QuestLog.ReadyForTurnIn = function(quest) return ready[quest] end
+		Polestar.QuestDB = {
+			IsLoaded = function() return true end,
+			HandsOver = function(quest, item) return quest == 94907 and item == soulstone end,
+		}
+		local turnins = { { t = "turnin", quest = 96009 }, { t = "turnin", quest = 94907 } }
+		local function setReady(value)
+			ready[94907] = value
+			stub.fire("QUEST_LOG_UPDATE")
+			stub.runTimers()
+			sample()
+		end
+
+		q.specialItems[94907] = soulstone
+		q.step(turnins)
+		sample()
+		setReady(true)
+
+		q.specialItems[94907] = nil
+		setReady(false)
+		setReady(true)
+
+		q.step({ { t = "use", quest = 94907, item = soulstone } })
+		sample()
+	"#);
+	let shown = json!([true, "item:268646"]);
+	let hidden = json!([false, false]);
+	assert_eq!(out[0], shown, "the log item is available while the quest is unfinished");
+	assert_eq!(out[1], hidden, "the log item is hidden when the quest becomes ready");
+	assert_eq!(out[2], shown, "the bag fallback still serves an unfinished quest");
+	assert_eq!(out[3], hidden, "the bag fallback also hides the ready quest's item");
+	assert_eq!(out[4], shown, "an explicit use goal can still ask for the item");
+}
+
 // #4109 (Seeping Corruption, quest 3568): the quest hands over the Box of Empty Vials (10695) and the vials come out
 // of it. They are consumables, not quest-class items, and the button offered the Trowel of the next step's While
 // you're here row instead. Any usable item the step's quest handed over is offered, whatever its class; one that
@@ -6195,6 +6241,82 @@ fn rest_a_real_change_fires_changed_and_the_minute_redraw_does_not() {
 	"#);
 	assert_eq!(out[0], 1, "the same aura twice: one change");
 	assert_eq!(out[1], json!([2, true, false, "Boosted Rest: 2m"]), "the redraw at the minute is no change");
+}
+
+// UNIT_AURA reads only the aura (never bag count/cooldown), bag events read only the bag (never auras),
+// sub-second float jitter in expirationTime / cooldown end fires no QOL_REST_UPDATED, small campfire shifts
+// wait for a real renewal (>=5 s) before broadcasting changed=true, and secret aura times stay safe.
+#[test]
+fn rest_splits_aura_and_bag_reads_and_ignores_subsecond_timer_jitter() {
+	let out = run(r#"
+		local R, C = QoL.Rest, Polestar.Compat
+		local seen = {}
+		Polestar.On("QOL_REST_UPDATED", function(changed) seen[#seen + 1] = changed end)
+		local auraCalls, countCalls, cdCalls = 0, 0, 0
+		local origAura = C_UnitAuras.GetPlayerAuraBySpellID
+		local origCount, origCd = C.GetItemCount, C.GetItemCooldown
+		C_UnitAuras.GetPlayerAuraBySpellID = function(...) auraCalls = auraCalls + 1; return origAura(...) end
+		C.GetItemCount = function(...) countCalls = countCalls + 1; return origCount(...) end
+		C.GetItemCooldown = function(...) cdCalls = cdCalls + 1; return origCd(...) end
+
+		local now = GetTime()
+		q.auras[1229451] = { spellId = 1229451, duration = 3600, expirationTime = now + 2500 }
+		stub.fire("UNIT_AURA", "player")
+		local onAura = { aura = auraCalls, count = countCalls, cd = cdCalls, events = #seen, last = seen[#seen] }
+
+		auraCalls, countCalls, cdCalls = 0, 0, 0
+		q.addItem(0, 1, 211527, 1)
+		q.cooldowns[211527] = { now - 60, 780 }
+		stub.fire("BAG_UPDATE_DELAYED")
+		stub.fire("BAG_UPDATE_COOLDOWN")
+		local onBag = { aura = auraCalls, count = countCalls, cd = cdCalls, events = #seen, last = seen[#seen] }
+
+		-- Sub-second float jitter on aura expirationTime and bag cooldown fires 0 extra events.
+		local beforeJitter = #seen
+		q.auras[1229451].expirationTime = now + 2500.2
+		stub.fire("UNIT_AURA", "player")
+		q.auras[1229451].expirationTime = now + 2499.85
+		stub.fire("UNIT_AURA", "player")
+		q.cooldowns[211527] = { now - 59.75, 780 }
+		stub.fire("BAG_UPDATE_COOLDOWN")
+		local afterJitter = #seen
+
+		-- Small campfire shift (+3 s, within the same minute) keeps Left() accurate without changed=true;
+		-- a second +3 s (+6 s total from the last announced end) fires changed=true.
+		q.auras[1229451].expirationTime = now + 2503
+		stub.fire("UNIT_AURA", "player")
+		local afterSmall = { events = #seen, left = math.floor(R.Left() + 0.5) }
+		q.auras[1229451].expirationTime = now + 2506
+		stub.fire("UNIT_AURA", "player")
+		local afterRenew = { events = #seen, last = seen[#seen], left = math.floor(R.Left() + 0.5) }
+
+		-- Secret expirationTime in combat reads as on without an end time and never throws.
+		local SECRET = 987654
+		local origSecret = issecretvalue
+		issecretvalue = function(v) return v == SECRET end
+		q.auras[1229451] = { spellId = 1229451, duration = 3600, expirationTime = SECRET }
+		stub.fire("UNIT_AURA", "player")
+		local secretState = { left = R.Left(), part = R.Parts()[1] }
+		issecretvalue = origSecret
+
+		C_UnitAuras.GetPlayerAuraBySpellID = origAura
+		C.GetItemCount, C.GetItemCooldown = origCount, origCd
+		emit({
+			onAura = onAura, onBag = onBag,
+			jitterEvents = afterJitter - beforeJitter,
+			afterSmall = afterSmall, afterRenew = afterRenew,
+			secretState = secretState,
+		})
+	"#);
+	let r = &out[0];
+	assert_eq!(r["onAura"], json!({ "aura": 1, "count": 0, "cd": 0, "events": 1, "last": true }), "UNIT_AURA reads only aura: {r}");
+	assert_eq!(r["onBag"]["aura"], 0, "bag events never query auras: {r}");
+	assert!(r["onBag"]["count"].as_i64().unwrap() >= 1 && r["onBag"]["cd"].as_i64().unwrap() >= 1, "bag events read bag & cooldown: {r}");
+	assert_eq!(r["onBag"]["events"], 2, "bag cooldown start fires once: {r}");
+	assert_eq!(r["jitterEvents"], 0, "sub-second float jitter fires no QOL_REST_UPDATED: {r}");
+	assert_eq!(r["afterSmall"], json!({ "events": 2, "left": 2503 }), "small shift updates Left() without spurious broadcast: {r}");
+	assert_eq!(r["afterRenew"], json!({ "events": 3, "last": true, "left": 2506 }), "cumulative >=5 s renewal fires changed=true: {r}");
+	assert_eq!(r["secretState"], json!({ "left": true, "part": "Boosted Rest: on" }), "secret expirationTime stays safe: {r}");
 }
 
 #[test]
