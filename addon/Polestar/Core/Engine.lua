@@ -497,8 +497,10 @@ end
 -- Bottle from the Box of Incendiaries for Scarlet Diversions), the goals
 -- at each NPC (`at[npc]`) or object (`at[-object]`), the same entries,
 -- `needs[p]`: the quests whose accept here cannot be taken without p (p is
--- in its `preAll`, or its one `pre`), and `escorts[q]`: the escorts the
--- player chooses to do or skip (Own.escortChoice, #3439).
+-- in its `preAll`, or its one `pre`), `escorts[q]`: the escorts the
+-- player chooses to do or skip (Own.escortChoice, #3439), and `escortWork`:
+-- every escort's work, its goals with the compiled `escort` other than an
+-- accept, { s, g, goal } in step order (Own.escortUnderway).
 local NONE = {}
 Own.layoutCache = setmetatable({}, { __mode = "k" })
 
@@ -615,6 +617,12 @@ local function layoutOf(g)
 	for _, step in ipairs(g.steps) do
 		for _, p in ipairs(step.when or NONE) do
 			if p.k == "group" and p.q then l.escorts[p.q] = nil end
+		end
+	end
+	l.escortWork = {}
+	for s, step in ipairs(g.steps) do
+		for gi, goal in ipairs(step.goals) do
+			if goal.escort and goal.quest and goal.t ~= "accept" then l.escortWork[#l.escortWork + 1] = { s = s, g = gi, goal = goal } end
 		end
 	end
 	Own.layoutCache[g.steps] = l
@@ -8744,6 +8752,12 @@ function Own.workWaypoint()
 		wp = here and waypointOf(here.g, aim, nil, here.s)
 		if wp then return wp end
 	end
+	-- An escort under way, in any step of the guide, leads to where its walk ends, saying whom to escort
+	-- (Own.escortAim, #5009, #5446): the NPC walks now, whatever step the route is on.
+	if current == computed then
+		local escort = Own.escortAim()
+		if escort then return escort end
+	end
 	if Own.specOpen(goals) or Own.wayOpen(goals) then return nil end
 	if current == computed then
 		local wp = Own.lostAim() or Own.partyAim(current) or Own.timedAim()
@@ -8755,9 +8769,6 @@ function Own.workWaypoint()
 	local grp = focus and groups[focus]
 	if not grp then return current == computed and Own.failedAim(current) or nil end
 	local cg, header = Own.currentGoal(current, groups, focus)
-	-- An escort under way leads to where its walk ends, saying whom to escort (Own.escortAim, #5009).
-	local escort = cg and Own.escortAim(cg, goals, groups, focus)
-	if escort then return escort end
 	if cg and goals[cg].t == "turnin" then
 		local wp = Own.alongAim(goals[cg].quest) or Own.behindAim(goals[cg].quest)
 		if wp then return wp end
@@ -8807,29 +8818,49 @@ end
 -- group's before it that deals with the same quest (the giver, an escort's
 -- start). Never a later group's: the window does not show it yet, and a
 -- turn-in's place does not lead to the objective. Nil without one.
-function Own.questPlace(cg, goals, groups, focus)
+function Own.questPlace(cg, goals, groups, focus, s)
 	local grp, quest = groups[focus], goals[cg].quest
-	if grp.map then return waypointOf(cg, goals[cg], grp) end
+	if grp.map then return waypointOf(cg, goals[cg], grp, s) end
 	for i = focus - 1, 1, -1 do
 		local before = groups[i]
-		if before.map and Own.dealsWith(before, goals, quest) then return waypointOf(cg, goals[cg], before) end
+		if before.map and Own.dealsWith(before, goals, quest) then return waypointOf(cg, goals[cg], before, s) end
 	end
 	return nil
 end
 
--- An escort under way (#5009): the live step's current goal cg (of `goals`)
--- is an escort's work (compiled `escort`, not its accept), its quest in the
--- log (a failed one's goals are never current: Own.lostGoal). The arrow says
--- whom, "Escort Lakota Windsong" (the NPC of the quest's accept), and leads
--- to where the walk ends: the quest's event objective in the quest database
--- (Own.escortEnd), else the goal's own place, else the one its quest falls
--- back to (Own.questPlace: the escort's start). The waypoint's `escort` is
--- the NPC's id: while that NPC is in sight the arrow says to stay with it
--- instead of pointing (Nav/Escort.lua). Nil otherwise.
-function Own.escortAim(cg, goals, groups, focus)
-	local goal = goals[cg]
+-- The escort under way, in any step of the loaded guide (#5446: Ringo's,
+-- taken at Spraggle Frock while the route was still at the Northern Pylon):
+-- an escort's work (layoutOf's `escortWork`: a goal with the compiled
+-- `escort` other than its accept) for this character, not done, its quest
+-- in the log and not failed (the escorted NPC walks from the accept on). The
+-- live step's first, else the first in step order. -> s, g, goal | nil.
+function Own.escortUnderway()
+	if not guide then return nil end
+	local C, found = Compat(), nil
+	for _, e in ipairs(layoutOf(guide).escortWork) do
+		local goal = e.goal
+		if (not found or e.s == computed) and C.IsOnQuest(goal.quest) and goalApplies(goal) and not Own.failedQuest(goal.quest)
+			and not goalDone(e.s, e.g, goal) then
+			found = e
+			if e.s == computed then break end
+		end
+	end
+	if not found then return nil end
+	return found.s, found.g, found.goal
+end
+
+-- The arrow during an escort under way (#5009; Own.escortUnderway, any step
+-- of the guide, #5446). It says whom, "Escort Lakota Windsong" (the NPC of
+-- the quest's accept), and leads to where the walk ends: the quest's event
+-- objective in the quest database (Own.escortEnd), else the goal's own
+-- place, else the one its quest falls back to in its step (Own.questPlace:
+-- the escort's start). The waypoint's `escort` is the NPC's id: while that
+-- NPC is in sight the arrow says to stay with it instead of pointing
+-- (Nav/Escort.lua). Nil otherwise.
+function Own.escortAim()
+	local s, g, goal = Own.escortUnderway()
+	if not s then return nil end
 	local q = goal.quest
-	if not (goal.escort and q and goal.t ~= "accept" and Compat().IsOnQuest(q)) then return nil end
 	local npc, name
 	for _, a in ipairs(layoutOf(guide).accepts[q] or NONE) do
 		if a.goal.npc then
@@ -8840,7 +8871,11 @@ function Own.escortAim(cg, goals, groups, focus)
 	name = npc and ns.Names.Npc(npc) or name
 	if not name then return nil end
 	local e = Own.escortEnd(q)
-	local wp = (e and waypointOf(cg, goal, e)) or waypointOf(cg, goal) or Own.questPlace(cg, goals, groups, focus)
+	local wp = (e and waypointOf(g, goal, e, s)) or waypointOf(g, goal, nil, s)
+	if not wp then
+		local groups, _, groupOf = stepGroups(s)
+		wp = groupOf[g] and Own.questPlace(g, guide.steps[s].goals, groups, groupOf[g], s)
+	end
 	if not wp then return nil end
 	wp.label, wp.escort = L["Escort %s"]:format(name), npc
 	return wp
@@ -14076,18 +14111,12 @@ function Engine.GroupDoing()
 	return nil
 end
 
--- Whether the live step's escort runs: an escort goal (compiled `escort`) of
--- it for this character, not done, its quest in the log (the escorted NPC
--- walks from the accept on). The travel planner walks then: a Hearthstone,
+-- Whether an escort runs: Own.escortUnderway, in any step of the loaded
+-- guide (#5446), its quest in the log and not failed (the escorted NPC walks
+-- from the accept on). The travel planner walks then: a Hearthstone,
 -- teleport, flight or ride leaves the NPC behind and fails the quest.
 function Engine.EscortRunning()
-	local step = guide and computed and guide.steps[computed]
-	if not step then return false end
-	local C = Compat()
-	for g, goal in ipairs(step.goals) do
-		if goal.escort and goal.quest and goalApplies(goal) and C.IsOnQuest(goal.quest) and not goalDone(computed, g, goal) then return true end
-	end
-	return false
+	return Own.escortUnderway() ~= nil
 end
 
 -- The group quests (`when group`) of the guides for this character (the

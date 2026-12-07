@@ -200,3 +200,40 @@ fn failed_the_arrow_leads_back_to_her_with_the_respawn_note_until_taken_again() 
 	assert_eq!(out[2]["wp"]["escort"], 10646, "taken again, the escort leads: {}", out[2]);
 	assert_eq!(out[2]["wp"]["warning"], false, "{}", out[2]);
 }
+
+// #5446: Ringo's escort (A Little Help From My Friends, 4491) taken at Spraggle Frock while the route is still on an
+// earlier step (the Northern Pylon). The escort runs whatever step the route is on: the arrow says "Escort Ringo" and
+// leads to where it ends, the planner walks (Engine.EscortRunning), and once it is done the arrow leaves it.
+#[test]
+fn an_escort_taken_ahead_of_its_step_takes_the_arrow_while_it_runs_5446() {
+	let out = run(
+		false,
+		r#"
+		Polestar.RegisterGuide({ id = "test/ringo", pack = "test", title = "Ringo", minLevel = 1, maxLevel = 60, steps = {
+			{ title = "Northern Pylon", goals = { { t = "goto", map = 1441, x = 20, y = 20, text = "Northern Pylon" } } },
+			{ title = "Escort Ringo", goals = {
+				{ t = "accept", quest = 4491, title = "A Little Help From My Friends", npc = 9999, npcName = "Ringo", map = 1441, x = 43.7, y = 8.3, escort = true },
+				{ t = "complete", quest = 4491, title = "A Little Help From My Friends", escort = true, map = 1441, x = 60, y = 30 },
+			} },
+			{ title = "Later", goals = { { t = "level", level = 99 } } },
+		} })
+		E.SetGuide("test/ringo"); flush()
+		local r = { before = { live = E.GetLiveStep(), running = E.EscortRunning(), wp = arrow().wp } }
+		w.accept(4491, { { type = "event", required = 1, fulfilled = 0, text = "Escort Ringo" } }); flush()
+		r.taken = { live = E.GetLiveStep(), running = E.EscortRunning(), wp = arrow().wp }
+		w.finish(4491); flush()
+		r.done = { running = E.EscortRunning(), wp = arrow().wp }
+		emit(r)"#,
+	);
+	assert_eq!(out["before"]["live"], 1, "{out}");
+	assert_eq!(out["before"]["running"], false, "{out}");
+	assert_eq!(out["before"]["wp"]["at"], "1:1", "{out}");
+	assert_eq!(out["taken"]["live"], 1, "the route still on the Northern Pylon: {out}");
+	assert_eq!(out["taken"]["running"], true, "the planner walks: {out}");
+	assert_eq!(out["taken"]["wp"]["at"], "2:2", "{out}");
+	assert_eq!(out["taken"]["wp"]["label"], "Escort Ringo", "{out}");
+	assert_eq!(out["taken"]["wp"]["escort"], 9999, "{out}");
+	assert_eq!((out["taken"]["wp"]["x"].as_f64(), out["taken"]["wp"]["y"].as_f64()), (Some(60.0), Some(30.0)), "{out}");
+	assert_eq!(out["done"]["running"], false, "{out}");
+	assert!(!out["done"]["wp"]["escort"].as_bool().unwrap_or(false) && out["done"]["wp"]["escort"].as_i64().is_none(), "back to the route's own work: {out}");
+}
