@@ -27,14 +27,14 @@
 					"edges": 24682
 				},
 				"joins": {
-					"ways": 333,
+					"ways": 337,
 					"refused": 3,
 					"falls": 10,
-					"floors": 32,
-					"arcs": 458,
+					"floors": 34,
+					"arcs": 528,
 					"entrances": 3,
-					"edges": 16363,
-					"components": 27
+					"edges": 19799,
+					"components": 28
 				},
 				"cuts": {
 					"cuts": 1,
@@ -43,7 +43,7 @@
 					"dearer": 0,
 					"gone": 14
 				},
-				"places": 756,
+				"places": 764,
 				"unplaced": 10,
 				"unreachedFloors": 48433,
 				"unreachedBases": 22707,
@@ -54,12 +54,12 @@
 			"blocks": "zlib",
 			"clusters": 736,
 			"nodes": 90742,
-			"edges": 627151,
-			"components": 2663,
+			"edges": 630587,
+			"components": 2662,
 			"clampedCosts": 0,
 			"maxDegree": 63,
-			"rawBytes": 40928043,
-			"packedBytes": 20859375,
+			"rawBytes": 40976450,
+			"packedBytes": 20879247,
 			"files": 42,
 			"hubs": 111,
 			"roads": {
@@ -73,7 +73,7 @@
 			},
 			"areas": 1894,
 			"occupiedFloor": {
-				"sourceManifestSha256": "30d0a2b15a1c00332469d2a702ee7a257fc3ecb5b16d257731ba0d6d0a523cd2",
+				"sourceManifestSha256": "9c8854b5763fcdc0a1fa45c79858f736c48f43a5d52feb0986a3180957c686da",
 				"cluster": 471,
 				"cell": 15594,
 				"layer": 1,
@@ -335,12 +335,12 @@
 		"Polestar_Nav_EK/Nav0_23.lua": "697df38386718d84ffdafb2bc8730b48390eabbe7cb07af69c83ac48eb32195a",
 		"Polestar_Nav_EK/Nav0_24.lua": "a054ebab9e63cb8ef9614d39c23c0d97eec46161910084e6fd75d718b83b1559",
 		"Polestar_Nav_EK/Nav0_25.lua": "1cb20f0050823263bad367ac6ea530419d6cd5f461a4d3b7c6fbc7d4e5c8297d",
-		"Polestar_Nav_EK/Nav0_26.lua": "234a0cd4984da7d3e7fdff9ed702112f821e629b46376225743c51cf0989be92",
-		"Polestar_Nav_EK/Nav0_27.lua": "cce5654d207a366004d021f0dafd565a401d968424a221975a76d10898da0b10",
-		"Polestar_Nav_EK/Nav0_28.lua": "981e161f6a2a8e4458cd8693aa21bb145da18deaa37eaae4de70905aa9877459",
-		"Polestar_Nav_EK/Nav0_29.lua": "cc8e8a29f8293d7484f5890df8225c49113187600dcfec2080967348df00f4f7",
-		"Polestar_Nav_EK/Nav0_30.lua": "e07d624f58fefbe609232aa8b2eb55b779cde4de64889cb4fbbf5b802ff6c8a1",
-		"Polestar_Nav_EK/Nav0_31.lua": "bcf8693c27225ee7ea9b753aa28e4940230740381a522aa671cbacd6a495aa3c",
+		"Polestar_Nav_EK/Nav0_26.lua": "d0f0738b5fc13d657d00887ceb66530e674ad0ae3977f3ba22f8a4aaf410e887",
+		"Polestar_Nav_EK/Nav0_27.lua": "a11911df406a365002dbed135893252deeffd45a10d60488148708f70e5f782e",
+		"Polestar_Nav_EK/Nav0_28.lua": "36bf5efe136cc235295d5b0ac4b03d6b01ebc9264983b025fe94bc8e100be990",
+		"Polestar_Nav_EK/Nav0_29.lua": "c96a723e15d15e4ede259485bf6a75b2c441bf0953df194348a8bcef91b42d90",
+		"Polestar_Nav_EK/Nav0_30.lua": "f67ff962762c68a5d5045996e12d7d343e166e4ff6fcf4294ce2c7b7e54d3407",
+		"Polestar_Nav_EK/Nav0_31.lua": "4bd795c8c1aa08fe53fb40fbc2481c864f101d50f980daf2e743df0f27cd8420",
 		"Polestar_Nav_EK/Nav0_32.lua": "daa7014b6d4d2577389b1aeeeb15385602a363d1e5a4611b5e4dee28da9e3f41",
 		"Polestar_Nav_EK/Nav0_33.lua": "8e605e609b028e22e73d59a80e93ac51749379f5a50250c00ff69f2fed4f230f",
 		"Polestar_Nav_EK/Nav0_34.lua": "ea1678859bc69a556f157d1c5d28b010839522343b55fae27ed6674ee1836be1",
@@ -454,7 +454,7 @@
 		"Polestar_Nav_EK/Region0_8_6.lua": "e8eb68ef106b2c684eaf1fae11d4390255bf6395e8e693db3e8815e29f3532cb",
 		"Polestar_Nav_EK/Region0_8_7.lua": "fcbbcfd1811bb1a4a13760e931c390aabfb61c7d66306b1c489bff0c554c240a",
 		"Polestar_Nav_EK/Region0_8_8.lua": "0d42574a87ebda23eb400fd4523bb72277a63223f3da2e6a71da0bcb117a9c6a",
-		"Polestar_Nav_EK/Region0_8_9.lua": "1498452e9fef547ab13e1a196fbc2cafc8b14187c2932ab9243b1b9aeca20055",
+		"Polestar_Nav_EK/Region0_8_9.lua": "ebf15c6025c03cd7c5ce419ae95f5f9c3f547a4275b343072acfef6e9a56d0f8",
 		"Polestar_Nav_EK/Region0_9_10.lua": "c9733a877156fb6b1c81abc671e5b315ee29d03fafe776038dac6ab4b47b74cb",
 		"Polestar_Nav_EK/Region0_9_6.lua": "25a3708ce928f41c99c6e0f1405efa216628f66ff06c7c1d3f9e435e1107b962",
 		"Polestar_Nav_EK/Region0_9_7.lua": "89799004eb38d78681b53741468b20a224f6438957aca2620e23073b5e458eb0",
@@ -542,7 +542,7 @@
 	},
 	"import": {
 		"command": "node tools/lib/nav/import-regions.js",
-		"manifestSha256": "8e442241cb8b2f97ff1ac60a515854c17388ec16f18468648ad27f935a12304d",
+		"manifestSha256": "7976fd30f8242b0f6971fa6b824a871f56ec7c37b138f1b83b43b9a91a6551b9",
 		"terminalSha256": {
 			"0": "38288a037e6fb2397f1cd26f36cd9f8bfa74a743508c3408e12db62ff40cff7a",
 			"1": "823b7365bf07629fc79c187decf2921f18e6dd518255b9ad1266d5814e842a75",
@@ -565,9 +565,9 @@
 			"data/forever/spawnz.json": "266d149082242e4fd987107099ebfcf8ebbece8b4078349ca9af9f82dc214036",
 			"data/sources/wago/1.60.1.70888/AreaTable.csv": "6e34c93426bf9ba46dfc8f7dd1b140bb556c1bf2a6ace8a1a3556f434c8c6989",
 			"data/crossings.json": "e5d971ccd1c6f01b51fe0b5a12ce5e6e6610b0681954e93c939326b70ffd0e5a",
-			"joins.json": "968182f5c8d56fb3c792aa114dc8a3436428ed94474474377dea46768ce66708"
+			"joins.json": "c285c3ae3d68971c43b3ab4b3f5e92e9c4ccac4f81fe8a18b74135d3107f3564"
 		},
-		"packManifestSha256": "cec7ebfe8e7c64fc658194fa78649e9679fab7565e9651ae127459d6aee7b5e7",
+		"packManifestSha256": "954c56f3c95d3923eadfc97751d02fed94a685ada6fd5edf78604989400dccbb",
 		"graft": {
 			"baseManifestSha256": "bcbe88bbe5a93e8d483150433273ca606721c35d84570d8c8525825f2bec3088",
 			"plainManifestSha256": "03b28056dafa3619f6241105d73b2a42a18ff454cd3fa54720b04242572db1db",
@@ -577,7 +577,7 @@
 				"Polestar_Nav_Kalimdor/TerminalGround.lua"
 			]
 		},
-		"derivedManifestSha256": "30d0a2b15a1c00332469d2a702ee7a257fc3ecb5b16d257731ba0d6d0a523cd2",
-		"rebuiltManifestSha256": "8e442241cb8b2f97ff1ac60a515854c17388ec16f18468648ad27f935a12304d"
+		"derivedManifestSha256": "9c8854b5763fcdc0a1fa45c79858f736c48f43a5d52feb0986a3180957c686da",
+		"rebuiltManifestSha256": "7976fd30f8242b0f6971fa6b824a871f56ec7c37b138f1b83b43b9a91a6551b9"
 	}
 }
