@@ -118,3 +118,106 @@ test('the item-to-quests index is built a slice of quests a frame and the bags r
 	` }).emitted;
 	assert.deepEqual(out, [{ first: false, frames: true, quests: [19, 60], redraws: 1 }]);
 });
+
+test('the item-to-quests index scans raw chunks without decoding quest records and matches full decode', () => {
+	const fixture = path.join(__dirname, 'fixtures', 'questdb', 'expected', 'Quests.lua');
+	const out = runAddon({
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Core/LuaChunks.lua', 'Core/BagSlots.lua', 'Quests/QuestDB.lua', 'Quests/BagMarks.lua'] }],
+		script: `
+		local Q = Polestar.QuestDB
+		dofile(${JSON.stringify(fixture.replace(/\\/g, '/'))})
+		local function row(id, cols)
+			local fields = {}
+			local last = 1
+			for k in pairs(cols) do if k > last then last = k end end
+			for i = 1, last do fields[i] = cols[i] or "" end
+			return string.char(10) .. id .. string.char(9) .. table.concat(fields, ";")
+		end
+		-- Edge cases across raw fields: short record, field 9/12 at end of payload,
+		-- startItem list, sparse objectives with empty counts/ids, handed-over single
+		-- and list, and deduplication when one quest references the same item in all three.
+		local extra = table.concat({
+			row(9001, { [1] = "'Short quest", [2] = "5" }),
+			row(9002, { [1] = "'Start list at end", [9] = "{801,802" }),
+			row(9003, { [1] = "'Obj at end", [12] = "{4,1,,2,901" }),
+			row(9004, { [1] = "'Sparse obj and single handed-over", [12] = "{3,55,,2,,8,2,902,4", [13] = "1429", [19] = "810" }),
+			row(9005, { [1] = "'Dedup same item", [9] = "820", [12] = "{2,820,1,2,820,3", [19] = "{820,821" }),
+			row(9006, { [1] = "'Shared across slices", [9] = "801", [12] = "{4,1,,2,901,", [19] = "772" }),
+		}) .. string.char(10)
+		Q.AddChunk("quests", 9001, 9006, extra)
+		Q.SetMeta({})
+
+		local mt = getmetatable(Q._data.quests)
+		local get, reads = mt.__index, 0
+		mt.__index = function(t, id) reads = reads + 1; return get(t, id) end
+		Q.ITEM_SLICE = 2
+		local redraws = 0
+		Polestar.On("QUESTDB_ITEM_QUESTS", function() redraws = redraws + 1 end)
+		Q.ItemQuests(750)
+		local frames = 0
+		while Q.ItemQuests(750) == nil and frames < 50 do stub.advance(0.05); frames = frames + 1 end
+
+		-- Adding another chunk mid-session rebuilds cleanly, still with zero record decodes.
+		Q.AddChunk("quests", 9010, 9010, row(9010, { [1] = "'Late chunk", [12] = "{2,901,2", [19] = "810" }) .. string.char(10))
+		Q.ItemQuests(901)
+		local frames2 = 0
+		while Q.ItemQuests(901) == nil and frames2 < 50 do stub.advance(0.05); frames2 = frames2 + 1 end
+		mt.__index = get
+
+		-- Reference index via full record decode for every quest id.
+		local expected, ids = {}, Q.QuestIds()
+		local function addExp(item, q)
+			if not item then return end
+			local list = expected[item]
+			if not list then list = {}; expected[item] = list end
+			if list[#list] ~= q then list[#list + 1] = q end
+		end
+		for _, q in ipairs(ids) do
+			local rec = Q._data.quests[q]
+			for _, it in Q.Each(rec and rec[Q.F.START_ITEM]) do addExp(it, q) end
+			for _, it in Q.Each(rec and rec[Q.F.ITEMS]) do addExp(it, q) end
+			local obj = rec and rec[Q.F.OBJ]
+			if type(obj) == "table" then
+				for i, kind in pairs(obj) do if i % 3 == 1 and kind == 2 then addExp(obj[i + 1], q) end end
+			end
+		end
+
+		local mismatches = {}
+		for item, want in pairs(expected) do
+			local got = Q.ItemQuests(item)
+			local same = type(got) == "table" and #got == #want
+			if same then
+				for i = 1, #want do if got[i] ~= want[i] then same = false; break end end
+			end
+			if not same then mismatches[#mismatches + 1] = item end
+		end
+		emit({
+			reads = reads,
+			redraws = redraws,
+			multiSlice = frames > 1 and frames2 > 1,
+			mismatches = mismatches,
+			startSingle = Q.ItemQuests(1972),
+			startList = Q.ItemQuests(801),
+			sparseObj = Q.ItemQuests(901),
+			sparseAfterNilId = Q.ItemQuests(902),
+			handedOver = Q.ItemQuests(810),
+			dedup = Q.ItemQuests(820),
+			mixed = Q.ItemQuests(772),
+			missing = Q.ItemQuests(99999) or false,
+		})
+	` }).emitted;
+	assert.deepEqual(out, [{
+		reads: 0,
+		redraws: 2,
+		multiSlice: true,
+		mismatches: {},
+		startSingle: [17],
+		startList: [9002, 9006],
+		sparseObj: [9003, 9006, 9010],
+		sparseAfterNilId: [9004],
+		handedOver: [9004, 9010],
+		dedup: [9005],
+		mixed: [19, 60, 9006],
+		missing: false,
+	}]);
+});
