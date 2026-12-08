@@ -794,3 +794,29 @@ emit({ first = first, small = small, why = why, there = titles()[1] })
 	assert_eq!(text(&out[0]["why"]), "Why Rat Problem first: kept while you walk");
 	assert_eq!(text(&out[0]["there"]), "Gnoll Trouble");
 }
+
+#[test]
+fn zone_filter_restricts_free_mode_to_current_or_selected_zone_issue_5535() {
+	let out = run(r#"
+w.moveTo(9001, 50, 50)
+take(7001, 7102)
+assert(F.Start())
+stub.advance(1)
+local all = titles()
+F.SetZoneFilter("current")
+stub.advance(1)
+local cur = titles()
+F.SetZoneFilter(9002)
+stub.advance(1)
+local picked = titles()
+F.Command("zone all")
+stub.advance(1)
+local back = titles()
+emit({ all = #all, cur = cur, picked = picked, back = #back, filter = F.ZoneFilter() })
+"#);
+	assert_eq!(out[0]["all"], 2, "all zones lists both quests");
+	assert_eq!(out[0]["cur"], serde_json::json!(["Gnoll Trouble"]), "current zone keeps only map 9001");
+	assert_eq!(out[0]["picked"], serde_json::json!(["Oake's Fields"]), "selected zone 9002 keeps only Merrow Fields");
+	assert_eq!(out[0]["back"], 2, "/polestar free zone all restores all zones");
+	assert_eq!(out[0]["filter"], "all");
+}

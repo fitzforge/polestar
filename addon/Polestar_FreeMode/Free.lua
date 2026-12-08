@@ -791,11 +791,33 @@ function Free.Steps(from)
 	local f, p = saved(), Lookup.PlayerInfo()
 	local details = ns.Get("free.details") and true or false
 	local skip = skippedQuests()
+	local zf = Free.ZoneFilter()
+	local filterMap
+	if zf == "current" then
+		filterMap = from and from.map or nil
+		if not filterMap then
+			local K = ns.Compat
+			if K and K.GetPlayerZone then filterMap = K.GetPlayerZone() end
+			if not filterMap and K and K.GetPlayerMapPosition then filterMap = K.GetPlayerMapPosition() end
+		end
+	elseif type(zf) == "number" then
+		filterMap = zf
+	end
+	local C = filterMap and Codex() or nil
+	local known = C and C.IsLoaded and C.IsLoaded()
 	local rows, skipped = {}, {}
 	for _, q in ipairs(heldQuests()) do
 		if not f.out[q] then
 			local r = questRow(q, from, p, details)
-			if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
+			local keep = true
+			if filterMap then
+				local rec = known and C.Quest(q) or nil
+				local qZone = (rec and rec.zone) or (r.place and r.place.map) or nil
+				keep = qZone == filterMap
+			end
+			if keep then
+				if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
+			end
 		end
 	end
 	fillWorth(rows, skipped)
@@ -849,7 +871,9 @@ function Free.Steps(from)
 		info.skipped[#steps] = true
 	end
 	if #steps == 0 then
-		steps[1] = { title = L["Free mode"], goals = { { t = "note", text = L["Pick up quests and Free mode leads you to them."] } } }
+		local emptyText = filterMap and format(L["No quests in your log for %s. Switch the zone filter or pick up quests here."], Free.ZoneFilterLabel())
+			or L["Pick up quests and Free mode leads you to them."]
+		steps[1] = { title = L["Free mode"], goals = { { t = "note", text = emptyText } } }
 	end
 	info.first = first and first.quest or nil
 	return steps, info
@@ -1371,6 +1395,38 @@ function Free.LeaveOutGroup()
 	leaveOutAll(list)
 end
 
+-- Zone filter (#5535): "all" (default) | "current" | <mapID>.
+function Free.ZoneFilter()
+	local v = saved().zoneFilter
+	if v == "current" or type(v) == "number" then return v end
+	return "all"
+end
+
+function Free.SetZoneFilter(v)
+	local nextVal = (v == "current" or type(v) == "number") and v or nil
+	if saved().zoneFilter == nextVal then return end
+	saved().zoneFilter = nextVal
+	changed()
+end
+
+function Free.ZoneFilterLabel()
+	local v = Free.ZoneFilter()
+	if v == "all" then return L["All zones"] end
+	local K = ns.Compat
+	if v == "current" then
+		local m = K and K.GetPlayerZone and K.GetPlayerZone()
+		if not m and K and K.GetPlayerMapPosition then m = K.GetPlayerMapPosition() end
+		local name = m and K and K.MapName and K.MapName(m)
+		return name and format(L["Current zone (%s)"], name) or L["Current zone"]
+	end
+	return (K and K.MapName and K.MapName(v)) or tostring(v)
+end
+
+-- Every zone present in the player's non-left-out quest log (for the zone filter menu).
+function Free.AllZones()
+	return Free.Zones()
+end
+
 ---------------------------------------------------------------------------
 -- The guide window's rows (UI/GuideFrameMenu.lua, UI/GuideFrame.lua)
 ---------------------------------------------------------------------------
@@ -1399,6 +1455,10 @@ function Free.MenuItems()
 			onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end },
 		order,
 	}
+	if Free.ZoneFilter() ~= "all" then
+		items[#items + 1] = { text = format(L["Zone: %s"], Free.ZoneFilterLabel()), icon = "icon-goto",
+			tip = L["Click to show all zones again."], onClick = function() Free.SetZoneFilter("all") end }
+	end
 	local out = Free.LeftOut()
 	if #out > 0 then
 		items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = Free.BringBack }
@@ -1426,13 +1486,37 @@ function Free.RowItems(q)
 end
 
 function Free.Command(arg)
-	arg = type(arg) == "string" and arg:lower():match("^%s*(%S*)") or ""
-	if arg == "off" or arg == "back" then return Free.Stop() end
-	if arg == "balanced" then return Free.SetPick("balanced") end
-	if arg == "nearest" or arg == "near" then return Free.SetPick("near") end
+	local raw = type(arg) == "string" and arg:match("^%s*(.-)%s*$") or ""
+	local head, rest = raw:match("^(%S*)%s*(.-)$")
+	head = (head or ""):lower()
+	if head == "zone" then
+		local low = (rest or ""):lower()
+		if low == "" or low == "all" then
+			Free.SetZoneFilter("all")
+			ns.Print(L["Free mode: showing all zones."])
+		elseif low == "here" or low == "current" then
+			Free.SetZoneFilter("current")
+			ns.Print(format(L["Free mode: %s."], Free.ZoneFilterLabel()))
+		else
+			local hit
+			for _, z in ipairs(Free.AllZones()) do
+				if z.name:lower():find(low, 1, true) then hit = z; break end
+			end
+			if hit then
+				Free.SetZoneFilter(hit.zone)
+				ns.Print(format(L["Free mode: restricted to %s."], hit.name))
+			else
+				ns.Print(format(L["No quests in your log for \"%s\"."], rest))
+			end
+		end
+		return
+	end
+	if head == "off" or head == "back" then return Free.Stop() end
+	if head == "balanced" then return Free.SetPick("balanced") end
+	if head == "nearest" or head == "near" then return Free.SetPick("near") end
 	-- At the level cap the third order is the best rewards: either word picks it.
-	if arg == "xp" or arg == "rewards" then return Free.SetPick("xp") end
-	if arg == "on" then
+	if head == "xp" or head == "rewards" then return Free.SetPick("xp") end
+	if head == "on" then
 		local ok, why = Free.Start()
 		if not ok then Free.Say(why) end
 		return
