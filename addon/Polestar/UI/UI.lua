@@ -23,8 +23,7 @@ ns.RegisterDefaults("ui", {
 	barsBottom = false, -- with growUp: tabs and navigator at the bottom, by the pinned edge
 	compact = false,
 	compactParty = false, -- compact mode: the party line always shows (off: only while the group holds the step)
-	minimal = false, -- super compact: the step's goals and a gear in one slim bar, no tabs, navigator or progress bar
-	hereFolded = false, -- super compact: While you're here folded to its heading and a count
+	minimal = false, -- super compact: the step's goal and a gear in one slim bar, no tabs, navigator or progress bar
 	minimalPill = false, -- super compact: each goal on a rounded pill over the world, no window ground (UI/GuideFramePill.lua)
 	style = "standard", -- "standard" | "transparent"
 	backing = "soft", -- transparent: "soft" (a light shade behind each line) | "dark" (a dark backing) | "none" (GuideFrame GF.SHADE, GF.VEIL)

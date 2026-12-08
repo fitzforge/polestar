@@ -3407,7 +3407,18 @@ GF.Part(function(GF)
 		-- of the focus, else its first open optional one) takes the accent; it
 		-- is the goal the arrow leads to. The header stands for its "Go to".
 		-- `rec`: the goal's fold, while it folds.
+		-- Super compact: one goal, the one in front of the player (the current goal); when the current goal has no
+		-- row here (a class card's accept, a goal a skin takes), the first goal shown (miniFirst, added after).
+		local mini = minimal()
+		local miniFirst, miniAny
 		local function addRow(goal, who, aside, rec)
+			if mini then
+				if n > 0 then return end
+				if not miniAny and view.current and goal.index ~= view.current then
+					miniFirst = miniFirst or { goal = goal, who = who, aside = aside, rec = rec }
+					return
+				end
+			end
 			n = n + 1
 			local r = goalRow(n)
 			local last = model.last[goal.index]
@@ -3428,7 +3439,8 @@ GF.Part(function(GF)
 			if escort then escortSaid = true end
 			if finder then finderSaid = true end
 			if goal.quest and goal.oi and goal.status ~= "skipped" then missingSaid[goal.quest] = true end
-			GF.ShowMark(r, goal.status ~= "done" and goal.status ~= "skipped" and isTarget(goal, t) and not person.Mark:IsShown())
+			-- Super compact hides the header under a goal: the goal takes the mark.
+			GF.ShowMark(r, goal.status ~= "done" and goal.status ~= "skipped" and isTarget(goal, t) and (mini or not person.Mark:IsShown()))
 			r.psFold = rec
 			if rec then
 				rec.row = r
@@ -3523,9 +3535,8 @@ GF.Part(function(GF)
 			return nil
 		end
 		fold.grow = nil
-		-- Super compact: the goals in front of the player now and nothing else: no "Then:" lines for the
+		-- Super compact: the goal in front of the player now and nothing else: no "Then:" lines for the
 		-- persons after, no line for those before, no "✓ N done", no grind hints or left-out lines.
-		local mini = minimal()
 		if wholeStep() or not focus then
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
@@ -3737,6 +3748,10 @@ GF.Part(function(GF)
 					for i = shown + 1, #later do groupLine(later[i]) end
 				end
 			end
+		end
+		if mini and n == 0 and miniFirst then
+			miniAny = true
+			addRow(miniFirst.goal, miniFirst.who, miniFirst.aside, miniFirst.rec)
 		end
 		-- What the route leaves out here (#2634, Engine.LeftOutHere): one dim
 		-- line, "N left out here", on the live window with guideWindow.leftOut
@@ -4050,7 +4065,7 @@ GF.Part(function(GF)
 		for i = 1, #rows do
 			local r = rows[i]
 			if r:IsShown() and r.psGoal then
-				GF.ShowMark(r, r.psGoal.status ~= "done" and r.psGoal.status ~= "skipped" and isTarget(r.psGoal, t) and not person.Mark:IsShown())
+				GF.ShowMark(r, r.psGoal.status ~= "done" and r.psGoal.status ~= "skipped" and isTarget(r.psGoal, t) and (minimal() or not person.Mark:IsShown()))
 			end
 		end
 	end
@@ -4718,16 +4733,12 @@ GF.Part(function(GF)
 		GF.grip = grip
 		chrome[#chrome + 1] = grip
 		-- Super compact (ui.minimal, placed by GuideFrameLayout.lua placeMini): no bars, so the window's menu sits behind a gear right of the
-		-- step's goals, a hairline before it, the While you're here fold beside it while that panel shows; the
-		-- window itself moves the window then, with no bar left to drag.
+		-- step's goal, a hairline before it; the window itself moves the window then, with no bar left to drag.
 		local mini = CreateFrame("Frame", nil, F)
 		mini:SetAllPoints(F)
 		mini:SetFrameLevel(F:GetFrameLevel() + 10)
 		mini.Rule = W.Divider(mini, true)
 		mini.Menu = hoverable(W.IconButton(mini, "gear", 24, L["Menu"], GF.OpenMenu))
-		mini.Fold = hoverable(W.IconButton(mini, "chevron-up", 24, L["Fold While you're here"], function()
-			ns.Set("ui.hereFolded", not ns.Get("ui.hereFolded"))
-		end))
 		mini:Hide()
 		GF.mini = mini
 		chrome[#chrome + 1] = mini
@@ -4790,12 +4801,14 @@ GF.Part(function(GF)
 				-- click targets the row's mob or NPC, then points the arrow there.
 				-- Only a row whole inside the body's area: past the cap, or a
 				-- window kept on the screen, the body scrolls in it (sizeWindow).
+				-- Super compact's list (here.Pop) stands outside the body: its rows while it shows.
 				local here = GF.here
 				local bb, bt = GF.bodyView:GetBottom(), GF.bodyView:GetTop()
 				for _, r in ipairs(here and here:IsShown() and here.Rows or {}) do
 					local v = r.psView
 					local rb, rt = r:GetBottom(), r:GetTop()
-					if r:IsShown() and v and r.psAt and rb and bb and rb >= bb - 0.5 and rt <= bt + 0.5 then
+					local inBody = r:GetParent() ~= here.Pop and rb and bb and rb >= bb - 0.5 and rt <= bt + 0.5
+					if r:IsVisible() and v and r.psAt and (inBody or r:GetParent() == here.Pop) then
 						entries[#entries + 1] = { owner = r, region = r, wholeRow = true, goal = v, right = true,
 							controls = { r.Close }, raw = E and E.AlongGoal and E.AlongGoal(v.step, v.index) or nil }
 					end

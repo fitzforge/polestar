@@ -704,33 +704,26 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h > 0 and floor(h + 0.5) or 0
 	end
 
-	-- Super compact (ui.minimal): the gear (the window's menu) and, while While you're here shows, its fold, right
-	-- of the step's goals with a hairline before them, on the first goal's line; a step with no goals has them
-	-- at its card's top. With no step card (no guide, the guide's end, the step list) they stand in a row of
-	-- their own over the body (gearRow), clear of a banner's × and the list. miniRoom: their room off the card's
-	-- width (0, and hidden, out of the mode); placeMini places them once the card stands.
+	-- Super compact (ui.minimal): the gear (the window's menu) right of the step's goal with a hairline before it,
+	-- on the goal's line; a step with no goal has it at its card's top. With no step card (no guide, the guide's
+	-- end, the step list) it stands in a row of its own over the body (gearRow), clear of a banner's × and the
+	-- list. miniRoom: its room off the card's width (0, and hidden, out of the mode); placeMini places it once
+	-- the card stands.
 	local MINI_BTN = 24
-	local function miniFold() return GF.here:IsShown() and GF.State() == "steps" and not GF.PillOn() end
 	local function miniRoom(on)
 		local m = GF.mini
 		if not on then
 			m:Hide()
 			return 0
 		end
-		-- The pill bar keeps the gear inside the first goal's pill (layoutCard's psMiniRoom).
+		-- The pill bar keeps the gear inside the goal's pill (layoutCard's psMiniRoom).
 		if GF.PillOn() and GF.State() == "steps" then return 0 end
-		return 1 + 4 + MINI_BTN + (miniFold() and MINI_BTN or 0) + 6
+		return 1 + 4 + MINI_BTN + 6
 	end
 	local function placeMini()
 		local m = GF.mini
-		local fold = miniFold()
-		local folded = GF.HereFolded()
-		m.Fold:SetShown(fold)
-		W.SetIcon(m.Fold, folded and "chevron-down" or "chevron-up")
-		m.Fold.psTip = folded and ns.L["Show While you're here"] or ns.L["Fold While you're here"]
 		m.Rule:ClearAllPoints()
 		m.Menu:ClearAllPoints()
-		m.Fold:ClearAllPoints()
 		-- The pill bar's menu button is Polestar's star in the accent, a size over the gear's glyph.
 		local star = GF.PillOn()
 		if (m.Menu.psIconName == "emblem") ~= star then
@@ -770,10 +763,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif card:IsShown() then
 			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 1 + 4, 0)
 		else
-			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -(6 + (fold and MINI_BTN or 0)), -6)
+			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -6, -6)
 		end
 		m.Rule:SetShown(onGoals)
-		m.Fold:SetPoint("LEFT", m.Menu, "RIGHT", 0, 0)
 		m:Show()
 	end
 

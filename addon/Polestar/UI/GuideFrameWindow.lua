@@ -185,7 +185,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The bars and the band go or come back (ApplyStyle), the grip with them (ApplyLock).
 		["ui.minimal"] = function() GF.ApplyStyle(); GF.ApplyLock(); GF.ApplyCompact() end,
 		["ui.minimalPill"] = function() GF.ApplyStyle(); GF.ApplyCompact() end,
-		["ui.hereFolded"] = function() GF.HereChanged() end,
 		["ui.width"] = function() GF.ApplyWidth() end,
 		-- With Grow upward the room above the bottom edge sets the window's height.
 		["ui.pos"] = function() GF.ApplyPosition(); if ns.Get("ui.growUp") or ns.Get("ui.heightMode") == "auto" then GF.Layout() end end,
@@ -287,6 +286,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		savePosition()
 		-- The class quest card on the window flips below it when there is no room above.
 		if UI.ClassToast and UI.ClassToast.Place then UI.ClassToast.Place(false) end
+		-- Super compact's open While you're here list goes under its line or over the window, where it has room now.
+		if GF.here and GF.here.Pop:IsShown() then GF.HerePop(true) end
 	end
 
 	local function resizeUpdate(self)

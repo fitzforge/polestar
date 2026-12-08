@@ -64,13 +64,48 @@ ns.UI.GuideFrame.Part(function(GF)
 		here.Edge:SetShown(not raised and not pill)
 		for _, r in ipairs(here.Rows) do Theme.Font(r.Text, raised and "body" or "goal") end
 	end
-	-- Super compact folds the panel to its heading and a count (ui.hereFolded: the heading or the fold button
-	-- beside the gear switches it); every other mode shows its rows.
-	function GF.HereFolded() return GF.Minimal() and ns.Get("ui.hereFolded") and true or false end
+	-- Super compact shows the panel as one line, its heading and a count; its rows open beside it (here.Pop):
+	-- under the line, or over the window where the screen has no room under it. Resting the pointer on the line
+	-- opens them, leaving both for POP_GRACE seconds closes them; a click on the line keeps them open until the
+	-- next click.
+	GF.POP_GRACE, GF.POP_GAP = 0.3, 4
+	local function placePop()
+		local here = GF.here
+		local pop, head = here.Pop, here.Head
+		pop:ClearAllPoints()
+		local b = head:GetBottom()
+		if not b or b - pop:GetHeight() - GF.POP_GAP >= 0 then
+			pop:SetPoint("TOPLEFT", head, "BOTTOMLEFT", 0, -GF.POP_GAP)
+		else
+			pop:SetPoint("BOTTOMLEFT", F, "TOPLEFT", (head:GetLeft() or 0) - (F:GetLeft() or 0), GF.POP_GAP)
+		end
+	end
+	-- Opens (on) or closes the rows' list; `pin`: a click, which keeps it open.
+	function GF.HerePop(on, pin)
+		local here = GF.here
+		local pop = here.Pop
+		on = on and GF.Minimal() and here:IsShown() and here.psKey ~= nil
+		pop.psPinned = on and (pin or pop.psPinned) or nil
+		pop.psAway = 0
+		if not on then return pop:Hide() end
+		placePop()
+		pop:Show()
+	end
+	-- While you're here as Polestar paints it: the panel and its edge (a texture's alpha is its colour's, so a layout
+	-- that faded them and gives them back leaves them solid), the heading's words (here.psLabel, GF.FillHere) and
+	-- colour, dim on the pill bar, else the accent. For a layout that dressed it (Atlas in super compact).
+	function GF.HereLook()
+		local here = GF.here
+		GF.PaintHerePanel(here.Panel)
+		W.Color(here.Edge, "accent", 0.9)
+		if here.psLabel then here.Label:SetText(here.psLabel) end
+		W.Color(here.Label, GF.PillOn() and "textMuted" or "accent")
+	end
 	function GF.LayoutHere(width)
 		local here = GF.here
 		local hb = here.Body
 		local top = 3 + 6
+		local mini = GF.Minimal()
 		-- The pill bar (UI/GuideFramePill.lua): a dim heading by a ring where the glyphs stand, no panel, each row
 		-- on a pill of its own, PILL_GAP apart.
 		local pill = GF.PillOn()
@@ -88,9 +123,18 @@ ns.UI.GuideFrame.Part(function(GF)
 		here.Label:ClearAllPoints()
 		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", pill and TEXT_X or PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
-		here.Head:SetShown(GF.Minimal())
+		here.Head:SetShown(mini)
 		here.Head:SetHeight(y)
+		-- Super compact: the rows on the list (here.Pop), from its top; a ground under them off the pill bar.
+		local pop = here.Pop
+		local host = mini and pop or hb
+		local headY = y
+		if mini then y = pill and 0 or 4 end
+		pop.Ground:SetShown(mini and not pill)
+		for _, e in ipairs(pop.psBorder or {}) do e:SetShown(mini and not pill) end
+		if not mini then pop:Hide() end
 		for _, r in ipairs(here.Rows) do
+			if r:GetParent() ~= host then r:SetParent(host) end
 			if r:IsShown() then
 				local closeW = r.Close:GetWidth()
 				local right = PAD - 4 + closeW + 4 + floor(r.Dist:GetStringWidth() + 1) + 8
@@ -117,7 +161,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					h = h + 4 + W.CHIP_H
 				end
 				r:ClearAllPoints()
-				r:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, -y)
+				r:SetPoint("TOPLEFT", host, "TOPLEFT", 0, -y)
 				r:SetSize(width, h)
 				GF.Pill(r, pill, false)
 				if pill or r.psPillHover then
@@ -126,6 +170,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				end
 				y = y + h + (pill and GF.PILL_GAP or 0)
 			end
+		end
+		if mini then
+			pop:SetSize(width, max(1, y + (pill and -GF.PILL_GAP or 4)))
+			if pop:IsShown() then placePop() end
+			y = headY
 		end
 		local h = max(GF.HERE_H, y + 3 + 3)
 		hb:SetSize(width, h)
@@ -181,7 +230,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local offs = Timed and GF.offs or {}
 		local nOff = #offs
 		local tight = compact()
-		local folded = GF.HereFolded()
+		local mini = GF.Minimal()
 		local here = GF.here
 		local body = here.Body
 		if not ((list and list[1]) or nOff > 0) then
@@ -218,7 +267,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Sub:SetShown(true)
 			if r.psChip then r.psChip:Hide() end
 			r.Dist:SetText("")
-			r:SetShown(not folded)
+			r:Show()
 		end
 		for i, v in ipairs(list) do
 			local r = GF.HereRow(nOff + i)
@@ -237,17 +286,18 @@ ns.UI.GuideFrame.Part(function(GF)
 				r.psChip:Hide()
 			end
 			r.Dist:SetText(v.yards and ns.FormatDistance(v.yards, GF.HERE_DIST) or "")
-			r:SetShown(not folded)
+			r:Show()
 		end
 		for i = nOff + #list + 1, #here.Rows do
 			here.Rows[i].psView, here.Rows[i].psOff = nil, nil
 			here.Rows[i]:Hide()
 		end
-		if folded then
-			here.Label:SetText((list[1] and L["While you're here (%d)"] or L["Timed quest (%d)"]):format(nOff + #list))
+		if mini then
+			here.psLabel = (list[1] and L["While you're here (%d)"] or L["Timed quest (%d)"]):format(nOff + #list)
 		else
-			here.Label:SetText(list[1] and L["While you're here"] or L["Timed quest"])
+			here.psLabel = list[1] and L["While you're here"] or L["Timed quest"]
 		end
+		here.Label:SetText(here.psLabel)
 		-- The panel slides in when it comes; rows coming and going inside it do not.
 		local fresh = here.psKey == nil
 		local wasShown = here:IsShown()
@@ -420,21 +470,56 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(here.Panel, GF.PaintHerePanel)
 		here.Label = T(hb, "small", "accent")
 		here.Label:SetText(L["While you're here"])
-		-- Super compact: a click on the heading folds the panel to it, or opens it again (GF.HereFolded).
+		-- Super compact: the heading is the panel's one line; the pointer on it opens the rows' list, a click
+		-- keeps it open (GF.HerePop).
 		local head = CreateFrame("Button", nil, hb)
 		head:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, 0)
 		head:SetPoint("TOPRIGHT", hb, "TOPRIGHT", 0, 0)
 		head:SetHeight(GF.HERE_H)
 		W.Hover(head, 0.7)
-		head:SetScript("OnClick", function() ns.Set("ui.hereFolded", not ns.Get("ui.hereFolded")) end)
-		head:SetScript("OnEnter", function(self)
-			W.Tooltip(self, tooltipAnchor(), here.Label:GetText() or "",
-				{ GF.HereFolded() and L["Click to show these lines."] or L["Click to fold these lines to the heading."] })
+		head:SetScript("OnClick", function()
+			local pop = here.Pop
+			GF.HerePop(not (pop:IsShown() and pop.psPinned), true)
+		end)
+		head:SetScript("OnEnter", function()
+			if not here.Pop:IsShown() then GF.HerePop(true) end
 			GF.HoverIn()
 		end)
-		head:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 		head:Hide()
 		here.Head = head
+		-- The list: over the window, not in its scrolling body, so it reaches past the window's edge.
+		local pop = CreateFrame("Frame", nil, F)
+		pop:SetFrameLevel(F:GetFrameLevel() + 30)
+		pop:SetClampedToScreen(true)
+		pop:EnableMouse(true)
+		pop.Ground = pop:CreateTexture(nil, "BACKGROUND")
+		pop.Ground:SetTexture(Theme.Media("white"))
+		pop.Ground:SetAllPoints(pop)
+		W.Painter(pop.Ground, function(t)
+			t:SetVertexColor(Theme.Color("panel"))
+			Theme.Border(pop, Theme.Color("border"))
+		end)
+		pop:SetScript("OnUpdate", function(self, elapsed)
+			if self.psPinned then return end
+			if self:IsMouseOver() or head:IsMouseOver() then
+				self.psAway = 0
+				return
+			end
+			self.psAway = (self.psAway or 0) + elapsed
+			if self.psAway >= GF.POP_GRACE then self:Hide() end
+		end)
+		pop:Hide()
+		-- The rows' mob and NPC click targets (UI.NameTargets) come and go with the list; a closed list is no
+		-- longer kept open.
+		local function targets() if GF.live and UI.NameTargets then UI.NameTargets.Refresh() end end
+		pop:SetScript("OnShow", targets)
+		pop:SetScript("OnHide", function(self)
+			self.psPinned = nil
+			targets()
+		end)
+		here.Pop = pop
+		-- Closed with the window too, so the window coming back brings no list with it.
+		here:SetScript("OnHide", function() pop:Hide() end)
 		here:Hide()
 	end
 	if GF.live then
