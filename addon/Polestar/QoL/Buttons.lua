@@ -1704,6 +1704,20 @@ local function addGoalNames(gv, rg, qdb)
 	-- them.
 	local npc = gv.npc or rg.npc
 	if npc then addName((N and N.Npc(npc)) or gv.npcName or rg.npcName, npc, rankedSource(rg, npc)) end
+	-- A skinning step's gathering area (Engine.AreaBeasts): the beasts of the area the arrow leads to, which
+	-- stand alone; the goal's sources are the item's (#5297: Heavy Leather's named Dire Maul's elites while
+	-- the step sent the player to Dustwallow Marsh).
+	local E = ns.Engine
+	local beasts = E and E.AreaBeasts and goalStep[goalCount] and E.AreaBeasts(goalStep[goalCount], goalIndex[goalCount])
+	if beasts then
+		local before = #goalNames[goalCount]
+		local Nd = ns.Nodes
+		for i = 1, #beasts do
+			local id = beasts[i]
+			addName((N and N.Npc(id)) or (Nd and Nd.KindName and Nd.KindName(-id)), id)
+		end
+		if #goalNames[goalCount] > before then return end
+	end
 	-- Spots holding other mobs than the point (`fromNpcsAt`: Centaur Bounty's
 	-- run through every centaur tribe's camps, #1616): the spot the arrow
 	-- takes names its own mobs, which stand alone; the point's and the item's
@@ -2068,6 +2082,22 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		else
 			addGoalNames(aimed, ra, qdb)
 			named = #goalNames[goalCount] > 0
+		end
+	end
+	-- The arrow on one of the step's own NPC goals (an accept, a hand-in, a
+	-- talk) while the step has mobs too: that NPC's row comes first, before
+	-- the mobs, as a clicked row's NPC does (#5511: Sentinel Tysha Moonblade
+	-- 2 yd away, the rows only the Ameth'Aran mobs after her). It does not
+	-- decide whether the step's other NPCs are named.
+	if npcs and not aimed then
+		local wp = E and E.GetWaypoint and E.GetWaypoint()
+		local g = type(wp) == "table" and wp.stepIndex == stepIndex and wp.goalIndex
+		local gv = g and g <= own and goals[g]
+		if gv and QoL.Open(gv) and NPC_VERBS[gv.t] then
+			local rg = raws and raws[g] or gv
+			newGoal(gv.t, stepIndex, g)
+			local N, id = ns.Names, gv.npc or rg.npc
+			addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
 		end
 	end
 	-- The step's own mobs. Only they (and the aimed row's) decide whether

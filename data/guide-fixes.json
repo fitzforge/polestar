@@ -8571,8 +8571,8 @@
 				"goal": "objective",
 				"objective": 1
 			},
-			"tip": "Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of Northfold Manor; the Enforcers stay in the cave there.",
-			"note": "Horde 30-40 audit (2026-11-09): the Boulderfist Ogres (2562) spawn at Arathi 31-38,40-50 and the Enforcers (2564) at 31-35,43-47, south of Northfold Manor (32,28), not south-east of it; the Enforcers are in the cave (the guide already marks them below ground).",
+			"tip": "Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there.",
+			"note": "Horde 30-40 audit (2026-11-09): the Boulderfist Ogres (2562) spawn at Arathi 31-38,40-50 and the Enforcers (2564) at 31-35,43-47, south of Northfold Manor (32,28), not south-east of it; the Enforcers are in the cave (the guide already marks them below ground). #5531: the camp is north of the road, not south: the road from Thoradin's Wall runs at about 52 across 31-37 (the walking maps' road layer, Arathi's own frame), below every ogre and enforcer spawn (39.5-50.3).",
 			"source": [
 				{
 					"kind": "pfquest",
@@ -24050,6 +24050,41 @@
 				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 74 people took 4451, none at an NPC's window" }
 			],
 			"pr": 4951
+		},
+		{
+			"id": "5142-gaeriyan-onquest",
+			"faction": "Alliance",
+			"at": { "quest": 3912, "goal": "turnin", "guide": "forever/alliance/50-60/03-winterspring" },
+			"when": "onquest 3912",
+			"note": "#5142: the Gaeriyan step (drink the Videre Elixir at Gadgetzan's graveyard, then hand in Meet at the Grave) showed for a player who opened this guide without the elixir and without Meet at the Grave: both come from the Feralas visit of the previous guide, so the step asked them to drink an elixir they never had. It now holds only a player on Meet at the Grave, as the Horde's Silithus guide does.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5142: the step asked a player without the elixir to use it" }
+			],
+			"issue": 5142
+		},
+		{
+			"id": "5231-larkorwi-mates-nests-alliance",
+			"faction": "Alliance",
+			"at": { "quest": 4291, "goal": "objective", "objective": 1, "guide": "forever/alliance/40-50/07-un-goro-crater" },
+			"tip": "The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for Linken. Any beast in the crater may drop A Mangled Journal: right-click it.",
+			"note": "#5231: The Scent of Lar'korwi's mates have no spawn of their own: one comes out when the player walks onto a ravasaur egg nest west of Torwa. The step said they prowl the jungle, and its arrow wandered between guessed spots.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5231: a player had to step on the eggs for the mate to come" },
+				{ "kind": "tdb", "ref": "the server data has no static spawn for the Lar'korwi Mate (9683): it is called up" }
+			],
+			"issue": 5231
+		},
+		{
+			"id": "5231-larkorwi-mates-nests-horde",
+			"faction": "Horde",
+			"at": { "quest": 4291, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"tip": "The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands.",
+			"note": "#5231: as the Alliance record: the mates come out of the egg nests west of Torwa when the player walks onto them.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5231: a player had to step on the eggs for the mate to come" },
+				{ "kind": "tdb", "ref": "the server data has no static spawn for the Lar'korwi Mate (9683): it is called up" }
+			],
+			"issue": 5231
 		},
 		{
 			"id": "3996-kromgrul-cave-mouth",
