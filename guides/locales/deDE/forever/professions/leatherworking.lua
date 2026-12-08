@@ -51,6 +51,8 @@ return {
 	-- Step 9: Get 25 Light Leather
 	-- {item:2318} Light Leather
 	["Get 25 {item:2318}"] = "Besorge 25 {item:2318}",
+	-- {spell:3756} Embossed Leather Gloves
+	["For 20 {spell:3756}; your 35 count too."] = "",
 
 	-- Step 10: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves
