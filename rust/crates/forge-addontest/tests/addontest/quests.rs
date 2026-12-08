@@ -1035,9 +1035,11 @@ emit({ Q.IsItemNeeded(4536), sq.hoverItem(4536), deleteText() })
 	// The apples' count is the data's: 4 in a build that has it (Forever's quest data), else the objective reads 1/1.
 	let quests: Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/forever/quests.json")).unwrap()).unwrap();
 	let n = quests["91736"]["objectives"][0]["count"].as_u64().unwrap_or(1).min(4);
+	// Its tooltip line reads the quest's level first (#4477), the data's, when the data has one.
+	let level = quests["91736"]["level"].as_u64().filter(|l| *l > 0).map(|l| format!("[{l}] ")).unwrap_or_default();
 	assert_eq!(
 		out[0],
-		json!([true, ["?", format!("Applejack Still{mark}:"), format!("  {n}/{n} (not accepted)")], "Do you want to destroy Shiny Red Apple?//Needed for: “Applejack Still”"]),
+		json!([true, ["?", format!("{level}Applejack Still{mark}:"), format!("  {n}/{n} (not accepted)")], "Do you want to destroy Shiny Red Apple?//Needed for: “Applejack Still”"]),
 		"bought at the Stonefield Farm: the still ahead needs them"
 	);
 	assert_eq!(out[1], json!([true]), "at the still");
