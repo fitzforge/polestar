@@ -9,9 +9,7 @@
 -- gradient and the haze) with the Polestar emblem centred in its soft accent
 -- glow and the star's bright centre (emblem-hot, as on the hub), then the
 -- heading in the hero font, the guide's name and levels in the accent:
--- "You've completed Durotar (1–12)", or "You've reached the end of Durotar
--- (1–12)" over "3 steps were left undone." when the route still has open
--- steps. The body shows the next guide's zone painting (UI.ZoneArt, framed on
+-- "You've completed Durotar (1–12)". The body shows the next guide's zone painting (UI.ZoneArt, framed on
 -- where it starts, as the guide menu's details) with "Next: The Barrens
 -- (12–16)" on it, and under it where the character stands against that
 -- guide's levels (GE.Standing, #4836): "Level 11.4: right on time" from a
@@ -28,19 +26,15 @@
 -- six at most, and "Keep or abandon them", which opens their list with an
 -- Abandon button each (UI.ShowQuestRoom "offroute"); nothing is abandoned
 -- without the game's own confirmation.
--- The footer holds Close (a finished guide) or Back to step 13 (the guide
--- stays) and, with a next guide, Start The Barrens on its right, the main
--- action (Engine.StartNext, #4836): the window is the one in front of the
--- player at the end. The guide window offers it too, for a player who closed
--- this one: its complete page, or its banner while steps are open
--- (GuideFrame's GF.EndOffer). A route choice or the route's end keeps the
--- one button.
--- The last step done before the rest (GUIDE_STEPS_LEFT, #3517) is no end
--- yet: the same window says "2 steps left in Durotar (1–12)" and what follows
--- once they are done or skipped (the next guide, a route choice, or the
--- guide's end), with Back to step 13 (the guide's tab at its live step), no
--- next guide shown and no quest lists; it closes once the live step moves
--- on. The end itself comes later as above.
+-- The footer holds Close and, with a next guide, Start The Barrens on its
+-- right, the main action (Engine.StartNext, #4836): the window is the one in
+-- front of the player at the end. The guide window offers it too, for a
+-- player who closed this one: its complete page. A route choice or the
+-- route's end keeps the one button.
+-- It opens for the guide in the tab the player is in: a guide that ends in
+-- another tab (worked on in the background, the player in Free mode or
+-- another guide) waits until the player switches to that tab, for the
+-- session (its complete page says it either way).
 -- The header ✕ and Esc close it like Close (or Back to step 13). It fades in with a
 -- small rise (Theme/Anim.lua; only the fade under ui.reduceMotion), plays
 -- the quest-complete chime for an end when the game's sound is on, can be
@@ -49,8 +43,7 @@
 -- Colours are Theme tokens only (the name's shadow in shade), repainted on a
 -- scheme change. Built on first use; nothing runs while it is hidden.
 --
---   UI.GuideEnd.Show(info) -> shown        info: GUIDE_END's or
---                                          GUIDE_STEPS_LEFT's (Engine)
+--   UI.GuideEnd.Show(info) -> shown        info: GUIDE_END's (Engine)
 --   UI.GuideEnd.Hide(), .Start(), .Later(), .IsShown(), .frame
 
 local ADDON, ns = ...
@@ -77,6 +70,7 @@ local CARRIED_SHOWN = 6 -- carried quests listed; the rest as "+N more"
 local F -- the window
 local shown -- the model on screen
 local waiting -- an end to show once combat ends or the player is logged in
+local later = {} -- guideId -> GUIDE_END's info: an end in a tab the player is not in, shown when they switch to it
 
 local function Engine() return ns.Engine end
 
@@ -132,25 +126,7 @@ function GE.Model(info)
 	local G, E = ns.Guides, Engine()
 	local g = info and info.guideId and G and G.Get(info.guideId)
 	if not g then return nil end
-	local m = { id = g.id, label = UI.GuideLabel(g), undone = info.undone or 0, live = info.live }
-	if info.left then
-		-- Its tab closed, or its live step moved on while a fight held the
-		-- window back (the count is stale, as in liveMoved): nothing to say.
-		local tab
-		for i, t in ipairs(E and E.GetTabs and E.GetTabs() or {}) do
-			if t.guideId == g.id then tab = i end
-		end
-		if not tab then return nil end
-		local cur = E.GetGuide and E.GetGuide()
-		if cur and cur.id == g.id and E.GetLiveStep and E.GetLiveStep() ~= info.live then return nil end
-		m.left = info.left
-		-- What follows once they are done, as the end says it.
-		local choice = info.choose and E.GetRouteChoice and E.GetRouteChoice(g.id)
-		m.choose = choice and #choice.options >= 2 or nil
-		m.next = not m.choose and info.next and G.Get(info.next) or nil
-		return m
-	end
-	m.complete = m.live == nil or m.undone == 0
+	local m = { id = g.id, label = UI.GuideLabel(g) }
 	local choice = info.choose and E and E.GetRouteChoice and E.GetRouteChoice(g.id)
 	if choice and #choice.options >= 2 then
 		m.choose = true
@@ -180,21 +156,10 @@ local function paintTitle(fs)
 	local m = shown
 	if not m then return end
 	local name = "|c" .. Theme.Hex("accent") .. m.label .. "|r"
-	local pattern, count
-	if m.left then
-		count = m.left ~= 1 and m.left or nil
-		pattern = count and L["%d steps left in %s"] or L["1 step left in %s"]
-	else
-		pattern = m.complete and L["You've completed %s"] or L["You've reached the end of %s"]
-	end
-	-- The count, then the guide (a translation may number them: %2$s, %1$d).
-	local function fill(p)
-		if count then return format(p, count, name) end
-		return format(p, name)
-	end
-	fs:SetText(fill(pattern))
+	local pattern = L["You've completed %s"]
+	fs:SetText(format(pattern, name))
 	if fs.GetNumLines and fs:GetNumLines() > 1 and pattern:find(" %%s$") then
-		fs:SetText(fill((pattern:gsub(" %%s$", "\n%%s"))))
+		fs:SetText(format((pattern:gsub(" %%s$", "\n%%s")), name))
 	end
 end
 
@@ -245,10 +210,6 @@ local function build()
 	F.Title:SetSpacing(2)
 	F.Title:SetPoint("TOP", F.Emblem, "BOTTOM", 0, -16)
 	W.Painter(F.Title, paintTitle)
-	F.Undone = W.Text(head, "note", "textDim")
-	F.Undone:SetWidth(WIDTH - PAD * 2)
-	F.Undone:SetJustifyH("CENTER")
-	F.Undone:SetPoint("TOP", F.Title, "BOTTOM", 0, -8)
 	F.Close = W.IconButton(head, "close", 28, L["Close"], function() GE.Later() end, 14)
 	F.Close:SetPoint("TOPRIGHT", head, "TOPRIGHT", -12, -12)
 	W.FrameClose(F, F.Close)
@@ -319,7 +280,7 @@ local function build()
 	F.OffLink.psTip = L["Each with its Abandon button, which asks in the game's own window first."]
 
 	-- Footer: Start <next guide> on the right when there is one (laid out in
-	-- layout), Close or Back to step N beside it.
+	-- layout), Close beside it.
 	local foot = CreateFrame("Frame", nil, F)
 	foot:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 1, 1)
 	foot:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", -1, 1)
@@ -356,42 +317,20 @@ local function build()
 	GE.frame = F
 end
 
--- The live step as the player counts that guide's steps (#942).
-local function liveNumber(m)
-	local E, g = ns.Engine, ns.Guides.Get(m.id)
-	return E and E.StepNumberOf and g and (E.StepNumberOf(g, m.live)) or m.live
-end
-
 local function layout(m)
 	local emblem, footH = Theme.House("endEmblem") or EMBLEM, Theme.House("dialogFoot") or FOOT_H
 	F.Emblem:SetSize(emblem, emblem)
 	F.Glow:SetSize(emblem * 3, emblem * 3)
 	F.Footer:SetHeight(footH)
 	paintTitle(F.Title)
-	if m.complete or m.left then
-		F.Undone:Hide()
-	else
-		F.Undone:SetText(m.undone == 1 and L["1 step was left undone."] or format(L["%d steps were left undone."], m.undone))
-		F.Undone:Show()
-	end
 	local headH = EMBLEM_Y + emblem + 16 + F.Title:GetStringHeight()
-	if F.Undone:IsShown() then headH = headH + 8 + F.Undone:GetStringHeight() end
 	headH = floor(headH + HEAD_BOTTOM + 0.5)
 	F.Header:SetHeight(headH)
 	F.Band:SetTexCoord(Theme.BandCoords(WIDTH - 2, headH))
 
 	local y = headH + PAD
 	F.Standing:Hide()
-	if m.left then
-		F.Art:Hide()
-		F.Text:SetText(m.choose and L["Do or skip what's left, and you choose where to go next."]
-			or m.next and L["Do or skip what's left, and the next guide follows."]
-			or L["Do or skip what's left, and the guide ends."])
-		F.Text:ClearAllPoints()
-		F.Text:SetPoint("TOP", F, "TOP", 0, -y)
-		F.Text:Show()
-		y = y + F.Text:GetStringHeight()
-	elseif m.next then
+	if m.next then
 		local fx, fy
 		local E = Engine()
 		if E and E.GuideFocus then fx, fy = E.GuideFocus(m.next.id) end
@@ -476,14 +415,10 @@ local function layout(m)
 		F.OffLink:Hide()
 	end
 
-	if m.complete then
-		W.SetButtonText(F.Later, L["Close"])
-	else
-		W.SetButtonText(F.Later, format(L["Back to step %d"], liveNumber(m)))
-	end
-	-- The next guide's button, the main action, with the other beside it.
+	W.SetButtonText(F.Later, L["Close"])
+	-- The next guide's button, the main action, with Close beside it.
 	F.Later:ClearAllPoints()
-	if m.next and not m.left then
+	if m.next then
 		W.SetButtonText(F.Go, format(L["Start %s"], m.next.title or m.next.id))
 		F.Go:Show()
 		F.Later:SetPoint("RIGHT", F.Go, "LEFT", -8, 0)
@@ -495,9 +430,21 @@ local function layout(m)
 	if W.LayoutRim then W.LayoutRim(F) end
 end
 
+-- Whether guide `id` is the one in the tab the player is in.
+local function inFront(id)
+	local E = Engine()
+	local g = E and E.GetGuide and E.GetGuide()
+	return g ~= nil and g.id == id
+end
+
 -- Show the end of a guide (GUIDE_END's info). -> true when the window
--- opened (or will, after combat).
+-- opened (or will, after combat, or once the player is in its tab).
 function GE.Show(info)
+	if info and info.guideId and not inFront(info.guideId) then
+		later[info.guideId] = info
+		return true
+	end
+	if info and info.guideId then later[info.guideId] = nil end
 	local m = GE.Model(info)
 	if not m then
 		-- One held back that has nothing to say any more.
@@ -510,8 +457,7 @@ function GE.Show(info)
 	end
 	waiting = nil
 	if not F then build() end
-	-- The chime for an end, also when it follows the steps-left window.
-	local chime = not m.left and not (F:IsShown() and shown and not shown.left)
+	local chime = not (F:IsShown() and shown)
 	shown = m
 	layout(m)
 	if chime then
@@ -539,50 +485,30 @@ end
 -- window shown.
 function GE.Start()
 	local m, E = shown, Engine()
-	if not (m and m.next and not m.left) then return end
+	if not (m and m.next) then return end
 	GE.Hide()
 	if E and E.StartNext then E.StartNext(m.id) end
 	ns.Set("ui.shown", true)
 end
 
--- The other button (and ✕, Esc): the guide stays; with steps left open the
--- guide window goes back to the live step.
+-- Close (and ✕, Esc): the guide stays, finished.
 function GE.Later()
-	local m, E = shown, Engine()
 	GE.Hide()
-	-- Steps left: that guide's tab, at its live step.
-	if m and m.left and E then
-		for i, t in ipairs(E.GetTabs and E.GetTabs() or {}) do
-			if t.guideId == m.id then
-				if E.SelectTab then E.SelectTab(i) end
-				local live = E.GetLiveStep and E.GetLiveStep()
-				if live and E.GetStepIndex and E.GetStepIndex() ~= live and E.Goto then E.Goto(live) end
-				return
-			end
-		end
-		return
-	end
-	if not (m and m.live and E) then return end
-	local g = E.GetGuide and E.GetGuide()
-	if g and g.id == m.id and E.GetStepIndex and E.GetStepIndex() ~= m.live and E.Goto then E.Goto(m.live) end
 end
 
 ns.On("GUIDE_END", function(_, info) GE.Show(info) end)
-ns.On("GUIDE_STEPS_LEFT", function(_, info) GE.Show(info) end)
 
--- Steps left: the live step moved on (one of them done or skipped), so the
--- count is stale; the window has said its piece.
-local function liveMoved()
-	local E = Engine()
-	if not (shown and shown.left and F and F:IsShown() and E and E.GetGuide and E.GetLiveStep) then return end
-	local g = E.GetGuide()
-	if g and g.id == shown.id and E.GetLiveStep() ~= shown.live then GE.Hide() end
-end
-ns.On("STEP_CHANGED", liveMoved)
-ns.On("STEP_UPDATED", liveMoved)
-
--- The next guide was loaded some other way: nothing left to ask.
-ns.On("GUIDE_CHANGED", function()
+-- The next guide was loaded some other way: nothing left to ask. A tab
+-- switched to whose guide ended while the player was elsewhere: its end now.
+ns.On("GUIDE_CHANGED", function(id)
+	local held = id and later[id]
+	if held then
+		later[id] = nil
+		-- Unless its end went meanwhile (a reset, its last quest abandoned).
+		local E = Engine()
+		if E and E.GuideEnded and E.GuideEnded(id) then GE.Show(held) end
+		return
+	end
 	local E = Engine()
 	if shown and F and F:IsShown() and E and E.GetTabs then
 		for _, t in ipairs(E.GetTabs() or {}) do

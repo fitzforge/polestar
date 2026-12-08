@@ -5588,6 +5588,14 @@
 		],
 		"note": "Sabella No-Eyes is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
 	},
+	"222408": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06): nobody met the Shadowtooth Emissary (npc 222408), though its one point is at the Emerald Sanctuary in Felwood (51.4,82.0), a stop every Felwood guide makes" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template, creature or npc_vendor row for 222408" }
+		],
+		"note": "The Shadowtooth Emissary is not in Forever: only QuestieDB places this vendor, at the Emerald Sanctuary in Felwood, and \"sell before heading out\" sent a Horde player to an empty spot there (#5418). No place and no vendor role, so nothing sends players to it."
+	},
 	"10856": {
 		"set": { "faction": "H" },
 		"source": [
