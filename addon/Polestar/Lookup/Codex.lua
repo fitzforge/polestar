@@ -448,6 +448,10 @@ local function decodeQuest(group, id, s)
 		elseif lead == "v" then
 			-- One of a set its giver offers one at a time (#3601: Pix's weekly In Demand quests): v<set name>.
 			rec.rotation = unesc(sub(f, 2))
+		elseif lead == "E" then
+			-- The item that calls its ender up wherever it is used (#5239:
+			-- Talvash's Phial of Scrying, whose bowl takes Find the Gems): E<item>.
+			rec.endItem = tonumber(sub(f, 2))
 		elseif f == "n" then
 			-- No recording has shown it on Forever yet (the Nightmare Incursion missions).
 			rec.unseen = true

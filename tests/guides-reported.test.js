@@ -20759,6 +20759,24 @@ for (const { guide, quest, faction, complete } of OOX_STEPS) {
 	});
 }
 
+// #5142 (Dee, Winterspring, Felwood, Tanaris & Un'Goro): the Gaeriyan step had the player drink the Videre Elixir
+// at Gadgetzan's graveyard though the elixir and Meet at the Grave come from the previous guide's Feralas visit; a
+// player who opened this guide without them was sent to drink an elixir they never had. Every step that turns in
+// Meet at the Grave holds only a player on it, as the Horde's Silithus guide does.
+test('Meet at the Grave: the Videre Elixir step holds only a player on the quest (#5142)', { skip }, () => {
+	const found = [];
+	for (const guide of allGuides()) {
+		const text = fs.readFileSync(path.join(OFFICIAL_DIR, guide), 'utf8');
+		if (!/^\s+turnin 3912\b/m.test(text)) continue;
+		for (const { step, goal } of goals(guide)) {
+			if (goal.t !== 'turnin' || goal.quest !== 3912) continue;
+			found.push(guide);
+			assert.ok(holdsQuest(step, 3912), `${guide}: "${step.title}" waits for Meet at the Grave in the log`);
+		}
+	}
+	assert.ok(found.length >= 2, `both factions' Gaeriyan steps are checked (${found.join(', ')})`);
+});
+
 // The free first mount (Blizzard support, December 2026: buy Riding, then take the mount vendor's quest). Each race's
 // riding trainer gives Learning to Ride, handed in at the race's mount vendor beside the trainer, who then gives the
 // mount quest: talk to each mount on show, pick one as the reward. Players' recordings to 2026-11-19: 140 people took

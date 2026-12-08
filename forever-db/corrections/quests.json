@@ -1659,7 +1659,8 @@
 				"object": [
 					112877
 				]
-			}
+			},
+			"endItem": 7667
 		},
 		"source": [
 			{
@@ -1669,9 +1670,17 @@
 			{
 				"kind": "cmangos",
 				"ref": "classic-db: end"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-12-06: hand-ins at Talvash's Scrying Bowl at eight different places by eight people (Ironforge in five spots, the Badlands twice, Un'Goro Crater), six of them a few seconds after a cast of 9489, Talvash's Phial of Scrying's spell (#5239)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5239"
 			}
 		],
-		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl in Ironforge; Talvash del Kissel beside it was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612)."
+		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl; Talvash del Kissel beside it in Ironforge was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612). The bowl is called up wherever Talvash's Phial of Scrying (7667) is used, so the hand-in guide sent players to Ironforge for nothing (#5239): `endItem`."
 	},
 	"2358": {
 		"remove": true,
