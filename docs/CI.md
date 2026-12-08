@@ -220,11 +220,15 @@ Between the 0.4.4 and 0.4.5 freezes the core at login's budget went from
 16,728 on the runner, over nothing but its own budget, after the PRs merged
 that day used up its last room. The 0.4.5 freeze sets it anew. Fitz's OK,
 7 Dec: #5104 Group Finder settings page beside the ground trail: the
-settings' addon loaded went from 2,815 to 2,847 KiB (+32), its peak from
-6,059 to 6,155 (+96) and the session's two rounds from 78,000 to 79,100
-(+1,100); the runner read 2,838, 6,148 and 79,096 with both pages. The
-finder itself is off by default; the Group Finder page's build on its first
-visit is the trim for later.
+settings' addon loaded went from 2,815 to 2,847 KiB (+32) and the session's
+two rounds from 78,000 to 79,100 (+1,100); the runner read 2,838 and 79,096
+with both pages. The finder itself is off by default; the Group Finder
+page's build on its first visit is the trim for later. The settings' peak
+went from 6,059 to 6,185 KiB in one raise for three PRs (Fitz's OK, 8 Dec):
+#5104's Group Finder page (+96), #5499's While you're here switch and
+#5552's Sounds section (+11), with a small margin. The runner read 6,157
+with #5104 and #5499. Any of them landing in any order stays within it;
+more than 6,185 together is a question for a review, not another raise.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,
