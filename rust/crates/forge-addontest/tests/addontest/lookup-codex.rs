@@ -709,3 +709,40 @@ fn geekmandem_s_report_from_stonetalon_peak_gnomeregan_s_pick_up_guide_takes_nei
 		assert!(accepts.contains(&kept), "{kept} is still picked up: {}", js_string(&gnomer["accepts"]));
 	}
 }
+
+// #4752 (Rek, Krol'dok Stronghold's pick-up guide): Rise Up!'s "Talk to Ogre Miner" goal stood at the miners' Codex
+// place, the middle of their spawns (26.6,34.3) with no height. It lies in the rock between the mine's tunnels, so
+// the walk went over the hill above (240 to 250) instead of in through the mouth. The place now stands on the
+// nearest miner (26.97,34.68), with that miner's height on the mine's floor.
+#[test]
+fn rek_s_report_krol_dok_s_ogre_miners_goal_stands_on_the_mine_s_floor_4752() {
+	if skip() {
+		return;
+	}
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: before("\"Scourge\"", "\"PRIEST\"", "\"Horde\"", 44, &[2548.0, 27.6, 36.84]),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local D, E = Polestar.Dungeons, Polestar.Engine
+D.Load()
+D.PickUp("kroldok-stronghold")
+stub.advance(0.25)
+local goal = false
+for _, s in ipairs(E.GetGuide().steps) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 95432 and g.t ~= "accept" and g.t ~= "turnin" and g.map == 2548 then goal = { x = g.x, y = g.y, z = g.z or "none" } end
+	end
+end
+emit({ goal = goal })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let goal = &out["goal"];
+	let z = goal["z"].as_f64().unwrap_or_else(|| panic!("the miners' goal has a height: {out}"));
+	assert!((179.0..=182.0).contains(&z), "the mine's floor, not the hill's: {out}");
+	let (x, y) = (goal["x"].as_f64().unwrap_or(0.0), goal["y"].as_f64().unwrap_or(0.0));
+	assert!((x - 26.97).abs() < 0.001 && (y - 34.68).abs() < 0.001, "on the nearest miner: {out}");
+}
