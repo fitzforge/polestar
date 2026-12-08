@@ -58,7 +58,12 @@ local function junkAt(bag, slot)
 	if info.quality ~= Client.QUALITY_POOR and not Marks.Junk(id) then return nil end
 	-- A grey item a guide ahead uses is kept; one the player marked as junk goes.
 	local E = ns.Engine
-	if not Marks.Junk(id) and E and E.ItemGuides and E.ItemGuides(id) then return nil end
+	-- Only a step or a guide next on the route keeps it, not every guide the tooltip lists.
+	if not Marks.Junk(id) and E and E.ItemGuides then
+		for _, e in ipairs(E.ItemGuides(id) or {}) do
+			if e.step or e.near then return nil end
+		end
+	end
 	local price = Client.SlotSellPrice(bag, slot, id, info.stackCount or 1)
 	if not price or price <= 0 then return nil end
 	return id, info.stackCount or 1, price

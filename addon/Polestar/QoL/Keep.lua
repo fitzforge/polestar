@@ -119,7 +119,7 @@ function QoL.KeptLines(itemID)
 	local counts = QoL.MaterialCounts(itemID)
 	local running = counts and E.GetGuide and E.GetGuide()
 	-- A range needs it before the live step (no Kept step): the running guide still heads the list.
-	if running and not (list and list[1].guide == running) then
+	if running and not (list and list[1] and list[1].guide == running) then
 		list = list or {}
 		table.insert(list, 1, { guide = running })
 	end
@@ -148,6 +148,12 @@ function QoL.KeptLines(itemID)
 				lines[#lines + 1] = { "  " .. format(L["%s / %s for %s"], ns.Thousands(c[1]), ns.Thousands(c[2]), c[3]), r, gr, b }
 			end
 		end
+	end
+	if (list.more or 0) > 0 then
+		lines[#lines + 1] = { "+" .. list.more, color("textDim", 0.8, 0.8, 0.8) }
+	end
+	if list.scanning then
+		lines[#lines + 1] = { L["Searching all guides..."], color("textDim", 0.8, 0.8, 0.8) }
 	end
 	local header
 	if atMerchant then

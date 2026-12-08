@@ -1,6 +1,6 @@
 'use strict';
 // Engine.ItemGuides: the guides whose steps use an item, the active one with its step, then the
-// guides ahead along `next` (at most three, stopping at a repeat), steps for this character only.
+// guides ahead along `next`, then any other guide, steps for this character only.
 // Real Core manifest, stub world; the QoL side: tests/qol-kept-line.test.js.
 
 const { test } = require('node:test');
@@ -43,6 +43,8 @@ E = Polestar.Engine
 stub.login()
 E.SetGuide("test/a")
 stub.advance(0.6)
+E.ItemGuides(900) -- starts the scan of every guide
+stub.advance(2)
 local function ids(list)
 	if not list then return false end
 	local t = {}
