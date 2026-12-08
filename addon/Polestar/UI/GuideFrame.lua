@@ -3503,13 +3503,18 @@ GF.Part(function(GF)
 			return nil
 		end
 		fold.grow = nil
+		-- Super compact: the goals in front of the player now and nothing else: no "Then:" lines for the
+		-- persons after, no line for those before, no "✓ N done", no grind hints or left-out lines.
+		local mini = minimal()
 		if wholeStep() or not focus then
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
 			for _, goal in ipairs(cardGoals(view, groups, focus)) do
-				local led = leadGrind(goal)
-				addRow(goal, rowWho(goal, groups, focus), focus ~= nil and goal.group ~= focus)
-				addGrind(goal, led)
+				if not (mini and (goal.status == "done" or (focus and goal.group ~= focus))) then
+					local led = not mini and leadGrind(goal)
+					addRow(goal, rowWho(goal, groups, focus), focus ~= nil and goal.group ~= focus)
+					if not mini then addGrind(goal, led) end
+				end
 			end
 		else
 			-- The focus person's other groups on the same visit (Thundris
@@ -3580,7 +3585,7 @@ GF.Part(function(GF)
 				for _, goal in ipairs(e.list) do into[#into + 1] = goal end
 				e.list = into
 			end
-			if #before > 0 then
+			if #before > 0 and not mini then
 				addLine("before", "check", "success", table.concat(names, ", "), before, L["Done"], model.open.before)
 				if model.open.before then
 					for _, goal in ipairs(before) do addRow(goal, rowWho(goal, groups, focus), true) end
@@ -3623,7 +3628,7 @@ GF.Part(function(GF)
 				if fold.list[i].seen ~= fold.serial then fold.drop(fold.list[i]) end
 			end
 			local done = #doneList
-			if (done > 0 or first) and not inPlace then
+			if (done > 0 or first) and not inPlace and not mini then
 				local l = addLine("done", "check", "success", string.format(L["%d done"], max(done, 1)), doneList, L["Done"], model.doneOpen)
 				for i = 1, fold.n do fold.list[i].grow = nil end
 				if done == 0 then
@@ -3643,19 +3648,19 @@ GF.Part(function(GF)
 			for i, goal in ipairs(list) do
 				local k = kept[i]
 				if k == true then
-					local led = leadGrind(goal)
+					local led = not mini and leadGrind(goal)
 					addRow(goal, nil, false)
-					addGrind(goal, led)
-				elseif k then
+					if not mini then addGrind(goal, led) end
+				elseif k and not mini then
 					addRow(goal, nil, false, k)
-				elseif model.doneOpen or inPlace then
+				elseif (model.doneOpen and not mini) or inPlace then
 					addRow(goal, nil, false)
 				end
 			end
 			-- Every person after the focus: one line, their goals in place once
 			-- opened. Past CARD.ahead lines the rest share one "+ N more people"
 			-- line, which opens them in place.
-			local shown = #later > CARD.ahead + 1 and CARD.ahead or #later
+			local shown = mini and 0 or (#later > CARD.ahead + 1 and CARD.ahead or #later)
 			-- One or two goals left: the line names them ("Accept Bitter Rivals",
 			-- the quest in its colour, a "Go to" only when nothing else is open);
 			-- three or more: counts. The line wraps to two lines, then ends in "…".
@@ -3699,7 +3704,7 @@ GF.Part(function(GF)
 				end
 			end
 			for i = 1, shown do groupLine(later[i]) end
-			if shown < #later then
+			if shown < #later and not mini then
 				local rest = {}
 				for i = shown + 1, #later do
 					for _, goal in ipairs(later[i].list) do rest[#rest + 1] = goal end
@@ -3719,7 +3724,7 @@ GF.Part(function(GF)
 		-- first opens a guide to it (UI.LeftOutGuide) or offers to undo its skip
 		-- (#4505). "Turn off Skip grey quests" brings back the low ones.
 		local outList = GF.live and GF.On("leftOut") and E.LeftOutHere and E.LeftOutHere(view.index) or nil
-		if outList and #outList > 0 then
+		if outList and #outList > 0 and not mini then
 			local open = model.open.leftOut
 			local l = addLine("leftOut", "skip", "textMuted", string.format(L["%d left out here"], #outList), nil, L["Left out here"], open)
 			l.psOut = outList
@@ -3748,7 +3753,7 @@ GF.Part(function(GF)
 		-- line that opens them with an Abandon button each (UI.ShowQuestRoom
 		-- "offroute"). Worked out when the step changes, not on every refill.
 		-- Off with the quest log notices (guideWindow.questLogNotices, #4112).
-		if GF.live and GF.On("leftOut") and GF.On("questLogNotices") then
+		if GF.live and GF.On("leftOut") and GF.On("questLogNotices") and not mini then
 			if not sameFocus or model.offRoute == nil then
 				local P = ns.RoutePlan
 				model.offRoute = P and P.OffRoute and P.OffRoute() or false

@@ -112,3 +112,50 @@ emit({ state = GF.State(), onGoals = onRel ~= F, inCorner = rel == F, banner = P
 		'no guide: the gear in the corner, the closed tab banner with its close button');
 	assert.ok(out.bannerY <= -30, `the banner starts under the gear's row (${out.bannerY})`);
 });
+
+// Two people in one step: the full window reads the second on a "Then:" line;
+// super compact shows the first person's goal alone.
+test('super compact shows only the goals in front of you, no Then lines', () => {
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
+w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.setLevel(5)
+w.setZone("Elwynn Forest", "")
+w.moveTo(1429, 47.6, 70.0)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/then", pack = "test", title = "Then", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Northshire", goals = {
+		{ t = "accept", quest = 783, title = "A Threat Within", npc = 823, npcName = "Deputy Willem", map = 1429, x = 48, y = 42 },
+		{ t = "accept", quest = 5261, title = "Eagan Peltskinner", npc = 196, npcName = "Eagan Peltskinner", map = 1429, x = 48, y = 40 },
+	} },
+	{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 60, y = 60 } } },
+} })
+Polestar.CharState().welcomeSeen = 1
+stub.login()
+Polestar.Engine.SetGuide("test/then")
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.6)
+Polestar.Set("ui.shown", true)
+local GF, P = Polestar.UI.GuideFrame, Polestar.UI.GuideFrame.parts
+local function texts()
+	local seen = {}
+	local function walk(f)
+		if not f:IsShown() then return end
+		for _, r in ipairs({ f:GetRegions() }) do
+			if r.GetText and r:IsShown() and r:GetText() and r:GetText() ~= "" then seen[#seen + 1] = r:GetText() end
+		end
+		for _, c in ipairs({ f:GetChildren() }) do walk(c) end
+	end
+	walk(P.card)
+	return table.concat(seen, "\\n")
+end
+GF.Render(); GF.Layout(); stub.advance(1)
+local out = { full = texts() }
+Polestar.Set("ui.minimal", true)
+stub.advance(1)
+out.mini = texts()
+emit(out)` }).emitted;
+	assert.match(out.full, /Then:/, 'the full window names the next person on a Then line');
+	assert.match(out.mini, /A Threat Within/, 'super compact keeps the goal in front of you');
+	assert.doesNotMatch(out.mini, /Then:|Eagan Peltskinner/, 'and leaves the next person out');
+});
