@@ -523,6 +523,22 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("repeatable").truthy() {
 		parts.push("y".into());
 	}
+	// The instance whose first visit opens its offer (merge.rs `public_enter_first`, #5278: A Reliquary of Purity after a
+	// Dire Maul visit): V<instance map id>. Upper case: an older reader skips it (no objective kind is upper case).
+	if rec.get("enterFirst").num() > 0.0 {
+		parts.push(format!("V{}", num(&rec.get("enterFirst"))?));
+	}
+	// What it needs in the bags that it does not give (merge.rs `public_bring`, #5218: Fire Plume Forged's 2 Thorium
+	// Bars): B<item>,<count>,<item>,<count>... Upper case, as above.
+	let bring = rec.get("bring").items();
+	if !bring.is_empty() {
+		let mut v = Vec::new();
+		for b in bring.iter() {
+			v.push(num(&b.get("item"))?);
+			v.push(num(&b.get("count"))?);
+		}
+		parts.push(format!("B{}", v.join(",")));
+	}
 	// What kind of quest it is (questlog.rs): K<code>, none for solo. Upper case, as every field below: an older reader
 	// skips them (no objective kind is upper case).
 	if let Some(code) = rec.get("kind").as_str().and_then(kind_code) {

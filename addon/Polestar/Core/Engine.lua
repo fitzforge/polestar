@@ -6169,6 +6169,12 @@ function Own.goalDoneLive(s, g, goal)
 		if back == "in" then return true end
 		if back == "back" and not Own.ticked(s, g) then return false end
 	end
+	-- A dungeon pick-up guide's first visit (`visit`: a giver offers a quest only after one, #5278): done once the
+	-- character has been inside, never by reaching the door, or by the player's tick.
+	if goal.visit then
+		local D = ns.Dungeons
+		return (D and D.Entered and D.Entered(goal.visit)) or Own.ticked(s, g) or false
+	end
 	if t ~= "accept" and checked(s, g) then return true end
 	if Own.freshGoal(goal) then return false end
 	local now = Own.passedNow[guide.id]
@@ -6220,6 +6226,10 @@ function Own.goalDoneLive(s, g, goal)
 		end
 		if Own.starterTaken(s, g, goal) then return true end
 		if Own.usedLaterDone(s, g, goal) or Own.usedQuestDone(s, g, goal) then return true end
+		-- What a quest needs in the bags that it does not give (`bringFor`, Lookup: Fire Plume Forged's Thorium
+		-- Bars, #5218): done once that quest no longer needs it (ready to hand in, or handed in).
+		local bq = goal.bringFor
+		if bq and (questDone(bq) or (C.IsOnQuest(bq) and C.IsQuestReadyForTurnIn(bq))) then return true end
 		for _, q in ipairs(Own.handInsOf(s, g, goal) or NONE) do
 			if questDone(q) then return true end
 		end
@@ -7414,8 +7424,11 @@ end
 -- (#1768: the walk up to Thunder Bluff opened again on landing in Camp
 -- Taurajo, and the flight to Camp Taurajo again back in Thunder Bluff). Its
 -- accepts waiting for a level are noted (Own.noteWaits). True when a step's
--- `when` was stored as skipped (Own.latchWhen).
-local function latchPassed(from, to)
+-- `when` was stored as skipped (Own.latchWhen). A regathered collect
+-- (Own.regathered) is not stored here: the route's pass is checked again a
+-- second later (Own.recheckLater), and the view's follow (`look`) never
+-- stores one.
+local function latchPassed(from, to, look)
 	local steps = guide.steps
 	local stored = false
 	for s = from, to do
@@ -7427,12 +7440,91 @@ local function latchPassed(from, to)
 			for g, goal in ipairs(step.goals) do
 				if latchable(goal) and goalApplies(goal) and not checked(s, g)
 					and (Own.ownDone(s, g, goal) or (flown and (goal.t == "goto" or goal.t == "fly"))) then
-					manualFor(guide.id, true)[s .. ":" .. g] = true
+					if not Own.regathered(s, goal) then
+						manualFor(guide.id, true)[s .. ":" .. g] = true
+					elseif not look then
+						Own.recheckLater(s, g)
+					end
 				end
 			end
 		end
 	end
 	return stored
+end
+
+-- Whether bag-count collect `goal` of step s gathers an item an earlier step
+-- of the guide gathers too (an untied collect of the same item): a second
+-- batch, after something between used the first up (Shen'dralas' four
+-- Coalesced Mana Crystals for each pylon, the repair spending them; a
+-- profession guide's herbs for its next recipes). The items in the bags
+-- belong to the earlier step until they are spent, so its bag count is
+-- stored only by the live route: on its live step, or a second after the
+-- route moved past it with the bags still holding enough (Own.recheckLater:
+-- the repair's quest credit can come before the bag update that takes the
+-- crystals), never while the player looks at it ahead (#5253). Remembered
+-- per goal.
+Own.regatheredOf = setmetatable({}, { __mode = "k" })
+function Own.regathered(s, goal)
+	if goal.t ~= "collect" or goal.quest or not goal.item then return false end
+	local hit = Own.regatheredOf[goal]
+	if hit ~= nil then return hit end
+	hit = false
+	for t = 1, s - 1 do
+		for _, other in ipairs(guide.steps[t].goals) do
+			if other.t == "collect" and not other.quest and other.item == goal.item then hit = true end
+		end
+		if hit then break end
+	end
+	Own.regatheredOf[goal] = hit
+	return hit
+end
+
+-- The regathered collects the route moved past (per guide: { key = { s, g,
+-- due } }), stored at the first evaluation of their guide a second on
+-- (Own.RECHECK_SECONDS) if the bags still hold enough (Own.settleRechecks).
+-- One timer wakes that evaluation for them all; a guide's go when the tab
+-- loads another guide (Own.dropRechecks), and the timer with the last.
+Own.RECHECK_SECONDS = 1
+Own.rechecks = setmetatable({}, { __mode = "k" })
+function Own.recheckLater(s, g)
+	local list = Own.rechecks[guide] or {}
+	Own.rechecks[guide] = list
+	list[s .. ":" .. g] = { s = s, g = g, due = GetTime() + Own.RECHECK_SECONDS }
+	Own.wakeRechecks()
+end
+
+function Own.wakeRechecks()
+	if Own.recheckTimer then return end
+	Own.recheckTimer = ns.NewTimer(Own.RECHECK_SECONDS, function()
+		Own.recheckTimer = nil
+		Engine.RequestUpdate()
+	end)
+end
+
+function Own.settleRechecks()
+	local list = guide and Own.rechecks[guide]
+	if not list then return end
+	local now, left = GetTime(), false
+	for key, r in pairs(list) do
+		if r.due <= now then
+			list[key] = nil
+			local goal = guide.steps[r.s] and guide.steps[r.s].goals[r.g]
+			if goal and goalApplies(goal) and not checked(r.s, r.g) and Own.ownDone(r.s, r.g, goal) then
+				manualFor(guide.id, true)[key] = true
+			end
+		else
+			left = true
+		end
+	end
+	if left then Own.wakeRechecks() else Own.rechecks[guide] = nil end
+end
+
+function Own.dropRechecks(g)
+	if g then Own.rechecks[g] = nil end
+	if Own.recheckTimer and not next(Own.rechecks) then
+		Own.recheckTimer:Cancel()
+		Own.recheckTimer = nil
+	end
 end
 
 -- isBagCount: see computeCurrent above.
@@ -7453,7 +7545,7 @@ local function latchInStep(s, live)
 		-- reads done for a quest not taken yet (Own.abandonedByGuide). So does a
 		-- deposit: the item not in the bags yet is not an item put in the bank.
 		-- An item fetched again for each use is never latched (Own.refetch).
-		if ((isBagCount(goal) and (live or (t ~= "abandon" and t ~= "deposit"))) or (live and (t == "fly" or t == "hearth" or t == "enter" or t == "wait" or t == "buff" or t == "equip"))) and goalApplies(goal) and not checked(s, g) and not Own.refetch(s, g, goal) and Own.ownDone(s, g, goal) then
+		if ((isBagCount(goal) and (live or (t ~= "abandon" and t ~= "deposit" and not Own.regathered(s, goal)))) or (live and (t == "fly" or t == "hearth" or t == "enter" or t == "wait" or t == "buff" or t == "equip"))) and goalApplies(goal) and not checked(s, g) and not Own.refetch(s, g, goal) and Own.ownDone(s, g, goal) then
 			manualFor(guide.id, true)[s .. ":" .. g] = true
 		end
 	end
@@ -8906,7 +8998,7 @@ function Own.workWaypoint()
 		local wp = as and waypointOf(ag, aim, nil, as)
 		if wp then return wp end
 		local here = Own.hereOf(aim)
-		wp = here and waypointOf(here.g, aim, nil, here.s)
+		wp = here and waypointOf(here.g, aim, here.seenAt, here.s)
 		if wp then return wp end
 	end
 	-- An escort under way, in any step of the guide, leads to where its walk ends, saying whom to escort
@@ -12468,6 +12560,7 @@ local function resetLoaded(id, auto)
 	-- may finish and chain again.
 	if not auto then completedFired[id] = nil end
 	if not Engine.TabIds()[id] then Own.withFeeders(id, true) end
+	Own.dropRechecks(guide)
 	guide = Guides.Get(id)
 	current, computed, pin, pinDone, aim, lastSig, passedUpTo = nil, nil, nil, nil, nil, nil, 0
 	Own.skipQueue[id] = nil
@@ -13042,6 +13135,8 @@ local function evaluateLoaded(active)
 	-- A quest kept for this guide that the player abandoned asks too (#3390), once the log can be read.
 	if logReady and not gate then Own.retakeAsk() end
 	Own.pruneWaits()
+	-- The regathered collects passed a second ago are stored if the bags still hold enough (#5253).
+	Own.settleRechecks()
 	computed = gate and gate.step or computeCurrent()
 	-- A passed step whose `when` turned behind the live step stays passed (Own.settlePending). Each one stored
 	-- moves the live step on, maybe to another that turned in the same event (Hillsbrad's steps 25 and 28, both
@@ -13102,7 +13197,7 @@ local function evaluateLoaded(active)
 	if pin then
 		local done = stepDone(pin)
 		if done and not pinDone then
-			latchPassed(pin, pin)
+			latchPassed(pin, pin, true)
 			pin = nextOpen(pin, (computed and computed > pin) and computed or nil)
 			pinDone = pin and stepDone(pin) or nil
 		else
@@ -16869,6 +16964,40 @@ function Own.hereSaw(npc)
 	return npc == Own.hereMouse and GetTime() - (Own.hereMouseAt or 0) <= Own.HERE_MOUSE
 end
 
+-- Whether goal's NPC walks a long round: three or more of its Codex spawns on the goal's map, the farthest
+-- over HERE_PATROL yards from their middle (Crier Goodman's ten points through Stormwind's Trade District,
+-- #5422). Its spawn data is no place to send the player: While you're here offers it only while it is seen
+-- (Own.hereDistance). Remembered per goal once the Codex answers.
+Own.HERE_PATROL = 100
+Own.herePatrolOf = setmetatable({}, { __mode = "k" })
+function Own.herePatrol(goal)
+	local hit = Own.herePatrolOf[goal]
+	if hit ~= nil then return hit end
+	local X = ns.Codex
+	local npc = goal.npc and goal.map and X and X.Npc and X.Npc(goal.npc)
+	if type(npc) ~= "table" then return false end
+	local C, n, sx, sy, c0 = Compat(), 0, 0, 0, nil
+	local xs, ys = {}, {}
+	hit = false
+	for _, s in ipairs(type(npc.spawns) == "table" and npc.spawns or NONE) do
+		if s.map == goal.map and s.x and s.y then
+			local c, wx, wy = C.MapToWorld(s.map, s.x, s.y, s.f)
+			if c and (c0 == nil or c == c0) then
+				c0, n, sx, sy = c, n + 1, sx + wx, sy + wy
+				xs[n], ys[n] = wx, wy
+			end
+		end
+	end
+	if n >= 3 then
+		local mx, my = sx / n, sy / n
+		for i = 1, n do
+			if (xs[i] - mx) ^ 2 + (ys[i] - my) ^ 2 > Own.HERE_PATROL * Own.HERE_PATROL then hit = true end
+		end
+	end
+	Own.herePatrolOf[goal] = hit
+	return hit
+end
+
 -- Living units only: a corpse's plate or target is no mob to get.
 function Own.hereUnitNpc(unit)
 	if UnitIsDead and UnitIsDead(unit) then return nil end
@@ -18446,6 +18575,15 @@ function Own.hereDistance(e, c, px, py)
 	local gc, gx, gy = goalWorld(goal)
 	if gc ~= c then return nil end
 	local d = ((gx - px) ^ 2 + (gy - py) ^ 2) ^ 0.5
+	-- A giver or ender who walks a long round (Own.herePatrol: Crier Goodman through Stormwind, #5422) is
+	-- here only while seen (a nameplate, the target, the mouseover), where the player stands: the data's
+	-- point is one of the round's, where he seldom is.
+	if (e.kind == "take" or e.kind == "turnin") and Own.herePatrol(goal) then
+		e.seen = Own.hereSaw(goal.npc)
+		if not e.seen then return nil end
+		gx, gy = px, py
+		if d > Own.HERE_SEEN then d = Own.HERE_SEEN end
+	end
 	e.detour = Own.hereDetour(c, px, py, gx, gy, d)
 	e.town = d <= Own.HERE_TOWN and Own.hereResting()
 	return d
@@ -19051,16 +19189,41 @@ end
 
 -- Lead the arrow to line i (default 1; it holds while the line shows, and
 -- gives the arrow back to the guide when it goes); its time starts again.
--- True if the arrow can lead there.
+-- A line here because its mob or NPC is in sight, whose spawn data is
+-- farther than that (Own.hereSeenAt), leads to where the player saw it (#5252:
+-- Old Grizzlegut's nameplate 30 yd off, his data spot 1 km). True if the
+-- arrow can lead there.
 function Engine.AimWhileHere(i)
 	local cur = Own.hereOn[i or 1]
 	if not (cur and guide and current) then return false end
+	cur.seenAt = Own.hereSeenAt(cur)
 	-- The arrow leads to the spot the row measures to, until it is reached.
-	if cur.spot and cur.goal.spots then Spots.chosen[cur.goal], Spots.pinned[cur.goal] = cur.spot, cur.spot end
-	if not waypointOf(cur.g, cur.goal, nil, cur.s) then return false end
+	if not cur.seenAt and cur.spot and cur.goal.spots then Spots.chosen[cur.goal], Spots.pinned[cur.goal] = cur.spot, cur.spot end
+	if not waypointOf(cur.g, cur.goal, cur.seenAt, cur.s) then return false end
 	aim, cur.since = cur.goal, GetTime()
 	evaluate()
 	return true
+end
+
+-- Where the player stands ({ map, x, y }) when line e is here by its mob or NPC
+-- in sight (e.seen) and the place its data gives (its spot, else its point)
+-- is more than HERE_SEEN yards away; nil otherwise.
+function Own.hereSeenAt(e)
+	if not e.seen then return nil end
+	local C = Compat()
+	local map, x, y = C.GetPlayerMapPosition()
+	local c, px, py
+	if map then c, px, py = C.MapToWorld(map, x, y) end
+	if not c then return nil end
+	local goal, d = e.goal, nil
+	if e.spot and goal.spots then
+		d = Spots.edge(goal, e.spot, c, px, py)
+	else
+		local gc, gx, gy = goalWorld(goal)
+		if gc == c then d = ((gx - px) ^ 2 + (gy - py) ^ 2) ^ 0.5 end
+	end
+	if d and d <= Own.HERE_SEEN then return nil end
+	return { map = map, x = x, y = y }
 end
 
 -- The player's "not now" for line i (default 1): it goes, muted near here
@@ -21609,6 +21772,17 @@ function Engine.AreaRoam()
 	-- A paired gathering step's (`pair`): its lead's verb, so the rest glyph stays the guide's while either skill is left.
 	return { i = index, name = Own.areaName(c), verb = Own.areaVerb(goal), pair = Own.areaMates(goal) ~= nil or nil, items = items, levels = Own.areaLevels(c),
 		level = goal.t == "skill" and tonumber(goal.level) or nil, beasts = Own.areaBeastIds(c) }
+end
+
+-- The beasts (npc ids, most first) of the gathering area a skinning goal (goal goalIndex of step stepIndex,
+-- gathered with Skinning, 393) leads to now: its chosen area's `beasts`; nil for any other goal, or an area
+-- with none. The target list names them, not the item's sources elsewhere (#5297).
+function Engine.AreaBeasts(stepIndex, goalIndex)
+	local step = guide and guide.steps[stepIndex]
+	local goal = step and step.goals[goalIndex]
+	if not (goal and Own.isAreaGoal(goal) and Own.gatherLine(goal) == 393) then return nil end
+	local c = chosen(goal)
+	return c and Own.areaBeastIds(c) or nil
 end
 
 -- An area's creatures (its `beasts`, most first), every id: the roam line names two and counts the rest.

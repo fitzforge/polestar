@@ -3632,7 +3632,8 @@ test('side guides: no step sends a character to an NPC of the other faction (#24
 test('side guides: every fighting step waits on its own level for mobs at most 1 above it (Fitz\'s rule, #2462)', { skip }, () => {
 	const top = (id) => data.npcs[id] && (data.npcs[id].levelMax || data.npcs[id].level);
 	const LEFT = new Set(['legacy/legacy-challenges', 'reputation/orgrimmar 3475', 'reputation/orgrimmar 5832', 'reputation/orgrimmar 267307', 'reputation/wintersaber-trainers 7446', 'reputation/timbermaw-hold 7442']);
-	const WARNED = new Set(['reputation/centaur-clans 11561']);
+	// Felpaw Village asks for 53 (#5434): Deadwood of the North needs its Avengers, and its tip warns of them and Bloodmaw.
+	const WARNED = new Set(['reputation/centaur-clans 11561', 'reputation/timbermaw-hold 7157', 'reputation/timbermaw-hold 9462']);
 	const wrong = [];
 	for (const G of allGuides().filter((g) => /^forever\/(reputation|collectibles|exploration|miscellaneous|legacy)\//.test(g))) {
 		const id = G.replace(/^forever\//, '').replace(/\.guide$/, '');
@@ -20692,6 +20693,30 @@ for (const { guide, quest, faction, complete } of OOX_STEPS) {
 		assert.ok(off.s === 0 || off.s > hand.s, `without it: the step is passed (0: the guide is done) (${JSON.stringify(off)})`);
 	});
 }
+
+// #5434 (winsys) leftovers: the levelling guides' Timbermaw tips sent players to grind reputation ("the reputation
+// guide gets you there"), and that guide held a level-53 player at Winterfall Village's level 58 before its
+// level-53 Unfriendly to Neutral grind. A levelling route's tip never sends the player to a reputation guide, and
+// the grind to Neutral comes before the level-58 village.
+test('#5434: levelling tips never send the player to grind reputation', { skip }, () => {
+	const found = [];
+	for (const guide of allGuides().filter((g) => /^forever\/(alliance|horde)\//.test(g))) {
+		for (const step of compiled(guide).steps) {
+			if (/reputation guide/i.test(step.note || '')) found.push(`${guide}: ${step.title}`);
+		}
+	}
+	assert.deepEqual([...new Set(found)], []);
+});
+
+test('#5434: Timbermaw Hold reputation: the grind to Neutral comes before the level-58 Winterfall Village', { skip }, () => {
+	const list = goals('forever/reputation/timbermaw-hold.guide');
+	const neutral = at(list, 'rep Neutral', (g) => g.t === 'rep' && g.faction === 576 && g.standing === 4);
+	const gate = at(list, 'level 58', (g) => g.t === 'level' && g.level === 58);
+	assert.ok(neutral < gate, 'Unfriendly to Neutral (level 53) is not held behind Winterfall Village (level 58)');
+	// Nor behind Felpaw Village's: no level gate above 53 before Neutral.
+	const above = list.slice(0, neutral).filter(({ goal }) => goal.t === 'level' && goal.level > 53).map(({ goal }) => goal.level);
+	assert.deepEqual(above, [], 'a level-53 player reaches the grind to Neutral');
+});
 
 // #5142 (Dee, Winterspring, Felwood, Tanaris & Un'Goro): the Gaeriyan step had the player drink the Videre Elixir
 // at Gadgetzan's graveyard though the elixir and Meet at the Grave come from the previous guide's Feralas visit; a

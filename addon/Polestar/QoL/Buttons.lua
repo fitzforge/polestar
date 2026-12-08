@@ -1704,6 +1704,20 @@ local function addGoalNames(gv, rg, qdb)
 	-- them.
 	local npc = gv.npc or rg.npc
 	if npc then addName((N and N.Npc(npc)) or gv.npcName or rg.npcName, npc, rankedSource(rg, npc)) end
+	-- A skinning step's gathering area (Engine.AreaBeasts): the beasts of the area the arrow leads to, which
+	-- stand alone; the goal's sources are the item's (#5297: Heavy Leather's named Dire Maul's elites while
+	-- the step sent the player to Dustwallow Marsh).
+	local E = ns.Engine
+	local beasts = E and E.AreaBeasts and goalStep[goalCount] and E.AreaBeasts(goalStep[goalCount], goalIndex[goalCount])
+	if beasts then
+		local before = #goalNames[goalCount]
+		local Nd = ns.Nodes
+		for i = 1, #beasts do
+			local id = beasts[i]
+			addName((N and N.Npc(id)) or (Nd and Nd.KindName and Nd.KindName(-id)), id)
+		end
+		if #goalNames[goalCount] > before then return end
+	end
 	-- Spots holding other mobs than the point (`fromNpcsAt`: Centaur Bounty's
 	-- run through every centaur tribe's camps, #1616): the spot the arrow
 	-- takes names its own mobs, which stand alone; the point's and the item's
