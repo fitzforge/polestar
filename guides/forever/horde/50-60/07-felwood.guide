@@ -197,7 +197,7 @@ step Kernda
   when onquest 8470
   when rep "Timbermaw Hold" Neutral
   zone Felwood
-  tip The Deadwood totem from Felpaw Village, if you are Neutral with the Timbermaw now (the Timbermaw Hold reputation guide gets you there): Kernda waits at the tunnel mouth of Timbermaw Hold.
+  tip The Deadwood totem from Felpaw Village, if you are Neutral with the Timbermaw now: Kernda waits at the tunnel mouth of Timbermaw Hold.
   turnin 8470                         -- Kernda walks around here: look inside the circle on the map
 
 step Witch Doctor Mau'ari

@@ -70,8 +70,8 @@ step Nafien
   accept 8461
 
 step Felpaw Village
-  tip The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw gives 15 until Exalted.
-  level 55
+  tip The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw (up to level 56) gives 15 until Exalted. At 53 pull them one at a time.
+  level 53
   kill 7156 quest 8461.1
   kill 7157 quest 8461.2
   kill 7158 quest 8461.3
@@ -89,21 +89,8 @@ step Salfa
   turnin 8465
   accept 8464
 
-step Winterfall Village
-  tip Winterfall Village lies in the east of Winterspring, just past Everlook. Keep every Winterfall Spirit Beads you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
-  level 58
-  kill 7439 quest 8464.1
-  kill 7440 quest 8464.2
-  kill 7438 quest 8464.3
-  kill 10199 optional                 -- Grizzle Snowpaw, rare
-  kill 10738 optional                 -- High Chief Winterfall, elite
-
-step Back to Salfa
-  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
-  turnin 8464
-
 step Unfriendly to Neutral
-  tip Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers and beads.
+  tip Unfriendly to Neutral is 3,000: about 570 more kills after these quests (Winterfall Activity's 150 comes later, at 58). Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers and beads.
   level 53
   collect 21377 x5 nearest optional   -- Deadwood Headdress Feathers: keep them
   collect 21383 x5 nearest optional   -- Winterfall Spirit Beads: keep them
@@ -328,6 +315,21 @@ step Gatekeeper Rageroar
   zone Azshara
   tip Back west to Ursolan. Gatekeeper Rageroar takes the victory and then offers Blackmaw Reclamation, the Blackmaw Hold dungeon quest.
   turnin 86814
+
+step Winterfall Village
+  zone Winterspring
+  tip Winterfall Village lies in the east of Winterspring, just past Everlook. Keep every Winterfall Spirit Beads you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
+  level 58
+  kill 7439 quest 8464.1
+  kill 7440 quest 8464.2
+  kill 7438 quest 8464.3
+  kill 10199 optional                 -- Grizzle Snowpaw, rare
+  kill 10738 optional                 -- High Chief Winterfall, elite
+
+step Back to Salfa
+  zone Winterspring
+  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
+  turnin 8464
 
 step Neutral to Friendly
   tip Neutral to Friendly is 3,000: 600 kills. Keep all feathers and beads.

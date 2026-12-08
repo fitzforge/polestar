@@ -130,27 +130,27 @@ return {
 	-- Step 25: Riding at 40
 	["Riding at 40"] = "Reiten mit 40",
 	-- {quest:97170} Learning to Ride · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97170}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:4732} lehrt Menschen in {area:88} im östlichen {zone:1429}, neben den Pferden von {npc:384}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- {quest:97170} Learning to Ride
-	["{quest:97170}: take it as you train"] = "",
+	["{quest:97170}: take it as you train"] = "{quest:97170}: nimm sie beim Training an",
 	-- {npc:384} Katie Hunter
 	["{npc:384}: other colours, 20g"] = "{npc:384}: andere Farben, 20g",
 
 	-- Step 26: Learning to Ride to Katie Hunter
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
-	["{quest:97170} to {npc:384}"] = "",
+	["{quest:97170} to {npc:384}"] = "{quest:97170} zu {npc:384}",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
-	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "",
+	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "{npc:384} nimmt {quest:97170} an, sobald du trainiert hast, und gibt dir über die nächste Quest dein erstes Pferd kostenlos.",
 
 	-- Step 27: Your free horse
-	["Your free horse"] = "",
+	["Your free horse"] = "Dein kostenloses Pferd",
 	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:5404} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
-	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "",
-	["pick your horse"] = "",
+	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "{quest:97045} von {npc:384}: Sprich mit jedem ausgestellten Pferd, geh dann zu {npc:384} zurück und wähle das aus, das dir als Belohnung gefällt. Es ist kostenlos, ein erstes Reittier pro Charakter. Für den {npc:5404} überspringe sie und nimm stattdessen {quest:97045} von {npc:1460} in {area:150} (Sammelobjekte, Reittiere · Stufe 40, Pferd).",
+	["pick your horse"] = "wähle dein Pferd aus",
 
 	-- Step 28: Riding at 40
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {quest:97018} Learning to Ride · {area:279} Dalaran
-	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erster Galestrider ist kostenlos. Himmelsgeborene lernen es bei {npc:265756}, dem Stallmeister und Reitlehrer in den {area:17684} in {area:16638} auf Zephras Isle, der dir über seine Quests, {quest:97018} und dann die Reittierquest, deinen ersten Galestrider gibt und die anderen Farben verkauft: Das Himmelsboot zur Insel legt etwa alle fünf Minuten an der Nordseite von {area:279} ab. Sammelobjekte, Reittiere · Stufe 40 listet die Galestrider.",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["Riding and Galestriders: {npc:265756}, at the {area:17684} in {area:16638} on Zephras Isle."] = "Reiten und Galestrider: {npc:265756}, in den {area:17684} in {area:16638} auf Zephras Isle.",
 	-- {area:279} Dalaran
@@ -214,7 +214,7 @@ return {
 	["{npc:2624} swims off the north-west coast, on the northern loop"] = "{npc:2624} schwimmt vor der Nordwestküste, auf der nördlichen Runde",
 
 	-- Step 38: Booty Bay
-	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Mistvale-Innereien",
+	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Du hast das beim früheren Besuch hier auf der Route verpasst: Nimm es jetzt, bevor du zum Blutsegel-Lager kommst. Seine Gorillas leben auf den Hügeln direkt über dem Lager.",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "„Sea Wolf“ MacKinley, im obersten Stockwerk",
 
 	-- Step 39: Bloodsail pirates: kill these as you meet them
@@ -386,23 +386,23 @@ return {
 
 	-- Step 79: Riding at 40
 	-- {quest:97074} Learning to Ride · {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97074}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:4753} lehrt Nachtelfen in {zone:1457}, neben den Säblern von {npc:4730}: das Boot vom {area:17203} nach {area:442}, dann der Flug nach {area:702}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), etwa bei {npc:4732} in {area:88} in {zone:1429}, aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- {quest:97074} Learning to Ride
-	["{quest:97074}: take it as you train"] = "",
+	["{quest:97074}: take it as you train"] = "{quest:97074}: nimm sie beim Training an",
 	-- {npc:4730} Lelanai
 	["{npc:4730}: other colours, 20g"] = "{npc:4730}: andere Farben, 20g",
 
 	-- Step 80: Learning to Ride to Lelanai
 	-- {quest:97074} Learning to Ride · {npc:4730} Lelanai
-	["{quest:97074} to {npc:4730}"] = "",
+	["{quest:97074} to {npc:4730}"] = "{quest:97074} zu {npc:4730}",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride
-	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "",
+	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "{npc:4730} nimmt {quest:97074} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Säbler kostenlos.",
 
 	-- Step 81: Your free saber
-	["Your free saber"] = "",
+	["Your free saber"] = "Dein kostenloser Säbler",
 	-- {npc:4730} Lelanai · {quest:95511} Your First Feline Friend
-	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your saber"] = "",
+	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:95511} von {npc:4730}: Sprich mit jedem ausgestellten Säbler, geh dann zu {npc:4730} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",
+	["pick your saber"] = "wähle deinen Säbler aus",
 
 	-- Step 83: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -489,43 +489,43 @@ return {
 
 	-- Step 103: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97018}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:4772} lehrt Zwerge in {area:803}, östlich von {area:131} an der Straße nach {zone:1432}, neben den Widdern von {npc:1261}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- {quest:97018} Learning to Ride
-	["{quest:97018}: take it as you train"] = "",
+	["{quest:97018}: take it as you train"] = "{quest:97018}: nimm sie beim Training an",
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: andere Farben, 20g",
 
 	-- Step 104: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
-	["{quest:97018} to {npc:1261}"] = "",
+	["{quest:97018} to {npc:1261}"] = "{quest:97018} zu {npc:1261}",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
-	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
+	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "{npc:1261} nimmt {quest:97018} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Widder kostenlos.",
 
 	-- Step 105: Your free ram
-	["Your free ram"] = "",
+	["Your free ram"] = "Dein kostenloser Widder",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
-	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your ram"] = "",
+	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:97017} von {npc:1261}: Sprich mit jedem ausgestellten Widder, geh dann zu {npc:1261} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",
+	["pick your ram"] = "wähle deinen Widder aus",
 
 	-- Step 107: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97188}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:7954} lehrt Gnome in {area:189}, gleich östlich von {area:131}, neben den Roboschreitern von {npc:7955}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- {quest:97188} Learning to Ride
-	["{quest:97188}: take it as you train"] = "",
+	["{quest:97188}: take it as you train"] = "{quest:97188}: nimm sie beim Training an",
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: andere Farben, 20g",
 
 	-- Step 108: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
-	["{quest:97188} to {npc:7955}"] = "",
+	["{quest:97188} to {npc:7955}"] = "{quest:97188} zu {npc:7955}",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
-	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
+	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "{npc:7955} nimmt {quest:97188} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Roboschreiter kostenlos.",
 
 	-- Step 109: Your free mechanostrider
-	["Your free mechanostrider"] = "",
+	["Your free mechanostrider"] = "Dein kostenloser Roboschreiter",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
-	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your mechanostrider"] = "",
+	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:97046} von {npc:7955}: Sprich mit jedem ausgestellten Roboschreiter, geh dann zu {npc:7955} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",
+	["pick your mechanostrider"] = "wähle deinen Roboschreiter aus",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["\"Sea Wolf\" MacKinley: keep it, for the level-48 {area:35} stop, with Zanzil's village"] = "\"Seewolf\" MacKinley: Behalte sie für den Halt in {area:35} auf Stufe 48, zusammen mit Zanzils Dorf",

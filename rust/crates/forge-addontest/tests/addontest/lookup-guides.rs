@@ -102,6 +102,11 @@ struct Ctx {
 }
 
 fn ctx() -> Ctx {
+	ctx_with(|_| {})
+}
+
+/// ctx() with `edit` applied to the Codex before its pack is written.
+fn ctx_with(edit: impl FnOnce(&mut Value)) -> Ctx {
 	let mut codex = load_codex();
 	let home = codex["frames"].as_object().unwrap().keys().map(|k| k.parse::<i64>().unwrap()).min().unwrap();
 	let spawns: Vec<Value> = CREEPERS.iter().map(|(x, y)| json!({ "map": home, "x": x, "y": y, "f": "e" })).collect();
@@ -177,6 +182,7 @@ fn ctx() -> Ctx {
 		})
 		.collect::<Vec<_>>()
 		.join("\n");
+	edit(&mut codex);
 	let pack = write_codex_pack(&codex, &CodexOpts::default());
 	Ctx { codex, home, maps, pack }
 }
@@ -1030,6 +1036,36 @@ emit({ x = kill.x, y = kill.y, spread = kill.spread or false, spots = spots, arr
 	assert_eq!(out["arrow"], json!({ "kind": "kill", "x": 20, "y": 70 }), "the arrow takes the place the player stands at");
 }
 
+// #4433: a Lookup quest's kill goal carries its NPC's side from the Codex record (`npcFaction`, as the guide
+// compiler writes it), so the target button searches a friendly kill target by its plain name; a hostile one none.
+#[test]
+fn a_lookup_quest_kill_of_an_npc_friendly_to_a_side_carries_its_side_a_hostile_one_none_4433() {
+	let mut sides = Vec::new();
+	for faction in [json!("A"), json!("AH"), Value::Null] {
+		let c = ctx_with(|codex| codex["npcs"]["5014"]["faction"] = faction);
+		let tail = String::from("w.level = 20\n") + r#"w.onQuest(7010, { { text = "Marsh Creeper slain: 0/6", required = 6 } }, "Creepers in the Marsh")"#;
+		let out = emitted(&RunAddon {
+			stubs: vec!["stub_world.lua"],
+			before: world(&c, &tail),
+			addons: vec!["Polestar".into()],
+			script: r#"
+stub.login()
+local id = Polestar.Lookup.Guide("quest", 7010)
+local side = false
+for _, s in ipairs(Polestar.Guides.Get(id).steps) do
+	for _, g in ipairs(s.goals) do
+		if g.t == "kill" and g.npc == 5014 then side = g.npcFaction or "none" end
+	end
+end
+emit(side)"#
+				.into(),
+			..Default::default()
+		});
+		sides.push(out[0].clone());
+	}
+	assert_eq!(sides, vec![json!("A"), json!("AH"), json!("none")]);
+}
+
 // #2363 and #2445 (Hydro, Shinzle: the Deadmines pick-up guide's A Dynamite Plan): "Collect Rough Dynamite" had
 // no place and no word on where to get it, so the arrow stayed on the quest's giver. No mob or object gives Rough
 // Dynamite: Engineering makes it, and players' recordings show it collected at Stormwind's auctioneers. A collect
@@ -1166,8 +1202,58 @@ emit({ quests = quests, step = ch.step, total = ch.total, done = ch.done, branch
 	assert_eq!(out["cold"], json!({ "tip": false, "loaded": false }), "a tooltip never loads the Codex");
 	assert_eq!(out["tip"], "Chain: 3 of 4");
 	assert_eq!(out["offTip"], false, "no chain line with Lookup turned off");
-	assert_eq!(out["allDone"], "Chain: all 4 done", "turned in: the line follows");
+	assert_eq!(out["allDone"], "Chain: this part finished", "the finished line still has follow-ups");
 	assert_eq!(out["aloneTip"], false);
+}
+
+// Follow-ups have live states too. They stay outside the current part's
+// progress count, and opening that part again reflects log, level and turn-ins.
+#[test]
+fn follow_up_quests_show_their_live_states_without_calling_a_finished_part_the_whole_chain() {
+	let mut c = ctx();
+	for (id, title, faction, min, pre) in
+		[(9521, "First Part", "A", 15, vec![]), (9522, "Follow East", "A", 15, vec![9521]), (9523, "Follow West", "A", 25, vec![9521]), (9524, "Other Side", "H", 15, vec![9521])]
+	{
+		c.codex["quests"][id.to_string()] = json!({
+			"id": id, "title": title, "level": min + 2, "minLevel": min, "faction": faction,
+			"start": { "npc": [5008] }, "end": { "npc": [5008] }, "objectives": [],
+			"pre": pre, "preAny": [], "zone": c.home, "rewards": [], "choices": []
+		});
+	}
+	c.pack = write_codex_pack(&c.codex, &CodexOpts::default());
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: world(&c, &format!("w.level = 20\nw.moveTo({}, 50, 50)\nw.complete({{ 9521 }})", c.home)),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local LK = Polestar.Lookup
+local function state()
+	local ch = LK.ChainProgress(9521)
+	local branches = {}
+	for i, b in ipairs(ch.branches or {}) do branches[i] = { b.id, b.state, b.why or false } end
+	table.sort(branches, function(a, b) return a[1] < b[1] end)
+	return { total = ch.total, done = ch.done, branches = branches, tip = LK.ChainTooltipText(9521) }
+end
+local before = state()
+w.onQuest(9522, {}, "Follow East")
+local held = state()
+stub.world.turnIn(9522)
+w.level = 30
+local after = state()
+emit({ before = before, held = held, after = after })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["before"]["branches"], json!([[9522, "open", false], [9523, "later", "Requires level 25"]]));
+	assert_eq!(out["held"]["branches"][0], json!([9522, "log", false]));
+	assert_eq!(out["after"]["branches"], json!([[9522, "done", false], [9523, "open", false]]));
+	for key in ["before", "held", "after"] {
+		assert_eq!(out[key]["total"], 1, "only the current part is counted");
+		assert_eq!(out[key]["done"], true, "that part is done");
+		assert_eq!(out[key]["tip"], "Chain: this part finished");
+	}
 }
 
 // A quest that needs two (`pre` 9511 and 9512): with 9512 done and 9511 not, 9511 is still needed, so it is not
@@ -1246,4 +1332,52 @@ emit({ goals = table.concat(verbs, " "), item = g[1].item or false, x = g[1].x o
 	};
 	assert_eq!(first(""), json!({ "goals": "collect accept turnin", "item": 8030, "x": 70, "y": 30, "from": "Old Clawfoot" }), "where the paw drops, first");
 	assert_eq!(first("w.items[8030] = 1")["goals"], "accept turnin", "with the paw in the bags the step starts at the accept");
+}
+
+// #5348 (Dorebellious, Human Paladin 60 in Darkwhisper Gorge: More Components of Importance, step A Shifty Merchant):
+// the Fel Elemental Rod (21939) is only sold, by Vi'el (16015) in the cave at the mouth of Darkwhisper Gorge, and
+// nothing drops it. The collect goal's place came only from drops and objects, so the arrow pointed 11,972 yards
+// away from Vi'el. A quest item that only vendors sell is bought from the nearest seller this character may deal
+// with, as a hand guide's `buy 21939 npc 16015` (guides/forever/class/mage/dungeon-set-2.guide). Here the item is
+// sold by an Alliance vendor at the giver, a Horde one a step nearer the player, and an Alliance one on another map.
+#[test]
+fn a_quest_item_only_vendors_sell_is_bought_from_the_nearest_seller_of_the_character_s_side_5348() {
+	let mut c = ctx();
+	c.codex["quests"]["7031"] = json!({ "id": 7031, "title": "A Shifty Saddle", "level": 18, "minLevel": 15, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [5008], "object": [], "item": [] }, "end": { "npc": [5008], "object": [] },
+		"objectives": [{ "type": "item", "id": 8000, "count": 1, "text": "Amber Strider Reins" }],
+		"pre": [], "preAny": [], "zone": c.home, "rewards": [], "choices": [] });
+	c.pack = write_codex_pack(&c.codex, &CodexOpts::default());
+	let goal = |faction: &str| {
+		emitted(&RunAddon {
+			stubs: vec!["stub_world.lua"],
+			before: world(&c, &format!("w.level = 20\nw.faction = \"{faction}\"\nw.moveTo({}, 51, 50)", c.home)),
+			addons: vec!["Polestar".into()],
+			script: r#"
+stub.login()
+local id = Polestar.Lookup.Guide("quest", 7031)
+local got = { kinds = {} }
+for _, s in ipairs(Polestar.Guides.Get(id).steps) do
+	for _, g in ipairs(s.goals) do
+		got.kinds[#got.kinds + 1] = g.t
+		if g.item == 8000 then got.t, got.npc, got.x, got.y, got.quest = g.t, g.npc or false, g.x or false, g.y or false, g.quest or false end
+	end
+end
+got.kinds = table.concat(got.kinds, " ")
+emit(got)"#
+				.into(),
+			..Default::default()
+		})
+		.remove(0)
+	};
+	let a = goal("Alliance");
+	assert_eq!(a["kinds"], "accept buy turnin", "{a}");
+	assert_eq!(
+		json!({ "t": a["t"], "npc": a["npc"], "x": a["x"], "y": a["y"], "quest": a["quest"] }),
+		json!({ "t": "buy", "npc": 5001, "x": 52, "y": 50, "quest": 7031 }),
+		"an Alliance character buys from Mira Saddler, not the Horde vendor beside her"
+	);
+	let h = goal("Horde");
+	assert_eq!(json!({ "t": h["t"], "npc": h["npc"] }), json!({ "t": "buy", "npc": 5002 }), "a Horde character buys from Grosh Saddler");
+	assert_plays(&c, "quest", 7031, json!([{ "title": "A Shifty Saddle", "goals": "accept buy turnin" }]), "");
 }
