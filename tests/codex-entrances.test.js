@@ -179,6 +179,18 @@ test("chooseEntrance: a table entry's other doors ride along as entrance.doors, 
 	}
 });
 
+// #5059 (Cip1337): Uldaman has three ways in. The Codex knew the east one alone (the most entered), so the pick-up
+// guide ended there for a player at the excavation in the north. Each way players' recordings show many people going
+// in by is a door, and the arrow takes the nearest.
+test('the curated table: Uldaman lists its three recorded ways in (#5059)', () => {
+	const e = loadEntranceTable().uldaman;
+	const at = (d) => [d.map, d.x, d.y].join(' ');
+	assert.deepEqual([at(e), ...(e.doors || []).map(at)].sort(), ['1418 35.2 11', '1418 44.5 12.2', '1418 67.8 44.4']);
+	for (const d of e.doors) assert.ok(isSourceCitation(d.source) && d.note, 'each door has a source and a note');
+	const picked = chooseEntrance({ name: 'Uldaman', table: e, recorded: [{ map: 1418, x: 44.49, y: 12.22, n: 77 }] });
+	assert.deepEqual([at(picked), ...picked.doors.map(at)].sort(), ['1418 35.2 11', '1418 44.5 12.2', '1418 67.8 44.4'], 'the recordings keep all three');
+});
+
 // #5415 (imp): a goal inside Blackrock Depths led to the Searing Gorge door with no height, and the walk ended on the
 // mountain's top level and out at the North Gate. Blackrock Depths' and Molten Core's entrances are their portals at
 // the bottom of the mountain, each with its floor, reached from either door on the walking maps.

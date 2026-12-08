@@ -93,6 +93,7 @@ step Camp Taurajo flight master
   goto 44.4,59.1 "Camp Taurajo flight master"
 
 step Ratchet
+  skipto tarren-mill when !turnedin 1153
   only Shaman
   zone The Barrens
   tip Fly to Ratchet (from Camp Taurajo if you come from the Thousand Needles guide, else from the flight master nearest you). Islen Waterseer camps on the coast a short walk south of the town; fly on to the Crossroads from Ratchet.
@@ -101,12 +102,14 @@ step Ratchet
   accept 63
 
 step Fly to the Crossroads
+  skipto tarren-mill when !turnedin 1153
   only Shaman
   zone The Barrens
   goto 63.1,37.1 "Ratchet flight master"
   fly "Crossroads"
 
 step Fly to the Crossroads
+  skipto tarren-mill when !turnedin 1153
   only !Shaman
   zone The Barrens
   tip Fly to the Crossroads: from Camp Taurajo if you come from the Thousand Needles guide, else from the flight master nearest you.
@@ -191,6 +194,7 @@ step Fly to Tarren Mill
 # ---------------------------------------------------------------- Tarren Mill
 
 step Tarren Mill
+  label tarren-mill
   zone Hillsbrad Foothills
   tip The Dangerous! poster hangs by the inn; Apothecary Lydon stands inside it. Christoph Jeffcoat, the cook by the inn, wants turtle meat and sells the spices for it.
   accept 567                          -- Dangerous!, the poster by the inn

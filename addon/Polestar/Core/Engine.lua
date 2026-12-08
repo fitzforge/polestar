@@ -3868,7 +3868,7 @@ end
 -- for a material taken from the bank, none from the mail: Own.materialPlace),
 -- named in the client's language where Polestar.Names has it.
 local function npcOf(goal)
-	local held = (goal.t == "auction" or goal.gather) and Own.materialPlace(goal)
+	local held = Own.takenFrom(goal)
 	if held then return held.npc, held.npc and (ns.Names.Npc(held.npc) or held.name) or nil end
 	local c = chosen(goal)
 	local npc, name
@@ -4946,7 +4946,7 @@ end
 -- (Own.recipeVendor).
 local function posOf(goal)
 	-- A material whose rest waits in the mail or the bank: there (Own.materialPlace).
-	local held = (goal.t == "auction" or goal.gather) and Own.materialPlace(goal)
+	local held = Own.takenFrom(goal)
 	if held then return held.map, held.x, held.y, held.f, nil, held.z end
 	local shop = Own.recipeVendor(goal)
 	if shop then return posOf(shop) end
@@ -5021,6 +5021,9 @@ local function checked(s, g)
 	local goal = guide.steps[s].goals[g]
 	-- A saved bag-count latch from an older Lookup guide is no acquisition.
 	if Own.freshGoal(goal) then return mark == "acquired" end
+	-- A latch the route stored on an item a later hand-in still asks for (a
+	-- library book passed by the catch-up, #5055) is no item in the bags.
+	if mark == true and Own.owedToHandIn(s, g, goal, Own.leftOut[guide.id]) then return false end
 	-- Old placement marks are not a player's answer to a manual task.
 	return goal.t ~= "task"
 end
@@ -5496,6 +5499,18 @@ function Own.materialPlace(goal)
 	end
 	Own.matPlaces[goal] = { gen = generation, ctx = contextGen, kind = kind, place = place }
 	return place or nil
+end
+
+-- Where a goal's item is taken from, when its rest waits in the mail or the
+-- bank (Own.materialPlace): a material's (an auction or gather goal), or an
+-- untied collect a later hand-in asks for (Own.handInsOf), whose quest is
+-- offered only while the item is in the bags (a library book put in the bank,
+-- #4280: its row read "collect" with nowhere to go). nil otherwise.
+function Own.takenFrom(goal)
+	if goal.t == "auction" or goal.gather or (goal.t == "collect" and not goal.quest and Own.handInsFor[goal]) then
+		return Own.materialPlace(goal)
+	end
+	return nil
 end
 
 -- A material goal's counts for the window (Core/Materials.lua), while it is
@@ -6079,6 +6094,63 @@ function Own.handInsOf(s, g, goal)
 	end
 	Own.handInsFor[goal] = hit
 	return hit or nil
+end
+
+-- The later `turnin` goals of Own.handInsOf's quests for untied collect goal g
+-- of step s, as flat (step, goal) pairs; nil without any (or before the quest
+-- database has answered). Remembered per goal.
+Own.handInGoalsFor = setmetatable({}, { __mode = "k" })
+function Own.handInGoals(s, g, goal)
+	local hit = Own.handInGoalsFor[goal]
+	if hit ~= nil then return hit or nil end
+	local qs = Own.handInsOf(s, g, goal)
+	if not qs then
+		if Own.handInsFor[goal] == false then Own.handInGoalsFor[goal] = false end
+		return nil
+	end
+	hit = {}
+	for t = s, #guide.steps do
+		local goals = guide.steps[t].goals
+		for j = t == s and g + 1 or 1, #goals do
+			local later = goals[j]
+			if later.t == "turnin" and not later.direct and not later.repeatable then
+				for _, q in ipairs(qs) do
+					if later.quest == q then
+						hit[#hit + 1], hit[#hit + 2] = t, j
+						break
+					end
+				end
+			end
+		end
+	end
+	Own.handInGoalsFor[goal] = hit
+	return hit
+end
+
+-- Whether untied collect goal g of step s gathers an item a later hand-in on
+-- the route still asks for (Own.handInsOf): that hand-in is the character's
+-- (its step and goal apply, its quest not done, skipped, left out by the
+-- catch-up or barred by a prerequisite). Such a collect is no stop on the way:
+-- quest work done past it does not pass it, and a latch the route stored on it
+-- does not count while the item is still owed, so it holds until the item is
+-- in the bags or that quest is handed in (#5055: a library book passed in
+-- Loch Modan, and the librarian later had no quest to offer). out: the
+-- catch-up's left-out quests.
+function Own.owedToHandIn(s, g, goal, out)
+	if goal.t ~= "collect" or goal.quest or not goal.item then return false end
+	local list = Own.handInGoals(s, g, goal)
+	if not list then return false end
+	local sk = skippedFor(guide.id)
+	for i = 1, #list, 2 do
+		local t, j = list[i], list[i + 1]
+		local h = guide.steps[t].goals[j]
+		local q = h.quest
+		if not questDone(q) and not (out and out[q]) and not (sk and sk[t]) and not Own.questSkipped(q) and not Own.goalSkipped(t, j)
+			and stepApplies(guide.steps[t]) and goalApplies(h) and not unavailableFor(h) then
+			return true
+		end
+	end
+	return false
 end
 
 -- Whether untied collect goal g of step s (one item at a time) feeds a later
@@ -7157,7 +7229,8 @@ local function place()
 			local now = not behind and through
 			for g, goal in ipairs(goals) do
 				local t = goal.t
-				local soft = (t ~= "task" and isManual(goal)) or latchable(goal) or isBagCount(goal)
+				-- An item a later hand-in still asks for is no stop on the way (Own.owedToHandIn, #5055).
+				local soft = ((t ~= "task" and isManual(goal)) or latchable(goal) or isBagCount(goal)) and not Own.owedToHandIn(s, g, goal, out)
 				-- What an update added holds nothing (Own.passAdded passes it).
 				if open(s, g, goal) and not gated(goal)
 					and not (soft and (behind or now or ((s < lastOut or whole) and travel(t))))
@@ -7606,7 +7679,7 @@ Own.WHO_VERBS = {
 -- interact (no quest) is still a visit to that object.
 function Own.whoOf(goal)
 	-- A material fetched from the mail or the bank (Own.materialPlace): done there.
-	local held = (goal.t == "auction" or goal.gather) and Own.materialPlace(goal)
+	local held = Own.takenFrom(goal)
 	if held then
 		if held.npc then return "npc", held.npc, ns.Names.Npc(held.npc) or held.name end
 		return "object", held.object, held.name
@@ -7953,7 +8026,7 @@ local function describe(goal, s)
 	-- A place goal's area (`area`) as the client names it, in its language.
 	local place = C.GetAreaName and C.GetAreaName(goal.area) or nil
 	-- A material whose rest waits in the mail or the bank (Own.materialPlace): taken from there.
-	local held = (t == "auction" or goal.gather) and Own.materialPlace(goal)
+	local held = Own.takenFrom(goal)
 	if held then return L["Take"], N.Item(goal.item) or goal.itemName, "item", held.where == "mail" and L["from your mail"] or L["from your bank"] end
 	-- A kill or talk on one of the game's placeholder targets (`logLine`, #2614: a
 	-- "[DNT] Kill Credit", "PvP Tower Credit Marker"): the objective in the quest

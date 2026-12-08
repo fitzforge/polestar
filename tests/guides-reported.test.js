@@ -19954,6 +19954,58 @@ for (const guide of FRESH_OPEN) {
 	});
 }
 
+// The sweep's last two (#3859): Hillsbrad Foothills 30-40 (Horde) and Duskwood & Redridge (Alliance) open on the
+// previous guide's road (Camp Taurajo, the Crossroads and Orgrimmar; Stormwind and Elwynn). Their openings carry
+// quests the chain takes on, so a jump on "none of the carried quests" cut them for chain players too. They jump, for
+// a player who has not handed in the previous guide's last quest, to the guide's first step in its own zone.
+const FRESH_AFTER = [
+	{ guide: 'forever/horde/30-40/01-hillsbrad-foothills.guide', before: 'forever/horde/07-ashenvale.guide', quest: 1153 },
+	{ guide: 'forever/alliance/04-redridge-mountains.guide', before: 'forever/alliance/06-ashenvale.guide', quest: 1075 },
+];
+for (const { guide, before, quest } of FRESH_AFTER) {
+	test(`#3859: ${guide} opened without the previous guide's last hand-in jumps to its own zone`, { skip }, () => {
+		const g = compiled(guide);
+		const prev = compiled(before);
+		assert.equal(prev.next, g.id, `${before} leads into it`);
+		const last = prev.steps.flatMap((s) => s.goals.filter((x) => x.t === 'turnin').map((x) => x.quest)).pop();
+		assert.equal(last, quest, `${quest} is the previous guide's last hand-in`);
+		const jumps = g.steps.flatMap((s, i) => (s.skipto || []).map((k) => ({ i, k })));
+		const first = g.steps.findIndex((s) => !s.when);
+		assert.ok(jumps.some(({ i }) => i === first), `the first step every character reaches carries a jump (step ${first + 1})`);
+		for (const { i, k } of jumps) {
+			assert.ok(k.when.k === 'turnedin' && k.when.neg && [].concat(k.when.q).includes(quest), `step ${i + 1}: jumps only without ${quest} handed in`);
+			const to = g.steps.findIndex((s) => s.label === k.to);
+			assert.ok(to > i, `step ${i + 1}: the jump goes forward`);
+			assert.ok(g.steps[to].goals.some((x) => x.map === g.zone) || g.steps[to].zone === g.zone, `step ${i + 1}: it lands in ${g.zoneName}`);
+		}
+	});
+}
+
+test('#3859: Hillsbrad Foothills 30-40 (Horde) opened fresh starts in Tarren Mill; off the previous guide it keeps the Barrens road', { skip }, () => {
+	const pack = buildSimPack(allGuides().filter((f) => f.startsWith('forever/horde/')));
+	try {
+		const g = pack.guides.find((x) => x.id === 'forever/horde/30-40/01-hillsbrad-foothills');
+		const first = (setup) => {
+			const [out] = playGuide(pack, g, {
+				race: 'Orc', faction: 'Horde', cls: 'WARRIOR', before: `w.moveTo(1424, 62.0, 20.0)\n${setup}`,
+				script: `stub.advance(11)
+local E = Polestar.Engine
+local i = E.GetStepIndex()
+local maps = {}
+for _, x in ipairs(E.GetGuide().steps[i].goals) do if x.map then maps[#maps + 1] = x.map end end
+emit({ i = i, title = E.GetGuide().steps[i].title, maps = maps })`,
+			});
+			return out;
+		};
+		const fresh = first('');
+		assert.equal(fresh.title, 'Tarren Mill', `a fresh open starts in Tarren Mill: ${JSON.stringify(fresh)}`);
+		const chain = first('w.complete({ 1153 })');
+		assert.notEqual(chain.title, 'Tarren Mill', `off the previous guide the opening stays: ${JSON.stringify(chain)}`);
+	} finally {
+		pack.dispose();
+	}
+});
+
 test('#3858: Feralas & Tanaris (Horde) opened fresh starts in Feralas; carrying a Stranglethorn errand keeps Stranglethorn', { skip }, () => {
 	const pack = buildSimPack(allGuides().filter((f) => f.startsWith('forever/horde/') || f === 'forever/40-50/shendralas.guide' || f === 'forever/50-60/mount-hyjal.guide'));
 	try {
