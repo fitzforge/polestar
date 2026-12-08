@@ -82,7 +82,7 @@ pub const STEP_KEYS: [&str; 13] = ["title", "note", "image", "label", "only", "w
 pub const IMAGE_KEYS: [&str; 3] = ["file", "w", "h"];
 /// A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order (`node`, a
 /// `taxi` predicate's flight master, sits where no other predicate has a value).
-pub const WHEN_KEYS: [&str; 23] = [
+pub const WHEN_KEYS: [&str; 24] = [
 	"k",
 	"neg",
 	"op",
@@ -106,12 +106,13 @@ pub const WHEN_KEYS: [&str; 23] = [
 	"standing",
 	"points",
 	"specs",
+	"way",
 ];
 // Keys only the profession/reputation/exploration/achievement verbs use sit
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 96] = [
+pub const GOAL_KEYS: [&str; 99] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
@@ -120,6 +121,8 @@ pub const GOAL_KEYS: [&str; 96] = [
 	"spellName",
 	// A `spec` goal's spells, of which a character learns one (format 12).
 	"specs",
+	// A `way` goal's key, the pick `when way` reads (format 13).
+	"way",
 	// A `buff` or `equip` goal the other way round: done while the aura is gone or the item is not worn (format 11).
 	"off",
 	"faction",
@@ -137,6 +140,8 @@ pub const GOAL_KEYS: [&str; 96] = [
 	"logLine",
 	"npc",
 	"npcName",
+	// A `kill`'s NPC friendly to Alliance, Horde or both ("A", "H", "AH"; none for a hostile one).
+	"npcFaction",
 	"object",
 	"objName",
 	"item",
@@ -211,6 +216,8 @@ pub const GOAL_KEYS: [&str; 96] = [
 	"fromAlso",
 	"fromId",
 	"fromAlsoId",
+	// How many more sources drop it as well as those two (#5516): "or 5 more".
+	"fromMore",
 	"fromNpcs",
 	// Per spot, the places in `fromNpcs` of the sources spawning there, where the spots hold more than it named (#1616).
 	"fromNpcsAt",

@@ -89,12 +89,82 @@ local function pair()
 	return { r, g, b, 1 }, not same and { r2, g2, b2, 1 } or nil
 end
 
+-- Each light is cut in three so the window's rounded corner bounds it: the
+-- corner's square as the corner art (Media/corner, the ground's own) in the
+-- light's colour, nearly even there; the row beside it and the rest as the
+-- glow, their texture coordinates set from the window's size. One quarter
+-- of the glow over the whole quarter of the window showed square past the
+-- rounded corners (#5224). `at`: the corner the light shines from.
+local HOME = "Interface\\AddOns\\Polestar_Skins\\Skins\\Lanterns\\Media\\"
+local R = 12 -- the corner's radius, in units
+-- Texture coordinates of the top-left corner art turned to each corner.
+local CORNER = {
+	TOPLEFT = { 0, 1, 0, 1 }, TOPRIGHT = { 1, 0, 0, 1 }, BOTTOMLEFT = { 0, 1, 1, 0 }, BOTTOMRIGHT = { 1, 0, 1, 0 },
+}
+local LIGHTS = {
+	-- key, corner, the quarter's far point, the glow's texture coordinates for the quarter (its centre at the corner)
+	{ key = "near", at = "TOPLEFT", tc = { 0.5, 1, 0.5, 1 } },
+	{ key = "far", at = "BOTTOMRIGHT", tc = { 0, 0.5, 0, 0.5 } },
+}
+-- The glow's own alpha over the corner's square (Media/UI/glow: 55% at the centre).
+local CORNER_GLOW = 0.53
+
+-- The three pieces of light `l` on `frame` (made once, kept in its store).
+local function lightPieces(frame, own, l)
+	local set = own["light:" .. l.key]
+	if set then return set end
+	local function tex(file)
+		local t = frame:CreateTexture(nil, "BACKGROUND", nil, -3)
+		t:SetTexture(file)
+		t:SetBlendMode("ADD")
+		return t
+	end
+	set = { corner = tex(HOME .. "corner"), row = tex(Theme.Media("glow")), rest = tex(Theme.Media("glow")) }
+	local c = CORNER[l.at]
+	set.corner:SetTexCoord(c[1], c[2], c[3], c[4])
+	set.corner:SetSize(R, R)
+	set.corner:SetPoint(l.at, frame, l.at, 0, 0)
+	set.row:SetHeight(R)
+	if l.at == "TOPLEFT" then
+		set.row:SetPoint("TOPLEFT", frame, "TOPLEFT", R, 0)
+		set.row:SetPoint("TOPRIGHT", frame, "TOP", 0, 0)
+		set.rest:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -R)
+		set.rest:SetPoint("BOTTOMRIGHT", frame, "CENTER", 0, 0)
+	else
+		set.row:SetPoint("BOTTOMLEFT", frame, "BOTTOM", 0, 0)
+		set.row:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -R, 0)
+		set.rest:SetPoint("TOPLEFT", frame, "CENTER", 0, 0)
+		set.rest:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, R)
+	end
+	own["light:" .. l.key] = set
+	return set
+end
+
+-- The glow's texture coordinates on the row and the rest of light `l` for a
+-- window of w by h: the parts of the quarter's coordinates they cover.
+local function lightCoords(set, l, w, h)
+	local qw, qh = w / 2, h / 2
+	if qw <= R or qh <= R then return end
+	local u0, u1, v0, v1 = l.tc[1], l.tc[2], l.tc[3], l.tc[4]
+	local function u(x) return u0 + (u1 - u0) * x / qw end
+	local function v(y) return v0 + (v1 - v0) * y / qh end
+	if l.at == "TOPLEFT" then
+		set.row:SetTexCoord(u(R), u(qw), v(0), v(R))
+		set.rest:SetTexCoord(u(0), u(qw), v(R), v(qh))
+	else
+		set.row:SetTexCoord(u(0), u(qw - R), v(qh - R), v(qh))
+		set.rest:SetTexCoord(u(0), u(qw), v(0), v(qh - R))
+	end
+end
+
 local function lights(frame, kit)
 	local own = kit.store(frame)
 	local first, second = pair()
 	if not second then
 		if own.lit then
-			for _, k in ipairs({ "glow:near", "glow:far" }) do if own[k] then own[k]:Hide() end end
+			for _, l in ipairs(LIGHTS) do
+				for _, t in pairs(own["light:" .. l.key] or {}) do t:Hide() end
+			end
 			own.lit = nil
 		end
 		return
@@ -105,16 +175,25 @@ local function lights(frame, kit)
 	-- window, and it follows the window as it is resized. Over the band's
 	-- sky and stars (Theme.Band's BACKGROUND -5 and -4), under the rest.
 	first[4], second[4] = 0.24, 0.2
-	local near = kit.glow(frame, { key = "near", color = first, layer = "BACKGROUND", sub = -3 })
-	near:ClearAllPoints()
-	near:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
-	near:SetPoint("BOTTOMRIGHT", frame, "CENTER", 0, 0)
-	near:SetTexCoord(0.5, 1, 0.5, 1)
-	local far = kit.glow(frame, { key = "far", color = second, layer = "BACKGROUND", sub = -3 })
-	far:ClearAllPoints()
-	far:SetPoint("TOPLEFT", frame, "CENTER", 0, 0)
-	far:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, 0)
-	far:SetTexCoord(0, 0.5, 0, 0.5)
+	local function layout()
+		for _, l in ipairs(LIGHTS) do
+			local set = own["light:" .. l.key]
+			if set then lightCoords(set, l, frame:GetWidth() or 0, frame:GetHeight() or 0) end
+		end
+	end
+	for i, l in ipairs(LIGHTS) do
+		local color = i == 1 and first or second
+		for part, t in pairs(lightPieces(frame, own, l)) do
+			-- The corner art is solid; the glow is 55% at its centre, a little less by the corner's edge.
+			t:SetVertexColor(color[1], color[2], color[3], color[4] * (part == "corner" and CORNER_GLOW or 1))
+			t:Show()
+		end
+	end
+	layout()
+	if not own.lightsHooked then
+		own.lightsHooked = true
+		frame:HookScript("OnSizeChanged", function() if own.lit then layout() end end)
+	end
 	own.lit = true
 end
 
@@ -126,14 +205,7 @@ end
 -- the selected tab a pool of the mood's light, its glow spilling below it.
 ---------------------------------------------------------------------------
 
-local HOME = "Interface\\AddOns\\Polestar_Skins\\Skins\\Lanterns\\Media\\"
 local WHITE = Theme.Media("white")
-local R = 12 -- the corner's radius, in units
-
--- Texture coordinates of the top-left corner art turned to each corner.
-local CORNER = {
-	TOPLEFT = { 0, 1, 0, 1 }, TOPRIGHT = { 1, 0, 0, 1 }, BOTTOMLEFT = { 0, 1, 1, 0 }, BOTTOMRIGHT = { 1, 0, 1, 0 },
-}
 
 -- The nine pieces of a rounded rectangle on `frame`, kept in its store
 -- under `key`: corners from `art`, the edges and the middle plain. With

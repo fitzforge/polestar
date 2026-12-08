@@ -8,6 +8,8 @@
 //   npm run test:reported -- --levels <Alliance.json>,<Horde.json> [options]
 //   node tools/reported-gate.js [options]
 //     --levels FILES   the calibrated level model's output per faction, for the danger gate (as tools/danger-gate.js)
+//     --archive DIR    the recordings archive, for the danger gate (as tools/danger-gate.js: the release candidate's
+//                      gate runs with it, so its baseline's rows are the census-settled flags)
 //     --only PARTS     run only these parts, comma-separated: node, seeds, cargo, danger (default all four)
 //     --forge BIN      the forge binary the seeds run with (default $FORGE, else rust/target/quick/forge)
 //     --threads N      test threads for each cargo run (default 4)
@@ -134,9 +136,15 @@ function notApplicable(t, guidesDir) {
 	return t.failures.length > 0 && t.failures.every((f) => (f.match(/forever\/[\w/.-]+?\.guide/g) || []).some(gone));
 }
 
+// The danger gate's arguments: the level model's output and, for a release candidate, the recordings archive whose
+// census settles who is a threat (as its baseline was reviewed: without it every npc of no side counts as hostile).
+function dangerArgs(opts) {
+	return ['--levels', opts.levels || '<Alliance.json>,<Horde.json>', ...(opts.archive ? ['--archive', opts.archive] : [])];
+}
+
 async function main(argv) {
-	const { opts, error } = parseArgs(argv, { flags: ['--list'], options: ['--levels', '--only', '--forge', '--threads'] });
-	const usage = 'usage: node tools/reported-gate.js [--levels <Alliance.json>,<Horde.json>] [--only node,seeds,cargo,danger] [--forge BIN] [--threads N] [--list]';
+	const { opts, error } = parseArgs(argv, { flags: ['--list'], options: ['--levels', '--archive', '--only', '--forge', '--threads'] });
+	const usage = 'usage: node tools/reported-gate.js [--levels <Alliance.json>,<Horde.json>] [--archive DIR] [--only node,seeds,cargo,danger] [--forge BIN] [--threads N] [--list]';
 	if (opts.help || error) {
 		console.error((error ? error + '\n' : '') + usage);
 		return opts.help ? 0 : 2;
@@ -159,7 +167,7 @@ async function main(argv) {
 		if (only.includes('node')) console.log(`node: node --test ${files.join(' ')}`);
 		if (only.includes('seeds')) console.log(`seeds: ${forge} judge seed-tests --guides guides --root .`);
 		if (only.includes('cargo')) for (const g of groups) console.log(`cargo: ${g.crate} ${g.target === 'lib' ? 'lib' : `--test ${g.target}`}: ${g.names.length} tests`);
-		if (only.includes('danger')) console.log(`danger: node tools/danger-gate.js --levels ${opts.levels || '<Alliance.json>,<Horde.json>'}`);
+		if (only.includes('danger')) console.log(`danger: node tools/danger-gate.js ${dangerArgs(opts).join(' ')}`);
 		return 0;
 	}
 
@@ -246,7 +254,7 @@ async function main(argv) {
 	}
 
 	if (only.includes('danger')) {
-		const { code } = await run(process.execPath, [path.join('tools', 'danger-gate.js'), '--levels', opts.levels]);
+		const { code } = await run(process.execPath, [path.join('tools', 'danger-gate.js'), ...dangerArgs(opts)]);
 		if (code === 1) blame([1575], 'danger gate: a new flag');
 		report.push({ part: 'danger', ok: code === 0, broken: code > 1, lines: [code === 0 ? 'no new flag' : code === 1 ? 'new flags: fix the guide or review them into data/danger-baseline.json' : `could not run (exit ${code})`] });
 	}

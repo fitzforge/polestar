@@ -585,8 +585,9 @@ pub struct Allow {
 
 /// The allow list (data/i18n/leaks-allow.json): products and terms that stay as they are, patterns
 /// (regular expressions in JavaScript's `u` syntax; {ARGS} and {COMMANDS} stand for the slash
-/// commands' arguments and the registered commands), and per locale the names the game keeps in
-/// English there.
+/// commands' arguments and the registered commands), per locale the names the game keeps in
+/// English there, and the credit lines' interface keys (creditKeys: a key starting with one of them),
+/// whose names and licences show as written.
 pub fn load_allow(root: &Path) -> Result<Allow, String> {
 	let file = allow_file(root);
 	let text = std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
@@ -619,10 +620,11 @@ pub fn load_allow(root: &Path) -> Result<Allow, String> {
 	static LATIN3: LazyLock<Regex> = LazyLock::new(|| Regex::new("[a-z]{3,}").unwrap());
 	let words = unique(products.iter().flat_map(|p| LATIN3.find_iter(&p.to_lowercase()).map(|m| m.as_str().to_string()).collect::<Vec<_>>()));
 	let lua = format!(
-		"products = {}, slashArgs = {{ {} }}, allowWords = {{ {} }}",
+		"products = {}, slashArgs = {{ {} }}, allowWords = {{ {} }}, creditKeys = {}",
 		lua_list(&products),
 		slash.iter().map(|a| format!("[{}] = true", s(a))).collect::<Vec<_>>().join(", "),
-		words.iter().map(|w| format!("[{}] = true", s(w))).collect::<Vec<_>>().join(", ")
+		words.iter().map(|w| format!("[{}] = true", s(w))).collect::<Vec<_>>().join(", "),
+		lua_list(&strs("creditKeys"))
 	);
 	Ok(Allow { all, locale, lua })
 }

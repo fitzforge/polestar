@@ -24,7 +24,7 @@
 --   about    About Free mode (About.lua): how it works in four drawn beats,
 --            when to use it, how to get back to a guide
 --
--- A row's tick leaves it out, its flag pins it first (Free.Pin); a click on
+-- A row's tick leaves it out, its pushpin pins it first (Free.Pin); a click on
 -- the row pins it too. Hovering a row, or a gamepad's focus on it, shows the
 -- game's quest tooltip with Polestar's lines (where, why, the objectives).
 --
@@ -168,6 +168,7 @@ local function questTip(r)
 		if where then lines[#lines + 1] = { where, Theme.TipColor("place") } end
 		local why = e.whyAll or e.why
 		if why then lines[#lines + 1] = { why, Theme.TipColor("textDim") } end
+		if e.rewardTip then lines[#lines + 1] = { e.rewardTip, Theme.TipColor("textDim") } end
 		for _, l in ipairs(e.lines or {}) do
 			if type(l.text) == "string" and l.text ~= "" then
 				lines[#lines + 1] = { l.text, Theme.TipColor(l.finished and "success" or "text") }
@@ -210,7 +211,7 @@ local function segment(label, key)
 end
 
 -- A route row: the number in the gutter, the title over its why line, then
--- progress, the walk, XP and zone, and the quiet flag and tick at the end.
+-- progress, the walk, XP and zone, and the quiet pushpin and tick at the end.
 local function newRow(q)
 	local r = CreateFrame("Button", nil, body)
 	r:SetHeight(ROW_H)
@@ -243,7 +244,7 @@ local function newRow(q)
 	r.XP:SetWidth(XP_W)
 	r.Zone = oneLine(W.Text(r, "small", "place"))
 	r.Zone:SetWidth(ZONE_W)
-	r.Pin = W.IconButton(r, "flag", 24, nil, function() P.TogglePin(r.psQuest, r.psPinned) end, 13)
+	r.Pin = W.IconButton(r, "pin-open", 24, nil, function() P.TogglePin(r.psQuest, r.psPinned) end, 13)
 	r.Check = W.Checkbox(r, function() P.LeaveOut(r.psQuest) end)
 	r:SetScript("OnClick", function() P.TogglePin(r.psQuest, r.psPinned) end)
 	r:SetScript("OnEnter", questTip)
@@ -323,7 +324,7 @@ function P.Build(parent, shell)
 	-- About show while off; Turn off, the hero's centrepiece while on.
 	parts.Start = W.Button(body, L["Activate Free mode"], function() P.Start() end, { primary = true, height = START_H, icon = "icon-freemode" })
 	parts.Activate = W.Button(body, L["Activate Free mode"], function() P.Start() end, { primary = true, height = START_H, icon = "icon-freemode" })
-	parts.Stop = W.Button(body, L["Turn off Free mode"], function() P.Stop() end, { height = START_H, icon = "close" })
+	parts.Stop = W.Button(body, L["Turn off Free mode"], function() P.Stop() end, { height = START_H, icon = "power" })
 	-- Your quests: whether Free mode is on.
 	parts.StatusIcon = W.Tex(body, "ARTWORK", "icon-freemode", "accent")
 	parts.StatusIcon:SetSize(16, 16)
@@ -441,6 +442,8 @@ local function paintRow(r, e, width)
 	r.Check:Show()
 	r.Pin:ClearAllPoints()
 	r.Pin:SetPoint("RIGHT", r, "RIGHT", -34, 0)
+	-- A pushpin: its outline, quiet, until the quest is pinned; then filled, in the accent.
+	W.SetIcon(r.Pin, e.pinned and "pin" or "pin-open")
 	W.SetIconState(r.Pin, e.pinned, true)
 	r.Pin:SetAlpha(e.pinned and 1 or QUIET)
 	r.Pin:Show()
@@ -456,7 +459,8 @@ local function paintRow(r, e, width)
 	if zoned then right = right - ZONE_W - 12 end
 	r.XP:ClearAllPoints()
 	r.XP:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10 - dy)
-	r.XP:SetText(e.xp and format(L["%s XP"], ns.Thousands(e.xp)) or "")
+	-- At the level cap a quest pays no XP: the reward that weighs most in its place (Free.Reward), same width.
+	r.XP:SetText((e.xp and format(L["%s XP"], ns.Thousands(e.xp))) or e.reward or "")
 	right = right - XP_W - 8
 	r.Walk:ClearAllPoints()
 	r.Walk:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10 - dy)
@@ -533,10 +537,14 @@ local function entries(list, byQuest, on, info, visible)
 	for i, row in ipairs(list) do
 		local q = byQuest[row.quest] or {}
 		local done, total, lines = progressOf(row.quest)
+		-- A group's quest says so first ("Dungeon: Blackrock Spire", "Needs a group").
+		local w = why[i]
+		local reward, rewardTip = Free.Reward(row)
+		if row.tag then w = w and (row.tag .. " \194\183 " .. w) or row.tag end
 		out[i] = {
 			n = i, quest = row.quest, title = row.title, level = row.qlvl or q.level, plevel = plevel,
-			why = why[i], whyAll = Free.Reasons(list, i), ready = row.ready, done = done, total = total, lines = lines,
-			travel = row.travel, xp = row.xp, zone = q.zoneName, pinned = pin == row.quest,
+			why = w, whyAll = Free.Reasons(list, i), ready = row.ready, done = done, total = total, lines = lines,
+			travel = row.travel, xp = row.xp, reward = reward, rewardTip = rewardTip, zone = q.zoneName, pinned = pin == row.quest,
 			current = on and i == 1 and not info.hint or false, ender = row.ender, enderName = row.enderName,
 			placeZone = row.ready and row.place and row.place.map and ns.Compat.MapName(row.place.map) or nil,
 		}
@@ -561,6 +569,10 @@ local function layOrder(x, y, pick)
 	parts.PickLabel:SetPoint("LEFT", body, "TOPLEFT", x, -(y + SEG_H / 2))
 	parts.PickLabel:Show()
 	local sx = x + math.ceil(W.TextWidth(parts.PickLabel)) + 14
+	-- The third order is the best rewards at the level cap (the door's Free.PickLabel).
+	W.SetButtonText(parts.XP, Free.PickLabel("xp"))
+	parts.XP.psTip, parts.XP.psTipLines = Free.PickLabel("xp"), { Free.PickRule("xp") }
+	parts.Balanced.psTipLines = { Free.PickRule("balanced") }
 	for _, b in ipairs({ parts.Balanced, parts.Near, parts.XP }) do
 		paintSegment(b, b.psKey == pick)
 		at(b, sx, y)
@@ -625,7 +637,8 @@ local function layRoute(list, first, last, x, y, width)
 			y = y + ROW_H
 			local s = list[k]
 			shown[#shown + 1] = { n = s.n, quest = s.quest, title = s.title, why = s.why, current = s.current, pinned = s.pinned, ready = s.ready,
-				progress = s.ready and "ready" or (s.total and format("%d/%d", s.done, s.total)) or nil, travel = s.travel, xp = s.xp, zone = s.zone }
+				progress = s.ready and "ready" or (s.total and format("%d/%d", s.done, s.total)) or nil, travel = s.travel, xp = s.xp, reward = s.reward,
+				rewardTip = s.rewardTip, zone = s.zone }
 		end
 		i = j + 1
 	end

@@ -118,6 +118,9 @@ Travel.LEARN_FP = LEARN_FP -- the planner's copy (planBody is at Lua 5.1's upval
 -- yards: a flight master this close to the target is the target's own, the one a trip there lands at. A flight away
 -- from it never leaves it behind for that target (#5001): flying back to it is no going round in circles.
 Travel.TARGET_FP = 300
+-- The cost factor of a walk into the target nobody measured once the walking engine found no walk from the player
+-- to it (planBody's #3482 rule): a way whose walk in was measured wins over it unless it is three times as long.
+Travel.NO_WALK = 3
 -- The near walk over a zone border the crossing data closes (Nav.PlanRoute's p.nearWalk, #1543): a target within
 -- CROSS straight yards (Walk.lua's MEASURE_NEAR: so near, no walk is measured) is walked to straight once the walking
 -- engine has found that walk at most SLACK x the straight yards + PAD long, or longer but within the hold all the way
@@ -857,8 +860,54 @@ Travel.RIDING = {
 -- last one left before it starts (`n`: the vertices it used, `paths`: its
 -- path nodes). A plan made while another runs (a walk cost or hook planning
 -- again) makes its own; planRoute below hands them out.
-local planScratch = { busy = false, n = 0, paths = 0, vc = {}, vx = {}, vy = {}, vkind = {}, vref = {}, vzone = {}, pathV = {},
+local planScratch = { busy = false, n = 0, vn = 0, keys = 0, dn = 0, nt = 0, touched = {}, paths = 0, vc = {}, vx = {}, vy = {}, vkind = {}, vref = {}, vzone = {}, pathV = {},
 	dist = {}, tm = {}, prev = {}, via = {}, done = {}, wflags = {}, stranded = {}, onFoot = {}, hk = {}, hv = {}, tw = {}, ty = {}, nw = {} }
+
+-- The static graph: a plan's vertices but its start and target (flight masters, docks and portal ends,
+-- crossing ends, chain nodes, the learned path nodes of the two continents) and the walk links among them
+-- depend on the data and the character, not on where it starts or ends, yet every plan built them again: half
+-- a travel estimate's time (a pick-up guide rebuilt at login asks about 200). A plain plan (no skips, no
+-- Hearthstone or teleport landings: the estimates between two places) keeps the graph it built here, with the
+-- links it made in their order, and the next plain plan whose graph would be the same (GraphCodes: the data and
+-- zone versions, the learned paths, the two continents, and each flight master's, dock's and portal's place in
+-- it) writes only its start and target and makes its own links where they were made, so it searches the same
+-- graph, in the same order, as one built afresh. One graph per pair of continents (a pick-up guide's estimates go
+-- between the two continents and within each): [lower .. ":" .. higher continent] = { codes, graph }.
+Travel.graphMemo = {}
+function Travel.GraphCodes(p, tg, walkOnly, faction, known)
+	if p.skip or not (walkOnly or p.noHearth or p.noStone or not p.hearth) or (not walkOnly and p.teleports and #p.teleports > 0) then return nil end
+	local codes = { Travel.version, Travel.dataVersion, pathCount, walkOnly and 1 or 0, p.noFlights and 1 or 0, math.min(p.c, tg.c), math.max(p.c, tg.c) }
+	local maybe, seen, level = p.maybe, p.seen, p.level
+	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
+		local code = 0
+		if not allowed(node.faction, faction, node.class) then
+			code = 0
+		elseif known[node.id] or node.class then
+			code = 2
+		elseif node.c ~= p.c and node.c ~= tg.c then
+			code = 0
+		elseif maybe and seen and maybe(node, seen, level) then
+			code = 3
+		else
+			code = 4
+		end
+		codes[#codes + 1] = code
+	end
+	for _, t in ipairs(walkOnly and {} or transports) do codes[#codes + 1] = allowed(t.faction, faction) and 1 or 0 end
+	for _, t in ipairs(walkOnly and {} or portals) do
+		codes[#codes + 1] = (allowed(t.faction, faction, nil, t.race) and not (t.item and not (p.items and p.items[t.item]))) and 1 or 0
+	end
+	local memo = Travel.graphMemo[codes[6] .. ":" .. codes[7]]
+	local old = memo and memo.codes
+	if old and #old == #codes then
+		local same = true
+		for i = 1, #codes do
+			if old[i] ~= codes[i] then same = false; break end
+		end
+		if same then return memo.graph, codes end
+	end
+	return nil, codes
+end
 
 local function planBody(p, S)
 	-- (planRoute's own constants: the file's main chunk keeps clear of Lua 5.1's 200 locals)
@@ -885,17 +934,41 @@ local function planBody(p, S)
 
 	-- Vertices (vzone: the zone on a continent with crossing data)
 	local vc, vx, vy, vkind, vref, vzone
+	-- G: the static graph kept (Travel.GraphCodes), whose vertices this plan searches; codes: a plain plan's graph
+	-- codes, kept with the graph it builds when G is nil.
+	local G, codes
+	if S then G, codes = Travel.GraphCodes(p, tg, walkOnly, faction, known) end
 	if S then
 		vc, vx, vy, vkind, vref, vzone = S.vc, S.vx, S.vy, S.vkind, S.vref, S.vzone
-		-- What the last plan left past this one's own writes (dist and the
-		-- dense arrays are written for every vertex below; the search's arrays
-		-- hold two arrivals per vertex, #2812).
+		-- What the last plan left past this one's own writes (the dense arrays are written for every vertex below; the
+		-- search's arrays hold two arrivals per vertex, #2812). Only the entries the last search wrote (S.touched, its
+		-- start and every arrival it relaxed) and the key vertices' walks to the target: clearing all 2 * S.n was
+		-- a tenth of an estimate. A plan stopped part way (S.nt nil) clears them all.
 		local tm, prev, via, done, wflags, stranded, onFoot, tw, ty, nw = S.tm, S.prev, S.via, S.done, S.wflags, S.stranded, S.onFoot, S.tw, S.ty, S.nw
-		for i = 1, S.n do
-			vref[i], vzone[i], stranded[i], onFoot[i], tw[i], ty[i], nw[i] = nil, nil, nil, nil, nil, nil, nil
+		local touched, nt, last = S.touched, S.nt, S.n
+		if nt and last > 0 then
+			local dist = S.dist
+			for j = 0, nt do
+				local i = j == 0 and 1 or touched[j]
+				tm[i], prev[i], via[i], done[i], wflags[i], dist[i] = nil, nil, nil, nil, nil, huge
+				local u = (i - 1) % last + 1
+				stranded[u], onFoot[u] = nil, nil
+			end
+			for i = 1, S.keys do tw[i], ty[i], nw[i] = nil, nil, nil end
+		else
+			for i = 1, S.n do
+				stranded[i], onFoot[i], tw[i], ty[i], nw[i] = nil, nil, nil, nil, nil
+			end
+			for i = 1, 2 * S.n do
+				tm[i], prev[i], via[i], done[i], wflags[i] = nil, nil, nil, nil, nil
+			end
+			S.dn = 0
 		end
-		for i = 1, 2 * S.n do
-			tm[i], prev[i], via[i], done[i], wflags[i] = nil, nil, nil, nil, nil
+		S.nt = nil
+		if G then
+			vc, vx, vy, vkind, vref, vzone = G.vc, G.vx, G.vy, G.vkind, G.vref, G.vzone
+		else
+			for i = 1, S.vn do vref[i], vzone[i] = nil, nil end
 		end
 	else
 		vc, vx, vy, vkind, vref, vzone = {}, {}, {}, {}, {}, {}
@@ -906,10 +979,8 @@ local function planBody(p, S)
 	-- (Travel.zoneOfPoint, emptied with the zone data). `zone`: the zone already known (false: none). A point with a
 	-- floor height (key.z: a dock's or portal end's, a chain node's) may stand in a place only portals reach (#1970).
 	local zoneMemo = Travel.zoneOfPoint
-	local function add(kind, c, wx, wy, ref, map, key, zone)
-		if p.work then p.work() end
-		n = n + 1
-		vc[n], vx[n], vy[n], vkind[n], vref[n] = c, wx, wy, kind, ref
+	local function put(i, kind, c, wx, wy, ref, map, key, zone)
+		vc[i], vx[i], vy[i], vkind[i], vref[i] = c, wx, wy, kind, ref
 		if covered[c] then
 			if zone == nil then
 				zone = key and zoneMemo[key]
@@ -919,16 +990,29 @@ local function planBody(p, S)
 					if info and info.c == c then zoneMemo[key] = zone end
 				end
 			end
-			vzone[n] = zone or nil
+			vzone[i] = zone or nil
 		end
-		return n
+		return i
+	end
+	local function add(kind, c, wx, wy, ref, map, key, zone)
+		if p.work then p.work() end
+		n = n + 1
+		return put(n, kind, c, wx, wy, ref, map, key, zone)
 	end
 	-- A start in a place only portals reach (p.place: Travel.Placed saw the player go in) is there, whatever its floor.
 	local startZone = covered[p.c] and (p.place or Travel.ZoneOf(p.map, p.c, p.wx, p.wy, nil, p.z, nil, p.clientZ or false) or false)
-	add(START, p.c, p.wx, p.wy, nil, p.map, nil, startZone)
 	-- The target's zone is where the walking maps put its point (zoneOf's `target`, #1694), or with its height the
 	-- place only portals reach that holds it (the mage trainers under the Wizard's Sanctum, #1970).
-	add(TARGET, tg.c, tg.wx, tg.wy, tg, tg.map, nil, covered[tg.c] and (Travel.ZoneOf(tg.map, tg.c, tg.wx, tg.wy, true, tg.z) or false) or nil)
+	local targetZone = covered[tg.c] and (Travel.ZoneOf(tg.map, tg.c, tg.wx, tg.wy, true, tg.z) or false) or nil
+	if G then
+		vzone[1], vzone[2] = nil, nil -- the last plain plan's
+		put(1, START, p.c, p.wx, p.wy, nil, p.map, nil, startZone)
+		put(2, TARGET, tg.c, tg.wx, tg.wy, tg, tg.map, nil, targetZone)
+		n = G.n
+	else
+		add(START, p.c, p.wx, p.wy, nil, p.map, nil, startZone)
+		add(TARGET, tg.c, tg.wx, tg.wy, tg, tg.map, nil, targetZone)
+	end
 	-- learnV[v]: a flight master of the player's not learnt yet, on the start's or the target's continent. Talking
 	-- to it learns it and opens its flight map, so it is walked to and flown from like a known one, never flown to
 	-- (its flights go only to known ones): Ironforge's beside a player who has Menethil Harbor (#1174). Its flight
@@ -942,122 +1026,133 @@ local function planBody(p, S)
 	-- whole, it took every flight beyond it too: Gadgetzan flown away from with Muigin the target, the route from
 	-- Talrendis Point flew to Thalanaar and rode through Tanaris into Un'Goro Crater (#4413), where the flight to
 	-- Marshal's Refuge, by Theramore and Gadgetzan, lands beside him.
-	local taxiV, learnV, maybeV, passV = {}, {}, {}, {}
+	local taxiV, learnV, maybeV, passV, rideTo, rideCost, dockEnd, dockOf, dockSide, portalV
+	local innV, teleV, bindV, tie, crossV, chainV, keys, pathV
+	local departure = p.departure
 	local skip, maybe, seen, level = p.skip, p.maybe, p.seen, p.level
-	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
-		if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
-			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
-			and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
-			-- skipped, or left behind, the start not back at it and the target not by it: flown over only
-			if known[node.id] and allowed(node.faction, faction, node.class) then
+	if G then
+		taxiV, learnV, maybeV, passV = G.taxiV, G.learnV, G.maybeV, G.passV
+		rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = G.rideTo, G.rideCost, G.dockEnd, G.dockOf, G.dockSide, G.portalV
+		innV, teleV, bindV, tie = false, {}, {}, {} -- a plain plan has no inn or teleport landing
+		crossV, chainV, keys, pathV = G.crossV, G.chainV, G.keys, G.pathV
+	else
+		taxiV, learnV, maybeV, passV = {}, {}, {}, {}
+		for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
+			if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
+				and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
+				and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
+				-- skipped, or left behind, the start not back at it and the target not by it: flown over only
+				if known[node.id] and allowed(node.faction, faction, node.class) then
+					local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
+					taxiV[node.id], passV[v] = v, true
+				end
+			elseif not allowed(node.faction, faction, node.class) then
+				-- the other faction's, or another class's
+			elseif known[node.id] or node.class then
+				taxiV[node.id] = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
+			elseif node.c ~= p.c and node.c ~= tg.c then
+				-- on another continent: not on the way
+			elseif maybe and seen and maybe(node, seen, level) then
 				local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
-				taxiV[node.id], passV[v] = v, true
+				taxiV[node.id], maybeV[v] = v, true
+			else
+				learnV[add(TAXI, node.c, node.wx, node.wy, node, node.map, node)] = true
 			end
-		elseif not allowed(node.faction, faction, node.class) then
-			-- the other faction's, or another class's
-		elseif known[node.id] or node.class then
-			taxiV[node.id] = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
-		elseif node.c ~= p.c and node.c ~= tg.c then
-			-- on another continent: not on the way
-		elseif maybe and seen and maybe(node, seen, level) then
-			local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
-			taxiV[node.id], maybeV[v] = v, true
-		else
-			learnV[add(TAXI, node.c, node.wx, node.wy, node, node.map, node)] = true
 		end
+		rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = {}, {}, {}, {}, {}, {}
+		for _, t in ipairs(walkOnly and {} or transports) do
+			if allowed(t.faction, faction) and not (skip and skip.transports[t]) then
+				-- The dock: the end's board point on the deck when its ship lies off the pier.
+				local da, db = t.a.board or t.a, t.b.board or t.b
+				local va = add(DOCK, da.c, da.wx, da.wy, t, da.map, da)
+				local vb = add(DOCK, db.c, db.wx, db.wy, t, db.map, db)
+				rideTo[va], rideTo[vb] = vb, va
+				rideCost[va], rideCost[vb] = t.waitA + t.ab, t.waitB + t.ba
+				dockEnd[va], dockEnd[vb] = da, db
+				dockOf[va], dockOf[vb] = t, t
+				dockSide[va], dockSide[vb] = "a", "b"
+			end
+		end
+		-- Walk-in portals: a ride one way, from a to b.
+		for _, t in ipairs(walkOnly and {} or portals) do
+			if allowed(t.faction, faction, nil, t.race) and not (t.item and not (p.items and p.items[t.item])) and not (skip and skip.transports[t]) then
+				local va = add(DOCK, t.a.c, t.a.wx, t.a.wy, t, t.a.map, t.a)
+				local vb = add(DOCK, t.b.c, t.b.wx, t.b.wy, t, t.b.map, t.b)
+				rideTo[va], rideCost[va] = vb, t.seconds
+				dockEnd[va], dockEnd[vb] = t.a, t.b
+				dockOf[va], dockOf[vb] = t, t
+				dockSide[va], dockSide[vb] = "a", "b"
+				portalV[va], portalV[vb] = true, true
+			end
+		end
+		innV = not walkOnly and not p.noHearth and not p.noStone and p.hearth and add(INN, p.hearth.c, p.hearth.wx, p.hearth.wy, p.hearth, p.hearth.map, p.hearth)
+		-- Class teleports: { spell, name, to = point, cast = seconds, ready = seconds until castable }.
+		-- Never one that lands in the zone or city the player stands in: a Mage in
+		-- Stormwind is not sent to Teleport: Stormwind to cross the city (#1515).
+		-- A teleport to the bind point (`bind`: a Shaman's Astral Recall) lands at
+		-- the inn the Hearthstone takes the player to (p.hearth) and is weighed by
+		-- the Hearthstone's rules, not a class teleport's (bindV: HEARTH_MARGIN,
+		-- Nav.PlanRoute's hold); p.noHearth leaves it out with the Hearthstone.
+		-- With both at hand, the one whose full cooldown is shorter (as the client
+		-- tells it: p.hearthLength, e.length) is spent, by a cost under a second
+		-- (`tie`); the Hearthstone when the client tells either length not.
+		teleV, bindV, tie = {}, {}, {}
+		for _, e in ipairs(walkOnly and {} or p.teleports or {}) do
+			local to = e.to
+			if e.bind then
+				to = not p.noHearth and p.hearth
+				if to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell]) then
+					local v = add(INN, to.c, to.wx, to.wy, to, to.map, to)
+					bindV[v] = e
+					if p.hearthLength and e.length then
+						tie[innV or 0], tie[v] = p.hearthLength / 3600, e.length / 3600
+					else
+						tie[v] = 0.5
+					end
+				end
+			elseif to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell])
+				and not (p.map and to.map == p.map) then
+				-- Arrived at like an inn: walked from, never walked to.
+				teleV[add(INN, to.c, to.wx, to.wy, to, to.map, to)] = e
+			end
+		end
+		-- Crossing ends and chain nodes, on continents walked through crossing data.
+		crossV, chainV = {}, {}
+		if zoned then
+			for _, e in ipairs(crossEnds) do
+				if covered[e.c] then crossV[e] = add(CROSS, e.c, e.wx, e.wy, e, e.map, e) end
+			end
+			for _, ch in ipairs(chains) do
+				local nodes = ch.nodes
+				for k, nd in ipairs(nodes) do
+					if covered[nd.c] then
+						local mouth = k == 1 or (k == #nodes and ch.open == "both")
+						chainV[nd] = add(mouth and CHAIN or DARK, nd.c, nd.wx, nd.wy, nd, nd.map, nd)
+					end
+				end
+			end
+		end
+		keys = n
+		if S then S.keys = keys end
+		pathV = S and S.pathV or {}
+		for i = 1, pathCount do
+			if p.work and i % 32 == 0 then p.work() end
+			local c = pathC[i]
+			if (c == p.c or c == tg.c) and n - keys < MAX_PATH_VERTICES then
+				pathV[i] = add(PATH, c, pathX[i], pathY[i], i)
+				if covered[c] then vzone[n] = pathZoneOf(i) end
+			else
+				pathV[i] = nil
+			end
+		end
+		if S then
+			for i = pathCount + 1, S.paths do pathV[i] = nil end
+			S.paths = pathCount
+		end
+		if S then S.vn = n end
 	end
 	local boarding = p.liveTaxi and not walkOnly and not p.noFlights and Travel.BoardingAt(p.c, p.wx, p.wy, p.z, faction)
 	if boarding and not (taxiV[boarding.node.id] and not passV[taxiV[boarding.node.id]]) then boarding = nil end
-	local rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = {}, {}, {}, {}, {}, {}
-	for _, t in ipairs(walkOnly and {} or transports) do
-		if allowed(t.faction, faction) and not (skip and skip.transports[t]) then
-			-- The dock: the end's board point on the deck when its ship lies off the pier.
-			local da, db = t.a.board or t.a, t.b.board or t.b
-			local va = add(DOCK, da.c, da.wx, da.wy, t, da.map, da)
-			local vb = add(DOCK, db.c, db.wx, db.wy, t, db.map, db)
-			rideTo[va], rideTo[vb] = vb, va
-			rideCost[va], rideCost[vb] = t.waitA + t.ab, t.waitB + t.ba
-			dockEnd[va], dockEnd[vb] = da, db
-			dockOf[va], dockOf[vb] = t, t
-			dockSide[va], dockSide[vb] = "a", "b"
-		end
-	end
-	-- Walk-in portals: a ride one way, from a to b.
-	for _, t in ipairs(walkOnly and {} or portals) do
-		if allowed(t.faction, faction, nil, t.race) and not (t.item and not (p.items and p.items[t.item])) and not (skip and skip.transports[t]) then
-			local va = add(DOCK, t.a.c, t.a.wx, t.a.wy, t, t.a.map, t.a)
-			local vb = add(DOCK, t.b.c, t.b.wx, t.b.wy, t, t.b.map, t.b)
-			rideTo[va], rideCost[va] = vb, t.seconds
-			dockEnd[va], dockEnd[vb] = t.a, t.b
-			dockOf[va], dockOf[vb] = t, t
-			dockSide[va], dockSide[vb] = "a", "b"
-			portalV[va], portalV[vb] = true, true
-		end
-	end
-	local departure = p.departure
-	local innV = not walkOnly and not p.noHearth and not p.noStone and p.hearth and add(INN, p.hearth.c, p.hearth.wx, p.hearth.wy, p.hearth, p.hearth.map, p.hearth)
-	-- Class teleports: { spell, name, to = point, cast = seconds, ready = seconds until castable }.
-	-- Never one that lands in the zone or city the player stands in: a Mage in
-	-- Stormwind is not sent to Teleport: Stormwind to cross the city (#1515).
-	-- A teleport to the bind point (`bind`: a Shaman's Astral Recall) lands at
-	-- the inn the Hearthstone takes the player to (p.hearth) and is weighed by
-	-- the Hearthstone's rules, not a class teleport's (bindV: HEARTH_MARGIN,
-	-- Nav.PlanRoute's hold); p.noHearth leaves it out with the Hearthstone.
-	-- With both at hand, the one whose full cooldown is shorter (as the client
-	-- tells it: p.hearthLength, e.length) is spent, by a cost under a second
-	-- (`tie`); the Hearthstone when the client tells either length not.
-	local teleV, bindV, tie = {}, {}, {}
-	for _, e in ipairs(walkOnly and {} or p.teleports or {}) do
-		local to = e.to
-		if e.bind then
-			to = not p.noHearth and p.hearth
-			if to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell]) then
-				local v = add(INN, to.c, to.wx, to.wy, to, to.map, to)
-				bindV[v] = e
-				if p.hearthLength and e.length then
-					tie[innV or 0], tie[v] = p.hearthLength / 3600, e.length / 3600
-				else
-					tie[v] = 0.5
-				end
-			end
-		elseif to and to.c and to.wx and to.wy and not (skip and skip.spells[e.spell])
-			and not (p.map and to.map == p.map) then
-			-- Arrived at like an inn: walked from, never walked to.
-			teleV[add(INN, to.c, to.wx, to.wy, to, to.map, to)] = e
-		end
-	end
-	-- Crossing ends and chain nodes, on continents walked through crossing data.
-	local crossV, chainV = {}, {}
-	if zoned then
-		for _, e in ipairs(crossEnds) do
-			if covered[e.c] then crossV[e] = add(CROSS, e.c, e.wx, e.wy, e, e.map, e) end
-		end
-		for _, ch in ipairs(chains) do
-			local nodes = ch.nodes
-			for k, nd in ipairs(nodes) do
-				if covered[nd.c] then
-					local mouth = k == 1 or (k == #nodes and ch.open == "both")
-					chainV[nd] = add(mouth and CHAIN or DARK, nd.c, nd.wx, nd.wy, nd, nd.map, nd)
-				end
-			end
-		end
-	end
-	local keys = n
-	local pathV = S and S.pathV or {}
-	for i = 1, pathCount do
-		if p.work and i % 32 == 0 then p.work() end
-		local c = pathC[i]
-		if (c == p.c or c == tg.c) and n - keys < MAX_PATH_VERTICES then
-			pathV[i] = add(PATH, c, pathX[i], pathY[i], i)
-			if covered[c] then vzone[n] = pathZoneOf(i) end
-		else
-			pathV[i] = nil
-		end
-	end
-	if S then
-		for i = pathCount + 1, S.paths do pathV[i] = nil end
-		S.paths = pathCount
-	end
 
 	-- Inside a chain: the start and the target attach only to its nearest node and that node's neighbours (one in a
 	-- place only portals reach is in no chain).
@@ -1065,22 +1160,45 @@ local function planBody(p, S)
 	local targetIn = zoned and covered[tg.c] and not Travel.places[vzone[2]] and insideChain(tg.c, tg.wx, tg.wy, tg.z, true) or nil
 
 	-- Explicit walk links: crossing pairs, chain neighbours, attachments.
-	local extra = {}
+	-- A kept graph's links are its own lists, read through extra; a list this plan adds to is copied first (its
+	-- crossing and chain links, then this plan's, then its dock links: the order a graph built afresh has).
+	local extra = G and setmetatable({}, { __index = G.extra }) or {}
+	local copied = G and {}
 	local onCross = {} -- [far end vertex] = true: the start is on that crossing
-	local dockIn = {} -- [dock vertex] = true: inside a chain, reached through it only
-	local function link(u, v)
+	local dockIn = G and G.dockIn or {} -- [dock vertex] = true: inside a chain, reached through it only
+	-- The static graph's links (u, v, yards), in the order they were made: crossing pairs (a), chain neighbours
+	-- (b), docks inside chains (c), recorded while a plain plan builds its graph (`ops`, the part being made) and
+	-- made again from the record by the next.
+	local made = codes and not G and { a = {}, b = {}, c = {} } or nil
+	local ops
+	local function link(u, v, d)
 		if not (u and v) then return end
-		local l = extra[u]
+		local l = rawget(extra, u)
 		if not l then
 			l = {}
+			local kept = G and G.extra[u]
+			if kept then
+				for i = 1, G.split[u] or 0 do l[i] = kept[i] end
+				copied[#copied + 1] = u
+			end
 			extra[u] = l
 		end
+		d = d or yards(vc[u], vx[u], vy[u], vc[v], vx[v], vy[v])
 		l[#l + 1] = v
-		l[#l + 1] = yards(vc[u], vx[u], vy[u], vc[v], vx[v], vy[v])
+		l[#l + 1] = d
+		if ops then
+			ops[#ops + 1] = u
+			ops[#ops + 1] = v
+			ops[#ops + 1] = d
+		end
 	end
 	if zoned then
-		for _, e in ipairs(crossEnds) do
-			if crossV[e] and not e.noCross then link(crossV[e], crossV[e.partner]) end
+		if not G then
+			ops = made and made.a
+			for _, e in ipairs(crossEnds) do
+				if crossV[e] and not e.noCross then link(crossV[e], crossV[e.partner]) end
+			end
+			ops = nil
 		end
 		-- A start already on a crossing (walked past its near end, or that end
 		-- skipped and still nearer the far end than the ends are to each other)
@@ -1122,13 +1240,17 @@ local function planBody(p, S)
 				end
 			end
 		end
-		for _, ch in ipairs(chains) do
-			local nodes = ch.nodes
-			for k = 1, #nodes - 1 do
-				local a, b = chainV[nodes[k]], chainV[nodes[k + 1]]
-				link(a, b)
-				link(b, a)
+		if not G then
+			ops = made and made.b
+			for _, ch in ipairs(chains) do
+				local nodes = ch.nodes
+				for k = 1, #nodes - 1 do
+					local a, b = chainV[nodes[k]], chainV[nodes[k + 1]]
+					link(a, b)
+					link(b, a)
+				end
 			end
+			ops = nil
 		end
 		local function near(nd, fn)
 			local nodes = nd.chain.nodes
@@ -1154,7 +1276,13 @@ local function planBody(p, S)
 		-- reached like an inside target: through its nearest node and that node's neighbours only. Which node is the
 		-- data's alone (the dock's spot and floor, the chains): worked out once per dock (Travel.dockChain, emptied
 		-- with the data), not on every plan.
-		do
+		if G then
+			for _, u in ipairs(copied) do
+				local l, kept = extra[u], G.extra[u]
+				for i = (G.split[u] or 0) + 1, #kept do l[#l + 1] = kept[i] end
+			end
+		else
+			ops = made and made.c
 			local memo = Travel.dockChain
 			for v in pairs(dockOf) do
 				local e = dockEnd[v]
@@ -1168,6 +1296,7 @@ local function planBody(p, S)
 					near(nd, function(u) link(u, v); link(v, u) end)
 				end
 			end
+			ops = nil
 		end
 	end
 	-- Vertices only explicit links reach: chain nodes past a mouth, an inside start, target or dock.
@@ -1246,10 +1375,12 @@ local function planBody(p, S)
 
 	-- Links between key vertices and their nearest learned path nodes (zone rules apply). Each key's nearest
 	-- (MAX_LINKS at most, nearest first) in bv/bd, the same two lists for every key.
-	local links = {}
+	-- A kept graph's keys past the start and target link as they did (G.links: owner, vertex, yards, in order).
+	local links = G and setmetatable({}, { __index = G.links }) or {}
+	local made2 = made and {}
 	if n > keys then
 		local bv, bd = {}, {}
-		for k = 1, keys do
+		for k = 1, G and 2 or keys do
 			if not sealed(k) then
 				local m = 0
 				for v = keys + 1, n do
@@ -1272,12 +1403,28 @@ local function planBody(p, S)
 						local lk = links[k] or {}
 						links[k] = lk
 						lk[#lk + 1], lk[#lk + 2] = bvi, bdi
+						if made2 and k > 2 then made2[#made2 + 1], made2[#made2 + 2], made2[#made2 + 3] = k, bvi, bdi end
 					end
 					if zonesWalk(zv, zk) then
-						local lv = links[bvi] or {}
+						local lv = rawget(links, bvi)
+						if not lv then
+							lv = {}
+							if G and G.links[bvi] then copied[#copied + 1] = bvi end
+						end
 						links[bvi] = lv
 						lv[#lv + 1], lv[#lv + 2] = k, bdi
+						if made2 and k > 2 then made2[#made2 + 1], made2[#made2 + 2], made2[#made2 + 3] = bvi, k, bdi end
 					end
+				end
+			end
+		end
+		if G then
+			-- (copied: the extra lists' owners above, then these: a path vertex's own list after the start's and
+			-- the target's links to it)
+			for _, u in ipairs(copied) do
+				local l, kept = rawget(links, u), G.links[u]
+				if l and kept and u > keys then
+					for i = 1, #kept do l[#l + 1] = kept[i] end
 				end
 			end
 		end
@@ -1285,8 +1432,10 @@ local function planBody(p, S)
 
 	-- Straight walks on a continent with crossing data: vertices by zone, and those with none.
 	local byZone, free = {}, {}
+	local made3 = made and {}
 	if zoned then
-		for v = 2, keys do
+		-- A kept graph's vertices past the target join their lists as they did (G.walks: the vertices, in order).
+		for v = 2, G and 2 or keys do
 			local c = vc[v]
 			if covered[c] and vkind[v] ~= INN and not sealed(v) then
 				local z = vzone[v]
@@ -1299,7 +1448,52 @@ local function planBody(p, S)
 					free[c] = list
 				end
 				list[#list + 1] = v
+				if made3 and v > 2 then made3[#made3 + 1] = v end
 			end
+		end
+		if G then
+			-- The kept lists after the target's own (its list, when it has one, is a copy).
+			for z, list in pairs(G.byZone) do
+				local own = byZone[z]
+				if own then for i = 1, #list do own[#own + 1] = list[i] end else byZone[z] = list end
+			end
+			for c, list in pairs(G.free) do
+				local own = free[c]
+				if own then for i = 1, #list do own[#own + 1] = list[i] end else free[c] = list end
+			end
+		end
+	end
+	if made then
+		-- Keep this plain plan's graph: its own copy of the vertices (the scratch arrays are the next plan's).
+		local function copy(t, m)
+			local o = {}
+			for i = 1, m do o[i] = t[i] end
+			return o
+		end
+		Travel.graphMemo[codes[6] .. ":" .. codes[7]] = { codes = codes, graph = {
+			n = n, keys = keys, vc = copy(vc, n), vx = copy(vx, n), vy = copy(vy, n), vkind = copy(vkind, n), vref = copy(vref, n),
+			vzone = copy(vzone, n), pathV = copy(pathV, pathCount), taxiV = taxiV, learnV = learnV, maybeV = maybeV, passV = passV,
+			rideTo = rideTo, rideCost = rideCost, dockEnd = dockEnd, dockOf = dockOf, dockSide = dockSide, portalV = portalV,
+			crossV = crossV, chainV = chainV, dockIn = dockIn, extra = {}, split = {}, links = {}, byZone = {}, free = {},
+		} }
+		local g = Travel.graphMemo[codes[6] .. ":" .. codes[7]].graph
+		local function into(t, u, v, d)
+			local l = t[u] or {}
+			t[u] = l
+			l[#l + 1], l[#l + 2] = v, d
+		end
+		for _, part in ipairs({ made.a, made.b }) do
+			for i = 1, #part, 3 do into(g.extra, part[i], part[i + 1], part[i + 2]) end
+		end
+		for u, l in pairs(g.extra) do g.split[u] = #l end
+		for i = 1, #made.c, 3 do into(g.extra, made.c[i], made.c[i + 1], made.c[i + 2]) end
+		for i = 1, #made2, 3 do into(g.links, made2[i], made2[i + 1], made2[i + 2]) end
+		for _, v in ipairs(made3) do
+			local z = vzone[v]
+			local t, k = z and g.byZone or g.free, z or vc[v]
+			local l = t[k] or {}
+			t[k] = l
+			l[#l + 1] = v
 		end
 	end
 
@@ -1358,10 +1552,14 @@ local function planBody(p, S)
 	if S then
 		dist, tm, prev, via, done, hk, hv, wflags = S.dist, S.tm, S.prev, S.via, S.done, S.hk, S.hv, S.wflags
 		S.n = n
+		-- dist holds huge up to 2 * S.dn (the clearing above put back what the last search lowered)
+		for i = 2 * S.dn + 1, 2 * n do dist[i] = huge end
+		if n > S.dn then S.dn = n end
 	else
 		dist, tm, prev, via, done, hk, hv, wflags = {}, {}, {}, {}, {}, {}, {}, {}
+		for i = 1, 2 * n do dist[i] = huge end
 	end
-	for i = 1, 2 * n do dist[i] = huge end
+	local touched, nt = S and S.touched or {}, 0
 	dist[1], tm[1] = 0, 0
 	local size = 0
 	local function push(k, v)
@@ -1425,8 +1623,25 @@ local function planBody(p, S)
 		end
 		return false
 	end
+	-- A ride that lands within 30 yd of where an earlier ride of this way left from goes back round in circles: with
+	-- no walk known from the player to Archmage Xylem (#5358), the way walked to Nyrill on the plateau, took his
+	-- teleport down to Sanath Lim-yo's camp and Sanath's back up beside him.
+	local function ridesBack(to)
+		local s, x, y = cur, vx[to], vy[to]
+		while s do
+			local p = prev[s]
+			if p and via[s] == RIDE then
+				local v = (p - 1) % n + 1
+				if vc[v] == vc[to] and (vx[v] - x) * (vx[v] - x) + (vy[v] - y) * (vy[v] - y) <= 900 then return true end
+			end
+			s = p
+		end
+		return false
+	end
 	local function relax(v, d, t, how)
 		if d >= dist[v] or (passV[v] and how ~= FLY) then return end
+		-- (A walk to a dock whose ride goes back: its one on-foot arrival is kept for a way that doesn't.)
+		if how == WALK and rideTo[v] and ridesBack(rideTo[v]) then return end
 		local s = v
 		if how == WALK then
 			s = v + n
@@ -1435,6 +1650,7 @@ local function planBody(p, S)
 		elseif dist[v + n] <= d and passes(v) then
 			return
 		end
+		if prev[s] == nil then nt = nt + 1; touched[nt] = s end
 		dist[s], tm[s], prev[s], via[s] = d, t, cur, how
 		push(d, s)
 	end
@@ -1470,22 +1686,26 @@ local function planBody(p, S)
 	-- Yendi (ding-travel 2bccf01). The factor is at least 1, so a walk that
 	-- cannot beat v's cost unscaled is not looked at (unless a hook may lower it).
 	local walkDanger = p.walkDanger
-	local function straight(u, v, s, du, tu)
+	local function straight(u, v, s, du, tu, k)
 		local cost = s
 		if walkDanger and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
 			local road = vkind[u] == CROSS and vkind[v] == CROSS and (vzone[u] ~= nil and vzone[u] == vzone[v] or vref[u].partner == vref[v])
 			local f = walkDanger(vc[u], vx[u], vy[u], vx[v], vy[v], road)
 			if type(f) == "number" and f > 1 and f < huge then cost = s * f end
 		end
-		walk(u, v, cost, s, du, tu)
+		walk(u, v, cost * (k or 1), s, du, tu)
 	end
 	-- #3482: where the walking engine found no walk from the player to the target (nw[1]), a walk into the target
 	-- that nobody measured is no surer than the player's own straight walk to it, so it never costs less than that
 	-- (the straight x WALK_DETOUR), and the player's straight walk is offered at that price: a goal 20 yd off on
 	-- Auberdine's pier, which no walk reaches, was planned by the flight master and the pass to Felwood, ending in an
-	-- unmeasured walk priced from its own end. A way whose walk into the target was measured competes as before.
+	-- unmeasured walk priced from its own end. A way whose walk into the target was measured competes as before,
+	-- against those unmeasured walks at NO_WALK times their cost (never their time): no walk is known there, and the
+	-- straight line beat Sanath Lim-yo's teleport and the measured walk from its landing to Archmage Xylem, up a
+	-- cliff no walk climbs (#5358). With nothing measured the straight walk still wins, as before.
 	local unmeasured = nw[1] and yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) or nil
 	if unmeasured == huge then unmeasured = nil end
+	local noWalkK = unmeasured and Travel.NO_WALK or nil
 	-- The target's own map, where it is a zone of the crossing data other than the one the walking maps put its
 	-- point in (#3018; below).
 	local mapZone = tg.map and tg.map ~= vzone[2] and zoneInfo[tg.map] and tg.map or nil
@@ -1507,7 +1727,7 @@ local function planBody(p, S)
 				local dx, dy = vx[v] - xu, vy[v] - yu
 				local d = sqrt(dx * dx + dy * dy)
 				if v == 2 and unmeasured and d < unmeasured then d = unmeasured end
-				straight(u, v, d * walkRate, du, tu)
+				straight(u, v, d * walkRate, du, tu, v == 2 and noWalkK or nil)
 			end
 		end
 	end
@@ -1551,7 +1771,10 @@ local function planBody(p, S)
 			stranded[u], onFoot[u] = curF % 2 == 1 or nil, curF >= 2 or nil
 			pops = pops + 1
 			if pops > MAX_POPS or (clock and clock() - t0 > MAX_MS) then
-				if not kept then return nil, "budget" end
+				if not kept then
+					if S then S.nt = nt end
+					return nil, "budget"
+				end
 				break -- the second search reached the planner's caps: the teleport stays
 			end
 			local du, tu, cu, xu, yu, kind = dist[su], tm[su], vc[u], vx[u], vy[u], vkind[u]
@@ -1591,7 +1814,7 @@ local function planBody(p, S)
 						local dx, dy = vx[v] - xu, vy[v] - yu
 						local d = sqrt(dx * dx + dy * dy)
 						if v == 2 and unmeasured and d < unmeasured then d = unmeasured end
-						straight(u, v, d * walkRate, du, tu)
+						straight(u, v, d * walkRate, du, tu, v == 2 and noWalkK or nil)
 					end
 				end
 			else
@@ -1660,7 +1883,7 @@ local function planBody(p, S)
 					local wait, ride = departure(dockOf[u], dockSide[u], tu)
 					if wait and ride then cost = wait + ride end
 				end
-				if cost then relax(rideTo[u], du + cost, tu + cost, RIDE) end
+				if cost and not ridesBack(rideTo[u]) then relax(rideTo[u], du + cost, tu + cost, RIDE) end
 			elseif kind == START then
 				-- Each selectable destination is one ticket from the player's spot.
 				-- The graph prices the ticket. Only the open map authorizes boarding.
@@ -1709,6 +1932,7 @@ local function planBody(p, S)
 			end
 		end
 	end
+	if S then S.nt = nt end
 	if kept and not goal then dist, tm, prev, via, goal = kept[1], kept[2], kept[3], kept[4], kept[5] end
 	if not goal then return nil, "unreachable" end
 
@@ -1972,7 +2196,7 @@ local function planRoute(p)
 	S.busy = false
 	if not ok then
 		-- A plan stopped part way: the next cleans every vertex written.
-		S.n = #S.vc
+		S.n, S.vn = #S.vc, #S.vc
 		error(legs, 0)
 	end
 	return legs, why, discounted
@@ -2383,6 +2607,16 @@ function Nav.BoundInn()
 	return (bindInn())
 end
 
+-- The known inn nearest to a place (continent c, world wx, wy) within maxYards, or nil.
+function Nav.InnNear(c, wx, wy, maxYards)
+	local best, bestYards = nil, maxYards
+	for _, inn in ipairs(inns) do
+		local d = yards(c, wx, wy, inn.c, inn.wx, inn.wy)
+		if d <= bestYards then best, bestYards = inn, d end
+	end
+	return best
+end
+
 -- Bound at an innkeeper: remember which inn that bind location means.
 local function onBound()
 	local C = ns.Compat
@@ -2392,13 +2626,7 @@ local function onBound()
 		local inn = npc and innByNpc[npc]
 		if not inn and C.GetPlayerWorldPosition then
 			local pc, px, py = C.GetPlayerWorldPosition()
-			local best = BIND_MATCH
-			for _, candidate in ipairs(inns) do
-				local d = yards(pc, px, py, candidate.c, candidate.wx, candidate.wy)
-				if d <= best then
-					best, inn = d, candidate
-				end
-			end
+			inn = Nav.InnNear(pc, px, py, BIND_MATCH)
 		end
 		if inn then
 			local flags = ns.CharState().flags
@@ -2416,7 +2644,7 @@ end
 local legs          -- current plan, or nil
 local ci = 1        -- current leg
 local boarded = false
-local boardDeadline = 0
+local board = { deadline = 0, ownMove = nil }
 local floorless = false -- the plan was made with the player's floor unknown (Walk.Floor, Walk.Floors): planned again once it is known
 local atLift = false -- the walk the arrow is on ends at a lift and the player is at its landing (boardingRide)
 local dirty = false
@@ -2815,8 +3043,17 @@ local function plan(target, held)
 	-- No walk straight to the target while the engine found none from the player
 	-- (Travel.WalkUnreachable) and its measure from where they stand agrees:
 	-- from Rut'theran Village, under the tree, the way to Teldrassil's top is
-	-- the portal up, not a walk drawn straight up the trunk (#989).
-	local direct = noWalkFor == target and noDirect and walkCost and walkCost(pc, px, py, true, pz) == false
+	-- the portal up, not a walk drawn straight up the trunk (#989). A target
+	-- within Walk.lua's MEASURE_NEAR is never measured: there the arrow's own
+	-- search from within NO_DIRECT_NEAR yards of where the player stands is the
+	-- answer. At Sanath Lim-yo's camp under Archmage Xylem's tower, 345 yd off,
+	-- the plan kept the straight walk up the cliff over Sanath's teleport (#5358).
+	local direct = false
+	if noWalkFor == target and noDirect then
+		local m, at = walkCost and walkCost(pc, px, py, true, pz), Travel.noDirectAt
+		direct = m == false or (m == nil and at ~= nil and at.c == pc
+			and (px - at.x) * (px - at.x) + (py - at.y) * (py - at.y) <= Travel.NO_DIRECT_NEAR * Travel.NO_DIRECT_NEAR)
+	end
 	-- The near walk over a closed zone border (Nav.PlanRoute's p.nearWalk,
 	-- #1543): offered only once the walking engine has found it short from where
 	-- the player stood (Travel.NearWalk). Until then the plan is the one without
@@ -2878,6 +3115,19 @@ local function plan(target, held)
 		places = places,
 	}
 	local route = Nav.PlanRoute(plan)
+	-- A target no measured walk reaches from anywhere (heightless, its batch priced no place: Walk.Dry, #5160): a way
+	-- of walks alone is only the straight line, and there the arrow points straight and says why (Nav.noWalk, #3409,
+	-- Fitz's ruling), with no route offered. A ride towards it stays: the flight, then the last stretch straight.
+	if route and W and W.Dry and W.Dry(tc, twx, twy, ghost, tz) then
+		local rides = false
+		for _, leg in ipairs(route) do
+			if leg.kind ~= "walk" then
+				rides = true
+				break
+			end
+		end
+		if not rides then route = nil end
+	end
 	Travel.FlightHint(plan, route)
 	-- The route rides to a landing and walks on from there, the walk still the
 	-- straight estimate while the target's walks are measured (a landing past
@@ -2932,17 +3182,38 @@ local function plan(target, held)
 end
 
 local keepLive -- (old, i, progress, fresh, target, pc, px, py) -> keep the live route against the fresh plan (below sameWay)
-function Travel.Replan()
+-- In a fight a plan is made FIGHT_PLAN_DELAY seconds after it was asked for, once for every ask in between, off the
+-- frame that asked: the kill that completed a step planned the next step's route in the frame of its evaluation and
+-- of the step's render (Fitz's 0.4.3-rc probe, #4121, the Charred Vale's step and Sun Rock's turn-ins). The route
+-- shown until then is the one before it, as through that frame; the plan is the one the ask would have made then
+-- (dirty as it was: a soft one stays soft).
+Travel.FIGHT_PLAN_DELAY = 0.1
+-- The plan asked for in a fight: pending until it is made (one local for both: the main chunk's locals are at the limit).
+local soon = { pending = false }
+function soon.run()
+	soon.pending = false
+	if dirty then Travel.Replan(true) end
+end
+function Travel.Replan(now)
 	if onTaxi() then
 		dirty = true
+		return
+	end
+	local C = ns.Compat
+	if not now and C and C.InCombat and C.InCombat() then
+		dirty = dirty or true
+		if not soon.pending then
+			soon.pending = true
+			ns.After(Travel.FIGHT_PLAN_DELAY, soon.run)
+		end
 		return
 	end
 	-- Planned again for a zone change or for walking on (dirty "zone", not for anything that changed the way):
 	-- the live route stays unless the fresh plan goes another way and saves keep.SAVES seconds (keepLive).
 	local soft = dirty == "zone"
 	local old, was, oldCi, oldBoarded, oldProgress, oldSince, oldOwed = legs, legs and legs[ci], ci, boarded, progressYards, legSince, remeasureOwed
-	local oldFloorless = floorless
-	legs, ci, boarded, dirty, progressYards, legSince, remeasureOwed = nil, 1, false, false, nil, GetTime(), false
+	local oldFloorless, oldMoveSince = floorless, board.ownMove
+	legs, ci, boarded, dirty, progressYards, legSince, remeasureOwed, board.ownMove = nil, 1, false, false, nil, GetTime(), false, nil
 	local target = Nav.GetTarget()
 	if skipFor ~= target then
 		skipFor = nil
@@ -2955,7 +3226,7 @@ function Travel.Replan()
 	if soft and keepLive(old, oldCi, oldProgress, legs, target, pc, px, py) then
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
 		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		return
 	end
@@ -2964,7 +3235,7 @@ function Travel.Replan()
 	-- crossing drew the whole route again (its layers, the walk, the strokes: ~2.5 ms each).
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
 		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
@@ -3013,7 +3284,9 @@ end
 -- messages. Each answer the cache lacks is a full plan (up to 40 ms), so:
 -- cached per exact endpoints, character and travel mode for a few seconds (a burst of ~10
 -- calls on a step change plans each candidate once), the oldest entry
--- evicted when 64 are held. A `budgeted` call (only the public API's, for
+-- evicted when 512 are held (a pick-up guide's rebuild asks about 170 pairs, some
+-- more than once). From a point to itself (one NPC's turn-in and the next
+-- quest's pick-up) is 0 s without a plan. A `budgeted` call (only the public API's, for
 -- other addons) starts no new plan once this frame has spent ESTIMATE_MS
 -- planning estimates and answers nil, "busy" until the next frame; the plan
 -- it does start may still run to its 40 ms cap (security L6). Polestar's own
@@ -3021,7 +3294,7 @@ end
 -- its own caps and the cache (second review P2).
 ---------------------------------------------------------------------------
 
-local CACHE_SECONDS, CACHE_MAX = 5, 64
+local CACHE_SECONDS, CACHE_MAX = 5, 512
 local ESTIMATE_MS = 25
 local estimates, estimateOrder = {}, {}
 local budgetFrame, budgetSpent = nil, 0
@@ -3088,6 +3361,9 @@ end
 function Nav.EstimateTravel(from, to, budgeted, noHearth, work, later)
 	local key, fc, fwx, fwy, tc, twx, twy, timed, ghost, fz, offer = Travel.EstimateKey(from, to, noHearth)
 	if not fc then return nil end
+	-- A given point to itself: within a yard, on one floor (both heights within 2 yd, or neither known).
+	if from and fc == tc and (fwx - twx) ^ 2 + (fwy - twy) ^ 2 <= 1
+		and ((fz == nil and to.z == nil) or (fz and to.z and fz - to.z <= 2 and to.z - fz <= 2)) then return 0 end
 	local now = GetTime()
 	-- Cooperative requests belong to the background job, which keeps its own
 	-- sparse costs. They neither evict foreground cache entries nor spend the
@@ -3146,8 +3422,13 @@ end
 -- Internal coroutine-only estimate. work() yields at the caller's slice
 -- boundary and returns accumulated active CPU milliseconds, not wall time.
 -- Checkpoints are outside protected callbacks, so yielding is legal in 5.1.
-function Nav.EstimateTravelCooperative(from, to, work)
-	return Nav.EstimateTravel(from, to, false, false, work)
+-- later = true: from `from` as the player will be there later on a route
+-- (EstimateTravel's `later`), with the class teleports and without the
+-- Hearthstone, which the route's first leg may spend once (#5429: a druid in
+-- Gadgetzan sent to Teldrassil first by Teleport: Moonglade, the two Tanaris
+-- hand-ins after it, when the teleport serves as well from them).
+function Nav.EstimateTravelCooperative(from, to, work, later)
+	return Nav.EstimateTravel(from, to, false, later == true, work, later == true)
 end
 
 -- The Engine's candidate ranking (pickFor: the trainers, vendors, anvils a goal may use) prices up to Own.PLANNED
@@ -3159,7 +3440,7 @@ end
 -- same spot plan nothing again; a flight path learned, a new bind, another continent or cell plans afresh. An
 -- estimate that can't be keyed (a flight master's map open, an end not placed) is the plain one.
 -- -> seconds | nil
-Travel.coarse = { CELL = 50, SECONDS = 60, cache = {}, order = {} }
+Travel.coarse = { CELL = 50, SECONDS = 60, MAX = 64, cache = {}, order = {} }
 function Nav.EstimateTravelCoarse(to)
 	local key, fc, fwx, fwy, _, _, _, _, _, fz = Travel.EstimateKey(nil, to)
 	if not key then return Nav.EstimateTravel(nil, to) end
@@ -3177,7 +3458,7 @@ function Nav.EstimateTravelCoarse(to)
 	if hit and now - hit.at < K.SECONDS then return hit.seconds end
 	local seconds = Nav.EstimateTravel(nil, to)
 	if not hit then
-		if #K.order >= CACHE_MAX then K.cache[table.remove(K.order, 1)] = nil end
+		if #K.order >= K.MAX then K.cache[table.remove(K.order, 1)] = nil end
 		K.order[#K.order + 1] = cell
 	end
 	K.cache[cell] = { at = now, seconds = seconds }
@@ -3361,7 +3642,8 @@ function Travel.WaitText(leg)
 end
 
 -- The icon of what a leg casts: the teleport's spell, the Hearthstone; nil for other legs or while the client
--- gives none (the caller keeps its glyph). The Journey and the arrow show it.
+-- gives none (the caller keeps its glyph). The Journey shows it; the arrow's dial wears the house's glyph
+-- (Nav/Arrow.lua Arrow.LegGlyph).
 function Travel.LegIcon(leg)
 	if type(leg) ~= "table" then return nil end
 	local C = ns.Compat
@@ -3553,7 +3835,7 @@ end
 
 local function advance()
 	ci = ci + 1
-	boarded, atLift = false, false
+	boarded, atLift, board.ownMove = false, false, nil
 	progressYards, legSince = nil, GetTime()
 	Travel.version = Travel.version + 1
 	ns.Fire("ROUTE_ADVANCED", legs, ci)
@@ -3994,12 +4276,21 @@ end
 -- there, the portal is noted the same way; plan() leaves it out while the
 -- player can walk to the target. Rides keep their walks: a ship's deck need
 -- not join its pier on the maps. -> true when the route changed.
+Travel.NO_DIRECT_NEAR = 50 -- yards from where the arrow's search found no walk to the target: that answer stands (plan)
 function Travel.WalkUnreachable(c, x, y)
 	local target = Nav.GetTarget()
 	local tc, tx, ty = Nav.GetTargetWorld()
 	if target and tc == c and (tx - x) * (tx - x) + (ty - y) * (ty - y) <= 1 then
 		if noWalkFor ~= target then noWalkFor, noWalk, noDirect = target, {}, false end
-		if noDirect then return false end
+		-- Where the player stood when the search found none (Travel.noDirectAt: plan() trusts it there). Found none
+		-- again from elsewhere, the plan is made again from there.
+		local C = ns.Compat
+		local pc, px, py
+		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+		local at, near = Travel.noDirectAt, Travel.NO_DIRECT_NEAR
+		local same = at ~= nil and pc == at.c and (px - at.x) * (px - at.x) + (py - at.y) * (py - at.y) <= near * near
+		Travel.noDirectAt = pc and { c = pc, x = px, y = py } or nil
+		if noDirect and same then return false end
 		noDirect = true
 		return Travel.Remeasured()
 	end
@@ -4273,6 +4564,57 @@ function Travel.Placed(pc, px, py)
 	return Travel.place ~= was
 end
 
+function board.arrived(leg, pc, px, py)
+	local to, placed = leg.to, leg.place
+	if placed ~= nil then return Travel.place == (placed or nil) end
+	return to ~= nil and pc ~= nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE
+end
+
+function board.clear(leg)
+	boarded, board.ownMove, dirty = false, nil, true
+	if leg.underway then
+		leg.underway = nil
+		Travel.version = Travel.version + 1
+	end
+end
+
+-- Update dock boarding and catch early disembarks (#4595): swimming past
+-- BOARD or after departure, walking past LEAVE inland under own power, or
+-- running on dry ground past 5 s without being carried or riding.
+function board.check(leg, d)
+	local C, X = ns.Compat, ns.Transit
+	local swimming = C and C.IsSwimming and C.IsSwimming() == true or false
+	local ownSpeed = C and C.GetPlayerSpeed and C.GetPlayerSpeed()
+	local carried = X and X.Carried and X.Carried() or false
+	local onRide = X and X.Riding and X.Riding(transitNow()) ~= nil or false
+	if not boarded then
+		board.ownMove = nil
+		if d <= BOARD and not swimming then
+			boarded = true
+			board.deadline = GetTime() + 2 * (leg.seconds + 60)
+		elseif d > LEAVE then
+			dirty = true
+		end
+		return
+	end
+	local now = GetTime()
+	if now > board.deadline then
+		dirty = true
+	elseif swimming and (leg.underway or d > BOARD) then
+		board.clear(leg)
+	elseif not leg.underway and d > LEAVE and not carried and not onRide and ownSpeed ~= nil and ownSpeed > 0 then
+		board.clear(leg)
+	elseif leg.underway and not swimming and not carried and not onRide and ownSpeed ~= nil and ownSpeed > 0 then
+		if not board.ownMove then
+			board.ownMove = now
+		elseif now - board.ownMove >= 5 then
+			board.clear(leg)
+		end
+	else
+		board.ownMove = nil
+	end
+end
+
 function Travel.Aim(pc, px, py)
 	if not Travel.Active() then return nil end
 	-- Into or out of a place only portals reach other than by the route's own ride there: plan again from where it put them.
@@ -4403,7 +4745,7 @@ function Travel.Aim(pc, px, py)
 				-- loading screen, where Travel.Placed sees no jump: the leg's own landing places them.
 				Travel.place = placed
 				advance()
-			elseif (placed ~= nil and Travel.place == (placed or nil)) or (placed == nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE) then
+			elseif board.arrived(leg, pc, px, py) then
 				Travel.Behind(nil, leg.transport)
 				advance()
 			elseif kind == "hearth" or kind == "teleport" then
@@ -4411,14 +4753,7 @@ function Travel.Aim(pc, px, py)
 			else
 				local from = leg.from
 				local d = yards(pc, px, py, from.c, from.wx, from.wy)
-				if not boarded and d <= BOARD then
-					boarded = true
-					boardDeadline = GetTime() + 2 * (leg.seconds + 60)
-				elseif boarded and GetTime() > boardDeadline then
-					dirty = true
-				elseif not boarded and d > LEAVE then
-					dirty = true
-				end
+				board.check(leg, d)
 				-- Off the dock it boarded at, carried (Transit.Carried: moved with no speed of one's own) or past LEAVE:
 				-- under way (#3538). The leg says where it goes, the arrow aims at the far dock, and the time left is
 				-- the ride's own from here (its wait is over).
@@ -4611,7 +4946,7 @@ function Travel.Remeasured()
 	local fresh, pc, px, py, owed = plan(target, now and (now.kind == "hearth" or now.bind) and legsFor == target)
 	if not fresh then
 		if not Travel.RefusedTail(legs, ci, pc, px, py) then return false end
-		legs, ci, boarded, progressYards = nil, 1, false, nil
+		legs, ci, boarded, progressYards, board.ownMove = nil, 1, false, nil, nil
 	elseif sameWay(fresh, 1, legs, ci) then
 		if not takePrices(fresh) then return false end
 	elseif owed and not Travel.RefusedTail(legs, ci, pc, px, py) then
@@ -4621,7 +4956,7 @@ function Travel.Remeasured()
 		-- it flew a player at Camp Taurajo back to the Crossroads (#1728).
 		return false
 	else
-		legs, ci, boarded, progressYards, legSince = fresh, 1, false, nil, GetTime()
+		legs, ci, boarded, progressYards, legSince, board.ownMove = fresh, 1, false, nil, GetTime(), nil
 		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
 		legsFor = target
 		pricePaths()
@@ -4687,6 +5022,14 @@ function Travel:Refresh()
 	end
 	wasTaxi = taxiNow
 	if taxiNow or not Nav.GetTarget() or not ns.Get("nav.travel") then return end
+	if riding() then
+		local leg, C = legs[ci], ns.Compat
+		local pc, px, py
+		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+		if pc and leg.from and not board.arrived(leg, pc, px, py) then
+			board.check(leg, yards(pc, px, py, leg.from.c, leg.from.wx, leg.from.wy))
+		end
+	end
 	-- A quest timer or an escort started or ended: the Hearthstone and teleports
 	-- come in or go out (and with an escort, every ride).
 	if timedCheck then

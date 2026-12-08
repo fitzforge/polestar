@@ -250,12 +250,12 @@ step Camp
 		"#,
 		js(&text)
 	));
-	assert_eq!(out[0], json!({ "format": 13, "first": false, "last": false, "loop": { "to": "ridge", "mode": "keep" } }));
+	assert_eq!(out[0], json!({ "format": 14, "first": false, "last": false, "loop": { "to": "ridge", "mode": "keep" } }));
 	let entry = V::obj();
 	entry.set("guide", localised(&compiled));
 	run(&r#"
 		local data = assert(I.Decode(@IMPORT@))
-		assert(Polestar.RegisterPack({ addon = "PolestarPack_Yendi", id = "yendi", format = 13, title = "Yendi", author = "Yendi", version = "1", license = "CC-BY-4.0" }))
+		assert(Polestar.RegisterPack({ addon = "PolestarPack_Yendi", id = "yendi", format = 14, title = "Yendi", author = "Yendi", version = "1", license = "CC-BY-4.0" }))
 		stub.addonLoaded("PolestarPack_Yendi")
 		Polestar.RegisterMapFrames({ era = data.frames }, "yendi")
 		do

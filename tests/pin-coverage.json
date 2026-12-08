@@ -493,6 +493,10 @@
 			"title": "Coldbringers Eye quest not in RFD guide",
 			"why": "HOLDS (codex): shipped Codex Dungeons1.lua lists The Coldbringer's Eye (96773/97196) on the Razorfen Downs page"
 		},
+		"2015": {
+			"title": "Korean (koKR) guide text translations — 7,904 texts for 0.3.7",
+			"why": "NOT-A-FIX: a contributed Korean translation file, used in 0.4.0's translation round (#2040); closed into the translations backlog (#4083) with nothing left to change here, and translations have no behaviour to test"
+		},
 		"2016": {
 			"title": "Bug: Can't skip this quest",
 			"why": "NOT-A-FIX: reporter: nevermind"
@@ -736,6 +740,170 @@
 		"3278": {
 			"title": "Feature: changing distance units",
 			"why": "NOT-A-FIX: already there: Options, Guide, Arrow & routes, Distances: Metres; closed with no change made"
+		},
+		"3459": {
+			"title": "Latin American Spanish: the web names were read once, on 2026-10-16; the site now has 861 names the pack lacks or has differently",
+			"why": "HOLDS (data): data-only, the esMX names the Forever client shows, recorded in data/i18n/names-observed/esMX.json by #4529 (993 names); checked by the data build and forge i18n check, no behaviour to pin"
+		},
+		"3487": {
+			"title": "Navigation is wrong, need to run up higher for the quest NPC to turn in the q...",
+			"why": "HOLDS (data): data-only, the turn-in goal sits at Jereman's (267158) own spot from the data, 41.65,45.92 on map 2482, where players' recordings show the quest handed in; nothing in the guide or code changed for it"
+		},
+		"3749": {
+			"title": "next: a post-merge gate fails (077242403b)",
+			"why": "NOT-A-FIX: an automatic post-merge gates report on next (next-gates.yml), closed by the workflow once every gate passed again; the failures it reported were fixed in their own pull requests, and the gates themselves are the check"
+		},
+		"3799": {
+			"title": "0.4.3 release gate: every preview find becomes a pinned case; the arrow inventory runs on the release tree",
+			"why": "NOT-A-FIX: a release process item for 0.4.3 (preview finds become pinned cases, the arrow inventory runs on the release tree); 0.4.3 shipped through it and its rules carry on in the release process (#4139-#4144), no code to test"
+		},
+		"3818": {
+			"title": "Client 0.1.9: spare Polestar_Skin_Example and third-party skins in the sweep; delete the 24 folded folders",
+			"why": "PINNED (pr-test): fixed in the Polestar Client by #3955; its tests are in apps/client/src-tauri/src/addons.rs (an_update_to_0_4_3_clears_the_folded_folders_whatever_their_author_3818, skins_and_layouts_by_others_stay_whatever_their_author_3818), outside the folders the guard reads"
+		},
+		"3860": {
+			"title": "thorium plated dagger",
+			"why": "HOLDS (data): data-only, forever-db/corrections/items.json takes the Dark Iron Kidnapper (15692) off Thorium Plated Dagger's (10551) droppers (#4010), from players' recordings; it reaches the step through the data build and shows in the release's data diff"
+		},
+		"4054": {
+			"title": "Bug: Delivering Closure doesn't give me the arrow route",
+			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json starts Delivering Closure (94893) at Demar Brant (257558) in Farholde Keep, as 32 recorded players took it (#4160); it reaches the step through the data build and shows in the release's data diff"
+		},
+		"4141": {
+			"title": "Process 0.4.4: Drop the per-PR Release data job; data suites run per data PR and at freeze",
+			"why": "NOT-A-FIX: a CI process change (#4156: the Release data job runs for data changes and at freeze, not on every pull request); workflows are not covered by the test suites"
+		},
+		"4234": {
+			"title": "CI: the public data has no travel.json, so the travel tests skip or pass as known on every pull request",
+			"why": "NOT-A-FIX: a CI change (#4305: the public data action builds travel.json for pull request tests), so the travel cases (guides-reported's #2876 boarding points among them) run on pull requests instead of skipping; workflows are not covered by the test suites"
+		},
+		"4261": {
+			"title": "Wrong pathing spot",
+			"why": "HOLDS (nav): fixed by the next release's walking maps, checked on them from the report's spot (69.28,46.40): the walk to Pamela in Darrowshire heads west to the road and over the bridge, the way players' recordings go; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4309": {
+			"title": "Faster way",
+			"why": "HOLDS (nav): fixed by 0.4.4.2's walking maps, checked on them from the report's spot in Razor Hill (z 28): the walk goes straight up the hill to the tower door and up its stairs to Furl Scornbrow (180 yd), where players' recordings go; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4354": {
+			"title": "English text in russian version",
+			"why": "HOLDS (guide text): the Russian translation of the Darkshore steps' underwater Thresher Eyes note, in both Alliance Darkshore guides and the addon's texts (#5166); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
+		"4368": {
+			"title": "Pathing issue",
+			"why": "HOLDS (nav): fixed in the walking maps (#5155: a step over Scarlet Monastery's entrance-hall threshold, scarlet-monastery-hall-threshold in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing cases dalaran-scarlet-monastery-4368 and undercity-scarlet-monastery-4368 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"4372": {
+			"title": "next: a post-merge gate fails (f4f346aa25)",
+			"why": "NOT-A-FIX: an automatic post-merge gates report on next (next-gates.yml), closed by the workflow once every gate passed again; the failures it reported were fixed in their own pull requests, and the gates themselves are the check"
+		},
+		"4378": {
+			"title": "Pathing issue : tries to make me climb that un-climable mountain",
+			"why": "HOLDS (nav): fixed in the walking maps (#5150: the face cut ashenvale-4378-face in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case ashenvale-zoramgar-4378 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"4418": {
+			"title": "next: a post-merge gate fails (6bc05313a7)",
+			"why": "NOT-A-FIX: an automatic post-merge gates report on next (next-gates.yml), closed by the workflow once every gate passed again; the failures it reported were fixed in their own pull requests, and the gates themselves are the check"
+		},
+		"4421": {
+			"title": "Tomar y enteregar misiones de Dungeons",
+			"why": "NOT-A-FIX: no report to reproduce; the dungeon pick-up and hand-in guides had already joined each NPC's quests into one step (late November, in 0.4.4), the likely cause; closed with no change made"
+		},
+		"4429": {
+			"title": "Wrong path for the gorishi hive",
+			"why": "HOLDS (nav): fixed by the next release's walking maps, checked on them from the cave entrance in the south of Un'Goro (50,80): the walk goes in and down to the mound at 48,85 (232 yd, no wall crossed), within about 35 yd of the way players' recordings take through the tunnels; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4510": {
+			"title": "Feature: Show Quest Item Drop Rates on Enemy Tooltips",
+			"why": "NOT-A-FIX: closed by its requester, who found the feature already there; no change made"
+		},
+		"4566": {
+			"title": "Weird pathing",
+			"why": "HOLDS (nav): fixed by the next release's walking maps, checked on them from the report's spot (48.94,29.96): the walk to the Talonbranch Glade flight master is 1,693 yd against the 1,511 yd players' recordings take, measured flat, no longer far round the pond; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4661": {
+			"title": "Wailing Caverns Quests Location - Nalpak",
+			"why": "HOLDS (nav): fixed in the walking maps (#5185 and #5191 in #5520: the Wailing Caverns ledge gets the way in from the north players walk up to Nalpak's cave, barrens-wailing-caverns-ledge-north in rust/crates/forge-nav/src/pack/joins.json); no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4692": {
+			"title": "Can't climb hill for 'The Hermit Tanner'",
+			"why": "HOLDS (nav): fixed in the walking maps (#5150: the face cuts barrens-dry-hills-walton-face and barrens-dry-hills-walton-face-west in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case barrens-hermit-tanner-4692 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"4728": {
+			"title": "Wrong step: Wetlands & Hillsbrad Foothills, step 3",
+			"why": "NOT-A-FIX: the arrow already led to the nearest Goaz Warder spawn (34.0,52.0, next to the 34.2,52.3 asked for); closed with no change made"
+		},
+		"4734": {
+			"title": "Elixir de vidère",
+			"why": "HOLDS (guide text): the French translation of the Evoroot step's Gregan's Bait tip (#5107); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
+		"4746": {
+			"title": "next: a post-merge gate fails (81d89c4386)",
+			"why": "NOT-A-FIX: an automatic post-merge gates report on next (next-gates.yml), closed by the workflow once every gate passed again; the failures it reported were fixed in their own pull requests, and the gates themselves are the check"
+		},
+		"4768": {
+			"title": "Wrong step: 千针石林 & 凄凉之地, step 46",
+			"why": "HOLDS (guide text): the step's tip has its Simplified Chinese translation since 0.4.4.2; guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
+		"4855": {
+			"title": "Tests: two lookup_codex cases are out of date, and timing-budgets.sh skips its Node part when cargo fails",
+			"why": "NOT-A-FIX: the fix is to the tests themselves (#4912: two lookup-codex.rs cases brought up to date, rust/scripts/timing-budgets.sh runs both of its parts); those cases are their own check"
+		},
+		"4915": {
+			"title": "Wrong step: Dire Maul: hand in the quests, step 1",
+			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json makes Blind Vengeance's (97010) one objective the Explosive Runeshard event at 53.46,33.38 in Mount Hyjal, not a Squirrel kill (#4923); it reaches While you're here and Dire Maul's hand-in page through the data build"
+		},
+		"5030": {
+			"title": "Bad location for undergorund NPC",
+			"why": "HOLDS (data): the step goes to Claire's cave mouth first (#3822, pinned by guides-reported's \"#3822 Claire's cave\" case), then to Apprentice Claire's own spawn height from the data; the walk down through the cave (293 yd) runs on the walking maps, which are not in the test suites"
+		},
+		"5231": {
+			"title": "Lar'Korwi",
+			"why": "HOLDS (guide text): the Un'Goro steps' tip for The Scent of Lar'korwi says a mate comes out when the player walks onto a ravasaur egg nest west of Torwa (records 5231-larkorwi-mates-nests-alliance and -horde in data/guide-fixes.json, #5462); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
+		"5271": {
+			"title": "Defiler's Basic Care Package",
+			"why": "NOT-A-FIX: reported on 0.3.4; Rutherford Twing refused the quest to every recorded player (51), and the current guides no longer send players there; closed with no change made"
+		},
+		"5284": {
+			"title": "Trisfal Glades Alliance Repair suggestion",
+			"why": "HOLDS (data): data-only, forever-db/corrections/npcs.json marks Argent Quartermaster Hasana (10856) at the Bulwark as Horde from an in-game check (#5457), so Nearby's repair row no longer offers her to Alliance players; it reaches Nearby through the data build and shows in the release's data diff"
+		},
+		"5355": {
+			"title": "Wrong path to the Undercity Apothecary",
+			"why": "HOLDS (nav): fixed in the walking maps (#5492 in #5520: the drop undercity-apothecarium-drop in rust/crates/forge-nav/src/pack/joins.json, 30 of 31 recorded players); held by the nav eval pathing case uc-apothecarium-faranell-5355 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"5379": {
+			"title": "\"The Legend of Korrak\" not available at NPC",
+			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json marks The Legend of Korrak (7181) as not seen on Forever (#5457: Warmaster Laggrond refused it to the 9 recorded players who could take it), so Lookup says \"Not seen on Forever yet\"; it reaches Lookup through the data build and shows in the release's data diff"
+		},
+		"5470": {
+			"title": "pathing",
+			"why": "HOLDS (nav): fixed in the walking maps (#5150: the same face as #4692, barrens-dry-hills-walton-face in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case barrens-hermit-tanner-4692 (tools/lib/nav/eval/pathing.json): from the report's spot the walk goes up the way players take, 219 yd, nowhere steeper than 32 degrees, which runs on the walking maps, not in the test suites"
+		},
+		"5474": {
+			"title": "Bug: I cannot ask Deathguard Kristof for his report, since he has none.",
+			"why": "NOT-A-FIX: closed by its reporter, who had misread the quest's dialog; no change made"
+		},
+		"5628": {
+			"title": "Bug: Problème de pathfinding avec les ascensseurs",
+			"why": "NOT-A-FIX: closed by its reporter a minute after filing it, with no comment; no change made"
+		},
+		"3995": {
+			"title": "Pathing issue",
+			"why": "HOLDS (nav): fixed in the walking maps (#5163, #5619: the walls duskwood-stv-ridge-east and duskwood-stv-ridge-north in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case duskwood-rebel-camp-3995 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"4170": {
+			"title": "The Ancient Egg: the route still flies to Hammerfall; the walking maps don't join Jintha'Alor's side of the Hinterlands to Revantusk's",
+			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village); no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4564": {
+			"title": "i took directions for the quest \"The Ancient Egg\" and it had me take the boat",
+			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village), the same fix as #4170: the route no longer sends players to Hammerfall for The Ancient Egg; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"5353": {
+			"title": "Wrong step: 38-39 Swamp of Sorrows, step 27",
+			"why": "NOT-A-FIX: closed by its reporter without the report at the wrong spot that was asked for; no change made"
 		}
 	},
 	"records": {

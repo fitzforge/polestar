@@ -16,7 +16,7 @@ The handbook is [PACKS.md](PACKS.md).
 [The addon](#the-addon) · [TOC fields](#toc-fields) ·
 [Rules Polestar enforces](#rules-polestar-enforces) ·
 [Polestar's own extra packs](#polestars-own-extra-packs) ·
-[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Import strings](#import-strings) · [Versioning](#versioning)
+[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Format 12](#format-12) · [Format 13](#format-13) · [Import strings](#import-strings) · [Versioning](#versioning)
 
 A community addon is an addon for World of Warcraft: Forever that depends
 on Polestar and registers guides with it. It is built from a pack: a folder
@@ -650,7 +650,7 @@ Guide keys (the compiler writes them in this order):
 | `written` | no | format 3: `{ ["Back to {npc:3649}"] = "Back to Dendrite", ... }`, a text whose names its tokens' English in `names` would spell otherwise, with the author's words an English client reads |
 | `legsGrid`, `legs` | no | format 6 (read, no longer written): the navigation grid the legs were baked on, and `{ [<step>] = "<leg>" }`, one baked walk into each step ([Format 6](#format-6)); format 7 carries them in the race parts ([Format 7](#format-7)) |
 | `sections` | no | a profession guide's skill-range headings (`section <Profession> <from>-<to>`, GUIDE_FORMAT.md "Sections"): `{ { skill = "First Aid", skillLine = 129, from = 1, to = 40 }, ... }`, `skill` or `skillLine` (or both) and `from` < `to`; a step's `section` is its index. Polestar 0.3.7 and later start the guide at the range the player's skill is in, ask only for the materials still needed in it and show the range as a heading; older Polestar ignores them and plays the steps from the start, so they do not change the format |
-| `fresh` | no | written by the compiler, never by hand: `{ from = "<guide id>", share = <percent>, xp = <XP>, needs = { <quest ids> } }`, on a leveling guide that other leveling guides lead to, when at least 10% of its quest XP (`xp`, each quest it hands in once) hinges on quests earlier guides take: `share` that percentage, `from` the earlier guide holding most of it, `needs` up to 8 of those quests, most XP first ([GUIDE_FORMAT.md](GUIDE_FORMAT.md), "Fresh starts"). Polestar 0.4.0 and later show a character who opens the guide without those quests a note with a button to `from`, and rank the guide lower in "Suggested for you"; older Polestar ignores it, so it does not change the format |
+| `fresh` | no | written by the compiler, never by hand: `{ from = "<guide id>", share = <percent>, xp = <XP>, needs = { <quest ids> } }`, on a leveling guide that other leveling guides lead to, when at least 10% of its quest XP (`xp`, each quest it hands in once) hinges on quests earlier guides take: `share` that percentage, `from` the earlier guide holding most of it, `needs` up to 8 of those quests, most XP first ([GUIDE_FORMAT.md](GUIDE_FORMAT.md), "Fresh starts"). Polestar 0.4.0 and later rank the guide lower in "Suggested for you" for a character who has not done those quests (0.4.0 to 0.4.4 also showed them a note with a button to `from`); older Polestar ignores it, so it does not change the format |
 | `steps` | yes | list of steps, at least one |
 
 Step keys: `title` (optional), `note` (optional, player-facing), `image`
@@ -681,8 +681,8 @@ frame; absent: the live frame), `r` (arrival radius in yards), `spots`
 | `complete` | `quest`, `title` | `objs`, `startItem`, `startItemName`, `carriedTo` |
 | `abandon` | `quest`, `title` (format 5) | — |
 | `destroy` | `item`, `itemName` (format 5) | — |
-| `kill` | `target` | `title`, `npc`, `count`, `quest`, `oi`, `spread`, `fromNpcs`, `carriedTo`, `logLine` |
-| `collect` | `item`, `itemName` | `title`, `count`, `gather` (format 10), `quest`, `oi`, `spread`, `from`, `fromAlso`, `fromId`, `fromAlsoId`, `fromKind`, `fromRank`, `fromFaction`, `fromNpcs`, `fromNpcsAt`, `npc`, `npcName`, `candidates`, `carriedTo` |
+| `kill` | `target` | `title`, `npc`, `npcFaction`, `count`, `quest`, `oi`, `spread`, `fromNpcs`, `carriedTo`, `logLine` |
+| `collect` | `item`, `itemName` | `title`, `count`, `gather` (format 10), `quest`, `oi`, `spread`, `from`, `fromAlso`, `fromId`, `fromAlsoId`, `fromMore`, `fromKind`, `fromRank`, `fromFaction`, `fromNpcs`, `fromNpcsAt`, `npc`, `npcName`, `candidates`, `carriedTo` |
 | `goto` | `map`, `x`, `y` | `text`, `r`, `area` |
 | `talk` | `npc`, `npcName` | `gossip`, `logLine` (then no `npc`) |
 | `interact` | `object`, `objName` | `title`, `quest`, `oi`, `spread`, `carriedTo` |
@@ -749,7 +749,9 @@ The fields:
 | `spotsPacked` | format 8, Polestar's own pack: the same spots as one string instead of `spots` ([Format 8](#format-8)) |
 | `spread` | `true` with `spots`: an area objective, searched spot by spot |
 | `from`, `fromAlso`, `fromKind`, `fromRank`, `fromFaction` | a `collect`'s main source: name, a second source of the same kind dropping it at 50% or more, `"npc"` or `"object"`, rank (1 elite, 2 rare elite, 3 boss, 4 rare), faction `"A"`, `"H"` or `"AH"` |
+| `npcFaction` | a `kill`'s `npc` friendly to a side: `"A"`, `"H"` or `"AH"` (the data's NPC faction; none for a hostile NPC). The target button, its rows, the step key and clickable guide names search a kill target friendly to the character's side by its plain name, and every other kill target past a friendly namesake (#4433); a kill without it is taken as hostile. The compiler fills it in. Older Polestar ignores it in a pack; an import string carrying it needs a Polestar that reads it (older Import refuses keys it does not know: "holds a field Polestar does not read") |
 | `fromId`, `fromAlsoId` | the ids of `from` and `fromAlso` (of kind `fromKind`): Polestar names them in the client's language (`Polestar.Names`), keeping `from`/`fromAlso` where it has no name; older Polestar ignores them |
+| `fromMore` | how many other sources of the same kind drop it at 50% or more beside `from` and `fromAlso` (#5516): the goal reads "Kill A, B or 5 more"; older Polestar ignores it |
 | `npc`, `npcName` | a `collect` whose guide names the NPC who hands the item over (`npc <id>`), for an item nothing drops: the target button targets them first. The farm spot a `collect … nearest` goal settles on carries the same pair |
 | `fromNpcs` | a `collect`'s source creatures where the goal stands: `{ { npc, npcName } }`, the one its point belongs to first, then the other likely sources there, at most 5 (GUIDE_FORMAT.md, "What the compiler fills in"); with `fromNpcsAt`, the sources at its other spots follow, up to 32. On a `kill`, every creature its quest objective credits when the data lists several, its own first; on a `use`, the creatures its item works on, those the objective of the quest handing it over credits (Kodo Roundup's Aged, Dying and Ancient Kodos), at most 5 each. Newer Polestar gives them to the target button, named in the client's language by their ids, before the item's own droppers from the quest database, whose drop chances rank them over the whole world (a `kill`'s and a `use`'s from Polestar 0.3.7). Older Polestar ignores them, so it does not change the format |
 | `fromNpcsAt` | a `collect` whose spots hold sources its point's `fromNpcs` left out: per spot, in `spots` order, the 1-based places in `fromNpcs` of the sources spawning there, most spawns first, separated by `,`, spots by `;` (`"1,2;3,4;;5"`, empty for a spot with none). Polestar 0.3.7 and later name the mobs of the spot the arrow takes alone on the target button (Centaur Bounty's spots run through every centaur tribe's camps). Older Polestar ignores it in a pack; an import string carrying it needs 0.3.7 or later (older Import refuses keys it does not know) |
@@ -1037,10 +1039,32 @@ holding as the goal is done.
 
 ## Format 13
 
+Format 12 with the **`way` goal** and the **`way` `when` predicate** (a
+guide's choice of ways, on a step or a `skipto`). Polestar 0.4.5 and later
+read it; an older Polestar refuses the pack as too new.
+
+`way` goal: `{ t = "way", way = "<key>", text = "<Label>", item = <itemId> }`,
+`item` optional (the row's icon). Done while the player's pick for the guide is
+`way` (a click on its row: `Engine.ToggleGoal`; clicked again, taken back),
+kept per character and guide (`CharState().wayPicks[guideId]`). A goal without
+a string `way` or `text` refuses the guide.
+
+`way` predicate: `{ k = "way", way = "<key>" }`, holding while the pick is
+`way`. A step with it in its `when` is never stored as the route passes it.
+
+```lua
+{ title = "How do you get your ingredients?", goals = {
+	{ t = "way", way = "meat", text = "Cook what you kill", item = 769, either = true },
+	{ t = "way", way = "fish", text = "Fish or buy them", item = 6291, either = true } } }
+{ title = "Get 55 Chunk of Boar Meat", when = { { k = "way", way = "meat" } }, goals = { ... } }
+```
+
+## Format 14
+
 A step may carry `loop = { to = "ridge", mode = "reset" }`. `to` names an
 earlier step's `label` in the same guide. `mode` is `"reset"` or `"keep"`.
 Ranges include both endpoints and must be disjoint. Packs and import
-payloads that use this step field require format 13. See "Repeating a
+payloads that use this step field require format 14. See "Repeating a
 section" in the guide authoring reference.
 
 ## Import strings
@@ -1070,7 +1094,7 @@ wrap it). The payload is JSON:
 
 | Key | Required | Value |
 |---|---|---|
-| `format` | yes | the guide data's format (above): 13 when a step uses a labeled `loop`, 10 when the guide has a `taxi` when predicate, an `auction` goal or a `gather` collect, 5 when it uses `money`/`task`/`enter`/`cast`/`abandon`/`destroy` goals or a `money` when predicate, 4 when a step has `when`, `along` or `label` or a `level` goal has `frac`, else 3; Polestar refuses a format it does not read |
+| `format` | yes | the guide data's format (above): 14 when a step uses a labeled `loop`, 13 when a guide uses a `way` goal or predicate, 10 when the guide has a `taxi` when predicate, an `auction` goal or a `gather` collect, 5 when it uses `money`/`task`/`enter`/`cast`/`abandon`/`destroy` goals or a `money` when predicate, 4 when a step has `when`, `along` or `label` or a `level` goal has `frac`, else 3; Polestar refuses a format it does not read |
 | `license` | yes | the licence of the guide, from the pack's `pack.json` |
 | `guide` | yes | one guide as `RegisterGuide(def)` takes it, without `pack` and with the optional import field `loop` described below. Numbers are rounded as `Guides.lua` writes them, and `preTitles` has quest IDs as its keys. |
 | `frames` | no | `RegisterMapFrames`'s `era` table for the maps its goals use, by uiMapID. Polestar takes a frame only for a map the guide's goals or their smart targets stand on, and only where no one (Polestar, a community addon, an earlier import) has registered one |
@@ -1136,9 +1160,10 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   predicate, the `auction` goal and a `collect`'s `gather`) by 0.4.0 and later,
   format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
-  `equipped` and `indoors` when predicates) by 0.4.1 and later, and format 12
-  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later.
-  Format 13 uses the generic upgrade message until its first release is assigned.
+  `equipped` and `indoors` when predicates) by 0.4.1 and later, format 12
+  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later, and format 13
+  (the `way` goal and when predicate) by 0.4.5 and later.
+  Format 14 uses the generic upgrade message until its first release is assigned.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

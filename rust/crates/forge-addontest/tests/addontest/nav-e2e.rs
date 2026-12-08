@@ -1640,6 +1640,48 @@ emit(out)"#
 	assert!(out["zephras"].as_f64().is_some_and(|c| c > 100.0), "Zephras Isle routes on its map ({})", out["zephras"]);
 }
 
+// #4515 (Malifax) on the shipped maps: they call the Marsh Flesheaters' spot at the west end of the Misty Reed Strand
+// (Swamp of Sorrows 62.00,83.30, z 12.1) the Blasted Lands, 25 yd from the Swamp's own ground. From west of Stonard
+// (35.55,62.39) a plan before the player's walk is measured (no walkCost: the first plan, or one after moving on) went
+// by the pass into the Blasted Lands and back; with the strand's own crossing it walks across the swamp, measured or not.
+#[test]
+fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_the_blasted_lands_pass_4515() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.setLevel(47)
+		local function at(map, x, y)
+			local c, pos = C_Map.GetWorldPosFromMapPos(map, CreateVector2D(x / 100, y / 100))
+			return c, pos.x, pos.y
+		end
+		w.moveTo(1435, 35.55, 62.39)
+		w.z = 28
+		N.SetTarget(1435, 62.00, 83.30, "Kill Marsh Flesheater", "e", nil, 12.1)
+		for _ = 1, 100 do stub.advance(0.05); aim() end -- the walking maps around are read
+		local c, tx, ty = at(1435, 62.00, 83.30)
+		local _, sx, sy = at(1435, 35.55, 62.39)
+		local function plan(walkCost)
+			local legs = N.PlanRoute({ c = c, map = 1435, wx = sx, wy = sy, z = 28, faction = 2, level = 47, speed = 7,
+				target = { c = c, map = 1435, wx = tx, wy = ty, z = 12.1, label = "Kill Marsh Flesheater" }, walkCost = walkCost })
+			local out = {}
+			for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind .. "|" .. l.label .. (l.crossing and ("|" .. l.crossing) or "") end
+			return out
+		end
+		emit({ zone = N.danger.ZoneAt(c, tx, ty), estimate = plan(nil),
+			measured = plan(function(_, _, _, start) if start then return 1114, 1114 end return 1250, 1250 end) })"#,
+		true,
+	);
+	assert_eq!(out["zone"], 1419, "the walking maps put the spot in the Blasted Lands");
+	// Across the swamp to the strand's own crossing (data/crossings.json), never through the pass near Stonard.
+	for key in ["estimate", "measured"] {
+		let legs: Vec<&str> = out[key].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
+		assert!(legs.iter().all(|l| l.starts_with("walk|")), "{key}: walks only: {legs:?}");
+		assert!(!legs.iter().any(|l| l.ends_with("|carbonite-blasted-lands--swamp-of-sorrows")), "{key}: not by the Blasted Lands pass: {legs:?}");
+		assert_eq!(legs.last().copied(), Some("walk|Kill Marsh Flesheater"), "{key}: {legs:?}");
+	}
+}
+
 // From the Crossroads to Ashenvale 40,70, Sun Rock looks close across the ridge.
 // Hold the ticket until the ground is priced, then draw the shorter checked
 // Splintertree walk rather than the straight line from either landing.
@@ -1719,6 +1761,9 @@ fn ashenvale_40_70_from_the_crossroads_the_route_lands_where_the_engines_walk_is
 
 // Both Ashenvale flights are known and affordable. The ridge reverses the choice
 // made using straight lines at one marker; neither landing reaches the other.
+// Behind the ridge at the second marker no walk reaches it from anywhere: it has no height, so its landings keep
+// their estimates (#5160) and the flight to Splintertree Post still helps; from the landing, and from anywhere no
+// ride helps, the arrow points straight with no route and says why (#3409, Fitz's ruling).
 #[test]
 fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 	skip_unless_ready!();
@@ -1747,7 +1792,12 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 				local legs, ci = N.GetRoute()
 				if legs and legs[ci].kind == "fly" then
 					local n, cost = legs[ci].to, N.walk.Measured(c, tx, ty, false, tz)
-					assert(not refused and cost and type(cost(c, n.wx, n.wy, false, n.z)) == "number", "sold an unchecked landing")
+					if refused then
+						assert(cost and cost(c, n.wx, n.wy, false, n.z) == nil and N.walk.Dry(c, tx, ty, false, tz),
+							"flew on a landing's estimate before every walk came back dry")
+					else
+						assert(cost and type(cost(c, n.wx, n.wy, false, n.z)) == "number", "sold an unchecked landing")
+					end
 				end
 				stub.advance(.05); aim()
 			end
@@ -1757,7 +1807,7 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 				local n = by[id]
 				local price, _, policy = cost(c, n.wx, n.wy, false, n.z)
 				if refused then
-					assert(price == false, "landing did not explicitly refuse the walk")
+					assert(price == nil, "a landing no walk was found from keeps its estimate")
 				else
 					assert(type(price) == "number" and policy.profile == "Horde" and policy.walkLevel == 1)
 					straight[id] = flightTime(id) + 1.25*dist(n.wx, n.wy, tx, ty)/7
@@ -1767,8 +1817,19 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 			local legs, ci = N.GetRoute()
 			local drawn = N.GetRouteGeometry().legs
 			if refused then
+				-- The flight, then the last stretch straight.
+				assert(legs and legs[ci].kind == "fly" and legs[ci].to.id == 61 and #legs == ci + 1 and legs[ci+1].kind == "walk")
+				assert(drawn[#drawn].kind == "walk" and #drawn[#drawn].pts == 2)
 				-- #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
-				assert(not legs and aim().state == "travel" and N.noWalk ~= nil and #drawn == 1)
+				local function straightWithNote(at)
+					for _ = 1, 600 do stub.advance(.05); aim() end
+					assert(not N.GetRoute() and aim().state == "travel" and N.noWalk ~= nil and #N.GetRouteGeometry().legs == 1, at)
+				end
+				place(by[61].map, by[61].wx, by[61].wy)
+				straightWithNote("landed at Splintertree Post")
+				local _, nx, ny = C.MapToWorld(1440, 37, 73)
+				place(1440, nx, ny)
+				straightWithNote("no ride helps")
 			else
 				assert(straight[58] < straight[61] and measured[58] > measured[61], "terrain must reverse the landing")
 				assert(legs[ci].kind == "fly" and legs[ci].to.id == 61 and legs[ci+1].engine == "path")
@@ -5282,6 +5343,87 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 	assert_eq!(out["legs"], serde_json::json!(["walk|Walk to Nyrill", "portal|Ask Nyrill to teleport you to Sanath Lim-yo's camp", "walk|Jediga"]), "to Nyrill, ask him, then on to Jediga: {out}");
 	assert!(f(&out["searches"]) >= 1.0, "the walk to Nyrill is searched on the maps: {out}");
 	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
+}
+
+/// #5358 (Akuma), #5152, #4996, Azshara: at Sanath Lim-yo's camp, 345 yd under Archmage Xylem's plateau, the route
+/// first took Sanath's teleport, then dropped it for a walk straight up the cliffs once the walk from the teleport's
+/// landing was measured along its path (456 yd), and kept that walk though the arrow's search found none: the router's
+/// strict searches say "no safe walking route", which never reached the planner. Now it does, the straight line weighs
+/// three times its cost against the landing's measured walk, and the route stays the teleport. From Valormok, farther
+/// off, the route walks to Sanath for it, never up to Nyrill on the plateau and down and up again.
+#[test]
+fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_teleport_5358() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Orc", "Orc"
+		w.setLevel(55)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		local function trip(x, y, z)
+			place(1447, x, y, z)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.SetTarget(1447, 29.27, 40.26, "Archmage Xylem", nil, nil, 304.8)
+			local seen = {}
+			for _ = 1, 200 do
+				N.Sample(); stub.advance(0.05)
+				local legs, ci = N.GetRoute()
+				local t = {}
+				for i = ci or 1, #(legs or {}) do t[#t + 1] = legs[i].kind .. "|" .. (legs[i].to and legs[i].to.name or "") end
+				local s = table.concat(t, ",")
+				if s ~= seen[#seen] then seen[#seen + 1] = s end
+			end
+			return seen
+		end
+		emit({ camp = trip(3650.4, -4705, 120), valormok = trip(3661.5, -4390.1, 106) })"#,
+		true,
+	);
+	let last = |k: &str| out[k].as_array().and_then(|a| a.last()).and_then(|s| s.as_str()).unwrap_or("").to_string();
+	assert!(last("camp").contains("portal|Azshara Tower"), "from the camp, Sanath's teleport: {out}");
+	assert!(last("valormok").contains("portal|Azshara Tower"), "from Valormok, Sanath's teleport: {out}");
+	assert!(!last("valormok").contains("Nyrill"), "never up to Nyrill and down again: {out}");
+}
+
+// #4752 (Rek, Krol'dok Stronghold's pick-up guide): from the mine's mouth players use (27.60,36.84 in the
+// Riverglades), the Ogre Miners' goal was their Codex place, the middle of their spawns (26.6,34.3) with no height:
+// it lies in the rock between the mine's tunnels, where the grid has only the hill's floors (244 to 250), so the
+// walk went over the hill. The place now stands on the nearest miner (26.97,34.68, at 181.6 on the mine's floor)
+// and is walked to in through the mouth.
+#[test]
+fn krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Scourge"
+		w.setLevel(44)
+		place(2548, -7657.8, -3230.3, 180)
+		stub.advance(1)
+		local function walk(x, y, z)
+			N.ClearTarget()
+			local before = #finds
+			N.SetTarget(2548, x, y, "Ogre Miner", nil, "npc", z)
+			for _ = 1, 400 do aim(); stub.advance(0.05); if #finds > before and finds[#finds].done then break end end
+			local rec = finds[#finds]
+			local pts = rec and rec.points
+			local yards, top = 0, 0
+			for i = 2, #(pts or {}) do yards = yards + dist(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y) end
+			for _, p in ipairs(pts or {}) do if p.z and p.z > top then top = p.z end end
+			return { yards = math.floor(yards + 0.5), top = top, n = pts and #pts or 0 }
+		end
+		emit({ miner = walk(26.97, 34.68, 181.6), middle = walk(26.6, 34.3, nil) })"#,
+		true,
+	);
+	let miner = &out["miner"];
+	assert!(f(&miner["n"]) >= 2.0, "a walk: {out}");
+	assert!(f(&miner["top"]) < 200.0, "in through the mouth, never over the hill (240 to 250): {out}");
+	assert!(f(&miner["yards"]) <= 150.0, "about 120 yd: {out}");
+	assert!(f(&out["middle"]["top"]) > 200.0, "to the middle of the spawns, the walk goes over the hill: {out}");
 }
 
 // ---- floor while walking (#4953): tools/lib/nav/eval/pathing.json's `walk` routes ----

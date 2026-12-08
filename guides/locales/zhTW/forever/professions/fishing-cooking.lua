@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "學習{skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "無需角色等級。",
 
 	-- Step 2: Learn Fishing
 	-- {skill:356} Fishing
@@ -237,7 +237,7 @@ return {
 	["Artisan {skill:356} needs {skill:356} 225."] = "",
 
 	-- Step 55: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "達到35級",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quest needs level 35."] = "",
 

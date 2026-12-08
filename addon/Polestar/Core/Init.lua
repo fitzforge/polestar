@@ -169,7 +169,10 @@ end
 -- s in capitals as the client's languages write them. Lua's upper() knows
 -- ASCII alone ("Jäger" -> "JäGER", "Охотник" stays as it is): the small
 -- letters of Latin-1, Latin Extended-A and Cyrillic, two bytes in UTF-8, are
--- raised here too (ß and the rest keep their form).
+-- raised here too (ß and the rest keep their form). In Turkish (Polestar
+-- showing trTR) the dotted and dotless i keep their own capitals: i -> İ,
+-- ı -> I ("bilgi ışık" -> "BİLGİ IŞIK"); not in a text holding a texture,
+-- atlas or link escape, whose paths must stay as they are.
 local function upperChar(a, b)
 	local cp = (a:byte() % 32) * 64 + (b:byte() % 64)
 	local up = cp
@@ -187,13 +190,21 @@ local function upperChar(a, b)
 	if up == cp then return a .. b end
 	return string.char(0xC0 + math.floor(up / 64), 0x80 + up % 64)
 end
+local function turkish()
+	local N = ns.Names
+	return N and N.Language and N.Language() == "trTR"
+end
 function ns.Upper(s)
-	return (tostring(s or ""):upper():gsub("([\192-\223])([\128-\191])", upperChar))
+	s = tostring(s or "")
+	if turkish() and not s:find("|[TAH]") then
+		s = s:gsub("i", "\196\176"):gsub("\196\177", "I")
+	end
+	return (s:upper():gsub("([\192-\223])([\128-\191])", upperChar))
 end
 
 -- The interface's translations made with AI (tools/lib/i18n/locales.js,
 -- status "ai"; tests/i18n.test.js keeps the two lists equal).
-ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, zhCN = true, zhTW = true }
+ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
 
 -- True when Polestar shows an AI-made translation: the language it shows
 -- (Polestar.Names.Language) is one of AI_LOCALES and its file filled L.
@@ -241,18 +252,23 @@ end
 -- A distance in yards (the game's unit) as the player reads it, in the unit
 -- of the nav.distanceUnit setting: "120 yd", or "110 m" and "1.2 km" from
 -- 1000 m. opts.round = 5 rounds to the nearest 5 (the rares' toasts);
--- opts.compact = true writes yards from 1000 as "1.2k yd".
+-- opts.compact = true writes yards from 1000 as "1.2k yd"; opts.decimals = 1
+-- keeps tenths for controls such as ground-trail spacing and height.
 local YARD_METRES = 0.9144
 function ns.FormatDistance(yards, opts)
-	local round = opts and opts.round or 1
+	local decimal = opts and opts.decimals == 1
+	local round = opts and opts.round or (decimal and 0.1 or 1)
 	if ns.Get("nav.distanceUnit") == "metres" then
 		local m = yards * YARD_METRES
 		local n = math.floor(m / round + 0.5) * round
 		if n >= 1000 then return L["%s km"]:format(ns.Decimal(m / 1000, 1)) end
+		if decimal then return L["%s m"]:format(ns.Decimal(n, 1)) end
 		return L["%d m"]:format(n)
 	end
 	if opts and opts.compact and yards >= 1000 then return L["%sk yd"]:format(ns.Decimal(yards / 1000, 1)) end
-	return L["%d yd"]:format(math.floor(yards / round + 0.5) * round)
+	local shown = math.floor(yards / round + 0.5) * round
+	if decimal then return L["%s yd"]:format(ns.Decimal(shown, 1)) end
+	return L["%d yd"]:format(shown)
 end
 
 -- True when the character has the riding skill, so an overland leg reads
@@ -514,6 +530,9 @@ function ns.GamepadUI() return gamepadUI end
 -- sounds are silent; the engine, party sync and the Recorder run on. With
 -- "Keep the arrow when hidden" (PolestarCharDB.hideKeepsArrow) the arrow,
 -- its travel button and its arrival chime stay (Polestar.ArrowHidden).
+-- Hidden, the engine follows the quest log but ranks no candidate goal
+-- again, and with the arrow hidden too the walking router searches nothing
+-- (#4841, Nav.Idle); showing Polestar ranks and measures what it shows.
 --
 -- Polestar's frames on UIParent hang off one layer of its own,
 -- Polestar.UIParent (PolestarUIParent: the screen's size, at UIParent's
@@ -618,15 +637,24 @@ local function loadHidden()
 end
 
 -- Polestar's sounds, each tied to something it shows, go through these:
--- silent while Polestar is hidden, an `arrow` sound (the arrival chime)
--- while hiding takes the arrow. -> the client's answer, false when silent
-function ns.PlaySound(kit, channel, arrow)
-	if not PlaySound or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+-- silent with "Polestar sounds" off (ui.sounds, Setup > General > Sounds)
+-- and while Polestar is hidden. `kind` "arrow" (the arrival chime) is silent
+-- only while hiding takes the arrow; "game" (a game in the Arcade) keeps the
+-- game's own sound switch and plays whatever ui.sounds says.
+-- -> the client's answer, false when silent
+local function silent(kind)
+	if kind ~= "game" and not ns.Get("ui.sounds") then return true end
+	if kind == "arrow" then return ns.ArrowHidden() end
+	return hidden
+end
+
+function ns.PlaySound(kit, channel, kind)
+	if not PlaySound or silent(kind) then return false end
 	return PlaySound(kit, channel)
 end
 
-function ns.PlaySoundFile(file, channel, arrow)
-	if not PlaySoundFile or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+function ns.PlaySoundFile(file, channel, kind)
+	if not PlaySoundFile or silent(kind) then return false end
 	return PlaySoundFile(file, channel)
 end
 
@@ -886,6 +914,22 @@ function ns.RegisterEvent(event, fn, unit)
 	end
 	list[#list + 1] = { fn = fn, live = true }
 	return true
+end
+
+-- The client can send dozens of quest-log updates in one frame. Readers
+-- refreshing a display or scheduling later work need its final contents once.
+-- Cache invalidation and handlers reacting to individual events stay immediate.
+do
+	local pending = false
+	local function refresh()
+		pending = false
+		ns.Fire("QUEST_LOG_REFRESH")
+	end
+	ns.RegisterEvent("QUEST_LOG_UPDATE", function()
+		if pending then return end
+		pending = true
+		ns.After(0, refresh)
+	end)
 end
 
 function ns.UnregisterEvent(event, fn, unit)
@@ -1272,10 +1316,11 @@ function ns.StartDrag(handle, frame, opts, x0, y0)
 	return true
 end
 
--- ns.StopDrag(keepPosition): end the move at the pointer, or keep the last
--- position if the frame can no longer move (onStop after a move).
-function ns.StopDrag(keepPosition)
-	if not dragging then return end
+-- ns.StopDrag(keepPosition, handle): end the move at the pointer, or keep the
+-- last position if the frame can no longer move (onStop after a move, so a
+-- moved frame's spot is saved). With `handle`, only a move from that handle.
+function ns.StopDrag(keepPosition, handle)
+	if not dragging or (handle and dragging.handle ~= handle) then return end
 	if not keepPosition then dragTo(dragging) end
 	dragEnd()
 end
@@ -1451,19 +1496,28 @@ function ns.CharState()
 	-- Guide id -> true: the leveling guides whose end the player reached (Engine.lua, Own.noteEnd), told once; it stands only while that end holds, and is forgotten by a reset or when a pack update changes the guide's steps (checkShape).
 	-- Those saved before 0.3.6 (guideEndsV unset) are dropped once: 0.3.5 reused guide ids for other parts of the route, and ended guides by where the player stood (the Undercity at the start of Hillsbrad), so any of them can be false; one without a live step shows nothing either way.
 	-- Those saved by 0.3.6 up to 0.4.2.2 (guideEndsV 2) could be told with steps still open before the last one:
-	-- kept, and listed in guideEndsOld for the Engine to look at once (Own.noteEnd: forgotten with steps left, #3517).
-	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then
-		s.guideEndsOld = {}
-		for id in pairs(s.guideEnds) do s.guideEndsOld[id] = true end
-		s.guideEndsV = 3
-	end
+	-- an end as any other now (reaching a guide's last step is its end, Own.endReached). guideEndsOld (0.4.3 to
+	-- 0.4.4, those listed to be looked at once) is retired.
+	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then s.guideEndsV = 3 end
+	s.guideEndsOld = nil
 	if type(s.guideEnds) ~= "table" or s.guideEndsV ~= 3 then
-		s.guideEnds, s.guideEndsV, s.guideEndsOld = {}, 3, nil
+		s.guideEnds, s.guideEndsV = {}, 3
 	end
 	-- Guide id -> true: the guides the player finished, every step done (Engine.lua, the completion in
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
 	-- reset forgets it, and so does a pack update that changes the guide's steps (checkShape).
 	if type(s.guideDone) ~= "table" then s.guideDone = {} end
+	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
+	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
+	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
+	-- Quest id -> true: completed quests the player left out of the XP bar's quest XP (QoL/QuestXP.lua, its
+	-- right-click menu); forgotten when the quest leaves the log.
+	if type(s.questXPOff) ~= "table" then s.questXPOff = {} end
+	-- Guide id -> true: the guides finished as the catch-up passed them whole with quests of them not done
+	-- (Engine.GetGuideState's "passed", #5389), forgotten as guideDone.
+	if type(s.guidePassed) ~= "table" then s.guidePassed = {} end
+	-- Retired in 0.4.5 with the class quest heads-up card: the chains it had told of and the tabs its Class guides were opened from.
+	s.classToastSeen, s.classReturn = nil, nil
 	checkedChar = s
 	return s
 end
@@ -1603,7 +1657,10 @@ end
 -- reward, buttons upgraded, junk sold): silent with Settings > Guide >
 -- Window > Show and hide > Chat messages off (#2527). Errors and command replies use
 -- ns.Print.
-ns.RegisterDefaults("ui", { chatMessages = true })
+ns.RegisterDefaults("ui", {
+	chatMessages = true,
+	sounds = true, -- "Polestar sounds": every sound ns.PlaySound plays (the Arcade's games apart)
+})
 function ns.Notice(...)
 	if ns.Get("ui.chatMessages") == false then return end
 	ns.Print(...)

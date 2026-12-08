@@ -93,7 +93,7 @@ end
 
 fn labeled_route(mode: &str) -> Value {
 	let mut route = ashenvale_mining();
-	route["format"] = json!(13);
+	route["format"] = json!(14);
 	let guide = route["guide"].as_object_mut().unwrap();
 	guide.remove("loop");
 	let steps = guide["steps"].as_array_mut().unwrap();
@@ -420,7 +420,7 @@ fn labeled_ashenvale_maps_replay_position_when_an_import_update_inserts_a_step()
 // The ranges mirror the live test guide: 1–3 reset, 4–6 keep, then ordinary stops.
 fn menu_route() -> Value {
 	let mut route = ashenvale_mining();
-	route["format"] = json!(13);
+	route["format"] = json!(14);
 	route["guide"].as_object_mut().unwrap().remove("loop");
 	let steps = route["guide"]["steps"].as_array_mut().unwrap();
 	steps[0]["label"] = json!("reset-start");

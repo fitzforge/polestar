@@ -27,7 +27,7 @@
 
 const { lexLine } = require('./lexer');
 const { parseConditions, FACTIONS } = require('./conditions');
-const { parseWhen, readStandingText, STANDINGS } = require('./when');
+const { parseWhen, readStandingText, STANDINGS, WAY_RE } = require('./when');
 const { readMoney } = require('./money');
 const { parseImagePath, parseImageSize } = require('./images');
 const { levelPoint } = require('../game/xp');
@@ -109,6 +109,9 @@ const MODS = {
 	learn: [...COMMON, ...COORDS, 'npc', 'item', 'nearest'],
 	// `spec <spellId>`: a profession specialisation the player picks (a row of the guide window); `npc`: who starts it.
 	spec: ['text', 'optional', 'only', 'either', ...COORDS, 'npc'],
+	// `way <key> "<Label>" [item <id>]`: one way of the guide's choice the player picks (a row of the guide window,
+	// kept per character and guide; `when way <key>` gates that way's steps); `item`: the row's icon.
+	way: ['text', 'only', 'either', 'item'],
 	// `cast <spellId> ["Name"]`: the player casts that spell while the goal is open.
 	cast: [...COMMON, ...COORDS],
 	craft: [...COMMON, ...COORDS, 'count', 'until'],
@@ -1056,6 +1059,11 @@ function parsePositional(verb, goal, toks, line, lex, ln, err, spans) {
 			i++;
 			if (quotedAt(i)) goal.spellName = toks[i++].text;
 			return i;
+		}
+		case 'way': {
+			if (!t || t.quoted || !WAY_RE.test(t.text)) return err(ln, t && !t.quoted ? `malformed way "${t.text}" (lower-case letters, digits and -, a letter first)` : '`way` needs a key and a label: way <key> "<Label>"'), -1;
+			goal.way = t.text;
+			return i + 1;
 		}
 		case 'rep': {
 			const usage = '`rep` needs a faction and a standing: rep <Faction> <Standing> or rep <factionId> <Standing>';

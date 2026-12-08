@@ -86,7 +86,7 @@ test('importString refuses Polestar\'s own guides and guides over the step cap',
 	assert.ok(back.frames && back.frames['1429'], 'the Era frame of the map its goals use');
 });
 
-test('exports labeled loops at format 13 and diagnoses invalid ranges', () => {
+test('exports labeled loops at format 14 and diagnoses invalid ranges', () => {
 	const source = `guide yendi/ridge
 title Ridge
 faction Alliance
@@ -111,9 +111,13 @@ step Camp
 	const build = (text) => compile({ 'ridge.guide': text }, fixtureData(), { pack: 'yendi' });
 	const compiled = build(source);
 	assert.deepEqual(compiled.errors, []);
-	const { text } = importString(compiled.guides[0], { manifest: { id: 'yendi', license: 'MIT' } });
+	const options = { manifest: { id: 'yendi', license: 'MIT' } };
+	const { text } = importString(compiled.guides[0], options);
 	const out = decodeImport(text);
-	assert.equal(out.format, 13);
+	assert.equal(out.format, 14);
+	const withWays = build(source.replace('step Camp', 'step Choose a route\n  way ridge "Ridge" either\n  way camp "Camp" either\n\nstep Camp\n  when way camp'));
+	assert.deepEqual(withWays.errors, [], withWays.text);
+	assert.equal(decodeImport(importString(withWays.guides[0], options).text).format, 14);
 	assert.equal(out.guide.steps[0].via, undefined);
 	assert.deepEqual(out.guide.steps[1].loop, { to: 'first', mode: 'reset' });
 	for (const [bad, why] of [

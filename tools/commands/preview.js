@@ -148,6 +148,35 @@ M.barContainers = { C }
 Polestar.QoL.XPMark.Refresh()`;
 }
 
+// The XP bar's completed quest XP (QoL/QuestXP.lua): four quests ready to hand in at level 54, 41,000 of 112,800 XP;
+// Blackrock Depths' two left out from the bar's right-click menu. open: "menu" (right-clicked) or "tooltip" (hovered).
+function questXPScene(open) {
+	return `${xpBarScene(55, 0.36)}
+UnitLevel = function() return 54 end
+local ids = { 4136, 4201, 3981, 4241 }
+local titles = { [4136] = "Ribbly Screwspigot", [4201] = "The Love Potion", [3981] = "Commander Gor'shak", [4241] = "Marshal Windsor" }
+local rewards = { [4136] = 5450, [4201] = 5450, [3981] = 4350, [4241] = 5450 }
+C_QuestLog = C_QuestLog or {}
+UnitXP = function() return 41000 end
+UnitXPMax = function() return 112800 end
+C_QuestLog.GetNumQuestLogEntries = function() return #ids end
+C_QuestLog.GetInfo = function(i) return { questID = ids[i], title = titles[ids[i]] } end
+C_QuestLog.IsOnQuest = function(id) return titles[id] ~= nil end
+C_QuestLog.ReadyForTurnIn = function(id) return titles[id] ~= nil end
+C_QuestLog.GetTitleForQuestID = function(id) return titles[id] end
+C_QuestLog.GetQuestObjectives = function() return {} end
+GetQuestLogRewardXP = function(id) return rewards[id] end
+GetAppropriateTooltip = function() return GameTooltip end
+local bar = StatusTrackingBarManager.barContainers[1].bars[4]
+local P = Polestar.QoL.QuestXP
+Polestar.QoL.QuestXP.frame = nil
+P.Refresh()
+P.frame:SetSize(565, 11)
+Polestar.QoL.XPMark.Refresh()
+P.SetCounted(3981, false); P.SetCounted(4241, false)
+${open === 'menu' ? 'stub.RunScript(bar, "OnMouseUp", "RightButton")' : 'preview.enableTooltips(); stub.RunScript(bar, "OnEnter")'}`;
+}
+
 const FONT_FILES = ['OpenSans-Regular.ttf', 'OpenSans-Bold.ttf', 'Inter-Regular.ttf', 'Inter-Medium.ttf', 'Inter-SemiBold.ttf', 'FiraSans-Regular.ttf', 'FiraSans-Medium.ttf', 'FiraSans-SemiBold.ttf'];
 // Fonts the preview cannot ship (EllesmereUI's, the client's) are set in the
 // nearest Inter weight; widths are measured in the same face that is drawn.
@@ -542,6 +571,14 @@ local function copy(id, newId, k, v) local g = {} for key, val in pairs(U[id]) d
 U["forever/alliance/dwarf-gnome/01-dun-morogh"].races = { "Dwarf" }
 copy("forever/alliance/dwarf-gnome/01-dun-morogh", "forever/alliance/gnome/01-dun-morogh", "races", { "Gnome" })
 copy("forever/alliance/skyborne/01-zephras-isle", "forever/horde/skyborne/01-zephras-isle", "faction", "Horde")`;
+// Tanaris (Alliance) at its shipped levels and Shen'dralas, both factions' detour, for a level 46 Human with the guide
+// menu on Leveling (PICKER_SETUP's guides). The stub client's Compat answers nil for what it does not model: the
+// player's faction is uistub.player's.
+const ROUTE_LEVELS = `U["forever/alliance/40-50/04-tanaris"].minLevel, U["forever/alliance/40-50/04-tanaris"].maxLevel = 46, 48
+add("forever/40-50/shendralas", "Shen'dralas", nil, 45, 45, "Shen'dralas", 1444, 12)
+uistub.player.level = 46
+Polestar.Compat.GetPlayerFaction = function() return uistub.player.faction end
+Polestar.UI.ShowPicker(); Polestar.UI.Picker.SetCategory("Leveling")`;
 // Step pictures (GUIDE_FORMAT.md, `image`) on two sample steps, the field
 // step's beside its tip and one without a tip. A community addon ships its
 // own screenshots; the preview draws Polestar's own textures in their place.
@@ -1321,12 +1358,10 @@ leveling("preview/whirlwind", "Alterac Mountains", 1416, "Alterac Mountains", {
 	} },
 })
 uistub.player.race, uistub.player.level = "NightElf", 20`;
-// The class quest heads-up (UI/ClassToast.lua) on the guide window: an Orc
-// Warlock levelling in Durotar reaches 10 (the Voidwalker; a class guide for
-// it opens in a tab), and an Undead one in Tirisfal (no class guide: "Show
-// me" points the arrow at Ageron Kargal). Steps written for the preview.
-const CLASS_TOAST = `local function G(t, f) f.t = t; return f end
-local MAPS = { [1411] = "Durotar", [1420] = "Tirisfal Glades" }
+// The heads-up card's scene (UI/ClassToast.lua): a Durotar guide on the
+// guide window. Steps written for the preview.
+const TOAST_SCENE = `local function G(t, f) f.t = t; return f end
+local MAPS = { [1411] = "Durotar" }
 local mapName = Polestar.Compat.GetMapName
 Polestar.Compat.GetMapName = function(id) return MAPS[id] or mapName(id) end
 local function add(g) uistub.guides[g.id] = g; table.insert(uistub.order, g.id) end
@@ -1337,22 +1372,9 @@ add({ id = "preview/durotar", pack = "guides", title = "Durotar", faction = "Hor
 		G("collect", { verb = "Collect", subject = "Thunder Lizard Horn", subjectKind = "item", item = 5143, progress = { cur = 3, max = 6 }, map = 1411, x = 39.6, y = 26.4, status = "active" }),
 	} },
 	{ title = "Razor Hill", goals = { G("turnin", { verb = "Turn in", subject = "Lizard Horns", subjectKind = "quest", quest = 815, npc = 3139, npcName = "Gar'Thok", map = 1411, x = 51.9, y = 43.5, status = "pending" }) } },
-	{ title = "Orgrimmar", only = { classes = { "WARLOCK" } }, goals = { G("accept", { verb = "Accept", subject = "Gan'rul's Summons", subjectKind = "quest", quest = 1506, npc = 3294, npcName = "Ophek", map = 1411, x = 54.4, y = 41.3, status = "pending" }) } },
-} })
-add({ id = "preview/class/warlock-voidwalker", pack = "guides", title = "Warlock: Voidwalker", category = "Class", classes = { "WARLOCK" }, faction = "Horde", minLevel = 10, maxLevel = 12,
-	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = {
-	{ title = "Ophek", goals = { G("accept", { verb = "Accept", subject = "Gan'rul's Summons", subjectKind = "quest", quest = 1506, npcName = "Ophek", status = "active" }) } },
-} })
-add({ id = "preview/tirisfal", pack = "guides", title = "Tirisfal Glades", faction = "Horde", races = { "Scourge" }, minLevel = 1, maxLevel = 13, category = "Leveling",
-	zone = 1420, zoneName = "Tirisfal Glades", author = "Polestar", version = 1, steps = {
-	{ title = "Calvin Montague", goals = { G("turnin", { verb = "Turn in", subject = "A Rogue's Deal", subjectKind = "quest", quest = 590, npc = 6784, npcName = "Calvin Montague", map = 1420, x = 38.4, y = 56.4, status = "active" }) } },
-	{ title = "Brill", goals = { G("goto", { verb = "Go to", subject = "Brill", subjectKind = "place", map = 1420, x = 61.0, y = 52.0, status = "pending" }) } },
-} })
-uistub.player.class, uistub.player.level, uistub.player.faction = "WARLOCK", 10, "Horde"`;
-const ORC_TOAST = `${CLASS_TOAST}; uistub.player.race = "Orc"; uistub.openTabs({ { "preview/durotar", 1 } }, 1); Polestar.UI.ClassToast.Show(1506)`;
-const UNDEAD_TOAST = `${CLASS_TOAST}; uistub.player.race = "Scourge"; uistub.openTabs({ { "preview/tirisfal", 1 } }, 1); Polestar.UI.ClassToast.Show(1478)`;
+} })`;
 // The dungeon heads-up (UI/DungeonToast.lua) for the dungeons fixture's level 20 Tauren: Wailing Caverns.
-const DUNGEON_TOAST = `${CLASS_TOAST}
+const DUNGEON_TOAST = `${TOAST_SCENE}
 ${DUNGEONS_SETUP}
 uistub.openTabs({ { "preview/durotar", 1 } }, 1)
 local DT = Polestar.UI.DungeonToast
@@ -1555,6 +1577,20 @@ Polestar.UI.GuideFrame.UpdateXP()`;
 }
 const ATLAS = [{ name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
 const GUIDE_CARDS = ['PolestarGuideFrame', 'PolestarGuideFrameCards'];
+// A long step under a small height cap (#3007): nine goals, the last current, a long tip kept open, five steps of
+// Up next; Maximum height at 20 % of the screen.
+const CAP_SCENE = `local function G(t, f) f.t = t; return f end
+local goals = {}
+for i = 1, 9 do goals[i] = G("kill", { verb = "Kill", subject = "Mottled Boar " .. i, subjectKind = "npc", npc = 3098 + i, progress = { cur = 0, max = 8 }, status = i == 9 and "active" or "pending" }) end
+local steps = { { title = "Valley of Trials", goals = goals, note = "Kobolds wander the mine entrance. Pull them one at a time; the vermin hit softly but come in pairs. Keep the boars' tusks for the next camp, and sell the rest in Razor Hill." } }
+for i = 2, 8 do steps[i] = { title = "Later step " .. i, goals = { G("kill", { verb = "Kill", subject = "Boar " .. i, subjectKind = "npc", npc = 3000 + i, status = "pending" }) } } end
+uistub.guides["test/cap"] = { id = "test/cap", pack = "guides", title = "Durotar", faction = "Horde", category = "Leveling", minLevel = 1, maxLevel = 12, zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = steps }
+table.insert(uistub.order, "test/cap")
+Polestar.Set("ui.upcoming", 5)
+Polestar.Set("ui.notesOpen", true)
+Polestar.Set("ui.maxHeight", 0.2)
+uistub.setGuide("test/cap", 1)
+stub.advance(1)`;
 // The farm spots' and towns' names (the preview's maps have none of their own).
 const KIND_MAPS = `local KIND_MAPS = { [1433] = "Redridge Mountains", [1431] = "Duskwood", [1453] = "Stormwind City" }
 local mapName = Polestar.Compat.GetMapName
@@ -1912,6 +1948,14 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 		]),
 	},
 	{
+		file: 'guide-height-cap.svg',
+		title: 'Guide window at a small Maximum height (20 % of the screen) on a long step, its tip open and Up next: the whole window keeps to the cap, the body scrolled to the current goal, its bar at the right; Standard, then the Atlas layout (#3007)',
+		panels: [
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: CAP_SCENE },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${CAP_SCENE}` },
+		],
+	},
+	{
 		file: 'guide-left-out.svg',
 		title: 'Guide window: "2 left out here" under the step, opened (why each quest is left out, Guide me, Turn off Skip grey quests); a grind step: why, what is near, the cleanup nudge; the step browser marks the step',
 		panels: [
@@ -2139,6 +2183,18 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 		],
 	},
 	{
+		file: 'ground-trail.svg',
+		title: 'The ground trail: its introduction (the Ground trail page\'s Introduction row, /polestar trail intro), as it opens and with the trail on in the Breadcrumbs look; Settings, Ground trail, and the same page with the trail\'s waypoint switched off',
+		panels: [
+			// With the navigation module, which the trail's settings belong to.
+			{ roots: ['PolestarTrailIntro'], files: WELCOME_ROUTE_FILES, script: 'Polestar.WorldTrail.ShowIntro()' },
+			{ roots: ['PolestarTrailIntro'], files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.WorldTrail.ApplyPreset("breadcrumbs"); Polestar.WorldTrail.ShowIntro()' },
+			{ roots: OPTIONS, files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.UI.ShowOptions("groundtrail")' },
+			// The trail on without its waypoint: the page's one warning, a row with a button.
+			{ roots: OPTIONS, files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.Set("nav.worldTrailWaypoint", false); Polestar.UI.ShowOptions("groundtrail")' },
+		],
+	},
+	{
 		file: 'guide-professions.svg',
 		title: 'Profession and reputation guides: chosen trainer with alternatives, skill bar, reputation bar',
 		panels: [
@@ -2253,15 +2309,6 @@ Polestar.UI.Picker.Select("forever/class/shaman/call-of-earth-horde")`),
 			{ roots: GUIDE, script: `Polestar.Set("ui.scheme", "night"); ${WARRIOR_CARD}` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.style", "transparent"); ${DRUID_CARD}; ${HOVER}` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${WARRIOR_CARD}` },
-		],
-		backdrop: 'terrain',
-	},
-	{
-		file: 'guide-class-toast.svg',
-		title: 'The class quest heads-up on the guide window: an Orc Warlock reaching 10 (its class guide opens in a new tab), and an Undead one in Night (no class guide: Show me)',
-		panels: [
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: ORC_TOAST },
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.scheme", "night"); ${UNDEAD_TOAST}` },
 		],
 		backdrop: 'terrain',
 	},
@@ -2444,6 +2491,14 @@ end`,
 		],
 	},
 	{
+		file: 'options-sounds.svg',
+		title: 'Options: Setup > General: the language, then Sounds: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
+		panels: [
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("language")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("language")' },
+		],
+	},
+	{
 		file: 'recorder-window.svg',
 		title: 'The Recorder window (/psrec ui) in Polestar\'s look: a trail running on the next spot of the tour, one spot done, this session\'s trails',
 		panels: [
@@ -2539,11 +2594,10 @@ end`,
 	},
 	{
 		file: 'skins-hearth.svg',
-		title: 'Hearth: a class quest\'s card, the class and dungeon heads-ups on the guide window and the rare alert, all in Polestar\'s own art (a walnut board lit from above, parchment text, copper hairlines, an ember accent)',
+		title: 'Hearth: a class quest\'s card, the dungeon heads-up on the guide window and the rare alert, all in Polestar\'s own art (a walnut board lit from above, parchment text, copper hairlines, an ember accent)',
 		backdrop: 'terrain',
 		panels: [
 			{ roots: GUIDE, script: `Polestar.Set("ui.skin", "hearth"); ${DRUID_CARD}` },
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.skin", "hearth"); ${ORC_TOAST}` },
 			{ dungeons: true, roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.skin", "hearth"); ${DUNGEON_TOAST}` },
 			{ rares: true, files: RARES_FILES, roots: TOAST, script: raresScene('Polestar.Set("ui.skin", "hearth"); Polestar.Fire("RARE_SPOTTED", Polestar.Rares.AlertOf({ source = "nameplate", kind = "rare", id = 471, name = "Mother Fang", level = 10, classification = "rareelite" }, nil, false)); stub.advance(12)') },
 		],
@@ -2573,6 +2627,14 @@ end`,
 			{ levels: true, roots: PICKER, script: pickerScene(`${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`Polestar.Set("ui.skin", "halo"); Polestar.Set("ui.scheme", "graphite"); Polestar.Set("ui.accent", { 0.36, 0.78, 0.62 }); ${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`uistub.guides["forever/alliance/human/01-elwynn-forest"].minLevel = 6; ${TABS}; ${LEVELS}`) },
+		],
+	},
+	{
+		file: 'picker-route-levels.svg',
+		title: "Guide menu: Tanaris (Alliance) selected for a level 46 Human: under its Levels chip, where players' recordings start and finish it; Shen'dralas, which too few have recorded for the Alliance: where our route model expects you to start and finish (Core/RouteLevels.lua, data/route-levels.json)",
+		panels: [
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/alliance/40-50/04-tanaris")`) },
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/40-50/shendralas")`) },
 		],
 	},
 	{
@@ -2733,6 +2795,14 @@ Polestar.UI.Picker.SetCategory("Leveling"); Polestar.UI.Picker.Select("forever/h
 			{ roots: ['StatusTrackingBarManager'], files: REWARD_FILES, script: xpBarScene(7, 0.62) },
 			{ roots: ['StatusTrackingBarManager'], files: REWARD_FILES, script: xpBarScene(10, 0.3) },
 			{ files: MODULE_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("qualityoflife"); Polestar.UI.Options.Select("qualityoflife", "Trackers")' },
+		],
+	},
+	{
+		file: 'xp-bar-quests.svg',
+		title: "The game's XP bar with the XP of completed quests: right-clicked, the menu of the ready quests with two Blackrock Depths ones left out; hovered, the tooltip's totals without them",
+		panels: [
+			{ roots: ['StatusTrackingBarManager', 'PolestarMenu'], files: REWARD_FILES, script: questXPScene('menu') },
+			{ roots: ['StatusTrackingBarManager', 'GameTooltip'], files: REWARD_FILES, script: questXPScene('tooltip') },
 		],
 	},
 	{
@@ -2925,7 +2995,7 @@ local r = b.Chains[1]; r:GetScript("OnEnter")(r)`) },
 	},
 	{
 		file: 'guide-free.svg',
-		title: 'The guide window in Free mode: its tab wears the running figure beside a leveling tab\'s chevrons, the line its start shows once, why the first quest is first under the step\'s header; its menu with Turn off Free mode and the three orders',
+		title: 'The guide window in Free mode: its tab wears the running figure beside a leveling tab\'s chevrons, the line its start shows once, why the first quest is first under the step\'s header; its menu with Free mode settings, the order in use and Turn off Free mode',
 		backdrop: 'terrain',
 		panels: [
 			{ free: true, roots: GUIDE, script: `${FREE_SETUP}\n${FREE_TAB}` },
@@ -2983,12 +3053,13 @@ local r = b.Chains[1]; r:GetScript("OnEnter")(r)`) },
 	},
 	{
 		file: 'target-list.svg',
-		title: "The target list (with the target button on, beside it): a row per name with what it drops for the step and the goal's count; a tiger close by turns its row green; a step with no mob lists its NPCs; folded to one row by a click on the Polestar mark; with the buttons in a row, the list under the target button",
+		title: "The target list (with the target button on, beside it): a row per name with what it drops for the step and the goal's count; a tiger close by turns its row green; a step with no mob lists its NPCs; the arrow on the step's quest giver while the step has mobs: her row first, the mobs after (#5511); folded to one row by a click on the Polestar mark; with the buttons in a row, the list under the target button",
 		backdrop: 'terrain',
 		panels: [
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(KOBOLD_COUNTS, { list: true }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: TIGER_CLOSE }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(GIVERS, { list: true }) },
+			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene('{ { t = "accept", quest = 953, npc = 3639, npcName = "Sentinel Tysha Moonblade" }, { t = "kill", target = "Rabid Thistle Bear", progress = { cur = 3, max = 20, kind = "count" } }, { t = "kill", target = "Cursed Highborne", progress = { cur = 0, max = 7, kind = "count" } } }', { list: true, extra: 'Polestar.Engine = Polestar.Engine or {}; Polestar.Engine.GetWaypoint = function() return { stepIndex = 1, goalIndex = 1 } end' }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: 'PolestarTargetAnchor:Click("LeftButton")' }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: `Polestar.Set("buttons.layout", "row"); ${TIGER_CLOSE}` }) },
 		],

@@ -34,7 +34,7 @@ next forever/horde/30-40/05-arathi-highlands
 # Rest Inn -> Brackenwall Village (flight path) -> Reethe -> Witch Hill (Stinky) -> the Mirefin
 # murlocs -> Swamplight Manor -> the spiders and venomspitters -> Brackenwall -> Swamplight
 # Manor -> the Theramore docks -> Brackenwall -> fly to Ratchet (Stinky's Mebok;
-# Warriors: The Affray on Fray Island) -> fly to Shadowprey Village (Taiga's Hand of Iruxos, Drulzegar's
+# Warriors: The Affray on Fray Island) -> fly to Shadowprey Village (bind; Taiga's Hand of Iruxos, Drulzegar's
 # Other Fish to Fry) -> the Valley of Spears (Melizza) -> Hornizz -> Thunder Axe Fortress -> Sar'theris
 # Strand (the Slitherblade, 34-36, at 37-38: they
 # were two over on the first visit at 33) -> Shadowprey (Taiga, Drulzegar) -> Mannoroc Coven -> the Valley of Bones -> Hornizz ->
@@ -223,9 +223,10 @@ step Fly to Shadowprey Village
 
 step Shadowprey Village
   zone Desolace
-  tip Taiga Wisemane and Drulzegar Skraghook stand in the village.
+  tip Taiga Wisemane and Drulzegar Skraghook stand in the village. Bind your Hearthstone at the inn: it brings you back here from the Kodo Graveyard at the end of the visit.
   accept 6143                         -- Drulzegar Skraghook: the Slitherblade of Sar'theris Strand, on the way back from Thunder Axe Fortress
   accept 5381                         -- Taiga Wisemane: the Hand of Iruxos, at Thunder Axe Fortress later on this visit
+  sethome "Shadowprey Village" npc 11106 -- Innkeeper Sikewa
 
 step Aka'rai
   zone Desolace
@@ -315,7 +316,7 @@ step Hornizz Brimbuzzle
 
 step Shadowprey
   zone Desolace
-  tip Hearth to Shadowprey: your hearthstone is still bound there.
+  tip Hearth to Shadowprey: you bound it on your first stop there.
   turnin 5581                         -- Taiga Wisemane
 
 # ---------------------------------------------------------------- Orgrimmar

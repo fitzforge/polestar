@@ -50,9 +50,32 @@ step Riding at 40
   only Undead,Warrior,Paladin,Rogue,Priest,Mage
   zone Tirisfal Glades
   when level>=40
-  tip Riding needs level 40 and costs 100 gold; learning it gives you a mount. Each race learns it from its own race's trainer: yours is Velma Warnam in Brill, a short ride north of the zeppelin towers, with Zachariah Post's skeletal horses (20 gold each) beside her. Ride back to the towers for the Grom'gol zeppelin.
+  tip Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is Velma Warnam in Brill, a short ride north of the zeppelin towers, with Zachariah Post's skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the Grom'gol zeppelin.
+  accept 97203 optional                 -- Learning to Ride: take it as you train
   train 4773 optional                   -- Velma Warnam, riding trainer
   note "Skeletal horses: Zachariah Post, beside Velma Warnam in Brill."
+
+step Learning to Ride to Zachariah Post
+  only Undead,Warrior,Paladin,Rogue,Priest,Mage
+  zone Tirisfal Glades
+  when level>=40
+  when complete 97203
+  tip Zachariah Post takes Learning to Ride once you have trained, then gives you your first skeletal horse for free through the next quest.
+  turnin 97203                        -- Zachariah Post
+
+step Your free skeletal horse
+  only Undead,Warrior,Paladin,Rogue,Priest,Mage
+  zone Tirisfal Glades
+  when level>=40
+  when turnedin 97203
+  when !turnedin 96997
+  tip Zachariah Post's A Steed in Death as They Were in Life: talk to each skeletal horse on show, then go back to Zachariah Post and pick the one you like as your reward. It's free, one first mount per character.
+  accept 96997                        -- Zachariah Post: A Steed in Death as They Were in Life
+  talk 267357 quest 96997.1           -- Red Skeletal Horse
+  talk 267364 quest 96997.2           -- Brown Skeletal Horse
+  talk 267358 quest 96997.3           -- Blue Skeletal Horse
+  talk 267354 quest 96997.4           -- Black Skeletal Horse
+  turnin 96997                        -- pick your skeletal horse
 
 step Zeppelin to Grom'gol
   only Warrior,Paladin,Rogue,Priest,Mage,Warlock
@@ -376,31 +399,98 @@ step Riding at 40
   zone Orgrimmar
   when level>=40
   when !skill Riding 1
-  tip Riding needs level 40 and costs 100 gold; learning it gives you a mount, and the Riverglades after Stranglethorn are a long walk without one. Take the zeppelin from Grom'gol's tower to Orgrimmar: Kildar teaches Orcs in the Valley of Honor, by Ogunaro Wolfrunner's kennel (wolves 20 gold each). Then hearth back to Grom'gol, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Orgrimmar again at about 45.
+  tip Riding needs level 40 and costs 100 gold, and the Riverglades after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from Grom'gol's tower to Orgrimmar: Kildar teaches Orcs in the Valley of Honor, by Ogunaro Wolfrunner's kennel (more wolves 20 gold each). Then hearth back to Grom'gol, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Orgrimmar again at about 45.
+  accept 97194                          -- Learning to Ride: take it as you train
   train 4752                            -- Kildar, riding trainer
+
+step Learning to Ride to Ogunaro Wolfrunner
+  only Orc,!Warlock
+  zone Orgrimmar
+  when level>=40
+  when complete 97194
+  tip Ogunaro Wolfrunner takes Learning to Ride once you have trained, then gives you your first wolf for free through the next quest.
+  turnin 97194                        -- Ogunaro Wolfrunner
+
+step Your free wolf
+  only Orc,!Warlock
+  zone Orgrimmar
+  when level>=40
+  when turnedin 97194
+  when !turnedin 96994
+  tip Ogunaro Wolfrunner's Your First Riding Wolf: talk to each wolf on show, then go back to Ogunaro Wolfrunner and pick the one you like as your reward. It's free, one first mount per character.
+  accept 96994                        -- Ogunaro Wolfrunner: Your First Riding Wolf
+  talk 267299 quest 96994.1           -- Brown Riding Wolf
+  talk 267300 quest 96994.2           -- Dire Riding Wolf
+  talk 267301 quest 96994.3           -- Timber Riding Wolf
+  talk 267302 quest 96994.4           -- Black Riding Wolf
+  turnin 96994                        -- pick your wolf
 
 step Riding at 40
   only Troll,!Warlock
   zone Durotar
   when level>=40
   when !skill Riding 1
-  tip Riding needs level 40 and costs 100 gold; learning it gives you a mount, and the Riverglades after Stranglethorn are a long walk without one. Take the zeppelin from Grom'gol's tower to Orgrimmar and go south down the Durotar road to Sen'jin Village: Xar'Ti teaches Trolls there, with Zjolnir's raptors (20 gold each). Then hearth back to Grom'gol, or take the zeppelin from Orgrimmar if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Orgrimmar again at about 45.
+  tip Riding needs level 40 and costs 100 gold, and the Riverglades after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from Grom'gol's tower to Orgrimmar and go south down the Durotar road to Sen'jin Village: Xar'Ti teaches Trolls there, with Zjolnir's raptors (more colours 20 gold each). Then hearth back to Grom'gol, or take the zeppelin from Orgrimmar if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Orgrimmar again at about 45.
+  accept 97200                          -- Learning to Ride: take it as you train
   train 7953                            -- Xar'Ti, riding trainer
+
+step Learning to Ride to Zjolnir
+  only Troll,!Warlock
+  zone Durotar
+  when level>=40
+  when complete 97200
+  tip Zjolnir takes Learning to Ride once you have trained, then gives you your first raptor for free through the next quest.
+  turnin 97200                        -- Zjolnir
+
+step Your free raptor
+  only Troll,!Warlock
+  zone Durotar
+  when level>=40
+  when turnedin 97200
+  when !turnedin 96989
+  tip Zjolnir's Your First Riding Raptor: talk to each raptor on show, then go back to Zjolnir and pick the one you like as your reward. It's free, one first mount per character.
+  accept 96989                        -- Zjolnir: Your First Riding Raptor
+  talk 267291 quest 96989.1           -- Emerald Riding Raptor
+  talk 267297 quest 96989.2           -- Turquoise Riding Raptor
+  talk 267298 quest 96989.3           -- Violet Riding Raptor
+  turnin 96989                        -- pick your raptor
 
 step Riding at 40
   only Tauren
   zone Mulgore
   when level>=40
   when !skill Riding 1
-  tip Riding needs level 40 and costs 100 gold; learning it gives you a mount, and the Riverglades after Stranglethorn are a long walk without one. Take the zeppelin from Grom'gol's tower to Orgrimmar, fly to Thunder Bluff and ride down to Bloodhoof Village: Kar Stormsinger teaches Tauren there, with Harb Clawhoof's kodos (20 gold each). Then hearth back to Grom'gol, or fly back to Orgrimmar for the Grom'gol zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Thunder Bluff again at about 45.
+  tip Riding needs level 40 and costs 100 gold, and the Riverglades after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from Grom'gol's tower to Orgrimmar, fly to Thunder Bluff and ride down to Bloodhoof Village: Kar Stormsinger teaches Tauren there, with Harb Clawhoof's kodos (more colours 20 gold each). Then hearth back to Grom'gol, or fly back to Orgrimmar for the Grom'gol zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Thunder Bluff again at about 45.
+  accept 97204                          -- Learning to Ride: take it as you train
   train 3690                            -- Kar Stormsinger, riding trainer
+
+step Learning to Ride to Harb Clawhoof
+  only Tauren
+  zone Mulgore
+  when level>=40
+  when complete 97204
+  tip Harb Clawhoof takes Learning to Ride once you have trained, then gives you your first kodo for free through the next quest.
+  turnin 97204                        -- Harb Clawhoof
+
+step Your free kodo
+  only Tauren
+  zone Mulgore
+  when level>=40
+  when turnedin 97204
+  when !turnedin 96982
+  tip Harb Clawhoof's Your First Riding Kodo: talk to each kodo on show, then go back to Harb Clawhoof and pick the one you like as your reward. It's free, one first mount per character.
+  accept 96982                        -- Harb Clawhoof: Your First Riding Kodo
+  talk 267226 quest 96982.1           -- Grey Riding Kodo
+  talk 267227 quest 96982.2           -- Brown Riding Kodo
+  talk 267216 quest 96982.3           -- White Riding Kodo
+  turnin 96982                        -- pick your kodo
 
 step Riding at 40
   only Skyborne,!Warlock
   zone Zephras Isle
   when level>=40
   when !skill Riding 1
-  tip Riding needs level 40 and costs 100 gold; learning it gives you a Galestrider, and the Riverglades after Stranglethorn are a long walk without one. Take the zeppelin from Grom'gol's tower to Orgrimmar and fly to Thunder Bluff: the skyboat to Zephras Isle leaves the cliffs south of Skywatcher Plateau, north of Thunder Bluff, about every five minutes, and Genn Fairweather teaches Skyborne at the Fairweather Stables in Valanaar. Then hearth back to Grom'gol, or go back to Orgrimmar for the Grom'gol zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Orgrimmar again at about 45.
+  tip Riding needs level 40 and costs 100 gold, and the Riverglades after Stranglethorn are a long walk without it. Your first Galestrider is free: take Genn Fairweather's quest, Learning to Ride, as you train, then his mount quest. Take the zeppelin from Grom'gol's tower to Orgrimmar and fly to Thunder Bluff: the skyboat to Zephras Isle leaves the cliffs south of Skywatcher Plateau, north of Thunder Bluff, about every five minutes, and Genn Fairweather teaches Skyborne at the Fairweather Stables in Valanaar. Then hearth back to Grom'gol, or go back to Orgrimmar for the Grom'gol zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas guide passes Orgrimmar again at about 45.
   train 265756                          -- Genn Fairweather, riding trainer, at the Fairweather Stables in Valanaar
 
 step Riding at 40
@@ -408,8 +498,31 @@ step Riding at 40
   zone Tirisfal Glades
   when level>=40
   when !skill Riding 1
-  tip Riding needs level 40 and costs 100 gold; learning it gives you a mount, and the Riverglades after Stranglethorn are a long walk without one. Take the zeppelin from Grom'gol's tower to the Undercity's towers: Velma Warnam teaches the Forsaken in Brill, a short ride north, with Zachariah Post's skeletal horses (20 gold each). Then hearth back to Grom'gol, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas & Tanaris guide passes the Undercity again at about 45.
+  tip Riding needs level 40 and costs 100 gold, and the Riverglades after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from Grom'gol's tower to the Undercity's towers: Velma Warnam teaches the Forsaken in Brill, a short ride north, with Zachariah Post's skeletal horses (more colours 20 gold each). Then hearth back to Grom'gol, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the Feralas & Tanaris guide passes the Undercity again at about 45.
+  accept 97203                          -- Learning to Ride: take it as you train
   train 4773                            -- Velma Warnam, riding trainer
+
+step Learning to Ride to Zachariah Post
+  only Undead,!Warlock
+  zone Tirisfal Glades
+  when level>=40
+  when complete 97203
+  tip Zachariah Post takes Learning to Ride once you have trained, then gives you your first skeletal horse for free through the next quest.
+  turnin 97203                        -- Zachariah Post
+
+step Your free skeletal horse
+  only Undead,!Warlock
+  zone Tirisfal Glades
+  when level>=40
+  when turnedin 97203
+  when !turnedin 96997
+  tip Zachariah Post's A Steed in Death as They Were in Life: talk to each skeletal horse on show, then go back to Zachariah Post and pick the one you like as your reward. It's free, one first mount per character.
+  accept 96997                        -- Zachariah Post: A Steed in Death as They Were in Life
+  talk 267357 quest 96997.1           -- Red Skeletal Horse
+  talk 267364 quest 96997.2           -- Brown Skeletal Horse
+  talk 267358 quest 96997.3           -- Blue Skeletal Horse
+  talk 267354 quest 96997.4           -- Black Skeletal Horse
+  turnin 96997                        -- pick your skeletal horse
 
 step Your mount at 40
   only Warlock
