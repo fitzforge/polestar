@@ -2080,6 +2080,9 @@
 		] },
 		"4507": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-escort.rs", "test": "with_other_work_of_the_step_nearer_the_arrow_stays_on_the_escort_4507" }
+		] },
+		"5242": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup.rs", "test": "sources_a_drop_from_few_spawns_ranks_after_many_alike_a_bit_farther_5242" }
 		] }
 	},
 	"seedDrift": {

@@ -415,6 +415,34 @@ fn sources_a_better_drop_chance_ranks_first_race_class_and_unknown_races() {
 	assert!(truthy(&paladin[0]["available"]));
 }
 
+// #5242 (Karinne Tar, Witherbark Totem Stick): every Witherbark troll drops the sticks alike, and Lookup sent her to
+// the Witherbark Trolls' camp, five of them, over the village's dozens of Axe Throwers, Witch Doctors and Headhunters.
+// A drop from few spawns waits on their respawn: each kill costs at least the respawn shared by its spawns
+// (the Codex's spawnCount), so the camp of three nearer the player ranks after the village of thirty a bit farther.
+#[test]
+fn sources_a_drop_from_few_spawns_ranks_after_many_alike_a_bit_farther_5242() {
+	let ranked = |counts: Option<(u32, u32)>| {
+		let mut c = codex();
+		let troll = |id: u32, name: &str, x: f64, n: Option<u32>| {
+			let mut v = json!({ "id": id, "name": name, "level": 18, "levelMax": 19, "faction": null, "rare": false, "elite": false, "boss": false,
+				"instance": null, "roles": [], "spawns": [{ "map": 9001, "x": x, "y": x, "f": "e" }] });
+			if let Some(n) = n {
+				v["spawnCount"] = json!(n);
+			}
+			v
+		};
+		c["npcs"]["5091"] = troll(5091, "Camp Troll", 52.0, counts.map(|n| n.0));
+		c["npcs"]["5092"] = troll(5092, "Village Troll", 60.0, counts.map(|n| n.1));
+		c["items"]["8091"] = json!({ "id": 8091, "name": "Totem Stick", "quality": 1, "kind": "item", "spell": null, "reqLevel": null,
+			"sources": [{ "type": "drop", "npc": 5091, "chance": 40, "from": ["questie"] }, { "type": "drop", "npc": 5092, "chance": 40, "from": ["questie"] }] });
+		let pack = write_codex_pack(&c, &CodexOpts::default());
+		let out = run_with(r#"emit((rows("item", 8091)))"#, &Opts { with_pack: false, setup: pack.stub_lua.clone(), ..Default::default() }).remove(0);
+		arr(&out).iter().map(|r| r["label"].as_str().unwrap_or_default().to_string()).collect::<Vec<_>>()
+	};
+	assert_eq!(ranked(None), ["Camp Troll", "Village Troll"], "spawn counts unknown: the nearer first, as before");
+	assert_eq!(ranked(Some((3, 30))), ["Village Troll", "Camp Troll"], "three in the camp wait on their respawn; thirty in the village do not");
+}
+
 #[test]
 fn sources_rare_instance_object_world_drop_and_container_rows() {
 	let [rare, crypt, chest, world] = first::<4>(run(r#"

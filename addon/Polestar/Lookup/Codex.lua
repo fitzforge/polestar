@@ -351,11 +351,14 @@ local function decodeItem(group, id, s)
 end
 
 -- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
--- [;v<quest>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
+-- [;v<quest>][;c<count>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
 -- s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
--- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants).
+-- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants); c: how many spawn points it has
+-- (#5242: Lookup prices a drop from few spawns by their respawn).
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local spawnCount
+	if n >= 8 and sub(t[n], 1, 1) == "c" then spawnCount, n = tonumber(sub(t[n], 2)), n - 1 end
 	local vendorAfter
 	if n >= 8 and sub(t[n], 1, 1) == "v" then vendorAfter, n = tonumber(sub(t[n], 2)), n - 1 end
 	local title
@@ -368,7 +371,7 @@ local function decodeNpc(group, id, s)
 		local r, m = split(t[6], ",")
 		for i = 1, m do roles[i] = unesc(r[i]) end
 	end
-	return {
+	local rec = {
 		id = id, name = nameOf(group, id),
 		level = tonumber(t[1]), levelMax = tonumber(t[2]),
 		faction = t[3] ~= "" and t[3] or nil,
@@ -384,6 +387,10 @@ local function decodeNpc(group, id, s)
 		loot = numbers(t[7]),
 		spawns = decodeSpawns(t, 8, n, heights),
 	}
+	-- Set after: a 17th key in the constructor doubles every record's hash part (16 to 32 slots, about 7 MiB with
+	-- every NPC decoded); set here it takes a slot a nil field above left free.
+	rec.spawnCount = spawnCount
+	return rec
 end
 
 -- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>] (the instance an
