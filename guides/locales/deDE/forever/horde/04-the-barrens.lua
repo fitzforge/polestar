@@ -32,7 +32,7 @@ return {
 
 	-- Step 5: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
-	["Fly to {area:378}"] = "Flieg zum {area:378}",
+	["Fly to {area:378}"] = "Flieg nach {area:378}",
 	-- {area:378} Camp Taurajo · {npc:2995} Tal · {zone:1456} Thunder Bluff
 	["Fly to {area:378}: {npc:2995} on {zone:1456}'s central rise, or the Crossroads' wind rider master if you start this guide there."] = "Flieg zum {area:378}: {npc:2995} auf der mittleren Anhöhe von {zone:1456} oder der Windreitermeister im Wegekreuz, wenn du diesen Guide dort beginnst.",
 
@@ -53,7 +53,7 @@ return {
 
 	-- Step 8: Field of Giants
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "Silithidenschwärmer verteidigen die Hügel und setzen viele winzige Begleiter frei, die Zauber unterbrechen; Schadensschilde wie Dornen töten diese mit einem Treffer.",
 
 	-- Step 10: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
@@ -105,7 +105,7 @@ return {
 	-- Step 20: The flying machine
 	["The flying machine"] = "Die Flugmaschine",
 	-- {item:5021} Explosive Stick of Gann
-	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "",
+	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "{item:5021} zerstört die Flugmaschine der Zwerge auf ihrer Plattform in der Grabungsstätte.",
 
 	-- Step 22: To Camp Taurajo
 	-- {area:378} Camp Taurajo
@@ -233,7 +233,7 @@ return {
 	["{area:465}: kill these as you meet them"] = "{area:465}: Töte diese, wenn sie dir begegnen",
 	-- {area:465} The Charred Vale · {item:16312} Incendrites
 	-- plural, as words: Burning Destroyers = {npc:4038} Burning Destroyer · Scorched Basilisks = {npc:4041} Scorched Basilisk
-	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "",
+	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "{area:465} liegt südwestlich von Sun Rock, und seine Feuerelementare lassen {item:16312} fallen. Harpyien und Hinterhältige der Blutfurien nisten auf der Nordseite, Schlächter und Schurkenfedern im Süden. Vorsicht: Brennende Zerstörer, Versengte Basilisken und Sturmhexen der Blutfurien sind Stufe 27, und der Talgrund ist dicht besetzt.",
 	-- {item:277936} Glittering Sunstone
 	["{item:277936}, from any Bloodfury harpy"] = "{item:277936}, von jeder Harpyie der Blutfurien",
 	-- plural, as words: Gaea Dirt Mounds = {object:177929} Gaea Dirt Mound
@@ -257,7 +257,7 @@ return {
 
 	-- Step 49: The Flying Machine Airport
 	-- {zone:1456} Thunder Bluff
-	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "",
+	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "Zamah nimmt den Nebler beim nächsten Halt des Guides in {zone:1456} zurück.",
 	-- {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad
 	["Place the {item:5638} on the {object:19594}"] = "Platziere den {item:5638} auf dem {object:19594}",
 

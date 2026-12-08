@@ -72,15 +72,17 @@ local function step(w)
 	local plan = Dungeons.PickupPlan(d.key)
 	for _, t in ipairs(plan and plan.take or {}) do
 		-- The first open quest of its chain, else the planned quest itself.
-		-- One of the chain still in the log holds the planned quest back
-		-- until it is handed in (#5409: Kharan Mighthammer offered with The
-		-- Smoldering Ruins of Thaurissan in the log). An open quest of the
-		-- chain is still looked at: one that waits for the quest in the log
-		-- fails PreDone, one on another branch can be taken.
+		-- One of the chain still in the log, not ready to hand in, holds the
+		-- planned quest back (#5409: Kharan Mighthammer offered with The
+		-- Smoldering Ruins of Thaurissan in the log; #5403: The Final Tablets
+		-- offered while The Lost Tablets of Mosh'aru was open); once it is
+		-- ready, the planned quest is the pick-up after its hand-in. An open
+		-- quest of the chain is still looked at: one that waits for the quest
+		-- in the log fails PreDone, one on another branch can be taken.
 		local id, rec, giver, first, held
 		for _, r in ipairs(t.pre or {}) do
 			if ns.Compat.IsOnQuest(r.id) then
-				held = true
+				if not ns.Compat.IsQuestReadyForTurnIn(r.id) then held = true end
 			elseif open(r.id) then
 				first = r
 				break

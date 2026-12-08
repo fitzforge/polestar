@@ -29,10 +29,13 @@
 //
 //   node tools/ci-lane.js <file>...         the lane and why
 //   node tools/ci-lane.js --files <list>    the changed paths from a file, one a line (git diff --name-only)
-//   --forge                                 forge.yml's lane instead: run, tests, addon or skip
+//   --forge                                 forge.yml's lane instead: run, tests, addon, skip (or draft)
+//   --draft                                 a draft pull request: docs (with --forge, draft: the Rust format alone)
 //   --github                                also lane=<lane>, areas=<list> and tests=<files> (with --forge,
 //                                           forge=<run|tests|addon|skip>) to $GITHUB_OUTPUT, the reasons to
 //                                           $GITHUB_STEP_SUMMARY
+//   node tools/ci-lane.js --forge-commit <ref> [--git-dir <dir>]
+//                                           the commit on <ref> whose push last started forge.yml (forgePushCommit)
 //
 // A changed file is documentation when it is under docs/ or .github/ISSUE_TEMPLATE/, or a .md at the
 // repository's root or under .github/, and nothing the full lane runs reads it: no Node test
@@ -42,6 +45,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 // Run in every lane (`npm test` holds them too): each reads every tracked file, documentation included.
 const DOCS_TESTS = ['tests/wording.test.js', 'tests/nameguard.test.js', 'tests/svg-assets.test.js'];
@@ -160,12 +164,35 @@ function guideTextLocales(files) {
 	return [...out].sort();
 }
 
+// The commit on `ref` (next) whose push last started forge.yml: the newest commit on its first-parent line that changes
+// a FORGE_PATHS path (forge.yml's push trigger lists the same). A push to next is one of its own merge commits, the
+// first-parent line. Without --first-parent git simplifies away a merge whose tree equals its pull request's head (the
+// pull request had merged next in) and names the pull request's own commit, which no push ran on: whoever waits for
+// that run waits for ever. gitDir: the repository (default: the current one).
+function forgePushCommit(ref, gitDir = null) {
+	const args = [...(gitDir ? ['--git-dir', gitDir] : []), 'log', '-1', '--first-parent', '--format=%H', ref, '--', ...FORGE_PATHS];
+	return execFileSync('git', args, { encoding: 'utf8' }).trim();
+}
+
+// A draft pull request: the cheap checks alone (ci.yml: those every tracked file gets, as documentation; forge.yml: the
+// Rust format). Marking it ready for review starts both workflows again, on its changes' lanes.
+function draftLane(forge) {
+	const why = 'a draft: the rest when it is marked ready for review';
+	return forge ? { forge: 'draft', reasons: [`${why} (the Rust format only)`] } : { lane: 'docs', areas: [], reasons: [`${why} (the checks every tracked file gets)`], tests: DOCS_TESTS };
+}
+
 function main(argv) {
+	const fc = argv.indexOf('--forge-commit');
+	if (fc >= 0) {
+		const gd = argv.indexOf('--git-dir');
+		console.log(forgePushCommit(argv[fc + 1], gd >= 0 ? argv[gd + 1] : null));
+		return 0;
+	}
 	const github = argv.includes('--github');
 	const forge = argv.includes('--forge');
 	const at = argv.indexOf('--files');
 	const files = at >= 0 ? fs.readFileSync(argv[at + 1], 'utf8').split('\n') : argv.filter((a) => !a.startsWith('--'));
-	const r = forge ? forgeLane(files) : lane(files);
+	const r = argv.includes('--draft') ? draftLane(forge) : forge ? forgeLane(files) : lane(files);
 	const name = forge ? `forge: ${r.forge}` : `lane: ${r.lane}${r.areas.length ? ` (${r.areas.join(', ')})` : ''}`;
 	console.log(name);
 	for (const why of r.reasons) console.log(`  ${why}`);
@@ -182,4 +209,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };
+module.exports = { lane, forgeLane, forgePushCommit, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };

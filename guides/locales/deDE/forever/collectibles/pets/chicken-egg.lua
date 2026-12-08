@@ -12,10 +12,10 @@ return {
 
 	-- Step 2: CLUCK!
 	-- {quest:3861} CLUCK!
-	["A chicken around Saldean's farm offers {quest:3861} only after many /chicken emotes at it, which can take several minutes, and takes the feed only once a /cheer has turned it friendly (green); right-clicking one before that attacks it. The chicken then lays the egg on the ground."] = "",
+	["A chicken around Saldean's farm offers {quest:3861} only after many /chicken emotes at it, which can take several minutes, and takes the feed only once a /cheer has turned it friendly (green); right-clicking one before that attacks it. The chicken then lays the egg on the ground."] = "Eine Henne auf Saldeans Hof bietet {quest:3861} erst nach vielen /chicken-Emotes an ihr, das mehrere Minuten dauern kann, und nimmt das Futter erst, wenn ein /cheer sie freundlich (grün) gemacht hat; ein Rechtsklick davor greift sie an. Dann legt die Henne das Ei auf den Boden.",
 	-- {quest:3861} CLUCK!
-	["/chicken at a chicken until it offers {quest:3861}"] = "",
-	["/cheer at the chicken until it turns friendly (green)"] = "",
+	["/chicken at a chicken until it offers {quest:3861}"] = "/chicken bei einer Henne, bis sie {quest:3861} anbietet",
+	["/cheer at the chicken until it turns friendly (green)"] = "/cheer an der Henne, bis sie freundlich wird (grün)",
 	-- {object:161513} Farm Chicken Egg
 	["Loot the {object:161513} the chicken lays"] = "Plündere {object:161513}, das das Huhn legt",
 

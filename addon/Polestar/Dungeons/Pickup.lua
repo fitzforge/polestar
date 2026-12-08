@@ -43,6 +43,8 @@
 --       an NPC or object this character may use: Hamuul Runetotem and Nara
 --       Wildmane before Leaders of the Fang; the Damp Note's Allegiance to
 --       the Old Gods before the one that sends the player after Lorgus Jett),
+--       or, before one only the instance completes, ready to hand in in the log
+--       to such an NPC or object (The Ancient Egg before The God Hakkar, #5357),
 --       which are then done on the way as its prerequisites; one with a
 --       prerequisite the guide cannot start out here waits until that one is
 --       in the log or done (neither taken nor `later`): one an item starts
@@ -85,7 +87,10 @@
 --       missing (Dungeons.KeySteps: its steps, the attunement guide's, come before the way in: the last step);
 --       every quest the game gives now: a player who opens it chose the run, so
 --       a quest two levels up comes along (Fitz, #3063: Corruption of Earth and
---       Seed at 49, which the heads-up's rule held back to 50)
+--       Seed at 49, which the heads-up's rule held back to 50); its first step goes inside once
+--       when a giver offers a quest only after a visit (Dungeons.VisitFirst: the step's way in, `visit`
+--       = key, is done once Dungeons.Entered; the route is planned from the door)
+--   Dungeons.VisitFirst(plan, key) -> Codex quest | nil   -- see its definition
 --   Dungeons.PickUp(key) -> guideId | nil, reason    -- builds, registers and opens it in a new tab
 --   Dungeons.PickupLabel(plan) -> text   -- the button: "Pick up the quests", with the quests that
 --       wait "(3 now · 2 at level 16)", none open now "Pick up the quests from level 16"
@@ -486,6 +491,19 @@ local function outsideFirst(r, nextRec, from, p, e)
 	return a ~= nil and b ~= nil and a + b <= Dungeons.PICKUP_DETOUR * 60
 end
 
+-- Whether a chain quest of this page is ready to hand in, in the log, to an NPC or object this character may
+-- use, so it is handed in on the way and the next quest of the chain taken before the way in (the caller
+-- checks that one needs the instance): The Ancient Egg, its egg filled out in the Hinterlands, to Yeh'kinya,
+-- who then gives The God Hakkar, whose essence only the Sunken Temple gives (#5357). Left to the hand-in
+-- guide, that follow-up came only after the run, as "Next run": a second run for a quest this one could do.
+-- A follow-up out in the world (Return to Dalar after Arugal Must Die) stays the hand-in guide's: after the
+-- run, the pick-up guide would come back for it (#2765).
+local function readyOut(r, from, p)
+	if not (inLog(r.id) and ns.Compat.IsQuestReadyForTurnIn(r.id)) then return false end
+	local e = LK().QuestEnd(r["end"], from, p)
+	return (e and e.spawn and not e.hostile) and true or false
+end
+
 -- Whether the pick-up guide can start chain quest r out here, as its step
 -- (Lookup.QuestStep) would: a turn-in with a place, and a giver with one or
 -- the item that starts it, in the bags or given by a quest before it in the
@@ -512,6 +530,28 @@ local function startable(r, before, from, p)
 	return false
 end
 
+-- Where the Codex says an item comes from, as insideOnly reads it: within (a mob or object of an instance, or
+-- one with no place at all that names its instance), outside (a vendor, a craft, a source the Codex does not
+-- hold, a mob or object placed out in the world).
+local function itemWhere(itemId)
+	local C = ns.Codex
+	local it = C.Item(itemId)
+	local within, outside = false, false
+	for _, src in ipairs(it and it.sources or {}) do
+		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
+		if (src.type == "drop" or src.type == "object") and src.instance then
+			within = true -- the Codex names its instance, even for an object it holds no record of (#2883)
+		elseif not x then
+			outside = true -- a vendor, a craft, a source the Codex does not hold
+		elseif x.instance then
+			within = true
+		elseif x.spawns and #x.spawns > 0 then
+			outside = true
+		end
+	end
+	return within, outside
+end
+
 -- Whether one of chain quest r's objectives can only be done inside an
 -- instance, so not on a pick-up guide's way: a kill or talk of an NPC, or an
 -- object to use, the Codex places in an instance and nowhere outside (Upper
@@ -522,6 +562,11 @@ end
 -- Scholomance for Menethil's Gift (Kirtonos the Herald, Doctor Theolen
 -- Krastinov) and after dungeon armour for Just Compensation (Bracers of
 -- Valor): over five hours of "picking up" on the route planner's estimate.
+-- An item with no source of its own that is made from parts (the Codex's
+-- madeFrom, as Dungeons.WorkLeft reads it) is one when every part is, by
+-- the same rule: The God Hakkar's Filled Egg of Hakkar, made from the
+-- Essence of Hakkar that only NPCs of the Sunken Temple drop (#5357). One
+-- part out in the world makes it none.
 -- An objective the Codex knows nothing of is not one.
 local function insideOnly(r)
 	local C = ns.Codex
@@ -532,19 +577,12 @@ local function insideOnly(r)
 		elseif o.type == "object" and o.id then
 			if inside(C.Object(o.id)) then return true end
 		elseif o.type == "item" and o.id then
-			local it = C.Item(o.id)
-			local sources = it and it.sources or {}
-			local within, outside = false, false
-			for _, src in ipairs(sources) do
-				local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
-				if (src.type == "drop" or src.type == "object") and src.instance then
-					within = true -- the Codex names its instance, even for an object it holds no record of (#2883)
-				elseif not x then
-					outside = true -- a vendor, a craft, a source the Codex does not hold
-				elseif x.instance then
-					within = true
-				elseif x.spawns and #x.spawns > 0 then
-					outside = true
+			local within, outside = itemWhere(o.id)
+			if not (within or outside) and type(o.madeFrom) == "table" and #o.madeFrom > 0 then
+				within = true
+				for _, part in ipairs(o.madeFrom) do
+					local pIn, pOut = itemWhere(part)
+					if not pIn or pOut then within = false; break end
 				end
 			end
 			if within and not outside then return true end
@@ -1083,9 +1121,10 @@ function Dungeons.PickupPlan(key, offer)
 						-- A follow-up of another quest here is taken after the
 						-- run, unless it is an errand (or a delivery of an item
 						-- that drops outside, or one done out in the world at the
-						-- NPC who gives the next: outsideFirst) done on the way; a
+						-- NPC who gives the next: outsideFirst, or one ready to
+						-- hand in already: readyOut) done on the way; a
 						-- prerequisite this character can never take blocks it.
-						local outFirst = chain[i + 1] and insideOnly(chain[i + 1]) and outsideFirst(r, chain[i + 1], from, p, d.entrance)
+						local outFirst = chain[i + 1] and insideOnly(chain[i + 1]) and (outsideFirst(r, chain[i + 1], from, p, d.entrance) or readyOut(r, from, p))
 						if (onPage[r.id] and not (errand(r, from, p) or dropErrand(key, r, from, p) or outFirst)) or NOT_YOURS[Lk.QuestBlock(r, p)] then ok = false end
 						-- One it is too low for, now and by the dungeon's
 						-- lowest level, puts it off as its own level would: Fury
@@ -1738,6 +1777,9 @@ function Dungeons.WorkLeft(r, here)
 		if o and not finished(g.oi) and g.t ~= "accept" and g.t ~= "turnin" and outsideOnly(o) and located(g) then
 			goals[#goals + 1] = g
 			placed[g.oi] = true
+		elseif g.bringFor and not (inLog(r.id) and K.IsQuestReadyForTurnIn(r.id)) and (tonumber(K.GetItemCount(g.item)) or 0) < (g.count or 1) then
+			-- What the quest needs in the bags that it does not give (Fire Plume Forged's Thorium Bars, #5218).
+			goals[#goals + 1] = g
 		end
 	end
 	for oi, o in ipairs(r.objectives or {}) do
@@ -2396,7 +2438,13 @@ end
 -- (`from`) the cheapest path (PlanStops, ending at `finish` when given, with
 -- `opts`: its log room and seeds), kept for the character as
 -- CharState()[field][key]; without one (a rebuild after /reload) the kept
--- order, then the authored one, each stop after its dependencies.
+-- order, each stop after its dependencies, and a stop the kept order lacks
+-- (one the plan took on since: a chain opened by a level, a quest taken
+-- out in the world) put in where it adds the least travel (opts.travel,
+-- else Lookup's), never before what it needs or after what needs it. It
+-- once went after every kept stop: the Sunken Temple guide sent players to
+-- Kalimdor and back for Gryphon Master Talonaxe's and Rhapsody
+-- Shindigger's hand-ins at Aerie Peak, beside its first stop (#5214, #5215).
 function Dungeons.OrderStops(stops, from, finish, field, key, opts)
 	local order
 	if from then
@@ -2408,19 +2456,66 @@ function Dungeons.OrderStops(stops, from, finish, field, key, opts)
 	end
 	local rank = {}
 	for i, k in ipairs(savedOrder(field, key) or {}) do rank[k] = i end
+	local kept = next(rank) ~= nil
 	local placed = {}
 	order = {}
+	-- The kept stops, in their order (a stop waiting on one the kept order
+	-- lacks comes later, with it).
 	for _ = 1, #stops do
 		local bi, br
 		for i, s in ipairs(stops) do
-			local ok = not placed[i]
+			local ok = not placed[i] and (rank[s.key] or not kept)
 			for _, d in ipairs(s.deps) do ok = ok and placed[d] end
-			local r = rank[s.key] or (1000 + i)
+			local r = rank[s.key] or i
 			if ok and (not br or r < br) then bi, br = i, r end
 		end
 		if not bi then break end
 		placed[bi] = true
 		order[#order + 1] = bi
+	end
+	if #order == #stops then return order end
+	local travel = opts and opts.travel or LK().Travel
+	local function T(a, b)
+		if not (a and b) then return 0 end
+		return travel(a, b) or FAR
+	end
+	-- The rest, in the stops' own order (each after what it needs), each at
+	-- its cheapest place between the last stop it needs and the first that
+	-- needs it.
+	for _ = 1, #stops do
+		local u
+		for i, s in ipairs(stops) do
+			if not placed[i] then
+				local ok = true
+				for _, d in ipairs(s.deps) do ok = ok and placed[d] end
+				if ok then
+					u = i
+					break
+				end
+			end
+		end
+		if not u then break end
+		local need = {}
+		for _, d in ipairs(stops[u].deps) do need[d] = true end
+		local lo, hi = 0, #order
+		for p, i in ipairs(order) do
+			if need[i] then lo = p end
+		end
+		for p, i in ipairs(order) do
+			local waits = false
+			for _, d in ipairs(stops[i].deps) do waits = waits or d == u end
+			if waits and p - 1 < hi then hi = p - 1 end
+		end
+		local s = stops[u]
+		local bp, bc = lo, nil
+		for p = lo, math.max(lo, hi) do
+			local before = p > 0 and stops[order[p]].outP or nil
+			local after = order[p + 1] and stops[order[p + 1]].inP or finish
+			local c = (before and T(before, s.inP) or 0) + T(s.outP, after) - ((before and after) and T(before, after) or 0)
+			if not bc or c < bc then bp, bc = p, c end
+		end
+		table.insert(order, bp + 1, u)
+		placed[u] = true
 	end
 	return order
 end
@@ -2690,15 +2785,16 @@ local function titleTwice(a, b)
 	return false
 end
 -- open: the route has no fixed end (several dungeons' pick-ups, Dungeons.PickupsGuide): it ends at its
--- last stop, and the order is kept as CharState().dungeonPickups[key].
-local function route(key, plan, outside, open)
-	local from = ns.PlayerPoint()
+-- last stop, and the order is kept as CharState().dungeonPickups[key]. start: where it starts instead of
+-- the player (the instance's door, for a dungeon to go inside once first, #5278).
+local function route(key, plan, outside, open, start)
+	local from = start or ns.PlayerPoint()
 	local whole = stopsOf(plan, from, outside)
 	local finish = not open and finishOf(plan) or nil
 	local stops, parts = splitStops(whole, from)
-	local opts
+	local cached = cachedTravel()
+	local opts = { travel = cached }
 	if from then
-		local cached = cachedTravel()
 		local seed = {}
 		for _, i in ipairs((Dungeons.PlanStops(whole, from, finish, cached))) do
 			for _, j in ipairs(parts[i]) do seed[#seed + 1] = j end
@@ -2907,6 +3003,26 @@ function Dungeons.KeySteps(key)
 	return steps
 end
 
+-- The quest of the plan (one it takes, or a prerequisite on the way) whose giver offers it only after the
+-- dungeon was entered once (the Codex's `enterFirst`, the dungeon's instance), neither done nor in the log,
+-- while this character has not been inside (Dungeons.Entered): Rabine Saturna's A Reliquary of Purity before
+-- Dire Maul's Shards of the Felvine, which she turned down for 39 people who could take it, sent to her before
+-- any visit (#5278). -> its Codex record | nil
+function Dungeons.VisitFirst(plan, key)
+	local d = plan.dungeon
+	if not (d and d.map) or Dungeons.Entered(key) then return nil end
+	local function needs(r)
+		return type(r) == "table" and r.enterFirst == d.map and r.id and not done(r.id) and not inLog(r.id)
+	end
+	for _, t in ipairs(plan.take) do
+		for _, r in ipairs(t.pre or {}) do
+			if needs(r) then return r end
+		end
+		if needs(t.rec) then return t.rec end
+	end
+	return nil
+end
+
 function Dungeons.PickupGuide(key)
 	local plan, err = Dungeons.PickupPlan(key)
 	if not plan then return nil, err end
@@ -2927,7 +3043,12 @@ function Dungeons.PickupGuide(key)
 	for _, w in ipairs(outside) do if not w.chain then work = work + 1 end end
 	if #plan.take == 0 and #plan.fetch == 0 and work == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local d = plan.dungeon
-	local steps, pre = route(key, plan, outside)
+	-- A giver who offers a quest only after a first visit inside (Dungeons.VisitFirst): the guide goes in
+	-- once first, and the route is planned from the door.
+	local e = d.entrance
+	local visit = located(e) and Dungeons.VisitFirst(plan, key) or nil
+	local door = visit and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	local steps, pre = route(key, plan, outside, nil, door)
 	if #steps == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local last = { title = d.name, goals = {} }
 	-- The quests already in the log: one line in the step's note, not a row
@@ -2954,7 +3075,6 @@ function Dungeons.PickupGuide(key)
 			last.goals[#last.goals + 1] = { t = "note", text = format(L["%s: %s"], a.item and a.item.name or a.name, L[a.note]) }
 		end
 	end
-	local e = d.entrance
 	if located(e) then
 		-- A way in through the other faction's land says so on the step.
 		local enemy = Dungeons.EnemyEntrance and Dungeons.EnemyEntrance(key)
@@ -2989,6 +3109,12 @@ function Dungeons.PickupGuide(key)
 	if pre.n > 0 and first then
 		local head = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds))
 		first.note = first.note and (head .. " " .. first.note) or head
+	end
+	if visit then
+		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
+			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
+				note = type(visit.how) == "string" and visit.how ~= "" and visit.how or nil },
+		} })
 	end
 	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).
 	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key, kind = "dungeon" }
