@@ -1,0 +1,84 @@
+'use strict';
+// Super compact (ui.minimal, UI/GuideFrameLayout.lua): the window keeps only the
+// step's goals with the gear beside them, and While you're here under them,
+// which folds to its heading (ui.hereFolded) in this mode alone.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { runAddon } = require('./helpers/lua');
+
+const SCRIPT = `
+w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.setLevel(5)
+w.setZone("Elwynn Forest", "")
+w.moveTo(1429, 47.6, 70.0)
+w.onQuest(33, { 8 }, "Wolves Across the Border")
+w.onQuest(7, { { required = 10, fulfilled = 8 } }, "Kobold Camp Cleanup")
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/here", pack = "test", title = "Here", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 60, y = 60 } } },
+	{ title = "Vermin", goals = { { t = "kill", target = "Kobold Vermin", npc = 6, count = 10, quest = 7, oi = 1, map = 1429, x = 47.6, y = 35.1 } } },
+} })
+Polestar.CharState().welcomeSeen = 1
+stub.login()
+Polestar.Engine.SetGuide("test/here")
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.6)
+Polestar.Set("ui.shown", true)
+local GF, F = Polestar.UI.GuideFrame, PolestarGuideFrame
+local P = GF.parts
+local function px(v) return math.floor(v + 0.5) end
+local function snap()
+	GF.Layout()
+	stub.advance(1)
+	local here, rows = P.here, 0
+	for _, r in ipairs(here.Rows) do if r:IsShown() then rows = rows + 1 end end
+	return {
+		nav = P.nav:IsShown(), strip = P.strip:IsShown(), foot = P.foot:IsShown(), person = P.person:IsShown(),
+		grip = GF.grip:IsShown(), mini = GF.mini:IsShown(), fold = GF.mini.Fold:IsShown(), compact = GF.Compact(),
+		height = px(F:GetHeight()), width = px(F:GetWidth()), cardW = px(P.card:GetWidth()),
+		here = here:IsShown(), rows = rows, hereH = px(here:GetHeight()), label = here.Label:GetText() or "",
+	}
+end
+-- Up by the vermin (a later step): While you're here offers them.
+w.moveTo(1429, 47.6, 37.6)
+stub.advance(0.6)
+local out = { full = snap() }
+Polestar.Set("ui.minimal", true)
+out.mini = snap()
+GF.mini.Fold:GetScript("OnClick")(GF.mini.Fold)
+out.folded = snap()
+out.foldedSetting = Polestar.Get("ui.hereFolded")
+P.here.Head:GetScript("OnClick")(P.here.Head)
+out.unfolded = snap()
+Polestar.Set("ui.hereFolded", true)
+Polestar.Set("ui.minimal", false)
+out.back = snap()
+emit(out)`;
+
+test('super compact keeps the goals, the gear and While you are here, and leaves the bars out', () => {
+	const { full, mini } = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
+	assert.equal(full.here, true, 'While you are here shows by the vermin');
+	assert.ok(full.rows >= 1);
+	assert.deepEqual([full.nav, full.mini], [true, false], 'the full window: navigator, no gear bar');
+	assert.deepEqual([mini.nav, mini.strip, mini.foot, mini.person, mini.grip], [false, false, false, false, false],
+		'no navigator, tabs, progress bar, step header or grip');
+	assert.deepEqual([mini.mini, mini.fold, mini.compact], [true, true, true], 'the gear and the fold show; compact trims hold');
+	assert.ok(mini.cardW < mini.width, 'the goals leave room for the gear');
+	assert.ok(mini.height < full.height, `the window shrinks (${mini.height} < ${full.height})`);
+	assert.equal(mini.rows, full.rows, 'the same While you are here lines');
+});
+
+test('While you are here folds to its heading in super compact, and only there', () => {
+	const { full, mini, folded, foldedSetting, unfolded, back } = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
+	assert.equal(foldedSetting, true, 'the fold button saves the fold');
+	assert.equal(folded.rows, 0, 'no lines while folded');
+	assert.equal(folded.here, true, 'the heading stays');
+	assert.match(folded.label, new RegExp(`\\(${mini.rows}\\)`), 'the heading counts the folded lines');
+	assert.ok(folded.hereH < mini.hereH && folded.height < mini.height, 'the panel and the window shrink');
+	assert.equal(unfolded.rows, mini.rows, 'a click on the heading opens it again');
+	assert.equal(unfolded.height, mini.height);
+	assert.deepEqual([back.nav, back.mini, back.grip], [true, false, true], 'leaving the mode brings the bars back');
+	assert.equal(back.rows, full.rows, 'the fold applies in super compact alone');
+	assert.equal(back.height, full.height, 'the window as it was');
+});

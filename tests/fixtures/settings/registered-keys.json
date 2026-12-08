@@ -645,6 +645,7 @@
 	"ui.matchAccent",
 	"ui.matchFont",
 	"ui.maxHeight",
+	"ui.minimal",
 	"ui.newInForever",
 	"ui.notesOpen",
 	"ui.opacity",

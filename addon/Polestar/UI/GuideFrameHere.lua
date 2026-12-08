@@ -61,6 +61,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		here.Edge:SetShown(not raised)
 		for _, r in ipairs(here.Rows) do Theme.Font(r.Text, raised and "body" or "goal") end
 	end
+	-- Super compact folds the panel to its heading and a count (ui.hereFolded: the heading or the fold button
+	-- beside the gear switches it); every other mode shows its rows.
+	function GF.HereFolded() return GF.Minimal() and ns.Get("ui.hereFolded") and true or false end
 	function GF.LayoutHere(width)
 		local here = GF.here
 		local hb = here.Body
@@ -68,6 +71,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		here.Label:ClearAllPoints()
 		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
+		here.Head:SetShown(GF.Minimal())
+		here.Head:SetHeight(y)
 		for _, r in ipairs(here.Rows) do
 			if r:IsShown() then
 				local closeW = r.Close:GetWidth()
@@ -154,6 +159,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local offs = Timed and GF.offs or {}
 		local nOff = #offs
 		local tight = compact()
+		local folded = GF.HereFolded()
 		local here = GF.here
 		local body = here.Body
 		if not ((list and list[1]) or nOff > 0) then
@@ -190,7 +196,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Sub:SetShown(true)
 			if r.psChip then r.psChip:Hide() end
 			r.Dist:SetText("")
-			r:Show()
+			r:SetShown(not folded)
 		end
 		for i, v in ipairs(list) do
 			local r = GF.HereRow(nOff + i)
@@ -209,13 +215,17 @@ ns.UI.GuideFrame.Part(function(GF)
 				r.psChip:Hide()
 			end
 			r.Dist:SetText(v.yards and ns.FormatDistance(v.yards, GF.HERE_DIST) or "")
-			r:Show()
+			r:SetShown(not folded)
 		end
 		for i = nOff + #list + 1, #here.Rows do
 			here.Rows[i].psView, here.Rows[i].psOff = nil, nil
 			here.Rows[i]:Hide()
 		end
-		here.Label:SetText(list[1] and L["While you're here"] or L["Timed quest"])
+		if folded then
+			here.Label:SetText((list[1] and L["While you're here (%d)"] or L["Timed quest (%d)"]):format(nOff + #list))
+		else
+			here.Label:SetText(list[1] and L["While you're here"] or L["Timed quest"])
+		end
 		-- The panel slides in when it comes; rows coming and going inside it do not.
 		local fresh = here.psKey == nil
 		local wasShown = here:IsShown()
@@ -388,6 +398,21 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(here.Panel, GF.PaintHerePanel)
 		here.Label = T(hb, "small", "accent")
 		here.Label:SetText(L["While you're here"])
+		-- Super compact: a click on the heading folds the panel to it, or opens it again (GF.HereFolded).
+		local head = CreateFrame("Button", nil, hb)
+		head:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, 0)
+		head:SetPoint("TOPRIGHT", hb, "TOPRIGHT", 0, 0)
+		head:SetHeight(GF.HERE_H)
+		W.Hover(head, 0.7)
+		head:SetScript("OnClick", function() ns.Set("ui.hereFolded", not ns.Get("ui.hereFolded")) end)
+		head:SetScript("OnEnter", function(self)
+			W.Tooltip(self, tooltipAnchor(), here.Label:GetText() or "",
+				{ GF.HereFolded() and L["Click to show these lines."] or L["Click to fold these lines to the heading."] })
+			GF.HoverIn()
+		end)
+		head:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+		head:Hide()
+		here.Head = head
 		here:Hide()
 	end
 	if GF.live then

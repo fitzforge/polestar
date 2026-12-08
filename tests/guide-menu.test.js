@@ -48,7 +48,7 @@ end
 `;
 
 const groupsOf = (items) => items.slice(2).join('|').split('|-|').map((g) => g.split('|'));
-const BAR = ['Compact mode', 'Transparent', 'Lock window', 'Pause'];
+const BAR = ['Compact mode', 'Super compact', 'Transparent', 'Lock window', 'Pause'];
 
 test('the guide menu: the window bar on top, then groups, the reset alone and in red, last, every row in view', () => {
 	const [out] = run(`uistub.setGuide(uistub.elwynn, 3)\n${MENU}\nemit(menu())`);
@@ -86,6 +86,26 @@ test('rows the header shows as buttons stay out of the menu, and come back when 
 	assert.equal(where('Lookup'), 0, 'Lookup sits with Choose guide');
 	assert.equal(where('Skip this step'), 1, 'the step on its own');
 	assert.equal(where('Report a problem'), where('Settings'));
+});
+
+test('super compact: the gear opens the menu, the header rows are back in it, and Compact mode switches it off', () => {
+	const [out] = run(`uistub.setGuide(uistub.elwynn, 3)\n${MENU}
+		local nav = GF.menuButton:GetParent()
+		nav.Skip:Show(); nav.Lookup:Show()
+		Polestar.Set("ui.minimal", true)
+		GF.Layout()
+		local show, at, bar = W.ShowMenu, nil, nil
+		W.ShowMenu = function(button, items) at, bar = button, items[1].bar end
+		GF.mini.Menu:GetScript("OnClick")(GF.mini.Menu, "LeftButton")
+		W.ShowMenu = show
+		local m = menu()
+		bar[1].onClick()
+		emit({ m = m, anchor = at == GF.mini.Menu, minimal = Polestar.Get("ui.minimal"), compact = Polestar.Get("ui.compact"), nav = nav:IsShown() })`);
+	assert.equal(out.anchor, true, 'the gear opens the menu at itself');
+	for (const t of ['Skip this step', 'Lookup']) assert.ok(out.m.items.includes(t), `${t} is in the menu: ${out.m.items}`);
+	const lit = Object.fromEntries(out.m.bar.entries.map((e) => [e.text, e.checked]));
+	assert.deepEqual([lit['Compact mode'], lit['Super compact']], [false, true]);
+	assert.deepEqual([out.minimal, out.compact, out.nav], [false, true, true], 'Compact mode leaves super compact for compact');
 });
 
 test('paused, the bar lights Pause and its caption says Polestar is paused, in the warning colour', () => {

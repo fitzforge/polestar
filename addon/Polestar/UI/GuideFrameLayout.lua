@@ -31,7 +31,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- more are open; one open guide the navigator names. Another style keeps
 	-- its own tabs in compact mode, as out of it.
 	local function stripShown()
-		if not (strip.psHasTabs and GF.On("tabs")) then return false end
+		if GF.Minimal() or not (strip.psHasTabs and GF.On("tabs")) then return false end
 		local style = GF.TabStyle()
 		if compact() then return style == nil and (strip.psTabN or 0) >= 2 end
 		return style == "underline"
@@ -678,11 +678,55 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h > 0 and floor(h + 0.5) or 0
 	end
 
+	-- Super compact (ui.minimal): the gear (the window's menu) and, while While you're here shows, its fold, right
+	-- of the step's goals with a hairline before them, on the first goal's line; with no goals (no guide, the
+	-- guide's end) in the window's top right corner. miniRoom: their room off the card's width (0, and hidden,
+	-- out of the mode); placeMini places them once the card stands.
+	local MINI_BTN = 24
+	local function miniFold() return GF.here:IsShown() and GF.State() == "steps" end
+	local function miniRoom(on)
+		local m = GF.mini
+		if not on then
+			m:Hide()
+			return 0
+		end
+		return 1 + 4 + MINI_BTN + (miniFold() and MINI_BTN or 0) + 6
+	end
+	local function placeMini()
+		local m = GF.mini
+		local fold = miniFold()
+		local folded = GF.HereFolded()
+		m.Fold:SetShown(fold)
+		W.SetIcon(m.Fold, folded and "chevron-down" or "chevron-up")
+		m.Fold.psTip = folded and ns.L["Show While you're here"] or ns.L["Fold While you're here"]
+		m.Rule:ClearAllPoints()
+		m.Menu:ClearAllPoints()
+		m.Fold:ClearAllPoints()
+		local onGoals = card:IsShown() and area.n > 0
+		if onGoals then
+			local h1 = max(MINI_BTN, floor((area.h[1] or MINI_BTN) + 0.5))
+			m.Rule:SetPoint("TOPLEFT", goals, "TOPRIGHT", 0, -4)
+			m.Rule:SetHeight(h1 - 8)
+			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -h1 / 2)
+		else
+			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -(6 + (fold and MINI_BTN or 0)), -6)
+		end
+		m.Rule:SetShown(onGoals)
+		m.Fold:SetPoint("LEFT", m.Menu, "RIGHT", 0, 0)
+		m:Show()
+	end
+
 	function GF.Layout()
 		local state = GF.State()
 		if not F then return end
 		local width = F:GetWidth()
 		local isCompact = compact()
+		-- Super compact: no navigator (its height 0, the bars' sum without it), the controls right of the card.
+		local mini = GF.Minimal()
+		local navH = mini and 0 or NAV_H
+		nav:SetShown(not mini)
+		if mini then nav:SetHeight(0.01) elseif nav:GetHeight() < 1 then nav:SetHeight(NAV_H) end
+		local room = miniRoom(mini)
 		local showStrip = stripShown()
 		GF.PlaceTabStyle()
 		strip:SetShown(showStrip)
@@ -750,7 +794,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not nav.psFitTitle then nav.Title:SetWidth(max(40, titleW)) end
 		-- The body is its area's scroll child: it takes the window's width itself.
 		body:SetWidth(width)
-		card:SetWidth(width)
+		card:SetWidth(width - room)
 
 		local y = 0
 		-- With no guide open, only the tab just closed (its Reopen) and a newer
@@ -775,7 +819,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local list = GF.live and UI.StepList and UI.StepList.Place(body, state == "steps" or state == "complete" or state == "skippedout")
 		if list then
 			for _, f in ipairs({ card, after, along, GF.here, upnext, empty, UI.JourneyPanel and UI.JourneyPanel.frame }) do f:Hide() end
-			local outer = (showStrip and SH or 0) + NAV_H + PROG_H + dock
+			local outer = (showStrip and SH or 0) + navH + PROG_H + dock
 			local kept = UI.StepList.height or F:GetHeight()
 			local limit = max(outer + GF.MIN_BODY_H, roomAbove() or math.huge)
 			if isCompact then
@@ -787,8 +831,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 		elseif state == "steps" then
 			local cx = inset("card")
-			card:SetWidth(width - cx)
-			fit.fixed = layoutCard(width - cx)
+			card:SetWidth(width - cx - room)
+			fit.fixed = layoutCard(width - cx - room)
 			fit.top = y
 			-- The card animates its own offset; keep its anchor's base in step.
 			if Anim.IsRunning(card, "offset") then
@@ -839,10 +883,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The class quest card under the window steps past what the layout hung there (F.psBelow).
 		if UI.ClassToast and UI.ClassToast.FollowBelow then UI.ClassToast.FollowBelow() end
 		local showFoot = (state == "steps" or state == "complete" or state == "skippedout") and GF.On("progress")
-			and GF.Shows("progressFoot", true)
+			and GF.Shows("progressFoot", true) and not mini
 		foot:SetShown(showFoot)
 		local stripH = showStrip and SH or 0
-		fit.outer = stripH + NAV_H + (showFoot and PROG_H or 0) + dock
+		fit.outer = stripH + navH + (showFoot and PROG_H or 0) + dock
 		fit.limit = roomAbove()
 		-- ui.heightMode (the live window): "fixed" keeps the window at
 		-- its height; with the progress bar under the last goal (ui.footAt) the
@@ -879,6 +923,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		placeBars(showFoot, dock)
 		GF.PlaceGrip()
+		if mini then placeMini() end
 		band:SetHeight(stripH + NAV_H)
 		local x0, x1, y0, y1 = Theme.BandCoords(width - 2, stripH + NAV_H, 30)
 		if barsBottom() then y0, y1 = y1, y0 end

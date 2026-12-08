@@ -3,7 +3,7 @@
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, W, L = ns.UI, ns.Widgets, ns.L
-	local Engine, compact, transparent, tabsOf = GF.Engine, GF.Compact, GF.Transparent, GF.TabsOf
+	local Engine, transparent, tabsOf = GF.Engine, GF.Transparent, GF.TabsOf
 	-- The pin glyph the menu's pin rows wear (Media/UI has none of its own).
 	local PIN_ICON = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Map\\icon-pin-small"
 
@@ -23,7 +23,13 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function windowBar(clear)
 		local paused = ns.Paused() ~= nil
 		return { caption = paused and L["Polestar is paused"] or nil, captionColor = paused and "warning" or nil, bar = {
-			{ text = L["Compact mode"], icon = "compact", checked = compact(), onClick = function() ns.Set("ui.compact", not compact()) end },
+			-- Compact and super compact (ui.minimal), one at a time: either one switches the other off.
+			{ text = L["Compact mode"], icon = "compact", checked = ns.Get("ui.compact") and not GF.Minimal() or false, onClick = function()
+				local on = not ns.Get("ui.compact") or GF.Minimal()
+				ns.Set("ui.minimal", false)
+				ns.Set("ui.compact", on)
+			end },
+			{ text = L["Super compact"], icon = "window", checked = GF.Minimal(), onClick = function() ns.Set("ui.minimal", not GF.Minimal()) end },
 			{ text = L["Transparent"], icon = "layers", checked = clear, onClick = function() ns.Set("ui.style", clear and "standard" or "transparent") end },
 			{ text = L["Lock window"], icon = "lock", checked = ns.Get("ui.locked") and true or false, onClick = function() ns.Set("ui.locked", not ns.Get("ui.locked")) end },
 			-- Pause (Core/Init.lua): the arrow, this window and its nudges step aside until you are back out of a dungeon alive.

@@ -149,9 +149,9 @@ GF.Part(function(GF)
 	GF.SPACE_KEYS = { upRow = "upRowHeight", lastRow = "lastRowHeight", tipGap = "tipSpace", tipPad = "tipPadding", xpRow = "xpRowHeight" }
 	-- A gap the player sizes (Options > Guide window, Step card:
 	-- guideWindow.<key>, the gap's whole size in px; false, the look's own):
-	-- that size out of compact mode, else px. Compact mode keeps the look's.
+	-- that size out of compact mode, else px. Compact mode (super compact too) keeps the look's.
 	function GF.Gap(key, px)
-		if ns.Get("ui.compact") then return px end
+		if ns.Get("ui.compact") or ns.Get("ui.minimal") then return px end
 		local v = tonumber(ns.Get("guideWindow." .. key))
 		if v and v >= 0 then return math.floor(v + 0.5) end
 		return px
@@ -305,7 +305,10 @@ GF.Part(function(GF)
 	function GF.UseContent(c)
 		provider, GF.content = c, c
 	end
-	local function compact() return ns.Get("ui.compact") and true or false end
+	-- Super compact (ui.minimal): the compact window without its bars, the step's goals and a gear in one
+	-- slim bar (GuideFrameLayout.lua placeMini); every compact mode trim holds in it too, so it counts as compact.
+	local function minimal() return ns.Get("ui.minimal") and true or false end
+	local function compact() return (ns.Get("ui.compact") or minimal()) and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
 	-- True when the guide window floats over the world with no solid ground
 	-- (the transparent style, or a frameless kit such as WoW Forever).
@@ -3836,6 +3839,8 @@ GF.Part(function(GF)
 				GF.Hook("guideRow", r, goal, r.psRowInfo)
 			end
 		end
+		-- Super compact: only what to do now, the goals; the header stays on a step with none.
+		if minimal() and (n > 0 or m > 0) then person:Hide() end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end
 		for i = n + 1, #rows do
 			local r = rows[i]
@@ -4687,6 +4692,24 @@ GF.Part(function(GF)
 		grip:SetScript("OnHide", GF.ResizeStop)
 		GF.grip = grip
 		chrome[#chrome + 1] = grip
+		-- Super compact (ui.minimal, placed by GuideFrameLayout.lua placeMini): no bars, so the window's menu sits behind a gear right of the
+		-- step's goals, a hairline before it, the While you're here fold beside it while that panel shows; the
+		-- window itself moves the window then, with no bar left to drag.
+		local mini = CreateFrame("Frame", nil, F)
+		mini:SetAllPoints(F)
+		mini:SetFrameLevel(F:GetFrameLevel() + 10)
+		mini.Rule = W.Divider(mini, true)
+		mini.Menu = hoverable(W.IconButton(mini, "gear", 24, L["Menu"], GF.OpenMenu))
+		mini.Fold = hoverable(W.IconButton(mini, "chevron-up", 24, L["Fold While you're here"], function()
+			ns.Set("ui.hereFolded", not ns.Get("ui.hereFolded"))
+		end))
+		mini:Hide()
+		GF.mini = mini
+		chrome[#chrome + 1] = mini
+		if GF.live then
+			ns.DragWindow(F, F, { locked = function() return ns.Get("ui.locked") or not minimal() end,
+				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
+		end
 
 		GF.parts = {
 			strip = strip, nav = nav, body = body, view = GF.bodyView, card = card, person = person, tip = tip, after = after,
@@ -4943,7 +4966,7 @@ GF.Part(function(GF)
 
 	-- For the other GuideFrame*.lua files, which take these as their own locals
 	-- when they load (GF.Bind hands over the parts and sizes).
-	GF.Engine, GF.Derived, GF.Compact, GF.Transparent, GF.PlaceCheck = Engine, Derived, compact, transparent, placeCheck
+	GF.Engine, GF.Derived, GF.Compact, GF.Minimal, GF.Transparent, GF.PlaceCheck = Engine, Derived, compact, minimal, transparent, placeCheck
 	GF.TwoLines, GF.MeasureRow, GF.UpcomingOpen = twoLines, measureRow, upcomingOpen
 	GF.ContentHeight, GF.FitGoals, GF.SizeWindow, GF.ResetModel = contentHeight, fitGoals, sizeWindow, resetModel
 	GF.AnchorSkip, GF.WhenReady = anchorSkip, whenReady

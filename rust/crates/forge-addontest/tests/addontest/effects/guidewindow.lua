@@ -93,6 +93,8 @@ return {
 			probe = function() local p, rel, rp, _, y = P.foot:GetPoint(1); return { p, rp, rel == F, y } end },
 		["guideWindow.padding"] = one("rowTextX"),
 		["ui.compact"] = function() return { snapshot().person, snapshot().height } end,
+		-- Super compact: the navigator, the tabs, the progress bar and the step's header go; the window shrinks.
+		["ui.minimal"] = function() local s = snapshot(); return { s.nav, s.strip, s.foot, s.person, s.height } end,
 		-- A party line with no wait (the party stubbed): the compact window keeps it only with the switch on.
 		["ui.compactParty"] = { with = { ["ui.compact"] = true },
 			prepare = function()

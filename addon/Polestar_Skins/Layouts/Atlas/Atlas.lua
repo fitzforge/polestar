@@ -53,7 +53,8 @@ function Core.setting(path) return P.Get and P.Get(path) end
 -- size scale (guideWindow.<key>, 1 when unset).
 function Core.on(key) return Core.setting("guideWindow." .. key) ~= false end
 function Core.scale(key) return tonumber(Core.setting("guideWindow." .. key)) or 1 end
-function Core.compact() return Core.setting("ui.compact") and true or false end
+-- Super compact (ui.minimal) counts as compact, as in Polestar's own layout (GF.Compact).
+function Core.compact() return (Core.setting("ui.compact") or Core.setting("ui.minimal")) and true or false end
 -- A gap of the step card the player sizes (guideWindow.<key>, its whole size
 -- in px; Atlas's own in spec.defaults), else px.
 function Core.gap(key, px)

@@ -205,7 +205,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		F.psNoBorder = not GF.On("border") or nil
 		GF.ApplyGround()
 		local skin = Theme.SkinKey()
-		band:SetShown(not clear and skin == "polestar")
+		band:SetShown(not clear and skin == "polestar" and not GF.Minimal())
 		local backing = GF.Backing() and true or false
 		GF.veil:SetShown(backing)
 		band.Veil:SetShown(backing)
