@@ -49,6 +49,8 @@
 --   Pins.MinimapView() -> radius, facing | nil, square   what the minimap shows (facing nil: north-up)
 --   Pins.WatchMinimapView(key, fn | nil)   fn(pc, px, py, radius, facing, square) on each frame the
 --                                      minimap's view changed, from the same sampling as the pins
+--   Pins.MinimapFace() -> frame       the minimap's shown part, for what is drawn on it (clips on a square map)
+--   Pins.FACE.cropX, .cropY           px a square minimap's shown part leaves off its sides and its top/bottom
 --
 -- Positions are converted to world yards once per SetLayer (Era-frame `f = "e"`
 -- included), then to map percent of whatever map the world map shows, and
@@ -2251,6 +2253,47 @@ local function isSquare()
 	return GetMinimapShape ~= nil and GetMinimapShape() == "SQUARE"
 end
 
+-- The face Polestar draws on (Pins.MinimapFace): the minimap's shown part. A minimap addon that crops the square
+-- canvas with a mask (EllesmereUI's Rectangular map, its WoW Forever square under a title bar) says so with the
+-- minimap's hit rect insets; the face leaves them off and, on a square minimap, clips what it holds to its edges, so
+-- no pin, ring, dot or route line shows past the map. A round minimap keeps it unclipped: pins reach over the rim's
+-- art there. cropX, cropY: the larger side and top/bottom inset while square (0 on a round map), which clamped
+-- pins and dots keep inside. (Fields on Pins: the main chunk is at Lua's 200 locals.)
+Pins.FACE = { l = 0, r = 0, t = 0, b = 0, cropX = 0, cropY = 0 }
+
+function Pins.PlaceFace()
+	local F = Pins.FACE
+	local f = F.frame
+	f:ClearAllPoints()
+	f:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
+	f:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
+	if f.SetClipsChildren then f:SetClipsChildren(F.square == true) end
+end
+
+-- Read the minimap's insets and shape; true when they changed.
+function Pins.ReadFace(square)
+	local F = Pins.FACE
+	local l, r, t, b = 0, 0, 0, 0
+	if Minimap.GetHitRectInsets then l, r, t, b = Minimap:GetHitRectInsets() end
+	l, r, t, b = max(0, l or 0), max(0, r or 0), max(0, t or 0), max(0, b or 0)
+	if l == F.l and r == F.r and t == F.t and b == F.b and square == F.square then return false end
+	F.l, F.r, F.t, F.b, F.square = l, r, t, b, square
+	F.cropX, F.cropY = square and max(l, r) or 0, square and max(t, b) or 0
+	if F.frame then Pins.PlaceFace() end
+	return true
+end
+
+function Pins.MinimapFace()
+	local F = Pins.FACE
+	if not F.frame then
+		F.frame = ns.CreateFrameUnder("Frame", nil, Minimap)
+		F.frame:SetFrameLevel(Minimap:GetFrameLevel() or 1)
+		F.frame:EnableMouse(false)
+		if not Pins.ReadFace(isSquare()) then Pins.PlaceFace() end
+	end
+	return F.frame
+end
+
 -- Anything to draw on the minimap: nothing while Polestar is hidden.
 local function hasMinimapPins()
 	if ns.Hidden() then return false end
@@ -2263,8 +2306,9 @@ local function hasMinimapPins()
 end
 
 -- Pixel offset from the minimap centre for a world delta (north, west), and
--- whether it was clamped to the rim. limit = nil: no clamping.
-function Pins.Project(dNorth, dWest, facing, radius, half, rotate, square, limit)
+-- whether it was clamped to the rim. limit = nil: no clamping; limitY: a
+-- square minimap's limit up and down (a cropped map's), else limit.
+function Pins.Project(dNorth, dWest, facing, radius, half, rotate, square, limit, limitY)
 	local scale = half / radius
 	local x, y = -dWest * scale, dNorth * scale -- east, north
 	if rotate and facing then
@@ -2272,12 +2316,9 @@ function Pins.Project(dNorth, dWest, facing, radius, half, rotate, square, limit
 		x, y = x * c + y * s, -x * s + y * c
 	end
 	if limit then
-		local reach
-		if square then reach = max(abs(x), abs(y)) else reach = sqrt(x * x + y * y) end
-		if reach > limit then
-			local k = limit / reach
-			return x * k, y * k, true
-		end
+		local k
+		if square then k = max(abs(x) / limit, abs(y) / (limitY or limit)) else k = sqrt(x * x + y * y) / limit end
+		if k > 1 then return x / k, y / k, true end
 	end
 	return x, y, false
 end
@@ -2318,7 +2359,7 @@ end
 local function acquireMinimap()
 	local f = table.remove(mmFree)
 	if not f then
-		f = ns.CreateFrameUnder("Frame", nil, Minimap)
+		f = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
 		buildLook(f)
 		f:SetScript("OnEnter", function(self) showTooltip(self, self.pin) end)
 		f:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2475,7 +2516,7 @@ local mmDots, mmDotCount, mmTrailAt = {}, 0, -1
 
 local function minimapDot(i)
 	if not mmTrail then
-		mmTrail = ns.CreateFrameUnder("Frame", nil, Minimap)
+		mmTrail = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
 		mmTrail:SetAllPoints(Minimap)
 		mmTrail:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 4)
 	end
@@ -2493,6 +2534,7 @@ local function drawTrailMinimap(frac)
 	if trail and trail.minimap and sPc then
 		local half, radius, square = sHalf, sRadius, sSquare
 		local lim = half - TRAIL.MM_DOT * look.dotSize / 2
+		local limX, limY = lim - Pins.FACE.cropX, lim - Pins.FACE.cropY
 		ua, ub, uc, va, vb, vc = 1, 0, -sPx, 0, 1, -sPy
 		cr2 = radius * radius * (square and 2 or 1) -- a square's corners reach radius * sqrt(2)
 		local count = 0
@@ -2505,7 +2547,7 @@ local function drawTrailMinimap(frac)
 		for i = 1, count do
 			local x, y = project(dotX[i], dotY[i], sFacing, radius, half, sRotate, square, nil)
 			local inside
-			if square then inside = abs(x) <= lim and abs(y) <= lim else inside = x * x + y * y <= lim * lim end
+			if square then inside = abs(x) <= limX and abs(y) <= limY else inside = x * x + y * y <= lim * lim end
 			if inside then
 				shown = shown + 1
 				local t = mmDots[shown] or minimapDot(shown)
@@ -2548,7 +2590,7 @@ end
 
 local function areaFrame()
 	if mmArea then return end
-	mmArea = ns.CreateFrameUnder("Frame", nil, Minimap)
+	mmArea = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
 	mmArea:SetAllPoints(Minimap)
 	mmArea:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 3)
 	-- SetClipsChildren clips all child textures to the frame boundary, so hulls
@@ -2686,6 +2728,7 @@ local function drawMinimap()
 	gen = gen + 1
 	stats.draws = stats.draws + 1
 	local half = sHalf
+	local cropX, cropY = Pins.FACE.cropX, Pins.FACE.cropY -- edge pins stop at a cropped map's shown edges
 	local base = (Minimap:GetFrameLevel() or 1) + 5
 	local areas, hulls = 0, 0
 	if sPc then
@@ -2740,7 +2783,7 @@ local function drawMinimap()
 						-- A map mark stops its medallion at the rim, the pointer over it.
 						local inset = size * (f.mapMark and MEDAL_SCALE * 0.5 or 0.35)
 						local x, y, clamped = Pins.Project(dn, dw, sFacing, sRadius, half, sRotate, sSquare,
-							edge and (half - inset) or nil)
+							edge and max(1, half - inset - cropX) or nil, edge and max(1, half - inset - cropY) or nil)
 						-- Its one anchor (released frames are cleared): SetPoint moves it.
 						f:SetPoint("CENTER", Minimap, "CENTER", x, y)
 						-- A mark over the player's arrow fades (nav.minimapArrowFade), all at nav.minimapPinAlpha.
@@ -2793,6 +2836,8 @@ local function sample(force)
 	local rotate = isRotating()
 	local facing = rotate and C and C.GetPlayerFacing and C.GetPlayerFacing() or nil
 	local radius, half, height, square = viewRadius(), Minimap:GetWidth() / 2, Minimap:GetHeight(), isSquare()
+	-- A minimap addon cropping the map, or its shape changing: everything is placed again (Pins.MinimapFace).
+	local faced = Pins.ReadFace(square)
 	-- The zoom's factor on pin sizes: `wide` at the widest zoom (0) to `close` at the closest.
 	local zoom, levels = Minimap.GetZoom and Minimap:GetZoom() or 0, Minimap.GetZoomLevels and Minimap:GetZoomLevels() or 6
 	local t = levels > 1 and zoom / (levels - 1) or 0
@@ -2807,7 +2852,7 @@ local function sample(force)
 	local d = drawnAt
 	local ux, uy, uc, _
 	if UnitPosition then ux, uy, _, uc = UnitPosition("player") end
-	if not force and not dirty and ux and d.ux and uc == d.uc and facing == sFacing and radius == sRadius and rotate == sRotate
+	if not force and not dirty and not faced and ux and d.ux and uc == d.uc and facing == sFacing and radius == sRadius and rotate == sRotate
 		and half == sHalf and height == sHeight and square == sSquare and zoomK == sZoomK and sizeK == sSizeK
 		and math.abs(ux - d.ux) * half / radius < DRAW_PX and math.abs(uy - d.uy) * half / radius < DRAW_PX then
 		local stirred = ux ~= d.lx or uy ~= d.ly
@@ -2816,7 +2861,7 @@ local function sample(force)
 	end
 	local pc, px, py
 	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
-	local moved = not (pc == sPc and px == sPx and py == sPy and facing == sFacing and radius == sRadius
+	local moved = faced or not (pc == sPc and px == sPx and py == sPy and facing == sFacing and radius == sRadius
 		and rotate == sRotate and half == sHalf and height == sHeight and square == sSquare and zoomK == sZoomK
 		and sizeK == sSizeK)
 	local pins = hasMinimapPins()

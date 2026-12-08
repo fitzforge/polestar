@@ -503,7 +503,7 @@ local watching = false
 
 local function ring(i)
 	if not mm then
-		mm = ns.CreateFrameUnder("Frame", nil, Minimap)
+		mm = ns.CreateFrameUnder("Frame", nil, ns.Pins.MinimapFace())
 		mm:SetAllPoints(Minimap)
 		mm:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 2)
 	end
@@ -530,6 +530,7 @@ local function drawMinimap(c0, x0, y0, radius, facing, square)
 	if half <= 0 then return end
 	local size = MINIMAP_PX * (tonumber(ns.Get("nav.minimapIconSize")) or 1)
 	local lim = half - size / 2
+	local limX, limY = lim - ns.Pins.FACE.cropX, lim - ns.Pins.FACE.cropY
 	local reach = square and radius * 1.415 or radius
 	local project = ns.Pins.Project
 	local rotate = facing ~= nil
@@ -550,7 +551,7 @@ local function drawMinimap(c0, x0, y0, radius, facing, square)
 								stats.mmVisited = stats.mmVisited + 1
 								local x, y = project(sx[i] - x0, sy[i] - y0, facing, radius, half, rotate, square, nil)
 								local inside
-								if square then inside = abs(x) <= lim and abs(y) <= lim else inside = x * x + y * y <= lim * lim end
+								if square then inside = abs(x) <= limX and abs(y) <= limY else inside = x * x + y * y <= lim * lim end
 								if inside then
 									n = n + 1
 									near[n], nearS[n], nearD[n], nearX[n], nearY[n] = i, s, x * x + y * y, x, y
