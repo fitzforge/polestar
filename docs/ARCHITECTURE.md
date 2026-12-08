@@ -7681,7 +7681,10 @@ moves the goal off, so a walk "found" to it ends elsewhere (Scarlet
 Monastery's way in, #4368, was "found" so). A move of at most 5 yd
 (`ARRIVE`) still reaches the place; one of at most 15 yd on its level is
 counted apart, "beside" (the walk ends a few yards short: a counter, a
-stall). An unreachable place is looked at again: its floor walking out, a
+stall). An area goal (a kill or collect's spawn place, an area to explore, a
+gathering spot) whose point is on ground no walk reaches is "near" when a
+walk reaches connected ground inside its spread (its spawn place's radius,
+else 25 yd), counted apart. An unreachable place is looked at again: its floor walking out, a
 walk out of it and its cell without its height; its
 cause is one of off the maps, a wrong floor (a height none of the maps'
 floors there has), a pocket with no link, a missing stair or door link
