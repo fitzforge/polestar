@@ -529,14 +529,18 @@ fn public_enter_first(public: &V, quest_id: f64) -> Option<f64> {
 
 /// What a quest needs in the bags that it does not give, by our public mechanics: each `collect` step with no
 /// target (no source to lead to: smelted, bought) and an item -> [item, count] (#5218: Fire Plume Forged's 2 Thorium
-/// Bars, which the Skeleton Key Mold's forging uses). Lookup's quest steps get them first as goals.
-fn public_bring(public: &V, quest_id: f64) -> Vec<[f64; 2]> {
+/// Bars, which the Skeleton Key Mold's forging uses). Lookup's quest steps get them first as goals. An item the
+/// quest's own objectives already count is not one of them: its objective line is its goal, with its count (The Love
+/// Potion's 4 Gromsblood read "Gromsblood" once the step's countless 1 stood beside it).
+fn public_bring(public: &V, quest_id: f64, objectives: &V) -> Vec<[f64; 2]> {
+	let counted: Vec<f64> = objectives.items().iter().filter(|o| o.get("type").as_str() == Some("item")).filter_map(|o| whole_id(&o.get("id"))).collect();
 	let mut steps = mechanics_entry(public, quest_id).get("steps").items();
 	steps.sort_by(|a, b| ord(a.get("n").num() - b.get("n").num()));
 	steps
 		.iter()
 		.filter(|s| s.get("action").as_str() == Some("collect") && !s.get("target").truthy())
 		.filter_map(|s| Some([whole_id(&s.get("item").get("id"))?, whole_id(&s.get("count")).unwrap_or(1.0)]))
+		.filter(|[item, _]| !counted.contains(item))
 		.collect()
 }
 
@@ -2421,7 +2425,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(instance) = public_enter_first(&inputs.mechanics_public, idf) {
 				o.set("enterFirst", instance);
 			}
-			let bring = public_bring(&inputs.mechanics_public, idf);
+			let bring = public_bring(&inputs.mechanics_public, idf, &q.get("objectives"));
 			if !bring.is_empty() {
 				let list: Vec<V> = bring
 					.iter()
@@ -3096,6 +3100,18 @@ mod tests {
 		assert_eq!(bring.len(), 1);
 		assert_eq!(bring[0].get("item").num(), 12359.0);
 		assert_eq!(bring[0].get("count").num(), 2.0);
+	}
+
+	// The Love Potion's public mechanics have a targetless `collect` step for Gromsblood, which its objectives already
+	// count (4): no `bring` for it, so the hand-in trip's "Still to do" keeps "4 Gromsblood".
+	#[test]
+	fn an_item_the_objectives_count_is_not_brought_as_well_the_love_potion() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "4201": { "id": 4201, "title": "The Love Potion", "objectives": [{ "type": "item", "id": 8846, "count": 4, "text": "Gromsblood" }, { "type": "item", "id": 11405, "count": 10, "text": "Giant Silver Vein" }, { "type": "item", "id": 11413, "count": 1, "text": "Nagmara's Filled Vial" }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		assert!(codex.quests.get("4201").get("bring").is_undef(), "4201 brings an item its objectives count");
 	}
 
 	// Find the Gems (2201) is handed in at Talvash's Scrying Bowl, which Talvash's Phial of Scrying calls up wherever
