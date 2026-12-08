@@ -203,7 +203,11 @@ function spotHeight(data, goal, spot) {
 	const point = { map: goal.map, x: spot.x, y: spot.y, f: goal.f };
 	let z = nearestHeight(data, list, point);
 	if (z === undefined && typeof spot.r === 'number' && spot.r > HEIGHT_YARDS) z = nearestWithin(data, list, point, spot.r);
-	return z !== undefined ? z : walkHeight(data, goal, point);
+	if (z !== undefined) return z;
+	// A spot no spawn gives a height takes a goal-heights.json record's at it (#5204: the Fleshflay Raveners, with no
+	// spawn heights, over the furbolgs' cave in Mount Hyjal), before the one creature's walk.
+	const p = pointHeight(data, point);
+	return p !== undefined ? p : walkHeight(data, goal, point);
 }
 
 // A goto without a height that leads to a goal with one (a later goal of its

@@ -1844,6 +1844,12 @@
 			{ "node": "tests/guides-reported.test.js", "test": "forever/horde/30-40/01-hillsbrad-foothills.guide: binds Tarren Mill on arrival (Fitz, 2026-12-03)" },
 			{ "node": "tests/guides-reported.test.js", "test": "#5241: Hillsbrad 30-40 plays to the end for a catch-up character, the arrow never back for an unfinished 529" }
 		] },
+		"4928": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in" }
+		] },
+		"4178": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "Duskwood (#4178): Grant's Shield and Silvia's Sword are taken in Duskwood and handed to Sirra Von'Indi" }
+		] },
 		"4993": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "restored_pickup_route_uses_the_login_position_4993" }
 		] },

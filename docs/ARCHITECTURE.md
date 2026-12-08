@@ -39,6 +39,7 @@ one into the other. The addons:
 | `Polestar_Options` (`addon/Polestar_Options/`) | The settings window, its Look pages and previews, the Profiles page and profile strings, Move frames; loaded on demand the first time the settings open (`UI/OptionsLoader.lua` is its door in the core) | hand-written | yes | yes |
 | `Polestar_FreeMode` (`addon/Polestar_FreeMode/`) | The quest-log modes: Free mode (`Free.lua`, #3701) and the finished-quest guide's planner (`Route.lua`, `Handins.lua`, #2486). Opening or restoring either guide loads it; the core keeps their doors (`Lookup/Free.lua`, `Lookup/Handins.lua`) and the guide menu's count of ready quests. | hand-written | yes | yes |
 | `Polestar_GroundTrail` (`addon/Polestar_GroundTrail/`) | The ground trail (#705): its camera math (`Math.lua`), heights and line of sight from the walking maps (`Terrain.lua`), the painter (`Render.lua`) and its introduction (`Intro.lua`). Loaded when the trail is on at login or is turned on, or its introduction is asked for, never in combat; the core keeps its door (`Nav/WorldTrail.lua`: the settings, the looks, `/polestar trail`), so with the trail off none of it is in memory and it has no frame or event. | hand-written | yes | yes |
+| `Polestar_GroupFinder` (`addon/Polestar_GroupFinder/`) | The group finder (Quests, "Group Finder"): players on your quests who run Polestar, found through a hidden channel of its own and grouped with by a click. Loaded at login while it is on, or when turned on or opened; the core keeps its door (`Quests/GroupFinder.lua`). | hand-written | yes | yes |
 | `Polestar_Skins` (`addon/Polestar_Skins/`) | The ten skins that ship (`Skins/<Name>/`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen, Atlas, on the Skin API, named in its TOC's `## X-Polestar-Skin`) and the guide window's layout Atlas on Skin API 2 (`Layouts/Atlas/`, `## X-Polestar-Layout`: the step on a timeline with cards above the window, a beta), each its own addon before 0.4.3; loaded on demand when one of them is wanted (`Theme.LoadSkinAddon`: the saved skin or layout at login, a pick, the settings listing the skins); `Polestar_Skin_Example` never ships (docs/SKINS-API.md) | hand-written | yes | yes |
 | `Polestar_Arcade` (`addon/Polestar_Arcade/`) | The games offered on flights by `Maps/Arcade.lua` (one picker, `arcade.game`), loaded on demand the first time Play is pressed. Freedoom Arcade by petllama, a program of its own (GPL-2.0-or-later, its `LICENSE` and `CREDITS.md`): his DOOM engine port and three Freedoom levels; Polestar talks to it only through `LoadAddOn` and `FreedoomArcadeAPI`. Sky Jewels by RikyZ90 (`games/skyjewels/`, GPL-3.0-only, its `CREDITS.md`), a match-three game with 60 levels, progress in `PolestarCharDB.skyJewels`; Tetris by beemerwt (`games/tetris/`, GPL-3.0-only, its `LICENSE`), its run and best score in `Polestar_TetrisDB`. Each hands `Arcade.Register` its `Open`, `Close` and `IsOpen`. The folder is never loaded when the standalone `FreedoomArcade` addon is installed and enabled (one engine, the same globals): then Freedoom Arcade is the only game offered | `git subtree` of github.com/petllama/FreedoomArcade with our commits on top; assets by its `tools/build_assets.py` and `tools/subset.py`; Sky Jewels' levels by `tools/sky-jewels.lua`, its textures by `tools/media/sky-jewels.js` | yes | yes |
 | `Polestar_Recorder` (`addon/Polestar_Recorder/`) | The optional standalone recorder of play sessions, for authoring | hand-written | yes | yes, as its own zip |
@@ -4355,27 +4356,34 @@ change hides them:
 - the big windows (shells, dialogs) are the template's Bg: its metal frame
   lies outside them, with the title bar above (a drag strip and the title on
   it) and the close button on its corner; the sidebar an inset, gold setting
-  labels and list rows (`rowLabel`, `navRest`). Under the content: Forever
-  the Settings panel's flat black ground (SettingsFrameTemplate, where the
-  Settings tabs and controls are at home), Blizzard the rock with its top
-  streaks;
-- the guide window and the toasts (`psLight`): Forever's bronze micro menu
-  line round the whole window, tab strip included, with the Settings tabs on
-  the Settings divider at the strip's foot (each tab's outline stops
-  `tabClear` under the window's edge and `tabGap` in from its sides, so it
-  closes as a tab does: #312); Blizzard's own damage meter, apart from
-  Forever's look (its window's ground cut at its slices with no other fill,
-  its flat charcoal header over the tab strip and navigator, `kit.headerFill`,
-  grey hairlines, its selected row flat grey, `kit.rowFlat`, for the active
-  tab and the current goal, the header's buttons and a tab's or card's close
-  as their glyphs alone, `kit.bareIcons`, no ornament under the focus,
-  `header = false`), the toasts and cards in the alert toasts' frame;
-  Classic's chat frame (the tooltip tile in the window colour under the chat
-  tab's rim, its tabs cut from the chat tab sheet) with a toast as the
-  game's tooltip. A tab's red close button is 14 high in Forever and
-  Classic, on the middle of its tab's art; the tab's text ends 6 clear of
-  the close in every game look (metric `guideTabClosePad`), and Classic's
-  rests at full strength (`guideTabCloseRest`);
+  labels and list rows (`rowLabel`, `navRest`), and `128-RedButton` text
+  buttons. Under the content: Forever wears the Options panel's translucent
+  dark warm ground (no rock, no streaks, and a clean translucent dark sidebar
+  without marble, `flatInset`), Blizzard the rock with its top streaks and
+  marble insets;
+- the guide window and the toasts (`psLight`): Forever floats frameless over
+  the world like the client's Quest Tracker (no opaque ground or outer border,
+  outlined text, `kit.frameless`), with the primary double-rod header
+  (`UI-QuestTracker-Primary-Objective-Header`, `Theme.KitNav`) behind the
+  navigator and bare gold icons (`kit.bareIcons`), the single-rod subheader
+  (`headerSub`) and gold title (`goldHeader`) on the focus row, clean gold tab
+  labels over `Options_HorizontalDivider` (`flushBare`, `flushPlain`), and
+  unboxed floating goal rows (`rowLit = false`); its toasts (`psLight`) and
+  standalone docked cards keep a translucent dark warm ground inside the micro
+  menu box's bronze line; Blizzard's own
+  damage meter, apart from Forever's look (its window's ground cut at its
+  slices with no other fill, its flat charcoal header over the tab strip and
+  navigator, `kit.headerFill`, grey hairlines, its selected row flat grey,
+  `kit.rowFlat`, for the active tab and the current goal, the header's buttons
+  and a tab's or card's close as their glyphs alone, `kit.bareIcons`, no
+  ornament under the focus, `header = false`), the toasts and cards in the
+  alert toasts' frame; Classic's chat frame (the tooltip tile in the window
+  colour under the chat tab's rim, its tabs cut from the chat tab sheet) with
+  a toast as the game's tooltip. A tab's red close button is 14 high in
+  Classic, on the middle of its tab's art (Forever and Blizzard draw bare
+  close glyphs); the tab's text ends 6 clear of the close in every game look
+  (metric `guideTabClosePad`), and Classic's rests at full strength
+  (`guideTabCloseRest`);
 - atlases the client draws sliced (UiTextureAtlasElementSliceData) are cut at
   the same margins (`ns.GameArtSlice`);
 - the waypoint arrow and the map marks: each look's own dart and medallion
@@ -8260,6 +8268,161 @@ asks Party.lua only whether every member runs Polestar.
   dropped unless `party.chatEcho` is on; with `party.chatHideOthers` on,
   other players' are dropped too. Every other line passes untouched.
 
+### Group Finder — Quests/GroupFinder.lua, the folder Polestar_GroupFinder
+
+Players on the same quests who run Polestar, found and grouped with by a
+click. Off by default (`groupFinder.enabled`, Settings > Group Finder >
+Essentials); everything else that acts or speaks for the player is off too,
+or only ever runs on a click or a key.
+
+- **The door** (`Quests/GroupFinder.lua`, in the core): the settings
+  (`groupFinder.*`, below), the guide menu's Group Finder row (the panel),
+  five key bindings (Find a group, the panel, Announce, Say hello, Goodbye
+  and leave) and `/polestar finder [search | stop | announce | on | off |
+  test | reset | debug]`. It loads the folder (`Data.Pack`) at login while
+  the finder is on, when it is turned on, and when the panel, a key or the
+  command asks; the folder's `Door.lua` then takes the door's functions'
+  places. Settings' Group Finder page (Polestar_Options/Quests/GroupFinder.lua)
+  never loads it: the languages offered come from the door, the message box's
+  pictures are drawn by the page. Off, nothing of it runs: no channel joined,
+  nothing listened to or sent.
+- **Finding.** A search (`S`) leaves only on Find a group (a click or the key,
+  then every 10 s while nobody is found for 5 minutes with
+  `groupFinder.autoRetry`, off by default; asked out with nobody found, the
+  search ends, and with it auto-group's answers and expected invitations):
+  the quests of the live step first,
+  then the log's worth a group (kill, named, loot, group), each with its
+  objective counts, the map, level, class, group size, flags (auto-group,
+  faction) and the client's language; never the position. It goes over the
+  finder's channel, `PSGroupFinder`, joined 6 s after the finder turns on and
+  taken out of every chat window. The channel is hidden, not private: anyone
+  can join it and read the searches said there (name, level, class, zone,
+  quests). Answers (`R`) and the search's updates (a quest done, the search
+  over) are whispered; the position (`shareCoords`, off by default) goes
+  only in those whispers, to any player who says they are on a quest of our
+  search (anyone can claim one). The messages are below; the prefix is
+  `PSGF`. **This
+  is the one place Polestar sends CHANNEL addon messages** (Party.lua's rule
+  above keeps to the group, the guild and whispers): strangers can't be
+  reached otherwise, and the channel exists only while the player has the
+  finder on. Another player's search is answered by itself only with
+  `autoReply` ("Let others find me", off by default), or, while our own
+  search runs, for one of its quests, between two players who both turned
+  auto-group on.
+- **The channel can be taken.** A custom channel belongs to whoever made it
+  first, who can set a password, ban or kick: one player can lock the finder
+  out for everyone on the realm. The finder can't prevent it; it says it:
+  `ChatFilter.lua` hides only our own join, leave and change, and as the game
+  may not show notices for a channel no chat window lists, the finder prints
+  every other one itself (a wrong password, a ban, a kick, a new owner, a
+  password set: `Channels.OnNotice`), and a failed join prints a line 3 s
+  after it (`Channels.Join`).
+- **The list** (`Matcher.lua`): players who share a quest, best first (more
+  quests in common, the live step's, nearer, not grouped, fresh), filtered by
+  the languages searched (`langs.<letter>`, `acceptAll`; the door offers the
+  region's and your own). Whisper and Invite on each row; Invite on a player in a group
+  whispers the ask message instead. In a group, only its leader with room
+  invites; the list folds when you can't.
+- **Grouping** (`Group.lua`): with `autoGroup` (off by default) on both
+  sides and our own search running, the player found is invited, or asked
+  to invite (`G`), and an invitation is accepted only from a player the
+  finder expects for a quest of that search.
+- **Messages** (`Messages.lua`): announce, invite, ask, hello, goodbye, each
+  a switch (`<kind>On`) and a text (`announceMsg`, ..., in English for every
+  client, Options' text rows); `{quests}` and `{progress}` are filled when
+  said. Only ever said from a click or a key: Announce (a public channel,
+  `announceTo`), Invite and Ask (whispered), and the message box
+  (`UI/PartyBox.lua`, `partyBox`): when a group formed through the finder
+  gets together it offers Say hello for 5 s, its button's colour draining
+  (paused under the pointer); when that group's quests are done, Goodbye &
+  leave for 30 s. Leaving through the game says nothing.
+- **The goal rows' button** (UI/GuideFrame.lua's `r.Finder`, `GroupFinder.RowWanted`): on an open kill,
+  collect or complete goal of a quest, only while the folder is loaded and the finder on; it opens the panel
+  and searches for that quest alone (`GroupFinder.FindFor`). The door repaints the guide window as the finder
+  comes or goes. The quest menus (UI/QuestLinks.lua: the quest log's and the tracker's right-click, the quest
+  details' Polestar button) get "Find a group for this quest" for any quest of the log, whatever the route,
+  while the finder is on (`GroupFinder.QuestMenuWanted`).
+- **The panel** (`UI/Panel.lua`, `Dock.lua`): a window of its own, first
+  opened beside the guide window on the side the screen has room for, then
+  where the player drags it (`panelPos`), its width set by its corner grip
+  (`panelWidth`); it hides with the guide window. Find a group, Announce, the
+  players found; its cog opens the finder's quick
+  settings, a popover made by `UI.QuickSettings.New` as the guide window's.
+  `Nearby.lua` opens it near the live step's objective (`openNear`, off).
+
+#### What goes over the wire, what is read, how often, and on whose word
+
+Every addon message has the prefix `PSGF`, is at most 255 bytes, and counts
+against `Throttle.lua`'s bucket (4, refilled at 0.8 a second): a search goes
+out at once, so its click can say whether it went; answers, updates and
+group requests wait in its queue (30 at most, the rest dropped; one the
+client throttles is tried again, three times at most). Chat lines a player can read are listed apart, below.
+
+**The messages** (`Protocol.lua`). S and R share one header:
+`<kind>|<sid>|<map>|<x>|<y>|<level>|<class>|<group size>|<flags>|<lang>|<list>`.
+
+| Kind | Carries | Sent | When, and on whose word |
+|---|---|---|---|
+| `S` search | the header with no position; `<list>`: quest ids, each with its kind (`g` group, `n` named, `k` kill, `l` loot) and objective counts (`@have/need;...`, numbers only, 4 at most) | the channel | Find a group, its key, a goal row's button or a quest menu's row: a click. Again every 10 s while nobody is found, 5 minutes at most, only with Keep searching (`autoRetry`, off). Never more than once per 10 s from a click. |
+| `S` update | the same, with the quests left; the whispered copies carry the position with `shareCoords` | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
+| `X` over | `X\|<sid>` | as an update | the search ends: its quests done, the group full, or Stop |
+| `R` answer | the header (the position only to a player who says they are on a quest of our search, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, only with Let others find me (`autoReply`, off), or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
+| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
+| `T` probe | `T\|<sid>\|<nonce>` | the channel | the channel test (`/polestar finder test`) only; nobody answers it |
+
+`<sid>` is a random id drawn at each login (a message carrying ours is our
+own echo). `<x>`, `<y>` are 0-1000 on `<map>`, empty on the channel and
+whenever Show others my distance (`shareCoords`, off by default) is off.
+`<flags>`: `g` when Auto group is on, `A` or `H` the faction. `<lang>`: the
+client's language, one letter. Nothing else leaves: no name typed by the
+player, no free text, no item, no money. Profile strings never carry the
+finder's switches that act or speak for the player (`enabled`, `autoGroup`,
+`autoReply`, `shareCoords`) nor its message texts (Core/Profiles.lua,
+`NOT_SHARED`).
+
+**What a received message may do** (`Comm.lua`, `onMessage`). Read only
+while the finder is on, only from `CHANNEL` and `WHISPER`, only with the
+prefix `PSGF`; the sender and the text pass `ns.Readable` (no secret values).
+`Protocol.Decode` takes a message only if it matches its kind's whole
+pattern (digits, hex, one uppercase class token, the known flags and kinds;
+counts are numbers, 4 at most, each need 255 at most; a level is read as
+1-60, a group size as 0-5); anything else is dropped. Then, in order:
+our own echo only marks the channel as working; a probe is ignored; a player
+on the ignore list, or any message while we are in an instance, is dropped;
+`X` takes its sender off the list; `G` is handled as below; a player of the
+other faction, or whose language is not searched, is dropped (and taken off
+the list). A quest id counts only if that quest is in our own log and not
+done: the panel names it, and its objectives, from our log, never from the
+message. An `R` lists its sender only while our own search runs: an answer
+nobody asked for lists nobody. What a message adds to the screen is the
+sender's name (the game's), a level, a class colour, a distance, "in a
+group" and objective counts. Everything in it is the sender's claim: a
+claimed position ranks a player at most a little above the same zone
+(`Matcher.lua`, `placeScore`). The list holds a player for 5 minutes after
+their search and 10 after their answer, and at most 40 players. A
+whispered `S` updates a player already listed and is never answered.
+
+**Group invitations** (`Group.lua`). An invitation goes out from Invite on a
+row (a click), or, with Auto group on and while our search runs, to a player
+found whose message said `g` too, when we are the one to invite (solo with the
+lower session id, or the leader with room), once per player per 90 s; or on a
+`G` from a player that search lists, under the session id they listed with,
+naming one of its quests. An invitation is accepted without a click only when
+all hold: Auto group is on, our own search runs, the inviter is a player we
+answered or asked within the last 3 minutes because their search said `g`
+and named a quest of ours, we are solo, not in an instance, and not on the
+gamepad interface. The search ending forgets every expected player. Any
+other invitation is left to the game's popup.
+
+**Chat lines** (`Messages.lua`): Announce (one line in General,
+LookingForGroup, Say or Yell, each channel found by its name, never whatever
+is at /1: without General joined it says so and stays quiet; at most once a
+minute), the Invite and Ask whispers, Say hello and Goodbye: each only from
+its button, its row's click or its key, never from a received message. Each
+has a switch and a text; one switch (`partyBox`) turns them all off with the
+message box.
+
+
 ## Gear — item stats, stat weights, upgrade tooltips, reward picks
 
 Gear's part in quest reward choices: QoL, "Quest reward marks".
@@ -8687,6 +8850,54 @@ Polestar's registers for the left and the right button only: the game's ping
 key can be a mouse button, and any other button pressed over one used to fire
 its click, its PreClick/PostClick hooks and their calls (#4252).
 
+When the search starts with a kill, a second `/targetexact [noharm]` tries
+the same name while the friendly namesake is still selected. Whether the
+client cycles from an enslaved creature to its hostile namesake is unverified.
+Further leading kills are tried on `[dead][noharm]`, assuming `[noharm]`
+matches when there is no target. A final `/cleartarget [dead][noharm]`
+clears a rejected unit before the next name, ping or mark. The retry repeats
+the first kill's name, so a kill-first list on the single Target button, the
+step key or a target row (its goal's other names, #4126) can fit one fewer
+trailing name within 255 bytes. Clickable guide names target a single name.
+If even the first kill with its retry exceeds the limit, the whole list uses
+plain lookups. It also uses plain lookups if adding the second kind's mark
+would drop that kind's name from the retry macro. From the first non-kill
+onward the usual corpse checks apply. A friendly namesake of a later kill can
+stay selected. The harm-only mob mark skips it; a mixed macro also has the
+friendly NPC mark described above.
+
+A kill whose NPC is friendly to the character's side is not a leading kill:
+its name keeps the plain lookups, so a friendly unit alone is still targeted
+(Lazy Peon, Mountaineer Dolf). The side comes from the kill goal itself: the
+guide compiler writes `npcFaction` ("A", "H" or "AH") on a kill whose NPC the
+data marks friendly to Alliance, Horde or both (`resolve.rs`, the data's npc
+`faction`), and Lookup's guides do the same from the Codex record they are
+built from. `Buttons.KillVerb(verb, side)` gives no kill for "AH" or the
+character's own side and reads nothing else: the Codex is not loaded for it,
+so the first step after login has its answer. Each name carries its goal's
+side beside its NPC id (`addName`, `TL.goalSides`, `TL.nameSide`,
+`TL.hereSide`), and a reorder (`arrowFirst`, `moveBehind`) moves it with its
+name. Only a kill goal's own NPC, its first name, has one, so a target row's
+other names of its goal (#4126) never do. `Buttons.TargetNames` and
+`Buttons.HereNames` return the sides, and the target button
+(`target.sides`), its rows, the step key (`Buttons.stepSides`, its While
+you're here mobs too) and clickable guide names (the goal's own
+`npcFaction`) pass them to `KillVerb`.
+
+These kill goals carry no mark, so their names keep the retry:
+
+- a hostile NPC, and the other side's;
+- an NPC the data gives no faction (`merge_npc` and `npc_faction` in
+  `rust/crates/forge-data/src/merge.rs`: pfQuest's faction first; from
+  QuestieDB's `friendlyToFaction`, which reads wildlife as "AH", "AH" is left
+  out for an NPC with no services that starts or ends no quest);
+- a kill's other credited creatures (`fromNpcs`);
+- a pinned or own quest's objective (`Own.objectiveGoal`, Core/Engine.lua),
+  built from the QuestDB, which has no factions;
+- guides compiled by the Node compiler (`tools/lib/dsl`: export, install,
+  dev, play), which does not write `npcFaction`;
+- guides compiled without NPC data, and packs built by an older Forge.
+
 After a press, the icon cycle (`Buttons.AdvanceMark`) uses the kind of the name
 the press acquired (`Buttons.AcquiredIndex`: the target's readable name against
 the button's applied list), so a fallback advances its own kind's cycle; a step
@@ -8694,10 +8905,14 @@ change queued in combat while the old secure macro still runs does not change
 it. A missing, secret or unmatched name falls back to the applied first name's
 kind.
 
-In a fight the macro leaves a living target alone (clearing it cuts melee
-swings and Auto Shot), so a press that finds none of its names keeps the unit
-the player had, and the `/tm` line marks it (#2968: the skull on a Harvest
-Sentry); the skull stays. The mark is the secure macro's own `/tm` line: no
+In a fight a kill-first press with the retry clears the player's friendly
+target if it finds no quest mob. Once that target is cleared, later
+`[noexists]` lookups can target and mark a collect mob or the step NPC in
+combat. If only a friendly namesake is in range, its lookup also displaces
+a hostile target the player had, as the plain lookup did. A living opponent
+otherwise stays selected when no name matches, so melee swings and Auto Shot
+continue, and the `/tm` line marks that opponent (#2968: the skull on a
+Harvest Sentry); the skull stays. The mark is the secure macro's own `/tm` line: no
 Polestar code calls `SetRaidTarget`, which the game forbids to addon code in
 more cases than combat lockdown (#4201, #4449: `InCombatLockdown()` was false
 on a press that still drew ADDON_ACTION_FORBIDDEN). The put-back that did
@@ -8720,7 +8935,7 @@ the clear (`TargetMacro`'s `keep`), so it takes the next one of that name;
 the corpse lines, the other names, the ping and the mark stay. A corpse, a
 unit of another name or no target keeps the clear. `PostClick` puts the
 applied macro back. In a fight nothing changes: the attribute cannot, and the
-clear is `[nocombat][dead]` anyway (a living target stays). A row's mark kind
+opening clear is `[nocombat][dead]`. A row's mark kind
 for that press comes from the macro it ran (`pressedKind`, `pressedMixed`).
 
 ### Clickable objectives

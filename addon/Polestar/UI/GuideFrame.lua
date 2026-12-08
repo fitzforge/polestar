@@ -307,12 +307,19 @@ GF.Part(function(GF)
 	end
 	local function compact() return ns.Get("ui.compact") and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
+	-- True when the guide window floats over the world with no solid ground
+	-- (the transparent style, or a frameless kit such as WoW Forever).
+	function GF.OnWorld()
+		if transparent() then return true end
+		local kit = Theme.Kit and Theme.Kit()
+		return kit ~= nil and kit.frameless == true
+	end
 
-	-- A string that follows the window's style (outlined when transparent).
+	-- A string that follows the window's style (outlined when on the world).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and GF.OnWorld() then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)
@@ -1045,6 +1052,21 @@ GF.Part(function(GF)
 		r:SetScript("OnLeave", rowLeave)
 		return r
 	end
+	-- The group finder's "players on this quest" (Quests/GroupFinder.lua, RowWanted): while it is loaded and on,
+	-- on an open kill, collect or complete goal of a quest; it opens its panel and searches. Made the first time a
+	-- row wants it: nothing of it is built while the finder is off.
+	local function finderButton(r)
+		if r.psFinder then return r.psFinder end
+		r.psFinder = W.IconButton(r, "icon-group", 20, nil, function()
+			local G, goal = ns.GroupFinder, r.psGoal
+			if G and goal and goal.quest then G.FindFor(goal.quest) end
+		end, 11)
+		r.psFinder.psOnEnter = function(b)
+			W.Tooltip(b, "ANCHOR_TOP", L["Find players on this quest"], { L["Opens the group finder and searches for players on this quest."] })
+			GF.HoverIn()
+		end
+		return r.psFinder
+	end
 	function GF.NewGoalRow(parent)
 		local r = buildRow(parent)
 		kindRows[#kindRows + 1] = r
@@ -1212,6 +1234,11 @@ GF.Part(function(GF)
 			if s and s.goals and E.IsAreaGoal(s.goals[goal.index]) then alts, spots = false, false end
 		end
 		r.Alt:SetShown((alts or spots) and not done and not skipped and true or false)
+		if ns.GroupFinder ~= nil and ns.GroupFinder.RowWanted(goal) then
+			finderButton(r):Show()
+		elseif r.psFinder then
+			r.psFinder:Hide()
+		end
 		local frac, label = UI.GoalBar(goal)
 		if frac and not skipped then
 			local b = rowBar(r)
@@ -1299,7 +1326,7 @@ GF.Part(function(GF)
 
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
-		-- Right edge, outside in: the tick, an optional goal's Skip, "Other".
+		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
@@ -1324,6 +1351,11 @@ GF.Part(function(GF)
 		if r.Alt:IsShown() then
 			r.Alt:ClearAllPoints()
 			r.Alt:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
+			right = right + 20
+		end
+		if r.psFinder and r.psFinder:IsShown() then
+			r.psFinder:ClearAllPoints()
+			r.psFinder:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
 			right = right + 20
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
@@ -2037,7 +2069,11 @@ GF.Part(function(GF)
 		person.psWhereTip = hint
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
-		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
+		-- Remember the step kind so skin switches can recolour person.Name;
+		-- kits with goldHeader draw the focus title in gold like the Quest Tracker.
+		person.psKind = kind
+		local kit = Theme.Kit and Theme.Kit()
+		W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (kind == "here" and "text" or (kind == "object" and "object" or "npc")))
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
@@ -4187,8 +4223,19 @@ GF.Part(function(GF)
 		person.Hover:SetTexture(Theme.Media("white"))
 		person.Hover:SetAllPoints(person)
 		W.Painter(person.Hover, function(t)
-			local r, g, b, a = Theme.Wash("hover")
-			t:SetVertexColor(r, g, b, a * 0.7)
+			local kit = Theme.Kit and Theme.Kit()
+			t:ClearAllPoints()
+			if kit and kit.headerSub then
+				-- Keep Forever's focus hover wash inside the indented Tier 2
+				-- subheader and strictly above its bottom bronze bar (+8).
+				t:SetPoint("TOPLEFT", person, "TOPLEFT", 6, -2)
+				t:SetPoint("BOTTOMRIGHT", person, "BOTTOMRIGHT", -4, 8)
+				t:SetVertexColor(1, 1, 1, 0.08)
+			else
+				t:SetAllPoints(person)
+				local r, g, b, a = Theme.Wash("hover")
+				t:SetVertexColor(r, g, b, a * 0.7)
+			end
 		end)
 		person.Hover:Hide()
 		-- The arrow on this person: the accent selection bar (GF.PaintMark).

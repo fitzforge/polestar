@@ -20555,6 +20555,72 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
 });
 
+// #4928 (mzry, Discord): 05-the-hinterlands does The Altar of Zul (2989) on its first step, `when onquest 2989`, for
+// a player who took it in the Tanaris guide. One who took it later, at Aerie Peak after Witherbark Cages, had that
+// step go by, and the Aerie Peak stop showed the hand-in at 0/1 with the arrow on Gryphon Master Talonaxe. The
+// hand-in (with Thadius Grimshade's accept) is now a step of its own after the other Aerie Peak hand-ins, with a copy
+// of the altar step right before it: whoever carries the quest then goes to the altar first.
+test('The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in', { skip }, () => {
+	const list = goals('forever/alliance/40-50/05-the-hinterlands.guide');
+	const altars = list.filter(({ goal }) => goal.t === 'complete' && goal.quest === 2989);
+	assert.equal(altars[0].s, 1, 'the first step still does the altar');
+	assert.ok(altars.every(({ step }) => holdsQuest(step, 2989)), 'every altar step is only for whoever carries the quest');
+	const hand = list[at(list, 'turnin 2989', is('turnin', 2989))];
+	const hands = list.filter(({ s }) => s === hand.s);
+	assert.deepEqual(hands.map(({ goal }) => `${goal.t} ${goal.quest}`), ['turnin 2989', 'accept 2990'], 'the hand-in and Thadius Grimshade are a step of their own');
+	assert.ok(altars.some(({ s }) => s === hand.s - 1), 'a copy of the altar step comes right before it');
+	const others = list[at(list, 'turnin 86616', is('turnin', 86616))];
+	assert.equal(others.s, hand.s - 2, 'after the other Aerie Peak hand-ins');
+});
+
+// #4935 (Mev, Discord): a level 24 Priest died to Ilkrud Magthrull (The Tower of Althalaxx, 973) more than once and
+// finished him only with a second player, while every other part of 06-ashenvale was easy, and the step gave no
+// warning. He is level 24 and not elite; two Felslayers (22-23) stand about ten yards from him and he summons
+// voidwalkers below half health. The step's tip now warns, names the guards and says a friend helps.
+test('Ashenvale (#4935): the Ilkrud Magthrull step warns of his guards and his summons', { skip }, () => {
+	const list = goals(ASHENVALE);
+	const tome = list[at(list, "collect 5533 (Ilkrud Magthrull's Tome)", (g) => g.t === 'collect' && g.item === 5533)];
+	const text = [tome.step.note, tome.step.tip].flat().filter(Boolean).join(' ');
+	assert.match(text, /Careful:[^"]*Felslayers[^"]*Ilkrud \(24\)/, 'the Careful tip names the guards and his level');
+	assert.match(text, /bring a friend/, 'it says a friend helps');
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	assert.ok(fixes.some((f) => f.issue === 4935 && f.at?.quest === 973 && /Careful:/.test(f.tip || '')), 'and its record');
+});
+
+// #4178 (mgbagwojuanya, 0.4.2.2): Grant's Shield (79362) and Silvia's Sword (79363), Forever's Duskwood quests from the
+// Lost Knights' and Lost Defenders' drops, were in no guide. Both are open to every Alliance race and class (forever-db
+// corrections) and only Sirra Von'Indi (268) in Darkshire takes them; the merged data also named Bath'rah the
+// Windwatcher (6176), the Shaman chain's npc in Alterac, as their giver and ender. The route takes both (route-fixes
+// include): taken on the Duskwood loops and handed to Sirra after. The guides change when Forge next builds.
+test("Duskwood (#4178): Grant's Shield and Silvia's Sword are taken in Duskwood and handed to Sirra Von'Indi", { skip }, () => {
+	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
+	for (const q of [79362, 79363]) {
+		assert.ok(rf.overrides.include.some((s) => s.q === q && s.issue === '#4178'), `an include record for ${q}`);
+		assert.ok(!rf.overrides.skip.some((s) => s.q === q), `no skip record for ${q}`);
+	}
+	const duskwood = ['04-redridge-mountains', '05-duskwood', '07-thousand-needles'].flatMap((g) => goals(`forever/alliance/${g}.guide`));
+	for (const q of [79362, 79363]) {
+		const acc = at(duskwood, `accept ${q}`, is('accept', q));
+		const tin = at(duskwood, `turnin ${q}`, is('turnin', q));
+		assert.ok(acc < tin, `${q} is taken before it is handed in`);
+		assert.equal(duskwood[tin].goal.npc, 268, `${q} is handed to Sirra Von'Indi`);
+	}
+});
+
+// #4952 (Shuurajou, Discord): at the Riverglades step "The lost horse" there was no Lost Horse (259254) to hand
+// Wheeler's Fleeing Steeds (94618) to, and the step did not say it can be away; it came back later at the same spot.
+// It has one spawn and gives the escort Rescue Roundup (94992), so it is gone while someone leads it home. The step's
+// tip now says to wait for it.
+test('Riverglades (#4952): the Lost Horse step says to wait when the horse is away', { skip }, () => {
+	const list = goals('forever/alliance/40-50/01b-riverglades.guide');
+	const hand = list[at(list, "turnin 94618 (Wheeler's Fleeing Steeds)", (g) => g.t === 'turnin' && g.quest === 94618)];
+	const text = [hand.step.note, hand.step.tip].flat().filter(Boolean).join(' ');
+	assert.match(text, /only one Lost Horse/, 'the tip says there is one horse');
+	assert.match(text, /wait a few minutes/, 'and to wait for it');
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	assert.ok(fixes.some((f) => f.issue === 4952 && f.at?.quest === 94618 && f.at?.goal === 'turnin' && /wait a few minutes/.test(f.tip || '')), 'and its record');
+});
+
 // #4750 (Fyurie, 0.4.3.1, Feralas): Nearest Repair Vendor led to Quartermaster Valdane at the Twin Colossals, and
 // there was no such NPC. He and the Duskwood, Ashenvale and Hinterlands quartermasters stand in the Nightmare Incursion camps
 // whose Field Captains no recording shows on Forever, and none has a recorded merchant window. The corrections clear

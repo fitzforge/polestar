@@ -85,8 +85,13 @@ local LIMITS = { length = 100000, payload = 131072, settings = 2000, path = 128,
 P.LIMITS = LIMITS
 
 -- Never in a string: whether the guide window is shown (a friend's string
--- must not hide yours).
-local NOT_SHARED = { ["ui.shown"] = true }
+-- must not hide yours), and the group finder's switches that act or speak for
+-- the player and its messages' texts (a string must never turn on what talks,
+-- invites or shares your position for you, nor put words in your mouth).
+local NOT_SHARED = { ["ui.shown"] = true,
+	["groupFinder.enabled"] = true, ["groupFinder.autoGroup"] = true, ["groupFinder.autoReply"] = true,
+	["groupFinder.shareCoords"] = true, ["groupFinder.announceMsg"] = true, ["groupFinder.inviteMsg"] = true,
+	["groupFinder.askMsg"] = true, ["groupFinder.helloMsg"] = true, ["groupFinder.leaveMsg"] = true }
 
 ---------------------------------------------------------------------------
 -- Storage

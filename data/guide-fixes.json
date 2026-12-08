@@ -9492,8 +9492,8 @@
 				"objective": 1,
 				"guide": "forever/alliance/06-ashenvale"
 			},
-			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Pull his guards first.",
-			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran.",
+			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside Ilkrud (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt Ilkrud or kill him fast. If your class struggles at this level, bring a friend.",
+			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran. #4935: a level 24 Priest died to him more than once and finished him only with a second player, while the rest of the guide was easy; the step now warns, as other hard spots do. He is not elite: what makes him hard is the two Felslayers about ten yards from him and the voidwalkers he summons below half health.",
 			"source": [
 				{
 					"kind": "questie",
@@ -9502,8 +9502,17 @@
 				{
 					"kind": "recording",
 					"ref": "players' recordings to 2026-11-17: 35 people killed Ilkrud Magthrull, every kill at 25-26,60-63 in Ashenvale (the Fire Scar Shrine)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#4935: a level 24 Priest died to Ilkrud several times and killed him with a second player"
+				},
+				{
+					"kind": "tdb",
+					"ref": "Ilkrud Magthrull (3664): smart_scripts cast Ilkrud's Guardians (6487) at 0-50% health, every 66-76 s, and Shadow Bolt; two Felslayers (3774, 22-23) spawned about 10 yards from him, the next over a hundred yards away"
 				}
-			]
+			],
+			"issue": 4935
 		},
 		{
 			"id": "tome-of-divinity-redridge-when",
@@ -19302,6 +19311,130 @@
 			"issue": 4487
 		},
 		{
+			"id": "riverglades-alliance-wharfmaster-pickups",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95118,
+				"goal": "accept"
+			},
+			"split": {
+				"title": "The north pier",
+				"tip": "Find Wharfmaster Whizzbuzz on the north pier."
+			},
+			"note": "Separate the pier pickups from the inn's bounty board so the group bounty can sit between the two stops.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-wharfmaster-pickups",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95118,
+				"goal": "accept"
+			},
+			"split": {
+				"title": "The north pier",
+				"tip": "Find Wharfmaster Whizzbuzz on the north pier."
+			},
+			"note": "Separate the pier pickups from the inn's bounty board so the group bounty can sit between the two stops.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-alliance-wanted-board",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95120,
+				"goal": "accept"
+			},
+			"step": {
+				"after": {
+					"quest": 95254,
+					"goal": "accept"
+				}
+			},
+			"note": "Offer the group bounty on the first stop at the board. Players have picked up both bounties at level 36.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "AreChen's Riverglades report; Trapclaw (95254) and Old Rot-Chum (95120) both start at object 628948."
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings (to 2026-12-07, excluded contributors left out): 210 people took Trapclaw (95254) and 201 took Old Rot-Chum (95120), both at levels 36-47 with the same spread"
+				}
+			],
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-wanted-board",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95120,
+				"goal": "accept"
+			},
+			"step": {
+				"after": {
+					"quest": 95254,
+					"goal": "accept"
+				}
+			},
+			"note": "Offer the group bounty on the first stop at the board. Players have picked up both bounties at level 36.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "AreChen's Riverglades report; Trapclaw (95254) and Old Rot-Chum (95120) both start at object 628948."
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings (to 2026-12-07, excluded contributors left out): 210 people took Trapclaw (95254) and 201 took Old Rot-Chum (95120), both at levels 36-47 with the same spread"
+				}
+			],
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-alliance-first-port-tip",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95254,
+				"goal": "accept"
+			},
+			"tip": "East down the road to Powderfuse Port, the goblins' harbour. Friz Frazzlespark keeps a stall at the west end of the docks. Gray Dawnbright, Innkeeper Zizplink and Fimbo Greasemitz are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from Gritta Chumwater, the degreaser and the old poison from Kor'gar and Krikshank, by Friz's stall.",
+			"note": "Keep the first port stop focused on the inn and the market. The separate pier step now locates the wharfmaster.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-first-port-tip",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95254,
+				"goal": "accept"
+			},
+			"tip": "South-east down out of the hills to Powderfuse Port, the goblins' harbour on the coast. Friz Frazzlespark keeps a stall at the west end of the docks. Fimbo Greasemitz cooks by the inn.",
+			"note": "Keep the first port stop focused on the inn and the market. The separate pier step now locates the wharfmaster.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
 			"id": "4467-keep-shendralas-96018-objective",
 			"at": {
 				"quest": 96018,
@@ -23982,6 +24115,62 @@
 				{ "kind": "in-game-check", "ref": "#4583: the same pattern; see 4583-riverglades-vargas-hand-in-gate" }
 			],
 			"issue": 4583
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-last",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 86616, "goal": "turnin" },
+			"note": "#4928: The Altar of Zul's hand-in goes last on the Aerie Peak stop, after the other hand-ins, so the next records can make it a step of its own with the altar before it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: a player took The Altar of Zul at Aerie Peak after Witherbark Cages; the guide's altar step had gone by and the stop showed its hand-in at 0/1" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-thadius-after-altar-hand-in",
+			"faction": "Alliance",
+			"at": { "quest": 2990, "goal": "accept", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 2989, "goal": "turnin" },
+			"note": "#4928: Thadius Grimshade is offered once The Altar of Zul is handed in, so its accept goes with that hand-in.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-split",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"split": { "title": "Gryphon Master Talonaxe" },
+			"note": "#4928: The Altar of Zul's hand-in (and Thadius Grimshade's accept) is a step of its own after the Aerie Peak stop, with a copy of the altar step before it (the next record).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-again",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "complete", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"step": { "copy": true, "after": { "quest": 86616, "goal": "turnin" } },
+			"note": "#4928: the guide does The Altar of Zul on its first step, `when onquest 2989`, for a player who took it in the Tanaris guide. One who takes it later, at Aerie Peak, has had that step go by: a copy of it right before the hand-in sends them to the altar first. A player who did it on the first step passes the copy at once, and one without the quest never sees it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4952-riverglades-lost-horse-respawn",
+			"faction": "Alliance",
+			"at": { "quest": 94618, "goal": "turnin", "guide": "forever/alliance/40-50/01b-riverglades" },
+			"tip": "One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one Lost Horse: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back.",
+			"note": "#4952: a player found no Lost Horse (259254) at the step's spot (53.7,66.3) and the step did not say it can be away; it appeared there later, so the spot is right. The horse is the hand-in for Wheeler's Fleeing Steeds (94618) and gives Rescue Roundup (94992), an escort back to Wheeler's Grange, and it has a single spawn, so while someone leads it home or it waits to respawn there is none to talk to. The step's tip keeps its directions and now says to wait.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4952: the Lost Horse was missing at 53.7,66.3 and appeared there later" },
+				{ "kind": "client", "ref": "forever-db/data/spawn.jsonl: npc 259254 has one spawn (data/forever/spawnz.json too); forever-db/corrections/quests.json 94618 ends and 94992 starts at it" }
+			],
+			"issue": 4952
 		},
 		{
 			"id": "darrowshire-spirits-rise-from-kills-note",

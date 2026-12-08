@@ -153,7 +153,7 @@ return {
 
 	-- Step 26: Mist's Edge
 	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
-	["Thresher Eyes; underwater"] = "",
+	["Thresher Eyes; underwater"] = "Глаза крепкозубов; под водой",
 
 	-- Step 27: The bay wrecks
 	["The bay wrecks"] = "Затонувшие корабли в заливе",
