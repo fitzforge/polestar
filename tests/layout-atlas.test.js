@@ -1253,7 +1253,10 @@ local function state()
 	GF.Layout()
 	return { along = GF.Shows("along", not Polestar.Get("ui.compact")), xpShows = GF.Shows("xp", not Polestar.Get("ui.compact")), journey = GF.Shows("journey", not Polestar.Get("ui.compact")),
 		xp = GF.xp:IsShown(), done = GF.Shows("done", false), tick = GF.rows[1].Check:IsShown() and GF.rows[1].Check:GetAlpha() or -1,
-		cardX = select(2, GF.HookValue("guideInset", "card")) or 0 }
+		cardX = select(2, GF.HookValue("guideInset", "card")) or 0,
+		-- The window's room under the card and what follows it (While you're here).
+		under = math.floor(PolestarGuideFrame:GetHeight() + select(5, GF.parts.card:GetPoint(1)) - GF.parts.card:GetHeight()
+			- (GF.here:IsShown() and GF.here:GetHeight() or 0) + 0.5) }
 end
 Polestar.Set("ui.shown", true)
 Polestar.Set("ui.skin", "atlas")
@@ -1290,6 +1293,7 @@ emit(out)`,
 	assert.deepEqual([out.minimal.along, out.minimal.xpShows, out.minimal.journey, out.minimal.xp], [false, false, false, false], 'Atlas super compact: none');
 	assert.deepEqual([out.compact.tick, out.minimal.tick], [0, 1], 'Atlas compact hides the tick for its count column; super compact keeps it (no header to tick from)');
 	assert.deepEqual([out.compact.cardX, out.minimal.cardX], [22, 0], "Atlas compact sets the card in from its rail; super compact (no node to show) at the window's edge");
+	assert.equal(out.minimal.under, 0, 'Atlas super compact ends on its goal: no room under it');
 });
 
 // The Atlas card in Presets carries a Beta tag, from its TOC

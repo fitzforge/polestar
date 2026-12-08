@@ -528,8 +528,8 @@ on("guideRender", function(view, parts)
 	if own and own.atlas and nav.Skip and nav.Steps and nav.Menu then navRow(nav) end
 end)
 
--- With the foot bar off, room under the window's last part.
-on("guideLayout", function() return 8 end)
+-- With the foot bar off, room under the window's last part; none in super compact, which ends on its goal.
+on("guideLayout", function() return not Core.setting("ui.minimal") and 8 or nil end)
 
 ---------------------------------------------------------------------------
 -- The cards above the window, top down, by how far each is from the step

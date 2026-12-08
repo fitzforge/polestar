@@ -176,16 +176,16 @@ emit({ mini = mini, big = big })`) }).emitted.at(-1);
 });
 
 // The pill bar (ui.minimalPill, UI/GuideFramePill.lua): the window bare, each goal and While you're here row
-// on a pill, the gear inside the first goal's pill before its tick box; off, the slim bar as it was; with no
-// step on screen, the window's ground again.
-test('the pill bar puts each goal on a pill over a bare window, the gear before the tick box', () => {
+// on a pill, the menu button (Polestar's star, as on the slim bar) at the first goal's right edge, its tick box
+// before it; off, the slim bar as it was; with no step on screen, the window's ground again.
+test('the pill bar puts each goal on a pill over a bare window, the star at its right edge', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 local function pills()
 	GF.Layout()
 	stub.advance(1)
 	local r = GF.rows[1]
 	local p = rawget(r, "psPill")
-	local _, rel = GF.mini.Menu:GetPoint(1)
+	local _, rel, _, menuX = GF.mini.Menu:GetPoint(1)
 	local hereRows, herePills = 0, 0
 	for _, h in ipairs(P.here.Rows) do
 		if h:IsShown() then
@@ -195,10 +195,11 @@ local function pills()
 		end
 	end
 	local m = GF.Metrics()
-	local gearLeft = F:GetWidth() - (m.pad - 3 + m.checkIn) - m.check - 4 - 24
+	local checkLeft = F:GetWidth() + select(4, r.Check:GetPoint(1)) - m.check
 	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, lit = p and p.lit or false,
-		gearByTick = rel == r.Check, fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
-		textW = px(r.Text:GetWidth()), clear = px(gearLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
+		menuAtEdge = rel == r and menuX == -(m.pad - 3), tickLeft = px(checkLeft + m.check + 4) <= px(F:GetWidth() - (m.pad - 3) - 24 - 4 - 1),
+		fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
+		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
 		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false,
 		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
 end
@@ -216,16 +217,16 @@ Polestar.Set("ui.minimalPill", false)
 res.back = pills()
 emit(res)`) }).emitted.at(-1);
 	const { slim, pill, back } = out;
-	assert.deepEqual([slim.bare, slim.pill, slim.gearByTick], [false, false, false], 'the slim bar: a ground, no pills');
+	assert.deepEqual([slim.bare, slim.pill, slim.menuAtEdge], [false, false, false], 'the slim bar: a ground, no pills');
 	assert.deepEqual([pill.bare, pill.pill, pill.lit], [true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
-	assert.deepEqual([pill.gearByTick, pill.fullW], [true, true], 'the menu button before the tick box, the goal full width');
-	assert.deepEqual([slim.icon, pill.icon], ['gear', 'emblem'], "the pill bar's menu button is Polestar's star");
+	assert.deepEqual([pill.menuAtEdge, pill.tickLeft, pill.fullW], [true, true, true], 'the menu button at the edge, the tick box left of its hairline, the goal full width');
+	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['TOPLEFT/TOPRIGHT', 'LEFT/RIGHT', 'TOPLEFT/TOPRIGHT'], "the glyph and the tick box on the pill's middle, on the first line again when it goes");
-	assert.ok(pill.clear >= 0, `the goal's text stops short of the gear's hairline (${pill.clear} px)`);
+	assert.ok(pill.clear >= 0, `the goal's text stops short of the tick box (${pill.clear} px)`);
 	assert.ok(pill.hereRows >= 1 && pill.herePills === pill.hereRows, `every While you are here row on a pill (${pill.herePills}/${pill.hereRows}, slim ${slim.hereRows})`);
 	assert.deepEqual([pill.panel, pill.ring], [0, true], 'no panel behind them; a ring by their heading');
 	assert.equal(out.noguide, false, 'with no step on screen the window has its ground');
-	assert.deepEqual([back.bare, back.pill, back.ring, back.icon], [false, false, false, 'gear'], 'off again: the slim bar as it was');
+	assert.deepEqual([back.bare, back.pill, back.ring, back.icon], [false, false, false, 'emblem'], 'off again: the slim bar as it was');
 	assert.equal(back.textW, slim.textW);
 });
 
