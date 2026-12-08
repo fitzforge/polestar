@@ -11,6 +11,7 @@
 	<Script file="GuideFrameTabStyles.lua"/>
 	<Script file="GuideFrameBanner.lua"/>
 	<Script file="GuideFrameHere.lua"/>
+	<Script file="GuideFramePill.lua"/>
 	<Script file="GuideFrameRegions.lua"/>
 	<Script file="GuideFrameKindCraft.lua"/>
 	<Script file="GuideFrameLayout.lua"/>

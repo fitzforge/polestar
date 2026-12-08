@@ -135,6 +135,58 @@ emit({ mini = mini, big = big })`) }).emitted.at(-1);
 	assert.equal(out.mini.under, 0, 'no room under the last row in super compact');
 });
 
+// The pill bar (ui.minimalPill, UI/GuideFramePill.lua): the window bare, each goal and While you're here row
+// on a pill, the gear inside the first goal's pill before its tick box; off, the slim bar as it was; with no
+// step on screen, the window's ground again.
+test('the pill bar puts each goal on a pill over a bare window, the gear before the tick box', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local function pills()
+	GF.Layout()
+	stub.advance(1)
+	local r = GF.rows[1]
+	local p = rawget(r, "psPill")
+	local _, rel = GF.mini.Menu:GetPoint(1)
+	local hereRows, herePills = 0, 0
+	for _, h in ipairs(P.here.Rows) do
+		if h:IsShown() then
+			hereRows = hereRows + 1
+			local hp = rawget(h, "psPill")
+			if hp and hp.rim.top:IsShown() then herePills = herePills + 1 end
+		end
+	end
+	local m = GF.Metrics()
+	local gearLeft = F:GetWidth() - (m.pad - 3 + m.checkIn) - m.check - 4 - 24
+	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, lit = p and p.lit or false,
+		gearByTick = rel == r.Check, fold = GF.mini.Fold:IsShown(), fullW = px(P.card:GetWidth()) == px(F:GetWidth()),
+		textW = px(r.Text:GetWidth()), clear = px(gearLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
+		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false }
+end
+Polestar.Set("ui.hereFolded", false)
+Polestar.Set("ui.minimal", true)
+local res = { slim = pills() }
+Polestar.Set("ui.minimalPill", true)
+res.pill = pills()
+Polestar.Engine.SetGuide(nil)
+stub.advance(0.6)
+GF.Layout()
+res.noguide = F.psBare or false
+Polestar.Engine.SetGuide("test/here")
+stub.advance(0.6)
+Polestar.Set("ui.minimalPill", false)
+res.back = pills()
+emit(res)`) }).emitted.at(-1);
+	const { slim, pill, back } = out;
+	assert.deepEqual([slim.bare, slim.pill, slim.fold, slim.gearByTick], [false, false, true, false], 'the slim bar: a ground, no pills, the fold');
+	assert.deepEqual([pill.bare, pill.pill, pill.lit], [true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
+	assert.deepEqual([pill.gearByTick, pill.fold, pill.fullW], [true, false, true], 'the gear before the tick box, no fold, the goals full width');
+	assert.ok(pill.clear >= 0, `the goal's text stops short of the gear's hairline (${pill.clear} px)`);
+	assert.ok(pill.hereRows >= 1 && pill.herePills === pill.hereRows, `every While you are here row on a pill (${pill.herePills}/${pill.hereRows}, slim ${slim.hereRows})`);
+	assert.deepEqual([pill.panel, pill.ring], [0, true], 'no panel behind them; a ring by their heading');
+	assert.equal(out.noguide, false, 'with no step on screen the window has its ground');
+	assert.deepEqual([back.bare, back.pill, back.fold, back.ring], [false, false, true, false], 'off again: the slim bar as it was');
+	assert.equal(back.textW, slim.textW);
+});
+
 // Two people in one step: the full window reads the second on a "Then:" line;
 // super compact shows the first person's goal alone.
 test('super compact shows only the goals in front of you, no Then lines', () => {

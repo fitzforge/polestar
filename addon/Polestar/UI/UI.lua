@@ -25,6 +25,7 @@ ns.RegisterDefaults("ui", {
 	compactParty = false, -- compact mode: the party line always shows (off: only while the group holds the step)
 	minimal = false, -- super compact: the step's goals and a gear in one slim bar, no tabs, navigator or progress bar
 	hereFolded = false, -- super compact: While you're here folded to its heading and a count
+	minimalPill = false, -- super compact: each goal on a rounded pill over the world, no window ground (UI/GuideFramePill.lua)
 	style = "standard", -- "standard" | "transparent"
 	backing = "soft", -- transparent: "soft" (a light shade behind each line) | "dark" (a dark backing) | "none" (GuideFrame GF.SHADE, GF.VEIL)
 	barShown = false, -- transparent: the tabs and the step bar stay shown instead of only under the cursor

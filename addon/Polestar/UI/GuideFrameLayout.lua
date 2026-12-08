@@ -153,8 +153,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The guide kind's regions (UI/GuideFrameRegions.lua) where the header sits.
 		y = GF.LayoutRegions(width, y)
+		-- The pill bar (UI/GuideFramePill.lua): a step with no goals shows its header, on a pill with the gear.
+		local pill = GF.PillOn()
 		if person:IsShown() then
-			local nameW = cw - ICON - 10
+			local nameW = cw - ICON - 10 - (pill and (4 + 24 + 4 + 1 + 6) or 0)
 			person.Name:SetWidth(nameW)
 			person.Where:SetWidth(nameW)
 			person.Why:SetWidth(nameW)
@@ -182,12 +184,16 @@ ns.UI.GuideFrame.Part(function(GF)
 			person:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
 			y = y + h
 		end
+		GF.Pill(person, pill and person:IsShown(), false)
 		-- The goals area: its rows and lines, each under the one before.
 		goals:ClearAllPoints()
 		goals:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
 		goals:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
 		goals.Child:SetWidth(width)
 		local prev = goals.Child
+		-- The pill bar (UI/GuideFramePill.lua): each goal on its pill, PILL_GAP apart, its glyph a size up; the
+		-- first goal keeps room by its tick box for the gear and its hairline (placeMini).
+		local gearAt
 		for i = 1, area.n do
 			local f = area.items[i]
 			local h
@@ -197,16 +203,34 @@ ns.UI.GuideFrame.Part(function(GF)
 				inset, h = twoLines(f.Text, CARD.lineH)
 				f.Text:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -inset)
 			else
+				f.psMiniRoom = pill and not gearAt and (4 + 24 + 4 + 1 + 6) or nil
+				if f.psMiniRoom then gearAt = f end
+				if pill then
+					f.Icon:SetSize(ICON + 4, ICON + 4)
+					f.psPillIcon = true
+				elseif f.psPillIcon then
+					f.Icon:SetSize(ICON, ICON)
+					f.psPillIcon = nil
+				end
 				h = measureRow(f, width)
 			end
-			area.h[i] = h
+			local gap = (pill and i > 1) and GF.PILL_GAP or 0
+			area.h[i] = h + gap
 			f:SetHeight(max(0.01, h * (f.psK or 1)))
 			f:ClearAllPoints()
 			local edge = prev == goals.Child and "TOP" or "BOTTOM"
-			f:SetPoint("TOPLEFT", prev, edge .. "LEFT", 0, 0)
-			f:SetPoint("TOPRIGHT", prev, edge .. "RIGHT", 0, 0)
+			f:SetPoint("TOPLEFT", prev, edge .. "LEFT", 0, -gap)
+			f:SetPoint("TOPRIGHT", prev, edge .. "RIGHT", 0, -gap)
+			local goal = f.psGoal
+			GF.Pill(f, pill, f.psCurrent and goal and goal.status ~= "done")
+			local hover = rawget(f, "Hover")
+			if hover and (pill or f.psPillHover) then
+				hover:SetAlpha(pill and 0 or 1)
+				f.psPillHover = pill or nil
+			end
 			prev = f
 		end
+		GF.pillGear = gearAt
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
 			-- A profession guide's tip is always open (UI/GuideFrame.lua).
@@ -686,13 +710,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- their own over the body (gearRow), clear of a banner's × and the list. miniRoom: their room off the card's
 	-- width (0, and hidden, out of the mode); placeMini places them once the card stands.
 	local MINI_BTN = 24
-	local function miniFold() return GF.here:IsShown() and GF.State() == "steps" end
+	local function miniFold() return GF.here:IsShown() and GF.State() == "steps" and not GF.PillOn() end
 	local function miniRoom(on)
 		local m = GF.mini
 		if not on then
 			m:Hide()
 			return 0
 		end
+		-- The pill bar keeps the gear inside the first goal's pill (layoutCard's psMiniRoom).
+		if GF.PillOn() and GF.State() == "steps" then return 0 end
 		return 1 + 4 + MINI_BTN + (miniFold() and MINI_BTN or 0) + 6
 	end
 	local function placeMini()
@@ -706,7 +732,27 @@ ns.UI.GuideFrame.Part(function(GF)
 		m.Menu:ClearAllPoints()
 		m.Fold:ClearAllPoints()
 		local onGoals = card:IsShown() and area.n > 0
-		if onGoals then
+		local pillRow = onGoals and GF.PillOn() and GF.pillGear
+		if pillRow then
+			-- The pill bar: the gear left of the first goal's tick box, a short hairline before it.
+			local check = pillRow.Check
+			if check:IsShown() then
+				m.Menu:SetPoint("RIGHT", check, "LEFT", -4, 0)
+			else
+				m.Menu:SetPoint("RIGHT", pillRow, "TOPRIGHT", -(PAD - 3), -GF.GlyphY())
+			end
+			m.Rule:SetPoint("RIGHT", m.Menu, "LEFT", -4, 0)
+			m.Rule:SetHeight(16)
+		elseif card:IsShown() and GF.PillOn() then
+			-- The pill bar with no goal rows: the gear in the step header's pill, by its glyph; else at the card's
+			-- top right, inside it.
+			if person:IsShown() then
+				local _, _, _, _, iconY = person.Icon:GetPoint(1)
+				m.Menu:SetPoint("RIGHT", person, "TOPRIGHT", -(PAD - 3), (iconY or 0) - person.Icon:GetHeight() / 2)
+			else
+				m.Menu:SetPoint("TOPRIGHT", card, "TOPRIGHT", -(PAD - 3), 0)
+			end
+		elseif onGoals then
 			local h1 = max(MINI_BTN, floor((area.h[1] or MINI_BTN) + 0.5))
 			m.Rule:SetPoint("TOPLEFT", goals, "TOPRIGHT", 0, -4)
 			m.Rule:SetHeight(h1 - 8)
@@ -725,6 +771,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.Layout()
 		local state = GF.State()
 		if not F then return end
+		-- The pill bar stands on the world only on a step (GF.PillBare): the window's ground comes back or goes.
+		if (F.psBare or false) ~= (GF.Transparent() or GF.PillBare()) then return GF.ApplyStyle() end
 		local width = F:GetWidth()
 		local isCompact = compact()
 		-- Super compact: no navigator (its height 0, the bars' sum without it), the controls right of the card.
@@ -815,6 +863,19 @@ ns.UI.GuideFrame.Part(function(GF)
 			banner:Hide()
 			banner.Jump.psDefault = nil
 		end
+		-- The pill bar: the banner on a pill of its own over the goals', its tint and rule gone (ApplyStyle brings
+		-- the rule back after).
+		local pillBare = GF.PillBare()
+		if pillBare then
+			banner.Fill:Hide()
+			banner.Rule:Hide()
+			banner.psPillHid = true
+		elseif banner.psPillHid then
+			banner.psPillHid = nil
+			banner.Fill:Show()
+		end
+		GF.Pill(banner, pillBare and banner:IsShown(), false)
+		if pillBare and banner:IsShown() then y = y + GF.PILL_GAP end
 		fit.n = 0
 		local content = 0
 		-- The step browser (UI/StepList.lua) in place of the card and what

@@ -351,7 +351,7 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.minimal"] = window, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
@@ -548,6 +548,10 @@ local SPECS = {
 		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
 			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."],
 			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
+		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.minimal") end,
+			help = L["In super compact each goal stands on a rounded pill of its own over the world, with no window behind it."],
+			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
 	} },
 	{ page = PAGE, tab = L["Window"], section = L["Behaviour"], controls = {
 		{ kind = "dropdown", key = "ui.combat", label = L["In combat"], help = L["What the window does while you fight."],

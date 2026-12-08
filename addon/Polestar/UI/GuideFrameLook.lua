@@ -200,7 +200,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.ApplyStyle()
 		if not F then return end
 		local clear = transparent()
-		F.psBare = clear
+		-- Bare: the transparent style, and the pill bar while it stands on the world (GF.PillBare).
+		F.psBare = clear or GF.PillBare()
 		-- This window's own ground and border (guideWindow.border).
 		F.psNoBorder = not GF.On("border") or nil
 		GF.ApplyGround()

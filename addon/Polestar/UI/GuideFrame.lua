@@ -495,7 +495,8 @@ GF.Part(function(GF)
 	-- house look (or under a layout's guideShows "markWash"), made on the first
 	-- mark there (not at login), over the bar's height to the row's right edge.
 	function GF.ShowMark(r, on)
-		on = on and true or false
+		-- The pill bar marks the live goal with its pill's rim (UI/GuideFramePill.lua).
+		on = on and not (GF.PillOn and GF.PillOn()) and true or false
 		local mark = r.Mark
 		mark:SetShown(on)
 		local lit = mark.psLit
@@ -1380,6 +1381,8 @@ GF.Part(function(GF)
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
+		-- The pill bar's gear and its hairline, between the text and the tick box (GuideFrameLayout's placeMini).
+		if r.psMiniRoom then right = right + r.psMiniRoom end
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
 		-- before Skip and Share, so they sit left of it, not on it.
 		if r.psRightMin and r.psRightMin > right and (r.Skip:IsShown() or r.Share:IsShown()) then right = r.psRightMin end

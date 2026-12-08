@@ -33,12 +33,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
 		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
+		-- The pill bar: no panel; the heading is a dim line and each row a pill (GF.LayoutHere).
+		local pill = GF.PillOn and GF.PillOn()
+		if pill then raised, clear = false, true end
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
 			t:SetVertexColor(r, g, b, Theme.House("clearShade"))
 		elseif clear then
 			local r, g, b = Theme.Accent()
-			t:SetVertexColor(r, g, b, GF.HERE_CLEAR)
+			t:SetVertexColor(r, g, b, pill and 0 or GF.HERE_CLEAR)
 		elseif raised then
 			local r, g, b = Theme.Color("panelAlt")
 			t:SetVertexColor(r, g, b, raised)
@@ -58,7 +61,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif edge then
 			for _, e in ipairs(edge.psBorder or {}) do e:Hide() end
 		end
-		here.Edge:SetShown(not raised)
+		here.Edge:SetShown(not raised and not pill)
 		for _, r in ipairs(here.Rows) do Theme.Font(r.Text, raised and "body" or "goal") end
 	end
 	-- Super compact folds the panel to its heading and a count (ui.hereFolded: the heading or the fold button
@@ -68,8 +71,22 @@ ns.UI.GuideFrame.Part(function(GF)
 		local here = GF.here
 		local hb = here.Body
 		local top = 3 + 6
+		-- The pill bar (UI/GuideFramePill.lua): a dim heading by a ring where the glyphs stand, no panel, each row
+		-- on a pill of its own, PILL_GAP apart.
+		local pill = GF.PillOn()
+		if here.psPillOn ~= pill then
+			here.psPillOn = pill
+			GF.PaintHerePanel(here.Panel)
+			W.Color(here.Label, pill and "textMuted" or "accent")
+			if pill and not here.psRing then
+				here.psRing = W.Tex(hb, "ARTWORK", "ring", "textMuted")
+				here.psRing:SetSize(ICON - 3, ICON - 3)
+				here.psRing:SetPoint("CENTER", here.Label, "LEFT", -(TEXT_X - PAD - ICON / 2), 0)
+			end
+			if here.psRing then here.psRing:SetShown(pill) end
+		end
 		here.Label:ClearAllPoints()
-		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", PAD, -top)
+		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", pill and TEXT_X or PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
 		here.Head:SetShown(GF.Minimal())
 		here.Head:SetHeight(y)
@@ -102,7 +119,12 @@ ns.UI.GuideFrame.Part(function(GF)
 				r:ClearAllPoints()
 				r:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, -y)
 				r:SetSize(width, h)
-				y = y + h
+				GF.Pill(r, pill, false)
+				if pill or r.psPillHover then
+					r.psHover:SetAlpha(pill and 0 or 1)
+					r.psPillHover = pill or nil
+				end
+				y = y + h + (pill and GF.PILL_GAP or 0)
 			end
 		end
 		local h = max(GF.HERE_H, y + 3 + 3)
@@ -295,7 +317,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r = CreateFrame("Button", nil, here.Body)
 		r.psAt = i
 		r:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
-		W.Hover(r)
+		r.psHover = W.Hover(r)
 		r.Icon = r:CreateTexture(nil, "ARTWORK")
 		r.Icon:SetSize(ICON, ICON)
 		W.Color(r.Icon, "textDim")
