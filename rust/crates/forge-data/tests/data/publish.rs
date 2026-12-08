@@ -490,9 +490,7 @@ fn a_corrected_reputation_reward_replaces_the_sniffed_one() {
 		.unwrap();
 		o.corrections = corrections;
 	});
-	let rep = |q: i64| -> Vec<i64> {
-		rows(&out, "quest_reward").iter().filter(|r| r["quest"] == q && r["kind"] == "rep" && r["id"] == 909).map(|r| r["count"].as_i64().unwrap()).collect()
-	};
+	let rep = |q: i64| -> Vec<i64> { rows(&out, "quest_reward").iter().filter(|r| r["quest"] == q && r["kind"] == "rep" && r["id"] == 909).map(|r| r["count"].as_i64().unwrap()).collect() };
 	assert_eq!(rep(2), [100], "the corrected row wins over the sniffed 250");
 	assert_eq!(rep(5), [250], "an uncorrected quest keeps the sniffed row");
 	assert_eq!(rep(1), [250], "a correction without an independent check changes nothing");
