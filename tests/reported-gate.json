@@ -1,6 +1,199 @@
 {
 	"about": "The reported-problems gate (npm run test:reported, tools/reported-gate.js): every player-reported problem that was fixed (closed, or labelled fix-merged, with the confirmed label) and the tests that fail if it comes back. The gate runs these tests with the whole of tests/guides-reported.test.js, the judge's player-report seeds (forge judge seed-tests) and the danger-at-the-spot gate (#1575). A fix for a report adds its issue here with the test that pins it; a report with nothing left to check says why (uncheckable). tests/reported-gate.test.js checks that every test named here exists. seedDrift: the judge's seeds that still assert an earlier form of a guides-reported case that has changed since and passes; the gate lists them and fails only on other seeds, until each is brought up to its case.",
 	"issues": {
+		"2904": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/settings-effects.rs", "test": "polestar_sounds_off_silences_every_sound" },
+			{ "node": "tests/ui-settings-changed.test.js", "test": "Reset this page leaves the settings homed on other pages alone" }
+		] },
+		"2206": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/party-sync.rs", "test": "sync_with_the_gamepad_interface_asks_in_polestar_s_own_dialog_which_waits_to_be_taken" },
+			{ "node": "tests/party-sync-steps.test.js", "test": "with the gamepad interface a request is Polestar's dialog: it waits to be taken, B declines, Accept syncs" }
+		] },
+		"4480": { "tests": [
+			{ "node": "tests/group-finder.test.js", "test": "Find a group sends your quests on the hidden channel, only on the click" },
+			{ "node": "tests/group-finder.test.js", "test": "a player searching for your quest is listed; answered only with \"Let others find me\" on" }
+		] },
+		"4868": { "tests": [
+			{ "node": "tests/data-corrections.test.js", "test": "Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)" }
+		] },
+		"5075": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_plan_lists_visit_spells_next_visits_warning_and_riding_savings" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_panel_opens_beside_class_trainer_and_closes_with_it" }
+		] },
+		"5076": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-upgrades.rs", "test": "route_upgrades_lists_upcoming_quest_rewards_that_beat_equipped_gear_with_step_5076" }
+		] },
+		"5077": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-quest-room.rs", "test": "tidy_list_explains_each_quest_and_abandons_only_what_the_player_ticks_5077" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-quest-room.rs", "test": "tidy_list_never_offers_a_quest_used_by_a_later_step_5077" }
+		] },
+		"5158": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-prompts.rs", "test": "travel_button_says_hearth_a_teleport_s_name_or_use_the_item_with_its_key_or_gamepad_button" }
+		] },
+		"5264": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "every Kernda hand-in of a Timbermaw totem shows only from Neutral with the Timbermaw (#5435)" },
+			{ "node": "tests/guides-reported.test.js", "test": "forever/reputation/timbermaw-hold.guide: no level 58 hold before Neutral (#5435)" }
+		] },
+		"5273": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-prompts.rs", "test": "travel_button_says_hearth_a_teleport_s_name_or_use_the_item_with_its_key_or_gamepad_button" }
+		] },
+		"5361": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/packs-visibility.rs", "test": "multi_pack_suggestions_put_each_pack_s_top_guide_first_polestar_winning_ties_5361" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/packs-visibility.rs", "test": "suggest_from_migration_turns_a_saved_string_into_a_list_5361" }
+		] },
+		"5381": { "tests": [
+			{ "node": "tests/nearby-battlemasters.test.js", "test": "Codex battlemasters feed faction-safe Nearby services, aliases, and menu order" }
+		] },
+		"5539": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "learn_rest_rank_reads_whole_ranks_and_refuses_short_logouts_lumps_and_the_cap" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "project_rested_well_rested_ranks_raise_the_rate_and_the_cap" }
+		] },
+		"2414": { "tests": [
+			{ "node": "tests/data-corrections.test.js", "test": "Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)" }
+		] },
+		"4001": { "tests": [
+			{ "node": "tests/data-corrections.test.js", "test": "Duke Hydraxis's chain and Attunement to the Core (7848 and the Classic 7487) leave the data while the Molten Core is closed (#3171, #3392, #3522, #4979)" }
+		] },
+		"4562": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#4040: profession guides never send a shopping step to a vendor who does not sell the item on Forever" }
+		] },
+		"4709": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "forever/horde/50-60/05-eastern-plaguelands.guide: Corin's Crossing's spirit kills wait for Defenders of Darrowshire, and the town counts as reached at its edge (#4644, #4645)" }
+		] },
+		"4742": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "forever/alliance/03-darkshore-return.guide: The Master's Glaive's complete leads into the crater, not to the pelts (#4095)" }
+		] },
+		"5037": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "${guide}: a player holding ${quest} is led to its hand-in, not passed by (OOX robots)" }
+		] },
+		"4847": { "tests": [
+			{ "node": "tests/profession-gathering.test.js", "test": "Hinterlands skinning points include wolves and snapjaws and exclude owlbeasts (#4504)" }
+		] },
+		"4243": { "tests": [
+			{ "node": "tests/route.test.js", "test": "vendor items: buy at the nearest vendor, planned at the friendly one nearest the quest giver" }
+		] },
+		"3874": { "tests": [
+			{ "node": "tests/codex-lookup.test.js", "test": "Lookup modifier reserves Ctrl+Alt for lookup instead of item marking" }
+		] },
+		"4123": { "tests": [
+			{ "node": "tests/quest-bag-marks.test.js", "test": "the item-to-quests index is built a slice of quests a frame and the bags repaint once it is in" }
+		] },
+		"4758": { "tests": [
+			{ "node": "tests/ui-hub-rail.test.js", "test": "every skin lists every registered section on the hub rail" }
+		] },
+		"4864": { "tests": [
+			{ "node": "tests/kind-dungeon.test.js", "test": "entering a dungeon with a boss without an encounter id registers no event the game forbids" }
+		] },
+		"4882": { "tests": [
+			{ "node": "tests/qol-target-fallback.test.js", "test": "with \"Ping what they target\" on, the left click and the step key ping too, never as a raid member without lead or assist; the right click always pings" }
+		] },
+		"5025": { "tests": [
+			{ "node": "tests/dungeons-pickups.test.js", "test": "the chosen dungeons are one route: their givers in the cheapest order, not one dungeon after the other" }
+		] },
+		"4128": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-guide-end.rs", "test": "the_last_hand_in_done_before_the_rest_ends_the_guide_and_the_steps_left_stay_open" }
+		] },
+		"4284": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-smart.rs", "test": "a_miscellaneous_item_collection_guide_does_not_show_the_outleveled_notice_4284" }
+		] },
+		"4385": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-alt-start.rs", "test": "a_skyborne_druid_in_the_night_elf_start_skips_the_body_and_heart_steps_travel_and_item_use_with_them" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quest-races.rs", "test": "a_skyborne_druid_following_the_night_elf_or_tauren_start_is_shown_no_body_and_heart" }
+		] },
+		"4685": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-sell-repair.rs", "test": "a_rare_spawn_both_sides_deal_with_who_wanders_is_never_the_place_to_sell_4388" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-sell-repair.rs", "test": "with_the_local_codex_pexmit_is_never_a_vendor_place_at_the_mount_hyjal_spot_he_was_offered_4388" }
+		] },
+		"4723": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup.rs", "test": "crafting_uses_exact_recipe_teachers_or_no_recipe_waypoint_4214" }
+		] },
+		"4762": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-travel-steps.rs", "test": "a_walk_to_a_boat_leads_to_its_far_end_and_reads_the_planners_way_3922" }
+		] },
+		"4874": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "changed_steps_after_the_last_kept_one_that_no_release_lists_never_pass_mining_0431" }
+		] },
+		"5106": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup-guides.rs", "test": "held_ankh_lookup_waits_for_a_purchase_at_keldric_boucher" }
+		] },
+		"5532": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup.rs", "test": "a_direct_quest_s_lookup_step_gathers_its_item_then_hands_it_in_with_no_accept_4581" }
+		] },
+		"4678": { "tests": [
+			{ "cargo": "forge-data", "target": "data", "file": "rust/crates/forge-data/tests/data/questdb.rs", "test": "a_prerequisite_no_one_starts_stays_in_the_pack_s_pre_4492" }
+		] },
+		"2086": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "spec_automatic_reads_the_active_spec_group_s_talents_a_mage_with_25_arcane_and_2_frost_is_arcane" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "spec_automatic_reads_the_talents_again_when_they_load_after_login" }
+		] },
+		"3126": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol.rs", "test": "replace_enchant_answers_the_game_s_question_on_your_own_gear_off_by_default_never_in_a_trade_or_with_shift" }
+		] },
+		"4301": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-forever.rs", "test": "spell_penetration_is_read_one_for_one_weighed_by_no_spec_and_counts_once_the_player_weighs_it" }
+		] },
+		"4403": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/hide-with-guide.rs", "test": "with_hide_the_buttons_with_the_guide_off_the_buttons_stay_while_the_guide_is_hidden_but_not_while_polestar_is" }
+		] },
+		"4555": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/locale-format.rs", "test": "amounts_draw_the_coin_icons_unless_the_games_colorblind_mode_is_on" }
+		] },
+		"5269": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-bags.rs", "test": "no_arrow_on_gear_a_quest_in_the_log_hands_over_back_when_the_quest_leaves_the_log_issue_5269" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "tooltip_line_none_on_gear_a_quest_in_the_log_hands_over_back_when_the_quest_leaves_the_log_issue_5269" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-items.rs", "test": "wear_leaves_alone_gear_a_quest_in_the_log_hands_over_issue_5269" }
+		] },
+		"4026": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/recorder-finds.rs", "test": "a_solo_kill_that_gave_xp_or_opened_its_loot_window_is_never_marked_as_someone_else_s_4026" }
+		] },
+		"5079": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/diagnostics.rs", "test": "a_session_records_frames_each_hitch_with_its_shares_and_events_and_the_addons_memory" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/diagnostics.rs", "test": "the_report_names_the_cause_of_every_frame_over_50_ms" }
+		] },
+		"4122": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/theme.rs", "test": "a_font_repaint_walks_the_scoped_windows_once_however_many_strings_live_outside_them" }
+		] },
+		"2953": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "refreshing_the_rested_roster_does_not_read_the_player_again_for_each_saved_alt" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-bagglow.rs", "test": "inactive_highlights_skip_guide_reads_and_resume_on_the_current_item" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-router.rs", "test": "a_walked_trail_reads_decoded_clusters_only_and_decodes_nothing_itself_3451" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-router.rs", "test": "a_walked_trail_set_again_snaps_only_its_new_places_and_joins_as_a_fresh_one_3451" }
+		] },
+		"2029": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine.rs", "test": "a_hearth_step_while_the_hearthstone_waits_and_astral_recall_is_ready_names_the_spell_and_walks_nowhere" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-flights.rs", "test": "a_flight_to_a_landing_the_character_may_have_stays_a_flight_and_ends_on_landing_1795" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-crossings.rs", "test": "the_near_walk_over_a_closed_zone_border_goes_only_within_its_reach_and_never_without_a_walking_engine_1543" }
+		] },
+		"2856": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildings_never_gets_worse_4953" }
+		] },
+		"3560": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildings_never_gets_worse_4953" }
+		] },
+		"4120": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-spf.rs", "test": "a_search_or_batch_past_its_whole_budget_gives_up_a_batch_keeping_what_it_priced" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-spf.rs", "test": "a_walk_past_its_budget_points_straight_and_is_not_asked_again_for_a_minute" }
+		] },
+		"4382": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/travel-build.rs", "test": "from_dalaran_a_high_order_skyborne_bound_for_stormwind_takes_the_skyborne_portal_nobody_else_is_sent_through_it" }
+		] },
+		"4782": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/travel.rs", "test": "an_unseen_continent_flies_only_to_a_flight_master_where_the_character_has_been" }
+		] },
+		"1877": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/guides-memory.rs", "test": "a_community_pack_loading_on_demand_brings_the_player_s_faction_and_reads_steps_when_asked" },
+			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/pack_memory.rs", "test": "a_community_pack_that_asks_loads_on_demand_faction_parts_and_steps_read_when_opened" }
+		] },
+		"2532": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/guides-memory.rs", "test": "a_side_shelf_guide_s_steps_load_when_it_is_opened_and_go_when_its_tab_closes" },
+			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/pack_memory.rs", "test": "our_pack_s_side_shelf_guides_ship_their_steps_as_source_read_when_opened" }
+		] },
+		"2603": { "tests": [
+			{ "cargo": "forge", "target": "guide_legacy_steps", "file": "rust/crates/forge/tests/guide_legacy_steps.rs", "test": "an_earlier_release_s_steps_are_keyed_as_its_shipped_guides_have_them" }
+		] },
+		"4068": { "tests": [
+			{ "cargo": "forge-addontest", "target": "lib", "file": "rust/crates/forge-addontest/src/run.rs", "test": "the_root_is_the_checkout_the_tests_run_in_not_the_one_they_were_built_in" }
+		] },
 		"5276": { "tests": [
 			{ "node": "tests/quest-guides.test.js", "test": "quest tooltip wraps long guide names and puts their roles underneath (#5276)" },
 			{ "node": "tests/qol-kept-line.test.js", "test": "item tooltip wraps a long guide title and step (#5276)" }
