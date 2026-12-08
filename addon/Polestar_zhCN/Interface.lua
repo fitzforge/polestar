@@ -2889,7 +2889,6 @@ L["Skipped"] = "已跳过"
 L["Finished, %d skipped"] = "已结束，跳过 %d 个任务"
 L["All %d done"] = "%d 个任务已全部完成"
 L["Click to open its page."] = "点击打开任务详情。"
-L["Then any of: %s"] = "后续可接：%s"
 L["Not seen on Forever yet"] = "尚未在 Forever 中见到"
 
 -- UI/Dungeons.lua
@@ -7171,3 +7170,4 @@ L["Change it later with %s"] = "以后可用 %s 更改"
 -- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任务给的经验与路程和剩余工作相比；已经开始的任务、地点或怪物相同的任务、以及顺路交还的任务排得更前。最近的优先：最快能到达的任务，然后是它附近的任务。每分钟经验最多的优先：任务给的经验与路程和所需工作相比。"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = "指南提示使用炉石时，会在任务物品和目标按钮旁显示炉石按钮。下一段路线需要使用炉石或职业传送时，可用这个按钮或箭头上的图标施放。支持绑定快捷键。箭头上的旅行按钮单独设置。"
 -- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "下一段路线需要使用炉石、传送法术或物品时，箭头会显示对应图标。点击图标使用，右键点击箭头跳过这一段。动作按钮中的炉石单独设置。"
+-- L["Then any of: %s"] = "后续可接：%s"
