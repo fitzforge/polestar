@@ -585,6 +585,11 @@ local function questChain(questId, player, avoid)
 end
 
 function Lookup.AcceptPre(goal, q)
+	-- What to know about taking it (the Codex's howAccept, our public words: Rabine Saturna offers A Reliquary
+	-- of Purity only after a visit inside Dire Maul, #4898): on the accept, not the step's note, which goes
+	-- with the objectives and may be a later step.
+	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and q.howAccept or nil
+	if how then goal.note = goal.note and (how .. " " .. goal.note) or how end
 	local all, any = q and q.pre or nil, q and q.preAny or nil
 	local titles
 	local function title(id)
