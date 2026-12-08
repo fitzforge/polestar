@@ -816,9 +816,20 @@
 					"item": 258296,
 					"fact": "The Vial of Earth Song Water is inside Maraudon, the five-player dungeon in Desolace: this quest needs a Maraudon run.",
 					"confidence": "high"
+				},
+				{
+					"n": 2,
+					"action": "use-item",
+					"target": {
+						"type": "npc",
+						"id": 254674
+					},
+					"item": 258296,
+					"fact": "Then use the Vial of Earth Song Water on Woodwyrd: the quest log's \"Woodwyrd extinguished\" ticks on that use, not on a kill.",
+					"confidence": "high"
 				}
 			],
-			"note": "Rot and Regret (93404): its vial (258296) comes only from an object (612179) that no outdoor spawn data places, and the quest's own text says \"Venture to Maraudon and recover a Vial of Earth Song Water\"; players' in-game recordings to 2026-11-20: 46 people looted it. Emil's report (#3243): the Razorfen Downs pick-up chain sent him through it with no word of the dungeon."
+			"note": "Rot and Regret (93404): its vial (258296) comes only from an object (612179) that no outdoor spawn data places, and the quest's own text says \"Venture to Maraudon and recover a Vial of Earth Song Water\"; players' in-game recordings to 2026-11-20: 46 people looted it. Emil's report (#3243): the Razorfen Downs pick-up chain sent him through it with no word of the dungeon. Step 2: the \"Woodwyrd extinguished\" line ticks when the vial is used on Woodwyrd (254674), as the maintainer confirmed from players' recordings on imp's report (#4377), where Maraudon's hand-in guide showed the line with no item to use."
 		},
 		"3801": {
 			"steps": [
@@ -1345,6 +1356,24 @@
 				}
 			],
 			"note": "The Lich, Ras Frostwhisper (5466): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+		},
+		"99258": {
+			"kinds": [
+				{ "kind": "summon-by-item", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "summon-by-item", "item": 286648, "npc": 276401, "npcName": "Nascent Pylon Protector" }
+			],
+			"steps": [
+				{
+					"n": 1,
+					"action": "use-item",
+					"item": 286648,
+					"fact": "Throw the Depleted Crystal Heart into an Unstable Mana Rift: the Nascent Pylon Protector that comes out of it is the one to kill. There is nothing to patrol for.",
+					"confidence": "high"
+				}
+			],
+			"note": "Mana Mania (99258): the quest's own text (its objective line in the client's quest tables) is 'Throw the Depleted Crystal Heart into an Unstable Mana Rift', and the quest hands over the Depleted Crystal Heart (286648) as its source item; the one kill objective is the Nascent Pylon Protector (276401), which the heart calls out of the rift. Lookup's quest page said only 'Kill Nascent Pylon Protector', so a player walked the zone's Protector spawns looking for it (#4833, DANZR); the kind and params make the line a use of the heart first, then the kill, as the Shen'dralas guide's own step already does (its recordings comment, #4138)."
 		},
 		"5163": {
 			"kinds": [
