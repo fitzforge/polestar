@@ -1388,7 +1388,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_prerequisite_step_says_which_dungeon_quest_it_is_needed_for_and_an_elite_s_drop_says_group_advised" }
 		] },
 		"1660": { "tests": [
-			{ "node": "tests/guides-reported.test.js", "test": "creazy231's report (#1660): Hillsbrad 30-40 catches a player who skipped the 22-25 guide up on Battle of Hillsbrad and The Rescue" },
+			{ "node": "tests/guides-reported.test.js", "test": "#5241 (and #1660): Hillsbrad 30-40's catch-up rides the loops the guide walks anyway" },
 			{ "node": "tests/guides-reported.test.js", "test": "creazy231's report (#1660): a player who did the 22-25 Hillsbrad guide sees none of the catch-up" }
 		] },
 		"1661": { "tests": [
@@ -2031,6 +2031,11 @@
 		] },
 		"4124": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-direct.rs", "test": "t_4124_without_news_for_fizzle_zameks_distraction_is_passed_with_keeping_pace" }
+		] },
+		"5241": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#5241 (and #1660): Hillsbrad 30-40's catch-up rides the loops the guide walks anyway" },
+			{ "node": "tests/guides-reported.test.js", "test": "forever/horde/30-40/01-hillsbrad-foothills.guide: binds Tarren Mill on arrival (Fitz, 2026-12-03)" },
+			{ "node": "tests/guides-reported.test.js", "test": "#5241: Hillsbrad 30-40 plays to the end for a catch-up character, the arrow never back for an unfinished 529" }
 		] },
 		"4928": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in" }

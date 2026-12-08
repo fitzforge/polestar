@@ -136,8 +136,8 @@ return {
 	["Fly to {area:2408} from the flight master you are next to: {area:392}'s, or Brackenwall's if you had no errand in {area:392}."] = "从你身边的飞行管理员飞往{area:2408}：{area:392}的，或者如果你在{area:392}没有事要办，就用蕨墙村的。",
 
 	-- Step 26: Shadowprey Village
-	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook
-	["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624}和{npc:12340}站在村里。",
+	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook · {area:596} Kodo Graveyard
+	["{npc:11624} and {npc:12340} stand in the village. Bind your Hearthstone at the inn: it brings you back here from the {area:596} at the end of the visit."] = "",
 	-- {npc:12340} Drulzegar Skraghook · {area:599} Thunder Axe Fortress
 	["{npc:12340}: the Slitherblade of Sar'theris Strand, on the way back from {area:599}"] = "{npc:12340}：萨瑟里斯海岸的滑刃鱼人，从{area:599}返回途中完成",
 	-- {npc:11624} Taiga Wisemane · {quest:5381} Hand of Iruxos · {area:599} Thunder Axe Fortress
@@ -205,7 +205,7 @@ return {
 
 	-- Step 40: Shadowprey
 	["Shadowprey"] = "葬影村",
-	["Hearth to Shadowprey: your hearthstone is still bound there."] = "用炉石回葬影村：你的炉石仍绑定在那里。",
+	["Hearth to Shadowprey: you bound it on your first stop there."] = "",
 
 	-- Step 41: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {zone:1454} Orgrimmar
@@ -251,6 +251,7 @@ return {
 	-- ["Head south-east to the bone fields of the {area:2657}, where Undead Ravagers roam, at {zone:1443}'s southern edge. Use the {item:15848} at the arrow to draw the Magrami Spectres: they drop the ghost-o-plasm.\nCareful: Magram Necrokhans and Corpsefeeders (45, elite) walk the bone fields just west of the arrow, well above you: use the crate at the arrow, on the valley's eastern side, and pull the spectres away from them."] = "向东南前往{area:2657}的白骨荒地，那里有亡灵劫掠者游荡，位于{zone:1443}的南缘。在箭头处使用{item:15848}引来玛格拉姆鬼魂：它们会掉落幽灵电浆。\n小心：玛格拉姆死灵可汗和玛格拉姆食尸者（45级，精英）在箭头正西边的白骨荒地上走动，等级远高于你：在山谷东侧的箭头处使用箱子，并把鬼魂从它们身边引开。",
 	-- ["Head west back across the marsh. The Darkfang Venomspitters on the ridges north of Brackenwall drop the venom sacs. Theramore Infiltrators (35-36) sneak through the same woods: they are stealthed, so look closely.\nThe Darkmist spiders swarm the cavern mouth north-west of Brackenwall; every kind drops eyes.\nCareful: Darkfang Lurkers (level 36-37) use Sneak to stealth while out of combat and cast Poison once fighting.\nCareful: Stealthed spiders in the same area will attack you on sight.\nCareful: Darkmist Lurkers move about stealthed and use poison once in combat. The spiders stand close together, so adds are common; pulling single targets from the outer edge cuts down on them."] = "向西返回，穿过沼泽。蕨墙村北面山脊上的暗牙毒蜘蛛会掉落毒囊。塞拉摩间谍（35-36级）潜行穿行于同一片树林中：它们处于潜行状态，要仔细寻找。\n暗雾蜘蛛聚集在蕨墙村西北面的洞口；所有种类都会掉落眼睛。\n小心：暗牙潜伏者（36-37级）会在脱战时使用潜行，战斗时施放毒药。\n小心：同一区域内潜行的蜘蛛看到你就会攻击。\n小心：暗雾潜伏者会潜行移动，进入战斗后使用毒药。蜘蛛站得很密，经常会引到额外怪物；从外围逐个引怪能减少这种情况。",
 	-- ["Hearth to Shadowprey"] = "用炉石回到葬影村",
+	-- ["Hearth to Shadowprey: your hearthstone is still bound there."] = "用炉石回葬影村：你的炉石仍绑定在那里。",
 	-- ["Hearth to {area:392}"] = "用炉石回到{area:392}",
 	-- ["Kodo bones and ghosts"] = "科多兽骨和幽灵",
 	-- ["Level 37.5"] = "等级37.5",
@@ -283,6 +284,7 @@ return {
 	-- ["West to Shadowprey."] = "向西到葬影村。",
 	-- ["grind on {npc:4362}"] = "刷{npc:4362}升级",
 	-- ["grind on {npc:4377}"] = "刷{npc:4377}升级",
+	-- ["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624}和{npc:12340}站在村里。",
 	-- ["{npc:11624} stands in the village."] = "{npc:11624}站在村里。",
 	-- ["{npc:11626}'s caravan stops on the road at the edge of {area:602}. Escort it east past the coven; demons attack it twice."] = "{npc:11626}的商队停在{area:602}边缘的路上。护送商队向东经过集会所；恶魔会袭击两次。",
 	-- ["{npc:12277} is held in the Maraudine camp at the valley's western end; free her and escort her out east of the valley.\nCareful: The scripted groups are linked and only appear during the escort, so you cannot clear them in advance or pull them one at a time. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277}被关在山谷最西端的玛洛迪营地；救出她，向东护送她离开山谷。\n小心：脚本刷出的敌群会一起行动，而且仅在护送期间出现，因此无法提前清理，也无法逐个引出。开始前先清理路上的普通半人马仍有帮助。",

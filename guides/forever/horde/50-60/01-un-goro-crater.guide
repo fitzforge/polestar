@@ -10,6 +10,8 @@ pitch Un'Goro first, then Kargath, the Searing Gorge and the Burning Steppes.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: kept at Gadgetzan (bound in the Azshara guide) for the hearth after Ringo's escort; Kargath is reached
+# by flight and not bound.
 # Added here: Yuka Screwspigot (4324).
 # Moved out (0.3.6 flow pass): the Eastern Plaguelands and Darrowshire (Augustus, Terrordale, Light's Hope Chapel,
 # Pamela's doll, Zaeldarr, Marlene and Chromie): their ground is level 54-57 and this guide ends about 52.8. Terrordale

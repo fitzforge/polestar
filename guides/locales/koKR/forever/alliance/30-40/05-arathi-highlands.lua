@@ -13,6 +13,8 @@ return {
 	-- Step 1: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "{area:42}(으)로 날아가세요",
+	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
+	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
 
 	-- Step 2: The Scythe of Elune
 	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery · {zone:1430} Deadwind Pass · {npc:661} Jonathan Carevin

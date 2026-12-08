@@ -17760,6 +17760,12 @@
 				"issue": "#2635"
 			},
 			{
+				"q": 529,
+				"guide": "forever/horde/30-40/01-hillsbrad-foothills",
+				"reason": "The accept on arrival at Tarren Mill is for characters who handed in the peasants (528) on the 23-25 visit. Characters without them take the fields (527) on the loop to the smithy and the peasants (528) on the yeti loop, and get Battle of Hillsbrad 529 from Darthalia after that; the town hall (532) and the mine's foreman (539) after it are two more walks out and back, so the guide leaves those to them (players' recordings: these characters walked out of Tarren Mill and back 12 times in this guide, against 5 for the others).",
+				"issue": "#5241"
+			},
+			{
 				"q": 290,
 				"guide": "forever/alliance/30-40/01-hillsbrad-foothills",
 				"reason": "The work for The Cursed Crew (289: Cursed Sailor x13, Cursed Marine x5, Snellig's Snuffbox); The Third Fleet (288: Flagon of Dwarven Honeymead) is not on this visit's route: bringing it back is a separate trip.",
