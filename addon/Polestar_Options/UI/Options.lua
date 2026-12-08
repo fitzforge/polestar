@@ -3114,7 +3114,9 @@ end
 local function scoreOf(c, nw)
 	local s = searchTokens(c)
 	local tw, tf = s.words, s.fields
-	local total, bonus, fill = 0, qwords.onoff and c.kind == "toggle" and WEIGHT.SWITCH or 0, 0
+	-- c.switch: a row that turns something on or off though it is no toggle (the guide window's
+	-- presets, whose Standard card turns Atlas off).
+	local total, bonus, fill = 0, qwords.onoff and (c.kind == "toggle" or c.switch) and WEIGHT.SWITCH or 0, 0
 	for i = 1, nw do
 		local m, filler, best, phrase = qwords[i], qfiller[i], 0, 0
 		local pair = qpairs[i]
