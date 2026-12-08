@@ -634,6 +634,68 @@ emit({{ live = E.GetLiveStep(), moved = E.GetStepView(2).status, new = E.GetStep
 	assert_eq!(json!([out["moved"], out["new"]]), json!(["na", "na"]), "the moved and the new accept pass behind the player: {out}");
 }
 
+// #5637 (0.4.1.1 -> 0.4.5, Duskwood): the save's guide had Raven Hill's kills for The Night Watch with no accept of it
+// (orphaned for the player, who walked past them). The update brought the quest's accept (in Duskwood Redridge's
+// chain, planned in as feeder steps; here a step of the guide), moved the kills back before a step they had followed
+// (a goal moved back, Own.noteAdded: its old place in the new numbers) and added the accept of the next part after
+// them, all behind the player. The moved-back kills read as the player's place (Own.passAdded's second pass over the
+// steps), so the next part's accept stayed in play, and the re-plan (Own.replan) brought the passed accept back as a
+// step on the way to it (here Own.goneSource; in Duskwood Redridge's Darkshire step), behind the player, where it
+// held them. Work of a quest whose every accept here the update added is no sign of the place there either: the
+// player stays at 103's hand-in, both accepts pass, and nothing is planned back in.
+#[test]
+fn work_an_update_moved_back_for_a_quest_it_brought_never_reads_as_the_player_s_place_5637() {
+	let saved = saved("").replace(
+		r#"local OLD = { "accept:100", "turnin:100", "accept:102", "goto:1429", "turnin:102", "accept:103", "turnin:103" }"#,
+		r#"local OLD = { "accept:100", "turnin:100", "accept:102", "kill:150", "turnin:102", "accept:103", "turnin:103" }"#,
+	);
+	let guide = r#"
+local M = 1429
+local function a(q, x, pre) return { t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50, pre = pre } end
+local function t(q, x) return { t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+Polestar.RegisterGuide({ id = "test/up", pack = "test", title = "Upgraded", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Start", goals = { a(100) } },
+	{ title = "The Night Watch, new", goals = { a(150, 40) } },
+	{ title = "Raven Hill: kill these as you meet them", goals = { { t = "kill", target = "Skeletal Warrior", npc = 9, count = 3, quest = 150, oi = 1, map = M, x = 40, y = 40 } } },
+	{ title = "Hand in 100", goals = { t(100) } },
+	{ title = "Darkshire, new", goals = { t(150, 45), a(151, 45, { 150 }) } },
+	{ title = "Take 102", goals = { a(102) } },
+	{ title = "Hand in 102", goals = { t(102) } },
+	{ title = "Take 103", goals = { a(103) } },
+	{ title = "Hand in 103", goals = { t(103) } },
+	{ title = "Hand in 151", goals = { t(151, 45) } },
+} })"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), saved)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{guide}
+E = Polestar.Engine
+Polestar.LegacyStepsLoad = function() return {{}} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local g = E.GetGuide()
+local feeders, accepts = {{}}, {{}}
+for i, step in ipairs(g.steps) do
+	if step.feeder then feeders[#feeders + 1] = i .. " " .. step.title end
+	for k, goal in ipairs(step.goals) do
+		if goal.t == "accept" and (goal.quest == 150 or goal.quest == 151) and not step.feeder then accepts[tostring(goal.quest)] = E.GetStepView(i).goals[k].status end
+	end
+end
+emit({{ title = g.steps[E.GetLiveStep()].title, feeders = table.concat(feeders, "; "), accepts = accepts }})"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["title"], "Hand in 103", "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["feeders"], "", "nothing planned back in behind the player: {out}");
+	assert_eq!(out["accepts"], json!({ "150": "na", "151": "na" }), "both accepts the update added behind the player pass: {out}");
+}
+
 // 0.4.1.1 -> 0.4.3, Alliance Burning Steppes: the guide's Azshara part moved from the start to the end, and of the
 // Ironforge, Western Plaguelands and Burning Steppes part it came before, some steps changed. The save kept 37 of
 // its 89 steps in order: the guide reads as reworked (Own.reworked) and its tab is placed from the quest log
