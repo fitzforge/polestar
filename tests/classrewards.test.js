@@ -4,7 +4,9 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { buildClassRewards } = require('../tools/commands/classrewards');
+const { command } = require('./helpers/commands');
+const [classrewardsMod, skipCmd] = command('classrewards');
+const { buildClassRewards } = classrewardsMod || {};
 
 const ROBE = 1001, BRACERS = 1002, BLADE = 1003;
 const tables = {
@@ -17,7 +19,7 @@ const quest = (id, sort, level, item) => ({
 	pre: [], next: null, web: { zone: sort, items: [[item, 1]], choices: [] },
 });
 
-test('a gear-set turn-in (filed under a zone, 58+, no spell) keeps its reward on the class card', () => {
+test('a gear-set turn-in (filed under a zone, 58+, no spell) keeps its reward on the class card', { skip: skipCmd }, () => {
 	const quests = {
 		10: quest(10, -61, 20, ROBE), // a Warlock class quest, filed under the class
 		11: quest(11, 3428, 60, BRACERS), // an Ahn'Qiraj set piece
@@ -28,13 +30,13 @@ test('a gear-set turn-in (filed under a zone, 58+, no spell) keeps its reward on
 	assert.ok(out.find((e) => e.q === 11).reward > 0, 'the set piece keeps its reward on the class card');
 });
 
-test('a quest for every class but one is no class quest: Durotar\'s Vile Familiars for all but Warlocks', () => {
+test('a quest for every class but one is no class quest: Durotar\'s Vile Familiars for all but Warlocks', { skip: skipCmd }, () => {
 	const quests = { 792: { ...quest(792, 14, 2, ROBE), classes: 1 | 2 | 4 | 8 | 16 | 64 | 128 | 1024 }, 10: quest(10, -61, 20, ROBE) };
 	const { quests: out } = buildClassRewards({ quests, tdb: null, table, guides: [] });
 	assert.deepEqual(out.map((e) => e.q), [10]);
 });
 
-test('only the data\'s class limit makes a class quest: a class guide\'s errand every class can take is none', () => {
+test('only the data\'s class limit makes a class quest: a class guide\'s errand every class can take is none', { skip: skipCmd }, () => {
 	// The Dread Mage Hat guide (Warlock) starts with A Noble Brew, an errand for any
 	// Alliance player (no class in the data), before the Warlock's own quest.
 	const quests = { 335: { ...quest(335, 10, 25, ROBE), classes: null, next: 397 }, 397: { ...quest(397, -61, 25, ROBE), pre: [335] } };
@@ -43,14 +45,14 @@ test('only the data\'s class limit makes a class quest: a class guide\'s errand 
 	assert.deepEqual(out.map((e) => e.q), [397]);
 });
 
-test('a quest that asks for a profession\'s skill is no class quest, whatever classes the data limits it to', () => {
+test('a quest that asks for a profession\'s skill is no class quest, whatever classes the data limits it to', { skip: skipCmd }, () => {
 	// QuestieDB 1.1.5 limits the Horde's The Art of the Armorsmith (5301, Blacksmithing 200) to Warriors and Paladins.
 	const quests = { 5301: { ...quest(5301, -121, 40, BRACERS), classes: 1 | 2, skill: 164, skillLevel: 200 }, 10: quest(10, -61, 20, ROBE) };
 	const { quests: out } = buildClassRewards({ quests, tdb: null, table, guides: [] });
 	assert.deepEqual(out.map((e) => e.q), [10]);
 });
 
-test('a buff the turn-in casts with another class\'s spell is no reward: the priests\' Blood of Morphaz casts Mark of the Wild (#2440)', () => {
+test('a buff the turn-in casts with another class\'s spell is no reward: the priests\' Blood of Morphaz casts Mark of the Wild (#2440)', { skip: skipCmd }, () => {
 	const MOTW = 9884, CAT = 768;
 	const t = {
 		...tables,
@@ -71,7 +73,7 @@ test('a buff the turn-in casts with another class\'s spell is no reward: the pri
 
 // #2472: the quest data no longer carries the web quest database's rewards, so the card takes what players were
 // handed at the turn-in in their recordings (data/codex/recorded.json `rewards`), where enough of them agree.
-test('a class quest\'s item reward comes from the recorded turn-ins when the quest data has none (#2472)', () => {
+test('a class quest\'s item reward comes from the recorded turn-ins when the quest data has none (#2472)', { skip: skipCmd }, () => {
 	const quests = { 10: { ...quest(10, -61, 20, ROBE), web: undefined }, 11: { ...quest(11, -61, 20, ROBE), web: undefined } };
 	const recorded = { 10: { items: [BRACERS], choices: [], voters: 6, trusted: true }, 11: { items: [BLADE], choices: [], voters: 1, trusted: false } };
 	const { rewards, quests: out } = buildClassRewards({ quests, tdb: null, table, guides: [], recorded });
@@ -82,7 +84,7 @@ test('a class quest\'s item reward comes from the recorded turn-ins when the que
 
 // #2472: The Tempest's Weapons lists both factions' Heed My Call as `pre`; the Alliance's Call of Air chain must not
 // take the Horde chain's reward through it.
-test('a quest both factions\' chains lead to joins neither chain to the other (#2472)', () => {
+test('a quest both factions\' chains lead to joins neither chain to the other (#2472)', { skip: skipCmd }, () => {
 	const A = 4294967373, H = 8589934770;
 	const q = (id, races, item, extra) => ({ ...quest(id, -82, 30, item), classes: 64, races, web: item ? { zone: -82, items: [[item, 1]], choices: [] } : { zone: -82, items: [], choices: [] }, ...extra });
 	const quests = {
@@ -100,7 +102,7 @@ test('a quest both factions\' chains lead to joins neither chain to the other (#
 
 // #4856: a class guide's `reward item` line goes on the guide's quest that gives the item (any item its turn-in pays,
 // not only the first), never on another quest of the guide: a quest that pays something else keeps its own reward.
-test('a guide\'s item reward goes only on a quest that gives it, never on another quest of the guide (#4856)', () => {
+test('a guide\'s item reward goes only on a quest that gives it, never on another quest of the guide (#4856)', { skip: skipCmd }, () => {
 	const quests = {
 		20: { ...quest(20, -61, 20, ROBE), web: { zone: -61, items: [[ROBE, 1], [BLADE, 1]], choices: [] } }, // pays the blade second
 		21: quest(21, -61, 20, BRACERS), // the guide's last quest: pays bracers
@@ -122,7 +124,7 @@ test('a guide\'s item reward goes only on a quest that gives it, never on anothe
 
 // The narrow part of #4856's rule: a guide's spell still goes on its last quest when no quest's data teaches it
 // (Forever's own chains, such as Cat Form, have no TDB row), and the guide's other quests take it.
-test('a guide\'s spell no quest data teaches still goes on its last quest, and its unlinked quests take it (#4856)', () => {
+test('a guide\'s spell no quest data teaches still goes on its last quest, and its unlinked quests take it (#4856)', { skip: skipCmd }, () => {
 	const CAT = 768;
 	const none = (id) => ({ ...quest(id, -263, 20, ROBE), classes: 1024, web: { zone: -263, items: [], choices: [] } });
 	const quests = { 30: none(30), 31: none(31) };
@@ -138,7 +140,7 @@ test('a guide\'s spell no quest data teaches still goes on its last quest, and i
 // #4856: Dungeon Set 2's Components of Importance (8962-8965, 8985-8988) are each one quest for a group of classes,
 // and every class's Dungeon Set 2 guide takes it. A quest shared with classes beyond the guide's own gets no guide
 // reward and joins no guide's chain: one class's set would show on another class's card.
-test('a quest shared with classes beyond the guide\'s own gets no guide reward and joins no guide\'s chain (#4856)', () => {
+test('a quest shared with classes beyond the guide\'s own gets no guide reward and joins no guide\'s chain (#4856)', { skip: skipCmd }, () => {
 	const MAGE_SPELL = 9001, PRIEST_SPELL = 9002;
 	const none = (id, classes) => ({ ...quest(id, -61, 58, ROBE), classes, web: { zone: -61, items: [], choices: [] } });
 	const quests = { 40: none(40, 128), 41: none(41, 16), 8962: none(8962, 128 | 16 | 256) };
@@ -158,7 +160,7 @@ test('a quest shared with classes beyond the guide\'s own gets no guide reward a
 // #4856: a guide whose `reward item` lines are a set (their items one ItemSparse ItemSet: Dungeon Set 2's eight
 // pieces) gives no single item as its reward; several item lines that are no set (Call of Fire's totems) keep the
 // first line's, and a guide whose first line is a spell keeps it, whatever item lines follow.
-test('a set reward (several `reward item` lines of one item set) is no guide reward; other item lines keep the first (#4856)', () => {
+test('a set reward (several `reward item` lines of one item set) is no guide reward; other item lines keep the first (#4856)', { skip: skipCmd }, () => {
 	const path = require('node:path');
 	const { classGuides } = require('../tools/commands/classrewards');
 	const of = (cls, name) => classGuides(path.join(__dirname, '..', 'guides', 'forever', 'class', cls)).find((g) => g.file.replace(/\\/g, '/').endsWith(`/${name}.guide`));
@@ -184,7 +186,7 @@ test('a set reward (several `reward item` lines of one item set) is no guide rew
 });
 
 // #4856: `classrewards build --check` builds in memory and exits 1, writing nothing, when the file differs.
-test('classrewards build --check: 0 when the file is up to date, 1 (and nothing written) when it is stale (#4856)', async () => {
+test('classrewards build --check: 0 when the file is up to date, 1 (and nothing written) when it is stale (#4856)', { skip: skipCmd }, async () => {
 	const fs = require('node:fs');
 	const os = require('node:os');
 	const path = require('node:path');

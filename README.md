@@ -204,8 +204,9 @@ Forever's by Cillian Berragan) and a travel planner, quest markers on the map,
 gear advice on tooltips, quest rewards and bags, a search for where any item, mount or pet comes from, a dungeon
 quest journal, rare alerts and the quality-of-life helpers a long leveling
 session needs. Its interface and its guides read in English, German, French,
-Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean and
-Chinese (simplified and traditional).
+Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean,
+Chinese (simplified and traditional) and Turkish (picked with
+`/polestar language trTR`: there is no Turkish game client).
 
 Every race plays its own starting zone (to about level 11 to 14, the Night
 Elves with Darkshore to 15, the Skyborne to about 15), then all the Horde
@@ -594,8 +595,8 @@ its source is in [apps/client](apps/client).
   in the guide window's menu to open a guide for every completed quest in your log,
   including those another guide hands in, with stops ordered by estimated
   travel time. Known places keep their waypoints when a travel estimate is
-  missing; unknown places are listed for manual hand-in. When the count is
-  zero, the menu shows **None to hand in**. You can also open `/polestar questlog`,
+  missing; unknown places are listed for manual hand-in. With none to hand
+  in, the menu leaves the row out. You can also open `/polestar questlog`,
   choose **Finished quests you're still carrying**, then **Guide me**.
   When you finish a guide, its end window
   says which quests in your log carry on to later guides and which aren't
@@ -1351,6 +1352,7 @@ the gamepad interface is on.
 | `arrow show\|hide\|reset` | The waypoint arrow (drag it to move it); while the guide hides it (**Hide the arrow with the guide**) or Polestar is hidden, these commands, `way` and `near` say so |
 | `unlock`, `lock` | Move Polestar's frames: a box over the guide window, the arrow, the buttons, the alerts and the trackers to drag where you want them, with a grid and snapping; arrow keys nudge the one you clicked, right-click puts one back. `unlock` again, `lock`, Escape or a fight locks them |
 | `reset` | Clear ticks and skips for the current guide |
+| `resetall` | Reset everything: clear every tick and skip for the current guide, also those before your last quest progress, then start at the first quest you can take (the guide menu's Reset everything) |
 | `pause [on\|off]`, `resume` | Pause the guide: the arrow, the guide window and its nudges step aside, and it resumes by itself when you leave the dungeon alive; `resume` ends it early |
 | `xp` | XP per hour, time to level and level splits |
 | `bags` | Free bag slots and the cheapest junk |

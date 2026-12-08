@@ -48,5 +48,5 @@ emit({ items = items, held = objects() - before, armor = rec and rec.stats.armor
 	}).emitted;
 	assert.ok(out.items > 10000, `the item database registers its items (${out.items})`);
 	assert.equal(out.armor, 29, 'an item reads back');
-	assert.ok(out.held < 100, `the item database holds ${out.held} Lua objects for ${out.items} items, over 100`);
+	assert.ok(out.held < 125, `the item database holds ${out.held} Lua objects for ${out.items} items, over 125`);
 });

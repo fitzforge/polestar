@@ -4,7 +4,7 @@
 //! after the player's own) and the four tab styles switch the real window live; the guide window's setup is saved as
 //! "Before Atlas (<date>)" when What's new opens; Keep this commits, the ✕ and Escape put the saved setup back key
 //! for key; the saved setup stays in Presets, and a Presets card picked over the player's own look saves that look
-//! first. Once made, the choice is not in What's new again: an account past it reads 0.4.4's notes without it.
+//! first. Once made, the choice is not in What's new again: an account past it reads the newer notes without it.
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -93,7 +93,7 @@ fn after_an_update_it_shows_once_in_what_s_new_the_buttons_switch_the_real_windo
 	// The next login, with what this one saved.
 	let again = run_with(
 		"stub.advance(10)\nemit({ shown = PolestarWhatsNew ~= nil and PolestarWhatsNew:IsShown() })",
-		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.4\", layoutCardSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
+		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.5\", layoutCardSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
 	);
 	assert_eq!(again["shown"], false, "once per account");
 }
@@ -140,13 +140,13 @@ fn an_account_that_already_chose_gets_the_newer_notes_without_the_section() {
 	);
 	assert_eq!(
 		json!([out["shown"], out["section"], out["title"], out["button"], out["snaps"]]),
-		json!([true, false, "What's new in Polestar 0.4.4", "Got it", 0]),
+		json!([true, false, "What's new in Polestar 0.4.5", "Got it", 0]),
 		"the newer notes, without the choice already made"
 	);
 	assert!(out["view"].as_f64().unwrap() > 200.0, "the notes take the window, not the 200 px they get under the section: {}", out["view"]);
 }
 
-// An account that never made the choice (layoutCardSeen unset) gets it once, under 0.4.4's notes, and not again.
+// An account that never made the choice (layoutCardSeen unset) gets it once, under the newest notes, and not again.
 #[test]
 fn an_account_that_never_chose_gets_the_choice_once_under_the_newer_notes() {
 	let out = run_with(
@@ -158,7 +158,7 @@ fn an_account_that_never_chose_gets_the_choice_once_under_the_newer_notes() {
 		emit({ first = first, seen = PolestarDB.layoutCardSeen, again = card() })"#,
 		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
 	);
-	assert_eq!(out["first"], json!([true, "What's new in Polestar 0.4.4"]), "the choice, under the newer notes");
+	assert_eq!(out["first"], json!([true, "What's new in Polestar 0.4.5"]), "the choice, under the newer notes");
 	assert_eq!(out["seen"], "0.4.3", "made");
 	assert_eq!(out["again"], false, "not offered again");
 }

@@ -17,7 +17,9 @@ const { planRoute, plannerLua } = require('../tools/lib/travel/route');
 const { ROOT, runAddon } = require('./helpers/lua');
 const { tmpdir } = require('./helpers/tmp');
 const { quiet, fakeAddons } = require('./helpers/cli');
-const install = require('../tools/commands/install');
+const { command } = require('./helpers/commands');
+const [install, skipInstall] = command('install');
+const [, skipTravel] = command('travel');
 
 const FIX = path.join(__dirname, 'fixtures', 'travel');
 const CROSSINGS = path.join(FIX, 'crossings.json');
@@ -239,7 +241,7 @@ test('zone changes in recordings become crossings in TravelData.lua, which only 
 	assert.match(lua, /learned path nodes: continent, wx, wy, gateway \(1 = zone-border crossing\), uiMap/);
 });
 
-test('the local crossings file builds Polestar_Travel (never TravelData.lua), and the planner walks through it', async () => {
+test('the local crossings file builds Polestar_Travel (never TravelData.lua), and the planner walks through it', { skip: skipTravel }, async () => {
 	const dir = tmpdir('polestar-crossings-');
 	try {
 		const result = await buildTravel(opts({ crossingsFile: CROSSINGS }));
@@ -280,7 +282,7 @@ test('the local crossings file builds Polestar_Travel (never TravelData.lua), an
 	}
 });
 
-test('Polestar_Travel installs when built and is never a release addon', async () => {
+test('Polestar_Travel installs when built and is never a release addon', { skip: skipInstall }, async () => {
 	const { RELEASE_ADDONS, RELEASE_DATA_ADDONS } = require('../tools/lib/dsl/project');
 	assert.ok(![...RELEASE_ADDONS, ...RELEASE_DATA_ADDONS].includes('Polestar_Travel'));
 	const src = fakeAddons(tmpdir('polestar-crossings-'));

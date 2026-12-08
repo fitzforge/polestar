@@ -1305,6 +1305,19 @@
 			],
 			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
 		},
+		"7631": {
+			"steps": [
+				{
+					"n": 50,
+					"action": "collect",
+					"item": { "id": 6265, "name": "Soul Shard" },
+					"count": 1,
+					"fact": "Have a Soul Shard in your bags before the ritual: the Black Lodestone's summoning uses one up.",
+					"confidence": "high"
+				}
+			],
+			"note": "Dreadsteed of Xoroth (7631, Warlocks): the summoning with the Black Lodestone (18629) is its spell 23061 (the client's item effect table), which takes a Soul Shard (6265) as its reagent (the client's spell reagent table), and no objective names the shard. Step 50 names it so Lookup's guides have it in the bags first (#4351's sweep); its number leaves the server's own steps 1-5 as they are."
+		},
 		"99258": {
 			"kinds": [
 				{ "kind": "summon-by-item", "confidence": "high" }
@@ -1331,6 +1344,58 @@
 				{ "kind": "use-item-on-mob", "item": 12928, "npcs": [10978, 7583, 10977] }
 			],
 			"note": "Are We There, Yeti? (5163): its three objectives are kill credits of Legacki (10978), Sprinkle (7583) and Quixxil (10977), each given by releasing Umi's Mechanical Yeti (12928, the quest's source item; its use is spell 17166, Release Umi's Yeti, in the client's item tables) beside them. Source: players' in-game recordings to 2026-11-27, as in the guide-fixes records for Legacki and Quixxil: every tick of each line came within 3 s of a cast of 17166; the maintainer confirmed on #4408 that Legacki is scared, not killed. Lookup's quest page said \"Kill Legacki\"; the kind and params make each line a use of the yeti."
+		},
+		"5461": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 11286 },
+					"item": 13544,
+					"fact": "Equip the Spectral Essence trinket (the reward of Kirtonos the Herald) before you go to Magistrate Marduke at Caer Darrow: without it you cannot see him, so you cannot talk to him or take the quest.",
+					"confidence": "high"
+				}
+			],
+			"note": "The Human, Ras Frostwhisper (5461): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+		},
+		"5462": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 11286 },
+					"item": 13544,
+					"fact": "Equip the Spectral Essence trinket (the reward of Kirtonos the Herald) before you go to Magistrate Marduke at Caer Darrow: without it you cannot see him, so you cannot talk to him or take the quest.",
+					"confidence": "high"
+				}
+			],
+			"note": "The Dying, Ras Frostwhisper (5462): He gives this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+		},
+		"5465": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "turn-in",
+					"target": { "type": "npc", "id": 11286 },
+					"item": 13544,
+					"fact": "Equip the Spectral Essence trinket (the reward of Kirtonos the Herald) before you go to Magistrate Marduke at Caer Darrow: without it you cannot see him, so you cannot talk to him or hand the quest in.",
+					"confidence": "high"
+				}
+			],
+			"note": "Soulbound Keepsake (5465): He takes this quest in. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+		},
+		"5466": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 11286 },
+					"item": 13544,
+					"fact": "Equip the Spectral Essence trinket (the reward of Kirtonos the Herald) before you go to Magistrate Marduke at Caer Darrow: without it you cannot see him, so you cannot talk to him or take or hand in the quest.",
+					"confidence": "high"
+				}
+			],
+			"note": "The Lich, Ras Frostwhisper (5466): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
 		},
 		"4903": {
 			"steps": [

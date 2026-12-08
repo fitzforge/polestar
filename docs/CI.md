@@ -227,7 +227,9 @@ figures move by 5 KiB at most.
 Between the 0.4.4 and 0.4.5 freezes the core at login's budget went from
 16,728 to 16,792 KiB (+64; Fitz's OK, 7 Dec 2026): next 9813554ac7 read
 16,728 on the runner, over nothing but its own budget, after the PRs merged
-that day used up its last room. The 0.4.5 freeze sets it anew. Fitz's OK,
+that day used up its last room. Then 16,792 to 16,900 KiB, Fitz's OK, 8
+Dec: one raise covering the 0.4.5 queue (batches measured 16,800–16,813);
+re-tighten to measured + 20 after the release. The 0.4.5 freeze sets it anew. Fitz's OK,
 7 Dec: #5104 Group Finder settings page beside the ground trail: the
 settings' addon loaded went from 2,815 to 2,847 KiB (+32); the runner read
 2,838. The finder itself is off by default; the Group Finder page's build on
@@ -243,6 +245,12 @@ Sounds + Group Finder pages measured 6,198 on next 56425bb1ea, loaded 2,861
 on the runner; trim issue filed (#5689: 41 KiB of the peak and about 19 of
 what stays loaded is Sounds.lua itself, most of the peak the addon's
 bytecode). More than that is a question for a review, not another raise.
+
+0.4.5 release: budgets not blocking (Fitz, 8 Dec); re-tighten after release.
+Every memory budget of the tests (the core at login, the settings' addon
+loaded, opened and at peak, the session's rounds, the guide, name, nav,
+quest and item databases, the legs, and the per-action allocations below)
+went up 25% over its limit for the 0.4.5 rollup.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,

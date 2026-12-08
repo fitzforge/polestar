@@ -199,3 +199,80 @@ test('target caption keeps the existing secure button and defers geometry in com
 		sameButton: true, savedMode: true, invalidGeometry: true, partialPreserved: true, invalidArguments: true,
 		unavailablePreserved: true, noGeometry: true, reset: true });
 });
+
+test('target tooltip keeps native docking hints and the caption binding', () => {
+	const out = part(['Core/Init.lua', 'Core/API.lua', 'Core/Compat.lua', 'Theme/Theme.xml',
+		'QoL/QoL.lua', 'QoL/Data.lua', 'QoL/QuickBind.lua', 'QoL/Buttons.lua'], ['stub_qol.lua'], `
+		stub.login()
+		local P, q = Polestar, stub.qol
+		P.Set("qol.targetSimple", true)
+		q.step({ { t = "kill", target = "Kobold Vermin" } })
+		local b = PolestarTargetButton
+		local function hint()
+			stub.RunScript(b, "OnEnter")
+			return GameTooltip.lines[#GameTooltip.lines]
+		end
+		P.Set("ui.lockHud", true); stub.runTimers()
+		local r = { locked = hint() }
+		P.Set("ui.lockHud", false); stub.runTimers()
+		r.floating = hint()
+		P.UI = P.UI or {}
+		local f = CreateFrame("Frame", nil, UIParent)
+		f:SetSize(400, 200); f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 600, 400)
+		P.UI.GuideFrame = { frame = f }
+		P.Set("qol.buttonDock", true); stub.runTimers()
+		r.docked = hint()
+		q.bindings["CLICK PolestarTargetButton:LeftButton"] = { "F8" }
+		P.API.TargetCaption.Set("host", true, 100, 200, 24); stub.runTimers()
+		r.caption = hint()
+		P.API.TargetCaption.Set("host", false); stub.runTimers()
+		r.released = hint()
+		emit(r)
+	`, `function RegisterStateDriver() assert(not stub.inCombat) end`);
+	assert.equal(out.locked, 'Click again for the next name. Shift-drag to move.');
+	assert.equal(out.floating, 'Click again for the next name. Drag to move.');
+	assert.equal(out.docked, 'Click again for the next name.');
+	assert.match(out.caption, /F8/);
+	assert.equal(out.released, out.docked);
+});
+
+test('native button docking preserves caption ownership through movement and combat release', () => {
+	const out = part(['Core/Init.lua', 'Core/API.lua', 'Core/Compat.lua', 'Theme/Theme.xml',
+		'QoL/QoL.lua', 'QoL/Data.lua', 'QoL/Buttons.lua'], ['stub_qol.lua'], `
+		stub.login()
+		local P, q = Polestar, stub.qol
+		P.UI = P.UI or {}
+		local f = CreateFrame("Frame", nil, UIParent)
+		f:SetSize(400, 200); f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 600, 400)
+		P.UI.GuideFrame = { frame = f }
+		P.Set("qol.buttonDock", true)
+		P.Set("qol.targetSimple", false)
+		q.step({ { t = "kill", target = "Kobold Vermin" } })
+		local B, A, b = P.QoL.Buttons, P.API.TargetCaption, PolestarTargetButton
+		local r = { nativeDock = B.Docked() }
+		A.Set("host", true, 100, 200, 24); stub.runTimers()
+		local host = b:GetParent()
+		local function hosted()
+			local _, relative = b:GetPoint()
+			return b:GetParent() == host and relative == host and b:GetWidth() == 24
+		end
+		r.hosted = hosted()
+		P.Fire("GUIDE_WINDOW_PLACED", true); stub.runTimers()
+		r.afterMove = hosted()
+		q.combat(true)
+		A.Set("host", true, 120, 220, 28)
+		P.Fire("GUIDE_WINDOW_PLACED", true); stub.runTimers()
+		local _, _, _, x, y = host:GetPoint()
+		r.combatDeferred = hosted() and x == 100 and y == 200
+		A.Set("host", false)
+		r.releaseDeferred = b:GetParent() == host
+		q.combat(false); stub.runTimers()
+		local _, relative = b:GetPoint()
+		r.nativeRestored = b:GetParent() == UIParent and relative ~= host and B.Docked()
+		r.sameButton = PolestarTargetButton == b
+		r.savedMode = P.Get("qol.targetSimple") == false
+		emit(r)
+	`, `function RegisterStateDriver() assert(not stub.inCombat) end`);
+	assert.deepEqual(out, { nativeDock: true, hosted: true, afterMove: true,
+		combatDeferred: true, releaseDeferred: true, nativeRestored: true, sameButton: true, savedMode: true });
+});

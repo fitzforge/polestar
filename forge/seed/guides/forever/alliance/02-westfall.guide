@@ -221,6 +221,7 @@ step Sentinel Hill
   turnin 6285 only Human                      -- Quartermaster Lewis, inside: back from Stormwind
   getfp "Sentinel Hill"
   accept 153                                  -- Scout Galiaan
+  sethome "Sentinel Hill"                     -- Innkeeper Heather, beside Scout Galiaan: the walks back from the farms
   accept 92742                                -- Alba Fairmoon, beside Scout Galiaan
   accept 92744
 
@@ -325,7 +326,6 @@ step Sentinel Hill
   accept 13
   turnin 102                                  -- Captain Danuvin
   turnin 153                                  -- Scout Galiaan
-  sethome "Sentinel Hill"
   turnin 92742                                -- Alba Fairmoon
   turnin 92744
   accept 92745

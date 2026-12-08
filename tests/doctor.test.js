@@ -8,7 +8,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { quiet } = require('./helpers/cli');
 const { tmpdir } = require('./helpers/tmp');
-const doctor = require('../tools/commands/doctor');
+const { command, tool } = require('./helpers/commands');
+const [doctor, skipDoctor] = command('doctor');
 
 const JOE = path.join(__dirname, 'fixtures', 'packs', 'joe');
 
@@ -43,14 +44,14 @@ const FIXES = (lines, check) => {
 	return out;
 };
 
-test('all good: exit 0 and every line ok', async () => {
+test('all good: exit 0 and every line ok', { skip: skipDoctor }, async () => {
 	const { code, lines } = await run(good());
 	assert.equal(code, 0);
 	assert.deepEqual(lines.map((l) => l.split(':')[0]), ['ok  node', 'ok  lua', 'ok  data', 'ok  addons']);
 	assert.match(lines[1], /lua5\.1 \(Lua 5\.1\)/);
 });
 
-test('Node 22: exit 1 with the Node fix for Windows, macOS and Linux', async () => {
+test('Node 22: exit 1 with the Node fix for Windows, macOS and Linux', { skip: skipDoctor }, async () => {
 	const { code, lines } = await run(good({ nodeVersion: '22.3.0' }));
 	assert.equal(code, 1);
 	assert.match(lines.find((l) => l.startsWith('fix node:')), /22\.3\.0.*24 or newer/);
@@ -58,7 +59,7 @@ test('Node 22: exit 1 with the Node fix for Windows, macOS and Linux', async () 
 	assert.deepEqual(fixes.map((f) => f.split(':')[0]), ['Windows', 'macOS', 'Linux']);
 });
 
-test('no Lua: exit 0 with the Lua fix', async () => {
+test('no Lua: exit 0 with the Lua fix', { skip: skipDoctor }, async () => {
 	const { code, lines } = await run(
 		good({
 			findLua: () => {
@@ -71,14 +72,14 @@ test('no Lua: exit 0 with the Lua fix', async () => {
 	assert.deepEqual(FIXES(lines, 'lua').map((f) => f.split(':')[0]), ['Windows', 'macOS', 'Linux']);
 });
 
-test('no reference data: exit 1', async () => {
+test('no reference data: exit 1', { skip: skipDoctor }, async () => {
 	const { code, lines } = await run(good({ dataDir: path.join(tmpdir(), 'missing') }));
 	assert.equal(code, 1);
 	assert.ok(lines.some((l) => l.startsWith('fix data:')));
 	assert.deepEqual(FIXES(lines, 'data').map((f) => f.split(':')[0]), ['Windows', 'macOS', 'Linux']);
 });
 
-test('no AddOns folder: the fix names the variable and --dest', async () => {
+test('no AddOns folder: the fix names the variable and --dest', { skip: skipDoctor }, async () => {
 	const { code, lines } = await run(good({ detectAddons: () => [] }));
 	assert.equal(code, 0);
 	assert.ok(lines.some((l) => l.startsWith('fix addons:')));
@@ -87,13 +88,13 @@ test('no AddOns folder: the fix names the variable and --dest', async () => {
 	assert.ok(fixes.every((f) => f.includes('WOW_FOREVER_ADDONS') && f.includes('--dest')));
 });
 
-test('$WOW_FOREVER_ADDONS wins over detection', async () => {
+test('$WOW_FOREVER_ADDONS wins over detection', { skip: skipDoctor }, async () => {
 	const dir = tmpdir();
 	const { lines } = await run(good({ vars: { WOW_FOREVER_ADDONS: dir }, detectAddons: () => [] }));
 	assert.ok(lines.includes(`ok  addons: ${dir} ($WOW_FOREVER_ADDONS)`), lines.join('\n'));
 });
 
-test('addons: doctor picks the client install would pick (a live client over a beta one)', async () => {
+test('addons: doctor picks the client install would pick (a live client over a beta one)', { skip: skipDoctor }, async () => {
 	const live = tmpdir();
 	const beta = tmpdir();
 	const both = [{ addons: beta, client: path.dirname(beta), kind: 'beta' }, { addons: live, client: path.dirname(live), kind: 'forever' }];
@@ -103,19 +104,19 @@ test('addons: doctor picks the client install would pick (a live client over a b
 	assert.match(two.lines.find((l) => l.startsWith('fix addons:')), /^fix addons: 2 Forever clients found .*; choose one$/);
 });
 
-test('the Fedora Lua fix names a Lua 5.1 the tools find', async () => {
+test('the Fedora Lua fix names a Lua 5.1 the tools find', { skip: skipDoctor }, async () => {
 	const { lines } = await run(good({ findLua: () => null }));
 	const linux = FIXES(lines, 'lua').find((f) => f.startsWith('Linux:'));
 	assert.match(linux, /sudo dnf install luajit \(Fedora; or sudo dnf install compat-lua, then export LUA=lua-5\.1\)/);
 });
 
-test('inside a valid pack: its pack.json is checked', async () => {
+test('inside a valid pack: its pack.json is checked', { skip: skipDoctor }, async () => {
 	const { code, lines } = await run(good({ cwd: path.join(JOE, 'guides') }));
 	assert.equal(code, 0);
 	assert.match(lines.at(-1), /^ok {2}pack\.json: joe 1\.2\.0/);
 });
 
-test('doctor <dir> checks that pack; two folders, or one without pack.json, are a usage error', async () => {
+test('doctor <dir> checks that pack; two folders, or one without pack.json, are a usage error', { skip: skipDoctor }, async () => {
 	const one = await run(good(), [JOE]);
 	assert.equal(one.code, 0);
 	assert.match(one.lines.at(-1), /^ok {2}pack\.json: joe 1\.2\.0/);
@@ -127,7 +128,7 @@ test('doctor <dir> checks that pack; two folders, or one without pack.json, are 
 	assert.match(none.lines[0], /no pack\.json in /);
 });
 
-test('our guides reached through a symlink are checked as ours', async () => {
+test('our guides reached through a symlink are checked as ours', { skip: skipDoctor }, async () => {
 	const { OFFICIAL_DIR } = require('../tools/lib/dsl/project');
 	const link = path.join(tmpdir(), 'guides-link');
 	fs.symlinkSync(OFFICIAL_DIR, link, 'dir');
@@ -135,7 +136,7 @@ test('our guides reached through a symlink are checked as ours', async () => {
 	assert.match(lines.at(-1), /^ok {2}pack\.json: guides /, lines.join('\n'));
 });
 
-test('a pack with an invalid pack.json: its diagnostics are printed', async () => {
+test('a pack with an invalid pack.json: its diagnostics are printed', { skip: skipDoctor }, async () => {
 	const dir = tmpdir();
 	fs.writeFileSync(path.join(dir, 'pack.json'), JSON.stringify({ id: 'lookup', title: 'T', author: 'A', version: '1', license: 'MIT' }));
 	const { code, lines } = await run(good(), ['--pack', dir]);

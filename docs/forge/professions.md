@@ -58,7 +58,10 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
 - **Get N <material>**: one material, its ways as the window's choice rows; sized to the crafts up to the
   next trainer visit (bands of one material that only a recipe visit separates share it). A fork way's
   steps and every band have their own section, so a get's count is what the bags must hold.
-- **Buy N <vendor good>**: a section's vendor goods at one stop.
+- **Buy N <vendor good>**: a section list's vendor goods at one stop, before its first craft; then in each later
+  group's section the goods of that group's crafts again, `when !has <item> xN` (that group's need): a player
+  who bought up front still holds them and passes it, one who joined past the first section (the engine passes a
+  section once the skill is past its end) is told to buy them there.
 - **Train <Rank> <Profession>** after the first gets of its section (one trip trains it and learns the
   first recipe), with the rank's level gate as a goal of the step (`level N`: the data's Journeyman 10, Expert 20,
   Artisan 35, or the route's where higher), so the step holds and says so until then; **Learn <recipe>** (`learn

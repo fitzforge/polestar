@@ -169,7 +169,10 @@ end
 -- s in capitals as the client's languages write them. Lua's upper() knows
 -- ASCII alone ("Jäger" -> "JäGER", "Охотник" stays as it is): the small
 -- letters of Latin-1, Latin Extended-A and Cyrillic, two bytes in UTF-8, are
--- raised here too (ß and the rest keep their form).
+-- raised here too (ß and the rest keep their form). In Turkish (Polestar
+-- showing trTR) the dotted and dotless i keep their own capitals: i -> İ,
+-- ı -> I ("bilgi ışık" -> "BİLGİ IŞIK"); not in a text holding a texture,
+-- atlas or link escape, whose paths must stay as they are.
 local function upperChar(a, b)
 	local cp = (a:byte() % 32) * 64 + (b:byte() % 64)
 	local up = cp
@@ -187,13 +190,21 @@ local function upperChar(a, b)
 	if up == cp then return a .. b end
 	return string.char(0xC0 + math.floor(up / 64), 0x80 + up % 64)
 end
+local function turkish()
+	local N = ns.Names
+	return N and N.Language and N.Language() == "trTR"
+end
 function ns.Upper(s)
-	return (tostring(s or ""):upper():gsub("([\192-\223])([\128-\191])", upperChar))
+	s = tostring(s or "")
+	if turkish() and not s:find("|[TAH]") then
+		s = s:gsub("i", "\196\176"):gsub("\196\177", "I")
+	end
+	return (s:upper():gsub("([\192-\223])([\128-\191])", upperChar))
 end
 
 -- The interface's translations made with AI (tools/lib/i18n/locales.js,
 -- status "ai"; tests/i18n.test.js keeps the two lists equal).
-ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, zhCN = true, zhTW = true }
+ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
 
 -- True when Polestar shows an AI-made translation: the language it shows
 -- (Polestar.Names.Language) is one of AI_LOCALES and its file filled L.
@@ -905,6 +916,22 @@ function ns.RegisterEvent(event, fn, unit)
 	return true
 end
 
+-- The client can send dozens of quest-log updates in one frame. Readers
+-- refreshing a display or scheduling later work need its final contents once.
+-- Cache invalidation and handlers reacting to individual events stay immediate.
+do
+	local pending = false
+	local function refresh()
+		pending = false
+		ns.Fire("QUEST_LOG_REFRESH")
+	end
+	ns.RegisterEvent("QUEST_LOG_UPDATE", function()
+		if pending then return end
+		pending = true
+		ns.After(0, refresh)
+	end)
+end
+
 function ns.UnregisterEvent(event, fn, unit)
 	local bus = buses[unit or ""]
 	local list = bus and bus.handlers[event]
@@ -1483,6 +1510,9 @@ function ns.CharState()
 	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
 	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
 	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
+	-- Quest id -> true: completed quests the player left out of the XP bar's quest XP (QoL/QuestXP.lua, its
+	-- right-click menu); forgotten when the quest leaves the log.
+	if type(s.questXPOff) ~= "table" then s.questXPOff = {} end
 	-- Guide id -> true: the guides finished as the catch-up passed them whole with quests of them not done
 	-- (Engine.GetGuideState's "passed", #5389), forgotten as guideDone.
 	if type(s.guidePassed) ~= "table" then s.guidePassed = {} end

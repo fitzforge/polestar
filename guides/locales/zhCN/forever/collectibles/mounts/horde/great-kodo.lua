@@ -18,10 +18,10 @@ return {
 	["{npc:3690}, riding trainer"] = "{npc:3690}，骑术训练师",
 
 	-- Step 2: Your free great kodo
-	["Your free great kodo"] = "",
+	["Your free great kodo"] = "你的免费大型科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:99202} Swift as the Wind · {quest:99217} An Epic Ride
-	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "",
-	["pick your great kodo"] = "",
+	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "{npc:3685}接收{quest:99202}并提供{quest:99217}：与他身旁的每只装甲科多兽对话，然后回到{npc:3685}处，选择你喜欢的一只作为奖励。",
+	["pick your great kodo"] = "选择你的大型科多兽",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:3685} Harb Clawhoof
-	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "通过上面的任务，你的第一只大型科多兽是免费的。{npc:3685}出售其他颜色（在永久服客户端中每只200金）：想买哪只都可以，也可以都不买。",
 	-- {item:18793} Great White Kodo
 	["{item:18793}, 200g"] = "{item:18793}，200金",
 	-- {item:18794} Great Brown Kodo

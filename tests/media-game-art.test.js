@@ -8,7 +8,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const gameArt = require('../tools/media/game-art');
+const { command, tool } = require('./helpers/commands');
+const [gameArt, skipGameArt] = tool('media/game-art.js');
 const { fetchText, BUILDS_URL } = require('../tools/lib/data/wago');
 const { tmpdir } = require('./helpers/tmp');
 
@@ -45,7 +46,7 @@ function cache() {
 
 const header = (addon) => fs.readFileSync(path.join(addon, 'Theme', 'Looks', 'GameArt.lua'), 'utf8').split('\n')[1];
 
-test('game-art --offline reads the newest cached build holding its tables and asks wago.tools nothing', async () => {
+test('game-art --offline reads the newest cached build holding its tables and asks wago.tools nothing', { skip: skipGameArt }, async () => {
 	const { sourcesDir, addon } = cache();
 	const calls = [];
 	const fetchImpl = async (url) => calls.push(url) && assert.fail(`fetched ${url}`);
@@ -54,7 +55,7 @@ test('game-art --offline reads the newest cached build holding its tables and as
 	assert.match(header(addon), /build 1\.60\.1\.70500\./);
 });
 
-test('with wago.tools down, game-art falls back to the cached build holding its tables', async () => {
+test('with wago.tools down, game-art falls back to the cached build holding its tables', { skip: skipGameArt }, async () => {
 	const { sourcesDir, addon } = cache();
 	const calls = [];
 	const fetchImpl = async (url) => {
@@ -66,7 +67,7 @@ test('with wago.tools down, game-art falls back to the cached build holding its 
 	assert.match(header(addon), /build 1\.60\.1\.70500\./);
 });
 
-test('wago.tools 429/5xx are retried after each delay, then fail; a 404 fails at once', async () => {
+test('wago.tools 429/5xx are retried after each delay, then fail; a 404 fails at once', { skip: skipGameArt }, async () => {
 	const waits = [];
 	const wait = async (ms) => waits.push(ms);
 	const respond = (statuses) => {
