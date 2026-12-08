@@ -1060,6 +1060,36 @@ emit({ tabs = s.tabs, order = s.dungeonPickup and s.dungeonPickup["{KEY}"] or fa
 	assert_eq!(after["steps"], json!(from_undercity()));
 }
 
+// #4993: on cold login the client can supply the player position only when the world opens.
+#[test]
+fn restored_pickup_route_uses_the_login_position_4993() {
+	let pack = default_pack();
+	let first = run(
+		&pack,
+		&k(r#"
+assert(D.PickUp("{KEY}"))
+emit(Polestar.CharState().dungeonPickup["{KEY}"])"#),
+		Opts::default(),
+	)
+	.remove(0);
+	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ {GID:?} }}, activeTab = 1, dungeonPickup = {{ [{KEY:?}] = {} }} }}", lua_value(&first));
+	let [map, x, y] = BARRENS;
+	let cold = format!(
+		r#"{saved}
+local fire = stub.fire
+stub.fire = function(event, ...)
+	if event == "PLAYER_ENTERING_WORLD" then stub.world.moveTo({map}, {x}, {y}) end
+	return fire(event, ...)
+end"#
+	);
+	let script = r#"local g = Polestar.Engine.GetGuide()
+emit({ tabs = tabIds(), active = g and g.id or false, steps = describe(g) })"#;
+	let login = run(&pack, script, Opts { at: None, saved: Some(cold), ..Default::default() }).remove(0);
+	let reload = run(&pack, script, Opts { at: Some(BARRENS), saved: Some(saved), ..Default::default() }).remove(0);
+	assert_eq!(reload, json!({ "tabs": [GID], "active": GID, "steps": barrens_first() }));
+	assert_eq!(login, reload, "the route plans from the Barrens on both cold login and reload");
+}
+
 #[test]
 fn nothing_left_to_pick_up_pickup_says_so_and_builds_no_guide() {
 	let pack = default_pack();
@@ -3959,6 +3989,47 @@ emit({ got = got, other = other, rotation = Polestar.Codex.Quest(90900).rotation
 	assert_eq!(out["other"], false, "a quest of no rotation stays required");
 }
 
+// #5228 (Besmer, Zul'Farrak's pick-up guide): Fahrad offers Fool Me Twice only once a letter has come, which arrives
+// in a capital city's mailbox after the earlier Rogue quests, and the guide sent a level 49 rogue to Ravenholdt with
+// nothing to take. A quest the Codex marks byLetter keeps its accept, required, and the goal itself says how the
+// letter comes; another quest's accept stays as it was.
+#[test]
+fn a_quest_offered_after_a_letter_says_so_on_its_accept_5228() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["6707"] = sideless_npc(6707, "Fahrad", 1421, 60, 40);
+	c["quests"]["80526"] = page_quest(80526, "Fool Me Twice", Value::Null, 6707, 6707);
+	c["quests"]["80526"]["xp"] = json!(470);
+	c["quests"]["80526"]["byLetter"] = json!(true);
+	i["forever"]["quests"]["80526"] = json!({ "area": 209, "xp": 470 });
+	let own = pack_of(&c, &i);
+	let out = run(
+		&own,
+		&k(r#"
+local accept, other
+for _, s in ipairs((D.PickupGuide("{KEY}") or { steps = {} }).steps) do
+	for _, g in ipairs(s.goals) do
+		if g.t == "accept" and g.quest == 80526 then accept = g end
+		if g.t == "accept" and g.quest == 1010 then other = g end
+	end
+end
+local function lettered(g) return type(g.note) == "string" and g.note:find("letter", 1, true) ~= nil end
+emit({ found = accept ~= nil, optional = accept and accept.optional or false, note = accept and accept.note or false,
+	flag = Polestar.Codex.Quest(80526).byLetter or false, other = other == nil and "none" or lettered(other) })"#),
+		Opts::default(),
+	)
+	.remove(0);
+	assert_eq!(out["found"], true, "{out}");
+	assert_eq!(out["flag"], true, "the Codex carries the flag");
+	assert_eq!(out["optional"], false, "the quest stays to do");
+	assert_eq!(
+		out["note"], "Offered only after a letter: once you have the level and the earlier quests, visit a capital city and the letter arrives in its mailbox.",
+		"on the goal, which compact mode shows"
+	);
+	assert_eq!(out["other"], false, "a quest with no letter keeps its accept as it was");
+}
+
 // #3138 (Meta): Zorbin Fandazzle sells only once Zapped Giants is handed in, and the bags-full stop sent a player to
 // him before that. Codex.WithRole("vendor") and ("repair") leave out an NPC whose `vendorAfter` quest isn't done, and
 // take him back after the hand-in.
@@ -4348,6 +4419,113 @@ emit(r)"#
 	assert_eq!(out["otherGuide"], complete, "{out}");
 	assert_eq!(out["again"], back, "{out}");
 	assert_eq!(out["questsDone"], complete, "{out}");
+}
+
+/// How Return to Dalar (1016) is done in the #5357 tests.
+#[derive(Clone, Copy, Debug)]
+enum FollowUp5357 {
+	/// As The God Hakkar: an item with no source of its own, made from one (madeFrom) that only an NPC of the keep
+	/// drops, as the Filled Egg of Hakkar from the Essence of Hakkar in the Sunken Temple.
+	Made,
+	/// A kill of an NPC who stands only in the keep.
+	Kill,
+	/// As Made, the part dropped by an NPC out in Silverpine too: not one only the keep gives.
+	MadeOutsideToo,
+}
+
+/// The fixture with Return to Dalar (1016) done as `how` says.
+fn follow_up_5357(how: FollowUp5357) -> CodexPack {
+	let (mut c, i) = fixture_parts();
+	let npc = |id: i32, name: &str, instance: Value, spawns: Value| {
+		json!({ "id": id, "name": name, "level": 24, "levelMax": null, "faction": null, "rare": false, "elite": true, "boss": false,
+			"instance": instance, "roles": [], "spawns": spawns })
+	};
+	c["npcs"]["90590"] = npc(90590, "Arugal's Champion", json!("shadowfang-keep"), json!([]));
+	let item = |id: i32, name: &str, sources: Value| json!({ "id": id, "name": name, "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": sources });
+	match how {
+		FollowUp5357::Kill => {
+			c["quests"]["1016"]["objectives"] = json!([{ "type": "kill", "id": 90590, "count": 1, "text": "Arugal's Champion" }]);
+		}
+		FollowUp5357::Made | FollowUp5357::MadeOutsideToo => {
+			let mut sources = vec![json!({ "type": "drop", "npc": 90590, "chance": 100.0, "instance": "shadowfang-keep" })];
+			if matches!(how, FollowUp5357::MadeOutsideToo) {
+				c["npcs"]["90593"] = npc(90593, "Silverpine Thief", Value::Null, json!([{ "map": 1421, "x": 50, "y": 50, "f": "e" }]));
+				sources.push(json!({ "type": "drop", "npc": 90593, "chance": 20.0 }));
+			}
+			c["items"]["90592"] = item(90592, "Essence of Arugal", json!(sources));
+			c["items"]["90591"] = item(90591, "Filled Vessel", json!([]));
+			c["quests"]["1016"]["objectives"] = json!([{ "type": "item", "id": 90591, "count": 1, "text": "Filled Vessel", "madeFrom": [90592] }]);
+		}
+	}
+	pack_of(&c, &i)
+}
+
+const PLAN_5357: &str = r#"
+local plan = D.PickupPlan("{KEY}")
+local function ids(list) local o = {} for _, t in ipairs(list or {}) do o[#o + 1] = (t.quest or t).id end return o end
+local pre = {}
+for _, t in ipairs(plan.take) do if t.quest.id == 1016 then pre = ids(t.pre) end end
+emit({ take = ids(plan.take), pre = pre, carried = ids(plan.carried) })"#;
+
+fn before_the_run_5357() -> Opts {
+	Opts { done: vec![1098, 1740, 1010, 1011], log: vec![1013], ready: vec![1014], ..Default::default() }
+}
+
+// #5357 (pattern): The Ancient Egg ready in the log, The God Hakkar (its follow-up, done inside) still to take. The
+// guide hands the first in and takes the second before the run, not after it ("Next run"). The God Hakkar's one
+// objective is the Filled Egg of Hakkar, which no source gives: it is made from the Essence of Hakkar, which drops
+// only in the Sunken Temple (Made); a kill inside (Kill) is the plain case.
+#[test]
+fn a_page_quest_ready_in_the_log_is_handed_in_before_the_run_for_its_follow_up_done_inside_5357() {
+	for how in [FollowUp5357::Made, FollowUp5357::Kill] {
+		let pack = follow_up_5357(how);
+		let out = run(&pack, &k(PLAN_5357), before_the_run_5357()).remove(0);
+		assert_eq!(out["take"], json!([1016]), "{how:?}: the follow-up is taken before the run: {out}");
+		assert_eq!(out["pre"], json!([1014]), "{how:?}: after handing in the quest ready in the log: {out}");
+		// The guide followed: the first handed in, the follow-up done inside and ready. The hand-in trip after the
+		// run hands it in and offers no follow-up for another run.
+		let script = k(r#"
+local plan = D.HandinPlan("{KEY}")
+local hand, ups = {}, {}
+for _, h in ipairs(plan.hand) do hand[#hand + 1] = h.quest.id end
+for _, f in ipairs(D.HandinFollowUps(plan)) do ups[#ups + 1] = f.rec.id end
+emit({ hand = hand, ups = #ups })"#);
+		let after = run(&pack, &script, Opts { done: vec![1098, 1740, 1010, 1011, 1014], log: vec![1013], ready: vec![1016], ..Default::default() }).remove(0);
+		assert_eq!(after, json!({ "hand": [1016], "ups": 0 }), "{how:?}: {after}");
+	}
+}
+
+// #5357, the other way: the part the follow-up's item is made from drops out in the world too, so the follow-up
+// is no quest only the instance completes. It stays the hand-in guide's, as Return to Dalar does (#2765).
+#[test]
+fn a_follow_up_whose_item_is_made_from_a_part_that_drops_outside_too_is_not_taken_before_the_run_5357() {
+	let pack = follow_up_5357(FollowUp5357::MadeOutsideToo);
+	let out = run(&pack, &k(PLAN_5357), before_the_run_5357()).remove(0);
+	assert_eq!(out["take"], json!({}), "{out}");
+	assert_eq!(out["carried"], json!([1013, 1014]), "{out}");
+}
+
+// #5357 (pattern), the guide: Dalar takes the quest ready in the log and gives its follow-up in one stop, before
+// the way in. The quest's accept and objective ride along, done already (as for any quest in the log, #1256):
+// the player is left the hand-in and the accept.
+#[test]
+fn the_pick_up_guide_hands_in_the_quest_ready_in_the_log_and_takes_its_follow_up_before_the_entrance_5357() {
+	let pack = follow_up_5357(FollowUp5357::Made);
+	let script = k(r#"
+-- The head in the bags: the log's line for it finished.
+stub.world.onQuest(1014, { { text = "Head of Arugal: 1/1", type = "item", required = 1, fulfilled = 1 } })
+local steps = describe(D.PickupGuide("{KEY}"))
+D.PickUp("{KEY}")
+local E = Polestar.Engine
+E.Goto(1)
+local open = {}
+for gi, g in ipairs(E.GetStepView(1).goals) do
+	if g.quest and not E.GoalDone(1, gi) then open[#open + 1] = g.t .. ":" .. g.quest end
+end
+emit({ steps = steps, open = table.concat(open, " ") })"#);
+	let out = run(&pack, &script, Opts { whole: true, ..before_the_run_5357() }).remove(0);
+	assert_eq!(out["steps"], json!([{ "title": "Dalar Dawnweaver", "goals": "accept:1014 collect:1014 turnin:1014 accept:1016" }, one_at_a_time()[3]]), "{out}");
+	assert_eq!(out["open"], json!("turnin:1014 accept:1016"), "{out}");
 }
 
 // While you're here's dungeon pick-ups (Dungeons.TakeNow, behavior.whileHereDungeons) offer a planned quest only

@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "{skill:762} (Geselle)",
 	-- {npc:7953} Xar'Ti · {npc:7952} Zjolnir · {area:367} Sen'jin Village · {zone:1411} Durotar · {skill:762} Riding · {faction:530} Darkspear Trolls · {quest:99201} Swift as the Wind
-	["{npc:7953} and {npc:7952}'s raptors are in {area:367} on the {zone:1411} coast. At 60 {npc:7953} teaches Journeyman {skill:762} to Trolls for 1,000g (10% less at Honored with {faction:530}). Take {npc:7953}'s quest, {quest:99201}, as you train: it sends you to {npc:7952} for your free first swift raptor. Other races train it at their own race's riding trainer. More swift raptors cost 200g each here."] = "",
+	["{npc:7953} and {npc:7952}'s raptors are in {area:367} on the {zone:1411} coast. At 60 {npc:7953} teaches Journeyman {skill:762} to Trolls for 1,000g (10% less at Honored with {faction:530}). Take {npc:7953}'s quest, {quest:99201}, as you train: it sends you to {npc:7952} for your free first swift raptor. Other races train it at their own race's riding trainer. More swift raptors cost 200g each here."] = "{npc:7953} und die Raptoren von {npc:7952} stehen in {area:367} an der Küste von {zone:1411}. Auf Stufe 60 lehrt {npc:7953} Trolle {skill:762} (Geselle) für 1.000g (10% weniger bei Wohlwollend mit {faction:530}). Nimm die Quest von {npc:7953}, {quest:99201}, beim Training an: Sie schickt dich zu {npc:7952} für deinen kostenlosen ersten schnellen Raptor. Andere Rassen lernen es beim Reitlehrer ihrer eigenen Rasse. Weitere schnelle Raptoren kosten hier je 200g.",
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}, Reitlehrer",
 
 	-- Step 2: Your free swift raptor
-	["Your free swift raptor"] = "",
+	["Your free swift raptor"] = "Dein kostenloser schneller Raptor",
 	-- {npc:7952} Zjolnir · {quest:99201} Swift as the Wind · {quest:99218} An Epic Ride
-	["{npc:7952} takes {quest:99201} and offers {quest:99218}: talk to each armored raptor beside him, then go back to {npc:7952} and pick the one you like as your reward."] = "",
-	["pick your swift raptor"] = "",
+	["{npc:7952} takes {quest:99201} and offers {quest:99218}: talk to each armored raptor beside him, then go back to {npc:7952} and pick the one you like as your reward."] = "{npc:7952} nimmt {quest:99201} an und bietet {quest:99218} an: Sprich mit jedem gepanzerten Raptor neben ihm, geh dann zu {npc:7952} zurück und wähle den aus, der dir als Belohnung gefällt.",
+	["pick your swift raptor"] = "wähle deinen schnellen Raptor aus",
 
 	-- Step 3: Raptor Riding for other races
 	-- {spell:10861} Raptor Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Wähle eine Farbe",
 	-- {npc:7952} Zjolnir
-	["Your first swift raptor is free through the quest above. {npc:7952} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift raptor is free through the quest above. {npc:7952} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "Dein erster schneller Raptor ist kostenlos über die Quest oben. {npc:7952} verkauft die anderen Farben (je 200g im Forever-Client): Kauf, welche du willst, oder keine.",
 	-- {item:18788} Swift Blue Raptor
 	["{item:18788}, 200g"] = "{item:18788}, 200g",
 	-- {item:18789} Swift Olive Raptor
