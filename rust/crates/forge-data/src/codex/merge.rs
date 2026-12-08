@@ -538,6 +538,52 @@ fn public_timed(public: &V, quest_id: f64) -> bool {
 	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
 }
 
+/// The quest's items that leave the bags a while after the player gets them (data/forever items.json `duration`, the
+/// client's DurationInInventory in seconds): an item objective, or the item the quest hands over. One line each, for
+/// the quest's `how` after any public how-it's-done text (#4691: the Undamaged Venom Sac, 30 minutes from looting).
+fn item_timers(q: &V, items: &V) -> Vec<String> {
+	let mut ids: Vec<String> = q.get("objectives").items().iter().filter(|o| o.get("type").as_str() == Some("item")).map(|o| kstr(&o.get("id"))).collect();
+	if !q.get("sourceItem").is_nullish() {
+		ids.push(kstr(&q.get("sourceItem")));
+	}
+	let mut seen: FxHashSet<String> = FxHashSet::default();
+	let mut out = Vec::new();
+	for id in ids {
+		if !seen.insert(id.clone()) {
+			continue;
+		}
+		let it = items.get(&id);
+		let secs = it.get("duration").num();
+		let name = it.get("name");
+		let Some(name) = name.as_str() else { continue };
+		if !(secs >= 60.0) {
+			continue;
+		}
+		out.push(format!("{name} leaves your bags {} after you get it.", timer_span(secs)));
+	}
+	out
+}
+
+/// How long an item lasts, in the unit a player reads it in: whole hours as hours (under 3 days), whole days as days;
+/// otherwise minutes under 2 hours, "about" so many hours under 3 days, and "about" so many days beyond (Tanaris Field
+/// Sampling's samples last 121 minutes: "about 2 hours"; Mechanical Romance's accelerant 1,426,400 seconds: "about 17
+/// days", never "23773 minutes").
+fn timer_span(secs: f64) -> String {
+	let unit = |n: i64, one: &str| if n == 1 { format!("1 {one}") } else { format!("{n} {one}s") };
+	let (hour, day) = (3600.0, 86400.0);
+	if secs % day == 0.0 && secs >= 3.0 * day {
+		unit((secs / day) as i64, "day")
+	} else if secs % hour == 0.0 && secs < 3.0 * day {
+		unit((secs / hour) as i64, "hour")
+	} else if secs < 2.0 * hour {
+		unit((secs / 60.0).round() as i64, "minute")
+	} else if secs < 3.0 * day {
+		format!("about {}", unit((secs / hour).round() as i64, "hour"))
+	} else {
+		format!("about {}", unit((secs / day).round() as i64, "day"))
+	}
+}
+
 /// The instance whose first visit opens a quest's offer, by our public mechanics (a `delayed-offer` param with
 /// `enter`, the instance's map id: Rabine Saturna offers A Reliquary of Purity only after a Dire Maul visit, #5278):
 /// the dungeon pick-up guide goes in once before her.
@@ -2429,9 +2475,12 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if !pre.get("parent").is_undef() {
 				o.set("parent", pre.get("parent"));
 			}
-			// How it is done beyond its objectives, our public words (#2714), for Lookup's quest steps.
-			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
-				o.set("how", how);
+			// How it is done beyond its objectives, our public words (#2714), for Lookup's quest steps, then how long
+			// a quest item lasts in the bags (#4691).
+			let mut how: Vec<String> = public_how(&inputs.mechanics_public, idf).into_iter().collect();
+			how.extend(item_timers(&q, &fv.items));
+			if !how.is_empty() {
+				o.set("how", how.join(" "));
 			}
 			// The facts about taking it, on its accept (#4898).
 			if let Some(how) = public_how_accept(&inputs.mechanics_public, idf) {
@@ -3112,6 +3161,32 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert!(codex.quests.get("4866").get("timed").truthy());
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
+	}
+
+	// #4691 (LaboredGuineaPig): the Undamaged Venom Sac (9322) leaves the bags 30 minutes after it is looted (the
+	// client's ItemSparse DurationInInventory, 1800 seconds, our items' `duration`), and Lookup's Zul'Farrak pick-up step
+	// for Undamaged Venom Sac (2934) said only to turn it in. Every quest whose item objective or handed-over item has a
+	// duration says how long it lasts, after any public how-it's-done text; an item with none says nothing.
+	#[test]
+	fn a_quest_item_that_leaves_the_bags_says_how_long_it_lasts_4691() {
+		let quests = r#"{ "2934": { "id": 2934, "title": "Undamaged Venom Sac", "objectives": [{ "type": "item", "id": 9322, "count": 1 }] },
+			"5": { "id": 5, "title": "A Vial", "sourceItem": 50, "objectives": [{ "type": "item", "id": 51, "count": 2 }] },
+			"6": { "id": 6, "title": "No Clock", "objectives": [{ "type": "item", "id": 60, "count": 1 }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.forever.items = parse_json(
+			r#"{ "9322": { "id": 9322, "name": "Undamaged Venom Sac", "duration": 1800 }, "50": { "id": 50, "name": "Glass Vial", "duration": 7200 },
+			"51": { "id": 51, "name": "Ink", "duration": 60 }, "60": { "id": 60, "name": "Rock" } }"#,
+		)
+		.unwrap();
+		let codex = merge_codex(&i);
+		assert_eq!(codex.quests.get("2934").get("how").as_str(), Some("Undamaged Venom Sac leaves your bags 30 minutes after you get it."));
+		assert_eq!(codex.quests.get("5").get("how").as_str(), Some("Ink leaves your bags 1 minute after you get it. Glass Vial leaves your bags 2 hours after you get it."));
+		assert!(codex.quests.get("6").get("how").is_nullish(), "an item with no duration says nothing");
+		// Long or uneven timers read in hours or days, never thousands of minutes (Tanaris Field Sampling's samples,
+		// 7,260 seconds; Mechanical Romance's accelerant, 1,426,400 seconds; Children's Week's whistles, 48 hours).
+		for (secs, want) in [(7260.0, "about 2 hours"), (1426400.0, "about 17 days"), (172800.0, "48 hours"), (259200.0, "3 days"), (5400.0, "90 minutes")] {
+			assert_eq!(timer_span(secs), want, "{secs} seconds");
+		}
 	}
 
 	// #5278: Rabine Saturna offers A Reliquary of Purity (5527) only after the player has been inside Dire Maul (429);
