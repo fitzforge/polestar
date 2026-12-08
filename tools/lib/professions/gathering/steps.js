@@ -24,6 +24,7 @@ const { FACTIONS, zoneName, fmt } = require('./common');
 const { header } = require('../../generated');
 const { ZONES, HERB_NODES, MINING_NODES } = require('./tables');
 const { INSTRUCTION, TIP_MAX } = require('../tips');
+const { bookRead } = require('../describe');
 
 // A node kind as a row names it: the vein or deposit word dropped, Forever's starter kinds (Wilted Peacebloom,
 // Poor Copper Vein, Large Chunk of Amber) under the kind they share.
@@ -359,8 +360,9 @@ function renderRoute(ctx, prof, route) {
 						continue;
 					}
 					if (r.minSkill > skill) errs.push(`${r.name} needs skill ${r.minSkill}; the route is at ${skill}`);
-					step('buy', `Buy ${itemName(e.book)}${e.row ? ` · ${e.row}` : ''}`, e.tip, [`  buy ${e.book} x1 nearest`, `  auction ${e.book} x1`]);
-					step('train', `Read ${itemName(e.book)}`, `Teaches ${r.name} ${P}: skill ${r.minSkill}, level ${r.minLevel}.`, [...(r.minLevel > 1 ? [`  level ${r.minLevel}`] : []), `  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
+					const read = bookRead(P, r.name);
+					step('buy', `Buy ${itemName(e.book)}${e.row ? ` · ${e.row}` : ''}`, e.tip, [`  when ${read.when}`, `  buy ${e.book} x1 nearest`, `  auction ${e.book} x1`]);
+					step('train', `Read ${itemName(e.book)}`, `Teaches ${r.name} ${P}: skill ${r.minSkill}, level ${r.minLevel}.`, [`  ${read.label}`, ...(r.minLevel > 1 ? [`  level ${r.minLevel}`] : []), `  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
 					rank = r.name;
 				} else if (e.pagle) {
 					for (const s of F.artisanSteps(ctx)) step('quest', s.title, s.tip, s.lines.map((l) => `  ${l}`));
