@@ -1756,7 +1756,6 @@ L["Simplified Chinese"] = "Basitleştirilmiş Çince"
 L["Traditional Chinese"] = "Geleneksel Çince"
 L["Turkish"] = "Türkçe"
 L["General"] = "Genel"
-L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
 L["Say when I've outlevelled a guide"] = "Bir rehberin seviyesini geçtiğimde haber ver"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "Seviyen rehberinkini geçtiğinde rehber penceresinde, her oturumda rehber başına bir kez, seviyene uyan bir rehberle birlikte bir bildirim. Kapalı: bildirim yok; rehber olduğu gibi kalır."
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "Rune of Teleportation'ı olmayan bir Mage için, rünü satın alıp ışınlanmak rotadan daha hızlıysa, onu satan yakındaki bir satıcı da."
@@ -1776,6 +1775,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 -- L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."] = ""
 -- L["Wait for Wayfarer"] = ""
 -- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
+-- L["The language Polestar shows and the sounds it plays."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -4824,7 +4824,6 @@ L["Transport"] = "Ulaşım"
 L["Transport sound"] = "Ulaşım sesi"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "Nadir yaratık uyarısı, ulaşım afişi, dikkat kartı ve sınıf görevi kartı: boyutları, görünümleri, hareketleri, sesleri ve ekranda kalma süreleri."
 L["Card chime"] = "Kart çan sesi"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Rehber penceresinin üzerinde bir dikkat kartı göründüğünde (yeni açılan bir zindan, Auction House'tan alınacaklar, daha yeni bir Polestar) ve bir sınıf görevi zincirinin kartı rehber penceresinde ilk kez göründüğünde kısa bir çan sesi. Seviye atlayınca çıkan büyü kartları ve eski rank kartları sessiz kalır. Oyunun ses efektleri kapalıyken kapalıdır."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Zindan takipçisi"
@@ -5992,118 +5991,20 @@ L["Change it later with %s"] = "Sonra %s ile değiştirebilirsin"
 -- L["%d places · ranked by travel time"] = ""
 -- L["Search a place, service or NPC..."] = ""
 
--- Session.lua
--- L["Every objective is done: search stopped."] = ""
--- L["Objective done: %s. Still searching for %d quest(s)."] = ""
-
--- Channels.lua
--- L["The group finder could not join its channel %s. If a line above says why (a password, a ban), the finder can't search until that is lifted."] = ""
--- L["it has a password: the finder can't join it"] = ""
--- L["a password was set on it"] = ""
--- L["you are banned from it: the finder can't search there"] = ""
--- L["a player was banned"] = ""
--- L["a player was kicked"] = ""
--- L["it has a new owner"] = ""
--- L["The group finder's channel %s: %s."] = ""
--- L["channel not joined"] = ""
--- L["The group finder is off. Turn it on in its panel or in Polestar's settings."] = ""
--- L["Testing the channels, results in %d s..."] = ""
--- L["%s: works (message came back)."] = ""
--- L["%s: accepted, no echo (unsure)."] = ""
--- L["%s: refused (%s)."] = ""
--- L["%s: not available (%s)."] = ""
--- L["Search channel in use: %s."] = ""
--- L["No channel answered. Only whisper replies will work."] = ""
-
--- Comm.lua
--- L["Searching is off inside an instance."] = ""
--- L["Wait %d s before searching again."] = ""
--- L["No quest to search for: kill, named, loot or group quests in progress."] = ""
--- L["The finder's channel cannot send right now. Try /polestar finder test."] = ""
--- L["Search sent on %s for %d quest(s)."] = ""
--- L["No one found in 5 minutes: no more asking. Press Find a group to try again."] = ""
--- L["Search stopped."] = ""
-
--- Matcher.lua
--- L["%s is on %s (%s)."] = ""
--- L["is looking too"] = ""
-
--- Group.lua
--- L["Invited %s (same quest)."] = ""
--- L["Asked %s to invite me (same quest)."] = ""
--- L["The game asks you to accept %s's invitation by hand."] = ""
--- L["Grouped with %s."] = ""
--- L["Group full: search stopped."] = ""
-
--- Messages.lua
--- L["this quest"] = ""
-
--- Leave.lua
--- L["You left the group."] = ""
-
--- Announce.lua
--- L["The looking-for-group channel is not joined (join it in the chat options)."] = ""
--- L["The General channel is not joined here."] = ""
--- L["Wait %d s before announcing again."] = ""
--- L["The announce message is turned off or empty: see Messages."] = ""
-
--- UI/Widgets.lua
--- L["You are both in a group: groups do not merge."] = ""
--- L["Only your group leader can invite."] = ""
--- L["Your group is full."] = ""
--- L["kill"] = ""
--- L["named"] = ""
--- L["loot"] = ""
--- L["group"] = ""
--- L["same zone"] = ""
--- L["other zone"] = ""
--- L["invited"] = ""
--- L["pending"] = ""
--- L["in a group"] = ""
--- L["done"] = ""
--- L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = ""
-
--- UI/Panel.lua
--- L["After your search, with a player who shares a quest with you; both need it on."] = ""
--- L["Let others find me"] = ""
--- L["Answers other players' searches for your quests with a hidden whisper."] = ""
--- L["Keep searching"] = ""
--- L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = ""
--- L["Open near my quest"] = ""
--- L["Opens this panel near an objective of a quest worth a group."] = ""
--- L["The messages said for you, each only on your click or key, and the hello and goodbye box."] = ""
--- L["Searching…"] = ""
--- L["Search again"] = ""
--- L["Searching for %s"] = ""
--- L["Goodbye & leave"] = ""
--- L["Leave the group"] = ""
--- L["You lead the group (%d/%d): you can invite more players."] = ""
--- L["In a group: only its leader can invite."] = ""
--- L["Hide the players found (%d)"] = ""
--- L["Show the players found (%d)"] = ""
--- L["Searching… asked again every 10 s until someone is found, for up to 5 minutes."] = ""
--- L["No one found yet. Players who search for your quests later show up here."] = ""
--- L["No one yet. Press Find a group."] = ""
--- L["Says this line in %s (at most once a minute, only on your click):"] = ""
--- L["No quest to announce."] = ""
--- L["The finder is off: it sends nothing and listens to nothing."] = ""
--- L["Stop"] = ""
--- L["Leaves the group. For a group formed through the finder, with the goodbye message on, says it first."] = ""
--- L["Leave"] = ""
--- L["Leaves the group without a word."] = ""
--- L["The finder's channel is not working: type /polestar finder test to check it."] = ""
-
--- UI/PartyBox.lua
--- L["Quests done"] = ""
--- L["Stay"] = ""
-
--- Nearby.lua
--- L["Near %s: the finder is open, Find a group is one click away."] = ""
-
--- Door.lua
--- L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = ""
--- L["Debug off."] = ""
--- L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = ""
+-- UI/Sounds.lua
+-- L["Polestar sounds"] = ""
+-- L["Sounds"] = ""
+-- L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] = ""
+-- L["Rare alert sound"] = ""
+-- L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = ""
+-- L["Guide end chime"] = ""
+-- L["A chime as you reach the end of a guide. Off while the game's sound effects are off."] = ""
+-- L["The raid warning sound with each timed quest alert: 5 minutes left, 1 minute left, and a failed quest. The chat line stays."] = ""
+-- L["Breath warning"] = ""
+-- L["The raid warning sound as your breath runs out, with Warn when out of breath on. The red edge and the taskbar flash stay."] = ""
+-- L["The quest log's open and close sounds as Free mode turns on and off."] = ""
+-- L["Game menu click"] = ""
+-- L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
@@ -6169,3 +6070,5 @@ L["Change it later with %s"] = "Sonra %s ile değiştirebilirsin"
 -- L["Do or skip what's left, and the guide ends."] = "Kalanları yap ya da atla, ardından rehber biter."
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = "Tamamlanan hedefler yerinde kalmak yerine, kompakt moddaki gibi tek bir “✓ N bitti” satırına katlanır."
 -- L["Then any of: %s"] = "Sonra şunlardan herhangi biri: %s"
+-- L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Rehber penceresinin üzerinde bir dikkat kartı göründüğünde (yeni açılan bir zindan, Auction House'tan alınacaklar, daha yeni bir Polestar) ve bir sınıf görevi zincirinin kartı rehber penceresinde ilk kez göründüğünde kısa bir çan sesi. Seviye atlayınca çıkan büyü kartları ve eski rank kartları sessiz kalır. Oyunun ses efektleri kapalıyken kapalıdır."
