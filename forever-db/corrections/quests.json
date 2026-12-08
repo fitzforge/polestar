@@ -4732,6 +4732,52 @@
 		],
 		"note": "The Paladin Cloak of the Divine Storm chain: Ursula Deline's It Must Be Destroyed (78092) follows her Earning Your Salt (78091). The merged data had no prerequisite."
 	},
+	"78124": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209843, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Nar'thalas Almanac is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409496) only gives the book (item 209843), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78127": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209844, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Dalaran Digest is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Dalaran Digest (object 409501) only gives the book (item 209844), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
 	"78132": {
 		"set": {
 			"classes": 1
@@ -4780,6 +4826,167 @@
 		],
 		"note": "Dragonslayer's Lance, Alonso's third quest, is a Warrior quest like Dragonslayer's Helm (78132)."
 	},
+	"78142": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209845, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Bewitchments and Glamours is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Spellbook (object 409562) only gives the book (item 209845), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78143": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209846, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Secrets of the Dreamers is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409692) only gives the book (item 209846), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78145": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209847, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Arcanic Systems Manual is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Manual (object 409700) only gives the book (item 209847), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78146": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209848, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Goaz Scrolls is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409717) only gives the book (item 209848), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78147": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209849, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Crimes Against Anatomy is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Spellbook (object 409735) only gives the book (item 209849), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78148": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209850, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Runes of the Sorcerer-Kings is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409731) only gives the book (item 209850), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78149": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209851, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Fury of the Land is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409711) only gives the book (item 209851), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
 	"78261": {
 		"set": {
 			"classes": 8,
@@ -4827,6 +5034,167 @@
 			"ref": "Factoruide row: class mask 8 (Rogue)"
 		},
 		"note": "The Horn of Xelthos (C's payment, from the same Dead Drop near Pyrewood Village: the Pyrewood Signet Ring) is a Rogue quest on Forever: Forever limits it to Rogues (class mask 8). The merged data had no class, so the class-quest card knew it only from the Rogue guide that takes it."
+	},
+	"79091": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 203754, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Archmage Antonidas: The Unabridged Autobiography is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Library Book (object 386691) only gives the book (item 203754), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79092": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 203755, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Archmage Theocritus' Research Journal is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Library Book (object 386759) only gives the book (item 203755), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79093": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 208860, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Rumi of Gnomeregan: The Collected Works is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Gnomish Tome (object 408014) only gives the book (item 208860), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79094": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 207972, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Lessons of Ta'zo is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Mural of Ta'zo (object 405149) only gives the book (item 207972), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79095": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 208185, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Apothecary's Metaphysical Primer is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Apothecary Society Primer (object 405879) only gives the book (item 208185), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79096": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 210177, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Ataeric: On Arcane Curiosities is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Arcane Secrets (object 410299) only gives the book (item 210177), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79097": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 208800, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Baxtan: On Destructive Magics is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Goblin Tome (object 407566) only gives the book (item 208800), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"79358": {
 		"set": {
@@ -5009,6 +5377,14 @@
 	},
 	"79535": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -5017,11 +5393,21 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "Basilisks: Should Petrification be Feared?: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 213165, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Basilisks: Should Petrification be Feared? is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Research Notes (object 421526) only gives the book (item 213165), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Basilisks: Should Petrification be Feared?: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
 	},
 	"78676": {
 		"set": {
@@ -5092,6 +5478,144 @@
 		],
 		"note": "Stepping Stones (Cozy Sleeping Bag chain) is offered at the second Burned-Out Remains, once ... and that note you found is handed in there: Horde 79007 (the Barrens remains, then Westfall), Alliance 79008 (Westfall, then the Barrens). The merged data had no prerequisite, so the c15 Horde route accepted it at the Barrens remains south of Camp Taurajo (horde/04-the-barrens:659), a step no player could do (c15 review)."
 	},
+	"79947": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215683, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Geomancy: The Stone-Cold Truth is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 423895) only gives the book (item 215683), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79948": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215815, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Defensive Magics 101 is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Manual (object 423896) only gives the book (item 215815), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79949": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215816, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Web of Lies: Debunking Myths and Legends is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 423897) only gives the book (item 215816), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79951": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215820, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Mummies: A Guide to the Unsavory Undead is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 423899) only gives the book (item 215820), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79952": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215822, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "RwlRwlRwlRwl! is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Waterlogged Book (object 423900) only gives the book (item 215822), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79953": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215824, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Ludite's Guide to Caring for Your Demonic Pet is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 423901) only gives the book (item 215824), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
 	"79980": {
 		"set": {
 			"pre": [
@@ -5144,6 +5668,14 @@
 	},
 	"79950": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -5152,14 +5684,55 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215817, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Demons and You is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Mysterious Book (object 423898) only gives the book (item 215817), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Demons and You: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+	},
+	"81947": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
 		},
-		"note": "Demons and You: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220345, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Sanguine Sorcery is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441247) only gives the book (item 220345), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"81949": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -5168,14 +5741,101 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220346, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Legends of the Tidesages is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441248) only gives the book (item 220346), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Legends of the Tidesages: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+	},
+	"81951": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
 		},
-		"note": "Legends of the Tidesages: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220347, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Liminal and the Arcane is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441249) only gives the book (item 220347), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"81952": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220348, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Everyday Etiquette is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441250) only gives the book (item 220348), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"81953": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220349, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Stonewrought Design is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441251) only gives the book (item 220349), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"81954": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -5184,11 +5844,67 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220350, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Venomous Journeys is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441252) only gives the book (item 220350), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Venomous Journeys: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Owen Thadd (npc 211022)."
+	},
+	"81955": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
 		},
-		"note": "Venomous Journeys: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Owen Thadd (npc 211022)."
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220352, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Mind of Metal is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441253) only gives the book (item 220352), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"81956": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220353, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "This library book's quest (84147) is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441254) only gives the book (item 220353), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"84147": {
 		"set": {
@@ -5555,6 +6271,121 @@
 		],
 		"note": "An Earnest Proposition 84162 is the Warrior's version (the Bracers of Valor of 8920) for Mokvar in Orgrimmar, before A Supernatural Device (8923). The data had no class for it, so every Horde class could be sent to take it (#4025)."
 	},
+	"84395": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228132, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Undead Potatoes is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463213) only gives the book (item 228132), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84397": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228134, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Northern Kalimdor - A Comprehensive Guide is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463209) only gives the book (item 228134), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84399": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228136, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Ka-Boom! is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463214) only gives the book (item 228136), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84400": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228138, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Knight and the Lady is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463208) only gives the book (item 228138), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84401": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228140, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Scourge: Undead Menace or Misunderstood? is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463212) only gives the book (item 228140), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
 	"97411": {
 		"set": {
 			"classes": 2,
@@ -5600,6 +6431,14 @@
 	},
 	"84396": {
 		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					5497,
@@ -5618,12 +6457,28 @@
 			{
 				"kind": "factoruide",
 				"ref": "Factoruide row: race mask 0, no class mask, seen in game"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228133, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Magma or Lava?: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825). Forever opened this library book to everyone: its quest data has no race or class limit (Forever's change notes: classes none instead of Mage); the race limit is dropped on the factoruide row's race mask 0. The merged data kept Season of Discovery's Mage and Alliance limits, so Polestar showed it as a Mage class quest."
+		"note": "Magma or Lava? is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463206) only gives the book (item 228133), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Magma or Lava?: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825). Forever opened this library book to everyone: its quest data has no race or class limit (Forever's change notes: classes none instead of Mage); the race limit is dropped on the factoruide row's race mask 0. The merged data kept Season of Discovery's Mage and Alliance limits, so Polestar showed it as a Mage class quest."
 	},
 	"84398": {
 		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					5497,
@@ -5632,14 +6487,32 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "A Study of the Light: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228135, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Study of the Light is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463207) only gives the book (item 228135), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). A Study of the Light: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
 	},
 	"84402": {
 		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					5497,
@@ -5648,11 +6521,21 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "Necromancy 101: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228141, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Necromancy 101 is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463211) only gives the book (item 228141), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Necromancy 101: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
 	},
 	"91294": {
 		"set": {
