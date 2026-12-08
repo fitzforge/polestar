@@ -112,6 +112,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not inHeader("Nearby") then
 			add({ text = L["Nearby services"] .. "  \226\128\186", icon = "icon-goto", onClick = function() GF.OpenNearby(button) end })
 		end
+		if UI.ShowGoTo then
+			add({ text = L["Go to\226\128\166"], icon = "search", onClick = function() UI.ShowGoTo() end })
+		end
 		if hasGuide and UI.StepList and not inHeader("AllSteps") then
 			add({ text = L["All steps"], icon = "layers", checked = UI.StepList.On() or nil, onClick = function() UI.StepList.Toggle() end })
 		end
@@ -287,8 +290,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		local fight = InCombatLockdown and InCombatLockdown()
 		local items = {}
 		if ns.Nav.Trip() then
-			items[1] = { text = L["Back to the guide"], icon = "chevron-left", onClick = function() ns.Nav.EndTrip() end }
-			items[2] = { separator = true }
+			items[#items + 1] = { text = L["Back to the guide"], icon = "chevron-left", onClick = function() ns.Nav.EndTrip() end }
+			items[#items + 1] = { separator = true }
+		end
+		if UI.ShowGoTo then
+			items[#items + 1] = { text = L["Go to\226\128\166"], icon = "search", disabled = fight, onClick = function() UI.ShowGoTo() end }
+			items[#items + 1] = { separator = true }
 		end
 		for _, e in ipairs(Nearby.MenuItems()) do
 			if e.separator then
@@ -307,7 +314,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					onClick = function() Nearby.Go(key, line) end }
 			end
 		end
-		W.ShowMenu(button, items)
+		W.ShowMenu(button, items, { short = true })
 	end
 
 	GF.OpenMenu, GF.OpenNearby = openMenu, openNearby
