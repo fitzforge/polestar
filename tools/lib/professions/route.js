@@ -911,8 +911,9 @@ function routeGuide(name, data, opts = {}) {
 				step('learn', `Learn ${x.name}`, { tip: "The trainers teach it, not the book's seller.", lines: [`  learn ${x.spell} npc ${ids.join(',')}`] });
 			}
 			const needs = sec.level > level ? `Needs level ${sec.level} to read.` : null;
-			sellerSteps('buy', sec.by.book, sec.by.vendors, { tip: needs });
-			step('train', `Read ${itemName(sec.by.book)}`, { tip: `It teaches ${sec.rank} ${P} from your bags.`, lines: [...(rankLevel(sec) > 1 ? [`  level ${rankLevel(sec)}`] : []), `  train ${P} ${sec.rank}`] });
+			const read = D.bookRead(P, sec.rank);
+			sellerSteps('buy', sec.by.book, sec.by.vendors, { tip: needs, also: [read.when] });
+			step('train', `Read ${itemName(sec.by.book)}`, { tip: `It teaches ${sec.rank} ${P} from your bags.`, lines: [`  ${read.label}`, ...(rankLevel(sec) > 1 ? [`  level ${rankLevel(sec)}`] : []), `  train ${P} ${sec.rank}`] });
 			const seller = new Set(SIDES.flatMap((s) => sec.by.vendors[s] || []));
 			for (const b of list) {
 				const x = recipes.get(b.recipe || b.make);
