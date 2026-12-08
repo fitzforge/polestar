@@ -4093,6 +4093,7 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "La Cólera desbocada significa más ira de cada golpe, lo que importa más con dos armas rápidas."
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "El Aullido perforador detiene a los que huyen y te permite alejarte de un pull malo."
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "Encolerizar aumenta tu daño físico después de recibir un golpe, así que suele estar activo mientras recibes golpes."
+L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "Especialización en doble arma: más daño de mano secundaria e ira ahora que llevas dos armas."
 L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "El Deseo de muerte es un gran tiempo de reutilización para élites y rompe el miedo; también abre Frenesí."
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "Especialización en doble empuñadura: más daño de mano secundaria e ira ahora que llevas dos armas."
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "La Sed de sangre es el capstone: un fuerte ataque instantáneo y un poco de velocidad de movimiento entre enemigos."
@@ -4223,6 +4224,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar, con los builds d
 L["Polestar, with ForeverDB's talent data"] = "Polestar, con los datos de talentos de ForeverDB"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "Builds de ForeverDB para subir de nivel, adaptados al nivel 30"
+-- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Ceder la guía a Shortest Path Forever"
@@ -7469,6 +7471,7 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Sin misiones cerca, la zona con más misiones para tu nivel va primero, con la flecha hacia quienes las dan."
 -- L["You're in Free mode: your own quests, planned for you."] = "Estás en modo libre: tus propias misiones, planeadas para ti."
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Muestra en la barra de experiencia del juego y en su descripción los PE de las misiones completadas que puedes entregar."
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "La Sed de muerte es un gran tiempo de reutilización para élites y rompe el miedo; también abre Frenesí."
 -- L["The language Polestar shows."] = "El idioma que muestra Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Un timbre breve la primera vez que aparece la tarjeta o el aviso de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
 -- L["Then any of: %s"] = "Luego cualquiera de: %s"

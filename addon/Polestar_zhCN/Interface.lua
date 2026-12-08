@@ -4079,7 +4079,6 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "怒不可遏让每次挥砍获得更多怒气，使用两把快速武器时效果最明显。"
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "刺耳怒吼阻止逃跑的敌人，让你能从糟糕的拉怪中脱身。"
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "狂怒在你受到攻击后提升物理伤害，所以在你承受攻击时经常保持激活状态。"
-L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "死亡之愿是对精英怪物的强力冷却技，也是驱除恐惧的手段；还开启了乱舞。"
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "双武器专精：携带两把武器后，副手伤害和怒气都增加。"
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "嗜血是终极技能：强力的瞬发攻击，以及在怪物之间移动时略微提升速度。"
 L["Gore Drinker turns your rage cooldowns into self-healing, so you rest less."] = "饮血者将你的怒气冷却技能转化为自我治疗，减少休息时间。"
@@ -4209,6 +4208,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar编写，20级前�
 L["Polestar, with ForeverDB's talent data"] = "Polestar编写，使用ForeverDB天赋资料"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB的练级方案（按30级进度调整）"
+-- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "交由 Shortest Path Forever 导航"
@@ -7443,6 +7443,7 @@ L["Rare alert sound"] = "稀有提醒声音"
 -- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任务给的经验与路程和剩余工作相比；已经开始的任务、地点或怪物相同的任务、以及顺路交还的任务排得更前。最近的优先：最快能到达的任务，然后是它附近的任务。每分钟经验最多的优先：任务给的经验与路程和所需工作相比。"
 -- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任务给的经验与路程和剩余工作相比；已经开始的任务、地点或怪物相同的任务、以及顺路交还的任务排得更前。最近的优先：最快能到达的任务，然后是它附近的任务。每分钟经验最多的优先：任务给的经验与路程和所需工作相比。"
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "在游戏经验条和悬浮提示中，显示交还已完成任务可获得的经验。"
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "死亡之愿是对精英怪物的强力冷却技，也是驱除恐惧的手段；还开启了乱舞。"
 -- L["The language Polestar shows."] = "Polestar 显示的语言。"
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "职业任务链的卡片或提醒首次显示时播放一声短促的提示音。游戏音效关闭时不播放。"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = "指南提示使用炉石时，会在任务物品和目标按钮旁显示炉石按钮。下一段路线需要使用炉石或职业传送时，可用这个按钮或箭头上的图标施放。支持绑定快捷键。箭头上的旅行按钮单独设置。"
