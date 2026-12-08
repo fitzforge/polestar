@@ -27,5 +27,27 @@ return {
 		end },
 		-- Fold finished goals (#4450): the layout's answer whether done goals keep their rows in full mode.
 		["guideWindow.foldDone"] = function() return Polestar.UI.GuideFrame.Shows("done", false) end,
+		-- The Optional card: the step's Tough Wolf Meat made optional, on the card above the window, or back among the
+		-- window's goal rows.
+		["guideWindow.optional"] = {
+			prepare = function()
+				uistub.goal(3, 4).optional = true
+				uistub.update()
+			end,
+			probe = function()
+				local GF = Polestar.UI.GuideFrame
+				local inWindow = false
+				for _, r in ipairs(GF.rows) do
+					if r:IsShown() and r.psGoal and r.psGoal.index == 4 then inWindow = true end
+				end
+				local s = _G.PolestarGuideFrameCards
+				local c = s and s.opt
+				local row = c and c:IsShown() and c.Rows[1]
+				return { inWindow, row and row:IsShown() and row._goal and row._goal.index or false }
+			end,
+			cleanup = function()
+				uistub.goal(3, 4).optional = nil
+				uistub.update()
+			end },
 	},
 }

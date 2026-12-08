@@ -134,7 +134,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.offs = {}
 
 	function GF.FillHere(E)
-		local list = E.GetWhileHereList()
+		-- Turned off (guideWindow.whileHere), the window lists none of it; the
+		-- arrow, the map and the toast still have the Engine's list, and a
+		-- timed quest's off-route line below stays.
+		local list = GF.On("whileHere") and E.GetWhileHereList() or {}
 		-- A guide whose kind has no quest rows here (a profession guide: Core/Guides.lua, GuideKinds) keeps
 		-- its own work and leaves out quests to take, do or hand in. `at`: each row's place in the Engine's
 		-- list, which Aim and Not now go by.

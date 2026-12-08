@@ -1677,11 +1677,13 @@ end
 
 -- Optional: the step's optional goals and its notes, taken out of the goal
 -- list (guideTakes) onto a card of their own. A row aims the arrow, Skip
--- puts the goal by, and the count and the distance sit on its right.
+-- puts the goal by, and the count and the distance sit on its right. With
+-- the card turned off (guideWindow.optional) none is taken: they read in the
+-- step as in Polestar's own layout.
 local opt = setmetatable({}, { __mode = "k" }) -- window -> { step, goals, notes, sig }
 
 local function takesOut(goal)
-	return (goal.optional or goal.t == "note") and true or false
+	return (goal.optional or goal.t == "note") and Core.on("optional") or false
 end
 on("guideTakes", function(goal) return takesOut(goal) or nil end)
 
@@ -3588,6 +3590,7 @@ local function spec(hooks)
 			["guideWindow.journeyStyle"] = "folded",
 			["guideWindow.cardsPlace"] = "above",
 			["guideWindow.foldDone"] = false,
+			["guideWindow.optional"] = true,
 			["guideWindow.bannerLinks"] = "right",
 			-- The step card's air out of compact mode, each gap's whole size in
 			-- px: over the title, between it and its line, over the tip, round
@@ -3598,7 +3601,7 @@ local function spec(hooks)
 			["guideWindow.tipPadding"] = 8,
 			["guideWindow.xpRowHeight"] = 26,
 		},
-		-- Its card in the guide window's Presets, beside Polestar's own:
+		-- Its card in the guide window's Layout row, beside Polestar's own:
 		-- picking it chooses this layout only; the skin stays the player's.
 		-- A Polestar without layout presets gets the layout without it.
 		preset = Theme.HasCapability("layouts.preset") and {

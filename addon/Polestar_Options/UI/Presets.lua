@@ -33,6 +33,11 @@
 -- the What's new card's "Before Atlas", and the player's own look saved
 -- before a card of the row replaced it), newest first, each drawn with its
 -- values; a click puts back exactly the keys it holds. They are never lit.
+-- With opts.snapshots = false it leaves them to a row of their own
+-- (O.SetupCards).
+--
+--   O.SetupCards{ label?, help?, draw = fn(art, snapshot, values)? }
+--     -> a cards control of the saved setups alone, shown while there is one
 
 local ns = Polestar
 local UI, W = ns.UI, ns.Widgets
@@ -108,6 +113,16 @@ function O.PresetOf(list)
 	return nil
 end
 
+-- Whether layout preset p writes over a value the player set (one off its
+-- default that the preset changes).
+local function replaces(p)
+	for k, v in pairs(p.layout and p.set or {}) do
+		local now = ns.Get(k)
+		if not same(now, v) and not same(now, ns.GetDefault(k)) then return true end
+	end
+	return false
+end
+
 function O.ApplyPreset(list, value)
 	local p = list[1]
 	for _, x in ipairs(list) do
@@ -120,10 +135,12 @@ function O.ApplyPreset(list, value)
 		if LC then LC.Restore(p.snapshot) end
 		return
 	end
-	-- The player's own look (no card matches it) is saved before a card
-	-- replaces it, so a curious click is never a loss (#3629); not again
-	-- while the newest saved setup is this one.
-	if list.layouts and LC and O.PresetOf(list) == nil then
+	-- The player's own look (no card matches it), values of theirs a
+	-- layout's preset would write over, or Polestar's own layout left for
+	-- one, are saved before a card replaces them, so a curious click is
+	-- never a loss (#3629); not again while the newest saved setup is this
+	-- one.
+	if list.layouts and LC and (O.PresetOf(list) == nil or replaces(p) or (p.layout and not layoutInUse())) then
 		local newest = LC.Snapshots()[1]
 		if not (newest and LC.Matches(newest)) then
 			LC.Take(string.format(L["Before %s (%s)"], tostring(p.label), date and date("%Y-%m-%d") or "?"))
@@ -307,10 +324,12 @@ local function presetsOf(opts)
 			tag = stage and stage.tag, tagTip = tip }
 	end
 	-- The saved setups (look snapshots, newest first): a click puts one back.
-	local LC = UI.LayoutCard
-	for i, snap in ipairs(LC and LC.Snapshots() or {}) do
-		list[#list + 1] = { value = "snapshot:" .. i .. ":" .. tostring(snap.at), label = snap.name, snapshot = snap, set = snap.values,
-			draw = opts.presets[1] and opts.presets[1].draw, help = L["Your setup as it was saved: a click puts back every window setting it holds."] }
+	if opts.snapshots ~= false then
+		local LC = UI.LayoutCard
+		for i, snap in ipairs(LC and LC.Snapshots() or {}) do
+			list[#list + 1] = { value = "snapshot:" .. i .. ":" .. tostring(snap.at), label = snap.name, snapshot = snap, set = snap.values,
+				draw = opts.presets[1] and opts.presets[1].draw, help = L["Your setup as it was saved: a click puts back every window setting it holds."] }
+		end
 	end
 	return list
 end
@@ -345,6 +364,55 @@ function O.PresetCards(opts)
 					end
 				end
 				out[i] = { value = p.value, label = p.label, note = p.note, tag = p.tag, tagTip = p.tagTip, draw = draw, tip = O.PresetSummary(p) }
+			end
+			return out
+		end,
+	}
+end
+
+-- The saved setups alone (look snapshots, newest first), for a row with
+-- layout cards that leaves them out: a click puts one back, exactly the keys
+-- it holds; none is ever lit. Shown while there is one. Each card is drawn
+-- by opts.draw with the setup's stored values.
+function O.SetupCards(opts)
+	local function setups()
+		local LC = UI.LayoutCard
+		return LC and LC.Snapshots() or {}
+	end
+	local function valueOf(i, snap) return i .. ":" .. tostring(snap.at) end
+	return {
+		kind = "cards", label = opts.label or L["Saved setups"], wide = true,
+		-- A layout picked may have saved one: the row looks again.
+		watch = { ["ui.layout"] = true },
+		help = opts.help or L["Your setup as it was saved: a click puts back every window setting it holds."],
+		search = opts.search or "saved setup, saved look, snapshot, before atlas, my old look, restore look, undo layout",
+		needs = function() return #setups() > 0 end,
+		get = function() return nil end,
+		set = function(v)
+			for i, snap in ipairs(setups()) do
+				if valueOf(i, snap) == v then return UI.LayoutCard.Restore(snap) end
+			end
+		end,
+		choices = function()
+			local out = {}
+			for i, snap in ipairs(setups()) do
+				local draw
+				if opts.draw then
+					-- Its keys as stored, one stored as nil at its default.
+					local values = {}
+					for _, k in ipairs(snap.keys or {}) do
+						local v = snap.values and snap.values[k]
+						if v == nil then v = ns.GetDefault(k) end
+						values[k] = v
+					end
+					draw = function(art)
+						local function go() opts.draw(art, snap, values) end
+						arts[art] = go
+						go()
+					end
+				end
+				out[i] = { value = valueOf(i, snap), label = snap.name, draw = draw,
+					tip = L["Your setup as it was saved: a click puts back every window setting it holds."] }
 			end
 			return out
 		end,

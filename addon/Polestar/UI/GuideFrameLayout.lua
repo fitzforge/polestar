@@ -814,8 +814,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- Compact mode keeps it while the group holds the step, so a step
 		-- that waits says why and offers "Go on without them"; with
-		-- ui.compactParty, always.
-		if GF.party.psText and (not isCompact or GF.party.psHolding or ns.Get("ui.compactParty")) and state == "steps" and not list then
+		-- ui.compactParty, always. Turned off (guideWindow.party), only
+		-- that wait stays.
+		if GF.party.psText and (GF.party.psHolding or (GF.On("party") and (not isCompact or ns.Get("ui.compactParty")))) and state == "steps" and not list then
 			GF.party:Show()
 			y = place("party", GF.party, y, GF.party:GetHeight(), width)
 		else

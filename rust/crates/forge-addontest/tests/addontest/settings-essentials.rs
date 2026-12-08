@@ -93,14 +93,20 @@ fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_t
 		assert!((4.0..=10.0).contains(&rows), "{key}: {rows} rows under the cards (at most ten)");
 		// Alerts & toasts' "All alerts" (Line up alerts, toasts.stack) is homed on its Essentials since #3185: the line
 		// lines up the rare alert, the transport banner and While you're here alike, so no one alert's tab holds it.
-		let own = if key == "alerts" { json!(["toasts.stack"]) } else { json!({}) };
+		// The guide window's Mode cards (full, compact, super compact) are its own row under the Layout cards.
+		let own = match key {
+			"alerts" => json!(["toasts.stack"]),
+			"guidewindow" => json!(["Mode"]),
+			_ => json!({}),
+		};
 		assert_eq!(e["notRef"], own, "{key}: every row a reference to its home");
 		assert_eq!(e["homeless"], json!({}), "{key}: every reference has a home");
 		// Theme's cards show the first six skins, and their More link opens the full list on the Colour tab. Alerts &
-		// toasts' All alerts is the line's home, not references, so it has no More link either.
+		// toasts' All alerts is the line's home, not references, so it has no More link either; nor has the guide
+		// window's Mode.
 		let no_more = match key {
 			"theme" => 0.0,
-			"alerts" => 2.0,
+			"alerts" | "guidewindow" => 2.0,
 			_ => 1.0,
 		};
 		assert_eq!(e["more"].as_f64().unwrap(), e["sections"].as_f64().unwrap() - no_more, "{key}: a More link on every section but the cards' (Theme's too) and a home's");
@@ -284,12 +290,15 @@ stub.packs.Polestar_Skins = {{ {files} }}"#,
 	.remove(0)
 }
 
-// The guide window's Presets row, its cards in order with the one lit.
+// The guide window's Layout row, its cards in order with the one lit; its Mode row beside it.
 const PRESET_ROW: &str = r#"
 	UI.ShowOptions("guidewindow")
 	O.Select("guidewindow", "Essentials")
-	local row
-	for c, w in pairs(O.view.cache) do if c.presets then row = w end end
+	local row, mode
+	for c, w in pairs(O.view.cache) do
+		if c.presets and c.label == Polestar.L["Layout"] then row = w end
+		if c.presets and c.label == Polestar.L["Mode"] then mode = w end
+	end
 	local function choices() return type(row.psChoices) == "function" and row.psChoices() or row.psChoices end
 	local function values()
 		local t = {}
@@ -299,19 +308,20 @@ const PRESET_ROW: &str = r#"
 	local function lit() for v, card in pairs(row.psCardBy) do if card:IsShown() and card.Check:IsShown() then return v end end return false end
 "#;
 
-// No layout installed: the row is Polestar's own four cards.
+// No layout installed: the row is Polestar's own card alone, its modes beside it.
 #[test]
 fn the_presets_row_has_no_layout_card_without_a_layout_installed() {
-	let out = run(&format!("{PRESET_ROW}\nemit({{ values = values(), lit = lit() }})"));
-	assert_eq!(out["values"], "standard,compact,transparent,large");
+	let out = run(&format!("{PRESET_ROW}\nlocal m = {{}}\nfor i, ch in ipairs(mode.psChoices()) do m[i] = ch.value end\nemit({{ values = values(), lit = lit(), modes = table.concat(m, \",\") }})"));
+	assert_eq!(out["values"], "standard");
 	assert_eq!(out["lit"], "standard");
+	assert_eq!(out["modes"], "full,compact,minimal");
 }
 
-// Atlas installed, not loaded: its card follows the four, labelled from its TOC, a name on the card and "Not loaded",
+// Atlas installed, not loaded: its card follows Default, labelled from its TOC, a name on the card and "Not loaded",
 // and drawing it loads nothing. Picking it loads the layout and puts it in use, the player's skin kept, and lights it alone;
-// its card is then the window drawn through Atlas's hooks, on that copy's own parts. The built-in cards draw with
-// Polestar's own layout meanwhile: no layout hook runs for them. Standard (and Compact) go back to Polestar's own
-// layout, lit. A skin the player chose stays through Atlas and back.
+// its card is then the window drawn through Atlas's hooks, on that copy's own parts. Default's card draws with
+// Polestar's own layout meanwhile: no layout hook runs for it. Default goes back to Polestar's own layout, lit. A mode
+// keeps the layout in use. A skin the player chose stays through Atlas and back.
 #[test]
 fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	let out = run_with_atlas(&format!(
@@ -340,7 +350,7 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	local byValue = {{}}
 	for _, ch in ipairs(choices()) do byValue[ch.value] = ch end
 	r.builtin = {{}}
-	for _, v in ipairs({{ "standard", "compact", "transparent", "large" }}) do
+	for _, v in ipairs({{ "standard" }}) do
 		calls = 0
 		byValue[v].draw(row.psCardBy[v].Art)
 		r.builtin[#r.builtin + 1] = calls
@@ -354,13 +364,13 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	r.standard = {{ T.LayoutId() or false, Polestar.Get("ui.skin"), Polestar.Get("ui.layout") or false }}
 	r.lit[3] = lit()
 	atlas:Click()
-	row.psCardBy.compact:Click()
+	mode.psCardBy.compact:Click()
 	r.compact = {{ T.LayoutId() or false, Polestar.Get("ui.compact"), Polestar.Get("ui.skin") }}
 	r.lit[4] = lit()
-	atlas:Click()
 	row:Click("RightButton")
 	r.reset = {{ T.LayoutId() or false, Polestar.Get("ui.compact") }}
 	r.lit[5] = lit()
+	mode:Click("RightButton")
 	Polestar.Set("ui.skin", "forever")
 	atlas:Click()
 	local inAtlas = Polestar.Get("ui.skin")
@@ -369,16 +379,16 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	r.failed = T.LayoutInfo("atlas").failed or false
 	emit(r)"##
 	));
-	assert_eq!(out["values"], "standard,compact,transparent,large,layout:atlas", "the Atlas card after Polestar's own");
+	assert_eq!(out["values"], "standard,layout:atlas", "the Atlas card after Polestar's own");
 	assert_eq!(out["before"], json!(["Atlas", "Not loaded", "Atlas", 0, false]), "labelled from its TOC, drawing it loads nothing");
 	assert_eq!(out["picked"], json!(["atlas", "polestar", "polestar", 1]), "picked: the layout loads and is in use, the skin left as it was");
-	assert_eq!(out["builtin"], json!([0, 0, 0, 0]), "the built-in cards call no layout hook while Atlas is in use");
+	assert_eq!(out["builtin"], json!([0]), "Default's card calls no layout hook while Atlas is in use");
 	assert_eq!(out["atlasCard"], json!([true, true, false, false]), "the Atlas card draws through its hooks, on the copy's own parts");
-	assert_eq!(out["standard"], json!([false, "polestar", false]), "Standard: Polestar's own layout, the skin as it was");
-	assert_eq!(out["compact"], json!([false, true, "polestar"]), "Compact too");
-	assert_eq!(out["reset"], json!([false, false]), "right-click: Standard");
-	assert_eq!(out["lit"], json!(["standard", "layout:atlas", "standard", "compact", "standard"]), "the check follows the layout in use");
-	assert_eq!(out["ownSkin"], json!(["forever", "forever"]), "the player's skin stays through Atlas and Standard");
+	assert_eq!(out["standard"], json!([false, "polestar", false]), "Default: Polestar's own layout, the skin as it was");
+	assert_eq!(out["compact"], json!(["atlas", true, "polestar"]), "Compact keeps Atlas");
+	assert_eq!(out["reset"], json!([false, true]), "right-click: Default, the mode kept");
+	assert_eq!(out["lit"], json!(["standard", "layout:atlas", "standard", "layout:atlas", "standard"]), "the check follows the layout in use");
+	assert_eq!(out["ownSkin"], json!(["forever", "forever"]), "the player's skin stays through Atlas and Default");
 	assert_eq!(out["failed"], false, "no Atlas hook failed");
 }
 

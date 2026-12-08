@@ -165,8 +165,9 @@ local function add(spec, builtin)
 	if spec.link then tab.link = spec.link end
 	local s = sectionOf(tab, spec.section)
 	s.psOff = nil
-	-- jump = { tab, section }: a More link in the section's header that opens
-	-- that tab of the page and lights that section (Essentials).
+	-- jump = { tab, section, page? }: a More link in the section's header that
+	-- opens that tab of the page (page: another page's key) and lights that
+	-- section (Essentials).
 	if spec.jump then s.jump = spec.jump end
 	-- columns = { left, right }: a caption over each half of the section's
 	-- rows (two places taking the same settings: world map | minimap).
@@ -2054,7 +2055,7 @@ local function moreLink(card)
 	b:SetScript("OnClick", function()
 		local s = card.psSection
 		local j = s and s.jump
-		if j and current then O.ShowSection(current.key, j.tab, j.section or s.name) end
+		if j and current then O.ShowSection(j.page or current.key, j.tab, j.section or s.name) end
 	end)
 	b:Hide()
 	return b

@@ -1382,8 +1382,7 @@ emit({ layout = T.LayoutId() or false, fresh = fresh, again = shown() })`,
 	assert.deepEqual(out.again, out.fresh);
 });
 
-// Large text, then Atlas, then the text sizes back (the Atlas card in
-// Presets puts the Large text preset's sizes back): the goal row takes the
+// Bigger text, then Atlas, then the text sizes back: the goal row takes the
 // new size at once, not the one it had when Atlas first dressed it.
 test('under Atlas a goal row follows a text size changed after Atlas dressed it', () => {
 	const [out] = runAddon({

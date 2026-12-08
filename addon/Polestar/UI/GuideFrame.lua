@@ -351,6 +351,14 @@ GF.Part(function(GF)
 		-- Dungeon quests in the off-route count (#4288); off, they are kept
 		-- for a later run (RoutePlan.OffRoute).
 		offRouteDungeons = true,
+		-- Parts of the window, each off on its own: While you're here (its
+		-- suggestions still lead the arrow and the map; a timed quest's
+		-- off-route line stays), the Along the way rows (Still to do keeps its
+		-- own switch), the party line (the group's wait stays while it holds
+		-- the step) and Optional, a layout's card of the step's optional goals
+		-- and notes (offered by a layout that names it in its defaults: Atlas;
+		-- off, they read in the step as in Polestar's own).
+		whileHere = true, alongTheWay = true, party = true, optional = true,
 		bgColor = false, bgOpacity = false, border = true, idleAlpha = 1, combatAlpha = 0.35, veil = 0.68, shade = 0.2,
 		stepAnim = true, animSpeed = 1, foldAnim = true, rules = true, hideTaxi = false, leftOut = true, lastSteps = 0,
 		-- The step card's gaps, each its whole size in px (GF.Gap); false: the
@@ -3105,8 +3113,10 @@ GF.Part(function(GF)
 			r.Text:SetText(xp > 0 and string.format(L["%s (%s XP)"], text, ns.Thousands(xp)) or text)
 			r:Show()
 		end
+		-- Then the along steps' goals, unless Along the way is turned off
+		-- (guideWindow.alongTheWay): the Still to do rows stay on their own.
 		local list, byKey = {}, {}
-		for _, s in ipairs(E.GetAlong()) do
+		for _, s in ipairs(GF.On("alongTheWay") and E.GetAlong() or {}) do
 			for _, gv in ipairs(s.goals) do
 				local a, b = alongKeys(gv)
 				if not ((a and inStep[a]) or (b and inStep[b])) then

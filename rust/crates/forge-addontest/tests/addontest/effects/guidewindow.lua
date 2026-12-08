@@ -3,7 +3,7 @@
 -- guide window, three guides open in tabs, on a step with three goals.
 local GF, F, P, Anim
 local TABS
-local PARTY -- ui.compactParty's probe: { the Party it stood in for }
+local PARTY -- the party line's probes (ui.compactParty, guideWindow.party): { the Party it stood in for }
 local function rgba(t) local r, g, b, a = t:GetVertexColor(); return { r, g, b, a } end
 local function size(fs) return select(2, fs:GetFont()) end
 local function flags(fs) return select(3, fs:GetFont()) or "" end
@@ -263,6 +263,53 @@ return {
 				P.OffRoute, P.Carried, P.psOffRoute, P.psCarried = P.psOffRoute, P.psCarried, nil, nil
 				uistub.setStep(2)
 				uistub.setStep(3)
+			end },
+		-- While you're here (the fake Engine's answer: a line of work at Goldshire): the panel under the step and its
+		-- line, or nothing.
+		["guideWindow.whileHere"] = {
+			prepare = function()
+				GF.psHereList = Polestar.Engine.GetWhileHereList
+				Polestar.Engine.GetWhileHereList = function()
+					return { { step = 5, index = 1, t = "goto", here = "work", text = "Go to Goldshire", status = "active",
+						map = 1429, x = 42.1, y = 65.9, yards = 40 } }
+				end
+				uistub.update()
+			end,
+			probe = function() return P.here:IsShown() and P.here.Rows[1].Text:GetText() or false end,
+			cleanup = function()
+				Polestar.Engine.GetWhileHereList, GF.psHereList = GF.psHereList, nil
+				uistub.update()
+			end },
+		-- Along the way (the fake Engine's along steps: Echo Ridge Mine's kill): its row under the step, or none.
+		["guideWindow.alongTheWay"] = {
+			prepare = function()
+				uistub.along = { { 7, { 1 } } }
+				uistub.update()
+			end,
+			probe = function()
+				for _, r in ipairs(GF.alongRows) do
+					if r:IsShown() and r.psStep then return r.Text:GetText() end
+				end
+				return false
+			end,
+			cleanup = function()
+				uistub.along = nil
+				uistub.update()
+			end },
+		-- A party line with no wait (the party stubbed): under the step, or gone.
+		["guideWindow.party"] = {
+			prepare = function()
+				PARTY = { Polestar.Party }
+				local real = Polestar.Party
+				Polestar.Party = setmetatable({ StepLine = function() return "2 of 3 on this step", false end },
+					{ __index = real or { Line = function() return nil end } })
+				GF.UpdateParty(); GF.Layout()
+			end,
+			probe = function() return GF.party:IsShown() end,
+			cleanup = function()
+				Polestar.Party = PARTY and PARTY[1]
+				PARTY = nil
+				GF.UpdateParty(); GF.Layout()
 			end },
 		["guideWindow.foldAnim"] = fold,
 		-- The step's "N left out here" line (Engine.LeftOutHere, the fake Engine's answer for the step).
