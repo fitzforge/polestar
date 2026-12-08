@@ -506,7 +506,7 @@ register(GUIDE, L["While you play"], L["Level pace"], {
 local XP = L["Leveling"]
 register(QOL, XP, L["Experience"], {
 	{ kind = "toggle", key = "qol.questXPOverlay", label = L["Completed quest XP"],
-		help = L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."], search = "quest xp, experience bar, turn in" },
+		help = L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."], search = "quest xp, experience bar, turn in, right-click, leave out" },
 	{ kind = "toggle", key = "qol.boostedRest", label = L["Boosted Rest timer"],
 		help = L["How long the campfire's Boosted Rest lasts and the Cozy Sleeping Bag's cooldown, under the guide window's XP line; your party's Boosted Rest in the party panel."],
 		search = "boosted rest, campfire, sit, rested, sleeping bag, camp, cozy sleeping bag" },

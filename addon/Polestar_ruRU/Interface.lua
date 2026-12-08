@@ -2188,7 +2188,6 @@ L["Lists the current step's mobs, or the NPCs it sends you to when it has no mob
 L["Names in the target list"] = "Имен в списке целей"
 L["How many of the step's mobs the target list shows, in guide order."] = "Сколько противников шага показывает список целей, в порядке гайда."
 L["Completed quest XP"] = "Опыт за выполненные задания"
-L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Показывает опыт за выполненные задания, которые можно сдать, на полосе опыта игры и в ее подсказке."
 L["Target list style"] = "Вид списка целей"
 L["Full rows show each name, what it drops and the goal's count. Slim rows are shorter, with a small face, the name and the count; names only leaves the face out. Portraits show the faces alone, in a column or a row, each with how many are left; hover one for its name."] = "Полные строки показывают каждое имя, его добычу и счетчик цели. Узкие строки короче: маленькое лицо, имя и счетчик; «Только имена» убирает лицо. «Портреты» показывают только лица, в столбец или в ряд, с числом оставшихся у каждого; наведите курсор на лицо, чтобы увидеть имя."
 L["Full"] = "Полный"
@@ -2226,6 +2225,7 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 -- L["Set aside gold for riding"] = ""
 -- L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = ""
 
+-- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
 -- Lookup/Sources.lua
 L["Alliance only"] = "Только Альянс"
 L["Horde only"] = "Только Орда"
@@ -6167,6 +6167,9 @@ L["Unpin from the sidebar"] = "Открепить от боковой панел
 L["Pin to the sidebar"] = "Закрепить на боковой панели"
 L["The sidebar holds eight pinned settings: unpin one first."] = "На боковой панели помещается восемь закреплённых настроек: сначала открепите одну."
 L["Reset this page…"] = "Сбросить эту страницу…"
+-- L["%d left out"] = ""
+-- L["Right-click to choose which quests count"] = ""
+-- L["Quests that count on the XP bar"] = ""
 L["Reset all settings…"] = "Сбросить все настройки…"
 L["Reload to finish?"] = "Перезагрузить, чтобы закончить?"
 L["Some guide window and look changes only show in full after a reload. Recommended."] = "Некоторые изменения окна гида и внешнего вида видны полностью только после перезагрузки. Рекомендуется."
@@ -7525,6 +7528,7 @@ L["Change it later with %s"] = "Изменить позже можно кома�
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Свободный режим: следовать своим заданиям (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Если рядом нет заданий, первой идет зона с наибольшим числом заданий для вашего уровня, а стрелка ведет к тем, кто их дает."
 -- L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."
+-- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Показывает опыт за выполненные задания, которые можно сдать, на полосе опыта игры и в ее подсказке."
 -- L["The language Polestar shows."] = "Язык, который показывает Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при первом показе карточки или напоминания цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
 -- L["Then any of: %s"] = "Затем любое из: %s"
