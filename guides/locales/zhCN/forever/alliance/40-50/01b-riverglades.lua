@@ -493,9 +493,9 @@ return {
 	["The Twilight camps"] = "暮光营地",
 	-- {npc:258652} Twilight Thrall · {npc:257591} Ashe Amberhall · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg
 	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout · Twilight Enforcers = {npc:256800} Twilight Enforcer
-	["The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them."] = "教派的营地遍布里夫坦北边和西边的山谷。沿途解救被俘的法尔霍德斥候，并为{npc:257591}击杀一个{npc:258652}：她的灵魂石会收取它。暮光执行者（精英，45级）在营地间巡逻：每次拉怪前先看清它们的路线。{npc:256881}和{npc:256891}（精英，46级）据守山谷尽头的要塞：把教徒从他们身边拉开。",
+	["The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them."] = "教派的营地遍布里夫坦北边和西边的山谷。沿途解救被俘的法霍德斥候，并为{npc:257591}击杀一个{npc:258652}：她的灵魂石会收取它。暮光执行者（精英，45级）在营地间巡逻：每次拉怪前先看清它们的路线。{npc:256881}和{npc:256891}（精英，46级）据守山谷尽头的要塞：把教徒从他们身边拉开。",
 	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout
-	["free five captive Farholde Scouts"] = "解救五名被俘的法尔霍德斥候",
+	["free five captive Farholde Scouts"] = "解救五名被俘的法霍德斥候",
 	-- {npc:258652} Twilight Thrall
 	["kill a {npc:258652}"] = "击杀一个{npc:258652}",
 

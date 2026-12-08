@@ -246,7 +246,7 @@ return {
 	["The Twilight ogres' camp"] = "暮光食人魔的营地",
 	-- {npc:256728} Na'zok · {npc:260973} Klunk · {item:269257} Skullbasher · {npc:260211} Scoutmaster Vargas
 	-- plural, as words: Twilight Maulers = {npc:260968} Twilight Mauler · Farholde Ambushers = {npc:260023} Farholde Ambusher
-	["The Twilight Maulers and Firecallers camp on the ridge east of {npc:256728}. {npc:260973}, who carries the {item:269257}, stands among them. Just south of the ogres, {npc:260211} (an Alliance elite, level 42) and his Farholde Ambushers hold the scouts' camp: keep north of it unless you came with a group for him."] = "暮光虐待者和暮光召火者在{npc:256728}东边的山脊上扎营。携带{item:269257}的{npc:260973}就站在他们中间。食人魔营地南边不远处，{npc:260211}（联盟精英，42级）和他的法尔霍德伏击者占据着斥候营地：除非你组了小队来打他，否则待在营地北边。",
+	["The Twilight Maulers and Firecallers camp on the ridge east of {npc:256728}. {npc:260973}, who carries the {item:269257}, stands among them. Just south of the ogres, {npc:260211} (an Alliance elite, level 42) and his Farholde Ambushers hold the scouts' camp: keep north of it unless you came with a group for him."] = "暮光虐待者和暮光召火者在{npc:256728}东边的山脊上扎营。携带{item:269257}的{npc:260973}就站在他们中间。食人魔营地南边不远处，{npc:260211}（联盟精英，42级）和他的法霍德伏击者占据着斥候营地：除非你组了小队来打他，否则待在营地北边。",
 	-- {item:269257} Skullbasher · {npc:260973} Klunk
 	["{item:269257}, from {npc:260973}"] = "{item:269257}：从{npc:260973}身上获得",
 
