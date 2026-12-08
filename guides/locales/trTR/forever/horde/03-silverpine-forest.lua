@@ -218,8 +218,9 @@ return {
 	["{npc:1937}: for Quinn, on the road north at the end"] = "{npc:1937}: Quinn için, sonda kuzeye giden yolda",
 	-- {npc:1938} Dalar Dawnweaver
 	["{npc:1938}, just north of Allister"] = "{npc:1938}, Allister'ın hemen kuzeyinde",
-	-- {npc:1499} Magistrate Sevren · {area:159} Brill
-	["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{area:159}'deki {npc:1499}, sondaki zeplin yolu üzerinde",
+	-- {npc:1952} High Executor Hadrec · {npc:1499} Magistrate Sevren · {area:159} Brill
+	-- was: ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{area:159}'deki {npc:1499}, sondaki zeplin yolu üzerinde"
+	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
 
 	-- Step 45: North-west hills
 	["North-west hills"] = "Kuzeybatı tepeleri",
@@ -339,4 +340,7 @@ return {
 	-- Step 72: Zor Lonetree
 	-- {npc:4047} Zor Lonetree · {npc:4049} Seereth Stonebreak
 	["{npc:4047}: {npc:4049}, on the road into Stonetalon in the next guide"] = "{npc:4047}: {npc:4049}, sonraki rehberde Stonetalon'a giden yolda",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{area:159}'deki {npc:1499}, sondaki zeplin yolu üzerinde",
 }

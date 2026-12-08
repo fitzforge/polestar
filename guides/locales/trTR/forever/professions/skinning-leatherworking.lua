@@ -73,6 +73,8 @@ return {
 	-- Step 14: Skin beasts for 25 Light Leather
 	-- {item:2318} Light Leather
 	["Skin beasts for 25 {item:2318}"] = "25 {item:2318} için hayvanların derisini yüz",
+	-- {spell:3756} Embossed Leather Gloves
+	["For 20 {spell:3756}; your 35 count too."] = "",
 
 	-- Step 15: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves

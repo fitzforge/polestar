@@ -106,7 +106,7 @@ return {
 
 	-- Step 19: Deadwood Ritual Totem
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	["Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a {quest:8470} about one kill in thirty, and {npc:11558} just inside {area:1769} takes it. Below Neutral the quest is refused: it needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Nur falls die Timbermaw dir schon Neutral sind: die Deadwood-Fuchskolben fallen ein {quest:8470} über eines von dreißig Tötungen, und {npc:11558} direkt bei {area:1769} erfüllt es. Unter Neutral wird die Quest abgelehnt: sie benötigt Neutral zu den Timbermaw; der Ruf-Guide bringt dich dahin.",
+	["Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a {quest:8470} about one kill in thirty, and {npc:11558} just inside {area:1769} takes it. Below Neutral she refuses the quest: skip it."] = "",
 
 	-- Step 20: Nafien
 	-- {npc:11556} Salfa · {zone:1452} Winterspring
@@ -114,7 +114,7 @@ return {
 
 	-- Step 22: Timbermaw Hold
 	-- {npc:11558} Kernda
-	["Step into the cave: {npc:11558} stands just inside. She needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Trete in die Höhle: {npc:11558} steht direkt drin. Sie benötigt Neutral zu den Timbermaw; der Ruf-Guide bringt dich dahin.",
+	["Step into the cave: {npc:11558} stands just inside. She takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11558} Kernda
 	["{npc:11558}: walks around here: look inside the circle on the map"] = "{npc:11558}: läuft hier umher: Schau in den Kreis auf der Karte",
 
@@ -271,6 +271,7 @@ return {
 	-- ["Level 52.58"] = "Stufe 52,58",
 	-- ["Level 52.69"] = "Stufe 52,69",
 	-- ["Level 52.9"] = "Stufe 52,9",
+	-- ["Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a {quest:8470} about one kill in thirty, and {npc:11558} just inside {area:1769} takes it. Below Neutral the quest is refused: it needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Nur falls die Timbermaw dir schon Neutral sind: die Deadwood-Fuchskolben fallen ein {quest:8470} über eines von dreißig Tötungen, und {npc:11558} direkt bei {area:1769} erfüllt es. Unter Neutral wird die Quest abgelehnt: sie benötigt Neutral zu den Timbermaw; der Ruf-Guide bringt dich dahin.",
 	-- ["Oozes"] = "Schlammbestien",
 	-- ["Ride east to the night elf camp at {area:1998}."] = "Reite nach Osten zum Nachtelfenlager in {area:1998}.",
 	-- ["Ride north out of {area:415} into {zone:1448} to the {area:2479}, the druids' camp by the road."] = "Reite von {area:415} nach Norden hinaus nach {zone:1448} zum {area:2479}, dem Lager der Druiden an der Straße.",
@@ -279,6 +280,7 @@ return {
 	-- ["Salfa stands at the {zone:1452} end of the tunnel: keep it"] = "Salfa steht am Ende des Tunnels in {zone:1452}: Behalte es",
 	-- ["Step into the cave: {npc:11558} and {npc:11557} stand just inside."] = "Betritt die Höhle: {npc:11558} und {npc:11557} stehen gleich hinter dem Eingang.",
 	-- ["Step into the cave: {npc:11558} stands just inside."] = "Betritt die Höhle: {npc:11558} steht gleich hinter dem Eingang.",
+	-- ["Step into the cave: {npc:11558} stands just inside. She needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Trete in die Höhle: {npc:11558} steht direkt drin. Sie benötigt Neutral zu den Timbermaw; der Ruf-Guide bringt dich dahin.",
 	-- ["Still short of level 52.9 after the {area:2479}'s hand-ins? Top up on the Entropic Beasts in {area:1766}, the next stop north."] = "Nach den Abgaben im {area:2479} noch unter Stufe 52,9? Hol dir den Rest an den Entropic Beasts in {area:1766}, dem nächsten Halt im Norden.",
 	-- ["Take the boat from {area:702} to {area:442} and fly to {area:415}."] = "Nimm das Boot von {area:702} nach {area:442} und flieg nach {area:415}.",
 	-- ["The Cursed and Tainted Oozes slide about the streams and fel pools around {area:1763} and {area:1765}: kill them and use Laris's Empty Ooze Jars on their remains."] = "Die Verfluchten und Besudelten Brühschlammer gleiten durch die Bäche und Teufelstümpel um {area:1763} und {area:1765}: Töte sie und benutze Laris' leere Schlammgefäße an ihren Überresten.",

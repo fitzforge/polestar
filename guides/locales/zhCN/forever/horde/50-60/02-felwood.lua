@@ -266,8 +266,8 @@ return {
 	["Below ground: from the Warpwood elementals inside {area:1768}"] = "在地下，击杀{area:1768}里的曲木元素获取",
 
 	-- Step 53: Meilosh
-	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth · {area:1769} Timbermaw Hold
-	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then (the {area:1769} reputation guide gets you there)."] = "木喉熊怪声望达到友善才能接取。{npc:11557}在隧道靠近{zone:1448}一端的入口内，届时他会给你{quest:6031}任务。可按{area:1769}声望指南提升。",
+	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth
+	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then; otherwise skip it."] = "",
 	-- {npc:11557} Meilosh · {quest:6031} Runecloth
 	["{npc:11557}: keep 30 {quest:6031} for him; below ground"] = "{npc:11557}在地下，给他留30块{quest:6031}",
 
@@ -278,7 +278,8 @@ return {
 	-- Step 55: Felpaw Village
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
-	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "小心，死木守卫是53-54级，死木复仇者是54-55级。生命值低于50%时，它们会呼叫25码内的同伴，低于15%时会逃跑求援。\n如果掉了{quest:8470}就右键使用，约每打三十只掉一个，不用特地留下来刷。{npc:11558}在{area:1769}，木喉熊怪声望达到中立她才会收。可按{area:1769}声望指南提升。已经到中立就现在交，否则等最后一篇指南经过洞穴时再交。",
+	-- was: ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "小心，死木守卫是53-54级，死木复仇者是54-55级。生命值低于50%时，它们会呼叫25码内的同伴，低于15%时会逃跑求援。\n如果掉了{quest:8470}就右键使用，约每打三十只掉一个，不用特地留下来刷。{npc:11558}在{area:1769}，木喉熊怪声望达到中立她才会收。可按{area:1769}声望指南提升。已经到中立就现在交，否则等最后一篇指南经过洞穴时再交。"
+	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw: now if they already are, or on the last guide's pass of the cave."] = "",
 	-- {quest:8470} Deadwood Ritual Totem
 	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}，死木熊怪偶尔掉落",
 
@@ -298,6 +299,7 @@ return {
 	-- ["Back at {area:1762}, the Deadwood furbolgs (53-54) are close to the tunnel and every kill raises your Timbermaw reputation."] = "回到{area:1762}，死木熊怪（53-54级）就在隧道附近，每杀一个都会提升你的木喉要塞声望。",
 	-- ["Back to the Sin'dorei Tome: hand in the seals and take {quest:91500}, which gives you the {quest:91497}. Rimtori does not come from the Tome: stand beside one of the camp's tall crystals and use the {quest:91497} from your bags; its crystal explodes and draws her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55: start at full health."] = "回到辛多雷召唤宝典处交印记，接下{quest:91500}，获得{quest:91497}。雷姆托里要靠水晶爆炸引出来。站在营地里一块高大的水晶旁，从背包使用{quest:91497}，水晶就会爆炸。能引来她的水晶随机决定，另外两块各会召唤一只敌对的地狱火。她是55级，满血再动手。",
 	-- ["Below ground"] = "在地下",
+	-- ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "小心，死木守卫是53-54级，死木复仇者是54-55级。生命值低于50%时，它们会呼叫25码内的同伴，低于15%时会逃跑求援。\n如果掉了{quest:8470}就右键使用，约每打三十只掉一个，不用特地留下来刷。{npc:11558}在{area:1769}，木喉熊怪声望达到中立她才会收。可按{area:1769}声望指南提升。已经到中立就现在交，否则等最后一篇指南经过洞穴时再交。",
 	-- ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nKeep killing them until one drops a {quest:8470}, about one kill in thirty, then right-click it: {npc:11558} in {area:1769} takes it once the Timbermaw are Neutral to you, now if they already are, or when the last guide passes the cave again at 59."] = "小心：死木守卫为53-54级，死木复仇者为54-55级；生命值低于50%时会呼叫25码内的盟友，低于15%时会逃跑求援。\n继续击杀，直到掉落一个{quest:8470}，约每三十只掉一个，然后右键点击：木喉声望达到中立后，就能交给{area:1769}的{npc:11558}；已经中立就现在交，否则等最后一份指南在59级再次经过洞穴时再交。",
 	-- ["Careful: Den Watchers are level 53-54; they call nearby allies within 25 yd once below 50% health and run off for help below 15%."] = "小心：洞穴守卫为 53-54 级，生命值低于 50% 时会呼叫 25 码内的同伴援助，低于 15% 时还会逃跑求援。",
 	-- ["Careful: Den Watchers are level 53-54; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nBelow level 54.54, keep fighting the Deadwood here after {npc:15395}'s count: the hand-ins at {area:1769} and the {area:2479} take you to level 55. Or, with a group, run the {area:1584} dungeon or the {area:1417} dungeon instead.\nKeep killing them until one drops a {quest:8470}, about one kill in thirty, then right-click it: {npc:11558} in {area:1769} takes it once the Timbermaw are Neutral to you, now if they already are, or when the last guide passes the cave again at 59."] = "注意：死木守卫为53-54级；生命值低于50%时会呼叫25码内的盟友，低于15%时会逃跑求援。\n达到{npc:15395}要求的击杀数后，如果还没到54.54级，就继续在这里击杀死木熊怪；去{area:1769}和{area:2479}交还任务后就能升到55级。也可组队挑战{area:1584}副本或{area:1417}副本。\n继续击杀，直到掉落一个{quest:8470}，约每三十只掉一个，然后右键点击：木喉声望达到中立后，就能交给{area:1769}的{npc:11558}；已经中立就现在交，否则等最后一份指南在59级再次经过洞穴时再交。",
@@ -333,6 +335,7 @@ return {
 	-- ["Level 54.7"] = "等级 54.7",
 	-- ["Level 54.87"] = "等级 54.87",
 	-- ["Level 55"] = "等级 55",
+	-- ["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then (the {area:1769} reputation guide gets you there)."] = "木喉熊怪声望达到友善才能接取。{npc:11557}在隧道靠近{zone:1448}一端的入口内，届时他会给你{quest:6031}任务。可按{area:1769}声望指南提升。",
 	-- ["Only if a {item:13140} dropped: use it to start the quest, then free {npc:11018} in her cage in {area:1770}, the cave at the north end of {area:1763}, and escort her out."] = "仅当掉落了{item:13140}时：使用它开始任务，然后到{area:1763}北端的洞穴{area:1770}里，把笼子里的{npc:11018}救出来，并护送她出去。",
 	-- ["Only if you rescued {npc:11018}: the succubus {npc:9518} waits in the middle of {area:1763}, beside the {npc:11020}."] = "仅当你救出了{npc:11018}时：魅魔{npc:9518}在{area:1763}中部，就在{npc:11020}旁边等候。",
 	-- ["Only with 5 Deadwood Headdress Feathers"] = "仅当你有5根死木头饰羽毛时",

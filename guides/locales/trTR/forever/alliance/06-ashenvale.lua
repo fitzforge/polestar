@@ -49,7 +49,7 @@ return {
 
 	-- Step 10: Ilkrud Magthrull
 	-- {area:418} The Ruins of Stardust · {area:417} Fire Scar Shrine · {npc:3664} Ilkrud Magthrull
-	["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Pull his guards first."] = "{area:418}'tan kuzeybatıya, {area:417}'a git ve doğu tarafından gir: {npc:3664} ve muhafızları içerideki bir tepeyi tutuyor. Önce muhafızlarını çek.",
+	["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside {npc:3664} (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt {npc:3664} or kill him fast. If your class struggles at this level, bring a friend."] = "",
 
 	-- Step 11: Shrine of Aessina
 	-- {area:417} Fire Scar Shrine · {npc:3585} Therysil · {area:416} Shrine of Aessina
@@ -370,4 +370,7 @@ return {
 	-- Step 66: Trade District
 	-- {zone:1453} Stormwind · {zone:1431} Duskwood
 	["Next: training in {zone:1453}, then the road east through Elwynn and south to {zone:1431}."] = "Sırada: {zone:1453}'de eğitim, sonra Elwynn'den doğuya ve güneye, {zone:1431}'a giden yol.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Pull his guards first."] = "{area:418}'tan kuzeybatıya, {area:417}'a git ve doğu tarafından gir: {npc:3664} ve muhafızları içerideki bir tepeyi tutuyor. Önce muhafızlarını çek.",
 }

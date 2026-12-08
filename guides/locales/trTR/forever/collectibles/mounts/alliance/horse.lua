@@ -55,10 +55,8 @@ return {
 
 	-- Step 7: Black Stallion in Menethil Harbor
 	-- {npc:268313} Black Stallion · {area:150} Menethil Harbor
-	-- was: ["{npc:5404} in {area:150}"] = "{area:150}'daki {npc:5404}"
 	["{npc:268313} in {area:150}"] = "{area:150}'daki {npc:268313}",
 	-- {npc:268313} Black Stallion · {npc:384} Katie Hunter · {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	-- was: ["The {npc:5404} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:5404}, {npc:384}'da yok: onu {zone:1437} bölgesinde, {area:150}'ın ahırlarında {npc:1460} satar (Forever istemcisinde 20 altın). O rengi istemiyorsan bunu atla."
 	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:268313}, {npc:384}'da yok: onu {zone:1437} bölgesinde, {area:150}'ın ahırlarında {npc:1460} satar (Forever istemcisinde 20 altın). O rengi istemiyorsan bunu atla.",
 	-- {item:2411} Black Stallion Bridle · {npc:1460} Unger Statforth
 	["{item:2411}, 20g, {npc:1460}"] = "{item:2411}, 20g, {npc:1460}",

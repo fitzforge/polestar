@@ -388,8 +388,9 @@ return {
 	["Ride north up the whole {zone:1448} road, past {area:1997}. The cauldron stands in {area:1762}, just south-west of {area:1769}; the Deadwood furbolgs there are hostile."] = "{zone:1448} yolunu baştan sona kuzeye izle, {area:1997}'u geç. Kazan, {area:1769}'un hemen güneybatısındaki {area:1762}'de durur; oradaki Deadwood furbolg'ları düşmandır.",
 
 	-- Step 85: Kernda
-	-- {quest:8471} Winterfall Ritual Totem · {area:1769} Timbermaw Hold · {npc:11558} Kernda · {zone:1448} Felwood
-	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "Yalnızca sana bir {quest:8471} düştüyse ve Timbermaw ile Neutral isen ({area:1769} itibar rehberi seni oraya getirir): {npc:11558}, {area:1769}'un {zone:1448} girişinde bekler.",
+	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood · {area:1769} Timbermaw Hold
+	-- was: ["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "Yalnızca sana bir {quest:8471} düştüyse ve Timbermaw ile Neutral isen ({area:1769} itibar rehberi seni oraya getirir): {npc:11558}, {area:1769}'un {zone:1448} girişinde bekler."
+	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} burada dolaşır: haritadaki çemberin içine bak",
 
@@ -425,4 +426,7 @@ return {
 	-- Step 94: Umi Rumplesnicker
 	-- {area:976} Gadgetzan · {area:2255} Everlook · {zone:2482} Mount Hyjal · {zone:1451} Silithus
 	["Umi's third prank targets goblins in {area:976}, Un'Goro and {area:2255}: keep it. {zone:2482} is next: its way in starts here in {area:2255}; {area:976}, Linken's sword and {zone:1451} follow it."] = "Umi'nin üçüncü şakası {area:976}, Un'Goro ve {area:2255}'taki goblinleri hedef alır: elinde tut. Sırada {zone:2482} var: yolu burada, {area:2255}'ta başlar; ardından {area:976}, Linken'in kılıcı ve {zone:1451} gelir.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "Yalnızca sana bir {quest:8471} düştüyse ve Timbermaw ile Neutral isen ({area:1769} itibar rehberi seni oraya getirir): {npc:11558}, {area:1769}'un {zone:1448} girişinde bekler.",
 }

@@ -83,7 +83,8 @@ return {
 
 	-- Step 16: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "你在路線之前來這裡時錯過了這一步：現在先做它。它很快，還會開啟後面的任務。\n{npc:2986}在{area:484}東北方不遠的平頂山上等你，要走過吊橋。\n為了{quest:1149}，從他旁邊的木板盡頭走下去：你會安全落地。",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
+	["the end of the planks"] = "",
 
 	-- Step 17: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post
@@ -351,6 +352,7 @@ return {
 	-- ["Taiga's {item:14547}, Drulzegar's Other Fish to Fry and {zone:1443}'s other 37-40 quests wait for the second visit, at 38: the next guides fly to {zone:1454} and take the zeppelin to {zone:1434}."] = "泰加的{item:14547}、德魯澤加的「另有要事」以及{zone:1443}其他37-40級任務都留到38級第二次造訪時再做：接下來的指南會飛往{zone:1454}，再搭飛艇前往{zone:1434}。",
 	-- ["West of Freewind Post, below {area:2097}, the harpies of {area:487} (28-30). The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s; her {quest:98069} lie on the ground along the foot of the cliff and in the cave up on top. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her, for {npc:2986}'s claw."] = "亂風崗西邊、{area:2097}下方是{area:487}的鷹身人（28-30）。那裡的尖嘯鷹身人、亂羽鷹身人和喚風者都是{npc:4877}的目標；她的{quest:98069}散落在懸崖腳下的地上和頂上的洞穴裡。{npc:4490}（31）在牠們之間走動：先清掉她周圍的鷹身人再拉她，為了{npc:2986}要的爪子。",
 	-- ["West to Shadowprey: your hearthstone is bound there."] = "向西前往暗影村：你的爐石綁在那裡。",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "你在路線之前來這裡時錯過了這一步：現在先做它。它很快，還會開啟後面的任務。\n{npc:2986}在{area:484}東北方不遠的平頂山上等你，要走過吊橋。\n為了{quest:1149}，從他旁邊的木板盡頭走下去：你會安全落地。",
 	-- ["grind on {npc:4635}"] = "擊殺{npc:4635}練等",
 	-- ["{item:15766}, on the {object:177673}"] = "{item:15766}，對{object:177673}使用",
 	-- ["{npc:268705}, on the path just north of the village"] = "{npc:268705}，在村子北邊不遠處的小路上",

@@ -56,7 +56,7 @@ return {
 
 	-- Step 7: Winterfall Ritual Totem
 	-- {npc:11558} Kernda
-	["{npc:11558} takes the totem; the quest needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Totemi {npc:11558} alır; görev için Timbermaw ile Neutral olman gerekir; itibar rehberi seni oraya ulaştırır.",
+	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	["For {npc:11558} in {area:1769}, later in this guide: keep it"] = "Bu rehberde daha sonra, {area:1769}'daki {npc:11558} için: elinde tut",
 
@@ -358,13 +358,13 @@ return {
 
 	-- Step 69: Kernda
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	["{npc:11558} stands just inside the {area:1769} cave: she needs Neutral with the Timbermaw; the reputation guide gets you there."] = "{npc:11558}, {area:1769} mağarasının hemen girişinde duruyor: onun için Timbermaw ile Neutral olman gerekir; itibar rehberi seni oraya ulaştırır.",
+	["{npc:11558} stands just inside the {area:1769} cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11558} Kernda
 	["{npc:11558}: walks around here: look inside the circle on the map"] = "{npc:11558}: burada dolaşıyor: haritadaki dairenin içine bak",
 
 	-- Step 71: Meilosh
 	-- {npc:11557} Meilosh · {npc:11558} Kernda · {quest:6031} Runecloth
-	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} from Friendly with the Timbermaw; the reputation guide gets you there."] = "Mağaranın hemen girişinde, {npc:11558}'nın yanındaki {npc:11557}, Timbermaw ile Friendly olduğunda otuz {quest:6031} alır; itibar rehberi seni oraya ulaştırır.",
+	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} only from Friendly with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11557} Meilosh
 	["{npc:11557}; below ground"] = "{npc:11557}; yerin altında",
 
@@ -448,4 +448,9 @@ return {
 	-- Step 88: Sindrayl
 	-- {zone:1452} Winterspring · {area:1769} Timbermaw Hold · {area:493} Moonglade · {npc:10897} Sindrayl · {area:2361} Nighthaven
 	["Ride back north up the valley and west along the road to the tunnel at {zone:1452}'s western end, where Salfa stands. Walk into {area:1769} and take the {area:493} branch of the tunnel down to {area:493}. {npc:10897}, {area:493}'s flight master, stands south of the lake, outside {area:2361}: learn the flight path from him. The flight master in {area:2361} itself flies only Druids, from her gossip, and has no flight path to learn. The next guide flies on from here."] = "Vadiden kuzeye geri çık ve yol boyunca batıya, {zone:1452}'in batı ucundaki, Salfa'nın durduğu tünele git. {area:1769}'a gir ve tünelin {area:493} koluna sapıp {area:493}'e in. {area:493}'in uçuş ustası {npc:10897}, gölün güneyinde, {area:2361}'ın dışında duruyor: uçuş noktasını ondan öğren. {area:2361}'ın kendi içindeki uçuş ustası yalnızca Druid'leri, konuşma seçeneğinden uçurur ve öğrenilecek bir uçuş noktası yoktur. Sonraki rehber buradan uçarak devam eder.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} from Friendly with the Timbermaw; the reputation guide gets you there."] = "Mağaranın hemen girişinde, {npc:11558}'nın yanındaki {npc:11557}, Timbermaw ile Friendly olduğunda otuz {quest:6031} alır; itibar rehberi seni oraya ulaştırır.",
+	-- ["{npc:11558} stands just inside the {area:1769} cave: she needs Neutral with the Timbermaw; the reputation guide gets you there."] = "{npc:11558}, {area:1769} mağarasının hemen girişinde duruyor: onun için Timbermaw ile Neutral olman gerekir; itibar rehberi seni oraya ulaştırır.",
+	-- ["{npc:11558} takes the totem; the quest needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Totemi {npc:11558} alır; görev için Timbermaw ile Neutral olman gerekir; itibar rehberi seni oraya ulaştırır.",
 }

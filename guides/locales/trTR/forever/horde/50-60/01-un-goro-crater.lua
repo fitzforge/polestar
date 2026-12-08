@@ -89,7 +89,7 @@ return {
 	["Lar'korwi Mates"] = "Lar'korwi Mates",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates prowl the jungle north-west of {npc:9619}."] = "Lar'korwi Mate'ler {npc:9619}'ın kuzeybatısındaki ormanda sinsice dolaşır.",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "",
 
 	-- Step 17: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "Sal güneydoğudaki gölün kıyısında duruyor; küçük çanta da yanındaki suyun içinde.",
@@ -370,5 +370,6 @@ return {
 	["Keep the parcel: {npc:10781} is in the {zone:1458}. The next guide starts with {npc:10739} by the {area:202}, south-east of here."] = "Paketi sakla: {npc:10781} {zone:1458}'de. Bir sonraki rehber buranın güneydoğusunda, {area:202} yanındaki {npc:10739} ile başlar.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Lar'korwi Mates prowl the jungle north-west of {npc:9619}."] = "Lar'korwi Mate'ler {npc:9619}'ın kuzeybatısındaki ormanda sinsice dolaşır.",
 	-- ["{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}, {quest:3821} mağaralarında ve maden tünellerinde dolaşır; evde değilse dönene kadar girişlerin çevresindeki ogre'ları temizle.",
 }

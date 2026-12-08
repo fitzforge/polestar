@@ -56,7 +56,7 @@ return {
 
 	-- Step 7: Winterfall Ritual Totem
 	-- {npc:11558} Kernda
-	["{npc:11558} takes the totem; the quest needs Neutral with the Timbermaw; the reputation guide gets you there."] = "图腾交给{npc:11558}。这个任务需要木喉要塞声望达到中立，按声望指南做即可达到。",
+	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	["For {npc:11558} in {area:1769}, later in this guide: keep it"] = "先留着，稍后按本指南去找{npc:11558}，把图腾交给他。地点在{area:1769}。",
 
@@ -358,13 +358,13 @@ return {
 
 	-- Step 69: Kernda
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	["{npc:11558} stands just inside the {area:1769} cave: she needs Neutral with the Timbermaw; the reputation guide gets you there."] = "{npc:11558}就在{area:1769}洞口里面，要求木喉要塞声望达到中立。按声望指南提升声望。",
+	["{npc:11558} stands just inside the {area:1769} cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11558} Kernda
 	["{npc:11558}: walks around here: look inside the circle on the map"] = "{npc:11558}在附近走动：到地图标示的圆圈内寻找",
 
 	-- Step 71: Meilosh
 	-- {npc:11557} Meilosh · {npc:11558} Kernda · {quest:6031} Runecloth
-	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} from Friendly with the Timbermaw; the reputation guide gets you there."] = "{npc:11557}在洞口里面，就在{npc:11558}旁边。木喉要塞声望达到友善后，可以交给他三十块{quest:6031}。按声望指南提升声望。",
+	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} only from Friendly with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11557} Meilosh
 	["{npc:11557}; below ground"] = "{npc:11557}，在地下",
 
@@ -545,6 +545,9 @@ return {
 	-- ["{npc:11118}: the last guide binds here, so this usually ticks at once"] = "{npc:11118}：上一份指南在这里绑定炉石，所以这一步通常会立即完成",
 	-- ["{npc:11556} guards the mouth of {area:1769}, north-west of {npc:9298}."] = "{npc:11556}守在{npc:9298}西北的{area:1769}入口处。",
 	-- ["{npc:11556} stands right at the {zone:1452} exit of {area:1769}'s tunnel, where you come out."] = "{npc:11556}就站在{area:1769}隧道的{zone:1452}出口处，也就是你出来的地方。",
+	-- ["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} from Friendly with the Timbermaw; the reputation guide gets you there."] = "{npc:11557}在洞口里面，就在{npc:11558}旁边。木喉要塞声望达到友善后，可以交给他三十块{quest:6031}。按声望指南提升声望。",
+	-- ["{npc:11558} stands just inside the {area:1769} cave: she needs Neutral with the Timbermaw; the reputation guide gets you there."] = "{npc:11558}就在{area:1769}洞口里面，要求木喉要塞声望达到中立。按声望指南提升声望。",
+	-- ["{npc:11558} takes the totem; the quest needs Neutral with the Timbermaw; the reputation guide gets you there."] = "图腾交给{npc:11558}。这个任务需要木喉要塞声望达到中立，按声望指南做即可达到。",
 	-- ["{npc:11616}: the termites come later, in {area:2627}"] = "{npc:11616}：白蚁之后在{area:2627}收集",
 	-- ["{npc:11629}: keep it for {area:2262}"] = "{npc:11629}：保留它，用于{area:2262}",
 	-- ["{npc:11629}: keep it for {area:2262}; inside"] = "{npc:11629}位于屋内：保留任务，等前往{area:2262}时处理",

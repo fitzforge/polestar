@@ -313,75 +313,81 @@ return {
 	["South-east from {area:16726} on the way down to the port: {npc:263440}'s rock piles lie in the hills just south of the town and on the slopes west of the Twilight ogres' camp."] = "Limana inerken {area:16726}'tan güneydoğuya: {npc:263440}'un kaya yığınları kasabanın hemen güneyindeki tepelerde ve Twilight ogre kampının batısındaki yamaçlarda.",
 
 	-- Step 66: Powderfuse Port
-	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:259962} Fimbo Greasemitz · {npc:259961} Wharfmaster Whizzbuzz
-	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "Tepelerden güneydoğuya, kıyıdaki goblin limanı {area:16727}'a in. {npc:255897} rıhtımların batı ucunda bir tezgâh işletiyor, {npc:259962} hanın yanında yemek pişiriyor, {npc:259961} de kuzey iskelesinde çalışıyor.",
+	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:259962} Fimbo Greasemitz
+	-- was: ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "Tepelerden güneydoğuya, kıyıdaki goblin limanı {area:16727}'a in. {npc:255897} rıhtımların batı ucunda bir tezgâh işletiyor, {npc:259962} hanın yanında yemek pişiriyor, {npc:259961} de kuzey iskelesinde çalışıyor."
+	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "",
 	-- {object:628948} WANTED! · {npc:260235} Trapclaw
 	["The {object:628948} poster by the inn: {npc:260235}"] = "Hanın yanındaki {object:628948} ilanı: {npc:260235}",
 
-	-- Step 67: Wharfmaster Whizzbuzz
-	-- {npc:259961} Wharfmaster Whizzbuzz · {item:277974} Twice Reordered Package
-	["{npc:259961} on the north pier takes Lozgil's {item:277974}."] = "Kuzey iskelesindeki {npc:259961}, Lozgil'in {item:277974} paketini alıyor.",
-
-	-- Step 68: WANTED: Old Rot-Chum
+	-- Step 67: WANTED: Old Rot-Chum
 	-- {npc:257001} Old Rot-Chum
 	["{npc:257001} is an elite (level 42) on the south shore: grouping up is advised."] = "{npc:257001}, güney kıyısında elit bir yaratık (42. seviye): grup kurman önerilir.",
 	-- {object:628948} WANTED!
 	["The {object:628948} poster by the inn"] = "Hanın yanındaki {object:628948} ilanı",
 
-	-- Step 69: The murlocs, south-west
+	-- Step 68: The north pier
+	["The north pier"] = "",
+	-- {npc:259961} Wharfmaster Whizzbuzz
+	["Find {npc:259961} on the north pier."] = "",
+
+	-- Step 69: Wharfmaster Whizzbuzz
+	-- {npc:259961} Wharfmaster Whizzbuzz · {item:277974} Twice Reordered Package
+	["{npc:259961} on the north pier takes Lozgil's {item:277974}."] = "Kuzey iskelesindeki {npc:259961}, Lozgil'in {item:277974} paketini alıyor.",
+
+	-- Step 70: The murlocs, south-west
 	["The murlocs, south-west"] = "Murloc'lar, güneybatıda",
 	-- {quest:95260} Terrors From the Deep · {npc:260231} Argo Brinewhistle
 	["South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "Limandan kıyı boyunca güneybatıya: tuzlu su murloc'ları kumsallarda kamp kurmuş. Yolda, patikanın yanında gerili boyalı bir deri var: rıhtımdaki {npc:260231} için {quest:95260} görevini başlatır.",
 
-	-- Step 71: Back through the port
+	-- Step 72: Back through the port
 	["Back through the port"] = "Limandan geri geç",
 	["Back north along the shore: hand in the murlocs and the hide on the docks on your way to the crawlers."] = "Kıyı boyunca kuzeye geri dön: crawler'lara giderken murloc'ları ve deriyi rıhtımda teslim et.",
 	-- {quest:95261} It Takes Guts
 	["{quest:95261}: the beasts' entrails come as you go; the mushrooms grow on the ridge west of the pirates"] = "{quest:95261} görevi: hayvan bağırsakları yol boyunca toplanıyor; mantarlar korsanların batısındaki sırtta yetişiyor",
 
-	-- Step 72: Beast Entrails as you go
+	-- Step 73: Beast Entrails as you go
 	-- {item:268632} Beast Entrails
 	["{item:268632} as you go"] = "{item:268632}, yol boyunca",
 	-- {zone:2548} Riverglades · {item:268632} Beast Entrails · {npc:260231} Argo Brinewhistle · {npc:257001} Old Rot-Chum · {npc:263380} Ghostmaw
 	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}: the shore crawlers on this coast and the boars on the ridge west of the pirates.\nCareful: {npc:257001} (elite, 42) wanders the shore and {npc:263380} (elite, 42) the river: take your beasts away from them."] = "{zone:2548} bölgesindeki çoğu hayvan {npc:260231} için {item:268632} düşürüyor: bu kıyıdaki shore crawler'lar ve korsanların batısındaki sırttaki domuzlar.\nDikkat: {npc:257001} (elit, 42) sahilde, {npc:263380} (elit, 42) nehirde dolaşıyor: hayvanlarını onlardan uzakta avla.",
 
-	-- Step 73: The crawlers and Trapclaw
+	-- Step 74: The crawlers and Trapclaw
 	-- {npc:260235} Trapclaw
 	["The crawlers and {npc:260235}"] = "Crawler'lar ve {npc:260235}",
 	-- {npc:259962} Fimbo Greasemitz · {npc:260231} Argo Brinewhistle · {npc:260235} Trapclaw · {npc:259758} Gul'gash
 	["North along the beach from the docks: the crawlers drop the meat for {npc:259962}, and their entrails count for {npc:260231}. {npc:260235}, a big crab, scuttles along the rocks east of the docks. {npc:259758}, a rare elite of level 49, roams this coast from the docks up to the pirates' camp: if you see him, keep well away."] = "Rıhtımlardan sahil boyunca kuzeye: crawler'lar {npc:259962} için et düşürüyor, bağırsakları da {npc:260231} için sayılıyor. Büyük bir yengeç olan {npc:260235}, rıhtımların doğusundaki kayalarda koşturuyor. 49. seviye nadir elit {npc:259758}, rıhtımlardan korsan kampına kadar bu kıyıda dolaşıyor: görürsen uzak dur.",
 
-	-- Step 74: The Eastsea pirates
+	-- Step 75: The Eastsea pirates
 	["The Eastsea pirates"] = "Eastsea korsanları",
 	-- {npc:259758} Gul'gash
 	["North-east along the coast to the pirates' camp on the cliffs. The buccaneers and musketeers carry the smuggled goods. {npc:259758} walks the camp too: keep an eye out for him."] = "Kıyı boyunca kuzeydoğuya, uçurumlardaki korsan kampına git. Buccaneer'lar ve musketeer'lar kaçak malları taşır. {npc:259758} da kampta dolaşır: ona göz kulak ol.",
 
-	-- Step 75: Powderfuse Port
+	-- Step 76: Powderfuse Port
 	["Back to the port, from the north pier west through the docks."] = "Kuzey iskeleden rıhtımın içinden batıya, limana geri dön.",
 	-- {quest:95293} Smuggler's Special · {npc:260390} Captain Bentcoin
 	["{quest:95293}: for {npc:260390} at the pirates' camp"] = "{quest:95293}: korsan kampındaki {npc:260390} için",
 
-	-- Step 77: The pirates' second wave
+	-- Step 78: The pirates' second wave
 	["The pirates' second wave"] = "Korsanların ikinci dalgası",
 	-- {npc:259758} Gul'gash
 	-- plural, as words: Eastsea Raiders = {npc:257915} Eastsea Raider
 	["North along the coast from the port: the Eastsea raiders and bombardiers have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Watch for {npc:259758} on these cliffs.\nCareful: the Eastsea Raiders are level 44-45, a level or two over you here: pull them one at a time from the edge of the slopes and keep clear of the camp behind them."] = "Limandan kıyı boyunca kuzeye: Eastsea raider ve bombardier'ları, korsan kampının batısındaki yamaçlarda barut fıçılarının arasına mevzilenmiş. Bu uçurumlarda {npc:259758}'a dikkat et.\nDikkat: Eastsea Raider'lar 44-45. seviye, burada senden bir iki seviye yukarıda: onları yamaçların kenarından tek tek çek ve arkalarındaki kamptan uzak dur.",
 
-	-- Step 78: Sweetberries
+	-- Step 79: Sweetberries
 	["Sweetberries"] = "Sweetberry'ler",
 	-- {npc:257058} Gobam · {item:265808} Sweetberry
 	["{npc:257058}'s {item:265808} bushes grow on these slopes among the raiders' powder kegs, the last one a little to the north."] = "{npc:257058}'ın {item:265808} çalıları bu yamaçlarda, akıncıların barut fıçılarının arasında yetişiyor; sonuncusu biraz kuzeyde.",
 
-	-- Step 79: Captain Bentcoin
+	-- Step 80: Captain Bentcoin
 	-- {npc:260390} Captain Bentcoin · {npc:260391} Captain Haynes
 	["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him."] = "Uçurumlar boyunca doğuya, korsan kampının en ucuna git: {npc:260390} suyun kenarında, {npc:260391} de yanında bekliyor.",
 
-	-- Step 80: Powderfuse Port
+	-- Step 81: Powderfuse Port
 	["Back to the port."] = "Limana geri dön.",
 	-- {npc:255897} Friz Frazzlespark · {quest:95296} Shipping and Handling · {npc:260405} Wharfmaster Steamfizzle · {area:977} Steamwheedle Port · {zone:1444} Feralas · {zone:1446} Tanaris
 	["{npc:255897}: {quest:95296}, for {npc:260405} at {area:977} in the {zone:1444} & {zone:1446} guide"] = "{npc:255897}: {quest:95296} görevi, {zone:1444} ve {zone:1446} rehberinde {area:977}'taki {npc:260405} için",
 
-	-- Step 81: The pirates' ships
+	-- Step 82: The pirates' ships
 	["The pirates' ships"] = "Korsan gemileri",
 	-- {quest:95124} Admiral Lamora · {npc:259758} Gul'gash
 	["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north. {quest:95124} walks the middle ship's top deck; her loot chest is below deck. Keep an eye out for {npc:259758} on the way.\nCareful: {quest:95124} is level 45, a level or two over you here: clear the deck around her first and come in with full health."] = "Bir kez daha korsan uçurumlarına çık. Whizzbuzz'ın patlayıcılarını kampın aşağısında demirli üç gemiye, güneyden kuzeye doğru yerleştir. {quest:95124} görevinin hedefi ortadaki geminin üst güvertesinde dolaşıyor; ganimet sandığı güvertenin altında. Yolda {npc:259758}'a göz kulak ol.\nDikkat: {quest:95124} görevinin hedefi 45. seviye, burada senden bir iki seviye yukarıda: önce çevresindeki güverteyi temizle ve canın tamken gir.",
@@ -393,46 +399,46 @@ return {
 	-- {item:268505} Remote Explosive Charge
 	["Plant a {item:268505} on the northern ship"] = "Kuzeydeki gemiye bir {item:268505} yerleştir",
 
-	-- Step 82: Rotflesh Mushrooms
+	-- Step 83: Rotflesh Mushrooms
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom
 	["Rotflesh Mushrooms"] = "Rotflesh Mushrooms",
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
 	["West from the northern ship, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "Kuzeydeki gemiden batıya, sırta tırman: Rotflesh Mushrooms, Twilight ogre'larının kampına yakın, kayaların arasında yetişir. Sırttaki Mature Paletusks da bağırsak verir.",
 
-	-- Step 83: Finish the Beast Entrails
+	-- Step 84: Finish the Beast Entrails
 	-- {item:268632} Beast Entrails
 	["Finish the {item:268632}"] = "{item:268632} toplamayı bitir",
 	-- {npc:259758} Gul'gash
 	["South-east back towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "Güneydoğuya, limana doğru dön: rıhtımların kuzeyindeki sahildeki shore crawler'lar en hızlı bağırsak kaynağı. {npc:259758} da bu sahile kadar iniyor.",
 
-	-- Step 84: Powderfuse Port
+	-- Step 85: Powderfuse Port
 	["Down to the port."] = "Limana in.",
 	-- {quest:95267} The Monster Surfaces · {npc:257001} Old Rot-Chum
 	["{quest:95267}: a big beast in the shallows south-west of the port, near {npc:257001}, the elite"] = "{quest:95267}: limanın güneybatısındaki sığ sularda, elit {npc:257001} yakınında büyük bir canavar",
 
-	-- Step 85: The Monster Surfaces
+	-- Step 86: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
 	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "{npc:260244} yalnızca yemle çağrıldığında, limanın güneybatısındaki sığ sularda yüzeye çıkar. Elit {npc:257001} hemen yakındaki kıyıda dolaşır.",
 	-- {item:268633} Sea Monster's Head
 	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}, Threshadon'u çağırdığında yüzeye çıktığı yerde",
 
-	-- Step 87: The river: Riverweed
+	-- Step 88: The river: Riverweed
 	-- {item:265806} Riverweed
 	["The river: {item:265806}"] = "Nehir: {item:265806}",
 	-- {area:16726} Bolder'ok · {npc:257058} Gobam · {item:265806} Riverweed · {area:16743} Rog'mar
 	["From the port, ride north-west to the river and follow it upstream towards {area:16726}: {npc:257058}'s {item:265806} grows along its banks between {area:16743} and {area:16726}."] = "Limandan kuzeybatıya, nehre git ve onu akıntıya karşı {area:16726}'a doğru takip et: {npc:257058}'ın istediği {item:265806}, {area:16743} ile {area:16726} arasında nehir kıyısı boyunca yetişiyor.",
 
-	-- Step 89: Gobam
+	-- Step 90: Gobam
 	-- {area:16726} Bolder'ok · {npc:263440} Hamur · {npc:257058} Gobam · {npc:257062} Jezap Jinglesprocket
 	["North up the river to {area:16726}: {npc:263440} just south of the ring, {npc:257058} north-east of it, then {npc:257062}."] = "Nehir boyunca kuzeye, {area:16726}'a git: arenanın hemen güneyinde {npc:263440}, kuzeydoğusunda {npc:257058}, sonra {npc:257062}.",
 
-	-- Step 90: The Bloodmaster's Ring: Snufflesnout
+	-- Step 91: The Bloodmaster's Ring: Snufflesnout
 	-- {quest:94965} Bloodmaster's Ring
 	["The {quest:94965}: Snufflesnout"] = "{quest:94965} görevi: Snufflesnout",
 	["Snufflesnout (44) is elite: a hard one-on-one fight in the ring, where nobody can help you. Come in rested, with full health and mana."] = "Snufflesnout (44) elit: kimsenin sana yardım edemeyeceği arenada zor bir bire bir dövüş. Dinlenmiş olarak, canın ve manan tamken gir.",
 	["Snufflesnout (44)"] = "Snufflesnout (44)",
 
-	-- Step 91: The Bloodmaster's Ring: Chub'chob
+	-- Step 92: The Bloodmaster's Ring: Chub'chob
 	-- {quest:94965} Bloodmaster's Ring · {npc:257059} Chub'chob
 	["The {quest:94965}: {npc:257059}"] = "{quest:94965} görevi: {npc:257059}",
 	-- {npc:257059} Chub'chob
@@ -440,25 +446,25 @@ return {
 	-- {npc:255829} Clugfist
 	["{npc:255829}, on the hill"] = "{npc:255829}, tepede",
 
-	-- Step 92: Rog'mar
+	-- Step 93: Rog'mar
 	-- {area:16743} Rog'mar · {area:16726} Bolder'ok · {npc:256418} Krom'rosh · {npc:255829} Clugfist · {npc:258570} Da'grosh
 	["Back to {area:16743}: from {area:16726} south-west down the river, or from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "{area:16743}'a dön: {area:16726}'tan nehir boyunca güneybatıya ya da Hearthstone'unun bağlı olduğu limandan. Kalenin ortasındaki {npc:256418}: {npc:255829}'in haberi onu batıdaki savaşçısı {npc:258570}'u aramaya yöneltiyor.",
 	-- {quest:94744} The Wayward Warrior · {npc:258570} Da'grosh · {area:16723} Sunnyglade
 	["{quest:94744}: for {npc:258570}, west of {area:16723}"] = "{quest:94744} görevi: {area:16723}'in batısındaki {npc:258570} için",
 
-	-- Step 94: Fly to Kargath
+	-- Step 95: Fly to Kargath
 	-- {npc:258570} Da'grosh · {npc:256899} Chogg'Zac · {zone:2548} Riverglades · {area:16743} Rog'mar · {npc:255993} Grakna · {area:340} Kargath · {area:3} Badlands
 	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Back to {area:16743} from the port, where your Hearthstone is set: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "Bu rehberin geri kalanı batıdaki {npc:258570} kampı ve o da {npc:256899}'a bağlı: onsuz {zone:2548} burada bitiyor. Hearthstone'unun bağlı olduğu limandan {area:16743}'a dön: kalenin ortasındaki wind rider ustası {npc:255993}, sonraki rehberin başladığı {area:3} bölgesindeki {area:340}'a uçuyor.",
 
-	-- Step 95: Da'grosh
+	-- Step 96: Da'grosh
 	-- {area:16743} Rog'mar · {area:16723} Sunnyglade · {area:16685} Twilight's Shroud · {npc:258570} Da'grosh · {npc:256418} Krom'rosh
 	["West from {area:16743} through {area:16723} and on up the valley towards {area:16685}: {npc:258570}, {npc:256418}'s wayward warrior, keeps a camp in the hills below the Twilight cult's fortress."] = "{area:16743}'dan batıya, {area:16723} içinden geç ve vadiden yukarı {area:16685}'a doğru devam et: {npc:256418}'un yolunu kaybetmiş savaşçısı {npc:258570}, Twilight tarikatının kalesinin aşağısındaki tepelerde kamp kurmuş.",
 
-	-- Step 96: Crag'rog
+	-- Step 97: Crag'rog
 	-- {npc:260993} Crag'rog · {area:16726} Bolder'ok · {npc:258570} Da'grosh
 	["{npc:260993}, a {area:16726} ogre, hides in the cave west of {npc:258570}'s camp."] = "{area:16726} ogrelerinden {npc:260993}, {npc:258570} kampının batısındaki mağarada saklanıyor.",
 
-	-- Step 97: The Twilight camps
+	-- Step 98: The Twilight camps
 	["The Twilight camps"] = "Twilight kampları",
 	-- {npc:258570} Da'grosh · {item:265821} Twilight Key · {npc:257450} Rog'mar Scout · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg · {npc:258023} Sergeant Riftan
 	-- plural, as words: Twilight Champions = {npc:256799} Twilight Champion · Twilight Enforcers = {npc:256800} Twilight Enforcer · Farholde Lookouts = {npc:258686} Farholde Lookout
@@ -466,22 +472,25 @@ return {
 	-- plural, as words: Rog'mar Scouts = {npc:257450} Rog'mar Scout
 	["free five captive Rog'mar Scouts"] = "beş tutsak Rog'mar Scout'u serbest bırak",
 
-	-- Step 98: The ogre mine
+	-- Step 99: The ogre mine
 	["The ogre mine"] = "Ogre madeni",
 	-- plural, as words: Twilight Enforcers = {npc:256800} Twilight Enforcer
 	["North of the camps the cult works ogre miners in a mine, and five of them can be talked into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Kampların kuzeyinde tarikat, ogre madencileri bir madende çalıştırıyor; bunlardan beşi efendilerine karşı ayaklanmaya ikna edilebilir.\nDikkat: Twilight Enforcer'lar (elit, 45. seviye) kamplar arasında giderken maden ağzının önünden geçiyor. İçeri girmeden önce birinin geçmesini bekle.",
 	-- plural, as words: Ogre Miners = {npc:260995} Ogre Miner
 	["recruit five Ogre Miners"] = "beş Ogre Miner'ı kendi tarafına kazan",
 
-	-- Step 101: Bring Me His Head
+	-- Step 102: Bring Me His Head
 	-- {npc:256881} Overlord Kilgar
 	["{npc:256881} is an elite (level 46) in the fortress at the head of the valley, with the Enforcers around him: grouping up is advised."] = "{npc:256881}, vadinin başındaki kalede, çevresindeki Enforcers ile birlikte duran elit bir yaratık (46. seviye): grup kurman önerilir.",
 
-	-- Step 102: Twilight's Shroud
+	-- Step 103: Twilight's Shroud
 	-- {area:340} Kargath · {area:3} Badlands · {area:16685} Twilight's Shroud · {npc:258570} Da'grosh · {area:16743} Rog'mar · {area:16723} Sunnyglade
 	["The next guide flies from {area:340} in the {area:3}: up through {area:16685}, the pass at the valley's north-west end, just north of {npc:258570}'s camp. Coming from {area:16743}, ride west through {area:16723} and keep north of the Twilight camps below the pass."] = "Sonraki rehber {area:3} bölgesindeki {area:340}'tan uçuyor: {npc:258570} kampının hemen kuzeyinde, vadinin kuzeybatı ucundaki geçit {area:16685} üzerinden yukarı çık. {area:16743}'dan geliyorsan {area:16723} içinden batıya git ve geçidin aşağısındaki Twilight kamplarının kuzeyinde kal.",
 
-	-- Step 103: Kargath
+	-- Step 104: Kargath
 	-- {area:3} Badlands · {area:340} Kargath
 	["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress."] = "{area:3} bölgesini geçip bölgenin batı ucunda uçurumlara oyulmuş Horde kalesi {area:340}'a git: uçuş ustası kalenin eteğinde duruyor.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "Tepelerden güneydoğuya, kıyıdaki goblin limanı {area:16727}'a in. {npc:255897} rıhtımların batı ucunda bir tezgâh işletiyor, {npc:259962} hanın yanında yemek pişiriyor, {npc:259961} de kuzey iskelesinde çalışıyor.",
 }

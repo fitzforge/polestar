@@ -266,8 +266,8 @@ return {
 	["Below ground: from the Warpwood elementals inside {area:1768}"] = "Yer altında: {area:1768} içindeki Warpwood elementallerinden",
 
 	-- Step 53: Meilosh
-	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth · {area:1769} Timbermaw Hold
-	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then (the {area:1769} reputation guide gets you there)."] = "Yalnızca Timbermaw ile Friendly olduğunda: tünelin {zone:1448} tarafındaki ağzına yakın duran {npc:11557} o zaman {quest:6031} görevini verir (oraya {area:1769} itibar rehberi ulaştırır).",
+	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth
+	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then; otherwise skip it."] = "",
 	-- {npc:11557} Meilosh · {quest:6031} Runecloth
 	["{npc:11557}: keep 30 {quest:6031} for him; below ground"] = "{npc:11557}: onun için 30 {quest:6031} sakla; yeraltında",
 
@@ -278,7 +278,8 @@ return {
 	-- Step 55: Felpaw Village
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
-	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Dikkat: Den Watcher'lar 53-54. seviye, Deadwood Avenger'lar 54-55; canları %50'nin altına düşünce 25 yard içindeki müttefiklerini çağırırlar, %15'in altında yardım için kaçarlar.\nBiri {quest:8470} düşürürse (yaklaşık otuz öldürmede bir) ona sağ tıkla; sırf bunun için kesmeye kalma. {area:1769} içindeki {npc:11558} onu sadece Timbermaw ile Neutral'dan itibaren alır (oraya {area:1769} itibar rehberi ulaştırır): zaten öyleyse şimdi, değilse son rehberin mağaradan geçişinde.",
+	-- was: ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Dikkat: Den Watcher'lar 53-54. seviye, Deadwood Avenger'lar 54-55; canları %50'nin altına düşünce 25 yard içindeki müttefiklerini çağırırlar, %15'in altında yardım için kaçarlar.\nBiri {quest:8470} düşürürse (yaklaşık otuz öldürmede bir) ona sağ tıkla; sırf bunun için kesmeye kalma. {area:1769} içindeki {npc:11558} onu sadece Timbermaw ile Neutral'dan itibaren alır (oraya {area:1769} itibar rehberi ulaştırır): zaten öyleyse şimdi, değilse son rehberin mağaradan geçişinde."
+	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw: now if they already are, or on the last guide's pass of the cave."] = "",
 	-- {quest:8470} Deadwood Ritual Totem
 	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}, Deadwood furbolg'larından nadiren düşer",
 
@@ -291,4 +292,8 @@ return {
 	["Step into the cave: {npc:11558} stands just inside. She speaks to you only from Neutral with the Timbermaw."] = "Mağaraya gir: {npc:11558} hemen içeride duruyor. Seninle sadece Timbermaw ile Neutral'dan itibaren konuşur.",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} burada dolaşır: haritadaki çemberin içine bak",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Dikkat: Den Watcher'lar 53-54. seviye, Deadwood Avenger'lar 54-55; canları %50'nin altına düşünce 25 yard içindeki müttefiklerini çağırırlar, %15'in altında yardım için kaçarlar.\nBiri {quest:8470} düşürürse (yaklaşık otuz öldürmede bir) ona sağ tıkla; sırf bunun için kesmeye kalma. {area:1769} içindeki {npc:11558} onu sadece Timbermaw ile Neutral'dan itibaren alır (oraya {area:1769} itibar rehberi ulaştırır): zaten öyleyse şimdi, değilse son rehberin mağaradan geçişinde.",
+	-- ["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then (the {area:1769} reputation guide gets you there)."] = "Yalnızca Timbermaw ile Friendly olduğunda: tünelin {zone:1448} tarafındaki ağzına yakın duran {npc:11557} o zaman {quest:6031} görevini verir (oraya {area:1769} itibar rehberi ulaştırır).",
 }

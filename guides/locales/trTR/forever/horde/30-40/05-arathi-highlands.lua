@@ -118,7 +118,8 @@ return {
 	["Boulderfist camp"] = "Boulderfist kampı",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "{area:272}'den doğuya çıkıp {area:1057}'dan geç ve yolu doğuya doğru takip et. Boulderfist Ogre ve Enforcer'lar (32-34) yolun güneyinde, {area:313} malikânesinin güneyinde kamp kurmuş; Enforcer'lar oradaki mağarada kalıyor.",
+	-- was: ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "{area:272}'den doğuya çıkıp {area:1057}'dan geç ve yolu doğuya doğru takip et. Boulderfist Ogre ve Enforcer'lar (32-34) yolun güneyinde, {area:313} malikânesinin güneyinde kamp kurmuş; Enforcer'lar oradaki mağarada kalıyor."
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "",
 	["Below ground"] = "Yer altında",
 
 	-- Step 20: Dabyrie's Farmstead
@@ -258,4 +259,7 @@ return {
 	-- Step 44: Back to Hammerfall
 	-- {area:321} Hammerfall · {area:880} Thandol Span
 	["Only if you ran Stromgarde with a group: back to {area:321} for its hand-ins, then on to the {area:880}."] = "Yalnızca Stromgarde'ı bir grupla yaptıysan: teslimler için {area:321}'a dön, sonra {area:880} köprüsüne devam et.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "{area:272}'den doğuya çıkıp {area:1057}'dan geç ve yolu doğuya doğru takip et. Boulderfist Ogre ve Enforcer'lar (32-34) yolun güneyinde, {area:313} malikânesinin güneyinde kamp kurmuş; Enforcer'lar oradaki mağarada kalıyor.",
 }

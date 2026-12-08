@@ -103,7 +103,7 @@ return {
 	["Unstable Mana Rifts: mana for the western pylon"] = "Unstable Mana Rifts: batı pilonu için mana",
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["The Unstable Mana Rifts are the floating sparks along the road north, and with the {item:255662} in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up."] = "Unstable Mana Rifts, kuzeye giden yol boyunca süzülen kıvılcımlardır; çantanda {item:255662} varken sana Coalesced Mana Crystal verirler. Her pilon dört tane ister ve tamir onları tüketir.",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "",
 	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["{item:255667}, from the Unstable Mana Rifts with the {item:255662}"] = "{item:255667}, {item:255662} ile Unstable Mana Rifts'ten",
@@ -125,9 +125,9 @@ return {
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "Unstable Mana Rifts: doğu pilonu için mana",
-	-- {item:271882} Pile of Pylon Parts
-	-- plural, as words: Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["The western repair used up the crystals, and the {item:271882} needs four more Coalesced Mana Crystals for the next repair."] = "Batıdaki tamir kristalleri bitirdi; bir sonraki tamir için {item:271882} dört Coalesced Mana Crystal daha ister.",
+	-- {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -187,4 +187,8 @@ return {
 	["Back to your route"] = "Rotana geri dön",
 	-- {zone:2652} Shen'dralas · {zone:1444} Feralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold
 	["{zone:2652} is done. Your {zone:1444} guide picks up from here: ride back north through the {area:2657}, west along {area:405}'s southern edge and south into {zone:1444}, to the dock on the {area:1108} where the boat crosses to {area:1116}."] = "{zone:2652} tamam. {zone:1444} rehberin buradan devam eder: {area:2657} üzerinden kuzeye dön, {area:405} bölgesinin güney kenarı boyunca batıya git, sonra güneye, {zone:1444} bölgesine in ve {area:1108}'taki iskeleye git; gemi oradan {area:1116}'a geçer.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Unstable Mana Rifts are the floating sparks along the road north, and with the {item:255662} in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up."] = "Unstable Mana Rifts, kuzeye giden yol boyunca süzülen kıvılcımlardır; çantanda {item:255662} varken sana Coalesced Mana Crystal verirler. Her pilon dört tane ister ve tamir onları tüketir.",
+	-- ["The western repair used up the crystals, and the {item:271882} needs four more Coalesced Mana Crystals for the next repair."] = "Batıdaki tamir kristalleri bitirdi; bir sonraki tamir için {item:271882} dört Coalesced Mana Crystal daha ister.",
 }

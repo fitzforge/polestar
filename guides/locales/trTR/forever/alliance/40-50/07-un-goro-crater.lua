@@ -103,7 +103,7 @@ return {
 	["Lar'korwi Mates and the raft"] = "Lar'korwi Mate'ler ve sal",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates prowl the jungle west of {npc:9619}. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "Lar'korwi Mate'ler {npc:9619}'ın batısındaki ormanda dolaşıyor. Parçalanmış sal oradaki gölün kıyısında; küçük çanta hemen yanında, suyun içinde. Pusulayı, haritayı ve anahtarı {npc:8737} için sakla. Kraterdeki herhangi bir hayvan {item:11116} düşürebilir: ona sağ tıkla.",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "",
 	-- {item:11107} A Small Pack
 	["{item:11107}, underwater"] = "{item:11107}, su altında",
 
@@ -153,4 +153,7 @@ return {
 	["Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "Sığınaktaki görev teslimlerinden sonra hâlâ 50. seviyeye ulaşmadın mı? Sonraki rehber {zone:1455}'da 50. seviye gerektiren görevlerle başlıyor: kraterden ayrılmadan önce, taç yapraklarını topladığın doğu ormanındaki Bloodpetal Lasher ve Thresher'ları (48-50) keserek eksiğini tamamla.",
 	-- {npc:6511} Bloodpetal Thresher
 	["grind on {npc:6511}"] = "{npc:6511} keserek XP topla",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Lar'korwi Mates prowl the jungle west of {npc:9619}. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "Lar'korwi Mate'ler {npc:9619}'ın batısındaki ormanda dolaşıyor. Parçalanmış sal oradaki gölün kıyısında; küçük çanta hemen yanında, suyun içinde. Pusulayı, haritayı ve anahtarı {npc:8737} için sakla. Kraterdeki herhangi bir hayvan {item:11116} düşürebilir: ona sağ tıkla.",
 }
