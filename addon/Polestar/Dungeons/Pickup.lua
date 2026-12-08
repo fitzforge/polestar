@@ -4,6 +4,12 @@
 -- guide is a Lookup planner kind ("pickup", Lookup/Guide.lua): registered as
 -- "lookup/pickup/<key>", opened in a new tab, rebuilt after /reload.
 --
+--   Dungeons.Kept() -> kept   -- a pick-up planning's travel answers, kept until it is done (below)
+--   Dungeons.WithKept(kept, budget, fn, ...) -> fn's first result, whole
+--       fn(...) with ns.TravelCost and Dungeons.PickupPlan answering from kept; budget: at most that many
+--       new travel estimates, the rest queued and answered nil (whole false); nil: every estimate made
+--   Dungeons.PlanQueued(kept, n)   -- makes n of the queued estimates
+--   Dungeons.CanBudget() -> bool   -- Nav can tell the estimates it holds (else every one is made at once)
 --   Dungeons.PickupPlan(key, offer) -> plan | nil, reason
 --       offer: the heads-up's rule (UI/DungeonToast.lua: whether a dungeon
 --       is due): a quest more than one level above the character
@@ -2937,9 +2943,23 @@ end
 -- own steps (Dungeons.AttuneGuide, less its closing step: the way in is this guide's), else, where the page
 -- lists no steps for it, one step naming it. Dungeons.KeyMissing is the cheap check the Dungeons page uses: a
 -- missing key is something to pick up for (a guide is built for it, whatever the quests).
+local function itemGuide(a)
+	if a.kind ~= "item" or not a.item then return nil end
+	local Lk = LK()
+	local id = Lk.CuratedGuide and Lk.CuratedGuide("item", a.item.id)
+	return id and ns.Guides.Get(id) or nil
+end
+
+local function copyItemStep(value)
+	if type(value) ~= "table" then return value end
+	local out = {}
+	for k, v in pairs(value) do out[k] = copyItemStep(v) end
+	return out
+end
+
 function Dungeons.KeyMissing(key)
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then return true end
+		if (a.kind == "key" or a.kind == "attunement" or itemGuide(a)) and not Dungeons.AttunementState(a).done then return true end
 	end
 	return false
 end
@@ -2947,7 +2967,18 @@ end
 function Dungeons.KeySteps(key)
 	local steps = {}
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then
+		local curated = itemGuide(a)
+		if curated and not Dungeons.AttunementState(a).done then
+			-- Walk the item's curated chain before entering, stopping when it is obtained.
+			for _, s in ipairs(ns.Guides.Steps(curated)) do
+				steps[#steps + 1] = copyItemStep(s)
+				local made = false
+				for _, g in ipairs(s.goals or {}) do
+					if g.t == "collect" and g.item == a.item.id then made = true end
+				end
+				if made then break end
+			end
+		elseif (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then
 			local def = Dungeons.AttuneGuide(key, a.id)
 			if def and #def.steps > 0 then
 				for _, s in ipairs(def.steps) do
@@ -3426,4 +3457,84 @@ function Dungeons.GiverTarget(key, questId)
 	local s = pq.start
 	if located(s) and (s.inside or s.kind == "item" or pq.startItem) then return s, s.name end
 	return nil
+end
+
+---------------------------------------------------------------------------
+-- Pick-up plans a few travel estimates at a time
+---------------------------------------------------------------------------
+
+-- A pick-up plan prices its quests' givers and enders from where the player
+-- stands (Dungeons.PickupPlan -> ns.TravelCost -> Nav.EstimateTravel): each
+-- answer Nav's cache lacks is a whole route plan (about 2.5 ms and 120 KB in
+-- the harness). Blackrock Depths' plan at 58 asks 118 of them: 14 MB and
+-- 290 ms in one frame. So a caller that may wait (the heads-up's checks,
+-- UI/DungeonToast.lua; While you're here's dungeon quests, Dungeons/Nearby.lua)
+-- makes at most `budget` new estimates a frame and keeps every answer it got
+-- (`kept`) until it is done: an estimate it may not make now answers nil and
+-- goes on a queue (whole false: the caller throws that result away), the next
+-- frames make the queued ones (PlanQueued), and fn runs again on the answers
+-- kept, until a run needs none. A pickup plan made without a refused estimate
+-- is kept too.
+local function pointKey(p)
+	if p == nil then return "player" end
+	return format("%s:%s:%s:%s:%s", tostring(p.map), tostring(p.x), tostring(p.y), tostring(p.f), tostring(p.z))
+end
+
+-- kept.costs: estimate key -> seconds or false; kept.offer, kept.all: dungeon key -> { plan, why }.
+function Dungeons.Kept()
+	return { costs = {}, queue = {}, queued = {}, offer = {}, all = {} }
+end
+
+function Dungeons.WithKept(kept, budget, fn, ...)
+	local real, realPlan = ns.TravelCost, Dungeons.PickupPlan
+	local Nav = ns.Nav
+	local planned, refused = 0, 0
+	ns.TravelCost = function(from, to, coarse)
+		local key = pointKey(from) .. ">" .. pointKey(to) .. (coarse and ":c" or "")
+		local v = kept.costs[key]
+		if v ~= nil then return v or nil end
+		if budget and not Nav.EstimateKnown(from, to) then
+			if planned >= budget then
+				refused = refused + 1
+				if not kept.queued[key] then
+					kept.queued[key] = true
+					kept.queue[#kept.queue + 1] = { key, from, to, coarse }
+				end
+				return nil
+			end
+			planned = planned + 1
+		end
+		v = real(from, to, coarse)
+		kept.costs[key] = v or false
+		return v
+	end
+	Dungeons.PickupPlan = function(key, offer)
+		local byKey = offer and kept.offer or kept.all
+		local hit = byKey[key]
+		if hit then return hit[1], hit[2] end
+		local before = refused
+		local plan, why = realPlan(key, offer)
+		if refused == before then byKey[key] = { plan, why } end
+		return plan, why
+	end
+	local ok, out = pcall(fn, ...)
+	ns.TravelCost, Dungeons.PickupPlan = real, realPlan
+	if not ok then error(out, 0) end
+	return out, refused == 0
+end
+
+function Dungeons.PlanQueued(kept, n)
+	local q, real = kept.queue, ns.TravelCost
+	for _ = 1, n do
+		local e = table.remove(q, 1)
+		if not e then break end
+		local v = real(e[2], e[3], e[4])
+		kept.costs[e[1]] = v or false
+	end
+end
+
+-- Whether Nav can say which estimates it holds (Dungeons.WithKept's budget needs it).
+function Dungeons.CanBudget()
+	local Nav = ns.Nav
+	return Nav and Nav.EstimateKnown and Nav.EstimateTravel and ns.TravelCost and true or false
 end

@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { lane, forgeLane, forgePushCommit, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
+const { lane, forgeLane, forgePushCommit, pretestedRun, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
 const { tmpdir } = require('./helpers/tmp');
 
 const ROOT = path.join(__dirname, '..');
@@ -265,8 +265,9 @@ test("forge.yml's Format, lints, tests: reports on every pull request, the base'
 	for (const name of ['rust', 'addontest']) assert.match(check, new RegExp(`needs\\.${name}\\.result`), `the check reads ${name}'s result`);
 	assert.equal(jobSteps(text, 'check').length, 3, "the check: a draft's checkout and format, then the lane's verdict");
 	for (const name of ['rust', 'msrv', 'wasm']) assert.match(job(name), /^ {4}if: needs\.lane\.outputs\.forge == 'run'$/m, `${name} runs in the run lane only`);
-	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon' \|\| needs\.lane\.outputs\.forge == 'tests'$/m);
+	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon' \|\| needs\.lane\.outputs\.forge == 'tests' \|\| needs\.lane\.outputs\.forge == 'pretested'$/m);
 	assert.match(job('addontest'), /^ {4}needs: \[lane, addontest-bin\]$/m);
+	assert.match(job('addontest'), /^ {4}if: needs\.lane\.outputs\.forge != 'pretested'$/m, 'the pretested lane runs no addon test shard');
 	assert.match(job('rust'), /--exclude forge-addontest/, 'the Rust suites leave the Lua tests to the addontest jobs');
 });
 
@@ -494,6 +495,39 @@ test("the commit whose push last started forge.yml: next's merge, even one whose
 	assert.equal(forgePushCommit('next', path.join(dir, '.git')), later);
 	const r = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'ci-lane.js'), '--forge-commit', 'next', '--git-dir', path.join(dir, '.git')], { encoding: 'utf8' });
 	assert.equal(r.stdout.trim(), later, r.stderr);
+});
+
+// A push to next whose tree a train/ pre-test's forge.yml run passed skips the jobs on the maintainers' runner. Only
+// that exact tree, a train/ push run of forge.yml, completed with success, counts: anything looser would let a tree no
+// run passed go green unrun.
+test('the pretested lane: a train/ push run of forge.yml that passed on exactly this tree, nothing else', () => {
+	const tree = 'a'.repeat(40), other = 'b'.repeat(40);
+	const run = (over) => ({ id: 1, event: 'push', status: 'completed', conclusion: 'success', path: '.github/workflows/forge.yml', head_branch: 'train/5e65736de7-023829', head_commit: { tree_id: tree }, created_at: '2026-12-08T02:03:58Z', html_url: 'https://x/1', ...over });
+	assert.equal(pretestedRun([run()], tree).id, 1);
+	for (const [why, r] of [
+		['another tree', run({ head_commit: { tree_id: other } })],
+		['a red run', run({ conclusion: 'failure' })],
+		['a cancelled run', run({ conclusion: 'cancelled' })],
+		['a run still going', run({ status: 'in_progress', conclusion: null })],
+		["next's own run", run({ head_branch: 'next' })],
+		["a pull request's run", run({ event: 'pull_request', head_branch: 'train-ish' })],
+		['another workflow', run({ path: '.github/workflows/ci.yml' })],
+	]) assert.equal(pretestedRun([r], tree), null, why);
+	assert.equal(pretestedRun([run()], ''), null, 'no tree read: no match');
+	assert.equal(pretestedRun([run({ id: 1 }), run({ id: 2, created_at: '2026-12-08T05:17:24Z' })], tree).id, 2, 'the newest');
+	// The command line: forge=pretested and the run named on a match; exit 1 (every job runs) on none or an unreadable list.
+	const dir = tmpdir('ci-lane-pretested-');
+	const runs = path.join(dir, 'runs.json'), out = path.join(dir, 'out'), summary = path.join(dir, 'summary');
+	fs.writeFileSync(runs, JSON.stringify({ workflow_runs: [run({ id: 47967755807 })] }));
+	const cli = (...args) => spawnSync(process.execPath, [path.join(ROOT, 'tools', 'ci-lane.js'), ...args], { encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: summary } });
+	assert.equal(cli('--pretested', tree, '--runs', runs, '--github').status, 0);
+	assert.equal(fs.readFileSync(out, 'utf8'), 'forge=pretested\ntrain=train/5e65736de7-023829 (run 47967755807)\n');
+	assert.match(fs.readFileSync(summary, 'utf8'), /Forge: same tree as train\/5e65736de7-023829 \(run 47967755807\), passed/);
+	assert.equal(cli('--pretested', other, '--runs', runs, '--github').status, 1);
+	assert.equal(cli('--pretested', tree, '--runs', path.join(dir, 'missing.json'), '--github').status, 1);
+	assert.equal(fs.readFileSync(out, 'utf8'), 'forge=pretested\ntrain=train/5e65736de7-023829 (run 47967755807)\n', 'no output on no match');
+	// Only a push to next looks: a train/ push always runs everything.
+	assert.match(jobOf(workflow('forge.yml'), 'lane'), /\[ "\$EVENT" = push \] && \[ "\$GITHUB_REF" = refs\/heads\/next \]/);
 });
 
 // A push to next runs forge.yml's jobs on the self-hosted runners for next (polestar-next), never behind pull requests'

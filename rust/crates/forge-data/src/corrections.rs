@@ -1157,7 +1157,7 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 		let mut ns: Vec<String> = Vec::new();
 		for (i, st) in e.get("steps").items().iter().enumerate() {
 			let a = format!("{at}.steps[{i}]");
-			ck.keys(&a, st, &["n", "action", "target", "item", "count", "place", "fact", "confidence"]);
+			ck.keys(&a, st, &["n", "action", "target", "raises", "item", "count", "place", "fact", "confidence"]);
 			if !is_id(&st.get("n")) {
 				ck.err(format!("{a}.n"), "n is the step's number (1, 2, ...)");
 			} else {
@@ -1185,6 +1185,18 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 					Some(tb) if !t.get("id").is_nullish() => ck.refers(&format!("{a}.target.id"), tb, &t.get("id")),
 					Some(_) => {}
 					None => ck.err(format!("{a}.target.type"), "target type is npc, object or item"),
+				}
+			}
+			// What rises where the step's target dies (#4745: a Darrowshire Spirit from each ghoul and flayer).
+			let r = st.get("raises");
+			if r.truthy() {
+				if r.get("type").as_str() != Some("npc") || !is_id(&r.get("id")) {
+					ck.err(format!("{a}.raises"), "raises is { type: \"npc\", id }: the creature that rises where the target dies");
+				} else {
+					ck.refers(&format!("{a}.raises.id"), "npcs", &r.get("id"));
+				}
+				if t.get("type").as_str() != Some("npc") {
+					ck.err(format!("{a}.raises"), "raises needs a target of type npc: the creature whose death raises it");
 				}
 			}
 			let it = st.get("item");
@@ -2478,6 +2490,25 @@ mod tests {
 		assert!(bad.iter().any(|f| f.contains("quests.10.set.sourceItem")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.npc")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.creature")), "{bad:?}");
+	}
+
+	// #4745: a step's `raises` names the creature that rises where its target dies; both are NPCs the data has.
+	#[test]
+	fn a_step_s_raises_is_an_npc_the_data_has_raised_by_an_npc_target_4745() {
+		let m = |steps: &str| format!(r#"{{ "schema": 1, "quests": {{ "10": {{ "steps": [{steps}], "note": "x" }} }} }}"#);
+		let ok = m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 20 }, "fact": "It rises." }"#);
+		assert_eq!(findings(None, Some(&ok), None), Vec::<String>::new());
+		let bad = findings(
+			None,
+			Some(&m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 21 }, "fact": "a" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "object", "id": 30 }, "fact": "b" },
+				{ "n": 3, "action": "interact", "target": { "type": "object", "id": 30 }, "raises": { "type": "npc", "id": 20 }, "fact": "c" }"#)),
+			None,
+		);
+		assert_eq!(bad.len(), 3, "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[0].raises.id")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[1].raises") && f.contains("type: \"npc\"")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[2].raises") && f.contains("target of type npc")), "{bad:?}");
 	}
 
 	#[test]

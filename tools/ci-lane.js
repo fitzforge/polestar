@@ -26,6 +26,9 @@
 //          alone, from the test binary next's runs cached; no Rust is built unless the cache has none for this code
 //   skip   none of them: the check passes at once
 // Both checks report on every pull request either way, so a required check never waits on a job that never started.
+// A push to next whose tree a batch pre-test's forge.yml run already passed (pretestedRun) takes a fifth, pretested:
+// the jobs on the maintainers' runner are skipped (the same files ran them there), the addon tests' build still runs
+// on GitHub's runners to save its cache for the pull requests. Any other push runs everything.
 //
 //   node tools/ci-lane.js <file>...         the lane and why
 //   node tools/ci-lane.js --files <list>    the changed paths from a file, one a line (git diff --name-only)
@@ -36,6 +39,10 @@
 //                                           $GITHUB_STEP_SUMMARY
 //   node tools/ci-lane.js --forge-commit <ref> [--git-dir <dir>]
 //                                           the commit on <ref> whose push last started forge.yml (forgePushCommit)
+//   node tools/ci-lane.js --pretested <tree> --runs <file> [--github]
+//                                           the train/ push run of forge.yml that passed on <tree>, from the API's
+//                                           workflow runs list in <file> (pretestedRun); exit 1 when there is none
+//                                           (with --github, forge=pretested and train=<what> to $GITHUB_OUTPUT)
 //
 // A changed file is documentation when it is under docs/ or .github/ISSUE_TEMPLATE/, or a .md at the
 // repository's root or under .github/, and nothing the full lane runs reads it: no Node test
@@ -181,11 +188,49 @@ function draftLane(forge) {
 	return forge ? { forge: 'draft', reasons: [`${why} (the Rust format only)`] } : { lane: 'docs', areas: [], reasons: [`${why} (the checks every tracked file gets)`], tests: DOCS_TESTS };
 }
 
+// A push to next after the merge train merged a batch whose pre-test passed: next's tree is then the tree that ran on
+// the batch's train/ branch (the same merges in the same order on the same head), and forge.yml's jobs on the
+// maintainers' runner would only run again on the same files, while the next pre-test waits for that runner. runs: the
+// API's list of forge.yml's workflow runs; tree: the pushed commit's tree. The newest push run of a train/ branch that
+// completed with success on exactly this tree, else null. A tree no train/ run passed (a batch stopped part way, a
+// merge by hand) gets every job.
+function pretestedRun(runs, tree) {
+	if (!/^[0-9a-f]{40}$/.test(tree || '')) return null;
+	const ok = (r) => r && r.event === 'push' && r.status === 'completed' && r.conclusion === 'success'
+		&& r.path === '.github/workflows/forge.yml' && /^train\//.test(r.head_branch || '')
+		&& r.head_commit && r.head_commit.tree_id === tree;
+	return (runs || []).filter(ok).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0] || null;
+}
+
 function main(argv) {
 	const fc = argv.indexOf('--forge-commit');
 	if (fc >= 0) {
 		const gd = argv.indexOf('--git-dir');
 		console.log(forgePushCommit(argv[fc + 1], gd >= 0 ? argv[gd + 1] : null));
+		return 0;
+	}
+	const pt = argv.indexOf('--pretested');
+	if (pt >= 0) {
+		const tree = argv[pt + 1];
+		const ri = argv.indexOf('--runs');
+		let runs = [];
+		try {
+			runs = JSON.parse(fs.readFileSync(argv[ri + 1], 'utf8')).workflow_runs;
+		} catch (e) {
+			console.log(`forge: no pre-test run read (${e.message}): every job runs`);
+			return 1;
+		}
+		const r = pretestedRun(runs, tree);
+		if (!r) {
+			console.log(`forge: no train/ run passed on tree ${String(tree).slice(0, 10)}: every job runs`);
+			return 1;
+		}
+		const what = `${r.head_branch} (run ${r.id})`;
+		console.log(`forge: pretested: same tree as ${what}, passed: ${r.html_url}`);
+		if (argv.includes('--github')) {
+			fs.appendFileSync(process.env.GITHUB_OUTPUT, `forge=pretested\ntrain=${what}\n`);
+			fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Forge lane: pretested\n\n- Forge: same tree as ${what}, passed: ${r.html_url}\n- The jobs on the maintainers' runner are skipped; the addon tests' build runs to save its cache.\n`);
+		}
 		return 0;
 	}
 	const github = argv.includes('--github');
@@ -209,4 +254,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { lane, forgeLane, forgePushCommit, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };
+module.exports = { lane, forgeLane, forgePushCommit, pretestedRun, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };
