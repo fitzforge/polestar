@@ -276,3 +276,30 @@ test('native button docking preserves caption ownership through movement and com
 	assert.deepEqual(out, { nativeDock: true, hosted: true, afterMove: true,
 		combatDeferred: true, releaseDeferred: true, nativeRestored: true, sameButton: true, savedMode: true });
 });
+
+test('the hosted target button follows Hide All without protecting the hideable layer', () => {
+	const out = part(['Core/Init.lua', 'Core/API.lua', 'Core/Compat.lua', 'Theme/Theme.xml',
+		'QoL/QoL.lua', 'QoL/Data.lua', 'QoL/Buttons.lua'], ['stub_qol.lua'], `
+		stub.login()
+		local P, q = Polestar, stub.qol
+		q.step({ { t = "kill", target = "Kobold Vermin" } })
+		local b, A = PolestarTargetButton, P.API.TargetCaption
+		A.Set("host", true, 100, 200, 24); stub.runTimers()
+		local parent = b:GetParent()
+		local r = { shown = b:IsVisible(), separateLayer = parent:GetParent() == UIParent }
+		P.SetHidden(true); stub.runTimers(); r.hidden = not b:IsVisible()
+		P.SetHidden(false); stub.runTimers(); r.restored = b:IsVisible()
+		q.combat(true)
+		P.SetHidden(true); stub.runTimers()
+		r.sameParentInCombat = b:GetParent() == parent
+		q.combat(false); stub.runTimers(); r.hiddenAfterCombat = not b:IsVisible()
+		q.combat(true)
+		P.SetHidden(false); stub.runTimers(); r.waitsForCombat = not b:IsVisible()
+		q.combat(false); stub.runTimers(); r.restoredAfterCombat = b:IsVisible()
+		r.sameButton = PolestarTargetButton == b
+		emit(r)
+	`, `function RegisterStateDriver() assert(not stub.inCombat) end`);
+	assert.deepEqual(out, { shown: true, separateLayer: true, hidden: true, restored: true,
+		sameParentInCombat: true, hiddenAfterCombat: true, waitsForCombat: true,
+		restoredAfterCombat: true, sameButton: true });
+});
