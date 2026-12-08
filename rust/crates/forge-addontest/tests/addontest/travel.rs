@@ -1654,6 +1654,50 @@ fn a_mounted_character_is_routed_by_its_mount_speed_stormwind_to_gadgetzan() {
 	}
 }
 
+// #5358, #5152, #4996: at Sanath Lim-yo's camp, 345 yd under Archmage Xylem on his plateau, the route took Sanath's
+// teleport, then dropped it for the straight walk up the cliffs once the walk from the teleport's landing was measured
+// along its path (456 yd: the straight line from Sanath, 421 yd x1.25 though no walk climbs it, priced lower). The
+// arrow's search finds no walk from the camp to Xylem; now that answer is heard (Walk.lua) and stands within 50 yd of
+// where it was asked, so the straight line weighs three times its cost against a way whose walk in was measured: the
+// teleport. 60 yd off the straight walk is offered again until the arrow searches from there and finds none again.
+#[test]
+fn near_a_target_no_walk_reaches_the_arrows_search_stands_sanath_lim_yos_teleport_to_xylem_5358() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level = "Horde", 54
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		nav.maps[1447] = { c = 1, top = 5341.667, bottom = 1960.417, left = -3277.083, right = -8347.916 }
+		nav.place(3650.4, -4705, 1)
+		function nav.Compat.GetPlayerMapPosition() return 1447, 28.16, 50.02 end
+		N.SetTarget(1447, 29.27, 40.26, "Archmage Xylem")
+		local function kinds()
+			local out = {}
+			for _, leg in ipairs(N.GetRoute() or {}) do out[#out + 1] = leg.kind end
+			return table.concat(out, ",")
+		end
+		N.travel.Replan()
+		local first = kinds()
+		-- The walk from the teleport's landing, measured along its path (Travel.WalkPriced after pricePaths).
+		N.travel.NoteWalk(1, 3778, -4612, 456)
+		N.travel.Replan()
+		local priced = kinds()
+		local tc, tx, ty = N.GetTargetWorld()
+		N.travel.WalkUnreachable(tc, tx, ty)
+		local none = kinds()
+		nav.place(3650.4, -4645, 1)
+		N.travel.Replan()
+		local away = kinds()
+		N.travel.WalkUnreachable(tc, tx, ty)
+		emit({ first = first, priced = priced, none = none, away = away, again = kinds() })"#,
+	);
+	assert!(out["first"].as_str().unwrap_or("").contains("portal"), "the teleport at first: {out}");
+	assert_eq!(out["priced"], "walk", "the landing's walk measured: the straight line wins, as in game: {out}");
+	assert!(out["none"].as_str().unwrap_or("").contains("portal"), "no walk found: Sanath's teleport: {out}");
+	assert_eq!(out["away"], "walk", "60 yd off, the straight walk until the arrow asks from there: {out}");
+	assert!(out["again"].as_str().unwrap_or("").contains("portal"), "none from there either: the teleport: {out}");
+}
+
 // xaring (#3920, Tauren Druid 58, every flight path known): from Moonglade to Mourning's Rest in Mount Hyjal the
 // arrow walked, 24 minutes, though Faustron's flight to the Tainted Foothills takes 11. Mount Hyjal had no crossing
 // data, so a walk into it went straight from anywhere (2,999 yd x1.25: 9 minutes). Its one way in on foot is now a

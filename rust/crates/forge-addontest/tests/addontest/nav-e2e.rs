@@ -5345,6 +5345,50 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
 }
 
+/// #5358 (Akuma), #5152, #4996, Azshara: at Sanath Lim-yo's camp, 345 yd under Archmage Xylem's plateau, the route
+/// first took Sanath's teleport, then dropped it for a walk straight up the cliffs once the walk from the teleport's
+/// landing was measured along its path (456 yd), and kept that walk though the arrow's search found none: the router's
+/// strict searches say "no safe walking route", which never reached the planner. Now it does, the straight line weighs
+/// three times its cost against the landing's measured walk, and the route stays the teleport. From Valormok, farther
+/// off, the route walks to Sanath for it, never up to Nyrill on the plateau and down and up again.
+#[test]
+fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_teleport_5358() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Orc", "Orc"
+		w.setLevel(55)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		local function trip(x, y, z)
+			place(1447, x, y, z)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.SetTarget(1447, 29.27, 40.26, "Archmage Xylem", nil, nil, 304.8)
+			local seen = {}
+			for _ = 1, 200 do
+				N.Sample(); stub.advance(0.05)
+				local legs, ci = N.GetRoute()
+				local t = {}
+				for i = ci or 1, #(legs or {}) do t[#t + 1] = legs[i].kind .. "|" .. (legs[i].to and legs[i].to.name or "") end
+				local s = table.concat(t, ",")
+				if s ~= seen[#seen] then seen[#seen + 1] = s end
+			end
+			return seen
+		end
+		emit({ camp = trip(3650.4, -4705, 120), valormok = trip(3661.5, -4390.1, 106) })"#,
+		true,
+	);
+	let last = |k: &str| out[k].as_array().and_then(|a| a.last()).and_then(|s| s.as_str()).unwrap_or("").to_string();
+	assert!(last("camp").contains("portal|Azshara Tower"), "from the camp, Sanath's teleport: {out}");
+	assert!(last("valormok").contains("portal|Azshara Tower"), "from Valormok, Sanath's teleport: {out}");
+	assert!(!last("valormok").contains("Nyrill"), "never up to Nyrill and down again: {out}");
+}
+
 // ---- floor while walking (#4953): tools/lib/nav/eval/pathing.json's `walk` routes ----
 
 /// One walk route of tools/lib/nav/eval/pathing.json walked by a player with no height from the game, as on Forever.

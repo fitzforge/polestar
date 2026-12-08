@@ -118,6 +118,9 @@ Travel.LEARN_FP = LEARN_FP -- the planner's copy (planBody is at Lua 5.1's upval
 -- yards: a flight master this close to the target is the target's own, the one a trip there lands at. A flight away
 -- from it never leaves it behind for that target (#5001): flying back to it is no going round in circles.
 Travel.TARGET_FP = 300
+-- The cost factor of a walk into the target nobody measured once the walking engine found no walk from the player
+-- to it (planBody's #3482 rule): a way whose walk in was measured wins over it unless it is three times as long.
+Travel.NO_WALK = 3
 -- The near walk over a zone border the crossing data closes (Nav.PlanRoute's p.nearWalk, #1543): a target within
 -- CROSS straight yards (Walk.lua's MEASURE_NEAR: so near, no walk is measured) is walked to straight once the walking
 -- engine has found that walk at most SLACK x the straight yards + PAD long, or longer but within the hold all the way
@@ -1620,8 +1623,25 @@ local function planBody(p, S)
 		end
 		return false
 	end
+	-- A ride that lands within 30 yd of where an earlier ride of this way left from goes back round in circles: with
+	-- no walk known from the player to Archmage Xylem (#5358), the way walked to Nyrill on the plateau, took his
+	-- teleport down to Sanath Lim-yo's camp and Sanath's back up beside him.
+	local function ridesBack(to)
+		local s, x, y = cur, vx[to], vy[to]
+		while s do
+			local p = prev[s]
+			if p and via[s] == RIDE then
+				local v = (p - 1) % n + 1
+				if vc[v] == vc[to] and (vx[v] - x) * (vx[v] - x) + (vy[v] - y) * (vy[v] - y) <= 900 then return true end
+			end
+			s = p
+		end
+		return false
+	end
 	local function relax(v, d, t, how)
 		if d >= dist[v] or (passV[v] and how ~= FLY) then return end
+		-- (A walk to a dock whose ride goes back: its one on-foot arrival is kept for a way that doesn't.)
+		if how == WALK and rideTo[v] and ridesBack(rideTo[v]) then return end
 		local s = v
 		if how == WALK then
 			s = v + n
@@ -1666,22 +1686,26 @@ local function planBody(p, S)
 	-- Yendi (ding-travel 2bccf01). The factor is at least 1, so a walk that
 	-- cannot beat v's cost unscaled is not looked at (unless a hook may lower it).
 	local walkDanger = p.walkDanger
-	local function straight(u, v, s, du, tu)
+	local function straight(u, v, s, du, tu, k)
 		local cost = s
 		if walkDanger and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
 			local road = vkind[u] == CROSS and vkind[v] == CROSS and (vzone[u] ~= nil and vzone[u] == vzone[v] or vref[u].partner == vref[v])
 			local f = walkDanger(vc[u], vx[u], vy[u], vx[v], vy[v], road)
 			if type(f) == "number" and f > 1 and f < huge then cost = s * f end
 		end
-		walk(u, v, cost, s, du, tu)
+		walk(u, v, cost * (k or 1), s, du, tu)
 	end
 	-- #3482: where the walking engine found no walk from the player to the target (nw[1]), a walk into the target
 	-- that nobody measured is no surer than the player's own straight walk to it, so it never costs less than that
 	-- (the straight x WALK_DETOUR), and the player's straight walk is offered at that price: a goal 20 yd off on
 	-- Auberdine's pier, which no walk reaches, was planned by the flight master and the pass to Felwood, ending in an
-	-- unmeasured walk priced from its own end. A way whose walk into the target was measured competes as before.
+	-- unmeasured walk priced from its own end. A way whose walk into the target was measured competes as before,
+	-- against those unmeasured walks at NO_WALK times their cost (never their time): no walk is known there, and the
+	-- straight line beat Sanath Lim-yo's teleport and the measured walk from its landing to Archmage Xylem, up a
+	-- cliff no walk climbs (#5358). With nothing measured the straight walk still wins, as before.
 	local unmeasured = nw[1] and yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) or nil
 	if unmeasured == huge then unmeasured = nil end
+	local noWalkK = unmeasured and Travel.NO_WALK or nil
 	-- The target's own map, where it is a zone of the crossing data other than the one the walking maps put its
 	-- point in (#3018; below).
 	local mapZone = tg.map and tg.map ~= vzone[2] and zoneInfo[tg.map] and tg.map or nil
@@ -1703,7 +1727,7 @@ local function planBody(p, S)
 				local dx, dy = vx[v] - xu, vy[v] - yu
 				local d = sqrt(dx * dx + dy * dy)
 				if v == 2 and unmeasured and d < unmeasured then d = unmeasured end
-				straight(u, v, d * walkRate, du, tu)
+				straight(u, v, d * walkRate, du, tu, v == 2 and noWalkK or nil)
 			end
 		end
 	end
@@ -1790,7 +1814,7 @@ local function planBody(p, S)
 						local dx, dy = vx[v] - xu, vy[v] - yu
 						local d = sqrt(dx * dx + dy * dy)
 						if v == 2 and unmeasured and d < unmeasured then d = unmeasured end
-						straight(u, v, d * walkRate, du, tu)
+						straight(u, v, d * walkRate, du, tu, v == 2 and noWalkK or nil)
 					end
 				end
 			else
@@ -1859,7 +1883,7 @@ local function planBody(p, S)
 					local wait, ride = departure(dockOf[u], dockSide[u], tu)
 					if wait and ride then cost = wait + ride end
 				end
-				if cost then relax(rideTo[u], du + cost, tu + cost, RIDE) end
+				if cost and not ridesBack(rideTo[u]) then relax(rideTo[u], du + cost, tu + cost, RIDE) end
 			elseif kind == START then
 				-- Each selectable destination is one ticket from the player's spot.
 				-- The graph prices the ticket. Only the open map authorizes boarding.
@@ -3019,8 +3043,17 @@ local function plan(target, held)
 	-- No walk straight to the target while the engine found none from the player
 	-- (Travel.WalkUnreachable) and its measure from where they stand agrees:
 	-- from Rut'theran Village, under the tree, the way to Teldrassil's top is
-	-- the portal up, not a walk drawn straight up the trunk (#989).
-	local direct = noWalkFor == target and noDirect and walkCost and walkCost(pc, px, py, true, pz) == false
+	-- the portal up, not a walk drawn straight up the trunk (#989). A target
+	-- within Walk.lua's MEASURE_NEAR is never measured: there the arrow's own
+	-- search from within NO_DIRECT_NEAR yards of where the player stands is the
+	-- answer. At Sanath Lim-yo's camp under Archmage Xylem's tower, 345 yd off,
+	-- the plan kept the straight walk up the cliff over Sanath's teleport (#5358).
+	local direct = false
+	if noWalkFor == target and noDirect then
+		local m, at = walkCost and walkCost(pc, px, py, true, pz), Travel.noDirectAt
+		direct = m == false or (m == nil and at ~= nil and at.c == pc
+			and (px - at.x) * (px - at.x) + (py - at.y) * (py - at.y) <= Travel.NO_DIRECT_NEAR * Travel.NO_DIRECT_NEAR)
+	end
 	-- The near walk over a closed zone border (Nav.PlanRoute's p.nearWalk,
 	-- #1543): offered only once the walking engine has found it short from where
 	-- the player stood (Travel.NearWalk). Until then the plan is the one without
@@ -4222,12 +4255,21 @@ end
 -- there, the portal is noted the same way; plan() leaves it out while the
 -- player can walk to the target. Rides keep their walks: a ship's deck need
 -- not join its pier on the maps. -> true when the route changed.
+Travel.NO_DIRECT_NEAR = 50 -- yards from where the arrow's search found no walk to the target: that answer stands (plan)
 function Travel.WalkUnreachable(c, x, y)
 	local target = Nav.GetTarget()
 	local tc, tx, ty = Nav.GetTargetWorld()
 	if target and tc == c and (tx - x) * (tx - x) + (ty - y) * (ty - y) <= 1 then
 		if noWalkFor ~= target then noWalkFor, noWalk, noDirect = target, {}, false end
-		if noDirect then return false end
+		-- Where the player stood when the search found none (Travel.noDirectAt: plan() trusts it there). Found none
+		-- again from elsewhere, the plan is made again from there.
+		local C = ns.Compat
+		local pc, px, py
+		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+		local at, near = Travel.noDirectAt, Travel.NO_DIRECT_NEAR
+		local same = at ~= nil and pc == at.c and (px - at.x) * (px - at.x) + (py - at.y) * (py - at.y) <= near * near
+		Travel.noDirectAt = pc and { c = pc, x = px, y = py } or nil
+		if noDirect and same then return false end
 		noDirect = true
 		return Travel.Remeasured()
 	end

@@ -1461,6 +1461,7 @@ local function ask(P, pc, px, py, flat, terminal)
 		token, job = nil, nil
 		dropSketch()
 		local got = type(points) == "table" and #points > 0
+		local said = reason -- the router's own answer, before the checks below may refuse a walk it found
 		if Walk.checkedOnly and not (got and sz ~= nil and not flat and not city.dropped and type(answer) == "table"
 			and answer.walkChecked == true and not answer.reached and reason ~= "no safe walking route") then
 			-- A price for a detour doesn't authorize a bearing. Don't install a
@@ -1518,8 +1519,16 @@ local function ask(P, pc, px, py, flat, terminal)
 			Walk.blockedReason = type(answer) == "table" and answer.blockedReason or "unmapped"
 			-- No policy said no (the router's departure rule, a line it could not check): asked again once soon.
 			if failAgain == false and not Walk.checkedOnly and not (type(answer) == "table" and answer.blockedReason) then failAgain = true end
+			-- The quick re-ask found none either, and no policy said no: no walk joins the player to the goal, and a
+			-- portal there may be the way (Travel.WalkUnreachable, as for "unreachable" below). The router's strict
+			-- searches say so as "no safe walking route" with no blocked reason, so the planner never heard it: at
+			-- Sanath Lim-yo's camp the plan kept the walk up the cliff to Archmage Xylem over Sanath's teleport (#5358).
+			local none = failAgain == nil and said == "no safe walking route" and not inCity and not Walk.checkedOnly
+				and not (type(answer) == "table" and answer.blockedReason)
 			count, hubs, shape, failed, failAt, failX, failY = 0, nil, nil, true, GetTime(), px, py
 			restore(gc,gx,gy)
+			local T = Nav.travel
+			if none and T and T.WalkUnreachable then T.WalkUnreachable(gc, gx, gy) end
 			changed()
 			pumpLegs()
 			return
