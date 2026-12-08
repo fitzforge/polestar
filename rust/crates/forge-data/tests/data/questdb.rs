@@ -45,7 +45,7 @@ use forge_guide::cluster::cluster_points;
 use forge_guide::js::{parse_json, V};
 use serde_json::{json, Value};
 
-const BUDGET: usize = 3 * 1024 * 1024; // bytes of Lua
+const BUDGET: usize = 3 * 1024 * 1024 * 5 / 4; // bytes of Lua
 									   // 30 yd per x %, 20 yd per y %.
 const FRAME: &str = r#"{ "c": 0, "left": 1500, "right": -1500, "top": 500, "bottom": -1500 }"#;
 

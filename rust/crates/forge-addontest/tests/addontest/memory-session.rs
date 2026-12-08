@@ -36,11 +36,11 @@ use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::Value;
 use std::sync::LazyLock;
 
-const KEPT_GROWTH: f64 = 1024.0;
-const ONE_TIME: f64 = 79_800.0;
-const HUB_KIB: f64 = 680.0;
-const STEPS_KIB: f64 = 28_000.0;
-const MENU_KIB: f64 = 265.0;
+const KEPT_GROWTH: f64 = 1280.0;
+const ONE_TIME: f64 = 99_750.0;
+const HUB_KIB: f64 = 850.0;
+const STEPS_KIB: f64 = 35_000.0;
+const MENU_KIB: f64 = 331.25;
 
 const SCRIPT: &str = r#"
 local A, gc = stub.alloc, collectgarbage

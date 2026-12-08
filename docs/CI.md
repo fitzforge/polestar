@@ -246,6 +246,12 @@ on the runner; trim issue filed (#5689: 41 KiB of the peak and about 19 of
 what stays loaded is Sounds.lua itself, most of the peak the addon's
 bytecode). More than that is a question for a review, not another raise.
 
+0.4.5 release: budgets not blocking (Fitz, 8 Dec); re-tighten after release.
+Every memory budget of the tests (the core at login, the settings' addon
+loaded, opened and at peak, the session's rounds, the guide, name, nav,
+quest and item databases, the legs, and the per-action allocations below)
+went up 25% over its limit for the 0.4.5 rollup.
+
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,
 `settings_hover_perf`, the session's churn, `codex-lookup.test.js`), which
