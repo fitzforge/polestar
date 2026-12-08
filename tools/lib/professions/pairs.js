@@ -543,10 +543,12 @@ function renderPair(ctx, pair) {
 		}
 		range = range || [st.g, st.g];
 		// The step that collects the stretch's materials: the main one (most to gather) is the loop target.
+		// `held`: what the route's kept crafts left in the bags of it (the 35 Light Leather, #5401): the collect
+		// counts the bags, so they count too; the row says what is gathered.
 		const counts = collects.map((c) => {
 			const prev = st.cum.get(c.item) || 0;
 			st.cum.set(c.item, prev + c.count);
-			return { ...c, total: prev + c.count };
+			return { ...c, total: prev + c.count + (c.held || 0) };
 		});
 		for (const [raw, n] of need) st.stock.set(raw, Math.max(0, (st.stock.get(raw) || 0) - n));
 		const weight = (c) => Math.max(...c.raws.map((r) => c.count / r.per - (fromStock.get(r.raw) || 0)));
@@ -614,7 +616,7 @@ function renderPair(ctx, pair) {
 			if (!made(main)) {
 				// Skinning names the beasts ("Skin beasts for 105 Ruined Leather Scraps"); herbs, ore and fish are the
 				// row's own.
-				const count = D.items(main.total, itemName(main.item), true);
+				const count = D.items(main.total - (main.held || 0), itemName(main.item), true);
 				const row = gprof.skins ? `${pair.verb} beasts for ${count}` : `${pair.verb} ${count}`;
 				if (!side) checkRow(row, tip);
 				leadFor(where && where.e);
@@ -949,7 +951,7 @@ function renderPair(ctx, pair) {
 					const real = b.bands.filter((x) => !x.make);
 					const first = real[0] || b.bands[0];
 					const seg = { recipe: { name: (first.recipe || first.make) && draft.plan.profession.recipes.find((r) => r.spell === (first.recipe || first.make)).name }, from: first.from, to: (real[real.length - 1] || first).to, count: first.count };
-					const collects = [{ item: it.item, count: it.count, raws }];
+					const collects = [{ item: it.item, count: it.count, held: it.held || 0, raws }];
 					smeltsFor(collects);
 					gatherFor(seg, collects, (b.lines.find((l) => /^ {2}tip /.test(l)) || '  tip ').slice(6).replace(/ The bars, not the ore\.$/, ''));
 					return;

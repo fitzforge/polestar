@@ -1761,6 +1761,9 @@ fn ashenvale_40_70_from_the_crossroads_the_route_lands_where_the_engines_walk_is
 
 // Both Ashenvale flights are known and affordable. The ridge reverses the choice
 // made using straight lines at one marker; neither landing reaches the other.
+// Behind the ridge at the second marker no walk reaches it from anywhere: it has no height, so its landings keep
+// their estimates (#5160) and the flight to Splintertree Post still helps; from the landing, and from anywhere no
+// ride helps, the arrow points straight with no route and says why (#3409, Fitz's ruling).
 #[test]
 fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 	skip_unless_ready!();
@@ -1789,7 +1792,12 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 				local legs, ci = N.GetRoute()
 				if legs and legs[ci].kind == "fly" then
 					local n, cost = legs[ci].to, N.walk.Measured(c, tx, ty, false, tz)
-					assert(not refused and cost and type(cost(c, n.wx, n.wy, false, n.z)) == "number", "sold an unchecked landing")
+					if refused then
+						assert(cost and cost(c, n.wx, n.wy, false, n.z) == nil and N.walk.Dry(c, tx, ty, false, tz),
+							"flew on a landing's estimate before every walk came back dry")
+					else
+						assert(cost and type(cost(c, n.wx, n.wy, false, n.z)) == "number", "sold an unchecked landing")
+					end
 				end
 				stub.advance(.05); aim()
 			end
@@ -1799,7 +1807,7 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 				local n = by[id]
 				local price, _, policy = cost(c, n.wx, n.wy, false, n.z)
 				if refused then
-					assert(price == false, "landing did not explicitly refuse the walk")
+					assert(price == nil, "a landing no walk was found from keeps its estimate")
 				else
 					assert(type(price) == "number" and policy.profile == "Horde" and policy.walkLevel == 1)
 					straight[id] = flightTime(id) + 1.25*dist(n.wx, n.wy, tx, ty)/7
@@ -1809,8 +1817,19 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 			local legs, ci = N.GetRoute()
 			local drawn = N.GetRouteGeometry().legs
 			if refused then
+				-- The flight, then the last stretch straight.
+				assert(legs and legs[ci].kind == "fly" and legs[ci].to.id == 61 and #legs == ci + 1 and legs[ci+1].kind == "walk")
+				assert(drawn[#drawn].kind == "walk" and #drawn[#drawn].pts == 2)
 				-- #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
-				assert(not legs and aim().state == "travel" and N.noWalk ~= nil and #drawn == 1)
+				local function straightWithNote(at)
+					for _ = 1, 600 do stub.advance(.05); aim() end
+					assert(not N.GetRoute() and aim().state == "travel" and N.noWalk ~= nil and #N.GetRouteGeometry().legs == 1, at)
+				end
+				place(by[61].map, by[61].wx, by[61].wy)
+				straightWithNote("landed at Splintertree Post")
+				local _, nx, ny = C.MapToWorld(1440, 37, 73)
+				place(1440, nx, ny)
+				straightWithNote("no ride helps")
 			else
 				assert(straight[58] < straight[61] and measured[58] > measured[61], "terrain must reverse the landing")
 				assert(legs[ci].kind == "fly" and legs[ci].to.id == 61 and legs[ci+1].engine == "path")

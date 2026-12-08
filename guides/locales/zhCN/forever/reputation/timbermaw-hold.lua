@@ -31,7 +31,8 @@ return {
 
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
-	["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "北部的死木熊怪（53—55级）就在隧道南边不远处扎营。羽毛掉率约为一半：这是刷羽毛最好的地点。击杀 {npc:9462} 奖励15点，直到崇拜。",
+	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
+	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -43,24 +44,11 @@ return {
 	-- {zone:1452} Winterspring · {npc:11556} Salfa
 	["Walk through the tunnel to its {zone:1452} mouth; {npc:11556} stands just outside. Do not attack any Timbermaw: each one costs 25 reputation."] = "穿过隧道来到 {zone:1452} 一侧的出口；{npc:11556} 就站在洞外。不要攻击任何木喉熊怪：每杀一只会损失25点声望。",
 
-	-- Step 8: Winterfall Village
-	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
-	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} 位于 {zone:1452} 东部，刚过 {area:2255} 就到。保留所有拾取到的 {item:21383}（之后每个值10声望）。萨满祭司、冬泉巢穴守卫 和 冬泉巨熊怪 共用刷新点，因此要击杀村内所有熊怪，让需要的种类刷出来；村庄西南面不远的山脊上还有更多 冬泉巨熊怪。{npc:10199}（稀有）和后方洞穴内的 {npc:10738} 各给25声望，直到崇拜。联盟：冬刃豹训练师的“冬泉熊怪的侵扰”也要求击杀这些萨满祭司和 冬泉巨熊怪。",
-	-- {npc:10199} Grizzle Snowpaw
-	["{npc:10199}, rare"] = "{npc:10199}，稀有",
-	-- {npc:10738} High Chief Winterfall
-	["{npc:10738}, elite"] = "{npc:10738}，精英",
-
-	-- Step 9: Back to Salfa
-	-- {npc:11556} Salfa
-	["Back to {npc:11556}"] = "回到{npc:11556}那里",
-	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
-	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "现在已可接受 {quest:8466}、{quest:8467} 和 {quest:8469}：每 5 根羽毛或 5 颗珠串换取 50 点声望，可以无限重复。先不要交还。",
-
-	-- Step 10: Unfriendly to Neutral
+	-- Step 8: Unfriendly to Neutral
 	["Unfriendly to Neutral"] = "冷淡到中立",
-	-- {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village
-	["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "冷淡到中立需要3,000：完成这些任务后还需击杀约540只。有三处营地：北部死木熊怪营地，靠近隧道的{zone:1448}一端；{area:2246}和{area:2243}周围的冬泉营地，就在{npc:11556}南方及东南方不远处（探路者每只6点，巢穴守卫和图腾师每只5点，离交还点最近）；以及东部的{area:2244}。选人最少的。保留所有羽毛和珠串。",
+	-- {quest:8464} Winterfall Activity · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village
+	-- was: ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "冷淡到中立需要3,000：完成这些任务后还需击杀约540只。有三处营地：北部死木熊怪营地，靠近隧道的{zone:1448}一端；{area:2246}和{area:2243}周围的冬泉营地，就在{npc:11556}南方及东南方不远处（探路者每只6点，巢穴守卫和图腾师每只5点，离交还点最近）；以及东部的{area:2244}。选人最少的。保留所有羽毛和珠串。"
+	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "",
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	["Deadwood Headdress Feathers: keep them"] = "死木头饰羽毛：保留",
 	-- {item:21383} Winterfall Spirit Beads
@@ -69,25 +57,25 @@ return {
 	-- plural, as words: Winterfall Pathfinders = {npc:7442} Winterfall Pathfinder
 	["Winterfall Pathfinders, {area:2246}"] = "冬泉探路者，{area:2246}",
 
-	-- Step 11: Deadwood Ritual Totem
+	-- Step 9: Deadwood Ritual Totem
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood
 	-- plural, as words: Mana Potions = {item:3827} Mana Potion
 	["The northern Deadwood rarely drop a {quest:8470} (about 3%). From Neutral, {npc:11558} takes it in the tunnel, on the {zone:1448} side: 150 reputation and two Major Healing and Mana Potions."] = "北部的死木熊怪有较低概率掉落 {quest:8470}（约 3%）。从中立起，可交给隧道中 {zone:1448} 一侧的 {npc:11558}：奖励 150 点声望，以及特效治疗药水和特效法力药水各两瓶。",
 
-	-- Step 12: Kernda: the Deadwood totem
+	-- Step 10: Kernda: the Deadwood totem
 	-- {npc:11558} Kernda
 	["{npc:11558}: the Deadwood totem"] = "{npc:11558}：死木仪祭图腾",
 
-	-- Step 13: Winterfall Ritual Totem
+	-- Step 11: Winterfall Ritual Totem
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda
 	-- plural, as words: Mana Potions = {item:3827} Mana Potion
 	["The Winterfall furbolgs rarely drop a {quest:8471} (3-4%). {npc:11558} takes it in the tunnel too: 150 reputation and three Major Healing and Mana Potions."] = "冬泉熊怪有小概率掉落 {quest:8471}（3-4%）。隧道里的 {npc:11558} 也会收取它：奖励 150 点声望，以及特效治疗药水和法力药水各三瓶。",
 
-	-- Step 14: Kernda: the Winterfall totem
+	-- Step 12: Kernda: the Winterfall totem
 	-- {npc:11558} Kernda
 	["{npc:11558}: the Winterfall totem"] = "{npc:11558}：冬泉仪祭图腾",
 
-	-- Step 15: To Azshara
+	-- Step 13: To Azshara
 	-- {zone:1447} Azshara
 	["To {zone:1447}"] = "前往{zone:1447}",
 	-- {area:1225} Ursolan · {zone:1447} Azshara · {npc:11555} Gorn One Eye · {faction:576} Timbermaw Hold · {area:1237} Valormok · {area:3137} Talrendis Point · {npc:235903} Ekkal
@@ -95,87 +83,101 @@ return {
 	-- {npc:235903} Ekkal
 	["{npc:235903}'s camp"] = "{npc:235903}的营地",
 
-	-- Step 16: Ekkal
+	-- Step 14: Ekkal
 	-- {npc:235903} Ekkal · {zone:1447} Azshara · {area:1219} Legashi Encampment
 	-- plural, as words: Legashi Satyrs = {npc:6200} Legashi Satyr
 	["{npc:235903} camps by the road in the middle of {zone:1447}. His satyrs come first: the Legashi Satyrs, Rogues and Hellcallers (51-53) of the {area:1219}, north-east of him."] = "{npc:235903}在{zone:1447}中部的路边扎营。先做他给的萨特任务，去他东北方的{area:1219}打雷加斯萨特、雷加斯潜行者和雷加斯唤魔者（51-53级）。",
 
-	-- Step 17: The Legashi Encampment
+	-- Step 15: The Legashi Encampment
 	-- {area:1219} Legashi Encampment
 	["The {area:1219}"] = "{area:1219}",
 
-	-- Step 20: Ursolan
+	-- Step 18: Ursolan
 	-- {area:1225} Ursolan · {npc:235909} Furze · {npc:236573} Gatekeeper Rageroar · {npc:235906} Elder Bramblesnap
 	["Ride north up the road to {area:1225}. {npc:235909} sits on the camp's south-east side; {npc:236573} and {npc:235906} stand together on its west side."] = "沿路向北到{area:1225}。{npc:235909}坐在营地东南侧，{npc:236573}和{npc:235906}一起站在西侧。",
 
-	-- Step 21: The Legashi Cauldron
+	-- Step 19: The Legashi Cauldron
 	-- {object:506307} Legashi Cauldron (no name in this language: may be words)
-	["The {object:506307}"] = "{object:506307}",
+	["The {object:506307}"] = "雷加斯锅炉",
 	-- {area:1219} Legashi Encampment
 	["Ride east to the {area:1219}: the satyrs' cauldron stands in the middle of their camp."] = "向东前往{area:1219}。萨特的大锅在营地中央。",
 
-	-- Step 22: The Legashi Encampment
+	-- Step 20: The Legashi Encampment
 	["Any of the encampment's satyrs may carry the recipe."] = "营地里任何萨特都可能掉落配方。",
 
-	-- Step 24: Satyrweed
+	-- Step 22: Satyrweed
 	-- plural, as words: Satyrweed Brambles = {object:507746} Satyrweed Bramble
 	["The Satyrweed Brambles grow all around the encampment."] = "营地四周都长着萨特草棘刺。",
 
-	-- Step 25: Korsa
+	-- Step 23: Korsa
 	-- {area:16234} Legashi Stronghold · {npc:236770} Korsa
 	["East to the {area:16234}: {npc:236770}, the missing Blackmaw scout, waits outside it."] = "向东前往{area:16234}。失踪的黑喉侦察兵{npc:236770}就在要塞外。",
 
-	-- Step 26: Graal
+	-- Step 24: Graal
 	-- {npc:237007} Graal · {npc:235892} Prince Halanox
 	["{npc:237007} is held at the north end of the stronghold: free {npc:237007} and see the breakout through. Careful: {npc:235892} (55, elite) stands just south of there, around 67,19."] = "{npc:237007}被关在要塞北端，救出{npc:237007}并护送他逃出去。小心，{npc:235892}（55级精英）就在南边不远，约在67,19。",
 
-	-- Step 27: The Legashi Stronghold: kill these as you meet them
+	-- Step 25: The Legashi Stronghold: kill these as you meet them
 	-- {area:16234} Legashi Stronghold
 	["The {area:16234}: kill these as you meet them"] = "{area:16234}：沿途遇到就打",
 	-- {npc:235892} Prince Halanox
 	["The Hellraisers, Soulstealers and Blackguards (53-54) hold the stronghold. Careful: {npc:235892} (55, elite) stands at its north-east end, around 67,19: leave him be."] = "雷加斯地狱使者、雷加斯窃魂者和雷加斯黑卫士（53-54级）守在要塞里。小心，{npc:235892}（55级精英）在要塞东北端，约在67,19，绕开他。",
 
-	-- Step 28: Master Feardred
+	-- Step 26: Master Feardred
 	-- {quest:86777} Master Feardred · {item:235471} Fel Mote
 	["{quest:86777} (53) walks the stronghold's south side; the {item:235471} floats nearby."] = "{quest:86777}（53级）在要塞南侧走动，{item:235471}就浮在附近。",
 
-	-- Step 30: The Legashi Cauldron
+	-- Step 28: The Legashi Cauldron
 	["Back west to the cauldron."] = "向西回到大锅旁。",
 
-	-- Step 31: Ursolan
+	-- Step 29: Ursolan
 	-- {area:1225} Ursolan
 	["Back west to {area:1225}."] = "向西返回{area:1225}。",
 	-- {npc:11555} Gorn One Eye · {faction:576} Timbermaw Hold
 	["For {npc:11555} in {faction:576}, at the end of this part"] = "本段路线结束时，交给{faction:576}的{npc:11555}",
 
-	-- Step 32: Mosshoof Coursers
+	-- Step 30: Mosshoof Coursers
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
 	["Mosshoof Coursers"] = "苔蹄快步者",
 	-- {area:1225} Ursolan · {item:235509} Satyrweed Tincture
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser · Thunderhead Skystormers = {npc:6378} Thunderhead Skystormer
 	["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}, and the {item:235509} works on one brought low, three times."] = "苔蹄快步者（52-53级）和雷首天鸣者（50-52级）在 {area:1225} 正东边不远处吃草。先把其中一只打到低血量，再对它使用 {item:235509}，共做三次。",
 
-	-- Step 34: Furze
+	-- Step 32: Furze
 	-- {npc:235909} Furze
 	["Give {npc:235909} the panacea."] = "让{npc:235909}服下万灵药。",
 
-	-- Step 36: To Timbermaw Hold
+	-- Step 34: To Timbermaw Hold
 	-- {area:1769} Timbermaw Hold
 	["To {area:1769}"] = "前往{area:1769}",
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post · {area:1998} Talonbranch Glade
 	["Back to {zone:1448}: fly to {area:1997} (Horde) or {area:1998} (Alliance) and ride north up the road to the {zone:1448} mouth of the tunnel."] = "返回{zone:1448}。部落飞到{area:1997}，联盟飞到{area:1998}，再沿路向北到隧道在{zone:1448}一侧的入口。",
 
-	-- Step 37: Gorn One Eye
+	-- Step 35: Gorn One Eye
 	-- {npc:11555} Gorn One Eye · {npc:11558} Kernda · {npc:11557} Meilosh
 	["{npc:11555} stands just inside the tunnel, by {npc:11558} and {npc:11557}."] = "{npc:11555}就在隧道入口内侧，旁边是{npc:11558}和{npc:11557}。",
 
-	-- Step 38: Chieftain Bloodmaw
+	-- Step 36: Chieftain Bloodmaw
 	-- {npc:9462} Chieftain Bloodmaw
 	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "{npc:9462}（55-56级）是魔爪村死木熊怪的首领，就在隧道西边不远。",
 
-	-- Step 39: Gorn One Eye
+	-- Step 37: Gorn One Eye
 	-- {zone:1447} Azshara · {npc:235892} Prince Halanox
 	["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "他的后续任务《黑喉的反攻》要你回到{zone:1447}对付{npc:235892}（55级精英），带个队友一起去。",
+
+	-- Step 38: Winterfall Village
+	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
+	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} 位于 {zone:1452} 东部，刚过 {area:2255} 就到。保留所有拾取到的 {item:21383}（之后每个值10声望）。萨满祭司、冬泉巢穴守卫 和 冬泉巨熊怪 共用刷新点，因此要击杀村内所有熊怪，让需要的种类刷出来；村庄西南面不远的山脊上还有更多 冬泉巨熊怪。{npc:10199}（稀有）和后方洞穴内的 {npc:10738} 各给25声望，直到崇拜。联盟：冬刃豹训练师的“冬泉熊怪的侵扰”也要求击杀这些萨满祭司和 冬泉巨熊怪。",
+	-- {npc:10199} Grizzle Snowpaw
+	["{npc:10199}, rare"] = "{npc:10199}，稀有",
+	-- {npc:10738} High Chief Winterfall
+	["{npc:10738}, elite"] = "{npc:10738}，精英",
+
+	-- Step 39: Back to Salfa
+	-- {npc:11556} Salfa
+	["Back to {npc:11556}"] = "回到{npc:11556}那里",
+	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
+	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "现在已可接受 {quest:8466}、{quest:8467} 和 {quest:8469}：每 5 根羽毛或 5 颗珠串换取 50 点声望，可以无限重复。先不要交还。",
 
 	-- Step 40: Neutral to Friendly
 	["Neutral to Friendly"] = "中立到友善",
@@ -242,8 +244,10 @@ return {
 	-- ["Keep turning in feathers and beads until Exalted."] = "继续上交羽毛和珠串，直到崇拜。",
 	-- ["The Deadwood furbolgs (level 48-50) hold the village at the south end of {zone:1448}. Keep every {item:21377}: they are worth 10 reputation each later and never stop counting. {npc:9464} (15 reputation) and the rare {npc:14342} (25) live here and count until Exalted. In Classic, quests 6 or more levels below you pay less and grey mobs give about a fifth: at level 60 {quest:8460} paid 30 instead of 150 and these furbolgs about 1 a kill. Do it while leveling if you can."] = "死木熊怪（48-50级）占据了{zone:1448}最南端的村庄。保留所有{item:21377}：以后每个可换10声望，而且永远有效。{npc:9464}（15声望）和稀有{npc:14342}（25）住在这里，击杀声望一直持续到崇拜。经典旧世中，比你低至少6级的任务奖励会减少，灰名怪也只给约五分之一：60级时，{quest:8460}只给30而非150，这些熊怪每只约1点。尽可能在练级时完成。",
 	-- ["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}: bring one low, then use the {item:221199} on it. Three times."] = "苔蹄快步者（52-53级）和雷首天鸣者（50-52级）就在{area:1225}东边吃草。先把其中一只打到低血量，再对它使用{item:221199}。共做三次。",
+	-- ["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "北部的死木熊怪（53—55级）就在隧道南边不远处扎营。羽毛掉率约为一半：这是刷羽毛最好的地点。击杀 {npc:9462} 奖励15点，直到崇拜。",
 	-- ["The northern Deadwood (level 53-55) hold the camps just south of the tunnel. Keep their feathers too."] = "北部的死木熊怪（53-55级）占据着隧道南边不远处的营地。它们的羽毛也要保留。",
 	-- ["The northern Deadwood camps by the tunnel are the densest feather spot (35% drop chance there). Hand feathers to {npc:15395} at the tunnel, or to {npc:11554} in the south."] = "隧道旁的北部死木营地是羽毛最密集的地方（那里掉率35%）。把羽毛交给隧道口的{npc:15395}，或南边的{npc:11554}。",
+	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "冷淡到中立需要3,000：完成这些任务后还需击杀约540只。有三处营地：北部死木熊怪营地，靠近隧道的{zone:1448}一端；{area:2246}和{area:2243}周围的冬泉营地，就在{npc:11556}南方及东南方不远处（探路者每只6点，巢穴守卫和图腾师每只5点，离交还点最近）；以及东部的{area:2244}。选人最少的。保留所有羽毛和珠串。",
 	-- ["{area:2244} sits on the eastern side of {zone:1452}. Keep every {item:21383} you loot: {npc:11556} takes them."] = "{area:2244}位于{zone:1452}东侧。保留你拾取的每一个{item:21383}：{npc:11556}会收取。",
 	-- ["{area:2244}, the cave at the back. Clear the furbolgs around the mouth first, plant the torch, kill {npc:15623} and loot the Essence from his Demon Bag."] = "{area:2244}，后方的洞穴。先清掉洞口周围的熊怪，再插下火把，杀死 {npc:15623}，从他的恶魔之包里拾取精华。",
 	-- ["{faction:576} starts out Hostile, and its furbolgs in the tunnels attack until you reach Unfriendly. Every Deadwood and Winterfall furbolg you kill raises it, so the quests below pay twice. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:576}初始为敌对，隧道里的熊怪会攻击你，直到你达到冷淡。每杀一只死木和冬泉熊怪都会提升声望，所以下面的任务等于双倍回报。Forever的传承外交官特权可提高声望获取。",
