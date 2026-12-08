@@ -718,15 +718,6 @@ function Own.collectFor(goal)
 	local a = l.starters[goal] or Own.usedBy(goal)
 	if a then return a end
 	local s, Q = l.stepOf[goal], ns.QuestDB
-	-- What a quest's work needs (`needFor`, #4351): a later goal of its step
-	-- for that quest.
-	if s and goal.needFor then
-		local after = false
-		for _, later in ipairs(guide.steps[s].goals) do
-			if after and later.quest == goal.needFor and later.t ~= "accept" then return later end
-			if later == goal then after = true end
-		end
-	end
 	if not (s and Q and Q.IsLoaded()) then return nil end
 	local after = false
 	for _, later in ipairs(guide.steps[s].goals) do
@@ -6234,11 +6225,6 @@ function Own.goalDoneLive(s, g, goal)
 			return countState(goal)
 		end
 		if Own.starterTaken(s, g, goal) then return true end
-		-- What a quest's work needs in the bags that no objective names
-		-- (`needFor`, Lookup's steps: Fire Plume Forged's 2 Thorium Bars, #4351):
-		-- done once that quest is ready to hand in or handed in, though the work
-		-- used the item up (the Skeleton Key Mold takes the bars).
-		if goal.needFor and (questDone(goal.needFor) or C.IsQuestReadyForTurnIn(goal.needFor)) then return true end
 		if Own.usedLaterDone(s, g, goal) or Own.usedQuestDone(s, g, goal) then return true end
 		-- What a quest needs in the bags that it does not give (`bringFor`, Lookup: Fire Plume Forged's Thorium
 		-- Bars, #5218): done once that quest no longer needs it (ready to hand in, or handed in).
@@ -8811,10 +8797,8 @@ function Own.currentGoal(s, groups, focus)
 				-- A gather another item's use spends (`spentBy`, #4270) is taken in
 				-- its order, never toured: it may need what a goal before it
 				-- fetches (the Mana Sieve before the Coalesced Mana Crystals), and
-				-- the use after it needs what it gathers. So is what a quest's work
-				-- needs (`needFor`, #4351): the Thorium Bars before the trip to the
-				-- lava lake, never toured with the key there.
-				local spent = goal.t == "collect" and not goal.quest and (goal.spentBy ~= nil or goal.needFor ~= nil)
+				-- the use after it needs what it gathers.
+				local spent = goal.t == "collect" and not goal.quest and goal.spentBy ~= nil
 				if Own.isField(goal) and not spent and not barrier then
 					fields = fields or {}
 					fields[#fields + 1] = g

@@ -994,17 +994,9 @@
 			"steps": [
 				{
 					"n": 1,
-					"action": "collect",
-					"item": { "id": 12359, "name": "Thorium Bar" },
-					"count": 2,
-					"fact": "Have 2 Thorium Bars in your bags before you set off: the Skeleton Key Mold uses them up at the lava lake.",
-					"confidence": "high"
-				},
-				{
-					"n": 2,
 					"action": "use",
 					"target": { "type": "item", "id": 14644 },
-					"fact": "Take the Skeleton Key Mold to the top of Fire Plume Ridge in Un'Goro Crater and use it by the lava lake: it forges the Unfinished Skeleton Key.",
+					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
 				},
 				{
@@ -1022,17 +1014,9 @@
 			"steps": [
 				{
 					"n": 1,
-					"action": "collect",
-					"item": { "id": 12359, "name": "Thorium Bar" },
-					"count": 2,
-					"fact": "Have 2 Thorium Bars in your bags before you set off: the Skeleton Key Mold uses them up at the lava lake.",
-					"confidence": "high"
-				},
-				{
-					"n": 2,
 					"action": "use",
 					"target": { "type": "item", "id": 14644 },
-					"fact": "Take the Skeleton Key Mold to the top of Fire Plume Ridge in Un'Goro Crater and use it by the lava lake: it forges the Unfinished Skeleton Key.",
+					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
 				},
 				{

@@ -441,15 +441,6 @@ local function decodeQuest(group, id, s)
 		elseif lead == "h" then
 			-- How it is done beyond its objectives, in our words (#2714): h<text>.
 			rec.how = unesc(sub(f, 2))
-		elseif lead == "b" then
-			-- What its work needs in the bags that no objective names (the Codex
-			-- build's needs, #4351: Fire Plume Forged's 2 Thorium Bars, which the
-			-- Skeleton Key Mold uses up): b<item>,<count>, one each.
-			local _, _, item, count = find(f, "^b(%d+),(%d+)$")
-			if item then
-				rec.needs = rec.needs or {}
-				rec.needs[#rec.needs + 1] = { item = tonumber(item), count = tonumber(count) }
-			end
 		elseif lead == "l" then
 			-- The profession it needs (#1913): l<skill line>,<rank>, the rank
 			-- empty when the data names none (Snakestone of the Shadow
