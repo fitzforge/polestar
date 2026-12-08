@@ -578,6 +578,12 @@ fn atlas_training_card_shows_local_trainer_or_step_context_5694() {
 local T = Polestar.Theme
 Polestar.Set("ui.skin", "atlas")
 T.SetLayout("atlas")
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+assert(Polestar.RegisterGuide({ id = "test/atlas-train", pack = "test", title = "Atlas train", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Step 1", goals = { { t = "level", level = 60 } } },
+} }))
+Polestar.Engine.SetGuide("test/atlas-train")
+stub.advance(0.1)
 PolestarGuideFrame:Show()
 local advice
 Polestar.Engine.TrainingAdvice = function() return advice end
