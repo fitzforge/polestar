@@ -40,6 +40,24 @@ fn assert_warning(tip: &str) {
 }
 
 #[test]
+fn prayer_to_elune_warns_about_the_group_at_pickup() {
+	let file = "forever/alliance/40-50/06-searing-gorge.guide";
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let baseline = std::fs::read_to_string(root.join("guides").join(file)).unwrap().replace("\r\n", "\n");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["id"] == "searing-prayer-to-elune-group-pickup").collect::<Vec<_>>() });
+	let mut tree = BTreeMap::from([(file.to_string(), baseline.clone())]);
+	let rows = apply(&mut tree, &[file.into()], &HashSet::from([3377, 3378]), Some("Alliance"), Records { places: None, guide_fixes: Some(&records) }, None);
+	assert_eq!(rows.len(), 1);
+	assert!(matches!(rows[0].state.as_str(), "applied" | "redundant"), "{rows:?}");
+	let result = &tree[file];
+	let pickup = result.split("\nstep ").find(|step| step.lines().any(|line| line.trim() == "accept 3377")).unwrap();
+	let tip = pickup.lines().find_map(|line| line.strip_prefix("  tip ")).unwrap();
+	assert!(tip.starts_with("Group quest (4 players advised)."), "show the party size before the camp details: {tip}");
+	assert_eq!(without_tips(result), without_tips(&baseline), "both parts keep their group gates and quest order");
+}
+
+#[test]
 fn riverglades_old_rot_chum_hand_in_waits_for_the_harpoon() {
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
 	let all = document("data/guide-fixes.json");

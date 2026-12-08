@@ -2730,6 +2730,22 @@
 			"issue": 3144
 		},
 		{
+			"id": "searing-prayer-to-elune-group-pickup",
+			"faction": "Alliance",
+			"at": {
+				"quest": 3377,
+				"goal": "accept",
+				"guide": "forever/alliance/40-50/06-searing-gorge"
+			},
+			"tip": "Group quest (4 players advised). Group up before entering Firewatch Ridge, or skip both parts if you are solo. Zamael Lunthistle is inside the Twilight camp west of Thorium Point, surrounded by elite cultists and the rare elite Highlord Mastrogonde.",
+			"note": "Put the group recommendation first so it is visible in the collapsed pickup tip. Part 1 is a conversation, but reaching Zamael takes players into the same elite camp where they collect the prayer for Part 2.",
+			"source": {
+				"kind": "recording",
+				"ref": "#2300: Edet died next to Zamael at Firewatch Ridge. The group overrides for 3377 and 3378 in data/route-fixes.json recommend four players."
+			},
+			"issue": 2300
+		},
+		{
 			"id": "searing-group-bounty",
 			"faction": "Alliance",
 			"at": {
