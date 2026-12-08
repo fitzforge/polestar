@@ -9944,7 +9944,9 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
 - **Why** (`Order.Why`, `Free.Why`, `Free.Reasons`). The 1-3 strongest reasons
   a quest comes where it does, against the quests after it: pinned; N
   hand-ins at one stop; ready to hand in; N of your quests here; hand-in on
-  the way; started; nearest; most XP for the trip (the order's own score:
+  the way; started; in your party too (a group's quest in its place because a
+  party member has it too); waits for a group (a group's quest in the last
+  tier; never on the first quest); nearest; most XP for the trip (the order's own score:
   Balanced's with its weights); kept while you walk (the hold, when nothing
   else says it). The first quest's step carries them as `chosen` ("Why first:
   …"), the Engine's view passes it on and the guide window shows it as one dim
