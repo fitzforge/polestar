@@ -816,7 +816,7 @@ emit({ all = #all, cur = cur, picked = picked, back = #back, filter = F.ZoneFilt
 "#);
 	assert_eq!(out[0]["all"], 2, "all zones lists both quests");
 	assert_eq!(out[0]["cur"], serde_json::json!(["Gnoll Trouble"]), "current zone keeps only map 9001");
-	assert_eq!(out[0]["picked"], serde_json::json!(["Oake's Fields"]), "selected zone 9002 keeps only Merrow Fields");
+	assert_eq!(out[0]["picked"], serde_json::json!(["Quest 7102"]), "selected zone 9002 keeps only Merrow Fields");
 	assert_eq!(out[0]["back"], 2, "/polestar free zone all restores all zones");
 	assert_eq!(out[0]["filter"], "all");
 }
