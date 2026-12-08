@@ -283,47 +283,30 @@ local function groupHeader(i)
 	h = CreateFrame("Button", nil, F.List.Child)
 	h:SetHeight(GROUP_H)
 	h:SetScript("OnClick", function(self)
-		if not self.psZone then return end
-		collapsed[self.psZone] = not collapsed[self.psZone] or nil
-		UI.LayoutQuestRoom()
-	end)
-	h:SetScript("OnEnter", function(self)
-		W.Color(self.Mark, "text")
-		W.Color(self.Text, "text")
-	end)
-	h:SetScript("OnLeave", function(self)
-		W.Color(self.Mark, "textDim")
-		W.Color(self.Text, "textDim")
+		if self.psZone then
+			collapsed[self.psZone] = not collapsed[self.psZone] or nil
+			UI.LayoutQuestRoom()
+		end
 	end)
 	h.Mark = W.Text(h, "caption", "textDim")
 	h.Mark:SetPoint("BOTTOMLEFT", h, "BOTTOMLEFT", 0, 4)
 	h.Mark:SetWidth(12)
-	h.Mark:SetJustifyH("LEFT")
 	h.Select = CreateFrame("Button", nil, h)
 	h.Select:SetHeight(GROUP_H)
 	h.Select:SetPoint("BOTTOMRIGHT", h, "BOTTOMRIGHT", 0, 0)
 	h.Select.Text = W.Text(h.Select, "caption", "quest")
 	h.Select.Text:SetPoint("BOTTOMRIGHT", h.Select, "BOTTOMRIGHT", 0, 4)
-	h.Select.Text:SetJustifyH("RIGHT")
-	h.Select:SetScript("OnEnter", function(self) W.Color(self.Text, "text") end)
-	h.Select:SetScript("OnLeave", function(self) W.Color(self.Text, "quest") end)
 	h.Select:SetScript("OnClick", function(self)
 		local qs = self:GetParent().psQuests
 		if not qs then return end
 		local all = true
-		for _, q in ipairs(qs) do
-			if not picked[q] then all = false; break end
-		end
-		for _, q in ipairs(qs) do
-			picked[q] = not all or nil
-		end
+		for _, q in ipairs(qs) do if not picked[q] then all = false; break end end
+		for _, q in ipairs(qs) do picked[q] = not all or nil end
 		UI.LayoutQuestRoom()
 	end)
 	h.Select:Hide()
 	h.Text = W.Text(h, "caption", "textDim")
 	h.Text:SetPoint("BOTTOMLEFT", h, "BOTTOMLEFT", 14, 4)
-	h.Text:SetPoint("BOTTOMRIGHT", h, "BOTTOMRIGHT", 0, 4)
-	h.Text:SetJustifyH("LEFT")
 	h.Text:SetWordWrap(false)
 	h.Line = h:CreateTexture(nil, "ARTWORK")
 	h.Line:SetHeight(1)
@@ -335,33 +318,22 @@ local function groupHeader(i)
 	return h
 end
 
--- Group `list` by quest log zone header (#3615), preserving first-seen zone
--- order and each zone's quest order. Falls back to the flat list when no quest
--- carries a zone header.
 local function groupByZone(list, zones)
 	if not (list and #list > 0 and zones) then return list, false end
-	local any = false
+	local order, buckets, any = {}, {}, false
 	for _, u in ipairs(list) do
-		if zones[u.quest] then any = true; break end
+		local z = zones[u.quest]
+		if z then any = true else z = L["Other"] end
+		local b = buckets[z]
+		if not b then b = {}; buckets[z] = b; order[#order + 1] = z end
+		b[#b + 1] = u
 	end
 	if not any then return list, false end
-	local order, buckets = {}, {}
-	for _, u in ipairs(list) do
-		local z = zones[u.quest] or L["Other"]
-		if not buckets[z] then
-			buckets[z] = {}
-			order[#order + 1] = z
-		end
-		buckets[z][#buckets[z] + 1] = u
-	end
 	local out = {}
 	for _, z in ipairs(order) do
-		local b = buckets[z]
-		local n, qids = #b, {}
+		local b, qids = buckets[z], {}
 		for k, u in ipairs(b) do qids[k] = u.quest end
-		for _, u in ipairs(b) do
-			out[#out + 1] = { u = u, zone = z, count = n, quests = qids }
-		end
+		for _, u in ipairs(b) do out[#out + 1] = { u = u, zone = z, count = #b, quests = qids } end
 	end
 	return out, true
 end

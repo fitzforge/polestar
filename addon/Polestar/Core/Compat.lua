@@ -655,13 +655,9 @@ function Compat.GetLogQuests(only)
 	return out
 end
 
--- Zone headers and quest tags from the quest log (#3615):
--- returns zones ({ [questID] = headerTitle }) and tags ({ [questID] = tagName }).
 function Compat.GetLogQuestGroups()
-	local zones, tags = {}, {}
-	local QL = C_QuestLog
+	local zones, tags, QL, cur = {}, {}, C_QuestLog, nil
 	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return zones, tags end
-	local cur
 	for i = 1, readable(QL.GetNumQuestLogEntries()) or 0 do
 		local info = readable(QL.GetInfo(i))
 		if info then
@@ -672,11 +668,9 @@ function Compat.GetLogQuestGroups()
 				local q = readable(info.questID)
 				if type(q) == "number" and q > 0 then
 					if cur then zones[q] = cur end
-					if QL.GetQuestTagInfo then
-						local tag = readable(QL.GetQuestTagInfo(q))
-						local name = tag and readable(tag.tagName)
-						if type(name) == "string" and name ~= "" then tags[q] = name end
-					end
+					local tag = QL.GetQuestTagInfo and readable(QL.GetQuestTagInfo(q))
+					local name = tag and readable(tag.tagName)
+					if type(name) == "string" and name ~= "" then tags[q] = name end
 				end
 			end
 		end
