@@ -1119,13 +1119,31 @@ GF.Part(function(GF)
 	-- `who`: the person a goal of another group is done with (rowWho), said
 	-- first on its line; `aside`: a goal outside the focus, open goals step back.
 	-- `questHex`: the quest name's colour (the class-quest card's class colour).
-	local function paintRow(r, goal, pop, sameStep, current, noParty, noMissing, noEscort, who, aside, questHex, noFinder, noReason)
-		local sameGoal = sameStep and r.psGoal and r.psGoal.index == goal.index and r.psGoal.t == goal.t
-		r.psGoal = goal
-		r.psWhereTip = nil
+	-- Docked action buttons (QoL/Buttons.lua, Buttons.AimedGoal): whether
+	-- goal, on the step on screen, is the one the target button takes next.
+	function GF.Aimed(goal)
+		if not (GF.live and view and goal) then return false end
+		local QB = ns.QoL and ns.QoL.Buttons
+		local si, gi
+		if QB and QB.AimedGoal then si, gi = QB.AimedGoal() end
+		return si ~= nil and si == view.index and goal.index == gi
+	end
+
+	-- A row's glyph: the check, the skip or the verb's; the goal the docked
+	-- target button takes next wears its crosshair instead, in the danger
+	-- colour as on the button (r.psAimed). current: the first open goal of
+	-- the focus (r.psCurrent).
+	local function paintGlyph(r, goal, current)
 		local status = goal.status
-		local done = status == "done"
-		local skipped = status == "skipped"
+		local done, skipped = status == "done", status == "skipped"
+		local aimed = not done and not skipped and GF.Aimed(goal) or false
+		r.psAimed, r.psCurrent = aimed, current
+		if aimed then
+			r.Icon:SetTexture(Theme.Media("qol-target"))
+			r.Icon:SetTexCoord(0, 1, 0, 1)
+			W.Color(r.Icon, "danger")
+			return
+		end
 		-- A recipe's or a material's own art where the client has it (GF.GoalIcon), the verb's glyph otherwise.
 		local art = not (done or skipped or goal.dismissed) and GF.GoalIcon(goal) or nil
 		if art then
@@ -1144,6 +1162,16 @@ GF.Part(function(GF)
 				W.Color(r.Icon, done and "success" or (current and "accent" or "textDim"))
 			end
 		end
+	end
+
+	local function paintRow(r, goal, pop, sameStep, current, noParty, noMissing, noEscort, who, aside, questHex, noFinder, noReason)
+		local sameGoal = sameStep and r.psGoal and r.psGoal.index == goal.index and r.psGoal.t == goal.t
+		r.psGoal = goal
+		r.psWhereTip = nil
+		local status = goal.status
+		local done = status == "done"
+		local skipped = status == "skipped"
+		paintGlyph(r, goal, current)
 		-- The item a row names: its icon greyed while the item is not in the bags, the hit area over it (its tooltip,
 		-- its link, and on the live window its use).
 		if UI.RowItems then UI.RowItems.Dress(r, goal, GF.live) end
@@ -1190,7 +1218,7 @@ GF.Part(function(GF)
 		end
 		-- White while it is to be done; done and skipped goals step back. The
 		-- turn-in of a quest whose objectives are still open, pinned (#644),
-		-- ticked by hand (#1135) or worked along the way (#853): the warning
+		-- ticked by hand (#1135), skipped (#4950) or worked along the way (#853): the warning
 		-- colour, and its line says so. A goal marked `accent` (a pick-up
 		-- guide's "Comes back at level N") takes the look's accent.
 		local warn = goal.pinOpen and not done and not skipped
@@ -1207,6 +1235,7 @@ GF.Part(function(GF)
 		if warn then
 			local open = goal.pinOpen == "along" and L["Its objectives are still open."]
 				or goal.pinOpen == "ticked" and L["Ticked by you, but the game still counts its objectives open: finish them first."]
+				or goal.pinOpen == "skipped" and L["You skipped its objectives, and they are still open: finish them first, or skip this too."]
 				or L["Pinned: its objectives are still open."]
 			sub = sub and (open .. "\n" .. sub) or open
 		end
@@ -1291,7 +1320,7 @@ GF.Part(function(GF)
 			info = {}
 			r.psRowInfo = info
 		end
-		info.current, info.done, info.skipped = current and true or false, done, skipped
+		info.current, info.done, info.skipped, info.aimed = current and true or false, done, skipped, r.psAimed
 		GF.Hook("guideRow", r, goal, info)
 	end
 	-- A region's goal row (GF.NewGoalRow) painted as the goals area paints one:
@@ -1307,6 +1336,25 @@ GF.Part(function(GF)
 		end
 		info.title = title and true or nil
 		paintRow(r, goal, false, false, current, true, true, true, nil, nil, nil, true)
+	end
+
+	-- The docked target button moved on to another name, or docked or floated
+	-- (TARGET_AIM): the rows whose crosshair comes or goes repaint their
+	-- glyph, and a skin's guideRow hook dresses them again.
+	function GF.PaintAim()
+		if not (F and GF.live) then return end
+		for i = 1, #rows do
+			local r = rows[i]
+			local goal = r.psGoal
+			if goal and r:IsShown() and (GF.Aimed(goal) and goal.status ~= "done" and goal.status ~= "skipped" or false) ~= (r.psAimed or false) then
+				paintGlyph(r, goal, r.psCurrent)
+				local info = r.psRowInfo
+				if info then
+					info.aimed = r.psAimed
+					GF.Hook("guideRow", r, goal, info)
+				end
+			end
+		end
 	end
 
 	local function layoutBar(b, tw)
@@ -1464,18 +1512,33 @@ GF.Part(function(GF)
 	-- The window's height for a body `y` tall under the bars (`fit.outer`).
 	-- With Grow upward the game keeps a window on the screen by moving it
 	-- down, which would move the bottom edge Grow upward keeps still (#666), so
-	-- the window never passes `fit.limit`: past it, the body clips its lower
-	-- lines at the bars; at least MIN_BODY_H of it stays.
+	-- the window never passes `fit.limit`; nor does it pass the height cap
+	-- (`fit.capH`, ui.maxHeight less the heads-up card's room and what a
+	-- layout hangs under the window, GF.Below): the whole window stays inside
+	-- it, not the goals area alone (#3007, Fitz: "cap the whole window"). Past
+	-- either, the body scrolls in its area (GF.bodyView: the wheel, its bar,
+	-- followCurrent); at least MIN_BODY_H of it stays.
 	local MIN_BODY_H = 40
 	GF.MIN_BODY_H = MIN_BODY_H -- the step browser keeps it too (GuideFrameLayout.lua)
 	-- `pad`: room the window keeps past its content (Fixed with the bar under the last goal, fit.follow).
 	local function sizeWindow(y, pad)
 		local natural = floor(fit.outer + y + (pad or 0) + 0.5)
-		local height, limit = natural, fit.limit
-		if limit and natural > limit then height = max(floor(limit), floor(fit.outer + MIN_BODY_H + 0.5)) end
+		local height, least = natural, floor(fit.outer + MIN_BODY_H + 0.5)
+		local capH, limit = fit.capH, fit.limit
+		if capH and height > capH then height = max(floor(capH), least) end
+		if limit and height > limit then height = max(floor(limit), least) end
 		local cut = height < natural
-		if body.SetClipsChildren then body:SetClipsChildren(cut) end
-		body:SetHeight(max(1, cut and height - fit.outer or y))
+		local viewH = max(1, cut and height - fit.outer or y)
+		body:SetHeight(max(1, y))
+		local bv = GF.bodyView
+		bv:SetHeight(viewH)
+		W.SetScrollContent(bv, max(1, y), viewH)
+		local over = y > viewH + 0.5
+		if over ~= bv.psOver then
+			bv.psOver = over
+			-- Without more to see, the wheel stays the camera's (and the goals area's).
+			bv:EnableMouseWheel(over)
+		end
 		F:SetHeight(height)
 	end
 
@@ -1672,13 +1735,72 @@ GF.Part(function(GF)
 			scrollTo(self:GetVerticalScroll() - delta * CARD.scrollStep, true)
 		end
 
+		-- The goals area's top in the body (both move together as the body
+		-- scrolls): from their anchors while the card hangs in the body and the
+		-- goals in the card (Polestar's own layout), else from where they are.
+		local function goalsInBody()
+			local _, inCard, _, _, gy = goals:GetPoint(1)
+			local _, inBody, _, _, cy = card:GetPoint(1)
+			if inCard == card and inBody == body then
+				cy = card.psAnchor and card.psAnchor[5] or cy
+				return -(cy or 0) - (gy or 0)
+			end
+			local bt, gt = body:GetTop(), goals:GetTop()
+			return (bt and gt) and bt - gt or nil
+		end
+
+		-- Past the cap the body scrolls (sizeWindow, #3007): bring the goals
+		-- area's span `y`..`y + h` into the body's view, the least scroll that
+		-- does, from the top for a new focus; back to the top when it all fits.
+		local function bodyFollow(y, h, top)
+			local bv = GF.bodyView
+			if not bv.psOver then
+				if bv:GetVerticalScroll() ~= 0 then W.ScrollTo(bv, 0) end
+				return
+			end
+			local to = top and 0 or bv:GetVerticalScroll()
+			local off = y and goalsInBody()
+			if off then
+				local viewH = bv.psView or bv:GetHeight()
+				y = off + y
+				if y + h > to + viewH then to = y + h - viewH end
+				if y < to then to = y end
+			end
+			if abs(to - bv:GetVerticalScroll()) >= 0.5 then W.ScrollTo(bv, to) end
+		end
+
 		-- Keep the current goal in sight: from the top for a new focus, else
 		-- scrolled just far enough to show its row whole. opened: the key of a
 		-- summary line just opened ("Then: …"); its line and the goals under it
 		-- come into sight instead, the line kept at the top when they do not fit.
+		-- The goals area scrolls while it holds more than it shows; past the cap
+		-- with the goals whole, the body does (bodyFollow).
 		function followCurrent(top, opened)
+			-- The span to show, in the goals area: the opened line and its goals, or the current goal.
+			local y, h
+			for i = 1, opened and area.n or 0 do
+				local o = area.items[i]
+				if not o.psGoal and o.psKey == opened then
+					y, h = itemTop(o), area.h[i]
+					for j = i + 1, area.n do
+						if not area.items[j].psGoal then break end
+						h = h + area.h[j]
+					end
+					break
+				end
+			end
+			if not y then
+				for i = 1, area.n do
+					local o = area.items[i]
+					if o.psGoal and view and o.psGoal.index == view.current and not o.psFold then
+						y, h = itemTop(o), area.h[i]
+						break
+					end
+				end
+			end
 			if not goals.psOver then
 				if goals:GetVerticalScroll() ~= 0 then W.ScrollTo(goals, 0) end
+				bodyFollow(y, h, top)
 				return
 			end
 			if top then
@@ -1686,42 +1808,40 @@ GF.Part(function(GF)
 				W.ScrollTo(goals, 0)
 			end
 			local to = goals:GetVerticalScroll()
-			for i = 1, opened and area.n or 0 do
-				local o = area.items[i]
-				if not o.psGoal and o.psKey == opened then
-					local y, h, viewH = itemTop(o), area.h[i], goals.psViewH
-					for j = i + 1, area.n do
-						if not area.items[j].psGoal then break end
-						h = h + area.h[j]
-					end
+			if y then
+				local viewH = goals.psViewH
+				if opened then
+					-- The opened line kept at the top when it and its goals do not fit.
 					if y + h > to + viewH then to = y + h - viewH end
 					if y < to then to = y end
-					scrollTo(to, false)
-					return
-				end
-			end
-			for i = 1, area.n do
-				local o = area.items[i]
-				if o.psGoal and view and o.psGoal.index == view.current and not o.psFold then
-					local y, h, viewH = itemTop(o), area.h[i], goals.psViewH
-					if y < to then
-						to = y
-					elseif y + h > to + viewH then
-						to = y + h - viewH
-					end
-					break
+				elseif y < to then
+					to = y
+				elseif y + h > to + viewH then
+					to = y + h - viewH
 				end
 			end
 			scrollTo(to, false)
 		end
 
-		-- Whether item `f` shows whole in the goals area (scrolled into sight).
+		-- Whether item `f` shows whole in the goals area (scrolled into sight),
+		-- and past the cap in the body's view.
 		function inSight(f)
-			if not goals.psOver then return true end
+			local bv = GF.bodyView
+			if not (goals.psOver or bv.psOver) then return true end
 			local y = itemTop(f)
 			if not y then return false end
-			local top = goals:GetVerticalScroll()
-			return y >= top - 0.5 and y + area.h[f.psAt] <= top + goals.psViewH + 0.5
+			local h = area.h[f.psAt]
+			if goals.psOver then
+				local top = goals:GetVerticalScroll()
+				if not (y >= top - 0.5 and y + h <= top + goals.psViewH + 0.5) then return false end
+				y = y - top
+			end
+			if not bv.psOver then return true end
+			local off = goalsInBody()
+			if not off then return true end
+			local top = bv:GetVerticalScroll()
+			y = off + y
+			return y >= top - 0.5 and y + h <= top + (bv.psView or bv:GetHeight()) + 0.5
 		end
 
 		-- Summary lines: a person of the step other than the focus, the persons
@@ -3928,7 +4048,7 @@ GF.Part(function(GF)
 
 	local function draggable(frame)
 		if not GF.live then return frame end
-		ns.DragWindow(frame, F, { locked = function() return ns.Get("ui.locked") end, onStop = function() GF.DragStop() end })
+		ns.DragWindow(frame, F, { locked = function() return ns.Get("ui.locked") end, onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
 		return hoverable(frame)
 	end
 
@@ -4194,11 +4314,23 @@ GF.Part(function(GF)
 		for _, c in ipairs({ nav.Menu, nav.UnskipAll, nav.Skip, nav.Steps, nav.Title }) do chrome[#chrome + 1] = c end
 		for _, c in ipairs(nav.psButtons) do chrome[#chrome + 1] = c end
 
-		-- Body
-		body = CreateFrame("Frame", nil, F)
-		body:SetPoint("TOPLEFT", nav, "BOTTOMLEFT", 0, 0)
-		body:SetPoint("TOPRIGHT", nav, "BOTTOMRIGHT", 0, 0)
-		body:SetHeight(100)
+		-- Body: the parts under the bars, the scroll child of an area of its
+		-- own (GF.bodyView). Under the height cap the area is the body's own
+		-- size and nothing moves; past it (the class card, an open tip, the
+		-- journey, While you're here on top of the goals) the window stops at
+		-- the cap and the whole body scrolls inside it (#3007; sizeWindow).
+		local bodyView = W.Scroll(F)
+		bodyView:EnableMouseWheel(false)
+		bodyView:SetScript("OnMouseWheel", function(self, delta)
+			W.ScrollTo(self, min(self:GetVerticalScroll() - delta * CARD.scrollStep, max(0, (self.psContent or 0) - (self.psView or 0))))
+			if UI.NameTargets and GF.live then UI.NameTargets.Refresh() end
+		end)
+		bodyView:SetPoint("TOPLEFT", nav, "BOTTOMLEFT", 0, 0)
+		bodyView:SetPoint("TOPRIGHT", nav, "BOTTOMRIGHT", 0, 0)
+		bodyView:SetHeight(100)
+		GF.bodyView = bodyView
+		body = W.ScrollChild(bodyView, CreateFrame("Frame", nil, bodyView))
+		body:SetSize(F:GetWidth() or 1, 100)
 
 		card = CreateFrame("Frame", nil, body)
 		Anim.Anchor(card, "TOPLEFT", body, "TOPLEFT", 0, 0)
@@ -4557,7 +4689,7 @@ GF.Part(function(GF)
 		chrome[#chrome + 1] = grip
 
 		GF.parts = {
-			strip = strip, nav = nav, body = body, card = card, person = person, tip = tip, after = after,
+			strip = strip, nav = nav, body = body, view = GF.bodyView, card = card, person = person, tip = tip, after = after,
 			along = along, upnext = upnext, empty = empty, band = band, banner = banner, foot = foot, line = foot.Line, here = GF.here,
 			goals = goals, last = card.Last,
 		}
@@ -4608,10 +4740,10 @@ GF.Part(function(GF)
 				end
 				-- The While you're here rows too (not an off-route timer's): the
 				-- click targets the row's mob or NPC, then points the arrow there.
-				-- Only a row whole inside the body: a window kept on the screen
-				-- clips its lower lines (sizeWindow).
+				-- Only a row whole inside the body's area: past the cap, or a
+				-- window kept on the screen, the body scrolls in it (sizeWindow).
 				local here = GF.here
-				local bb, bt = body:GetBottom(), body:GetTop()
+				local bb, bt = GF.bodyView:GetBottom(), GF.bodyView:GetTop()
 				for _, r in ipairs(here and here:IsShown() and here.Rows or {}) do
 					local v = r.psView
 					local rb, rt = r:GetBottom(), r:GetTop()
@@ -4735,13 +4867,17 @@ GF.Part(function(GF)
 		end))
 		ns.On("STEP_CHANGED", whenReady(GF.Render))
 		ns.On("STEP_UPDATED", whenReady(GF.Update))
-		ns.On("AUCTION_BUYS_CHANGED", whenReady(GF.Refill))
+		-- Not when every auction list reads as it did (`same`): a step change
+		-- judges them again, and they mostly read the same (a card refill each).
+		ns.On("AUCTION_BUYS_CHANGED", whenReady(function(arrived, same)
+			if not same then GF.Refill(arrived) end
+		end))
 		ns.On("PARTY_PROGRESS", whenReady(GF.Update))
 		-- The finished quests to hand in elsewhere changed off the step (RoutePlan, #3568): the row follows.
 		ns.On("CARRIED_CHANGED", whenReady(GF.Update))
 		-- A finished guide's card counts the quests in the log (GF.EndQuestLines):
 		-- one taken, handed in or abandoned paints it afresh. Only on that card.
-		ns.RegisterEvent("QUEST_LOG_UPDATE", function()
+		ns.On("QUEST_LOG_REFRESH", function()
 			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() then GF.Render() end
 		end)
 		-- Into or out of the zone of the guide the complete page offers next: its heading follows ("You're in
@@ -4795,6 +4931,11 @@ GF.Part(function(GF)
 
 		ns.RegisterEvent("PLAYER_CONTROL_LOST", function() GF.TaxiChanged() end)
 		ns.RegisterEvent("PLAYER_CONTROL_GAINED", function() GF.TaxiChanged() end)
+
+		-- The docked action buttons (QoL/Buttons.lua): the target button moved
+		-- on to another name, and the row's strip came, went or changed height.
+		ns.On("TARGET_AIM", whenReady(function() GF.PaintAim() end))
+		ns.On("ACTION_DOCK", whenReady(function() GF.Layout() end))
 	end
 	-- A copy builds its window once every part is in (GF.Copy); the live
 	-- window, at init.

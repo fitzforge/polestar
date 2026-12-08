@@ -64,7 +64,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}, у причала",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, рядом с NPC {npc:2094} у причалов",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
 
 	-- Step 15: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -123,7 +123,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "Входя с севера: {npc:2094} у причала, {npc:1242} на пирсе, {npc:2104} в крепости, затем {npc:1239} в таверне.",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, beside him"] = "{npc:270844}, рядом с ним",
+	["{npc:270844}, upstairs in the building beside him"] = "",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "Для NPC {npc:3649} ({area:442}), во время плавания по этому руководству: сохраните",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -710,6 +710,8 @@ return {
 	-- ["{area:2358}, the Night Elf outpost at the eastern end of the road: {npc:3848} stands there."] = "{area:2358} — застава ночных эльфов в восточном конце дороги: там стоит {npc:3848}.",
 	-- ["{npc:2094}, by the docks, on the way to the boat"] = "{npc:2094}, у причала, по пути к лодке",
 	-- ["{npc:2097}, by the north gate: {npc:1071} takes it on 30-40/01-hillsbrad-foothills' {area:205} stop"] = "{npc:2097}, у северных ворот: {npc:1071} принимает его на остановке {area:205} в 30-40/01-hillsbrad-foothills",
+	-- ["{npc:270844}, beside him"] = "{npc:270844}, рядом с ним",
+	-- ["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, рядом с NPC {npc:2094} у причалов",
 	-- ["{npc:3691}, in the inn"] = "{npc:3691}, в таверне",
 	-- ["{npc:3691}: {quest:1025}, the Foulweald on the way to {npc:3897}"] = "{npc:3691}: {quest:1025}, Гиблолесье по пути к NPC {npc:3897}",
 	-- ["{npc:3691}: {quest:1054}, {npc:3987} on the way back from {area:413}"] = "{npc:3691}: {quest:1054}, {npc:3987} на обратном пути от места {area:413}",

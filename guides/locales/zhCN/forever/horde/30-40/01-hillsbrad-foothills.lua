@@ -85,8 +85,8 @@ return {
 	["{area:228} flight master"] = "{area:228}的飞行管理员",
 
 	-- Step 16: Tarren Mill
-	-- {quest:567} Dangerous! · {npc:2216} Apothecary Lydon · {npc:2393} Christoph Jeffcoat
-	["The {quest:567} poster hangs by the inn; {npc:2216} stands inside it. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it."] = "{quest:567}的告示贴在旅店旁；{npc:2216}在旅店里。旅店旁的厨师{npc:2393}要海龟肉，并出售所需的香料。",
+	-- {quest:567} Dangerous! · {npc:2216} Apothecary Lydon · {npc:2388} Innkeeper Shay · {npc:2393} Christoph Jeffcoat
+	["The {quest:567} poster hangs by the inn; {npc:2216} stands inside it, beside {npc:2388}: bind your Hearthstone here, it brings you back from the mine and the town hall. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it."] = "",
 	-- {quest:567} Dangerous!
 	["{quest:567}, the poster by the inn"] = "{quest:567}，旅店旁的告示",
 	-- {npc:2216} Apothecary Lydon
@@ -97,32 +97,27 @@ return {
 	["{item:3713}, from {npc:2393}"] = "{item:3713}，从{npc:2393}处购买",
 
 	-- Step 17: High Executor Darthalia
-	-- {area:287} Hillsbrad · {quest:527} Battle of Hillsbrad
-	["You missed Darthalia's first errands, from the 23-25 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide."] = "如果你没做23–25级{area:287}指南里达萨利亚最初的几项任务，就先补做。这些任务比你低几级，很快就能做完。完成后可开启本指南中的{quest:527}后续任务。",
+	-- {area:287} Hillsbrad
+	["You missed Darthalia's first errands, from the 23-25 {area:287} guide. They come along on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine."] = "",
 
 	-- Step 18: Krusk
 	-- {npc:2229} Krusk · {area:275} Durnholde Keep
-	["{npc:2229} wants his two scouts freed from {area:275}."] = "{npc:2229}要你把他的两名斥候从{area:275}救出来。",
+	["{npc:2229}, inside the inn, wants his two scouts freed from {area:275}: it is on the river loop, east of the river."] = "",
 	-- {npc:2229} Krusk
 	["{npc:2229}, inside"] = "{npc:2229}：在屋内",
 
-	-- Step 19: Hillsbrad Fields
-	-- {area:287} Hillsbrad · {npc:232} Farmer Ray · {npc:2403} Farmer Getz
-	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
-	["West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "向西越过山丘，前往{area:287}镇东边的农场。{npc:232}在北边农舍旁的田里干活，{npc:2403}在更东南边的那片田里；雇农和农夫到处都是。\n小心：肯瑞托卫兵（55级）在{area:287}的田地和道路上巡逻，会攻击部落：留意它们，别挡它们的路。",
-
-	-- Step 20: Tarren Mill
+	-- Step 20: The river south of Tarren Mill: kill these as you meet them
 	-- {area:272} Tarren Mill
-	["Back east to {area:272}."] = "向东回到{area:272}。",
+	["The river south of {area:272}: kill these as you meet them"] = "{area:272}南边的河：遇到就杀",
+	-- {area:272} Tarren Mill · {area:271} Southshore · {item:3712} Turtle Meat
+	["South from {area:272} along the river: Snapjaws (29-31) sun themselves on its banks all the way down to the hills above {area:271}. Some of them carry {item:3712}."] = "从{area:272}沿河向南，一直到{area:271}上方的山丘，河岸上都有晒太阳的钳嘴龟（29–31级）。其中一些会掉落{item:3712}。",
+	-- {item:3712} Turtle Meat
+	["{item:3712}, from the Snapjaws"] = "{item:3712}，从钳嘴龟身上获取",
 
-	-- Step 21: Hillsbrad Peasants
-	-- plural, as words: Hillsbrad Peasants = {npc:2267} Hillsbrad Peasant
-	["Hillsbrad Peasants"] = "希尔斯布莱德农民",
-	["Back to the fields: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping."] = "回到农田：农民在农舍南边干活。小心：逃跑的农民如果跑到镇公所，可能会带回更多敌人；用减速或定身可以阻止他们逃跑。",
-
-	-- Step 24: Durnholde Keep
-	-- {npc:2238} Tog'thar · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key
-	["South-east of Tarren Mill. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks."] = "在塔伦米尔东南。德鲁尔和{npc:2238}被锁在要塞庭院的建筑里，每把锁都需要钥匙：{npc:2427}带着德鲁尔的{item:3467}，{npc:2428}带着{npc:2238}的{item:3499}，都在要塞里。先杀他们，再打开两把锁。",
+	-- Step 21: Durnholde Keep
+	-- {area:275} Durnholde Keep · {npc:2238} Tog'thar · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key
+	-- was: ["South-east of Tarren Mill. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks."] = "在塔伦米尔东南。德鲁尔和{npc:2238}被锁在要塞庭院的建筑里，每把锁都需要钥匙：{npc:2427}带着德鲁尔的{item:3467}，{npc:2428}带着{npc:2238}的{item:3499}，都在要塞里。先杀他们，再打开两把锁。"
+	["From the river, east to {area:275}. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks; then south-west to the Mudsnout gnolls."] = "",
 	-- {item:3467} Dull Iron Key · {npc:2427} Jailor Eston
 	["{item:3467}, from {npc:2427}"] = "{item:3467}，来自{npc:2427}",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
@@ -131,28 +126,22 @@ return {
 	["{npc:2238}'s ball and chain"] = "{npc:2238}的镣铐",
 	["Drull's ball and chain"] = "德鲁尔的镣铐",
 
-	-- Step 25: Krusk
-	-- {area:272} Tarren Mill
-	["Back to {area:272}."] = "返回{area:272}。",
-
-	-- Step 26: The river south of Tarren Mill: kill these as you meet them
-	-- {area:272} Tarren Mill
-	["The river south of {area:272}: kill these as you meet them"] = "{area:272}南边的河：遇到就杀",
-	-- {area:272} Tarren Mill · {area:271} Southshore · {item:3712} Turtle Meat
-	["South from {area:272} along the river: Snapjaws (29-31) sun themselves on its banks all the way down to the hills above {area:271}. Some of them carry {item:3712}."] = "从{area:272}沿河向南，一直到{area:271}上方的山丘，河岸上都有晒太阳的钳嘴龟（29–31级）。其中一些会掉落{item:3712}。",
-	-- {item:3712} Turtle Meat
-	["{item:3712}, from the Snapjaws"] = "{item:3712}，从钳嘴龟身上获取",
-
-	-- Step 27: Mudsnout Blossoms
+	-- Step 22: Mudsnout Blossoms
 	-- {area:290} Dun Garok
 	["South of the river's bend, the Mudsnout gnolls (26-28) camp in the hills above {area:290}; the blossoms grow among their tents. The Shamans heal and call their friends: pull them first."] = "在河湾南边，泥鼻豺狼人（26-28级）在{area:290}上方的山丘扎营；花就长在他们的帐篷之间。萨满会治疗并呼叫同伴：先拉他们。",
 
-	-- Step 28: North of Southshore
+	-- Step 23: North of Southshore
 	["North of Southshore"] = "南海镇北边",
 	-- {area:287} Hillsbrad · {area:271} Southshore
 	["From the blossoms, back north along the river and then west to {area:287} town, well north of {area:271} (its guards are 55)."] = "采完花后，沿河返回北边，再向西前往{area:287}镇，在{area:271}北边很远处（那里的卫兵是55级）。",
 
-	-- Step 29: The smithy
+	-- Step 24: Hillsbrad Fields
+	-- {area:287} Hillsbrad · {npc:232} Farmer Ray · {npc:2403} Farmer Getz · {npc:2451} Farmer Kalaba · {quest:567} Dangerous!
+	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
+	-- was: ["West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "向西越过山丘，前往{area:287}镇东边的农场。{npc:232}在北边农舍旁的田里干活，{npc:2403}在更东南边的那片田里；雇农和农夫到处都是。\n小心：肯瑞托卫兵（55级）在{area:287}的田地和道路上巡逻，会攻击部落：留意它们，别挡它们的路。"
+	["West to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere. {npc:2451}, for {quest:567}, works the field south-east of the town.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "",
+
+	-- Step 25: The smithy
 	["The smithy"] = "铁匠铺",
 	-- {area:287} Hillsbrad · {npc:2404} Blacksmith Verringtan · {object:1736} Shipment of Iron · {npc:2449} Citizen Wilkes · {npc:2451} Farmer Kalaba
 	["West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town; {npc:2451} works the field south-east of the town."] = "向西穿过丘陵前往{area:287}镇：铁匠铺就在镇中央。{npc:2404}和他的学徒在熔炉旁工作；{object:1736}堆在旁边。{npc:2449}在镇子西边走动；{npc:2451}在镇子东南边的田里干活。",
@@ -160,7 +149,16 @@ return {
 	-- {npc:2449} Citizen Wilkes
 	["{npc:2449}, on the west side of the town"] = "{npc:2449}，在镇子西边",
 
-	-- Step 30: Tarren Mill
+	-- Step 26: Krusk
+	-- {area:272} Tarren Mill · {npc:2229} Krusk
+	["Back east to {area:272}: {npc:2229} is inside the inn."] = "",
+
+	-- Step 27: High Executor Darthalia
+	-- {area:272} Tarren Mill
+	["Back east to {area:272}."] = "向东回到{area:272}。",
+	["the peasants, on the yeti loop"] = "",
+
+	-- Step 29: Tarren Mill
 	-- {npc:2055} Master Apothecary Faranell · {zone:1458} Undercity
 	["for {npc:2055}, on the {zone:1458} stop at the end of this guide"] = "交给{npc:2055}，在本指南结尾的{zone:1458}站交还",
 	-- {npc:2429} Novice Thaivand · {item:3708} Helcular's Rod
@@ -169,10 +167,16 @@ return {
 	-- plural, as words: Hillsbrad Human Skulls = {item:3692} Hillsbrad Human Skull
 	["{npc:2418}, beside {npc:2393}: Hillsbrad Human Skulls, from the townsfolk and miners this guide fights next"] = "{npc:2418}在{npc:2393}旁边。击杀接下来要打的镇民和矿工，收集希尔斯布莱德人类颅骨。",
 
-	-- Step 31: Helcular's Rod
+	-- Step 30: Helcular's Rod
 	-- {area:277} Foothill Caverns
 	-- plural, as words: Ferocious Yetis = {npc:2249} Ferocious Yeti · Giant Yetis = {npc:2251} Giant Yeti
 	["West of Tarren Mill, the Cave and Ferocious Yetis (30-32) fill the {area:277} in the hills; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north carry it too, but they hit hard and come in pairs."] = "在塔伦米尔以西，洞穴雪人和凶恶的雪人（30-32级）遍布山中的{area:277}；约每十六只中有一只携带魔棒。待在这片洞穴里：更北边那个洞穴的山岭雪人和巨型雪人（32-34级）也带着魔棒，但它们打人很痛，而且成对出现。",
+
+	-- Step 31: Hillsbrad Peasants
+	-- plural, as words: Hillsbrad Peasants = {npc:2267} Hillsbrad Peasant
+	["Hillsbrad Peasants"] = "希尔斯布莱德农民",
+	-- {area:287} Hillsbrad
+	["South-west from the caverns to the fields east of {area:287} town: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa."] = "",
 
 	-- Step 32: Town hall
 	["Town hall"] = "市政厅",
@@ -181,54 +185,74 @@ return {
 	-- {object:1761} Hillsbrad Proclamation
 	["{object:1761}, inside"] = "{object:1761}，在里面",
 
-	-- Step 33: Tarren Mill
+	-- Step 33: Clerk Horrace Whitesteed
+	-- {area:287} Hillsbrad · {npc:2448} Clerk Horrace Whitesteed · {quest:567} Dangerous!
+	["On into {area:287} town: {npc:2448}, for {quest:567}, is inside the town hall on the town's west side. Every {area:287} human you kill can drop a skull for Samsa: keep them."] = "",
+
+	-- Step 34: High Executor Darthalia
+	["the smithy, on the way to the mine"] = "",
+
+	-- Step 36: Tarren Mill
 	-- {area:271} Southshore
 	-- plural, as words: Giant Yetis = {npc:2251} Giant Yeti
 	["Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside {area:271}: leave it."] = "塞万德的下一个差事（火焰）要你深入山岭雪人和巨型雪人（32-34级）之中，还要去{area:271}里的赫尔库拉之墓：先不要做。",
 
-	-- Step 34: Melisara
+	-- Step 37: Melisara
 	-- {npc:2278} Melisara · {area:272} Tarren Mill · {npc:2410} Magus Wordeen Voidglare
 	["For your City of Dalaran run, later in this guide: {npc:2278} stands in {area:272}, a short walk east of {npc:2410}."] = "为本指南稍后的达拉然城之行做准备：{npc:2278}站在{area:272}，在{npc:2410}东边不远处。",
 
-	-- Step 35: City of Dalaran
+	-- Step 38: City of Dalaran
 	["City of Dalaran"] = "达拉然城",
 	-- {item:277507} Dalaran Sewer Key · {npc:247126} Atrexis the Grave Knight · {npc:2278} Melisara · {npc:268743} Rexxie Copperclutch
 	["The City of Dalaran is a dungeon for a group of five, about levels 28 to 33, under the violet dome. Without the {item:277507}, go in through the sewer pipe north-west of the crater: the arrow leads there.\nInside: {npc:247126} is {npc:2278}'s. {npc:268743}, in the sewer, gives Opportunistic Education and takes it back there."] = "达拉然城是适合28-33级左右五人小队的地下城，位于紫罗兰穹顶之下。没有{item:277507}的话，就从弹坑西北的下水管道进去：箭头会指引你。\n副本内：{npc:247126}是{npc:2278}要的。下水道里的{npc:268743}会给你“投机教育”，并在原处交还。",
 	-- {quest:96986} The Grave Knight
 	["{quest:96986}: Atrexis, inside"] = "{quest:96986}：墓穴骑士阿特雷克斯在里面",
 
-	-- Step 36: Azurelode Mine
+	-- Step 39: The smithy
+	-- {area:287} Hillsbrad · {npc:2404} Blacksmith Verringtan · {object:1736} Shipment of Iron · {npc:2449} Citizen Wilkes
+	["West across the foothills to {area:287} town, on the way to the mine: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town."] = "",
+
+	-- Step 40: Azurelode Mine
 	-- {area:287} Hillsbrad · {area:288} Azurelode Mine · {npc:2305} Foreman Bonds · {npc:2450} Miner Hackett
 	["Head south-west past {area:287} town to the {area:288}. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; {npc:2305} (30) and {npc:2450} (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most {area:287} humans drop one."] = "向西南经过{area:287}镇到{area:288}。矿工在{area:288}里面、山丘下方工作：从西侧的入口进去，箭头首先带你去那里。矿工（26-27）在隧道里干活；{npc:2305}（30）和{npc:2450}（29）在深处。一直杀矿工，直到萨姆萨要的三十个头骨都在你的背包里：大部分{area:287}人类都会掉落一个。",
-	-- {area:288} Azurelode Mine
-	["Inside {area:288}"] = "在{area:288}里面",
 	-- {item:3692} Hillsbrad Human Skull · {area:287} Hillsbrad
 	["{item:3692}, from the Miners and every {area:287} human"] = "从矿工和{area:287}的所有人类身上收集{item:3692}",
 
-	-- Step 37: Finish the Turtle Meat
+	-- Step 41: Foreman Bonds
+	-- {npc:2305} Foreman Bonds · {area:288} Azurelode Mine
+	["The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first."] = "",
+	-- {area:288} Azurelode Mine
+	["Inside {area:288}"] = "在{area:288}里面",
+
+	-- Step 42: Finish the Turtle Meat
 	-- {item:3712} Turtle Meat
 	["Finish the {item:3712}"] = "收集完{item:3712}",
 	-- {item:3712} Turtle Meat · {area:272} Tarren Mill
 	["Still short of ten {item:3712}? The Snapjaws line the river just east of {area:272}, a short way from town."] = "{item:3712}还没凑够10份？钳嘴龟就在{area:272}以东的河岸上，离镇子不远。",
 
-	-- Step 38: Tarren Mill
+	-- Step 43: High Executor Darthalia
 	-- {area:272} Tarren Mill · {area:271} Southshore
 	["North-east back to {area:272}, passing well north of {area:271} (its guards are 55)."] = "向东北返回{area:272}，从{area:271}北边远远绕过（那里的卫兵是55级）。",
+	["Her next errands, the town hall and the mine's foreman, are two more walks out and back from here: this guide leaves them."] = "",
+
+	-- Step 44: High Executor Darthalia
 	-- {npc:2215} High Executor Darthalia · {quest:539} Battle of Hillsbrad · {npc:2419} Deathguard Humbert · {area:290} Dun Garok
 	["{npc:2215}: her next {quest:539}, and {npc:2419}'s sword, are elite group quests at {area:290}: take them only with a group"] = "{npc:2215}：她的下一个任务{quest:539}，以及{npc:2419}的剑，都是在{area:290}的精英组队任务：只有组队时才接",
+
+	-- Step 45: Tarren Mill
 	-- {npc:2229} Krusk
 	["{npc:2229}, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)"] = "屋内的{npc:2229}：“渗透”，在38-39级时完成（辛迪加成员32-35级）",
 	-- {area:272} Tarren Mill
 	["Keep Infiltration in your log: its Syndicate (32-35) are over you now, and the 38-39 guide (Alterac and Arathi) works it on its first {area:272} loop."] = "把“渗透”留在任务日志里：辛迪加成员（32-35级）现在比你高，38-39级指南（奥特兰克和阿拉希）第一次到{area:272}时会完成它。",
 
-	-- Step 39: Level 30
+	-- Step 46: Level 30
 	["Level 30"] = "30 级",
 	-- {npc:2410} Magus Wordeen Voidglare · {zone:1454} Orgrimmar · {area:272} Tarren Mill · {zone:1437} Wetlands
 	["{npc:2410}'s quests in the inn and Alliance Relations in {zone:1454}, the next guide's first stop, are offered from level 30. Still short of 30 after these hand-ins? The Snapjaws (29-31) line the river just east and south of {area:272}: kill them until level 30, then walk back into town. Or, with a group, run the Excavation Site dungeon (in the {zone:1437}) instead."] = "{npc:2410}在旅店里的任务，以及下一段路线首站{zone:1454}的「联盟关系」，都要30级才能接。交完这些任务还没到30级，就去{area:272}东边和南边的河岸打钳嘴龟（29–31级），升到30级再步行回镇。也可以组队去{zone:1437}打「挖掘场：湿地」。",
 	["Snapjaws"] = "钳嘴龟",
 	["grind on Snapjaw"] = "刷钳嘴龟",
 
-	-- Step 40: Voidglare, Bel'varil and Tallow
+	-- Step 47: Voidglare, Bel'varil and Tallow
 	-- {npc:2770} Tallow
 	["Voidglare, Bel'varil and {npc:2770}"] = "伍德格莱尔、贝瓦里尔和{npc:2770}",
 	-- {npc:2410} Magus Wordeen Voidglare · {npc:2437} Keeper Bel'varil · {npc:2770} Tallow · {area:272} Tarren Mill
@@ -244,55 +268,55 @@ return {
 	-- {area:272} Tarren Mill · {area:321} Hammerfall
 	["Keep these in your log: their camps are two to four levels over you now, and the 38-39 guide works them on its first {area:272} loop and in {area:321}."] = "把这些任务留在任务日志里：它们的营地现在比你高二到四级，38-39级指南第一次到{area:272}时以及在{area:321}会完成它们。",
 
-	-- Step 41: Melisara
+	-- Step 48: Melisara
 	-- {quest:96986} The Grave Knight · {npc:2278} Melisara · {npc:2410} Magus Wordeen Voidglare
 	["{quest:96986} from your City of Dalaran run: {npc:2278}, a short walk east of {npc:2410}."] = "达拉然城之行得到的{quest:96986}：{npc:2278}，在{npc:2410}东边不远处。",
 
-	-- Step 42: Battle of Hillsbrad with a group
+	-- Step 49: Battle of Hillsbrad with a group
 	-- {quest:539} Battle of Hillsbrad
 	["{quest:539} with a group"] = "组队完成 {quest:539}",
 	-- {area:290} Dun Garok · {area:271} Southshore · {npc:2304} Captain Ironhill
 	["Darthalia's last battle is at {area:290}, the dwarven keep south-east of {area:271}: every dwarf there is elite (28-32), {npc:2304} too. Great XP if you have a group for it."] = "达萨利亚的最后一战在 {area:290}，即 {area:271} 东南侧的矮人要塞：那里所有矮人都是精英（28-32 级），{npc:2304} 也是。有队伍的话，经验很丰厚。",
 
-	-- Step 43: Humbert's Sword with a group
+	-- Step 50: Humbert's Sword with a group
 	-- {quest:547} Humbert's Sword
 	["{quest:547} with a group"] = "组队完成 {quest:547}",
 	-- {npc:2419} Deathguard Humbert · {area:290} Dun Garok
 	["{npc:2419}'s sword drops from the same {area:290} dwarves (about one in twelve)."] = "{npc:2419} 的剑也由 {area:290} 的这些矮人掉落（约十二分之一）。",
 
-	-- Step 44: Dun Garok
+	-- Step 51: Dun Garok
 	-- {area:290} Dun Garok
 	["Clear {area:290} from the gate in; the dwarves run for help at 30% health."] = "从大门开始向内清理 {area:290}；矮人会在生命值降到 30% 时逃跑求援。",
 
-	-- Step 45: Tarren Mill
+	-- Step 52: Tarren Mill
 	-- {npc:2425} Varimathras · {zone:1458} Undercity
 	["for {npc:2425} in the {zone:1458}, at the end of this guide"] = "交给 {zone:1458} 的 {npc:2425}，在本篇指南结尾完成",
 
-	-- Step 47: Fly to Undercity
+	-- Step 54: Fly to Undercity
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "飞往{area:1497}",
 	-- {area:272} Tarren Mill
 	["{area:272} flight master"] = "{area:272}的飞行管理员",
 
-	-- Step 48: Master Apothecary Faranell
+	-- Step 55: Master Apothecary Faranell
 	-- {npc:2055} Master Apothecary Faranell · {object:36126} Royal Quarter
 	["{npc:2055} stands in the Apothecarium, in the {object:36126}."] = "{npc:2055}站在{object:36126}的炼金房里。",
 	-- {quest:513} Elixir of Agony · {item:3388} Lesser Troll's Blood Elixir · {skill:171} Alchemy · {area:287} Hillsbrad
 	["Faranell's next {quest:513} needs a {item:3388} ({skill:171}) and the {area:287} coast: leave it."] = "法拉尼尔的下一个任务{quest:513}需要一瓶{item:3388}（{skill:171}），还要去{area:287}海岸：先不要做。",
 
-	-- Step 49: Varimathras
+	-- Step 56: Varimathras
 	-- {npc:2425} Varimathras · {object:36126} Royal Quarter
 	["{npc:2425} stands beside Sylvanas in the {object:36126}."] = "{npc:2425} 站在 {object:36126}，就在希尔瓦娜斯旁边。",
 	-- {npc:2425} Varimathras
 	["{npc:2425}: Darthalia's commendation"] = "{npc:2425}：达萨利亚的表彰",
 
-	-- Step 50: Calder Gray
+	-- Step 57: Calder Gray
 	-- {npc:270038} Calder Gray · {quest:97985} Thundering Hearts · {area:484} Freewind Post · {area:439} Shimmering Flats
 	["{npc:270038} stands in the Apothecarium. His {quest:97985} is for Stormheart, a level 30 elite who walks the canyon east of {area:484}, on the next guide's way to the {area:439}."] = "{npc:270038}站在炼金房里。他的{quest:97985}的目标是风暴之心，一个30级精英，在{area:484}东边的峡谷里走动，就在下一份指南前往{area:439}的路上。",
 	-- {npc:270038} Calder Gray · {zone:1458} Undercity
 	["{npc:270038}: back to him on the next {zone:1458} stop, at about 38"] = "{npc:270038}：下次到{zone:1458}时（约38级）再回来找他",
 
-	-- Step 51: Undercity trainers
+	-- Step 58: Undercity trainers
 	-- {zone:1458} Undercity
 	["{zone:1458} trainers"] = "{zone:1458}的训练师",
 	-- {zone:1458} Undercity · {object:36070} War Quarter · {object:36073} Rogues' Quarter · {object:36082} Magic Quarter · {npc:260093} Garen Largo
@@ -301,7 +325,9 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back into the yeti caves west of {area:272} with the {item:3710}. The path splits just inside: the {object:1768} burns on the upper level to the right, the {object:1769} on the lower level to the left, past more yetis."] = "带上 {item:3710}，回到 {area:272} 西侧的雪人洞穴。刚进洞就有岔路：{object:1768} 在右侧上层，{object:1769} 在左侧下层，需穿过更多雪人。",
 	-- ["Back north to {area:321}."] = "向北返回 {area:321}。",
+	-- ["Back to the fields: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping."] = "回到农田：农民在农舍南边干活。小心：逃跑的农民如果跑到镇公所，可能会带回更多敌人；用减速或定身可以阻止他们逃跑。",
 	-- ["Back to {area:272}"] = "返回{area:272}",
+	-- ["Back to {area:272}."] = "返回{area:272}。",
 	-- ["Below ground"] = "在地下",
 	-- ["Boulderfist camp"] = "石拳营地",
 	-- ["Daggerspine naga"] = "刺脊纳迦",
@@ -333,6 +359,7 @@ return {
 	-- ["South from {area:272} along the river: Snapjaws (29) sun themselves on its banks all the way down to the hills above {area:271}. Some of them carry {item:3712}."] = "从{area:272}沿河向南：钳嘴龟（29级）一路在河岸上晒太阳，直到{area:271}上方的山丘。其中一些身上有{item:3712}。",
 	-- ["South of Hammerfall, the Witherbark trolls hold the village in the hills. Axe Throwers guard the outer huts; the Witch Doctors and Headhunters hold the heart of the village. Careful: All three troll types flee for help at 15% health, which can pull more trolls from the nearby camps."] = "落锤镇南边，枯木巨魔占据山中的村庄。枯木掷斧者守在外围小屋，枯木巫医和枯木猎头者守在村庄深处。小心：这三种巨魔都会在生命值降到15%时逃跑求援，可能引来附近营地的更多巨魔。",
 	-- ["South-east of Hammerfall, the Witherbark trolls hold the village in the hills. Axe Throwers guard the outer huts; the Witch Doctors and Headhunters hold the heart of the village.\nCareful: All three troll types flee for help at 15% health, which can pull more trolls from the nearby camps."] = "落锤镇东南侧，枯木巨魔占据山中的村庄。枯木掷斧者守在外围小屋，枯木巫医和枯木猎头者守在村庄深处。\n小心：这三种巨魔都会在生命值降到 15% 时逃跑求援，可能引来附近营地的更多巨魔。",
+	-- ["South-east of Tarren Mill. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks."] = "在塔伦米尔东南。德鲁尔和{npc:2238}被锁在要塞庭院的建筑里，每把锁都需要钥匙：{npc:2427}带着德鲁尔的{item:3467}，{npc:2428}带着{npc:2238}的{item:3499}，都在要塞里。先杀他们，再打开两把锁。",
 	-- ["South-east of Tarren Mill. Drull and {npc:2238} are chained in the keep's courtyard buildings: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks."] = "在塔伦米尔东南方。德鲁尔和{npc:2238}被锁在城堡庭院的建筑里：{npc:2427}携带{item:3467}，{npc:2428}携带{item:3499}，两人都在城堡里。杀死他们，然后打开两把锁。",
 	-- ["South-west, the Cave and Ferocious Yetis (30-31) fill the {area:277} in the hills west of {area:272}; about one in sixteen carries the rod."] = "向西南走，洞穴雪人和凶恶的雪人（30-31 级）遍布 {area:272} 西侧山中的 {area:277}；约每十六只中有一只携带魔棒。",
 	-- ["South-west, the Cave and Ferocious Yetis (30-32) fill the {area:277} in the hills west of {area:272}; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north carry it too, but at 29-30 they hit hard and come in pairs."] = "向西南走，洞穴雪人和凶恶的雪人（30-32 级）遍布 {area:272} 西侧山中的 {area:277}；约每十六只中有一只携带魔棒。待在这片洞穴里：更北边那个洞穴的山岭雪人和巨型雪人（32-34 级）也带着魔棒，但 29-30 级时它们打人很痛，而且成对出现。",
@@ -350,12 +377,15 @@ return {
 	-- ["The third flame burns in the smaller cave up in the hills north of the caverns.\nCareful: Giant and Mountain Yetis (32-34) stand around the flame, often in pairs, and Frostmaw, a rare yeti (37), roams nearby. At 30-31 they are over your level: pull the yetis one at a time from the cave mouth before you use the Rod, and watch for Frostmaw before you go in."] = "第三团火焰在洞穴群北边山上的小洞穴里燃烧。\n小心：巨型雪人和山岭雪人（32-34级）站在火焰周围，常常成对出现，稀有雪人霜喉雪人（37级）在附近游荡。30-31级时它们比你等级高：使用魔棒前，先从洞口一次拉一只雪人，进去前留意霜喉雪人。",
 	-- ["The {area:279} crater"] = "{area:279} 巨坑",
 	-- ["The {area:279} crater's eastern rim"] = "{area:279} 巨坑的东侧边缘",
+	-- ["The {quest:567} poster hangs by the inn; {npc:2216} stands inside it. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it."] = "{quest:567}的告示贴在旅店旁；{npc:2216}在旅店里。旅店旁的厨师{npc:2393}要海龟肉，并出售所需的香料。",
 	-- ["Torn Fin beach"] = "碎鳍海滩",
 	-- ["Torn Fin murlocs"] = "碎鳍鱼人",
 	-- ["West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it."] = "向西穿过丘陵前往{area:287}镇：铁匠铺就在镇中央。{npc:2404}和他的学徒在熔炉旁工作；{object:1736}堆在旁边。",
 	-- ["West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks by the smithy; {npc:2451} works the field south-east of the town."] = "向西穿过丘陵前往{area:287}镇：铁匠铺就在镇中央。{npc:2404}和他的学徒在熔炉旁工作；{object:1736}堆在旁边。{npc:2449}在铁匠铺附近走动；{npc:2451}在镇子东南边的田里干活。",
+	-- ["West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "向西越过山丘，前往{area:287}镇东边的农场。{npc:232}在北边农舍旁的田里干活，{npc:2403}在更东南边的那片田里；雇农和农夫到处都是。\n小心：肯瑞托卫兵（55级）在{area:287}的田地和道路上巡逻，会攻击部落：留意它们，别挡它们的路。",
 	-- ["With a {item:3388} in your bags, {npc:2055} offers {quest:513} in the Apothecarium; {npc:2216} takes the elixir in {area:272}."] = "背包里有{item:3388}时，{npc:2055}会在炼金房提供{quest:513}；{npc:2216}在{area:272}接收药剂。",
 	-- ["You missed Darthalia's first errands, from the 22-25 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide."] = "你错过了22-25级{area:287}指南中达萨利亚最早的几个差事：现在先做这些。它们比你低几级，很快就能完成，还会开启本指南中{quest:527}的后续任务。",
+	-- ["You missed Darthalia's first errands, from the 23-25 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide."] = "如果你没做23–25级{area:287}指南里达萨利亚最初的几项任务，就先补做。这些任务比你低几级，很快就能做完。完成后可开启本指南中的{quest:527}后续任务。",
 	-- ["grind on {npc:2248}"] = "击杀 {npc:2248} 刷经验",
 	-- ["grind on {npc:2375}"] = "击杀{npc:2375}刷经验",
 	-- ["grind on {npc:2562}"] = "击杀 {npc:2562} 刷经验",
@@ -370,6 +400,7 @@ return {
 	-- ["{npc:12920}, at the south gate"] = "{npc:12920}，在南门处",
 	-- ["{npc:2229} now offers {npc:2316} (level 36), Bel'varil Bracers of Binding and Voidglare Dalaran Patrols: leave them for the 38-39 visit, which takes them on its first {area:272} stop."] = "{npc:2229} 现在会提供 {npc:2316}（36 级）、“Bel'varil Bracers of Binding”和“Voidglare Dalaran Patrols”：留到 38-39 级再来时完成，那一趟会在第一次到 {area:272} 时接取它们。",
 	-- ["{npc:2229} wants his two scouts freed from {area:275} before he trusts you with Infiltration."] = "{npc:2229}要你先把他的两名斥候从{area:275}救出来，然后才会把“秘密潜入”交给你。",
+	-- ["{npc:2229} wants his two scouts freed from {area:275}."] = "{npc:2229}要你把他的两名斥候从{area:275}救出来。",
 	-- ["{npc:2410}'s quests on the next {area:272} stop and Alliance Relations in {zone:1454}, the next guide's first stop, are offered from level 30. Short of 30? The Torn Fin Muckdwellers and Coastrunners (28-30) crowd the coast south of the {area:288}, a short walk: kill them until level 30. Their Oracles (30-31) cast from the shore further east. Or, with a group, run the Excavation Site dungeon (in the {zone:1437}) instead."] = "下次到{area:272}时{npc:2410}的任务，以及下一篇指南第一站{zone:1454}的“联盟关系”，都要30级才能接。不到30级？碎鳍泥浆鱼人和滩行鱼人（28-30级）挤满了{area:288}南边的海岸，走几步就到：杀到30级为止。它们的先知（30-31级）在更东边的岸上施法。或者组队去打发掘场地下城（在{zone:1437}）。",
 	-- ["{npc:2410}, inside"] = "{npc:2410}：在屋内",
 	-- ["{npc:2410}, inside: offered from level 30"] = "{npc:2410}，在屋内：30 级起可接",

@@ -585,6 +585,11 @@ local function questChain(questId, player, avoid)
 end
 
 function Lookup.AcceptPre(goal, q)
+	-- What to know about taking it (the Codex's howAccept, our public words: Rabine Saturna offers A Reliquary
+	-- of Purity only after a visit inside Dire Maul, #4898): on the accept, not the step's note, which goes
+	-- with the objectives and may be a later step.
+	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and q.howAccept or nil
+	if how then goal.note = goal.note and (how .. " " .. goal.note) or how end
 	local all, any = q and q.pre or nil, q and q.preAny or nil
 	local titles
 	local function title(id)
@@ -1555,6 +1560,9 @@ builders.spawn = function(ctx, row)
 	local e = ctx.entity
 	if ctx.kind == "rare" or (e and e.rare) then
 		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e), optional = true }, row)
+	elseif ctx.kind == "npc" and e and Lookup.HostileNpc(e, ctx.player) then
+		-- A manual kill keeps the farm open after reaching the spawn.
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e) }, row)
 	elseif ctx.kind == "object" or ctx.kind == "treasure" then
 		goals[2] = at({ t = "interact", object = e.id, objName = e.name, optional = true }, row)
 	end

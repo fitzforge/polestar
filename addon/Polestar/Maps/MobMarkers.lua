@@ -288,7 +288,7 @@ local stepSet = {}
 local function currentView()
 	local E = ns.Engine
 	local i = E and E.GetStepView and E.GetStepIndex()
-	return i and E.GetStepView(i, true) -- shared: stepQuests and stepUses read one view
+	return i and E.GetStepView(i, true, true) -- shared: stepQuests and stepUses read one view
 end
 local function stepQuests()
 	local view = currentView()
@@ -1057,7 +1057,7 @@ ns.OnLogin(function()
 	apply()
 end)
 ns.RegisterEvent("QUEST_TURNED_IN", function(_, qid) pruneHidden(qid) end)
-ns.RegisterEvent("QUEST_LOG_UPDATE", queue)
+ns.On("QUEST_LOG_REFRESH", queue)
 -- The Codex loaded (by the guide's engine, Lookup or /polestar spawns): the marks build.
 ns.On("CODEX_LOADED", function() if on() then rebuild(true) end end)
 -- The quest database loaded: it ties the step's collects to the quests that use them (stepUses).

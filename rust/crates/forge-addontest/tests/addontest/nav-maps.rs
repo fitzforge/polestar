@@ -147,7 +147,7 @@ fn the_language_folders_name_only_areas_the_walking_maps_carry() {
 		let block = &block[..block.find("\n\t},").unwrap()];
 		ids.extend(block.lines().filter_map(|l| area.captures(l)).map(|c| c[1].parse::<i64>().unwrap()));
 	}
-	for l in forge_guide::locales::LOCALE_CODES {
+	for l in forge_guide::locales::CLIENT_LOCALE_CODES {
 		let text = read(&addons_dir().join(forge_guide::toc::language_addon(l)).join("Subzones.lua"));
 		let named: Vec<i64> = text.lines().filter_map(|line| line.split_once('\t')).map(|(id, _)| id.parse().unwrap()).collect();
 		assert!(named.len() > 500, "{l}: {} rows named", named.len());

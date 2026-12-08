@@ -376,7 +376,12 @@ step Bloodvenom Post
 step Felpaw Village
   tip Back at Felpaw Village, the Deadwood furbolgs (53-54) are close to the tunnel and every kill raises your Timbermaw reputation.
   level 54 grind 7157 -- grind on Deadwood Avengers at Felpaw Village, Felwood
-  turnin 8470 optional                -- Kernda, at the tunnel mouth
+
+step Timbermaw Hold
+  when onquest 8470
+  when rep "Timbermaw Hold" Neutral
+  tip Step into the cave: Kernda stands just inside. She speaks to you only from Neutral with the Timbermaw.
+  turnin 8470                         -- Kernda, at the tunnel mouth
 
 # Re-seeded for flow in 0.3.5: Speak to Salfa is handed in where the tunnel
 # comes out, instead of on a later ride back west from Everlook.

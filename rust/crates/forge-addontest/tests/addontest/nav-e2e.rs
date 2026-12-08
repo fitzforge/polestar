@@ -5345,6 +5345,87 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
 }
 
+/// #5358 (Akuma), #5152, #4996, Azshara: at Sanath Lim-yo's camp, 345 yd under Archmage Xylem's plateau, the route
+/// first took Sanath's teleport, then dropped it for a walk straight up the cliffs once the walk from the teleport's
+/// landing was measured along its path (456 yd), and kept that walk though the arrow's search found none: the router's
+/// strict searches say "no safe walking route", which never reached the planner. Now it does, the straight line weighs
+/// three times its cost against the landing's measured walk, and the route stays the teleport. From Valormok, farther
+/// off, the route walks to Sanath for it, never up to Nyrill on the plateau and down and up again.
+#[test]
+fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_teleport_5358() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Orc", "Orc"
+		w.setLevel(55)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		local function trip(x, y, z)
+			place(1447, x, y, z)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.SetTarget(1447, 29.27, 40.26, "Archmage Xylem", nil, nil, 304.8)
+			local seen = {}
+			for _ = 1, 200 do
+				N.Sample(); stub.advance(0.05)
+				local legs, ci = N.GetRoute()
+				local t = {}
+				for i = ci or 1, #(legs or {}) do t[#t + 1] = legs[i].kind .. "|" .. (legs[i].to and legs[i].to.name or "") end
+				local s = table.concat(t, ",")
+				if s ~= seen[#seen] then seen[#seen + 1] = s end
+			end
+			return seen
+		end
+		emit({ camp = trip(3650.4, -4705, 120), valormok = trip(3661.5, -4390.1, 106) })"#,
+		true,
+	);
+	let last = |k: &str| out[k].as_array().and_then(|a| a.last()).and_then(|s| s.as_str()).unwrap_or("").to_string();
+	assert!(last("camp").contains("portal|Azshara Tower"), "from the camp, Sanath's teleport: {out}");
+	assert!(last("valormok").contains("portal|Azshara Tower"), "from Valormok, Sanath's teleport: {out}");
+	assert!(!last("valormok").contains("Nyrill"), "never up to Nyrill and down again: {out}");
+}
+
+// #4752 (Rek, Krol'dok Stronghold's pick-up guide): from the mine's mouth players use (27.60,36.84 in the
+// Riverglades), the Ogre Miners' goal was their Codex place, the middle of their spawns (26.6,34.3) with no height:
+// it lies in the rock between the mine's tunnels, where the grid has only the hill's floors (244 to 250), so the
+// walk went over the hill. The place now stands on the nearest miner (26.97,34.68, at 181.6 on the mine's floor)
+// and is walked to in through the mouth.
+#[test]
+fn krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Scourge"
+		w.setLevel(44)
+		place(2548, -7657.8, -3230.3, 180)
+		stub.advance(1)
+		local function walk(x, y, z)
+			N.ClearTarget()
+			local before = #finds
+			N.SetTarget(2548, x, y, "Ogre Miner", nil, "npc", z)
+			for _ = 1, 400 do aim(); stub.advance(0.05); if #finds > before and finds[#finds].done then break end end
+			local rec = finds[#finds]
+			local pts = rec and rec.points
+			local yards, top = 0, 0
+			for i = 2, #(pts or {}) do yards = yards + dist(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y) end
+			for _, p in ipairs(pts or {}) do if p.z and p.z > top then top = p.z end end
+			return { yards = math.floor(yards + 0.5), top = top, n = pts and #pts or 0 }
+		end
+		emit({ miner = walk(26.97, 34.68, 181.6), middle = walk(26.6, 34.3, nil) })"#,
+		true,
+	);
+	let miner = &out["miner"];
+	assert!(f(&miner["n"]) >= 2.0, "a walk: {out}");
+	assert!(f(&miner["top"]) < 200.0, "in through the mouth, never over the hill (240 to 250): {out}");
+	assert!(f(&miner["yards"]) <= 150.0, "about 120 yd: {out}");
+	assert!(f(&out["middle"]["top"]) > 200.0, "to the middle of the spawns, the walk goes over the hill: {out}");
+}
+
 // ---- floor while walking (#4953): tools/lib/nav/eval/pathing.json's `walk` routes ----
 
 /// One walk route of tools/lib/nav/eval/pathing.json walked by a player with no height from the game, as on Forever.

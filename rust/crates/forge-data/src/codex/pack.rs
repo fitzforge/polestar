@@ -237,6 +237,13 @@ fn coord(v: &V) -> String {
 	num_str(math_round(v.num() * 10.0))
 }
 
+/// A spawn point's coordinate, in tenths like `coord` but kept to hundredths ("269.7", decoded as 26.97): a place
+/// moved onto a spawn (heights.rs, #4752) stands on its floor only at the spawn's own point, and a tenth of a
+/// percent is up to 5 yd; places from the clusters have one decimal and pack as before.
+fn spawn_coord(v: &V) -> String {
+	num_str(math_round(v.num() * 100.0) / 10.0)
+}
+
 fn from_letters(from: &V) -> Result<String, String> {
 	let mut out = String::new();
 	for f in from.items() {
@@ -306,9 +313,9 @@ fn encode_item(rec: &V) -> Result<String, String> {
 	Ok(parts.join(";"))
 }
 
-/// A record's spawns as "map,f,x,y,x,y" groups (one per map and frame, in first-seen order), then its heights
-/// field: `z` and one height per point in the groups' order ("" for a point without one), only when some point
-/// has one (#1024; Lookup/Codex.lua decodeSpawns).
+/// A record's spawns as "map,f,x,y,x,y" groups (one per map and frame, in first-seen order; `spawn_coord`), then
+/// its heights field: `z` and one height per point in the groups' order ("" for a point without one), only when
+/// some point has one (#1024; Lookup/Codex.lua decodeSpawns).
 fn encode_spawns(spawns: &V) -> Result<Vec<String>, String> {
 	let mut groups: Vec<(String, Vec<String>, Vec<String>)> = Vec::new();
 	let mut any_z = false;
@@ -323,8 +330,8 @@ fn encode_spawns(spawns: &V) -> Result<Vec<String>, String> {
 				groups.len() - 1
 			}
 		};
-		groups[i].1.push(coord(&s.get("x")));
-		groups[i].1.push(coord(&s.get("y")));
+		groups[i].1.push(spawn_coord(&s.get("x")));
+		groups[i].1.push(spawn_coord(&s.get("y")));
 		let z = num(&s.get("z"))?;
 		any_z |= !z.is_empty();
 		groups[i].2.push(z);
@@ -358,9 +365,17 @@ fn encode_npc(rec: &V) -> Result<String, String> {
 	if rec.get("subName").truthy() {
 		parts.push(format!("t{}", esc(&rec.get("subName"))));
 	}
-	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>, last.
+	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>.
 	if rec.get("vendorAfter").num() > 0.0 {
 		parts.push(format!("v{}", num(&rec.get("vendorAfter"))?));
+	}
+	// How many spawn points it has (#5242): c<count>, after v.
+	if rec.get("spawnCount").num() > 0.0 {
+		parts.push(format!("c{}", num(&rec.get("spawnCount"))?));
+	}
+	// The wing of its instance it is in (Dire Maul's east, west or north, #5460): w<wing>, last.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }
@@ -376,6 +391,10 @@ fn encode_object(rec: &V) -> Result<String, String> {
 	// number, so a reader before it reads no point from it.
 	if rec.get("instance").truthy() {
 		parts.push(format!("i{}", esc(&rec.get("instance"))));
+	}
+	// The wing of that instance it is in (Dire Maul's, #5460): w<wing>, after it.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }
@@ -486,6 +505,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	// reader skips it (no objective kind is h).
 	if rec.get("how").truthy() {
 		parts.push(format!("h{}", esc(&rec.get("how"))));
+	}
+	// The facts about taking it, shown on its accept (merge.rs `public_how_accept`, #4898): q<text>. An older reader
+	// skips it (no objective kind or quest field is q; d is `direct` below, b `byLetter`).
+	if rec.get("howAccept").truthy() {
+		parts.push(format!("q{}", esc(&rec.get("howAccept"))));
 	}
 	// Handed in at one talk, never in the log (#2686: Bloodpetal Sprouts): `d`. An older reader skips it (no objective
 	// kind is d).
@@ -1086,6 +1110,12 @@ mod tests {
 		// The City of Dalaran (#706): the Horde's tunnel, then the Alliance's pipe in Cantrips & Crows.
 		assert_eq!(line(r#"{ "map": 1416, "x": 8.5, "y": 59.2, "f": null, "A": { "map": 1416, "x": 14.7, "y": 63 } }"#), "1416,85,592,,,1416,147,630");
 		assert_eq!(line(r#"{ "map": 1416, "x": 8.5, "y": 59.2, "z": 0, "A": { "map": 1416, "x": 14.7, "y": 63 } }"#), "1416,85,592,,,1416,147,630,0");
+	}
+
+	#[test]
+	fn a_spawn_point_moved_onto_a_spawn_keeps_its_hundredths_and_a_cluster_s_packs_as_before_4752() {
+		let spawns = forge_guide::js::parse_json(r#"[{ "map": 2548, "x": 26.97, "y": 34.68, "f": null, "z": 181.6 }, { "map": 2548, "x": 26.6, "y": 34.3, "f": null }]"#).unwrap();
+		assert_eq!(encode_spawns(&spawns).unwrap(), vec!["2548,,269.7,346.8,266,343".to_string(), "z181.6,".to_string()]);
 	}
 
 	#[test]

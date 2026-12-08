@@ -217,9 +217,9 @@ return {
 	-- Step 52: Riding at 40
 	["Riding at 40"] = "40级学骑术",
 	-- {quest:97203} Learning to Ride · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {zone:1454} Orgrimmar
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {zone:1454} zeppelin."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {zone:1454} zeppelin."] = "骑术需要40级，学习费用100金币，第一只坐骑免费：训练时接训练师的任务{quest:97203}，然后到训练师旁边的马厩接坐骑任务。每个种族都要找本族的训练师学习：你的训练师是{area:159}的{npc:4773}，从飞艇塔往北骑一小段就到。她旁边是{npc:4731}的骸骨战马（其他颜色每匹20金币）。学完后骑回飞艇塔，乘坐前往{zone:1454}的飞艇。",
 	-- {quest:97203} Learning to Ride
-	["{quest:97203}: take it as you train"] = "",
+	["{quest:97203}: take it as you train"] = "{quest:97203}：训练时接取",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}，骑术训练师",
 	-- {npc:4731} Zachariah Post · {npc:4773} Velma Warnam · {area:159} Brill
@@ -227,15 +227,15 @@ return {
 
 	-- Step 53: Learning to Ride to Zachariah Post
 	-- {quest:97203} Learning to Ride · {npc:4731} Zachariah Post
-	["{quest:97203} to {npc:4731}"] = "",
+	["{quest:97203} to {npc:4731}"] = "把{quest:97203}交给{npc:4731}",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride
-	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "",
+	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "训练完成后，把{quest:97203}交给{npc:4731}，他会通过下一个任务免费送你第一匹骸骨战马。",
 
 	-- Step 54: Your free skeletal horse
-	["Your free skeletal horse"] = "",
+	["Your free skeletal horse"] = "你的免费骸骨战马",
 	-- {npc:4731} Zachariah Post · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your skeletal horse"] = "",
+	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4731}的{quest:96997}：和展示的每匹骸骨战马对话，然后回到{npc:4731}处，选一匹喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
+	["pick your skeletal horse"] = "挑选你的骸骨战马",
 
 	-- Step 55: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
@@ -251,9 +251,9 @@ return {
 
 	-- Step 58: Riding at 40
 	-- {quest:97194} Learning to Ride · {npc:4752} Kildar · {object:172958} Valley of Honor · {npc:3362} Ogunaro Wolfrunner · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a free Galestrider through his quests: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a free Galestrider through his quests: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "骑术需要40级，学习费用100金币，第一只坐骑免费：训练时接训练师的任务{quest:97194}，然后到训练师旁边的马厩接坐骑任务。兽人在{object:172958}的{npc:3362}狼舍旁找{npc:4752}学习。天裔族在微风岛{area:16638}的{area:17684}找{npc:265756}学习，完成他的任务可免费获得一匹疾风行者。前往该岛的天空船从{zone:1456}北边{area:17045}南侧的悬崖出发，大约每五分钟一班。本种族的其他坐骑每只20金币：收藏品-坐骑-40级中每种都有指南。",
 	-- {quest:97194} Learning to Ride
-	["{quest:97194}: take it as you train"] = "",
+	["{quest:97194}: take it as you train"] = "{quest:97194}：训练时接取",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}，骑术训练师",
 	-- {npc:3362} Ogunaro Wolfrunner · {npc:4752} Kildar
@@ -263,38 +263,37 @@ return {
 
 	-- Step 59: Learning to Ride to Ogunaro Wolfrunner
 	-- {quest:97194} Learning to Ride · {npc:3362} Ogunaro Wolfrunner
-	["{quest:97194} to {npc:3362}"] = "",
+	["{quest:97194} to {npc:3362}"] = "把{quest:97194}交给{npc:3362}",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride
-	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "",
+	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "训练完成后，把{quest:97194}交给{npc:3362}，他会通过下一个任务免费送你第一只狼。",
 
 	-- Step 60: Your free wolf
-	["Your free wolf"] = "",
+	["Your free wolf"] = "你的免费狼",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:96994} Your First Riding Wolf
-	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your wolf"] = "",
+	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3362}的{quest:96994}：和展示的每只狼对话，然后回到{npc:3362}处，选一只喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
+	["pick your wolf"] = "挑选你的狼",
 
 	-- Step 62: Riding at 40
 	-- {quest:97200} Learning to Ride · {npc:7953} Xar'Ti · {area:367} Sen'jin Village · {zone:1454} Orgrimmar · {zone:1411} Durotar · {npc:7952} Zjolnir
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:7953} in {area:367}, a short ride south of {zone:1454} down the {zone:1411} road, with {npc:7952}'s raptors (more colours 20 gold each) beside him. Ride back to {zone:1454}'s flight master afterwards."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:7953} in {area:367}, a short ride south of {zone:1454} down the {zone:1411} road, with {npc:7952}'s raptors (more colours 20 gold each) beside him. Ride back to {zone:1454}'s flight master afterwards."] = "骑术需要40级，学习费用100金币，第一只坐骑免费：训练时接训练师的任务{quest:97200}，然后到训练师旁边的马厩接坐骑任务。每个种族都要找本族的训练师学习：你的训练师是{area:367}的{npc:7953}，从{zone:1454}沿{zone:1411}的道路往南骑一小段就到。他旁边是{npc:7952}的迅猛龙（其他颜色每只20金币）。学完后骑回{zone:1454}的飞行管理员处。",
 	-- {quest:97200} Learning to Ride
-	["{quest:97200}: take it as you train"] = "",
+	["{quest:97200}: take it as you train"] = "{quest:97200}：训练时接取",
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}，骑术训练师",
 	-- {npc:7952} Zjolnir · {npc:7953} Xar'Ti · {area:367} Sen'jin Village
-	-- was: ["Raptors: Zjolnir, beside {npc:7953} in {area:367}."] = "迅猛龙：祖尼尔，在{area:367}的{npc:7953}旁边。"
-	["Raptors: {npc:7952}, beside {npc:7953} in {area:367}."] = "",
+	["Raptors: {npc:7952}, beside {npc:7953} in {area:367}."] = "迅猛龙：{npc:7952}，在{area:367}的{npc:7953}旁边。",
 
 	-- Step 63: Learning to Ride to Zjolnir
 	-- {quest:97200} Learning to Ride · {npc:7952} Zjolnir
-	["{quest:97200} to {npc:7952}"] = "",
+	["{quest:97200} to {npc:7952}"] = "把{quest:97200}交给{npc:7952}",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride
-	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "",
+	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "训练完成后，把{quest:97200}交给{npc:7952}，他会通过下一个任务免费送你第一只迅猛龙。",
 
 	-- Step 64: Your free raptor
-	["Your free raptor"] = "",
+	["Your free raptor"] = "你的免费迅猛龙",
 	-- {npc:7952} Zjolnir · {quest:96989} Your First Riding Raptor
-	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your raptor"] = "",
+	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7952}的{quest:96989}：和展示的每只迅猛龙对话，然后回到{npc:7952}处，选一只喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
+	["pick your raptor"] = "挑选你的迅猛龙",
 
 	-- Step 65: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -308,9 +307,9 @@ return {
 
 	-- Step 69: Riding at 40
 	-- {quest:97204} Learning to Ride · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village · {npc:3685} Harb Clawhoof · {zone:1456} Thunder Bluff
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (more colours 20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (more colours 20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "骑术需要40级，学习费用100金币，第一只坐骑免费：训练时接训练师的任务{quest:97204}，然后到训练师旁边的马厩接坐骑任务。每个种族都要找本族的训练师学习：你的训练师是{area:222}的{npc:3690}，他旁边是{npc:3685}的科多兽（其他颜色每只20金币）。学完后骑回{zone:1456}的飞行管理员处。",
 	-- {quest:97204} Learning to Ride
-	["{quest:97204}: take it as you train"] = "",
+	["{quest:97204}: take it as you train"] = "{quest:97204}：训练时接取",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}，骑术训练师",
 	-- {npc:3685} Harb Clawhoof · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village
@@ -318,15 +317,15 @@ return {
 
 	-- Step 70: Learning to Ride to Harb Clawhoof
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
-	["{quest:97204} to {npc:3685}"] = "",
+	["{quest:97204} to {npc:3685}"] = "把{quest:97204}交给{npc:3685}",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "",
+	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "训练完成后，把{quest:97204}交给{npc:3685}，他会通过下一个任务免费送你第一只科多兽。",
 
 	-- Step 71: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "你的免费科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo
-	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3685}的{quest:96982}：和展示的每只科多兽对话，然后回到{npc:3685}处，选一只喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
+	["pick your kodo"] = "挑选你的科多兽",
 
 	-- Step 72: Fly to Freewind Post
 	-- {area:484} Freewind Post
@@ -496,12 +495,11 @@ return {
 
 	-- Step 111: OOX-22/FE Distress Beacon
 	-- {zone:1444} Feralas
-	["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest."] = "",
+	["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest."] = "仅当你有求救信标时：{zone:1444}的任何野兽、豺狼人或食人魔都可能掉落它，大约每杀一百只掉一个；使用它开始任务。",
 
 	-- Step 112: Homing Robot OOX-22/FE
 	-- {area:1105} Feral Scar Vale · {area:1108} Forgotten Coast · {area:35} Booty Bay
-	-- was: ["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest. The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "仅当你有定位器时：{zone:1444}的任何野兽、豺狼人或食人魔都可能掉落它，大约每杀一百只掉一个；使用它开始任务。机器人在{area:1105}北侧的一个小山洞里，就在废墟西北不远。护送它到{area:1108}的码头；途中会有雪人和猩猩伏击你。它的奖励在{area:35}，留到之后再去领取。\n小心：护送过程中会出现三次伏击，机器人每次都会提前警告你。第一次是3只雪人，就在机器人离开山洞、爬向道路之后。第二次是3只猩猩，在沿悬崖延伸的小路上。第三次是大约4个豺狼人，其中一个是施法者，在路线转向码头的地方。"
-	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "",
+	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "机器人在{area:1105}北侧的一个小山洞里，就在废墟西北不远。护送它到{area:1108}的码头；途中会有雪人和猩猩伏击你。它的奖励在{area:35}，留到之后再去领取。\n小心：护送过程中会出现三次伏击，机器人每次都会提前警告你。第一次是3只雪人，就在机器人离开山洞、爬向道路之后。第二次是3只猩猩，在沿悬崖延伸的小路上。第三次是大约4个豺狼人，其中一个是施法者，在路线转向码头的地方。",
 
 	-- Step 113: Camp Mojache
 	-- {zone:1444} Feralas

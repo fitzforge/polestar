@@ -41,15 +41,6 @@ out.dimClosed = { f:IsShown(), f.Dim:IsShown() }
 QS.ShowPanel("atlas")
 f.Close:Click()
 out.closed = f:IsShown()
--- The guide menu's row: Atlas settings, the same dialog.
-local items = QS.MenuItems(UIParent)
-out.menu = { #items, items[1] and items[1].text or false, items[1] and items[1].icon or false }
-items[1].onClick()
-out.alone = { f:IsShown(), PolestarQuickSettings:IsShown() }
-f:Hide()
-T.SetLayout()
-out.menuOther = #QS.MenuItems(UIParent)
-T.SetLayout("atlas")
 -- An addon's own panel, every row's setting known; a row of no setting is left out.
 QS.RegisterPanel("mine", { label = "Mine", rows = {
 	{ kind = "toggle", key = "nav.arrow", label = "Arrow" },
@@ -80,9 +71,6 @@ test('Atlas settings: only under Atlas, a dialog centred over a dimmed screen, i
 	assert.equal(out.journeyText, 'Under the window, folded', "the dropdown names Atlas's default");
 	assert.equal(out.width, 440);
 	assert.equal(out.closed, false, 'its × closes it');
-	assert.deepEqual(out.menu, [1, 'Atlas settings', 'palette'], 'a guide menu row');
-	assert.deepEqual(out.alone, [true, false], 'from the guide menu: the dialog, Quick settings closed');
-	assert.equal(out.menuOther, 0, 'no row under another layout');
 	assert.deepEqual(out.mine, ['nav.arrow']);
 	assert.equal(out.bad, false);
 });

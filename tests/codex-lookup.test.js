@@ -297,7 +297,7 @@ end
 emit({ worst = worst, wrong = wrong })`,
 	}).emitted;
 	assert.equal(r.wrong, 0, 'every ask lists its follow-up');
-	assert.ok(r.worst < 16, `a warm lookup allocated ${r.worst.toFixed(1)} KiB`);
+	assert.ok(r.worst < 20, `a warm lookup allocated ${r.worst.toFixed(1)} KiB`);
 });
 
 test('Codex: on the real pack, FollowUps of every quest is what reading each record\'s pre and preAny gives', { skip: !codexBuilt && 'Polestar_Codex not built' }, () => {

@@ -316,6 +316,46 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 	}
 });
 
+// A part kept from an earlier section (Cured Light Hides from 30-40 for the Embossed Leather Pants at 70) is made
+// again before the craft that uses it, for a player whose bags no longer hold enough of it: sold, used, its steps
+// skipped, or the guide loaded past that section. Those steps hold only while the bags are short (#4930).
+test('a part kept from an earlier section is made again first when the bags are short of it (#4930)', { skip }, () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const d = loadData();
+	let seen = 0;
+	for (const P of ['Leatherworking', 'Blacksmithing', 'Engineering', 'Tailoring', 'Alchemy']) {
+		const prof = Object.values(d.professions).find((p) => p && p.name === P);
+		const route = loadRoute(P);
+		const recipes = new Map(prof.recipes.map((r) => [r.spell, r]));
+		const makerOf = (item) => prof.recipes.find((r) => r.item === item);
+		const text = routeGuide(P, d).text;
+		const heads = text.split('\n').flatMap((l, i) => (/^section /.test(l) ? [i + 1] : []));
+		const secOf = (line) => heads.filter((h) => h < line).length;
+		const steps = stepsOf(text);
+		const madeIn = new Map(); // part -> section of its unconditional craft
+		for (const s of steps) {
+			const sec = secOf(s.line);
+			const since = steps.filter((x) => x.line < s.line && secOf(x.line) === sec);
+			for (const g of s.goals) {
+				if (g.verb !== 'craft') continue;
+				const r = recipes.get(Number(g.rest.split(' ')[0]));
+				if (!r) continue;
+				if (!s.when.some((w) => /^!has /.test(w))) {
+					for (const rg of r.reagents) {
+						const m = makerOf(rg.item);
+						if (!m || route.materials[rg.item] || !madeIn.has(rg.item) || madeIn.get(rg.item) === sec) continue;
+						const again = since.find((x) => x.goals.some((y) => y.verb === 'craft' && Number(y.rest.split(' ')[0]) === m.spell) && x.when.some((w) => w.startsWith(`!has ${rg.item} x`)));
+						assert.ok(again, `${P}:${s.line} ${s.title}: uses ${rg.item} made in an earlier section, with no step before it making them again when the bags are short`);
+						seen++;
+					}
+					if (r.item) madeIn.set(r.item, sec);
+				}
+			}
+		}
+	}
+	assert.ok(seen > 0, 'the routes keep parts across sections');
+});
+
 test('a trainer visit learns every recipe of the rank the skill already allows: no second trip', { skip }, () => {
 	const d = loadData();
 	for (const name of ROUTED.filter(exists)) {
@@ -388,6 +428,71 @@ test('a route whose counts the data does not bear out fails the build, naming th
 	const wrong = JSON.parse(JSON.stringify(loadRoute('Blacksmithing')));
 	wrong.sections[1].teachers.Alliance.push(3355);
 	assert.throws(() => checkRoute(wrong, prof, d), /Saru Steelfury does not serve the Alliance/);
+});
+
+// #5199: the engine passes a section once the skill is past its end, so vendor goods bought only up front
+// (Leaded Vials and Maple Seeds under Enchanting 150-151 for the Minor Mana Oils of 151-165) were never asked of a
+// player already past that section. The list's goods are still bought up front, and each later group's section buys
+// its own again only while the bags hold fewer (`when !has`). Synthetic data: no data/forever.
+test('vendor goods are bought up front, and again in a later section only for a player without them (#5199)', () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const npc = (name, faction) => ({ name, faction, spawns: { 1453: [[50, 50]] } });
+	const data = {
+		npcs: { 10: npc('Trainer A', 'A'), 11: npc('Trainer H', 'H'), 20: npc('Vendor', 'AH') },
+		items: { 3001: { name: 'Vial', vendors: [20] }, 3002: { name: 'Dust A' }, 3003: { name: 'Dust B' } },
+		quests: {},
+		professions: {
+			333: {
+				name: 'Enchanting',
+				trainers: { Alliance: [10], Horde: [11] },
+				ranks: [{ name: 'Apprentice', trainers: { Alliance: [10], Horde: [11] } }],
+				materials: {},
+				recipes: [
+					{ spell: 1001, name: 'Enchant One', item: 0, reagents: [{ item: 3003, count: 1 }], learnedAt: 1, source: 'trainer', cost: 10 },
+					{ spell: 1002, name: 'Oil Two', item: 2002, reagents: [{ item: 3001, count: 1 }, { item: 3002, count: 1 }], learnedAt: 20, source: 'trainer', cost: 10 },
+					{ spell: 1003, name: 'Oil Three', item: 2003, reagents: [{ item: 3001, count: 1 }, { item: 3003, count: 1 }], learnedAt: 50, source: 'trainer', cost: 10 },
+				],
+			},
+		},
+	};
+	const route = {
+		profession: 'Enchanting',
+		tools: [],
+		materials: { 3001: ['vendor'], 3002: ['auction'], 3003: ['auction'] },
+		sections: [{ rank: 'Apprentice', from: 1, to: 70, level: 1, teachers: { Alliance: [10], Horde: [11] }, route: [
+			{ from: 1, to: 20, recipe: 1001, count: 20, mats: { 3003: 20 } },
+			{ from: 20, to: 50, recipe: 1002, count: 30, mats: { 3001: 30, 3002: 30 } },
+			{ from: 50, to: 70, recipe: 1003, count: 10, mats: { 3001: 10, 3003: 10 } },
+		] }],
+	};
+	const text = routeGuide('Enchanting', data, { route }).text;
+	const sectionOf = (re) => {
+		let sec = null;
+		for (const l of text.split('\n')) {
+			if (l.startsWith('section ')) sec = l.slice(8);
+			else if (re.test(l)) return sec;
+		}
+		return undefined;
+	};
+	// The rank's 40 vials up front; each oil's section again for its own, only without them.
+	const buys = [];
+	let sec = null;
+	let when = null;
+	for (const l of text.split('\n')) {
+		if (l.startsWith('section ')) sec = l.slice(8);
+		if (l.startsWith('step ')) when = null;
+		const w = /^ {2}when (.*)$/.exec(l);
+		if (w) when = w[1];
+		const m = /^ {2}buy 3001 x(\d+) nearest$/.exec(l);
+		if (m) buys.push([sec, Number(m[1]), when]);
+	}
+	assert.deepEqual(buys, [
+		['Enchanting 1-20', 40, null],
+		['Enchanting 20-50', 30, '!has 3001 x30'],
+		['Enchanting 50-70', 10, '!has 3001 x10'],
+	], "the vials up front, then each oil's section only for a player without them");
+	assert.equal(sectionOf(/^ {2}craft 1002 until 50$/), 'Enchanting 20-50');
+	assert.equal(sectionOf(/^ {2}craft 1003 until 70$/), 'Enchanting 50-70');
 });
 
 test('a gathering route that trains a rank before its skill, or goes past the cap, fails the build', { skip }, () => {

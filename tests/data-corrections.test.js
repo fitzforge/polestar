@@ -956,6 +956,12 @@ test('Orphan Matron Nightingale is no everyday vendor (#3032)', () => {
 	assert.deepEqual(corrections.npcs[14450].set.roles, []);
 });
 
+// #5141: While you're here offered "Sell before heading out" beside Nat Pagle, whom the merged data had as a vendor;
+// 60 people's 177 recorded windows with him had no merchant window.
+test('Nat Pagle sells nothing (#5141)', () => {
+	assert.deepEqual(corrections.npcs[12919].set.roles, []);
+});
+
 // #3241: Lookup's step for Powering the Pylons (96018) said "Elite: group advised" at the Mana Sieve's altar. The
 // Codex marks an object's objective when hostile elites stand within 40 yards of it, and an elite with no side counts
 // as hostile: the altar's Pylon Protectors (level 61) have none in the merged data, yet players' recordings show them
@@ -1086,6 +1092,29 @@ test("MgM's report: the corrections leave Nalpak and Verna Furlbrow as the only 
 	if (!fs.existsSync(file)) return t.skip('no data/forever');
 	const quests = JSON.parse(fs.readFileSync(file, 'utf8'));
 	assert.deepEqual([quests[1486].start, quests[151].start], [{ npc: [5767], object: [], item: [] }, { npc: [238], object: [], item: [] }]);
+});
+
+// Mateojr007 (#4593): QuestieDB's Forever store lists each library book's object (the Book in Lost Rigger Cove,
+// 441248, for Legends of the Tidesages) as a second giver, so a guide built from the data said to accept the quest at
+// the book. The book only gives the item (its StartQuestID is 0 in the client); the librarian (Owen Thadd, Garion
+// Wendell), or for the level 60 books Oran Snakewrithe or Jennea Cannon, offers the quest while it is in your bags.
+// Every quest those four NPCs give is checked, so a new book listed the same way fails here too.
+test("Mateojr007's report: library books are given by the librarian or Oran Snakewrithe and Jennea Cannon, never by the book's object (#4593)", (t) => {
+	const rows = (table) => fs.readFileSync(path.join(PUBLIC_DIR, '..', 'data', `${table}.jsonl`), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+	const givers = new Set([211022, 211033, 5497, 7825]); // Owen Thadd, Garion Wendell, Jennea Cannon, Oran Snakewrithe
+	const starts = rows('quest_start');
+	const books = [...new Set(starts.filter((r) => r.kind === 'npc' && givers.has(r.id)).map((r) => r.quest))]
+		.filter((q) => starts.some((r) => r.quest === q && r.kind === 'object'));
+	assert.ok(books.includes(81949), 'Legends of the Tidesages is one of them');
+	for (const q of books) {
+		const npc = starts.filter((r) => r.quest === q && r.kind === 'npc').map((r) => r.id);
+		assert.deepEqual(corrections.quests[q] && corrections.quests[q].set.start, { npc, object: [], item: [] }, `${q} in the corrections`);
+	}
+	const file = path.join(__dirname, '..', 'data', 'forever', 'quests.json');
+	if (!fs.existsSync(file)) return t.skip('no data/forever');
+	const quests = JSON.parse(fs.readFileSync(file, 'utf8'));
+	if (books.every((q) => !quests[q] || quests[q].start.object.length)) return t.skip('data/forever predates the library book corrections: rebuild it');
+	for (const q of books) assert.deepEqual(quests[q].start.object, [], `${q} in the release data`);
 });
 
 // --- Reports fixed in earlier releases that had no test of their own (regression audit after 0.4.0).

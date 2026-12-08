@@ -787,7 +787,7 @@ local UPDATE = { kind = "toggle", key = "update.card", label = L["Tell me when a
 -- load, so a change asks for a /reload (Later keeps the choice for the next one).
 local LANGUAGE = { kind = "dropdown", label = L["Language"], new = "0.4.3",
 	help = L["The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload."],
-	search = "language, languages, english, german, deutsch, french, spanish, russian, korean, chinese, portuguese, translation, translated, locale",
+	search = "language, languages, english, german, deutsch, french, spanish, russian, korean, chinese, portuguese, turkish, türkçe, translation, translated, locale",
 	get = function() return ns.Language and ns.Language.Get() or "game" end,
 	set = function(v)
 		local Lang = ns.Language
@@ -800,8 +800,8 @@ local LANGUAGE = { kind = "dropdown", label = L["Language"], new = "0.4.3",
 	choices = function()
 		local names = {
 			game = L["Follow the game"], enUS = L["English"], deDE = L["German"], esES = L["Spanish (Spain)"], esMX = L["Spanish (Latin America)"],
-			frFR = L["French"], koKR = L["Korean"], ptBR = L["Portuguese (Brazil)"], ruRU = L["Russian"], zhCN = L["Simplified Chinese"],
-			zhTW = L["Traditional Chinese"],
+			frFR = L["French"], koKR = L["Korean"], ptBR = L["Portuguese (Brazil)"], ruRU = L["Russian"], trTR = L["Turkish"],
+			zhCN = L["Simplified Chinese"], zhTW = L["Traditional Chinese"],
 		}
 		local list = {}
 		for _, code in ipairs(ns.Language and ns.Language.CHOICES or {}) do list[#list + 1] = { value = code, label = names[code] or code } end
@@ -3114,7 +3114,9 @@ end
 local function scoreOf(c, nw)
 	local s = searchTokens(c)
 	local tw, tf = s.words, s.fields
-	local total, bonus, fill = 0, qwords.onoff and c.kind == "toggle" and WEIGHT.SWITCH or 0, 0
+	-- c.switch: a row that turns something on or off though it is no toggle (the guide window's
+	-- presets, whose Standard card turns Atlas off).
+	local total, bonus, fill = 0, qwords.onoff and (c.kind == "toggle" or c.switch) and WEIGHT.SWITCH or 0, 0
 	for i = 1, nw do
 		local m, filler, best, phrase = qwords[i], qfiller[i], 0, 0
 		local pair = qpairs[i]

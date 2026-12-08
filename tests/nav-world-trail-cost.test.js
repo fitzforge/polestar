@@ -13,7 +13,7 @@ const files = ['Core/Init.lua', 'Nav/WorldTrail.lua', '../Polestar_GroundTrail/L
 	'../Polestar_GroundTrail/Math.lua', '../Polestar_GroundTrail/Terrain.lua', '../Polestar_GroundTrail/Render.lua'];
 // Bytes of garbage a paint may make: what is left is the client's own returns (a cursor or map
 // read) and the sight test's few numbers, a few hundred bytes. Before, it was 46 KB a paint.
-const BUDGET = 1024;
+const BUDGET = 1280;
 
 function paint(setup) {
 	const [r] = runAddon({

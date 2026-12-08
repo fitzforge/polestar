@@ -84,13 +84,14 @@ step Grom'gol
   accept 629                          -- Kin'weelay
   accept 596                          -- Kin'weelay
   getfp "Grom'gol"
+  sethome "Grom'gol Base Camp" npc 5814 -- Innkeeper Thulbek, by the flight master
 
 # Stranglethorn's northern half at 34-36, between Desolace and Dustwallow (the 2026-11-07
 # re-order; before it, it came straight after Desolace and Hillsbrad).
 #
 # Flow: Shadowprey Village (where the previous guide ends) -> fly to Orgrimmar (Alliance
 # Relations, training) -> fly to Ratchet (Gazlowe, Dizzywig) -> boat to Booty Bay (flight
-# path, the vale's quests) -> the road north to Grom'gol (flight path) -> Nesingwary's camp,
+# path, the vale's quests) -> the road north to Grom'gol (flight path, bind) -> Nesingwary's camp,
 # the river (Krazek's investigation) -> young tigers and panthers and the Bloodscalp trolls ->
 # Nesingwary -> tigers, panthers and the Venture Co. geologists ->
 # Nesingwary -> elder tigers -> Nesingwary -> the basilisks, raptors, Bloodscalp village and Zimmix

@@ -298,6 +298,26 @@
 					"f": "e"
 				}
 			]
+		},
+		"5110": {
+			"id": 5110,
+			"name": "Field Captain Brandt",
+			"level": 30,
+			"levelMax": 30,
+			"faction": "A",
+			"rare": false,
+			"elite": false,
+			"boss": false,
+			"instance": null,
+			"roles": [],
+			"spawns": [
+				{
+					"map": 9001,
+					"x": 30,
+					"y": 70,
+					"f": "e"
+				}
+			]
 		}
 	},
 	"items": {
@@ -928,6 +948,156 @@
 			"rewards": [],
 			"choices": [],
 			"xp": 1000
+		},
+		"7121": {
+			"id": 7121,
+			"title": "Incursion Mission 1",
+			"level": 20,
+			"minLevel": 15,
+			"faction": "A",
+			"races": null,
+			"classes": null,
+			"start": {
+				"npc": [
+					5110
+				],
+				"object": [],
+				"item": []
+			},
+			"end": {
+				"npc": [
+					5110
+				],
+				"object": []
+			},
+			"objectives": [],
+			"pre": [],
+			"preAny": [],
+			"zone": 9001,
+			"rewards": [],
+			"choices": [],
+			"xp": 1000,
+			"unseen": true
+		},
+		"7122": {
+			"id": 7122,
+			"title": "Incursion Mission 2",
+			"level": 20,
+			"minLevel": 15,
+			"faction": "A",
+			"races": null,
+			"classes": null,
+			"start": {
+				"npc": [
+					5110
+				],
+				"object": [],
+				"item": []
+			},
+			"end": {
+				"npc": [
+					5110
+				],
+				"object": []
+			},
+			"objectives": [],
+			"pre": [],
+			"preAny": [],
+			"zone": 9001,
+			"rewards": [],
+			"choices": [],
+			"xp": 1000,
+			"unseen": true
+		},
+		"7123": {
+			"id": 7123,
+			"title": "Incursion Mission 3",
+			"level": 20,
+			"minLevel": 15,
+			"faction": "A",
+			"races": null,
+			"classes": null,
+			"start": {
+				"npc": [
+					5110
+				],
+				"object": [],
+				"item": []
+			},
+			"end": {
+				"npc": [
+					5110
+				],
+				"object": []
+			},
+			"objectives": [],
+			"pre": [],
+			"preAny": [],
+			"zone": 9001,
+			"rewards": [],
+			"choices": [],
+			"xp": 1000,
+			"unseen": true
+		},
+		"7124": {
+			"id": 7124,
+			"title": "Incursion Mission 4",
+			"level": 20,
+			"minLevel": 15,
+			"faction": "A",
+			"races": null,
+			"classes": null,
+			"start": {
+				"npc": [
+					5110
+				],
+				"object": [],
+				"item": []
+			},
+			"end": {
+				"npc": [
+					5110
+				],
+				"object": []
+			},
+			"objectives": [],
+			"pre": [],
+			"preAny": [],
+			"zone": 9001,
+			"rewards": [],
+			"choices": [],
+			"xp": 1000,
+			"unseen": true
+		},
+		"7125": {
+			"id": 7125,
+			"title": "Incursion Mission 5",
+			"level": 20,
+			"minLevel": 15,
+			"faction": "A",
+			"races": null,
+			"classes": null,
+			"start": {
+				"npc": [
+					5110
+				],
+				"object": [],
+				"item": []
+			},
+			"end": {
+				"npc": [
+					5110
+				],
+				"object": []
+			},
+			"objectives": [],
+			"pre": [],
+			"preAny": [],
+			"zone": 9001,
+			"rewards": [],
+			"choices": [],
+			"xp": 1000,
+			"unseen": true
 		}
 	}
 }

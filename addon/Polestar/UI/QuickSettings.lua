@@ -222,12 +222,10 @@ end
 -- Registers a panel of settings in Quick settings (a layout's own, an
 -- addon's): spec = { label, rows (as QS.ROWS', plus { kind = "header",
 -- label } for a section; a row whose key has no default is left out), shown
--- = fn -> whether its button shows now (nil: always), icon = the guide menu
--- row's glyph (nil: sliders), page = a settings page key for the link at its
--- foot (nil: none) }. Its button stands over All settings…, and a row in the
--- guide menu after Quick settings opens it too (QS.MenuItems): a dialog
--- centred over the screen (panelFrame). Again with the same id
--- replaces it. -> true
+-- = fn -> whether its button shows now (nil: always), page = a settings page
+-- key for the link at its foot (nil: none) }. Its button stands over All
+-- settings… and opens a dialog centred over the screen (panelFrame). Again
+-- with the same id replaces it. -> true
 function QS.RegisterPanel(id, spec)
 	if type(id) ~= "string" or type(spec) ~= "table" or type(spec.label) ~= "string" or type(spec.rows) ~= "table" then return false end
 	local old = panels[id]
@@ -237,7 +235,7 @@ function QS.RegisterPanel(id, spec)
 	else
 		panelOrder[#panelOrder + 1] = id
 	end
-	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown, icon = spec.icon, page = spec.page }
+	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown, page = spec.page }
 	if pop and pop:IsShown() then placeFoot() end
 	return true
 end
@@ -305,19 +303,6 @@ function QS.ShowPanel(id)
 	local p = panels[id]
 	if not p or (p.shown and not p.shown()) then return nil end
 	return openPanel(p)
-end
-
--- The guide menu's rows for the panels that show now (each opens its panel
--- under `anchor`), in the order they registered. -> { item, ... }
-function QS.MenuItems(anchor)
-	local out = {}
-	for _, id in ipairs(panelOrder) do
-		local p = panels[id]
-		if not p.shown or p.shown() then
-			out[#out + 1] = { text = p.label, icon = p.icon or "sliders", onClick = function() QS.ShowPanel(id) end }
-		end
-	end
-	return out
 end
 
 function QS.Shown() return pop ~= nil and pop:IsShown() end

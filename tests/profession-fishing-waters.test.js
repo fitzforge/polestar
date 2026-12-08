@@ -212,3 +212,27 @@ test('Nat Pagle\'s fish: a water of its fishing location counts that fish\'s rec
 	assert.ok(gromgol.catches >= 6 && gromgol.people > 0, `by Grom'gol: ${JSON.stringify(gromgol)}`);
 	assert.deepEqual(arena, { catches: 0, people: 0 }, 'the Gurubashi Arena shore');
 });
+
+// The committed guides, once rebuilt: every side's waters for each of Nat Pagle's fish include one where that fish is
+// recorded (a stand on its line within reach of a recorded catch). Before #4968 the Blue Sailfin waters (Gurubashi
+// Arena, Nek'mani Wellspring, The Vile Reef) had none.
+test('fishing guides: each side\'s waters for each of Nat Pagle\'s fish include one where players caught it (#4968)', { skip }, () => {
+	const W = require('../tools/lib/professions/gathering/waters');
+	const { PAGLE_FISH } = require('../tools/lib/professions/gathering/fishing');
+	const { dist } = require('../tools/lib/route/geo');
+	const w = world();
+	const bad = [];
+	for (const [file, steps] of Object.entries(w.guides)) {
+		for (const f of PAGLE_FISH) {
+			const s = steps.find((st) => st.collect && st.collect.item === f.item);
+			assert.ok(s, `${file}: no step for ${f.item}`);
+			const caught = ((W.load()[f.zone] || {}).stands || []).filter((x) => (x.fish || {})[f.item]).map((x) => w.ctx.project.point(f.zone, x.x, x.y, x.f || 'e'));
+			for (const faction of ['Alliance', 'Horde']) {
+				const mine = s.waters.filter((x) => RACES[faction].some((r) => takes(x.only, r, faction)));
+				const at = (x) => x.stands.some(([sx, sy]) => caught.some((c) => dist(c, w.ctx.project.point(f.zone, sx, sy, x.live ? 'l' : 'e')) <= 40));
+				if (!mine.some(at)) bad.push(`${file}: ${s.title}: ${faction}: ${mine.map((x) => x.name).join(', ')}`);
+			}
+		}
+	}
+	assert.deepEqual(bad, []);
+});
