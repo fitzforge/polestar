@@ -1757,3 +1757,20 @@ fn the_best_source_never_falls_back_to_another_faction_s_race_s_or_class_s_quest
 	.remove(0);
 	assert_eq!(out, json!({ "none": true, "later": true }));
 }
+
+#[test]
+fn lookup_item_guide_accepts_target_count_and_skips_fresh_when_over_one_issue_4940() {
+	let out = run(r#"
+		local L = Polestar.Lookup
+		local one = L.BuildGuide("item", 8004, nil, 1)
+		local five = L.BuildGuide("item", 8004, nil, 5)
+		local g1 = one.steps[#one.steps].goals
+		local g5 = five.steps[#five.steps].goals
+		emit({
+			one = { title = one.title, count = g1[#g1].count, fresh = g1[#g1].fresh or false, lookupCount = one.lookup.count or false },
+			five = { title = five.title, count = g5[#g5].count, fresh = g5[#g5].fresh or false, lookupCount = five.lookup.count or false },
+		})"#)
+	.remove(0);
+	assert_eq!(out["one"], json!({ "title": "Boar Tusk", "count": 1, "fresh": true, "lookupCount": false }));
+	assert_eq!(out["five"], json!({ "title": "Boar Tusk (5)", "count": 5, "fresh": false, "lookupCount": 5 }));
+}

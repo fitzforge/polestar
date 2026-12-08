@@ -1404,7 +1404,7 @@ builders.vendor = function(ctx, row)
 	local steps = purchaseSteps(ctx.entity, npc.id, true)
 	steps[#steps + 1] = { title = npc.name, goals = {
 		at({ t = "goto" }, row),
-		at({ t = "buy", item = ctx.id, itemName = ctx.name, count = 1, npc = npc.id, npcName = npc.name }, row),
+		at({ t = "buy", item = ctx.id, itemName = ctx.name, count = ctx.count or 1, npc = npc.id, npcName = npc.name }, row),
 	} }
 	return steps
 end
@@ -1417,7 +1417,7 @@ builders.gift = function(ctx, row)
 	steps[#steps + 1] = { title = npc.name, goals = {
 		at({ t = "goto" }, row),
 		at({ t = "talk", npc = npc.id, npcName = npc.name, optional = true }, row),
-		{ t = "collect", item = ctx.id, itemName = ctx.name, count = 1 },
+		{ t = "collect", item = ctx.id, itemName = ctx.name, count = ctx.count or 1 },
 	} }
 	return steps
 end
@@ -1430,7 +1430,7 @@ builders.drop = function(ctx, row)
 	if not steps then return nil, err end
 	local inst = row.instance and C.Instance(row.instance)
 	local kill = { t = "kill", target = npc.name, npc = npc.id, npcFaction = Lookup.NpcSide(npc), optional = true }
-	local collect = { t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }
+	local collect = { t = "collect", item = ctx.id, itemName = ctx.name, count = ctx.count or 1 }
 	local step = { title = npc.name, goals = {} }
 	if row.chance then step.note = L["Drop chance"] .. " " .. percent(row.chance) end
 	if inst then
@@ -1441,8 +1441,8 @@ builders.drop = function(ctx, row)
 	else
 		if not located(row) then return nil, "nolocation" end
 		step.goals[1] = at({ t = "goto" }, row)
-		step.goals[2] = at(kill, row)
-		step.goals[3] = at(collect, row)
+		step.goals[2] = spawnSpots(at(kill, row), npc.spawns)
+		step.goals[3] = spawnSpots(at(collect, row), npc.spawns)
 	end
 	steps[#steps + 1] = step
 	return steps
@@ -1455,8 +1455,8 @@ builders.object = function(ctx, row)
 	if not steps then return nil, err end
 	local step = { title = obj.name, goals = {
 		at({ t = "goto" }, row),
-		at({ t = "interact", object = obj.id, objName = obj.name, optional = true }, row),
-		at({ t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }, row),
+		spawnSpots(at({ t = "interact", object = obj.id, objName = obj.name, optional = true }, row), obj.spawns),
+		spawnSpots(at({ t = "collect", item = ctx.id, itemName = ctx.name, count = ctx.count or 1 }, row), obj.spawns),
 	} }
 	if row.chance then step.note = L["Drop chance"] .. " " .. percent(row.chance) end
 	steps[#steps + 1] = step
@@ -1521,7 +1521,7 @@ builders.craft = function(ctx, row)
 		end
 		goals[#goals + 1] = g
 	end
-	goals[#goals + 1] = { t = "craft", spell = spell, spellName = ctx.name, item = ctx.id, itemName = ctx.name, count = 1, skillLine = line }
+	goals[#goals + 1] = { t = "craft", spell = spell, spellName = ctx.name, item = ctx.id, itemName = ctx.name, count = ctx.count or 1, skillLine = line }
 	steps[#steps + 1] = { title = L[name], goals = goals, note = note }
 	return steps
 end
@@ -1538,10 +1538,10 @@ builders.rep = function(ctx, row)
 	if npc and located(row) then
 		steps[2] = { title = npc.name, goals = {
 			at({ t = "goto" }, row),
-			at({ t = "buy", item = ctx.id, itemName = ctx.name, count = 1, npc = npc.id, npcName = npc.name }, row),
+			at({ t = "buy", item = ctx.id, itemName = ctx.name, count = ctx.count or 1, npc = npc.id, npcName = npc.name }, row),
 		} }
 	else
-		steps[1].goals[2] = { t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }
+		steps[1].goals[2] = { t = "collect", item = ctx.id, itemName = ctx.name, count = ctx.count or 1 }
 	end
 	return steps
 end
@@ -1619,7 +1619,7 @@ local function plannedGuide(kind, id)
 	return placeGuide(def)
 end
 
-function Lookup.BuildGuide(kind, id, ranked)
+function Lookup.BuildGuide(kind, id, ranked, count)
 	if planners[kind] then
 		if id == nil then return nil, "unknown" end
 		return plannedGuide(kind, id)
@@ -1634,9 +1634,10 @@ function Lookup.BuildGuide(kind, id, ranked)
 	local build = builders[row.type]
 	if not build or not row.guideable then return nil, "noguide" end
 	local name = entityName(kind, entity) or tostring(id)
+	local want = math.max(1, math.floor(tonumber(count) or 1))
 	local ctx = {
 		kind = kind, id = ITEM_KINDS[kind] and tonumber(id) or id, name = name, entity = entity,
-		player = Lookup.PlayerInfo(), from = ns.PlayerPoint(), sourceGuide = ITEM_KINDS[kind],
+		player = Lookup.PlayerInfo(), from = ns.PlayerPoint(), sourceGuide = ITEM_KINDS[kind], count = want,
 	}
 	local steps, err = build(ctx, row)
 	if not steps then return nil, err end
@@ -1644,7 +1645,7 @@ function Lookup.BuildGuide(kind, id, ranked)
 	-- Opt in on the requested item's acquisition, after the builder added any
 	-- prerequisite steps. Quest rewards and reputation rows without a vendor
 	-- have no purchase, loot, gift or craft window of their own.
-	if ctx.sourceGuide then
+	if ctx.sourceGuide and want == 1 then
 		local goals = steps[#steps].goals
 		local goal = goals[#goals]
 		local source = row.type
@@ -1656,11 +1657,11 @@ function Lookup.BuildGuide(kind, id, ranked)
 	return placeGuide({
 		id = Lookup.GuideId(kind, id),
 		pack = "lookup",
-		title = name,
+		title = want > 1 and format("%s (%d)", name, want) or name,
 		category = "Lookup",
 		author = "Polestar", version = 1,
 		steps = steps,
-		lookup = { kind = kind, id = id, source = row.type },
+		lookup = { kind = kind, id = id, source = row.type, count = want > 1 and want or nil },
 	})
 end
 
@@ -1702,7 +1703,7 @@ local function openTab(guideId, rebuilt)
 	return nil, "tabs"
 end
 
-function Lookup.Guide(kind, id, index)
+function Lookup.Guide(kind, id, index, count)
 	local planned = planners[kind] ~= nil
 	if not (planned or enabled()) then return nil, "disabled" end
 	local C = Codex()
@@ -1722,7 +1723,7 @@ function Lookup.Guide(kind, id, index)
 		if not (spell and spell.item) then return nil, "noguide" end
 		kind, id = (C.Item(spell.item) or {}).kind or "item", spell.item
 	end
-	local def, err = Lookup.BuildGuide(kind, id, index)
+	local def, err = Lookup.BuildGuide(kind, id, index, count)
 	if not def then return nil, err end
 	local ok, regErr = register(def)
 	if not ok then return nil, regErr end
