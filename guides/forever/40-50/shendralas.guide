@@ -61,7 +61,7 @@ step Fly to Shadowprey Village
   tip New in Forever: this guide follows what players did in Shen'dralas. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.
   tip Shen'dralas lies south of Desolace, through the Valley of Bones, and has no flight path of its own. Its quests are for levels 41-45. Coming from the Eastern Kingdoms, take the zeppelin to Orgrimmar first (from Grom'gol or the Undercity).
   zone Orgrimmar
-  goto 45.3,63.7 "Orgrimmar flight master"
+  goto 45.3,63.7 "Orgrimmar flight master" era
   fly "Shadowprey Village"
   zone Desolace
 
@@ -104,6 +104,7 @@ step The western pylon
   accept 92914 object 577959
 
 step Bristleback Retreat: the eastern pylon
+  keep phasing riding up to the eastern pylon ticks Strange Pylons' Eastern pylon found (#5279)
   tip East along the valley road to the quilboar of Bristleback Retreat: the second pylon stands at the eastern end of their camp. A Corpsefeeder (level 45, elite) walks this road: let it pass. The Bristlebacks (levels 42-43) attack on sight; Kog'thug the Brave (level 43, elite) and his bodyguards hold the south side of the camp.
   goto 73.2,23.2 "the eastern pylon" r 15
 
@@ -149,7 +150,7 @@ step The temple: the Mana Sieve
 step Unstable Mana Rifts: mana for the western pylon
   when onquest 96018
   when !done western-pylon-repaired
-  tip The Unstable Mana Rifts are the floating sparks along the road north, and with the Mana Sieve in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up.
+  tip Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the Mana Sieve in your bags. The rifts are along the road north. Each repair uses four crystals.
   collect 255667 x4 npc 264149 @46.32,42.94 -- Coalesced Mana Crystal, from the Unstable Mana Rifts with the Mana Sieve
 
 step The road south of the western pylon
@@ -171,7 +172,7 @@ step The western pylon: repair it
 step Unstable Mana Rifts: mana for the eastern pylon
   when onquest 96018
   when !complete 96018
-  tip The western repair used up the crystals, and the Pile of Pylon Parts needs four more Coalesced Mana Crystals for the next repair.
+  tip Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the Mana Sieve in your bags. Gather four more for the eastern repair.
   collect 255667 x4 npc 264149        -- Coalesced Mana Crystal, from the Unstable Mana Rifts with the Mana Sieve
 
 step Bristleback Retreat: repair the eastern pylon
@@ -245,7 +246,7 @@ step Shadowprey Village
   only Horde
   zone Desolace
   tip Shen'dralas is done. Ride back north through the Valley of Bones and west along Desolace's southern edge to Shadowprey Village and fly to Orgrimmar: the next guide picks up there, with the Feralas guide's hand-ins. Keep your hearthstone (bound at Camp Mojache): the next guide uses it to get from Orgrimmar back to Camp Mojache.
-  goto 21.56,74.04 "Shadowprey Village flight master"
+  goto 21.56,74.04 "Shadowprey Village flight master" era
   fly "Orgrimmar"
   zone Orgrimmar
 

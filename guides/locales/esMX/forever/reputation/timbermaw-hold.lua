@@ -171,7 +171,7 @@ return {
 
 	-- Step 38: Chieftain Bloodmaw
 	-- {npc:9462} Chieftain Bloodmaw
-	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "{npc:9462} (55-56) dirige a los Muertobosque de Felpaw Village, justo al oeste del túnel.",
+	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "{npc:9462} (55-56) dirige a los Muertobosque del Poblado Zarpavil, justo al oeste del túnel.",
 
 	-- Step 39: Gorn One Eye
 	-- {zone:1447} Azshara · {npc:235892} Prince Halanox

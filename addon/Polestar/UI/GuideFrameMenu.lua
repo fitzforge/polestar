@@ -153,6 +153,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if ah then add(ah) end
 		local shopping = UI.AuctionBuys and UI.AuctionBuys.ShoppingMenuItem()
 		if shopping then add(shopping) end
+		-- Gear upgrades ahead on the route (UI/Upgrades.lua, #5076), while there are any.
+		local up = UI.Upgrades and UI.Upgrades.MenuItem()
+		if up then add(up) end
 		group()
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.
 		if UI.QuickSettings and not inHeader("QuickSettings") then
