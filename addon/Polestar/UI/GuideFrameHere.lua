@@ -32,7 +32,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_TINT = 0.22
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
-		local raised, clear = Theme.House("raised"), transparent()
+		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
 			t:SetVertexColor(r, g, b, Theme.House("clearShade"))
@@ -103,6 +103,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		local h = max(GF.HERE_H, y + 3 + 3)
 		hb:SetSize(width, h)
 		here:SetHeight(h)
+		-- The layout's and the skin's turn (hooks.guideHere(here, width)): the heading and the rows stand where
+		-- Polestar puts them. Also when the panel lays itself out alone (GF.HereChanged, GF.HereMoved: a distance
+		-- changed and the height held), where no guideLayout follows.
+		GF.Hook("guideHere", here, width)
 		return h
 	end
 	-- "While you're here" (Engine.GetWhileHereList): quick objectives of later

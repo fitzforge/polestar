@@ -20,7 +20,7 @@ return {
 	-- Step 3: Sargeron
 	-- {area:603} Sargeron · {area:608} Nijel's Point
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue · Hatefury Tricksters = {npc:4671} Hatefury Trickster
-	["The Hatefury satyrs hold the ruins of {area:603}, east of {area:608}.\nCareful: Hatefury Rogues spawn stealthed, and Hatefury Tricksters have a poison proc on their attacks."] = "Die Hatefury-Satyrn halten die Ruinen von {area:603}, östlich von {area:608}.\nVorsicht: Hatefury Rogues spawnen getarnt, und Hatefury Tricksters haben bei ihren Angriffen einen Gift-Proc.",
+	["The Hatefury satyrs hold the ruins of {area:603}, east of {area:608}.\nCareful: Hatefury Rogues spawn stealthed, and Hatefury Tricksters have a poison proc on their attacks."] = "Die Satyrn der Zornsäer halten die Ruinen von {area:603}, östlich von {area:608}.\nVorsicht: Schurken der Zornsäer spawnen getarnt, und Schwindler der Zornsäer haben bei ihren Angriffen einen Gift-Proc.",
 
 	-- Step 5: Nijel's Point
 	-- {npc:5642} Vahlarriel Demonslayer · {area:599} Thunder Axe Fortress
@@ -110,7 +110,7 @@ return {
 	-- plural, as words: Ancient Kodos = {npc:4702} Ancient Kodo
 	["Use {npc:11596}'s {item:13892} on an Aged, Dying or {npc:4702}: it becomes a tamed kodo that follows you. Walk it back to {npc:11596}'s camp; there, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: the Ancient Kodos (36-37) hit hard: tame them, don't fight them."] = "Benutze {item:13892} von {npc:11596} an einem alten, sterbenden oder {npc:4702}: Er wird zu einem gezähmten Kodo, der dir folgt. Bring ihn zurück zum Lager von {npc:11596}; sprich dort mit dem Kodo: Das zählt ihn, und du kannst den nächsten zähmen. Fünf Kodos, einer nach dem anderen. Vorsicht: Die uralten Kodos (36-37) schlagen hart zu: Zähme sie, kämpf nicht mit ihnen.",
 	-- {npc:4702} Ancient Kodo
-	["on an Aged, Dying or {npc:4702} in the graveyard; don't kill it"] = "an einem Aged Kodo, Dying Kodo oder {npc:4702} auf dem Friedhof; töte es nicht",
+	["on an Aged, Dying or {npc:4702} in the graveyard; don't kill it"] = "an einem gealterten Kodo, einem sterbenden Kodo oder {npc:4702} auf dem Friedhof; töte es nicht",
 	-- {npc:11596} Smeed Scrabblescrew
 	["the tamed kodo, at {npc:11596}'s camp: talk to it, five times"] = "das gezähmte Kodo, im Lager von {npc:11596}: sprich fünfmal mit ihm",
 

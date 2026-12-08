@@ -774,8 +774,10 @@ fn the_guide_end_the_dialog_and_the_party_panel_take_the_house_looks_sizes_only(
 		local W, PP, E = Polestar.Widgets, Polestar.UI.PartyPanel, Polestar.Engine
 		E.GuideEnded = function() return true end
 		E.NextGuide = function() return "forever/alliance/02-westfall" end
+		-- The end window opens for the guide in the tab the player is in.
+		uistub.setGuide(uistub.elwynn, 1)
 		local function ending()
-			Polestar.Fire("GUIDE_END", uistub.elwynn, { guideId = uistub.elwynn, undone = 0, complete = true, next = "forever/alliance/02-westfall" })
+			Polestar.Fire("GUIDE_END", uistub.elwynn, { guideId = uistub.elwynn, next = "forever/alliance/02-westfall" })
 			stub.advance(1)
 			local F = PolestarGuideEnd
 			local out = { foot = F.Footer:GetHeight(), emblem = F.Emblem:GetWidth(), glow = F.Glow:GetWidth(), shown = F:IsShown() }
