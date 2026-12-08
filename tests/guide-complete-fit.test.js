@@ -1,11 +1,9 @@
 'use strict';
 // The guide window's Guide complete page in a narrow window (#4835): every
-// line stays inside the window, whole. "1 quest in your log carries on to a
-// later guide" and "1 quest isn't part of your route" wrap at the page's width
-// instead of running past its edges, and the Play next card stacks (its zone
-// art above, the text and Start under it) when the text has no room beside
-// the art, so the next guide's name, why and steps are never cut. At the
-// default width the card keeps its art at the left. Laid out through the
+// line stays inside the window, whole. The carried quest's row and "1 quest
+// isn't part of your route" stay inside the page's width, and the next-zone
+// card (UI/NextCard.lua) keeps its zone painting behind the whole card, the
+// next guide's name, why and facts over it, never cut. Laid out through the
 // preview's frame dump in Open Sans, the game font and Inter, every glyph
 // measured 15% wider, as in tests/text-fit.test.js.
 
@@ -51,12 +49,13 @@ function layout(script) {
 	return { found, dump: dumps[0] };
 }
 
-// The Play next card's art and its "Play next" eyebrow, on screen.
+// The next-zone card's painting and its "Play next" eyebrow, on screen.
 function card(dump) {
 	const { rects } = resolve(dump.objects, fonts);
 	const eyebrow = dump.objects.find((o) => o.kind === 'FontString' && o.shown && /^play next$/i.test(o.plain || ''));
 	assert.ok(eyebrow, 'the Play next card is shown');
-	const cardFrame = dump.objects.find((o) => o.id === eyebrow.parent);
+	const front = dump.objects.find((o) => o.id === eyebrow.parent);
+	const cardFrame = dump.objects.find((o) => o.id === front.parent);
 	const art = dump.objects.find((o) => o.parent === cardFrame.id && o.kind === 'Frame' && o.clips);
 	assert.ok(art, 'the card has its zone art');
 	return { art: rects.get(art.id), eyebrow: rects.get(eyebrow.id), card: rects.get(cardFrame.id) };
@@ -66,23 +65,27 @@ function shown(dump, re) {
 	return dump.objects.some((o) => o.kind === 'FontString' && o.shown && re.test(o.plain || ''));
 }
 
-test('Guide complete at the narrowest window: every line wraps inside it and Play next stacks', () => {
+// The painting behind the whole card, the eyebrow over it.
+function behind(c) {
+	assert.ok(c.art.w > c.card.w * 0.9, 'the painting across the card');
+	assert.ok(c.art.x <= c.eyebrow.x && c.art.y <= c.eyebrow.y, 'the eyebrow over the painting');
+}
+
+test('Guide complete at the narrowest window: every line stays inside it, the painting behind the card', () => {
 	const { found, dump } = layout(complete('Polestar.UI.MIN_WIDTH', 'Riverglades'));
-	assert.ok(shown(dump, /^1 quest in your log carries on to a later guide$/), 'the carried line is shown');
+	assert.ok(shown(dump, /^carried on$/i), 'the carried heading is shown');
+	assert.ok(shown(dump, /^A later guide$/), 'the carried row says where it is finished');
 	assert.ok(shown(dump, /^1 quest isn't part of your route$/), 'the off-route line is shown');
 	assert.ok(shown(dump, /^Next in your route · your level 41$/), 'the why line is shown');
-	assert.ok(shown(dump, /^104 steps$/), 'the steps line is shown');
+	assert.ok(shown(dump, /104 steps$/), 'the facts are shown');
 	assert.deepEqual(found, [], `text cut or outside the window:\n${found.join('\n')}`);
-	const c = card(dump);
-	assert.ok(c.art.y + c.art.h <= c.eyebrow.y + 0.5, 'the art above the text');
-	assert.ok(c.art.w > c.card.w * 0.9, 'the art across the card');
+	behind(card(dump));
 });
 
-test('Guide complete at the default width: a long next guide name wraps, the art stays at the left', () => {
+test('Guide complete at the default width: a long next guide name wraps, the painting behind the card', () => {
 	const { found, dump } = layout(complete(340, 'Stranglethorn Vale & Swamp of Sorrows'));
 	assert.deepEqual(found, [], `text cut or outside the window:\n${found.join('\n')}`);
-	const c = card(dump);
-	assert.ok(c.art.x + c.art.w <= c.eyebrow.x + 0.5, 'the art at the left of the text');
+	behind(card(dump));
 });
 
 // #4836: arrived in the zone of the guide the page offers next, its heading is

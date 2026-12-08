@@ -132,10 +132,10 @@ goto of Z4 stands in):
   flight master in 0.4.1, one way: our grid walks down to his floor but not
   back up, so a walk out from him is not found. In game: how do players
   leave his floor?
-- **Orgrimmar, the Darkbriar Lodge (Uthel'nay, z 43; the upper floor, z
-  59.1).** Neither map has a floor at those spawns' heights that joins the
-  city (our grid's way ends 15 yards off, at z 39); the 0.4.0 joins add
-  nothing there.
+- **Orgrimmar, the Darkbriar Lodge's upper floor (z 59.1).** Neither map
+  has a floor at that height that joins the city. Its lower floor (Ur'kyo,
+  Vehena, Uthel'nay, z 43-44) is joined since 0.4.5, by the step players
+  take up from the Valley of Spirits (`sweep-orgrimmar-zayus-5`).
 - **Wetlands, Hervdana Saegrund (#2331).** Grid-joined in 0.4.1; the way
   down from her ledge is our grid's, a 15-yard drop. In game: is that the
   way players come down?

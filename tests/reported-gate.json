@@ -1,6 +1,13 @@
 {
 	"about": "The reported-problems gate (npm run test:reported, tools/reported-gate.js): every player-reported problem that was fixed (closed, or labelled fix-merged, with the confirmed label) and the tests that fail if it comes back. The gate runs these tests with the whole of tests/guides-reported.test.js, the judge's player-report seeds (forge judge seed-tests) and the danger-at-the-spot gate (#1575). A fix for a report adds its issue here with the test that pins it; a report with nothing left to check says why (uncheckable). tests/reported-gate.test.js checks that every test named here exists. seedDrift: the judge's seeds that still assert an earlier form of a guides-reported case that has changed since and passes; the gate lists them and fails only on other seeds, until each is brought up to its case.",
 	"issues": {
+		"5276": { "tests": [
+			{ "node": "tests/quest-guides.test.js", "test": "quest tooltip wraps long guide names and puts their roles underneath (#5276)" },
+			{ "node": "tests/qol-kept-line.test.js", "test": "item tooltip wraps a long guide title and step (#5276)" }
+		] },
+		"5435": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "every Kernda hand-in of a Timbermaw totem shows only from Neutral with the Timbermaw (#5435)" }
+		] },
 		"3960": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "Riverglades (#3960): Old Rot-Chum is only handed in once the bounty is complete" }
 		] },
@@ -52,6 +59,10 @@
 		"3692": {"uncheckable": "a tip's wording (Clubtoe in the cave under Sunnyglade's eastern edge): no route or arrow behaviour to pin"},
 		"3757": {"uncheckable": "a tip's wording (Ruuzel on the islet off the Zoram Strand's tip): no route or arrow behaviour to pin"},
 		"3746": {"uncheckable": "a Careful tip at Egan in Terrordale: no route or arrow behaviour to pin"},
+		"5531": {"uncheckable": "a tip's wording (the Boulderfist camp north of the road in Arathi, Horde): no route or arrow behaviour to pin"},
+		"5511": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_the_arrow_on_the_step_s_npc_names_that_npc_first_beside_the_step_s_mobs" }
+		] },
 		"3788": { "tests": [
 			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/recorded_areas.rs", "test": "an_item_ticked_far_from_every_place_it_drops_is_no_alternative_place_3788" }
 		] },
@@ -1164,7 +1175,6 @@
 			{ "node": "tests/data-corrections.test.js", "test": "the Dalaran traitors stand in the camp south of their Classic spot, where players kill them (#1633)" }
 		] },
 		"1639": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/class-quests.rs", "test": "show_me_carries_the_giver_s_codex_height_so_a_giver_in_a_stacked_town_is_sought_on_its_floor_1639" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/maps-services.rs", "test": "a_service_pin_s_waypoint_keeps_the_spawn_s_height_1639" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-journey.rs", "test": "nearby_a_codex_spawn_s_height_reaches_the_arrow_so_a_city_npc_under_the_lifts_is_not_sought_on_the_floor_above_1639" }
 		] },
@@ -1471,7 +1481,10 @@
 			{ "node": "tests/guides-reported.test.js", "test": "#2575: Riverglades (Alliance): the Loose Soil goal says to loot the Farmers' Mementos from the Twilight Raiders first" }
 		] },
 		"2615": { "tests": [
-			{ "node": "tests/guides-reported.test.js", "test": "#2615: Thousand Needles (Horde): Test of Faith's leap points at the end of the planks" }
+			{ "node": "tests/guides-reported.test.js", "test": "#2615, #5519: Horde: every Test of Faith leap points at the end of the planks" }
+		] },
+		"5519": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#2615, #5519: Horde: every Test of Faith leap points at the end of the planks" }
 		] },
 		"2650": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "#2650: Hillsbrad (Horde): Citizen Wilkes is looked for on the west side of the town" }
@@ -1825,6 +1838,18 @@
 		] },
 		"4124": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-direct.rs", "test": "t_4124_without_news_for_fizzle_zameks_distraction_is_passed_with_keeping_pace" }
+		] },
+		"4928": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in" }
+		] },
+		"4178": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "Duskwood (#4178): Grant's Shield and Silvia's Sword are taken in Duskwood and handed to Sirra Von'Indi" }
+		] },
+		"4993": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "restored_pickup_route_uses_the_login_position_4993" }
+		] },
+		"5420": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "every accept of The Engraved Ring names High Executor Hadrec, who gives it (#5420)" }
 		] },
 		"3996": { "tests": [
 			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }

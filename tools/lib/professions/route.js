@@ -732,7 +732,12 @@ function routeGuide(name, data, opts = {}) {
 		const verb = P === 'Cooking' ? 'Cook' : 'Craft';
 		if (band.make || counted) {
 			const title = `${verb} ${D.crafts(band.count, r.name)}${keep}`;
-			step(band.make ? 'make' : 'craft', title, { tip, lines: [`  craft ${r.spell} x${band.count}`], extra: { band } });
+			// A kept craft whose product the route also gets (Light Leather, later gathered or bought): its count alone
+			// is met by leather in the bags however it got there, bought ahead on the shopping list or skinned, and the
+			// step passed with none of its skill (#5401). Its skill goal holds it until the band's skill too.
+			const got = band.keep && r.item && (route.materials || {})[r.item];
+			const lines = [`  craft ${r.spell} x${band.count}`, ...(got ? [`  skill ${P} ${band.to}`] : [])];
+			step(band.make ? 'make' : 'craft', title, { tip, lines, extra: { band } });
 		} else step('craft', `${verb} ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
 		if (!band.make) {
 			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k), route) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice(), only: curOnly });
@@ -791,8 +796,11 @@ function routeGuide(name, data, opts = {}) {
 			}
 			const bar = !!(areasFor(item) || {}).smelt;
 			const why = forWhat(group, item, bar);
-			const own = spare ? ` ${spare} more come from your own crafts.` : '';
-			step('get', `Get ${countOf(n, item)}`, { tip: (why + own).length <= TIP_MAX ? why + own : why, lines: getLines(item, n), extra: { items: [{ item, count: n }], bands: group } });
+			// Its goals count what the bags must hold, the crafts' kept ones too: counting the get alone, the 35
+			// Light Leather kept from the craft met "Get 25 Light Leather" before any was got (#5401). The tip says
+			// so where it fits ("For 20 Embossed Leather Gloves; your 35 count too.").
+			const own = spare ? `${why.replace(/\.$/, '')}; your ${spare} count too.` : why;
+			step('get', `Get ${countOf(n, item)}`, { tip: own.length <= TIP_MAX ? own : why, lines: getLines(item, n + spare), extra: { items: [{ item, count: n, held: spare }], bands: group } });
 		}
 	};
 	// A get's why line: the crafts it is for (each recipe once), and the plans a quest hands over for it.

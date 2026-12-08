@@ -1106,11 +1106,12 @@ guide, a warning. For Polestar's own guides the `keep` comes from a
 | quest giver / turn-in target | `start` / `end` of the quest; `npc`/`object` modifiers pick one explicitly |
 | coordinates | the target's spawns, trying maps in order: the current zone, then maps the guide already used (most recent first), then anywhere. On the chosen map: the spawn nearest the previous goal when that goal is on the same map, else the centroid of the highest-priority candidate. A `when dungeon` step takes the previous goal and the used maps from every step before it, any other step from the steps before it that are not `when dungeon`, which a character who skips the dungeon never walks ("Dungeon steps") |
 | `kill` target name | `npcs.json` |
+| `kill` NPC side `npcFaction` | `npcs.json`'s `faction` of the kill's NPC when it is `A`, `H` or `AH` (friendly to Alliance, Horde or both; none for a hostile NPC, and none on a placeholder target whose `npc` is dropped). The target button searches a kill target friendly to the character's side by its plain name (waking a Lazy Peon, healing Mountaineer Dolf), and every other one past a friendly namesake (#4433) |
 | `collect` coordinates | every drop source with spawns, ranked as above (zone, used maps, nearness), then by drop chance. On the chosen map only the likely sources count (at least half the best chance there). Where elites (rank 1-3, hostile) drop the item beside normal mobs or objects, each at 1% or more, only the normal ones count, whatever the elites' chance, and a place of theirs with more elite spawns than its own within its radius (at least 70 yd) is an alternative spot: the point and the arrow lead to the normal mobs, not into the elite camp. An item only elites drop there keeps them. For a quest objective, mobs 3 or more levels above the quest (their lowest level) are left out where their higher chance would push the likely sources nearer the quest's level under that bar: those set it instead (a level 7 quest's seeds come from the level 5 Timberlings beside the giver, not the level 10 Elder Timberlings across the zone) |
 | `collect` source `from`, `fromAlso`, `fromId`, `fromAlsoId`, `fromKind`, `fromRank`, `fromFaction` | a `collect` (quest objectives too) whose item has one source with spawns, or one that drops it at 50% or more, and at most 8 sources at 2% or more (not cloth that drops everywhere); where normal mobs or objects and elites both drop it at 1% or more, only the normal ones are named, as the arrow leads to them (so are they where a rare tops the droppers and normal mobs drop it at 50% or more, and the sources near a quest's level where mobs 3 or more levels above it would crowd them out, as for the coordinates): when the named source spawns nowhere on the step's map but another source does (the goal is placed there), the names come from the sources there (#2275: Call of Fire's Fire Tar in Loch Modan names the Tunnel Rat Geomancers, not the Barrens' Razormane): the source's name, a second source of the same kind at 50% or more, their ids, `npc` or `object`, the NPC's rank (1 elite, 2 rare elite, 3 boss, 4 rare) and faction (`A`, `H`, `AH`; none for a hostile mob). The goal line names it, in the client's language by its id: "Kill Grell or Grellkin for Fel Moss" for an enemy, "Collect Oats from Sack of Oats" otherwise (nothing added for an object named as the item); with author `text` the line under it says "Kill Aean Swiftriver (rare elite)" or "From <name>"; a quest started by that item reads as one line ("Runed Scroll: kill Aean Swiftriver (rare elite)") |
 | `collect` source NPCs `fromNpcs` | every `collect` placed among its sources, whether the data placed the point or the author did and the data has the target there (as `spots`): the creatures its point and spawn areas belong to, the one the point itself belongs to first, then the other likely sources there (as above), at most 5. Objects are left out, as a macro can only target a creature. An item nothing drops gets the NPCs the data lists as its vendors instead, where they have spawns: those hand it over in their gossip window (the Warsong Scout's update), and nothing else would name them; a `collect` whose author named an `npc` carries that instead. The target button names them, in the client's language by their ids, before the item's own droppers, whose drop chances rank them over the whole world: for an item many creatures drop, those are mostly in other zones |
 | `collect` per-spot sources `fromNpcsAt` | a `collect` whose spots' connected spawn areas hold likely sources its `fromNpcs` leaves out: those follow in `fromNpcs`, up to 32, with sources inside the marker circles reserved before connected additions. `fromNpcsAt` lists per spot, in `spots` order, the places in `fromNpcs` of its targets: sources within its radius and a yard first (most spawns first), then other kinds in the same connected areas (most area spawns first). Areas link eligible, named NPC spawn points within 300 yd, as for Strays below; each area must have a spawn inside the circle. At a hand-placed point (`@x,y`) an area adds only the sources spawning at the point (within 250 yd): the author chose that camp over the others, so a chain of spawns does not bring them back (the Foothill Caverns' yetis, not the 32-34 cave's); every source's spawns still form the areas. This keeps overlapping Gray Bear populations targetable for Elixir of Suffering without mixing Centaur Bounty's separate tribe camps. It changes target names, not the arrow's points or radii. If the expanded mapping exceeds the 4096-character limit, the compiler keeps the circle-local mapping when it fits. Not on a `loop` step's goals, whose spots are the loop's points |
-| `kill` and `use` credited NPCs `fromNpcs` | a `kill` bound to a quest objective the data credits on several creatures (`objectives[].credit`), and a `use` bound to one or of the item such a quest hands over when taken: those creatures, the kill's own first, at most 5 (Kodo Roundup: the Kodo Kombobulator works on Aged, Dying and Ancient Kodos). A `use` also gets the creatures `mechanics.json` says its item works on (`use-item-on-mob`: its quest's own, or every quest's for a `use` with no quest), so Zapped Giants' shrinker names the giants to shrink (#2238). The target button names them |
+| `kill` and `use` credited NPCs `fromNpcs` | a `kill` bound to a quest objective the data credits on several creatures (`objectives[].credit`), and a `use` bound to one or of the item such a quest hands over when taken: those creatures, the kill's own first, at most 5 (Kodo Roundup: the Kodo Kombobulator works on Aged, Dying and Ancient Kodos). A `use` also gets the creatures `mechanics.json` says its item works on (`use-item-on-mob` npcs, and the creatures a `summon-by-item` item is used `on`: its quest's own, or every quest's for a `use` with no quest), so Zapped Giants' shrinker names the giants to shrink (#2238) and Yeh'kinya's Bramble the screechers to kill first (#5333). The target button names them |
 | profession, recipe, trainer | `professions.json` (skill line, recipe name, created item, reagents, recipe item; a trainer-taught `learn` gets every trainer of the rank that teaches it, both factions (a smart target), unless `npc <id>` names one). Classic profession names resolve without it. |
 | faction | `factions.json` by name (lowest id on ties) or id |
 | objective index | the quest's objective whose `id` matches the npc/item, when `quest Q` has no `.O` |
@@ -1503,13 +1504,16 @@ NPC's or object's (its spawn, or your `@x,y` at it):
   The records come from players' recordings, where at least two sessions
   doing such a goal near its point stood indoors three times as often as
   outdoors and the walking grid has one indoor floor there: a mine's or
-  cave's floor no NPC or object gives.
+  cave's floor no NPC or object gives. A record can also say a spot is
+  outdoors, above a cave: the walk to the Fleshflay Raveners, which have no
+  spawn heights, went into the furbolgs' cave under them (#5204).
 
 The same rule gives a height, each from its own point, to the other spawn
 places of such a goal (`spots`: a place within 15 yards of one of its spawns;
 the centre of a camp farther from each, the nearest of its spawns within the
 camp's own radius: the Incendosaurs' camps in the tunnels under Searing Gorge
-lie 19 to 26 yards from their nearest spawn, #4352) and to every candidate of a
+lie 19 to 26 yards from their nearest spawn, #4352; a spot no spawn gives a
+height, a record of `data/goal-heights.json` within 5 yards of it) and to every candidate of a
 smart target (`nearest`, class and profession trainers, by the candidate's
 own NPC), so the walk to the place or NPC the arrow picks ends on its floor
 too. Any other `goto`, `explore` (places), `collect … nearest`'s farm spots
@@ -1674,13 +1678,10 @@ Written only from 10%; there is nothing to write in the guide.
 In the game the share left to a character is `share` scaled by the part of
 `needs` they have neither done, nor in the log, nor taken on the way (a
 lead-in step Polestar put in), nor grey for them. From 30% (in whole
-percent), below the guide's top level and with `from` a guide for them, the
-guide window says while the guide's live step is in its first third: "Some
-of this guide's quests follow on from <guide>. Start there for the full set,
-or carry on here; the guide fills in with nearby quests.", with "Open
-<guide>", which opens that guide in a new tab. Taken or dismissed, it
-is gone for that guide until the next session. "Suggested for you" lists
-such a guide after the others of its zone and travel band.
+percent), below the guide's top level and with `from` a guide for them,
+"Suggested for you" lists such a guide after the others of its zone and
+travel band. (Up to 0.4.4 the guide window also said so near the guide's
+start, with a button to `from`; 0.4.5 took that note out.)
 
 ## Validation
 

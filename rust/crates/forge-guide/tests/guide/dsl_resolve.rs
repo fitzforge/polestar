@@ -412,6 +412,26 @@ fn a_quest_collect_leads_to_the_droppers_near_the_quests_level_not_to_ones_3_or_
 	assert!(spot_list(&bark).iter().all(|s| near(s, 70.0, 70.0)), "{bark}");
 }
 
+// #4433: a kill's NPC friendly to Alliance, Horde or both carries that side (`npcFaction`, the data's npc `faction`),
+// so the target button searches it by its plain name (Lazy Peon, Mountaineer Dolf); a hostile one, one with another
+// faction value, and a kill named only by its target carry none.
+#[test]
+fn a_kill_of_an_npc_friendly_to_alliance_horde_or_both_carries_its_side_a_hostile_one_none_4433() {
+	let t = core_with(|t| {
+		let npcs = t.get_mut("npcs").unwrap();
+		for (id, side) in [("95001", json!("A")), ("95002", json!("H")), ("95003", json!("AH")), ("95004", Value::Null), ("704", json!("M"))] {
+			npcs[id]["faction"] = side;
+		}
+	});
+	let r =
+		compile_with(&guide_text(&["step One", "  kill 95001", "  kill 95002", "  kill 95003", "  kill 95004", "  kill 704", "  kill \"Nameless Thing\""]), &data_from(&t, Value::Null, Value::Null));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let g: Vec<Value> = r.steps().iter().flat_map(|s| s["goals"].as_array().cloned().unwrap_or_default()).collect();
+	let sides: Vec<Value> = g.iter().map(|g| get(g, "npcFaction")).collect();
+	assert_eq!(sides, json!(["A", "H", "AH", null, null, null]).as_array().unwrap().clone());
+	assert_match(&emit(&r.guides), r#"\{ t = "kill", target = "Lone Kobold", npc = 95002, npcFaction = "H", map = "#);
+}
+
 #[test]
 fn kill_goals_carry_the_spawn_areas_of_their_mob_nearest_to_the_chosen_point_first_every_other_place_as_an_alternative_single_spawns_get_none() {
 	let (g, _) = goals_of(&["step One", "  goto 41,71", "  kill 95021", "  goto 44,70", "  kill 95021", "  kill 823"]);
@@ -839,4 +859,35 @@ fn a_use_goal_names_the_creatures_the_quest_mechanics_say_its_item_works_on_2238
 	assert_eq!(g[1]["fromNpcs"][1], json!({ "npc": 95932, "npcName": "Cliff Ram" }));
 	assert_eq!(ids(2), json!([95931, 95932]), "no quest: every quest's for the item");
 	assert_eq!(ids(3), Value::Null, "an item no quest's mechanics name creatures for");
+}
+
+// #5333 (chazragg, Screecher Spirits): Yeh'kinya's Bramble is used on a slain Rogue Vale Screecher and calls up the
+// Screecher Spirit, so the target list named the spirit alone, never the screechers to kill first. A `use` goal also
+// names the creatures a `summon-by-item` param says its item is used `on`.
+#[test]
+fn a_use_goal_names_the_creatures_a_summon_by_item_mechanic_uses_its_item_on_5333() {
+	let dir = data_dir_with("summon-on", &data_dir(), |raw| {
+		raw.get_mut("quests.json").unwrap()["95950"] = json!({ "id": 95950, "title": "Ram Spirits", "level": 5, "minLevel": 1, "races": null, "classes": null,
+			"start": { "npc": [95954], "object": [], "item": [] }, "end": { "npc": [95954], "object": [] }, "pre": [], "excl": [], "next": null,
+			"objectives": [{ "type": "kill", "id": 95953, "count": 3, "text": "Ram Spirit" }],
+			"objectiveText": "", "zone": 1429, "xp": 250, "source": ["fixture"] });
+		raw.get_mut("items.json").unwrap()["95960"] = json!({ "id": 95960, "name": "Ram Bramble", "drops": { "npc": {}, "object": {} }, "vendors": [] });
+		for (id, name, faction) in [(95951, "Old Ram", Value::Null), (95952, "Cliff Ram", Value::Null), (95953, "Ram Spirit", json!("AH")), (95954, "Ram Herder", json!("AH"))] {
+			raw.get_mut("npcs.json").unwrap()[id.to_string()] = json!({ "id": id, "name": name, "level": 5, "faction": faction, "spawns": { "1429": { "f": "e", "pts": [[55, 55]] } } });
+		}
+		raw.insert(
+			"mechanics.json".into(),
+			json!({ "schema": 1, "sources": [], "quests": {
+			"95950": { "kinds": [{ "kind": "summon-by-item", "confidence": "high" }],
+				"params": [{ "kind": "summon-by-item", "item": 95960, "npc": 95953, "npcName": "Ram Spirit", "on": [95951, 95952], "source": "correction" }] } } }),
+		);
+	});
+	let lines = ["step One", "  accept 95950", "  use 95960 quest 95950.1 @55,55", "  talk 95953 quest 95950.1"];
+	let r = compile_with(&guide_text(&lines), &forge_guide::data::load_data(&dir).unwrap());
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let steps = r.steps();
+	let g = &steps[0]["goals"];
+	let ids = |i: usize| json!(g[i]["fromNpcs"].as_array().map(|l| l.iter().map(|n| n["npc"].clone()).collect::<Vec<_>>()));
+	assert_eq!(ids(1), json!([95951, 95952]), "the creatures the bramble is used on: {}", g[1]);
+	assert_eq!(g[1]["fromNpcs"][0], json!({ "npc": 95951, "npcName": "Old Ram" }));
 }
