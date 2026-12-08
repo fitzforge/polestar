@@ -626,15 +626,24 @@ local function loadHidden()
 end
 
 -- Polestar's sounds, each tied to something it shows, go through these:
--- silent while Polestar is hidden, an `arrow` sound (the arrival chime)
--- while hiding takes the arrow. -> the client's answer, false when silent
-function ns.PlaySound(kit, channel, arrow)
-	if not PlaySound or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+-- silent with "Polestar sounds" off (ui.sounds, Setup > General > Sounds)
+-- and while Polestar is hidden. `kind` "arrow" (the arrival chime) is silent
+-- only while hiding takes the arrow; "game" (a game in the Arcade) keeps the
+-- game's own sound switch and plays whatever ui.sounds says.
+-- -> the client's answer, false when silent
+local function silent(kind)
+	if kind ~= "game" and not ns.Get("ui.sounds") then return true end
+	if kind == "arrow" then return ns.ArrowHidden() end
+	return hidden
+end
+
+function ns.PlaySound(kit, channel, kind)
+	if not PlaySound or silent(kind) then return false end
 	return PlaySound(kit, channel)
 end
 
-function ns.PlaySoundFile(file, channel, arrow)
-	if not PlaySoundFile or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+function ns.PlaySoundFile(file, channel, kind)
+	if not PlaySoundFile or silent(kind) then return false end
 	return PlaySoundFile(file, channel)
 end
 
@@ -1618,7 +1627,10 @@ end
 -- reward, buttons upgraded, junk sold): silent with Settings > Guide >
 -- Window > Show and hide > Chat messages off (#2527). Errors and command replies use
 -- ns.Print.
-ns.RegisterDefaults("ui", { chatMessages = true })
+ns.RegisterDefaults("ui", {
+	chatMessages = true,
+	sounds = true, -- "Polestar sounds": every sound ns.PlaySound plays (the Arcade's games apart)
+})
 function ns.Notice(...)
 	if ns.Get("ui.chatMessages") == false then return end
 	ns.Print(...)
