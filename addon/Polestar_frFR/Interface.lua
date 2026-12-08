@@ -3832,6 +3832,8 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 -- L["Turkish"] = ""
 L["The language Polestar shows and the sounds it plays."] = "La langue qu'affiche Polestar et les sons qu'il joue."
+-- L["Wait for Wayfarer"] = ""
+-- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
@@ -4946,6 +4948,22 @@ L["Steps fixed in dozens of zones. Found something off? Type %s."] = "Étapes co
 -- L["Hide quest log notices"] = ""
 -- L["Turn off the \"quests aren't part of your route\" line and the guide window's other quest log notices."] = ""
 -- L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."] = ""
+-- L["Ground trail (beta)"] = ""
+-- L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = ""
+-- L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = ""
+-- L["Getting there"] = ""
+-- L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = ""
+-- L["Free mode, steadier"] = ""
+-- L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = ""
+-- L["Several dungeons, one trip"] = ""
+-- L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = ""
+-- L["End of a guide"] = ""
+-- L["The window says where you'll stand next and has a Start button for the next guide."] = ""
+-- L["Your way"] = ""
+-- L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = ""
+-- L["Polestar in Turkish"] = ""
+-- L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = ""
+-- L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = ""
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "Longue chaîne : %d quêtes dans %d zones sur %d continents"
@@ -6679,6 +6697,7 @@ L["Game menu click"] = "Clic du menu du jeu"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Le clic du bouton de Polestar dans le menu du jeu, comme cliquent les boutons du menu lui-même."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Un court carillon quand une carte d'avertissement arrive, et la première fois que la carte d'une suite de quêtes de classe s'affiche. Inactif quand les effets sonores du jeu sont coupés."
 L["Rare alert sound"] = "Son de l'alerte de rare"
+
 -- UI/Marks.lua
 -- L["Marked items"] = ""
 -- L["Clear all"] = ""
