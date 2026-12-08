@@ -44,7 +44,7 @@
 			{ "node": "tests/dungeons-pickups.test.js", "test": "the chosen dungeons are one route: their givers in the cheapest order, not one dungeon after the other" }
 		] },
 		"4128": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-guide-end.rs", "test": "the_last_hand_in_done_before_the_rest_says_how_many_steps_are_left_and_the_end_comes_with_the_rest" }
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-guide-end.rs", "test": "the_last_hand_in_done_before_the_rest_ends_the_guide_and_the_steps_left_stay_open" }
 		] },
 		"4284": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-smart.rs", "test": "a_miscellaneous_item_collection_guide_does_not_show_the_outleveled_notice_4284" }
