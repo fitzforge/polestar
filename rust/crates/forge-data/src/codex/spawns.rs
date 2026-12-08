@@ -194,11 +194,7 @@ pub fn spawns_of(by_map: &V, zones: &V, frames: &V, exact: bool) -> Vec<Spawn> {
 /// How many spawn points an entity has on the maps `zones` keeps (Undef: all), the reference data's `pts` and
 /// `more` alike: how many of it stand in the world, which the capped places of `spawns_of` no longer tell.
 pub fn spawn_count(by_map: &V, zones: &V) -> usize {
-	super::util::oentries(by_map)
-		.into_iter()
-		.filter(|(map, _)| !zones.is_object() || zones.get(map).truthy())
-		.map(|(_, s)| s.get("pts").items().len() + s.get("more").items().len())
-		.sum()
+	super::util::oentries(by_map).into_iter().filter(|(map, _)| !zones.is_object() || zones.get(map).truthy()).map(|(_, s)| s.get("pts").items().len() + s.get("more").items().len()).sum()
 }
 
 /// Spawns back from a record's `spawns` value.
