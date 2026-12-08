@@ -2405,9 +2405,9 @@ do
 					note = "South along the beach past the pirate camp to {area:385}, on the coast. The Theramore Marines and Preservers (15-16) drop the medals; {npc:3393} (20) and the two cannoneers (19) stand in the keep and on its walls.\nCareful: Each named target is linked to a healer and guards, and Fairmount has three extra marines with her. Killing the healer first makes the fight easier.",
 					goals = {
 						{ t = "collect", quest = 891, title = "The Guns of Northwatch", item = 5078, itemName = "Theramore Medal", count = 10, oi = 4, map = 1413, x = 62.01, y = 51.66, z = 10.4, f = "e", spotsPacked = "62.1,52.2,9.5,55,5;61.4,53.5,23.6,40,8,,17;62.2,53.7,22.2,39,4,,17;60.7,52.3,30,52,4;61.7,55.1,96.2,65,11,,20;60.5,54.9,130.1,63,9,,19;62.7,56.6,92.8,56,7,1,19", lvl = 16, from = "Theramore Marine", fromKind = "npc", fromFaction = "A", fromAlso = "Captain Fairmount", fromId = 3385, fromAlsoId = 3393, fromNpcs = { { npc = 3385, npcName = "Theramore Marine" }, { npc = 3393, npcName = "Captain Fairmount" }, { npc = 3454, npcName = "Cannoneer Smythe" }, { npc = 3455, npcName = "Cannoneer Whessan" }, { npc = 3386, npcName = "Theramore Preserver" } } },
-						{ t = "kill", quest = 891, title = "The Guns of Northwatch", target = "Captain Fairmount", npc = 3393, count = 1, oi = 1, map = 1413, x = 61.85, y = 54.65, z = 96.3, f = "e", note = "On the top floor" },
-						{ t = "kill", quest = 891, title = "The Guns of Northwatch", target = "Cannoneer Whessan", npc = 3455, count = 1, oi = 2, map = 1413, x = 60.43, y = 54.77, z = 130.1, f = "e", note = "On the top floor" },
-						{ t = "kill", quest = 891, title = "The Guns of Northwatch", target = "Cannoneer Smythe", npc = 3454, count = 1, oi = 3, map = 1413, x = 63.18, y = 56.64, z = 130.9, f = "e", note = "Upstairs" },
+						{ t = "kill", quest = 891, title = "The Guns of Northwatch", target = "Captain Fairmount", npc = 3393, npcFaction = "A", count = 1, oi = 1, map = 1413, x = 61.85, y = 54.65, z = 96.3, f = "e", note = "On the top floor" },
+						{ t = "kill", quest = 891, title = "The Guns of Northwatch", target = "Cannoneer Whessan", npc = 3455, npcFaction = "A", count = 1, oi = 2, map = 1413, x = 60.43, y = 54.77, z = 130.1, f = "e", note = "On the top floor" },
+						{ t = "kill", quest = 891, title = "The Guns of Northwatch", target = "Cannoneer Smythe", npc = 3454, npcFaction = "A", count = 1, oi = 3, map = 1413, x = 63.18, y = 56.64, z = 130.9, f = "e", note = "Upstairs" },
 					},
 				},
 				{
@@ -3792,16 +3792,16 @@ do
 					note = "A few steps east of {npc:14242}'s tree, a small camp: two Encroaching Soldiers and the {npc:268623} for Logmar. The {npc:268623} is elite: grouping up is advised.",
 					when = { { k = "group", q = 97250 } },
 					goals = {
-						{ t = "kill", quest = 97250, title = "Wrongly Blamed, Justly Corrected", target = "Encroaching Soldier", npc = 268622, count = 2, oi = 1, map = 1413, x = 48.8, y = 77, f = "e", spotsPacked = "48.97,77.11,,32,1", lvl = 23 },
-						{ t = "kill", quest = 97250, title = "Wrongly Blamed, Justly Corrected", target = "Outraged Pillager", npc = 268623, count = 1, oi = 2, map = 1413, x = 48.8, y = 77, f = "e", spotsPacked = "48.96,77.12,,31,1", lvl = 23, group = { kind = "elite", lvl = 23, rank = 1 } },
+						{ t = "kill", quest = 97250, title = "Wrongly Blamed, Justly Corrected", target = "Encroaching Soldier", npc = 268622, npcFaction = "A", count = 2, oi = 1, map = 1413, x = 48.8, y = 77, f = "e", spotsPacked = "48.97,77.11,,32,1", lvl = 23 },
+						{ t = "kill", quest = 97250, title = "Wrongly Blamed, Justly Corrected", target = "Outraged Pillager", npc = 268623, npcFaction = "A", count = 1, oi = 2, map = 1413, x = 48.8, y = 77, f = "e", spotsPacked = "48.96,77.12,,31,1", lvl = 23, group = { kind = "elite", lvl = 23, rank = 1 } },
 					},
 				},
 				{
 					title = "{area:359}",
 					note = "South of Gann, the Bael'dun dwarves dig at {area:359}. Excavators and Foremen work the pit; {npc:3392} (26) carries the journal: pull him alone.\nCareful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight.",
 					goals = {
-						{ t = "kill", quest = 843, title = "Gann's Reclamation", target = "Bael'dun Excavator", npc = 3374, count = 15, oi = 1, map = 1413, x = 47.06, y = 83.87, z = 90.1, f = "e", spotsPacked = "47.3,84.3,50.3,42,5;47.2,85.6,54.9,46,6;48,85,51.2,15,2;48.1,86.1,52.6,23,3", lvl = 22 },
-						{ t = "kill", quest = 843, title = "Gann's Reclamation", target = "Bael'dun Foreman", npc = 3375, count = 5, oi = 2, map = 1413, x = 47.41, y = 84.32, z = 50.3, f = "e", spotsPacked = "47.6,84.6,50.3,27,2;47.4,85.5,50.8,15,1;48.1,85.9,50.3,15,1", lvl = 23, note = "{npc:3375} walks around {area:359}: look inside the circle on the map" },
+						{ t = "kill", quest = 843, title = "Gann's Reclamation", target = "Bael'dun Excavator", npc = 3374, npcFaction = "A", count = 15, oi = 1, map = 1413, x = 47.06, y = 83.87, z = 90.1, f = "e", spotsPacked = "47.3,84.3,50.3,42,5;47.2,85.6,54.9,46,6;48,85,51.2,15,2;48.1,86.1,52.6,23,3", lvl = 22 },
+						{ t = "kill", quest = 843, title = "Gann's Reclamation", target = "Bael'dun Foreman", npc = 3375, npcFaction = "A", count = 5, oi = 2, map = 1413, x = 47.41, y = 84.32, z = 50.3, f = "e", spotsPacked = "47.6,84.6,50.3,27,2;47.4,85.5,50.8,15,1;48.1,85.9,50.3,15,1", lvl = 23, note = "{npc:3375} walks around {area:359}: look inside the circle on the map" },
 						{ t = "collect", quest = 843, title = "Gann's Reclamation", item = 5006, itemName = "Khazgorm's Journal", count = 1, oi = 3, map = 1413, x = 47.5, y = 85.06, z = 50.9, f = "e", spotsPacked = "47.6,85.5,50.3,37,3;48.3,86.2,50.3,15,1", lvl = 26, from = "Prospector Khazgorm", fromKind = "npc", fromFaction = "A", fromId = 3392, fromNpcs = { { npc = 3392, npcName = "Prospector Khazgorm" } } },
 					},
 				},
@@ -4046,9 +4046,9 @@ do
 						{ t = "collect", quest = 1058, title = "Jin'Zil's Forest Magic", item = 5582, itemName = "Stonetalon Sap", count = 5, oi = 1, map = 1442, x = 36.8, y = 19.5, f = "e", spotsPacked = "36.8,19.5,277.8,69,5,,23;38.2,15.4,275.7,52,1,,23;33.9,17.5,289,100,8,,23;40,12.5,272.1,52,1,,23;38.1,10.1,244.9,52,2,,23;46.8,29.5,179,52,1,1,23;49.25,36.09,,120,,1", from = "Sap Beast", fromKind = "npc", fromId = 4020, fromNpcs = { { npc = 4020, npcName = "Sap Beast" } } },
 						{ t = "collect", quest = 1058, title = "Jin'Zil's Forest Magic", item = 5584, itemName = "Twilight Whisker", count = 5, oi = 2, map = 1442, x = 39.57, y = 17.74, z = 284.4, f = "e", spotsPacked = "39.6,17.7,284.4,47,1;39.64,14.03,,70;33.9,9,264.3,53,5;32,11,295.8,76,8", lvl = 24, from = "Twilight Runner", fromKind = "npc", fromId = 4067, fromNpcs = { { npc = 4067, npcName = "Twilight Runner" } } },
 						{ t = "collect", quest = 1058, title = "Jin'Zil's Forest Magic", item = 5583, itemName = "Fey Dragon Scale", count = 1, oi = 4, map = 1442, x = 39.77, y = 13.76, z = 277.2, f = "e", spotsPacked = "33.13,13.21,282.2,0,,,27;37.41,20.93,281.8,0;39.77,13.76,277.2,0", lvl = 25, from = "Fey Dragon", fromKind = "npc", fromAlso = "Wily Fey Dragon", fromId = 4016, fromAlsoId = 4017, fromNpcs = { { npc = 4016, npcName = "Fey Dragon" }, { npc = 4017, npcName = "Wily Fey Dragon" } } },
-						{ t = "kill", quest = 1087, title = "Cenarius' Legacy", target = "Daughter of Cenarius", npc = 4053, count = 4, oi = 2, map = 1442, x = 38.31, y = 13.29, z = 269.3, f = "e", spotsPacked = "38.3,13.3,269.3,15,1;36.5,13.1,262.8,15,1;36.7,15.6,269.7,15,1;35.3,11.6,267.6,19,2", lvl = 25 },
-						{ t = "kill", quest = 1087, title = "Cenarius' Legacy", target = "Son of Cenarius", npc = 4057, count = 4, oi = 1, map = 1442, x = 37.45, y = 13.14, z = 267.3, f = "e", spotsPacked = "37.6,12.3,267,42,3;35.6,12.9,263.1,17,2;35.9,10.5,256.9,15,1,1;35.4,15.3,272,15,1,1", lvl = 25 },
-						{ t = "kill", quest = 1087, title = "Cenarius' Legacy", target = "Cenarion Botanist", npc = 4051, count = 4, oi = 3, map = 1442, x = 36.97, y = 14.98, z = 267.3, f = "e", spotsPacked = "36.5,14.8,267.3,28,2;36.4,11.9,263.5,15,1;34.7,12.4,263.7,15,1", lvl = 24 },
+						{ t = "kill", quest = 1087, title = "Cenarius' Legacy", target = "Daughter of Cenarius", npc = 4053, npcFaction = "A", count = 4, oi = 2, map = 1442, x = 38.31, y = 13.29, z = 269.3, f = "e", spotsPacked = "38.3,13.3,269.3,15,1;36.5,13.1,262.8,15,1;36.7,15.6,269.7,15,1;35.3,11.6,267.6,19,2", lvl = 25 },
+						{ t = "kill", quest = 1087, title = "Cenarius' Legacy", target = "Son of Cenarius", npc = 4057, npcFaction = "A", count = 4, oi = 1, map = 1442, x = 37.45, y = 13.14, z = 267.3, f = "e", spotsPacked = "37.6,12.3,267,42,3;35.6,12.9,263.1,17,2;35.9,10.5,256.9,15,1,1;35.4,15.3,272,15,1,1", lvl = 25 },
+						{ t = "kill", quest = 1087, title = "Cenarius' Legacy", target = "Cenarion Botanist", npc = 4051, npcFaction = "A", count = 4, oi = 3, map = 1442, x = 36.97, y = 14.98, z = 267.3, f = "e", spotsPacked = "36.5,14.8,267.3,28,2;36.4,11.9,263.5,15,1;34.7,12.4,263.7,15,1", lvl = 24 },
 					},
 				},
 				{
@@ -4212,7 +4212,7 @@ do
 					note = "The night elf {quest:6503} (23-24) stalk the woods south and south-east of the lumber camp; they stealth, so watch for them.",
 					when = { { k = "onquest", q = { 6503 } } },
 					goals = {
-						{ t = "kill", quest = 6503, title = "Ashenvale Outrunners", target = "Ashenvale Outrunner", npc = 12856, count = 9, oi = 1, map = 1440, x = 72.5, y = 69.5, z = 92.2, f = "e", spotsPacked = "73.04,72.1,70.1,158,12,,24;68.65,73.03,,22,,1" },
+						{ t = "kill", quest = 6503, title = "Ashenvale Outrunners", target = "Ashenvale Outrunner", npc = 12856, npcFaction = "A", count = 9, oi = 1, map = 1440, x = 72.5, y = 69.5, z = 92.2, f = "e", spotsPacked = "73.04,72.1,70.1,158,12,,24;68.65,73.03,,22,,1" },
 					},
 				},
 				{
@@ -4379,7 +4379,7 @@ do
 						{ t = "turnin", quest = 1512, title = "Love's Gift", npc = 5875, npcName = "Gan'rul Bloodeye", map = 1454, x = 48.29, y = 45.5, z = -14.8, spotsPacked = "48.3,45.5,-14.8,15,4" },
 						{ t = "accept", quest = 1513, title = "The Binding", npc = 5875, npcName = "Gan'rul Bloodeye", minLevel = 20, qlvl = 20, pre = { 1512 }, closedBy = { 1472 }, endNpcs = { 5875 }, xp = 1150, preTitles = { [1472] = "Devourer of Souls", [1512] = "Love's Gift" }, map = 1454, x = 48.25, y = 45.34, z = -14.8, spotsPacked = "48.3,45.5,-14.8,15,4" },
 						{ t = "use", item = 6626, itemName = "Dogran's Pendant", map = 1454, x = 49.4, y = 50, f = "e" },
-						{ t = "kill", quest = 1513, title = "The Binding", target = "Summoned Succubus", npc = 5677, count = 1, oi = 1, map = 1454, x = 49.43, y = 50.04, f = "e" },
+						{ t = "kill", quest = 1513, title = "The Binding", target = "Summoned Succubus", npc = 5677, npcFaction = "AH", count = 1, oi = 1, map = 1454, x = 49.43, y = 50.04, f = "e" },
 						{ t = "turnin", quest = 1513, title = "The Binding", npc = 5875, npcName = "Gan'rul Bloodeye", map = 1454, x = 48.22, y = 45.87, z = -14.8, spotsPacked = "48.3,45.5,-14.8,15,4" },
 					},
 				},
@@ -4474,8 +4474,8 @@ do
 					title = "{zone:1421}: kill these as you meet them",
 					note = "South down the road past Pyrewood: Dalaran Watchers and Wizards patrol the roads around {area:233}, and south-west of the town the Ravenclaw Drudgers and Guardians haunt the ruins of {quest:516} in the south-east of the forest. Careful: High Order Mages (30) walk the same roads among the Watchers and Wizards: leave them.",
 					goals = {
-						{ t = "kill", quest = 95981, title = "Watching the Roads", target = "Dalaran Wizard", npc = 1889, count = 8, oi = 2, map = 1421, x = 64.85, y = 49.82, z = 44.2, f = "e", spotsPacked = "65.6,50,40.9,40,3,,20;65.2,52.3,46.3,40,1,,20;65.4,56.4,61.2,40,1,,20;64.02,58.84,63.9,45,6,,20;63.26,65.21,69.5,15,2,,20;62.34,70.35,,15;64.1,73.6,102.4,53,3,,20;65.1,76.4,88.3,45,4,,20;66.3,78.2,88.8,40,1,,20;62.6,76.3,96.1,40,2,,20;57.6,77.5,94,40,1,,20", spread = true, carriedTo = "forever/horde/06-hillsbrad-foothills" },
-						{ t = "kill", quest = 95981, title = "Watching the Roads", target = "Dalaran Watcher", npc = 1888, count = 8, oi = 1, map = 1421, x = 65.17, y = 56.32, z = 60.4, f = "e", spotsPacked = "64.4,56.9,61.8,40,4;65.7,58.5,63.9,40,3;63.5,59.5,64,46,4;64.6,62.8,64.7,40,2;62.5,73.9,94.8,40,2;62.8,76.7,95.7,40,8;61.7,79.9,91,40,2;59.4,80.2,89.6,40,2;57.8,78.2,98.3,40,2;56,78,81.3,40,1;60.3,75.8,96.3,40,4", spread = true, lvl = 19, carriedTo = "forever/horde/06-hillsbrad-foothills" },
+						{ t = "kill", quest = 95981, title = "Watching the Roads", target = "Dalaran Wizard", npc = 1889, npcFaction = "A", count = 8, oi = 2, map = 1421, x = 64.85, y = 49.82, z = 44.2, f = "e", spotsPacked = "65.6,50,40.9,40,3,,20;65.2,52.3,46.3,40,1,,20;65.4,56.4,61.2,40,1,,20;64.02,58.84,63.9,45,6,,20;63.26,65.21,69.5,15,2,,20;62.34,70.35,,15;64.1,73.6,102.4,53,3,,20;65.1,76.4,88.3,45,4,,20;66.3,78.2,88.8,40,1,,20;62.6,76.3,96.1,40,2,,20;57.6,77.5,94,40,1,,20", spread = true, carriedTo = "forever/horde/06-hillsbrad-foothills" },
+						{ t = "kill", quest = 95981, title = "Watching the Roads", target = "Dalaran Watcher", npc = 1888, npcFaction = "A", count = 8, oi = 1, map = 1421, x = 65.17, y = 56.32, z = 60.4, f = "e", spotsPacked = "64.4,56.9,61.8,40,4;65.7,58.5,63.9,40,3;63.5,59.5,64,46,4;64.6,62.8,64.7,40,2;62.5,73.9,94.8,40,2;62.8,76.7,95.7,40,8;61.7,79.9,91,40,2;59.4,80.2,89.6,40,2;57.8,78.2,98.3,40,2;56,78,81.3,40,1;60.3,75.8,96.3,40,4", spread = true, lvl = 19, carriedTo = "forever/horde/06-hillsbrad-foothills" },
 						{ t = "kill", quest = 516, title = "Beren's Peril", target = "Ravenclaw Guardian", npc = 1973, count = 6, oi = 2, map = 1421, x = 59.66, y = 69.88, z = 130.7, f = "e", spotsPacked = "59.4,71,133.2,35,5;57.6,70.7,117.5,48,6", lvl = 21, note = "Below ground", carriedTo = "forever/horde/06-hillsbrad-foothills" },
 						{ t = "kill", quest = 516, title = "Beren's Peril", target = "Ravenclaw Drudger", npc = 1974, count = 6, oi = 1, map = 1421, x = 59.64, y = 70.76, z = 131.8, f = "e", spotsPacked = "60.1,71.7,131.4,33,3;57.9,70.6,117.7,53,6;60.3,74,118.8,15,1", lvl = 20, carriedTo = "forever/horde/06-hillsbrad-foothills" },
 					},
@@ -4593,10 +4593,10 @@ do
 					title = "{area:286}",
 					note = "The farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere. {npc:2451} tends the field south of the farms. Careful: Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields.",
 					goals = {
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmer", npc = 2266, count = 6, oi = 1, map = 1424, x = 36.38, y = 39.77, z = 54.3, f = "e", spotsPacked = "35.3,41,54.5,55,4;35,38,54.4,15,2;34.9,45.9,46.2,38,4;33,35.2,55.5,42,5;30.9,37.6,54.6,56,7", lvl = 24 },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmhand", npc = 2360, count = 6, oi = 2, map = 1424, x = 36.82, y = 39.58, z = 55.1, f = "e", spotsPacked = "35.1,40.7,54.6,61,11;35.2,38,54.5,15,2;32.5,35.6,54.9,28,3;30.7,37.7,54.6,46,7", lvl = 23 },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Ray", npc = 232, count = 1, oi = 3, map = 1424, x = 33.22, y = 34.76, z = 60.4, f = "e" },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Getz", npc = 2403, count = 1, oi = 4, map = 1424, x = 35.2, y = 38, f = "e", spotsPacked = "35.5,39.1,,30,4", lvl = 24 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmer", npc = 2266, npcFaction = "A", count = 6, oi = 1, map = 1424, x = 36.38, y = 39.77, z = 54.3, f = "e", spotsPacked = "35.3,41,54.5,55,4;35,38,54.4,15,2;34.9,45.9,46.2,38,4;33,35.2,55.5,42,5;30.9,37.6,54.6,56,7", lvl = 24 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmhand", npc = 2360, npcFaction = "A", count = 6, oi = 2, map = 1424, x = 36.82, y = 39.58, z = 55.1, f = "e", spotsPacked = "35.1,40.7,54.6,61,11;35.2,38,54.5,15,2;32.5,35.6,54.9,28,3;30.7,37.7,54.6,46,7", lvl = 23 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Ray", npc = 232, npcFaction = "A", count = 1, oi = 3, map = 1424, x = 33.22, y = 34.76, z = 60.4, f = "e" },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Getz", npc = 2403, npcFaction = "A", count = 1, oi = 4, map = 1424, x = 35.2, y = 38, f = "e", spotsPacked = "35.5,39.1,,30,4", lvl = 24 },
 					},
 				},
 				{
@@ -4629,7 +4629,7 @@ do
 					title = "{area:286}: kill these as you meet them",
 					note = "The Peasants work the fields south of the farmhouses.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields.",
 					goals = {
-						{ t = "kill", quest = 528, title = "Battle of Hillsbrad", target = "Hillsbrad Peasant", npc = 2267, count = 15, oi = 1, map = 1424, x = 30.27, y = 40.31, z = 56.9, f = "e", spotsPacked = "30.2,41.7,56.7,47,4;35,46,45.9,52,9;30.8,45.4,53.8,15,1,1;35.4,42,55.1,15,1,1", lvl = 25 },
+						{ t = "kill", quest = 528, title = "Battle of Hillsbrad", target = "Hillsbrad Peasant", npc = 2267, npcFaction = "A", count = 15, oi = 1, map = 1424, x = 30.27, y = 40.31, z = 56.9, f = "e", spotsPacked = "30.2,41.7,56.7,47,4;35,46,45.9,52,9;30.8,45.4,53.8,15,1,1;35.4,42,55.1,15,1,1", lvl = 25 },
 					},
 				},
 				{
@@ -5130,7 +5130,7 @@ do
 					title = "{quest:6503}",
 					note = "The night elf {quest:6503} (23-24) stalk the woods south and south-east of the lumber camp; they stealth, so watch for them.",
 					goals = {
-						{ t = "kill", quest = 6503, title = "Ashenvale Outrunners", target = "Ashenvale Outrunner", npc = 12856, count = 9, oi = 1, map = 1440, x = 72.5, y = 69.5, z = 92.2, f = "e", spotsPacked = "73.04,72.1,70.1,158,12,,24;68.65,73.03,,22,,1" },
+						{ t = "kill", quest = 6503, title = "Ashenvale Outrunners", target = "Ashenvale Outrunner", npc = 12856, npcFaction = "A", count = 9, oi = 1, map = 1440, x = 72.5, y = 69.5, z = 92.2, f = "e", spotsPacked = "73.04,72.1,70.1,158,12,,24;68.65,73.03,,22,,1" },
 					},
 				},
 				{
@@ -5986,10 +5986,10 @@ do
 					note = "West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way.",
 					when = { { k = "turnedin", neg = true, q = 528 } },
 					goals = {
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmer", npc = 2266, count = 6, oi = 1, map = 1424, x = 36.38, y = 39.77, z = 54.3, f = "e", spotsPacked = "35.3,41,54.5,55,4;35,38,54.4,15,2;34.9,45.9,46.2,38,4;33,35.2,55.5,42,5;30.9,37.6,54.6,56,7", lvl = 24 },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmhand", npc = 2360, count = 6, oi = 2, map = 1424, x = 36.82, y = 39.58, z = 55.1, f = "e", spotsPacked = "35.1,40.7,54.6,61,11;35.2,38,54.5,15,2;32.5,35.6,54.9,28,3;30.7,37.7,54.6,46,7", lvl = 23 },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Ray", npc = 232, count = 1, oi = 3, map = 1424, x = 33.22, y = 34.76, z = 60.4, f = "e" },
-						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Getz", npc = 2403, count = 1, oi = 4, map = 1424, x = 35.2, y = 38, f = "e", spotsPacked = "35.5,39.1,,30,4", lvl = 24 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmer", npc = 2266, npcFaction = "A", count = 6, oi = 1, map = 1424, x = 36.38, y = 39.77, z = 54.3, f = "e", spotsPacked = "35.3,41,54.5,55,4;35,38,54.4,15,2;34.9,45.9,46.2,38,4;33,35.2,55.5,42,5;30.9,37.6,54.6,56,7", lvl = 24 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Hillsbrad Farmhand", npc = 2360, npcFaction = "A", count = 6, oi = 2, map = 1424, x = 36.82, y = 39.58, z = 55.1, f = "e", spotsPacked = "35.1,40.7,54.6,61,11;35.2,38,54.5,15,2;32.5,35.6,54.9,28,3;30.7,37.7,54.6,46,7", lvl = 23 },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Ray", npc = 232, npcFaction = "A", count = 1, oi = 3, map = 1424, x = 33.22, y = 34.76, z = 60.4, f = "e" },
+						{ t = "kill", quest = 527, title = "Battle of Hillsbrad", target = "Farmer Getz", npc = 2403, npcFaction = "A", count = 1, oi = 4, map = 1424, x = 35.2, y = 38, f = "e", spotsPacked = "35.5,39.1,,30,4", lvl = 24 },
 					},
 				},
 				{
@@ -6006,7 +6006,7 @@ do
 					note = "Back to the fields: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping.",
 					when = { { k = "turnedin", neg = true, q = 528 } },
 					goals = {
-						{ t = "kill", quest = 528, title = "Battle of Hillsbrad", target = "Hillsbrad Peasant", npc = 2267, count = 15, oi = 1, map = 1424, x = 35.41, y = 42.01, z = 55.1, f = "e", spotsPacked = "35,46,45.9,52,9;30.2,41.7,56.7,47,4;35.4,42,55.1,15,1,1;30.8,45.4,53.8,15,1,1", lvl = 25 },
+						{ t = "kill", quest = 528, title = "Battle of Hillsbrad", target = "Hillsbrad Peasant", npc = 2267, npcFaction = "A", count = 15, oi = 1, map = 1424, x = 35.41, y = 42.01, z = 55.1, f = "e", spotsPacked = "35,46,45.9,52,9;30.2,41.7,56.7,47,4;35.4,42,55.1,15,1,1;30.8,45.4,53.8,15,1,1", lvl = 25 },
 					},
 				},
 				{
@@ -6069,11 +6069,11 @@ do
 					note = "West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town; {npc:2451} works the field south-east of the town.",
 					when = { { k = "turnedin", neg = true, q = 529 } },
 					goals = {
-						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Blacksmith Verringtan", npc = 2404, count = 1, oi = 1, map = 1424, x = 32.11, y = 44.42, z = 49.4, f = "e" },
-						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Hillsbrad Apprentice Blacksmith", npc = 2265, count = 4, oi = 2, map = 1424, x = 31.61, y = 44.48, z = 51.6, f = "e", spotsPacked = "32.32,45.51,48.2,31,3", lvl = 25 },
+						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Blacksmith Verringtan", npc = 2404, npcFaction = "A", count = 1, oi = 1, map = 1424, x = 32.11, y = 44.42, z = 49.4, f = "e" },
+						{ t = "kill", quest = 529, title = "Battle of Hillsbrad", target = "Hillsbrad Apprentice Blacksmith", npc = 2265, npcFaction = "A", count = 4, oi = 2, map = 1424, x = 31.61, y = 44.48, z = 51.6, f = "e", spotsPacked = "32.32,45.51,48.2,31,3", lvl = 25 },
 						{ t = "collect", quest = 529, title = "Battle of Hillsbrad", item = 3564, itemName = "Shipment of Iron", count = 1, oi = 3, map = 1424, x = 32, y = 45.5, z = 49.9, f = "e", note = "Inside", from = "Shipment of Iron", fromKind = "object", fromId = 1736 },
-						{ t = "kill", quest = 567, title = "Dangerous!", target = "Citizen Wilkes", npc = 2449, count = 1, oi = 2, map = 1424, x = 30.6, y = 40.5, f = "e", note = "{npc:2449}, on the west side of the town" },
-						{ t = "kill", quest = 567, title = "Dangerous!", target = "Farmer Kalaba", npc = 2451, count = 1, oi = 4, map = 1424, x = 35.88, y = 46.57, z = 46.1, f = "e", spotsPacked = "35.05,46.2,46.1,37,1" },
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Citizen Wilkes", npc = 2449, npcFaction = "A", count = 1, oi = 2, map = 1424, x = 30.6, y = 40.5, f = "e", note = "{npc:2449}, on the west side of the town" },
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Farmer Kalaba", npc = 2451, npcFaction = "A", count = 1, oi = 4, map = 1424, x = 35.88, y = 46.57, z = 46.1, f = "e", spotsPacked = "35.05,46.2,46.1,37,1" },
 					},
 				},
 				{
@@ -6099,11 +6099,11 @@ do
 					title = "Town hall",
 					note = "On to {area:287} town, south-west of the yeti caves. The town hall is on the town's west side: {npc:2335} (30) and {npc:2448} are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town. Every {area:287} human you kill from here on can drop a skull for Samsa: keep them.",
 					goals = {
-						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Hillsbrad Councilman", npc = 2387, count = 5, oi = 2, map = 1424, x = 32.06, y = 42.43, z = 51.1, f = "e", spotsPacked = "29.9,41.9,59.1,48,7;32.1,42.4,51.1,15,1,1;32.4,46.4,48,15,1,1", lvl = 26 },
+						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Hillsbrad Councilman", npc = 2387, npcFaction = "A", count = 5, oi = 2, map = 1424, x = 32.06, y = 42.43, z = 51.1, f = "e", spotsPacked = "29.9,41.9,59.1,48,7;32.1,42.4,51.1,15,1,1;32.4,46.4,48,15,1,1", lvl = 26 },
 						{ t = "interact", quest = 532, title = "Battle of Hillsbrad", object = 1761, objName = "Hillsbrad Proclamation", oi = 3, map = 1424, x = 29.73, y = 41.75, z = 61.5, f = "e", note = "{object:1761}, inside" },
 						{ t = "collect", quest = 532, title = "Battle of Hillsbrad", item = 3657, itemName = "Hillsbrad Town Registry", count = 1, oi = 4, map = 1424, x = 29.52, y = 41.53, z = 60.4, f = "e", note = "Inside", from = "Hillsbrad Town Registry", fromKind = "object", fromId = 1759 },
-						{ t = "kill", quest = 567, title = "Dangerous!", target = "Clerk Horrace Whitesteed", npc = 2448, count = 1, oi = 1, map = 1424, x = 29.51, y = 42.41, z = 59.1, f = "e", note = "Inside" },
-						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Magistrate Burnside", npc = 2335, count = 1, oi = 1, map = 1424, x = 29.67, y = 41.64, z = 60.5, f = "e", note = "Inside" },
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Clerk Horrace Whitesteed", npc = 2448, npcFaction = "A", count = 1, oi = 1, map = 1424, x = 29.51, y = 42.41, z = 59.1, f = "e", note = "Inside" },
+						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Magistrate Burnside", npc = 2335, npcFaction = "A", count = 1, oi = 1, map = 1424, x = 29.67, y = 41.64, z = 60.5, f = "e", note = "Inside" },
 					},
 				},
 				{
@@ -6138,9 +6138,9 @@ do
 					note = "Head south-west past {area:287} town to the {area:288}. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; {npc:2305} (30) and {npc:2450} (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most {area:287} humans drop one.",
 					goals = {
 						{ t = "goto", text = "{area:288}", area = 288, map = 1424, x = 27.6, y = 59.6, f = "e" },
-						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Hillsbrad Miner", npc = 2269, count = 10, oi = 2, map = 1424, x = 26.99, y = 58.02, z = 7.1, f = "e", spotsPacked = "28.2,56.5,20.2,53,10;30.9,58.3,3.7,46,7;29.7,53.7,14.5,74,9;31.9,54.7,14.1,22,3;31.8,52.5,9.6,23,5", lvl = 27 },
-						{ t = "kill", quest = 567, title = "Dangerous!", target = "Miner Hackett", npc = 2450, count = 1, oi = 3, map = 1424, x = 31.8, y = 52.7, f = "e" },
-						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Foreman Bonds", npc = 2305, count = 1, oi = 1, map = 1424, x = 31.21, y = 56.01, z = 9.1, f = "e", note = "Inside {area:288}" },
+						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Hillsbrad Miner", npc = 2269, npcFaction = "A", count = 10, oi = 2, map = 1424, x = 26.99, y = 58.02, z = 7.1, f = "e", spotsPacked = "28.2,56.5,20.2,53,10;30.9,58.3,3.7,46,7;29.7,53.7,14.5,74,9;31.9,54.7,14.1,22,3;31.8,52.5,9.6,23,5", lvl = 27 },
+						{ t = "kill", quest = 567, title = "Dangerous!", target = "Miner Hackett", npc = 2450, npcFaction = "A", count = 1, oi = 3, map = 1424, x = 31.8, y = 52.7, f = "e" },
+						{ t = "kill", quest = 539, title = "Battle of Hillsbrad", target = "Foreman Bonds", npc = 2305, npcFaction = "A", count = 1, oi = 1, map = 1424, x = 31.21, y = 56.01, z = 9.1, f = "e", note = "Inside {area:288}" },
 						{ t = "collect", quest = 546, title = "Souvenirs of Death", item = 3692, itemName = "Hillsbrad Human Skull", count = 30, oi = 1, map = 1424, x = 30.9, y = 56.26, z = 5.6, f = "e", spotsPacked = "29.5,56.5,15.2,46,5,,28;29.5,52.8,18.8,40,2,,28;31.5,53.4,11.2,40,2,,28;34.9,45.9,46.2,40,4,,24;35.2,40.8,54.4,59,15,,24;35.1,38,54.5,40,4,,24;32.8,35.3,55.5,40,8,,24;27.1,60.3,17,46,8,,28;66.3,47.3,64.5,52,12;75.7,41.1,52.6,70,18;79.2,40.9,88.2,61,17;82.3,41,52.9,49,11;81.1,45.5,52.8,63,17;78.2,45.4,52.6,63,15;30.8,37.7,54.6,58,14,1,24;67,50.4,57.5,40,3,1", spread = true, lvl = 22, note = "{item:3692}, from the Miners and every {area:287} human", fromNpcs = { { npc = 2503, npcName = "Hillsbrad Foreman" }, { npc = 2260, npcName = "Syndicate Rogue" }, { npc = 2261, npcName = "Syndicate Watchman" }, { npc = 2244, npcName = "Syndicate Shadow Mage" }, { npc = 2270, npcName = "Hillsbrad Sentry" }, { npc = 2360, npcName = "Hillsbrad Farmhand" }, { npc = 2266, npcName = "Hillsbrad Farmer" } }, fromNpcsAt = "1,6,7,5;1,6,7,5;1,6,7,5;7,6,1,5;6,7,1,5;6,7,1,5;7,6,1,5;5,1,6,7;2,3,4;3,4,2;3,4,2;3,4,2;3,4,2;3,2,4;6,7,1,5;2,3,4" },
 					},
 				},
@@ -6214,10 +6214,10 @@ do
 					note = "Clear {area:290} from the gate in; the dwarves run for help at 30% health.",
 					when = { { k = "onquest", q = { 541, 547 } } },
 					goals = {
-						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Dun Garok Mountaineer", npc = 2344, count = 10, oi = 1, map = 1424, x = 71.2, y = 79, z = 41.7, f = "e", spotsPacked = "71.2,79,41.7,78,12;70.1,73.8,42.5,27,2;72.3,80.7,40.2,27,8,1", lvl = 29, group = { kind = "elite", lvl = 29, rank = 1 } },
-						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Dun Garok Rifleman", npc = 2345, count = 8, oi = 2, map = 1424, x = 71, y = 78.3, z = 40.3, f = "e", spotsPacked = "71,78.3,40.3,68,6;72,80.4,50,25,4;71.4,74.7,41.6,15,2", lvl = 30, group = { kind = "elite", lvl = 30, rank = 1 } },
-						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Dun Garok Priest", npc = 2346, count = 4, oi = 3, map = 1424, x = 71.6, y = 79.2, f = "e", spotsPacked = "71.49,79.38,40.2,64,4", lvl = 30, group = { kind = "elite", lvl = 30, rank = 1 } },
-						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Captain Ironhill", npc = 2304, count = 1, oi = 4, map = 1424, x = 72.2, y = 79.8, z = 32.2, f = "e", spotsPacked = "72.2,79.8,32.2,24,3", lvl = 32, group = { kind = "elite", lvl = 32, rank = 1 } },
+						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Dun Garok Mountaineer", npc = 2344, npcFaction = "A", count = 10, oi = 1, map = 1424, x = 71.2, y = 79, z = 41.7, f = "e", spotsPacked = "71.2,79,41.7,78,12;70.1,73.8,42.5,27,2;72.3,80.7,40.2,27,8,1", lvl = 29, group = { kind = "elite", lvl = 29, rank = 1 } },
+						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Dun Garok Rifleman", npc = 2345, npcFaction = "A", count = 8, oi = 2, map = 1424, x = 71, y = 78.3, z = 40.3, f = "e", spotsPacked = "71,78.3,40.3,68,6;72,80.4,50,25,4;71.4,74.7,41.6,15,2", lvl = 30, group = { kind = "elite", lvl = 30, rank = 1 } },
+						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Dun Garok Priest", npc = 2346, npcFaction = "A", count = 4, oi = 3, map = 1424, x = 71.6, y = 79.2, f = "e", spotsPacked = "71.49,79.38,40.2,64,4", lvl = 30, group = { kind = "elite", lvl = 30, rank = 1 } },
+						{ t = "kill", quest = 541, title = "Battle of Hillsbrad", target = "Captain Ironhill", npc = 2304, npcFaction = "A", count = 1, oi = 4, map = 1424, x = 72.2, y = 79.8, z = 32.2, f = "e", spotsPacked = "72.2,79.8,32.2,24,3", lvl = 32, group = { kind = "elite", lvl = 32, rank = 1 } },
 						{ t = "collect", quest = 547, title = "Humbert's Sword", item = 3693, itemName = "Humbert's Sword", count = 1, oi = 1, map = 1424, x = 71.2, y = 79, z = 40.2, f = "e", spotsPacked = "71.02,78.75,40.2,77,34", lvl = 30, fromNpcs = { { npc = 2346, npcName = "Dun Garok Priest" }, { npc = 2345, npcName = "Dun Garok Rifleman" }, { npc = 2344, npcName = "Dun Garok Mountaineer" }, { npc = 14275, npcName = "Tamra Stormpike" } }, group = { kind = "elite", lvl = 30, rank = 1 } },
 					},
 				},
@@ -7480,7 +7480,7 @@ do
 					goals = {
 						{ t = "collect", quest = 1322, title = "The Black Shield", item = 5959, itemName = "Acidic Venom Sac", count = 6, oi = 1, map = 1445, x = 56.3, y = 23.8, f = "e", spotsPacked = "56.2,23.5,,56,2,,37;58.82,21.65,57.5,44,1,,38;53,23.4,,56,2,,37;49.75,23.11,37.5,26,2,,38;49,26.4,39.3,61,3,,38;45.04,27.58,,15,1,,37;44.12,30.36,,25,1,,37;43.61,35.15,,23;40.36,39.96,,49,2,,37;42.04,47.04,,47;46.9,44.9,,56,1,,37;52.21,31.49,51,44,3,,38;43.67,22.46,,31;41.09,25.39,,15;38.22,25.04,39.5,47,1,,38;34.3,28,57.1,56,1,,38;40.9,18.71,,70,4,,37;36.3,13.6,65.2,58,2,,38;51.9,14.1,23.1,63,4,,38;62.4,38.4,23.6,90,6,,38;35.4,45.5,,76,3,,37;56.4,19.4,75.3,56,1,1,38;59.13,25.74,,17,,1;60.26,29.44,24,15,1,1,38;56.3,34.1,,61,3,1,37;50.1,30.6,65.3,56,1,1,38;54.66,35.56,,39,,1;57.6,38.7,27.9,56,2,1,38;43.67,20.07,,15,,1;44.6,37.1,,56,2,1,37;45.9,41.6,,64,4,1,37;41.9,12.3,,79,4,1,37;49.79,48.02,,57,,1;42.2,43.4,,64,6,1,37;38,42.8,,65,3,1,37;34.7,41.8,,56,1,1,37", spread = true, note = "Every Darkfang spider drops them: Lurkers, Spiders, Venomspitters and the Giant Darkfang Spiders", fromNpcs = { { npc = 4411, npcName = "Darkfang Lurker" }, { npc = 4413, npcName = "Darkfang Spider" }, { npc = 4414, npcName = "Darkfang Venomspitter" } } },
 						{ t = "collect", quest = 1206, title = "Jarl Needs Eyes", item = 5884, itemName = "Unpopped Darkmist Eye", count = 40, oi = 1, map = 1445, x = 35.12, y = 24.32, z = 38.7, f = "e", spotsPacked = "34.6,24.7,45.2,34,3;34.9,21.4,35.9,40,4;32.8,22.5,33.7,56,7,,38;30.8,21.4,30.4,48,12,,38", lvl = 37, from = "Darkmist Spider", fromKind = "npc", fromAlso = "Darkmist Recluse", fromId = 4376, fromAlsoId = 4378, fromNpcs = { { npc = 4376, npcName = "Darkmist Spider" }, { npc = 4378, npcName = "Darkmist Recluse" }, { npc = 4377, npcName = "Darkmist Lurker" } } },
-						{ t = "kill", quest = 1201, title = "Theramore Spies", target = "Theramore Infiltrator", npc = 4834, count = 9, oi = 1, map = 1445, x = 38.05, y = 23.59, z = 32.1, f = "e", spotsPacked = "38.9,22.9,34.8,57,4,,36;38.2,26.3,35.7,57,3,,36;41.79,25.77,37.1,36,3,,36;44.05,27.34,37.2,15,1,,36;43.03,30.39,,30;40.61,34.95,39.6,47,1,,36;38.06,33.95,42.6,15,1,,36;36.68,35.58,,15;37.92,37.7,37.2,52,1,,36", spread = true },
+						{ t = "kill", quest = 1201, title = "Theramore Spies", target = "Theramore Infiltrator", npc = 4834, npcFaction = "A", count = 9, oi = 1, map = 1445, x = 38.05, y = 23.59, z = 32.1, f = "e", spotsPacked = "38.9,22.9,34.8,57,4,,36;38.2,26.3,35.7,57,3,,36;41.79,25.77,37.1,36,3,,36;44.05,27.34,37.2,15,1,,36;43.03,30.39,,30;40.61,34.95,39.6,47,1,,36;38.06,33.95,42.6,15,1,,36;36.68,35.58,,15;37.92,37.7,37.2,52,1,,36", spread = true },
 					},
 				},
 				{
@@ -7914,9 +7914,9 @@ do
 					title = "{area:17707}: kill these as you meet them",
 					note = "From {area:280} follow the road south-west to {area:1357} and on west to the ruins north of the {area:279} crater, along the lake shore. The Dalaran Summoners lead Elemental Slaves; the bracers drop from the slaves. Careful: Arcane Sentries (55, elite) and Kirin Tor Guards (55) guard the dome itself and attack the Horde: work the ruins' outer edge and don't go up to the dome.",
 					goals = {
-						{ t = "kill", quest = 545, title = "Dalaran Patrols", target = "Elemental Slave", npc = 2359, count = 8, oi = 2, map = 1416, x = 22.4, y = 58.6, z = 42, f = "e", spotsPacked = "23.99,56.2,42,98,19", lvl = 34 },
+						{ t = "kill", quest = 545, title = "Dalaran Patrols", target = "Elemental Slave", npc = 2359, npcFaction = "A", count = 8, oi = 2, map = 1416, x = 22.4, y = 58.6, z = 42, f = "e", spotsPacked = "23.99,56.2,42,98,19", lvl = 34 },
 						{ t = "collect", quest = 557, title = "Bracers of Binding", item = 3715, itemName = "Bracers of Earth Binding", count = 4, oi = 1, map = 1416, x = 21.6, y = 61.9, z = 42.4, f = "e", spotsPacked = "21.6,61.9,42.4,15,0;24.1,57.7,42.2,57,8,,34;21.6,53.7,42,47,9,,34;24.5,52.4,,58,5,,34;25.6,61.1,,38,5,1,34", from = "Elemental Slave", fromKind = "npc", fromFaction = "A", fromId = 2359, fromNpcs = { { npc = 2359, npcName = "Elemental Slave" } } },
-						{ t = "kill", quest = 545, title = "Dalaran Patrols", target = "Dalaran Summoner", npc = 2358, count = 6, oi = 1, map = 1416, x = 22, y = 57.9, z = 43.1, f = "e", spotsPacked = "22,57.9,43.1,15,0;24.3,56.7,,52,7,,35;25.5,60.5,,34,5,,35;21.7,53,43.1,58,12,1,35" },
+						{ t = "kill", quest = 545, title = "Dalaran Patrols", target = "Dalaran Summoner", npc = 2358, npcFaction = "A", count = 6, oi = 1, map = 1416, x = 22, y = 57.9, z = 43.1, f = "e", spotsPacked = "22,57.9,43.1,15,0;24.3,56.7,,52,7,,35;25.5,60.5,,34,5,,35;21.7,53,43.1,58,12,1,35" },
 					},
 				},
 				{
@@ -9487,7 +9487,7 @@ do
 					title = "{area:16735}",
 					note = "East to {area:16735}, the Alliance farm by the river: the farmhands work the fields and the feed satchels lie by the barns. {area:16744}, the Alliance outpost on the road, has guards: pass south of it.\nCareful: {npc:263380}, an elite (level 42), hunts along the river by the farm: keep an eye on the riverbank.",
 					goals = {
-						{ t = "kill", quest = 93786, title = "A Message in Blood", target = "Meadowsbrook Farmhand", npc = 256383, count = 12, oi = 1, map = 2548, x = 42.08, y = 76.61, spotsPacked = "43.1,77.4,,56,5;42.7,79.8,,27,3;45.3,77,,42,6;43.7,81.8,,74,10;45.4,79.7,,63,12;46.6,77.7,,41,7;46,82.8,,67,15;47.3,81,,49,8;48.1,79.7,,38,5,1;48.4,83.2,,48,9,1;49.6,81.8,,50,7,1", lvl = 36 },
+						{ t = "kill", quest = 93786, title = "A Message in Blood", target = "Meadowsbrook Farmhand", npc = 256383, npcFaction = "A", count = 12, oi = 1, map = 2548, x = 42.08, y = 76.61, spotsPacked = "43.1,77.4,,56,5;42.7,79.8,,27,3;45.3,77,,42,6;43.7,81.8,,74,10;45.4,79.7,,63,12;46.6,77.7,,41,7;46,82.8,,67,15;47.3,81,,49,8;48.1,79.7,,38,5,1;48.4,83.2,,48,9,1;49.6,81.8,,50,7,1", lvl = 36 },
 						{ t = "collect", quest = 93787, title = "Food for the Taking", item = 262640, itemName = "Feed Satchel", count = 6, oi = 1, map = 2548, x = 44.6, y = 79.8, spotsPacked = "43.2,82.4,,0;44.6,79.8,,0;45,80.4,,0;45.3,81.8,,0;45.8,79.1,,0;46,82.3,,0;46.1,79.8,,0;46.1,82.8,,0;46.2,81.7,,0;46.5,83.4,,0;46.6,82.2,,0;46.7,80.8,,0", from = "Feed Satchel", fromKind = "object", fromId = 616740 },
 					},
 				},
@@ -9542,8 +9542,8 @@ do
 					note = "South-west of Rog'mar the river runs between the farms: impale the Freshwater Crocolisks with {npc:263190}'s spears. The Alliance trains its scouts and priests at a camp on the far bank. {npc:257079}, the Alliance elite, rides the road just east of the camp: pull the scouts and priests away from it.\nCareful: {npc:263380}, an elite (level 42), hunts along this river: if he comes your way, back off and let him pass.",
 					goals = {
 						{ t = "use", quest = 95955, title = "Stick 'Em", item = 271639, itemName = "Makeshift Stickin' Spear", oi = 1, map = 2548, x = 51.75, y = 51.97, note = "{npc:263190}'s spears, on the Freshwater Crocolisks in the river" },
-						{ t = "kill", quest = 94483, title = "Show Them How It's Done", target = "Farholde Priest", npc = 270667, count = 8, oi = 1, map = 2548, x = 48.65, y = 64.63, spotsPacked = "48.4,66,,60,15;46.3,65.9,,62,13;46.6,68.7,,45,4;44.5,63.1,,64,8;51.4,69.8,,37,7;44.8,68.4,,39,4,1;43.8,66.3,,64,10,1;51.7,74.1,,54,3,1", lvl = 39 },
-						{ t = "kill", quest = 94483, title = "Show Them How It's Done", target = "Farholde Scout", npc = 257926, count = 12, oi = 2, map = 2548, x = 49.2, y = 64.9, spotsPacked = "47.72,65.62,,57,1;51.36,69.93,,47,3;44.74,65.44,,60,3;65.8,79.2,,60,1,1", lvl = 39 },
+						{ t = "kill", quest = 94483, title = "Show Them How It's Done", target = "Farholde Priest", npc = 270667, npcFaction = "A", count = 8, oi = 1, map = 2548, x = 48.65, y = 64.63, spotsPacked = "48.4,66,,60,15;46.3,65.9,,62,13;46.6,68.7,,45,4;44.5,63.1,,64,8;51.4,69.8,,37,7;44.8,68.4,,39,4,1;43.8,66.3,,64,10,1;51.7,74.1,,54,3,1", lvl = 39 },
+						{ t = "kill", quest = 94483, title = "Show Them How It's Done", target = "Farholde Scout", npc = 257926, npcFaction = "A", count = 12, oi = 2, map = 2548, x = 49.2, y = 64.9, spotsPacked = "47.72,65.62,,57,1;51.36,69.93,,47,3;44.74,65.44,,60,3;65.8,79.2,,60,1,1", lvl = 39 },
 					},
 				},
 				{
@@ -12135,10 +12135,10 @@ do
 					title = "Highvale",
 					note = "Back west to {area:350}; rangers and marksmen stay near the lodge, scouts and outrunners on the slopes south of it.",
 					goals = {
-						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Scout", npc = 2692, count = 15, oi = 1, map = 1425, x = 29.66, y = 50.05, z = 115.3, f = "e", spotsPacked = "31.2,49.5,122.4,61,7;33.2,49.2,105.1,26,2;33.2,44.7,114.7,33,3", lvl = 45 },
-						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Outrunner", npc = 2691, count = 15, oi = 2, map = 1425, x = 29.6, y = 51.41, z = 114.9, f = "e", spotsPacked = "30,51.4,114.9,50,4,,44;33.1,51,113.2,39,3,,44;33.68,54.16,,22;33.7,48.1,106.1,25,2,,44;33.7,43.3,118.2,36,3,,44" },
-						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Ranger", npc = 2694, count = 15, oi = 3, map = 1425, x = 30.25, y = 48.75, z = 123.4, f = "e", spotsPacked = "30.9,48,122.6,43,4;28.6,45.7,115,15,2;30.2,43.4,119.9,17,2", lvl = 47 },
-						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Marksman", npc = 2693, count = 15, oi = 4, map = 1425, x = 29.78, y = 48.45, z = 120.7, f = "e", spotsPacked = "29.1,47.9,117.4,52,5;31.6,47.5,123.4,37,5;31.9,43.1,120.7,21,3", lvl = 46 },
+						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Scout", npc = 2692, npcFaction = "A", count = 15, oi = 1, map = 1425, x = 29.66, y = 50.05, z = 115.3, f = "e", spotsPacked = "31.2,49.5,122.4,61,7;33.2,49.2,105.1,26,2;33.2,44.7,114.7,33,3", lvl = 45 },
+						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Outrunner", npc = 2691, npcFaction = "A", count = 15, oi = 2, map = 1425, x = 29.6, y = 51.41, z = 114.9, f = "e", spotsPacked = "30,51.4,114.9,50,4,,44;33.1,51,113.2,39,3,,44;33.68,54.16,,22;33.7,48.1,106.1,25,2,,44;33.7,43.3,118.2,36,3,,44" },
+						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Ranger", npc = 2694, npcFaction = "A", count = 15, oi = 3, map = 1425, x = 30.25, y = 48.75, z = 123.4, f = "e", spotsPacked = "30.9,48,122.6,43,4;28.6,45.7,115,15,2;30.2,43.4,119.9,17,2", lvl = 47 },
+						{ t = "kill", quest = 7841, title = "Message to the Wildhammer", target = "Highvale Marksman", npc = 2693, npcFaction = "A", count = 15, oi = 4, map = 1425, x = 29.78, y = 48.45, z = 120.7, f = "e", spotsPacked = "29.1,47.9,117.4,52,5;31.6,47.5,123.4,37,5;31.9,43.1,120.7,21,3", lvl = 46 },
 					},
 				},
 				{
@@ -14906,12 +14906,12 @@ do
 					goals = {
 						{ t = "accept", quest = 4971, title = "A Matter of Time", npc = 10667, npcName = "Chromie", minLevel = 53, qlvl = 56, map = 1422, x = 39.42, y = 66.82, z = 68.6, note = "{npc:10667}, upstairs" },
 						{ t = "use", quest = 5098, title = "All Along the Watchtowers", item = 12815, itemName = "Beacon Torch", oi = 2, map = 1422, x = 42.3, y = 66.2, z = 67.1, f = "e" },
-						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower Two", npc = 10903, count = 1, oi = 2, text = "Mark {npc:10903} with the {item:12815}", map = 1422, x = 42.33, y = 66.24, z = 67.1, f = "e" },
+						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower Two", npc = 10903, npcFaction = "AH", count = 1, oi = 2, text = "Mark {npc:10903} with the {item:12815}", map = 1422, x = 42.33, y = 66.24, z = 67.1, f = "e" },
 						{ t = "use", quest = 4971, title = "A Matter of Time", item = 12627, itemName = "Temporal Displacer", oi = 1, map = 1422, x = 45.15, y = 62.28, f = "e", spotsPacked = "45.15,62.28,,8;46.38,62.33,,8;47.83,63.45,,8;48.45,62.81,,8", spread = true },
 						{ t = "kill", quest = 4971, title = "A Matter of Time", target = "Temporal Parasite", npc = 10717, count = 15, oi = 1, map = 1422, x = 45.15, y = 62.28, f = "e", spotsPacked = "45.15,62.28,,8;46.38,62.33,,8;47.83,63.45,,8;48.45,62.81,,8", spread = true },
-						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower Three", npc = 10904, count = 1, oi = 3, text = "Mark {npc:10904} with the {item:12815}", map = 1422, x = 44.3, y = 63.25, z = 67.7, f = "e" },
-						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower Four", npc = 10905, count = 1, oi = 4, text = "Mark {npc:10905} with the {item:12815}", map = 1422, x = 46.62, y = 71.05, z = 61.2, f = "e" },
-						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower One", npc = 10902, count = 1, oi = 1, text = "Mark {npc:10902} with the {item:12815}", map = 1422, x = 40.05, y = 71.6, z = 63.8, f = "e" },
+						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower Three", npc = 10904, npcFaction = "AH", count = 1, oi = 3, text = "Mark {npc:10904} with the {item:12815}", map = 1422, x = 44.3, y = 63.25, z = 67.7, f = "e" },
+						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower Four", npc = 10905, npcFaction = "AH", count = 1, oi = 4, text = "Mark {npc:10905} with the {item:12815}", map = 1422, x = 46.62, y = 71.05, z = 61.2, f = "e" },
+						{ t = "kill", quest = 5098, title = "All Along the Watchtowers", target = "Andorhal Tower One", npc = 10902, npcFaction = "AH", count = 1, oi = 1, text = "Mark {npc:10902} with the {item:12815}", map = 1422, x = 40.05, y = 71.6, z = 63.8, f = "e" },
 					},
 				},
 				{
@@ -15796,7 +15796,7 @@ do
 						{ t = "accept", quest = 3942, title = "Linken's Memory", npc = 9117, npcName = "J.D. Collie", minLevel = 47, qlvl = 54, pre = { 3941 }, preTitles = { [3941] = "A Gnome's Assistance" }, map = 1449, x = 41.83, y = 2.57, z = -217.1 },
 						{ t = "note", text = "Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}." },
 						{ t = "use", quest = 5163, title = "Are We There, Yeti?", item = 12928, itemName = "Umi's Mechanical Yeti", oi = 3, map = 1449, x = 43.7, y = 9.4, z = -209.4, f = "e", fromNpcs = { { npc = 7583, npcName = "Sprinkle" }, { npc = 10977, npcName = "Quixxil" }, { npc = 10978, npcName = "Legacki" } }, carriedTo = "forever/horde/50-60/07-felwood" },
-						{ t = "kill", quest = 5163, title = "Are We There, Yeti?", target = "Quixxil", npc = 10977, count = 1, oi = 3, text = "Scare {npc:10977} with {item:12928}", map = 1449, x = 43.66, y = 9.37, z = -209.4, f = "e", note = "Use {item:12928} on {npc:10977}", carriedTo = "forever/horde/50-60/07-felwood" },
+						{ t = "kill", quest = 5163, title = "Are We There, Yeti?", target = "Quixxil", npc = 10977, npcFaction = "AH", count = 1, oi = 3, text = "Scare {npc:10977} with {item:12928}", map = 1449, x = 43.66, y = 9.37, z = -209.4, f = "e", note = "Use {item:12928} on {npc:10977}", carriedTo = "forever/horde/50-60/07-felwood" },
 					},
 				},
 				{
@@ -16847,7 +16847,7 @@ do
 					title = "{quest:5441}",
 					goals = {
 						{ t = "use", quest = 5441, title = "Lazy Peons", item = 16114, itemName = "Foreman's Blackjack", oi = 1, map = 1411, x = 45, y = 69.1, z = 41.8, f = "e" },
-						{ t = "kill", quest = 5441, title = "Lazy Peons", target = "Lazy Peon", npc = 10556, count = 5, oi = 1, text = "Wake {quest:5441} with the {item:16114}", map = 1411, x = 44.98, y = 69.13, z = 41.8, f = "e", spotsPacked = "44.96,69.09,41.8,15,1;45.66,65.72,46.4,15,1;47.34,65.64,51.1,15,1;47.51,69.31,46.4,15,1;44.61,72.9,45.6,15,1;41.82,72.93,45.3,30,1;41.13,59.66,55.2,29,2;43.85,57.74,65.2,55,1;47.07,57.9,63.9,15,1;46.75,60.68,54.8,15,1", spread = true, lvl = 4 },
+						{ t = "kill", quest = 5441, title = "Lazy Peons", target = "Lazy Peon", npc = 10556, npcFaction = "H", count = 5, oi = 1, text = "Wake {quest:5441} with the {item:16114}", map = 1411, x = 44.98, y = 69.13, z = 41.8, f = "e", spotsPacked = "44.96,69.09,41.8,15,1;45.66,65.72,46.4,15,1;47.34,65.64,51.1,15,1;47.51,69.31,46.4,15,1;44.61,72.9,45.6,15,1;41.82,72.93,45.3,30,1;41.13,59.66,55.2,29,2;43.85,57.74,65.2,55,1;47.07,57.9,63.9,15,1;46.75,60.68,54.8,15,1", spread = true, lvl = 4 },
 					},
 				},
 				{
@@ -17100,8 +17100,8 @@ do
 					goals = {
 						{ t = "collect", quest = 96822, title = "For Honor", item = 275717, itemName = "Raider's Shield", count = 1, oi = 3, map = 1411, x = 56.6, y = 53, f = "e", from = "Raider's Shield", fromKind = "object", fromId = 656182 },
 						{ t = "collect", quest = 791, title = "Carry Your Weight", item = 4870, itemName = "Canvas Scraps", count = 8, oi = 1, map = 1411, x = 56.61, y = 52.97, z = 21.4, f = "e", spotsPacked = "56.6,53.3,21.4,40,3,,6;57.5,55.7,22.2,53,6;56.8,57.8,21.5,65,8,,6;59.2,58.3,23.8,47,9,,9;60.3,59.2,21.4,41,6,,9;58.8,60.2,21.6,40,1,,6;59.5,55.9,21.3,48,6;58.5,53.3,16.3,56,5;52.4,76.9,21.3,40,2;52.33,80.18,14.7,40,3;49.7,80.4,26.5,45,6,,9;47.9,78.6,25.9,68,9,,9;46.5,79.5,29.4,40,5,,9;56.5,51.4,14.4,40,3,1;50.1,78.9,25.4,40,2,1", spread = true, lvl = 7, fromNpcs = { { npc = 3128, npcName = "Kul Tiras Sailor" }, { npc = 3119, npcName = "Kolkar Drudge" }, { npc = 3120, npcName = "Kolkar Outrunner" }, { npc = 5808, npcName = "Warlord Kolkanis" }, { npc = 5809, npcName = "Watch Commander Zalaphil" }, { npc = 3129, npcName = "Kul Tiras Marine" } }, fromNpcsAt = "1,6,5;1,6,5;1,6,5;6,1,5;1,6,5;1,6,5;6,1,5;1,6,5;2,3,4;2,3,4;2,3,4;2,3,4;2,3,4;1,6,5;2,3,4" },
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Sailor", npc = 3128, count = 10, oi = 1, map = 1411, x = 56.61, y = 52.97, z = 21.4, f = "e", spotsPacked = "56.5,52.6,21.4,51,5;56.7,55.4,20.2,42,3;58.4,53,16.3,34,3;58,57.1,21.8,35,4;56.7,58.2,23.1,57,6;59.6,59.1,25.2,58,5;61,58.8,21.1,15,1,1", lvl = 6 },
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Marine", npc = 3129, count = 8, oi = 2, map = 1411, x = 57.79, y = 53.79, z = 16.6, f = "e", spotsPacked = "57.8,54.9,22.2,40,3;59.5,55.5,21.3,36,4;59.3,57.8,23.8,52,7;60.5,59.8,21.3,21,2;59.5,53.5,17.1,15,1,1;56.5,50.8,14.4,15,1,1", lvl = 7 },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Sailor", npc = 3128, npcFaction = "A", count = 10, oi = 1, map = 1411, x = 56.61, y = 52.97, z = 21.4, f = "e", spotsPacked = "56.5,52.6,21.4,51,5;56.7,55.4,20.2,42,3;58.4,53,16.3,34,3;58,57.1,21.8,35,4;56.7,58.2,23.1,57,6;59.6,59.1,25.2,58,5;61,58.8,21.1,15,1,1", lvl = 6 },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Marine", npc = 3129, npcFaction = "A", count = 8, oi = 2, map = 1411, x = 57.79, y = 53.79, z = 16.6, f = "e", spotsPacked = "57.8,54.9,22.2,40,3;59.5,55.5,21.3,36,4;59.3,57.8,23.8,52,7;60.5,59.8,21.3,21,2;59.5,53.5,17.1,15,1,1;56.5,50.8,14.4,15,1,1", lvl = 7 },
 						{ t = "collect", quest = 96822, title = "For Honor", item = 275713, itemName = "Raider's Bow", count = 1, oi = 1, map = 1411, x = 59.4, y = 56.4, f = "e", from = "Raider's Bow", fromKind = "object", fromId = 656180 },
 						{ t = "collect", quest = 96822, title = "For Honor", item = 275716, itemName = "Raider's Battleaxe", count = 1, oi = 2, map = 1411, x = 57.4, y = 56.4, f = "e", from = "Raider's Battleaxe", fromKind = "object", fromId = 656181 },
 					},
@@ -17119,7 +17119,7 @@ do
 					title = "{npc:3192}",
 					note = "{npc:3192} waits at the top of the keep; his key opens the chest beside him, which holds the {item:4881}.",
 					goals = {
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Lieutenant Benedict", npc = 3192, count = 1, oi = 3, map = 1411, x = 59.72, y = 58.27, z = 42.6, f = "e", note = "Upstairs" },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Lieutenant Benedict", npc = 3192, npcFaction = "A", count = 1, oi = 3, map = 1411, x = 59.72, y = 58.27, z = 42.6, f = "e", note = "Upstairs" },
 						{ t = "collect", item = 4881, itemName = "Aged Envelope", map = 1411, x = 59.3, y = 57.6, z = 49.4, f = "e", note = "Upstairs", from = "Benedict's Chest", fromKind = "object", fromId = 3239 },
 						{ t = "accept", quest = 830, title = "The Admiral's Orders", item = 4881, itemName = "Aged Envelope", minLevel = 1, qlvl = 7 },
 					},
@@ -18181,7 +18181,7 @@ do
 					note = "The apprentices practise north-east of the village.\nThe bandit camps are north-east of the village; \"Badwind\" Bennic holds the top camp. Bandits carry the stolen windstones.",
 					goals = {
 						{ t = "collect", quest = 92515, title = "The Problem With Prideclaws", item = 252670, itemName = "Prideclaw Pelt", count = 10, oi = 1, map = 2521, x = 41.35, y = 42.44, z = 858.8, spotsPacked = "41.8,42.6,865.8,73,12;42.4,45.4,,58,10;43.9,43.3,,61,8;44.7,45.4,,54,4;46.3,42.9,,40,4;45.5,41,838.2,68,11;45.1,38.7,848,62,12;46.1,36.6,856.3,52,10;43.5,37.1,898.5,67,10;43.1,35.5,913.2,40,4;41,36.4,929.6,40,6;41.12,37.65,916.1,21,2;40.9,38.3,916.1,44,7;40.1,41,881,58,11;42.9,40.1,887.4,72,13;39.8,34.7,,64,4;36.3,47.6,838,98,11;40.4,49.9,802.6,56,10;41.7,51.8,794.7,53,9;38.35,56.85,784.2,41,6;36.1,57.1,,41,3;41.3,63.7,782.7,74,11;45.7,59.2,,63,9;47,47.9,,43,4;53.4,52.8,,40,2;53.5,66.5,,50,4;46.5,72.6,,40,4;49.5,36.1,,40,1;40.3,45.3,843.6,63,10,1;39,43.3,859.5,69,12,1;41.2,47.3,837.6,75,8,1;43.9,47,,53,9,1;37.7,45.4,848,69,12,1;38.5,48,,61,6,1;42.9,49.1,798,67,11,1;45.5,48.4,,44,5,1;47.4,39.8,855,50,7,1;44.7,50.7,765.1,63,10,1;42.8,52.1,798.6,44,4,1;38.2,51.4,,68,9,1;40.6,53.3,792.7,60,8,1;48.2,36.9,,40,6,1;48.8,38.5,,40,3,1;47.4,50.2,,40,4,1;38.2,54.1,,50,6,1;41.9,55.1,768.6,47,6,1;35.2,51.6,,40,2,1;48.8,49.1,,52,4,1;46.9,52.8,776,69,10,1;36.2,53.3,,45,3,1;46.1,54.9,,49,6,1;50.9,47.3,,64,7,1;47.6,54.8,,52,4,1;50.6,50.2,771.4,61,10,1;43.3,58.1,,40,2,1;49.8,52.4,764.5,61,8,1;47.1,57,,40,4,1;43.5,60.4,,55,7,1;50.4,54.7,,54,7,1;51.6,52.5,764.5,56,9,1;52.6,50.1,,59,7,1;47.2,60.1,,52,5,1;43.2,62.3,768.3,58,8,1;45.1,61.8,764.6,48,8,1;52.3,55.7,,75,5,1;50.2,59.8,,80,10,1;43.7,64.7,,51,5,1;46,63.9,,63,6,1;48.4,63.3,771.7,55,11,1;53.1,58.2,,54,8,1;51.2,62.2,764.3,64,11,1;54.7,57.9,,52,4,1;45.5,67,755.3,57,10,1;47.6,66,763,58,11,1;53.1,61.3,766.2,52,10,1;49,66,,40,4,1;54.7,60.1,772.3,46,8,1;46.9,68.3,,40,5,1;44,69.8,754.6,88,8,1;51.6,65.5,771.9,55,12,1;46,69.5,748.5,46,8,1;53.3,64.2,781.2,58,8,1;55.2,62.5,780,54,7,1;47.8,70.1,,40,5,1;56.5,61.4,,40,5,1;45.3,71.8,,63,8,1;56.3,63.1,,40,2,1", spread = true, lvl = 6, from = "Prideclaw", fromKind = "npc", fromId = 251245, fromNpcs = { { npc = 251245, npcName = "Prideclaw" } } },
-						{ t = "kill", quest = 94411, title = "Meddlesome Mages", target = "High Order Apprentice", npc = 257521, count = 6, oi = 1, map = 2521, x = 45.15, y = 41.71, spotsPacked = "45.8,41.6,,41,4;45.9,40.3,846.8,22,3;46.2,39.1,846.3,36,5;47.2,40.4,,28,3;45.9,37.3,847.2,48,6;47.6,38.8,848.7,45,8;47.8,36.6,,36,4,1", lvl = 6 },
+						{ t = "kill", quest = 94411, title = "Meddlesome Mages", target = "High Order Apprentice", npc = 257521, npcFaction = "A", count = 6, oi = 1, map = 2521, x = 45.15, y = 41.71, spotsPacked = "45.8,41.6,,41,4;45.9,40.3,846.8,22,3;46.2,39.1,846.3,36,5;47.2,40.4,,28,3;45.9,37.3,847.2,48,6;47.6,38.8,848.7,45,8;47.8,36.6,,36,4,1", lvl = 6 },
 						{ t = "collect", quest = 93319, title = "Pilfered Windstones", item = 257945, itemName = "Pilfered Windstone", count = 10, oi = 1, map = 2521, x = 46.76, y = 40.6, spotsPacked = "47.1,40.2,,25,2;48.3,38,844.3,60,10;47.4,36.4,845.2,69,6;49.6,39.4,848,46,7;49.7,35.3,845.5,33,4;50.5,33.9,827.3,31,4", lvl = 7, from = "Highlands Bandit", fromKind = "npc", fromAlso = "\"Badwind\" Bennic", fromId = 251918, fromAlsoId = 255534, fromNpcs = { { npc = 251918, npcName = "Highlands Bandit" }, { npc = 255534, npcName = "\"Badwind\" Bennic" } } },
 						{ t = "kill", quest = 92517, title = "The Criminal Element", target = "Highlands Bandit", npc = 251918, count = 10, oi = 1, map = 2521, x = 46.76, y = 40.6, spotsPacked = "47.1,40.2,,25,2;48.3,38,844.3,60,10;47.4,36.4,845.2,69,6;49.6,39.4,848,46,7;49.7,35.3,845.5,33,4;50.4,33.8,827.3,24,3", lvl = 7 },
 						{ t = "kill", quest = 92517, title = "The Criminal Element", target = "\"Badwind\" Bennic", npc = 255534, count = 1, oi = 2, map = 2521, x = 50.62, y = 34.27, z = 826.2, note = "Below ground" },
@@ -18488,7 +18488,7 @@ do
 					goals = {
 						{ t = "turnin", quest = 93738, title = "The Broken Construct", npc = 251968, npcName = "Ayessa Dawnsinger", map = 2521, x = 59.07, y = 79.75, z = 660.1 },
 						{ t = "accept", quest = 93746, title = "A Firm Response", npc = 251968, npcName = "Ayessa Dawnsinger", minLevel = 4, qlvl = 9, pre = { 93738 }, preTitles = { [93738] = "The Broken Construct" }, map = 2521, x = 59.07, y = 79.75, z = 660.1 },
-						{ t = "kill", quest = 93746, title = "A Firm Response", target = "Belathaan Brightwish", npc = 256247, count = 1, oi = 1, map = 2521, x = 59.92, y = 57.03, z = 772.7 },
+						{ t = "kill", quest = 93746, title = "A Firm Response", target = "Belathaan Brightwish", npc = 256247, npcFaction = "A", count = 1, oi = 1, map = 2521, x = 59.92, y = 57.03, z = 772.7 },
 						{ t = "collect", quest = 97244, title = "Call of Fire", item = 277267, itemName = "Faladiel's Heart", count = 1, oi = 1, map = 2521, x = 64.43, y = 63.71, z = 653.8, only = { classes = { "SHAMAN" } }, note = "{npc:268602}, on the hill south-east of {npc:256247}, west of the falls above the {area:17675}", from = "Skypriest Faladiel", fromKind = "npc", fromId = 268602, fromNpcs = { { npc = 268602, npcName = "Skypriest Faladiel" } } },
 						{ t = "turnin", quest = 93746, title = "A Firm Response", npc = 251968, npcName = "Ayessa Dawnsinger", map = 2521, x = 59.07, y = 79.75, z = 660.1 },
 						{ t = "accept", quest = 92871, title = "In Service of Zephras", npc = 251968, npcName = "Ayessa Dawnsinger", minLevel = 6, qlvl = 11, pre = { 93746 }, preTitles = { [93746] = "A Firm Response" }, map = 2521, x = 59.07, y = 79.75, z = 660.1 },
@@ -19291,7 +19291,7 @@ do
 						{ t = "accept", quest = 99079, title = "Longwalker Malah", npc = 3222, npcName = "Brave Wildrunner", minLevel = 4, qlvl = 9, map = 1412, x = 45.59, y = 63.4, spotsPacked = "46.7,63.4,-8.1,58,12;47,60.8,-9.3,44,7", note = "{npc:3222} walks around {area:222}: look inside the circle on the map" },
 						{ t = "accept", quest = 748, title = "Poison Water", npc = 2948, npcName = "Mull Thunderhorn", minLevel = 4, qlvl = 5, map = 1412, x = 47.41, y = 63.56, z = -6.4 },
 						{ t = "accept", quest = 99108, title = "Sparring Match", npc = 3063, npcName = "Krang Stonehoof", minLevel = 4, qlvl = 6, map = 1412, x = 48.25, y = 63.76, z = -9 },
-						{ t = "kill", quest = 99108, title = "Sparring Match", target = "Novice Warrior", npc = 10721, count = 3, oi = 1, map = 1412, x = 48.38, y = 63.62, z = -9.2, spotsPacked = "48.6,63.6,-9.2,15,5", lvl = 6 },
+						{ t = "kill", quest = 99108, title = "Sparring Match", target = "Novice Warrior", npc = 10721, npcFaction = "H", count = 3, oi = 1, map = 1412, x = 48.38, y = 63.62, z = -9.2, spotsPacked = "48.6,63.6,-9.2,15,5", lvl = 6 },
 						{ t = "turnin", quest = 99108, title = "Sparring Match", npc = 3063, npcName = "Krang Stonehoof", map = 1412, x = 48.25, y = 63.76, z = -9 },
 						{ t = "accept", quest = 761, title = "Swoop Hunting", npc = 2947, npcName = "Harken Windtotem", minLevel = 4, qlvl = 6, map = 1412, x = 47.58, y = 62.68, z = -5.4 },
 						{ t = "accept", quest = 745, title = "Sharing the Land", npc = 2993, npcName = "Baine Bloodhoof", minLevel = 1, qlvl = 8, map = 1412, x = 46.58, y = 63.4, z = -7.9 },
@@ -20161,7 +20161,7 @@ do
 					title = "{quest:5441}",
 					goals = {
 						{ t = "use", quest = 5441, title = "Lazy Peons", item = 16114, itemName = "Foreman's Blackjack", oi = 1, map = 1411, x = 45, y = 69.1, z = 41.8, f = "e" },
-						{ t = "kill", quest = 5441, title = "Lazy Peons", target = "Lazy Peon", npc = 10556, count = 5, oi = 1, text = "Wake {quest:5441} with the {item:16114}", map = 1411, x = 44.98, y = 69.13, z = 41.8, f = "e", spotsPacked = "44.96,69.09,41.8,15,1;45.66,65.72,46.4,15,1;47.34,65.64,51.1,15,1;47.51,69.31,46.4,15,1;44.61,72.9,45.6,15,1;41.82,72.93,45.3,30,1;41.13,59.66,55.2,29,2;43.85,57.74,65.2,55,1;47.07,57.9,63.9,15,1;46.75,60.68,54.8,15,1", spread = true, lvl = 4 },
+						{ t = "kill", quest = 5441, title = "Lazy Peons", target = "Lazy Peon", npc = 10556, npcFaction = "H", count = 5, oi = 1, text = "Wake {quest:5441} with the {item:16114}", map = 1411, x = 44.98, y = 69.13, z = 41.8, f = "e", spotsPacked = "44.96,69.09,41.8,15,1;45.66,65.72,46.4,15,1;47.34,65.64,51.1,15,1;47.51,69.31,46.4,15,1;44.61,72.9,45.6,15,1;41.82,72.93,45.3,30,1;41.13,59.66,55.2,29,2;43.85,57.74,65.2,55,1;47.07,57.9,63.9,15,1;46.75,60.68,54.8,15,1", spread = true, lvl = 4 },
 					},
 				},
 				{
@@ -20417,7 +20417,7 @@ do
 					note = "{npc:12430} kneels behind the rocks just off the road south of {area:362}, on your way to the keep. Cast {spell:613} (Rank 2) on her, then {spell:1243}: Rank 1 of {spell:613} does not count.",
 					only = { classes = { "PRIEST" }, races = { "Troll" } },
 					goals = {
-						{ t = "kill", quest = 5648, title = "Garments of Spirituality", target = "Grunt Kor'ja", npc = 12430, count = 1, oi = 1, text = "Heal and fortify {npc:12430}", map = 1411, x = 53.1, y = 46.5, z = 14.5, f = "e" },
+						{ t = "kill", quest = 5648, title = "Garments of Spirituality", target = "Grunt Kor'ja", npc = 12430, npcFaction = "H", count = 1, oi = 1, text = "Heal and fortify {npc:12430}", map = 1411, x = 53.1, y = 46.5, z = 14.5, f = "e" },
 					},
 				},
 				{
@@ -20426,8 +20426,8 @@ do
 					goals = {
 						{ t = "collect", quest = 96822, title = "For Honor", item = 275717, itemName = "Raider's Shield", count = 1, oi = 3, map = 1411, x = 56.6, y = 53, f = "e", from = "Raider's Shield", fromKind = "object", fromId = 656182 },
 						{ t = "collect", quest = 791, title = "Carry Your Weight", item = 4870, itemName = "Canvas Scraps", count = 8, oi = 1, map = 1411, x = 56.61, y = 52.97, z = 21.4, f = "e", spotsPacked = "56.6,53.3,21.4,40,3,,6;57.5,55.7,22.2,53,6;56.8,57.8,21.5,65,8,,6;59.2,58.3,23.8,47,9,,9;60.3,59.2,21.4,41,6,,9;58.8,60.2,21.6,40,1,,6;59.5,55.9,21.3,48,6;58.5,53.3,16.3,56,5;52.4,76.9,21.3,40,2;52.33,80.18,14.7,40,3;49.7,80.4,26.5,45,6,,9;47.9,78.6,25.9,68,9,,9;46.5,79.5,29.4,40,5,,9;56.5,51.4,14.4,40,3,1;50.1,78.9,25.4,40,2,1", spread = true, lvl = 7, fromNpcs = { { npc = 3128, npcName = "Kul Tiras Sailor" }, { npc = 3119, npcName = "Kolkar Drudge" }, { npc = 3120, npcName = "Kolkar Outrunner" }, { npc = 5808, npcName = "Warlord Kolkanis" }, { npc = 5809, npcName = "Watch Commander Zalaphil" }, { npc = 3129, npcName = "Kul Tiras Marine" } }, fromNpcsAt = "1,6,5;1,6,5;1,6,5;6,1,5;1,6,5;1,6,5;6,1,5;1,6,5;2,3,4;2,3,4;2,3,4;2,3,4;2,3,4;1,6,5;2,3,4" },
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Sailor", npc = 3128, count = 10, oi = 1, map = 1411, x = 56.61, y = 52.97, z = 21.4, f = "e", spotsPacked = "56.5,52.6,21.4,51,5;56.7,55.4,20.2,42,3;58.4,53,16.3,34,3;58,57.1,21.8,35,4;56.7,58.2,23.1,57,6;59.6,59.1,25.2,58,5;61,58.8,21.1,15,1,1", lvl = 6 },
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Marine", npc = 3129, count = 8, oi = 2, map = 1411, x = 57.79, y = 53.79, z = 16.6, f = "e", spotsPacked = "57.8,54.9,22.2,40,3;59.5,55.5,21.3,36,4;59.3,57.8,23.8,52,7;60.5,59.8,21.3,21,2;59.5,53.5,17.1,15,1,1;56.5,50.8,14.4,15,1,1", lvl = 7 },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Sailor", npc = 3128, npcFaction = "A", count = 10, oi = 1, map = 1411, x = 56.61, y = 52.97, z = 21.4, f = "e", spotsPacked = "56.5,52.6,21.4,51,5;56.7,55.4,20.2,42,3;58.4,53,16.3,34,3;58,57.1,21.8,35,4;56.7,58.2,23.1,57,6;59.6,59.1,25.2,58,5;61,58.8,21.1,15,1,1", lvl = 6 },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Marine", npc = 3129, npcFaction = "A", count = 8, oi = 2, map = 1411, x = 57.79, y = 53.79, z = 16.6, f = "e", spotsPacked = "57.8,54.9,22.2,40,3;59.5,55.5,21.3,36,4;59.3,57.8,23.8,52,7;60.5,59.8,21.3,21,2;59.5,53.5,17.1,15,1,1;56.5,50.8,14.4,15,1,1", lvl = 7 },
 						{ t = "collect", quest = 96822, title = "For Honor", item = 275713, itemName = "Raider's Bow", count = 1, oi = 1, map = 1411, x = 59.4, y = 56.4, f = "e", from = "Raider's Bow", fromKind = "object", fromId = 656180 },
 						{ t = "collect", quest = 96822, title = "For Honor", item = 275716, itemName = "Raider's Battleaxe", count = 1, oi = 2, map = 1411, x = 57.4, y = 56.4, f = "e", from = "Raider's Battleaxe", fromKind = "object", fromId = 656181 },
 					},
@@ -20445,7 +20445,7 @@ do
 					title = "{npc:3192}",
 					note = "{npc:3192} waits at the top of the keep; his key opens the chest beside him, which holds the {item:4881}.",
 					goals = {
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Lieutenant Benedict", npc = 3192, count = 1, oi = 3, map = 1411, x = 59.72, y = 58.27, z = 42.6, f = "e", note = "Upstairs" },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Lieutenant Benedict", npc = 3192, npcFaction = "A", count = 1, oi = 3, map = 1411, x = 59.72, y = 58.27, z = 42.6, f = "e", note = "Upstairs" },
 						{ t = "collect", item = 4881, itemName = "Aged Envelope", map = 1411, x = 59.3, y = 57.6, z = 49.4, f = "e", note = "Upstairs", from = "Benedict's Chest", fromKind = "object", fromId = 3239 },
 						{ t = "accept", quest = 830, title = "The Admiral's Orders", item = 4881, itemName = "Aged Envelope", minLevel = 1, qlvl = 7 },
 					},
@@ -21251,7 +21251,7 @@ do
 						{ t = "kill", quest = 380, title = "Night Web's Hollow", target = "Young Night Web Spider", npc = 1504, count = 10, oi = 1, map = 1420, x = 27.94, y = 60.46, z = 105.3, f = "e", spotsPacked = "28.2,59.3,87,55,10,,3;29.6,57.5,71.6,54,7,,3;27.8,56.5,93.4,48,10,,3;30.94,60.78,,21;29.4,55.9,93.4,18,3,,3" },
 						{ t = "kill", quest = 380, title = "Night Web's Hollow", target = "Night Web Spider", npc = 1505, count = 8, oi = 2, map = 1420, x = 26.6, y = 59.5, z = 107.8, f = "e", spotsPacked = "25.8,59.8,102.7,38,8;24,59.7,107.1,47,12", lvl = 4, note = "Below ground" },
 						{ t = "goto", text = "{area:155}", area = 155, map = 1420, x = 26, y = 60, z = 102.8, f = "e" },
-						{ t = "kill", quest = 98389, title = "A Light in the Darkness", target = "Webbed Forsaken", npc = 271961, count = 6, oi = 1, text = "Free the {npc:271961}", map = 1420, x = 26.22, y = 60.26, z = 102.8, f = "e", spotsPacked = "26.2,59.8,103.7,35,4;27.9,59,,15,2;24.1,59.4,107,47,9", lvl = 3, note = "attack the cocoons inside the cave to free them; below ground" },
+						{ t = "kill", quest = 98389, title = "A Light in the Darkness", target = "Webbed Forsaken", npc = 271961, npcFaction = "H", count = 6, oi = 1, text = "Free the {npc:271961}", map = 1420, x = 26.22, y = 60.26, z = 102.8, f = "e", spotsPacked = "26.2,59.8,103.7,35,4;27.9,59,,15,2;24.1,59.4,107,47,9", lvl = 3, note = "attack the cocoons inside the cave to free them; below ground" },
 					},
 				},
 				{
@@ -21674,7 +21674,7 @@ do
 					note = "{npc:12428} kneels by the north gate of {area:159}'s graveyard, on your way north. Cast {spell:613} (Rank 2) on him, then {spell:1243}: Fortitude first does not count.",
 					only = { classes = { "PRIEST" } },
 					goals = {
-						{ t = "kill", quest = 5650, title = "Garments of Darkness", target = "Deathguard Kel", npc = 12428, count = 1, oi = 1, text = "Heal and fortify {npc:12428}", map = 1420, x = 59.2, y = 46.5, z = 33.4, f = "e" },
+						{ t = "kill", quest = 5650, title = "Garments of Darkness", target = "Deathguard Kel", npc = 12428, npcFaction = "H", count = 1, oi = 1, text = "Heal and fortify {npc:12428}", map = 1420, x = 59.2, y = 46.5, z = 33.4, f = "e" },
 					},
 				},
 				{

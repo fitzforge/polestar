@@ -323,7 +323,7 @@ do
 						{ t = "accept", quest = 1639, title = "Bartleby the Drunk", npc = 6089, npcName = "Harry Burlguard", minLevel = 10, qlvl = 10, closedBy = { 1678, 1683 }, endNpcs = { 6090 }, xp = 85, preTitles = { [1678] = "Vejrek", [1683] = "Vorlus Vilehoof" }, map = 1453, x = 76.89, y = 53.28, z = 103, only = { races = { "Human" } } },
 						{ t = "turnin", quest = 1639, title = "Bartleby the Drunk", npc = 6090, npcName = "Bartleby", map = 1453, x = 76.62, y = 52.83, z = 102.9, only = { races = { "Human" } } },
 						{ t = "accept", quest = 1640, title = "Beat Bartleby", npc = 6090, npcName = "Bartleby", minLevel = 10, qlvl = 10, pre = { 1639, 1678, 1683 }, preTitles = { [1639] = "Bartleby the Drunk", [1678] = "Vejrek", [1683] = "Vorlus Vilehoof" }, map = 1453, x = 76.62, y = 52.83, z = 102.9, only = { races = { "Human" } } },
-						{ t = "kill", quest = 1640, title = "Beat Bartleby", target = "Bartleby", npc = 6090, oi = 1, map = 1453, x = 76.62, y = 52.83, z = 102.9, only = { races = { "Human" } }, note = "{quest:1640}" },
+						{ t = "kill", quest = 1640, title = "Beat Bartleby", target = "Bartleby", npc = 6090, npcFaction = "A", oi = 1, map = 1453, x = 76.62, y = 52.83, z = 102.9, only = { races = { "Human" } }, note = "{quest:1640}" },
 						{ t = "turnin", quest = 1640, title = "Beat Bartleby", npc = 6090, npcName = "Bartleby", map = 1453, x = 76.62, y = 52.83, z = 102.9, only = { races = { "Human" } } },
 						{ t = "accept", quest = 1665, title = "Bartleby's Mug", npc = 6090, npcName = "Bartleby", minLevel = 10, qlvl = 10, pre = { 1640 }, preTitles = { [1640] = "Beat Bartleby" }, map = 1453, x = 76.62, y = 52.83, z = 102.9, only = { races = { "Human" } } },
 						{ t = "turnin", quest = 1665, title = "Bartleby's Mug", npc = 6089, npcName = "Harry Burlguard", map = 1453, x = 76.89, y = 53.28, z = 103, only = { races = { "Human" } }, note = "{npc:6089}: {spell:71}" },
@@ -6819,7 +6819,7 @@ do
 					goals = {
 						{ t = "turnin", quest = 1248, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", map = 1437, x = 10.57, y = 60.72, z = 10.3 },
 						{ t = "accept", quest = 1249, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", minLevel = 28, qlvl = 33, pre = { 1248 }, preTitles = { [1248] = "The Missing Diplomat" }, map = 1437, x = 10.57, y = 60.72, z = 10.3 },
-						{ t = "kill", quest = 1249, title = "The Missing Diplomat", target = "Tapoke \"Slim\" Jahn", npc = 4962, oi = 1, map = 1437, x = 10.5, y = 60.3, z = 10.3, f = "e" },
+						{ t = "kill", quest = 1249, title = "The Missing Diplomat", target = "Tapoke \"Slim\" Jahn", npc = 4962, npcFaction = "A", oi = 1, map = 1437, x = 10.5, y = 60.3, z = 10.3, f = "e" },
 						{ t = "turnin", quest = 1249, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", map = 1437, x = 10.57, y = 60.72, z = 10.3 },
 						{ t = "accept", quest = 1250, title = "The Missing Diplomat", npc = 4962, npcName = "Tapoke \"Slim\" Jahn", minLevel = 28, qlvl = 33, pre = { 1249 }, preTitles = { [1249] = "The Missing Diplomat" }, map = 1437, x = 10.5, y = 60.19, z = 10.3, spotsPacked = "10.6,60.1,10.3,15,2" },
 						{ t = "turnin", quest = 1301, title = "James Hyal", npc = 5082, npcName = "Vincent Hyal", map = 1437, x = 10.71, y = 60.42, z = 9.5 },
@@ -7855,7 +7855,7 @@ do
 					goals = {
 						{ t = "accept", quest = 1739, title = "The Binding", npc = 6122, npcName = "Gakin the Darkbinder", minLevel = 20, qlvl = 20, pre = { 1738 }, preTitles = { [1738] = "Heartswood" }, map = 1453, x = 39.3, y = 85.36, z = 101.5, spotsPacked = "39.2,85.3,101.5,15,3" },
 						{ t = "use", quest = 1739, title = "The Binding", item = 6913, itemName = "Heartswood Core", oi = 1, map = 1453, x = 39.2, y = 84.4 },
-						{ t = "kill", quest = 1739, title = "The Binding", target = "Summoned Succubus", npc = 5677, count = 1, oi = 1, map = 1453, x = 39.2, y = 84.4, note = "{npc:5677}, at the summoning circle" },
+						{ t = "kill", quest = 1739, title = "The Binding", target = "Summoned Succubus", npc = 5677, npcFaction = "AH", count = 1, oi = 1, map = 1453, x = 39.2, y = 84.4, note = "{npc:5677}, at the summoning circle" },
 						{ t = "turnin", quest = 1739, title = "The Binding", npc = 6122, npcName = "Gakin the Darkbinder", map = 1453, x = 39.22, y = 85.06, z = 101.5, spotsPacked = "39.2,85.3,101.5,15,3", note = "{spell:712}" },
 						{ t = "turnin", quest = 65602, title = "What Is Love?", npc = 6122, npcName = "Gakin the Darkbinder", map = 1453, x = 39.22, y = 85.06, z = 101.5, spotsPacked = "39.2,85.3,101.5,15,3", optional = true, note = "{quest:65602}, if you took it" },
 						{ t = "accept", quest = 65603, title = "The Binding", npc = 6122, npcName = "Gakin the Darkbinder", minLevel = 20, qlvl = 20, pre = { 65602 }, preTitles = { [65602] = "What Is Love?" }, map = 1453, x = 39.22, y = 85.06, z = 101.5, spotsPacked = "39.2,85.3,101.5,15,3", optional = true },
@@ -10091,7 +10091,7 @@ do
 					note = "The Rog'mar Poachers hunt the plains north of the tower; the Wildplains lions roam among them. A picked carcass lies in the grass east of the tower: its skull starts {quest:95983}.\nCareful: {npc:263380}, an elite (level 42), hunts along the river west of the plains: keep an eye on the riverbank.",
 					goals = {
 						{ t = "accept", quest = 95983, title = "A Feast for Buzzards", npc = 263316, npcName = "Picked Carcass", minLevel = 36, qlvl = 38, map = 2548, x = 61.7, y = 58.8, z = 24.9, note = "{npc:263316}: {quest:95983}" },
-						{ t = "kill", quest = 94924, title = "Hunting the Hunters", target = "Rog'mar Poacher", npc = 259052, count = 12, oi = 1, map = 2548, x = 58, y = 59, spotsPacked = "57.88,60.36,,40,7;59.2,57.8,,43,7,1;59.9,59.8,,40,6,1;56.6,56.7,,69,13,1;57.4,63.6,,52,7,1;59.3,63.6,,40,4,1;54.7,58.1,,56,11,1;58.5,53.3,,55,8,1;55.7,54,,80,14,1;53.8,55.7,,87,12,1;57.3,51.4,,45,12,1;59.5,51.1,,51,11,1;63.8,58,,66,12,1;64.5,60.2,,60,10,1;58,49.1,,70,10,1;63,52.3,,47,9,1;59.7,49,,40,6,1;64.9,55.7,,59,10,1;65.8,60.5,,40,3,1;63,49.6,,65,14,1;66.5,58.6,,59,10,1;65.2,52.1,,55,13,1;66.3,54.7,,44,7,1;66.8,56.8,,40,6,1;63.4,47.4,,56,8,1;65.6,49.1,,47,10,1;66.7,50.4,,40,7,1;65.1,46.4,,73,11,1;67.4,47.9,,45,3,1", lvl = 39 },
+						{ t = "kill", quest = 94924, title = "Hunting the Hunters", target = "Rog'mar Poacher", npc = 259052, npcFaction = "H", count = 12, oi = 1, map = 2548, x = 58, y = 59, spotsPacked = "57.88,60.36,,40,7;59.2,57.8,,43,7,1;59.9,59.8,,40,6,1;56.6,56.7,,69,13,1;57.4,63.6,,52,7,1;59.3,63.6,,40,4,1;54.7,58.1,,56,11,1;58.5,53.3,,55,8,1;55.7,54,,80,14,1;53.8,55.7,,87,12,1;57.3,51.4,,45,12,1;59.5,51.1,,51,11,1;63.8,58,,66,12,1;64.5,60.2,,60,10,1;58,49.1,,70,10,1;63,52.3,,47,9,1;59.7,49,,40,6,1;64.9,55.7,,59,10,1;65.8,60.5,,40,3,1;63,49.6,,65,14,1;66.5,58.6,,59,10,1;65.2,52.1,,55,13,1;66.3,54.7,,44,7,1;66.8,56.8,,40,6,1;63.4,47.4,,56,8,1;65.6,49.1,,47,10,1;66.7,50.4,,40,7,1;65.1,46.4,,73,11,1;67.4,47.9,,45,3,1", lvl = 39 },
 						{ t = "collect", quest = 94925, title = "A Fur Trade", item = 266888, itemName = "Prized Lion Hide", count = 8, oi = 1, map = 2548, x = 58.6, y = 57.2, spotsPacked = "59.3,56.2,,59,19;58.1,58.6,,79,11;59,60.1,,44,7;56.5,57.1,,52,10;57.7,53.9,,54,17;61,57.8,,63,13;60.7,54.4,,52,15;59.6,52.1,,57,19;55.5,54.3,,47,9,1;62.6,55.2,,53,11,1;62,52.4,,45,12,1;55.5,51.8,,30,5,1;57.4,50.3,,76,14,1;59.6,49,,68,11,1;61.5,49.7,,56,13,1;63.8,52.9,,39,7,1;63.3,50.4,,48,8,1;59.2,46.9,,46,4,1", lvl = 39, from = "Wildplains Huntress", fromKind = "npc", fromAlso = "Wildplains Patriarch", fromId = 259055, fromAlsoId = 259054, fromNpcs = { { npc = 259055, npcName = "Wildplains Huntress" }, { npc = 259054, npcName = "Wildplains Patriarch" } } },
 					},
 				},
@@ -10693,7 +10693,7 @@ do
 					title = "The ogre mine",
 					note = "North of the camps the cult works ogre miners in a mine, driven by the Twilight Subjugators.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you.",
 					goals = {
-						{ t = "kill", quest = 96015, title = "A Miner Problem", target = "Ogre Miner", npc = 260995, count = 5, oi = 1, map = 2548, x = 26.59, y = 35.65, z = 180.3, spotsPacked = "26.95,35.65,181,31,7;26.5,32.9,179.9,40,6", lvl = 43 },
+						{ t = "kill", quest = 96015, title = "A Miner Problem", target = "Ogre Miner", npc = 260995, npcFaction = "H", count = 5, oi = 1, map = 2548, x = 26.59, y = 35.65, z = 180.3, spotsPacked = "26.95,35.65,181,31,7;26.5,32.9,179.9,40,6", lvl = 43 },
 						{ t = "kill", quest = 96015, title = "A Miner Problem", target = "Twilight Subjugator", npc = 260996, count = 5, oi = 2, map = 2548, x = 26.57, y = 35.56, spotsPacked = "26.7,35.1,,49,7;26.8,32.8,,17,2;28.5,37.4,,54,12;29.9,35.6,,59,6;31.5,39.3,,15,1,1", lvl = 42 },
 					},
 				},
@@ -15304,10 +15304,10 @@ do
 					note = "Use the {item:12815} at the foot of each of the four watchtowers around the edge of Andorhal, north of the camp, on the way to {area:199}.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk Andorhal's streets, and the {npc:7572} (59, elite) wanders between Andorhal and Northridge: keep to the towers at the town's edge and let them pass.",
 					goals = {
 						{ t = "use", quest = 5097, title = "All Along the Watchtowers", item = 12815, itemName = "Beacon Torch", oi = 1, map = 1422, x = 40, y = 71.6, z = 63.8, f = "e" },
-						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower One", npc = 10902, count = 1, oi = 1, text = "Mark {npc:10902} with the {item:12815}", map = 1422, x = 40.05, y = 71.6, z = 63.8, f = "e" },
-						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower Two", npc = 10903, count = 1, oi = 2, text = "Mark {npc:10903} with the {item:12815}", map = 1422, x = 42.33, y = 66.24, z = 67.1, f = "e" },
-						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower Three", npc = 10904, count = 1, oi = 3, text = "Mark {npc:10904} with the {item:12815}", map = 1422, x = 44.3, y = 63.25, z = 67.7, f = "e" },
-						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower Four", npc = 10905, count = 1, oi = 4, text = "Mark {npc:10905} with the {item:12815}", map = 1422, x = 46.62, y = 71.05, z = 61.2, f = "e" },
+						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower One", npc = 10902, npcFaction = "AH", count = 1, oi = 1, text = "Mark {npc:10902} with the {item:12815}", map = 1422, x = 40.05, y = 71.6, z = 63.8, f = "e" },
+						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower Two", npc = 10903, npcFaction = "AH", count = 1, oi = 2, text = "Mark {npc:10903} with the {item:12815}", map = 1422, x = 42.33, y = 66.24, z = 67.1, f = "e" },
+						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower Three", npc = 10904, npcFaction = "AH", count = 1, oi = 3, text = "Mark {npc:10904} with the {item:12815}", map = 1422, x = 44.3, y = 63.25, z = 67.7, f = "e" },
+						{ t = "kill", quest = 5097, title = "All Along the Watchtowers", target = "Andorhal Tower Four", npc = 10905, npcFaction = "AH", count = 1, oi = 4, text = "Mark {npc:10905} with the {item:12815}", map = 1422, x = 46.62, y = 71.05, z = 61.2, f = "e" },
 					},
 				},
 				{
@@ -16671,7 +16671,7 @@ do
 					note = "{npc:12427} kneels wounded on the ridge between two low walls just south of {area:131}, across the road from the hunter pet trainer, on the walk back from Rumbleshot's camp. Cast {spell:613} (Rank 2) on him, then {spell:1243}: Rank 1 of {spell:613} does not count.",
 					only = { classes = { "PRIEST" } },
 					goals = {
-						{ t = "kill", quest = 5625, title = "Garments of the Light", target = "Mountaineer Dolf", npc = 12427, count = 1, oi = 1, text = "Heal and fortify {npc:12427}", map = 1426, x = 45.81, y = 54.57, z = 394.5, f = "e" },
+						{ t = "kill", quest = 5625, title = "Garments of the Light", target = "Mountaineer Dolf", npc = 12427, npcFaction = "A", count = 1, oi = 1, text = "Heal and fortify {npc:12427}", map = 1426, x = 45.81, y = 54.57, z = 394.5, f = "e" },
 					},
 				},
 				{
@@ -17517,7 +17517,7 @@ do
 						{ t = "accept", quest = 1639, title = "Bartleby the Drunk", npc = 6089, npcName = "Harry Burlguard", minLevel = 10, qlvl = 10, closedBy = { 1678, 1683 }, endNpcs = { 6090 }, xp = 85, preTitles = { [1678] = "Vejrek", [1683] = "Vorlus Vilehoof" }, map = 1453, x = 76.89, y = 53.28, z = 103 },
 						{ t = "turnin", quest = 1639, title = "Bartleby the Drunk", npc = 6090, npcName = "Bartleby", map = 1453, x = 76.62, y = 52.83, z = 102.9 },
 						{ t = "accept", quest = 1640, title = "Beat Bartleby", npc = 6090, npcName = "Bartleby", minLevel = 10, qlvl = 10, pre = { 1639, 1678, 1683 }, preTitles = { [1639] = "Bartleby the Drunk", [1678] = "Vejrek", [1683] = "Vorlus Vilehoof" }, map = 1453, x = 76.62, y = 52.83, z = 102.9 },
-						{ t = "kill", quest = 1640, title = "Beat Bartleby", target = "Bartleby", npc = 6090, oi = 1, map = 1453, x = 76.62, y = 52.83, z = 102.9, note = "{quest:1640}" },
+						{ t = "kill", quest = 1640, title = "Beat Bartleby", target = "Bartleby", npc = 6090, npcFaction = "A", oi = 1, map = 1453, x = 76.62, y = 52.83, z = 102.9, note = "{quest:1640}" },
 						{ t = "turnin", quest = 1640, title = "Beat Bartleby", npc = 6090, npcName = "Bartleby", map = 1453, x = 76.62, y = 52.83, z = 102.9 },
 						{ t = "accept", quest = 1665, title = "Bartleby's Mug", npc = 6090, npcName = "Bartleby", minLevel = 10, qlvl = 10, pre = { 1640 }, preTitles = { [1640] = "Beat Bartleby" }, map = 1453, x = 76.62, y = 52.83, z = 102.9 },
 						{ t = "turnin", quest = 1665, title = "Bartleby's Mug", npc = 6089, npcName = "Harry Burlguard", map = 1453, x = 76.89, y = 53.28, z = 103, note = "{npc:6089}: {spell:71}" },
@@ -18017,7 +18017,7 @@ do
 					note = "{npc:12427} kneels wounded on the ridge between two low walls just south of {area:131}, across the road from the hunter pet trainer, on the walk back from Rumbleshot's camp. Cast {spell:613} (Rank 2) on him, then {spell:1243}: Rank 1 of {spell:613} does not count.",
 					only = { classes = { "PRIEST" } },
 					goals = {
-						{ t = "kill", quest = 5625, title = "Garments of the Light", target = "Mountaineer Dolf", npc = 12427, count = 1, oi = 1, text = "Heal and fortify {npc:12427}", map = 1426, x = 45.81, y = 54.57, z = 394.5, f = "e" },
+						{ t = "kill", quest = 5625, title = "Garments of the Light", target = "Mountaineer Dolf", npc = 12427, npcFaction = "A", count = 1, oi = 1, text = "Heal and fortify {npc:12427}", map = 1426, x = 45.81, y = 54.57, z = 394.5, f = "e" },
 					},
 				},
 				{
@@ -18780,7 +18780,7 @@ do
 						{ t = "accept", quest = 1639, title = "Bartleby the Drunk", npc = 6089, npcName = "Harry Burlguard", minLevel = 10, qlvl = 10, closedBy = { 1678, 1683 }, endNpcs = { 6090 }, xp = 85, preTitles = { [1678] = "Vejrek", [1683] = "Vorlus Vilehoof" }, map = 1453, x = 76.89, y = 53.28, z = 103 },
 						{ t = "turnin", quest = 1639, title = "Bartleby the Drunk", npc = 6090, npcName = "Bartleby", map = 1453, x = 76.62, y = 52.83, z = 102.9 },
 						{ t = "accept", quest = 1640, title = "Beat Bartleby", npc = 6090, npcName = "Bartleby", minLevel = 10, qlvl = 10, pre = { 1639, 1678, 1683 }, preTitles = { [1639] = "Bartleby the Drunk", [1678] = "Vejrek", [1683] = "Vorlus Vilehoof" }, map = 1453, x = 76.62, y = 52.83, z = 102.9 },
-						{ t = "kill", quest = 1640, title = "Beat Bartleby", target = "Bartleby", npc = 6090, oi = 1, map = 1453, x = 76.62, y = 52.83, z = 102.9, note = "{quest:1640}" },
+						{ t = "kill", quest = 1640, title = "Beat Bartleby", target = "Bartleby", npc = 6090, npcFaction = "A", oi = 1, map = 1453, x = 76.62, y = 52.83, z = 102.9, note = "{quest:1640}" },
 						{ t = "turnin", quest = 1640, title = "Beat Bartleby", npc = 6090, npcName = "Bartleby", map = 1453, x = 76.62, y = 52.83, z = 102.9 },
 						{ t = "accept", quest = 1665, title = "Bartleby's Mug", npc = 6090, npcName = "Bartleby", minLevel = 10, qlvl = 10, pre = { 1640 }, preTitles = { [1640] = "Beat Bartleby" }, map = 1453, x = 76.62, y = 52.83, z = 102.9 },
 						{ t = "turnin", quest = 1665, title = "Bartleby's Mug", npc = 6089, npcName = "Harry Burlguard", map = 1453, x = 76.89, y = 53.28, z = 103, note = "{npc:6089}: {spell:71}" },
@@ -19315,7 +19315,7 @@ do
 					note = "{npc:12423} kneels wounded by a tree on the west shore of {area:18}, among the Fishing Traps. Cast {spell:613} (Rank 2) on him, then {spell:1243}: Rank 1 of {spell:613} does not count. He walks off once both land and is back in about 3 minutes.",
 					only = { classes = { "PRIEST" } },
 					goals = {
-						{ t = "kill", quest = 5624, title = "Garments of the Light", target = "Guard Roberts", npc = 12423, count = 1, oi = 1, text = "Heal and fortify {npc:12423}", map = 1429, x = 48.15, y = 68.05, z = 60.4, f = "e" },
+						{ t = "kill", quest = 5624, title = "Garments of the Light", target = "Guard Roberts", npc = 12423, npcFaction = "A", count = 1, oi = 1, text = "Heal and fortify {npc:12423}", map = 1429, x = 48.15, y = 68.05, z = 60.4, f = "e" },
 					},
 				},
 				{
@@ -20364,7 +20364,7 @@ do
 					note = "{npc:12429} kneels wounded on the rocks at the north edge of {area:259}, on the walk back to {area:186}, with no quest mark over her. Cast {spell:613} (Rank 2) on her, then {spell:1243}: Rank 1 of {spell:613} does not count. She runs off once both land and is back in about 5 minutes.",
 					only = { classes = { "PRIEST" } },
 					goals = {
-						{ t = "kill", quest = 5621, title = "Garments of the Moon", target = "Sentinel Shaya", npc = 12429, count = 1, oi = 1, text = "Heal and fortify {npc:12429}", map = 1438, x = 57.24, y = 63.51, z = 1285.4, f = "e" },
+						{ t = "kill", quest = 5621, title = "Garments of the Moon", target = "Sentinel Shaya", npc = 12429, npcFaction = "A", count = 1, oi = 1, text = "Heal and fortify {npc:12429}", map = 1438, x = 57.24, y = 63.51, z = 1285.4, f = "e" },
 					},
 				},
 				{
@@ -22182,7 +22182,7 @@ do
 						{ t = "kill", quest = 92516, title = "Hippogryph Harassment", target = "Hippogryph Protector", npc = 251284, count = 6, oi = 2, map = 2521, x = 37.57, y = 57.57, spotsPacked = "37.8,56.4,773.7,46,5;36.7,56.4,771.7,49,10;38.2,54.4,,43,4;36.3,54,761.3,53,8;34.7,58.6,778.1,60,5;34.5,56.2,777.9,83,9;38,52.5,,51,8;34.4,54,763.4,52,8;35.8,52.1,768.2,65,9;39.5,51,,67,6,1;37.3,50,773.9,61,9,1;34.9,50.4,773.7,47,5,1;40.2,48.8,,21,2,1", lvl = 7 },
 						{ t = "collect", quest = 93951, title = "A Little Beauty", item = 263493, itemName = "Hippogryph Down", count = 8, oi = 1, map = 2521, x = 37.56, y = 58.18, z = 785.5, spotsPacked = "33.19,54.37,781.4,0;33.92,55.21,761.7,0;34.23,58.03,781.8,0;34.28,51.31,778.8,0;34.47,52.82,791.1,0;34.95,56.97,781.6,0;35.04,53.99,771.9,0;35.15,51.03,774.5,0;35.51,53.12,767.4,0;35.61,57.31,784.4,0;35.75,55.21,762.4,0;35.95,54.29,761.2,0;35.98,51.87,771.8,0;36.48,50.84,774.4,0;36.63,59.11,785,0;36.69,54.81,782.4,0;36.71,56.91,780.6,0;36.73,52.43,769.7,0;36.77,53.32,769.1,0;37.15,51.13,784.1,0;37.56,58.18,785.5,0;37.72,53.14,786.5,0;37.76,51.05,791,0;38.18,55.1,784,0;38.44,51.82,789.9,0;38.5,56.86,784,0;38.67,53.12,787,0;38.93,53.92,786.4,0", from = "Hippogryph Down", fromKind = "object", fromId = 617839 },
 						{ t = "kill", quest = 92516, title = "Hippogryph Harassment", target = "Hippogryph Matriarch", npc = 251261, count = 1, oi = 3, map = 2521, x = 35.23, y = 54.08, z = 771.8, spotsPacked = "35.2,54.1,771.8,15,1;34.6,51.9,790.8,24,2;33,54.6,781.1,15,1", lvl = 7 },
-						{ t = "kill", quest = 94413, title = "A Magical Affront", target = "Windshaper Novice Seer", npc = 257532, count = 6, oi = 1, map = 2521, x = 37.33, y = 50.49, spotsPacked = "38.2,49.5,837.4,61,6;36.6,48.1,,37,3;38,46.7,839.8,68,9;40.1,49.1,,26,3;39.6,47.5,837.7,54,9;38.2,45,,26,3;40.4,45.9,838.4,53,7,1", lvl = 6 },
+						{ t = "kill", quest = 94413, title = "A Magical Affront", target = "Windshaper Novice Seer", npc = 257532, npcFaction = "H", count = 6, oi = 1, map = 2521, x = 37.33, y = 50.49, spotsPacked = "38.2,49.5,837.4,61,6;36.6,48.1,,37,3;38,46.7,839.8,68,9;40.1,49.1,,26,3;39.6,47.5,837.7,54,9;38.2,45,,26,3;40.4,45.9,838.4,53,7,1", lvl = 6 },
 					},
 				},
 				{
