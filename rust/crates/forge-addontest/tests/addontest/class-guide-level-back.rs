@@ -2,9 +2,9 @@
 //! Discord (17 Nov) took the Warrior class guide at 20 for Ruga's Bulwark; once the shield was his, Brutal Armor
 //! waited for level 29 with nothing to do in it, and nothing in the window led back to his Barrens guide. Under a
 //! `level` goal 2 or more levels above the character, a guide that is no leveling guide now lists "Level with
-//! <leveling guide> meanwhile: this guide picks up at level N"; a click shows that guide's tab (the one the class
-//! heads-up opened it from, else an open leveling guide), or opens the leveling guide for the character in a new
-//! tab when none is open. The class guide keeps its tab.
+//! <leveling guide> meanwhile: this guide picks up at level N"; a click shows that guide's tab (an open leveling
+//! guide's), or opens the leveling guide for the character in a new tab when none is open. The class guide keeps
+//! its tab.
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -61,11 +61,11 @@ fn run(script: &str) -> Value {
 }
 
 #[test]
-fn brutal_armor_from_the_heads_up_waits_for_29_and_leads_back_to_the_barrens_tab() {
+fn brutal_armor_in_a_tab_waits_for_29_and_leads_back_to_the_barrens_tab() {
 	let out = run(r#"
 		E.SetGuide(BARRENS); stub.advance(1)
-		local CT = Polestar.UI.ClassToast
-		CT.Show(1823); CT.Open(); stub.advance(1)
+		-- Opened in a tab of its own, as the class quest banner's "Open in a tab" does.
+		E.OpenTab(BRUTAL); stub.advance(1)
 		shield()
 		local l, text = line("Level with")
 		local r = { opened = tabs(), step = E.GetGuide().steps[E.GetStepIndex()].title, text = text or false }

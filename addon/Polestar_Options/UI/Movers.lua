@@ -1547,7 +1547,7 @@ ns.OnInit(function()
 			size = function() return 320, 56 end }, "toasts.transport.point", { "TOP", 0, -72 })
 	end
 	pointFormat({ key = "whileHere", label = L["While you're here"], frame = G("PolestarWhileHereToast"), via = line, settings = "toasts.whilehere.seconds",
-		enabled = own(function() return ns.Get("behavior.whileHere") ~= false end),
+		enabled = own(function() return ns.Get("behavior.whileHere") ~= false and ns.Get("behavior.whileHereToast") ~= false end),
 		size = function()
 			local T = ns.UI and ns.UI.WhileHereToast
 			if T and T.Size then return T.Size() end
