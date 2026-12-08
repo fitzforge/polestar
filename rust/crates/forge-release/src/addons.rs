@@ -116,11 +116,16 @@ pub fn toc_version(dir: &Path, name: &str) -> Option<String> {
 	text.lines().find_map(|l| l.strip_prefix("## Version:")).and_then(|v| v.split_whitespace().next()).map(str::to_string)
 }
 
-/// The first built data addon among `names` (Polestar_QuestDB, Polestar_ItemDB, the language folders) that
-/// lacks its third-party notice, LICENSE-DATA.txt, with the command that writes it; None when each has one.
-/// A data addon holds facts from the sources its notice credits, so it never ships without it.
+/// The first built data addon among `names` (Polestar_QuestDB, Polestar_ItemDB, the language folders of the
+/// game's languages) that lacks its third-party notice, LICENSE-DATA.txt, with the command that writes it; None
+/// when each has one. A data addon holds facts from the sources its notice credits, so it never ships without it.
+/// A language with no game client (trTR) has none of the game's names, only our translations: no notice.
 pub fn notice_refusal(addons: &Path, names: &[String]) -> Option<String> {
-	for n in names.iter().filter(|n| data_addons().contains(n) && n.as_str() != CODEX) {
+	let client = |n: &str| match n.strip_prefix(forge_guide::toc::LANGUAGE_PREFIX) {
+		Some(l) if forge_guide::locales::LOCALE_CODES.contains(&l) => forge_guide::locales::CLIENT_LOCALE_CODES.contains(&l),
+		_ => true,
+	};
+	for n in names.iter().filter(|n| data_addons().contains(n) && n.as_str() != CODEX && client(n)) {
 		if !addons.join(n).join("LICENSE-DATA.txt").exists() {
 			let cmd = match n.as_str() {
 				"Polestar_QuestDB" => "forge data questdb".to_string(),
@@ -319,6 +324,17 @@ mod tests {
 		assert_eq!(notice_refusal(&root, &names).unwrap(), "Polestar_QuestDB has no LICENSE-DATA.txt (rebuild it with `forge data questdb`)");
 		std::fs::write(root.join("Polestar_QuestDB").join("LICENSE-DATA.txt"), "Polestar quest database: third-party notices\n").unwrap();
 		assert_eq!(notice_refusal(&root, &names), None);
+	}
+
+	#[test]
+	fn a_language_with_no_game_client_ships_without_a_notice_one_with_names_does_not() {
+		let root = tmp("notice-languages");
+		addon(&root, "Polestar_trTR");
+		addon(&root, "Polestar_zhCN");
+		let names = vec!["Polestar".to_string(), "Polestar_trTR".to_string(), "Polestar_zhCN".to_string()];
+		assert_eq!(notice_refusal(&root, &names).unwrap(), "Polestar_zhCN has no LICENSE-DATA.txt (rebuild it with `forge data names zhCN`)");
+		std::fs::write(root.join("Polestar_zhCN").join("LICENSE-DATA.txt"), "notices\n").unwrap();
+		assert_eq!(notice_refusal(&root, &names), None, "trTR: our translations only, no game's names");
 	}
 
 	#[test]
