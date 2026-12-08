@@ -55,7 +55,9 @@
 --       preTitles), so the Engine tells "Requires X first" when the route no
 --       longer brings X, and a giver's window that does not list the quest
 --       for that reason passes it (#1406: Gryan Stoutmantle's The Defias
---       Brotherhood after The Defias Traitor's step was skipped)
+--       Brotherhood after The Defias Traitor's step was skipped); a quest
+--       offered only once a letter has come (byLetter, #5228) gets a note
+--       on the goal saying how the letter comes
 --   Lookup.SpawnZ(kind, id, point) -> z | nil
 --       the height of NPC or object `id`'s Codex spawn at point { map, x, y, f }
 --       (kind "npc" | "object"): its spawn on that map and frame nearest the
@@ -317,6 +319,26 @@ local function itemSpot(itemId, from, inside, direct, need)
 	local b = best[1] or best[2]
 	if b then return Lookup.Nearest(b.rec.spawns, from, direct), nil, b.rec.spawns, b.kind == "npc" and b.rec or nil end
 	return placed, placedName
+end
+
+-- The nearest seller of an item, of those this character may deal with
+-- (Lookup.SideOK) and whose shop is open (not waiting on a quest: the Codex's
+-- vendorAfter, #3138) -> { id, name, spawn } | nil.
+local function vendorFor(itemId, from, direct)
+	local C, K = Codex(), ns.Compat
+	local item = C.Item(itemId)
+	local p = Lookup.PlayerInfo()
+	local best
+	for _, src in ipairs(item and item.sources or {}) do
+		local npc = src.type == "vendor" and src.npc and C.Npc(src.npc)
+		if npc and Lookup.SideOK(npc.faction, p) and not (npc.vendorAfter and not K.IsQuestCompleted(npc.vendorAfter)) then
+			local s, t = Lookup.Nearest(npc.spawns, from, direct)
+			if s and (not best or (t and (not best.t or t < best.t))) then
+				best = { id = src.npc, name = npc.name or npcName(src.npc), spawn = s, t = t }
+			end
+		end
+	end
+	return best
 end
 
 -- Who gives a quest item, on its collect goal (`from`, `fromId`, `fromKind`,
@@ -596,6 +618,15 @@ function Lookup.AcceptPre(goal, q)
 		title(parent)
 	end
 	goal.preTitles = titles
+	-- A quest its giver offers only once a letter has come (the Codex's
+	-- byLetter: Fahrad's Fool Me Twice, #5228): the letter reaches the
+	-- mailbox on a visit to a capital city after the level and the earlier
+	-- quests, which no game call shows, so the goal itself says so (compact
+	-- mode folds the step's tip away). The quest stays to do.
+	if q and q.byLetter then
+		local text = L["Offered only after a letter: once you have the level and the earlier quests, visit a capital city and the letter arrives in its mailbox."]
+		goal.note = goal.note and (text .. " " .. goal.note) or text
+	end
 	return goal
 end
 
@@ -745,6 +776,14 @@ local function questStep(q, from, isTarget, opts)
 	-- Skyborne Blade is in the bags, and takes it at once).
 	local handIn = q.direct and giver and giver.npc and true or false
 	if not handIn then goals[1] = accept end
+	-- What the quest needs in the bags that it does not give (the Codex's `bring`, from our public mechanics:
+	-- Fire Plume Forged's 2 Thorium Bars, #5218): a goal each before its work, counted in the bags, so the
+	-- arrow does not lead to the lava lake without them.
+	for _, b in ipairs(type(q.bring) == "table" and q.bring or {}) do
+		if type(b.item) == "number" then
+			goals[#goals + 1] = { t = "collect", item = b.item, itemName = itemName(b.item), count = b.count or 1, title = q.title, bringFor = q.id }
+		end
+	end
 	local here = giver and giver.spawn or from
 	local event, eventAt = nil, nil
 	-- Objectives with no target the data names (events) share one `complete`
@@ -836,15 +875,25 @@ local function questStep(q, from, isTarget, opts)
 				if source then mark(s, fromName) end
 				if s then break end
 			end
-			if not s then
-				-- Nothing places a source: the objective's own place, where
-				-- players' recordings show it collected (A Dynamite Plan's
-				-- Rough Dynamite at Stormwind's auctioneers), and how it is had.
-				if o.map and o.x and o.y then s = o end
-				made[#made + 1] = madeLine(o.id, name)
+			-- Sold, with nothing that drops or holds it placed: bought from the
+			-- nearest seller this character may deal with, as a hand guide's
+			-- `buy` (#5348: A Shifty Merchant's Fel Elemental Rod, sold by Vi'el
+			-- in Darkwhisper Gorge, left the arrow 12,000 yards away).
+			local seller = not s and vendorFor(o.id, here, direct)
+			if seller then
+				goals[#goals + 1] = at({ t = "buy", item = o.id, itemName = name, npc = seller.id, npcName = seller.name,
+					quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title }, seller.spawn)
+			else
+				if not s then
+					-- Nothing places a source: the objective's own place, where
+					-- players' recordings show it collected (A Dynamite Plan's
+					-- Rough Dynamite at Stormwind's auctioneers), and how it is had.
+					if o.map and o.x and o.y then s = o end
+					made[#made + 1] = madeLine(o.id, name)
+				end
+				goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
+					quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
 			end
-			goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
-				quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
 		elseif o.type == "talk" and o.id then
 			-- Speak to an NPC (Hidden Enemies: Neeru Fireblade): the engine counts it by the
 			-- quest's objective line, so it holds the step until done.
@@ -1646,6 +1695,19 @@ end
 
 -- Saved tabs of generated guides come back after /reload: rebuild them
 -- before the Engine reopens the saved tabs at login.
+local function replanPickupsAtWorldEntry(pickups)
+	local E = ns.Engine
+	if not (E and ns.PlayerPoint()) then return end
+	for _, tab in ipairs(E.GetTabs()) do
+		local gid = tab.guideId
+		if pickups[gid] and ns.Guides.Get(gid) == pickups[gid] then
+			local kind, id = Lookup.ParseGuideId(gid)
+			local def = Lookup.BuildGuide(kind, id)
+			if def and register(def) then E.ReloadTab(gid) end
+		end
+	end
+end
+
 ns.OnInit(function()
 	local s = ns.CharState()
 	local ids = {}
@@ -1654,12 +1716,23 @@ ns.OnInit(function()
 	end
 	ids[#ids + 1] = s.guide
 	local C = Codex()
+	local pickups = {}
 	for _, gid in ipairs(ids) do
 		local kind, id = Lookup.ParseGuideId(gid)
 		if kind and (planners[kind] or enabled()) and C and not ns.Guides.Get(gid) and C.Load() then
+			local missingPosition = kind == "pickup" and not ns.PlayerPoint()
 			local def = Lookup.BuildGuide(kind, id)
-			if def and def.id == gid then register(def) end
+			if def and def.id == gid and register(def) and missingPosition then pickups[gid] = def end
 		end
+	end
+	if next(pickups) then
+		-- At a cold login the pickup planner can only use the saved stop order.
+		-- Replan once after the world opens, where the client can give a position.
+		local function onWorldEntry()
+			ns.UnregisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
+			ns.After(0, function() replanPickupsAtWorldEntry(pickups) end)
+		end
+		ns.RegisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
 	end
 end)
 

@@ -1434,6 +1434,8 @@ Polestar.RegisterGuide({
 			{ t = "accept", quest = 642, title = "The Princess Trapped", object = 138492, map = 1429, x = 47.5, y = 45 },
 		} },
 		{ title = "Back to Krusk", goals = { { t = "turnin", quest = 533, title = "Infiltration", npc = 2229, map = 1429, x = 70, y = 70 } } },
+		-- The guide goes on past Krusk: his hand-in done ahead is no end (Own.endReached).
+		{ title = "On", goals = { { t = "goto", map = 1429, x = 20, y = 20 } } },
 	},
 })
 "#;

@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 31] = [
+const QUEST_FIELDS: [&str; 33] = [
 	"title",
 	"level",
 	"minLevel",
@@ -570,10 +570,17 @@ const QUEST_FIELDS: [&str; 31] = [
 	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
 	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
 	"unseen",
+	// Its giver offers it only once a letter has reached the character's mailbox in a capital city, which comes when
+	// the character visits one after meeting its level and earlier quests (#5228: Fahrad's Fool Me Twice). The
+	// Codex's `b`: an accept built from the Codex says so on its goal.
+	"byLetter",
 	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
 	"kind",
 	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
 	"area",
+	// The item that calls the quest's ender up wherever it is used (#5239: Talvash's Phial of Scrying, whose scrying
+	// bowl takes Find the Gems). The Codex's `E<item>`: the hand-in guide hands it in where the player stands.
+	"endItem",
 ];
 
 struct Ck<'a> {
@@ -878,7 +885,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.err(&a, "must be text");
 					}
 				}
-				"escort" | "direct" | "unseen" => {
+				"escort" | "direct" | "unseen" | "byLetter" => {
 					if !matches!(v, V::Bool(_)) {
 						ck.err(&a, format!("{k} is true or false"));
 					}
@@ -903,7 +910,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.refers(&a, "quests", &v);
 					}
 				}
-				"sourceItem" => {
+				"sourceItem" | "endItem" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "items", &v);
 					}
@@ -2391,6 +2398,15 @@ mod tests {
 		assert_eq!(bad.len(), 1, "{bad:?}");
 	}
 
+	// #5228: a quest its giver offers only once a letter has come (Fool Me Twice): a flag, true or false.
+	#[test]
+	fn by_letter_is_a_flag_5228() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 5228" }, "note": "offered after the letter""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": "yes" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
 	// A quest's kind and log area for the Codex: one of its kinds, a whole AreaTable id.
 	#[test]
 	fn kind_is_one_of_the_codex_kinds_and_area_a_whole_number() {
@@ -2430,6 +2446,22 @@ mod tests {
 		assert_eq!(i.get("41").get("drops").get("npc").get("20").num(), 25.0, "a known dropper keeps its rate");
 		let st: Vec<(String, &str)> = a.entries.iter().map(|e| (format!("{} {}", e.section, e.id), e.state)).collect();
 		assert_eq!(st, vec![("quests 10".into(), "applied"), ("items 40".into(), "applied"), ("items 41".into(), "redundant")]);
+	}
+
+	// Find the Gems (2201, #5239): Talvash's Phial of Scrying calls the scrying bowl up wherever it is used. `endItem`
+	// is a quest field the check accepts, naming an item the data has; the correction sets it.
+	#[test]
+	fn end_item_is_a_quest_field_naming_an_item_5239() {
+		let src = r#""source": [{ "kind": "recording", "ref": "8 people" }], "note": "the phial calls the bowl up""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 41 }}, {src} }} }} }}"#)), None, None);
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.endItem")), "{bad:?}");
+		let c = parse_json(r#"{ "quests": { "10": { "set": { "endItem": 40 } } } }"#).unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let Some(q) = quests.as_obj() else { panic!() };
+		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
+		assert_eq!(q.get("10").get("endItem").num(), 40.0);
 	}
 
 	#[test]

@@ -1877,10 +1877,19 @@ end
 -- that, and strings that take it later are left alone. The client's own
 -- fonts are always loaded. Font strings only: an edit box's text set again
 -- would run its search.
+-- Behind the loading screen of a login or reload that frame is not always
+-- enough: the faces load while it shows, and at a first login most of the
+-- guide window's text stayed blank until a tab switch set it again (#5293).
+-- So every string that takes an addon's face before the loading screen goes
+-- (LOADING_SCREEN_DISABLED, the first after the addon loads) is set again
+-- once it has gone: a frame later, and once more Fonts.SETTLE seconds on.
 Fonts.ready = {} -- addon font file -> true: its first frame has passed
 Fonts.waiting = {} -- addon font file -> true: strings wait for it
 Fonts.strings = setmetatable({}, { __mode = "k" }) -- fontString -> true: its text to set again
 Fonts.queued = false
+Fonts.loading = true -- the loading screen the addon loaded behind has not gone yet
+Fonts.early = setmetatable({}, { __mode = "k" }) -- fontString -> true: took an addon face behind it
+Fonts.SETTLE = 1
 function Fonts.again()
 	Fonts.queued = false
 	for path in pairs(Fonts.waiting) do
@@ -1894,7 +1903,9 @@ function Fonts.again()
 	end
 end
 function Fonts.later(fs, path)
-	if type(path) ~= "string" or Fonts.ready[path] or not path:find("^Interface\\AddOns\\") then return end
+	if type(path) ~= "string" or not path:find("^Interface\\AddOns\\") then return end
+	if Fonts.loading then Fonts.early[fs] = true end
+	if Fonts.ready[path] then return end
 	if not Fonts.queued then
 		if not (C_Timer and C_Timer.After) then return end
 		Fonts.queued = true
@@ -1903,6 +1914,23 @@ function Fonts.later(fs, path)
 	Fonts.waiting[path] = true
 	Fonts.strings[fs] = true
 end
+-- The strings that took an addon face behind the loading screen, set again.
+function Fonts.afterLoading()
+	for fs in pairs(Fonts.early) do
+		if fs.GetObjectType and fs:GetObjectType() == "FontString" then textAgain(fs) end
+	end
+end
+function Fonts.loaded()
+	if not Fonts.loading then return end
+	Fonts.loading = false
+	if not (C_Timer and C_Timer.After) then return end
+	ns.After(0, Fonts.afterLoading)
+	ns.After(Fonts.SETTLE, function()
+		Fonts.afterLoading()
+		Fonts.early = setmetatable({}, { __mode = "k" })
+	end)
+end
+if ns.RegisterEvent then ns.RegisterEvent("LOADING_SCREEN_DISABLED", Fonts.loaded) end
 
 -- Keep a widget's typography when the face already matches (e.g. a colour
 -- refresh or a reused map pin). A missing font may return false or raise.
@@ -2569,8 +2597,11 @@ local SKIN_PAINT = {
 		inset = function(f)
 			fill(f):SetVertexColor(1, 1, 1, 0.04)
 		end,
+		-- Over its own window a faint wash; psOnWorld (the travel button under
+		-- the arrow, Nav/Prompts.lua) stands on the game world, bright ground
+		-- too: Halo's solid menu ground, so its words read there.
 		button = function(f)
-			fill(f):SetVertexColor(Theme.Color("control"))
+			fill(f):SetVertexColor(Theme.Color(f.psOnWorld and "menuBg" or "control"))
 			Theme.Border(f, Theme.Color("border"))
 			hoverWash(f)
 		end,

@@ -623,7 +623,7 @@ local function internal()
 	if internals then
 		return internals
 	end
-	local want = { connect = true, pointNode = true, surfaces = true, weights = true }
+	local want = { connect = true, pointNode = true, surfaces = true, weights = true, endpoint = true, reached = true, Tree = true, Release = true }
 	internals = {}
 	local seen, queue, i = {}, { Path.FindManySync, Path.FindSync }, 1
 	while queue[i] do
@@ -737,6 +737,100 @@ local function audit(q)
 	return string.format('{"type":"audit","id":%s,"reason":%s,"pts":[%s]}', quote(q.id), reason, table.concat(rows, ","))
 end
 
+-- Join anchors for an island (anchors above): the island is every node the place node's endpoint trees reach (in and
+-- out); the connected ground every node the seed's trees reach both ways (the seed's strongly joined ground), within
+-- R yd of the island. Pairs: (ground node a, island node b) whose cells' middles lie within R yd and rise within the
+-- walk slope (50 deg; 1 yd at least), the shortest (run + rise) first.
+local SLOPE = math.tan(math.rad(50))
+local function anchors(q)
+	local I = internal()
+	local G = ns.PathGrid
+	errors = {}
+	if WARM ~= "warm" and not q.keep then
+		Path.ClearCaches()
+		collectgarbage("collect")
+	end
+	local map, R, top = q.map, q.R or 8, q.top or 12
+	local st = G.State(map)
+	if not st then
+		return string.format('{"type":"anchors","id":%s,"reason":"nodata"}', quote(q.id))
+	end
+	local C = st.C
+	local function xy(k, n)
+		local c = G.cellOf(st, k, n)
+		return st.x0 + (math.floor(k / st.ny) * C + math.floor(c / C) + 0.5) * st.cs, st.y0 + ((k % st.ny) * C + c % C + 0.5) * st.cs
+	end
+	-- every node of cluster k the trees from node reach (both: only those both the out and the in tree reach), and how
+	-- many of the cluster's entrances each tree meets
+	local function trees(k, node, both)
+		local ents = {}
+		for _, id in ipairs(G.nodesOf(st, k)) do
+			local e = G.entrance(st, id)
+			if e then ents[#ents + 1] = e end
+		end
+		local T = G.grid(st, k).T
+		local seen, met = {}, {}
+		for i, back in ipairs({ false, true }) do
+			local tree = I.Tree()
+			I.endpoint(st, st.swim, nil, tree, k, node, back or nil)
+			met[i] = 0
+			for _, e in ipairs(ents) do
+				if I.reached(tree, e) then met[i] = met[i] + 1 end
+			end
+			for v = 0, T - 1 do
+				if I.reached(tree, v) then seen[v] = (seen[v] or 0) + 1 end
+			end
+			I.Release(tree)
+		end
+		local list = {}
+		for v, n in pairs(seen) do
+			if not both or n == 2 then
+				local x, y = xy(k, v)
+				list[#list + 1] = { x, y, G.zOf(G.grid(st, k), v) }
+			end
+		end
+		return list, met[1], met[2]
+	end
+	local rows = {}
+	local n = q.sites.n or #q.sites
+	for i = 1, n do
+		local s = q.sites[i]
+		local k, node = I.pointNode(st, point(map, s.at))
+		local k2, seed = I.pointNode(st, point(map, s.seed))
+		if not node or not seed then
+			rows[i] = '{"why":"offmesh"}'
+		else
+			local island, inOut, inIn = trees(k, node, false)
+			local ground, gOut, gIn = trees(k2, seed, true)
+			local x0, x1, y0, y1 = math.huge, -math.huge, math.huge, -math.huge
+			for _, b in ipairs(island) do
+				x0, x1, y0, y1 = math.min(x0, b[1] - R), math.max(x1, b[1] + R), math.min(y0, b[2] - R), math.max(y1, b[2] + R)
+			end
+			local found = {}
+			for _, a in ipairs(ground) do
+				if a[1] >= x0 and a[1] <= x1 and a[2] >= y0 and a[2] <= y1 then
+					for _, b in ipairs(island) do
+						local run = math.sqrt((a[1] - b[1]) ^ 2 + (a[2] - b[2]) ^ 2)
+						local rise = math.abs(b[3] - a[3])
+						if run > 0 and run <= R and rise <= math.max(1, run * SLOPE) then
+							found[#found + 1] = { run + rise, a, b, run, rise }
+						end
+					end
+				end
+			end
+			table.sort(found, function(u, v) return u[1] < v[1] end)
+			local parts = {}
+			for j = 1, math.min(#found, top) do
+				local f = found[j]
+				parts[j] = string.format("[%s,%s,%s,%s,%s,%s,%s,%s]", num(f[2][1], "%.1f"), num(f[2][2], "%.1f"), num(f[2][3], "%.2f"), num(f[3][1], "%.1f"), num(f[3][2], "%.1f"), num(f[3][3], "%.2f"), num(f[4], "%.1f"), num(f[5], "%.1f"))
+			end
+			rows[i] = string.format('{"island":%d,"islandMet":[%d,%d],"ground":%d,"groundMet":[%d,%d],"pairs":[%s]}', #island, inOut, inIn, #ground, gOut, gIn, table.concat(parts, ","))
+		end
+	end
+	local reason = #errors > 0 and quote("error: " .. table.concat(errors, "; ")) or "null"
+	return string.format('{"type":"anchors","id":%s,"reason":%s,"sites":[%s]}', quote(q.id), reason, table.concat(rows, ","))
+end
+
 local out = assert(io.open(OUT, "w"))
 out:write(string.format('{"type":"init","files":%d,"loadMs":%.0f,"packedKB":%.0f,"profiles":%s}\n', nfiles, loadMs, packedKB, tostring(profiles)))
 out:flush()
@@ -756,6 +850,8 @@ for line in io.lines(QUERIES) do
 			text = walkcheck(q)
 		elseif q.type == "audit" then
 			text = audit(q)
+		elseif q.type == "anchors" then
+			text = anchors(q)
 		else
 			text = string.format('{"type":"error","id":%s,"reason":%s}', quote(q.id), quote("unknown query type " .. tostring(q.type)))
 		end
