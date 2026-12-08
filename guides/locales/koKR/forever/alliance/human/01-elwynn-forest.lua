@@ -20,7 +20,7 @@ return {
 
 	-- Step 3: Deputy Willem
 	-- {npc:198} Khelden Bremen
-	["Mages: {npc:198}, the mage trainer, stands upstairs in the Abbey: take the stairs inside, the arrow cannot tell the floors apart."] = "",
+	["Mages: {npc:198}, the mage trainer, stands upstairs in the Abbey: take the stairs inside, the arrow cannot tell the floors apart."] = "마법사: 마법사 상급자 {npc:198}은(는) 대성당 위층에 있습니다. 안쪽 계단을 이용하십시오. 화살표는 층을 구분하지 못합니다.",
 	-- {npc:823} Deputy Willem
 	["{npc:823}, back at the Abbey steps"] = "{npc:823}, 대성당 계단으로 돌아가기",
 
@@ -43,7 +43,7 @@ return {
 
 	-- Step 7: Northshire Abbey
 	-- {npc:248415} Tordrin Sternblade · {npc:198} Khelden Bremen
-	["{npc:248415} stands behind the Abbey, by the stables. {npc:198}, the mage trainer, stands upstairs in the Abbey: take the stairs inside, the arrow cannot tell the floors apart."] = "",
+	["{npc:248415} stands behind the Abbey, by the stables. {npc:198}, the mage trainer, stands upstairs in the Abbey: take the stairs inside, the arrow cannot tell the floors apart."] = "{npc:248415}은(는) 대성당 뒤편 마구간 옆에 있습니다. 마법사 상급자 {npc:198}은(는) 대성당 위층에 있습니다. 안쪽 계단을 이용하십시오. 화살표는 층을 구분하지 못합니다.",
 	-- {npc:911} Llane Beshere
 	["{npc:911}, the warrior trainer; inside"] = "{npc:911}, 전사 상급자, 안",
 	-- {npc:925} Brother Sammuel
@@ -92,7 +92,7 @@ return {
 	-- plural, as words: Kobold Laborers = {npc:80} Kobold Laborer
 	["Kobold Laborers work the tunnels inside the mine. {npc:248362} waits down the second turn on the right.\nNow and then a Laborer drops a {quest:91741}: right-click it and hand it to {npc:951} at the Abbey after the mine.\nCareful: {npc:248362} (3) is elite: below level 5, leave him be."] = "코볼트 노동자({npc:80})가 광산 안 터널에서 일합니다. {npc:248362}은(는) 오른쪽 두 번째 모퉁이에서 기다립니다.\n가끔 노동자가 {quest:91741}을(를) 떨어뜨립니다: 오른쪽 클릭하여 광산을 나온 뒤 수도원의 {npc:951}에게 주십시오.\n주의: {npc:248362}(3)은(는) 정예입니다: 5레벨 전에는 건드리지 마십시오.",
 	-- {npc:80} Kobold Laborer · {area:34} Echo Ridge Mine
-	["{npc:80} walks around {area:34}: look inside the circle on the map"] = "",
+	["{npc:80} walks around {area:34}: look inside the circle on the map"] = "{npc:80}은(는) {area:34} 주변을 돌아다닙니다: 지도의 원 안을 살펴보세요",
 
 	-- Step 15: Shinyfinder Narf
 	-- {npc:248362} Shinyfinder Narf
@@ -100,7 +100,7 @@ return {
 
 	-- Step 16: Northshire Abbey
 	-- {npc:823} Deputy Willem
-	["{npc:823}, at the Abbey steps"] = "",
+	["{npc:823}, at the Abbey steps"] = "{npc:823}, 대성당 계단",
 	-- {npc:375} Priestess Anetta · {npc:377} Priestess Josetta · {area:87} Goldshire
 	["{npc:375}, the priest trainer: {npc:377} in {area:87} takes it"] = "{npc:375}, 사제 상급자: {area:87}의 {npc:377}이(가) 받습니다",
 	-- {npc:952} Brother Neals
@@ -114,7 +114,7 @@ return {
 
 	-- Step 19: Goldshire
 	-- {area:87} Goldshire · {npc:240} Marshal Dughan · {npc:241} Remy "Two Times" · {npc:295} Innkeeper Farley · {npc:253} William Pestle · {quest:5624} Garments of the Light · {spell:613} Lesser Heal · {npc:377} Priestess Josetta
-	["Follow the road south out of the valley to {area:87}. {npc:240} stands outside the smithy on the west side of the road, {npc:241} by the road south of it, and {npc:295} and {npc:253} in the Lion's Pride Inn across the road.\nPriests: {quest:5624} counts only {spell:613} (Rank 2). {npc:377} trains priests too: learn it from her now if you have not yet."] = "",
+	["Follow the road south out of the valley to {area:87}. {npc:240} stands outside the smithy on the west side of the road, {npc:241} by the road south of it, and {npc:295} and {npc:253} in the Lion's Pride Inn across the road.\nPriests: {quest:5624} counts only {spell:613} (Rank 2). {npc:377} trains priests too: learn it from her now if you have not yet."] = "길을 따라 남쪽으로 골짜기를 빠져나가 {area:87}(으)로 가십시오. {npc:240}은(는) 길 서쪽 대장간 밖에, {npc:241}은(는) 그 남쪽 길가에, {npc:295}와(과) {npc:253}은(는) 길 건너편 사자무리 여관에 있습니다.\n사제: {quest:5624}은(는) {spell:613}(2레벨)만 인정됩니다. {npc:377}도 사제를 훈련시키니, 아직 배우지 않았다면 지금 배우십시오.",
 	-- {npc:295} Innkeeper Farley
 	["{npc:295}, inside"] = "{npc:295}, 내부",
 	-- {npc:253} William Pestle
@@ -231,7 +231,7 @@ return {
 
 	-- Step 43: Goldshire
 	-- {npc:1430} Tomas · {npc:377} Priestess Josetta · {npc:328} Zaldimar Wefhellt · {npc:917} Keryn Sylvius
-	["{npc:1430} cooks in the inn's kitchen. {npc:377} (priests), {npc:328} (mages) and {npc:917} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "",
+	["{npc:1430} cooks in the inn's kitchen. {npc:377} (priests), {npc:328} (mages) and {npc:917} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "{npc:1430}은(는) 여관 부엌에서 요리하고 있습니다. {npc:377}(사제), {npc:328}(마법사), {npc:917}(도적)은(는) 여관 위층에 있습니다. 안쪽 계단을 이용하십시오. 화살표는 층을 구분하지 못합니다.",
 	-- {npc:1430} Tomas
 	["{npc:1430}: Camping 101 asks you to learn it; below ground"] = "",
 	-- {npc:377} Priestess Josetta · {item:16605} Friar's Robes of the Light
@@ -269,7 +269,7 @@ return {
 
 	-- Step 52: Elwynn Forest: kill these as you meet them
 	-- {zone:1429} Elwynn Forest
-	["{zone:1429}: kill these as you meet them"] = "",
+	["{zone:1429}: kill these as you meet them"] = "{zone:1429}: 만나는 대로 처치하세요",
 	-- {object:694855} Overgrown Duskweed
 	-- plural, as words: Stonetusk Boars = {npc:113} Stonetusk Boar
 	["{object:694855} grows in the fields around the vineyards and the Stonefield farm; Stonetusk Boars around them give the blood.\nStonetusk Boars graze between the vineyards and the farm."] = "{object:694855}은(는) 포도밭과 스톤필드 농장 주변 밭에서 자라며, 주변의 돌엄니멧돼지가 피를 줍니다.\n돌엄니멧돼지는 포도밭과 농장 사이에서 풀을 뜯습니다.",
@@ -293,7 +293,7 @@ return {
 
 	-- Step 56: Maclure Vineyards: kill these as you meet them
 	-- {npc:248464} Nimsy
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:248464} (level 6 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:248464} (level 6 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "정예 몹입니다: 파티를 권장하니 함께할 사람을 찾아보세요. {npc:248464}(6레벨 정예)은(는) 2인 파티가 필요합니다. 혼자라면 건너뛰십시오. 경로에서 사냥으로 경험치를 보충하게 됩니다.",
 	-- plural, as words: Lost Books = {item:248001} Lost Book · Kobold Miners = {npc:40} Kobold Miner
 	["Lost Books: Kobold Miners and Tunnelers"] = "잃어버린 책: 코볼트 광부와 코볼트 채굴꾼",
 	-- {npc:248464} Nimsy
@@ -304,18 +304,18 @@ return {
 	-- plural, as words: Defias Bandits = {npc:116} Defias Bandit
 	["{quest:87} is inside the {area:57}, not on the hill above it: go in at the mouth and keep left to the back of the mine floor; don't take the stairs up. Defias Bandits around the vineyards drop a {item:1972} now and then: right-click it.\nCareful: {npc:248464} (6), a kobold deep in the mine, is elite, and {npc:79} (10, rare) walks the tunnels: pull the kobolds one at a time."] = "{quest:87}은(는) 언덕 위가 아니라 {area:57} 안에 있습니다. 입구로 들어가 왼쪽을 따라 광산 바닥 안쪽까지 가세요. 위층 계단은 오르지 마세요. 포도밭 주변의 데피아즈단 좀도둑이 가끔 {item:1972}을(를) 떨어뜨리니 오른쪽 클릭하세요.\n주의: 광산 깊은 곳의 코볼트 {npc:248464}(6)은(는) 정예이고, {npc:79}(10, 희귀)이(가) 터널을 돌아다닙니다. 코볼트를 하나씩 끌어오세요.",
 	-- {item:981} Bernice's Necklace
-	["{item:981}; below ground"] = "",
+	["{item:981}; below ground"] = "{item:981}, 지하",
 
 	-- Step 58: Goldshire
 	-- {npc:377} Priestess Josetta · {npc:328} Zaldimar Wefhellt · {npc:917} Keryn Sylvius
-	["{npc:377} (priests), {npc:328} (mages) and {npc:917} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "",
+	["{npc:377} (priests), {npc:328} (mages) and {npc:917} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "{npc:377}(사제), {npc:328}(마법사), {npc:917}(도적)은(는) 여관 위층에 있습니다. 안쪽 계단을 이용하십시오. 화살표는 층을 구분하지 못합니다.",
 	-- {npc:279} Morgan Pestle · {zone:1453} Stormwind · {zone:1436} Westfall
 	["{npc:279} in {zone:1453} takes it (the {zone:1436} guide)"] = "{zone:1453}의 {npc:279}이(가) 받습니다({zone:1436} 가이드)",
 
 	-- Step 60: Level 8.39
-	["Level 8.39"] = "",
+	["Level 8.39"] = "레벨 8.39",
 	-- {quest:91775} Book Return
-	["If you skipped {quest:91775}, grind here to level 8.39 to stay on the route's plan."] = "",
+	["If you skipped {quest:91775}, grind here to level 8.39 to stay on the route's plan."] = "{quest:91775}을(를) 건너뛰었다면 경로 계획을 따르기 위해 이곳에서 레벨 8.39까지 사냥하십시오.",
 	-- {npc:40} Kobold Miner
 	["grind on {npc:40}"] = "{npc:40} 사냥",
 
@@ -325,16 +325,16 @@ return {
 	-- Step 62: Shaman trainer
 	["Shaman trainer"] = "주술사 교관",
 	-- {npc:257446} Teo Hammerstorm · {zone:1426} Dun Morogh · {area:87} Goldshire
-	["{npc:257446} in {zone:1426}; {area:87} has no shaman trainer"] = "",
+	["{npc:257446} in {zone:1426}; {area:87} has no shaman trainer"] = "{zone:1426}의 {npc:257446}, {area:87}에는 주술사 상급자가 없습니다",
 
 	-- Step 63: Druid trainer
 	["Druid trainer"] = "드루이드 상급자",
 	-- {npc:5504} Sheldras Moontree · {zone:1453} Stormwind · {area:87} Goldshire
-	["{npc:5504} in {zone:1453}; {area:87} has no druid trainer"] = "",
+	["{npc:5504} in {zone:1453}; {area:87} has no druid trainer"] = "{zone:1453}의 {npc:5504}, {area:87}에는 드루이드 상급자가 없습니다",
 
 	-- Step 64: Jason Mathers
 	-- {area:87} Goldshire · {npc:383} Jason Mathers
-	["Head east out of {area:87} along the lake shore. {npc:383} stands on the shore north-east of town."] = "",
+	["Head east out of {area:87} along the lake shore. {npc:383} stands on the shore north-east of town."] = "호숫가를 따라 {area:87}에서 동쪽으로 가십시오. {npc:383}은(는) 마을 북동쪽 호숫가에 있습니다.",
 
 	-- Step 65: Crystal Lake: kill these as you meet them
 	-- {area:91} Tower of Azora · {npc:276180} Elder Finseer · {npc:261} Guard Thomas
@@ -363,12 +363,12 @@ return {
 
 	-- Step 69: Croaky
 	-- {npc:248278} Croaky · {quest:91740} Croaky's Head
-	["{npc:248278} is a level 11 elite on the murloc shore south of the bridge: grouping up is encouraged, look for people to do it with. {quest:91740} needs a group of 2. Skip it if you are alone: the route has you grind the XP back. Right-click the head for its quest."] = "",
+	["{npc:248278} is a level 11 elite on the murloc shore south of the bridge: grouping up is encouraged, look for people to do it with. {quest:91740} needs a group of 2. Skip it if you are alone: the route has you grind the XP back. Right-click the head for its quest."] = "{npc:248278}은(는) 다리 남쪽 멀록 해안에 있는 11레벨 정예입니다: 파티를 권장하니 함께할 사람을 찾아보세요. {quest:91740}은(는) 2인 파티가 필요합니다. 혼자라면 건너뛰십시오. 경로에서 사냥으로 경험치를 보충하게 됩니다. 머리를 오른쪽 클릭하여 퀘스트를 받으십시오.",
 
 	-- Step 71: Level 8.85
-	["Level 8.85"] = "",
+	["Level 8.85"] = "레벨 8.85",
 	-- {quest:91740} Croaky's Head
-	["If you skipped {quest:91740}, grind here to level 8.85 to stay on the route's plan."] = "",
+	["If you skipped {quest:91740}, grind here to level 8.85 to stay on the route's plan."] = "{quest:91740}을(를) 건너뛰었다면 경로 계획을 따르기 위해 이곳에서 레벨 8.85까지 사냥하십시오.",
 	-- {npc:1922} Gray Forest Wolf
 	["grind on {npc:1922}"] = "{npc:1922} 사냥",
 
@@ -407,7 +407,7 @@ return {
 	["The mine is south-west of the gnoll camps. {item:247816} lie near the entrance; Kobold Geomancers hold the tunnels.\nCareful: {npc:471} (7-10), the Mine Spiders (7-9) and {npc:248474} (7) are elites deep in the mine: pull the kobolds one at a time near the entrance and back out if an elite comes; they're easier with a friend."] = "광산은 놀 야영지 남서쪽에 있습니다. {item:247816}은(는) 입구 근처에 있고, 터널은 코볼트 흙점쟁이가 지키고 있습니다.\n주의: {npc:471}(7-10), 굴거미(7-9), {npc:248474}(7)은(는) 광산 깊숙한 곳의 정예입니다. 입구 근처에서 코볼트를 하나씩 끌어오고, 정예가 다가오면 물러나세요. 친구와 함께하면 더 쉽습니다.",
 	["Walk into the mine"] = "광산 안으로 걸어가기",
 	-- {npc:476} Kobold Geomancer · {area:54} Jasperlode Mine
-	["{npc:476} walks around {area:54}: look inside the circle on the map"] = "",
+	["{npc:476} walks around {area:54}: look inside the circle on the map"] = "{npc:476}은(는) {area:54} 주변을 돌아다닙니다: 지도의 원 안을 살펴보세요",
 
 	-- Step 79: The Tower of Azora
 	["Follow the hills south to the tower."] = "언덕을 따라 남쪽 탑으로 가십시오.",
@@ -431,11 +431,11 @@ return {
 
 	-- Step 85: Goldshire
 	-- {area:87} Goldshire · {npc:6306} Helene Peltskinner · {npc:377} Priestess Josetta · {npc:328} Zaldimar Wefhellt · {npc:917} Keryn Sylvius
-	["Follow the road west back to {area:87}; {npc:6306} stands on the lake shore before town. {npc:377} (priests), {npc:328} (mages) and {npc:917} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "",
+	["Follow the road west back to {area:87}; {npc:6306} stands on the lake shore before town. {npc:377} (priests), {npc:328} (mages) and {npc:917} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "길을 따라 서쪽 {area:87}(으)로 돌아가십시오. {npc:6306}은(는) 마을 앞 호숫가에 있습니다. {npc:377}(사제), {npc:328}(마법사), {npc:917}(도적)은(는) 여관 위층에 있습니다. 안쪽 계단을 이용하십시오. 화살표는 층을 구분하지 못합니다.",
 	-- {npc:6306} Helene Peltskinner
 	["{npc:6306}, inside"] = "{npc:6306}, 내부",
 	-- {npc:240} Marshal Dughan
-	["{npc:240}, while William brews"] = "",
+	["{npc:240}, while William brews"] = "{npc:240}, 윌리엄이 양조하는 동안",
 	-- {npc:514} Smith Argus · {npc:1416} Grimand Elmore · {zone:1453} Stormwind · {zone:1436} Westfall
 	["{npc:514}, at the smithy beside Dughan: {npc:1416} in {zone:1453} takes it (the {zone:1436} guide)"] = "{npc:514}, 더간 옆 대장간: {zone:1453}의 {npc:1416}이(가) 받습니다({zone:1436} 가이드)",
 	-- {npc:253} William Pestle
@@ -461,7 +461,7 @@ return {
 
 	-- Step 91: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "{quest:1861} 폭포는 {zone:1453} 정문 남서쪽, {zone:1436}(으)로 가는 서쪽 길에 있습니다.",
 
 	-- Step 92: Surena Caledon
 	-- {area:87} Goldshire · {area:62} Brackwell Pumpkin Patch · {npc:881} Surena Caledon
@@ -469,30 +469,30 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "",
+	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122}와(과) 소환진은 {area:1519} {object:2101}에 있는 {object:2164}의 지하실에 있습니다.",
 	["Subdue the voidwalker"] = "공허방랑자 제압",
 
 	-- Step 94: Back to Elwynn Forest
 	-- {zone:1429} Elwynn Forest
-	["Back to {zone:1429}"] = "",
+	["Back to {zone:1429}"] = "{zone:1429}(으)로 돌아가기",
 
 	-- Step 95: Taming the Beast
 	-- {npc:251507} Josephine Carson · {area:87} Goldshire · {item:266158} Taming Rod · {area:64} Maclure Vineyards · {area:18} Crystal Lake
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
-	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "",
+	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507}은(는) {area:87} 상급자들과 함께 있습니다. 그녀의 퀘스트마다 지정한 야수용 {item:266158}이(가) 주어지며, 막대는 그녀에게 돌려줍니다. 바위가죽 멧돼지와 어린 숲 곰은 {area:64} 남쪽 언덕을, 회색 숲 늑대는 {area:18} 동쪽 숲을 돌아다닙니다.",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
 	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: {item:15908}(으)로 길들이기"
-	["{npc:524}: tame it with the {item:266158}"] = "",
+	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}: {item:266158}(으)로 길들이기",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "{npc:524} 길들이기",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
 	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}: {item:15908}(으)로 길들이기"
-	["{npc:1922}: tame it with the {item:266158}"] = "",
+	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}: {item:266158}(으)로 길들이기",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "{npc:1922} 길들이기",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
 	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}: {item:15908}(으)로 길들이기"
-	["{npc:822}: tame it with the {item:266158}"] = "",
+	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}: {item:266158}(으)로 길들이기",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "{npc:822} 길들이기",
 	-- {npc:258930} Isaac Chan · {spell:5149} Beast Training
@@ -505,7 +505,7 @@ return {
 	-- Step 97: The Stonefield Farm
 	-- {npc:894} Homer Stonefield · {quest:91736} Applejack Still
 	-- plural, as words: Shiny Red Apples = {item:4536} Shiny Red Apple
-	["{npc:894} sells the Shiny Red Apples for the {quest:91736}. Apples looted from kobolds and crates count too: the purchase ticks itself once you have four."] = "",
+	["{npc:894} sells the Shiny Red Apples for the {quest:91736}. Apples looted from kobolds and crates count too: the purchase ticks itself once you have four."] = "{npc:894}은(는) {quest:91736}에 필요한 반짝이는 빨간 사과를 판매합니다. 코볼트와 상자에서 얻은 사과도 인정되며, 네 개를 모으면 구매가 자동으로 완료됩니다.",
 	-- {npc:894} Homer Stonefield · {quest:91736} Applejack Still
 	-- plural, as words: Shiny Red Apples = {item:4536} Shiny Red Apple
 	["Shiny Red Apples, from {npc:894}, for the {quest:91736}"] = "윤기나는 빨간 사과, {npc:894}에게서, {quest:91736}용",
@@ -515,13 +515,13 @@ return {
 	["The {quest:91736}"] = "{quest:91736}",
 	-- {quest:91736} Applejack Still · {area:120} Westbrook Garrison · {item:247824} Thunder Applejack · {npc:955} Sergeant De Vries
 	-- plural, as words: Shiny Red Apples = {item:4536} Shiny Red Apple
-	["The {quest:91736} stands north of the {area:120}. Click it with four Shiny Red Apples in your bags: it takes them and gives you a {item:247824} on the spot (the quest never shows in your quest log). Keep the Applejack for {npc:955}: don't drink it."] = "",
+	["The {quest:91736} stands north of the {area:120}. Click it with four Shiny Red Apples in your bags: it takes them and gives you a {item:247824} on the spot (the quest never shows in your quest log). Keep the Applejack for {npc:955}: don't drink it."] = "{quest:91736}은(는) {area:120} 북쪽에 있습니다. 가방에 반짝이는 빨간 사과 네 개를 가지고 클릭하면 사과를 가져가고 즉시 {item:247824}을(를) 줍니다(퀘스트 목록에는 표시되지 않습니다). 사과주는 {npc:955}에게 줄 것이니 마시지 마십시오.",
 	-- {item:247824} Thunder Applejack
 	["{item:247824}, from the still"] = "{item:247824}, 증류기에서",
 
 	-- Step 99: Westbrook Garrison
 	-- {area:120} Westbrook Garrison · {zone:1436} Westfall · {npc:963} Deputy Rainer · {npc:955} Sergeant De Vries · {quest:91738} An Apple Treat · {item:247824} Thunder Applejack
-	["Follow the road south to the {area:120}, on the way into {zone:1436}. {npc:963} stands outside the barracks; {npc:955} stands inside. He has {quest:91738} only while you carry the {item:247824}: talk to him and it goes straight to the hand-in."] = "",
+	["Follow the road south to the {area:120}, on the way into {zone:1436}. {npc:963} stands outside the barracks; {npc:955} stands inside. He has {quest:91738} only while you carry the {item:247824}: talk to him and it goes straight to the hand-in."] = "길을 따라 남쪽 {area:120}(으)로 가십시오. {zone:1436}(으)로 들어가는 길에 있습니다. {npc:963}은(는) 병영 밖에, {npc:955}은(는) 안에 있습니다. {item:247824}을(를) 가지고 있을 때만 {quest:91738}을(를) 주며, 말을 걸면 바로 완료 단계로 넘어갑니다.",
 	-- {npc:963} Deputy Rainer · {npc:234} Gryan Stoutmantle · {area:108} Sentinel Hill
 	["{npc:963}: for {npc:234} at {area:108}"] = "{npc:963}: {area:108}의 {npc:234}를 위해",
 

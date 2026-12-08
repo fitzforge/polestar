@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
 	["Learn {skill:197}"] = "學習{skill:197}",
-	["No character level needed."] = "",
+	["No character level needed."] = "無需角色等級。",
 
 	-- Step 2: Buy 28 Coarse Thread
 	-- {item:2320} Coarse Thread

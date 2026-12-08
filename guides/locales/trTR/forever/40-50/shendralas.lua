@@ -103,7 +103,7 @@ return {
 	["Unstable Mana Rifts: mana for the western pylon"] = "Unstable Mana Rifts: batı pilonu için mana",
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Yarıklar kuzeye giden yol boyunca. Her tamir dört kristal harcar.",
 	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["{item:255667}, from the Unstable Mana Rifts with the {item:255662}"] = "{item:255667}, {item:255662} ile Unstable Mana Rifts'ten",
@@ -127,7 +127,7 @@ return {
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "Unstable Mana Rifts: doğu pilonu için mana",
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Doğudaki tamir için dört tane daha topla.",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat

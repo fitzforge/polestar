@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
 	["Learn {skill:197}"] = "Aprender {skill:197}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Não requer nível de personagem.",
 
 	-- Step 2: Learn Enchanting
 	-- {skill:333} Enchanting

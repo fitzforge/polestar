@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Enchanting
 	-- {skill:333} Enchanting
 	["Learn {skill:333}"] = "學習{skill:333}",
-	["No character level needed."] = "",
+	["No character level needed."] = "無需角色等級。",
 
 	-- Step 2: Buy 1 Copper Rod
 	-- {item:6217} Copper Rod

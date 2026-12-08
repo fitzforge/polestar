@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "Изучите: {skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Уровень персонажа не важен.",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
@@ -378,7 +378,7 @@ return {
 	["Get 20 {item:8932}"] = "",
 
 	-- Step 90: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Достигните 35-го уровня",
 	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 

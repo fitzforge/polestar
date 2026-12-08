@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "{skill:185} 배우기",
-	["No character level needed."] = "",
+	["No character level needed."] = "캐릭터 레벨 제한이 없습니다.",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
@@ -378,7 +378,7 @@ return {
 	["Get 20 {item:8932}"] = "",
 
 	-- Step 90: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "35레벨 달성하기",
 	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 

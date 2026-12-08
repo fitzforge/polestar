@@ -17,7 +17,7 @@ return {
 	-- Step 2: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "Aprender {skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Não requer nível de personagem.",
 
 	-- Step 3: Buy 55 Mild Spices
 	-- {item:2678} Mild Spices
@@ -378,7 +378,7 @@ return {
 	["Get 20 {item:8932}"] = "",
 
 	-- Step 94: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Alcance o nível 35",
 	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 

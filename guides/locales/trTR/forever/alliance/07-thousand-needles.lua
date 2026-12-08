@@ -74,7 +74,7 @@ return {
 	-- {item:5947} Defias Docket
 	["{item:5947}; inside"] = "{item:5947}; içeride",
 	-- {npc:272284} Lost Defender · {quest:79363} Silvia's Sword
-	["Only if a {npc:272284} dropped {quest:79363}: right-click it"] = "",
+	["Only if a {npc:272284} dropped {quest:79363}: right-click it"] = "Yalnızca bir {npc:272284} {quest:79363} düşürdüyse: ona sağ tıkla",
 
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
@@ -83,9 +83,9 @@ return {
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Raiders = {npc:1110} Skeletal Raider
 	["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "Plague Spreaders, {area:492}'nin kuzey yarısında dolaşır. Elit {npc:522} mezarların arasında geziniyor: ondan uzak dur.\nSkeletal Raiders, Healers ve Warders mezarlığın batı kısmını, {npc:311}'in kampının hemen doğusunu tutuyor.\nDikkat: Katakomblardaki iskeletler birbirine çok yakın duruyor, bu yüzden kolayca fazladan yaratık çekebilirsin.",
 	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
-	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "",
+	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "Yalnızca bir {npc:272291} {quest:79362} düşürdüyse: ona sağ tıkla",
 	-- {item:281146} Grant's Mace
-	["{item:281146}, from the skeletons"] = "",
+	["{item:281146}, from the skeletons"] = "{item:281146}, iskeletlerden",
 
 	-- Step 18: The Weathered Grave
 	-- {npc:311} Sven Yorgen · {npc:268} Sirra Von'Indi · {area:42} Darkshire

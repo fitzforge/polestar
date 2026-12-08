@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Alchemy
 	-- {skill:171} Alchemy
 	["Learn {skill:171}"] = "{skill:171} 배우기",
-	["No character level needed."] = "",
+	["No character level needed."] = "캐릭터 레벨 제한이 없습니다.",
 
 	-- Step 2: Learn Herbalism
 	-- {skill:182} Herbalism
@@ -262,7 +262,7 @@ return {
 	-- Step 60: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 73 Leaded Vials"] = "",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "300까지 제작하는 데 필요합니다.",
 
 	-- Step 61: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial

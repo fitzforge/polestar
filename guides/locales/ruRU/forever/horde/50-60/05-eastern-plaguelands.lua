@@ -72,7 +72,7 @@ return {
 	["{npc:10739} waits inside the farmhouse at the {area:202}, by the cauldron; his bears roam the hills north and east of it, towards the {zone:1423}."] = "",
 
 	-- Step 17: Diseased Grizzlies
-	["Diseased Grizzlies"] = "",
+	["Diseased Grizzlies"] = "Болезненные гризли",
 	["Careful: the grizzlies are 55-56: pull them one at a time."] = "",
 
 	-- Step 19: Into Eastern Plaguelands
