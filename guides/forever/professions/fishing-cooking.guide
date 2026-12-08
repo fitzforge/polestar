@@ -112,11 +112,13 @@ step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
 
 step Buy Recipe: Brilliant Smallfish
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  when !knows 7751
   tip The next Cooking recipe.
   buy 6325 x1 nearest
 
 step Use Recipe: Brilliant Smallfish
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  when !knows 7751
   tip Using it teaches the recipe.
   use 6325
 
@@ -198,11 +200,13 @@ step Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
 
 step Buy Recipe: Slitherskin Mackerel
   only NightElf,Orc,Troll
+  when !knows 7752
   tip The next Cooking recipe.
   buy 6326 x1 nearest
 
 step Use Recipe: Slitherskin Mackerel
   only NightElf,Orc,Troll
+  when !knows 7752
   tip Using it teaches the recipe.
   use 6326
 
@@ -273,10 +277,12 @@ step Fish 25 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   area Undercity "Undercity" near lvl 1 count 3 lap 300 yield 8.4 items 6289 only Horde skill 75 stands 65.43,47.53 64.93,41.2 81.05,32.1 at 63.2,50.8 83.8,30.0 61.8,41.7
 
 step Buy Recipe: Longjaw Mud Snapper
+  when !knows 7753
   tip The next Cooking recipe.
   buy 6328 x1 nearest
 
 step Use Recipe: Longjaw Mud Snapper
+  when !knows 7753
   tip Using it teaches the recipe.
   use 6328
 
@@ -393,6 +399,7 @@ step Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   use 6529 optional lure
 
 step Use Recipe: Longjaw Mud Snapper
+  when !knows 7753
   tip Using it teaches the recipe.
   use 6328
 
@@ -471,10 +478,12 @@ step Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   use 6529 optional lure
 
 step Buy Recipe: Bristle Whisker Catfish
+  when !knows 7755
   tip The next Cooking recipe.
   buy 6330 x1 nearest
 
 step Use Recipe: Bristle Whisker Catfish
+  when !knows 7755
   tip Using it teaches the recipe.
   use 6330
 
@@ -612,6 +621,7 @@ step Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   use 6529 optional lure
 
 step Use Recipe: Bristle Whisker Catfish
+  when !knows 7755
   tip Using it teaches the recipe.
   use 6330
 
@@ -677,10 +687,12 @@ step Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   use 6529 optional lure
 
 step Buy Recipe: Mithril Head Trout
+  when !knows 20916
   tip The next Cooking recipe.
   buy 17062 x1 nearest
 
 step Use Recipe: Mithril Head Trout
+  when !knows 20916
   tip Using it teaches the recipe.
   use 17062
 
@@ -883,6 +895,7 @@ step Hand in Clamlette Surprise
   turnin 6610                             -- Artisan Cooking
 
 step Use Recipe: Mithril Head Trout
+  when !knows 20916
   tip Using it teaches the recipe.
   use 17062
 
@@ -925,10 +938,12 @@ step Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
   use 6530 optional lure
 
 step Buy Recipe: Filet of Redgill
+  when !knows 18241
   tip The next Cooking recipe.
   buy 13941 x1 nearest
 
 step Use Recipe: Filet of Redgill
+  when !knows 18241
   tip Using it teaches the recipe.
   use 13941
 
@@ -977,10 +992,12 @@ step Fish until Fishing 300 · Fishing: Professions tab (K by default)
   skill Fishing 300
 
 step Buy Recipe: Nightfin Soup
+  when !knows 18243
   tip The next Cooking recipe.
   buy 13945 x1 nearest
 
 step Use Recipe: Nightfin Soup
+  when !knows 18243
   tip Using it teaches the recipe.
   use 13945
 

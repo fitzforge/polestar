@@ -614,15 +614,18 @@ step Cook 53 Bristle Whisker Catfish until 150
 section Cooking 150-175
 
 step Buy Expert Cookbook · Shandrina
+  when !done read-expert-cooking
   only Alliance
   buy 16072 x1 npc 3955
 
 step Buy Expert Cookbook · Wulan
+  when !done read-expert-cooking
   only Horde
   buy 16072 x1 npc 12033
 
 step Read Expert Cookbook
   tip It teaches Expert Cooking from your bags.
+  label read-expert-cooking
   train Cooking Expert
 
 step Buy 83 Hot Spices

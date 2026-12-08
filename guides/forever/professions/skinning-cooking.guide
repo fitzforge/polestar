@@ -965,15 +965,18 @@ step Skin beasts for 28 Raptor Egg
   area Wetlands "Ironbeard's Tomb" lvl 23 count 43 lap 1106 yield 5.5 levels 21-23 only Alliance respawn 300 beasts 1400:21,1417:13,1015:8,1020:1 at 36.6,43.0 51.6,37.5 52.9,36.6 53.8,30.3 50.6,27.1 41.5,20.8 39.8,20.9 33.9,28.7 33.6,31.3 34.4,36.3
 
 step Buy Expert Cookbook · Shandrina
+  when !done read-expert-cooking
   only Alliance
   buy 16072 x1 npc 3955
 
 step Buy Expert Cookbook · Wulan
+  when !done read-expert-cooking
   only Horde
   buy 16072 x1 npc 12033
 
 step Read Expert Cookbook
   tip It teaches Expert Cooking from your bags.
+  label read-expert-cooking
   train Cooking Expert
 
 step Train Expert Skinning

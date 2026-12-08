@@ -129,87 +129,87 @@ return {
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["For 19 Mageweave Bandages."] = "Para 19 Ataduras de Magitrama.",
 
-	-- Step 28: Use Manual: Mageweave Bandage
+	-- Step 30: Use Manual: Mageweave Bandage
 	-- {item:16113} Manual: Mageweave Bandage
 	["Use {item:16113}"] = "Use {item:16113}",
 	-- {item:8544} Mageweave Bandage
 	["It teaches {item:8544}."] = "Ensina {item:8544}.",
 
-	-- Step 29: Craft 19 Mageweave Bandages until 225
+	-- Step 31: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 19 Mageweave Bandages until 225"] = "Produza 19 Ataduras de Magitrama até 225",
 
-	-- Step 30: Get 86 Mageweave Cloth
+	-- Step 32: Get 86 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
 	["Get 86 {item:4338}"] = "Obtenha 86 {item:4338}",
 	["For the crafts to 260."] = "Para as produções até 260.",
 
-	-- Step 31: Reach level 35
+	-- Step 33: Reach level 35
 	["Reach level 35"] = "Alcance o nível 35",
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "{quest:6622} exige nível 35.",
 
-	-- Step 32: Accept Triage
+	-- Step 34: Accept Triage
 	-- {quest:6624} Triage
 	["Accept {quest:6624}"] = "Aceite {quest:6624}",
 
-	-- Step 33: Complete Triage
+	-- Step 35: Complete Triage
 	-- {quest:6624} Triage
 	["Complete {quest:6624}"] = "Conclua {quest:6624}",
 	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "Use as ataduras dele, não as suas: salvar 15 vence, 6 mortes falham.",
 
-	-- Step 34: Hand in Triage
+	-- Step 36: Hand in Triage
 	-- {quest:6624} Triage
 	["Hand in {quest:6624}"] = "Entregue {quest:6624}",
 	-- {skill:129} First Aid
 	["It teaches Artisan {skill:129}."] = "Ensina {skill:129} (Artífice).",
 
-	-- Step 35: Accept Triage
+	-- Step 37: Accept Triage
 	-- {quest:6622} Triage
 	["Accept {quest:6622}"] = "Aceite {quest:6622}",
 
-	-- Step 36: Complete Triage
+	-- Step 38: Complete Triage
 	-- {quest:6622} Triage
 	["Complete {quest:6622}"] = "Conclua {quest:6622}",
 
-	-- Step 37: Hand in Triage
+	-- Step 39: Hand in Triage
 	-- {quest:6622} Triage
 	["Hand in {quest:6622}"] = "Entregue {quest:6622}",
 
-	-- Step 38: Use Manual: Mageweave Bandage
+	-- Step 42: Use Manual: Mageweave Bandage
 	["Taught at 210, earlier in the guide."] = "Ensinada no 210, antes neste guia.",
 
-	-- Step 39: Craft 26 Mageweave Bandages until 240
+	-- Step 43: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 26 Mageweave Bandages until 240"] = "Produza 26 Ataduras de Magitrama até 240",
 	["The doctor teaches the next ones at 240, 260 and 290."] = "O médico ensina as próximas no 240, 260 e 290.",
 
-	-- Step 40: Learn Heavy Mageweave Bandage
+	-- Step 44: Learn Heavy Mageweave Bandage
 	-- {spell:10841} Heavy Mageweave Bandage
 	["Learn {spell:10841}"] = "Aprenda {spell:10841}",
 
-	-- Step 41: Craft 30 Heavy Mageweave Bandages until 260
+	-- Step 45: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
 	["Craft 30 Heavy Mageweave Bandages until 260"] = "Produza 30 Ataduras de Magitrama Grossas até 260",
 
-	-- Step 42: Get 71 Runecloths
+	-- Step 46: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "Obtenha 71 Panos de Runa",
 	["For the crafts to 300."] = "Para as produções até 300.",
 
-	-- Step 43: Learn Runecloth Bandage
+	-- Step 47: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage
 	["Learn {spell:18629}"] = "Aprenda {spell:18629}",
 
-	-- Step 44: Craft 47 Runecloth Bandages until 290
+	-- Step 48: Craft 47 Runecloth Bandages until 290
 	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage
 	["Craft 47 Runecloth Bandages until 290"] = "Produza 47 Ataduras de Pano de Runa até 290",
 
-	-- Step 45: Learn Heavy Runecloth Bandage
+	-- Step 49: Learn Heavy Runecloth Bandage
 	-- {spell:18630} Heavy Runecloth Bandage
 	["Learn {spell:18630}"] = "Aprenda {spell:18630}",
 
-	-- Step 46: Craft 12 Heavy Runecloth Bandages until 300
+	-- Step 50: Craft 12 Heavy Runecloth Bandages until 300
 	-- plural, as words: Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
 	["Craft 12 Heavy Runecloth Bandages until 300"] = "Produza 12 Ataduras de Pano de Runa Grossas até 300",
 
