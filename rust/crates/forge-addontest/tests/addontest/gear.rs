@@ -325,10 +325,15 @@ fn a_two_hander_is_weighed_against_main_hand_off_hand_and_a_one_hander_against_a
 		emit(G.CompareToEquipped("item:9033"))
 		g.bag(0, 3, nil)
 		emit(G.CompareToEquipped("item:9033"))
+		_G.INVTYPE_2HWEAPON = "Two-Hand"
+		emit({ select(2, G.TooltipLine("item:9033")) })
 	"#,
 		Opts::default(),
 	);
 	let (two_hand, upgrade, one_hand, one_hand_no_bag) = (&out[0], &out[1], &out[2], &out[3]);
+	// against the worn two-hander, and the tooltip says so: not "Main Hand"
+	assert_eq!(json!([&two_hand["twoHand"], &one_hand["twoHand"], &one_hand_no_bag["twoHand"]]), json!([null, true, true]));
+	assert!(out[4][0].as_str().is_some_and(|s| s.ends_with("· Two-Hand")), "{}", out[4][0]);
 	// MH 9030: 2 str + 7.5 dps x 6.7 = 52.25; shield 9031: 3 sta x 0.72 + 500 armor x 0.027 = 15.66
 	assert_eq!(r1(&two_hand["old"]), 67.9);
 	// 2H 9032: 10 str + 16.7 dps x 6.7 = 121.9
