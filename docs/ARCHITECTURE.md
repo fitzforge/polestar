@@ -6343,7 +6343,14 @@ of 100 frames 3.6 degrees apart, is drawn between frames (`Nav.ArrowBlend`):
 the nearest whole and the one on the heading's other side over it at its
 share, half at most, so where both are solid the arrow is their blend and
 never shows through; the highlights, added light, cross-fade exactly. It
-turns without 3.6° steps, and its textures change only while it turns.
+turns without 3.6° steps, and its textures change only while it turns. Its
+cells are 102 pixels; drawn larger than 128 pixels on screen (1440p, a big
+arrow scale, 1080p at the game's own UI scale; `Theme.PixelsPerUnit`) it
+takes the same sheet at twice the size, `arrow3d-hd` (#5223), else the small
+one, since a big sheet drawn small shimmers. `dialSharp` picks the sheet when
+the arrow's scale or style changes or the screen's does (`UI_SCALE_CHANGED`,
+`DISPLAY_SIZE_CHANGED`), never per frame, and only the 3D style loads the big
+sheets (20 MB of texture against 5 MB).
 A path is straightened once as it is taken (0.3.8; Fitz: "that first
 waypoint shouldn't make 90° bends"), a searched one when it lands and a
 baked leg when it is picked (`Follow.Smooth`, called by `Walk.lua`): from

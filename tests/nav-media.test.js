@@ -120,6 +120,43 @@ test('the 3D sheets: one lit frame per heading, neutral grey, clean margins, mat
 	}
 });
 
+// #5223: the sharp sheets (arrow3d-hd) are the same frames on the same grid at twice the size, framed alike, so a
+// frame's texcoords and the arrow's size on screen are the same on both.
+test('the 3D sheets at twice the size: same grid, same framing, same frames', () => {
+	const root = tmpRoot();
+	try {
+		media.generate(root);
+		const L = media.arrow3dLayout;
+		const H = media.arrow3dLayoutHD;
+		assert.deepEqual([H.frames, H.cols, H.cell, H.size, H.specSize, H.margin], [L.frames, L.cols, 2 * L.cell, 2 * L.size, 2 * L.specSize, 2 * L.margin]);
+		const dir = path.join(root, 'Media', 'Nav');
+		const small = readTGA(path.join(dir, 'arrow3d.tga'));
+		const big = readTGA(path.join(dir, 'arrow3d-hd.tga'));
+		const spec = readTGA(path.join(dir, 'arrow3d-hd-spec.tga'));
+		assert.deepEqual([big.width, big.height, spec.width, spec.height], [H.size, H.size, H.specSize, H.specSize]);
+		// A frame's solid box (alpha over half), in its cell's share.
+		const box = (t, K, f) => {
+			const ox = (f % K.cols) * K.cell;
+			const oy = Math.floor(f / K.cols) * K.cell;
+			let l = K.cell, r = 0, top = K.cell, b = 0;
+			for (let y = 0; y < K.cell; y++) {
+				for (let x = 0; x < K.cell; x++) {
+					if (t.alpha(ox + x, oy + y) < 128) continue;
+					l = Math.min(l, x); r = Math.max(r, x); top = Math.min(top, y); b = Math.max(b, y);
+				}
+			}
+			return [l, r, top, b].map((v) => v / K.cell);
+		};
+		for (const f of [0, 13, 25, 50, 75, 99]) {
+			const a = box(small, L, f);
+			const h = box(big, H, f);
+			for (let i = 0; i < 4; i++) assert.ok(Math.abs(a[i] - h[i]) <= 2 / L.cell, `frame ${f}: ${a} vs ${h}`);
+		}
+	} finally {
+		fs.rmSync(root, { recursive: true, force: true });
+	}
+});
+
 test('the arrow points up, centred, and stays inside the rotation circle', () => {
 	const root = tmpRoot();
 	try {
