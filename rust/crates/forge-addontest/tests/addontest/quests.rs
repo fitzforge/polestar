@@ -1392,7 +1392,7 @@ emit(Q.NameplateIcons())
 	let with = build_db_with(data.path(), &forge_data::questdb::Options { mechanics: Some(mech), ..Default::default() });
 	let out = run(&with, script, "w.complete({ 783 })");
 	assert_eq!(out[0], json!(["nameplate1"]), "the Young Wolf is marked, William Pestle is not");
-	assert_eq!(out[1], json!(["?", "Spirits Rise:", "  Marshal McBride 3/15"]), "its tooltip names what it raises and the count");
+	assert_eq!(out[1], json!(["?", "[5] Spirits Rise:", "  Marshal McBride 3/15"]), "its tooltip names what it raises and the count");
 	assert_eq!(out[2], json!({}), "no mark once the objective is done");
 	let without = build_db_with(data.path(), &forge_data::questdb::Options { mechanics: Some(data.path().join("none.json")), ..Default::default() });
 	let out = run(&without, script, "w.complete({ 783 })");
