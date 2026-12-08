@@ -403,7 +403,9 @@ end
 -- n? } with key "pinned" | "stop" (n finished quests at one NPC) | "ready" (a
 -- finished quest) | "shared" (n of your quests at this stop) | "way" (a
 -- hand-in on the way) | "started" | "nearest" | "xp" (most XP for the trip:
--- the order's own rate, Balanced's with its weights) | "held" (kept while you
+-- the order's own rate, Balanced's with its weights) | "party" (a group's
+-- quest in its place because a party member has it too, `party`) | "later"
+-- (a group's quest that waits for one, `later`) | "held" (kept while you
 -- walk).
 function Order.Why(rows, rule, pin)
 	local r = rows[1]
@@ -411,6 +413,9 @@ function Order.Why(rows, rule, pin)
 	if pin and r.quest == pin then return { { key = "pinned" } } end
 	local list = {}
 	local function add(key, strength, n) list[#list + 1] = { key = key, s = strength, n = n } end
+	-- A group's quest: what lifted it out of the last tier, or that it waits there.
+	if r.party then add("party", 2) end
+	if r.later then add("later", 2) end
 	local B = Order.BALANCED
 	local b = rule == "balanced" and r.bal or nil
 	if b then

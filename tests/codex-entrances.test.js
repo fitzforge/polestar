@@ -171,7 +171,7 @@ test("chooseEntrance: a table entry's other doors ride along as entrance.doors, 
 	assert.equal(chooseEntrance({ ...base, table }).doors, undefined, 'one way in: no doors');
 	const t = loadEntranceTable();
 	const at = (e) => [e.map, e.x, e.y].join(' ');
-	for (const k of ['blackrock-depths', 'blackrock-spire', 'molten-core', 'blackwing-lair']) {
+	for (const k of ['blackrock-spire', 'blackwing-lair']) {
 		const e = t[k];
 		const all = [at(e), ...(e.doors || []).map(at)].sort();
 		assert.deepEqual(all, ['1427 34.8 85.3', '1428 29.4 38.3'], `${k}: the Searing Gorge and Burning Steppes doors`);
@@ -189,6 +189,20 @@ test('the curated table: Uldaman lists its three recorded ways in (#5059)', () =
 	for (const d of e.doors) assert.ok(isSourceCitation(d.source) && d.note, 'each door has a source and a note');
 	const picked = chooseEntrance({ name: 'Uldaman', table: e, recorded: [{ map: 1418, x: 44.49, y: 12.22, n: 77 }] });
 	assert.deepEqual([at(picked), ...picked.doors.map(at)].sort(), ['1418 35.2 11', '1418 44.5 12.2', '1418 67.8 44.4'], 'the recordings keep all three');
+});
+
+// #5415 (imp): a goal inside Blackrock Depths led to the Searing Gorge door with no height, and the walk ended on the
+// mountain's top level and out at the North Gate. Blackrock Depths' and Molten Core's entrances are their portals at
+// the bottom of the mountain, each with its floor, reached from either door on the walking maps.
+test('#5415: Blackrock Depths and Molten Core enter at their portals, on their floors', () => {
+	const t = loadEntranceTable();
+	for (const [k, floor] of [['blackrock-depths', 167], ['molten-core', 181]]) {
+		const e = chooseEntrance({ name: k, table: t[k], frames: { 1427: { c: 0, left: -322.917, right: -2554.167, top: -6100, bottom: -7587.5 } } });
+		assert.equal(e.map, 1427, k);
+		assert.equal(e.z, floor, `${k}: the portal's floor`);
+		assert.notDeepEqual([e.x, e.y], [34.8, 85.3], `${k}: not the Searing Gorge door`);
+		assert.equal(e.doors, undefined, `${k}: the portal, reached from either door`);
+	}
 });
 
 test('the curated table: the City of Dalaran sends the Alliance in through Cantrips & Crows, inside the city', () => {

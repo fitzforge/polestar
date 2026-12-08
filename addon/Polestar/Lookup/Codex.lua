@@ -19,6 +19,11 @@
 --       when the game offers it again once handed in (A Broken Trap), nil otherwise or
 --       when the pack predates it; its `byLetter`: true when its giver offers it only
 --       once a letter has come, after a visit to a capital city (Fool Me Twice, #5228);
+--       its `enterFirst`: the instance map id whose first visit opens its giver's
+--       offer (A Reliquary of Purity after Dire Maul, #5278), nil otherwise or when the
+--       pack predates it; its `bring`: { { item, count } }, what it needs in the bags
+--       that it does not give (Fire Plume Forged's 2 Thorium Bars, #5218), nil
+--       otherwise or when the pack predates it;
 --       a quest's `kind`: "solo" | "class" | "profession" | "dungeon" | "raid" |
 --       "group-elite" | "pvp" | "event" | "repeatable" ("solo" when the pack has no
 --       mark, as a pack predating it); `logArea`: the AreaTable id the quest log files
@@ -462,6 +467,15 @@ local function decodeQuest(group, id, s)
 			-- Offered only once a letter has come, after a visit to a capital
 			-- city (Fahrad's Fool Me Twice, #5228).
 			rec.byLetter = true
+		elseif lead == "V" then
+			-- The instance whose first visit opens its offer (A Reliquary of Purity after Dire Maul, #5278): V<instance>.
+			rec.enterFirst = tonumber(sub(f, 2))
+		elseif lead == "B" then
+			-- What it needs in the bags that it does not give (Fire Plume Forged's 2 Thorium Bars, #5218):
+			-- B<item>,<count>,<item>,<count>...
+			local n, bring = numbers(sub(f, 2)), {}
+			for k = 1, #n - 1, 2 do bring[#bring + 1] = { item = n[k], count = n[k + 1] } end
+			rec.bring = bring
 		elseif lead == "K" then
 			-- What kind of quest it is (the Codex build's questlog.rs): K<code>;
 			-- none: "solo".
