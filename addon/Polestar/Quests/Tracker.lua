@@ -562,13 +562,20 @@ function Q.PinnedQuest(pin)
 	return pinned
 end
 
+-- Whether a click on a pin shown by `owner` (its frame; nil: an objective
+-- area or hull, which have none) is the world map's: the minimap's copies of
+-- the pins take no Free mode click.
+local function onWorldMap(owner)
+	local P = ns.Pins
+	return not owner or (P and P.WorldPinOf and P.WorldPinOf(owner)) ~= nil
+end
+
 -- A left click on a held quest's objective area or pin (a mouse on the world
 -- map; not with a modifier, Journey's) while Free mode is on makes it Free
 -- mode's first quest (the existing Pin to the top); clicked again, it is unpinned.
 function Q.PinClick(pin, button, owner)
 	if button ~= "LeftButton" or IsShiftKeyDown() or IsAltKeyDown() or IsControlKeyDown() then return end
-	local P = ns.Pins
-	if owner and not (P and P.WorldPinOf and P.WorldPinOf(owner)) then return end
+	if not onWorldMap(owner) then return end
 	local q, pinned = clickQuest(pin)
 	if q and Q.PinnedQuest(pin) ~= nil then ns.Free.Pin(q, not pinned) end
 end
@@ -594,8 +601,10 @@ local function addTooltipLines(tt, pin)
 			tt:AddLine("  " .. what .. Q.ProgressText(ref), dim.r, dim.g, dim.b)
 		end
 	end
-	-- A held quest's pin: a click pins it in Free mode (Q.PinClick).
-	local free = pin.kind ~= "available" and Q.PinnedQuest(pin)
+	-- A held quest's pin on the world map: a click pins it in Free mode
+	-- (Q.PinClick); the minimap's tooltip promises no click.
+	local free
+	if pin.kind ~= "available" and onWorldMap(tt.GetOwner and tt:GetOwner()) then free = Q.PinnedQuest(pin) end
 	if free ~= nil then
 		tt:AddLine(free and ns.L["Click to unpin it from Free mode"] or ns.L["Click to make it Free mode's first quest"], dim.r, dim.g, dim.b)
 	end
