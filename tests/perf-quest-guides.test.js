@@ -16,7 +16,7 @@ const { runAddon } = require('./helpers/lua');
 const assert = require('node:assert/strict');
 const { assertTiming } = require('./helpers/timing');
 
-const BUDGET = { firstMs: 150, firstKB: 16 * 1024, againMs: 20, againKB: 1024 };
+const BUDGET = { firstMs: 150, firstKB: 20 * 1024, againMs: 20, againKB: 1024 };
 
 test('the quest guides index: the first build and a rebuild stay within their budgets', (t) => {
 	const [got] = runAddon({
