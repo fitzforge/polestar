@@ -472,11 +472,13 @@ step Timbermaw Hold
 
 step Kernda
   when onquest 8470
+  when rep "Timbermaw Hold" Neutral
   tip Kernda stands just inside the Timbermaw Hold cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   turnin 8470                         -- Kernda: walks around here: look inside the circle on the map
 
 step Kernda
   when onquest 8471
+  when rep "Timbermaw Hold" Neutral
   turnin 8471                         -- Kernda: walks around here: look inside the circle on the map
 
 step Meilosh

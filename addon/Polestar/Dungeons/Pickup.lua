@@ -2937,9 +2937,23 @@ end
 -- own steps (Dungeons.AttuneGuide, less its closing step: the way in is this guide's), else, where the page
 -- lists no steps for it, one step naming it. Dungeons.KeyMissing is the cheap check the Dungeons page uses: a
 -- missing key is something to pick up for (a guide is built for it, whatever the quests).
+local function itemGuide(a)
+	if a.kind ~= "item" or not a.item then return nil end
+	local Lk = LK()
+	local id = Lk.CuratedGuide and Lk.CuratedGuide("item", a.item.id)
+	return id and ns.Guides.Get(id) or nil
+end
+
+local function copyItemStep(value)
+	if type(value) ~= "table" then return value end
+	local out = {}
+	for k, v in pairs(value) do out[k] = copyItemStep(v) end
+	return out
+end
+
 function Dungeons.KeyMissing(key)
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then return true end
+		if (a.kind == "key" or a.kind == "attunement" or itemGuide(a)) and not Dungeons.AttunementState(a).done then return true end
 	end
 	return false
 end
@@ -2947,7 +2961,18 @@ end
 function Dungeons.KeySteps(key)
 	local steps = {}
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then
+		local curated = itemGuide(a)
+		if curated and not Dungeons.AttunementState(a).done then
+			-- Walk the item's curated chain before entering, stopping when it is obtained.
+			for _, s in ipairs(ns.Guides.Steps(curated)) do
+				steps[#steps + 1] = copyItemStep(s)
+				local made = false
+				for _, g in ipairs(s.goals or {}) do
+					if g.t == "collect" and g.item == a.item.id then made = true end
+				end
+				if made then break end
+			end
+		elseif (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then
 			local def = Dungeons.AttuneGuide(key, a.id)
 			if def and #def.steps > 0 then
 				for _, s in ipairs(def.steps) do
