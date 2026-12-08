@@ -3127,13 +3127,13 @@ mod tests {
 
 	// #4686: Magistrate Marduke (11286), who gives and takes the Ras Frostwhisper quests at Caer Darrow, is a ghost a
 	// player sees only with the Spectral Essence trinket (13544) equipped, and Lookup's Stratholme pick-up list only
-	// said to talk to him. The shipped public mechanics give each of his quests that line as its how, which Lookup's
-	// step note leads with.
+	// said to talk to him. The shipped public mechanics give each of his quests that line: on the accept for the three
+	// he gives (howAccept, #4898), as the how for Soulbound Keepsake, which he only takes in.
 	#[test]
 	fn marduke_s_quests_say_to_equip_the_spectral_essence_from_the_shipped_public_mechanics_4686() {
 		let public = include_str!("../../../../../data/mechanics-public.json");
 		let shipped = parse_json(public).unwrap();
-		for (id, title) in [(5461, "The Human, Ras Frostwhisper"), (5462, "The Dying, Ras Frostwhisper"), (5465, "Soulbound Keepsake"), (5466, "The Lich, Ras Frostwhisper")] {
+		for (id, title, field) in [(5461, "The Human, Ras Frostwhisper", "howAccept"), (5462, "The Dying, Ras Frostwhisper", "howAccept"), (5465, "Soulbound Keepsake", "how"), (5466, "The Lich, Ras Frostwhisper", "howAccept")] {
 			let step = shipped.get("quests").get(&id.to_string()).get("steps").at(0);
 			assert_eq!(step.get("target").get("id").num(), 11286.0, "{title}: Magistrate Marduke");
 			assert_eq!(step.get("item").num(), 13544.0, "{title}: the Spectral Essence");
@@ -3141,8 +3141,8 @@ mod tests {
 			let mut i = inputs(&quests, public);
 			i.mechanics_public = shipped.clone();
 			let codex = merge_codex(&i);
-			let how = codex.quests.get(&id.to_string()).get("how");
-			assert!(how.as_str().is_some_and(|h| h.contains("Spectral Essence") && h.contains("Magistrate Marduke")), "{title}: {how:?}");
+			let line = codex.quests.get(&id.to_string()).get(field);
+			assert!(line.as_str().is_some_and(|h| h.contains("Spectral Essence") && h.contains("Magistrate Marduke")), "{title}: {field} {line:?}");
 		}
 	}
 
