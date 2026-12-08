@@ -2084,6 +2084,22 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 			named = #goalNames[goalCount] > 0
 		end
 	end
+	-- The arrow on one of the step's own NPC goals (an accept, a hand-in, a
+	-- talk) while the step has mobs too: that NPC's row comes first, before
+	-- the mobs, as a clicked row's NPC does (#5511: Sentinel Tysha Moonblade
+	-- 2 yd away, the rows only the Ameth'Aran mobs after her). It does not
+	-- decide whether the step's other NPCs are named.
+	if npcs and not aimed then
+		local wp = E and E.GetWaypoint and E.GetWaypoint()
+		local g = type(wp) == "table" and wp.stepIndex == stepIndex and wp.goalIndex
+		local gv = g and g <= own and goals[g]
+		if gv and QoL.Open(gv) and NPC_VERBS[gv.t] then
+			local rg = raws and raws[g] or gv
+			newGoal(gv.t, stepIndex, g)
+			local N, id = ns.Names, gv.npc or rg.npc
+			addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+		end
+	end
 	-- The step's own mobs. Only they (and the aimed row's) decide whether
 	-- its NPCs are named: an Along the way kill or collect does not (#4884).
 	-- Not the mobs of a quest whose accept in this step is still open: they
