@@ -138,6 +138,23 @@ local function dropViews(p)
 	p.views = nil
 end
 
+-- The tabs that stand after another (tab.after) put back right after it, at
+-- each registration: the one they follow may come in later.
+local function placeAfter(p)
+	local moving = {}
+	for i = #p.tabs, 1, -1 do
+		local t = p.tabs[i]
+		if t.after and not t.lead then table.insert(moving, 1, table.remove(p.tabs, i)) end
+	end
+	for _, t in ipairs(moving) do
+		local at = #p.tabs + 1
+		for i, o in ipairs(p.tabs) do
+			if o.name == t.after then at = i + 1 break end
+		end
+		table.insert(p.tabs, at, t)
+	end
+end
+
 local function add(spec, builtin)
 	Index.spec = nil
 	local p = pageOf(spec.page, spec.icon, spec.order, builtin, spec.key)
@@ -160,6 +177,13 @@ local function add(spec, builtin)
 		end
 		table.insert(p.tabs, 1, tab)
 	end
+	-- after = a tab's name: the tab stands right after that one (Atlas after
+	-- Essentials, Compact after Parts), wherever either was registered.
+	if spec.after and not tab.lead then
+		tab.after = spec.after
+		p.psAfter = true
+	end
+	if p.psAfter then placeAfter(p) end
 	-- preview(host) -> frame with :Layout(width) -> height: the tab's live
 	-- preview, pinned over its rows (W.ShellPreview).
 	if spec.preview then tab.preview = spec.preview end
@@ -1159,7 +1183,8 @@ local function makeControl(parent, c)
 		w = W.Dropdown(parent, labelOf(c), c.key, choices, c.help, nil, opts)
 	elseif c.kind == "cards" then
 		local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
-		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid,
+			onCardRight = c.onCardRight })
 	elseif c.kind == "text" then
 		w = W.TextRow(parent, labelOf(c), c.key, c.help, { get = c.get, set = c.set, tip = c.tip })
 	elseif c.kind == "color" then

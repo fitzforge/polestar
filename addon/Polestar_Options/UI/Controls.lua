@@ -488,7 +488,8 @@ end
 -- picture's size (a registered control's `art`), W.CARD_W - 2 x W.CARD_ART
 -- else; opts.grid = true: the cards share the row's width, as many a line
 -- as fit at opts.art's width or more (up to GRID_MAX), the picture keeping
--- opts.art's proportions.
+-- opts.art's proportions. opts.onCardRight(value) -> true: a right-click on
+-- a card is the row's own (a saved setup's delete), not the default put back.
 ---------------------------------------------------------------------------
 
 local CARD_W, CARD_ART, CARD_NAME, CARD_GAP = 156, 88, 30, 12
@@ -558,7 +559,10 @@ end
 local function cardClick(card, button)
 	local row = card.psRow
 	if not W.Enabled(row) then return end
-	if button == "RightButton" then return resetCards(row) end
+	if button == "RightButton" then
+		if row.psCardRight and row.psCardRight(card.psValue) then return end
+		return resetCards(row)
+	end
 	if card.psOff then return end
 	pickCard(row, card.psValue)
 end
@@ -733,7 +737,7 @@ end
 function W.Cards(parent, label, path, choices, desc, opts)
 	local row = settingRow(parent, label, desc, true)
 	row.psChoices = choices
-	row.psGet, row.psSet = opts and opts.get, opts and opts.set
+	row.psGet, row.psSet, row.psCardRight = opts and opts.get, opts and opts.set, opts and opts.onCardRight
 	-- opts.art = { w, h }: bigger pictures (the skin cards' miniatures);
 	-- opts.grid: the cards share the row's width (cardsBelow).
 	if opts and type(opts.art) == "table" then row.psCardW, row.psCardArt = opts.art[1] + 2, opts.art[2] end

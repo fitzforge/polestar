@@ -372,26 +372,70 @@ end
 
 -- The saved setups alone (look snapshots, newest first), for a row with
 -- layout cards that leaves them out: a click puts one back, exactly the keys
--- it holds; none is ever lit. Shown while there is one. Each card is drawn
--- by opts.draw with the setup's stored values.
+-- it holds; none is ever lit. Each card is drawn by opts.draw with the
+-- setup's stored values. Its last card, Save this setup, asks for a name and
+-- saves the window as it is now (LC.Take, kept until deleted); a right-click
+-- on a saved one asks to delete it.
+local SAVE = "save"
+
+-- The Save card's picture: a plus on the card's ground.
+local function drawSaveCard(art)
+	if art.psPlus then return end
+	local plus = W.Tex(art, "ARTWORK", "plus", "textDim")
+	plus:SetSize(24, 24)
+	plus:SetPoint("CENTER", art, "CENTER", 0, 0)
+	art.psPlus = plus
+end
+
 function O.SetupCards(opts)
 	local function setups()
 		local LC = UI.LayoutCard
 		return LC and LC.Snapshots() or {}
 	end
 	local function valueOf(i, snap) return i .. ":" .. tostring(snap.at) end
+	local function find(v)
+		for i, snap in ipairs(setups()) do
+			if valueOf(i, snap) == v then return snap end
+		end
+	end
+	-- A setup saved or deleted: the row has a card more or less.
+	local function changed() if O.Relayout then O.Relayout() end end
+	local function save()
+		local n = 1
+		for _, snap in ipairs(setups()) do if snap.own then n = n + 1 end end
+		W.Modal({ title = L["Save this setup"], icon = "plus", action = L["Save"],
+			text = L["The guide window as it is now: its layout, mode, skin, size, place and parts. A click on its card puts it all back."],
+			input = { text = string.format(L["My setup %d"], n), hint = L["Name"] },
+			onAccept = function(name)
+				UI.LayoutCard.Take(name, true)
+				changed()
+			end })
+	end
 	return {
 		kind = "cards", label = opts.label or L["Saved setups"], wide = true,
 		-- A layout picked may have saved one: the row looks again.
 		watch = { ["ui.layout"] = true },
-		help = opts.help or L["Your setup as it was saved: a click puts back every window setting it holds."],
-		search = opts.search or "saved setup, saved look, snapshot, before atlas, my old look, restore look, undo layout",
-		needs = function() return #setups() > 0 end,
+		help = opts.help or L["Your setups, saved by you or before a layout replaced yours: a click puts back every window setting one holds. Save this setup adds the window as it is now; right-click a saved one to delete it."],
+		search = opts.search or "saved setup, saved look, snapshot, before atlas, my old look, restore look, undo layout, save setup, save look, profile, delete setup",
+		needs = function() return UI.LayoutCard ~= nil end,
 		get = function() return nil end,
 		set = function(v)
-			for i, snap in ipairs(setups()) do
-				if valueOf(i, snap) == v then return UI.LayoutCard.Restore(snap) end
-			end
+			if v == SAVE then return save() end
+			local snap = find(v)
+			if snap then return UI.LayoutCard.Restore(snap) end
+		end,
+		-- Right-click a saved setup: delete it, once asked.
+		onCardRight = function(v)
+			if v == SAVE then return true end
+			local snap = find(v)
+			if not snap then return false end
+			W.Modal({ title = string.format(L["Delete %s?"], tostring(snap.name)), icon = "close", danger = true, action = L["Delete"],
+				text = L["The saved setup goes; your settings stay as they are."],
+				onAccept = function()
+					UI.LayoutCard.Remove(snap)
+					changed()
+				end })
+			return true
 		end,
 		choices = function()
 			local out = {}
@@ -412,8 +456,10 @@ function O.SetupCards(opts)
 					end
 				end
 				out[i] = { value = valueOf(i, snap), label = snap.name, draw = draw,
-					tip = L["Your setup as it was saved: a click puts back every window setting it holds."] }
+					tip = L["Your setup as it was saved: a click puts back every window setting it holds. Right-click to delete it."] }
 			end
+			out[#out + 1] = { value = SAVE, label = L["Save this setup"], draw = drawSaveCard,
+				tip = L["Save the guide window as it is now, under a name of yours."] }
 			return out
 		end,
 	}

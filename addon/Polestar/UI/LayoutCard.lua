@@ -35,8 +35,9 @@
 -- and nothing else.
 --
 --   LC.SnapshotKeys() -> { path, ... }
---   LC.Take(name) -> snapshot     { name, at, keys = { path, ... }, values = { [path] = stored } }
+--   LC.Take(name, own?) -> snapshot  { name, at, keys = { path, ... }, values = { [path] = stored }, own }
 --   LC.Restore(snapshot)          LC.Snapshots() -> { snapshot, ... }
+--   LC.Remove(snapshot)           (a saved setup deleted)
 --   LC.Offered(), LC.Due()        the section shown in What's new / due at login (the same: while due)
 --   LC.Section(parent) -> frame   LC.LayoutSection(width) -> height
 --   LC.Begin(), LC.End(keep)      What's new opened with it / closed
@@ -51,7 +52,8 @@ local LC = {}
 UI.LayoutCard = LC
 
 LC.VERSION = "0.4.3" -- the update the card is about
-LC.MAX = 5 -- look snapshots kept
+LC.MAX = 5 -- look snapshots kept that were taken for the player
+LC.MAX_OWN = 10 -- and the player's own saved setups
 LC.ATLAS = "atlas"
 local CREDIT = "TTik3r"
 
@@ -128,16 +130,42 @@ local function today()
 	return date and date("%Y-%m-%d") or "?"
 end
 
-function LC.Take(name)
+-- own: the player saved it (Settings' Save this setup); kept until they
+-- delete it, up to LC.MAX_OWN. The ones taken for them (own nil) keep LC.MAX.
+function LC.Take(name, own)
 	local keys = LC.SnapshotKeys()
 	local values = {}
 	for _, k in ipairs(keys) do values[k] = copy(ns.GetStored(k)) end
-	local snap = { name = name or format(L["Before Atlas (%s)"], today()), at = time and time() or 0, keys = keys, values = values }
+	local snap = { name = name or format(L["Before Atlas (%s)"], today()), at = time and time() or 0, keys = keys, values = values, own = own and true or nil }
 	local list = store()
 	table.insert(list, 1, snap)
-	for i = #list, LC.MAX + 1, -1 do list[i] = nil end
+	local kept = { [true] = 0, [false] = 0 }
+	for i = #list, 1, -1 do
+		local mine = list[i].own == true
+		kept[mine] = kept[mine] + 1
+	end
+	for i = #list, 1, -1 do
+		local mine = list[i].own == true
+		if kept[mine] > (mine and LC.MAX_OWN or LC.MAX) then
+			kept[mine] = kept[mine] - 1
+			table.remove(list, i)
+		end
+	end
 	ns.Fire("LOOK_SNAPSHOTS_CHANGED")
 	return snap
+end
+
+-- Snapshot `snap` gone from the list. -> whether it was there
+function LC.Remove(snap)
+	local list = store()
+	for i, s in ipairs(list) do
+		if s == snap then
+			table.remove(list, i)
+			ns.Fire("LOOK_SNAPSHOTS_CHANGED")
+			return true
+		end
+	end
+	return false
 end
 
 -- The keys it holds, each as it was stored. The layout through Theme.SetLayout

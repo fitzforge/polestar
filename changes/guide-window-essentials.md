@@ -5,9 +5,16 @@ section: players
   (Default or Atlas, as pictures of the window), Mode (Full, Compact or Super
   compact, each pictured in the layout you use) and Look (your skin and
   colour scheme as cards, and the style), then the settings you change most.
-  A setup saved before a layout replaced yours shows under Layout while you
-  have one. The old Standard, Compact, Transparent and Large text cards are
-  gone.
+  Saved setups sits under Layout: Save this setup keeps the window as it is
+  under a name of yours (up to 10), a click on a saved one puts it back and
+  a right-click deletes it. The setups saved for you before a layout
+  replaced yours show there too. The old Standard, Compact, Transparent and
+  Large text cards are gone.
+- Guide window settings: a new Compact tab holds Compact and Super compact
+  with what each keeps (the party line, the pill bar), and a new Atlas tab,
+  after Essentials and only while Atlas is your layout, gathers what only
+  Atlas offers: where its cards stand and which show, folded goals, steps
+  before, the Journey and tab styles.
 - Guide window settings: Parts has a new Panels & cards section with
   switches for While you're here, Optional, Along the way and Party in the
   window (Atlas: their cards), and where Atlas stands its cards.
