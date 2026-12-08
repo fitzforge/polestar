@@ -556,7 +556,10 @@ ns.On("GUIDE_PLACED", function(guideId)
 	local s = ns.CharState().dungeonRun
 	if type(s) ~= "table" or not s.key or s.gone then return end
 	local Lk = ns.Lookup
-	if Lk and Lk.GuideId and guideId == Lk.GuideId("pickup", s.key) then return end
+	if Lk and Lk.ParseGuideId then
+		local kind, ref = Lk.ParseGuideId(guideId)
+		if kind == "pickup" and Dungeons.ParentKey(ref) == s.key then return end
+	end
 	s.gone = true
 	backInChanged()
 end)

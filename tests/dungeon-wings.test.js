@@ -46,11 +46,13 @@ test('a shared dungeon map keeps the instance key while its roster follows the c
 			room = "Hall of Binding"
 			stub.fire("ZONE_CHANGED")
 			emit(d.Run.ViewKey())
+			p.Fire("GUIDE_PLACED", "lookup/pickup/blackrock-spire/upper")
+			emit(p.CharState().dungeonRun.gone == true)
 		`,
 	});
 	assert.deepEqual(emitted, [
 		'scarlet-monastery/graveyard', 'scarlet-monastery/library', 'scarlet-monastery/armory', 'scarlet-monastery/cathedral',
 		'scarlet-monastery', ['stratholme/living', 10813, 181083], ['stratholme/undead', 1, 10440],
-		'blackrock-spire/lower', 'blackrock-spire/upper',
+		'blackrock-spire/lower', 'blackrock-spire/upper', false,
 	]);
 });
