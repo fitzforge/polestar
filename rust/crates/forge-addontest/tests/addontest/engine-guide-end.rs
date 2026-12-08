@@ -75,9 +75,8 @@ w = stub.world
 function flush() stub.advance(0.25) end
 LOG = {}
 Polestar.On("GUIDE_END", function(id, i)
-	LOG[#LOG + 1] = "GUIDE_END " .. id .. " undone=" .. i.undone .. " live=" .. tostring(i.live) .. " next=" .. tostring(i.next) .. " choose=" .. tostring(i.choose)
+	LOG[#LOG + 1] = "GUIDE_END " .. id .. " next=" .. tostring(i.next) .. " choose=" .. tostring(i.choose)
 end)
-Polestar.On("GUIDE_STEPS_LEFT", function(id, i) LOG[#LOG + 1] = "GUIDE_STEPS_LEFT " .. id .. " left=" .. i.left .. " live=" .. tostring(i.live) end)
 for _, m in ipairs({ "GUIDE_COMPLETED", "GUIDE_CHANGED", "ROUTE_CHOICE", "GUIDE_CONTINUED" }) do
 	Polestar.On(m, function(a, b) LOG[#LOG + 1] = m .. " " .. tostring(a) .. (b and (" " .. tostring(b)) or "") end)
 end
@@ -110,64 +109,41 @@ fn run(o: Run) -> Value {
 	.remove(0)
 }
 
-// The last step done with steps before it still open (#3517: "37/39 of Hinterlands"): no end yet, the steps left are
-// told and the guide stays on the live step; the end with the next guide comes once they are done, once.
+// The last step done with steps before it still open (#3517: "37/39 of Hinterlands"): reaching a guide's last
+// step is its end (Fitz, 2026-12-02). The guide is finished with the next guide offered, the steps left stay open
+// in the step list, and doing them later tells nothing more; a reload does not ask again.
 #[test]
-fn the_last_step_done_with_steps_left_open_tells_them_and_ends_the_guide_once_they_are_done_a_reload_does_not_ask_again() {
+fn the_last_step_done_with_steps_left_open_ends_the_guide_they_stay_open_and_a_reload_does_not_ask_again() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
 		script: r#"
 			farWatchFirst()
-			local r = { log = takeLog(), guide = E.GetGuide().id, step = E.GetStepIndex(), ended = E.GuideEnded("test/durotar"),
-				saved = PolestarCharDB.guideEnds["test/durotar"] or false, next = E.NextGuide("test/durotar") }
+			local r = { log = takeLog(), guide = E.GetGuide().id, live = E.GetLiveStep() or false, ended = E.GuideEnded("test/durotar"),
+				saved = PolestarCharDB.guideEnds["test/durotar"] or false, left = E.GetStepView(2).goals[1].status }
 			w.accept(11, {}); flush(); w.accept(12, {}); flush()
 			r.later = { log = takeLog(), guide = E.GetGuide().id, ended = E.GuideEnded("test/durotar") }
 			emit(r)"#,
 	});
-	assert_eq!(out["log"], json!(["GUIDE_STEPS_LEFT test/durotar left=2 live=2"]));
-	assert_eq!(out["guide"], "test/durotar");
-	assert_eq!(out["step"], 2, "back on the live step");
-	assert_eq!(out["ended"], false);
-	assert_eq!(out["saved"], false);
-	assert_eq!(out["next"], "test/barrens");
-	assert_eq!(out["later"], json!({ "log": ["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar undone=0 live=nil next=test/barrens choose=nil"], "guide": "test/durotar", "ended": true }));
+	assert_eq!(out["log"], json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar next=test/barrens choose=nil"]));
+	assert_eq!(out["guide"], "test/durotar", "nothing loads by itself");
+	assert_eq!(out["live"], false, "finished");
+	assert_eq!(out["ended"], true);
+	assert_eq!(out["saved"], true);
+	assert_ne!(out["left"], "done", "the step left stays open in the step list");
+	assert_ne!(out["left"], "skipped");
+	assert_eq!(out["later"], json!({ "log": {}, "guide": "test/durotar", "ended": true }), "done later: nothing more");
 
-	// The same character after a reload with the rest skipped (Far Watch Post in the log, the end saved): placed
-	// with the end still there, nothing asks and the end stands.
-	let reload = run(Run {
-		next: NEXT,
-		saved: Some(&format!("{}\nstub.world.onQuest(13)", saved_end(None, SKIPPED_REST))),
-		script: "flush(); emit({ log = takeLog(), ended = E.GuideEnded(\"test/durotar\") })",
-	});
-	assert_eq!(reload, json!({ "log": {}, "ended": true }));
-
-	// A player updating from a version that ended the guide with steps left (step 1 skipped, Far Watch Post in the
-	// log, the end saved): that end no longer holds and is forgotten, untold; the end comes once the rest is done.
-	let updated = run(Run {
-		next: NEXT,
-		saved: Some(&format!("{}\nstub.world.onQuest(13)", saved_end(None, r#"skipped = { ["test/durotar"] = { [1] = true } },"#))),
-		script: r#"flush(); local r = { log = takeLog(), ended = E.GuideEnded("test/durotar"), live = E.GetLiveStep() }
-			w.accept(11, {}); flush(); w.accept(12, {}); flush()
-			r.rest = takeLog()
-			emit(r)"#,
-	});
-	assert_eq!(updated["log"], json!({}));
-	assert_eq!(updated["ended"], false);
-	assert_eq!(updated["live"], 2);
-	assert_eq!(updated["rest"], json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar undone=0 live=nil next=test/barrens choose=nil"]));
-
-	// The same with "Continue automatically": that end is forgotten too, so the guide window's banner does not
-	// offer the next guide.
-	let continuing = run(Run {
-		next: NEXT,
-		saved: Some(&format!(
-			"{}\nPolestarDB = {{ schema = 1, settings = {{ behavior = {{ guideEnd = \"continue\" }} }} }}\nstub.world.onQuest(13)",
-			saved_end(None, r#"skipped = { ["test/durotar"] = { [1] = true } },"#)
-		)),
-		script: r#"flush(); emit({ log = takeLog(), ended = E.GuideEnded("test/durotar") })"#,
-	});
-	assert_eq!(continuing, json!({ "log": {}, "ended": false }));
+	// The same character after a reload with Far Watch Post in the log and the end saved, the steps before it open:
+	// the end stands, nothing asks.
+	for more in [SKIPPED_REST, r#"skipped = { ["test/durotar"] = { [1] = true } },"#] {
+		let reload = run(Run {
+			next: NEXT,
+			saved: Some(&format!("{}\nstub.world.onQuest(13)", saved_end(None, more))),
+			script: "flush(); emit({ log = takeLog(), ended = E.GuideEnded(\"test/durotar\"), live = E.GetLiveStep() or false })",
+		});
+		assert_eq!(reload, json!({ "log": {}, "ended": true, "live": false }), "{more}");
+	}
 }
 
 /// Durotar's steps before Far Watch Post skipped, as a save has them.
@@ -225,13 +201,13 @@ stub.world.onQuest(13)"#,
 }
 
 // An end recorded is not the end itself: with the same steps, once it no longer holds (Far Watch Post gone from
-// the log) it is forgotten, and reached again it asks again (here with steps left: those are told first).
+// the log) it is forgotten, and reached again it asks again (here with steps left).
 #[test]
 fn an_end_that_no_longer_holds_is_forgotten_and_reached_again_asks_again() {
 	let out = run(Run { next: NEXT, saved: Some(&saved_end(Some(&durotar_shape()), "")), script: &with_state("flush(); local r = { gone = state() }; farWatchFirst(); r.again = state(); emit(r)") });
 	assert_eq!(json!([out["gone"]["ended"], out["gone"]["saved"], out["gone"]["live"]]), json!([false, false, 1]), "the end does not hold: forgotten");
-	assert_eq!(out["again"]["log"], json!(["GUIDE_STEPS_LEFT test/durotar left=2 live=2"]), "reached again with steps left: told");
-	assert_eq!(out["again"]["ended"], false);
+	assert_eq!(out["again"]["log"], json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar next=test/barrens choose=nil"]), "reached again with steps left: the end again");
+	assert_eq!(out["again"]["ended"], true);
 }
 
 // "Even with resetting": Reset guide progress (Engine.ResetProgress) forgets the end with the check-offs and
@@ -273,7 +249,7 @@ fn an_accept_held_back_by_its_level_never_ends_the_guide_with_a_live_step_the_en
 	assert_eq!(out["held"], "level");
 	assert_eq!(out["step"], false, "the last step done: the guide is finished");
 	let ends: Vec<&str> = out["log"].as_array().unwrap().iter().filter_map(|l| l.as_str()).filter(|l| l.starts_with("GUIDE_END")).collect();
-	assert_eq!(ends, vec!["GUIDE_END test/lakeshire undone=0 live=nil next=nil choose=nil"], "the end with no live step");
+	assert_eq!(ends, vec!["GUIDE_END test/lakeshire next=nil choose=nil"], "the end with no live step");
 }
 
 #[test]
@@ -288,26 +264,28 @@ fn playing_it_through_ends_it_complete_and_start_next_loads_the_next_guide_in_th
 			r.after = { log = takeLog(), guide = E.GetGuide().id, tabs = tabs(), stored = PolestarCharDB.guide }
 			emit(r)"#,
 	});
-	assert_eq!(out["log"], json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out["log"], json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar next=test/barrens choose=nil"]));
 	assert_eq!(out["guide"], "test/durotar", "nothing loads by itself");
 	assert_eq!(out["started"], true);
 	assert_eq!(out["after"], json!({ "log": ["GUIDE_CHANGED test/barrens"], "guide": "test/barrens", "tabs": ["test/barrens"], "stored": "test/barrens" }));
 }
 
 #[test]
-fn going_back_to_the_live_step_keeps_the_guide_and_its_next_guide_can_still_be_started() {
+// Ended with steps left: going to one of them from the step list shows it (no live step to go back to), the guide
+// stays ended and its next guide can still be started.
+fn going_to_a_step_left_open_after_the_end_shows_it_and_the_next_guide_can_still_be_started() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
 		script: r#"
 			farWatchFirst(); takeLog()
 			E.Goto(2); flush()
-			local r = { guide = E.GetGuide().id, step = E.GetStepIndex(), log = takeLog() }
+			local r = { guide = E.GetGuide().id, step = E.GetStepIndex(), live = E.GetLiveStep() or false, log = takeLog(), ended = E.GuideEnded("test/durotar") }
 			r.started = E.StartNext("test/durotar")
 			r.after = { guide = E.GetGuide().id, tabs = tabs() }
 			emit(r)"#,
 	});
-	assert_eq!(out, json!({ "guide": "test/durotar", "step": 2, "log": {}, "started": true, "after": { "guide": "test/barrens", "tabs": ["test/barrens"] } }));
+	assert_eq!(out, json!({ "guide": "test/durotar", "step": 2, "live": false, "log": {}, "ended": true, "started": true, "after": { "guide": "test/barrens", "tabs": ["test/barrens"] } }));
 }
 
 #[test]
@@ -317,13 +295,13 @@ fn a_route_choice_at_the_end_is_left_to_the_window_and_no_next_guide_ends_the_li
 		saved: None,
 		script: r#"for q = 10, 13 do w.accept(q, {}); flush() end; emit({ log = takeLog(), start = E.StartNext("test/durotar"), guide = E.GetGuide().id, options = #E.GetRouteChoice("test/durotar").options })"#,
 	});
-	assert_eq!(choice["log"], json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar undone=0 live=nil next=nil choose=true"]), "no ROUTE_CHOICE by itself");
+	assert_eq!(choice["log"], json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar next=nil choose=true"]), "no ROUTE_CHOICE by itself");
 	assert_eq!(choice["start"], false, "the player chooses first");
 	assert_eq!(choice["guide"], "test/durotar");
 	assert_eq!(choice["options"], 2);
 
 	let none = run(Run { next: "", saved: None, script: "for q = 10, 13 do w.accept(q, {}); flush() end; emit(takeLog())" });
-	assert_eq!(none, json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar undone=0 live=nil next=nil choose=nil"]));
+	assert_eq!(none, json!(["GUIDE_COMPLETED test/durotar", "GUIDE_END test/durotar next=nil choose=nil"]));
 }
 
 #[test]
@@ -392,7 +370,7 @@ fn arriving_at_a_last_step_s_spot_ahead_of_the_live_step_is_no_end_the_walk_on_s
 	});
 	assert_eq!(json!([out["ahead"], out["ended"], out["live"]]), json!([{}, false, 1]));
 	assert_eq!(out["onScreen"], 4);
-	assert_eq!(out["done"], json!(["GUIDE_COMPLETED test/walk", "GUIDE_END test/walk undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out["done"], json!(["GUIDE_COMPLETED test/walk", "GUIDE_END test/walk next=test/barrens choose=nil"]));
 }
 
 // The 0.3.5 report "You've reached the end of this guide" at step 2 of Hillsbrad Foothills & Arathi Highlands
@@ -425,7 +403,7 @@ fn being_in_the_last_flight_s_city_ahead_of_the_live_step_never_ends_the_guide_h
 	});
 	assert_eq!(json!([out["start"], out["ended"], out["live"]]), json!([{}, false, 1]), "in the Undercity at the start");
 	assert_eq!(json!([out["midGuide"], out["live2"]]), json!([{}, 4]), "back in the Undercity mid-guide");
-	assert_eq!(out["done"], json!(["GUIDE_COMPLETED test/undercity", "GUIDE_END test/undercity undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out["done"], json!(["GUIDE_COMPLETED test/undercity", "GUIDE_END test/undercity next=test/barrens choose=nil"]));
 }
 
 // Stranglethorn's shape: a trailing step of only optional goals (riding at a level) and a note are offered,
@@ -446,8 +424,8 @@ fn trailing_optional_or_note_steps_are_not_the_end_and_a_class_trainer_visit_ahe
 			emit(r)"#,
 	});
 	assert_eq!(out["ding"], json!({}), "the riding step applies at 5 and is all optional");
-	assert_eq!(out["lastQuest"], json!(["GUIDE_STEPS_LEFT test/offer left=2 live=1"]));
-	assert_eq!(out["rest"], json!(["GUIDE_COMPLETED test/offer", "GUIDE_END test/offer undone=0 live=nil next=test/barrens choose=nil"]), "the trailing offers are no steps left");
+	assert_eq!(out["lastQuest"], json!(["GUIDE_COMPLETED test/offer", "GUIDE_END test/offer next=test/barrens choose=nil"]), "the trailing offers are not the last step");
+	assert_eq!(out["rest"], json!({}));
 
 	let trainer = run(Run {
 		next: NEXT,
@@ -515,8 +493,8 @@ fn a_last_step_that_only_reads_done_as_unavailable_for_now_does_not_end_the_guid
 
 // The Skyborne Druid's Barrens (recorded on 0.3.2): Cat Form, the guide's last hand-in for a Druid, done early
 // in the class guide ended The Barrens at step 48 of 107. A class's own last steps are never the end done
-// ahead: the last step for everyone is. Done ahead, it tells the steps left; played in order, the class's
-// steps after it still come first, and the end comes with them.
+// ahead: the last step for everyone is. Done ahead, it ends the guide; played in order, the class's steps after
+// it still come first, and the end comes with them.
 #[test]
 fn a_class_quest_done_elsewhere_never_ends_a_leveling_guide_the_last_step_for_everyone_does() {
 	let out = run(Run {
@@ -532,7 +510,7 @@ fn a_class_quest_done_elsewhere_never_ends_a_leveling_guide_the_last_step_for_ev
 	});
 	assert_eq!(out["classQuest"], json!({}), "Cat Form done in the class guide is no end");
 	assert_eq!(out["live"], 1);
-	assert_eq!(out["lastForEveryone"], json!(["GUIDE_STEPS_LEFT test/catform left=2 live=1"]));
+	assert_eq!(out["lastForEveryone"], json!(["GUIDE_COMPLETED test/catform", "GUIDE_END test/catform next=test/barrens choose=nil"]));
 
 	let in_order = run(Run {
 		next: NEXT,
@@ -547,12 +525,11 @@ fn a_class_quest_done_elsewhere_never_ends_a_leveling_guide_the_last_step_for_ev
 	});
 	assert_eq!(in_order["atTheTrip"], json!({}), "the class's own steps after the last step for everyone still come");
 	assert_eq!(in_order["live"], 4);
-	assert_eq!(in_order["done"], json!(["GUIDE_COMPLETED test/catform", "GUIDE_END test/catform undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(in_order["done"], json!(["GUIDE_COMPLETED test/catform", "GUIDE_END test/catform next=test/barrens choose=nil"]));
 }
 
 // The same for a race's own last step (Stranglethorn's trips home for Dwarves and Gnomes at 40): being there
-// ahead of the live step is no end; the last step for everyone done ahead tells the steps left, the trip home
-// among them.
+// ahead of the live step is no end; the last step for everyone done ahead is.
 #[test]
 fn a_race_s_own_last_step_reached_ahead_is_no_end_either() {
 	let out = run(Run {
@@ -568,7 +545,7 @@ fn a_race_s_own_last_step_reached_ahead_is_no_end_either() {
 			emit(r)"#,
 	});
 	assert_eq!(out["home"], json!({}));
-	assert_eq!(out["lastForEveryone"], json!(["GUIDE_STEPS_LEFT test/home left=3 live=1"]));
+	assert_eq!(out["lastForEveryone"], json!(["GUIDE_COMPLETED test/home", "GUIDE_END test/home next=test/barrens choose=nil"]));
 }
 
 // #2715 (Horde Riverglades, 0.4.0.1): the guide starts from Kargath and its last step walks back there, `enter
@@ -599,7 +576,7 @@ fn a_last_step_at_the_hub_the_guide_starts_from_with_its_flight_path_known_is_no
 			emit(r)"#,
 	});
 	assert_eq!(json!([out["landed"], out["ended"], out["live"]]), json!([{}, false, 1]), "landing at Kargath at the start is no end");
-	assert_eq!(out["done"], json!(["GUIDE_COMPLETED test/kargath", "GUIDE_END test/kargath undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out["done"], json!(["GUIDE_COMPLETED test/kargath", "GUIDE_END test/kargath next=test/barrens choose=nil"]));
 }
 
 // The guide's last step hands in a quest taken at its start. With the live step at 3, the player stands at that
@@ -615,11 +592,11 @@ const ON_THE_WAY: &str = r#"
 	w.finish(300); stub.advance(1.5)
 "#;
 
-// The last step done while earlier steps still hold work is no end: GUIDE_STEPS_LEFT says how many are left (the
-// window's "Back to step 3"), nothing is recorded, and the end with the next guide comes once the rest is done.
-// Whether "While you're here" offered the hand-in makes no difference.
+// The last step done while earlier steps still hold work is the end (Fitz, 2026-12-02; #3517 had it wait for them):
+// the steps left stay open in the step list and doing them tells nothing more. Whether "While you're here" offered
+// the hand-in makes no difference.
 #[test]
-fn the_last_hand_in_done_before_the_rest_says_how_many_steps_are_left_and_the_end_comes_with_the_rest() {
+fn the_last_hand_in_done_before_the_rest_ends_the_guide_and_the_steps_left_stay_open() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
@@ -628,19 +605,19 @@ fn the_last_hand_in_done_before_the_rest_says_how_many_steps_are_left_and_the_en
 			local line = E.GetWhileHere()
 			local r = {{ live = E.GetLiveStep(), line = line and (line.step .. " " .. line.hereText) or "none" }}
 			w.turnIn(300); flush()
-			r.handedIn = {{ log = takeLog(), live = E.GetLiveStep(), ended = E.GuideEnded("test/onway"), saved = PolestarCharDB.guideEnds["test/onway"] or false }}
-			w.turnIn(301); flush()
-			r.oneDone = takeLog()
-			w.accept(302, {{}}); flush(); w.turnIn(302); flush()
+			r.handedIn = {{ log = takeLog(), live = E.GetLiveStep() or false, ended = E.GuideEnded("test/onway"), saved = PolestarCharDB.guideEnds["test/onway"] or false,
+				left = E.GetStepView(3).goals[1].status }}
+			w.turnIn(301); flush(); w.accept(302, {{}}); flush(); w.turnIn(302); flush()
 			r.rest = takeLog()
 			emit(r)"#
 		),
 	});
 	assert_eq!(out["live"], 3);
 	assert_eq!(out["line"], "6 Hand in “Errand 300” to Giver 300: saves a trip back", "the hand-in is offered on the way");
-	assert_eq!(out["handedIn"], json!({ "log": ["GUIDE_STEPS_LEFT test/onway left=3 live=3"], "live": 3, "ended": false, "saved": false }));
-	assert_eq!(out["oneDone"], json!({}), "told once");
-	assert_eq!(out["rest"], json!(["GUIDE_COMPLETED test/onway", "GUIDE_END test/onway undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out["handedIn"]["log"], json!(["GUIDE_COMPLETED test/onway", "GUIDE_END test/onway next=test/barrens choose=nil"]));
+	assert_eq!(json!([out["handedIn"]["live"], out["handedIn"]["ended"], out["handedIn"]["saved"]]), json!([false, true, true]));
+	assert_ne!(out["handedIn"]["left"], "done", "step 3 stays open");
+	assert_eq!(out["rest"], json!({}), "told once");
 
 	let gone_ahead = run(Run {
 		next: NEXT,
@@ -654,32 +631,12 @@ fn the_last_hand_in_done_before_the_rest_says_how_many_steps_are_left_and_the_en
 			emit(r)"#
 		),
 	});
-	assert_eq!(gone_ahead, json!({ "line": "none", "log": ["GUIDE_STEPS_LEFT test/onway left=3 live=3"] }));
+	assert_eq!(gone_ahead, json!({ "line": "none", "log": ["GUIDE_COMPLETED test/onway", "GUIDE_END test/onway next=test/barrens choose=nil"] }));
 }
 
-// A player who leaves the steps behind for good skips them: the end comes with the skip.
+// Ended with steps left, then opened again (a login, the guide list): it stays finished, nothing is told again.
 #[test]
-fn skipping_the_steps_left_ends_the_guide_at_once() {
-	let out = run(Run {
-		next: NEXT,
-		saved: None,
-		script: &format!(
-			r#"{ON_THE_WAY}
-			w.turnIn(300); flush(); takeLog()
-			local r = {{}}
-			for i = 1, 2 do E.Skip(); flush(); r[i] = {{ log = takeLog(), live = E.GetLiveStep() or false }} end
-			emit(r)"#
-		),
-	});
-	assert_eq!(out[0], json!({ "log": {}, "live": 4 }), "one step still left");
-	// The accept of Errand 302 skipped, its hand-in goes with it: nothing is left.
-	assert_eq!(out[1], json!({ "log": ["GUIDE_COMPLETED test/onway", "GUIDE_END test/onway undone=0 live=nil next=test/barrens choose=nil"], "live": false }));
-}
-
-// Brought back with its last step already done and steps left (opened again, a login): nothing is told then, and
-// the end still comes with the rest.
-#[test]
-fn a_guide_opened_again_with_steps_left_says_nothing_and_ends_with_the_rest() {
+fn a_guide_ended_with_steps_left_opened_again_stays_finished() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
@@ -687,19 +644,19 @@ fn a_guide_opened_again_with_steps_left_says_nothing_and_ends_with_the_rest() {
 			r#"{ON_THE_WAY}
 			w.turnIn(300); flush(); takeLog()
 			E.SetGuide(nil); flush(); E.SetGuide("test/onway"); stub.advance(3)
-			local r = {{ opened = takeLog(), live = E.GetLiveStep() }}
+			local r = {{ opened = takeLog(), live = E.GetLiveStep() or false }}
 			w.turnIn(301); flush(); w.accept(302, {{}}); flush(); w.turnIn(302); flush()
 			r.rest = takeLog()
 			emit(r)"#
 		),
 	});
-	assert_eq!(out["opened"], json!(["GUIDE_CHANGED nil", "GUIDE_CHANGED test/onway"]));
-	assert_eq!(out["live"], 3);
-	assert_eq!(out["rest"], json!(["GUIDE_COMPLETED test/onway", "GUIDE_END test/onway undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out["opened"], json!(["GUIDE_CHANGED nil", "GUIDE_CHANGED test/onway", "GUIDE_COMPLETED test/onway"]), "finished, no end told again");
+	assert_eq!(out["live"], false);
+	assert_eq!(out["rest"], json!({}));
 }
 
 // Work a later guide of the chain hands in (the compiled `carriedTo`) holds no end: with only that left, the last
-// step done ahead ends the guide, the step left counted as undone.
+// step done ahead ends the guide.
 #[test]
 fn work_carried_to_a_later_guide_does_not_hold_the_end() {
 	let out = run(Run {
@@ -719,10 +676,9 @@ fn work_carried_to_a_later_guide_does_not_hold_the_end() {
 			emit(r)"#,
 	});
 	assert_eq!(out["live"], 2);
-	assert_eq!(out["log"], json!(["GUIDE_END test/carry undone=1 live=2 next=test/barrens choose=nil"]));
+	assert_eq!(out["log"], json!(["GUIDE_COMPLETED test/carry", "GUIDE_END test/carry next=test/barrens choose=nil"]));
 
-	// Carried work as the guide's very last step is no last step: the hand-in before it is, and the end comes once
-	// the rest is done.
+	// Carried work as the guide's very last step is no last step: the hand-in before it is, done ahead the end.
 	let carried_last = run(Run {
 		next: NEXT,
 		saved: None,
@@ -741,11 +697,11 @@ fn work_carried_to_a_later_guide_does_not_hold_the_end() {
 			r.rest = takeLog()
 			emit(r)"#,
 	});
-	assert_eq!(carried_last["ahead"], json!(["GUIDE_STEPS_LEFT test/carrylast left=1 live=2"]));
-	assert_eq!(carried_last["rest"], json!(["GUIDE_END test/carrylast undone=1 live=5 next=test/barrens choose=nil"]));
+	assert_eq!(carried_last["ahead"], json!(["GUIDE_COMPLETED test/carrylast", "GUIDE_END test/carrylast next=test/barrens choose=nil"]));
+	assert_eq!(carried_last["rest"], json!({}));
 
-	// With the live step at carried work, a class's own step after the last one for everyone is still a step left:
-	// no end until it is done.
+	// With the live step at carried work, the last step for everyone done ahead ends the guide, a class's own step
+	// after it left open.
 	let class_after = run(Run {
 		next: NEXT,
 		saved: None,
@@ -764,14 +720,13 @@ fn work_carried_to_a_later_guide_does_not_hold_the_end() {
 			r.rest = takeLog()
 			emit(r)"#,
 	});
-	assert_eq!(class_after["ahead"], json!(["GUIDE_STEPS_LEFT test/carryclass left=1 live=2"]));
-	assert_eq!(class_after["rest"], json!(["GUIDE_END test/carryclass undone=1 live=2 next=test/barrens choose=nil"]));
+	assert_eq!(class_after["ahead"], json!(["GUIDE_COMPLETED test/carryclass", "GUIDE_END test/carryclass next=test/barrens choose=nil"]));
+	assert_eq!(class_after["rest"], json!({}));
 }
 
-// The last step for everyone done early, then a class's own step after it: the route goes on to that step past a
-// hand-in the player ticked and back to it when they clear the tick. Told once; the end comes with the rest.
+// The last step for everyone done early, a class's own step after it: the end, that step left open.
 #[test]
-fn a_class_s_own_trailing_step_tells_the_steps_left_once_and_the_end_comes_with_the_rest() {
+fn the_last_step_for_everyone_done_early_ends_the_guide_before_a_class_s_own_step_after_it() {
 	let trailing = r#"{ title = "Warriors", only = { classes = { "WARRIOR" } }, goals = { { t = "accept", quest = 320, title = "Errand 320", map = 1411, x = 80, y = 80 } } } } })"#;
 	let out = run(Run {
 		next: NEXT,
@@ -779,27 +734,20 @@ fn a_class_s_own_trailing_step_tells_the_steps_left_once_and_the_end_comes_with_
 		script: &format!(
 			r#"{way}
 			w.turnIn(300); flush()
-			local r = {{ handedIn = takeLog() }}
-			w.turnIn(301); flush(); w.accept(302, {{}}); flush(); E.ToggleGoal(5, 1); flush()
-			r.trailing = {{ log = takeLog(), live = E.GetLiveStep() }}
-			E.ToggleGoal(5, 1); flush()
-			r.back = {{ log = takeLog(), live = E.GetLiveStep() }}
-			w.turnIn(302); flush(); w.accept(320, {{}}); flush()
+			local r = {{ handedIn = takeLog(), live = E.GetLiveStep() or false }}
+			w.turnIn(301); flush(); w.accept(302, {{}}); flush(); w.turnIn(302); flush(); w.accept(320, {{}}); flush()
 			r.rest = takeLog()
 			emit(r)"#,
 			way = ON_THE_WAY.replace("x = 52, y = 43 } } } } })", &format!("x = 52, y = 43 }} }} }}, {trailing}"))
 		),
 	});
-	assert_eq!(out["handedIn"], json!(["GUIDE_STEPS_LEFT test/onway left=4 live=3"]), "the class's own step among them");
-	assert_eq!(out["trailing"], json!({ "log": {}, "live": 7 }));
-	assert_eq!(out["back"], json!({ "log": {}, "live": 5 }), "no end when the route goes back");
-	assert_eq!(out["rest"], json!(["GUIDE_COMPLETED test/onway", "GUIDE_END test/onway undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out, json!({ "handedIn": ["GUIDE_COMPLETED test/onway", "GUIDE_END test/onway next=test/barrens choose=nil"], "live": false, "rest": {} }));
 }
 
 // Dungeons in the route: the live step waits on a level (an accept for level 5, a dungeon run after it). The last
-// step done meanwhile tells the steps left, the waiting one among them, at once; nothing more when the level comes.
+// step done meanwhile ends the guide at once; nothing more when the level comes.
 #[test]
-fn the_last_step_done_during_a_level_wait_tells_the_steps_left_at_once() {
+fn the_last_step_done_during_a_level_wait_ends_the_guide_at_once() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
@@ -824,14 +772,14 @@ fn the_last_step_done_during_a_level_wait_tells_the_steps_left_at_once() {
 			emit(r)"#,
 	});
 	assert_eq!(out["live"], 3, "waiting on the level");
-	assert_eq!(out["handedIn"], json!(["GUIDE_STEPS_LEFT test/wait left=3 live=3"]));
+	assert_eq!(out["handedIn"], json!(["GUIDE_COMPLETED test/wait", "GUIDE_END test/wait next=test/barrens choose=nil"]));
 	assert_eq!(out["level"]["log"], json!({}), "nothing more when the level comes");
 }
 
-// A step waiting for the player's answer (a group quest) is a step left, its quest taken already: no end while it
-// asks.
+// A step waiting for the player's answer (a group quest) is a step left like any: the last step done ahead ends the
+// guide while it asks.
 #[test]
-fn a_group_quest_waiting_for_its_answer_is_a_step_left() {
+fn a_group_quest_waiting_for_its_answer_does_not_hold_the_end() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
@@ -850,13 +798,14 @@ fn a_group_quest_waiting_for_its_answer_is_a_step_left() {
 	});
 	assert_eq!(out["live"], 2);
 	assert_eq!(out["asks"], 400);
-	assert_eq!(out["log"], json!(["GUIDE_STEPS_LEFT test/askgroup left=1 live=2"]));
+	assert_eq!(out["log"], json!(["GUIDE_COMPLETED test/askgroup", "GUIDE_END test/askgroup next=test/barrens choose=nil"]));
 }
 
-// The last step done in turn, the live step on a class's own step after it: a step the player brings back then
-// (Unskip) is their own going back, no steps-left window.
+// The last step for everyone done in turn, the live step on a class's own step after it: no end yet. A step the
+// player brings back then (Unskip) puts the live step before the last step done: that is the end, as any last step
+// done ahead, the step brought back and the class's own step left open.
 #[test]
-fn bringing_a_skipped_step_back_after_the_last_step_done_in_turn_tells_nothing() {
+fn bringing_a_skipped_step_back_after_the_last_step_done_in_turn_ends_the_guide() {
 	let out = run(Run {
 		next: NEXT,
 		saved: None,
@@ -870,20 +819,19 @@ fn bringing_a_skipped_step_back_after_the_last_step_done_in_turn_tells_nothing()
 			w.accept(300, {}); flush(); E.Skip(); flush(); w.turnIn(300); flush()
 			local r = { inTurn = takeLog(), live = E.GetLiveStep() }
 			E.Unskip(2); flush()
-			r.back = { log = takeLog(), live = E.GetLiveStep() }
+			r.back = { log = takeLog(), live = E.GetLiveStep() or false }
 			w.accept(301, {}); flush(); w.accept(320, {}); flush()
 			r.rest = takeLog()
 			emit(r)"#,
 	});
 	assert_eq!(out["inTurn"], json!({}));
 	assert_eq!(out["live"], 4);
-	assert_eq!(out["back"], json!({ "log": {}, "live": 2 }));
-	assert_eq!(out["rest"], json!(["GUIDE_COMPLETED test/unskip", "GUIDE_END test/unskip undone=0 live=nil next=test/barrens choose=nil"]));
+	assert_eq!(out["back"], json!({ "log": ["GUIDE_COMPLETED test/unskip", "GUIDE_END test/unskip next=test/barrens choose=nil"], "live": false }));
+	assert_eq!(out["rest"], json!({}));
 }
 
-// A guide finished in turn keeps its end when a skipped step is brought back later (Unskip): the end is not told a
-// second time once that step is done. Only an end still listed in guideEndsOld (one an older version recorded) is
-// forgotten when steps are left.
+// A guide finished in turn keeps its end when a skipped step is brought back later (Unskip): it stays finished, the
+// step open in the step list, and the end is not told a second time once that step is done.
 #[test]
 fn an_end_told_in_turn_stands_when_a_skipped_step_is_brought_back() {
 	let out = run(Run {
@@ -900,13 +848,11 @@ fn an_end_told_in_turn_stands_when_a_skipped_step_is_brought_back() {
 			emit(r)"#,
 	});
 	assert_eq!(out["ended"], true);
-	assert_eq!(out["back"], json!({ "log": {}, "ended": true, "live": 1 }));
+	assert_eq!(out["back"], json!({ "log": {}, "ended": true, "live": false }));
 	assert_eq!(out["again"], json!({}), "no second end");
 }
 
-// The same after a reload before the step brought back is done: an end this version told is no older one, so the
-// save keeps it and nothing is told again (CharState().guideEndsOld lists only those Init.lua found from 0.4.2.2
-// and before).
+// The same after a reload before the step brought back is done: the save keeps the end and nothing is told again.
 #[test]
 fn an_end_told_in_turn_stands_over_a_reload_after_a_step_is_brought_back() {
 	let saved = r#"PolestarCharDB = { schema = 1, guideEndsV = 3, guideEnds = { ["test/durotar"] = true } }
@@ -921,6 +867,6 @@ stub.world.onQuest(11); stub.world.onQuest(12); stub.world.onQuest(13)"#;
 	});
 	assert_eq!(out["log"], json!({}));
 	assert_eq!(out["ended"], true);
-	assert_eq!(out["live"], 1);
+	assert_eq!(out["live"], false);
 	assert!(!out["done"].as_array().is_some_and(|l| l.iter().any(|x| x.as_str().is_some_and(|s| s.starts_with("GUIDE_END")))), "no second end: {}", out["done"]);
 }

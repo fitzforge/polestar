@@ -172,7 +172,7 @@ step Torwa Pathfinder
   accept 4291
 
 step Lar'korwi Mates
-  tip The Lar'korwi Mates prowl the jungle north-west of Torwa.
+  tip The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands.
   collect 11509 quest 4291
 
 step A Wrecked Raft
