@@ -9,15 +9,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "学习骑术",
 	-- {npc:4773} Velma Warnam · {npc:4731} Zachariah Post · {area:159} Brill · {zone:1420} Tirisfal Glades · {skill:762} Riding · {faction:68} Undercity · {quest:97203} Learning to Ride
-	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 40 {npc:4773} teaches {skill:762} to Undead for 100g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:97203}, as you train: it sends you to {npc:4731} for your free first skeletal horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 40 {npc:4773} teaches {skill:762} to Undead for 100g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:97203}, as you train: it sends you to {npc:4731} for your free first skeletal horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4773}和{npc:4731}的马厩都在{zone:1420}的{area:159}。亡灵达到40级后，可花100金币向{npc:4773}学习{skill:762}，{faction:68}声望达到尊敬可优惠10%。学骑术时接取{npc:4773}的{quest:97203}，再去找{npc:4731}免费领取第一匹骸骨马。其他种族可向本族的骑术训练师学习{skill:762}，并免费领取本族的第一只坐骑。",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}，骑术训练师",
 
 	-- Step 2: Your free skeletal horse
-	["Your free skeletal horse"] = "",
+	["Your free skeletal horse"] = "免费领取骸骨马",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731} takes {quest:97203} and offers {quest:96997}: talk to each skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your skeletal horse"] = "",
+	["{npc:4731} takes {quest:97203} and offers {quest:96997}: talk to each skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward. It's one free mount per character."] = "向{npc:4731}交还{quest:97203}，再接取{quest:96997}。与马厩里的每匹骸骨马交谈，再回去找{npc:4731}选一匹作为奖励。每个角色只能免费领取一只坐骑。",
+	["pick your skeletal horse"] = "选择一匹骸骨马",
 
 	-- Step 3: Undead Horsemanship for other races
 	-- {spell:10906} Undead Horsemanship
@@ -28,7 +28,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:4731} Zachariah Post
-	["Your first skeletal horse is free through the quest above. {npc:4731} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first skeletal horse is free through the quest above. {npc:4731} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一匹骸骨马。{npc:4731}也卖其他颜色的骸骨马，无限服客户端标价为每匹20金币，可按需购买。",
 	-- {item:13331} Red Skeletal Horse
 	["{item:13331}, 20g"] = "{item:13331}，20金",
 	-- {item:13332} Blue Skeletal Horse

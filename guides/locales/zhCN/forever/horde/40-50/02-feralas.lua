@@ -217,9 +217,9 @@ return {
 	-- Step 52: Riding at 40
 	["Riding at 40"] = "40级学骑术",
 	-- {quest:97203} Learning to Ride · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {zone:1454} Orgrimmar
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {zone:1454} zeppelin."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {zone:1454} zeppelin."] = "学骑术需要40级和100金币，第一只坐骑免费。学骑术时接下训练师的{quest:97203}，之后到训练师旁的兽栏接坐骑任务。各族要向本族训练师学习。你的训练师是{area:159}的{npc:4773}，从飞艇塔向北走不远就到。旁边是{npc:4731}的骸骨军马，其他配色每匹20金币。学完回飞艇塔，搭乘前往{zone:1454}的飞艇。",
 	-- {quest:97203} Learning to Ride
-	["{quest:97203}: take it as you train"] = "",
+	["{quest:97203}: take it as you train"] = "学骑术时接取{quest:97203}",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}，骑术训练师",
 	-- {npc:4731} Zachariah Post · {npc:4773} Velma Warnam · {area:159} Brill
@@ -229,13 +229,13 @@ return {
 	-- {quest:97203} Learning to Ride · {npc:4731} Zachariah Post
 	["{quest:97203} to {npc:4731}"] = "",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride
-	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "",
+	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "学会骑术后，找{npc:4731}交还{quest:97203}，再做下一项任务，即可免费领取第一匹骸骨军马。",
 
 	-- Step 54: Your free skeletal horse
-	["Your free skeletal horse"] = "",
+	["Your free skeletal horse"] = "领取免费骸骨军马",
 	-- {npc:4731} Zachariah Post · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your skeletal horse"] = "",
+	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:4731}的{quest:96997}，和展示的每匹骸骨军马都互动一次，再找{npc:4731}挑一匹喜欢的作为奖励。每个角色只能免费领一匹。",
+	["pick your skeletal horse"] = "挑选骸骨军马",
 
 	-- Step 55: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
@@ -251,9 +251,9 @@ return {
 
 	-- Step 58: Riding at 40
 	-- {quest:97194} Learning to Ride · {npc:4752} Kildar · {object:172958} Valley of Honor · {npc:3362} Ogunaro Wolfrunner · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a free Galestrider through his quests: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a free Galestrider through his quests: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "学骑术需要40级和100金币，第一只坐骑免费。学骑术时接下训练师的{quest:97194}，之后到训练师旁的兽栏接坐骑任务。{npc:4752}在{object:172958}教兽人骑术，就在{npc:3362}的狼舍旁。天裔去泽风岛，在{area:16638}的{area:17684}找{npc:265756}学骑术，做他的任务可免费领取一只疾风陆行鸟。前往泽风岛的飞空艇从{zone:1456}北面、{area:17045}南边的悬崖出发，约5分钟一班。本族其他坐骑每只20金币，分别可在「收藏品 → 坐骑 · 40级」找到对应指南。",
 	-- {quest:97194} Learning to Ride
-	["{quest:97194}: take it as you train"] = "",
+	["{quest:97194}: take it as you train"] = "学骑术时接取{quest:97194}",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}，骑术训练师",
 	-- {npc:3362} Ogunaro Wolfrunner · {npc:4752} Kildar
@@ -265,36 +265,36 @@ return {
 	-- {quest:97194} Learning to Ride · {npc:3362} Ogunaro Wolfrunner
 	["{quest:97194} to {npc:3362}"] = "",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride
-	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "",
+	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "学会骑术后，找{npc:3362}交还{quest:97194}，再做下一项任务，即可免费领取第一只狼。",
 
 	-- Step 60: Your free wolf
-	["Your free wolf"] = "",
+	["Your free wolf"] = "领取免费狼坐骑",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:96994} Your First Riding Wolf
-	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your wolf"] = "",
+	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:3362}的{quest:96994}，和展示的每只狼都互动一次，再找{npc:3362}挑一只喜欢的作为奖励。每个角色只能免费领一只。",
+	["pick your wolf"] = "挑选狼坐骑",
 
 	-- Step 62: Riding at 40
 	-- {quest:97200} Learning to Ride · {npc:7953} Xar'Ti · {area:367} Sen'jin Village · {zone:1454} Orgrimmar · {zone:1411} Durotar · {npc:7952} Zjolnir
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:7953} in {area:367}, a short ride south of {zone:1454} down the {zone:1411} road, with {npc:7952}'s raptors (more colours 20 gold each) beside him. Ride back to {zone:1454}'s flight master afterwards."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:7953} in {area:367}, a short ride south of {zone:1454} down the {zone:1411} road, with {npc:7952}'s raptors (more colours 20 gold each) beside him. Ride back to {zone:1454}'s flight master afterwards."] = "学骑术需要40级和100金币，第一只坐骑免费。学骑术时接下训练师的{quest:97200}，之后到训练师旁的兽栏接坐骑任务。各族要向本族训练师学习。从{zone:1454}沿{zone:1411}的路向南走一小段，在{area:367}找{npc:7953}学习。旁边是{npc:7952}的迅猛龙，其他配色每只20金币。学完回{zone:1454}找飞行管理员。",
 	-- {quest:97200} Learning to Ride
-	["{quest:97200}: take it as you train"] = "",
+	["{quest:97200}: take it as you train"] = "学骑术时接取{quest:97200}",
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}，骑术训练师",
 	-- {npc:7952} Zjolnir · {npc:7953} Xar'Ti · {area:367} Sen'jin Village
 	-- was: ["Raptors: Zjolnir, beside {npc:7953} in {area:367}."] = "迅猛龙：祖尼尔，在{area:367}的{npc:7953}旁边。"
-	["Raptors: {npc:7952}, beside {npc:7953} in {area:367}."] = "",
+	["Raptors: {npc:7952}, beside {npc:7953} in {area:367}."] = "迅猛龙由{npc:7952}出售，就在{area:367}的{npc:7953}旁边。",
 
 	-- Step 63: Learning to Ride to Zjolnir
 	-- {quest:97200} Learning to Ride · {npc:7952} Zjolnir
 	["{quest:97200} to {npc:7952}"] = "",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride
-	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "",
+	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "学会骑术后，找{npc:7952}交还{quest:97200}，再做下一项任务，即可免费领取第一只迅猛龙。",
 
 	-- Step 64: Your free raptor
-	["Your free raptor"] = "",
+	["Your free raptor"] = "领取免费迅猛龙",
 	-- {npc:7952} Zjolnir · {quest:96989} Your First Riding Raptor
-	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your raptor"] = "",
+	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:7952}的{quest:96989}，和展示的每只迅猛龙都互动一次，再找{npc:7952}挑一只喜欢的作为奖励。每个角色只能免费领一只。",
+	["pick your raptor"] = "挑选迅猛龙",
 
 	-- Step 65: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -308,9 +308,9 @@ return {
 
 	-- Step 69: Riding at 40
 	-- {quest:97204} Learning to Ride · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village · {npc:3685} Harb Clawhoof · {zone:1456} Thunder Bluff
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (more colours 20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (more colours 20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "学骑术需要40级和100金币，第一只坐骑免费。学骑术时接下训练师的{quest:97204}，之后到训练师旁的兽栏接坐骑任务。各族要向本族训练师学习。你的训练师是{area:222}的{npc:3690}，旁边是{npc:3685}的科多兽，其他配色每只20金币。学完回{zone:1456}找飞行管理员。",
 	-- {quest:97204} Learning to Ride
-	["{quest:97204}: take it as you train"] = "",
+	["{quest:97204}: take it as you train"] = "学骑术时接取{quest:97204}",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}，骑术训练师",
 	-- {npc:3685} Harb Clawhoof · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village
@@ -320,13 +320,13 @@ return {
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
 	["{quest:97204} to {npc:3685}"] = "",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "",
+	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "学会骑术后，找{npc:3685}交还{quest:97204}，再做下一项任务，即可免费领取第一只科多兽。",
 
 	-- Step 71: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "领取免费科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo
-	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:3685}的{quest:96982}，和展示的每只科多兽都互动一次，再找{npc:3685}挑一只喜欢的作为奖励。每个角色只能免费领一只。",
+	["pick your kodo"] = "挑选科多兽",
 
 	-- Step 72: Fly to Freewind Post
 	-- {area:484} Freewind Post

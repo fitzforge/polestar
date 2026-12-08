@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "中级{skill:762}",
 	-- {npc:4752} Kildar · {npc:3362} Ogunaro Wolfrunner · {faction:76} Orgrimmar · {object:172958} Valley of Honor · {skill:762} Riding · {quest:99204} Swift as the Wind
-	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 60 {npc:4752} teaches Journeyman {skill:762} to Orcs for 1,000g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:99204}, as you train: it sends you to {npc:3362} for your free first swift wolf. Other races train it at their own race's riding trainer. More swift wolves cost 200g each here."] = "",
+	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 60 {npc:4752} teaches Journeyman {skill:762} to Orcs for 1,000g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:99204}, as you train: it sends you to {npc:3362} for your free first swift wolf. Other races train it at their own race's riding trainer. More swift wolves cost 200g each here."] = "{npc:4752}和{npc:3362}的狼舍都在{faction:76}的{object:172958}。兽人达到60级后，可花1,000金币向{npc:4752}学习中级{skill:762}，{faction:76}声望达到尊敬可优惠10%。学骑术时接取{npc:4752}的{quest:99204}，再去找{npc:3362}免费领取第一只迅捷狼。其他种族可向本族的骑术训练师学习。这里的迅捷狼每只售价200金币。",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}，骑术训练师",
 
 	-- Step 2: Your free swift wolf
-	["Your free swift wolf"] = "",
+	["Your free swift wolf"] = "免费领取迅捷狼",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:99204} Swift as the Wind · {quest:99215} An Epic Ride
-	["{npc:3362} takes {quest:99204} and offers {quest:99215}: talk to each armored wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward."] = "",
-	["pick your swift wolf"] = "",
+	["{npc:3362} takes {quest:99204} and offers {quest:99215}: talk to each armored wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward."] = "向{npc:3362}交还{quest:99204}，再接取{quest:99215}。与狼舍里的每只披甲狼交谈，再回去找{npc:3362}选一只作为奖励。",
+	["pick your swift wolf"] = "选择一只迅捷狼",
 
 	-- Step 3: Wolf Riding for other races
 	-- {spell:825} Wolf Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:3362} Ogunaro Wolfrunner
-	["Your first swift wolf is free through the quest above. {npc:3362} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift wolf is free through the quest above. {npc:3362} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一只迅捷狼。{npc:3362}也卖其他颜色的迅捷狼，无限服客户端标价为每只200金币，可按需购买。",
 	-- {item:18796} Horn of the Swift Brown Wolf
 	["{item:18796}, 200g"] = "{item:18796}，200金",
 	-- {item:18797} Horn of the Swift Timber Wolf

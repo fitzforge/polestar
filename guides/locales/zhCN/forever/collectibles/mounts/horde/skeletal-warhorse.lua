@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "中级{skill:762}",
 	-- {npc:4773} Velma Warnam · {npc:4731} Zachariah Post · {area:159} Brill · {zone:1420} Tirisfal Glades · {skill:762} Riding · {faction:68} Undercity · {quest:99208} Swift as the Wind
-	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 60 {npc:4773} teaches Journeyman {skill:762} to Undead for 1,000g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:99208}, as you train: it sends you to {npc:4731} for your free first skeletal warhorse. Other races train it at their own race's riding trainer. More skeletal warhorses cost 200g each here."] = "",
+	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 60 {npc:4773} teaches Journeyman {skill:762} to Undead for 1,000g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:99208}, as you train: it sends you to {npc:4731} for your free first skeletal warhorse. Other races train it at their own race's riding trainer. More skeletal warhorses cost 200g each here."] = "{npc:4773}和{npc:4731}的马厩都在{zone:1420}的{area:159}。亡灵达到60级后，可花1,000金币向{npc:4773}学习中级{skill:762}，{faction:68}声望达到尊敬可优惠10%。学骑术时接取{npc:4773}的{quest:99208}，再去找{npc:4731}免费领取第一匹骸骨战马。其他种族可向本族的骑术训练师学习。这里的骸骨战马每匹售价200金币。",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}，骑术训练师",
 
 	-- Step 2: Your free skeletal warhorse
-	["Your free skeletal warhorse"] = "",
+	["Your free skeletal warhorse"] = "免费领取骸骨战马",
 	-- {npc:4731} Zachariah Post · {quest:99208} Swift as the Wind · {quest:99211} An Epic Ride
-	["{npc:4731} takes {quest:99208} and offers {quest:99211}: talk to each armored skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward."] = "",
-	["pick your skeletal warhorse"] = "",
+	["{npc:4731} takes {quest:99208} and offers {quest:99211}: talk to each armored skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward."] = "向{npc:4731}交还{quest:99208}，再接取{quest:99211}。与马厩里的每匹披甲骸骨马交谈，再回去找{npc:4731}选一匹作为奖励。",
+	["pick your skeletal warhorse"] = "选择一匹骸骨战马",
 
 	-- Step 3: Undead Horsemanship for other races
 	-- {spell:10906} Undead Horsemanship
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:4731} Zachariah Post
-	["Your first skeletal warhorse is free through the quest above. {npc:4731} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first skeletal warhorse is free through the quest above. {npc:4731} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一匹骸骨战马。{npc:4731}也卖其他颜色的骸骨战马，无限服客户端标价为每匹200金币，可按需购买。",
 	-- {item:13334} Green Skeletal Warhorse
 	["{item:13334}, 200g"] = "{item:13334}，200金",
 	-- {item:18791} Purple Skeletal Warhorse
@@ -40,7 +40,7 @@ return {
 	-- {npc:276793} Ochre Skeletal Warhorse
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
 	-- was: ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "无限 新增的绿色骸骨军马、黑暗骷髅战马和{item:265840}以及{npc:265653}（60级）目前来源不明。"
-	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "",
+	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "无限服新增的绿色骸骨军马、黑暗骷髅战马、紫色骷髅战马和{npc:276793}（60级），获取途径暂不明确。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "无限 新增的绿色骸骨军马、黑暗骷髅战马和{item:265840}以及{npc:265653}（60级）目前来源不明。",
