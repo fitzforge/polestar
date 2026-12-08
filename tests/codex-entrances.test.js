@@ -171,11 +171,25 @@ test("chooseEntrance: a table entry's other doors ride along as entrance.doors, 
 	assert.equal(chooseEntrance({ ...base, table }).doors, undefined, 'one way in: no doors');
 	const t = loadEntranceTable();
 	const at = (e) => [e.map, e.x, e.y].join(' ');
-	for (const k of ['blackrock-depths', 'blackrock-spire', 'molten-core', 'blackwing-lair']) {
+	for (const k of ['blackrock-spire', 'blackwing-lair']) {
 		const e = t[k];
 		const all = [at(e), ...(e.doors || []).map(at)].sort();
 		assert.deepEqual(all, ['1427 34.8 85.3', '1428 29.4 38.3'], `${k}: the Searing Gorge and Burning Steppes doors`);
 		for (const d of e.doors) assert.ok(/^https:\/\//.test(d.source) && d.note, `${k}: each door has a source and a note`);
+	}
+});
+
+// #5415 (imp): a goal inside Blackrock Depths led to the Searing Gorge door with no height, and the walk ended on the
+// mountain's top level and out at the North Gate. Blackrock Depths' and Molten Core's entrances are their portals at
+// the bottom of the mountain, each with its floor, reached from either door on the walking maps.
+test('#5415: Blackrock Depths and Molten Core enter at their portals, on their floors', () => {
+	const t = loadEntranceTable();
+	for (const [k, floor] of [['blackrock-depths', 167], ['molten-core', 181]]) {
+		const e = chooseEntrance({ name: k, table: t[k], frames: { 1427: { c: 0, left: -322.917, right: -2554.167, top: -6100, bottom: -7587.5 } } });
+		assert.equal(e.map, 1427, k);
+		assert.equal(e.z, floor, `${k}: the portal's floor`);
+		assert.notDeepEqual([e.x, e.y], [34.8, 85.3], `${k}: not the Searing Gorge door`);
+		assert.equal(e.doors, undefined, `${k}: the portal, reached from either door`);
 	}
 });
 
@@ -236,6 +250,45 @@ emit({ entrance = point(C.Instance(key).entrance), item = point(item.steps[1].go
 	}).emitted;
 	const door = [1455, 28.3, 47.6, 399];
 	assert.deepEqual(result, { entrance: door, item: door, dungeon: door });
+});
+
+test('Wailing Caverns guides and map pins target the recorded portal floor (#3866)', (t) => {
+	const key = 'wailing-caverns';
+	const map = 1413;
+	const entrance = chooseEntrance({
+		name: 'Wailing Caverns', table: loadEntranceTable()[key],
+		frames: { [map]: { c: 1, left: 2622.917, right: -7510.417, top: 1612.5, bottom: -5143.75 } },
+		recorded: [{ map, x: 46, y: 36.5, n: 9 }],
+	});
+	assert.deepEqual(entrance, { map, x: 46.6, y: 35.7, f: null, z: 87 });
+	const instance = { key, name: 'Wailing Caverns', kind: 'dungeon', map: 43, entrance, bosses: [] };
+	const pack = writeCodexPack({
+		meta: { schema: 1 }, items: {}, npcs: {}, objects: {}, quests: {},
+		instances: { [key]: instance }, zones: {}, factions: {}, spells: {}, frames: {},
+	});
+	t.after(pack.cleanup);
+	const [targets] = runAddon({
+		stubs: ['stub_world.lua'], before: pack.stubLua,
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.lua', 'Maps/Maps.lua', 'Maps/Dungeons.lua'] }],
+		script: `
+local P, key, targets, pin = Polestar, "wailing-caverns", {}
+local record = assert(P.Codex.Instance(key))
+P.Dungeons.Register("meta", {})
+P.Dungeons.Register("dungeon", { [key] = record })
+P.Compat.OpenWorldMap = function(map) return map == 1413 end
+P.Pins = { SetLayer = function(_, pins) pin = pins[1] end }
+P.Nav = {
+	SetTarget = function(map, x, y, _, _, _, z) return { map, x, y, z or false } end,
+	StartTrip = function(point) targets[#targets + 1] = point end,
+}
+assert(P.Dungeons.GuideTo(key))
+P.Maps.BuildDungeonPins({ instances = { record } })[1].onClick("LeftButton")
+assert(P.Dungeons.ShowOnMap(key))
+pin.onClick("LeftButton")
+emit(targets)`,
+	}).emitted;
+	const door = [map, 46.6, 35.7, 87];
+	assert.deepEqual(targets, [door, door, door]);
 });
 
 // #1832: The Drowned City's way in is where players' recordings enter it: Sunken Hollow, due west of Grom'gol.

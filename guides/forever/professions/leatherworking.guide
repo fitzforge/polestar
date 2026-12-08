@@ -81,6 +81,7 @@ step Get 105 Ruined Leather Scraps
 step Craft 35 Light Leather · keep it for the gloves
   tip They take Leatherworking to about 30.
   craft 2881 x35
+  skill Leatherworking 30
 
 section Leatherworking 30-40
 
@@ -98,8 +99,8 @@ step Craft 10 Cured Light Hides · keep them for the pants at 70
 section Leatherworking 40-60
 
 step Get 25 Light Leather
-  tip For 20 Embossed Leather Gloves.
-  collect 2318 x25 gather Skinning 1
+  tip For 20 Embossed Leather Gloves; your 35 count too.
+  collect 2318 x60 gather Skinning 1
   area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 91.9 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
   area Ashenvale "The Shrine of Aessina" lvl 20 count 31 lap 921 yield 31.9 levels 19-19 only Alliance respawn 300 beasts 3823:31 at 34.1,60.9 35.7,58.6 32.8,50.4 30.6,47.6 16.4,45.0 15.2,45.4 18.9,58.7
   area Loch Modan "The Loch" lvl 16 count 19 lap 571 yield 15.7 levels 14-16 only Alliance respawn 300 beasts 1693:14,1189:4,1192:1 at 60.6,43.1 61.2,33.4 60.6,25.5 59.3,23.7 52.6,38.0 52.2,40.1 53.0,41.6 54.0,43.1
@@ -125,7 +126,7 @@ step Get 25 Light Leather
   area Durotar "Sen'jin Village" lvl 5 count 8 lap 414 yield 2.8 levels 5-5 only Horde starter respawn 300 beasts 3125:8 at 54.7,81.1 58.7,71.7 58.8,70.3 57.6,70.2 51.7,73.7
   area Mulgore "Brambleblade Ravine" lvl 4 count 42 lap 988 yield 2.4 levels 3-4 only Horde starter respawn 300 beasts 2966:16,2954:14,2961:12 at 55.8,95.5 57.6,94.7 59.6,91.4 66.1,77.4 63.2,75.4 61.7,74.9 59.0,76.3 56.2,81.3 54.2,92.2
   area Tirisfal Glades "Brill" near lvl 6 count 24 lap 693 yield 8.4 levels 5-5 only Horde respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
-  auction 2318 x25
+  auction 2318 x60
 
 step Learn Embossed Leather Gloves
   learn 3756 npc 1466,1632,3605,3967,4212,5127,5564,11081,11083,11096,11097,251993,252376,223,1385,3007,3008,3069,3365,3549,3703,4588,5811,11084,11098
@@ -302,6 +303,7 @@ step Learn Hillman's Leather Gloves
 step Craft 8 Heavy Leather · keep it for the shoulders at 150
   tip They take Leatherworking to about 130.
   craft 20649 x8
+  skill Leatherworking 130
 
 section Leatherworking 130-143
 
@@ -359,7 +361,7 @@ step Buy 54 Silken Thread
 
 step Get 152 Heavy Leather
   tip For 15 Barbaric Shoulders and 10 Guardian Gloves.
-  collect 4234 x152 gather Skinning 150
+  collect 4234 x160 gather Skinning 150
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 74.3 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
   area Dustwallow Marsh "The Quagmire" lvl 38 count 86 lap 1770 yield 64.0 levels 37-38 only Alliance respawn 300 beasts 4344:52,4343:34 at 38.7,60.8 43.6,59.3 46.4,49.6 44.8,38.6 43.3,35.9 42.0,36.4 33.7,40.2 32.9,42.2 34.9,58.1 36.2,59.6
   area Feralas "Sardor Isle" lvl 40 count 32 lap 757 yield 22.4 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
@@ -377,7 +379,7 @@ step Get 152 Heavy Leather
   area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 4.6 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
   area Thousand Needles "The Great Lift" near lvl 26 count 20 lap 586 yield 3.2 levels 25-26 only Horde respawn 300 beasts 4248:14,4126:6 at 28.6,41.0 36.8,32.2 37.1,30.0 37.1,29.0 35.7,26.0 34.0,24.2 23.5,25.6 24.7,38.1 26.9,40.9
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
-  auction 4234 x152
+  auction 4234 x160
 
 step Train Expert Leatherworking
   level 20

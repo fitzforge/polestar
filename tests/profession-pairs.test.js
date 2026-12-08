@@ -246,3 +246,11 @@ test('Tailoring + Enchanting counts what disenchanting its own crafts gives', { 
 	assert.equal(titles[titles.indexOf('Learn Tailoring') + 1], 'Learn Enchanting');
 	assert.equal(titles[titles.indexOf('Train Journeyman Tailoring') + 1], 'Train Journeyman Enchanting');
 });
+
+// Needs no reference data: the blend's line filter on two drafted steps.
+test('a side draft keeps its steps\' gates (Fishing + Cooking: a recipe known already is not bought again, #4885); a crafting draft\'s fork lines go', () => {
+	const { ownLines, blocks } = require('../tools/lib/professions/pairs');
+	const [buy] = blocks('step Buy Recipe: Brilliant Smallfish\n  when !knows 7751\n  tip The next Cooking recipe.\n  buy 6325 x1 nearest');
+	assert.deepEqual(ownLines(buy, true), ['  when !knows 7751', '  tip The next Cooking recipe.', '  buy 6325 x1 nearest']);
+	assert.deepEqual(ownLines(buy, false), ['  tip The next Cooking recipe.', '  buy 6325 x1 nearest']);
+});

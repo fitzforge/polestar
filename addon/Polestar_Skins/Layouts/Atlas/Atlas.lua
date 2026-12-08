@@ -2557,11 +2557,21 @@ onLeave(function(parts)
 end)
 
 -- Sub-text `sub` without its line `line` (both as shown, colours aside):
--- nil when nothing is left.
+-- nil when nothing is left. A line that starts with it and goes on (the
+-- spots line, then the drop chance: UI.GoalSubline) keeps the rest, its
+-- first letter raised.
 local function dropLine(sub, line)
 	local want, out = plainText(line), {}
+	local sep = "  \194\183  "
 	for l in (sub .. "\n"):gmatch("(.-)\n") do
-		if plainText(l) ~= want then out[#out + 1] = l end
+		local p = plainText(l)
+		if p:sub(1, #want + #sep) == want .. sep then
+			local rest = p:sub(#want + #sep + 1)
+			local first = rest:match("^[%z\1-\127\194-\244][\128-\191]*") or ""
+			out[#out + 1] = Core.upper(first) .. rest:sub(#first + 1)
+		elseif p ~= want then
+			out[#out + 1] = l
+		end
 	end
 	return #out > 0 and table.concat(out, "\n") or nil
 end

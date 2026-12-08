@@ -1,5 +1,5 @@
 {
-	"_about": "Polestar's public quest mechanics: how a quest is done beyond its objectives, in our own words, ids and positions. `forge data build --kb` merges it over the private mechanics layers by their rules, into data/forever/mechanics.json. quests: { \"<quest id>\": { kinds, params, steps, note } }. kinds: [{ kind, confidence }]: kind is one of escort, timed, summon-by-item, use-item-at-place, use-item-on-mob, object-click, vendor-buy, crafted, event-start, group/elite, item-from-other-quest, multi-step-in-one-objective, delayed-offer, other; confidence high, medium (default) or low. A kind gains the source `public`; it drives the route when it is high or another source agrees with it; a kind the server data refutes is not added. params: [{ kind, ... }]: the kind's parameters (for example delayed-offer: after, npc, sec; summon-by-item: item, npc); they join a kind some layer keeps, replacing the row with the same kind and item. steps: [{ n, action, target, item, count, place, fact, confidence }]: step n replaces the step with that n or is added; place is { map, x, y, f } (uiMapID, map percent, f `e` for the Classic frame). note: where each fact comes from (an in-game check, a recording, a player report with its issue number, the game's data). Check an edit with `forge data check-corrections`. See docs/forge/data.md, Changing the data. Hand-checked mechanics fixes, applied over every layer and always driving the route, live in forever-db/corrections/mechanics.json.",
+	"_about": "Polestar's public quest mechanics: how a quest is done beyond its objectives, in our own words, ids and positions. `forge data build --kb` merges it over the private mechanics layers by their rules, into data/forever/mechanics.json. quests: { \"<quest id>\": { kinds, params, steps, note } }. kinds: [{ kind, confidence }]: kind is one of escort, timed, summon-by-item, use-item-at-place, use-item-on-mob, object-click, vendor-buy, crafted, event-start, group/elite, item-from-other-quest, multi-step-in-one-objective, delayed-offer, other; confidence high, medium (default) or low. A kind gains the source `public`; it drives the route when it is high or another source agrees with it; a kind the server data refutes is not added. params: [{ kind, ... }]: the kind's parameters (for example delayed-offer: after, npc, sec, enter (the instance map id whose first visit opens the offer; the Codex carries it as the quest's `enterFirst`); summon-by-item: item, npc); they join a kind some layer keeps, replacing the row with the same kind and item. steps: [{ n, action, target, raises, item, count, place, fact, confidence }]: step n replaces the step with that n or is added; raises is { type, id } with type `npc`, on a step whose target is an NPC: the creature that rises where the target dies (a Darrowshire Spirit from each ghoul and flayer), which the quest database ties to the objective that asks for it, so the target is marked as the one to look for; place is { map, x, y, f } (uiMapID, map percent, f `e` for the Classic frame). note: where each fact comes from (an in-game check, a recording, a player report with its issue number, the game's data). Check an edit with `forge data check-corrections`. See docs/forge/data.md, Changing the data. Hand-checked mechanics fixes, applied over every layer and always driving the route, live in forever-db/corrections/mechanics.json.",
 	"schema": 1,
 	"quests": {
 		"2842": {
@@ -165,6 +165,8 @@
 			"note": "WRIGGLE. (97583): the slime takes the sludge once a dance has caught its attention. Source: the quest's own text (\"If it seems tired, try dancing with it again to catch its attention\"). #4046's sweep of the quests done with an emote."
 		},
 		"5527": {
+			"kinds": [{ "kind": "delayed-offer", "confidence": "high" }],
+			"params": [{ "kind": "delayed-offer", "npc": 11801, "enter": 429 }],
 			"steps": [
 				{
 					"n": 1,
@@ -177,7 +179,7 @@
 					"confidence": "medium"
 				}
 			],
-			"note": "A Reliquary of Purity (5527) is not offered by Rabine Saturna (11801) until the player has entered Dire Maul. Source: two player reports (#3104, #3270), one of them tried it: after zoning into Dire Maul East and asking Rabine about Dire Maul, the quest opened. Players' in-game recordings to 2026-11-20 agree: Rabine refused it to 6 people who could take it (level 56 and up) and offered it to 4; one person's windows at level 57 refused it six times before one offered it."
+			"note": "A Reliquary of Purity (5527) is not offered by Rabine Saturna (11801) until the player has entered Dire Maul (instance 429: the `delayed-offer` param's `enter`, which the Dire Maul pick-up guide reads to go in once before her). Source: two player reports (#3104, #3270), one of them tried it: after zoning into Dire Maul East and asking Rabine about Dire Maul, the quest opened. Players' in-game recordings to 2026-11-20 agree: Rabine refused it to 6 people who could take it (level 56 and up) and offered it to 4; one person's windows at level 57 refused it six times before one offered it. #5278 (2026-12-06): the recordings since count 39 people who could take it refused and 29 offered, the pick-up guide having sent them to her before any Dire Maul visit."
 		},
 		"78270": {
 			"steps": [
@@ -814,9 +816,20 @@
 					"item": 258296,
 					"fact": "The Vial of Earth Song Water is inside Maraudon, the five-player dungeon in Desolace: this quest needs a Maraudon run.",
 					"confidence": "high"
+				},
+				{
+					"n": 2,
+					"action": "use-item",
+					"target": {
+						"type": "npc",
+						"id": 254674
+					},
+					"item": 258296,
+					"fact": "Then use the Vial of Earth Song Water on Woodwyrd: the quest log's \"Woodwyrd extinguished\" ticks on that use, not on a kill.",
+					"confidence": "high"
 				}
 			],
-			"note": "Rot and Regret (93404): its vial (258296) comes only from an object (612179) that no outdoor spawn data places, and the quest's own text says \"Venture to Maraudon and recover a Vial of Earth Song Water\"; players' in-game recordings to 2026-11-20: 46 people looted it. Emil's report (#3243): the Razorfen Downs pick-up chain sent him through it with no word of the dungeon."
+			"note": "Rot and Regret (93404): its vial (258296) comes only from an object (612179) that no outdoor spawn data places, and the quest's own text says \"Venture to Maraudon and recover a Vial of Earth Song Water\"; players' in-game recordings to 2026-11-20: 46 people looted it. Emil's report (#3243): the Razorfen Downs pick-up chain sent him through it with no word of the dungeon. Step 2: the \"Woodwyrd extinguished\" line ticks when the vial is used on Woodwyrd (254674), as the maintainer confirmed from players' recordings on imp's report (#4377), where Maraudon's hand-in guide showed the line with no item to use."
 		},
 		"3801": {
 			"steps": [
@@ -996,9 +1009,17 @@
 					"target": { "type": "item", "id": 14644 },
 					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
+				},
+				{
+					"n": 4,
+					"action": "collect",
+					"item": { "id": 12359 },
+					"count": 2,
+					"fact": "The quest does not give the 2 Thorium Bars: smelt them or buy them before you go.",
+					"confidence": "high"
 				}
 			],
-			"note": "Fire Plume Forged (5801, the Alliance's Scholomance key): the objective, the Unfinished Skeleton Key (14645), is made by using the Skeleton Key Mold (14644) at Fire Plume Ridge's lava lake, and the 2 Thorium Bars are in no objective. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
+			"note": "Fire Plume Forged (5801, the Alliance's Scholomance key): the objective, the Unfinished Skeleton Key (14645), is made by using the Skeleton Key Mold (14644) at Fire Plume Ridge's lava lake, and the 2 Thorium Bars are in no objective. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306). Step 4, the bars with no source to lead to, makes them a goal of Lookup's step (#5218: a player followed the arrow to the lake without them)."
 		},
 		"5802": {
 			"steps": [
@@ -1008,9 +1029,17 @@
 					"target": { "type": "item", "id": 14644 },
 					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
+				},
+				{
+					"n": 4,
+					"action": "collect",
+					"item": { "id": 12359 },
+					"count": 2,
+					"fact": "The quest does not give the 2 Thorium Bars: smelt them or buy them before you go.",
+					"confidence": "high"
 				}
 			],
-			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
+			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306). Step 4, the bars with no source to lead to, makes them a goal of Lookup's step (#5218: a player followed the arrow to the lake without them)."
 		},
 		"5097": {
 			"kinds": [
@@ -1116,12 +1145,12 @@
 		},
 		"5211": {
 			"steps": [
-				{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 8530 }, "fact": "Kill the Cannibal Ghouls around Corin's Crossing: a Darrowshire Spirit rises where one dies.", "confidence": "high" },
-				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 8531 }, "fact": "Gibbering Ghouls around Corin's Crossing leave a Darrowshire Spirit too.", "confidence": "high" },
-				{ "n": 3, "action": "kill", "target": { "type": "npc", "id": 8532 }, "fact": "Diseased Flayers around Corin's Crossing leave a Darrowshire Spirit too.", "confidence": "high" },
+				{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 8530 }, "raises": { "type": "npc", "id": 11064 }, "fact": "Kill the Cannibal Ghouls around Corin's Crossing: a Darrowshire Spirit rises where one dies.", "confidence": "high" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 8531 }, "raises": { "type": "npc", "id": 11064 }, "fact": "Gibbering Ghouls around Corin's Crossing leave a Darrowshire Spirit too.", "confidence": "high" },
+				{ "n": 3, "action": "kill", "target": { "type": "npc", "id": 8532 }, "raises": { "type": "npc", "id": 11064 }, "fact": "Diseased Flayers around Corin's Crossing leave a Darrowshire Spirit too.", "confidence": "high" },
 				{ "n": 4, "action": "talk", "target": { "type": "npc", "id": 11064 }, "fact": "Talk to each Darrowshire Spirit to free it (objective 1).", "confidence": "high" }
 			],
-			"note": "Defenders of Darrowshire (5211): the Darrowshire Spirits (11064) it asks you to free are not in the world; each rises where one of the Scourge around Corin's Crossing dies (Cannibal Ghoul 8530, Gibbering Ghoul 8531, Diseased Flayer 8532). The guide's target button looked for the spirits alone. Source: Zack's report (#3309) and its confirmation; the quest's text."
+			"note": "Defenders of Darrowshire (5211): the Darrowshire Spirits (11064) it asks you to free are not in the world; each rises where one of the Scourge around Corin's Crossing dies (Cannibal Ghoul 8530, Gibbering Ghoul 8531, Diseased Flayer 8532). The guide's target button looked for the spirits alone. Each kill step's `raises` names the spirit, so the quest database ties the three to the objective and nameplate icons and tooltips mark them (#4745: no mark on the ghouls and flayers). Source: Zack's report (#3309) and its confirmation; the quest's text; gidi_'s report (#4745)."
 		},
 		"3568": {
 			"kinds": [
@@ -1276,6 +1305,24 @@
 			],
 			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
 		},
+		"99258": {
+			"kinds": [
+				{ "kind": "summon-by-item", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "summon-by-item", "item": 286648, "npc": 276401, "npcName": "Nascent Pylon Protector" }
+			],
+			"steps": [
+				{
+					"n": 1,
+					"action": "use-item",
+					"item": 286648,
+					"fact": "Throw the Depleted Crystal Heart into an Unstable Mana Rift: the Nascent Pylon Protector that comes out of it is the one to kill. There is nothing to patrol for.",
+					"confidence": "high"
+				}
+			],
+			"note": "Mana Mania (99258): the quest's own text (its objective line in the client's quest tables) is 'Throw the Depleted Crystal Heart into an Unstable Mana Rift', and the quest hands over the Depleted Crystal Heart (286648) as its source item; the one kill objective is the Nascent Pylon Protector (276401), which the heart calls out of the rift. Lookup's quest page said only 'Kill Nascent Pylon Protector', so a player walked the zone's Protector spawns looking for it (#4833, DANZR); the kind and params make the line a use of the heart first, then the kill, as the Shen'dralas guide's own step already does (its recordings comment, #4138)."
+		},
 		"5163": {
 			"kinds": [
 				{ "kind": "use-item-on-mob", "confidence": "high" }
@@ -1284,6 +1331,36 @@
 				{ "kind": "use-item-on-mob", "item": 12928, "npcs": [10978, 7583, 10977] }
 			],
 			"note": "Are We There, Yeti? (5163): its three objectives are kill credits of Legacki (10978), Sprinkle (7583) and Quixxil (10977), each given by releasing Umi's Mechanical Yeti (12928, the quest's source item; its use is spell 17166, Release Umi's Yeti, in the client's item tables) beside them. Source: players' in-game recordings to 2026-11-27, as in the guide-fixes records for Legacki and Quixxil: every tick of each line came within 3 s of a cast of 17166; the maintainer confirmed on #4408 that Legacki is scared, not killed. Lookup's quest page said \"Kill Legacki\"; the kind and params make each line a use of the yeti."
+		},
+		"4903": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 9077 },
+					"fact": "Warlord Goretooth hands you his orders, Warlord Goretooth's Command, instead of the quest itself: open them from your bags to start Warlord's Command.",
+					"confidence": "high"
+				}
+			],
+			"note": "Warlord's Command (4903) starts from the item Warlord Goretooth's Command (12563), which Warlord Goretooth (9077) in Kargath gives: the quest data lists both the item and him as its start, and a player found in game (#5342) that he gives the item and the quest starts from it. Lookup's steps said only to accept it from him."
+		},
+		"96674": {
+			"steps": [
+				{ "n": 1, "action": "other", "target": { "type": "npc", "id": 265962 }, "count": 6, "fact": "The Escaped Sheep are not killed: gather them in the fields west of Mirt and bring each one back to him. Each counts when it reaches him.", "place": { "map": 2482, "x": 15.8, "y": 52.7, "f": "l" }, "confidence": "high" }
+			],
+			"note": "Ewe Wandered Off (96674, Mount Hyjal): its line \"Escaped Sheep\" x6 ticks when a sheep is brought back to Mirt (248419), not on a kill. Source: players' in-game recordings to 2026-12-06: 74 ticks by 18 people, every one beside Mirt (Mount Hyjal 15.8,52.7), and no recorded kill of an Escaped Sheep (265962); the player report #5209. The quest data listed it as a kill, so Lookup and While you're here said \"Kill Escaped Sheep\"."
+		},
+		"2201": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "item": 7667, "fact": "Find the Gems is handed in at Talvash's Scrying Bowl, which Talvash's Phial of Scrying calls up beside you: use the phial wherever you are, then hand the quest in at the bowl. No need to go back to Ironforge.", "confidence": "high" }
+			],
+			"note": "Find the Gems (2201) ends at Talvash's Scrying Bowl (object 112877), which the phial (7667) summons (spell 9489). Source: players' in-game recordings to 2026-12-06: hand-ins at the bowl at eight different places by eight people (Ironforge in five spots, the Badlands twice, Un'Goro Crater), six of them a few seconds after a cast of 9489; the player report #5239. The data placed the bowl only in Ironforge, so the hand-in guide sent players there."
+		},
+		"4144": {
+			"steps": [
+				{ "n": 1, "action": "collect", "target": { "type": "object", "id": 164958 }, "item": 11315, "count": 3, "fact": "Bloodpetal Sprouts is Muigin's follow-up to Haze of Evil: pick three Bloodpetal Sprouts from the small sprout plants on the ground around Un'Goro Crater, then bring them to Muigin at Marshal's Refuge. He takes them in one talk, so the quest never shows in your log.", "confidence": "high" }
+			],
+			"note": "Bloodpetal Sprouts (4144) is a hand-in at one talk with Muigin (9119), never in the log (quests.json `direct`). Source: players' in-game recordings to 2026-12-06: 32 people handed it in, none accepted it first; the sprouts come from the Bloodpetal Sprout object (164958) in the data. The hand-in guide's collect step said nothing about what the sprouts are for (#5408)."
 		}
 	}
 }

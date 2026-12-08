@@ -160,10 +160,10 @@ local empty = GF.parts.empty
 local pn = Polestar.UI.GuideFrame.PlayNext
 local card, other = pn.card(), pn.other()
 local snap = { shown = empty:IsShown(), text = empty.Text:GetText(), go = empty.Primary:IsShown() and empty.Primary.Label:GetText(),
-	card = card:IsShown(), title = card.Title:GetText(), why = card.Why:GetText(), steps = card.Steps:GetText(),
-	start = card.Start.Label:GetText(), default = card.Start.psDefault, other = other:IsShown(), otherText = other.Label:GetText(),
+	card = card:IsShown(), title = card.Title:GetText(), why = card.Why:GetText(), facts = card.Facts:GetText(),
+	start = card.Primary.Label:GetText(), default = card.Primary.psDefault, other = other:IsShown(), otherText = other.Label:GetText(),
 	height = card:GetHeight(), secondary = empty.Secondary:IsShown() }
-card.Start.psAction()
+card.Primary:Click()
 snap.now = E.GetGuide().id
 emit(snap)`,
 	}).emitted;

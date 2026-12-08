@@ -2462,6 +2462,14 @@ end`,
 		],
 	},
 	{
+		file: 'options-sounds.svg',
+		title: 'Options: Setup > General: the language, then Sounds: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
+		panels: [
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("language")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("language")' },
+		],
+	},
+	{
 		file: 'recorder-window.svg',
 		title: 'The Recorder window (/psrec ui) in Polestar\'s look: a trail running on the next spot of the tour, one spot done, this session\'s trails',
 		panels: [
@@ -3008,12 +3016,13 @@ local r = b.Chains[1]; r:GetScript("OnEnter")(r)`) },
 	},
 	{
 		file: 'target-list.svg',
-		title: "The target list (with the target button on, beside it): a row per name with what it drops for the step and the goal's count; a tiger close by turns its row green; a step with no mob lists its NPCs; folded to one row by a click on the Polestar mark; with the buttons in a row, the list under the target button",
+		title: "The target list (with the target button on, beside it): a row per name with what it drops for the step and the goal's count; a tiger close by turns its row green; a step with no mob lists its NPCs; the arrow on the step's quest giver while the step has mobs: her row first, the mobs after (#5511); folded to one row by a click on the Polestar mark; with the buttons in a row, the list under the target button",
 		backdrop: 'terrain',
 		panels: [
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(KOBOLD_COUNTS, { list: true }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: TIGER_CLOSE }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(GIVERS, { list: true }) },
+			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene('{ { t = "accept", quest = 953, npc = 3639, npcName = "Sentinel Tysha Moonblade" }, { t = "kill", target = "Rabid Thistle Bear", progress = { cur = 3, max = 20, kind = "count" } }, { t = "kill", target = "Cursed Highborne", progress = { cur = 0, max = 7, kind = "count" } } }', { list: true, extra: 'Polestar.Engine = Polestar.Engine or {}; Polestar.Engine.GetWaypoint = function() return { stepIndex = 1, goalIndex = 1 } end' }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: 'PolestarTargetAnchor:Click("LeftButton")' }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: `Polestar.Set("buttons.layout", "row"); ${TIGER_CLOSE}` }) },
 		],
