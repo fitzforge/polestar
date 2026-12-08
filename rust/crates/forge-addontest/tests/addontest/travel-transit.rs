@@ -1042,5 +1042,5 @@ fn review_p3_10_the_arrow_dial_shows_the_leg_s_own_glyph_for_a_teleport() {
 		local A = Polestar.Nav.arrow
 		emit({ A.GetMode(), (A.legIcon:GetTexture() or ""):match("[^\\]+$") })"#
 		.replace("@TELEPORT@", TELEPORT));
-	assert_eq!(out, json!(["instruction", "icon-use"]));
+	assert_eq!(out, json!(["instruction", "travel-teleport"]));
 }

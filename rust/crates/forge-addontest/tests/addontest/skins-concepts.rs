@@ -354,8 +354,9 @@ end)
 	assert_eq!(plain[0], plain[1], "Plain has one colour (no lights)");
 	let (forge, plain) = (&out["kept"]["forge"], &out["kept"]["plain"]);
 	assert_eq!((forge["ground"].as_i64(), forge["rim"].as_i64()), (Some(9), Some(8)), "the rounded window: a nine-slice ground and its eight-piece rim: {forge}");
-	assert_eq!((forge["glow:near"].as_i64(), forge["glow:far"].as_i64()), (Some(1), Some(1)), "Forge's two lights");
-	assert_eq!((plain["glow:near"].as_i64(), plain["glow:far"].as_i64()), (Some(0), Some(0)), "Plain has no lights");
+	// Each light is cut in three by the rounded corner: the corner's square, the row beside it and the rest (#5224).
+	assert_eq!((forge["light:near"].as_i64(), forge["light:far"].as_i64()), (Some(3), Some(3)), "Forge's two lights: {forge}");
+	assert_eq!((plain["light:near"].as_i64(), plain["light:far"].as_i64()), (Some(0), Some(0)), "Plain has no lights: {plain}");
 }
 
 // Lanterns paints a window at the window opacity, as the house does, and any other panel (a card, a popup that is

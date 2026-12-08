@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-const FILES = { name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'Theme/Theme.xml', 'QoL/QoL.xml'] };
+const FILES = { name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'Core/Hooks.lua', 'Theme/Theme.xml', 'QoL/QoL.xml'] };
 
 const SCRIPT = `
 	local QoL, q = Polestar.QoL, stub.qol
@@ -49,6 +49,22 @@ test('tooltip block: active guide with step, upcoming guides, unknown item, merc
 	assert.deepEqual(text(out[4]), ['12-13 Duskwood: step 5 (Buy the following items for\u2026)'], 'a long step title is cut at a word within 32 characters');
 	assert.equal(out[5].header[0], "Don't sell, used in guides:");
 	assert.notDeepEqual(out[5].header.slice(1), out[1].header.slice(1), 'the warning colour differs from the accent');
+});
+
+test('item tooltip wraps a long guide title and step (#5276)', () => {
+	const [line] = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], login: true, script: `
+		local guide = { title = "Western Plaguelands, Burning Steppes, Blasted Lands & Azshara", minLevel = 50, maxLevel = 51,
+			steps = { { title = "Ruins of Thaurissan: kill these as you meet them" } } }
+		stub.qol.engine.itemGuides = { [12284] = { { guide = guide, step = 1 } } }
+		function GameTooltip:AddLine(text, r, g, b, wrap)
+			if text:find("Western Plaguelands", 1, true) then emit({ text, wrap == true }) end
+		end
+		Polestar.Hooks.OnItemTooltip(GameTooltip, { id = 12284 })
+	` }).emitted;
+	assert.deepEqual(line, [
+		'  50-51 Western Plaguelands, Burning Steppes, Blasted Lands & Azshara: step 1 (Ruins of Thaurissan: kill these…)',
+		true,
+	]);
 });
 
 test('QoL.Kept stays the active guide only: an item of a later guide is listed, not kept', () => {

@@ -1672,6 +1672,32 @@ fn target_list_a_name_two_goals_share_takes_the_id_of_the_arrow_s_goal_and_follo
 	assert_eq!(out[1], json!([1, 11]), "the arrow on the other goal: its id");
 }
 
+// #5511 (Corey, Darkshore): the arrow on Sentinel Tysha Moonblade's accept, 2 yd away, and the rows only the mobs of
+// the step's later goals: a step with a mob named none of its NPCs. The arrow's own NPC goal now takes the first row,
+// the mobs after it; the arrow on a mob leaves the NPC out as before.
+#[test]
+fn target_list_the_arrow_on_the_step_s_npc_names_that_npc_first_beside_the_step_s_mobs() {
+	let out = run(r#"
+		local aim = 1
+		q.Engine.GetWaypoint = function() return { stepIndex = q.engine.step, goalIndex = aim } end
+		q.step({
+			{ t = "accept", quest = 953, npc = 3639, npcName = "Sentinel Tysha Moonblade" },
+			{ t = "kill", target = "Rabid Thistle Bear", npc = 2164, quest = 2138, oi = 1 },
+		})
+		local names = {}
+		for _, r in ipairs(rows()) do names[#names + 1] = { r[1], r[4] } end
+		emit(names)
+		aim = 2
+		Polestar.QoL.Buttons.Refresh()
+		stub.runTimers()
+		names = {}
+		for _, r in ipairs(rows()) do names[#names + 1] = { r[1], r[4] } end
+		emit(names)
+	"#);
+	assert_eq!(out[0], json!([["Sentinel Tysha Moonblade", 3639], ["Rabid Thistle Bear", 2164]]), "the arrow's NPC first, then the step's mob");
+	assert_eq!(out[1], json!([["Rabid Thistle Bear", 2164]]), "the arrow on the mob: the mob alone, as before");
+}
+
 // 0.4.0's buttons page (#1704 review): in a row (buttons.layout) the rows hang under the target button, reaching away
 // from the quest item button, the Polestar mark in the target button's slot on their side; the rare button moves
 // along the row past them, and the set's clamp covers the rows and the moved rare button.

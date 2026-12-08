@@ -1123,7 +1123,7 @@ fn empty_states_no_guides_no_guide_open_with_suggestion_guide_complete() {
 		GF.parts.empty.Primary:Click()
 		uistub.complete()
 		local s = state()
-		GF.PlayNext.card().Start:Click()
+		GF.PlayNext.card().Primary:Click()
 		s.calls = uistub.calls
 		emit(s)"#);
 	let (no_guides, no_guide, complete) = (&out[0], &out[1], &out[2]);
@@ -1162,7 +1162,7 @@ fn arriving_in_the_next_guide_s_zone_turns_the_complete_page_into_that_guide_s_s
 		local function state()
 			local e, pn = GF.parts.empty, GF.PlayNext.card()
 			return { title = e.Title:GetText(), text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")),
-				glyph = e.Glyph:GetTexture():match("([%w-]+)$"), playNext = pn:IsShown() and pn.Start:IsShown() and pn.Title:GetText() or false,
+				glyph = e.Glyph:GetTexture():match("([%w-]+)$"), playNext = pn:IsShown() and pn.Primary:IsShown() and pn.Title:GetText() or false,
 				renders = renders }
 		end
 		local function go(z) zone = z; stub.fire("ZONE_CHANGED_NEW_AREA"); return state() end
@@ -1170,7 +1170,7 @@ fn arriving_in_the_next_guide_s_zone_turns_the_complete_page_into_that_guide_s_s
 		uistub.complete()
 		renders = 0
 		local r = { done = state(), elsewhere = go(1426), arrived = go(1436), within = go(1436) }
-		GF.PlayNext.card().Start:Click()
+		GF.PlayNext.card().Primary:Click()
 		r.start = lastCall("StartNext") or false
 		r.left = go(1429)
 		emit(r)"#)
@@ -1686,7 +1686,7 @@ fn the_nearby_menu_opens_the_vendor_page_a_pick_goes_to_the_nearest_seller_of_it
 	assert_eq!(out["page"], json!(["Back", "Nearest", "Food & drink", "Arrows"]));
 	assert_eq!(out["go"], json!(["NearbyGo", "arrows"]));
 	assert_eq!(out["nearest"], json!(["NearbyGo", "vendor"]));
-	assert_eq!(out["back"], "Vendor  \u{203a}");
+	assert_eq!(out["back"], "Go to\u{2026}");
 }
 
 #[test]
@@ -1719,7 +1719,7 @@ fn the_nearby_menu_opens_a_page_of_weapons_known_ones_and_those_not_yet_at_this_
 	assert_eq!(out["page"], json!([["Back", false], ["Swords", false], ["Daggers (known)", true], ["Polearms (from level 20)", true]]));
 	assert_eq!(out["stillOpen"], true, "a weapon already known does nothing");
 	assert_eq!(out["go"], json!(["NearbyGo", "weapon", 43]));
-	assert_eq!(out["back"], "Vendor  \u{203a}", "Back shows the services again");
+	assert_eq!(out["back"], "Go to\u{2026}", "Back shows the services again");
 }
 
 #[test]
@@ -1959,7 +1959,7 @@ fn the_header_carries_nearby_services_between_skip_and_the_bug_its_menu_points_t
 	.remove(0);
 	assert_eq!(out["noGuide"], json!({ "shown": true, "rel": true }), "without a guide it sits by Lookup");
 	assert_eq!(out["order"], json!({ "skip": true, "nearby": true, "report": true }), "Skip, Nearby, the bug, Lookup, the menu");
-	assert_eq!(out["items"], json!(["Vendor  \u{203a}", "Innkeeper", "Mining trainer", "Weapon master  \u{203a}", "Bank"]));
+	assert_eq!(out["items"], json!(["Go to\u{2026}", "Vendor  \u{203a}", "Innkeeper", "Mining trainer", "Weapon master  \u{203a}", "Bank"]));
 	assert_eq!(out["mining"], json!(["NearbyGo", "trainer", 186]));
 	assert_eq!(out["inn"], json!(["NearbyGo", "innkeeper"]));
 	assert_eq!(out["enabledInCombat"], 0, "in combat every entry is off");
@@ -1990,8 +1990,8 @@ fn the_header_menu_picker_new_tab_compact_transparent_lock_destructive_items_ask
 	.remove(0);
 	assert_eq!(
 		out["items"],
-		json!(["Choose guide", "Open in new tab", "All steps", "Quick settings", "Settings", "Reset guide progress"]),
-		"Skip, the bug and Lookup are in the header, so not in the menu; All steps, its header button not showing here, is; nothing to hand in, nothing to clean and the default size leave out their rows"
+		json!(["Choose guide", "Open in new tab", "Go to\u{2026}", "All steps", "Quick settings", "Settings", "Reset guide progress"]),
+		"Skip, the bug and Lookup are in the header, so not in the menu; Go to\u{2026} and All steps, its header button not showing here, are; nothing to hand in, nothing to clean and the default size leave out their rows"
 	);
 	assert_eq!(out["bar"], json!(["Compact mode", "Transparent", "Lock window", "Pause"]), "the window's toggles are the bar on top");
 	assert_eq!(out["locked"], true);
@@ -2026,7 +2026,10 @@ fn the_menu_offers_the_quest_log_cleanup_with_its_count_and_leaves_it_out_when_t
 		Polestar.RoutePlan.Unneeded = function() return nil end
 		emit({ two = two, before = before, opened = opened, none = none, unsettled = items() })"#)
 	.remove(0);
-	assert_eq!(out["two"][3], "Clean up quest log (2)", "the quest log's group, after the guide's (All steps among them, its header button not showing here); nothing to hand in, so no hand-in row");
+	assert_eq!(
+		out["two"][4], "Clean up quest log (2)",
+		"the quest log's group, after the guide's (Go to\u{2026} and All steps among them, its header button not showing here); nothing to hand in, so no hand-in row"
+	);
 	assert_eq!(out["before"], false);
 	assert_eq!(out["opened"], true, "the entry opens the cleanup window");
 	for key in ["none", "unsettled"] {
@@ -3739,7 +3742,7 @@ fn guide_complete_up_next_names_where_the_hand_off_goes_now_and_asks_for_a_guide
 	let out = run(r#"
 		local function state()
 			local e, pn = GF.parts.empty, GF.PlayNext
-			return { text = e.Text:GetText(), primary = e.Primary:IsShown() and e.Primary.Label:GetText() or false,
+			return { text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), primary = e.Primary:IsShown() and e.Primary.Label:GetText() or false,
 				playNext = pn.card():IsShown() and pn.card().Title:GetText() or false, other = pn.other():IsShown() }
 		end
 		GF.parts.empty.Primary:Click()
@@ -3752,7 +3755,7 @@ fn guide_complete_up_next_names_where_the_hand_off_goes_now_and_asks_for_a_guide
 	let (next, none) = (&out[0], &out[1]);
 	assert!(is_match(text(&next["playNext"]), r"^Darkshore"), "Play next names where the hand-off goes: {next}");
 	assert_eq!(next["primary"], false);
-	assert_eq!(*none, json!({ "text": "Nice work. Pick your next guide to keep going.", "primary": false, "playNext": false, "other": true }));
+	assert_eq!(*none, json!({ "text": "Elwynn Forest (1–13) is done.\nNice work. Pick your next guide to keep going.", "primary": false, "playNext": false, "other": true }));
 }
 
 #[test]
