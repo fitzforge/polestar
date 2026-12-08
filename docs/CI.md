@@ -228,9 +228,11 @@ switch and #5552's Sounds section, with a small margin: the settings' peak
 went from 6,059 to 6,185 KiB (#5104 +96, #5552 +11; the runner read 6,157
 with #5104 and #5499) and the session's two rounds from 78,000 to 79,800
 (the runner read 79,140 with #5104 and #5499; 79,657 with #5552 too, on a
-local run that reads the runner's figure to the KiB). Any of them landing in
-any order stays within both; more than that together is a question for a
-review, not another raise.
+local run that reads the runner's figure to the KiB). Then, Fitz's OK, 8
+Dec, the peak from 6,185 to 6,210 KiB: Sounds + Group Finder pages measured
+6,198 on next 56425bb1ea; trim issue filed (#5689: 41 KiB of it is
+Sounds.lua itself, most of the peak the addon's bytecode). More than that is
+a question for a review, not another raise.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,
