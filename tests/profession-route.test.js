@@ -316,6 +316,46 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 	}
 });
 
+// A part kept from an earlier section (Cured Light Hides from 30-40 for the Embossed Leather Pants at 70) is made
+// again before the craft that uses it, for a player whose bags no longer hold enough of it: sold, used, its steps
+// skipped, or the guide loaded past that section. Those steps hold only while the bags are short (#4930).
+test('a part kept from an earlier section is made again first when the bags are short of it (#4930)', { skip }, () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const d = loadData();
+	let seen = 0;
+	for (const P of ['Leatherworking', 'Blacksmithing', 'Engineering', 'Tailoring', 'Alchemy']) {
+		const prof = Object.values(d.professions).find((p) => p && p.name === P);
+		const route = loadRoute(P);
+		const recipes = new Map(prof.recipes.map((r) => [r.spell, r]));
+		const makerOf = (item) => prof.recipes.find((r) => r.item === item);
+		const text = routeGuide(P, d).text;
+		const heads = text.split('\n').flatMap((l, i) => (/^section /.test(l) ? [i + 1] : []));
+		const secOf = (line) => heads.filter((h) => h < line).length;
+		const steps = stepsOf(text);
+		const madeIn = new Map(); // part -> section of its unconditional craft
+		for (const s of steps) {
+			const sec = secOf(s.line);
+			const since = steps.filter((x) => x.line < s.line && secOf(x.line) === sec);
+			for (const g of s.goals) {
+				if (g.verb !== 'craft') continue;
+				const r = recipes.get(Number(g.rest.split(' ')[0]));
+				if (!r) continue;
+				if (!s.when.some((w) => /^!has /.test(w))) {
+					for (const rg of r.reagents) {
+						const m = makerOf(rg.item);
+						if (!m || route.materials[rg.item] || !madeIn.has(rg.item) || madeIn.get(rg.item) === sec) continue;
+						const again = since.find((x) => x.goals.some((y) => y.verb === 'craft' && Number(y.rest.split(' ')[0]) === m.spell) && x.when.some((w) => w.startsWith(`!has ${rg.item} x`)));
+						assert.ok(again, `${P}:${s.line} ${s.title}: uses ${rg.item} made in an earlier section, with no step before it making them again when the bags are short`);
+						seen++;
+					}
+					if (r.item) madeIn.set(r.item, sec);
+				}
+			}
+		}
+	}
+	assert.ok(seen > 0, 'the routes keep parts across sections');
+});
+
 test('a trainer visit learns every recipe of the rank the skill already allows: no second trip', { skip }, () => {
 	const d = loadData();
 	for (const name of ROUTED.filter(exists)) {
