@@ -38,7 +38,7 @@ use forge_addontest::codex::{fixture, write_codex_pack, CodexOpts, CodexPack};
 use forge_addontest::questdb::{build_db, fixture_dir as questdb_fixture, QuestDb};
 use forge_addontest::run::{lua_string, lua_value};
 use forge_addontest::{emitted, Addon, RunAddon};
-use serde_json::Value;
+use serde_json::{json, Value};
 
 struct Group {
 	name: &'static str,
@@ -100,6 +100,7 @@ const GROUPS: &[Group] = &[
 	Group { name: "pins_world", src: include_str!("effects/pins-world.lua") },
 	Group { name: "pins_spawns", src: include_str!("effects/pins-spawns.lua") },
 	Group { name: "pause", src: include_str!("effects/pause.lua") },
+	Group { name: "general", src: include_str!("effects/general.lua") },
 	Group { name: "groupfinder", src: include_str!("effects/groupfinder.lua") },
 ];
 
@@ -879,6 +880,123 @@ fn pins_spawns() {
 #[test]
 fn pause() {
 	check("pause");
+}
+
+#[test]
+fn general() {
+	check("general");
+}
+
+// Every sound Polestar plays has its switch on Setup > General > Sounds (Polestar_Options/UI/Sounds.lua), in this
+// order, after "Polestar sounds" (ui.sounds), the section's first row. The flight arcade's games keep the sound
+// switch in each game.
+const SOUNDS: &[&str] = &[
+	"nav.arrivalSound",
+	"behavior.whileHereSound",
+	"rares.sound",
+	"nav.alertSound",
+	"ui.classCardSound",
+	"ui.guideEndSound",
+	"qol.questTimerSound",
+	"qol.breathWarningSound",
+	"free.sound",
+	"ui.gameMenuSound",
+];
+
+// Each sound's own check (__SOUNDS' ids among the group's), the moment it plays, read as the client's PlaySound and
+// PlaySoundFile calls it makes: with Polestar sounds on, then off. -> emit({ [id] = { on, off } })
+const SOUND_RUNNER: &str = r#"
+local G = __GROUP
+local played = 0
+for _, name in ipairs({ "PlaySound", "PlaySoundFile" }) do
+	local real = _G[name]
+	_G[name] = function(...) played = played + 1; return real(...) end
+end
+local function wait() stub.advance(G.settle or 0.1) end
+if G.setup then G.setup() end
+wait()
+local out = {}
+for _, id in ipairs(__SOUNDS) do
+	local e = G.probes[id]
+	if e then
+		if type(e) == "function" then e = { probe = e } end
+		local was = {}
+		for k, v in pairs(e.with or {}) do was[k] = Polestar.Get(k); Polestar.Set(k, v) end
+		if e.prepare then e.prepare() end
+		wait()
+		local function plays()
+			local n = played
+			e.probe()
+			wait()
+			return played - n
+		end
+		local on = plays()
+		Polestar.Set("ui.sounds", false)
+		wait()
+		out[id] = { on, plays() }
+		Polestar.Set("ui.sounds", nil)
+		if e.cleanup then e.cleanup() end
+		for k, v in pairs(was) do Polestar.Set(k, v) end
+		if G.cleanup then G.cleanup() end
+		wait()
+	end
+end
+emit(out)
+"#;
+
+// Polestar sounds off, no Polestar code asks the client for a sound: each sound's moment (its effect check) plays one
+// with it on and none with it off, and the Sounds section lists every sound's switch.
+#[test]
+fn polestar_sounds_off_silences_every_sound() {
+	let rows = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::name("Polestar")],
+		login: true,
+		script: r#"
+			stub.advance(1)
+			assert(Polestar.UI.LoadOptions())
+			local out = {}
+			for _, spec in ipairs(Polestar.Widgets.OptionsRegistry) do
+				if spec.page == "General" and spec.section == "Sounds" then
+					for _, c in ipairs(spec.controls) do if not rawget(c, "ref") then out[#out + 1] = c.key end end
+				end
+			end
+			emit(out)"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let mut heard: std::collections::BTreeMap<String, Value> = std::collections::BTreeMap::new();
+	for g in GROUPS.iter().filter(|g| SOUNDS.iter().any(|k| g.src.contains(&format!("[\"{k}\"]")))) {
+		let r = ready(g);
+		let out = emitted(&RunAddon {
+			stubs: r.e.stubs,
+			before: r.before,
+			addons: r.e.addons,
+			login: r.e.login,
+			script: format!("{}__SOUNDS = {}\n__GROUP = (function() {} end)()\n{SOUND_RUNNER}", r.e.prelude, lua_value(&json!(SOUNDS)), g.src),
+			..Default::default()
+		})
+		.remove(0);
+		for (id, v) in out.as_object().cloned().unwrap_or_default() {
+			heard.insert(id, v);
+		}
+	}
+	let mut wrong: Vec<String> = SOUNDS
+		.iter()
+		.filter_map(|k| match heard.get(*k) {
+			None => Some(format!("{k}: no effect check plays it")),
+			Some(v) if v[0].as_u64().unwrap_or(0) == 0 => Some(format!("{k}: its check plays nothing with Polestar sounds on")),
+			Some(v) if v[1].as_u64() != Some(0) => Some(format!("{k}: {} sound(s) with Polestar sounds off", v[1])),
+			_ => None,
+		})
+		.collect();
+	let mut want = vec!["ui.sounds"];
+	want.extend_from_slice(SOUNDS);
+	if rows != json!(want) {
+		wrong.push(format!("Setup > General > Sounds holds {rows}, not Polestar sounds then every sound's switch {want:?}"));
+	}
+	assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 #[test]
