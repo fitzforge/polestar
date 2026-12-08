@@ -30,9 +30,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- its undo; why the guide just moved past a quest (while that step's guide
 	-- and next step are on screen); the step on screen when it is not the live
 	-- one (skipped: unskip it; looked at with ‹ ›: back to the live step); at a
-	-- chosen dungeon's run, until inside, "No group? Skip it"; then the end of a leveling
-	-- guide reached with steps still open (Start the next guide, GF.EndOffer),
-	-- then the out-levelled offer
+	-- chosen dungeon's run, until inside, "No group? Skip it"; then the
+	-- out-levelled offer
 	-- (while its guide is active), then the training reminder, the riding one,
 	-- then a Class guide that just opened (QoL/ClassQuests.lua), then a flight
 	-- map to open once where Polestar doesn't know the flight paths yet (#1795),
@@ -124,27 +123,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		return c
 	end
 
-	-- The end of the active leveling guide reached while steps are still open
-	-- (Engine.GuideEnded; the guide-end window's "Back to step N", UI/GuideEnd.lua):
-	-- what to start from here, { guideId, label = "The Barrens (12–16)" } or
-	-- { guideId, choose = true } for a route choice; nil with nothing to start,
-	-- on a finished guide (its complete page offers the next one) or once
-	-- dismissed (notices.endSeen, for the session).
-	function GF.EndOffer(E, g)
-		if not (g and E and E.GuideEnded and E.GetLiveStep and E.GetLiveStep() ~= nil) then return nil end
-		if notices.endSeen == g.id or not E.GuideEnded(g.id) then return nil end
-		local G = ns.Guides
-		local nextId = E.NextGuide and E.NextGuide(g.id)
-		local nextGuide = nextId and G and G.Get and G.Get(nextId)
-		if nextGuide then
-			local lv = UI.GuideLevels(nextGuide)
-			return { guideId = g.id, label = (nextGuide.title or nextId) .. (lv and (" (" .. lv .. ")") or "") }
-		end
-		local choice = E.GetRouteChoice and E.GetRouteChoice(g.id)
-		if choice and #choice.options >= 2 then return { guideId = g.id, choose = true } end
-		return nil
-	end
-
 	-- The notice the banner shows now, if any. A copy shows none: what they
 	-- say comes from the session (a trip, a tab closed, the bags, an update),
 	-- not from its content.
@@ -203,8 +181,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			lo.key = g.id .. ":" .. view.index
 			return "log", lo
 		end
-		local en = GF.EndOffer(E, g)
-		if en then return "ended", en end
 		local o = notices.outlevel
 		if o and g ~= nil and g.id == o.guideId and ns.Get("ui.outlevelNotice") then return "outlevel", o end
 		if notices.train then return "train", notices.train end
@@ -644,12 +620,6 @@ ns.UI.GuideFrame.Part(function(GF)
 				or string.format(L["On the way to %s (%s)."], n.name or "", n.label or ""))
 			placeLink(banner.Jump, L["Back to the guide"], 0, -4)
 			banner.Close:Hide()
-		elseif kind == "ended" then
-			-- The end reached with steps still open: the next guide, when the player wants it.
-			banner.Icon:SetTexture(Theme.Media("check"))
-			banner.Text:SetText(L["You've reached the end of this guide."])
-			placeLink(banner.Jump, n.choose and L["Choose where to go next"] or string.format(L["Start %s"], n.label), 0, -4)
-			banner.Close:Show()
 		elseif kind == "outlevel" then
 			banner.Icon:SetTexture(Theme.Media("icon-level"))
 			-- Finished quests the route hands in before the guide the jump goes to
@@ -876,12 +846,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			elseif E and E.Goto and n.live then
 				E.Goto(n.live)
 			end
-		elseif kind == "ended" then
-			if n.choose then
-				UI.ShowRouteChoice(n.guideId)
-			elseif E and E.StartNext then
-				E.StartNext(n.guideId)
-			end
 		elseif kind == "outlevel" then
 			-- Finished quests the jump would leave behind: the first click asks.
 			if n.left and not n.asked then
@@ -998,8 +962,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Wear.Dismiss()
 		elseif kind == "update" then
 			UI.UpdateCard.DismissBanner()
-		elseif kind == "ended" then
-			notices.endSeen = n.guideId
 		elseif kind then
 			notices[kind] = nil
 		end
