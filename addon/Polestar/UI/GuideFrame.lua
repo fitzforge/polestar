@@ -307,12 +307,19 @@ GF.Part(function(GF)
 	end
 	local function compact() return ns.Get("ui.compact") and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
+	-- True when the guide window floats over the world with no solid ground
+	-- (the transparent style, or a frameless kit such as WoW Forever).
+	function GF.OnWorld()
+		if transparent() then return true end
+		local kit = Theme.Kit and Theme.Kit()
+		return kit ~= nil and kit.frameless == true
+	end
 
-	-- A string that follows the window's style (outlined when transparent).
+	-- A string that follows the window's style (outlined when on the world).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and GF.OnWorld() then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)
@@ -2062,7 +2069,11 @@ GF.Part(function(GF)
 		person.psWhereTip = hint
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
-		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
+		-- Remember the step kind so skin switches can recolour person.Name;
+		-- kits with goldHeader draw the focus title in gold like the Quest Tracker.
+		person.psKind = kind
+		local kit = Theme.Kit and Theme.Kit()
+		W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (kind == "here" and "text" or (kind == "object" and "object" or "npc")))
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
@@ -4212,8 +4223,19 @@ GF.Part(function(GF)
 		person.Hover:SetTexture(Theme.Media("white"))
 		person.Hover:SetAllPoints(person)
 		W.Painter(person.Hover, function(t)
-			local r, g, b, a = Theme.Wash("hover")
-			t:SetVertexColor(r, g, b, a * 0.7)
+			local kit = Theme.Kit and Theme.Kit()
+			t:ClearAllPoints()
+			if kit and kit.headerSub then
+				-- Keep Forever's focus hover wash inside the indented Tier 2
+				-- subheader and strictly above its bottom bronze bar (+8).
+				t:SetPoint("TOPLEFT", person, "TOPLEFT", 6, -2)
+				t:SetPoint("BOTTOMRIGHT", person, "BOTTOMRIGHT", -4, 8)
+				t:SetVertexColor(1, 1, 1, 0.08)
+			else
+				t:SetAllPoints(person)
+				local r, g, b, a = Theme.Wash("hover")
+				t:SetVertexColor(r, g, b, a * 0.7)
+			end
 		end)
 		person.Hover:Hide()
 		-- The arrow on this person: the accent selection bar (GF.PaintMark).

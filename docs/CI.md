@@ -81,7 +81,16 @@ unit tests and the scenes in `1/3` as well, a few seconds here since the
 scenes skip without a release build) from one build (`Addon tests
 build`); `Format, lints, tests` waits for every job its lane runs and fails
 when one did not pass. Pushes to `main` and `next` run everything on
-`FORGE_PATHS` and save the caches the pull requests after them read.
+`FORGE_PATHS` and save the caches the pull requests after them read, with
+one exception: a push to `next` whose tree is exactly the tree a batch
+pre-test's `forge.yml` run passed on its `train/` branch takes a fifth
+lane, **pretested** (`tools/ci-lane.js --pretested`). The jobs on the
+maintainers' runner (the Rust suites, the minimum Rust version, wasm32, the
+addon test shards) ran on those same files already and are skipped;
+`Addon tests build` still runs to save its cache, and `Format, lints,
+tests` notes `Forge: same tree as train/<branch> (run N), passed`. Any
+other tree on `next` (a batch that stopped part way, any other merge) runs
+everything.
 
 | Change | `Tests` | `forge.yml` | Other |
 |---|---|---|---|
