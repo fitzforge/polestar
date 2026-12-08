@@ -1069,6 +1069,9 @@ L["From players' recordings: most start around %s and finish around %s."] = "Oyu
 L["Expected from our route model: start around %s, finish around %s."] = "Rota modelimize göre beklenen: %s civarında başla, %s civarında bitir."
 L["drops %s"] = "%s düşürür"
 L["Drop chance %s"] = "Düşme şansı %s"
+L["Gathering"] = "Toplama"
+L["Crafting"] = "Üretim"
+L["Paired guides"] = "Eşleştirilmiş rehberler"
 
 -- UI/Welcome.lua
 L["level %d %s"] = "%d. seviye %s"
@@ -1756,7 +1759,6 @@ L["Simplified Chinese"] = "Basitleştirilmiş Çince"
 L["Traditional Chinese"] = "Geleneksel Çince"
 L["Turkish"] = "Türkçe"
 L["General"] = "Genel"
-L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
 L["Say when I've outlevelled a guide"] = "Bir rehberin seviyesini geçtiğimde haber ver"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "Seviyen rehberinkini geçtiğinde rehber penceresinde, her oturumda rehber başına bir kez, seviyene uyan bir rehberle birlikte bir bildirim. Kapalı: bildirim yok; rehber olduğu gibi kalır."
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "Rune of Teleportation'ı olmayan bir Mage için, rünü satın alıp ışınlanmak rotadan daha hızlıysa, onu satan yakındaki bir satıcı da."
@@ -1776,6 +1778,7 @@ L["Toast for a new suggestion"] = "Yeni öneri için bildirim"
 L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."] = "Rehber penceresi gizliyken yeni bir öneri ekranın üst kısmında küçük bir kart olarak görünür. Kapalıyken öneri yine pencerenin Buradayken panelinde listelenir."
 L["Wait for Wayfarer"] = "Wayfarer'ı bekle"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Her otomatik görev kabulü, teslimi ve ödül seçiminden önce 200 ms bekler, böylece Wayfarer pencereyi fark edip okuyabilir."
+L["The language Polestar shows and the sounds it plays."] = "Polestar'ın gösterdiği dil ve çaldığı sesler."
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -4824,7 +4827,6 @@ L["Transport"] = "Ulaşım"
 L["Transport sound"] = "Ulaşım sesi"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "Nadir yaratık uyarısı, ulaşım afişi, dikkat kartı ve sınıf görevi kartı: boyutları, görünümleri, hareketleri, sesleri ve ekranda kalma süreleri."
 L["Card chime"] = "Kart çan sesi"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Rehber penceresinin üzerinde bir dikkat kartı göründüğünde (yeni açılan bir zindan, Auction House'tan alınacaklar, daha yeni bir Polestar) ve bir sınıf görevi zincirinin kartı rehber penceresinde ilk kez göründüğünde kısa bir çan sesi. Seviye atlayınca çıkan büyü kartları ve eski rank kartları sessiz kalır. Oyunun ses efektleri kapalıyken kapalıdır."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Zindan takipçisi"
@@ -6105,6 +6107,21 @@ L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = 
 L["Debug off."] = "Hata ayıklama kapalı."
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder: panel. Ayrıca: search, stop, announce, on, off, test, reset, debug."
 
+-- UI/Sounds.lua
+L["Polestar sounds"] = "Polestar sesleri"
+L["Sounds"] = "Sesler"
+L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] = "Polestar'ın çaldığı tüm sesler. Kapalıyken aşağıdaki kendi anahtarı ne derse desin hiçbiri çalmaz. Uçuş oyun salonundaki oyunların kendi ses anahtarı vardır."
+L["Rare alert sound"] = "Nadir uyarı sesi"
+L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Bir uyarı kartı gelirken ve bir sınıf görev zincirinin kartı ilk kez göründüğünde kısa bir çan sesi. Oyunun ses efektleri kapalıyken kapalıdır."
+L["Guide end chime"] = "Rehber sonu çan sesi"
+L["A chime as you reach the end of a guide. Off while the game's sound effects are off."] = "Bir rehberin sonuna geldiğinde bir çan sesi. Oyunun ses efektleri kapalıyken kapalıdır."
+L["The raid warning sound with each timed quest alert: 5 minutes left, 1 minute left, and a failed quest. The chat line stays."] = "Her süreli görev uyarısında raid uyarı sesi: 5 dakika kaldı, 1 dakika kaldı ve başarısız görev. Sohbet satırı kalır."
+L["Breath warning"] = "Nefes uyarısı"
+L["The raid warning sound as your breath runs out, with Warn when out of breath on. The red edge and the taskbar flash stay."] = "Nefesin tükenirken raid uyarı sesi (Nefesin bitince uyar açıkken). Kırmızı kenar ve görev çubuğu yanıp sönmesi kalır."
+L["The quest log's open and close sounds as Free mode turns on and off."] = "Serbest mod açılıp kapanırken görev günlüğünün açılma ve kapanma sesleri."
+L["Game menu click"] = "Oyun menüsü tıklaması"
+L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Oyun menüsündeki Polestar düğmesinin tıklama sesi, menünün kendi düğmeleri gibi."
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
 -- L["Accept guide quests"] = "Rehber görevlerini kabul et"
@@ -6169,3 +6186,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Do or skip what's left, and the guide ends."] = "Kalanları yap ya da atla, ardından rehber biter."
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = "Tamamlanan hedefler yerinde kalmak yerine, kompakt moddaki gibi tek bir “✓ N bitti” satırına katlanır."
 -- L["Then any of: %s"] = "Sonra şunlardan herhangi biri: %s"
+-- L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Rehber penceresinin üzerinde bir dikkat kartı göründüğünde (yeni açılan bir zindan, Auction House'tan alınacaklar, daha yeni bir Polestar) ve bir sınıf görevi zincirinin kartı rehber penceresinde ilk kez göründüğünde kısa bir çan sesi. Seviye atlayınca çıkan büyü kartları ve eski rank kartları sessiz kalır. Oyunun ses efektleri kapalıyken kapalıdır."

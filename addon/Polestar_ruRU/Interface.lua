@@ -2494,6 +2494,9 @@ L["%s, outside the instance"] = "%s, снаружи подземелья"
 L["Starts the quest %s"] = "Начинает задание %s"
 L["From players' recordings: most start around %s and finish around %s."] = "По записям игроков: большинство начинает примерно на уровне %s и заканчивает примерно на уровне %s."
 L["Expected from our route model: start around %s, finish around %s."] = "По нашей модели маршрута: начало примерно на уровне %s, конец примерно на уровне %s."
+L["Gathering"] = "Собирательство"
+L["Crafting"] = "Ремесло"
+L["Paired guides"] = "Связанные гайды"
 
 -- UI/GuideFrame.lua
 L["Location"] = "Место"
@@ -3803,12 +3806,6 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Ждать Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Ждать 200 мс перед каждым автоматическим принятием задания, сдачей и выбором награды, чтобы Wayfarer успел заметить окно и прочитать его."
 L["Turkish"] = "Турецкий"
--- L["A pause outside a dungeon lasts"] = ""
--- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
--- L["Until I resume it"] = ""
--- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
--- L["Liminal Passage tips"] = ""
--- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
 L["The language Polestar shows and the sounds it plays."] = "Язык, который показывает Polestar, и звуки, которые он воспроизводит."
 
 -- Rares/Rares.lua
@@ -5733,7 +5730,6 @@ L["Transport"] = "Транспорт"
 L["Transport sound"] = "Звук транспорта"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "Оповещение о редком, баннер транспорта, карточка-напоминание и карточка классового задания: размер, вид, анимация, звук и время на экране."
 L["Card chime"] = "Звук карточки"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Короткий звук, когда над окном гайда появляется карточка-предупреждение (открылось подземелье, покупки на аукционе, новая версия Polestar), и при первом появлении карточки цепочки классовых заданий в окне гайда. Карточки новых заклинаний на уровне и старых рангов звучат беззвучно. Не работает, если звуковые эффекты игры выключены."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Трекер подземелья"
@@ -6653,6 +6649,7 @@ L["Game menu click"] = "Щелчок в игровом меню"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Щелчок кнопки Polestar в игровом меню, как щелкают собственные кнопки меню."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при появлении карточки-напоминания и при первом показе карточки цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
 L["Rare alert sound"] = "Звук оповещения о редком"
+
 -- UI/Marks.lua
 L["Marked items"] = "Отмеченные предметы"
 L["Clear all"] = "Очистить все"
@@ -7534,3 +7531,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The language Polestar shows."] = "Язык, который показывает Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при первом показе карточки или напоминания цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
 -- L["Then any of: %s"] = "Затем любое из: %s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Короткий звук, когда над окном гайда появляется карточка-предупреждение (открылось подземелье, покупки на аукционе, новая версия Polestar), и при первом появлении карточки цепочки классовых заданий в окне гайда. Карточки новых заклинаний на уровне и старых рангов звучат беззвучно. Не работает, если звуковые эффекты игры выключены."

@@ -2510,6 +2510,9 @@ L["%s, outside the instance"] = "%s, 인스턴스 밖"
 L["Starts the quest %s"] = "퀘스트 시작: %s"
 L["From players' recordings: most start around %s and finish around %s."] = "플레이어 기록: 대부분 레벨 %s 즈음 시작해 레벨 %s 즈음 마칩니다."
 L["Expected from our route model: start around %s, finish around %s."] = "경로 모델 예상: 레벨 %s 즈음 시작, 레벨 %s 즈음 완료."
+L["Gathering"] = "채집"
+L["Crafting"] = "제작"
+L["Paired guides"] = "연계 가이드"
 
 -- UI/GuideFrame.lua
 L["Location"] = "위치"
@@ -3819,12 +3822,6 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Wayfarer 기다리기"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "자동 퀘스트 수락, 제출, 보상 선택 전마다 200ms를 기다려 Wayfarer가 창을 감지하고 읽을 시간을 줍니다."
 L["Turkish"] = "터키어"
--- L["A pause outside a dungeon lasts"] = ""
--- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
--- L["Until I resume it"] = ""
--- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
--- L["Liminal Passage tips"] = ""
--- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
 L["The language Polestar shows and the sounds it plays."] = "Polestar가 표시하는 언어와 재생하는 소리입니다."
 
 -- Rares/Rares.lua
@@ -5750,7 +5747,6 @@ L["Transport"] = "교통수단"
 L["Transport sound"] = "교통수단 소리"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "희귀 알림, 교통수단 배너, 사전 알림 카드, 직업 퀘스트 카드: 크기, 모양, 움직임, 소리, 표시 시간."
 L["Card chime"] = "카드 알림음"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "가이드 창 위에 알림 카드가 뜰 때(던전 개방, 경매장 구매, 새 Polestar 버전), 그리고 직업 퀘스트 연계 카드가 가이드 창에 처음 표시될 때 짧은 알림음을 냅니다. 레벨 업 주문 카드와 낮은 등급 카드는 소리를 내지 않습니다. 게임 효과음이 꺼져 있으면 울리지 않습니다."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "던전 추적기"
@@ -6670,6 +6666,7 @@ L["Game menu click"] = "게임 메뉴 클릭"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "게임 메뉴에 있는 Polestar 버튼의 클릭 소리로, 메뉴의 다른 버튼과 같은 소리입니다."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "사전 알림 카드가 나타날 때와 직업 연계 퀘스트 카드가 처음 표시될 때 울리는 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
 L["Rare alert sound"] = "희귀 알림 소리"
+
 -- UI/Marks.lua
 L["Marked items"] = "표시한 아이템"
 L["Clear all"] = "모두 지우기"
@@ -7544,3 +7541,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "직업 연계 퀘스트 카드나 사전 알림이 처음 표시될 때 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
 -- L["Then any of: %s"] = "그다음 다음 중 하나: %s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "가이드 창 위에 알림 카드가 뜰 때(던전 개방, 경매장 구매, 새 Polestar 버전), 그리고 직업 퀘스트 연계 카드가 가이드 창에 처음 표시될 때 짧은 알림음을 냅니다. 레벨 업 주문 카드와 낮은 등급 카드는 소리를 내지 않습니다. 게임 효과음이 꺼져 있으면 울리지 않습니다."

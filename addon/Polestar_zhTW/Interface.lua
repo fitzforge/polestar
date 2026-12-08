@@ -2510,6 +2510,9 @@ L["%s, outside the instance"] = "%s，副本外"
 L["Starts the quest %s"] = "開始任務%s"
 L["From players' recordings: most start around %s and finish around %s."] = "根據玩家的記錄：大多數人約在 %s 級開始，約 %s 級完成。"
 L["Expected from our route model: start around %s, finish around %s."] = "依我們的路線模型預估：約 %s 級開始，約 %s 級完成。"
+L["Gathering"] = "採集"
+L["Crafting"] = "製作"
+L["Paired guides"] = "配對指南"
 
 -- UI/GuideFrame.lua
 L["Location"] = "位置"
@@ -3819,12 +3822,6 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "等待 Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "每次自動接受任務、繳交任務和選擇獎勵前等待 200 毫秒，讓 Wayfarer 有時間偵測並讀取視窗。"
 L["Turkish"] = "土耳其文"
--- L["A pause outside a dungeon lasts"] = ""
--- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
--- L["Until I resume it"] = ""
--- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
--- L["Liminal Passage tips"] = ""
--- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
 L["The language Polestar shows and the sounds it plays."] = "Polestar 顯示的語言和播放的音效。"
 
 -- Rares/Rares.lua
@@ -5750,7 +5747,6 @@ L["Transport"] = "交通"
 L["Transport sound"] = "交通音效"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "稀有警示、交通橫幅、提醒卡片與職業任務卡片：其大小、外觀、動態效果、音效與顯示時間。"
 L["Card chime"] = "卡片提示音"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "當指南視窗上方顯示提醒卡片時（地城開放、拍賣場採購、Polestar 有新版本），以及職業任務鏈卡片首次顯示在指南視窗中時，播放短提示音。升級法術和舊等級卡片不會發出聲音。遊戲音效關閉時不會播放。"
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "地城追蹤器"
@@ -6670,6 +6666,7 @@ L["Game menu click"] = "遊戲選單點擊音"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "遊戲選單中 Polestar 按鈕的點擊音，與選單本身按鈕的點擊音相同。"
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "提醒卡片出現時，以及職業任務鏈的卡片首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
 L["Rare alert sound"] = "稀有警示音效"
+
 -- UI/Marks.lua
 L["Marked items"] = "已標記物品"
 L["Clear all"] = "全部清除"
@@ -7544,3 +7541,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The language Polestar shows."] = "Polestar 顯示的語言。"
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "職業任務鏈的卡片或提醒首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
 -- L["Then any of: %s"] = "然後任一：%s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "當指南視窗上方顯示提醒卡片時（地城開放、拍賣場採購、Polestar 有新版本），以及職業任務鏈卡片首次顯示在指南視窗中時，播放短提示音。升級法術和舊等級卡片不會發出聲音。遊戲音效關閉時不會播放。"

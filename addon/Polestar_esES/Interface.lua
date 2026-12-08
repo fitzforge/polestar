@@ -2510,6 +2510,9 @@ L["%s, outside the instance"] = "%s, fuera de la instancia"
 L["Starts the quest %s"] = "Inicia la misión %s"
 L["From players' recordings: most start around %s and finish around %s."] = "Según las grabaciones de los jugadores: la mayoría empieza en torno al nivel %s y termina en torno al %s."
 L["Expected from our route model: start around %s, finish around %s."] = "Previsto por nuestro modelo de ruta: empiezas en torno al nivel %s y terminas en torno al %s."
+L["Gathering"] = "Recolección"
+L["Crafting"] = "Fabricación"
+L["Paired guides"] = "Guías emparejadas"
 
 -- UI/GuideFrame.lua
 L["Location"] = "Ubicación"
@@ -3819,12 +3822,6 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Esperar a Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Espera 200 ms antes de cada aceptación automática de misión, entrega y elección de recompensa, para que Wayfarer tenga tiempo de ver la ventana y leerla."
 L["Turkish"] = "Turco"
--- L["A pause outside a dungeon lasts"] = ""
--- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
--- L["Until I resume it"] = ""
--- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
--- L["Liminal Passage tips"] = ""
--- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
 L["The language Polestar shows and the sounds it plays."] = "El idioma que muestra Polestar y los sonidos que reproduce."
 
 -- Rares/Rares.lua
@@ -5750,7 +5747,6 @@ L["Transport"] = "Transporte"
 L["Transport sound"] = "Sonido de transporte"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "La alerta de raros, el aviso de transporte, la tarjeta de aviso y la tarjeta de misión de clase: su tamaño, aspecto, movimiento, sonido y tiempo en pantalla."
 L["Card chime"] = "Sonido de tarjeta"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Un breve sonido cuando aparece una tarjeta de aviso sobre la ventana de la guía (una mazmorra disponible, compras en la casa de subastas, una versión nueva de Polestar), y la primera vez que la tarjeta de una cadena de misiones de clase aparece en la ventana de la guía. Las tarjetas de hechizos al subir de nivel y de rangos antiguos no suenan. Desactivado mientras los efectos de sonido del juego estén desactivados."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Rastreador de mazmorras"
@@ -6670,6 +6666,7 @@ L["Game menu click"] = "Clic en el menú del juego"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "El clic del botón de Polestar en el menú del juego, como suenan los propios botones del menú."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Un timbre breve cuando llega una tarjeta de aviso, y la primera vez que se muestra la tarjeta de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
 L["Rare alert sound"] = "Sonido de la alerta de raros"
+
 -- UI/Marks.lua
 L["Marked items"] = "Objetos marcados"
 L["Clear all"] = "Borrar todo"
@@ -7539,3 +7536,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The language Polestar shows."] = "El idioma que muestra Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Un timbre breve la primera vez que se muestra la tarjeta o el aviso de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
 -- L["Then any of: %s"] = "Luego cualquiera de: %s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Un breve sonido cuando aparece una tarjeta de aviso sobre la ventana de la guía (una mazmorra disponible, compras en la casa de subastas, una versión nueva de Polestar), y la primera vez que la tarjeta de una cadena de misiones de clase aparece en la ventana de la guía. Las tarjetas de hechizos al subir de nivel y de rangos antiguos no suenan. Desactivado mientras los efectos de sonido del juego estén desactivados."
