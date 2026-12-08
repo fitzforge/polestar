@@ -3182,9 +3182,30 @@ local function plan(target, held)
 end
 
 local keepLive -- (old, i, progress, fresh, target, pc, px, py) -> keep the live route against the fresh plan (below sameWay)
-function Travel.Replan()
+-- In a fight a plan is made FIGHT_PLAN_DELAY seconds after it was asked for, once for every ask in between, off the
+-- frame that asked: the kill that completed a step planned the next step's route in the frame of its evaluation and
+-- of the step's render (Fitz's 0.4.3-rc probe, #4121, the Charred Vale's step and Sun Rock's turn-ins). The route
+-- shown until then is the one before it, as through that frame; the plan is the one the ask would have made then
+-- (dirty as it was: a soft one stays soft).
+Travel.FIGHT_PLAN_DELAY = 0.1
+-- The plan asked for in a fight: pending until it is made (one local for both: the main chunk's locals are at the limit).
+local soon = { pending = false }
+function soon.run()
+	soon.pending = false
+	if dirty then Travel.Replan(true) end
+end
+function Travel.Replan(now)
 	if onTaxi() then
 		dirty = true
+		return
+	end
+	local C = ns.Compat
+	if not now and C and C.InCombat and C.InCombat() then
+		dirty = dirty or true
+		if not soon.pending then
+			soon.pending = true
+			ns.After(Travel.FIGHT_PLAN_DELAY, soon.run)
+		end
 		return
 	end
 	-- Planned again for a zone change or for walking on (dirty "zone", not for anything that changed the way):

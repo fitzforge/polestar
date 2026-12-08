@@ -2235,8 +2235,11 @@ local function paintMenuRow(row, lit)
 end
 W.PaintMenuRow = paintMenuRow
 
+local layoutMenu -- (): the open list's rows laid out anew (below)
+
 -- Items with confirm = true need a second click: the first relabels the row
--- and keeps the menu open.
+-- and keeps the menu open. keepOpen = true: the click runs and the menu
+-- stays, laid out again (the item may change its own text, tip or check).
 local function menuRowClick(self)
 	local item = self.psItem
 	if not item or item.disabled or item.heading then return end
@@ -2244,6 +2247,15 @@ local function menuRowClick(self)
 		self.psArmed = true
 		self.Text:SetText(L["Click again to confirm"])
 		W.Color(self.Text, "danger")
+		return
+	end
+	if item.keepOpen then
+		if item.onClick then item.onClick(item) end
+		if not menu:IsShown() then return end
+		layoutMenu()
+		-- Still under the pointer: lit, its tooltip the new one.
+		paintMenuRow(self, true)
+		if item.tip then W.Tooltip(self, "ANCHOR_RIGHT", item.text, { item.tip }) end
 		return
 	end
 	W.HideMenu()
@@ -2377,7 +2389,6 @@ end
 -- opened a menu on the run typed "wwww" into it): Enter picks the first one
 -- left, Escape empties the box, then closes the list.
 local MENU_MAX, MENU_FILTER = 12, 26
-local layoutMenu -- (): the open list's rows laid out anew (below)
 
 -- { bar = { entry, ... }, caption = text, captionColor = token }: a row of
 -- icon toggles across the menu, its caption under it (no caption, no row: a
@@ -2729,7 +2740,7 @@ function layoutMenu()
 end
 end -- the block with Bar
 
--- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview }, { separator = true },
+-- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview, keepOpen }, { separator = true },
 -- { bar = { { icon, text, checked, disabled, onClick }, ... }, caption, captionColor } (the toggle bar, above), ... }
 -- (W.MenuRows, when an addon sets it, places and paints rows of its own kinds:
 -- { place = fn(row, item, textX) -> textX, extra width; paint = fn(row, item, lit) })

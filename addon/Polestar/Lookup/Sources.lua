@@ -63,6 +63,9 @@ local SEP = " \194\183 " -- " · "
 local DEFAULT_DROP_CHANCE = 10 -- percent, when the source gives none
 local DEFAULT_OBJECT_CHANCE = 50
 local RARE_RESPAWN = 1800
+-- A creature's respawn, about: a drop from few spawns waits on it (#5242: the five Witherbark Trolls of a camp
+-- against the village's dozens), each kill at least NPC_RESPAWN / spawns.
+local NPC_RESPAWN = 300
 local DUNGEON_RUN, RAID_RUN = 2400, 7200
 local OBJECT_SEARCH = 120
 local LIMITED_RESTOCK = 600
@@ -573,10 +576,13 @@ builders.drop = function(src, p, from, direct)
 	if chance > 100 then chance = 100 end
 	local kills = 100 / chance
 	if inst then
-		if inst.entrance then
-			local t = travel(from, inst.entrance, direct)
-			place(r, inst.entrance, t)
-			r.z = inst.entrance.z
+		-- The door of the dropper's wing where the instance has one per wing (Dire Maul's, #5460).
+		local D = ns.Dungeons
+		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing) or inst.entrance
+		if e then
+			local t = travel(from, e, direct)
+			place(r, e, t)
+			r.z = e.z
 		end
 		r.instance = inst.key
 		r.detail = detail(L["Drop"], inst.name)
@@ -591,6 +597,7 @@ builders.drop = function(src, p, from, direct)
 		r.detail = detail(L["Drop"], r.zone)
 		local per = killSeconds(npc and npc.level, p.level, npc and npc.elite)
 		if npc and npc.rare then per = per + RARE_RESPAWN end
+		if npc and npc.spawnCount and npc.spawnCount > 0 and NPC_RESPAWN / npc.spawnCount > per then per = NPC_RESPAWN / npc.spawnCount end
 		r.effort = kills * per
 		r.guideable = npc ~= nil and located(r)
 	end

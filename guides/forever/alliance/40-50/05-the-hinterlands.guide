@@ -10,7 +10,7 @@ next forever/alliance/40-50/06-searing-gorge
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Added here: The Monogrammed Sash (8552).
-# The hearth is set in Ironforge on the training stop: the Searing Gorge guide starts with it (and the gryphon to
+# Hearthstone: set in Ironforge on the training stop, not Booty Bay: the Searing Gorge guide starts with it (and the gryphon to
 # Thelsamar), and the Burning Steppes guide hearths back there twice.
 # Booty Bay at 48: Akiris by the Bundle (617), Zanzil's Secret (621), Voodoo Dues (609), The Bloodsail Buccaneers
 # (604) and Stranglethorn Fever (348) are taken here and done on the Wild Shore, the coast north of the bay and in the

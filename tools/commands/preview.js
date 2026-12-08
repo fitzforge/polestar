@@ -2995,7 +2995,7 @@ local r = b.Chains[1]; r:GetScript("OnEnter")(r)`) },
 	},
 	{
 		file: 'guide-free.svg',
-		title: 'The guide window in Free mode: its tab wears the running figure beside a leveling tab\'s chevrons, the line its start shows once, why the first quest is first under the step\'s header; its menu with Turn off Free mode and the three orders',
+		title: 'The guide window in Free mode: its tab wears the running figure beside a leveling tab\'s chevrons, the line its start shows once, why the first quest is first under the step\'s header; its menu with Free mode settings, the order in use and Turn off Free mode',
 		backdrop: 'terrain',
 		panels: [
 			{ free: true, roots: GUIDE, script: `${FREE_SETUP}\n${FREE_TAB}` },

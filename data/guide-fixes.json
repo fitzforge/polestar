@@ -7890,8 +7890,8 @@
 				"quest": 647,
 				"goal": "accept"
 			},
-			"tip": "South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge; jump down to him from its north end. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.",
-			"note": "MacKreel's Moonshine has a 15-minute limit; the Wetlands guide took it at the span and handed it in after Menethil and the boat, too late. 05-arathi-highlands takes it after Kor'gresh and hands it in straight off the Refuge Pointe flight (route-fixes pairs, #1319); the tip names the limit and the way.",
+			"tip": "South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, Travel Form, Aspect of the Cheetah, Ghost Wolf, or a Swiftness Potion for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.",
+			"note": "MacKreel's Moonshine has a 15-minute limit; the Wetlands guide took it at the span and handed it in after Menethil and the boat, too late. 05-arathi-highlands takes it after Kor'gresh and hands it in straight off the Refuge Pointe flight (route-fixes pairs, #1319); the tip names the limit and the way. The jump onto the broken span needs a speed boost (#4788, cameronmoten's #4043); every class takes it (players' recordings to 2026-12-07: 54 people of all nine classes handed it in), so the tip names a boost for each and a Swiftness Potion for the rest.",
 			"source": [
 				{
 					"kind": "in-game-check",
@@ -20012,9 +20012,9 @@
 		{
 			"id": "4238-azurelode-mine-mouth",
 			"faction": "Horde",
-			"at": { "quest": 539, "goal": "objective", "objective": 2, "guide": "forever/horde/30-40/01-hillsbrad-foothills" },
+			"at": { "quest": 567, "goal": "objective", "objective": 3, "guide": "forever/horde/30-40/01-hillsbrad-foothills" },
 			"tip": "Head south-west past Hillsbrad town to the Azurelode Mine. The miners work inside the Azurelode Mine, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; Foreman Bonds (30) and Miner Hackett (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most Hillsbrad humans drop one.",
-			"note": "Battle of Hillsbrad (539): the Hillsbrad Miners work in the Azurelode Mine's tunnels under the hill. The step's first point was 28.5,55.0 (#3642), which lies over the tunnel: the arrow could still end on the hill above the miners (#4238). The guide's goto (forge/seed) is the mine's south-west mouth at 27.6,59.6, where players walk in; from there the walk goes along the tunnel to them.",
+			"note": "Battle of Hillsbrad (539): the Hillsbrad Miners work in the Azurelode Mine's tunnels under the hill. The step's first point was 28.5,55.0 (#3642), which lies over the tunnel: the arrow could still end on the hill above the miners (#4238). The guide's goto (forge/seed) is the mine's south-west mouth at 27.6,59.6, where players walk in; from there the walk goes along the tunnel to them. Anchored on Miner Hackett (Dangerous!, 567.3) since #5241: the mine step is everyone's, and Battle of Hillsbrad's miners and foreman are a step of their own after it (`when onquest 539`).",
 			"source": [
 				{ "kind": "in-game-check", "ref": "#4238 (Darius): the right spot is the mine's entrance, 27.54,59.38; #3642 (Degen G.): left on the hill about 20 yards above the miners" },
 				{ "kind": "recording", "ref": "players' recordings to 2026-11-27: of 108 people's walks in the 3 minutes before their first Hillsbrad Miner kill, 98 pass within one map unit of 27.6,59.6 (86 within 0.6)" }
@@ -24287,6 +24287,50 @@
 				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
 			],
 			"issue": 3996
+		},
+		{
+			"id": "4712-sylessa-upstairs-accept",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "accept", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside James Halloran by the docks",
+			"note": "Sylessa stands on the upper floor of the building next to James Halloran, not outside beside him; the reporter and a player's walking tour up the stairs show her there (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
+		},
+		{
+			"id": "4712-sylessa-upstairs-turnin",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "turnin", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside him",
+			"note": "As the accept: Sylessa is on the upper floor of the building next to James Halloran (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
+		},
+		{
+			"id": "5517-a-me-casing",
+			"at": { "quest": 4244, "goal": "accept" },
+			"when": "has 10561",
+			"tip": "A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.",
+			"note": "Chasing A-Me 01's second part asks for a Mithril Casing (10561), an Engineering item the Gadgetzan tip says to buy for this chain: only a player who has one gets the step (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 71 people took 4244 at A-Me 01 (9623)" }
+			],
+			"issue": 5517
+		},
+		{
+			"id": "5517-a-me-escort",
+			"at": { "quest": 4245, "goal": "accept" },
+			"when": "turnedin 4244",
+			"tip": "Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.",
+			"note": "The escort (4245) is offered once the casing is handed in (4244): its step holds only that player (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 29 people handed 4245 in to Karna Remtravel (9618)" }
+			],
+			"issue": 5517
 		}
 	]
 }

@@ -8799,8 +8799,9 @@ flight timer and the instance tracker are set under Quality of Life.
   are retained for coordinate projection and navigation. Optional escaped
   `t<title>` NPC, `m<faction>` mailbox and `i<instance>` object tails (the
   instance an object lies in: the pick-up guides leave out a prerequisite that
-  uses one) extend the packed records; older readers skip these comma-free
-  fields, and older packs stay readable.
+  uses one), and the `w<wing>` NPC and object tail (the wing of its instance it
+  is in: Dire Maul's east, west or north) extend the packed records; older
+  readers skip these comma-free fields, and older packs stay readable.
   Reads run in batches of 100 outside combat, the first time the world map
   opens with the layer on (at once when its minimap icons are on), never at
   login, so the Codex stays unloaded until then; filters reuse the records
@@ -10045,7 +10046,7 @@ room's **Guide me** both call `UI.GuideCarried()`, which opens the guide through
 `Polestar.Handins.Start()`. Building or restoring the guide loads
 `Polestar_FreeMode` (the quest-log modes' folder), which holds its route planner and quest-log listeners.
 The menu counts ready quests even without a selected guide or cleanup
-candidates. At zero it shows a disabled **None to hand in**. `/polestar questlog` opens
+candidates. At zero the row is left out. `/polestar questlog` opens
 the quest room even when its cleanup list is empty; its finished-quest
 button reaches this guide. It considers the
 whole quest log, including quests outside the current zone and leveling
@@ -10307,10 +10308,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   state by each step's key wherever it moved, `Own.matchKeys`). A click on the
   step (which pins it), the skip's Undo or a pin brings it back.
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
-  is on the menu holds "Free mode page" (the page's Your quests), "Turn off
-  Free mode" (its tooltip the guide it goes back to), the three orders
-  ("Order: balanced", "Order: nearest first", "Order: most XP a minute first",
-  the one in use checked) and "Bring back left-out quests (N)"; with no guide
+  is on the menu holds "Free mode settings" (the page's Your quests), the
+  order in use ("Order: balanced", "Order: nearest first" or "Order: most XP
+  a minute first"; a click moves on to the next, `Free.NextPick`, the menu
+  kept open by the row's `keepOpen`), "Bring back
+  left-out quests (N)" and "Turn off Free mode" (its tooltip the guide it
+  goes back to); with no guide
   open, the empty card's "Or follow your own quests: Free mode".
   Starting Free mode shows no banner: its tab and the step's "Why first:" line
   say it. Free mode's tab and, in Atlas, the window's header glyph are the
@@ -13507,7 +13510,16 @@ was already built without it.
   gives it to the arrow, so the walk ends at the door. Every
   NPC placed in an instance (`npcs.json` `instances`, from QuestieDB and
   recordings, or the web database's `location` naming an `AreaTable` area of the
-  instance's map) belongs to it: its drops carry the instance. An instance's
+  instance's map) belongs to it: its drops carry the instance. Where an
+  instance's wings each have their own way in (Dire Maul's East, West and
+  North portals), the table entry's `doors` carry their `wing` and its
+  `wings` list which wing each NPC and object is in (CMaNGOS classic-db's
+  spawns, cross-checked against warcraft.wiki.gg and players' recordings);
+  the Codex's records of that instance take it (`wing`, packed as a `w<wing>`
+  tail), and `Dungeons.EntranceFor(key, wings)` sends Lookup's targets
+  (`Dungeons.InsideEntrance`, the instance drop rows) and the pick-up guide
+  (`Dungeons.QuestWings`) to that wing's door, the nearest door only when
+  the wing is unknown. An instance's
   boss or mob the data ranks rare is not a rare unless RareScanner lists it.
   `--local-extras` takes the instances from AtlasLoot and `dungeons.json`
   instead.

@@ -358,9 +358,17 @@ fn encode_npc(rec: &V) -> Result<String, String> {
 	if rec.get("subName").truthy() {
 		parts.push(format!("t{}", esc(&rec.get("subName"))));
 	}
-	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>, last.
+	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>.
 	if rec.get("vendorAfter").num() > 0.0 {
 		parts.push(format!("v{}", num(&rec.get("vendorAfter"))?));
+	}
+	// How many spawn points it has (#5242): c<count>, after v.
+	if rec.get("spawnCount").num() > 0.0 {
+		parts.push(format!("c{}", num(&rec.get("spawnCount"))?));
+	}
+	// The wing of its instance it is in (Dire Maul's east, west or north, #5460): w<wing>, last.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }
@@ -376,6 +384,10 @@ fn encode_object(rec: &V) -> Result<String, String> {
 	// number, so a reader before it reads no point from it.
 	if rec.get("instance").truthy() {
 		parts.push(format!("i{}", esc(&rec.get("instance"))));
+	}
+	// The wing of that instance it is in (Dire Maul's, #5460): w<wing>, after it.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }

@@ -1218,7 +1218,7 @@ GF.Part(function(GF)
 		end
 		-- White while it is to be done; done and skipped goals step back. The
 		-- turn-in of a quest whose objectives are still open, pinned (#644),
-		-- ticked by hand (#1135) or worked along the way (#853): the warning
+		-- ticked by hand (#1135), skipped (#4950) or worked along the way (#853): the warning
 		-- colour, and its line says so. A goal marked `accent` (a pick-up
 		-- guide's "Comes back at level N") takes the look's accent.
 		local warn = goal.pinOpen and not done and not skipped
@@ -1235,6 +1235,7 @@ GF.Part(function(GF)
 		if warn then
 			local open = goal.pinOpen == "along" and L["Its objectives are still open."]
 				or goal.pinOpen == "ticked" and L["Ticked by you, but the game still counts its objectives open: finish them first."]
+				or goal.pinOpen == "skipped" and L["You skipped its objectives, and they are still open: finish them first, or skip this too."]
 				or L["Pinned: its objectives are still open."]
 			sub = sub and (open .. "\n" .. sub) or open
 		end

@@ -644,7 +644,7 @@
 --   Every quest of a zone at once. Bring one back from Left out.
 --   Free mode is on · following %d quests
 --   Free mode is on · following 1 quest
---   Free mode page
+--   Free mode settings
 --   Hand in to %s
 --   Left out
 --   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
@@ -3846,6 +3846,8 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 -- L["Turkish"] = ""
 L["The language Polestar shows and the sounds it plays."] = "La langue qu'affiche Polestar et les sons qu'il joue."
+-- L["Wait for Wayfarer"] = ""
+-- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
@@ -4729,8 +4731,6 @@ L["The route ahead isn't settled yet (a guide to choose or load), so it can't sa
 L["The route hands in every quest in your log."] = "L'itinéraire rend toutes les quêtes de votre journal."
 L["Clean up quest log (%d)"] = "Nettoyer le journal des quêtes (%d)"
 L["Hand in finished quests (%d)"] = "Rendre les quêtes terminées (%d)"
-L["None to hand in"] = "Rien à rendre"
-L["Quest log is clean"] = "Le journal de quêtes est propre"
 L["Clean up quest log"] = "Nettoyer le journal des quêtes"
 L["Grey: no XP any more"] = "Grise : plus d'XP"
 L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "L'itinéraire n'en a pas besoin : il ne les rend jamais, ou elles ne donnent plus d'XP. « Abandonner » demande d'abord confirmation dans la fenêtre du jeu."
@@ -4965,6 +4965,22 @@ L["Steps fixed in dozens of zones. Found something off? Type %s."] = "Étapes co
 -- L["Hide quest log notices"] = ""
 -- L["Turn off the \"quests aren't part of your route\" line and the guide window's other quest log notices."] = ""
 -- L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."] = ""
+-- L["Ground trail (beta)"] = ""
+-- L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = ""
+-- L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = ""
+-- L["Getting there"] = ""
+-- L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = ""
+-- L["Free mode, steadier"] = ""
+-- L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = ""
+-- L["Several dungeons, one trip"] = ""
+-- L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = ""
+-- L["End of a guide"] = ""
+-- L["The window says where you'll stand next and has a Start button for the next guide."] = ""
+-- L["Your way"] = ""
+-- L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = ""
+-- L["Polestar in Turkish"] = ""
+-- L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = ""
+-- L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = ""
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "Longue chaîne : %d quêtes dans %d zones sur %d continents"
@@ -6401,7 +6417,7 @@ L["Why %s first: %s"] = "Pourquoi %s d'abord : %s"
 L["Order: balanced"] = "Ordre : équilibré"
 L["ready to hand in"] = "prête à rendre"
 L["Why first: %s"] = "Pourquoi d'abord : %s"
-L["Free mode page"] = "Page du mode libre"
+L["Free mode settings"] = "Paramètres du mode libre"
 L["Your quests in Free mode's order, which quest first and the quests left out."] = "Vos quêtes dans l'ordre du mode libre, quelle quête d'abord et les quêtes écartées."
 L["Turn on Free mode"] = "Activer le mode libre"
 L["Turn off Free mode"] = "Désactiver le mode libre"

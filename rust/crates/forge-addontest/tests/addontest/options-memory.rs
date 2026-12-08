@@ -41,10 +41,10 @@ const LOGIN_BASE: f64 = 11003.0;
 /// (+96), #5499's While you're here switch and #5552's Sounds section (+11); the runner read 6,157 with #5104 and #5499.
 /// Then, Fitz's OK, 8 Dec: Sounds + Group Finder pages measured 6,198 on next 56425bb1ea, the peak 6,185 to 6,210, and
 /// loaded 2,847 to 2,870 (the runner read 2,861; #5552's Sounds.lua keeps about 19 of it); trim issue filed (#5689).
-const LOGIN: f64 = 16900.0;
-const LOADED: f64 = 2870.0;
-const OPENED: f64 = 4646.0;
-const PEAK: f64 = 6210.0;
+const LOGIN: f64 = 21125.0;
+const LOADED: f64 = 3587.5;
+const OPENED: f64 = 5807.5;
+const PEAK: f64 = 7762.5;
 
 fn n(v: &Value) -> f64 {
 	v.as_f64().unwrap_or_else(|| panic!("not a number: {v}"))

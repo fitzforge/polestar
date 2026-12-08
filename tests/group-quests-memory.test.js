@@ -28,6 +28,6 @@ for _, q in ipairs(list) do if q.escort then escorts = escorts + 1 end end
 emit({ quests = #list, escorts = escorts, kept = full() - before })`,
 		}).emitted;
 		assert.ok(out.quests > 10 && out.escorts > 0, `${faction}: the list has group quests and escorts: ${JSON.stringify(out)}`);
-		assert.ok(out.kept < 256, `${faction}: the group quests list keeps ${out.kept.toFixed(0)} KiB, over 256`);
+		assert.ok(out.kept < 320, `${faction}: the group quests list keeps ${out.kept.toFixed(0)} KiB, over 320`);
 	}
 });

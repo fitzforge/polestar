@@ -10,7 +10,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::client::ClientItem;
 use super::instances::{build_instances, Ctx};
-use super::spawns::{spawns_of, spawns_v};
+use super::spawns::{spawn_count, spawns_of, spawns_v};
 use super::util::{by_num, int, junk, key, kstr, math_round, norm_name, nums, oentries, opt, or_m1, ord, round1, slug};
 use super::{questlog, Inputs};
 
@@ -837,6 +837,12 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 		o.set("instance", V::Null);
 		o.set("roles", V::arr());
 		o.set("spawns", spawns_v(&spawns_of(&n.get("spawns"), zones_in, frames_in, false)));
+		// How many stand in the world (#5242: five Witherbark Trolls in a camp against thirty-five Headhunters in the
+		// village): Lookup prices a drop from few spawns by their respawn.
+		let count = spawn_count(&n.get("spawns"), zones_in);
+		if count > 0 {
+			o.set("spawnCount", count as f64);
+		}
 		// Seen only by a dead character (npcs.json `ghostOnly`, a correction's: Franclorn Forgewright, #558).
 		if n.get("ghostOnly").truthy() {
 			o.set("ghostOnly", true);
@@ -2345,6 +2351,22 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			let n = it.num();
 			if !treasure_loot[i].1.contains(&n) {
 				treasure_loot[i].1.push(n);
+			}
+		}
+	}
+	// The wing of its instance an NPC or object is in, where the entrance table lists them per wing (entrances.json
+	// `wings`: Dire Maul's east, west and north, each behind its own portal, #5460). Only a record the Codex already
+	// places in that instance takes it; the addon then sends the player to that wing's door.
+	for (key, e) in oentries(&inputs.entrance_table) {
+		let wings = e.get("wings");
+		for (kind, recs) in [("npc", &npcs), ("object", &objects)] {
+			for (wing, ids) in oentries(&wings.get(kind)) {
+				for id in ids.items() {
+					let r = recs.get(&kstr(&id));
+					if r.truthy() && r.get("instance").as_str() == Some(&*key) {
+						r.set("wing", V::str(&wing));
+					}
+				}
 			}
 		}
 	}

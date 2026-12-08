@@ -1388,7 +1388,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_prerequisite_step_says_which_dungeon_quest_it_is_needed_for_and_an_elite_s_drop_says_group_advised" }
 		] },
 		"1660": { "tests": [
-			{ "node": "tests/guides-reported.test.js", "test": "creazy231's report (#1660): Hillsbrad 30-40 catches a player who skipped the 22-25 guide up on Battle of Hillsbrad and The Rescue" },
+			{ "node": "tests/guides-reported.test.js", "test": "#5241 (and #1660): Hillsbrad 30-40's catch-up rides the loops the guide walks anyway" },
 			{ "node": "tests/guides-reported.test.js", "test": "creazy231's report (#1660): a player who did the 22-25 Hillsbrad guide sees none of the catch-up" }
 		] },
 		"1661": { "tests": [
@@ -2032,6 +2032,11 @@
 		"4124": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-direct.rs", "test": "t_4124_without_news_for_fizzle_zameks_distraction_is_passed_with_keeping_pace" }
 		] },
+		"5241": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#5241 (and #1660): Hillsbrad 30-40's catch-up rides the loops the guide walks anyway" },
+			{ "node": "tests/guides-reported.test.js", "test": "forever/horde/30-40/01-hillsbrad-foothills.guide: binds Tarren Mill on arrival (Fitz, 2026-12-03)" },
+			{ "node": "tests/guides-reported.test.js", "test": "#5241: Hillsbrad 30-40 plays to the end for a catch-up character, the arrow never back for an unfinished 529" }
+		] },
 		"4928": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in" }
 		] },
@@ -2065,6 +2070,58 @@
 		] },
 		"4386": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quests.rs", "test": "nameplate_icons_mark_the_droppers_of_an_item_the_step_collects_for_a_quest_that_uses_it_4386" }
+		] },
+		"4392": { "tests": [
+			{ "node": "tests/profession-trainers.test.js", "test": "brodrigz's and Kira's reports (#4392, #4731): Barbaric Shoulders is learned only from Telonis and Una" }
+		] },
+		"4731": {"same": 4392},
+		"4563": { "tests": [
+			{ "node": "tests/profession-trainers.test.js", "test": "cjtylr's report (#4563): Artisan Leatherworking at Drakk Stonehand is placed on the Hinterlands' map" }
+		] },
+		"4507": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-escort.rs", "test": "with_other_work_of_the_step_nearer_the_arrow_stays_on_the_escort_4507" }
+		] },
+		"5242": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup.rs", "test": "sources_a_drop_from_few_spawns_ranks_after_many_alike_a_bit_farther_5242" }
+		] },
+		"5046": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#5046: ${guide}: Kernda takes the totem (${quest}) as a required hand-in, only at Neutral and while carrying it" }
+		] },
+		"4712": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#4712: forever/alliance/06-wetlands.guide: Sylessa Duskwhisper is upstairs in the building beside James Halloran" }
+		] },
+		"5517": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#5517: ${guide}: with a Mithril Casing, A-Me 01's casing and escort follow her first part" }
+		] },
+		"5141": { "tests": [
+			{ "node": "tests/data-corrections.test.js", "test": "Nat Pagle sells nothing (#5141)" }
+		] },
+		"5471": { "tests": [
+			{ "node": "tests/engine-area-choice.test.js", "test": "the arrow's label names the herbs or ores of the area it leads to, not the step's first (#5471)" }
+		] },
+		"5476": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_quest_whose_giver_asks_a_standing_waits_for_it_5476" }
+		] },
+		"5151": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_quest_whose_giver_asks_a_standing_waits_for_it_5476" }
+		] },
+		"5525": { "tests": [
+			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_farm.rs", "test": "collect_nearest_gather_levels_keeps_the_farm_spots_of_those_levels_5525" }
+		] },
+		"5516": { "tests": [
+			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_resolve.rs", "test": "more_sources_at_50_percent_beside_the_two_named_are_counted_5516" }
+		] },
+		"5472": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-catchup.rs", "test": "a_held_only_step_s_quest_never_held_leaves_the_guide_done_for_the_list_5472" }
+		] },
+		"5183": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine.rs", "test": "any_fishing_pole_does_for_the_pole_s_buy_and_equip_5183" }
+		] },
+		"4950": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-manual.rs", "test": "a_skipped_step_s_quest_work_still_open_holds_its_turn_in_without_the_arrow_4950" }
+		] },
+		"3064": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav.rs", "test": "each_game_look_draws_its_own_arrow_and_map_pins_from_the_client_s_art_and_polestar_hearth_and_skin_addons_keep_theirs" }
 		] }
 	},
 	"seedDrift": {
