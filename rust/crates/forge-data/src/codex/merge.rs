@@ -3254,6 +3254,21 @@ mod tests {
 		assert!(codex.quests.get("4201").get("bring").is_undef(), "4201 brings an item its objectives count");
 	}
 
+	// #4351's sweep: Dreadsteed of Xoroth's summoning with the Black Lodestone uses up a Soul Shard that no objective
+	// names; the shipped public mechanics' targetless `collect` step (n 50, after the server's own steps) gives the
+	// quest that need, so Lookup's steps have the shard in the bags before the ritual.
+	#[test]
+	fn dreadsteed_of_xoroth_brings_a_soul_shard_from_the_shipped_public_mechanics_4351() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "7631": { "id": 7631, "title": "Dreadsteed of Xoroth", "objectives": [{ "type": "event", "count": 1, "text": "Xorothian Dreadsteed defeated" }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		let bring = codex.quests.get("7631").get("bring").items();
+		assert_eq!(bring.len(), 1, "{bring:?}");
+		assert_eq!([bring[0].get("item").num(), bring[0].get("count").num()], [6265.0, 1.0], "one Soul Shard");
+	}
+
 	// Find the Gems (2201) is handed in at Talvash's Scrying Bowl, which Talvash's Phial of Scrying calls up wherever
 	// it is used (#5239): the quest's `endItem` ships, so the hand-in guide hands it in where the player stands.
 	#[test]
