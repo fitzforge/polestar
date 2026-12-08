@@ -21,7 +21,8 @@ notes). The list, with each language's status and translators, is
   links to the Discord. Spanish of Spain (`esES`), Korean (`koKR`), Brazilian
   Portuguese (`ptBR`), Russian (`ruRU`), Turkish (`trTR`, mesutaltuncu),
   Chinese (`zhCN`, `zhTW`). An AI-made language may name translators who
-  reviewed part of it (`zhCN`: 山猫, the Westfall guide).
+  reviewed part of it (`zhCN`: 山猫, the Westfall guide; `trTR`: FurkanZhlp,
+  a native speaker's corrections).
 
 Turkish has no game client: a player picks it with `/polestar language trTR`
 (Options > Setup > General > Language). Its folder holds the interface strings
