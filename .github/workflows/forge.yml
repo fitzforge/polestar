@@ -59,13 +59,20 @@ defaults:
 jobs:
   # The lane: `forge=run`, `forge=addon` or `forge=skip`, from the base's own copy of the lane script
   # (and testsel's mapping it reads), so a pull request cannot choose. Every push, and a base without
-  # the script, runs everything.
+  # the script, runs everything, but a push to next whose tree a batch pre-test's run passed
+  # (`forge=pretested`, tools/ci-lane.js --pretested): the merge train merged that tree as tested, so the
+  # jobs on the maintainers' runner are not run on it again, and the runner goes on to the next pre-test.
   lane:
     name: Forge lane
     runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
+    # actions: read lists forge.yml's runs (a pre-test's on the same tree).
+    permissions:
+      contents: read
+      actions: read
     outputs:
       forge: ${{ steps.lane.outputs.forge }}
+      train: ${{ steps.lane.outputs.train }}
     defaults:
       run:
         shell: bash
@@ -89,13 +96,20 @@ jobs:
           EVENT: ${{ github.event_name }}
           GROUP_BASE: ${{ github.event.merge_group.base_sha }}
           DRAFT: ${{ github.event.pull_request.draft }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           changed="$RUNNER_TEMP/changed.txt" base="$RUNNER_TEMP/base" from=
           case "$EVENT" in
             pull_request) from=$(git rev-parse HEAD^1) || from= ;;
             merge_group) git fetch --no-tags --quiet --depth=1 origin "$GROUP_BASE" && from=$GROUP_BASE ;;
           esac
-          if [ -n "$from" ] && git diff --no-renames --name-only "$from" HEAD > "$changed" \
+          # A push to next: the train/ run that passed on this very tree, if any (none read: every job runs).
+          if [ "$EVENT" = push ] && [ "$GITHUB_REF" = refs/heads/next ] \
+            && curl -fsS --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              -o "$RUNNER_TEMP/runs.json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/forge.yml/runs?event=push&status=success&per_page=50" \
+            && node tools/ci-lane.js --pretested "$(git rev-parse 'HEAD^{tree}')" --runs "$RUNNER_TEMP/runs.json" --github; then
+            :
+          elif [ -n "$from" ] && git diff --no-renames --name-only "$from" HEAD > "$changed" \
             && git worktree add --detach --quiet "$base" "$from" && [ -f "$base/tools/ci-lane.js" ]; then
             node "$base/tools/ci-lane.js" --forge --github --files "$changed" $([ "$DRAFT" = true ] && echo --draft)
           else
@@ -154,14 +168,14 @@ jobs:
 
   # forge-addontest's test binaries (its unit tests, addontest, scenes), cached by the code they are
   # built from: rust/ and the stub's simulate.lua, which they embed (the tests read the data and the
-  # guides when they run). A hit (any pull request that changes neither, once next's run has built
   # them) builds nothing. A miss builds them; pushes save them for the pull requests after.
   # The tests lane (only addontest's own tests changed, under crates/forge-addontest/tests/): their format and
-  # Clippy run here too, in place of the Rust suites.
+  # Clippy run here too, in place of the Rust suites. The pretested lane: the build and its cache alone (the train/
+  # runs save none), no shards.
   addontest-bin:
     name: Addon tests build
     needs: lane
-    if: needs.lane.outputs.forge == 'run' || needs.lane.outputs.forge == 'addon' || needs.lane.outputs.forge == 'tests'
+    if: needs.lane.outputs.forge == 'run' || needs.lane.outputs.forge == 'addon' || needs.lane.outputs.forge == 'tests' || needs.lane.outputs.forge == 'pretested'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -227,6 +241,7 @@ jobs:
           key: ${{ steps.key.outputs.key }}
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: needs.lane.outputs.forge != 'pretested'
         with:
           name: addontest-bin
           path: rust/target/addontest-bin
@@ -239,6 +254,7 @@ jobs:
   addontest:
     name: Addon tests ${{ matrix.shard }}/3
     needs: [lane, addontest-bin]
+    if: needs.lane.outputs.forge != 'pretested'
     runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
@@ -305,6 +321,7 @@ jobs:
           RUST: ${{ needs.rust.result }}
           BIN: ${{ needs.addontest-bin.result }}
           ADDON: ${{ needs.addontest.result }}
+          TRAIN: ${{ needs.lane.outputs.train }}
         run: |
           if [ "$LANE" != success ]; then echo "::error::The Forge lane job did not finish ($LANE)."; exit 1; fi
           bad=0
@@ -322,6 +339,11 @@ jobs:
               need "Addon tests build" "$BIN"
               need "Addon tests" "$ADDON"
               printf '## Format, lints, tests: the Lua tests\n\nNo Rust changed: the Rust suites, MSRV and wasm32 are skipped.\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            pretested)
+              need "Addon tests build" "$BIN"
+              echo "::notice::Forge: same tree as $TRAIN, passed"
+              printf '## Format, lints, tests: pretested\n\nForge: same tree as %s, passed. The jobs on the maintainers'"'"' runner are not run again; the addon tests'"'"' build saves its cache.\n' "$TRAIN" >> "$GITHUB_STEP_SUMMARY"
               ;;
             tests)
               need "Addon tests build (with the addon tests' format and Clippy)" "$BIN"
