@@ -632,7 +632,7 @@
 --   Every quest of a zone at once. Bring one back from Left out.
 --   Free mode is on · following %d quests
 --   Free mode is on · following 1 quest
---   Free mode page
+--   Free mode settings
 --   Hand in to %s
 --   Left out
 --   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
@@ -4712,8 +4712,6 @@ L["The route ahead isn't settled yet (a guide to choose or load), so it can't sa
 L["The route hands in every quest in your log."] = "路線會繳交你任務日誌中的所有任務。"
 L["Clean up quest log (%d)"] = "清理任務日誌 (%d)"
 L["Hand in finished quests (%d)"] = "繳交已完成的任務 (%d)"
-L["None to hand in"] = "沒有要繳交的任務"
-L["Quest log is clean"] = "任務日誌已清理"
 L["Clean up quest log"] = "清理任務日誌"
 L["Grey: no XP any more"] = "灰色：不再給予經驗值"
 L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "路線不需要這些任務：它從不交付，或已不再給予經驗值。放棄會先在遊戲自己的視窗中確認。"
@@ -6378,7 +6376,7 @@ L["Why %s first: %s"] = "為什麼先做%s：%s"
 L["Order: balanced"] = "順序：均衡"
 L["ready to hand in"] = "可以繳交"
 L["Why first: %s"] = "為何優先：%s"
-L["Free mode page"] = "自由模式頁面"
+L["Free mode settings"] = "自由模式設定"
 L["Your quests in Free mode's order, which quest first and the quests left out."] = "依自由模式順序排列的你的任務、先做哪個任務以及已排除的任務。"
 L["Turn on Free mode"] = "開啟自由模式"
 L["Turn off Free mode"] = "關閉自由模式"

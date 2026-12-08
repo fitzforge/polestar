@@ -10045,7 +10045,7 @@ room's **Guide me** both call `UI.GuideCarried()`, which opens the guide through
 `Polestar.Handins.Start()`. Building or restoring the guide loads
 `Polestar_FreeMode` (the quest-log modes' folder), which holds its route planner and quest-log listeners.
 The menu counts ready quests even without a selected guide or cleanup
-candidates. At zero it shows a disabled **None to hand in**. `/polestar questlog` opens
+candidates. At zero the row is left out. `/polestar questlog` opens
 the quest room even when its cleanup list is empty; its finished-quest
 button reaches this guide. It considers the
 whole quest log, including quests outside the current zone and leveling
@@ -10307,10 +10307,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   state by each step's key wherever it moved, `Own.matchKeys`). A click on the
   step (which pins it), the skip's Undo or a pin brings it back.
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
-  is on the menu holds "Free mode page" (the page's Your quests), "Turn off
-  Free mode" (its tooltip the guide it goes back to), the three orders
-  ("Order: balanced", "Order: nearest first", "Order: most XP a minute first",
-  the one in use checked) and "Bring back left-out quests (N)"; with no guide
+  is on the menu holds "Free mode settings" (the page's Your quests), the
+  order in use ("Order: balanced", "Order: nearest first" or "Order: most XP
+  a minute first"; a click moves on to the next, `Free.NextPick`, the menu
+  kept open by the row's `keepOpen`), "Bring back
+  left-out quests (N)" and "Turn off Free mode" (its tooltip the guide it
+  goes back to); with no guide
   open, the empty card's "Or follow your own quests: Free mode".
   Starting Free mode shows no banner: its tab and the step's "Why first:" line
   say it. Free mode's tab and, in Atlas, the window's header glyph are the

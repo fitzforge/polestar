@@ -185,3 +185,19 @@ test('a short menu shows every row past 12, with no filter box', () => {
 		emit({ shown = shown, filter = filter ~= nil and filter:IsShown() })`);
 	assert.deepEqual(out, { shown: 16, filter: false });
 });
+
+test('a keepOpen row (Free mode\'s order) runs and leaves the menu open, relabelled; another row still closes it', () => {
+	const [out] = run(`
+		local anchor = CreateFrame("Frame", nil, UIParent)
+		anchor:SetSize(100, 20)
+		anchor:SetPoint("CENTER")
+		local order = { text = "Order: balanced", tip = "Balanced", keepOpen = true }
+		order.onClick = function(it) it.text, it.tip = "Order: nearest first", "Nearest" end
+		local other = false
+		W.ShowMenu(anchor, { order, { text = "Other", onClick = function() other = true end } }, { short = true })
+		PolestarMenu.rows[1]:Click()
+		local kept = { PolestarMenu:IsShown(), PolestarMenu.rows[1].Text:GetText() }
+		PolestarMenu.rows[2]:Click()
+		emit({ kept = kept, closed = not PolestarMenu:IsShown(), other = other })`);
+	assert.deepEqual(out, { kept: [true, 'Order: nearest first'], closed: true, other: true });
+});

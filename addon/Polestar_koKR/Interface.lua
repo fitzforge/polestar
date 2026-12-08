@@ -632,7 +632,7 @@
 --   Every quest of a zone at once. Bring one back from Left out.
 --   Free mode is on · following %d quests
 --   Free mode is on · following 1 quest
---   Free mode page
+--   Free mode settings
 --   Hand in to %s
 --   Left out
 --   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
@@ -4712,8 +4712,6 @@ L["The route ahead isn't settled yet (a guide to choose or load), so it can't sa
 L["The route hands in every quest in your log."] = "경로가 퀘스트 목록의 모든 퀘스트를 제출합니다."
 L["Clean up quest log (%d)"] = "퀘스트 목록 정리 (%d)"
 L["Hand in finished quests (%d)"] = "완료한 퀘스트 제출 (%d)"
-L["None to hand in"] = "제출할 퀘스트 없음"
-L["Quest log is clean"] = "퀘스트 목록이 깨끗함"
 L["Clean up quest log"] = "퀘스트 목록 정리"
 L["Grey: no XP any more"] = "회색: 더 이상 경험치 없음"
 L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "경로에 필요 없는 퀘스트입니다: 경로가 완료하지 않거나 더 이상 경험치를 주지 않습니다. 포기는 먼저 게임 자체 창에서 확인합니다."
@@ -6378,7 +6376,7 @@ L["Why %s first: %s"] = "%s 먼저인 이유: %s"
 L["Order: balanced"] = "순서: 균형"
 L["ready to hand in"] = "제출 준비됨"
 L["Why first: %s"] = "먼저인 이유: %s"
-L["Free mode page"] = "자유 모드 페이지"
+L["Free mode settings"] = "자유 모드 설정"
 L["Your quests in Free mode's order, which quest first and the quests left out."] = "자유 모드 순서의 내 퀘스트, 어떤 퀘스트부터, 제외한 퀘스트."
 L["Turn on Free mode"] = "자유 모드 켜기"
 L["Turn off Free mode"] = "자유 모드 끄기"

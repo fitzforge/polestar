@@ -644,7 +644,7 @@
 --   Every quest of a zone at once. Bring one back from Left out.
 --   Free mode is on · following %d quests
 --   Free mode is on · following 1 quest
---   Free mode page
+--   Free mode settings
 --   Hand in to %s
 --   Left out
 --   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
@@ -4715,8 +4715,6 @@ L["The route ahead isn't settled yet (a guide to choose or load), so it can't sa
 L["The route hands in every quest in your log."] = "L'itinéraire rend toutes les quêtes de votre journal."
 L["Clean up quest log (%d)"] = "Nettoyer le journal des quêtes (%d)"
 L["Hand in finished quests (%d)"] = "Rendre les quêtes terminées (%d)"
-L["None to hand in"] = "Rien à rendre"
-L["Quest log is clean"] = "Le journal de quêtes est propre"
 L["Clean up quest log"] = "Nettoyer le journal des quêtes"
 L["Grey: no XP any more"] = "Grise : plus d'XP"
 L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "L'itinéraire n'en a pas besoin : il ne les rend jamais, ou elles ne donnent plus d'XP. « Abandonner » demande d'abord confirmation dans la fenêtre du jeu."
@@ -6379,7 +6377,7 @@ L["Why %s first: %s"] = "Pourquoi %s d'abord : %s"
 L["Order: balanced"] = "Ordre : équilibré"
 L["ready to hand in"] = "prête à rendre"
 L["Why first: %s"] = "Pourquoi d'abord : %s"
-L["Free mode page"] = "Page du mode libre"
+L["Free mode settings"] = "Paramètres du mode libre"
 L["Your quests in Free mode's order, which quest first and the quests left out."] = "Vos quêtes dans l'ordre du mode libre, quelle quête d'abord et les quêtes écartées."
 L["Turn on Free mode"] = "Activer le mode libre"
 L["Turn off Free mode"] = "Désactiver le mode libre"

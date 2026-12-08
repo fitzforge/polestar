@@ -60,8 +60,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local open = tabsOf(E)
 		local several = open and #open >= 2
 		-- The window's toggles on top, then groups, each after a separator: the
-		-- guide and its tabs; this step; the quest log; settings and tools; the
-		-- guide reset last. A row the header shows as a button is left out.
+		-- guide, its tabs and finding things; Free mode; this step; the quest
+		-- log; settings and tools; the guide reset last. A row the header shows
+		-- as a button is left out, and so is a row with nothing to do.
 		local items = {
 			windowBar(clear),
 			{ separator = true },
@@ -99,10 +100,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local reopen = not several and GF.ReopenItem()
 		if reopen then add(reopen) end
-		-- Free mode (Lookup/Free.lua): on or off, and while on its order and the quests left out.
-		if has("free") then
-			for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
-		end
 		-- A header with no Lookup (a skin's layout hid it) has it here.
 		if not inHeader("Lookup") then
 			add({ text = L["Lookup"], icon = "search", onClick = function() UI.ShowLookup() end })
@@ -119,6 +116,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			add({ text = L["All steps"], icon = "layers", checked = UI.StepList.On() or nil, onClick = function() UI.StepList.Toggle() end })
 		end
 		group()
+		-- Free mode (Lookup/Free.lua): on or off, and while on its order and the quests left out.
+		if has("free") then
+			for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
+		end
+		group()
 		-- No step on screen (a finished guide): nothing to skip, as with the navigator's Skip.
 		if not inHeader("Skip") then
 			add({ text = L["Skip this step"], icon = "skip", disabled = not (hasGuide and E.GetStepIndex and E.GetStepIndex()), onClick = function() GF.SkipStep() end })
@@ -129,22 +131,18 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Every ready quest, even with no guide or a hand-in already planned.
 		-- Count the live quest ids without building their recipient rows; the
 		-- shared hand-in action opens the carried/log planner.
-		-- Not while the header's Hand in button shows.
+		-- Not while the header's Hand in button shows, nor with none ready.
 		if has("handins") and not inHeader("HandIn") then
 			local ready = ns.Handins and ns.Handins.Ready()
 			if ready and #ready > 0 then
 				add({ text = L["Hand in finished quests (%d)"]:format(#ready), icon = "icon-turnin", onClick = function() UI.GuideCarried() end })
-			else
-				add({ text = L["None to hand in"], icon = "icon-turnin", disabled = true })
 			end
 		end
-		-- The quest log cleanup (UI/QuestRoom.lua), over the quests it can list.
+		-- The quest log cleanup (UI/QuestRoom.lua), while it has quests to list.
 		if has("questLog") then
 			local unneeded = ns.RoutePlan and ns.RoutePlan.Unneeded() or nil
 			if unneeded and #unneeded > 0 then
 				add({ text = L["Clean up quest log (%d)"]:format(#unneeded), icon = "cross", onClick = function() UI.ShowQuestRoom() end })
-			else
-				add({ text = L["Quest log is clean"], icon = "cross", disabled = true })
 			end
 		end
 		-- The group finder (Quests/GroupFinder.lua): its panel.
@@ -162,14 +160,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.
 		if UI.QuickSettings and not inHeader("QuickSettings") then
 			add({ text = L["Quick settings"], icon = "sliders", onClick = function() UI.QuickSettings.Show(button) end })
-			-- A layout's or addon's own panel (QS.RegisterPanel: Atlas settings), each opened alone.
-			for _, it in ipairs(UI.QuickSettings.MenuItems and UI.QuickSettings.MenuItems(button) or {}) do add(it) end
 		end
 		if not inHeader("Settings") then
 			add({ text = L["Settings"], icon = "gear", onClick = function() UI.ShowOptions() end })
 		end
-		-- Width, scale and height cap back to their defaults (GF.ResetSize).
-		add({ text = L["Reset window size"], icon = "reset", disabled = not GF.SizeChanged(), onClick = function() GF.ResetSize() end })
+		-- Width, scale and height cap back to their defaults (GF.ResetSize), once one changed.
+		if GF.SizeChanged() then
+			add({ text = L["Reset window size"], icon = "reset", onClick = function() GF.ResetSize() end })
+		end
 		if not inHeader("Report") then
 			add({ text = L["Report a problem"], icon = "bug", onClick = function() UI.ShowReport() end })
 		end
