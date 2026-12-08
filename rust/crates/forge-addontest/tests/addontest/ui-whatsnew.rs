@@ -267,17 +267,7 @@ fn it_says_what_changed_in_nine_notes_in_order_and_keeps_the_window_within_one_s
 	let heads: Vec<&str> = out["notes"].as_array().unwrap().iter().map(|n| n["head"].as_str().unwrap()).collect();
 	assert_eq!(
 		heads,
-		[
-			"Ground trail (beta)",
-			"Group Finder",
-			"Getting there",
-			"Free mode, steadier",
-			"Several dungeons, one trip",
-			"End of a guide",
-			"Your way",
-			"Polestar in Turkish",
-			"Fixes from your reports"
-		],
+		["Ground trail (beta)", "Group Finder", "Getting there", "Free mode, steadier", "Several dungeons, one trip", "End of a guide", "Your way", "Polestar in Turkish", "Fixes from your reports"],
 		"0.4.5's nine notes, in order"
 	);
 	assert_eq!(out["notes"][0]["text"], "Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type /polestar trail.");
