@@ -22689,6 +22689,21 @@
 		],
 		"note": "Area Denial Skunks (Mount Hyjal): six skunks repelled. The data build had read the line as kills of a Rustleaf Fox killed nearby."
 	},
+	"92065": {
+		"set": {
+			"pre": [
+				86814
+			],
+			"preAny": [
+				86814
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01): one player was offered Blackmaw Reclamation by Gatekeeper Rageroar right after handing Blackmaw Counter-Offensive in to him; players still partway through the chain were not offered it" },
+			{ "kind": "in-game-check", "ref": "#4883: Gatekeeper Rageroar did not offer it to a player partway through the Blackmaw chain" }
+		],
+		"note": "Blackmaw Reclamation (92065, Gatekeeper Rageroar, Ursolan) is the dungeon quest at the end of the Blackmaw chain: it follows Blackmaw Counter-Offensive (86814), Gorn One Eye's task after Chieftain Bloodmaw (87346), which is handed in to Rageroar. The merged data had no prerequisite, so Blackmaw Hold's pick-up guide sent players to Rageroar for it at any point; three players found him with nothing to give."
+	},
 	"92169": {
 		"set": {
 			"objectives": [

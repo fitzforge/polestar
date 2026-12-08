@@ -2987,6 +2987,23 @@ test('forever/reputation/timbermaw-hold.guide: the Blackmaw chain comes after Ne
 		assert.ok(at(list, `turnin ${pre}`, is('turnin', pre)) < at(list, `accept ${q}`, is('accept', q)), `${q} after ${pre} is handed in`);
 	}
 });
+// #4883: Blackmaw Counter-Offensive (86814), the chain's last quest, sends you to Prince Halanox, a level 55 elite,
+// and Gatekeeper Rageroar offers Blackmaw Reclamation only once it is handed in to him. Like the other elite quests
+// it is a group choice: Gorn One Eye's accept, the kill and the hand-in at Rageroar show only to a player who chose
+// to do it with a group, after Chieftain Bloodmaw (87346) is handed in.
+test('forever/reputation/timbermaw-hold.guide: Blackmaw Counter-Offensive is a group choice, after Chieftain Bloodmaw (#4883)', { skip }, (t) => {
+	const list = goals('forever/reputation/timbermaw-hold.guide');
+	const grouped = ({ step }) => (step.when || []).some((p) => p.k === 'group' && !p.neg && p.q === 86814);
+	const take = at(list, 'accept 86814', is('accept', 86814));
+	const kill = at(list, 'kill 235892', (g) => g.t === 'kill' && g.npc === 235892 && g.quest === 86814);
+	const hand = at(list, 'turnin 86814', is('turnin', 86814));
+	assert.ok(at(list, 'turnin 87346', is('turnin', 87346)) < take, 'taken after Chieftain Bloodmaw is handed in');
+	assert.ok(take < kill && kill < hand, 'accept, Prince Halanox, then the hand-in');
+	for (const [name, i] of [['accept', take], ['kill', kill], ['turnin', hand]]) assert.ok(grouped(list[i]), `${name}: only with a group`);
+	// The Blackmaw quests are in the release data only (CI's public data predates them).
+	if (!data.quests[86814]) return t.skip('release data only: no Blackmaw Counter-Offensive in this data');
+	assert.deepEqual(data.quests[86814].end.npc, [236573], 'handed in to Gatekeeper Rageroar');
+});
 // #5435: Kernda takes the Ritual Totems only from Neutral with the Timbermaw, and the levelling guides send players
 // at 53-55 to this guide for it. Its Winterfall Village step held them at level 58 (Winterfall Activity, 8464) before
 // the Unfriendly-to-Neutral grind (level 53). No hold above 55 comes before the Neutral goal; Winterfall Village waits
