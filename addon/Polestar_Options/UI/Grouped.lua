@@ -71,6 +71,9 @@ G.TREE = {
 		pages = { "guide", "questing", "map", "groundtrail", "discovery" } },
 	{ key = "qol", label = L["Quality of Life"], iconPage = "qualityoflife",
 		pages = { "qualityoflife" } },
+	-- The group finder (Polestar_Options/Quests/GroupFinder.lua), right under Quality of Life.
+	{ key = "groupfinder", label = L["Group Finder"], iconPage = "groupfinder",
+		pages = { "groupfinder" } },
 	{ key = "look", label = L["Look"], iconPage = "theme",
 		pages = { "guidewindow", "theme", "arrow", "mappins", "routelines", "buttons", "alerts", "trackers" } },
 	{ key = "setup", label = L["Setup"], iconPage = "profiles",
@@ -1944,18 +1947,17 @@ ns.On("SETTING_CHANGED", function()
 	end
 end)
 
--- The pages whose settings offer a reload when the window closes (some of
--- a look's parts are drawn once, at login): the guide window and the look
--- pages. One of them changed while the window was up: on its close a
--- reload is offered, recommended, and may be skipped. Not when the window
--- only steps aside for Move frames (O.MoveFrame), whose own bar brings it
--- back.
-G.RELOAD_PAGES = { guidewindow = true, theme = true, buttons = true, alerts = true, trackers = true }
+-- A setting whose change only shows in full after a reload says so in its
+-- spec (`reload = true`): one of them changed while the window was up, and
+-- on its close a reload is offered, recommended, and may be skipped. Settings
+-- that apply live (nearly every Guide window and Look setting does) never ask.
+-- Not when the window only steps aside for Move frames (O.MoveFrame), whose
+-- own bar brings it back.
 local reloadAsk = false
 ns.On("SETTING_CHANGED", function(path)
 	if not (shown and G.On() and type(path) == "string") then return end
 	local c = O.HomeControl(path)
-	if c and c.page and G.RELOAD_PAGES[c.page.key] then reloadAsk = true end
+	if c and c.reload then reloadAsk = true end
 end)
 
 local function offerReload()

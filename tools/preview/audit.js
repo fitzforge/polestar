@@ -108,7 +108,6 @@ function scene(file, index) {
 // card's size. `needs`: the Lua module the surface is built from (missing:
 // the surface fails, it is never skipped).
 const SURFACES = [
-	{ key: 'card-class', title: 'the class quest card above the guide window', family: 'guide', ...scene('guide-class-toast.svg', 0) },
 	{ key: 'card-dungeon', title: 'the dungeon heads-up above the guide window', family: 'guide', ...scene('guide-dungeon-toast.svg', 0) },
 	{
 		// The cards as the game raises them: QoL/Spells.lua's LEVELUP_SPELLS and

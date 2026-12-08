@@ -580,9 +580,8 @@ its source is in [apps/client](apps/client).
   your race, class, level and location, and each guide hands over to the
   next one in its chain when you finish it.
 - **Any leveling guide on its own.** Start a guide without the ones before
-  it and, when much of its quest XP follows on from an earlier guide you
-  haven't done, the window says so near the start, with a rough count of the
-  extra grinding minutes and a button that opens that earlier guide.
+  it and it fills in with nearby quests; the guide menu's suggestions list
+  such a guide after the others of its zone and level.
 - **Tabs.** Up to six guides open at once (a leveling route and a profession,
   say); quests are auto-accepted for all of them. In the compact window, two
   or more open guides show as a slim tab strip above the step bar, each with
@@ -628,6 +627,9 @@ its source is in [apps/client](apps/client).
   worn, a line points to a merchant or repairer on the way ("Repair before
   heading out: gear at 22%"), once per town visit (Options, Guide, Window,
   Dynamic Questing, Sell and repair reminders).
+  While the guide window is hidden, a new suggestion shows as a small toast
+  near the top of the screen; turn that off and only the window lists it
+  (Options, Guide, Window, Dynamic Questing, "Toast for a new suggestion").
 - **Group quests are your call.** At a quest a guide marks as a group quest,
   the guide window asks: Skip it keeps to the solo route, Do it with a group
   takes it on. "Group quests" (Options, Guide, Automation) can answer them
@@ -769,13 +771,13 @@ its source is in [apps/client](apps/client).
   Click the spot again to let it go.
 - **Nearby services.** `/polestar near repair` (trainer, a profession,
   class, weapon, reagents, vendor, food, general, arrows, bullets, ranged,
-  innkeeper,
-  bank, mailbox, auction, flight, stable) points the arrow at the quickest one to
-  reach, naming a vendor's trade; the map's tracking menu and the guide
-  window's Nearby services button list them, the button with a page of
-  vendors (food and drink, general goods, and the ammunition and bows or guns your class
-  can use) and one of the weapons a weapon master can teach you. Once you get there,
-  the arrow is back on the guide.
+  innkeeper, bank, mailbox, auction, flight, stable, battlemaster) points
+  the arrow at the quickest one to reach, naming a vendor's trade; the
+  map's tracking menu and the guide window's Nearby services button list
+  them, the button with a page of vendors (food and drink, general goods,
+  and the ammunition and bows or guns your class can use) and one of the
+  weapons a weapon master can teach you. Once you get there, the arrow is
+  back on the guide.
 - **OpenMap.** On [OpenMap](https://www.curseforge.com/wow/addons/openmap)'s
   seamless world map the trail dots carry on across zone borders and show on
   the whole-world view too. OpenMap's menu has a "Polestar trail dots" switch.
@@ -1344,7 +1346,7 @@ the gamepad interface is on.
 | `path` | Choose where to level next, where a guide offers a choice of route |
 | `route` | Show the travel route to the current target |
 | `skipleg` | Skip the travel route's current leg (a Hearthstone, flight or portal: plan the rest without it; a walk or lift: mark it done) |
-| `near <service>` | Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master |
+| `near <service>` | Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight, stable master or battlemaster |
 | `way <x> <y> [label]` | Point the arrow at x y on your current map (no argument clears it) |
 | `arrow show\|hide\|reset` | The waypoint arrow (drag it to move it); while the guide hides it (**Hide the arrow with the guide**) or Polestar is hidden, these commands, `way` and `near` say so |
 | `unlock`, `lock` | Move Polestar's frames: a box over the guide window, the arrow, the buttons, the alerts and the trackers to drag where you want them, with a grid and snapping; arrow keys nudge the one you clicked, right-click puts one back. `unlock` again, `lock`, Escape or a fight locks them |
@@ -1364,7 +1366,6 @@ the gamepad interface is on.
 | `instances [clear]` | Instance limits, runs and lockouts |
 | `dungeons [name]` | Open Dungeons, or a dungeon's page |
 | `dungeontoast [dungeon]` | Show the dungeon heads-up again (the next one due, or a dungeon) |
-| `classtoast [quest id]` | Show the class quest heads-up again (the next one due, or a quest id) |
 | `lookup [search]` | Open Lookup, optionally searching |
 | `mount` | Look up the mount of your target (or mouseover) and how to get it |
 | `alts` | Open Characters: every character on the account |

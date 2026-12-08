@@ -1,4 +1,4 @@
--- The dungeon heads-up (#836): the class quest heads-up's card (UI/ClassToast.lua)
+-- The dungeon heads-up (#836): the heads-up card (UI/ClassToast.lua)
 -- for a dungeon whose quests have opened to this character. "LEVEL 18 ·
 -- DUNGEON", "Ragefire Chasm is open to you", how many quests there are to
 -- pick up and where, and what they are worth ("+1.4 LEVELS", Dungeons.QuestXP),
@@ -31,10 +31,10 @@
 -- quests" opens the guide as the dungeon's page does, with every quest the
 -- game gives now: the player chose the run, so a quest two levels up comes
 -- along (Fitz, #3063); the button counts the guide's. At a level-up, after
--- DELAY seconds so the class quest heads-up goes first; at login, only for a
+-- DELAY seconds, once the game has the new level; at login, only for a
 -- dungeon that came due (its best-at level and its first quest's offer level
--- were reached) within LOGIN_LEVELS levels, after the class
--- quest heads-up and the class guide banner; after a quest of a dungeon's
+-- were reached) within LOGIN_LEVELS levels, after the class guide banner;
+-- after a quest of a dungeon's
 -- page is handed in (a prerequisite: its follow-ups there may open), only for
 -- that dungeon, after DELAY seconds so the completed flag has caught up.
 -- Only a level-up loads the Codex (the dungeons' pages and levels): the login
@@ -65,7 +65,7 @@ UI.DungeonToast = DT
 local LOGIN_LEVELS = 2 -- on login, dungeons that came due within this many levels
 local MIN_OPEN = 3 -- with quests still to open at later levels, this many open now
 local MIN_WORTH = 0.1 -- the quests to take now are worth at least this share of a level
-local DELAY = 1.5 -- after a level-up, so the class quest heads-up has the card first
+local DELAY = 1.5 -- after a level-up or a hand-in, once the game's level and quest flags have caught up
 local SIDE = { Alliance = "A", Horde = "H" }
 
 local function D() return ns.Dungeons end
@@ -323,91 +323,31 @@ local function checkable(mode)
 	return not ((C.InCombat and C.InCombat()) or (T and T.current))
 end
 
--- A check prices the quests' givers and enders from where the player stands
--- (Dungeons.PickupPlan -> ns.TravelCost -> Nav.EstimateTravel): each answer
--- Nav's cache lacks is a whole route plan, and a level-up empties the cache
--- (the walk's danger is the level's). Ragefire Chasm's at 15 was 12 plans in
--- one frame, 12-21 ms, 1.5 s after the level-up. So a check makes at most
--- PLANS_PER_FRAME new plans a frame, and keeps every answer it got (`kept`)
--- until it is done: a pass works its candidates out, an estimate it may not
--- make this frame answers nil and goes on a queue; the next frames make the
--- queued plans, PLANS_PER_FRAME a frame, and then a pass runs again on the
--- answers kept, until a pass needs none; then DT.Check runs on those answers
--- and finds the same card. A pickup plan made without a refused estimate is
--- kept too, as DT.Check would make it. Through 0.4.4.2 a pass was thrown away
--- at its first refusal and the next one asked again: at level 60 the plans
--- needed outnumbered both the passes (MAX_PASSES, two plans each) and Nav's
--- cache, so every login worked every candidate out 30 times (100-200 ms
--- frames) and then made the rest in one frame of over a second (harness).
+-- A check prices the quests' givers and enders from where the player stands,
+-- each answer Nav's cache lacks a whole route plan, and a level-up empties
+-- the cache (the walk's danger is the level's). Ragefire Chasm's at 15 was
+-- 12 plans in one frame, 12-21 ms, 1.5 s after the level-up. So a check makes
+-- at most PLANS_PER_FRAME new plans a frame and keeps every answer it got
+-- (Dungeons.WithKept) until it is done: a pass works its candidates out,
+-- an estimate it may not make this frame answers nil and goes on a queue; the
+-- next frames make the queued plans, PLANS_PER_FRAME a frame, and then a pass
+-- runs again on the answers kept, until a pass needs none; then DT.Check runs
+-- on those answers and finds the same card. Through 0.4.4.2 a pass was thrown
+-- away at its first refusal and the next one asked again: at level 60 the
+-- plans needed outnumbered both the passes (MAX_PASSES, two plans each) and
+-- Nav's cache, so every login worked every candidate out 30 times (100-200
+-- ms frames) and then made the rest in one frame of over a second (harness).
 -- Without Nav (straight lines, no plans) or after MAX_PASSES passes, DT.Check
 -- at once.
 local PLANS_PER_FRAME, MAX_PASSES = 2, 30
 
-local function pointKey(p)
-	if p == nil then return "player" end
-	return format("%s:%s:%s:%s:%s", tostring(p.map), tostring(p.x), tostring(p.y), tostring(p.f), tostring(p.z))
-end
-
--- fn(...) with ns.TravelCost and Dungeons.PickupPlan answering from the
--- check's `kept` answers: kept.costs (estimate key -> seconds or false), and
--- kept.offer and kept.all (dungeon key -> { plan, why }). `planning`: at most
--- PLANS_PER_FRAME new estimates, the rest queued (kept.queue) and answered
--- nil; without it every estimate is made (DT.Check).
-local function withKept(kept, planning, fn, ...)
-	local Dg, real, realPlan = D(), ns.TravelCost, D().PickupPlan
-	local Nav = ns.Nav
-	local planned, refused = 0, 0
-	ns.TravelCost = function(from, to, coarse)
-		local key = pointKey(from) .. ">" .. pointKey(to) .. (coarse and ":c" or "")
-		local v = kept.costs[key]
-		if v ~= nil then return v or nil end
-		if planning and not Nav.EstimateKnown(from, to) then
-			if planned >= PLANS_PER_FRAME then
-				refused = refused + 1
-				if not kept.queued[key] then
-					kept.queued[key] = true
-					kept.queue[#kept.queue + 1] = { key, from, to, coarse }
-				end
-				return nil
-			end
-			planned = planned + 1
-		end
-		v = real(from, to, coarse)
-		kept.costs[key] = v or false
-		return v
-	end
-	Dg.PickupPlan = function(key, offer)
-		local byKey = offer and kept.offer or kept.all
-		local hit = byKey[key]
-		if hit then return hit[1], hit[2] end
-		local before = refused
-		local plan, why = realPlan(key, offer)
-		if refused == before then byKey[key] = { plan, why } end
-		return plan, why
-	end
-	local ok, out = pcall(fn, ...)
-	ns.TravelCost, Dg.PickupPlan = real, realPlan
-	if not ok then error(out, 0) end
-	return out, refused == 0
-end
-
--- The queued estimates, PLANS_PER_FRAME of them.
-local function planQueued(kept)
-	local q, real = kept.queue, ns.TravelCost
-	for _ = 1, PLANS_PER_FRAME do
-		local e = table.remove(q, 1)
-		if not e then break end
-		local v = real(e[2], e[3], e[4])
-		kept.costs[e[1]] = v or false
-	end
-end
-
 -- DT.Check after its plans are made, a few a frame; done(shown) after it.
 local function checkSoon(level, mode, questId, done)
+	local Dg = D()
 	local passes = 0
-	local kept = { costs = {}, queue = {}, queued = {}, offer = {}, all = {} }
-	local Nav = ns.Nav
-	local planning = Nav and Nav.EstimateKnown and Nav.EstimateTravel and ns.TravelCost and true or false
+	-- No Dungeons module (it didn't load): nothing to plan, DT.Check at once.
+	local kept = Dg and Dg.Kept()
+	local planning = Dg and Dg.CanBudget() or false
 	local function step()
 		if not (planning and checkable(mode)) then
 			local shown = DT.Check(level, mode, questId)
@@ -415,19 +355,19 @@ local function checkSoon(level, mode, questId, done)
 			return
 		end
 		if #kept.queue > 0 then
-			planQueued(kept)
+			Dg.PlanQueued(kept, PLANS_PER_FRAME)
 			ns.After(0, step)
 			return
 		end
 		passes = passes + 1
 		if passes < MAX_PASSES then
-			local _, whole = withKept(kept, true, DT.Candidates, level, mode, questId)
+			local _, whole = Dg.WithKept(kept, PLANS_PER_FRAME, DT.Candidates, level, mode, questId)
 			if not whole then
 				ns.After(0, step)
 				return
 			end
 		end
-		local shown = withKept(kept, false, DT.Check, level, mode, questId)
+		local shown = Dg.WithKept(kept, nil, DT.Check, level, mode, questId)
 		if done then done(shown) end
 	end
 	step()
@@ -718,7 +658,7 @@ end)
 -- Events and the command
 ---------------------------------------------------------------------------
 
--- After the class quest heads-up (2 s) and the class guide banner (3 s);
+-- After the class guide banner (3 s);
 -- without the Codex loaded, once something loads it.
 local loggedIn, loginDue = false, false
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()

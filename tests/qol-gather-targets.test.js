@@ -15,7 +15,7 @@ const FILES = { name: 'Polestar', files: [
 	'QoL/Riding.lua', 'Quests/QuestDB.lua',
 ] };
 
-function run(goal) {
+function run(goal, beasts) {
 	const program = 'assert(_VERSION == "Lua 5.1", "requires Lua 5.1")\n' + buildProgram({
 		stubs: ['stub_qol.lua'], before: 'function GetLocale() return "enUS" end',
 		addons: [FILES], script: String.raw`
@@ -24,7 +24,9 @@ function run(goal) {
 			local q, Q = stub.qol, Polestar.QuestDB
 			Polestar.Set("qol.targetSimple", true) -- the single button's name; the list hides it
 			Q.SetMeta({ schema = 2 })
-			Q.AddChunk("npcs", 500101, 500102, "\n500101\t'Far Ogre;9000;1;1;50;50;0\n500102\t'Near Beast;9000;1;1;50;50;0\n")
+			Q.AddChunk("npcs", 500101, 500103, "\n500101\t'Far Ogre;9000;1;1;50;50;0\n500102\t'Near Beast;9000;1;1;50;50;0\n500103\t'Marsh Beast;9000;1;1;50;50;0\n")
+			${beasts ? `q.Engine.AreaBeasts = function() return { ${beasts} } end
+			Polestar.Nodes = { KindName = function(i) return i == -500103 and "Marsh Beast" or nil end }` : ''}
 			Q.AddChunk("items", 500100, 500100, "\n500100\t'Test Leather;1;500101;50;0\n")
 			q.step({ { ${goal} } })
 			local button = PolestarTargetButton
@@ -41,6 +43,12 @@ test('a gathered material never names the item droppers of other zones (#3135)',
 	const r = run('t = "collect", item = 500100, gather = { skill = "Skinning", skillLine = 393, rank = 80 }');
 	assert.doesNotMatch(r.macro, /Far Ogre/);
 	assert.notEqual(r.label, 'Far Ogre');
+});
+
+test("#5297: a skinning step's gathering area names its own beasts, not the goal's sources elsewhere", () => {
+	const r = run('t = "collect", item = 500100, gather = { skill = "Skinning", skillLine = 393, rank = 80 }, fromNpcs = { { npc = 500101, npcName = "Far Ogre" } }', '500103');
+	assert.match(r.macro, /\/targetexact Marsh Beast/);
+	assert.doesNotMatch(r.macro, /Far Ogre/);
 });
 
 test('a gathered material still names the sources written on its goal', () => {

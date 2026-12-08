@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Reiten lernen",
 	-- {npc:4752} Kildar · {npc:3362} Ogunaro Wolfrunner · {faction:76} Orgrimmar · {object:172958} Valley of Honor · {skill:762} Riding · {quest:97194} Learning to Ride
-	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 40 {npc:4752} teaches {skill:762} to Orcs for 100g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:97194}, as you train: it sends you to {npc:3362} for your free first wolf. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 40 {npc:4752} teaches {skill:762} to Orcs for 100g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:97194}, as you train: it sends you to {npc:3362} for your free first wolf. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4752} und der Zwinger von {npc:3362} stehen in der {object:172958} von {faction:76}. Auf Stufe 40 lehrt {npc:4752} Orcs {skill:762} für 100g (10% weniger bei Wohlwollend mit {faction:76}). Nimm die Quest von {npc:4752}, {quest:97194}, beim Training an: Sie schickt dich zu {npc:3362} für deinen kostenlosen ersten Wolf. Andere Rassen lernen {skill:762} und bekommen ihr eigenes kostenloses erstes Reittier beim Reitlehrer ihrer eigenen Rasse.",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}, Reitlehrer",
 
 	-- Step 2: Your free wolf
-	["Your free wolf"] = "",
+	["Your free wolf"] = "Dein kostenloser Wolf",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride · {quest:96994} Your First Riding Wolf
-	["{npc:3362} takes {quest:97194} and offers {quest:96994}: talk to each wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your wolf"] = "",
+	["{npc:3362} takes {quest:97194} and offers {quest:96994}: talk to each wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward. It's one free mount per character."] = "{npc:3362} nimmt {quest:97194} an und bietet {quest:96994} an: Sprich mit jedem Wolf am Zwinger, geh dann zu {npc:3362} zurück und wähle den aus, der dir als Belohnung gefällt. Es ist ein kostenloses Reittier pro Charakter.",
+	["pick your wolf"] = "wähle deinen Wolf aus",
 
 	-- Step 3: Wolf Riding for other races
 	-- {spell:825} Wolf Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Wähle eine Farbe",
 	-- {npc:3362} Ogunaro Wolfrunner
-	["Your first wolf is free through the quest above. {npc:3362} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first wolf is free through the quest above. {npc:3362} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Dein erster Wolf ist kostenlos über die Quest oben. {npc:3362} verkauft die anderen Farben (je 20g im Forever-Client): Kauf, welche du willst, oder keine.",
 	-- {item:1132} Horn of the Timber Wolf
 	["{item:1132}, 20g"] = "{item:1132}, 20g",
 	-- {item:5665} Horn of the Dire Wolf

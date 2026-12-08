@@ -7,8 +7,9 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-// The game events only the painter listens to (Polestar_GroundTrail/Render.lua's Render.events).
-const OWN = ['LOADING_SCREEN_ENABLED', 'LOADING_SCREEN_DISABLED', 'PLAYER_STARTED_LOOKING'];
+// The game events only the painter listens to (Polestar_GroundTrail/Render.lua's Render.events). Its
+// LOADING_SCREEN_DISABLED is left out: the core hears it too, to set early text again (Theme.lua's Fonts, #5293).
+const OWN = ['LOADING_SCREEN_ENABLED', 'PLAYER_STARTED_LOOKING'];
 
 test('off, the ground trail loads nothing and hears nothing; on, it loads and starts; off again, it lets go', () => {
 	const [out] = runAddon({

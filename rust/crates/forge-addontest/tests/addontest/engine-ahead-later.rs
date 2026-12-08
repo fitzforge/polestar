@@ -30,6 +30,8 @@ Polestar.RegisterGuide({
 	steps = {
 		{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 60, y = 60 } } },
 		{ title = "Dughan", goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 240, npcName = "Marshal Dughan", map = 1429, x = 48.5, y = 42 } } },
+		-- On past Dughan: his accept taken ahead is no end of the guide (Own.endReached).
+		{ title = "Kobolds", goals = { { t = "kill", target = "Kobold Vermin", npc = 6, count = 10, quest = 7, oi = 1, map = 1429, x = 47, y = 35 } } },
 	},
 })
 Polestar.RegisterGuide({
