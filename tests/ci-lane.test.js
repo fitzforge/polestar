@@ -530,15 +530,16 @@ test('the pretested lane: a train/ push run of forge.yml that passed on exactly 
 	assert.match(jobOf(workflow('forge.yml'), 'lane'), /\[ "\$EVENT" = push \] && \[ "\$GITHUB_REF" = refs\/heads\/next \]/);
 });
 
-// A push to next runs forge.yml's jobs on the self-hosted runners for next (polestar-next), never behind pull requests'
-// runs on GitHub's runners; pull requests, merge groups, main and tags stay on GitHub's. The addon tests' build stays
-// there for every event: its binaries are cached for the pull requests. A self-hosted job installs no toolchain and
-// saves no Rust cache.
-test("forge.yml: a push to next's jobs on the polestar-next runners, everything else on GitHub's", () => {
+// A push to next runs forge.yml's heavy jobs on the self-hosted runners for next (polestar-next), never behind pull
+// requests' runs on GitHub's runners; pull requests, merge groups, main and tags stay on GitHub's. The addon tests'
+// build stays there for every event (its binaries are cached for the pull requests), and so does the lane job (git and
+// node only: on polestar-next it would queue behind a batch pre-test's suites). A self-hosted job installs no
+// toolchain and saves no Rust cache.
+test("forge.yml: a push to next's heavy jobs on the polestar-next runners, everything else on GitHub's", () => {
 	const text = workflow('forge.yml');
 	const NEXT = "${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('[\"self-hosted\", \"polestar-next\"]') || 'ubuntu-latest' }}";
-	for (const name of ['lane', 'rust', 'addontest', 'check', 'msrv', 'wasm']) assert.match(jobOf(text, name), new RegExp(`^ {4}runs-on: ${NEXT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'), `${name} on polestar-next for next's pushes`);
-	assert.match(jobOf(text, 'addontest-bin'), /^ {4}runs-on: ubuntu-latest$/m, "the addon tests' build on GitHub's runners");
+	for (const name of ['rust', 'addontest', 'check', 'msrv', 'wasm']) assert.match(jobOf(text, name), new RegExp(`^ {4}runs-on: ${NEXT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'), `${name} on polestar-next for next's pushes`);
+	for (const name of ['lane', 'addontest-bin']) assert.match(jobOf(text, name), /^ {4}runs-on: ubuntu-latest$/m, `${name}: on GitHub's runners for every event`);
 	for (const name of ['rust', 'msrv', 'wasm']) {
 		const job = jobOf(text, name);
 		for (const m of job.matchAll(/- uses: dtolnay\/rust-toolchain@[^\n]*\n {8}if: ([^\n]*)/g)) assert.match(m[1], /^runner\.environment == 'github-hosted'/, `${name}: no toolchain install on the self-hosted runner`);

@@ -313,7 +313,9 @@ two self-hosted runners hold a read-only copy: one for pull requests
 tree (`polestar-gates`: [After a merge](#after-a-merge) and the weekly
 route run), so the gates never queue behind pull requests. Two more take
 a push to `next`'s `forge.yml` jobs (`polestar-next`) but the addon tests'
-build, whose binaries the pull requests reuse on GitHub's runners: `next`'s
+build, whose binaries the pull requests reuse on GitHub's runners, and the
+`Forge lane` job, a minute of git and node that would otherwise queue
+behind a batch pre-test's suites there: `next`'s
 run, which the next batch of merges waits for, never queues behind pull
 requests' runs there. A push to a `train/` branch is a batch pre-test: the
 next batch of merges merged onto `next` and tested before any of it

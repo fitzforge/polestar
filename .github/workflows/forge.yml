@@ -62,9 +62,11 @@ jobs:
   # the script, runs everything, but a push to next whose tree a batch pre-test's run passed
   # (`forge=pretested`, tools/ci-lane.js --pretested): the merge train merged that tree as tested, so the
   # jobs on the maintainers' runner are not run on it again, and the runner goes on to the next pre-test.
+  # It runs on GitHub's runners for every event: a minute of git and node, which on the maintainers' runner would
+  # wait behind a batch pre-test's suites before next's run could even pick its lane.
   lane:
     name: Forge lane
-    runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     # actions: read lists forge.yml's runs (a pre-test's on the same tree).
     permissions:
