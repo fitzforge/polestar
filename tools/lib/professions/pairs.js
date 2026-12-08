@@ -68,6 +68,13 @@ function blocks(text) {
 	return out;
 }
 
+// A draft step's own lines, its step line left out: a crafting draft's `when` lines mark its forks and are
+// dropped (the blend writes the fork's own, renderPair's push); a side draft's (`gates`: Fishing + Cooking's
+// lure and recipe-not-known-yet) are the step's own conditions and stay (#4885).
+function ownLines(b, gates) {
+	return b.lines.slice(1).filter((l) => gates || !/^ {2}when /.test(l));
+}
+
 const roundDown = (v) => Math.max(1, Math.floor(v / 5) * 5);
 
 // A crafting guide's draft down one way of its route's choice (`ways`): each fork of the choice gives its way's bands,
@@ -706,7 +713,7 @@ function renderPair(ctx, pair) {
 			if (/^section /.test(b.raw)) st.cum = new Map();
 			return;
 		}
-		let lines = b.lines.slice(1).filter((l) => !/^ {2}when /.test(l));
+		let lines = ownLines(b, !!side);
 		if (isTrainer(b)) {
 			lines = mergeDue({ lines: [b.lines[0], ...lines] }).slice(1);
 			if (st.sinceTrainer) lines = lines.map((l) => l.replace(/^( {2}tip )Still at the (\S+) trainer: /, '$1Back to the $2 trainer: '));
@@ -1150,4 +1157,4 @@ function renderCloth(ctx) {
 // The gathering build's spec entries (gathering/specs.js SPECS): one file each.
 const PAIR_SPECS = [...PAIRS.map((p) => ({ file: p.file, pair: p, render: (ctx) => renderPair(ctx, p).text })), { file: 'tailoring-enchanting', render: (ctx) => renderCloth(ctx).text }];
 
-module.exports = { PAIRS, PAIR_SPECS, renderPair, renderCloth, disenchant, gatherTrack, blocks };
+module.exports = { PAIRS, PAIR_SPECS, renderPair, renderCloth, disenchant, gatherTrack, blocks, ownLines };

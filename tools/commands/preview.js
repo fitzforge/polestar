@@ -2469,6 +2469,14 @@ end`,
 		],
 	},
 	{
+		file: 'options-sounds.svg',
+		title: 'Options: Setup > General: the language, then Sounds: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
+		panels: [
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("language")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("language")' },
+		],
+	},
+	{
 		file: 'recorder-window.svg',
 		title: 'The Recorder window (/psrec ui) in Polestar\'s look: a trail running on the next spot of the tour, one spot done, this session\'s trails',
 		panels: [

@@ -632,6 +632,10 @@ pair of steps is read for its ids too: a `collect` step with an NPC `target`, an
 followed by a `use-item` step with no target, makes each of the quest's event objectives a use of the
 second step's item, with the gather before it (Powering the Pylons, 96018: four Coalesced Mana
 Crystals from the Unstable Mana Rifts before each pylon, then the Pile of Pylon Parts at it).
+Without that pair, a `use-item` step with an NPC `target` makes each event objective a use of its
+item, with nothing gathered, when every `use-item` step of the quest names that one item (Rot and
+Regret, 93404: "Woodwyrd extinguished" is the Vial of Earth Song Water used on Woodwyrd); a quest
+whose steps use other items too says nothing about which one an event is.
 
 Hand-checked fixes that win over every layer and always drive the route live in
 `forever-db/corrections/mechanics.json`, by quest id, each with its `source` and `note`: `params`

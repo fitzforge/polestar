@@ -435,10 +435,10 @@ back and on a control whose category is not its page's.
 | Skin & colours (`skin`) | Theme: Colour, Names and Frames (the skin, its variant `ui.skinVariants.*`, the accent, backgrounds, names' colours, frames and motion); the game menu's button (`ui.gameMenuButton`); EllesmereUI's accent |
 | Fonts & text size (`fonts`) | Theme: Text (fonts, sizes, outline, shadow, text colours); EllesmereUI's font (`ui.matchFont`) |
 | Guide window (`window`) | The Guide window page (what it shows, when it hides, show and hide, lock and growth); Guide > While you play > Pause; Guide > Automation > Profession guides; Setup > Profiles > Install & updates; Buttons > Launcher & minimap; Gamepad; the guide menu's scale and faction |
-| Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom |
-| Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert; Shortest Path Forever |
-| Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing; Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
-| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers) |
+| Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom; the arrival sound (`nav.arrivalSound`) |
+| Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert, its sound too (`nav.alertSound`); Shortest Path Forever |
+| Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing, its sound too (`behavior.whileHereSound`); Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
+| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers); Setup > General > Sounds (but the three sounds above) |
 | Gear & rewards (`gear`) | Questing > Rewards & gear (and Talents); Quality of Life > Vendors (merchants, restock, bags) and Leveling > Trainers; `talents.*` |
 | Dungeons & lookup (`dungeons`) | Discovery > Lookup and Dungeons; Dungeons in my route (`behavior.dungeons`) and Group quests (`behavior.groupQuests`); `dungeons.*` |
 | Window positions (`positions`) | Every registered position (the guide window, the arrow, the floating button, the alerts, the trackers, the party panel); Move frames' snap and grid (`movers.*`); the minimap button's angle; the settings window's size |
@@ -705,7 +705,7 @@ Polestar.SetHideKeepsArrow(on)
 Polestar.ArrowHidden() -> bool     -- hidden and not keeping the arrow: the arrow, its travel button and arrival chime go
 Polestar.GuideShown() -> bool      -- the guide window's state shown, Polestar not hidden and not paused
 Polestar.GuideWindowOn() -> bool   -- the window's own state (ui.shown, the instance wait), hidden or not
-Polestar.PlaySound(kit, channel, arrow) / Polestar.PlaySoundFile(file, channel, arrow)
+Polestar.PlaySound(kit, channel, kind) / Polestar.PlaySoundFile(file, channel, kind)   -- kind: nil, "arrow" or "game"
 ```
 
 One switch per character hides everything Polestar shows and brings it back
@@ -783,7 +783,7 @@ How each surface hides:
   none of Polestar's buttons while it is hidden (`mayForce`), and its key
   catcher hangs off the layer.
 - Sounds go through `Polestar.PlaySound` / `PlaySoundFile`: silent while
-  hidden; one passed `arrow` (the arrival chime) is silent only while
+  hidden; one passed `"arrow"` (the arrival chime) is silent only while
   `ArrowHidden()`. Toasts and banners showing as Polestar hides are taken
   down (the rare and while-here toasts, the transport banner and notices,
   open menus), and none shows while hidden (a rare spotted, a while-here
@@ -815,6 +815,40 @@ call: a new one fails the test until it is listed, so a new surface is
 decided on. New frames on the screen take `Polestar.UIParent` as their
 parent, new sounds go through `Polestar.PlaySound`, new toasts check
 `Polestar.Hidden()`, and new map drawings hang off `view.frame`.
+
+### Sounds
+
+Every sound Polestar plays goes through `Polestar.PlaySound` /
+`PlaySoundFile` (Core/Init.lua) and has its own switch, all of them on
+Setup > General > Sounds (`Polestar_Options/UI/Sounds.lua`, their home; the
+pages of the features they sound for show references) after one for them
+all, the section's first row, "Polestar sounds" (`ui.sounds`, on by
+default): off, the wrappers play nothing, whatever the sound's own switch
+says, and every sound's switch is greyed, here and in its references ("Turn
+on Polestar sounds first.").
+
+| Sound | When | Its switch |
+|---|---|---|
+| The arrival chime (`MAP_PING`, `"arrow"`) | the arrow reaches a waypoint (Nav/Nav.lua) | `nav.arrivalSound` |
+| `while-here.ogg` | a new While you're here line (UI/WhileHere.lua) | `behavior.whileHereSound` |
+| The rare alert's sound (`rares.soundKit`) | a rare or treasure alert (Rares/Rares.lua) | `rares.sound` |
+| The ship's bell, zeppelin's horn, tram | the transport alert (Nav/Alerts.lua) | `nav.alertSound` |
+| `IG_QUEST_LIST_COMPLETE` | a class quest chain's card the first time (UI/ClassCard.lua); a heads-up card as it comes in, but a quiet one (UI/ClassToast.lua) | `ui.classCardSound` |
+| `IG_QUEST_LIST_COMPLETE` | a guide's end (UI/GuideEnd.lua) | `ui.guideEndSound` |
+| `RAID_WARNING` | a timed quest at 5 minutes, 1 minute, failed (Quests/Timed.lua) | `qol.questTimerSound` |
+| `RAID_WARNING` | breath at 10 and 4 seconds (QoL/Breath.lua) | `qol.breathWarningSound` |
+| `IG_QUEST_LOG_OPEN` / `_CLOSE` | Free mode on and off (Polestar_FreeMode/Free.lua) | `free.sound` |
+| `IG_MAINMENU_OPTION` | Polestar's button in the game menu clicked (UI/GameMenu.lua) | `ui.gameMenuSound` |
+
+The settings window's previews (a rare sound's speaker in its list, an
+alert's Play, which plays only while that sound's switch is on) go through
+the wrappers too. The Arcade's games keep the
+Sound switch in each game: Sky Jewels plays through the wrappers as
+`"game"` (silent while Polestar is hidden, whatever `ui.sounds` says), and
+Freedoom Arcade's engine plays its own (`Polestar_Arcade/src/sound.lua`, its
+aggro pause's raid warning in `main.lua`). `settings-effects.rs` plays each
+sound's moment with Polestar sounds on and off, and `hide-all.rs` fails on a
+sound played around the wrappers in any of our addons.
 
 ### Out of sight
 
@@ -11112,7 +11146,8 @@ module's setting of the same label that the words asked about match alike
 (half a point), then the filler decides: "text size", or a German "Wo ist
 die Textgröße?", finds Theme's Text size before a toast's or a tracker's. A control
 named whole, every word of its label or of one of its search terms of two
-words or more asked for (filler aside; whole or its start, or through a
+words or more asked for (filler and the word Polestar aside: "sounds" names
+Polestar sounds; whole or its start, or through a
 word's other forms or synonyms, never a typo: "slow" is not "Glow"), adds 50: "where is the xp
 tracker" puts XP tracker before the tracker's other rows, "arrow" Show
 arrow before the rows that only hold the word. A question asking to switch something
