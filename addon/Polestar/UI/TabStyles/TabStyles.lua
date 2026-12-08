@@ -410,11 +410,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		c.r:SetPoint("TOPLEFT", t, "TOPLEFT", 0, -(tt - bb - px))
 		c.r:SetPoint("BOTTOMLEFT", t, "BOTTOMLEFT", 0, 0)
 		c.r:SetWidth(w)
+		-- The line's own alpha, given back when the cut ends (a switch to the other side, another style).
+		if not c.on then c.alpha = select(4, t:GetVertexColor()) end
 		c.on = true
 		t:SetAlpha(0)
 		mirror(t)
 		for x, o in pairs(cuts) do
-			if x ~= t and o.on then o.on = false; o.l:Hide(); o.r:Hide(); x:SetAlpha(1) end
+			if x ~= t and o.on then o.on = false; o.l:Hide(); o.r:Hide(); x:SetAlpha(o.alpha or 1) end
 		end
 	end
 
