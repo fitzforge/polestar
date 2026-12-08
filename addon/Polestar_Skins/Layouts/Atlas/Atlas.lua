@@ -1646,8 +1646,19 @@ end
 local function fillTrain(f, width)
 	local advice = Core.training()
 	local trainer = not advice.guide and advice.trainer or nil
-	local place = (advice.title and advice.title ~= "" and advice.title)
-		or (trainer and (trainer.npcName or (trainer.map and Core.mapName(trainer.map)))) or nil
+	local place
+	if trainer then
+		place = trainer.npcName or (trainer.map and Core.mapName(trainer.map)) or nil
+	elseif advice.guide and type(advice.steps) == "number" then
+		if advice.steps <= 1 then
+			place = tr("Current step")
+		else
+			local inSteps = string.format(tr("In %d steps"), advice.steps)
+			place = (advice.title and advice.title ~= "") and (inSteps .. " \194\183 " .. advice.title) or inSteps
+		end
+	elseif advice.title and advice.title ~= "" then
+		place = advice.title
+	end
 	f.psTrainer = trainer
 	capsLabel(f.Label)
 	f.Label:SetText(Core.upper(tr("Training due")))
@@ -1667,7 +1678,7 @@ local function fillTrain(f, width)
 	f.Icon:SetPoint("LEFT", f, "TOPLEFT", OPT_PAD, mid)
 	f.Place:ClearAllPoints()
 	f.Place:SetPoint("RIGHT", f, "TOPRIGHT", -OPT_PAD, mid)
-	f.Place:SetWidth(math.min(f.Place:GetStringWidth() + 1, 120))
+	f.Place:SetWidth(math.min(f.Place:GetStringWidth() + 1, math.max(120, math.floor((width or 300) * 0.45))))
 	f.Text:ClearAllPoints()
 	f.Text:SetPoint("LEFT", f, "TOPLEFT", OPT_PAD + 13 + 8, mid)
 	f.Text:SetPoint("RIGHT", f.Place, "LEFT", -8, 0)
