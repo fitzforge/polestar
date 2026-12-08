@@ -2100,6 +2100,7 @@ L["Class trainer panel"] = "职业训练师面板"
 L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "在职业训练师窗口旁列出当前等级该学和可跳过的技能、本次花费总计、之后几次的花费，并在你的金币不够下次学习时发出警告。"
 L["Set aside gold for riding"] = "为骑术预留金币"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "在职业训练师面板中，对照骑术训练费用追踪你的金币（40级100金，60级1000金）。学会骑术后第一只坐骑免费。"
+L["One-Hand"] = "单手"
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "仅限联盟"

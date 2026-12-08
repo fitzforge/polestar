@@ -2160,6 +2160,7 @@ L["Class trainer panel"] = "Painel do Instrutor de classe"
 L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "Ao lado da janela do seu Instrutor de classe, lista o que comprar agora e o que pular neste nível, o total desta visita, os custos das próximas visitas e um aviso quando você não tiver ouro suficiente para a próxima visita."
 L["Set aside gold for riding"] = "Reservar ouro para montaria"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "No painel do Instrutor de classe, compara seu ouro com o treinamento de montaria (100 po no 40, 1.000 po no 60). A primeira montaria é grátis após o treinamento."
+L["One-Hand"] = "Uma Mão"
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Só Aliança"

@@ -1932,6 +1932,7 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 -- L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = ""
 -- L["Set aside gold for riding"] = ""
 -- L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = ""
+-- L["One-Hand"] = ""
 
 -- QoL/QoL.lua
 L["%dh %02dm"] = "%dh %02dm"

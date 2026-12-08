@@ -2241,6 +2241,7 @@ L["Class trainer panel"] = "직업 상급자 패널"
 L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "직업 상급자 창 옆에 이 레벨에서 지금 배울 것과 건너뛸 것, 이번 방문 총액, 다음 방문 비용을 보여주고, 다음 방문에 골드가 부족하면 경고합니다."
 L["Set aside gold for riding"] = "탈것 훈련용 골드 모으기"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "직업 상급자 패널에서 내 골드를 탈것 훈련 비용(40레벨 100골드, 60레벨 1,000골드)과 비교합니다. 첫 탈것은 훈련 후 무료입니다."
+L["One-Hand"] = "한손"
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "얼라이언스 전용"

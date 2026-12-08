@@ -2225,6 +2225,7 @@ L["Class trainer panel"] = "Панель учителя классовых на�
 L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "Рядом с окном учителя классовых навыков показывает, что купить сейчас и что пропустить на этом уровне, сумму за этот визит, стоимость следующих визитов и предупреждение, если золота на следующий визит не хватит."
 L["Set aside gold for riding"] = "Откладывать золото на верховую езду"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "На панели учителя классовых навыков сравнивает ваше золото со стоимостью обучения верховой езде (100 з. на 40-м, 1000 з. на 60-м). Первый транспорт после обучения бесплатный."
+L["One-Hand"] = "Одноручное"
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Только Альянс"
