@@ -85,8 +85,8 @@ test('a guide off the route is listed, until its quest for the item is handed in
 	assert.equal(out.after, false);
 });
 
-test('only the guides next on the route are marked near', () => {
-	const [out] = run('emit({ route = E.ItemGuides(901)[1].near == true, off = E.ItemGuides(910)[1].near == true })');
-	assert.equal(out.route, true);
-	assert.equal(out.off, false);
+test('only a guide off the route is marked far', () => {
+	const [out] = run('emit({ route = E.ItemGuides(901)[1].far == true, off = E.ItemGuides(910)[1].far == true })');
+	assert.equal(out.route, false);
+	assert.equal(out.off, true);
 });

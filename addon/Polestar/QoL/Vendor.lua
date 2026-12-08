@@ -61,7 +61,7 @@ local function junkAt(bag, slot)
 	-- Only a step or a guide next on the route keeps it, not every guide the tooltip lists.
 	if not Marks.Junk(id) and E and E.ItemGuides then
 		for _, e in ipairs(E.ItemGuides(id) or {}) do
-			if e.step or e.near then return nil end
+			if not e.far then return nil end
 		end
 	end
 	local price = Client.SlotSellPrice(bag, slot, id, info.stackCount or 1)
