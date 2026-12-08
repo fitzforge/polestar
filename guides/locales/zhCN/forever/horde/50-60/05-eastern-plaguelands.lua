@@ -389,7 +389,6 @@ return {
 
 	-- Step 85: Kernda
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood · {area:1769} Timbermaw Hold
-	-- was: ["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "只有捡到{quest:8471}且木喉要塞声望达到中立时才做。按{area:1769}声望指南可升到中立。{npc:11558}在{zone:1448}一侧通往{area:1769}的入口等着。"
 	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "只有捡到{quest:8471}且木喉要塞声望达到中立时才做：{npc:11558}在{zone:1448}一侧通往{area:1769}的入口等着。",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",

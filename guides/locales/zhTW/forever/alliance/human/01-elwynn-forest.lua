@@ -481,17 +481,14 @@ return {
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
 	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507}和{area:87}的訓練師們站在一起。她的每個任務都會給你一根{item:266158}，用來馴服她指定的野獸，之後要把法杖交還給她。岩皮野豬和幼年森林熊在{area:64}南邊的山丘遊蕩，灰色森林狼則在{area:18}東邊的樹林。",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
-	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}：用{item:15908}馴服牠"
 	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}：用{item:266158}馴服牠",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "馴服{npc:524}",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
-	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}：用{item:15908}馴服牠"
 	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}：用{item:266158}馴服牠",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "馴服{npc:1922}",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
-	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}：用{item:15908}馴服牠"
 	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}：用{item:266158}馴服牠",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "馴服{npc:822}",

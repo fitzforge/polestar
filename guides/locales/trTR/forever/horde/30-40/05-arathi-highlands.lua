@@ -118,7 +118,6 @@ return {
 	["Boulderfist camp"] = "Boulderfist kampı",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	-- was: ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "{area:272}'den doğuya çıkıp {area:1057}'dan geç ve yolu doğuya doğru takip et. Boulderfist Ogre ve Enforcer'lar (32-34) yolun güneyinde, {area:313} malikânesinin güneyinde kamp kurmuş; Enforcer'lar oradaki mağarada kalıyor."
 	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "{area:272}'den doğuya çıkıp {area:1057}'dan geç ve yolu doğuya doğru takip et. Boulderfist Ogre ve Enforcer'lar (32-34) yolun kuzeyinde, {area:313} malikânesinin güneyinde kamp kurmuş; Enforcer'lar oradaki mağarada kalıyor.",
 	["Below ground"] = "Yer altında",
 

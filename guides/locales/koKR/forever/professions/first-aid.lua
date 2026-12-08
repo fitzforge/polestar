@@ -37,7 +37,6 @@ return {
 
 	-- Step 7: Train Journeyman First Aid
 	-- {skill:129} First Aid
-	-- was: ["Journeyman {skill:129}"] = "수습 {skill:129}"
 	["Train Journeyman {skill:129}"] = "수습 {skill:129} 수련하기",
 
 	-- Step 8: Learn Heavy Linen Bandage

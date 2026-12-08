@@ -57,7 +57,6 @@ return {
 	-- {npc:268313} Black Stallion · {area:150} Menethil Harbor
 	["{npc:268313} in {area:150}"] = "{area:150}的{npc:268313}",
 	-- {npc:268313} Black Stallion · {npc:384} Katie Hunter · {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	-- was: ["The {npc:5404} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:5404}不在{npc:384}处出售：出售者是{npc:1460}，位于{zone:1437}的{area:150}马厩（无限客户端售价20金币）。除非你想要这种颜色，否则跳过。"
 	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:268313}不在{npc:384}处出售：出售者是{npc:1460}，位于{zone:1437}的{area:150}马厩（无限客户端售价20金币）。除非你想要这种颜色，否则跳过。",
 	-- {item:2411} Black Stallion Bridle · {npc:1460} Unger Statforth
 	["{item:2411}, 20g, {npc:1460}"] = "{item:2411}，20金币，{npc:1460}",

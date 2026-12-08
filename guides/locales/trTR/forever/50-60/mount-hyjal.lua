@@ -589,7 +589,6 @@ return {
 
 	-- Step 133: Mazzogore
 	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
-	-- was: ["South-west to {npc:263426}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Güneybatıya, {area:16866}'un ortasındaki {npc:263426}'e git: {npc:263394}'da olduğu gibi önce gözle gücünü em, sonra onu öldür. Gücü emilmemişken 60. seviye elittir.\nDikkat: çevresinde Doomguards (elitler, 58-59) durur: onu dışarıya, kendine çek."
 	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Güneybatıya, {area:16866}'un ortasındaki {npc:252457}'e git: {npc:263394}'da olduğu gibi önce gözle gücünü em, sonra onu öldür. Gücü emilmemişken 60. seviye elittir.\nDikkat: çevresinde Doomguards (elitler, 58-59) durur: onu dışarıya, kendine çek.",
 	["Weaken him first"] = "Önce onu zayıflat",
 

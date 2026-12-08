@@ -5835,6 +5835,7 @@ do
 					title = "{area:392}",
 					note = "Fly to {area:392} (from {area:378} if you come from the {zone:1441} guide, else from the flight master nearest you). {npc:5901} camps on the coast a short walk south of the town; fly on to the Crossroads from {area:392}.",
 					only = { classes = { "SHAMAN" } },
+					skipto = { { to = "tarren-mill", when = { k = "turnedin", neg = true, q = 1153 } } },
 					goals = {
 						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
 						{ t = "turnin", quest = 220, title = "Call of Water", npc = 5901, npcName = "Islen Waterseer", map = 1413, x = 65.77, y = 43.76, z = 6, note = "{npc:5901}: your {item:6637}, for the brazier", rewards = { items = { { item = 6637, itemName = "Water Sapta" } } } },
@@ -5844,6 +5845,7 @@ do
 				{
 					title = "Fly to the Crossroads",
 					only = { classes = { "SHAMAN" } },
+					skipto = { { to = "tarren-mill", when = { k = "turnedin", neg = true, q = 1153 } } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "{area:392} flight master", map = 1413, x = 63.1, y = 37.1, f = "e" },
@@ -5854,6 +5856,7 @@ do
 					title = "Fly to the Crossroads",
 					note = "Fly to the Crossroads: from {area:378} if you come from the {zone:1441} guide, else from the flight master nearest you.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "MAGE", "WARLOCK", "DRUID" } },
+					skipto = { { to = "tarren-mill", when = { k = "turnedin", neg = true, q = 1153 } } },
 					via = true,
 					goals = {
 						{ t = "fly", location = "Crossroads", node = 25 },
@@ -5958,6 +5961,7 @@ do
 				{
 					title = "{area:272}",
 					note = "The {quest:567} poster hangs by the inn; {npc:2216} stands inside it. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it.",
+					label = "tarren-mill",
 					goals = {
 						{ t = "accept", quest = 567, title = "Dangerous!", object = 2008, objName = "Dangerous!", minLevel = 19, qlvl = 28, map = 1424, x = 62.47, y = 19.72, z = 58.1, note = "{quest:567}, the poster by the inn" },
 						{ t = "accept", quest = 509, title = "Elixir of Agony", npc = 2216, npcName = "Apothecary Lydon", minLevel = 24, qlvl = 28, map = 1424, x = 61.41, y = 19.09, z = 57.6, note = "{npc:2216}, inside" },

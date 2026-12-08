@@ -481,17 +481,14 @@ return {
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
 	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507}은(는) {area:87} 상급자들과 함께 있습니다. 그녀의 퀘스트마다 지정한 야수용 {item:266158}이(가) 주어지며, 막대는 그녀에게 돌려줍니다. 바위가죽 멧돼지와 어린 숲 곰은 {area:64} 남쪽 언덕을, 회색 숲 늑대는 {area:18} 동쪽 숲을 돌아다닙니다.",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
-	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: {item:15908}(으)로 길들이기"
 	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}: {item:266158}(으)로 길들이기",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "{npc:524} 길들이기",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
-	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}: {item:15908}(으)로 길들이기"
 	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}: {item:266158}(으)로 길들이기",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "{npc:1922} 길들이기",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
-	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}: {item:15908}(으)로 길들이기"
 	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}: {item:266158}(으)로 길들이기",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "{npc:822} 길들이기",

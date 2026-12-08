@@ -37,7 +37,6 @@ return {
 
 	-- Step 7: Train Journeyman First Aid
 	-- {skill:129} First Aid
-	-- was: ["Journeyman {skill:129}"] = "{skill:129} (Profissional)"
 	["Train Journeyman {skill:129}"] = "Treine {skill:129} (Profissional)",
 
 	-- Step 8: Learn Heavy Linen Bandage

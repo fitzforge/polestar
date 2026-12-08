@@ -223,10 +223,8 @@ return {
 	-- {quest:97203} Learning to Ride
 	["{quest:97203}: take it as you train"] = "",
 	-- {npc:4773} Velma Warnam
-	-- was: ["{npc:4773}, riding trainer"] = "탈것 타기 상급자 {npc:4773}"
 	["{npc:4773}, riding trainer"] = "{npc:4773}, 탈것 상급자",
 	-- {npc:4731} Zachariah Post · {npc:4773} Velma Warnam · {area:159} Brill
-	-- was: ["Skeletal horses: {npc:4731}, beside {npc:4773} in {area:159}."] = "해골마: {area:159}의 {npc:4773} 옆의 {npc:4731}"
 	["Skeletal horses: {npc:4731}, beside {npc:4773} in {area:159}."] = "해골마: {area:159}의 {npc:4773} 옆에 있는 {npc:4731}.",
 
 	-- Step 53: Learning to Ride to Zachariah Post

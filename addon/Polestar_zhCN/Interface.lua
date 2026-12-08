@@ -1119,6 +1119,8 @@ L["All of Polestar: %s -> %s (%s was garbage)"] = "Polestar 合计：%s -> %s（
 L["Show Polestar's memory before and after a full garbage collection"] = "显示完整垃圾回收前后 Polestar 的内存"
 L["List gear upgrades ahead on your route"] = "列出路线前方的装备提升"
 L["Go to a place"] = "前往某个地点"
+L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "已清除此指南的所有勾选、跳过和保存的步骤。指南将从你可接的第一个任务开始。"
+L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "全部重置：清除当前指南的所有勾选和跳过，包括你最近任务进度之前的部分"
 
 -- Theme/Theme.lua
 L["Dusk"] = "黄昏"
@@ -1848,6 +1850,9 @@ L["Press to equip it."] = "按下即可装备"
 L["Click to disenchant it."] = "点击分解"
 L["%s ×%d"] = "%s ×%d"
 L["Targets any of: %s"] = "可选中以下任意目标：%s"
+L["Click again for the next name."] = "再次点击切换下一个名字。"
+L["Click to target it."] = "点击以选中它。"
+L["Right-click for its settings."] = "右键点击打开其设置。"
 
 -- QoL/XP.lua
 L["Level %d"] = "等级 %d"
@@ -1862,6 +1867,10 @@ L["Level %d: %s, %s, %s%s"] = "等级 %d：%s，%s，%s%s"
 L[" (partial)"] = "（不完整）"
 L["XP per hour, time to level and level splits"] = "每小时经验、升级时间和各级用时"
 L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "经验追踪器已关闭（设置 > 便利功能 > 练级）。"
+L["1 earlier level saved: /polestar xp all"] = "已保存 1 个之前的等级：/polestar xp all"
+L["%d earlier levels saved: /polestar xp all"] = "已保存 %d 个之前的等级：/polestar xp all"
+L["No finished level saved yet: each level is saved when you reach the next."] = "尚未保存已完成的等级：每个等级会在你升到下一级时保存。"
+L["%d levels: %s, %s, %s"] = "%d 个等级：%s，%s，%s"
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "金钱不足，无法修理（%s）。"
@@ -2101,7 +2110,8 @@ L["Set aside gold for riding"] = "为骑术预留金币"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "在职业训练师面板中，对照骑术训练费用追踪你的金币（40级100金，60级1000金）。学会骑术后第一只坐骑免费。"
 L["One-Hand"] = "单手"
 
--- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
+L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在游戏的经验条及其鼠标提示中显示可交还的已完成任务的经验值。右键点击经验条可选择计入哪些任务。"
+
 -- Lookup/Sources.lua
 L["Alliance only"] = "仅限联盟"
 L["Horde only"] = "仅限部落"
@@ -3677,23 +3687,6 @@ L["Until I resume it"] = "手动恢复"
 L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = "列出专业指南仍需从拍卖行购买的材料，以及各自的数量和已知价格。也可从指南窗口菜单或步骤中的采购清单打开。"
 L["Items for your other guides"] = "其他指南需要的物品"
 L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "也提示另一个打开的指南标签当前步骤需要的物品（烹饪指南的肉、任务物品），当附近的生物会掉落它时。拾取的数量会计入那里。"
--- L["A pause outside a dungeon lasts"] = ""
--- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
--- L["Until I resume it"] = ""
--- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
--- L["Liminal Passage tips"] = ""
--- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
-L["The language Polestar shows and the sounds it plays."] = "Polestar 显示的语言和播放的声音。"
--- L["Liminal Passage tips"] = ""
--- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
--- L["Wait for Wayfarer"] = ""
--- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
--- L["Turkish"] = ""
-L["Liminal Passage tips"] = "阈限通道提示"
-L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = "法师长途旅行时，在旅店或城市中休息时，若阈限通道卷轴能将你传送到位于旅店的队友身边并节省时间，或该去拍卖行购买卷轴时，会提醒你。只是提醒：卷轴需要你自己使用。"
-L["Wait for Wayfarer"] = "等待Wayfarer"
-L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "每次自动接受任务、交还任务和选择奖励前等待200毫秒，让Wayfarer有时间察觉并读取窗口。"
-L["Turkish"] = "土耳其语"
 L["Liminal Passage tips"] = "阈限通道提示"
 L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = "法师长途旅行时，在旅店或城市中休息时，若阈限通道卷轴能将你传送到位于旅店的队友身边并节省时间，或该去拍卖行购买卷轴时，会提醒你。只是提醒：卷轴需要你自己使用。"
 L["Wait for Wayfarer"] = "等待Wayfarer"
@@ -4213,7 +4206,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar编写，20级前�
 L["Polestar, with ForeverDB's talent data"] = "Polestar编写，使用ForeverDB天赋资料"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB的练级方案（按30级进度调整）"
--- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
+L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = "死亡之愿是对付精英的强力冷却技能，也能解除恐惧。它还能解锁嗜血。"
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "交由 Shortest Path Forever 导航"
@@ -4659,6 +4652,11 @@ L["%s not found nearby."] = "附近未找到 %s。"
 L["Polestar quest items"] = "Polestar 任务物品"
 L["Polestar quest leftovers"] = "Polestar 任务遗留物品"
 L["Related quests completed (likely safe to delete)"] = "相关任务已完成（通常可以删除）"
+L["Grey"] = "灰色"
+L["Not in your log"] = "不在你的任务日志中"
+L["Not for you"] = "不适用于你"
+L["Its quest is grey: abandon it, then this is likely safe to delete"] = "其任务已变灰：放弃该任务后，此物品通常可以删除"
+L["No quest needs this any more (likely safe to delete)"] = "已没有任务需要此物品（通常可以删除）"
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "所需任务："
@@ -5208,6 +5206,8 @@ L["Quiet"] = "安静"
 L["Half seen out of combat, no glow and no background plate."] = "非战斗时半透明，不发光，没有背景底板。"
 L["The floating button's size. The switch beside it shows it: a small Polestar button you can put anywhere on the screen. Click to hide or show Polestar, right-click for a menu, drag to move it."] = "浮动按钮的大小。旁边的开关可显示它：一个可以放在屏幕任意位置的小 Polestar 按钮。点击可隐藏或显示 Polestar，右键点击打开菜单，拖动可移动。"
 L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = "任务物品、炉石、目标和稀有怪按钮，以及箭头上的旅行按钮、浮动按钮和小地图按钮。"
+L["Dock to window"] = "停靠到窗口"
+L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = "按钮排成一行，位于指南窗口底部并随窗口移动。窗口隐藏时，按钮会浮动在你上次放置的位置。"
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "已导入为 %s，正在使用。"
@@ -5618,7 +5618,7 @@ L["Every alert and card bigger, its text with it."] = "所有提醒和卡片更�
 L["Lined up"] = "排成队列"
 L["The rare alert, the transport banner and While you're here line up one under the other."] = "稀有提醒、交通横幅和“附近事项”上下排列。"
 L["Alerts"] = "提醒"
--- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
+L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = "以像素和占屏幕的比例表示：点击数字可输入像素值，或拖动窗口角落的手柄。在“自动”模式下修改会切换为“固定”。整个窗口保持在此范围内：较长的步骤可滚动。"
 L["Transport"] = "交通"
 L["Transport sound"] = "交通提示音"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "稀有提醒、交通横幅、提醒卡片和职业任务卡片：它们的大小、外观、动效、声音和显示时长。"
@@ -5748,6 +5748,8 @@ L["%d frames moved since you unlocked. Discard puts them back where they stood."
 -- UI/GuideFrameMenu.lua
 L["Quick settings"] = "快速设置"
 L["Open tabs (%d)"] = "已打开的标签页（%d）"
+L["Reset everything"] = "全部重置"
+L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "清除此指南中所有勾选、跳过的步骤和保存的步骤，包括你最近任务进度之前的部分。指南将从你可接的第一个任务开始。"
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "与任务给予者对话时自动接受指南中的任务。"
@@ -6062,9 +6064,9 @@ L["The rows take the full width. Polestar keeps this for all your characters."] 
 L["A live view of what these settings change, beside the rows."] = "在设置行旁实时显示这些设置所改变的内容。"
 L["Preview"] = "预览"
 L["Unpin from the sidebar"] = "从侧边栏取消固定"
--- L["%d left out"] = ""
--- L["Right-click to choose which quests count"] = ""
--- L["Quests that count on the XP bar"] = ""
+L["%d left out"] = "%d 个未计入"
+L["Right-click to choose which quests count"] = "右键点击选择计入哪些任务"
+L["Quests that count on the XP bar"] = "计入经验条的任务"
 L["Pin to the sidebar"] = "固定到侧边栏"
 L["The sidebar holds eight pinned settings: unpin one first."] = "侧边栏最多固定八项设置：请先取消固定一项。"
 L["Reset this page…"] = "重置此页…"
@@ -6869,30 +6871,7 @@ L["Stay"] = "留下"
 -- Nearby.lua
 L["Near %s: the finder is open, Find a group is one click away."] = "靠近%s：查找器已打开，点击一下即可“寻找小队”。"
 
--- Door.lua
--- L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = ""
--- L["Debug off."] = ""
--- L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = ""
--- QoL/TargetAccountMacro.lua
--- L["No free account macro slot for the %s macro: delete one in /macro and it is made then."] = ""
--- L["Made the %s macro in your account macros (/macro, General): drag it to an action bar."] = ""
-
--- QoL/Enchant.lua
--- L["Replaced %s with %s."] = ""
--- L["Replaced the enchant."] = ""
-
 -- UI/LiminalCard.lua
--- L["Liminal Passage tips are off. Turn them back on under Settings > Guide > Arrow & routes > Routes."] = ""
--- L["LIMINAL PASSAGE"] = ""
--- L["Use a Scroll of Liminal Passage"] = ""
--- L["%s rests at %s. The scroll takes you there and saves about %s on this trip."] = ""
--- L["You and your party member must both rest in an inn or a city, out of combat."] = ""
--- L["Buy Scrolls of Liminal Passage"] = ""
--- L["A Mage can teleport to a party member who rests in an inn or a city. You carry no scroll, and this trip is long."] = ""
--- L["The auction house sells them."] = ""
-L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = "调试已开启：查找器的通信和隐藏的聊天通知将显示在聊天框中。"
-L["Debug off."] = "调试已关闭。"
-L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder：打开面板。其他命令：search、stop、announce、on、off、test、reset、debug。"
 
 -- UI/Sounds.lua
 L["Polestar sounds"] = "Polestar 声音"

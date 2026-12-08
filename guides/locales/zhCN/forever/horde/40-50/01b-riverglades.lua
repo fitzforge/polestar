@@ -314,7 +314,6 @@ return {
 
 	-- Step 66: Powderfuse Port
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:259962} Fimbo Greasemitz
-	-- was: ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "向东南下山前往海岸上的地精港口{area:16727}。{npc:255897}在码头西端摆摊，{npc:259962}在旅店旁做饭，{npc:259961}在北码头工作。"
 	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "向东南下山前往海岸上的地精港口{area:16727}。{npc:255897}在码头西端摆摊。{npc:259962}在旅店旁做饭。",
 	-- {object:628948} WANTED! · {npc:260235} Trapclaw
 	["The {object:628948} poster by the inn: {npc:260235}"] = "旅店旁的{object:628948}告示：{npc:260235}",

@@ -753,6 +753,8 @@ L["All of Polestar: %s -> %s (%s was garbage)"] = "Ganz Polestar: %s -> %s (%s f
 L["Show Polestar's memory before and after a full garbage collection"] = "Polestars Speicher vor und nach einer vollständigen Speicherbereinigung zeigen"
 -- L["Go to a place"] = ""
 -- L["List gear upgrades ahead on your route"] = ""
+-- L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = ""
+-- L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = ""
 
 -- Core/Engine.lua
 L["Quest"] = "Quest"
@@ -1191,6 +1193,10 @@ L["%s XP/h"] = "%s EP/h"
 L["%s to level"] = "%s bis zur nächsten Stufe"
 L["%d quests"] = "%d Quests"
 L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "Der EP-Tracker ist aus (Einstellungen > Komfort > Leveln)."
+-- L["1 earlier level saved: /polestar xp all"] = ""
+-- L["%d earlier levels saved: /polestar xp all"] = ""
+-- L["No finished level saved yet: each level is saved when you reach the next."] = ""
+-- L["%d levels: %s, %s, %s"] = ""
 
 -- Rares/Toast.lua
 L["Dismiss"] = "Verwerfen"
@@ -4008,6 +4014,9 @@ L["Press to equip it."] = "Drücken, um es anzulegen."
 L["Click to disenchant it."] = "Klicken, um es zu entzaubern."
 -- L["%s ×%d"] = ""
 -- L["Targets any of: %s"] = ""
+-- L["Click again for the next name."] = ""
+-- L["Click to target it."] = ""
+-- L["Right-click for its settings."] = ""
 
 -- Core/Import.lua
 L["Imported"] = "Importiert"
@@ -4509,6 +4518,11 @@ L["%d/%d (not accepted)"] = "%d/%d (nicht angenommen)"
 L["Polestar quest items"] = "Polestar-Questgegenstände"
 L["Polestar quest leftovers"] = "Polestar-Questreste"
 L["Related quests completed (likely safe to delete)"] = "Zugehörige Quests abgeschlossen (wahrscheinlich gefahrlos löschbar)"
+-- L["Grey"] = ""
+-- L["Not in your log"] = ""
+-- L["Not for you"] = ""
+-- L["Its quest is grey: abandon it, then this is likely safe to delete"] = ""
+-- L["No quest needs this any more (likely safe to delete)"] = ""
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "Benötigt für:"
@@ -5083,6 +5097,8 @@ L["Quiet"] = "Ruhig"
 L["Half seen out of combat, no glow and no background plate."] = "Außerhalb des Kampfes halb sichtbar, kein Leuchten und keine Hintergrundplatte."
 L["The floating button's size. The switch beside it shows it: a small Polestar button you can put anywhere on the screen. Click to hide or show Polestar, right-click for a menu, drag to move it."] = "Die Größe des schwebenden Buttons. Der Schalter daneben zeigt ihn: ein kleiner Polestar-Button, den du überall auf den Bildschirm setzen kannst. Klicken blendet Polestar aus oder ein, Rechtsklick öffnet ein Menü, Ziehen verschiebt ihn."
 L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = "Die Buttons für Questgegenstand, Ruhestein, Ziel und Seltene, der Reise-Button am Pfeil, der schwebende Button und der Minikarten-Button."
+-- L["Dock to window"] = ""
+-- L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = ""
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "Als %s importiert und jetzt aktiv."
@@ -5624,6 +5640,8 @@ L["%d frames moved since you unlocked. Discard puts them back where they stood."
 -- UI/GuideFrameMenu.lua
 L["Quick settings"] = "Schnelleinstellungen"
 L["Open tabs (%d)"] = "Offene Tabs (%d)"
+-- L["Reset everything"] = ""
+-- L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = ""
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "Nimmt die Quests des Guides an, wenn du mit ihren Questgebern sprichst."

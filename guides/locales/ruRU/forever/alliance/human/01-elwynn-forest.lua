@@ -481,17 +481,14 @@ return {
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
 	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507} стоит рядом с учителями в {area:87}. К каждому ее заданию прилагается {item:266158} для названного ею зверя, и жезл нужно вернуть ей. Каменношкурые вепри и молодые лесные медведи бродят по холмам к югу от {area:64}, серые лесные волки – по лесу к востоку от {area:18}.",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
-	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: приручите с помощью предмета {item:15908}"
 	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}: приручите с помощью предмета {item:266158}",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "Приручить: {npc:524}",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
-	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}: приручите с помощью предмета {item:15908}"
 	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}: приручите с помощью предмета {item:266158}",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "Приручить: {npc:1922}",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
-	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}: приручите с помощью предмета {item:15908}"
 	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}: приручите с помощью предмета {item:266158}",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "Приручить: {npc:822}",

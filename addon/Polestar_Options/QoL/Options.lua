@@ -326,7 +326,7 @@ do
 				own(L["Mount"] .. ": " .. nm("spell", 458, "Brown Horse"), nil, "textDim"), own(L["/pole mount: how to get it"], nil, "textMuted") } }
 		end,
 		["qol.itemMarks"] = function()
-			return { title = title("Broken Fang", GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
+			return { title = title(nm("item", 7073, "Broken Fang"), GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
 		end,
 	}
 	-- Whether a setting's home is registered in this build: the talent plan's

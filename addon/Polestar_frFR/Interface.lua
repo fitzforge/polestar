@@ -1273,6 +1273,8 @@ L["All of Polestar: %s -> %s (%s was garbage)"] = "Tout Polestar : %s -> %s (%s 
 L["Show Polestar's memory before and after a full garbage collection"] = "Afficher la mémoire de Polestar avant et après un nettoyage complet de la mémoire"
 -- L["Go to a place"] = ""
 -- L["List gear upgrades ahead on your route"] = ""
+-- L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = ""
+-- L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = ""
 
 -- Theme/Theme.lua
 L["Dusk"] = "Crépuscule"
@@ -2002,6 +2004,9 @@ L["Press to equip it."] = "Appuyez pour l'équiper."
 -- L["Click to disenchant it."] = ""
 -- L["%s ×%d"] = ""
 -- L["Targets any of: %s"] = ""
+-- L["Click again for the next name."] = ""
+-- L["Click to target it."] = ""
+-- L["Right-click for its settings."] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Niveau %d"
@@ -2016,6 +2021,10 @@ L["Level %d: %s, %s, %s%s"] = "Niveau %d : %s, %s, %s%s"
 L[" (partial)"] = " (partiel)"
 L["XP per hour, time to level and level splits"] = "XP par heure, temps avant niveau et temps par niveau"
 L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "Le suivi d'XP est désactivé (Réglages > Confort de jeu > Progression)."
+-- L["1 earlier level saved: /polestar xp all"] = ""
+-- L["%d earlier levels saved: /polestar xp all"] = ""
+-- L["No finished level saved yet: each level is saved when you reach the next."] = ""
+-- L["%d levels: %s, %s, %s"] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "Pas assez d'argent pour réparer (%s)."
@@ -2255,6 +2264,7 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 -- L["One-Hand"] = ""
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
+
 -- Lookup/Sources.lua
 L["Alliance only"] = "Alliance uniquement"
 L["Horde only"] = "Horde uniquement"
@@ -4795,6 +4805,11 @@ L["%s not found nearby."] = "%s introuvable à proximité."
 L["Polestar quest items"] = "Objets de quête Polestar"
 L["Polestar quest leftovers"] = "Restes de quêtes Polestar"
 L["Related quests completed (likely safe to delete)"] = "Quêtes associées terminées (sans doute supprimable)"
+-- L["Grey"] = ""
+-- L["Not in your log"] = ""
+-- L["Not for you"] = ""
+-- L["Its quest is grey: abandon it, then this is likely safe to delete"] = ""
+-- L["No quest needs this any more (likely safe to delete)"] = ""
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "Requis pour :"
@@ -5344,6 +5359,8 @@ L["Quiet"] = "Discrets"
 L["Half seen out of combat, no glow and no background plate."] = "À demi visibles hors combat, sans lueur ni plaque de fond."
 L["The floating button's size. The switch beside it shows it: a small Polestar button you can put anywhere on the screen. Click to hide or show Polestar, right-click for a menu, drag to move it."] = "La taille du bouton flottant. L'interrupteur à côté l'affiche : un petit bouton Polestar que vous pouvez placer n'importe où à l'écran. Cliquez pour masquer ou afficher Polestar, clic droit pour un menu, faites-le glisser pour le déplacer."
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = ""
+-- L["Dock to window"] = ""
+-- L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = ""
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "Importé sous le nom %s, désormais utilisé."
@@ -5759,7 +5776,6 @@ L["Transport"] = "Transport"
 L["Transport sound"] = "Son de transport"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "L'alerte de rare, le bandeau de transport, la carte d'avertissement et la carte de quête de classe : leur taille, leur apparence, leurs animations, leur son et leur durée à l'écran."
 -- L["Card chime"] = ""
--- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = ""
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
 
 -- UI/Looks/Trackers.lua
@@ -5886,6 +5902,8 @@ L["%d frames moved since you unlocked. Discard puts them back where they stood."
 -- UI/GuideFrameMenu.lua
 L["Quick settings"] = "Réglages rapides"
 L["Open tabs (%d)"] = "Onglets ouverts (%d)"
+-- L["Reset everything"] = ""
+-- L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = ""
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "Accepte les quêtes du guide quand vous parlez à leurs donneurs de quête."
