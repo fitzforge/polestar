@@ -2999,7 +2999,6 @@ L["Skipped"] = "Пропущено"
 L["Finished, %d skipped"] = "Завершено, пропущено: %d"
 L["All %d done"] = "Выполнены все %d"
 L["Click to open its page."] = "Щелкните, чтобы открыть страницу."
-L["Then any of: %s"] = "Затем любое из: %s"
 L["Not seen on Forever yet"] = "Ещё не замечено в Forever"
 
 -- UI/Dungeons.lua
@@ -7232,3 +7231,4 @@ L["Change it later with %s"] = "Изменить позже можно кома�
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Если рядом нет заданий, первой идет зона с наибольшим числом заданий для вашего уровня, а стрелка ведет к тем, кто их дает."
 -- L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Показывает опыт за выполненные задания, которые можно сдать, на полосе опыта игры и в ее подсказке."
+-- L["Then any of: %s"] = "Затем любое из: %s"

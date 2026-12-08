@@ -96,13 +96,14 @@ local function attach(bar)
 		frame.bar = bar
 		frame:SetParent(bar)
 		frame:ClearAllPoints()
-		frame:SetAllPoints(bar.StatusBar)
+		frame:SetAllPoints(type(bar.StatusBar) == "table" and bar.StatusBar or bar)
 	end
 	-- Strata and levels only where they differ: each set re-sorts the frame
 	-- and its children, and a refresh runs on every kill's XP.
-	if frame:GetFrameStrata() ~= "MEDIUM" then frame:SetFrameStrata("MEDIUM") end
-	local overlay = bar.OverlayFrame
-	local level = max(1, (overlay and overlay:GetFrameLevel() or bar:GetFrameLevel()) - 1)
+	local barStrata = bar.GetFrameStrata and bar:GetFrameStrata() or "MEDIUM"
+	if frame:GetFrameStrata() ~= barStrata then frame:SetFrameStrata(barStrata) end
+	local overlay = type(bar.OverlayFrame) == "table" and bar.OverlayFrame or nil
+	local level = overlay and overlay.GetFrameLevel and max(1, overlay:GetFrameLevel() - 1) or ((bar:GetFrameLevel() or 1) + 1)
 	if frame:GetFrameLevel() ~= level then frame:SetFrameLevel(level) end
 	local tick = type(bar.ExhaustionTick) == "table" and bar.ExhaustionTick or nil
 	local rested = frame.Rested
@@ -126,8 +127,22 @@ local function xpTooltip()
 	return GetAppropriateTooltip and GetAppropriateTooltip() or GameTooltip
 end
 
+-- Whether `owner` is FlareUI_XPBar.Left currently displaying a non-XP bar
+-- (Reputation, Honor, Pet XP): never attach an Experience/Quest XP tooltip there.
+local function isFlareNonXP(owner)
+	local flare = _G.FlareUI_XPBar
+	if not (type(flare) == "table" and type(flare.Left) == "table" and owner == flare.Left) then return false end
+	local info = owner.info
+	if type(info) == "table" and info.kind ~= nil and info.kind ~= "xp" then return true end
+	return owner ~= QoL.XPMark.Bar()
+end
+
 local function tooltip(owner)
-	if ns.Hidden() or not QoL.On("questXPOverlay") or (QuestXP.total <= 0 and QuestXP.left <= 0) then return end
+	if ns.Hidden() or not QoL.On("questXPOverlay") or (QuestXP.total <= 0 and QuestXP.left <= 0)
+		or not (QuestXP.limit and QuestXP.limit > 0)
+		or isFlareNonXP(owner) then
+		return
+	end
 	local tip = xpTooltip()
 	if not tip then return end
 	if tip:IsShown() then
@@ -238,12 +253,39 @@ local function hookBars()
 	local info, manager = StatusTrackingBarInfo, StatusTrackingBarManager
 	local exp = type(info) == "table" and type(info.BarsEnum) == "table" and info.BarsEnum.Experience
 	local containers = exp and type(manager) == "table" and manager.barContainers
-	if type(containers) ~= "table" then return end
-	for i = 1, #containers do
-		local bars = containers[i].bars
-		local bar = type(bars) == "table" and bars[exp]
-		if bar and bar.HookScript then hook(bar) end
+	if type(containers) == "table" then
+		for i = 1, #containers do
+			local bars = containers[i].bars
+			local bar = type(bars) == "table" and bars[exp]
+			if bar and bar.HookScript then hook(bar) end
+		end
 	end
+	local flare = _G.FlareUI_XPBar
+	if type(flare) == "table" then
+		if flare.HookScript and not hookedShows[flare] then
+			flare:HookScript("OnShow", function() schedule() end)
+			hookedShows[flare] = true
+		end
+		local left = flare.Left
+		if type(left) == "table" and left.HookScript then hook(left) end
+	end
+end
+
+-- Whether `bar` is hidden by its own container or another UI addon rather than
+-- by Alt+Z hiding UIParent: a parked hidden Blizzard bar must not keep or
+-- compute a quest XP overlay while UIParent is shown (or while an ancestor
+-- below UIParent is hidden).
+local function hiddenByParent(bar)
+	if not (bar.IsVisible and not bar:IsVisible()) then return false end
+	if UIParent and UIParent.IsShown and not UIParent:IsShown() then
+		local p = bar.GetParent and bar:GetParent()
+		while p and p ~= UIParent do
+			if p.IsShown and not p:IsShown() then return true end
+			p = p.GetParent and p:GetParent()
+		end
+		return false
+	end
+	return true
 end
 
 function QuestXP.Refresh()
@@ -253,7 +295,12 @@ function QuestXP.Refresh()
 	end
 	hookBars()
 	local bar = QoL.XPMark.Bar()
-	if not bar then if frame then frame:Hide() end; return end
+	if not bar or hiddenByParent(bar) then
+		if frame then frame:Hide() end
+		QuestXP.total, QuestXP.count = 0, 0
+		dirty = true
+		return
+	end
 	local xp = C.Readable(UnitXP and UnitXP("player"))
 	local limit = C.Readable(UnitXPMax and UnitXPMax("player"))
 	local level = C.Readable(UnitLevel and UnitLevel("player"))

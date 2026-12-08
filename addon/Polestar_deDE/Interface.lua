@@ -2657,7 +2657,6 @@ L["Skipped"] = "Übersprungen"
 L["Finished, %d skipped"] = "Abgeschlossen, %d übersprungen"
 L["All %d done"] = "Alle %d erledigt"
 L["Click to open its page."] = "Klicken, um seine Seite zu öffnen."
-L["Then any of: %s"] = "Danach eine beliebige von: %s"
 L["Not seen on Forever yet"] = "Auf Forever noch nicht gesehen"
 
 -- QoL/Options.lua
@@ -7106,3 +7105,4 @@ L["Change it later with %s"] = "Später änderbar mit %s"
 -- L["+%d more steps left out"] = "+%d weitere Schritte ausgelassen"
 -- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Solange die nächste Etappe der Route dein Ruhestein, ein Teleport oder ein Gegenstand ist, zeigt der Pfeil dessen Symbol: Klicke auf das Symbol, um ihn zu wirken. Rechtsklicke den Pfeil, um die Etappe zu überspringen. Der Ruhestein bei den Aktions-Buttons hat einen eigenen Schalter: Schaltest du diesen hier aus, bleibt jener an."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = "Dein Ruhestein bei den Aktions-Buttons, neben dem Questgegenstand- und dem Ziel-Button, solange der Guide dich zum Ruhestein schickt; und solange die nächste Etappe der Route ein Klassenteleport oder der Ruhestein ist, genau dieser (das Symbol des Pfeils wirkt ihn auch). Belegbar. Der Reise-Button am Pfeil hat einen eigenen Schalter: Schaltest du diesen hier aus, bleibt jener an."
+-- L["Then any of: %s"] = "Danach eine beliebige von: %s"

@@ -3015,7 +3015,6 @@ L["Skipped"] = "건너뜀"
 L["Finished, %d skipped"] = "완료, %d개 건너뜀"
 L["All %d done"] = "%d개 모두 완료"
 L["Click to open its page."] = "클릭하여 페이지를 엽니다."
-L["Then any of: %s"] = "그다음 다음 중 하나: %s"
 L["Not seen on Forever yet"] = "Forever에서 아직 확인되지 않음"
 
 -- UI/Dungeons.lua
@@ -7242,3 +7241,4 @@ L["Change it later with %s"] = "나중에 %s(으)로 바꿀 수 있습니다"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "가까운 퀘스트가 없으면, 레벨에 맞는 퀘스트가 가장 많은 지역이 먼저 나오고 화살표가 퀘스트를 주는 NPC로 안내합니다."
 -- L["You're in Free mode: your own quests, planned for you."] = "자유 모드입니다: 내 퀘스트를 나에게 맞게 계획합니다."
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "제출할 수 있는 완료된 퀘스트의 경험치를 게임 경험치 바와 그 툴팁에 표시합니다."
+-- L["Then any of: %s"] = "그다음 다음 중 하나: %s"

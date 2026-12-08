@@ -3250,6 +3250,97 @@ fn xp_mark_comes_back_with_the_ui_after_an_xp_gain_while_the_ui_was_hidden() {
 	assert_eq!(out[0], json!({ "shown": true, "onScreen": true }));
 }
 
+// FlareUI replaces Blizzard's XP bar (hiding MainStatusTrackingBarContainer) with FlareUI_XPBar.Left:
+// XPMark attaches to FlareUI_XPBar.Left while it shows XP, hides when it switches to Reputation, survives
+// Alt+Z, and QuestXP attaches to it too; hovering it while it shows another bar opens no Experience tooltip.
+#[test]
+fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay() {
+	let out = run(r#"
+		local blizz = q.xpBar()
+		MainStatusTrackingBarContainer:Hide()
+		local flare = CreateFrame("Frame", "FlareUI_XPBar", UIParent)
+		flare:SetFrameStrata("MEDIUM")
+		flare:SetFrameLevel(1)
+		flare.Left = CreateFrame("StatusBar", nil, flare)
+		flare.Left:SetFrameLevel(3)
+		flare.Left:SetSize(280, 14)
+		flare.Left.info = { kind = "xp" }
+		q.engine.levelTarget = 14
+		q.step({ { t = "level", level = 14 } })
+		local mf = QoL.XPMark.frame
+		local _, rel = mf:GetPoint(1)
+		local onFlare = {
+			barMatch = QoL.XPMark.Bar() == flare.Left,
+			shown = mf:IsShown() and true or false,
+			parentMatch = mf:GetParent() == flare.Left,
+			spans = rel == flare.Left,
+			aboveFlare = mf:GetFrameLevel() > flare.Left:GetFrameLevel() + 3,
+			text = mf.Label:GetText(),
+			underGame = table.concat(stub.underGameFrames, "; "),
+		}
+		-- Alt+Z hides UIParent and brings the mark back with the UI.
+		UIParent:Hide(); q.gainXP(10); stub.runTimers(); UIParent:Show()
+		local afterAltZ = { shown = mf:IsShown() and true or false, visible = mf:IsVisible() and true or false }
+		-- Switching FlareUI_XPBar.Left to Reputation hides the stale XP mark (even though Blizzard's bar is hidden).
+		flare.Left.info.kind = "rep"
+		q.gainXP(10); stub.runTimers()
+		local onRep = mf:IsShown() and true or false
+		flare.Left.info.kind = "xp"
+		flare:Hide(); flare:Show(); stub.runTimers()
+		local backOnXP = mf:IsShown() and true or false
+
+		-- QuestXP's completed-quest fill goes on FlareUI's bar as well.
+		local ready = { [11] = true }
+		C_QuestLog.GetInfo = function(i) return i == 1 and { questID = 11, isHeader = false, isHidden = false } or nil end
+		C_QuestLog.ReadyForTurnIn = function(id) return ready[id] == true end
+		GetQuestLogRewardXP = function() return 250 end
+		q.log[11] = true
+		stub.fire("QUEST_LOG_UPDATE"); stub.runTimers()
+		local qf = QoL.QuestXP.frame
+		qf:SetSize(280, 14)
+		stub.RunScript(qf, "OnSizeChanged")
+		local qxpOnFlare = {
+			shown = qf:IsShown() and true or false,
+			parentMatch = qf:GetParent() == flare.Left,
+			level = qf:GetFrameLevel(),
+		}
+		-- Hovering FlareUI_XPBar.Left while it shows Reputation must never attach an Experience/Quest XP tooltip
+		-- (even before Refresh runs, and Refresh clears QuestXP.total when no XP bar is active).
+		flare.Left.info.kind = "rep"
+		GameTooltip:Hide()
+		stub.RunScript(flare.Left, "OnEnter")
+		local repTipBeforeRefresh = GameTooltip:IsShown() and true or false
+		stub.fire("QUEST_LOG_UPDATE"); stub.runTimers()
+		local repTotalAfterRefresh = QoL.QuestXP.total
+		GameTooltip:Hide()
+		stub.RunScript(flare.Left, "OnEnter")
+		local repTipAfterRefresh = GameTooltip:IsShown() and true or false
+		FlareUI_XPBar, GetQuestLogRewardXP, C_QuestLog.GetInfo, C_QuestLog.ReadyForTurnIn = nil, nil, nil, nil, nil
+		emit({
+			onFlare = onFlare, afterAltZ = afterAltZ, onRep = onRep, backOnXP = backOnXP,
+			qxpOnFlare = qxpOnFlare,
+			repTipBeforeRefresh = repTipBeforeRefresh, repTotalAfterRefresh = repTotalAfterRefresh,
+			repTipAfterRefresh = repTipAfterRefresh,
+		})
+	"#);
+	let r = &out[0];
+	assert_eq!(
+		r["onFlare"],
+		json!({
+			"barMatch": true, "shown": true, "parentMatch": true, "spans": true,
+			"aboveFlare": true, "text": "Guide: 14 (4 levels)", "underGame": "",
+		}),
+		"XPMark attaches cleanly above FlareUI_XPBar.Left: {r}"
+	);
+	assert_eq!(r["afterAltZ"], json!({ "shown": true, "visible": true }), "Alt+Z preserves FlareUI XPMark: {r}");
+	assert_eq!(r["onRep"], false, "switching FlareUI_XPBar.Left to rep hides the XP mark: {r}");
+	assert_eq!(r["backOnXP"], true, "returning to XP and showing FlareUI_XPBar restores the mark: {r}");
+	assert_eq!(r["qxpOnFlare"], json!({ "shown": true, "parentMatch": true, "level": 4 }), "QuestXP attaches to FlareUI_XPBar.Left: {r}");
+	assert_eq!(r["repTipBeforeRefresh"], false, "hovering non-XP FlareUI_XPBar.Left never opens QuestXP tooltip: {r}");
+	assert_eq!(r["repTotalAfterRefresh"], 0, "Refresh clears QuestXP.total when no XP bar is active: {r}");
+	assert_eq!(r["repTipAfterRefresh"], false, "hovering non-XP FlareUI_XPBar.Left after Refresh stays quiet: {r}");
+}
+
 #[test]
 fn xp_mark_on_by_default_on_quality_of_life_trackers_and_map_experience() {
 	let out = run(r#"

@@ -2934,7 +2934,6 @@ L["Skipped"] = "Pulada"
 L["Finished, %d skipped"] = "Concluída, puladas: %d"
 L["All %d done"] = "Todas as %d feitas"
 L["Click to open its page."] = "Clique para abrir a página dela."
-L["Then any of: %s"] = "Depois, qualquer uma de: %s"
 L["Not seen on Forever yet"] = "Ainda não visto no Forever"
 
 -- UI/Dungeons.lua
@@ -7174,3 +7173,4 @@ L["Change it later with %s"] = "Mude depois com %s"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Sem missões por perto, a zona com mais missões para o seu nível vem primeiro, com a seta até quem as dá."
 -- L["You're in Free mode: your own quests, planned for you."] = "Você está no modo livre: suas próprias missões, planejadas para você."
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Mostra na barra de EXP do jogo e na dica dela a EXP das missões concluídas que você pode entregar."
+-- L["Then any of: %s"] = "Depois, qualquer uma de: %s"
