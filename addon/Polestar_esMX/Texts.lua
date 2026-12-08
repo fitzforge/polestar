@@ -1362,7 +1362,7 @@ t.guides["forever/alliance/30-40/02-desolace"] = (function() return {
 		["The chest lies in the ruins south-west of {area:608}."] = "El cofre está en las ruinas al suroeste de {area:608}.",
 		["The wrecked ship lies just south-west of {npc:11863}'s tower; its chest sits beside {object:177787}."] = "El barco naufragado está justo al suroeste de la torre de {npc:11863}; su cofre está junto a {object:177787}.",
 		["Use {npc:11596}'s {item:13892} on an Aged, Dying or {npc:4702}: it becomes a tamed kodo that follows you. Walk it back to {npc:11596}'s camp; there, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: the Ancient Kodos (36-37) hit hard: tame them, don't fight them."] = "Usa {item:13892} de {npc:11596} en un kodo anciano, moribundo o {npc:4702}: se convierte en un kodo domado que te sigue. Llévalo al campamento de {npc:11596}; allí habla con el kodo: eso lo cuenta y te deja domar el siguiente. Cinco kodos, de uno en uno. Cuidado: los kodos antiguos (36-37) pegan fuerte: dómalos, no luches con ellos.",
-		["West into the {area:596} first: {npc:11438}'s {object:176751} lie among the skeletons on its western side. Just north of them an {object:417353} starts {quest:79229}, also for {npc:11438}."] = "Primero al oeste, hacia {area:596}: los {object:176751} de {npc:11438} están entre los esqueletos de su lado oeste. Justo al norte de ellos, una fogata apagada inicia {quest:79229}, también para {npc:11438}.",
+		["West into the {area:596} first: {npc:11438}'s {object:176751} lie among the skeletons on its western side. Just north of them an {object:417353} starts {quest:79229}, also for {npc:11438}."] = "Primero al oeste, hacia {area:596}: los {object:176751} de {npc:11438} están entre los esqueletos de su lado oeste. Justo al norte de ellos, una {object:417353} inicia {quest:79229}, también para {npc:11438}.",
 		["West to the shore: the Drysnap Crawlers and Pincers (33-35) on the beach and the clam beds around the wreck carry {item:15878}, about one in seven."] = "Al oeste hasta la orilla: los reptadores y tenazarios Golpeseco (33-35) de la playa y los bancos de almejas alrededor del naufragio llevan la {item:15878}, más o menos uno de cada siete.",
 		["on an Aged, Dying or {npc:4702} in the graveyard; don't kill it"] = "en un kodo viejo, moribundo o {npc:4702} en el cementerio; no lo mates",
 		["the tamed kodo, at {npc:11596}'s camp: talk to it, five times"] = "el kodo domado, en el campamento de {npc:11596}: habla con él, cinco veces",
@@ -1386,7 +1386,7 @@ t.guides["forever/alliance/30-40/02-desolace"] = (function() return {
 		["{npc:5752}: the Kolkar are at the end of this guide"] = "{npc:5752}: los Kolkar están al final de esta guía",
 		["{object:177787}, beside the chest: its two keys drop only while you have the quest"] = "{object:177787}, junto al cofre: sus dos llaves solo caen mientras tienes la misión",
 		["{quest:5741}; on the top floor"] = "{quest:5741}; en el piso de arriba",
-		["{quest:79229}: the {object:417353}"] = "{quest:79229}: la fogata apagada",
+		["{quest:79229}: the {object:417353}"] = "{quest:79229}: la {object:417353}",
 } end)()
 t.guides["forever/alliance/30-40/03-ashenvale"] = (function() return {
 		["Boat to {area:35}"] = "Barco a {area:35}",
