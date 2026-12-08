@@ -3384,7 +3384,12 @@ mod tests {
 	fn marduke_s_quests_say_to_equip_the_spectral_essence_from_the_shipped_public_mechanics_4686() {
 		let public = include_str!("../../../../../data/mechanics-public.json");
 		let shipped = parse_json(public).unwrap();
-		for (id, title, field) in [(5461, "The Human, Ras Frostwhisper", "howAccept"), (5462, "The Dying, Ras Frostwhisper", "howAccept"), (5465, "Soulbound Keepsake", "how"), (5466, "The Lich, Ras Frostwhisper", "howAccept")] {
+		for (id, title, field) in [
+			(5461, "The Human, Ras Frostwhisper", "howAccept"),
+			(5462, "The Dying, Ras Frostwhisper", "howAccept"),
+			(5465, "Soulbound Keepsake", "how"),
+			(5466, "The Lich, Ras Frostwhisper", "howAccept"),
+		] {
 			let step = shipped.get("quests").get(&id.to_string()).get("steps").at(0);
 			assert_eq!(step.get("target").get("id").num(), 11286.0, "{title}: Magistrate Marduke");
 			assert_eq!(step.get("item").num(), 13544.0, "{title}: the Spectral Essence");
