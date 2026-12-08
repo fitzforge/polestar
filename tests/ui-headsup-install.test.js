@@ -13,19 +13,12 @@ uistub.install()
 stub.login()
 local CT = Polestar.UI.ClassToast
 local Wel = Polestar.UI.Welcome
-GetSpellTexture = function(id) return "Interface\\\\Icons\\\\spell-" .. id end
-Polestar.Compat.GetMapName = function(id) return ({ [1411] = "Durotar" })[id] end
-IsPlayerSpell = function() return false end
-GetItemCount = function() return 0 end
-Polestar.Compat.IsQuestCompleted = function() return false end
-Polestar.Compat.IsOnQuest = function() return false end
+-- A heads-up as the dungeon one says it (UI/DungeonToast.lua).
+local CARD = { head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up · Orgrimmar",
+	icon = "Interface\\\\Icons\\\\INV_Misc_QuestionMark", iconColor = "dungeon", titleColor = "text",
+	act = { label = "Pick up the quests", run = function() end }, quiet = true }
 local function G(t, f) f.t = t; return f end
-local function q(t, id, title, npc) return G(t, { verb = t == "accept" and "Accept" or "Turn in", subject = title, subjectKind = "quest", quest = id, npcName = npc, status = "pending" }) end
 local function add(g) uistub.guides[g.id] = g; table.insert(uistub.order, g.id) end
-add({ id = "test/class/warlock", pack = "guides", title = "Warlock demons", category = "Class", classes = { "WARLOCK" }, minLevel = 1, maxLevel = 30,
-	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = {
-	{ title = "Ophek", goals = { q("accept", 1506, "Gan'rul's Summons", "Ophek") } },
-} })
 add({ id = "test/durotar", pack = "guides", title = "Durotar", faction = "Horde", category = "Leveling", minLevel = 1, maxLevel = 12,
 	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = { { title = "Valley of Trials",
 	goals = { G("kill", { verb = "Kill", subject = "Mottled Boar", subjectKind = "npc", npc = 3098, progress = { cur = 0, max = 8 }, status = "active" }) } } } })
@@ -46,7 +39,7 @@ test('a heads-up due while Install is up waits, then shows once Install closes (
 	const [during, after] = run(`
 		Wel.Show()
 		stub.advance(1)
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		emit({ install = Wel.frame:IsShown(), card = CT.frame:IsShown(), held = CT.current ~= nil })
 		Wel.frame:Hide()
@@ -81,7 +74,7 @@ test('a heads-up with a time limit does not run out unseen while Install holds i
 
 test('with Install closed a heads-up shows at once, as before', () => {
 	const [shown] = run(`
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		emit({ install = Wel.IsShown(), card = CT.frame:IsShown() })`);
 	assert.equal(shown.install, false);

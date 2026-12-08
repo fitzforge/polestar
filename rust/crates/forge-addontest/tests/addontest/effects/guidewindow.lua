@@ -171,6 +171,19 @@ return {
 		["guideWindow.targetBarColor"] = one("markColor"),
 		["guideWindow.noteSize"] = one("tip"),
 		["ui.showNotes"] = one("tipShown"),
+		-- An open collect goal (a quest database faked to give its item 24%): the chance on the line under it.
+		["ui.goalDropChance"] = {
+			prepare = function()
+				GF.psRealQuestDB = Polestar.QuestDB
+				Polestar.QuestDB = { IsRunning = function() return true end, DropChanceRange = function() return 24, 24 end,
+					ChanceText = function(lo) return lo .. "%" end }
+			end,
+			cleanup = function() Polestar.QuestDB, GF.psRealQuestDB = GF.psRealQuestDB, nil end,
+			probe = function()
+				local line = Polestar.UI.GoalSubline({ t = "collect", item = 1, text = "Pelt", status = "active", progress = { cur = 0, max = 10 } }) or ""
+				return (line:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+			end,
+		},
 		["ui.upcoming"] = function() return P.upnext:IsShown() and P.upnext:GetHeight() or 0 end,
 		["guideWindow.upSize"] = { with = { ["ui.upcoming"] = 3 }, probe = function()
 			for _, fs in ipairs({ P.upnext:GetRegions() }) do if fs.GetFont and fs:IsShown() then return size(fs) end end
