@@ -35,6 +35,7 @@ ns.RegisterDefaults("ui", {
 	footAt = "goals", -- with heightMode "fixed": the progress bar right under the last goal ("goals") or on the window's edge ("edge")
 	heightMode = "fit", -- "fit": the window follows the step up to maxHeight; "fixed": it is always maxHeight tall; "auto": it grows into all the room on screen (under its top edge; with growUp, over its bottom one)
 	wholeStep = false, -- the card lists every goal of the step, finished ones kept, instead of one person at a time (#843)
+	goalDropChance = true, -- an open collect goal's line under it says how often its item drops ("Found all over this area: 39 spots · drops 20%")
 	upcoming = 0, -- Up next is off by default (the reading flow names the next person instead)
 	upcomingOpen = false, -- when on, upcoming steps start listed instead of collapsed
 	showNotes = true,
@@ -42,7 +43,7 @@ ns.RegisterDefaults("ui", {
 	combat = "show", -- "show" | "fade" | "hide"; steady by default, a fade on every pull distracts
 	instance = "hide", -- "show" | "hide": in dungeons, raids, battlegrounds and arenas, until the player opens it there; hidden by default, a healer asked for it out of the way
 	reduceMotion = false,
-	classCardSound = true, -- the class-quest card's and the class quest heads-up's chime (UI/ClassCard.lua, UI/ClassToast.lua)
+	classCardSound = true, -- the class-quest card's and the heads-up card's chime (UI/ClassCard.lua, UI/ClassToast.lua)
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
 	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
@@ -1135,6 +1136,10 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if source then parts[#parts + 1] = source end
 	local area = UI.AreaLine(goal)
 	if area then parts[#parts + 1] = area end
+	-- An open collect goal: how often its item drops (UI.GoalDropChance), after
+	-- where it is found ("Found all over this area: 39 spots · drops 20%").
+	local chance = UI.GoalDropChance(goal)
+	if chance then parts[#parts + 1] = format(#parts > 0 and L["drops %s"] or L["Drop chance %s"], chance) end
 	local farm = farmSpot(goal)
 	if farm then parts[#parts + 1] = farm end
 	local chosen = farm or (type(goal.alternatives) == "number" and goal.alternatives > 0)
@@ -1205,6 +1210,26 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 		text = text .. "  |c" .. Theme.Hex("warning") .. L["optional"] .. "|r"
 	end
 	return text
+end
+
+-- An open collect goal's drop chance as text ("20%", "5–40%"), or nil: with
+-- ui.goalDropChance on and the quest database running. Shown with Questie too:
+-- Questie has nothing in the guide window to duplicate. From the goal's own
+-- mob (fromId; with fromAlsoId too, the range of the two) when the item lists
+-- it, else over the droppers the data places.
+function UI.GoalDropChance(goal)
+	if goal.t ~= "collect" or not goal.item or not ns.Get("ui.goalDropChance") then return nil end
+	if goal.status == "done" or goal.status == "skipped" then return nil end
+	local Q = ns.QuestDB
+	if not (Q and Q.IsRunning and Q.IsRunning() and Q.DropChanceRange) then return nil end
+	local from, also = goal.fromId, goal.fromAlsoId
+	-- A goal naming two mobs: the range over the two when the item lists both.
+	if type(from) == "number" and type(also) == "number" and Q.GetDropChance then
+		local a, b = Q.GetDropChance(goal.item, from), Q.GetDropChance(goal.item, also)
+		if a and a > 0 and b and b > 0 then return Q.ChanceText(math.min(a, b), math.max(a, b)) end
+	end
+	local lo, hi = Q.DropChanceRange(goal.item, type(from) == "number" and from or nil)
+	return lo and Q.ChanceText(lo, hi) or nil
 end
 
 -- A count ("0/6", "3/10", a party member's "2/6") never splits across lines:

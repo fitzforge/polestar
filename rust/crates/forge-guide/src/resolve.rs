@@ -556,7 +556,9 @@ fn quests_handing_over(data: &Data, item: &V) -> Vec<V> {
 /// The creatures the quest mechanics say a `use` goal's item works on: `use-item-on-mob` params naming `npcs`
 /// (data/forever/mechanics.json, `Data::mechanics`; #2238). Zorbin's Ultra-Shrinker shrinks Feralas's giants for
 /// Zapped Giants, whose objective counts only the residue the shrunken ones drop, so nothing else names the
-/// giants. The goal's quest's own params for the item; without a quest, every quest's, in quest id order.
+/// giants. And `summon-by-item` params naming the creatures the item is used `on` (#5333: Yeh'kinya's Bramble on a
+/// slain Rogue Vale Screecher calls up the Screecher Spirit, and the target list named the spirit alone). The
+/// goal's quest's own params for the item; without a quest, every quest's, in quest id order.
 fn item_targets(data: &Data, goal: &V) -> Vec<V> {
 	let item = goal.get("item");
 	if item.is_undef() || !data.mechanics.is_obj() {
@@ -566,8 +568,12 @@ fn item_targets(data: &Data, goal: &V) -> Vec<V> {
 		m.get("params")
 			.items()
 			.into_iter()
-			.filter(|p| p.get("kind").as_str() == Some("use-item-on-mob") && p.get("item").is_num())
-			.map(|p| (p.get("item").to_js_string(), p.get("npcs").items()))
+			.filter(|p| p.get("item").is_num())
+			.filter_map(|p| match p.get("kind").as_str() {
+				Some("use-item-on-mob") => Some((p.get("item").to_js_string(), p.get("npcs").items())),
+				Some("summon-by-item") => Some((p.get("item").to_js_string(), p.get("on").items())),
+				_ => None,
+			})
 			.collect()
 	};
 	let key = item.to_js_string();
@@ -3547,6 +3553,12 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				if !g.get("npc").is_undef() {
 					goal.set("target", or_undef(require_name(r, "npc", &g.get("npc"), &g.get("target"), "Target name")));
 					goal.set("npc", g.get("npc"));
+					// The NPC's side when it is friendly to Alliance, Horde or both (the data's `faction`): the
+					// target button searches a friendly kill target by its plain name (Buttons.KillVerb, #4433).
+					let side = data.npc(&g.get("npc")).get("faction");
+					if side.as_str().is_some_and(|f| ["A", "H", "AH"].contains(&f)) {
+						goal.set("npcFaction", side);
+					}
 					candidates = vec![cand("npc", g.get("npc"))];
 				} else {
 					goal.set("target", g.get("target"));
@@ -4657,6 +4669,7 @@ fn placeholder_target(goal: &V, note: &V, r: &mut R, ln: &V) {
 	goal.set("logLine", true);
 	if let Some(o) = goal.as_obj() {
 		o.delete("npc");
+		o.delete("npcFaction");
 	}
 }
 

@@ -3082,6 +3082,19 @@ local function plan(target, held)
 		places = places,
 	}
 	local route = Nav.PlanRoute(plan)
+	-- A target no measured walk reaches from anywhere (heightless, its batch priced no place: Walk.Dry, #5160): a way
+	-- of walks alone is only the straight line, and there the arrow points straight and says why (Nav.noWalk, #3409,
+	-- Fitz's ruling), with no route offered. A ride towards it stays: the flight, then the last stretch straight.
+	if route and W and W.Dry and W.Dry(tc, twx, twy, ghost, tz) then
+		local rides = false
+		for _, leg in ipairs(route) do
+			if leg.kind ~= "walk" then
+				rides = true
+				break
+			end
+		end
+		if not rides then route = nil end
+	end
 	Travel.FlightHint(plan, route)
 	-- The route rides to a landing and walks on from there, the walk still the
 	-- straight estimate while the target's walks are measured (a landing past
@@ -3355,8 +3368,13 @@ end
 -- Internal coroutine-only estimate. work() yields at the caller's slice
 -- boundary and returns accumulated active CPU milliseconds, not wall time.
 -- Checkpoints are outside protected callbacks, so yielding is legal in 5.1.
-function Nav.EstimateTravelCooperative(from, to, work)
-	return Nav.EstimateTravel(from, to, false, false, work)
+-- later = true: from `from` as the player will be there later on a route
+-- (EstimateTravel's `later`), with the class teleports and without the
+-- Hearthstone, which the route's first leg may spend once (#5429: a druid in
+-- Gadgetzan sent to Teldrassil first by Teleport: Moonglade, the two Tanaris
+-- hand-ins after it, when the teleport serves as well from them).
+function Nav.EstimateTravelCooperative(from, to, work, later)
+	return Nav.EstimateTravel(from, to, false, later == true, work, later == true)
 end
 
 -- The Engine's candidate ranking (pickFor: the trainers, vendors, anvils a goal may use) prices up to Own.PLANNED
@@ -3570,7 +3588,8 @@ function Travel.WaitText(leg)
 end
 
 -- The icon of what a leg casts: the teleport's spell, the Hearthstone; nil for other legs or while the client
--- gives none (the caller keeps its glyph). The Journey and the arrow show it.
+-- gives none (the caller keeps its glyph). The Journey shows it; the arrow's dial wears the house's glyph
+-- (Nav/Arrow.lua Arrow.LegGlyph).
 function Travel.LegIcon(leg)
 	if type(leg) ~= "table" then return nil end
 	local C = ns.Compat

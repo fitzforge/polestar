@@ -1025,7 +1025,12 @@ end
 -- joined to the world only far away). A start there hid the street, and the walk to Westfall went 19,225 yd for a
 -- 3,465-yd walk (#1890). Returns each surface's connection, the entrance costs merged by minimum, per entrance the
 -- surface it came from, and the merged costs' yards.
--- The surfaces a point starts from (connectPoint, and run's walk inside one cluster).
+-- The surfaces a point starts from (connectPoint, and run's walk inside one cluster). A point with a height starts
+-- from its node and every other surface of the node's cell at the node's own height (within TIE yd): the maps can
+-- stack two floors at one height in a cell, and snap takes the first, which may be a few nodes joined to nothing
+-- (Killium Bouldertoe's stable in Aerie Peak: a 4-node floor over the 5,611-node town floor at 122 yd, so no walk
+-- reached him); the search keeps the cheapest.
+local TIE = .5
 local function surfaces(st, k, node, h, floors)
 	local nodes = { node }
 	if not h then
@@ -1089,6 +1094,21 @@ local function surfaces(st, k, node, h, floors)
 		end
 		if #nodes == 0 then
 			nodes[1] = node
+		end
+	else
+		local cl = grid(st, k)
+		local z, cell = zOf(cl, node), cellOf(st, k, node)
+		local function tie(n)
+			if n ~= node and abs(zOf(cl, n) - z) <= TIE then
+				nodes[#nodes + 1] = n
+			end
+		end
+		if byte(cl.kind, cell + 1) >= KINDS then
+			tie(cell)
+		end
+		local n, count = floorsOf(cl, cell)
+		for f = n or 0, (n or 0) + count - 1 do
+			tie(f)
 		end
 	end
 	return nodes
@@ -2727,8 +2747,13 @@ end
 -- joined for this map's searches (st.trail: a step each way at its length, read by `search`), until the next
 -- SetTrail; nil clears it. A walk then goes where the player walked. Nothing is stored or shipped, and the profile's
 -- costs and the walk's policy apply to those steps as to any. Each place stands on the surface nearest the last
--- one's height (its own when it has one); two whose surfaces lie further apart in height than Path.trailRise yards a
--- yard plus Path.trailPad (a fence's step, a bank) are never joined: another floor, not a gap. The searches of a set
+-- one's height (its own when it has one; Grid.snap), and a place without its own height that snap puts more than a
+-- cell from its own on its own cell's surface nearest that height, when the cell has one (Thousand Needles'
+-- Windbreak Canyon, Fitz on 0.4.5 rc1: up a slope steeper than about 1 in 2, snap's least distance plus twice the
+-- height gap kept the places on the last one's height cells away from the player's, until one jumped to a node no
+-- short way joins: a gap no one walked; a cell off, the grid's own one-cell hole at a tunnel's mouth stays bridged).
+-- Two whose surfaces lie further apart in height than Path.trailRise yards a yard plus Path.trailPad (a fence's
+-- step, a bank) are never joined: another floor, not a gap. The searches of a set
 -- trail are their own (weights' tag carries its
 -- version; a trail with the same joins keeps it, so caches stay). Reads decoded clusters only: a place in a cluster
 -- not decoded (dropped at rest, never searched) is passed over, so a walk asked at a step change never decodes the
@@ -2793,6 +2818,12 @@ function Path.SetTrail(map, samples)
 			node = mnode[j] or nil
 		elseif c then
 			node = snap(st, k, lc, x, y, h)
+			if node and z == nil and h then
+				local at = node < N and node or floorCell(c, node)
+				if abs(floor(at / C) - floor(lc / C)) > 1 or abs(at % C - lc % C) > 1 then
+					node = standing(st, k, lc, h) or node
+				end
+			end
 		end
 		-- (In place: entry s is written after entry s + shift, which is not before it, was read.)
 		mx[s], my[s], mh[s], mnode[s], mc[s] = x, y, h or false, node or false, c
@@ -3541,8 +3572,9 @@ end
 -- no place is priced, a place of a batch of several whose walk runs dry with no policy saying no is held back
 -- (deferred: costs[i] nil meanwhile, as while it waits its turn). Once a place is priced, a walk does reach the
 -- source, so the held places' failures are their own: false. A batch that prices none leaves them unpriced, as
--- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. A lone place (the
--- player's own walk) stays a refusal.
+-- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. No walk reaches such a
+-- source from anywhere asked (job.dry): a way of walks alone is no way, and the arrow points straight and says why
+-- (Nav/Travel.lua plan, #3409). A lone place (the player's own walk) stays a refusal.
 -- A batch that has spent Path.manyCap expansions stops before its next place: the places not priced yet are left
 -- unpriced (job.capped; costs[i] nil, the caller's estimates), never false. Whatever the maps hold that no rule above
 -- foresaw, a batch's search ends (#3605: before the pocket rule in run, 16 places ran to the detour bound, minutes of
@@ -3717,7 +3749,7 @@ function Safe.many(job)
 		turn = later
 	until #turn == 0 or job.capped
 	if not any and next(deferred) then
-		job.unjoined = true
+		job.unjoined, job.dry = true, true
 		job.revision = job.revision + 1
 	end
 	job.radius = huge

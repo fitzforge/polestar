@@ -26,7 +26,8 @@ end
 -- marks only incoming edges the travel planner actually tried but could not
 -- estimate, never unsampled straight estimates. Timeout keeps the estimates
 -- already gathered and still optimizes with them. Only player-origin edges
--- may spend a Hearthstone or teleport; later origins are explicit points.
+-- may spend the Hearthstone; every edge may take a class teleport (#5429),
+-- which has no cooldown to spend.
 function Route.Refine(stops, from, keep, done)
 	local n, nav = #stops, ns.Nav
 	if not (from and n > 0 and nav and nav.EstimateTravelCooperative) then return end
@@ -91,7 +92,7 @@ function Route.Refine(stops, from, keep, done)
 				work()
 				if calls >= 4 then coroutine.yield() end
 				calls = calls + 1
-				seconds, reason = nav.EstimateTravelCooperative(i > 0 and stops[i].outP or nil, stops[j].inP, work)
+				seconds, reason = nav.EstimateTravelCooperative(i > 0 and stops[i].outP or nil, stops[j].inP, work, i > 0)
 				if reason == "busy" then coroutine.yield() end
 			until reason ~= "busy"
 			costs[i][j] = type(seconds) == "number" and seconds >= 0 and seconds < math.huge and seconds or false

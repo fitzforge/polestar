@@ -565,7 +565,7 @@ do
 					title = "{quest:5441}",
 					note = "Hit the sleeping peons north of the {area:364} with the Foreman's Blackjack.",
 					goals = {
-						{ t = "kill", quest = 5441, title = "Lazy Peons", target = "Lazy Peon", npc = 10556, count = 5, oi = 1, text = "Wake {quest:5441} with the Foreman's Blackjack", map = 1411, x = 45, y = 69.1, z = 41.8, f = "e", spotsPacked = "46.4,67.4,46.4,96,4;42.7,72.9,45.3,106,3;41.5,59.2,55.2,170,5;47,59.4,54.8,85,2", spread = true, lvl = 4 },
+						{ t = "kill", quest = 5441, title = "Lazy Peons", target = "Lazy Peon", npc = 10556, npcFaction = "H", count = 5, oi = 1, text = "Wake {quest:5441} with the Foreman's Blackjack", map = 1411, x = 45, y = 69.1, z = 41.8, f = "e", spotsPacked = "46.4,67.4,46.4,96,4;42.7,72.9,45.3,106,3;41.5,59.2,55.2,170,5;47,59.4,54.8,85,2", spread = true, lvl = 4 },
 					},
 				},
 				{
@@ -726,10 +726,10 @@ do
 						{ t = "collect", quest = 96822, item = 275716, oi = 2, map = 1411, x = 57.4, y = 56.4, f = "e" },
 						{ t = "collect", quest = 96822, item = 275713, oi = 1, map = 1411, x = 59.4, y = 56.4, f = "e" },
 						{ t = "collect", quest = 96822, item = 275717, oi = 3, map = 1411, x = 56.6, y = 53, f = "e" },
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Sailor", npc = 3128, count = 10, oi = 1, map = 1411, x = 56.6, y = 53, z = 21.4, f = "e", spotsPacked = "56.5,52.7,21.4,48,5;58.2,53.2,16.3,45,4;57,55.6,20.2,48,5;57.8,57.6,21.8,40,6;56,58.4,23.1,36,3;59.6,59.3,25.2,53,4;59,55.6,,15,1,1;61,58.7,21.1,15,1,1", lvl = 6 },
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Marine", npc = 3129, count = 8, oi = 2, map = 1411, x = 57.7, y = 53.7, z = 16.6, f = "e", spotsPacked = "57.9,54.6,16.6,42,4;59.8,54.2,21.6,21,2;59.4,56.2,22.1,30,5;59.5,58.4,41.3,59,6;60.5,59.9,21.4,21,2;56.5,50.8,14.4,15,1,1", lvl = 7 },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Sailor", npc = 3128, npcFaction = "A", count = 10, oi = 1, map = 1411, x = 56.6, y = 53, z = 21.4, f = "e", spotsPacked = "56.5,52.7,21.4,48,5;58.2,53.2,16.3,45,4;57,55.6,20.2,48,5;57.8,57.6,21.8,40,6;56,58.4,23.1,36,3;59.6,59.3,25.2,53,4;59,55.6,,15,1,1;61,58.7,21.1,15,1,1", lvl = 6 },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Kul Tiras Marine", npc = 3129, npcFaction = "A", count = 8, oi = 2, map = 1411, x = 57.7, y = 53.7, z = 16.6, f = "e", spotsPacked = "57.9,54.6,16.6,42,4;59.8,54.2,21.6,21,2;59.4,56.2,22.1,30,5;59.5,58.4,41.3,59,6;60.5,59.9,21.4,21,2;56.5,50.8,14.4,15,1,1", lvl = 7 },
 						{ t = "collect", quest = 791, title = "Carry Your Weight", item = 4870, itemName = "Canvas Scraps", count = 8, oi = 1, map = 1411, x = 57.7, y = 53.7, z = 16.6, f = "e", spotsPacked = "58,53.5,16.6,40,5;57.4,56,22.2,54,10;56.6,58.4,23.1,59,5,,6;58.8,60.2,21.6,40,1,,6;60.6,59.4,21.3,40,4,,9;59.3,56.1,22.1,40,6;56.2,51.3,14.4,40,2;52.4,76.9,21.3,40,2;52.4,81.6,16.7,40,2;49.7,80.4,26.5,52,5,,8;47.9,78.1,28.6,41,7,,9;46.5,79.6,29.4,40,4,,8;56.7,52.9,21.4,51,4,1,6;59.5,53.7,17.1,42,3,1;59.4,58.5,41.3,64,12,1,9;52.2,79.8,14.7,51,3,1;50.1,78.9,25.4,40,2,1;48.1,80.3,25.7,40,2,1", spread = true, lvl = 7, from = "Kolkar Drudge", fromKind = "npc", fromAlso = "Kolkar Outrunner", fromId = 3119, fromAlsoId = 3120, fromMore = 5, fromNpcs = { { npc = 3128, npcName = "Kul Tiras Sailor" }, { npc = 3119, npcName = "Kolkar Drudge" }, { npc = 3120, npcName = "Kolkar Outrunner" }, { npc = 3129, npcName = "Kul Tiras Marine" }, { npc = 3192, npcName = "Lieutenant Benedict" }, { npc = 5809, npcName = "Watch Commander Zalaphil" }, { npc = 5808, npcName = "Warlord Kolkanis" } }, fromNpcsAt = "1,4,6,5;1,4,6,5;1,4,6,5;1,4,6,5;1,4,6,5;4,1,6,5;1,4,6,5;2,3,7;2,3,7;2,3,7;2,3,7;2,3,7;1,4,6,5;4,1,6,5;4,1,6,5;2,3,7;2,3,7;2,3,7" },
-						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Lieutenant Benedict", npc = 3192, oi = 3, map = 1411, x = 59.7, y = 58.3, z = 42.6, f = "e" },
+						{ t = "kill", quest = 784, title = "Vanquish the Betrayers", target = "Lieutenant Benedict", npc = 3192, npcFaction = "A", oi = 3, map = 1411, x = 59.7, y = 58.3, z = 42.6, f = "e" },
 						{ t = "collect", item = 4881, itemName = "Aged Envelope", map = 1411, x = 59.3, y = 57.6, z = 49.4, f = "e", from = "Benedict's Chest", fromKind = "object", fromId = 3239 },
 						{ t = "accept", quest = 830, title = "The Admiral's Orders", item = 4881, itemName = "Aged Envelope", minLevel = 1, qlvl = 7 },
 					},
