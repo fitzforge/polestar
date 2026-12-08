@@ -1362,6 +1362,38 @@ fn a_quest_started_by_a_dropped_item_is_one_line_the_collect_stands_for_it_then_
 	assert_eq!(out["taken"]["cFolded"], true);
 }
 
+// #5194 (Shen'dralas, Partially Digested Collar): a step that waits for the item (`when has`) holds only the
+// accept, with no giver and no place: the row said "Accept" and nothing told the player to open the item. With no
+// collect of its item before it, the accept carries the starter line itself: in the bags, right-click it.
+#[test]
+fn an_item_started_accept_with_no_collect_before_it_says_the_item_is_in_the_bags_5194() {
+	let guides = r#"
+		Polestar.RegisterGuide({ id = "test/collar", pack = "test", title = "Collar", faction = "Alliance", minLevel = 40, maxLevel = 50, steps = {
+			{ title = "Liranne", goals = {
+				{ t = "accept", quest = 93568, title = "Partially Digested Collar", item = 259461, itemName = "Partially Digested Collar" },
+				{ t = "turnin", quest = 93568, title = "Partially Digested Collar", npc = 255385, npcName = "Liranne", map = 1429, x = 47.3, y = 65.7 },
+			} },
+			{ goals = { { t = "level", level = 50 } } },
+		} })
+	"#;
+	let out = run1(Run {
+		guides,
+		before: r#"stub.world.level = 46; stub.world.addItem(259461, 1)"#,
+		script: r#"
+			E.SetGuide("test/collar"); flush()
+			local a = E.GetStepView(1).goals[1]
+			local r = { held = a.starter and { a.starter.item, a.starter.held or false } or false }
+			stub.world.accept(93568, {}); flush()
+			a = E.GetStepView(1).goals[1]
+			r.taken = a.starter and true or false
+			emit(r)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["held"], json!(["Partially Digested Collar", true]), "the accept says the collar is in the bags: {out}");
+	assert_eq!(out["taken"], false, "taken: nothing left to right-click");
+}
+
 // An item-started accept without a preceding collect (e.g. a chance drop or an item handed over by a
 // previous quest, #4967) still tells the player "in your bags, right-click it" while the item is held,
 // and leaves the row untouched while it isn't.
@@ -3469,7 +3501,8 @@ fn the_progress_count_runs_over_frames_and_lands_with_the_same_numbers() {
 			got, slices = {}, 0
 			E.ProgressSoon(cb)
 			stub.advance(0.02)
-			w.accept(9120, {}, "Q120")
+			-- Not the last step (Q120): done ahead, that is the guide's end.
+			w.accept(9119, {}, "Q119")
 			for _ = 1, 40 do if #got > 0 then break end; stub.advance(0.02) end
 			local d2, t2 = E.GetProgress()
 			emit({ before = { d0, t0 }, first = first == nil, landed = landed, sync = { d1, t1 }, kept = kept,

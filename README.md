@@ -125,8 +125,8 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
    - **By hand:** download `Polestar-<version>.zip` from the
      [newest release](https://github.com/fitzforge/polestar/releases/latest),
      under *Assets* (not "Source code").
-2. **Unzip it into the game's AddOns folder**, so the 23 Polestar folders (`Polestar`, `Polestar_Options`,
-   `Polestar_FreeMode`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
+2. **Unzip it into the game's AddOns folder**, so the 24 Polestar folders (`Polestar`, `Polestar_Options`,
+   `Polestar_FreeMode`, `Polestar_GroundTrail`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
    `Polestar_Nav` with its two walking maps, the item and quest data packs, `Polestar_Arcade`, and one
    `Polestar_<language>` folder per client language such as `Polestar_deDE`) sit directly inside it:
    `World of Warcraft/_classic_beta_/Interface/AddOns/` on the beta client,
@@ -580,9 +580,8 @@ its source is in [apps/client](apps/client).
   your race, class, level and location, and each guide hands over to the
   next one in its chain when you finish it.
 - **Any leveling guide on its own.** Start a guide without the ones before
-  it and, when much of its quest XP follows on from an earlier guide you
-  haven't done, the window says so near the start, with a rough count of the
-  extra grinding minutes and a button that opens that earlier guide.
+  it and it fills in with nearby quests; the guide menu's suggestions list
+  such a guide after the others of its zone and level.
 - **Tabs.** Up to six guides open at once (a leveling route and a profession,
   say); quests are auto-accepted for all of them. In the compact window, two
   or more open guides show as a slim tab strip above the step bar, each with
@@ -749,6 +748,15 @@ its source is in [apps/client](apps/client).
   as a line, dots or sparkles, with their own colour, opacity and size;
   flights show dashed (Options, Guide, Arrow & routes, Line style; a switch
   takes them off the minimap).
+- **A ground trail (beta)**, off until you turn it on (Settings, Ground trail,
+  or `/polestar trail`): sparkles on the ground a few steps ahead of you, along
+  the same walking route the arrow follows, in one of eight looks or one you
+  save yourself. The game does not tell an addon how the camera is tilted, so
+  while it is on Polestar sets the game's waypoint where the route leads and
+  reads the angle from its marker ("Use the game's waypoint for the trail", on
+  by default; off, the trail is drawn short once you move the camera). Where it
+  lies is an estimate, and it does not know every wall. Off, it costs nothing:
+  its folder, `Polestar_GroundTrail`, is not even loaded.
 - **Zone crossings.** Walks between zones go through the real tunnels,
   passes, bridges and gates (Carbonite's zone connections), one waypoint at a
   time ("Go to Ashenvale"): from Sun Rock Retreat to Astranaar through the
@@ -760,13 +768,13 @@ its source is in [apps/client](apps/client).
   Click the spot again to let it go.
 - **Nearby services.** `/polestar near repair` (trainer, a profession,
   class, weapon, reagents, vendor, food, general, arrows, bullets, ranged,
-  innkeeper,
-  bank, mailbox, auction, flight, stable) points the arrow at the quickest one to
-  reach, naming a vendor's trade; the map's tracking menu and the guide
-  window's Nearby services button list them, the button with a page of
-  vendors (food and drink, general goods, and the ammunition and bows or guns your class
-  can use) and one of the weapons a weapon master can teach you. Once you get there,
-  the arrow is back on the guide.
+  innkeeper, bank, mailbox, auction, flight, stable, battlemaster) points
+  the arrow at the quickest one to reach, naming a vendor's trade; the
+  map's tracking menu and the guide window's Nearby services button list
+  them, the button with a page of vendors (food and drink, general goods,
+  and the ammunition and bows or guns your class can use) and one of the
+  weapons a weapon master can teach you. Once you get there, the arrow is
+  back on the guide.
 - **OpenMap.** On [OpenMap](https://www.curseforge.com/wow/addons/openmap)'s
   seamless world map the trail dots carry on across zone borders and show on
   the whole-world view too. OpenMap's menu has a "Polestar trail dots" switch.
@@ -1335,7 +1343,7 @@ the gamepad interface is on.
 | `path` | Choose where to level next, where a guide offers a choice of route |
 | `route` | Show the travel route to the current target |
 | `skipleg` | Skip the travel route's current leg (a Hearthstone, flight or portal: plan the rest without it; a walk or lift: mark it done) |
-| `near <service>` | Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master |
+| `near <service>` | Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight, stable master or battlemaster |
 | `way <x> <y> [label]` | Point the arrow at x y on your current map (no argument clears it) |
 | `arrow show\|hide\|reset` | The waypoint arrow (drag it to move it); while the guide hides it (**Hide the arrow with the guide**) or Polestar is hidden, these commands, `way` and `near` say so |
 | `unlock`, `lock` | Move Polestar's frames: a box over the guide window, the arrow, the buttons, the alerts and the trackers to drag where you want them, with a grid and snapping; arrow keys nudge the one you clicked, right-click puts one back. `unlock` again, `lock`, Escape or a fight locks them |
@@ -1355,7 +1363,6 @@ the gamepad interface is on.
 | `instances [clear]` | Instance limits, runs and lockouts |
 | `dungeons [name]` | Open Dungeons, or a dungeon's page |
 | `dungeontoast [dungeon]` | Show the dungeon heads-up again (the next one due, or a dungeon) |
-| `classtoast [quest id]` | Show the class quest heads-up again (the next one due, or a quest id) |
 | `lookup [search]` | Open Lookup, optionally searching |
 | `mount` | Look up the mount of your target (or mouseover) and how to get it |
 | `alts` | Open Characters: every character on the account |
@@ -1722,6 +1729,7 @@ these recordings.
 | [`addon/Polestar_Guides`](addon/Polestar_Guides) | The compiled guides (generated by `compile`); the per-faction parts (`Polestar_Guides_Alliance`, `Polestar_Guides_Horde`, each with its races' guides and walks) load on demand for your character |
 | [`addon/Polestar_Options`](addon/Polestar_Options) | Loaded on demand: the settings window with its looks pages and previews; the WoW Forever, Blizzard, Classic and Hearth looks and the checks for skins from other addons are in `Polestar` (`Theme/Looks`, `Theme/SkinCheck.lua`) |
 | [`addon/Polestar_FreeMode`](addon/Polestar_FreeMode) | Loaded on demand: Free mode, your own quest log as a guide (`/polestar free`), and the guide that hands in your finished quests |
+| [`addon/Polestar_GroundTrail`](addon/Polestar_GroundTrail) | Loaded on demand: the ground trail, sparkles on the ground ahead of you along your route (`/polestar trail`; off until you turn it on) |
 | [`addon/Polestar_Skins`](addon/Polestar_Skins) | Loaded on demand: the ten skins that ship (`Skins/`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen and Atlas) and the Atlas layout (`Layouts/Atlas`), when one is in use or the settings list them |
 | `addon/Polestar_Skin_Example` | The Skin API's example skin addon; it never ships ([docs/SKINS-API.md](docs/SKINS-API.md)) |
 | [`addon/Polestar_ItemDB`](addon/Polestar_ItemDB) | Item stats for gear advice: `Items.lua` from `forge data itemdb`, `Forever.lua` from `forge data gear` |

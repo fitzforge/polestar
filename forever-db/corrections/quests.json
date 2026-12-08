@@ -1659,7 +1659,8 @@
 				"object": [
 					112877
 				]
-			}
+			},
+			"endItem": 7667
 		},
 		"source": [
 			{
@@ -1669,9 +1670,17 @@
 			{
 				"kind": "cmangos",
 				"ref": "classic-db: end"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-12-06: hand-ins at Talvash's Scrying Bowl at eight different places by eight people (Ironforge in five spots, the Badlands twice, Un'Goro Crater), six of them a few seconds after a cast of 9489, Talvash's Phial of Scrying's spell (#5239)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5239"
 			}
 		],
-		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl in Ironforge; Talvash del Kissel beside it was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612)."
+		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl; Talvash del Kissel beside it in Ironforge was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612). The bowl is called up wherever Talvash's Phial of Scrying (7667) is used, so the hand-in guide sent players to Ironforge for nothing (#5239): `endItem`."
 	},
 	"2358": {
 		"remove": true,
@@ -5025,6 +5034,18 @@
 			}
 		],
 		"note": "The Eye of Bhossca (C's second job, the Dead Drop near Pyrewood Village) comes with C's letter, which arrives in a capital city's mailbox at level 30 once the horn job is done; only then does the Dead Drop offer it. The merged data lists a minimum of 25, so the Rogue guide and the class-quest heads-up offered it five levels early."
+	},
+	"80526": {
+		"set": {
+			"byLetter": true
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5228 (Besmer, 0.4.4.2): a level 49 Skyborne Rogue with C's jobs (The Horn of Xelthos 78307, The Eye of Bhossca 78699) handed in was not offered Fool Me Twice by Fahrad; after a visit to a capital city a letter arrived in the mailbox, and only then did Fahrad offer it. The minimum level of 45 in the data is right"
+			}
+		],
+		"note": "Fool Me Twice (Fahrad, Ravenholdt Manor; it leads to The Talisman of Kazdor 80411 in Zul'Farrak) comes after a letter, like C's jobs before it: once the earlier Rogue class quests are done, the letter arrives in the mailbox on the next visit to a capital city, and only then does Fahrad offer it. No game call tells whether the letter has come, so Zul'Farrak's pick-up guide and the combined dungeon pick-ups sent rogues to Ravenholdt with nothing to take; the flag puts that on the accept."
 	},
 	"78830": {
 		"set": {
@@ -21255,6 +21276,14 @@
 		],
 		"note": "Thwarting Kolkar Aggression (786) has no prerequisite on Forever: Lar Prowltusk offers it to players who never did A Strategic Alliance (785). The merged data still listed that quest as a prerequisite."
 	},
+	"787": {
+		"set": { "breadcrumbFor": 788 },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5208 (TadusPro, 0.4.3.1): a Troll Priest with Cutting Teeth (788) flagged complete and The New Horde (787) not complete could not pick 787 up" },
+			{ "kind": "eg", "ref": "players' caches (EG Link) server quest data, builds 1.60.1.70170 to 70450: 787 and Your Place in the World (4641) both name 788 as their next quest" }
+		],
+		"note": "The New Horde (787, Eitrigg in Orgrimmar) is a lead-in to Cutting Teeth (788), as Your Place in the World (4641) is: it ends at Gornek, who starts 788, the server names 788 as the next quest of both, and a player who had finished 788 without it could no longer take it (#5208). The merged data had no breadcrumb link for 787, only for 4641, so the Orgrimmar and Darkspear reputation guides kept asking for 787 after 788 was done. Not checked: whether Eitrigg still offers 787 while 788 is only in the log."
+	},
 	"1716": {
 		"set": { "pre": [], "preAny": [] },
 		"source": [
@@ -23311,5 +23340,48 @@
 			}
 		],
 		"note": "Eluvi'ana (97029, Zephras Isle) is handed in at one talk with Ealaane Nimbuswalker while carrying the Ancient Skyborne Blade (264501, from an Ancient Sword), and never enters the log; she offers it only with the blade in the bags. The quest's guide in Lookup asked players to accept it first, after The Ancient Hilt (#4581)."
+	},
+	"7181": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "rec.py offers 13840 (archive to 2026-12-06, excluded contributors left out): Warmaster Laggrond refused The Legend of Korrak to 9 people (9 established) who could take it, at levels 52 to 60, and never offered it; rec.py quest 7181: 0 runs"}, {"kind": "in-game-check", "ref": "#5379: a level 51 Orc Hunter at Warmaster Laggrond was not offered it"}],
+		"note": "The Legend of Korrak (Warmaster Laggrond, Alterac Mountains): no recording shows it offered or taken on Forever, and every window of its giver refused it; kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it." },
+	"8263": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "rec.py offers 15126 (archive to 2026-12-06, excluded contributors left out): Rutherford Twing refused Defiler's Basic Care Package to 51 people (50 established) who could take it and never offered it; rec.py quest 8263: 0 runs"}, {"kind": "in-game-check", "ref": "#5271: a level 36 Orc Rogue at Rutherford Twing was not offered it"}],
+		"note": "Defiler's Basic Care Package (Rutherford Twing, Hammerfall): no recording shows it offered or taken on Forever, and every window of its giver refused it; kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it." },
+	"8961": {
+		"set": {
+			"objectives": [
+				{ "type": "item", "id": 21987, "count": 1, "text": "Incendicite of Incendius" },
+				{ "type": "item", "id": 21988, "count": 1, "text": "Ember of Emberseer" },
+				{ "type": "item", "id": 279415, "count": 1, "text": "Ash of Asharell" },
+				{ "type": "item", "id": 22014, "count": 1, "text": "Hallowed Brazier" }
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06; excluded contributors left out): 2 people (both established) ran Three Kings of Flame; the log listed Incendicite of Incendius, Ember of Emberseer, Ash of Asharell and Hallowed Brazier at the accept, and line 3 ticked on a loot right after a kill of Executor Asharell (270451)" },
+			{ "kind": "questie", "ref": "QuestieDB Forever: Ash of Asharell (279415) is a quest item dropped by Executor Asharell (270451)" },
+			{ "kind": "in-game-check", "ref": "#5280, #5369" }
+		],
+		"note": "Three Kings of Flame (8961): Forever replaced the Cinder of Cynders (21989, the Duke of Cynders in Silithus) with the Ash of Asharell (279415) from Executor Asharell in the Burning Steppes. The Dungeon Set 2 guides sent players to Silithus for the Duke (#5280, #5369)."
+	},
+	"96674": {
+		"set": {
+			"objectives": [
+				{
+					"type": "event",
+					"id": null,
+					"count": 6,
+					"text": "Escaped Sheep",
+					"map": 2482,
+					"f": "l",
+					"x": 15.8,
+					"y": 52.7
+				}
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06; excluded contributors left out): 19 people ran Ewe Wandered Off; its one line, Escaped Sheep x6, ticked 74 times for 18 of them, every time beside Mirt (Mount Hyjal 15.8,52.7), and nobody killed an Escaped Sheep (265962)" },
+			{ "kind": "in-game-check", "ref": "#5209" }
+		],
+		"note": "Ewe Wandered Off (96674): the Escaped Sheep are gathered and brought back to Mirt, and the line ticks as each one reaches him. The merged data had it as a kill of the sheep, so Lookup and While you're here said \"Kill Escaped Sheep\" (#5209)."
 	}
 }

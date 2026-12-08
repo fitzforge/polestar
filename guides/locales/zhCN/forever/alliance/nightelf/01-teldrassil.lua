@@ -465,13 +465,10 @@ return {
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker · Nightsaber Stalkers = {npc:2043} Nightsaber Stalker · Strigid Screechers = {npc:1996} Strigid Screecher
 	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "达扎拉的每项任务都会给你一根{item:15921}，用来驯服他指定的野兽。完成后回{area:186}把棒子还给他。树林潜伏者在村子周围活动，夜刃捕食者和巨翼恶枭在村南的树林里游荡。",
 	-- {npc:1998} Webwood Lurker · {item:15921} Taming Rod
-	-- was: ["{npc:1998}: tame it with the {item:15908}"] = "{npc:1998}：用{item:15908}驯服它"
 	["{npc:1998}: tame it with the {item:15921}"] = "{npc:1998}：用{item:15921}驯服它",
 	-- {npc:2043} Nightsaber Stalker · {item:15921} Taming Rod
-	-- was: ["{npc:2043}: tame it with the {item:15908}"] = "{npc:2043}：用{item:15908}驯服它"
 	["{npc:2043}: tame it with the {item:15921}"] = "{npc:2043}：用{item:15921}驯服它",
 	-- {npc:1996} Strigid Screecher · {item:15921} Taming Rod
-	-- was: ["{npc:1996}: tame it with the {item:15908}"] = "{npc:1996}：用{item:15908}驯服它"
 	["{npc:1996}: tame it with the {item:15921}"] = "{npc:1996}：用{item:15921}驯服它",
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
 	["{npc:4146} in {zone:1457} takes it"] = "交给{zone:1457}的{npc:4146}",

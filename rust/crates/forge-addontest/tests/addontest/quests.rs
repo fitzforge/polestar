@@ -1573,6 +1573,79 @@ emit(Q.NameplateCount("nameplate1"))
 	assert_eq!(out[2], json!("3/10"), "the count still shows");
 }
 
+// The icon says the task, as the guide's steps do: a sword for a mob to kill,
+// a bag for one that drops a quest item, the sword when it counts for both.
+// qol.nameplateShow leaves out the progress ("icon") or the icon ("count",
+// the progress in the icon's place; a plate with no progress carries nothing).
+// With Questie installed the icons stay Polestar's own: nothing is read from its folder.
+#[test]
+fn nameplate_icons_show_the_task_and_the_progress_or_one_of_them() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+local function blizzard(plate)
+	local uf = CreateFrame("Frame", nil, plate)
+	plate.UnitFrame = uf
+	uf.healthBar = CreateFrame("StatusBar", nil, uf)
+	uf.healthBar:SetSize(120, 8)
+	uf.healthBar.label = "bar"
+end
+local function seen()
+	sq.removePlate("nameplate1")
+	sq.addPlate("nameplate1", 6, false, blizzard)
+	stub.advance(0.1)
+	local f = Q.NameplateIcon("nameplate1")
+	if not (f and f:IsShown()) then return "none" end
+	local tex = f.tex:IsShown() and (f.tex:GetTexture() or "?"):match("([^\\]+)$") or "no icon"
+	local cp, cr, crp, cx = f.count:GetPoint(1)
+	return { icon = tex, count = Q.NameplateCount("nameplate1") or "no count", at = cp .. " " .. (cr == f and "icon" or "?") .. " " .. crp .. " " .. cx }
+end
+emit(Polestar.GetDefault("qol.nameplateShow"))
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+stub.advance(0.3)
+emit(seen())
+w.accept(7, { { text = "Kobold Vermin slain: 3/10", type = "monster", required = 10 } })
+w.progress(7, 1, 3)
+stub.advance(0.3)
+emit(seen())
+Polestar.Set("qol.nameplateShow", "icon")
+emit(seen())
+Polestar.Set("qol.nameplateShow", "count")
+emit(seen())
+Polestar.Set("qol.nameplateIconSide", "right")
+emit(seen())
+-- one kill, no progress to show: nothing on the plate with the icon off
+w.accept(7, { { text = "Kobold Vermin slain: 0/1", type = "monster", required = 1 } })
+w.abandon(60)
+stub.advance(0.3)
+emit(seen())
+Polestar.Set("qol.nameplateShow", "both")
+emit(seen())
+-- Questie installed: still Polestar's own sword and bag
+local loaded = C_AddOns.IsAddOnLoaded
+C_AddOns.IsAddOnLoaded = function(name) return name == "Questie" or loaded(name) end
+emit(seen())
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+w.abandon(7)
+stub.advance(0.3)
+emit(seen())
+"#,
+		"w.complete({ 783 })",
+	);
+	assert_eq!(out[0], json!("both"));
+	assert_eq!(out[1], json!({ "icon": "plate-collect", "count": "0/8", "at": "RIGHT icon LEFT -2" }), "a loot: the bag");
+	assert_eq!(out[2], json!({ "icon": "plate-kill", "count": "3/10 · 0/8", "at": "RIGHT icon LEFT -2" }), "a kill and a loot: the sword");
+	assert_eq!(out[3], json!({ "icon": "plate-kill", "count": "no count", "at": "RIGHT icon LEFT -2" }), "icon only");
+	assert_eq!(out[4], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "RIGHT icon RIGHT 0" }), "progress only, in the icon's place");
+	assert_eq!(out[5], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "LEFT icon LEFT 0" }), "right of the bar");
+	assert_eq!(out[6], json!("none"), "progress only and none to show");
+	assert_eq!(out[7], json!({ "icon": "plate-kill", "count": "no count", "at": "LEFT icon RIGHT 2" }));
+	assert_eq!(out[8]["icon"], json!("plate-kill"), "Polestar's sword, Questie or not");
+	assert_eq!(out[9]["icon"], json!("plate-collect"), "Polestar's bag, Questie or not");
+}
+
 #[test]
 fn turning_the_database_off_clears_every_layer() {
 	let db = fixture();
@@ -1637,7 +1710,7 @@ emit(other)
 			"nameplateIconSide": "left", "questLevels": true, "guideHighlight": true, "guideDim": false,
 		})
 	);
-	assert_eq!(out[1]["Questing"], json!(["qol.questDB+help", "qol.questTooltips+help", "qol.nameplateIcons+help", "qol.nameplateIconSide+help", "qol.questLevels+help"]));
+	assert_eq!(out[1]["Questing"], json!(["qol.questDB+help", "qol.questTooltips+help", "qol.nameplateIcons+help", "qol.questLevels+help"]));
 	assert_eq!(
 		out[1]["Map"],
 		json!([

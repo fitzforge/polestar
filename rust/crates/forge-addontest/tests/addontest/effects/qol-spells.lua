@@ -54,5 +54,9 @@ return {
 		-- Renew 2 kept at its rank (right-click on the card), then Forget: listed again.
 		["Quality of Life:Forget kept ranks"] = { press = true, prepare = function() S.Keep(139) end, cleanup = function() S.ForgetKept() end,
 			probe = function() return #S.OldRanks() end },
+		-- Riding savings line in the trainer plan: present when on, nil when off.
+		["qol.trainerSaveRiding"] = function()
+			return S.TrainerPlan(10, "PRIEST", 500000).riding ~= nil
+		end,
 	},
 }
