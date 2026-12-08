@@ -14,8 +14,8 @@
 			"arrived": true
 		},
 		"b-goldshire-crowe-dughan": {
-			"right": 39,
-			"wrong": 22,
+			"right": 65,
+			"wrong": 0,
 			"arrived": true
 		},
 		"b-goldshire-dughan-zaldimar": {
@@ -29,18 +29,18 @@
 			"arrived": true
 		},
 		"b-bootybay-gringer-skindle": {
-			"right": 9,
-			"wrong": 33,
-			"arrived": false
+			"right": 34,
+			"wrong": 5,
+			"arrived": true
 		},
 		"b-bootybay-skindle-gringer": {
-			"right": 35,
-			"wrong": 19,
-			"arrived": false
+			"right": 51,
+			"wrong": 0,
+			"arrived": true
 		},
 		"b-feathermoon-shyria-ginro": {
-			"right": 58,
-			"wrong": 8,
+			"right": 67,
+			"wrong": 0,
 			"arrived": false
 		},
 		"b-feathermoon-ginro-shyria": {
@@ -49,19 +49,19 @@
 			"arrived": true
 		},
 		"b-uc-norman-zinge": {
-			"right": 217,
-			"wrong": 8,
+			"right": 221,
+			"wrong": 4,
 			"arrived": true
 		},
 		"b-uc-zinge-norman": {
-			"right": 200,
-			"wrong": 78,
-			"arrived": false
+			"right": 234,
+			"wrong": 44,
+			"arrived": true
 		},
 		"b-northshire-willem-khelden": {
-			"right": 46,
-			"wrong": 40,
-			"arrived": false
+			"right": 79,
+			"wrong": 1,
+			"arrived": true
 		},
 		"b-northshire-khelden-willem": {
 			"right": 44,
@@ -89,9 +89,9 @@
 			"arrived": true
 		},
 		"b-ratchet-bragok-gazlowe": {
-			"right": 46,
-			"wrong": 7,
-			"arrived": false
+			"right": 51,
+			"wrong": 0,
+			"arrived": true
 		},
 		"b-ratchet-gazlowe-bragok": {
 			"right": 43,
@@ -127,13 +127,13 @@
 			"arrived": true
 		},
 		"if-cooking-3142": {
-			"right": 174,
-			"wrong": 13,
-			"arrived": false
+			"right": 184,
+			"wrong": 1,
+			"arrived": true
 		},
 		"if-thomfilch-4094": {
-			"right": 229,
-			"wrong": 33,
+			"right": 248,
+			"wrong": 18,
 			"arrived": true
 		},
 		"barrowdens-out-1919": {
@@ -142,18 +142,18 @@
 			"arrived": true
 		},
 		"bandarion-upstairs-874": {
-			"right": 41,
-			"wrong": 25,
-			"arrived": false
+			"right": 62,
+			"wrong": 1,
+			"arrived": true
 		},
 		"darnassus-mathrengyl-1338": {
-			"right": 0,
-			"wrong": 43,
-			"arrived": false
+			"right": 6,
+			"wrong": 37,
+			"arrived": true
 		},
 		"uc-zinge-4721": {
-			"right": 83,
-			"wrong": 8,
+			"right": 87,
+			"wrong": 4,
 			"arrived": true
 		},
 		"feathermoon-ginro-4400": {
@@ -187,8 +187,8 @@
 			"arrived": true
 		},
 		"b-org-thrall-gryshka": {
-			"right": 318,
-			"wrong": 3,
+			"right": 320,
+			"wrong": 1,
 			"arrived": true
 		},
 		"b-northshire-echoridge-out": {
