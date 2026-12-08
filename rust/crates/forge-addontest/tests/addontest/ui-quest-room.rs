@@ -521,3 +521,50 @@ emit({ m = m, xp = r.XP:GetText(), byMark = rel == r.Dungeon, h = r:GetHeight(),
 	assert_eq!(out["xpCut"], false, "{out}");
 	assert_eq!(out["fits"], true, "title, XP, mark and Abandon never overlap: {out}");
 }
+
+#[test]
+fn make_room_groups_quests_by_quest_log_zone_and_shows_quest_tags_issue_3615() {
+	let out = run(
+		1080,
+		r#"local entries = {
+	{ isHeader = true, title = "Elwynn Forest" },
+	{ questID = 9001 },
+	{ isHeader = true, title = "The Deadmines" },
+	{ questID = 9002 },
+	{ questID = 9003 },
+}
+C_QuestLog.GetNumQuestLogEntries = function() return #entries end
+C_QuestLog.GetInfo = function(i) return entries[i] end
+C_QuestLog.GetQuestTagInfo = function(q)
+	if q == 9001 then return { tagName = "Elite" } end
+	if q == 9002 then return { tagName = "Dungeon" } end
+	return nil
+end
+measure()
+local function snap()
+	local headers, rows = {}, {}
+	for _, h in ipairs(F.headers) do if h:IsShown() then headers[#headers + 1] = h.Text:GetText() end end
+	for _, r in ipairs(F.rows) do
+		if r:IsShown() then rows[#rows + 1] = { q = r.psQuest, tag = r.Tag:IsShown() and r.Tag:GetText() or nil } end
+	end
+	return headers, rows
+end
+local h1, r1 = snap()
+F.headers[2]:Click()
+local h2, r2 = snap()
+F.headers[2]:Click()
+local h3, r3 = snap()
+F.headers[2].Select:Click()
+local checked = {}
+for _, r in ipairs(F.rows) do if r:IsShown() and r.Check:GetChecked() then checked[#checked + 1] = r.psQuest end end
+emit({ headers = h1, rows = r1, collapsedHeaders = h2, collapsedRows = r2, expandedRows = r3, zone1Sel = F.headers[1].Select:IsShown(), zone2Sel = F.headers[2].Select:IsShown(), checked = checked })"#,
+	);
+	assert_eq!(out["headers"], json!(["ELWYNN FOREST", "THE DEADMINES"]), "zone headers follow quest log order: {out}");
+	assert_eq!(out["rows"], json!([{ "q": 9001, "tag": "Elite" }, { "q": 9002, "tag": "Dungeon" }, { "q": 9003 }]), "quests grouped by zone with tags shown: {out}");
+	assert_eq!(out["collapsedHeaders"], json!(["ELWYNN FOREST", "THE DEADMINES (2)"]), "collapsing a zone shows its count: {out}");
+	assert_eq!(out["collapsedRows"], json!([{ "q": 9001, "tag": "Elite" }]), "collapsed zone hides its rows: {out}");
+	assert_eq!(out["expandedRows"], out["rows"], "clicking again expands the zone: {out}");
+	assert_eq!(out["zone1Sel"], false, "1-quest zone hides per-zone Select: {out}");
+	assert_eq!(out["zone2Sel"], true, "2+-quest zone shows per-zone Select: {out}");
+	assert_eq!(out["checked"], json!([9002, 9003]), "per-zone Select ticks only that zone's quests: {out}");
+}

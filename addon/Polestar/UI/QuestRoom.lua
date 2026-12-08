@@ -46,6 +46,7 @@ local L = ns.L
 local WIDTH = 380
 local PAD = 24
 local HEAD_H = 56
+local GROUP_H = 22
 local ROW_H = 36
 local ROW_GAP = 6
 local MAX_ROWS = 9 -- rows in view at most; more scroll
@@ -54,6 +55,7 @@ local BUTTON_H = 28
 local FOOT_GAP = 16 -- between the footer's two buttons, as between the settings footer's groups
 
 local F
+local collapsed = {}
 local picked = {}       -- questId -> true: quests the player ticked to abandon (#5077)
 local shownQuests = {}  -- ordered quest ids currently shown in tidy mode
 
@@ -171,7 +173,7 @@ local function build()
 	F.AbandonPicked = W.Button(F, L["Abandon selected"], abandonPicked, { danger = true, height = 28 })
 	F.AbandonPicked:Hide()
 
-	F.rows, F.heads = {}, {}
+	F.rows, F.heads, F.headers = {}, {}, {}
 	F:SetScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
 	ns.CloseOnEscape("PolestarQuestRoom")
 	if ns.Gamepad and ns.Gamepad.Register then ns.Gamepad.Register(F, {}) end
@@ -252,6 +254,11 @@ local function row(i)
 	r.XP:SetJustifyH("RIGHT")
 	r.XP:SetWordWrap(false)
 	r.XP:Hide()
+	-- Quest tag from the quest log (Dungeon, Raid, Elite, Group; #3615).
+	r.Tag = W.Text(r, "note", "dungeon")
+	r.Tag:SetJustifyH("RIGHT")
+	r.Tag:SetWordWrap(false)
+	r.Tag:Hide()
 	r.GuideMe = W.IconButton(r, "icon-goto", 24, L["Guide me to this hand-in"], function()
 		if UI.GuideCarried(r.psQuest) then F:Hide() end
 	end)
@@ -268,6 +275,95 @@ local function row(i)
 	r.Dungeon:Hide()
 	F.rows[i] = r
 	return r
+end
+
+local function groupHeader(i)
+	local h = F.headers[i]
+	if h then return h end
+	h = CreateFrame("Button", nil, F.List.Child)
+	h:SetHeight(GROUP_H)
+	h:SetScript("OnClick", function(self)
+		if not self.psZone then return end
+		collapsed[self.psZone] = not collapsed[self.psZone] or nil
+		UI.LayoutQuestRoom()
+	end)
+	h:SetScript("OnEnter", function(self)
+		W.Color(self.Mark, "text")
+		W.Color(self.Text, "text")
+	end)
+	h:SetScript("OnLeave", function(self)
+		W.Color(self.Mark, "textDim")
+		W.Color(self.Text, "textDim")
+	end)
+	h.Mark = W.Text(h, "caption", "textDim")
+	h.Mark:SetPoint("BOTTOMLEFT", h, "BOTTOMLEFT", 0, 4)
+	h.Mark:SetWidth(12)
+	h.Mark:SetJustifyH("LEFT")
+	h.Select = CreateFrame("Button", nil, h)
+	h.Select:SetHeight(GROUP_H)
+	h.Select:SetPoint("BOTTOMRIGHT", h, "BOTTOMRIGHT", 0, 0)
+	h.Select.Text = W.Text(h.Select, "caption", "quest")
+	h.Select.Text:SetPoint("BOTTOMRIGHT", h.Select, "BOTTOMRIGHT", 0, 4)
+	h.Select.Text:SetJustifyH("RIGHT")
+	h.Select:SetScript("OnEnter", function(self) W.Color(self.Text, "text") end)
+	h.Select:SetScript("OnLeave", function(self) W.Color(self.Text, "quest") end)
+	h.Select:SetScript("OnClick", function(self)
+		local qs = self:GetParent().psQuests
+		if not qs then return end
+		local all = true
+		for _, q in ipairs(qs) do
+			if not picked[q] then all = false; break end
+		end
+		for _, q in ipairs(qs) do
+			picked[q] = not all or nil
+		end
+		UI.LayoutQuestRoom()
+	end)
+	h.Select:Hide()
+	h.Text = W.Text(h, "caption", "textDim")
+	h.Text:SetPoint("BOTTOMLEFT", h, "BOTTOMLEFT", 14, 4)
+	h.Text:SetPoint("BOTTOMRIGHT", h, "BOTTOMRIGHT", 0, 4)
+	h.Text:SetJustifyH("LEFT")
+	h.Text:SetWordWrap(false)
+	h.Line = h:CreateTexture(nil, "ARTWORK")
+	h.Line:SetHeight(1)
+	h.Line:SetPoint("BOTTOMLEFT", h, "BOTTOMLEFT", 0, 0)
+	h.Line:SetPoint("BOTTOMRIGHT", h, "BOTTOMRIGHT", 0, 0)
+	local r, g, b, a = Theme.Color("border")
+	h.Line:SetColorTexture(r, g, b, (a or 1) * 0.5)
+	F.headers[i] = h
+	return h
+end
+
+-- Group `list` by quest log zone header (#3615), preserving first-seen zone
+-- order and each zone's quest order. Falls back to the flat list when no quest
+-- carries a zone header.
+local function groupByZone(list, zones)
+	if not (list and #list > 0 and zones) then return list, false end
+	local any = false
+	for _, u in ipairs(list) do
+		if zones[u.quest] then any = true; break end
+	end
+	if not any then return list, false end
+	local order, buckets = {}, {}
+	for _, u in ipairs(list) do
+		local z = zones[u.quest] or L["Other"]
+		if not buckets[z] then
+			buckets[z] = {}
+			order[#order + 1] = z
+		end
+		buckets[z][#buckets[z] + 1] = u
+	end
+	local out = {}
+	for _, z in ipairs(order) do
+		local b = buckets[z]
+		local n, qids = #b, {}
+		for k, u in ipairs(b) do qids[k] = u.quest end
+		for _, u in ipairs(b) do
+			out[#out + 1] = { u = u, zone = z, count = n, quests = qids }
+		end
+	end
+	return out, true
 end
 
 -- One row's second line in the "carried" list: who takes it in and where,
@@ -390,7 +486,9 @@ function UI.LayoutQuestRoom()
 	shownQuests = {}
 	local inList = {}
 	local y, guided = 0, carried and list ~= nil and #list > 0
-	local ri, hi = 0, 0
+	local zones, tags
+	if ns.Compat and ns.Compat.GetLogQuestGroups then zones, tags = ns.Compat.GetLogQuestGroups() end
+	local ri, hi, zi = 0, 0, 0
 	for si, sec in ipairs(sections) do
 		if sec.title then
 			hi = hi + 1
@@ -409,96 +507,150 @@ function UI.LayoutQuestRoom()
 			h:Show()
 			y = y + hh + 8
 		end
-		for _, u in ipairs(sec.list) do
-			ri = ri + 1
-			local r = row(ri)
-			r:ClearAllPoints()
-			r:SetPoint("TOPLEFT", F.List.Child, "TOPLEFT", 0, -y)
-			r:SetWidth(rowW)
-			r.Title:SetText(u.title or ("#" .. u.quest))
-			r.psTip = nil
-			local xp, known = nil, false
-			local left = 0
-			-- Quests a later guide hands in are kept: no tick to abandon them.
-			if tidy and sec.kind ~= "later" then
-				shownQuests[#shownQuests + 1] = u.quest
-				inList[u.quest] = true
-				r.Check:SetChecked(picked[u.quest] == true)
-				r.Check:Show()
-				left = 26
-			else
-				r.Check:Hide()
+		local canPick = tidy and sec.kind ~= "later"
+		local entries, grouped = groupByZone(sec.list or {}, zones)
+		local curZone = nil
+		for _, entry in ipairs(entries or {}) do
+			local u = grouped and entry.u or entry
+			if grouped and entry.zone ~= curZone then
+				if zi > 0 and curZone ~= nil then y = y + 4 end
+				zi, curZone = zi + 1, entry.zone
+				local h = groupHeader(zi)
+				h:ClearAllPoints()
+				h:SetPoint("TOPLEFT", F.List.Child, "TOPLEFT", 0, -y)
+				h:SetWidth(rowW)
+				h.psZone = curZone
+				h.psQuests = entry.quests
+				local isCollapsed = collapsed[curZone] == true
+				local label = ns.Upper and ns.Upper(curZone) or curZone
+				h.Mark:SetText(isCollapsed and "+" or "-")
+				h.Text:SetText(isCollapsed and ("%s (%d)"):format(label, entry.count or 0) or label)
+				local showSel = canPick and (entry.count or 0) >= 2
+				h.Select:SetShown(showSel)
+				h.Text:ClearAllPoints()
+				h.Text:SetPoint("BOTTOMLEFT", h, "BOTTOMLEFT", 14, 4)
+				if showSel then
+					local allPicked = true
+					for _, q in ipairs(entry.quests or {}) do
+						if not picked[q] then allPicked = false; break end
+					end
+					h.Select.Text:SetText(allPicked and L["Clear"] or L["Select"])
+					local sw = math.ceil(h.Select.Text:GetStringWidth() or 36) + 4
+					h.Select:SetWidth(sw)
+					h.Text:SetPoint("BOTTOMRIGHT", h.Select, "BOTTOMLEFT", -8, 4)
+				else
+					h.Text:SetPoint("BOTTOMRIGHT", h, "BOTTOMRIGHT", 0, 4)
+				end
+				h:Show()
+				y = y + GROUP_H + 4
 			end
-			r.Title:ClearAllPoints()
-			r.Title:SetPoint("TOPLEFT", r, "TOPLEFT", left, -2)
-			if sec.kind == "later" then
-				-- A later guide hands it in: kept, no Abandon.
-				local why
-				why, r.psTip = laterWhy(u)
-				r.Why:SetText(why)
-				r.Abandon:Hide()
-			elseif sec.kind == "offroute" then
-				local why
-				why, r.psTip, xp = worthWhy(u.quest, u.ready and L["Finished: no guide of your route hands it in"] or L["Not in any guide of your route"])
-				r.Why:SetText(why)
-				r.Abandon:Show()
-			elseif carried then
-				local where
-				where, known = carriedWhy(u)
-				if u.keptFor then
-					local why = L["Kept for %s: the route hands it in there."]:format(u.keptFor)
+			if grouped and collapsed[curZone] then
+				if canPick then
+					shownQuests[#shownQuests + 1] = u.quest
+					inList[u.quest] = true
+				end
+			else
+				ri = ri + 1
+				local r = row(ri)
+				r:ClearAllPoints()
+				r:SetPoint("TOPLEFT", F.List.Child, "TOPLEFT", 0, -y)
+				r:SetWidth(rowW)
+				r.Title:SetText(u.title or ("#" .. u.quest))
+				r.psTip = nil
+				local xp, known = nil, false
+				local left = 0
+				-- Quests a later guide hands in are kept: no tick to abandon them.
+				if canPick then
+					shownQuests[#shownQuests + 1] = u.quest
+					inList[u.quest] = true
+					r.Check:SetChecked(picked[u.quest] == true)
+					r.Check:Show()
+					left = 26
+				else
+					r.Check:Hide()
+				end
+				r.Title:ClearAllPoints()
+				r.Title:SetPoint("TOPLEFT", r, "TOPLEFT", left, -2)
+				if sec.kind == "later" then
+					-- A later guide hands it in: kept, no Abandon.
+					local why
+					why, r.psTip = laterWhy(u)
 					r.Why:SetText(why)
-					r.psTip = { why, where }
+					r.Abandon:Hide()
+				elseif sec.kind == "offroute" then
+					local why
+					why, r.psTip, xp = worthWhy(u.quest, u.ready and L["Finished: no guide of your route hands it in"] or L["Not in any guide of your route"])
+					r.Why:SetText(why)
+					r.Abandon:Show()
+				elseif carried then
+					local where
+					where, known = carriedWhy(u)
+					if u.keptFor then
+						local why = L["Kept for %s: the route hands it in there."]:format(u.keptFor)
+						r.Why:SetText(why)
+						r.psTip = { why, where }
+					else
+						r.Why:SetText(where)
+					end
+					r.Abandon:SetShown(u.grey)
 				else
-					r.Why:SetText(where)
+					local why
+					if u.status == "grey" then
+						why = WHY.grey
+						xp = select(3, worthWhy(u.quest, why))
+						if u.fromGuide then r.psTip = { WHY.grey, L["From %s (guide you left)"]:format(u.fromGuide) } end
+					elseif u.fromGuide then
+						why, r.psTip, xp = worthWhy(u.quest, L["From %s (guide you left)"]:format(u.fromGuide))
+					elseif u.status == "missed" and u.guide then
+						why, r.psTip, xp = worthWhy(u.quest, L["Behind you (%s)"]:format(u.guide))
+					else
+						why, r.psTip, xp = worthWhy(u.quest, WHY[u.status])
+					end
+					r.Why:SetText(why)
+					r.Abandon:Show()
 				end
-				r.Abandon:SetShown(u.grey)
-			else
-				local why
-				if u.status == "grey" then
-					why = WHY.grey
-					xp = select(3, worthWhy(u.quest, why))
-					if u.fromGuide then r.psTip = { WHY.grey, L["From %s (guide you left)"]:format(u.fromGuide) } end
-				elseif u.fromGuide then
-					why, r.psTip, xp = worthWhy(u.quest, L["From %s (guide you left)"]:format(u.fromGuide))
-				elseif u.status == "missed" and u.guide then
-					why, r.psTip, xp = worthWhy(u.quest, L["Behind you (%s)"]:format(u.guide))
-				else
-					why, r.psTip, xp = worthWhy(u.quest, WHY[u.status])
+				-- The visible buttons, right to left: on the finished-quest lists the
+				-- quest's Guide me (only where its hand-in's place is known: no arrow
+				-- that leads nowhere) takes the right edge and other icons go to its
+				-- left, then Abandon. The tag and XP sit left of them all; both lines fit to their left.
+				dungeonButton(r, u.quest)
+				r.GuideMe:SetShown(carried and known)
+				local right, buttonW = nil, 0
+				for _, b in ipairs(carried and { r.GuideMe, r.Dungeon, r.Abandon } or { r.Abandon, r.Dungeon }) do
+					b:ClearAllPoints()
+					if b:IsShown() then
+						if right then b:SetPoint("RIGHT", right, "LEFT", -6, 0) else b:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
+						right, buttonW = b, buttonW + b:GetWidth() + (buttonW > 0 and 6 or 8)
+					end
 				end
-				r.Why:SetText(why)
-				r.Abandon:Show()
-			end
-			-- The visible buttons, right to left: on the finished-quest lists the
-			-- quest's Guide me (only where its hand-in's place is known: no arrow
-			-- that leads nowhere) takes the right edge and other icons go to its
-			-- left, then Abandon. The XP left of them all; both lines fit to its left.
-			dungeonButton(r, u.quest)
-			r.GuideMe:SetShown(carried and known)
-			local right, buttonW = nil, 0
-			for _, b in ipairs(carried and { r.GuideMe, r.Dungeon, r.Abandon } or { r.Abandon, r.Dungeon }) do
-				b:ClearAllPoints()
-				if b:IsShown() then
-					if right then b:SetPoint("RIGHT", right, "LEFT", -6, 0) else b:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
-					right, buttonW = b, buttonW + b:GetWidth() + (buttonW > 0 and 6 or 8)
+				local tag = tags and tags[u.quest] or nil
+				r.Tag:ClearAllPoints()
+				r.Tag:SetText(tag or "")
+				r.Tag:SetShown(tag ~= nil)
+				if tag then
+					W.Color(r.Tag, (tag == L["Dungeon"] or tag == L["Raid"]) and "dungeon" or "textDim")
+					if right then r.Tag:SetPoint("RIGHT", right, "LEFT", -8, 0) else r.Tag:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
+					local tagW = math.ceil(r.Tag:GetStringWidth())
+					r.Tag:SetWidth(tagW)
+					right, buttonW = r.Tag, buttonW + tagW + 8
 				end
+				r.XP:ClearAllPoints()
+				r.XP:SetText(xp or "")
+				r.XP:SetShown(xp ~= nil)
+				if xp then
+					if right then r.XP:SetPoint("RIGHT", right, "LEFT", -8, 0) else r.XP:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
+					local xpW = math.ceil(r.XP:GetStringWidth())
+					r.XP:SetWidth(xpW)
+					buttonW = buttonW + xpW + 8
+				end
+				local textW = rowW - buttonW
+				textW = textW - left
+				r.Title:SetWidth(textW)
+				r.Why:SetWidth(textW)
+				r.Abandon.psQuest, r.psQuest = u.quest, u.quest
+				r:Show()
+				y = y + ROW_H + ROW_GAP
 			end
-			r.XP:ClearAllPoints()
-			r.XP:SetText(xp or "")
-			r.XP:SetShown(xp ~= nil)
-			if xp then
-				if right then r.XP:SetPoint("RIGHT", right, "LEFT", -8, 0) else r.XP:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
-				local xpW = math.ceil(r.XP:GetStringWidth())
-				r.XP:SetWidth(xpW)
-				buttonW = buttonW + xpW + 8
-			end
-			local textW = rowW - buttonW
-			textW = textW - left
-			r.Title:SetWidth(textW)
-			r.Why:SetWidth(textW)
-			r.Abandon.psQuest, r.psQuest = u.quest, u.quest
-			r:Show()
-			y = y + ROW_H + ROW_GAP
 		end
 	end
 	for q in pairs(picked) do
@@ -506,7 +658,7 @@ function UI.LayoutQuestRoom()
 	end
 	for i = ri + 1, #F.rows do F.rows[i]:Hide() end
 	for i = hi + 1, #F.heads do F.heads[i]:Hide() end
-
+	for i = zi + 1, #F.headers do F.headers[i]:Hide() end
 	-- Make room: every finished quest in the log, when there are any.
 	local finished = not (carried or ending) and ns.RoutePlan.Carried(true) or nil
 	local switch = carried or (finished ~= nil and #finished > 0)
