@@ -493,6 +493,10 @@
 			"title": "Coldbringers Eye quest not in RFD guide",
 			"why": "HOLDS (codex): shipped Codex Dungeons1.lua lists The Coldbringer's Eye (96773/97196) on the Razorfen Downs page"
 		},
+		"2015": {
+			"title": "Korean (koKR) guide text translations — 7,904 texts for 0.3.7",
+			"why": "NOT-A-FIX: a contributed Korean translation file, used in 0.4.0's translation round (#2040); closed into the translations backlog (#4083) with nothing left to change here, and translations have no behaviour to test"
+		},
 		"2016": {
 			"title": "Bug: Can't skip this quest",
 			"why": "NOT-A-FIX: reporter: nevermind"
@@ -737,10 +741,6 @@
 			"title": "Feature: changing distance units",
 			"why": "NOT-A-FIX: already there: Options, Guide, Arrow & routes, Distances: Metres; closed with no change made"
 		},
-		"2015": {
-			"title": "Korean (koKR) guide text translations — 7,904 texts for 0.3.7",
-			"why": "NOT-A-FIX: a contributed Korean translation file, used in 0.4.0's translation round (#2040); closed into the translations backlog (#4083) with nothing left to change here, and translations have no behaviour to test"
-		},
 		"3459": {
 			"title": "Latin American Spanish: the web names were read once, on 2026-10-16; the site now has 861 names the pack lacks or has differently",
 			"why": "HOLDS (data): data-only, the esMX names the Forever client shows, recorded in data/i18n/names-observed/esMX.json by #4529 (993 names); checked by the data build and forge i18n check, no behaviour to pin"
@@ -781,6 +781,14 @@
 			"title": "Wrong pathing spot",
 			"why": "HOLDS (nav): fixed by the next release's walking maps, checked on them from the report's spot (69.28,46.40): the walk to Pamela in Darrowshire heads west to the road and over the bridge, the way players' recordings go; no pathing case holds it yet, and the walking maps are not in the test suites"
 		},
+		"4309": {
+			"title": "Faster way",
+			"why": "HOLDS (nav): fixed by 0.4.4.2's walking maps, checked on them from the report's spot in Razor Hill (z 28): the walk goes straight up the hill to the tower door and up its stairs to Furl Scornbrow (180 yd), where players' recordings go; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4354": {
+			"title": "English text in russian version",
+			"why": "HOLDS (guide text): the Russian translation of the Darkshore steps' underwater Thresher Eyes note, in both Alliance Darkshore guides and the addon's texts (#5166); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
 		"4368": {
 			"title": "Pathing issue",
 			"why": "HOLDS (nav): fixed in the walking maps (#5155: a step over Scarlet Monastery's entrance-hall threshold, scarlet-monastery-hall-threshold in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing cases dalaran-scarlet-monastery-4368 and undercity-scarlet-monastery-4368 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
@@ -813,13 +821,13 @@
 			"title": "Weird pathing",
 			"why": "HOLDS (nav): fixed by the next release's walking maps, checked on them from the report's spot (48.94,29.96): the walk to the Talonbranch Glade flight master is 1,693 yd against the 1,511 yd players' recordings take, measured flat, no longer far round the pond; no pathing case holds it yet, and the walking maps are not in the test suites"
 		},
+		"4661": {
+			"title": "Wailing Caverns Quests Location - Nalpak",
+			"why": "HOLDS (nav): fixed in the walking maps (#5185 and #5191 in #5520: the Wailing Caverns ledge gets the way in from the north players walk up to Nalpak's cave, barrens-wailing-caverns-ledge-north in rust/crates/forge-nav/src/pack/joins.json); no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
 		"4692": {
 			"title": "Can't climb hill for 'The Hermit Tanner'",
 			"why": "HOLDS (nav): fixed in the walking maps (#5150: the face cuts barrens-dry-hills-walton-face and barrens-dry-hills-walton-face-west in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case barrens-hermit-tanner-4692 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
-		},
-		"4696": {
-			"title": "Hyjal step 61 Balance Through Strength quest",
-			"why": "HOLDS (data): data-only, forever-db/corrections/npcs.json places the Deadwood Den Guardians (252063) all through the Deadwood Den from players' recordings (#5107); the release's data diff shows it (1 spawn point to 51)"
 		},
 		"4728": {
 			"title": "Wrong step: Wetlands & Hillsbrad Foothills, step 3",
@@ -849,9 +857,25 @@
 			"title": "Bad location for undergorund NPC",
 			"why": "HOLDS (data): the step goes to Claire's cave mouth first (#3822, pinned by guides-reported's \"#3822 Claire's cave\" case), then to Apprentice Claire's own spawn height from the data; the walk down through the cave (293 yd) runs on the walking maps, which are not in the test suites"
 		},
+		"5231": {
+			"title": "Lar'Korwi",
+			"why": "HOLDS (guide text): the Un'Goro steps' tip for The Scent of Lar'korwi says a mate comes out when the player walks onto a ravasaur egg nest west of Torwa (records 5231-larkorwi-mates-nests-alliance and -horde in data/guide-fixes.json, #5462); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
 		"5271": {
 			"title": "Defiler's Basic Care Package",
 			"why": "NOT-A-FIX: reported on 0.3.4; Rutherford Twing refused the quest to every recorded player (51), and the current guides no longer send players there; closed with no change made"
+		},
+		"5284": {
+			"title": "Trisfal Glades Alliance Repair suggestion",
+			"why": "HOLDS (data): data-only, forever-db/corrections/npcs.json marks Argent Quartermaster Hasana (10856) at the Bulwark as Horde from an in-game check (#5457), so Nearby's repair row no longer offers her to Alliance players; it reaches Nearby through the data build and shows in the release's data diff"
+		},
+		"5355": {
+			"title": "Wrong path to the Undercity Apothecary",
+			"why": "HOLDS (nav): fixed in the walking maps (#5492 in #5520: the drop undercity-apothecarium-drop in rust/crates/forge-nav/src/pack/joins.json, 30 of 31 recorded players); held by the nav eval pathing case uc-apothecarium-faranell-5355 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"5379": {
+			"title": "\"The Legend of Korrak\" not available at NPC",
+			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json marks The Legend of Korrak (7181) as not seen on Forever (#5457: Warmaster Laggrond refused it to the 9 recorded players who could take it), so Lookup says \"Not seen on Forever yet\"; it reaches Lookup through the data build and shows in the release's data diff"
 		},
 		"5470": {
 			"title": "pathing",
@@ -860,38 +884,6 @@
 		"5474": {
 			"title": "Bug: I cannot ask Deathguard Kristof for his report, since he has none.",
 			"why": "NOT-A-FIX: closed by its reporter, who had misread the quest's dialog; no change made"
-		},
-		"4309": {
-			"title": "Faster way",
-			"why": "HOLDS (nav): fixed by 0.4.4.2's walking maps, checked on them from the report's spot in Razor Hill (z 28): the walk goes straight up the hill to the tower door and up its stairs to Furl Scornbrow (180 yd), where players' recordings go; no pathing case holds it yet, and the walking maps are not in the test suites"
-		},
-		"4661": {
-			"title": "Wailing Caverns Quests Location - Nalpak",
-			"why": "HOLDS (nav): fixed in the walking maps (#5185 and #5191 in #5520: the Wailing Caverns ledge gets the way in from the north players walk up to Nalpak's cave, barrens-wailing-caverns-ledge-north in rust/crates/forge-nav/src/pack/joins.json); no pathing case holds it yet, and the walking maps are not in the test suites"
-		},
-		"5355": {
-			"title": "Wrong path to the Undercity Apothecary",
-			"why": "HOLDS (nav): fixed in the walking maps (#5492 in #5520: the drop undercity-apothecarium-drop in rust/crates/forge-nav/src/pack/joins.json, 30 of 31 recorded players); held by the nav eval pathing case uc-apothecarium-faranell-5355 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
-		},
-		"4354": {
-			"title": "English text in russian version",
-			"why": "HOLDS (guide text): the Russian translation of the Darkshore steps' underwater Thresher Eyes note, in both Alliance Darkshore guides and the addon's texts (#5166); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
-		},
-		"4752": {
-			"title": "Krol'dok Stronghold Quest step 24.",
-			"why": "HOLDS (data): data-only, data/goal-heights.json record rec-2548-26.9-34.9 gives Rise Up!'s (95432) Ogre Miners goal the mine's floor (z 181) from players' recordings (#5635), so the walk goes into the mine, not over the hill; the records' rule is pinned by forge-guide's dsl_heights tests, and the walk itself runs on the walking maps, which are not in the test suites"
-		},
-		"5231": {
-			"title": "Lar'Korwi",
-			"why": "HOLDS (guide text): the Un'Goro steps' tip for The Scent of Lar'korwi says a mate comes out when the player walks onto a ravasaur egg nest west of Torwa (records 5231-larkorwi-mates-nests-alliance and -horde in data/guide-fixes.json, #5462); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
-		},
-		"5284": {
-			"title": "Trisfal Glades Alliance Repair suggestion",
-			"why": "HOLDS (data): data-only, forever-db/corrections/npcs.json marks Argent Quartermaster Hasana (10856) at the Bulwark as Horde from an in-game check (#5457), so Nearby's repair row no longer offers her to Alliance players; it reaches Nearby through the data build and shows in the release's data diff"
-		},
-		"5379": {
-			"title": "\"The Legend of Korrak\" not available at NPC",
-			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json marks The Legend of Korrak (7181) as not seen on Forever (#5457: Warmaster Laggrond refused it to the 9 recorded players who could take it), so Lookup says \"Not seen on Forever yet\"; it reaches Lookup through the data build and shows in the release's data diff"
 		},
 		"5628": {
 			"title": "Bug: Problème de pathfinding avec les ascensseurs",
