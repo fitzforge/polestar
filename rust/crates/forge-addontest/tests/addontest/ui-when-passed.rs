@@ -260,7 +260,7 @@ fn the_banner_on_a_step_the_route_passed_offers_the_way_back_not_an_unskip_4158(
 		+ r#"
 		GF.Layout(); flush()
 		local B = GF.parts.banner
-		GF.notices.stepSkip = nil
+		assert(E.DismissSkipUndo())
 		local function banner() return { B:IsShown() and plain(B.Text:GetText()) or false, B:IsShown() and plain(B.Jump.Label:GetText()) or false } end
 		E.Prev(); flush()
 		local r = { passed = { E.GetStepIndex(), banner() } }

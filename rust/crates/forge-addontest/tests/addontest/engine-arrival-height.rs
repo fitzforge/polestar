@@ -24,6 +24,16 @@ Polestar.RegisterGuide({ id = "test/upstairs", pack = "test", title = "Upstairs"
 } })
 "#;
 
+const NEAREST_GUIDE: &str = r#"
+Polestar.RegisterGuide({ id = "test/upstairs", pack = "test", title = "Upstairs", category = "Leveling", minLevel = 1, maxLevel = 60, steps = {
+	{ goals = { { t = "goto", text = "Upstairs", candidates = {
+		{ map = 1420, x = 50, y = 35, z = 120 },
+		{ map = 1420, x = 50, y = 50, z = 110 },
+	} } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#;
+
 // The client's UnitPosition: H.z as the height ("real"), none ("none"), 0 ("zero") or H.z whatever the floor
 // ("fixed": the caller leaves H.z alone).
 const HELPERS: &str = r#"
@@ -56,12 +66,12 @@ fn heightless(mode: &str) -> String {
 }
 
 /// `pre` sets what the client gives before login (the arrow samples from then on).
-fn run(pre: &str, script: &str) -> Value {
+fn run(guide: &str, pre: &str, script: &str) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml"])],
-		script: [TEST_PACK, TEST_SOURCE, GUIDE, HELPERS, pre, "stub.login()", r#"E.SetGuide("test/upstairs"); stub.advance(0.5)"#, script].join("\n"),
+		script: [TEST_PACK, TEST_SOURCE, guide, HELPERS, pre, "stub.login()", r#"E.SetGuide("test/upstairs"); stub.advance(0.5)"#, script].join("\n"),
 		..Default::default()
 	})
 	.remove(0)
@@ -70,6 +80,7 @@ fn run(pre: &str, script: &str) -> Value {
 #[test]
 fn with_the_client_s_height_a_goto_on_a_raised_floor_is_reached_only_on_that_floor() {
 	let out = run(
+		GUIDE,
 		"",
 		r#"
 		local r = { below = at(50, 50) }          -- right under it, on the ground (100)
@@ -83,8 +94,30 @@ fn with_the_client_s_height_a_goto_on_a_raised_floor_is_reached_only_on_that_flo
 }
 
 #[test]
+fn a_nearest_goto_counts_the_alternate_candidates_own_floor() {
+	let out = run(
+		NEAREST_GUIDE,
+		"",
+		r#"
+		assert(E.GetWaypoint().y == 35, "expected the arrow to start at the nearer point")
+		local r = { below = at(50, 50) }
+		H.z = 110
+		r.onFloor = at(50, 50)
+		emit(r)"#,
+	);
+	assert_eq!(out, json!({ "below": 1, "onFloor": 2 }));
+}
+
+#[test]
+fn a_nearest_goto_counts_the_alternate_by_map_distance_when_height_is_missing() {
+	let out = run(NEAREST_GUIDE, r#"H.mode = "none""#, r#"emit(at(50, 50.2))"#);
+	assert_eq!(out, json!(2));
+}
+
+#[test]
 fn with_no_height_from_the_client_a_goto_with_a_height_is_reached_within_its_radius_on_the_map() {
 	let out = run(
+		GUIDE,
 		r#"H.mode = "none""#,
 		r#"
 		Nav.walk.Floor = function() return 100 end -- the floor Walk follows: the ground
@@ -103,6 +136,7 @@ fn with_no_height_from_the_client_a_goto_with_a_height_is_reached_within_its_rad
 #[test]
 fn a_height_of_exactly_0_on_a_raised_floor_is_no_height_and_the_goto_is_reached_on_the_map() {
 	let out = run(
+		GUIDE,
 		r#"H.mode = "zero""#,
 		r#"
 		local r = { there = at(50, 50.3) }
@@ -116,6 +150,7 @@ fn a_height_of_exactly_0_on_a_raised_floor_is_no_height_and_the_goto_is_reached_
 #[test]
 fn a_height_that_stays_the_same_while_the_player_walks_is_no_height_once_forty_readings_5_yd_apart_agree() {
 	let out = run(
+		GUIDE,
 		"H.z = 12 -- what the client says wherever the player is",
 		r#"
 		local r = { first = at(50, 50) }          -- taken for real (one reading on the move so far), and 98 yd off the floor

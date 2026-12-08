@@ -737,22 +737,22 @@ end
 
 -- Guide polls are independent of the arrow. A height-bearing point
 -- needs the same actual visit whether its guide tab is visible or not.
-function Nav.AllowGuideArrival(gc, gx, gy, gz, r)
-	if Nav.travel and Nav.travel.place then return true end -- the existing portal-only place semantics
+function Nav.AllowGuideArrival(gc, gx, gy, gz, r, point)
+	if not point and Nav.travel and Nav.travel.place then return true end -- the existing portal-only place semantics
 	local C = ns.Compat
 	if C and C.GetPlayerUnitPosition and heightless(C, gc) then return true end
 	local reach, bounds, new = Nav.StaticSubmergedGoal(gc, gx, gy, gz, r)
-	if reach == nil and r > Nav.DEFAULT_RADIUS then return true end
+	if not point and reach == nil and r > Nav.DEFAULT_RADIUS then return true end
 	if reach == false or not C or (C.IsInInstance and C.IsInInstance()) or (C.IsOnTaxi and C.IsOnTaxi()) then return false end
 	if reach == nil then
-		if engineWp and target == engineWp and tC == gc and tX == gx and tY == gy and tZ == gz then
+		if not point and engineWp and target == engineWp and tC == gc and tX == gx and tY == gy and tZ == gz then
 			if not exactPoint then return true end
 			return Nav.Sample() == "arrived"
 		end
 		local _, visited = dryVisit(C, gc, gx, gy, gz, math.min(5,r))
 		return visited == true
 	end
-	if engineWp and target == engineWp and tC == gc and tX == gx and tY == gy and tZ == gz and wetReach then
+	if not point and engineWp and target == engineWp and tC == gc and tX == gx and tY == gy and tZ == gz and wetReach then
 		return Nav.Sample() == "arrived-underwater"
 	end
 	local _, visited = submergedVisit(C, gc, gx, gy, gz, reach, bounds, new)

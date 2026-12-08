@@ -362,9 +362,10 @@ local function fillRow(r, v, i, live, at)
 	-- view's `passed`, #4158) is not folded either: one muted line that says
 	-- why ("Not for you: …"), with no Unskip, but for one whose condition
 	-- holds now (`passedHeld`): its Unskip brings it back.
-	local passed = v.passed and i ~= live and v.passed or nil
+	local showSkip = i ~= live or E.IsReplayingStep(i)
+	local passed = showSkip and v.passed or nil
 	local back = passed and v.passedHeld == true
-	local mine = v.skipped == true and not passed and i ~= live
+	local mine = showSkip and v.skipped == true and not passed
 	local only = gone and i ~= at and held and not mine and not passed
 	local one = gone and i ~= at and not held and not mine and not passed
 	r.psOne = one

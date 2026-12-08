@@ -2664,6 +2664,11 @@ GF.Part(function(GF)
 			string.format(L["%s · %d/%d"], band, k, of), plain
 	end
 
+	local function paintStepSkip(E, guide, index)
+		local enabled = guide and index and (not E.IsStepSkipped(index) or E.IsReplayingStep(index))
+		GF.PaintSkip(guide ~= nil, enabled and true or false)
+	end
+
 	local function navigatorFor(guide, index)
 		local E = Engine()
 		if guide then
@@ -2685,7 +2690,7 @@ GF.Part(function(GF)
 		end
 		W.SetIconState(nav.Prev, false, guide ~= nil)
 		W.SetIconState(nav.Next, false, guide ~= nil and index ~= nil)
-		GF.PaintSkip(guide ~= nil, guide ~= nil and index ~= nil)
+		paintStepSkip(E, guide, index)
 		nav.Report:SetShown(guide ~= nil and GF.On("reportButton"))
 		local SL = UI.StepList
 		nav.AllSteps:SetShown(guide ~= nil and SL ~= nil and GF.On("allStepsButton"))
@@ -3758,12 +3763,6 @@ GF.Part(function(GF)
 		end
 		local index = GF.catchUpIndex or (E.GetStepIndex and E.GetStepIndex())
 		navigatorFor(guide, index)
-		-- The undo goes once the step is no longer skipped (undone elsewhere).
-		local k = GF.notices.stepSkip
-		if k and k.guideId == guide.id then
-			local sv = E.GetStepView(k.step, true)
-			if not (sv and sv.skipped) then GF.notices.stepSkip = nil end
-		end
 		local v = index and E.GetStepView(index, true)
 		if not v then
 			view, shownIndex, shownGuide, shownFocus = nil, nil, guide.id, nil
@@ -3790,7 +3789,6 @@ GF.Part(function(GF)
 		local stepChanged = shownGuide ~= guide.id or shownIndex ~= index
 		if stepChanged then tipOpen = ns.Get("ui.notesOpen") and true or false end
 		view = v
-		if v.skipped then GF.PaintSkip(true, false) end
 		state = "steps"
 		local _, f0 = UI.StepGroups(v)
 		local focusChanged = stepChanged or shownFocus ~= f0
@@ -3839,6 +3837,7 @@ GF.Part(function(GF)
 		local groups, focus = UI.StepGroups(v)
 		if focus ~= shownFocus then return GF.Render() end
 		view = v
+		paintStepSkip(E, E.GetGuide(), index)
 		fillCard(true)
 		fillAfter(E, index, groups, focus)
 		fillAlong(E)

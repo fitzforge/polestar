@@ -473,17 +473,19 @@ fn item_and_spell_links_come_from_the_cache_an_uncached_item_or_spell_is_request
 fn faction_standing_area_exploration_and_achievements_read_the_client() {
 	let out = run(r#"
 		w.setRep(72, "Stormwind", 6, 4500, 3000, 9000)
+		w.addAreaName(87, "Goldshire")
 		w.addArea(1429, 40, 60, 50, 70, 87)
 		w.explore(87)
 		w.addAchievement(9001, "Legacy: Northshire", { { "Kill wolves", 10 }, { "Explore", 0 } })
 		w.criteria(9001, 1, 4)
 		w.achievements[9001].criteria[2].completed = true -- event criterion: 0/0, completed
 		emit({ rep = { C.GetFactionStanding(72) }, unknown = { C.GetFactionStanding(1) },
-			inside = C.IsAreaExploredAt(1429, 42, 64), outside = C.IsAreaExploredAt(1429, 20, 20),
+			areaName = C.GetAreaName(87), inside = C.IsAreaExploredAt(1429, 42, 64), outside = C.IsAreaExploredAt(1429, 20, 20),
 			ach = C.GetAchievement(9001), none = C.GetAchievement(1) == nil })
 	"#);
 	assert_eq!(out["rep"], json!([6, 4500, 3000, 9000, "Stormwind"]));
 	assert_eq!(out["unknown"], json!({}));
+	assert_eq!(out["areaName"], "Goldshire");
 	assert_eq!(out["inside"], true);
 	assert_eq!(out["outside"], false);
 	assert_eq!(

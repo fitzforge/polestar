@@ -49,6 +49,7 @@ pub const GOTO_NEAREST_FORMAT: u32 = 12;
 /// Format 12 also: the `spec` goal and when predicate (a profession specialisation the player picks). An older
 /// Polestar refuses the pack as too new instead of refusing each guide with "unknown verb" or "bad when".
 pub const SPEC_FORMAT: u32 = 12;
+pub const ROUTE_LOOP_FORMAT: u32 = 13;
 
 /// NEEDS[format]: the first Polestar version that reads it (`undefined` -> None).
 pub fn needs(format: u32) -> Option<&'static str> {
@@ -177,7 +178,8 @@ fn has_keys(v: &V) -> bool {
 	v.truthy() && !v.keys().is_empty()
 }
 
-/// The format a pack's compiled guides need: format 12 (GOTO_NEAREST_FORMAT, SPEC_FORMAT) when a guide uses a
+/// The format a pack's compiled guides need: format 13 for a labeled loop, or
+/// format 12 (GOTO_NEAREST_FORMAT, SPEC_FORMAT) when a guide uses a
 /// `goto … nearest` goal or a `spec` goal or predicate,
 /// format 11 (EITHER_FORMAT, UPTO_FORMAT, BUFF_REP_FORMAT,
 /// DEPOSIT_EQUIP_FORMAT) when a goal is one of an `either` set or has `upto`, or a guide uses a `buff`, `deposit`
@@ -191,6 +193,9 @@ fn has_keys(v: &V) -> bool {
 /// option has `when` (`nextWhen`), else FORMAT. A pack with baked legs is
 /// LEGS_FORMAT (project.rs build_pack_files).
 pub fn format_for(guides: &[V]) -> u32 {
+	if guides.iter().any(|g| g.get("steps").items().iter().any(|s| s.get("loop").truthy())) {
+		return ROUTE_LOOP_FORMAT;
+	}
 	if guides.iter().any(|g| uses_goto_nearest(g) || uses_spec(g)) {
 		return GOTO_NEAREST_FORMAT;
 	}

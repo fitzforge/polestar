@@ -175,7 +175,6 @@ fn js(s: &str) -> String {
 const WORLD: &str = r#"
 local w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
-w.addMap(1440, { name = "Ashenvale", c = 1, left = 2000, right = -2000, top = 1500, bottom = -1500 })
 w.moveTo(1429, 48, 42)
 "#;
 
@@ -204,208 +203,74 @@ fn run(script: &str) -> Vec<Value> {
 	run_saved(script, None)
 }
 
-fn ashenvale_mining() -> Value {
-	serde_json::from_str(include_str!("../../../../../tests/fixtures/ashenvale-mining.json")).unwrap()
-}
-
-fn ashenvale_v6() -> Value {
-	let mut route = ashenvale_mining();
-	let guide = route["guide"].as_object_mut().unwrap();
-	guide.remove("loop");
-	guide.insert("version".into(), json!(6));
-	route
-}
-
-const MINING: &str = r#"
-local E, w = Polestar.Engine, stub.world
-local id = "ashenvale-mining-test/ashenvale-mining"
-local s = Polestar.CharState()
-local function visit(step)
-	local goal = G.Get(id).steps[step].goals[1]
-	w.moveTo(goal.map, goal.x, goal.y)
-	stub.advance(1.2)
-end
-local function clean()
-	assert(E.GetStepIndex() == 1)
-	local wp = assert(E.GetWaypoint())
-	assert(wp.map == 1440 and wp.x == 33.6 and wp.y == 28)
-	assert(not s.manual[id] and not s.skipped[id] and not s.guideDone[id])
-	local state, done, total = E.GetGuideState(id)
-	assert(state == "started" and done == 0 and total == 13)
-end
-"#;
-
 #[test]
-fn ashenvale_mining_loops_on_arrival_checks_and_skips() {
-	run(&format!(
-		"{MINING}\n{}",
-		r#"
-		local completed = 0
-		Polestar.On("GUIDE_COMPLETED", function(other) if other == id then completed = completed + 1 end end)
-		local info = save(@ROUTE@)
-		assert(info.state == "new" and info.version == 7 and info.steps == 13)
-		assert(info.license == "All rights reserved")
-		assert(E.OpenTab(id))
-		clean()
-		for i = 1, 13 do
-			assert(E.GetStepIndex() == i)
-			visit(i)
-		end
-		clean()
-		assert(E.Skip() == 1)
-		assert(E.ToggleGoal(2, 1))
-		for i = 3, 13 do
-			assert(E.GetStepIndex() == i)
-			visit(i)
-		end
-		clean()
-		for i = 1, 13 do assert(E.Skip() == i) end
-		clean()
-		assert(completed == 0 and #E.GetTabs() == 1)
-		"#
-		.replace("@ROUTE@", &js(&encode(&ashenvale_mining())))
-	));
-}
-
-#[test]
-fn ashenvale_mining_enabling_loop_resets_old_progress_and_preserves_other_tabs() {
-	let mut other = ashenvale_v6();
-	other["guide"]["id"] = json!("ashenvale-mining-test/ashenvale-mining-other-tab");
-	run(&format!(
-		"{MINING}\n{}",
-		r#"
-		save(@OLD@)
-		assert(E.OpenTab(id))
-		assert(E.ToggleGoal(1, 1))
-		E.Goto(4)
-		assert(E.GetStepIndex() == 4)
-		local other = save(@OTHER@).id
-		local otherTab = assert(E.OpenTab(other))
-		assert(E.ToggleGoal(1, 1))
-		local info = save(@ROUTE@)
-		assert(info.state == "update" and info.have == 6)
-		assert(E.GetGuide().id == other and s.manual[other]["1:1"] == "tick")
-		E.SelectTab(1)
-		clean()
-		visit(1)
-		local background = E.GetTabs()
-		assert(#background == 2)
-		E.SelectTab(otherTab)
-		for i = 2, 13 do visit(i) end
-		assert(E.GetGuide().id == other and s.manual[other]["1:1"] == "tick")
-		E.SelectTab(1)
-		clean()
-		"#
-		.replace("@OLD@", &js(&encode(&ashenvale_v6())))
-		.replace("@OTHER@", &js(&encode(&other)))
-		.replace("@ROUTE@", &js(&encode(&ashenvale_mining())))
-	));
-}
-
-#[test]
-fn ashenvale_mining_without_loop_finishes_normally() {
-	run(&format!(
-		"{MINING}\n{}",
-		r#"
-		local completed = 0
-		Polestar.On("GUIDE_COMPLETED", function(other) if other == id then completed = completed + 1 end end)
-		save(@OLD@)
-		assert(E.OpenTab(id))
-		for i = 1, 13 do visit(i) end
-		assert(E.GetStepIndex() == nil and E.GetWaypoint() == nil)
-		assert(completed == 1 and E.GetGuideState(id) == "done")
-		"#
-		.replace("@OLD@", &js(&encode(&ashenvale_v6())))
-	));
-}
-
-#[test]
-fn ashenvale_mining_starts_fresh_once_per_character_and_restores_lap_progress() {
-	let route = ashenvale_mining();
-	let id = &route["guide"]["id"];
-	let old_char = json!({
-		"tabs": [id],
-		"activeTab": 1,
-		"manual": { (id.as_str().unwrap()): { "1:1": "tick" } },
-		"guideDone": { (id.as_str().unwrap()): true },
-		"pins": { (id.as_str().unwrap()): { "step": 4 } },
-	});
-	let account = json!({ "schema": 1, "imports": { (id.as_str().unwrap()): route } });
-	let saved = |character| format!("PolestarDB = {}\nPolestarCharDB = {}", lua_value(&account), lua_value(character));
-	let halfway = run_saved(
-		&format!(
-			"{MINING}\n{}",
-			r#"
-			clean()
-			visit(1)
-			assert(E.Skip() == 2)
-			visit(3)
-			assert(E.GetStepIndex() == 4)
-			emit({ tabs = s.tabs, activeTab = s.activeTab, guide = s.guide, manual = s.manual,
-				skipped = s.skipped, loopingGuides = s.loopingGuides })
-			"#
-		),
-		Some(saved(&old_char)),
-	)
-	.remove(0);
-	run_saved(
-		&format!(
-			"{MINING}\n{}",
-			r#"
-			assert(E.GetStepIndex() == 4 and s.manual[id]["1:1"] and s.skipped[id][2])
-			E.CloseTab(1)
-			assert(#E.GetTabs() == 0)
-			assert(E.OpenTab(id))
-			assert(E.GetStepIndex() == 4)
-			E.ResetProgress()
-			clean()
-			"#
-		),
-		Some(saved(&halfway)),
-	);
-}
-
-#[test]
-fn ashenvale_mining_overlap_counts_the_first_stop_once_while_stationary() {
-	let mut route = ashenvale_mining();
-	let steps = route["guide"]["steps"].as_array_mut().unwrap();
-	steps.truncate(2);
-	steps[1]["goals"][0] = steps[0]["goals"][0].clone();
-	run(&format!(
-		"{MINING}\n{}",
-		r#"
-		save(@ROUTE@)
-		assert(E.OpenTab(id))
-		visit(1)
-		stub.advance(2)
-		assert(E.GetStepIndex() == 2 and s.manual[id]["1:1"] == true)
-		stub.advance(4)
-		assert(E.GetStepIndex() == 2 and not s.manual[id]["2:1"])
-		w.moveTo(1440, 33.7, 28)
-		stub.advance(2)
-		assert(E.GetStepIndex() == 2 and not s.manual[id]["2:1"])
-		assert(E.ToggleGoal(2, 1))
-		assert(E.GetStepIndex() == 1 and not s.manual[id])
-		"#
-		.replace("@ROUTE@", &js(&encode(&route)))
-	));
-}
-
-#[test]
-fn ashenvale_mining_refuses_unsupported_loop_imports() {
+fn unsupported_whole_guide_loop_imports_are_refused() {
+	let fixture: Value = serde_json::from_str(include_str!("../../../../../tests/fixtures/ashenvale-mining.json")).unwrap();
 	let out = |route| run(&format!("local info, why = I.Preview({})\nemit({{ ok = info ~= nil, why = why }})", js(&encode(&route)))).remove(0);
-	let mut route = ashenvale_mining();
+	let mut route = fixture.clone();
 	route["guide"]["loop"] = json!("true");
 	assert_eq!(out(route)["ok"], false);
-	let mut route = ashenvale_mining();
+	let mut route = fixture.clone();
 	route["guide"]["steps"][0]["goals"][0]["optional"] = json!(true);
 	assert_eq!(out(route)["ok"], false);
-	let mut route = ashenvale_mining();
+	let mut route = fixture.clone();
 	route["guide"]["next"] = route["guide"]["id"].clone();
 	assert_eq!(out(route)["ok"], false);
-	let mut route = ashenvale_mining();
+	let mut route = fixture;
 	route["guide"]["steps"].as_array_mut().unwrap().truncate(1);
 	assert_eq!(out(route)["ok"], false);
+}
+
+#[test]
+fn a_compiled_labeled_loop_round_trips_with_visible_waypoints() {
+	let src = "guide yendi/northshire
+title Labeled route
+faction Alliance
+levels 1-6
+zone Elwynn Forest
+
+step Ridge
+  label ridge
+  goto 33.6,28 \"Tin Ore\"
+
+step Slope
+  goto 30.4,29.7 \"Tin Ore\"
+  loop ridge keep
+
+step Camp
+  accept 783
+";
+	let compiled = compile_guide(src);
+	let text = import_of(&compiled);
+	let out = run(&format!(
+		r#"
+		local info = save({})
+		local p = info.entry
+		emit({{ format = p.format, first = p.guide.steps[1].via or false, last = p.guide.steps[2].via or false, loop = p.guide.steps[2].loop }})
+		"#,
+		js(&text)
+	));
+	assert_eq!(out[0], json!({ "format": 13, "first": false, "last": false, "loop": { "to": "ridge", "mode": "keep" } }));
+	let entry = V::obj();
+	entry.set("guide", localised(&compiled));
+	run(&r#"
+		local data = assert(I.Decode(@IMPORT@))
+		assert(Polestar.RegisterPack({ addon = "PolestarPack_Yendi", id = "yendi", format = 13, title = "Yendi", author = "Yendi", version = "1", license = "CC-BY-4.0" }))
+		stub.addonLoaded("PolestarPack_Yendi")
+		Polestar.RegisterMapFrames({ era = data.frames }, "yendi")
+		do
+			@GUIDE@
+		end
+		local E = Polestar.Engine
+		assert(E.OpenTab("yendi/northshire"), "native guide opens")
+		assert(E.GetGuide().pack == "yendi" and E.GetStepIndex() == 1, "initial native step " .. tostring(E.GetStepIndex()))
+		assert(E.ToggleGoal(1, 1) and E.GetStepIndex() == 2)
+		assert(E.ToggleGoal(2, 1))
+		assert(E.GetStepIndex() == 1 and E.IsReplayingStep(1), "replay native step " .. tostring(E.GetStepIndex()))
+		assert(E.ContinueRoute() and E.GetStepIndex() == 3, "resume native step " .. tostring(E.GetStepIndex()))
+		"#
+	.replace("@GUIDE@", &emit_guides(&[entry], false))
+	.replace("@IMPORT@", &js(&text)));
 }
 
 fn sorted(a: &[&str]) -> Value {

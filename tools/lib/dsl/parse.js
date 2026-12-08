@@ -419,7 +419,11 @@ function parseGuide(text, file, diag) {
 				parseImage(step, toks, ln, err);
 			} else if (kw === 'loop') {
 				// Farming loops (`loop <zone> …`) gave way to gathering areas and fishing waters in 0.4.4.
-				if (toks.length > 1) err(ln, '`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> "<name>" …`)', 'area <zone> "<name>" … (docs/GUIDE_FORMAT.md, "Gathering areas")');
+				if (toks.length === 3 && !toks[1].quoted && !toks[2].quoted && LABEL_RE.test(toks[1].text)) {
+					if (step.routeLoop) err(ln, 'duplicate labeled `loop` in step');
+					else if (['reset', 'keep'].includes(toks[2].text)) step.routeLoop = { to: toks[1].text, mode: toks[2].text, line: ln };
+					else err(ln, '`loop` needs an earlier label and reset or keep: loop <label> reset|keep');
+				} else if (toks.length > 1) err(ln, '`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> "<name>" …`)', 'area <zone> "<name>" … (docs/GUIDE_FORMAT.md, "Gathering areas")');
 				else if (step.loop) err(ln, 'duplicate `loop` in step');
 				else step.loop = ln;
 			} else if (kw === 'keep') {

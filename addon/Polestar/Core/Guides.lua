@@ -755,7 +755,16 @@ function Own.validateSteps(steps)
 			if err then return ("step %d goal %d: %s"):format(s, g, err) end
 		end
 	end
+	local lastLoop = 0
 	for s, step in ipairs(steps) do
+		local loop = step.loop
+		if loop ~= nil then
+			local first = type(loop) == "table" and isStr(loop.to) and labelAt[loop.to]
+			if not first or first >= s or first <= lastLoop or (loop.mode ~= "reset" and loop.mode ~= "keep") then
+				return ("step %d: bad or overlapping loop"):format(s)
+			end
+			lastLoop = s
+		end
 		local along = step.along
 		if along ~= nil and along ~= true and not (isStr(along) and (labelAt[along] or 0) > s) then
 			return ("step %d: bad along"):format(s)
@@ -790,7 +799,7 @@ Guides.Validate = validate
 ---------------------------------------------------------------------------
 
 -- Every format Polestar has shipped (docs/PACK_FORMAT.md, "Versioning").
-Guides.FORMATS = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, [12] = true }
+Guides.FORMATS = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, [12] = true, [13] = true }
 -- Pack ids only Polestar's own packs may give (forge-guide's RESERVED_IDS and
 -- format.js's have the same): a pack registering one is refused, unless it
 -- comes from the addon the id belongs to (RESERVED_ADDON: ours,

@@ -13,7 +13,7 @@ test('a goto into a building completes on stepping in, after steps in and out at
 		before: `
 local w = stub.world
 w.addMap(1424, { name = "Hillsbrad Foothills", c = 0, left = 1066.667, right = -2133.333, top = 400, bottom = -1733.333 })
-w.addArea(271, "Southshore Town Hall")
+w.addAreaName(271, "Southshore Town Hall")
 w.race, w.raceName, w.faction = "Human", "Human", "Alliance"
 w.level = 33
 w.moveTo(1424, 49.41, 59.12)

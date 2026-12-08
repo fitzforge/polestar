@@ -9,7 +9,7 @@
 		"category": "Professions",
 		"zone": 1440,
 		"author": "Local",
-		"version": 7,
+		"version": 8,
 		"steps": [
 			{
 				"title": "Tin Ore",
@@ -28,6 +28,26 @@
 						"map": 1440,
 						"x": 33.6,
 						"y": 28
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 30.4,
+						"y": 29.7,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 30.4,
+						"y": 29.7
 					}
 				]
 			},

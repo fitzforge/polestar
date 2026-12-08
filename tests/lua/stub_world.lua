@@ -28,6 +28,7 @@
 --   w.setAura(1126, true)                  -- the player gains an aura, or with false loses it (UNIT_AURA)
 --   w.deposit(4306)                        -- the bags' stack of an item goes into the bank
 --   w.equip(6256, true)                    -- the player wears an item, or with false takes it off
+--   w.addAreaName(87, "Goldshire")         -- AreaTable name for C_Map.GetAreaInfo
 --   w.addArea(1429, 40, 30, 60, 50, 87)    -- explorable rect (percent) -> areaID; w.explore(87)
 --   w.addAchievement(9001, "Legacy: ...", { { "Kill 10", 10 }, ... }); w.criteria(9001, 1, 4)
 --   w.unsupport("skill"|"spell"|"faction"|"explore"|"achievement"|"aura"|"equipment")  -- remove that client API
@@ -53,7 +54,7 @@ local world = {
 	indoors = false, -- IsIndoors(): in a cave, mine or building
 	resting = false, -- IsResting(): in a town's or a city's rest area
 	maps = {},
-	areas = {}, -- AreaTable id -> its name (C_Map.GetAreaInfo): world.addArea
+	areaNames = {}, -- AreaTable id -> its name (C_Map.GetAreaInfo)
 	log = {},
 	completed = {},
 	titles = {},
@@ -99,8 +100,8 @@ function world.addMap(id, b)
 end
 
 -- An AreaTable entry (a zone or subzone): its name, as C_Map.GetAreaInfo answers it.
-function world.addArea(id, name)
-	world.areas[id] = name
+function world.addAreaName(id, name)
+	world.areaNames[id] = name
 end
 
 -- z: the player's height (world yards) where it is known; nil clears it.
@@ -567,9 +568,9 @@ function C_Map.GetMapInfo(map)
 	return { mapID = map, name = b.name, mapType = b.mapType or 3, parentMapID = b.parent or 0 }
 end
 
--- The name of an AreaTable entry the test added (world.addArea), else nil, as the client answers an unknown id.
+-- The name of an AreaTable entry the test added (world.addAreaName), else nil for an unknown ID.
 function C_Map.GetAreaInfo(id)
-	return world.areas[id]
+	return world.areaNames[id]
 end
 
 ---------------------------------------------------------------------------

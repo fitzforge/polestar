@@ -1035,6 +1035,14 @@ holding as the goal is done.
 { title = "Accept The Art of the Armorsmith", when = { { k = "spec", spell = 9788, specs = { 9787, 9788 } } }, goals = { ... } }
 ```
 
+## Format 13
+
+A step may carry `loop = { to = "ridge", mode = "reset" }`. `to` names an
+earlier step's `label` in the same guide. `mode` is `"reset"` or `"keep"`.
+Ranges include both endpoints and must be disjoint. Packs and import
+payloads that use this step field require format 13. See "Repeating a
+section" in the guide authoring reference.
+
 ## Import strings
 
 One compiled guide as one line of text, for a player to paste under Polestar's
@@ -1062,7 +1070,7 @@ wrap it). The payload is JSON:
 
 | Key | Required | Value |
 |---|---|---|
-| `format` | yes | the guide data's format (above): 10 when the guide has a `taxi` when predicate, an `auction` goal or a `gather` collect, 5 when it uses `money`/`task`/`enter`/`cast`/`abandon`/`destroy` goals or a `money` when predicate, 4 when a step has `when`, `along` or `label` or a `level` goal has `frac`, else 3; Polestar refuses a format it does not read |
+| `format` | yes | the guide data's format (above): 13 when a step uses a labeled `loop`, 10 when the guide has a `taxi` when predicate, an `auction` goal or a `gather` collect, 5 when it uses `money`/`task`/`enter`/`cast`/`abandon`/`destroy` goals or a `money` when predicate, 4 when a step has `when`, `along` or `label` or a `level` goal has `frac`, else 3; Polestar refuses a format it does not read |
 | `license` | yes | the licence of the guide, from the pack's `pack.json` |
 | `guide` | yes | one guide as `RegisterGuide(def)` takes it, without `pack` and with the optional import field `loop` described below. Numbers are rounded as `Guides.lua` writes them, and `preTitles` has quest IDs as its keys. |
 | `frames` | no | `RegisterMapFrames`'s `era` table for the maps its goals use, by uiMapID. Polestar takes a frame only for a map the guide's goals or their smart targets stand on, and only where no one (Polestar, a community addon, an earlier import) has registered one |
@@ -1130,6 +1138,7 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
   `equipped` and `indoors` when predicates) by 0.4.1 and later, and format 12
   (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later.
+  Format 13 uses the generic upgrade message until its first release is assigned.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

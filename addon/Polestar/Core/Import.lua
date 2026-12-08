@@ -264,7 +264,7 @@ local WHEN = rec({ k = S, neg = B, op = S, n = N, frac = N, q = NL, item = N, sp
 local IMAGE = rec({ file = S, w = N, h = N })
 -- `via` (a leveling step of places only, a hidden hint on the way to the next step) and `keep` (one kept a step, its
 -- kind), as the compiler writes them (#4467).
-local STEP = rec({ title = S, note = S, image = IMAGE, label = S, only = ONLY, when = list(WHEN), along = BS, skipto = list(rec({ to = S, when = WHEN })), via = B, keep = S, section = N, goals = list(GOAL) })
+local STEP = rec({ title = S, note = S, image = IMAGE, label = S, only = ONLY, when = list(WHEN), along = BS, skipto = list(rec({ to = S, when = WHEN })), via = B, keep = S, section = N, goals = list(GOAL), loop = rec({ to = S, mode = S }) })
 local LEVELS = rec({ min = N, max = N })
 local GUIDE = rec({
 	id = S, title = S, faction = S, races = LS, classes = LS, minLevel = N, maxLevel = N, factionLevels = rec({ Alliance = LEVELS, Horde = LEVELS }), category = S, kind = S, skillLines = LN, folder = S, keywords = LS,
@@ -539,7 +539,7 @@ local LOOP_GOAL = { t = true, text = true, note = true, map = true, x = true, y 
 local function loopRoute(g)
 	if g.next or g.nextChoices or g.nextWhen or g.fresh or g.sections or g.group or not g.steps or #g.steps < 2 then return false end
 	for _, step in ipairs(g.steps) do
-		if step.only or step.when or step.along or step.skipto or step.via or step.keep or step.section then return false end
+		if step.only or step.when or step.along or step.skipto or step.via or step.keep or step.section or step.loop then return false end
 		local stop
 		for _, goal in ipairs(step.goals or {}) do
 			if goal.t == "goto" then
@@ -637,6 +637,9 @@ local function check(entry)
 				return L["Its guide has a map frame with out-of-range coordinates."]
 			end
 		end
+	end
+	for _, step in ipairs(g.steps or {}) do
+		if step.loop and entry.format < 13 then return L["This import string needs a newer Polestar."] end
 	end
 	local err = Guides.Validate(g)
 	if err then return (L["Guide %s was refused: %s."]):format(escape(id), escape(err)) end
