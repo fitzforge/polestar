@@ -11299,7 +11299,7 @@
 			},
 			{
 				"q": 1149,
-				"reason": "Catch-up in forever/horde/30-40/02-thousand-needles (#2635): a character who skipped forever/horde/07-ashenvale arrives at 30 without Test of Faith (1149), so Test of Endurance (1150, Grenka's claw in the harpy den the guide works anyway) was hidden. Dorn's step on the Freewind stop now does Test of Faith first, `when !turnedin 1149`, so 07's players see none of it: a jump off the planks beside Dorn, 1,050 XP at full rate (level 26, paid in full up to 31), and it opens 1150 (2,450 XP). Recordings: 12 players took and handed it in at 28-34, all at Dorn.",
+				"reason": "Catch-up in forever/horde/30-40/02-thousand-needles (#2635): a character who skipped forever/horde/07-ashenvale arrives at 30 without Test of Faith (1149), so Test of Endurance (1150, Grenka's claw in the harpy den the guide works anyway) was hidden. Dorn's step on the Freewind stop now does Test of Faith first, `when !turnedin 1149`, so 07's players see none of it: a leap off the end of the wooden planks on the cliff Dorn sends the player to (#2615, #5519), 1,050 XP at full rate (level 26, paid in full up to 31), and it opens 1150 (2,450 XP). Recordings: 12 players took and handed it in at 28-34, all at Dorn.",
 				"issue": "#2635"
 			},
 			{

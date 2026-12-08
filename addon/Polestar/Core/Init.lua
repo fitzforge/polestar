@@ -1483,6 +1483,9 @@ function ns.CharState()
 	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
 	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
 	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
+	-- Guide id -> true: the guides finished as the catch-up passed them whole with quests of them not done
+	-- (Engine.GetGuideState's "passed", #5389), forgotten as guideDone.
+	if type(s.guidePassed) ~= "table" then s.guidePassed = {} end
 	-- Retired in 0.4.5 with the class quest heads-up card: the chains it had told of and the tabs its Class guides were opened from.
 	s.classToastSeen, s.classReturn = nil, nil
 	checkedChar = s

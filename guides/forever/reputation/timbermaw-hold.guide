@@ -69,8 +69,8 @@ step Nafien
   accept 8461
 
 step Felpaw Village
-  tip The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw gives 15 until Exalted.
-  level 55
+  tip The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw (up to level 56) gives 15 until Exalted. At 53 pull them one at a time.
+  level 53
   kill 7156 quest 8461.1
   kill 7157 quest 8461.2
   kill 7158 quest 8461.3

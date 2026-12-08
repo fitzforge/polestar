@@ -293,14 +293,29 @@ fn in_a_guide_the_character_is_past_a_low_chain_stays_only_when_three_quests_fro
 }
 
 // Yendi: the guide list's check means every quest of the guide is done; a guide the catch-up passed whole with
-// grey quests never done is not checked. A guide all done, opened by the player, stays open, finished.
+// grey quests never done is not done but passed (#5389, Rivolf: "Guides are not marked as finished"), with how many
+// of its quests are not done, over a reload too. A guide all done, opened by the player, stays open, finished.
 #[test]
 fn a_guide_the_catch_up_passed_whole_is_done_for_the_list_only_once_all_its_quests_are_opened_by_hand_it_stays() {
 	let all_done = "stub.world.complete({ 101, 102, 104, 204 }); stub.world.onQuest(206, {})";
-	let passed = run(DONE, GUIDES, &pick_off(), r#"E.StartGuide(); flush(); emit({ guide = E.GetGuide().id, low = E.GetGuideState("test/low") })"#);
-	assert_eq!(passed, json!({ "guide": "test/mid", "low": "started" }), "passed with a grey quest never done: not done");
+	let passed = run(
+		DONE,
+		GUIDES,
+		&pick_off(),
+		r#"E.StartGuide(); flush()
+		local state, _, _, short = E.GetGuideState("test/low")
+		emit({ guide = E.GetGuide().id, low = state, short = short or false, saved = PolestarCharDB.guidePassed["test/low"] or false,
+			done = PolestarCharDB.guideDone["test/low"] or false })"#,
+	);
+	assert_eq!(passed, json!({ "guide": "test/mid", "low": "passed", "short": 2, "saved": true, "done": false }), "passed with grey quests never done (102, 104): passed, not done");
 	let by_hand = run(DONE, GUIDES, &on(), r#"E.SetGuide("test/low"); flush(); emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false, low = E.GetGuideState("test/low") })"#);
-	assert_eq!(by_hand, json!({ "guide": "test/low", "at": false, "low": "started" }), "opened by hand: it stays, not done for the list");
+	assert_eq!(by_hand, json!({ "guide": "test/low", "at": false, "low": "passed" }), "opened by hand: it stays, passed");
+	// Over a reload: still passed; once its quests are all done, done.
+	let saved = r#"PolestarDB = { schema = 1, settings = { behavior = { autoSelectGuide = false } } }; PolestarCharDB = { schema = 1, guidePassed = { ["test/low"] = true } }"#;
+	let reload = run(DONE, GUIDES, saved, r#"emit(E.GetGuideState("test/low"))"#);
+	assert_eq!(reload, json!("passed"), "kept over a reload");
+	let caught_up = run(all_done, GUIDES, saved, r#"emit(E.GetGuideState("test/low"))"#);
+	assert_eq!(caught_up, json!("done"), "every quest turned in later: done");
 	let opened = run(all_done, GUIDES, &on(), r#"E.SetGuide("test/low"); flush(); emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false, low = E.GetGuideState("test/low") })"#);
 	assert_eq!(opened, json!({ "guide": "test/low", "at": false, "low": "done" }), "all done and opened by hand: it stays, finished");
 }

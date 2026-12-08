@@ -9,23 +9,15 @@
 -- gradient and the haze) with the Polestar emblem centred in its soft accent
 -- glow and the star's bright centre (emblem-hot, as on the hub), then the
 -- heading in the hero font, the guide's name and levels in the accent:
--- "You've completed Durotar (1–12)". The body shows the next guide's zone painting (UI.ZoneArt, framed on
--- where it starts, as the guide menu's details) with "Next: The Barrens
--- (12–16)" on it, and under it where the character stands against that
--- guide's levels (GE.Standing, #4836): "Level 11.4: right on time" from a
--- level under its start through its top level, "1.5 levels ahead" past
--- that, "2.3 levels behind: the next guide's quests will be harder" further
--- under its start.
--- Then "Carried to later guides": the quests still in the
--- log that a later guide of the chain hands in (Engine.CarriedQuests), each
--- with that guide ("Sceptre of Light · Badlands"), so the player keeps them,
--- and the accepts the guide passed for the character's level, kept for a
--- later guide (Engine.WaitingQuests: "Moontouched Wildkin · at level 52").
--- Then "Not part of your route": the quests in the log no guide of the route
--- takes, works or hands in (RoutePlan.OffRoute, read when the window opens),
--- six at most, and "Keep or abandon them", which opens their list with an
--- Abandon button each (UI.ShowQuestRoom "offroute"); nothing is abandoned
--- without the game's own confirmation.
+-- "You've completed Durotar (1–12)". The window is the moment and the
+-- decision, nothing more (Fitz, 2026-12-06): under the heading "Next: The
+-- Barrens (12–16)" and where the character stands against that guide's
+-- levels (GE.Standing, #4836): "Level 11.4: right on time" from a level
+-- under its start through its top level, "1.5 levels ahead" past that, "2.3
+-- levels behind: the next guide's quests will be harder" further under its
+-- start. No painting and no quest lists: the guide window's Guide complete
+-- page behind it shows the next guide's card and the quests carried on
+-- (UI/GuideFramePlayNext.lua), so the two never say the same thing twice.
 -- The footer holds Close and, with a next guide, Start The Barrens on its
 -- right, the main action (Engine.StartNext, #4836): the window is the one in
 -- front of the player at the end. The guide window offers it too, for a
@@ -49,8 +41,7 @@
 local ADDON, ns = ...
 local UI, Theme, W, Anim = ns.UI, ns.Theme, ns.Widgets, ns.Anim
 local L = ns.L
-local floor, max, format = math.floor, math.max, string.format
-local ZoneArt = UI.ZoneArt
+local floor, format = math.floor, string.format
 
 local GE = {}
 UI.GuideEnd = GE
@@ -62,10 +53,8 @@ local PAD = 24
 local EMBLEM = 44
 local EMBLEM_Y = 26 -- the emblem's top below the header's
 local HEAD_BOTTOM = 24 -- under the heading's last line
-local ART_H = 132
 local FOOT_H = 60
 local RISE = 12 -- the entrance's rise, in pixels
-local CARRIED_SHOWN = 6 -- carried quests listed; the rest as "+N more"
 
 local F -- the window
 local shown -- the model on screen
@@ -138,10 +127,6 @@ function GE.Model(info)
 			m.standing = GE.Standing(nextGuide)
 		end
 	end
-	m.carried = E and E.CarriedQuests and E.CarriedQuests(g.id) or {}
-	m.waiting = E and E.WaitingQuests and E.WaitingQuests(g.id) or {}
-	local P = ns.RoutePlan
-	m.offRoute = P and P.OffRoute and P.OffRoute(g.id) or {}
 	return m
 end
 
@@ -214,70 +199,16 @@ local function build()
 	F.Close:SetPoint("TOPRIGHT", head, "TOPRIGHT", -12, -12)
 	W.FrameClose(F, F.Close)
 
-	-- Body: the next guide's zone painting (a dark hairline round it) with
-	-- its name and levels over the fade, or a line saying what to do.
-	F.Art = ZoneArt.Create(F, WIDTH - PAD * 2, ART_H, "panel")
-	F.Art.psZoom = 1.5
-	F.Art.Rule:Hide()
-	F.Edge = {}
-	for k = 1, 4 do F.Edge[k] = F.Art.Over:CreateTexture(nil, "OVERLAY") end
-	F.Edge[1]:SetPoint("TOPLEFT", F.Art, "TOPLEFT", 0, 0)
-	F.Edge[1]:SetPoint("TOPRIGHT", F.Art, "TOPRIGHT", 0, 0)
-	F.Edge[2]:SetPoint("BOTTOMLEFT", F.Art, "BOTTOMLEFT", 0, 0)
-	F.Edge[2]:SetPoint("BOTTOMRIGHT", F.Art, "BOTTOMRIGHT", 0, 0)
-	F.Edge[3]:SetPoint("TOPLEFT", F.Art, "TOPLEFT", 0, 0)
-	F.Edge[3]:SetPoint("BOTTOMLEFT", F.Art, "BOTTOMLEFT", 0, 0)
-	F.Edge[4]:SetPoint("TOPRIGHT", F.Art, "TOPRIGHT", 0, 0)
-	F.Edge[4]:SetPoint("BOTTOMRIGHT", F.Art, "BOTTOMRIGHT", 0, 0)
-	W.Painter(F.Art, function(a)
-		local r, g, b = Theme.Color("shade")
-		local px = Theme.Pixel(a)
-		for k = 1, 4 do
-			local t = F.Edge[k]
-			t:SetTexture(Theme.Media("white"))
-			t:SetVertexColor(r, g, b, 0.6)
-			if k <= 2 then t:SetHeight(px) else t:SetWidth(px) end
-		end
-	end)
-	F.Next = W.Text(F.Art.Over, "display", "text")
-	F.Next:SetPoint("BOTTOMLEFT", F.Art, "BOTTOMLEFT", 16, 12)
-	F.Next:SetWidth(WIDTH - PAD * 2 - 32)
-	F.Next:SetJustifyH("LEFT")
-	W.Painter(F.Next, function(fs)
-		local r, g, b = Theme.Color("shade")
-		fs:SetShadowOffset(0, -1)
-		fs:SetShadowColor(r, g, b, 0.85)
-	end)
-	-- Where the character stands against the next guide, under it.
-	F.Standing = W.Text(F, "note", "textDim")
-	F.Standing:SetWidth(WIDTH - PAD * 2)
-	F.Standing:SetJustifyH("LEFT")
-	F.Standing:SetWordWrap(true)
+	-- Body: the next guide and where the character stands against it, or a
+	-- line saying what to do.
 	F.Text = W.Text(F, "body", "textDim")
 	F.Text:SetWidth(WIDTH - PAD * 2)
 	F.Text:SetJustifyH("CENTER")
 	F.Text:SetWordWrap(true)
-	F.CarriedHead = W.Text(F, "label", "text")
-	F.CarriedHead:SetWidth(WIDTH - PAD * 2)
-	F.CarriedHead:SetJustifyH("LEFT")
-	F.Carried = W.Text(F, "note", "textDim")
-	F.Carried:SetWidth(WIDTH - PAD * 2)
-	F.Carried:SetJustifyH("LEFT")
-	F.Carried:SetWordWrap(true)
-	F.Carried:SetSpacing(3)
-	F.OffHead = W.Text(F, "label", "text")
-	F.OffHead:SetWidth(WIDTH - PAD * 2)
-	F.OffHead:SetJustifyH("LEFT")
-	F.OffHead:SetText(L["Not part of your route"])
-	F.Off = W.Text(F, "note", "textDim")
-	F.Off:SetWidth(WIDTH - PAD * 2)
-	F.Off:SetJustifyH("LEFT")
-	F.Off:SetWordWrap(true)
-	F.Off:SetSpacing(3)
-	F.OffLink = W.Link(F, L["Keep or abandon them"], function()
-		if shown then UI.ShowQuestRoom("offroute", shown.id) end
-	end, { role = "note" })
-	F.OffLink.psTip = L["Each with its Abandon button, which asks in the game's own window first."]
+	F.Standing = W.Text(F, "note", "textDim")
+	F.Standing:SetWidth(WIDTH - PAD * 2)
+	F.Standing:SetJustifyH("CENTER")
+	F.Standing:SetWordWrap(true)
 
 	-- Footer: Start <next guide> on the right when there is one (laid out in
 	-- layout), Close beside it.
@@ -331,88 +262,22 @@ local function layout(m)
 	local y = headH + PAD
 	F.Standing:Hide()
 	if m.next then
-		local fx, fy
-		local E = Engine()
-		if E and E.GuideFocus then fx, fy = E.GuideFocus(m.next.id) end
-		F.psArt = ZoneArt.Paint(F.Art, m.next.zone, fx, fy, 1)
-		F.Next:SetText(format(L["Next: %s"], m.nextLabel))
-		F.Art:ClearAllPoints()
-		F.Art:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -y)
-		F.Art:Show()
-		F.Text:Hide()
-		y = y + ART_H
-		local text, warns = GE.StandingText(m.standing)
-		if text then
-			F.Standing:SetText(warns and ("|c" .. Theme.Hex("warning") .. text .. "|r") or text)
-			F.Standing:ClearAllPoints()
-			F.Standing:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -(y + 8))
-			F.Standing:Show()
-			y = y + 8 + F.Standing:GetStringHeight()
-		end
+		F.Text:SetText(format(L["Next: %s"], "|c" .. Theme.Hex("text") .. m.nextLabel .. "|r"))
 	else
-		F.Art:Hide()
 		F.Text:SetText(m.choose and L["Pick where you want to level next."] or L["Nice work. Pick your next guide to keep going."])
-		F.Text:ClearAllPoints()
-		F.Text:SetPoint("TOP", F, "TOP", 0, -y)
-		F.Text:Show()
-		y = y + F.Text:GetStringHeight()
 	end
-
-	-- The quests a later guide hands in: keep them. Then the accepts waiting
-	-- for the character's level.
-	local list = {}
-	for _, c in ipairs(m.carried or {}) do list[#list + 1] = c end
-	for _, w in ipairs(m.waiting or {}) do list[#list + 1] = { title = format(L["%s · at level %d"], w.title, w.level) } end
-	if #list > 0 then
-		local G, lines = ns.Guides, {}
-		for i, c in ipairs(list) do
-			if i > CARRIED_SHOWN then
-				lines[#lines + 1] = format(L["+%d more"], #list - CARRIED_SHOWN)
-				break
-			end
-			local later = c.guideId and G and G.Get(c.guideId)
-			lines[i] = later and format(L["%s · %s"], c.title, UI.GuideLabel(later)) or c.title
-		end
-		F.CarriedHead:SetText(L["Carried to later guides"])
-		F.CarriedHead:ClearAllPoints()
-		F.CarriedHead:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -(y + 16))
-		F.CarriedHead:Show()
-		F.Carried:SetText(table.concat(lines, "\n"))
-		F.Carried:ClearAllPoints()
-		F.Carried:SetPoint("TOPLEFT", F.CarriedHead, "BOTTOMLEFT", 0, -6)
-		F.Carried:Show()
-		y = y + 16 + F.CarriedHead:GetStringHeight() + 6 + F.Carried:GetStringHeight()
-	else
-		F.CarriedHead:Hide()
-		F.Carried:Hide()
-	end
-
-	-- The quests no guide of the route uses: the player keeps or abandons them.
-	local off = m.offRoute or {}
-	if #off > 0 then
-		local lines = {}
-		for i, c in ipairs(off) do
-			if i > CARRIED_SHOWN then
-				lines[#lines + 1] = format(L["+%d more"], #off - CARRIED_SHOWN)
-				break
-			end
-			lines[i] = c.title or ("#" .. c.quest)
-		end
-		F.OffHead:ClearAllPoints()
-		F.OffHead:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -(y + 16))
-		F.OffHead:Show()
-		F.Off:SetText(table.concat(lines, "\n"))
-		F.Off:ClearAllPoints()
-		F.Off:SetPoint("TOPLEFT", F.OffHead, "BOTTOMLEFT", 0, -6)
-		F.Off:Show()
-		F.OffLink:ClearAllPoints()
-		F.OffLink:SetPoint("TOPLEFT", F.Off, "BOTTOMLEFT", 0, -4)
-		F.OffLink:Show()
-		y = y + 16 + F.OffHead:GetStringHeight() + 6 + F.Off:GetStringHeight() + 4 + 20
-	else
-		F.OffHead:Hide()
-		F.Off:Hide()
-		F.OffLink:Hide()
+	F.Text:ClearAllPoints()
+	F.Text:SetPoint("TOP", F, "TOP", 0, -y)
+	F.Text:Show()
+	y = y + F.Text:GetStringHeight()
+	local text, warns
+	if m.next then text, warns = GE.StandingText(m.standing) end
+	if text then
+		F.Standing:SetText(warns and ("|c" .. Theme.Hex("warning") .. text .. "|r") or text)
+		F.Standing:ClearAllPoints()
+		F.Standing:SetPoint("TOP", F, "TOP", 0, -(y + 6))
+		F.Standing:Show()
+		y = y + 6 + F.Standing:GetStringHeight()
 	end
 
 	W.SetButtonText(F.Later, L["Close"])
