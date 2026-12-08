@@ -410,6 +410,53 @@ emit(z)"#),
 	assert_eq!(out["turnin:1010"], json!(false), "Apothecary Renferrel has no height in the Codex: none");
 }
 
+// #5460: Dire Maul's pick-up guide ended at the North portal for every quest. Its last step now goes to the door of
+// the wing its quests are done in: Lethtendris's Web (Lethtendris is behind the East portal) ends at the East door, even
+// for a player standing at the West one; a quest of no known wing keeps the nearest door.
+#[test]
+fn the_pick_up_guide_ends_at_the_door_of_the_wing_its_quests_are_in_5460() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	c["frames"]["1444"] = json!({ "c": 1, "left": 5441.667, "right": -1508.333, "top": -2366.667, "bottom": -7000 });
+	c["zones"]["1444"] = json!({ "id": 1444, "name": "Feralas" });
+	c["instances"]["dire-maul"] = json!({
+		"key": "dire-maul", "name": "Dire Maul", "kind": "dungeon", "forever": false, "areaId": 2557, "map": 429, "levels": [54, 55, 60],
+		"entrance": { "map": 1444, "x": 62.3, "y": 25.5, "f": null, "doors": [
+			{ "map": 1444, "x": 64.8, "y": 30, "wing": "east" },
+			{ "map": 1444, "x": 60.3, "y": 30.1, "wing": "west" },
+			{ "map": 1444, "x": 62.7, "y": 24.9, "wing": "north" },
+		] },
+		"bosses": [{ "name": "Lethtendris", "npc": 14327, "items": [18426] }],
+	});
+	c["npcs"]["14327"] = json!({ "id": 14327, "name": "Lethtendris", "level": 57, "levelMax": null, "faction": null, "rare": false, "elite": true, "boss": true, "instance": "dire-maul", "wing": "east", "roles": [], "spawns": [] });
+	c["npcs"]["7877"] = json!({ "id": 7877, "name": "Latronicus Moonspear", "level": 62, "levelMax": null, "faction": "A", "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "spawns": [{ "map": 1444, "x": 30.4, "y": 46.2, "f": "e" }] });
+	c["items"]["18426"] = json!({ "id": 18426, "name": "Lethtendris's Web", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [{ "type": "drop", "npc": 14327, "chance": 100, "instance": "dire-maul", "from": ["curated"] }] });
+	c["quests"]["7488"] = json!({
+		"id": 7488, "title": "Lethtendris's Web", "level": 57, "minLevel": 54, "faction": "A", "races": null, "classes": null,
+		"start": { "npc": [7877], "object": [], "item": [] }, "end": { "npc": [7877], "object": [] },
+		"objectives": [{ "type": "item", "id": 18426, "count": 1 }], "pre": [], "zone": 1444, "rewards": [], "choices": [], "preAny": [],
+	});
+	let wingless = {
+		let mut c = c.clone();
+		c["npcs"]["14327"]["wing"] = Value::Null;
+		c
+	};
+	let script = r#"
+stub.world.addMap(1444, { name = "Feralas", c = 1, left = 5441.667, right = -1508.333, top = -2366.667, bottom = -7000 })
+stub.world.moveTo(1444, 60.4, 30.3)
+local def = D.PickupGuide("dire-maul")
+local last = def and def.steps[#def.steps]
+local way
+for _, g in ipairs(last and last.goals or {}) do if g.entrance then way = { g.map, g.x, g.y } end end
+emit({ steps = describe(def), way = way or false })"#;
+	let alliance = || Opts { level: 57, race: "NightElf", faction: "Alliance", cls: "HUNTER", at: None, done: vec![], log: vec![], ..Default::default() };
+	let out = run(&pack_of(&c, &inputs), script, alliance()).remove(0);
+	assert_eq!(out["steps"][0]["goals"], "accept:7488", "{out}");
+	assert_eq!(out["way"], json!([1444, 64.8, 30]), "the East door, though the West one is nearer: {out}");
+	let out = run(&pack_of(&wingless, &inputs), script, alliance()).remove(0);
+	assert_eq!(out["way"], json!([1444, 60.3, 30.1]), "no known wing: the nearest door: {out}");
+}
+
 #[test]
 fn a_quest_several_npcs_of_both_sides_give_tabetha_s_task_the_character_s_side_s_giver_nearest_the_player_never_the_other_side_s_though_the_page_names_the_first() {
 	let (codex, inputs) = fixture_parts();

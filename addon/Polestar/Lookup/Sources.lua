@@ -576,10 +576,13 @@ builders.drop = function(src, p, from, direct)
 	if chance > 100 then chance = 100 end
 	local kills = 100 / chance
 	if inst then
-		if inst.entrance then
-			local t = travel(from, inst.entrance, direct)
-			place(r, inst.entrance, t)
-			r.z = inst.entrance.z
+		-- The door of the dropper's wing where the instance has one per wing (Dire Maul's, #5460).
+		local D = ns.Dungeons
+		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing) or inst.entrance
+		if e then
+			local t = travel(from, e, direct)
+			place(r, e, t)
+			r.z = e.z
 		end
 		r.instance = inst.key
 		r.detail = detail(L["Drop"], inst.name)

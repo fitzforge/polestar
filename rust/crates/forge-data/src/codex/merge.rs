@@ -2354,6 +2354,22 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			}
 		}
 	}
+	// The wing of its instance an NPC or object is in, where the entrance table lists them per wing (entrances.json
+	// `wings`: Dire Maul's east, west and north, each behind its own portal, #5460). Only a record the Codex already
+	// places in that instance takes it; the addon then sends the player to that wing's door.
+	for (key, e) in oentries(&inputs.entrance_table) {
+		let wings = e.get("wings");
+		for (kind, recs) in [("npc", &npcs), ("object", &objects)] {
+			for (wing, ids) in oentries(&wings.get(kind)) {
+				for id in ids.items() {
+					let r = recs.get(&kstr(&id));
+					if r.truthy() && r.get("instance").as_str() == Some(&*key) {
+						r.set("wing", V::str(&wing));
+					}
+				}
+			}
+		}
+	}
 
 	// ----- quests
 	let quests = Obj::new();

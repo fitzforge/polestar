@@ -191,6 +191,31 @@ test('the curated table: Uldaman lists its three recorded ways in (#5059)', () =
 	assert.deepEqual([at(picked), ...picked.doors.map(at)].sort(), ['1418 35.2 11', '1418 44.5 12.2', '1418 67.8 44.4'], 'the recordings keep all three');
 });
 
+// #5460: Dire Maul's three wings each have their own portal in the courtyard. Each door carries its wing, which rides
+// along on entrance.doors, and the table lists the wing of every NPC and object the Codex places inside, each in one
+// wing only, so the arrow to Lethtendris goes to the East portal, not the North one.
+test("the curated table: Dire Maul has a door per wing, and every NPC and object it lists is in one wing (#5460)", () => {
+	const d = loadEntranceTable()['dire-maul'];
+	const doors = Object.fromEntries(d.doors.map((x) => [x.wing, [x.map, x.x, x.y]]));
+	assert.deepEqual(doors, { east: [1444, 64.8, 30], west: [1444, 60.3, 30.1], north: [1444, 62.7, 24.9] });
+	for (const x of d.doors) assert.ok(isSourceCitation(x.source) && x.note, `${x.wing}: a source and a note`);
+	assert.deepEqual(chooseEntrance({ name: 'Dire Maul', table: d }).doors.map((x) => x.wing), ['east', 'west', 'north'], 'the wings ride along');
+	assert.match(d.wings.source, /^https:\/\/github\.com\/cmangos\/classic-db\//);
+	assert.ok(d.wings.note);
+	for (const kind of ['npc', 'object']) {
+		const seen = new Set();
+		for (const [wing, ids] of Object.entries(d.wings[kind])) {
+			assert.ok(doors[wing], `${kind} wing ${wing} has a door`);
+			for (const id of ids) {
+				assert.ok(!seen.has(id), `${kind} ${id} in one wing only`);
+				seen.add(id);
+			}
+		}
+	}
+	const wingOf = (id) => Object.keys(d.wings.npc).find((w) => d.wings.npc[w].includes(id));
+	assert.deepEqual([14327, 11501, 11496].map(wingOf), ['east', 'north', 'west'], 'Lethtendris, King Gordok, Immol\'thar');
+});
+
 // #5415 (imp): a goal inside Blackrock Depths led to the Searing Gorge door with no height, and the walk ended on the
 // mountain's top level and out at the North Gate. Blackrock Depths' and Molten Core's entrances are their portals at
 // the bottom of the mountain, each with its floor, reached from either door on the walking maps.
