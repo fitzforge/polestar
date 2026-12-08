@@ -1303,6 +1303,18 @@
 			],
 			"note": "Are We There, Yeti? (5163): its three objectives are kill credits of Legacki (10978), Sprinkle (7583) and Quixxil (10977), each given by releasing Umi's Mechanical Yeti (12928, the quest's source item; its use is spell 17166, Release Umi's Yeti, in the client's item tables) beside them. Source: players' in-game recordings to 2026-11-27, as in the guide-fixes records for Legacki and Quixxil: every tick of each line came within 3 s of a cast of 17166; the maintainer confirmed on #4408 that Legacki is scared, not killed. Lookup's quest page said \"Kill Legacki\"; the kind and params make each line a use of the yeti."
 		},
+		"4903": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 9077 },
+					"fact": "Warlord Goretooth hands you his orders, Warlord Goretooth's Command, instead of the quest itself: open them from your bags to start Warlord's Command.",
+					"confidence": "high"
+				}
+			],
+			"note": "Warlord's Command (4903) starts from the item Warlord Goretooth's Command (12563), which Warlord Goretooth (9077) in Kargath gives: the quest data lists both the item and him as its start, and a player found in game (#5342) that he gives the item and the quest starts from it. Lookup's steps said only to accept it from him."
+		},
 		"96674": {
 			"steps": [
 				{ "n": 1, "action": "other", "target": { "type": "npc", "id": 265962 }, "count": 6, "fact": "The Escaped Sheep are not killed: gather them in the fields west of Mirt and bring each one back to him. Each counts when it reaches him.", "place": { "map": 2482, "x": 15.8, "y": 52.7, "f": "l" }, "confidence": "high" }

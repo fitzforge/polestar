@@ -1460,14 +1460,12 @@ function ns.CharState()
 	-- Guide id -> true: the leveling guides whose end the player reached (Engine.lua, Own.noteEnd), told once; it stands only while that end holds, and is forgotten by a reset or when a pack update changes the guide's steps (checkShape).
 	-- Those saved before 0.3.6 (guideEndsV unset) are dropped once: 0.3.5 reused guide ids for other parts of the route, and ended guides by where the player stood (the Undercity at the start of Hillsbrad), so any of them can be false; one without a live step shows nothing either way.
 	-- Those saved by 0.3.6 up to 0.4.2.2 (guideEndsV 2) could be told with steps still open before the last one:
-	-- kept, and listed in guideEndsOld for the Engine to look at once (Own.noteEnd: forgotten with steps left, #3517).
-	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then
-		s.guideEndsOld = {}
-		for id in pairs(s.guideEnds) do s.guideEndsOld[id] = true end
-		s.guideEndsV = 3
-	end
+	-- an end as any other now (reaching a guide's last step is its end, Own.endReached). guideEndsOld (0.4.3 to
+	-- 0.4.4, those listed to be looked at once) is retired.
+	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then s.guideEndsV = 3 end
+	s.guideEndsOld = nil
 	if type(s.guideEnds) ~= "table" or s.guideEndsV ~= 3 then
-		s.guideEnds, s.guideEndsV, s.guideEndsOld = {}, 3, nil
+		s.guideEnds, s.guideEndsV = {}, 3
 	end
 	-- Guide id -> true: the guides the player finished, every step done (Engine.lua, the completion in
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
