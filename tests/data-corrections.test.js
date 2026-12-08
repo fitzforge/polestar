@@ -77,6 +77,15 @@ test('Burbik Gearspanner sells no Fishing Pole: off its vendor list (#3037)', ()
 	assert.deepEqual(corrections.items[6256].removeVendors, [5163]);
 });
 
+test('Service NPCs only QuestieDB has, whom no recorded player met where they would stand, have no place and no role (#5418 sweep)', () => {
+	// Rune Broker (five capitals), Grizzby (Ratchet), Marcy Baker's QuestieDB twin (Forever's is 256390, kept), the
+	// capital guards sold as vendors. (The Nightmare Incursion quartermasters have their own correction, #4750.)
+	for (const id of [233428, 211653, 214101, 230565, 230566]) {
+		assert.deepEqual(corrections.npcs[id].set, { roles: [], spawns: {} }, `npc ${id}`);
+	}
+	assert.equal(corrections.npcs[256390], undefined, 'Forever\'s Marcy Baker is left alone');
+});
+
 test('The Shadowtooth Emissary, not in Forever, has no place and sells nothing (#5418)', () => {
 	assert.deepEqual(corrections.npcs[222408].set, { roles: [], spawns: {} });
 });

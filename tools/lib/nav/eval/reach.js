@@ -21,7 +21,8 @@
 // audit (harness.lua's, the first clean floor's), okFloors, starts [{ x, y, z, voters, d }], local { walks: [{ cost,
 // yards }] per start }, fm { side: { name, straight, cost, yards, rescued } }, walked { yards, start } (the walked
 // ground's shortest way, 3+ people per column, from the start judged), people (the most voters of a column within 5
-// yd), verdict, detour (the measure judged), cause and again (unreachable), gap (where the maps lose the players' way).
+// yd), verdict, detour (the measure judged), cause and again (unreachable), gap (where the maps lose the players' way);
+// spread (an area goal's radius, yd) and landing (where a 'near' area goal's walk ends).
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -107,6 +108,23 @@ const meet = (...lists) => {
 	return out;
 };
 
+// The goals whose place is an area, not a point: a kill or collect's spawn places, an area to explore, a gathering
+// spot. A walk that ends on connected ground inside the area's spread reaches it ('near').
+const AREA_KINDS = new Set(['mob', 'explore', 'skill']);
+const AREA_YD = 25; // the spread of an area goal without spawn places (explore, skill): yd round its point
+// A goal's spread: the radius (yd) of its spawn place nearest its point (spotsPacked: x,y,z,r,n,... per spot, in its
+// map's percent), else AREA_YD for an area goal, else 0.
+function spreadOf(q, kind) {
+	if (!AREA_KINDS.has(kind)) return 0;
+	let best = null;
+	for (const spot of String(q.spotsPacked || '').split(';')) {
+		const [x, y, , r] = spot.split(',').map((v) => (v === '' ? null : Number(v)));
+		if (!Number.isFinite(x) || !Number.isFinite(r)) continue;
+		const d = Math.hypot(x - q.x, y - q.y);
+		if (!best || d < best.d) best = { d, r };
+	}
+	return best && best.r > 0 ? best.r : AREA_YD;
+}
 const KIND = { accept: 'npc', turnin: 'npc', talk: 'npc', complete: 'area', collect: 'mob', kill: 'mob', use: 'object', interact: 'object', goto: 'point', enter: 'way in', die: 'point', sethome: 'inn', getfp: 'flight master', fly: 'flight master', train: 'trainer', vendor: 'vendor', buy: 'vendor', auction: 'auctioneer' };
 
 function collectPlaces({ guides, geo, spawnz, codexNpcs = {}, codexObjects = {}, codexInstances = {}, travel = {} }) {
@@ -135,7 +153,7 @@ function collectPlaces({ guides, geo, spawnz, codexNpcs = {}, codexObjects = {},
 				const kind = KIND[q.t] || q.t;
 				if (q.map != null && q.x != null && q.y != null) {
 					const w = fromMap(q.map, q.x, q.y, q.f);
-					if (w) add({ ...w, z: typeof q.z === 'number' ? q.z : null, kind, name: q.npcName || q.objName || q.location || q.target || q.title || q.text || null, factions: qSides, step, source: 'guide', zone: q.map });
+					if (w) add({ ...w, z: typeof q.z === 'number' ? q.z : null, kind, name: q.npcName || q.objName || q.location || q.target || q.title || q.text || null, factions: qSides, step, source: 'guide', zone: q.map, spread: spreadOf(q, kind) });
 				}
 				for (const cand of q.candidates || []) {
 					const w = cand.map != null ? fromMap(cand.map, cand.x, cand.y, cand.f) : null;
@@ -209,7 +227,7 @@ function mergePlaces(raw, geo) {
 			}
 		}
 		if (!into) {
-			into = { c: p.c, x: p.x, y: p.y, z: p.z, kind: p.kind, name: p.name, factions: new Set(), stepSet: { Alliance: new Set(), Horde: new Set() }, sources: new Set(), kinds: new Set(), zone: null };
+			into = { c: p.c, x: p.x, y: p.y, z: p.z, kind: p.kind, name: p.name, factions: new Set(), stepSet: { Alliance: new Set(), Horde: new Set() }, sources: new Set(), kinds: new Set(), zone: null, spread: 0 };
 			const k = key(p.c, i, j);
 			if (!cells.has(k)) cells.set(k, []);
 			cells.get(k).push(into);
@@ -228,6 +246,7 @@ function mergePlaces(raw, geo) {
 		}
 		if (!into.name && p.name) into.name = p.name;
 		if (!into.zone && p.zone) into.zone = p.zone;
+		if (p.spread) into.spread = Math.max(into.spread, p.spread);
 	}
 	return places.map((p) => {
 		// The zone its source names (a goal's or spawn's map), else the smallest zone map round it.
@@ -248,6 +267,7 @@ function mergePlaces(raw, geo) {
 			factions: PROFILES.filter((s) => p.factions.has(s)),
 			steps: { Alliance: p.stepSet.Alliance.size, Horde: p.stepSet.Horde.size },
 			sources: [...p.sources].sort(),
+			spread: p.spread,
 		};
 	});
 }
@@ -582,7 +602,7 @@ async function sweep({ navDir, places, geo, walked = null, travel = {}, spawnz =
 		}
 		p.starts = chosen.slice(0, 3).map(({ s, r }) => {
 			const dry = r.surfaces.filter((x) => !(x.marks & 1));
-			return { x: s.x, y: s.y, z: dry.length === 1 ? dry[0].z : null, voters: s.voters, d: s.d };
+			return { x: s.x, y: s.y, z: dry.length === 1 ? dry[0].z : null, zs: dry.map((x) => x.z), voters: s.voters, d: s.d };
 		});
 		p.people = walked ? walked.near(p.c, p.x, p.y, 5, 'ground') : null;
 	}
@@ -711,6 +731,25 @@ async function sweep({ navDir, places, geo, walked = null, travel = {}, spawnz =
 		}
 	}
 	for (const p of bad) cause(p);
+	// 4b. An unreachable area goal (AREA_KINDS) whose nearest connected ground (the rescue's node) lies inside its
+	// spread is 'near' when a start's walk reaches that ground: the player gets into the area, not onto its point.
+	const nearQ = [];
+	for (const p of bad) {
+		if (!p.spread || !p.starts.length) continue;
+		let land = null;
+		for (const a of p.floorAudits) if (a && a.inAt && (!land || a.inTo < land.inTo)) land = a;
+		if (!land || Math.hypot(land.inAt[0] - p.x, land.inAt[1] - p.y) > p.spread) continue;
+		p.landing = { at: land.inAt, yd: +Math.hypot(land.inAt[0] - p.x, land.inAt[1] - p.y).toFixed(1) };
+		nearQ.push({ type: 'many', id: `near|${p.id}`, map: p.c, from: land.inAt, targets: p.starts.map((s) => [s.x, s.y, s.z]), reverse: true, profile: null, style: 'balanced', keep: true, sync: true });
+	}
+	if (nearQ.length) {
+		const sn = await runAll({ navDir, lua, log, jobs, label: 'area goals: their nearest connected ground', queries: nearQ });
+		phases.again += sn.seconds;
+		for (const p of bad) {
+			const r = sn.byId.get(`many|near|${p.id}`);
+			if (r && r.costs.some((c) => c !== false)) p.verdict = 'near';
+		}
+	}
 	// 5. Where the maps lose the players' way (an unreachable place or a detour, from the start its verdict was
 	// judged from: p.way): every point of the way walked to from that start (any floor of its cell, never by the goal
 	// rescue). Unreachable: past the last point reached (the next point, else the place itself); a detour: the first
@@ -809,13 +848,18 @@ function judge(p) {
 		const s = p.starts[k];
 		const straight = Math.hypot(s.x - p.x, s.y - p.y);
 		const w = ways[k];
-		const climb = s.z === null ? 0 : CLIMB * Math.abs(a.node[2] - s.z);
-		const e = w ? { k, yards: r.yards, players: w.yards, excess: r.yards - (DETOUR * w.yards + DETOUR_YD + climb) } : { k, yards: r.yards, straight, excess: r.yards - (STRAIGHT * straight + STRAIGHT_YD + climb) };
+		// the climb from the start's floor (a start without a height: its floor furthest from the place's, as the
+		// players' 2D way runs under a platform or round a stair the maps walk up), allowed for: the players' yards
+		// are then a lower bound, never a detour by themselves
+		const zs = s.z === null ? s.zs || [] : [s.z];
+		const dz = zs.length ? Math.max(...zs.map((z) => Math.abs(a.node[2] - z))) : 0;
+		const climb = CLIMB * dz;
+		const e = w ? { k, yards: r.yards, players: w.yards, climb: dz, excess: r.yards - (DETOUR * w.yards + DETOUR_YD + climb) } : { k, yards: r.yards, straight, climb: dz, excess: r.yards - (STRAIGHT * straight + STRAIGHT_YD + climb) };
 		// a start with the players' way first; then the least excess
 		if (!best || (!!w && !best.players) || (!!w === !!best.players && e.excess < best.excess)) best = e;
 	});
 	p.route = { yards: Math.round(best.yards), start: best.k };
-	p.detour = best.players ? { yards: Math.round(best.yards), players: best.players, ratio: +(best.yards / best.players).toFixed(2) } : { yards: Math.round(best.yards), straight: Math.round(best.straight), ratio: +(best.yards / Math.max(1, best.straight)).toFixed(2) };
+	p.detour = best.players ? { yards: Math.round(best.yards), players: best.players, ratio: +(best.yards / best.players).toFixed(2), climb: Math.round(best.climb) } : { yards: Math.round(best.yards), straight: Math.round(best.straight), ratio: +(best.yards / Math.max(1, best.straight)).toFixed(2), climb: Math.round(best.climb) };
 	p.way = best.players ? best.k : null;
 	if (best.excess > 0) p.verdict = 'detour';
 }
@@ -846,7 +890,7 @@ function summarize(places) {
 	const byZone = {};
 	for (const p of places) {
 		const z = p.zoneName || 'unknown';
-		byZone[z] = byZone[z] || { places: 0, reachable: 0, detour: 0, beside: 0, unreachable: 0, noStart: 0 };
+		byZone[z] = byZone[z] || { places: 0, reachable: 0, detour: 0, beside: 0, near: 0, unreachable: 0, noStart: 0 };
 		byZone[z].places++;
 		byZone[z][p.verdict === 'no start' ? 'noStart' : p.verdict]++;
 	}
@@ -857,6 +901,7 @@ function summarize(places) {
 		reachable: count((p) => p.verdict === 'reachable'),
 		detour: count((p) => p.verdict === 'detour'),
 		beside: count((p) => p.verdict === 'beside'),
+		near: count((p) => p.verdict === 'near'),
 		unreachable: count((p) => p.verdict === 'unreachable'),
 		rescueHid: count((p) => p.rescueHid),
 		noStart: count((p) => p.verdict === 'no start'),
@@ -870,8 +915,9 @@ function summarize(places) {
 // Impact: guide steps (both sides) times the players who reached the place (at least 1 each).
 const impact = (p) => Math.max(1, p.steps.Alliance + p.steps.Horde) * Math.max(1, p.people || 0);
 
-// Places reached on the baseline (reachable or a detour) and not now (unreachable, or now ending short beside),
-// those reached now and unreachable then, and those a detour now and reachable then.
+// Places reached on the baseline (reachable or a detour) and not now (unreachable, near or ending short beside), a
+// place walked to on the baseline (ending short beside, or an area goal near) and unreachable now, those reached now
+// and not then, and those a detour now and reachable then.
 function compareReach(base, now) {
 	const old = new Map(base.places.map((p) => [p.id, p]));
 	const lost = [];
@@ -882,8 +928,8 @@ function compareReach(base, now) {
 		if (!b) continue;
 		const was = b.verdict === 'reachable' || b.verdict === 'detour';
 		const is = p.verdict === 'reachable' || p.verdict === 'detour';
-		if (was && !is) lost.push(p.id);
-		else if (!was && is && b.verdict === 'unreachable') gained.push(p.id);
+		if ((was && !is) || ((b.verdict === 'near' || b.verdict === 'beside') && p.verdict === 'unreachable')) lost.push(p.id);
+		else if (!was && is) gained.push(p.id);
 		else if (b.verdict === 'reachable' && p.verdict === 'detour') longer.push(p.id);
 	}
 	return { lost, longer, gained, pass: lost.length === 0 };

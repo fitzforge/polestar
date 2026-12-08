@@ -2954,8 +2954,12 @@ do
 	end
 end
 
--- A query word and what it made of each word met so far (kinds), kept
--- across keystrokes: typing on changes only the last word.
+-- A query word and what it made of each word met so far, kept across
+-- keystrokes and searches: typing on changes only the last word. Its kinds
+-- of the word index's words (Index.search.list) are one byte each in m.vk
+-- (Index.vocabKinds), any other word's in m.kinds: a table entry for each of
+-- the index's thousands of words held about 130 KiB a query word, so a few
+-- searches held megabytes.
 local memo, memoCount = {}, 0
 local function wordMemo(q)
 	local m = memo[q]
@@ -2969,23 +2973,51 @@ local function wordMemo(q)
 end
 
 -- 4 the whole word, 3 its start, 2 a typo off, 1 inside it, 0 no match.
-local function kindOf(m, t)
-	local k = m.kinds[t]
-	if k then return k end
-	local q, lq = m.q, m.n
-	if t == q then
-		k = 4
-	elseif #t > lq and find(t, q, 1, true) == 1 then
-		k = 3
-	elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
-		k = 2
-	elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
-		k = 1
-	else
-		k = 0
+local kindOf
+do
+	local S = Index.search
+	local function kindIs(m, t)
+		local q, lq = m.q, m.n
+		if t == q then
+			return 4
+		elseif #t > lq and find(t, q, 1, true) == 1 then
+			return 3
+		elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
+			return 2
+		elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
+			return 1
+		end
+		return 0
 	end
-	m.kinds[t] = k
-	return k
+
+	function kindOf(m, t)
+		if m.vkVersion == S.version then
+			local i = S.at[t]
+			if i then return byte(m.vk, i) end
+		end
+		local k = m.kinds[t]
+		if k then return k end
+		k = kindIs(m, t)
+		m.kinds[t] = k
+		return k
+	end
+
+	-- m's kind of every word of the index, in m.vk (worked out once a version
+	-- of the index; Index.search's list and at come with its words).
+	local CHAR = { [0] = "\0", "\1", "\2", "\3", "\4" }
+	function Index.vocabKinds(m)
+		if m.vkVersion == S.version then return end
+		local list, kinds, buf = S.list, m.kinds, {}
+		for i = 1, #list do
+			local t = list[i]
+			buf[i] = CHAR[kinds[t] or kindIs(m, t)]
+		end
+		m.vk, m.vkVersion = table.concat(buf), S.version
+		-- Its entries for the index's words are in m.vk now.
+		for t in pairs(kinds) do
+			if S.at[t] then kinds[t] = nil end
+		end
+	end
 end
 
 local qwords, qfiller, qpairs, qsyn, qstem, seen = {}, {}, {}, {}, {}, {}
@@ -3237,7 +3269,14 @@ do
 				end
 			end
 		end
-		S.words, S.dirty = words, false
+		-- Its words in a list and each one's place there: a query word's kinds
+		-- of them are bytes in that order (Index.vocabKinds).
+		local list, at = {}, {}
+		for w in pairs(words) do
+			list[#list + 1] = w
+			at[w] = #list
+		end
+		S.words, S.list, S.at, S.dirty = words, list, at, false
 		S.built = Index.get()
 		S.version = S.version + 1
 		return words
@@ -3246,6 +3285,13 @@ do
 		local m = qwords[i]
 		local words = wordIndex()
 		if m.cands and m.candsVersion == S.version then return m.cands end
+		Index.vocabKinds(m)
+		for _, forms in ipairs(qforms) do
+			local own = forms[i]
+			if own then
+				for _, sm in ipairs(own) do Index.vocabKinds(sm) end
+			end
+		end
 		local set, inside, said = {}, nil, false
 		for t, list in pairs(words) do
 			local k = kindOf(m, t)

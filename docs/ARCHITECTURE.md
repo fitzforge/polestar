@@ -226,7 +226,7 @@ bug report
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, guidePassed = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -3702,8 +3702,9 @@ and both of its values start on `"ask"`.
 - **Ask:** no hand-off by itself (the catch-up still passes guides done
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
-  <guide>" and names the next guide, with where the character stands against its
-  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  <guide>" and names the next guide ("Next: <guide>", no painting and no
+  quest lists: the Guide complete page behind it has those), with where the
+  character stands against its levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
   under its start through its top level, "N levels ahead" past that, "N
   levels behind: …" further under); its footer offers Start <next guide>
   (`StartNext`, #4836) as the main action when there is one, beside Close,
@@ -3720,11 +3721,33 @@ and both of its values start on `"ask"`.
   the window is hidden), and chat names the quests still in the log that a
   later guide hands in (`carried`, `Engine.CarriedQuests(fromId)`).
 - **Carried quests:** `Engine.CarriedQuests(id)` -> `{ { quest, title,
-  guideId } }`, the guide's quests still in the log whose quest work carries
-  `carriedTo` for this character, in step order; the guide-end window lists
-  them under "Carried to later guides", and the guide window's end card says
-  how many ("10 quests in your log carry on to later guides", a link opening
-  that list in the Quest room, `UI.ShowQuestRoom("later", id)`).
+  guideId } }` (`RoutePlan.CarriedOn(id)`), the quests in the log that a
+  guide after `id` in its route hands in (`guideId`), guide `id` done: the
+  route plan's hand-ins in the guides after it, else the compiled
+  `carriedTo` of its quest work where the plan does not reach that guide; an
+  accept kept for a later guide counts as well as quest work (#5156:
+  Stranglethorn Vale (35-36)'s Raptor Mastery and Troll Witchery), in log
+  order. The guide window's Guide complete page shows them under its
+  next-zone card (UI/GuideFramePlayNext.lua, `GF.PlayNext.Carried`): three
+  rows at most (the quest glyph, the title in the quest colour, the later
+  guide's zone and levels muted at the right, "Hillsbrad Foothills
+  (29–31)"), "+5 more" for the rest, nothing with none; a row and "+N more"
+  open the Quest room's `UI.ShowQuestRoom("end", id)`: "Quests in your log",
+  the section "Carried on", each with "Finished in <zone> (<levels>)" and no
+  Abandon, then "Not part of your route" below; a section with no quests is
+  left out. The page names no step the route left out ("Left out: ..."):
+  the step list does, on each step. The guide-end window lists none of them:
+  it is the moment and the decision (its heading, where the character
+  stands against the next guide, Close and Start).
+- **The next-zone card** (UI/NextCard.lua, `UI.NextCard`): the guide to play
+  next over its zone's painting (`UI.ZoneArt`, framed on where it starts,
+  behind the whole card under a scrim from the left, as the Dungeons page's
+  header), its name and levels, why it is next, what it holds ("24 quests ·
+  34 steps") and Start. The Guide complete page shows it ("Next in your
+  route · your level 29"; a route choice as "Choose your path"), and Guides
+  › Home's Play next (UI/Picker.lua) one step quieter ("Fits level 29 · +1.6
+  levels · 24 quests", "Then: Thousand Needles (30–34)"), with Start and
+  Open in new tab.
 - **Quests not part of the route:** `RoutePlan.OffRoute(id)` -> `{ { quest,
   title, ready } }` | nil, the quests in the log that no guide of the route
   of guide `id` (its unambiguous predecessors, it, and every guide after it,
@@ -3734,18 +3757,17 @@ and both of its values start on `"ask"`.
   skips (`Engine.DungeonAnswer` false), nor any other open tab's chain or a
   dungeon open in a tab; nil when a guide of a chain is not loaded. The
   chains' quest sets are kept until `RoutePlan.Invalidate` (also on
-  `DUNGEON_ANSWERED` and a change of `behavior.dungeons`). Read when the end
-  card is painted and when the guide-end window opens, never on a frame
-  tick: the card's second line ("2 quests aren't part of your route") opens
-  `UI.ShowQuestRoom("offroute", id)`, each row with its Abandon button (the
-  game's own confirmation; the line off with `guideWindow.questLogNotices`,
-  #4112); the guide-end window lists them under "Not part
-  of your route" with "Keep or abandon them". Nothing is abandoned by itself.
+  `DUNGEON_ANSWERED` and a change of `behavior.dungeons`). Read when the
+  Guide complete page is painted, never on a frame tick: its line ("2
+  quests aren't part of your route") opens the same
+  `UI.ShowQuestRoom("end", id)`, each of these rows with its Abandon button
+  (the game's own confirmation; the line off with
+  `guideWindow.questLogNotices`, #4112). Nothing is abandoned by itself.
   On the step view a goal's `carriedTo`
   is set once per quest and step (`Own.carriedTo`: its last such goal there
   that applies), and `UI.CarriedLine` reads "Keep this: you hand it in later
   in <guide> (<levels>)" (`UI.GuideLabel`, as the guide-end window names
-  guides), on its own line after the goal's subline (`UI.GoalSubline`).
+  the next guide), on its own line after the goal's subline (`UI.GoalSubline`).
 
 #### Tabs (several guides at once)
 
@@ -3905,8 +3927,8 @@ holds at its opening, see "Not yet available"):
   it; While you're here offers it as a pick-up at its giver (`Own.hereBuild`
   lets such a step behind the live one in), and a later guide's plan puts it
   in again. One that does not fit waits on. The skip notice says which
-  (`Own.waitText`), and the guide-end window and "Continue automatically"
-  list the ones still waiting (`Engine.WaitingQuests`).
+  (`Own.waitText`), and "Continue automatically"'s banner lists the ones
+  still waiting (`Engine.WaitingQuests`).
   The goals of its quest further on keep their "Requires level" line. Where
   the route waits on it instead (`Own.waitsOnLevel`: computeCurrent's own
   rule, the level hold with nothing else open there and the next open step
@@ -3994,7 +4016,12 @@ placed the same way, even when it finished earlier in the session (another
 try): only a guide passed on the same run stops it (`Own.chainSeen`), against
 a loop of `next`. The picker's "done" check (`GetGuideState`) for a guide
 placement passed whole needs every quest the character can take in it turned
-in, so a guide passed with grey quests never done is not checked; a guide
+in; a guide passed with quests never done is "passed" (#5389:
+`CharState().guidePassed`, kept over a reload as `guideDone` is): the guide
+list shows a muted check and "Passed" with "Passed: 4 of its quests not
+done" in its tooltip, and its Guide complete page reads "You're past this
+guide" over "Durotar (1–12)" and "4 quests not done"; done once every one is
+turned in. A guide
 finished in play is done as before, and stays done over a reload or relog
 (`CharState().guideDone`, forgotten by Reset guide progress and by a pack
 update that changes its steps); a save from before that record checks a
@@ -7654,7 +7681,10 @@ moves the goal off, so a walk "found" to it ends elsewhere (Scarlet
 Monastery's way in, #4368, was "found" so). A move of at most 5 yd
 (`ARRIVE`) still reaches the place; one of at most 15 yd on its level is
 counted apart, "beside" (the walk ends a few yards short: a counter, a
-stall). An unreachable place is looked at again: its floor walking out, a
+stall). An area goal (a kill or collect's spawn place, an area to explore, a
+gathering spot) whose point is on ground no walk reaches is "near" when a
+walk reaches connected ground inside its spread (its spawn place's radius,
+else 25 yd), counted apart. An unreachable place is looked at again: its floor walking out, a
 walk out of it and its cell without its height; its
 cause is one of off the maps, a wrong floor (a height none of the maps'
 floors there has), a pocket with no link, a missing stair or door link
@@ -9914,7 +9944,9 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
 - **Why** (`Order.Why`, `Free.Why`, `Free.Reasons`). The 1-3 strongest reasons
   a quest comes where it does, against the quests after it: pinned; N
   hand-ins at one stop; ready to hand in; N of your quests here; hand-in on
-  the way; started; nearest; most XP for the trip (the order's own score:
+  the way; started; in your party too (a group's quest in its place because a
+  party member has it too); waits for a group (a group's quest in the last
+  tier; never on the first quest); nearest; most XP for the trip (the order's own score:
   Balanced's with its weights); kept while you walk (the hold, when nothing
   else says it). The first quest's step carries them as `chosen` ("Why first:
   …"), the Engine's view passes it on and the guide window shows it as one dim
