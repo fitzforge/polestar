@@ -2647,6 +2647,14 @@ local function countColumn(row, goal, info)
 	-- A reused row keeps no count, nor room for one, it no longer shows.
 	row.psRightMin = nil
 	if own.count then own.count:Hide() end
+	-- Super compact (ui.minimal) has no header to tick a goal from: Polestar's tick stays, its count in the text.
+	if Core.setting("ui.minimal") then
+		if row.Check then
+			row.Check:SetAlpha(1)
+			row.Check:Enable()
+		end
+		return
+	end
 	if row.Check and row.Check:IsShown() then
 		row.Check:SetAlpha(0)
 		row.Check:Disable()

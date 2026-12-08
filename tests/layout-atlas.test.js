@@ -1252,7 +1252,7 @@ local function state()
 	GF.xp.psHas = true
 	GF.Layout()
 	return { along = GF.Shows("along", not Polestar.Get("ui.compact")), xpShows = GF.Shows("xp", not Polestar.Get("ui.compact")), journey = GF.Shows("journey", not Polestar.Get("ui.compact")),
-		xp = GF.xp:IsShown(), done = GF.Shows("done", false) }
+		xp = GF.xp:IsShown(), done = GF.Shows("done", false), tick = GF.rows[1].Check:IsShown() and GF.rows[1].Check:GetAlpha() or -1 }
 end
 Polestar.Set("ui.shown", true)
 Polestar.Set("ui.skin", "atlas")
@@ -1287,6 +1287,7 @@ emit(out)`,
 	assert.equal(out.fullFold, false, 'full mode with Fold finished goals on: done goals fold too');
 	assert.deepEqual([out.house.along, out.house.xpShows, out.house.journey, out.house.xp], [false, false, false, false], "Polestar's own compact: none");
 	assert.deepEqual([out.minimal.along, out.minimal.xpShows, out.minimal.journey, out.minimal.xp], [false, false, false, false], 'Atlas super compact: none');
+	assert.deepEqual([out.compact.tick, out.minimal.tick], [0, 1], 'Atlas compact hides the tick for its count column; super compact keeps it (no header to tick from)');
 });
 
 // The Atlas card in Presets carries a Beta tag, from its TOC
