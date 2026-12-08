@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	["Warlock Dreadsteed"] = "Corcelorror de brujo",
-	["Your epic mount at 60, summoned anywhere: no epic horse to buy and no 1,000g Journeyman Riding needed."] = "Tu montura épica a nivel 60, invocada en cualquier lugar: sin caballo épico que comprar ni Equitación de oficial de 1.000 de oro.",
+	["Your epic mount at 60, summoned anywhere: no epic horse to buy and no 1,000g Journeyman Riding needed."] = "Tu montura épica a nivel 60, invocada en cualquier lugar: sin caballo épico que comprar ni el entrenamiento Oficial jinete de 1.000 de oro.",
 
 	-- Step 1: Mor'zul Bloodbringer (Stormwind)
 	-- {npc:5520} Spackle Thornberry · {object:2164} Slaughtered Lamb · {quest:7562} Mor'zul Bloodbringer · {zone:1428} Burning Steppes

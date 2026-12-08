@@ -208,7 +208,7 @@ return {
 
 	-- Step 38: Lar'korwi
 	-- {npc:9684} Lar'korwi
-	["{npc:9684} is level 56, a level or two above you here, and raptors surround his lair."] = "",
+	["{npc:9684} is level 56, a level or two above you here, and raptors surround his lair."] = "{npc:9684} ist Stufe 56, ein bis zwei Stufen über dir hier, und Raptoren umgeben seinen Unterschlupf.",
 
 	-- Step 39: Eastern Pylon and the crate
 	["Eastern Pylon and the crate"] = "Östlicher Pylon und die Kiste",
@@ -243,7 +243,7 @@ return {
 
 	-- Step 46: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge
-	["The lava vents are near the top of {area:537}, to the east."] = "",
+	["The lava vents are near the top of {area:537}, to the east."] = "Die Lavaschlote liegen nahe dem Gipfel von {area:537}, im Osten.",
 
 	-- Step 47: Krakle
 	-- {npc:10302} Krakle
@@ -304,7 +304,7 @@ return {
 	-- {area:1770} Shadow Hold
 	["{area:1770} braziers"] = "Kohlenbecken in {area:1770}",
 	-- {area:1770} Shadow Hold · {item:13140} Blood Red Key · {npc:11018} Arko'narin
-	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "",
+	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "{area:1770} ist voller Gegner des Schattenrats der Stufen 53-55 in großen verbundenen Gruppen, viele mit Betäubungen. Die Dunkelweber, Hexenmeister und Vollstrecker lassen {item:13140} etwa bei jedem dreißigsten Kill fallen, und es öffnet die Zelle von {npc:11018}.",
 	-- {object:176159} Brazier of Malice
 	["{object:176159}, below ground"] = "{object:176159}, unterirdisch",
 	-- {object:176160} Brazier of Suffering
@@ -419,7 +419,7 @@ return {
 
 	-- Step 82: The Ruins of Kel'Theril
 	-- {npc:10304} Aurora Skycaller · {zone:1423} Eastern Plaguelands
-	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the next guide."] = "",
+	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the next guide."] = "{npc:10304} in {zone:1423} nimmt die vier Reliktfragmente, im nächsten Guide.",
 
 	-- Step 83: The road to Everlook: furs and horns
 	-- {area:2255} Everlook

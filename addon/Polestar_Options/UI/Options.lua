@@ -348,13 +348,17 @@ local BUILTIN = {
 			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
 			search = "step key, target, targetexact, keybind, binding",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
-		-- stays. It has no look of its own (the theme's, the shared toast style).
+		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): whether it
+		-- shows, and how long it stays. It has no look of its own (the theme's, the shared toast style).
+		{ kind = "toggle", key = "behavior.whileHereToast", label = L["Toast for a new suggestion"], new = "0.4.5",
+			help = L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."],
+			search = "toast, card, popup, pop-up, notification, hidden window, while you're here, dynamic questing",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
 		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
 			format = function(v) return L["%d s"]:format(v) end,
 			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
 			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
+			disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereToast")) end },
 		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default. The rune stop
 		-- (Nav/RuneStop.lua, #3547) needs it on too, so its sentence is here: off, a Mage would not know why.
 		{ kind = "toggle", key = "behavior.whileHereVendors", label = L["Sell and repair reminders"], new = "0.4.0",
@@ -638,12 +642,21 @@ do
 			needs = function() return Theme.IsEllesmere() end },
 	} }, true)
 end
-add({ page = L["Integrations"], section = "Spoken", controls = {
-	{ kind = "toggle", key = "behavior.spokenDelay", label = L["Wait for Spoken"],
-		help = L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
-		search = "voice, narration, read aloud, dialogue, delay",
-		needs = function() return ns.Compat.AddOnPresent("Spoken_Quests") end },
-} }, true)
+-- The wait for a voiceover addon (Automation.VoiceAddon): the section and
+-- its switch name the one installed, Spoken first (its strings kept as they
+-- were, so their translations stay). Read through a guard like the other core
+-- modules here: a test that loads part of the core has no Automation.
+do
+	local function voiceAddon() return ns.Automation and ns.Automation.VoiceAddon and ns.Automation.VoiceAddon() end
+	local wayfarer = voiceAddon() == "WayfarerRU"
+	add({ page = L["Integrations"], section = wayfarer and "Wayfarer" or "Spoken", controls = {
+		{ kind = "toggle", key = "behavior.spokenDelay", label = wayfarer and L["Wait for Wayfarer"] or L["Wait for Spoken"],
+			help = wayfarer and L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."]
+				or L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
+			search = "voice, narration, read aloud, dialogue, delay",
+			needs = function() return voiceAddon() ~= nil end },
+	} }, true)
+end
 
 ---------------------------------------------------------------------------
 -- Custom pages: Recorder status and About
@@ -1093,7 +1106,7 @@ local function available(c)
 	if c.kind == "binding" then return ns.Gamepad ~= nil and ns.Gamepad.BindingRow ~= nil end
 	-- A toggle, slider, dropdown or cards with get/set and no key holds state
 	-- that is no setting (per character, or a preset the cards' get recognises).
-	if (c.kind == "toggle" or c.kind == "slider" or c.kind == "dropdown" or c.kind == "cards") and not c.key and c.get and c.set then return true end
+	if (c.kind == "toggle" or c.kind == "slider" or c.kind == "dropdown" or c.kind == "cards" or c.kind == "text") and not c.key and c.get and c.set then return true end
 	return ns.GetDefault and ns.GetDefault(c.key) ~= nil
 end
 
@@ -1144,6 +1157,8 @@ local function makeControl(parent, c)
 	elseif c.kind == "cards" then
 		local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
 		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+	elseif c.kind == "text" then
+		w = W.TextRow(parent, labelOf(c), c.key, c.help, { get = c.get, set = c.set, tip = c.tip })
 	elseif c.kind == "color" then
 		w = W.Swatch(parent, labelOf(c), c.key, c.help, { shown = c.shown, source = c.source, linked = c.linked, alpha = c.alpha })
 	elseif c.kind == "button" then
@@ -1946,7 +1961,7 @@ do
 			else
 				if nest then placed[c] = true end
 				local w = rowOf(view, c)
-				if not S.two or c.wide or c.kind == "cards" then
+				if not S.two or c.wide or c.kind == "cards" or c.kind == "text" then
 					Lay.close(S)
 					Lay.openKids(S)
 					Lay.endRun(S)
@@ -2941,8 +2956,12 @@ do
 	end
 end
 
--- A query word and what it made of each word met so far (kinds), kept
--- across keystrokes: typing on changes only the last word.
+-- A query word and what it made of each word met so far, kept across
+-- keystrokes and searches: typing on changes only the last word. Its kinds
+-- of the word index's words (Index.search.list) are one byte each in m.vk
+-- (Index.vocabKinds), any other word's in m.kinds: a table entry for each of
+-- the index's thousands of words held about 130 KiB a query word, so a few
+-- searches held megabytes.
 local memo, memoCount = {}, 0
 local function wordMemo(q)
 	local m = memo[q]
@@ -2956,23 +2975,51 @@ local function wordMemo(q)
 end
 
 -- 4 the whole word, 3 its start, 2 a typo off, 1 inside it, 0 no match.
-local function kindOf(m, t)
-	local k = m.kinds[t]
-	if k then return k end
-	local q, lq = m.q, m.n
-	if t == q then
-		k = 4
-	elseif #t > lq and find(t, q, 1, true) == 1 then
-		k = 3
-	elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
-		k = 2
-	elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
-		k = 1
-	else
-		k = 0
+local kindOf
+do
+	local S = Index.search
+	local function kindIs(m, t)
+		local q, lq = m.q, m.n
+		if t == q then
+			return 4
+		elseif #t > lq and find(t, q, 1, true) == 1 then
+			return 3
+		elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
+			return 2
+		elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
+			return 1
+		end
+		return 0
 	end
-	m.kinds[t] = k
-	return k
+
+	function kindOf(m, t)
+		if m.vkVersion == S.version then
+			local i = S.at[t]
+			if i then return byte(m.vk, i) end
+		end
+		local k = m.kinds[t]
+		if k then return k end
+		k = kindIs(m, t)
+		m.kinds[t] = k
+		return k
+	end
+
+	-- m's kind of every word of the index, in m.vk (worked out once a version
+	-- of the index; Index.search's list and at come with its words).
+	local CHAR = { [0] = "\0", "\1", "\2", "\3", "\4" }
+	function Index.vocabKinds(m)
+		if m.vkVersion == S.version then return end
+		local list, kinds, buf = S.list, m.kinds, {}
+		for i = 1, #list do
+			local t = list[i]
+			buf[i] = CHAR[kinds[t] or kindIs(m, t)]
+		end
+		m.vk, m.vkVersion = table.concat(buf), S.version
+		-- Its entries for the index's words are in m.vk now.
+		for t in pairs(kinds) do
+			if S.at[t] then kinds[t] = nil end
+		end
+	end
 end
 
 local qwords, qfiller, qpairs, qsyn, qstem, seen = {}, {}, {}, {}, {}, {}
@@ -3224,7 +3271,14 @@ do
 				end
 			end
 		end
-		S.words, S.dirty = words, false
+		-- Its words in a list and each one's place there: a query word's kinds
+		-- of them are bytes in that order (Index.vocabKinds).
+		local list, at = {}, {}
+		for w in pairs(words) do
+			list[#list + 1] = w
+			at[w] = #list
+		end
+		S.words, S.list, S.at, S.dirty = words, list, at, false
 		S.built = Index.get()
 		S.version = S.version + 1
 		return words
@@ -3233,6 +3287,13 @@ do
 		local m = qwords[i]
 		local words = wordIndex()
 		if m.cands and m.candsVersion == S.version then return m.cands end
+		Index.vocabKinds(m)
+		for _, forms in ipairs(qforms) do
+			local own = forms[i]
+			if own then
+				for _, sm in ipairs(own) do Index.vocabKinds(sm) end
+			end
+		end
 		local set, inside, said = {}, nil, false
 		for t, list in pairs(words) do
 			local k = kindOf(m, t)

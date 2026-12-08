@@ -109,7 +109,9 @@ eval    the walking router run standalone (LuaJIT, else Lua 5.1; a folder
         cluster is unreachable however the router answers. Prints the
         counts (reachable, a detour: 1.5x the players' way + 40 yd, else
         3x the straight line + 100 yd, plus 2 yd a yard climbed; a few
-        yards short on its floor; unreachable and why), per zone,
+        yards short on its floor; near: an area goal, a kill, collect,
+        explore or gathering spot, walked into on connected ground inside
+        its spread but not to its point; unreachable and why), per zone,
         and the unreachable places; --baseline (an earlier --reach --out
         report) lists the places reachable there and not now, exit 1 when
         there is one. --zones keeps the places of those zone maps. With
@@ -407,7 +409,7 @@ async function reachCmd(o) {
 	const out = zones ? run.places.filter((p) => zones.has(p.zone)) : run.places;
 	const summary = reach.summarize(out);
 	const report = { navDir, walked: !!walked, seconds: run.seconds, phases: run.phases, cpu: run.cpu, summary, places: out };
-	console.log(`nav eval --reach: ${summary.places} places: ${summary.reachable} reachable, ${summary.detour} a long detour, ${summary.beside} ending a few yards short on their floor, ${summary.unreachable} unreachable (${summary.rescueHid} of them hidden by the goal rescue), ${summary.noStart} with no start; ${summary.wrongFloor} on a floor far from their height; in ${Math.round(run.seconds)} s (harness CPU ${run.cpu.harness === null ? 'n/a' : `${Math.round(run.cpu.harness)} s`})`);
+	console.log(`nav eval --reach: ${summary.places} places: ${summary.reachable} reachable, ${summary.detour} a long detour, ${summary.beside} ending a few yards short on their floor, ${summary.near} area goals walked into but not to their point, ${summary.unreachable} unreachable (${summary.rescueHid} of them hidden by the goal rescue), ${summary.noStart} with no start; ${summary.wrongFloor} on a floor far from their height; in ${Math.round(run.seconds)} s (harness CPU ${run.cpu.harness === null ? 'n/a' : `${Math.round(run.cpu.harness)} s`})`);
 	for (const [cause, n] of Object.entries(summary.causes).sort((a, b) => b[1] - a[1])) console.log(`  ${cause}: ${n}`);
 	const bad = out.filter((p) => p.verdict === 'unreachable' || p.verdict === 'detour').sort((a, b) => reach.impact(b) - reach.impact(a));
 	for (const p of bad) {

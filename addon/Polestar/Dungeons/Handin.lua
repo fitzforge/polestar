@@ -365,10 +365,12 @@ end
 -- places on the continent of the quest's turn-in (#3084: Rot and Regret's
 -- "Woodwyrd extinguished" in Shen'dralas, after Maraudon gave the vial), as
 -- points with the line's `oi` (an event's: kind "event", its text as the
--- name); nil when a line is anything else (a kill, an item, an unplaced
--- event, one the Codex does not know) or none is open. The client's lines
--- decide which are open (each read as linesOf binds it to its objective);
--- without them, every line of the Codex quest is.
+-- name, and the Codex's `useItem`, the item it is done with: the Vial of
+-- Earth Song Water on Woodwyrd, #4377); nil when a line is anything else (a
+-- kill, an item, an unplaced event, one the Codex does not know) or none is
+-- open. The client's lines decide which are open (each read as linesOf
+-- binds it to its objective); without them, every line of the Codex quest
+-- is.
 local function talksLeft(id, rec, from, p)
 	local objs = rec and rec.objectives
 	if type(objs) ~= "table" or #objs == 0 then return nil end
@@ -393,7 +395,9 @@ local function talksLeft(id, rec, from, p)
 					endC = continentOf(endPoint(e)) or false
 				end
 				if not endC or continentOf(o) ~= endC then return nil end
-				out[#out + 1] = { kind = "event", id = id * 100 + oi, name = o.text or rec.title, map = o.map, x = o.x, y = o.y, f = o.f, oi = oi, event = true }
+				local use = type(o.useItem) == "number" and o.useItem > 0 and o.useItem or nil
+				out[#out + 1] = { kind = "event", id = id * 100 + oi, name = o.text or rec.title, map = o.map, x = o.x, y = o.y, f = o.f, oi = oi, event = true,
+					useItem = use }
 			else
 				return nil
 			end
@@ -403,6 +407,18 @@ local function talksLeft(id, rec, from, p)
 end
 
 local function titleOf(pq, rec) return pq.title or (rec and rec.title) or "" end
+
+-- A placed event's goal (talksLeft), read by its quest-log line: a use of the
+-- item it is done with when the Codex names one (#4377: the Vial of Earth Song
+-- Water on Woodwyrd, as Lookup.QuestStep's placed events, #4270), else a
+-- kill-like line at its place.
+local function eventGoal(at, quest, title)
+	local use = at.useItem
+	local C = ns.Codex
+	local itemName = use and ((C.Name and C.Name("item", use)) or (L["Item"] .. " " .. use)) or nil
+	return { t = use and "use" or "kill", item = use, itemName = itemName, logLine = true, target = at.name, quest = quest, title = title,
+		count = 1, map = at.map, x = at.x, y = at.y, f = at.f == "e" and "e" or nil }
+end
 
 -- An errand's item sources (#2173): a vendor, or an NPC that drops it or an
 -- object it lies in, spawned outside any instance, that gives it at least
@@ -690,12 +706,14 @@ function Dungeons.HandinFollowUps(plan)
 						if talks then
 							errand = {}
 							for _, t in ipairs(talks) do
-								local g = { quest = f.id, oi = t.oi, title = f.title, map = t.map, x = t.x, y = t.y, f = t.f == "e" and "e" or nil }
+								local g
 								if t.event then
-									g.t, g.logLine, g.target, g.count = "kill", true, t.name, 1
+									g = eventGoal(t, f.id, f.title)
 								else
-									g.t, g.npc, g.npcName = "talk", t.id, t.name
+									g = { t = "talk", npc = t.id, npcName = t.name, quest = f.id, title = f.title, map = t.map, x = t.x, y = t.y,
+										f = t.f == "e" and "e" or nil }
 								end
+								g.oi = t.oi
 								errand[#errand + 1] = g
 							end
 						end
@@ -829,10 +847,14 @@ local function stopsOf(plan, follow)
 			-- (whenever the route likes: the items need nothing taken), then
 			-- its hand-in, after the turn-ins it waits on.
 			local need = deps
+			-- Its errand carries the quest's Codex `how` as the step's note, as a
+			-- carried quest's does: what the items are for (#5408: Bloodpetal
+			-- Sprouts, picked from plants for a quest that never shows in the log).
+			local how = type(f.rec.how) == "string" and f.rec.how ~= "" and f.rec.how or nil
 			if f.errand then
 				local k = "r" .. f.rec.id
 				local r = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = f.errand[1],
-					outP = f.errand[#f.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = f })
+					outP = f.errand[#f.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = f, note = how })
 				need = { byKey[r.key] }
 				for _, i in ipairs(deps) do need[#need + 1] = i end
 			end
@@ -862,8 +884,9 @@ local function stopsOf(plan, follow)
 			if f.errand then
 				local first, last = f.errand[1], f.errand[#f.errand]
 				local k = "r" .. f.rec.id .. "<" .. s.key
+				local how = type(f.rec.how) == "string" and f.rec.how ~= "" and f.rec.how or nil
 				before = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = first, outP = last,
-					deps = { byKey[s.key] }, talks = {}, turnins = {}, accepts = {}, errand = f })
+					deps = { byKey[s.key] }, talks = {}, turnins = {}, accepts = {}, errand = f, note = how })
 			end
 			-- A follow-up handed in on the way: after it, at its ender.
 			if f.ender then
@@ -1043,8 +1066,7 @@ local function handinSteps(keys)
 		for _, t in ipairs(s.talks) do
 			local goal
 			if t.at.event then
-				goal = { t = "kill", logLine = true, target = t.at.name, quest = t.quest.id, title = titleOf(t.quest, t.rec), count = 1,
-					map = t.at.map, x = t.at.x, y = t.at.y, f = t.at.f == "e" and "e" or nil }
+				goal = eventGoal(t.at, t.quest.id, titleOf(t.quest, t.rec))
 			else
 				goal = questGoal("talk", t.quest.id, titleOf(t.quest, t.rec), t.at)
 			end
