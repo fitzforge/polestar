@@ -947,6 +947,16 @@ local function itemSources(id, p, from, direct)
 	return list, item
 end
 
+-- Codex side and service roles are the same approximation used for spawn
+-- level gates; an unknown player side must not label a faction NPC hostile.
+function Lookup.HostileNpc(entity, p)
+	if entity.faction then return p.code ~= nil and not sideOK(entity.faction, p) end
+	for _, role in ipairs(entity.roles or {}) do
+		if role ~= "rare" then return false end
+	end
+	return true
+end
+
 local function spawnRows(entity, kind, p, from, levelGate, direct)
 	local list = {}
 	for _, s in ipairs(entity.spawns or {}) do
@@ -959,15 +969,7 @@ local function spawnRows(entity, kind, p, from, levelGate, direct)
 		-- character's side (innkeeper, vendor, trainer, quest giver) is open at any level,
 		-- and so is a factionless one with a service role (the goblin towns' bankers and
 		-- trainers have no faction in Forever's data).
-		local friendly
-		if entity.faction then
-			friendly = sideOK(entity.faction, p)
-		else
-			for _, role in ipairs(entity.roles or {}) do
-				if role ~= "rare" then friendly = true break end
-			end
-		end
-		if levelGate and not friendly and entity.level and entity.level - p.level > MOB_LEVEL_GAP then
+		if levelGate and Lookup.HostileNpc(entity, p) and entity.level and entity.level - p.level > MOB_LEVEL_GAP then
 			block(r, "level", L["Level"] .. " " .. entity.level)
 		end
 		if entity.faction and not sideOK(entity.faction, p) then r.hostile = true end
