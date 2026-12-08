@@ -1686,7 +1686,7 @@ fn the_nearby_menu_opens_the_vendor_page_a_pick_goes_to_the_nearest_seller_of_it
 	assert_eq!(out["page"], json!(["Back", "Nearest", "Food & drink", "Arrows"]));
 	assert_eq!(out["go"], json!(["NearbyGo", "arrows"]));
 	assert_eq!(out["nearest"], json!(["NearbyGo", "vendor"]));
-	assert_eq!(out["back"], "Vendor  \u{203a}");
+	assert_eq!(out["back"], "Go to\u{2026}");
 }
 
 #[test]
@@ -1719,7 +1719,7 @@ fn the_nearby_menu_opens_a_page_of_weapons_known_ones_and_those_not_yet_at_this_
 	assert_eq!(out["page"], json!([["Back", false], ["Swords", false], ["Daggers (known)", true], ["Polearms (from level 20)", true]]));
 	assert_eq!(out["stillOpen"], true, "a weapon already known does nothing");
 	assert_eq!(out["go"], json!(["NearbyGo", "weapon", 43]));
-	assert_eq!(out["back"], "Vendor  \u{203a}", "Back shows the services again");
+	assert_eq!(out["back"], "Go to\u{2026}", "Back shows the services again");
 }
 
 #[test]
@@ -1959,7 +1959,7 @@ fn the_header_carries_nearby_services_between_skip_and_the_bug_its_menu_points_t
 	.remove(0);
 	assert_eq!(out["noGuide"], json!({ "shown": true, "rel": true }), "without a guide it sits by Lookup");
 	assert_eq!(out["order"], json!({ "skip": true, "nearby": true, "report": true }), "Skip, Nearby, the bug, Lookup, the menu");
-	assert_eq!(out["items"], json!(["Vendor  \u{203a}", "Innkeeper", "Mining trainer", "Weapon master  \u{203a}", "Bank"]));
+	assert_eq!(out["items"], json!(["Go to\u{2026}", "Vendor  \u{203a}", "Innkeeper", "Mining trainer", "Weapon master  \u{203a}", "Bank"]));
 	assert_eq!(out["mining"], json!(["NearbyGo", "trainer", 186]));
 	assert_eq!(out["inn"], json!(["NearbyGo", "innkeeper"]));
 	assert_eq!(out["enabledInCombat"], 0, "in combat every entry is off");
@@ -1990,7 +1990,7 @@ fn the_header_menu_picker_new_tab_compact_transparent_lock_destructive_items_ask
 	.remove(0);
 	assert_eq!(
 		out["items"],
-		json!(["Choose guide", "Open in new tab", "All steps", "None to hand in", "Quest log is clean", "Quick settings", "Settings", "Reset window size", "Reset guide progress"]),
+		json!(["Choose guide", "Open in new tab", "Go to\u{2026}", "All steps", "None to hand in", "Quest log is clean", "Quick settings", "Settings", "Reset window size", "Reset guide progress"]),
 		"Skip, the bug and Lookup are in the header, so not in the menu; All steps, its header button not showing here, is; the quest log rows are always there, off when they have nothing to do; #3095's Reset window size in the settings group"
 	);
 	assert_eq!(out["bar"], json!(["Compact mode", "Transparent", "Lock window", "Pause"]), "the window's toggles are the bar on top");
@@ -2026,7 +2026,7 @@ fn the_menu_offers_the_quest_log_cleanup_with_its_count_and_shows_it_off_when_th
 		Polestar.RoutePlan.Unneeded = function() return nil end
 		emit({ two = two, before = before, opened = opened, none = none, unsettled = items() })"#)
 	.remove(0);
-	assert_eq!(out["two"][4], "Clean up quest log (2)", "the quest log's group, after the guide's (All steps among them, its header button not showing here) and the hand-in row");
+	assert_eq!(out["two"][5], "Clean up quest log (2)", "the quest log's group, after the guide's (All steps among them, its header button not showing here) and the hand-in row");
 	assert_eq!(out["before"], false);
 	assert_eq!(out["opened"], true, "the entry opens the cleanup window");
 	for key in ["none", "unsettled"] {

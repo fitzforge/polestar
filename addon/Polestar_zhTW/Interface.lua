@@ -3015,7 +3015,6 @@ L["Skipped"] = "已跳過"
 L["Finished, %d skipped"] = "已完成，跳過 %d 個"
 L["All %d done"] = "全部 %d 個已完成"
 L["Click to open its page."] = "點擊開啟其頁面。"
-L["Then any of: %s"] = "然後任一：%s"
 L["Not seen on Forever yet"] = "尚未在 Forever 中見到"
 
 -- UI/Dungeons.lua
@@ -7254,3 +7253,4 @@ L["Change it later with %s"] = "之後可用 %s 變更"
 -- L["You're in Free mode: your own quests, planned for you."] = "你正處於自由模式：為你規劃的你自己的任務。"
 -- L["The language Polestar shows."] = "Polestar 顯示的語言。"
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "職業任務鏈的卡片或提醒首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
+-- L["Then any of: %s"] = "然後任一：%s"

@@ -2934,7 +2934,6 @@ L["Skipped"] = "Pulada"
 L["Finished, %d skipped"] = "Concluída, puladas: %d"
 L["All %d done"] = "Todas as %d feitas"
 L["Click to open its page."] = "Clique para abrir a página dela."
-L["Then any of: %s"] = "Depois, qualquer uma de: %s"
 L["Not seen on Forever yet"] = "Ainda não visto no Forever"
 
 -- UI/Dungeons.lua
@@ -7186,3 +7185,4 @@ L["Change it later with %s"] = "Mude depois com %s"
 -- L["You're in Free mode: your own quests, planned for you."] = "Você está no modo livre: suas próprias missões, planejadas para você."
 -- L["The language Polestar shows."] = "O idioma que o Polestar mostra."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Um toque curto na primeira vez que aparece o cartão ou o aviso de uma série de missões de classe. Desligado enquanto os efeitos sonoros do jogo estiverem desligados."
+-- L["Then any of: %s"] = "Depois, qualquer uma de: %s"

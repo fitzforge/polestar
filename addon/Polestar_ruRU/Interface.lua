@@ -2999,7 +2999,6 @@ L["Skipped"] = "Пропущено"
 L["Finished, %d skipped"] = "Завершено, пропущено: %d"
 L["All %d done"] = "Выполнены все %d"
 L["Click to open its page."] = "Щелкните, чтобы открыть страницу."
-L["Then any of: %s"] = "Затем любое из: %s"
 L["Not seen on Forever yet"] = "Ещё не замечено в Forever"
 
 -- UI/Dungeons.lua
@@ -7244,3 +7243,4 @@ L["Change it later with %s"] = "Изменить позже можно кома�
 -- L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."
 -- L["The language Polestar shows."] = "Язык, который показывает Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при первом показе карточки или напоминания цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
+-- L["Then any of: %s"] = "Затем любое из: %s"

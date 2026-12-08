@@ -3015,7 +3015,6 @@ L["Skipped"] = "건너뜀"
 L["Finished, %d skipped"] = "완료, %d개 건너뜀"
 L["All %d done"] = "%d개 모두 완료"
 L["Click to open its page."] = "클릭하여 페이지를 엽니다."
-L["Then any of: %s"] = "그다음 다음 중 하나: %s"
 L["Not seen on Forever yet"] = "Forever에서 아직 확인되지 않음"
 
 -- UI/Dungeons.lua
@@ -7254,3 +7253,4 @@ L["Change it later with %s"] = "나중에 %s(으)로 바꿀 수 있습니다"
 -- L["You're in Free mode: your own quests, planned for you."] = "자유 모드입니다: 내 퀘스트를 나에게 맞게 계획합니다."
 -- L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "직업 연계 퀘스트 카드나 사전 알림이 처음 표시될 때 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
+-- L["Then any of: %s"] = "그다음 다음 중 하나: %s"

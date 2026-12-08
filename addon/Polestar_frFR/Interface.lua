@@ -3027,7 +3027,6 @@ L["Skipped"] = "Passée"
 L["Finished, %d skipped"] = "Terminée, %d passée(s)"
 L["All %d done"] = "Les %d faites"
 L["Click to open its page."] = "Cliquez pour ouvrir sa page."
-L["Then any of: %s"] = "Puis au choix : %s"
 L["Not seen on Forever yet"] = "Pas encore vu dans Forever"
 
 -- UI/Dungeons.lua
@@ -7313,3 +7312,4 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["You're in Free mode: your own quests, planned for you."] = "Vous êtes en mode libre : vos propres quêtes, planifiées pour vous."
 -- L["The language Polestar shows."] = "La langue qu'affiche Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Un court carillon la première fois que la carte ou l'avertissement d'une suite de quêtes de classe s'affiche. Inactif quand les effets sonores du jeu sont coupés."
+-- L["Then any of: %s"] = "Puis au choix : %s"

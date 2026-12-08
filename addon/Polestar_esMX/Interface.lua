@@ -2774,7 +2774,6 @@ L["Skipped"] = "Omitida"
 L["Finished, %d skipped"] = "Terminada, %d omitidas"
 L["All %d done"] = "Las %d hechas"
 L["Click to open its page."] = "Haz clic para abrir su página."
-L["Then any of: %s"] = "Luego cualquiera de: %s"
 L["Not seen on Forever yet"] = "Aún no vista en Forever"
 
 -- UI/Options.lua
@@ -7184,3 +7183,4 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- L["You're in Free mode: your own quests, planned for you."] = "Estás en modo libre: tus propias misiones, planeadas para ti."
 -- L["The language Polestar shows."] = "El idioma que muestra Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Un timbre breve la primera vez que aparece la tarjeta o el aviso de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
+-- L["Then any of: %s"] = "Luego cualquiera de: %s"
