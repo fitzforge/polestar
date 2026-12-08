@@ -564,7 +564,9 @@ function textsDirRefusal(dir, packId) {
 // folders last (our guides' texts and the game's names, `forge guide
 // compile` and `forge data names`, committed; the client loads only its own).
 const RELEASE_ADDONS = ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options'];
-// forge-release addons.rs SKINS, ARCADE, GROUND_TRAIL and GROUP_FINDER.
+// forge-release addons.rs LANGUAGE (the Language setting's early copy, loaded
+// before Polestar), SKINS, ARCADE, GROUND_TRAIL and GROUP_FINDER.
+const LANGUAGE = 'Polestar_Language';
 const SKINS = 'Polestar_Skins';
 const ARCADE = 'Polestar_Arcade';
 const GROUND_TRAIL = 'Polestar_GroundTrail';
@@ -589,7 +591,7 @@ function releaseAddons(addonsDir) {
 	// release_addons).
 	const walking = navParts(path.join(addonsDir, 'Polestar_Nav'));
 	const guides = ['Alliance', 'Horde'].map((r) => partAddon(OWN_FOLDER, r));
-	const parts = [SKINS, ARCADE, GROUND_TRAIL, GROUP_FINDER, ...walking, ...guides].filter((n) => fs.existsSync(path.join(addonsDir, n, `${n}.toc`)));
+	const parts = [LANGUAGE, SKINS, ARCADE, GROUND_TRAIL, GROUP_FINDER, ...walking, ...guides].filter((n) => fs.existsSync(path.join(addonsDir, n, `${n}.toc`)));
 	return { names: [...RELEASE_ADDONS, ...parts, ...RELEASE_DATA_ADDONS.filter((n) => !skipped.includes(n))], skipped };
 }
 
