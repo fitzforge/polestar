@@ -29,6 +29,9 @@ Polestar.RegisterGuide({ id = "test/b", title = "B", ${HEAD}, next = "test/c", s
 Polestar.RegisterGuide({ id = "test/c", title = "C", ${HEAD}, next = "test/a", steps = {
 	{ goals = { { t = "collect", item = 900, itemName = "Thing 900", map = 1429, x = 30, y = 50 } } },
 } })
+Polestar.RegisterGuide({ id = "test/d", title = "D", ${HEAD}, steps = {
+	{ goals = { { t = "collect", item = 910, itemName = "Thing 910", quest = 7001, map = 1429, x = 30, y = 50 } } },
+} })
 `;
 
 function run(script) {
@@ -71,4 +74,19 @@ test('steps and goals for another class are left out', () => {
 test('a second call answers the same from the cached index', () => {
 	const [out] = run('emit({ a = ids(E.ItemGuides(901)), b = ids(E.ItemGuides(901)) })');
 	assert.deepEqual(out.a, out.b);
+});
+
+test('a guide off the route is listed, until its quest for the item is handed in', () => {
+	const [out] = run(`
+		local before = ids(E.ItemGuides(910))
+		stub.world.completed[7001] = true
+		emit({ before = before, after = ids(E.ItemGuides(910)) })`);
+	assert.deepEqual(out.before, ['test/d:nil']);
+	assert.equal(out.after, false);
+});
+
+test('only the guides next on the route are marked near', () => {
+	const [out] = run('emit({ route = E.ItemGuides(901)[1].near == true, off = E.ItemGuides(910)[1].near == true })');
+	assert.equal(out.route, true);
+	assert.equal(out.off, false);
 });

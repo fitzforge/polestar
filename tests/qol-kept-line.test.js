@@ -51,6 +51,17 @@ test('tooltip block: active guide with step, upcoming guides, unknown item, merc
 	assert.notDeepEqual(out[5].header.slice(1), out[1].header.slice(1), 'the warning colour differs from the accent');
 });
 
+test('tooltip block: guides left out are counted, and an unfinished scan says so', () => {
+	const out = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], login: true, script: `
+		stub.qol.engine.itemGuides = { [1] = { { guide = { title = "Solo" } }, more = 3 }, [2] = { more = 0, scanning = true } }
+		for id = 1, 2 do
+			local t = {}
+			for i, l in ipairs(Polestar.QoL.KeptLines(id).lines) do t[i] = l[1] end
+			emit(t)
+		end` }).emitted;
+	assert.deepEqual(out, [['Solo', '+3'], ['Searching all guides...']]);
+});
+
 test('item tooltip wraps a long guide title and step (#5276)', () => {
 	const [line] = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], login: true, script: `
 		local guide = { title = "Western Plaguelands, Burning Steppes, Blasted Lands & Azshara", minLevel = 50, maxLevel = 51,
