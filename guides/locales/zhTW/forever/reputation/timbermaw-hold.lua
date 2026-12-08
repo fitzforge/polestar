@@ -31,7 +31,8 @@ return {
 
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
-	["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "北方的死木熊怪（53-55級）在隧道南邊不遠處紮營。牠們大約有一半機率掉落羽毛：這是刷羽毛的最佳地點。{npc:9462}在崇拜之前每次給15點。",
+	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
+	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -242,6 +243,7 @@ return {
 	-- ["Feathers to Honored"] = "羽毛到尊敬",
 	-- ["Go through {faction:576} to its {zone:1452} exit; {npc:11556} stands just outside. The quests and kills so far usually reach Unfriendly, and then the Timbermaw let you pass. If they still show red, kill more Deadwood by the tunnel first."] = "穿過{faction:576}，到達通往{zone:1452}的出口；{npc:11556}就站在外面。到目前為止的任務和擊殺通常能達到冷淡，木喉熊怪就會讓你通過。如果牠們仍顯示紅色，先在隧道附近多殺些死木熊怪。",
 	-- ["Keep turning in feathers and beads until Exalted."] = "持續繳交羽毛和念珠直到崇拜。",
+	-- ["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "北方的死木熊怪（53-55級）在隧道南邊不遠處紮營。牠們大約有一半機率掉落羽毛：這是刷羽毛的最佳地點。{npc:9462}在崇拜之前每次給15點。",
 	-- ["The northern Deadwood camps by the tunnel are the densest feather spot (35% drop chance there). Hand feathers to {npc:15395} at the tunnel, or to {npc:11554} in the south."] = "隧道旁的北方死木營地是羽毛最密集的地點（那裡掉落率35%）。把羽毛交給隧道口的{npc:15395}，或南邊的{npc:11554}。",
 	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "冷淡到中立是3,000點：這些任務後還需約540次擊殺。三處營地：隧道{zone:1448}入口旁北邊的死木；{area:2246}和{area:2243}周圍的冬泉營地，就在{npc:11556}正南和東南（探路者每隻給6點，巢穴守望者和圖騰師5點，是離上交點最近的）；以及東邊的{area:2244}。挑人最少的一處。所有羽毛和念珠都留著。",
 	-- ["{area:2244} sits on the eastern side of {zone:1452}. Keep every {item:21383} you loot: {npc:11556} takes them."] = "{area:2244}位於{zone:1452}東側。留著你拾取的每一個{item:21383}：{npc:11556}會收。",

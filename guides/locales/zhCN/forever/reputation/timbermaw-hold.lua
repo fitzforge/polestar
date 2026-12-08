@@ -31,7 +31,8 @@ return {
 
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
-	["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "北部的死木熊怪（53—55级）就在隧道南边不远处扎营。羽毛掉率约为一半：这是刷羽毛最好的地点。击杀 {npc:9462} 奖励15点，直到崇拜。",
+	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
+	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -243,6 +244,7 @@ return {
 	-- ["Keep turning in feathers and beads until Exalted."] = "继续上交羽毛和珠串，直到崇拜。",
 	-- ["The Deadwood furbolgs (level 48-50) hold the village at the south end of {zone:1448}. Keep every {item:21377}: they are worth 10 reputation each later and never stop counting. {npc:9464} (15 reputation) and the rare {npc:14342} (25) live here and count until Exalted. In Classic, quests 6 or more levels below you pay less and grey mobs give about a fifth: at level 60 {quest:8460} paid 30 instead of 150 and these furbolgs about 1 a kill. Do it while leveling if you can."] = "死木熊怪（48-50级）占据了{zone:1448}最南端的村庄。保留所有{item:21377}：以后每个可换10声望，而且永远有效。{npc:9464}（15声望）和稀有{npc:14342}（25）住在这里，击杀声望一直持续到崇拜。经典旧世中，比你低至少6级的任务奖励会减少，灰名怪也只给约五分之一：60级时，{quest:8460}只给30而非150，这些熊怪每只约1点。尽可能在练级时完成。",
 	-- ["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}: bring one low, then use the {item:221199} on it. Three times."] = "苔蹄快步者（52-53级）和雷首天鸣者（50-52级）就在{area:1225}东边吃草。先把其中一只打到低血量，再对它使用{item:221199}。共做三次。",
+	-- ["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "北部的死木熊怪（53—55级）就在隧道南边不远处扎营。羽毛掉率约为一半：这是刷羽毛最好的地点。击杀 {npc:9462} 奖励15点，直到崇拜。",
 	-- ["The northern Deadwood (level 53-55) hold the camps just south of the tunnel. Keep their feathers too."] = "北部的死木熊怪（53-55级）占据着隧道南边不远处的营地。它们的羽毛也要保留。",
 	-- ["The northern Deadwood camps by the tunnel are the densest feather spot (35% drop chance there). Hand feathers to {npc:15395} at the tunnel, or to {npc:11554} in the south."] = "隧道旁的北部死木营地是羽毛最密集的地方（那里掉率35%）。把羽毛交给隧道口的{npc:15395}，或南边的{npc:11554}。",
 	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "冷淡到中立需要3,000：完成这些任务后还需击杀约540只。有三处营地：北部死木熊怪营地，靠近隧道的{zone:1448}一端；{area:2246}和{area:2243}周围的冬泉营地，就在{npc:11556}南方及东南方不远处（探路者每只6点，巢穴守卫和图腾师每只5点，离交还点最近）；以及东部的{area:2244}。选人最少的。保留所有羽毛和珠串。",

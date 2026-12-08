@@ -776,6 +776,14 @@ local function questStep(q, from, isTarget, opts)
 	-- Skyborne Blade is in the bags, and takes it at once).
 	local handIn = q.direct and giver and giver.npc and true or false
 	if not handIn then goals[1] = accept end
+	-- What the quest needs in the bags that it does not give (the Codex's `bring`, from our public mechanics:
+	-- Fire Plume Forged's 2 Thorium Bars, #5218): a goal each before its work, counted in the bags, so the
+	-- arrow does not lead to the lava lake without them.
+	for _, b in ipairs(type(q.bring) == "table" and q.bring or {}) do
+		if type(b.item) == "number" then
+			goals[#goals + 1] = { t = "collect", item = b.item, itemName = itemName(b.item), count = b.count or 1, title = q.title, bringFor = q.id }
+		end
+	end
 	local here = giver and giver.spawn or from
 	local event, eventAt = nil, nil
 	-- Objectives with no target the data names (events) share one `complete`

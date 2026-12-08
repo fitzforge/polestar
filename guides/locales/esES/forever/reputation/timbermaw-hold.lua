@@ -31,7 +31,8 @@ return {
 
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
-	["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "El campamento de los Muertobosque del norte (nivel 53-55) está justo al sur del túnel. Sueltan plumas aproximadamente la mitad de las veces: el mejor sitio para plumas. {npc:9462} da 15 hasta Exaltado.",
+	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
+	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -242,6 +243,7 @@ return {
 	-- ["Feathers to Honored"] = "Plumas hasta Honorable",
 	-- ["Go through {faction:576} to its {zone:1452} exit; {npc:11556} stands just outside. The quests and kills so far usually reach Unfriendly, and then the Timbermaw let you pass. If they still show red, kill more Deadwood by the tunnel first."] = "Atraviesa {faction:576} hasta su salida a {zone:1452}; {npc:11556} está justo fuera. Las misiones y muertes hasta ahora suelen bastar para llegar a Adverso, y entonces los Fauces de Madera te dejan pasar. Si siguen en rojo, mata antes más Muertobosque junto al túnel.",
 	-- ["Keep turning in feathers and beads until Exalted."] = "Sigue entregando plumas y cuentas hasta Exaltado.",
+	-- ["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "El campamento de los Muertobosque del norte (nivel 53-55) está justo al sur del túnel. Sueltan plumas aproximadamente la mitad de las veces: el mejor sitio para plumas. {npc:9462} da 15 hasta Exaltado.",
 	-- ["The northern Deadwood camps by the tunnel are the densest feather spot (35% drop chance there). Hand feathers to {npc:15395} at the tunnel, or to {npc:11554} in the south."] = "Los campamentos Muertobosque del norte, junto al túnel, son el mejor sitio para las plumas (allí caen un 35% de las veces). Entrega las plumas a {npc:15395} en el túnel, o a {npc:11554} en el sur.",
 	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "De Adverso a Neutral son 3.000: unas 540 muertes más después de estas misiones. Tres campamentos: los Muertobosque del norte junto a la boca del túnel del lado de {zone:1448}; los campamentos Nevada alrededor de {area:2246} y {area:2243}, justo al sur y sureste de {npc:11556} (los exploradores dan 6 por muerte, los vigías del cubil y los totémicos 5, la caminata más corta hasta una entrega); y {area:2244} en el este. Elige el menos concurrido. Guarda todas las plumas y cuentas.",
 	-- ["{area:2244} sits on the eastern side of {zone:1452}. Keep every {item:21383} you loot: {npc:11556} takes them."] = "{area:2244} está en el lado este de {zone:1452}. Guarda todas las {item:21383} que consigas: {npc:11556} las acepta.",

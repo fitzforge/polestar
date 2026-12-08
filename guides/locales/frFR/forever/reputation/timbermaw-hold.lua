@@ -31,7 +31,8 @@ return {
 
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
-	["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "Les Mort-bois du nord (niveau 53-55) campent juste au sud du tunnel. Ils laissent des plumes environ une fois sur deux : le meilleur endroit pour les plumes. {npc:9462} donne 15 jusqu'à Exalté.",
+	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
+	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -242,6 +243,7 @@ return {
 	-- ["Feathers to Honored"] = "Plumes jusqu'à Honoré",
 	-- ["Go through {faction:576} to its {zone:1452} exit; {npc:11556} stands just outside. The quests and kills so far usually reach Unfriendly, and then the Timbermaw let you pass. If they still show red, kill more Deadwood by the tunnel first."] = "Traversez le territoire de {faction:576} jusqu'à la sortie de {zone:1452} ; {npc:11556} se tient juste dehors. Les quêtes et victimes jusqu'ici suffisent en général pour Inamical, et les Grumegueules vous laissent alors passer. S'ils apparaissent encore en rouge, tuez d'abord d'autres Mort-bois près du tunnel.",
 	-- ["Keep turning in feathers and beads until Exalted."] = "Continuez à rendre plumes et perles jusqu'à Exalté.",
+	-- ["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "Les Mort-bois du nord (niveau 53-55) campent juste au sud du tunnel. Ils laissent des plumes environ une fois sur deux : le meilleur endroit pour les plumes. {npc:9462} donne 15 jusqu'à Exalté.",
 	-- ["The northern Deadwood (level 53-55) hold the camps just south of the tunnel. Keep their feathers too."] = "Les Mort-bois du nord (niveau 53-55) tiennent les camps juste au sud du tunnel. Gardez aussi leurs plumes.",
 	-- ["The northern Deadwood camps by the tunnel are the densest feather spot (35% drop chance there). Hand feathers to {npc:15395} at the tunnel, or to {npc:11554} in the south."] = "Les camps Mort-bois du nord près du tunnel sont le meilleur endroit pour les plumes (35 % de chances de butin). Donnez les plumes à {npc:15395} au tunnel, ou à {npc:11554} au sud.",
 	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "D'Inamical à Neutre, il faut 3 000 : environ 540 victimes de plus après ces quêtes. Trois camps : les Mort-bois du nord près de l'entrée côté {zone:1448} du tunnel ; les camps Tombe-hiver autour des {area:2246} et du {area:2243}, juste au sud et au sud-est de {npc:11556} (les Guides donnent 6 par victime, les Protecteurs et Totémiques 5, le plus court trajet vers une remise) ; et le {area:2244} à l'est. Choisissez le moins fréquenté. Gardez toutes les plumes et perles.",
