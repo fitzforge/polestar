@@ -59,6 +59,13 @@ test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit
 	assert.match(step.fact, /inside Dire Maul once/);
 });
 
+test("Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)", () => {
+	const [step] = require('../data/mechanics-public.json').quests[4903].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 9077]);
+	assert.match(step.fact, /Warlord Goretooth's Command/);
+	assert.match(step.fact, /from your bags/);
+});
+
 test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)', () => {
 	assert.equal(corrections.quests[78270].set.direct, true);
 	const [step] = require('../data/mechanics-public.json').quests[78270].steps;
@@ -68,6 +75,19 @@ test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of X
 
 test('Burbik Gearspanner sells no Fishing Pole: off its vendor list (#3037)', () => {
 	assert.deepEqual(corrections.items[6256].removeVendors, [5163]);
+});
+
+test('Service NPCs only QuestieDB has, whom no recorded player met where they would stand, have no place and no role (#5418 sweep)', () => {
+	// Rune Broker (five capitals), Grizzby (Ratchet), Marcy Baker's QuestieDB twin (Forever's is 256390, kept), the
+	// capital guards sold as vendors. (The Nightmare Incursion quartermasters have their own correction, #4750.)
+	for (const id of [233428, 211653, 214101, 230565, 230566]) {
+		assert.deepEqual(corrections.npcs[id].set, { roles: [], spawns: {} }, `npc ${id}`);
+	}
+	assert.equal(corrections.npcs[256390], undefined, 'Forever\'s Marcy Baker is left alone');
+});
+
+test('The Shadowtooth Emissary, not in Forever, has no place and sells nothing (#5418)', () => {
+	assert.deepEqual(corrections.npcs[222408].set, { roles: [], spawns: {} });
 });
 
 test('Child of Nature starts only with Alfina Nightgaze, and each A Thief\'s Reward only with its own side\'s festival NPC (#4225 sweep)', () => {
@@ -1301,4 +1321,48 @@ test('Right Place, Wrong Time (95285) is a talk with Sergeant Ulka before the ha
 	const objs = corrections.quests[95285].set.objectives;
 	assert.equal(objs.length, 1, 'one objective');
 	assert.deepEqual([objs[0].type, objs[0].id, objs[0].count], ['talk', 260383, 1]);
+});
+
+// #5280, #5369: on Forever the third piece of Three Kings of Flame is the Ash of Asharell from Executor Asharell
+// (Burning Steppes), not the Cinder of Cynders from the Duke in Silithus. Every class's Dungeon Set 2 guide goes there.
+test('Three Kings of Flame asks for the Ash of Asharell from Executor Asharell, and every Dungeon Set 2 guide goes to him (#5280, #5369)', () => {
+	const third = corrections.quests[8961].set.objectives[2];
+	assert.deepEqual([third.type, third.id, third.count], ['item', 279415, 1]);
+	assert.deepEqual(corrections.npcs[270451].set.spawns[1428].pts, [[72.6, 68.8]]);
+	const dir = path.join(__dirname, '..', 'guides', 'forever', 'class');
+	const guides = fs.readdirSync(dir).map((c) => path.join(dir, c, 'dungeon-set-2.guide')).filter((f) => fs.existsSync(f));
+	assert.equal(guides.length, 9);
+	for (const f of guides) {
+		const text = fs.readFileSync(f, 'utf8');
+		assert.match(text, /^ {2}kill 270451 @72\.6,68\.8 live group 5/m, f);
+		assert.match(text, /^ {2}collect 279415 quest 8961\.3 /m, f);
+		assert.doesNotMatch(text, /\b(15206|21989)\b/, f);
+	}
+});
+
+// #5209 (Shizo): Ewe Wandered Off's line ticks when a sheep is brought back to Mirt (74 ticks by 18 people in players'
+// recordings, all beside him, no sheep ever killed), so it is an event at Mirt, not a kill of the sheep.
+test('Ewe Wandered Off is six sheep brought back to Mirt, not six kills (#5209)', () => {
+	const [line] = corrections.quests[96674].set.objectives;
+	assert.deepEqual([line.type, line.id, line.count, line.map, line.x, line.y], ['event', null, 6, 2482, 15.8, 52.7]);
+	const [step] = require('../data/mechanics-public.json').quests[96674].steps;
+	assert.match(step.fact, /not killed/);
+	assert.match(step.fact, /back to him/);
+});
+
+// #5239 (virreviking): Find the Gems ends at Talvash's Scrying Bowl, which the phial calls up wherever the player is
+// (players' recordings: hand-ins at eight places by eight people, Ironforge, the Badlands and Un'Goro Crater).
+test('Find the Gems: use Talvash\'s Phial of Scrying anywhere and hand it in at the bowl (#5239)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[2201].steps;
+	assert.deepEqual([step.action, step.item], ['use-item', 7667]);
+	assert.match(step.fact, /wherever you are/);
+});
+
+// #5408 (imp): the hand-in guide's "Collect Bloodpetal Sprout" step said nothing about what the sprouts are for. Its
+// note (the Codex's how) now says: Muigin's follow-up to Haze of Evil, handed in at one talk, never in the log.
+test('Bloodpetal Sprouts says what the sprouts are for and that Muigin takes them in one talk (#5408)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[4144].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'object', 164958, 11315, 3]);
+	assert.match(step.fact, /follow-up to Haze of Evil/);
+	assert.match(step.fact, /never shows in your log/);
 });

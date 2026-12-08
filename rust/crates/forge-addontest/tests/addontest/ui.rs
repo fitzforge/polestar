@@ -1123,7 +1123,7 @@ fn empty_states_no_guides_no_guide_open_with_suggestion_guide_complete() {
 		GF.parts.empty.Primary:Click()
 		uistub.complete()
 		local s = state()
-		GF.PlayNext.card().Start:Click()
+		GF.PlayNext.card().Primary:Click()
 		s.calls = uistub.calls
 		emit(s)"#);
 	let (no_guides, no_guide, complete) = (&out[0], &out[1], &out[2]);
@@ -1162,7 +1162,7 @@ fn arriving_in_the_next_guide_s_zone_turns_the_complete_page_into_that_guide_s_s
 		local function state()
 			local e, pn = GF.parts.empty, GF.PlayNext.card()
 			return { title = e.Title:GetText(), text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")),
-				glyph = e.Glyph:GetTexture():match("([%w-]+)$"), playNext = pn:IsShown() and pn.Start:IsShown() and pn.Title:GetText() or false,
+				glyph = e.Glyph:GetTexture():match("([%w-]+)$"), playNext = pn:IsShown() and pn.Primary:IsShown() and pn.Title:GetText() or false,
 				renders = renders }
 		end
 		local function go(z) zone = z; stub.fire("ZONE_CHANGED_NEW_AREA"); return state() end
@@ -1170,7 +1170,7 @@ fn arriving_in_the_next_guide_s_zone_turns_the_complete_page_into_that_guide_s_s
 		uistub.complete()
 		renders = 0
 		local r = { done = state(), elsewhere = go(1426), arrived = go(1436), within = go(1436) }
-		GF.PlayNext.card().Start:Click()
+		GF.PlayNext.card().Primary:Click()
 		r.start = lastCall("StartNext") or false
 		r.left = go(1429)
 		emit(r)"#)
@@ -3740,7 +3740,7 @@ fn guide_complete_up_next_names_where_the_hand_off_goes_now_and_asks_for_a_guide
 	let out = run(r#"
 		local function state()
 			local e, pn = GF.parts.empty, GF.PlayNext
-			return { text = e.Text:GetText(), primary = e.Primary:IsShown() and e.Primary.Label:GetText() or false,
+			return { text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), primary = e.Primary:IsShown() and e.Primary.Label:GetText() or false,
 				playNext = pn.card():IsShown() and pn.card().Title:GetText() or false, other = pn.other():IsShown() }
 		end
 		GF.parts.empty.Primary:Click()
@@ -3753,7 +3753,7 @@ fn guide_complete_up_next_names_where_the_hand_off_goes_now_and_asks_for_a_guide
 	let (next, none) = (&out[0], &out[1]);
 	assert!(is_match(text(&next["playNext"]), r"^Darkshore"), "Play next names where the hand-off goes: {next}");
 	assert_eq!(next["primary"], false);
-	assert_eq!(*none, json!({ "text": "Nice work. Pick your next guide to keep going.", "primary": false, "playNext": false, "other": true }));
+	assert_eq!(*none, json!({ "text": "Elwynn Forest (1–13) is done.\nNice work. Pick your next guide to keep going.", "primary": false, "playNext": false, "other": true }));
 }
 
 #[test]

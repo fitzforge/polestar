@@ -555,6 +555,19 @@ emit({ area = area ~= nil, sub = railSub, rail = railAlt, compactAlt = row.Alt:I
 	assert.ok(!/spots/.test(String(out.compactSub)), `compact sub: ${out.compactSub}`);
 });
 
+// The spots line goes under Atlas; a drop chance after it on the same line (UI.GoalSubline) stays.
+test('an area goal under Atlas keeps its drop chance when its spots line goes', () => {
+	const out = hooks(`
+local row = parts.rows[1]
+local goal = { index = 1, t = "collect", text = "Goretusk Snout", subject = "Goretusk Snout", spots = 39, spread = true, status = "active", quest = 22 }
+local area = Polestar.UI.AreaLine(goal)
+row.Sub:SetText(area .. "  ·  drops 37–40%")
+row.Sub:Show()
+h.guideRow(row, goal, { current = true })
+emit({ sub = row.Sub:IsShown() and row.Sub:GetText() or false })`);
+	assert.equal(out.sub, 'Drops 37–40%');
+});
+
 test("While you're here keeps its line: no step line or × of its own, the count by the distance", () => {
 	const out = hooks(`
 local GF = Polestar.UI.GuideFrame

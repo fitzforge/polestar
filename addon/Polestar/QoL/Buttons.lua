@@ -10,6 +10,7 @@
 --     item of a quest in the current step; else a usable quest item in the
 --     bags that one of the step's open quests handed over when taken
 --     (Polestar.QuestDB; none without it), never one left from another quest.
+--     These fallbacks stop once the quest is ready to turn in.
 --     Never during a flight. Else, on an Enchanting guide's disenchanting
 --     step while its way is Disenchant greens you have, the first green item
 --     in the bags (QoL/DisenchantBag.lua, DisenchantBag.Offer): a macro,
@@ -1327,13 +1328,12 @@ local function logItem(questID)
 	return Client.ItemIDFromLink((GetQuestLogSpecialItemInfo(index)))
 end
 
--- Whether the button may offer item id for quest questID when no `use` goal
--- names it: an item in the bags with a use (the client's item spell), and
--- not one the quest asks to bring back. The Field Testing Kit Tanaris Field
--- Sampling hands over at the accept is such a one: the Untested Samples are
--- tested against it and it goes back with them, it is never used itself.
+-- Infer a usable item from the bags only while its quest has work left.
+-- Items the quest asks to bring back are excluded, like the Field Testing Kit
+-- that Tanaris Field Sampling hands over for testing the Untested Samples.
 local function offerable(questID, id)
 	if not (id and Client.ItemCount(id) > 0 and Client.ItemSpell(id)) then return false end
+	if ns.Compat.IsQuestReadyForTurnIn(questID) then return false end
 	local QDB = ns.QuestDB
 	if questID and QDB and QDB.IsLoaded and QDB.IsLoaded() and QDB.Asks and QDB.Asks(questID, id) then return false end
 	return true
@@ -1704,6 +1704,20 @@ local function addGoalNames(gv, rg, qdb)
 	-- them.
 	local npc = gv.npc or rg.npc
 	if npc then addName((N and N.Npc(npc)) or gv.npcName or rg.npcName, npc, rankedSource(rg, npc)) end
+	-- A skinning step's gathering area (Engine.AreaBeasts): the beasts of the area the arrow leads to, which
+	-- stand alone; the goal's sources are the item's (#5297: Heavy Leather's named Dire Maul's elites while
+	-- the step sent the player to Dustwallow Marsh).
+	local E = ns.Engine
+	local beasts = E and E.AreaBeasts and goalStep[goalCount] and E.AreaBeasts(goalStep[goalCount], goalIndex[goalCount])
+	if beasts then
+		local before = #goalNames[goalCount]
+		local Nd = ns.Nodes
+		for i = 1, #beasts do
+			local id = beasts[i]
+			addName((N and N.Npc(id)) or (Nd and Nd.KindName and Nd.KindName(-id)), id)
+		end
+		if #goalNames[goalCount] > before then return end
+	end
 	-- Spots holding other mobs than the point (`fromNpcsAt`: Centaur Bounty's
 	-- run through every centaur tribe's camps, #1616): the spot the arrow
 	-- takes names its own mobs, which stand alone; the point's and the item's
@@ -2070,12 +2084,40 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 			named = #goalNames[goalCount] > 0
 		end
 	end
+	-- The arrow on one of the step's own NPC goals (an accept, a hand-in, a
+	-- talk) while the step has mobs too: that NPC's row comes first, before
+	-- the mobs, as a clicked row's NPC does (#5511: Sentinel Tysha Moonblade
+	-- 2 yd away, the rows only the Ameth'Aran mobs after her). It does not
+	-- decide whether the step's other NPCs are named.
+	if npcs and not aimed then
+		local wp = E and E.GetWaypoint and E.GetWaypoint()
+		local g = type(wp) == "table" and wp.stepIndex == stepIndex and wp.goalIndex
+		local gv = g and g <= own and goals[g]
+		if gv and QoL.Open(gv) and NPC_VERBS[gv.t] then
+			local rg = raws and raws[g] or gv
+			newGoal(gv.t, stepIndex, g)
+			local N, id = ns.Names, gv.npc or rg.npc
+			addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+		end
+	end
 	-- The step's own mobs. Only they (and the aimed row's) decide whether
 	-- its NPCs are named: an Along the way kill or collect does not (#4884).
+	-- Not the mobs of a quest whose accept in this step is still open: they
+	-- give nothing yet, and the giver the arrow leads to is named instead
+	-- (#5222: at Muigin, the button named the Bloodpetal mobs before Muigin
+	-- and Larion was taken).
+	local toTake
+	for g = 1, own do
+		local gv = goals[g]
+		if gv.t == "accept" and gv.quest and QoL.Open(gv) then
+			toTake = toTake or {}
+			toTake[gv.quest] = true
+		end
+	end
 	for g = 1, own do
 		local gv = goals[g]
 		local rg = raws and raws[g] or gv
-		if QoL.Open(gv) and mobGoal(gv, rg) then
+		if QoL.Open(gv) and mobGoal(gv, rg) and not (toTake and gv.quest and toTake[gv.quest]) then
 			newGoal(gv.t, stepIndex, g)
 			addGoalNames(gv, rg, qdb)
 			named = named or #goalNames[goalCount] > 0

@@ -165,8 +165,7 @@ Messages:
 | `PLAYER_UNSKIPPED_QUEST` | questID | Engine, after `SkipQuest(questID, false)` (a quest's line, the banner's Undo, the step list's Unskip it): the open step list redraws |
 | `WAYPOINT_CHANGED` | waypoint or nil | Engine (and Nav when an override is set/cleared) |
 | `GUIDE_COMPLETED` | guideId | Engine |
-| `GUIDE_END` | guideId, `{ guideId, undone, live, next, choose }` | Engine, after the evaluation, with `behavior.guideEnd = "ask"` (default): the player reached the end of a leveling guide (its last step for the character done, and no step before it still holding required work: skipped, optional and carried work does not), once per guide per character (`CharState().guideEnds`); `undone` the open steps left, `live` the live step (nil when all are done), `next` the guide the hand-off goes to (nil with none or a choice to make), `choose` a route choice the player makes. The guide-end window asks (UI/GuideEnd.lua); see "End of a leveling guide" |
-| `GUIDE_STEPS_LEFT` | guideId, `{ guideId, left, live, next, choose }` | Engine, after the evaluation, with `behavior.guideEnd = "ask"`: a leveling guide's last step done while `left` other steps still hold required work (#3517), once, when that step was seen open this session; `live` the live step, `next` and `choose` as `GUIDE_END`'s. No end and nothing recorded: the guide-end window says how many steps are left with "Back to step N" (UI/GuideEnd.lua), and `GUIDE_END` comes once they are done or skipped |
+| `GUIDE_END` | guideId, `{ guideId, next, choose }` | Engine, after the evaluation, with `behavior.guideEnd = "ask"` (default): the player reached the end of a leveling guide (its last step for the character done, steps still open before it or not: they stay in the step list), once per guide per character (`CharState().guideEnds`); `next` the guide the hand-off goes to (nil with none or a choice to make), `choose` a route choice the player makes. The guide-end window asks (UI/GuideEnd.lua) when the guide is the one in the tab the player is in, else once they switch to it; see "End of a leveling guide" |
 | `GUIDE_CONTINUED` | fromId, toId, carried | Engine, after the evaluation, with `behavior.guideEnd = "continue"`: a finished leveling guide handed off by itself (the guide window's banner says so, chat while it is hidden; `carried`: Engine.CarriedQuests(fromId), said in chat) |
 | `GUIDE_PLACED` | guideId, stepIndex or nil, `{ guideId, ... }` | Engine, active tab, once placement of a guide just opened ends (see "Placement"; not for a guide a login or /reload brings back): where the guide resumes, and the guides passed whole on the way; the guide window goes over the steps before it, titles and count rolling (`GF.PlayCatchUp`, after `PLAYER_ENTERING_WORLD`) |
 | `CATCH_UP` | true \| false | Guide window, while its catch-up goes over the steps (`GF.PlayCatchUp`): the arrow shows an hourglass turning over in its dial's place (`Arrow.SetBusy`; Media/UI `hourglass`, `hourglass-sand`, tools/media/ui.js) |
@@ -227,7 +226,7 @@ bug report
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, guidePassed = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -1558,6 +1557,7 @@ Polestar.Hooks.AddLine(tooltip, left, right?, r, g, b, rr, rg, rb)
 
 Polestar.BagSlots.Painter(owner, fn(button, view, itemID, link))  -- view "client" or "ellesmere"; one painter per owner, in registration order through SafeCall
 Polestar.BagSlots.Widget(owner, id, label, show, make, corner)  -- show(details) -> bool, make(button) -> region; Baganator and BagSmith, registered once each
+Polestar.BagSlots.Paint(button, bag, slot, link)  -- another addon's bag button as it fills it (Polestar.API.PaintBagButton): every painter, view "client"; kept weakly and repainted by Redraw while shown
 Polestar.BagSlots.Redraw(owner)  -- that owner's shown client slots and active corner widgets; EllesmereUI's shown slots with every painter
 
 Polestar.Search.Query(text, opts) -> results, counts, more   -- opts = { kinds, limit = 60, perKind, offset, subtitles = false }
@@ -1747,7 +1747,7 @@ as on a bag item (`W.ItemClick`: Shift links, Ctrl tries it on, Alt guides;
 | `hearth` | `location` | `area` | zone or subzone equals the client's name of `area` (without one, `location`), else manual; latched once it lands in its live step. A step whose only goals are `hearth` is hidden and passed over (`Own.hearthOnly`, see "Steps the character has"). Its view's `hearthText` (`Own.hearthPlan`): with the Hearthstone waiting or missing, the time left and, where `Nav.EstimateTravel(nil, inn, nil, true)` knows the trip, "set off now" (trip ≤ wait + its 15 s cast) or "wait for it"; ready, "travel there" when the trip is within `Nav.HEARTH_SECONDS + Nav.HEARTH_MARGIN` or under `Nav.HEARTH_MIN_TRIP` (the planner's own long-haul rule), the arrow then leading to the inn as while it waits |
 | `die` | `location`, `map`, `x`, `y` | — | back alive (never a ghost) within `Own.DIE_RADIUS` (40 yd) of the Spirit Healer; applies only while `Own.deathskips()`: `behavior.deathskips` on (Options, Automation > Guides, "Use deathskips"; off by default) and not Hardcore (`C_GameRules.IsHardcoreActive`), else its step passes |
 | `getfp` | `location` | `npc`, `npcName`, `node`, `area` | with `node`: that taxi node among the known ones (`flags.taxi`, recorded by Nav/Travel.lua from the flight map); without: taxi map opened at a flight master of that name (persisted in `flags.fp`); else manual |
-| `fly` | `location` | `area`, `node` | as `hearth`, including the in-step latch (`node`: the flight point, named in the client's language where no `area` names the place). On a travel step (`Own.transitKind`: open goals all `fly`/`goto`) its last open `fly` or `goto` goal's view carries `purposeText` (0.3.7, #1588, `Own.travelPurpose`), shown under it: the first of the next `PURPOSE_STEPS` (6) steps with open quest work for the character, "For Sputtervalve's quests" (one NPC or object taking or handing in), "For quests from X and Y" (two; "X, Y and more"), else the quests whose objectives it does ("For “The Tear of the Moons”"); only on the live or viewed step |
+| `fly` | `location` | `area`, `node` | as `hearth`, including the in-step latch (`node`: the flight point, named in the client's language where no `area` names the place). On a travel step (`Own.transitKind`: open goals all `fly`/`goto`) its last open `fly` or `goto` goal's view carries `purposeText` (0.3.7, #1588, `Own.travelPurpose`), shown under it: the first of the next `PURPOSE_STEPS` (6) steps with open quest work for the character, "For Sputtervalve's quests" (one NPC or object taking or handing in), "For quests from X and Y" (two; "X, Y and more"), else the quests whose objectives it does ("For “The Tear of the Moons”"); only on the live or viewed step. A step with a `purpose` of its own (a generated guide's: its line, or false for none, as Free mode's zone hint) is not read off the steps after it |
 | `enter` | `location` | `area`, `map`, `x`, `y` | zone or subzone equals the client's name of `area` (without one, `location`), as `hearth` without the hearthstone: the in-step latch keeps it once its live step had it (`latchable`, so passing it keeps it too); the coordinates only make its waypoint |
 | `train` | — | `npc`, `npcName`, `text` | a spell learned (LEARNED_SPELL_IN_SKILL_LINE) while the trainer's window is open during this step: that NPC (`npc`), one of the candidates for the character's class (`candidates` with `classes`), or, for `train class`, a class trainer of the character's class; the window opening alone is no check-off (Fitz); else manual |
 | `buy` | `item`, `itemName` | `count`, `npc`, `npcName` | item count ≥ `count` (default 1) |
@@ -2679,7 +2679,7 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   `WHILE_HERE_CHANGED` (a line came, its count changed, it went) and
   `WHILE_HERE_MOVED(yards, i)`. The window draws them between the step's goals and
   "Then:" (`GF.FillHere`, in every mode and style), the toast says it with the window hidden
-  (UI/WhileHere.lua), and a line that appears (a new `appeared`, a line
+  (UI/WhileHere.lua; off with `behavior.whileHereToast`), and a line that appears (a new `appeared`, a line
   coming back too, whichever row it takes) plays a soft chime, "star twinkle"
   (`behavior.whileHereSound`, `Media/Sounds/while-here.ogg`, our own
   synthesized file, `tools/sounds/while-here-chime.py`, on the SFX channel, at least 5 s apart so several at once chime once; a line already up never chimes again). Nav/Layers
@@ -2991,7 +2991,9 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   it as a level wait does (`levelWaits`, from the nearest accept in the
   guides leading here: `Own.retake`) and plans the guide again, so the
   carried accept goes in where the route passes its giver
-  (`Own.carryChains`). Auto-accept takes a quest the loaded guide hands in
+  (`Own.carryChains`). A guide made of the quest log (`followsLog`: Free
+  mode, the hand-in guide) asks nothing (#5360): the quest leaves it with its
+  next build, the mark staying for a guide that hands it in. Auto-accept takes a quest the loaded guide hands in
   and does not take itself at its giver (`Own.retakeWants`, in
   `Engine.WantsQuest`), one the player never had too: its goals apply again
   and the route comes back for them. While carried, the quest log's and the
@@ -3015,16 +3017,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   name, `Own.respawnNote`), from the failure until the quest is taken again
   (`Own.escortFailed`). The arrow wraps a target's warning at its own width
   with two more lines for it.
-- **An escort under way** (#5009, `Own.escortAim`): while the live step's
-  current goal is an escort's work (compiled `escort`, not the accept) and
-  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
-  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
-  It leads to where the walk ends: the quest's event objective in the quest
-  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
-  goal's own place, else its quest's fallback place (`Own.questPlace`: the
-  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
-  before; failed, its goals are lost as above. The arrow's part is under
-  Nav ("Escorts").
+- **An escort under way** (#5009, `Own.escortAim`): while an escort's work
+  (compiled `escort`, not the accept; layoutOf's `escortWork`) in any step of
+  the loaded guide applies, is not done and its quest is in the log and not
+  failed (`Own.escortUnderway`: the live step's first; #5446, an escort taken
+  ahead of its step, only while it walks, `Own.escortWalking`: taken this
+  session at most its quest's time limit or `ESCORT_CAP`, 15 minutes, ago,
+  or after a /reload while its NPC is in sight; one sitting in the log holds
+  nothing), the live step's waypoint is the escort's, ahead of the
+  step's own work: its label is "Escort <NPC>" (the NPC of the quest's accept,
+  by `Names.Npc`) and it carries `escort`, that NPC's id. It leads to where
+  the walk ends: the quest's event objective in the quest database
+  (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the goal's own
+  place, else its quest's fallback place in its step (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). `Engine.EscortRunning`
+  says the same (the travel planner walks). Done, the route goes on as
+  before; failed, its goals are lost as above. The arrow's part is under Nav
+  ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
@@ -3638,53 +3647,42 @@ and both of its values start on `"ask"`.
   of each goal of its work, names classes or races, or the quest database
   says its quest is a class quest, as Cat Form closing The Barrens for
   Druids, done in the class guide too)
-  done ahead of the live step, once no step before it still holds required
-  work (below). With the live step past that step, such own steps still to come are
-  no end; the end comes with them (completion). It counts once the guide
-  was seen unfinished after placement this
-  session (`Own.endOpen`), and for the last step done ahead, that same step
-  seen open (`Own.lastOpen`), so a guide opened, or brought back by a login,
-  already at its end does not ask, nor does a last step that reads done from
-  the start (its quest not offered yet) until the rest is done; and once per
+  done ahead of the live step (`Own.endReached`): reaching a guide's last
+  step is its end (Fitz, 2026-12-02), whether steps before it are still open
+  or not: the live step goes, the guide is finished (its complete page, its
+  check in the guide list) and the end flows as any end; the steps still
+  open stay open in the step list, where the player can look at them. With
+  the live step past that step, a class's or race's own steps still to come
+  are no end; the end comes with them (completion), and so does the last
+  step itself held for a level or the group. Carried work is no work for the
+  end at all: a guide's last steps of only such work are not its last step
+  (`Own.lastWork`'s `uncarried`). It does not matter how the step got done: a
+  hand-in a "While you're here" line offered (#3501) and a player who went
+  ahead to the last NPC on purpose are the same case. It counts once the
+  guide was seen unfinished after placement this session (`Own.endOpen`),
+  and for the last step done ahead, that same step seen open
+  (`Own.lastOpen`), so a guide opened, or brought back by a login, already
+  at its end does not ask, nor does a last step that reads done from the
+  start (its quest not offered yet) until the rest is done; and once per
   guide per character (`CharState().guideEnds`). The last step's work must
   be really done (`Own.endWorkDone`, #998): a goal only passed over as
   unavailable for now (a level, a missing prerequisite, a giver's refusal)
   comes back, so it is no end; out for good (closed, skipped by the player)
-  passes, but a step of nothing else is void.
-- **Steps left** (`Own.stepsLeft`, #3517): the last step done ahead while
-  other steps still hold required work (from the live step on, a class's or
-  race's own steps after it too: applying, not skipped, not done, with a
-  goal that holds the route, `Own.holds`, is not carried to a later guide,
-  its compiled `carriedTo`, and is not unavailable for now; a step waiting
-  for the player's answer, a group quest or a dungeon, counts, and so does a
-  live step done but held, on a level, `Own.levelHold`, or on the group,
-  `Own.partyHold`) is no end. The last step itself held for the group is no
-  end yet either. Carried
-  work is no work for the end at all: a guide's last steps of only such
-  work are not its last step (`Own.lastWork`'s `uncarried`). It does not matter how the step got done: a
-  hand-in a "While you're here" line offered (#3501) and a player who went
-  ahead to the last NPC on purpose are the same case. `GUIDE_STEPS_LEFT`
-  says how many, once per guide per session (`Own.leftTold`), and only when
-  that step was seen open (`Own.lastOpen`); seen so first (a login, a
-  reload, the guide opened again) it says nothing. Nothing is recorded: the
-  end comes as above once the steps are done or skipped (a player who left
-  one behind for good skips it). Up to 0.4.2.2 the end fired here, as
-  "You've reached the end" with the next guide, and players read it as a
-  bug (#2474, #2785, #3517).
-- **The record** (`CharState().guideEnds`) is not the end itself: with a live
-  step it stands only while the end still holds (`Own.endHolds`, judged as
-  above at every evaluation); one that no longer does (a quest of the last
-  step abandoned) is forgotten, and reached again it asks again. So is an
-  end an older version saved with steps left (#3517), with either
-  `behavior.guideEnd`, so the banner below does not offer the next guide
-  early: Init.lua lists the records it finds from 0.3.6 up to 0.4.2.2
-  (`guideEndsV` 2) in `guideEndsOld`, and the Engine looks at each once,
-  so an end this version told stands when a skipped step is brought back
-  later (Unskip), over a reload too. Reset guide progress
-  (`Engine.ResetProgress`) forgets it, so does a pack update that changes
-  the guide's steps (checkShape), and every record saved before 0.3.6 is
-  dropped once on load (`guideEndsV` unset): 0.3.5 reused guide ids and
-  ended guides by where the player stood.
+  passes, but a step of nothing else is void. From 0.4.3 to 0.4.4 such an
+  end waited for the steps left (`GUIDE_STEPS_LEFT`, "2 steps left in
+  <guide>", and the guide window's "You've reached the end of this guide"
+  banner); both are gone.
+- **The record** (`CharState().guideEnds`) is the end reached: it stands
+  only while the end still holds (`Own.endHolds`, judged at every
+  evaluation); one that no longer does (a quest of the last step abandoned)
+  is forgotten, the live step comes back, and reached again it asks again.
+  A step brought back later (Unskip) stays in the step list; the guide stays
+  finished. With "continue" the end done ahead is recorded too, so a reload
+  keeps the guide finished. Reset guide progress (`Engine.ResetProgress`)
+  forgets it, so does a pack update that changes the guide's steps
+  (checkShape), and every record saved before 0.3.6 is dropped once on load
+  (`guideEndsV` unset): 0.3.5 reused guide ids and ended guides by where the
+  player stood. Records saved up to 0.4.2.2 (`guideEndsV` 2) stand as any.
 - **Ahead of the live step** (`Own.endDoneAhead`), by what the game keeps:
   quest state, level, bags, flight paths, spells. Never by where the player
   is or has been, nor by an NPC's window (`Own.byPresence`: goto, explore,
@@ -3694,8 +3692,8 @@ and both of its values start on `"ask"`.
   on the way. Such a goal counts once its step is on screen, when it is
   ticked, or when work after it in the step is done (the walk to the last
   turn-in). tests/addontest/guides-end.rs plays every leveling guide's last
-  step ahead (with the reference data: the steps left told, no end, then the
-  end once they are skipped), a class's or race's own last steps
+  step ahead (with the reference data: the end, the steps left open in the
+  step list), a class's or race's own last steps
   first (no end), and lists the guides whose last step is a place
   (no end ahead); guides-end-early.rs plays every one in order, each
   hand-in after its giver's window and each move in its map's zone (no end
@@ -3704,20 +3702,18 @@ and both of its values start on `"ask"`.
 - **Ask:** no hand-off by itself (the catch-up still passes guides done
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
-  <guide>" or "You've reached the end of <guide>" with the open steps left,
-  and names the next guide, with where the character stands against its
-  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  <guide>" and names the next guide ("Next: <guide>", no painting and no
+  quest lists: the Guide complete page behind it has those), with where the
+  character stands against its levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
   under its start through its top level, "N levels ahead" past that, "N
   levels behind: …" further under); its footer offers Start <next guide>
-  (`StartNext`, #4836) as the main action when there is one, beside Close (or
-  Back to step N), which keeps the guide; a route choice or the route's end
-  keeps the one button. For `GUIDE_STEPS_LEFT` the same window says
-  "2 steps left in <guide>" and what follows once they are done or skipped
-  (the next guide, a route choice, or the guide's end), with Back to step N
-  (the guide's tab at its live step), no next guide shown or started, no
-  quest lists and no chime; it closes once the live step moves on. The guide
-  window offers the next guide too, for a player who closed this one: while
-  steps are open its banner (`GF.EndOffer`) until dismissed, and a finished
+  (`StartNext`, #4836) as the main action when there is one, beside Close,
+  which keeps the guide; a route choice or the route's end keeps the one
+  button. It opens only for the guide in the tab the player is in: a guide
+  that ends in another tab (worked on in the background while the player is
+  in Free mode or another guide) waits until they switch to that tab, for
+  the session (its complete page says it either way). The guide window
+  offers the next guide too, for a player who closed this one: a finished
   guide's completed state.
 - **Continue:** the hand-off at completion as under "At completion", and
   `GUIDE_CONTINUED(fromId, toId, carried)`: the guide window's banner reads
@@ -3725,11 +3721,33 @@ and both of its values start on `"ask"`.
   the window is hidden), and chat names the quests still in the log that a
   later guide hands in (`carried`, `Engine.CarriedQuests(fromId)`).
 - **Carried quests:** `Engine.CarriedQuests(id)` -> `{ { quest, title,
-  guideId } }`, the guide's quests still in the log whose quest work carries
-  `carriedTo` for this character, in step order; the guide-end window lists
-  them under "Carried to later guides", and the guide window's end card says
-  how many ("10 quests in your log carry on to later guides", a link opening
-  that list in the Quest room, `UI.ShowQuestRoom("later", id)`).
+  guideId } }` (`RoutePlan.CarriedOn(id)`), the quests in the log that a
+  guide after `id` in its route hands in (`guideId`), guide `id` done: the
+  route plan's hand-ins in the guides after it, else the compiled
+  `carriedTo` of its quest work where the plan does not reach that guide; an
+  accept kept for a later guide counts as well as quest work (#5156:
+  Stranglethorn Vale (35-36)'s Raptor Mastery and Troll Witchery), in log
+  order. The guide window's Guide complete page shows them under its
+  next-zone card (UI/GuideFramePlayNext.lua, `GF.PlayNext.Carried`): three
+  rows at most (the quest glyph, the title in the quest colour, the later
+  guide's zone and levels muted at the right, "Hillsbrad Foothills
+  (29–31)"), "+5 more" for the rest, nothing with none; a row and "+N more"
+  open the Quest room's `UI.ShowQuestRoom("end", id)`: "Quests in your log",
+  the section "Carried on", each with "Finished in <zone> (<levels>)" and no
+  Abandon, then "Not part of your route" below; a section with no quests is
+  left out. The page names no step the route left out ("Left out: ..."):
+  the step list does, on each step. The guide-end window lists none of them:
+  it is the moment and the decision (its heading, where the character
+  stands against the next guide, Close and Start).
+- **The next-zone card** (UI/NextCard.lua, `UI.NextCard`): the guide to play
+  next over its zone's painting (`UI.ZoneArt`, framed on where it starts,
+  behind the whole card under a scrim from the left, as the Dungeons page's
+  header), its name and levels, why it is next, what it holds ("24 quests ·
+  34 steps") and Start. The Guide complete page shows it ("Next in your
+  route · your level 29"; a route choice as "Choose your path"), and Guides
+  › Home's Play next (UI/Picker.lua) one step quieter ("Fits level 29 · +1.6
+  levels · 24 quests", "Then: Thousand Needles (30–34)"), with Start and
+  Open in new tab.
 - **Quests not part of the route:** `RoutePlan.OffRoute(id)` -> `{ { quest,
   title, ready } }` | nil, the quests in the log that no guide of the route
   of guide `id` (its unambiguous predecessors, it, and every guide after it,
@@ -3739,18 +3757,17 @@ and both of its values start on `"ask"`.
   skips (`Engine.DungeonAnswer` false), nor any other open tab's chain or a
   dungeon open in a tab; nil when a guide of a chain is not loaded. The
   chains' quest sets are kept until `RoutePlan.Invalidate` (also on
-  `DUNGEON_ANSWERED` and a change of `behavior.dungeons`). Read when the end
-  card is painted and when the guide-end window opens, never on a frame
-  tick: the card's second line ("2 quests aren't part of your route") opens
-  `UI.ShowQuestRoom("offroute", id)`, each row with its Abandon button (the
-  game's own confirmation; the line off with `guideWindow.questLogNotices`,
-  #4112); the guide-end window lists them under "Not part
-  of your route" with "Keep or abandon them". Nothing is abandoned by itself.
+  `DUNGEON_ANSWERED` and a change of `behavior.dungeons`). Read when the
+  Guide complete page is painted, never on a frame tick: its line ("2
+  quests aren't part of your route") opens the same
+  `UI.ShowQuestRoom("end", id)`, each of these rows with its Abandon button
+  (the game's own confirmation; the line off with
+  `guideWindow.questLogNotices`, #4112). Nothing is abandoned by itself.
   On the step view a goal's `carriedTo`
   is set once per quest and step (`Own.carriedTo`: its last such goal there
   that applies), and `UI.CarriedLine` reads "Keep this: you hand it in later
   in <guide> (<levels>)" (`UI.GuideLabel`, as the guide-end window names
-  guides), on its own line after the goal's subline (`UI.GoalSubline`).
+  the next guide), on its own line after the goal's subline (`UI.GoalSubline`).
 
 #### Tabs (several guides at once)
 
@@ -3910,8 +3927,8 @@ holds at its opening, see "Not yet available"):
   it; While you're here offers it as a pick-up at its giver (`Own.hereBuild`
   lets such a step behind the live one in), and a later guide's plan puts it
   in again. One that does not fit waits on. The skip notice says which
-  (`Own.waitText`), and the guide-end window and "Continue automatically"
-  list the ones still waiting (`Engine.WaitingQuests`).
+  (`Own.waitText`), and "Continue automatically"'s banner lists the ones
+  still waiting (`Engine.WaitingQuests`).
   The goals of its quest further on keep their "Requires level" line. Where
   the route waits on it instead (`Own.waitsOnLevel`: computeCurrent's own
   rule, the level hold with nothing else open there and the next open step
@@ -3999,7 +4016,12 @@ placed the same way, even when it finished earlier in the session (another
 try): only a guide passed on the same run stops it (`Own.chainSeen`), against
 a loop of `next`. The picker's "done" check (`GetGuideState`) for a guide
 placement passed whole needs every quest the character can take in it turned
-in, so a guide passed with grey quests never done is not checked; a guide
+in; a guide passed with quests never done is "passed" (#5389:
+`CharState().guidePassed`, kept over a reload as `guideDone` is): the guide
+list shows a muted check and "Passed" with "Passed: 4 of its quests not
+done" in its tooltip, and its Guide complete page reads "You're past this
+guide" over "Durotar (1–12)" and "4 quests not done"; done once every one is
+turned in. A guide
 finished in play is done as before, and stays done over a reload or relog
 (`CharState().guideDone`, forgotten by Reset guide progress and by a pack
 update that changes its steps); a save from before that record checks a
@@ -4110,12 +4132,14 @@ window, or on a gossip window with options of its own (a vendor, trainer or
 innkeeper). A quest the guide still wants at that NPC is taken on the next
 talk.
 
-With `behavior.spokenDelay` on (the default; Options, Integrations, Spoken,
-shown and honoured only while Spoken Quests is installed) each quest or
+With `behavior.spokenDelay` on (the default; Options, Integrations, Spoken or
+Wayfarer, shown and honoured only while a voiceover addon is installed:
+`Automation.VoiceAddon`, Spoken Quests or Wayfarer's `WayfarerRU`) each quest or
 gossip window waits 200 ms before automation acts on it, and `QoL/Rewards.lua`'s reward pick waits the same
-(`Automation.Delay`). Spoken Quests records a quest page in its own handler of
-the event that opened the window; it loads after Polestar, so an accept made
-in Polestar's handler leaves it nothing to record and the page is never read.
+(`Automation.Delay`). Both voiceover addons record a quest page in their own
+handler of the event that opened the window; they load after Polestar, so an
+accept made in Polestar's handler leaves them nothing to record and the page
+is never read.
 Everything is decided when the wait ends, so Shift held then skips the action.
 A newer window replaces the wait, and only a close of its own kind drops it:
 `QUEST_FINISHED` for a quest window, `GOSSIP_CLOSED` for a gossip window, since
@@ -4862,7 +4886,8 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   `MENU_MINIMAP_TRACKING`): kinds trainer (profession, by skill line, or any),
   class, weapon (a weapon skill's line, or any), repair, reagents, vendor,
   food, general, arrows, bullets, ranged, innkeeper, bank, mailbox, auction,
-  flight, stable. Food, arrows, bullets and ranged are vendors by what they sell:
+  flight, stable, battlemaster.
+  Food, arrows, bullets and ranged are vendors by what they sell:
   `forge data codex` gives every NPC an item lists as its vendor a role from
   the item's class and subclass (`sells_role` in forge-data's
   `codex/merge.rs`, with `sellsRole` in `tools/lib/codex/build.js` in step:
@@ -6325,7 +6350,14 @@ of 100 frames 3.6 degrees apart, is drawn between frames (`Nav.ArrowBlend`):
 the nearest whole and the one on the heading's other side over it at its
 share, half at most, so where both are solid the arrow is their blend and
 never shows through; the highlights, added light, cross-fade exactly. It
-turns without 3.6° steps, and its textures change only while it turns.
+turns without 3.6° steps, and its textures change only while it turns. Its
+cells are 102 pixels; drawn larger than 128 pixels on screen (1440p, a big
+arrow scale, 1080p at the game's own UI scale; `Theme.PixelsPerUnit`) it
+takes the same sheet at twice the size, `arrow3d-hd` (#5223), else the small
+one, since a big sheet drawn small shimmers. `dialSharp` picks the sheet when
+the arrow's scale or style changes or the screen's does (`UI_SCALE_CHANGED`,
+`DISPLAY_SIZE_CHANGED`), never per frame, and only the 3D style loads the big
+sheets (20 MB of texture against 5 MB).
 A path is straightened once as it is taken (0.3.8; Fitz: "that first
 waypoint shouldn't make 90° bends"), a searched one when it lands and a
 baked leg when it is picked (`Follow.Smooth`, called by `Walk.lua`): from
@@ -6954,16 +6986,28 @@ window re-reads it each second; `STEP_UPDATED` only at the end) and the
 arrow count it down (`Travel.LegLabel`: "Wait 4:12 for your Hearthstone, then
 hearth to Razor Hill"; `Travel.WaitText`: "Hearthstone ready in 4:12"). A
 hearth or teleport leg shows the Hearthstone's or the spell's own icon in the
-Journey and the arrow (`Travel.LegIcon`), and the Hearthstone button's slot
-offers its cast (QoL/Buttons.lua `Buttons.RouteCast`; a guide's `hearth`
-goal first). The arrow's icon casts it too: the travel button
-(`Nav/Prompts.lua`, #4975) is a see-through secure button over the dial's
-icon while the arrow is in its "instruction" mode, castable by the same rule as
-the slot (`Transit.Teleports`: known, with the reagent or a talent that does
-away with it), and stays when the slot offers the same cast. While the dial
-doesn't show the leg's icon (another addon's arrow guiding, an instance, the
-arrow not shown) it is a tile of its own just under the arrow's spot, so the
-button and its "Use the travel button" binding work on every cast leg.
+Journey (`Travel.LegIcon`); the arrow's dial never shows the game's icon: every
+leg to act on wears the house's glyph for its way of travel
+(`Arrow.LegGlyph`: Media/UI travel-hearth, -recall for Astral Recall,
+-moonglade for Teleport: Moonglade, -teleport, -portal, -fly, -boat,
+-zeppelin, -airship, -tram, -lift; `tools/media/travel.js`, 64 px), in the
+arrow's colour with the dial's glow behind it, drawn at `Arrow.LEG_ICON_SIZE`
+(0.6) of the dial, greyed while the leg waits. The
+Hearthstone button's slot offers its cast (QoL/Buttons.lua `Buttons.RouteCast`;
+a guide's `hearth` goal first), and so does the travel button
+(`Nav/Prompts.lua`, #4975), castable by the same rule as the slot
+(`Transit.Teleports`: known, with the reagent or a talent that does away with
+it), which stays when the slot offers the same cast: a secure house button just
+past the arrow's text (`Arrow.TextExtent`; over the text with
+`nav.arrowTextPos` "above", under the arrow's foot while it is hidden) saying
+what it does ("Hearth", the spell's name, "Use <item>") with its key (a
+gamepad button's chip while the gamepad is in use). While the leg waits it
+greys and counts down (`Travel.WaitText`) and the arrow's caption keeps the
+leg's own words (`Prompts.Shown`). It is filled, moved, sized, shown and hidden
+only out of combat; in a fight its words and colours still follow: greyed while
+the game won't take the cast (IsUsableItem / IsUsableSpell) or the route asks
+for another one, the change landing as the fight ends. Its "Use the travel
+button" binding works on every cast leg, whichever arrow guides.
 
 **Data.** `node tools/polestar.js travel build` writes TravelData.lua
 (committed: flight masters and flight times, boats, zeppelins, the tram and
@@ -7644,7 +7688,10 @@ moves the goal off, so a walk "found" to it ends elsewhere (Scarlet
 Monastery's way in, #4368, was "found" so). A move of at most 5 yd
 (`ARRIVE`) still reaches the place; one of at most 15 yd on its level is
 counted apart, "beside" (the walk ends a few yards short: a counter, a
-stall). An unreachable place is looked at again: its floor walking out, a
+stall). An area goal (a kill or collect's spawn place, an area to explore, a
+gathering spot) whose point is on ground no walk reaches is "near" when a
+walk reaches connected ground inside its spread (its spawn place's radius,
+else 25 yd), counted apart. An unreachable place is looked at again: its floor walking out, a
 walk out of it and its cell without its height; its
 cause is one of off the maps, a wrong floor (a height none of the maps'
 floors there has), a pocket with no link, a missing stair or door link
@@ -9735,7 +9782,13 @@ used by prerequisites and `turnedin` predicates is unchanged; Core does
 not recognize a particular generated guide's ID.
 
 The generated guide keeps its existing ID, `lookup/carried/log`, and groups
-quests at a shared ender from `RoutePlan.Ender`. `Polestar_FreeMode/Route.lua`
+quests at a shared ender from `RoutePlan.Ender`. Each turn-in's note carries
+the quest's `how` (the Codex's public words). A quest whose ender an item in
+the bags calls up wherever it is used (the Codex's `endItem`, #5239: Find the
+Gems at the bowl Talvash's Phial of Scrying calls up) is a step of its own
+first: use the item where you stand, then the turn-in, no waypoint. An
+ender inside a dungeon keeps the entrance's door floor (`z`, #5452: the
+Excavation Site's door over Thelgen Rock). `Polestar_FreeMode/Route.lua`
 supplies a quick provisional order using
 direct-distance estimates from the player's position. It refines a sparse
 set of travel costs: the player to each stop, and each stop to its two
@@ -9743,7 +9796,12 @@ nearest neighbors and its provisional successor. Other pairs use the
 direct-distance approximation. `Nav.EstimateTravelCooperative` runs the
 real transport planner with a yielding CPU clock; suspended time does not
 consume the search's CPU allowance. It does not consume the public API's
-estimate budget or short-lived cache. The final stop-order search uses
+estimate budget or short-lived cache. The edges from the player may use the
+Hearthstone and class teleports; the edges from a stop use the class
+teleports only (`later`: the route spends the Hearthstone once, a class
+teleport has no cooldown), so a teleport serves the stops after the near
+ones too (#5429: Teleport: Moonglade no longer pulls Teldrassil ahead of two
+hand-ins in Tanaris). The final stop-order search uses
 `Dungeons.PlanStops` with the same cooperative clock in `opts.pause`,
 alongside its existing capacity and seed options. Existing synchronous
 callers keep their behavior. The job targets three milliseconds of work
@@ -9853,7 +9911,11 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   made and 0.25 for an NPC on the way that takes 2+ finished quests; a
   finished quest's stop counts every finished quest that NPC takes; while
   another open quest is within 45 s, a stop further than that also costs 4
-  times its walk (the way back). Each stop scores the better of itself and
+  times its walk (the way back); and while open quests remain within 150 s,
+  a stop further than 45 s from each of them also costs the way from it back
+  to the nearest of them, at 0.4 of a walk's weight (`area`, `back`;
+  #b41c680e: A New Ore Sample's hand-in a flight away came before Steelsnap
+  and the agave around the player). Each stop scores the better of itself and
   itself with the best next stop from its place; after the first, each next
   quest scores from the last one's place, tier by tier.
   **Nearest first**: the travel less 10 s for each other quest's place within
@@ -9889,7 +9951,9 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
 - **Why** (`Order.Why`, `Free.Why`, `Free.Reasons`). The 1-3 strongest reasons
   a quest comes where it does, against the quests after it: pinned; N
   hand-ins at one stop; ready to hand in; N of your quests here; hand-in on
-  the way; started; nearest; most XP for the trip (the order's own score:
+  the way; started; in your party too (a group's quest in its place because a
+  party member has it too); waits for a group (a group's quest in the last
+  tier; never on the first quest); nearest; most XP for the trip (the order's own score:
   Balanced's with its weights); kept while you walk (the hold, when nothing
   else says it). The first quest's step carries them as `chosen` ("Why first:
   …"), the Engine's view passes it on and the guide window shows it as one dim
@@ -9909,21 +9973,46 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   the zone with the most quests for the trip (its count over 1 + the straight
   walk's minutes / 5, zones on the player's continent first) the character can
   take now (side, race, class,
-  profession, a level above grey and at most 3 above the player, prerequisites
+  profession, a level above grey and at most 3 above the player, seen on
+  Forever (not the Codex's `unseen`, #5391), prerequisites
   done, not done or held, a giver of its side with a spawn; scanned 300 Codex
   quests a frame, once per level), the hub the giver with the most others
   within 150 yd. None while the player stands within 150 yd of such a hub.
+  Its step's `purpose = false`: its goal has no "For …" line read off the
+  steps after it (`Own.travelPurpose`; #5347), which it does not lead to.
 - **Plans.** A plan reads the held quests, each one's ready state and finished
   lines, the pin, the quests left out, the rule, the level and the map; it
   runs 0.3 s after a quest-log event, a level-up or a zone change when any of
   them moved (never per kill count), and at once on a pin, a leave-out or a
   `free.*` setting. It builds the guide again; a build that holds what the
   guide in the tab holds (the same quests in the same order, the same lines) is
-  left there, and any other takes the tab in place (`Engine.ReloadTab`: one
-  evaluation, the tab where it was and active as it was), as Lookup's
+  left there, and any other takes the tab in place the next frame
+  (`Engine.ReloadTab`: one evaluation, the tab where it was and active as it
+  was; the plan's travel estimates and the reload never share a frame, a
+  later plan in the same frame replacing the one waiting), as Lookup's
   generated guides reopen: placed from the quest log, the first open quest
-  live. While no Free mode tab is open the quest log's
+  live. Its guide says `followsLog`: no quest of the log is off its route
+  (`RoutePlan.OffRoute` is empty at once; working out every guide's chain
+  anew after each plan was most of a plan's cost, #b41c680e's perf log). On a flight (`Compat.IsOnTaxi`) nothing plans but the player's own
+  choice (a pin, a setting): a plan measures every walk from where the player
+  is, and mid-air that is the flight path (#b41c680e: a zone change at the
+  border put a quest by the path first and kept it after landing). The plan
+  from take-off stands, and the landing (`PLAYER_CONTROL_GAINED` off the
+  taxi) plans again from the ground. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
+- **Stops** (#5078, `Order.Stops`, `Order.STOP`). Quests still open on the
+  same mobs, or whose open objectives lie within 120 yd of one another both
+  ways, in one tier, are one stop: one step named by its place (the area the
+  character has explored there, `Compat.ExploredAreaName`: "Roguefeather
+  Den"; else its zone), "2 quests" on the line under it (the step's
+  `quests`, the view's), each quest's name a `heading` note (painted as a
+  quest's name, no glyph) over its objectives still to do there, and no
+  hand-ins (a quest finished changes
+  the plan, and its hand-in is a stop of its own). The stop takes its first
+  quest's place in the order; the arrow never flips between its quests as
+  kills count. A finished quest, or a group's quest waiting for a group, is
+  never part of one. Skipping the stop's step skips all its quests; a click on
+  it pins its first.
 - **Skips.** A quest whose step the player skips (`Engine.Skip`) stays skipped
   through every plan, a zone change and a /reload, and comes last in the list,
   so the arrow never goes back to it: the character keeps the skipped quests
@@ -11257,9 +11346,12 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   `UI.WhileHereToast`) says a new line once, slides down into place as it
   fades in, and leaves after 8 s (`toasts.whilehere.seconds`, Stays for in
   the Guide page's Dynamic Questing section; held under the cursor) or with
+  the line; with `behavior.whileHereToast` off ("Toast for a new
+  suggestion" there) it never shows and the window's panel alone lists
   the line. It has no look of its own (0.3.8): the theme's and the shared
-  toast style (`UI.Toasts.Attach(..., { shared = true })`); only its time and
-  its place (`toasts.whilehere.point`, a mover) are the player's. In the
+  toast style (`UI.Toasts.Attach(..., { shared = true })`); only whether it
+  shows, its time and its place (`toasts.whilehere.point`, a mover) are the
+  player's. In the
   house look (`Theme.House("toastBand")`) a band over the card says it in the
   alerts' anatomy (`W.Night`, the glyph in a ring, the rim): 360 wide,
   "While you're here · 15 yd" over the line, which wraps onto a second one;
@@ -12136,6 +12228,29 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 - **Per-character UI state** in `CharState().ui`: `recentGuides` (ids, newest
   first, at most 10), `favoriteGuides` (id -> true), `pickerSelected` (id).
 
+### Guide window drop chance (`UI.GoalDropChance`, `ui.goalDropChance`)
+
+An open `collect` goal with an `item` says how often the item drops on its
+line under the text (`UI.GoalSubline`), after where it is found: "Found all
+over this area: 39 spots  ·  drops 20%", or "Drops 20%" as the line's first
+part. The goal's own line and its count are left alone, so the chance never
+reads as progress. It shows wherever that line does: the guide window's rows
+(in every layout), "while here" rows, the step list and the row tooltips. A
+done or skipped goal has none. An item-starter row (`UI.ReadingGoal`, "Kill
+Shadumbra for Shadumbra's Head") is such a collect goal, so it has one until
+the item is in the bags.
+
+The number comes from `QuestDB.DropChanceRange(item, goal.fromId)`: the goal's
+own mob when the item lists it, else the lowest and highest chance over the
+listed droppers the data places (`QuestDB.HasSpawns`; an unknown 0 left out).
+A goal naming a second mob (`fromAlsoId`) that the item lists too gives the
+range over the two. `QuestDB.ChanceText` writes it ("20%", "5–40%", "0.25%");
+the quest tooltips use it as well. It needs the quest database running.
+
+It has its own switch, `ui.goalDropChance` (Guide window > Parts > Step text,
+default on), and reads nothing from any other addon: it shows whether or not
+Questie is loaded.
+
 ### Step browser
 
 `UI/StepList.lua` (`UI.StepList`) lists every step of the guide in the
@@ -12246,6 +12361,13 @@ the reported step's list ("Left out here: title (quest) · why", five at most,
 cut early when the report is too long).
 
 ### Journey panel
+
+A layout or a skin reaches the panel through the Skin API: its frame is
+`Theme.GuideParts().journey` (`Head`, `Dest`, `More`, `Rows` on it by name,
+set by `build`; `journeyPart` in `UI/GuideFrameLayout.lua` adds it to the
+window's parts), `guidePlace` is asked for `"journey"`, and `JP.Refresh` ends
+by calling the hook `guideJourney(journey)`, since a route of the same shape
+gets no layout of the window (`unmoved`) and so no `guideLayout`.
 
 `UI/JourneyPanel.lua` (`UI.JourneyPanel`; adapted from Shortest Path
 Forever's journey tracker with Cillian Berragan's permission) shows the
@@ -13200,6 +13322,10 @@ was already built without it.
   the pack's quest record carries them as `l<line>,<rank>`), `parent` = a
   child quest's parent, which must be in the log for its giver to offer it
   (`u<quest>` in the pack; Lookup's pick-up accepts carry it as `parent`),
+  `endItem` = the item that calls the quest's ender up wherever it is used
+  (`E<item>` in the pack, from a `quests.json` correction: Talvash's Phial of
+  Scrying for Find the Gems, #5239; the hand-in guide hands it in where the
+  player stands while the bags hold it),
   and `web` on each quest Forever's zone,
   dungeon and raid lists carry: `{ zone, type, side, choices, items, money,
   rep }`, the zone or instance category and the list's rewards, read by the
