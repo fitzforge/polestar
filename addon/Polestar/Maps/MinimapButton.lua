@@ -137,6 +137,7 @@ function Maps.ShowMenu(anchor)
 	items[#items + 1] = { separator = true }
 	items[#items + 1] = { text = L["Guides"], icon = "guides", onClick = open("SHOW_PICKER") }
 	items[#items + 1] = { text = L["Lookup"], icon = "search", onClick = open("SHOW_LOOKUP") }
+	items[#items + 1] = { text = L["Go to\226\128\166"], icon = "icon-goto", onClick = open("SHOW_GOTO") }
 	items[#items + 1] = { text = L["Settings"], icon = "sliders", onClick = open("SHOW_OPTIONS") }
 	-- With the gamepad interface there are no slash commands: the command box (UI/CommandBox.lua) runs them.
 	if ns.GamepadUI() then

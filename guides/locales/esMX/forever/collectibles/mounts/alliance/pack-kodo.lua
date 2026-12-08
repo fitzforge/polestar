@@ -13,7 +13,7 @@ return {
 	["{faction:2586} camp"] = "Campamento de la {faction:2586}",
 
 	-- Step 2: Pack Kodo
-	["The reins need level 60 and Journeyman Riding to ride (Forever client); you can buy them earlier."] = "Las riendas requieren nivel 60 y Equitación de oficial para montar (cliente de Forever); puedes comprarlas antes.",
+	["The reins need level 60 and Journeyman Riding to ride (Forever client); you can buy them earlier."] = "Las riendas requieren nivel 60 y Oficial jinete para montar (cliente de Forever); puedes comprarlas antes.",
 	["6,000 Merchant's Favor"] = "6,000 de Merchant's Favor",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
