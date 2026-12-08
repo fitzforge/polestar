@@ -5556,7 +5556,6 @@ L["Fixed: the window is always the height below; drag its grip to resize it like
 L["Fixed"] = "Fixa"
 L["Follows the step"] = "Segue a etapa"
 L["Height"] = "Altura"
-L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "Em pixels e como parte da tela: clique no número para digitar os pixels ou arraste a alça no canto da janela. Alterá-la em Automático muda para Fixa. Uma etapa maior rola."
 L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."] = "Com altura Fixa: logo abaixo do último objetivo, no espaço livre depois dele (acima dos objetivos com Crescer para cima) ou na borda da janela."
 L["Under the last goal"] = "Abaixo do último objetivo"
 L["On the window's edge"] = "Na borda da janela"
@@ -5664,6 +5663,7 @@ L["The rare alert, the transport banner, the heads-up card and the class quest c
 -- L["Card chime"] = ""
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = ""
 
+-- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Rastreador de masmorras"
 L["Only what's left"] = "Só o que falta"
@@ -7472,6 +7472,7 @@ L["Change it later with %s"] = "Mude depois com %s"
 -- L["You're in Free mode: your own quests, planned for you."] = "Você está no modo livre: suas próprias missões, planejadas para você."
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Mostra na barra de EXP do jogo e na dica dela a EXP das missões concluídas que você pode entregar."
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Desejo de Morte é um grande cooldown para elites e quebra medo; também abre Furacão."
+-- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "Em pixels e como parte da tela: clique no número para digitar os pixels ou arraste a alça no canto da janela. Alterá-la em Automático muda para Fixa. Uma etapa maior rola."
 -- L["The language Polestar shows."] = "O idioma que o Polestar mostra."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Um toque curto na primeira vez que aparece o cartão ou o aviso de uma série de missões de classe. Desligado enquanto os efeitos sonoros do jogo estiverem desligados."
 -- L["Then any of: %s"] = "Depois, qualquer uma de: %s"

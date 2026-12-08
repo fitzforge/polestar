@@ -11672,9 +11672,20 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   of the screen's height (0.5; 0.3 to 1 in Options > Guide window > Window,
   read in pixels and typed in pixels there, in the window's own units, so
   its scale and the UI scale count), less the class quest card's room while
-  it shows above or below the window (`ClassToast.Reserved`, #1066), the goals
+  it shows above or below the window (`ClassToast.Reserved`, #1066) and what
+  a layout hangs under the window (`GF.Below`: Atlas's joined Journey), the goals
   area giving up the difference (never below 72 px), the header, the tip
-  and everything under the card staying whole. `ui.heightMode` (#1067):
+  and everything under the card staying whole. The cap holds the whole window
+  (#3007, Fitz: "cap the whole window"): when the parts around the goals (an
+  open tip, the class card, the journey, While you're here, Up next) leave the
+  goals area less than its 72 px (or less than it needs), the goals show
+  whole and the whole body scrolls inside the cap instead, one scroll at a
+  time: the body is the scroll child of `GF.bodyView` (`parts.view`, a
+  `W.Scroll` between the bars, which clips it), with the wheel while there is
+  more to see, its bar, the current goal (or an opened "Then:" line) kept in
+  sight (`followCurrent`), the name targets and the gamepad's focus only on
+  what shows (the gamepad scrolls every area holding its focus, innermost
+  first). Under the cap the area is the body's own size and nothing moves. `ui.heightMode` (#1067):
   "fit" (Follows the step, the default) as above; "fixed" keeps the window
   at that height for a short step too (the progress bar under the last goal
   or, `ui.footAt` "edge", on the window's edge), resized by the grip; "auto"

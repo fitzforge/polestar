@@ -798,10 +798,10 @@ test('a While you\'re here row targets its NPC or mob, then points the arrow the
 		end
 		shown[1].quest = 12
 		postClick(mob, "MiddleButton", false)
-		-- A row the window clips (kept on the screen) gets no overlay.
-		local body = GF.parts.body
+		-- A row the window clips (kept on the screen, or past the height cap: the body's area) gets no overlay.
+		local area = GF.parts.view
 		local bottom = row:GetBottom()
-		body.GetBottom = function() return bottom + 1 end
+		area.GetBottom = function() return bottom + 1 end
 		NT.Refresh()
 		emit({ first = first, calls = calls, mob = seen, close = close, middle = shownQuest, clipped = targetFor(row) ~= nil })`);
 	assert.equal(out.first?.name, 'Demar Brant');

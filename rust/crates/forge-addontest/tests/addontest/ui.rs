@@ -1005,7 +1005,8 @@ fn bar_at_the_bottom_needs_grow_upward_then_the_tabs_navigator_and_progress_stac
 // A step that would push its top past the top of the screen made the game
 // move the whole window down (its screen clamp), bar and all. The window now
 // ends at the top of the screen: the goals area scrolls, as under the height
-// cap, and when even that is too tall the step list is clipped at the bars.
+// cap, and when even that is too tall the whole body scrolls between the bars
+// (its area, parts.view, #3007).
 #[test]
 fn grow_upward_the_window_ends_at_the_top_of_the_screen_and_keeps_its_bottom_edge_where_it_is_pinned() {
 	let out = run(r#"
@@ -1016,12 +1017,11 @@ fn grow_upward_the_window_ends_at_the_top_of_the_screen_and_keeps_its_bottom_edg
 		Polestar.Set("ui.pos", { 1500, 100 })
 		local goals = GF.parts.goals
 		local full, fullOver = F:GetHeight(), goals.psOver
-		local clips = {}
-		GF.parts.body.SetClipsChildren = function(_, on) clips[#clips + 1] = on end
+		local view = GF.parts.view
 		local function at(y)
 			Polestar.Set("ui.pos", { 1500, y })
 			local p, _, rp, _, py = F:GetPoint(1)
-			return { y = y, h = F:GetHeight(), point = { p, rp, py }, over = goals.psOver, cut = clips[#clips] }
+			return { y = y, h = F:GetHeight(), point = { p, rp, py }, over = goals.psOver, cut = view.psOver or false }
 		end
 		local top = UIParent:GetTop()
 		local near = at(top - full + 20)
@@ -1044,8 +1044,8 @@ fn grow_upward_the_window_ends_at_the_top_of_the_screen_and_keeps_its_bottom_edg
 	assert!(f(&near["h"]) <= room && f(&near["h"]) > room - 60.0, "near: the window ends at the top of the screen or a row under it, not past it ({near})");
 	assert_eq!(f(&out["tight"]["h"]), top - f(&out["tight"]["y"]), "tight: the window ends at the top of the screen ({})", out["tight"]);
 	assert_eq!(out["near"]["over"], true, "20 px short: the goals area scrolls ({})", out["near"]);
-	assert_eq!(out["near"]["cut"], false, "and nothing is clipped");
-	assert_eq!(out["tight"]["cut"], true, "150 px of room: the step list is clipped at the bars ({})", out["tight"]);
+	assert_eq!(out["near"]["cut"], false, "and the body does not scroll");
+	assert_eq!(out["tight"]["cut"], true, "150 px of room: the whole body scrolls between the bars ({})", out["tight"]);
 	assert_eq!(out["back"]["h"], out["full"], "with room again the window has its full height");
 	assert_eq!(out["back"]["over"], false, "the goals area shows everything again");
 	assert_eq!(out["back"]["cut"], false, "and nothing is clipped");

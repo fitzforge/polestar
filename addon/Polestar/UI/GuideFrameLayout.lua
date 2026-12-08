@@ -515,6 +515,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function placeBars(showFoot, dock)
 		dock = dock or 0
 		local flip = barsBottom()
+		-- The body's area (GF.bodyView) takes the place between the bars; the body
+		-- itself is its scroll child.
+		local body = GF.bodyView
 		strip:ClearAllPoints()
 		nav:ClearAllPoints()
 		body:ClearAllPoints()
@@ -745,6 +748,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 		end
 		if not nav.psFitTitle then nav.Title:SetWidth(max(40, titleW)) end
+		-- The body is its area's scroll child: it takes the window's width itself.
+		body:SetWidth(width)
 		card:SetWidth(width)
 
 		local y = 0
@@ -844,23 +849,27 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- free room goes past the bar (fit.follow).
 		fit.fixedH = GF.live and ns.Get("ui.heightMode") == "fixed" or false
 		fit.follow = showFoot and fit.fixedH and ns.Get("ui.footAt") ~= "edge" or false
+		-- The cap holds the whole window (#3007): the heads-up card (UI/ClassToast.lua)
+		-- counts against it while it shows, and so does what a layout hangs under the
+		-- window (GF.Below: Atlas's joined Journey). The step browser sizes itself.
+		local toast = UI.ClassToast
+		local cap = capHeight() - (toast and toast.Reserved and toast.Reserved() or 0) - GF.Below()
+		fit.capH = not list and cap or nil
 		if fit.from then
-			-- Past the cap (or the top of the screen with Grow upward), the goals
-			-- area gives up the difference and scrolls.
 			fit.h = y - fit.from
 			fit.from = nil
-			-- A skin may keep the goals area whole, the window as tall as it
-			-- takes (GF.Shows "goalScroll" false).
-			if GF.Shows("goalScroll", true) then
-				-- The heads-up card (UI/ClassToast.lua) counts against the cap
-				-- while it shows: window and card together stay within ui.maxHeight.
-				local toast = UI.ClassToast
-				local toastRoom = toast and toast.Reserved and toast.Reserved() or 0
-				local cap = capHeight() - toastRoom
+			-- Past the cap (or the top of the screen with Grow upward), the goals
+			-- area gives up the difference and scrolls while it keeps CARD.minView;
+			-- when the parts around it leave it less, it shows whole and the whole
+			-- body scrolls instead (sizeWindow): one scroll, never one in another.
+			-- A skin may keep the goals area whole (GF.Shows "goalScroll" false):
+			-- the body scrolls past the cap then too.
+			local room = min(cap, fit.limit or math.huge) - (fit.outer + y - content)
+			if GF.Shows("goalScroll", true) and room >= min(CARD.minView, content) then
 				-- Whole items under the cap alone (fitGoals): at the top of the
 				-- screen the window ends exactly on it (#666).
 				fit.snap = cap <= (fit.limit or math.huge)
-				fit.room = min(cap, fit.limit or math.huge) - (fit.outer + y - content)
+				fit.room = room
 			else
 				fit.room = math.huge
 			end
@@ -898,7 +907,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local height = F:GetHeight()
 		local barsH = (strip:IsShown() and strip:GetHeight() or 0) + nav:GetHeight()
 		local flip = barsBottom()
-		local bodyTop = flip and 0 or barsH
+		-- The body scrolled past the cap (#3007) moves every part in it up.
+		local bodyTop = (flip and 0 or barsH) - (GF.bodyView:GetVerticalScroll() or 0)
 		local function add(name, frame, top, h)
 			if not frame or frame:IsShown() then out[#out + 1] = { name, frame, top, top + h } end
 		end

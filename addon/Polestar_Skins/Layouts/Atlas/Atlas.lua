@@ -3163,12 +3163,17 @@ end
 local function rail(parts)
 	local window, person = parts.window, parts.person
 	local own = store(window)
+	-- In the window's body (its scroll child, where the step's rows are): past the
+	-- height cap the body scrolls in its area, and the rail's nodes and line with
+	-- it, clipped there, never drawn over the bars or past the window (#3007).
+	local host = parts.body or window
 	if not own.rail then
-		own.rail = CreateFrame("Frame", nil, window)
+		own.rail = CreateFrame("Frame", nil, host)
 		own.rail:SetAllPoints(window)
 		own.rail.dots = {}
 	end
 	local layer = own.rail
+	if layer:GetParent() ~= host then layer:SetParent(host) end
 	layer:SetFrameLevel(window:GetFrameLevel() + 8)
 	local parent = person and person:GetParent()
 	-- With the step's header aside, its title row (a profession guide's task, Polestar's GF.TitleRow) takes the node.

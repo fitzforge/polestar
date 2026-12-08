@@ -1355,9 +1355,9 @@ local function nearest(rows, cur, dx, dy)
 	return best
 end
 
--- The scroll area holding `w`, if any.
-local function scrollOf(w)
-	local f = w:GetParent()
+-- The scroll area holding `w` (from `inside` out, past that one), if any.
+local function scrollOf(w, inside)
+	local f = (inside or w):GetParent()
 	while f do
 		if f.GetObjectType and f:GetObjectType() == "ScrollFrame" then return f end
 		f = f:GetParent()
@@ -1365,20 +1365,25 @@ local function scrollOf(w)
 	return nil
 end
 
--- Scrolls the focus into view.
+-- Scrolls the focus into view: in each scroll area holding it, innermost
+-- first (a goal row in the guide window's goals area, and that in the body
+-- scrolled past the height cap, #3007).
 local function reveal(w)
 	local sf = scrollOf(w)
-	if not sf or not sf.GetScrollChild then return end
-	local child = sf:GetScrollChild()
-	local top, wt, wb = child and child:GetTop(), w:GetTop(), w:GetBottom()
-	if not (top and wt and wb) then return end
-	local view = sf.psView or sf:GetHeight()
-	local cur = sf:GetVerticalScroll()
-	local a, z = top - wt, top - wb
-	if a < cur then
-		W.ScrollTo(sf, a - 8)
-	elseif z > cur + view then
-		W.ScrollTo(sf, z - view + 8)
+	while sf do
+		local child = sf.GetScrollChild and sf:GetScrollChild()
+		local top, wt, wb = child and child:GetTop(), w:GetTop(), w:GetBottom()
+		if top and wt and wb then
+			local view = sf.psView or sf:GetHeight()
+			local cur = sf:GetVerticalScroll()
+			local a, z = top - wt, top - wb
+			if a < cur then
+				W.ScrollTo(sf, a - 8)
+			elseif z > cur + view then
+				W.ScrollTo(sf, z - view + 8)
+			end
+		end
+		sf = scrollOf(w, sf)
 	end
 end
 
@@ -1638,15 +1643,18 @@ local function move(e, dx, dy)
 	if laidOut(rows) then
 		target = nearest(rows, cur, dx, dy)
 		if not target then
-			-- At a scrolled list's edge: scroll on, and look again.
-			local sf = scrollOf(cur)
-			if sf and dy ~= 0 then
+			-- At a scrolled list's edge: scroll on, and look again; an area
+			-- already at its end passes the move to the one holding it.
+			local sf = dy ~= 0 and scrollOf(cur)
+			while sf and not target do
 				local before = sf:GetVerticalScroll()
 				W.ScrollTo(sf, before - dy * (sf.psView or sf:GetHeight()) * 0.8)
 				if sf:GetVerticalScroll() ~= before then
 					rows = rowsOf(e)
 					target = nearest(rows, cur, dx, dy)
+					break
 				end
+				sf = scrollOf(cur, sf)
 			end
 		end
 	else
