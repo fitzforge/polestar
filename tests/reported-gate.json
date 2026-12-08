@@ -41,7 +41,7 @@
 			{ "node": "tests/nearby-battlemasters.test.js", "test": "Codex battlemasters feed faction-safe Nearby services, aliases, and menu order" }
 		] },
 		"5539": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "project_rested_forever_s_measured_rates_the_cap_and_the_level_cap" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "learn_rest_rank_reads_whole_ranks_and_refuses_short_logouts_lumps_and_the_cap" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "project_rested_well_rested_ranks_raise_the_rate_and_the_cap" }
 		] },
 		"2414": { "tests": [
