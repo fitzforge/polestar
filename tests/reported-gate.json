@@ -1,6 +1,49 @@
 {
 	"about": "The reported-problems gate (npm run test:reported, tools/reported-gate.js): every player-reported problem that was fixed (closed, or labelled fix-merged, with the confirmed label) and the tests that fail if it comes back. The gate runs these tests with the whole of tests/guides-reported.test.js, the judge's player-report seeds (forge judge seed-tests) and the danger-at-the-spot gate (#1575). A fix for a report adds its issue here with the test that pins it; a report with nothing left to check says why (uncheckable). tests/reported-gate.test.js checks that every test named here exists. seedDrift: the judge's seeds that still assert an earlier form of a guides-reported case that has changed since and passes; the gate lists them and fails only on other seeds, until each is brought up to its case.",
 	"issues": {
+		"2206": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/party-sync.rs", "test": "sync_with_the_gamepad_interface_asks_in_polestar_s_own_dialog_which_waits_to_be_taken" },
+			{ "node": "tests/party-sync-steps.test.js", "test": "with the gamepad interface a request is Polestar's dialog: it waits to be taken, B declines, Accept syncs" }
+		] },
+		"4480": { "tests": [
+			{ "node": "tests/group-finder.test.js", "test": "Find a group sends your quests on the hidden channel, only on the click" },
+			{ "node": "tests/group-finder.test.js", "test": "a player searching for your quest is listed; answered only with \"Let others find me\" on" }
+		] },
+		"4868": { "tests": [
+			{ "node": "tests/data-corrections.test.js", "test": "Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)" }
+		] },
+		"5075": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_plan_lists_visit_spells_next_visits_warning_and_riding_savings" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_panel_opens_beside_class_trainer_and_closes_with_it" }
+		] },
+		"5076": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-upgrades.rs", "test": "route_upgrades_lists_upcoming_quest_rewards_that_beat_equipped_gear_with_step_5076" }
+		] },
+		"5077": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-quest-room.rs", "test": "tidy_list_explains_each_quest_and_abandons_only_what_the_player_ticks_5077" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-quest-room.rs", "test": "tidy_list_never_offers_a_quest_used_by_a_later_step_5077" }
+		] },
+		"5158": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-prompts.rs", "test": "travel_button_says_hearth_a_teleport_s_name_or_use_the_item_with_its_key_or_gamepad_button" }
+		] },
+		"5264": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "every Kernda hand-in of a Timbermaw totem shows only from Neutral with the Timbermaw (#5435)" },
+			{ "node": "tests/guides-reported.test.js", "test": "forever/reputation/timbermaw-hold.guide: no level 58 hold before Neutral (#5435)" }
+		] },
+		"5273": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-prompts.rs", "test": "travel_button_says_hearth_a_teleport_s_name_or_use_the_item_with_its_key_or_gamepad_button" }
+		] },
+		"5361": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/packs-visibility.rs", "test": "multi_pack_suggestions_put_each_pack_s_top_guide_first_polestar_winning_ties_5361" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/packs-visibility.rs", "test": "suggest_from_migration_turns_a_saved_string_into_a_list_5361" }
+		] },
+		"5381": { "tests": [
+			{ "node": "tests/nearby-battlemasters.test.js", "test": "Codex battlemasters feed faction-safe Nearby services, aliases, and menu order" }
+		] },
+		"5539": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "project_rested_forever_s_measured_rates_the_cap_and_the_level_cap" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "project_rested_well_rested_ranks_raise_the_rate_and_the_cap" }
+		] },
 		"2414": { "tests": [
 			{ "node": "tests/data-corrections.test.js", "test": "Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)" }
 		] },

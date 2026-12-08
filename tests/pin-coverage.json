@@ -872,6 +872,30 @@
 		"5355": {
 			"title": "Wrong path to the Undercity Apothecary",
 			"why": "HOLDS (nav): fixed in the walking maps (#5492 in #5520: the drop undercity-apothecarium-drop in rust/crates/forge-nav/src/pack/joins.json, 30 of 31 recorded players); held by the nav eval pathing case uc-apothecarium-faranell-5355 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"4354": {
+			"title": "English text in russian version",
+			"why": "HOLDS (guide text): the Russian translation of the Darkshore steps' underwater Thresher Eyes note, in both Alliance Darkshore guides and the addon's texts (#5166); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
+		"4752": {
+			"title": "Krol'dok Stronghold Quest step 24.",
+			"why": "HOLDS (data): data-only, data/goal-heights.json record rec-2548-26.9-34.9 gives Rise Up!'s (95432) Ogre Miners goal the mine's floor (z 181) from players' recordings (#5635), so the walk goes into the mine, not over the hill; the records' rule is pinned by forge-guide's dsl_heights tests, and the walk itself runs on the walking maps, which are not in the test suites"
+		},
+		"5231": {
+			"title": "Lar'Korwi",
+			"why": "HOLDS (guide text): the Un'Goro steps' tip for The Scent of Lar'korwi says a mate comes out when the player walks onto a ravasaur egg nest west of Torwa (records 5231-larkorwi-mates-nests-alliance and -horde in data/guide-fixes.json, #5462); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
+		},
+		"5284": {
+			"title": "Trisfal Glades Alliance Repair suggestion",
+			"why": "HOLDS (data): data-only, forever-db/corrections/npcs.json marks Argent Quartermaster Hasana (10856) at the Bulwark as Horde from an in-game check (#5457), so Nearby's repair row no longer offers her to Alliance players; it reaches Nearby through the data build and shows in the release's data diff"
+		},
+		"5379": {
+			"title": "\"The Legend of Korrak\" not available at NPC",
+			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json marks The Legend of Korrak (7181) as not seen on Forever (#5457: Warmaster Laggrond refused it to the 9 recorded players who could take it), so Lookup says \"Not seen on Forever yet\"; it reaches Lookup through the data build and shows in the release's data diff"
+		},
+		"5628": {
+			"title": "Bug: Problème de pathfinding avec les ascensseurs",
+			"why": "NOT-A-FIX: closed by its reporter a minute after filing it, with no comment; no change made"
 		}
 	},
 	"records": {
