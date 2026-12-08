@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "{skill:762} (Geselle)",
 	-- {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village · {zone:1412} Mulgore · {skill:762} Riding · {faction:81} Thunder Bluff · {quest:99202} Swift as the Wind
-	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 60 {npc:3690} teaches Journeyman {skill:762} to Tauren for 1,000g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:99202}, as you train: it sends you to {npc:3685} for your free first great kodo. Other races train it at their own race's riding trainer. More great kodos cost 200g each here."] = "",
+	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 60 {npc:3690} teaches Journeyman {skill:762} to Tauren for 1,000g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:99202}, as you train: it sends you to {npc:3685} for your free first great kodo. Other races train it at their own race's riding trainer. More great kodos cost 200g each here."] = "{npc:3690} und die Kodos von {npc:3685} stehen in {area:222}, {zone:1412}. Auf Stufe 60 lehrt {npc:3690} Tauren {skill:762} (Geselle) für 1.000g (10% weniger bei Wohlwollend mit {faction:81}). Nimm die Quest von {npc:3690}, {quest:99202}, beim Training an: Sie schickt dich zu {npc:3685} für deinen kostenlosen ersten großen Kodo. Andere Rassen lernen es beim Reitlehrer ihrer eigenen Rasse. Weitere große Kodos kosten hier je 200g.",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}, Reitlehrer",
 
 	-- Step 2: Your free great kodo
-	["Your free great kodo"] = "",
+	["Your free great kodo"] = "Dein kostenloser großer Kodo",
 	-- {npc:3685} Harb Clawhoof · {quest:99202} Swift as the Wind · {quest:99217} An Epic Ride
-	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "",
-	["pick your great kodo"] = "",
+	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "{npc:3685} nimmt {quest:99202} an und bietet {quest:99217} an: Sprich mit jedem gepanzerten Kodo neben ihm, geh dann zu {npc:3685} zurück und wähle den aus, der dir als Belohnung gefällt.",
+	["pick your great kodo"] = "wähle deinen großen Kodo aus",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Wähle eine Farbe",
 	-- {npc:3685} Harb Clawhoof
-	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "Dein erster großer Kodo ist kostenlos über die Quest oben. {npc:3685} verkauft die anderen Farben (je 200g im Forever-Client): Kauf, welche du willst, oder keine.",
 	-- {item:18793} Great White Kodo
 	["{item:18793}, 200g"] = "{item:18793}, 200g",
 	-- {item:18794} Great Brown Kodo

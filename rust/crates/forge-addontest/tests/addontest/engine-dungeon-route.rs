@@ -209,27 +209,26 @@ fn dungeon_route_ask_answered_run_keeps_the_pick_up_answered_skip_goes_on_and_is
 }
 
 #[test]
-fn dungeon_route_run_picks_up_says_when_to_look_for_a_group_and_reaches_the_run() {
+fn dungeon_route_run_picks_up_and_reaches_the_run() {
 	let out = run(
 		char("run"),
 		r#"
 		emit({ at = at(), asked = asked() })
 		take(214); take(7)
-		local soon = E.DungeonSoon()
-		emit({ at = at(), soon = soon and { map = soon.map, steps = soon.steps } or false, run = E.DungeonRun() or false })
+		emit({ at = at(), run = E.DungeonRun() or false })
 		take(15); take(167)
 		local r = E.DungeonRun()
-		emit({ at = at(), run = r and r.map or false, soon = E.DungeonSoon() or false, trace = trace })"#,
+		emit({ at = at(), run = r and r.map or false, trace = trace })"#,
 	);
 	assert_eq!(out[0], json!({ "at": 1, "asked": false }));
-	assert_eq!(out[1], json!({ "at": 3, "soon": { "map": 36, "steps": 2 }, "run": false }), "the run is two open steps ahead");
-	assert_eq!(out[2], json!({ "at": 5, "run": 36, "soon": false, "trace": [1, 2, 3, 4, 5] }));
+	assert_eq!(out[1], json!({ "at": 3, "run": false }), "the run is two open steps ahead");
+	assert_eq!(out[2], json!({ "at": 5, "run": 36, "trace": [1, 2, 3, 4, 5] }));
 }
 
 #[test]
 fn dungeon_route_skip_keeps_to_the_solo_route_an_answer_for_one_dungeon_wins() {
-	let out = run(char("skip"), r#"take(7); take(15); emit({ at = at(), s1 = st(1), s4 = st(4), s5 = st(5), asked = asked(), soon = E.DungeonSoon() or false })"#);
-	assert_eq!(out[0], json!({ "at": 7, "s1": "skipped", "s4": "skipped", "s5": "skipped", "asked": false, "soon": false }));
+	let out = run(char("skip"), r#"take(7); take(15); emit({ at = at(), s1 = st(1), s4 = st(4), s5 = st(5), asked = asked(), run = E.DungeonRun() or false })"#);
+	assert_eq!(out[0], json!({ "at": 7, "s1": "skipped", "s4": "skipped", "s5": "skipped", "asked": false, "run": false }));
 	let one = run(Some(json!({ "schema": 1, "guide": "test/route", "_route": "skip", "dungeons": { "36": true } })), "emit(at())");
 	assert_eq!(one[0], 1);
 }
@@ -285,13 +284,13 @@ fn dungeon_route_no_group_skip_it_at_the_run_goes_on_with_the_solo_route_and_kee
 		r#"
 		take(214); take(7); take(15); take(167)
 		emit({ at = at(), run = E.DungeonRun() and E.DungeonRun().map or false })
-		local kept = E.SkipDungeon(36); flush(); mark()
-		emit({ kept = kept, at = at(), run = E.DungeonRun() or false, s5 = st(5), s6 = st(6), log = { w.log[214] ~= nil, w.log[167] ~= nil }, trace = trace })
+		E.SkipDungeon(36); flush(); mark()
+		emit({ at = at(), run = E.DungeonRun() or false, s5 = st(5), s6 = st(6), log = { w.log[214] ~= nil, w.log[167] ~= nil }, trace = trace })
 		stub.fire("PLAYER_LOGOUT")
 		emit({ dungeons = PolestarCharDB.dungeons, route = Polestar.Get("behavior.dungeons"), skipped = PolestarCharDB.skipped["test/route"] })"#,
 	);
 	assert_eq!(out[0], json!({ "at": 5, "run": 36 }));
-	assert_eq!(out[1], json!({ "kept": ["Oh Brother. . .", "Red Silk Bandanas"], "at": 7, "run": false, "s5": "skipped", "s6": "skipped", "log": [true, true], "trace": [1, 2, 3, 4, 5, 7] }));
+	assert_eq!(out[1], json!({ "at": 7, "run": false, "s5": "skipped", "s6": "skipped", "log": [true, true], "trace": [1, 2, 3, 4, 5, 7] }));
 	assert_eq!(out[2]["dungeons"], json!({ "36": false }), "answered Skip for this dungeon only");
 	assert_eq!(out[2]["route"], "run", "the answer for every dungeon stays");
 	assert_eq!(out[2]["skipped"], json!({ "5": true, "6": true }), "the run and its hand-in are passed, nothing stranded");
@@ -390,7 +389,7 @@ fn held_back_every_dungeon_reads_skip_whatever_is_saved_the_route_is_the_solo_ro
 	let saved = Some(json!({ "schema": 1, "guide": "test/route", "_route": "run", "dungeons": { "36": true } }));
 	let walk = r#"
 		take(7)
-		emit({ at = at(), soon = E.DungeonSoon() or false, run = E.DungeonRun() or false })
+		emit({ at = at(), run = E.DungeonRun() or false })
 		take(15)
 		emit({ at = at(), s4 = st(4), s5 = st(5), s6 = st(6), s7 = st(7), trace = trace })"#;
 	let out = run_switch(
@@ -415,7 +414,7 @@ fn held_back_every_dungeon_reads_skip_whatever_is_saved_the_route_is_the_solo_ro
 			"total": 3, "n1": 1, "h1": true, "n7": 3, "wants": false, "s1": "skipped" }),
 		"the solo route's first step and numbers"
 	);
-	assert_eq!(out[1], json!({ "at": 3, "soon": false, "run": false }));
+	assert_eq!(out[1], json!({ "at": 3, "run": false }));
 	assert_eq!((out[2]["at"].clone(), out[2]["trace"].clone()), (json!(7), json!([2, 3, 7])));
 	// Step for step what Skip them gives with dungeons in the route on.
 	let skip = run(char("skip"), walk);

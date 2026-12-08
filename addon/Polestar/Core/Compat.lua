@@ -814,6 +814,18 @@ function Compat.AskAbandonQuest(questID)
 	return true
 end
 
+-- Abandon questID directly on an explicit player click from the quest-log
+-- tidy list (UI/QuestRoom.lua, #5077). False when the client offers no way or
+-- the quest is not in the log.
+function Compat.AbandonQuest(questID)
+	local QL = C_QuestLog
+	if not (questID and Compat.IsOnQuest(questID) and QL and QL.SetSelectedQuest and QL.SetAbandonQuest and QL.AbandonQuest) then return false end
+	QL.SetSelectedQuest(questID)
+	QL.SetAbandonQuest()
+	QL.AbandonQuest()
+	return true
+end
+
 -- Share a quest with the party, as the quest log's Share button does. False
 -- when the client offers no way or says it cannot be shared.
 function Compat.ShareQuest(questID)
@@ -1731,6 +1743,21 @@ function Compat.IsAreaExploredAt(uiMapID, x, y)
 	if not (M and M.GetExploredAreaIDsAtPosition and uiMapID and x and y) then return nil end
 	local ids = M.GetExploredAreaIDsAtPosition(uiMapID, vec(x / 100, y / 100))
 	return type(ids) == "table" and #ids > 0
+end
+
+-- The name of an area the character has explored at (x, y) on uiMapID (a
+-- subzone: Roguefeather Den), in the client's language; nil where none is
+-- explored or the client can't tell (Free mode names a stop of several
+-- quests by it).
+function Compat.ExploredAreaName(uiMapID, x, y)
+	local M = C_MapExplorationInfo
+	if not (M and M.GetExploredAreaIDsAtPosition and uiMapID and x and y) then return nil end
+	local ids = M.GetExploredAreaIDsAtPosition(uiMapID, vec(x / 100, y / 100))
+	for _, id in ipairs(type(ids) == "table" and ids or {}) do
+		local name = Compat.GetAreaName(id)
+		if name then return name end
+	end
+	return nil
 end
 
 -- Achievements, including Forever's Legacy Challenges (achievements under

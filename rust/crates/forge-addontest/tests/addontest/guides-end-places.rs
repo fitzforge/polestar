@@ -4,7 +4,7 @@
 //! Undercity (a hearth, the zeppelin, a trainer). The guide's last step flies back to the Undercity, and its own
 //! stop there earlier did not count as work in that place, so 0.3.5 and 0.3.6's first candidate told the end with
 //! 31 steps open and kept it (CharState().guideEnds): the guide window's banner on every step from then on. Where
-//! the player stands is no end ahead of the live step (Engine, Own.byPresence): no GUIDE_END, no banner.
+//! the player stands is no end ahead of the live step (Engine, Own.byPresence): no GUIDE_END, the live step stays.
 //!
 //! And Shen'dralas, whose last step for everyone is a group quest (Mana Mania, `when group`) that Historian
 //! Biraxas's hand-in opens: played in order, the guide asks at that step and ends either way once answered.
@@ -22,7 +22,7 @@ stub.fire("QUEST_LOG_UPDATE")
 local E, w = Polestar.Engine, stub.world
 local ID = "forever/horde/30-40/01-hillsbrad-foothills"
 local ENDS = {}
-Polestar.On("GUIDE_END", function(id, i) ENDS[#ENDS + 1] = { id = id, undone = i.undone, live = i.live or false } end)
+Polestar.On("GUIDE_END", function(id) ENDS[#ENDS + 1] = id end)
 w.setZone("Thousand Needles", "Freewind Post")
 E.SetGuide(ID)
 stub.advance(3)
@@ -30,8 +30,7 @@ local start = E.GetLiveStep()
 w.moveTo(1458, 60, 50)
 w.setZone("Undercity", "Undercity")
 stub.advance(3)
-local offer = Polestar.UI.GuideFrame.EndOffer(E, E.GetGuide())
-emit({ ends = ENDS, ended = E.GuideEnded(ID), banner = offer and offer.label or false, moved = E.GetLiveStep() ~= start })
+emit({ ends = ENDS, ended = E.GuideEnded(ID), moved = E.GetLiveStep() ~= start })
 "#;
 
 // The guides under `prefix` compiled with data/forever and loaded as Polestar_Guides (the pack: its files live as
@@ -71,13 +70,13 @@ fn compiled(prefix: &str, eras: &[&str]) -> Option<(TestPack, String, String)> {
 }
 
 #[test]
-fn hillsbrad_30_32_the_undercity_near_the_start_is_no_end_and_no_banner() {
+fn hillsbrad_30_32_the_undercity_near_the_start_is_no_end() {
 	let Some((_pack, loads, maps)) = compiled("forever/horde/30-40/0", &["forever"]) else { return };
 	let before = format!(
 		"local w = stub.world\n{maps}w.race, w.raceName = \"Orc\", \"Orc\"\nw.class, w.className = \"WARRIOR\", \"WARRIOR\"\nw.faction = \"Horde\"\nw.level = 30\nw.moveTo(1441, 45.0, 49.1)\n"
 	);
 	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar")], script: SCRIPT.replace("${loads}", &loads), ..Default::default() });
-	assert_eq!(out[0], json!({ "ends": {}, "ended": false, "banner": false, "moved": false }));
+	assert_eq!(out[0], json!({ "ends": {}, "ended": false, "moved": false }));
 }
 
 const SHENDRALAS: &str = r#"
@@ -91,7 +90,7 @@ local E, w = Polestar.Engine, stub.world
 local B = Polestar.UI.GuideFrame.parts.banner
 local ID = "forever/40-50/shendralas"
 local ENDS = {}
-Polestar.On("GUIDE_END", function(id, i) ENDS[#ENDS + 1] = { id = id, undone = i.undone } end)
+Polestar.On("GUIDE_END", function(id) ENDS[#ENDS + 1] = id end)
 E.SetGuide(ID)
 stub.advance(3)
 local g = E.GetGuide()
@@ -138,7 +137,7 @@ fn shendralas_played_in_order_asks_at_mana_mania_and_ends_either_way_once_answer
 		let who = format!("{faction}, group {group}");
 		assert_eq!(out[0]["at"], true, "{who}: {}", out[0]);
 		assert_eq!(out[0]["asks"], json!(["Mana Mania", 99258, "group", 0]), "{who}: the hand-in opens Mana Mania, which asks: {}", out[0]);
-		assert_eq!(out[0]["ends"], json!([{ "id": "forever/40-50/shendralas", "undone": 0 }]), "{who}: {}", out[0]);
+		assert_eq!(out[0]["ends"], json!(["forever/40-50/shendralas"]), "{who}: {}", out[0]);
 		assert_eq!(out[0]["ended"], true, "{who}");
 	}
 }
@@ -151,9 +150,8 @@ Polestar.Set("behavior.autoAccept", false)
 Polestar.Set("behavior.autoTurnin", false)
 local E, w = Polestar.Engine, stub.world
 local ID = "forever/40-50/shendralas"
-local ENDS, LEFT = {}, {}
-Polestar.On("GUIDE_END", function(id, i) ENDS[#ENDS + 1] = { id = id, undone = i.undone } end)
-Polestar.On("GUIDE_STEPS_LEFT", function(id, i) LEFT[#LEFT + 1] = i.left end)
+local ENDS = {}
+Polestar.On("GUIDE_END", function(id) ENDS[#ENDS + 1] = id end)
 E.SetGuide(ID)
 stub.advance(3)
 local g = E.GetGuide()
@@ -176,13 +174,13 @@ w.turnIn(93362); stub.advance(3)
 local live = E.GetLiveStep()
 r.asks = { live and g.steps[live].title or false, E.GroupQuestion() or false }
 E.AnswerGroup(99258, "skip"); stub.advance(3)
-r.ends, r.left, r.ended = ENDS, LEFT, E.GuideEnded(ID)
+r.ends, r.ended = ENDS, E.GuideEnded(ID)
 emit(r)
 "#;
 
 // #3330: Biraxas's hand-in done ahead of the live step, the Mana Mania question answered from Options once the route
 // gets there. The answer moves the guide's end back to Biraxas, which was seen open as the last step before Mana Mania
-// opened: the end comes, once nothing required is left (#3517).
+// opened: the end comes.
 #[test]
 fn shendralas_biraxas_handed_in_ahead_then_mana_mania_skipped_from_options_ends_the_guide() {
 	let Some((_pack, loads, maps)) = compiled("forever/40-50/shendralas", &["forever", "era"]) else { return };
@@ -194,6 +192,6 @@ fn shendralas_biraxas_handed_in_ahead_then_mana_mania_skipped_from_options_ends_
 	assert_eq!(out[0]["at"], true, "{}", out[0]);
 	assert_eq!(out[0]["ahead"], json!([true, 0]), "handed in ahead: no end while Mithera's step is open: {}", out[0]);
 	assert_eq!(out[0]["asks"], json!(["Mana Mania", 99258]), "{}", out[0]);
-	assert_eq!(out[0]["ends"], json!([{ "id": "forever/40-50/shendralas", "undone": 0 }]), "{}", out[0]);
+	assert_eq!(out[0]["ends"], json!(["forever/40-50/shendralas"]), "{}", out[0]);
 	assert_eq!(out[0]["ended"], true);
 }

@@ -555,6 +555,19 @@ emit({ area = area ~= nil, sub = railSub, rail = railAlt, compactAlt = row.Alt:I
 	assert.ok(!/spots/.test(String(out.compactSub)), `compact sub: ${out.compactSub}`);
 });
 
+// The spots line goes under Atlas; a drop chance after it on the same line (UI.GoalSubline) stays.
+test('an area goal under Atlas keeps its drop chance when its spots line goes', () => {
+	const out = hooks(`
+local row = parts.rows[1]
+local goal = { index = 1, t = "collect", text = "Goretusk Snout", subject = "Goretusk Snout", spots = 39, spread = true, status = "active", quest = 22 }
+local area = Polestar.UI.AreaLine(goal)
+row.Sub:SetText(area .. "  ·  drops 37–40%")
+row.Sub:Show()
+h.guideRow(row, goal, { current = true })
+emit({ sub = row.Sub:IsShown() and row.Sub:GetText() or false })`);
+	assert.equal(out.sub, 'Drops 37–40%');
+});
+
 test("While you're here keeps its line: no step line or × of its own, the count by the distance", () => {
 	const out = hooks(`
 local GF = Polestar.UI.GuideFrame
@@ -1411,7 +1424,7 @@ emit({ plain = plain, large = large, atlasLarge = atlasLarge, after = goalSize()
 // lights with its own selected card (Theme.KitRowLit) wears that card alone:
 // the mark's wash over it ran out past the card's inset.
 test('under Atlas a game look draws no title band and no wash over its lit goal', () => {
-	const run = (layout) => runAddon({
+	const run = (skin, layout) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
 		script: `${GUIDE}
@@ -1421,7 +1434,7 @@ local header
 local kitHeader = T.KitHeader
 T.KitHeader = function(f, shown) if f == T.GuideParts().person then header = shown end return kitHeader(f, shown) end
 Polestar.Set("ui.shown", true)
-Polestar.Set("ui.skin", "forever")
+Polestar.Set("ui.skin", "${skin}")
 ${layout ? `T.SetLayout("${layout}")` : ''}
 GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1)
 GF.ApplyStyle()
@@ -1443,17 +1456,21 @@ end
 emit({ kit = T.Kit() ~= nil, header = header, kitLit = rawget(r, "psKitLit") or false, wash = l and l:IsShown() or false, mark = r.Mark:IsShown(),
 	count = count, inset = T.Metric("guideLitInset", 4), litInset = GF.LookSpace("litInset", T.Metric("guideLitInset", 4)) })`,
 	}).emitted[0];
-	const atlas = run('atlas');
+	const atlas = run('forever', 'atlas');
 	assert.equal(atlas.kit, true, 'the Forever kit is in use');
 	assert.equal(atlas.header, false, 'Atlas: no quest tracker band behind the title');
-	assert.equal(atlas.kitLit, true, 'the kit lights the goal to do now');
-	assert.equal(atlas.mark, true, 'the goal is marked');
-	assert.equal(atlas.wash, false, 'no wash over the kit-lit goal');
 	assert.equal(atlas.count.top, true, "the count sits on the text's first line");
-	assert.equal(atlas.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
-	const plain = run(null);
+	const plain = run('forever', null);
 	assert.equal(plain.header, true, "Polestar's own layout keeps the band");
-	assert.equal(plain.litInset, plain.inset, "Polestar's own layout keeps the look's inset");
+	// A game look with a kit-lit goal (Blizzard, Classic): no wash over its art,
+	// and the layout sets its inset to the row's edges.
+	const lit = run('blizzard', 'atlas');
+	assert.equal(lit.kitLit, true, 'the kit lights the goal to do now');
+	assert.equal(lit.mark, true, 'the goal is marked');
+	assert.equal(lit.wash, false, 'no wash over the kit-lit goal');
+	assert.equal(lit.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
+	const litPlain = run('blizzard', null);
+	assert.equal(litPlain.litInset, litPlain.inset, "Polestar's own layout keeps the look's inset");
 });
 
 // Still to do's carried row reads as Optional's rows do: one line, the XP on

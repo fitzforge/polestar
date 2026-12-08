@@ -2768,7 +2768,7 @@
 				"y": 32.93,
 				"frame": "era"
 			},
-			"note": "Test of Faith (1149): taking it from Dorn Plainstalker puts the player on a high cliff in western Thousand Needles, and the leap counts only from the end of the wooden planks there (the game's area trigger 246, the objective's point). The complete goal had no point, so the arrow led back to Dorn, 1,250 yd east, and a player jumped from the wrong spot and died.",
+			"note": "Test of Faith (1149): taking it from Dorn Plainstalker puts the player on a high cliff in western Thousand Needles, and the leap counts only from the end of the wooden planks there (the game's area trigger 246, the objective's point). The complete goal had no point, so the arrow led back to Dorn, 1,250 yd east, and a player jumped from the wrong spot and died. #5519: the Thousand Needles guide's catch-up step (`when !turnedin 1149`) had the same bare complete and a tip putting the planks beside Dorn; its seed copy now has the point too.",
 			"source": [
 				{
 					"kind": "in-game-check",
