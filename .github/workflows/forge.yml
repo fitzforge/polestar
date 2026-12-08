@@ -25,7 +25,8 @@ name: Forge
 # the maintainers' machine needn't run there). The self-hosted jobs install nothing (the toolchains are there,
 # read-only) and save no Rust cache for the same reason.
 # A push to train/** is a batch pre-test (the maintainers' merge train: a batch merged onto next, tested before it
-# merges): it runs as a push to next does, but builds no release and saves no cache.
+# merges): it runs as a push to next does, but on GitHub's runners (several batches are in flight at once, and their
+# jobs run side by side there), and builds no release and saves no cache.
 on:
   push:
     branches: [main, next, "train/**"]
@@ -62,9 +63,11 @@ jobs:
   # the script, runs everything, but a push to next whose tree a batch pre-test's run passed
   # (`forge=pretested`, tools/ci-lane.js --pretested): the merge train merged that tree as tested, so the
   # jobs on the maintainers' runner are not run on it again, and the runner goes on to the next pre-test.
+  # It runs on GitHub's runners for every event: a minute of git and node, which on the maintainers' runner would
+  # wait behind a batch pre-test's suites before next's run could even pick its lane.
   lane:
     name: Forge lane
-    runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     # actions: read lists forge.yml's runs (a pre-test's on the same tree).
     permissions:
@@ -123,7 +126,7 @@ jobs:
     name: Rust suites
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -145,7 +148,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
-          save-if: ${{ runner.environment == 'github-hosted' }}
+          save-if: ${{ runner.environment == 'github-hosted' && !startsWith(github.ref, 'refs/heads/train/') }}
 
       - name: Format
         run: cargo fmt --all --check
@@ -255,7 +258,7 @@ jobs:
     name: Addon tests ${{ matrix.shard }}/3
     needs: [lane, addontest-bin]
     if: needs.lane.outputs.forge != 'pretested'
-    runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -299,7 +302,7 @@ jobs:
     name: Format, lints, tests
     needs: [lane, rust, addontest-bin, addontest]
     if: ${{ !cancelled() }}
-    runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       # A draft: the Rust format alone (rustfmt reads the sources, nothing is built).
@@ -362,7 +365,7 @@ jobs:
     name: Minimum Rust version
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -383,7 +386,7 @@ jobs:
         with:
           workspaces: rust
           key: msrv
-          save-if: ${{ runner.environment == 'github-hosted' }}
+          save-if: ${{ runner.environment == 'github-hosted' && !startsWith(github.ref, 'refs/heads/train/') }}
 
       - name: Check
         run: cargo +${{ steps.rv.outputs.version }} check --locked --workspace
@@ -392,7 +395,7 @@ jobs:
     name: wasm32 build
     needs: lane
     if: needs.lane.outputs.forge == 'run'
-    runs-on: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/next' || startsWith(github.ref, 'refs/heads/train/')) && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('["self-hosted", "polestar-next"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -415,7 +418,7 @@ jobs:
         with:
           workspaces: rust
           key: wasm32
-          save-if: ${{ runner.environment == 'github-hosted' }}
+          save-if: ${{ runner.environment == 'github-hosted' && !startsWith(github.ref, 'refs/heads/train/') }}
 
       # Every crate but the native-only ones (forge and forge-data: vendored Lua, the client
       # install), without their `native` feature.
