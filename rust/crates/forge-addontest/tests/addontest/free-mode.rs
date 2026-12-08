@@ -666,7 +666,7 @@ emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, detail
 
 // Balanced (Polestar_FreeMode/Order.lua), from 45,50: the Field Rats 20 yd west, the Ridge Gnolls 200 yd east.
 // Gnoll Trouble alone loses to the nearer Rat Problem; with Gnoll Ears and Gnoll Bounty on the same gnolls, the
-// gnolls are one stop for three quests and come first. Nearest takes the rats either way.
+// gnolls are one stop for three quests (one step) and come first. Nearest takes the rats either way.
 #[test]
 fn balanced_takes_a_stop_several_quests_share_before_a_nearer_lone_one() {
 	let script = |quests: &str, rule: &str| {
@@ -677,7 +677,7 @@ Polestar.Set("free.pick", "{rule}")
 take({quests})
 assert(F.Start())
 stub.advance(1)
-emit({{ first = titles()[1], why = F.Why() }})
+emit({{ first = F.Route()[1].title, why = F.Why() }})
 "#
 		))
 	};

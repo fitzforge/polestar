@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 31] = [
+const QUEST_FIELDS: [&str; 33] = [
 	"title",
 	"level",
 	"minLevel",
@@ -570,10 +570,17 @@ const QUEST_FIELDS: [&str; 31] = [
 	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
 	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
 	"unseen",
+	// Its giver offers it only once a letter has reached the character's mailbox in a capital city, which comes when
+	// the character visits one after meeting its level and earlier quests (#5228: Fahrad's Fool Me Twice). The
+	// Codex's `b`: an accept built from the Codex says so on its goal.
+	"byLetter",
 	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
 	"kind",
 	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
 	"area",
+	// The item that calls the quest's ender up wherever it is used (#5239: Talvash's Phial of Scrying, whose scrying
+	// bowl takes Find the Gems). The Codex's `E<item>`: the hand-in guide hands it in where the player stands.
+	"endItem",
 ];
 
 struct Ck<'a> {
@@ -878,7 +885,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.err(&a, "must be text");
 					}
 				}
-				"escort" | "direct" | "unseen" => {
+				"escort" | "direct" | "unseen" | "byLetter" => {
 					if !matches!(v, V::Bool(_)) {
 						ck.err(&a, format!("{k} is true or false"));
 					}
@@ -903,7 +910,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.refers(&a, "quests", &v);
 					}
 				}
-				"sourceItem" => {
+				"sourceItem" | "endItem" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "items", &v);
 					}
@@ -1591,12 +1598,15 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 				return;
 			}
 			Some("knows") => return,
+			// A standing with a faction (#5435: Kernda takes the Timbermaw totems from Neutral), as the
+			// guides' own `when rep "Timbermaw Hold" Neutral`.
+			Some("rep") if !text.starts_with('!') => return,
 			_ => {}
 		}
 	}
 	ck.err(
 		at,
-		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q` or `[!]has I [xN]`", show(when)),
+		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q`, `[!]has I [xN]` or `rep <Faction> <Standing>`", show(when)),
 	);
 }
 
@@ -1610,7 +1620,8 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 /// `when: "level>=N"`: the goal's step shows only from that level (optional work above the level the route
 /// plays it at, #977); `when: "onquest Q[,Q...]"`: only while one of the quests is in the log; `when: "[!]knows S"`:
 /// only while the character knows (or, with `!`, does not know) spell S (#1867: a camp item already learned);
-/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952). `at: { guide,
+/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952);
+/// `when: "rep <Faction> <Standing>"`: only from that standing (#5435: Kernda takes the Timbermaw totems from Neutral). `at: { guide,
 /// goal: fly, fly }` (a `when` only, #1676): the flight step `fly "<fly>"` of that guide (`guide` its id), e.g.
 /// a trip only those quests need. `background: { title, tip?, mobs: [npc], mention?, finish: { title, tip?, map, x, y } }`
 /// (an objective only, #1135): a zone-wide, slow collection: the writer lists the objective on the way
@@ -2399,6 +2410,15 @@ mod tests {
 		assert_eq!(bad.len(), 1, "{bad:?}");
 	}
 
+	// #5228: a quest its giver offers only once a letter has come (Fool Me Twice): a flag, true or false.
+	#[test]
+	fn by_letter_is_a_flag_5228() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 5228" }, "note": "offered after the letter""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": "yes" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
 	// A quest's kind and log area for the Codex: one of its kinds, a whole AreaTable id.
 	#[test]
 	fn kind_is_one_of_the_codex_kinds_and_area_a_whole_number() {
@@ -2438,6 +2458,22 @@ mod tests {
 		assert_eq!(i.get("41").get("drops").get("npc").get("20").num(), 25.0, "a known dropper keeps its rate");
 		let st: Vec<(String, &str)> = a.entries.iter().map(|e| (format!("{} {}", e.section, e.id), e.state)).collect();
 		assert_eq!(st, vec![("quests 10".into(), "applied"), ("items 40".into(), "applied"), ("items 41".into(), "redundant")]);
+	}
+
+	// Find the Gems (2201, #5239): Talvash's Phial of Scrying calls the scrying bowl up wherever it is used. `endItem`
+	// is a quest field the check accepts, naming an item the data has; the correction sets it.
+	#[test]
+	fn end_item_is_a_quest_field_naming_an_item_5239() {
+		let src = r#""source": [{ "kind": "recording", "ref": "8 people" }], "note": "the phial calls the bowl up""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 41 }}, {src} }} }} }}"#)), None, None);
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.endItem")), "{bad:?}");
+		let c = parse_json(r#"{ "quests": { "10": { "set": { "endItem": 40 } } } }"#).unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let Some(q) = quests.as_obj() else { panic!() };
+		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
+		assert_eq!(q.get("10").get("endItem").num(), 40.0);
 	}
 
 	#[test]
@@ -2576,7 +2612,18 @@ mod tests {
 		let src = r#""source": { "kind": "in-game-check", "ref": "issue #3596" }, "note": "checked""#;
 		let record = |condition: &str, extra: &str| format!(r#"{{ "fixes": [ {{ "id": "condition", "at": {{ "quest": 10, "goal": "accept" }}, "when": {condition}{extra}, {src} }} ] }}"#);
 		for extra in ["", r#", "tip": "A tip.""#] {
-			for good in [r#""level>=14.5""#, r#""group 10""#, r#""!group 10""#, r#""has 40""#, r#""has 40 x2""#, r#""onquest 10,11""#, r#""!complete 11""#, r#""!knows 123""#] {
+			for good in [
+				r#""level>=14.5""#,
+				r#""group 10""#,
+				r#""!group 10""#,
+				r#""has 40""#,
+				r#""has 40 x2""#,
+				r#""onquest 10,11""#,
+				r#""!complete 11""#,
+				r#""!knows 123""#,
+				r#""rep \"Timbermaw Hold\" Neutral""#,
+				r#""rep 576 Friendly""#,
+			] {
 				let f = record_findings(None, Some(&record(good, extra)));
 				assert!(f.is_empty(), "{good} {extra}: {f:?}");
 			}
@@ -2591,6 +2638,9 @@ mod tests {
 				r#""!!complete 10""#,
 				r#""onquest 10,""#,
 				r#""onquest 12""#,
+				r#""rep \"Timbermaw Hold\"""#,
+				r#""rep \"Timbermaw Hold\" Friendlyish""#,
+				r#""!rep \"Timbermaw Hold\" Neutral""#,
 				"null",
 				"42",
 			] {

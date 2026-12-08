@@ -55,5 +55,21 @@ return {
 			prepare = function() if PolestarQuestRoom then PolestarQuestRoom:Hide() end end,
 			probe = function() return PolestarQuestRoom ~= nil and PolestarQuestRoom:IsShown() and true or false end,
 			cleanup = function() if PolestarQuestRoom then PolestarQuestRoom:Hide() end end },
+		-- Class trainer panel opens on TRAINER_SHOW at a Warrior trainer (911: Llane Beshere) when on.
+		["qol.trainerPanel"] = function()
+			local realGuid, realTrade, realNum, realInfo = UnitGUID, IsTradeskillTrainer, GetNumTrainerServices, GetTrainerServiceInfo
+			UnitGUID = function(u) if u == "npc" then return "Creature-0-0-0-0-911-0" end; return realGuid and realGuid(u) end
+			IsTradeskillTrainer = function() return false end
+			GetNumTrainerServices = function() return 0 end
+			GetTrainerServiceInfo = function() end
+			stub.fire("TRAINER_SHOW")
+			stub.advance(0.1)
+			local f = Polestar.UI.TrainerPanel.Frame()
+			local shown = f ~= nil and f:IsShown() and true or false
+			stub.fire("TRAINER_CLOSED")
+			stub.advance(0.1)
+			UnitGUID, IsTradeskillTrainer, GetNumTrainerServices, GetTrainerServiceInfo = realGuid, realTrade, realNum, realInfo
+			return shown
+		end,
 	},
 }

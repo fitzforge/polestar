@@ -10,7 +10,7 @@ return {
 	-- {quest:63} Call of Water
 	["{quest:63} (Horde)"] = "{quest:63} (Horde)",
 	-- {item:5177} Water Totem · {spell:5394} Healing Stream Totem
-	["The {item:5177} that lets you place water totems, and {spell:5394} with it."] = "{item:5177}, mit dem du Wassertotems aufstellen kannst, und dazu {spell:5394}.",
+	["The {item:5177} that lets you place water totems, and {spell:5394} with it."] = "Das {item:5177}, mit dem du Wassertotems aufstellen kannst, und dazu {spell:5394}.",
 
 	-- Step 1: Searn Firewarder
 	-- {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom · {npc:5901} Islen Waterseer · {zone:1413} Barrens · {area:362} Razor Hill
@@ -98,7 +98,7 @@ return {
 	-- {npc:5895} Minor Manifestation of Water
 	["The {npc:5895}"] = "{npc:5895}",
 	-- {object:113791} Brazier of Everfount · {npc:5895} Minor Manifestation of Water · {spell:8202} Sapta Sight · {item:7813} Shard of Water · {npc:5901} Islen Waterseer · {quest:63} Call of Water · {item:6637} Water Sapta · {npc:7007} Tiev Mordune
-	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "",
+	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "Das {object:113791} nimmt die Armreifen und die Beute. Wenige Sekunden später erhebt sich der reine {npc:5895} auf dem Stein in der Mitte des Teichs: nur sichtbar, solange {spell:8202} dauert, und er gibt das {item:7813} für {npc:5901}. Ist er zuerst weg, gibt {npc:5901}s {quest:63} einen frischen {item:6637} für {npc:7007}, direkt westlich des Schreins, der den Geist zurückruft.",
 
 	-- Step 20: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet · {item:5177} Water Totem
