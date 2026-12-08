@@ -18180,7 +18180,7 @@ function Own.hereStranded(list, n, live)
 				n = n + 1
 				list[n] = { s = Own.STRAND_STEP, g = q, goal = goal, kind = "turnin", left = 0, places = 1,
 					npcs = false, seen = false, spot = false, d = false, pick = 0,
-					budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, near = false, key = "t" .. q,
+					budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false, key = "t" .. q,
 					sub = later and L["Handed in later on the route"] or L["Not handed in on the route ahead"],
 					on = false, since = 0, yards = 0, serial = 0, view = false }
 			end
@@ -18254,7 +18254,7 @@ function Own.hereOffRoute(list, n, live)
 							n = n + 1
 							list[n] = { s = Own.OFF_STEP, g = g, goal = goal, kind = "work", left = o.numRequired - o.numFulfilled, places = #goal.spots,
 								npcs = Own.hereNpcsOf(goal), wait = false, seen = false, spot = false, d = false, pick = 0,
-								budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, near = false,
+								budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false,
 								key = q .. ":o" .. line,
 								sub = later and L["Handed in later on the route"] or L["Not handed in on the route ahead"],
 								tip = L["A quest in your log with an objective nearby that the route doesn't do here."],
@@ -18310,7 +18310,7 @@ function Own.hereNext(list, n)
 					n = n + 1
 					list[n] = { s = Own.NEXT_STEP, g = q, goal = goal, kind = "take", left = 0, places = 1,
 						npcs = false, seen = false, spot = false, d = false, pick = 0,
-						budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, near = false, key = "a" .. q,
+						budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false, key = "a" .. q,
 						sub = L["For %s, later on your route."]:format(g.title or g.id), later = g,
 						tip = L["A guide later on your route takes this quest here: taken now, its step is done when you get there."],
 						on = false, since = 0, yards = 0, serial = 0, view = false }
@@ -18370,7 +18370,7 @@ function Own.hereDungeons(list, n)
 				n = n + 1
 				list[n] = { s = Own.DUNGEON_STEP, g = q, goal = goal, kind = "take", left = 0, places = 1,
 					npcs = false, seen = false, spot = false, d = false, pick = 0,
-					budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, near = false, key = "a" .. q,
+					budget = Own.hereSeconds, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false, key = "a" .. q,
 					sub = L["For %s (levels %s), to carry until then"]:format(t.name or t.key, range), dungeon = t.key,
 					tip = t.forQuest and L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."]:format(t.name or t.key)
 						or L["A quest for %s: take it as you pass, and it is in your log when you get there."]:format(t.name or t.key),
@@ -18450,7 +18450,7 @@ function Own.hereDirect(list, n, live, nearTo)
 				list[n] = { s = s, g = g, goal = goal, kind = "turnin", left = 0, places = 1,
 					npcs = false, seen = false, spot = false, d = false, pick = 0,
 					budget = Own.hereSeconds, xp = false, soon = ahead and Own.hereSoonOf(s, goal, live) or false, visit = false,
-					detour = 0, town = false, near = not ahead or s <= nearTo, key = "t" .. q,
+					detour = 0, town = false, capital = false, near = not ahead or s <= nearTo, key = "t" .. q,
 					on = false, since = 0, yards = 0, serial = 0, view = false }
 			end
 		end
@@ -18679,7 +18679,7 @@ function Own.hereCollect(list, live, pc)
 						if visit and budget > 0 then budget = budget + visit.credit end
 						list[n] = { s = s, g = g, goal = goal, kind = kind, left = left, places = spots and #spots or 1,
 							npcs = kind == "work" and Own.hereNpcsOf(goal), wait = wait, supply = supply, seen = false, spot = false, d = false, pick = 0,
-							budget = budget, xp = xp or false, soon = soon or false, visit = visit, detour = 0, town = false, near = back or s <= nearTo,
+							budget = budget, xp = xp or false, soon = soon or false, visit = visit, detour = 0, town = false, capital = false, near = back or s <= nearTo,
 							-- opened: a pick-up a profession learned since opened behind the player (Own.noteOpened).
 							opened = fresh,
 							-- A shown line's: on, since (its time), yards (shown), serial (`appeared`), view.
@@ -18852,6 +18852,7 @@ function Own.hereDistance(e, c, px, py)
 		end
 		e.seen = seen
 		if seen and not (best and best <= Own.HERE_SEEN) then best = Own.HERE_SEEN end
+		e.capital = Own.hereCapital(goal)
 		return best
 	end
 	local gc, gx, gy = goalWorld(goal)
@@ -18867,7 +18868,8 @@ function Own.hereDistance(e, c, px, py)
 		if d > Own.HERE_SEEN then d = Own.HERE_SEEN end
 	end
 	e.detour = Own.hereDetour(c, px, py, gx, gy, d)
-	e.town = d <= Own.HERE_TOWN and Own.hereResting()
+	e.capital = e.kind ~= "vendor" and Own.hereCapital(goal) or false
+	e.town = e.capital or (d <= Own.HERE_TOWN and Own.hereResting())
 	return d
 end
 
@@ -18905,18 +18907,30 @@ function Own.hereResting()
 	return IsResting ~= nil and Compat().Readable(IsResting()) == true
 end
 
+-- Whether the player and `goal` are in the same capital city (Own.CITY_WATERS:
+-- Stormwind, Orgrimmar, Ironforge, Thunder Bluff, Darnassus, Undercity; #4283).
+-- Allocation-free.
+function Own.hereCapital(goal)
+	local map = goal and goal.map
+	if not (map and Own.CITY_WATERS[map]) then return false end
+	local C = Compat()
+	return C.GetBestMapForUnit and C.GetBestMapForUnit("player") == map or false
+end
+
 -- Whether candidate e, d yards off (Own.hereDistance's), is in reach: an
 -- objective or a gathering spot (HERE_RADIAL) within
--- behavior.whileHereRadius yards; a hand-in, a pick-up or a flight master in
--- the player's town or at most its seconds out of the way (0: in town only),
--- never past HERE_FAR (a flight master: e.far, Own.hereFlyBuild).
+-- behavior.whileHereRadius yards (or anywhere in the same capital city, #4283);
+-- a hand-in, a pick-up or a flight master in the player's capital city, in the
+-- player's town, or at most its seconds out of the way (0: in town only),
+-- never past HERE_FAR outside a capital (a flight master: e.far, Own.hereFlyBuild).
 Own.HERE_RADIAL = { work = true, gather = true, tab = true }
 function Own.hereIn(e, d)
 	if not Own.HERE_RADIAL[e.kind] then
 		if Own.hereAt(e, d) then return true end
+		if e.capital then return not e.soon end
 		return not e.soon and d <= (e.far or Own.HERE_FAR) and (e.town or (e.budget > 0 and e.detour <= e.budget))
 	end
-	return d <= (Own.hereRadius or 180)
+	return e.capital or d <= (Own.hereRadius or 180)
 end
 
 -- Whether hand-in e, d yards off, is at its NPC (HERE_AT yards) while its
@@ -18931,14 +18945,17 @@ end
 -- never at its NPC (Own.hereAt), one the route reaches anyway (e.soon) past
 -- HERE_CLEAR times HERE_AT, else past HERE_CLEAR times HERE_FAR (e.far), or
 -- out of town with its detour past HERE_CLEAR times its seconds and
--- HERE_SLACK more; never further than HERE_CLEAR_MAX.
+-- HERE_SLACK more; never further than HERE_CLEAR_MAX. A line in the player's
+-- current capital city holds until the player leaves that city (#4283).
 function Own.herePast(e, d)
 	local clear, top = Own.HERE_CLEAR, Own.HERE_CLEAR_MAX
 	if not Own.HERE_RADIAL[e.kind] then
 		if Own.hereAt(e, d) then return false end
 		if e.soon then return d > Own.HERE_AT * clear end
+		if e.capital then return false end
 		return d > math.min((e.far or Own.HERE_FAR) * clear, top) or (not e.town and e.detour > e.budget * clear + Own.HERE_SLACK)
 	end
+	if e.capital then return false end
 	return d > math.min((Own.hereRadius or 180) * clear, top)
 end
 
@@ -19000,6 +19017,7 @@ end
 -- an NPC across a river is minutes out of the way, a few yards off. No
 -- answer from the router lets the straight lines' word stand.
 function Own.hereTurninOk(e, d)
+	if e.capital then return true end
 	local goal, nav = e.goal, ns.Nav
 	local W = nav and nav.walk
 	if goal.z and W and W.Floor then
@@ -19044,7 +19062,7 @@ function Own.hereMayShow(e, d)
 		Own.hereWalked[e.goal] = nil
 		return true
 	end
-	if e.seen then return true end
+	if e.seen or e.capital then return true end
 	local nav = ns.Nav
 	if not (nav and nav.EstimateTravel) then return true end
 	local goal, s, to = e.goal, e.spot, Own.hereTo
@@ -19596,7 +19614,7 @@ function Engine.WhileHereState()
 			local w = Own.hereWalked[best.goal]
 			st.why = ("turned away (%s; checked again in %d s or %d yd)"):format(w.why == "floor" and "another floor"
 				or w.why == "walk" and "a long way round" or "the walk is too far out of the way", Own.HERE_RECHECK, Own.HERE_REPICK)
-		elseif best and best.kind ~= "work" and bestD > Own.HERE_FAR then
+		elseif best and best.kind ~= "work" and not best.capital and bestD > Own.HERE_FAR then
 			st.why = ("too far for a hand-in or pick-up (over %d yd)"):format(Own.HERE_FAR)
 		elseif best and best.kind ~= "work" and best.soon and not Own.hereIn(best, bestD) then
 			st.why = ("left to the route (it goes there next; shows within %d yd)"):format(Own.HERE_AT)
@@ -19727,7 +19745,7 @@ function Own.hereFlyOf(node)
 		-- map frames are loaded.
 		if node.c and node.wx and node.wy then worldOf[goal] = { node.c, node.wx, node.wy } end
 		e = { s = Own.FLY_STEP, g = node.id, goal = goal, kind = "flight", left = 0, places = 1, npcs = false, seen = false, spot = false,
-			d = false, pick = 0, budget = 0, far = Own.HERE_FAR, xp = false, soon = false, visit = false, detour = 0, town = false, near = false,
+			d = false, pick = 0, budget = 0, far = Own.HERE_FAR, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false,
 			on = false, since = 0, yards = 0, serial = 0, view = false }
 		Own.hereFlyEntries[node] = e
 	end
@@ -19901,7 +19919,7 @@ function Own.hereGatherOf(k)
 	if not e then
 		local goal = { t = "gather", gatherKind = k, text = Own.hereGatherText(k, false) }
 		e = { s = Own.GATHER_STEP, g = k, goal = goal, kind = "gather", left = 0, places = 1, npcs = false, seen = false, spot = false,
-			d = false, pick = 0, budget = 0, xp = false, soon = false, visit = false, detour = 0, town = false, near = false,
+			d = false, pick = 0, budget = 0, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false,
 			on = false, since = 0, yards = 0, serial = 0, view = false }
 		Own.hereGatherEntries[k] = e
 	end
@@ -20063,7 +20081,7 @@ function Own.hereTabOf(id, item)
 	if not e then
 		local goal = { t = "tabitem", item = item, text = "" }
 		e = { s = Own.TAB_STEP, g = item, goal = goal, kind = "tab", left = 0, places = 1, npcs = false, seen = false, spot = false,
-			d = false, pick = 0, budget = 0, xp = false, soon = false, visit = false, detour = 0, town = false, near = false,
+			d = false, pick = 0, budget = 0, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false,
 			on = false, since = 0, yards = 0, serial = 0, view = false, built = 0, where = NONE, have = 0, need = 0, name = "", itemName = "", npc = false }
 		Own.hereTabEntries[key] = e
 	end
@@ -20264,7 +20282,7 @@ function Own.hereVendorOf(kind)
 		local goal = { t = kind == "rune" and "sell" or kind, text = "" } -- (a rune stop has the merchant's icon)
 		-- g: the kind's place in VENDOR_KINDS (a goal index is a number wherever a waypoint goes, Nav/Walk.lua's too).
 		e = { s = Own.VENDOR_STEP, g = kind == "repair" and 1 or kind == "sell" and 2 or 3, goal = goal, kind = kind, left = 0, places = 1, npcs = false, seen = false, spot = false,
-			d = false, pick = 0, budget = 0, xp = false, soon = false, visit = false, detour = 0, town = false, near = false,
+			d = false, pick = 0, budget = 0, xp = false, soon = false, visit = false, detour = 0, town = false, capital = false, near = false,
 			on = false, since = 0, yards = 0, serial = 0, view = false,
 			list = false, p = false, pc = false, px = 0, py = 0, free = 0, want = 0, worn = 100, both = false }
 		Own.hereVendorEntries[kind] = e
