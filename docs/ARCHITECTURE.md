@@ -7913,13 +7913,13 @@ The four marker layers (`availableQuests`, `mapObjectives`, `turnInMarkers`,
 ### Auction house buys (Quests/AuctionBuys.lua, UI/AuctionBuys.lua)
 
 The quest items the character can buy at an auction house instead of
-farming them (`qol.auctionBuys`, on by default; Questing → Quests → Quest log
-and tooltips). The data side reads the running guide, the quest log, the
+farming them (`qol.auctionBuys`, on by default in Questing → Quests → Quest
+items). The data side reads the running guide, the quest log, the
 quest database and the client; the screen side shows three things.
 
 ```lua
 Polestar.AuctionBuys.On()
-Polestar.AuctionBuys.List(scope) -> list, pending   -- scope "guide" | "all" (and the rest of the quest log)
+Polestar.AuctionBuys.List(scope) -> list, pending   -- "guide" | "all" (includes quest log) | nil (player's setting)
     -- { { item, name, need, have, count, quests = { { id, title } }, why, kills, skill } }, guide order then log order;
     -- why "farm" (kills) | "gather" (skill: Herbalism 182 or Mining 186, not known) | "made" | "ah"
 Polestar.AuctionBuys.Judge(itemID, count, goal, buys) -> why, kills, skill | false | nil (not known yet)
@@ -7970,7 +7970,9 @@ The rule. An item is an auction house buy when it is all of:
    or a gift the guide knows a way to).
 
 Cached auction prices only supply estimates and totals; they never make
-an item eligible.
+an item eligible. In Settings → Questing → Quests → Quest items, **Current
+guide only** uses scope `guide` for the shopping list, menu, and town
+reminder. The default scope for those views is `all`.
 
 The quest database loads for it (`QuestDB.IsWanted` counts
 `qol.auctionBuys`). The lists are built when asked, in two layers: the
@@ -8006,7 +8008,7 @@ to be dismissed:
   character's side (`Nearby.Near("auction", 450)`: the Codex's auctioneer
   role, on the player's map or its zone) within 450 yards while the
   character rests (the town's rest area), or within 100 yards, means a town
-  with an auction house; the card lists what scope `all` still needs, "N quest
+  with an auction house; the card lists what the selected scope still needs, "N quest
   items to buy in <town>", with Show me the auctioneer (`Nearby.Go`) and See
   the list. Once per visit: `CharState().auctionVisit` holds the town's map
   until a zone change finds no auctioneer in reach. Never in combat (it waits

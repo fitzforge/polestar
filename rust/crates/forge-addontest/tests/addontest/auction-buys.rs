@@ -438,6 +438,12 @@ emit(card())
 leaveTown()
 enterTown(1454, 54, 66, "Orgrimmar", "The Drag")
 emit(card() and card().kind or false)
+Polestar.Set("qol.auctionBuysGuideOnly", true)
+stub.advance(0.3)
+emit(card().lines)
+E.SetGuide(nil)
+stub.advance(0.3)
+emit(card())
 "#,
 	);
 	assert_eq!(
@@ -452,6 +458,8 @@ emit(card() and card().kind or false)
 	assert_eq!(out[1], json!({ "target": "Auctioneer Thathung", "card": false }));
 	assert_eq!(out[2], json!(false), "once per visit");
 	assert_eq!(out[3], json!("auctionTown"), "a new visit");
+	assert_eq!(out[4], json!("15 Silk Cloth for Caught!\n10 Iron Bar for Brutal Armor"), "the open reminder follows the new scope");
+	assert_eq!(out[5], json!(false), "no reminder without a current guide in guide-only mode");
 }
 
 // With everything in the bags there is nothing to buy: no reminder.

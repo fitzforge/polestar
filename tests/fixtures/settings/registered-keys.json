@@ -369,6 +369,7 @@
 	"qol.acceptResurrect",
 	"qol.acceptSummon",
 	"qol.auctionBuys",
+	"qol.auctionBuysGuideOnly",
 	"qol.autoBind",
 	"qol.autoReleasePvP",
 	"qol.autoRepair",

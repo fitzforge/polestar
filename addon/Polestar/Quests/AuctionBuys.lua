@@ -41,7 +41,8 @@
 --      guide already has a way to).
 --
 --   AuctionBuys.On()
---   AuctionBuys.List(scope) -> list, pending   scope "guide" (the running guide's quests) | "all"
+--   AuctionBuys.List(scope) -> list, pending
+--       scope "guide" (the running guide's quests), "all", or nil for the player's setting
 --       list: { { item, name, need, have, count, quests = { { id, title } }, why, kills, skill }, ... }
 --       in guide order, then log order; why "farm" (kills: the farm's kills or loots on average),
 --       "gather" (skill: the gathering skill line the character lacks), "made" (a profession makes
@@ -61,7 +62,7 @@ ns.AuctionBuys = AB
 
 local type, ipairs, tonumber, floor = type, ipairs, tonumber, math.floor
 
-ns.RegisterDefaults("qol", { auctionBuys = true })
+ns.RegisterDefaults("qol", { auctionBuys = true, auctionBuysGuideOnly = false })
 
 AB.LONG_FARM = 20 -- kills or loots on average: a farm this long is worth a trip to the auction house
 AB.NODE_CHANCE = 50 -- percent: an object yielding the item this often is a node or the quest's own object
@@ -403,6 +404,7 @@ local function judge(scope)
 end
 
 function AB.List(scope)
+	if scope == nil and ns.Get("qol.auctionBuysGuideOnly") then scope = "guide" end
 	scope = scope == "guide" and "guide" or "all"
 	local hit = cache[scope]
 	if hit then
@@ -546,5 +548,5 @@ ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 	end
 end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "" or path == "qol" or path == "qol.auctionBuys" then changed() end
+	if path == "" or path == "qol" or path == "qol.auctionBuys" or path == "qol.auctionBuysGuideOnly" then changed() end
 end)

@@ -266,6 +266,10 @@ register(QUESTING, L["Quests"], L["Quest items"], {
 	{ kind = "toggle", key = "qol.auctionBuys", label = L["Quest items to buy at the auction house"],
 		help = L["Lists the quest items you can buy at an auction house instead of farming them: tradeable, sold by no vendor, and slow to farm or dropped by nothing. A card when a guide opens, and a reminder once per visit to a town with an auction house. The guide window's menu lists them too."],
 		search = "auction house, ah, auctioneer, buy, materials, shopping list, quest items, reagents" },
+	{ kind = "toggle", key = "qol.auctionBuysGuideOnly", label = L["Current guide only"], child = true,
+		disabled = function() return not QoL.On("auctionBuys") end,
+		help = L["Limit auction house quest items and reminders to the guide you are following."],
+		search = "auction house, ah, shopping list, guide only, quest log, scope" },
 })
 
 -- References to the questing helpers' rows on Questing and Game, on Quality of Life's Quests tab.
