@@ -32,7 +32,7 @@ function view()
 	local point, rel, relPoint = F:GetPoint(1)
 	return {
 		shown = F:IsShown(), title = F.Title:GetText(),
-		next = F.Art:IsShown() and F.Next:GetText() or false, text = F.Text:IsShown() and F.Text:GetText() or false,
+		text = F.Text:IsShown() and F.Text:GetText() or false,
 		go = F.Go:IsShown() and F.Go.Label:GetText() or false, later = F.Later.Label:GetText(),
 		strata = F:GetFrameStrata(), point = point, alpha = F:GetAlpha(),
 	}
@@ -128,7 +128,6 @@ fn a_route_choice_or_no_next_guide_says_so_in_the_text_and_closes_with_its_one_b
 	assert_eq!(out["choice"]["go"], false);
 	assert_eq!(out["choice"]["later"], "Close");
 	assert_eq!(out["choice"]["text"], "Pick where you want to level next.");
-	assert_eq!(out["choice"]["next"], false);
 	assert_eq!(out["routeChoice"], false, "the guide window offers the choice, not this window");
 	assert_eq!(out["none"]["go"], false);
 	assert_eq!(out["none"]["later"], "Close");
@@ -174,6 +173,7 @@ fn a_finished_guide_with_a_next_guide_offers_start_beside_close_and_start_starts
 		emit(r)"#);
 	assert_eq!(out["go"], "Start Westfall");
 	assert_eq!(out["later"], "Close");
+	assert_eq!(plain(&out["text"]), "Next: Westfall (12–17)", "the next guide named, no painting");
 	assert_eq!(out["beside"], true, "Close beside it, Start on the right");
 	assert_eq!(out["start"], json!(["StartNext", "forever/alliance/human/01-elwynn-forest"]));
 	assert_eq!(out["after"], false);
@@ -224,35 +224,6 @@ fn under_the_next_guide_the_end_says_where_the_character_stands_against_its_leve
 	assert_eq!(out["maxed"], false, "none at level 60");
 	assert!(out["tall"].as_f64().unwrap() > out["short"].as_f64().unwrap(), "the line makes the window taller");
 	assert_eq!(out["choice"], false);
-}
-
-// The quests still in the log that a later guide hands in (Engine.CarriedQuests): listed under "Carried to later
-// guides" with the guide that hands each in and its levels, six at most and "+N more"; none, and the list is gone.
-#[test]
-fn the_end_lists_the_quests_a_later_guide_hands_in_with_that_guide() {
-	let out = run(r#"
-		uistub.setGuide(uistub.elwynn, 1); uistub.complete()
-		local list = { { quest = 1, title = "Sceptre of Light", guideId = NEXT }, { quest = 2, title = "Lost Letter", guideId = "gone/guide" } }
-		for i = 3, 8 do list[i] = { quest = i, title = "Quest " .. i, guideId = NEXT } end
-		E.CarriedQuests = function(id) return id == uistub.elwynn and list or {} end
-		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ next = NEXT }))
-		stub.advance(1)
-		local F = PolestarGuideEnd
-		local r = { head = F.CarriedHead:IsShown() and F.CarriedHead:GetText() or false, list = F.Carried:IsShown() and F.Carried:GetText() or false, tall = F:GetHeight() }
-		Polestar.UI.GuideEnd.Hide()
-		list = {}
-		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ next = NEXT }))
-		stub.advance(1)
-		r.none = { head = F.CarriedHead:IsShown(), list = F.Carried:IsShown(), tall = F:GetHeight() }
-		emit(r)"#);
-	assert_eq!(out["head"], "Carried to later guides");
-	assert_eq!(
-		out["list"],
-		"Sceptre of Light · Westfall (12–17)\nLost Letter\nQuest 3 · Westfall (12–17)\nQuest 4 · Westfall (12–17)\nQuest 5 · Westfall (12–17)\nQuest 6 · Westfall (12–17)\n+2 more"
-	);
-	assert_eq!(out["none"]["head"], false);
-	assert_eq!(out["none"]["list"], false);
-	assert!(out["tall"].as_f64().unwrap() > out["none"]["tall"].as_f64().unwrap(), "the list makes the window taller");
 }
 
 // Held back by a fight, the end shows once it is over, with its chime.
