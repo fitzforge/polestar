@@ -113,7 +113,7 @@ return {
 
 	-- Step 25: Get 56 Rough Stone
 	-- {item:2835} Rough Stone
-	["Get 56 {item:2835}"] = "",
+	["Get 56 {item:2835}"] = "获取{item:2835} ×56",
 	-- {spell:3918} Rough Blasting Powder
 	["For 56 {spell:3918}, if yours are gone."] = "",
 
@@ -124,7 +124,7 @@ return {
 
 	-- Step 27: Get 28 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Get 28 Copper Bars"] = "",
+	["Get 28 Copper Bars"] = "获取铜锭 ×28",
 	["For 28 Handfuls of Copper Bolts, if yours are gone."] = "",
 
 	-- Step 28: Learn Handful of Copper Bolts
@@ -192,7 +192,7 @@ return {
 
 	-- Step 44: Get 51 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 51 {item:2836}"] = "",
+	["Get 51 {item:2836}"] = "获取{item:2836} ×51",
 	-- {spell:3929} Coarse Blasting Powder
 	["For 51 {spell:3929}, if yours are gone."] = "",
 
@@ -377,7 +377,7 @@ return {
 
 	-- Step 103: Get 30 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 30 Bronze Bars"] = "",
+	["Get 30 Bronze Bars"] = "获取青铜锭 ×30",
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
 	["For 15 Whirring Bronze Gizmos, if yours are gone."] = "",
 
@@ -935,7 +935,7 @@ return {
 	["Craft 20 {item:10505}"] = "",
 
 	-- Step 272: Learn Unstable Trigger
-	["Taught at 200, earlier in the guide."] = "",
+	["Taught at 200, earlier in the guide."] = "指南前面已安排在 200 点时学习。",
 
 	-- Step 274: Craft 20 Unstable Triggers
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
@@ -943,7 +943,7 @@ return {
 
 	-- Step 275: Get 120 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 120 Mithril Bars"] = "",
+	["Get 120 Mithril Bars"] = "获取秘银锭 ×120",
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
 	["For 40 Mithril Casings, if yours are gone."] = "",
 
@@ -1066,7 +1066,7 @@ return {
 	["For 14 {item:15992}, if yours are gone."] = "",
 
 	-- Step 308: Learn Dense Blasting Powder
-	["Taught at 250, earlier in the guide."] = "",
+	["Taught at 250, earlier in the guide."] = "指南前面已安排在 250 点时学习。",
 
 	-- Step 309: Craft 14 Dense Blasting Powder
 	-- {item:15992} Dense Blasting Powder

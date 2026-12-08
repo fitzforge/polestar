@@ -153,7 +153,7 @@ return {
 	["For 10 Coarse Grinding Stones, if yours are gone."] = "",
 
 	-- Step 35: Learn Coarse Grinding Stone
-	["Taught at 75, earlier in the guide."] = "",
+	["Taught at 75, earlier in the guide."] = "指南前面已安排在 75 时学习。",
 
 	-- Step 36: Craft 10 Coarse Grinding Stones
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
@@ -364,12 +364,12 @@ return {
 
 	-- Step 96: Get 90 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 90 {item:2838}"] = "",
+	["Get 90 {item:2838}"] = "获取{item:2838} ×90",
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
 	["For 30 Heavy Grinding Stones, if yours are gone."] = "",
 
 	-- Step 97: Learn Heavy Grinding Stone
-	["Taught at 100, earlier in the guide."] = "",
+	["Taught at 100, earlier in the guide."] = "指南前面已安排在 100 点时学习。",
 
 	-- Step 98: Craft 30 Heavy Grinding Stones
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
