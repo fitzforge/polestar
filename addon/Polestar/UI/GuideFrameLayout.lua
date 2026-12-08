@@ -264,7 +264,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The guide kind's regions after the step's own rows (GF.REGIONS' "step").
 		y = GF.LayoutRegionsAfter(width, y, below)
-		return y + 6
+		-- Its room under the last row: none in super compact, where the rows are the bar (their own 4px over
+		-- the text and 6px under it are its padding).
+		return y + ((GF.Minimal() and area.n > 0) and 0 or 6)
 	end
 
 	-- "Then: <next step's person>": a long name wraps to a second line, the
@@ -708,7 +710,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			local h1 = max(MINI_BTN, floor((area.h[1] or MINI_BTN) + 0.5))
 			m.Rule:SetPoint("TOPLEFT", goals, "TOPRIGHT", 0, -4)
 			m.Rule:SetHeight(h1 - 8)
-			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -h1 / 2)
+			-- The gear on the first goal's first line, with its glyph and tick box (GF.GlyphY).
+			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -GF.GlyphY())
 		elseif card:IsShown() then
 			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 1 + 4, 0)
 		else

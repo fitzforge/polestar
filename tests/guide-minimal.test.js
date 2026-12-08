@@ -113,6 +113,28 @@ emit({ state = GF.State(), onGoals = onRel ~= F, inCorner = rel == F, banner = P
 	assert.ok(out.bannerY <= -30, `the banner starts under the gear's row (${out.bannerY})`);
 });
 
+// The bar: the gear on the first goal's first line with its glyph, and no room
+// under the last row (the card's 6px under it read as the text sitting high).
+test('super compact puts the gear on the glyph line and leaves no room under the goals', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local function bar()
+	GF.Layout()
+	local r = GF.rows[1]
+	local _, _, _, _, glyphY = r.Icon:GetPoint(1)
+	local _, _, _, _, gearY = GF.mini.Menu:GetPoint(1)
+	return { glyphY = glyphY, gearY = gearY, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
+end
+Polestar.Set("ui.minimal", true)
+local mini = bar()
+Polestar.Set("ui.guideTextSize", 1.5)
+Polestar.Set("guideWindow.goalSize", 1.4)
+local big = bar()
+emit({ mini = mini, big = big })`) }).emitted.at(-1);
+	assert.equal(out.mini.gearY, out.mini.glyphY, 'the gear on the glyph line');
+	assert.equal(out.big.gearY, out.big.glyphY, 'and still there with bigger goals');
+	assert.equal(out.mini.under, 0, 'no room under the last row in super compact');
+});
+
 // Two people in one step: the full window reads the second on a "Then:" line;
 // super compact shows the first person's goal alone.
 test('super compact shows only the goals in front of you, no Then lines', () => {
