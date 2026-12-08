@@ -3013,7 +3013,6 @@ L["Skipped"] = "已跳過"
 L["Finished, %d skipped"] = "已完成，跳過 %d 個"
 L["All %d done"] = "全部 %d 個已完成"
 L["Click to open its page."] = "點擊開啟其頁面。"
-L["Then any of: %s"] = "然後任一：%s"
 L["Not seen on Forever yet"] = "尚未在 Forever 中見到"
 
 -- UI/Dungeons.lua
@@ -7229,3 +7228,4 @@ L["Change it later with %s"] = "之後可用 %s 變更"
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "自由模式：跟隨你自己的任務（on、off、balanced、nearest、xp）"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近沒有任務時，適合你等級任務最多的地區排在最前，箭頭指向發布任務的人。"
 -- L["You're in Free mode: your own quests, planned for you."] = "你正處於自由模式：為你規劃的你自己的任務。"
+-- L["Then any of: %s"] = "然後任一：%s"
