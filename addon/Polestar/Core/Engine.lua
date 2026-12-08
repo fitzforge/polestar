@@ -6220,6 +6220,7 @@ function Own.goalDoneLive(s, g, goal)
 		-- step of n waypoints cost 2^n checks).
 		local goals = guide.steps[s].goals
 		local leads = true -- nothing but gotos after it: it leads into the next step
+		local gone = false -- quest work after it that is no longer this character's
 		for j = g + 1, #goals do
 			local later = goals[j]
 			if later.t == "goto" then
@@ -6227,8 +6228,21 @@ function Own.goalDoneLive(s, g, goal)
 			elseif later.t ~= "note" and goalApplies(later) then
 				if goalDone(s, j, later) then return true end
 				leads = false
+			elseif later.quest and not later.optional and Guides.Matches(later.only, player) and layoutOf(guide).accepts[later.quest] then
+				gone = true
 			end
 		end
+		-- The way to quest work that left the route (a grey quest's objectives
+		-- left out with its accept, an escort the player chose to skip, a
+		-- profession quest without the profession) leads nowhere: done, so the
+		-- step passes instead of sending the player to the place (#5186:
+		-- Muglash's naga brazier with Vorsha the Lasher left out). Another
+		-- race's or class's work after it keeps the rule below, and so does
+		-- optional work (a goto before it is where that work is, and holds:
+		-- the Wailing Caverns mound's Smart Drinks, tests/engine-placement.test.js)
+		-- and the work of a quest this guide never takes (picked up elsewhere:
+		-- it has not left the route; memory_session's fixture steps).
+		if leads and gone then return true end
 		-- The way into the next step (a cave's mouth, a dock): done once that
 		-- step's quest work is, so work done ahead of the guide never sends the
 		-- player back to the way in (#240). A goto with optional work after it
@@ -16363,8 +16377,10 @@ function Own.stepView(i)
 	-- or once the quest is taken or out of reach, the accept's own row ("in
 	-- your bags, right-click it"). The other goal is `folded`: not a row of
 	-- its own. An open item-started accept with no folded collect carries
-	-- `starter = { item, held = true }` while the item is in the bags (#4967).
-	-- Statuses and verbs stay as they are.
+	-- `starter = { item, held = true }` while the item is in the bags (#4967;
+	-- #5194: Shen'dralas's Partially Digested Collar, a step that waits for
+	-- the item, `when has`, with no giver and no arrow, and nothing said to
+	-- open it). Statuses and verbs stay as they are.
 	for a, av in ipairs(goals) do
 		local ag = step.goals[a]
 		if ag.t == "accept" and ag.item and not ag.npc and not ag.object and av.status ~= "na" then

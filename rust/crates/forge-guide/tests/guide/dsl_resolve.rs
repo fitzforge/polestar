@@ -840,3 +840,34 @@ fn a_use_goal_names_the_creatures_the_quest_mechanics_say_its_item_works_on_2238
 	assert_eq!(ids(2), json!([95931, 95932]), "no quest: every quest's for the item");
 	assert_eq!(ids(3), Value::Null, "an item no quest's mechanics name creatures for");
 }
+
+// #5333 (chazragg, Screecher Spirits): Yeh'kinya's Bramble is used on a slain Rogue Vale Screecher and calls up the
+// Screecher Spirit, so the target list named the spirit alone, never the screechers to kill first. A `use` goal also
+// names the creatures a `summon-by-item` param says its item is used `on`.
+#[test]
+fn a_use_goal_names_the_creatures_a_summon_by_item_mechanic_uses_its_item_on_5333() {
+	let dir = data_dir_with("summon-on", &data_dir(), |raw| {
+		raw.get_mut("quests.json").unwrap()["95950"] = json!({ "id": 95950, "title": "Ram Spirits", "level": 5, "minLevel": 1, "races": null, "classes": null,
+			"start": { "npc": [95954], "object": [], "item": [] }, "end": { "npc": [95954], "object": [] }, "pre": [], "excl": [], "next": null,
+			"objectives": [{ "type": "kill", "id": 95953, "count": 3, "text": "Ram Spirit" }],
+			"objectiveText": "", "zone": 1429, "xp": 250, "source": ["fixture"] });
+		raw.get_mut("items.json").unwrap()["95960"] = json!({ "id": 95960, "name": "Ram Bramble", "drops": { "npc": {}, "object": {} }, "vendors": [] });
+		for (id, name, faction) in [(95951, "Old Ram", Value::Null), (95952, "Cliff Ram", Value::Null), (95953, "Ram Spirit", json!("AH")), (95954, "Ram Herder", json!("AH"))] {
+			raw.get_mut("npcs.json").unwrap()[id.to_string()] = json!({ "id": id, "name": name, "level": 5, "faction": faction, "spawns": { "1429": { "f": "e", "pts": [[55, 55]] } } });
+		}
+		raw.insert(
+			"mechanics.json".into(),
+			json!({ "schema": 1, "sources": [], "quests": {
+			"95950": { "kinds": [{ "kind": "summon-by-item", "confidence": "high" }],
+				"params": [{ "kind": "summon-by-item", "item": 95960, "npc": 95953, "npcName": "Ram Spirit", "on": [95951, 95952], "source": "correction" }] } } }),
+		);
+	});
+	let lines = ["step One", "  accept 95950", "  use 95960 quest 95950.1 @55,55", "  talk 95953 quest 95950.1"];
+	let r = compile_with(&guide_text(&lines), &forge_guide::data::load_data(&dir).unwrap());
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let steps = r.steps();
+	let g = &steps[0]["goals"];
+	let ids = |i: usize| json!(g[i]["fromNpcs"].as_array().map(|l| l.iter().map(|n| n["npc"].clone()).collect::<Vec<_>>()));
+	assert_eq!(ids(1), json!([95951, 95952]), "the creatures the bramble is used on: {}", g[1]);
+	assert_eq!(g[1]["fromNpcs"][0], json!({ "npc": 95951, "npcName": "Old Ram" }));
+}
