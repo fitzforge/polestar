@@ -49,6 +49,9 @@ const GROUPS: &[Group] = &[
 	Group { name: "arrow", src: include_str!("effects/arrow.lua") },
 	Group { name: "pins", src: include_str!("effects/pins.lua") },
 	Group { name: "routes", src: include_str!("effects/routes.lua") },
+	Group { name: "ground_trail", src: include_str!("effects/ground-trail.lua") },
+	Group { name: "ground_trail_looks", src: include_str!("effects/ground-trail-looks.lua") },
+	Group { name: "ground_trail_intro", src: include_str!("effects/ground-trail-intro.lua") },
 	Group { name: "theme", src: include_str!("effects/theme.lua") },
 	Group { name: "guidewindow", src: include_str!("effects/guidewindow.lua") },
 	Group { name: "guidewindow_atlas", src: include_str!("effects/guidewindow-atlas.lua") },
@@ -97,6 +100,7 @@ const GROUPS: &[Group] = &[
 	Group { name: "pins_world", src: include_str!("effects/pins-world.lua") },
 	Group { name: "pins_spawns", src: include_str!("effects/pins-spawns.lua") },
 	Group { name: "pause", src: include_str!("effects/pause.lua") },
+	Group { name: "groupfinder", src: include_str!("effects/groupfinder.lua") },
 ];
 
 // A guide whose first step is Marshal McBride's Kobold Camp Cleanup and every later step a dungeon's (`when dungeon`,
@@ -209,6 +213,8 @@ local function other(c, cur)
 		if type(cur) == "table" and cur[1] == 1 and (cur[2] or 0) == 0 then return { 0, 1, 0, 1 } end
 		return { 1, 0, 0, 1 }
 	end
+	-- A line typed (the group finder's messages): another line than the one it holds.
+	if c.kind == "text" then return cur == "A line" and "B line" or "A line" end
 end
 local function write(c, v)
 	if c.set then c.set(v) elseif c.key then Polestar.Set(c.key, v) end
@@ -378,6 +384,31 @@ fn env(name: &str) -> Env {
 			],
 			"stub.advance(1)\n",
 		),
+		// The ground trail and its page on the trail's own client (tests/lua/stub_world_trail.lua: the route, the
+		// camera and the game's waypoint marker it reads), installed before the login; the two seconds after it
+		// in which the trail waits out a loading screen (nav-world-trail.test.js).
+		"trail" => Env {
+			stubs: vec!["stub_world_trail.lua"],
+			before: "",
+			addons: vec![Addon::files(
+				"Polestar",
+				&[
+					"Core/Init.lua",
+					"Theme/Theme.xml",
+					"Nav/WorldTrail.lua",
+					"../Polestar_GroundTrail/Looks.lua",
+					"Maps/RouteSparkle.lua",
+					"../Polestar_GroundTrail/Math.lua",
+					"../Polestar_GroundTrail/Terrain.lua",
+					"../Polestar_GroundTrail/Render.lua",
+					&page("Polestar_Options/Nav/WorldTrailOptions.lua"),
+				],
+			)],
+			login: false,
+			prelude: "stub.worldTrail.install()\nstub.login()\nstub.advance(2.1)\n".into(),
+		},
+		// The UI with the ground trail's settings, for the trail's introduction window (ui-world-trail-intro.test.js).
+		"trailui" => Env { addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/WorldTrail.lua", "Maps/RouteSparkle.lua", "UI/UI.xml"])], ..env("ui") },
 		// The UI stub, its own login, then the settings window's addon (ui-look-theme.rs); the game menu (Esc)
 		// exists before Polestar loads, as in the client (ui-game-menu.rs).
 		"ui" => Env {
@@ -593,6 +624,21 @@ fn pins() {
 #[test]
 fn routes() {
 	check("routes");
+}
+
+#[test]
+fn ground_trail() {
+	check("ground_trail");
+}
+
+#[test]
+fn ground_trail_looks() {
+	check("ground_trail_looks");
+}
+
+#[test]
+fn ground_trail_intro() {
+	check("ground_trail_intro");
 }
 
 #[test]
@@ -833,6 +879,11 @@ fn pins_spawns() {
 #[test]
 fn pause() {
 	check("pause");
+}
+
+#[test]
+fn groupfinder() {
+	check("groupfinder");
 }
 
 // Every control of the settings window has an effect check, and every check is a registered control's. A later

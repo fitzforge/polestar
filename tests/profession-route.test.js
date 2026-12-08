@@ -28,7 +28,7 @@ const profOf = (d, name) => Object.values(d.professions).find((p) => p && p.reci
 const read = (name) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'professions', `${name}.guide`), 'utf8');
 const exists = (name) => fs.existsSync(path.join(ROOT, 'guides', 'forever', 'professions', `${name}.guide`));
 
-// The guide's steps: { title, when: [...], tip, goals: [{ verb, rest }], line }.
+// The guide's steps: { title, when: [...], tip, goals: [{ verb, rest }], line } (`label` names the step: no goal).
 function stepsOf(text) {
 	const out = [];
 	let cur = null;
@@ -42,7 +42,7 @@ function stepsOf(text) {
 			if (verb === 'when') cur.when.push(rest);
 			else if (verb === 'tip') cur.tip = rest;
 			else if (verb === 'area' || verb === 'loop') cur.areas++;
-			else if (verb !== 'zone' && verb !== 'only') cur.goals.push({ verb, rest });
+			else if (verb !== 'zone' && verb !== 'only' && verb !== 'label') cur.goals.push({ verb, rest });
 		}
 	});
 	return out;
@@ -152,6 +152,41 @@ test('every train step names the profession and rank it trains', () => {
 	assert.match(annora.rest, / -- .*group/, 'her heads-up rides on the goal line, shown whole');
 });
 
+// #4969 (Drasi): a rank from a book is a Buy step, then a Read step whose `train` is done once the rank is known. A
+// `buy` is done only while the book is in the bags, so a character who knew the rank already was held at Buy for good.
+// The Read step carries a label and each Buy step `when !done` of it (describe.js, bookRead): needs no reference data.
+test('a rank book\'s Read step is labelled and its Buy step holds only while that step is not done (#4969)', () => {
+	const { bookRead } = require('../tools/lib/professions/describe');
+	assert.deepEqual(bookRead('Fishing', 'Expert'), { label: 'label read-expert-fishing', when: '!done read-expert-fishing' });
+	// A label is letters, digits, `-` and `_` (docs/GUIDE_FORMAT.md): First Aid's space is a dash.
+	assert.deepEqual(bookRead('First Aid', 'Expert'), { label: 'label read-expert-first-aid', when: '!done read-expert-first-aid' });
+});
+
+// The committed guides, once rebuilt from the generators: every Buy step of a book that a later Read step trains from
+// holds on that step's label. Needs the data for which guides the rebuild wrote.
+test('every Buy step of a rank\'s book holds only while its Read step is not done (#4969)', { skip }, () => {
+	let books = 0;
+	for (const name of ROUTED.filter(exists)) {
+		const steps = stepsOf(read(name));
+		const labels = new Map();
+		read(name).split('\n').forEach((l, i) => {
+			const m = /^ {2}label (\S+)$/.exec(l);
+			if (m) labels.set(steps.filter((s) => s.line < i + 1).pop(), m[1]);
+		});
+		for (const s of steps) {
+			const m = /^Read (.+)$/.exec(s.title);
+			if (!m || !s.goals.some((g) => g.verb === 'train')) continue;
+			const buys = steps.filter((b) => b.line < s.line && b.title.startsWith(`Buy ${m[1]}`));
+			if (!buys.length) continue;
+			books++;
+			const label = labels.get(s);
+			assert.ok(label, `${name}:${s.line} ${s.title}: no label`);
+			for (const b of buys) assert.ok(b.when.includes(`!done ${label}`), `${name}:${b.line} ${b.title}: no \`when !done ${label}\``);
+		}
+	}
+	assert.ok(books >= 3, `${books} rank books checked (Fishing, Cooking, First Aid)`);
+});
+
 // A rank with a level gate (Forever's data: Journeyman 10, Expert 20, Artisan 35 for the crafts) is trained in a step
 // that carries the gate as a goal: the window says "Reach level 35" and the step holds, so a level-34 player is never
 // sent to a trainer who refuses (Blacksmithing's Artisan step had only a tip). Ranks from a book keep the route's level.
@@ -221,8 +256,9 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			// the Auction House). An `either` task or kit beside the action is its other way out ("No green items left
 			// to break", a Basic Campfire Kit beside the cooking fires), not a second action. A skill step's gotos are
 			// where the skill is earned (Lockpicking's boxes), not a second action, nor is a rank's level gate beside
-			// its train goal, nor a fishing step's lure row (`use <lure> optional lure`, shown only at its waters).
-			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'use' && /\blure\b/.test(g.rest)));
+			// its train goal, nor a fishing step's lure row (`use <lure> optional lure`, shown only at its waters), nor
+			// a counted craft's skill (a kept craft of a material also got waits for its band's skill too, #5401).
+			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'use' && /\blure\b/.test(g.rest)) && !(g.verb === 'skill' && goals.some((x) => x.verb === 'craft' && /\bx\d+\b/.test(x.rest))));
 			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb === 'level' && goals.some((x) => x.verb === 'train') ? 'train' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}
@@ -468,6 +504,32 @@ test('what to keep is in the craft\'s row ("· keep them for the belts"), never 
 		}
 	}
 	assert.ok(stepsOf(read('tailoring')).some((s) => s.title === 'Craft 30 Bolts of Linen Cloth · keep them for the belts'));
+});
+
+// #5401 (Megabite): "Craft 35 Light Leather · keep it for the gloves" was done by its count alone, so 35 Light
+// Leather bought ahead from the shopping list (or skinned) passed it at skill 1. A kept craft whose product the
+// route also gets carries its band's skill as a goal too, and waits for the skill-ups.
+test('#5401: a kept craft of a material the route also gets waits for its band\'s skill too', () => {
+	for (const name of ['leatherworking', 'skinning-leatherworking'].filter(exists)) {
+		const steps = stepsOf(read(name));
+		const light = steps.find((s) => /^Craft 35 Light Leather · keep /.test(s.title));
+		assert.ok(light, `${name}: the kept Light Leather craft`);
+		assert.ok(light.goals.some((g) => g.verb === 'craft' && g.rest === '2881 x35'), `${name}: still counted`);
+		assert.ok(light.goals.some((g) => g.verb === 'skill' && g.rest === 'Leatherworking 30'), `${name}:${light.line}: waits for Leatherworking 30`);
+		const heavy = steps.find((s) => /^Craft 8 Heavy Leather · keep /.test(s.title));
+		assert.ok(heavy.goals.some((g) => g.verb === 'skill' && g.rest === 'Leatherworking 130'), `${name}:${heavy.line}: waits for Leatherworking 130`);
+	}
+});
+
+// #5401 (willsarg): the other way round, "Get 25 Light Leather" counted 25 in the bags, so the 35 kept from the
+// craft met it before any was got. A get whose material earlier crafts left in the bags counts the bags' total.
+test('#5401: a get of a material the bags already hold from kept crafts counts those too', () => {
+	for (const name of ['leatherworking', 'skinning-leatherworking'].filter(exists)) {
+		const get = stepsOf(read(name)).find((s) => /^(Get|Skin beasts for) 25 Light Leather$/.test(s.title));
+		assert.ok(get, `${name}: the get of 25 Light Leather`);
+		const counts = get.goals.filter((g) => /^(collect|auction) 2318 /.test(`${g.verb} ${g.rest}`)).map((g) => /\bx(\d+)\b/.exec(g.rest)[1]);
+		assert.ok(counts.length && counts.every((n) => n === '60'), `${name}:${get.line}: the 35 kept and the 25 got (${counts})`);
+	}
 });
 
 test('pair gathering rows name what is gathered: the herbs, ore or beasts of the loops', () => {

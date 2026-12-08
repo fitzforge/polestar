@@ -9,7 +9,7 @@
 // rims are baked in (black stays black under a tint), so the arrow reads on
 // snow and on night-time grass alike.
 //
-// The 3D arrow (arrow3d, arrow3d-spec) is a pre-rendered sprite sheet from
+// The 3D arrow (arrow3d, arrow3d-spec; arrow3d-hd, arrow3d-hd-spec twice the size) is a pre-rendered sprite sheet from
 // the software renderer in tools/media/nav/arrow3d.js.
 
 const path = require('node:path');
@@ -214,6 +214,8 @@ const TEXTURES = [
 	['arrow-glow', () => arrowGlow(128)],
 	['arrow3d', () => arrow3d.sheets().body],
 	['arrow3d-spec', () => arrow3d.sheets().spec],
+	['arrow3d-hd', () => arrow3d.sheets(arrow3d.LAYOUT_HD).body],
+	['arrow3d-hd-spec', () => arrow3d.sheets(arrow3d.LAYOUT_HD).spec],
 	['arrived', () => arrived(128)],
 	// The arrow's dial at rest in a gathering area: the ring alone, the profession's glyph in its middle.
 	['arrived-ring', () => arrived(128, false)],
@@ -235,4 +237,4 @@ function generate(addonRoot) {
 	return TEXTURES.map(([name, draw]) => draw().write(path.join(dir, `${name}.tga`)));
 }
 
-module.exports = { name: 'nav', generate, textures: TEXTURES.map(([name]) => name), arrow3dLayout: arrow3d.LAYOUT };
+module.exports = { name: 'nav', generate, textures: TEXTURES.map(([name]) => name), arrow3dLayout: arrow3d.LAYOUT, arrow3dLayoutHD: arrow3d.LAYOUT_HD };

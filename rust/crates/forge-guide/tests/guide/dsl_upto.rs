@@ -19,7 +19,7 @@ fn upto_is_part_of_a_quest_objectives_count_by_the_line_named_or_the_one_the_dat
 	let g = goals(&r);
 	assert_eq!(json!([g[1]["quest"], g[1]["oi"], g[1]["upto"]]), json!([7, 1, 4]));
 	assert_eq!(json!([g[2]["quest"], g[2]["oi"], g[2]["upto"]]), json!([7, 1, 6]));
-	assert_match(&emit(&r.guides), r#"\{ t = "kill", quest = 7, title = "Kobold Camp Cleanup", target = "Kobold Vermin", npc = 6, count = 10, oi = 1, upto = 4, map = "#);
+	assert_match(&emit(&r.guides), r#"\{ t = "kill", quest = 7, title = "Kobold Camp Cleanup", target = "Kobold Vermin", npc = 6, npcFaction = "A", count = 10, oi = 1, upto = 4, map = "#);
 }
 
 #[test]
