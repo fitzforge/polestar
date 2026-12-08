@@ -380,9 +380,9 @@ local by = {}
 for i, key in ipairs(V.Shown().keys) do by[key] = { rest = V.Shown().rested[i], pct = V.rows[i].Pct:GetText() } end
 emit(by)"#,
 	);
-	assert!(is_match(text(&out["Away-Test Realm"]["rest"]), r"^\+\d+% .* slower$"));
+	assert!(is_match(text(&out["Away-Test Realm"]["rest"]), r"^Rested \d+% / 150% · outside, slower\|c\w{8} · full in \d+d \d+h\|r$"));
 	assert!(is_match(text(&out["Away-Test Realm"]["pct"]), r"^\d+% to 21$"));
-	assert_eq!(out["Full-Test Realm"]["rest"], "Fully rested (1.5 levels)");
+	assert!(is_match(text(&out["Full-Test Realm"]["rest"]), r"^\|c\w{8}Fully rested · 150% / 150%\|r"));
 	assert_eq!(out["Cap-Test Realm"]["pct"], "Max level");
 	assert_eq!(out["Zero-Test Realm"]["pct"], "", "no percentage below the cap without a level size");
 	assert_eq!(out["Zero-Test Realm"]["rest"], "");
@@ -479,7 +479,7 @@ local V = Polestar.UI.AltsSection
 V.OnNav("Alt-Test Realm")
 emit({ tabs = tabs, nav = nav, selected = V.Shown().selected })"#,
 	);
-	assert_eq!(out["tabs"], json!(["seen", "rested", "level", "leveling"]));
+	assert_eq!(out["tabs"], json!(["cards", "list", "leveling"]));
 	assert_eq!(out["nav"], json!(["Testchar-Test Realm", "Alt-Test Realm"]));
 	assert_eq!(out["selected"], "Alt-Test Realm");
 }
@@ -733,7 +733,7 @@ stub.advance(6)
 local mine = PolestarDB.alts.chars["Testchar-Test Realm"].splits
 PolestarDB.alts.chars["Alt-Test Realm"] = { key = "Alt-Test Realm", name = "Alt", realm = "Test Realm", class = "WARRIOR", level = 19,
 	seen = Polestar.Compat.Now() - 60, splits = { [16] = { seconds = 1800, kills = 25, quests = 7 }, [18] = { seconds = 3900, kills = 48, quests = 6 } } }
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local f = Polestar.UI.AltsLeveling.frame
 local levels = {}

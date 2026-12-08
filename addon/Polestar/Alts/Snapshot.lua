@@ -15,6 +15,7 @@
 --   Alts.ProjectRested(entry, now) -> rested XP now, from its logout (pure)
 --   Alts.Rested(entry, now) -> that, or the live value for the current character
 --   Alts.RestCap(entry) -> the most rested XP it holds, in levels (Well Rested raises it)
+--   Alts.RestInfo(entry, now, current) -> rested XP against that cap and how soon it fills, or nil
 --   Alts.LearnRestRank(entry, rested, now) -> its Well Rested rank from a login after a logout, or nil (pure)
 --   Alts.IsCurrent(entry), Alts.MaxLevel(), Alts.Enabled()
 --
@@ -74,7 +75,7 @@ local LOGIN_DELAY = 5 -- the guide tabs exist by then
 local MAX_TABS = 6
 local RIDING = 762
 
-ns.RegisterDefaults("alts", { enabled = true, sort = "seen" }) -- sort: the Characters page's order, seen | rested | level, or its Leveling view (leveling)
+ns.RegisterDefaults("alts", { enabled = true, sort = "seen", view = "cards" }) -- sort: the Characters page's order, seen | rested | level; view: cards | list | leveling
 
 local function chars()
 	local db = ns.DB()
@@ -451,6 +452,31 @@ function Alts.Rested(entry, at, current)
 		return liveRested() or 0
 	end
 	return Alts.ProjectRested(entry, at)
+end
+
+-- Rested XP now against the most the character holds: { xp, frac (of a
+-- level), cap (in levels), full, away (logged out outside an inn or city),
+-- perLevel (the gain per 8 hours, of a level; 0 while the playing character
+-- is out of an inn or city, where none comes), fullIn (seconds; nil when
+-- full or gaining none), ranks (Well Rested's, learned or nil) }. nil at the
+-- level cap or with no level's XP saved.
+function Alts.RestInfo(entry, at, current)
+	if type(entry) ~= "table" or not entry.xpMax or entry.xpMax <= 0 then return nil end
+	if current == nil then current = isCurrent(entry) end
+	local xp = Alts.Rested(entry, at, current)
+	if not xp then return nil end
+	local f = restFactor(entry)
+	local cap = REST_CAP * f
+	local resting = entry.resting
+	if current then resting = Compat.Readable(IsResting and IsResting()) and true or false end
+	local perLevel = (current and not resting) and 0 or REST_PER_8H * f * (resting and 1 or AWAY_FACTOR)
+	local full = xp >= cap * entry.xpMax - 1
+	local fullIn
+	if not full and perLevel > 0 then fullIn = (cap * entry.xpMax - xp) / (entry.xpMax * perLevel) * 8 * 3600 end
+	return {
+		xp = xp, frac = xp / entry.xpMax, cap = cap, full = full, away = not current and not resting,
+		perLevel = perLevel, fullIn = fullIn, ranks = tonumber(entry.restRanks),
+	}
 end
 
 -- The playing character is pinned first; only offline fractions need ranking.

@@ -147,7 +147,7 @@ test('the Leveling tab: one bar per character per level, the table under it, who
 		script: `
 stub.advance(6)
 ${ALTS}
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local V, LV = Polestar.UI.AltsSection, Polestar.UI.AltsLeveling
 local f = LV.frame
@@ -163,7 +163,7 @@ emit({ tabs = tabs, rowShown = V.rows[1] ~= nil and V.rows[1]:IsShown() or false
 	counts = LV.frame.rows[2].subs[2]:GetText(), note = LV.frame.Note:GetText(),
 	cells = cells, range = f.Range:GetText(), legend = legend })`,
 	});
-	assert.deepEqual(out.tabs, ['seen', 'rested', 'level', 'leveling']);
+	assert.deepEqual(out.tabs, ['cards', 'list', 'leveling']);
 	assert.equal(out.rowShown, false, 'the character rows give way to the chart');
 	assert.deepEqual(out.levels, [15, 16, 17, 18]);
 	assert.equal(out.bars, 6, 'Testchar 15-17, Alt 16-18');
@@ -188,7 +188,7 @@ test('hovering a bar names the character, level, time, kills, quests and total; 
 		script: `
 stub.advance(6)
 ${ALTS}
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local LV = Polestar.UI.AltsLeveling
 local out = {}
@@ -216,7 +216,7 @@ test('Total time draws a line per character through its totals in place of the b
 stub.advance(6)
 ${ALTS}
 PolestarDB.alts.chars["Alt-Test Realm"].splits[17] = nil
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local f = Polestar.UI.AltsLeveling.frame
 local before = { #f.lines, f.bars[1].Fill:IsShown() }
@@ -241,7 +241,7 @@ for c = 1, 8 do
 	for lvl = 1, 40 do splits[lvl] = { seconds = 60 * lvl + c, kills = lvl, quests = 1 } end
 	PolestarDB.alts.chars["C" .. c] = { key = "C" .. c, name = "C" .. c, class = "ROGUE", level = 41, seen = now - c, splits = splits }
 end
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local f = Polestar.UI.AltsLeveling.frame
 local first = { levels = #f.rows, firstLevel = tonumber(f.rows[1].Level:GetText()), columns = #f.Head.names, legend = #f.legend }
@@ -274,7 +274,7 @@ for lvl = 1, 3 do few[lvl] = { seconds = 600, kills = 1, quests = 1 } end
 for lvl = 1, 40 do many[lvl] = { seconds = 60 * lvl, kills = 1, quests = 1 } end
 PolestarDB.alts.chars["Few-R"] = { key = "Few-R", name = "Few", class = "MAGE", level = 4, seen = now - 1, splits = few }
 PolestarDB.alts.chars["Many-R"] = { key = "Many-R", name = "Many", class = "SHAMAN", level = 41, seen = now - 2, splits = many }
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local f = Polestar.UI.AltsLeveling.frame
 local function shown(list) local n = 0 for _, o in ipairs(list) do if o:IsShown() then n = n + 1 end end return n end
@@ -309,7 +309,7 @@ test('All levels lays levels 1-60 over the whole plot, bars tight, one hover per
 		script: `
 stub.advance(6)
 ${ALTS}
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local f = Polestar.UI.AltsLeveling.frame
 f.All:SetChecked(true)
@@ -348,10 +348,53 @@ test('no character with a level saved: a note in place of the chart', () => {
 		ui: true,
 		script: `
 stub.advance(6)
-Polestar.Set("alts.sort", "leveling")
+Polestar.Set("alts.view", "leveling")
 Polestar.Fire("SHOW_ALTS")
 local f = Polestar.UI.AltsLeveling.frame
 emit({ empty = f.Empty:IsShown(), note = f.Note:GetText() })`,
 	});
 	assert.deepEqual(out, { empty: true, note: 'No levels saved: Testchar.' });
+});
+
+test('a sidebar pick on Leveling ticks it in the last shown one\'s place, pages to its levels and fades the others', () => {
+	const [out] = run({
+		files: UI,
+		ui: true,
+		saved: OLD_SPLITS,
+		script: `
+stub.advance(6)
+${ALTS}
+local now = Polestar.Compat.Now()
+local high, low = {}, {}
+for lvl = 30, 45 do high[lvl] = { seconds = 600, kills = 1, quests = 1 } end
+for lvl = 1, 3 do low[lvl] = { seconds = 300, kills = 1, quests = 1 } end
+PolestarDB.alts.chars["Hi-Test Realm"] = { key = "Hi-Test Realm", name = "Hi", realm = "Test Realm", class = "MAGE", level = 46, seen = now - 130, splits = high }
+PolestarDB.alts.chars["Hy-Test Realm"] = { key = "Hy-Test Realm", name = "Hy", realm = "Test Realm", class = "PALADIN", level = 46, seen = now - 140, splits = high }
+PolestarDB.alts.chars["Low-Test Realm"] = { key = "Low-Test Realm", name = "Low", realm = "Test Realm", class = "DRUID", level = 4, seen = now - 150, splits = low }
+Polestar.Set("alts.view", "leveling")
+Polestar.Fire("SHOW_ALTS")
+local V, f = Polestar.UI.AltsSection, Polestar.UI.AltsLeveling.frame
+local function picked() local o = {} for i, it in ipairs(f.legend) do if it:IsShown() then o[i] = { it.Name:GetText(), it.Check:GetChecked() } end end return o end
+local before = picked()
+for _ = 1, 40 do if f.Next:IsEnabled() then stub.RunScript(f.Next, "OnClick") end end
+local lastFirst = tonumber(f.rows[1].Level:GetText())
+V.OnNav("Low-Test Realm")
+local alphas = {}
+for _, b in ipairs(f.bars) do
+	if b:IsShown() then alphas[b.psEntry.name] = select(4, b.Fill:GetVertexColor()) end
+end
+local nameColour, otherColour = { f.legend[5].Name:GetTextColor() }, { f.legend[1].Name:GetTextColor() }
+emit({ before = before, after = picked(), lastFirst = lastFirst, first = tonumber(f.rows[1].Level:GetText()), focus = f.focusKey,
+	selected = V.Shown().selected, alphas = alphas, column = f.FocusCol:IsShown(), marked = nameColour[1] ~= otherColour[1] or nameColour[2] ~= otherColour[2] })`,
+	});
+	assert.deepEqual(out.before, [['Testchar', true], ['Alt', true], ['Hi', true], ['Hy', true], ['Low', false]]);
+	assert.ok(out.lastFirst > 3, `paged past Low's levels (${out.lastFirst})`);
+	assert.deepEqual(out.after, [['Testchar', true], ['Alt', true], ['Hi', true], ['Hy', false], ['Low', true]]);
+	assert.equal(out.first, 1, 'the chart pages to its first level');
+	assert.equal(out.focus, 'Low-Test Realm');
+	assert.equal(out.selected, 'Low-Test Realm');
+	assert.equal(out.alphas.Low, 1);
+	assert.ok(out.alphas.Testchar < 0.5, `the others fade (${out.alphas.Testchar})`);
+	assert.equal(out.column, true, 'its table column shaded');
+	assert.equal(out.marked, true, 'its legend name stands out');
 });

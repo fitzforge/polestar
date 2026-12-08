@@ -1,4 +1,4 @@
--- The Characters page's Leveling view (its "Leveling" tab: alts.sort
+-- The Characters page's Leveling view (its "Leveling" tab: alts.view
 -- "leveling"): the play time each character spent on each level, from the
 -- levels each one copies into its snapshot (Snapshot.lua, Alts.Leveling).
 --
@@ -16,8 +16,13 @@
 -- kills and quests, the quickest whole level marked.
 -- Hovering a bar (its whole column) names the character, level, time, kills,
 -- quests and total. Characters with no level saved are named in a note.
+-- A character picked in the sidebar (LV.Focus) is ticked, in the last shown
+-- one's place when MAX_SHOWN are, and the chart pages to its levels unless
+-- one is in view; while it is in view (Render's focus) the others' bars and
+-- lines fade, its name and table column stand out.
 --
---   LV.Render(parent, width, list, y) -> y below the view (View.lua's Render)
+--   LV.Render(parent, width, list, y, focus) -> y below the view (View.lua's Render)
+--   LV.Focus(key) -> the next Render ticks it and pages to it
 --   LV.Hide()
 
 local ADDON, ns = ...
@@ -57,6 +62,8 @@ UI.AltsLeveling = LV
 local view
 local picked = {} -- [key] = true | false: ticked or unticked this session
 local first = 1 -- the index in the shown levels of the first level on the page
+local want -- LV.Focus's character, for the next Render
+local FADE = 0.3 -- the others' alpha while one is focused
 
 local function duration(s) return ns.QoL.Duration(s) end
 
@@ -180,6 +187,11 @@ local function build(parent)
 	view.Empty:SetWordWrap(true)
 	view.Empty:SetJustifyV("TOP")
 	view.Empty:SetPoint("TOPLEFT", view, "TOPLEFT", 0, -8)
+	-- The focused character's table column (Render's focus), shaded.
+	view.FocusCol = view:CreateTexture(nil, "BACKGROUND")
+	view.FocusCol:SetTexture(Theme.Media("white"))
+	W.Painter(view.FocusCol, function(t) t:SetVertexColor(Theme.Wash("selected")) end)
+	view.FocusCol:Hide()
 	view.Head = CreateFrame("Frame", nil, view)
 	view.Head.Level = W.Text(view.Head, "small", "textDim")
 	view.Head.Level:SetPoint("LEFT", view.Head, "LEFT", 0, 0)
@@ -254,7 +266,9 @@ function LV.Hide()
 end
 
 
-function LV.Render(parent, width, list, y)
+function LV.Focus(key) want = key end
+
+function LV.Render(parent, width, list, y, focus)
 	if not view then build(parent); LV.frame = view end
 	view:ClearAllPoints()
 	view:SetPoint("TOPLEFT", parent, "TOPLEFT", W.SHELL.pad, -y)
@@ -272,6 +286,24 @@ function LV.Render(parent, width, list, y)
 		if p and #on < MAX_SHOWN then on[#on + 1] = e else picked[e.key] = false end
 	end
 	view.selectedCount = #on
+	-- A sidebar pick (LV.Focus): tick it, in the last shown one's place when
+	-- MAX_SHOWN are, and page to it below.
+	local jump
+	if want then
+		for _, e in ipairs(all.chars) do
+			if e.key == want then jump = e end
+		end
+		if jump and not picked[want] then
+			if #on >= MAX_SHOWN then picked[on[#on].key] = false end
+			picked[want] = true
+			on = {}
+			for _, e in ipairs(all.chars) do
+				if picked[e.key] and #on < MAX_SHOWN then on[#on + 1] = e end
+			end
+			view.selectedCount = #on
+		end
+		want = nil
+	end
 	local data = #on == #all.chars and all or Alts.Leveling(on)
 	local colour = colours(all.chars)
 	local missing = {}
@@ -288,6 +320,7 @@ function LV.Render(parent, width, list, y)
 		hideFrom(view.ticks, 0)
 		hideFrom(view.xlabels, 0)
 		hideFrom(view.hits, 0)
+		view.FocusCol:Hide()
 		local h = 8 + floor(view.Empty:GetStringHeight() + 0.5)
 		view.Note:ClearAllPoints()
 		if #missing > 0 then
@@ -317,6 +350,17 @@ function LV.Render(parent, width, list, y)
 		while bw > BAR_MIN and floor(plotW / group(bw)) < MIN_LEVELS do bw = bw - 1 end
 		local per = max(1, floor(plotW / group(bw)))
 		view.perPage = per
+		if jump then
+			local at, seen = min(max(1, first), max(1, #levels - per + 1)), false
+			for j = at, min(#levels, at + per - 1) do
+				if jump.splits[levels[j]] then seen = true end
+			end
+			if not seen then
+				for j, l in ipairs(levels) do
+					if jump.splits[l] then first = j break end
+				end
+			end
+		end
 		first = min(max(1, first), max(1, #levels - per + 1))
 		for j = first, min(#levels, first + per - 1) do cols[#cols + 1] = levels[j] end
 		rowsLv = cols
@@ -337,6 +381,8 @@ function LV.Render(parent, width, list, y)
 		end
 	end
 	local n = #vis
+	local fk = focus and visKey[focus] and focus or nil
+	view.focusKey = fk
 	local slot = plotW / max(1, #cols)
 	if wide then
 		gap = 0
@@ -421,7 +467,8 @@ function LV.Render(parent, width, list, y)
 				b:SetSize(bw, PLOT_H)
 				b.psSplit, b.psEntry, b.psLevel, b.psColour, b.psTotal = s, e, lvl, c, data.totals[k][lvl]
 				b:EnableMouse(not wide)
-				b.Fill:SetVertexColor(c[1], c[2], c[3], s.partial and 0.45 or 1)
+				local fa = (fk and e.key ~= fk) and FADE or 1
+				b.Fill:SetVertexColor(c[1], c[2], c[3], (s.partial and 0.45 or 1) * fa)
 				b.Fill:SetHeight(max(1, (s.seconds or 0) / ymax * PLOT_H))
 				b.Fill:SetShown(not totals)
 				b:Show()
@@ -432,7 +479,7 @@ function LV.Render(parent, width, list, y)
 					d:ClearAllPoints()
 					d:SetSize(wide and 3 or 5, wide and 3 or 5)
 					d:SetPoint("CENTER", view.Plot, "BOTTOMLEFT", px, py)
-					d:SetVertexColor(c[1], c[2], c[3], 1)
+					d:SetVertexColor(c[1], c[2], c[3], fa)
 					d:Show()
 					local p = prev[k]
 					if p and p[3] == lvl - 1 then
@@ -445,7 +492,7 @@ function LV.Render(parent, width, list, y)
 						end)
 						ln:SetStartPoint("BOTTOMLEFT", view.Plot, p[1], p[2])
 						ln:SetEndPoint("BOTTOMLEFT", view.Plot, px, py)
-						ln:SetVertexColor(c[1], c[2], c[3], 1)
+						ln:SetVertexColor(c[1], c[2], c[3], fa)
 						ln:Show()
 					end
 					if not p then p = {}; prev[k] = p end
@@ -483,7 +530,7 @@ function LV.Render(parent, width, list, y)
 		it.Check:SetEnabled(isOn or n < MAX_SHOWN)
 		it.Swatch:SetVertexColor(c[1], c[2], c[3], 1)
 		it.Name:SetText(e.name or "?")
-		W.Color(it.Name, (isOn and not visKey[e.key]) and "textMuted" or "text")
+		W.Color(it.Name, e.key == fk and "accent" or ((isOn and not visKey[e.key]) and "textMuted" or "text"))
 		if isOn and not visKey[e.key] then dimmed = true end
 		local w = 18 + 6 + 10 + 4 + floor(it.Name:GetStringWidth() + 0.5) + 16
 		if x > 0 and x + w > width then
@@ -529,7 +576,9 @@ function LV.Render(parent, width, list, y)
 	local cw = n > 0 and min(COL_MAX, floor((width - LEVEL_COL) / n)) or 0
 	local head = view.Head
 	head:SetShown(n > 0)
+	local headY
 	if n > 0 then
+		headY = yy
 		head:ClearAllPoints()
 		head:SetPoint("TOPLEFT", view, "TOPLEFT", 0, -yy)
 		head:SetSize(width, 22)
@@ -546,6 +595,7 @@ function LV.Render(parent, width, list, y)
 		yy = yy + 22 + 2
 	end
 	local nr = 0
+	local focusP
 	for _, lvl in ipairs(n > 0 and rowsLv or {}) do
 		nr = nr + 1
 		local r = pooled(view.rows, nr, newRow)
@@ -556,6 +606,7 @@ function LV.Render(parent, width, list, y)
 		local fast = data.fastest[lvl]
 		for p, k in ipairs(vis) do
 			local e = data.chars[k]
+			if e.key == fk then focusP = p end
 			local t, sub = cell(r, p)
 			t:ClearAllPoints()
 			t:SetPoint("TOPLEFT", r, "TOPLEFT", LEVEL_COL + (p - 1) * cw, -4)
@@ -585,6 +636,15 @@ function LV.Render(parent, width, list, y)
 		yy = yy + ROW_H
 	end
 	hideFrom(view.rows, nr)
+	-- The focused character's table column, shaded from its name down.
+	if focusP and headY then
+		view.FocusCol:ClearAllPoints()
+		view.FocusCol:SetPoint("TOPLEFT", view, "TOPLEFT", LEVEL_COL + (focusP - 1) * cw - 4, -headY)
+		view.FocusCol:SetSize(cw, yy - headY)
+		view.FocusCol:Show()
+	else
+		view.FocusCol:Hide()
+	end
 
 	view:SetHeight(yy)
 	return y + yy + 8
