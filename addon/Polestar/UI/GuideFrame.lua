@@ -498,15 +498,22 @@ GF.Part(function(GF)
 		-- The pill bar marks the live goal with its pill's rim (UI/GuideFramePill.lua).
 		on = on and not (GF.PillOn and GF.PillOn()) and true or false
 		local mark = r.Mark
+		-- Super compact: the goal's row is the window, so the mark stands in from its edge and short of its
+		-- corners, inside a rounded window (Lanterns' 12px corner on a 24px bar).
+		local inset = (on and minimal()) and 3 or 0
+		if on and mark.psInset ~= inset then
+			mark.psInset = inset
+			mark:ClearAllPoints()
+			mark:SetPoint("TOPLEFT", r, "TOPLEFT", inset, -3 - inset)
+			mark:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", inset, 3 + inset)
+		end
 		mark:SetShown(on)
 		local lit = mark.psLit
 		if on and not lit and litShare() then
 			lit = r:CreateTexture(nil, "BACKGROUND", nil, 1)
 			lit:SetTexture(Theme.Media("white"))
-			local _, _, _, _, top = mark:GetPoint(1)
-			local _, _, _, _, bottom = mark:GetPoint(2)
-			lit:SetPoint("TOPLEFT", r, "TOPLEFT", 0, top)
-			lit:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", 0, bottom)
+			lit:SetPoint("TOPLEFT", r, "TOPLEFT", 0, -3)
+			lit:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", 0, 3)
 			mark.psLit = lit
 			GF.PaintMark(mark)
 		end

@@ -195,16 +195,24 @@ local function pills()
 		end
 	end
 	local m = GF.Metrics()
+	local ground = 0
+	for _, t in ipairs({ P.here.Pop:GetRegions() }) do if t:IsShown() then ground = ground + 1 end end
 	local checkLeft = F:GetWidth() + select(4, r.Check:GetPoint(1)) - m.check
 	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, lit = p and p.lit or false,
 		menuAtEdge = rel == r and menuX == -(m.pad - 3), tickLeft = px(checkLeft + m.check + 4) <= px(F:GetWidth() - (m.pad - 3) - 24 - 4 - 1),
 		fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
 		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
-		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false,
+		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false, ground = ground,
+		mark = r.Mark:IsShown() and select(4, r.Mark:GetPoint(1)) .. "/" .. select(5, r.Mark:GetPoint(1)) or false,
 		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
 end
 Polestar.Set("ui.minimal", true)
 local res = { slim = pills() }
+-- The full window: the arrow's mark at the row's edge.
+Polestar.Set("ui.minimal", false)
+GF.Layout()
+res.fullMark = GF.rows[1].Mark:IsShown() and select(4, GF.rows[1].Mark:GetPoint(1)) .. "/" .. select(5, GF.rows[1].Mark:GetPoint(1)) or false
+Polestar.Set("ui.minimal", true)
 Polestar.Set("ui.minimalPill", true)
 res.pill = pills()
 Polestar.Engine.SetGuide(nil)
@@ -228,6 +236,9 @@ emit(res)`) }).emitted.at(-1);
 	assert.equal(out.noguide, false, 'with no step on screen the window has its ground');
 	assert.deepEqual([back.bare, back.pill, back.ring, back.icon], [false, false, false, 'emblem'], 'off again: the slim bar as it was');
 	assert.equal(back.textW, slim.textW);
+	assert.deepEqual([slim.mark, out.fullMark], ['3/-6', '0/-3'], "the arrow's mark in from the edge and short of the corners in super compact (a rounded window's), at the edge in the full window");
+	assert.ok(slim.ground > 0, `the slim bar's list has the skin's panel under it (${slim.ground} regions)`);
+	assert.equal(pill.ground, 0, "the pill bar's list has no ground: its rows are pills");
 });
 
 // Two people in one step: the full window reads the second on a "Then:" line;

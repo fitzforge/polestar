@@ -125,13 +125,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
 		here.Head:SetShown(mini)
 		here.Head:SetHeight(y)
-		-- Super compact: the rows on the list (here.Pop), from its top; a ground under them off the pill bar.
+		-- Super compact: the rows on the list (here.Pop), from its top; the skin's panel under them off the pill bar.
 		local pop = here.Pop
 		local host = mini and pop or hb
 		local headY = y
 		if mini then y = pill and 0 or 4 end
-		pop.Ground:SetShown(mini and not pill)
-		for _, e in ipairs(pop.psBorder or {}) do e:SetShown(mini and not pill) end
+		local bare = (mini and pill) or nil
+		if pop.psBare ~= bare then
+			pop.psBare = bare
+			Theme.Repaint(pop)
+		end
 		if not mini then pop:Hide() end
 		for _, r in ipairs(here.Rows) do
 			if r:GetParent() ~= host then r:SetParent(host) end
@@ -487,18 +490,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		end)
 		head:Hide()
 		here.Head = head
-		-- The list: over the window, not in its scrolling body, so it reaches past the window's edge.
+		-- The list: over the window, not in its scrolling body, so it reaches past the window's edge; a panel in
+		-- the skin's art (Lanterns rounds it), none on the pill bar (LayoutHere: psBare).
 		local pop = CreateFrame("Frame", nil, F)
 		pop:SetFrameLevel(F:GetFrameLevel() + 30)
 		pop:SetClampedToScreen(true)
 		pop:EnableMouse(true)
-		pop.Ground = pop:CreateTexture(nil, "BACKGROUND")
-		pop.Ground:SetTexture(Theme.Media("white"))
-		pop.Ground:SetAllPoints(pop)
-		W.Painter(pop.Ground, function(t)
-			t:SetVertexColor(Theme.Color("panel"))
-			Theme.Border(pop, Theme.Color("border"))
-		end)
+		Theme.Skin(pop, "panel")
 		pop:SetScript("OnUpdate", function(self, elapsed)
 			if self.psPinned then return end
 			if self:IsMouseOver() or head:IsMouseOver() then
