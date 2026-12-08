@@ -23,6 +23,7 @@ BINDING_NAME_POLESTAR_NEXT = L["Next step"]
 BINDING_NAME_POLESTAR_PREV = L["Previous step"]
 BINDING_NAME_POLESTAR_FOCUS = L["Browse guide (gamepad)"]
 BINDING_NAME_POLESTAR_MENU = L["Open the guide menu"]
+BINDING_NAME_POLESTAR_GOTO = L["Go to a place"]
 BINDING_NAME_POLESTAR_OPTIONS = L["Open Polestar settings"]
 BINDING_NAME_POLESTAR_REPORT = L["Report a problem"]
 BINDING_NAME_POLESTAR_NEXT_WAYPOINT = L["Next waypoint"]
@@ -61,6 +62,7 @@ ns.Bindings = {
 	Focus = function() unhide(); ns.Fire("TOGGLE_FOCUS") end,
 	-- A window open out of sight comes back with Polestar: shown, not toggled shut.
 	Menu = function() ns.Fire(unhide() and "SHOW_PICKER" or "TOGGLE_PICKER") end,
+	GoTo = function() ns.Fire(unhide() and "SHOW_GOTO" or "TOGGLE_GOTO") end,
 	Options = function() ns.Fire(unhide() and "SHOW_OPTIONS" or "TOGGLE_OPTIONS") end,
 	Report = function() unhide(); ns.Fire("SHOW_REPORT") end,
 	-- The arrow to the step's next or previous place: spawn spot, else goal.
@@ -247,6 +249,7 @@ ns.RegisterCommand("where", function()
 end, L["Print your map and position as guide lines"])
 
 ns.RegisterCommand("questlog", function() ns.Fire("SHOW_QUEST_ROOM") end, L["List the quests in your log the route never hands in"])
+ns.RegisterCommand("upgrades", function() ns.Fire("SHOW_UPGRADES") end, L["List gear upgrades ahead on your route"])
 
 ns.RegisterCommand("report", function() ns.Fire("SHOW_REPORT") end, L["Report a problem with the step on screen"])
 ns.RegisterCommand("discord", function() ns.Fire("SHOW_DISCORD") end, L["The invite to the Polestar Discord"])

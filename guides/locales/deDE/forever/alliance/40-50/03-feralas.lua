@@ -72,7 +72,7 @@ return {
 	-- Step 14: Isle of Dread
 	-- {area:1121} Isle of Dread · {area:1120} Sardor Isle · {npc:8136} Lord Shalzaru
 	-- plural, as words: Hatecrest Serpent Guards = {npc:5333} Hatecrest Serpent Guard
-	["The {area:1121} is the island just south of {area:1120}: swim over. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "Die {area:1121} ist die Insel direkt südlich von {area:1120}: Schwimm hinüber. Hatecrest Serpent Guards und Sorceresses halten sie; {npc:8136} (Stufe 47) wartet in der Höhle an ihrem Südende. Zieh zuerst seine Wachen.",
+	["The {area:1121} is the island just south of {area:1120}: swim over. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "Die {area:1121} ist die Insel direkt südlich von {area:1120}: Schwimm hinüber. Schlangenwachen und Zauberhexerinnen der Hasskämme halten sie; {npc:8136} (Stufe 47) wartet in der Höhle an ihrem Südende. Zieh zuerst seine Wachen.",
 	-- {item:9248} Mysterious Relic
 	["{item:9248}; below ground"] = "{item:9248}; unter der Erde",
 
@@ -100,7 +100,7 @@ return {
 	-- Step 19: Grimtotem camp
 	-- {area:489} Thalanaar · {npc:7956} Kindal Moonweaver
 	-- plural, as words: Sprite Darters = {npc:5278} Sprite Darter
-	["From {area:489} ride west along the road to the Grimtotem camp north of it. {npc:7956} waits outside it; free the Sprite Darters from the pen in the middle and keep {npc:7956} and at least six of them alive."] = "Reite von {area:489} nach Westen entlang der Straße zum Lager der Grimtotem nördlich davon. {npc:7956} wartet davor; befreie die Sprite Darters aus dem Pferch in der Mitte und halte {npc:7956} und mindestens sechs von ihnen am Leben.",
+	["From {area:489} ride west along the road to the Grimtotem camp north of it. {npc:7956} waits outside it; free the Sprite Darters from the pen in the middle and keep {npc:7956} and at least six of them alive."] = "Reite von {area:489} nach Westen entlang der Straße zum Lager der Grimtotem nördlich davon. {npc:7956} wartet davor; befreie die Grimmlingflitzer aus dem Pferch in der Mitte und halte {npc:7956} und mindestens sechs von ihnen am Leben.",
 
 	-- Step 20: Grimtotem tauren
 	["Grimtotem tauren"] = "Tauren der Grimmtotem",
