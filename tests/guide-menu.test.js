@@ -68,6 +68,11 @@ test('the guide menu: the window bar on top, then groups, the reset alone and in
 	assert.ok(where('Settings') > 0);
 	if (where('Quick settings') !== -1) assert.equal(where('Quick settings'), where('Settings'));
 	assert.deepEqual(groups[groups.length - 1], ['Reset guide progress', '(danger,confirm)', 'Reset everything', '(danger,confirm)'], 'the two resets stand alone, last, in the danger colour, asking twice');
+	const key = (t) => t.toLowerCase();
+	for (const g of groups.slice(0, -1)) {
+		const rows = g.filter((t) => !t.startsWith('('));
+		assert.deepEqual(rows, [...rows].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)), `each group A to Z: ${rows}`);
+	}
 });
 
 test('rows the header shows as buttons stay out of the menu, and come back when those buttons are off', () => {
@@ -106,6 +111,50 @@ test('super compact: the gear opens the menu, the header rows are back in it, an
 	const lit = Object.fromEntries(out.m.bar.entries.map((e) => [e.text, e.checked]));
 	assert.deepEqual([lit['Compact mode'], lit['Super compact']], [false, true]);
 	assert.deepEqual([out.minimal, out.compact, out.nav], [false, true, true], 'Compact mode leaves super compact for compact');
+});
+
+test('super compact: the open tabs just under the toggles, with one guide open too; New tab is in their list', () => {
+	const [out] = run(`uistub.setGuide(uistub.elwynn, 3)\n${MENU}
+		Polestar.Set("ui.minimal", true)
+		GF.Layout()
+		local m = menu()
+		local got
+		local show = W.ShowMenu
+		W.ShowMenu = function(_, items) got = items end
+		GF.OpenMenu(GF.menuButton)
+		W.ShowMenu = show
+		local list = {}
+		for _, it in ipairs(got[3].flyout()) do list[#list + 1] = it.separator and "-" or it.text end
+		emit({ items = m.items, list = list })`);
+	assert.match(out.items[2], /^Open tabs \(1\)/, `the tabs row first under the toggles: ${out.items}`);
+	assert.equal(out.items[3], '-');
+	assert.ok(!out.items.includes('Open in new tab'), 'New tab sits in the tabs list');
+	assert.ok(out.list.includes('Open in new tab'), `the list: ${out.list}`);
+});
+
+test('a row with a flyout shows its list beside the menu on hover; another row hides it; its rows click and close the menu', () => {
+	const [out] = run(`
+		local anchor = CreateFrame("Frame", nil, UIParent)
+		anchor:SetSize(100, 20)
+		anchor:SetPoint("CENTER")
+		local picked
+		W.ShowMenu(anchor, {
+			{ text = "Open tabs (2)", flyout = function() return { { text = "Elwynn", checked = true }, { separator = true }, { text = "Westfall", onClick = function() picked = "Westfall" end } } end },
+			{ text = "Other" },
+		}, { short = true })
+		local rows = PolestarMenu.rows
+		stub.RunScript(rows[1], "OnEnter")
+		local f = W.MenuFlyout()
+		local texts = {}
+		for _, r in ipairs(f and f.rows or {}) do if r:IsShown() then texts[#texts + 1] = r.Text:GetText() end end
+		stub.RunScript(rows[1], "OnLeave")
+		local kept = W.MenuFlyout() ~= nil
+		stub.RunScript(rows[2], "OnEnter")
+		local gone = W.MenuFlyout() == nil
+		stub.RunScript(rows[1], "OnEnter")
+		W.MenuFlyout().rows[2]:Click()
+		emit({ texts = texts, kept = kept, gone = gone, picked = picked, menu = PolestarMenu:IsShown(), fly = W.MenuFlyout() ~= nil })`);
+	assert.deepEqual(out, { texts: ['Elwynn', 'Westfall'], kept: true, gone: true, picked: 'Westfall', menu: false, fly: false });
 });
 
 test('paused, the bar lights Pause and its caption says Polestar is paused, in the warning colour', () => {

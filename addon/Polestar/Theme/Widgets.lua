@@ -2290,14 +2290,23 @@ local function rowSpeaker(row)
 	return b
 end
 
+-- item.flyout = function() -> items: the row's own short list beside the menu while the pointer rests on the row
+-- or on the list (the open tabs: a long list a hover away, the menu kept short). Its rows click as the menu's; the
+-- pointer off both a moment and it goes, as it does when another row is under the pointer or the menu closes.
+-- The row's onClick still runs on a click (a gamepad's way in).
+local fly = { GRACE = 0.3 }
+
 local function menuRowEnter(self)
 	if not self.psArmed then paintMenuRow(self, true) end
 	if self.psItem and self.psItem.tip then W.Tooltip(self, "ANCHOR_RIGHT", self.psItem.text, { self.psItem.tip }) end
 	previewSoon(self)
+	if self:GetParent() ~= fly.frame then fly.enter(self) end
 end
 
 local function menuRowLeave(self)
-	if not self.psArmed then paintMenuRow(self, false) end
+	-- The row whose list is open stays lit while the pointer is on the list.
+	local f = fly.frame
+	if not self.psArmed and not (f and f:IsShown() and f.psOwner == self) then paintMenuRow(self, false) end
 	hideTip(self)
 	previewToken = previewToken + 1
 end
@@ -2326,6 +2335,7 @@ local function buildMenu()
 		previewToken = previewToken + 1
 		local f = rawget(menu, "Filter")
 		if f then f:ClearFocus() end
+		if fly.frame then fly.frame:Hide() end
 	end)
 	menu:Hide()
 	ns.CloseOnEscape("PolestarMenu")
@@ -2354,10 +2364,12 @@ local function buildMenu()
 	end
 end
 
-local function menuRow(i)
-	local row = menu.rows[i]
+-- Row i of a menu frame (holder: the menu, or the flyout list).
+local function menuRow(i, holder)
+	holder = holder or menu
+	local row = holder.rows[i]
 	if row then return row end
-	row = CreateFrame("Button", nil, menu)
+	row = CreateFrame("Button", nil, holder)
 	row:SetHeight(MENU_ROW)
 	row.Hover = hoverTexture(row)
 	-- When a game kit provides its own menu hover art (e.g. Forever's golden
@@ -2379,7 +2391,7 @@ local function menuRow(i)
 	row:SetScript("OnClick", menuRowClick)
 	row:SetScript("OnEnter", menuRowEnter)
 	row:SetScript("OnLeave", menuRowLeave)
-	menu.rows[i] = row
+	holder.rows[i] = row
 	return row
 end
 
@@ -2564,8 +2576,10 @@ local function holds(item, needle)
 	return text ~= nil and text:find(needle, 1, true) ~= nil
 end
 
-function layoutMenu()
-	local items, opts = menu.psItems, menu.psOpts
+-- m: the menu (the default), or the flyout list (fly), never long.
+function layoutMenu(m)
+	m = m or menu
+	local items, opts = m.psItems, m.psOpts
 	local pad, rowH = Theme.Metric("menuPad", MENU_PAD), Theme.Metric("menuRow", MENU_ROW)
 	local width = opts.minWidth or Theme.Metric(opts.wide and "servicesWidth" or "menuWidth", 176)
 	local anyIcon, anyPreview, total = false, false, 0
@@ -2576,18 +2590,18 @@ function layoutMenu()
 		if not (it.separator or it.bar) then total = total + 1 end
 	end
 	-- opts.short: a menu of actions, every row shown, never a filtered list.
-	local long = not opts.short and total > MENU_MAX
-	local sc = long and menuLong() or rawget(menu, "Scroll")
+	local long = m == menu and not opts.short and total > MENU_MAX
+	local sc = long and menuLong() or rawget(m, "Scroll")
 	local room = long and W.ScrollBarRoom(sc) or 0
 	-- Rows hang from the menu, or from the scroll area's child in a long list.
-	local holder = long and sc.Child or menu
+	local holder = long and sc.Child or m
 	local needle = long and (menu.Filter:GetText() or ""):lower() or ""
 	local y = long and 0 or -pad
 	local nrow, nsep, shownRows = 0, 0, 0
-	menu.psCheckedY = nil
-	for i = 1, #menu.rows do menu.rows[i]:Hide() end
-	for i = 1, #menu.seps do menu.seps[i]:Hide() end
-	local bar, barY = rawget(menu, "Bar"), nil
+	m.psCheckedY = nil
+	for i = 1, #m.rows do m.rows[i]:Hide() end
+	for i = 1, #m.seps do m.seps[i]:Hide() end
+	local bar, barY = rawget(m, "Bar"), nil
 	if bar then bar:Hide() end
 	for i = 1, #items do
 		local item = items[i]
@@ -2603,11 +2617,11 @@ function layoutMenu()
 		elseif item.separator then
 			if needle == "" then
 				nsep = nsep + 1
-				local sep = menu.seps[nsep]
+				local sep = m.seps[nsep]
 				if not sep then
 					-- A hairline in the divider wash; a skin that clears section
 					-- lines (divider = CLEAR) still gets a faint one between groups.
-					sep = menu:CreateTexture(nil, "BORDER")
+					sep = m:CreateTexture(nil, "BORDER")
 					sep:SetTexture(WHITE)
 					W.Painter(sep, function(tex)
 						-- Use the kit's fading divider when present; otherwise reset
@@ -2618,9 +2632,9 @@ function layoutMenu()
 						local r, g, b, a = Theme.Wash("divider")
 						if (a or 0) < 0.05 then r, g, b = Theme.Color("textMuted"); a = 0.22 end
 						tex:SetVertexColor(r, g, b, a)
-						tex:SetHeight(Theme.Pixel(menu))
+						tex:SetHeight(Theme.Pixel(tex:GetParent()))
 					end)
-					menu.seps[nsep] = sep
+					m.seps[nsep] = sep
 				end
 				if sep:GetParent() ~= holder then sep:SetParent(holder) end
 				sep:ClearAllPoints()
@@ -2631,7 +2645,7 @@ function layoutMenu()
 			end
 		else
 			nrow = nrow + 1
-			local row = menuRow(nrow)
+			local row = menuRow(nrow, m)
 			if row:GetParent() ~= holder then row:SetParent(holder) end
 			row.psItem = item
 			row.psArmed = nil
@@ -2702,7 +2716,7 @@ function layoutMenu()
 				row:SetPoint("TOPRIGHT", holder, "TOPRIGHT", -1 - room, y)
 				row:Show()
 				shownRows = shownRows + 1
-				if item.checked then menu.psCheckedY = -y end
+				if item.checked then m.psCheckedY = -y end
 				y = y - rowH
 			end
 		end
@@ -2735,10 +2749,73 @@ function layoutMenu()
 			sc:Hide()
 			menu.Filter:Hide()
 		end
-		menu:SetSize(width, -y + pad)
+		m:SetSize(width, -y + pad)
 	end
 end
 end -- the block with Bar
+
+-- The flyout list (item.flyout, above menuRowEnter): made on first use.
+function fly.get()
+	local f = fly.frame
+	if f then return f end
+	f = CreateFrame("Frame", nil, UIParent)
+	f:SetFrameStrata("FULLSCREEN_DIALOG")
+	f:SetFrameLevel(40)
+	f:SetClampedToScreen(true)
+	f:EnableMouse(true)
+	f.psMenu = true
+	Theme.Skin(f, "panel")
+	f.rows, f.seps = {}, {}
+	f:Hide()
+	-- Off the row and the list for GRACE seconds: gone.
+	f:SetScript("OnUpdate", function(self, elapsed)
+		local owner = self.psOwner
+		if self:IsMouseOver() or (owner and owner:IsVisible() and owner:IsMouseOver()) then
+			self.psAway = 0
+			return
+		end
+		self.psAway = (self.psAway or 0) + elapsed
+		if self.psAway >= fly.GRACE then self:Hide() end
+	end)
+	f:SetScript("OnHide", function(self)
+		local owner = self.psOwner
+		self.psOwner, self.psAway = nil, 0
+		if owner and owner:IsVisible() and not owner:IsMouseOver() then paintMenuRow(owner, false) end
+	end)
+	fly.frame = f
+	return f
+end
+
+-- The pointer on menu row `row`: its flyout list beside the menu, at the row's height (to the menu's left when
+-- the screen has no room on its right); another row's list goes.
+function fly.enter(row)
+	local f, item = fly.frame, row.psItem
+	if f and f:IsShown() then
+		if f.psOwner == row then return end
+		f:Hide()
+	end
+	if not (item and item.flyout) or item.disabled then return end
+	local items = item.flyout()
+	if not items or #items == 0 then return end
+	f = fly.get()
+	f.psItems, f.psOpts, f.psOwner, f.psAway = items, { short = true }, row, 0
+	layoutMenu(f)
+	local pad = Theme.Metric("menuPad", MENU_PAD)
+	local right = (menu:GetRight() or 0) + f:GetWidth() + 2 <= (UIParent:GetRight() or math.huge)
+	f:ClearAllPoints()
+	if right then
+		f:SetPoint("TOPLEFT", menu, "TOPRIGHT", 2, (row:GetTop() or 0) - (menu:GetTop() or 0) + pad)
+	else
+		f:SetPoint("TOPRIGHT", menu, "TOPLEFT", -2, (row:GetTop() or 0) - (menu:GetTop() or 0) + pad)
+	end
+	f:Show()
+end
+
+-- The flyout list while it shows (item.flyout), else nil.
+function W.MenuFlyout()
+	local f = fly.frame
+	return f and f:IsShown() and f or nil
+end
 
 -- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview, keepOpen }, { separator = true },
 -- { bar = { { icon, text, checked, disabled, onClick }, ... }, caption, captionColor } (the toggle bar, above), ... }
@@ -2753,6 +2830,7 @@ end -- the block with Bar
 -- on Compact mode and Transparent, hiding Choose guide above them).
 function W.ShowMenu(anchor, items, opts)
 	if not menu then buildMenu() end
+	if fly.frame then fly.frame:Hide() end
 	menu.psItems, menu.psOpts = items, opts or {}
 	opts = menu.psOpts
 	local f = rawget(menu, "Filter")

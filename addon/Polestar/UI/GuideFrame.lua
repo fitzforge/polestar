@@ -1376,8 +1376,29 @@ GF.Part(function(GF)
 		end
 	end
 
+	-- A button at a goal row's right edge, x in from it: on its first line, or on the pill's middle (mid).
+	local function atEdge(r, b, x, y, mid)
+		b:ClearAllPoints()
+		if mid then b:SetPoint("RIGHT", r, "RIGHT", -x, 0) else b:SetPoint("TOPRIGHT", r, "TOPRIGHT", -x, y) end
+	end
+
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
+		-- The pill bar (r.psPillIcon, GuideFrameLayout): the glyph, the tick box and the buttons by it on the
+		-- pill's middle, not its first line; back on the first line when it goes.
+		local mid = r.psPillIcon
+		if mid or r.psPillMid then
+			r.Icon:ClearAllPoints()
+			if mid then
+				r.Icon:SetPoint("CENTER", r, "LEFT", PAD + ICON / 2, 0)
+				r.Check:ClearAllPoints()
+				r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN), 0)
+			else
+				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
+				placeCheck(r)
+			end
+			r.psPillMid = mid
+		end
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
@@ -1393,23 +1414,19 @@ GF.Part(function(GF)
 			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
 		end
 		if r.Skip:IsShown() then
-			r.Skip:ClearAllPoints()
-			r.Skip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
+			atEdge(r, r.Skip, right - 4, -3 - ROW_PAD, mid)
 			right = right + r.Skip:GetWidth() + 2
 		end
 		if r.Share:IsShown() then
-			r.Share:ClearAllPoints()
-			r.Share:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
+			atEdge(r, r.Share, right - 4, -3 - ROW_PAD, mid)
 			right = right + r.Share:GetWidth() + 2
 		end
 		if r.Alt:IsShown() then
-			r.Alt:ClearAllPoints()
-			r.Alt:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
+			atEdge(r, r.Alt, right - 4, -2 - ROW_PAD, mid)
 			right = right + 20
 		end
 		if r.psFinder and r.psFinder:IsShown() then
-			r.psFinder:ClearAllPoints()
-			r.psFinder:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
+			atEdge(r, r.psFinder, right - 4, -2 - ROW_PAD, mid)
 			right = right + 20
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's

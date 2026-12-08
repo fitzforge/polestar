@@ -742,12 +742,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		local onGoals = card:IsShown() and area.n > 0
 		local pillRow = onGoals and GF.PillOn() and GF.pillGear
 		if pillRow then
-			-- The pill bar: the gear left of the first goal's tick box, a short hairline before it.
+			-- The pill bar: the menu button left of the first goal's tick box, a short hairline before it, on the
+			-- pill's middle as the tick box.
 			local check = pillRow.Check
 			if check:IsShown() then
 				m.Menu:SetPoint("RIGHT", check, "LEFT", -4, 0)
 			else
-				m.Menu:SetPoint("RIGHT", pillRow, "TOPRIGHT", -(PAD - 3), -GF.GlyphY())
+				m.Menu:SetPoint("RIGHT", pillRow, "RIGHT", -(PAD - 3), 0)
 			end
 			m.Rule:SetPoint("RIGHT", m.Menu, "LEFT", -4, 0)
 			m.Rule:SetHeight(16)

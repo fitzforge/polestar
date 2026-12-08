@@ -159,7 +159,8 @@ local function pills()
 	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, lit = p and p.lit or false,
 		gearByTick = rel == r.Check, fold = GF.mini.Fold:IsShown(), fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
 		textW = px(r.Text:GetWidth()), clear = px(gearLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
-		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false }
+		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false,
+		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
 end
 Polestar.Set("ui.hereFolded", false)
 Polestar.Set("ui.minimal", true)
@@ -180,6 +181,7 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([pill.bare, pill.pill, pill.lit], [true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
 	assert.deepEqual([pill.gearByTick, pill.fold, pill.fullW], [true, false, true], 'the menu button before the tick box, no fold, the goals full width');
 	assert.deepEqual([slim.icon, pill.icon], ['gear', 'emblem'], "the pill bar's menu button is Polestar's star");
+	assert.deepEqual([slim.mid, pill.mid, back.mid], ['TOPLEFT/TOPRIGHT', 'LEFT/RIGHT', 'TOPLEFT/TOPRIGHT'], "the glyph and the tick box on the pill's middle, on the first line again when it goes");
 	assert.ok(pill.clear >= 0, `the goal's text stops short of the gear's hairline (${pill.clear} px)`);
 	assert.ok(pill.hereRows >= 1 && pill.herePills === pill.hereRows, `every While you are here row on a pill (${pill.herePills}/${pill.hereRows}, slim ${slim.hereRows})`);
 	assert.deepEqual([pill.panel, pill.ring], [0, true], 'no panel behind them; a ring by their heading');
