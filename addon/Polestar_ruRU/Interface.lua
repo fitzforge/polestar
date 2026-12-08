@@ -4912,7 +4912,7 @@ L["Inside, a tracker shows what your quests need and which boss drops it; pick-u
 L["Dungeon Set 2"] = "Комплект подземелий 2"
 L["A Tier 0.5 guide for every class on both sides, in your class quests: what to buy, where each part drops."] = "Гайд по комплекту T0.5 для каждого класса обеих сторон, в ваших классовых заданиях: что купить, где падает каждая часть."
 L["Quicker ways there"] = "Быстрее до места"
-L["The route takes your Hearthstone or class teleport, one click to cast; flight paths kept per character."] = "Маршрут использует Камень возвращения или классовый телепорт, применение в один клик; маршруты полета хранятся для каждого персонажа."
+L["The route takes your Hearthstone or class teleport, one click to cast; flight paths kept per character."] = "Маршрут ведёт через Камень возвращения или телепорт класса в один клик; маршруты полёта — у каждого персонажа свои."
 L["Smoother play"] = "Плавнее в игре"
 L["Switching guide tabs takes about half the time; the minimap route line rests while you stand still."] = "Переключение вкладок гайда примерно вдвое быстрее; линия маршрута на мини-карте замирает, пока вы стоите."
 L["Hide quest log notices"] = "Скрыть уведомления журнала заданий"

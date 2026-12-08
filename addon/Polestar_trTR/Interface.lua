@@ -5234,7 +5234,7 @@ L["Other guides"] = "Diğer rehberler"
 L["Review %d skipped"] = "Atlanan %d görevi gözden geçir"
 L["Next in your route · your level %d"] = "Rotanda sıradaki · seviyen %d"
 L["Next in your route"] = "Rotanda sıradaki"
-L["A later guide"] = "Daha sonraki bir rehber"
+L["A later guide"] = "Sonraki rehber"
 L["Finished in %s"] = "%s içinde bitti"
 L["Carried on"] = "Devam edildi"
 
