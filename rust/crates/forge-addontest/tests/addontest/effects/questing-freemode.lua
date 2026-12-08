@@ -67,6 +67,25 @@ return {
 		end },
 		-- The hand-ins' XP and the Gnoll Ears' low drop rate.
 		["free.details"] = { prepare = on, probe = steps },
+		-- Turned on and off again: the quest log's open and close sounds, told from the others the stub's kits all
+		-- answer 1 for by kits of their own (free-mode.rs).
+		["free.sound"] = function()
+			local kit = SOUNDKIT
+			SOUNDKIT = { IG_QUEST_LOG_OPEN = 8441, IG_QUEST_LOG_CLOSE = 8451 }
+			local function log()
+				local n = 0
+				for _, s in ipairs(stub.sounds) do if s == 8441 or s == 8451 then n = n + 1 end end
+				return n
+			end
+			if free().IsOn() then free().Stop(); stub.advance(1) end
+			local before = log()
+			free().Start()
+			stub.advance(1)
+			free().Stop()
+			stub.advance(1)
+			SOUNDKIT = kit
+			return log() - before
+		end,
 		-- Boar Hunt as a dungeon's quest (its Dungeons mark, stubbed here), by the most XP a minute (which puts it
 		-- first): alone, Only first in a group puts it after the others; Order normally leaves it first.
 		["free.group"] = { prepare = function()

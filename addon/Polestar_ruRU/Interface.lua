@@ -3761,7 +3761,6 @@ L["English"] = "Английский"
 L["Simplified Chinese"] = "Китайский (упрощенный)"
 L["Traditional Chinese"] = "Китайский (традиционный)"
 L["General"] = "Общие"
-L["The language Polestar shows."] = "Язык, который показывает Polestar."
 L["Say when I've outlevelled a guide"] = "Сообщать, когда я перерос гайд"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "Уведомление в окне гайда, раз за сессию для каждого гайда, когда ваш уровень выше уровня гайда, с гайдом под ваш уровень. Выкл.: без уведомления; гайд остается как есть."
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "Для мага без Руны телепортации — еще и ближайший торговец, который ее продает, когда купить ее и телепортироваться быстрее маршрута."
@@ -3777,6 +3776,7 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
 -- L["Liminal Passage tips"] = ""
 -- L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = ""
+L["The language Polestar shows and the sounds it plays."] = "Язык, который показывает Polestar, и звуки, которые он воспроизводит."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Предупреждение рейда"
@@ -6602,6 +6602,20 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["A Mage can teleport to a party member who rests in an inn or a city. You carry no scroll, and this trip is long."] = ""
 -- L["The auction house sells them."] = ""
 
+-- UI/Sounds.lua
+L["Polestar sounds"] = "Звуки Polestar"
+L["Sounds"] = "Звуки"
+L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] = "Все звуки, которые воспроизводит Polestar. Если выключено, не звучит ни один из них, что бы ни говорил его собственный переключатель ниже. Игры аркады в полете сохраняют собственный переключатель звука."
+L["Guide end chime"] = "Сигнал конца гайда"
+L["A chime as you reach the end of a guide. Off while the game's sound effects are off."] = "Сигнал, когда вы доходите до конца гайда. Не звучит, если звуковые эффекты в игре отключены."
+L["The raid warning sound with each timed quest alert: 5 minutes left, 1 minute left, and a failed quest. The chat line stays."] = "Звук объявления рейду при каждом оповещении о задании на время: осталось 5 минут, осталась 1 минута и проваленное задание. Строка в чате остается."
+L["Breath warning"] = "Предупреждение о воздухе"
+L["The raid warning sound as your breath runs out, with Warn when out of breath on. The red edge and the taskbar flash stay."] = "Звук объявления рейду, когда кончается воздух, при включенном «Предупреждать о нехватке воздуха». Красная рамка и мигание на панели задач остаются."
+L["The quest log's open and close sounds as Free mode turns on and off."] = "Звуки открытия и закрытия журнала заданий, когда свободный режим включается и выключается."
+L["Game menu click"] = "Щелчок в игровом меню"
+L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Щелчок кнопки Polestar в игровом меню, как щелкают собственные кнопки меню."
+L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при появлении карточки-напоминания и при первом показе карточки цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
+L["Rare alert sound"] = "Звук оповещения о редком"
 -- UI/Marks.lua
 -- L["Marked items"] = ""
 -- L["Clear all"] = ""
@@ -7227,4 +7241,6 @@ L["Change it later with %s"] = "Изменить позже можно кома�
 -- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Свободный режим: следовать своим заданиям (on, off, balanced, nearest, xp)"
 -- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Если рядом нет заданий, первой идет зона с наибольшим числом заданий для вашего уровня, а стрелка ведет к тем, кто их дает."
 -- L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."
+-- L["The language Polestar shows."] = "Язык, который показывает Polestar."
+-- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при первом показе карточки или напоминания цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
 -- L["Then any of: %s"] = "Затем любое из: %s"
