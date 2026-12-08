@@ -348,13 +348,17 @@ local BUILTIN = {
 			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
 			search = "step key, target, targetexact, keybind, binding",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
-		-- stays. It has no look of its own (the theme's, the shared toast style).
+		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): whether it
+		-- shows, and how long it stays. It has no look of its own (the theme's, the shared toast style).
+		{ kind = "toggle", key = "behavior.whileHereToast", label = L["Toast for a new suggestion"], new = "0.4.5",
+			help = L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."],
+			search = "toast, card, popup, pop-up, notification, hidden window, while you're here, dynamic questing",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
 		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
 			format = function(v) return L["%d s"]:format(v) end,
 			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
 			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
+			disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereToast")) end },
 		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default. The rune stop
 		-- (Nav/RuneStop.lua, #3547) needs it on too, so its sentence is here: off, a Mage would not know why.
 		{ kind = "toggle", key = "behavior.whileHereVendors", label = L["Sell and repair reminders"], new = "0.4.0",
@@ -638,12 +642,21 @@ do
 			needs = function() return Theme.IsEllesmere() end },
 	} }, true)
 end
-add({ page = L["Integrations"], section = "Spoken", controls = {
-	{ kind = "toggle", key = "behavior.spokenDelay", label = L["Wait for Spoken"],
-		help = L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
-		search = "voice, narration, read aloud, dialogue, delay",
-		needs = function() return ns.Compat.AddOnPresent("Spoken_Quests") end },
-} }, true)
+-- The wait for a voiceover addon (Automation.VoiceAddon): the section and
+-- its switch name the one installed, Spoken first (its strings kept as they
+-- were, so their translations stay). Read through a guard like the other core
+-- modules here: a test that loads part of the core has no Automation.
+do
+	local function voiceAddon() return ns.Automation and ns.Automation.VoiceAddon and ns.Automation.VoiceAddon() end
+	local wayfarer = voiceAddon() == "WayfarerRU"
+	add({ page = L["Integrations"], section = wayfarer and "Wayfarer" or "Spoken", controls = {
+		{ kind = "toggle", key = "behavior.spokenDelay", label = wayfarer and L["Wait for Wayfarer"] or L["Wait for Spoken"],
+			help = wayfarer and L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."]
+				or L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
+			search = "voice, narration, read aloud, dialogue, delay",
+			needs = function() return voiceAddon() ~= nil end },
+	} }, true)
+end
 
 ---------------------------------------------------------------------------
 -- Custom pages: Recorder status and About

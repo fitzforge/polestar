@@ -101,7 +101,7 @@ return {
 
 	-- Step 19: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
-	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "",
+	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "Nur das {item:6635} zeigt {npc:5891} auf {area:639}.",
 	-- {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
 	["{npc:5891}, on {area:639}"] = "{npc:5891}, auf dem {area:639}",
 	-- {npc:5887} Canaga Earthcaller · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
@@ -379,9 +379,9 @@ return {
 
 	-- Step 90: Thrall
 	-- {object:172957} Valley of Wisdom · {npc:4949} Thrall · {npc:3230} Nazgrel
-	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "Grommash-Haldi steht im {object:172957} am Ende des Drags: {npc:4949} sitzt auf seinem Thron, {npc:3230} steht neben der Tür.",
+	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "Grommash Hold steht im {object:172957} am Ende des Drag: {npc:4949} sitzt auf seinem Thron, {npc:3230} steht neben der Tür.",
 	-- {npc:3230} Nazgrel · {quest:831} The Admiral's Orders
-	["{npc:3230}, in Grommash Hold: {quest:831}"] = "{npc:3230}, in der Grommash Hold: {quest:831}",
+	["{npc:3230}, in Grommash Hold: {quest:831}"] = "{npc:3230}, drinnen in Grommash Hold: {quest:831}",
 
 	-- Step 91: Valley of Wisdom
 	-- {npc:268684} Thra · {npc:268682} Migi
