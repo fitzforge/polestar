@@ -86,6 +86,8 @@ L["List gear upgrades ahead on your route"] = "Rotandaki ekipman yükseltmelerin
 L["Go to a place"] = "Bir yere git"
 -- L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = ""
 -- L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = ""
+L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "Bu rehberdeki tüm işaretler, atlamalar ve kayıtlı adım temizlendi. Rehber, alabileceğin ilk görevden başlar."
+L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "Her şeyi sıfırla: geçerli rehberdeki tüm işaretleri ve atlamaları temizle, son görev ilerlemenden öncekiler de dahil"
 
 -- Core/Engine.lua
 L["Quest"] = "Görev"
@@ -298,6 +300,7 @@ L["%s: %s %d/%d"] = "%s: %s %d/%d"
 L["%s drops it"] = "%s düşürür"
 L["Your %s guide asks for it: what you loot counts there."] = "%s rehberin bunu istiyor: topladığın ganimet orada sayılır."
 -- L["%s, %s or %d more"] = ""
+L["%s, %s or %d more"] = "%s, %s veya %d tane daha"
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Polestar %s veya daha yeni bir sürüm gerekir."
@@ -529,6 +532,10 @@ L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "XP takip�
 -- L["%d earlier levels saved: /polestar xp all"] = ""
 -- L["No finished level saved yet: each level is saved when you reach the next."] = ""
 -- L["%d levels: %s, %s, %s"] = ""
+L["1 earlier level saved: /polestar xp all"] = "1 önceki seviye kayıtlı: /polestar xp all"
+L["%d earlier levels saved: /polestar xp all"] = "%d önceki seviye kayıtlı: /polestar xp all"
+L["No finished level saved yet: each level is saved when you reach the next."] = "Henüz tamamlanmış seviye kaydı yok: her seviye, bir sonrakine ulaştığında kaydedilir."
+L["%d levels: %s, %s, %s"] = "%d seviye: %s, %s, %s"
 
 -- Rares/Toast.lua
 L["Dismiss"] = "Kapat"
@@ -852,6 +859,7 @@ L["%d quests not done"] = "%d görev yapılmadı"
 L["Find players on this quest"] = "Bu görevi yapan oyuncuları bul"
 L["Opens the group finder and searches for players on this quest."] = "Grup bulucuyu açar ve bu görevi yapan oyuncuları arar."
 -- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
+L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Hedeflerini atladın ve hâlâ açıklar: önce onları bitir ya da bunu da atla."
 
 -- UI/Lookup.lua
 L["Both factions"] = "Her iki taraf"
@@ -1077,6 +1085,9 @@ L["From players' recordings: most start around %s and finish around %s."] = "Oyu
 L["Expected from our route model: start around %s, finish around %s."] = "Rota modelimize göre beklenen: %s civarında başla, %s civarında bitir."
 L["drops %s"] = "%s düşürür"
 L["Drop chance %s"] = "Düşme şansı %s"
+L["Gathering"] = "Toplama"
+L["Crafting"] = "Üretim"
+L["Paired guides"] = "Eşleştirilmiş rehberler"
 
 -- UI/Welcome.lua
 L["level %d %s"] = "%d. seviye %s"
@@ -1784,6 +1795,7 @@ L["Toast for a new suggestion"] = "Yeni öneri için bildirim"
 L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."] = "Rehber penceresi gizliyken yeni bir öneri ekranın üst kısmında küçük bir kart olarak görünür. Kapalıyken öneri yine pencerenin Buradayken panelinde listelenir."
 L["Wait for Wayfarer"] = "Wayfarer'ı bekle"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Her otomatik görev kabulü, teslimi ve ödül seçiminden önce 200 ms bekler, böylece Wayfarer pencereyi fark edip okuyabilir."
+L["The language Polestar shows and the sounds it plays."] = "Polestar'ın gösterdiği dil ve çaldığı sesler."
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -2181,6 +2193,8 @@ L["Your Hearthstone in the action button set, beside the quest item and target b
 L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Rotanın sonraki etabı Hearthstone'un, bir ışınlanma ya da bir eşya olduğunda, okun yazısının altındaki bir düğme onu kullanır (“Hearth”, “Işınlanma: Orgrimmar”); bekleme süresindeyken kalan süreyle grileşir. Tuş atanabilir. Etabı atlamak için oka ya da düğmeye sağ tıkla. Düğme setindeki Hearthstone'un kendi ayarı vardır: bunu kapatmak onu açık bırakır."
 L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Günlüğündeki, rotanın ihtiyaç duymadığı görevleri listeler: hiç teslim etmediklerini ve artık XP vermeyen gri görevleri. Her birinin önce onay soran bir İptal Et düğmesi vardır. Böyle görevler varken rehber penceresinin menüsünde de bulunur."
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
+L["One-Hand"] = "Tek el"
+L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Teslim edebileceğin tamamlanmış görevlerden gelecek XP'yi oyunun XP çubuğunda ve ipucunda gösterir. Hangi görevlerin sayılacağını seçmek için çubuğa sağ tıkla."
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -3258,6 +3272,7 @@ L["Polestar, with ForeverDB's talent data"] = "Polestar, ForeverDB'nin yetenek v
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB'nin seviye atlama yapıları, 30. seviyeye uyarlanmış"
 -- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
+L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = "Death Wish, elite'ler için güçlü bir bekleme süreli yetenek ve korkuyu kırar. Ayrıca Bloodthirst'ün yolunu açar."
 
 -- Dungeons/Dungeons.lua
 L["Kill %d %s"] = "%d %s öldür"
@@ -3348,6 +3363,9 @@ L["Targets any of: %s"] = "Şunlardan herhangi birini hedefler: %s"
 -- L["Click again for the next name."] = ""
 -- L["Click to target it."] = ""
 -- L["Right-click for its settings."] = ""
+L["Click again for the next name."] = "Sonraki isim için yeniden tıkla."
+L["Click to target it."] = "Hedef almak için tıkla."
+L["Right-click for its settings."] = "Ayarları için sağ tıkla."
 
 -- Core/Import.lua
 L["Imported"] = "İçe aktarılanlar"
@@ -3849,6 +3867,11 @@ L["Related quests completed (likely safe to delete)"] = "İlgili görevler tamam
 -- L["Not for you"] = ""
 -- L["Its quest is grey: abandon it, then this is likely safe to delete"] = ""
 -- L["No quest needs this any more (likely safe to delete)"] = ""
+L["Grey"] = "Gri"
+L["Not in your log"] = "Görev kayıtlarında yok"
+L["Not for you"] = "Sana göre değil"
+L["Its quest is grey: abandon it, then this is likely safe to delete"] = "Görevi gri: görevi bırak, ardından bu büyük olasılıkla silinebilir"
+L["No quest needs this any more (likely safe to delete)"] = "Artık hiçbir görev buna ihtiyaç duymuyor (büyük olasılıkla silinebilir)"
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "Şunun için gerekli:"
@@ -4020,6 +4043,22 @@ L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."]
 -- L["Polestar in Turkish"] = ""
 -- L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = ""
 -- L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = ""
+L["Ground trail (beta)"] = "Zemin izi (beta)"
+L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = "Rehberin yürüme rotası boyunca yerde parıltılar. Ayarlar > Rehberlik > Zemin izi bölümünden aç ya da %s yaz."
+L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "Görevlerinde Polestar kullanan oyuncuları bul, tek tıkla grup kur. Ayarlar > Grup Bulucu bölümünden açana kadar kapalı."
+L["Getting there"] = "Oraya varmak"
+L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = "Yürüyerek gidilebilen daha çok yer; yolu kısalttığında Hearthstone ve sınıf ışınlanmaları; uçuşlar yalnızca gittiğin yerlere."
+L["Free mode, steadier"] = "Serbest mod, daha kararlı"
+L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = "Seçtiğin görev başta kalır, atlananlar atlanmış kalır, zindan düşüşleri girişe götürür ve 60. seviye çalışır."
+L["Several dungeons, one trip"] = "Birkaç zindan, tek yolculuk"
+L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = "Zindanlar penceresinde birden fazlasını işaretle, Polestar hepsinin görevlerini alıp teslim etsin."
+L["End of a guide"] = "Rehberin sonu"
+L["The window says where you'll stand next and has a Start button for the next guide."] = "Pencere bir sonraki durağını söyler ve sonraki rehber için bir Başlat düğmesi sunar."
+L["Your way"] = "Senin tarzın"
+L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = "Boyut düğmeleri, %50 ile %150 arası yazı, her ses için bir anahtar; hangi görevlerin sayılacağını seçmek için XP çubuğuna sağ tıkla."
+L["Polestar in Turkish"] = "Polestar artık Türkçe"
+L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = "Ayarlar > Yapılandırma > Genel > Dil bölümünden Türkçe'yi seç ya da %s, ardından %s yaz."
+L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = "Adımlar, katlar, mağara girişleri, uçuşlar ve teslimler düzeltildi. Tuhaf bir şey mi buldun? %s yaz."
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "Uzun zincir: %d görev, %d bölge, %d kıta"
@@ -4063,6 +4102,7 @@ L["Dungeons: %s."] = "Zindanlar: %s."
 L["These are %d quests; your quest log has room for %d."] = "Bunlar %d görev; görev günlüğünde %d görevlik yer var."
 L["%s: go inside once"] = "%s: bir kez içeri gir"
 -- L["Comes back at %s with %s: %s"] = ""
+L["Comes back at %s with %s: %s"] = "%s seviyesinde %s ile geri gelir: %s"
 
 -- Quests/Timed.lua
 L["%d h"] = "%d sa"
@@ -4443,6 +4483,8 @@ L["The floating button's size. The switch beside it shows it: a small Polestar b
 L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = "Görev eşyası, Hearthstone, hedef ve nadir yaratık düğmeleri, oktaki yolculuk düğmesi, yüzen düğme ve mini harita düğmesi."
 -- L["Dock to window"] = ""
 -- L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = ""
+L["Dock to window"] = "Pencereye sabitle"
+L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = "Düğmeler rehber penceresinin altında bir sıra hâlinde durur ve pencereyle birlikte hareket eder. Pencere gizliyken en son bıraktığın yerde durur."
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "%s olarak içe aktarıldı, şimdi kullanımda."
@@ -4779,6 +4821,7 @@ L["Drop chance on goals"] = "Hedeflerde düşme şansı"
 L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "Görev eşyası toplama hedefi, eşyanın ne sıklıkla düştüğünü altındaki satırda gösterir: \"Bu bölgenin her yerinde bulunur: 39 nokta · %%20 düşer\"."
 L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."] = "Tamamlanan hedefler yerinde kalmak yerine, kompakt moddaki gibi tek bir \"N tamamlandı\" satırında toplanır."
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
+L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = "Piksel olarak ve ekranın oranı olarak: pikseli yazmak için sayıya tıkla ya da pencerenin köşesindeki tutamağı sürükle. Otomatik seçiliyken değiştirmek Sabit'e geçirir. Pencerenin tamamı bu sınırda kalır: daha uzun bir adım kaydırılır."
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "Uyarı sırası"
@@ -4984,6 +5027,8 @@ L["Quick settings"] = "Hızlı ayarlar"
 L["Open tabs (%d)"] = "Açık sekmeler (%d)"
 -- L["Reset everything"] = ""
 -- L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = ""
+L["Reset everything"] = "Her şeyi sıfırla"
+L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "Bu rehberdeki tüm işaretleri, atlanan adımları ve kayıtlı adımı temizler, son görev ilerlemenden öncekiler de dahil. Rehber, alabileceğin ilk görevden başlar."
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "Görev verenleriyle konuştuğunda rehberin görevlerini kabul eder."
@@ -5251,6 +5296,9 @@ L["XP remaining after turn-ins"] = "Teslimlerden sonra kalan XP"
 -- L["%d left out"] = ""
 -- L["Right-click to choose which quests count"] = ""
 -- L["Quests that count on the XP bar"] = ""
+L["%d left out"] = "%d hariç"
+L["Right-click to choose which quests count"] = "Hangi görevlerin sayılacağını seçmek için sağ tıkla"
+L["Quests that count on the XP bar"] = "XP çubuğunda sayılan görevler"
 
 -- Core/Perf.lua
 L["Perf probe on: Polestar now times its own work. Play as usual, then type /polestar report and paste it."] = "Performans ölçümü açık: Polestar artık kendi işini zamanlıyor. Her zamanki gibi oyna, sonra /polestar report yaz ve raporu yapıştır."
@@ -5512,6 +5560,7 @@ L["Order: best rewards first"] = "Sıra: önce en iyi ödüller"
 L["in your party too"] = "grubunda da var"
 L["waits for a group"] = "grup bekliyor"
 -- L["Free mode settings"] = ""
+L["Free mode settings"] = "Serbest mod ayarları"
 
 -- Page.lua
 L["Hand in finished quests"] = "Biten görevleri teslim et"
@@ -6157,6 +6206,21 @@ L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = 
 L["Debug off."] = "Hata ayıklama kapalı."
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder: panel. Ayrıca: search, stop, announce, on, off, test, reset, debug."
 
+-- UI/Sounds.lua
+L["Polestar sounds"] = "Polestar sesleri"
+L["Sounds"] = "Sesler"
+L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] = "Polestar'ın çaldığı tüm sesler. Kapalıyken aşağıdaki kendi anahtarı ne derse desin hiçbiri çalmaz. Uçuş oyun salonundaki oyunların kendi ses anahtarı vardır."
+L["Rare alert sound"] = "Nadir uyarı sesi"
+L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Bir uyarı kartı gelirken ve bir sınıf görev zincirinin kartı ilk kez göründüğünde kısa bir çan sesi. Oyunun ses efektleri kapalıyken kapalıdır."
+L["Guide end chime"] = "Rehber sonu çan sesi"
+L["A chime as you reach the end of a guide. Off while the game's sound effects are off."] = "Bir rehberin sonuna geldiğinde bir çan sesi. Oyunun ses efektleri kapalıyken kapalıdır."
+L["The raid warning sound with each timed quest alert: 5 minutes left, 1 minute left, and a failed quest. The chat line stays."] = "Her süreli görev uyarısında raid uyarı sesi: 5 dakika kaldı, 1 dakika kaldı ve başarısız görev. Sohbet satırı kalır."
+L["Breath warning"] = "Nefes uyarısı"
+L["The raid warning sound as your breath runs out, with Warn when out of breath on. The red edge and the taskbar flash stay."] = "Nefesin tükenirken raid uyarı sesi (Nefesin bitince uyar açıkken). Kırmızı kenar ve görev çubuğu yanıp sönmesi kalır."
+L["The quest log's open and close sounds as Free mode turns on and off."] = "Serbest mod açılıp kapanırken görev günlüğünün açılma ve kapanma sesleri."
+L["Game menu click"] = "Oyun menüsü tıklaması"
+L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Oyun menüsündeki Polestar düğmesinin tıklama sesi, menünün kendi düğmeleri gibi."
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
 -- L["Accept guide quests"] = "Rehber görevlerini kabul et"
@@ -6228,4 +6292,7 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["None to hand in"] = "Teslim edilecek görev yok"
 -- L["Quest log is clean"] = "Görev günlüğü temiz"
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "Piksel olarak ve ekranın bir payı olarak: pikseli yazmak için sayıya tıkla ya da pencerenin köşesindeki tutamacı sürükle. Otomatik seçiliyken değiştirmek Sabit seçeneğine geçirir. Daha uzun bir adım kaydırılır."
+-- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "Piksel olarak ve ekranın bir payı olarak: pikseli yazmak için sayıya tıkla ya da pencerenin köşesindeki tutamacı sürükle. Otomatik seçiliyken değiştirmek Sabit seçeneğine geçirir. Daha uzun bir adım kaydırılır."
+-- L["None to hand in"] = "Teslim edilecek görev yok"
+-- L["Quest log is clean"] = "Görev günlüğü temiz"
 -- L["Free mode page"] = "Serbest mod sayfası"

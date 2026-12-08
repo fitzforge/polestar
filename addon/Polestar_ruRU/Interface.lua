@@ -1162,6 +1162,7 @@ L["%s drops it"] = "Выпадает с: %s"
 L["Your %s guide asks for it: what you loot counts there."] = "Это нужно гайду «%s»: добыча засчитывается там."
 L["Back into"] = "Вернуться в"
 -- L["%s, %s or %d more"] = ""
+L["%s, %s or %d more"] = "%s, %s или еще %d"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Выберите награду, чтобы сдать задание."
@@ -1247,6 +1248,8 @@ L["Go to a place"] = "Отправиться в место"
 L["List gear upgrades ahead on your route"] = "Список улучшений снаряжения на вашем маршруте"
 -- L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = ""
 -- L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = ""
+L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "Все отметки, пропуски и сохраненный шаг этого гайда сброшены. Он начнется с первого задания, которое вы можете взять."
+L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "Сбросить все: снять все отметки и пропуски в текущем гайде, включая те, что до вашего последнего прогресса заданий"
 
 -- Theme/Theme.lua
 L["Dusk"] = "Сумерки"
@@ -1979,6 +1982,9 @@ L["Targets any of: %s"] = "Выбирает целью любого из: %s"
 -- L["Click again for the next name."] = ""
 -- L["Click to target it."] = ""
 -- L["Right-click for its settings."] = ""
+L["Click again for the next name."] = "Щелкните еще раз для следующего имени."
+L["Click to target it."] = "Щелкните, чтобы выбрать целью."
+L["Right-click for its settings."] = "Правый щелчок — настройки."
 
 -- QoL/XP.lua
 L["Level %d"] = "Уровень %d"
@@ -1997,6 +2003,10 @@ L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "Счет�
 -- L["%d earlier levels saved: /polestar xp all"] = ""
 -- L["No finished level saved yet: each level is saved when you reach the next."] = ""
 -- L["%d levels: %s, %s, %s"] = ""
+L["1 earlier level saved: /polestar xp all"] = "Сохранен 1 прошлый уровень: /polestar xp all"
+L["%d earlier levels saved: /polestar xp all"] = "Сохранено прошлых уровней: %d. /polestar xp all"
+L["No finished level saved yet: each level is saved when you reach the next."] = "Завершенных уровней пока нет: уровень сохраняется, когда вы достигаете следующего."
+L["%d levels: %s, %s, %s"] = "Уровней: %d. %s, %s, %s"
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "Не хватает денег на ремонт (%s)."
@@ -2237,6 +2247,10 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
 
+L["One-Hand"] = "Одноручное"
+
+L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Показывает на полосе опыта и в ее подсказке опыт за выполненные задания, которые можно сдать. Щелкните правой кнопкой по полосе, чтобы выбрать, какие задания учитывать."
+
 -- Lookup/Sources.lua
 L["Alliance only"] = "Только Альянс"
 L["Horde only"] = "Только Орда"
@@ -2370,6 +2384,7 @@ L["After the runs: Hand in their quests from the Dungeons window, where they sta
 L["These are %d quests; your quest log has room for %d."] = "Это %d заданий; в журнале заданий есть место для %d."
 L["%s: go inside once"] = "%s: зайдите внутрь один раз"
 -- L["Comes back at %s with %s: %s"] = ""
+L["Comes back at %s with %s: %s"] = "Снова доступно в %s с %s: %s"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Еще не выполнено: %s"
@@ -2506,6 +2521,9 @@ L["%s, outside the instance"] = "%s, снаружи подземелья"
 L["Starts the quest %s"] = "Начинает задание %s"
 L["From players' recordings: most start around %s and finish around %s."] = "По записям игроков: большинство начинает примерно на уровне %s и заканчивает примерно на уровне %s."
 L["Expected from our route model: start around %s, finish around %s."] = "По нашей модели маршрута: начало примерно на уровне %s, конец примерно на уровне %s."
+L["Gathering"] = "Собирательство"
+L["Crafting"] = "Ремесло"
+L["Paired guides"] = "Связанные гайды"
 
 -- UI/GuideFrame.lua
 L["Location"] = "Место"
@@ -2790,6 +2808,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "Найти игроков на это задание"
 L["Opens the group finder and searches for players on this quest."] = "Открывает поиск группы и ищет игроков на это задание."
 -- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
+L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Вы пропустили задачи, но они еще не выполнены: сначала выполните их или пропустите и этот шаг."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Подъемник до %s"
@@ -3817,6 +3836,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Ждать Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Ждать 200 мс перед каждым автоматическим принятием задания, сдачей и выбором награды, чтобы Wayfarer успел заметить окно и прочитать его."
 L["Turkish"] = "Турецкий"
+L["The language Polestar shows and the sounds it plays."] = "Язык, который показывает Polestar, и звуки, которые он воспроизводит."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Предупреждение рейда"
@@ -4330,7 +4350,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar, с планам�
 L["Polestar, with ForeverDB's talent data"] = "Polestar, с данными о талантах ForeverDB"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "Планы прокачки ForeverDB, адаптированные до 30-го уровня"
--- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
+L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = "Жажда смерти — сильная способность с долгим восстановлением против элиты и снятие страха. Также открывает Кровожадность."
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Передать ведение Shortest Path Forever"
@@ -4779,6 +4799,11 @@ L["Related quests completed (likely safe to delete)"] = "Связанные за
 -- L["Not for you"] = ""
 -- L["Its quest is grey: abandon it, then this is likely safe to delete"] = ""
 -- L["No quest needs this any more (likely safe to delete)"] = ""
+L["Grey"] = "Серое"
+L["Not in your log"] = "Нет в журнале"
+L["Not for you"] = "Не для вас"
+L["Its quest is grey: abandon it, then this is likely safe to delete"] = "Задание серое: откажитесь от него, и тогда это, вероятно, можно удалить"
+L["No quest needs this any more (likely safe to delete)"] = "Больше не нужно ни для одного задания (вероятно, можно удалить)"
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "Нужно для:"
@@ -4950,6 +4975,22 @@ L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."]
 -- L["Polestar in Turkish"] = ""
 -- L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = ""
 -- L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = ""
+L["Ground trail (beta)"] = "След на земле (бета)"
+L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = "Искры на земле вдоль пешего маршрута гайда. Включите в Настройки > Ведение > След на земле или введите %s."
+L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "Находите игроков с Polestar на ваших заданиях и собирайте группу в один клик. Включите в Настройки > Поиск группы."
+L["Getting there"] = "Как добраться"
+L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = "Больше мест доступно пешком; Камень возвращения и телепорты класса, где это экономит путь; полеты только туда, где вы были."
+L["Free mode, steadier"] = "Свободный режим стабильнее"
+L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = "Выбранное задание остается первым, пропуски не сбрасываются, добыча из подземелий ведет ко входу, 60-й уровень работает."
+L["Several dungeons, one trip"] = "Несколько подземелий за раз"
+L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = "Отметьте несколько в окне подземелий, и Polestar возьмет и сдаст задания для всех."
+L["End of a guide"] = "Конец гайда"
+L["The window says where you'll stand next and has a Start button for the next guide."] = "Окно показывает, где вы окажетесь дальше, и есть кнопка «Начать» для следующего гайда."
+L["Your way"] = "Как вам удобно"
+L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = "Размер кнопок, текст 50–150 %, переключатель для каждого звука; ПКМ по полосе опыта — какие задания учитывать."
+L["Polestar in Turkish"] = "Polestar на турецком"
+L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = "Выберите Türkçe в Настройки > Общее > Общие > Язык или введите %s, затем %s."
+L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = "Исправлены шаги, этажи, входы в пещеры, полеты и сдача заданий. Нашли ошибку? Введите %s."
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "Длинная цепочка: заданий — %d, зон — %d, континентов — %d"
@@ -5346,6 +5387,8 @@ L["The floating button's size. The switch beside it shows it: a small Polestar b
 L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = "Кнопки предмета задания, Камня возвращения, цели и редких, кнопка перемещения на стрелке, плавающая кнопка и кнопка у мини-карты."
 -- L["Dock to window"] = ""
 -- L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = ""
+L["Dock to window"] = "Прикрепить к окну"
+L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = "Кнопки стоят в ряд вдоль нижнего края окна гайда и двигаются вместе с ним. Когда окно скрыто, они остаются там, где вы их оставили."
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "Импортирован как %s и уже используется."
@@ -5762,6 +5805,7 @@ L["The rare alert, the transport banner, the heads-up card and the class quest c
 L["Card chime"] = "Звук карточки"
 
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
+L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = "В пикселях и в доле экрана: щелкните число, чтобы ввести пиксели, или потяните за уголок окна. Изменение в режиме «Автоматически» переключает на «Фиксированно». Окно целиком остается в этих пределах: длинный шаг прокручивается."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Трекер подземелья"
@@ -5889,6 +5933,8 @@ L["Quick settings"] = "Быстрые настройки"
 L["Open tabs (%d)"] = "Открытые вкладки (%d)"
 -- L["Reset everything"] = ""
 -- L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = ""
+L["Reset everything"] = "Сбросить все"
+L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "Снимает все отметки, пропущенные шаги и сохраненный шаг в этом гайде, включая те, что до вашего последнего прогресса заданий. Гайд начнется с первого задания, которое вы можете взять."
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "Принимает задания гайда, когда вы говорите с дающими их NPC."
@@ -6203,9 +6249,9 @@ L["Unpin from the sidebar"] = "Открепить от боковой панел
 L["Pin to the sidebar"] = "Закрепить на боковой панели"
 L["The sidebar holds eight pinned settings: unpin one first."] = "На боковой панели помещается восемь закреплённых настроек: сначала открепите одну."
 L["Reset this page…"] = "Сбросить эту страницу…"
--- L["%d left out"] = ""
--- L["Right-click to choose which quests count"] = ""
--- L["Quests that count on the XP bar"] = ""
+L["%d left out"] = "Не учтено: %d"
+L["Right-click to choose which quests count"] = "Правый щелчок — выбрать, какие задания учитывать"
+L["Quests that count on the XP bar"] = "Задания, учитываемые на полосе опыта"
 L["Reset all settings…"] = "Сбросить все настройки…"
 L["Reload to finish?"] = "Перезагрузить, чтобы закончить?"
 L["Some guide window and look changes only show in full after a reload. Recommended."] = "Некоторые изменения окна гида и внешнего вида видны полностью только после перезагрузки. Рекомендуется."
@@ -7571,4 +7617,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The language Polestar shows."] = "Язык, который показывает Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при первом показе карточки или напоминания цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
 -- L["Then any of: %s"] = "Затем любое из: %s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Короткий звук, когда над окном гайда появляется карточка-предупреждение (открылось подземелье, покупки на аукционе, новая версия Polestar), и при первом появлении карточки цепочки классовых заданий в окне гайда. Карточки новых заклинаний на уровне и старых рангов звучат беззвучно. Не работает, если звуковые эффекты игры выключены."
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Короткий звук, когда над окном гайда появляется карточка-предупреждение (открылось подземелье, покупки на аукционе, новая версия Polestar), и при первом появлении карточки цепочки классовых заданий в окне гайда. Карточки новых заклинаний на уровне и старых рангов звучат беззвучно. Не работает, если звуковые эффекты игры выключены."

@@ -650,7 +650,7 @@ return {
 
 	-- Step 132: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "{quest:1861} 폭포는 {zone:1453} 정문 남서쪽, {zone:1436}(으)로 가는 서쪽 길에 있습니다.",
 
 	-- Step 133: Goldshire
 	-- {zone:1453} Stormwind · {area:87} Goldshire · {zone:1436} Westfall

@@ -160,11 +160,21 @@ return {
 	-- {npc:9462} Chieftain Bloodmaw
 	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "",
 
-	-- Step 37: Gorn One Eye
-	-- {zone:1447} Azshara · {npc:235892} Prince Halanox
-	["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "",
+	-- Step 38: Blackmaw Counter-Offensive
+	-- {npc:11555} Gorn One Eye · {zone:1447} Azshara · {npc:235892} Prince Halanox
+	["{npc:11555}'s next task sends you back to {zone:1447} against {npc:235892}, a level 55 elite: grouping up is advised."] = "",
 
-	-- Step 38: Winterfall Village
+	-- Step 39: Prince Halanox
+	-- {npc:235892} Prince Halanox · {area:16234} Legashi Stronghold · {area:1225} Ursolan
+	["{npc:235892} is elite (level 55) and waits in the {area:16234}, east of {area:1225}: grouping up is advised."] = "",
+	-- {item:235518} Timbermaw War Banner
+	["{item:235518}: where players' recordings saw the objective done"] = "",
+
+	-- Step 40: Gatekeeper Rageroar
+	-- {area:1225} Ursolan · {npc:236573} Gatekeeper Rageroar · {area:1216} Blackmaw Hold
+	["Back west to {area:1225}. {npc:236573} takes the victory and then offers Blackmaw Reclamation, the {area:1216} dungeon quest."] = "",
+
+	-- Step 41: Winterfall Village
 	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
 	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "",
 	-- {npc:10199} Grizzle Snowpaw
@@ -172,36 +182,36 @@ return {
 	-- {npc:10738} High Chief Winterfall
 	["{npc:10738}, elite"] = "",
 
-	-- Step 39: Back to Salfa
+	-- Step 42: Back to Salfa
 	-- {npc:11556} Salfa
 	["Back to {npc:11556}"] = "Вернитесь: {npc:11556}",
 	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
 	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "",
 
-	-- Step 40: Neutral to Friendly
+	-- Step 43: Neutral to Friendly
 	["Neutral to Friendly"] = "«Равнодушие» — «Дружелюбие»",
 	["Neutral to Friendly is 3,000: 600 kills. Keep all feathers and beads."] = "",
 
-	-- Step 41: Meilosh
+	-- Step 44: Meilosh
 	-- {npc:11557} Meilosh · {zone:1448} Felwood · {item:13484} Recipe: Transmute Earth to Water · {item:22392} Formula: Enchant 2H Weapon - Agility · {item:20253} Pattern: Warbear Harness · {item:15065} Warbear Woolies · {quest:6031} Runecloth · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["{npc:11557} stands in the tunnel, near its {zone:1448} mouth. From Friendly he sells: {item:13484} (1 gold 50 silver), {item:22392} (2 gold 50 silver), {item:20253} (1 gold 60 silver) and {item:15065} (2 gold). He also takes 30 {quest:6031} once for 100 reputation and a choice of shoulders or gauntlets, and Tailors with skill 290 can bring him 2 {item:14342} for 100 more and the {item:15802} pattern."] = "",
 
-	-- Step 42: Runecloth for Meilosh
+	-- Step 45: Runecloth for Meilosh
 	-- {quest:6031} Runecloth · {npc:11557} Meilosh
 	["{quest:6031} for {npc:11557}"] = "",
 	-- {quest:6031} Runecloth
 	["{quest:6031} drops from the humanoids of the level 50-60 zones, the Deadwood and Winterfall furbolgs among them."] = "",
 
-	-- Step 43: Sacred Cloth
+	-- Step 46: Sacred Cloth
 	-- {npc:11557} Meilosh · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["Tailors with skill 290: {npc:11557} takes 2 {item:14342} once for 100 reputation and teaches the {item:15802}."] = "",
 
-	-- Step 44: Friendly to Honored
+	-- Step 47: Friendly to Honored
 	["Friendly to Honored"] = "«Дружелюбие» — «Уважение»",
 	-- {npc:11557} Meilosh · {item:19445} Formula: Enchant Weapon - Agility · {item:19202} Pattern: Heavy Timbermaw Belt · {item:19044} Might of the Timbermaw · {skill:165} Leatherworking · {item:19047} Wisdom of the Timbermaw · {skill:197} Tailoring
 	["Friendly to Honored is 6,000: 1,200 kills. Keep all feathers and beads. Honored opens at {npc:11557}: {item:19445} (3 gold), and for 2 gold 20 silver each {item:19202} and {item:19044} ({skill:165}) and {item:19047} ({skill:197})."] = "",
 
-	-- Step 45: Honored to Revered
+	-- Step 48: Honored to Revered
 	["Honored to Revered"] = "«Уважение» — «Почтение»",
 	["Honored to Revered is 12,000: 2,400 kills, the last ones that count. Kills stop at 11,999 of 12,000 Honored and never tip you into Revered: when they stop, hand in one set of 5 feathers or beads to cross over. Saving every feather and bead pays off now: about 4,800 kills from the start to the end of Honored leave you with about 2,100 feathers and beads, and that is all of Revered to Exalted. Turning them in early would cost you about 2,400 more kills."] = "",
 	-- {item:19445} Formula: Enchant Weapon - Agility · {skill:333} Enchanting
@@ -211,7 +221,7 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: or 5 beads"] = "",
 
-	-- Step 46: Revered to Exalted
+	-- Step 49: Revered to Exalted
 	["Revered to Exalted"] = "От «Почтения» до «Превознесения»",
 	-- {npc:15395} Nafien · {npc:11554} Grazle · {npc:11556} Salfa · {npc:14342} Ragepaw · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall · {npc:11557} Meilosh · {item:19204} Pattern: Heavy Timbermaw Boots · {item:19049} Timbermaw Brawlers · {skill:165} Leatherworking · {item:19050} Mantle of the Timbermaw · {skill:197} Tailoring
 	["Kills stopped at the end of Honored. Revered to Exalted is 21,000: 420 turn-ins, 2,100 feathers and beads. Hand in the feathers to {npc:15395} at the tunnel or {npc:11554} in the south, the beads to {npc:11556}, five at a time. The named furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) still count. Revered opens at {npc:11557}, for 4 gold each: {item:19204} and {item:19049} ({skill:165}) and {item:19050} ({skill:197})."] = "",
@@ -222,11 +232,11 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: 5 beads, 50 reputation"] = "",
 
-	-- Step 47: The Root of All Evil
+	-- Step 50: The Root of All Evil
 	-- {npc:11555} Gorn One Eye · {npc:11557} Meilosh · {quest:8481} The Root of All Evil · {item:21144} Demon Summoning Torch · {npc:10738} High Chief Winterfall · {npc:15623} Xandivious · {item:21326} Defender of the Timbermaw
 	["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: his {item:21144}, planted in the mouth of {npc:10738}'s cave, calls the demon {npc:15623} (level 62, elite, a group's fight). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "",
 
-	-- Step 48: Xandivious
+	-- Step 51: Xandivious
 	-- {area:2244} Winterfall Village · {npc:15623} Xandivious
 	["{area:2244}, the cave at the back, with furbolgs around its mouth. The torch planted there calls {npc:15623}, and the Essence is in his Demon Bag."] = "",
 	-- {npc:15623} Xandivious

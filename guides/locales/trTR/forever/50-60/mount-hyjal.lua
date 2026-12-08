@@ -32,7 +32,7 @@ return {
 	["{quest:96830}: for {npc:244512} in {area:16848}, later in this guide; keep it"] = "{quest:96830}: bu rehberde daha sonra, {area:16848} bölgesindeki {npc:244512} için; elinde tut",
 
 	-- Step 3: Pick up the loose cog
-	["Pick up the loose cog"] = "",
+	["Pick up the loose cog"] = "Gevşek dişliyi al",
 	-- {npc:256222} Ketharas
 	["The cog lies by the path south-west of the camp, on your way to {npc:256222}."] = "Dişli, kampın güneybatısındaki patikanın kenarında, {npc:256222}'a giderken yolunun üstünde durur.",
 
@@ -344,7 +344,7 @@ return {
 	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "Hyjal Owls, {npc:264089} ile Barkskin Burrow arasındaki yamaçlarda tüner: tüyleri {area:16848} içindir. Baykuş yuvaları küçüktür ve yere yakın durur, her birinde bir tüy vardır; Hyjal Owls da tüy düşürür, yaklaşık beş öldürmede ikisinde, o yüzden yuvaların arasında yanından geçtiğin baykuşları öldür.\nDikkat: Death Wailers (61, nadir elitler) batı yamaçlarının üzerinde süzülür: onlardan çok uzak dur.\nDikkat: elit bir treant (60. seviye) olan Grimroot, {npc:264089}'in yanındaki yamaçlarda dolaşır. Ona vurmadıkça sana dokunmaz: vurma ve baykuşları onun yolundan uzağa çek.",
 
 	-- Step 77: Examine the unmarked grave
-	["Examine the unmarked grave"] = "",
+	["Examine the unmarked grave"] = "İsimsiz mezarı incele",
 	-- {area:16868} Mourning's Rest
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener
 	["At the northern end of {area:16868}: something has dug up the grave. The Fleshflay Raveners around it carry what was taken."] = "{area:16868}'in kuzey ucunda: bir şey mezarı kazıp açmış. Çevresindeki Fleshflay Raveners alınanı taşıyor.",
@@ -491,7 +491,7 @@ return {
 	["North to {npc:255683}, then {npc:267109} in the ruins south of her."] = "Kuzeye, {npc:255683}'a git, sonra onun güneyindeki harabelerde {npc:267109}'a.",
 
 	-- Step 111: Inspect the corrupted growth
-	["Inspect the corrupted growth"] = "",
+	["Inspect the corrupted growth"] = "Bozulmuş bitkiyi incele",
 	-- {area:16867} Shrine of Aviana · {npc:260825} Phoebe Highfeather
 	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "Cradle'dan doğuya, Wormwing harpilerinin yuva yaptığı {area:16867}'ya doğru git: sunağın batı yamacındaki yozlaşmış bir büyüme {npc:260825} için bir görev başlatır.",
 	["remove the corrupted knots on the trees just north-west of the shrine, on your way"] = "yol üstünde, sunağın hemen kuzeybatısındaki ağaçlarda bulunan yozlaşmış düğümleri temizle",
@@ -589,9 +589,8 @@ return {
 
 	-- Step 133: Mazzogore
 	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
-	-- was: ["South-west to {npc:263426}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Güneybatıya, {area:16866}'un ortasındaki {npc:263426}'e git: {npc:263394}'da olduğu gibi önce gözle gücünü em, sonra onu öldür. Gücü emilmemişken 60. seviye elittir.\nDikkat: çevresinde Doomguards (elitler, 58-59) durur: onu dışarıya, kendine çek."
-	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "",
-	["Weaken him first"] = "",
+	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Güneybatıya, {area:16866}'un ortasındaki {npc:252457}'e git: {npc:263394}'da olduğu gibi önce gözle gücünü em, sonra onu öldür. Gücü emilmemişken 60. seviye elittir.\nDikkat: çevresinde Doomguards (elitler, 58-59) durur: onu dışarıya, kendine çek.",
+	["Weaken him first"] = "Önce onu zayıflat",
 
 	-- Step 134: Elaena Moonwhisper
 	-- {quest:96025} As the Crow Flies · {npc:254915} Thisalee Crow

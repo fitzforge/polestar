@@ -17,10 +17,10 @@ return {
 	["{npc:7953}, riding trainer"] = "{npc:7953}，骑术训练师",
 
 	-- Step 2: Your free raptor
-	["Your free raptor"] = "",
+	["Your free raptor"] = "你的免费迅猛龙",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride · {quest:96989} Your First Riding Raptor
-	["{npc:7952} takes {quest:97200} and offers {quest:96989}: talk to each raptor beside him, then go back to {npc:7952} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your raptor"] = "",
+	["{npc:7952} takes {quest:97200} and offers {quest:96989}: talk to each raptor beside him, then go back to {npc:7952} and pick the one you like as your reward. It's one free mount per character."] = "{npc:7952}会接收{quest:97200}并提供{quest:96989}：与他身旁的每只迅猛龙交谈，然后回到{npc:7952}处，挑选你喜欢的一只作为奖励。每个角色只能免费领取一只坐骑。",
+	["pick your raptor"] = "挑选你的迅猛龙",
 
 	-- Step 3: Raptor Riding for other races
 	-- {spell:10861} Raptor Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:7952} Zjolnir
-	["Your first raptor is free through the quest above. {npc:7952} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first raptor is free through the quest above. {npc:7952} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "通过上述任务即可免费获得你的第一只迅猛龙。{npc:7952}出售其他颜色的迅猛龙（在永久服客户端中每只20金）：想要哪只就买哪只，不买也行。",
 	-- {item:8588} Whistle of the Emerald Raptor
 	["{item:8588}, 20g"] = "{item:8588}，20金",
 	-- {item:8591} Whistle of the Turquoise Raptor

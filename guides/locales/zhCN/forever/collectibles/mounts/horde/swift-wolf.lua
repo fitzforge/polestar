@@ -18,10 +18,10 @@ return {
 	["{npc:4752}, riding trainer"] = "{npc:4752}，骑术训练师",
 
 	-- Step 2: Your free swift wolf
-	["Your free swift wolf"] = "",
+	["Your free swift wolf"] = "你的免费迅捷狼",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:99204} Swift as the Wind · {quest:99215} An Epic Ride
-	["{npc:3362} takes {quest:99204} and offers {quest:99215}: talk to each armored wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward."] = "",
-	["pick your swift wolf"] = "",
+	["{npc:3362} takes {quest:99204} and offers {quest:99215}: talk to each armored wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward."] = "{npc:3362}接收{quest:99204}并提供{quest:99215}：与狼舍里的每只装甲狼对话，然后回到{npc:3362}处，选择你喜欢的那只作为奖励。",
+	["pick your swift wolf"] = "选择你的迅捷狼",
 
 	-- Step 3: Wolf Riding for other races
 	-- {spell:825} Wolf Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:3362} Ogunaro Wolfrunner
-	["Your first swift wolf is free through the quest above. {npc:3362} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift wolf is free through the quest above. {npc:3362} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "你的第一只迅捷狼可以通过上面的任务免费获得。{npc:3362}出售其他颜色（永久服客户端中每只200金）：想买哪只就买哪只，也可以都不买。",
 	-- {item:18796} Horn of the Swift Brown Wolf
 	["{item:18796}, 200g"] = "{item:18796}，200金",
 	-- {item:18797} Horn of the Swift Timber Wolf

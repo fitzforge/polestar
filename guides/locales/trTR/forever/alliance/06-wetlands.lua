@@ -64,7 +64,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}, rıhtımların yanında",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, rıhtımlarda {npc:2094}'ın yanında",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
 
 	-- Step 15: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -123,7 +123,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "Kuzeyden gir: rıhtımların yanında {npc:2094}, iskelede {npc:1242}, kalede {npc:2104}, sonra handa {npc:1239}.",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, beside him"] = "{npc:270844}, yanında",
+	["{npc:270844}, upstairs in the building beside him"] = "",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "Bu rehberin gemi yolculuğunda {area:442}'deki {npc:3649} için: elinde tut",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -692,4 +692,8 @@ return {
 	-- Step 137: Trade District
 	-- {area:42} Darkshire
 	["Next: fly to {area:42}."] = "Sırada: {area:42}'a uç.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:270844}, beside him"] = "{npc:270844}, yanında",
+	-- ["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, rıhtımlarda {npc:2094}'ın yanında",
 }

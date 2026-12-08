@@ -183,7 +183,7 @@ return {
 
 	-- Step 35: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
-	["Fly to {area:1637}"] = "",
+	["Fly to {area:1637}"] = "Летите сюда: {area:1637}",
 	-- {area:1237} Valormok
 	["{area:1237} flight master"] = "Распорядитель полетов: {area:1237}",
 

@@ -1037,6 +1037,7 @@ L["%s drops it"] = "%s 掉落"
 L["Your %s guide asks for it: what you loot counts there."] = "你的%s指南需要它：拾取的数量会计入那里。"
 L["Back into"] = "返回"
 -- L["%s, %s or %d more"] = ""
+L["%s, %s or %d more"] = "%s、%s或另外%d个"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "选择一个奖励以完成交还。"
@@ -1122,6 +1123,8 @@ L["List gear upgrades ahead on your route"] = "列出路线前方的装备提升
 L["Go to a place"] = "前往某个地点"
 -- L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = ""
 -- L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = ""
+L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "已清除此指南的所有勾选、跳过和保存的步骤。指南将从你可接的第一个任务开始。"
+L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "全部重置：清除当前指南的所有勾选和跳过，包括你最近任务进度之前的部分"
 
 -- Theme/Theme.lua
 L["Dusk"] = "黄昏"
@@ -1854,6 +1857,9 @@ L["Targets any of: %s"] = "可选中以下任意目标：%s"
 -- L["Click again for the next name."] = ""
 -- L["Click to target it."] = ""
 -- L["Right-click for its settings."] = ""
+L["Click again for the next name."] = "再次点击切换下一个名字。"
+L["Click to target it."] = "点击以选中它。"
+L["Right-click for its settings."] = "右键点击打开其设置。"
 
 -- QoL/XP.lua
 L["Level %d"] = "等级 %d"
@@ -1872,6 +1878,10 @@ L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "经验追
 -- L["%d earlier levels saved: /polestar xp all"] = ""
 -- L["No finished level saved yet: each level is saved when you reach the next."] = ""
 -- L["%d levels: %s, %s, %s"] = ""
+L["1 earlier level saved: /polestar xp all"] = "已保存 1 个之前的等级：/polestar xp all"
+L["%d earlier levels saved: /polestar xp all"] = "已保存 %d 个之前的等级：/polestar xp all"
+L["No finished level saved yet: each level is saved when you reach the next."] = "尚未保存已完成的等级：每个等级会在你升到下一级时保存。"
+L["%d levels: %s, %s, %s"] = "%d 个等级：%s，%s，%s"
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "金钱不足，无法修理（%s）。"
@@ -2109,6 +2119,9 @@ L["Class trainer panel"] = "职业训练师面板"
 L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "在职业训练师窗口旁列出当前等级该学和可跳过的技能、本次花费总计、之后几次的花费，并在你的金币不够下次学习时发出警告。"
 L["Set aside gold for riding"] = "为骑术预留金币"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "在职业训练师面板中，对照骑术训练费用追踪你的金币（40级100金，60级1000金）。学会骑术后第一只坐骑免费。"
+L["One-Hand"] = "单手"
+
+L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在游戏的经验条及其鼠标提示中显示可交还的已完成任务的经验值。右键点击经验条可选择计入哪些任务。"
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
 
@@ -2245,6 +2258,7 @@ L["After the runs: Hand in their quests from the Dungeons window, where they sta
 L["These are %d quests; your quest log has room for %d."] = "共有 %d 个任务；你的任务日志还能容纳 %d 个。"
 L["%s: go inside once"] = "%s：进入一次"
 -- L["Comes back at %s with %s: %s"] = ""
+L["Comes back at %s with %s: %s"] = "在%s带着%s回来：%s"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -2381,6 +2395,9 @@ L["Starts the quest %s"] = "可开启任务%s"
 L["%s, outside the instance"] = "%s（副本外）"
 L["From players' recordings: most start around %s and finish around %s."] = "根据玩家的记录：大多数人在约 %s 级开始，约 %s 级完成。"
 L["Expected from our route model: start around %s, finish around %s."] = "按我们的路线模型预计：约 %s 级开始，约 %s 级完成。"
+L["Gathering"] = "采集"
+L["Crafting"] = "制造"
+L["Paired guides"] = "配对指南"
 
 -- UI/GuideFrame.lua
 L["Left out: %s"] = "此处略过：%s"
@@ -2665,6 +2682,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "寻找做此任务的玩家"
 L["Opens the group finder and searches for players on this quest."] = "打开队伍查找器，搜索正在做此任务的玩家。"
 -- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
+L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "你跳过了它的目标，但这些目标尚未完成：请先完成它们，或者把这一步也跳过。"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"
@@ -3692,6 +3710,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "等待Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "每次自动接受任务、交还任务和选择奖励前等待200毫秒，让Wayfarer有时间察觉并读取窗口。"
 L["Turkish"] = "土耳其语"
+L["The language Polestar shows and the sounds it plays."] = "Polestar 显示的语言和播放的声音。"
 
 -- Rares/Rares.lua
 L["Raid warning"] = "团队通知"
@@ -4205,7 +4224,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar编写，20级前�
 L["Polestar, with ForeverDB's talent data"] = "Polestar编写，使用ForeverDB天赋资料"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB的练级方案（按30级进度调整）"
--- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
+L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = "死亡之愿是对付精英的强力冷却技能，也能解除恐惧。它还能解锁嗜血。"
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "交由 Shortest Path Forever 导航"
@@ -4654,6 +4673,11 @@ L["Related quests completed (likely safe to delete)"] = "相关任务已完成�
 -- L["Not for you"] = ""
 -- L["Its quest is grey: abandon it, then this is likely safe to delete"] = ""
 -- L["No quest needs this any more (likely safe to delete)"] = ""
+L["Grey"] = "灰色"
+L["Not in your log"] = "不在你的任务日志中"
+L["Not for you"] = "不适用于你"
+L["Its quest is grey: abandon it, then this is likely safe to delete"] = "其任务已变灰：放弃该任务后，此物品通常可以删除"
+L["No quest needs this any more (likely safe to delete)"] = "已没有任务需要此物品（通常可以删除）"
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "所需任务："
@@ -4809,22 +4833,22 @@ L["Switching guide tabs takes about half the time; the minimap route line rests 
 L["Hide quest log notices"] = "隐藏任务日志提示"
 L["Turn off the \"quests aren't part of your route\" line and the guide window's other quest log notices."] = "隐藏指南窗口里任务不在路线中的提示及其他任务日志通知。"
 L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."] = "修复了步骤、楼层、洞口和飞行路线。发现问题可输入 %s 反馈。"
--- L["Ground trail (beta)"] = ""
--- L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = ""
--- L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = ""
--- L["Getting there"] = ""
--- L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = ""
--- L["Free mode, steadier"] = ""
--- L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = ""
--- L["Several dungeons, one trip"] = ""
--- L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = ""
--- L["End of a guide"] = ""
--- L["The window says where you'll stand next and has a Start button for the next guide."] = ""
--- L["Your way"] = ""
--- L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = ""
--- L["Polestar in Turkish"] = ""
--- L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = ""
--- L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = ""
+L["Ground trail (beta)"] = "地面轨迹（测试版）"
+L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = "沿指南的步行路线在地面显示闪光。在 设置 > 指引 > 地面轨迹 中开启，或输入 %s。"
+L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "一键找到做同样任务且使用 Polestar 的玩家并组队。默认关闭，可在 设置 > 队伍查找器 中开启。"
+L["Getting there"] = "更好的寻路"
+L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = "更多地点可步行到达；炉石和职业传送能省路时就用；只飞你去过的地方。"
+L["Free mode, steadier"] = "自由模式更稳定"
+L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = "你选的任务保持在最前，跳过的保持跳过，地下城掉落会指向入口，60 级也能正常使用。"
+L["Several dungeons, one trip"] = "多个地下城，一趟搞定"
+L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = "在地下城窗口中勾选多个，Polestar 会为它们全部接受和交还任务。"
+L["End of a guide"] = "指南结束时"
+L["The window says where you'll stand next and has a Start button for the next guide."] = "窗口会告诉你接下来所在的位置，并提供开始下一份指南的按钮。"
+L["Your way"] = "随你设置"
+L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = "尺寸按钮、文字大小 50%% 到 150%%、每种音效都可单独开关；右键点击经验条可选择计入哪些任务。"
+L["Polestar in Turkish"] = "Polestar 土耳其语版"
+L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = "在 设置 > 设置 > 通用 > 语言 中选择 Türkçe，或输入 %s，然后输入 %s。"
+L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = "修复了步骤、楼层、洞口、飞行和交还任务的问题。发现不对劲？输入 %s。"
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "长任务链：%d 个任务，跨越 %d 个地区、%d 个大陆"
@@ -5221,6 +5245,8 @@ L["The floating button's size. The switch beside it shows it: a small Polestar b
 L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = "任务物品、炉石、目标和稀有怪按钮，以及箭头上的旅行按钮、浮动按钮和小地图按钮。"
 -- L["Dock to window"] = ""
 -- L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = ""
+L["Dock to window"] = "停靠到窗口"
+L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = "按钮排成一行，位于指南窗口底部并随窗口移动。窗口隐藏时，按钮会浮动在你上次放置的位置。"
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "已导入为 %s，正在使用。"
@@ -5631,7 +5657,7 @@ L["Every alert and card bigger, its text with it."] = "所有提醒和卡片更�
 L["Lined up"] = "排成队列"
 L["The rare alert, the transport banner and While you're here line up one under the other."] = "稀有提醒、交通横幅和“附近事项”上下排列。"
 L["Alerts"] = "提醒"
--- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
+L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = "以像素和占屏幕的比例表示：点击数字可输入像素值，或拖动窗口角落的手柄。在“自动”模式下修改会切换为“固定”。整个窗口保持在此范围内：较长的步骤可滚动。"
 L["Transport"] = "交通"
 L["Transport sound"] = "交通提示音"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "稀有提醒、交通横幅、提醒卡片和职业任务卡片：它们的大小、外观、动效、声音和显示时长。"
@@ -5763,6 +5789,8 @@ L["Quick settings"] = "快速设置"
 L["Open tabs (%d)"] = "已打开的标签页（%d）"
 -- L["Reset everything"] = ""
 -- L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = ""
+L["Reset everything"] = "全部重置"
+L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "清除此指南中所有勾选、跳过的步骤和保存的步骤，包括你最近任务进度之前的部分。指南将从你可接的第一个任务开始。"
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "与任务给予者对话时自动接受指南中的任务。"
@@ -6077,9 +6105,9 @@ L["The rows take the full width. Polestar keeps this for all your characters."] 
 L["A live view of what these settings change, beside the rows."] = "在设置行旁实时显示这些设置所改变的内容。"
 L["Preview"] = "预览"
 L["Unpin from the sidebar"] = "从侧边栏取消固定"
--- L["%d left out"] = ""
--- L["Right-click to choose which quests count"] = ""
--- L["Quests that count on the XP bar"] = ""
+L["%d left out"] = "%d 个未计入"
+L["Right-click to choose which quests count"] = "右键点击选择计入哪些任务"
+L["Quests that count on the XP bar"] = "计入经验条的任务"
 L["Pin to the sidebar"] = "固定到侧边栏"
 L["The sidebar holds eight pinned settings: unpin one first."] = "侧边栏最多固定八项设置：请先取消固定一项。"
 L["Reset this page…"] = "重置此页…"
@@ -6884,6 +6912,8 @@ L["Stay"] = "留下"
 -- Nearby.lua
 L["Near %s: the finder is open, Find a group is one click away."] = "靠近%s：查找器已打开，点击一下即可“寻找小队”。"
 
+-- UI/LiminalCard.lua
+
 -- UI/Sounds.lua
 L["Polestar sounds"] = "Polestar 声音"
 L["Sounds"] = "声音"
@@ -7450,4 +7480,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = "指南提示使用炉石时，会在任务物品和目标按钮旁显示炉石按钮。下一段路线需要使用炉石或职业传送时，可用这个按钮或箭头上的图标施放。支持绑定快捷键。箭头上的旅行按钮单独设置。"
 -- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "下一段路线需要使用炉石、传送法术或物品时，箭头会显示对应图标。点击图标使用，右键点击箭头跳过这一段。动作按钮中的炉石单独设置。"
 -- L["Then any of: %s"] = "后续可接：%s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "指南窗口上方显示提示卡片时（地下城开放、拍卖行购买、Polestar 新版本），以及职业任务链卡片首次在指南窗口中显示时，播放一声短促的提示音。升级法术和旧等级法术卡片不会发声。游戏音效关闭时不播放。"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "指南窗口上方显示提示卡片时（地下城开放、拍卖行购买、Polestar 新版本），以及职业任务链卡片首次在指南窗口中显示时，播放一声短促的提示音。升级法术和旧等级法术卡片不会发声。游戏音效关闭时不播放。"

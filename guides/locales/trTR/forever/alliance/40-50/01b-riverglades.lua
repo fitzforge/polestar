@@ -144,7 +144,7 @@ return {
 	-- Step 30: The lost horse
 	["The lost horse"] = "Kayıp at",
 	-- {npc:259254} Lost Horse
-	["One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one {npc:259254}: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back."] = "",
+	["One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one {npc:259254}: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back."] = "Benjy'nin atlarından biri nehir boyunca kuzeye, çiftliğin ötesine kaçtı. Ona yemi ver, sonra onu eve götür. Yalnızca bir tane {npc:259254} var: burada değilse başka bir oyuncu onu eve götürüyor olabilir ya da yeniden doğuyordur, geri gelmesi için birkaç dakika bekle.",
 	-- {area:16725} Wheeler's Grange
 	["walk it back to {area:16725}"] = "onu yürüterek {area:16725}'e geri götür",
 
@@ -307,8 +307,7 @@ return {
 
 	-- Step 59: Powderfuse Port
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:263120} Gray Dawnbright · {npc:255894} Innkeeper Zizplink · {npc:259962} Fimbo Greasemitz · {npc:260487} Gritta Chumwater · {npc:260565} Kor'gar · {npc:260560} Krikshank
-	-- was: ["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks; {npc:263120}, {npc:255894} and {npc:259962} are at the inn, and {npc:259961} works the north pier. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "Yol boyunca doğuya, goblinlerin limanı {area:16727}'a in. {npc:255897} rıhtımın batı ucunda bir tezgâh işletir; {npc:263120}, {npc:255894} ve {npc:259962} handa, {npc:259961} ise kuzey iskelede çalışır. Zizplink'in içkisi için limandaki tüccarların sattığı üç şey gerekir: balık yemini {npc:260487} satar, yağ çözücüyü ve eski zehri de {npc:255897}'ın tezgâhının yanındaki {npc:260565} ile {npc:260560} satar."
-	["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks. {npc:263120}, {npc:255894} and {npc:259962} are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "",
+	["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks. {npc:263120}, {npc:255894} and {npc:259962} are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "Yol boyunca doğuya, goblinlerin limanı {area:16727}'a in. {npc:255897} rıhtımın batı ucunda bir tezgâh işletir. {npc:263120}, {npc:255894} ve {npc:259962} handa. Zizplink'in içkisi için limandaki tüccarların sattığı üç şey gerekir: balık yemini {npc:260487} satar, yağ çözücüyü ve eski zehri de {npc:255897}'ın tezgâhının yanındaki {npc:260565} ile {npc:260560} satar.",
 	-- {quest:95059} Frazzlespark's Crate · {npc:257558} Demar Brant · {area:16724} Farholde Keep
 	["{quest:95059}: for {npc:257558} in {area:16724}, keep it"] = "{quest:95059}: {area:16724}'teki {npc:257558} için, görevi elinde tut",
 	-- {item:271657} Fresh Chum · {npc:260487} Gritta Chumwater
@@ -327,9 +326,9 @@ return {
 	["The {object:628948} poster by the inn"] = "Hanın yanındaki {object:628948} ilanı",
 
 	-- Step 61: The north pier
-	["The north pier"] = "",
+	["The north pier"] = "Kuzey iskele",
 	-- {npc:259961} Wharfmaster Whizzbuzz
-	["Find {npc:259961} on the north pier."] = "",
+	["Find {npc:259961} on the north pier."] = "Kuzey iskelede {npc:259961}'i bul.",
 
 	-- Step 62: The murlocs, south-west
 	["The murlocs, south-west"] = "Murloc'lar, güneybatıda",

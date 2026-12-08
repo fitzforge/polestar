@@ -32,7 +32,7 @@ return {
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
-	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "",
+	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "Tünelin hemen güneyindeki kuzey Deadwood kampı; Deadwood Avenger'ları 55. seviyeye kadar çıkar. Yaklaşık yarı yarıya tüy düşürürler: en iyi tüy yeri burası. {npc:9462} (56. seviyeye kadar) Exalted'a kadar 15 verir. 53. seviyedeysen onları tek tek pull'la.",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -47,8 +47,7 @@ return {
 	-- Step 8: Unfriendly to Neutral
 	["Unfriendly to Neutral"] = "Unfriendly'den Neutral'a",
 	-- {quest:8464} Winterfall Activity · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village
-	-- was: ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "Unfriendly'den Neutral'a 3.000: bu görevlerden sonra yaklaşık 540 öldürme daha. Üç kamp var: tünelin {zone:1448} ağzındaki kuzey Deadwood'lar; {npc:11556}'nın hemen güneyi ve güneydoğusunda, {area:2246} ve {area:2243} çevresindeki Winterfall kampları (Pathfinder'lar öldürme başına 6, Den Watcher ve Totemic'ler 5 verir; teslime en kısa yürüyüş burası); ve doğudaki {area:2244}. En az kalabalık olanı seç. Tüm tüyleri ve boncukları sakla."
-	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "",
+	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "Unfriendly'den Neutral'a 3.000: bu görevlerden sonra yaklaşık 570 öldürme daha ({quest:8464} görevinin 150'si daha sonra, 58. seviyede gelir). Üç kamp var: tünelin {zone:1448} ağzındaki kuzey Deadwood'lar; {npc:11556}'nın hemen güneyi ve güneydoğusunda, {area:2246} ve {area:2243} çevresindeki Winterfall kampları (Pathfinder'lar öldürme başına 6, Den Watcher ve Totemic'ler 5 verir; teslime en kısa yürüyüş burası); ve doğudaki {area:2244}. En az kalabalık olanı seç. Tüm tüyleri ve boncukları sakla.",
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	["Deadwood Headdress Feathers: keep them"] = "Deadwood Headdress Feather'lar: sakla",
 	-- {item:21383} Winterfall Spirit Beads
@@ -161,11 +160,21 @@ return {
 	-- {npc:9462} Chieftain Bloodmaw
 	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "{npc:9462} (55-56), tünelin hemen batısındaki Felpaw Village'ın Deadwood'larına önderlik eder.",
 
-	-- Step 37: Gorn One Eye
-	-- {zone:1447} Azshara · {npc:235892} Prince Halanox
-	["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "Sıradaki görevi Blackmaw Counter-Offensive, seni 55. seviye elit {npc:235892}'a karşı yeniden {zone:1447} bölgesine gönderir: yanına bir arkadaş al.",
+	-- Step 38: Blackmaw Counter-Offensive
+	-- {npc:11555} Gorn One Eye · {zone:1447} Azshara · {npc:235892} Prince Halanox
+	["{npc:11555}'s next task sends you back to {zone:1447} against {npc:235892}, a level 55 elite: grouping up is advised."] = "",
 
-	-- Step 38: Winterfall Village
+	-- Step 39: Prince Halanox
+	-- {npc:235892} Prince Halanox · {area:16234} Legashi Stronghold · {area:1225} Ursolan
+	["{npc:235892} is elite (level 55) and waits in the {area:16234}, east of {area:1225}: grouping up is advised."] = "",
+	-- {item:235518} Timbermaw War Banner
+	["{item:235518}: where players' recordings saw the objective done"] = "",
+
+	-- Step 40: Gatekeeper Rageroar
+	-- {area:1225} Ursolan · {npc:236573} Gatekeeper Rageroar · {area:1216} Blackmaw Hold
+	["Back west to {area:1225}. {npc:236573} takes the victory and then offers Blackmaw Reclamation, the {area:1216} dungeon quest."] = "",
+
+	-- Step 41: Winterfall Village
 	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
 	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244}, {zone:1452} bölgesinin doğusunda, {area:2255} kasabasının hemen ötesindedir. Topladığın her {item:21383} eşyasını sakla (sonra her biri 10 itibar). Shaman, Den Watcher ve Ursa'lar aynı doğma noktalarını paylaşır; ihtiyacın olanların çıkması için köydeki her furbolg'u öldür. Köyün hemen güneybatısındaki sırtta da Ursa'lar dolaşır. {npc:10199} (nadir) ve arkadaki mağarada bulunan {npc:10738}, Exalted'a kadar 25 verir. Alliance: Wintersaber Trainers'ın Winterfall Intrusion görevi de aynı Shaman ve Ursa'ları ister.",
 	-- {npc:10199} Grizzle Snowpaw
@@ -173,36 +182,36 @@ return {
 	-- {npc:10738} High Chief Winterfall
 	["{npc:10738}, elite"] = "{npc:10738}, elit",
 
-	-- Step 39: Back to Salfa
+	-- Step 42: Back to Salfa
 	-- {npc:11556} Salfa
 	["Back to {npc:11556}"] = "{npc:11556}'ya dön",
 	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
 	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} ve {quest:8469} görevleri artık açık: 5 tüy ya da 5 boncuk karşılığında 50 itibar, istediğin kadar. Henüz teslim etme.",
 
-	-- Step 40: Neutral to Friendly
+	-- Step 43: Neutral to Friendly
 	["Neutral to Friendly"] = "Neutral'dan Friendly'ye",
 	["Neutral to Friendly is 3,000: 600 kills. Keep all feathers and beads."] = "Neutral'dan Friendly'ye 3.000: 600 öldürme. Tüm tüyleri ve boncukları sakla.",
 
-	-- Step 41: Meilosh
+	-- Step 44: Meilosh
 	-- {npc:11557} Meilosh · {zone:1448} Felwood · {item:13484} Recipe: Transmute Earth to Water · {item:22392} Formula: Enchant 2H Weapon - Agility · {item:20253} Pattern: Warbear Harness · {item:15065} Warbear Woolies · {quest:6031} Runecloth · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["{npc:11557} stands in the tunnel, near its {zone:1448} mouth. From Friendly he sells: {item:13484} (1 gold 50 silver), {item:22392} (2 gold 50 silver), {item:20253} (1 gold 60 silver) and {item:15065} (2 gold). He also takes 30 {quest:6031} once for 100 reputation and a choice of shoulders or gauntlets, and Tailors with skill 290 can bring him 2 {item:14342} for 100 more and the {item:15802} pattern."] = "{npc:11557} tünelde, {zone:1448} tarafındaki ağzının yakınında durur. Friendly'den itibaren şunları satar: {item:13484} (1 altın 50 gümüş), {item:22392} (2 altın 50 gümüş), {item:20253} (1 altın 60 gümüş) ve {item:15065} (2 altın). Ayrıca bir kereliğine 30 {quest:6031} alır ve karşılığında 100 itibar ile omuzluk ya da eldiven seçeneği verir; Tailoring becerisi 290 olanlar ona 2 {item:14342} getirip 100 itibar daha ve {item:15802} desenini alabilir.",
 
-	-- Step 42: Runecloth for Meilosh
+	-- Step 45: Runecloth for Meilosh
 	-- {quest:6031} Runecloth · {npc:11557} Meilosh
 	["{quest:6031} for {npc:11557}"] = "{npc:11557} için {quest:6031}",
 	-- {quest:6031} Runecloth
 	["{quest:6031} drops from the humanoids of the level 50-60 zones, the Deadwood and Winterfall furbolgs among them."] = "{quest:6031}, 50-60. seviye bölgelerindeki insansılardan düşer; Deadwood ve Winterfall furbolg'ları da bunlara dahil.",
 
-	-- Step 43: Sacred Cloth
+	-- Step 46: Sacred Cloth
 	-- {npc:11557} Meilosh · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["Tailors with skill 290: {npc:11557} takes 2 {item:14342} once for 100 reputation and teaches the {item:15802}."] = "Tailoring becerisi 290 olanlar: {npc:11557} bir kereliğine 2 {item:14342} alır, 100 itibar verir ve {item:15802} tarifini öğretir.",
 
-	-- Step 44: Friendly to Honored
+	-- Step 47: Friendly to Honored
 	["Friendly to Honored"] = "Friendly'den Honored'a",
 	-- {npc:11557} Meilosh · {item:19445} Formula: Enchant Weapon - Agility · {item:19202} Pattern: Heavy Timbermaw Belt · {item:19044} Might of the Timbermaw · {skill:165} Leatherworking · {item:19047} Wisdom of the Timbermaw · {skill:197} Tailoring
 	["Friendly to Honored is 6,000: 1,200 kills. Keep all feathers and beads. Honored opens at {npc:11557}: {item:19445} (3 gold), and for 2 gold 20 silver each {item:19202} and {item:19044} ({skill:165}) and {item:19047} ({skill:197})."] = "Friendly'den Honored'a 6.000: 1.200 öldürme. Tüm tüyleri ve boncukları sakla. Honored'da {npc:11557} şunları satmaya başlar: {item:19445} (3 altın) ve tanesi 2 altın 20 gümüşe {item:19202} ile {item:19044} ({skill:165}) ve {item:19047} ({skill:197}).",
 
-	-- Step 45: Honored to Revered
+	-- Step 48: Honored to Revered
 	["Honored to Revered"] = "Honored ile Revered arası",
 	["Honored to Revered is 12,000: 2,400 kills, the last ones that count. Kills stop at 11,999 of 12,000 Honored and never tip you into Revered: when they stop, hand in one set of 5 feathers or beads to cross over. Saving every feather and bead pays off now: about 4,800 kills from the start to the end of Honored leave you with about 2,100 feathers and beads, and that is all of Revered to Exalted. Turning them in early would cost you about 2,400 more kills."] = "Honored'dan Revered'a 12.000: 2.400 öldürme; itibar veren son öldürmeler bunlar. Öldürmeler Honored'da 11.999/12.000'de durur ve seni asla Revered'a geçirmez: durduklarında geçmek için 5 tüy ya da 5 boncukluk bir set teslim et. Her tüyü ve boncuğu saklamanın karşılığını şimdi alırsın: başlangıçtan Honored'ın sonuna kadar yaklaşık 4.800 öldürme sana yaklaşık 2.100 tüy ve boncuk bırakır; bu da Revered'dan Exalted'a yolun tamamı demek. Onları erken teslim etmek sana yaklaşık 2.400 öldürme daha kaybettirirdi.",
 	-- {item:19445} Formula: Enchant Weapon - Agility · {skill:333} Enchanting
@@ -212,7 +221,7 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: or 5 beads"] = "{quest:8469}: ya da 5 boncuk",
 
-	-- Step 46: Revered to Exalted
+	-- Step 49: Revered to Exalted
 	["Revered to Exalted"] = "Revered ile Exalted arası",
 	-- {npc:15395} Nafien · {npc:11554} Grazle · {npc:11556} Salfa · {npc:14342} Ragepaw · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall · {npc:11557} Meilosh · {item:19204} Pattern: Heavy Timbermaw Boots · {item:19049} Timbermaw Brawlers · {skill:165} Leatherworking · {item:19050} Mantle of the Timbermaw · {skill:197} Tailoring
 	["Kills stopped at the end of Honored. Revered to Exalted is 21,000: 420 turn-ins, 2,100 feathers and beads. Hand in the feathers to {npc:15395} at the tunnel or {npc:11554} in the south, the beads to {npc:11556}, five at a time. The named furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) still count. Revered opens at {npc:11557}, for 4 gold each: {item:19204} and {item:19049} ({skill:165}) and {item:19050} ({skill:197})."] = "Öldürmeler Honored'ın sonunda itibar vermeyi bıraktı. Revered'dan Exalted'a 21.000: 420 teslim, 2.100 tüy ve boncuk. Tüyleri tüneldeki {npc:15395} ya da güneydeki {npc:11554}, boncukları ise {npc:11556} alır; beşer beşer teslim et. İsimli furbolg'lar (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) hâlâ sayılır. Revered'da {npc:11557} tanesi 4 altına şunları satmaya başlar: {item:19204} ile {item:19049} ({skill:165}) ve {item:19050} ({skill:197}).",
@@ -223,17 +232,18 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: 5 beads, 50 reputation"] = "{quest:8469}: 5 boncuk, 50 itibar",
 
-	-- Step 47: The Root of All Evil
+	-- Step 50: The Root of All Evil
 	-- {npc:11555} Gorn One Eye · {npc:11557} Meilosh · {quest:8481} The Root of All Evil · {item:21144} Demon Summoning Torch · {npc:10738} High Chief Winterfall · {npc:15623} Xandivious · {item:21326} Defender of the Timbermaw
 	["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: his {item:21144}, planted in the mouth of {npc:10738}'s cave, calls the demon {npc:15623} (level 62, elite, a group's fight). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "Exalted'da, tünelde {npc:11557}'un yanındaki {npc:11555} sana {quest:8481} görevini verir: onun {item:21144} eşyası {npc:10738}'un mağarasının ağzına dikilince {npc:15623} adlı iblisi çağırır (62. seviye, elit, grup işi). Ödül, bir Timbermaw müttefiki çağıran trinket {item:21326} ve 200 itibar.",
 
-	-- Step 48: Xandivious
+	-- Step 51: Xandivious
 	-- {area:2244} Winterfall Village · {npc:15623} Xandivious
 	["{area:2244}, the cave at the back, with furbolgs around its mouth. The torch planted there calls {npc:15623}, and the Essence is in his Demon Bag."] = "{area:2244}, arkadaki mağara; ağzının çevresinde furbolg'lar var. Oraya dikilen meşale {npc:15623}'u çağırır; Essence onun Demon Bag'indedir.",
 	-- {npc:15623} Xandivious
 	["{npc:15623}, 25 reputation"] = "{npc:15623}, 25 itibar",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "Sıradaki görevi Blackmaw Counter-Offensive, seni 55. seviye elit {npc:235892}'a karşı yeniden {zone:1447} bölgesine gönderir: yanına bir arkadaş al.",
 	-- ["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "Kuzeydeki Deadwood'lar (53-55. seviye) tünelin hemen güneyinde kamp kurar. Yaklaşık yarı yarıya tüy düşürürler: tüy için en iyi yer. {npc:9462}, Exalted'a kadar 15 verir.",
 	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "Unfriendly'den Neutral'a 3.000: bu görevlerden sonra yaklaşık 540 öldürme daha. Üç kamp var: tünelin {zone:1448} ağzındaki kuzey Deadwood'lar; {npc:11556}'nın hemen güneyi ve güneydoğusunda, {area:2246} ve {area:2243} çevresindeki Winterfall kampları (Pathfinder'lar öldürme başına 6, Den Watcher ve Totemic'ler 5 verir; teslime en kısa yürüyüş burası); ve doğudaki {area:2244}. En az kalabalık olanı seç. Tüm tüyleri ve boncukları sakla.",
 }

@@ -1179,6 +1179,7 @@ L["%s drops it"] = "%s 掉落"
 L["Your %s guide asks for it: what you loot counts there."] = "你的%s指南需要它：拾取的數量會計入那裡。"
 L["Back into"] = "返回"
 -- L["%s, %s or %d more"] = ""
+L["%s, %s or %d more"] = "%s、%s 或另外 %d 個"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "選擇一項獎勵以完成繳交。"
@@ -1264,6 +1265,8 @@ L["Go to a place"] = "前往某個地點"
 L["List gear upgrades ahead on your route"] = "列出你路線上即將取得的裝備升級"
 -- L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = ""
 -- L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = ""
+L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "已清除此指南的所有勾選、跳過與已儲存的步驟。指南將從你可接取的第一個任務開始。"
+L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "全部重置：清除目前指南的所有勾選與跳過，包括你最後任務進度之前的部分"
 
 -- Theme/Theme.lua
 L["Dusk"] = "黃昏"
@@ -1996,6 +1999,9 @@ L["Targets any of: %s"] = "選取以下任一目標：%s"
 -- L["Click again for the next name."] = ""
 -- L["Click to target it."] = ""
 -- L["Right-click for its settings."] = ""
+L["Click again for the next name."] = "再點一次切換下一個名字。"
+L["Click to target it."] = "點擊以選取它。"
+L["Right-click for its settings."] = "右鍵點擊開啟其設定。"
 
 -- QoL/XP.lua
 L["Level %d"] = "等級 %d"
@@ -2014,6 +2020,10 @@ L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "經驗追
 -- L["%d earlier levels saved: /polestar xp all"] = ""
 -- L["No finished level saved yet: each level is saved when you reach the next."] = ""
 -- L["%d levels: %s, %s, %s"] = ""
+L["1 earlier level saved: /polestar xp all"] = "已儲存 1 個先前等級：/polestar xp all"
+L["%d earlier levels saved: /polestar xp all"] = "已儲存 %d 個先前等級：/polestar xp all"
+L["No finished level saved yet: each level is saved when you reach the next."] = "尚未儲存任何已完成的等級：每個等級會在你升到下一級時儲存。"
+L["%d levels: %s, %s, %s"] = "%d 個等級：%s、%s、%s"
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "金錢不足以修理（%s）。"
@@ -2253,6 +2263,10 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
 
+L["One-Hand"] = "單手"
+
+L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在遊戲的經驗條及其提示中顯示可繳交的已完成任務經驗值。右鍵點擊經驗條以選擇要計入哪些任務。"
+
 -- Lookup/Sources.lua
 L["Alliance only"] = "僅限聯盟"
 L["Horde only"] = "僅限部落"
@@ -2386,6 +2400,7 @@ L["After the runs: Hand in their quests from the Dungeons window, where they sta
 L["These are %d quests; your quest log has room for %d."] = "共有 %d 個任務；你的任務日誌還能容納 %d 個。"
 L["%s: go inside once"] = "%s：進去一次"
 -- L["Comes back at %s with %s: %s"] = ""
+L["Comes back at %s with %s: %s"] = "於 %s 帶著 %s 回來：%s"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -2522,6 +2537,9 @@ L["%s, outside the instance"] = "%s，副本外"
 L["Starts the quest %s"] = "開始任務%s"
 L["From players' recordings: most start around %s and finish around %s."] = "根據玩家的記錄：大多數人約在 %s 級開始，約 %s 級完成。"
 L["Expected from our route model: start around %s, finish around %s."] = "依我們的路線模型預估：約 %s 級開始，約 %s 級完成。"
+L["Gathering"] = "採集"
+L["Crafting"] = "製作"
+L["Paired guides"] = "配對指南"
 
 -- UI/GuideFrame.lua
 L["Location"] = "位置"
@@ -2806,6 +2824,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "尋找進行此任務的玩家"
 L["Opens the group finder and searches for players on this quest."] = "開啟尋求組隊並搜尋進行此任務的玩家。"
 -- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
+L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "你跳過了它的目標，但這些目標仍未完成：請先完成它們，或也跳過這一步。"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -3833,6 +3852,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "等待 Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "每次自動接受任務、繳交任務和選擇獎勵前等待 200 毫秒，讓 Wayfarer 有時間偵測並讀取視窗。"
 L["Turkish"] = "土耳其文"
+L["The language Polestar shows and the sounds it plays."] = "Polestar 顯示的語言和播放的音效。"
 
 -- Rares/Rares.lua
 L["Raid warning"] = "團隊警告"
@@ -4346,7 +4366,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar，等級 20 以�
 L["Polestar, with ForeverDB's talent data"] = "Polestar，採用 ForeverDB 的天賦資料"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB 的練等配點，調整至等級 30"
--- L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = ""
+L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = "死亡之願是對付精英的強力冷卻技能，也能解除恐懼。它還會開啟嗜血。"
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "交由 Shortest Path Forever 導引"
@@ -4795,6 +4815,11 @@ L["Related quests completed (likely safe to delete)"] = "相關任務已完成�
 -- L["Not for you"] = ""
 -- L["Its quest is grey: abandon it, then this is likely safe to delete"] = ""
 -- L["No quest needs this any more (likely safe to delete)"] = ""
+L["Grey"] = "灰色"
+L["Not in your log"] = "不在你的日誌中"
+L["Not for you"] = "不適用於你"
+L["Its quest is grey: abandon it, then this is likely safe to delete"] = "它的任務已變灰：放棄該任務後，大概就可以安全刪除"
+L["No quest needs this any more (likely safe to delete)"] = "已沒有任務需要此物品（大概可以安全刪除）"
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "所需任務："
@@ -4966,6 +4991,22 @@ L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."]
 -- L["Polestar in Turkish"] = ""
 -- L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = ""
 -- L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = ""
+L["Ground trail (beta)"] = "地面軌跡（測試版）"
+L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = "沿著指南的步行路線在地面顯示光點。在 設定 > 導引 > 地面軌跡 開啟，或輸入 %s。"
+L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "找到正在做相同任務且使用 Polestar 的玩家，一鍵組隊。預設關閉，請在 設定 > 隊伍搜尋器 開啟。"
+L["Getting there"] = "前往目的地"
+L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = "更多地點可步行抵達；能省路時使用爐石與職業傳送；只搭乘你去過的飛行路線。"
+L["Free mode, steadier"] = "自由模式更穩定"
+L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = "你選的任務保持在最前，跳過的保持跳過，地城掉落會帶你到入口，60 級也能正常運作。"
+L["Several dungeons, one trip"] = "多個地城，一趟搞定"
+L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = "在地城視窗勾選多個地城，Polestar 會一併接取並繳交所有任務。"
+L["End of a guide"] = "指南結束時"
+L["The window says where you'll stand next and has a Start button for the next guide."] = "視窗會告訴你下一步的位置，並提供開始下一個指南的按鈕。"
+L["Your way"] = "隨你設定"
+L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = "大小按鈕、文字 50% 到 150%、每種音效皆可開關；右鍵點擊經驗條選擇要計入的任務。"
+L["Polestar in Turkish"] = "Polestar 土耳其語版"
+L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = "在 設定 > 配置 > 一般 > 語言 選擇 Türkçe，或輸入 %s，再輸入 %s。"
+L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = "修正了步驟、樓層、洞口、飛行與繳交問題。發現錯誤？輸入 %s。"
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "長任務鏈：%d 個任務，橫跨 %d 個地區、%d 塊大陸"
@@ -5362,6 +5403,8 @@ L["The floating button's size. The switch beside it shows it: a small Polestar b
 L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = "任務物品、爐石、目標與稀有按鈕，箭頭上的旅行按鈕、浮動按鈕以及小地圖按鈕。"
 -- L["Dock to window"] = ""
 -- L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = ""
+L["Dock to window"] = "停靠於視窗"
+L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = "按鈕會在指南視窗底部排成一列並隨視窗移動。視窗隱藏時，按鈕會浮動在你上次放置的位置。"
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "已匯入為 %s，現正使用中。"
@@ -5777,6 +5820,7 @@ L["Transport"] = "交通"
 L["Transport sound"] = "交通音效"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "稀有警示、交通橫幅、提醒卡片與職業任務卡片：其大小、外觀、動態效果、音效與顯示時間。"
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
+L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = "以像素及佔螢幕的比例表示：點擊數字以輸入像素，或拖曳視窗角落的把手。在自動模式下更改會切換為固定。整個視窗會保持在此範圍內：較長的步驟會捲動。"
 L["Card chime"] = "卡片提示音"
 
 -- UI/Looks/Trackers.lua
@@ -5905,6 +5949,8 @@ L["Quick settings"] = "快速設定"
 L["Open tabs (%d)"] = "開啟的分頁（%d）"
 -- L["Reset everything"] = ""
 -- L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = ""
+L["Reset everything"] = "全部重置"
+L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "清除此指南中所有的勾選、跳過的步驟與已儲存的步驟，包括你最後任務進度之前的部分。指南將從你可接取的第一個任務開始。"
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "與任務給予者交談時接受指南的任務。"
@@ -6219,9 +6265,9 @@ L["Unpin from the sidebar"] = "從側邊欄取消釘選"
 L["Pin to the sidebar"] = "釘選到側邊欄"
 L["The sidebar holds eight pinned settings: unpin one first."] = "側邊欄最多釘選八項設定：請先取消釘選一項。"
 L["Reset this page…"] = "重置此頁…"
--- L["%d left out"] = ""
--- L["Right-click to choose which quests count"] = ""
--- L["Quests that count on the XP bar"] = ""
+L["%d left out"] = "%d 個未計入"
+L["Right-click to choose which quests count"] = "右鍵點擊以選擇要計入哪些任務"
+L["Quests that count on the XP bar"] = "計入經驗條的任務"
 L["Reset all settings…"] = "重置所有設定…"
 L["Reload to finish?"] = "重新載入以完成？"
 L["Some guide window and look changes only show in full after a reload. Recommended."] = "部分指南視窗和外觀的變更需要重新載入介面後才會完全生效。建議重新載入。"

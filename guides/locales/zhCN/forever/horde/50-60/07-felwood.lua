@@ -83,8 +83,7 @@ return {
 
 	-- Step 23: Kernda
 	-- {area:1762} Felpaw Village · {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	-- was: ["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now (the {area:1769} reputation guide gets you there): {npc:11558} waits at the tunnel mouth of {area:1769}."] = "从{area:1762}拿到的死木仪祭图腾，等木喉要塞声望达到中立再交（按{area:1769}声望指南即可达到）。{npc:11558}在{area:1769}隧道口等候。"
-	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now: {npc:11558} waits at the tunnel mouth of {area:1769}."] = "",
+	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now: {npc:11558} waits at the tunnel mouth of {area:1769}."] = "从{area:1762}拿到的死木仪祭图腾，如果你现在的木喉要塞声望已达到中立，就去交：{npc:11558}在{area:1769}隧道口等候。",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",
 

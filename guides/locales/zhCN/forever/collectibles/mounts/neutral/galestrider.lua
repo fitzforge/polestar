@@ -32,16 +32,16 @@ return {
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
 	["{skill:762} with {npc:265756}"] = "向 {npc:265756} 学习 {skill:762}。",
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne learn {skill:762} from {npc:265756} himself for 100g. Take his quest, {quest:97205}, as you train: once you've trained he gives you your first Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
+	["Skyborne learn {skill:762} from {npc:265756} himself for 100g. Take his quest, {quest:97205}, as you train: once you've trained he gives you your first Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "天裔可以直接向 {npc:265756} 学习 {skill:762}，花费 100金。训练时接下他的任务 {quest:97205}：学完骑术后，他会通过下一个任务免费送你第一只疾风陆行鸟。他站在{area:16638}的{area:17684}，靠近天空飞船码头。",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}，骑术训练师",
 
 	-- Step 5: Your free Galestrider
-	["Your free Galestrider"] = "",
+	["Your free Galestrider"] = "你的免费疾风陆行鸟",
 	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
-	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "",
-	["talk to each Galestrider at the stables"] = "",
-	["pick your Galestrider"] = "",
+	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "{npc:265756} 接收 {quest:97205} 并给出 {quest:96996}：与他马厩里的每只疾风陆行鸟对话，然后回到他那里，挑选你喜欢的一只作为奖励。每个角色可免费获得一只坐骑。",
+	["talk to each Galestrider at the stables"] = "与马厩里的每只疾风陆行鸟对话",
+	["pick your Galestrider"] = "挑选你的疾风陆行鸟",
 
 	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
@@ -51,7 +51,7 @@ return {
 
 	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Galestrider is free through his quest above; the Forever client lists each Galestrider at 20g."] = "",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Galestrider is free through his quest above; the Forever client lists each Galestrider at 20g."] = "{npc:265756} 位于岛上港口城镇{area:16638}的{area:17684}，靠近天空飞船码头。天裔的第一只疾风陆行鸟可通过上面他的任务免费获得；Forever 客户端中每只疾风陆行鸟售价 20金。",
 	["20g"] = "20金",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

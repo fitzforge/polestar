@@ -73,9 +73,9 @@ return {
 	["{item:3467}, from {npc:2427}"] = "{item:3467}, {npc:2427} düşürür",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
 	["{item:3499}, from {npc:2428}"] = "{item:3499}, {npc:2428} düşürür",
-	["Drull's ball and chain"] = "Drull'un gülle ve zinciri",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain"] = "{npc:2238}'ın gülle ve zinciri",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "",
+	["Drull's ball and chain, on the way back west"] = "",
 	-- {item:5620} Vial of Innocent Blood
 	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
 	["{item:5620}, from the Syndicate Shadow Mages"] = "{item:5620}, Syndicate Shadow Mage'lerden",
@@ -194,4 +194,8 @@ return {
 
 	-- Step 35: Orgrimmar
 	["Train before you fly on: the next guide flies from here."] = "Uçmadan önce eğitim al: sonraki rehber buradan uçar.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Drull's ball and chain"] = "Drull'un gülle ve zinciri",
+	-- ["{npc:2238}'s ball and chain"] = "{npc:2238}'ın gülle ve zinciri",
 }

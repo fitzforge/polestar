@@ -219,8 +219,7 @@ return {
 	-- {npc:1938} Dalar Dawnweaver
 	["{npc:1938}, just north of Allister"] = "{npc:1938}, Allister'ın hemen kuzeyinde",
 	-- {npc:1952} High Executor Hadrec · {npc:1499} Magistrate Sevren · {area:159} Brill
-	-- was: ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{area:159}'deki {npc:1499}, sondaki zeplin yolu üzerinde"
-	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
+	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1952}, yeraltında: {area:159} kasabasındaki {npc:1499} için, sondaki zeplin yolu üzerinde",
 
 	-- Step 45: North-west hills
 	["North-west hills"] = "Kuzeybatı tepeleri",

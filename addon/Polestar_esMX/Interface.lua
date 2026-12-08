@@ -1938,6 +1938,7 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 -- L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = ""
 -- L["Set aside gold for riding"] = ""
 -- L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = ""
+-- L["One-Hand"] = ""
 
 -- QoL/QoL.lua
 L["%dh %02dm"] = "%dh %02dm"
@@ -3532,6 +3533,9 @@ L["Optional: buy at the auction house (/polestar ah)"] = "Opcional: compra en la
 -- L["Starts the quest %s"] = ""
 L["From players' recordings: most start around %s and finish around %s."] = "Según las grabaciones de los jugadores: la mayoría empieza alrededor del nivel %s y termina alrededor del %s."
 L["Expected from our route model: start around %s, finish around %s."] = "Lo que prevé nuestro modelo de ruta: empiezas alrededor del nivel %s y terminas alrededor del %s."
+-- L["Gathering"] = ""
+-- L["Crafting"] = ""
+-- L["Paired guides"] = ""
 
 -- UI/Welcome.lua
 L["level %d %s"] = "personaje de nivel %d (%s)"

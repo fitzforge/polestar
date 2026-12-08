@@ -70,7 +70,9 @@
 		"RikyZ90",
 		"Tetris",
 		"beemerwt",
-		"BSD"
+		"BSD",
+		"Peter",
+		"WoW-Professions.com"
 	],
 	"terms": [
 		"WoW",
@@ -113,7 +115,8 @@
 		"a locale code": "\\b(?:de|en|es|fr|it|ko|pt|ru|zh)(?:DE|US|GB|ES|MX|FR|IT|KR|BR|RU|CN|TW)\\b",
 		"guide lines /polestar where prints, in the guide format's own words": "\\bzone map \\d+|\\bgoto -?[\\d.]+,-?[\\d.]+(?: live)?|@-?[\\d.]+,-?[\\d.]+ live",
 		"the bug report's details block, written for the maintainers": "```[\\s\\S]*?(?:```|$)",
-		"a format directive": "%\\d*\\$?[-+ #0]*\\d*(?:\\.\\d+)?[a-zA-Z]"
+		"a format directive": "%\\d*\\$?[-+ #0]*\\d*(?:\\.\\d+)?[a-zA-Z]",
+		"the group finder's default messages (Quests/GroupFinder.lua: sent to other players, in English for every client, as they may read any language)": "Hi all! I'm on|Hi! I'm on|too, I've sent you an invite\\.|too, could you invite me to your group\\?|\\bLFG\\b|whisper me!|Thanks for the group, have fun!"
 	},
 	"slashArguments": [
 		"help",

@@ -103,7 +103,7 @@ return {
 	["Lar'korwi Mates and the raft"] = "{npc:9683}和木筏",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "拉克维的配偶不会四处游荡：清掉{npc:9619}西边一处迅猛龙蛋巢周围的迅猛龙，然后走到蛋上，就会有一只配偶冲出来攻击你。两只配偶，两个腺体。破损的木筏在那边的湖岸上；小背包就在它旁边的水里。把罗盘、地图和钥匙留给{npc:8737}。环形山里的任何野兽都可能掉落{item:11116}：右键点击它。",
 	-- {item:11107} A Small Pack
 	["{item:11107}, underwater"] = "水下的{item:11107}",
 
