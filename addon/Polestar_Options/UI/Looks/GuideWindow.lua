@@ -733,7 +733,7 @@ local SPECS = {
 				return not (info and info.defaults and info.defaults["guideWindow.foldDone"] ~= nil)
 			end,
 			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."],
-			help = L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."],
+			help = L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."],
 			search = "fold, done goals, finished goals, completed objectives, compact, collapse, hide done, atlas" },
 		{ kind = "slider", key = "guideWindow.lastSteps", label = L["Steps before"], min = 0, max = 5, step = 1, format = "%d", new = NEW,
 			help = L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."],
