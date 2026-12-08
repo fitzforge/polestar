@@ -207,7 +207,9 @@ function UI.GuideWindowScene(band)
 		paintFade(self.Fade)
 	end
 	local G = UI.GuideFrame.Copy(c, SAMPLE)
-	c.Copy, c.Window = G, G.frame
+	local box = CreateFrame("Frame", nil, c)
+	box:EnableMouse(false)
+	c.Copy, c.Window, c.WindowBox = G, G.frame, box
 
 	-- Every setting applied to the copy anew and its sample drawn; the parts
 	-- it made since take their hotspots and lights.
@@ -250,9 +252,16 @@ function UI.GuideWindowScene(band)
 			drop = rawget(self, "psTopAligned") and 0 or (room - y) / 2
 		end
 		local snap = ns.UI.Preview.Snap
+		local fx = snap(F, (width / k - w - ol) / 2 + ol)
+		local fy = snap(F, scroll - drop - ot)
 		F:SetScale(k)
 		F:ClearAllPoints()
-		F:SetPoint("TOPLEFT", self, "TOPLEFT", snap(F, (width / k - w - ol) / 2 + ol), snap(F, scroll - drop - ot))
+		F:SetPoint("TOPLEFT", self, "TOPLEFT", fx, fy)
+		local top = min(0, fy * k)
+		local bottom = max(-self.psHeight, fy * k - F:GetHeight() * k)
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", self, "TOPLEFT", fx * k, top)
+		box:SetSize(max(1, w * k), max(1, top - bottom))
 		self.psScale, self.psScroll = k, scroll
 		local seen = scroll + self.psHeight / k
 		for _, p in ipairs(placed) do
@@ -328,7 +337,7 @@ function UI.GuideWindowScene(band)
 			bars[#bars + 1] = b.Label
 			bars[#bars + 1] = b.Range
 		end
-		local window, moving = { F }, { person }
+		local window, moving = { c.WindowBox or F }, { person }
 		for _, r in ipairs(rows) do moving[#moving + 1] = r end
 		local details = { P.after.Text }
 		for _, s in ipairs(subs) do details[#details + 1] = s end
@@ -366,7 +375,7 @@ function UI.GuideWindowScene(band)
 			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
 			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
-			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
+			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = details, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
 			-- The cards stand round the window: the window lights.
 			["guideWindow.cardsPlace"] = window,
@@ -712,6 +721,9 @@ local SPECS = {
 		{ kind = "toggle", key = "ui.wholeStep", label = L["Show the whole step"],
 			help = L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."],
 			search = "whole step, every goal, all goals, one person at a time, hub, expand" },
+		{ kind = "toggle", key = "ui.goalDropChance", label = L["Drop chance on goals"],
+			help = L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."],
+			search = "drop chance, drop rate, loot chance, percent, collect, quest item" },
 		{ kind = "toggle", key = "guideWindow.foldDone", label = L["Fold finished goals"], new = "0.4.4",
 			-- Only a layout that keeps finished goals in place (its defaults name it) offers it.
 			disabled = function()
@@ -721,7 +733,7 @@ local SPECS = {
 				return not (info and info.defaults and info.defaults["guideWindow.foldDone"] ~= nil)
 			end,
 			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."],
-			help = L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."],
+			help = L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."],
 			search = "fold, done goals, finished goals, completed objectives, compact, collapse, hide done, atlas" },
 		{ kind = "slider", key = "guideWindow.lastSteps", label = L["Steps before"], min = 0, max = 5, step = 1, format = "%d", new = NEW,
 			help = L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."],

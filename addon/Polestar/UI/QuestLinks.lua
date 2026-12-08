@@ -1,13 +1,21 @@
 -- Quest menus can search guides or start a guide for the selected quest.
--- Forever's MENU_QUEST_MAP_LOG_TITLE owns questID; the tracker menu owns
--- a container, so resolve its block before the menu takes the mouse focus.
+-- Forever's MENU_QUEST_MAP_LOG_TITLE owns questID; Blizzard's tracker menu owns
+-- a container, so resolve its block before the menu takes the mouse focus, and
+-- fall back to owner.questID for custom trackers using the same menu tag.
 local ADDON, ns = ...
-local UI, L = ns.UI, ns.L
-local readable = ns.Compat.Readable
+local UI, L, C = ns.UI, ns.L, ns.Compat
+local readable = C.Readable
 
 local function questID(value)
 	value = readable(value)
 	if type(value) == "number" and value > 0 and value < math.huge and value % 1 == 0 then return value end
+end
+
+local function ownerQuest(owner)
+	owner = readable(owner)
+	if type(owner) == "table" and not (owner.IsForbidden and owner:IsForbidden()) then
+		return questID(owner.questID)
+	end
 end
 
 local function trackerQuest()
@@ -29,7 +37,7 @@ end
 -- No Polestar entry while Polestar is hidden.
 local function add(root, id)
 	if not id or ns.Hidden() then return end
-	root:QueueDivider()
+	if not (C and C.InCombat and C.InCombat()) then root:QueueDivider() end
 	root:CreateButton(L["Polestar"] .. ": " .. L["Show in Guides"], function()
 		UI.Picker.ShowQuest(id)
 	end)
@@ -40,6 +48,11 @@ local function add(root, id)
 			if reason == "tabs" then ns.Print(L["Six tabs is the limit. Close one to open another."]) end
 			UI.Picker.ShowQuest(id)
 		end)
+	end
+	-- The group finder, while it is on (Quests/GroupFinder.lua): players on this quest, whatever the route.
+	local GF = ns.GroupFinder
+	if GF and GF.QuestMenuWanted(id) then
+		root:CreateButton(L["Polestar"] .. ": " .. L["Find a group for this quest"], function() GF.FindFor(id) end)
 	end
 end
 
@@ -100,10 +113,10 @@ end
 ns.OnLogin(function()
 	if ns.GamepadUI() or not (Menu and Menu.ModifyMenu) then return end
 	Menu.ModifyMenu("MENU_QUEST_MAP_LOG_TITLE", function(owner, root)
-		add(root, questID(owner and owner.questID))
+		add(root, ownerQuest(owner))
 	end)
-	Menu.ModifyMenu("MENU_QUEST_OBJECTIVE_TRACKER", function(_, root)
-		add(root, trackerQuest())
+	Menu.ModifyMenu("MENU_QUEST_OBJECTIVE_TRACKER", function(owner, root)
+		add(root, trackerQuest() or ownerQuest(owner))
 	end)
 	setupDetails()
 end)

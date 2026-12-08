@@ -3160,6 +3160,28 @@
 			"issue": 2025
 		},
 		{
+			"id": "5420-silverpine-engraved-ring-giver",
+			"faction": "Horde",
+			"at": {
+				"quest": 440,
+				"goal": "accept",
+				"guide": "forever/horde/03-silverpine-forest"
+			},
+			"goalNote": "High Executor Hadrec, below ground: for Magistrate Sevren in Brill, on the way to the zeppelin at the end",
+			"note": "#5420: the accept's note named only Magistrate Sevren, who takes The Engraved Ring in Brill, so it read as if he gives it. High Executor Hadrec gives it at the Sepulcher, right after Rot Hide Clues; the report's own goal line has npc 1952.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 440 The Engraved Ring: start npc 1952 (High Executor Hadrec), end npc 1499 (Magistrate Sevren); npcs.json 1952 at Silverpine 43.4,40.9, 1499 at Tirisfal 61.3,50.8"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5420: the reporter took The Engraved Ring from High Executor Hadrec (goal line npc 1952 at Silverpine 43.29,40.89)"
+				}
+			],
+			"issue": 5420
+		},
+		{
 			"id": "1575-darkshore-althalaxx-voidcallers",
 			"faction": "Alliance",
 			"at": { "quest": 966, "goal": "objective", "objective": 1 },
@@ -8549,8 +8571,8 @@
 				"goal": "objective",
 				"objective": 1
 			},
-			"tip": "Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of Northfold Manor; the Enforcers stay in the cave there.",
-			"note": "Horde 30-40 audit (2026-11-09): the Boulderfist Ogres (2562) spawn at Arathi 31-38,40-50 and the Enforcers (2564) at 31-35,43-47, south of Northfold Manor (32,28), not south-east of it; the Enforcers are in the cave (the guide already marks them below ground).",
+			"tip": "Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there.",
+			"note": "Horde 30-40 audit (2026-11-09): the Boulderfist Ogres (2562) spawn at Arathi 31-38,40-50 and the Enforcers (2564) at 31-35,43-47, south of Northfold Manor (32,28), not south-east of it; the Enforcers are in the cave (the guide already marks them below ground). #5531: the camp is north of the road, not south: the road from Thoradin's Wall runs at about 52 across 31-37 (the walking maps' road layer, Arathi's own frame), below every ogre and enforcer spawn (39.5-50.3).",
 			"source": [
 				{
 					"kind": "pfquest",
@@ -9470,8 +9492,8 @@
 				"objective": 1,
 				"guide": "forever/alliance/06-ashenvale"
 			},
-			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Pull his guards first.",
-			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran.",
+			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside Ilkrud (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt Ilkrud or kill him fast. If your class struggles at this level, bring a friend.",
+			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran. #4935: a level 24 Priest died to him more than once and finished him only with a second player, while the rest of the guide was easy; the step now warns, as other hard spots do. He is not elite: what makes him hard is the two Felslayers about ten yards from him and the voidwalkers he summons below half health.",
 			"source": [
 				{
 					"kind": "questie",
@@ -9480,8 +9502,17 @@
 				{
 					"kind": "recording",
 					"ref": "players' recordings to 2026-11-17: 35 people killed Ilkrud Magthrull, every kill at 25-26,60-63 in Ashenvale (the Fire Scar Shrine)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#4935: a level 24 Priest died to Ilkrud several times and killed him with a second player"
+				},
+				{
+					"kind": "tdb",
+					"ref": "Ilkrud Magthrull (3664): smart_scripts cast Ilkrud's Guardians (6487) at 0-50% health, every 66-76 s, and Shadow Bolt; two Felslayers (3774, 22-23) spawned about 10 yards from him, the next over a hundred yards away"
 				}
-			]
+			],
+			"issue": 4935
 		},
 		{
 			"id": "tome-of-divinity-redridge-when",
@@ -16783,6 +16814,50 @@
 			"pr": 3284
 		},
 		{
+			"id": "5435-winterspring-kernda-deadwood-totem-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 8470,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): Kernda would not take Deadwood Ritual Totem (8470), and the Alliance Winterspring guide's Kernda step held only `when onquest 8470`. Kernda takes the totem from Neutral with the Timbermaw, as the step's own tip says; every other Kernda hand-in in the guides (Alliance and Horde Felwood, Horde Eastern Plaguelands and Felwood, and the Timbermaw Hold reputation guide after its Neutral goal) already shows only from Neutral. The step now does too.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 8470 reputation Timbermaw Hold (576) 0 (Neutral); item 20741 starts it"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5435: the hand-in refused at Unfriendly"
+				}
+			],
+			"issue": 5435
+		},
+		{
+			"id": "5435-winterspring-kernda-winterfall-totem-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 8471,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#5435 (Kinrath, Human Warrior 55, Unfriendly with the Timbermaw): Kernda would not take Winterfall Ritual Totem (8471), and the Alliance Winterspring guide's Kernda step held only `when onquest 8471`. Kernda takes the totem from Neutral with the Timbermaw, as the step's own tip says; every other Kernda hand-in in the guides (Alliance and Horde Felwood, Horde Eastern Plaguelands and Felwood, and the Timbermaw Hold reputation guide after its Neutral goal) already shows only from Neutral. The step now does too.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "quests.json 8471 reputation Timbermaw Hold (576) 0 (Neutral); item 20742 starts it"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#5435: the hand-in refused at Unfriendly"
+				}
+			],
+			"issue": 5435
+		},
+		{
 			"id": "horde-searing-gorge-flames-casing-level-52",
 			"faction": "Horde",
 			"at": {
@@ -19236,6 +19311,130 @@
 			"issue": 4487
 		},
 		{
+			"id": "riverglades-alliance-wharfmaster-pickups",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95118,
+				"goal": "accept"
+			},
+			"split": {
+				"title": "The north pier",
+				"tip": "Find Wharfmaster Whizzbuzz on the north pier."
+			},
+			"note": "Separate the pier pickups from the inn's bounty board so the group bounty can sit between the two stops.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-wharfmaster-pickups",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95118,
+				"goal": "accept"
+			},
+			"split": {
+				"title": "The north pier",
+				"tip": "Find Wharfmaster Whizzbuzz on the north pier."
+			},
+			"note": "Separate the pier pickups from the inn's bounty board so the group bounty can sit between the two stops.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-alliance-wanted-board",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95120,
+				"goal": "accept"
+			},
+			"step": {
+				"after": {
+					"quest": 95254,
+					"goal": "accept"
+				}
+			},
+			"note": "Offer the group bounty on the first stop at the board. Players have picked up both bounties at level 36.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "AreChen's Riverglades report; Trapclaw (95254) and Old Rot-Chum (95120) both start at object 628948."
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings (to 2026-12-07, excluded contributors left out): 210 people took Trapclaw (95254) and 201 took Old Rot-Chum (95120), both at levels 36-47 with the same spread"
+				}
+			],
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-wanted-board",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95120,
+				"goal": "accept"
+			},
+			"step": {
+				"after": {
+					"quest": 95254,
+					"goal": "accept"
+				}
+			},
+			"note": "Offer the group bounty on the first stop at the board. Players have picked up both bounties at level 36.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "AreChen's Riverglades report; Trapclaw (95254) and Old Rot-Chum (95120) both start at object 628948."
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings (to 2026-12-07, excluded contributors left out): 210 people took Trapclaw (95254) and 201 took Old Rot-Chum (95120), both at levels 36-47 with the same spread"
+				}
+			],
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-alliance-first-port-tip",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95254,
+				"goal": "accept"
+			},
+			"tip": "East down the road to Powderfuse Port, the goblins' harbour. Friz Frazzlespark keeps a stall at the west end of the docks. Gray Dawnbright, Innkeeper Zizplink and Fimbo Greasemitz are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from Gritta Chumwater, the degreaser and the old poison from Kor'gar and Krikshank, by Friz's stall.",
+			"note": "Keep the first port stop focused on the inn and the market. The separate pier step now locates the wharfmaster.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-first-port-tip",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95254,
+				"goal": "accept"
+			},
+			"tip": "South-east down out of the hills to Powderfuse Port, the goblins' harbour on the coast. Friz Frazzlespark keeps a stall at the west end of the docks. Fimbo Greasemitz cooks by the inn.",
+			"note": "Keep the first port stop focused on the inn and the market. The separate pier step now locates the wharfmaster.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
 			"id": "4467-keep-shendralas-96018-objective",
 			"at": {
 				"quest": 96018,
@@ -19255,6 +19454,26 @@
 				"ref": "players' recordings and reports of the way in, as the guide's comment above the step says"
 			},
 			"issue": 4467
+		},
+		{
+			"id": "5279-keep-shendralas-92914-complete",
+			"at": {
+				"quest": 92914,
+				"goal": "complete",
+				"guide": "forever/40-50/shendralas"
+			},
+			"way": {
+				"keep": {
+					"kind": "phasing",
+					"reason": "riding up to the eastern pylon ticks Strange Pylons' Eastern pylon found (#5279)"
+				}
+			},
+			"note": "#5279, #5164: a leveling step of places only is a hidden via on the way to the next step (#4467), and the arrow drops a via the player stands farther from than the work. The eastern pylon is a line of Strange Pylons' quest log, which ticks as the player rides up to it, so from the western pylon the guide went straight to the temple and the quest could not be finished there. It stays a step of its own.",
+			"source": {
+				"kind": "recording",
+				"ref": "players' in-game recordings: Eastern pylon found ticked as a player rode up to the eastern pylon (Shen'dralas 73.01,23.64), as forever-db/corrections/quests.json records for 92914"
+			},
+			"issue": 5279
 		},
 		{
 			"id": "4467-keep-03-darkshore-return-98393-accept",
@@ -23898,6 +24117,62 @@
 			"issue": 4583
 		},
 		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-last",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 86616, "goal": "turnin" },
+			"note": "#4928: The Altar of Zul's hand-in goes last on the Aerie Peak stop, after the other hand-ins, so the next records can make it a step of its own with the altar before it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: a player took The Altar of Zul at Aerie Peak after Witherbark Cages; the guide's altar step had gone by and the stop showed its hand-in at 0/1" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-thadius-after-altar-hand-in",
+			"faction": "Alliance",
+			"at": { "quest": 2990, "goal": "accept", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 2989, "goal": "turnin" },
+			"note": "#4928: Thadius Grimshade is offered once The Altar of Zul is handed in, so its accept goes with that hand-in.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-split",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"split": { "title": "Gryphon Master Talonaxe" },
+			"note": "#4928: The Altar of Zul's hand-in (and Thadius Grimshade's accept) is a step of its own after the Aerie Peak stop, with a copy of the altar step before it (the next record).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-again",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "complete", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"step": { "copy": true, "after": { "quest": 86616, "goal": "turnin" } },
+			"note": "#4928: the guide does The Altar of Zul on its first step, `when onquest 2989`, for a player who took it in the Tanaris guide. One who takes it later, at Aerie Peak, has had that step go by: a copy of it right before the hand-in sends them to the altar first. A player who did it on the first step passes the copy at once, and one without the quest never sees it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4952-riverglades-lost-horse-respawn",
+			"faction": "Alliance",
+			"at": { "quest": 94618, "goal": "turnin", "guide": "forever/alliance/40-50/01b-riverglades" },
+			"tip": "One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one Lost Horse: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back.",
+			"note": "#4952: a player found no Lost Horse (259254) at the step's spot (53.7,66.3) and the step did not say it can be away; it appeared there later, so the spot is right. The horse is the hand-in for Wheeler's Fleeing Steeds (94618) and gives Rescue Roundup (94992), an escort back to Wheeler's Grange, and it has a single spawn, so while someone leads it home or it waits to respawn there is none to talk to. The step's tip keeps its directions and now says to wait.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4952: the Lost Horse was missing at 53.7,66.3 and appeared there later" },
+				{ "kind": "client", "ref": "forever-db/data/spawn.jsonl: npc 259254 has one spawn (data/forever/spawnz.json too); forever-db/corrections/quests.json 94618 ends and 94992 starts at it" }
+			],
+			"issue": 4952
+		},
+		{
 			"id": "darrowshire-spirits-rise-from-kills-note",
 			"faction": "Horde",
 			"at": { "quest": 5211, "goal": "objective", "objective": 1 },
@@ -23964,6 +24239,54 @@
 				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 74 people took 4451, none at an NPC's window" }
 			],
 			"pr": 4951
+		},
+		{
+			"id": "5142-gaeriyan-onquest",
+			"faction": "Alliance",
+			"at": { "quest": 3912, "goal": "turnin", "guide": "forever/alliance/50-60/03-winterspring" },
+			"when": "onquest 3912",
+			"note": "#5142: the Gaeriyan step (drink the Videre Elixir at Gadgetzan's graveyard, then hand in Meet at the Grave) showed for a player who opened this guide without the elixir and without Meet at the Grave: both come from the Feralas visit of the previous guide, so the step asked them to drink an elixir they never had. It now holds only a player on Meet at the Grave, as the Horde's Silithus guide does.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5142: the step asked a player without the elixir to use it" }
+			],
+			"issue": 5142
+		},
+		{
+			"id": "5231-larkorwi-mates-nests-alliance",
+			"faction": "Alliance",
+			"at": { "quest": 4291, "goal": "objective", "objective": 1, "guide": "forever/alliance/40-50/07-un-goro-crater" },
+			"tip": "The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for Linken. Any beast in the crater may drop A Mangled Journal: right-click it.",
+			"note": "#5231: The Scent of Lar'korwi's mates have no spawn of their own: one comes out when the player walks onto a ravasaur egg nest west of Torwa. The step said they prowl the jungle, and its arrow wandered between guessed spots.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5231: a player had to step on the eggs for the mate to come" },
+				{ "kind": "tdb", "ref": "the server data has no static spawn for the Lar'korwi Mate (9683): it is called up" }
+			],
+			"issue": 5231
+		},
+		{
+			"id": "5231-larkorwi-mates-nests-horde",
+			"faction": "Horde",
+			"at": { "quest": 4291, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"tip": "The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands.",
+			"note": "#5231: as the Alliance record: the mates come out of the egg nests west of Torwa when the player walks onto them.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5231: a player had to step on the eggs for the mate to come" },
+				{ "kind": "tdb", "ref": "the server data has no static spawn for the Lar'korwi Mate (9683): it is called up" }
+			],
+			"issue": 5231
+		},
+		{
+			"id": "3996-kromgrul-cave-mouth",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "objective", "objective": 1 },
+			"way": { "at": { "map": 1428, "x": 82.7, "y": 38.9, "frame": "era" }, "label": "Dreadmaul Rock cave" },
+			"note": "The walk to Krom'Grul ends at the cave mouth on Dreadmaul Rock's north side, where the reporter went in, before the arrow points into the cave at him.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3996 (Meta, 0.4.2.2): the arrow led onto Dreadmaul Rock above the cave; the cave entrance at 82.71,38.86 and Krom'Grul inside at 79.82,47.49, read with /polestar where" },
+				{ "kind": "pfquest", "ref": "Krom'Grul (8977) spawns in the Burning Steppes at 79.66,47.43 (our NPC data)" },
+				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
+			],
+			"issue": 3996
 		}
 	]
 }

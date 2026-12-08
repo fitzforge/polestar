@@ -11,7 +11,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { runAddon } = require('./helpers/lua');
+const { runAddon, ROOT } = require('./helpers/lua');
 const { namesPack } = require('./helpers/names');
 const { tmpdir } = require('./helpers/tmp');
 const { DATA_DIR } = require('./helpers/dsl');
@@ -123,6 +123,48 @@ test("a French client reads the game's French names in the English texts until t
 	assert.equal(v.note, 'Maréchal McBride stands at the abbey door; Frère Danil sells food inside. Vermine kobold crowd the camp to the north.');
 	assert.deepEqual(v.notes, [false, 'a few Vermine kobold at a time', 'Maréchal McBride; he also trains you']);
 	assert.equal(v.folder, 'Guerrier', "a class folder is the client's class name");
+});
+
+function skillNotes(client, language, skills = '') {
+	const interfaceFile = path.resolve(__dirname, '../addon/Polestar_zhCN/Interface.lua');
+	return runAddon({
+		stubs: ['stub_world.lua', 'stub_packs.lua'],
+		addons: ['Polestar'],
+		before: `function GetLocale() return ${JSON.stringify(client)} end
+stub.packs.Polestar_zhCN = { ${JSON.stringify(interfaceFile)} }
+${skills}`,
+		saved: language ? { Polestar: `PolestarLanguage = ${JSON.stringify(language)}` } : {},
+		login: true,
+		script: `local en = "Any Rogue trainer teaches it; it starts {skill:633}."
+local zh = "任意潜行者训练师都能教你，学会后即可练习{skill:633}。"
+Polestar.RegisterGuideTexts("zhCN", "skills", { guides = { ["skills/main"] = { [en] = zh } } })
+local guide = {
+	id = "skills/main", pack = "skills",
+	names = { ["skill:633"] = "Lockpicking", ["skill:129"] = "First Aid", ["skill:999999"] = "Unknown Skill" },
+	steps = {
+		{ note = en },
+		{ note = "{skill:129}" },
+		{ note = "{skill:999999}" },
+	},
+}
+Polestar.GuideTexts.Prepare(guide, true)
+emit({ guide.steps[1].note, guide.steps[2].note, guide.steps[3].note })`,
+	}).emitted[0];
+}
+
+test('skill tokens prefer the matching client name and fall back to the interface or English', () => {
+	const notes = skillNotes('zhCN', null, 'stub.world.skills[129] = { name = "急救技能", rank = 1, maxRank = 75 }');
+	assert.deepEqual(notes, ['任意潜行者训练师都能教你，学会后即可练习开锁。', '急救技能', 'Unknown Skill']);
+});
+
+test('skill tokens respect the chosen guide language when it differs from the client', () => {
+	const nativeSkill = 'stub.world.skills[633] = { name = "Client skill name", rank = 1, maxRank = 75 }';
+	assert.deepEqual(skillNotes('frFR', 'zhCN', nativeSkill), [
+		'任意潜行者训练师都能教你，学会后即可练习开锁。', '急救', 'Unknown Skill',
+	]);
+	assert.deepEqual(skillNotes('zhCN', 'enUS', nativeSkill), [
+		'Any Rogue trainer teaches it; it starts Lockpicking.', 'First Aid', 'Unknown Skill',
+	]);
 });
 
 const FR_TEXTS = {
@@ -307,4 +349,55 @@ Polestar.GuideTexts.Refresh(g)
 emit({ old[1] == nil, g.title, g.steps[1].note, g.steps[1].goals[1].text })`,
 	});
 	assert.deepEqual(emitted, [[true, 'Voyage', 'Suite', 'Suite']]);
+});
+
+// #5454: a full garbage collection goes over every Lua object the client holds, so the pause it makes grows
+// with their number more than with their bytes. A translated client keeps our pack's translations of every
+// guide; kept as { english = translation } tables they were two strings a text and a table a guide (French:
+// 18,429 objects for 283 guides; with the whole addon logged in, the French client's full collection 1.4-1.8 ms
+// slower in one process). Each guide's translations are now one string, unpacked while its texts are written:
+// two objects a guide (its id and that string) and the pack's own texts.
+test('a translated client holds our guide translations as two Lua objects a guide (#5454)', () => {
+	for (const locale of ['frFR', 'zhCN']) {
+		const file = path.join(ROOT, 'addon', `Polestar_${locale}`, 'Texts.lua');
+		const text = fs.readFileSync(file, 'utf8');
+		const guides = (text.match(/^t\.guides\[/gm) || []).length;
+		const packTexts = (text.match(/^t\.pack = \{\n([\s\S]*?)^\}/m)[1].match(/^\t\[/gm) || []).length;
+		const [held] = runAddon({
+			before: `function GetLocale() return ${JSON.stringify(locale)} end`,
+			stubs: ['stub_world.lua'],
+			addons: ['Polestar'],
+			script: `
+-- Tables, strings and functions reachable from the globals and the registry.
+local function objects()
+	collectgarbage("collect"); collectgarbage("collect")
+	local seen, n, stack = {}, 0, { _G, debug.getregistry() }
+	while #stack > 0 do
+		local o = table.remove(stack)
+		local t = type(o)
+		if (t == "table" or t == "string" or t == "function") and not seen[o] then
+			seen[o] = true
+			n = n + 1
+			if t == "table" then
+				for k, v in next, o do stack[#stack + 1] = k; stack[#stack + 1] = v end
+				stack[#stack + 1] = getmetatable(o)
+			elseif t == "function" then
+				for i = 1, 255 do
+					local name, v = debug.getupvalue(o, i)
+					if not name then break end
+					stack[#stack + 1] = v
+				end
+			end
+		end
+	end
+	return n
+end
+local before = objects()
+assert(loadfile(${JSON.stringify(file)}))("Polestar_${locale}", {})
+emit(objects() - before)`,
+		}).emitted;
+		assert.ok(guides > 200 && packTexts > 10, `${locale}: Texts.lua translates our guides (${guides}) and the pack's texts (${packTexts})`);
+		const budget = 2 * guides + 2 * packTexts + 8;
+		assert.ok(held <= budget, `${locale}: the translations of ${guides} guides hold ${held} Lua objects, over ${budget}`);
+	}
 });

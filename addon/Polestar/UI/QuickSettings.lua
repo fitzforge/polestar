@@ -40,8 +40,8 @@ QS.ROWS = {
 	{ kind = "slider", key = "ui.opacity", label = L["Opacity"], min = 0.3, max = 1, step = 0.05, format = percent,
 		help = L["The whole guide window, text included."] },
 	{ kind = "toggle", key = "nav.arrow", label = L["Arrow"], help = L["Points to the current goal."] },
-	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept"], help = L["Accepts the guide's quests when you talk to their givers."] },
-	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in"], help = L["Hands in the guide's quests when you talk to their NPCs."] },
+	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Accepts the guide's quests when you talk to their givers."] },
+	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Hands in the guide's quests when you talk to their NPCs."] },
 	{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"],
 		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] },
 	{ kind = "toggle", key = "nav.routeLines", label = L["Route lines"], help = L["The way to the goal on the world map and the minimap."] },
@@ -78,6 +78,7 @@ local function rowsInto(holder, parent, list, width, y)
 			else
 				w = W.Toggle(parent, c.label, c.key, c.help)
 			end
+			w.psNoReset = holder.noReset or nil
 			W.CompactRow(w, { height = ROW_H })
 			w:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -y)
 			y = y + W.LayoutRow(w, width)
@@ -90,7 +91,7 @@ end
 -- A popover frame `name` titled `title`, its rows (`list`, each as QS.ROWS'
 -- are: toggle, slider or dropdown { choices }) under the title. -> f, the y
 -- under its last row
-local function popover(name, title, list, width)
+local function popover(name, title, list, width, noReset)
 	width = width or WIDTH
 	local f = CreateFrame("Frame", name, ns.UIParent)
 	f:SetFrameStrata("DIALOG")
@@ -106,7 +107,7 @@ local function popover(name, title, list, width)
 	f.Rule = W.Divider(f)
 	f.Rule:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -W.CARD_HEADER)
 	f.Rule:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -W.CARD_HEADER)
-	f.rows = {}
+	f.rows, f.noReset = {}, noReset
 	local y = rowsInto(f, f, list, width, W.CARD_HEADER + 1)
 	return f, y
 end
@@ -329,3 +330,65 @@ end
 
 -- The popover's rows by setting key (tests).
 function QS.Rows() return pop and pop.rows or {} end
+
+-- A popover of a module's own, as the guide window's: opts = { name (its
+-- frame's global name), title, rows (as QS.ROWS, or a function giving them,
+-- read when it is first shown), all = fn (its foot's All settings…), noReset
+-- (its rows show no reset to default) }. The group finder's panel cog is one
+-- (Polestar_GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
+-- Toggle(anchor), Rows }
+function QS.New(opts)
+	local f
+	local P = {}
+	local function build()
+		local rows = type(opts.rows) == "function" and opts.rows() or opts.rows
+		local y
+		f, y = popover(opts.name, opts.title, rows, WIDTH, opts.noReset)
+		local all = W.Button(f, L["All settings\226\128\166"], function()
+			P.Hide()
+			if opts.all then opts.all() end
+		end, { width = WIDTH - 32 })
+		all:SetPoint("TOP", f, "TOPLEFT", WIDTH / 2, -(y + 8))
+		f.All = all
+		f:SetSize(WIDTH, y + FOOT_H)
+		-- A click anywhere else closes it.
+		local catcher = CreateFrame("Button", nil, ns.UIParent)
+		catcher:SetAllPoints(UIParent)
+		catcher:SetFrameStrata("DIALOG")
+		catcher:SetFrameLevel(1)
+		catcher:RegisterForClicks("AnyUp")
+		catcher:SetScript("OnClick", function() P.Hide() end)
+		catcher:Hide()
+		f.Catcher = catcher
+		f:SetScript("OnHide", function() catcher:Hide() end)
+		f:Hide()
+		if opts.name then ns.CloseOnEscape(opts.name) end
+		if ns.Gamepad and ns.Gamepad.Register then
+			ns.Gamepad.Register(f, { back = function() P.Hide() end })
+		end
+	end
+	-- Open by `anchor`, its right edges lined up under it.
+	function P.Show(anchor)
+		if not f then build() end
+		W.HideMenu()
+		f:ClearAllPoints()
+		if anchor then
+			f:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -4)
+		else
+			f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+		end
+		f.Catcher:Show()
+		f:Show()
+		f:Raise()
+		Anim.To(f, "alpha", 0, 1, Anim.FAST, "out")
+		return f
+	end
+	function P.Hide() if f then f:Hide() end end
+	function P.Shown() return f ~= nil and f:IsShown() end
+	function P.Toggle(anchor)
+		if P.Shown() then return P.Hide() end
+		return P.Show(anchor)
+	end
+	function P.Rows() return f and f.rows or {} end
+	return P
+end

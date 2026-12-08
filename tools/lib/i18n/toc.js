@@ -150,6 +150,38 @@ const TEXT = {
 		},
 	},
 
+	// The ground trail (#705): its painter and introduction, loaded when the trail is turned on or its introduction opens.
+	Polestar_GroundTrail: {
+		title: { deDE: 'Polestar-Bodenspur', esES: 'Polestar: rastro en el suelo', esMX: 'Polestar: rastro en el suelo', frFR: 'Polestar : traînée au sol', koKR: 'Polestar 지면 길잡이', ptBR: 'Polestar: rastro no chão', ruRU: 'Polestar: след на земле', zhCN: 'Polestar 地面轨迹', zhTW: 'Polestar 地面軌跡' },
+		notes: {
+			deDE: 'Teil von Polestar: die Bodenspur, Funken vor dir entlang deiner Route. Wird geladen, wenn du sie einschaltest.',
+			esES: 'Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.',
+			esMX: 'Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.',
+			frFR: 'Fait partie de Polestar : la traînée au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l\'activez.',
+			koKR: 'Polestar의 일부: 지면 길잡이, 경로를 따라 앞쪽 바닥에 반짝임을 그립니다. 켤 때 불러옵니다.',
+			ptBR: 'Parte do Polestar: o rastro no chão, brilhos à sua frente ao longo da rota. Carregado ao ativá-lo.',
+			ruRU: 'Часть Polestar: след на земле, искры впереди вдоль вашего маршрута. Загружается, когда вы его включаете.',
+			zhCN: 'Polestar 的组成部分：地面轨迹，沿你的路线在前方地面上闪烁。开启时加载。',
+			zhTW: 'Polestar 的一部分：地面軌跡，沿你的路線在前方地面上閃爍。開啟時載入。',
+		},
+	},
+
+	// The group finder: players on the same quests, loaded while it is on.
+	Polestar_GroupFinder: {
+		title: { deDE: 'Polestar-Gruppensuche', esES: 'Polestar: buscador de grupo', esMX: 'Polestar: buscador de grupo', frFR: 'Polestar : recherche de groupe', koKR: 'Polestar 파티 찾기', ptBR: 'Polestar: localizador de grupo', ruRU: 'Polestar: поиск группы', zhCN: 'Polestar 队伍查找', zhTW: 'Polestar 隊伍搜尋' },
+		notes: {
+			deDE: 'Teil von Polestar: findet Spieler, die es nutzen und an deinen Quests sind, um mit ihnen eine Gruppe zu bilden. Wird geladen, solange es eingeschaltet ist.',
+			esES: 'Parte de Polestar: encuentra a los jugadores que lo usan y hacen tus misiones, para agruparte con ellos. Se carga mientras está activado.',
+			esMX: 'Parte de Polestar: encuentra a los jugadores que lo usan y hacen tus misiones, para agruparte con ellos. Se carga mientras está activado.',
+			frFR: 'Fait partie de Polestar : trouve les joueurs qui l\'utilisent et font vos quêtes, pour grouper avec eux. Chargé tant qu\'il est activé.',
+			koKR: 'Polestar의 일부: 같은 퀘스트를 하는 Polestar 사용자를 찾아 함께 파티를 맺습니다. 켜져 있는 동안 불러옵니다.',
+			ptBR: 'Parte do Polestar: encontra os jogadores que o usam e fazem suas missões, para formar grupo com eles. Carregado enquanto estiver ativado.',
+			ruRU: 'Часть Polestar: находит игроков с Polestar на ваших заданиях, чтобы собраться с ними в группу. Загружается, пока включён.',
+			zhCN: 'Polestar 的组成部分：寻找正在做你的任务、同样使用它的玩家，与他们组队。开启时加载。',
+			zhTW: 'Polestar 的一部分：尋找正在做你的任務、同樣使用它的玩家，與他們組隊。開啟時載入。',
+		},
+	},
+
 	// Polestar's ten skins and the Atlas layout (one folder since 0.4.3, #3507): loaded with the first one used or listed.
 	Polestar_Skins: {
 		title: { deDE: 'Polestar-Skins', esES: 'Polestar: aspectos', esMX: 'Polestar: aspectos', frFR: 'Polestar : skins', koKR: 'Polestar 스킨', ptBR: 'Polestar: aparências', ruRU: 'Polestar: облики', zhCN: 'Polestar 皮肤', zhTW: 'Polestar 外觀主題' },

@@ -325,7 +325,7 @@ emit({ count = E.GetStepCount(), live = E.GetStepIndex(), title = E.GetStepView(
 }
 
 #[test]
-fn far_quests_put_the_zone_hint_first_and_near_ones_never_do() {
+fn a_far_quest_leads_with_no_zone_hint_before_it() {
 	let out = run_with(
 		r#"
 w.moveTo(9001, 95, 95)
@@ -333,12 +333,14 @@ stub.advance(1)
 take(7003)
 assert(F.Start())
 stub.advance(2)
-emit({ titles = titles() })
+emit({ titles = titles(), live = live() })
 "#,
 		&Opts { setup: "w.complete({ 7001, 7002, 7004, 7005, 7106, 7110 })", ..Default::default() },
 	);
-	// Lurkers in the Marsh is about 2,260 yards off (over five minutes): the hint comes first.
-	assert_eq!(strs(&out[0]["titles"]), ["Quests for your level", "Lurkers in the Marsh"]);
+	// Lurkers in the Marsh is about 2,260 yards off (over five minutes): still the player's own quest first, the
+	// arrow's journey taking them there; the hint walk is only for a log with nothing to lead to.
+	assert_eq!(strs(&out[0]["titles"]), ["Lurkers in the Marsh"]);
+	assert_eq!(text(&out[0]["live"]), "Lurkers in the Marsh");
 }
 
 #[test]
@@ -436,9 +438,8 @@ emit({ first = first, titles = titles(), live = live() })
 }
 
 #[test]
-fn the_guide_window_says_free_mode_once_puts_why_on_the_step_and_keeps_the_way_back_and_the_order_in_its_menu() {
-	// The whole addon: the empty window's link; on start one line saying Free mode is on (no links), gone once
-	// closed until the next start; why the first quest is first as one line under the step's header; the menu's
+fn the_guide_window_puts_why_on_the_step_and_keeps_the_way_back_and_the_order_in_its_menu() {
+	// The whole addon: the empty window's link; why the first quest is first as one line under the step's header; the menu's
 	// Turn on / Turn off (the guide it goes back to in its tooltip) and the three orders; a quest line's
 	// right-click rows (pin, leave out; no Skip, which skips the quest in every guide).
 	let out = run_with(
@@ -457,9 +458,6 @@ local rowsOff = F.RowItems(7001)
 assert(F.Start())
 stub.advance(1)
 GF.Refill()
-local kind, n = GF.BannerNotice()
-local text = GF.parts.banner.Text:GetText()
-local links = GF.parts.banner.Jump:IsShown() or GF.parts.banner.Later:IsShown()
 local view = E.GetStepView(E.GetStepIndex())
 local why = { chosen = view.chosen, shown = GF.parts.person.Why:IsShown() and GF.parts.person.Why:GetText() or false }
 local menuOn, checked, rowsOn, tipOff = {}, {}, {}, nil
@@ -469,38 +467,23 @@ for _, it in ipairs(F.MenuItems()) do
 	if it.text == "Turn off Free mode" then tipOff = it.tip end
 end
 for _, it in ipairs(F.RowItems(7001) or {}) do rowsOn[#rowsOn + 1] = it.text end
--- Closed: gone while Free mode stays on (a later plan, Start pressed again); back with the next start.
-GF.DismissBanner()
-take(7002)
-assert(F.Start())
-stub.advance(1)
-GF.Refill()
-local closed = GF.BannerNotice() or false
 F.Stop()
 stub.advance(1)
 local after = E.GetGuide().id
-assert(F.Start())
-stub.advance(1)
-emit({ menuOff = menuOff, rowsOff = rowsOff, banner = kind, n = n, text = text, links = links, why = why, menuOn = menuOn, checked = checked,
-	tipOff = tipOff, rowsOn = rowsOn, closed = closed, after = after, again = GF.BannerNotice() or false })
+emit({ menuOff = menuOff, rowsOff = rowsOff, why = why, menuOn = menuOn, checked = checked, tipOff = tipOff, rowsOn = rowsOn, after = after })
 "#,
 		&Opts { files: None, ..Default::default() },
 	);
 	let o = &out[0];
 	assert_eq!(strs(&o["menuOff"]), ["Turn on Free mode"], "the action it takes");
 	assert!(o["rowsOff"].is_null());
-	assert_eq!(text(&o["banner"]), "free");
-	assert_eq!(text(&o["text"]), "You're in Free mode: your own quests, planned for you.");
-	assert_eq!(o["links"], false, "no Return or order links on it");
 	assert_eq!(text(&o["why"]["chosen"]), "Why first: nearest \u{b7} most XP for the trip");
 	assert_eq!(o["why"]["shown"], o["why"]["chosen"], "one dim line under the step's header");
 	assert_eq!(strs(&o["menuOn"]), ["Free mode page", "Turn off Free mode", "Order: balanced", "Order: nearest first", "Order: most XP a minute first"]);
 	assert_eq!(text(&o["tipOff"]), "Takes you back to Route", "the guide it goes back to, in its tooltip");
 	assert_eq!(strs(&o["checked"]), ["Order: balanced"]);
 	assert_eq!(strs(&o["rowsOn"]), ["Pin to the top", "Leave out of Free mode"]);
-	assert_ne!(o["closed"], "free", "closed: gone while Free mode stays on");
 	assert_eq!(text(&o["after"]), "test/route");
-	assert_eq!(text(&o["again"]), "free", "the next start says it once more");
 }
 
 // The empty guide window in Free mode (nothing in the log to lead to): Turn off Free mode, which goes back to the guide
@@ -660,7 +643,8 @@ end
 open.onClick()
 stub.advance(1)
 local choices = {}
-for _, ch in ipairs(c.choices) do choices[#choices + 1] = ch.value end
+-- The order's choices follow the level (its third is Best rewards first at the cap): a function.
+for _, ch in ipairs(type(c.choices) == "function" and c.choices() or c.choices) do choices[#choices + 1] = ch.value end
 emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, details = rows["free.details"] ~= nil, button = open.button,
 	section = Polestar.UI.Picker.Section(), shown = PolestarPicker:IsShown(), freePage = F.Page and F.Page.Current() or false, on = F.IsOn(),
 	choices = choices, default = Polestar.GetDefault("free.pick") })
@@ -682,7 +666,7 @@ emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, detail
 
 // Balanced (Polestar_FreeMode/Order.lua), from 45,50: the Field Rats 20 yd west, the Ridge Gnolls 200 yd east.
 // Gnoll Trouble alone loses to the nearer Rat Problem; with Gnoll Ears and Gnoll Bounty on the same gnolls, the
-// gnolls are one stop for three quests and come first. Nearest takes the rats either way.
+// gnolls are one stop for three quests (one step) and come first. Nearest takes the rats either way.
 #[test]
 fn balanced_takes_a_stop_several_quests_share_before_a_nearer_lone_one() {
 	let script = |quests: &str, rule: &str| {
@@ -693,7 +677,7 @@ Polestar.Set("free.pick", "{rule}")
 take({quests})
 assert(F.Start())
 stub.advance(1)
-emit({{ first = titles()[1], why = F.Why() }})
+emit({{ first = F.Route()[1].title, why = F.Why() }})
 "#
 		))
 	};

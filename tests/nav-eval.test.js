@@ -20,8 +20,9 @@ const noLua = lua ? false : 'no luajit or lua5.1';
 
 // Map 0 with two clusters side by side (x 0..T, y 0..2T), every cell open
 // ground joined to its neighbours; only the maps (Nav/): the router comes
-// from the repository's addon/Polestar_Nav.
-function twoClusterFolder() {
+// from the repository's addon/Polestar_Nav. pocket(gx, gy): cells joined only
+// to each other (ground no way leads into).
+function twoClusterFolder(pocket = () => false) {
 	const C = 16;
 	const cg = new CellGrid({ C, NX: 1, NY: 2, CX0: 0, CY0: 0 });
 	for (const k of [0, 1]) cg.cluster(k).val.fill(1);
@@ -30,7 +31,7 @@ function twoClusterFolder() {
 			for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
 				const x = gx + dx;
 				const y = gy + dy;
-				if (x < cg.GW && y >= 0 && y < cg.GH) cg.join(gx * cg.GH + gy, x * cg.GH + y);
+				if (x < cg.GW && y >= 0 && y < cg.GH && pocket(gx, gy) === pocket(x, y)) cg.join(gx * cg.GH + gy, x * cg.GH + y);
 			}
 		}
 	}
@@ -77,6 +78,55 @@ test('eval harness: a many query returns one cost per target (false off the map)
 	assert.equal(m.costs[2], false);
 	// On format 1 maps (no ground classes) a step's cost is its yards: FindMany's yards[i] equals costs[i].
 	assert.deepEqual(m.yards, m.costs);
+});
+
+test('eval harness: an audit flags a place on ground no way leads into, which a batch still prices through the goal rescue; nav eval --reach counts its floor as not reached', { skip: noLua }, () => {
+	const { runQueries } = require('../tools/lib/nav/eval/run');
+	const { floorClass } = require('../tools/lib/nav/eval/reach');
+	// cells 5..7 x 5..7 of the first cluster (33 yd cells): a pocket about 216, 216
+	const navDir = twoClusterFolder((gx, gy) => gx >= 5 && gx <= 7 && gy >= 5 && gy <= 7);
+	const { results } = runQueries({ navDir, lua, queries: [
+		{ type: 'audit', id: 'a', map: 0, pts: [[216, 216, 0], [450, 100, 0], [5000, 5000, 0]] },
+		{ type: 'many', id: 'm', map: 0, from: [216, 216, 0], targets: [[450, 100, 0]], reverse: true, sync: true },
+	] });
+	const [a, m] = results;
+	const [pocket, open, off] = a.pts;
+	assert.ok(pocket.inMoved || pocket.inDry, `the pocket's floor reaches no entrance walking in: ${JSON.stringify(pocket)}`);
+	assert.equal(open.inMoved || open.inDry || open.outMoved || open.outDry, false, `open ground: ${JSON.stringify(open)}`);
+	assert.equal(off.why, 'outside');
+	assert.equal(typeof m.costs[0], 'number', 'the batch answers through the rescue');
+	assert.equal(floorClass(pocket), 'none');
+	assert.equal(floorClass(open), 'clean');
+});
+
+test('nav eval --reach: guide goals within 3 yd and 3 yd of height are one place, its guide steps counted per side; another floor is another place', () => {
+	const { collectPlaces } = require('../tools/lib/nav/eval/reach');
+	const geo = { toWorld: (map, x, y) => ({ c: 0, wx: x, wy: y }), toMap: () => null, containing: () => [], zoneName: () => null };
+	const goal = (x, z, t = 'turnin') => ({ t, map: 1, x, y: 0, z, npc: 1, npcName: 'N' });
+	const guides = [
+		{ id: 'g1', faction: 'Horde', steps: [{ goals: [goal(0, 10, 'accept')] }, { goals: [goal(1, 11)] }] },
+		{ id: 'g2', steps: [{ goals: [goal(2, 10)] }, { goals: [goal(0, 30)] }] },
+	];
+	const places = collectPlaces({ guides, geo, spawnz: { npc: {}, object: {} } });
+	assert.equal(places.length, 2);
+	const ground = places.find((p) => p.z === 10);
+	assert.deepEqual(ground.steps, { Alliance: 1, Horde: 3 });
+	assert.deepEqual(ground.factions, ['Alliance', 'Horde']);
+	assert.deepEqual(places.find((p) => p.z === 30).steps, { Alliance: 1, Horde: 1 });
+});
+
+test('nav eval --reach: an area goal carries the radius of its spawn place nearest its point as its spread; an explore goal 25 yd; an NPC none', () => {
+	const { collectPlaces } = require('../tools/lib/nav/eval/reach');
+	const geo = { toWorld: (map, x, y) => ({ c: 0, wx: x * 100, wy: y * 100 }), toMap: () => null, containing: () => [], zoneName: () => null };
+	const guides = [{ id: 'g', steps: [{ goals: [
+		{ t: 'kill', map: 1, x: 10, y: 10, spotsPacked: '10.1,10,,40,5;30,30,,90,2' },
+		{ t: 'explore', map: 1, x: 50, y: 50 },
+		{ t: 'turnin', map: 1, x: 70, y: 70, z: 1, npc: 1, npcName: 'N' },
+	] }] }];
+	const spread = (x) => collectPlaces({ guides, geo, spawnz: { npc: {}, object: {} } }).find((p) => p.x === x * 100).spread;
+	assert.equal(spread(10), 40);
+	assert.equal(spread(50), 25);
+	assert.equal(spread(70), 0);
 });
 
 test('eval harness: an error reported during a query makes that query not ok and never reaches the next one', { skip: noLua }, () => {
@@ -472,6 +522,16 @@ test('compare: a hub route with an end inside a hostile hub is held to its yards
 	assert.match(inside.detail, /^hubYardsAway\.Horde 0 \(want == 0\) \(an end inside Southshore; 48\.2 yd in all\)$/);
 	assert.equal(evaluateExpectations(route(5, ['Southshore']))[0].pass, false, 'another hostile hub on the way fails');
 	assert.equal(evaluateExpectations(route(0, []))[0].pass, false, 'both ends outside: every hostile yard fails');
+});
+
+test('nav eval --reach --baseline: a place walked to before (reachable, a detour, ending short beside, an area goal near) and unreachable now is lost', () => {
+	const { compareReach } = require('../tools/lib/nav/eval/reach');
+	const run = (verdicts) => ({ places: verdicts.map((verdict, i) => ({ id: String(i), verdict })) });
+	const r = compareReach(run(['reachable', 'beside', 'near', 'unreachable', 'reachable']), run(['unreachable', 'unreachable', 'unreachable', 'reachable', 'detour']));
+	assert.deepEqual(r.lost, ['0', '1', '2']);
+	assert.deepEqual(r.gained, ['3']);
+	assert.deepEqual(r.longer, ['4']);
+	assert.equal(r.pass, false);
 });
 
 test('compare: A1 fails when a route that was ok becomes unreachable; the same maps pass; checks without data are n/a', () => {
