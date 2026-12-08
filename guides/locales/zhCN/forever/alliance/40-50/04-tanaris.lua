@@ -83,8 +83,7 @@ return {
 	-- {area:979} Sandsorrow Watch
 	["The pool by {area:979}"] = "{area:979}旁的水池",
 	-- {area:979} Sandsorrow Watch · {area:976} Gadgetzan
-	-- was: ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "向西北骑到{area:979}的沙怒巨魔营地。在水池边缘使用{item:8584}汲水；巨魔站得很近，先拉最近的。\n小心：汲水会让圣甲虫（44-47级）从沙子里钻出来攻击你：汲完水后离开巨魔，逐个对付圣甲虫。"
-	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "",
+	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "水池位于{area:976}西北方{area:979}的沙怒巨魔营地。巨魔站得很近，先拉最近的一只。\n小心，汲水会引出沙中的圣甲虫（44-47级）攻击你。汲完水就离开巨魔，逐只对付圣甲虫。",
 	-- {item:8585} Tapped Dowsing Widget
 	["Gives the {item:8585}"] = "获得{item:8585}",
 	-- {area:979} Sandsorrow Watch
@@ -120,7 +119,7 @@ return {
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "{area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
-	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "",
+	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "挖掘营地在南面的{area:1938}。戴上{npc:7771}的探测头盔就能看见{quest:3161}的土堆。营地周围和西南通往食人魔的沙地上有很多这样的土堆。",
 	-- {npc:7771} Marvon Rivetseeker · {quest:3380} The Sunken Temple
 	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "向{npc:7771}交{quest:3380}，任务是从羽月要塞的安吉拉斯·月风那里接的",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan

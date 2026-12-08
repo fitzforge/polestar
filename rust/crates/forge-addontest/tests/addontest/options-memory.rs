@@ -32,11 +32,15 @@ const LOGIN_BASE: f64 = 11003.0;
 /// absolute path, and each file's chunk name and the loader's file lists keep that path, about 0.7 KiB a
 /// character, so the runner's longer checkout reads 17 to 25 KiB more than a local run of the same tree. A table
 /// whose keys pass a power of two doubles its hash part, so the login can jump by tens of KiB at once (Engine.lua's
-/// `Own` at 512 keys, the class cards' 1,034 class quests).
-const LOGIN: f64 = 16728.0;
-const LOADED: f64 = 2815.0;
+/// `Own` at 512 keys, the class cards' 1,034 class quests). Between freezes, the login budget +64 KiB (16,728 to 16,792;
+/// Fitz's OK, 7 Dec 2026): next 9813554ac7 read 16,728 on the runner, the last PRs merged having used up its room.
+/// The settings' addon loaded +32 KiB (2,815 to 2,847), Fitz's OK, 7 Dec: #5104 Group Finder settings page beside the
+/// ground trail (the runner read 2,838). Its peak 6,059 to 6,185, Fitz's OK, 8 Dec, the last raise for three PRs: #5104
+/// (+96), #5499's While you're here switch and #5552's Sounds section (+11); the runner read 6,157 with #5104 and #5499.
+const LOGIN: f64 = 16792.0;
+const LOADED: f64 = 2847.0;
 const OPENED: f64 = 4646.0;
-const PEAK: f64 = 6059.0;
+const PEAK: f64 = 6185.0;
 
 fn n(v: &Value) -> f64 {
 	v.as_f64().unwrap_or_else(|| panic!("not a number: {v}"))
@@ -162,6 +166,41 @@ emit({ core = base, loaded = loaded, opened = opened, peak = peak, shown = Poles
 	// A real cost moved out of the login (the window's code is not a few lines).
 	assert!(n(&out["loaded"]) > 200.0, "the window's addon holds the window: {}", out["loaded"]);
 	assert!(over.is_empty(), "over budget: {}", over.join(", "));
+}
+
+// A search keeps, for each query word it met (up to 64, across keystrokes and searches), how the word matches each
+// word of the settings: one byte a settings word, not a table entry. Before (next 12fdad37df) that was about 130
+// KiB a query word, synonyms included: "bigger pins", then "arrow", "bigger pins" again and "how do I hide the
+// arrow" kept 7,551, 8,226, 8,226 and 9,448 KiB over the open window (each query adding its words' matches); now
+// 3,551, 3,600, 3,600 and 3,881, the word index the first search builds most of it. The results stay the same.
+#[test]
+fn a_second_search_keeps_little_more_than_the_first() {
+	let out = run(r#"
+Polestar.Fire("SHOW_OPTIONS")
+stub.advance(0.5)
+local O = Polestar.UI.Options
+local function hits(q)
+	local out = {}
+	for _, g in ipairs((O.Search(q))) do
+		for _, c in ipairs(g.controls or {}) do out[#out + 1] = tostring(c.key or c.label) end
+	end
+	return table.concat(out, ",")
+end
+local base = full()
+local first = hits("bigger pins")
+local k1 = full() - base
+local arrow = hits("arrow")
+local k2 = full() - base
+local again = hits("bigger pins")
+local k3 = full() - base
+hits("how do I hide the arrow")
+local k4 = full() - base
+emit({ k1 = k1, k2 = k2, k3 = k3, k4 = k4, same = first == again and first ~= "" and arrow ~= "" })"#);
+	eprintln!("a search's memory over the open window: {out}");
+	assert_eq!(out["same"], true, "the same query finds the same settings: {out}");
+	assert!(n(&out["k2"]) - n(&out["k1"]) <= 128.0, "a second query (one word, three synonyms) keeps at most 128 KiB more: {out}");
+	assert!(n(&out["k3"]) - n(&out["k2"]) <= 16.0, "the first query again keeps nothing more: {out}");
+	assert!(n(&out["k4"]) - n(&out["k3"]) <= 512.0, "a question of six words keeps at most 512 KiB more: {out}");
 }
 
 // The core at login holds none of the settings window (its pages, previews, widgets, every module's rows, the

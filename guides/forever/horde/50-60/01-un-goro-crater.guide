@@ -205,7 +205,7 @@ step Torwa Pathfinder
   accept 4291
 
 step Lar'korwi Mates
-  tip The Lar'korwi Mates prowl the jungle north-west of Torwa.
+  tip The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands.
   collect 11509 quest 4291
 
 step A Wrecked Raft
@@ -502,8 +502,9 @@ step Sha'ni Proudtusk
 step Krom'Grul
   when onquest 3822
   when level>=53
-  tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock; if he isn't home, clear the ogres around the entrances until he comes back.
-  collect 11058 quest 3822            -- Below ground
+  tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back.
+  goto 82.7,38.9 map 1428 era "Dreadmaul Rock cave"
+  collect 11058 quest 3822 @79.7,47.4 map 1428 era -- Below ground
 
 step Cyrus Therepentous
   when turnedin 3481

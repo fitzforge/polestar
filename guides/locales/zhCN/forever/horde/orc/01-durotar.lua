@@ -101,7 +101,7 @@ return {
 
 	-- Step 19: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
-	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "",
+	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "只有使用 {item:6635}，才能看见 {area:639} 上的 {npc:5891}。",
 	-- {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
 	["{npc:5891}, on {area:639}"] = "{npc:5891}，在{area:639}",
 	-- {npc:5887} Canaga Earthcaller · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem

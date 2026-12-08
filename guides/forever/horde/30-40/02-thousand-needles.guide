@@ -19,7 +19,7 @@ next forever/horde/30-40/03-stranglethorn-vale
 # Claim Rackmore's Treasure (6161) is taken at Rackmore's Log by Azore's tower on the one walk north along the coast.
 # Catch-up (#2635): a character who skipped forever/horde/07-ashenvale arrives without Dorn's Test of Faith
 # (1149), so his Test of Endurance (1150) would be hidden. For that character the guide does it first on the
-# Freewind stop (`when !turnedin 1149`): a jump off the planks beside Dorn, full XP at 30.
+# Freewind stop (`when !turnedin 1149`): a leap off the planks on the cliff he sends you to, full XP at 30.
 
 # The Shimmering Flats at 30-33, then Desolace's 32-36 quests at 32-34. Desolace's 37-40 quests
 # (Melizza and the ghost-o-plasm, Taiga's portals and Hand of Iruxos, Drulzegar's Other Fish to Fry:
@@ -207,9 +207,9 @@ step Dorn Plainstalker
   zone Thousand Needles
   tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
   tip Dorn Plainstalker waits on the mesa just north-east of Freewind Post, across the rope bridges.
-  tip For the Test of Faith, walk off the end of the planks beside him: you land safely.
+  tip Taking his Test of Faith puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death.
   accept 1149                         -- Dorn Plainstalker
-  complete 1149
+  complete 1149 @26.43,32.93 map 1441 era -- the end of the planks
   turnin 1149                         -- Dorn Plainstalker
 
 step Dorn Plainstalker

@@ -169,6 +169,17 @@ local function newEntry(q)
 			}
 		end
 	end
+	-- The creatures an objective's target rises from (F.RAISED_BY): its `from`.
+	local raised = r and r[F.RAISED_BY]
+	if type(raised) == "table" then
+		for i = 1, #raised - 1, 2 do
+			local o = e.objs[raised[i]]
+			if o then
+				o.from = o.from or {}
+				o.from[#o.from + 1] = raised[i + 1]
+			end
+		end
+	end
 	return e
 end
 
@@ -425,6 +436,10 @@ local function rebuildIndex()
 		end
 		for i = 1, #e.objs do
 			local o = e.objs[i]
+			-- A mob whose death raises the objective's target is the one to
+			-- look for: its tooltip and nameplate name the objective (#4745:
+			-- Defenders of Darrowshire's spirits rise from ghouls and flayers).
+			for k = 1, o.from and #o.from or 0 do push(index.npc, o.from[k], o) end
 			if o.kind == KIND_KILL then
 				push(index.npc, o.id, o)
 			elseif o.kind == KIND_TALK then

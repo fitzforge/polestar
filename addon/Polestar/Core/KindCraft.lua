@@ -150,10 +150,6 @@ local function ranksOf(list)
 	return r
 end
 
-local function craftName(goal)
-	return goal.item and itemName(goal.item, goal.itemName) or goal.spellName or ""
-end
-
 -- The colour a recipe is at skill k: "orange" | "yellow" | "green" | "grey"; green from (yellow + grey) / 2.
 function KC.Colour(goal, k)
 	local y, grey = goal.yellow, goal.grey
@@ -708,7 +704,8 @@ M.stretch = function(view, kind)
 	if type(rec) == "table" and type(rec.n) == "number" then made = rec.n end
 	local gv = view.goals and view.goals[st.g]
 	local covers = coverTypes(view, {}, { st.g }, true)
-	return { item = goal.item, recipe = goal.spell, name = craftName(goal), quality = goal.item and quality(goal.item), colour = colour,
+	local name = goal.item and itemName(goal.item, goal.itemName) or (gv and gv.subject) or goal.spellName or ""
+	return { item = goal.item, recipe = goal.spell, name = name, quality = goal.item and quality(goal.item), colour = colour,
 		yellow = goal.yellow, green = green, grey = goal.grey, made = made, left = left, moveOn = goal.untilSkill, rank = rank,
 		learned = learned, spell = KC.SkillName(own.b.line), step = st.s, goalIndex = st.g, done = gv and gv.status == "done" or false,
 		covers = covers }
@@ -890,6 +887,8 @@ end
 -- A specialisation choice (a step whose `spec` goals each pick one: docs/GUIDE_FORMAT.md, "Specialisations"): the
 -- step's title, one option per `spec` goal for the character, in the step's order ({ goalIndex, spell, name, note:
 -- what it gives, npc, npcName, map: its giver and where, state: the Engine's "picked" | "known" | "other" | nil }),
+-- or per `way` goal, the guide's choice of ways ("Ways": { goalIndex, kind = "way", item: its icon, name: its label,
+-- note, state: "picked" | "other" | nil }),
 -- the step's `either` task, the way of not choosing yet ({ goalIndex, text, on: the player ticked it }), and the
 -- step's `note` goal, said once under the options (how lasting the pick is). nil for any other step. A name that
 -- ends in its profession's ("Dragonscale Leatherworking" under the Leatherworking line) is said without it
@@ -914,6 +913,10 @@ M.choice = function(view, kind)
 			if goal.t == "spec" then
 				options[#options + 1] = { goalIndex = gi, spell = goal.spell, name = short(gv.subject or goal.spellName), note = goal.note, npc = gv.npc,
 					npcName = gv.npcName, map = gv.map, state = gv.specState }
+				covers[#covers + 1] = gi
+			elseif goal.t == "way" then
+				-- One way of the guide's choice (format 13): its label, its icon item, its line; no giver.
+				options[#options + 1] = { goalIndex = gi, kind = "way", item = goal.item, name = goal.text, note = goal.note, state = gv.wayState }
 				covers[#covers + 1] = gi
 			elseif goal.t == "task" and goal.either then
 				skip = { goalIndex = gi, text = goal.text, on = gv.ticked and true or false }
