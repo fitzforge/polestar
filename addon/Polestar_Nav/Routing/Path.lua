@@ -10,9 +10,9 @@ local ns = select(2, ...)
 -- Walking searches over PathGrid.lua's decoded maps: HPA* between ADT-tile clusters, an 8 yd grid inside them, and
 -- FindMany's abstract Dijkstra. PathJobs.lua slices them over frames. On a map with ground classes (format 2) a grid
 -- step costs its length times Costs.Mult(the class of the node it enters, the player's profile, the route style),
--- times the swim factor in water, a graph edge its profile's cost (costNone without a profile; Balanced's baked cost
--- in every style), and the A* heuristics scale by the smallest multiplier they may meet (Costs.MIN or the style's,
--- whichever is smaller); a map without them (format 1) routes as before classes, one edge cost for every profile and
+-- times the swim factor in water, a graph edge its profile's cost (costNone without a profile; Balanced's baked cost,
+-- in Fastest without its road discount: Grid.edgeCost), and the A* heuristics scale by the smallest multiplier they may
+-- meet (Costs.GraphMin); a map without them (format 1) routes as before classes, one edge cost for every profile and
 -- style. Format 2 edges carry no walking-on-water cost: with waterWalking the graph reads the profile's (water at
 -- swim) while the grid inside the end clusters runs on water.
 -- Zone danger (the zone danger design, 2026-10-17): on a map with the zone field a caller's opts.danger ({ [uiMapID] =
@@ -79,11 +79,12 @@ end
 -- start/goal zone pair as well as with a level-up: tags split per pair, bounded by the 32-table cap below.
 local mults, multCount = {}, 0
 -- A search's step multipliers on map state st for profile, style and danger: nil on a map without classes (every
--- step costs its length), and the heuristics' factor for a search that also crosses graph edges (Balanced's baked
--- costs): the smaller of Costs.MIN and the style's own, else 1 (a format 1 map searches exactly as before). mult.min
--- is the style's own smallest multiplier, for searches on the grid alone. On a map with the zone field, mult.danger
--- is danger's entries above 1 (dangerOf; nil for none), and mult.tag carries their signature: a step into a node
--- also costs danger[its chunk's zone], a graph edge its baked cost times the larger of its two ends' (run, runMany).
+-- step costs its length), and the heuristics' factor for a search that also crosses graph edges (Costs.GraphMin),
+-- else 1 (a format 1 map searches exactly as before). mult.yardEdges: the style prices graph edges by Grid.edgeCost.
+-- mult.min is the style's own smallest multiplier, for searches on the grid alone. On a map with the zone field,
+-- mult.danger is danger's entries above 1 (dangerOf; nil for none), and mult.tag carries their signature: a step
+-- into a node also costs danger[its chunk's zone], a graph edge its baked cost times the larger of its two ends' (run,
+-- runMany).
 -- Multipliers are at least 1, so the heuristics stay admissible.
 local function weights(st, profile, style, danger)
 	if not st.classed then
@@ -102,13 +103,32 @@ local function weights(st, profile, style, danger)
 		if multCount >= 32 then
 			mults, multCount = {}, 0
 		end
-		mult = { tag = tag, min = Costs.Min(style), danger = kept }
+		mult = { tag = tag, min = Costs.Min(style), danger = kept, yardEdges = Costs.STYLES[style].yardEdges,
+			graphMin = Costs.GraphMin(style) }
 		for c = 0, 47 do -- every byte a run-length literal can hold
 			mult[c] = Costs.Mult(c, Costs.Profile(profile), style)
 		end
 		mults[tag], multCount = mult, multCount + 1
 	end
-	return mult, math.min(Costs.MIN, mult.min)
+	return mult, mult.graphMin
+end
+
+-- A graph edge's cost (the record at pos of graph string s) for a search with step multipliers mult: its value ci
+-- (edgeFields: its profile's baked cost, Balanced's numbers). In a style with yardEdges (Fastest, #4954) without
+-- Balanced's road discount and gentle-slope surcharge, which Fastest prices at 1: an edge whose no-profile cost (value
+-- 3) is at most GENTLE times its walked yards (value 4: roads at 0.8, open ground at 1, gentle slopes at 1.3, mixed)
+-- costs its yards times its profile's factor over that cost (a hostile hub's 20); a dearer edge (water, steep or
+-- indoor ground) keeps its cost. Never below its yards, so Costs.GraphMin holds.
+-- (a field of Grid, not a local: run is at Lua 5.1's 60 upvalues)
+function Grid.edgeCost(st, s, pos, ci, mult)
+	local c = edgeValue(st, s, pos, ci)
+	if mult and mult.yardEdges then
+		local none, yards = edgeValue(st, s, pos, 3), edgeValue(st, s, pos, 4)
+		if none > 0 and yards > 0 and none <= Costs.MULT[Costs.CLASS.GENTLE] * yards then
+			c = c * yards / none
+		end
+	end
+	return c
 end
 
 -- The fifth argument of Find, FindCost and FindMany (the fourth of FindSync and FindManySync): a boolean is the
@@ -402,6 +422,7 @@ function Safe.weights(st, profile, style, danger, job, from, to)
 	if not job.check then return base, hmin end
 	local policy = tostring(job.report or profile)
 	return { min = base and base.min or 1, kinds = kindMults(base), danger = base and base.danger,
+		yardEdges = base and base.yardEdges, graphMin = base and base.graphMin,
 		tag = (base and base.tag or tostring(profile)) .. ":strict:" .. policy .. ":" .. tostring(job.policy)
 			.. (job.filtered and ":checked" or ":candidate"),
 		check = job.filtered and job.check, policy = job.policy, from = from, to = to }, hmin
@@ -1996,7 +2017,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 							local v = edgeTarget(st, s, pos, ku)
 							if aclosed[v] ~= gen and not (job.denied and job.denied[u] and job.denied[u][v]) then
 								nodesOf(st, floor(v / 4096))
-								local c = edgeValue(st, s, pos, ci)
+								local c = Grid.edgeCost(st, s, pos, ci, mult)
 								relax(v, gu + (edged and c * edged(u, v) or c), yu + edgeValue(st, s, pos, yi), u)
 							end
 							pos = pos + width
@@ -2166,7 +2187,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 					local s, pos, n, width = edges(st, a)
 					for _ = 1, n do
 						if edgeTarget(st, s, pos, ka) == b then
-							local old = edgeValue(st, s, pos, ci)
+							local old = Grid.edgeCost(st, s, pos, ci, mult)
 							cost = cost + Grid.costAt(R, eb) - (edged and old * edged(a, b) or old)
 							break
 						end
@@ -2372,7 +2393,7 @@ local function sketch(map, from, to, waterWalking, profile, job, style, danger)
 					local v = edgeTarget(st, s, pos, k)
 					if aclosed[v] ~= gen then
 						nodesOf(st, floor(v / 4096))
-						local c = edgeValue(st, s, pos, ci)
+						local c = Grid.edgeCost(st, s, pos, ci, mult)
 						relax(v, gu + (edged and c * edged(u, v) or c), u)
 					end
 					pos = pos + width
@@ -2627,7 +2648,7 @@ local function runMany(map, from, targets, waterWalking, reverse, job, profile, 
 						if edged then
 							nodesOf(st, floor(v / 4096))
 						end
-						local c = edgeValue(st, s, pos, ci)
+						local c = Grid.edgeCost(st, s, pos, ci, mult)
 						relax(v, dist[u] + (edged and c * edged(u, v) or c), dyards[u] + edgeValue(st, s, pos, yi))
 					end
 					pos = pos + width
@@ -2652,7 +2673,7 @@ end
 -- and round each abstract edge to yards. Each endpoint can snap
 -- SNAP cells and then move SNAP more off a ledge; each nonzero grid step is at least cs before rounding.
 -- This bound is in running yards for both water modes, before the planner divides by walkSpeed; on a map with classes
--- a yard may cost as little as the smaller of Costs.MIN (graph edges, Balanced's) and style's smallest multiplier.
+-- a yard may cost as little as Costs.GraphMin(style) (graph edges and grid steps alike).
 -- Zone danger only raises costs (multipliers at least 1), so the bound holds with any danger table.
 ---@param map number
 ---@param from SPFPoint
@@ -2669,7 +2690,7 @@ function Path.LowerBound(map, from, to, style)
 	local cs = TILE / D.cells
 	local dx, dy = abs(from.x - to.x), abs(from.y - to.y)
 	local gap = dx > dy and dx + (SQRT2 - 1) * dy or dy + (SQRT2 - 1) * dx
-	local cheapest = Grid.Classed(D) and math.min(Costs.MIN, Costs.Min(style)) or 1
+	local cheapest = Grid.Classed(D) and Costs.GraphMin(style) or 1
 	return max(0, gap - (4 * SNAP + 1) * SQRT2 * cs) * max(0, 1 - 0.5 / cs) * cheapest
 end
 
@@ -3654,7 +3675,7 @@ function Safe.many(job)
 		return job.costs[i] == nil and not (floors and floors[i]) and not job.unjoined and not job.capped
 	end
 	local D = PolestarPathData and PolestarPathData[job.map]
-	local cheapest = D and Grid.Classed(D) and math.min(Costs.MIN, Costs.Min(job.style)) or 1
+	local cheapest = D and Grid.Classed(D) and Costs.GraphMin(job.style) or 1
 	local function beyond(target)
 		if not bound or target.first then return false end
 		local least = Path.LowerBound(job.map, from, target, job.style)

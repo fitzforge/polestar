@@ -775,6 +775,46 @@ fn format_2_the_graph_prices_an_edge_per_profile_and_adds_its_yards() {
 	}
 }
 
+/// #4954: graph edges are baked in Balanced's numbers. Fastest reads an edge whose no-profile cost is at most 1.3 times
+/// its walked yards (a road at Balanced's 0.8, a gentle slope at 1.3) at its yards, times its profile's factor over
+/// that cost (a hostile hub stays 20 times dearer); a dearer edge (water, steep or indoor ground) keeps its cost.
+/// Balanced and Roads read every edge as baked.
+#[test]
+fn format_2_fastest_prices_road_and_gentle_slope_edges_at_their_yards_and_keeps_steep_ones_cost_4954() {
+	let local = 23.0 * CS;
+	let (f, t) = border();
+	let styles = [("fastest", r#""fastest""#), ("balanced", r#""balanced""#), ("roads", r#""roads""#)];
+	let profiles = [("none", "nil"), ("alliance", r#""Alliance""#), ("horde", r#""Horde""#)];
+	let qs = || -> Vec<Q> {
+		styles
+			.iter()
+			.flat_map(|(s, so)| {
+				profiles.iter().flat_map(move |(p, po)| {
+					[q(&format!("{s}-{p}"), "find", &format!("{{ style = {so}, profile = {po} }}")), q(&format!("{s}-{p}-many"), "many", &format!("{{ style = {so}, profile = {po} }}"))]
+				})
+			})
+			.collect()
+	};
+	// A road edge: 20 yd baked at 16 (Alliance, no profile), 320 for the Horde (an Alliance hub on it).
+	let road = route_with(ours(), &border_files([16, 320, 16], 20, None), &qs(), f, t, "");
+	// A gentle slope: 20 yd baked at 26.
+	let gentle = route_with(ours(), &border_files([26, 520, 26], 20, None), &qs(), f, t, "");
+	// An edge over steep ground: 20 yd baked at 50.
+	let steep = route_with(ours(), &border_files([50, 1000, 50], 20, None), &qs(), f, t, "");
+	for kind in ["", "-many"] {
+		for (s, _) in styles {
+			let fast = s == "fastest";
+			close(&road[format!("{s}-none{kind}")], local + if fast { 20.0 } else { 16.0 }, &format!("road {s} none{kind}"));
+			close(&road[format!("{s}-alliance{kind}")], local + if fast { 20.0 } else { 16.0 }, &format!("road {s} alliance{kind}"));
+			close(&road[format!("{s}-horde{kind}")], local + if fast { 400.0 } else { 320.0 }, &format!("road {s} horde{kind}: the hub's factor stays"));
+			close(&gentle[format!("{s}-none{kind}")], local + if fast { 20.0 } else { 26.0 }, &format!("gentle {s} none{kind}"));
+			close(&gentle[format!("{s}-horde{kind}")], local + if fast { 400.0 } else { 520.0 }, &format!("gentle {s} horde{kind}"));
+			close(&steep[format!("{s}-none{kind}")], local + 50.0, &format!("steep {s} none{kind}"));
+			close(&steep[format!("{s}-horde{kind}")], local + 1000.0, &format!("steep {s} horde{kind}"));
+		}
+	}
+}
+
 #[test]
 fn hubs_a_horde_route_into_an_alliance_hub_reports_it_each_once_in_path_order() {
 	let strip = strip_only(layout(4, cls(8), Cls::default()));
