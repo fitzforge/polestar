@@ -129,87 +129,87 @@ return {
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["For 19 Mageweave Bandages."] = "마법 붕대 19개에 필요합니다.",
 
-	-- Step 28: Use Manual: Mageweave Bandage
+	-- Step 30: Use Manual: Mageweave Bandage
 	-- {item:16113} Manual: Mageweave Bandage
 	["Use {item:16113}"] = "{item:16113} 사용하기",
 	-- {item:8544} Mageweave Bandage
 	["It teaches {item:8544}."] = "{item:8544} 제조법을 배웁니다.",
 
-	-- Step 29: Craft 19 Mageweave Bandages until 225
+	-- Step 31: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 19 Mageweave Bandages until 225"] = "225까지 마법 붕대 19개 만들기",
 
-	-- Step 30: Get 86 Mageweave Cloth
+	-- Step 32: Get 86 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
 	["Get 86 {item:4338}"] = "{item:4338} 86개 모으기",
 	["For the crafts to 260."] = "260까지 제작하는 데 필요합니다.",
 
-	-- Step 31: Reach level 35
+	-- Step 33: Reach level 35
 	["Reach level 35"] = "35레벨 달성하기",
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "{quest:6622} 퀘스트는 35레벨이 필요합니다.",
 
-	-- Step 32: Accept Triage
+	-- Step 34: Accept Triage
 	-- {quest:6624} Triage
 	["Accept {quest:6624}"] = "{quest:6624} 수락하기",
 
-	-- Step 33: Complete Triage
+	-- Step 35: Complete Triage
 	-- {quest:6624} Triage
 	["Complete {quest:6624}"] = "{quest:6624} 완료하기",
 	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "내 붕대가 아니라 그가 주는 붕대를 씁니다. 15명을 살리면 성공, 6명이 죽으면 실패입니다.",
 
-	-- Step 34: Hand in Triage
+	-- Step 36: Hand in Triage
 	-- {quest:6624} Triage
 	["Hand in {quest:6624}"] = "{quest:6624} 완료 보고하기",
 	-- {skill:129} First Aid
 	["It teaches Artisan {skill:129}."] = "전문 {skill:129}을(를) 배웁니다.",
 
-	-- Step 35: Accept Triage
+	-- Step 37: Accept Triage
 	-- {quest:6622} Triage
 	["Accept {quest:6622}"] = "{quest:6622} 수락하기",
 
-	-- Step 36: Complete Triage
+	-- Step 38: Complete Triage
 	-- {quest:6622} Triage
 	["Complete {quest:6622}"] = "{quest:6622} 완료하기",
 
-	-- Step 37: Hand in Triage
+	-- Step 39: Hand in Triage
 	-- {quest:6622} Triage
 	["Hand in {quest:6622}"] = "{quest:6622} 완료 보고하기",
 
-	-- Step 38: Use Manual: Mageweave Bandage
+	-- Step 42: Use Manual: Mageweave Bandage
 	["Taught at 210, earlier in the guide."] = "가이드 앞부분, 210에서 배웁니다.",
 
-	-- Step 39: Craft 26 Mageweave Bandages until 240
+	-- Step 43: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 26 Mageweave Bandages until 240"] = "240까지 마법 붕대 26개 만들기",
 	["The doctor teaches the next ones at 240, 260 and 290."] = "다음 제조법은 의사가 240, 260, 290에서 가르쳐 줍니다.",
 
-	-- Step 40: Learn Heavy Mageweave Bandage
+	-- Step 44: Learn Heavy Mageweave Bandage
 	-- {spell:10841} Heavy Mageweave Bandage
 	["Learn {spell:10841}"] = "{spell:10841} 배우기",
 
-	-- Step 41: Craft 30 Heavy Mageweave Bandages until 260
+	-- Step 45: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
 	["Craft 30 Heavy Mageweave Bandages until 260"] = "260까지 두꺼운 마법 붕대 30개 만들기",
 
-	-- Step 42: Get 71 Runecloths
+	-- Step 46: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "룬매듭 옷감 71개 모으기",
 	["For the crafts to 300."] = "300까지 제작하는 데 필요합니다.",
 
-	-- Step 43: Learn Runecloth Bandage
+	-- Step 47: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage
 	["Learn {spell:18629}"] = "{spell:18629} 배우기",
 
-	-- Step 44: Craft 47 Runecloth Bandages until 290
+	-- Step 48: Craft 47 Runecloth Bandages until 290
 	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage
 	["Craft 47 Runecloth Bandages until 290"] = "290까지 룬매듭 붕대 47개 만들기",
 
-	-- Step 45: Learn Heavy Runecloth Bandage
+	-- Step 49: Learn Heavy Runecloth Bandage
 	-- {spell:18630} Heavy Runecloth Bandage
 	["Learn {spell:18630}"] = "{spell:18630} 배우기",
 
-	-- Step 46: Craft 12 Heavy Runecloth Bandages until 300
+	-- Step 50: Craft 12 Heavy Runecloth Bandages until 300
 	-- plural, as words: Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
 	["Craft 12 Heavy Runecloth Bandages until 300"] = "300까지 두꺼운 룬매듭 붕대 12개 만들기",
 

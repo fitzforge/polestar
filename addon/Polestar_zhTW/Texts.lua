@@ -4208,7 +4208,6 @@ t.guides["forever/class/priest/benediction"] = (function() return {
 		["With the {item:18659}, {item:18646} and {item:18665} in your bags, use the splinter wherever you are: it becomes {item:18608}. Use {item:18608} to turn it into Anathema, the shadow staff, and back (a 30-minute cooldown)."] = "揹包裡帶著{item:18659}、{item:18646}和{item:18665}時，在任何地方使用碎塊：它會變成{item:18608}。使用{item:18608}可將其變為暗影法杖咒逐，也能變回來（30分鐘冷卻）。",
 		["beside {npc:14494}, where the peasants walk to"] = "在{npc:14494}旁邊，也就是農民走去的地方",
 		["{item:18608} and Anathema"] = "{item:18608}與咒逐",
-		["{item:18646} comes from the {object:179703}, the chest that appears when {npc:12018} yields in {area:2717}, a 40-player raid (it is in the cache about half the time). {area:2717}'s portal is at the bottom of {area:1584}; once you have done Attunement to the Core (a {item:18412} from beside that portal), {npc:14387} inside {area:254} ports you straight in. Nothing in this chain starts without the Eye: {npc:14494} is invisible until you equip it."] = "{item:18646}來自{object:179703}，即{area:2717}（40人團隊副本）中{npc:12018}倒下後出現的寶箱（約一半機率開出）。{area:2717}的傳送門在{area:1584}底部；完成“熔火之心的傳送門”任務後（{item:18412}就在傳送門旁），{area:254}裡的{npc:14387}可以直接把你傳送進去。沒有暗影之眼，這條任務鏈的任何一環都無法開始：未裝備它時你看不到{npc:14494}。",
 		["{item:18646}: {area:2717}, through {area:254}"] = "{item:18646}：{area:2717}，經由{area:254}",
 		["{npc:14387}: the way into {area:2717} once attuned"] = "{npc:14387}：完成開門任務後進入{area:2717}的途徑",
 } end)()

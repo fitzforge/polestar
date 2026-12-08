@@ -129,87 +129,87 @@ return {
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["For 19 Mageweave Bandages."] = "Для 19 бинтов из магической ткани.",
 
-	-- Step 28: Use Manual: Mageweave Bandage
+	-- Step 30: Use Manual: Mageweave Bandage
 	-- {item:16113} Manual: Mageweave Bandage
 	["Use {item:16113}"] = "Используйте: {item:16113}",
 	-- {item:8544} Mageweave Bandage
 	["It teaches {item:8544}."] = "Обучает рецепту: {item:8544}.",
 
-	-- Step 29: Craft 19 Mageweave Bandages until 225
+	-- Step 31: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 19 Mageweave Bandages until 225"] = "Сделайте 19 бинтов из магической ткани (до 225)",
 
-	-- Step 30: Get 86 Mageweave Cloth
+	-- Step 32: Get 86 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
 	["Get 86 {item:4338}"] = "Добудьте: {item:4338} ×86",
 	["For the crafts to 260."] = "Для изготовления до 260.",
 
-	-- Step 31: Reach level 35
+	-- Step 33: Reach level 35
 	["Reach level 35"] = "Достигните 35-го уровня",
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "Для задания {quest:6622} нужен 35-й уровень.",
 
-	-- Step 32: Accept Triage
+	-- Step 34: Accept Triage
 	-- {quest:6624} Triage
 	["Accept {quest:6624}"] = "Возьмите задание: {quest:6624}",
 
-	-- Step 33: Complete Triage
+	-- Step 35: Complete Triage
 	-- {quest:6624} Triage
 	["Complete {quest:6624}"] = "Выполните задание: {quest:6624}",
 	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "Используются его бинты, а не ваши: 15 спасенных — победа, 6 погибших — провал.",
 
-	-- Step 34: Hand in Triage
+	-- Step 36: Hand in Triage
 	-- {quest:6624} Triage
 	["Hand in {quest:6624}"] = "Сдайте задание: {quest:6624}",
 	-- {skill:129} First Aid
 	["It teaches Artisan {skill:129}."] = "Обучает навыку {skill:129} уровня «Искусник».",
 
-	-- Step 35: Accept Triage
+	-- Step 37: Accept Triage
 	-- {quest:6622} Triage
 	["Accept {quest:6622}"] = "Возьмите задание: {quest:6622}",
 
-	-- Step 36: Complete Triage
+	-- Step 38: Complete Triage
 	-- {quest:6622} Triage
 	["Complete {quest:6622}"] = "Выполните задание: {quest:6622}",
 
-	-- Step 37: Hand in Triage
+	-- Step 39: Hand in Triage
 	-- {quest:6622} Triage
 	["Hand in {quest:6622}"] = "Сдайте задание: {quest:6622}",
 
-	-- Step 38: Use Manual: Mageweave Bandage
+	-- Step 42: Use Manual: Mageweave Bandage
 	["Taught at 210, earlier in the guide."] = "Изучается на 210, ранее в руководстве.",
 
-	-- Step 39: Craft 26 Mageweave Bandages until 240
+	-- Step 43: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 26 Mageweave Bandages until 240"] = "Сделайте 26 бинтов из магической ткани (до 240)",
 	["The doctor teaches the next ones at 240, 260 and 290."] = "Следующие рецепты доктор обучает на 240, 260 и 290.",
 
-	-- Step 40: Learn Heavy Mageweave Bandage
+	-- Step 44: Learn Heavy Mageweave Bandage
 	-- {spell:10841} Heavy Mageweave Bandage
 	["Learn {spell:10841}"] = "Изучите: {spell:10841}",
 
-	-- Step 41: Craft 30 Heavy Mageweave Bandages until 260
+	-- Step 45: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
 	["Craft 30 Heavy Mageweave Bandages until 260"] = "Сделайте 30 плотных бинтов из магической ткани (до 260)",
 
-	-- Step 42: Get 71 Runecloths
+	-- Step 46: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "Добудьте 71 рунную ткань",
 	["For the crafts to 300."] = "Для изготовления до 300.",
 
-	-- Step 43: Learn Runecloth Bandage
+	-- Step 47: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage
 	["Learn {spell:18629}"] = "Изучите: {spell:18629}",
 
-	-- Step 44: Craft 47 Runecloth Bandages until 290
+	-- Step 48: Craft 47 Runecloth Bandages until 290
 	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage
 	["Craft 47 Runecloth Bandages until 290"] = "Сделайте 47 бинтов из рунической ткани (до 290)",
 
-	-- Step 45: Learn Heavy Runecloth Bandage
+	-- Step 49: Learn Heavy Runecloth Bandage
 	-- {spell:18630} Heavy Runecloth Bandage
 	["Learn {spell:18630}"] = "Изучите: {spell:18630}",
 
-	-- Step 46: Craft 12 Heavy Runecloth Bandages until 300
+	-- Step 50: Craft 12 Heavy Runecloth Bandages until 300
 	-- plural, as words: Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
 	["Craft 12 Heavy Runecloth Bandages until 300"] = "Сделайте 12 плотных бинтов из рунической ткани (до 300)",
 

@@ -401,6 +401,102 @@ step Train Journeyman Engineering
 step Learn Rough Copper Bomb
   learn 3923 npc 5518,11029,1676,11017,11031
 
+step Get 56 Rough Stone
+  when !has 4357 x56
+  tip For 56 Rough Blasting Powder, if yours are gone.
+  collect 2835 x56 gather Mining 1
+  area Zephras Isle "Thendal Grove" lvl 1 count 32 lap 435 yield 28.7 items 2770,2835 only Skyborne,Alliance live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.5,35.8 46.6,32.9 49.4,28.3 50.6,23.3 49.9,23.0 44.3,23.1 39.5,32.6
+  area Teldrassil "Shadowglen" near lvl 3 count 29 lap 445 yield 28.2 items 2835,2770 only Alliance starter respawn 300 nodes "Chunk of Amber" at 57.0,32.7 58.8,28.7 58.8,26.9 58.0,25.0 56.2,23.7 55.4,24.6 54.8,27.5 54.9,28.2 56.3,32.7
+  area Dun Morogh "Coldridge Valley" lvl 3 count 18 lap 335 yield 16.0 items 2770,2835 only Alliance starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 31.1,82.2 31.2,81.0 30.8,78.6 20.8,78.1 21.5,79.2 22.8,80.3
+  area Elwynn Forest "Northshire Valley" lvl 3 count 11 lap 400 yield 8.4 items 2770,2835 only Alliance starter respawn 277 nodes "Copper Vein,Poor Copper Vein" at 57.9,57.9 58.0,39.1 56.3,34.6 54.4,32.2 47.1,30.8 43.6,33.3 36.5,51.3
+  area Zephras Isle "Thendal Standing Stones" lvl 2 count 23 lap 322 yield 20.1 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 46.4,32.9 49.0,29.6 50.6,23.4 48.7,19.6 46.3,16.7 43.4,20.3
+  area Teldrassil "Starbreeze Village" lvl 1 count 6 lap 331 yield 4.6 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.3,73.5 72.1,64.4 72.0,59.4 64.7,72.9
+  area Elwynn Forest "Fargodeep Mine" lvl 5 count 1 lap 283 yield 0.9 items 2770,2835 only Alliance starter respawn 277 nodes "Copper Vein" at 46.6,72.6 46.3,72.5 37.3,70.5 31.0,70.6 33.4,72.6
+  area Elwynn Forest "Northshire Valley" lvl 1 count 6 lap 311 yield 4.1 items 2770,2835 only Alliance starter respawn 277 nodes "Copper Vein" at 36.6,51.6 37.9,51.6 49.1,51.0 57.0,39.1 56.6,35.1 54.8,32.6 50.5,30.2 43.6,33.4
+  area Durotar "Valley of Trials" lvl 6 count 32 lap 698 yield 25.6 items 2770,2835 only Horde respawn 260 nodes "Copper Vein,Poor Copper Vein" at 45.6,74.6 47.4,70.5 51.7,29.1 50.1,25.7 35.7,43.5 39.5,68.3 40.2,71.5 41.3,73.4
+  area Tirisfal Glades "Whispering Forest" lvl 4 count 13 lap 333 yield 11.1 items 2770,2835 only Horde starter respawn 244 nodes "Copper Vein,Poor Copper Vein" at 30.6,73.9 32.5,73.0 33.3,72.4 34.3,70.8 32.7,55.2 22.8,58.1 22.5,59.3 29.5,72.5
+  area Mulgore "Red Cloud Mesa" lvl 2 count 8 lap 552 yield 6.1 items 2770,2835 only Horde starter respawn 277 nodes "Copper Vein,Poor Copper Vein" at 57.5,94.9 60.1,89.7 61.4,83.4 60.1,80.9 56.6,78.4 48.4,73.4 43.5,71.9 40.7,80.0 40.4,90.0 43.1,94.4
+  area Durotar "Valley of Trials" lvl 3 count 5 lap 286 yield 3.6 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein" at 45.8,74.5 47.4,66.8 45.2,60.9 39.6,63.6 39.2,67.4 39.9,71.1 41.1,73.3
+  area Zephras Isle "Shen'dar Highlands" lvl 5 count 1 lap 193 yield 1.0 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein" at 44.8,49.7 40.1,35.8 37.3,34.7
+  area Durotar "Valley of Trials" lvl 2 count 2 lap 267 yield 1.0 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein" at 41.3,73.4 43.1,72.3 43.4,62.5 42.8,59.6 41.1,57.9 39.9,59.9
+  area Mulgore "Bael'dun Digsite" lvl 1 count 1 lap 283 yield 0.7 items 2770,2835 only Horde starter respawn 277 nodes "Copper Vein" at 34.5,52.2 33.6,46.4 31.6,46.9 31.1,50.5 31.1,50.6 34.4,52.2
+  area Tirisfal Glades "Deathknell" lvl 1 count 5 lap 270 yield 4.1 items 2770,2835 only Horde starter respawn 244 nodes "Copper Vein,Poor Copper Vein" at 29.9,73.8 36.9,71.6 28.4,59.8 28.2,68.7 28.5,71.0 28.7,72.1
+
+step Craft 56 Rough Blasting Powder
+  when !has 4357 x56
+  tip Only if the ones made earlier are gone.
+  craft 3918 x56
+
+step Get 28 Copper Bars
+  when !has 4359 x28
+  tip For 28 Handfuls of Copper Bolts, if yours are gone.
+  collect 2840 x28 gather Mining 1
+  area Zephras Isle "Thendal Grove" lvl 2 count 39 lap 521 yield 38.7 items 2770,2835 only Skyborne,Alliance live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.5,35.8 46.6,32.9 49.3,29.3 50.6,23.4 49.0,19.7 46.5,16.7 43.6,20.1
+  area Teldrassil "Shadowglen" near lvl 3 count 29 lap 445 yield 23.9 items 2835,2770 only Alliance starter respawn 300 nodes "Chunk of Amber" at 57.0,32.7 58.8,28.7 58.8,26.9 58.0,25.0 56.2,23.7 55.4,24.6 54.8,27.5 54.9,28.2 56.3,32.7
+  area Dun Morogh "Coldridge Valley" lvl 3 count 18 lap 335 yield 17.7 items 2770,2835 only Alliance starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 31.1,82.2 31.2,81.0 30.8,78.6 20.8,78.1 21.5,79.2 22.8,80.3
+  area Elwynn Forest "Northshire Valley" lvl 3 count 11 lap 400 yield 10.9 items 2770,2835 only Alliance starter respawn 277 nodes "Copper Vein,Poor Copper Vein" at 57.9,57.9 58.0,39.1 56.3,34.6 54.4,32.2 47.1,30.8 43.6,33.3 36.5,51.3
+  area Zephras Isle "Thendal Grove" lvl 1 count 32 lap 435 yield 31.9 items 2770,2835 only Skyborne,Alliance live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.5,35.8 46.6,32.9 49.4,28.3 50.6,23.3 49.9,23.0 44.3,23.1 39.5,32.6
+  area Zephras Isle "Thendal Standing Stones" lvl 2 count 23 lap 322 yield 22.3 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 46.4,32.9 49.0,29.6 50.6,23.4 48.7,19.6 46.3,16.7 43.4,20.3
+  area Teldrassil "Starbreeze Village" lvl 1 count 6 lap 331 yield 5.5 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.3,73.5 72.1,64.4 72.0,59.4 64.7,72.9
+  area Elwynn Forest "Fargodeep Mine" lvl 5 count 1 lap 283 yield 1.3 items 2770,2835 only Alliance starter respawn 277 nodes "Copper Vein" at 46.6,72.6 46.3,72.5 37.3,70.5 31.0,70.6 33.4,72.6
+  area Elwynn Forest "Northshire Valley" lvl 1 count 6 lap 311 yield 5.9 items 2770,2835 only Alliance starter respawn 277 nodes "Copper Vein" at 36.6,51.6 37.9,51.6 49.1,51.0 57.0,39.1 56.6,35.1 54.8,32.6 50.5,30.2 43.6,33.4
+  area Durotar "Valley of Trials" lvl 6 count 32 lap 698 yield 31.4 items 2770,2835 only Horde respawn 260 nodes "Copper Vein,Poor Copper Vein" at 45.6,74.6 47.4,70.5 51.7,29.1 50.1,25.7 35.7,43.5 39.5,68.3 40.2,71.5 41.3,73.4
+  area Tirisfal Glades "Whispering Forest" lvl 4 count 13 lap 333 yield 12.9 items 2770,2835 only Horde starter respawn 244 nodes "Copper Vein,Poor Copper Vein" at 30.6,73.9 32.5,73.0 33.3,72.4 34.3,70.8 32.7,55.2 22.8,58.1 22.5,59.3 29.5,72.5
+  area Mulgore "Brambleblade Ravine" lvl 3 count 6 lap 416 yield 6.1 items 2770,2835 only Horde starter respawn 277 nodes "Copper Vein,Poor Copper Vein" at 57.2,95.2 57.9,95.1 60.1,89.5 61.3,83.0 59.9,80.4 55.9,73.8 48.6,87.7 47.0,93.3
+  area Durotar "Valley of Trials" lvl 3 count 5 lap 286 yield 5.2 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein" at 45.8,74.5 47.4,66.8 45.2,60.9 39.6,63.6 39.2,67.4 39.9,71.1 41.1,73.3
+  area Zephras Isle "Shen'dar Highlands" lvl 5 count 1 lap 193 yield 1.4 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein" at 44.8,49.7 40.1,35.8 37.3,34.7
+  area Durotar "Valley of Trials" lvl 2 count 2 lap 267 yield 1.5 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein" at 41.3,73.4 43.1,72.3 43.4,62.5 42.8,59.6 41.1,57.9 39.9,59.9
+  area Mulgore "Bael'dun Digsite" lvl 1 count 1 lap 283 yield 1.1 items 2770,2835 only Horde starter respawn 277 nodes "Copper Vein" at 34.5,52.2 33.6,46.4 31.6,46.9 31.1,50.5 31.1,50.6 34.4,52.2
+  area Tirisfal Glades "Deathknell" lvl 1 count 5 lap 270 yield 5.1 items 2770,2835 only Horde starter respawn 244 nodes "Copper Vein,Poor Copper Vein" at 29.9,73.8 36.9,71.6 28.4,59.8 28.2,68.7 28.5,71.0 28.7,72.1
+
+step Learn Handful of Copper Bolts
+  when !has 4359 x28
+  when !knows 3922
+  tip Taught at 35, earlier in the guide.
+  learn 3922 npc 11026,11028,1702,11037,251684,5518,11029,1676,2857,4586,11025,10993,11017,11031
+
+step Go to an anvil
+  when !has 4359 x28
+  goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
+  goto 56.3,74.4 "Anvil" map 1411 nearest only Horde
+  goto 51.2,28.9 "Anvil" map 1413 nearest only Horde
+  goto 62.3,37.6 "Anvil" map 1413 nearest
+  goto 60,53.3 "Anvil" map 1420 nearest only Horde
+  goto 60.8,71.6 "Anvil" map 1420 nearest only Horde
+  goto 64,81.1 "Anvil" map 1420 nearest only Horde
+  goto 71.1,49.8 "Anvil" map 1423 live nearest
+  goto 51.2,57.3 "Anvil" map 1424 nearest only Alliance
+  goto 14,44.2 "Anvil" map 1425 nearest only Alliance
+  goto 77.2,80.1 "Anvil" map 1425 nearest only Horde
+  goto 28.7,67.7 "Anvil" map 1426 nearest only Alliance
+  goto 45.2,51.6 "Anvil" map 1426 nearest only Alliance
+  goto 38.7,28.5 "Anvil" map 1427 nearest
+  goto 41.3,65.7 "Anvil" map 1429 nearest only Alliance
+  goto 73.7,48.4 "Anvil" map 1431 nearest only Alliance
+  goto 34.5,46.6 "Anvil" map 1432 nearest only Alliance
+  goto 25.4,47.1 "Anvil" map 1433 live nearest only Alliance
+  goto 28.9,75.5 "Anvil" map 1434 nearest
+  goto 45.1,51.2 "Anvil" map 1435 nearest only Horde
+  goto 54.6,53.6 "Anvil" map 1436 nearest only Alliance
+  goto 11.4,59.7 "Anvil" map 1437 nearest only Alliance
+  goto 38.2,40.9 "Anvil" map 1439 nearest only Alliance
+  goto 45.9,59.2 "Anvil" map 1442 nearest only Horde
+  goto 25.6,71.8 "Anvil" map 1443 nearest only Horde
+  goto 51.4,28.7 "Anvil" map 1446 nearest
+  goto 51.3,38.8 "Anvil" map 1451 nearest
+  goto 60.9,38.8 "Anvil" map 1452 nearest
+  goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 52.5,41.7 "Anvil" map 1455 nearest only Alliance
+  goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
+  goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
+  goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
+
+step Craft 28 Handfuls of Copper Bolts
+  when !has 4359 x28
+  tip Only if the ones made earlier are gone.
+  craft 3922 x28
+
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
   goto 56.3,74.4 "Anvil" map 1411 nearest only Horde
@@ -588,6 +684,34 @@ step Get 17 Linen Cloth
   collect 2589 x17 nearest gather levels 5-20
   auction 2589 x17
 
+step Get 51 Coarse Stone
+  when !has 4364 x51
+  tip For 51 Coarse Blasting Powder, if yours are gone.
+  collect 2836 x51 gather Mining 65
+  area Hillsbrad Foothills "Azurelode Mine" lvl 25 count 6 lap 501 yield 2.3 items 2771,2836 only Alliance respawn 473 nodes "Tin Vein" at 34.0,69.2 46.0,62.5 41.8,53.3 31.7,50.3 27.6,50.2 22.8,61.0
+  area Westfall "Gold Coast Quarry" lvl 17 count 9 lap 533 yield 2.0 items 2770,2835 only Alliance respawn 361 nodes "Tin Vein" at 29.5,69.7 39.2,41.6 37.2,28.3 33.2,24.8 28.4,25.6 23.1,58.3 25.9,65.7
+  area Darkshore "Cliffspring River" lvl 16 count 11 lap 876 yield 2.3 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 51.6,38.0 54.9,37.4 57.0,33.7 57.4,27.6 53.2,22.5 49.7,18.8 43.8,17.4 38.2,24.7 38.4,33.1 41.0,35.4
+  area Duskwood "Vul'Gol Ogre Mound" lvl 30 count 3 lap 617 yield 1.6 items 2771,2836 only Alliance respawn 600 nodes "Tin Vein" at 37.1,84.9 41.5,76.3 36.1,66.2 36.0,66.1 29.9,69.8 29.7,70.0 22.7,80.7 22.8,80.8 36.9,85.0
+  area Westfall "Jangolode Mine" lvl 12 count 4 lap 383 yield 0.6 items 2770,2835 only Alliance respawn 361 nodes "Tin Vein" at 48.9,37.3 55.2,22.0 49.8,13.5 45.5,16.6 45.1,16.9 43.8,18.7 43.2,23.3 48.6,37.2
+  area Darkshore "Cliffspring River" lvl 10 count 1 lap 389 yield 0.2 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 47.8,42.9 52.9,36.2 53.6,34.4 54.2,32.3 50.0,37.2
+  area Hillsbrad Foothills "Tarren Mill" near lvl 22 count 4 lap 493 yield 2.3 items 2771,2836 only Horde respawn 473 nodes "Tin Vein" at 71.3,58.6 76.2,50.1 79.8,27.8 67.0,3.0 64.2,14.1 63.5,53.1 63.7,56.5
+  area Silverpine Forest "Deep Elem Mine" lvl 14 count 7 lap 448 yield 0.9 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 48.6,59.4 56.4,51.2 61.8,40.7 61.9,36.5 57.9,32.1 55.5,32.6 49.2,40.6 41.4,52.4 45.4,57.5
+  area Ashenvale "Felfire Hill" lvl 29 count 4 lap 620 yield 1.1 items 2771,2772 only Horde respawn 600 nodes "Tin Vein" at 78.1,80.9 82.8,80.9 83.9,79.7 91.4,68.4 93.7,55.9 94.0,49.9 91.7,48.7 78.0,60.0 77.6,64.4 77.6,64.5
+  area The Barrens "The Dry Hills" lvl 17 count 1 lap 364 yield 0.6 items 2771,2836 only Horde respawn 358 nodes "Tin Vein" at 37.9,17.3 40.3,14.5 40.0,11.9 38.9,10.4 38.2,11.4 36.5,16.1 36.9,17.3
+  area The Barrens "The Forgotten Pools" lvl 12 count 3 lap 551 yield 0.6 items 2770,2835 only Horde respawn 358 nodes "Tin Vein" at 45.0,24.0 47.7,22.9 48.8,14.5 47.3,11.6 47.2,11.6 43.6,11.7 39.6,20.6 39.2,23.8
+  area Silverpine Forest "Fenris Isle" lvl 10 count 1 lap 371 yield 0.2 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 67.1,30.9 74.0,29.9 71.3,12.1 61.7,6.5 60.9,20.8
+
+step Learn Coarse Blasting Powder
+  when !has 4364 x51
+  when !knows 3929
+  tip Taught at 75, earlier in the guide.
+  learn 3929 npc 5518,11029,1676,11017,11031
+
+step Craft 51 Coarse Blasting Powder
+  when !has 4364 x51
+  tip Only if the ones made earlier are gone.
+  craft 3929 x51
+
 step Learn Coarse Dynamite
   when !knows 3931
   tip Taught at 75, earlier in the guide.
@@ -718,6 +842,76 @@ section Engineering 125-135
 step Get 10 Moss Agate
   tip For 10 Standard Scopes.
   auction 1206 x10
+
+step Get 20 Bronze Bars
+  when !has 4371 x10
+  tip For 10 Bronze Tubes, if yours are gone.
+  collect 2841 x20 gather Mining 65
+  area Hillsbrad Foothills "Azurelode Mine" lvl 25 count 6 lap 501 yield 7.2 items 2771,2836 only Alliance respawn 473 nodes "Tin Vein" at 34.0,69.2 46.0,62.5 41.8,53.3 31.7,50.3 27.6,50.2 22.8,61.0
+  area Westfall "Gold Coast Quarry" lvl 17 count 9 lap 533 yield 6.2 items 2770,2835 only Alliance respawn 361 nodes "Tin Vein" at 29.5,69.7 39.2,41.6 37.2,28.3 33.2,24.8 28.4,25.6 23.1,58.3 25.9,65.7
+  area Darkshore "Cliffspring River" lvl 16 count 11 lap 876 yield 7.2 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 51.6,38.0 54.9,37.4 57.0,33.7 57.4,27.6 53.2,22.5 49.7,18.8 43.8,17.4 38.2,24.7 38.4,33.1 41.0,35.4
+  area Duskwood "Vul'Gol Ogre Mound" lvl 30 count 3 lap 617 yield 5.0 items 2771,2836 only Alliance respawn 600 nodes "Tin Vein" at 37.1,84.9 41.5,76.3 36.1,66.2 36.0,66.1 29.9,69.8 29.7,70.0 22.7,80.7 22.8,80.8 36.9,85.0
+  area Loch Modan "Grizzlepaw Ridge" lvl 11 count 6 lap 406 yield 1.6 items 2770,2835 only Alliance respawn 375 nodes "Tin Vein" at 45.1,71.5 42.9,62.8 26.1,30.1 25.1,28.5 22.0,30.0 25.6,58.4 27.2,61.1
+  area Darkshore "Cliffspring River" lvl 10 count 1 lap 389 yield 0.8 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 47.8,42.9 52.9,36.2 53.6,34.4 54.2,32.3 50.0,37.2
+  area Hillsbrad Foothills "Tarren Mill" near lvl 22 count 4 lap 493 yield 7.0 items 2771,2836 only Horde respawn 473 nodes "Tin Vein" at 71.3,58.6 76.2,50.1 79.8,27.8 67.0,3.0 64.2,14.1 63.5,53.1 63.7,56.5
+  area Silverpine Forest "Deep Elem Mine" lvl 14 count 7 lap 448 yield 3.0 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 48.6,59.4 56.4,51.2 61.8,40.7 61.9,36.5 57.9,32.1 55.5,32.6 49.2,40.6 41.4,52.4 45.4,57.5
+  area Ashenvale "Felfire Hill" lvl 29 count 4 lap 620 yield 3.6 items 2771,2772 only Horde respawn 600 nodes "Tin Vein" at 78.1,80.9 82.8,80.9 83.9,79.7 91.4,68.4 93.7,55.9 94.0,49.9 91.7,48.7 78.0,60.0 77.6,64.4 77.6,64.5
+  area The Barrens "The Dry Hills" lvl 17 count 1 lap 364 yield 1.8 items 2771,2836 only Horde respawn 358 nodes "Tin Vein" at 37.9,17.3 40.3,14.5 40.0,11.9 38.9,10.4 38.2,11.4 36.5,16.1 36.9,17.3
+  area The Barrens "The Forgotten Pools" lvl 12 count 3 lap 551 yield 1.8 items 2770,2835 only Horde respawn 358 nodes "Tin Vein" at 45.0,24.0 47.7,22.9 48.8,14.5 47.3,11.6 47.2,11.6 43.6,11.7 39.6,20.6 39.2,23.8
+  area Silverpine Forest "Fenris Isle" lvl 10 count 1 lap 371 yield 0.8 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 67.1,30.9 74.0,29.9 71.3,12.1 61.7,6.5 60.9,20.8
+
+step Buy 10 Weak Flux
+  when !has 4371 x10
+  tip For 10 Bronze Tubes, if yours are gone.
+  buy 2880 x10 nearest
+
+step Learn Bronze Tube
+  when !has 4371 x10
+  when !knows 3938
+  tip Taught at 105, earlier in the guide.
+  learn 3938 npc 5518,11029,1676,11017,11031
+
+step Go to an anvil
+  when !has 4371 x10
+  goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
+  goto 56.3,74.4 "Anvil" map 1411 nearest only Horde
+  goto 51.2,28.9 "Anvil" map 1413 nearest only Horde
+  goto 62.3,37.6 "Anvil" map 1413 nearest
+  goto 60,53.3 "Anvil" map 1420 nearest only Horde
+  goto 60.8,71.6 "Anvil" map 1420 nearest only Horde
+  goto 64,81.1 "Anvil" map 1420 nearest only Horde
+  goto 71.1,49.8 "Anvil" map 1423 live nearest
+  goto 51.2,57.3 "Anvil" map 1424 nearest only Alliance
+  goto 14,44.2 "Anvil" map 1425 nearest only Alliance
+  goto 77.2,80.1 "Anvil" map 1425 nearest only Horde
+  goto 28.7,67.7 "Anvil" map 1426 nearest only Alliance
+  goto 45.2,51.6 "Anvil" map 1426 nearest only Alliance
+  goto 38.7,28.5 "Anvil" map 1427 nearest
+  goto 41.3,65.7 "Anvil" map 1429 nearest only Alliance
+  goto 73.7,48.4 "Anvil" map 1431 nearest only Alliance
+  goto 34.5,46.6 "Anvil" map 1432 nearest only Alliance
+  goto 25.4,47.1 "Anvil" map 1433 live nearest only Alliance
+  goto 28.9,75.5 "Anvil" map 1434 nearest
+  goto 45.1,51.2 "Anvil" map 1435 nearest only Horde
+  goto 54.6,53.6 "Anvil" map 1436 nearest only Alliance
+  goto 11.4,59.7 "Anvil" map 1437 nearest only Alliance
+  goto 38.2,40.9 "Anvil" map 1439 nearest only Alliance
+  goto 45.9,59.2 "Anvil" map 1442 nearest only Horde
+  goto 25.6,71.8 "Anvil" map 1443 nearest only Horde
+  goto 51.4,28.7 "Anvil" map 1446 nearest
+  goto 51.3,38.8 "Anvil" map 1451 nearest
+  goto 60.9,38.8 "Anvil" map 1452 nearest
+  goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 52.5,41.7 "Anvil" map 1455 nearest only Alliance
+  goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
+  goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
+  goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
+
+step Craft 10 Bronze Tubes
+  when !has 4371 x10
+  tip Only if the ones made earlier are gone.
+  craft 3938 x10
 
 step Learn Standard Scope
   learn 3978 npc 5518,11029,1676,11017,11031
@@ -1021,6 +1215,159 @@ step Get 30 Wool Cloth
   tip For 15 Explosive Sheeps.
   collect 2592 x30 nearest gather levels 15-30
   auction 2592 x30
+
+step Get 30 Bronze Bars
+  when !has 4375 x15
+  tip For 15 Whirring Bronze Gizmos, if yours are gone.
+  collect 2841 x30 gather Mining 65
+  area Hillsbrad Foothills "Azurelode Mine" lvl 25 count 6 lap 501 yield 7.2 items 2771,2836 only Alliance respawn 473 nodes "Tin Vein" at 34.0,69.2 46.0,62.5 41.8,53.3 31.7,50.3 27.6,50.2 22.8,61.0
+  area Westfall "Gold Coast Quarry" lvl 17 count 9 lap 533 yield 6.2 items 2770,2835 only Alliance respawn 361 nodes "Tin Vein" at 29.5,69.7 39.2,41.6 37.2,28.3 33.2,24.8 28.4,25.6 23.1,58.3 25.9,65.7
+  area Darkshore "Cliffspring River" lvl 16 count 11 lap 876 yield 7.2 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 51.6,38.0 54.9,37.4 57.0,33.7 57.4,27.6 53.2,22.5 49.7,18.8 43.8,17.4 38.2,24.7 38.4,33.1 41.0,35.4
+  area Duskwood "Vul'Gol Ogre Mound" lvl 30 count 3 lap 617 yield 5.0 items 2771,2836 only Alliance respawn 600 nodes "Tin Vein" at 37.1,84.9 41.5,76.3 36.1,66.2 36.0,66.1 29.9,69.8 29.7,70.0 22.7,80.7 22.8,80.8 36.9,85.0
+  area Loch Modan "Grizzlepaw Ridge" lvl 11 count 6 lap 406 yield 1.6 items 2770,2835 only Alliance respawn 375 nodes "Tin Vein" at 45.1,71.5 42.9,62.8 26.1,30.1 25.1,28.5 22.0,30.0 25.6,58.4 27.2,61.1
+  area Darkshore "Cliffspring River" lvl 10 count 1 lap 389 yield 0.8 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 47.8,42.9 52.9,36.2 53.6,34.4 54.2,32.3 50.0,37.2
+  area Hillsbrad Foothills "Tarren Mill" near lvl 22 count 4 lap 493 yield 7.0 items 2771,2836 only Horde respawn 473 nodes "Tin Vein" at 71.3,58.6 76.2,50.1 79.8,27.8 67.0,3.0 64.2,14.1 63.5,53.1 63.7,56.5
+  area Silverpine Forest "Deep Elem Mine" lvl 14 count 7 lap 448 yield 3.0 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 48.6,59.4 56.4,51.2 61.8,40.7 61.9,36.5 57.9,32.1 55.5,32.6 49.2,40.6 41.4,52.4 45.4,57.5
+  area Ashenvale "Felfire Hill" lvl 29 count 4 lap 620 yield 3.6 items 2771,2772 only Horde respawn 600 nodes "Tin Vein" at 78.1,80.9 82.8,80.9 83.9,79.7 91.4,68.4 93.7,55.9 94.0,49.9 91.7,48.7 78.0,60.0 77.6,64.4 77.6,64.5
+  area The Barrens "The Dry Hills" lvl 17 count 1 lap 364 yield 1.8 items 2771,2836 only Horde respawn 358 nodes "Tin Vein" at 37.9,17.3 40.3,14.5 40.0,11.9 38.9,10.4 38.2,11.4 36.5,16.1 36.9,17.3
+  area The Barrens "The Forgotten Pools" lvl 12 count 3 lap 551 yield 1.8 items 2770,2835 only Horde respawn 358 nodes "Tin Vein" at 45.0,24.0 47.7,22.9 48.8,14.5 47.3,11.6 47.2,11.6 43.6,11.7 39.6,20.6 39.2,23.8
+  area Silverpine Forest "Fenris Isle" lvl 10 count 1 lap 371 yield 0.8 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 67.1,30.9 74.0,29.9 71.3,12.1 61.7,6.5 60.9,20.8
+
+step Get 15 Wool Cloth
+  when !has 4375 x15
+  tip For 15 Whirring Bronze Gizmos, if yours are gone.
+  collect 2592 x15 nearest gather levels 15-30
+  auction 2592 x15
+
+step Learn Whirring Bronze Gizmo
+  when !has 4375 x15
+  when !knows 3942
+  tip Taught at 125, earlier in the guide.
+  learn 3942 npc 5518,11029,1676,11017,11031
+
+step Go to an anvil
+  when !has 4375 x15
+  goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
+  goto 56.3,74.4 "Anvil" map 1411 nearest only Horde
+  goto 51.2,28.9 "Anvil" map 1413 nearest only Horde
+  goto 62.3,37.6 "Anvil" map 1413 nearest
+  goto 60,53.3 "Anvil" map 1420 nearest only Horde
+  goto 60.8,71.6 "Anvil" map 1420 nearest only Horde
+  goto 64,81.1 "Anvil" map 1420 nearest only Horde
+  goto 71.1,49.8 "Anvil" map 1423 live nearest
+  goto 51.2,57.3 "Anvil" map 1424 nearest only Alliance
+  goto 14,44.2 "Anvil" map 1425 nearest only Alliance
+  goto 77.2,80.1 "Anvil" map 1425 nearest only Horde
+  goto 28.7,67.7 "Anvil" map 1426 nearest only Alliance
+  goto 45.2,51.6 "Anvil" map 1426 nearest only Alliance
+  goto 38.7,28.5 "Anvil" map 1427 nearest
+  goto 41.3,65.7 "Anvil" map 1429 nearest only Alliance
+  goto 73.7,48.4 "Anvil" map 1431 nearest only Alliance
+  goto 34.5,46.6 "Anvil" map 1432 nearest only Alliance
+  goto 25.4,47.1 "Anvil" map 1433 live nearest only Alliance
+  goto 28.9,75.5 "Anvil" map 1434 nearest
+  goto 45.1,51.2 "Anvil" map 1435 nearest only Horde
+  goto 54.6,53.6 "Anvil" map 1436 nearest only Alliance
+  goto 11.4,59.7 "Anvil" map 1437 nearest only Alliance
+  goto 38.2,40.9 "Anvil" map 1439 nearest only Alliance
+  goto 45.9,59.2 "Anvil" map 1442 nearest only Horde
+  goto 25.6,71.8 "Anvil" map 1443 nearest only Horde
+  goto 51.4,28.7 "Anvil" map 1446 nearest
+  goto 51.3,38.8 "Anvil" map 1451 nearest
+  goto 60.9,38.8 "Anvil" map 1452 nearest
+  goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 52.5,41.7 "Anvil" map 1455 nearest only Alliance
+  goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
+  goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
+  goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
+
+step Craft 15 Whirring Bronze Gizmos
+  when !has 4375 x15
+  tip Only if the ones made earlier are gone.
+  craft 3942 x15
+
+step Get 30 Heavy Stone
+  when !has 4377 x30
+  tip For 30 Heavy Blasting Powder, if yours are gone.
+  collect 2838 x30 gather Mining 125
+  area Badlands "The Dustbowl" lvl 40 count 7 lap 633 yield 5.0 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 25.0,80.1 42.4,66.3 50.5,58.5 53.3,45.6 15.6,33.0 14.0,33.1 11.8,59.1 11.8,59.2 17.7,76.1
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 3.6 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 36.7,64.6 38.4,61.8 40.7,57.9 47.0,44.9 47.0,44.7 43.5,41.8 41.7,40.7 36.7,49.3 34.7,56.8 34.5,62.3
+  area Arathi Highlands "Northfold Manor" lvl 33 count 5 lap 591 yield 3.0 items 2772,2838 only Alliance respawn 564 nodes "Iron Deposit" at 36.5,55.8 40.6,50.1 42.2,41.2 41.4,27.3 38.5,22.0 30.6,16.9 27.7,31.7 27.7,31.8 29.6,45.0
+  area Desolace "Kolkar Village" lvl 35 count 4 lap 618 yield 2.6 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 65.5,61.6 74.6,61.1 79.5,54.7 79.4,35.5 77.3,31.5 56.4,43.5 62.0,61.0
+  area Hillsbrad Foothills "Dun Garok" lvl 20 count 1 lap 606 yield 0.6 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 70.9,85.3 76.4,72.5 76.3,72.3 73.4,70.0 65.8,69.1 68.9,81.6
+  area Ashenvale "Raynewood Retreat" lvl 18 count 1 lap 605 yield 0.4 items 2771,2772 only Alliance respawn 600 nodes "Iron Deposit" at 62.6,61.3 64.8,46.6 62.9,41.8 62.6,61.1
+  area Badlands "The Dustbowl" lvl 40 count 7 lap 643 yield 5.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 20.4,84.0 32.5,78.1 50.5,58.5 52.6,52.7 53.4,45.7 53.3,45.6 36.1,37.5 15.1,31.4 11.3,33.8 9.5,55.3
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 8 lap 605 yield 4.9 items 2772,2838 only Horde respawn 562 nodes "Iron Deposit" at 67.0,83.0 73.4,66.7 74.5,63.2 74.6,46.6 71.2,48.3 47.4,64.1 52.7,80.9 53.6,81.5 66.9,83.0
+  area Desolace "Kolkar Village" lvl 36 count 5 lap 710 yield 3.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 65.7,61.7 74.7,60.9 79.5,54.6 79.5,35.7 77.4,31.6 46.4,42.8 62.1,61.2
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 622 yield 1.6 items 2772,7912 only Horde respawn 600 nodes "Iron Deposit" at 51.7,52.4 54.0,51.9 55.1,50.6 59.6,23.3 59.6,23.1 50.6,16.8 44.0,13.7 40.4,13.6 36.8,32.1 36.8,32.3
+  area Ashenvale "Night Run" lvl 25 count 2 lap 612 yield 0.7 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
+  area Hillsbrad Foothills "Tarren Mill" lvl 20 count 3 lap 613 yield 0.6 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.0,58.6 85.8,43.1 89.5,38.3 89.6,31.2 66.7,3.1 66.0,2.4 69.4,44.0
+
+step Learn Heavy Blasting Powder
+  when !has 4377 x30
+  when !knows 3945
+  tip Taught at 125, earlier in the guide.
+  learn 3945 npc 5518,11029,1676,11017,11031
+
+step Craft 30 Heavy Blasting Powder
+  when !has 4377 x30
+  tip Only if the ones made earlier are gone.
+  craft 3945 x30
+
+step Get 30 Bronze Bars
+  when !has 4382 x15
+  tip For 15 Bronze Frameworks, if yours are gone.
+  collect 2841 x30 gather Mining 65
+  area Hillsbrad Foothills "Azurelode Mine" lvl 25 count 6 lap 501 yield 7.2 items 2771,2836 only Alliance respawn 473 nodes "Tin Vein" at 34.0,69.2 46.0,62.5 41.8,53.3 31.7,50.3 27.6,50.2 22.8,61.0
+  area Westfall "Gold Coast Quarry" lvl 17 count 9 lap 533 yield 6.2 items 2770,2835 only Alliance respawn 361 nodes "Tin Vein" at 29.5,69.7 39.2,41.6 37.2,28.3 33.2,24.8 28.4,25.6 23.1,58.3 25.9,65.7
+  area Darkshore "Cliffspring River" lvl 16 count 11 lap 876 yield 7.2 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 51.6,38.0 54.9,37.4 57.0,33.7 57.4,27.6 53.2,22.5 49.7,18.8 43.8,17.4 38.2,24.7 38.4,33.1 41.0,35.4
+  area Duskwood "Vul'Gol Ogre Mound" lvl 30 count 3 lap 617 yield 5.0 items 2771,2836 only Alliance respawn 600 nodes "Tin Vein" at 37.1,84.9 41.5,76.3 36.1,66.2 36.0,66.1 29.9,69.8 29.7,70.0 22.7,80.7 22.8,80.8 36.9,85.0
+  area Loch Modan "Grizzlepaw Ridge" lvl 11 count 6 lap 406 yield 1.6 items 2770,2835 only Alliance respawn 375 nodes "Tin Vein" at 45.1,71.5 42.9,62.8 26.1,30.1 25.1,28.5 22.0,30.0 25.6,58.4 27.2,61.1
+  area Darkshore "Cliffspring River" lvl 10 count 1 lap 389 yield 0.8 items 2770,2835 only Alliance respawn 383 nodes "Tin Vein" at 47.8,42.9 52.9,36.2 53.6,34.4 54.2,32.3 50.0,37.2
+  area Hillsbrad Foothills "Tarren Mill" near lvl 22 count 4 lap 493 yield 7.0 items 2771,2836 only Horde respawn 473 nodes "Tin Vein" at 71.3,58.6 76.2,50.1 79.8,27.8 67.0,3.0 64.2,14.1 63.5,53.1 63.7,56.5
+  area Silverpine Forest "Deep Elem Mine" lvl 14 count 7 lap 448 yield 3.0 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 48.6,59.4 56.4,51.2 61.8,40.7 61.9,36.5 57.9,32.1 55.5,32.6 49.2,40.6 41.4,52.4 45.4,57.5
+  area Ashenvale "Felfire Hill" lvl 29 count 4 lap 620 yield 3.6 items 2771,2772 only Horde respawn 600 nodes "Tin Vein" at 78.1,80.9 82.8,80.9 83.9,79.7 91.4,68.4 93.7,55.9 94.0,49.9 91.7,48.7 78.0,60.0 77.6,64.4 77.6,64.5
+  area The Barrens "The Dry Hills" lvl 17 count 1 lap 364 yield 1.8 items 2771,2836 only Horde respawn 358 nodes "Tin Vein" at 37.9,17.3 40.3,14.5 40.0,11.9 38.9,10.4 38.2,11.4 36.5,16.1 36.9,17.3
+  area The Barrens "The Forgotten Pools" lvl 12 count 3 lap 551 yield 1.8 items 2770,2835 only Horde respawn 358 nodes "Tin Vein" at 45.0,24.0 47.7,22.9 48.8,14.5 47.3,11.6 47.2,11.6 43.6,11.7 39.6,20.6 39.2,23.8
+  area Silverpine Forest "Fenris Isle" lvl 10 count 1 lap 371 yield 0.8 items 2770,2835 only Horde respawn 366 nodes "Tin Vein" at 67.1,30.9 74.0,29.9 71.3,12.1 61.7,6.5 60.9,20.8
+
+step Get 15 Medium Leather
+  when !has 4382 x15
+  tip For 15 Bronze Frameworks, if yours are gone.
+  collect 2319 x15 gather Skinning 50
+  area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 39.9 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
+  area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 37.9 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
+  area Thousand Needles "The Shimmering Flats" lvl 30 count 27 lap 729 yield 19.4 levels 30-30 only Alliance respawn 300 beasts 4147:14,4142:13 at 72.4,69.6 81.1,64.9 84.5,56.1 84.3,53.6 76.3,51.8 70.2,54.8
+  area Wetlands "The Green Belt" near lvl 25 count 32 lap 757 yield 16.5 levels 21-25 only Alliance respawn 300 beasts 1015:13,1400:7,1417:7,1017:3,1016:2 at 45.6,37.5 53.3,34.4 57.1,31.7 58.2,27.4 56.7,21.7 52.5,22.3 44.2,30.5 43.1,33.2 43.9,36.4
+  area Redridge Mountains "Lakeshire" near lvl 17 count 22 lap 744 yield 2.6 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Loch Modan "Mo'grosh Stronghold" near lvl 16 count 13 lap 486 yield 2.4 levels 13-16 only Alliance respawn 300 beasts 1192:11,1188:1,1693:1 at 60.8,45.1 62.4,44.9 66.3,42.8 67.4,40.3 67.2,37.9 63.3,33.5 59.5,35.1 59.0,37.3
+  area Darkshore "Remtravel's Excavation" near lvl 17 count 12 lap 471 yield 2.6 levels 16-16 only Alliance respawn 300 beasts 2187:12 at 29.9,89.4 30.6,88.9 33.3,86.6 31.0,72.2 30.1,73.8
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 35.5 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
+  area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 30.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 28.6 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
+  area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 15.8 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
+  area Stonetalon Mountains "Grimtotem Post" lvl 16 count 13 lap 486 yield 1.6 levels 15-15 only Horde respawn 300 beasts 4008:13 at 77.0,96.8 78.7,95.8 82.9,91.9 83.9,90.4 80.6,84.2 76.0,82.4 72.2,87.9 76.7,96.5
+  area The Barrens "Honor's Stand" lvl 15 count 10 lap 443 yield 1.0 levels 13-15 only Horde respawn 300 beasts 4127:5,3248:3,3255:2 at 41.2,32.8 42.4,31.1 42.4,30.5 40.5,28.1 39.3,31.6
+  area Hillsbrad Foothills "Tarren Mill" lvl 21 count 16 lap 529 yield 8.3 levels 21-21 only Horde respawn 300 beasts 2351:16 at 65.0,38.9 67.4,34.6 67.7,28.3 56.1,27.4 56.2,28.3 57.2,34.4 58.9,37.6
+  auction 2319 x15
+
+step Get 15 Wool Cloth
+  when !has 4382 x15
+  tip For 15 Bronze Frameworks, if yours are gone.
+  collect 2592 x15 nearest gather levels 15-30
+  auction 2592 x15
+
+step Learn Bronze Framework
+  when !has 4382 x15
+  when !knows 3953
+  tip Taught at 150, earlier in the guide.
+  learn 3953 npc 5174,11017
+
+step Craft 15 Bronze Frameworks
+  when !has 4382 x15
+  tip Only if the ones made earlier are gone.
+  craft 3953 x15
 
 step Learn Explosive Sheep
   when !knows 3955
@@ -1341,6 +1688,34 @@ step Get 3 Silk Cloth
   tip For 3 Iron Grenades.
   collect 4306 x3 nearest gather levels 25-45
   auction 4306 x3
+
+step Get 3 Heavy Stone
+  when !has 4377 x3
+  tip For 3 Heavy Blasting Powder, if yours are gone.
+  collect 2838 x3 gather Mining 125
+  area Badlands "The Dustbowl" lvl 40 count 7 lap 633 yield 5.0 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 25.0,80.1 42.4,66.3 50.5,58.5 53.3,45.6 15.6,33.0 14.0,33.1 11.8,59.1 11.8,59.2 17.7,76.1
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 3.6 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 36.7,64.6 38.4,61.8 40.7,57.9 47.0,44.9 47.0,44.7 43.5,41.8 41.7,40.7 36.7,49.3 34.7,56.8 34.5,62.3
+  area Arathi Highlands "Northfold Manor" lvl 33 count 5 lap 591 yield 3.0 items 2772,2838 only Alliance respawn 564 nodes "Iron Deposit" at 36.5,55.8 40.6,50.1 42.2,41.2 41.4,27.3 38.5,22.0 30.6,16.9 27.7,31.7 27.7,31.8 29.6,45.0
+  area Desolace "Kolkar Village" lvl 35 count 4 lap 618 yield 2.6 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 65.5,61.6 74.6,61.1 79.5,54.7 79.4,35.5 77.3,31.5 56.4,43.5 62.0,61.0
+  area Hillsbrad Foothills "Dun Garok" lvl 20 count 1 lap 606 yield 0.6 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 70.9,85.3 76.4,72.5 76.3,72.3 73.4,70.0 65.8,69.1 68.9,81.6
+  area Ashenvale "Raynewood Retreat" lvl 18 count 1 lap 605 yield 0.4 items 2771,2772 only Alliance respawn 600 nodes "Iron Deposit" at 62.6,61.3 64.8,46.6 62.9,41.8 62.6,61.1
+  area Badlands "The Dustbowl" lvl 40 count 7 lap 643 yield 5.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 20.4,84.0 32.5,78.1 50.5,58.5 52.6,52.7 53.4,45.7 53.3,45.6 36.1,37.5 15.1,31.4 11.3,33.8 9.5,55.3
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 8 lap 605 yield 4.9 items 2772,2838 only Horde respawn 562 nodes "Iron Deposit" at 67.0,83.0 73.4,66.7 74.5,63.2 74.6,46.6 71.2,48.3 47.4,64.1 52.7,80.9 53.6,81.5 66.9,83.0
+  area Desolace "Kolkar Village" lvl 36 count 5 lap 710 yield 3.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 65.7,61.7 74.7,60.9 79.5,54.6 79.5,35.7 77.4,31.6 46.4,42.8 62.1,61.2
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 622 yield 1.6 items 2772,7912 only Horde respawn 600 nodes "Iron Deposit" at 51.7,52.4 54.0,51.9 55.1,50.6 59.6,23.3 59.6,23.1 50.6,16.8 44.0,13.7 40.4,13.6 36.8,32.1 36.8,32.3
+  area Ashenvale "Night Run" lvl 25 count 2 lap 612 yield 0.7 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
+  area Hillsbrad Foothills "Tarren Mill" lvl 20 count 3 lap 613 yield 0.6 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.0,58.6 85.8,43.1 89.5,38.3 89.6,31.2 66.7,3.1 66.0,2.4 69.4,44.0
+
+step Learn Heavy Blasting Powder
+  when !has 4377 x3
+  when !knows 3945
+  tip Taught at 125, earlier in the guide.
+  learn 3945 npc 5518,11029,1676,11017,11031
+
+step Craft 3 Heavy Blasting Powder
+  when !has 4377 x3
+  tip Only if the ones made earlier are gone.
+  craft 3945 x3
 
 step Learn Iron Grenade
   when !knows 3962
@@ -2496,6 +2871,31 @@ step Train Artisan Engineering
 step Learn Unstable Trigger
   learn 12591 npc 8736
 
+step Get 42 Solid Stone
+  when !has 10505 x21
+  tip For 21 Solid Blasting Powder, if yours are gone.
+  collect 7912 x42 gather Mining 175
+  area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 55.7,55.4 67.3,53.1 69.4,33.9 69.4,33.8 60.9,33.2 56.3,34.5 49.3,48.5 53.8,55.3
+  area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.3 64.6,51.6 58.5,55.7 60.9,57.9 72.7,65.1
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 3 lap 616 yield 2.7 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 54.0,51.9 55.2,50.6 59.4,22.9 50.5,16.8 37.8,9.2 36.9,31.8
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.6 38.4,61.8 40.7,57.9 47.0,44.9 47.0,44.7 43.5,41.8 41.7,40.7 36.7,49.3 34.7,56.8 34.5,62.3
+  area Stranglethorn Vale "Jaguero Isle" lvl 30 count 1 lap 607 yield 1.2 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 40.5,85.9 39.9,82.0 34.5,72.0 29.5,68.3 32.0,74.6
+  area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.3 35.1,5.6 36.1,15.9 59.3,32.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.8 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 52.1,59.8 61.1,57.8 64.2,56.1 65.4,34.6 59.4,22.8 50.5,16.8 37.8,9.2 36.9,31.8 36.9,31.9
+  area Badlands "Camp Cagg" lvl 43 count 4 lap 618 yield 2.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 15.5,93.9 22.0,82.4 23.6,72.2 18.8,68.7 8.8,63.7 2.8,80.2 2.7,80.5 8.3,91.8
+  area Alterac Mountains "Chillwind Point" lvl 33 count 2 lap 610 yield 0.2 items 2772,2838 only Horde respawn 600 nodes "Mithril Deposit" at 81.9,69.4 89.3,51.0 77.6,42.3 53.5,48.9 50.4,50.6 59.4,56.9
+
+step Learn Solid Blasting Powder
+  when !has 10505 x21
+  when !knows 12585
+  tip Taught at 175, earlier in the guide.
+  learn 12585 npc 5174,11017
+
+step Craft 21 Solid Blasting Powder
+  when !has 10505 x21
+  tip Only if the ones made earlier are gone.
+  craft 12585 x21
+
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
   goto 56.3,74.4 "Anvil" map 1411 nearest only Horde
@@ -2633,6 +3033,189 @@ step Craft 40 Mithril Casings · keep them for the bombs at 238
   craft 12599 x40
 
 section Engineering 238-250
+
+step Get 20 Mithril Bars
+  when !has 10560 x20
+  tip For 20 Unstable Triggers, if yours are gone.
+  collect 3860 x20 gather Mining 175
+  area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 55.7,55.4 67.3,53.1 69.4,33.9 69.4,33.8 60.9,33.2 56.3,34.5 49.3,48.5 53.8,55.3
+  area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.3 64.6,51.6 58.5,55.7 60.9,57.9 72.7,65.1
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 3 lap 616 yield 2.6 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 54.0,51.9 55.2,50.6 59.4,22.9 50.5,16.8 37.8,9.2 36.9,31.8
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.6 38.4,61.8 40.7,57.9 47.0,44.9 47.0,44.7 43.5,41.8 41.7,40.7 36.7,49.3 34.7,56.8 34.5,62.3
+  area Stranglethorn Vale "Jaguero Isle" lvl 30 count 1 lap 607 yield 1.2 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 40.5,85.9 39.9,82.0 34.5,72.0 29.5,68.3 32.0,74.6
+  area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.3 35.1,5.6 36.1,15.9 59.3,32.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.8 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 52.1,59.8 61.1,57.8 64.2,56.1 65.4,34.6 59.4,22.8 50.5,16.8 37.8,9.2 36.9,31.8 36.9,31.9
+  area Badlands "Agmond's End" lvl 39 count 11 lap 924 yield 3.7 items 2772,2838 only Horde respawn 600 nodes "Mithril Deposit" at 14.4,93.7 46.1,85.9 62.8,74.2 53.3,45.5 53.2,45.4 35.8,37.3 15.1,31.4 11.3,33.8 8.0,65.7
+  area Alterac Mountains "Chillwind Point" lvl 33 count 2 lap 610 yield 0.2 items 2772,2838 only Horde respawn 600 nodes "Mithril Deposit" at 81.9,69.4 89.3,51.0 77.6,42.3 53.5,48.9 50.4,50.6 59.4,56.9
+
+step Get 20 Mageweave Cloth
+  when !has 10560 x20
+  tip For 20 Unstable Triggers, if yours are gone.
+  collect 4338 x20 nearest gather levels 35-50
+  auction 4338 x20
+
+step Get 40 Solid Stone
+  when !has 10560 x20
+  when !has 10505 x20
+  tip For 20 Solid Blasting Powder, if yours are gone.
+  collect 7912 x40 gather Mining 175
+  area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 55.7,55.4 67.3,53.1 69.4,33.9 69.4,33.8 60.9,33.2 56.3,34.5 49.3,48.5 53.8,55.3
+  area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.3 64.6,51.6 58.5,55.7 60.9,57.9 72.7,65.1
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 3 lap 616 yield 2.7 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 54.0,51.9 55.2,50.6 59.4,22.9 50.5,16.8 37.8,9.2 36.9,31.8
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.6 38.4,61.8 40.7,57.9 47.0,44.9 47.0,44.7 43.5,41.8 41.7,40.7 36.7,49.3 34.7,56.8 34.5,62.3
+  area Stranglethorn Vale "Jaguero Isle" lvl 30 count 1 lap 607 yield 1.2 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 40.5,85.9 39.9,82.0 34.5,72.0 29.5,68.3 32.0,74.6
+  area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.3 35.1,5.6 36.1,15.9 59.3,32.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.8 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 52.1,59.8 61.1,57.8 64.2,56.1 65.4,34.6 59.4,22.8 50.5,16.8 37.8,9.2 36.9,31.8 36.9,31.9
+  area Badlands "Camp Cagg" lvl 43 count 4 lap 618 yield 2.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 15.5,93.9 22.0,82.4 23.6,72.2 18.8,68.7 8.8,63.7 2.8,80.2 2.7,80.5 8.3,91.8
+  area Alterac Mountains "Chillwind Point" lvl 33 count 2 lap 610 yield 0.2 items 2772,2838 only Horde respawn 600 nodes "Mithril Deposit" at 81.9,69.4 89.3,51.0 77.6,42.3 53.5,48.9 50.4,50.6 59.4,56.9
+
+step Learn Solid Blasting Powder
+  when !has 10560 x20
+  when !has 10505 x20
+  when !knows 12585
+  tip Taught at 175, earlier in the guide.
+  learn 12585 npc 5174,11017
+
+step Craft 20 Solid Blasting Powder
+  when !has 10560 x20
+  when !has 10505 x20
+  tip Only if the ones made earlier are gone.
+  craft 12585 x20
+
+step Learn Unstable Trigger
+  when !has 10560 x20
+  when !knows 12591
+  tip Taught at 200, earlier in the guide.
+  learn 12591 npc 8736
+
+step Go to an anvil
+  when !has 10560 x20
+  goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
+  goto 56.3,74.4 "Anvil" map 1411 nearest only Horde
+  goto 51.2,28.9 "Anvil" map 1413 nearest only Horde
+  goto 62.3,37.6 "Anvil" map 1413 nearest
+  goto 60,53.3 "Anvil" map 1420 nearest only Horde
+  goto 60.8,71.6 "Anvil" map 1420 nearest only Horde
+  goto 64,81.1 "Anvil" map 1420 nearest only Horde
+  goto 71.1,49.8 "Anvil" map 1423 live nearest
+  goto 51.2,57.3 "Anvil" map 1424 nearest only Alliance
+  goto 14,44.2 "Anvil" map 1425 nearest only Alliance
+  goto 77.2,80.1 "Anvil" map 1425 nearest only Horde
+  goto 28.7,67.7 "Anvil" map 1426 nearest only Alliance
+  goto 45.2,51.6 "Anvil" map 1426 nearest only Alliance
+  goto 38.7,28.5 "Anvil" map 1427 nearest
+  goto 41.3,65.7 "Anvil" map 1429 nearest only Alliance
+  goto 73.7,48.4 "Anvil" map 1431 nearest only Alliance
+  goto 34.5,46.6 "Anvil" map 1432 nearest only Alliance
+  goto 25.4,47.1 "Anvil" map 1433 live nearest only Alliance
+  goto 28.9,75.5 "Anvil" map 1434 nearest
+  goto 45.1,51.2 "Anvil" map 1435 nearest only Horde
+  goto 54.6,53.6 "Anvil" map 1436 nearest only Alliance
+  goto 11.4,59.7 "Anvil" map 1437 nearest only Alliance
+  goto 38.2,40.9 "Anvil" map 1439 nearest only Alliance
+  goto 45.9,59.2 "Anvil" map 1442 nearest only Horde
+  goto 25.6,71.8 "Anvil" map 1443 nearest only Horde
+  goto 51.4,28.7 "Anvil" map 1446 nearest
+  goto 51.3,38.8 "Anvil" map 1451 nearest
+  goto 60.9,38.8 "Anvil" map 1452 nearest
+  goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 52.5,41.7 "Anvil" map 1455 nearest only Alliance
+  goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
+  goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
+  goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
+
+step Craft 20 Unstable Triggers
+  when !has 10560 x20
+  tip Only if the ones made earlier are gone.
+  craft 12591 x20
+
+step Get 120 Mithril Bars
+  when !has 10561 x40
+  tip For 40 Mithril Casings, if yours are gone.
+  collect 3860 x120 gather Mining 175
+  area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 55.7,55.4 67.3,53.1 69.4,33.9 69.4,33.8 60.9,33.2 56.3,34.5 49.3,48.5 53.8,55.3
+  area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.3 64.6,51.6 58.5,55.7 60.9,57.9 72.7,65.1
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 3 lap 616 yield 2.6 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 54.0,51.9 55.2,50.6 59.4,22.9 50.5,16.8 37.8,9.2 36.9,31.8
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.6 38.4,61.8 40.7,57.9 47.0,44.9 47.0,44.7 43.5,41.8 41.7,40.7 36.7,49.3 34.7,56.8 34.5,62.3
+  area Stranglethorn Vale "Jaguero Isle" lvl 30 count 1 lap 607 yield 1.2 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 40.5,85.9 39.9,82.0 34.5,72.0 29.5,68.3 32.0,74.6
+  area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.3 35.1,5.6 36.1,15.9 59.3,32.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.8 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 52.1,59.8 61.1,57.8 64.2,56.1 65.4,34.6 59.4,22.8 50.5,16.8 37.8,9.2 36.9,31.8 36.9,31.9
+  area Badlands "Agmond's End" lvl 39 count 11 lap 924 yield 3.7 items 2772,2838 only Horde respawn 600 nodes "Mithril Deposit" at 14.4,93.7 46.1,85.9 62.8,74.2 53.3,45.5 53.2,45.4 35.8,37.3 15.1,31.4 11.3,33.8 8.0,65.7
+  area Alterac Mountains "Chillwind Point" lvl 33 count 2 lap 610 yield 0.2 items 2772,2838 only Horde respawn 600 nodes "Mithril Deposit" at 81.9,69.4 89.3,51.0 77.6,42.3 53.5,48.9 50.4,50.6 59.4,56.9
+
+step Learn Mithril Casing
+  when !has 10561 x40
+  when !knows 12599
+  tip Taught at 215, earlier in the guide.
+  learn 12599 npc 8736
+
+step Go to an anvil
+  when !has 10561 x40
+  goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
+  goto 56.3,74.4 "Anvil" map 1411 nearest only Horde
+  goto 51.2,28.9 "Anvil" map 1413 nearest only Horde
+  goto 62.3,37.6 "Anvil" map 1413 nearest
+  goto 60,53.3 "Anvil" map 1420 nearest only Horde
+  goto 60.8,71.6 "Anvil" map 1420 nearest only Horde
+  goto 64,81.1 "Anvil" map 1420 nearest only Horde
+  goto 71.1,49.8 "Anvil" map 1423 live nearest
+  goto 51.2,57.3 "Anvil" map 1424 nearest only Alliance
+  goto 14,44.2 "Anvil" map 1425 nearest only Alliance
+  goto 77.2,80.1 "Anvil" map 1425 nearest only Horde
+  goto 28.7,67.7 "Anvil" map 1426 nearest only Alliance
+  goto 45.2,51.6 "Anvil" map 1426 nearest only Alliance
+  goto 38.7,28.5 "Anvil" map 1427 nearest
+  goto 41.3,65.7 "Anvil" map 1429 nearest only Alliance
+  goto 73.7,48.4 "Anvil" map 1431 nearest only Alliance
+  goto 34.5,46.6 "Anvil" map 1432 nearest only Alliance
+  goto 25.4,47.1 "Anvil" map 1433 live nearest only Alliance
+  goto 28.9,75.5 "Anvil" map 1434 nearest
+  goto 45.1,51.2 "Anvil" map 1435 nearest only Horde
+  goto 54.6,53.6 "Anvil" map 1436 nearest only Alliance
+  goto 11.4,59.7 "Anvil" map 1437 nearest only Alliance
+  goto 38.2,40.9 "Anvil" map 1439 nearest only Alliance
+  goto 45.9,59.2 "Anvil" map 1442 nearest only Horde
+  goto 25.6,71.8 "Anvil" map 1443 nearest only Horde
+  goto 51.4,28.7 "Anvil" map 1446 nearest
+  goto 51.3,38.8 "Anvil" map 1451 nearest
+  goto 60.9,38.8 "Anvil" map 1452 nearest
+  goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 52.5,41.7 "Anvil" map 1455 nearest only Alliance
+  goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
+  goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
+  goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
+
+step Craft 40 Mithril Casings
+  when !has 10561 x40
+  tip Only if the ones made earlier are gone.
+  craft 12599 x40
+
+step Get 80 Solid Stone
+  when !has 10505 x40
+  tip For 40 Solid Blasting Powder, if yours are gone.
+  collect 7912 x80 gather Mining 175
+  area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 55.7,55.4 67.3,53.1 69.4,33.9 69.4,33.8 60.9,33.2 56.3,34.5 49.3,48.5 53.8,55.3
+  area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.3 64.6,51.6 58.5,55.7 60.9,57.9 72.7,65.1
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 3 lap 616 yield 2.7 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 54.0,51.9 55.2,50.6 59.4,22.9 50.5,16.8 37.8,9.2 36.9,31.8
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.6 38.4,61.8 40.7,57.9 47.0,44.9 47.0,44.7 43.5,41.8 41.7,40.7 36.7,49.3 34.7,56.8 34.5,62.3
+  area Stranglethorn Vale "Jaguero Isle" lvl 30 count 1 lap 607 yield 1.2 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 40.5,85.9 39.9,82.0 34.5,72.0 29.5,68.3 32.0,74.6
+  area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.3 35.1,5.6 36.1,15.9 59.3,32.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.8 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 52.1,59.8 61.1,57.8 64.2,56.1 65.4,34.6 59.4,22.8 50.5,16.8 37.8,9.2 36.9,31.8 36.9,31.9
+  area Badlands "Camp Cagg" lvl 43 count 4 lap 618 yield 2.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 15.5,93.9 22.0,82.4 23.6,72.2 18.8,68.7 8.8,63.7 2.8,80.2 2.7,80.5 8.3,91.8
+  area Alterac Mountains "Chillwind Point" lvl 33 count 2 lap 610 yield 0.2 items 2772,2838 only Horde respawn 600 nodes "Mithril Deposit" at 81.9,69.4 89.3,51.0 77.6,42.3 53.5,48.9 50.4,50.6 59.4,56.9
+
+step Learn Solid Blasting Powder
+  when !has 10505 x40
+  when !knows 12585
+  tip Taught at 175, earlier in the guide.
+  learn 12585 npc 5174,11017
+
+step Craft 40 Solid Blasting Powder
+  when !has 10505 x40
+  tip Only if the ones made earlier are gone.
+  craft 12585 x40
 
 step Learn Hi-Explosive Bomb
   learn 12619 npc 8736
@@ -2885,6 +3468,35 @@ step Go to a forge
 step Smelt 28 Thorium Bars · Professions tab (K by default)
   when knows 19800
   craft 16153 x28
+
+step Get 28 Dense Stone
+  when knows 19800
+  when !has 15992 x14
+  tip For 14 Dense Blasting Powder, if yours are gone.
+  collect 12365 x28 gather Mining 245
+  area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 620 yield 2.3 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 55.0,36.2 59.9,36.1 63.2,34.6 72.5,24.7 69.9,15.1 69.0,13.7 68.1,12.8 56.1,10.9 38.2,15.2 44.7,35.7
+  area Western Plaguelands "The Weeping Cave" lvl 55 count 3 lap 613 yield 1.9 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 53.7,53.3 59.3,51.8 63.6,45.3 65.8,38.1 65.5,36.0 64.7,32.5 52.5,41.2
+  area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 612 yield 1.8 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.5,71.0 88.6,43.3 84.1,35.2 73.2,27.6 66.7,61.7
+  area Felwood "Talonbranch Glade" lvl 53 count 4 lap 621 yield 1.7 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,31.9 52.6,31.1 63.7,24.8 61.7,21.1 57.7,16.5 52.0,18.2 51.9,18.3 48.1,23.9
+  area Searing Gorge "Firewatch Ridge" near lvl 48 count 2 lap 608 yield 0.3 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 22.6,54.5 39.3,46.6 39.8,23.2 30.6,37.1 22.6,54.4
+  area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.6 items 10620,12365 only Alliance respawn 600 nodes "Small Thorium Vein" at 59.2,74.7 64.5,68.9 64.4,68.8 60.5,65.1
+  area Eastern Plaguelands "Northpass Tower" lvl 58 count 3 lap 613 yield 1.9 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 71.5,46.5 74.2,28.9 73.9,17.3 70.1,11.3 54.1,27.3
+  area Felwood "Bloodvenom Falls" lvl 54 count 3 lap 615 yield 1.2 items 7912,3858 only Horde respawn 600 nodes "Small Thorium Vein" at 36.4,56.7 39.0,55.9 44.7,48.3 44.7,48.2 43.3,43.6 38.0,44.9 33.4,51.2 36.0,56.1
+  area Azshara "Bay of Storms" lvl 45 count 1 lap 605 yield 0.8 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 57.7,58.0 69.5,58.1 74.5,57.1 75.1,45.5 64.1,41.4
+  area Western Plaguelands "Northridge Lumber Camp" lvl 53 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 39.6,49.3 56.5,44.9 53.9,41.1 42.9,32.5
+
+step Learn Dense Blasting Powder
+  when knows 19800
+  when !has 15992 x14
+  when !knows 19788
+  tip Taught at 250, earlier in the guide.
+  learn 19788 npc 8736
+
+step Craft 14 Dense Blasting Powder
+  when knows 19800
+  when !has 15992 x14
+  tip Only if the ones made earlier are gone.
+  craft 19788 x14
 
 step Go to an anvil
   when knows 19800

@@ -462,6 +462,27 @@ step Learn Embossed Leather Gloves
 step Craft 10 Embossed Leather Gloves until 70
   craft 3756 until 70
 
+step Get 10 Light Hides
+  when !has 4231 x10
+  tip For 10 Cured Light Hides, if yours are gone.
+  auction 783 x10
+
+step Buy 10 Salt
+  when !has 4231 x10
+  tip For 10 Cured Light Hides, if yours are gone.
+  buy 4289 x10 nearest
+
+step Learn Cured Light Hide
+  when !has 4231 x10
+  when !knows 3816
+  tip Taught at 30, earlier in the guide.
+  learn 3816 npc 1466,1632,3605,3967,4212,5127,5564,11081,11083,11096,11097,251993,252376,223,1385,3007,3008,3069,3365,3549,3703,4588,5811,11084,11098
+
+step Craft 10 Cured Light Hides
+  when !has 4231 x10
+  tip Only if the ones made earlier are gone.
+  craft 3816 x10
+
 step Craft 10 Embossed Leather Pants until 80
   tip No points past 75 until Journeyman is trained.
   craft 3759 until 80
@@ -619,6 +640,73 @@ step Buy 20 Gray Dye
   when !has 4340 x20
   tip For 20 Dark Leather Belts.
   buy 4340 x20 nearest
+
+step Get 20 Medium Hides
+  when !has 4233 x20
+  tip For 20 Cured Medium Hides, if yours are gone.
+  auction 4232 x20
+
+step Buy 20 Salt
+  when !has 4233 x20
+  tip For 20 Cured Medium Hides, if yours are gone.
+  buy 4289 x20 nearest
+
+step Learn Cured Medium Hide
+  when !has 4233 x20
+  when !knows 3817
+  tip Taught at 80, earlier in the guide.
+  learn 3817 npc 5564,5127,11081,3365,4588,11084
+
+step Craft 20 Cured Medium Hides
+  when !has 4233 x20
+  tip Only if the ones made earlier are gone.
+  craft 3817 x20
+
+step Get 120 Light Leather
+  when !has 4246 x20
+  tip For 20 Fine Leather Belts, if yours are gone.
+  collect 2318 x120 gather Skinning 1
+  area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 91.9 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
+  area Ashenvale "The Shrine of Aessina" lvl 20 count 31 lap 921 yield 31.9 levels 19-19 only Alliance respawn 300 beasts 3823:31 at 34.1,60.9 35.7,58.6 32.8,50.4 30.6,47.6 16.4,45.0 15.2,45.4 18.9,58.7
+  area Loch Modan "The Loch" lvl 16 count 19 lap 571 yield 15.7 levels 14-16 only Alliance respawn 300 beasts 1693:14,1189:4,1192:1 at 60.6,43.1 61.2,33.4 60.6,25.5 59.3,23.7 52.6,38.0 52.2,40.1 53.0,41.6 54.0,43.1
+  area Westfall "The Molsen Farm" near lvl 14 count 53 lap 1328 yield 35.3 levels 10-14 only Alliance respawn 300 beasts 157:23,454:15,834:10,833:5 at 44.7,60.4 50.0,58.6 54.5,45.3 54.1,38.0 46.6,30.0 41.6,25.4 38.8,26.7 32.8,33.9 31.7,40.1 41.1,58.9
+  area Zephras Isle "Windfield Orchard" near lvl 9 count 173 lap 2771 yield 68.9 levels 5-10 only Skyborne,Alliance live respawn 300 beasts 251707:64,250874:60,251245:20,250868:10,251661:9,250928:8,271712:2 at 52.1,87.1 52.5,83.8 52.5,80.2 46.3,69.2 44.1,68.5 43.5,68.7 43.3,69.0 43.3,69.3 45.3,82.4 48.4,86.6
+  area Elwynn Forest "Jerod's Landing" near lvl 8 count 149 lap 2480 yield 52.2 levels 4-8 only Alliance respawn 300 beasts 524:63,822:38,525:25,1922:21,113:2 at 45.3,87.0 54.9,87.2 64.7,81.2 66.4,78.9 66.4,75.7 61.3,60.4 56.6,57.7 49.1,59.9 43.3,69.0 42.5,78.1
+  area Dun Morogh "Brewnall Village" near lvl 7 count 84 lap 1649 yield 31.6 levels 5-7 only Alliance respawn 300 beasts 1196:26,1127:24,1201:20,1125:6,1128:4,1131:3,1126:1 at 35.0,59.3 39.1,43.2 39.4,39.9 35.5,35.1 34.3,34.4 31.0,34.8 27.2,38.6 24.9,46.3 24.9,56.4 31.4,58.8
+  area Teldrassil "Lake Al'Ameth" lvl 7 count 28 lap 814 yield 10.1 levels 5-7 only Alliance respawn 300 beasts 2042:20,2043:8 at 56.7,74.7 61.6,74.2 62.8,73.6 63.7,72.9 69.3,54.9 68.5,53.4 53.2,55.0 52.3,58.1 52.2,62.2 55.4,73.0
+  area Dun Morogh "The Grizzled Den" lvl 5 count 40 lap 871 yield 14.0 levels 5-5 only Alliance starter respawn 300 beasts 1125:18,1128:11,1199:11 at 42.6,67.7 43.6,67.1 45.5,62.2 45.9,58.4 45.8,57.7 45.3,57.1 39.1,57.1 37.3,59.5 38.2,65.2 42.0,67.7
+  area Zephras Isle "Shen'dar Highlands" lvl 5 count 30 lap 729 yield 10.6 levels 5-6 only Skyborne,Alliance live starter respawn 300 beasts 251661:15,271712:7,250868:4,251245:3,251291:1 at 39.1,60.9 43.7,60.9 45.3,60.3 46.0,56.0 45.7,55.6 44.7,55.8 42.4,56.5 39.5,60.0
+  area Elwynn Forest "Forest's Edge" lvl 5 count 27 lap 686 yield 5.3 levels 4-5 only Alliance starter respawn 300 beasts 525:23,113:4 at 37.8,77.6 39.8,77.4 38.5,70.5 35.4,65.6 27.6,66.7 26.9,71.1 26.8,74.5 33.7,77.4
+  area Teldrassil "Dolanaar" lvl 5 count 18 lap 557 yield 6.3 levels 5-5 only Alliance starter respawn 300 beasts 2042:18 at 54.4,65.8 60.1,63.8 62.7,61.8 63.4,61.0 63.4,60.2 62.1,58.7 53.2,55.0 51.1,59.1 52.2,62.4 52.4,62.8
+  area Elwynn Forest "Goldshire" lvl 5 count 6 lap 386 yield 1.0 levels 4-4 only Alliance starter respawn 300 beasts 525:6 at 35.2,64.6 36.4,63.6 37.6,60.4 33.6,58.3 34.0,63.2
+  area The Barrens "Raptor Grounds" near lvl 17 count 98 lap 1958 yield 91.0 levels 13-17 only Horde respawn 300 beasts 3245:26,3255:17,3426:14,3256:12,3461:11,4127:9,3248:5,3234:4 at 55.0,53.1 58.2,52.1 59.6,49.5 59.5,45.2 57.7,42.0 55.6,41.0 52.4,43.1 51.4,47.4 52.8,51.6 53.5,52.7
+  area Ashenvale "Lake Falathim" near lvl 19 count 34 lap 850 yield 31.3 levels 18-18 only Horde respawn 300 beasts 3816:34 at 18.0,39.6 19.7,39.6 21.9,39.1 23.3,34.8 23.2,29.6 16.8,20.2 15.7,23.2 14.8,30.7 16.8,39.0
+  area Silverpine Forest "The Shining Strand" near lvl 12 count 54 lap 1223 yield 40.2 levels 10-12 only Horde respawn 300 beasts 1766:30,1778:16,1797:7,1765:1 at 48.5,27.2 60.2,16.0 60.4,9.9 60.1,8.3 59.0,6.1 56.9,7.2 41.8,18.2 41.8,19.7 45.5,26.8
+  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 24 lap 703 yield 18.5 levels 18-21 only Horde respawn 300 beasts 4009:12,4012:12 at 59.3,48.9 60.8,45.1 50.6,32.2 49.5,32.5 47.4,34.1 44.2,45.1 45.6,48.0
+  area Zephras Isle "Fairweather Stables" near lvl 9 count 186 lap 2957 yield 76.4 levels 8-10 only Skyborne,Horde live respawn 300 beasts 251707:96,250874:82,254588:8 at 51.9,87.2 54.5,81.8 55.0,79.5 54.6,77.0 51.9,74.1 50.1,73.8 48.1,74.5 46.8,78.9 46.8,80.1 48.1,86.5
+  area Durotar "Razormane Grounds" lvl 9 count 138 lap 2353 yield 51.7 levels 6-9 only Horde respawn 300 beasts 3099:43,3126:34,3100:24,3122:17,3123:12,3127:7,3130:1 at 39.4,52.7 41.1,52.5 46.4,48.8 48.8,40.1 47.3,35.0 43.6,31.6 36.9,30.2 35.1,32.4 34.4,43.4 35.4,49.5
+  area Mulgore "Thunderhorn Water Well" near lvl 8 count 86 lap 1728 yield 33.5 levels 6-7 only Horde respawn 300 beasts 2959:48,3035:35,2956:3 at 47.2,50.8 54.9,47.5 56.2,46.4 56.6,41.9 56.4,36.8 52.3,32.4 45.7,29.7 40.4,42.2 40.9,45.4 43.8,49.4
+  area Tirisfal Glades "Brill" near lvl 7 count 74 lap 1478 yield 27.0 levels 5-7 only Horde respawn 300 beasts 1553:38,1547:19,1548:17 at 55.2,66.9 65.4,62.2 67.7,56.5 66.6,49.7 63.2,47.1 51.4,47.8 50.5,50.0 49.5,61.1 50.3,63.8 52.5,65.8
+  area Zephras Isle "Shen'dar Village" lvl 5 count 248 lap 3843 yield 87.4 levels 5-6 only Skyborne,Horde live starter respawn 300 beasts 251245:107,251661:84,250868:56,251291:1 at 42.2,49.0 43.5,49.0 45.3,47.4 46.7,42.2 45.8,39.2 44.4,37.4 41.4,37.4 39.6,38.9 38.6,42.8 39.6,46.9
+  area Durotar "Sen'jin Village" lvl 5 count 8 lap 414 yield 2.8 levels 5-5 only Horde starter respawn 300 beasts 3125:8 at 54.7,81.1 58.7,71.7 58.8,70.3 57.6,70.2 51.7,73.7
+  area Mulgore "Brambleblade Ravine" lvl 4 count 42 lap 988 yield 2.4 levels 3-4 only Horde starter respawn 300 beasts 2966:16,2954:14,2961:12 at 55.8,95.5 57.6,94.7 59.6,91.4 66.1,77.4 63.2,75.4 61.7,74.9 59.0,76.3 56.2,81.3 54.2,92.2
+  area Tirisfal Glades "Brill" near lvl 6 count 24 lap 693 yield 8.4 levels 5-5 only Horde respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
+
+step Buy 40 Coarse Thread
+  when !has 4246 x20
+  tip For 20 Fine Leather Belts, if yours are gone.
+  buy 2320 x40 nearest
+
+step Learn Fine Leather Belt
+  when !has 4246 x20
+  when !knows 3763
+  tip Taught at 60, earlier in the guide.
+  learn 3763 npc 5564,5127,11081,3365,4588,11084
+
+step Craft 20 Fine Leather Belts
+  when !has 4246 x20
+  tip Only if the ones made earlier are gone.
+  craft 3763 x20
 
 step Learn Dark Leather Belt
   learn 3766 npc 5564,5127,11081,3365,4588,11084
@@ -921,8 +1009,50 @@ step Train Expert Leatherworking
 step Learn Barbaric Shoulders
   learn 7151 npc 4212,3007
 
+step Get 15 Heavy Hides
+  when !has 4236 x15
+  tip For 15 Cured Heavy Hides, if yours are gone.
+  auction 4235 x15
+
+step Buy 45 Salt
+  when !has 4236 x15
+  tip For 15 Cured Heavy Hides, if yours are gone.
+  buy 4289 x45 nearest
+
+step Learn Cured Heavy Hide
+  when !has 4236 x15
+  when !knows 3818
+  tip Taught at 125, earlier in the guide.
+  learn 3818 npc 5564,5127,11081,3365,4588,11084
+
+step Craft 15 Cured Heavy Hides
+  when !has 4236 x15
+  tip Only if the ones made earlier are gone.
+  craft 3818 x15
+
 step Craft 15 Barbaric Shoulders until 165
   craft 7151 until 165
+
+step Get 10 Heavy Hides
+  when !has 4236 x10
+  tip For 10 Cured Heavy Hides, if yours are gone.
+  auction 4235 x10
+
+step Buy 30 Salt
+  when !has 4236 x10
+  tip For 10 Cured Heavy Hides, if yours are gone.
+  buy 4289 x30 nearest
+
+step Learn Cured Heavy Hide
+  when !has 4236 x10
+  when !knows 3818
+  tip Taught at 125, earlier in the guide.
+  learn 3818 npc 5564,5127,11081,3365,4588,11084
+
+step Craft 10 Cured Heavy Hides
+  when !has 4236 x10
+  tip Only if the ones made earlier are gone.
+  craft 3818 x10
 
 step Learn Guardian Gloves
   learn 7156 npc 4212,3007

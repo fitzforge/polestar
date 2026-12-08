@@ -216,218 +216,253 @@ return {
 	-- {spell:7845} Elixir of Fire Power
 	["Learn {spell:7845}"] = "Lerne {spell:7845}",
 
-	-- Step 51: Craft 15 Elixirs of Fire Power until 165
+	-- Step 51: Get 30 Firefin Snapper
+	-- {item:6359} Firefin Snapper
+	["Get 30 {item:6359}"] = "",
+	-- plural, as words: Fire Oils = {item:6371} Fire Oil
+	["For 15 Fire Oils, if yours are gone."] = "",
+
+	-- Step 52: Buy 15 Empty Vials
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["Buy 15 Empty Vials"] = "",
+
+	-- Step 53: Learn Fire Oil
+	["Taught at 130, earlier in the guide."] = "",
+
+	-- Step 54: Craft 15 Fire Oils
+	-- plural, as words: Fire Oils = {item:6371} Fire Oil
+	["Craft 15 Fire Oils"] = "",
+	["Only if the ones made earlier are gone."] = "",
+
+	-- Step 55: Craft 15 Elixirs of Fire Power until 165
 	["Craft 15 Elixirs of Fire Power until 165"] = "Stelle 15 Elixiere der Feuerkraft her, bis 165",
 
-	-- Step 52: Buy 36 Leaded Vials
+	-- Step 56: Buy 36 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 36 Leaded Vials"] = "",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions."] = "Für 36 Manatränke.",
 
-	-- Step 53: Gather 36 Kingsblood
+	-- Step 57: Gather 36 Kingsblood
 	-- {item:3356} Kingsblood
 	["Gather 36 {item:3356}"] = "Sammle 36 {item:3356}",
 	-- {skill:182} Herbalism
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions. {skill:182} 170 to 176 on the way."] = "Für 36 Manatränke. {skill:182} steigt unterwegs von 170 auf 176.",
 
-	-- Step 54: Gather 36 Stranglekelp
+	-- Step 58: Gather 36 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Gather 36 {object:2045}"] = "Sammle 36 {object:2045}",
 
-	-- Step 55: Learn Mana Potion
+	-- Step 59: Learn Mana Potion
 	-- {spell:3452} Mana Potion
 	["Learn {spell:3452}"] = "Lerne {spell:3452}",
 
-	-- Step 56: Craft 36 Mana Potions until 195
+	-- Step 60: Craft 36 Mana Potions until 195
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["Craft 36 Mana Potions until 195"] = "Stelle 36 Manatränke her, bis 195",
 
-	-- Step 57: Buy 36 Leaded Vials
+	-- Step 61: Buy 36 Leaded Vials
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 36 Nature Protection Potions."] = "Für 36 Naturschutztränke.",
 
-	-- Step 58: Gather Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until Herbalism 185
+	-- Step 62: Gather Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until Herbalism 185
 	-- {object:2045} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
 	["Gather {object:2045}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} and {item:3821} until {skill:182} 185"] = "Sammle {object:2045}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} und {item:3821}, bis du {skill:182} 185 erreichst",
 
-	-- Step 59: Gather Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 200
+	-- Step 63: Gather Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 200
 	-- {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
 	["Gather {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until {skill:182} 200"] = "Sammle {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} und Khadgars Bart, bis du {skill:182} 200 erreichst",
 
-	-- Step 60: Gather 36 Liferoot
+	-- Step 64: Gather 36 Liferoot
 	-- {item:3357} Liferoot
 	["Gather 36 {item:3357}"] = "Sammle 36 {item:3357}",
 
-	-- Step 62: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
+	-- Step 66: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8157} Logannas
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8157}"] = "Kaufe {item:6057} · {npc:5594}, {npc:2848} oder {npc:8157}",
 	["It binds when picked up."] = "Es ist gebunden, sobald du es aufnimmst.",
 
-	-- Step 63: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
+	-- Step 67: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "Kaufe {item:6057} · {npc:5594}, {npc:2848} oder {npc:8158}",
 
-	-- Step 64: Use Recipe: Nature Protection Potion
+	-- Step 68: Use Recipe: Nature Protection Potion
 	-- {item:6057} Recipe: Nature Protection Potion
 	["Use {item:6057}"] = "Benutze {item:6057}",
 	-- {item:6052} Nature Protection Potion
 	["It teaches {item:6052}."] = "Es lehrt dich {item:6052}.",
 
-	-- Step 65: Train Artisan Herbalism
+	-- Step 69: Train Artisan Herbalism
 	-- {skill:182} Herbalism
 	["Train Artisan {skill:182}"] = "Ausbildung zum Fachmann: {skill:182}",
 
-	-- Step 66: Craft 36 Nature Protection Potions until 225
+	-- Step 70: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["Craft 36 Nature Protection Potions until 225"] = "Stelle 36 Naturschutztränke her, bis 225",
 
-	-- Step 67: Buy 73 Leaded Vials
+	-- Step 71: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 73 Leaded Vials"] = "Kaufe 73 verbleite Fläschchen",
 	["For the crafts to 300."] = "Für die Herstellungen bis 300.",
 
-	-- Step 68: Buy 69 Crystal Vials
+	-- Step 72: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 69 Crystal Vials"] = "Kaufe 69 Kristallfläschchen",
 
-	-- Step 69: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 210
+	-- Step 73: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 210
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
 	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until {skill:182} 210"] = "Sammle {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} und Khadgars Schnurrbart, bis du {skill:182} 210 erreichst",
 
-	-- Step 70: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until Herbalism 230
+	-- Step 74: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until Herbalism 230
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus · {skill:182} Herbalism
 	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until {skill:182} 230"] = "Sammle {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgars Bart und {item:8831}, bis du {skill:182} 230 erreichst",
 
-	-- Step 71: Gather 26 Liferoot
+	-- Step 75: Gather 26 Liferoot
 	-- {item:3357} Liferoot
 	["Gather 26 {item:3357}"] = "Sammle 26 {item:3357}",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 26 Nature Protection Potions."] = "Für 26 Naturschutztränke.",
 
-	-- Step 72: Gather 26 Stranglekelp
+	-- Step 76: Gather 26 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Gather 26 {object:2045}"] = "Sammle 26 {object:2045}",
 
-	-- Step 73: Train Artisan Alchemy
+	-- Step 77: Train Artisan Alchemy
 	-- {skill:171} Alchemy
 	["Train Artisan {skill:171}"] = "Ausbildung zum Fachmann: {skill:171}",
 
-	-- Step 76: Use Recipe: Nature Protection Potion
+	-- Step 80: Use Recipe: Nature Protection Potion
 	["Taught at 195, earlier in the guide."] = "Du lernst das schon früher im Guide bei 195.",
 
-	-- Step 77: Craft 26 Nature Protection Potions until 235
+	-- Step 81: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["Craft 26 Nature Protection Potions until 235"] = "Stelle 26 Naturschutztränke her, bis 235",
 	["Green for the last 5 points: a few extra may be needed."] = "Grün für die letzten 5 Punkte: Möglicherweise brauchst du ein paar mehr.",
 
-	-- Step 78: Buy 15 Crystal Vials
+	-- Step 82: Buy 15 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 15 Crystal Vials"] = "",
 	["For 15 Elixirs of Greater Intellect."] = "Für 15 Elixiere der großen Intelligenz.",
 
-	-- Step 79: Gather 15 Khadgar's Whisker
+	-- Step 83: Gather 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
 	["Gather 15 {object:2043}"] = "Sammle 15 {object:2043}",
 
-	-- Step 80: Gather Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker, Purple Lotus and Sungrass until Herbalism 260
+	-- Step 84: Gather Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker, Purple Lotus and Sungrass until Herbalism 260
 	-- {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {skill:182} Herbalism
 	["Gather {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} and {item:8838} until {skill:182} 260"] = "Sammle {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} und {item:8838}, bis du {skill:182} 260 erreichst",
 	-- {skill:182} Herbalism
 	["The next crafts need {skill:182} 260."] = "Die nächsten Herstellungen brauchen {skill:182} 260.",
 
-	-- Step 81: Gather Goldthorn, Khadgar's Whisker, Purple Lotus, Sungrass and Golden Sansam until Herbalism 270
+	-- Step 85: Gather Goldthorn, Khadgar's Whisker, Purple Lotus, Sungrass and Golden Sansam until Herbalism 270
 	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {skill:182} Herbalism
 	["Gather {item:3821}, {object:2043}, {item:8831}, {item:8838} and {item:13464} until {skill:182} 270"] = "Sammle {item:3821}, {object:2043}, {item:8831}, {item:8838} und {item:13464}, bis du {skill:182} 270 erreichst",
 
-	-- Step 82: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Golden Sansam and Dreamfoil until Herbalism 280
+	-- Step 86: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Golden Sansam and Dreamfoil until Herbalism 280
 	-- {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {skill:182} Herbalism
 	["Gather {object:2043}, {item:8831}, {item:8838}, {item:13464} and {item:13463} until {skill:182} 280"] = "Sammle {object:2043}, {item:8831}, {item:8838}, {item:13464} und {item:13463}, bis du {skill:182} 280 erreichst",
 
-	-- Step 83: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Golden Sansam, Dreamfoil and Mountain Silversage until Herbalism 285
+	-- Step 87: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Golden Sansam, Dreamfoil and Mountain Silversage until Herbalism 285
 	-- {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {skill:182} Herbalism
 	["Gather {object:2043}, {item:8831}, {item:8838}, {item:13464}, {item:13463} and {item:13465} until {skill:182} 285"] = "Sammle {object:2043}, {item:8831}, {item:8838}, {item:13464}, {item:13463} und {item:13465}, bis du {skill:182} 285 erreichst",
 
-	-- Step 84: Gather 15 Blindweed
+	-- Step 88: Gather 15 Blindweed
 	-- {item:8839} Blindweed
 	["Gather 15 {item:8839}"] = "Sammle 15 {item:8839}",
 
-	-- Step 85: Learn Elixir of Greater Intellect
+	-- Step 89: Learn Elixir of Greater Intellect
 	-- {spell:11465} Elixir of Greater Intellect
 	["Learn {spell:11465}"] = "Lerne {spell:11465}",
 
-	-- Step 86: Craft 15 Elixirs of Greater Intellect until 250
+	-- Step 90: Craft 15 Elixirs of Greater Intellect until 250
 	["Craft 15 Elixirs of Greater Intellect until 250"] = "Stelle 15 Elixiere der großen Intelligenz her, bis 250",
 
-	-- Step 87: Buy 47 Leaded Vials
+	-- Step 91: Buy 47 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 47 Leaded Vials"] = "",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["For 47 Stonescale Oils."] = "Für 47 Steinschuppenöle.",
 
-	-- Step 88: Get 47 Stonescale Eel
+	-- Step 92: Get 47 Stonescale Eel
 	-- {item:13422} Stonescale Eel
 	["Get 47 {item:13422}"] = "Besorge 47 {item:13422}",
 
-	-- Step 89: Learn Stonescale Oil
+	-- Step 93: Learn Stonescale Oil
 	-- {spell:17551} Stonescale Oil
 	["Learn {spell:17551}"] = "Lerne {spell:17551}",
 
-	-- Step 90: Craft 47 Stonescale Oils · keep them all for the elixirs at 265
+	-- Step 94: Craft 47 Stonescale Oils · keep them all for the elixirs at 265
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["Craft 47 Stonescale Oils · keep them all for the elixirs at 265"] = "Stelle 47 Steinschuppenöle her · behalte sie alle für die Elixiere bei 265",
 
-	-- Step 91: Buy 10 Crystal Vials
+	-- Step 95: Buy 10 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 10 Crystal Vials"] = "",
 	["For 10 Elixirs of Greater Intellect."] = "Für 10 Elixiere der großen Intelligenz.",
 
-	-- Step 92: Gather 10 Khadgar's Whisker
+	-- Step 96: Gather 10 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
 	["Gather 10 {object:2043}"] = "Sammle 10 {object:2043}",
 
-	-- Step 93: Gather 10 Blindweed
+	-- Step 97: Gather 10 Blindweed
 	-- {item:8839} Blindweed
 	["Gather 10 {item:8839}"] = "Sammle 10 {item:8839}",
 
-	-- Step 94: Learn Elixir of Greater Intellect
+	-- Step 98: Learn Elixir of Greater Intellect
 	["Taught at 235, earlier in the guide."] = "Du lernst das schon früher im Guide bei 235.",
 
-	-- Step 95: Craft 10 Elixirs of Greater Intellect until 265
+	-- Step 99: Craft 10 Elixirs of Greater Intellect until 265
 	["Craft 10 Elixirs of Greater Intellect until 265"] = "Stelle 10 Elixiere der großen Intelligenz her, bis 265",
 
-	-- Step 96: Buy 44 Crystal Vials
+	-- Step 100: Buy 44 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 44 Crystal Vials"] = "",
 	["For 44 Elixirs of Greater Defense."] = "Für 44 Elixiere der großen Verteidigung.",
 
-	-- Step 97: Gather 44 Sungrass
+	-- Step 101: Gather 44 Sungrass
 	-- {item:8838} Sungrass
 	["Gather 44 {item:8838}"] = "Sammle 44 {item:8838}",
 
-	-- Step 98: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
+	-- Step 102: Get 44 Stonescale Eel
+	-- {item:13422} Stonescale Eel
+	["Get 44 {item:13422}"] = "",
+	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
+	["For 44 Stonescale Oils, if yours are gone."] = "",
+
+	-- Step 103: Buy 44 Leaded Vials
+	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
+	["Buy 44 Leaded Vials"] = "",
+
+	-- Step 104: Learn Stonescale Oil
+	["Taught at 250, earlier in the guide."] = "",
+
+	-- Step 105: Craft 44 Stonescale Oils
+	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
+	["Craft 44 Stonescale Oils"] = "",
+
+	-- Step 106: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:5178} Soolie Berryfizz
 	["Buy {item:13478} · {npc:5178}"] = "Kaufe {item:13478} · {npc:5178}",
 	["Despite its name, it teaches Greater Defense."] = "Trotz seines Namens lehrt es dich die Elixiere der großen Verteidigung.",
 
-	-- Step 99: Buy Recipe: Elixir of Superior Defense · Kor'geld
+	-- Step 107: Buy Recipe: Elixir of Superior Defense · Kor'geld
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "Kaufe {item:13478} · {npc:3348}",
 
-	-- Step 100: Use Recipe: Elixir of Superior Defense
+	-- Step 108: Use Recipe: Elixir of Superior Defense
 	-- {item:13478} Recipe: Elixir of Superior Defense
 	["Use {item:13478}"] = "Benutze {item:13478}",
 	-- {item:13445} Elixir of Greater Defense
 	["It teaches {item:13445}."] = "Es lehrt dich {item:13445}.",
 
-	-- Step 101: Gather Purple Lotus, Sungrass, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
+	-- Step 109: Gather Purple Lotus, Sungrass, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
 	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom · {skill:182} Herbalism
 	["Gather {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until {skill:182} 300"] = "Sammle {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463}, {item:13465} und {item:13466}, bis du {skill:182} 300 erreichst",
 	-- {skill:182} Herbalism · {skill:171} Alchemy
 	["{skill:182} 300 first: the guide ends with {skill:171}."] = "Zuerst {skill:182} auf 300 bringen: Der Guide endet mit {skill:171}.",
 
-	-- Step 102: Craft 44 Elixirs of Greater Defense until 300
+	-- Step 110: Craft 44 Elixirs of Greater Defense until 300
 	["Craft 44 Elixirs of Greater Defense until 300"] = "Stelle 44 Elixiere der großen Verteidigung her, bis 300",
 	["Yellow from 280: short of 300? A few more do it."] = "Gelb ab 280: Reicht es nicht bis 300? Ein paar mehr genügen.",
 }

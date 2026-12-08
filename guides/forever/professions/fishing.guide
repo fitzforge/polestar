@@ -178,11 +178,13 @@ step Reach level 20
 
 step Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
   tip Sold there only, or at the Auction House.
+  when !done read-expert-fishing
   buy 16083 x1 nearest
   auction 16083 x1
 
 step Read Expert Fishing - The Bass and You
   tip Teaches Expert Fishing: skill 125, level 20.
+  label read-expert-fishing
   level 20
   train Fishing Expert "Read Expert Fishing - The Bass and You"
 
