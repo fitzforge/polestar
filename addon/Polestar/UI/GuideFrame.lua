@@ -1045,6 +1045,21 @@ GF.Part(function(GF)
 		r:SetScript("OnLeave", rowLeave)
 		return r
 	end
+	-- The group finder's "players on this quest" (Quests/GroupFinder.lua, RowWanted): while it is loaded and on,
+	-- on an open kill, collect or complete goal of a quest; it opens its panel and searches. Made the first time a
+	-- row wants it: nothing of it is built while the finder is off.
+	local function finderButton(r)
+		if r.psFinder then return r.psFinder end
+		r.psFinder = W.IconButton(r, "icon-group", 20, nil, function()
+			local G, goal = ns.GroupFinder, r.psGoal
+			if G and goal and goal.quest then G.FindFor(goal.quest) end
+		end, 11)
+		r.psFinder.psOnEnter = function(b)
+			W.Tooltip(b, "ANCHOR_TOP", L["Find players on this quest"], { L["Opens the group finder and searches for players on this quest."] })
+			GF.HoverIn()
+		end
+		return r.psFinder
+	end
 	function GF.NewGoalRow(parent)
 		local r = buildRow(parent)
 		kindRows[#kindRows + 1] = r
@@ -1212,6 +1227,11 @@ GF.Part(function(GF)
 			if s and s.goals and E.IsAreaGoal(s.goals[goal.index]) then alts, spots = false, false end
 		end
 		r.Alt:SetShown((alts or spots) and not done and not skipped and true or false)
+		if ns.GroupFinder ~= nil and ns.GroupFinder.RowWanted(goal) then
+			finderButton(r):Show()
+		elseif r.psFinder then
+			r.psFinder:Hide()
+		end
 		local frac, label = UI.GoalBar(goal)
 		if frac and not skipped then
 			local b = rowBar(r)
@@ -1299,7 +1319,7 @@ GF.Part(function(GF)
 
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
-		-- Right edge, outside in: the tick, an optional goal's Skip, "Other".
+		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
@@ -1324,6 +1344,11 @@ GF.Part(function(GF)
 		if r.Alt:IsShown() then
 			r.Alt:ClearAllPoints()
 			r.Alt:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
+			right = right + 20
+		end
+		if r.psFinder and r.psFinder:IsShown() then
+			r.psFinder:ClearAllPoints()
+			r.psFinder:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
 			right = right + 20
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
