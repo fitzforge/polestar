@@ -17,7 +17,8 @@
 --       the pack predates it; a quest's `direct`: true when it is handed in at
 --       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
 --       when the game offers it again once handed in (A Broken Trap), nil otherwise or
---       when the pack predates it;
+--       when the pack predates it; its `byLetter`: true when its giver offers it only
+--       once a letter has come, after a visit to a capital city (Fool Me Twice, #5228);
 --       a quest's `kind`: "solo" | "class" | "profession" | "dungeon" | "raid" |
 --       "group-elite" | "pvp" | "event" | "repeatable" ("solo" when the pack has no
 --       mark, as a pack predating it); `logArea`: the AreaTable id the quest log files
@@ -447,12 +448,20 @@ local function decodeQuest(group, id, s)
 		elseif lead == "v" then
 			-- One of a set its giver offers one at a time (#3601: Pix's weekly In Demand quests): v<set name>.
 			rec.rotation = unesc(sub(f, 2))
+		elseif lead == "E" then
+			-- The item that calls its ender up wherever it is used (#5239:
+			-- Talvash's Phial of Scrying, whose bowl takes Find the Gems): E<item>.
+			rec.endItem = tonumber(sub(f, 2))
 		elseif f == "n" then
 			-- No recording has shown it on Forever yet (the Nightmare Incursion missions).
 			rec.unseen = true
 		elseif f == "y" then
 			-- Offered again once handed in (A Broken Trap).
 			rec.repeatable = true
+		elseif f == "b" then
+			-- Offered only once a letter has come, after a visit to a capital
+			-- city (Fahrad's Fool Me Twice, #5228).
+			rec.byLetter = true
 		elseif lead == "K" then
 			-- What kind of quest it is (the Codex build's questlog.rs): K<code>;
 			-- none: "solo".

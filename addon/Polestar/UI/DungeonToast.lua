@@ -1,4 +1,4 @@
--- The dungeon heads-up (#836): the class quest heads-up's card (UI/ClassToast.lua)
+-- The dungeon heads-up (#836): the heads-up card (UI/ClassToast.lua)
 -- for a dungeon whose quests have opened to this character. "LEVEL 18 ·
 -- DUNGEON", "Ragefire Chasm is open to you", how many quests there are to
 -- pick up and where, and what they are worth ("+1.4 LEVELS", Dungeons.QuestXP),
@@ -31,10 +31,10 @@
 -- quests" opens the guide as the dungeon's page does, with every quest the
 -- game gives now: the player chose the run, so a quest two levels up comes
 -- along (Fitz, #3063); the button counts the guide's. At a level-up, after
--- DELAY seconds so the class quest heads-up goes first; at login, only for a
+-- DELAY seconds, once the game has the new level; at login, only for a
 -- dungeon that came due (its best-at level and its first quest's offer level
--- were reached) within LOGIN_LEVELS levels, after the class
--- quest heads-up and the class guide banner; after a quest of a dungeon's
+-- were reached) within LOGIN_LEVELS levels, after the class guide banner;
+-- after a quest of a dungeon's
 -- page is handed in (a prerequisite: its follow-ups there may open), only for
 -- that dungeon, after DELAY seconds so the completed flag has caught up.
 -- Only a level-up loads the Codex (the dungeons' pages and levels): the login
@@ -65,7 +65,7 @@ UI.DungeonToast = DT
 local LOGIN_LEVELS = 2 -- on login, dungeons that came due within this many levels
 local MIN_OPEN = 3 -- with quests still to open at later levels, this many open now
 local MIN_WORTH = 0.1 -- the quests to take now are worth at least this share of a level
-local DELAY = 1.5 -- after a level-up, so the class quest heads-up has the card first
+local DELAY = 1.5 -- after a level-up or a hand-in, once the game's level and quest flags have caught up
 local SIDE = { Alliance = "A", Horde = "H" }
 
 local function D() return ns.Dungeons end
@@ -718,7 +718,7 @@ end)
 -- Events and the command
 ---------------------------------------------------------------------------
 
--- After the class quest heads-up (2 s) and the class guide banner (3 s);
+-- After the class guide banner (3 s);
 -- without the Codex loaded, once something loads it.
 local loggedIn, loginDue = false, false
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()

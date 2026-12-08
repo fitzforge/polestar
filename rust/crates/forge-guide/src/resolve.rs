@@ -556,7 +556,9 @@ fn quests_handing_over(data: &Data, item: &V) -> Vec<V> {
 /// The creatures the quest mechanics say a `use` goal's item works on: `use-item-on-mob` params naming `npcs`
 /// (data/forever/mechanics.json, `Data::mechanics`; #2238). Zorbin's Ultra-Shrinker shrinks Feralas's giants for
 /// Zapped Giants, whose objective counts only the residue the shrunken ones drop, so nothing else names the
-/// giants. The goal's quest's own params for the item; without a quest, every quest's, in quest id order.
+/// giants. And `summon-by-item` params naming the creatures the item is used `on` (#5333: Yeh'kinya's Bramble on a
+/// slain Rogue Vale Screecher calls up the Screecher Spirit, and the target list named the spirit alone). The
+/// goal's quest's own params for the item; without a quest, every quest's, in quest id order.
 fn item_targets(data: &Data, goal: &V) -> Vec<V> {
 	let item = goal.get("item");
 	if item.is_undef() || !data.mechanics.is_obj() {
@@ -566,8 +568,12 @@ fn item_targets(data: &Data, goal: &V) -> Vec<V> {
 		m.get("params")
 			.items()
 			.into_iter()
-			.filter(|p| p.get("kind").as_str() == Some("use-item-on-mob") && p.get("item").is_num())
-			.map(|p| (p.get("item").to_js_string(), p.get("npcs").items()))
+			.filter(|p| p.get("item").is_num())
+			.filter_map(|p| match p.get("kind").as_str() {
+				Some("use-item-on-mob") => Some((p.get("item").to_js_string(), p.get("npcs").items())),
+				Some("summon-by-item") => Some((p.get("item").to_js_string(), p.get("on").items())),
+				_ => None,
+			})
 			.collect()
 	};
 	let key = item.to_js_string();
