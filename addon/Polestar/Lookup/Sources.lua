@@ -1219,14 +1219,17 @@ if ns.On then
 end
 
 -- The best row for a guide: index given, else the first available guideable
--- row, else the first guideable one.
+-- row, else the first guideable one this character can ever use: never one
+-- of another faction, race or class (#5363: an Alliance druid's Satchel of
+-- Potions sent to Orgrimmar for the Horde's Changing Tastes).
+local NEVER = { faction = true, race = true, class = true }
 function Lookup.BestSource(list, index)
 	if index then return list[index] end
 	for _, r in ipairs(list) do
 		if r.available and r.guideable then return r end
 	end
 	for _, r in ipairs(list) do
-		if r.guideable then return r end
+		if r.guideable and not NEVER[r.why] then return r end
 	end
 	return nil
 end

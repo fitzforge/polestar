@@ -606,6 +606,10 @@ local function checkGoal(goal)
 	if goal.fromFaction ~= nil and goal.fromFaction ~= "A" and goal.fromFaction ~= "H" and goal.fromFaction ~= "AH" then
 		return "bad fromFaction"
 	end
+	-- A kill's NPC friendly to Alliance, Horde or both (#4433).
+	if goal.npcFaction ~= nil and goal.npcFaction ~= "A" and goal.npcFaction ~= "H" and goal.npcFaction ~= "AH" then
+		return "bad npcFaction"
+	end
 	-- Per spot, places in fromNpcs (`fromNpcsAt`, "1,2;3;;4"): digits, commas and semicolons only.
 	if goal.fromNpcsAt ~= nil and not (isStr(goal.fromNpcsAt) and goal.fromNpcsAt:find("^[%d,;]*$")) then return "bad fromNpcsAt" end
 	-- Quest work a later guide hands in: that guide's id.

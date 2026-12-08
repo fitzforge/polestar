@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 31] = [
+const QUEST_FIELDS: [&str; 33] = [
 	"title",
 	"level",
 	"minLevel",
@@ -570,10 +570,17 @@ const QUEST_FIELDS: [&str; 31] = [
 	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
 	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
 	"unseen",
+	// Its giver offers it only once a letter has reached the character's mailbox in a capital city, which comes when
+	// the character visits one after meeting its level and earlier quests (#5228: Fahrad's Fool Me Twice). The
+	// Codex's `b`: an accept built from the Codex says so on its goal.
+	"byLetter",
 	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
 	"kind",
 	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
 	"area",
+	// The item that calls the quest's ender up wherever it is used (#5239: Talvash's Phial of Scrying, whose scrying
+	// bowl takes Find the Gems). The Codex's `E<item>`: the hand-in guide hands it in where the player stands.
+	"endItem",
 ];
 
 struct Ck<'a> {
@@ -878,7 +885,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.err(&a, "must be text");
 					}
 				}
-				"escort" | "direct" | "unseen" => {
+				"escort" | "direct" | "unseen" | "byLetter" => {
 					if !matches!(v, V::Bool(_)) {
 						ck.err(&a, format!("{k} is true or false"));
 					}
@@ -903,7 +910,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.refers(&a, "quests", &v);
 					}
 				}
-				"sourceItem" => {
+				"sourceItem" | "endItem" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "items", &v);
 					}
@@ -1150,7 +1157,7 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 		let mut ns: Vec<String> = Vec::new();
 		for (i, st) in e.get("steps").items().iter().enumerate() {
 			let a = format!("{at}.steps[{i}]");
-			ck.keys(&a, st, &["n", "action", "target", "item", "count", "place", "fact", "confidence"]);
+			ck.keys(&a, st, &["n", "action", "target", "raises", "item", "count", "place", "fact", "confidence"]);
 			if !is_id(&st.get("n")) {
 				ck.err(format!("{a}.n"), "n is the step's number (1, 2, ...)");
 			} else {
@@ -1178,6 +1185,18 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 					Some(tb) if !t.get("id").is_nullish() => ck.refers(&format!("{a}.target.id"), tb, &t.get("id")),
 					Some(_) => {}
 					None => ck.err(format!("{a}.target.type"), "target type is npc, object or item"),
+				}
+			}
+			// What rises where the step's target dies (#4745: a Darrowshire Spirit from each ghoul and flayer).
+			let r = st.get("raises");
+			if r.truthy() {
+				if r.get("type").as_str() != Some("npc") || !is_id(&r.get("id")) {
+					ck.err(format!("{a}.raises"), "raises is { type: \"npc\", id }: the creature that rises where the target dies");
+				} else {
+					ck.refers(&format!("{a}.raises.id"), "npcs", &r.get("id"));
+				}
+				if t.get("type").as_str() != Some("npc") {
+					ck.err(format!("{a}.raises"), "raises needs a target of type npc: the creature whose death raises it");
 				}
 			}
 			let it = st.get("item");
@@ -2391,6 +2410,15 @@ mod tests {
 		assert_eq!(bad.len(), 1, "{bad:?}");
 	}
 
+	// #5228: a quest its giver offers only once a letter has come (Fool Me Twice): a flag, true or false.
+	#[test]
+	fn by_letter_is_a_flag_5228() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 5228" }, "note": "offered after the letter""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": "yes" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
 	// A quest's kind and log area for the Codex: one of its kinds, a whole AreaTable id.
 	#[test]
 	fn kind_is_one_of_the_codex_kinds_and_area_a_whole_number() {
@@ -2432,6 +2460,22 @@ mod tests {
 		assert_eq!(st, vec![("quests 10".into(), "applied"), ("items 40".into(), "applied"), ("items 41".into(), "redundant")]);
 	}
 
+	// Find the Gems (2201, #5239): Talvash's Phial of Scrying calls the scrying bowl up wherever it is used. `endItem`
+	// is a quest field the check accepts, naming an item the data has; the correction sets it.
+	#[test]
+	fn end_item_is_a_quest_field_naming_an_item_5239() {
+		let src = r#""source": [{ "kind": "recording", "ref": "8 people" }], "note": "the phial calls the bowl up""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 41 }}, {src} }} }} }}"#)), None, None);
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.endItem")), "{bad:?}");
+		let c = parse_json(r#"{ "quests": { "10": { "set": { "endItem": 40 } } } }"#).unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let Some(q) = quests.as_obj() else { panic!() };
+		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
+		assert_eq!(q.get("10").get("endItem").num(), 40.0);
+	}
+
 	#[test]
 	fn source_item_and_add_drops_name_ids_the_data_has() {
 		let src = r#""source": [{ "kind": "eg", "ref": "objective records" }, { "kind": "recording", "ref": "3 people" }], "note": "handed over""#;
@@ -2446,6 +2490,25 @@ mod tests {
 		assert!(bad.iter().any(|f| f.contains("quests.10.set.sourceItem")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.npc")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.creature")), "{bad:?}");
+	}
+
+	// #4745: a step's `raises` names the creature that rises where its target dies; both are NPCs the data has.
+	#[test]
+	fn a_step_s_raises_is_an_npc_the_data_has_raised_by_an_npc_target_4745() {
+		let m = |steps: &str| format!(r#"{{ "schema": 1, "quests": {{ "10": {{ "steps": [{steps}], "note": "x" }} }} }}"#);
+		let ok = m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 20 }, "fact": "It rises." }"#);
+		assert_eq!(findings(None, Some(&ok), None), Vec::<String>::new());
+		let bad = findings(
+			None,
+			Some(&m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 21 }, "fact": "a" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "object", "id": 30 }, "fact": "b" },
+				{ "n": 3, "action": "interact", "target": { "type": "object", "id": 30 }, "raises": { "type": "npc", "id": 20 }, "fact": "c" }"#)),
+			None,
+		);
+		assert_eq!(bad.len(), 3, "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[0].raises.id")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[1].raises") && f.contains("type: \"npc\"")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[2].raises") && f.contains("target of type npc")), "{bad:?}");
 	}
 
 	#[test]

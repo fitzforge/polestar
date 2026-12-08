@@ -3572,8 +3572,9 @@ end
 -- no place is priced, a place of a batch of several whose walk runs dry with no policy saying no is held back
 -- (deferred: costs[i] nil meanwhile, as while it waits its turn). Once a place is priced, a walk does reach the
 -- source, so the held places' failures are their own: false. A batch that prices none leaves them unpriced, as
--- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. A lone place (the
--- player's own walk) stays a refusal.
+-- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. No walk reaches such a
+-- source from anywhere asked (job.dry): a way of walks alone is no way, and the arrow points straight and says why
+-- (Nav/Travel.lua plan, #3409). A lone place (the player's own walk) stays a refusal.
 -- A batch that has spent Path.manyCap expansions stops before its next place: the places not priced yet are left
 -- unpriced (job.capped; costs[i] nil, the caller's estimates), never false. Whatever the maps hold that no rule above
 -- foresaw, a batch's search ends (#3605: before the pocket rule in run, 16 places ran to the detour bound, minutes of
@@ -3748,7 +3749,7 @@ function Safe.many(job)
 		turn = later
 	until #turn == 0 or job.capped
 	if not any and next(deferred) then
-		job.unjoined = true
+		job.unjoined, job.dry = true, true
 		job.revision = job.revision + 1
 	end
 	job.radius = huge

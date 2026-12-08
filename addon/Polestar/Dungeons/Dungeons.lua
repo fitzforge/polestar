@@ -639,11 +639,12 @@ end
 -- own pin there, in focus, until the map closes (Maps.ShowDungeonEntrance,
 -- #2780: the map opened on the zone with nothing to say where the way in is).
 function Dungeons.ShowOnMap(key)
-	local map, x, y, f = Dungeons.Entrance(key)
-	if not map then return false end
-	local opened = ns.Compat.OpenWorldMap(map)
+	local d = Dungeons.Get(key)
+	local e = d and d.entrance
+	if not (e and e.map) then return false end
+	local opened = ns.Compat.OpenWorldMap(e.map)
 	local M = ns.Maps
-	if opened and M and M.ShowDungeonEntrance then M.ShowDungeonEntrance(key, map, x, y, f) end
+	if opened and M and M.ShowDungeonEntrance then M.ShowDungeonEntrance(key, e.map, e.x, e.y, e.f, e.z) end
 	return opened
 end
 

@@ -1713,3 +1713,19 @@ fn an_era_spawn_at_the_same_place_as_a_live_spawn_on_another_map_is_the_live_one
 	.remove(0);
 	assert_eq!(out, json!({ "twin": 9002, "apart": 9001, "unplaced": 9002 }));
 }
+
+// #5363 (Skyborne Druid 51, Alliance, 0.4.4.2): the Satchel of Potions' Lookup guide sent an Alliance character
+// to Orgrimmar for Changing Tastes, a Horde quest, because no source was available and the guide fell back to the
+// first guideable one. The fallback still takes a source the character can't use yet (a level, a prerequisite), but
+// never one of another faction, race or class.
+#[test]
+fn the_best_source_never_falls_back_to_another_faction_s_race_s_or_class_s_quest_5363() {
+	let out = run(r#"
+		local B = Polestar.Lookup.BestSource
+		local horde = { guideable = true, available = false, why = "faction" }
+		local race = { guideable = true, available = false, why = "race" }
+		local later = { guideable = true, available = false, why = "level" }
+		emit({ none = B({ horde, race }) == nil, later = B({ horde, later }) == later })"#)
+	.remove(0);
+	assert_eq!(out, json!({ "none": true, "later": true }));
+}
