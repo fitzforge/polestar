@@ -2070,6 +2070,16 @@
 		] },
 		"4386": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quests.rs", "test": "nameplate_icons_mark_the_droppers_of_an_item_the_step_collects_for_a_quest_that_uses_it_4386" }
+		] },
+		"4392": { "tests": [
+			{ "node": "tests/profession-trainers.test.js", "test": "brodrigz's and Kira's reports (#4392, #4731): Barbaric Shoulders is learned only from Telonis and Una" }
+		] },
+		"4731": {"same": 4392},
+		"4563": { "tests": [
+			{ "node": "tests/profession-trainers.test.js", "test": "cjtylr's report (#4563): Artisan Leatherworking at Drakk Stonehand is placed on the Hinterlands' map" }
+		] },
+		"4507": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-escort.rs", "test": "with_other_work_of_the_step_nearer_the_arrow_stays_on_the_escort_4507" }
 		] }
 	},
 	"seedDrift": {
