@@ -151,6 +151,7 @@ step Gadgetzan
   accept 4504                         -- Tran'rek, north side of town: the tar is in Un'Goro
 
 step Gaeriyan
+  when onquest 3912
   tip Gaeriyan is a ghost at the graveyard just east of town: drink a Videre Elixir there, which kills you, release your spirit and talk to him as a ghost. Then run back to your body to come back to life: the gravestone stands nearby.
   use 11243 @54.0,28.7 map 1446       -- Videre Elixir
   turnin 3912

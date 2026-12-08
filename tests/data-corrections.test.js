@@ -59,6 +59,13 @@ test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit
 	assert.match(step.fact, /inside Dire Maul once/);
 });
 
+test("Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)", () => {
+	const [step] = require('../data/mechanics-public.json').quests[4903].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 9077]);
+	assert.match(step.fact, /Warlord Goretooth's Command/);
+	assert.match(step.fact, /from your bags/);
+});
+
 test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)', () => {
 	assert.equal(corrections.quests[78270].set.direct, true);
 	const [step] = require('../data/mechanics-public.json').quests[78270].steps;
@@ -68,6 +75,10 @@ test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of X
 
 test('Burbik Gearspanner sells no Fishing Pole: off its vendor list (#3037)', () => {
 	assert.deepEqual(corrections.items[6256].removeVendors, [5163]);
+});
+
+test('The Shadowtooth Emissary, not in Forever, has no place and sells nothing (#5418)', () => {
+	assert.deepEqual(corrections.npcs[222408].set, { roles: [], spawns: {} });
 });
 
 test('Child of Nature starts only with Alfina Nightgaze, and each A Thief\'s Reward only with its own side\'s festival NPC (#4225 sweep)', () => {
@@ -517,6 +528,13 @@ test('Daily Delivery is closed by Young Crocolisk Skins, its breadcrumb target (
 	assert.deepEqual(closedByOf(469, quests), [484]);
 });
 
+// TadusPro's report (#5208): with Cutting Teeth done and The New Horde never taken, The New Horde could not be picked
+// up. The server names Cutting Teeth as the next quest of both The New Horde and Your Place in the World.
+test('The New Horde is closed by Cutting Teeth, its breadcrumb target (#5208)', () => {
+	const quests = { 787: { id: 787, ...corrections.quests[787].set }, 788: { id: 788 } };
+	assert.deepEqual(closedByOf(787, quests), [788]);
+});
+
 // J's report (#1643): Connor Rivers stops offering James Hyal once They Call Him Smiling Jim is handed in (the world
 // DB's quest conditions), so the correction closes it on 1282 as well as on the quest it leads to.
 test('James Hyal is closed by They Call Him Smiling Jim as well as by its second part (#1643)', () => {
@@ -608,6 +626,15 @@ test('Dalaran Patrols waits for both Prison Break In and Key to the City, Shrewd
 	const blocks = (id) => blockingPrereqs({ id, start: { npc: [2410] }, ...corrections.quests[id].set });
 	assert.deepEqual(blocks(545), { all: [544, 93680], any: [] }, 'Magus Wordeen Voidglare: Dalaran Patrols');
 	assert.deepEqual(blocks(97287), { all: [], any: [96984] }, 'Magus Wordeen Voidglare: Shrewd Negotiations');
+});
+
+// #5184: Lord Grayson Shadowbreaker did not offer Ancient Equine Spirit with Collection of Goods and Grimand's Finest
+// Work handed in, and did one second after Exorcising Terrordale was; While you're here had offered it on Collection
+// of Goods alone.
+test('Ancient Equine Spirit waits for Exorcising Terrordale as well as Collection of Goods (#5184)', () => {
+	const set = (corrections.quests[7643] || {}).set || {};
+	const { all, any } = blockingPrereqs({ id: 7643, start: { npc: [928] }, preAny: [7642], ...set });
+	assert.deepEqual({ all, any }, { all: [7640, 7642], any: [] });
 });
 
 // Ataxia (#2337): Nerlokh offers Khan Jehn only once his Valley of Bones chain is done, ending with Checking Things Out
@@ -904,6 +931,16 @@ test('The Crossroads stall that changes by the day gives no Auction House or ban
 	for (const npc of [258878, 258880]) assert.deepEqual(corrections.npcs[npc].set.roles, [], `npc ${npc}`);
 });
 
+// #5282: the repair reminder sent a Horde player in Tarren Mill to Zixil (3537), who walks the Southshore to Tarren
+// Mill road (data/npc-floors.json: players opened his window at 13 spots about 735 yd end to end) and was not there;
+// Ott (3539), the weaponsmith who stays in Tarren Mill, repairs. Nearby only leaves out wanderers that are rares.
+test('Zixil, who walks the Hillsbrad road, is no sell or repair stop (#5282)', () => {
+	assert.deepEqual(corrections.npcs[3537].set.roles, []);
+	const floors = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'npc-floors.json'), 'utf8')).npcs.filter((n) => n.npc === 3537);
+	const far = Math.max(...floors.flatMap((a) => floors.map((b) => Math.hypot(a.wx - b.wx, a.wy - b.wy))));
+	assert.ok(floors.length >= 5 && far > 500, `Zixil's recorded spots: ${floors.length}, ${Math.round(far)} yd apart`);
+});
+
 // #3032: Nearby services' nearest vendor led to Orphan Matron Nightingale, whose vendor flag carries only the
 // Children's Week foods; 36 people's recorded windows with her had no merchant window.
 test('Orphan Matron Nightingale is no everyday vendor (#3032)', () => {
@@ -919,6 +956,14 @@ test('elites players only ever saw neutral are neutral to both sides, so no obje
 	for (const npc of [252695, 11102, 266878, 266880, 271742, 270571, 269699]) {
 		assert.equal(corrections.npcs[npc]?.set?.faction, 'AH', `npc ${npc}: neutral to both sides`);
 	}
+});
+
+// #5405: The Fate of a Loved One (94897) on Zephras Isle read "Kill Resaan Nimbuswalker for Resaan's Heirloom".
+// The reporter found Resaan a dead body the player interacts with; his faction template (35) is the one Ealaane
+// Nimbuswalker, who gives the quest to both factions, has. The compiled collect goal carried no side for him, and a
+// collect goal from an NPC with no side reads as a kill.
+test("Resaan Nimbuswalker is friendly to both sides, so Resaan's Heirloom is collected from him, not killed for (#5405)", () => {
+	assert.equal(corrections.npcs[259013]?.set?.faction, 'AH');
 });
 
 // #3028: Test of Lore's only line is to answer Braug Dimspirit's question, and a wrong answer teleports you to Camp
@@ -1267,4 +1312,48 @@ test('Right Place, Wrong Time (95285) is a talk with Sergeant Ulka before the ha
 	const objs = corrections.quests[95285].set.objectives;
 	assert.equal(objs.length, 1, 'one objective');
 	assert.deepEqual([objs[0].type, objs[0].id, objs[0].count], ['talk', 260383, 1]);
+});
+
+// #5280, #5369: on Forever the third piece of Three Kings of Flame is the Ash of Asharell from Executor Asharell
+// (Burning Steppes), not the Cinder of Cynders from the Duke in Silithus. Every class's Dungeon Set 2 guide goes there.
+test('Three Kings of Flame asks for the Ash of Asharell from Executor Asharell, and every Dungeon Set 2 guide goes to him (#5280, #5369)', () => {
+	const third = corrections.quests[8961].set.objectives[2];
+	assert.deepEqual([third.type, third.id, third.count], ['item', 279415, 1]);
+	assert.deepEqual(corrections.npcs[270451].set.spawns[1428].pts, [[72.6, 68.8]]);
+	const dir = path.join(__dirname, '..', 'guides', 'forever', 'class');
+	const guides = fs.readdirSync(dir).map((c) => path.join(dir, c, 'dungeon-set-2.guide')).filter((f) => fs.existsSync(f));
+	assert.equal(guides.length, 9);
+	for (const f of guides) {
+		const text = fs.readFileSync(f, 'utf8');
+		assert.match(text, /^ {2}kill 270451 @72\.6,68\.8 live group 5/m, f);
+		assert.match(text, /^ {2}collect 279415 quest 8961\.3 /m, f);
+		assert.doesNotMatch(text, /\b(15206|21989)\b/, f);
+	}
+});
+
+// #5209 (Shizo): Ewe Wandered Off's line ticks when a sheep is brought back to Mirt (74 ticks by 18 people in players'
+// recordings, all beside him, no sheep ever killed), so it is an event at Mirt, not a kill of the sheep.
+test('Ewe Wandered Off is six sheep brought back to Mirt, not six kills (#5209)', () => {
+	const [line] = corrections.quests[96674].set.objectives;
+	assert.deepEqual([line.type, line.id, line.count, line.map, line.x, line.y], ['event', null, 6, 2482, 15.8, 52.7]);
+	const [step] = require('../data/mechanics-public.json').quests[96674].steps;
+	assert.match(step.fact, /not killed/);
+	assert.match(step.fact, /back to him/);
+});
+
+// #5239 (virreviking): Find the Gems ends at Talvash's Scrying Bowl, which the phial calls up wherever the player is
+// (players' recordings: hand-ins at eight places by eight people, Ironforge, the Badlands and Un'Goro Crater).
+test('Find the Gems: use Talvash\'s Phial of Scrying anywhere and hand it in at the bowl (#5239)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[2201].steps;
+	assert.deepEqual([step.action, step.item], ['use-item', 7667]);
+	assert.match(step.fact, /wherever you are/);
+});
+
+// #5408 (imp): the hand-in guide's "Collect Bloodpetal Sprout" step said nothing about what the sprouts are for. Its
+// note (the Codex's how) now says: Muigin's follow-up to Haze of Evil, handed in at one talk, never in the log.
+test('Bloodpetal Sprouts says what the sprouts are for and that Muigin takes them in one talk (#5408)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[4144].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'object', 164958, 11315, 3]);
+	assert.match(step.fact, /follow-up to Haze of Evil/);
+	assert.match(step.fact, /never shows in your log/);
 });

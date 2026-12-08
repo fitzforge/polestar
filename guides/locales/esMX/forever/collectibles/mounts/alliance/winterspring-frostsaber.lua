@@ -12,7 +12,7 @@ return {
 
 	-- Step 2: Reins of the Winterspring Frostsaber
 	-- {faction:589} Wintersaber Trainers
-	["The Forever client lists it at 200g and level 60. It runs at full speed yet needs no riding training at all, only Honored with the {faction:589}, so you can skip the 1,000g Journeyman Riding if this is your fast mount."] = "El cliente de Forever lo lista a 200 de oro y nivel 60. Corre a toda velocidad pero no pide ningún entrenamiento de equitación, solo Honorable con los {faction:589}, así que puedes saltarte la Equitación de oficial de 1.000 de oro si esta es tu montura rápida.",
+	["The Forever client lists it at 200g and level 60. It runs at full speed yet needs no riding training at all, only Honored with the {faction:589}, so you can skip the 1,000g Journeyman Riding if this is your fast mount."] = "El cliente de Forever lo lista a 200 de oro y nivel 60. Corre a toda velocidad pero no pide ningún entrenamiento de equitación, solo Honorable con los {faction:589}, así que puedes saltarte el entrenamiento Oficial jinete de 1.000 de oro si esta es tu montura rápida.",
 	-- {npc:10618} Rivern Frostwind
 	["{npc:10618}, 200g"] = "{npc:10618}, 200g",
 

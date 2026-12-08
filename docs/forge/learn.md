@@ -132,6 +132,14 @@ whose end is known that failed; `runs`, `voters`, `counted`, `builds` as above; 
 one's time and failures on the escort's accept (`escortSecs`, `escortFail`: the Do it / Skip question,
 GUIDE_FORMAT.md, "Escort quests", #3439).
 
+`data/recorded/seen.json` (commit it), one quest per line: every quest a counted player was offered
+on Forever, Classic or Forever-new, whatever `--scope`: a giver's window listed it (`offer`
+`available`) or they accepted it. `voters` (everyone offered it), `counted` (counted voters), `status`
+trusted from `minVoters` counted voters (3) or one vouched voter, else gap; its `meta` line names the
+archive's revision, the newest upload it holds (`through`), sessions, voters, counted voters and
+`minVoters`. `forge record learn --only seen` writes this file alone (the rest of the snapshot stays
+as it is), so it can be refreshed without a snapshot PR.
+
 `data/recorded/meta.json`: the run's `scope`, the archive's revision (a hash of its session files),
 sessions used and left out, voters and counted voters, people merged, the verdicts' date, the data
 build, `egLink` (the EG Link commit, the positions used and its credit; null when not cached), every
@@ -158,6 +166,8 @@ evidence and no prerequisite or level conflict), and every fact that is not a co
 - `forge data codex`: a quest's prerequisites (Lookup's chains: "Needs", "Leads to") take the
   trusted and provisional `pre`, `notPre` and `notPreAny`; an objective takes its line's best spot
   (`map`, `x`, `y`; `provisional: true` for a gap fact, which never replaces a point our data has).
+  A quest seen.json trusts is `seen` (Lookup's Codex.Quest(id).seen); one any counted player was
+  offered loses the data's `unseen` mark ("Not seen on Forever yet").
 - `forge data build`: trusted `pre`, `notPre`, `notPreAny` and pinned trusted `minLevel` only, tagged
   `recorder:pre` / `recorder:minLevel`, then the corrections again.
 - `forge guide compile` (data/recorded beside the reference data): a `kill`, `collect` or

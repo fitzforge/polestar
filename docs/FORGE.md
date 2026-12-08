@@ -461,7 +461,7 @@ also sets a `tip`. For example, `group 7729` gates the Searing Gorge bounty on t
 choice for quest 7729. Use `has I` for an item in the bags or `has I xN` for a required count.
 Both `group` and `has` may be prefixed with `!`.
 The other forms are `level>=N` (levels 2 to 60, including fractional progress such as `level>=14.5`),
-`onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q` and `[!]knows S`. Here `Q` is a quest ID,
+`onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S` and `rep <Faction> <Standing>`. Here `Q` is a quest ID,
 `I` an item ID and `S` a spell ID. An optional `!` reverses the condition.
 
 Places and guide fixes are anchored on a quest's goal (a `when` on a flight step and `levels` on a

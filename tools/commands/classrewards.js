@@ -55,13 +55,6 @@ const ITEM_WEAPON = 2;
 const ITEM_ARMOR = 4;
 const ITEM_REAGENT = 15; // Miscellaneous, subclass Reagent: the shaman's totems
 const REAGENT_SUB = 1;
-// Each race's home: its starting zone and its capital (uiMapIDs). Skyborne
-// start on Zephras Isle and have no capital of their own.
-const HOME = {
-	Human: [1429, 1453], Dwarf: [1426, 1455], Gnome: [1426, 1455], NightElf: [1438, 1457],
-	Orc: [1411, 1454], Troll: [1411, 1454], Scourge: [1420, 1458], Tauren: [1412, 1456], Skyborne: [2521],
-};
-
 // A class quest: a few classes (at most four of the nine). A quest for every
 // class but one is a leveling quest with a class twin (Durotar's Vile
 // Familiars, 792, for all but Warlocks, who take 1485), not a class quest.
@@ -135,38 +128,19 @@ function classGuides(dir) {
 			if (itemLines > 1) reward.lines = lines.filter((r) => r.item).map((r) => r.item);
 		}
 		const quests = [];
-		const holds = {};
-		const opening = (g.header.levels && g.header.levels.min) || 1;
 		for (const step of g.steps || []) {
-			const hold = Math.max(opening, ...(step.goals || []).filter((goal) => goal.verb === 'level').map((goal) => Number(goal.level) || 0));
 			for (const goal of step.goals || []) {
 				const q = Number(goal.quest);
 				if (q && ['accept', 'turnin', 'complete'].includes(goal.verb) && !quests.includes(q)) quests.push(q);
-				if (q && goal.verb === 'accept' && !(q in holds)) holds[q] = hold;
 			}
 		}
-		out.push({ file: path.relative(ROOT, file), mask, reward, quests, holds });
+		out.push({ file: path.relative(ROOT, file), mask, reward, quests });
 	}
 	return out;
 }
 
-// A live-frame point (map percent on the client's map) on map m -> the same place in Era map percent, or null
-// without both frames (data/forever/map-frames.json: { era, forever }, each map's world bounds).
-function eraPoint(frames, m, pt) {
-	const live = frames && frames.forever && frames.forever[m];
-	const era = frames && frames.era && frames.era[m];
-	if (!live || !era || !pt || live.c !== era.c) return null;
-	const wx = live.top + ((live.bottom - live.top) * pt[1]) / 100;
-	const wy = live.left + ((live.right - live.left) * pt[0]) / 100;
-	const x = ((wy - era.left) / (era.right - era.left)) * 100;
-	const y = ((wx - era.top) / (era.bottom - era.top)) * 100;
-	if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) return null;
-	return [Math.round(x * 100) / 100, Math.round(y * 100) / 100];
-}
-
 // recorded: data/codex/recorded.json `rewards` ({ quest: { items, choices, voters, trusted } }): what players were
-// handed at the turn-in, in their recordings; a trusted row wins over the quest data's `web` items. frames:
-// data/forever/map-frames.json, to place a giver the data knows only on the live frame.
+// handed at the turn-in, in their recordings; a trusted row wins over the quest data's `web` items.
 // A guide's `reward item` lines are a set when every item is in one ItemSparse set, or, where the client's ItemSparse
 // has none of them (Dungeon Set 2's pieces, added after the client's build), when every one is armour; not several
 // items of no set (Call of Fire's totems) (#4856). itemSet: item -> its ItemSet (0: none; no entry: no row);
@@ -178,7 +152,7 @@ function isItemSet(lines, itemSet, armour = () => false) {
 	return s > 0 && lines.every((i) => itemSet.get(i) === s);
 }
 
-function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}, races = {}, recorded = {}, frames = null }) {
+function buildClassRewards({ quests, tdb, table, guides, recorded = {} }) {
 	// Spells: what a "teach" spell teaches, names, icons, kinds.
 	const effects = new Map();
 	for (const r of table('SpellEffect')) {
@@ -318,7 +292,7 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 
 	// Links between class quests of the same class and side: a quest both factions' chains lead to (The Tempest's
 	// Weapons, 79442, lists the Horde's Heed My Call and the Alliance's as `pre`) joins neither to the other.
-	const succ = new Map(), pred = new Map();
+	const succ = new Map();
 	const raceBits = (q) => BigInt(Number((quests[q] || {}).races) || 0);
 	const sameSide = (a, b) => {
 		const x = raceBits(a), y = raceBits(b);
@@ -327,9 +301,7 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 	const link = (a, b) => {
 		if (!a || !b || a === b || !mask.has(a) || !mask.has(b) || !(mask.get(a) & mask.get(b)) || !sameSide(a, b)) return;
 		if (!succ.has(a)) succ.set(a, new Set());
-		if (!pred.has(b)) pred.set(b, new Set());
 		succ.get(a).add(b);
-		pred.get(b).add(a);
 	};
 	for (const q of mask.keys()) {
 		const v = quests[q] || {};
@@ -421,125 +393,12 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 		const giver = giverOf.get(q);
 		out.push({ q, mask: mask.get(q), chain: find(q), reward: giver ? rewardOf(giver) : 0 });
 	}
-	// Where each rewarded chain starts, for the level-up heads-up
-	// (UI/ClassToast.lua), and who starts it for each race: a quest no class
-	// quest leads to and, in a class guide, the first quest of its chain the
-	// guide takes for those races (Forever's own chains link only part way).
-	const later = new Set();
-	// Race masks pass 32 bits (Skyborne): compared as BigInt.
-	const overlaps = (a, b) => a === 0n || b === 0n || (a & b) !== 0n;
-	for (const g of guides) {
-		const firsts = [];
-		for (const q of g.quests) {
-			if (!mask.has(q) || later.has(q)) continue;
-			const races = BigInt((quests[q] && quests[q].races) || 0);
-			const root = find(q);
-			if (firsts.some((f) => f.q !== q && f.root === root && overlaps(f.races, races))) later.add(q);
-			else firsts.push({ q, root, races });
-		}
-	}
-	// Each race and side of races.json: its bit and its home maps (HOME). A
-	// giver in a race's home is that race's; one in no race's home is for its
-	// whole side; one in another race's home is a last resort (Skyborne,
-	// without a capital of their own, take the Night Elves' and Tauren's).
-	const SIDE = { Alliance: 'A', Horde: 'H' };
-	const raceSides = [];
-	for (const [race, sides] of Object.entries(races)) {
-		for (const [side, r] of Object.entries(sides)) {
-			if (SIDE[side]) raceSides.push({ key: `${race}:${SIDE[side]}`, side: SIDE[side], bit: BigInt(r.bit), home: new Set(HOME[race] || []) });
-		}
-	}
-	const anyHome = new Set(Object.values(HOME).flat());
-	// Gear-set turn-ins get no heads-up: the dungeon and raid set pieces (Tier
-	// 0.5, Zul'Gurub, Ahn'Qiraj, Naxxramas, Silithus' Armaments of War) are
-	// class quests filed in the quest log under a zone, not under the class,
-	// at 58 and up, and pay gear, no spell. A chain a class guide takes keeps
-	// its heads-up (Quel'Serrar, Arcane Refreshment): the guide is the opt-in.
-	const guided = new Set();
-	for (const g of guides) for (const q of g.quests) if (mask.has(q)) guided.add(find(q));
-	// The heads-up comes when the class guide would let you take the quest: its
-	// accept step's level hold (Fitz's level rule, 0.4.0) when that is above the
-	// quest's own minimum. A level 1 start stays at 1 (no heads-up: the trainer
-	// gives it at the start).
-	const heldAt = new Map();
-	for (const g of guides) for (const [q, hold] of Object.entries(g.holds || {})) if (!heldAt.has(Number(q)) || hold < heldAt.get(Number(q))) heldAt.set(Number(q), hold);
-	const startLevel = (q, v) => {
-		const min = Number(v.minLevel) || Number(v.level) || 1;
-		return min > 1 ? Math.max(min, heldAt.get(q) || 0) : min;
-	};
-	const gearSet = (e, v) => {
-		const w = webOf(v);
-		const sort = Number(w && w.zone);
-		const level = Number(v.minLevel) || Number(v.level) || 0;
-		return sort > 0 && level >= 58 && !rewards[e.reward - 1].spell && !guided.has(e.chain);
-	};
-	const candidates = [];
-	for (const e of out) {
-		const q = e.q, v = quests[q];
-		if (!e.reward || pred.has(q) || later.has(q) || !v || gearSet(e, v)) continue;
-		const qraces = BigInt(v.races || 0);
-		const start = v.start || {};
-		const givers = [...(start.npc || []).map((id) => npcs[id]), ...(start.object || []).map((id) => objects[id])]
-			.filter((w) => w && w.name)
-			.map((w) => {
-				const spawns = w.spawns || {};
-				// Where the giver stands decides which races it is offered to: a spawn the recordings placed on the
-				// client's live frame (f 'l') is on that map too. The card's point stays an Era one: a giver with only
-				// live spawns (the 0.4.3 data has many) gets its live point carried onto the Era map (eraPoint).
-				const placed = Object.keys(spawns).filter((k) => (spawns[k].pts || []).length).map(Number);
-				const maps = placed.filter((m) => spawns[String(m)].f === 'e');
-				const g = { name: w.name, faction: w.faction, maps: placed };
-				const at = maps.includes(Number(v.zone)) ? Number(v.zone) : maps[0];
-				if (at) {
-					g.map = at;
-					[g.x, g.y] = spawns[String(at)].pts[0];
-				} else {
-					const live = placed.includes(Number(v.zone)) ? [Number(v.zone), ...placed] : placed;
-					for (const m of live) {
-						const p = spawns[String(m)].f === 'l' ? eraPoint(frames, m, spawns[String(m)].pts[0]) : null;
-						if (p) {
-							g.map = m;
-							[g.x, g.y] = p;
-							break;
-						}
-					}
-				}
-				return g;
-			});
-		for (const rs of raceSides) {
-			if (qraces !== 0n && (qraces & rs.bit) === 0n) continue;
-			let best = null;
-			givers.forEach((g, i) => {
-				if (g.faction && g.faction !== 'AH' && g.faction !== rs.side) return;
-				// 0: in the race's home; 1: in no race's home; 2: in another race's home; 3: nowhere known.
-				const rank = !g.maps.length ? 3 : g.maps.some((m) => rs.home.has(m)) ? 0 : g.maps.some((m) => anyHome.has(m)) ? 2 : 1;
-				if (!best || rank < best.rank) best = { rank, i };
-			});
-			if (best) candidates.push({ q, reward: e.reward, minLevel: startLevel(q, v), key: rs.key, rank: best.rank, giver: givers[best.i] });
-		}
-	}
-	// One start per reward and race: the best-placed giver, then the lowest level, then the lowest id.
-	const chosen = new Map();
-	for (const c of candidates) {
-		const k = `${c.reward}|${c.key}`;
-		const b = chosen.get(k);
-		if (!b || c.rank < b.rank || (c.rank === b.rank && (c.minLevel < b.minLevel || (c.minLevel === b.minLevel && c.q < b.q)))) chosen.set(k, c);
-	}
-	const byQuest = new Map();
-	for (const c of chosen.values()) {
-		if (!byQuest.has(c.q)) byQuest.set(c.q, { q: c.q, minLevel: c.minLevel, givers: [], races: {} });
-		const s = byQuest.get(c.q);
-		let i = s.givers.indexOf(c.giver);
-		if (i < 0) i = s.givers.push(c.giver) - 1;
-		s.races[c.key] = i + 1;
-	}
-	const starts = [...byQuest.values()].sort((a, b) => a.q - b.q);
-	return { quests: out, rewards, starts };
+	return { quests: out, rewards };
 }
 
 const lua = (v) => (v === null || v === undefined ? 'nil' : typeof v === 'string' ? JSON.stringify(v) : String(v));
 
-function toLua({ quests, rewards, starts = [] }) {
+function toLua({ quests, rewards }) {
 	const rrows = rewards.map((r) => {
 		const f = [`kind = ${lua(r.kind)}`, `show = ${lua(r.show)}`];
 		if (r.spell) f.push(`spell = ${r.spell}`, `spellName = ${lua(r.spellName)}`);
@@ -558,10 +417,13 @@ function toLua({ quests, rewards, starts = [] }) {
 	return [
 		header('lua', 'classrewards build', 'data/forever/quests.json, TrinityCore quest_template (data/sources/forever-tdb), the client tables and the guides\' `reward` lines'),
 		'-- What each class quest chain gives, for the class-quest card (UI/ClassCard.lua).',
+		'-- Built at the first read of a field of ns.ClassRewards (a class quest\'s card, the Engine asking',
+		'-- whether a quest is of an optional class chain): until then the login holds only this file\'s code, not its',
+		'-- tables, and once built the function that made them goes.',
 		'',
 		'local ADDON, ns = ...',
 		'',
-		'ns.ClassRewards = {',
+		'local function build() return {',
 		'\t-- kind: "ability" | "pet" | "mount" (a spell); "weapon" | "armor" | "item" (items, a choice when `choice`)',
 		'\trewards = {',
 		...rrows,
@@ -570,16 +432,19 @@ function toLua({ quests, rewards, starts = [] }) {
 		'\tquests = {',
 		...qrows,
 		'\t},',
-		'\t-- chain starts with a reward: quest = { min level, g = { giver, ... }, r = { ["<race>:<A|H>"] = giver index } };',
-		'\t-- a giver = { name, uiMapID, x, y } (Era map percent); a race takes this quest for the reward only where r names it',
-		'\tstarts = {',
-		...starts.map((s) => {
-			const g = s.givers.map((v) => `{ ${lua(v.name)}${v.map ? `, ${v.map}, ${v.x}, ${v.y}` : ''} }`).join(', ');
-			const r = Object.keys(s.races).sort().map((k) => `["${k}"] = ${s.races[k]}`).join(', ');
-			return `\t\t[${s.q}] = { ${s.minLevel}, g = { ${g} }, r = { ${r} } },`;
-		}),
-		'\t},',
-		'}',
+		'} end',
+		'',
+		'ns.ClassRewards = setmetatable({}, { __index = function(t, k)',
+		'\tsetmetatable(t, nil)',
+		'\tfor key, v in pairs(build()) do t[key] = v end',
+		'\treturn rawget(t, k)',
+		'end })',
+		'',
+		'-- The class quests\' ids, so a guide step\'s goals can ask whether a quest is one without building the table',
+		'-- (UI/ClassCard.lua: the guide window asks at every render).',
+		'ns.ClassQuestIds = [[',
+		...Array.from({ length: Math.ceil(quests.length / 20) }, (_, i) => quests.slice(i * 20, i * 20 + 20).map((e) => e.q).join(' ')),
+		']]',
 		'',
 	].join('\n');
 }
@@ -603,16 +468,12 @@ module.exports = {
 		const dataDir = path.resolve(values.data || DATA);
 		const sources = path.resolve(values.sources || SOURCES);
 		const quests = JSON.parse(fs.readFileSync(path.join(dataDir, 'quests.json'), 'utf8'));
-		const npcs = JSON.parse(fs.readFileSync(path.join(dataDir, 'npcs.json'), 'utf8'));
-		const objects = JSON.parse(fs.readFileSync(path.join(dataDir, 'objects.json'), 'utf8'));
-		const races = JSON.parse(fs.readFileSync(path.join(dataDir, 'races.json'), 'utf8'));
 		const recordedFile = path.join(ROOT, 'data', 'codex', 'recorded.json');
 		const recorded = fs.existsSync(recordedFile) ? JSON.parse(fs.readFileSync(recordedFile, 'utf8')).rewards || {} : {};
 		const tdbFile = path.join(sources, 'forever-tdb', 'extract.json');
 		const tdb = fs.existsSync(tdbFile) ? JSON.parse(fs.readFileSync(tdbFile, 'utf8')) : null;
 		const guides = classGuides(path.resolve(values.guides || path.join(ROOT, 'guides')));
-		const frames = JSON.parse(fs.readFileSync(path.join(dataDir, 'map-frames.json'), 'utf8'));
-		const data = { ...buildClassRewards({ quests, tdb, table: tableFinder(sources), guides, npcs, objects, races, recorded, frames }) };
+		const data = { ...buildClassRewards({ quests, tdb, table: tableFinder(sources), guides, recorded }) };
 		const out = path.resolve(values.lua || path.join(ROOT, 'addon', 'Polestar', 'UI', 'ClassRewards.lua'));
 		if (values.check) return reportSync({ [path.basename(out)]: toLua(data) }, path.dirname(out), { check: true, command: 'classrewards build' });
 		fs.mkdirSync(path.dirname(out), { recursive: true });

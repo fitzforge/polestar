@@ -10,6 +10,7 @@
 --     item of a quest in the current step; else a usable quest item in the
 --     bags that one of the step's open quests handed over when taken
 --     (Polestar.QuestDB; none without it), never one left from another quest.
+--     These fallbacks stop once the quest is ready to turn in.
 --     Never during a flight. Else, on an Enchanting guide's disenchanting
 --     step while its way is Disenchant greens you have, the first green item
 --     in the bags (QoL/DisenchantBag.lua, DisenchantBag.Offer): a macro,
@@ -1327,13 +1328,12 @@ local function logItem(questID)
 	return Client.ItemIDFromLink((GetQuestLogSpecialItemInfo(index)))
 end
 
--- Whether the button may offer item id for quest questID when no `use` goal
--- names it: an item in the bags with a use (the client's item spell), and
--- not one the quest asks to bring back. The Field Testing Kit Tanaris Field
--- Sampling hands over at the accept is such a one: the Untested Samples are
--- tested against it and it goes back with them, it is never used itself.
+-- Infer a usable item from the bags only while its quest has work left.
+-- Items the quest asks to bring back are excluded, like the Field Testing Kit
+-- that Tanaris Field Sampling hands over for testing the Untested Samples.
 local function offerable(questID, id)
 	if not (id and Client.ItemCount(id) > 0 and Client.ItemSpell(id)) then return false end
+	if ns.Compat.IsQuestReadyForTurnIn(questID) then return false end
 	local QDB = ns.QuestDB
 	if questID and QDB and QDB.IsLoaded and QDB.IsLoaded() and QDB.Asks and QDB.Asks(questID, id) then return false end
 	return true
@@ -1537,10 +1537,12 @@ local function rankedSource(rg, id)
 end
 
 -- Droppers as { id, name, chance } records, or as names with the records
--- beside them in meta (QuestDB.GetObjectiveMobs).
-local function addDroppers(list, rg, meta)
+-- beside them in meta (QuestDB.GetObjectiveMobs). order: the places in list
+-- to take them in (TL.nearOrder), else list's own order.
+local function addDroppers(list, rg, meta, order)
 	if type(list) ~= "table" then return end
-	for i = 1, #list do
+	for j = 1, #list do
+		local i = order and order[j] or j
 		local e = list[i]
 		if type(e) == "table" then
 			addName(e.name, e.id, rankedSource(rg, e.id), e.chance)
@@ -1549,6 +1551,61 @@ local function addDroppers(list, rg, meta)
 			addName(e, m and m.id, rankedSource(rg, m and m.id), m and m.chance)
 		end
 	end
+end
+
+-- The droppers near the player first (#4842). A goal built from the quest
+-- database (a pinned quest's objective, an off-route While you're here row)
+-- has no sources of its own, and its droppers come ranked by drop chance
+-- over the whole world, so with more of them than the list holds the ones
+-- around the player could take no row: of the eleven that drop Bloodscalp
+-- Ears, the Bloodscalp Hunter the player was fighting came seventh.
+-- TL.nearOrder: the places in list (droppers as addDroppers takes them) by
+-- how far the nearest spawn of each on the player's map is, then by chance;
+-- those with none there after them, by chance. nil without the player's
+-- place (an instance, a secret one) or spawn data: chance order. Kept per
+-- goal (TL.near[key]) while the player stays in the same cell of
+-- TL.NEAR_CELL map units (some 20-40 yards), so a refresh only reads where
+-- the player is.
+TL.near, TL.NEAR_CELL = {}, 1
+function TL.spawnNear(st, _, map, f, x, y)
+	if map ~= st.map then return end
+	local c, wx, wy = ns.Compat.MapToWorld(map, x, y, f)
+	if c == nil or c ~= st.c then return end
+	local d = (wx - st.wx) ^ 2 + (wy - st.wy) ^ 2
+	if not st.best or d < st.best then st.best = d end
+end
+function TL.nearOrder(qdb, key, list, meta)
+	local C = ns.Compat
+	if type(list) ~= "table" or not (key and qdb.EachSpawn and C.GetPlayerMapPosition) then return nil end
+	local map, x, y = C.GetPlayerMapPosition()
+	if not map then return nil end
+	local cx, cy, n = math.floor(x / TL.NEAR_CELL), math.floor(y / TL.NEAR_CELL), #list
+	local e = TL.near[key]
+	if e and e.map == map and e.cx == cx and e.cy == cy and e.n == n then return e.order end
+	local c, wx, wy = C.MapToWorld(map, x, y)
+	if not c then return nil end
+	e = e or { order = {}, dist = {} }
+	TL.near[key] = e
+	e.map, e.cx, e.cy, e.n = map, cx, cy, n
+	local st = { map = map, c = c, wx = wx, wy = wy }
+	local order, dist = wipe(e.order), wipe(e.dist)
+	for i = 1, n do
+		local v = list[i]
+		local id = type(v) == "table" and v.id or (type(meta) == "table" and type(meta[i]) == "table" and meta[i].id) or nil
+		st.best = nil
+		if id then qdb.EachSpawn(id, TL.spawnNear, st) end
+		order[i], dist[i] = i, st.best or false
+	end
+	table.sort(order, function(a, b)
+		local da, db = dist[a], dist[b]
+		if da and db then
+			if da ~= db then return da < db end
+		elseif da or db then
+			return da and true or false
+		end
+		return a < b
+	end)
+	return order
 end
 
 -- A goal's `fromNpcs` entry (raw goal rg), in the client's language by its id.
@@ -1660,11 +1717,15 @@ local function addGoalNames(gv, rg, qdb)
 	for i = 1, type(src) == "table" and #src or 0 do addSource(src[i], rg) end
 	local way = rg.gather or gv.gather
 	if qdb and not (type(way) == "table" and way.skill) then
+		-- With no sources of its own, the droppers near the player first
+		-- (TL.nearOrder); a goal with them keeps their order (#1616).
 		if gv.quest and rg.oi and qdb.GetObjectiveMobs then
 			local mobs, meta = qdb.GetObjectiveMobs(gv.quest, rg.oi)
-			addDroppers(mobs, rg, meta)
+			addDroppers(mobs, rg, meta, not src and TL.nearOrder(qdb, tonumber(gv.quest) and tonumber(rg.oi) and gv.quest * 100 + rg.oi, mobs, meta))
 		elseif (gv.item or rg.item) and qdb.GetItemDroppers then
-			addDroppers(qdb.GetItemDroppers(gv.item or rg.item), rg)
+			local item = gv.item or rg.item
+			local d = qdb.GetItemDroppers(item)
+			addDroppers(d, rg, nil, not src and TL.nearOrder(qdb, tonumber(item) and -item, d))
 		end
 	end
 end
@@ -1827,6 +1888,79 @@ function TL.extras(n)
 	end
 end
 
+-- TL.group[k]: the word name k's row stands for with the rest of its goal,
+-- or false. A goal with more kinds than the list has rows (eleven creatures
+-- drop Bloodscalp Ears, #4842) leaves the rest to ride on its rows (#4126),
+-- but a macro holds only two or three names after the row's own, and the
+-- swap to one that came close waits out the fight. When the goal's last row
+-- and every name it leaves over start with one word ("Bloodscalp "), that
+-- row targets by the word instead: the client's /target takes a name by its
+-- start, so one line reaches every kind of them, in a fight too. Its goal's
+-- other rows then try only their own names. Goals whose leftovers share no
+-- word spread them over their rows (TL.spread). Only for the target list's
+-- own call (TL.keep): the target button and the step key get their names as
+-- before, TL.group all false. TL.groupWord: that word, or nil.
+TL.group, TL.groupDone = {}, {}
+function TL.groupWord(name, more)
+	local word = name:match("^(%S+) ")
+	if not (word and #word >= 3 and Buttons.MacroSafeName(word)) then return nil end
+	local lead = word .. " "
+	for i = 1, #more do
+		if more[i]:sub(1, #lead) ~= lead then return nil end
+	end
+	return word
+end
+function TL.groups(list, n)
+	local more, marks, of, group, done = TL.more, TL.moreMark, TL.goalOf, TL.group, wipe(TL.groupDone)
+	for k = 1, n do group[k] = false end
+	if not TL.keep then return end
+	for k = n, 1, -1 do
+		local g = of[k]
+		if g and not done[g] then
+			done[g] = true
+			local word = #more[k] > 0 and TL.groupWord(list[k], more[k])
+			if word then
+				group[k] = word
+				for j = 1, k - 1 do
+					if of[j] == g then
+						wipe(more[j])
+						wipe(marks[j])
+					end
+				end
+			elseif #more[k] > 0 then
+				TL.spread(g, k)
+			end
+		end
+	end
+end
+
+-- The leftovers of goal g (every one of its rows holds them all, TL.extras)
+-- one row each, in turn from its first row to its last (k): a macro holds
+-- only two or three names after the row's own, so with every row trying the
+-- same ones first, the kinds past them were out of reach in a fight (#5305:
+-- more kinds than rows and no shared first word). Spread, five rows reach
+-- about ten of them, and a close one shows on its own row only.
+TL.spreadNames, TL.spreadMarks, TL.spreadRows = {}, {}, {}
+function TL.spread(g, k)
+	local more, marks, of, rows = TL.more, TL.moreMark, TL.goalOf, wipe(TL.spreadRows)
+	for j = 1, k do
+		if of[j] == g then rows[#rows + 1] = j end
+	end
+	local m = #rows
+	if m < 2 then return end
+	local names, flags = wipe(TL.spreadNames), wipe(TL.spreadMarks)
+	for p = 1, #more[k] do names[p], flags[p] = more[k][p], marks[k][p] end
+	for r = 1, m do
+		wipe(more[rows[r]])
+		wipe(marks[rows[r]])
+	end
+	for p = 1, #names do
+		local j = rows[(p - 1) % m + 1]
+		local at = #more[j] + 1
+		more[j][at], marks[j][at] = names[p], flags[p]
+	end
+end
+
 -- On the way to an NPC the player picked (Nav.Trip's npc: a nearby service
 -- such as Repair, a trainer), that NPC first among the names, as an NPC
 -- goal's (#4872): the arrow leads there, so the target button and the list
@@ -1852,8 +1986,10 @@ function TL.tripFirst()
 		TL.more[at] = wipe(TL.more[at] or {})
 		TL.moreMark[at] = wipe(TL.moreMark[at] or {})
 		if TL.keep and not TL.info[name] then TL.info[name] = { npc = who.id } end
+		TL.group[at] = false
 	end
-	for _, list in ipairs({ names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark }) do
+	-- TL.group too: TL.groups ran on the names in their old order.
+	for _, list in ipairs({ names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark, TL.group }) do
 		local v = list[at]
 		for k = at, 2, -1 do list[k] = list[k - 1] end
 		list[1] = v
@@ -1881,7 +2017,9 @@ end
 -- the usual radius order. -> names,
 -- verbs, npc ids (nil: not known), marks (true: elite, rare or boss by the
 -- guide's data), more (the names of each one's goal that took no place,
--- TL.extras), all by index. info: the target list's own call (the
+-- TL.extras; in the target list's own call, on a group row's goal only that
+-- row keeps them, TL.groups),
+-- all by index. info: the target list's own call (the
 -- refresh); only it sets what Buttons.TargetInfo has for each name, so the
 -- step key's and the interact stage's calls leave the rows' records be.
 function Buttons.TargetNames(view, raw, npcs, here, cap, info)
@@ -1934,10 +2072,22 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	end
 	-- The step's own mobs. Only they (and the aimed row's) decide whether
 	-- its NPCs are named: an Along the way kill or collect does not (#4884).
+	-- Not the mobs of a quest whose accept in this step is still open: they
+	-- give nothing yet, and the giver the arrow leads to is named instead
+	-- (#5222: at Muigin, the button named the Bloodpetal mobs before Muigin
+	-- and Larion was taken).
+	local toTake
+	for g = 1, own do
+		local gv = goals[g]
+		if gv.t == "accept" and gv.quest and QoL.Open(gv) then
+			toTake = toTake or {}
+			toTake[gv.quest] = true
+		end
+	end
 	for g = 1, own do
 		local gv = goals[g]
 		local rg = raws and raws[g] or gv
-		if QoL.Open(gv) and mobGoal(gv, rg) then
+		if QoL.Open(gv) and mobGoal(gv, rg) and not (toTake and gv.quest and toTake[gv.quest]) then
 			newGoal(gv.t, stepIndex, g)
 			addGoalNames(gv, rg, qdb)
 			named = named or #goalNames[goalCount] > 0
@@ -1993,11 +2143,86 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		npcSpots(goals, raws, own)
 		farWatch = npcsFar()
 		local firstStepNpc = aimedNpc and goalNames[1][1] and 2 or 1
-		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark) end
+		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark, TL.goalOf) end
 	end
+	TL.groups(names, #names)
 	if npcs then TL.tripFirst() end
 	TL.keep = false
 	return names, nameVerb, nameNpc, nameSpecial, TL.more
+end
+
+-- Names for the General-tab PolestarTarget macro. Its five candidates are ordered
+-- independently of the target button: all current-step names first, then
+-- Along the way, then the visible While you're here rows. Within each group,
+-- the arrow's goal leads and each goal gets one name before extra creatures.
+-- This uses the same name resolution as TargetNames but does not change the
+-- button's clicked-row, radius or NPC fallback rules.
+function Buttons.AccountTargetNames(view, raw)
+	TL.cap, TL.keep = MAX_NAMES, false
+	wipe(names)
+	wipe(nameVerb)
+	wipe(nameNpc)
+	wipe(nameSpecial)
+	wipe(nameSeen)
+	goalCount = 0
+	if not view then view, raw = QoL.CurrentStep() end
+	if not view then return names end
+	local qdb, E = loadedQuestDB(), ns.Engine
+	local stepIndex = view.index or (E and E.GetStepIndex and E.GetStepIndex())
+	local goals, raws = view.goals or {}, raw
+	local own = #goals
+	if E and E.GetAlong and E.AlongGoal then
+		local all, allRaw = {}, {}
+		for g = 1, own do all[g], allRaw[g] = goals[g], raw and raw[g] or goals[g] end
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				all[#all + 1] = gv
+				allRaw[#all] = E.AlongGoal(gv.step, gv.index) or gv
+			end
+		end
+		goals, raws = all, allRaw
+	end
+	for g = 1, own do
+		local gv, rg = goals[g], raws and raws[g] or goals[g]
+		if QoL.Open(gv) and (mobGoal(gv, rg) or NPC_VERBS[gv.t]) then
+			newGoal(gv.t, stepIndex, g)
+			if NPC_VERBS[gv.t] then
+				local N, id = ns.Names, gv.npc or rg.npc
+				addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+			else addGoalNames(gv, rg, qdb) end
+		end
+	end
+	arrowFirst(1)
+	interleave(1, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	local first = goalCount + 1
+	for g = own + 1, #goals do
+		local gv, rg = goals[g], raws and raws[g] or goals[g]
+		if QoL.Open(gv) and (mobGoal(gv, rg) or NPC_VERBS[gv.t]) then
+			newGoal(gv.t, gv.step, gv.index)
+			if NPC_VERBS[gv.t] then
+				local N, id = ns.Names, gv.npc or rg.npc
+				addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+			else addGoalNames(gv, rg, qdb) end
+		end
+	end
+	arrowFirst(first)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	first = goalCount + 1
+	if E and E.GetWhileHereList and E.AlongGoal then
+		for _, gv in ipairs(E.GetWhileHereList()) do
+			local rg = E.AlongGoal(gv.step, gv.index) or gv
+			if QoL.Open(gv) and (mobGoal(gv, rg) or NPC_VERBS[gv.t]) then
+				newGoal(gv.t, gv.step, gv.index)
+				if NPC_VERBS[gv.t] then
+					local N, id = ns.Names, gv.npc or rg.npc
+					addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+				else addGoalNames(gv, rg, qdb) end
+			end
+		end
+	end
+	arrowFirst(first)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	return names
 end
 
 -- The mobs of the While you're here rows alone, the way TargetNames adds
@@ -2172,8 +2397,12 @@ end
 -- from the end; the preferred name, the ping and the mark stay. keep: no
 -- "/cleartarget [nocombat][dead]", for a press on a living unit of the
 -- preferred name (Buttons.WireCycle): /targetexact then moves on to the next
--- unit of that name.
-function Buttons.TargetMacro(list, preferred, mark, ping, keep)
+-- unit of that name. group: a word the names start with (a target list row
+-- that stands for its goal's other names, TL.groups, #4842): after the names,
+-- "/target [noexists] <word>" takes any unit whose name starts with it (the
+-- client's /target matches a name by its start), with its own corpse line;
+-- it stays when names are dropped to fit.
+function Buttons.TargetMacro(list, preferred, mark, ping, keep, group)
 	local n = #list
 	if n == 0 then return nil end
 	local order = {}
@@ -2183,7 +2412,8 @@ function Buttons.TargetMacro(list, preferred, mark, ping, keep)
 	end
 	local count = #order
 	if count == 0 then return nil end
-	local tail = (ping and ("\n" .. ping) or "") .. (mark and ("\n" .. mark) or "")
+	local tail = (Buttons.MacroSafeName(group) and ("\n/target [noexists] " .. group .. "\n/cleartarget [dead]") or "")
+		.. (ping and ("\n" .. ping) or "") .. (mark and ("\n" .. mark) or "")
 	local text
 	repeat
 		local lines = {}
@@ -2237,8 +2467,10 @@ end
 -- folded row's macro tries first (one that came close); rowsFolded: the fold
 -- the rows last took (applyRows); more: by index, { name, mark } for each
 -- name of its goal that took no row (Buttons.TargetNames' more); rowFirst:
--- by row, the one of those a row's macro tries first (one that came close).
-local target = { list = {}, verbs = {}, ids = {}, marks = {}, sig = nil, namesSig = "", cycle = 1, info = {}, foldFirst = nil, more = {}, rowFirst = {} }
+-- by row, the one of those a row's macro tries first (one that came close);
+-- group: by index, the word a row stands for its goal's other names by
+-- (TL.group), or false.
+local target = { list = {}, verbs = {}, ids = {}, marks = {}, sig = nil, namesSig = "", cycle = 1, info = {}, foldFirst = nil, more = {}, rowFirst = {}, group = {} }
 
 -- The mark the target button's name i (default: the one the next
 -- click tries first) takes: "npc" for an NPC goal's name, else "mob".
@@ -2285,14 +2517,16 @@ end
 -- Buttons.MarkedMacro(list, ..., kindOf), or with a single name and kindOf a
 -- kind ("mob" or "npc"), TargetMacro's with that kind's mark; pingText: the
 -- same with Buttons.PingLine() for its right click (nil or false: the button
--- has none, a right click runs nothing new). nil text: no macro.
-function Buttons.SetPress(b, list, kindOf, text, pingText)
+-- has none, a right click runs nothing new). nil text: no macro. group: the
+-- word its macro also targets by (TargetMacro's group), so a press that
+-- moves on from one of list keeps it.
+function Buttons.SetPress(b, list, kindOf, text, pingText, group)
 	if not text then
 		b.press = nil
 		return
 	end
 	local p = b.press or {}
-	p.list, p.kindOf, p.text, p.ping = list, kindOf, text, pingText or nil
+	p.list, p.kindOf, p.text, p.ping, p.group = list, kindOf, text, pingText or nil, group or nil
 	b.press = p
 end
 
@@ -2331,7 +2565,7 @@ function Buttons.WireCycle(b, attr)
 		local ping = (right and Buttons.PingLine()) or (not right and p.ping and Buttons.QuestPingLine()) or nil
 		if type(p.kindOf) == "string" then
 			kind, mixed = p.kindOf, false
-			text = Buttons.TargetMacro(p.list, i, Buttons.MarkLine(kind), ping, true)
+			text = Buttons.TargetMacro(p.list, i, Buttons.MarkLine(kind), ping, true, p.group)
 		else
 			text, kind, mixed = Buttons.MarkedMacro(p.list, i, p.kindOf, ping, true)
 		end
@@ -2789,6 +3023,12 @@ do
 						break
 					end
 				end
+				-- A group row (TL.groups, #4842) reaches every one of them by its
+				-- word already, but its exact line goes to the close one too, so
+				-- the click targets the one the row shows (out of combat; in a
+				-- fight only what it shows follows). It shows the close one's name
+				-- and face, else the word and how many kinds it stands for
+				-- (r.label).
 				local want = close ~= r.tries[1] and close or nil
 				if want ~= target.rowFirst[i] then
 					target.rowFirst[i] = want
@@ -2801,8 +3041,9 @@ do
 						break
 					end
 				end
-				if pick ~= r.applied then
-					r.applied, r.info = pick, target.info[pick]
+				local label = not close and r.group or nil
+				if pick ~= r.applied or label ~= r.label then
+					r.applied, r.info, r.label = pick, target.info[pick], label
 					paintText(r)
 					repainted = true
 				end
@@ -2910,13 +3151,14 @@ do
 
 	-- The rows' counts, with the name and the item line stopping short of them.
 	-- Plain text: it follows every kill and loot, in combat too.
-	-- A row's name and item line from r.applied and r.info.
+	-- A row's name and item line from r.applied and r.info; a group row's word
+	-- and count (r.label) in place of the name while none of its kinds is close.
 	paintText = function(r)
 		local note = rowNote(r.info)
 		-- The id the list holds for the name (r.looks), else the name's record's.
 		local look = r.looks and r.applied and r.looks[r.applied]
 		r.npc = (look and look[2]) or (r.info and r.info.npc) or nil
-		r.Name:SetText(r.applied or "")
+		r.Name:SetText(r.label or r.applied or "")
 		r.Note:SetText(note or "")
 		TL.layout(r)
 	end
@@ -3074,8 +3316,8 @@ do
 		end
 		local fold = folded() and #list > 1
 		for i = 1, #TL.rows do
-			local r, name, text, pingText, kind, mixed, pressList = TL.rows[i], list[i], nil, nil, nil, false, nil
-			r.names, r.all, r.infos, r.looks, r.tries, r.held = nil, nil, nil, {}, nil, nil
+			local r, name, text, pingText, kind, mixed, pressList, group = TL.rows[i], list[i], nil, nil, nil, false, nil, nil
+			r.names, r.all, r.infos, r.looks, r.tries, r.held, r.group, r.label = nil, nil, nil, {}, nil, nil, nil, nil
 			if fold then
 				-- Folded: the first row tries the names in the list's order, as the
 				-- target button does, from one that came close (target.foldFirst),
@@ -3114,19 +3356,29 @@ do
 				r.looks[name] = { target.verbs[i], target.ids[i], target.marks[i] }
 				-- After its own name, the names of its goal that took no row
 				-- (#4126), from one of them that came close (target.rowFirst),
-				-- so the click targets the one the row shows.
+				-- so the click targets the one the row shows. A group row
+				-- (TL.groups, #4842) holds only one of them, its own name or the
+				-- close one, then targets them all by their first word.
 				local more, tries, first = target.more[i], { name }, 1
+				group = target.group[i] or nil
 				for k = 1, more and #more or 0 do
 					local n = more[k][1]
 					tries[k + 1] = n
 					r.looks[n] = { target.verbs[i], target.info[n] and target.info[n].npc, more[k][2] }
 					if n == target.rowFirst[i] then first = k + 1 end
 				end
-				text = Buttons.TargetMacro(tries, first, mark, Buttons.QuestPingLine())
-				pingText = Buttons.TargetMacro(tries, first, mark, Buttons.PingLine())
+				local held = group and { tries[first] } or tries
+				text = Buttons.TargetMacro(held, group and 1 or first, mark, Buttons.QuestPingLine(), nil, group)
+				pingText = Buttons.TargetMacro(held, group and 1 or first, mark, Buttons.PingLine(), nil, group)
 				if text and #text > MACRO_LIMIT then text, pingText = nil, nil end
 				if pingText and #pingText > MACRO_LIMIT then pingText = text end
-				if text and #tries > 1 then
+				if text and group then
+					-- It stands for every name of them: the row shows the first
+					-- that is close, else the word and how many kinds (paintFaces).
+					r.tries, r.held = tries, tries
+					r.group = L["%s ×%d"]:format(group, #tries)
+					r.label = r.group
+				elseif text and #tries > 1 then
 					-- The names its macro holds, in its order: the row shows the
 					-- first of them that is close (paintFaces).
 					local n = select(2, (pingText or text):gsub("/targetexact", ""))
@@ -3138,7 +3390,7 @@ do
 			end
 			Buttons.SetMacros(r, text, pingText)
 			-- Its presses: the folded row's names, or its own and its goal's (Buttons.WireCycle).
-			Buttons.SetPress(r, text and (fold and list or pressList), fold and targetKind or kind, text, pingText)
+			Buttons.SetPress(r, text and (fold and list or pressList), fold and targetKind or kind, text, pingText, group)
 			r.applied = text and name or nil
 			-- The mark the row's click puts on (Buttons.AdvanceMark).
 			r.kind = r.applied and kind or nil
@@ -3157,12 +3409,14 @@ do
 	end
 
 	local function rowTooltip(r, tip)
-		tip:SetText(r.applied or "")
+		tip:SetText(r.label or r.applied or "")
 		local info = r.info
 		local note = rowNote(info, true)
 		local count = countText(info)
 		if note and count then note = L["%s · %s"]:format(note, count) end
 		if note or count then tip:AddLine(note or count, 1, 1, 1) end
+		-- A group row (#4842): the kinds its word stands for.
+		if r.group then tip:AddLine(L["Targets any of: %s"]:format(concat(r.tries, ", ")), 1, 1, 1, true) end
 		if r.all and #r.all > 1 then
 			tip:AddLine(L["Folded: targets the first of %d names that is close. Left-click the Polestar mark to show them all."]:format(#r.all), 1, 1, 1, true)
 		end
@@ -4136,15 +4390,18 @@ local function refresh()
 		-- mob's (or an elite) takes the other mark, ping and colour.
 		parts[#parts + 1] = list[i] .. "\t" .. tostring(info and info.npc) .. "\t" .. tostring(TL.rowNote(info))
 			.. "\t" .. tostring(verbs and verbs[i]) .. "\t" .. tostring(marks and marks[i]) .. "\t" .. tostring(ids and ids[i])
-			-- And the names of its goal that took no row: its row tries them (#4126).
-			.. "\t" .. concat(more[i], ",")
+			-- And the names of its goal that took no row: its row tries them (#4126),
+			-- or targets them by their first word (TL.group, #4842).
+			.. "\t" .. concat(more[i], ",") .. "\t" .. tostring(TL.group[i])
 	end
 	local sig = concat(parts, "\n")
 	if sig ~= target.sig then
 		target.sig = sig
 		local copy, cv, ci, cm, info, cmore = {}, {}, {}, {}, {}, {}
+		target.group = {}
 		for i = 1, #list do
 			copy[i], cv[i], ci[i], cm[i] = list[i], verbs[i], ids[i], marks[i]
+			target.group[i] = TL.group[i] or false
 			info[list[i]] = Buttons.TargetInfo(list[i])
 			-- The names its row tries after it, each with its mark.
 			cmore[i] = {}
@@ -4175,6 +4432,7 @@ local function refresh()
 		if fresh then info.progress, info.chance = fresh.progress, fresh.chance end
 	end
 	TL.paintCountsChanged()
+	if QoL.UpdateTargetAccountMacro then QoL.UpdateTargetAccountMacro(view, raw) end
 
 	-- Not tied to the step: a rare can turn up on any of them.
 	local R = ns.Rares

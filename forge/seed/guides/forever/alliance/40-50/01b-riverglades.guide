@@ -37,7 +37,7 @@ step Ironforge flight master
   when zone "Dun Morogh"
   zone Ironforge
   tip The Stranglethorn guide leaves Dwarves and Gnomes at their riding trainer in Dun Morogh: ride back west into Ironforge, where the flight to Lakeshire leaves from the gryphon master.
-  goto 55.9,47.9 "Ironforge flight master"
+  goto 55.9,47.9 "Ironforge flight master" era
 
 step Into the Riverglades
   when !zone "Riverglades"
@@ -766,7 +766,7 @@ step Stormwind flight master
   only Shaman
   when zone "Stormwind City"
   zone Stormwind City
-  goto 66.3,62.7 "Stormwind flight master"
+  goto 66.3,62.7 "Stormwind flight master" era
 
 step Shaman trainer
   only Shaman
@@ -780,7 +780,7 @@ step Leave Stormwind
   when zone "Stormwind City"
   zone Stormwind City
   tip The next guide starts in the Badlands, south of Loch Modan: fly to Thelsamar. Stormwind's gryphon master stands in the Trade District.
-  goto 66.3,62.7 "Stormwind flight master"
+  goto 66.3,62.7 "Stormwind flight master" era
   fly "Thelsamar"
   zone Loch Modan
 
