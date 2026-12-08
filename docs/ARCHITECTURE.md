@@ -7979,9 +7979,16 @@ until a step, the guide, the log, a skill, the Codex, an item the client
 sent, the setting changes, or a price cache updates; the counts are taken again when only the bags
 change (`BAG_UPDATE_DELAYED`, `MATERIALS_COUNTS`), so a merchant's or a
 mailbox's run of bag updates costs a count, never the rule. A pass decodes
-each quest's objectives once. `AUCTION_BUYS_CHANGED(arrived)` fires once
+each quest's objectives once. `AUCTION_BUYS_CHANGED(arrived, same)` fires once
 after a burst of those; `arrived` is true when something a judgement waited
-for came (an item, the quest database, the Codex).
+for came (an item, the quest database, the Codex). A burst of bag updates
+only fires when a list read before it now reads otherwise; a burst that
+judged again (a step, the log) always fires, with `same` true when every
+list handed out before or during it reads the same now (only a list a
+reader had judged again since: the compare never judges by itself, which
+asks the client for items and may load the Codex). The guide window
+refills its card only without `same` (#4082: a step change judged the lists
+again and refilled the card each time, though they mostly read the same).
 
 On screen (`UI/AuctionBuys.lua`), both cards on the heads-up card
 (`UI/ClassToast.lua`; its icon row carries items: the game's tooltip, the
