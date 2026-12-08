@@ -207,7 +207,9 @@ function UI.GuideWindowScene(band)
 		paintFade(self.Fade)
 	end
 	local G = UI.GuideFrame.Copy(c, SAMPLE)
-	c.Copy, c.Window = G, G.frame
+	local box = CreateFrame("Frame", nil, c)
+	box:EnableMouse(false)
+	c.Copy, c.Window, c.WindowBox = G, G.frame, box
 
 	-- Every setting applied to the copy anew and its sample drawn; the parts
 	-- it made since take their hotspots and lights.
@@ -250,9 +252,16 @@ function UI.GuideWindowScene(band)
 			drop = rawget(self, "psTopAligned") and 0 or (room - y) / 2
 		end
 		local snap = ns.UI.Preview.Snap
+		local fx = snap(F, (width / k - w - ol) / 2 + ol)
+		local fy = snap(F, scroll - drop - ot)
 		F:SetScale(k)
 		F:ClearAllPoints()
-		F:SetPoint("TOPLEFT", self, "TOPLEFT", snap(F, (width / k - w - ol) / 2 + ol), snap(F, scroll - drop - ot))
+		F:SetPoint("TOPLEFT", self, "TOPLEFT", fx, fy)
+		local top = min(0, fy * k)
+		local bottom = max(-self.psHeight, fy * k - F:GetHeight() * k)
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", self, "TOPLEFT", fx * k, top)
+		box:SetSize(max(1, w * k), max(1, top - bottom))
 		self.psScale, self.psScroll = k, scroll
 		local seen = scroll + self.psHeight / k
 		for _, p in ipairs(placed) do
@@ -328,7 +337,7 @@ function UI.GuideWindowScene(band)
 			bars[#bars + 1] = b.Label
 			bars[#bars + 1] = b.Range
 		end
-		local window, moving = { F }, { person }
+		local window, moving = { c.WindowBox or F }, { person }
 		for _, r in ipairs(rows) do moving[#moving + 1] = r end
 		local details = { P.after.Text }
 		for _, s in ipairs(subs) do details[#details + 1] = s end
@@ -342,7 +351,7 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
@@ -366,8 +375,10 @@ function UI.GuideWindowScene(band)
 			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
 			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
-			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
+			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = details, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
+			-- The cards stand round the window: the window lights.
+			["guideWindow.cardsPlace"] = window,
 		}) do
 			light(key, parts)
 		end
@@ -509,7 +520,7 @@ local SPECS = {
 		{ kind = "slider", key = "ui.scale", label = L["Scale"], min = 0.6, max = 1.6, step = 0.05, format = percent,
 			help = L["The whole guide window, text and all."],
 			search = "size, bigger, smaller, zoom, scale, huge, tiny, window scale" },
-		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.8, max = 1.4, step = 0.05, format = percent, new = NEW,
+		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.5, max = 1.5, step = 0.05, format = percent, new = NEW,
 			help = L["The size of the guide window's text, apart from its scale and the rest of Polestar's text (Theme > Text). The class quest card keeps that general size. Changes at once. Right-click to reset."],
 			search = "text size, font size, bigger text, smaller text, readability, larger, huge, tiny, guide text" },
 		{ kind = "slider", key = "ui.width", label = L["Width"], min = 260, max = 560, step = 10, format = "%d",
@@ -530,6 +541,10 @@ local SPECS = {
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
 			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.compact") end,
+			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, party line" },
 	} },
 	{ page = PAGE, tab = L["Window"], section = L["Behaviour"], controls = {
 		{ kind = "dropdown", key = "ui.combat", label = L["In combat"], help = L["What the window does while you fight."],
@@ -706,6 +721,9 @@ local SPECS = {
 		{ kind = "toggle", key = "ui.wholeStep", label = L["Show the whole step"],
 			help = L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."],
 			search = "whole step, every goal, all goals, one person at a time, hub, expand" },
+		{ kind = "toggle", key = "ui.goalDropChance", label = L["Drop chance on goals"],
+			help = L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."],
+			search = "drop chance, drop rate, loot chance, percent, collect, quest item" },
 		{ kind = "toggle", key = "guideWindow.foldDone", label = L["Fold finished goals"], new = "0.4.4",
 			-- Only a layout that keeps finished goals in place (its defaults name it) offers it.
 			disabled = function()
@@ -715,7 +733,7 @@ local SPECS = {
 				return not (info and info.defaults and info.defaults["guideWindow.foldDone"] ~= nil)
 			end,
 			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."],
-			help = L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."],
+			help = L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."],
 			search = "fold, done goals, finished goals, completed objectives, compact, collapse, hide done, atlas" },
 		{ kind = "slider", key = "guideWindow.lastSteps", label = L["Steps before"], min = 0, max = 5, step = 1, format = "%d", new = NEW,
 			help = L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."],
@@ -794,6 +812,21 @@ local SPECS = {
 				{ value = "folded", label = L["Under the window, folded"] },
 				{ value = "rail", label = L["On the timeline"] },
 				{ value = "foot", label = L["In the foot"] },
+			} },
+		{ kind = "dropdown", key = "guideWindow.cardsPlace", label = L["Cards"], new = "0.4.5",
+			-- Only a layout that stacks cards round the window (its defaults name it) offers it.
+			disabled = function()
+				local T = ns.Theme
+				local id = T and T.LayoutId and T.LayoutId()
+				local info = id and T.LayoutInfo and T.LayoutInfo(id)
+				return not (info and info.defaults and info.defaults["guideWindow.cardsPlace"])
+			end,
+			offWhy = L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."],
+			help = L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."],
+			search = "cards, popups, notices, optional, while you're here, along the way, above, below, under the window",
+			choices = {
+				{ value = "above", label = L["Above the window"] },
+				{ value = "below", label = L["Below the window"] },
 			} },
 	} },
 	-- The Still to do rows over Along the way (#3303).

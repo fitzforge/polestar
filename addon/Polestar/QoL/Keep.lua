@@ -166,7 +166,11 @@ if H and H.ItemLines then
 		if not block then return end
 		local h = block.header
 		H.AddLine(tooltip, h[1], nil, h[2], h[3], h[4])
-		for _, l in ipairs(block.lines) do H.AddLine(tooltip, "  " .. l[1], nil, l[2], l[3], l[4]) end
+		local tipText = ns.Theme and ns.Theme.TipText
+		for _, l in ipairs(block.lines) do
+			local text = "  " .. l[1]
+			tooltip:AddLine(tipText and tipText(text) or text, l[2], l[3], l[4], true)
+		end
 	end)
 end
 

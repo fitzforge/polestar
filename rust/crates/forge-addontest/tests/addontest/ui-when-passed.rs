@@ -3,8 +3,8 @@
 //! Own.markPassed). The step browser (UI/StepList.lua) says "Not for you: " and why (the view's `passed`,
 //! Own.passedLine), naming the guide of the route that takes the quest when it is another guide
 //! (RoutePlan.TakenIn), with no Unskip; a step the player skipped keeps "You skipped this step." and its Unskip,
-//! whatever its `when` does later. The guide window's banner offers no unskip for a passed step either, and the end
-//! card (GF.EndQuestLines) lists the quest chains the guide left out. Full addon, stub world, a fixture route.
+//! whatever its `when` does later. The guide window's banner offers no unskip for a passed step either; the Guide
+//! complete page names none of them (the step list does). Full addon, stub world, a fixture route.
 
 use forge_addontest::{emitted, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::{json, Value};
@@ -108,11 +108,18 @@ function marks(id)
 	end
 	return { skipped = keys(st.skipped[id]), passed = keys(st.whenPassed[id]) }
 end
--- The end card's left-out line: its text when shown, else false.
-function leftOut()
+-- The Guide complete page's text, every line of it shown, joined.
+function pageText()
 	GF.Layout(); flush()
-	local l = GF.parts.empty.LeftOut
-	return l:IsShown() and plain(l:GetText()) or false
+	local out = {}
+	local function walk(f)
+		for _, r in ipairs({ f:GetRegions() }) do
+			if r.GetText and r:IsShown() and r:GetText() then out[#out + 1] = plain(r:GetText()) end
+		end
+		for _, c in ipairs({ f:GetChildren() }) do if c:IsShown() then walk(c) end end
+	end
+	walk(GF.parts.empty)
+	return table.concat(out, "\n")
 end
 "#;
 
@@ -273,49 +280,20 @@ fn the_banner_on_a_step_the_route_passed_offers_the_way_back_not_an_unskip_4158(
 	assert_eq!(out["mine"], json!([1, ["You skipped this step.", "Unskip it"]]), "{out}");
 }
 
+// Fitz (2026-12-02): the Guide complete page names no chain the guide left out ("Left out: <NPC> · needs <quest>"):
+// the step list says it on each step, as before.
 #[test]
-fn the_end_card_lists_the_chains_left_out_other_guides_first_and_counts_what_it_does_not_show_4158() {
+fn the_complete_page_names_no_chain_left_out_the_step_list_says_it_4158() {
 	let out = run(&(SKIP_FIRST.to_owned()
 		+ r#"
 		w.accept(96); flush(); flush()
 		local empty = GF.parts.empty
-		local r = { out = leftOut(), title = plain(empty.Title:GetText()), late = cards(11)[11] }
-		local _, _, _, _, ty = empty.Text:GetPoint(1)
-		local _, _, _, _, ly = empty.LeftOut:GetPoint(1)
-		r.below = ly < ty
-		emit(r)
+		local text = pageText()
+		emit({ title = plain(empty.Title:GetText()), leftOut = text:find("Left out", 1, true) ~= nil, late = cards(11)[11] })
 	"#));
 	assert_eq!(out["title"], "Guide complete", "{out}");
-	// Not the Durotar branch (step 8), the level step (11), nor step 10, further down 91's chain whose step 2 is listed;
-	// 90's four steps, three named; 80's one step counted.
-	assert_eq!(
-		out["out"],
-		[
-			format!("Left out: Seereth Stonebreak, Shredders, Gerenzo +1 more \u{b7} {WHY90}"),
-			"Left out: Ready \u{b7} needs \u{201c}Ready Errand\u{201d} ready to hand in (The Barrens guide)".to_owned(),
-			format!("Left out: Own chain \u{b7} {WHY93}"),
-			"+1 more step left out".to_owned(),
-		]
-		.join("\n"),
-		"{out}"
-	);
+	assert_eq!(out["leftOut"], false, "{out}");
 	assert_eq!(out["late"], json!({ "tab": "11 \u{b7} Late", "lines": ["Only from level 50"], "unskip": [false] }), "{out}");
-	assert_eq!(out["below"], true, "{out}");
-}
-
-#[test]
-fn the_end_card_lists_nothing_left_out_when_no_chain_left_a_step_out_4158() {
-	// The card had a line for test/b; test/d, done with nothing passed, has none.
-	let out = run(&(SKIP_FIRST.to_owned()
-		+ r#"
-		w.accept(96); flush(); flush()
-		local r = { before = leftOut() ~= false }
-		E.SetGuide("test/d"); flush(); flush()
-		w.accept(82); flush(); flush()
-		r.title, r.out, r.passed = plain(GF.parts.empty.Title:GetText()), leftOut(), #E.WhenPassed()
-		emit(r)
-	"#));
-	assert_eq!(out, json!({ "before": true, "title": "Guide complete", "out": false, "passed": 0 }), "{out}");
 }
 
 // Own.settlePending: a `level>=12` step the route passed at 11 waits (Own.whenPending); at 12, behind the live step,

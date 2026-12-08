@@ -352,18 +352,26 @@ mod nav_crossings;
 mod nav_e2e;
 #[path = "nav-escort.rs"]
 mod nav_escort;
+#[path = "nav-floor-tie.rs"]
+mod nav_floor_tie;
+#[path = "nav-goto.rs"]
+mod nav_goto;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
 #[path = "nav-hearth.rs"]
 mod nav_hearth;
 #[path = "nav-journey.rs"]
 mod nav_journey;
+#[path = "nav-liminal-scroll.rs"]
+mod nav_liminal_scroll;
 #[path = "nav-load.rs"]
 mod nav_load;
 #[path = "nav-mapcanvas.rs"]
 mod nav_mapcanvas;
 #[path = "nav-maps.rs"]
 mod nav_maps;
+#[path = "nav-measure-pocket.rs"]
+mod nav_measure_pocket;
 #[path = "nav-memory.rs"]
 mod nav_memory;
 #[path = "nav-pack.rs"]
@@ -390,6 +398,8 @@ mod nav_rune_stop;
 mod nav_spf;
 #[path = "nav-trail.rs"]
 mod nav_trail;
+#[path = "nav-trail-slope.rs"]
+mod nav_trail_slope;
 #[path = "nav-transit.rs"]
 mod nav_transit;
 #[path = "new-in-forever.rs"]
@@ -561,6 +571,8 @@ mod ui_layers;
 mod ui_layout_card;
 #[path = "ui-left-out.rs"]
 mod ui_left_out;
+#[path = "ui-liminal-card.rs"]
+mod ui_liminal_card;
 #[path = "ui-long-translations.rs"]
 mod ui_long_translations;
 #[path = "ui-look-buttons.rs"]

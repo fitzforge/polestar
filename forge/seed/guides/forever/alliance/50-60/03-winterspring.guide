@@ -77,7 +77,7 @@ step Frostfire Hot Springs: kill these as you meet them
 step Winterfall Ritual Totem
   when has 20742
   when rep "Timbermaw Hold" Neutral
-  tip Kernda takes the totem; the quest needs Neutral with the Timbermaw; the reputation guide gets you there.
+  tip Kernda takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   accept 8471 item 20742              -- For Kernda in Timbermaw Hold, later in this guide: keep it
 
 step Donova Snowden
@@ -151,6 +151,7 @@ step Gadgetzan
   accept 4504                         -- Tran'rek, north side of town: the tar is in Un'Goro
 
 step Gaeriyan
+  when onquest 3912
   tip Gaeriyan is a ghost at the graveyard just east of town: drink a Videre Elixir there, which kills you, release your spirit and talk to him as a ghost. Then run back to your body to come back to life: the gravestone stands nearby.
   use 11243 @54.0,28.7 map 1446       -- Videre Elixir
   turnin 3912
@@ -471,17 +472,19 @@ step Timbermaw Hold
 
 step Kernda
   when onquest 8470
-  tip Kernda stands just inside the Timbermaw Hold cave: she needs Neutral with the Timbermaw; the reputation guide gets you there.
+  when rep "Timbermaw Hold" Neutral
+  tip Kernda stands just inside the Timbermaw Hold cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   turnin 8470                         -- Kernda: walks around here: look inside the circle on the map
 
 step Kernda
   when onquest 8471
+  when rep "Timbermaw Hold" Neutral
   turnin 8471                         -- Kernda: walks around here: look inside the circle on the map
 
 step Meilosh
   when has 14047 x30
   when rep "Timbermaw Hold" Friendly
-  tip Meilosh, just inside the cave beside Kernda, takes thirty Runecloth from Friendly with the Timbermaw; the reputation guide gets you there.
+  tip Meilosh, just inside the cave beside Kernda, takes thirty Runecloth only from Friendly with the Timbermaw; otherwise skip it.
   accept 6031                         -- Meilosh; below ground
   turnin 6031
 

@@ -246,6 +246,25 @@ fn spawn_spots_get_the_z_of_a_spawn_within_15_yards_else_within_their_own_radius
 	}
 }
 
+/// #5204 (haunts, Mount Hyjal): the Fleshflay Raveners have no spawn heights, and the walk to their spot over the
+/// Deadwood furbolgs' cave went into the cave. A spot no spawn gives a height takes a data/goal-heights.json record's
+/// within 5 yards of it; the other spots still none.
+#[test]
+fn a_spawn_spot_with_no_spawn_height_takes_a_goal_heights_record_at_it_5204() {
+	let mut data = height_data();
+	data.spawnz = v(&json!({ "npc": {}, "object": {} }));
+	data.goal_heights = v(&json!([
+		{ "id": "rec-camp", "map": 1429, "x": 45.1, "y": 33.9, "frame": "era", "z": 7.7, "source": { "kind": "recording", "ref": "fixture" } }
+	]));
+	let r = compile_with(&src(), &data);
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let g = goals(&r);
+	let kill = find(&g, "kill", None);
+	let spot = |x: f64, y: f64| kill["spots"].as_array().unwrap().iter().find(|s| s["x"] == x && s["y"] == y).unwrap().clone();
+	assert_eq!(spot(45.1, 33.9)["z"], 7.7, "the record's floor: {kill}");
+	assert!(spot(52.3, 26.8).get("z").is_none(), "no record there: {kill}");
+}
+
 /// #4363 (gidi_, Undercity): Harbinger Balthazad walks round the Trade Quarter; the data has 18 points for him and a
 /// height for one spawn, 31 to 84 yd from the goal's point and spots, so they had none and the walk to him ended in
 /// the ruins above. An NPC met to talk to with one spawn with a height on the map is that one creature: its other

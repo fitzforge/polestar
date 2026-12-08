@@ -42,7 +42,7 @@ return {
 
 	-- Step 8: Scarlet forward camp
 	["Scarlet forward camp"] = "血色十字军前线营地",
-	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
+	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "帐篷周围的血色十字军最高54级，血色祈求者会施法。",
 
 	-- Step 9: Bulwark
 	-- {area:152} Bulwark
@@ -96,7 +96,7 @@ return {
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
 	["Makrinni Burrowers"] = "马克林尼掘地者",
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
-	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "",
+	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "这片沙地上的马克林尼掘地者（50-51 级）和埋在沙里的宝箱也能提供碎片。",
 
 	-- Step 20: Ekkal
 	-- {zone:1447} Azshara · {npc:235903} Ekkal
@@ -120,8 +120,7 @@ return {
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "{npc:8578}的营地",
 	-- {object:151286} Kaldorei Tome of Summoning
-	-- was: ["Rimtori's camp is at the east end of the base camp. Read the {object:151286} there: on Forever the Sin'dorei Tome beside it then asks for the seals of the camp's three officers."] = "雷姆托里的营地在营地东端。在那里阅读{object:151286}：在Forever服务器上，旁边的辛多雷宝典随后会要求营地三名军官的印记。"
-	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "",
+	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "雷姆托里的营地在基地东端。在无限服，{object:151286} 旁的辛多雷召唤宝典随后会要求你收集营地三名军官的印记。",
 
 	-- Step 24: Seals of the Sin'dorei
 	-- {npc:247006} Lieutenant Suncrest · {npc:247013} Ranger Lydrea · {npc:246991} Magister Hawkhelm · {npc:250023} Blackmaw Thrall
@@ -135,7 +134,7 @@ return {
 
 	-- Step 25: Magus Rimtori
 	-- {quest:91500} An Explosive Gambit · {quest:91497} Seals of the Sin'dorei
-	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "",
+	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "完成 {quest:91500} 可获得 {quest:91497}。宝典无法召唤雷姆托里。在营地里找一块高大的水晶，站在旁边使用 {quest:91497}，炸毁水晶来引她出来。能引来她的是哪一块水晶由系统随机决定，另外两块各会召唤一只敌对地狱火。她是 55 级。",
 	-- {quest:91497} Seals of the Sin'dorei · {npc:8578} Magus Rimtori
 	["Use the {quest:91497} from your bags beside a crystal: {npc:8578} (55) comes to the explosion and drops her head"] = "站在一块水晶旁，从背包使用{quest:91497}。爆炸会引来{npc:8578}（55级），击杀后会掉落她的头颅",
 	-- {quest:91538} Sin'dorei Tome of Summoning · {npc:8587} Jediga · {area:1237} Valormok
