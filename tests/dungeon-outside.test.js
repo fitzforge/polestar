@@ -147,6 +147,7 @@ PAGE.entrance = { map = 1446, x = 38.7, y = 20.0 }
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 12, title = "Test", author = "Test", version = "1", license = "MIT" })
 assert(Polestar.RegisterGuide(${inline(guide, GUIDE_KEYS)}))
 Polestar.Guides.SuggestSource = function() return "test" end
+Polestar.Guides.SuggestSelected = function() return { "test" } end
 local mallet = { id = "mallet", kind = "item", item = { id = 9240, name = "Mallet of Zul'Farrak" }, note = "One mallet summons Gahz'rilla for the group." }
 D.Attunements = function() return { mallet } end
 D.AttunementState = function() return { done = (w.items[9240] or 0) > 0 } end
