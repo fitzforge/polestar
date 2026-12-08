@@ -534,3 +534,29 @@ fn turning_skip_grey_quests_off_brings_back_what_the_catch_up_left_out() {
 	assert_ne!(out["after"], "na", "{out}");
 	assert_eq!(out["out"], 0);
 }
+
+// #5186 (Ashenvale & Silverpine, Vorsha the Lasher): the escort's step walks to the naga brazier, then completes the
+// quest there. With the escort grey and left out, its objectives went with it, but the way to the brazier still
+// held the step and sent the player there. A goto that leads only to quest work left out passes with it; one
+// that leads to work still the character's holds.
+#[test]
+fn a_goto_that_leads_only_to_quest_work_left_out_passes_with_it_5186() {
+	let guide = r#"
+		Polestar.RegisterGuide({ id = "test/escort", pack = "test", title = "Escort", faction = "Alliance", minLevel = 15, maxLevel = 22, steps = {
+			{ goals = { { t = "accept", quest = 301, title = "Grey escort", qlvl = 12 }, { t = "accept", quest = 302, title = "Green", qlvl = 19 } } },
+			{ goals = { { t = "goto", map = 1429, x = 40, y = 40, label = "Brazier" }, { t = "complete", quest = 301, title = "Grey escort" } } },
+			{ goals = { { t = "goto", map = 1429, x = 45, y = 45, label = "Camp" }, { t = "complete", quest = 302, title = "Green" } } },
+			{ goals = { { t = "turnin", quest = 301, title = "Grey escort" }, { t = "turnin", quest = 302, title = "Green" } } },
+		} })
+	"#;
+	let out = run(
+		"stub.world.onQuest(302, { { required = 5, fulfilled = 1 } })",
+		guide,
+		&on(),
+		r#"E.SetGuide("test/escort"); flush()
+		emit({ at = E.GetStepIndex(), brazier = E.GetStepView(2).goals[1].status, camp = E.GetStepView(3).goals[1].status })"#,
+	);
+	assert_eq!(out["brazier"], "done", "the way to the left-out escort leads nowhere: {out}");
+	assert_eq!(out["camp"], "active", "the way to work still in the log holds: {out}");
+	assert_eq!(out["at"], 3, "{out}");
+}

@@ -53,6 +53,8 @@ local BUTTON_H = 28
 local FOOT_GAP = 16 -- between the footer's two buttons, as between the settings footer's groups
 
 local F
+local picked = {}       -- questId -> true: quests the player ticked to abandon (#5077)
+local shownQuests = {}  -- ordered quest ids currently shown in tidy mode
 
 -- What a quest's hand-in status means for the player.
 local WHY = {
@@ -61,6 +63,40 @@ local WHY = {
 	unplanned = L["Not handed in on this route"],
 	grey = L["Grey: no XP any more"],
 }
+
+local function syncPicked()
+	if not (F and F.AbandonPicked) then return end
+	local count, total = 0, #shownQuests
+	for i = 1, total do
+		if picked[shownQuests[i]] then count = count + 1 end
+	end
+	W.SetButtonText(F.SelectAll, count > 0 and count == total and L["Clear"] or L["Select all"])
+	W.SetButtonText(F.AbandonPicked, count > 0 and L["Abandon selected (%d)"]:format(count) or L["Abandon selected"])
+	F.AbandonPicked:SetEnabled(count > 0)
+	F.AbandonPicked:SetAlpha(count > 0 and 1 or 0.45)
+end
+
+local function abandonPicked()
+	local toDrop = {}
+	for i = 1, #shownQuests do
+		local q = shownQuests[i]
+		if picked[q] then toDrop[#toDrop + 1] = q end
+	end
+	if #toDrop == 0 then return end
+	local dropped = 0
+	for i = 1, #toDrop do
+		local q = toDrop[i]
+		if ns.Compat.AbandonQuest and ns.Compat.AbandonQuest(q) then
+			picked[q] = nil
+			dropped = dropped + 1
+		end
+	end
+	if dropped == 0 then
+		if not ns.Compat.AskAbandonQuest(toDrop[1]) then ns.Print(L["Abandon it from your quest log."]) end
+		return
+	end
+	UI.LayoutQuestRoom()
+end
 
 local function build()
 	F = CreateFrame("Frame", "PolestarQuestRoom", ns.UIParent)
@@ -117,6 +153,22 @@ local function build()
 		UI.ShowQuestRoom(F.psMode ~= "carried" and F.psMode ~= "elsewhere" and "carried" or nil)
 	end, { height = BUTTON_H })
 	F.Switch:Hide()
+	-- Tidy-list bulk actions (#5077): tick quests to abandon in one click.
+	F.SelectAll = W.Button(F, L["Select all"], function()
+		local all = #shownQuests > 0
+		for i = 1, #shownQuests do
+			if not picked[shownQuests[i]] then all = false; break end
+		end
+		for i = 1, #shownQuests do picked[shownQuests[i]] = not all or nil end
+		for i = 1, #shownQuests do
+			local r = F.rows[i]
+			if r and r.Check then r.Check:SetChecked(not all) end
+		end
+		syncPicked()
+	end, { ghost = true, height = 28 })
+	F.SelectAll:Hide()
+	F.AbandonPicked = W.Button(F, L["Abandon selected"], abandonPicked, { danger = true, height = 28 })
+	F.AbandonPicked:Hide()
 
 	F.rows = {}
 	F:SetScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
@@ -178,6 +230,14 @@ local function row(i)
 	r:EnableMouse(true)
 	r:SetScript("OnEnter", rowEnter)
 	r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+	r.Check = W.Checkbox(r, function(self)
+		local q = self:GetParent().psQuest
+		if not q then return end
+		picked[q] = self:GetChecked() and true or nil
+		syncPicked()
+	end)
+	r.Check:SetPoint("LEFT", r, "LEFT", 0, 0)
+	r.Check:Hide()
 	r.Title = W.Text(r, "label", "text")
 	r.Title:SetPoint("TOPLEFT", r, "TOPLEFT", 0, -2)
 	r.Title:SetJustifyH("LEFT")
@@ -285,11 +345,14 @@ function UI.LayoutQuestRoom()
 		elseif #list == 0 then
 			F.Hint:SetText(L["The route hands in every quest in your log."])
 		else
-			F.Hint:SetText(L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."])
+			F.Hint:SetText(L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."])
 		end
 	end
 	local top = HEAD_H + 12 + F.Hint:GetStringHeight() + 12
 	local rowW = WIDTH - PAD * 2
+	local tidy = not carried and mode ~= "later"
+	shownQuests = {}
+	local inList = {}
 	local y, guided = 0, carried and list ~= nil and #list > 0
 	for i, u in ipairs(list or {}) do
 		local r = row(i)
@@ -299,6 +362,18 @@ function UI.LayoutQuestRoom()
 		r.Title:SetText(u.title or ("#" .. u.quest))
 		r.psTip = nil
 		local xp, known = nil, false
+		local left = 0
+		if tidy then
+			shownQuests[#shownQuests + 1] = u.quest
+			inList[u.quest] = true
+			r.Check:SetChecked(picked[u.quest] == true)
+			r.Check:Show()
+			left = 26
+		else
+			r.Check:Hide()
+		end
+		r.Title:ClearAllPoints()
+		r.Title:SetPoint("TOPLEFT", r, "TOPLEFT", left, -2)
 		if mode == "later" then
 			-- A later guide hands it in: kept, no Abandon.
 			r.Why:SetText(laterWhy(u))
@@ -324,6 +399,11 @@ function UI.LayoutQuestRoom()
 			if u.status == "grey" then
 				why = WHY.grey
 				xp = select(3, worthWhy(u.quest, why))
+				if u.fromGuide then r.psTip = { WHY.grey, L["From %s (guide you left)"]:format(u.fromGuide) } end
+			elseif u.fromGuide then
+				why, r.psTip, xp = worthWhy(u.quest, L["From %s (guide you left)"]:format(u.fromGuide))
+			elseif u.status == "missed" and u.guide then
+				why, r.psTip, xp = worthWhy(u.quest, L["Behind you (%s)"]:format(u.guide))
 			else
 				why, r.psTip, xp = worthWhy(u.quest, WHY[u.status])
 			end
@@ -354,20 +434,27 @@ function UI.LayoutQuestRoom()
 			buttonW = buttonW + xpW + 8
 		end
 		local textW = rowW - buttonW
+		textW = textW - left
 		r.Title:SetWidth(textW)
 		r.Why:SetWidth(textW)
 		r.Abandon.psQuest, r.psQuest = u.quest, u.quest
 		r:Show()
 		y = y + ROW_H + ROW_GAP
 	end
+	for q in pairs(picked) do
+		if not inList[q] then picked[q] = nil end
+	end
 	for i = #(list or {}) + 1, #F.rows do F.rows[i]:Hide() end
 	-- Make room: every finished quest in the log, when there are any.
 	local finished = not (carried or ending) and ns.RoutePlan.Carried(true) or nil
 	local switch = carried or (finished ~= nil and #finished > 0)
+	local bulk = tidy and #shownQuests > 0
 	-- The footer, on one line: the switch at the left, Guide me to all at the
 	-- right. While they and the gap between are wider than the list, the
 	-- wider label is cut short, whole in its tooltip (the settings window
 	-- footer's way, W.CutWidestButtons); each gets its own width back first.
+	-- The tidy list's Select all and Abandon selected (#5077) take a line of
+	-- their own above it.
 	W.ShellUncutFooter(F.Switch)
 	W.ShellUncutFooter(F.GuideMe)
 	if switch then
@@ -377,7 +464,7 @@ function UI.LayoutQuestRoom()
 	if switch then shown[#shown + 1], need = F.Switch, F.Switch:GetWidth() end
 	if guided then shown[#shown + 1], need = F.GuideMe, need + F.GuideMe:GetWidth() + (switch and FOOT_GAP or 0) end
 	W.CutWidestButtons(shown, need - rowW)
-	local foot = #shown > 0 and (BUTTON_H + ROW_GAP) or 0
+	local foot = ((#shown > 0 and 1 or 0) + (bulk and 1 or 0)) * (BUTTON_H + ROW_GAP)
 	-- The list: every row, at most MAX_ROWS of them in view, and no taller
 	-- than the screen leaves room for (MARGIN above and below the window).
 	local screen = UIParent:GetHeight() or 0
@@ -393,9 +480,18 @@ function UI.LayoutQuestRoom()
 	F.GuideMe:ClearAllPoints()
 	F.GuideMe:SetPoint("TOPRIGHT", F, "TOPRIGHT", -PAD, -under)
 	F.GuideMe:SetShown(guided)
+	F.SelectAll:SetShown(bulk)
+	F.AbandonPicked:SetShown(bulk)
+	if bulk then
+		syncPicked()
+		F.SelectAll:ClearAllPoints()
+		F.SelectAll:SetPoint("TOPLEFT", F, "TOPLEFT", PAD - 8, -under)
+		F.AbandonPicked:ClearAllPoints()
+		F.AbandonPicked:SetPoint("TOPRIGHT", F, "TOPRIGHT", -PAD, -under)
+	end
 	if switch then
 		F.Switch:ClearAllPoints()
-		F.Switch:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -under)
+		F.Switch:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -(bulk and (under + BUTTON_H + ROW_GAP) or under))
 	end
 	F.Switch:SetShown(switch)
 	F:SetHeight(under + foot + PAD - 6)
@@ -406,6 +502,7 @@ end
 -- "later" and "offroute" (guideId: the guide that ended; nil: the active tab's).
 function UI.ShowQuestRoom(mode, guideId)
 	if not F then build() end
+	picked = {}
 	F.psMode, F.psGuide = mode, guideId
 	F:Show()
 	F:Raise()
