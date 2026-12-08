@@ -451,10 +451,12 @@ for _, e in ipairs(st.steps) do
 	if e.step.kind == "quest" and e.state ~= "na" and e.state ~= "skip" and e.state ~= "done" then quests = quests + 1 end
 end
 local def, why = D.AttuneGuide(@KEY@, @ID@)
+-- A quest's step is its accept, or for a quest handed in on the spot (`direct`: The Key to Scholomance, 5505 and
+-- 5511, never enters the log) its hand-in, which Lookup.QuestStep gives no accept (#4581).
 local accepts, bare = 0, {}
 for _, s in ipairs(def and def.steps or {}) do
 	local quest = false
-	for _, g in ipairs(s.goals) do if g.t == "accept" then accepts = accepts + 1; quest = true end end
+	for _, g in ipairs(s.goals) do if g.t == "accept" or (g.t == "turnin" and g.direct) then accepts = accepts + 1; quest = true end end
 	if not quest and #s.goals == 1 and s.goals[1].t == "note" then bare[#bare + 1] = s.title end
 end
 emit({ quests = quests, accepts = accepts, bare = table.concat(bare, ", "), why = why or false })
@@ -511,7 +513,7 @@ fn every_attunement_and_key_the_guide_has_a_step_per_quest_still_to_do_none_a_ba
 			let (count, out) = (&out[0], &out[1]);
 			let as_ = format!("{r} ({})", p.faction);
 			assert_eq!(count["why"], false, "{as_}: a guide");
-			assert_eq!(count["accepts"], count["quests"], "{as_}: one accept per quest left");
+			assert_eq!(count["accepts"], count["quests"], "{as_}: one accept (or on-the-spot hand-in) per quest left");
 			assert_eq!(count["bare"], "", "{as_}: no quest is a bare \"First do the quest\" note");
 			assert!(!truthy(&out["stuck"]), "{as_} stuck: {}", out["stuck"]);
 			assert_eq!(out["done"], true, "{as_}");
