@@ -219,10 +219,18 @@ Between the 0.4.4 and 0.4.5 freezes the core at login's budget went from
 16,728 to 16,792 KiB (+64; Fitz's OK, 7 Dec 2026): next 9813554ac7 read
 16,728 on the runner, over nothing but its own budget, after the PRs merged
 that day used up its last room. The 0.4.5 freeze sets it anew. Fitz's OK,
-8 Dec: #5552 Sounds section, +7 KiB peak: the runner read the settings'
-peak at 6,066 against 6,059, and its budget went to 6,070 (+11). With
-#5104's raise (Group Finder page, 6,059 to 6,155, +96), whichever of the two
-lands second sums both: 6,059 + 96 + 11 = 6,166.
+7 Dec: #5104 Group Finder settings page beside the ground trail: the
+settings' addon loaded went from 2,815 to 2,847 KiB (+32); the runner read
+2,838. The finder itself is off by default; the Group Finder page's build on
+its first visit is the trim for later. Fitz's OK, 8 Dec, one raise each for
+three PRs together, #5104's Group Finder page, #5499's While you're here
+switch and #5552's Sounds section, with a small margin: the settings' peak
+went from 6,059 to 6,185 KiB (#5104 +96, #5552 +11; the runner read 6,157
+with #5104 and #5499) and the session's two rounds from 78,000 to 79,800
+(the runner read 79,140 with #5104 and #5499; 79,657 with #5552 too, on a
+local run that reads the runner's figure to the KiB). Any of them landing in
+any order stays within both; more than that together is a question for a
+review, not another raise.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,
