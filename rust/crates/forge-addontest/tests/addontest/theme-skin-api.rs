@@ -391,7 +391,7 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 		for _, c in ipairs({ "skins", "schemes", "surfaces.window", "surfaces.toast", "surfaces.arrow", "surfaces.pin", "fonts", "preset",
 			"lightSchemes", "surfaces.guideTitle", "variants", "resolve", "shadow", "artTint", "media.dart", "guideParts",
 			"surfaces.card", "surfaces.actionButton", "surfaces.guideRow", "surfaces.guideLayout", "surfaces.guideRender",
-			"surfaces.guideProgress", "surfaces.guideAnchor", "surfaces.guideTakes", "surfaces.guidePerson", "surfaces.guideInset", "surfaces.guideUpRow", "surfaces.guideShows", "surfaces.guideSpace", "surfaces.guideKindRow", "surfaces.guideMeter", "media.pins", "arrow.parts", "pin.parts", "tokens.accent2", "tokens.glow",
+			"surfaces.guideProgress", "surfaces.guideAnchor", "surfaces.guideTakes", "surfaces.guidePerson", "surfaces.guideInset", "surfaces.guideUpRow", "surfaces.guideShows", "surfaces.guideSpace", "surfaces.guideKindRow", "surfaces.guideMeter", "surfaces.guideJourney", "surfaces.guideHere", "surfaces.cardLayout", "guideParts.journey", "media.pins", "arrow.parts", "pin.parts", "tokens.accent2", "tokens.glow",
 			"tokens.pins", "skins.installed", "theme.functions", "kit.color", "kit.glow", "kit.tintArt", "surfaces.trackerPlace" }) do
 			if not T.HasCapability(c) then caps[#caps + 1] = c end
 		end
@@ -407,8 +407,11 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 			"actionButton",
 			"arrow",
 			"card",
+			"cardLayout",
 			"guideAnchor",
+			"guideHere",
 			"guideInset",
+			"guideJourney",
 			"guideKindRow",
 			"guideLayout",
 			"guideMenu",
@@ -874,6 +877,31 @@ P.ApplyLook(markPin, { icon = "map:quest" }, 16)
 GF.RenderTabs()
 GF.OpenMenu(T.GuideParts().nav.Menu)
 Polestar.Widgets.HideMenu()
+stub.advance(0.5)
+-- While you're here with a row (guideHere) and a route of two legs for the Journey's rows (guideJourney): the two
+-- parts that also write or lay themselves out between two layouts of the window.
+local hereList, getRoute, travel = E.GetWhileHereList, Polestar.Nav.GetRoute, Polestar.Nav.travel
+local active, progress = travel.Active, travel.Progress
+E.GetWhileHereList = function()
+	return { { step = 3, index = 1, t = "use", here = "work", text = "Fill the Empty Brown Waterskin", status = "active",
+		map = 1413, x = 0.443, y = 0.768, yards = 40 } }
+end
+Polestar.Fire("WHILE_HERE_CHANGED")
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200,
+		from = { c = 1, wx = 0, wy = 0 }, to = { c = 1, wx = 200, wy = 0 } },
+	{ kind = "boat", label = "Take the boat", rideLabel = "Riding", seconds = 60, wait = 30, ride = 30, rest = 0, yards = 1000,
+		transport = { id = "b1" }, side = "a", from = { c = 1, wx = 200, wy = 0 }, to = { c = 0, wx = -200, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+travel.Active, travel.Progress = function() return true end, function() return 25, 180 end
+Polestar.Fire("ROUTE_CHANGED", route)
+stub.advance(1)
+GF.Render(); GF.Layout()
+stub.advance(0.5)
+-- (and back, for what follows)
+E.GetWhileHereList, Polestar.Nav.GetRoute, travel.Active, travel.Progress = hereList, getRoute, active, progress
+Polestar.Fire("WHILE_HERE_CHANGED"); Polestar.Fire("ROUTE_CHANGED")
 stub.advance(0.5)
 -- The skin's pieces (its own store on each frame: kit.store), seen while it is in use.
 local kit = T.SkinKit
@@ -1639,10 +1667,10 @@ fn a_game_look_s_card_keeps_its_ground_and_gold_edge_under_the_window_s_art() {
 		end
 		emit(out)"##,
 	);
-	for id in ["polestar", "halo", "hearth"] {
-		assert_eq!(out[id], json!([false, false, false]), "{id}: no game frame to hint at");
+	for id in ["polestar", "halo", "hearth", "forever"] {
+		assert_eq!(out[id], json!([false, false, false]), "{id}: no outer game frame to hint at");
 	}
-	for (id, ground) in [("forever", "000000"), ("blizzard", "000000"), ("classic", "171730")] {
+	for (id, ground) in [("blizzard", "000000"), ("classic", "171730")] {
 		assert_eq!(out[id], json!([true, ground, "9a7a34"]), "{id}: its panel's ground under a gold edge");
 	}
 }

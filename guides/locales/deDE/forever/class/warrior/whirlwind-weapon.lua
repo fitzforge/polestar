@@ -61,13 +61,13 @@ return {
 	["The cauldron wants 8 of each charm, 24 in all, and each exile drops its charm about one kill in three, so plan on some 70 kills. All are level 38-39, not elite: the guide waits for level 38 first, and a friend helps. Burning Exiles (fire) by the {area:334} in the north-west, north-west of {area:320}; Thundering Exiles (air) by the {area:336} south-east of {area:320}, casting {spell:403} from 40 yards; Cresting Exiles (water) by the {area:333}, north-west of {area:321}, with {spell:122}. About a dozen of each, back in under 7 minutes. The charms trade and sell on the auction house; using one banishes another kind of exile for a while (Burning on Thundering, Thundering on Cresting, Cresting on Burning)."] = "Der Kessel will 8 von jedem Glücksbringer, insgesamt 24, und jeder Verbannte lässt seinen Glücksbringer bei etwa jedem dritten Kill fallen, plane also etwa 70 Kills ein. Alle haben Stufe 38-39 und sind keine Elites: Der Guide wartet zuerst auf Stufe 38, und ein Freund hilft. Brennende Verbannte (Feuer) beim {area:334} im Nordwesten, nordwestlich von {area:320}; Donnernde Verbannte (Luft) beim {area:336} südöstlich von {area:320}, die aus 40 Metern {spell:403} wirken; Schäumende Verbannte (Wasser) beim {area:333}, nordwestlich von {area:321}, mit {spell:122}. Etwa ein Dutzend von jeder Sorte, in unter 7 Minuten zurück. Die Glücksbringer sind handelbar und im Auktionshaus erhältlich; einer davon verbannt eine Weile eine andere Sorte Verbannter (Brennende gegen Donnernde, Donnernde gegen Schäumende, Schäumende gegen Brennende).",
 	-- {item:4479} Burning Charm
 	-- plural, as words: Burning Exiles = {npc:2760} Burning Exile
-	["{item:4479}, from Burning Exiles"] = "{item:4479}, von Burning Exiles",
+	["{item:4479}, from Burning Exiles"] = "{item:4479}, von Brennenden Verbannten",
 	-- {item:4480} Thundering Charm
 	-- plural, as words: Thundering Exiles = {npc:2762} Thundering Exile
-	["{item:4480}, from Thundering Exiles"] = "{item:4480}, von Thundering Exiles",
+	["{item:4480}, from Thundering Exiles"] = "{item:4480}, von Donnernden Verbannten",
 	-- {item:4481} Cresting Charm
 	-- plural, as words: Cresting Exiles = {npc:2761} Cresting Exile
-	["{item:4481}, from Cresting Exiles"] = "{item:4481}, von Cresting Exiles",
+	["{item:4481}, from Cresting Exiles"] = "{item:4481}, von Schäumenden Verbannten",
 
 	-- Step 12: Essence of the Exile
 	-- {object:89931} Bath'rah's Cauldron · {quest:1712} Cyclonian · {quest:1714} Essence of the Exile

@@ -2354,6 +2354,14 @@ function Walk.Measured(c, x, y, water, goalZ)
 	return e and e.lookup
 end
 
+-- Whether the measured walks into this target reached it from none of its places, the target without a height
+-- (Routing/Path.lua Safe.many's job.dry, #5160): no walk is known to reach it from anywhere.
+function Walk.Dry(c, x, y, water, goalZ)
+	if not engine() then return false end
+	local e = findMeasure(c, x, y, water or false, goalZ)
+	return e ~= nil and e.dry == true
+end
+
 -- Keep even an empty reply so a replan won't ask again. Notify only about
 -- usable new prices or explicit refusals: either can change the landing.
 local function measured(mine, decided)
@@ -2378,7 +2386,7 @@ end
 local function batch(P, mine, z)
 	local pts, water = mine.pts, mine.water
 	mine.z, mine.o = z, mine.o or opts(water, mine.c, nil, nil, mine.x, mine.y, mine.sx, mine.sy)
-	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors = nil, false, nil, nil, nil, nil
+	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors, mine.dry = nil, false, nil, nil, nil, nil, nil
 	local inCity = z ~= nil and mine.city
 	local first
 	for i = 1, #pts do
@@ -2403,6 +2411,7 @@ local function batch(P, mine, z)
 		mine.yards = type(answer) == "table" and type(answer.yards) == "table" and answer.yards or nil
 		mine.checked = type(answer) == "table" and answer.walkChecked == true
 		mine.unjoined, mine.capped = type(answer) == "table" and answer.unjoined or nil, type(answer) == "table" and answer.capped or nil
+		mine.dry = type(answer) == "table" and answer.dry or nil
 		-- Places left unpriced because their walk can't beat the player's (answer.pruned): mine.bound is the player's
 		-- cost they were compared with (remeasureStart); answer.floors, those a search found dearer than it.
 		mine.pruned = type(answer) == "table" and answer.pruned or nil

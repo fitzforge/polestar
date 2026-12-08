@@ -120,8 +120,8 @@ end
 -- both show (the action set's Hearthstone, the travel button on the
 -- arrow): their labels say which is which. The travel button's row is the
 -- Nav module's setting (Nav/Prompts.lua), here when it is loaded.
-local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."]
-local TRAVEL_HELP = L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
+local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."]
+local TRAVEL_HELP = L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
 function C.hearthButton()
 	return { kind = "toggle", key = "qol.hearthButton", label = L["Hearthstone in the button set"], help = HEARTH_HELP,
 		search = "hearth, hearthstone, hs, hs button, hearth button, action button, keybind, hotkey, teleport, astral recall, moonglade" }
@@ -130,7 +130,7 @@ function C.castPrompt()
 	local Nav = ns.Nav
 	if not (Nav and Nav.prompts) then return nil end
 	local c = { kind = "toggle", key = "nav.castPrompt", label = L["Travel button on the arrow"], help = TRAVEL_HELP,
-		search = "hearth, hearthstone, hs, hs button, teleport, portal, cast button, travel spell, arrow" }
+		search = "hearth, hearthstone, hs, hs button, teleport, portal, cast button, travel spell, arrow, travel button, cooldown, keybind, gamepad, astral recall, moonglade" }
 	return Nav.HandoffOption and Nav.HandoffOption(c) or c
 end
 -- Both onto list, side by side.
@@ -255,7 +255,7 @@ register(QUESTING, L["Quests"], L["Faster questing"], {
 register(QUESTING, L["Quests"], L["Quest log"], {
 	Ref("toggle", "qol.hideQuestTracker"),
 	{ kind = "button", button = L["Show"], label = L["Clean up quest log"],
-		help = L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."],
+		help = L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."],
 		onClick = function() ns.Fire("SHOW_QUEST_ROOM") end },
 	C.instanceTrack(),
 })
@@ -370,6 +370,8 @@ register(QOL, L["Travel"], L["Death"], {
 		help = L["As a ghost, points the arrow at the faster way back: your corpse or the nearest Spirit Healer."], search = "death, die, dead, ghost, corpse run, graveyard, spirit healer" },
 	{ kind = "toggle", key = "qol.breathWarning", label = L["Warn when out of breath"],
 		help = L["Under water, a red edge round the screen, a sound and a taskbar flash with 10 seconds of breath left, and again at 4."], search = "breath, drowning, underwater, swim" },
+	-- Its home is Setup > General > Sounds (UI/Sounds.lua).
+	Ref("toggle", "qol.breathWarningSound", { label = L["Sound"], child = true }),
 	{ kind = "toggle", key = "qol.autoReleasePvP", label = L["Release in battlegrounds"],
 		help = L["Releases your spirit at once when you die in a battleground, unless you can resurrect yourself or someone offers to. Hold Shift to stay."], search = "auto release, pvp, battleground, bg, release spirit" },
 })

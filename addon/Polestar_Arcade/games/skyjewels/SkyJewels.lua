@@ -30,10 +30,11 @@ local function stopSound()
 	soundHandle = nil
 end
 
+-- The game's own Sound on/off (its header) rules its sounds, not "Polestar sounds".
 local function sound(name)
 	if ns.CharState().skyJewelsMuted then return end
 	stopSound()
-	local ok, handle = ns.PlaySoundFile(media .. name .. ".ogg", "SFX")
+	local ok, handle = ns.PlaySoundFile(media .. name .. ".ogg", "SFX", "game")
 	if ok then soundHandle = handle end
 end
 
