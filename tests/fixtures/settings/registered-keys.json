@@ -380,6 +380,7 @@
 	"qol.boostedRest",
 	"qol.breathWarning",
 	"qol.breathWarningSound",
+	"qol.buttonDock",
 	"qol.buttonScale",
 	"qol.buttonTextSide",
 	"qol.buyGoals",
