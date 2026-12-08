@@ -3793,3 +3793,30 @@ fn shared_collect_does_not_charge_the_required_row_for_optional_or_skipped_work(
 	let open = json!([3, 6, true, false, false]);
 	assert_eq!(out, vec![open.clone(), json!([3, 6, true, false, true]), open]);
 }
+
+// #5183: the fishing guides buy and equip the Fishing Pole (6256), and both counted that item only, so a Strong
+// Fishing Pole in the bags or in hand held them at "Buy Fishing Pole". Any fishing pole does for both.
+#[test]
+fn any_fishing_pole_does_for_the_pole_s_buy_and_equip_5183() {
+	let guides = format!(
+		"{NORTHSHIRE}{}",
+		r#"
+Polestar.RegisterGuide({ id = "test/pole", pack = "test", title = "Fishing", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Buy a Fishing Pole", goals = { { t = "buy", item = 6256, itemName = "Fishing Pole", count = 1, map = 1429, x = 48, y = 40 } } },
+	{ title = "Equip it", goals = { { t = "equip", item = 6256, itemName = "Fishing Pole" } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#
+	);
+	let script = r#"
+			local w = stub.world
+			E.SetGuide("test/pole"); flush()
+			local at = { E.GetStepIndex() }
+			w.addItem(6365, 1); flush()
+			at[#at + 1] = E.GetStepIndex()
+			w.removeItem(6365); w.equip(6365, true); flush()
+			at[#at + 1] = E.GetStepIndex()
+			emit(at)
+		"#;
+	assert_eq!(run1(Run { guides: &guides, full: true, script, ..Default::default() }), json!([1, 2, 3]), "a Strong Fishing Pole in the bags, then in hand");
+}

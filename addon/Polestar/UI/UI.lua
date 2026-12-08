@@ -826,7 +826,7 @@ function UI.SourceLine(goal)
 	if goal.status == "done" or goal.status == "skipped" then return nil end
 	if src.kind == "object" and src.name == goal.subject then return nil end
 	local who = sourceName(src)
-	if type(src.also) == "string" then who = format(L["%s or %s"], who, src.also) end
+	if type(src.also) == "string" then who = src.more and format(L["%s, %s or %d more"], who, src.also, src.more) or format(L["%s or %s"], who, src.also) end
 	return format(src.enemy and L["Kill %s"] or L["From %s"], who)
 end
 

@@ -1047,7 +1047,7 @@ function Dungeons.PickupPlan(key, offer)
 	local quests = Dungeons.Quests(key)
 	local onPage = {}
 	for _, q in ipairs(quests) do onPage[q.id] = true end
-	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, closedBy = {}, skipped = {} }
+	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, standing = {}, closedBy = {}, skipped = {} }
 	local function wait(pq, level, needs)
 		plan.later = plan.later + 1
 		plan.waiting[#plan.waiting + 1] = { quest = pq, level = level, needs = needs }
@@ -1107,6 +1107,13 @@ function Dungeons.PickupPlan(key, offer)
 				-- One the player skipped, or whose chain they skipped: left out of the plan, listed (the window
 				-- says so and brings it back).
 				plan.skipped[#plan.skipped + 1] = { quest = pq, by = by }
+			elseif rec and rec.repFaction and rec.repStanding
+				and (tonumber((ns.Compat.GetFactionStanding(rec.repFaction))) or 4) < rec.repStanding then
+				-- A standing its giver asks first (the Codex's quest reputation gate): Blackmaw Hold's
+				-- Lorekeeper Nok and Gatekeeper Rageroar are Timbermaw and speak to you only from
+				-- Neutral (#5476, #5151). Not a pick-up yet; the guide says what it waits for.
+				plan.later = plan.later + 1
+				plan.standing[#plan.standing + 1] = { quest = pq, faction = rec.repFaction, standing = rec.repStanding }
 			elseif ((rec and rec.minLevel) or pq.minLevel or 1) > reach then
 				-- One that starts inside (no giver out here, no drop outside)
 				-- never comes to the pick-up guide: it does not wait for it.
@@ -1238,6 +1245,14 @@ function Dungeons.PickupLabel(plan)
 	return format(same and L["Pick up the quests (%d now · %d at level %d)"] or L["Pick up the quests (%d now · %d from level %d)"], take, n, lo)
 end
 
+-- A quest waiting for a standing with its giver's faction (plan.standing):
+-- "Comes back at Neutral with Timbermaw Hold: “The Twin Bears”".
+function Dungeons.StandingLine(w)
+	local f = ns.Codex and ns.Codex.Faction and ns.Codex.Faction(w.faction)
+	local name = f and f.name or (L["Faction"] .. " " .. w.faction)
+	return format(L["Comes back at %s with %s: %s"], ns.StandingName(w.standing) or "", name, ns.Quoted(w.quest.title) or "")
+end
+
 function Dungeons.WaitingLines(plan)
 	local out = {}
 	for _, w in ipairs(plan and plan.waiting or {}) do
@@ -1248,6 +1263,7 @@ function Dungeons.WaitingLines(plan)
 			out[#out + 1] = format(L["%s: level %d"], title, w.level)
 		end
 	end
+	for _, w in ipairs(plan and plan.standing or {}) do out[#out + 1] = Dungeons.StandingLine(w) end
 	return out
 end
 
@@ -3073,6 +3089,9 @@ function Dungeons.PickupGuide(key)
 		watched[#watched + 1] = { id = w.quest.id, title = w.quest.title, level = w.level }
 	end
 	Dungeons.watch[key] = watched
+	for _, w in ipairs(plan.standing) do
+		last.goals[#last.goals + 1] = { t = "note", text = Dungeons.StandingLine(w), accent = true }
+	end
 	-- What the run uses that no quest gives (#2338: the Mallet of Zul'Farrak,
 	-- which calls Gahz'rilla): each of the page's `item` entries for this
 	-- character's side that is not in the bags, with its note on how to get it.
@@ -3236,6 +3255,7 @@ function Dungeons.PickupsGuide(id)
 				watched[#watched + 1] = { id = w.quest.id, title = w.quest.title, level = w.level }
 			end
 			Dungeons.watch[key] = watched
+			for _, w in ipairs(plan.standing) do note(format(L["%s: %s"], name, Dungeons.StandingLine(w)), true) end
 			local skipped = {}
 			for i, s in ipairs(plan.skipped or {}) do skipped[i] = ns.Quoted(s.quest.title) or "" end
 			if #skipped > 0 then note(format(L["%s: %s"], name, format(L["Left out because you skipped them: %s"], table.concat(skipped, ", ")))) end

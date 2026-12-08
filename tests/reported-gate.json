@@ -2083,6 +2083,45 @@
 		] },
 		"5242": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup.rs", "test": "sources_a_drop_from_few_spawns_ranks_after_many_alike_a_bit_farther_5242" }
+		] },
+		"5046": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#5046: ${guide}: Kernda takes the totem (${quest}) as a required hand-in, only at Neutral and while carrying it" }
+		] },
+		"4712": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#4712: forever/alliance/06-wetlands.guide: Sylessa Duskwhisper is upstairs in the building beside James Halloran" }
+		] },
+		"5517": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#5517: ${guide}: with a Mithril Casing, A-Me 01's casing and escort follow her first part" }
+		] },
+		"5141": { "tests": [
+			{ "node": "tests/data-corrections.test.js", "test": "Nat Pagle sells nothing (#5141)" }
+		] },
+		"5471": { "tests": [
+			{ "node": "tests/engine-area-choice.test.js", "test": "the arrow's label names the herbs or ores of the area it leads to, not the step's first (#5471)" }
+		] },
+		"5476": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_quest_whose_giver_asks_a_standing_waits_for_it_5476" }
+		] },
+		"5151": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_quest_whose_giver_asks_a_standing_waits_for_it_5476" }
+		] },
+		"5525": { "tests": [
+			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_farm.rs", "test": "collect_nearest_gather_levels_keeps_the_farm_spots_of_those_levels_5525" }
+		] },
+		"5516": { "tests": [
+			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_resolve.rs", "test": "more_sources_at_50_percent_beside_the_two_named_are_counted_5516" }
+		] },
+		"5472": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-catchup.rs", "test": "a_held_only_step_s_quest_never_held_leaves_the_guide_done_for_the_list_5472" }
+		] },
+		"5183": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine.rs", "test": "any_fishing_pole_does_for_the_pole_s_buy_and_equip_5183" }
+		] },
+		"4950": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-manual.rs", "test": "a_skipped_step_s_quest_work_still_open_holds_its_turn_in_without_the_arrow_4950" }
+		] },
+		"3064": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav.rs", "test": "each_game_look_draws_its_own_arrow_and_map_pins_from_the_client_s_art_and_polestar_hearth_and_skin_addons_keep_theirs" }
 		] }
 	},
 	"seedDrift": {

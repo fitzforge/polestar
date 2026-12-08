@@ -7890,8 +7890,8 @@
 				"quest": 647,
 				"goal": "accept"
 			},
-			"tip": "South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge; jump down to him from its north end. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.",
-			"note": "MacKreel's Moonshine has a 15-minute limit; the Wetlands guide took it at the span and handed it in after Menethil and the boat, too late. 05-arathi-highlands takes it after Kor'gresh and hands it in straight off the Refuge Pointe flight (route-fixes pairs, #1319); the tip names the limit and the way.",
+			"tip": "South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, Travel Form, Aspect of the Cheetah, Ghost Wolf, or a Swiftness Potion for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.",
+			"note": "MacKreel's Moonshine has a 15-minute limit; the Wetlands guide took it at the span and handed it in after Menethil and the boat, too late. 05-arathi-highlands takes it after Kor'gresh and hands it in straight off the Refuge Pointe flight (route-fixes pairs, #1319); the tip names the limit and the way. The jump onto the broken span needs a speed boost (#4788, cameronmoten's #4043); every class takes it (players' recordings to 2026-12-07: 54 people of all nine classes handed it in), so the tip names a boost for each and a Swiftness Potion for the rest.",
 			"source": [
 				{
 					"kind": "in-game-check",
@@ -24287,6 +24287,50 @@
 				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
 			],
 			"issue": 3996
+		},
+		{
+			"id": "4712-sylessa-upstairs-accept",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "accept", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside James Halloran by the docks",
+			"note": "Sylessa stands on the upper floor of the building next to James Halloran, not outside beside him; the reporter and a player's walking tour up the stairs show her there (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
+		},
+		{
+			"id": "4712-sylessa-upstairs-turnin",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "turnin", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside him",
+			"note": "As the accept: Sylessa is on the upper floor of the building next to James Halloran (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
+		},
+		{
+			"id": "5517-a-me-casing",
+			"at": { "quest": 4244, "goal": "accept" },
+			"when": "has 10561",
+			"tip": "A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.",
+			"note": "Chasing A-Me 01's second part asks for a Mithril Casing (10561), an Engineering item the Gadgetzan tip says to buy for this chain: only a player who has one gets the step (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 71 people took 4244 at A-Me 01 (9623)" }
+			],
+			"issue": 5517
+		},
+		{
+			"id": "5517-a-me-escort",
+			"at": { "quest": 4245, "goal": "accept" },
+			"when": "turnedin 4244",
+			"tip": "Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.",
+			"note": "The escort (4245) is offered once the casing is handed in (4244): its step holds only that player (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 29 people handed 4245 in to Karna Remtravel (9618)" }
+			],
+			"issue": 5517
 		}
 	]
 }

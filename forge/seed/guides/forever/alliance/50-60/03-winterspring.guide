@@ -202,6 +202,19 @@ step A-Me 01
   tip Ride east to Ironstone Plateau, where the robot stands among the gorillas. Stay out of the deep cave there.
   turnin 4243                         -- Below ground
 
+step A-Me 01, with a Mithril Casing
+  when has 10561
+  tip A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.
+  accept 4244                         -- A-Me 01
+  turnin 4244
+
+step Escort A-Me 01
+  when turnedin 4244
+  tip Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.
+  accept 4245                         -- A-Me 01
+  complete 4245
+  turnin 4245                         -- Karna Remtravel, Marshal's Refuge
+
 step Ironstone Plateau: kill these as you meet them
   when onquest 4289
   zone Un'Goro Crater

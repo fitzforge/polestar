@@ -8476,6 +8476,18 @@ test(`${ARATHI}: Fyurie's report (#1319): MacKreel's Moonshine is taken after Ko
 	for (const i of [accept, turnin]) assert.ok(!list[i].goal.only?.races, `${list[i].goal.t} 647 is open to every Alliance race`);
 });
 
+// --- #4788 (BestOfLazy, cameronmoten's #4043): the jump down to Foggy MacKreel on the broken Thandol Span needs a speed
+// boost. Players of all nine classes take the quest (54 people in recordings), so the pickup stays for everyone and its tip
+// names a boost per class and a Swiftness Potion for the rest, and how to pass it without one.
+test(`${ARATHI}: BestOfLazy's report (#4788): MacKreel's pickup names a speed boost for every class`, { skip }, () => {
+	const list = goals(ARATHI);
+	const accept = list[at(list, 'accept 647', is('accept', 647))];
+	const tips = [accept.step.note, accept.step.tip].flat().filter(Boolean).join(' ');
+	for (const boost of ['Sprint', 'Travel Form', 'Aspect of the Cheetah', 'Swiftness Potion']) assert.ok(tips.includes(boost), `the tip names ${boost}: ${tips}`);
+	assert.ok(tips.includes('skip this step'), 'and what to do without one');
+	assert.ok(!accept.goal.only?.classes && !accept.step.only?.classes, 'no class filter');
+});
+
 // --- Timed-quest check (2026-11-08, #1319's pattern): A Meal Served Cold (212) must be back with Angus Stern in Stormwind
 // within 30 minutes. The route took it in Stormwind in 30-40/05 and handed it in two guides later: it always ran out. Left out.
 test('A Meal Served Cold (30-minute limit) is in no leveling guide', { skip }, () => {
@@ -20993,5 +21005,47 @@ for (const guide of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'fore
 			assert.ok(![handIn, accept, pick].some((i) => gatedOnRiding(list[i].step)), `${race}: the vendor's goals outlive the riding gate`);
 		}
 		assert.ok(checked > 0, 'a riding trainer step');
+	});
+}
+
+// #5046 (Horde Felwood and Eastern Plaguelands): Kernda's Deadwood and Winterfall Ritual Totem hand-ins (8470, 8471)
+// sat alone in steps gated on carrying the totem's quest and on Neutral with the Timbermaw, written `optional`, and a
+// step of optional goals is done once it is reached, so a player holding the totem was never led to Kernda. The
+// hand-in is required there; the gates keep it from holding anyone below Neutral or without the quest.
+for (const [guide, quest] of [['forever/horde/50-60/02-felwood.guide', 8470], ['forever/horde/50-60/05-eastern-plaguelands.guide', 8471]]) {
+	test(`#5046: ${guide}: Kernda takes the totem (${quest}) as a required hand-in, only at Neutral and while carrying it`, { skip }, () => {
+		const g = compiled(guide);
+		const steps = g.steps.filter((s) => s.goals.some((x) => x.t === 'turnin' && x.quest === quest));
+		assert.equal(steps.length, 1, 'one Kernda hand-in');
+		const [step] = steps;
+		const goal = step.goals.find((x) => x.t === 'turnin' && x.quest === quest);
+		assert.ok(!goal.optional, 'required, so the step leads to Kernda');
+		const when = step.when || [];
+		assert.ok(when.some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(quest)), 'only while the quest is in the log');
+		assert.ok(when.some((p) => p.k === 'rep' && !p.neg), 'only at Neutral with the Timbermaw');
+	});
+}
+
+// #4712 (rhldr): Sylessa Duskwhisper, who gives and takes Bloom of the Heavens (98208), is upstairs in the building
+// beside James Halloran by Menethil's docks; the notes put her outside beside him.
+test('#4712: forever/alliance/06-wetlands.guide: Sylessa Duskwhisper is upstairs in the building beside James Halloran', { skip }, () => {
+	const g = compiled('forever/alliance/06-wetlands.guide');
+	const notes = g.steps.flatMap((s) => s.goals.filter((x) => x.quest === 98208 && (x.t === 'accept' || x.t === 'turnin')).map((x) => x.note || ''));
+	assert.equal(notes.length, 2, 'her accept and hand-in');
+	for (const n of notes) assert.match(n, /upstairs in the building beside/, n);
+});
+
+// #5517: the Gadgetzan tip tells players to buy a Mithril Casing for Chasing A-Me 01, but the route handed in its
+// first part (4243) and never took the rest. With the casing in the bags, A-Me 01 takes it (4244) and is escorted
+// back to Karna Remtravel (4245), right after the first part's hand-in; without one nothing waits.
+for (const guide of ['forever/horde/50-60/01-un-goro-crater.guide', 'forever/alliance/50-60/03-winterspring.guide']) {
+	test(`#5517: ${guide}: with a Mithril Casing, A-Me 01's casing and escort follow her first part`, { skip }, () => {
+		const g = compiled(guide);
+		const at = (t, q) => g.steps.findIndex((s) => s.goals.some((x) => x.t === t && x.quest === q));
+		const [first, casing, escort] = [at('turnin', 4243), at('accept', 4244), at('accept', 4245)];
+		assert.ok(first >= 0 && casing > first && escort > casing, `in order: ${first}, ${casing}, ${escort}`);
+		assert.ok((g.steps[casing].when || []).some((p) => p.k === 'has' && !p.neg), 'the casing step holds only a player with the casing');
+		assert.ok((g.steps[escort].when || []).some((p) => p.k === 'turnedin' && !p.neg), 'the escort only once the casing is handed in');
+		assert.ok(g.steps[escort].goals.some((x) => x.t === 'turnin' && x.quest === 4245), 'handed in to Karna Remtravel');
 	});
 }

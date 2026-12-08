@@ -956,6 +956,12 @@ test('Orphan Matron Nightingale is no everyday vendor (#3032)', () => {
 	assert.deepEqual(corrections.npcs[14450].set.roles, []);
 });
 
+// #5141: While you're here offered "Sell before heading out" beside Nat Pagle, whom the merged data had as a vendor;
+// 60 people's 177 recorded windows with him had no merchant window.
+test('Nat Pagle sells nothing (#5141)', () => {
+	assert.deepEqual(corrections.npcs[12919].set.roles, []);
+});
+
 // #3241: Lookup's step for Powering the Pylons (96018) said "Elite: group advised" at the Mana Sieve's altar. The
 // Codex marks an object's objective when hostile elites stand within 40 yards of it, and an elite with no side counts
 // as hostile: the altar's Pylon Protectors (level 61) have none in the merged data, yet players' recordings show them

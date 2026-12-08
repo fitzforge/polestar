@@ -231,7 +231,20 @@ step Northern Pylon
 step Gorillas
   tip The gorillas live on the north-east plateau. Stay out of the deepest cave: U'cha lives there.
   turnin 4243                         -- A-Me 01, the robot on the plateau; below ground
-  note A-Me 01 then wants a Mithril Casing, an Engineering item. Skip it unless you have one.
+  note A-Me 01 then wants a Mithril Casing, an Engineering item: with one in your bags, the next step takes it.
+
+step A-Me 01
+  when has 10561
+  tip A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.
+  accept 4244                         -- A-Me 01
+  turnin 4244
+
+step Escort A-Me 01
+  when turnedin 4244
+  tip Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.
+  accept 4245                         -- A-Me 01
+  complete 4245
+  turnin 4245                         -- Karna Remtravel, Marshal's Refuge
 
 step Un'Goro Crater: kill these as you meet them
   zone Un'Goro Crater

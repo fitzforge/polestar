@@ -12579,6 +12579,18 @@
 				],
 				"reason": "Horde route, the free first mount: A Steed in Death as They Were in Life (96997) is Zachariah Post's free first mount for an Undead who hands in Learning to Ride (97203): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 18 people handed it in there; no other race was offered it).",
 				"issue": "-"
+			},
+			{
+				"q": 4244,
+				"after": ["turnin", 4243],
+				"reason": "Chasing A-Me 01 (4244): A-Me 01 takes a Mithril Casing (10561) right where part 1 is handed in; the guides' Gadgetzan tip tells players to buy one for this chain, which the route then never took (#5517). Players' recordings to 2026-12-07: 71 people took 4244 at A-Me 01. Its step holds only a player with the casing (guide-fixes 5517-a-me-casing).",
+				"issue": 5517
+			},
+			{
+				"q": 4245,
+				"after": ["turnin", 4244],
+				"reason": "Chasing A-Me 01 (4245): the escort from Ironstone Plateau back to Karna Remtravel at Marshal's Refuge, offered once 4244 is handed in. Players' recordings to 2026-12-07: 29 people handed it in to Karna (#5517).",
+				"issue": 5517
 			}
 		],
 		"skip": [
