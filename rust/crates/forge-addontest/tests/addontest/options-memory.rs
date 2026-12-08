@@ -34,13 +34,14 @@ const LOGIN_BASE: f64 = 11003.0;
 /// whose keys pass a power of two doubles its hash part, so the login can jump by tens of KiB at once (Engine.lua's
 /// `Own` at 512 keys, the class cards' 1,034 class quests). Between freezes, the login budget +64 KiB (16,728 to 16,792;
 /// Fitz's OK, 7 Dec 2026): next 9813554ac7 read 16,728 on the runner, the last PRs merged having used up its room. Then
-/// 16,792 to 16,820, Fitz's OK, 8 Dec: room for #5545 + the queued PRs that add login state; measured 16,794.
+/// 16,792 to 16,900, Fitz's OK, 8 Dec: one raise covering the 0.4.5 queue (batches measured 16,800–16,813);
+/// re-tighten to measured + 20 after the release.
 /// The settings' addon loaded +32 KiB (2,815 to 2,847), Fitz's OK, 7 Dec: #5104 Group Finder settings page beside the
 /// ground trail (the runner read 2,838). Its peak 6,059 to 6,185, Fitz's OK, 8 Dec, the last raise for three PRs: #5104
 /// (+96), #5499's While you're here switch and #5552's Sounds section (+11); the runner read 6,157 with #5104 and #5499.
 /// Then, Fitz's OK, 8 Dec: Sounds + Group Finder pages measured 6,198 on next 56425bb1ea, the peak 6,185 to 6,210, and
 /// loaded 2,847 to 2,870 (the runner read 2,861; #5552's Sounds.lua keeps about 19 of it); trim issue filed (#5689).
-const LOGIN: f64 = 16820.0;
+const LOGIN: f64 = 16900.0;
 const LOADED: f64 = 2870.0;
 const OPENED: f64 = 4646.0;
 const PEAK: f64 = 6210.0;
