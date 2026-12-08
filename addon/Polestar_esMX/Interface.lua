@@ -1092,6 +1092,7 @@ L["%s: %s %d/%d"] = "%s: %s %d/%d"
 L["%s drops it"] = "Lo suelta %s"
 L["Your %s guide asks for it: what you loot counts there."] = "Tu guía de %s lo pide: lo que consigas cuenta allí."
 L["Back into"] = "Vuelve a entrar a"
+-- L["%s, %s or %d more"] = ""
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Requiere Polestar %s o posterior."
@@ -1233,6 +1234,7 @@ L["Prerequisite quests first, about %s."] = "Primero misiones previas, unos %s."
 -- L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = ""
 -- L["These are %d quests; your quest log has room for %d."] = ""
 -- L["%s: go inside once"] = ""
+-- L["Comes back at %s with %s: %s"] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "gran mejora"
@@ -2695,6 +2697,7 @@ L["%d quests not done"] = "%d misiones sin hacer"
 -- L["Every step you skipped in this guide comes back, where it still applies."] = ""
 -- L["Find players on this quest"] = ""
 -- L["Opens the group finder and searches for players on this quest."] = ""
+-- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
 
 -- UI/Lookup.lua
 L["Loading the Codex\226\128\166"] = "Cargando el Codex…"
@@ -3205,8 +3208,6 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 -- L["Turkish"] = ""
 L["The language Polestar shows and the sounds it plays."] = "El idioma que muestra Polestar y los sonidos que reproduce."
--- L["Wait for Wayfarer"] = ""
--- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 
 -- UI/Packs.lua
 L["turned off in the AddOns list"] = "desactivado en la lista de AddOns"

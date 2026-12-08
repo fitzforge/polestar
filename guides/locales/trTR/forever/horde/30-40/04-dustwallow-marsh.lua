@@ -136,8 +136,8 @@ return {
 	["Fly to {area:2408} from the flight master you are next to: {area:392}'s, or Brackenwall's if you had no errand in {area:392}."] = "Yanında olduğun uçuş ustasından {area:2408} köyüne uç: {area:392}'tekinden ya da {area:392}'te işin yoksa Brackenwall'dakinden.",
 
 	-- Step 26: Shadowprey Village
-	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook
-	["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624} ve {npc:12340} köyde duruyor.",
+	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook · {area:596} Kodo Graveyard
+	["{npc:11624} and {npc:12340} stand in the village. Bind your Hearthstone at the inn: it brings you back here from the {area:596} at the end of the visit."] = "",
 	-- {npc:12340} Drulzegar Skraghook · {area:599} Thunder Axe Fortress
 	["{npc:12340}: the Slitherblade of Sar'theris Strand, on the way back from {area:599}"] = "{npc:12340}: Sar'theris Strand'in Slitherblade'leri, {area:599} kalesinden dönerken",
 	-- {npc:11624} Taiga Wisemane · {quest:5381} Hand of Iruxos · {area:599} Thunder Axe Fortress
@@ -205,7 +205,7 @@ return {
 
 	-- Step 40: Shadowprey
 	["Shadowprey"] = "Shadowprey",
-	["Hearth to Shadowprey: your hearthstone is still bound there."] = "Hearthstone ile Shadowprey'e dön: Hearthstone'un hâlâ oraya bağlı.",
+	["Hearth to Shadowprey: you bound it on your first stop there."] = "",
 
 	-- Step 41: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {zone:1454} Orgrimmar
@@ -238,4 +238,8 @@ return {
 	["Train while you are in the city; everyone else trains in the {zone:1458}, next."] = "Şehirdeyken eğitim al; diğer herkes eğitimini sıradaki {zone:1458} şehrinde alıyor.",
 	-- {zone:1458} Undercity
 	["The next guide takes the {zone:1458} zeppelin from the tower outside the main gate."] = "Sonraki rehberde, ana kapının dışındaki kuleden {zone:1458} zeplinine biniyorsun.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Hearth to Shadowprey: your hearthstone is still bound there."] = "Hearthstone ile Shadowprey'e dön: Hearthstone'un hâlâ oraya bağlı.",
+	-- ["{npc:11624} and {npc:12340} stand in the village."] = "{npc:11624} ve {npc:12340} köyde duruyor.",
 }

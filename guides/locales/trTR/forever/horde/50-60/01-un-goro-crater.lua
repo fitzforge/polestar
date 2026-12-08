@@ -126,143 +126,153 @@ return {
 	-- {npc:9623} A-Me 01
 	["{npc:9623}, the robot on the plateau; below ground"] = "Platodaki robot {npc:9623}; yeraltında",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{npc:9623} then wants a {item:10561}, an {skill:202} item. Skip it unless you have one."] = "{npc:9623} sonra bir {skill:202} eşyası olan {item:10561} ister. Sende yoksa atla.",
+	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "",
 
-	-- Step 24: Un'Goro Crater: kill these as you meet them
+	-- Step 24: A-Me 01
+	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+
+	-- Step 25: Escort A-Me 01
+	-- {npc:9623} A-Me 01
+	["Escort {npc:9623}"] = "",
+	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+
+	-- Step 26: Un'Goro Crater: kill these as you meet them
 	-- {spell:8137} Silithid Pox · {spell:14120} Tunneler Acid
 	-- plural, as words: Gorishi Workers = {npc:6552} Gorishi Worker
 	["Careful: Gorishi Workers may call for help within 25 yd when below 45% health; silithids cast {spell:8137} and Tunnelers and the Hive Guard use {spell:14120}."] = "Dikkat: Gorishi Worker'lar canları %45'in altındayken 25 yard içinden yardım çağırabilir; silithid'ler {spell:8137} atar, Tunneler'lar ve Hive Guard ise {spell:14120} kullanır.",
 
-	-- Step 25: Eastern Pylon
+	-- Step 27: Eastern Pylon
 	["Eastern Pylon"] = "Doğu pylon'u",
 	["Ride down the east side of the crater to the pylon on the eastern cliffs."] = "Kraterin doğu tarafından aşağı, doğu uçurumlarındaki pylon'a git.",
 
-	-- Step 26: The Marshlands
+	-- Step 28: The Marshlands
 	["Careful: There are many ravasaurs roaming the area, so you can easily pull several at the same time."] = "Dikkat: Bölgede çok sayıda ravasaur dolaşıyor, kolayca birkaçını birden çekebilirsin.",
 
-	-- Step 27: Torwa Pathfinder
+	-- Step 29: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder · {area:1942} The Marshlands
 	["{npc:9619}'s camp is in the south-east corner, a short ride from the {area:1942}."] = "{npc:9619}'ın kampı güneydoğu köşesinde, {area:1942}'ın hemen yakınında.",
 
-	-- Step 29: Western Pylon
+	-- Step 31: Western Pylon
 	["Western Pylon"] = "Western Pylon",
 	["Cross the south of the crater to the pylon on the western cliffs."] = "Kraterin güneyinden geçerek batı uçurumlarındaki pylon'a git.",
 
-	-- Step 30: Frenzied Pterrordax: kill these as you meet them
+	-- Step 32: Frenzied Pterrordax: kill these as you meet them
 	-- {npc:9167} Frenzied Pterrordax
 	["{npc:9167}: kill these as you meet them"] = "{npc:9167}: karşına çıktıkça bunları öldür",
 	-- {npc:9167} Frenzied Pterrordax
 	["The {npc:9167} fly over the western cliffs around the pylon. Careful: the biggest are 54: pull them one at a time."] = "{npc:9167} yaratıkları pylon'un çevresinde, batı uçurumlarının üzerinde uçar. Dikkat: en büyükleri 54: onları birer birer çek.",
 
-	-- Step 31: Krakle
+	-- Step 33: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
 	["{npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "Goblin {npc:10302}, pylon'un hemen doğusundaki {area:543}'de oturuyor.",
 
-	-- Step 32: Krakle's Thermometer
+	-- Step 34: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze · Scorching Elementals = {npc:6520} Scorching Elemental
 	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the path up has the fewest."] = "{area:537} yamaçlarında Living Blaze'ler (54-55) ve Scorching Elemental'ler (53-54) dolaşır; en azı yukarı çıkan patikadadır.",
 
-	-- Step 33: Krakle
+	-- Step 35: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
 	["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} seni {zone:1452} bölgesindeki {npc:9298}'a gönderir: elinde tut.",
 
-	-- Step 34: Ringo
+	-- Step 36: Ringo
 	-- {area:537} Fire Plume Ridge · {npc:9999} Ringo
 	["Ride east again to the foot of {area:537}: {npc:9999} sits on its eastern slope, lost and exhausted."] = "Yine doğuya, {area:537}'in eteğine git: {npc:9999} doğu yamacında kaybolmuş ve bitkin halde oturuyor.",
 
-	-- Step 35: Escort Ringo
+	-- Step 37: Escort Ringo
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "{npc:9999}'ya eskortluk et",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
 	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "{npc:9999}, {area:541}'e giderken yolda bayılır; {item:11804} onu uyandırır.",
 
-	-- Step 36: J.D. Collie
+	-- Step 38: J.D. Collie
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9117} J.D. Collie
 	["{area:541}: {npc:9997} beside the flight master, {npc:9117} below ground."] = "{area:541}: uçuş ustasının yanında {npc:9997}, yeraltında {npc:9117}.",
 	-- {npc:9997} Spraggle Frock
 	["{npc:9997}, beside the flight master"] = "Uçuş ustasının yanında {npc:9997}",
 	["Below ground"] = "Yer altında",
 
-	-- Step 37: To Gadgetzan
+	-- Step 39: To Gadgetzan
 	-- {area:976} Gadgetzan
 	["To {area:976}"] = "{area:976} kasabasına",
 
-	-- Step 38: Andi Lynn
+	-- Step 40: Andi Lynn
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["The hearth lands in {area:976}: {npc:11758} takes the {area:983}."] = "Hearthstone seni {area:976} kasabasına getirir: {npc:11758} {area:983} görevini teslim alır.",
 
-	-- Step 39: Tran'rek
+	-- Step 41: Tran'rek
 	-- {npc:7876} Tran'rek
 	["{npc:7876} stands beside the wind rider master."] = "{npc:7876} wind rider ustasının yanında duruyor.",
 
-	-- Step 41: Gadgetzan
+	-- Step 43: Gadgetzan
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, içeride",
 
-	-- Step 42: Orgrimmar
+	-- Step 44: Orgrimmar
 	-- {area:1637} Orgrimmar · {area:16727} Powderfuse Port · {zone:1458} Undercity
 	["Fly to {area:1637} and train before the boat to {area:16727}: the {zone:1458} stop later in this guide has no Hunter or Shaman trainer."] = "{area:1637}'a uç ve {area:16727}'a giden gemiden önce eğitim al: bu rehberin ilerisindeki {zone:1458} durağında Hunter ya da Shaman eğitmeni yok.",
 
-	-- Step 43: Back to Gadgetzan
+	-- Step 45: Back to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Back to {area:976}"] = "{area:976} kasabasına dön",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454} uçuş ustası",
 
-	-- Step 44: Boat to Powderfuse Port
+	-- Step 46: Boat to Powderfuse Port
 	-- {area:16727} Powderfuse Port
 	["Boat to {area:16727}"] = "{area:16727}'a gemi",
 	-- {npc:9706} Yorba Screwspigot · {quest:4324} Yuka Screwspigot · {area:251} Flame Crest
 	["{npc:9706}, by the dock: for {quest:4324} at {area:251}, later in this guide"] = "İskelenin yanında {npc:9706}: bu rehberin ilerisinde, {area:251}'teki {quest:4324} görevi için",
 
-	-- Step 45: Badlands
+	-- Step 47: Badlands
 	-- {zone:2548} Riverglades · {area:16685} Twilight's Shroud · {zone:1418} Badlands
 	["Leave {zone:2548} on foot to the north-west, north of {area:16685}, into the {zone:1418}."] = "{zone:2548} bölgesinden yürüyerek kuzeybatıya, {area:16685}'un kuzeyinden {zone:1418} bölgesine çık.",
 
-	-- Step 46: Kargath
+	-- Step 48: Kargath
 	-- {area:340} Kargath · {zone:1418} Badlands
 	["{area:340} is built into the cliffs on the {zone:1418}' west edge."] = "{area:340}, {zone:1418} bölgesinin batı kenarındaki uçurumlara oyulmuş.",
 
-	-- Step 47: Kargath's poster
+	-- Step 49: Kargath's poster
 	-- {area:340} Kargath
 	["{area:340}'s poster"] = "{area:340} afişi",
 	-- {area:1584} Blackrock Depths · {area:254} Blackrock Mountain · {area:340} Kargath
 	["For your {area:1584} run, next, on the way through {area:254}: the WANTED poster in {area:340} wants the Anvilrage dwarves inside thinned out."] = "Sıradaki {area:1584} turun için, {area:254} içinden geçerken: {area:340}'taki WANTED afişi, içerideki Anvilrage Dwarf'larının sayısını azaltmanı istiyor.",
 
-	-- Step 48: Thunderheart
+	-- Step 50: Thunderheart
 	-- {npc:9084} Thunderheart · {area:340} Kargath · {quest:3906} Disharmony of Flame · {npc:9026} Overmaster Pyron · {area:1584} Blackrock Depths · {area:254} Blackrock Mountain
 	["{npc:9084} stands in {area:340} beside the Hierophant. His {quest:3906} is {npc:9026} (52, elite), at the {area:1584} portal inside {area:254}, on the way through the mountain: a fight for a group."] = "{npc:9084}, {area:340}'ta Hierophant'ın yanında duruyor. {quest:3906} görevinin hedefi, dağın içinden geçerken {area:254} içindeki {area:1584} portalının yanındaki {npc:9026} (52, elit): grupla yapılacak bir dövüş.",
 
-	-- Step 49: Into the Searing Gorge
+	-- Step 51: Into the Searing Gorge
 	-- {zone:1427} Searing Gorge
 	["Into the {zone:1427}"] = "{zone:1427} bölgesine",
 	-- {area:340} Kargath · {zone:1427} Searing Gorge · {npc:8479} Velarok Windblade · {area:1446} Thorium Point
 	["Take the pass out of {area:340}'s west side into the {zone:1427} and ride west to {npc:8479}, on the rim of the Cauldron south of {area:1446}."] = "{area:340}'ın batı tarafındaki geçitten {zone:1427} bölgesine geç ve batıya, {area:1446}'in güneyinde, Cauldron'un kenarındaki {npc:8479}'e git.",
 
-	-- Step 51: The Flame's Casing
+	-- Step 53: The Flame's Casing
 	-- {npc:8479} Velarok Windblade · {item:10552} Symbol of Ragnaros
 	["The Twilight's Hammer cultists camp in the hills west of {npc:8479}. The {item:10552} drops from their Dark Shamans (47-48), Fire Guards (48-49) and Geomancers (49-50): elites, but two to five levels under you now, so one at a time is fine. The Idolaters (49-51) at the altar further north drop it too, more rarely: leave them alone."] = "Twilight's Hammer tarikatçıları {npc:8479}'in batısındaki tepelerde kamp kurmuş. {item:10552} onların Dark Shaman'larından (47-48), Fire Guard'larından (48-49) ve Geomancer'larından (49-50) düşer: elitler ama artık senden iki ila beş seviye düşük, bu yüzden birer birer çekmek sorun değil. Daha kuzeydeki sunağın yanındaki Idolater'lar (49-51) da daha nadir düşürür: onlara dokunma.",
 
-	-- Step 53: The Torch of Retribution
+	-- Step 55: The Torch of Retribution
 	-- {npc:8479} Velarok Windblade
 	["Listen to {npc:8479}'s story once more."] = "{npc:8479}'in hikâyesini bir kez daha dinle.",
 
-	-- Step 54: Velarok Windblade
+	-- Step 56: Velarok Windblade
 	-- {quest:3453} The Torch of Retribution · {npc:8479} Velarok Windblade · {quest:3462} Squire Maltrake
 	["{quest:3453} lies on the ground at {npc:8479}'s feet; {quest:3462} stands beside him."] = "{quest:3453}, {npc:8479}'in ayaklarının dibinde, yerde duruyor; {quest:3462} ise hemen yanında.",
 
-	-- Step 55: Sentry Braziers
+	-- Step 57: Sentry Braziers
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
 	["Sentry Braziers"] = "Sentry Braziers",
 
-	-- Step 56: Squire Maltrake
+	-- Step 58: Squire Maltrake
 	-- {npc:8509} Squire Maltrake · {npc:8479} Velarok Windblade
 	["Back north to {npc:8509} beside {npc:8479}."] = "Kuzeye, {npc:8479}'in yanındaki {npc:8509}'e dön.",
 	-- {object:149502} Hoard of the Black Dragonflight · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous · {zone:1428} Burning Steppes
 	["The {object:149502} holds a {item:10575}: keep it for {npc:9459} in the {zone:1428}"] = "{object:149502} içinde bir {item:10575} var: {zone:1428} bölgesindeki {npc:9459} için sakla",
 
-	-- Step 57: Into Blackrock Mountain
+	-- Step 59: Into Blackrock Mountain
 	-- {area:254} Blackrock Mountain
 	["Into {area:254}"] = "{area:254} içine",
 	-- {area:254} Blackrock Mountain
@@ -270,35 +280,35 @@ return {
 	-- {area:254} Blackrock Mountain
 	["Bridge into {area:254}"] = "{area:254}'a açılan köprü",
 
-	-- Step 58: Overmaster Pyron
+	-- Step 60: Overmaster Pyron
 	-- {npc:9026} Overmaster Pyron · {area:1584} Blackrock Depths
 	["With your group: {npc:9026} (52, elite) guards the way to the {area:1584} portal, down the walkways inside the mountain."] = "Grubunla: {npc:9026} (52, elit), dağın içinde geçitlerden aşağıda, {area:1584} portalına giden yolu koruyor.",
 
-	-- Step 59: Blackrock Depths
+	-- Step 61: Blackrock Depths
 	-- {area:1584} Blackrock Depths · {zone:1428} Burning Steppes
 	["{area:1584} is a dungeon for a group of five from about level 48, the biggest in the mountain: its Anvilrage dwarves are this quest's, and you need not go further in than they are. Its portal is deep inside the mountain, down the chain walkways from the bridge.\nInside: the Anvilrage Guardsmen, Wardens and Footmen. Then back out of the portal and on through the mountain's southern exit to the {zone:1428}."] = "{area:1584}, yaklaşık 48. seviyeden itibaren beş kişilik grup için bir zindan, dağdaki en büyüğü: bu görev oradaki Anvilrage Dwarf'larını istiyor ve onların bulunduğu yerden daha içeri girmen gerekmiyor. Portalı dağın derinliklerinde, köprüden zincirli geçitlerle aşağıda.\nİçeride: Anvilrage Guardsman, Warden ve Footman'lar. Sonra portaldan geri çık ve dağın güney çıkışından {zone:1428} bölgesine devam et.",
 	-- {quest:4081} KILL ON SIGHT: Dark Iron Dwarves
 	["{quest:4081}: the Anvilrage dwarves, inside"] = "{quest:4081}: içerideki Anvilrage Dwarf'ları",
 
-	-- Step 60: Flame Crest
+	-- Step 62: Flame Crest
 	-- {area:252} Blackrock Stronghold · {area:251} Flame Crest
 	["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "Dağdan, 55-57 seviye Orc'larla dolu {area:252}'un yanında çıkarsın. Kuzey uçurumları boyunca yolu doğuya, {area:251}'teki Horde kampına kadar takip et.",
 
-	-- Step 61: Sha'ni Proudtusk
+	-- Step 63: Sha'ni Proudtusk
 	-- {quest:3821} Dreadmaul Rock · {npc:9136} Sha'ni Proudtusk
 	["Follow the cliffs south to {quest:3821}, the Firegut ogres' hill. {npc:9136}'s remains lie at its foot."] = "Uçurumları güneye doğru takip ederek Firegut ogre'larının tepesi {quest:3821}'a git. {npc:9136}'ın kalıntıları eteğinde yatıyor.",
 
-	-- Step 62: Sha'ni Proudtusk
+	-- Step 64: Sha'ni Proudtusk
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
 	["Only from level 53: her next errand is {quest:3822} (54), who walks the caves of {quest:3821} among ogres of 50-53."] = "Sadece 53. seviyeden itibaren: sonraki işi, {quest:3821} mağaralarında 50-53 seviye ogre'ların arasında dolaşan {quest:3822} (54).",
 
-	-- Step 63: Krom'Grul
+	-- Step 65: Krom'Grul
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
 	["{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}, {quest:3821} üzerindeki tepede değil, altındaki mağaralarda ve maden tünellerinde dolaşır: kuzey tarafındaki mağara ağzından içeri gir. Evde değilse, o geri gelene kadar girişlerin çevresindeki ogre'ları temizle.",
 	-- {quest:3821} Dreadmaul Rock
 	["{quest:3821} cave"] = "{quest:3821} mağarası",
 
-	-- Step 64: Cyrus Therepentous
+	-- Step 66: Cyrus Therepentous
 	-- {quest:3821} Dreadmaul Rock · {zone:1428} Burning Steppes · {object:149502} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous
 	["Ride north-east from {quest:3821} to the small cave in the far east of the {zone:1428}. Open the {object:149502} from the {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "{quest:3821}'tan kuzeydoğuya, {zone:1428} bölgesinin en doğusundaki küçük mağaraya git. {item:10575} için {zone:1427} bölgesinden gelen {object:149502}'ı aç, sonra {npc:9459}'a yaptıklarının kanıtını getirdiğini söyle: dövüşmen gereken bir drake yok.\nDikkat: Volchan (60, nadir bir ateş elementali) {npc:9459}'ın mağarasının çevresindeki tepelerde dolaşır: ortalardaysa geçmesini bekle.",
 	-- {item:10575} Black Dragonflight Molt
@@ -306,49 +316,49 @@ return {
 	-- {npc:9459} Cyrus Therepentous · {area:1584} Blackrock Depths
 	["{npc:9459}' next errand is in {area:1584}: leave it."] = "{npc:9459}'ın sonraki işi {area:1584} içinde: bırak.",
 
-	-- Step 65: Ruins of Thaurissan: kill these as you meet them
+	-- Step 67: Ruins of Thaurissan: kill these as you meet them
 	-- {area:250} Ruins of Thaurissan
 	["{area:250}: kill these as you meet them"] = "{area:250}: bunları karşına çıktıkça öldür",
 	-- {quest:4296} Tablet of the Seven · {area:251} Flame Crest · {npc:10267} Tinkee Steamboil · {item:12284} Draco-Incarcinatrix 900 · {npc:7040} Black Dragonspawn · {npc:7044} Black Drake
 	-- plural, as words: Black Broodlings = {npc:7047} Black Broodling
 	["Ride west to the dig site. The {quest:4296} stands in its middle among the Thaurissan dwarves. Copy it.\nBlack Broodlings nest in the hills just east of {area:251}. Use {npc:10267}'s {item:12284} on a broodling when it is almost dead to capture its essence.\nCareful: a {npc:7040} and a {npc:7044}, elites of 50-53, wander the same hills, and Volchan (60, a rare fire elemental) roams them too: pull the broodlings away from them, or bring a group."] = "Batıya, kazı alanına git. {quest:4296}, ortada Thaurissan Dwarf'larının arasında duruyor. Kopyasını çıkar.\nBlack Broodling'ler {area:251}'in hemen doğusundaki tepelerde yuvalanır. Özünü yakalamak için bir broodling neredeyse ölmüşken üzerinde {npc:10267}'in verdiği {item:12284} eşyasını kullan.\nDikkat: 50-53 seviye elitler olan bir {npc:7040} ve bir {npc:7044} aynı tepelerde dolaşır, Volchan (60, nadir bir ateş elementali) da oralarda gezer: broodling'leri onlardan uzağa çek ya da bir grup getir.",
 
-	-- Step 66: Flame Crest
+	-- Step 68: Flame Crest
 	-- {area:251} Flame Crest
 	["Back north-east to {area:251}."] = "Kuzeydoğuya, {area:251}'e geri dön.",
 	-- {npc:10267} Tinkee Steamboil · {quest:4808} Felnok Steelspring · {area:2255} Everlook · {zone:1452} Winterspring
 	["Keep {npc:10267}'s letter: {quest:4808} is in {area:2255}, {zone:1452}."] = "{npc:10267}'in mektubunu elinde tut: {quest:4808}, {zone:1452} bölgesinde, {area:2255}'ta.",
 
-	-- Step 70: Warlord Goretooth
+	-- Step 72: Warlord Goretooth
 	-- {area:1584} Blackrock Depths · {npc:9077} Warlord Goretooth · {area:340} Kargath
 	["The Anvilrage dwarves of your {area:1584} run: {npc:9077}, in {area:340}."] = "{area:1584} turundaki Anvilrage Dwarf'ları: {area:340}'ta {npc:9077}.",
 
-	-- Step 71: Fly to Undercity
+	-- Step 73: Fly to Undercity
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "{area:1497}'ye uç",
 	-- {area:340} Kargath
 	["{area:340} flight master"] = "{area:340} uçuş ustası",
 
-	-- Step 72: Harbinger Balthazad
+	-- Step 74: Harbinger Balthazad
 	-- {npc:10879} Harbinger Balthazad · {object:36078} Trade Quarter
 	["{npc:10879}, the {object:36078}, beside the bat master"] = "{npc:10879}, {object:36078}, yarasa ustasının yanında",
 
-	-- Step 73: Oran Snakewrithe
+	-- Step 75: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter
 	["{npc:7825} stands in the {object:36082}."] = "{npc:7825} {object:36082}'da duruyor.",
 
-	-- Step 74: Oran Snakewrithe
+	-- Step 76: Oran Snakewrithe
 	-- {quest:2995} Lines of Communication · {object:144073} Highvale Report · {area:350} Quel'Danil Lodge · {zone:1425} The Hinterlands · {zone:1419} Blasted Lands
 	["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "{quest:2995} görevinin işi bu rehberde yok: {zone:1425} & {zone:1419} rehberinde (Highvale adımı), {area:350} çevresindeki elf kamplarında {object:144073}, Notes ve Records nesnelerini yak. Oklar için o rehberi yükle.",
 
-	-- Step 75: Undercity
+	-- Step 77: Undercity
 	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "{npc:8390}, Apothecarium: görevle birlikte bir {item:10695} verilir. Çantanda dört boş yuva bırak ve Empty Vial Labeled #1 - #4 şişeleri için onu aç; bunlar daha sonra {zone:1447} bölgesinde doldurulur",
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, near Cuely in the Apothecarium"] = "Apothecarium'da Cuely'nin yakınında {npc:5204}",
 
-	-- Step 77: The Bulwark
+	-- Step 79: The Bulwark
 	-- {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {area:152} The Bulwark
 	["Leave the {zone:1458} and ride east along the road through {zone:1420} to the {area:152}, the Forsaken fort on the border."] = "{zone:1458}'den çık ve yol boyunca doğuya, {zone:1420} üzerinden sınırdaki Forsaken kalesi {area:152}'a git.",
 	-- {quest:5405} Argent Dawn Commission
@@ -356,11 +366,11 @@ return {
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries · {quest:5096} Scarlet Diversions
 	["{item:12814}, from the {object:176092} next to Derrington: {quest:5096}, done on the way back"] = "{item:12814}, Derrington'ın yanındaki {object:176092}'den: {quest:5096}, dönüş yolunda yapılır",
 
-	-- Step 78: Scarlet forward camp
+	-- Step 80: Scarlet forward camp
 	["Scarlet forward camp"] = "Scarlet ileri kampı",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "Çadırların çevresindeki Scarlet'ler 54. seviyeye kadar çıkar; Invoker'lar büyü yapan yaratıklardır (caster).",
 
-	-- Step 79: Janice Felstone
+	-- Step 81: Janice Felstone
 	-- {npc:10778} Janice Felstone
 	["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "Birkaç adım batıya, yol boyunca ilk çiftlik olan Felstone Farm'a dön; {npc:10778} evde bekliyor.",
 	["Upstairs"] = "Üst kat",
@@ -371,5 +381,6 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The Lar'korwi Mates prowl the jungle north-west of {npc:9619}."] = "Lar'korwi Mate'ler {npc:9619}'ın kuzeybatısındaki ormanda sinsice dolaşır.",
+	-- ["{npc:9623} then wants a {item:10561}, an {skill:202} item. Skip it unless you have one."] = "{npc:9623} sonra bir {skill:202} eşyası olan {item:10561} ister. Sende yoksa atla.",
 	-- ["{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}, {quest:3821} mağaralarında ve maden tünellerinde dolaşır; evde değilse dönene kadar girişlerin çevresindeki ogre'ları temizle.",
 }

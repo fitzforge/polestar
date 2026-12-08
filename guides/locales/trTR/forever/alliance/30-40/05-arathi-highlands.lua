@@ -13,6 +13,8 @@ return {
 	-- Step 1: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "{area:42}'a uç",
+	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
+	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
 
 	-- Step 2: The Scythe of Elune
 	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery · {zone:1430} Deadwind Pass · {npc:661} Jonathan Carevin
@@ -268,8 +270,8 @@ return {
 	["{item:4525}; below ground"] = "{item:4525}; yer altında",
 
 	-- Step 54: Foggy MacKreel
-	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe
-	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge; jump down to him from its north end. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "{npc:2793}'in mağarasından güneybatıya, {area:880}'e git: {npc:2696} köprünün yıkık bir bölümünde duruyor; köprünün kuzey ucundan onun yanına aşağı zıpla. {quest:647} görevini 15 dakika içinde {area:271}'daki {npc:2705}'a ulaştırmalısın: doğruca {area:320}'e dön ve {area:271}'a uç.",
+	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {spell:783} Travel Form · {spell:5118} Aspect of the Cheetah · {spell:519} Ghost Wolf · {item:2459} Swiftness Potion · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe
+	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "",
 
 	-- Step 56: Fly to Southshore
 	-- {area:320} Refuge Pointe
@@ -371,4 +373,7 @@ return {
 
 	-- Step 78: Prospector Ironband
 	["South-east along the loch to the dig site."] = "Göl boyunca güneydoğuya, kazı alanına git.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge; jump down to him from its north end. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "{npc:2793}'in mağarasından güneybatıya, {area:880}'e git: {npc:2696} köprünün yıkık bir bölümünde duruyor; köprünün kuzey ucundan onun yanına aşağı zıpla. {quest:647} görevini 15 dakika içinde {area:271}'daki {npc:2705}'a ulaştırmalısın: doğruca {area:320}'e dön ve {area:271}'a uç.",
 }

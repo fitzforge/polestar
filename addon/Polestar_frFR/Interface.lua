@@ -1190,6 +1190,7 @@ L["%s: %s %d/%d"] = "%s : %s %d/%d"
 L["%s drops it"] = "%s le laisse tomber"
 L["Your %s guide asks for it: what you loot counts there."] = "Votre guide %s le demande : ce que vous ramassez y compte."
 L["Back into"] = "Retourner dans"
+-- L["%s, %s or %d more"] = ""
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Choisissez une récompense pour rendre la quête."
@@ -2397,6 +2398,7 @@ L["Prerequisite quests first, about %s."] = "D'abord des quêtes prérequises, e
 -- L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = ""
 -- L["These are %d quests; your quest log has room for %d."] = ""
 -- L["%s: go inside once"] = ""
+-- L["Comes back at %s with %s: %s"] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Pas encore terminée : %s"
@@ -2819,6 +2821,7 @@ L["%d quests not done"] = "%d quêtes non faites"
 -- L["Every step you skipped in this guide comes back, where it still applies."] = ""
 -- L["Find players on this quest"] = ""
 -- L["Opens the group finder and searches for players on this quest."] = ""
+-- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -3846,8 +3849,6 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 -- L["Turkish"] = ""
 L["The language Polestar shows and the sounds it plays."] = "La langue qu'affiche Polestar et les sons qu'il joue."
--- L["Wait for Wayfarer"] = ""
--- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
