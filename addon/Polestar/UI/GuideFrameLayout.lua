@@ -679,9 +679,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- Super compact (ui.minimal): the gear (the window's menu) and, while While you're here shows, its fold, right
-	-- of the step's goals with a hairline before them, on the first goal's line; with no goals (no guide, the
-	-- guide's end) in the window's top right corner. miniRoom: their room off the card's width (0, and hidden,
-	-- out of the mode); placeMini places them once the card stands.
+	-- of the step's goals with a hairline before them, on the first goal's line; a step with no goals has them
+	-- at its card's top. With no step card (no guide, the guide's end, the step list) they stand in a row of
+	-- their own over the body (gearRow), clear of a banner's × and the list. miniRoom: their room off the card's
+	-- width (0, and hidden, out of the mode); placeMini places them once the card stands.
 	local MINI_BTN = 24
 	local function miniFold() return GF.here:IsShown() and GF.State() == "steps" end
 	local function miniRoom(on)
@@ -708,6 +709,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			m.Rule:SetPoint("TOPLEFT", goals, "TOPRIGHT", 0, -4)
 			m.Rule:SetHeight(h1 - 8)
 			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -h1 / 2)
+		elseif card:IsShown() then
+			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 1 + 4, 0)
 		else
 			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -(6 + (fold and MINI_BTN or 0)), -6)
 		end
@@ -796,7 +799,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		body:SetWidth(width)
 		card:SetWidth(width - room)
 
-		local y = 0
+		local SL = UI.StepList
+		local gearRow = mini and (state ~= "steps" or (SL and SL.On and SL.On())) and true or false
+		local y = gearRow and (6 + MINI_BTN + 2) or 0
 		-- With no guide open, only the tab just closed (its Reopen) and a newer
 		-- Polestar show.
 		local kind, notice = bannerNotice()

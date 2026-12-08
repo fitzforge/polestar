@@ -3470,13 +3470,14 @@ end)
 -- next, the steps before, the tip, Along the way (Still to do with it), the
 -- XP row and the Journey; Atlas keeps the rail's one node, the tip (its strip
 -- at the card's foot), the cards above the window, the XP row and the
--- Journey (in its style, as out of compact mode).
+-- Journey (in its style, as out of compact mode). Super compact (ui.minimal)
+-- keeps none of them: the step's goals alone, as in Polestar's own.
 ---------------------------------------------------------------------------
 
 local KEEP = { tip = true, along = true, xp = true, journey = true }
 
 on("guideShows", function(what, shown)
-	if KEEP[what] and compact() then return true end
+	if KEEP[what] and compact() and not Core.setting("ui.minimal") then return true end
 	return shown
 end)
 

@@ -1267,6 +1267,11 @@ Polestar.Set("guideWindow.foldDone", false)
 Polestar.Set("ui.compact", true)
 draw()
 out.compact = state()
+-- Super compact (ui.minimal): the step's goals alone, under Atlas as well.
+Polestar.Set("ui.minimal", true)
+draw()
+out.minimal = state()
+Polestar.Set("ui.minimal", false)
 T.SetLayout()
 draw()
 out.house = state()
@@ -1281,6 +1286,7 @@ emit(out)`,
 	assert.equal(out.compact.done, false, 'Atlas compact: done goals fold into the done line, as Polestar\'s own');
 	assert.equal(out.fullFold, false, 'full mode with Fold finished goals on: done goals fold too');
 	assert.deepEqual([out.house.along, out.house.xpShows, out.house.journey, out.house.xp], [false, false, false, false], "Polestar's own compact: none");
+	assert.deepEqual([out.minimal.along, out.minimal.xpShows, out.minimal.journey, out.minimal.xp], [false, false, false, false], 'Atlas super compact: none');
 });
 
 // The Atlas card in Presets carries a Beta tag, from its TOC

@@ -82,3 +82,33 @@ test('While you are here folds to its heading in super compact, and only there',
 	assert.equal(back.rows, full.rows, 'the fold applies in super compact alone');
 	assert.equal(back.height, full.height, 'the window as it was');
 });
+
+test('super compact shows no tabs in any tab style', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+Polestar.Set("guideWindow.tabStyle", "edge")
+GF.Layout()
+local res = { full = GF.TabStyle() or false }
+Polestar.Set("ui.minimal", true)
+GF.Layout()
+res.mini = GF.TabStyle() or false
+emit(res)`) }).emitted.at(-1);
+	assert.equal(out.full, 'edge', 'the edge tabs show out of the mode');
+	assert.equal(out.mini, false, 'and not in super compact');
+});
+
+test('with no step card the gear stands in a row of its own, clear of the banner and its close button', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+Polestar.Set("ui.minimal", true)
+GF.Layout()
+local _, onRel = GF.mini.Menu:GetPoint(1)
+Polestar.Engine.SetGuide(nil)
+stub.advance(0.6)
+GF.Layout()
+local _, rel = GF.mini.Menu:GetPoint(1)
+local _, _, _, _, by = P.banner:GetPoint(1)
+emit({ state = GF.State(), onGoals = onRel ~= F, inCorner = rel == F, banner = P.banner:IsShown(), close = P.banner.Close:IsShown(), bannerY = by })`) }).emitted.at(-1);
+	assert.equal(out.onGoals, true, 'with goals the gear sits by them');
+	assert.deepEqual([out.state, out.inCorner, out.banner, out.close], ['noguide', true, true, true],
+		'no guide: the gear in the corner, the closed tab banner with its close button');
+	assert.ok(out.bannerY <= -30, `the banner starts under the gear's row (${out.bannerY})`);
+});
