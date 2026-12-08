@@ -8,7 +8,7 @@
 --                                          (Essentials): the one its dropdown picks
 --
 -- Previews draw the toasts' own builders in a sandbox (Rares.Toast.NewCard,
--- Nav.alerts.NewBanner, ClassToast.NewCard,
+-- Nav.alerts.NewBanner, ClassToast.NewCard, WhileHereToast.NewCard,
 -- ClassCard.NewCard) fed made-up content: no event, no waypoint, no sound
 -- unless the player presses Play. Nothing is built before the page shows;
 -- nothing runs while it is hidden (a change then is applied when it shows).
@@ -52,6 +52,10 @@ local SOUNDS = {
 	end,
 	headsup = classChime,
 	classcard = classChime,
+	whilehere = function()
+		local T = UI.WhileHereToast
+		if ns.Get("behavior.whileHereSound") and T and T.SOUND then ns.PlaySoundFile(T.SOUND, "SFX") end
+	end,
 }
 
 -- The made-up content each preview shows.
@@ -85,6 +89,11 @@ local function demoClassCard()
 		trip = ns.Names.Or("area", 14, "Durotar") .. "  \226\128\186  " .. ns.Names.Or("area", 1637, "Orgrimmar") .. "  \194\183  " .. format(L["%d steps"], 4) }
 end
 
+-- A flight path to learn on the way, 60 yards off.
+local function demoWhileHere()
+	return { t = "getfp", here = "flight", hereText = format(L["Learn the flight path at %s"], L["Menethil Harbor"]), yards = 60 }
+end
+
 -- Nav's alerts as this file loads (UI loads after Nav): a test client that
 -- swaps ns.Nav for a stand-in later still reaches the banner's builder.
 local NAV_ALERTS = ns.Nav and ns.Nav.alerts
@@ -111,6 +120,13 @@ local BUILD = {
 		if not (T and T.NewCard) then return nil end
 		local c = T.NewCard(parent)
 		T.FillCard(c, demoHeadsUp(), 340)
+		return c
+	end,
+	whilehere = function(parent)
+		local T = UI.WhileHereToast
+		if not (T and T.NewCard) then return nil end
+		local c = T.NewCard(parent)
+		T.FillCard(c, demoWhileHere())
 		return c
 	end,
 }
@@ -140,7 +156,12 @@ local OWN_KEYS = {
 	transport = { card = { "nav.alerts", "nav.alertBanner", "toasts.transport.linger", "toasts.stack", "toasts.growth", "toasts.spacing" },
 		play = { "nav.alertSound", "nav.alertFlash" } },
 	headsup = { card = { "dungeons.headsUp", "toasts.headsup.seconds", "toasts.headsup.place", "toasts.headsup.compact", "ui.classCardSound" } },
+	whilehere = { card = { "behavior.whileHerePopups", "behavior.whileHereToast", "toasts.whilehere.seconds", "toasts.stack", "toasts.growth", "toasts.spacing" },
+		play = { "behavior.whileHereSound" } },
 }
+-- The row a click on the toast jumps to; else its Scale (toasts.<kind>.scale).
+-- The While you're here toast wears the shared look: no look rows of its own.
+local CARD_HOT = { whilehere = "behavior.whileHereToast" }
 
 local function lightCard(s, kind, card, play)
 	local t, k = card.psToast, "toasts." .. kind .. "."
@@ -167,7 +188,7 @@ local function toastPart(f, kind, play)
 	card:Show()
 	local t, k = card.psToast, "toasts." .. kind .. "."
 	local part = { card = card, kind = kind }
-	part.hots = { f:Hot(card, k .. "scale"), f:Hot(t.titles[1], k .. "titleSize"), f:Hot(t.bodies[1], k .. "bodySize") }
+	part.hots = { f:Hot(card, CARD_HOT[kind] or k .. "scale"), f:Hot(t.titles[1], k .. "titleSize"), f:Hot(t.bodies[1], k .. "bodySize") }
 	lightCard(f, kind, card, play)
 	local k0 = 1
 	function part.size()
@@ -238,7 +259,7 @@ local function classPart(f, play)
 end
 
 -- The settings a toast's band repaints on.
-local WATCH = { "toasts", "rares.", "nav.alert", "dungeons.headsUp", "ui." }
+local WATCH = { "toasts", "rares.", "nav.alert", "dungeons.headsUp", "ui.", "behavior.whileHere" }
 
 -- A single alert's tab: its toast alone, and Play (the entrance again, and
 -- its sound while that is on; the class card's shine and chime).
@@ -324,7 +345,7 @@ local function essentialsBand(view)
 	return f
 end
 
--- tab: "rare" | "transport" | "headsup" | "classcard" | "all"
+-- tab: "rare" | "transport" | "headsup" | "classcard" | "whilehere" | "all"
 function TS.Preview(view, tab)
 	if tab == "all" then return essentialsBand(view) end
 	return singleBand(view, tab)
@@ -514,6 +535,30 @@ for _, c in ipairs({
 	Ref("toggle", "ui.classCardSound", { label = L["Card chime"] }),
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
+
+-- Guide window: the popups the guide puts up outside the window. While
+-- you're here's switch for all of them is homed here; its rows, the guide's
+-- reminders and the level-up cards are references to their homes (Guide,
+-- Sounds, Quality of Life). The class quest card has its tab above, the
+-- rare, transport and dungeon alerts theirs and Essentials' Alerts.
+local GUIDE = L["Guide window"]
+-- One switch for every popup of While you're here outside the window (the
+-- toast, its chime, the map and minimap pins); the rows under it follow it.
+register({ tab = GUIDE, tabIcon = "bell", section = L["While you're here"], preview = function(view) return TS.Preview(view, "whilehere") end,
+	toggle = { kind = "toggle", key = "behavior.whileHerePopups", label = L["While you're here popups"], new = "0.4.5",
+		help = L["The toast and chime for a new suggestion, and its pins on the map and minimap. The window's While you're here stays."],
+		search = "while you're here, popups, toast, chime, sound, map pins, minimap pins, ping, suggestions, hide popups, notifications, guide window" },
+	controls = {
+		Ref("toggle", "behavior.whileHereToast"),
+		Ref("slider", "toasts.whilehere.seconds"),
+		Ref("toggle", "behavior.whileHereSound", { label = L["Sound"] }),
+	} })
+register({ tab = GUIDE, section = L["Leveling"], controls = {
+	Ref("dropdown", "behavior.trainReminder"),
+	Ref("toggle", "qol.levelUpSpells"),
+	Ref("toggle", "qol.oldRanks"),
+	Ref("toggle", "qol.ridingReminder"),
+} })
 
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab): four ways the alerts can be, as picture

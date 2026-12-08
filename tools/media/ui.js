@@ -439,6 +439,14 @@ const GLYPHS = {
 		arc(13.4, 12, 4.4, -48, 48, 2.2),
 		arc(13.4, 12, 8.2, -50, 50, 2.2),
 	),
+	// A bell, its knob on top and its clapper under the rim: the alerts and
+	// toasts the guide puts up (the settings' Guide window tab on Alerts & toasts).
+	bell: union(
+		dot(12, 3.6, 1.4),
+		dot(12, 9.6, 5.8),
+		poly([[6.2, 9.6], [17.8, 9.6], [18.4, 15.2], [20, 17], [4, 17], [5.6, 15.2]]),
+		dot(12, 19.6, 2.1),
+	),
 	// An eye: look through (the settings window's Peek).
 	eye: union(
 		subtract(sdf.intersect(dot(12, 21, 14), dot(12, 3, 14)), sdf.intersect(dot(12, 21, 12.1), dot(12, 3, 12.1))),

@@ -334,13 +334,13 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(sectionsOf(out, 'qualityoflife', 'Leveling'), ['Experience', 'XP tracker', 'Trainers', 'Instances']);
 	assert.deepEqual(sectionsOf(out, 'qualityoflife', 'Social'), ['Requests', 'Blocking']);
 
-	assert.deepEqual(tabsOf(out, 'guidewindow'), ['Essentials', 'Window', 'Parts', 'Notifications']);
-	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Notifications'), ['In the window', 'Class quests & skills', "While you're here popups", 'Alerts']);
+	assert.deepEqual(tabsOf(out, 'guidewindow'), ['Essentials', 'Window', 'Parts']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Window'), ['Window', 'Behaviour', 'Show and hide', 'Position', 'Background']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Parts'),
-		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Still to do', 'Quest log notices', 'Progress & pace']);
+		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Panels & cards', 'Still to do', 'Quest log notices', 'Progress & pace']);
 
-	assert.deepEqual(tabsOf(out, 'alerts'), ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card']);
+	assert.deepEqual(tabsOf(out, 'alerts'), ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card', 'Guide window']);
+	assert.deepEqual(sectionsOf(out, 'alerts', 'Guide window'), ["While you're here", 'Leveling']);
 	assert.deepEqual(sectionsOf(out, 'alerts', 'Essentials'), ['Presets', 'All alerts', 'Alerts', 'Sound']);
 });
 
@@ -356,6 +356,8 @@ test('misplaced settings sit in their new home', () => {
 	assert.equal(out.installHome, 'profiles › Profiles › Install & updates');
 	assert.equal(out.home['qol.fastLoot'], 'qualityoflife › Game › Game options');
 	assert.equal(out.home['qol.ridingReminder'], 'qualityoflife › Leveling › Trainers');
+	assert.equal(out.home['behavior.whileHerePopups'], "alerts › Guide window › While you're here");
+	assert.equal(out.home['guideWindow.cardsPlace'], 'guidewindow › Parts › Panels & cards');
 	assert.equal(out.home['qol.hideErrors'], 'qualityoflife › Game › Game options');
 	assert.equal(out.sectionOf['qol.questBagMarks'], 'Quest items');
 	assert.equal(out.sectionOf['qol.questSellWarning'], 'Quest items');

@@ -4,8 +4,11 @@
 -- (background, opacity, fading when away, border), how it behaves (combat,
 -- dungeons, flights, growing up, motion) and where it sits. Parts, as
 -- the window stacks them: the bars, the step card (text sizes, glyphs,
--- spacing, tick boxes, the target bar), then the tip, Up next and the
--- progress bar. Every setting is applied by the window itself
+-- spacing, tick boxes, the target bar), then the tip, Up next, the panels
+-- and cards round the step (While you're here, Optional, Along the way,
+-- Party, and where Atlas stands its cards) and the progress bar. The
+-- popups the guide puts up outside the window are on Alerts & toasts' Guide
+-- window tab (Looks/Toasts.lua). Every setting is applied by the window itself
 -- (UI/GuideFrame.lua: readMetrics, GF.LOOK, GF.ApplyLook) and shows on it at
 -- once.
 --
@@ -379,7 +382,7 @@ function UI.GuideWindowScene(band)
 			["ui.upcomingOpen"] = { up },
 			-- The cards stand round the window: the window lights.
 			["guideWindow.cardsPlace"] = window,
-			-- The parts the Notifications tab switches (Default's panels, Atlas's cards): the window lights.
+			-- The parts Panels & cards switches (Default's panels, Atlas's cards): the window lights.
 			["guideWindow.whileHere"] = window, ["guideWindow.optional"] = window, ["guideWindow.alongTheWay"] = { P.along },
 			["guideWindow.party"] = window,
 		}) do
@@ -816,6 +819,30 @@ local SPECS = {
 				{ value = "rail", label = L["On the timeline"] },
 				{ value = "foot", label = L["In the foot"] },
 			} },
+	} },
+	-- The panels and cards round the step (Default's panels, Atlas's cards),
+	-- each with its switch, and where Atlas stands its cards.
+	{ page = PAGE, tab = L["Parts"], section = L["Panels & cards"], controls = {
+		{ kind = "toggle", key = "guideWindow.whileHere", label = L["While you're here"], new = "0.4.5",
+			help = L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."],
+			search = "while you're here, suggestions, nearby quests, dynamic questing, card, panel, hide while you're here, popups" },
+		{ kind = "toggle", key = "guideWindow.optional", label = L["Optional"], new = "0.4.5",
+			-- Only a layout that takes them onto a card of their own (its defaults name it) offers it.
+			disabled = function()
+				local T = ns.Theme
+				local id = T and T.LayoutId and T.LayoutId()
+				local info = id and T.LayoutInfo and T.LayoutInfo(id)
+				return not (info and info.defaults and info.defaults["guideWindow.optional"] ~= nil)
+			end,
+			offWhy = L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."],
+			help = L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."],
+			search = "optional, optional goals, bonus, card, hide optional, popups" },
+		{ kind = "toggle", key = "guideWindow.alongTheWay", label = L["Along the way"], new = "0.4.5",
+			help = L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."],
+			search = "along the way, on the way, later steps, pick up, hand in, card, hide along the way, popups" },
+		{ kind = "toggle", key = "guideWindow.party", label = L["Party"], new = "0.4.5",
+			help = L["Your group's progress on the step's quests, under the step (Atlas: their card)."],
+			search = "party, group, party progress, members, card, hide party, popups" },
 		{ kind = "dropdown", key = "guideWindow.cardsPlace", label = L["Cards"], new = "0.4.5",
 			-- Only a layout that stacks cards round the window (its defaults name it) offers it.
 			disabled = function()
@@ -868,54 +895,6 @@ local SPECS = {
 		{ kind = "toggle", key = "guideWindow.pace", label = L["Pace line"], new = "0.4.1",
 			help = L["The line above the progress bar: on pace for a level by a step, or how far behind the route you are."],
 			search = "pace, on pace, behind, level by step, xp line, progress text, hide pace" },
-	} },
-	-- Notifications: every card and popup the window and the guide put up, each
-	-- with its switch. The window's own parts are homed here; the others are
-	-- references to their rows (Alerts & toasts, Guide, Quality of Life, Sounds).
-	{ page = PAGE, tab = L["Notifications"], section = L["In the window"], controls = {
-		{ kind = "toggle", key = "guideWindow.whileHere", label = L["While you're here"], new = "0.4.5",
-			help = L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."],
-			search = "while you're here, suggestions, nearby quests, dynamic questing, card, panel, hide while you're here, popups" },
-		{ kind = "toggle", key = "guideWindow.optional", label = L["Optional"], new = "0.4.5",
-			-- Only a layout that takes them onto a card of their own (its defaults name it) offers it.
-			disabled = function()
-				local T = ns.Theme
-				local id = T and T.LayoutId and T.LayoutId()
-				local info = id and T.LayoutInfo and T.LayoutInfo(id)
-				return not (info and info.defaults and info.defaults["guideWindow.optional"] ~= nil)
-			end,
-			offWhy = L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."],
-			help = L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."],
-			search = "optional, optional goals, bonus, card, hide optional, popups" },
-		{ kind = "toggle", key = "guideWindow.alongTheWay", label = L["Along the way"], new = "0.4.5",
-			help = L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."],
-			search = "along the way, on the way, later steps, pick up, hand in, card, hide along the way, popups" },
-		{ kind = "toggle", key = "guideWindow.party", label = L["Party"], new = "0.4.5",
-			help = L["Your group's progress on the step's quests, under the step (Atlas: their card)."],
-			search = "party, group, party progress, members, card, hide party, popups" },
-	} },
-	{ page = PAGE, tab = L["Notifications"], section = L["Class quests & skills"], controls = {
-		W.Ref("dropdown", "toasts.classcard.mode", { label = L["Class quest card"], essentials = true }),
-		W.Ref("dropdown", "behavior.trainReminder", { essentials = true }),
-		W.Ref("toggle", "qol.levelUpSpells", { essentials = true }),
-		W.Ref("toggle", "qol.oldRanks", { essentials = true }),
-	} },
-	-- One switch for every popup of While you're here outside the window (the
-	-- toast, its chime, the map and minimap pins); the rows under it follow it.
-	{ page = PAGE, tab = L["Notifications"], section = L["While you're here popups"],
-		toggle = { kind = "toggle", key = "behavior.whileHerePopups", label = L["While you're here popups"], new = "0.4.5",
-			help = L["The toast and chime for a new suggestion, and its pins on the map and minimap. The window's While you're here stays."],
-			search = "while you're here, popups, toast, chime, sound, map pins, minimap pins, ping, suggestions, hide popups, notifications" },
-		controls = {
-			W.Ref("toggle", "behavior.whileHereToast", { essentials = true }),
-			W.Ref("slider", "toasts.whilehere.seconds", { essentials = true }),
-			W.Ref("toggle", "behavior.whileHereSound", { label = L["Sound for a new suggestion"], essentials = true }),
-		} },
-	{ page = PAGE, tab = L["Notifications"], section = L["Alerts"], jump = { page = "alerts", tab = L["Essentials"], section = L["All alerts"] }, controls = {
-		W.Ref("toggle", "rares.alerts", { essentials = true }),
-		W.Ref("toggle", "nav.alerts", { essentials = true }),
-		W.Ref("toggle", "dungeons.headsUp", { essentials = true }),
-		W.Ref("toggle", "qol.ridingReminder", { essentials = true }),
 	} },
 }
 

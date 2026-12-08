@@ -149,6 +149,9 @@ local function add(spec, builtin)
 	if spec.group then p.group = spec.group end
 	if spec.general then p.general = true end
 	local tab = tabOf(p, spec.tab)
+	-- tabIcon: the glyph of the tab's icon in the folder bar (Media/UI), else
+	-- one picked for it (Grouped.lua, G.TabIcon).
+	if spec.tabIcon then tab.icon = spec.tabIcon end
 	-- The page's lead tab (Essentials): first, whatever registered before it.
 	if spec.lead and not tab.lead then
 		tab.lead = true

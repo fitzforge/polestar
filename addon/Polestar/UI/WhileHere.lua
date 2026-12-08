@@ -33,7 +33,9 @@
 -- other alerts while they stack.
 --
 --   UI.WhileHereToast.Show(view), .Hide(), .Chime(), .frame (once built),
---   .Size() -> its width and least height in the look in use (the movers' box)
+--   .Size() -> its width and least height in the look in use (the movers' box),
+--   .NewCard(parent), .FillCard(card, view): a sandbox toast for the settings'
+--   preview (Alerts & toasts > Guide window), .SOUND: its chime's file
 
 local ADDON, ns = ...
 local UI, Theme, W, Anim = ns.UI, ns.Theme, ns.Widgets, ns.Anim
@@ -59,6 +61,7 @@ local SECONDS = 8
 local DIST = { round = 5 }
 
 local SOUND = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Sounds\\while-here.ogg"
+T.SOUND = SOUND
 local SOUND_EVERY = 5
 local soundAt = -math.huge
 
@@ -146,8 +149,9 @@ local function layout(c)
 	end
 end
 
--- The toast, drawn into `parent` (the live one, build).
-local function newToast(parent, name)
+-- The toast, drawn into `parent` (the live one, build; with `sandbox`, the
+-- settings' preview's, out of the line of alerts).
+local function newToast(parent, name, sandbox)
 	local c = CreateFrame("Button", name, parent)
 	c:SetSize(WIDTH, HEIGHT)
 	-- A toast: the game's looks give it the guide window's light frame.
@@ -170,9 +174,17 @@ local function newToast(parent, name)
 	local TS = looks()
 	if TS then
 		-- The shared look; the toast grows to hold both lines.
-		TS.Attach("whilehere", c, { shared = true, hide = function() T.Hide() end, relayout = layout })
+		TS.Attach("whilehere", c, { shared = true, sandbox = sandbox, hide = not sandbox and function() T.Hide() end or nil, relayout = layout })
 	end
 	return c
+end
+
+function T.NewCard(parent) return newToast(parent, nil, true) end
+
+-- The card drawn for line v (Engine.GetWhileHereList's row) in the look in use.
+function T.FillCard(c, v)
+	c.psLine = v
+	layout(c)
 end
 
 -- Its own place (toasts.whilehere.point: the movers), else near the top of
