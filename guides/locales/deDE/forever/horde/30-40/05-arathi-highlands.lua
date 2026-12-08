@@ -169,13 +169,13 @@ return {
 
 	-- Step 28: Highland raptors and Plains Creepers
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
-	["Highland raptors and Plains Creepers"] = "Hochland-Raptoren und Plains Creepers",
+	["Highland raptors and Plains Creepers"] = "Hochland-Raptoren und Ebenenkrabbler",
 	-- {area:321} Hammerfall
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider · Plains Creepers = {npc:2563} Plains Creeper
-	["On the way back north, Highland Striders roam the hills all around {area:321} and drop the eyes, and south of it the Plains Creepers (32-33) spin their webs in the grass; they carry the spidersilk."] = "Auf dem Rückweg nach Norden streifen Highland Striders durch die Hügel rund um {area:321} und lassen die Augen fallen, und südlich davon spinnen die Plains Creepers (32-33) ihre Netze im Gras; sie tragen die Spinnenseide.",
+	["On the way back north, Highland Striders roam the hills all around {area:321} and drop the eyes, and south of it the Plains Creepers (32-33) spin their webs in the grass; they carry the spidersilk."] = "Auf dem Rückweg nach Norden streifen Hochlandschreiter durch die Hügel rund um {area:321} und lassen die Augen fallen, und südlich davon spinnen die Ebenenkrabbler (32-33) ihre Netze im Gras; sie tragen die Spinnenseide.",
 	-- {item:278225} Surgical Spidersilk
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
-	["{item:278225}, from Plains Creepers"] = "{item:278225}, von Plains Creepersn",
+	["{item:278225}, from Plains Creepers"] = "{item:278225}, von Ebenenkrabblern",
 
 	-- Step 29: Hammerfall
 	-- {area:321} Hammerfall
