@@ -6343,6 +6343,25 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: #1813: Alliance come into S
 	assert.match([].concat(talondeep.step.note || []).join(' '), /Stonetalon Peak/, 'the tip names the Stonetalon Peak flight');
 });
 
+// T-J (#5336), Dwarf Hunter 20 on the Gold Road (Barrens 50.04,41.92) after the Barrens hand-in: the arrow to the
+// Talondeep Path's Ashenvale mouth went west through the pass at Honor's Stand and up the tunnel from Stonetalon, the
+// way #1813 keeps Alliance out of. On our walking maps the road north into Ashenvale and west to the tunnel is the
+// shorter walk from there (about 5,160 yd against 5,700), and players' recordings have 34 Alliance players crossing
+// into Ashenvale on that road (Ashenvale about 69.0,86.9). Alliance still in the Barrens get that border crossing as a
+// goto first, in its own step that applies only while they are in the Barrens.
+test("forever/miscellaneous/cozy-sleeping-bag.guide: T-J's report (#5336): Alliance in the Barrens go north into Ashenvale before the Talondeep Path", { skip }, () => {
+	const list = goals('forever/miscellaneous/cozy-sleeping-bag.guide');
+	const talondeep = at(list, "the Talondeep Path's Ashenvale mouth", (g) => g.t === 'goto' && g.map === 1440 && yards(g, { map: 1440, x: 42.4, y: 71.0 }) <= 40);
+	const border = list.findIndex(({ goal }) => goal.t === 'goto' && goal.map === 1440 && yards(goal, { map: 1440, x: 69.0, y: 86.9 }) <= 60);
+	assert.ok(border >= 0, 'a goto where the road north crosses into Ashenvale');
+	const way = list[border];
+	assert.equal(way.s, list[talondeep].s - 1, 'the step right before the Talondeep Path');
+	assert.deepEqual((way.step.only || way.goal.only || {}).factions, ['Alliance'], 'Alliance only');
+	assert.ok((way.step.when || []).some((p) => p.k === 'zone' && !p.neg && p.name === 'The Barrens'), 'only while the character is in the Barrens');
+	// The road crosses the border through the Mor'shan Rampart, whose Barrens Guards (level 40) attack Alliance.
+	assert.match([].concat(way.step.note || []).join(' '), /Mor'shan Rampart.*guards attack Alliance/, 'the step warns of the Mor\'shan guards');
+});
+
 // #3386 (Hnrq, 0.4.1.1): Scramble's Mound of Dirt (39.56,49.86) lies on a ledge below the Stonetalon camp; the tip said
 // to drop down the slope, but the arrow walked the long way round. The step leads first to the drop at the camp's
 // western edge (39.9,52.2, the reporter's spot), then to the mound.
@@ -6360,7 +6379,7 @@ test('forever/miscellaneous/cozy-sleeping-bag.guide: Scramble\'s hand-in leads t
 // own Alliance step that applies only while the character is not yet in the Stonetalon Mountains.
 test("forever/miscellaneous/cozy-sleeping-bag.guide: shatteredeagle's report (#1496): the Alliance way in only applies before Stonetalon", { skip }, () => {
 	const list = goals('forever/miscellaneous/cozy-sleeping-bag.guide');
-	const way = list[at(list, 'the Alliance way into Stonetalon', (g) => g.t === 'goto' && g.map === 1440)];
+	const way = list[at(list, 'the Alliance way into Stonetalon', (g) => g.t === 'goto' && g.map === 1440 && yards(g, { map: 1440, x: 42.4, y: 71.0 }) <= 40)];
 	const hills = list[at(list, 'the path into the hills', (g) => g.t === 'goto' && g.map === 1442)];
 	assert.notEqual(way.s, hills.s, 'the way in is not a goal of the Stonetalon step');
 	assert.ok((way.step.when || []).some((p) => p.k === 'zone' && p.neg && p.name === 'Stonetalon Mountains'), 'its step applies only outside the Stonetalon Mountains');
