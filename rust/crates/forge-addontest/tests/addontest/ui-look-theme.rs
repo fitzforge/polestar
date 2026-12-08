@@ -221,9 +221,9 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 			if switches > 1 or swatches > 1 then bad[#bad + 1] = name .. ": more than one switch or swatch beside it" end
 			for _, x in ipairs(c.more or {}) do check(x) end
 		end
-		-- The deep tabs' registrations (Essentials stands for their rows: settings-essentials.rs).
+		-- The deep tabs' registrations (the Skin tab's page spec first).
 		for _, spec in ipairs(W.OptionsRegistry) do
-			if spec.page == "Theme" and spec.tab ~= "Essentials" then
+			if spec.page == "Theme" then
 				first = first or spec
 				if not tabs[spec.tab] then tabs[spec.tab] = true; tabs[#tabs + 1] = spec.tab end
 				if spec.preview then previews[spec.tab] = true end
@@ -286,8 +286,8 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 	}
 	assert_eq!(out["bad"], "");
 	assert!(n(&out["news"]) >= 25.0, "many new controls: {}", out["news"]);
-	assert_eq!(out["tabs"], json!(["Colour", "Text", "Names", "Frames"]));
-	assert_eq!(out["withPreview"], 4, "every tab pins the live preview");
+	assert_eq!(out["tabs"], json!(["Skin", "Colour", "Text", "Names", "Frames"]));
+	assert_eq!(out["withPreview"], 5, "every tab pins the live preview");
 	// The Look pages in the player's journey: Theme after Guide window.
 	assert_eq!(out["page"], json!({ "key": "theme", "order": 21, "group": "look" }));
 	assert!(n(&out["infos"]) <= 2.0, "an (i) on at most two rows");
@@ -559,8 +559,8 @@ fn a_skin_addon_s_card_shows_its_name_alone_and_its_folder_in_the_tooltip() {
 		assert(T.RegisterSkin("umbra", { name = "Umbra", addon = "Polestar_Skin_Umbra", desc = "Deep shade, soft light." }))
 		local O = Polestar.UI.Options
 		Polestar.UI.ShowOptions("theme")
-		O.Select("theme", "Colour")
-		local row = O.Controls("theme", "Colour")["ui.skin"]
+		O.Select("theme", "Skin")
+		local row = O.Controls("theme", "Skin")["ui.skin"]
 		local card = row.psCardBy.umbra
 		emit({ name = card.Name:GetText(), note = card.Note:GetText(), tip = card.psTipLines and card.psTipLines[1] or false })"#);
 	assert_eq!(out["name"], "Umbra");

@@ -220,12 +220,12 @@ fn theme_s_three_fit_the_default_window_at_90_to_95_percent_without_a_fit_note_a
 			local _, _, _, x, y = fr:GetPoint(1)
 			return x == math.floor(x) and y == math.floor(y)
 		end
-		local f = shown("theme", "Essentials")
+		local f = shown("theme", "Skin")
 		local default = { fit = f.psFit, hint = f.Hint:IsShown() and f.Hint:GetText() or false, whole = whole(f.Heads) and whole(f.Toast) }
 		Polestar.Set("ui.optionsSize", { 1800, 1141 })
 		stub.advance(0.2)
 		O.Relayout()
-		f = shown("theme", "Essentials")
+		f = shown("theme", "Skin")
 		emit({ default = default, wide = { fit = f.psFit, note = f.Hint:IsShown() and f.Hint:GetText():find("to fit", 1, true) ~= nil } })"#);
 	let fit = out["default"]["fit"].as_f64().unwrap();
 	assert!((0.90..=0.95).contains(&fit), "{out}");

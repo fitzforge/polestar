@@ -10912,10 +10912,17 @@ Changed view and the resets see the home alone. A row's `psAfter` frame (a muted
 by `W.LayoutCompact`) names the home's tab and opens it. On Guide window and Alerts & toasts the page's Presets
 and preview come first. The current page keeps its own tabs.
 
-**Essentials, references and presets.** Each Look page opens on its lead
-tab, Essentials: a spec with `lead = true` puts its tab first, whatever
-registered before it, with a star before the label and a short upright
-hairline after it. Essentials holds the page's presets or style cards, then
+**Essentials, references and presets.** Guide window, Alerts & toasts and
+Trackers open on their lead tab, Essentials: a spec with `lead = true` puts
+its tab first, whatever registered before it, with a star before the label
+and a short upright hairline after it. Route lines, Arrow, Map pins, Buttons
+and Theme have no Essentials (it only repeated rows of their other tabs): Route
+lines has the Route tab alone, Arrow the Look and Text tabs, Theme Skin,
+Colour, Text, Names and Frames (the skin cards, variant and layout under
+Skin; Accent and Background under Colour). Map pins' and Buttons' presets
+are their first section (`first = true` on the spec moves a section to the
+front of its tab): Presets first on Pins and on Action buttons. Group
+Finder's first tab is General. Essentials holds the page's presets or style cards, then
 at most ten controls, each a **reference** to its home row on a deeper tab:
 `Polestar.UI.Options.Ref(kind, key, fields)` makes one (`ref = true`, with the
 kind and key the registry checks). A reference takes every other field from
@@ -11082,17 +11089,15 @@ window's own `GF.Placed()`); a part the crop would cut through is left out
 under the fade. The window there is the guide window itself: a copy drawn by
 its own code (`UI.GuideFrame.Copy`, below) and fed a sample step.
 
-The Look pages' bands: Theme (Essentials, Colour, Text, Frames), its three
+The Look pages' bands: Theme (Skin, Colour, Text, Frames), its three
 surfaces side by side (the guide window cut under its goals and
 faded into the panel; the heads-up card; the rare alert), at 86% to fit in
 the default window; its Names tab, a card of every subject's name in its
 colour. Guide window, the window alone. Arrow, the dial on its way, closing
 in and in combat (Look: arrived too; Text: on its way alone). Map pins
-(Essentials, Pins), the map hero, its preset cards the same scene on a sharp
+(Pins), the map hero, its preset cards the same scene on a sharp
 crop; Icons, the icon pack's marks on the same map. Route lines, the map
-hero with the Barrens route. Buttons, Essentials' dropdown of the action
-button set as laid out, the floating button and the minimap button; Action
-buttons, the set out of combat and in combat (its dropdown or the travel
+hero with the Barrens route. Buttons: Action buttons, the set out of combat and in combat (the travel
 button's row picks the travel button, alone); Launcher & minimap, the two
 side by side. Alerts & toasts, each alert alone with Play on its own tab,
 Essentials' dropdown of them (the rare alert and the transport banner in

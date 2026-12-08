@@ -283,19 +283,9 @@ function journey() {
 			end
 			local questingTabs = {}
 			for _, t in ipairs(G.Tabs(K.pageByKey("questing"))) do questingTabs[#questingTabs + 1] = t.name end
-			-- Route lines › Essentials › Style: its line style's home is a child of
-			-- Route lines on Guide; with route lines off, the card says so.
-			Polestar.Set("nav.routeLines", false)
-			Polestar.UI.ShowOptions()
-			O.Select("routelines", Polestar.L["Essentials"])
-			local text = string.format(Polestar.L["Turn on %s first."], K.labelOf(O.HomeControl("nav.routeLines")))
-			local styleLine
-			for c, w in pairs(O.view.cache) do
-				if w:IsShown() and c.kind == "button" and c.label == text then styleLine = c.button end
-			end
 			emit({ tree = tree, home = home, sectionOf = sectionOf, sectionToggle = sectionToggle, refToggle = refToggle,
 				parentOf = parentOf, layout = layout, questsTabKeys = questsTabKeys, questingTabs = questingTabs,
-				installHome = installHome, styleLine = styleLine or false, journal = ENCOUNTER_JOURNAL or Polestar.L["Dungeons"] })`,
+				installHome = installHome, journal = ENCOUNTER_JOURNAL or Polestar.L["Dungeons"] })`,
 	}).emitted[0];
 	return journeyCached;
 }
@@ -391,10 +381,6 @@ test('Quest data is a module switch; dependent rows are children', () => {
 		'update.probe': 'party.share',
 	};
 	for (const [k, parent] of Object.entries(PARENTS)) assert.equal(out.parentOf[k], parent, k);
-});
-
-test("a reference whose home is a child row waits on that row's parent: Route lines › Essentials › Style", () => {
-	assert.equal(journey().styleLine, 'Guiding › Guide', 'the line names the parent\'s group and page');
 });
 
 // 10c: the labels (the review's §6) and the small fixes carried with them.

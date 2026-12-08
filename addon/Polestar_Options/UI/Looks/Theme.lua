@@ -502,15 +502,16 @@ local function skinGroup(c)
 	return L["Polestar looks"]
 end
 
--- Four tabs, sections by element: Colour (the skin and accent, the grounds),
--- Text (its face, sizes, outline, shadow and colours), Names (the colours
--- names and states are drawn in), Frames (the window's frame, then motion).
+-- Five tabs, sections by element: Skin (the skin, its variant and its
+-- layout), Colour (the accent, the grounds), Text (its face, sizes, outline,
+-- shadow and colours), Names (the colours names and states are drawn in),
+-- Frames (the window's frame, then motion).
 -- One element's size, colour and on/off share a row (extras); its finer
 -- knobs sit behind the row's cog (more).
 local SPECS = {
-	-- Colour
+	-- Skin
 	-- general: the settings of every Polestar window, before a module's of the same label in a search.
-	{ page = PAGE, key = "theme", icon = "palette", order = 21, group = "look", general = true, tab = L["Colour"], section = L["Skin & accent"],
+	{ page = PAGE, key = "theme", icon = "palette", order = 21, group = "look", general = true, tab = L["Skin"], section = L["Skin"],
 		preview = buildPreview,
 		subtitle = L["The look every Polestar window shares: skin, colours, type, frames and motion."],
 		controls = {
@@ -568,6 +569,10 @@ local SPECS = {
 			help = L["Puts back every setting the skin's layout changed."],
 			needs = presetShown, disabled = function() return not presetApplied() end,
 			onClick = function() Theme.UndoSkinPreset() end },
+	} },
+
+	-- Colour
+	{ page = PAGE, tab = L["Colour"], section = L["Accent"], preview = buildPreview, controls = {
 		{ kind = "color", key = "ui.accent", label = L["Accent"], linked = { "ui.matchAccent", "ui.classAccent" },
 			search = "accent colour, theme colour, highlight colour, tint, gold",
 			help = L["Click to pick your own, right-click to go back to the scheme's."],
@@ -719,24 +724,6 @@ local SPECS = {
 	} },
 }
 
--- Essentials (the page's lead tab): the skins, then the ten settings most
--- looks are made of, each a reference to its row on Colour, Text or Frames.
-local O = ns.UI and ns.UI.Options
-if O and O.Ref then
-	local R = O.Ref
-	local ESSENTIALS = L["Essentials"]
-	local list = {
-		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Skin"], preview = buildPreview,
-			jump = { tab = L["Colour"], section = L["Skin & accent"] },
-			controls = { R(skinCards and "cards" or "dropdown", "ui.skin", skinCards and { limit = 6 } or nil) } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Colour & frames"], jump = { tab = L["Colour"], section = L["Skin & accent"] },
-			controls = { R("color", "ui.accent"), R("dropdown", "ui.scheme", { wide = false }), R("slider", "ui.bgOpacity"), R("slider", "ui.brightness"),
-				R("slider", "ui.borderSize"), R("toggle", "ui.reduceMotion") } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Text"], jump = { tab = L["Text"], section = L["Text"] },
-			controls = { R("font", "ui.font"), R("slider", "ui.textSize"), R("dropdown", "ui.fontOutline"), R("dropdown", "ui.textShadow") } },
-	}
-	for _, spec in ipairs(list) do SPECS[#SPECS + 1] = spec end
-end
 
 for _, spec in ipairs(SPECS) do
 	local ok, err = ns.RegisterOptions(spec)

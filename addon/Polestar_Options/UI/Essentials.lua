@@ -56,20 +56,16 @@ G.ESSENTIALS = {
 }
 
 -- More cards, by page key: each a name and its references' keys, in order
--- (a key with fields for its reference: { key, { limit = 6 } }), after Most
+-- (a key with fields for its reference: { key, { label = ... } }), after Most
 -- used, or before it with `first`. Quality of Life's Tooltips: every setting
 -- that adds a line to a game tooltip, wherever its home is (each row names
--- it). The guide window's Look: the skin and colour scheme as their cards
--- (homed on Theme) and the window's style, over Most used.
+-- it).
 G.ESSENTIALS_CARDS = {
 	qualityoflife = {
 		{ name = L["Tooltips"], keys = {
 			"qol.questTooltips", "gear.tooltip", "gear.pickTooltip", "lookup.tooltip", "lookup.mounts",
 			"talents.tooltip", "qol.itemMarks",
 		} },
-	},
-	guidewindow = {
-		{ name = L["Look"], first = true, keys = { { "ui.skin", { limit = 6 } }, { "ui.scheme", { limit = 4 } }, "ui.style" } },
 	},
 }
 

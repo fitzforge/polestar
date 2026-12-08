@@ -2,9 +2,9 @@
 section: players
 ---
 - Guide window settings: Essentials now goes from the outside in. Layout
-  (Default or Atlas, as pictures of the window), Mode (Full, Compact or Super
-  compact, each pictured in the layout you use) and Look (your skin and
-  colour scheme as cards, and the style), then the settings you change most.
+  (Default or Atlas, as pictures of the window) and Mode (Full, Compact or
+  Super compact, each pictured in the layout you use), then the settings you
+  change most; the skin and colour scheme live on Theme.
   Saved setups sits under Layout: Save this setup keeps the window as it is
   under a name of yours (up to 10), a click on a saved one puts it back and
   a right-click deletes it. The setups saved for you before a layout

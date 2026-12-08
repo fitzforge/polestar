@@ -1585,8 +1585,8 @@ fn a_skin_answers_which_parts_the_guide_window_shows_against_the_default_and_the
 
 // The settings window's Theme page with its picker's cards as a player gets them: the arrow (Nav, with Maps) for
 // their dials, the real Nav in place of the UI stub's, and the example skin. `showTheme()` opens the page on its
-// Colour tab (it opens on Essentials, whose scheme is a dropdown); `cards(key)`: a card row's cards there by value
-// (the Variant row has no key: its label).
+// Skin tab (where the skin and Variant cards are); `cards(key)`: a card row's cards by value (the scheme's on the Colour tab,
+// the rest here; the Variant row has no key: its label).
 const CARD_FILES: [&str; 5] = ["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml", "Maps/Maps.xml", "UI/UI.xml"];
 
 fn run_cards(script: &str) -> Value {
@@ -1594,7 +1594,7 @@ fn run_cards(script: &str) -> Value {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &CARD_FILES), Addon::name("Polestar_Skin_Example")],
 		script: format!(
-			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nlocal function showTheme() UI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Colour\") end\nlocal function cards(key) return O.Controls(\"theme\", \"Colour\")[key].psCardBy end\n{script}"
+			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nlocal function showTheme() UI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Skin\") end\nlocal function cards(key) local tab = key == \"ui.scheme\" and \"Colour\" or \"Skin\"; O.Select(\"theme\", tab); return O.Controls(\"theme\", tab)[key].psCardBy end\n{script}"
 		),
 		..Default::default()
 	})
@@ -1785,7 +1785,7 @@ fn run_all_cards(script: &str) -> Value {
 		stubs: vec!["stub_ui.lua"],
 		addons,
 		script: format!(
-			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nUI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Colour\")\nlocal row = O.Controls(\"theme\", \"Colour\")[\"ui.skin\"]\nlocal by = row.psCardBy\n{script}"
+			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nUI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Skin\")\nlocal row = O.Controls(\"theme\", \"Skin\")[\"ui.skin\"]\nlocal by = row.psCardBy\n{script}"
 		),
 		..Default::default()
 	})

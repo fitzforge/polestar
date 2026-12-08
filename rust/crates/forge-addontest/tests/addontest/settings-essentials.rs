@@ -1,6 +1,6 @@
-//! Every Look page opens on Essentials (addon/Polestar_Options/UI/Options.lua, UI/Presets.lua and each Look page
-//! file): its presets or styles as picture cards, then at most ten of its settings, each a reference to its row on
-//! the page's other tabs (the same setting, its tooltip, where it lives, never a second search result), and More
+//! Guide window, Alerts & toasts and Trackers (Look) open on Essentials (addon/Polestar_Options/UI/Options.lua,
+//! UI/Presets.lua and each Look page file): its presets or layouts as picture cards, then at most ten of its
+//! settings, each a reference to its row on the page's other tabs (the same setting, its tooltip, where it lives, never a second search result), and More
 //! links to those rows. A preset writes exactly what it names (the others of its row back to their defaults), is
 //! lit while the settings match it, and its card is drawn with its own values by the element's look code.
 
@@ -33,13 +33,15 @@ fn run(script: &str) -> Value {
 	.remove(0)
 }
 
-const LOOK: [&str; 8] = ["theme", "guidewindow", "arrow", "mappins", "routelines", "buttons", "alerts", "trackers"];
+// The Look pages with an Essentials tab; Route lines, Arrow, Map pins, Buttons and Theme have none (their presets
+// or styles are the first section of their own tab).
+const LOOK: [&str; 3] = ["guidewindow", "alerts", "trackers"];
 
-// Each Look page: Essentials is its first tab, starred, and the page opens on it; its first block is picture cards
+// Each of those pages: Essentials is its first tab, starred, and the page opens on it; its first block is picture cards
 // (presets or styles); then sections of references only, at most ten rows (extras not counted), each section with
 // a More link to the tab its rows live on; every reference has its home on the same page.
 #[test]
-fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_to_its_own_rows() {
+fn the_looks_with_an_essentials_tab_open_on_it_cards_first_then_at_most_ten_references_to_their_own_rows() {
 	let out = run(r#"
 		UI.ShowOptions("theme")
 		local r = {}
@@ -47,8 +49,10 @@ fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_t
 			if p.group == "look" then
 				O.Select(p.key)
 				local v = O.view
+				local has = false
+				for _, t in ipairs(p.tabs) do if t == "Essentials" then has = true end end
 				local e = { first = p.tabs[1], opened = v.psTab.name, star = PolestarOptions.tabButtons[1].psStar ~= nil and PolestarOptions.tabButtons[1].psStar:IsShown(),
-					rows = 0, notRef = {}, homeless = {}, cardsFirst = false, more = 0, sections = 0 }
+					rows = 0, notRef = {}, homeless = {}, cardsFirst = false, more = 0, sections = 0, hasEssentials = has }
 				local firstTop
 				for c, w in pairs(v.cache) do
 					if w:IsShown() and not c.psOwner then
@@ -83,6 +87,10 @@ fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_t
 			end
 		end
 		emit(r)"#);
+	// The other Look pages have no Essentials tab and open on their own first tab.
+	for (key, e) in out.as_object().unwrap() {
+		assert_eq!(e["hasEssentials"], LOOK.contains(&key.as_str()), "{key}: Essentials only on Guide window, Alerts & toasts and Trackers");
+	}
 	for key in LOOK {
 		let e = &out[key];
 		assert_eq!(e["first"], "Essentials", "{key}: Essentials is the first tab");
@@ -101,63 +109,60 @@ fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_t
 		};
 		assert_eq!(e["notRef"], own, "{key}: every row a reference to its home");
 		assert_eq!(e["homeless"], json!({}), "{key}: every reference has a home");
-		// Theme's cards show the first six skins, and their More link opens the full list on the Colour tab. Alerts &
-		// toasts' All alerts is the line's home, not references, so it has no More link either; nor has the guide
+		// Alerts & toasts' All alerts is the line's home, not references, so it has no More link; nor has the guide
 		// window's Mode.
 		let no_more = match key {
-			"theme" => 0.0,
 			"alerts" | "guidewindow" => 2.0,
 			_ => 1.0,
 		};
-		assert_eq!(e["more"].as_f64().unwrap(), e["sections"].as_f64().unwrap() - no_more, "{key}: a More link on every section but the cards' (Theme's too) and a home's");
+		assert_eq!(e["more"].as_f64().unwrap(), e["sections"].as_f64().unwrap() - no_more, "{key}: a More link on every section but the cards' and a home's");
 	}
 }
 
-// A reference row is its home's setting: it follows its section's switch (a reference too), writes the same key,
-// follows a change made on the home row, shows the home's tooltip with where the setting lives, carries no cog and
-// no New; search lists the home row alone; More opens the home's tab with that section lit.
+// A reference row is its home's setting: it writes the same key, follows a change made on the home row, shows the
+// home's tooltip with where the setting lives, carries no cog and no New; search lists the home row alone; More
+// opens the home's tab with that section lit. (Guide window's Window section: Width.)
 #[test]
 fn a_reference_writes_its_home_setting_shows_where_it_lives_and_search_finds_only_the_home() {
 	let out = run(r#"
-		UI.ShowOptions("mappins")
-		O.Select("mappins", "Essentials")
-		local ess = O.Controls("mappins", "Essentials")
-		local ref = ess["nav.stepPinSize"]
+		UI.ShowOptions("guidewindow")
+		O.Select("guidewindow", "Essentials")
+		local ess = O.Controls("guidewindow", "Essentials")
+		local ref = ess["ui.width"]
 		local r = {}
-		r.offFirst = W.Enabled(ref)
-		ess["nav.upcomingPins"]:Click()
-		r.on = { Polestar.Get("nav.upcomingPins"), W.Enabled(ref) }
-		stub.RunScript(ref.Slider, "OnValueChanged", 2, true)
-		r.written = Polestar.Get("nav.stepPinSize")
-		Polestar.Set("nav.stepPinSize", 1.5)
+		stub.RunScript(ref.Slider, "OnValueChanged", 400, true)
+		r.written = Polestar.Get("ui.width")
+		Polestar.Set("ui.width", 320)
 		r.follows = ref.Slider:GetValue()
 		r.cog = rawget(ref, "Cog") ~= nil
 		local lines = O.TipOf(ref.psControl)(ref)
-		r.tipHelp = type(lines[1]) == "string" and lines[1]:find("numbered pins", 1, true) ~= nil
+		r.tipHelp = type(lines[1]) == "string" and lines[1]:find("How wide the guide window is", 1, true) ~= nil
 		r.tipWhere = type(lines[#lines]) == "table" and lines[#lines][1] or false
 		local found = {}
-		for _, g in ipairs((O.Search("pin size"))) do
-			for _, c in ipairs(g.controls) do if c.key == "nav.stepPinSize" then found[#found + 1] = g.title end end
+		for _, g in ipairs((O.Search("wide"))) do
+			for _, c in ipairs(g.controls) do if c.key == "ui.width" then found[#found + 1] = g.title end end
 		end
 		r.found = found
-		-- The section's More link: the Pins tab, the Numbered pins section lit.
+		-- The section's More link: the Window tab, the Window section lit.
 		local lit
 		local flash = O.Flash
 		O.Flash = function(w, ...) lit = w.psName; return flash(w, ...) end
+		O.Select("guidewindow", "Essentials")
 		for _, card in ipairs(O.view.cards) do
-			if card:IsShown() and card.psName == "Numbered pins" then card.More:Click() end
+			if card:IsShown() and card.psName == "Window" then card.More:Click() end
 		end
 		r.more = { O.view.psTab.name, lit }
 		emit(r)"#);
-	assert_eq!(out["offFirst"], false, "off while its section's switch (Numbered pins) is off");
-	assert_eq!(out["on"], json!([true, true]), "the section's switch turns them on");
-	assert_eq!(out["written"], 2, "the reference writes its home's setting");
-	assert_eq!(out["follows"], 1.5, "and shows a change made elsewhere");
+	assert_eq!(out["written"], 400, "the reference writes its home's setting");
+	assert_eq!(out["follows"], 320, "and shows a change made elsewhere");
 	assert_eq!(out["cog"], false, "no cog on Essentials");
 	assert_eq!(out["tipHelp"], true, "the home's help is the tooltip");
-	assert_eq!(out["tipWhere"], "Map pins  \u{b7}  Pins  \u{b7}  Numbered pins", "the tooltip says where it lives");
-	assert_eq!(out["found"], json!(["Map pins  \u{b7}  Pins  \u{b7}  Numbered pins"]), "search lists the home row alone");
-	assert_eq!(out["more"], json!(["Pins", "Numbered pins"]), "More opens the tab with the section lit");
+	let where_ = out["tipWhere"].as_str().unwrap();
+	assert!(where_.starts_with("Guide window  \u{b7}  Window  \u{b7}  "), "the tooltip says where it lives: {where_}");
+	let found = out["found"].as_array().unwrap();
+	assert_eq!(found.len(), 1, "search lists the home row alone: {found:?}");
+	assert_eq!(found[0], where_, "under the home's own place");
+	assert_eq!(out["more"], json!(["Window", "Window"]), "More opens the tab with the section lit");
 }
 
 // Presets: a card writes the settings it names and puts the others of its row back to their defaults (nothing
@@ -168,7 +173,7 @@ fn a_reference_writes_its_home_setting_shows_where_it_lives_and_search_finds_onl
 fn a_preset_writes_exactly_its_settings_is_lit_while_they_match_and_its_card_shows_its_own_values() {
 	let out = run(r#"
 		UI.ShowOptions("mappins")
-		O.Select("mappins", "Essentials")
+		O.Select("mappins", "Pins")
 		local row
 		for c, w in pairs(O.view.cache) do if c.presets then row = w end end
 		local r = { lit = {} }
@@ -215,7 +220,8 @@ fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once
 		local bad, n = {}, 0
 		for _, p in ipairs(O.Pages()) do
 			if p.group == "look" then
-				O.Select(p.key, "Essentials")
+				for _, tab in ipairs(p.tabs) do
+				O.Select(p.key, tab)
 				for c in pairs(O.view.cache) do
 					for _, preset in ipairs(c.presets or {}) do
 						n = n + 1
@@ -238,14 +244,15 @@ fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once
 						c.set(nil)
 					end
 				end
+				end
 			end
 		end
 		emit({ bad = table.concat(bad, "\n"), n = n })"#);
-	assert!(out["n"].as_f64().unwrap() >= 19.0, "the five pages' presets: {}", out["n"]);
+	assert!(out["n"].as_f64().unwrap() >= 19.0, "the pages' presets: {}", out["n"]);
 	assert_eq!(out["bad"], "", "presets:\n{}", out["bad"].as_str().unwrap_or_default());
 }
 
-// A page opens again on the tab last opened there (account-wide, not a setting); a first visit on Essentials.
+// A page opens again on the tab last opened there (account-wide, not a setting); a first visit on its first tab.
 #[test]
 fn a_page_opens_again_on_the_tab_last_opened_there() {
 	let out = run(r#"
@@ -256,7 +263,7 @@ fn a_page_opens_again_on_the_tab_last_opened_there() {
 		O.Select("arrow")
 		emit({ first = first, again = O.view.psTab.name, saved = PolestarDB.optionsTab and PolestarDB.optionsTab.arrow or false,
 			setting = Polestar.GetDefault("ui.optionsTab") == nil })"#);
-	assert_eq!(out, json!({ "first": "Essentials", "again": "Text", "saved": "Text", "setting": true }));
+	assert_eq!(out, json!({ "first": "Look", "again": "Text", "saved": "Text", "setting": true }));
 }
 
 // The Atlas layout and skin installed as the release ships them: in our skins' folder (Polestar_Skins, since 0.4.3),

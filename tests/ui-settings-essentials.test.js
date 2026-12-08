@@ -126,8 +126,8 @@ test('the five pages open on Essentials, the review\'s picks, each a registered 
 		assert.equal(e.essentialsTabs, 1, `${page}: one Essentials tab`);
 		assert.equal(e.inTabs, false, `${page}: the tab is not one of the page's registered tabs (counted once)`);
 	}
-	// The guide window leads with its Layout and Mode cards, then its Look (skin and scheme cards); Alerts & toasts with its Presets.
-	assert.deepEqual(out.pages.guidewindow.sections.slice(0, 4), ['Layout', 'Mode', 'Look', 'Most used']);
+	// The guide window leads with its Layout and Mode cards; Alerts & toasts with its Presets.
+	assert.deepEqual(out.pages.guidewindow.sections.slice(0, 3), ['Layout', 'Mode', 'Most used']);
 	assert.equal(out.pages.alerts.sections[0], 'Presets', 'alerts: Presets first');
 	assert.equal(out.pages.guidewindow.preview, true, 'the guide window\'s Essentials keeps its preview');
 });
@@ -350,6 +350,6 @@ test('the current page shows no Essentials tab on Questing, and keeps its own Es
 	'PolestarDB = { settings = {} }');
 	assert.equal(out.classicTabs.includes('Essentials'), false);
 	assert.equal(out.essentials, false, 'no Essentials tab while the new page is off');
-	assert.ok(out.guidewindow.includes('ui.guideTextSize') && out.guidewindow.includes('ui.skin'), 'the current guide window set: its own Look and Window rows');
+	assert.ok(out.guidewindow.includes('ui.guideTextSize'), 'the current guide window set: its own Window rows');
 	assert.ok(out.alerts.includes('toasts.stack'), 'the current alerts set, with All alerts\' line');
 });

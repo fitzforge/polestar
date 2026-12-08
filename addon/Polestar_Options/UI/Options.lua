@@ -192,6 +192,14 @@ local function add(spec, builtin)
 	if spec.link then tab.link = spec.link end
 	local s = sectionOf(tab, spec.section)
 	s.psOff = nil
+	-- first: the section heads its tab, whatever registered before it (a
+	-- page's Presets, registered after the rows they set).
+	if spec.first and tab.sections[1] ~= s then
+		for i, x in ipairs(tab.sections) do
+			if x == s then table.remove(tab.sections, i) break end
+		end
+		table.insert(tab.sections, 1, s)
+	end
 	-- jump = { tab, section, page? }: a More link in the section's header that
 	-- opens that tab of the page (page: another page's key) and lights that
 	-- section (Essentials).
@@ -1148,17 +1156,9 @@ local function choicesOf(c)
 	local out = {}
 	local list = c.choices
 	if type(list) == "function" then list = list() end
-	-- limit = n: the first n choices, then the one in use if it is past them (an Essentials reference).
-	local limit = tonumber(c.limit)
-	local cur
-	if limit then
-		if c.get then cur = c.get() elseif c.key then cur = ns.Get(c.key) end
-	end
-	for i, ch in ipairs(list or {}) do
-		if not limit or i <= limit or ch.value == cur then
-			out[#out + 1] = { value = ch.value, text = ch.text or ch.label or tostring(ch.value), font = ch.font, draw = ch.draw,
-				disabled = ch.disabled, note = ch.note, tag = ch.tag, tagTip = ch.tagTip, tip = ch.tip, preview = ch.preview, group = ch.group }
-		end
+	for _, ch in ipairs(list or {}) do
+		out[#out + 1] = { value = ch.value, text = ch.text or ch.label or tostring(ch.value), font = ch.font, draw = ch.draw,
+			disabled = ch.disabled, note = ch.note, tag = ch.tag, tagTip = ch.tagTip, tip = ch.tip, preview = ch.preview, group = ch.group }
 	end
 	return out
 end

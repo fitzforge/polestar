@@ -245,7 +245,7 @@ fn a_profile_string_carries_every_setting_every_frame_s_place_and_the_skin_varia
 			if c.key and c.key ~= "ui.skin" then write(c, other(c)) end
 			if idOf(c) == "Theme:Variant" then variant = c end
 		end
-		-- The skin's variant (Theme > Colour > Variant: per skin, ui.skinVariants.<id>).
+		-- The skin's variant (Theme > Skin > Skin > Variant: per skin, ui.skinVariants.<id>).
 		write(variant, other(variant))
 		-- Every frame Move frames places, somewhere of its own: the alerts each on their own, then their line; the
 		-- heads-up card on a spot of its own.
