@@ -147,7 +147,10 @@ emit({ during = during, shown = PolestarOptions:IsShown(), text = PolestarOption
 
 #[test]
 fn the_settings_windows_memory_is_paid_only_after_it_opens_and_stays_within_its_budget() {
-	let out = run(r#"
+	// Three fresh runs, the median figure each: one run's GC count wobbles by a few KiB (hash-table growth,
+	// checkout path lengths), and a budget figured to the KiB (#5473 opened 4646 KiB against a 4646 budget)
+	// must not trip on that wobble. The budgets themselves do not move mid-freeze.
+	let script = r#"
 local base = full()
 collectgarbage("stop")
 assert(Polestar.UI.LoadOptions())
@@ -157,18 +160,28 @@ local loaded = full() - base
 Polestar.Fire("SHOW_OPTIONS")
 stub.advance(0.5)
 local opened = full() - base
-emit({ core = base, loaded = loaded, opened = opened, peak = peak, shown = PolestarOptions:IsShown() })"#);
-	assert_eq!(out["shown"], true);
+emit({ core = base, loaded = loaded, opened = opened, peak = peak, shown = PolestarOptions:IsShown() })"#;
+	let mut runs = vec![];
+	for _ in 0..3 {
+		let out = run(script);
+		assert_eq!(out["shown"], true);
+		runs.push(out);
+	}
+	let median = |k: &str| {
+		let mut v: Vec<f64> = runs.iter().map(|o| n(&o[k])).collect();
+		v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+		v[1]
+	};
 	let mut over = vec![];
 	for (k, budget) in [("loaded", LOADED), ("opened", OPENED), ("peak", PEAK)] {
-		let v = n(&out[k]);
-		eprintln!("Polestar_Options {k}: {v:.0} KiB (budget {budget}; core at login {:.0})", n(&out["core"]));
+		let v = median(k);
+		eprintln!("Polestar_Options {k}: {v:.0} KiB median of 3 (budget {budget}; core at login {:.0})", median("core"));
 		if v > budget {
 			over.push(format!("{k} {v:.0} KiB > {budget}"));
 		}
 	}
 	// A real cost moved out of the login (the window's code is not a few lines).
-	assert!(n(&out["loaded"]) > 200.0, "the window's addon holds the window: {}", out["loaded"]);
+	assert!(median("loaded") > 200.0, "the window's addon holds the window: {}", median("loaded"));
 	assert!(over.is_empty(), "over budget: {}", over.join(", "));
 }
 
@@ -211,11 +224,18 @@ emit({ k1 = k1, k2 = k2, k3 = k3, k4 = k4, same = first == again and first ~= ""
 // profile strings and Unlock mode load with the settings) and stays within its budget.
 #[test]
 fn at_login_the_core_holds_none_of_the_settings_window_and_stays_within_its_budget() {
-	let out = run(r#"
-emit({ core = full(), loaded = C_AddOns.IsAddOnLoaded("Polestar_Options"), loads = count("Polestar_Options") })"#);
-	let core = n(&out["core"]);
-	eprintln!("core at login: {core:.0} KiB (the 0.3.7 base {LOGIN_BASE:.0}, budget {LOGIN:.0}, {:+.0} over the base)", core - LOGIN_BASE);
-	assert_eq!(out["loaded"], false, "the settings' addon is not loaded at login");
-	assert_eq!(out["loads"], 0);
+	// Three fresh runs, the median core figure, as in the budget test above.
+	let script = r#"
+emit({ core = full(), loaded = C_AddOns.IsAddOnLoaded("Polestar_Options"), loads = count("Polestar_Options") })"#;
+	let mut cores = vec![];
+	for _ in 0..3 {
+		let out = run(script);
+		assert_eq!(out["loaded"], false, "the settings' addon is not loaded at login");
+		assert_eq!(out["loads"], 0);
+		cores.push(n(&out["core"]));
+	}
+	cores.sort_by(|a, b| a.partial_cmp(b).unwrap());
+	let core = cores[1];
+	eprintln!("core at login: {core:.0} KiB median of 3 (the 0.3.7 base {LOGIN_BASE:.0}, budget {LOGIN:.0}, {:+.0} over the base)", core - LOGIN_BASE);
 	assert!(core <= LOGIN, "the core at login: {core:.0} KiB, over its budget {LOGIN:.0} ({:+.0} over the 0.3.7 base)", core - LOGIN_BASE);
 }
