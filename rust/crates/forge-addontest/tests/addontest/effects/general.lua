@@ -20,12 +20,18 @@ local function menuClick()
 		GameMenuFrame:Hide()
 	end)
 end
+-- The end window opens only for the guide in the tab the player is in (UI/GuideEnd.lua's inFront).
 local function guideEnd()
-	return played(function()
-		GE.Show({ guideId = uistub.elwynn, undone = 0, live = 3 })
+	local E = Polestar.Engine
+	local get = E.GetGuide
+	E.GetGuide = function() return { id = uistub.elwynn } end
+	local n = played(function()
+		GE.Show({ guideId = uistub.elwynn })
 		stub.advance(0.1)
 		GE.Hide()
 	end)
+	E.GetGuide = get
+	return n
 end
 local function headsUp()
 	return played(function()
