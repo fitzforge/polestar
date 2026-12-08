@@ -59,6 +59,10 @@
 		"3692": {"uncheckable": "a tip's wording (Clubtoe in the cave under Sunnyglade's eastern edge): no route or arrow behaviour to pin"},
 		"3757": {"uncheckable": "a tip's wording (Ruuzel on the islet off the Zoram Strand's tip): no route or arrow behaviour to pin"},
 		"3746": {"uncheckable": "a Careful tip at Egan in Terrordale: no route or arrow behaviour to pin"},
+		"5531": {"uncheckable": "a tip's wording (the Boulderfist camp north of the road in Arathi, Horde): no route or arrow behaviour to pin"},
+		"5511": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_the_arrow_on_the_step_s_npc_names_that_npc_first_beside_the_step_s_mobs" }
+		] },
 		"3788": { "tests": [
 			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/recorded_areas.rs", "test": "an_item_ticked_far_from_every_place_it_drops_is_no_alternative_place_3788" }
 		] },
@@ -1477,7 +1481,10 @@
 			{ "node": "tests/guides-reported.test.js", "test": "#2575: Riverglades (Alliance): the Loose Soil goal says to loot the Farmers' Mementos from the Twilight Raiders first" }
 		] },
 		"2615": { "tests": [
-			{ "node": "tests/guides-reported.test.js", "test": "#2615: Thousand Needles (Horde): Test of Faith's leap points at the end of the planks" }
+			{ "node": "tests/guides-reported.test.js", "test": "#2615, #5519: Horde: every Test of Faith leap points at the end of the planks" }
+		] },
+		"5519": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "#2615, #5519: Horde: every Test of Faith leap points at the end of the planks" }
 		] },
 		"2650": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "#2650: Hillsbrad (Horde): Citizen Wilkes is looked for on the west side of the town" }
@@ -1831,6 +1838,15 @@
 		] },
 		"4124": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-direct.rs", "test": "t_4124_without_news_for_fizzle_zameks_distraction_is_passed_with_keeping_pace" }
+		] },
+		"4928": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in" }
+		] },
+		"4178": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "Duskwood (#4178): Grant's Shield and Silvia's Sword are taken in Duskwood and handed to Sirra Von'Indi" }
+		] },
+		"4993": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "restored_pickup_route_uses_the_login_position_4993" }
 		] },
 		"5420": { "tests": [
 			{ "node": "tests/guides-reported.test.js", "test": "every accept of The Engraved Ring names High Executor Hadrec, who gives it (#5420)" }

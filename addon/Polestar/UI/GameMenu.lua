@@ -49,6 +49,7 @@ local UI = ns.UI
 
 ns.RegisterDefaults("ui", {
 	gameMenuButton = true,
+	gameMenuSound = true, -- the button's click, as the menu's own buttons click
 })
 
 local GameMenu = {}
@@ -84,7 +85,7 @@ local function build(menu, template)
 	button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	button:SetScript("OnClick", function(_, which)
 		ns.SetHidden(false)
-		if SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION then ns.PlaySound(SOUNDKIT.IG_MAINMENU_OPTION) end
+		if ns.Get("ui.gameMenuSound") and SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION then ns.PlaySound(SOUNDKIT.IG_MAINMENU_OPTION) end
 		GameMenu.Open(which == "RightButton" and "SHOW_OPTIONS" or nil)
 	end)
 	button:Hide()

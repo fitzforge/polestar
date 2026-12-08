@@ -1,7 +1,8 @@
 'use strict';
 // #5454: a full garbage collection goes over every Lua object the client holds, so the pause it makes grows
-// with their number more than with their bytes. Polestar_ItemDB's entries were one string an item in one table
-// (the whole pack held 14,178 objects); each Register's entries are now one string with an index of numbers (3,740).
+// with their number more than with their bytes. Polestar_ItemDB's entries were one string an item, and Forever.lua's
+// item names, sources and quests one string each (the whole pack held 14,178 objects); each is now one string with an
+// index of numbers (49 objects).
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -47,6 +48,5 @@ emit({ items = items, held = objects() - before, armor = rec and rec.stats.armor
 	}).emitted;
 	assert.ok(out.items > 10000, `the item database registers its items (${out.items})`);
 	assert.equal(out.armor, 29, 'an item reads back');
-	// The quest rewards and sources (Forever.lua's RegisterLeveling) are left as they are: about 3,600 objects.
-	assert.ok(out.held < 5000, `the item database holds ${out.held} Lua objects for ${out.items} items, over 5000`);
+	assert.ok(out.held < 100, `the item database holds ${out.held} Lua objects for ${out.items} items, over 100`);
 });

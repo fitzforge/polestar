@@ -328,6 +328,23 @@ function Plan.StillHandsIn(q)
 	return r ~= nil and AHEAD[r.status] == true
 end
 
+-- The quests in the log a guide after guide `id` in its route hands in, guide `id` done (#5156: Stranglethorn
+-- Vale (35-36) ends with Raptor Mastery and Troll Witchery taken for the 40-50 Stranglethorn guide): the route's
+-- hand-ins in the guides after it, else the compiled `carriedTo` of its quest work where the plan does not
+-- reach that guide. -> { { quest, title, guideId }, ... } in log order (guideId: the guide that hands it in).
+function Plan.CarriedOn(id)
+	local C, g, out = ns.Compat, id and ns.Guides.Get(id), {}
+	if not g then return out end
+	local plan = planOf(g)
+	for _, q in ipairs(C.GetLogQuests() or {}) do
+		local r = turnIn(plan, q, nil)
+		if r.status == "later" and type(r.guide) == "string" then
+			out[#out + 1] = { quest = q, title = C.GetQuestTitle(q), guideId = r.guide }
+		end
+	end
+	return out
+end
+
 function Plan.Describe(result)
 	local r = result or { status = "noGuide" }
 	local E = ns.Engine
@@ -795,7 +812,9 @@ end
 
 -- An NPC ender who stands only inside a dungeon (Daewyn Songblade, in the
 -- Excavation Site: Wetlands, for Songblade Search, #2582): the dungeon's
--- entrance, named by the dungeon, `inside` set; nil when none is known.
+-- entrance, named by the dungeon, `inside` set, with the door's floor `z`
+-- (#5452: the Excavation Site's door over Thelgen Rock, the arrow walking
+-- into the cave below without it); nil when none is known.
 local function insideEnder(ends)
 	local X, D = ns.Codex, ns.Dungeons
 	if type(ends) ~= "table" or not (X and X.Npc and D and D.Get) then return nil end
@@ -804,7 +823,7 @@ local function insideEnder(ends)
 		local inst = npc and npc.instance and D.Get(npc.instance)
 		local e = inst and inst.entrance
 		if e and e.map and e.x and e.y then
-			return { npc = id, name = npc.name, map = e.map, x = e.x, y = e.y, f = e.f, zone = inst.name, inside = true }
+			return { npc = id, name = npc.name, map = e.map, x = e.x, y = e.y, f = e.f, z = e.z, zone = inst.name, inside = true }
 		end
 	end
 	return nil
@@ -813,10 +832,21 @@ end
 -- Where quest q is handed in for this character: the Codex's ender of the
 -- character's side nearest the player (Lookup.QuestEnd), as { npc | object,
 -- name, map, x, y, f, z, zone }, else one inside a dungeon (insideEnder); nil
--- when unknown or the other side's.
+-- when unknown or the other side's. An ender an item in the bags calls up
+-- wherever it is used (the Codex's `endItem`, #5239: Talvash's Phial of
+-- Scrying and the scrying bowl that takes Find the Gems) has no place:
+-- { npc | object, name, item, anywhere = true }.
 function Plan.Ender(q)
 	local X, Lk = ns.Codex, ns.Lookup
 	local rec = X and X.Quest and Lk and Lk.QuestEnd and X.Quest(q)
+	local item = rec and rec.endItem
+	if item and (ns.Compat.GetItemCount(item) or 0) > 0 then
+		local ends = rec["end"] or {}
+		local object, npc = (ends.object or {})[1], (ends.npc or {})[1]
+		if object or npc then
+			return { object = object, npc = not object and npc or nil, name = X.Name(object and "object" or "npc", object or npc), item = item, anywhere = true }
+		end
+	end
 	local e = rec and Lk.QuestEnd(rec["end"], ns.PlayerPoint(), nil, true)
 	if e and e.hostile then return nil end
 	local s = e and e.spawn

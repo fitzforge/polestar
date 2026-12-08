@@ -627,6 +627,9 @@ its source is in [apps/client](apps/client).
   worn, a line points to a merchant or repairer on the way ("Repair before
   heading out: gear at 22%"), once per town visit (Options, Guide, Window,
   Dynamic Questing, Sell and repair reminders).
+  While the guide window is hidden, a new suggestion shows as a small toast
+  near the top of the screen; turn that off and only the window lists it
+  (Options, Guide, Window, Dynamic Questing, "Toast for a new suggestion").
 - **Group quests are your call.** At a quest a guide marks as a group quest,
   the guide window asks: Skip it keeps to the solo route, Do it with a group
   takes it on. "Group quests" (Options, Guide, Automation) can answer them

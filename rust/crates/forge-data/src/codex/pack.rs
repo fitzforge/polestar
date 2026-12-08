@@ -503,6 +503,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("unseen").truthy() {
 		parts.push("n".into());
 	}
+	// The item that calls its ender up wherever it is used (merge.rs, quests.json `endItem`: Talvash's Phial of
+	// Scrying for Find the Gems, #5239): E<item> (not `b`, byLetter's). An older reader skips it (no objective kind is E).
+	if rec.get("endItem").num() > 0.0 {
+		parts.push(format!("E{}", num(&rec.get("endItem"))?));
+	}
 	// Done before something wears off (merge.rs `public_timed`: Mother's Milk's poison): `w`. An older reader skips it
 	// (no objective kind is w).
 	if rec.get("timed").truthy() {
@@ -517,6 +522,22 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	// kind is y).
 	if rec.get("repeatable").truthy() {
 		parts.push("y".into());
+	}
+	// The instance whose first visit opens its offer (merge.rs `public_enter_first`, #5278: A Reliquary of Purity after a
+	// Dire Maul visit): V<instance map id>. Upper case: an older reader skips it (no objective kind is upper case).
+	if rec.get("enterFirst").num() > 0.0 {
+		parts.push(format!("V{}", num(&rec.get("enterFirst"))?));
+	}
+	// What it needs in the bags that it does not give (merge.rs `public_bring`, #5218: Fire Plume Forged's 2 Thorium
+	// Bars): B<item>,<count>,<item>,<count>... Upper case, as above.
+	let bring = rec.get("bring").items();
+	if !bring.is_empty() {
+		let mut v = Vec::new();
+		for b in bring.iter() {
+			v.push(num(&b.get("item"))?);
+			v.push(num(&b.get("count"))?);
+		}
+		parts.push(format!("B{}", v.join(",")));
 	}
 	// What kind of quest it is (questlog.rs): K<code>, none for solo. Upper case, as every field below: an older reader
 	// skips them (no objective kind is upper case).
@@ -1106,6 +1127,8 @@ mod tests {
 		};
 		assert!(line(r#", "direct": true"#).ends_with(";x5300;d"), "Bloodpetal Sprouts: handed in at one talk");
 		assert!(line("").ends_with(";x5300"), "taken into the log: no field");
+		assert!(line(r#", "endItem": 7667"#).ends_with(";x5300;E7667"), "an ender an item calls up (#5239)");
+		assert!(line(r#", "endItem": 7667, "byLetter": true"#).ends_with(";x5300;E7667;b"), "beside byLetter's `b`");
 	}
 
 	#[test]

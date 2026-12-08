@@ -112,8 +112,9 @@ test('the last row of a goal whose leftovers share its first word targets them a
 		stub.fire("NAME_PLATE_UNIT_REMOVED", "nameplate2")
 		stub.runTimers()
 		emit(rows()[5])
-		-- A press on a living Bloodscalp Hunter moves on to the next Hunter
-		-- and keeps the word's line.
+		-- A press on a living Bloodscalp Hunter moves on to the next Hunter.
+		-- Its four names fill the macro, so the word's line goes first (the
+		-- names come before the group word when they overflow).
 		q.target = { name = "Bloodscalp Hunter" }
 		q.mouseClick(B.rows[5], "LeftButton")
 		emit(q.ran[#q.ran][2])
@@ -135,7 +136,8 @@ test('the last row of a goal whose leftovers share its first word targets them a
 	});
 	assert.deepEqual(gone, { name: 'Bloodscalp ×4', macro: own });
 	assert.match(pressed, /^\/targetexact Bloodscalp Hunter\n/);
-	assert.match(pressed, /\n\/target \[noexists\] Bloodscalp\n\/cleartarget \[dead\]$/);
+	assert.ok(pressed.includes('/targetexact [noexists] Bloodscalp Scavenger\n'), pressed);
+	assert.ok(!pressed.includes('/target [noexists] Bloodscalp'), 'the word went first: ' + pressed);
 	assert.deepEqual(others, [3, 3]);
 });
 

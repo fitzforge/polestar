@@ -520,22 +520,53 @@ fn public_timed(public: &V, quest_id: f64) -> bool {
 	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
 }
 
+/// The instance whose first visit opens a quest's offer, by our public mechanics (a `delayed-offer` param with
+/// `enter`, the instance's map id: Rabine Saturna offers A Reliquary of Purity only after a Dire Maul visit, #5278):
+/// the dungeon pick-up guide goes in once before her.
+fn public_enter_first(public: &V, quest_id: f64) -> Option<f64> {
+	mechanics_entry(public, quest_id).get("params").items().iter().find(|p| p.get("kind").as_str() == Some("delayed-offer")).and_then(|p| whole_id(&p.get("enter")))
+}
+
+/// What a quest needs in the bags that it does not give, by our public mechanics: each `collect` step with no
+/// target (no source to lead to: smelted, bought) and an item -> [item, count] (#5218: Fire Plume Forged's 2 Thorium
+/// Bars, which the Skeleton Key Mold's forging uses). Lookup's quest steps get them first as goals.
+fn public_bring(public: &V, quest_id: f64) -> Vec<[f64; 2]> {
+	let mut steps = mechanics_entry(public, quest_id).get("steps").items();
+	steps.sort_by(|a, b| ord(a.get("n").num() - b.get("n").num()));
+	steps
+		.iter()
+		.filter(|s| s.get("action").as_str() == Some("collect") && !s.get("target").truthy())
+		.filter_map(|s| Some([whole_id(&s.get("item").get("id"))?, whole_id(&s.get("count")).unwrap_or(1.0)]))
+		.collect()
+}
+
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
-/// the `use-item` step with no target whose item spends them -> (the item used, [the item gathered, the count, the
-/// NPC]). None without that pair: the objectives' lines then say nothing more than before.
-fn event_use(public: &V, quest_id: f64) -> Option<(f64, [f64; 3])> {
+/// the `use-item` step with no target whose item spends them -> (the item used, Some([the item gathered, the count,
+/// the NPC])). Without that pair, a `use-item` step on an NPC, when every `use-item` step of the quest (on an NPC or
+/// not) names that one item -> (that item, None): the event is that item's use on the NPC (#4377: Rot and Regret's
+/// "Woodwyrd extinguished", the Vial of Earth Song Water on Woodwyrd), as a kill of the NPC is (use_item_on). A quest
+/// whose steps use other items too (Seal of Ascension, 4743) says nothing about which one an event is. None otherwise:
+/// the objectives' lines then say nothing more than before.
+fn event_use(public: &V, quest_id: f64) -> Option<(f64, Option<[f64; 3]>)> {
 	let mut steps = mechanics_entry(public, quest_id).get("steps").items();
 	steps.sort_by(|a, b| ord(a.get("n").num() - b.get("n").num()));
-	steps.windows(2).find_map(|w| {
+	let spent = steps.windows(2).find_map(|w| {
 		let (gather, used) = (&w[0], &w[1]);
 		let from = gather.get("target");
 		if gather.get("action").as_str() != Some("collect") || from.get("type").as_str() != Some("npc") || used.get("action").as_str() != Some("use-item") || used.get("target").truthy() {
 			return None;
 		}
-		Some((whole_id(&used.get("item"))?, [whole_id(&gather.get("item"))?, whole_id(&gather.get("count"))?, whole_id(&from.get("id"))?]))
-	})
+		Some((whole_id(&used.get("item"))?, Some([whole_id(&gather.get("item"))?, whole_id(&gather.get("count"))?, whole_id(&from.get("id"))?])))
+	});
+	if spent.is_some() {
+		return spent;
+	}
+	let uses: Vec<&V> = steps.iter().filter(|s| s.get("action").as_str() == Some("use-item")).collect();
+	let item_of = |s: &V| whole_id(&s.get("item")).or_else(|| whole_id(&s.get("item").get("id")));
+	let first = item_of(uses.iter().find(|s| s.get("target").get("type").as_str() == Some("npc"))?)?;
+	uses.iter().all(|s| item_of(s) == Some(first)).then_some((first, None))
 }
 
 fn drives_use_on_mob(e: &V) -> bool {
@@ -2336,7 +2367,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 					let use_item = if kill { use_item_on(&inputs.mechanics, idf, int(&o.get("id"))) } else { spend.map(|s| s.0) };
 					let summon_item = if kill { summon_item_for(&inputs.mechanics, idf, int(&o.get("id"))) } else { None };
 					let made_from = if o.get("type").as_str() == Some("item") { made_from_items(&inputs.mechanics, &q, int(&o.get("id"))) } else { Vec::new() };
-					objective_of(o, escort, tame, use_item, summon_item, &made_from, spend.map(|s| s.1))
+					objective_of(o, escort, tame, use_item, summon_item, &made_from, spend.and_then(|s| s.1))
 				})
 				.collect();
 			if learned.truthy() {
@@ -2387,6 +2418,22 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if public_timed(&inputs.mechanics_public, idf) {
 				o.set("timed", true);
 			}
+			if let Some(instance) = public_enter_first(&inputs.mechanics_public, idf) {
+				o.set("enterFirst", instance);
+			}
+			let bring = public_bring(&inputs.mechanics_public, idf);
+			if !bring.is_empty() {
+				let list: Vec<V> = bring
+					.iter()
+					.map(|[item, count]| {
+						let r = Obj::new();
+						r.set("item", *item);
+						r.set("count", *count);
+						V::Obj(r)
+					})
+					.collect();
+				o.set("bring", V::from(list));
+			}
 			// One Forever hands in at one talk, never in the log (quests.json `direct`: Bloodpetal Sprouts, #2686), so
 			// the hand-in guides never take it as an accept.
 			if q.get("direct").truthy() {
@@ -2428,6 +2475,11 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			// and here once any counted player was offered it): Lookup marks it "Not seen on Forever yet".
 			if q.get("unseen").truthy() && seen.is_none() {
 				o.set("unseen", true);
+			}
+			// The item that calls its ender up wherever it is used (quests.json `endItem`: Talvash's Phial of Scrying
+			// for Find the Gems, #5239), so the hand-in guide hands it in where the player stands.
+			if let Some(item) = whole_id(&q.get("endItem")) {
+				o.set("endItem", item);
 			}
 			// What it pays, as Forever's web quest lists give it (quests.json `web`): `money` in copper and `rep`
 			// [[faction, amount], ...]. Each absent when unknown (no list has the quest), never none.
@@ -2805,6 +2857,34 @@ mod tests {
 		assert!(obj("88004").get("useItem").is_nullish(), "the kind names no item");
 	}
 
+	// #4833 (DANZR): Mana Mania's Lookup page said "Kill Nascent Pylon Protector", so a player patrolled the zone for
+	// it, but the Protector only comes out of an Unstable Mana Rift once the Depleted Crystal Heart is thrown in. The
+	// shipped public mechanics make the kill a summon by that item (high, and a public-only high kind drives in the
+	// build: `apply_public_mechanics`), which Lookup words as the item's use first, then the kill, and give the quest
+	// its how-it's-done line.
+	#[test]
+	fn mana_mania_s_protector_is_called_up_by_the_crystal_heart_from_the_shipped_public_mechanics_4833() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "99258": { "id": 99258, "title": "Mana Mania", "objectives": [{ "type": "kill", "id": 276401, "count": 1, "text": "Nascent Pylon Protector" }] } }"#;
+		let shipped = parse_json(public).unwrap();
+		let entry = shipped.get("quests").get("99258");
+		let kinds = entry.get("kinds").items();
+		assert_eq!(kinds.len(), 1);
+		assert_eq!((kinds[0].get("kind").as_str(), kinds[0].get("confidence").as_str()), (Some("summon-by-item"), Some("high")));
+		let mechanics = format!(
+			r#"{{ "quests": {{ "99258": {{ "kinds": [{{ "kind": "summon-by-item", "confidence": "high", "drives": true }}], "params": {} }} }} }}"#,
+			forge_guide::js::stringify(&entry.get("params"), None)
+		);
+		let mut i = inputs(quests, &mechanics);
+		i.mechanics_public = shipped;
+		let codex = merge_codex(&i);
+		let q = codex.quests.get("99258");
+		let o = q.get("objectives").at(0);
+		assert_eq!(o.get("summonItem").num(), 286648.0, "the heart calls the Protector up");
+		assert!(o.get("useItem").is_nullish(), "the kill is not a use of the item on the Protector");
+		assert!(q.get("how").as_str().is_some_and(|h| h.contains("Unstable Mana Rift")), "the how-it's-done line names the rift");
+	}
+
 	// #4346 (Aireil), #4896: The Key to Scholomance's and Scholomance's pick-up guides said "Kill Andorhal Tower
 	// One" for All Along the Watchtowers, though each tower is marked with the Beacon Torch; Are We There, Yeti?'s
 	// three are scared with Umi's Mechanical Yeti. The shipped public mechanics make each of those kills a use of
@@ -2991,6 +3071,46 @@ mod tests {
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
 	}
 
+	// #5278: Rabine Saturna offers A Reliquary of Purity (5527) only after the player has been inside Dire Maul (429);
+	// the shipped public mechanics say so with a `delayed-offer` param, and the Codex carries the instance.
+	#[test]
+	fn a_quest_offered_after_a_dungeon_visit_carries_the_instance_from_the_shipped_public_mechanics_5278() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "5527": { "id": 5527, "title": "A Reliquary of Purity", "objectives": [{ "type": "item", "id": 22201, "count": 1, "text": "Reliquary of Purity" }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		assert_eq!(codex.quests.get("5527").get("enterFirst").num(), 429.0);
+	}
+
+	// #5218: Fire Plume Forged needs 2 Thorium Bars it does not give; the public mechanics' targetless `collect` step
+	// names them, and the Codex carries them for Lookup's step.
+	#[test]
+	fn fire_plume_forged_brings_its_thorium_bars_from_the_shipped_public_mechanics_5218() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "5802": { "id": 5802, "title": "Fire Plume Forged", "objectives": [{ "type": "item", "id": 14645, "count": 1, "text": "Unfinished Skeleton Key" }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		let bring = codex.quests.get("5802").get("bring").items();
+		assert_eq!(bring.len(), 1);
+		assert_eq!(bring[0].get("item").num(), 12359.0);
+		assert_eq!(bring[0].get("count").num(), 2.0);
+	}
+
+	// Find the Gems (2201) is handed in at Talvash's Scrying Bowl, which Talvash's Phial of Scrying calls up wherever
+	// it is used (#5239): the quest's `endItem` ships, so the hand-in guide hands it in where the player stands.
+	#[test]
+	fn a_quest_whose_ender_an_item_calls_up_keeps_that_item_5239() {
+		let quests = r#"{
+			"2201": { "id": 2201, "title": "Find the Gems", "objectives": [], "endItem": 7667 },
+			"2202": { "id": 2202, "title": "Plain", "objectives": [] }
+		}"#;
+		let codex = merge_codex(&inputs(quests, "{}"));
+		assert_eq!(codex.quests.get("2201").get("endItem").num(), 7667.0);
+		assert!(codex.quests.get("2202").get("endItem").is_nullish());
+	}
+
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which
 	// the game stores as a kill credit, so Lookup's step said "Kill Wounded Soldier". The shipped public mechanics
 	// (data/mechanics-public.json, merged into mechanics.json by the data build) make the kill a use of the
@@ -3029,6 +3149,47 @@ mod tests {
 			assert_eq!([r.get("item").num(), r.get("count").num(), r.get("npc").num()], [255667.0, 4.0, 264149.0], "four Coalesced Mana Crystals from the rifts");
 		}
 		assert!(o.at(0).get("useItem").is_nullish() && o.at(0).get("reagent").is_nullish(), "the Sieve is only collected");
+	}
+
+	// #4377 (imp): Maraudon's hand-in guide showed Rot and Regret's "Woodwyrd extinguished" as a plain line, though
+	// the Vial of Earth Song Water is used on Woodwyrd for it. The shipped public mechanics' use of the vial on
+	// Woodwyrd makes the quest's event a use of the vial, with nothing gathered for it; the vial's item objective
+	// gets none. Use-item steps on NPCs that name two items say nothing about which an event is: none; nor does one
+	// on an NPC beside an untargeted use of another item (as Seal of Ascension's, 4743, are).
+	#[test]
+	fn rot_and_regret_woodwyrd_extinguished_is_a_use_of_the_vial_from_the_shipped_public_mechanics_4377() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "93404": { "id": 93404, "title": "Rot and Regret", "objectives": [
+			{ "type": "item", "id": 258296, "count": 1, "text": "Vial of Earth Song Water" },
+			{ "type": "event", "count": 1, "text": "Woodwyrd extinguished", "map": 2652, "x": 69, "y": 70.6 }
+		] }, "88010": { "id": 88010, "title": "Two Draughts", "objectives": [{ "type": "event", "count": 1, "text": "Patient soothed" }] },
+		"88020": { "id": 88020, "title": "Orb and Seal", "objectives": [{ "type": "event", "count": 1, "text": "Seal forged" }] } }"#;
+		let mut i = inputs(quests, public);
+		let mechanics = parse_json(public).unwrap();
+		let two = parse_json(
+			r#"{ "steps": [
+			{ "n": 1, "action": "use-item", "target": { "type": "npc", "id": 88011 }, "item": 88012 },
+			{ "n": 2, "action": "use-item", "target": { "type": "npc", "id": 88011 }, "item": { "id": 88013 } }
+		] }"#,
+		)
+		.unwrap();
+		mechanics.get("quests").as_obj().unwrap().set("88010", two);
+		let other = parse_json(
+			r#"{ "steps": [
+			{ "n": 1, "action": "use-item", "item": 88021 },
+			{ "n": 2, "action": "use-item", "target": { "type": "npc", "id": 88022 }, "item": 88023 }
+		] }"#,
+		)
+		.unwrap();
+		mechanics.get("quests").as_obj().unwrap().set("88020", other);
+		i.mechanics_public = mechanics;
+		let codex = merge_codex(&i);
+		let o = codex.quests.get("93404").get("objectives");
+		assert_eq!(o.at(1).get("useItem").num(), 258296.0, "the Vial of Earth Song Water on Woodwyrd");
+		assert!(o.at(1).get("reagent").is_nullish(), "nothing is gathered for it");
+		assert!(o.at(0).get("useItem").is_nullish(), "the vial is only collected");
+		assert!(codex.quests.get("88010").get("objectives").at(0).get("useItem").is_nullish(), "two items: neither");
+		assert!(codex.quests.get("88020").get("objectives").at(0).get("useItem").is_nullish(), "another item used: neither");
 	}
 
 	// #4046 (Soffish): Get the Scoop's "Plucky" Johnson is a chicken until a /beckon turns him human, and Lookup's

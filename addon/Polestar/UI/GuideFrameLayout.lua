@@ -171,7 +171,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				person.Why:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
 				h = h + 3 + person.Why:GetStringHeight()
 			end
-			h = floor(h + GF.Gap("titleSpace", 8) + 0.5)
+			h = floor(h + GF.Gap("titleSpace", Theme.Metric("guideTitleSpace", 8)) + 0.5)
 			-- A skin may lay the step's header out its own way (Skin API 2,
 			-- hooks.guidePerson(person, width, height)): its answer is the height.
 			local ran, skinH = GF.HookValue("guidePerson", person, cw, h)
@@ -364,22 +364,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		empty.Text:ClearAllPoints()
 		empty.Text:SetPoint("TOP", empty, "TOP", 0, y)
 		y = y - empty.Text:GetStringHeight() - 18
-		-- A finished guide's quest lines (GF.EndQuestLines), 20px each (more
-		-- when one wraps), under the text.
-		local lines = empty.Carried:IsShown() or empty.Stray:IsShown()
-		if lines then
-			y = y + 10
-			if empty.Carried:IsShown() then y = y - placeLink(empty.Carried, y, cw) - 2 end
-			if empty.Stray:IsShown() then y = y - placeLink(empty.Stray, y, cw) - 2 end
-			y = y - 10
-		end
-		-- What the guide's conditions left out (GF.EndQuestLines), wrapped to the card.
-		if empty.LeftOut:IsShown() then
-			empty.LeftOut:SetWidth(cw)
-			empty.LeftOut:ClearAllPoints()
-			empty.LeftOut:SetPoint("TOP", empty, "TOP", 0, y)
-			y = y - empty.LeftOut:GetStringHeight() - 18
-		end
+		-- The next guide's card (GF.PlayNext), then the quests carried on as
+		-- rows the card's width.
 		local pn = GF.PlayNext
 		if pn then
 			local h = pn.Layout(width - PAD * 2)
@@ -387,7 +373,14 @@ ns.UI.GuideFrame.Part(function(GF)
 				local c = pn.card()
 				c:ClearAllPoints()
 				c:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - h - 12
+				y = y - h - 16
+			end
+			local ch = pn.LayoutCarried(width - PAD * 2 - 4)
+			if ch > 0 then
+				local rows = pn.carried()
+				rows:ClearAllPoints()
+				rows:SetPoint("TOP", empty, "TOP", 0, y)
+				y = y - ch - 14
 			end
 		end
 		if empty.Primary:IsShown() then
@@ -400,8 +393,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			empty.Secondary:SetPoint("TOP", empty, "TOP", 0, y)
 			y = y - empty.Secondary:GetHeight()
 		end
+		-- The quiet links, 20px each (more when one wraps): the skips, the
+		-- quests no guide of the route uses, the guide menu.
 		local skips = pn and pn.skips()
 		if skips and skips:IsShown() then y = y - placeLink(skips, y, cw) end
+		if empty.Stray:IsShown() then y = y - placeLink(empty.Stray, y, cw) end
 		local other = pn and pn.other()
 		if other and other:IsShown() then y = y - placeLink(other, y, cw) end
 		-- "Or follow your own quests: Free mode" (Lookup/Free.lua), last.

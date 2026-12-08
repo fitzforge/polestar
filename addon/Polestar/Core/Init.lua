@@ -626,15 +626,24 @@ local function loadHidden()
 end
 
 -- Polestar's sounds, each tied to something it shows, go through these:
--- silent while Polestar is hidden, an `arrow` sound (the arrival chime)
--- while hiding takes the arrow. -> the client's answer, false when silent
-function ns.PlaySound(kit, channel, arrow)
-	if not PlaySound or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+-- silent with "Polestar sounds" off (ui.sounds, Setup > General > Sounds)
+-- and while Polestar is hidden. `kind` "arrow" (the arrival chime) is silent
+-- only while hiding takes the arrow; "game" (a game in the Arcade) keeps the
+-- game's own sound switch and plays whatever ui.sounds says.
+-- -> the client's answer, false when silent
+local function silent(kind)
+	if kind ~= "game" and not ns.Get("ui.sounds") then return true end
+	if kind == "arrow" then return ns.ArrowHidden() end
+	return hidden
+end
+
+function ns.PlaySound(kit, channel, kind)
+	if not PlaySound or silent(kind) then return false end
 	return PlaySound(kit, channel)
 end
 
-function ns.PlaySoundFile(file, channel, arrow)
-	if not PlaySoundFile or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+function ns.PlaySoundFile(file, channel, kind)
+	if not PlaySoundFile or silent(kind) then return false end
 	return PlaySoundFile(file, channel)
 end
 
@@ -1460,14 +1469,12 @@ function ns.CharState()
 	-- Guide id -> true: the leveling guides whose end the player reached (Engine.lua, Own.noteEnd), told once; it stands only while that end holds, and is forgotten by a reset or when a pack update changes the guide's steps (checkShape).
 	-- Those saved before 0.3.6 (guideEndsV unset) are dropped once: 0.3.5 reused guide ids for other parts of the route, and ended guides by where the player stood (the Undercity at the start of Hillsbrad), so any of them can be false; one without a live step shows nothing either way.
 	-- Those saved by 0.3.6 up to 0.4.2.2 (guideEndsV 2) could be told with steps still open before the last one:
-	-- kept, and listed in guideEndsOld for the Engine to look at once (Own.noteEnd: forgotten with steps left, #3517).
-	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then
-		s.guideEndsOld = {}
-		for id in pairs(s.guideEnds) do s.guideEndsOld[id] = true end
-		s.guideEndsV = 3
-	end
+	-- an end as any other now (reaching a guide's last step is its end, Own.endReached). guideEndsOld (0.4.3 to
+	-- 0.4.4, those listed to be looked at once) is retired.
+	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then s.guideEndsV = 3 end
+	s.guideEndsOld = nil
 	if type(s.guideEnds) ~= "table" or s.guideEndsV ~= 3 then
-		s.guideEnds, s.guideEndsV, s.guideEndsOld = {}, 3, nil
+		s.guideEnds, s.guideEndsV = {}, 3
 	end
 	-- Guide id -> true: the guides the player finished, every step done (Engine.lua, the completion in
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
@@ -1476,6 +1483,9 @@ function ns.CharState()
 	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
 	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
 	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
+	-- Guide id -> true: the guides finished as the catch-up passed them whole with quests of them not done
+	-- (Engine.GetGuideState's "passed", #5389), forgotten as guideDone.
+	if type(s.guidePassed) ~= "table" then s.guidePassed = {} end
 	-- Retired in 0.4.5 with the class quest heads-up card: the chains it had told of and the tabs its Class guides were opened from.
 	s.classToastSeen, s.classReturn = nil, nil
 	checkedChar = s
@@ -1617,7 +1627,10 @@ end
 -- reward, buttons upgraded, junk sold): silent with Settings > Guide >
 -- Window > Show and hide > Chat messages off (#2527). Errors and command replies use
 -- ns.Print.
-ns.RegisterDefaults("ui", { chatMessages = true })
+ns.RegisterDefaults("ui", {
+	chatMessages = true,
+	sounds = true, -- "Polestar sounds": every sound ns.PlaySound plays (the Arcade's games apart)
+})
 function ns.Notice(...)
 	if ns.Get("ui.chatMessages") == false then return end
 	ns.Print(...)

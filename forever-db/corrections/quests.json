@@ -1659,7 +1659,8 @@
 				"object": [
 					112877
 				]
-			}
+			},
+			"endItem": 7667
 		},
 		"source": [
 			{
@@ -1669,9 +1670,17 @@
 			{
 				"kind": "cmangos",
 				"ref": "classic-db: end"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-12-06: hand-ins at Talvash's Scrying Bowl at eight different places by eight people (Ironforge in five spots, the Badlands twice, Un'Goro Crater), six of them a few seconds after a cast of 9489, Talvash's Phial of Scrying's spell (#5239)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5239"
 			}
 		],
-		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl in Ironforge; Talvash del Kissel beside it was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612)."
+		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl; Talvash del Kissel beside it in Ironforge was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612). The bowl is called up wherever Talvash's Phial of Scrying (7667) is used, so the hand-in guide sent players to Ironforge for nothing (#5239): `endItem`."
 	},
 	"2358": {
 		"remove": true,
@@ -11754,25 +11763,55 @@
 	"79362": {
 		"set": {
 			"races": 4294967373,
-			"classes": null
+			"classes": null,
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [
+					281147
+				]
+			},
+			"end": {
+				"npc": [
+					268
+				],
+				"object": []
+			}
 		},
 		"source": [
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (to 2026-11-08; excluded and suspect contributors left out): 4 people (2 established) took Grant's Shield (79362) from Grant's Mace: a Night Elf Priest, a Dwarf Shaman, a Gnome Priest and a Human Paladin; 3 handed it in to Sirra Von'Indi in Darkshire"
+				"ref": "players' in-game recordings (to 2026-11-19; excluded and suspect contributors left out): 51 people took Grant's Shield (79362), from the item, not from an NPC, with 48 hand-ins to Sirra Von'Indi in Darkshire"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 21 people looted Grant's Shield (281147) from Lost Knights (272291) in Duskwood"
 			},
 			{
 				"kind": "factoruide",
 				"ref": "Factoruide web row: classes any, side both"
 			}
 		],
-		"note": "Grant's Shield is a Duskwood quest started by an item (Grant's Mace) for any Alliance class and race, not a Dwarf Shaman quest: the merged data had the Shaman class and the Dwarf race from one source, which kept it out of every guide."
+		"note": "Grant's Shield is a Duskwood quest for any Alliance class and race, started by the Grant's Shield item that Lost Knights drop (Grant's Mace, from the Raven Hill skeletons, is what it asks for), not a Dwarf Shaman quest: the merged data had the Shaman class and the Dwarf race from one source, which kept it out of every guide. Only the item starts it and only Sirra Von'Indi takes it: the merged data also named Bath'rah the Windwatcher (6176), the Shaman chain's npc in Alterac, as giver and ender, a Season of Discovery leftover like the one dropped from Storm, Earth, and Fire (79361, #1760)."
 	},
 	"79363": {
 		"set": {
 			"level": 27,
 			"races": 4294967373,
-			"classes": null
+			"classes": null,
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [
+					281145
+				]
+			},
+			"end": {
+				"npc": [
+					268
+				],
+				"object": []
+			}
 		},
 		"source": [
 			{ "kind": "eg", "ref": "players' caches (EG Link), server quest data on build 1.60.1.70959: level 27" },
@@ -11786,11 +11825,15 @@
 				"ref": "its pair Grant's Shield (79362): 4 people of four classes and races (correction 79362)"
 			},
 			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 7 people looted Silvia's Sword (281145) from Lost Defenders (272284) in Duskwood"
+			},
+			{
 				"kind": "factoruide",
 				"ref": "Factoruide web row: classes any, side both"
 			}
 		],
-		"note": "Silvia's Sword, the Duskwood pair of Grant's Shield (both from items, both handed in to Sirra Von'Indi), is open to any Alliance class and race; the merged data had the Shaman class and the Dwarf race. Silvia's Sword (79363) is a level 27 quest on Forever; the data had 26."
+		"note": "Silvia's Sword, the Duskwood pair of Grant's Shield (both from items, both handed in to Sirra Von'Indi), is open to any Alliance class and race; the merged data had the Shaman class and the Dwarf race. Silvia's Sword (79363) is a level 27 quest on Forever; the data had 26. Only the Silvia's Sword item, which Lost Defenders drop, starts it and only Sirra takes it: the merged data also named Bath'rah the Windwatcher (6176), the Shaman chain's npc in Alterac, as giver and ender (see 79362)."
 	},
 	"98517": {
 		"set": {
@@ -21503,12 +21546,25 @@
 		"note": "Whispering Horror Residue (95328) is a level 13 quest on Forever; the data had 10."
 	},
 	"96137": {
-		"set": { "level": 25 },
+		"set": {
+			"level": 25,
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [
+					281143
+				]
+			}
+		},
 		"source": [
 			{ "kind": "eg", "ref": "players' caches (EG Link), server quest data on build 1.60.1.70959: level 25" },
-			{ "kind": "questie", "ref": "QuestieDB 2026-11-20 build: quest 96137 questLevel 25" }
+			{ "kind": "questie", "ref": "QuestieDB 2026-11-20 build: quest 96137 questLevel 25" },
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 17 people looted Ira's Dagger (281143) from Lost Stalkers (272260) in Duskwood"
+			}
 		],
-		"note": "Ira's Dagger (96137) is a level 25 quest on Forever; the data had 24."
+		"note": "Ira's Dagger (96137) is a level 25 quest on Forever; the data had 24. Like Grant's Shield and Silvia's Sword (79362, 79363), it starts only from its item, which Lost Stalkers drop, and goes to Sirra Von'Indi in Darkshire: the merged data also named Bath'rah the Windwatcher (6176), the Shaman chain's npc in Alterac, as a giver (#4178)."
 	},
 	"96138": {
 		"set": { "level": 30 },
