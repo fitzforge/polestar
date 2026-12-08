@@ -1655,14 +1655,11 @@ fn a_mounted_character_is_routed_by_its_mount_speed_stormwind_to_gadgetzan() {
 }
 
 // xaring (#3920, Tauren Druid 58, every flight path known): from Moonglade to Mourning's Rest in Mount Hyjal the
-// arrow walked, 24 minutes, though Faustron's flight to the Tainted Foothills takes 11. The walk was priced by its
-// straight line (2,999 yd x1.25: 9 minutes; the measure of the walks into the goal prices its 16 nearest places,
-// and the player was not among them), and its real length (10,090 yd along the arrow's own path) never reached the
-// planner. Now the arrow's path measuring the walk far longer than priced plans the way again with that length,
-// and later plans keep it (less the ground covered since: the player walking off toward the goal itself is no
-// nearer along the path than that); a teleport forgets it.
+// arrow walked, 24 minutes, though Faustron's flight to the Tainted Foothills takes 11. Mount Hyjal had no crossing
+// data, so a walk into it went straight from anywhere (2,999 yd x1.25: 9 minutes). Its one way in on foot is now a
+// crossing from Winterspring (#4694), and the first plan flies.
 #[test]
-fn a_walk_the_arrows_path_finds_far_longer_plans_again_moonglade_to_mount_hyjal() {
+fn from_moonglade_to_mount_hyjal_the_first_plan_flies_to_the_tainted_foothills_3920() {
 	let out = run_real(
 		r#"
 		local N, nav = Polestar.Nav, stub.nav
@@ -1678,23 +1675,56 @@ fn a_walk_the_arrows_path_finds_far_longer_plans_again_moonglade_to_mount_hyjal(
 		function nav.Compat.GetPlayerMapPosition() return 1450, 52, 40 end
 		N.SetTarget(2482, 26.8, 57.8, "Forgotten Soldier")
 		N.travel.Replan()
+		local out = {}
+		for _, leg in ipairs(N.GetRoute() or {}) do out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id .. ">" .. leg.to.id or "") end
+		local legs = N.GetRoute()
+		emit({ first = table.concat(out, ","), total = legs and legs[1].seconds + legs[1].rest or false })"#,
+	);
+	let first = out["first"].as_str().unwrap_or("");
+	assert!(first.starts_with("walk,fly>69>") && first.ends_with(",walk"), "Faustron's flight into Mount Hyjal: {out}");
+	assert!(out["total"].as_f64().unwrap() < 900.0, "well under the walk's 24 minutes: {out}");
+}
+
+// #3920 (and Meta's #4546 at the Summit of Eternity): a walk priced by its straight line that the arrow's own path
+// finds far longer (the Summit's spiral down to Kaylaena's workshop: 573 yd straight, 5,204 along the path) plans the
+// way again with that length, and later plans keep it (less the ground covered since: the player walking off toward
+// the goal itself is no nearer along the path than that); a teleport forgets it. The Summit's flight master is not
+// learnt yet here, so the first plan walks.
+#[test]
+fn a_walk_the_arrows_path_finds_far_longer_plans_again_the_summit_of_eternity_to_kaylaenas_workshop() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level = "Horde", 59
+		local flags = Polestar.CharState().flags
+		flags.taxi, flags.taxiSeen = {}, { [0] = true, [1] = true }
+		for _, node in ipairs(N.GetTravelData().taxi) do
+			if not node.class and node.id ~= 559 and (node.faction == 2 or node.faction == 3) then flags.taxi[node.id] = true end
+		end
+		-- Mount Hyjal 60.01, 61.36 (Rubble Rummage, Kaylaena's workshop); the player on the Summit at 70.32, 42.05.
+		nav.maps[2482] = { c = 1, top = 6304.166, bottom = 3989.583, left = -922.916, right = -4395.834 }
+		local sx, sy = 5331, -3365
+		nav.place(sx, sy, 1)
+		function nav.Compat.GetPlayerMapPosition() return 2482, 70.32, 42.05 end
+		N.SetTarget(2482, 60.01, 61.36, "Kaylaena")
+		N.travel.Replan()
 		local function kinds()
 			local out = {}
 			for _, leg in ipairs(N.GetRoute() or {}) do out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id or "") end
 			return table.concat(out, ",")
 		end
 		local first = kinds()
-		-- The arrow's own path into the goal lands: 10,090 yd from where the player stands, no chokepoint on it.
+		-- The arrow's own path into the goal lands: 5,204 yd from where the player stands, no chokepoint on it.
 		local tc, tx, ty = N.GetTargetWorld()
-		N.travel.SplitWalk(tc, tx, ty, {}, 10090)
+		N.travel.SplitWalk(tc, tx, ty, {}, 5204)
 		local measured = N.GetRoute()[1].seconds
 		N.travel:Refresh()
 		local legs = N.GetRoute()
 		local after, total = kinds(), legs[1].seconds + legs[1].rest
-		-- Walking off straight toward the goal for 30 s (10 yd a second), each second's tick, then planned again.
-		for i = 1, 30 do
-			local f = i * 10 / 2999
-			nav.place(7875.8 + (tx - 7875.8) * f, -2581.6 + (ty + 2581.6) * f, 1)
+		-- Walking off straight toward the goal for 10 s (5 yd a second), each second's tick, then planned again.
+		for i = 1, 10 do
+			local f = i * 5 / 573
+			nav.place(sx + (tx - sx) * f, sy + (ty - sy) * f, 1)
 			stub.advance(1)
 			N.travel:Refresh()
 		end
@@ -1709,10 +1739,85 @@ fn a_walk_the_arrows_path_finds_far_longer_plans_again_moonglade_to_mount_hyjal(
 		emit({ first = first, measured = measured, after = after, total = total, onWay = onWay, teleported = kinds() })"#,
 	);
 	assert_eq!(out["first"], "walk", "priced straight, the walk: {out}");
-	assert_eq!(out["measured"], 1441, "10,090 yd at run speed: {out}");
-	let after = out["after"].as_str().unwrap_or("");
-	assert!(after.starts_with("walk,fly>69,"), "walked to Faustron and flown: {out}");
-	assert!(out["total"].as_f64().unwrap() < 900.0, "well under the walk's 24 minutes: {out}");
-	assert_ne!(out["onWay"], "walk", "300 yd on, the walk straight to the goal is still priced by its path: {out}");
+	assert_eq!(out["measured"], 743, "5,204 yd at run speed: {out}");
+	assert_eq!(out["after"], "walk,fly>559,walk", "walked to the Summit's flight master, learnt and flown: {out}");
+	assert!(out["total"].as_f64().unwrap() < 400.0, "well under the walk's 12 minutes: {out}");
+	assert_ne!(out["onWay"], "walk", "50 yd on, the walk straight to the goal is still priced by its path: {out}");
 	assert_eq!(out["teleported"], "walk", "from the Tainted Foothills, the walk: {out}");
+}
+
+// #4694 (Auberdine to the Fox Hole, both Mount Hyjal flight points known: a 53-minute walk), #5201, #5260: Mount
+// Hyjal had no crossing data, so a walk into it went straight from anywhere on Kalimdor, across the sea from
+// Darkshore. Its way in on foot is from Winterspring (players' recordings): known flights to it win, and with none
+// known the walk goes through Winterspring.
+#[test]
+fn into_mount_hyjal_known_flights_win_and_a_walk_goes_in_from_winterspring_4694() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.maps[2482] = { c = 1, top = 6304.166, bottom = 3989.583, left = -922.916, right = -4395.834 }
+		local fox = { c = 1, map = 2482, wx = 5464.7, wy = -2438.8, label = "Fox Hole" }
+		local maerion = { c = 1, map = 2482, wx = 5704.7, wy = -3117.8, label = "Maerion" }
+		local function trip(map, wx, wy, target, faction, known, speed)
+			local legs = N.PlanRoute({ c = 1, map = map, wx = wx, wy = wy, target = target, faction = faction, known = known, speed = speed })
+			local out = {}
+			for _, leg in ipairs(legs or {}) do
+				out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.to.id or "") .. (leg.to and leg.to.map and "@" .. leg.to.map or "")
+			end
+			return table.concat(out, ",")
+		end
+		local walkIn
+		for _, leg in ipairs(N.PlanRoute({ c = 1, map = 1439, wx = 6346.1, wy = 557.5, target = fox, faction = 1, known = { [26] = true } }) or {}) do
+			if leg.kind == "walk" and leg.to and math.abs(leg.to.wx - 4604.1) < 1 and math.abs(leg.to.wy + 3879.1) < 1 then walkIn = true end
+		end
+		emit({
+			auberdine = trip(1439, 6346.1, 557.5, fox, 1, { [26] = true, [49] = true, [52] = true, [559] = true, [3242] = true }),
+			valormok = trip(1447, 3645.6, -4460.1, maerion, 2, { [44] = true, [53] = true, [69] = true, [559] = true, [3242] = true }, 11.2),
+			walkIn = walkIn or false })"#,
+	);
+	for k in ["auberdine", "valormok"] {
+		let route = out[k].as_str().unwrap_or("");
+		assert!(route.contains("fly>559@2482") || route.contains("fly>3242@2482"), "{k}: flown into Mount Hyjal: {out}");
+	}
+	assert_eq!(out["walkIn"], true, "with no Hyjal flight known, the walk goes in through Winterspring: {out}");
+}
+
+// #4034, #5189, #4888: Shen'dralas had no crossing data, so the planner walked into it straight from anywhere: from
+// Gelkis Village by Feralas, from Freewind Post over the Thousand Needles' cliffs. Players walk in from Desolace, and
+// out to Mulgore by a drop at its west edge that nobody climbs back up (recordings).
+#[test]
+fn into_shendralas_the_walks_go_in_from_desolace_and_out_to_mulgore_by_the_drop_4888() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.maps[2652] = { c = 1, top = -1900, bottom = -3266.666, left = 2025, right = -25 }
+		local ends = { { -1979.9, 1348.9 }, { -2206, 1594.1 } }
+		local drop = { -2212.8, 350 }
+		local function at(p, e) return p and math.abs(p.wx - e[1]) < 1 and math.abs(p.wy - e[2]) < 1 end
+		local function trip(map, wx, wy, target, faction, known)
+			local legs = N.PlanRoute({ c = 1, map = map, wx = wx, wy = wy, faction = faction, known = known, target = target })
+			local maps, inWay, dropped = {}, false, false
+			for _, leg in ipairs(legs or {}) do
+				if leg.to and leg.to.map then maps[#maps + 1] = leg.to.map end
+				for _, e in ipairs(ends) do
+					if at(leg.to, e) then inWay = true end
+				end
+				if at(leg.to, drop) then dropped = true end
+			end
+			return { maps = table.concat(maps, ","), inWay = inWay, dropped = dropped, n = #(legs or {}) }
+		end
+		local function shen(x, y) return { c = 1, map = 2652, wx = x, wy = y, label = "Shen'dralas" } end
+		local mulgore = { c = 1, map = 1412, wx = -1450, wy = 180, label = "Mulgore" }
+		emit({ gelkis = trip(1443, -2139.9, 2330.7, shen(-2535.5, 1307.5), 1, { [37] = true }),
+			freewind = trip(1441, -5407.7, -2414.3, shen(-2365.8, 1134.5), 2, { [30] = true, [22] = true, [38] = true }),
+			out = trip(2652, -2365.8, 1134.5, mulgore, 2, {}),
+			back = trip(1412, -1450, 180, shen(-2365.8, 1134.5), 2, {}) })"#,
+	);
+	for k in ["gelkis", "freewind", "back"] {
+		assert_eq!(out[k]["inWay"], true, "{k}: in through a recorded way in: {out}");
+		assert_eq!(out[k]["dropped"], false, "{k}: never up the drop: {out}");
+		let maps = out[k]["maps"].as_str().unwrap_or("");
+		assert!(!maps.split(',').any(|m| m == "1444"), "{k}: never through Feralas: {out}");
+	}
+	assert_eq!(out["out"]["dropped"], true, "out to Mulgore by the drop: {out}");
 }
