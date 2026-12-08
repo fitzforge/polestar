@@ -27,7 +27,10 @@
 -- an x, "Back to the guide" (Nav.BackToGuide): the point lets go and the
 -- journey ends (#1686). Off with nav.journeySteps, collapsed with
 -- nav.journeyOpen = false, not in compact mode unless the skin keeps it
--- (GF.Shows "journey"). How many legs it lists and
+-- (GF.Shows "journey"). A layout or a skin restyles it from its frame
+-- (Theme.GuideParts().journey, guidePlace "journey": Head, Dest, More and
+-- Rows on it) and hears when the rows were written anew (the hook
+-- guideJourney: JP.Refresh, which often needs no layout of the window). How many legs it lists and
 -- whether their numbers show: trackers.journey.rows, .numbers (Options >
 -- Trackers > Journey).
 --
@@ -541,6 +544,9 @@ local function build(parent)
 	JP.dest = dest
 	more = text(F.List, "small", "textMuted")
 	JP.more = more
+	-- The pieces by name on the frame a layout is handed (Theme.GuideParts().journey, guidePlace "journey"; a
+	-- sample's own on its frame): the header, the destination, the "more" line and the rows, pooled.
+	F.Head, F.Dest, F.More, F.Rows = head, dest, more, rows
 
 	F:SetScript("OnShow", function() JP.StartTicker() end)
 	F:SetScript("OnHide", function() JP.StopTicker() end)
@@ -687,6 +693,7 @@ function JP.Refresh(force)
 	stamp(legs, ci)
 	if force then plan.legs = nil end
 	if changed then fillStructure(legs, ci) end
+	local wrote = changed -- (the rows were written: the layout hears of it below)
 	local isOpen = open()
 	if force or head.psOpen ~= isOpen then
 		head.psOpen = isOpen
@@ -731,6 +738,11 @@ function JP.Refresh(force)
 	end
 	if (changed or not had) and not (had and unmoved()) then relayout() end
 	if F:IsVisible() then JP.StartTicker() end
+	-- The layout's and the skin's turn (hooks.guideJourney(journey)), when the rows were written: a route of the same
+	-- shape as the last got no layout of the window, so no guideLayout. Not on the once-a-second countdown, which
+	-- only writes the times. The live panel's alone: a sample is painted inside its window's layout.
+	local G = wrote and GF()
+	if G and G.Hook and not F.psPanel then G.Hook("guideJourney", F) end
 end
 
 -- Height at `width`, rows placed (GuideFrame's Layout calls this).

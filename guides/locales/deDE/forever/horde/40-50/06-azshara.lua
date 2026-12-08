@@ -216,8 +216,7 @@ return {
 
 	-- Step 53: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
-	-- was: ["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests. Clear the harpies around her first."] = "{npc:8075} (Stufe 50, Elite) sitzt auf der Klippe direkt nördlich der Harpyiennester. Räume zuerst die Harpyien um sie herum auf."
-	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "",
+	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075} (Stufe 50, Elite) sitzt auf der Klippe direkt nördlich der Harpyiennester, umgeben von Harpyien.",
 
 	-- Step 54: Rage Scar yetis
 	["Rage Scar yetis"] = "Wutschrammyetis",

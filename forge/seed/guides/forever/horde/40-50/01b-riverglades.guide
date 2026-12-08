@@ -42,7 +42,7 @@ step Fly to Kargath
   when zone "Swamp of Sorrows"
   zone Swamp of Sorrows
   tip The Riverglades lie south of the Badlands. Fly from Stonard to Kargath: the way down into the zone starts there.
-  goto 46.1,54.7 "Stonard flight master"
+  goto 46.1,54.7 "Stonard flight master" era
   fly "Kargath"
   zone Badlands
 
@@ -472,11 +472,19 @@ step The rock piles
 # - Not My Circus (95982): ten Briny Seafood Stews, a cook's make; 2 of 25 recorded players handed it in.
 
 step Powderfuse Port
-  tip South-east down out of the hills to Powderfuse Port, the goblins' harbour on the coast. Friz Frazzlespark keeps a stall at the west end of the docks, Fimbo Greasemitz cooks by the inn, and Wharfmaster Whizzbuzz works the north pier.
+  tip South-east down out of the hills to Powderfuse Port, the goblins' harbour on the coast. Friz Frazzlespark keeps a stall at the west end of the docks. Fimbo Greasemitz cooks by the inn.
   turnin 93976                          -- Friz Frazzlespark: The Goblin Trader
   accept 95288                          -- Smuggler's Paradise
   accept 95121                          -- Fimbo Greasemitz: A Taste of the Sea
   accept 95254                          -- The WANTED! poster by the inn: Trapclaw
+
+step WANTED: Old Rot-Chum
+  when group 95120
+  tip Old Rot-Chum is an elite (level 42) on the south shore: grouping up is advised.
+  accept 95120                          -- The WANTED! poster by the inn
+
+step The north pier
+  tip Find Wharfmaster Whizzbuzz on the north pier.
   accept 95118                          -- Wharfmaster Whizzbuzz: Saltwater Savages
   accept 95119                          -- Unfriendly Competition
 
@@ -484,11 +492,6 @@ step Wharfmaster Whizzbuzz
   when onquest 97332
   tip Wharfmaster Whizzbuzz on the north pier takes Lozgil's Twice Reordered Package.
   turnin 97332                          -- Wharfmaster Whizzbuzz
-
-step WANTED: Old Rot-Chum
-  when group 95120
-  tip Old Rot-Chum is an elite (level 42) on the south shore: grouping up is advised.
-  accept 95120                          -- The WANTED! poster by the inn
 
 step The murlocs, south-west
   tip South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts Terrors From the Deep for Argo Brinewhistle at the docks.

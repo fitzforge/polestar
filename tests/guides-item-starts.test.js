@@ -33,6 +33,8 @@ const UNFOLDED = {
 	'forever/alliance/02-westfall 1642': 'the tome comes from the hand-in right before it, at the same NPC: nothing to get first',
 	'forever/alliance/03-darkshore-return 968': 'a chance drop, optional: its note says to right-click it if it dropped',
 	'forever/alliance/07-thousand-needles 96138': 'a chance drop, optional: its note says to right-click it if it dropped',
+	'forever/alliance/07-thousand-needles 79362': 'a chance drop of the Lost Knights (#4178), optional: its note says to right-click it if it dropped',
+	'forever/alliance/07-thousand-needles 79363': 'a chance drop of the Lost Defenders (#4178), optional: its note says to right-click it if it dropped',
 	'forever/alliance/30-40/04-stranglethorn-vale 635': "a rare's drop four levels over the player, optional: its note says to leave him unless grouped",
 	'forever/alliance/40-50/01b-riverglades 94885': 'a chance drop, optional: its note says to take it only if it dropped',
 	'forever/alliance/dwarf/01-dun-morogh 1646': 'the tome comes from the quest before it, handed over by its giver: nothing to get first',
