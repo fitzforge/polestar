@@ -731,6 +731,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		m.Rule:ClearAllPoints()
 		m.Menu:ClearAllPoints()
 		m.Fold:ClearAllPoints()
+		-- The pill bar's menu button is Polestar's star in the accent, a size over the gear's glyph.
+		local star = GF.PillOn()
+		if (m.Menu.psIconName == "emblem") ~= star then
+			W.SetIcon(m.Menu, star and "emblem" or "gear")
+			W.SetIconState(m.Menu, star)
+			local gs = star and 16 or floor(MINI_BTN * 0.6 + 0.5)
+			m.Menu.Icon:SetSize(gs, gs)
+		end
 		local onGoals = card:IsShown() and area.n > 0
 		local pillRow = onGoals and GF.PillOn() and GF.pillGear
 		if pillRow then
