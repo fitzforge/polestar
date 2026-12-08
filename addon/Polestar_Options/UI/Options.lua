@@ -340,10 +340,8 @@ local BUILTIN = {
 					search = "flight path distance, flight master detour, flight path, flight master, taxi, detour, distance, out of the way, how far, seconds, getfp",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereFlights")) end },
 			} },
-		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
-			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
-			search = "chime, sound, audio, ding, alert",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- Its home is Setup > General > Sounds (UI/Sounds.lua), with every sound's.
+		W.Ref("toggle", "behavior.whileHereSound", { label = L["Sound for a new suggestion"] }),
 		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
 			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
 			search = "step key, target, targetexact, keybind, binding",
@@ -491,7 +489,7 @@ local BUILTIN = {
 		H({ kind = "toggle", key = "nav.arrowEta", label = L["Arrival time"], help = L["Estimated time under the distance."], search = "eta, time left, travel time, minutes, show arrival time" }),
 		{ kind = "dropdown", key = "nav.distanceUnit", label = L["Distances"], help = L["How the arrow, map tooltips, rares and the death helper show distances."], search = "units, yards, metres, meters, metric, distance, distances",
 			choices = { { value = "yards", label = L["Yards (the game's unit)"] }, { value = "metres", label = L["Metres"] } } },
-		H({ kind = "toggle", key = "nav.arrivalSound", label = L["Arrival sound"], help = L["A soft chime when you reach a waypoint."], search = "sound, chime, audio, ding, arrival sound" }),
+		W.Ref("toggle", "nav.arrivalSound"),
 		H({ kind = "button", button = L["Reset"], label = L["Reset arrow position"], help = L["Back to the top of the screen. Drag the arrow to move it."],
 			onClick = function() if ns.Nav and ns.Nav.ResetArrowPosition then ns.Nav.ResetArrowPosition() end end,
 			needs = function() return ns.Nav and ns.Nav.ResetArrowPosition end }),
@@ -789,7 +787,7 @@ local UPDATE = { kind = "toggle", key = "update.card", label = L["Tell me when a
 -- load, so a change asks for a /reload (Later keeps the choice for the next one).
 local LANGUAGE = { kind = "dropdown", label = L["Language"], new = "0.4.3",
 	help = L["The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload."],
-	search = "language, languages, english, german, deutsch, french, spanish, russian, korean, chinese, portuguese, translation, translated, locale",
+	search = "language, languages, english, german, deutsch, french, spanish, russian, korean, chinese, portuguese, turkish, türkçe, translation, translated, locale",
 	get = function() return ns.Language and ns.Language.Get() or "game" end,
 	set = function(v)
 		local Lang = ns.Language
@@ -802,8 +800,8 @@ local LANGUAGE = { kind = "dropdown", label = L["Language"], new = "0.4.3",
 	choices = function()
 		local names = {
 			game = L["Follow the game"], enUS = L["English"], deDE = L["German"], esES = L["Spanish (Spain)"], esMX = L["Spanish (Latin America)"],
-			frFR = L["French"], koKR = L["Korean"], ptBR = L["Portuguese (Brazil)"], ruRU = L["Russian"], zhCN = L["Simplified Chinese"],
-			zhTW = L["Traditional Chinese"],
+			frFR = L["French"], koKR = L["Korean"], ptBR = L["Portuguese (Brazil)"], ruRU = L["Russian"], trTR = L["Turkish"],
+			zhCN = L["Simplified Chinese"], zhTW = L["Traditional Chinese"],
 		}
 		local list = {}
 		for _, code in ipairs(ns.Language and ns.Language.CHOICES or {}) do list[#list + 1] = { value = code, label = names[code] or code } end
@@ -1016,7 +1014,8 @@ add({ page = L["Guiding Stars"], key = "thanks", icon = "star", order = 80, subt
 add({ page = REC, key = "recorder", icon = "record", order = 90, subtitle = L["The data recorder for guide authors."], custom = buildRecorder }, true)
 add({ page = ABOUT, key = "about", icon = "info", order = 100, subtitle = L["Why Polestar exists, its commands and its credits."], custom = buildAbout }, true)
 -- Setup > General (key "language": the old key "general" still reaches Look > Guide window, ALIASES).
-add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows."],
+-- Its Sounds (UI/Sounds.lua) come after the language.
+add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows and the sounds it plays."],
 	section = L["Language"], controls = { LANGUAGE } }, true)
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).
@@ -1522,10 +1521,15 @@ end
 -- Why a setting is off, for its tooltip: its section's toggle, or the
 -- on/off it depends on (the parent a child follows, the row an extra is on).
 local function whyOff(c)
-	-- A row that says why its own test turns it off (c.offWhy).
+	-- A row that says why its own test turns it off (c.offWhy; a function may
+	-- name no reason, and the ones below are asked).
 	if c.offWhy and c.disabled then
 		local ok, off = pcall(c.disabled)
-		if ok and off then return type(c.offWhy) == "function" and c.offWhy() or c.offWhy end
+		if ok and off then
+			local why = c.offWhy
+			if type(why) == "function" then why = why() end
+			if why then return why end
+		end
 	end
 	local s = c.psSection
 	if s and s.toggle ~= c and sectionOff(s) then return string.format(L["Turn on %s first."], labelOf(s.toggle) or "") end
@@ -2900,12 +2904,13 @@ local function searchTokens(c)
 	addWords(w, f, label, FIELD.LABEL, true)
 	-- What names it whole (scoreOf's WEIGHT.COVER): its label's words, its English
 	-- label's and each of its search terms' of two words or more (one word is
-	-- a hint, not a name), filler aside.
+	-- a hint, not a name), filler and Polestar's own name aside (every setting
+	-- here is Polestar's: "sounds" names Polestar sounds).
 	local function cover(text, least)
 		local list = {}
 		for word in fold(text):gmatch("[%w\128-\255]+") do
 			word = SPELLING[word] or word
-			if not FILLER[word] then list[#list + 1] = word end
+			if not FILLER[word] and word ~= "polestar" then list[#list + 1] = word end
 		end
 		if #list >= least then s.covers[#s.covers + 1] = list end
 	end
@@ -3109,7 +3114,9 @@ end
 local function scoreOf(c, nw)
 	local s = searchTokens(c)
 	local tw, tf = s.words, s.fields
-	local total, bonus, fill = 0, qwords.onoff and c.kind == "toggle" and WEIGHT.SWITCH or 0, 0
+	-- c.switch: a row that turns something on or off though it is no toggle (the guide window's
+	-- presets, whose Standard card turns Atlas off).
+	local total, bonus, fill = 0, qwords.onoff and (c.kind == "toggle" or c.switch) and WEIGHT.SWITCH or 0, 0
 	for i = 1, nw do
 		local m, filler, best, phrase = qwords[i], qfiller[i], 0, 0
 		local pair = qpairs[i]

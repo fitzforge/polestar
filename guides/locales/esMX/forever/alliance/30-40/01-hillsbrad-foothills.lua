@@ -185,6 +185,8 @@ return {
 	-- Step 39: Menethil Harbor
 	-- {npc:2094} James Halloran · {npc:1239} First Mate Fitzsimmons · {area:2104} Deepwater Tavern
 	["{npc:2094} stands by the docks; {npc:1239} sits in the {area:2104}, south of the keep."] = "{npc:2094} está junto a los muelles; el {npc:1239} está sentado en {area:2104}, al sur de la fortaleza.",
+	-- {npc:1464} Innkeeper Helbrek · {npc:1239} First Mate Fitzsimmons
+	["{npc:1464}, beside {npc:1239}: the walk back from the wreck"] = "",
 
 	-- Step 40: Captain Halyndor
 	-- {npc:1160} Captain Halyndor · {npc:270589} Nightveiled Rotheap · {zone:1437} Wetlands

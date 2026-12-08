@@ -246,7 +246,7 @@ return {
 	["The Twilight ogres' camp"] = "暮光食人魔的营地",
 	-- {npc:256728} Na'zok · {npc:260973} Klunk · {item:269257} Skullbasher · {npc:260211} Scoutmaster Vargas
 	-- plural, as words: Twilight Maulers = {npc:260968} Twilight Mauler · Farholde Ambushers = {npc:260023} Farholde Ambusher
-	["The Twilight Maulers and Firecallers camp on the ridge east of {npc:256728}. {npc:260973}, who carries the {item:269257}, stands among them. Just south of the ogres, {npc:260211} (an Alliance elite, level 42) and his Farholde Ambushers hold the scouts' camp: keep north of it unless you came with a group for him."] = "暮光虐待者和暮光召火者在{npc:256728}东边的山脊上扎营。携带{item:269257}的{npc:260973}就站在他们中间。食人魔营地南边不远处，{npc:260211}（联盟精英，42级）和他的法尔霍德伏击者占据着斥候营地：除非你组了小队来打他，否则待在营地北边。",
+	["The Twilight Maulers and Firecallers camp on the ridge east of {npc:256728}. {npc:260973}, who carries the {item:269257}, stands among them. Just south of the ogres, {npc:260211} (an Alliance elite, level 42) and his Farholde Ambushers hold the scouts' camp: keep north of it unless you came with a group for him."] = "暮光虐待者和暮光召火者在{npc:256728}东边的山脊上扎营。携带{item:269257}的{npc:260973}就站在他们中间。食人魔营地南边不远处，{npc:260211}（联盟精英，42级）和他的法霍德伏击者占据着斥候营地：除非你组了小队来打他，否则待在营地北边。",
 	-- {item:269257} Skullbasher · {npc:260973} Klunk
 	["{item:269257}, from {npc:260973}"] = "{item:269257}：从{npc:260973}身上获得",
 
@@ -314,8 +314,7 @@ return {
 
 	-- Step 66: Powderfuse Port
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:259962} Fimbo Greasemitz
-	-- was: ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "向东南下山前往海岸上的地精港口{area:16727}。{npc:255897}在码头西端摆摊，{npc:259962}在旅店旁做饭，{npc:259961}在北码头工作。"
-	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "",
+	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "向东南下山前往海岸上的地精港口{area:16727}。{npc:255897}在码头西端摆摊。{npc:259962}在旅店旁做饭。",
 	-- {object:628948} WANTED! · {npc:260235} Trapclaw
 	["The {object:628948} poster by the inn: {npc:260235}"] = "旅店旁的{object:628948}告示：{npc:260235}",
 
@@ -326,9 +325,9 @@ return {
 	["The {object:628948} poster by the inn"] = "旅店旁的{object:628948}告示",
 
 	-- Step 68: The north pier
-	["The north pier"] = "",
+	["The north pier"] = "北码头",
 	-- {npc:259961} Wharfmaster Whizzbuzz
-	["Find {npc:259961} on the north pier."] = "",
+	["Find {npc:259961} on the north pier."] = "在北码头找到{npc:259961}。",
 
 	-- Step 69: Wharfmaster Whizzbuzz
 	-- {npc:259961} Wharfmaster Whizzbuzz · {item:277974} Twice Reordered Package

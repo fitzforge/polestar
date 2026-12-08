@@ -82,8 +82,8 @@ return {
 	["Below ground"] = "在地下",
 
 	-- Step 23: Kernda
-	-- {area:1762} Felpaw Village · {area:1769} Timbermaw Hold · {npc:11558} Kernda
-	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now (the {area:1769} reputation guide gets you there): {npc:11558} waits at the tunnel mouth of {area:1769}."] = "从{area:1762}拿到的死木仪祭图腾，等木喉要塞声望达到中立再交（按{area:1769}声望指南即可达到）。{npc:11558}在{area:1769}隧道口等候。",
+	-- {area:1762} Felpaw Village · {npc:11558} Kernda · {area:1769} Timbermaw Hold
+	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now: {npc:11558} waits at the tunnel mouth of {area:1769}."] = "从{area:1762}拿到的死木仪祭图腾，如果你现在的木喉要塞声望已达到中立，就去交：{npc:11558}在{area:1769}隧道口等候。",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",
 
@@ -217,6 +217,7 @@ return {
 	-- ["Ride north-west to {area:1763}. The four braziers stand among the Shadow Council's buildings; use the Cleansed Water on each one.\nCareful: Shadow Council mobs of level 53-55 fill the cave and often come in large linked groups, many with stuns. A group of 2-3 players is recommended."] = "骑行向西北前往 {area:1763}。四座火盆位于暗影议会的建筑之间；对每一座使用净化过的水。\n小心：洞穴中遍布 53-55 级的暗影议会怪物，它们经常以多只联动的大群出现，其中许多会昏迷技能。建议 2-3 名玩家组队。",
 	-- ["Scare {npc:10978} with {npc:10980}"] = "用{npc:10980}吓唬{npc:10978}",
 	-- ["South to the Sanctuary once more."] = "再次向南前往翡翠圣地。",
+	-- ["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now (the {area:1769} reputation guide gets you there): {npc:11558} waits at the tunnel mouth of {area:1769}."] = "从{area:1762}拿到的死木仪祭图腾，等木喉要塞声望达到中立再交（按{area:1769}声望指南即可达到）。{npc:11558}在{area:1769}隧道口等候。",
 	-- ["The Deadwood totem from {area:1762}, if {npc:11558} didn't take it then: she waits at the tunnel mouth of {area:1769} and speaks to you from Neutral with the Timbermaw, which the Deadwood furbolgs of {zone:1448} brought you to."] = "{area:1762}取得的死木仪祭图腾，如果当时{npc:11558}没有收下，就在这里交给她。她在{area:1769}隧道口等候，木喉要塞声望达到中立即可与她交谈；此前击杀{zone:1448}的死木熊怪已将声望提升到中立。",
 	-- ["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {npc:10738} (59, elite) and Xandivious (62) are in the cave at the back: stay out."] = "熊怪村庄占满了{area:2255}东北的山谷。先杀萨满，他们会治疗。{npc:10738}（59级，精英）和山迪维斯（62级）在后面的洞里：别进去。",
 	-- ["The quests run out here. Rabid Shardtooths prowl {area:2249} in southern {area:618}, south of the road from {area:2255}."] = "任务到这里就没了。疯狂的碎齿熊在{area:618}南部的{area:2249}潜行，位于从{area:2255}出发的道路南边。",

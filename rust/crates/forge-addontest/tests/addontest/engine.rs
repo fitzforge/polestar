@@ -2896,6 +2896,31 @@ fn a_book_handed_in_is_collected_and_a_banked_one_is_not_4280_library_books() {
 	assert_eq!(state("w.complete({ 79093 })", false), json!([1, "active", "pending"]));
 }
 
+// #4280, the bank: a banked book still has to come out before the librarian offers its quest, so it is not
+// collected, but its row says so and leads to the nearest banker, as a material waiting in the bank does.
+#[test]
+fn a_banked_book_s_row_leads_to_the_bank_4280_library_books() {
+	let guides = format!("{NORTHSHIRE}{BOOKS}");
+	let script = r#"
+			local w = stub.world
+			{DB}
+			Polestar.Materials.Nearest = function(kind)
+				if kind == "bank" then return { id = 2455, name = "Olivia Burnside", map = 1453, x = 57.4, y = 72.6 } end
+			end
+			w.addItem(208860, 1); w.deposit(208860); w.removeItem(208860)
+			E.SetGuide("test/books"); flush()
+			local g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text, g.detail or false, g.npcName or false, g.map and { g.map, g.x, g.y } or false })
+			w.addItem(208860, 1); flush()
+			g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text })
+		"#
+	.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	assert_eq!(out[0], json!(["pending", "Take Rumi of Gnomeregan: The Collected Works", "from your bank", "Olivia Burnside", [1453, 57.4, 72.6]]));
+	assert_eq!(out[1][0], "done", "taken out: in the bags");
+}
+
 #[test]
 fn the_route_passes_a_book_handed_in_before_4280_library_books() {
 	let guides = format!("{NORTHSHIRE}{BOOKS}");
@@ -2916,6 +2941,57 @@ fn the_route_passes_a_book_handed_in_before_4280_library_books() {
 	// The second book handed in on an earlier visit: after the first book's hand-in the route passes the second
 	// book's step and its library step.
 	assert_eq!(json!(out), json!([1, 2, 5]));
+}
+
+// #5055 (launion12-svg, a community guide's library books): a book's untied collect sat behind quest work the player
+// had done further on (Thelsamar's errand here), so the route passed it like a stop on the way and latched it; at the
+// librarian later there was no quest to take. A collect of an item a later hand-in still asks for holds until the
+// item is in the bags or that quest is handed in, and a latch the route stored on it does not count; a hand-in that is
+// not the character's (another class's here) does not hold it.
+const BOOKS_ROUTE: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/books-route", pack = "test", title = "Books on the way", category = "Leveling", faction = "Alliance", minLevel = 1, maxLevel = 60, zone = 1432,
+	steps = {
+		{ title = "Loch Modan", goals = {
+			{ t = "collect", item = 208860, itemName = "Rumi of Gnomeregan: The Collected Works", map = 1432, x = 35.58, y = 48.92 },
+		} },
+		{ title = "Thelsamar", goals = {
+			{ t = "accept", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+			{ t = "turnin", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+		} },
+		{ title = "The library", only = { classes = { "{CLASS}" } }, goals = {
+			{ t = "accept", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.96, y = 86.35 },
+			{ t = "turnin", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.91, y = 86.31 },
+		} },
+		{ goals = { { t = "level", level = 60 } } },
+	},
+})
+"#;
+
+#[test]
+fn a_book_a_later_hand_in_still_asks_for_holds_the_route_behind_later_quest_work_5055() {
+	let state = |class: &str, setup: &str| {
+		let guides = format!("{NORTHSHIRE}{}", BOOKS_ROUTE.replace("{CLASS}", class));
+		let script = r#"
+			local w = stub.world
+			{DB}
+			w.complete({ 9501 })
+			{SETUP}
+			E.SetGuide("test/books-route"); flush()
+			local first = E.GetStepIndex()
+			w.addItem(208860, 1); flush()
+			emit({ first, E.GetStepIndex() })
+		"#
+		.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA))
+		.replace("{SETUP}", setup);
+		run1(Run { guides: &guides, full: true, script: &script, ..Default::default() })
+	};
+	// The errand past the book done, no book: the route waits at the book; with it in the bags, on to the library.
+	assert_eq!(state("WARRIOR", ""), json!([1, 3]));
+	// A save the route had already latched the book in (the report's `manual["103:4"] = true`): still owed.
+	assert_eq!(state("WARRIOR", r#"Polestar.CharState().manual["test/books-route"] = { ["1:1"] = true }"#), json!([1, 3]));
+	// The library step is another class's: nothing on this character's route asks for the book, it passes.
+	assert_eq!(state("MAGE", ""), json!([4, 4]));
 }
 
 // A repeatable handed in straight from its giver's window (`turnin … direct`: Mortal Champions, one Qiraji Lord's
@@ -3716,4 +3792,31 @@ fn shared_collect_does_not_charge_the_required_row_for_optional_or_skipped_work(
 	});
 	let open = json!([3, 6, true, false, false]);
 	assert_eq!(out, vec![open.clone(), json!([3, 6, true, false, true]), open]);
+}
+
+// #5183: the fishing guides buy and equip the Fishing Pole (6256), and both counted that item only, so a Strong
+// Fishing Pole in the bags or in hand held them at "Buy Fishing Pole". Any fishing pole does for both.
+#[test]
+fn any_fishing_pole_does_for_the_pole_s_buy_and_equip_5183() {
+	let guides = format!(
+		"{NORTHSHIRE}{}",
+		r#"
+Polestar.RegisterGuide({ id = "test/pole", pack = "test", title = "Fishing", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Buy a Fishing Pole", goals = { { t = "buy", item = 6256, itemName = "Fishing Pole", count = 1, map = 1429, x = 48, y = 40 } } },
+	{ title = "Equip it", goals = { { t = "equip", item = 6256, itemName = "Fishing Pole" } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#
+	);
+	let script = r#"
+			local w = stub.world
+			E.SetGuide("test/pole"); flush()
+			local at = { E.GetStepIndex() }
+			w.addItem(6365, 1); flush()
+			at[#at + 1] = E.GetStepIndex()
+			w.removeItem(6365); w.equip(6365, true); flush()
+			at[#at + 1] = E.GetStepIndex()
+			emit(at)
+		"#;
+	assert_eq!(run1(Run { guides: &guides, full: true, script, ..Default::default() }), json!([1, 2, 3]), "a Strong Fishing Pole in the bags, then in hand");
 }

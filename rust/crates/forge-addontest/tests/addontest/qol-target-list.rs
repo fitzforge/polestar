@@ -2463,6 +2463,29 @@ fn target_list_a_quest_log_line_names_no_creature_4500() {
 }
 
 #[test]
+fn skinning_target_list_uses_only_the_chosen_areas_skinnable_beasts() {
+	let out = run(r#"
+		local area = { beasts = "2:5,1:12,3:20" }
+		Polestar.NodeData = { beasts = { [1] = { "Wolf", 12 }, [2] = { "Boar", 10 }, [3] = { "Bear", 30 } } }
+		Polestar.Compat.GetSkillRank = function(line) if line == 393 then return 20 end end
+		Polestar.Engine.GetWaypoint = function() return { stepIndex = 1, goalIndex = 1, areaCand = area } end
+		local view = { index = 1, goals = { { t = "skill", status = "active" } } }
+		local raw = { { t = "skill", skillLine = 393 } }
+		local names = B.TargetNames(view, raw, true, false)
+		emit({ names[1], names[2], #names })
+		area.beasts = "3:20,2:5"
+		Polestar.Compat.GetSkillRank = function() return 150 end
+		names = B.TargetNames(view, raw, true, false)
+		emit({ names[1], names[2], #names })
+		Polestar.Engine.GetWaypoint = function() return { stepIndex = 2, goalIndex = 1, areaCand = area } end
+		emit(#B.TargetNames(view, raw, true, false))
+	"#);
+	assert_eq!(out[0], json!(["Wolf", "Boar", 2]));
+	assert_eq!(out[1], json!(["Bear", "Boar", 2]));
+	assert_eq!(out[2], json!(0));
+}
+
+#[test]
 fn target_list_on_a_trip_each_row_keeps_its_own_goal_s_names_that_took_no_row() {
 	// #4872 with #4126: the trip NPC goes first and the rows behind it move
 	// down; each keeps the names its goal left over, and the NPC's row has none.

@@ -33,7 +33,7 @@ local Grid, Costs = ns.PathGrid, ns.Costs
 local tick, Deadline, Expansions, State, surface, grid =
 	Grid.tick, Grid.Deadline, Grid.Expansions, Grid.State, Grid.surface, Grid.grid
 local cellOf, nodesOf, metadata = Grid.cellOf, Grid.nodesOf, Grid.metadata
-local edges, edgeTarget, edgeValue = Grid.edges, Grid.edgeTarget, Grid.edgeValue
+local edges, edgeTarget, edgeValue, inbound = Grid.edges, Grid.edgeTarget, Grid.edgeValue, Grid.inbound
 local entrance, locate, standing, snap = Grid.entrance, Grid.locate, Grid.standing, Grid.snap
 local zOf, floorCell, floorsOf = Grid.zOf, Grid.floorCell, Grid.floorsOf
 local KINDS, VAL, CLS, MASK = Grid.KINDS, Grid.VAL, Grid.CLS, Grid.MASK
@@ -2619,18 +2619,34 @@ local function runMany(map, from, targets, waterWalking, reverse, job, profile, 
 						relax(LIFT_ID + i, dist[u] + c, dyards[u] + land.yards[u])
 					end
 				end
-				nodesOf(st, k)
-				local s, pos, n, width = edges(st, u)
-				for _ = 1, n do
-					local v = edgeTarget(st, s, pos, k)
-					if not closed[v] then
-						if edged then
+				if reverse then
+					-- A reversed batch walks to its source: the edges into u, each at its own price. Read out of u, a
+					-- one-way edge (a drop) was walked back up it: a walk from Mulgore to a goal in Shen'dralas priced
+					-- 1,812 yd, up the cliff its people only jump down, whose walk is 5,479 round by Desolace.
+					local into = inbound(st, k)[u]
+					for j = 1, into and #into or 0, 2 do
+						local v = into[j]
+						if not closed[v] then
 							nodesOf(st, floor(v / 4096))
+							local s, pos = edges(st, v), into[j + 1]
+							local c = edgeValue(st, s, pos, ci)
+							relax(v, dist[u] + (edged and c * edged(v, u) or c), dyards[u] + edgeValue(st, s, pos, yi))
 						end
-						local c = edgeValue(st, s, pos, ci)
-						relax(v, dist[u] + (edged and c * edged(u, v) or c), dyards[u] + edgeValue(st, s, pos, yi))
 					end
-					pos = pos + width
+				else
+					nodesOf(st, k)
+					local s, pos, n, width = edges(st, u)
+					for _ = 1, n do
+						local v = edgeTarget(st, s, pos, k)
+						if not closed[v] then
+							if edged then
+								nodesOf(st, floor(v / 4096))
+							end
+							local c = edgeValue(st, s, pos, ci)
+							relax(v, dist[u] + (edged and c * edged(u, v) or c), dyards[u] + edgeValue(st, s, pos, yi))
+						end
+						pos = pos + width
+					end
 				end
 			end
 		end
@@ -3875,9 +3891,9 @@ function Path.FindSync(map, from, to, opts)
 end
 
 -- Costs indexed like targets, false for unreachable/off-mesh points; no geometry is built. reverse returns
--- target -> from costs, including the directed same-cluster water step. Format 1's abstract edges are symmetric;
--- format 2's are directional (each priced the way out of its entrance, the class of the node it enters), and the
--- reversed search reads the outbound costs, so a reversed cost is off by at most one entered step at each end.
+-- target -> from costs, including the directed same-cluster water step. Format 2's abstract edges are directional
+-- (each priced the way out of its entrance, the class of the node it enters; a drop's has no edge back up), and the
+-- reversed search reads the edges into each entrance (PathGrid's inbound), each at its own price.
 -- Returns costs, reason, the expansion count, yards indexed like costs (FindMany's job.yards) and, for player
 -- routing, the floors of the places the bound's ceiling left (FindMany's job.floors; Safe.many).
 ---@param map number

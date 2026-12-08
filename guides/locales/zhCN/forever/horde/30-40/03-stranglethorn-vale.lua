@@ -74,6 +74,8 @@ return {
 	["Leave {area:35} through the tunnel and follow the road north to {object:3202}, the orc camp on the west side of the vale. Stay on the road: the jungle beside it is above your level."] = "穿过隧道离开{area:35}，沿道路向北前往荆棘谷西侧的兽人营地{object:3202}。别离开道路：路旁丛林里的怪物比你等级高。",
 	-- {npc:2497} Nimboya
 	["{npc:2497}: for Arathi, later on the route"] = "{npc:2497}：交给阿拉希高地，路线后面会去",
+	-- {npc:5814} Innkeeper Thulbek
+	["{npc:5814}, by the flight master"] = "",
 
 	-- Step 11: Nesingwary's camp
 	["Nesingwary's camp"] = "奈辛瓦里的营地",

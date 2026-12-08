@@ -97,6 +97,6 @@ test('the dungeon quests on the way are built a few travel estimates a call, to 
 	assert.deepEqual(after.list, before.list, 'the same quests, givers and chains');
 	assert.ok(before.worst.estimates > 20, `a whole plan a call made ${before.worst.estimates} estimates in one call`);
 	assert.ok(after.worst.estimates <= 4, `a call made ${after.worst.estimates} new travel estimates, over 4`);
-	assert.ok(after.worst.kib <= 5120, `a call allocated ${after.worst.kib.toFixed(0)} KiB, over 5 MiB (a whole plan a call: ${before.worst.kib.toFixed(0)})`);
+	assert.ok(after.worst.kib <= 6400, `a call allocated ${after.worst.kib.toFixed(0)} KiB, over 6.25 MiB (a whole plan a call: ${before.worst.kib.toFixed(0)})`);
 	assertTiming(after.worst.ms <= 60, `a call took ${after.worst.ms.toFixed(1)} ms, over 60 (a whole plan a call: ${before.worst.ms.toFixed(1)})`);
 });

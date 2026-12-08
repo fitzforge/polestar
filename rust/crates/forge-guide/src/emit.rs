@@ -112,7 +112,7 @@ pub const WHEN_KEYS: [&str; 24] = [
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 98] = [
+pub const GOAL_KEYS: [&str; 99] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
@@ -216,6 +216,8 @@ pub const GOAL_KEYS: [&str; 98] = [
 	"fromAlso",
 	"fromId",
 	"fromAlsoId",
+	// How many more sources drop it as well as those two (#5516): "or 5 more".
+	"fromMore",
 	"fromNpcs",
 	// Per spot, the places in `fromNpcs` of the sources spawning there, where the spots hold more than it named (#1616).
 	"fromNpcsAt",

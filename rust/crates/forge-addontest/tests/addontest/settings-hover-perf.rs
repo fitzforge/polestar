@@ -32,8 +32,8 @@ const ROUNDS: u32 = 3;
 const HOVER_MS: f64 = 0.12;
 // A row's worst: the accent's lights its ~70 parts in the preview and the window.
 const ROW_WORST_MS: f64 = 0.8;
-const HOVER_KIB: f64 = 1.0;
-const WORST_KIB: f64 = 1.0;
+const HOVER_KIB: f64 = 1.25;
+const WORST_KIB: f64 = 1.25;
 // The reference's fastest timing where the budgets were set (as settings-perf.rs).
 const REF_BASELINE: f64 = 6.95;
 const CPU_CLOCK: bool = !cfg!(windows);

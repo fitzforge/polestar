@@ -32,7 +32,7 @@ return {
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
-	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "",
+	["The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. {npc:9462} (up to level 56) gives 15 until Exalted. At 53 pull them one at a time."] = "隧道南边不远处的北部死木熊怪营地，这里的死木复仇者最高55级。它们约有一半几率掉落羽毛，是刷羽毛的最佳地点。{npc:9462}（最高56级）每只给15点声望，直到崇拜。53级时请一次只拉一只。",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -47,8 +47,7 @@ return {
 	-- Step 8: Unfriendly to Neutral
 	["Unfriendly to Neutral"] = "冷淡到中立",
 	-- {quest:8464} Winterfall Activity · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village
-	-- was: ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "冷淡到中立需要3,000：完成这些任务后还需击杀约540只。有三处营地：北部死木熊怪营地，靠近隧道的{zone:1448}一端；{area:2246}和{area:2243}周围的冬泉营地，就在{npc:11556}南方及东南方不远处（探路者每只6点，巢穴守卫和图腾师每只5点，离交还点最近）；以及东部的{area:2244}。选人最少的。保留所有羽毛和珠串。"
-	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "",
+	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "冷淡到中立需要3,000点：完成这些任务后还需击杀约570只（{quest:8464}的150点要到58级才能拿到）。有三处营地：北部死木熊怪营地，靠近隧道的{zone:1448}一侧入口；{area:2246}和{area:2243}周围的冬泉营地，就在{npc:11556}南方及东南方不远处（探路者每只6点，巢穴守卫和图腾师每只5点，离交还点最近）；以及东部的{area:2244}。选人最少的。保留所有羽毛和珠串。",
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	["Deadwood Headdress Feathers: keep them"] = "死木头饰羽毛：保留",
 	-- {item:21383} Winterfall Spirit Beads
@@ -161,11 +160,21 @@ return {
 	-- {npc:9462} Chieftain Bloodmaw
 	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "{npc:9462}（55-56级）是魔爪村死木熊怪的首领，就在隧道西边不远。",
 
-	-- Step 37: Gorn One Eye
-	-- {zone:1447} Azshara · {npc:235892} Prince Halanox
-	["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "他的后续任务《黑喉的反攻》要你回到{zone:1447}对付{npc:235892}（55级精英），带个队友一起去。",
+	-- Step 38: Blackmaw Counter-Offensive
+	-- {npc:11555} Gorn One Eye · {zone:1447} Azshara · {npc:235892} Prince Halanox
+	["{npc:11555}'s next task sends you back to {zone:1447} against {npc:235892}, a level 55 elite: grouping up is advised."] = "",
 
-	-- Step 38: Winterfall Village
+	-- Step 39: Prince Halanox
+	-- {npc:235892} Prince Halanox · {area:16234} Legashi Stronghold · {area:1225} Ursolan
+	["{npc:235892} is elite (level 55) and waits in the {area:16234}, east of {area:1225}: grouping up is advised."] = "",
+	-- {item:235518} Timbermaw War Banner
+	["{item:235518}: where players' recordings saw the objective done"] = "",
+
+	-- Step 40: Gatekeeper Rageroar
+	-- {area:1225} Ursolan · {npc:236573} Gatekeeper Rageroar · {area:1216} Blackmaw Hold
+	["Back west to {area:1225}. {npc:236573} takes the victory and then offers Blackmaw Reclamation, the {area:1216} dungeon quest."] = "",
+
+	-- Step 41: Winterfall Village
 	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
 	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} 位于 {zone:1452} 东部，刚过 {area:2255} 就到。保留所有拾取到的 {item:21383}（之后每个值10声望）。萨满祭司、冬泉巢穴守卫 和 冬泉巨熊怪 共用刷新点，因此要击杀村内所有熊怪，让需要的种类刷出来；村庄西南面不远的山脊上还有更多 冬泉巨熊怪。{npc:10199}（稀有）和后方洞穴内的 {npc:10738} 各给25声望，直到崇拜。联盟：冬刃豹训练师的“冬泉熊怪的侵扰”也要求击杀这些萨满祭司和 冬泉巨熊怪。",
 	-- {npc:10199} Grizzle Snowpaw
@@ -173,36 +182,36 @@ return {
 	-- {npc:10738} High Chief Winterfall
 	["{npc:10738}, elite"] = "{npc:10738}，精英",
 
-	-- Step 39: Back to Salfa
+	-- Step 42: Back to Salfa
 	-- {npc:11556} Salfa
 	["Back to {npc:11556}"] = "回到{npc:11556}那里",
 	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
 	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "现在已可接受 {quest:8466}、{quest:8467} 和 {quest:8469}：每 5 根羽毛或 5 颗珠串换取 50 点声望，可以无限重复。先不要交还。",
 
-	-- Step 40: Neutral to Friendly
+	-- Step 43: Neutral to Friendly
 	["Neutral to Friendly"] = "中立到友善",
 	["Neutral to Friendly is 3,000: 600 kills. Keep all feathers and beads."] = "中立到友善需要3,000：击杀600只。保留所有羽毛和珠串。",
 
-	-- Step 41: Meilosh
+	-- Step 44: Meilosh
 	-- {npc:11557} Meilosh · {zone:1448} Felwood · {item:13484} Recipe: Transmute Earth to Water · {item:22392} Formula: Enchant 2H Weapon - Agility · {item:20253} Pattern: Warbear Harness · {item:15065} Warbear Woolies · {quest:6031} Runecloth · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["{npc:11557} stands in the tunnel, near its {zone:1448} mouth. From Friendly he sells: {item:13484} (1 gold 50 silver), {item:22392} (2 gold 50 silver), {item:20253} (1 gold 60 silver) and {item:15065} (2 gold). He also takes 30 {quest:6031} once for 100 reputation and a choice of shoulders or gauntlets, and Tailors with skill 290 can bring him 2 {item:14342} for 100 more and the {item:15802} pattern."] = "{npc:11557} 站在隧道里，靠近 {zone:1448} 一侧的出口。从友善起，他会出售：{item:13484}（1金币50银币）、{item:22392}（2金币50银币）、{item:20253}（1金币60银币）和 {item:15065}（2金币）。他还会一次性收取30份 {quest:6031}，奖励100点声望，并可选择肩甲或护手；技能290的裁缝还能带给他2块 {item:14342}，再获得100点声望及 {item:15802} 图样。",
 
-	-- Step 42: Runecloth for Meilosh
+	-- Step 45: Runecloth for Meilosh
 	-- {quest:6031} Runecloth · {npc:11557} Meilosh
 	["{quest:6031} for {npc:11557}"] = "{quest:6031}，交给 {npc:11557}",
 	-- {quest:6031} Runecloth
 	["{quest:6031} drops from the humanoids of the level 50-60 zones, the Deadwood and Winterfall furbolgs among them."] = "{quest:6031} 由 50-60 级地区的人型生物掉落，包括死木熊怪和冬泉熊怪。",
 
-	-- Step 43: Sacred Cloth
+	-- Step 46: Sacred Cloth
 	-- {npc:11557} Meilosh · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["Tailors with skill 290: {npc:11557} takes 2 {item:14342} once for 100 reputation and teaches the {item:15802}."] = "技能290的裁缝：{npc:11557} 会一次性收取2块 {item:14342}，奖励100声望，并教授 {item:15802}。",
 
-	-- Step 44: Friendly to Honored
+	-- Step 47: Friendly to Honored
 	["Friendly to Honored"] = "友善到尊敬",
 	-- {npc:11557} Meilosh · {item:19445} Formula: Enchant Weapon - Agility · {item:19202} Pattern: Heavy Timbermaw Belt · {item:19044} Might of the Timbermaw · {skill:165} Leatherworking · {item:19047} Wisdom of the Timbermaw · {skill:197} Tailoring
 	["Friendly to Honored is 6,000: 1,200 kills. Keep all feathers and beads. Honored opens at {npc:11557}: {item:19445} (3 gold), and for 2 gold 20 silver each {item:19202} and {item:19044} ({skill:165}) and {item:19047} ({skill:197})."] = "友善到尊敬需要6,000声望：击杀1,200只。保留所有羽毛和珠串。尊敬后可向{npc:11557}购买：{item:19445}（3金币），以及每份2金20银的{item:19202}和{item:19044}（{skill:165}）、{item:19047}（{skill:197}）。",
 
-	-- Step 45: Honored to Revered
+	-- Step 48: Honored to Revered
 	["Honored to Revered"] = "尊敬到崇敬",
 	["Honored to Revered is 12,000: 2,400 kills, the last ones that count. Kills stop at 11,999 of 12,000 Honored and never tip you into Revered: when they stop, hand in one set of 5 feathers or beads to cross over. Saving every feather and bead pays off now: about 4,800 kills from the start to the end of Honored leave you with about 2,100 feathers and beads, and that is all of Revered to Exalted. Turning them in early would cost you about 2,400 more kills."] = "从尊敬到崇敬需要12,000声望：2,400次击杀，这是最后能靠击杀获得的声望。到尊敬11,999/12,000时，击杀不再提供声望，无法靠它升到崇敬：此时交一组5根羽毛或5颗珠子跨过上限。之前保留的所有羽毛和珠子现在派上用场：从起点刷到尊敬上限，约4,800次击杀会留下约2,100个羽毛和珠子，足以覆盖崇敬到崇拜的全部需求。提前交还会让你多刷约2,400只怪。",
 	-- {item:19445} Formula: Enchant Weapon - Agility · {skill:333} Enchanting
@@ -212,7 +221,7 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: or 5 beads"] = "{quest:8469}：或5串珠串",
 
-	-- Step 46: Revered to Exalted
+	-- Step 49: Revered to Exalted
 	["Revered to Exalted"] = "崇敬到崇拜",
 	-- {npc:15395} Nafien · {npc:11554} Grazle · {npc:11556} Salfa · {npc:14342} Ragepaw · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall · {npc:11557} Meilosh · {item:19204} Pattern: Heavy Timbermaw Boots · {item:19049} Timbermaw Brawlers · {skill:165} Leatherworking · {item:19050} Mantle of the Timbermaw · {skill:197} Tailoring
 	["Kills stopped at the end of Honored. Revered to Exalted is 21,000: 420 turn-ins, 2,100 feathers and beads. Hand in the feathers to {npc:15395} at the tunnel or {npc:11554} in the south, the beads to {npc:11556}, five at a time. The named furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) still count. Revered opens at {npc:11557}, for 4 gold each: {item:19204} and {item:19049} ({skill:165}) and {item:19050} ({skill:197})."] = "尊敬满后，击杀普通怪不再奖励声望。崇敬到崇拜需要21,000声望：交还420次，共2,100个羽毛和珠串。羽毛交给隧道旁的{npc:15395}或南面的{npc:11554}，珠串交给{npc:11556}，每次五个。具名熊怪（主宰洛尔、血喉酋长、{npc:14342}、{npc:10199}、{npc:10738}）仍会奖励声望。崇敬后可向{npc:11557}以每份4金币购买：{item:19204}和{item:19049}（{skill:165}）、{item:19050}（{skill:197}）。",
@@ -223,11 +232,11 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: 5 beads, 50 reputation"] = "{quest:8469}：5 颗珠串，50 点声望。",
 
-	-- Step 47: The Root of All Evil
+	-- Step 50: The Root of All Evil
 	-- {npc:11555} Gorn One Eye · {npc:11557} Meilosh · {quest:8481} The Root of All Evil · {item:21144} Demon Summoning Torch · {npc:10738} High Chief Winterfall · {npc:15623} Xandivious · {item:21326} Defender of the Timbermaw
 	["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: his {item:21144}, planted in the mouth of {npc:10738}'s cave, calls the demon {npc:15623} (level 62, elite, a group's fight). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "声望达到崇拜后，隧道里 {npc:11557} 身边的 {npc:11555} 会给你 {quest:8481}。把他给的 {item:21144} 插在 {npc:10738} 的洞口，就会召来恶魔 {npc:15623}（62级精英，需组队应战）。奖励是能召唤木喉盟友的饰品 {item:21326} 和200点声望。",
 
-	-- Step 48: Xandivious
+	-- Step 51: Xandivious
 	-- {area:2244} Winterfall Village · {npc:15623} Xandivious
 	["{area:2244}, the cave at the back, with furbolgs around its mouth. The torch planted there calls {npc:15623}, and the Essence is in his Demon Bag."] = "去 {area:2244} 后方的洞穴，洞口周围有熊怪。在那里插下火炬就会召来 {npc:15623}。从沙迪维尔斯的恶魔包里拾取沙迪维尔斯精华。",
 	-- {npc:15623} Xandivious
@@ -241,6 +250,7 @@ return {
 	-- ["Feathers for {npc:11554} and Feathers for {npc:15395} (Deadwood Headdress Feathers) and Beads for {npc:11556} ({item:21383}) repeat as often as you like; every Deadwood or Winterfall kill counts as well. {area:2244} is the densest bead spot."] = "“给{npc:11554}的羽毛”、“给{npc:15395}的羽毛”（{item:21377}）以及“给{npc:11556}的珠串”（{item:21383}）可以无限重复；每次击杀死木或冬泉熊怪也算数。{area:2244}是珠串最密集的地方。",
 	-- ["Feathers to Honored"] = "用羽毛刷到尊敬",
 	-- ["Go through {faction:576} to its {zone:1452} exit; {npc:11556} stands just outside. The quests and kills so far usually reach Unfriendly, and then the Timbermaw let you pass. If they still show red, kill more Deadwood by the tunnel first."] = "穿过{faction:576}到达通往{zone:1452}的出口；{npc:11556}就站在外面。到目前为止的任务和击杀通常能达到冷淡，然后木喉熊怪就会放你通过。如果它们仍显示红色，先在隧道旁多杀些死木熊怪。",
+	-- ["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "他的后续任务《黑喉的反攻》要你回到{zone:1447}对付{npc:235892}（55级精英），带个队友一起去。",
 	-- ["Keep turning in feathers and beads until Exalted."] = "继续上交羽毛和珠串，直到崇拜。",
 	-- ["The Deadwood furbolgs (level 48-50) hold the village at the south end of {zone:1448}. Keep every {item:21377}: they are worth 10 reputation each later and never stop counting. {npc:9464} (15 reputation) and the rare {npc:14342} (25) live here and count until Exalted. In Classic, quests 6 or more levels below you pay less and grey mobs give about a fifth: at level 60 {quest:8460} paid 30 instead of 150 and these furbolgs about 1 a kill. Do it while leveling if you can."] = "死木熊怪（48-50级）占据了{zone:1448}最南端的村庄。保留所有{item:21377}：以后每个可换10声望，而且永远有效。{npc:9464}（15声望）和稀有{npc:14342}（25）住在这里，击杀声望一直持续到崇拜。经典旧世中，比你低至少6级的任务奖励会减少，灰名怪也只给约五分之一：60级时，{quest:8460}只给30而非150，这些熊怪每只约1点。尽可能在练级时完成。",
 	-- ["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}: bring one low, then use the {item:221199} on it. Three times."] = "苔蹄快步者（52-53级）和雷首天鸣者（50-52级）就在{area:1225}东边吃草。先把其中一只打到低血量，再对它使用{item:221199}。共做三次。",

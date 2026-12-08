@@ -64,7 +64,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}, bei den Docks",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, neben {npc:2094} bei den Docks",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
 
 	-- Step 15: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -123,7 +123,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "Von Norden kommend: {npc:2094} bei den Docks, {npc:1242} auf dem Pier, {npc:2104} in der Festung, dann {npc:1239} im Gasthaus.",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, beside him"] = "{npc:270844}, neben ihm",
+	["{npc:270844}, upstairs in the building beside him"] = "",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "Für {npc:3649} in {area:442}, auf der Schiffsreise dieses Guides: behalte es",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -715,6 +715,8 @@ return {
 	-- ["{npc:1217}, in the {area:2104}"] = "{npc:1217}, im {area:2104}",
 	-- ["{npc:2094}, by the docks, on the way to the boat"] = "{npc:2094}, bei den Docks, auf dem Weg zum Boot",
 	-- ["{npc:2097}, by the north gate: {npc:1071} takes it on 30-40/01-hillsbrad-foothills' {area:205} stop"] = "{npc:2097}, beim Nordtor: {npc:1071} nimmt es beim Halt in {area:205} auf der Route 30-40/01-hillsbrad-foothills mit",
+	-- ["{npc:270844}, beside him"] = "{npc:270844}, neben ihm",
+	-- ["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, neben {npc:2094} bei den Docks",
 	-- ["{npc:3649}: Alexston's reply, if you took it in {zone:1453}"] = "{npc:3649}: Alexstons Antwort, falls du sie in {zone:1453} angenommen hast",
 	-- ["{npc:3691}, in the inn"] = "{npc:3691}, im Gasthaus",
 	-- ["{npc:3691}: {quest:1025}, the Foulweald on the way to {npc:3897}"] = "{npc:3691}: {quest:1025}, die Faulgehölz-Furbolgs auf dem Weg zu {npc:3897}",

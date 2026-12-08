@@ -1698,6 +1698,12 @@ function Theme.FontSpec(role, scale)
 	-- Only when the skin picks the face: a font the player chose stays.
 	local f = heading or get("ui.font")
 	if (face == "game" or face == "opensans") and locale == "ruRU" and (f == nil or f == "skin") then face = "fira" end
+	-- Turkish has no client: it is shown with the Language setting, on a
+	-- client whose Latin font (FRIZQT__) has no ğ, ş, ı or İ. Fira Sans has them
+	-- (and the dot and the arrow). Only when the skin picks the face, as above.
+	local names = ns.Names
+	local shown = names and names.Language and names.Language()
+	if face == "game" and shown == "trTR" and locale ~= "ruRU" and (f == nil or f == "skin") then face = "fira" end
 	return facePath(face, spec[1]), size, outline
 end
 

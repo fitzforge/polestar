@@ -66,12 +66,13 @@ register({ tab = ESSENTIALS, section = L["Search languages"], controls = langs }
 ---------------------------------------------------------------------------
 
 -- The box's switch heads its card, its style below: picture cards of the box itself at its real size (it is
--- small), with an example quest.
-local EXAMPLE_QUEST, EXAMPLE_LEFT = "Red Linen Goods", "0/6 Red Linen Bandana"
-
+-- small), with an example quest: Red Linen Goods (83) and its bandanas (item 1019), in the client's language
+-- (Names.Or) as the cards are drawn.
 local function example(text)
-	local q = "[" .. EXAMPLE_QUEST .. "]"
-	return (tostring(text or ""):gsub("{progress}", function() return q .. " " .. EXAMPLE_LEFT end):gsub("{quests}", function() return q end))
+	local Nm = ns.Names
+	local q = "[" .. Nm.Or("quest", 83, "Red Linen Goods") .. "]"
+	local left = "0/6 " .. Nm.Or("item", 1019, "Red Linen Bandana")
+	return (tostring(text or ""):gsub("{progress}", function() return q .. " " .. left end):gsub("{quests}", function() return q end))
 end
 
 -- The cards' boxes, dimmed while the page's switch is off (a disabled cards row greys its label alone).
@@ -110,8 +111,8 @@ local function drawBox(art, style)
 	put(L["Group formed"], "title", "text", 9, 32)
 	local y = 34
 	if style ~= "compact" then
-		put(EXAMPLE_QUEST, "small", "accent", y)
-		put(EXAMPLE_LEFT, "small", "textDim", y + 14, 22)
+		put(ns.Names.Or("quest", 83, "Red Linen Goods"), "small", "accent", y)
+		put("0/6 " .. ns.Names.Or("item", 1019, "Red Linen Bandana"), "small", "textDim", y + 14, 22)
 		y = y + 32
 	end
 	local said = ns.Get(key("helloMsg"))

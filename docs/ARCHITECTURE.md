@@ -227,7 +227,7 @@ bug report
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, guidePassed = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, questXPOff = { [questID] = true }, guidePassed = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -435,10 +435,10 @@ back and on a control whose category is not its page's.
 | Skin & colours (`skin`) | Theme: Colour, Names and Frames (the skin, its variant `ui.skinVariants.*`, the accent, backgrounds, names' colours, frames and motion); the game menu's button (`ui.gameMenuButton`); EllesmereUI's accent |
 | Fonts & text size (`fonts`) | Theme: Text (fonts, sizes, outline, shadow, text colours); EllesmereUI's font (`ui.matchFont`) |
 | Guide window (`window`) | The Guide window page (what it shows, when it hides, show and hide, lock and growth); Guide > While you play > Pause; Guide > Automation > Profession guides; Setup > Profiles > Install & updates; Buttons > Launcher & minimap; Gamepad; the guide menu's scale and faction |
-| Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom |
-| Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert; Shortest Path Forever |
-| Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing; Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
-| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers) |
+| Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom; the arrival sound (`nav.arrivalSound`) |
+| Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert, its sound too (`nav.alertSound`); Shortest Path Forever |
+| Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing, its sound too (`behavior.whileHereSound`); Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
+| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers); Setup > General > Sounds (but the three sounds above) |
 | Gear & rewards (`gear`) | Questing > Rewards & gear (and Talents); Quality of Life > Vendors (merchants, restock, bags) and Leveling > Trainers; `talents.*` |
 | Dungeons & lookup (`dungeons`) | Discovery > Lookup and Dungeons; Dungeons in my route (`behavior.dungeons`) and Group quests (`behavior.groupQuests`); `dungeons.*` |
 | Window positions (`positions`) | Every registered position (the guide window, the arrow, the floating button, the alerts, the trackers, the party panel); Move frames' snap and grid (`movers.*`); the minimap button's angle; the settings window's size |
@@ -705,7 +705,7 @@ Polestar.SetHideKeepsArrow(on)
 Polestar.ArrowHidden() -> bool     -- hidden and not keeping the arrow: the arrow, its travel button and arrival chime go
 Polestar.GuideShown() -> bool      -- the guide window's state shown, Polestar not hidden and not paused
 Polestar.GuideWindowOn() -> bool   -- the window's own state (ui.shown, the instance wait), hidden or not
-Polestar.PlaySound(kit, channel, arrow) / Polestar.PlaySoundFile(file, channel, arrow)
+Polestar.PlaySound(kit, channel, kind) / Polestar.PlaySoundFile(file, channel, kind)   -- kind: nil, "arrow" or "game"
 ```
 
 One switch per character hides everything Polestar shows and brings it back
@@ -783,7 +783,7 @@ How each surface hides:
   none of Polestar's buttons while it is hidden (`mayForce`), and its key
   catcher hangs off the layer.
 - Sounds go through `Polestar.PlaySound` / `PlaySoundFile`: silent while
-  hidden; one passed `arrow` (the arrival chime) is silent only while
+  hidden; one passed `"arrow"` (the arrival chime) is silent only while
   `ArrowHidden()`. Toasts and banners showing as Polestar hides are taken
   down (the rare and while-here toasts, the transport banner and notices,
   open menus), and none shows while hidden (a rare spotted, a while-here
@@ -815,6 +815,40 @@ call: a new one fails the test until it is listed, so a new surface is
 decided on. New frames on the screen take `Polestar.UIParent` as their
 parent, new sounds go through `Polestar.PlaySound`, new toasts check
 `Polestar.Hidden()`, and new map drawings hang off `view.frame`.
+
+### Sounds
+
+Every sound Polestar plays goes through `Polestar.PlaySound` /
+`PlaySoundFile` (Core/Init.lua) and has its own switch, all of them on
+Setup > General > Sounds (`Polestar_Options/UI/Sounds.lua`, their home; the
+pages of the features they sound for show references) after one for them
+all, the section's first row, "Polestar sounds" (`ui.sounds`, on by
+default): off, the wrappers play nothing, whatever the sound's own switch
+says, and every sound's switch is greyed, here and in its references ("Turn
+on Polestar sounds first.").
+
+| Sound | When | Its switch |
+|---|---|---|
+| The arrival chime (`MAP_PING`, `"arrow"`) | the arrow reaches a waypoint (Nav/Nav.lua) | `nav.arrivalSound` |
+| `while-here.ogg` | a new While you're here line (UI/WhileHere.lua) | `behavior.whileHereSound` |
+| The rare alert's sound (`rares.soundKit`) | a rare or treasure alert (Rares/Rares.lua) | `rares.sound` |
+| The ship's bell, zeppelin's horn, tram | the transport alert (Nav/Alerts.lua) | `nav.alertSound` |
+| `IG_QUEST_LIST_COMPLETE` | a class quest chain's card the first time (UI/ClassCard.lua); a heads-up card as it comes in, but a quiet one (UI/ClassToast.lua) | `ui.classCardSound` |
+| `IG_QUEST_LIST_COMPLETE` | a guide's end (UI/GuideEnd.lua) | `ui.guideEndSound` |
+| `RAID_WARNING` | a timed quest at 5 minutes, 1 minute, failed (Quests/Timed.lua) | `qol.questTimerSound` |
+| `RAID_WARNING` | breath at 10 and 4 seconds (QoL/Breath.lua) | `qol.breathWarningSound` |
+| `IG_QUEST_LOG_OPEN` / `_CLOSE` | Free mode on and off (Polestar_FreeMode/Free.lua) | `free.sound` |
+| `IG_MAINMENU_OPTION` | Polestar's button in the game menu clicked (UI/GameMenu.lua) | `ui.gameMenuSound` |
+
+The settings window's previews (a rare sound's speaker in its list, an
+alert's Play, which plays only while that sound's switch is on) go through
+the wrappers too. The Arcade's games keep the
+Sound switch in each game: Sky Jewels plays through the wrappers as
+`"game"` (silent while Polestar is hidden, whatever `ui.sounds` says), and
+Freedoom Arcade's engine plays its own (`Polestar_Arcade/src/sound.lua`, its
+aggro pause's raid warning in `main.lua`). `settings-effects.rs` plays each
+sound's moment with Polestar sounds on and off, and `hide-all.rs` fails on a
+sound played around the wrappers in any of our addons.
 
 ### Out of sight
 
@@ -4083,7 +4117,12 @@ step with quest progress the game shows (`anchorStep`, read with every mark
 gone); the player's own marks and skips before it stay, so a step skipped
 long ago, its quests never taken, does not become the start and send the
 guide back (#1764); `Goto` brings one back. With the quest log not read yet,
-everything is cleared.
+everything is cleared. `Engine.ResetProgress(true)` (Reset everything, `/ps
+resetall`, #4111) keeps nothing: it also clears the marks before the last quest
+progress, the saved view (`pins`) and the quests held for the player's
+answer (`lostQuests`), so the guide starts at the first quest the player can
+still take. Reset guide progress (`/ps reset`) is the call without the
+argument.
 
 Waypoint:
 
@@ -7801,9 +7840,11 @@ spots' keys and reused. A step change or a setting only restyles.
 `hull` pin (`areaOnly`) in the accent at `qol.objectiveAreaAlpha` (0.2–1,
 default 0.6; times the dim 0.6 when its marker is dimmed) and one marker at
 its centre (`spots` = its spot count, the members' names as header, every
-objective they serve in its tooltip) in place of its members; `icons` draws
-every spot's marker and no area; `areas` draws every region as an area and no
-objective marker (vendors and event points stay markers). The layer is set
+objective they serve in its tooltip) in place of its members. If the spawn
+clusters all fit inside one minimum-radius spot, the centre marker is smaller
+and the group draws as an icon only. `icons` draws every spot's marker and no
+area. `areas` draws every region as an area and no objective marker (vendors
+and event points stay markers). The layer is set
 with `minimapAreas` unless `icons`, so the areas follow it onto the minimap.
 Over the shipped database `groups` cuts every quest's objective markers from
 about 122,000 to 41,000. `qol.questMarkerSize` (0.6–1.6) scales every quest
@@ -7938,9 +7979,16 @@ until a step, the guide, the log, a skill, the Codex, an item the client
 sent, the setting changes, or a price cache updates; the counts are taken again when only the bags
 change (`BAG_UPDATE_DELAYED`, `MATERIALS_COUNTS`), so a merchant's or a
 mailbox's run of bag updates costs a count, never the rule. A pass decodes
-each quest's objectives once. `AUCTION_BUYS_CHANGED(arrived)` fires once
+each quest's objectives once. `AUCTION_BUYS_CHANGED(arrived, same)` fires once
 after a burst of those; `arrived` is true when something a judgement waited
-for came (an item, the quest database, the Codex).
+for came (an item, the quest database, the Codex). A burst of bag updates
+only fires when a list read before it now reads otherwise; a burst that
+judged again (a step, the log) always fires, with `same` true when every
+list handed out before or during it reads the same now (only a list a
+reader had judged again since: the compare never judges by itself, which
+asks the client for items and may load the Codex). The guide window
+refills its card only without `same` (#4082: a step change judged the lists
+again and refilled the card each time, though they mostly read the same).
 
 On screen (`UI/AuctionBuys.lua`), both cards on the heads-up card
 (`UI/ClassToast.lua`; its icon row carries items: the game's tooltip, the
@@ -8751,8 +8799,9 @@ flight timer and the instance tracker are set under Quality of Life.
   are retained for coordinate projection and navigation. Optional escaped
   `t<title>` NPC, `m<faction>` mailbox and `i<instance>` object tails (the
   instance an object lies in: the pick-up guides leave out a prerequisite that
-  uses one) extend the packed records; older readers skip these comma-free
-  fields, and older packs stay readable.
+  uses one), and the `w<wing>` NPC and object tail (the wing of its instance it
+  is in: Dire Maul's east, west or north) extend the packed records; older
+  readers skip these comma-free fields, and older packs stay readable.
   Reads run in batches of 100 outside combat, the first time the world map
   opens with the layer on (at once when its minimap icons are on), never at
   login, so the Codex stays unloaded until then; filters reuse the records
@@ -9586,6 +9635,34 @@ Polestar.QoL.XPMark.frame                                -- the mark, once made
   and under Atlas the level and percent; Boosted Rest keeps its line).
   Re-read with the XP row, on those switches and on `STEP_CHANGED`.
 
+### Completed quest XP on the XP bar — QoL/QuestXP
+
+```lua
+Polestar.QoL.QuestXP.total, .count, .left              -- XP and number of the ready quests that count; how many are left out
+Polestar.QoL.QuestXP.Refresh()                           -- scan (when the log changed) and draw now
+Polestar.QoL.QuestXP.SetCounted(questID, counted)        -- count a ready quest again, or leave it out
+Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu's rows (Widgets.ShowMenu)
+```
+
+- **Overlay** (`qol.questXPOverlay`, Quality of Life > Leveling >
+  Experience): the reward XP of every quest in the log ready to hand in, as
+  a sage tint on the game's XP bar after its fill, "+1 level" over it when
+  it reaches the next level, and lines in the bar's tooltip (completed
+  quests, pending XP, XP after turn-ins).
+- **Which quests count**: right-clicking the bar (or its rested tick) opens
+  Polestar's own menu (`Widgets.ShowMenu`, never the game's dropdown) with
+  the ready quests and their XP, each ticked while it counts. A click flips
+  one and opens the menu again. A quest left out drops from the tint and the
+  totals; the tooltip says "N left out" and, while any quest is ready,
+  "Right-click to choose which quests count". The choices are per character
+  (`PolestarCharDB.questXPOff`, quest id -> true) and go when the quest
+  leaves the log (handed in or abandoned; a log read with no entries, at
+  login, forgets nothing). The bar gets hooked `OnEnter`, `OnLeave` and
+  `OnMouseUp` scripts only; no secure frame is touched.
+- **Updates**: a quest-log change marks the list dirty; the log is listed
+  again only when a quest comes or goes, and a kill's `QUEST_LOG_UPDATE`
+  reuses the list and the rewards read (nothing made per event).
+
 ### Boosted Rest status — QoL/Rest
 
 ```lua
@@ -9969,7 +10046,7 @@ room's **Guide me** both call `UI.GuideCarried()`, which opens the guide through
 `Polestar.Handins.Start()`. Building or restoring the guide loads
 `Polestar_FreeMode` (the quest-log modes' folder), which holds its route planner and quest-log listeners.
 The menu counts ready quests even without a selected guide or cleanup
-candidates. At zero it shows a disabled **None to hand in**. `/polestar questlog` opens
+candidates. At zero the row is left out. `/polestar questlog` opens
 the quest room even when its cleanup list is empty; its finished-quest
 button reaches this guide. It considers the
 whole quest log, including quests outside the current zone and leveling
@@ -10231,10 +10308,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   state by each step's key wherever it moved, `Own.matchKeys`). A click on the
   step (which pins it), the skip's Undo or a pin brings it back.
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
-  is on the menu holds "Free mode page" (the page's Your quests), "Turn off
-  Free mode" (its tooltip the guide it goes back to), the three orders
-  ("Order: balanced", "Order: nearest first", "Order: most XP a minute first",
-  the one in use checked) and "Bring back left-out quests (N)"; with no guide
+  is on the menu holds "Free mode settings" (the page's Your quests), the
+  order in use ("Order: balanced", "Order: nearest first" or "Order: most XP
+  a minute first"; a click moves on to the next, `Free.NextPick`, the menu
+  kept open by the row's `keepOpen`), "Bring back
+  left-out quests (N)" and "Turn off Free mode" (its tooltip the guide it
+  goes back to); with no guide
   open, the empty card's "Or follow your own quests: Free mode".
   Starting Free mode shows no banner: its tab and the step's "Why first:" line
   say it. Free mode's tab and, in Atlas, the window's header glyph are the
@@ -11084,7 +11163,8 @@ module's setting of the same label that the words asked about match alike
 (half a point), then the filler decides: "text size", or a German "Wo ist
 die Textgröße?", finds Theme's Text size before a toast's or a tracker's. A control
 named whole, every word of its label or of one of its search terms of two
-words or more asked for (filler aside; whole or its start, or through a
+words or more asked for (filler and the word Polestar aside: "sounds" names
+Polestar sounds; whole or its start, or through a
 word's other forms or synonyms, never a typo: "slow" is not "Glow"), adds 50: "where is the xp
 tracker" puts XP tracker before the tracker's other rows, "arrow" Show
 arrow before the rows that only hold the word. A question asking to switch something
@@ -11595,9 +11675,20 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   of the screen's height (0.5; 0.3 to 1 in Options > Guide window > Window,
   read in pixels and typed in pixels there, in the window's own units, so
   its scale and the UI scale count), less the class quest card's room while
-  it shows above or below the window (`ClassToast.Reserved`, #1066), the goals
+  it shows above or below the window (`ClassToast.Reserved`, #1066) and what
+  a layout hangs under the window (`GF.Below`: Atlas's joined Journey), the goals
   area giving up the difference (never below 72 px), the header, the tip
-  and everything under the card staying whole. `ui.heightMode` (#1067):
+  and everything under the card staying whole. The cap holds the whole window
+  (#3007, Fitz: "cap the whole window"): when the parts around the goals (an
+  open tip, the class card, the journey, While you're here, Up next) leave the
+  goals area less than its 72 px (or less than it needs), the goals show
+  whole and the whole body scrolls inside the cap instead, one scroll at a
+  time: the body is the scroll child of `GF.bodyView` (`parts.view`, a
+  `W.Scroll` between the bars, which clips it), with the wheel while there is
+  more to see, its bar, the current goal (or an opened "Then:" line) kept in
+  sight (`followCurrent`), the name targets and the gamepad's focus only on
+  what shows (the gamepad scrolls every area holding its focus, innermost
+  first). Under the cap the area is the body's own size and nothing moves. `ui.heightMode` (#1067):
   "fit" (Follows the step, the default) as above; "fixed" keeps the window
   at that height for a short step too (the progress bar under the last goal
   or, `ui.footAt` "edge", on the window's edge), resized by the grip; "auto"
@@ -13419,7 +13510,16 @@ was already built without it.
   gives it to the arrow, so the walk ends at the door. Every
   NPC placed in an instance (`npcs.json` `instances`, from QuestieDB and
   recordings, or the web database's `location` naming an `AreaTable` area of the
-  instance's map) belongs to it: its drops carry the instance. An instance's
+  instance's map) belongs to it: its drops carry the instance. Where an
+  instance's wings each have their own way in (Dire Maul's East, West and
+  North portals), the table entry's `doors` carry their `wing` and its
+  `wings` list which wing each NPC and object is in (CMaNGOS classic-db's
+  spawns, cross-checked against warcraft.wiki.gg and players' recordings);
+  the Codex's records of that instance take it (`wing`, packed as a `w<wing>`
+  tail), and `Dungeons.EntranceFor(key, wings)` sends Lookup's targets
+  (`Dungeons.InsideEntrance`, the instance drop rows) and the pick-up guide
+  (`Dungeons.QuestWings`) to that wing's door, the nearest door only when
+  the wing is unknown. An instance's
   boss or mob the data ranks rare is not a rare unless RareScanner lists it.
   `--local-extras` takes the instances from AtlasLoot and `dungeons.json`
   instead.

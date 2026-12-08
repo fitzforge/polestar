@@ -944,10 +944,10 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 				}
 				"rewards" => {
 					if !v.is_obj() {
-						ck.err(&a, "rewards is { items, choices, money }");
+						ck.err(&a, "rewards is { items, choices, money, rep }");
 						continue;
 					}
-					ck.keys(&a, &v, &["items", "choices", "money"]);
+					ck.keys(&a, &v, &["items", "choices", "money", "rep"]);
 					for kk in ["items", "choices"] {
 						if v.has(kk) {
 							ck.ids(&format!("{a}.{kk}"), "items", &v.get(kk));
@@ -956,6 +956,17 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 					let m = v.get("money");
 					if !(m.is_nullish() || m.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(format!("{a}.money"), format!("{} must be a whole number or null", show(&m)));
+					}
+					// Reputation rewards, for `forge data publish`'s quest_reward rows.
+					let rep = v.get("rep");
+					if v.has("rep") && !rep.is_arr() {
+						ck.err(format!("{a}.rep"), "rep is a list of { faction, count }");
+					}
+					for (i, r) in rep.items().iter().enumerate() {
+						let whole = |x: V| x.as_num().filter(|n| n.fract() == 0.0);
+						if !(whole(r.get("faction")).is_some_and(|n| n > 0.0) && whole(r.get("count")).is_some_and(|n| n != 0.0)) {
+							ck.err(format!("{a}.rep[{i}]"), "a reputation reward is { faction, count }: whole numbers, faction above 0, count not 0");
+						}
 					}
 				}
 				_ => ck.err(&a, format!("not a quest field (fields: {})", QUEST_FIELDS.join(", "))),

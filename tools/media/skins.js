@@ -82,6 +82,48 @@ function dartGold() {
 	return c;
 }
 
+// The WoW Forever look's dart (#3064): the game's minimap quest arrow redrawn
+// at 128 px, where the client's is a small icon drawn 1.3 times up and soft.
+// The quest arrow's look on the dart's outline: a ridge from the tip to the
+// notch, the left facet lit (#FFE97A at the tip to #F2B21E at the base), the
+// right in shade (#E59A0E to #A35A00), inside a 2.5-unit dark rim (#3A2100)
+// with a thin light line under it on the lit side. Its own colours while
+// far; tinted up close, as the client's art was.
+function dartForever() {
+	const c = new Canvas(128, 128);
+	const lit = [[1, 0.914, 0.478], [0.949, 0.698, 0.118]];
+	const shade = [[0.898, 0.604, 0.055], [0.639, 0.353, 0]];
+	const rim = [0.227, 0.129, 0];
+	const ridge = 30 * K, y0 = 4 * K, y1 = 54 * K, rimW = 2.5 * K, shine = 1.2 * K;
+	const mix = (a, b, t) => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t);
+	for (let y = 0; y < 128; y++) {
+		const t = Math.max(0, Math.min(1, (y + 0.5 - y0) / (y1 - y0)));
+		for (let x = 0; x < 128; x++) {
+			const d = dartShape(x + 0.5, y + 0.5);
+			let cov = 0.5 - d;
+			if (cov <= 0) continue;
+			if (cov > 1) cov = 1;
+			// Across the ridge, a pixel's soft step from the lit facet to the shaded one.
+			const side = Math.max(0, Math.min(1, x + 0.5 - ridge + 0.5));
+			let col = mix(mix(lit[0], lit[1], t), mix(shade[0], shade[1], t), side);
+			const depth = -d;
+			if (depth < rimW + 0.5) {
+				const k = Math.max(0, Math.min(1, rimW + 0.5 - depth));
+				col = mix(col, rim, k);
+			} else if (side < 1 && depth < rimW + shine + 0.5) {
+				const k = 0.45 * (1 - side) * Math.max(0, Math.min(1, rimW + shine + 0.5 - depth));
+				col = mix(col, [1, 0.98, 0.85], k);
+			}
+			const i = (y * 128 + x) * 4;
+			c.px[i] = col[0];
+			c.px[i + 1] = col[1];
+			c.px[i + 2] = col[2];
+			c.px[i + 3] = cov;
+		}
+	}
+	return c;
+}
+
 // Report a problem, in the skins: a flag on its pole (24-unit grid, stroke
 // 2.25, drawn at 32 px like the house glyphs).
 function flag() {
@@ -113,6 +155,7 @@ function generate(addonRoot) {
 	out.push(dart().write(path.join(dir, 'dart.tga')));
 	out.push(dartEdge().write(path.join(dir, 'dart-edge.tga')));
 	out.push(dartGold().write(path.join(dir, 'dart-gold.tga')));
+	out.push(dartForever().write(path.join(dir, 'dart-forever.tga')));
 	out.push(flag().write(path.join(dir, 'flag.tga')));
 	out.push(house().write(path.join(dir, 'house.tga')));
 	return out;
