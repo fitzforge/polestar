@@ -83,7 +83,7 @@ return {
 
 	-- Step 16: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "Bunu rotanın buraya önceki uğrayışında kaçırdın: şimdi ilk sırada geliyor. Kısa sürer ve ardından gelen görevleri açar.\n{npc:2986}, {area:484} karakolunun hemen kuzeydoğusundaki platoda, halat köprülerin karşısında bekler.\n{quest:1149} görevini aldığında seni çok batıdaki yüksek bir uçuruma ışınlar: taş patikayı tahta kalasların sonuna kadar takip et ve oradan aşağı adım at, güvenle yere inersin. Başka herhangi bir yerden atlarsan düşüp ölürsün.",
 	["the end of the planks"] = "kalasların sonu",
 
 	-- Step 17: Dorn Plainstalker

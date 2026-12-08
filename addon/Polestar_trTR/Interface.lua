@@ -1069,6 +1069,9 @@ L["From players' recordings: most start around %s and finish around %s."] = "Oyu
 L["Expected from our route model: start around %s, finish around %s."] = "Rota modelimize göre beklenen: %s civarında başla, %s civarında bitir."
 L["drops %s"] = "%s düşürür"
 L["Drop chance %s"] = "Düşme şansı %s"
+L["Gathering"] = "Toplama"
+L["Crafting"] = "Üretim"
+L["Paired guides"] = "Eşleştirilmiş rehberler"
 
 -- UI/Welcome.lua
 L["level %d %s"] = "%d. seviye %s"
@@ -1780,6 +1783,7 @@ L["Toast for a new suggestion"] = "Yeni öneri için bildirim"
 L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."] = "Rehber penceresi gizliyken yeni bir öneri ekranın üst kısmında küçük bir kart olarak görünür. Kapalıyken öneri yine pencerenin Buradayken panelinde listelenir."
 L["Wait for Wayfarer"] = "Wayfarer'ı bekle"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Her otomatik görev kabulü, teslimi ve ödül seçiminden önce 200 ms bekler, böylece Wayfarer pencereyi fark edip okuyabilir."
+L["The language Polestar shows and the sounds it plays."] = "Polestar'ın gösterdiği dil ve çaldığı sesler."
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -2177,6 +2181,7 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "Rehber hearth yapmanı söylediğinde, görev eşyası ve hedef düğmelerinin yanında, eylem düğmesi setinde Hearthstone'un; rotanın sonraki etabı bir sınıf ışınlanması ya da Hearthstone olduğunda da o büyü (okun altındaki yolculuk düğmesi de onu kullanır). Tuş atanabilir. Yolculuk düğmesinin kendi ayarı vardır: bunu kapatmak onu açık bırakır."
 L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Rotanın sonraki etabı Hearthstone'un, bir ışınlanma ya da bir eşya olduğunda, okun yazısının altındaki bir düğme onu kullanır (“Hearth”, “Işınlanma: Orgrimmar”); bekleme süresindeyken kalan süreyle grileşir. Tuş atanabilir. Etabı atlamak için oka ya da düğmeye sağ tıkla. Düğme setindeki Hearthstone'un kendi ayarı vardır: bunu kapatmak onu açık bırakır."
 L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Günlüğündeki, rotanın ihtiyaç duymadığı görevleri listeler: hiç teslim etmediklerini ve artık XP vermeyen gri görevleri. Her birinin önce onay soran bir İptal Et düğmesi vardır. Böyle görevler varken rehber penceresinin menüsünde de bulunur."
+L["One-Hand"] = "Tek el"
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -6121,6 +6126,21 @@ L["Near %s: the finder is open, Find a group is one click away."] = "%s yakını
 L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = "Hata ayıklama açık: grup bulucunun trafiği ve gizli sohbet bildirimleri sohbette görünür."
 L["Debug off."] = "Hata ayıklama kapalı."
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder: panel. Ayrıca: search, stop, announce, on, off, test, reset, debug."
+
+-- UI/Sounds.lua
+L["Polestar sounds"] = "Polestar sesleri"
+L["Sounds"] = "Sesler"
+L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] = "Polestar'ın çaldığı tüm sesler. Kapalıyken aşağıdaki kendi anahtarı ne derse desin hiçbiri çalmaz. Uçuş oyun salonundaki oyunların kendi ses anahtarı vardır."
+L["Rare alert sound"] = "Nadir uyarı sesi"
+L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Bir uyarı kartı gelirken ve bir sınıf görev zincirinin kartı ilk kez göründüğünde kısa bir çan sesi. Oyunun ses efektleri kapalıyken kapalıdır."
+L["Guide end chime"] = "Rehber sonu çan sesi"
+L["A chime as you reach the end of a guide. Off while the game's sound effects are off."] = "Bir rehberin sonuna geldiğinde bir çan sesi. Oyunun ses efektleri kapalıyken kapalıdır."
+L["The raid warning sound with each timed quest alert: 5 minutes left, 1 minute left, and a failed quest. The chat line stays."] = "Her süreli görev uyarısında raid uyarı sesi: 5 dakika kaldı, 1 dakika kaldı ve başarısız görev. Sohbet satırı kalır."
+L["Breath warning"] = "Nefes uyarısı"
+L["The raid warning sound as your breath runs out, with Warn when out of breath on. The red edge and the taskbar flash stay."] = "Nefesin tükenirken raid uyarı sesi (Nefesin bitince uyar açıkken). Kırmızı kenar ve görev çubuğu yanıp sönmesi kalır."
+L["The quest log's open and close sounds as Free mode turns on and off."] = "Serbest mod açılıp kapanırken görev günlüğünün açılma ve kapanma sesleri."
+L["Game menu click"] = "Oyun menüsü tıklaması"
+L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Oyun menüsündeki Polestar düğmesinin tıklama sesi, menünün kendi düğmeleri gibi."
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."

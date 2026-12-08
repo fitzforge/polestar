@@ -390,7 +390,7 @@ return {
 	-- Step 85: Kernda
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood · {area:1769} Timbermaw Hold
 	-- was: ["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "Yalnızca sana bir {quest:8471} düştüyse ve Timbermaw ile Neutral isen ({area:1769} itibar rehberi seni oraya getirir): {npc:11558}, {area:1769}'un {zone:1448} girişinde bekler."
-	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "",
+	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "Yalnızca sana bir {quest:8471} düştüyse ve Timbermaw ile Neutral isen: {npc:11558}, {area:1769}'un {zone:1448} girişinde bekler.",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} burada dolaşır: haritadaki çemberin içine bak",
 

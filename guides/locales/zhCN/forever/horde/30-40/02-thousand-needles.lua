@@ -83,7 +83,7 @@ return {
 
 	-- Step 16: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "路线之前经过这里时你错过了这个任务：现在先做它。它很快就能完成，并且会开启后续任务。\n{npc:2986}在{area:484}东北方向不远的平顶山上等候，要走过吊桥才能到达。\n接取他的{quest:1149}后，你会被传送到遥远西边的一处高崖上：沿着石路走到木板的尽头，从那里跳下去，就能安全落地。从其他任何地方跳下都会摔死。",
 	["the end of the planks"] = "木板尽头",
 
 	-- Step 17: Dorn Plainstalker

@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Leatherworking
 	-- {skill:165} Leatherworking
 	["Learn {skill:165}"] = "Aprende {skill:165}",
-	["No character level needed."] = "",
+	["No character level needed."] = "No requiere nivel de personaje.",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
@@ -129,7 +129,7 @@ return {
 	["For 95-105: taught now, saving a trip."] = "",
 
 	-- Step 26: Learn Embossed Leather Gloves
-	["Taught at 40, earlier in the guide."] = "",
+	["Taught at 40, earlier in the guide."] = "Se aprende a 40, antes en la guía.",
 
 	-- Step 27: Craft 10 Embossed Leather Gloves until 70
 	-- {spell:3756} Embossed Leather Gloves
@@ -353,7 +353,7 @@ return {
 	-- Step 74: Buy 85 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 85 {item:14341}"] = "",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "Para las fabricaciones hasta 300.",
 
 	-- Step 75: Skin beasts of level 41-50 until Skinning 275
 	-- {skill:393} Skinning

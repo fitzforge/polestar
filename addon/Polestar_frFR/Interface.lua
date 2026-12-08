@@ -2252,6 +2252,7 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 -- L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = ""
 -- L["Set aside gold for riding"] = ""
 -- L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = ""
+-- L["One-Hand"] = ""
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
 -- Lookup/Sources.lua
@@ -2522,6 +2523,9 @@ L["Optional: buy at the auction house (/polestar ah)"] = "Facultatif : acheter �
 -- L["Starts the quest %s"] = ""
 L["From players' recordings: most start around %s and finish around %s."] = "D'après les enregistrements des joueurs : la plupart commencent vers le niveau %s et finissent vers le niveau %s."
 L["Expected from our route model: start around %s, finish around %s."] = "Prévu par notre modèle d'itinéraire : début vers le niveau %s, fin vers le niveau %s."
+-- L["Gathering"] = ""
+-- L["Crafting"] = ""
+-- L["Paired guides"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Lieu"
@@ -6679,6 +6683,7 @@ L["Game menu click"] = "Clic du menu du jeu"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Le clic du bouton de Polestar dans le menu du jeu, comme cliquent les boutons du menu lui-même."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Un court carillon quand une carte d'avertissement arrive, et la première fois que la carte d'une suite de quêtes de classe s'affiche. Inactif quand les effets sonores du jeu sont coupés."
 L["Rare alert sound"] = "Son de l'alerte de rare"
+
 -- UI/Marks.lua
 -- L["Marked items"] = ""
 -- L["Clear all"] = ""

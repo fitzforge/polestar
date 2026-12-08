@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Engineering
 	-- {skill:202} Engineering
 	["Learn {skill:202}"] = "{skill:202} 배우기",
-	["No character level needed."] = "",
+	["No character level needed."] = "캐릭터 레벨 제한이 없습니다.",
 
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer

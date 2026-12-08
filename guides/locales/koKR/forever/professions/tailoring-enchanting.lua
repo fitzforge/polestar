@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
 	["Learn {skill:197}"] = "{skill:197} 배우기",
-	["No character level needed."] = "",
+	["No character level needed."] = "캐릭터 레벨 제한이 없습니다.",
 
 	-- Step 2: Learn Enchanting
 	-- {skill:333} Enchanting

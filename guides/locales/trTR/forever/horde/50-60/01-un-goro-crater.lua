@@ -89,7 +89,7 @@ return {
 	["Lar'korwi Mates"] = "Lar'korwi Mates",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "Lar'korwi Mate'ler dolaşmaz: {npc:9619}'nın batısındaki bir ravasaur yumurta yuvasının çevresindeki ravasaur'ları temizle, sonra yumurtaların üstüne yürü; bir Lar'korwi Mate çıkıp saldırır. İki Mate, iki bez.",
 
 	-- Step 17: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "Sal güneydoğudaki gölün kıyısında duruyor; küçük çanta da yanındaki suyun içinde.",

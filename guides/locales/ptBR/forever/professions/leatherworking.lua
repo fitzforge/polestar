@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Leatherworking
 	-- {skill:165} Leatherworking
 	["Learn {skill:165}"] = "Aprender {skill:165}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Não requer nível de personagem.",
 
 	-- Step 2: Buy 10 Salt
 	["Buy 10 Salt"] = "",
@@ -102,7 +102,7 @@ return {
 	["For 95-105: taught now, saving a trip."] = "",
 
 	-- Step 20: Learn Embossed Leather Gloves
-	["Taught at 40, earlier in the guide."] = "",
+	["Taught at 40, earlier in the guide."] = "Ensinada no 40, antes neste guia.",
 
 	-- Step 21: Craft 10 Embossed Leather Gloves until 70
 	-- {spell:3756} Embossed Leather Gloves
@@ -294,7 +294,7 @@ return {
 	-- Step 60: Buy 85 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 85 {item:14341}"] = "",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "Para as produções até 300.",
 
 	-- Step 61: Get 504 Thick Leather
 	-- {item:4304} Thick Leather

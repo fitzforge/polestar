@@ -2240,6 +2240,7 @@ L["Class trainer panel"] = "Panel del instructor de clase"
 L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "Junto a la ventana de tu instructor de clase, muestra qué comprar ahora y qué saltar a este nivel, el total de esta visita, el coste de las próximas visitas y un aviso si no tendrás oro suficiente para la próxima visita."
 L["Set aside gold for riding"] = "Reservar oro para equitación"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "En el panel del instructor de clase, compara tu oro con el entrenamiento de equitación (100 o a nivel 40, 1000 o a nivel 60). La primera montura es gratis tras el entrenamiento."
+L["One-Hand"] = "Una mano"
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
 -- Lookup/Sources.lua
@@ -2510,6 +2511,9 @@ L["%s, outside the instance"] = "%s, fuera de la instancia"
 L["Starts the quest %s"] = "Inicia la misión %s"
 L["From players' recordings: most start around %s and finish around %s."] = "Según las grabaciones de los jugadores: la mayoría empieza en torno al nivel %s y termina en torno al %s."
 L["Expected from our route model: start around %s, finish around %s."] = "Previsto por nuestro modelo de ruta: empiezas en torno al nivel %s y terminas en torno al %s."
+L["Gathering"] = "Recolección"
+L["Crafting"] = "Fabricación"
+L["Paired guides"] = "Guías emparejadas"
 
 -- UI/GuideFrame.lua
 L["Location"] = "Ubicación"
@@ -3829,6 +3833,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Esperar a Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Espera 200 ms antes de cada aceptación automática de misión, entrega y elección de recompensa, para que Wayfarer tenga tiempo de ver la ventana y leerla."
 L["Turkish"] = "Turco"
+L["The language Polestar shows and the sounds it plays."] = "El idioma que muestra Polestar y los sonidos que reproduce."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Aviso de la banda"
@@ -5755,7 +5760,6 @@ L["The rare alert, the transport banner, the heads-up card and the class quest c
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = ""
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
 L["Card chime"] = "Sonido de tarjeta"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Un breve sonido cuando aparece una tarjeta de aviso sobre la ventana de la guía (una mazmorra disponible, compras en la casa de subastas, una versión nueva de Polestar), y la primera vez que la tarjeta de una cadena de misiones de clase aparece en la ventana de la guía. Las tarjetas de hechizos al subir de nivel y de rangos antiguos no suenan. Desactivado mientras los efectos de sonido del juego estén desactivados."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Rastreador de mazmorras"
@@ -6678,6 +6682,7 @@ L["Game menu click"] = "Clic en el menú del juego"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "El clic del botón de Polestar en el menú del juego, como suenan los propios botones del menú."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Un timbre breve cuando llega una tarjeta de aviso, y la primera vez que se muestra la tarjeta de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
 L["Rare alert sound"] = "Sonido de la alerta de raros"
+
 -- UI/Marks.lua
 L["Marked items"] = "Objetos marcados"
 L["Clear all"] = "Borrar todo"
@@ -7550,3 +7555,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The language Polestar shows."] = "El idioma que muestra Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Un timbre breve la primera vez que se muestra la tarjeta o el aviso de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
 -- L["Then any of: %s"] = "Luego cualquiera de: %s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Un breve sonido cuando aparece una tarjeta de aviso sobre la ventana de la guía (una mazmorra disponible, compras en la casa de subastas, una versión nueva de Polestar), y la primera vez que la tarjeta de una cadena de misiones de clase aparece en la ventana de la guía. Las tarjetas de hechizos al subir de nivel y de rangos antiguos no suenan. Desactivado mientras los efectos de sonido del juego estén desactivados."

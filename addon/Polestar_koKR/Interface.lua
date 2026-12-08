@@ -2240,6 +2240,7 @@ L["Class trainer panel"] = "직업 상급자 패널"
 L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "직업 상급자 창 옆에 이 레벨에서 지금 배울 것과 건너뛸 것, 이번 방문 총액, 다음 방문 비용을 보여주고, 다음 방문에 골드가 부족하면 경고합니다."
 L["Set aside gold for riding"] = "탈것 훈련용 골드 모으기"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "직업 상급자 패널에서 내 골드를 탈것 훈련 비용(40레벨 100골드, 60레벨 1,000골드)과 비교합니다. 첫 탈것은 훈련 후 무료입니다."
+L["One-Hand"] = "한손"
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
 -- Lookup/Sources.lua
@@ -2510,6 +2511,9 @@ L["%s, outside the instance"] = "%s, 인스턴스 밖"
 L["Starts the quest %s"] = "퀘스트 시작: %s"
 L["From players' recordings: most start around %s and finish around %s."] = "플레이어 기록: 대부분 레벨 %s 즈음 시작해 레벨 %s 즈음 마칩니다."
 L["Expected from our route model: start around %s, finish around %s."] = "경로 모델 예상: 레벨 %s 즈음 시작, 레벨 %s 즈음 완료."
+L["Gathering"] = "채집"
+L["Crafting"] = "제작"
+L["Paired guides"] = "연계 가이드"
 
 -- UI/GuideFrame.lua
 L["Location"] = "위치"
@@ -3829,6 +3833,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Wayfarer 기다리기"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "자동 퀘스트 수락, 제출, 보상 선택 전마다 200ms를 기다려 Wayfarer가 창을 감지하고 읽을 시간을 줍니다."
 L["Turkish"] = "터키어"
+L["The language Polestar shows and the sounds it plays."] = "Polestar가 표시하는 언어와 재생하는 소리입니다."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "공격대 경보"
@@ -5755,7 +5760,6 @@ L["The rare alert, the transport banner, the heads-up card and the class quest c
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = ""
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = ""
 L["Card chime"] = "카드 알림음"
-L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "가이드 창 위에 알림 카드가 뜰 때(던전 개방, 경매장 구매, 새 Polestar 버전), 그리고 직업 퀘스트 연계 카드가 가이드 창에 처음 표시될 때 짧은 알림음을 냅니다. 레벨 업 주문 카드와 낮은 등급 카드는 소리를 내지 않습니다. 게임 효과음이 꺼져 있으면 울리지 않습니다."
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "던전 추적기"
@@ -6678,6 +6682,7 @@ L["Game menu click"] = "게임 메뉴 클릭"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "게임 메뉴에 있는 Polestar 버튼의 클릭 소리로, 메뉴의 다른 버튼과 같은 소리입니다."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "사전 알림 카드가 나타날 때와 직업 연계 퀘스트 카드가 처음 표시될 때 울리는 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
 L["Rare alert sound"] = "희귀 알림 소리"
+
 -- UI/Marks.lua
 L["Marked items"] = "표시한 아이템"
 L["Clear all"] = "모두 지우기"
@@ -7555,3 +7560,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "직업 연계 퀘스트 카드나 사전 알림이 처음 표시될 때 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
 -- L["Then any of: %s"] = "그다음 다음 중 하나: %s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "가이드 창 위에 알림 카드가 뜰 때(던전 개방, 경매장 구매, 새 Polestar 버전), 그리고 직업 퀘스트 연계 카드가 가이드 창에 처음 표시될 때 짧은 알림음을 냅니다. 레벨 업 주문 카드와 낮은 등급 카드는 소리를 내지 않습니다. 게임 효과음이 꺼져 있으면 울리지 않습니다."

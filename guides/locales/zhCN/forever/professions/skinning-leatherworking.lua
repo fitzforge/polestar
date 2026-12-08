@@ -74,7 +74,7 @@ return {
 	-- {item:2318} Light Leather
 	["Skin beasts for 25 {item:2318}"] = "剥皮获取{item:2318} ×25",
 	-- {spell:3756} Embossed Leather Gloves
-	["For 20 {spell:3756}; your 35 count too."] = "",
+	["For 20 {spell:3756}; your 35 count too."] = "用于制作{spell:3756} ×20；之前做好的 35 张也算在内。",
 
 	-- Step 15: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves

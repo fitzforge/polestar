@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Alchemy
 	-- {skill:171} Alchemy
 	["Learn {skill:171}"] = "Изучите: {skill:171}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Уровень персонажа не важен.",
 
 	-- Step 2: Buy 54 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
@@ -198,7 +198,7 @@ return {
 	-- Step 45: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 73 Leaded Vials"] = "",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "Для изготовления до 300.",
 
 	-- Step 46: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
