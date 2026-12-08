@@ -1220,7 +1220,9 @@ function Dungeons.PickupPlan(key, offer)
 	end
 	for _, t in ipairs(plan.take) do addWings(t.quest) end
 	for _, pq in ipairs(plan.carried) do addWings(pq) end
-	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance end
+	if wings and key == Dungeons.ParentKey(key) then
+		plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance
+	end
 	-- A quest in the log whose items come from objects at its giver, missing
 	-- from the bags, still takes the guide to that giver (#4042: Blueleaf
 	-- Tubers carried, and the crate, manual and stick left in Ratchet). Not
@@ -2778,7 +2780,7 @@ end
 
 local function finishOf(plan)
 	local e = plan.dungeon.entrance
-	return located(e) and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	return located(e) and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, z = e.z } or nil
 end
 
 -- plan -> steps (the givers and prerequisites in route order): the
@@ -3118,8 +3120,11 @@ function Dungeons.PickupGuide(key)
 		-- A way in through the other faction's land says so on the step.
 		local enemy = Dungeons.EnemyEntrance and Dungeons.EnemyEntrance(key)
 		if enemy then table.insert(notes, 1, enemy) end
+		local access = e.access or d.access
+		if access then notes[#notes + 1] = L[access] end
 		-- `run`: out of the dungeon before the run is over, the way leads back in (Dungeons.Run.BackIn, #4869).
-		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, entrance = true, run = key }
+		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil,
+			z = e.z, entrance = true, run = Dungeons.ParentKey(key) }
 	end
 	if #notes > 0 then last.note = table.concat(notes, " ") end
 	-- The hand-in half (Dungeons/Handin.lua) is built after the run, from the
@@ -3151,7 +3156,7 @@ function Dungeons.PickupGuide(key)
 	end
 	if visit then
 		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
-			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
+			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, z = e.z, entrance = true, visit = Dungeons.ParentKey(key),
 				note = type(visit.how) == "string" and visit.how ~= "" and visit.how or nil },
 		} })
 	end

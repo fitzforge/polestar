@@ -74,7 +74,9 @@ local function locate()
 	local D = ns.Dungeons
 	local key = D and D.ForMap and D.ForMap(C.GetInstanceMapID())
 	if not key then return "unknown" end
-	return "in", key
+	local Run = D.Run
+	local view = Run and Run.ViewKey and Run.Key() == key and Run.ViewKey()
+	return "in", view or key, key
 end
 
 -- The instance's quests: a set, and their IDs in the page's order.
@@ -124,7 +126,7 @@ function InstanceTrack.Update()
 	retry = false
 	local s = QoL.State()
 	local saved = InstanceTrack.Saved()
-	local where, key = locate()
+	local where, key, parent = locate()
 	if where == "unknown" and QoL.On("instanceTrack") then
 		retry = true
 		return
@@ -138,15 +140,19 @@ function InstanceTrack.Update()
 		return
 	end
 	if applied == key and trackedKey == key then return end
+	if ns.Compat.InCombat() then
+		retry = true
+		return
+	end
 	-- An instance without quests in the data (or a page that won't decode): left alone.
 	local set, list = questSet(key)
-	if #list == 0 then return end
+	if #list == 0 and key == parent then return end
 	if not saved then
-		saved = { key = key, watched = watches() }
+		saved = { key = parent, watched = watches() }
 		s.instanceTrack = saved
 	end
 	if applied ~= key then
-		saved.key = key
+		saved.key = parent
 		applied = key
 		filter(set, list)
 	end
@@ -157,6 +163,7 @@ local updateSoon = QoL.Coalesce(InstanceTrack.Update)
 
 QoL.WhileOn("instanceTrack", "PLAYER_ENTERING_WORLD", updateSoon)
 QoL.WhileOn("instanceTrack", "ZONE_CHANGED_NEW_AREA", updateSoon)
+ns.On("DUNGEON_RUN_CHANGED", function() if QoL.On("instanceTrack") then updateSoon() end end)
 -- A retry: the pack refused in combat, or the log not loaded at login.
 local function again() if retry then updateSoon() end end
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", again)

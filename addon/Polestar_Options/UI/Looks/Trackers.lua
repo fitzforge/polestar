@@ -604,6 +604,9 @@ panelPage(DUNGEON, "dungeon", L["dungeon tracker"], {
 		{ kind = "toggle", key = "trackers.dungeon.compact", label = L["Only what's left"], new = "0.4.4", disabled = dungeonOff,
 			help = L["Only the objectives still open."],
 			search = "compact, small, short, objectives, dungeon tracker" },
+		{ kind = "toggle", key = "trackers.dungeon.nativeObjectives", label = L["Show in All Objectives"], disabled = dungeonOff,
+			help = L["Show a boss checklist above the game's own quest list in All Objectives. Click a boss to see its known drops."],
+			search = "blizzard, dungeon, objective tracker, boss, loot, checklist" },
 	},
 }, { minW = 220, maxW = 460, style = true, titleLabel = L["Heading size"], titleHelp = L["The size of the dungeon's name and the headings against Polestar's text size."] })
 

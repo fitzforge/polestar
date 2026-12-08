@@ -5,6 +5,10 @@
 --
 --   Dungeons.Run.Key() -> key | nil   -- the dungeon or raid the player is inside (a party or raid
 --       instance with a page, Dungeons.ForMap), nil outside
+--   Dungeons.Run.ViewKey() -> key | nil   -- the active wing, or the instance if it has no wing profiles
+--   Dungeons.Run.DetectedWing() -> wing key | nil   -- a confirmed wing in the current run
+--   Dungeons.Run.ViewOverride() -> key | nil ; Dungeons.Run.OverrideView(key|nil)   -- a manual view for this run
+--   Dungeons.Run.IsDefeated(order) -> boolean   -- the boss's saved kill in the current run
 --   Dungeons.Run.Model([now]) -> tracker | nil   -- nil outside, and inside while the log holds no
 --       quest for the instance and no loot reminder waits (nothing for a quest here):
 --       tracker = { key, name,
@@ -41,12 +45,9 @@
 -- "blocked from an action" warning. A reminder goes when the bags hold
 -- what the quest needs (BAG_UPDATE, QUEST_LOG_UPDATE), after LOOT_SECONDS, or
 -- when the next boss is pulled (ENCOUNTER_START). Kept per character:
--- CharState().dungeonRun = { key, entered, dead = { [order] = true }, left, gone }, so a
--- reload or a corpse run keeps its checks; a new run (Maps' instance run,
--- entered at another time; without Maps' record, one entered more than RESUME
--- after the last was left) starts over. left: when the player stepped out
--- (server time), nil inside; gone: another guide was opened since (BackIn).
--- Fires DUNGEON_RUN_CHANGED(key).
+-- CharState().dungeonRun = { key, name, entered, dead = { [order] = true }, left, gone, wing, view }.
+-- A reload or a corpse run keeps its checks; an instance entered at another time
+-- starts over. Fires DUNGEON_RUN_CHANGED(key).
 
 local ADDON, ns = ...
 local L = ns.L
@@ -64,6 +65,8 @@ Run.RESUME = 3600 -- seconds: an instance left this long has reset on its own (M
 local TRACKED = { party = true, raid = true }
 local key -- the instance the player is in
 local loot = {} -- the reminders, newest first
+local visitDead -- kills seen since this visit began, before the copy was necessarily known
+local visitWing, arrival
 
 local function C() return ns.Compat end
 local function now() return GetTime and GetTime() or 0 end
@@ -89,6 +92,42 @@ local function changed()
 end
 
 function Run.Key() return key end
+function Run.DetectedWing() return key and state().wing end
+function Run.ViewOverride() return key and state().view end
+
+function Run.HasWings()
+	for _, wing in ipairs(Dungeons.Wings(Run.Key()) or {}) do
+		if not wing.entranceOnly then return true end
+	end
+	return false
+end
+
+local function knownWing(parent, candidate)
+	for _, wing in ipairs(Dungeons.Wings(parent) or {}) do
+		if not wing.entranceOnly and wing.key == candidate then return wing end
+	end
+end
+
+function Run.ViewKey()
+	local parent = Run.Key()
+	if not parent or not Run.HasWings() then return parent end
+	local override = Run.ViewOverride()
+	if override then return override end
+	local detected = Run.DetectedWing()
+	local selected = knownWing(parent, Dungeons.SelectedWing(parent))
+	if selected and (not detected or (selected.base and detected == parent .. "/" .. selected.base)) then return selected.key end
+	return detected
+end
+
+function Run.OverrideView(view)
+	if not key or (view and view ~= key and not knownWing(key, view)) then return end
+	local s = state()
+	if view == s.view then return end
+	s.view = view
+	changed()
+end
+
+function Run.IsDefeated(order) return key ~= nil and state().dead[order] == true end
 
 local function itemCount(id)
 	return tonumber(C().GetItemCount(id)) or 0
@@ -130,9 +169,32 @@ local function prune(t)
 	return gone
 end
 
+local function inferWing(boss)
+	local canReachUpper = key == "blackrock-spire" and visitWing == "blackrock-spire/lower"
+	if not boss or (visitWing and not canReachUpper) then return false end
+	local match
+	for _, wing in ipairs(Dungeons.Wings(key) or {}) do
+		if wing.activity and not (wing.entranceOnly or wing.manualOnly) then
+			for _, candidate in ipairs(Dungeons.Bosses(wing.key)) do
+				if candidate == boss then
+					if match then return false end
+					match = wing.key
+					break
+				end
+			end
+		end
+	end
+	if not match or match == visitWing then return false end
+	visitWing = match
+	state().wing = match
+	return true
+end
+
 function Run.Killed(boss, t)
-	if not (key and boss) then return end
+	if not (key and boss) or visitDead[boss.order] then return end
+	inferWing(boss)
 	t = t or now()
+	visitDead[boss.order] = true
 	state().dead[boss.order] = true
 	for _, tie in ipairs(boss.quests or {}) do
 		local id, item = tie.id, tie.item
@@ -144,7 +206,7 @@ function Run.Killed(boss, t)
 			want = not (held(id) or C().IsQuestCompleted(id)) and itemCount(item) < 1
 		end
 		if want then
-			local e = { item = item, itemName = C().GetItemName(item) or tie.itemName, boss = boss.name, quest = id,
+			local e = { item = item, itemName = C().GetItemName(item) or tie.itemName, boss = boss.name, order = boss.order, quest = id,
 				questTitle = titleOf(id, q), how = tie.how, need = tie.how == "item" and needOf(q, item) or 1,
 				untilAt = t + Run.LOOT_SECONDS }
 			table.insert(loot, 1, e)
@@ -185,9 +247,9 @@ end
 
 -- The quests in the log for this instance: its page's, then any other whose
 -- objectives a boss here serves.
-local function heldQuests(bosses)
+local function heldQuests(view, bosses)
 	local out, seen = {}, {}
-	for _, q in ipairs(Dungeons.Quests(key)) do
+	for _, q in ipairs(Dungeons.Quests(view)) do
 		if not seen[q.id] and held(q.id) then
 			seen[q.id] = true
 			out[#out + 1] = { id = q.id, q = q }
@@ -209,14 +271,14 @@ local function heldQuests(bosses)
 	return out
 end
 
-local function pendingFor(quest, item)
-	for _, e in ipairs(loot) do
+local function pendingFor(reminders, quest, item)
+	for _, e in ipairs(reminders) do
 		if e.quest == quest and e.item == item then return true end
 	end
 	return false
 end
 
-local function objectives(h, bosses)
+local function objectives(h, bosses, reminders)
 	local fs = facts(h.q)
 	local lines = C().GetQuestObjectives(h.id) or {}
 	local out = {}
@@ -231,7 +293,7 @@ local function objectives(h, bosses)
 		if label == "" then label = f and f.name or "" end
 		local b = bossFor(f, bosses)
 		out[#out + 1] = { text = label, cur = o.numFulfilled, max = o.numRequired, done = o.finished,
-			boss = b and b.name or nil, pending = (f and f.k == "item" and pendingFor(h.id, f.id)) or false }
+			boss = b and b.name or nil, pending = (f and f.k == "item" and pendingFor(reminders, h.id, f.id)) or false }
 	end
 	return out
 end
@@ -251,16 +313,28 @@ function Run.Model(t)
 end
 
 function build(t)
-	local d = Dungeons.Get(key)
+	local view = Run.ViewKey() or key
+	local d = Dungeons.Get(view)
 	if not d then return nil end
 	prune(t)
-	local bosses = Dungeons.Bosses(key)
-	local hs = heldQuests(bosses)
-	if #hs == 0 and #loot == 0 then return nil end
-	local m = { key = key, name = d.name, loot = loot, quests = {}, use = {} }
+	local bosses = Dungeons.Bosses(view)
+	local reminders = loot
+	if view ~= key and #loot > 0 then
+		local orders = {}
+		for _, boss in ipairs(bosses) do
+			if boss.order then orders[boss.order] = true end
+		end
+		reminders = {}
+		for _, e in ipairs(loot) do
+			if orders[e.order] then reminders[#reminders + 1] = e end
+		end
+	end
+	local hs = heldQuests(view, bosses)
+	if #hs == 0 and #reminders == 0 then return nil end
+	local m = { key = key, name = d.name, loot = reminders, quests = {}, use = {} }
 	for _, h in ipairs(hs) do
 		local done = C().IsQuestReadyForTurnIn(h.id) and true or false
-		m.quests[#m.quests + 1] = { id = h.id, title = titleOf(h.id, h.q), done = done, objectives = objectives(h, bosses) }
+		m.quests[#m.quests + 1] = { id = h.id, title = titleOf(h.id, h.q), done = done, objectives = objectives(h, bosses, reminders) }
 		if not done then
 			for _, f in ipairs(facts(h.q)) do
 				if f.useItem and itemCount(f.useItem) > 0 then m.use[#m.use + 1] = { item = f.useItem, quest = h.id } end
@@ -287,7 +361,7 @@ local function onDied(_, guid)
 	local kind, _, _, _, _, id = strsplit("-", guid)
 	if kind ~= "Creature" then return end
 	local b = bossBy("npc", tonumber(id))
-	if b and not b.encounter and not state().dead[b.order] then Run.Killed(b) end
+	if b and not b.encounter then Run.Killed(b) end
 end
 
 local listening = false
@@ -301,7 +375,64 @@ local function where()
 	local inside, kind = C().IsInInstance()
 	if not (inside and TRACKED[kind]) then return nil end
 	if not Dungeons.IsEnabled() or not Dungeons.Load() then return nil end
-	return Dungeons.ForMap(C().GetInstanceMapID())
+	local mapID = C().GetInstanceMapID()
+	return Dungeons.ForMap(mapID), mapID
+end
+
+local function capturePortal()
+	arrival = nil
+	if key or not Dungeons.IsEnabled() or C().IsInInstance() then return end
+	local map, x, y = C().GetPlayerMapPosition()
+	if not map then return end
+	local _, _, z = C().GetPlayerUnitPosition()
+	arrival = { map = map, x = x, y = y, z = z }
+end
+
+local function entranceDistance(point, pos)
+	if not (point and pos and pos.map == point.map) then return end
+	if pos.z and point.z and math.abs(pos.z - point.z) > 12 then return end
+	local c, x, y = C().MapToWorld(pos.map, pos.x, pos.y)
+	local target, tx, ty = C().MapToWorld(point.map, point.x, point.y, point.f)
+	if not c or c ~= target then return end
+	local distance = ((x - tx) ^ 2 + (y - ty) ^ 2) ^ 0.5
+	if distance <= 30 then return distance end
+end
+
+local function closestEntrance(point, pos)
+	if not (point and pos) then return end
+	local best = entranceDistance(point, pos)
+	for _, door in ipairs(point.doors or {}) do
+		local distance = entranceDistance(door, pos)
+		if distance and (not best or distance < best) then best = distance end
+	end
+	return best
+end
+
+local function learnLocation(pos)
+	local wings = key and Dungeons.Wings(key)
+	local canReachUpper = key == "blackrock-spire" and visitWing == "blackrock-spire/lower"
+	if not wings or (visitWing and not canReachUpper and key ~= "scarlet-monastery") then return false end
+	local zone, subzone = C().GetZoneText()
+	local match, portal, nearest, second
+	for _, wing in ipairs(wings) do
+		if not (wing.entranceOnly or wing.manualOnly) then
+			if wing.subZones and (wing.subZones[subzone] or wing.subZones[zone]) then
+				match = wing.key
+				break
+			end
+			local distance = pos and not visitWing and wing.entrance and closestEntrance(Dungeons.EntranceFor(wing.key), pos)
+			if distance and (not nearest or distance < nearest) then
+				portal, nearest, second = wing.key, distance, nearest
+			elseif distance and (not second or distance < second) then
+				second = distance
+			end
+		end
+	end
+	match = match or (portal and (not second or second - nearest >= 6) and portal)
+	if not match or match == visitWing then return false end
+	visitWing = match
+	state().wing = visitWing
+	return true
 end
 
 local function serverNow() return C().Now() end
@@ -314,6 +445,7 @@ local function backInChanged()
 end
 
 function Dungeons.Entered(k)
+	k = Dungeons.ParentKey(k)
 	local cs = ns.CharState()
 	if type(cs.dungeonsEntered) == "table" and cs.dungeonsEntered[k] then return true end
 	local d = Dungeons.Get(k)
@@ -323,17 +455,32 @@ function Dungeons.Entered(k)
 	return false
 end
 
-local function check()
+local function check(event, _, reloading)
 	local was = key
-	key = where()
+	local mapID
+	key, mapID = where()
 	if key then
+		local pos = arrival
+		arrival = nil
 		local s = state()
 		local St = ns.Maps and ns.Maps.GetInstanceStatus and ns.Maps.GetInstanceStatus()
-		local entered = St and St.run and St.run.entered or nil
-		if s.key ~= key or (entered and s.entered ~= entered) or (not entered and s.left and serverNow() - s.left > Run.RESUME) then
-			s.key, s.entered, s.dead, s.gone = key, entered, {}, nil
+		local run = St and St.run
+		local entered = run and C().Readable(run.id) == mapID and run.entered or nil
+		if key ~= was then visitDead, visitWing = {}, nil end
+		if s.key ~= key or (entered and s.entered and s.entered ~= entered) or (not entered and s.left and serverNow() - s.left > Run.RESUME) then
+			s.key, s.entered, s.dead, s.gone, s.name, s.wing, s.view = key, nil, {}, nil, nil, nil, nil
 			loot = {}
 		end
+		if s.wing and not knownWing(key, s.wing) then s.wing = nil end
+		if s.view and s.view ~= key and not knownWing(key, s.view) then s.view = nil end
+		if reloading then visitWing = s.wing or visitWing end
+		learnLocation(pos)
+		if key ~= was or not s.name then
+			local client = ns.Maps and ns.Maps.Client
+			local name = client and C().Readable((client.GetInstance()))
+			if type(name) == "string" and name ~= "" then s.name = name end
+		end
+		s.entered = entered or s.entered
 		s.left = nil
 		local cs = ns.CharState()
 		if type(cs.dungeonsEntered) ~= "table" then cs.dungeonsEntered = {} end
@@ -344,8 +491,10 @@ local function check()
 		end
 		listen(needDeaths)
 	else
+		if event == "PLAYER_ENTERING_WORLD" then arrival = nil end
 		listen(false)
 		loot = {}
+		visitDead, visitWing = nil, nil
 		-- Stepped out of the run (or out at login): the way back in stands until Run.RESUME after
 		-- that, then the guide is told (once a session, besides each time the player steps out).
 		local s = ns.CharState().dungeonRun
@@ -414,16 +563,49 @@ end)
 
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", check)
 ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", check)
-ns.RegisterEvent("ENCOUNTER_START", function()
+ns.RegisterEvent("LOADING_SCREEN_ENABLED", capturePortal)
+local function moved()
+	if learnLocation() then changed() end
+end
+ns.RegisterEvent("ZONE_CHANGED", moved)
+ns.RegisterEvent("ZONE_CHANGED_INDOORS", moved)
+ns.On("DUNGEON_WING_SELECTED", function(parent)
+	if parent == key and not Run.ViewOverride() then changed() end
+end)
+ns.On("SETTING_CHANGED", function(path)
+	if path == "dungeons.enabled" then check() end
+end)
+ns.On("INSTANCE_DUNGEON_COPY_CHANGED", function(mapID, entered)
+	if not key or mapID ~= C().GetInstanceMapID() then return end
+	local s = state()
+	s.entered, s.dead, s.gone, s.wing, s.view = entered, visitDead, nil, visitWing, nil
+	changed()
+end)
+ns.On("INSTANCE_DUNGEON_RESET", function(name, mapID)
+	local s = ns.CharState().dungeonRun
+	if key or type(s) ~= "table" or not s.key then return end
+	local dungeon = not s.name and Dungeons.Get(s.key)
+	if name ~= (s.name or (dungeon and dungeon.name)) and (not mapID or Dungeons.ForMap(mapID) ~= s.key) then return end
+	s.entered, s.dead, s.left, s.wing, s.view = nil, {}, nil, nil, nil
+	backInChanged()
+	changed()
+end)
+ns.RegisterEvent("ENCOUNTER_START", function(_, encounterID)
 	if not key then return end
-	if #loot > 0 then
+	local boss = bossBy("encounter", C().Readable(encounterID))
+	local foundWing = inferWing(boss)
+	local s = state()
+	local respawned = boss and s.dead[boss.order] and not visitDead[boss.order]
+	if respawned then s.dead = visitDead end
+	if respawned or #loot > 0 or foundWing then
 		loot = {}
 		changed()
 	end
 end)
 ns.RegisterEvent("ENCOUNTER_END", function(_, encounterID, _, _, _, success)
+	success = C().Readable(success)
 	if not key or success ~= 1 and success ~= true then return end
-	local b = bossBy("encounter", encounterID)
+	local b = bossBy("encounter", C().Readable(encounterID))
 	if b then Run.Killed(b) end
 end)
 local function recount()

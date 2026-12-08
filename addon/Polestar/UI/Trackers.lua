@@ -50,7 +50,7 @@ local DEFAULTS = {
 	-- where you hold its quests (or a boss dropped what a quest needs or starts);
 	-- compact: only what is left (the open objectives); style: "theme",
 	-- "transparent" or "solid" (TR.ApplyLook).
-	dungeon = panel(300, { combat = "show", instance = "show", enabled = true, compact = false, style = "theme" }),
+	dungeon = panel(300, { combat = "show", instance = "show", enabled = true, compact = false, style = "theme", nativeObjectives = false }),
 	xp = { tickWidth = 2, tickColor = false, label = true, labelSize = 1, outline = true },
 	-- The guide window's journey (UI/JourneyPanel.lua): how many legs it lists, their numbers.
 	journey = { rows = 8, numbers = true },
