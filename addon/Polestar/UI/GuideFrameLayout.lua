@@ -858,24 +858,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		local kind, notice = bannerNotice()
 		if kind and ((state ~= "noguide" and state ~= "noguides") or kind == "closedTab" or kind == "update") then
 			banner:Show()
-			y = place("banner", banner, y, GF.LayoutBanner(width, true, kind, notice), width)
 		else
 			banner:Hide()
 			banner.Jump.psDefault = nil
 		end
-		-- The pill bar: the banner on a pill of its own over the goals', its tint and rule gone (ApplyStyle brings
-		-- the rule back after).
-		local pillBare = GF.PillBare()
-		if pillBare then
+		-- Super compact: the banner is plain text, its tint and rule gone (either bar; ApplyStyle brings the rule
+		-- back after).
+		if mini then
 			banner.Fill:Hide()
 			banner.Rule:Hide()
-			banner.psPillHid = true
-		elseif banner.psPillHid then
-			banner.psPillHid = nil
+			banner.psPlainHid = true
+		elseif banner.psPlainHid then
+			banner.psPlainHid = nil
 			banner.Fill:Show()
 		end
-		GF.Pill(banner, pillBare and banner:IsShown(), false)
-		if pillBare and banner:IsShown() then y = y + GF.PILL_GAP end
+		local function placeBanner(at)
+			if not banner:IsShown() then return at end
+			return place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
+		end
+		-- Super compact on a step: the goal leads, the rest is plain text by it: under it, or over it while the
+		-- window grows upward (ui.growUp), so the goal keeps the edge that stays put.
+		local by = mini and not gearRow and state == "steps"
+		local up = by and ns.Get("ui.growUp") and true or false
+		if not by then y = placeBanner(y) end
 		fit.n = 0
 		local content = 0
 		-- The step browser (UI/StepList.lua) in place of the card and what
@@ -899,6 +904,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = stack(list, y, UI.StepList.Layout(width, min(kept, limit) - outer - y))
 			end
 		elseif state == "steps" then
+			-- Over the goal: the banner, then While you're here, next to it.
+			if up then
+				y = placeBanner(y)
+				if GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
+			end
 			local cx = inset("card")
 			card:SetWidth(width - cx - room)
 			fit.fixed = layoutCard(width - cx - room)
@@ -914,7 +924,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			fit.from = y
 			y = stackJourney(y, width)
 			-- "While you're here": between the step's goals and "Then:".
-			if GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
+			if not up and GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
+			if by and not up then y = placeBanner(y) end
 			if after:IsShown() then y = place("after", after, y, layoutAfter(width), width) end
 			if along:IsShown() then y = place("along", along, y, layoutAlong(width), width) end
 			if upnext:IsShown() then

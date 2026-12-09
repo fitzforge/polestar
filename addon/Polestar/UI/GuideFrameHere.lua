@@ -33,15 +33,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
 		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
-		-- The pill bar: no panel; the heading is a dim line and each row a pill (GF.LayoutHere).
-		local pill = GF.PillOn and GF.PillOn()
-		if pill then raised, clear = false, true end
+		-- Super compact (either bar): no panel; the heading is a dim line and the rows plain text (GF.LayoutHere).
+		local plain = GF.Minimal and GF.Minimal()
+		if plain then raised, clear = false, true end
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
 			t:SetVertexColor(r, g, b, Theme.House("clearShade"))
 		elseif clear then
 			local r, g, b = Theme.Accent()
-			t:SetVertexColor(r, g, b, pill and 0 or GF.HERE_CLEAR)
+			t:SetVertexColor(r, g, b, plain and 0 or GF.HERE_CLEAR)
 		elseif raised then
 			local r, g, b = Theme.Color("panelAlt")
 			t:SetVertexColor(r, g, b, raised)
@@ -61,83 +61,41 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif edge then
 			for _, e in ipairs(edge.psBorder or {}) do e:Hide() end
 		end
-		here.Edge:SetShown(not raised and not pill)
+		here.Edge:SetShown(not raised and not plain)
 		for _, r in ipairs(here.Rows) do Theme.Font(r.Text, raised and "body" or "goal") end
-	end
-	-- Super compact shows the panel as one line, its heading and a count; its rows open beside it (here.Pop):
-	-- under the line, or over the window where the screen has no room under it. Resting the pointer on the line
-	-- opens them, leaving both for POP_GRACE seconds closes them; a click on the line keeps them open until the
-	-- next click.
-	GF.POP_GRACE, GF.POP_GAP = 0.3, 4
-	local function placePop()
-		local here = GF.here
-		local pop, head = here.Pop, here.Head
-		pop:ClearAllPoints()
-		local b = head:GetBottom()
-		if not b or b - pop:GetHeight() - GF.POP_GAP >= 0 then
-			pop:SetPoint("TOPLEFT", head, "BOTTOMLEFT", 0, -GF.POP_GAP)
-		else
-			pop:SetPoint("BOTTOMLEFT", F, "TOPLEFT", (head:GetLeft() or 0) - (F:GetLeft() or 0), GF.POP_GAP)
-		end
-	end
-	-- Opens (on) or closes the rows' list; `pin`: a click, which keeps it open.
-	function GF.HerePop(on, pin)
-		local here = GF.here
-		local pop = here.Pop
-		on = on and GF.Minimal() and here:IsShown() and here.psKey ~= nil
-		pop.psPinned = on and (pin or pop.psPinned) or nil
-		pop.psAway = 0
-		if not on then return pop:Hide() end
-		placePop()
-		pop:Show()
 	end
 	-- While you're here as Polestar paints it: the panel and its edge (a texture's alpha is its colour's, so a layout
 	-- that faded them and gives them back leaves them solid), the heading's words (here.psLabel, GF.FillHere) and
-	-- colour, dim on the pill bar, else the accent. For a layout that dressed it (Atlas in super compact).
+	-- colour, dim in super compact, else the accent. For a layout that dressed it (Atlas in super compact).
 	function GF.HereLook()
 		local here = GF.here
 		GF.PaintHerePanel(here.Panel)
 		W.Color(here.Edge, "accent", 0.9)
 		if here.psLabel then here.Label:SetText(here.psLabel) end
-		W.Color(here.Label, GF.PillOn() and "textMuted" or "accent")
+		W.Color(here.Label, GF.Minimal() and "textMuted" or "accent")
 	end
 	function GF.LayoutHere(width)
 		local here = GF.here
 		local hb = here.Body
 		local top = 3 + 6
-		local mini = GF.Minimal()
-		-- The pill bar (UI/GuideFramePill.lua): a dim heading by a ring where the glyphs stand, no panel, each row
-		-- on a pill of its own, PILL_GAP apart.
-		local pill = GF.PillOn()
-		if here.psPillOn ~= pill then
-			here.psPillOn = pill
+		-- Super compact (UI/GuideFramePill.lua's bar or the slim one): plain text by the goal, always shown, no
+		-- panel and no pill: a dim heading by a ring where the glyphs stand, then the rows.
+		local plain = GF.Minimal()
+		if here.psPlain ~= plain then
+			here.psPlain = plain
 			GF.PaintHerePanel(here.Panel)
-			W.Color(here.Label, pill and "textMuted" or "accent")
-			if pill and not here.psRing then
+			W.Color(here.Label, plain and "textMuted" or "accent")
+			if plain and not here.psRing then
 				here.psRing = W.Tex(hb, "ARTWORK", "ring", "textMuted")
 				here.psRing:SetSize(ICON - 3, ICON - 3)
 				here.psRing:SetPoint("CENTER", here.Label, "LEFT", -(TEXT_X - PAD - ICON / 2), 0)
 			end
-			if here.psRing then here.psRing:SetShown(pill) end
+			if here.psRing then here.psRing:SetShown(plain) end
 		end
 		here.Label:ClearAllPoints()
-		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", pill and TEXT_X or PAD, -top)
+		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", plain and TEXT_X or PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
-		here.Head:SetShown(mini)
-		here.Head:SetHeight(y)
-		-- Super compact: the rows on the list (here.Pop), from its top; the skin's panel under them off the pill bar.
-		local pop = here.Pop
-		local host = mini and pop or hb
-		local headY = y
-		if mini then y = pill and 0 or 4 end
-		local bare = (mini and pill) or nil
-		if pop.psBare ~= bare then
-			pop.psBare = bare
-			Theme.Repaint(pop)
-		end
-		if not mini then pop:Hide() end
 		for _, r in ipairs(here.Rows) do
-			if r:GetParent() ~= host then r:SetParent(host) end
 			if r:IsShown() then
 				local closeW = r.Close:GetWidth()
 				local right = PAD - 4 + closeW + 4 + floor(r.Dist:GetStringWidth() + 1) + 8
@@ -164,20 +122,10 @@ ns.UI.GuideFrame.Part(function(GF)
 					h = h + 4 + W.CHIP_H
 				end
 				r:ClearAllPoints()
-				r:SetPoint("TOPLEFT", host, "TOPLEFT", 0, -y)
+				r:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, -y)
 				r:SetSize(width, h)
-				GF.Pill(r, pill, false)
-				if pill or r.psPillHover then
-					r.psHover:SetAlpha(pill and 0 or 1)
-					r.psPillHover = pill or nil
-				end
-				y = y + h + (pill and GF.PILL_GAP or 0)
+				y = y + h
 			end
-		end
-		if mini then
-			pop:SetSize(width, max(1, y + (pill and -GF.PILL_GAP or 4)))
-			if pop:IsShown() then placePop() end
-			y = headY
 		end
 		local h = max(GF.HERE_H, y + 3 + 3)
 		hb:SetSize(width, h)
@@ -473,51 +421,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(here.Panel, GF.PaintHerePanel)
 		here.Label = T(hb, "small", "accent")
 		here.Label:SetText(L["While you're here"])
-		-- Super compact: the heading is the panel's one line; the pointer on it opens the rows' list, a click
-		-- keeps it open (GF.HerePop).
-		local head = CreateFrame("Button", nil, hb)
-		head:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, 0)
-		head:SetPoint("TOPRIGHT", hb, "TOPRIGHT", 0, 0)
-		head:SetHeight(GF.HERE_H)
-		W.Hover(head, 0.7)
-		head:SetScript("OnClick", function()
-			local pop = here.Pop
-			GF.HerePop(not (pop:IsShown() and pop.psPinned), true)
-		end)
-		head:SetScript("OnEnter", function()
-			if not here.Pop:IsShown() then GF.HerePop(true) end
-			GF.HoverIn()
-		end)
-		head:Hide()
-		here.Head = head
-		-- The list: over the window, not in its scrolling body, so it reaches past the window's edge; a panel in
-		-- the skin's art (Lanterns rounds it), none on the pill bar (LayoutHere: psBare).
-		local pop = CreateFrame("Frame", nil, F)
-		pop:SetFrameLevel(F:GetFrameLevel() + 30)
-		pop:SetClampedToScreen(true)
-		pop:EnableMouse(true)
-		Theme.Skin(pop, "panel")
-		pop:SetScript("OnUpdate", function(self, elapsed)
-			if self.psPinned then return end
-			if self:IsMouseOver() or head:IsMouseOver() then
-				self.psAway = 0
-				return
-			end
-			self.psAway = (self.psAway or 0) + elapsed
-			if self.psAway >= GF.POP_GRACE then self:Hide() end
-		end)
-		pop:Hide()
-		-- The rows' mob and NPC click targets (UI.NameTargets) come and go with the list; a closed list is no
-		-- longer kept open.
-		local function targets() if GF.live and UI.NameTargets then UI.NameTargets.Refresh() end end
-		pop:SetScript("OnShow", targets)
-		pop:SetScript("OnHide", function(self)
-			self.psPinned = nil
-			targets()
-		end)
-		here.Pop = pop
-		-- Closed with the window too, so the window coming back brings no list with it.
-		here:SetScript("OnHide", function() pop:Hide() end)
+		-- Super compact counts the rows in the heading (GF.FillHere).
 		here:Hide()
 	end
 	if GF.live then

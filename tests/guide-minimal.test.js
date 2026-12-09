@@ -1,7 +1,7 @@
 'use strict';
 // Super compact (ui.minimal, UI/GuideFrameLayout.lua): the window keeps only the
-// goal in front of you with the gear beside it, and While you're here as one line
-// under it whose rows open on a list (GF.HerePop) in this mode alone.
+// goal in front of you with the gear beside it; While you're here and the banner
+// stand by it as plain text, under it, or over it while the window grows upward.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
@@ -38,7 +38,10 @@ local function snap()
 		grip = GF.grip:IsShown(), mini = GF.mini:IsShown(), compact = GF.Compact(),
 		height = px(F:GetHeight()), width = px(F:GetWidth()), starRoom = GF.rows[1].psMiniRoom or 0,
 		here = here:IsShown(), rows = rows, hereH = px(here:GetHeight()), label = here.Label:GetText() or "",
-		pop = here.Pop:IsShown(), popAt = select(2, here.Pop:GetPoint(1)) == here.Head and "under" or (select(2, here.Pop:GetPoint(1)) == F and "over" or "none"),
+		panel = select(4, here.Panel:GetVertexColor()), ring = here.psRing and here.psRing:IsShown() or false,
+		hereY = select(5, here:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
+		banner = P.banner:IsShown(), bannerY = P.banner:IsShown() and select(5, P.banner:GetPoint(1)) or false,
+		bannerFill = P.banner.Fill:IsShown(), bannerRule = P.banner.Rule:IsShown(),
 	}
 end
 -- Up by the vermin (a later step): While you're here offers them.
@@ -47,47 +50,25 @@ stub.advance(0.6)
 local out = { full = snap() }
 Polestar.Set("ui.minimal", true)
 out.mini = snap()
-local head, pop = P.here.Head, P.here.Pop
--- The pointer rests on the line: the list opens under it; off both, it closes after the grace.
-head.GetBottom = function() return 400 end
-head.IsMouseOver = function() return true end
--- With an idle fade set, the window stays awake while the pointer is on the list (outside the window).
-Polestar.Set("guideWindow.idleAlpha", 0.4)
-F.IsMouseOver = function() return true end
-head:GetScript("OnEnter")(head)
-out.hover = snap()
-head.IsMouseOver = function() return false end
-F.IsMouseOver = function() return false end
-pop.IsMouseOver = function() return true end
-stub.advance(1)
-out.onList, out.alphaOnList = pop:IsShown(), px(F:GetAlpha() * 10)
-pop.IsMouseOver = function() return false end
-stub.advance(1)
-out.left = snap()
-out.alphaLeft = px(F:GetAlpha() * 10)
-F.IsMouseOver = nil
-Polestar.Set("guideWindow.idleAlpha", 1)
--- A click keeps it open with the pointer away; a second click closes it.
-head:GetScript("OnClick")(head)
-stub.advance(1)
-out.pinned = snap()
-head:GetScript("OnClick")(head)
-out.unpinned = pop:IsShown()
--- Low on the screen: over the window instead.
-head.GetBottom = function() return 10 end
-Polestar.UI.GuideFrame.HerePop(true, true)
-out.low = snap()
--- Dragged up again (no layout after a drag in the fixed height): the open list goes back under its line.
-head.GetBottom = function() return 400 end
-GF.DragStop()
-out.dragged = { pop = pop:IsShown(), popAt = select(2, pop:GetPoint(1)) == head and "under" or "over" }
--- The window hidden and shown again brings no list back with it.
+-- Time passes and the target changes: the rows stay, nothing to rest the pointer on.
+stub.advance(2)
+stub.fire("PLAYER_TARGET_CHANGED")
+out.later = snap()
+-- A tab just closed: its banner, plain text under the goal and While you're here.
+Polestar.Fire("TAB_CLOSED", "test/gone")
+out.banner = snap()
+-- Grow upward: both over the goal, the banner first, so the goal keeps the bottom edge.
+Polestar.Set("ui.growUp", true)
+out.up = snap()
+Polestar.Set("ui.growUp", false)
+-- The window hidden and shown again: the rows with it.
 stub.cascadeVisibility = true
 F:Hide()
 F:Show()
-out.again = { pop = pop:IsShown() }
+out.again = snap()
 stub.cascadeVisibility = false
-head.GetBottom = nil
+-- The closed tab's offer runs out.
+stub.advance(GF.CLOSED_SECONDS + 1)
 Polestar.Set("ui.minimal", false)
 out.back = snap()
 emit(out)`;
@@ -102,23 +83,24 @@ test('super compact keeps the goal, the gear and a While you are here line, and 
 	assert.deepEqual([mini.mini, mini.compact], [true, true], 'the gear shows; compact trims hold');
 	assert.ok(mini.starRoom >= 24, `the goal leaves room for the gear (${mini.starRoom} px)`);
 	assert.ok(mini.height < full.height, `the window shrinks (${mini.height} < ${full.height})`);
-	assert.deepEqual([mini.here, mini.rows, mini.pop], [true, 0, false], 'one line, no rows under it');
-	assert.match(mini.label, new RegExp(`\\(${full.rows}\\)`), 'the line counts the rows');
+	assert.deepEqual([mini.here, mini.rows], [true, full.rows], 'While you are here and every row of it');
+	assert.match(mini.label, new RegExp(`\\(${full.rows}\\)`), 'the heading counts the rows');
 });
 
-test('While you are here opens its rows on a list from its line, in super compact alone', () => {
-	const { full, mini, hover, onList, alphaOnList, left, alphaLeft, pinned, unpinned, low, dragged, again, back } = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
-	assert.deepEqual([hover.pop, hover.popAt, hover.rows], [true, 'under', full.rows], 'the pointer on the line opens every row under it');
-	assert.deepEqual([hover.height, hover.hereH], [mini.height, mini.hereH], 'the list stands over the world: the window keeps its size');
-	assert.equal(onList, true, 'the pointer on the list keeps it open');
-	assert.deepEqual([alphaOnList, alphaLeft], [10, 4], 'the window stays awake on the list, and fades to its idle alpha once the pointer leaves');
-	assert.deepEqual([left.pop, left.rows], [false, 0], 'off both, it closes');
-	assert.deepEqual([pinned.pop, pinned.rows], [true, full.rows], 'a click keeps it open with the pointer away');
-	assert.equal(unpinned, false, 'a second click closes it');
-	assert.deepEqual([low.pop, low.popAt], [true, 'over'], 'with no room under the window, over it');
-	assert.deepEqual([dragged.pop, dragged.popAt], [true, 'under'], 'dragged where there is room, the open list goes back under its line');
-	assert.equal(again.pop, false, 'the window hidden and shown again brings no list back, not even for its grace');
-	assert.deepEqual([back.nav, back.mini, back.grip, back.pop], [true, false, true, false], 'leaving the mode brings the bars back');
+test('While you are here stays as plain text under the goal in super compact, over it with Grow upward', () => {
+	const { full, mini, later, banner, up, again, back } = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
+	assert.deepEqual([mini.panel, mini.ring], [0, true], 'no panel behind it; a ring by its heading');
+	assert.ok(full.panel > 0, `the full window keeps its panel (${full.panel})`);
+	assert.ok(mini.hereY < mini.cardY, `under the goal (${mini.hereY} < ${mini.cardY})`);
+	assert.equal(later.rows, full.rows, 'time passing and a new target leave the rows shown');
+	assert.equal(banner.banner, true, 'the closed tab offers itself');
+	assert.deepEqual([banner.bannerFill, banner.bannerRule], [false, false], 'the banner is plain text: no tint, no rule');
+	assert.ok(banner.bannerY < banner.hereY && banner.hereY < banner.cardY, `goal, While you are here, banner, top down (${banner.cardY}, ${banner.hereY}, ${banner.bannerY})`);
+	assert.ok(up.bannerY > up.hereY && up.hereY > up.cardY, `growing upward: banner, While you are here, goal, top down (${up.bannerY}, ${up.hereY}, ${up.cardY})`);
+	assert.equal(up.rows, full.rows);
+	assert.equal(again.rows, full.rows, 'the window hidden and shown again brings the rows back');
+	assert.deepEqual([back.nav, back.mini, back.grip, back.ring], [true, false, true, false], 'leaving the mode brings the bars and the panel back');
+	assert.ok(back.panel > 0);
 	assert.equal(back.rows, full.rows, 'the rows in the window again');
 	assert.equal(back.height, full.height, 'the window as it was');
 });
@@ -212,8 +194,8 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([out.fullLit, out.miniLit], [1, 0.5], "the live goal's light at half in super compact");
 });
 
-// The pill bar (ui.minimalPill, UI/GuideFramePill.lua): the window bare, each goal and While you're here row
-// on a pill, the menu button (Polestar's star, as on the slim bar) at the first goal's right edge, its tick box
+// The pill bar (ui.minimalPill, UI/GuideFramePill.lua): the window bare, the goal on a pill and While you're
+// here plain text, the menu button (Polestar's star, as on the slim bar) at the goal's right edge, its tick box
 // before it; off, the slim bar as it was; with no step on screen, the window's ground again.
 test('the pill bar puts each goal on a pill over a bare window, the star at its right edge', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
@@ -232,8 +214,6 @@ local function pills()
 		end
 	end
 	local m = GF.Metrics()
-	local ground = 0
-	for _, t in ipairs({ P.here.Pop:GetRegions() }) do if t:IsShown() then ground = ground + 1 end end
 	local checkX = select(4, r.Check:GetPoint(1))
 	local checkLeft = F:GetWidth() + checkX - m.check
 	-- The gaps between the glyphs: the star's to the tick box, the tick box to the row's other buttons (the other
@@ -253,7 +233,7 @@ local function pills()
 		menuAtEdge = rel == r and menuX == -(m.pad - 3), tickLeft = px(checkLeft + m.check + 4) <= px(F:GetWidth() - (m.pad - 3) - 24),
 		fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
 		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
-		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false, ground = ground,
+		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false,
 		mark = r.Mark:IsShown() and select(4, r.Mark:GetPoint(1)) .. "/" .. select(5, r.Mark:GetPoint(1)) or false,
 		starMid = rel == r and menuY == 0 and select(5, r.Check:GetPoint(1)) == 0, starSize = starIcon,
 		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
@@ -294,14 +274,12 @@ emit(res)`) }).emitted.at(-1);
 		assert.ok(Math.abs(g.altGap - 8) <= 0.5, `${bar}: the ↻ glyph 8 px from the tick box (${g.altGap})`);
 	}
 	assert.ok(pill.clear >= 0, `the goal's text stops short of the tick box (${pill.clear} px)`);
-	assert.ok(pill.hereRows >= 1 && pill.herePills === pill.hereRows, `every While you are here row on a pill (${pill.herePills}/${pill.hereRows}, slim ${slim.hereRows})`);
-	assert.deepEqual([pill.panel, pill.ring], [0, true], 'no panel behind them; a ring by their heading');
+	assert.ok(pill.hereRows >= 1 && pill.herePills === 0, `no While you are here row on a pill (${pill.herePills}/${pill.hereRows})`);
+	assert.deepEqual([pill.panel, pill.ring, slim.panel, slim.ring], [0, true, 0, true], 'no panel behind them on either bar; a ring by their heading');
 	assert.equal(out.noguide, false, 'with no step on screen the window has its ground');
-	assert.deepEqual([back.bare, back.pill, back.ring, back.icon], [false, false, false, 'emblem'], 'off again: the slim bar as it was');
+	assert.deepEqual([back.bare, back.pill, back.icon], [false, false, 'emblem'], 'off again: the slim bar as it was');
 	assert.equal(back.textW, slim.textW);
 	assert.deepEqual([slim.mark, out.fullMark], ['3/-6', '0/-3'], "the arrow's mark in from the edge and short of the corners in super compact (a rounded window's), at the edge in the full window");
-	assert.ok(slim.ground > 0, `the slim bar's list has the skin's panel under it (${slim.ground} regions)`);
-	assert.equal(pill.ground, 0, "the pill bar's list has no ground: its rows are pills");
 });
 
 // Two people in one step: the full window reads the second on a "Then:" line;
@@ -406,10 +384,10 @@ emit(out)` }).emitted;
 	assert.doesNotMatch(out.taken[0], /The mouth/);
 });
 
-// Atlas dresses While you're here as a card of its own; in super compact it leaves the line to Polestar: the
-// count on the heading, one line's height, the heading where Polestar puts it, and on the pill bar no panel
-// behind it (Atlas gives its faded panel back solid; Polestar paints it again).
-test('under Atlas, super compact keeps While you are here to one counted line', () => {
+// Atlas dresses While you're here as a card of its own; in super compact it leaves it to Polestar: the count on
+// the heading, every row, the heading where Polestar puts it, and no panel behind it (Atlas gives its faded panel
+// back solid; Polestar paints it again).
+test('under Atlas, super compact keeps While you are here counted and plain', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] }],
 		script: SCRIPT.replace('emit(out)', `
 Polestar.Set("ui.skin", "atlas")
@@ -420,14 +398,13 @@ Polestar.Set("ui.minimal", true)
 local mini = snap()
 local _, rel = P.here.Label:GetPoint(1)
 Polestar.Set("ui.minimalPill", true)
-snap()
-local panelA = select(4, P.here.Panel:GetVertexColor())
-emit({ full = full, mini = mini, labelOnBody = rel == P.here.Body, panelA = panelA, failed = Polestar.Theme.LayoutInfo("atlas").failed or false })`) }).emitted.at(-1);
+local pill = snap()
+emit({ full = full, mini = mini, pill = pill, labelOnBody = rel == P.here.Body, failed = Polestar.Theme.LayoutInfo("atlas").failed or false })`) }).emitted.at(-1);
 	assert.equal(out.failed, false, 'no hook failed');
 	assert.match(out.mini.label, new RegExp(`^While you're here \\(${out.full.rows}\\)$`), `the heading counts the rows (${out.mini.label})`);
-	assert.equal(out.labelOnBody, true, 'the heading stays on the panel, not on the hidden list');
-	assert.ok(out.mini.hereH < out.full.hereH, `one line's height (${out.mini.hereH} < ${out.full.hereH})`);
-	assert.equal(out.panelA, 0, 'the pill bar draws no panel behind the line');
+	assert.equal(out.labelOnBody, true, 'the heading stays on its body');
+	assert.deepEqual([out.mini.rows, out.pill.rows], [out.full.rows, out.full.rows], 'every row shows on both bars');
+	assert.deepEqual([out.mini.panel, out.pill.panel], [0, 0], 'no panel behind it on either bar');
 });
 
 // Atlas in super compact: an optional goal stays in the window, under its one-goal rule (no Optional card over

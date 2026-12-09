@@ -286,8 +286,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		savePosition()
 		-- The class quest card on the window flips below it when there is no room above.
 		if UI.ClassToast and UI.ClassToast.Place then UI.ClassToast.Place(false) end
-		-- Super compact's open While you're here list goes under its line or over the window, where it has room now.
-		if GF.here and GF.here.Pop:IsShown() then GF.HerePop(true) end
 	end
 
 	local function resizeUpdate(self)

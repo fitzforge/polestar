@@ -1541,9 +1541,12 @@ local BANNER_ROLE = { bags = "warning", away = "npc", train = "npc", riding = "n
 local function bannerLook(banner, mode)
 	local W = P.Widgets
 	if banner.Fill then banner.Fill:SetShown(mode == nil) end
+	-- Super compact's banner is plain text (the live window, either bar: GF.Minimal): no tint, edge or rule.
+	local G = P.UI and P.UI.GuideFrame
+	local w = windowOf(banner)
+	local plain = G and w ~= nil and w == G.frame and G.Minimal and G.Minimal() or false
 	if banner.Rule then
-		local G = P.UI and P.UI.GuideFrame
-		banner.Rule:SetShown(mode ~= "card" and (not G or not G.On or G.On("rules")))
+		banner.Rule:SetShown(mode ~= "card" and not plain and (not G or not G.On or G.On("rules")))
 	end
 	local strip = mode == "strip"
 	if strip and not banner.psTint then
@@ -1560,13 +1563,9 @@ local function bannerLook(banner, mode)
 		-- A transparent window (psBare: the one holding this banner, live or
 		-- a settings copy) has no ground: the strip keeps its edge and icon,
 		-- not its tint.
-		local w = windowOf(banner)
 		local bare = w and w.psBare
-		banner.psTint:SetShown(strip and not bare)
-		-- The pill bar's banner on a pill (GF.PillBare): the pill's rim stands for the edge.
-		local G = P.UI and P.UI.GuideFrame
-		local pill = G and w ~= nil and w == G.frame and G.PillBare and G.PillBare()
-		banner.psEdge:SetShown(strip and not pill)
+		banner.psTint:SetShown(strip and not bare and not plain)
+		banner.psEdge:SetShown(strip and not plain)
 	end
 	local role = strip and BANNER_ROLE[banner.psKind] or "accent"
 	if W and W.Color then
@@ -1952,8 +1951,8 @@ end
 
 on("guidePlace", function(name, part, width, height)
 	if name == "here" then
-		-- Super compact: While you're here is one line whose rows open on Polestar's list (GF.HerePop); Polestar
-		-- places and paints it (GF.HereLook: its panel, edge and heading, which hereLook gives back solid).
+		-- Super compact: While you're here is plain text by the goal (GF.LayoutHere); Polestar places and paints
+		-- it (GF.HereLook: its panel, edge and heading, which hereLook gives back solid).
 		if Core.setting("ui.minimal") then
 			hereLook(part, false)
 			hereRowsBack(part)

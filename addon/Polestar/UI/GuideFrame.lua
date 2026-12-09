@@ -311,9 +311,11 @@ GF.Part(function(GF)
 	local function compact() return (ns.Get("ui.compact") or minimal()) and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
 	-- True when the guide window floats over the world with no solid ground
-	-- (the transparent style, or a frameless kit such as WoW Forever).
+	-- (the transparent style, a frameless kit such as WoW Forever, or the pill
+	-- bar on a step, GF.PillBare: its plain lines stand on the world).
 	function GF.OnWorld()
 		if transparent() then return true end
+		if GF.PillBare and GF.PillBare() then return true end
 		local kit = Theme.Kit and Theme.Kit()
 		return kit ~= nil and kit.frameless == true
 	end
@@ -4847,14 +4849,13 @@ GF.Part(function(GF)
 				-- click targets the row's mob or NPC, then points the arrow there.
 				-- Only a row whole inside the body's area: past the cap, or a
 				-- window kept on the screen, the body scrolls in it (sizeWindow).
-				-- Super compact's list (here.Pop) stands outside the body: its rows while it shows.
 				local here = GF.here
 				local bb, bt = GF.bodyView:GetBottom(), GF.bodyView:GetTop()
 				for _, r in ipairs(here and here:IsShown() and here.Rows or {}) do
 					local v = r.psView
 					local rb, rt = r:GetBottom(), r:GetTop()
-					local inBody = r:GetParent() ~= here.Pop and rb and bb and rb >= bb - 0.5 and rt <= bt + 0.5
-					if r:IsVisible() and v and r.psAt and (inBody or r:GetParent() == here.Pop) then
+					local inBody = rb and bb and rb >= bb - 0.5 and rt <= bt + 0.5
+					if r:IsVisible() and v and r.psAt and inBody then
 						entries[#entries + 1] = { owner = r, region = r, wholeRow = true, goal = v, right = true,
 							controls = { r.Close }, raw = E and E.AlongGoal and E.AlongGoal(v.step, v.index) or nil }
 					end

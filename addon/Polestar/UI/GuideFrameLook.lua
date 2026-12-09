@@ -50,11 +50,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function watch()
 		-- Fixed or Automatic with Grow upward: the grip stands just over the window (GF.PlaceGrip); over it is over the window.
 		if F:IsMouseOver(4, -4, -4, 4) or (GF.grip and GF.grip:IsMouseOver()) then return end
-		-- The tabs a style draws outside the window (the side strip, the edge row) are the window too (#4687), and
-		-- super compact's While you're here list (GF.HerePop).
+		-- The tabs a style draws outside the window (the side strip, the edge row) are the window too (#4687).
 		if GF.TabStyleMouseOver and GF.TabStyleMouseOver() then return end
-		local pop = GF.here and GF.here.Pop
-		if pop and pop:IsVisible() and pop:IsMouseOver() then return end
 		hovering = false
 		watcher:SetScript("OnUpdate", nil)
 		if transparent() then fadeChrome(0) end
