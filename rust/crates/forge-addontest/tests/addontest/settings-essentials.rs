@@ -83,6 +83,7 @@ fn the_looks_with_an_essentials_tab_open_on_it_cards_first_then_at_most_ten_refe
 						if card.More:IsShown() then e.more = e.more + 1 end
 					end
 				end
+				table.sort(e.notRef)
 				r[p.key] = e
 			end
 		end
@@ -101,10 +102,11 @@ fn the_looks_with_an_essentials_tab_open_on_it_cards_first_then_at_most_ten_refe
 		assert!((4.0..=10.0).contains(&rows), "{key}: {rows} rows under the cards (at most ten)");
 		// Alerts & toasts' "All alerts" (Line up alerts, toasts.stack) is homed on its Essentials since #3185: the line
 		// lines up the rare alert, the transport banner and While you're here alike, so no one alert's tab holds it.
-		// The guide window's Mode cards (full, compact, super compact) are its own row under the Layout cards.
+		// The guide window's Mode cards (full, compact, super compact) are its own row under the Layout cards, and its
+		// Saved setups (with Save this setup) a section of their own.
 		let own = match key {
 			"alerts" => json!(["toasts.stack"]),
-			"guidewindow" => json!(["Mode"]),
+			"guidewindow" => json!(["Mode", "Saved setups"]),
 			_ => json!({}),
 		};
 		assert_eq!(e["notRef"], own, "{key}: every row a reference to its home");

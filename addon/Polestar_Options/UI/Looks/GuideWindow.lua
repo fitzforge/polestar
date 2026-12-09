@@ -904,8 +904,8 @@ local SPECS = {
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab), the window from the outside in: its
 -- layout (Polestar's own, Default, or an installed one such as Atlas, as
--- picture cards; the saved setups under them while there are any), its mode
--- (full, compact, super compact), then the settings players change most,
+-- picture cards) and under it its mode (full, compact, super compact); the
+-- saved setups, with Save this setup; then the settings players change most,
 -- each a reference to its row on Window. The look is Theme's.
 ---------------------------------------------------------------------------
 
@@ -1008,12 +1008,11 @@ if O and O.PresetCards and O.Ref then
 			controls = {
 				O.PresetCards({ label = L["Layout"], presets = LAYOUTS, layouts = { draw = drawLayoutCard }, snapshots = false,
 					help = L["How the window is put together. Your mode, skin and settings stay as they are; a layout you leave gives the window back as it was."] }),
-				O.SetupCards({ draw = drawSetupCard }),
+				O.PresetCards({ label = L["Mode"], presets = MODES,
+					help = L["How much of the window shows, in any layout. Right-click goes back to Full."],
+					search = "mode, full, compact, super compact, minimal, smaller window, smallest, one line" }),
 			} },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Mode"], jump = { tab = L["Compact"], section = L["Compact"] },
-			controls = { O.PresetCards({ label = L["Mode"], presets = MODES,
-				help = L["How much of the window shows, in any layout. Right-click goes back to Full."],
-				search = "mode, full, compact, super compact, minimal, smaller window, smallest, one line" }) } },
+		{ page = PAGE, tab = ESSENTIALS, section = L["Saved setups"], controls = { O.SetupCards({ draw = drawSetupCard }) } },
 		{ page = PAGE, tab = ESSENTIALS, section = L["Window"], jump = { tab = L["Window"], section = L["Window"] },
 			controls = { R("slider", "ui.scale"), R("slider", "ui.width"), R("slider", "ui.guideTextSize"), R("slider", "guideWindow.bgOpacity"),
 				R("dropdown", "ui.combat"), R("dropdown", "ui.instance") } },

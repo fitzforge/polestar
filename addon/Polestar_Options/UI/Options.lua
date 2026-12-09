@@ -1158,7 +1158,7 @@ local function choicesOf(c)
 	if type(list) == "function" then list = list() end
 	for _, ch in ipairs(list or {}) do
 		out[#out + 1] = { value = ch.value, text = ch.text or ch.label or tostring(ch.value), font = ch.font, draw = ch.draw,
-			disabled = ch.disabled, note = ch.note, tag = ch.tag, tagTip = ch.tagTip, tip = ch.tip, preview = ch.preview, group = ch.group }
+			disabled = ch.disabled, note = ch.note, tag = ch.tag, tagTip = ch.tagTip, tip = ch.tip, preview = ch.preview, group = ch.group, remove = ch.remove }
 	end
 	return out
 end

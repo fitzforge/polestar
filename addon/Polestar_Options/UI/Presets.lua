@@ -374,8 +374,8 @@ end
 -- layout cards that leaves them out: a click puts one back, exactly the keys
 -- it holds; none is ever lit. Each card is drawn by opts.draw with the
 -- setup's stored values. Its last card, Save this setup, asks for a name and
--- saves the window as it is now (LC.Take, kept until deleted); a right-click
--- on a saved one asks to delete it.
+-- saves the window as it is now (LC.Take, kept until deleted); a saved one's
+-- trash button (on hover) or a right-click asks to delete it.
 local SAVE = "save"
 
 -- The Save card's picture: a plus on the card's ground.
@@ -411,11 +411,23 @@ function O.SetupCards(opts)
 				changed()
 			end })
 	end
+	-- A saved setup deleted, once asked.
+	local function delete(v)
+		local snap = find(v)
+		if not snap then return false end
+		W.Modal({ title = string.format(L["Delete %s?"], tostring(snap.name)), icon = "trash", danger = true, action = L["Delete"],
+			text = L["The saved setup goes; your settings stay as they are."],
+			onAccept = function()
+				UI.LayoutCard.Remove(snap)
+				changed()
+			end })
+		return true
+	end
 	return {
 		kind = "cards", label = opts.label or L["Saved setups"], wide = true,
 		-- A layout picked may have saved one: the row looks again.
 		watch = { ["ui.layout"] = true },
-		help = opts.help or L["Your setups, saved by you or before a layout replaced yours: a click puts back every window setting one holds. Save this setup adds the window as it is now; right-click a saved one to delete it."],
+		help = opts.help or L["Your setups, saved by you or before a layout replaced yours: a click puts back every window setting one holds. Save this setup adds the window as it is now; a saved one's trash button deletes it."],
 		search = opts.search or "saved setup, saved look, snapshot, before atlas, my old look, restore look, undo layout, save setup, save look, profile, delete setup",
 		needs = function() return UI.LayoutCard ~= nil end,
 		get = function() return nil end,
@@ -424,18 +436,10 @@ function O.SetupCards(opts)
 			local snap = find(v)
 			if snap then return UI.LayoutCard.Restore(snap) end
 		end,
-		-- Right-click a saved setup: delete it, once asked.
+		-- Right-click a saved setup: delete it, as its trash button does.
 		onCardRight = function(v)
 			if v == SAVE then return true end
-			local snap = find(v)
-			if not snap then return false end
-			W.Modal({ title = string.format(L["Delete %s?"], tostring(snap.name)), icon = "close", danger = true, action = L["Delete"],
-				text = L["The saved setup goes; your settings stay as they are."],
-				onAccept = function()
-					UI.LayoutCard.Remove(snap)
-					changed()
-				end })
-			return true
+			return delete(v)
 		end,
 		choices = function()
 			local out = {}
@@ -455,8 +459,8 @@ function O.SetupCards(opts)
 						go()
 					end
 				end
-				out[i] = { value = valueOf(i, snap), label = snap.name, draw = draw,
-					tip = L["Your setup as it was saved: a click puts back every window setting it holds. Right-click to delete it."] }
+				out[i] = { value = valueOf(i, snap), label = snap.name, draw = draw, remove = delete,
+					tip = L["Your setup as it was saved: a click puts back every window setting it holds."] }
 			end
 			out[#out + 1] = { value = SAVE, label = L["Save this setup"], draw = drawSaveCard,
 				tip = L["Save the guide window as it is now, under a name of yours."] }

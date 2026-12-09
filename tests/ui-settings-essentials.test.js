@@ -126,8 +126,8 @@ test('the five pages open on Essentials, the review\'s picks, each a registered 
 		assert.equal(e.essentialsTabs, 1, `${page}: one Essentials tab`);
 		assert.equal(e.inTabs, false, `${page}: the tab is not one of the page's registered tabs (counted once)`);
 	}
-	// The guide window leads with its Layout and Mode cards; Alerts & toasts with its Presets.
-	assert.deepEqual(out.pages.guidewindow.sections.slice(0, 3), ['Layout', 'Mode', 'Most used']);
+	// The guide window leads with its Layout and Mode cards, then its Saved setups; Alerts & toasts with its Presets.
+	assert.deepEqual(out.pages.guidewindow.sections.slice(0, 3), ['Layout', 'Saved setups', 'Most used']);
 	assert.equal(out.pages.alerts.sections[0], 'Presets', 'alerts: Presets first');
 	assert.equal(out.pages.guidewindow.preview, true, 'the guide window\'s Essentials keeps its preview');
 });

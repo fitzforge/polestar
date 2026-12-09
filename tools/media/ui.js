@@ -447,6 +447,13 @@ const GLYPHS = {
 		poly([[6.2, 9.6], [17.8, 9.6], [18.4, 15.2], [20, 17], [4, 17], [5.6, 15.2]]),
 		dot(12, 19.6, 2.1),
 	),
+	// A bin, its lid and handle over a tapered body with two slots: delete
+	// (a saved setup's card in the settings).
+	trash: union(
+		line(4.6, 6.6, 19.4, 6.6, 2.2),
+		polyline([[9.4, 6.6], [9.4, 3.8], [14.6, 3.8], [14.6, 6.6]], 2),
+		subtract(poly([[6.4, 9], [17.6, 9], [16.6, 20.6], [7.4, 20.6]]), union(line(10.2, 11.8, 10.2, 17.8, 1.6), line(13.8, 11.8, 13.8, 17.8, 1.6))),
+	),
 	// An eye: look through (the settings window's Peek).
 	eye: union(
 		subtract(sdf.intersect(dot(12, 21, 14), dot(12, 3, 14)), sdf.intersect(dot(12, 21, 12.1), dot(12, 3, 12.1))),
