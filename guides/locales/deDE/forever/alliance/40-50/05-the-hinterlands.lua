@@ -30,7 +30,7 @@ return {
 	-- Step 5: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",
 	-- {area:351} Skulk Rock · {area:307} Overlook Cliffs · {area:348} Aerie Peak · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
-	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "",
+	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Der Roboter sitzt am Flussanfang westlich von {area:351}. Eskortiere ihn nach Osten bis zur Küste jenseits des {area:307}, dann reite zurück nach Westen zu {area:348}; seine Belohnung wartet bei {npc:7406} in {area:35}, später in diesem Führer.\nVorsicht: Während der Eskorte erscheinen zwei Hinterhalte: zuerst drei Wildkin Owlbeasts, dann drei Trolle. Vor jedem hält der Roboter an und kündigt an, dass er Gefahr spürt. Schleime, getarnte Wölfe und eine große Schildkröte entlang des Weges können sich an Kämpfen beteiligen, und sie respawnen, selbst wenn man sie vorher beseitigt hat.",
 
 	-- Step 6: Wildkin feathers
 	["Wildkin feathers"] = "Wildekinfedern",
@@ -46,81 +46,83 @@ return {
 
 	-- Step 8: Aerie Peak
 	["Inside"] = "Drinnen",
+	-- {npc:270263} Farseer Maret Firetend
+	["{npc:270263}, just east of the aviary"] = "{npc:270263}, gleich östlich des Greifenhorsts",
+
+	-- Step 10: Gryphon Master Talonaxe
 	-- {npc:5636} Gryphon Master Talonaxe
 	["{npc:5636}, inside"] = "{npc:5636}, drinnen",
 	-- {quest:2990} Thadius Grimshade · {area:1438} Nethergarde Keep · {zone:1428} Burning Steppes
 	["for {quest:2990} at {area:1438}: the {zone:1428} guide hands it in"] = "für {quest:2990} in {area:1438}: der {zone:1428}-Guide überlässt es",
-	-- {npc:270263} Farseer Maret Firetend
-	["{npc:270263}, just east of the aviary"] = "{npc:270263}, gleich östlich des Greifenhorsts",
 
-	-- Step 9: Fly to Ironforge
+	-- Step 11: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "Flieg nach {area:1537}",
 	-- {area:348} Aerie Peak
 	["{area:348} flight master"] = "Flugmeister von {area:348}",
 
-	-- Step 10: Class trainer
+	-- Step 12: Class trainer
 	["Class trainer"] = "Klassenlehrer",
 
-	-- Step 11: Ironforge inn
+	-- Step 13: Ironforge inn
 	-- {area:1537} Ironforge
 	["{area:1537} inn"] = "Gasthaus von {area:1537}",
 	-- {object:26486} Stonefire Tavern (no name in this language: may be words) · {zone:1427} Searing Gorge · {area:144} Thelsamar
 	["Set your hearth at the {object:26486}: the {zone:1427} guide starts with the hearth back here and the gryphon to {area:144}."] = "Binde deinen Ruhestein bei {object:26486}: Der Guide für {zone:1427} beginnt mit dem Ruhestein zurück hierher und dem Greif nach {area:144}.",
 
-	-- Step 12: Tram to Stormwind
+	-- Step 14: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "Tiefenbahn nach {zone:1453}",
 
-	-- Step 14: Fly to Booty Bay
+	-- Step 16: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "Flieg nach {area:35}",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Flugmeister von {zone:1453}",
 
-	-- Step 15: Booty Bay
+	-- Step 17: Booty Bay
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "„Sea Wolf“ MacKinley, im obersten Stockwerk",
 	-- {npc:2487} Fleet Master Seahorn
 	["{npc:2487}, top floor"] = "{npc:2487}, oberstes Stockwerk",
 	-- {npc:2498} Crank Fizzlebub
 	["{npc:2498}, inside"] = "{npc:2498}, drinnen",
 
-	-- Step 16: Fin Fizracket
+	-- Step 18: Fin Fizracket
 	-- {quest:348} Stranglethorn Fever · {npc:1449} Witch Doctor Unbagwa · {npc:1514} Mokk the Savage
 	["Group quest: {quest:348} ends at {npc:1449} in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then {npc:1514} (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along."] = "Gruppenquest: {quest:348} endet bei {npc:1449} im Nebeltal. Übergib ihm zehn Gorillafangzähne, und er ruft drei Wellen Gorillas (41-42), eine nach der anderen, dann {npc:1514} (44). In den Aufzeichnungen der Spieler starben 12 der 27, die ihn begannen, dort. Nimm ihn, wenn ein Freund oder zwei mit dir sind.",
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, beside the inn"] = "{npc:2486}, neben dem Gasthaus",
 
-	-- Step 17: Oglethorpe Obnoticus
+	-- Step 19: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	["Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}."] = "Nur falls du den Roboter des {zone:1444} begleitet hast: seine Belohnung wartet bei {npc:7406} hier in {area:35}.",
 
-	-- Step 18: Oglethorpe Obnoticus
+	-- Step 20: Oglethorpe Obnoticus
 	-- {zone:1425} The Hinterlands · {npc:7406} Oglethorpe Obnoticus
 	["Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too."] = "Nur falls du den Roboter des {zone:1425} begleitet hast: {npc:7406} hat auch seine Belohnung.",
 
-	-- Step 19: Wild Shore: kill these as you meet them
+	-- Step 21: Wild Shore: kill these as you meet them
 	-- {area:43} Wild Shore
 	["{area:43}: kill these as you meet them"] = "{area:43}: Töte diese, sobald sie dir begegnen",
 	-- {area:43} Wild Shore · {area:35} Booty Bay
 	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now."] = "Die Karten und Befehle liegen im Piratenlager an der {area:43}, gleich südlich von {area:35}; seine Säbelrassler laufen am Ufer entlang. Die Hexenmeister und Säbelrassler (41-43) liegen jetzt unter deiner Stufe.",
 
-	-- Step 21: The Bloodsail captains
+	-- Step 23: The Bloodsail captains
 	["The Bloodsail captains"] = "Die Kapitäne der Blutsegelbukaniere",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon
 	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "Die drei Blutsegel-Schiffe liegen vor der Küste direkt südlich von {area:35} vor Anker: {npc:2550} (45) und {npc:2548} (46) auf den näheren Decks, {npc:2546} (48) auf dem Flaggschiff, jeweils mit einer Besatzung von 42-45 Piraten. Schwimm hinaus, räum jedes Deck vom Rand aus und zieh einzeln.",
 
-	-- Step 23: Naga Explorers
+	-- Step 25: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "Forscher der Naga",
 	["Leave town by the tunnel and ride north along the coast past the Bloodsail camp: the naga comb the beaches beyond it and drop the reeds."] = "Verlass die Stadt durch den Tunnel und reite an der Küste nach Norden am Lager der Blutsegel vorbei: Die Naga durchkämmen die Strände dahinter und lassen das Schilf fallen.",
 
-	-- Step 24: Zanzil's village
+	-- Step 26: Zanzil's village
 	["Zanzil's village"] = "Zanzils Dorf",
 	-- {npc:2537} Chucky "Ten Thumbs"
 	["Ride on north along the coast to Zanzil's village. Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "Reite weiter an der Küste nach Norden zu Zanzils Dorf. Jeder Anhänger Zanzils kann die Mixtur fallen lassen; {npc:2537} läuft im Süden des Lagers umher.",
 
-	-- Step 25: Maury "Club Foot" Wilkins and Jon-Jon
+	-- Step 27: Maury "Club Foot" Wilkins and Jon-Jon
 	-- {npc:2535} Maury "Club Foot" Wilkins
 	["{npc:2535} and Jon-Jon"] = "{npc:2535} und Jon-Jon",
 	-- {npc:2535} Maury "Club Foot" Wilkins · {npc:2536} Jon-Jon the Crow
@@ -128,20 +130,20 @@ return {
 	-- {item:3925} Jon-Jon's Golden Spyglass · {npc:2536} Jon-Jon the Crow
 	["{item:3925}, from {npc:2536}"] = "{item:3925}, von {npc:2536}",
 
-	-- Step 26: Gorilla hills
+	-- Step 28: Gorilla hills
 	["Gorilla hills"] = "Gorillahügel",
 	-- {area:35} Booty Bay · {npc:1449} Witch Doctor Unbagwa
 	-- plural, as words: Gorilla Fangs = {item:2799} Gorilla Fang · Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["Ride back south-east to the Mistvale gorilla hills above {area:35}. {npc:1449} sits among the gorillas: take ten Gorilla Fangs from the Elder Mistvale Gorillas first."] = "Reite zurück nach Südosten zu den Gorillahügeln des Nebeltals oberhalb von {area:35}. {npc:1449} sitzt zwischen den Gorillas: Hol dir zuerst zehn Gorillafangzähne von den Alten Nebeltalgorillas.",
 
-	-- Step 27: Unbagwa's ritual
+	-- Step 29: Unbagwa's ritual
 	["Unbagwa's ritual"] = "Unbagwas Ritual",
 	-- {npc:1514} Mokk the Savage
 	["Hand in the fangs and stay: three waves of gorillas come, {npc:1514} last.\nCareful: three waves of gorillas come one after another with little rest between, then {npc:1514}. Start at full health and mana, and stay near Unbagwa. Some classes find it hard alone: a friend makes it easy."] = "Gib die Fangzähne ab und bleib da: Drei Wellen Gorillas kommen, {npc:1514} zuletzt.\nVorsicht: Drei Wellen Gorillas kommen kurz hintereinander, danach {npc:1514}. Fang mit voller Gesundheit und vollem Mana an und bleib in Unbagwas Nähe. Manche Klassen tun sich allein schwer: Mit einem Freund ist es einfach.",
 	-- {npc:1449} Witch Doctor Unbagwa · {area:1742} Spirit Den
 	["{npc:1449}, inside {area:1742}"] = "{npc:1449}, in {area:1742}",
 
-	-- Step 29: Booty Bay
+	-- Step 31: Booty Bay
 	["Ride back down to town."] = "Reite zurück hinunter in die Stadt.",
 	-- {npc:2616} Privateer Groy
 	["for {npc:2616} in Theramore: keep it, the Un'Goro guide lands there"] = "für {npc:2616} in Theramore: Behalte es, der Un'Goro-Guide endet dort",
@@ -149,15 +151,15 @@ return {
 	["{npc:2498}'s next Zanzil errand starts in {zone:1441}: skip it."] = "{npc:2498}s nächster Zanzil-Auftrag beginnt in {zone:1441}: Überspring ihn.",
 	["MacKinley's next task sends you after elite ogres: skip it."] = "MacKinleys nächster Auftrag schickt dich zu Elite-Ogern: Überspring ihn.",
 
-	-- Step 30: Fin Fizracket
+	-- Step 32: Fin Fizracket
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, by the inn"] = "{npc:2486}, am Gasthaus",
 
-	-- Step 31: Monogrammed Sash
+	-- Step 33: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {quest:8552} braucht eine Gruppe von 2. Überspring sie, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.",
 
-	-- Step 35: Negolash's bait
+	-- Step 37: Negolash's bait
 	-- {npc:1494} Negolash
 	["{npc:1494}'s bait"] = "der Köder von {npc:1494}",
 	-- {npc:1494} Negolash · {quest:619} Enticing Negolash · {area:35} Booty Bay · {item:4595} Junglevine Wine · {npc:2832} Nixxrax Fillamug
@@ -168,7 +170,7 @@ return {
 	-- {object:2289} Ruined Lifeboat · {npc:1494} Negolash
 	["{object:2289}: the food goes in, {npc:1494} comes"] = "{object:2289}: das Essen hinein, {npc:1494} kommt",
 
-	-- Step 36: Facing Negolash
+	-- Step 38: Facing Negolash
 	-- {npc:1494} Negolash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {npc:1494} (Elite der Stufe 52) braucht eine Gruppe von 2. Überspring ihn, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.",
 

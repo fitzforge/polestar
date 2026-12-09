@@ -359,11 +359,15 @@ fn in0k_s_report_a_skipped_defias_traitor_escort_leaves_gryan_s_and_riell_s_acce
 	assert_eq!(out["at"], 1);
 	assert!(steps[0].starts_with("accept:155:active"), "the escort first: {steps:?}");
 	let skipped = strs(&out["skipped"]["steps"]);
-	let gryan = skipped.iter().find(|s| s.starts_with("accept:166:")).expect("Gryan's The Defias Brotherhood");
-	let riell = skipped.iter().find(|s| s.starts_with("accept:214:")).expect("Scout Riell's Red Silk Bandanas");
-	assert_eq!(gryan, "accept:166:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first");
-	assert_eq!(riell, "accept:214:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first");
-	assert_eq!(out["skipped"]["at"].as_u64(), Some(skipped.len() as u64), "on at the entrance: {skipped:?}");
+	// Gryan and Scout Riell stand together, so their accepts are two goals of one stop (#4375); the escort is
+	// handed in to Gryan, so that stop joins the escort's step (one stop, one step): its two accepts close it.
+	let stop = skipped.iter().find(|s| s.contains("accept:166:")).expect("Gryan's The Defias Brotherhood");
+	assert!(stop.starts_with("accept:155:"), "Gryan's and Riell's accepts on the escort's step: {stop}");
+	assert!(stop.ends_with(" accept:166:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first accept:214:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first"), "{stop}");
+	// On to the first step with something left to do: the work out in the world the guide keeps before the way in
+	// (the held quests' collect steps, #4375), else the entrance.
+	let open = skipped.iter().position(|s| s.starts_with("collect:167:")).map_or(skipped.len(), |i| i + 1);
+	assert_eq!(out["skipped"]["at"].as_u64(), Some(open as u64), "on to the first step with work left: {skipped:?}");
 }
 
 const TABETHA: &str = r#"
@@ -447,10 +451,12 @@ for _, e in ipairs(st.steps) do
 	if e.step.kind == "quest" and e.state ~= "na" and e.state ~= "skip" and e.state ~= "done" then quests = quests + 1 end
 end
 local def, why = D.AttuneGuide(@KEY@, @ID@)
+-- A quest's step is its accept, or for a quest handed in on the spot (`direct`: The Key to Scholomance, 5505 and
+-- 5511, never enters the log) its hand-in, which Lookup.QuestStep gives no accept (#4581).
 local accepts, bare = 0, {}
 for _, s in ipairs(def and def.steps or {}) do
 	local quest = false
-	for _, g in ipairs(s.goals) do if g.t == "accept" then accepts = accepts + 1; quest = true end end
+	for _, g in ipairs(s.goals) do if g.t == "accept" or (g.t == "turnin" and g.direct) then accepts = accepts + 1; quest = true end end
 	if not quest and #s.goals == 1 and s.goals[1].t == "note" then bare[#bare + 1] = s.title end
 end
 emit({ quests = quests, accepts = accepts, bare = table.concat(bare, ", "), why = why or false })
@@ -507,7 +513,7 @@ fn every_attunement_and_key_the_guide_has_a_step_per_quest_still_to_do_none_a_ba
 			let (count, out) = (&out[0], &out[1]);
 			let as_ = format!("{r} ({})", p.faction);
 			assert_eq!(count["why"], false, "{as_}: a guide");
-			assert_eq!(count["accepts"], count["quests"], "{as_}: one accept per quest left");
+			assert_eq!(count["accepts"], count["quests"], "{as_}: one accept (or on-the-spot hand-in) per quest left");
 			assert_eq!(count["bare"], "", "{as_}: no quest is a bare \"First do the quest\" note");
 			assert!(!truthy(&out["stuck"]), "{as_} stuck: {}", out["stuck"]);
 			assert_eq!(out["done"], true, "{as_}");
@@ -597,7 +603,8 @@ fn dungeon_quests(key: &str, who: &Dq) -> Value {
 
 // Issue #50 (Arachnit): Unending Torment (97288-97292, Horde) starts from the Abominable Head The Baron drops in
 // the Ruins of Lordaeron; Master Apothecary Faranell gives the rest of it in the Undercity once the head is hers
-// (Forever's Series box and quest texts; forever-db/corrections).
+// (Forever's Series box and quest texts; forever-db/corrections). The hand-in trip offers each follow-up the one
+// it hands in opens, so the chain goes on to its end.
 #[test]
 fn arachnit_s_report_the_ruins_of_lordaeron_pick_up_guide_of_a_level_23_orc_warrior_takes_no_unending_torment_before_the_run_after_it_the_abominable_head_goes_to_faranell_who_gives_the_next_one() {
 	if skip() {
@@ -613,7 +620,7 @@ fn arachnit_s_report_the_ruins_of_lordaeron_pick_up_guide_of_a_level_23_orc_warr
 	assert_eq!(accepts.iter().filter(|id| TORMENT.contains(id)).collect::<Vec<_>>(), Vec::<&i64>::new(), "no Unending Torment accept in the guide: {}", js_string(&before["accepts"]));
 	let after = dungeon_quests("ruins-of-lordaeron", &Dq { ready: vec![97288], ..orc.clone() });
 	assert_eq!(after["hand"], json!([97288]), "the Abominable Head is handed in after the run");
-	assert_eq!(after["follow"], json!([97289]), "Faranell then gives the next Unending Torment");
+	assert_eq!(after["follow"], json!([97289, 97290, 97291, 97292]), "Faranell then gives the rest of Unending Torment, to its end");
 }
 
 // #999 (lif3l3ss): Deathguard Kristof offers The Wrath of Rath'mael (92422) only after Rear Guard Patrol (99156,
@@ -701,4 +708,41 @@ fn geekmandem_s_report_from_stonetalon_peak_gnomeregan_s_pick_up_guide_takes_nei
 	for kept in [2930, 2924, 2922, 2923, 2926, 2927] {
 		assert!(accepts.contains(&kept), "{kept} is still picked up: {}", js_string(&gnomer["accepts"]));
 	}
+}
+
+// #4752 (Rek, Krol'dok Stronghold's pick-up guide): Rise Up!'s "Talk to Ogre Miner" goal stood at the miners' Codex
+// place, the middle of their spawns (26.6,34.3) with no height. It lies in the rock between the mine's tunnels, so
+// the walk went over the hill above (240 to 250) instead of in through the mouth. The place now stands on the
+// nearest miner (26.97,34.68), with that miner's height on the mine's floor.
+#[test]
+fn rek_s_report_krol_dok_s_ogre_miners_goal_stands_on_the_mine_s_floor_4752() {
+	if skip() {
+		return;
+	}
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: before("\"Scourge\"", "\"PRIEST\"", "\"Horde\"", 44, &[2548.0, 27.6, 36.84]),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local D, E = Polestar.Dungeons, Polestar.Engine
+D.Load()
+D.PickUp("kroldok-stronghold")
+stub.advance(0.25)
+local goal = false
+for _, s in ipairs(E.GetGuide().steps) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 95432 and g.t ~= "accept" and g.t ~= "turnin" and g.map == 2548 then goal = { x = g.x, y = g.y, z = g.z or "none" } end
+	end
+end
+emit({ goal = goal })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let goal = &out["goal"];
+	let z = goal["z"].as_f64().unwrap_or_else(|| panic!("the miners' goal has a height: {out}"));
+	assert!((179.0..=182.0).contains(&z), "the mine's floor, not the hill's: {out}");
+	let (x, y) = (goal["x"].as_f64().unwrap_or(0.0), goal["y"].as_f64().unwrap_or(0.0));
+	assert!((x - 26.97).abs() < 0.001 && (y - 34.68).abs() < 0.001, "on the nearest miner: {out}");
 }

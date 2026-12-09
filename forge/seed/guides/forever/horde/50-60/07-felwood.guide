@@ -3,6 +3,7 @@ title Felwood, Moonglade & Winterspring
 faction Horde
 levels 59-60
 zone Felwood
+# Hearthstone: no bind: the guide ends where it grinds, and Everlook's two stops are a short walk apart.
 # Built from the simulator's consensus route (Horde, visits 102-116) and
 # machine-checked with lint; not play-tested on Forever yet. The end of the
 # Horde leveling chain.

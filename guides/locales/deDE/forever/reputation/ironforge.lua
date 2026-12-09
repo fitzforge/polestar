@@ -93,7 +93,7 @@ return {
 	-- {npc:1388} Vagash
 	["The quarry: troggs, spies and {npc:1388}"] = "Der Steinbruch: Troggs, Spione und {npc:1388}",
 	-- {area:134} Gol'Bolar Quarry · {npc:1388} Vagash · {area:803} Amberstill Ranch
-	["The Dark Iron Spies lurk around Farsen's camp; the troggs dig in the {area:134}; {npc:1388}, a big snow leopard, prowls the hills above {area:803}."] = "Die Dark Iron Spies lauern um Farsens Lager; die Troggs graben im {area:134}; {npc:1388}, ein großer Schneeleopard, streift durch die Hügel oberhalb von {area:803}.",
+	["The Dark Iron Spies lurk around Farsen's camp; the troggs dig in the {area:134}; {npc:1388}, a big snow leopard, prowls the hills above {area:803}."] = "Die Spione der Dunkeleisenzwerge lauern um Farsens Lager; die Troggs graben im {area:134}; {npc:1388}, ein großer Schneeleopard, streift durch die Hügel oberhalb von {area:803}.",
 
 	-- Step 15: The Reports
 	-- {npc:1274} Senator Barin Redstone
@@ -130,15 +130,13 @@ return {
 	-- Step 22: Morgan's Vigil: hand in
 	-- {area:2418} Morgan's Vigil
 	["{area:2418}: hand in"] = "{area:2418}: abgeben",
-	-- {npc:9176} Gor'tesh · {area:249} Dreadmaul Rock
-	["Plant {npc:9176}'s head on the soft dirt mound at the top of {area:249}."] = "Pflanze den Kopf von {npc:9176} in den weichen Erdhügel oben auf {area:249}.",
 
 	-- Step 23: Ironforge: Archesonus again
 	-- {faction:47} Ironforge
 	["{faction:47}: Archesonus again"] = "{faction:47}: noch einmal Archesonus",
 	-- {area:1584} Blackrock Depths · {npc:9021} Kharan Mighthammer · {npc:9177} Oralius · {zone:1459} Alterac Valley · {faction:47} Ironforge · {item:17542} Coldtooth Supplies
 	-- plural, as words: Dark Iron Fanny Packs = {item:11468} Dark Iron Fanny Pack · Storm Crystals = {item:17423} Storm Crystal
-	["With a group, {area:1584} pays more: Archesonus's chain goes on with {npc:9021} (100) and The Fate of the Kingdom (Emperor Thaurissan, 150), and {npc:9177} takes 20 Dark Iron Fanny Packs from the dwarves inside (The Good Stuff, 100). {zone:1459}, from level 51, pays {faction:47} too: its one-time quests about 1,900 as your Stormpike standing grows (the {zone:1459} guide walks them), and inside the battle 25 for every 10 Irondeep or {item:17542} and 50 for 5 Storm Crystals, as often as you like."] = "Mit einer Gruppe zahlt {area:1584} mehr: Die Kette von Archesonus geht mit {npc:9021} (100) und The Fate of the Kingdom (Kaiser Thaurissan, 150) weiter, und {npc:9177} nimmt 20 Dark Iron Fanny Packs von den Zwergen darin (The Good Stuff, 100). {zone:1459} zahlt ab Stufe 51 ebenfalls {faction:47}: seine einmaligen Quests etwa 1.900, während dein Stormpike-Ruf wächst (der Guide zu {zone:1459} führt dich hindurch), und im Kampf selbst 25 für je 10 Irondeep oder {item:17542} und 50 für 5 Storm Crystals, beliebig oft.",
+	["With a group, {area:1584} pays more: Archesonus's chain goes on with {npc:9021} (100) and The Fate of the Kingdom (Emperor Thaurissan, 150), and {npc:9177} takes 20 Dark Iron Fanny Packs from the dwarves inside (The Good Stuff, 100). {zone:1459}, from level 51, pays {faction:47} too: its one-time quests about 1,900 as your Stormpike standing grows (the {zone:1459} guide walks them), and inside the battle 25 for every 10 Irondeep or {item:17542} and 50 for 5 Storm Crystals, as often as you like."] = "Mit einer Gruppe zahlt {area:1584} mehr: Die Kette von Archesonus geht mit {npc:9021} (100) und The Fate of the Kingdom (Kaiser Thaurissan, 150) weiter, und {npc:9177} nimmt 20 Dunkeleisengürteltaschen von den Zwergen darin (The Good Stuff, 100). {zone:1459} zahlt ab Stufe 51 ebenfalls {faction:47}: seine einmaligen Quests etwa 1.900, während dein Stormpike-Ruf wächst (der Guide zu {zone:1459} führt dich hindurch), und im Kampf selbst 25 für je 10 Irondeep oder {item:17542} und 50 für 5 Sturmkristalle, beliebig oft.",
 
 	-- Step 24: Winterspring: Enraged Wildkin
 	-- {npc:11755} Harlo Wigglesworth · {area:2255} Everlook · {npc:10301} Jaron Stoneshaper · {area:2253} Starfall Village · {area:2245} Mazthoril · {faction:47} Ironforge
@@ -167,6 +165,7 @@ return {
 	-- ["Dunemaul ogres (level 45-48) drop it here. The Auction House works too."] = "Oger der Dünenbrecher (Stufe 45-48) lassen ihn hier fallen. Das Auktionshaus geht auch.",
 	-- ["Keep handing in {quest:7806} until {faction:47} is Exalted. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "Gib weiter {quest:7806} ab, bis {faction:47} Ehrfürchtig ist. {item:14047}: Dunkle Adepten und Schattenmagier (Stufe 58-60) im Gebiet {zone:1423} oder das Auktionshaus.",
 	-- ["Keep handing in {quest:7806}, 20 {item:14047} at a time. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "Gib weiter {quest:7806} ab, jeweils 20 {item:14047}. {item:14047}: Dunkle Adepten und Schattenmagier (Stufe 58-60) im Gebiet {zone:1423} oder das Auktionshaus.",
+	-- ["Plant {npc:9176}'s head on the soft dirt mound at the top of {area:249}."] = "Pflanze den Kopf von {npc:9176} in den weichen Erdhügel oben auf {area:249}.",
 	-- ["Riverpaw Bandits and Taskmasters (level 16-18) drop it here. The Auction House works too."] = "Banditen und Zuchtmeister der Flusspfoten (Stufe 16-18) lassen ihn hier fallen. Das Auktionshaus geht auch.",
 	-- ["Syndicate Mercenaries at Stromgarde (level 31-32) drop it here. The Auction House works too."] = "Söldner des Syndikats bei Burg Stromgarde (Stufe 31-32) lassen ihn hier fallen. Das Auktionshaus geht auch.",
 	-- ["{npc:14723} takes cloth for {faction:47} in {faction:47}. The first donations of Wool, Silk, Mageweave and {item:14047} (60 cloth each) are done once and give the most reputation per cloth; after them, {quest:7806} repeats until Exalted. Exalted with another race's city lets you buy that race's mounts. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:14723} nimmt Stoff für {faction:47} an, in {faction:47}. Die ersten Spenden von Woll-, Seiden-, Magie- und {item:14047} (je 60 Stoff) gibt es nur einmal, und sie bringen den meisten Ruf pro Stoff; danach wiederholt sich {quest:7806} bis Ehrfürchtig. Ehrfürchtig bei der Hauptstadt eines anderen Volkes erlaubt dir, dessen Reittiere zu kaufen. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",

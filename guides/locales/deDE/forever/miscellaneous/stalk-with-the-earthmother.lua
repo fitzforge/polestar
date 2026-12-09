@@ -13,7 +13,7 @@ return {
 	-- Step 1: Boarton Shadetotem
 	-- {npc:205729} Boarton Shadetotem · {zone:1456} Thunder Bluff · {item:206159} Venture Co Disguise · {npc:3051} Supervisor Fizsprocket
 	-- plural, as words: Venture Co. Workers = {npc:2978} Venture Co. Worker
-	["{npc:205729} hides in stealth on the main mesa of {zone:1456}, south of its pool: walk to where the arrow points until his outline shows. He hands you the {item:206159}. The quest opens at level 4, but the mine holds Venture Co. Workers (level 8-9), Supervisors (9-10) and {npc:3051} (12): go at 9 or 10."] = "{npc:205729} versteckt sich getarnt auf der Hauptmesa von {zone:1456}, südlich des Teichs: Geh dorthin, wohin der Pfeil zeigt, bis seine Umrisse sichtbar werden. Er gibt dir die {item:206159}. Die Quest beginnt auf Stufe 4, aber in der Mine sind Venture Co. Workers (Stufe 8-9), Supervisors (9-10) und {npc:3051} (12): Geh mit Stufe 9 oder 10.",
+	["{npc:205729} hides in stealth on the main mesa of {zone:1456}, south of its pool: walk to where the arrow points until his outline shows. He hands you the {item:206159}. The quest opens at level 4, but the mine holds Venture Co. Workers (level 8-9), Supervisors (9-10) and {npc:3051} (12): go at 9 or 10."] = "{npc:205729} versteckt sich getarnt auf der Hauptmesa von {zone:1456}, südlich des Teichs: Geh dorthin, wohin der Pfeil zeigt, bis seine Umrisse sichtbar werden. Er gibt dir die {item:206159}. Die Quest beginnt auf Stufe 4, aber in der Mine sind Tagelöhner der Venture Co. (Stufe 8-9), Supervisors (9-10) und {npc:3051} (12): Geh mit Stufe 9 oder 10.",
 
 	-- Step 2: The Venture Co. Mine
 	-- {zone:1412} Mulgore · {area:360} The Venture Co. Mine · {object:403041} Blasting Supplies (no name in this language: may be words)
@@ -27,10 +27,10 @@ return {
 
 	-- Step 4: Windfury Cones
 	-- plural, as words: Windfury Cones = {item:206170} Windfury Cone
-	["Windfury Cones"] = "Windfury Cones",
+	["Windfury Cones"] = "Windzornzapfen",
 	-- {area:819} Windfury Ridge · {zone:1456} Thunder Bluff · {item:206176} Mortar and Pestle
 	-- plural, as words: Windfury Cones = {item:206170} Windfury Cone
-	["Windfury Cones lie on the ground under the harpies' nest trees on {area:819}, north-west of {zone:1456}; the harpies do not drop them. The Windfury Sorceresses (level 9-10) and Matriarchs (10-11) there stand close together: pick the cones from the edges. Once you have eight, use the {item:206176} to grind them."] = "Windfury Cones liegen am Boden unter den Nestbäumen der Harpyien auf {area:819}, nordwestlich von {zone:1456}; die Harpyien lassen sie nicht fallen. Die Windfury Sorceresses (Stufe 9-10) und Matriarchs (10-11) dort stehen dicht beieinander: Sammle die Zapfen an den Rändern auf. Hast du acht, zermahle sie mit dem {item:206176}.",
+	["Windfury Cones lie on the ground under the harpies' nest trees on {area:819}, north-west of {zone:1456}; the harpies do not drop them. The Windfury Sorceresses (level 9-10) and Matriarchs (10-11) there stand close together: pick the cones from the edges. Once you have eight, use the {item:206176} to grind them."] = "Windzornzapfen liegen am Boden unter den Nestbäumen der Harpyien auf {area:819}, nordwestlich von {zone:1456}; die Harpyien lassen sie nicht fallen. Die Zauberhexerinnen der Windfurien (Stufe 9-10) und Matriarchinnen der Windfurien (10-11) dort stehen dicht beieinander: Sammle die Zapfen an den Rändern auf. Hast du acht, zermahle sie mit dem {item:206176}.",
 	["the mortar takes all eight"] = "der Mörser nimmt alle acht",
 	-- {item:206175} Pine Salve
 	["grind the eight cones into the {item:206175}"] = "zermahle die acht Zapfen im {item:206175}",

@@ -223,7 +223,7 @@ A layout is the guide window's structure apart from its look (capability
 
 | Field | Type | Meaning |
 |---|---|---|
-| `hooks` | table | Structure hooks only: `guideLayout`, `guideRender`, `guidePlace`, `guideAnchor`, `guideTakes`, `guidePerson`, `guideInset`, `guideUpRow`, `guideShows`, `guideSpace`, and `guideTitle` (which title bar parts show), `guideRow` (a goal row's lines and columns) and `guideProgress` (where the progress shows) ([The guide window](#the-guide-window)). Same arguments and answers as a skin's. A colour a layout's hook sets is a token of the skin in use (`Theme.Color`, `Theme.Accent`). |
+| `hooks` | table | Structure hooks only: `guideLayout`, `guideRender`, `guidePlace`, `guideAnchor`, `guideTakes`, `guidePerson`, `guideInset`, `guideUpRow`, `guideShows`, `guideSpace`, and `guideTitle` (which title bar parts show), `guideRow` (a goal row's lines and columns) and `guideProgress` (where the progress shows), and the guide kinds' `guideKindRow` and `guideMeter` ([The guide window](#the-guide-window)), and `guideJourney`, `guideHere` and `cardLayout` (the Journey, While you're here and the heads-up card once they wrote or laid themselves out). Same arguments and answers as a skin's. A colour a layout's hook sets is a token of the skin in use (`Theme.Color`, `Theme.Accent`). |
 | `onApply`, `onLeave` | function(id), function(id, parts, live) | `onApply` runs when the layout comes into use. `onLeave` runs when it leaves, once for each guide window it dressed: the live window's parts with `live` true, then each copy's that draws with the layout in use (the settings preview) with `live` false; once with no parts before the window is built. Each call gives that window back its own look; the live window's also takes back what the layout made outside any guide window. A guide window's frame carries `psGuideWindow = true`. |
 | `preset` | table | Its card in the guide window's Presets (capability `layouts.preset`): `{ label, help, set }`. `label` (1-40 characters, the layout's `name` when unset) and `help` (at most 200) are text; `set` holds look settings as a skin's `preset` does, and may name the skin the layout is drawn for (`ui.skin`), never `ui.layout`. Picking the card chooses the layout (`Polestar.Theme.SetLayout(id)`, loading its addon), then writes `set`; picking one of Polestar's own cards goes back to Polestar's own layout, `set`'s values still in place back to their defaults. The card is checked while the layout is in use. |
 | `defaults` | table | The layout's defaults for Polestar's settings: `{ ["guideWindow.tabs"] = false, ["ui.upcomingOpen"] = true, ... }`. Each key is a setting Polestar has, except `ui.layout` and `ui.skin`, which stay the player's; each value has the type of Polestar's default (a boolean for a switch, a number for a size, a string for a choice). A setting whose default is `false` takes `false`, a colour (`guideWindow.targetBarColor`, `progressColor`, `bgColor`), `true` (a switch off by default: `guideWindow.hideTaxi`) or a number (`guideWindow.bgOpacity`). |
@@ -888,6 +888,17 @@ own colours otherwise.
 | `pinRing` | the rim of Polestar's map pins and the tint of the map marks' medallions, where neither the pin nor the player's medallion colour gives one | none (the art as drawn) |
 | `pinFill` | the fill of Polestar's map pins where the pin has no colour of its own, and the numbered pins of the steps ahead while their colour setting is on its default | the accent |
 
+### The guide kinds' colours (skins only)
+
+A profession guide's recipe colour, the client's skill-up arrow where it has none
+(capability `guideParts.kind`). A skin may give its own; without them each is
+the game's colour held to the subject colours' 4.5:1 on the lightest place a
+name sits, so a light skin's come out darker.
+
+| Token | Where | Default |
+|---|---|---|
+| `craftOrange`, `craftYellow`, `craftGreen`, `craftGrey` | the recipe's skill-up arrow where the client has none (every craft a point; most; some; none) | the game's `#ff8040`, `#ffe14d`, `#40bf40`, `#a0a0a0`, lifted |
+
 ### The game looks' own (skins only)
 
 Read only by Hearth's and the game looks' painters; a skin on `polestar` or
@@ -984,7 +995,7 @@ A skin may paint any kind itself through `paint.<kind>`:
 | `sidebar` | the settings' and guide menu's sidebar | |
 | `inset` | wells inside a window | |
 | `button` | buttons, cards, rows that act as buttons | `psTextButton` (a text button, as opposed to a card or row) |
-| `tile` | action tiles | |
+| `tile` | action tiles: the settings' resets, the hand-in card on Free mode's Your quests page | |
 | `dropdown` | dropdown controls | |
 | `editbox` | edit boxes | `psFocused` (has the cursor) |
 | `checkbox` | check boxes (the base builds the box in `frame.psSkin.box`) | |
@@ -1164,16 +1175,44 @@ by and to restyle (capability `guideParts`): `window`, `strip` (the tabs),
 edge style's tabs), `tabSide` (the Down the left side style's tabs; each of
 these three is nil until its style is first drawn, and is in the parts from that layout's
 `guideLayout` on), `nav` (the step bar),
-`body`, `card` (the step), `last` (the steps before this one over the header, as many as
+`body` (the parts under the bars; the scroll child of `view`, its area
+between the bars, which scrolls it past the height cap), `view`, `card` (the step), `last` (the steps before this one over the header, as many as
 `guideWindow.lastSteps` asks, 0 to 5, and never more than come before:
 `psCount` the rows shown, `Rows` the rows, pooled, the oldest first, each
 with `psIndex` the step, `psStatus` `"done"`, `"skipped"` or the step's
 status, `Num`, `Icon`, `Text`), `person` (its header), `goals` (the scroll of
 goal rows), `rows` (the goal rows, pooled), `tip`,
-`after` ("Then:"), `along`, `upnext`, `empty` (no guide), `band` (the house
+`after` ("Then:"), `along` (Along the way: `Label`, `Rule` and `Rows`, its rows, pooled, each with `Icon` and
+`Text`: laid out at every layout, their words written anew at every render, so a `guideRender` hook dresses
+them again), `upnext`, `empty` (no guide), `band` (the house
 band), `banner`, `foot` (the progress), `line` (its bar), `here` (While
-you're here). One table, the same every time; nil before the window is
+you're here), `journey` (the Journey, capability `guideParts.journey`: nil
+until the panel is first built, with a route to show, and in the parts from
+that layout's `guideLayout` on. On it by name: its header `Head` with
+`Label`, `Time`, `Dot`, `Dist`, the chevron `Icon` and the `Close` of a
+point of your own; `Dest`, the destination's line; `More`, the "more steps"
+line; `Rows`, the steps' rows, pooled, each with `Num`, `Icon`, `Text`,
+`Time`, `Sub` (the line under it) and `Bar` (beside the step you are on)).
+One table, the same every time; nil before the window is
 built.
+
+A guide kind's regions (a profession, reputation or dungeon guide; capability
+`guideParts.kind`) are parts too, under their ids, from their first showing on:
+`meter` (the skill or standing: `Name`, `Value`, `Max`, `Line`, its bar `Bar`
+with `Track`, `Seg` (what is still to go, lit) and `Fill`), `stretch` (a
+profession's craft step: one goal row `Row`), `get` (a get step: the item's
+goal rows `Items` and its ways' rows `Ways`, pooled), `shopping` (the folded
+shopping list: its row `Head`, the materials `Rows`, pooled, and the `Buy`
+button), `turnin` (a reputation guide's turn-in, on its card `Card`), `more`
+(the guide's other quests for the faction: `Rows`), and the dungeon kind's
+`brief`, `ready`, `skipped` and `tracker`. The goal rows are the
+goals area's own (they go to `guideRow` too); the cards are painted as
+`button`; a look that does nothing for them draws them its own way.
+
+The regions add names to three hooks of the table below. `guidePlace` is
+also asked for `"meter"`, `"stretch"`, `"get"`, `"shopping"`, `"turnin"`,
+`"more"`, the dungeon kind's `"brief"`, `"ready"` and `"skipped"` and the hand-in trip's `"nextrun"` (Atlas takes the
+turn-in into its cards above the window).
 
 `Theme.GuideReach(window)` (capability `guideReach`) answers how far that
 window's own parts stand past its top and bottom edges, in its units: the On
@@ -1195,17 +1234,21 @@ your pieces in that window's store, as Aurora does: a hook that reaches for
 |---|---|---|---|
 | `guideTitle` | `function(nav, parts)` | after the guide window's style is applied (a skin, theme or window style change), not in the transparent window; the Looks page's preview calls it too, with its own parts | `nav`: the navigator frame (the row with the step count and the menu). `parts`, each in the base's state when the hook runs: `bar` (the title bar texture, a `sky` to `skyBottom` gradient, shown on Hearth), `close` (a close square in `closeFill`, `closeEdge` and `closeGlyph` that hides the window, hidden), `rule` (the line under the navigator), `band` (the house band behind the bars, shown on the Polestar base), `menuRight` (the menu button's inset from the right edge, `8`). Show or hide parts and set `parts.menuRight`: `26` leaves room for the close square. With the bar shown, the rule takes `titleLine`. |
 | `guideRow` | `function(row, goal, info)` | after Polestar painted a goal row, at every render and repaint, for each row shown | `row`: the row. Rows are pooled: the same row shows other goals later, so set every piece you use each time. `goal`: the goal it shows (fields below). `info`: `current` (the goal the arrow is on), `done`, `skipped` (booleans; the same table each time). |
+| `guideKindRow` | `function(row, item, info)` | after Polestar painted a row of a guide kind's region, at every render | `row`: the row (pooled: set every piece you use each time). `item`: the item or quest it shows. `info`: `kind` (`"supply"` a material, `"more"` another quest for the faction, `"ready"`, `"skipped"`, `"nextrun"` (a row of the hand-in trip's next-run choice: `option` `"pick"`, `"done"` or `"left"`, its head without one), `"objective"` the dungeon tracker's), `done`, `current` (the row the step works on), `way` (a material's: `"buy"`, `"gather"`, `"vendor"` or `"make"`). |
+| `guideMeter` | `function(meter, info)` | after Polestar painted a guide kind's meter, at every render | `meter`: the meter part. `info`: `kind` (`"skill"` or `"rep"`), `frac` (the value's share, 0-1), `seg` (`{ a, b }`: a reputation turn-in's gain, lit from `a` to `b`; nil for a skill), `bar` (the bar), and `pair` (a paired guide's meter: called once for each of its two skills, `1` the gathering skill and `2` the crafting one, each with its own `bar` and `frac`). |
 | `guideLayout` | `function(parts, width, y)` -> height | at every layout of the window (a step, a size or a setting changed), after Polestar placed its parts | `parts`: the window's, as `GuideParts()` gives the live window's. `width`: the window's width. `y`: how far down the body Polestar's parts reach. Place your own frames from `y` down and answer the height they take (a number; nothing or 0 for none): the window grows by it. |
 | `guideRender` | `function(view, parts)` | after every render of the window | `view`: the step on screen (`index`, `title`, `note`, `status`, `goals`: the goals below), or nil when the window shows no step (no guide open, a guide finished). `parts`: the window's, as for `guideLayout`. |
 | `guideProgress` | `function(foot, frac)` | after the progress is painted (every render) | `foot`: the progress part (its bar is `GuideParts().line`). `frac`: how much of the guide is done, 0-1. |
 | `guideAnchor` | `function()` -> frame | each time the heads-up card is placed on the window's edge | Answer a frame of yours (your own cards above the window) and the heads-up card sits on its edge instead of the window's; nil keeps the window's. Not asked while the player gives the card a spot of its own. |
 | `guideTab` | `function(button, parts, active)` | after Polestar painted a tab of the strip, at every render of the strip and repaint | `button`: the tab. `parts`: `selected` (the active tab's wash), `bar` (its line), `label`, `range` (the guide's levels), `icon`, `close`. The On the top edge and Down the left side styles' icon tabs run it too, with `selected`, `bar`, `icon` and `style` (`"edge"` or `"strip"`). `active`: whether it is the tab in view. In compact mode the strip is slim (18 px tall, or your `guideTabs` height when lower), whatever the tab style: the tab is that tall and `range` is hidden; size anything you draw from the button. |
-| `guidePlace` | `function(name, frame, width, height)` -> true | at every layout, for each part about to be placed, laid out and shown | `name`: `"tip"` (the step's tip, in the card), `"banner"`, `"here"` (While you're here), `"after"` ("Then:"), `"along"`, `"upnext"`, `"party"`, `"xp"`. `frame`: that part; `width`: the window's; `height`: the part's. Answer `true` and the window leaves the part out, its height too: place it yourself (`SetParent`, `SetPoint`), on a card of yours above the window for example. Answer anything else and the window places it; a part you moved under a frame of yours goes back under its own then. |
+| `guidePlace` | `function(name, frame, width, height)` -> true | at every layout, for each part about to be placed, laid out and shown | `name`: `"tip"` (the step's tip, in the card), `"banner"`, `"here"` (While you're here), `"after"` ("Then:"), `"along"`, `"upnext"`, `"party"`, `"xp"`, `"journey"` (the Journey). `frame`: that part; `width`: the window's; `height`: the part's. Answer `true` and the window leaves the part out, its height too: place it yourself (`SetParent`, `SetPoint`), on a card of yours above the window for example. Answer anything else and the window places it; a part you moved under a frame of yours goes back under its own then. |
 | `guideMenu` | `function(items, button)` | each time the window's menu opens (the list is made anew every time) | `items`: the entries, `{ text, icon?, checked?, disabled?, onClick?, tip?, color? }` or `{ separator = true }` (`icon` a glyph name), the first one the window's toggle bar `{ bar = { { text, icon, checked?, onClick }, ... }, caption }`; add, remove or reorder them. `button`: the menu button. |
 | `guideTakes` | `function(goal)` -> true | at every render, for each goal of the step about to be listed as a row | `goal`: the goal (the fields below). Answer `true` and the window leaves it out of its rows: show it on a card of yours (an optional goal, for example). Anything else keeps it. Only the rows change: the step, its progress and the arrow still count the goal. |
 | `guidePerson` | `function(person, width, height)` -> height | at every layout of a step, after Polestar laid out the step's header (the person or place the step is at) | `person`: the header (`GuideParts().person`), its pieces `Name`, `Where`, `Why`, `Level` and `Icon` placed and sized. `width`: the room for its text. `height`: the height Polestar gave it. Move or restyle its pieces and answer the height it takes (a number, 0 or more); anything else keeps Polestar's. |
 | `guideInset` | `function(name)` -> x | at every layout of a step, for each part that may be set in | `name`: `"card"` (the step's card: its header, goals and tip) or `"upnext"` (Up next). Answer a number above 0 and the part starts that far in from the window's left edge, narrower by as much (room for a rail of yours down the left side, for example); anything else keeps it at the edge. |
 | `guideUpRow` | `function(row, view, index)` | after Polestar painted an Up next row, at every render, for each step Up next lists | `row`: the row (its pieces `Num`, `Icon`, `Text`). Rows are pooled: the same row shows other steps later, so set every piece you use each time. `view`: the step it shows (as `guideRender`'s `view`). `index`: that step's number in the guide. |
+| `guideJourney` | `function(journey)` | after the Journey wrote its rows (a new route, a leg done, a setting or the theme changed; not on its once-a-second countdown, which writes only the times), the live window's only. A route of the same shape as the last needs no layout of the window, so no `guideLayout` follows it: this is where a row's pieces you moved are put right again | `journey`: the Journey's frame (`GuideParts().journey`, its pieces above). Rows are pooled, and Polestar anchors a row's pieces once, when it makes the row: set every piece you use each time, and put back on leaving (`onLeave`) what you anchored yourself. A preview's sample Journey is painted inside its window's layout, before `guideLayout`. |
+| `guideHere` | `function(here, width)` | after While you're here laid out its heading and rows: inside the window's layout (before `guideLayout`), and when the panel lays itself out alone (a distance changed and its height held), where no `guideLayout` follows | `here`: the panel (`GuideParts().here`: `Label`, `Rows`, each with `Icon`, `Text`, `Sub`, `Dist`, `Close`). `width`: the window's. Polestar anchors the heading and every row's pieces anew each time, so place yours again each time. |
 | `guideShows` | `function(name, default)` -> boolean | each time the window decides whether to show a part its mode or its settings choose for it | `name`: `"tip"` (the step's tip; `default` false in compact mode, true otherwise; never shown with the player's tips off), `"done"` (the step's finished goals kept in place as rows instead of folded into one "✓ N done" line; `default` false), `"upnextHead"` (Up next's heading; `default` true; without it Up next's rows always show), `"goalScroll"` (the goals area scrolls once the window reaches its cap; `default` true; false lets the window grow to hold every goal), `"classCardLater"` (the class quest card on the chain's later steps in the guide; `default` true; false shows it on the chain's first step only), `"along"` (Along the way and Still to do; `default` false in compact mode, true otherwise), `"xp"` (the XP row; `default` false in compact mode, true otherwise), `"journey"` (the Journey; `default` false in compact mode, true otherwise; never shown with nav.journeySteps off), `"markWash"` (the row the arrow points at, a goal row or a row of its own marked with `Polestar.UI.GuideFrame.MarkRow(row, on)`, is lit by a wash in the target bar colour fading across it in every look, without the bar; the transparent style keeps the bar; `default` false: the bar, lit as well in the house look only). `"kitHeader"` (the game looks' quest tracker band behind the step's title, Forever and Blizzard; `default` true), `"ornament"` (a look's art in the guide window's top right corner, such as Waymark's compass rose; a look asks it itself with `Theme.SkinHookValue("guideShows", "ornament", true)` before drawing there; `default` true). `default`: Polestar's own choice. Answer `true` or `false`; anything else keeps `default`. A later Polestar may ask for more names: answer `default` for a name you do not know. |
 | `guideSpace` | `function(name, px, ...)` -> px | at every layout of a step, for each gap or height it names | `name`: `"upRow"` (an Up next row, one line tall, `px` 24 by default), `"lastRow"` (a row of the steps before, one line tall; `px` the look's `"upRow"` answer), `"upnextFoot"` (the room under Up next's rows, 6), `"tipPad"` (the tip's room above and below its text, 6), `"tipGap"` (the tip's gap under the goals, 2), `"xpRow"` (the XP row's height for one line, 28), `"xpRoom"` (the width its line has before the row takes a second line; the hook's third argument is the window's width), `"litInset"` (how far in from the goal row's sides a game look's lit card stands behind the goal to do now, Forever, Blizzard and Classic; `px` the look's `guideLitInset`). `px`: Polestar's own, the player's sizes on it. Answer a number of 0 or more and the part takes it (answer `px + 4` for 4 more); anything else keeps `px`. Out of compact mode a size the player set for it (Options > Guide window, Parts: `guideWindow.upRowHeight`, `lastRowHeight`, `tipSpace`, `tipPadding`, `xpRowHeight`, each the whole size in px) stands over the answer; a layout's look for them goes in its `defaults`. |
 
@@ -1273,8 +1316,10 @@ assert(Theme.RegisterSkin("ref-dense", {
 | Hook | Signature | When | What you get |
 |---|---|---|---|
 | `card` | `function(frame, kind, parts)` | after the card's look is applied: it shows, a setting or the skin changed | `kind`: `"headsup"` (the heads-up card above or below the guide window: a class quest or a dungeon ready) or `"classcard"` (the class quest card in the guide window). `parts`: `titles` and `bodies` (lists of the font strings Polestar sizes as titles and bodies), `accents` (a list of the regions it colours in the accent; may be empty). |
+| `cardLayout` | `function(frame, kind, width)` | after Polestar laid the heads-up card's pieces out: each time it is placed on the window's edge, filled, or its look or size changes (a settings preview's copy too) | `kind`: `"headsup"`. `frame`: the card, its pieces on it by name: `Title`, `Head` (the line over it), `Giver`, `Route`, the medallion (`Ring`, `Disc`, `Icon`), `Badge`, the spell icons (`SpellRow`, a list, and `SpellMore`), `Stripe`, `Rule`, `Close`, `Extra` and the buttons `Open`, `ShowMe`, `Later`, `Act`, `More` and `Off`, each shown or hidden for what the card says. `width`: the width it was laid out at, in its own units. Polestar anchors every piece anew each time, so move yours each time; when that changes the room the card takes, set its height (`frame:SetHeight`), which the placing reads next. The card's structure, where `card` is its look: a layout may set this one. |
 | `toast` | `function(frame, kind, parts)` | the same, for the toasts | `kind`: `"rare"` (the rare alert), `"transport"` (the heads-up before a boat, zeppelin or tram comes in), `"whilehere"` (While you're here, while the guide window is hidden). `parts` as the cards'. |
 | `actionButton` | `function(button, kind, parts, hover)` | after Polestar painted the button, and as the mouse enters and leaves it | `kind`: `"item"`, `"hearth"`, `"target"`, `"rare"`, `"bag"` (the action buttons), `"targetRow"` and `"targetMark"` (the target list's rows and the Polestar mark in the target button's place), `"travel"` (the arrow's travel button), `"launcher"` (the floating button). `parts`: `ground`, `icon`, `highlight`, and where the button has them `cooldown`, `count`, `hotkey`, `label`, `badge`, `glow`; a target list row also `note` (the item line), `crosshair` (behind the portrait), `wash` and `flash` (its green while one is close), and in the portrait styles `bar` (its kind's colour along its foot) and `badge` (under how many are left). `hover`: the mouse is on it. |
+| `trackerPlace` | `function(name, frame, width, height)` -> true | at every layout of the dungeon tracker (`PolestarDungeonTracker`, floating, or docked in the guide window inside a dungeon), for each of its parts | `name`: `"loot"` (the amber "Loot <item> from <boss>" reminders), `"quests"` (the quests held for this dungeon, their objectives with live counts). No other name is asked: a hook that still handles `"bosses"` (the try builds' boss list) is harmless. `frame`: that part, child of the tracker (or of the guide window's region); `width`: the tracker's; `height`: the part's. Answer `true` and the tracker leaves the part out, its height too: place it yourself (Atlas stacks the two as cards). A part with nothing in it (no reminder, or Only what's left with nothing left) comes hidden, `height` 0: take away what you placed for it (the tracker's head comes back); the answer does not count. The part keeps its own rows; its heading (`frame.Label`, `frame.Right`) is yours to hide, and `frame.psHeadH` is the room it kept over its rows for that heading (none with Only what's left): a heading of yours stands there. A layout that answers `true` for `"quests"` also takes the tracker's head away (the dungeon's name, its count and time: its cards say them), and the floating frame shrinks to a 1px anchor (`frame.psHeadless`) the cards stand on and, handed `frame.psDrag` to `Polestar.DragWindow`, move. The reminders' ground is each reminder's `Face` (a frame under its text): hide it where the reminder stands on a card of yours. Mostly a layout's hook: the layout's runs, else the skin's. |
 
 ```lua
 local ADDON = ...
@@ -1486,6 +1531,8 @@ version 1, the API's preview before it.
 | `preset` | `preset`, and the functions that apply and undo it |
 | `guideParts` (**2**) | `Theme.GuideParts()` |
 | `guideReach` (**2**) | `Theme.GuideReach(window)` |
+| `guideParts.kind` (**2**) | the guide kinds' regions: their parts in `Theme.GuideParts()`, the hooks `guideKindRow` and `guideMeter`, their `guidePlace` and `guideSpace` names, the tokens `craftOrange`, `craftYellow`, `craftGreen` and `craftGrey` |
+| `guideParts.journey` (**2**) | the Journey among `Theme.GuideParts()` (`journey`, its pieces by name on its frame), and the hooks `guideJourney` and `guideHere` |
 | `variants` (**2**) | `variants`, `defaultVariant`, `SkinVariants`, `SkinVariant`, the variant cards |
 | `resolve` (**2**) | `resolve` |
 | `shadow` (**2**), `artTint` (**2**) | those skin fields |
@@ -1498,7 +1545,7 @@ version 1, the API's preview before it.
 | `theme.functions` (**2**) | the [Theme functions](#other-theme-functions-a-skin-may-use) under the version promise |
 | `surfaces.window`, `surfaces.guide`, `surfaces.toast`, `surfaces.panel`, `surfaces.sidebar`, `surfaces.inset`, `surfaces.button`, `surfaces.tile`, `surfaces.dropdown`, `surfaces.editbox`, `surfaces.checkbox`, `surfaces.tab`, `surfaces.close`, `surfaces.scrollbar` | each painter kind |
 | `surfaces.arrow`, `surfaces.pin`, `surfaces.guideTitle` | those hooks |
-| `surfaces.guideRow`, `surfaces.guideLayout`, `surfaces.guideRender`, `surfaces.guideProgress`, `surfaces.guideAnchor`, `surfaces.guideTab`, `surfaces.guidePlace`, `surfaces.guideMenu`, `surfaces.guideTakes`, `surfaces.guidePerson`, `surfaces.guideInset`, `surfaces.guideUpRow`, `surfaces.guideShows`, `surfaces.guideSpace`, `surfaces.card`, `surfaces.toast`, `surfaces.actionButton` (**2**) | those hooks |
+| `surfaces.guideRow`, `surfaces.guideLayout`, `surfaces.guideRender`, `surfaces.guideProgress`, `surfaces.guideAnchor`, `surfaces.guideTab`, `surfaces.guidePlace`, `surfaces.guideMenu`, `surfaces.guideTakes`, `surfaces.guidePerson`, `surfaces.guideInset`, `surfaces.guideUpRow`, `surfaces.guideShows`, `surfaces.guideSpace`, `surfaces.guideKindRow`, `surfaces.guideMeter`, `surfaces.guideJourney`, `surfaces.guideHere`, `surfaces.cardLayout`, `surfaces.card`, `surfaces.toast`, `surfaces.actionButton` (**2**), `surfaces.trackerPlace` (0.4.4) | those hooks |
 
 Note `surfaces.toast` names both the `toast` painter kind and the `toast`
 hook: both are in version 2. A later Polestar adds capabilities without

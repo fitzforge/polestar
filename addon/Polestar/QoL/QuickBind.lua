@@ -399,12 +399,12 @@ local function open()
 	if not ticker then
 		ticker = CreateFrame("Frame")
 		local since = 0
-		ticker:SetScript("OnUpdate", function(_, elapsed)
+		ticker:SetScript("OnUpdate", ns.Hook("update QuickBind ticker", function(_, elapsed)
 			since = since + (elapsed or 0)
 			if since < TICK then return end
 			since = 0
 			tick()
-		end)
+		end))
 	end
 	ticker:Show()
 	tick()

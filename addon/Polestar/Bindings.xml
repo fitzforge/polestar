@@ -17,6 +17,9 @@
 	<Binding name="POLESTAR_MENU" category="Polestar">
 		Polestar.Bindings.Menu()
 	</Binding>
+	<Binding name="POLESTAR_GOTO" category="Polestar">
+		Polestar.Bindings.GoTo()
+	</Binding>
 	<Binding name="POLESTAR_OPTIONS" category="Polestar">
 		Polestar.Bindings.Options()
 	</Binding>
@@ -41,11 +44,28 @@
 	<Binding name="POLESTAR_MARK_KEEP" category="Polestar">
 		Polestar.Bindings.MarkKeep()
 	</Binding>
+	<Binding name="POLESTAR_GF_SEARCH" category="Polestar">
+		Polestar.GroupFinder.Search()
+	</Binding>
+	<Binding name="POLESTAR_GF_PANEL" category="Polestar">
+		Polestar.GroupFinder.Toggle()
+	</Binding>
+	<Binding name="POLESTAR_GF_ANNOUNCE" category="Polestar">
+		Polestar.GroupFinder.Announce()
+	</Binding>
+	<Binding name="POLESTAR_GF_HELLO" category="Polestar">
+		Polestar.GroupFinder.Hello()
+	</Binding>
+	<Binding name="POLESTAR_GF_GOODBYE" category="Polestar">
+		Polestar.GroupFinder.Goodbye()
+	</Binding>
 	<Binding name="CLICK PolestarQuestItemButton:LeftButton" category="Polestar"/>
 	<Binding name="CLICK PolestarTargetButton:LeftButton" category="Polestar"/>
+	<Binding name="CLICK PolestarTargetButton:RightButton" category="Polestar"/>
 	<Binding name="CLICK PolestarRareButton:LeftButton" category="Polestar"/>
 	<Binding name="CLICK PolestarHearthButton:LeftButton" category="Polestar"/>
 	<Binding name="CLICK PolestarStepButton:LeftButton" category="Polestar"/>
+	<Binding name="CLICK PolestarStepButton:RightButton" category="Polestar"/>
 	<Binding name="CLICK PolestarTravelButton:LeftButton" category="Polestar"/>
 	<Binding name="CLICK PolestarBagButton:LeftButton" category="Polestar"/>
 </Bindings>

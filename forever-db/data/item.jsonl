@@ -2456,12 +2456,12 @@
 {"id":3822,"name":"Runic Darkblade"}
 {"id":3823,"name":"Lesser Invisibility Potion"}
 {"id":3824,"name":"Shadow Oil"}
-{"id":3825,"name":"Elixir of Fortitude"}
+{"id":3825,"name":"Elixir of Lesser Fortitude"}
 {"id":3826,"name":"Mighty Troll's Blood Potion"}
 {"id":3827,"name":"Mana Potion"}
 {"id":3828,"name":"Elixir of Detect Lesser Invisibility"}
 {"id":3829,"name":"Frost Oil"}
-{"id":3830,"name":"Recipe: Elixir of Fortitude"}
+{"id":3830,"name":"Recipe: Elixir of Lesser Fortitude"}
 {"id":3831,"name":"Recipe: Mighty Troll's Blood Potion"}
 {"id":3832,"name":"Recipe: Elixir of Detect Lesser Invisibility"}
 {"id":3833,"name":"Adept's Cloak"}
@@ -7856,10 +7856,10 @@
 {"id":10684,"name":"Colossal Parachute"}
 {"id":10685,"name":"Monster - Mace2H, Kazon's Maul"}
 {"id":10686,"name":"Aegis of Battle"}
-{"id":10687,"name":"Empty Vial Labeled #1"}
-{"id":10688,"name":"Empty Vial Labeled #2"}
-{"id":10689,"name":"Empty Vial Labeled #3"}
-{"id":10690,"name":"Empty Vial Labeled #4"}
+{"id":10687,"name":"Empty Vial Labeled #1","quest_item":true}
+{"id":10688,"name":"Empty Vial Labeled #2","quest_item":true}
+{"id":10689,"name":"Empty Vial Labeled #3","quest_item":true}
+{"id":10690,"name":"Empty Vial Labeled #4","quest_item":true}
 {"id":10691,"name":"Filled Vial Labeled #1","quest_item":true}
 {"id":10692,"name":"Filled Vial Labeled #2","quest_item":true}
 {"id":10693,"name":"Filled Vial Labeled #3","quest_item":true}
@@ -17681,10 +17681,10 @@
 {"id":213553,"name":"Tear of Theradras"}
 {"id":213554,"name":"Vial of Crystal Water","quest_item":true}
 {"id":213558,"name":"Elemental Salve","quest_item":true}
-{"id":213562,"name":"Bug Catching Net"}
-{"id":213563,"name":"Field Guide"}
+{"id":213562,"name":"Bug Catching Net","quest_item":true}
+{"id":213563,"name":"Field Guide","quest_item":true}
 {"id":213564,"name":"Scroll of Minor Evocation"}
-{"id":213565,"name":"Entomology Starter Kit"}
+{"id":213565,"name":"Entomology Starter Kit","quest_item":true}
 {"id":213566,"name":"Arbor Tarantula Specimen","quest_item":true}
 {"id":213567,"name":"Flesh Picker Specimen","quest_item":true}
 {"id":213568,"name":"Hay Weevil Specimen","quest_item":true}
@@ -17855,14 +17855,17 @@
 {"id":217497,"name":"Narpas Sword"}
 {"id":217609,"name":"Talisman of Kazdor","quest_item":true}
 {"id":217693,"name":"Invisibility Potion"}
+{"id":217716,"name":"Vile Concoction"}
 {"id":217717,"name":"Hollow Emblem"}
 {"id":217718,"name":"Emblem of Blood Magic"}
 {"id":217719,"name":"Blood Magic Essence"}
 {"id":217720,"name":"Offering of Flesh"}
 {"id":217721,"name":"Offering of Bone"}
+{"id":217727,"name":"Ward of the Dead"}
 {"id":217736,"name":"Rune of the Coterie"}
 {"id":217737,"name":"Modified Talisman","quest_item":true}
 {"id":219147,"name":"Rune of Grace"}
+{"id":219343,"name":"Filcher's Cowl"}
 {"id":219345,"name":"Infernal Lasso"}
 {"id":219399,"name":"Nightmare Moss"}
 {"id":219401,"name":"Cold Iron Ore"}
@@ -18467,6 +18470,7 @@
 {"id":226679,"name":"Timeless Wanderer's Insights"}
 {"id":226680,"name":"Rune of the First Warrior"}
 {"id":226694,"name":"Rune of Defense Specialization"}
+{"id":226697,"name":"Red Bag"}
 {"id":226698,"name":"Vertically Composited Patch Hampler","quest_item":true}
 {"id":226699,"name":"Brass-fitted Flam-Tamp Flange","quest_item":true}
 {"id":226772,"name":"Feralheart Sash"}
@@ -18501,6 +18505,14 @@
 {"id":226802,"name":"Feralheart Grips"}
 {"id":226803,"name":"Feralheart Treads"}
 {"id":226804,"name":"Feralheart Armor"}
+{"id":226815,"name":"Feralheart Wrists"}
+{"id":226816,"name":"Feralheart Waist"}
+{"id":226817,"name":"Feralheart Shoulders"}
+{"id":226818,"name":"Feralheart Legs"}
+{"id":226819,"name":"Feralheart Helm"}
+{"id":226820,"name":"Feralheart Gloves"}
+{"id":226821,"name":"Feralheart Boots"}
+{"id":226822,"name":"Feralheart Chest"}
 {"id":226825,"name":"Darkmantle Tunic"}
 {"id":226826,"name":"Darkmantle Spaulders"}
 {"id":226827,"name":"Darkmantle Pants"}
@@ -18509,6 +18521,14 @@
 {"id":226830,"name":"Darkmantle Bracers"}
 {"id":226831,"name":"Darkmantle Footpads"}
 {"id":226832,"name":"Darkmantle Belt"}
+{"id":226845,"name":"Darkmantle Wrists"}
+{"id":226846,"name":"Darkmantle Waist"}
+{"id":226847,"name":"Darkmantle Shoulders"}
+{"id":226848,"name":"Darkmantle Legs"}
+{"id":226849,"name":"Darkmantle Helm"}
+{"id":226850,"name":"Darkmantle Gloves"}
+{"id":226851,"name":"Darkmantle Boots"}
+{"id":226852,"name":"Darkmantle Chest"}
 {"id":226856,"name":"Guided Buoyancy Accelerant","quest_item":true}
 {"id":226857,"name":"Battleboots of Heroism"}
 {"id":226858,"name":"Spaulders of Heroism"}
@@ -18526,6 +18546,14 @@
 {"id":226870,"name":"Handguards of Heroism"}
 {"id":226871,"name":"Sabatons of Heroism"}
 {"id":226872,"name":"Chestguard of Heroism"}
+{"id":226873,"name":"Wrists of Heroism"}
+{"id":226874,"name":"Waist of Heroism"}
+{"id":226875,"name":"Shoulders of Heroism"}
+{"id":226876,"name":"Legs of Heroism"}
+{"id":226877,"name":"Helm of Heroism"}
+{"id":226878,"name":"Gloves of Heroism"}
+{"id":226879,"name":"Boots of Heroism"}
+{"id":226880,"name":"Chest of Heroism"}
 {"id":226881,"name":"Beastmaster's Treads"}
 {"id":226882,"name":"Beastmaster's Pants"}
 {"id":226883,"name":"Beastmaster's Gauntlets"}
@@ -18534,6 +18562,14 @@
 {"id":226886,"name":"Beastmaster's Tunic"}
 {"id":226887,"name":"Beastmaster's Cap"}
 {"id":226888,"name":"Beastmaster's Belt"}
+{"id":226897,"name":"Beastmaster's Wrists"}
+{"id":226898,"name":"Beastmaster's Waist"}
+{"id":226899,"name":"Beastmaster's Shoulders"}
+{"id":226900,"name":"Beastmaster's Legs"}
+{"id":226901,"name":"Beastmaster's Helm"}
+{"id":226902,"name":"Beastmaster's Gloves"}
+{"id":226903,"name":"Beastmaster's Boots"}
+{"id":226904,"name":"Beastmaster's Chest"}
 {"id":226905,"name":"Deathmist Belt"}
 {"id":226906,"name":"Deathmist Robe"}
 {"id":226907,"name":"Deathmist Bracers"}
@@ -18542,6 +18578,14 @@
 {"id":226910,"name":"Deathmist Leggings"}
 {"id":226911,"name":"Deathmist Wraps"}
 {"id":226912,"name":"Deathmist Mantle"}
+{"id":226921,"name":"Deathmist Wrists"}
+{"id":226922,"name":"Deathmist Waist"}
+{"id":226923,"name":"Deathmist Shoulders"}
+{"id":226924,"name":"Deathmist Legs"}
+{"id":226925,"name":"Deathmist Helm"}
+{"id":226926,"name":"Deathmist Gloves"}
+{"id":226927,"name":"Deathmist Boots"}
+{"id":226928,"name":"Deathmist Chest"}
 {"id":226929,"name":"Sorcerer's Bindings"}
 {"id":226930,"name":"Sorcerer's Gauntlets"}
 {"id":226931,"name":"Sorcerer's Sandals"}
@@ -18550,6 +18594,14 @@
 {"id":226934,"name":"Sorcerer's Belt"}
 {"id":226935,"name":"Sorcerer's Crown"}
 {"id":226936,"name":"Sorcerer's Mantle"}
+{"id":226937,"name":"Sorcerer's Wrists"}
+{"id":226938,"name":"Sorcerer's Waist"}
+{"id":226939,"name":"Sorcerer's Shoulders"}
+{"id":226940,"name":"Sorcerer's Legs"}
+{"id":226941,"name":"Sorcerer's Helm"}
+{"id":226942,"name":"Sorcerer's Gloves"}
+{"id":226943,"name":"Sorcerer's Boots"}
+{"id":226944,"name":"Sorcerer's Chest"}
 {"id":226945,"name":"Virtuous Robe"}
 {"id":226946,"name":"Virtuous Skirt"}
 {"id":226947,"name":"Virtuous Crown"}
@@ -18566,6 +18618,14 @@
 {"id":226958,"name":"Virtuous Hands"}
 {"id":226959,"name":"Virtuous Slippers"}
 {"id":226960,"name":"Virtuous Gown"}
+{"id":226961,"name":"Virtuous Wrists"}
+{"id":226962,"name":"Virtuous Waist"}
+{"id":226963,"name":"Virtuous Shoulders"}
+{"id":226964,"name":"Virtuous Legs"}
+{"id":226965,"name":"Virtuous Helm"}
+{"id":226966,"name":"Virtuous Gloves"}
+{"id":226967,"name":"Virtuous Boots"}
+{"id":226968,"name":"Virtuous Chest"}
 {"id":226969,"name":"Soulforge Spaulders"}
 {"id":226970,"name":"Soulforge Bracers"}
 {"id":226971,"name":"Soulforge Belt"}
@@ -18590,6 +18650,14 @@
 {"id":226990,"name":"Soulforge Handguards"}
 {"id":226991,"name":"Soulforge Sabatons"}
 {"id":226992,"name":"Soulforge Chestguards"}
+{"id":226993,"name":"Soulforge Wrists"}
+{"id":226994,"name":"Soulforge Waist"}
+{"id":226995,"name":"Soulforge Shoulders"}
+{"id":226996,"name":"Soulforge Legs"}
+{"id":226997,"name":"Soulforge Helm"}
+{"id":226998,"name":"Soulforge Gloves"}
+{"id":226999,"name":"Soulforge Boots"}
+{"id":227000,"name":"Soulforge Chest"}
 {"id":227001,"name":"Bindings of The Five Thunders"}
 {"id":227002,"name":"Coif of The Five Thunders"}
 {"id":227003,"name":"Pauldrons of The Five Thunders"}
@@ -18614,6 +18682,14 @@
 {"id":227022,"name":"Fists of The Five Thunders"}
 {"id":227023,"name":"Treads of The Five Thunders"}
 {"id":227024,"name":"Chain of The Five Thunders"}
+{"id":227033,"name":"Wrists of The Five Thunders"}
+{"id":227034,"name":"Waist of The Five Thunders"}
+{"id":227035,"name":"Shoulders of The Five Thunders"}
+{"id":227036,"name":"Legs of The Five Thunders"}
+{"id":227037,"name":"Helm of The Five Thunders"}
+{"id":227038,"name":"Gloves of The Five Thunders"}
+{"id":227039,"name":"Boots of The Five Thunders"}
+{"id":227040,"name":"Chest of The Five Thunders"}
 {"id":227041,"name":"Scourge Shadow Scalpel","quest_item":true}
 {"id":227042,"name":"Champion's Plate Shoulders"}
 {"id":227043,"name":"Champion's Plate Helm"}
@@ -22027,6 +22103,7 @@
 {"id":270123,"name":"Ragnar's Favorite Hat"}
 {"id":270124,"name":"Warpwood Bracers"}
 {"id":270125,"name":"Satyrhide Armbands"}
+{"id":270126,"name":"Conqueror's Pendant"}
 {"id":270127,"name":"Incanter's Pantaloons"}
 {"id":270151,"name":"Benedict's Orders","quest_item":true}
 {"id":270180,"name":"Horrible Rootcore","quest_item":true}
@@ -22826,7 +22903,7 @@
 {"id":273047,"name":"Unstable Crystalline Shoulderpads"}
 {"id":273048,"name":"Refractory Scaleguards"}
 {"id":273049,"name":"Archmagister's Faceted Pendant"}
-{"id":273050,"name":"Blackmaw Pouch"}
+{"id":273050,"name":"Blackmaw Pouch","quest_item":true}
 {"id":273051,"name":"Violet Sorcerer's Mantle"}
 {"id":273052,"name":"Ponderous Orb"}
 {"id":273053,"name":"Tendonscraper Dagger"}
@@ -23942,7 +24019,11 @@
 {"id":276066,"name":"Frazzlespark's Crate","quest_item":true}
 {"id":276067,"name":"Lost Shipping Crate","quest_item":true}
 {"id":276068,"name":"Cask of Powderfuse Port","quest_item":true}
+{"id":276069,"name":"Gravetoll Gavel"}
 {"id":276070,"name":"Chol'aruk's Head","quest_item":true}
+{"id":276071,"name":"The Black Helm"}
+{"id":276072,"name":"Soulwoven Drape"}
+{"id":276073,"name":"Band of the Damned"}
 {"id":276087,"name":"Nail","quest_item":true}
 {"id":276088,"name":"Metal Bracket","quest_item":true}
 {"id":276099,"name":"Sawyer Family Ledger","quest_item":true}
@@ -24014,6 +24095,7 @@
 {"id":276561,"name":"Black Tome","quest_item":true}
 {"id":276614,"name":"Zayus's Exorcism Censer","quest_item":true}
 {"id":276631,"name":"Coldflame Saber"}
+{"id":276632,"name":"Wit's Edge"}
 {"id":276637,"name":"Currency Wallet"}
 {"id":276685,"name":"Militia Bow"}
 {"id":276686,"name":"Junior's Hunting Bow"}
@@ -24799,6 +24881,8 @@
 {"id":280078,"name":"Apprentice's Protective Treads"}
 {"id":280079,"name":"Lunarlight Robe"}
 {"id":280080,"name":"Claymore of Two Moons"}
+{"id":280081,"name":"Sad-Sack Sandals"}
+{"id":280082,"name":"Staff of Sorrow"}
 {"id":280083,"name":"Truesight Rifle"}
 {"id":280084,"name":"Furbolg Rib Protector"}
 {"id":280085,"name":"Tunnelweb Pincer"}
@@ -25125,6 +25209,7 @@
 {"id":281587,"name":"Greatflank Flayer"}
 {"id":281588,"name":"Nature's Cull"}
 {"id":281598,"name":"Rusthowl's Worn Collar"}
+{"id":281599,"name":"Ragged Colors"}
 {"id":281600,"name":"Wail of Death"}
 {"id":281628,"name":"Blade of Bandarion"}
 {"id":281629,"name":"Patrol Orders","quest_item":true}
@@ -25222,6 +25307,7 @@
 {"id":282021,"name":"Dreadscorn's Spaulders"}
 {"id":282023,"name":"Clack's Claw"}
 {"id":282026,"name":"Unyielding Battle Signet"}
+{"id":282027,"name":"Scales of the Devourer"}
 {"id":282028,"name":"Broken Frond of Celastrus","quest_item":true}
 {"id":282029,"name":"Reaver's Repeater"}
 {"id":282046,"name":"Gnome Skull"}
@@ -25234,6 +25320,7 @@
 {"id":282071,"name":"Shin Slicers"}
 {"id":282074,"name":"Ogre Sorcerer Belt"}
 {"id":282080,"name":"Flame Seared Signet"}
+{"id":282085,"name":"Dragonblood Greatsword"}
 {"id":282088,"name":"Heart of Smoldar"}
 {"id":282094,"name":"Blackheart's Vest"}
 {"id":282097,"name":"Unbreakable Golem Grips"}
@@ -25283,11 +25370,13 @@
 {"id":282655,"name":"Bog Pickers"}
 {"id":282658,"name":"Dragonmaw Battle Shroud"}
 {"id":282699,"name":"Cleansed Water Globe"}
+{"id":282700,"name":"Shadow Scalper"}
 {"id":282702,"name":"Molok's Masher"}
 {"id":282703,"name":"Needletooth's Needletooth"}
 {"id":282704,"name":"Shadow Council Apprentice's Mantle"}
 {"id":282705,"name":"Ruul's Secondstone"}
 {"id":282706,"name":"Rotting Meat"}
+{"id":282707,"name":"Arcanum of Binding"}
 {"id":282710,"name":"Dun Garok Rifle"}
 {"id":282711,"name":"Naga Maiden's Gown"}
 {"id":282712,"name":"Libram of Binding"}
@@ -25303,6 +25392,7 @@
 {"id":283255,"name":"Syndicate Executioner's Slicer"}
 {"id":283259,"name":"Bearhide Vicegrips"}
 {"id":283361,"name":"Gorefang's Runners"}
+{"id":283387,"name":"Scrawled Note"}
 {"id":283389,"name":"Skonk's List","quest_item":true}
 {"id":283460,"name":"Decaying Flesh Belt"}
 {"id":283462,"name":"Bayne's Bite"}
@@ -25342,6 +25432,8 @@
 {"id":284158,"name":"Mossflayer Warlord's Girdle"}
 {"id":284161,"name":"Treads of Rotting Flesh"}
 {"id":284162,"name":"Mossflayer Witchdoctor's Robe"}
+{"id":284163,"name":"Scarlet Hearthstone"}
+{"id":284164,"name":"Scarlet Hearthstone"}
 {"id":284165,"name":"Duskstalker's Hide"}
 {"id":284166,"name":"Gnarlpine War Staff"}
 {"id":284167,"name":"Blackmoss Robes"}
@@ -25360,12 +25452,14 @@
 {"id":284218,"name":"Slime-Coated Gloves"}
 {"id":284228,"name":"Vial of Vile Liquid"}
 {"id":284230,"name":"Rage Paw"}
+{"id":284231,"name":"Sayaad Charm"}
 {"id":284253,"name":"Eternally Frozen Band"}
 {"id":284257,"name":"Icesworn Decapitator"}
 {"id":284261,"name":"Magically Fortified Legguards"}
 {"id":284262,"name":"Howling Hide"}
 {"id":284266,"name":"Wintersaber Hide Lined Gloves"}
 {"id":284268,"name":"Furbolg Shaman's Girdle"}
+{"id":284270,"name":"Ancient Giant's Gaze"}
 {"id":284271,"name":"Emergency Cache"}
 {"id":284272,"name":"Chimaera Hide Legs"}
 {"id":284282,"name":"Queen Guard's Royal Seal"}
@@ -25427,6 +25521,7 @@
 {"id":285043,"name":"Snarling Fang"}
 {"id":285047,"name":"Yeti Hide Stompers"}
 {"id":285063,"name":"Black Brood Battleguards"}
+{"id":285066,"name":"Ooze Rummagers"}
 {"id":285088,"name":"Ooze Dripping Robes"}
 {"id":285089,"name":"Swamp Roamer's Band"}
 {"id":285093,"name":"Ripscaled Cuffs"}
@@ -25469,9 +25564,9 @@
 {"id":285279,"name":"Cracked Blacksmith Hammer"}
 {"id":285280,"name":"Mithril Blacksmith Hammer"}
 {"id":285281,"name":"Arcanite Blacksmith Hammer"}
-{"id":285282,"name":"Jagged Knives of the Bandit"}
-{"id":285283,"name":"Serrated Axes"}
-{"id":285284,"name":"Balanced Knives of the Bandit"}
+{"id":285282,"name":"Jagged Knives of Frost Protection"}
+{"id":285283,"name":"Serrated Axes of the Champion"}
+{"id":285284,"name":"Balanced Knives of the Gorilla"}
 {"id":285285,"name":"Schematic: Satchel of Copper Bombs"}
 {"id":285286,"name":"Schematic: Satchel of Bronze Bombs"}
 {"id":285287,"name":"Schematic: Satchel of Iron Bombs"}
@@ -25629,6 +25724,8 @@
 {"id":286570,"name":"Silithid Flesh Bindings"}
 {"id":286571,"name":"Silithid Hauberk"}
 {"id":286572,"name":"Ogre Casting Cloak"}
+{"id":286573,"name":"Unleashed Swarm"}
+{"id":286590,"name":"Silithid Queen's Husk"}
 {"id":286597,"name":"Calm Air Band"}
 {"id":286604,"name":"Spawn of Grubthor"}
 {"id":286609,"name":"Krellack's Carapace"}
@@ -25640,6 +25737,9 @@
 {"id":286619,"name":"Big Basher's Belt"}
 {"id":286639,"name":"Ambassador's Bloodrobes"}
 {"id":286640,"name":"High Priestess's Kilt"}
+{"id":286641,"name":"Cannibal's Cleaver"}
+{"id":286644,"name":"Shattered Atal'ai Spear"}
+{"id":286645,"name":"Reforged Atal'ai Spear"}
 {"id":286646,"name":"Gill's Gills"}
 {"id":286647,"name":"Depleted Crystal Heart","quest_item":true}
 {"id":286648,"name":"Depleted Crystal Heart","quest_item":true}
@@ -25735,6 +25835,14 @@
 {"id":287035,"name":"Demon Worshipper's Necklace"}
 {"id":287036,"name":"Satyr's Touch"}
 {"id":287037,"name":"Shaper's Robe"}
+{"id":287038,"name":"Naturopathy Footpads"}
+{"id":287039,"name":"Tattered Explorer's Cuffs"}
+{"id":287040,"name":"Dinosaur Hide Belt"}
+{"id":287041,"name":"Time-Forgotten Bindings"}
+{"id":287042,"name":"Pauldrons of the Stone Guardian"}
+{"id":287043,"name":"Predaceous Band"}
+{"id":287044,"name":"Predator's Shroud"}
+{"id":287045,"name":"Ancient Mattock"}
 {"id":287046,"name":"Pylon Poker"}
 {"id":287059,"name":"Footman's Pocketknife"}
 {"id":287060,"name":"Rezlak's Spare Knife"}
@@ -25770,12 +25878,17 @@
 {"id":287648,"name":"Gilded Blademaster's Greatsword"}
 {"id":287958,"name":"Titan Relic","quest_item":true}
 {"id":287959,"name":"Titan Relic","quest_item":true}
+{"id":287960,"name":"Portable Wormhole Generator"}
+{"id":287961,"name":"Portable Repair Bot"}
+{"id":287962,"name":"Enchanted Silk Bag"}
 {"id":287963,"name":"Roasted Quail"}
 {"id":287964,"name":"Morning Glory Dew"}
+{"id":287965,"name":"Adventurer's Supply Bundle"}
 {"id":287966,"name":"Minor Healing Potion"}
 {"id":287967,"name":"Lesser Healing Potion"}
 {"id":287968,"name":"Minor Mana Potion"}
 {"id":287969,"name":"Lesser Mana Potion"}
+{"id":287970,"name":"Adventurer's Field Kit"}
 {"id":287971,"name":"Woolen Bag"}
 {"id":287972,"name":"Rumsey Rum Dark"}
 {"id":287973,"name":"Tender Wolf Steak"}
@@ -25788,6 +25901,7 @@
 {"id":287980,"name":"Elemental Sharpening Stone"}
 {"id":287992,"name":"Old Key"}
 {"id":288185,"name":"Adventurer's Tent"}
+{"id":288206,"name":"Recipe: Draught of Water Walking"}
 {"id":288336,"name":"Blue Firework"}
 {"id":288337,"name":"Green Firework"}
 {"id":288338,"name":"Red Firework"}
@@ -25922,3 +26036,4 @@
 {"id":289559,"name":"Enchant Boots - Speed"}
 {"id":289560,"name":"Formula: Enchant Boots - Speed"}
 {"id":290333,"name":"Berdun's Trusty Rifle"}
+{"id":291005,"name":"Camper's Lure"}

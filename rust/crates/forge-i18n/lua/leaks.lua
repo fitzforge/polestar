@@ -612,6 +612,33 @@ function A.dump()
 		return false
 	end
 
+	-- Credit lines (LEAKS.creditKeys: an interface key that starts with one of
+	-- them): names and licences shown as written, cut out whole, in the
+	-- language and in English.
+	local credits = {}
+	for _, L in pairs(A.L or {}) do
+		for k, v in pairs(L) do
+			if type(k) == "string" then
+				for _, p in ipairs(LEAKS.creditKeys or {}) do
+					if k:sub(1, #p) == p then
+						credits[#credits + 1] = strip(k)
+						if type(v) == "string" and v ~= "" then credits[#credits + 1] = strip(v) end
+					end
+				end
+			end
+		end
+	end
+	local function cutCredits(s)
+		for _, c in ipairs(credits) do
+			local a, b = s:find(c, 1, true)
+			while a do
+				s = s:sub(1, a - 1) .. " " .. s:sub(b + 1)
+				a, b = s:find(c, 1, true)
+			end
+		end
+		return s
+	end
+
 	local out = {}
 	for _, e in ipairs(texts) do
 		local plain = strip(e.text)
@@ -623,7 +650,7 @@ function A.dump()
 			end
 			return flagged
 		end
-		local rest = cutTyped(authorCredits[e.text] and strip(authorCredits[e.text]) or plain)
+		local rest = cutCredits(cutTyped(authorCredits[e.text] and strip(authorCredits[e.text]) or plain))
 		local flagged = flag(rest)
 		if #flagged > 0 then
 			-- Cut the names the client gave that hold a flagged word, the longest first.

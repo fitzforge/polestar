@@ -10,6 +10,7 @@ pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: no bind at Everlook: the Orgrimmar bind is kept for the hearth at the end of the guide.
 # Left out: A Little Luck (6606), A Strange One (6605).
 # Flow (2026-11-20): this guide starts where 50-60/02 ends, in the Timbermaw tunnel: Salfa -> Donova's accepts ->
 # Everlook (yetis, chimaeras) -> back west: Raging Owlbeasts and the Frostfire camps (their Den Watchers are 55-56:
@@ -180,6 +181,7 @@ step Greta Mosshoof
 step Maybess Riverbreeze
   when complete 4102
   turnin 4102                         -- Maybess Riverbreeze, on the west side of the Sanctuary
+  talk 9529 gossip 96156 optional     -- Maybess: a Cenarion Beacon, for Salve via Hunting
 
 step Kelek Skykeeper
   when complete 86577
@@ -271,9 +273,10 @@ step Elder Rise
   note Rabine Saturna waits in Moonglade: keep it for later.
 
 step Bashana Runetotem
-  tip Hand Bashana the Seed Voucher for her packets of Tharlendris Seeds. Morrowgrain Research gives you the Evergreen Pouch: use it with a seed packet and two Un'Goro Soil in your bags to grow a random herb, sometimes Morrowgrain, once every ten minutes. She wants ten, so the quest is optional: take it if you have spare Un'Goro Soil and want to keep growing it over the next guides.
+  tip Bashana takes the Seed Voucher for packets of Tharlendris Seeds. Morrowgrain Research gives the Evergreen Pouch, which grows a random herb, sometimes Morrowgrain, from a seed packet and two Un'Goro Soil once every ten minutes. She wants ten, so the quest is optional: worth it with spare Un'Goro Soil, growing it over the next guides.
   turnin 3782
   accept 3786 optional
+  use 11020 quest 3786.1 optional
   complete 3786 optional
   turnin 3786
   collect 11040 x10 optional

@@ -43,6 +43,16 @@ pub const DEPOSIT_EQUIP_FORMAT: u32 = 11;
 /// Format 11 also: an objective goal's `upto` (part of the objective's count). An older Polestar would hold the
 /// step until the whole objective is done.
 pub const UPTO_FORMAT: u32 = 11;
+/// Format 12, read by Polestar 0.4.4: a `goto` goal with `candidates` (`goto … nearest`: a profession guide's "Go to
+/// an anvil"). An older Polestar would wait at a goto with no place of its own.
+pub const GOTO_NEAREST_FORMAT: u32 = 12;
+/// Format 12 also: the `spec` goal and when predicate (a profession specialisation the player picks). An older
+/// Polestar refuses the pack as too new instead of refusing each guide with "unknown verb" or "bad when".
+pub const SPEC_FORMAT: u32 = 12;
+/// Format 13, read by Polestar 0.4.5: the `way` goal and when predicate (a guide's choice of ways the player
+/// picks). An older Polestar refuses the pack as too new instead of refusing each guide with "unknown verb" or "bad
+/// when".
+pub const WAY_FORMAT: u32 = 13;
 
 /// NEEDS[format]: the first Polestar version that reads it (`undefined` -> None).
 pub fn needs(format: u32) -> Option<&'static str> {
@@ -54,6 +64,8 @@ pub fn needs(format: u32) -> Option<&'static str> {
 		5..=9 => "0.3.0",
 		10 => "0.4.0",
 		11 => "0.4.1",
+		12 => "0.4.4",
+		13 => "0.4.5",
 		_ => return None,
 	})
 }
@@ -153,11 +165,35 @@ fn uses_upto(g: &V) -> bool {
 	g.get("steps").items().iter().any(|s| s.get("goals").items().iter().any(|goal| !goal.get("upto").is_undef()))
 }
 
+/// A `goto` goal with candidates needs format 12 (GOTO_NEAREST_FORMAT).
+fn uses_goto_nearest(g: &V) -> bool {
+	g.get("steps").items().iter().any(|s| s.get("goals").items().iter().any(|goal| goal.get("t").as_str() == Some("goto") && goal.get("candidates").is_arr()))
+}
+
+/// A `spec` goal, or a `spec` predicate on a step, a `skipto` or a `next` option, needs format 12 (SPEC_FORMAT).
+fn uses_spec(g: &V) -> bool {
+	let spec = |p: &V| p.get("k").as_str() == Some("spec");
+	g.get("steps").items().iter().any(|s| {
+		s.get("goals").items().iter().any(|goal| goal.get("t").as_str() == Some("spec")) || s.get("when").items().iter().any(spec) || s.get("skipto").items().iter().any(|k| spec(&k.get("when")))
+	}) || g.get("nextWhen").values().iter().any(|list| list.items().iter().any(spec))
+}
+
+/// A `way` goal, or a `way` predicate on a step or a `skipto`, needs format 13 (WAY_FORMAT).
+fn uses_way(g: &V) -> bool {
+	let way = |p: &V| p.get("k").as_str() == Some("way");
+	g.get("steps").items().iter().any(|s| {
+		s.get("goals").items().iter().any(|goal| goal.get("t").as_str() == Some("way")) || s.get("when").items().iter().any(way) || s.get("skipto").items().iter().any(|k| way(&k.get("when")))
+	})
+}
+
 fn has_keys(v: &V) -> bool {
 	v.truthy() && !v.keys().is_empty()
 }
 
-/// The format a pack's compiled guides need: format 11 (EITHER_FORMAT, UPTO_FORMAT, BUFF_REP_FORMAT,
+/// The format a pack's compiled guides need: format 13 (WAY_FORMAT) when a guide uses a `way` goal or predicate,
+/// format 12 (GOTO_NEAREST_FORMAT, SPEC_FORMAT) when a guide uses a
+/// `goto … nearest` goal or a `spec` goal or predicate,
+/// format 11 (EITHER_FORMAT, UPTO_FORMAT, BUFF_REP_FORMAT,
 /// DEPOSIT_EQUIP_FORMAT) when a goal is one of an `either` set or has `upto`, or a guide uses a `buff`, `deposit`
 /// or `equip` goal, a `rep` goal's points or a `rep`, `buff`, `equipped` or `indoors` predicate, format 10
 /// (TAXI_FORMAT, MATERIALS_FORMAT) when a guide has a `taxi` predicate, an `auction` goal or a `gather` collect,
@@ -169,6 +205,12 @@ fn has_keys(v: &V) -> bool {
 /// option has `when` (`nextWhen`), else FORMAT. A pack with baked legs is
 /// LEGS_FORMAT (project.rs build_pack_files).
 pub fn format_for(guides: &[V]) -> u32 {
+	if guides.iter().any(uses_way) {
+		return WAY_FORMAT;
+	}
+	if guides.iter().any(|g| uses_goto_nearest(g) || uses_spec(g)) {
+		return GOTO_NEAREST_FORMAT;
+	}
 	if guides.iter().any(uses_either) {
 		return EITHER_FORMAT;
 	}

@@ -59,12 +59,14 @@ const BARRENS: &str = "forever/horde/02-the-barrens";
 // the Crossroads (its `when !turnedin 1145`). The engine's own silent wait and come-back stays pinned by Gan'rul below.
 #[test]
 fn hillsbrad_at_28_7_passes_korran_s_level_29_step_silently_and_29_does_not_fly_back() {
-	// Level 28, 70% in: The Swarm Grows (1145) asks 29.
-	let out = at_step("Orc", "WARRIOR", 28, 53000, 75700, HILLSBRAD, "Korran", "");
+	// Level 28, 70% in: The Swarm Grows (1145) asks 29. He comes from the Thousand Needles guide (its last hand-in,
+	// 1153): without it the guide opens at Tarren Mill (#3859) and the Crossroads stop is not his.
+	let out = at_step("Orc", "WARRIOR", 28, 53000, 75700, HILLSBRAD, "Korran", "1153");
 	let (low, ding) = (&out[0], &out[1]);
 	assert_eq!(low["accept"], "na", "no task, no level text: {low}");
 	assert_eq!(low["line"], false);
-	assert_eq!(low["title"], "Fly to Orgrimmar", "the route moves on as before: {low}");
+	// The flight to Orgrimmar is a hidden via (#4467): the route moves on to Orgrimmar's training.
+	assert_eq!(low["title"], "Train", "the route moves on as before: {low}");
 	assert_eq!(ding["live"], low["live"], "level 29: no flight back to Korran: {ding}");
 }
 
@@ -89,8 +91,8 @@ fn t_1485_a_warlock_at_19_6_moves_on_from_gan_rul_and_comes_back_at_20() {
 // Undercity step for Elixir of Agony left with the 0.4.0 tidy). Since the 0.4.2 route round the Thousand Needles guide
 // ends at Camp Taurajo's flight master after its Steelsnap, Sacred Fire and ore sample hand-ins (TINCHO_NEEDLES),
 // where this guide's opener stands: he loads it there. `away`: he loads it at Freewind Post instead, without those
-// hand-ins (another route, or the guide left early): the Camp Taurajo opener is not his, and Korran's `when
-// level>=29` step is no sign he is past the travel either.
+// hand-ins (another route, or the guide left early): the guide opens in its own zone (#3859: without the Thousand
+// Needles guide's last hand-in, 1153, the Barrens road skips to Tarren Mill), and Korran's accept still waits for 29.
 const TINCHO_NEEDLES: &str = "1131, 1153, 5062";
 const TINCHO_DONE: &str = "23, 25, 216, 247, 421, 422, 425, 428, 429, 430, 435, 437, 438, 439, 440, 441, 445, 449, 477, 478, 479, 481, 482, 493, 494, 496, 498, 499, 501, 502, 509, 513, 516, 527, 528, 529, 546, 549, 784, 786, 788, 789, 790, 791, 792, 794, 804, 805, 806, 808, 815, 816, 817, 818, 819, 823, 824, 825, 826, 827, 828, 829, 831, 834, 835, 837, 840, 842, 843, 844, 845, 846, 848, 849, 850, 851, 852, 855, 857, 858, 863, 865, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879, 880, 881, 882, 887, 888, 890, 891, 892, 893, 894, 895, 896, 898, 899, 900, 901, 902, 903, 905, 906, 907, 913, 1058, 1060, 1061, 1062, 1087, 1090, 1092, 1093, 1149, 1150, 1358, 1359, 1483, 1492, 1498, 1502, 1503, 1505, 1525, 1526, 1527, 1823, 1824, 1825, 1918, 2161, 2383, 3087, 3088, 3089, 3090, 3221, 3261, 3281, 3921, 3922, 3923, 4021, 4402, 4542, 4641, 4767, 4770, 4821, 4841, 4865, 4904, 4921, 4966, 5041, 5052, 5064, 5147, 5151, 5441, 5881, 6282, 6301, 6365, 6381, 6382, 6383, 6393, 6394, 6441, 6442, 6461, 6462, 6482, 6503, 6541, 6544, 6548, 6562, 6563, 6621, 6629, 6641, 78132, 78133, 78134, 86576, 91920, 91921, 92706, 95494, 95495, 95507, 95508, 95621, 95774, 95883, 95884, 95981, 96241, 96259, 96260, 96261, 96604, 96652, 96655, 96821, 96822, 96825, 96895, 96897, 96898, 97223, 97225, 97242, 97246, 97249, 97250, 97253, 97275, 97279, 97282, 97326, 97891, 98069, 98070, 98093, 98094, 98095, 98251, 98252, 98576, 99048, 99049, 99051, 99052, 99123";
 const TINCHO_LOG: &str = "830, 832, 567, 2, 24, 4881";
@@ -149,10 +151,13 @@ fn tincho_at_28_7_loading_hillsbrad_keeps_orgrimmar_training_and_the_undercity_o
 	// Taurajo and away from it.
 	for (reload, away) in [(false, false), (true, false), (false, true), (true, true)] {
 		let out = tincho(reload, away);
-		assert_eq!(out["live"], "Fly to the Crossroads", "reload {reload}, away {away}: {out}");
+		// The flights and the zeppelin are hidden vias (#4467): the live step is Orgrimmar's training, then Tarren Mill.
+		// Away from Camp Taurajo without 1153 (#3859): straight to Tarren Mill, the Barrens road and training skipped.
+		let (live, expect) = if away { ("Tarren Mill", ["Train=skipped", "Tarren Mill=current"]) } else { ("Train", ["Train=current", "Tarren Mill=upcoming"]) };
+		assert_eq!(out["live"], live, "reload {reload}, away {away}: {out}");
 		assert_eq!(out["korran"], "na", "Korran's accept waits for 29, no task, no level text: {out}");
-		for s in ["Fly to Orgrimmar=upcoming", "Train=upcoming", "Zeppelin to Undercity=upcoming", "Fly to Tarren Mill=upcoming", "Tarren Mill=upcoming"] {
-			assert!(out["steps"].as_array().unwrap().iter().any(|v| v == s), "reload {reload}, {s}: {out}");
+		for s in expect {
+			assert!(out["steps"].as_array().unwrap().iter().any(|v| v == s), "reload {reload}, away {away}, {s}: {out}");
 		}
 		for s in ["High Executor Darthalia", "Krusk", "Hillsbrad Fields", "Hillsbrad Peasants", "Durnholde Keep", "The smithy"] {
 			let catch_up = out["steps"].as_array().unwrap().iter().any(|v| v.as_str().is_some_and(|v| v.starts_with(&format!("{s}="))));

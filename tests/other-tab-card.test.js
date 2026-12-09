@@ -81,6 +81,38 @@ emit({ before = before, off = off, on = shown() })`);
 	assert.deepEqual(out, { before: true, off: false, on: true });
 });
 
+// A player standing still is not looked for again each second: the card stands
+// on where they are and the Engine's evaluation, and with neither changed the
+// other tabs' places are as the last look found them. A step or a move looks
+// again.
+test('standing still looks no more; a move or a step looks again', () => {
+	const out = run(`
+local looks = 0
+local places = E.OtherTabPlaces
+E.OtherTabPlaces = function(...) looks = looks + 1 return places(...) end
+at(100) draw()
+local r = { shown = shown(), head = OT.Frame() and OT.Frame().Head:GetText() }
+at(25) draw()
+r.near = shown()
+r.nearHead = OT.Frame().Head:GetText()
+looks = 0
+stub.advance(10)
+r.still = looks
+at(60) stub.advance(1.1)
+r.moved = looks > 0
+r.movedHead = OT.Frame().Head:GetText()
+looks = 0
+E.RequestUpdate() stub.advance(1.1)
+r.evaluated = looks > 0
+emit(r)`);
+	assert.equal(out.near, true, 'shown at 25 yd');
+	assert.match(out.nearHead, /25 yd/);
+	assert.equal(out.still, 0, 'ten seconds standing still: no look');
+	assert.equal(out.moved, true, 'a move looks again');
+	assert.match(out.movedHead, /60 yd/, 'and the distance follows');
+	assert.equal(out.evaluated, true, 'an evaluation looks again');
+});
+
 // The card wears its own sky blue in every look: a look's "sky" is its dark
 // header ground (Classic's is brown, so the card read olive with a dark
 // title), and a game look's link is its gold. Its title stays blue and

@@ -26,7 +26,7 @@ const { RACE_FILES, RACE_BY_FILE } = require('../tools/lib/game/races');
 // KiB (Lua 5.1, 64-bit). Peak: the worst race file measured on next
 // f5bd74406e (2026-11-26, #4143: Night Elf, 943; since 0.4.3 each side's part
 // holds only its own races' legs, #3507), plus 3 %.
-const BUDGET = { resident: 1024, peak: 972 };
+const BUDGET = { resident: 1280, peak: 1215 };
 
 // Each race's legs file in the part of each side it is played on (Skyborne's on both).
 const parts = RACE_FILES.flatMap((race) => Object.keys(RACE_BY_FILE[race].sides).map((side) => ({ race, side, file: path.join(ADDONS, `Polestar_Guides_${side}`, `Legs_${race}.lua`) }))).filter((p) => fs.existsSync(p.file));

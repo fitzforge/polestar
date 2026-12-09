@@ -4,7 +4,7 @@
 //! after the player's own) and the four tab styles switch the real window live; the guide window's setup is saved as
 //! "Before Atlas (<date>)" when What's new opens; Keep this commits, the ✕ and Escape put the saved setup back key
 //! for key; the saved setup stays in Presets, and a Presets card picked over the player's own look saves that look
-//! first.
+//! first. Once made, the choice is not in What's new again: an account past it reads the newer notes without it.
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -30,13 +30,13 @@ local WN = Polestar.UI.WhatsNew
 -- What's new on screen with the layout section in it.
 local function card() return PolestarWhatsNew ~= nil and PolestarWhatsNew:IsShown() and LC.IsShown() end"#;
 
-// uistub.install marks the card seen for every other UI test; here the account keeps what it saved.
+// uistub.install marks the card and What's new's notes seen for every other UI test; here the account keeps what it saved.
 fn run_with(script: &str, saved: Option<&str>) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &FILES), Addon::files("Polestar_Skins", &["Layouts/Atlas/Atlas.lua"])],
 		saved: saved.map(|s| ("Polestar".to_string(), s.to_string())).into_iter().collect(),
-		script: format!("local savedCard = PolestarDB and PolestarDB.layoutCardSeen\nuistub.install()\nPolestar.DB().layoutCardSeen = savedCard\nstub.login()\n{TEN}\n{script}"),
+		script: format!("local savedCard = PolestarDB and PolestarDB.layoutCardSeen\nlocal savedNew = PolestarDB and PolestarDB.whatsNewSeen\nuistub.install()\nPolestar.DB().layoutCardSeen = savedCard\nPolestar.DB().whatsNewSeen = savedNew\nstub.login()\n{TEN}\n{script}"),
 		..Default::default()
 	})
 	.remove(0)
@@ -93,14 +93,14 @@ fn after_an_update_it_shows_once_in_what_s_new_the_buttons_switch_the_real_windo
 	// The next login, with what this one saved.
 	let again = run_with(
 		"stub.advance(10)\nemit({ shown = PolestarWhatsNew ~= nil and PolestarWhatsNew:IsShown() })",
-		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.0\", layoutCardSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
+		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.5\", layoutCardSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
 	);
 	assert_eq!(again["shown"], false, "once per account");
 }
 
 // #3876: a player already on Atlas sees a difference too: the buttons are Standard and Atlas, "(your current)" after
-// Atlas; Standard is Polestar's own layout, Atlas puts their whole setup back. /polestar whatsnew shows the section
-// again without saving the same setup twice.
+// Atlas; Standard is Polestar's own layout, Atlas puts their whole setup back. Made, the choice is done:
+// /polestar whatsnew shows the notes without the section and saves no second snapshot.
 #[test]
 fn a_player_already_on_atlas_gets_standard_and_atlas_marked_as_theirs() {
 	let out = run_with(
@@ -116,7 +116,7 @@ fn a_player_already_on_atlas_gets_standard_and_atlas_marked_as_theirs() {
 		WN.frame.GotIt:Click()
 		local snaps = #LC.Snapshots()
 		WN.Show()
-		local again = { card(), LC.State().atlas, #LC.Snapshots() }
+		local again = { card(), #LC.Snapshots() }
 		emit({ opened = { opened.standard, opened.atlas, opened.atlasOn }, standard = standard, atlas = atlas, snaps = snaps, again = again })"#,
 		Some(TUNED),
 	);
@@ -124,7 +124,43 @@ fn a_player_already_on_atlas_gets_standard_and_atlas_marked_as_theirs() {
 	assert_eq!(out["standard"][0], false, "Standard: Polestar's own layout");
 	assert_eq!(out["standard"][1], true);
 	assert_eq!(out["atlas"], json!(["atlas", true, "strip"]), "Atlas, theirs: their setup back, the tab style with it");
-	assert_eq!(out["again"], json!([true, "Atlas (your current)", out["snaps"].clone()]), "/polestar whatsnew: the section again, no second snapshot of the same setup");
+	assert_eq!(out["again"], json!([false, out["snaps"].clone()]), "/polestar whatsnew: the notes, not the choice made already, no second snapshot");
+}
+
+// Fitz on 0.4.4-rc2.4: a 0.4.3.1 account that made the layout choice gets 0.4.4's What's new at login with the
+// whole window for the notes: no "New in 0.4.3" section, Got it (not Keep this), no snapshot.
+#[test]
+fn an_account_that_already_chose_gets_the_newer_notes_without_the_section() {
+	let out = run_with(
+		r#"
+		stub.advance(6)
+		emit({ shown = PolestarWhatsNew ~= nil and PolestarWhatsNew:IsShown(), section = card(), title = WN.frame.Hero.Title:GetText(),
+			button = WN.frame.GotIt.Label:GetText(), snaps = #LC.Snapshots(), view = PolestarWhatsNew.Scroll:GetHeight() })"#,
+		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.3\", layoutCardSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
+	);
+	assert_eq!(
+		json!([out["shown"], out["section"], out["title"], out["button"], out["snaps"]]),
+		json!([true, false, "What's new in Polestar 0.4.5", "Got it", 0]),
+		"the newer notes, without the choice already made"
+	);
+	assert!(out["view"].as_f64().unwrap() > 200.0, "the notes take the window, not the 200 px they get under the section: {}", out["view"]);
+}
+
+// An account that never made the choice (layoutCardSeen unset) gets it once, under the newest notes, and not again.
+#[test]
+fn an_account_that_never_chose_gets_the_choice_once_under_the_newer_notes() {
+	let out = run_with(
+		r#"
+		stub.advance(6)
+		local first = { card(), WN.frame.Hero.Title:GetText() }
+		WN.frame.GotIt:Click()
+		WN.Show()
+		emit({ first = first, seen = PolestarDB.layoutCardSeen, again = card() })"#,
+		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
+	);
+	assert_eq!(out["first"], json!([true, "What's new in Polestar 0.4.5"]), "the choice, under the newer notes");
+	assert_eq!(out["seen"], "0.4.3", "made");
+	assert_eq!(out["again"], false, "not offered again");
 }
 
 // Closing with the ✕ or Escape puts back every key the snapshot holds: the ten tuned settings, the layout and the

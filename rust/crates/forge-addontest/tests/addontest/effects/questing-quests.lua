@@ -102,8 +102,32 @@ return {
 		["qol.questSellWarning"] = sale,
 		["qol.nameplateIcons"] = plate,
 		["qol.nameplateIconSide"] = { with = { ["qol.nameplateIcons"] = true }, value = "right", probe = plate },
+		-- What the plate shows: the task's icon and the progress, or one of them (Kobold Camp Cleanup's 3/10).
+		["qol.nameplateShow"] = { with = { ["qol.nameplateIcons"] = true }, value = "count", probe = function()
+			plate()
+			local f = Q.NameplateIcon("nameplate1")
+			if not (f and f:IsShown()) then return "none" end
+			return tostring(f.tex:IsShown()) .. " " .. tostring(Q.NameplateCount("nameplate1"))
+		end },
 		-- The quest log drawn: Kobold Camp Cleanup's title.
 		["qol.questLevels"] = function() ql.updateLog(); return ql.logText(7) end,
+		-- Which guides use a quest (Quests/QuestGuides.lua): a guide that takes Kobold Camp Cleanup, and the lines a
+		-- tooltip of the quest gets (counted on a stand-in tooltip), or none.
+		["qol.questGuides"] = {
+			prepare = function()
+				Polestar.RegisterPack({ addon = "Polestar_QG", id = "qgtest", format = 1, title = "QG", author = "Test", version = "1", license = "MIT" })
+				Polestar.RegisterGuide({ id = "qgtest/elwynn", pack = "qgtest", title = "Elwynn", minLevel = 1, maxLevel = 10,
+					steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup" } } } } })
+				stub.advance(0.6)
+				Polestar.QuestGuides.BuildNow()
+			end,
+			probe = function()
+				local tip = { n = 0 }
+				function tip:AddLine() self.n = self.n + 1 end
+				function tip:AddDoubleLine() self.n = self.n + 1 end
+				Polestar.QuestGuides.AddLines(tip, 7)
+				return tip.n
+			end },
 		-- The delivery taken, five minutes on: a chat line (and a sound) with five minutes left.
 		["qol.questTimerAlerts"] = function()
 			local before = said("5 minutes left")
@@ -111,6 +135,17 @@ return {
 			stub.advance(1.1)
 			jump(299)
 			local n = said("5 minutes left") - before
+			w.abandon(3364)
+			stub.advance(1.1)
+			return n
+		end,
+		-- The same five minutes on: the alert's sound (its chat line stays either way).
+		["qol.questTimerSound"] = function()
+			local before = #stub.sounds
+			w.accept(3364, {}, "Scalding Mornbrew Delivery")
+			stub.advance(1.1)
+			jump(299)
+			local n = #stub.sounds - before
 			w.abandon(3364)
 			stub.advance(1.1)
 			return n

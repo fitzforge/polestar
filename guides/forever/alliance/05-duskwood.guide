@@ -106,6 +106,7 @@ next forever/alliance/06-wetlands
 step Fly to Darkshire
   tip Fly to Darkshire for Duskwood's second loop: from Lakeshire's gryphon master if you come from the Redridge guide.
   fly "Darkshire"
+  sethome "Darkshire" npc 6790            -- Innkeeper Trelayne, Scarlet Raven Tavern
 
 step Blind Mary
   zone Duskwood

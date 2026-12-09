@@ -53,16 +53,18 @@ why Scourgestones, Scholomance and Stratholme: the shoulder resistance enchants 
 
 step Argent Dawn Commission (Alliance)
   only Alliance
-  tip Argent Officer Pureheart stands in Chillwind Camp, in the south of the Western Plaguelands. The Argent Dawn starts at Neutral 200 for everyone. Wear the Commission trinket while you fight the Scourge: Scourgestones only drop while you wear it. Duke Nicholas Zverenhoff at Light's Hope Chapel gives the same Commission; you can only take one.
+  tip Argent Officer Pureheart stands in Chillwind Camp, in the south of the Western Plaguelands. The Argent Dawn starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. Duke Nicholas Zverenhoff at Light's Hope Chapel gives the same Commission; only one can be taken.
   accept 5401
   turnin 5401
+  equip 12846
 
 step Argent Dawn Commission (Horde)
   only Horde
   zone Tirisfal Glades
-  tip Argent Officer Garush stands at the Bulwark, on the road from Tirisfal Glades into the Western Plaguelands. The Argent Dawn starts at Neutral 200 for everyone. Wear the Commission trinket while you fight the Scourge: Scourgestones only drop while you wear it. Duke Nicholas Zverenhoff at Light's Hope Chapel gives the same Commission; you can only take one.
+  tip Argent Officer Garush stands at the Bulwark, on the road from Tirisfal Glades into the Western Plaguelands. The Argent Dawn starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. Duke Nicholas Zverenhoff at Light's Hope Chapel gives the same Commission; only one can be taken.
   accept 5405
   turnin 5405
+  equip 12846
 
 step Neutral to Friendly: Scourge of the Western Plaguelands
   zone Western Plaguelands
@@ -151,7 +153,7 @@ step Honored to Revered: dungeons and stones
 step Mantles of the Dawn
   zone Eastern Plaguelands
   tip At Revered, Quartermaster Miranda Breechlock takes 10 Argent Dawn Valor Tokens for Mantles of the Dawn (100 reputation). After it, any Argent Dawn quartermaster sells the five shoulder enchants for 10 gold each: Flame, Frost, Arcane, Nature and Shadow Mantle of the Dawn, +5 to that resistance. Revered also opens the Blessed Sunfruit and its juice (60 silver) and the Revered recipes.
-  collect 12844 x10 optional @71.6,50.1 -- Argent Dawn Valor Tokens, from the stone turn-ins
+  collect 12844 x10 optional @71.7,50.23 map 1423 live -- Argent Dawn Valor Tokens, from the stone turn-ins
   accept 5513
   turnin 5513
   buy 18170 npc 11536 optional        -- Frost Mantle of the Dawn: pick the resistance you need, 10 gold
@@ -169,6 +171,6 @@ step Revered to Exalted
 
 step Chromatic Mantle of the Dawn
   tip At Exalted, Quartermaster Miranda Breechlock takes 25 Argent Dawn Valor Tokens for the Chromatic Mantle of the Dawn (150 reputation): +5 to every resistance, on your shoulders. After it, the quartermasters sell more for 40 gold each.
-  collect 12844 x25 optional @71.6,50.1 -- Argent Dawn Valor Tokens
+  collect 12844 x25 optional @71.7,50.23 map 1423 live -- Argent Dawn Valor Tokens
   accept 5517
   turnin 5517

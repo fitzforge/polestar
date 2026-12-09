@@ -119,6 +119,8 @@ pub struct ClientItem {
 pub struct ClientFacts {
 	pub build: String,
 	pub era_build: Option<String>,
+	/// What the server's hotfix rows (`<sources>/hotfix/<build>`) changed per table (None: no such folder).
+	pub hotfixes: Option<Vec<crate::gear::client::Applied>>,
 	pub items: BTreeMap<i64, ClientItem>,
 	pub item_only: BTreeMap<i64, ClientItem>,
 	pub spell_names: FxHashMap<i64, String>,
@@ -135,6 +137,11 @@ pub struct ClientFacts {
 	pub creates: FxHashMap<i64, Vec<i64>>,
 	pub instance_maps: Vec<InstanceMap>,
 	pub instances: Option<InstanceFacts>,
+	/// The AreaTable's parents and continents and the Map's instance types (a quest's kind and log zone: questlog.rs).
+	pub areas: super::questlog::Areas,
+	/// Players' clients' quest caches (EG Link), None when not cached: a quest's QuestInfo, QuestSort and log area
+	/// (questlog.rs `load_quest_cache`; set by the build, not by `client_facts`).
+	pub quest_cache: Option<FxHashMap<i64, super::questlog::Cached>>,
 }
 
 /// build.js `clientFacts(tables, build)`.
@@ -291,6 +298,7 @@ pub fn client_facts(tables: &Tables, build: &str) -> ClientFacts {
 	ClientFacts {
 		build: build.to_string(),
 		era_build: None,
+		hotfixes: None,
 		items,
 		item_only,
 		spell_names,
@@ -307,6 +315,8 @@ pub fn client_facts(tables: &Tables, build: &str) -> ClientFacts {
 		creates,
 		instance_maps: Vec::new(),
 		instances: None,
+		areas: super::questlog::areas_of(tables),
+		quest_cache: None,
 	}
 }
 

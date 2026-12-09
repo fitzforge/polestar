@@ -26,6 +26,7 @@ local floor, max, min, ipairs = math.floor, math.max, math.min, ipairs
 
 local PAGE = L["Guide window"]
 local NEW = "0.3.8"
+local HEADER_NEW = "0.4.4" -- the header's buttons, each in the header or the guide menu
 
 local function percent(v) return floor(v * 100 + 0.5) .. "%" end
 local function px(v) return string.format(L["%d px"], floor(v + 0.5)) end
@@ -65,7 +66,8 @@ local PREVIEW_H = 250 -- the drawing's height until its band lays it out
 -- part as the window names it (GF.Placed).
 local PART_OF = {}
 for part, keys in pairs({
-	bars = { "tabs", "tabStyle", "tabHeight", "navHeight", "barTextSize", "stepCount", "guideTitle", "skipButton", "reportButton", "allStepsButton" },
+	bars = { "tabs", "tabStyle", "tabHeight", "navHeight", "barTextSize", "stepCount", "guideTitle", "skipButton", "reportButton", "allStepsButton",
+		"lookupButton", "settingsButton", "quickSettingsButton", "handInButton", "chooseGuideButton" },
 	person = { "titleSize", "glyphSize", "lastSteps" },
 	goals = { "goalSize", "detailSize", "rowSpacing", "lineSpacing", "checkSize", "targetBar", "targetBarWidth", "targetBarColor" },
 	tip = { "noteSize" },
@@ -143,6 +145,7 @@ do
 		GetStepView = function(i) return STEPS[i] end,
 		StepNumber = function(i) return i, false end,
 		StepTotal = function() return 29 end,
+		StepPasses = function() return false end,
 		GetProgress = function() return 11, 29 end,
 		GetAlong = function() return {} end,
 		GetWhileHereList = function() return {} end,
@@ -204,7 +207,9 @@ function UI.GuideWindowScene(band)
 		paintFade(self.Fade)
 	end
 	local G = UI.GuideFrame.Copy(c, SAMPLE)
-	c.Copy, c.Window = G, G.frame
+	local box = CreateFrame("Frame", nil, c)
+	box:EnableMouse(false)
+	c.Copy, c.Window, c.WindowBox = G, G.frame, box
 
 	-- Every setting applied to the copy anew and its sample drawn; the parts
 	-- it made since take their hotspots and lights.
@@ -247,9 +252,16 @@ function UI.GuideWindowScene(band)
 			drop = rawget(self, "psTopAligned") and 0 or (room - y) / 2
 		end
 		local snap = ns.UI.Preview.Snap
+		local fx = snap(F, (width / k - w - ol) / 2 + ol)
+		local fy = snap(F, scroll - drop - ot)
 		F:SetScale(k)
 		F:ClearAllPoints()
-		F:SetPoint("TOPLEFT", self, "TOPLEFT", snap(F, (width / k - w - ol) / 2 + ol), snap(F, scroll - drop - ot))
+		F:SetPoint("TOPLEFT", self, "TOPLEFT", fx, fy)
+		local top = min(0, fy * k)
+		local bottom = max(-self.psHeight, fy * k - F:GetHeight() * k)
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", self, "TOPLEFT", fx * k, top)
+		box:SetSize(max(1, w * k), max(1, top - bottom))
 		self.psScale, self.psScroll = k, scroll
 		local seen = scroll + self.psHeight / k
 		for _, p in ipairs(placed) do
@@ -307,6 +319,12 @@ function UI.GuideWindowScene(band)
 		hot(P.tip, "guideWindow.noteSize")
 		hot(up, "guideWindow.upSize")
 		hot(foot, "guideWindow.progressHeight")
+		-- The Journey's sample route (GF.journeySample: made on the copy's
+		-- first draw with the Journey on), in the window or on a layout's
+		-- card joined under it (Atlas: folded).
+		local js = G.journeySample
+		local journey = js and js.frame
+		hot(journey, "guideWindow.journeyStyle")
 		local rows, texts, subs, icons, checks, marks = {}, {}, { person.Where }, { person.Icon }, {}, {}
 		for i, r in ipairs(G.rows) do
 			rows[i], texts[i], checks[i], marks[i] = r, r.Text, r.Check, r.Mark
@@ -319,7 +337,7 @@ function UI.GuideWindowScene(band)
 			bars[#bars + 1] = b.Label
 			bars[#bars + 1] = b.Range
 		end
-		local window, moving = { F }, { person }
+		local window, moving = { c.WindowBox or F }, { person }
 		for _, r in ipairs(rows) do moving[#moving + 1] = r end
 		local details = { P.after.Text }
 		for _, s in ipairs(subs) do details[#details + 1] = s end
@@ -333,30 +351,34 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
 			["ui.barsBottom"] = { P.strip, nav }, ["guideWindow.stepAnim"] = moving, ["guideWindow.animSpeed"] = moving,
 			-- A goal done shuts into the done line.
-			["guideWindow.foldAnim"] = { G.lines[1] or person }, ["guideWindow.leftOut"] = { G.lines[1] or person },
+			["guideWindow.foldAnim"] = { G.lines[1] or person }, ["guideWindow.foldDone"] = { G.lines[1] or person }, ["guideWindow.leftOut"] = { G.lines[1] or person },
 			["guideWindow.tabs"] = { P.strip }, ["guideWindow.otherTabNear"] = window, ["guideWindow.tabStyle"] = styled,
 			["guideWindow.tabHeight"] = { P.strip }, ["guideWindow.navHeight"] = { nav },
 			["guideWindow.barTextSize"] = bars, ["guideWindow.stepCount"] = { nav.Steps }, ["guideWindow.guideTitle"] = { nav.Title },
 			["guideWindow.skipButton"] = { nav.Skip }, ["guideWindow.reportButton"] = { nav.Report }, ["guideWindow.allStepsButton"] = { nav.AllSteps },
+			["guideWindow.lookupButton"] = { nav.Lookup }, ["guideWindow.settingsButton"] = { nav.Settings },
+			["guideWindow.quickSettingsButton"] = { nav.QuickSettings }, ["guideWindow.handInButton"] = { nav.HandIn },
+			["guideWindow.chooseGuideButton"] = { nav.ChooseGuide }, ["nav.nearbyButton"] = { nav.Nearby },
 			["guideWindow.titleSize"] = { person.Name }, ["guideWindow.lastSteps"] = { person, P.last }, ["guideWindow.goalSize"] = texts, ["guideWindow.detailSize"] = details,
 			["guideWindow.glyphSize"] = icons, ["guideWindow.rowSpacing"] = rows, ["guideWindow.lineSpacing"] = spacing,
 			["guideWindow.checkSize"] = checks, ["guideWindow.targetBar"] = marks, ["guideWindow.targetBarWidth"] = marks,
 			["guideWindow.targetBarColor"] = marks, ["guideWindow.noteSize"] = { P.tip }, ["ui.showNotes"] = { P.tip },
 			["ui.upcoming"] = { up }, ["guideWindow.upSize"] = { up }, ["guideWindow.progress"] = { foot },
+			["guideWindow.journeyStyle"] = { journey }, ["nav.journeySteps"] = { journey },
 			["guideWindow.progressHeight"] = { foot }, ["guideWindow.progressColor"] = { foot.Line }, ["guideWindow.progressPct"] = { foot.Pct },
 			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
-			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along },
+			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
-			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
+			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = details, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
-			-- The sample Journey (made with the first layout that shows it).
-			["guideWindow.journeyStyle"] = { G.journeySample and G.journeySample.frame },
+			-- The cards stand round the window: the window lights.
+			["guideWindow.cardsPlace"] = window,
 		}) do
 			light(key, parts)
 		end
@@ -448,6 +470,10 @@ end
 
 local function accentNow() return Theme.Color("accent") end
 local function accentSource() return L["Accent"] end
+-- Polestar's own progress line, which the game's looks (Theme.GameSkin) swap for the game's status bar: its
+-- thickness, colour and percent are off there, and say why (#4317: Thickness did nothing in WoW Forever).
+local function gameBar() return Theme.GameSkin() and true or false end
+local function gameBarWhy() return L["The game's looks keep their own bar."] end
 
 -- A row's `disabled` while a guide window setting is off (look(key) == false).
 -- The rows under their parent are children now; other branches' rows (Tab style)
@@ -494,7 +520,7 @@ local SPECS = {
 		{ kind = "slider", key = "ui.scale", label = L["Scale"], min = 0.6, max = 1.6, step = 0.05, format = percent,
 			help = L["The whole guide window, text and all."],
 			search = "size, bigger, smaller, zoom, scale, huge, tiny, window scale" },
-		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.8, max = 1.4, step = 0.05, format = percent, new = NEW,
+		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.5, max = 1.5, step = 0.05, format = percent, new = NEW,
 			help = L["The size of the guide window's text, apart from its scale and the rest of Polestar's text (Theme > Text). The class quest card keeps that general size. Changes at once. Right-click to reset."],
 			search = "text size, font size, bigger text, smaller text, readability, larger, huge, tiny, guide text" },
 		{ kind = "slider", key = "ui.width", label = L["Width"], min = 260, max = 560, step = 10, format = "%d",
@@ -504,7 +530,7 @@ local SPECS = {
 			help = L["Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen."],
 			choices = { { value = "fixed", label = L["Fixed"] }, { value = "fit", label = L["Follows the step"] }, { value = "auto", label = L["Automatic"] } } },
 		{ kind = "slider", key = "ui.maxHeight", label = L["Height"], min = 0.3, max = 1, step = 0.01, format = heightText, parse = heightParse,
-			help = L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."],
+			help = L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."],
 			search = "height, tall, taller, shorter, cap, scroll, size, maximum height, pixels, px, resize" },
 		{ kind = "dropdown", key = "ui.footAt", label = L["Progress bar"], child = true, disabled = notFixed, new = "0.4.3",
 			help = L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."],
@@ -515,6 +541,10 @@ local SPECS = {
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
 			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.compact") end,
+			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, party line" },
 	} },
 	{ page = PAGE, tab = L["Window"], section = L["Behaviour"], controls = {
 		{ kind = "dropdown", key = "ui.combat", label = L["In combat"], help = L["What the window does while you fight."],
@@ -669,14 +699,42 @@ local SPECS = {
 		{ kind = "toggle", key = "guideWindow.reportButton", label = L["Report"], new = NEW,
 			help = L["The bug button that reports a problem with the step. The guide menu still has it."], search = "bug, report, problem, button, report button" },
 		{ kind = "toggle", key = "guideWindow.allStepsButton", label = L["All steps"], new = NEW,
-			help = L["A button in the step bar that opens every step of the guide in one list. The step number and the guide menu open it too."],
+			help = L["A button in the step bar that opens every step of the guide in one list. Off, the guide menu has it; the step number opens it too."],
 			search = "all steps, browse, step list, list, every step, button" },
+		-- The header's other actions: on, a button in the header; off, a row
+		-- in the guide menu.
+		{ kind = "toggle", key = "guideWindow.lookupButton", label = L["Lookup"], new = HEADER_NEW,
+			help = L["The search button in the step bar. Off, the guide menu has it."], search = "lookup, search, button, header, menu" },
+		W.Ref("toggle", "nav.nearbyButton", { label = L["Nearby services"], new = HEADER_NEW,
+			help = L["The Nearby services button in the step bar. Off, the guide menu has it."] }),
+		{ kind = "toggle", key = "guideWindow.settingsButton", label = L["Settings"], new = HEADER_NEW,
+			help = L["A Settings button in the step bar. Off, the guide menu has it."], search = "settings, options, gear, button, header, menu" },
+		{ kind = "toggle", key = "guideWindow.quickSettingsButton", label = L["Quick settings"], new = HEADER_NEW,
+			help = L["A Quick settings button in the step bar. Off, the guide menu has it."], search = "quick settings, sliders, button, header, menu" },
+		{ kind = "toggle", key = "guideWindow.handInButton", label = L["Hand in finished quests"], new = HEADER_NEW,
+			help = L["A Hand in button in the step bar. Off, the guide menu has it."], search = "hand in, turn in, finished quests, button, header, menu" },
+		{ kind = "toggle", key = "guideWindow.chooseGuideButton", label = L["Choose guide"], new = HEADER_NEW,
+			help = L["A Choose guide button in the step bar. Off, the guide menu has it."], search = "choose guide, guide picker, button, header, menu" },
 	} },
 	-- The step card, split along its parent rows: its text, its spacing, the target bar.
 	{ page = PAGE, tab = L["Parts"], section = L["Step text"], controls = {
 		{ kind = "toggle", key = "ui.wholeStep", label = L["Show the whole step"],
 			help = L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."],
 			search = "whole step, every goal, all goals, one person at a time, hub, expand" },
+		{ kind = "toggle", key = "ui.goalDropChance", label = L["Drop chance on goals"],
+			help = L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."],
+			search = "drop chance, drop rate, loot chance, percent, collect, quest item" },
+		{ kind = "toggle", key = "guideWindow.foldDone", label = L["Fold finished goals"], new = "0.4.4",
+			-- Only a layout that keeps finished goals in place (its defaults name it) offers it.
+			disabled = function()
+				local T = ns.Theme
+				local id = T and T.LayoutId and T.LayoutId()
+				local info = id and T.LayoutInfo and T.LayoutInfo(id)
+				return not (info and info.defaults and info.defaults["guideWindow.foldDone"] ~= nil)
+			end,
+			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."],
+			help = L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."],
+			search = "fold, done goals, finished goals, completed objectives, compact, collapse, hide done, atlas" },
 		{ kind = "slider", key = "guideWindow.lastSteps", label = L["Steps before"], min = 0, max = 5, step = 1, format = "%d", new = NEW,
 			help = L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."],
 			search = "steps before, last step, previous steps, step before, done steps, history, back" },
@@ -755,6 +813,21 @@ local SPECS = {
 				{ value = "rail", label = L["On the timeline"] },
 				{ value = "foot", label = L["In the foot"] },
 			} },
+		{ kind = "dropdown", key = "guideWindow.cardsPlace", label = L["Cards"], new = "0.4.5",
+			-- Only a layout that stacks cards round the window (its defaults name it) offers it.
+			disabled = function()
+				local T = ns.Theme
+				local id = T and T.LayoutId and T.LayoutId()
+				local info = id and T.LayoutInfo and T.LayoutInfo(id)
+				return not (info and info.defaults and info.defaults["guideWindow.cardsPlace"])
+			end,
+			offWhy = L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."],
+			help = L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."],
+			search = "cards, popups, notices, optional, while you're here, along the way, above, below, under the window",
+			choices = {
+				{ value = "above", label = L["Above the window"] },
+				{ value = "below", label = L["Below the window"] },
+			} },
 	} },
 	-- The Still to do rows over Along the way (#3303).
 	{ page = PAGE, tab = L["Parts"], section = L["Still to do"], controls = {
@@ -766,7 +839,12 @@ local SPECS = {
 	{ page = PAGE, tab = L["Parts"], section = L["Quest log notices"], controls = {
 		{ kind = "toggle", key = "guideWindow.questLogNotices", label = L["Quest log notices"], new = "0.4.4",
 			help = L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."],
-			search = "quest log notices, quest log, clean up, cleanup, aren't part of your route, off route, finished quests, carried, hand in elsewhere, hide notices" },
+			search = "quest log notices, quest log, clean up, cleanup, aren't part of your route, off route, finished quests, carried, hand in elsewhere, hide notices",
+			children = {
+				{ kind = "toggle", key = "guideWindow.offRouteDungeons", label = L["Count dungeon quests"], new = "0.4.4",
+					help = L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."],
+					search = "dungeon quests, dungeons, off route, aren't part of your route, ignore dungeon quests, clean up, keep" },
+			} },
 	} },
 	{ page = PAGE, tab = L["Parts"], section = L["Progress & pace"], controls = {
 		{ kind = "toggle", key = "guideWindow.progress", label = L["Progress bar"], new = NEW,
@@ -774,12 +852,12 @@ local SPECS = {
 			children = {
 				{ kind = "slider", key = "guideWindow.progressHeight", label = L["Thickness"], min = 1, max = 12, step = 1, format = px, new = NEW,
 					help = L["The guide's progress at the bottom of the window: its thickness. The game's looks keep their own bar."],
-					search = "progress, progress bar, bar, footer, completion, thickness, height, thicker, thinner, progress line" },
+					search = "progress, progress bar, bar, footer, completion, thickness, height, thicker, thinner, progress line", disabled = gameBar, offWhy = gameBarWhy },
 				{ kind = "color", key = "guideWindow.progressColor", label = L["Colour"], new = NEW,
 					help = L["Its own colour; unset, the accent."],
-					search = "progress colour, fill colour, bar colour", shown = accentNow, source = accentSource },
+					search = "progress colour, fill colour, bar colour", shown = accentNow, source = accentSource, disabled = gameBar, offWhy = gameBarWhy },
 				{ kind = "toggle", key = "guideWindow.progressPct", label = L["Percent"], new = NEW,
-					help = L["The percent beside the progress bar."], search = "percent, number, percentage" },
+					help = L["The percent beside the progress bar."], search = "percent, number, percentage", disabled = gameBar, offWhy = gameBarWhy },
 			} },
 		{ kind = "toggle", key = "guideWindow.xpLine", label = L["XP line"], new = "0.4.3",
 			help = L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."],
