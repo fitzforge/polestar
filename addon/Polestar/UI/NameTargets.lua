@@ -66,7 +66,7 @@ local function createButton(i)
 	b:SetScript("OnHide", leave)
 	-- OnClick belongs to SecureActionButtonTemplate. Keep the ordinary row
 	-- navigation and right-click actions, once, after the secure action.
-	b:HookScript("PostClick", function(self, mouse, down)
+	b:HookScript("PostClick", ns.Hook("click NameTargets b PostClick", function(self, mouse, down)
 		if down or locked() then return end
 		local kind = self.psKind
 		-- "type1" answers only an unmodified left click: with Shift, Ctrl or
@@ -90,7 +90,7 @@ local function createButton(i)
 		-- Navigation can change the step and reuse this overlay. Advance the
 		-- kind whose macro just ran, after the ordinary click has finished.
 		if ran then ns.QoL.Buttons.AdvanceMark(kind) end
-	end)
+	end))
 	-- A click on a living one of the name takes the next one (QoL Buttons.WireCycle).
 	ns.QoL.Buttons.WireCycle(b, "macrotext1")
 	NameTargets.buttons[i] = b

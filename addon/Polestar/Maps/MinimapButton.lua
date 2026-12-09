@@ -230,7 +230,7 @@ local function build()
 	-- _G[name .. "Icon"]; without it they took the last small region, the
 	-- hover's plain circle, and showed that as Polestar's icon.
 	Maps.MinimapButtonFace(button, "PolestarMinimapButtonIcon")
-	button:SetScript("OnClick", function(self, which)
+	button:SetScript("OnClick", ns.Hook("click MinimapButton button", function(self, which)
 		if which == "RightButton" then
 			W.HideTooltip(self)
 			Maps.ShowMenu(self)
@@ -239,7 +239,7 @@ local function build()
 			-- The tooltip under the cursor says what the next click does.
 			if GameTooltip and GameTooltip:GetOwner() == self then showTip(self) end
 		end
-	end)
+	end))
 	button:SetScript("OnEnter", showTip)
 	button:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	button:SetScript("OnDragStart", function(self)

@@ -176,9 +176,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			if on and not GF.shadeHooked[fs] then
 				GF.shadeHooked[fs] = true
 				for _, m in ipairs({ "SetText", "SetFormattedText", "SetWidth", "Show", "Hide", "SetShown" }) do
-					if fs[m] then hooksecurefunc(fs, m, GF.QueueShades) end
+					if fs[m] then hooksecurefunc(fs, m, ns.Hook("hook " .. m .. " GuideFrameLook", GF.QueueShades)) end
 				end
-				hooksecurefunc(fs, "SetAlpha", GF.ShadeAlpha)
+				hooksecurefunc(fs, "SetAlpha", ns.Hook("hook SetAlpha GuideFrameLook", GF.ShadeAlpha))
 			end
 			GF.ShadeText(fs, on)
 		end

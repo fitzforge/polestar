@@ -327,6 +327,52 @@ emit({ report = P.ReportText() })
 	assert!(!report.lines().any(|l| l.contains(" ? ")), "nothing unnamed: {report}");
 }
 
+// 0.4.5 RC3 (Fitz's report): frames of 1.6 and 2.4 s in the Undercity came out as "outside the handlers", the game's
+// profiler counting Polestar code the probe did not time. Its client hooks go through ns.Hook: a tooltip post-call
+// (Core/Hooks.lua's item lines), a secure hook (Core/Hooks.lua's HandleModifiedItemClick) and a click script are timed
+// and named in the report; off, a hook runs as it is, the clock never read.
+#[test]
+fn client_hooks_tooltip_post_calls_and_clicks_are_timed_and_named() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_gear.lua"],
+		before: "function HandleModifiedItemClick() end".into(),
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Core/Compat.lua", "Core/Hooks.lua", "Core/Perf.lua"])],
+		login: true,
+		script: format!(
+			"{CLOCK}\n{}",
+			r#"
+local H = Polestar.Hooks
+H.ItemLines("test", slow(5))
+H.ItemClick("test", slow(3))
+local b = CreateFrame("Button")
+b:SetScript("OnClick", Polestar.Hook("click Test b", slow(4)))
+local passed = Polestar.Hook("hook Test", function(a, z) return a + z end)(2, 3)
+local function play()
+	stub.gear.showTooltip(GameTooltip, "item:2589")
+	HandleModifiedItemClick("item:2589")
+	stub.RunScript(b, "OnClick", "LeftButton")
+	stub.advance(0.05)
+end
+play()
+local off = { reads = reads, calls = P.Calls(), passed = passed }
+SlashCmdList.POLESTAR("perf")
+play()
+SlashCmdList.POLESTAR("perf")
+emit({ off = off, report = P.ReportText() })
+"#
+		),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["off"]["reads"], 0, "off, a hook never reads the clock: {out}");
+	assert_eq!(out["off"]["calls"], 0, "off, nothing is timed: {out}");
+	assert_eq!(out["off"]["passed"], 5, "off, a hook is the function itself: {out}");
+	let report = out["report"].as_str().unwrap();
+	assert!(report.contains("  tooltip item 5.0/1 "), "the tooltip post-call by its name: {report}");
+	assert!(report.contains("  hook HandleModifiedItemClick Hooks 3.0/1 "), "the secure hook by the function it hooks and its file: {report}");
+	assert!(report.contains("  click Test b 4.0/1 "), "the click by its name: {report}");
+}
+
 #[test]
 fn the_probe_costs_far_under_a_twentieth_of_a_millisecond_a_call() {
 	let out = emitted(&RunAddon {

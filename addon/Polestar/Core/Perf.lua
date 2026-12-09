@@ -6,9 +6,11 @@
 --
 -- On, every handler Polestar runs through its event frame, its message bus,
 -- ns.Safe (OnUpdate scripts, ns.After/NewTicker/NewTimer) and ns.SafeCall
--- (QoL.Coalesce's refreshes among them), and the walking router's search
--- slices (Polestar_Nav's Path.after), is timed with debugprofilestop, and
--- kept:
+-- (QoL.Coalesce's refreshes among them), its client hooks made with ns.Hook
+-- (hooksecurefunc hooks, tooltip post-calls, click scripts: "hook
+-- GetQuestReward Equip", "tooltip item", "click GuideFrame r.Skip"), and the
+-- walking router's search slices (Polestar_Nav's Path.after), is timed with
+-- debugprofilestop, and kept:
 --   - per handler: calls, total and own milliseconds (own: without the
 --     handlers it ran inside it), the slowest call;
 --   - spikes, the last RING of them: a call of SPIKE_MS or more, with the
@@ -28,10 +30,10 @@
 -- was on ("Nav/Nav.lua:259") or it was noted then (ns.NoteMadeAt: each
 -- QoL.Coalesce's "QoL/Buttons.lua:3580"), else by its name in Polestar's
 -- tables ("Nav.Refresh"), else by its place among its event's handlers
--- ("#3/14"). The game's profiler's figures count every Polestar frame's
--- scripts, so far above what the handlers add up to, the time is in code the
--- probe does not wrap (a bare OnUpdate or C_Timer: UI/NameTargets.lua's
--- watcher, Nav/Journey.lua's tell, a hooksecurefunc hook). An OnUpdate made
+-- ("#3/14"); a client hook by its name. The game's profiler's figures count
+-- every Polestar frame's scripts, so far above what the handlers add up to,
+-- the time is in code the probe does not wrap (a bare OnUpdate or C_Timer:
+-- UI/NameTargets.lua's watcher, Nav/Journey.lua's tell). An OnUpdate made
 -- after login goes by its frame's name ("OnUpdate under Minimap").
 --
 -- /polestar perf report shows it all to copy; /polestar report carries a
@@ -57,7 +59,7 @@ Perf.SPIKE_MS, Perf.FRAME_MS, Perf.HITCH_MS, Perf.RING = SPIKE_MS, FRAME_MS, HIT
 
 -- The plain SafeCall: this file loads before any probe is set.
 local call = ns.SafeCall
-local KIND = { "event", "message", "timer", "call" }
+local KIND = { "event", "message", "timer", "call", "hook" }
 -- Our own files on the stack when a handler is made.
 local SKIP = { [ADDON .. "/Core/Init.lua"] = true, [ADDON .. "/Core/Perf.lua"] = true }
 -- The profiler's figures per addon, in this order.
@@ -171,7 +173,8 @@ local function timed(fn, kind, where, ...)
 	local own = ms - childMs[d]
 	depth = d - 1
 	calls = calls + 1
-	local key = sites[fn] or fn
+	-- A client hook (ns.Hook) goes by its name: one name, one row, whatever function a widget of that kind holds.
+	local key = kind == 5 and where or sites[fn] or fn
 	local s = stats[key]
 	if not s then
 		s = { n = 0, ms = 0, own = 0, max = 0, kind = kind, where = where }
@@ -484,6 +487,7 @@ end
 -- "QUEST_LOG_UPDATE #3/14", "msg STEP_CHANGED Engine.Refresh", "timer
 -- Nav/Nav.lua:259"; `multi` marks a handler of more than one event.
 local function handler(key, kind, where, multi, at, of)
+	if kind == 5 then return tostring(where) end
 	local head = kind == 1 and where or kind == 2 and ("msg " .. tostring(where)) or KIND[kind] or "?"
 	return head .. (multi and "+" or "") .. " " .. label(key, kind, where, at, of)
 end

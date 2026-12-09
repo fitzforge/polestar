@@ -2110,8 +2110,8 @@ function Theme.Font(fs, role)
 	if type(fs) ~= "table" or not fs.SetFont then return fs end
 	role = ROLES[role] and role or "body"
 	if fonted[fs] == nil and hooksecurefunc and fs.GetText then
-		hooksecurefunc(fs, "SetText", retext)
-		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", retext) end
+		hooksecurefunc(fs, "SetText", ns.Hook("hook SetText Theme", retext))
+		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", ns.Hook("hook SetFormattedText Theme", retext)) end
 	end
 	fonted[fs] = role
 	paintFont(fs, role)

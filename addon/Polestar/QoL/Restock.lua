@@ -226,7 +226,7 @@ local function makeButton()
 	else
 		button = CreateFrame("Button", nil, parent)
 		button:SetSize(120, 26)
-		button:SetScript("OnClick", function() Restock.Run() end)
+		button:SetScript("OnClick", ns.Hook("click Restock button", function() Restock.Run() end))
 	end
 	button:SetFrameStrata("HIGH")
 	button:ClearAllPoints()

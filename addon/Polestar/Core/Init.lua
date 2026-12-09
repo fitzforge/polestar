@@ -953,12 +953,13 @@ end
 -- handler Polestar runs to timed(fn, kind, where, ...), which runs
 -- call(fn, ...) and times it: a game event's on any bus (kind PROBE.EVENT,
 -- where the event), a message's (PROBE.MESSAGE, the message), an OnUpdate
--- script's or timer's made with ns.Safe (PROBE.SAFE) and ns.SafeCall's
--- (PROBE.CALL), the last two with where nil. ns.SetProbe(nil) puts the plain
+-- script's or timer's made with ns.Safe (PROBE.SAFE), ns.SafeCall's
+-- (PROBE.CALL), the last two with where nil, and a client hook's made with
+-- ns.Hook (PROBE.HOOK, where its name). ns.SetProbe(nil) puts the plain
 -- ones back.
 ---------------------------------------------------------------------------
 
-ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4 }
+ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4, HOOK = 5 }
 local probe
 local plainFire = ns.Fire
 
@@ -985,6 +986,21 @@ function ns.SetProbe(timed)
 	ns.Fire = timed and probedFire or plainFire
 	ns.SafeCall = timed and probedCall or call
 	run = timed and probedSafe or call
+end
+
+-- A client hook of Polestar's (hooksecurefunc, a tooltip post-call, a click
+-- script that is not W.Button's): fn itself while the probe is off; while it
+-- is on, timed as `name` ("hook GetQuestReward", "tooltip item", "click
+-- GuideFrame r.Skip"). The game's profiler counts such code to Polestar, and
+-- unwrapped the probe's report could only call it "outside the handlers"
+-- (0.4.5 RC3: frames of 1.6 and 2.4 s in the Undercity named nothing).
+-- Timed, its returns are dropped (no hook here returns one) and its error is
+-- reported as a handler's.
+function ns.Hook(name, fn)
+	return function(...)
+		if probe then return probe(fn, 5, name, ...) end
+		return fn(...)
+	end
 end
 
 -- For the probe's labels: where fn stands among the live handlers of an
@@ -1453,7 +1469,7 @@ function sight.show(self) if ns.OutOfSight(self) then sight.soon() end end
 -- OnShow is set: the client's SetScript drops a hooked script.
 function ns.WatchSight(frame, role)
 	sight[role] = frame
-	hooksecurefunc(frame, "SetScale", sight.scale)
+	hooksecurefunc(frame, "SetScale", ns.Hook("hook SetScale Init", sight.scale))
 	frame:HookScript("OnShow", sight.show)
 end
 

@@ -101,7 +101,7 @@ end
 -- a 25 % hover into an opaque disc (#1684). The colour goes back on after
 -- any SetAlpha.
 function W.HoldColorAlpha(tex)
-	hooksecurefunc(tex, "SetAlpha", W.Recolor)
+	hooksecurefunc(tex, "SetAlpha", ns.Hook("hook SetAlpha Widgets", W.Recolor))
 	return tex
 end
 
@@ -756,7 +756,7 @@ function W.IconButton(parent, icon, size, tip, onClick, glyphSize)
 	end)
 	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Icon:SetPoint("CENTER", self, "CENTER", 0, -1) end end)
 	b:SetScript("OnMouseUp", function(self) self.Icon:SetPoint("CENTER", self, "CENTER", 0, 0) end)
-	if onClick then b:SetScript("OnClick", onClick) end
+	if onClick then b:SetScript("OnClick", ns.Hook("click Widgets b", onClick)) end
 	return b
 end
 
@@ -933,7 +933,7 @@ function W.Link(parent, text, onClick, opts)
 		self.Line:Hide()
 		hideTip(self)
 	end)
-	if onClick then b:SetScript("OnClick", onClick) end
+	if onClick then b:SetScript("OnClick", ns.Hook("click Widgets b", onClick)) end
 	W.SetLinkText(b, text)
 	return b
 end
@@ -947,7 +947,7 @@ end
 -- Buttons that act only on a second click within three seconds.
 function W.Confirm(b, text, fn)
 	b.psConfirmText, b.psConfirmFn = text, fn
-	b:SetScript("OnClick", function(self)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 		local now = GetTime()
 		if self.psArmed and now - self.psArmed < 3 then
 			self.psArmed = nil
@@ -963,7 +963,7 @@ function W.Confirm(b, text, fn)
 				if self.psSetText then self.psSetText(self, self.psConfirmText) end
 			end
 		end)
-	end)
+	end))
 	return b
 end
 
@@ -972,7 +972,7 @@ function W.Checkbox(parent, onClick)
 	local c = CreateFrame("CheckButton", nil, parent)
 	c:SetSize(18, 18)
 	Theme.Skin(c, "checkbox")
-	if onClick then c:SetScript("OnClick", onClick) end
+	if onClick then c:SetScript("OnClick", ns.Hook("click Widgets c", onClick)) end
 	return c
 end
 
@@ -1766,7 +1766,7 @@ do
 		end
 		-- Left-click flips it; right-click puts the setting back to its default.
 		row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		row:SetScript("OnClick", function(self, button)
+		row:SetScript("OnClick", ns.Hook("click Widgets row", function(self, button)
 			if not W.Enabled(self) then return end
 			if self.psSet then
 				if button == "RightButton" then W.ResetSetting(nil, function() return toggleValue(self) end, self.psSet) else self.psSet(not toggleValue(self)) end
@@ -1776,7 +1776,7 @@ do
 			else
 				ns.Set(self.psPath, not ns.Get(self.psPath))
 			end
-		end)
+		end))
 		switchEvents(row, rowEnter, hideTip)
 		row.Refresh = toggleRefresh
 		return W.Bind(row, path, depends)
@@ -1791,10 +1791,10 @@ do
 		switchParts(b)
 		b.Track:SetPoint("CENTER", b, "CENTER", 0, 0)
 		b.psGet, b.psTip = get, tip
-		b:SetScript("OnClick", function(self)
+		b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 			set(not toggleValue(self))
 			self:Refresh()
-		end)
+		end))
 		switchEvents(b, simpleTip, hideTip)
 		b.Refresh = toggleRefresh
 		return W.Painter(b, toggleRefresh)
@@ -2147,10 +2147,10 @@ function W.Slider(parent, label, path, lo, hi, stepSize, fmt, desc, depends, opt
 	hit.psTip = L["Click to type a value"]
 	hit:SetScript("OnEnter", simpleTip)
 	hit:SetScript("OnLeave", hideTip)
-	hit:SetScript("OnClick", function() W.EditSliderValue(row) end)
+	hit:SetScript("OnClick", ns.Hook("click Widgets hit", function() W.EditSliderValue(row) end))
 	-- Right-click puts the setting back to its default.
 	row:RegisterForClicks("RightButtonUp")
-	row:SetScript("OnClick", function(self, button)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", function(self, button)
 		if button == "RightButton" and W.Enabled(self) then
 			if self.psSet then
 				W.ResetSetting(nil, function() return sliderValue(self) end, function(v) sliderWrite(self, v) end)
@@ -2158,7 +2158,7 @@ function W.Slider(parent, label, path, lo, hi, stepSize, fmt, desc, depends, opt
 				W.ResetSetting(self.psPath)
 			end
 		end
-	end)
+	end))
 	row:SetScript("OnEnter", rowEnter)
 	row:SetScript("OnLeave", hideTip)
 	row.Refresh = sliderRefresh
@@ -2308,7 +2308,7 @@ local function buildMenu()
 	catcher:SetFrameStrata("FULLSCREEN_DIALOG")
 	catcher:SetFrameLevel(1)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() W.HideMenu() end)
+	catcher:SetScript("OnClick", ns.Hook("click Widgets catcher", function() W.HideMenu() end))
 	catcher:Hide()
 
 	menu = CreateFrame("Frame", "PolestarMenu", UIParent)
@@ -2376,7 +2376,7 @@ local function menuRow(i)
 	row.Check:SetTexture(Theme.Media("check"))
 	row.Check:SetSize(12, 12)
 	row.Check:SetPoint("RIGHT", row, "RIGHT", -10, 0)
-	row:SetScript("OnClick", menuRowClick)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", menuRowClick))
 	row:SetScript("OnEnter", menuRowEnter)
 	row:SetScript("OnLeave", menuRowLeave)
 	menu.rows[i] = row
@@ -2938,13 +2938,13 @@ function W.Dropdown(parent, label, path, choices, desc, depends, opts)
 	W.Color(b.Arrow, "textDim")
 	Theme.Skin(b, "dropdown")
 	b.psRow = row
-	b:SetScript("OnClick", openChoices)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", openChoices))
 	row.Button = b
 	fitLabel(row, b, dropdownSpan)
 	-- Right-click on the row puts the setting back to its default (state
 	-- that is no setting: its set(nil), with opts.reset).
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	row:SetScript("OnClick", function(_, button)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", function(_, button)
 		if button == "RightButton" then
 			if not W.Enabled(row) then return end
 			W.HideMenu()
@@ -2959,7 +2959,7 @@ function W.Dropdown(parent, label, path, choices, desc, depends, opts)
 			return
 		end
 		openChoices(b)
-	end)
+	end))
 	row:SetScript("OnEnter", rowEnter)
 	row:SetScript("OnLeave", hideTip)
 	row.Refresh = dropdownRefresh
@@ -3875,7 +3875,7 @@ local function buildModal()
 	-- changes), never SetAlpha: in the client a texture's alpha is its vertex
 	-- colour's, so the repaint on a theme change made a SetAlpha'd scrim solid.
 	s.Scrim = W.Color(W.Fill(s, "scrim", "BACKGROUND"), "scrim", MODAL_SCRIM)
-	s:SetScript("OnClick", function() closeModal(false) end)
+	s:SetScript("OnClick", ns.Hook("click Widgets s", function() closeModal(false) end))
 	local box = CreateFrame("Frame", nil, s)
 	box:SetWidth(MODAL_W)
 	box:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
@@ -4196,7 +4196,7 @@ local function navButton(f, i)
 	b.Label:SetWordWrap(true)
 	b.Label:SetMaxLines(2)
 	b.Label:SetPoint("LEFT", b.Icon, "RIGHT", 12, 0)
-	b:SetScript("OnClick", function(self) if f.psOnNav and not self.psHeading then f.psOnNav(self.psKey) end end)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self) if f.psOnNav and not self.psHeading then f.psOnNav(self.psKey) end end))
 	-- A row with a mark (item.markTip) says what the mark means; the settings
 	-- window's rail and long names add to that (W.NavRowEnter). A one-line row
 	-- cut short (item.oneLine) reads whole in its tooltip.
@@ -4438,7 +4438,7 @@ local function shellTab(f, i)
 	t.Label = W.Text(t, "label", "textDim")
 	t.Label:SetPoint("CENTER", t, "CENTER", 0, 0)
 	Theme.Skin(t, "tab")
-	t:SetScript("OnClick", function(self) if f.psOnTab then f.psOnTab(self.psKey) end end)
+	t:SetScript("OnClick", ns.Hook("click Widgets t", function(self) if f.psOnTab then f.psOnTab(self.psKey) end end))
 	f.tabButtons[i] = t
 	return t
 end
@@ -4677,7 +4677,7 @@ function W.ShellFooter(f, left, right)
 			if spec.opts and spec.opts.confirm then
 				W.Confirm(b, spec.label, spec.onClick)
 			else
-				b:SetScript("OnClick", spec.onClick)
+				b:SetScript("OnClick", ns.Hook("click Widgets b", spec.onClick))
 			end
 			W.RepaintButton(b)
 			b:ClearAllPoints()
@@ -4973,7 +4973,7 @@ function W.SizePopover(t, path, label, textPath, textLabel, textTip)
 	catcher:SetFrameStrata("DIALOG")
 	catcher:SetFrameLevel(29)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() pop:Hide() end)
+	catcher:SetScript("OnClick", ns.Hook("click Widgets catcher", function() pop:Hide() end))
 	catcher:Hide()
 	pop.Catcher = catcher
 	pop:SetScript("OnHide", function() catcher:Hide() end)
@@ -4995,7 +4995,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		local pop = rawget(t, "Sizes")
 		if pop then pop:Hide() end
 	end)
-	t:SetScript("OnClick", function(self, button)
+	t:SetScript("OnClick", ns.Hook("click Widgets t", function(self, button)
 		if button == "RightButton" then return ns.Set(path, nil) end
 		local pop = rawget(self, "Sizes")
 		if not pop then
@@ -5009,7 +5009,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		pop.Catcher:Show()
 		pop:Show()
 		pop:Raise()
-	end)
+	end))
 	t:EnableMouseWheel(true)
 	t:SetScript("OnMouseWheel", function(_, delta)
 		set(min(SCALE_HI, max(SCALE_LO, roundTo(W.ScaleSetting(path) + delta * SCALE_STEP, SCALE_STEP))))
@@ -5339,9 +5339,9 @@ function W.Shell(name, opts)
 			W.ShellLayout(f)
 			if R.onResized then R.onResized(f:GetWidth(), f:GetHeight()) end
 		end)
-		grip:SetScript("OnClick", function(_, button)
+		grip:SetScript("OnClick", ns.Hook("click Widgets grip", function(_, button)
 			if button == "RightButton" and R.onReset then R.onReset() end
-		end)
+		end))
 		-- Only the frame follows the drag; the page lays out when it ends.
 		f:HookScript("OnSizeChanged", function(self) if self.psSizing then W.ShellLayout(self) end end)
 		f.Grip = grip
@@ -5437,9 +5437,9 @@ local function railButton(f, i)
 	b.Label:SetJustifyH("CENTER")
 	b.Label:SetWidth(f.psRail - 4)
 	b.Label:SetPoint("TOP", b.Icon, "BOTTOM", 0, -6)
-	b:SetScript("OnClick", function(self)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 		if self.psOnClick then self.psOnClick(self.psKey) end
-	end)
+	end))
 	b:SetScript("OnEnter", simpleTip)
 	b:SetScript("OnLeave", hideTip)
 	b.psTipAnchor = "ANCHOR_RIGHT"

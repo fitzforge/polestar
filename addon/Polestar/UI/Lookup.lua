@@ -622,7 +622,7 @@ local function sourceRow(i)
 	r.Guide = W.Button(r, L["Guide"], function(b) LK.Guide(b:GetParent().psIndex) end, { height = 24, icon = "icon-goto" })
 	r.Guide:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -8, 8)
 	r.Guide.psTip = L["Build a guide to this source and open it in a new tab."]
-	r:SetScript("OnClick", sourceRowClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", sourceRowClick))
 	r:SetScript("OnDoubleClick", sourceRowDouble)
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
@@ -779,7 +779,7 @@ local function chainRow(i)
 	r.Label:SetPoint("TOPLEFT", r, "TOPLEFT", 30, -6)
 	r.State = W.Text(r, "small", "textDim")
 	r.State:SetPoint("TOPLEFT", r, "TOPLEFT", 30, -23)
-	r:SetScript("OnClick", chainRowClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", chainRowClick))
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
 	d.ChainRows[i] = r
@@ -1315,7 +1315,7 @@ local function resultRow(i)
 	local r = rowPool[i]
 	if r then return r end
 	r = makeRow(results.Child)
-	r:SetScript("OnClick", resultClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", resultClick))
 	r:SetScript("OnDoubleClick", resultDouble)
 	rowPool[i] = r
 	return r
@@ -1891,7 +1891,7 @@ function UI.LookupRows(parent, y, q, width, x)
 		local r = pool.rows[n]
 		if not r then
 			r = makeRow(parent)
-			r:SetScript("OnClick", pickerClick)
+			r:SetScript("OnClick", ns.Hook("click Lookup r", pickerClick))
 			pool.rows[n] = r
 		end
 		r.psQuery = q

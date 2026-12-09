@@ -802,7 +802,7 @@ local function closeButton(f, host, kit, size, point, x, y)
 	b:ClearAllPoints()
 	b:SetPoint(point, host, point, x, y)
 	if not b.psWired then
-		b:SetScript("OnClick", function() closeWindow(f) end)
+		b:SetScript("OnClick", ns.Hook("click GameSkins b", function() closeWindow(f) end))
 		b.psWired = true
 	end
 	closeArt(b, kit, size)
@@ -1294,13 +1294,13 @@ local function scrollbar(bar, kit)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				if sf then
 					sf:SetVerticalScroll(max(0, sf:GetVerticalScroll() + dir * 40))
 					local fn = sf:GetScript("OnMouseWheel")
 					if fn then fn(sf, 0) end
 				end
-			end)
+			end))
 			b.psWired = true
 		end
 	end
@@ -1532,7 +1532,7 @@ function Theme.KitSlider(owner, s, thumb)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				local lo, hi = s:GetMinMaxValues()
 				local step = s:GetValueStep() or 1
 				local v = min(hi, max(lo, s:GetValue() + dir * (step > 0 and step or 1)))
@@ -1540,7 +1540,7 @@ function Theme.KitSlider(owner, s, thumb)
 				local fn = s:GetScript("OnValueChanged")
 				s:SetValue(v)
 				if fn then fn(s, v, true) end
-			end)
+			end))
 			b.psWired = true
 		end
 	end

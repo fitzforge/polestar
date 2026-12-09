@@ -407,11 +407,11 @@ local function linkNote(p, n, key)
 	if not n.Hit then
 		local b = CreateFrame("Button", nil, p)
 		W.Hover(b)
-		b:SetScript("OnClick", function()
+		b:SetScript("OnClick", ns.Hook("click WhatsNew b", function()
 			local k = n.psSetting
 			close()
 			if k and UI.ShowSetting then UI.ShowSetting(k) end
-		end)
+		end))
 		b:SetScript("OnEnter", function(self)
 			W.Color(n.Chevron, "text")
 			W.Tooltip(self, "ANCHOR_TOP", n.Head:GetText(), { L["Click to open this setting."] })

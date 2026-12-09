@@ -300,7 +300,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Text:SetWordWrap(true)
 		r.Text:SetJustifyV("TOP")
 		r.Sub = GF.SizeAs(T(r, "small", "textMuted"), "detail")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameHere r", function(self, button)
 			local q = self.psOff or (self.psView and self.psView.quest)
 			if ns.QuestRowClick and ns.QuestRowClick(q, button) then return end
 			if self.psOff then return GF.HereOff(self.psOff, button) end
@@ -311,7 +311,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local show = v and ns.QuestLogMenuItem and ns.QuestLogMenuItem(v.quest)
 			if not show or show.disabled then return E.DismissWhileHere(self.psAt) end
 			W.ShowMenu(self, { show, { text = L["Not now"], icon = "close", onClick = function() E.DismissWhileHere(self.psAt) end } })
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			if self.psOff then
 				local lines = {
