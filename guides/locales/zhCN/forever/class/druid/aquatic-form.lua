@@ -37,7 +37,7 @@ return {
 
 	-- Step 6: Pendant of the Sea Lion
 	-- {spell:18960} Teleport: Moonglade · {zone:1450} Moonglade · {npc:11802} Dendrite Starblaze · {npc:11800} Silva Fil'naveth · {area:2361} Nighthaven · {area:702} Rut'theran Village
-	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "",
+	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "在 {zone:1450} 内也能使用 {spell:18960}，会传送到 {npc:11802} 所在的那栋楼旁。他在楼上，指路箭头无法分辨楼层。{area:2361} 中央的 {npc:11800} 可以把德鲁伊直接送到 {area:702}。",
 	-- {item:15885} Pendant of the Sea Lion
 	["{item:15885}: join the halves at the shrine"] = "{item:15885}：在神殿合成两半",
 
@@ -78,7 +78,7 @@ return {
 
 	-- Step 14: Pendant of the Sea Lion
 	-- {spell:18960} Teleport: Moonglade · {zone:1450} Moonglade · {npc:11802} Dendrite Starblaze · {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff
-	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11798} flies druids to {area:1638}."] = "",
+	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11798} flies druids to {area:1638}."] = "在 {zone:1450} 内也能使用 {spell:18960}，会传送到 {npc:11802} 所在的那栋楼旁。他在楼上，指路箭头无法分辨楼层。{npc:11798} 可以把德鲁伊送到 {area:1638}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Cast Teleport: {zone:1450}. Join the two halves into the {item:15885} near the {area:2362}, on the north-west shore of the lake, then see {npc:11802} in {area:2361}. Fly to {area:702} afterwards."] = "施放传送：{zone:1450}。在湖西北岸的{area:2362}附近把两半合成{item:15885}，然后去{area:2361}找{npc:11802}。之后飞往{area:702}。",

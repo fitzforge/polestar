@@ -546,7 +546,7 @@ N.RegisterTravelData({
 --   (a, b: indices into the route's stops, from 1)
 --   (ends = the a and b names, areas = their AreaTable areas; area: the tram's or the lift's, dir: which of
 --   that place's lifts; lifts: a = top, b = bottom, with c, wx, wy and the top and bottom z)
--- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end | bind = true }
+-- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end (then the height it lands on) | bind = true }
 if ns.Transit and ns.Transit.Register then
 	ns.Transit.Register({
 		routes = {
@@ -1225,13 +1225,13 @@ if ns.Transit and ns.Transit.Register then
 		},
 		teleports = {
 			{bind=true,cast=10,name="Astral Recall",spell=556},
-			{cast=10,name="Teleport: Stormwind",reagents={17031,1},spell=3561,to={"Stormwind",0,-9003.5,870,1453,49.09,86.99,"l",1519}},
-			{cast=10,name="Teleport: Ironforge",reagents={17031,1},spell=3562,to={"Ironforge",0,-4613.6,-915.4,1455,25.52,8.41,"e",1537}},
-			{cast=10,name="Teleport: Undercity",reagents={17031,1},spell=3563,to={"Undercity",0,1773.5,61.1,1458,84.65,16.32,"e",1497}},
-			{cast=10,name="Teleport: Darnassus",reagents={17031,1},spell=3565,to={"Darnassus",1,9664.1,2526.4,1457,38.93,81.36,"e",1657}},
-			{cast=10,name="Teleport: Thunder Bluff",reagents={17031,1},spell=3566,to={"Thunder Bluff",1,-965,283.4,1456,22.35,16.52,"e",1638}},
-			{cast=10,name="Teleport: Orgrimmar",reagents={17031,1},spell=3567,to={"Orgrimmar",1,1469.9,-4221.5,1454,38.57,85.95,"e",1637}},
-			{cast=10,name="Teleport: Moonglade",spell=18960,to={"Moonglade",1,7991.9,-2679.8,1450,56.26,32.46,"e",493}},
+			{cast=10,name="Teleport: Stormwind",reagents={17031,1},spell=3561,to={"Stormwind",0,-9003.5,870,1453,49.09,86.99,"l",1519,29.6}},
+			{cast=10,name="Teleport: Ironforge",reagents={17031,1},spell=3562,to={"Ironforge",0,-4613.6,-915.4,1455,25.52,8.41,"e",1537,501.1}},
+			{cast=10,name="Teleport: Undercity",reagents={17031,1},spell=3563,to={"Undercity",0,1773.5,61.1,1458,84.65,16.32,"e",1497,-46.3}},
+			{cast=10,name="Teleport: Darnassus",reagents={17031,1},spell=3565,to={"Darnassus",1,9664.1,2526.4,1457,38.93,81.36,"e",1657,1334.3}},
+			{cast=10,name="Teleport: Thunder Bluff",reagents={17031,1},spell=3566,to={"Thunder Bluff",1,-965,283.4,1456,22.35,16.52,"e",1638,111.2}},
+			{cast=10,name="Teleport: Orgrimmar",reagents={17031,1},spell=3567,to={"Orgrimmar",1,1469.9,-4221.5,1454,38.57,85.95,"e",1637,59}},
+			{cast=10,name="Teleport: Moonglade",spell=18960,to={"Moonglade",1,7991.9,-2679.8,1450,56.26,32.46,"e",493,512.1}},
 		},
 	})
 end
@@ -1287,11 +1287,13 @@ N.RegisterCrossings({
 		[1456] = { name = "Thunder Bluff", c = 1, top = -850, bottom = -1545.833, left = 516.667, right = -527.083 },
 		[1457] = { name = "Darnassus", c = 1, top = 10238.316, bottom = 9532.587, left = 2938.363, right = 1880.03 },
 		[1458] = { name = "Undercity", c = 0, top = 1877.945, bottom = 1237.841, left = 873.193, right = -86.182 },
+		[2482] = { name = "Mount Hyjal", c = 1, top = 6304.166, bottom = 3989.583, left = -922.916, right = -4395.834 },
 		[2521] = { name = "Zephras Isle", c = 2991, top = 4956.25, bottom = 1247.917, left = 4231.25, right = -1331.25 },
 		[2548] = { name = "Riverglades", c = 0, top = -6466.666, bottom = -9700, left = -1891.666, right = -6741.666 },
+		[2652] = { name = "Shen'dralas", c = 1, top = -1900, bottom = -3266.666, left = 2025, right = -25 },
 	},
 	-- other zones on these continents (no crossing data: walked as before)
-	wild = { 2482, 2652 },
+	wild = { 2665 },
 	-- id, ends a and b (uiMap, continent, world yards, z: the floor height when given, arrival radius), captions a->b and b->a, oneWay
 	crossings = {
 		{ id = "carbonite-arathi-highlands--hillsbrad-foothills", a = { map = 1417, c = 0, wx = -846.9, wy = -1598.9, r = 30 }, b = { map = 1424, c = 0, wx = -814.1, wy = -1556.1, r = 30 } },
@@ -1356,6 +1358,14 @@ N.RegisterCrossings({
 		{ id = "stranglethorn-vale--duskwood-west", a = { map = 1434, c = 0, wx = -11206.2, wy = 256, r = 30 }, b = { map = 1431, c = 0, wx = -11193.9, wy = 269, r = 30 } },
 		{ id = "westfall--stranglethorn-vale-river", a = { map = 1436, c = 0, wx = -11199, wy = 462, r = 30 }, b = { map = 1434, c = 0, wx = -11204.9, wy = 430.3, r = 30 } },
 		{ id = "alterac-mountains--silverpine-forest-lake", a = { map = 1416, c = 0, wx = 699, wy = -0.9, r = 30 }, b = { map = 1421, c = 0, wx = 648.9, wy = 53, r = 30 } },
+		{ id = "mulgore--stonetalon-mountains-north-pass", a = { map = 1412, c = 1, wx = -403.1, wy = -88.8, r = 30 }, b = { map = 1442, c = 1, wx = -357.2, wy = -134.9, r = 30 } },
+		{ id = "swamp-of-sorrows--blasted-lands-misty-reed-strand", a = { map = 1435, c = 0, wx = -10894.6, wy = -3700.1, r = 30 }, b = { map = 1419, c = 0, wx = -10894.5, wy = -3639.9, r = 30 } },
+		{ id = "winterspring--mount-hyjal", a = { map = 1452, c = 1, wx = 4572, wy = -3951.9, r = 30 }, b = { map = 2482, c = 1, wx = 4604.1, wy = -3879.1, r = 30 } },
+		{ id = "desolace--shendralas-north", a = { map = 1443, c = 1, wx = -1957.9, wy = 1352, r = 30 }, b = { map = 2652, c = 1, wx = -1979.9, wy = 1348.9, r = 30 } },
+		{ id = "desolace--shendralas-west", a = { map = 1443, c = 1, wx = -2193, wy = 1608.2, r = 30 }, b = { map = 2652, c = 1, wx = -2206, wy = 1594.1, r = 30 } },
+		{ id = "shendralas--mulgore-drop", a = { map = 2652, c = 1, wx = -2212, wy = 410, r = 30 }, b = { map = 1412, c = 1, wx = -2212.8, wy = 350, r = 30 }, oneWay = true },
+		{ id = "mulgore--desolace-west", a = { map = 1412, c = 1, wx = -665.1, wy = 540.1, r = 30 }, b = { map = 1443, c = 1, wx = -681.1, wy = 599.8, r = 30 } },
+		{ id = "mulgore--desolace-north", a = { map = 1412, c = 1, wx = -157.2, wy = 520, r = 30 }, b = { map = 1443, c = 1, wx = -160.1, wy = 559.8, r = 30 } },
 	},
 	-- zone a, zone b, one way (1: a -> b only)
 	open = {

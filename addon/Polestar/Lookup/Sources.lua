@@ -63,6 +63,9 @@ local SEP = " \194\183 " -- " · "
 local DEFAULT_DROP_CHANCE = 10 -- percent, when the source gives none
 local DEFAULT_OBJECT_CHANCE = 50
 local RARE_RESPAWN = 1800
+-- A creature's respawn, about: a drop from few spawns waits on it (#5242: the five Witherbark Trolls of a camp
+-- against the village's dozens), each kill at least NPC_RESPAWN / spawns.
+local NPC_RESPAWN = 300
 local DUNGEON_RUN, RAID_RUN = 2400, 7200
 local OBJECT_SEARCH = 120
 local LIMITED_RESTOCK = 600
@@ -253,22 +256,83 @@ local function liveTwin(spawns, s)
 	return s
 end
 
+-- A route estimate (ns.TravelCost) is a whole route plan, a few milliseconds
+-- each. nearest() plans only the NEAREST_PLANS spawns closest in a straight
+-- line, and no more than FRAME_PLANS in one frame over all its calls; past
+-- that, the straight line's time (ns.DirectTravelCost, as the item tooltip
+-- ranks). It planned every spawn of every dropper: a few droppers with dozens
+-- of spawns each were seconds in one frame, "script ran too long" (#5770).
+local NEAREST_PLANS, FRAME_PLANS = 3, 30
+local planFrame, framePlans = nil, 0
+
+local function measure(from, to, direct)
+	if direct then return travel(from, to, true) end
+	local now = GetTime and GetTime() or 0
+	if planFrame ~= now then planFrame, framePlans = now, 0 end
+	if framePlans >= FRAME_PLANS then return travel(from, to, true) end
+	framePlans = framePlans + 1
+	return travel(from, to)
+end
+
+-- The NEAREST_PLANS placed spawns closest to `from` in a straight line, closest
+-- first, into `closest` -> how many. Another continent's, or any while `from`
+-- can't be placed, come after, in the list's order. Only nearest() fills it, and
+-- nothing it calls looks a spawn up.
+local closest, closestD = {}, {}
+local FAR = math.huge
+local function closestSpawns(spawns, from)
+	local toWorld = ns.Compat.MapToWorld
+	local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
+	local n = 0
+	for i = 1, #spawns do
+		local s = spawns[i]
+		if s.map and s.x and s.y then
+			local d = FAR
+			if fc then
+				local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+				if c == fc then d = (x - fx) ^ 2 + (y - fy) ^ 2 end
+			end
+			if n < NEAREST_PLANS or d < closestD[n] then
+				if n < NEAREST_PLANS then n = n + 1 end
+				local j = n
+				while j > 1 and closestD[j - 1] > d do
+					closest[j], closestD[j] = closest[j - 1], closestD[j - 1]
+					j = j - 1
+				end
+				closest[j], closestD[j] = s, d
+			end
+		end
+	end
+	return n
+end
+
 -- The spawn the player reaches soonest -> spawn, travel | nil. Without a
--- player position (instances, loading) the first spawn, travel nil.
+-- player position (instances, loading) the first spawn, travel nil. With
+-- `direct` every spawn by the straight line; else the few closest in a
+-- straight line, by route (above).
 local function nearest(spawns, from, direct)
 	if type(spawns) ~= "table" or #spawns == 0 then return nil end
 	if not from then return liveTwin(spawns, spawns[1]), nil end
 	local best, bestT
-	for i = 1, #spawns do
-		local s = spawns[i]
-		if s.map and s.x and s.y then
-			local t = travel(from, s, direct)
+	if direct then
+		for i = 1, #spawns do
+			local s = spawns[i]
+			if s.map and s.x and s.y then
+				local t = travel(from, s, true)
+				if t and (not bestT or t < bestT) then best, bestT = s, t end
+			end
+		end
+	else
+		for i = 1, closestSpawns(spawns, from) do
+			local s = closest[i]
+			closest[i] = nil
+			local t = measure(from, s)
 			if t and (not bestT or t < bestT) then best, bestT = s, t end
 		end
 	end
 	if not best then return liveTwin(spawns, spawns[1]), nil end
 	local twin = liveTwin(spawns, best)
-	if twin ~= best then return twin, travel(from, twin, direct) or bestT end
+	if twin ~= best then return twin, measure(from, twin, direct) or bestT end
 	return best, bestT
 end
 Lookup.Nearest = nearest
@@ -573,10 +637,13 @@ builders.drop = function(src, p, from, direct)
 	if chance > 100 then chance = 100 end
 	local kills = 100 / chance
 	if inst then
-		if inst.entrance then
-			local t = travel(from, inst.entrance, direct)
-			place(r, inst.entrance, t)
-			r.z = inst.entrance.z
+		-- The door of the dropper's wing where the instance has one per wing (Dire Maul's, #5460).
+		local D = ns.Dungeons
+		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing) or inst.entrance
+		if e then
+			local t = travel(from, e, direct)
+			place(r, e, t)
+			r.z = e.z
 		end
 		r.instance = inst.key
 		r.detail = detail(L["Drop"], inst.name)
@@ -591,6 +658,7 @@ builders.drop = function(src, p, from, direct)
 		r.detail = detail(L["Drop"], r.zone)
 		local per = killSeconds(npc and npc.level, p.level, npc and npc.elite)
 		if npc and npc.rare then per = per + RARE_RESPAWN end
+		if npc and npc.spawnCount and npc.spawnCount > 0 and NPC_RESPAWN / npc.spawnCount > per then per = NPC_RESPAWN / npc.spawnCount end
 		r.effort = kills * per
 		r.guideable = npc ~= nil and located(r)
 	end
@@ -947,6 +1015,16 @@ local function itemSources(id, p, from, direct)
 	return list, item
 end
 
+-- Codex side and service roles are the same approximation used for spawn
+-- level gates; an unknown player side must not label a faction NPC hostile.
+function Lookup.HostileNpc(entity, p)
+	if entity.faction then return p.code ~= nil and not sideOK(entity.faction, p) end
+	for _, role in ipairs(entity.roles or {}) do
+		if role ~= "rare" then return false end
+	end
+	return true
+end
+
 local function spawnRows(entity, kind, p, from, levelGate, direct)
 	local list = {}
 	for _, s in ipairs(entity.spawns or {}) do
@@ -959,15 +1037,7 @@ local function spawnRows(entity, kind, p, from, levelGate, direct)
 		-- character's side (innkeeper, vendor, trainer, quest giver) is open at any level,
 		-- and so is a factionless one with a service role (the goblin towns' bankers and
 		-- trainers have no faction in Forever's data).
-		local friendly
-		if entity.faction then
-			friendly = sideOK(entity.faction, p)
-		else
-			for _, role in ipairs(entity.roles or {}) do
-				if role ~= "rare" then friendly = true break end
-			end
-		end
-		if levelGate and not friendly and entity.level and entity.level - p.level > MOB_LEVEL_GAP then
+		if levelGate and Lookup.HostileNpc(entity, p) and entity.level and entity.level - p.level > MOB_LEVEL_GAP then
 			block(r, "level", L["Level"] .. " " .. entity.level)
 		end
 		if entity.faction and not sideOK(entity.faction, p) then r.hostile = true end
@@ -1216,14 +1286,17 @@ if ns.On then
 end
 
 -- The best row for a guide: index given, else the first available guideable
--- row, else the first guideable one.
+-- row, else the first guideable one this character can ever use: never one
+-- of another faction, race or class (#5363: an Alliance druid's Satchel of
+-- Potions sent to Orgrimmar for the Horde's Changing Tastes).
+local NEVER = { faction = true, race = true, class = true }
 function Lookup.BestSource(list, index)
 	if index then return list[index] end
 	for _, r in ipairs(list) do
 		if r.available and r.guideable then return r end
 	end
 	for _, r in ipairs(list) do
-		if r.guideable then return r end
+		if r.guideable and not NEVER[r.why] then return r end
 	end
 	return nil
 end

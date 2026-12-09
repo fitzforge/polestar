@@ -1005,7 +1005,8 @@ fn bar_at_the_bottom_needs_grow_upward_then_the_tabs_navigator_and_progress_stac
 // A step that would push its top past the top of the screen made the game
 // move the whole window down (its screen clamp), bar and all. The window now
 // ends at the top of the screen: the goals area scrolls, as under the height
-// cap, and when even that is too tall the step list is clipped at the bars.
+// cap, and when even that is too tall the whole body scrolls between the bars
+// (its area, parts.view, #3007).
 #[test]
 fn grow_upward_the_window_ends_at_the_top_of_the_screen_and_keeps_its_bottom_edge_where_it_is_pinned() {
 	let out = run(r#"
@@ -1016,12 +1017,11 @@ fn grow_upward_the_window_ends_at_the_top_of_the_screen_and_keeps_its_bottom_edg
 		Polestar.Set("ui.pos", { 1500, 100 })
 		local goals = GF.parts.goals
 		local full, fullOver = F:GetHeight(), goals.psOver
-		local clips = {}
-		GF.parts.body.SetClipsChildren = function(_, on) clips[#clips + 1] = on end
+		local view = GF.parts.view
 		local function at(y)
 			Polestar.Set("ui.pos", { 1500, y })
 			local p, _, rp, _, py = F:GetPoint(1)
-			return { y = y, h = F:GetHeight(), point = { p, rp, py }, over = goals.psOver, cut = clips[#clips] }
+			return { y = y, h = F:GetHeight(), point = { p, rp, py }, over = goals.psOver, cut = view.psOver or false }
 		end
 		local top = UIParent:GetTop()
 		local near = at(top - full + 20)
@@ -1044,8 +1044,8 @@ fn grow_upward_the_window_ends_at_the_top_of_the_screen_and_keeps_its_bottom_edg
 	assert!(f(&near["h"]) <= room && f(&near["h"]) > room - 60.0, "near: the window ends at the top of the screen or a row under it, not past it ({near})");
 	assert_eq!(f(&out["tight"]["h"]), top - f(&out["tight"]["y"]), "tight: the window ends at the top of the screen ({})", out["tight"]);
 	assert_eq!(out["near"]["over"], true, "20 px short: the goals area scrolls ({})", out["near"]);
-	assert_eq!(out["near"]["cut"], false, "and nothing is clipped");
-	assert_eq!(out["tight"]["cut"], true, "150 px of room: the step list is clipped at the bars ({})", out["tight"]);
+	assert_eq!(out["near"]["cut"], false, "and the body does not scroll");
+	assert_eq!(out["tight"]["cut"], true, "150 px of room: the whole body scrolls between the bars ({})", out["tight"]);
 	assert_eq!(out["back"]["h"], out["full"], "with room again the window has its full height");
 	assert_eq!(out["back"]["over"], false, "the goals area shows everything again");
 	assert_eq!(out["back"]["cut"], false, "and nothing is clipped");
@@ -1123,7 +1123,7 @@ fn empty_states_no_guides_no_guide_open_with_suggestion_guide_complete() {
 		GF.parts.empty.Primary:Click()
 		uistub.complete()
 		local s = state()
-		GF.PlayNext.card().Start:Click()
+		GF.PlayNext.card().Primary:Click()
 		s.calls = uistub.calls
 		emit(s)"#);
 	let (no_guides, no_guide, complete) = (&out[0], &out[1], &out[2]);
@@ -1144,6 +1144,49 @@ fn empty_states_no_guides_no_guide_open_with_suggestion_guide_complete() {
 		json!([["OpenTab", "forever/alliance/human/01-elwynn-forest"], ["StartNext", "forever/alliance/human/01-elwynn-forest"]]),
 		"start opens a tab; Play next's Start hands off from the finished guide"
 	);
+}
+
+// #4836 (a player on CurseForge: "Went to Mount Hyjal for the first time, and the addon told me it was already
+// completed"): the finished guide's page stays up while the player travels on, and arriving in the zone of the
+// guide it offers next turns it into that guide's start, "You're in Westfall" over the card's Start, the finished
+// guide's line under it. Out of that zone again it is "Guide complete"; a zone change that changes neither leaves
+// the page as it is (no redraw).
+#[test]
+fn arriving_in_the_next_guide_s_zone_turns_the_complete_page_into_that_guide_s_start_4836() {
+	let out = run(r#"
+		local zone = 1429
+		Polestar.Compat.GetUnitZone = function(unit) return unit == "player" and zone or nil end
+		Polestar.Engine.StartNext = function(from) uistub.calls[#uistub.calls + 1] = { "StartNext", from } end
+		local renders, render = 0, GF.Render
+		GF.Render = function(...) renders = renders + 1; return render(...) end
+		local function state()
+			local e, pn = GF.parts.empty, GF.PlayNext.card()
+			return { title = e.Title:GetText(), text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")),
+				glyph = e.Glyph:GetTexture():match("([%w-]+)$"), playNext = pn:IsShown() and pn.Primary:IsShown() and pn.Title:GetText() or false,
+				renders = renders }
+		end
+		local function go(z) zone = z; stub.fire("ZONE_CHANGED_NEW_AREA"); return state() end
+		uistub.setGuide(uistub.elwynn, 3)
+		uistub.complete()
+		renders = 0
+		local r = { done = state(), elsewhere = go(1426), arrived = go(1436), within = go(1436) }
+		GF.PlayNext.card().Primary:Click()
+		r.start = lastCall("StartNext") or false
+		r.left = go(1429)
+		emit(r)"#)
+	.remove(0);
+	assert_eq!(out["done"]["title"], "Guide complete", "{out}");
+	assert_eq!(out["done"]["glyph"], "check", "{out}");
+	assert_eq!(out["elsewhere"], out["done"], "another zone: the page as it was, not drawn again: {out}");
+	let arrived = &out["arrived"];
+	assert_eq!(arrived["title"], "You're in Westfall", "{out}");
+	assert_eq!(arrived["text"], "Elwynn Forest (1–13) is done.", "the finished guide's line stays under it: {out}");
+	assert_eq!(arrived["glyph"], "icon-goto", "{out}");
+	assert!(is_match(text(&arrived["playNext"]), r"^Westfall"), "the card with its Start: {out}");
+	assert_eq!(arrived["renders"], 1, "drawn once on arrival: {out}");
+	assert_eq!(out["within"]["renders"], 1, "a zone change inside it: not drawn again: {out}");
+	assert_eq!(out["start"], json!(["StartNext", "forever/alliance/human/01-elwynn-forest"]), "{out}");
+	assert_eq!(out["left"]["title"], "Guide complete", "out of the zone: the complete page again: {out}");
 }
 
 #[test]
@@ -1453,8 +1496,8 @@ fn in_the_game_looks_a_narrow_tab_s_text_ends_6_clear_of_its_close_and_classic_s
 			local hostIn = 0
 			if rel ~= b then local _, _, _, hx = rel:GetPoint(2); hostIn = hx end
 			local closeRight = b:GetWidth() + cx + hostIn
-			-- The close's ink: Blizzard's glyph, else the red button's 14, on the button's middle.
-			local ink = look == "blizzard" and c.Icon:GetWidth() or 14
+			-- The close's ink: bare glyph in Forever and Blizzard, red button's 14 in Classic.
+			local ink = (look == "blizzard" or look == "forever") and c.Icon:GetWidth() or 14
 			local inkLeft = closeRight - c:GetWidth() / 2 - ink / 2
 			out[look] = { gap = inkLeft - rangeRight, range = b.Range:IsShown(),
 				cut = b.Label:IsShown() and b.Label:GetStringWidth() < b.Label:GetUnboundedStringWidth(), rest = c:GetAlpha(),
@@ -1468,6 +1511,7 @@ fn in_the_game_looks_a_narrow_tab_s_text_ends_6_clear_of_its_close_and_classic_s
 		assert_eq!(m["cut"], true, "{look}: the title truncates (the tight case)");
 		assert!(f(&m["gap"]) >= 6.0, "{look}: the text ends {} before the close's ink: {m}", m["gap"]);
 	}
+	assert_eq!(out["forever"]["glyph"], 1.0, "Forever's close is its bare glyph");
 	assert_eq!(out["blizzard"]["glyph"], 1.0, "Blizzard's close is its glyph, as the meter's header buttons are");
 	assert_eq!(out["classic"]["rest"], 1.0, "Classic's red button at rest as the game draws it");
 	assert!(f(&out["forever"]["rest"]) < 0.6 && f(&out["blizzard"]["rest"]) < 0.6, "the others keep the faint rest");
@@ -1643,7 +1687,7 @@ fn the_nearby_menu_opens_the_vendor_page_a_pick_goes_to_the_nearest_seller_of_it
 	assert_eq!(out["page"], json!(["Back", "Nearest", "Food & drink", "Arrows"]));
 	assert_eq!(out["go"], json!(["NearbyGo", "arrows"]));
 	assert_eq!(out["nearest"], json!(["NearbyGo", "vendor"]));
-	assert_eq!(out["back"], "Vendor  \u{203a}");
+	assert_eq!(out["back"], "Go to\u{2026}");
 }
 
 #[test]
@@ -1676,7 +1720,7 @@ fn the_nearby_menu_opens_a_page_of_weapons_known_ones_and_those_not_yet_at_this_
 	assert_eq!(out["page"], json!([["Back", false], ["Swords", false], ["Daggers (known)", true], ["Polearms (from level 20)", true]]));
 	assert_eq!(out["stillOpen"], true, "a weapon already known does nothing");
 	assert_eq!(out["go"], json!(["NearbyGo", "weapon", 43]));
-	assert_eq!(out["back"], "Vendor  \u{203a}", "Back shows the services again");
+	assert_eq!(out["back"], "Go to\u{2026}", "Back shows the services again");
 }
 
 #[test]
@@ -1728,30 +1772,28 @@ fn on_the_way_to_your_own_map_point_a_banner_offers_the_way_back_to_the_guide() 
 }
 
 // #3878: with the action on the right (guideWindow.bannerLinks "right", Atlas's), a notice whose text would wrap
-// beside it (Fresh start's two sentences) keeps the text's full width and puts the action on its own line under it at
+// beside it (a closed tab's long title) keeps the text's full width and puts the action on its own line under it at
 // the right; a short one (Looking back.) keeps the action on its line.
 #[test]
 fn a_banner_s_action_on_the_right_takes_its_own_line_when_the_text_would_wrap_beside_it() {
 	let out = run(r#"
 		Polestar.Set("guideWindow.bannerLinks", "right")
 		local B = GF.parts.banner
-		local E = Polestar.Engine
-		E.FreshStart = function() return { guideId = uistub.elwynn, share = 42, fromTitle = "The Barrens", minutes = 25 } end
+		GF.notices.closedTab = { guideId = "test/closed", title = "The Barrens, from the Crossroads down to Camp Taurajo and back up to Ratchet" }
 		uistub.setGuide(uistub.elwynn, 3)
 		local full = B:GetWidth()
 		local point, rel, relPoint = B.Jump:GetPoint(1)
-		local fresh = { B.psKind, B.Text:GetWidth(), point, rel == B.Text, relPoint }
+		local long = { B.psKind, B.Text:GetWidth(), point, rel == B.Text, relPoint }
 		B.Close:Click()
-		E.FreshStart = function() return nil end
 		uistub.live = 4
 		uistub.setStep(3)
 		local p2, r2 = B.Jump:GetPoint(1)
 		local short = { B.psKind, p2, r2 == B, B.Text:GetText() }
-		emit({ full = full, fresh = fresh, short = short })"#)
+		emit({ full = full, long = long, short = short })"#)
 	.remove(0);
-	assert_eq!(out["fresh"][0], "fresh", "{out}");
-	assert_eq!(json!([out["fresh"][2], out["fresh"][3], out["fresh"][4]]), json!(["TOPRIGHT", true, "BOTTOMRIGHT"]), "the action under the text, at its right: {out}");
-	assert!(out["fresh"][1].as_f64().unwrap() > out["full"].as_f64().unwrap() * 0.7, "the text keeps the card's width: {out}");
+	assert_eq!(out["long"][0], "closedTab", "{out}");
+	assert_eq!(json!([out["long"][2], out["long"][3], out["long"][4]]), json!(["TOPRIGHT", true, "BOTTOMRIGHT"]), "the action under the text, at its right: {out}");
+	assert!(out["long"][1].as_f64().unwrap() > out["full"].as_f64().unwrap() * 0.7, "the text keeps the card's width: {out}");
 	assert_eq!(out["short"], json!(["away", "TOPRIGHT", true, "Looking back."]), "a one-line notice keeps its action on its line: {out}");
 }
 
@@ -1918,7 +1960,7 @@ fn the_header_carries_nearby_services_between_skip_and_the_bug_its_menu_points_t
 	.remove(0);
 	assert_eq!(out["noGuide"], json!({ "shown": true, "rel": true }), "without a guide it sits by Lookup");
 	assert_eq!(out["order"], json!({ "skip": true, "nearby": true, "report": true }), "Skip, Nearby, the bug, Lookup, the menu");
-	assert_eq!(out["items"], json!(["Vendor  \u{203a}", "Innkeeper", "Mining trainer", "Weapon master  \u{203a}", "Bank"]));
+	assert_eq!(out["items"], json!(["Go to\u{2026}", "Vendor  \u{203a}", "Innkeeper", "Mining trainer", "Weapon master  \u{203a}", "Bank"]));
 	assert_eq!(out["mining"], json!(["NearbyGo", "trainer", 186]));
 	assert_eq!(out["inn"], json!(["NearbyGo", "innkeeper"]));
 	assert_eq!(out["enabledInCombat"], 0, "in combat every entry is off");
@@ -1941,29 +1983,32 @@ fn the_header_menu_picker_new_tab_compact_transparent_lock_destructive_items_ask
 		local reset = menuPick("Reset guide progress")
 		local armed = { label = reset.Text:GetText(), open = PolestarMenu:IsShown() }
 		reset:Click()
+		local from = lastCall("ResetProgress")
+		menuPick("Reset everything"):Click()
 		menuPick("Choose guide")
 		local picker = PolestarPicker:IsShown()
 		menuPick("Settings")
-		emit({ items = items, bar = bar, locked = Polestar.Get("ui.locked"), style = style, armed = armed, reset = lastCall("ResetProgress"),
+		emit({ items = items, bar = bar, locked = Polestar.Get("ui.locked"), style = style, armed = armed, reset = from, everything = lastCall("ResetProgress"),
 			picker = picker, options = PolestarOptions:IsShown(), pickerAfter = PolestarPicker:IsShown() })"#)
 	.remove(0);
 	assert_eq!(
 		out["items"],
-		json!(["Choose guide", "Open in new tab", "All steps", "None to hand in", "Quest log is clean", "Quick settings", "Settings", "Reset window size", "Reset guide progress"]),
-		"Skip, the bug and Lookup are in the header, so not in the menu; All steps, its header button not showing here, is; the quest log rows are always there, off when they have nothing to do; #3095's Reset window size in the settings group"
+		json!(["Choose guide", "Open in new tab", "Go to\u{2026}", "All steps", "Quick settings", "Settings", "Reset guide progress", "Reset everything"]),
+		"Skip, the bug and Lookup are in the header, so not in the menu; Go to\u{2026} and All steps, its header button not showing here, are; nothing to hand in, nothing to clean and the default size leave out their rows"
 	);
 	assert_eq!(out["bar"], json!(["Compact mode", "Transparent", "Lock window", "Pause"]), "the window's toggles are the bar on top");
 	assert_eq!(out["locked"], true);
 	assert_eq!(out["style"], "transparent");
 	assert_eq!(out["armed"], json!({ "label": "Click again to confirm", "open": true }));
-	assert_eq!(out["reset"], json!(["ResetProgress"]));
+	assert_eq!(out["reset"], json!(["ResetProgress"]), "Reset guide progress: the call without the argument");
+	assert_eq!(out["everything"], json!(["ResetProgress", true]), "Reset everything: the call with it (#4111)");
 	assert_eq!(out["picker"], true);
 	assert_eq!(out["options"], true);
 	assert_eq!(out["pickerAfter"], true, "the settings window is a window of its own: the guide menu stays");
 }
 
 #[test]
-fn the_menu_offers_the_quest_log_cleanup_with_its_count_and_shows_it_off_when_there_is_nothing_to_clean() {
+fn the_menu_offers_the_quest_log_cleanup_with_its_count_and_leaves_it_out_when_there_is_nothing_to_clean() {
 	let out = run(r#"
 		uistub.setGuide(uistub.elwynn, 3)
 		local list = { { quest = 77, title = "Stray", status = "unplanned" }, { quest = 78, title = "Old", status = "grey" } }
@@ -1985,12 +2030,15 @@ fn the_menu_offers_the_quest_log_cleanup_with_its_count_and_shows_it_off_when_th
 		Polestar.RoutePlan.Unneeded = function() return nil end
 		emit({ two = two, before = before, opened = opened, none = none, unsettled = items() })"#)
 	.remove(0);
-	assert_eq!(out["two"][4], "Clean up quest log (2)", "the quest log's group, after the guide's (All steps among them, its header button not showing here) and the hand-in row");
+	assert_eq!(
+		out["two"][4], "Clean up quest log (2)",
+		"the quest log's group, after the guide's (Go to\u{2026} and All steps among them, its header button not showing here); nothing to hand in, so no hand-in row"
+	);
 	assert_eq!(out["before"], false);
 	assert_eq!(out["opened"], true, "the entry opens the cleanup window");
 	for key in ["none", "unsettled"] {
 		assert!(!joined(&out[key]).contains("Clean up quest log"), "{key}: no count with nothing to list");
-		assert!(joined(&out[key]).contains("Quest log is clean"), "{key}: the row stays, off");
+		assert!(!joined(&out[key]).contains("Quest log is clean"), "{key}: no row that does nothing");
 	}
 }
 
@@ -2309,6 +2357,89 @@ fn an_xp_update_that_changes_nothing_in_the_row_does_not_lay_the_window_out_agai
 	.remove(0);
 	assert_eq!(out["layouts"], 0, "{out}");
 	assert!(out["h"].as_f64().unwrap() > out["one"].as_f64().unwrap(), "still on two lines: {out}");
+}
+
+// Sub-pixel float drift from UI scaling in xp:GetHeight() and repeated unchanged QOL_REST_UPDATED/UpdateXP
+// calls do not re-set text or re-lay out the guide window; external writes to xp.Text (such as Atlas's
+// prefix) do not cause height oscillation in GF.XPHeight; and hovering after OnShow's no-arg GF.UpdateXP()
+// sees the fresh summary even when the visible line did not change.
+#[test]
+fn xp_status_ignores_subpixel_height_drift_and_skips_unchanged_redraws() {
+	let out = run(r#"
+		local stats = { rate = 3400, maxed = false }
+		local rest = {}
+		local summaryCalls = 0
+		Polestar.QoL = {
+			GetXPStats = function() return stats end,
+			XP = {
+				Short = function(n) return string.format("%.1fk", n / 1000) end,
+				Summary = function(s) summaryCalls = summaryCalls + 1; return "Rate " .. (s and s.rate or 0) end,
+			},
+			Rest = { Parts = function() return rest end },
+		}
+		local paceText = "On pace for level 14"
+		local pace = GF.PaceText
+		GF.PaceText = function() return paceText end
+		uistub.setGuide(uistub.elwynn, 3)
+		Polestar.Fire("QOL_XP_UPDATED", stats)
+		local xp = GF.xp
+		local one = GF.XPROW.h
+		local layouts, textSets, restSets = 0, 0, 0
+		local origLayout, origTextSet, origRestSet, origGetH = GF.Layout, xp.Text.SetText, xp.Rest.SetText, xp.GetHeight
+		GF.Layout = function(...) layouts = layouts + 1; return origLayout(...) end
+		xp.Text.SetText = function(self, ...) textSets = textSets + 1; return origTextSet(self, ...) end
+		xp.Rest.SetText = function(self, ...) restSets = restSets + 1; return origRestSet(self, ...) end
+		xp.GetHeight = function(self) return origGetH(self) + 0.0001 end
+		summaryCalls = 0
+		-- Repeated unchanged rest updates under sub-pixel height drift: zero layouts, zero SetText, zero Summary.
+		Polestar.Fire("QOL_REST_UPDATED", false)
+		Polestar.Fire("QOL_REST_UPDATED", true)
+		local quiet = { layouts = layouts, textSets = textSets, restSets = restSets, summaries = summaryCalls }
+		-- New single-line text under sub-pixel height drift: one SetText (XPHeight does not re-set), zero layouts,
+		-- and Q.XP.Summary stays off the UpdateXP hot path.
+		stats = { rate = 4200, maxed = false }
+		Polestar.Fire("QOL_XP_UPDATED", stats)
+		local sameHeight = { layouts = layouts, textSets = textSets, summaries = summaryCalls }
+		-- External/Atlas prefix on xp.Text must not make GF.XPHeight measure the wider prefixed text and oscillate.
+		origTextSet(xp.Text, "Level 14  \194\183  50%  \194\183  Extra Atlas Prefix Text  \194\183  " .. xp.psLine)
+		local atlasH = GF.XPHeight(F:GetWidth())
+		-- Long text that wraps onto two lines: real height change lays out once.
+		paceText = "Behind by 2.4 levels for level 25.2 by step 96: grind ~1h 10m before then"
+		Polestar.Fire("QOL_XP_UPDATED", stats)
+		local wrapped = { layouts = layouts, h = origGetH(xp) }
+		-- Boosted Rest line appears: real height change lays out once more.
+		rest = { "Boosted Rest: 42m" }
+		Polestar.Fire("QOL_REST_UPDATED", true)
+		local withRest = { layouts = layouts, restSets = restSets, restShown = xp.Rest:IsShown() }
+		-- Hidden XP gain while the visible line stays unchanged (xpLine off with Boosted Rest alone), followed by
+		-- OnShow's no-arg GF.UpdateXP(): 0 extra layouts, and hovering shows the fresh summary.
+		Polestar.Set("guideWindow.xpLine", false)
+		local layoutsBeforeShow = layouts
+		stats = { rate = 9900, maxed = false }
+		GF.UpdateXP()
+		local onShowLayouts = layouts - layoutsBeforeShow
+		local summariesBeforeHover = summaryCalls
+		stub.RunScript(xp, "OnEnter")
+		local hover = {
+			onShowLayouts = onShowLayouts,
+			summariesBeforeHover = summariesBeforeHover,
+			summariesAfterHover = summaryCalls,
+			tip = GameTooltip.lines,
+		}
+		GF.Layout, GF.PaceText = origLayout, pace
+		xp.Text.SetText, xp.Rest.SetText, xp.GetHeight = origTextSet, origRestSet, origGetH
+		emit({ one = one, quiet = quiet, sameHeight = sameHeight, atlasH = atlasH, wrapped = wrapped, withRest = withRest, hover = hover })"#)
+	.remove(0);
+	assert_eq!(out["quiet"], json!({ "layouts": 0, "textSets": 0, "restSets": 0, "summaries": 0 }), "{out}");
+	assert_eq!(out["sameHeight"], json!({ "layouts": 0, "textSets": 1, "summaries": 0 }), "single-line text update sets text once and skips layout & summary despite sub-pixel drift: {out}");
+	assert_eq!(out["atlasH"], out["one"], "external prefix on xp.Text does not make GF.XPHeight oscillate: {out}");
+	assert_eq!(out["wrapped"]["layouts"], 1, "wrapping to two lines lays out: {out}");
+	assert!(out["wrapped"]["h"].as_f64().unwrap() > out["one"].as_f64().unwrap(), "two-line height grew: {out}");
+	assert_eq!(out["withRest"], json!({ "layouts": 2, "restSets": 1, "restShown": true }), "rest line lays out: {out}");
+	assert_eq!(out["hover"]["onShowLayouts"], 0, "no-arg OnShow UpdateXP with unchanged line skips layout: {out}");
+	assert_eq!(out["hover"]["summariesBeforeHover"], 0, "Summary is not computed on UpdateXP hot path: {out}");
+	assert_eq!(out["hover"]["summariesAfterHover"], 1, "Summary is computed lazily on hover: {out}");
+	assert!(out["hover"]["tip"].as_array().unwrap().iter().any(|l| l == "Rate 9900"), "hover after no-arg UpdateXP shows fresh summary: {}", out["hover"]["tip"]);
 }
 
 // Where the player stands (GF.PaceText over Levels.Pace, whose sums levels.rs checks): always one line, calm
@@ -2907,10 +3038,11 @@ fn a_goal_of_exact_points_says_how_many_known_places_and_that_the_arrow_leads_to
 }
 
 // The Engine flags a quest started by an item (the collect stands for it, `starterOf`; the accept is `folded`)
-// and a "Go to" that names the step (`header`). The window shows one line, the quest, saying how the item is
-// got; the header stands for the Go to and carries the arrow's mark.
+// and a "Go to" that names the step (`header`). The window shows one line: until the item is in the bags the
+// work for it, as the collect reads anywhere, and that the item starts the quest; then the quest's accept, saying
+// to right-click the item. The header stands for the Go to and carries the arrow's mark.
 #[test]
-fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_quest_the_go_to_naming_the_step_is_the_header() {
+fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_work_for_the_item_then_the_quest_the_go_to_naming_the_step_is_the_header() {
 	let out = run(r#"
 		local scroll = { item = "Runed Scroll", note = "Aean Swiftriver", source = { name = "Aean Swiftriver", kind = "npc", rank = 2, enemy = true } }
 		local fog = { id = "t/fog", pack = "guides", title = "Southern Barrens", minLevel = 20, maxLevel = 30, steps = {
@@ -2942,12 +3074,84 @@ fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_quest_the_go_to_namin
 	.remove(0);
 	assert_eq!(
 		out["rows"],
-		json!([{ "text": "Accept “The Runed Scroll”  optional", "sub": "Runed Scroll: kill Aean Swiftriver (rare elite)  \u{b7}  Keep it: Kadrak", "icon": "icon-accept", "index": 2 }]),
-		"one row: the quest, worded as the accept and tagged optional, acting as the collect (index 2)"
+		json!([{ "text": "Collect Runed Scroll  optional", "sub": "Kill Aean Swiftriver (rare elite)  \u{b7}  Starts the quest “The Runed Scroll”  \u{b7}  Keep it: Kadrak", "icon": "icon-collect", "index": 2 }]),
+		"one row: the collect as it reads anywhere, saying the item starts the quest, acting as the collect (index 2)"
 	);
 	assert_eq!(out["header"], "Field of Giants");
 	assert_eq!(out["headerMark"], true, "the arrow on the Go to marks the header");
 	assert_eq!(out["held"], json!(["Runed Scroll: in your bags, right-click it  \u{b7}  Keep it: Kadrak"]));
+}
+
+// Fitz in Ashenvale (Horde, step "Shadumbra"): the head that starts "Shadumbra's Head" drops from Shadumbra. Before
+// the drop the row is the kill, never "Accept" (which sent him looking for a quest giver), with the line saying the
+// head starts the quest; with the head in the bags the row is the accept, saying to right-click it.
+#[test]
+fn a_quest_started_by_a_drop_reads_as_the_kill_until_the_item_is_in_the_bags_then_as_the_accept() {
+	let out = run(r#"
+		local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+		local src = { name = "Shadumbra", kind = "npc", enemy = true, inText = true }
+		local head = { item = "Shadumbra's Head", source = src }
+		local g = { id = "t/shadumbra", pack = "guides", title = "Ashenvale", minLevel = 25, maxLevel = 30, steps = {
+			{ title = "Shadumbra", goals = {
+				{ t = "collect", verb = "Collect", subject = "Shadumbra's Head", subjectKind = "item", item = 16304, text = "Kill Shadumbra for Shadumbra's Head",
+					map = 1440, x = 60.4, y = 52.2, status = "active", progress = { cur = 0, max = 1 }, source = src, starter = head, starterOf = 2 },
+				{ t = "accept", verb = "Accept", subject = "Shadumbra's Head", subjectKind = "quest", quest = 24, item = 16304, text = "Accept “Shadumbra's Head”",
+					folded = true, status = "active" },
+			} },
+		} }
+		uistub.guides[g.id] = g
+		uistub.setGuide(g.id, 1)
+		uistub.update()
+		local function rows()
+			local out = {}
+			for _, r in ipairs(visibleRows()) do
+				out[#out + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:GetText() or false, icon = r.Icon:GetTexture():match("([%w-]+)$"), index = r.psGoal.index }
+			end
+			return out
+		end
+		local before = rows()
+		local g1, g2 = uistub.goal(1, 1), uistub.goal(1, 2)
+		g1.status, g1.starter, g1.starterOf, g1.folded, g1.progress = "done", nil, nil, true, { cur = 1, max = 1 }
+		g2.folded, g2.starter = nil, { item = "Shadumbra's Head", source = src, held = true }
+		uistub.update()
+		emit({ before = before, held = rows() })"#)
+	.remove(0);
+	assert_eq!(
+		out["before"],
+		json!([{ "text": "Kill Shadumbra for Shadumbra's Head", "sub": "Starts the quest “Shadumbra's Head”", "icon": "icon-collect", "index": 1 }]),
+		"the kill, as any collect reads (a lone 0/1 shows no counter), saying the head starts the quest"
+	);
+	assert_eq!(
+		out["held"],
+		json!([{ "text": "Accept “Shadumbra's Head”", "sub": "Shadumbra's Head: in your bags, right-click it", "icon": "icon-accept", "index": 2 }]),
+		"with the head in the bags: the accept"
+	);
+}
+
+// The collect standing for a quest started by its item reads as the guide wrote it, whatever the item's source: an
+// item lying there ("Pick up Dirt-stained Map") or one without a known source (its note says where), each saying
+// that the item starts the quest. Done or skipped, it says no more.
+#[test]
+fn a_quest_started_by_an_item_lying_there_or_of_unknown_source_reads_as_the_collect_saying_it_starts_the_quest() {
+	let out = run(r#"
+		local function read(collect, accept)
+			local goal = UI.ReadingGoal({ goals = { collect, accept } }, collect)
+			return { text = UI.PlainGoalText(goal), sub = UI.GoalSubline(goal) or false, t = goal.t }
+		end
+		local map = { item = "Dirt-stained Map", source = { name = "Dirt-stained Map", kind = "object" } }
+		local mapAccept = { t = "accept", verb = "Accept", subject = "The Dirt-stained Map", subjectKind = "quest", quest = 9, item = 1, folded = true, status = "active" }
+		local mapCollect = { t = "collect", verb = "Collect", subject = "Dirt-stained Map", subjectKind = "item", item = 1, text = "Pick up Dirt-stained Map",
+			status = "active", source = map.source, starter = map, starterOf = 2 }
+		local letter = { item = "Sealed Letter", note = "from the bandits on the road" }
+		local letterAccept = { t = "accept", verb = "Accept", subject = "A Sealed Letter", subjectKind = "quest", quest = 10, item = 2, folded = true, status = "active" }
+		local letterCollect = { t = "collect", verb = "Collect", subject = "Sealed Letter", subjectKind = "item", item = 2, note = "from the bandits on the road",
+			status = "active", starter = letter, starterOf = 2 }
+		local skipped = { t = "collect", verb = "Collect", subject = "Sealed Letter", subjectKind = "item", item = 2, status = "skipped", starter = letter, starterOf = 2 }
+		emit({ object = read(mapCollect, mapAccept), unknown = read(letterCollect, letterAccept), skipped = read(skipped, letterAccept) })"#)
+	.remove(0);
+	assert_eq!(out["object"], json!({ "text": "Pick up Dirt-stained Map", "sub": "Starts the quest “The Dirt-stained Map”", "t": "collect" }));
+	assert_eq!(out["unknown"], json!({ "text": "Collect Sealed Letter", "sub": "from the bandits on the road  \u{b7}  Starts the quest “A Sealed Letter”", "t": "collect" }));
+	assert_eq!(out["skipped"], json!({ "text": "Collect Sealed Letter", "sub": false, "t": "collect" }));
 }
 
 // `when group` (Engine.GroupQuestion): the banner asks at the group quest the live step waits on; Skip it is
@@ -2984,36 +3188,8 @@ fn a_group_quest_banner_asks_skip_it_or_do_it_with_a_group_and_cannot_be_dismiss
 	]
 	.concat())
 	.remove(0);
-	assert_eq!(group, json!({ "call": ["AnswerGroup", 6284, "do"], "after": "groupDo" }));
-}
-
-// "Do it with a group" is never final: at the group quest's step the banner offers "No group? Skip it", which
-// skips it with the usual undo; closed, it stays away for that quest this session.
-#[test]
-fn a_group_quest_answered_do_offers_no_group_skip_it_at_its_step() {
-	let out = run(&[
-		ASK,
-		r#"
-		B.Later:Click()
-		local doing = { kind = GF.BannerNotice() or false, text = B.Text:GetText(), link = B.Jump.Label:GetText(), close = B.Close:IsShown() }
-		B.Jump:Click()
-		local skipped = { call = lastCall("AnswerGroup"), kind = GF.BannerNotice() or false }
-		B.Jump:Click()
-		B.Later:Click()
-		GF.DismissBanner()
-		emit({ doing = doing, skipped = skipped, closed = GF.BannerNotice() or false, answer = Polestar.CharState().groupQuests[6284] or false })"#,
-	]
-	.concat())
-	.remove(0);
-	assert_eq!(
-		out["doing"],
-		json!({ "kind": "groupDo", "text": "Group quest: “Arachnophobia”
-In your route: the guide takes you to it. Bring a group.", "link": "No group? Skip it", "close": true }),
-		"{out}"
-	);
-	assert_eq!(out["skipped"], json!({ "call": ["AnswerGroup", 6284, "skip"], "kind": "groupSkip" }), "{out}");
-	assert_eq!(out["closed"], false, "{out}");
-	assert_eq!(out["answer"], "do", "{out}");
+	// Answered "do", the guide takes the player to it and says nothing more there (0.4.5: no "No group? Skip it").
+	assert_eq!(group, json!({ "call": ["AnswerGroup", 6284, "do"], "after": false }));
 }
 
 // The group quest's skip, undone from the banner (#2404): the quest is unanswered again, so the step asks once more.
@@ -3089,15 +3265,13 @@ fn dungeon_route_ask_banner_offers_run_it_or_skip_it_and_cannot_be_dismissed() {
 }
 
 // At a chosen dungeon's run, outside it (Engine.DungeonRun), the banner's link is "No group? Skip it"
-// (Engine.SkipDungeon); the quests kept in the log are named once after, until closed. Inside the instance the
-// link is gone. A few steps before a run (Engine.DungeonSoon) the window says to start looking for a group, until
-// closed for that dungeon.
+// (Engine.SkipDungeon), and the banner goes with the answer (0.4.5: no list of the quests kept after it). Inside the
+// instance the link is gone.
 #[test]
-fn dungeon_route_no_group_skip_it_at_the_run_names_the_quests_kept_soon_says_to_look_for_a_group() {
+fn dungeon_route_no_group_skip_it_at_the_run_skips_it_and_says_nothing_more() {
 	let out = run(r#"
 		Polestar.dungeonRoute = true
 		uistub.dungeonRun = { map = 36, name = "The Deadmines" }
-		uistub.dungeonKept = { "Oh Brother. . .", "Red Silk Bandanas" }
 		uistub.openTabs(TABS, 1)
 		local B = GF.parts.banner
 		local atRun = { B.Text:GetText(), B.Jump.Label:GetText(), B.Close:IsShown(), B.Jump.psDefault == true }
@@ -3108,19 +3282,7 @@ fn dungeon_route_no_group_skip_it_at_the_run_names_the_quests_kept_soon_says_to_
 		Polestar.Compat.IsInInstance = realInside
 		GF.Layout()
 		B.Jump:Click()
-		local call = lastCall("SkipDungeon")
-		local keptText, keptClose = B:IsShown() and B.Text:GetText(), B.Close:IsShown()
-		B.Close:Click()
-		local gone = B:IsShown()
-		uistub.dungeonRun = nil
-		uistub.dungeonSoon = { map = 43, name = "Wailing Caverns", steps = 3 }
-		GF.Layout()
-		local soon = { B:IsShown(), B.Text:GetText(), B.Jump:IsShown(), B.Close:IsShown() }
-		uistub.dungeonSoon = { map = 43, name = "Wailing Caverns", steps = 1 }
-		GF.Layout()
-		local oneAhead = B.Text:GetText()
-		B.Close:Click()
-		emit({ atRun = atRun, inside = inside, call = call, kept = keptText, keptClose = keptClose, gone = gone, soon = soon, oneAhead = oneAhead, soonAfter = B:IsShown() })"#)
+		emit({ atRun = atRun, inside = inside, call = lastCall("SkipDungeon"), after = B:IsShown() and B.psKind or false })"#)
 	.remove(0);
 	assert_eq!(
 		out["atRun"],
@@ -3133,24 +3295,17 @@ fn dungeon_route_no_group_skip_it_at_the_run_names_the_quests_kept_soon_says_to_
 	);
 	assert_eq!(out["inside"], false, "inside the instance the run's banner is gone");
 	assert_eq!(out["call"], json!(["SkipDungeon", 36]));
-	assert_eq!(out["kept"], "Kept in your log: “Oh Brother. . .”, “Red Silk Bandanas”\nIf you run it later, the dungeon's page has a hand-in guide for them.");
-	assert_eq!(out["keptClose"], true);
-	assert_eq!(out["gone"], false);
-	assert_eq!(out["soon"], json!([true, "Wailing Caverns in 3 steps: start looking for a group.", false, true]));
-	assert_eq!(out["oneAhead"], "Wailing Caverns next: start looking for a group.");
-	assert_eq!(out["soonAfter"], false, "closed for this dungeon");
+	assert_eq!(out["after"], false, "nothing follows the answer");
 }
 
-// Held back (Core/Init.lua's switch off, as it ships): whatever the engine says about a dungeon (a question, a run,
-// one soon) and a kept-quests notice left from before, the guide window shows none of the dungeon notices.
+// Held back (Core/Init.lua's switch off, as it ships): whatever the engine says about a dungeon (a question, a run),
+// the guide window shows none of the dungeon notices.
 #[test]
 fn held_back_the_guide_window_shows_no_dungeon_notice() {
 	let out = run(r#"
 		uistub.dungeonQuestion = { map = 36, name = "The Deadmines", quests = 2, runIn = 4 }
 		uistub.dungeonRun = { map = 36, name = "The Deadmines" }
-		uistub.dungeonSoon = { map = 43, name = "Wailing Caverns", steps = 1 }
 		uistub.openTabs(TABS, 1)
-		GF.notices.dungeonKept = { map = 36, titles = { "Red Silk Bandanas" } }
 		GF.Layout()
 		local B = GF.parts.banner
 		emit({ on = Polestar.dungeonRoute, kind = B:IsShown() and B.psKind or false })"#)
@@ -3347,6 +3502,69 @@ fn looking_at_another_step_than_the_live_one_offers_the_way_back_a_skipped_step_
 	assert_eq!(out["unskip"], json!(["Unskip", 3]));
 }
 
+// Unskip all is in the guide window's header while the step browser is open and a step is skipped, left of the
+// icons; the normal view has none. Its click asks first (W.Modal: "Unskip all N steps?", the singular for one); yes
+// calls Engine.UnskipAll, Cancel does not.
+#[test]
+fn unskip_all_shows_in_the_header_with_the_step_browser_open_and_asks_first() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 3)
+		local N = GF.parts.nav
+		local E = Polestar.Engine
+		local W = Polestar.Widgets
+		local list, calls = { 2, 3 }, 0
+		E.SkippedSteps = function() return list end
+		E.UnskipAll = function() calls = calls + 1; return #list end
+		local spec
+		local modal = W.Modal
+		W.Modal = function(s) spec = s return modal(s) end
+		GF.Render()
+		local normal = N.UnskipAll:IsShown()
+		UI.StepList.Toggle(true)
+		local open = { N.UnskipAll:IsShown(), N.UnskipAll.Label:GetText() }
+		local _, rel = N.UnskipAll:GetPoint(1)
+		local leftOfIcons = rel == N.Skip or rel == N.AllSteps or rel == N.Nearby or rel == N.Settings or rel == N.QuickSettings or rel == N.HandIn or rel == N.ChooseGuide or rel == N.Lookup
+		N.UnskipAll:Click()
+		local asked = { spec and spec.title, spec and spec.text, spec and spec.action, W.ModalShown(), calls }
+		W.HideModal()
+		local cancelled = calls
+		N.UnskipAll:Click()
+		spec.onAccept()
+		local accepted = calls
+		W.HideModal()
+		list = { 3 }
+		N.UnskipAll:Click()
+		local one = spec.title
+		W.HideModal()
+		-- With header buttons on, it stands left of the leftmost one, not of All steps.
+		Polestar.Set("guideWindow.chooseGuideButton", true)
+		GF.Render()
+		local leftmost = N.Skip:IsShown() and N.Skip or N.ChooseGuide
+		local _, rel2 = N.UnskipAll:GetPoint(1)
+		local withButtons = { N.UnskipAll:IsShown(), rel2 == leftmost, N.ChooseGuide:IsShown() }
+		Polestar.Set("guideWindow.chooseGuideButton", nil)
+		list = {}
+		GF.Render()
+		local none = N.UnskipAll:IsShown()
+		list = { 2 }
+		UI.StepList.Toggle(false)
+		local closed = N.UnskipAll:IsShown()
+		emit({ normal = normal, open = open, leftOfIcons = leftOfIcons, asked = asked, cancelled = cancelled,
+			accepted = accepted, one = one, withButtons = withButtons, none = none, closed = closed })"#)
+	.remove(0);
+	assert_eq!(out["normal"], false, "the normal view has no Unskip all: {out}");
+	assert_eq!(out["open"], json!([true, "Unskip all"]), "{out}");
+	assert_eq!(out["leftOfIcons"], true);
+	assert_eq!(out["asked"], json!(["Unskip all 2 steps?", "Each step comes back where it still applies.", "Unskip all", true, 0]));
+	assert_eq!(out["cancelled"], 0, "Cancel unskips nothing");
+	assert_eq!(out["accepted"], 1, "yes calls Engine.UnskipAll");
+	assert_eq!(out["one"], "Unskip the skipped step?");
+	assert_eq!(out["withButtons"][1], true, "left of the leftmost header button: {out}");
+	assert_eq!(out["withButtons"][2], true);
+	assert_eq!(out["none"], false, "nothing skipped: no Unskip all");
+	assert_eq!(out["closed"], false, "the step browser closed: none");
+}
+
 // #2847: a skipped step that holds nothing for the character (the view's `why`, its quest not in the log) offers the
 // way back to the live step, not an unskip that would bring back nothing.
 #[test]
@@ -3454,7 +3672,7 @@ fn an_escort_quest_s_open_goal_says_the_npc_may_have_to_respawn_in_the_dungeon_c
 			done = line({ t = "accept", quest = 309, status = "done", escort = true }),
 			skipped = line({ t = "complete", quest = 309, status = "skipped", escort = true }),
 			plain = line({ t = "accept", quest = 7, status = "active" }),
-			starter = UI.ReadingGoal({ goals = { open } }, { t = "collect", status = "active", starterOf = 1 }).escort,
+			starter = line(UI.ReadingGoal({ goals = { open } }, { t = "collect", status = "active", starterOf = 1 })),
 		})"#)
 	.remove(0);
 	assert_eq!(out["open"], format!("|c{}Escort: if the NPC is not there, wait for it to respawn|r", text(&out["hex"])).as_str());
@@ -3462,7 +3680,7 @@ fn an_escort_quest_s_open_goal_says_the_npc_may_have_to_respawn_in_the_dungeon_c
 	assert_eq!(out["done"], false);
 	assert_eq!(out["skipped"], false);
 	assert_eq!(out["plain"], false);
-	assert_eq!(out["starter"], true, "an item-started escort reads as its accept, line included");
+	assert_eq!(out["starter"], false, "an item-started escort says so on its accept, with the item in the bags, not while the item is still to get");
 }
 
 // 0.3.7 (Fitz, option 4A): a dungeon's way in says where to find a group, with the player's key for the client's group
@@ -3528,7 +3746,7 @@ fn guide_complete_up_next_names_where_the_hand_off_goes_now_and_asks_for_a_guide
 	let out = run(r#"
 		local function state()
 			local e, pn = GF.parts.empty, GF.PlayNext
-			return { text = e.Text:GetText(), primary = e.Primary:IsShown() and e.Primary.Label:GetText() or false,
+			return { text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), primary = e.Primary:IsShown() and e.Primary.Label:GetText() or false,
 				playNext = pn.card():IsShown() and pn.card().Title:GetText() or false, other = pn.other():IsShown() }
 		end
 		GF.parts.empty.Primary:Click()
@@ -3541,7 +3759,7 @@ fn guide_complete_up_next_names_where_the_hand_off_goes_now_and_asks_for_a_guide
 	let (next, none) = (&out[0], &out[1]);
 	assert!(is_match(text(&next["playNext"]), r"^Darkshore"), "Play next names where the hand-off goes: {next}");
 	assert_eq!(next["primary"], false);
-	assert_eq!(*none, json!({ "text": "Nice work. Pick your next guide to keep going.", "primary": false, "playNext": false, "other": true }));
+	assert_eq!(*none, json!({ "text": "Elwynn Forest (1–13) is done.\nNice work. Pick your next guide to keep going.", "primary": false, "playNext": false, "other": true }));
 }
 
 #[test]
@@ -3729,7 +3947,7 @@ fn an_icon_button_s_glyph_keeps_its_disabled_strength_and_stays_under_a_kit_s_ar
 		local veiled = alpha(arrow)
 		stub.RunScript(arrow, "OnLeave")
 		local left = alpha(arrow)
-		Polestar.Set("ui.skin", "forever")
+		-- Classic draws close-button art that veils the underlying glyph.
 		local close = W.IconButton(UIParent, "close", 22)
 		Polestar.Theme.Refresh()
 		stub.RunScript(close, "OnLeave")

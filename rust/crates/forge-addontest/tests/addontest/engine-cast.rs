@@ -97,6 +97,53 @@ Polestar.RegisterGuide({
 }
 
 #[test]
+fn a_cast_before_its_quest_s_completion_passes_once_that_quest_is_done_though_the_cast_was_never_seen() {
+	// #4972 (Teldrassil, The Goddess Provides): the casts for a quest before its `complete` and hand-in. The
+	// quest is done but the casts were not seen while their step was open (cast before the guide reached it,
+	// or on another version): the step held the guide, with no arrow, the player long past it.
+	let guide = r#"
+Polestar.RegisterGuide({
+	id = "test/cast", pack = "test", title = "Cast", minLevel = 1, maxLevel = 10,
+	steps = {
+		{ title = "Marshal McBride", goals = {
+			{ t = "accept", quest = 783, title = "A Threat Within", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+			{ t = "cast", spell = 818, spellName = "Basic Campfire" },
+			{ t = "complete", quest = 783, title = "A Threat Within" },
+			{ t = "turnin", quest = 783, title = "A Threat Within", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+		} },
+		{ title = "Next", goals = { { t = "goto", map = 1429, x = 40, y = 40 } } },
+	},
+})
+"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: r#"
+local w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1429, 48, 42)
+w.complete({ 783 })
+"#
+		.into(),
+		addons: vec![core()],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/cast" }"#.into())],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			guide,
+			"E = Polestar.Engine",
+			"stub.login()",
+			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
+			"local wp = E.GetWaypoint(); emit({ live = E.GetLiveStep(), cast = E.GetStepView(1).goals[2].status, wp = wp and wp.stepIndex or false })",
+		]
+		.join("\n"),
+		..Default::default()
+	});
+	assert_eq!(out[0]["cast"], "done", "{}", out[0]);
+	assert_eq!(out[0]["live"], 2, "the guide moves on: {}", out[0]);
+	assert_eq!(out[0]["wp"], 2, "and the arrow with it: {}", out[0]);
+}
+
+#[test]
 fn guides_validate_takes_cast_with_a_spell_and_a_name_and_refuses_one_without() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],

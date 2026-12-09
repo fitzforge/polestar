@@ -147,7 +147,7 @@ fn the_language_folders_name_only_areas_the_walking_maps_carry() {
 		let block = &block[..block.find("\n\t},").unwrap()];
 		ids.extend(block.lines().filter_map(|l| area.captures(l)).map(|c| c[1].parse::<i64>().unwrap()));
 	}
-	for l in forge_guide::locales::LOCALE_CODES {
+	for l in forge_guide::locales::CLIENT_LOCALE_CODES {
 		let text = read(&addons_dir().join(forge_guide::toc::language_addon(l)).join("Subzones.lua"));
 		let named: Vec<i64> = text.lines().filter_map(|line| line.split_once('\t')).map(|(id, _)| id.parse().unwrap()).collect();
 		assert!(named.len() > 500, "{l}: {} rows named", named.len());
@@ -434,6 +434,69 @@ emit({ worst = worst / 100000, budget = Path.budget, pumps = pumps, decodes = (P
 	forge_addontest::assert_timing!(worst <= budget * 1.5, "a frame ran {worst:.2} ms of router work, budget {budget} ms: {got}");
 }
 
+// A drawn walk's hostile-town report (job.hubs, job.avoided: the towns of the other faction the line enters or goes
+// round) runs in the search's last slice, between two slice checks. Every segment of the line was tried against every
+// disk of the continent's towns (Kalimdor: about 1,800), so a long walk's report took one frame 20-40 ms past the
+// budget (0.4.5 RC3's probe: a slice of 22.9 ms). Long Horde walks on Kalimdor, through Thousand Needles, the Barrens,
+// Astranaar and Bael Modan, on the instruction clock above: no frame runs past Path.budget by more than half of it, and
+// the towns are the ones each walk enters or goes round.
+#[test]
+fn c17_a_long_drawn_walk_s_hostile_town_report_stays_within_the_frame_budget() {
+	let got = run(
+		r#"
+local Path = Polestar_NavEngine
+GetFramerate = function() return 240 end
+local ticks, STEP = 0, 100
+local function hook() ticks = ticks + STEP end
+debug.sethook(hook, "", STEP)
+local create = coroutine.create
+coroutine.create = function(f) local co = create(f) debug.sethook(co, hook, "", STEP) return co end
+for _, name in ipairs({ "DecodeBase64", "DecompressString" }) do
+	local f = C_EncodingUtil[name]
+	C_EncodingUtil[name] = function(...) local t = ticks local r = f(...) ticks = t return r end
+end
+Path.clock = function() return ticks / 100000 end
+local frames, worst = {}, 0
+Path.after = function(fn) frames[#frames + 1] = fn end
+local walks = {
+	{ { x = -5462.7, y = -2457 }, { x = -6606.7, y = -4305 } },
+	{ { x = -6606.7, y = -4305 }, { x = -4846.7, y = -961 } },
+	{ { x = -4846.7, y = -961 }, { x = -450, y = -2650 } },
+	{ { x = 2470, y = -900 }, { x = 2560, y = -100 } },
+	{ { x = -4150, y = -2650 }, { x = -4050, y = -1950 } },
+	{ { x = 2100, y = -1300 }, { x = 3200, y = 150 } },
+}
+local out = {}
+for i, w in ipairs(walks) do
+	local n
+	local job = Path.Find(1, w[1], w[2], function(points) n = points and #points or 0 end, { profile = "Horde" })
+	while #frames > 0 do
+		local t = ticks
+		table.remove(frames, 1)()
+		if ticks - t > worst then worst = ticks - t end
+	end
+	local on, round = {}, {}
+	for _, h in ipairs(job.hubs or {}) do on[#on + 1] = h.id end
+	for _, h in ipairs(job.avoided or {}) do round[#round + 1] = h.id end
+	out[i] = { points = n, on = table.concat(on, ","), round = table.concat(round, ",") }
+end
+debug.sethook()
+emit({ worst = worst / 100000, budget = Path.budget, walks = out })"#,
+		"",
+		vec![Addon::name("Polestar_Nav")],
+	);
+	let (worst, budget) = (got["worst"].as_f64().unwrap(), got["budget"].as_f64().unwrap());
+	let walks = got["walks"].as_array().unwrap();
+	assert!(walks.iter().all(|w| w["points"].as_i64().unwrap_or(0) > 1), "every walk drawn: {got}");
+	let towns: Vec<(&str, &str)> = walks.iter().map(|w| (w["on"].as_str().unwrap(), w["round"].as_str().unwrap())).collect();
+	assert_eq!(
+		towns,
+		[("", ""), ("", ""), ("", ""), ("", "alliance-astranaar"), ("alliance-bael-modan", ""), ("", "alliance-silverwind-refuge,alliance-astranaar")],
+		"the towns each walk enters and goes round: {got}"
+	);
+	assert!(worst <= budget * 1.5, "a frame ran {worst:.2} ms of router work, budget {budget} ms: {got}");
+}
+
 // A search leaves its decoded clusters for the next one (a walk or measure from nearby reads the same clusters): a
 // second search over them, once the first is done and the queue empty, decodes nothing. After Path.restSeconds with
 // no search they are dropped (but the one the player stands in), and the same search decodes them again. Five minutes
@@ -644,7 +707,7 @@ end
 local first = walk({ x = -24.96, y = -878.613 }, { x = 2246.1, y = 239.8, z = 34.3 })
 local pooled = #pool()
 stub.advance(5)
-if EMPTY then S.Rest() end
+if EMPTY then local p = pool() for i = #p, 1, -1 do p[i] = nil end end
 local step = walk({ x = -651.7, y = 1270.2 }, { x = -635.2, y = 1186.6 })
 emit({ first = first, pooled = pooled, step = step })"#;
 
@@ -1411,6 +1474,14 @@ emit(got)"#,
 	assert_eq!(avoided.len(), 1);
 	assert_eq!((&avoided[0]["id"], &avoided[0]["name"], &avoided[0]["areaId"]), (&json!("alliance-southshore"), &json!("Southshore"), &json!(271)));
 	assert!(avoided[0]["x"].is_number() && avoided[0]["y"].is_number(), "the town has a place, for the walk piece that passes it");
+	// The straight way the walk did not take: the stretch of the line from start to goal inside the town, in the walk's
+	// own direction (the route lines draw it red).
+	let seg: Vec<f64> = avoided[0]["seg"].as_array().expect("a straight stretch through the town").iter().map(|v| v.as_f64().unwrap()).collect();
+	assert_eq!(seg.len(), 4);
+	let (x1, y1, x2, y2) = (seg[0], seg[1], seg[2], seg[3]);
+	assert!(x1 < -500.0 && x2 < x1 && x2 > -1200.0, "inside the walk, in its direction: {seg:?}");
+	assert!(((y2 - y1) / (x2 - x1) - (-540.0 - -560.0) / (-1200.0 - -500.0)).abs() < 1e-6, "on the straight line between its ends: {seg:?}");
+	assert!(((y1 - -560.0) / (x1 - -500.0) - (-540.0 - -560.0) / (-1200.0 - -500.0)).abs() < 1e-6, "on the straight line between its ends: {seg:?}");
 	assert_eq!(got["alliance"]["avoided"], json!({}), "the Alliance's own town is no detour");
 	assert_eq!(got["into"]["hubs"], json!([{ "id": "alliance-southshore", "name": "Southshore", "areaId": 271 }]));
 	assert_eq!(got["into"]["avoided"], json!({}), "a town the walk enters is not one it goes round");

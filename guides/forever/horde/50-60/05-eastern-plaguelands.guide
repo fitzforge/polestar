@@ -355,7 +355,7 @@ step Eastern Plaguelands: kill these as you meet them
 step Corin's Crossing
   tip Living Rot spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs.
   goto 52.3,58.2 r 150 "Corin's Crossing" live
-  talk 11064 quest 5211.1 "Free Darrowshire Spirits: talk to them"
+  talk 11064 quest 5211.1 @53.4,56.8 "Free Darrowshire Spirits: talk to them" live -- each spirit rises where a Cannibal Ghoul, Gibbering Ghoul or Diseased Flayer dies: talk to it before it fades
   kill 8530 quest 5211 optional       -- Cannibal Ghoul: a Darrowshire Spirit rises where one dies
   kill 8531 quest 5211 optional       -- Gibbering Ghoul: leaves a spirit too
   kill 8532 quest 5211 optional       -- Diseased Flayer: leaves a spirit too
@@ -616,8 +616,8 @@ step Deadwood Cauldron
 step Kernda
   when onquest 8471
   when rep "Timbermaw Hold" Neutral
-  tip Only if a Winterfall Ritual Totem dropped for you and you are Neutral with the Timbermaw (the Timbermaw Hold reputation guide gets you there): Kernda waits at the Felwood entrance of Timbermaw Hold.
-  turnin 8471 optional                -- Kernda walks around here: look inside the circle on the map
+  tip Only if a Winterfall Ritual Totem dropped for you and you are Neutral with the Timbermaw: Kernda waits at the Felwood entrance of Timbermaw Hold.
+  turnin 8471                         -- Kernda walks around here: look inside the circle on the map
 
 step Moonglade
   zone Moonglade

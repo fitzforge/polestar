@@ -75,10 +75,10 @@ local function build()
 	F.Go:SetTexture(Theme.Media("chevron-right"))
 	F.Go:SetSize(12, 12)
 	F.Go:SetPoint("RIGHT", F, "RIGHT", -10, 0)
-	F:SetScript("OnClick", function()
+	F:SetScript("OnClick", ns.Hook("click OtherTab F", function()
 		local E = ns.Engine
 		if near and E and E.SelectTab then E.SelectTab(near.e.index) end
-	end)
+	end))
 	-- Hover deepens the wash through its vertex colour, never SetAlpha: in
 	-- the client a texture's alpha IS its vertex colour's alpha, so
 	-- SetAlpha(1.6) drew it solid sky, and the stripe, icon and chevron, the
@@ -124,13 +124,27 @@ local function fill()
 	F:Show()
 end
 
+-- What the last look stood on: the player's place, the Engine's evaluation
+-- (the other tabs' steps and their places change only with one: KindAccess's
+-- count of them), the setting, Polestar hidden or not, and the card put
+-- away. The tick looks again only once one of them changed, or the card does
+-- not show what the look found yet (no window to put it on): a player
+-- standing still finds what the last look found.
+local seen = {}
+local function gen()
+	local E = ns.Engine
+	local A = E and E.KindAccess
+	return A and A.generation and A.generation()
+end
+
 -- Look again where the other tabs' steps are. Shows, keeps or hides the card,
 -- laying the window out again only when what it shows changes.
 function O.Check()
 	local E, C = ns.Engine, ns.Compat
 	local pick, yards
+	local c, px, py
 	if on() and E and E.OtherTabPlaces and C and C.GetPlayerWorldPosition and not ns.Hidden() then
-		local c, px, py = C.GetPlayerWorldPosition()
+		c, px, py = C.GetPlayerWorldPosition()
 		local inRange = {}
 		if c then
 			for _, e in ipairs(E.OtherTabPlaces()) do
@@ -146,6 +160,7 @@ function O.Check()
 		end
 		if dismissed and not inRange[dismissed] then dismissed = nil end
 	end
+	seen.c, seen.x, seen.y, seen.gen, seen.dismissed = c, px, py, gen(), dismissed
 	local was = near and near.key
 	if pick then
 		near = { e = pick, key = keyOf(pick), yards = yards }
@@ -163,11 +178,21 @@ function O.Check()
 	end
 end
 
+-- Each tick: a look again, unless nothing it stands on changed (seen).
+local function tick()
+	local C = ns.Compat
+	if on() and not ns.Hidden() and (not near or (F and F.psIndex == near.e.index)) and C and C.GetPlayerWorldPosition then
+		local c, px, py = C.GetPlayerWorldPosition()
+		if c and c == seen.c and px == seen.x and py == seen.y and gen() == seen.gen and dismissed == seen.dismissed then return end
+	end
+	O.Check()
+end
+
 -- The tick runs while two tabs or more are open and the card is on.
 local function watch(n)
 	local want = on() and (n or 0) >= 2
 	if want and not ticker and C_Timer and C_Timer.NewTicker then
-		ticker = ns.NewTicker(EVERY, O.Check)
+		ticker = ns.NewTicker(EVERY, tick)
 	elseif not want and ticker then
 		ticker:Cancel()
 		ticker = nil

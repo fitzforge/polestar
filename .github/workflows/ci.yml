@@ -4,19 +4,24 @@ name: CI
 # (docs/CI.md, "Merge queue"); Tests is a check next requires.
 on:
   push:
-    branches: [main, next]
+    branches: [main, next, "train/**"]
+  # ready_for_review: a draft runs the cheap checks alone (tools/ci-lane.js --draft); marked ready, everything.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
 
 permissions:
   contents: read
 
-# A pull request's newer push replaces its older run. Pushes to main and next
-# run to the end, so every merge commit gets a result and a run of merges
-# shows which one broke the branch.
+# A pull request's newer push replaces its older run, and so does a newer push
+# to next: the merge train pushes a batch of merges in a minute or two and
+# waits for its last commit's run, which an older merge's run held back by
+# a whole run and the hosted runners it took. Pushes to main run to the end.
+# A push to train/** is a batch pre-test (a batch of merges onto next, tested before it merges): it runs as
+# a push to next does, but saves no cache.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/next' }}
 
 # Lanes (tools/ci-lane.js, docs/CI.md "Lanes"): a pull request that changes
 # documentation alone gets the checks every tracked file gets (wording, names,
@@ -56,6 +61,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          DRAFT: ${{ github.event.pull_request.draft }}
         run: |
           changed="$RUNNER_TEMP/changed.txt" base="$RUNNER_TEMP/base" from=
           case "$EVENT" in
@@ -64,7 +70,7 @@ jobs:
           esac
           if [ -n "$from" ] && git diff --no-renames --name-only "$from" HEAD > "$changed" \
             && git worktree add --detach --quiet "$base" "$from" && [ -f "$base/tools/ci-lane.js" ]; then
-            node "$base/tools/ci-lane.js" --github --files "$changed"
+            node "$base/tools/ci-lane.js" --github --files "$changed" $([ "$DRAFT" = true ] && echo --draft)
           else
             echo "lane=full" >> "$GITHUB_OUTPUT"
             printf '## Lane: full\n\n- %s\n' "$EVENT: every check" >> "$GITHUB_STEP_SUMMARY"
@@ -98,7 +104,10 @@ jobs:
       - name: Forge cache key
         id: forgekey
         if: steps.lane.outputs.lane != 'docs' && steps.lane.outputs.lane != 'bot'
-        run: echo "key=forge-quick-${{ runner.os }}-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git ls-tree -r --full-tree HEAD rust | grep -vF rust/crates/forge-addontest/tests/ | git hash-object --stdin)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=forge-quick-${{ runner.os }}-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Forge (cache)
         id: forgecache
@@ -118,6 +127,8 @@ jobs:
         with:
           workspaces: rust
           key: ci
+          # A batch pre-test's (train/) caches would only crowd out next's in the repository's cache.
+          save-if: ${{ !startsWith(github.ref, 'refs/heads/train/') }}
 
       - name: Build forge
         if: steps.lane.outputs.lane != 'docs' && steps.lane.outputs.lane != 'bot' && steps.forgecache.outputs.cache-hit != 'true'
@@ -125,7 +136,7 @@ jobs:
         run: cargo build --profile quick --locked -p forge
 
       - name: Forge (save)
-        if: steps.lane.outputs.lane != 'docs' && steps.lane.outputs.lane != 'bot' && steps.forgecache.outputs.cache-hit != 'true' && github.event_name == 'push'
+        if: steps.lane.outputs.lane != 'docs' && steps.lane.outputs.lane != 'bot' && steps.forgecache.outputs.cache-hit != 'true' && github.event_name == 'push' && !startsWith(github.ref, 'refs/heads/train/')
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: rust/target/quick/forge

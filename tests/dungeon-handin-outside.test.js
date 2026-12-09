@@ -212,6 +212,37 @@ emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
 	assert.equal(milked[0].title, 'Willow', 'milked: Willow by the way in first');
 });
 
+// #4377 (imp): Rot and Regret's Woodwyrd is put out with the Vial of Earth Song Water the run gave, but the
+// trip's step for its "Woodwyrd extinguished" line named no item, as for a kill. A placed event the Codex says is
+// done with an item (its useItem) is a use of that item at its place, read by its line; one without stays as it was.
+test("a placed event done with an item (Rot and Regret's vial on Woodwyrd) is a use of that item; a follow-up's too", () => {
+	const [own, follow] = run(`
+ITEMS[90302] = { id = 90302, name = "Vial of Earth Song Water", sources = { { type = "object", object = 90201, chance = 100, instance = INSIDE } } }
+QUESTS[90402] = quest(90402, "Rot and Ruin", 90103, { { type = "item", id = 90302, count = 1, text = "Vial of Earth Song Water" },
+	{ type = "event", count = 1, text = "Treant extinguished", map = 1443, x = 62.5, y = 40, useItem = 90302 } })
+table.insert(PAGE.quests, pq(90402))
+BY_ID[90402] = PAGE.quests[#PAGE.quests]
+on(90402, true, false)
+local def = Polestar.Dungeons.HandinGuide("maraudon")
+local out = {}
+for _, s in ipairs(def.steps) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 90402 and g.t ~= "turnin" then out[#out + 1] = { s.title, g.t, g.item or false, g.itemName or false, g.logLine or false } end
+	end
+end
+emit(out)
+stub.world.abandon(90402)
+QUESTS[90613] = quest(90613, "Council at the Pool", 90103, { { type = "event", count = 1, text = "Pool cleansed", map = 1443, x = 60, y = 42, useItem = 90302 } })
+QUESTS[90613].pre = { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90613] } or {} end
+local t = {}
+for _, s in ipairs(describe(Polestar.Dungeons.HandinGuide("maraudon"))) do t[#t + 1] = s.title .. ": " .. table.concat(s.goals, " ") end
+emit(t)
+`);
+	assert.deepEqual(own, [['Treant extinguished', 'use', 90302, 'Vial of Earth Song Water', true]]);
+	assert.ok(follow.includes('Council at the Pool: use:90613:90302'), follow.join(' | '));
+});
+
 // A follow-up the trip accepts after the run whose objectives only the dungeon gives needs another run: its accept
 // says so. One with its work out in the world gets no such note.
 const ACCEPT_NOTES = `
@@ -526,13 +557,14 @@ emit(describe(D.HandinGuide("maraudon")))`,
 
 // The trips before outside work was led (origin/next 59369be43f), Corey's state without the three quests; but for
 // Agamaggan's Blood (93604), which Kog'thug gives once Passing the Blame, a follow-up this trip hands in, is in:
-// the trip now offers the follow-ups of the follow-ups it hands in.
+// the trip now offers the follow-ups of the follow-ups it hands in; and Woodwyrd extinguished is a use of the Vial
+// of Earth Song Water (#4377).
 const step = (title, ...goals) => ({ title, note: false, goals });
 const COREY_TODAY = {
-	Horde: [step('Selendra', 'turnin:7064'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
+	Horde: [step('Selendra', 'turnin:7064'), step('Woodwyrd extinguished', 'use:93404:258296'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
 		step("Kog'thug the Brave", 'turnin:93601', 'accept:93604'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066'),
 		step('Olana Brighthoof', 'turnin:96776')],
-	Alliance: [step('Keeper Marandis', 'turnin:7065'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
+	Alliance: [step('Keeper Marandis', 'turnin:7065'), step('Woodwyrd extinguished', 'use:93404:258296'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
 		step("Kog'thug the Brave", 'turnin:93601', 'accept:93604'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066')],
 };
 
@@ -718,3 +750,61 @@ for (const [faction, race, key, log, want, setup] of [
 		assert.deepEqual(trip(faction, race, key, log, true, setup).map(([id]) => id), want);
 	});
 }
+
+// A follow-up's errand names where an item comes from, but not an object that has the item's own name: that
+// object is the item lying there (#4929, YamanNekon, from the Lookup's quest guides: 从 Bundle of Hay 收集 一捆干草).
+// On a zhCN client the item reads in Chinese and an object no names pack has stays English, so the names are
+// compared in English (Codex.EnglishName), as Lookup/Guide.lua does.
+test("a follow-up's errand names no object that has the item's own name, in any language (#4929, YamanNekon)", () => {
+	const [froms] = run(`${FAR_DESOLACE}
+OBJECTS[90202] = { id = 90202, name = "Bundle of Hay", spawns = { { map = 1443, x = 60, y = 42 } } }
+OBJECTS[90203] = { id = 90203, name = "Sack of Oats", spawns = { { map = 1443, x = 61, y = 41 } } }
+ITEMS[90302] = { id = 90302, name = "一捆干草", sources = { { type = "object", object = 90202, chance = 100 } } }
+ITEMS[90303] = { id = 90303, name = "燕麦", sources = { { type = "object", object = 90203, chance = 100 } } }
+local ENGLISH = { item = { [90302] = "Bundle of Hay", [90303] = "Oats" }, object = { [90202] = "Bundle of Hay", [90203] = "Sack of Oats" } }
+Polestar.Codex.EnglishName = function(kind, id) return ENGLISH[kind] and ENGLISH[kind][id] end
+QUESTS[90701] = quest(90701, "Stuffed Scarecrows", 90103, { { type = "item", id = 90302, count = 3, text = "一捆干草" },
+	{ type = "item", id = 90303, count = 2, text = "燕麦" } })
+QUESTS[90701].pre = { 7028 }
+-- One of the page's quests, as Unending Torment's errand is (#2173).
+local pageQuest = Polestar.Dungeons.Quest
+Polestar.Dungeons.Quest = function(key, id)
+	if key == "maraudon" and id == 90701 then return { id = 90701, title = "Stuffed Scarecrows", faction = "Horde", level = 45, minLevel = 38, chain = {} } end
+	return pageQuest(key, id)
+end
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90701] } or {} end
+local id, reason = Polestar.Lookup.Guide("handin", "maraudon")
+assert(id, "not opened: " .. tostring(reason))
+local E, out = Polestar.Engine, {}
+for s, step in ipairs(E.GetGuide().steps) do
+	for g, goal in ipairs(step.goals) do
+		if goal.t == "collect" and goal.quest == 90701 then
+			out[#out + 1] = { E.GetStepView(s).goals[g].text, goal.fromId or false, goal.fromKind or false }
+		end
+	end
+end
+emit(out)
+`);
+	// The object's id and kind stay (Dungeons/Pickup.lua atGiver, Engine latchCast); only the line leaves it out.
+	assert.deepEqual(froms, [["Collect 一捆干草", 90202, "object"], ["Collect 燕麦 from Sack of Oats", 90203, "object"]]);
+});
+
+// #5408 (imp): a follow-up handed in at one talk (the Codex's `direct`: Bloodpetal Sprouts, from plants on the
+// ground, never in the log) is a collect step and then its hand-in; its step says what the items are for (the
+// Codex's how), as a carried quest's work does.
+test("a direct follow-up's errand carries its how on the step (#5408)", () => {
+	const [steps] = run(`
+OBJECTS[90202] = { id = 90202, name = "Shard Sprout", spawns = { { map = 1454, x = 40, y = 80 } } }
+ITEMS[90302] = { id = 90302, name = "Shard Sprout", sources = { { type = "object", object = 90202, chance = 100 } } }
+QUESTS[90402] = quest(90402, "Shard Sprouts", 90101, { { type = "item", id = 90302, count = 3, text = "Shard Sprout" } },
+	"Pick three Shard Sprouts by the gate, then bring them to Uthel'nay: he takes them in one talk.")
+QUESTS[90402].direct, QUESTS[90402].pre = true, { 7068 }
+C.FollowUps = function(id) if id == 7068 then return { QUESTS[90402] } end return {} end
+on(7068, true)
+emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
+`);
+	const titles = steps.map((s) => s.title).join(' | ');
+	const sprouts = at(steps, (s) => s.title === 'Shard Sprouts');
+	assert.ok(sprouts >= 0, titles);
+	assert.equal(steps[sprouts].note, "Pick three Shard Sprouts by the gate, then bring them to Uthel'nay: he takes them in one talk.");
+});

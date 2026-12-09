@@ -83,7 +83,8 @@ return {
 
 	-- Step 16: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "경로의 이전 방문 때 이것을 놓쳤습니다. 지금 이것부터 합니다. 금방 끝나며 뒤에 이어지는 퀘스트를 열어 줍니다.\n{npc:2986}은(는) 밧줄 다리를 건너 {area:484} 바로 북동쪽의 고원에서 기다립니다.\n{quest:1149}에서는 그 옆 널빤지 끝에서 걸어 떨어지세요. 안전하게 착지합니다.",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
+	["the end of the planks"] = "",
 
 	-- Step 17: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post
@@ -344,6 +345,7 @@ return {
 	-- ["Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}. He is well above you: rest to full first. {object:177786} stands on the shore beside the statue: open it with both keys."] = "북쪽 끝에서 {area:2406}까지 헤엄쳐 가서 {object:177673}에 {item:15766}을(를) 사용하세요. {npc:12369}(38)이(가) 나타납니다. 처치하여 {quest:6027}을(를) 얻으세요. 레벨이 훨씬 높으니 먼저 생명력을 가득 회복하세요. {object:177786}은(는) 석상 옆 해안에 있습니다. 두 열쇠로 여세요.",
 	-- ["Taiga's {item:14547}, Drulzegar's Other Fish to Fry and {zone:1443}'s other 37-40 quests wait for the second visit, at 38: the next guides fly to {zone:1454} and take the zeppelin to {zone:1434}."] = "타이가의 {item:14547}, 드룰제가의 '더 중요한 일'과 {zone:1443}의 다른 37-40 퀘스트는 38레벨의 두 번째 방문 때 합니다. 다음 가이드는 {zone:1454}(으)로 날아가 {zone:1434}행 비행선을 탑니다.",
 	-- ["West of Freewind Post, below {area:2097}, the harpies of {area:487} (28-30). The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s; her {quest:98069} lie on the ground along the foot of the cliff and in the cave up on top. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her, for {npc:2986}'s claw."] = "바람의 쉼터 서쪽, {area:2097} 아래에 있는 {area:487}의 하피(28-30). 그곳의 날카로운울음 하피, 도적깃털 하피, 바람부름이 하피는 {npc:4877}의 퀘스트 대상입니다. 그녀의 {quest:98069}은(는) 절벽 아래쪽 땅바닥과 꼭대기 동굴 안에 놓여 있습니다. {npc:4490}(31)이(가) 그들 사이를 돌아다닙니다. {npc:2986}의 발톱을 위해 주변 하피를 먼저 정리한 뒤 끌어오세요.",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "경로의 이전 방문 때 이것을 놓쳤습니다. 지금 이것부터 합니다. 금방 끝나며 뒤에 이어지는 퀘스트를 열어 줍니다.\n{npc:2986}은(는) 밧줄 다리를 건너 {area:484} 바로 북동쪽의 고원에서 기다립니다.\n{quest:1149}에서는 그 옆 널빤지 끝에서 걸어 떨어지세요. 안전하게 착지합니다.",
 	-- ["grind on {npc:4635}"] = "{npc:4635} 사냥",
 	-- ["{item:15766}, on the {object:177673}"] = "{item:15766}, {object:177673}에 사용",
 	-- ["{npc:4877}, the trade supplies vendor, stands inside {area:484}'s inn."] = "직업용품 상인 {npc:4877}은(는) {area:484} 여관 안에 서 있습니다.",

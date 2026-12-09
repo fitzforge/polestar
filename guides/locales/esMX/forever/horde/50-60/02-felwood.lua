@@ -42,7 +42,7 @@ return {
 
 	-- Step 8: Scarlet forward camp
 	["Scarlet forward camp"] = "Campamento avanzado Escarlata",
-	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
+	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "Los Escarlata alrededor de las tiendas llegan a nivel 54, y los invocadores lanzan hechizos.",
 
 	-- Step 9: Bulwark
 	-- {area:152} Bulwark
@@ -96,7 +96,7 @@ return {
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
 	["Makrinni Burrowers"] = "Excavadores Makrinni",
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
-	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "",
+	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "Los excavadores Makrinni (50-51) y los alijos enterrados en estas arenas también dan fragmentos.",
 
 	-- Step 20: Ekkal
 	-- {zone:1447} Azshara · {npc:235903} Ekkal
@@ -120,8 +120,7 @@ return {
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "Campamento de {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning
-	-- was: ["Rimtori's camp is at the east end of the base camp. Read the {object:151286} there: on Forever the Sin'dorei Tome beside it then asks for the seals of the camp's three officers."] = "El campamento de Rimtori está en el extremo este del campamento base. Lee {object:151286} allí: en Forever, el Tomo sin'dorei de al lado te pide luego los sellos de los tres oficiales del campamento."
-	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "",
+	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "El campamento de Rimtori está en el extremo este del campamento base. En Forever, el Tomo sin'dorei junto a {object:151286} pide luego los sellos de los tres oficiales del campamento.",
 
 	-- Step 24: Seals of the Sin'dorei
 	-- {npc:247006} Lieutenant Suncrest · {npc:247013} Ranger Lydrea · {npc:246991} Magister Hawkhelm · {npc:250023} Blackmaw Thrall
@@ -135,7 +134,7 @@ return {
 
 	-- Step 25: Magus Rimtori
 	-- {quest:91500} An Explosive Gambit · {quest:91497} Seals of the Sin'dorei
-	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "",
+	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "{quest:91500} da {quest:91497}. Rimtori no sale del Tomo: {quest:91497}, usada junto a uno de los cristales altos del campamento, lo hace explotar y la atrae. Qué cristal está ligado a ella es al azar: cada uno de los otros dos invoca en cambio un infernal hostil. Es de nivel 55.",
 	-- {quest:91497} Seals of the Sin'dorei · {npc:8578} Magus Rimtori
 	["Use the {quest:91497} from your bags beside a crystal: {npc:8578} (55) comes to the explosion and drops her head"] = "Usa los {quest:91497} desde tus bolsas junto a un cristal: {npc:8578} (55) acude a la explosión y suelta su cabeza",
 	-- {quest:91538} Sin'dorei Tome of Summoning · {npc:8587} Jediga · {area:1237} Valormok
@@ -267,8 +266,8 @@ return {
 	["Below ground: from the Warpwood elementals inside {area:1768}"] = "Bajo tierra: de los elementales Alabeo dentro de {area:1768}",
 
 	-- Step 53: Meilosh
-	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth · {area:1769} Timbermaw Hold
-	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then (the {area:1769} reputation guide gets you there)."] = "Solo desde Amistoso con los Fauces de Madera: {npc:11557}, en el túnel cerca de su entrada de {zone:1448}, da entonces {quest:6031} (la guía de reputación de {area:1769} te lleva hasta ahí).",
+	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth
+	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then; otherwise skip it."] = "",
 	-- {npc:11557} Meilosh · {quest:6031} Runecloth
 	["{npc:11557}: keep 30 {quest:6031} for him; below ground"] = "{npc:11557}: guarda 30 {quest:6031} para él; bajo tierra",
 
@@ -279,7 +278,8 @@ return {
 	-- Step 55: Felpaw Village
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
-	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Cuidado: los vigías del cubil son de nivel 53-54 y los vengadores Muertobosque de 54-55; llaman a los aliados cercanos en 25 m al bajar del 50 % de salud y huyen a pedir ayuda por debajo del 15 %.\nSi uno suelta un {quest:8470} (más o menos una muerte de cada treinta), haz clic derecho sobre él; no te quedes a farmearlo. {npc:11558} en {area:1769} lo recibe solo desde Neutral con los Fauces de Madera (la guía de reputación de {area:1769} te lleva hasta ahí): ahora si ya lo eres, o cuando la última guía vuelva a pasar por la cueva.",
+	-- was: ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Cuidado: los vigías del cubil son de nivel 53-54 y los vengadores Muertobosque de 54-55; llaman a los aliados cercanos en 25 m al bajar del 50 % de salud y huyen a pedir ayuda por debajo del 15 %.\nSi uno suelta un {quest:8470} (más o menos una muerte de cada treinta), haz clic derecho sobre él; no te quedes a farmearlo. {npc:11558} en {area:1769} lo recibe solo desde Neutral con los Fauces de Madera (la guía de reputación de {area:1769} te lleva hasta ahí): ahora si ya lo eres, o cuando la última guía vuelva a pasar por la cueva."
+	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw: now if they already are, or on the last guide's pass of the cave."] = "",
 	-- {quest:8470} Deadwood Ritual Totem
 	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}, un botín raro de los fúrbolgs Muertobosque",
 
@@ -299,6 +299,7 @@ return {
 	-- ["Back at {area:1762}, the Deadwood furbolgs (53-54) are close to the tunnel and every kill raises your Timbermaw reputation."] = "De vuelta en {area:1762}, los fúrbolgs Muertobosque (53-54) están cerca del túnel y cada muerte sube tu reputación con los Fauces de Madera.",
 	-- ["Back to the Sin'dorei Tome: hand in the seals, then use it to call {npc:8578}.\nCareful: Rimtori is level 55, and which crystal is linked to him is random: each of the other two summons a hostile infernal instead. Start at full health."] = "De vuelta al tomo sin'dorei: entrega los sellos y luego úsalo para llamar a {npc:8578}.\nCuidado: Rimtori es de nivel 55, y qué cristal está vinculado a él es aleatorio: cada uno de los otros dos invoca en cambio a un infernal hostil. Empieza con la salud llena.",
 	-- ["Below ground"] = "Bajo tierra",
+	-- ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Cuidado: los vigías del cubil son de nivel 53-54 y los vengadores Muertobosque de 54-55; llaman a los aliados cercanos en 25 m al bajar del 50 % de salud y huyen a pedir ayuda por debajo del 15 %.\nSi uno suelta un {quest:8470} (más o menos una muerte de cada treinta), haz clic derecho sobre él; no te quedes a farmearlo. {npc:11558} en {area:1769} lo recibe solo desde Neutral con los Fauces de Madera (la guía de reputación de {area:1769} te lleva hasta ahí): ahora si ya lo eres, o cuando la última guía vuelva a pasar por la cueva.",
 	-- ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nKeep killing them until one drops a {quest:8470}, about one kill in thirty, then right-click it: {npc:11558} in {area:1769} takes it once the Timbermaw are Neutral to you, now if they already are, or when the last guide passes the cave again at 59."] = "Cuidado: Los vigías del cubil son de nivel 53-54 y los Vengadores Muertobosque de 54-55; llaman a los aliados cercanos en 25 m al bajar del 50 % de salud y huyen a pedir ayuda por debajo del 15 %.\nSigue matándolos hasta que uno suelte {quest:8470}, más o menos una vez de cada treinta, y haz clic derecho sobre él: {npc:11558} en {area:1769} lo recibe cuando seas Neutral con los Fauces de Madera, ahora si ya lo eres, o cuando la última guía vuelva a pasar por la cueva a nivel 59.",
 	-- ["Careful: Den Watchers are level 53-54; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nBelow level 54.54, keep fighting the Deadwood here after {npc:15395}'s count: the hand-ins at {area:1769} and the {area:2479} take you to level 55. Or, with a group, run the {area:1584} dungeon or the {area:1417} dungeon instead.\nKeep killing them until one drops a {quest:8470}, about one kill in thirty, then right-click it: {npc:11558} in {area:1769} takes it once the Timbermaw are Neutral to you, now if they already are, or when the last guide passes the cave again at 59."] = "Cuidado: Los vigías de la guarida son de nivel 53-54; llaman a los aliados cercanos en 25 m al bajar del 50 % de salud y huyen a pedir ayuda por debajo del 15 %.\nPor debajo del nivel 54.54, sigue peleando con los Muertobosque aquí después del conteo de {npc:15395}: las entregas en {area:1769} y {area:2479} te llevan al nivel 55. O, en grupo, haz la mazmorra {area:1584} o la mazmorra {area:1417}.\nSigue matándolos hasta que uno suelte {quest:8470}, más o menos una vez de cada treinta, y haz clic derecho sobre él: {npc:11558} en {area:1769} lo recibe cuando seas Neutral con los Fauces de Madera, ahora si ya lo eres, o cuando la última guía vuelva a pasar por la cueva a nivel 59.",
 	-- ["Cross the river east into {area:2627}, the ruined town in the north-west of the {zone:1423}. {npc:12384} sits in a hut at its edge."] = "Cruza el río al este hacia {area:2627}, el pueblo en ruinas del noroeste de {zone:1423}. {npc:12384} está sentado en una choza en su borde.",
@@ -330,6 +331,7 @@ return {
 	-- ["Level 54.7"] = "Nivel 54.7",
 	-- ["Level 54.87"] = "Nivel 54.87",
 	-- ["Level 55"] = "Nivel 55",
+	-- ["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then (the {area:1769} reputation guide gets you there)."] = "Solo desde Amistoso con los Fauces de Madera: {npc:11557}, en el túnel cerca de su entrada de {zone:1448}, da entonces {quest:6031} (la guía de reputación de {area:1769} te lleva hasta ahí).",
 	-- ["Only if a {item:13140} dropped: use it to start the quest, then free {npc:11018} in her cage in {area:1770}, the cave at the north end of {area:1763}, and escort her out."] = "Solo si cayó una {item:13140}: úsala para iniciar la misión, luego libera a {npc:11018} de su jaula en {area:1770}, la cueva del extremo norte de {area:1763}, y escóltala afuera.",
 	-- ["Only if you rescued {npc:11018}: the succubus {npc:9518} waits in the middle of {area:1763}, beside the {npc:11020}."] = "Solo si rescataste a {npc:11018}: la súcubo {npc:9518} espera en medio de {area:1763}, junto a {npc:11020}.",
 	-- ["Only with 5 Deadwood Headdress Feathers"] = "Solo con 5 plumas de penacho de Muertobosque",

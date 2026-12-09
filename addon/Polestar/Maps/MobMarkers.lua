@@ -9,7 +9,8 @@
 -- Contributed by rohkin as Mob Markers (#1129), folded into Polestar: the
 -- quests and their finished objectives are the quest log's (Compat), the
 -- step's quests the Engine's, the mobs, objects and every spawn the Codex's
--- (a quest's objectives; an item's drops and the objects that give it).
+-- (a quest's objectives; an item's drops and the objects that give it), and the items a quest works with
+-- that the guide's step still collects for it (stepUses, tied by the quest database).
 -- Settings: Look > Map pins > Spawn markers (mobMarkers.*: on for a new
 -- install, off for a profile from before them); the markers' size and
 -- opacity follow the Map pins Icons settings (nav.worldIconSize,
@@ -23,8 +24,8 @@
 -- parentless and then set under their parent (ns.CreateFrameUnder).
 --
 -- Cost: off, nothing is built and nothing runs per frame. On: the marks of
--- the quests shown (rebuilt only when the quests or their finished
--- objectives change), drawn on the world map's view as it changes and on
+-- the quests shown (rebuilt only when the quests, their finished
+-- objectives or the step's open collects for them change), drawn on the world map's view as it changes and on
 -- Nav/Pins' minimap view. The Codex is never loaded for them, not even by
 -- opening the world map: they build once something else has loaded it (the
 -- guide's engine, Lookup; CODEX_LOADED) or on /polestar spawns, which says
@@ -198,12 +199,24 @@ local function doneMask(qid)
 	return m
 end
 
+-- The mobs that drop an item and the objects that give it, drops inside a dungeon left out: npcs, objects.
+local function itemSources(it)
+	local npcs, objects = {}, {}
+	for _, s in ipairs(it and it.sources or NONE) do
+		if s.type == "drop" and s.npc and not s.instance then npcs[#npcs + 1] = s.npc
+		elseif s.type == "object" and s.object then objects[#objects + 1] = s.object end
+	end
+	return npcs, objects
+end
+
 -- A quest's objectives that need mobs or objects, one group each: a kill objective is its mob; an item
 -- objective is every mob that drops it and every object that gives it, together; an object objective is
 -- its object. { { oi, label, drop = item name or nil, npcs = { { kind, id }, ... } }, ... }
+-- uses: items the quest works with that are no objective of it, still to collect on the guide's step
+-- (stepUses: Grim Message's Witherbark Skulls, #4386), a group each after the objectives, oi "i<item>".
 -- A source in two objectives stays in the first, so it gets one marker. Objectives the quest log shows
 -- finished are left out; so are drops inside a dungeon.
-local function questGroups(qid)
+local function questGroups(qid, uses)
 	local C = ns.Codex
 	local q = C.Quest(qid)
 	local objs = Compat.GetQuestObjectives(qid) or {} -- empty off the log (preview): nothing is left out
@@ -229,14 +242,16 @@ local function questGroups(qid)
 			local it = C.Item(o.id)
 			local name = it and it.name or o.text or ""
 			if not objectiveDone(objs, oi, name) then
-				local npcs, objects = {}, {}
-				for _, s in ipairs(it and it.sources or {}) do
-					if s.type == "drop" and s.npc and not s.instance then npcs[#npcs + 1] = s.npc
-					elseif s.type == "object" and s.object then objects[#objects + 1] = s.object end
-				end
+				local npcs, objects = itemSources(it)
 				group(oi, name, name, npcs, objects)
 			end
 		end
+	end
+	for _, id in ipairs(uses or NONE) do
+		local it = C.Item(id)
+		local name = it and it.name or C.Name("item", id) or ("item " .. id)
+		local npcs, objects = itemSources(it)
+		group("i" .. id, name, name, npcs, objects)
 	end
 	return groups, q and q.title
 end
@@ -270,9 +285,13 @@ end
 -- The quests Polestar's current guide step works on: its open goals that name a quest, accepts and
 -- hand-ins aside, in a set kept between calls. nil when Polestar runs no guide, so the whole log shows.
 local stepSet = {}
-local function stepQuests()
+local function currentView()
 	local E = ns.Engine
-	local view = E and E.GetStepView and E.GetStepView(E.GetStepIndex())
+	local i = E and E.GetStepView and E.GetStepIndex()
+	return i and E.GetStepView(i, true, true) -- shared: stepQuests and stepUses read one view
+end
+local function stepQuests()
+	local view = currentView()
 	if not view then return nil end
 	wipe(stepSet)
 	for _, g in ipairs(view.goals or NONE) do
@@ -280,6 +299,36 @@ local function stepQuests()
 			and g.status ~= "done" and g.status ~= "skipped" and g.status ~= "na" then stepSet[g.quest] = true end
 	end
 	return stepSet
+end
+
+-- The items the current guide step still collects for a quest of list that works with them without asking
+-- for them (no objective counts them: the step's `collect` names no quest, QuestDB.UsesOnly), into out:
+-- questID -> { itemID, ... } (#4386: Grim Message's only objective is planting the pike, the twenty
+-- Witherbark Skulls it takes are the step's). A collect done (all in the bags) or skipped is left out. The
+-- quest database ties an item to its quest; not loaded, nothing is added. Returns out and a key that changes
+-- whenever what it holds does, so build() notices the step's collect finishing.
+local usesOut = {}
+local function stepUses(list)
+	wipe(usesOut)
+	local Q = ns.QuestDB
+	local view = #list > 0 and Q and Q.IsLoaded and Q.IsLoaded() and Q.UsesOnly and currentView()
+	if not view then return usesOut, "" end
+	local sig = ""
+	for _, g in ipairs(view.goals or NONE) do
+		if g.t == "collect" and g.item and not g.quest
+			and g.status ~= "done" and g.status ~= "skipped" and g.status ~= "na" then
+			for _, qid in ipairs(list) do
+				if Q.UsesOnly(qid, g.item) then
+					local l = usesOut[qid] or {}
+					usesOut[qid] = l
+					l[#l + 1] = g.item
+					sig = sig .. qid .. ":" .. g.item .. ";"
+					break
+				end
+			end
+		end
+	end
+	return usesOut, sig
 end
 
 -- The quest log's open quests (only the current step's, with "stepOnly"), into out: { questID, ... }.
@@ -324,7 +373,7 @@ end
 -- objectives. force: rebuild anyway. Off (or no Codex), every mark goes.
 local built = false
 local logIds, lastIds, lastDone = {}, {}, {}
-local lastQP, lastMP
+local lastQP, lastMP, lastUses
 local function build(force)
 	local C = ns.Codex
 	if not (on() and C and C.IsLoaded and C.IsLoaded() and C.Quest) then
@@ -337,7 +386,9 @@ local function build(force)
 	end
 	local list = opt("preview") and previewQuests(previewMap) or logQuests(logIds)
 	local qp, mp = opt("questPalette"), opt("mobPalette")
-	local same = built and not force and #list == #lastIds and qp == lastQP and mp == lastMP
+	local uses, usesKey = NONE, ""
+	if not opt("preview") then uses, usesKey = stepUses(list) end
+	local same = built and not force and #list == #lastIds and qp == lastQP and mp == lastMP and usesKey == lastUses
 	for i = 1, #list do
 		local done = doneMask(list[i])
 		if same and (list[i] ~= lastIds[i] or done ~= lastDone[i]) then same = false end
@@ -345,7 +396,7 @@ local function build(force)
 	end
 	for i = #list + 1, #lastIds do lastIds[i], lastDone[i] = nil, nil end
 	if same then return false end
-	built, lastQP, lastMP = true, qp, mp
+	built, lastQP, lastMP, lastUses = true, qp, mp, usesKey
 	wipe(marks)
 	wipe(world)
 	wipe(grid)
@@ -354,7 +405,7 @@ local function build(force)
 	lastCache, spawnCache = spawnCache, {}
 	local qi = 0
 	for _, qid in ipairs(list) do
-		local groups, title = questGroups(qid)
+		local groups, title = questGroups(qid, uses[qid])
 		if #groups > 0 then
 			qi = qi + 1
 			local fill = fillFor(qi)
@@ -1006,17 +1057,20 @@ ns.OnLogin(function()
 	apply()
 end)
 ns.RegisterEvent("QUEST_TURNED_IN", function(_, qid) pruneHidden(qid) end)
-ns.RegisterEvent("QUEST_LOG_UPDATE", queue)
+ns.On("QUEST_LOG_REFRESH", queue)
 -- The Codex loaded (by the guide's engine, Lookup or /polestar spawns): the marks build.
 ns.On("CODEX_LOADED", function() if on() then rebuild(true) end end)
+-- The quest database loaded: it ties the step's collects to the quests that use them (stepUses).
+ns.On("QUESTDB_LOADED", function() if on() then queue() end end)
 -- Polestar hidden or shown again: the minimap's markers and Pins' view watch go or come back (the world map's go
 -- with its view), so nothing of theirs runs while hidden.
 ns.On("POLESTAR_HIDDEN", function(hidden) minimapOn(not hidden and on() and opt("showMinimap") and true or false) end)
 ns.RegisterEvent("ADDON_LOADED", function(_, name)
 	if name == "Blizzard_WorldMap" and on() then apply() end
 end)
--- Polestar's guide moving on changes which quests stepOnly shows.
-local function stepMoved() if opt("stepOnly") then queue() end end
+-- Polestar's guide moving on changes which quests stepOnly shows, and which items the step still collects for
+-- them (stepUses), whatever stepOnly says.
+local function stepMoved() queue() end
 for _, msg in ipairs({ "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED" }) do ns.On(msg, stepMoved) end
 
 -- /polestar spawns: what the markers see, for when nothing shows; "preview": 20 of this zone's quests.

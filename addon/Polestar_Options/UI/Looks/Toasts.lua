@@ -35,12 +35,12 @@ local function stackOn() return ns.Get("toasts.stack") and true or false end
 
 local function classChime()
 	local CC = UI.ClassCard
-	if ns.Get("ui.classCardSound") and CC and CC.GameSoundOn() and PlaySound then
-		pcall(PlaySound, (SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE) or 878, "SFX")
+	if ns.Get("ui.classCardSound") and CC and CC.GameSoundOn() then
+		pcall(ns.PlaySound, (SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE) or 878, "SFX")
 	end
 end
 
--- Play: each toast's own sound, when it is on.
+-- Play: each toast's own sound, when it is on (and Polestar sounds are).
 local SOUNDS = {
 	rare = function()
 		local R = ns.Rares
@@ -48,7 +48,7 @@ local SOUNDS = {
 	end,
 	transport = function()
 		local A = ns.Nav and ns.Nav.alerts
-		if ns.Get("nav.alertSound") and A and A.SOUND and PlaySoundFile then PlaySoundFile(A.SOUND.boat, "Master") end
+		if ns.Get("nav.alertSound") and A and A.SOUND then ns.PlaySoundFile(A.SOUND.boat, "Master") end
 	end,
 	headsup = classChime,
 	classcard = classChime,
@@ -428,7 +428,7 @@ register({ tab = RARE, section = L["Rare alert"], preview = function(view) retur
 		Ref("toggle", "rares.treasureAlerts", { label = L["Treasures"], disabled = raresOff, needs = rares }),
 		Ref("dropdown", "rares.soundKit", { label = L["Sound"], needs = rares,
 			disabled = function() return raresOff() or not ns.Get("rares.sound") end,
-			extras = { Ref("toggle", "rares.sound", { label = L["Play a sound"], disabled = raresOff }) } }),
+			extras = { Ref("toggle", "rares.sound", { label = L["Play a sound"] }) } }),
 		Ref("toggle", "rares.combatAlerts", { label = L["Alert in combat"], disabled = raresOff, needs = rares }),
 	} })
 -- Where it goes: the movers (the line every alert may share is on Essentials).
@@ -481,9 +481,7 @@ register({ tab = TRANSPORT, section = L["Transport alert"], preview = function(v
 		{ kind = "slider", key = "toasts.transport.linger", label = L["Stays after"], min = 0, max = 30, step = 1, format = secs, new = NEW, disabled = bannerOff, child = true,
 			help = L["How long the banner stays once the boat, zeppelin or tram is in. Click it to dismiss it sooner."],
 			search = "duration, how long, seconds, time on screen, linger, stays, banner" },
-		H({ kind = "toggle", key = "nav.alertSound", label = L["Sound"],
-			search = "sound, audio, bell, horn, play the transport's sound, mute, mute sounds, silence",
-			help = L["The ship's bell, the zeppelin's horn or the tram, on the Master channel so you hear it with the game in the background."] }),
+		Ref("toggle", "nav.alertSound", { label = L["Sound"] }),
 		H({ kind = "toggle", key = "nav.alertFlash", label = L["Flash taskbar"],
 			search = "flash, taskbar, background, alt tab, flash the taskbar icon",
 			help = L["The game's icon flashes while the game is in the background."] }),
@@ -513,10 +511,7 @@ for _, c in ipairs({
 	{ kind = "toggle", key = "toasts.classcard.note", label = L["Note"], new = NEW,
 		help = L["The line under the trip: only you see the card, and the guide carries the quest."],
 		search = "note, only you see this, text, line, hint, class quest card" },
-	{ kind = "toggle", key = "ui.classCardSound", label = L["Chime"],
-		disabled = function() return not (UI.ClassCard and UI.ClassCard.GameSoundOn()) end,
-		search = "sound, chime, audio, class quest, heads up, mute, mute sounds, silence",
-		help = L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] },
+	Ref("toggle", "ui.classCardSound", { label = L["Card chime"] }),
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
 
@@ -636,7 +631,7 @@ if O and O.PresetCards and O.Ref then
 	} })
 	register({ tab = ESSENTIALS, section = L["Sound"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
 		R("dropdown", "rares.soundKit"), R("toggle", "nav.alertSound", { label = L["Transport sound"] }),
-		R("toggle", "ui.classCardSound", { label = L["Class quest chime"] }),
+		R("toggle", "ui.classCardSound", { label = L["Card chime"] }),
 	} })
 else
 	allAlerts()

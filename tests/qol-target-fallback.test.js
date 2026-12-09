@@ -39,13 +39,24 @@ const CLIENT = String.raw`
 		end
 		return not conditional or matches, message
 	end
+	-- The client's target marker words (SLASH_TARGET_MARKER1-4; "/tm" when a
+	-- test defines none). A localized client may lack "/tm": a line with a word
+	-- it does not know runs nothing (the client prints its /help hint).
+	local markWords, unknown = {}, {}
+	for i = 1, 4 do
+		local w = _G["SLASH_TARGET_MARKER" .. i]
+		if w then markWords[w] = true end
+	end
+	if not next(markWords) then markWords["/tm"] = true end
 	local function execute(text)
 		for line in text:gmatch("[^\n]+") do
 			local command, message = line:match("^(%S+)%s*(.*)$")
-			assert(command == "/cleartarget" or command == "/targetexact" or command == "/stopmacro"
+			if command == "/tm" and not markWords[command] then unknown[#unknown + 1] = line; command = nil
+			elseif markWords[command] then command = "/tm" end
+			assert(command == nil or command == "/cleartarget" or command == "/targetexact" or command == "/stopmacro"
 				or command == "/tm" or command == "/ping", "unmodelled macro command: " .. line)
 			local active, value = options(message)
-			if active then
+			if command and active then
 				if command == "/cleartarget" then q.target = false
 				elseif command == "/targetexact" then q.target = visible[value] or q.target
 				elseif command == "/stopmacro" then break
@@ -71,7 +82,7 @@ const CLIENT = String.raw`
 	end
 	local function world(...)
 		visible, pings, q.target = {}, {}, false
-		for _, u in ipairs({ ... }) do visible[u.name] = u end
+		for _, u in ipairs({ ... }) do visible[u.name] = visible[u.name] or u end
 	end
 	-- A right click targets and pings for the group; a left click only targets (and marks).
 	local function click(button, mouse)
@@ -106,8 +117,8 @@ const CLIENT = String.raw`
 	set("targetSimple", true)
 `;
 
-function run(script) {
-	return runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: 'SLASH_PING1 = "/ping"',
+function run(script, before = '') {
+	return runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: 'SLASH_PING1 = "/ping"\n' + before,
 		login: true, script: CLIENT + script }).emitted;
 }
 
@@ -195,6 +206,118 @@ for (const button of ['PolestarTargetButton', 'PolestarStepButton']) {
 		assert.deepEqual(rows.map(outcome), [['Skeletal Fiend', 8, 1], ['Madame Eva', 2, 1], ['Madame Eva', 2, 1]]);
 	});
 }
+
+test('a retry that selects the same friendly namesake leaves it unmarked and unpinged', () => {
+	const rows = run(`
+		q.step({
+			{ t = "kill", target = "Hatefury Hellcaller" }, { t = "kill", target = "Hatefury Rogue" },
+			{ t = "kill", target = "Hatefury Felsworn" }, { t = "kill", target = "Hatefury Betrayer" },
+		})
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			local pet = unit("Hatefury Hellcaller")
+			-- This client model always returns the first match, even on a retry.
+			world(pet, unit(pet.name, true))
+			local result = click(button)
+			emit({ result, pet.mark })
+		end
+	`);
+	for (const [result, petMark] of rows) {
+		assert.deepEqual(outcome(result), [false, 0, 0]);
+		assert.match(result.macro, /\/targetexact \[noharm\] Hatefury Hellcaller/);
+		assert.equal(petMark, 0);
+	}
+});
+
+// Whether a second /targetexact moves on from a friendly namesake is the
+// client's: where it does not (this model always returns the first match), a
+// press is still no worse than the plain lookups were. The friendly one is
+// cleared, never kept, and the names after it are tried as before: another
+// kill goal's mob, and a dropper of a collect goal.
+test('a retry stuck on a friendly namesake clears it and still tries the names after it', () => {
+	const rows = run(`
+		local pet = unit("Hatefury Hellcaller")
+		q.step({ { t = "kill", target = "Hatefury Hellcaller" }, { t = "kill", target = "Hatefury Rogue" } })
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			world(pet, unit(pet.name, true), unit("Hatefury Rogue", true)); emit(click(button))
+			world(pet); emit(click(button))
+		end
+		q.step({ { t = "kill", target = "Hatefury Hellcaller" }, { t = "collect", item = 950, itemName = "Candle", npc = 300, npcName = "Kobold Laborer" } })
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			world(pet, unit("Kobold Laborer", true)); emit(click(button))
+		end
+		emit(pet.mark)
+	`);
+	const petMark = rows.pop();
+	assert.deepEqual(rows.map((r) => r.name), ['Hatefury Rogue', false, 'Hatefury Rogue', false, 'Kobold Laborer', 'Kobold Laborer']);
+	assert.equal(petMark, 0, 'the friendly namesake is never marked');
+});
+
+test('a kill of an NPC friendly to the character by its goal\'s mark targets it alone', () => {
+	const rows = run(`
+		local side = "Horde"
+		UnitFactionGroup = function() return side, side end
+		for _, goal in ipairs({ { 10556, "Lazy Peon", "Horde", "H" }, { 12427, "Mountaineer Dolf", "Alliance", "A" } }) do
+			side = goal[3]
+			q.step({ { t = "kill", target = goal[2], npc = goal[1], npcFaction = goal[4] } })
+			for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+				world(unit(goal[2])); emit(click(button))
+			end
+		end
+	`);
+	assert.deepEqual(rows.map(outcome), [
+		['Lazy Peon', 0, 1], ['Lazy Peon', 0, 1], ['Mountaineer Dolf', 0, 1], ['Mountaineer Dolf', 0, 1],
+	]);
+	for (const row of rows) assert.doesNotMatch(row.macro, /\[noharm\]/);
+});
+
+// A reorder keeps each name's side (npcFaction) with its own name: the arrow's
+// goal first (arrowFirst), and the While you're here mobs moved before a far
+// step NPC on the target button and the step key (moveBehind).
+test('a friendly kill keeps its side when the arrow\'s goal moves to the front', () => {
+	const rows = run(`
+		UnitFactionGroup = function() return "Horde", "Horde" end
+		q.engine.waypoint = { stepIndex = 5, goalIndex = 2 }
+		q.step({ { t = "kill", target = "Mottled Boar" }, { t = "kill", target = "Lazy Peon", npc = 10556, npcFaction = "H" } }, 5)
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			world(unit("Lazy Peon")); emit(click(button, "LeftButton"))
+		end
+	`);
+	for (const row of rows) {
+		assert.equal(row.name, 'Lazy Peon');
+		assert.match(row.macro, /^\/cleartarget \[nocombat\]\[dead\]\n\/targetexact Lazy Peon\n\/cleartarget \[dead\]\n/);
+	}
+});
+
+test('a friendly While you\'re here kill keeps its side when it moves before a far step NPC', () => {
+	const rows = run(`
+		UnitFactionGroup = function() return "Horde", "Horde" end
+		Polestar.Set("behavior.whileHereRadius", 300)
+		q.player.wx, q.player.wy = 0, 0
+		shown = { { t = "kill", subject = "Lazy Peon", npc = 10556, npcFaction = "H", step = 31, index = 1, status = "active" } }
+		q.step({ { t = "talk", npcName = "Scout Bolain", map = 9000, x = 92, y = 92 } })
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			world(unit("Lazy Peon")); emit(click(button, "LeftButton"))
+		end
+	`);
+	for (const row of rows) {
+		assert.equal(row.name, 'Lazy Peon');
+		assert.match(row.macro, /^\/cleartarget \[nocombat\]\[dead\]\n\/targetexact Lazy Peon\n\/cleartarget \[dead\]\n\/targetexact \[noexists\] Scout Bolain/);
+	}
+});
+
+test('in combat a kill search replaces a party member with the quest mob and clears the target on a miss', () => {
+	const rows = run(`
+		q.step({ { t = "kill", target = "Hatefury Hellcaller" } })
+		q.combat(true)
+		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+			world(); q.target = unit("Party member", false, 5); emit(click(button))
+			world(unit("Hatefury Hellcaller", true)); q.target = unit("Party member", false, 5); emit(click(button))
+			world(unit("Hatefury Hellcaller")); q.target = unit("Current opponent", true); emit(click(button))
+		end
+	`);
+	const perButton = [[false, 0, 0], ['Hatefury Hellcaller', 8, 1], [false, 0, 0]];
+	assert.deepEqual(rows.map(outcome), [...perButton, ...perButton]);
+});
 
 test('fallbacks honor solo, party, and raid marking rights and preserve existing icons; the right click always pings', () => {
 	const rows = run(`
@@ -324,7 +447,55 @@ test('mixed macro truncation keeps complete actions within 255 bytes and rejects
 	}
 });
 
-test('uniform target macros retain their existing command sequence', () => {
+test('a long first kill uses the plain macro on the target button, step key and target row', () => {
+	const name = 'Карманник из Братства Справедливости';
+	const [button, step, row, list] = run(`
+		set("pingTarget", false)
+		set("targetSimple", false)
+		local name = "${name}"
+		q.step({ { t = "kill", target = name } })
+		for _, b in ipairs({ PolestarTargetButton, PolestarStepButton, B.rows[1] }) do
+			emit(b:GetAttribute("macrotext") or false)
+		end
+		emit((B.MarkedMacro({ name, "Boar" }, 1, function() return "mob", "kill" end)))
+	`);
+	const plain = `/cleartarget [nocombat][dead]\n/targetexact ${name}\n/cleartarget [dead]`;
+	const mark = '\n/tm [@target,harm,nodead] !8';
+	assert.equal(Buffer.byteLength(plain + mark), 161);
+	assert.deepEqual([button, step, row], Array(3).fill(plain + mark));
+	assert.equal(list, plain + '\n/targetexact [noexists] Boar\n/cleartarget [dead]' + mark);
+});
+
+test('a far NPC keeps its star when the kill retry would displace its name', () => {
+	const rows = run(`
+		Polestar.Set("behavior.whileHereRadius", 300)
+		q.player.wx, q.player.wy = 0, 0
+		for _, pair in ipairs({ { "Roosting Duskbat", "Scout Bolain", true }, { "Venture Co. Lumberjack", "Hemet Nesingwary", false } }) do
+			set("pingTarget", pair[3])
+			shown = { { t = "kill", subject = pair[1], step = 31, index = 1, status = "active" } }
+			q.step({ { t = "talk", npcName = pair[2], map = 9000, x = 92, y = 92 } })
+			for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+				-- The left click pings only with "Ping what they target".
+				world(unit(pair[2])); emit(click(button, "LeftButton"))
+			end
+		end
+	`);
+	for (const [i, [mob, npc, pings]] of [
+		['Roosting Duskbat', 'Scout Bolain', 1], ['Venture Co. Lumberjack', 'Hemet Nesingwary', 0],
+	].entries()) {
+		const base = [
+			'/cleartarget [nocombat][dead]', `/targetexact ${mob}`, '/cleartarget [dead]',
+			`/targetexact [noexists] ${npc}`, '/cleartarget [dead]',
+			...(pings ? ['/ping [@target]'] : []), '/tm [@target,harm,nodead] !8', '/tm [@target,noharm,nodead] !1',
+		].join('\n');
+		for (const row of [rows[2 * i], rows[2 * i + 1]]) {
+			assert.equal(row.macro, base);
+			assert.deepEqual(outcome(row), [npc, 1, pings]);
+		}
+	}
+});
+
+test('consecutive kill names fall through on a dead or non-attackable target', () => {
 	const rows = run(`
 		q.step({ { t = "kill", target = "Wolf" }, { t = "kill", target = "Boar" } })
 		for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
@@ -333,9 +504,66 @@ test('uniform target macros retain their existing command sequence', () => {
 	`);
 	for (const row of rows) {
 		assert.deepEqual(outcome(row), ['Boar', 8, 1]);
-		assert.equal(row.macro, '/cleartarget [nocombat][dead]\n/targetexact Wolf\n/cleartarget [dead]\n'
-			+ '/targetexact [noexists] Boar\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8');
+		assert.equal(row.macro, '/cleartarget [nocombat][dead]\n/targetexact Wolf\n/targetexact [noharm] Wolf\n'
+			+ '/targetexact [dead][noharm] Boar\n/cleartarget [dead][noharm]\n/ping [@target]\n/tm [@target,harm,nodead] !8');
 	}
+});
+
+// The client's own target marker words (GlobalStrings, classic era). Brazilian
+// Portuguese is the one locale without "/tm", and its short "/ma" is also
+// SLASH_MAINASSISTON3 there; German keeps "/tm" first (#4181).
+const PTBR = 'SLASH_TARGET_MARKER1 = "/ma"; SLASH_TARGET_MARKER2 = "/ma"; '
+	+ 'SLASH_TARGET_MARKER3 = "/marcadordealvo"; SLASH_TARGET_MARKER4 = "/marcadordealvo"; SLASH_MAINASSISTON3 = "/ma"';
+const DEDE = 'SLASH_TARGET_MARKER1 = "/tm"; SLASH_TARGET_MARKER2 = "/zm"; '
+	+ 'SLASH_TARGET_MARKER3 = "/targetmarker"; SLASH_TARGET_MARKER4 = "/zielmarkierung"';
+const MARKED = `
+	setup()
+	for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+		world(unit("Skeletal Fiend", true)); emit(click(button, "LeftButton"))
+		world(unit("Madame Eva")); emit(click(button, "LeftButton"))
+		world(unit("Skeletal Fiend", true)); emit(click(button, "RightButton"))
+	end
+	emit({ unknown = #unknown, rare = B.RareCardMacro("Rocklance") or false })
+`;
+
+test('a Brazilian Portuguese client, whose target marker has no /tm, gets the skull and the star (#4181)', () => {
+	const rows = run(MARKED, PTBR);
+	const last = rows.pop();
+	assert.deepEqual(rows.map(outcome), [
+		['Skeletal Fiend', 8, 0], ['Madame Eva', 1, 0], ['Skeletal Fiend', 8, 1],
+		['Skeletal Fiend', 8, 0], ['Madame Eva', 1, 0], ['Skeletal Fiend', 8, 1],
+	]);
+	assert.equal(last.unknown, 0, 'no macro line the client does not know');
+	for (const macro of [...rows.map((r) => r.macro), last.rare]) {
+		assert.match(macro, /\n\/marcadordealvo \[@target,[^\n]*[!~]\d(\n|$)/, macro);
+		assert.doesNotMatch(macro, /\n\/(tm|ma) /, macro);
+	}
+});
+
+test('on a Brazilian Portuguese client a long mixed macro still fits 255 bytes with its mark lines last (#4181)', () => {
+	const rows = run(String.raw`
+		local long = string.rep("狼", 24)
+		setup("Madame Eva", { "Skeletal Fiend", long })
+		world(unit("Madame Eva")); emit(click(PolestarTargetButton))
+		world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton))
+		-- Pressed again on the Skeletal Fiend: the next name, the long one.
+		world(unit("Skeletal Fiend", true), unit(long, true)); emit(click(PolestarTargetButton))
+	`, PTBR);
+	assert.deepEqual(rows.map(outcome), [['Madame Eva', 1, 1], ['Skeletal Fiend', 8, 1], ['狼'.repeat(24), 8, 1]]);
+	for (const row of rows) {
+		assert.ok(Buffer.byteLength(row.macro) <= 255, row.macro);
+		assert.match(row.macro, /\n\/ping \[@target\](\n\/marcadordealvo \[@target,[^\n]+\] [!~]\d)+$/, row.macro);
+	}
+	// The NPC-first press holds both kinds: the mob's line, then the NPC's.
+	assert.match(rows[0].macro, /\n\/marcadordealvo \[@target,harm,nodead\] !8\n\/marcadordealvo \[@target,noharm,nodead\] !1$/);
+});
+
+test('a client with /tm among its target marker words keeps /tm (#4181)', () => {
+	const rows = run(MARKED, DEDE);
+	const last = rows.pop();
+	assert.deepEqual(rows.map(outcome).slice(0, 3), [['Skeletal Fiend', 8, 0], ['Madame Eva', 1, 0], ['Skeletal Fiend', 8, 1]]);
+	assert.equal(last.unknown, 0);
+	assert.ok(last.rare.endsWith('\n/ping [@target]\n/tm [@target,harm,nodead] !8'), last.rare);
 });
 
 test('in combat, a dead target is cleared before acquiring the next living mob while a living target with no match is kept (#3006)', () => {
@@ -442,4 +670,79 @@ test('walking into the radius of the step\'s NPC puts it before the Along the wa
 		emit(click(PolestarTargetButton))
 	`);
 	assert.deepEqual(rows.map(outcome), [['Sunscale Lashtail', 8, 1], ['Gazlowe', 1, 1]]);
+});
+
+test('NPC-first, collect-first and kill-free lists keep their exact macro text', () => {
+	const rows = run(`
+		local function macros(names, verbs)
+			local function kind(i) return verbs[i] == "talk" and "npc" or "mob", verbs[i] end
+			for _, ping in ipairs({ false, true }) do
+				emit((B.MarkedMacro(names, 1, kind, ping and B.PingLine())))
+			end
+		end
+		macros({ "Madame Eva", "Skeletal Fiend", "Skeletal Horror", "Rotting Dead" }, { "talk", "kill", "kill", "kill" })
+		macros({ "Kobold Worker", "Kobold Laborer", "Kobold Vermin" }, { "collect", "collect", "kill" })
+		macros({ "Kobold Worker", "Kobold Laborer" }, { "collect", "collect" })
+	`);
+	const open = '/cleartarget [nocombat][dead]\n/targetexact ';
+	const clear = '\n/cleartarget [dead]';
+	const fallback = '\n/targetexact [noexists] ';
+	const ping = '\n/ping [@target]';
+	const mob = '\n/tm [@target,harm,nodead] !8';
+	const mixed = mob + '\n/tm [@target,noharm,nodead] !1';
+	const eva = open + 'Madame Eva' + clear + fallback + 'Skeletal Fiend' + clear;
+	const sources = open + 'Kobold Worker' + clear + fallback + 'Kobold Laborer' + clear;
+	const three = sources + fallback + 'Kobold Vermin' + clear;
+	assert.deepEqual(rows, [
+		eva + fallback + 'Skeletal Horror' + clear + mixed, eva + ping + mixed,
+		three + mob, three + ping + mob, sources + mob, sources + ping + mob,
+	]);
+});
+
+test('a kill after a collect keeps the ordinary fallback and harm-only mark', () => {
+	const [macro, result] = run(`
+		local verbs = { "kill", "collect", "kill" }
+		local macro = B.MarkedMacro({ "Wolf", "Boar", "Bear" }, 1, function(i) return "mob", verbs[i] end)
+		world(unit("Bear"))
+		execute(macro)
+		emit(macro); emit({ q.target.name, q.target.mark })
+	`);
+	assert.equal(macro, '/cleartarget [nocombat][dead]\n/targetexact Wolf\n/targetexact [noharm] Wolf\n/cleartarget [dead][noharm]\n'
+		+ '/targetexact [noexists] Boar\n/cleartarget [dead]\n/targetexact [noexists] Bear\n/cleartarget [dead]\n/tm [@target,harm,nodead] !8');
+	assert.deepEqual(result, ['Bear', 0]);
+});
+
+// #5222 (imp): at Muigin, with "Accept Muigin and Larion" still open, the target button named the Bloodpetal mobs
+// of the same quest's collect. Until the quest is taken they drop nothing for it: the giver is named instead. A mob
+// goal of another quest in the step still names its mobs.
+test('the target button names the giver of a quest still to take, not that quest\'s mobs (#5222)', () => {
+	const [toTake, other] = run(`
+		local muigin = { t = "accept", npcName = "Muigin", quest = 4141, map = 9000, x = 92, y = 92 }
+		local petals = function(q) return { t = "collect", itemName = "Bloodpetal", quest = q,
+			fromNpcs = { { npc = 6510, npcName = "Bloodpetal Flayer" } } } end
+		q.step({ muigin, petals(4141) })
+		emit(B.TargetNames(nil, nil, true, true))
+		q.step({ muigin, petals(4140) })
+		emit(B.TargetNames(nil, nil, true, true))
+	`);
+	assert.deepEqual(toTake, ['Muigin']);
+	assert.deepEqual(other, ['Bloodpetal Flayer']);
+});
+
+// Past the 255-byte limit, what a target macro gives up first (#4433 and #4842 together): the group word's
+// /target line (a convenience) goes before any name, then names from the end; the preferred name and its kill
+// retry for a friendly namesake (#4433) stay. With room, the group word stays.
+test('past the macro limit the group word goes first, then names from the end; the kill retry stays', () => {
+	const [long, short] = run(`
+		local names = { "Ravenclaw Guardian Spirit", "Ravenclaw Apparition Elder", "Ravenclaw Drudger Thrall" }
+		emit(B.TargetMacro(names, 1, B.MarkLine("mob"), nil, nil, "kill", "Ravenclaw"))
+		emit(B.TargetMacro({ names[1] }, 1, B.MarkLine("mob"), nil, nil, "kill", "Ravenclaw"))
+	`);
+	assert.ok(long.length <= 255, long);
+	assert.ok(!long.includes('/target [noexists] Ravenclaw'), 'the group word went first: ' + long);
+	assert.ok(long.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), 'the retry stays: ' + long);
+	assert.ok(long.includes('/targetexact [dead][noharm] Ravenclaw Apparition Elder'), 'the second name stays: ' + long);
+	assert.ok(!long.includes('Ravenclaw Drudger Thrall'), 'the last name went next: ' + long);
+	assert.ok(short.includes('\n/target [noexists] Ravenclaw\n/cleartarget [dead]'), 'with room, the group word stays: ' + short);
+	assert.ok(short.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), short);
 });

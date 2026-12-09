@@ -27,19 +27,18 @@ return {
 	-- Step 4: The brown waterskin
 	["The brown waterskin"] = "El odre marrón",
 	-- {npc:258203} Hervdana Saegrund · {object:147516} Dark Iron (no name in this language: may be words)
-	-- was: ["Fill the {item:265732} at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Llena {item:265732} al pie de las cascadas debajo de la cueva de {npc:258203}, donde el agua dulce se junta con la salobre. Enanos {object:147516} rondan cerca de las cascadas."
-	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "",
+	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "El agua está al pie de las cascadas debajo de la cueva de {npc:258203}, donde el agua dulce se junta con la salobre. Enanos Hierro Negro rondan cerca de las cascadas.",
 
 	-- Step 6: The red waterskin
 	["The red waterskin"] = "El odre rojo",
 	-- {area:71} Stonewatch Falls · {area:68} Lake Everstill · {npc:258203} Hervdana Saegrund
 	-- plural, as words: Murloc Nightcrawlers = {npc:544} Murloc Nightcrawler
-	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "",
+	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "{area:71} sale de {area:68}, en el extremo este de Crestagrana, y los reptanoches múrloc se juntan al pie. Si el odre desaparece sin contar, {npc:258203} da uno nuevo cuando se vuelve a tomar la misión.",
 
 	-- Step 8: The blue waterskin
 	["The blue waterskin"] = "El odre azul",
 	-- {area:150} Menethil Harbor · {area:442} Auberdine · {zone:1439} Darkshore · {zone:1440} Ashenvale
-	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "",
+	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "El barco de {area:150} va a {area:442}, en {zone:1439}, al norte de {zone:1440}.",
 
 	-- Step 9: Hervdana Saegrund
 	-- {item:7810} Vial of Purest Water · {npc:258043} Norric Lochthane

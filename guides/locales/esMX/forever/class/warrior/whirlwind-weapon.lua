@@ -36,8 +36,8 @@ return {
 
 	-- Step 7: The Affray
 	-- {npc:6248} Twiggy Flathead · {npc:6238} Big Will · {spell:1160} Demoralizing Shout
-	["There are 10 minutes, and the grate in the middle of the crowd starts it: {npc:6248} announces the challengers (level 26-27), who come one at a time, 15-20 seconds apart, and only while you stand near the grate. Off the grate between kills there is time to eat or bandage. Six of them, then {npc:6238} (level 33, not elite) walks out; he stays neutral until attacked. {spell:1160} sends the challengers running and more of them pile in at once. If nothing starts, stepping off and on the grate again, or taking the quest again, restarts it."] = "",
-	["the grate"] = "",
+	["There are 10 minutes, and the grate in the middle of the crowd starts it: {npc:6248} announces the challengers (level 26-27), who come one at a time, 15-20 seconds apart, and only while you stand near the grate. Off the grate between kills there is time to eat or bandage. Six of them, then {npc:6238} (level 33, not elite) walks out; he stays neutral until attacked. {spell:1160} sends the challengers running and more of them pile in at once. If nothing starts, stepping off and on the grate again, or taking the quest again, restarts it."] = "Hay 10 minutos, y la rejilla en medio de la multitud lo inicia: {npc:6248} anuncia a los retadores (nivel 26-27), que llegan de a uno, con 15-20 segundos entre cada uno, y solo mientras estés cerca de la rejilla. Fuera de la rejilla, entre muerte y muerte, hay tiempo para comer o vendarte. Son seis, y luego sale {npc:6238} (nivel 33, no élite); se queda neutral hasta que lo atacan. {spell:1160} hace huir a los retadores y se juntan varios a la vez. Si no empieza nada, bajarte y volver a subir a la rejilla, o volver a tomar la misión, lo reinicia.",
+	["the grate"] = "la rejilla",
 
 	-- Step 8: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher · {area:272} Tarren Mill · {zone:1416} Alterac Mountains · {area:271} Southshore · {quest:1712} Cyclonian · {item:6929} Bath'rah's Parchment · {item:3357} Liferoot · {item:6851} Essence of the Exile
@@ -67,7 +67,7 @@ return {
 	["{item:4480}, from Thundering Exiles"] = "{item:4480}, de los exiliados atronadores",
 	-- {item:4481} Cresting Charm
 	-- plural, as words: Cresting Exiles = {npc:2761} Cresting Exile
-	["{item:4481}, from Cresting Exiles"] = "{item:4481}, de los exiliados de cresta",
+	["{item:4481}, from Cresting Exiles"] = "{item:4481}, de los éxilus coronadores",
 
 	-- Step 12: Essence of the Exile
 	-- {object:89931} Bath'rah's Cauldron · {quest:1712} Cyclonian · {quest:1714} Essence of the Exile
