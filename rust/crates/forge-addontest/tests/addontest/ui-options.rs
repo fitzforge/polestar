@@ -242,6 +242,22 @@ fn integrations_lists_spoken_with_its_wait_off_only_while_spoken_quests_is_there
 	assert_eq!(with, json!({ "headers": ["Spoken"], "toggle": true, "on": true }));
 }
 
+// The voiceover wait names the voiceover addon installed (Automation.VoiceAddon), picked when the settings window
+// loads, so the addons are there before it does.
+#[test]
+fn integrations_names_wayfarer_for_the_wait_while_its_voiceover_is_the_one_installed() {
+	let script = r#"
+		UI.ShowOptions("integrations")
+		local c = O.Controls("integrations")
+		local key = "behavior.spokenDelay"
+		local label = c[key] ~= nil and c[key]:IsShown() and c[key].Label:GetText() or false
+		emit({ headers = cardTitles(), label = label, on = Polestar.Get(key) })"#;
+	let wayfarer = run_opts(script, "", "", "stub.addonsLoaded.WayfarerRU = true");
+	assert_eq!(wayfarer, json!({ "headers": ["Wayfarer"], "label": "Wait for Wayfarer", "on": true }));
+	let both = run_opts(script, "", "", "stub.addonsLoaded.Spoken_Quests = true\nstub.addonsLoaded.WayfarerRU = true");
+	assert_eq!(both, json!({ "headers": ["Spoken"], "label": "Wait for Spoken", "on": true }), "one switch for both, named for Spoken as before");
+}
+
 #[test]
 fn integrations_lists_questie_only_when_it_is_installed_or_loaded_else_says_none_is() {
 	let none = run(SHOW);
@@ -273,6 +289,17 @@ fn integrations_lists_questie_only_when_it_is_installed_or_loaded_else_says_none
 		+ SHOW));
 	assert_eq!(installed["headers"], json!(["Questie"]));
 	assert_eq!(installed["toggle"], true);
+
+	// Turned off in the AddOns list for this character: the client still reads it as loadable, its enable
+	// state is none, and the page has no Questie card.
+	let off = run(&(r#"
+		table.insert(stub.addons, { name = "Questie", enabled = false })
+		function C_AddOns.DoesAddOnExist(name) return name == "Questie" end
+		"#
+	.to_string()
+		+ SHOW));
+	assert_eq!(off["empty"], true);
+	assert_eq!(off["toggle"], false);
 }
 
 // Players and macros still type the old page names (/polestar options navigation); each lands on the page and
@@ -712,7 +739,7 @@ fn the_sidebar_page_list_never_reaches_the_version_line_it_scrolls_the_selected_
 			for _, b in ipairs(F.navButtons) do
 				if b:IsShown() then
 					if b:GetParent() ~= sf.Child then clipped = false end
-					if b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
+					if rawget(b, "Bar") and b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
 				end
 			end
 			return { floor = floor, foot = math.min(statusTop, chipTop), overflow = content > view, clipped = clipped,
@@ -1400,6 +1427,135 @@ fn search_forgives_joined_words_typos_prefixes_and_synonyms_and_puts_the_best_ma
 	assert!(includes(&out["repiar"], "qol.autoRepair"), "a swap of two letters is one typo");
 }
 
+// "ping" finds the ping controls of Questing > Buttons > Targeting first: Ping what they target and the two key
+// bindings "Target and ping" and "Step button and ping" (0.4.4 had none in Settings, and its search listed the
+// settings that say "shopping" or "sleeping" for "ping"). A word some control has whole or as a word's start lists no control that holds
+// it only inside a word; its forms, a question and a binding's words find them too.
+#[test]
+fn search_for_ping_finds_ping_what_they_target_and_the_two_ping_bindings_first_and_never_a_word_with_ping_inside() {
+	let out = run_mods(
+		"",
+		r#"
+		local function textOf(c)
+			local parts = {}
+			for _, v in ipairs({ type(c.label) == "function" and c.label() or c.label, c.help, c.search, c.section, c.tab }) do
+				if type(v) == "string" then parts[#parts + 1] = v end
+			end
+			return table.concat(parts, " "):lower()
+		end
+		-- By score across groups; the controls whose words hold "ping" only inside a word.
+		local function ranked(q)
+			local list = {}
+			for gi, g in ipairs((O.Search(q))) do for ci, c in ipairs(g.controls) do list[#list + 1] = { c.key or c.label, c.psScore, gi * 1000 + ci, c } end end
+			table.sort(list, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[3] < b[3] end)
+			local ids, inside = {}, {}
+			for i, e in ipairs(list) do
+				ids[i] = e[1]
+				local t = textOf(e[4])
+				if t:find("%wping") and not t:find("%f[%w]ping") then inside[#inside + 1] = e[1] end
+			end
+			return { ids = ids, inside = inside }
+		end
+		local out = {}
+		for _, q in ipairs({ "ping", "ping quest", "pinging", "how do i ping my target", "keybind ping" }) do out[q] = ranked(q) end
+		emit(out)"#,
+	);
+	let ping = ["qol.pingTarget", "Target and ping", "Step button and ping"];
+	let ids = |q: &str| -> Vec<String> { out[q]["ids"].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect() };
+	let mut top: Vec<String> = ids("ping").into_iter().take(3).collect();
+	top.sort();
+	let mut want: Vec<String> = ping.iter().map(|s| s.to_string()).collect();
+	want.sort();
+	assert_eq!(top, want, "\"ping\": the toggle and the two bindings lead: {:?}", ids("ping"));
+	let inside = &out["ping"]["inside"];
+	assert!(inside == &json!([]) || inside == &json!({}), "\"ping\" lists no control with ping only inside a word (shopping, sleeping): {inside}");
+	for q in ["ping quest", "pinging", "how do i ping my target"] {
+		let found = ids(q);
+		for id in ping {
+			assert!(found.iter().any(|x| x == id), "{q}: {id} not found in {found:?}");
+		}
+	}
+	let mut keys: Vec<String> = ids("keybind ping").into_iter().take(2).collect();
+	keys.sort();
+	assert_eq!(keys, ["Step button and ping", "Target and ping"], "\"keybind ping\": the two bindings lead: {:?}", ids("keybind ping"));
+}
+
+// The quest automation switches are "Auto-accept guide quests" and "Auto turn-in guide quests", as in Quick settings (#4858):
+// "accept", "turn in" and "auto" still find them, and so do their old names, "Accept guide quests" and "Turn in
+// guide quests".
+#[test]
+fn search_finds_auto_accept_quests_and_auto_turn_in_quests_by_their_words_and_their_old_names() {
+	let out = run_mods(
+		"",
+		r#"
+		local out = {}
+		for _, q in ipairs({ "accept", "turn in", "auto", "auto-accept", "auto turn-in", "accept guide quests", "turn in guide quests" }) do
+			out[q] = { top = top(q).key, keys = keys(q) }
+		end
+		emit(out)"#,
+	);
+	assert_eq!(out["accept"]["top"], "behavior.autoAccept", "{}", out["accept"]);
+	// "turn" is a filler word and "turn in" also names the arrow's turn and the turn-in markers, so it is found, not first.
+	assert!(includes(&out["turn in"]["keys"], "behavior.autoTurnin"), "{}", out["turn in"]);
+	assert!(includes(&out["auto"]["keys"], "behavior.autoAccept") && includes(&out["auto"]["keys"], "behavior.autoTurnin"), "{}", out["auto"]);
+	for (q, key) in [("auto-accept", "behavior.autoAccept"), ("auto turn-in", "behavior.autoTurnin"), ("accept guide quests", "behavior.autoAccept"), ("turn in guide quests", "behavior.autoTurnin")] {
+		assert_eq!(out[q]["top"], key, "{q}: {}", out[q]);
+	}
+}
+
+// #4274 and #4786: the searches players type find the shopping list's button ("mats", "materials", "shopping") and
+// how long a pause lasts ("pause timer", "how long pause", "auto resume").
+#[test]
+fn search_finds_the_shopping_list_and_how_long_a_pause_lasts_4274_4786() {
+	let out = run_mods(
+		"",
+		r#"
+		local out = {}
+		for _, q in ipairs({ "mats", "materials", "shopping", "shopping list", "pause timer", "how long pause", "auto resume" }) do
+			local ids = {}
+			for _, g in ipairs((O.Search(q))) do for _, c in ipairs(g.controls) do ids[#ids + 1] = c.key or c.label end end
+			out[q] = ids
+		end
+		emit(out)"#,
+	);
+	for (q, want) in [
+		("mats", "Shopping list"),
+		("materials", "Shopping list"),
+		("shopping", "Shopping list"),
+		("shopping list", "Shopping list"),
+		("pause timer", "pause.lasts"),
+		("how long pause", "pause.lasts"),
+		("auto resume", "pause.lasts"),
+	] {
+		let found: Vec<&str> = out[q].as_array().unwrap().iter().filter_map(|x| x.as_str()).collect();
+		assert!(found.contains(&want), "{q}: {want} not in {found:?}");
+	}
+}
+
+// Questing > Buttons > Targeting shows the right click's ping as two key binding rows, after Ping what they target, as
+// the Pause binding shows beside its switch (the key itself: settings-effects.rs, questing_bindings).
+#[test]
+fn the_targeting_section_shows_ping_what_they_target_and_its_two_binding_rows() {
+	let out = run_mods(
+		"",
+		r#"
+		UI.ShowOptions("questing")
+		O.Select("questing", "Buttons")
+		local c = O.Controls("questing", "Buttons")
+		local out = { toggle = c["qol.pingTarget"] ~= nil and c["qol.pingTarget"]:IsShown() or false }
+		for _, label in ipairs({ "Target and ping", "Step button and ping" }) do
+			local row = c[label]
+			out[label] = { shown = row ~= nil and row:IsShown() or false, action = row and row.psBinding or false }
+		end
+		emit(out)"#,
+	);
+	assert_eq!(
+		out,
+		json!({ "toggle": true, "Target and ping": { "shown": true, "action": "CLICK PolestarTargetButton:RightButton" },
+			"Step button and ping": { "shown": true, "action": "CLICK PolestarStepButton:RightButton" } })
+	);
+}
+
 // On a German client the German label and help match as before, accents optional, and so do the English search
 // terms and the English label: players often type English.
 #[test]
@@ -1423,8 +1579,9 @@ const QUESTIONS: &[(&str, &str)] = &[
 	("how do I hide the arrow", "nav.arrow"),
 	("where is the arrow size", "nav.arrowScale"),
 	("why does it close quest windows", "behavior.closeSkipped"),
-	// Polestar has no one switch for every sound: each of its sound switches is an answer.
-	("can I turn off sounds", "nav.arrivalSound|behavior.whileHereSound|nav.alertSound|rares.sound|ui.classCardSound"),
+	// One switch for every sound Polestar plays (Setup > Sounds).
+	("can I turn off sounds", "ui.sounds"),
+	("how do I mute polestar", "ui.sounds"),
 	("how do I stop auto accepting quests?", "behavior.autoAccept"),
 	("how do I make the arrow bigger?", "nav.arrowScale"),
 	("how do I change the colour of the arrow", "nav.arrowColor"),
@@ -2389,7 +2546,7 @@ fn new_settings_put_a_ring_on_their_row_and_one_on_their_page_until_opened_gone_
 		end
 		local function mark()
 			local b = navRow("Fake pins")
-			if not b.Changed:IsShown() then return false end
+			if not (rawget(b, "Changed") and b.Changed:IsShown()) then return false end
 			return tostring(b.Changed:GetTexture()):match("ring$") and "ring" or "dot"
 		end
 		local before = mark()
@@ -2430,7 +2587,7 @@ fn a_page_s_changed_dot_shows_a_setting_off_its_default_under_a_section_that_is_
 		r#"
 		local function dot()
 			for _, b in ipairs(PolestarOptions.navButtons) do
-				if b:IsShown() and b.Label:GetText() == "Fake pins" then return b.Changed:IsShown() end
+				if b:IsShown() and b.Label:GetText() == "Fake pins" then return rawget(b, "Changed") ~= nil and b.Changed:IsShown() end
 			end
 			return "no row"
 		end
@@ -3069,7 +3226,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 		emit({ page = { c.page.name, c.page.key }, help = c.help, labels = labels, values = values, before = before, asked = asked, again = again,
 			dialog = dialog, shown = shown, reset = { PolestarLanguage == nil, Polestar.Language.Get() }, reloads = reloads })"#);
 	assert_eq!(out["page"], json!(["General", "language"]));
-	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"]));
+	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "trTR", "zhCN", "zhTW"]));
 	assert_eq!(
 		out["labels"],
 		json!([
@@ -3082,6 +3239,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 			"Korean",
 			"Portuguese (Brazil)",
 			"Russian",
+			"Turkish",
 			"Simplified Chinese",
 			"Traditional Chinese"
 		])

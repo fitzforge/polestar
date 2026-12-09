@@ -958,6 +958,137 @@
 				"y": 36.35,
 				"radius": 30
 			}
+		},
+		{
+			"id": "mulgore--stonetalon-mountains-north-pass",
+			"source": "The pass north out of Mulgore into the Stonetalon Mountains (towards Grimtotem Post and Malaka'jin): the walking maps' chokepoint there (Polestar_Nav Chokepoints.lua, a pass at world -380.1,-111.8, 30 yd); the ends are its two sides (world -403.1,-88.8 in Mulgore; -357.2,-134.9 in the Stonetalon Mountains, past the south edge of its Era map)",
+			"a": {
+				"map": 1412,
+				"x": 41.59,
+				"y": 3.8,
+				"radius": 30
+			},
+			"b": {
+				"map": 1442,
+				"x": 69.23,
+				"y": 100.54,
+				"offMap": true,
+				"radius": 30
+			}
+		},
+		{
+			"id": "swamp-of-sorrows--blasted-lands-misty-reed-strand",
+			"source": "The west end of the Misty Reed Strand, where the walking maps' zone field turns from the Swamp of Sorrows to the Blasted Lands along the shore (sampled every 20 yd: the border runs north-south about 25-40 yd east of the Marsh Flesheaters' spot, Swamp of Sorrows 62.00,83.30); the ends are its two sides on the strand (world -10894.6,-3700.1 in the Swamp; -10894.5,-3639.9 on the Blasted Lands side, #4515)",
+			"a": {
+				"map": 1435,
+				"x": 64.4,
+				"y": 83.3,
+				"radius": 30
+			},
+			"b": {
+				"map": 1419,
+				"x": 71.59,
+				"y": 14.68,
+				"radius": 30
+			}
+		},
+		{
+			"id": "winterspring--mount-hyjal",
+			"source": "Mount Hyjal's way in on foot, from Winterspring at the zone's east edge: in players' recordings (7 Dec 2026) 103 people walked into Mount Hyjal here and 10 walked out, and nobody walked in or out anywhere else but once. The Mount Hyjal end is the first recorded spot past the border (world 4604,-3879, on Forever's map frame: Mount Hyjal has no Era frame); the Winterspring end is 75 yd east, where the walking maps' zone turns to Winterspring (world 4572,-3952)",
+			"a": {
+				"map": 1452,
+				"x": 51.2,
+				"y": 83.69,
+				"radius": 30
+			},
+			"b": {
+				"map": 2482,
+				"x": 85.12,
+				"y": 73.45,
+				"radius": 30
+			}
+		},
+		{
+			"id": "desolace--shendralas-north",
+			"source": "Shen'dralas's north way in from Desolace, east of Gelkis Village: in players' recordings (7 Dec 2026) 183 people walked in here and 220 out; the ends are the last recorded spots on each side (world -1958,1352 in Desolace; -1980,1349 in Shen'dralas, on Forever's map frame: Shen'dralas has no Era frame). Besides these two ways and one out to Mulgore's west edge, nobody walked over Shen'dralas's borders",
+			"a": {
+				"map": 1443,
+				"x": 64.09,
+				"y": 80.39,
+				"radius": 30
+			},
+			"b": {
+				"map": 2652,
+				"x": 32.98,
+				"y": 5.85,
+				"radius": 30
+			}
+		},
+		{
+			"id": "desolace--shendralas-west",
+			"source": "Shen'dralas's west way in from Desolace, south-east of Gelkis Village: in players' recordings (7 Dec 2026) 231 people walked in here and 168 out; the ends are the last recorded spots on each side (world -2193,1608 in Desolace; -2206,1594 in Shen'dralas, on Forever's map frame)",
+			"a": {
+				"map": 1443,
+				"x": 58.39,
+				"y": 88.23,
+				"radius": 30
+			},
+			"b": {
+				"map": 2652,
+				"x": 21.02,
+				"y": 22.39,
+				"radius": 30
+			}
+		},
+		{
+			"id": "shendralas--mulgore-drop",
+			"source": "Shen'dralas's way out to Mulgore's west edge, one way: in players' recordings (7 Dec 2026) 31 people walked out here, most riding on to Thunder Bluff within three minutes; the 13 who show up walking in had come from inside Shen'dralas a moment before (the map id flickers at the edge), and nobody climbs back. The walking maps agree: a drop of about 30 yd over 6 yd at world y 364-366 that no walk climbs. The Shen'dralas end is the top (world -2212,410, on Forever's map frame), the Mulgore end below the drop (world -2213,350)",
+			"a": {
+				"map": 2652,
+				"x": 78.78,
+				"y": 22.83,
+				"radius": 30
+			},
+			"b": {
+				"map": 1412,
+				"x": 33.05,
+				"y": 56.64,
+				"radius": 30
+			},
+			"oneWay": true
+		},
+		{
+			"id": "mulgore--desolace-west",
+			"source": "Mulgore's west edge into Desolace, south of Stonetalon: in players' recordings (7 Dec 2026) 85 people walked from Mulgore into Desolace here and 32 the other way; the walking maps join the two sides (65 yd between the ends). The ends are where the walking maps' zone field turns (world -665,540 in Mulgore; -681,600 in Desolace)",
+			"a": {
+				"map": 1412,
+				"x": 29.35,
+				"y": 11.45,
+				"radius": 30
+			},
+			"b": {
+				"map": 1443,
+				"x": 80.82,
+				"y": 37.8,
+				"radius": 30
+			}
+		},
+		{
+			"id": "mulgore--desolace-north",
+			"source": "Mulgore's north-west corner into Desolace: in players' recordings (7 Dec 2026) 14 people walked from Mulgore into Desolace here and 13 the other way; the walking maps join the two sides (45 yd between the ends). The ends are where the walking maps' zone field turns (world -157,520 in Mulgore, past the north edge of its Era map; -160,560 in Desolace)",
+			"a": {
+				"map": 1412,
+				"x": 29.74,
+				"y": -3.38,
+				"offMap": true,
+				"radius": 30
+			},
+			"b": {
+				"map": 1443,
+				"x": 81.71,
+				"y": 20.42,
+				"radius": 30
+			}
 		}
 	],
 	"open": [

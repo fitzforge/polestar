@@ -47,6 +47,8 @@ fn a_kill_on_a_credit_target_is_read_by_its_quest_log_line_never_by_the_placehol
 	assert!(r.errors.is_empty(), "{}", r.text);
 	let g = last_goal(&r);
 	assert_eq!(json!([g["t"], g["target"], g["logLine"], g.get("npc"), g["x"], g["y"]]), json!(["kill", "Graveyard Assaulted", true, null, 40, 40]), "{g}");
+	// The credit's side (AH) goes with its NPC: nothing targets it (#4433).
+	assert_eq!(g.get("npcFaction"), None, "{g}");
 	// A placeholder that carries a name: that name.
 	let g = last_goal(&compiled(&["  kill 95061 quest 95401.1"]));
 	assert_eq!(json!([g["target"], g["logLine"], g.get("npc")]), json!(["Twilight Thrall", true, null]), "{g}");

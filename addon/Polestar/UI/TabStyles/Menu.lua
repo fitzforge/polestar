@@ -70,9 +70,11 @@ W.MenuRows = {
 		row:EnableMouse(not item.heading)
 		return textX, extras(row, item, textX)
 	end,
-	-- After the row's own colours: a heading in textMuted, the marked one lit.
+	-- After the row's own colours: a heading in gold under menuWhiteText
+	-- (Forever) or textMuted elsewhere; the marked row lit.
 	paint = function(row, item, lit)
-		if item.heading then return W.Color(row.Text, "textMuted") end
+		local kit = Theme.Kit and Theme.Kit()
+		if item.heading then return W.Color(row.Text, (kit and kit.menuWhiteText) and "title" or "textMuted") end
 		local off = item.disabled and 0.45 or 1
 		if item.marked then
 			W.Color(row.Text, item.color or "text", off)

@@ -36,8 +36,8 @@
 --      line under it on what a click and the key do; it follows the
 --      switches under it at once: the target button (qol.targetButton), the
 --      single button (qol.targetSimple, its child) and who it targets
---      (qol.targetPlate, the single button's), its mark
---      (qol.markTarget), and a line naming the step key's
+--      (qol.targetPlate, the single button's), its mark and its ping
+--      (qol.markTarget, qol.pingTarget), and a line naming the step key's
 --      binding, which targets the same without it, and Move frames;
 --   4. groups: while the guides have group quests, the guide window's card
 --      at one (the first of the character's guides) as the choice in use
@@ -988,11 +988,11 @@ local function optionCard(g)
 	c.Name:SetWordWrap(true)
 	c.Desc = para(c, "note", "textMuted", 100, 3)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		local spec = self.psGroup.spec
 		if button == "RightButton" then spec.set(nil) else spec.set(self.psValue) end
 		for _, o in ipairs(self.psGroup.cards) do paintOption(o) end
-	end)
+	end))
 	W.Painter(c, function(self)
 		self.Fill:SetVertexColor(Theme.Wash("selected"))
 		if self.psValue ~= nil then paintOption(self) end
@@ -1151,9 +1151,9 @@ local function schemeCard(p)
 	c.Name:SetWordWrap(false)
 	-- Click applies it live; right-click puts the default back.
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		if button == "RightButton" then ns.Set("ui.scheme", nil) else ns.Set("ui.scheme", self.psValue) end
-	end)
+	end))
 	return c
 end
 
@@ -1264,7 +1264,7 @@ local function lookCard(p, style)
 			t:SetSize(12, 12)
 			c.Marks[i] = t
 		end
-		c.Look:SetScript("OnUpdate", lookTick)
+		c.Look:SetScript("OnUpdate", ns.Hook("update Welcome c.Look", lookTick))
 	end
 	c.Start = W.Tex(c.Look, "OVERLAY", "circle", nil, 0)
 	c.Start:SetSize(7, 7)
@@ -1277,9 +1277,9 @@ local function lookCard(p, style)
 	c.Name:SetJustifyH("LEFT")
 	c.Name:SetWordWrap(false)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		if button == "RightButton" then ns.Set("nav.lineStyle", nil) else ns.Set("nav.lineStyle", self.psStyle) end
-	end)
+	end))
 	return c
 end
 
@@ -1680,6 +1680,8 @@ do
 			W.SetDisabledWhen(F.TargetPlate, function() return not ns.Get("qol.targetSimple") end)
 			F.MarkTarget = toggleRow(p, L["Mark what the target button finds"], "qol.markTarget",
 				L["A skull on the enemy, a star on the friendly NPC. In a group it never takes another player's icon."])
+			F.PingTarget = toggleRow(p, L["Ping it for my group"], "qol.pingTarget",
+				L["Your group sees what the target button and the step key found, even behind rocks and buildings."])
 			p.StepKey = para(p, "note", "textMuted", CW, 3)
 			p.StepKey:SetText((L["No button? The key \"%s\" (Key Bindings, Polestar) targets the same names. Move frames, in Settings, moves the button."]):format(L["Use the step button"]))
 			p.Keep = keepLine(p)
@@ -1692,7 +1694,7 @@ do
 			p.Stage.psLaid, p.Stage.psExtra = true, grow
 			local stageH = layStage(p.Stage, grow)
 			paintStage(p.Stage)
-			local y = layRows({ F.TargetButton, F.TargetSimple, F.TargetPlate, F.MarkTarget }, stageH + 8) + 10
+			local y = layRows({ F.TargetButton, F.TargetSimple, F.TargetPlate, F.MarkTarget, F.PingTarget }, stageH + 8) + 10
 			place(p.StepKey, 0, y)
 			y = y + p.StepKey:GetStringHeight() + 14
 			place(p.Keep, 0, y)
@@ -1954,9 +1956,9 @@ local function styleRow(p, st)
 	c.Desc:SetText(st[3])
 	if st[4] then c.psChip = W.Chip(c) end
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		if button == "RightButton" then ns.Set("nav.routeStyle", nil) else ns.Set("nav.routeStyle", self.psStyle) end
-	end)
+	end))
 	W.Painter(c, paintStyle)
 	return c
 end
@@ -2536,10 +2538,10 @@ do
 		r.Sel:SetHeight(2)
 		W.Color(r.Sel, "accent")
 		r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click Welcome r", function(self, button)
 			if button == "RightButton" then ns.Set("ui.skin", nil) else ns.Set("ui.skin", self.psLook) end
 			previewLook(p, lookInUse())
-		end)
+		end))
 		-- The pointer previews a look before it is picked.
 		r:HookScript("OnEnter", function(self) lookEntered(p, self.psLook) end)
 		r:HookScript("OnLeave", function() lookLeft(p) end)
@@ -3403,8 +3405,16 @@ function WEL.Page()
 	return current, F.psAt, F.psCount, title
 end
 
+-- Due and still unseen: open. Seen meanwhile (shown on request, or marked
+-- by another window): nothing is due any more, and the windows that waited
+-- for it go on (WELCOME_CLOSED), as Busy no longer holds them.
 function try()
-	if pending == "asked" or (pending and not seen()) then open(pending, true) end
+	if pending == "asked" or (pending and not seen()) then
+		open(pending, true)
+	elseif pending then
+		pending = nil
+		ns.Fire("WELCOME_CLOSED")
+	end
 end
 
 -- Hidden to make way for another window or a fight, not closed: it comes

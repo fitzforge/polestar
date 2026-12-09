@@ -7,14 +7,17 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { buildQolData, toLua } = require('../tools/commands/qol');
-const media = require('../tools/media/qol');
+const { command, tool } = require('./helpers/commands');
+const [qolMod, skipQol] = command('qol');
+const { buildQolData, toLua } = qolMod || {};
+const [mediaMod, skipQolMedia] = tool('media/qol.js');
+const media = mediaMod || {};
 const { runAddon } = require('./helpers/lua');
 const { tmpdir } = require('./helpers/tmp');
 
 const FRAMES = { era: { 1429: { c: 0, left: 1000, right: -1000, top: 1000, bottom: -1000 } } };
 
-test('qol build: Spirit Healers by exact name, nearby points merged, world yards from the Era frame', () => {
+test('qol build: Spirit Healers by exact name, nearby points merged, world yards from the Era frame', { skip: skipQol }, () => {
 	const npcs = {
 		6491: { id: 6491, name: 'Spirit Healer', roles: ['spirithealer'], spawns: { 1429: { f: 'e', pts: [[50, 50], [50.5, 50], [10, 90]] }, 9999: { f: 'e', pts: [[1, 1]] } } },
 		13116: { id: 13116, name: 'Alliance Spirit Guide', roles: ['spirithealer'], spawns: { 1429: { f: 'e', pts: [[20, 20]] } } },
@@ -44,7 +47,7 @@ test('qol build: Spirit Healers by exact name, nearby points merged, world yards
 	assert.match(lua, /reagentVendors = \{\n\t\t1275, 3335,\n\t\},/);
 });
 
-test('qol build: generated Lua loads into the addon namespace', () => {
+test('qol build: generated Lua loads into the addon namespace', { skip: skipQol }, () => {
 	const d = buildQolData({
 		npcs: { 1: { id: 1, name: 'Spirit Healer', spawns: { 1429: { f: 'e', pts: [[50, 50]] } } }, 2: { id: 2, name: 'F', roles: ['flightmaster'] }, 3: { id: 3, name: 'R', roles: ['vendor'], subName: 'Reagents' } },
 		frames: FRAMES,
@@ -66,7 +69,7 @@ test('qol build: generated Lua loads into the addon namespace', () => {
 	}
 });
 
-test('qol media: power-of-two TGA glyphs under Media/UI with the qol- prefix', () => {
+test('qol media: power-of-two TGA glyphs under Media/UI with the qol- prefix', { skip: skipQolMedia }, () => {
 	const root = tmpdir('qol-media-');
 	const written = media.generate(root);
 	assert.equal(media.name, 'qol');
@@ -82,7 +85,7 @@ test('qol media: power-of-two TGA glyphs under Media/UI with the qol- prefix', (
 	}
 });
 
-test('qol media: every glyph the addon references is generated and committed', () => {
+test('qol media: every glyph the addon references is generated and committed', { skip: skipQolMedia }, () => {
 	// The QoL module's files, and its rows in the settings window's addon.
 	const src = ['Polestar/QoL/Buttons.lua', 'Polestar/QoL/Rewards.lua', 'Polestar/QoL/Flight.lua', 'Polestar/QoL/Death.lua',
 		'Polestar_Options/QoL/Options.lua', 'Polestar_Options/QoL/ButtonsOptions.lua']

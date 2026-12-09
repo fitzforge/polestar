@@ -74,6 +74,8 @@ return {
 	["Leave {area:35} through the tunnel and follow the road north to {object:3202}, the orc camp on the west side of the vale. Stay on the road: the jungle beside it is above your level."] = "터널을 통해 {area:35}을(를) 나와 길을 따라 북쪽으로 골짜기 서쪽의 오크 주둔지 {object:3202}(으)로 가세요. 길에서 벗어나지 마세요. 길 옆 정글은 레벨이 더 높습니다.",
 	-- {npc:2497} Nimboya
 	["{npc:2497}: for Arathi, later on the route"] = "{npc:2497}: 경로 후반의 아라시 고원용",
+	-- {npc:5814} Innkeeper Thulbek
+	["{npc:5814}, by the flight master"] = "",
 
 	-- Step 11: Nesingwary's camp
 	["Nesingwary's camp"] = "네싱워리의 야영지",

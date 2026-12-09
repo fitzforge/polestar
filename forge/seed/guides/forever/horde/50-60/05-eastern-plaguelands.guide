@@ -180,8 +180,10 @@ step Deadwood Cauldron
   accept 5085
 
 step Kernda
+  when onquest 8471
+  when rep "Timbermaw Hold" Neutral
   tip Only if a Winterfall Ritual Totem dropped for you: Kernda waits at the Felwood entrance of Timbermaw Hold, and speaks to you only at Neutral with the Timbermaw.
-  turnin 8471 optional
+  turnin 8471
 
 step Rabine Saturna
   zone Moonglade

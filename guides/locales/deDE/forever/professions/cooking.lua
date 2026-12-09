@@ -6,223 +6,503 @@
 -- A token marked "no name in this language" would show in English: write that name in German words instead.
 -- The comments are rewritten by sync.
 return {
-	-- Step 1: Learn Cooking
+	-- Step 1: Choose how you get your ingredients
+	["Choose how you get your ingredients"] = "Wähle, wie du deine Zutaten bekommst",
+	["Meat from the beasts on your route"] = "Fleisch von den Bestien auf deiner Route",
+	["Cook what you kill while leveling"] = "Koche, was du beim Leveln tötest",
+	["Fish you catch or buy"] = "Fisch, den du fängst oder kaufst",
+	["Fish / Auction House"] = "Fisch / Auktionshaus",
+	["You can switch later, on this step."] = "Du kannst später wechseln, an diesem Schritt.",
+
+	-- Step 2: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "Lerne {skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
-	-- Step 2: Get 55 Raw Brilliant Smallfish
-	-- {item:6291} Raw Brilliant Smallfish
-	["Get 55 {item:6291}"] = "",
-	-- {item:6290} Brilliant Smallfish
-	["For 55 {item:6290}."] = "",
+	-- Step 3: Buy 55 Mild Spices
+	-- {item:2678} Mild Spices
+	["Buy 55 {item:2678}"] = "Kaufe 55 {item:2678}",
+	-- plural, as words: Herb Baked Eggs = {item:6888} Herb Baked Egg
+	["For 55 Herb Baked Eggs."] = "Für 55 Kräutergebackene Eier.",
 
-	-- Step 3: Buy Recipe: Brilliant Smallfish · Tharynn Bouden, Catherine Leland, Nyoma, Gretta Ganter or Khara Deepwater
-	-- {item:6325} Recipe: Brilliant Smallfish · {npc:66} Tharynn Bouden · {npc:5494} Catherine Leland · {npc:4265} Nyoma · {npc:8508} Gretta Ganter · {npc:1684} Khara Deepwater
-	["Buy {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} or {npc:1684}"] = "",
+	-- Step 4: Get 55 Chunks of Boar Meat
+	["Get 55 Chunks of Boar Meat"] = "Besorge 55 Brocken Eberfleisch",
+	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
+	["For 55 Roasted Boar Meats."] = "Für 55 Geröstetes Eberfleisch.",
 
-	-- Step 4: Buy Recipe: Brilliant Smallfish · Sewa Mistrunner, Lizbeth Cromwell, Harn Longcast or Martine Tramblay
-	-- {item:6325} Recipe: Brilliant Smallfish · {npc:3029} Sewa Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:3550} Martine Tramblay
-	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "",
-
-	-- Step 5: Use Recipe: Brilliant Smallfish
-	-- {item:6325} Recipe: Brilliant Smallfish
-	["Use {item:6325}"] = "",
-	-- {item:6290} Brilliant Smallfish
-	["It teaches {item:6290}."] = "",
-
-	-- Step 6: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	-- Step 5: Go to a cooking fire
+	["Go to a cooking fire"] = "Gehe zu einem Kochfeuer",
 	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	["A {item:279981} placed from your bags counts too."] = "Ein {item:279981} aus dem Rucksack zählt auch.",
 
-	-- Step 7: Cook 55 Brilliant Smallfish until 50
+	-- Step 6: Cook 55 Roasted Boar Meats until 50
+	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
+	["Cook 55 Roasted Boar Meats until 50"] = "Koche 55 Geröstetes Eberfleisch bis 50",
+	["Boars near your starting town drop the meat."] = "Wildschweine nahe deiner Startstadt lassen das Fleisch fallen.",
+
+	-- Step 7: Get 55 Stringy Wolf Meat
+	-- {item:2672} Stringy Wolf Meat
+	["Get 55 {item:2672}"] = "Besorge 55 {item:2672}",
+	-- plural, as words: Charred Wolf Meats = {spell:2538} Charred Wolf Meat
+	["For 55 Charred Wolf Meats."] = "Für 55 Verkohltes Wolfsfleisch.",
+
+	-- Step 9: Cook 55 Charred Wolf Meats until 50
+	-- plural, as words: Charred Wolf Meats = {spell:2538} Charred Wolf Meat
+	["Cook 55 Charred Wolf Meats until 50"] = "Koche 55 Verkohltes Wolfsfleisch bis 50",
+	["Tirisfal's darkhounds drop the meat."] = "Die Schattenhunde von Tirisfal lassen das Fleisch fallen.",
+
+	-- Step 11: Get 55 Small Eggs
+	-- plural, as words: Small Eggs = {item:6889} Small Egg
+	["Get 55 Small Eggs"] = "Besorge 55 Kleine Eier",
+
+	-- Step 13: Cook 55 Herb Baked Eggs until 50
+	-- plural, as words: Herb Baked Eggs = {item:6888} Herb Baked Egg
+	["Cook 55 Herb Baked Eggs until 50"] = "Koche 55 Kräutergebackene Eier bis 50",
+	-- {zone:1438} Teldrassil
+	["{zone:1438}'s owls drop the eggs."] = "Die Eulen von {zone:1438} lassen die Eier fallen.",
+
+	-- Step 14: Get 55 Raw Brilliant Smallfish
+	-- {item:6291} Raw Brilliant Smallfish
+	["Get 55 {item:6291}"] = "Besorge 55 {item:6291}",
 	-- {item:6290} Brilliant Smallfish
-	["Cook 55 {item:6290} until 50"] = "",
+	["For 55 {item:6290}."] = "Für 55 {item:6290}.",
 
-	-- Step 8: Get 55 Raw Longjaw Mud Snapper
-	-- {item:6289} Raw Longjaw Mud Snapper
-	["Get 55 {item:6289}"] = "",
-	-- {item:4592} Longjaw Mud Snapper
-	["For 55 {item:4592}."] = "",
+	-- Step 15: Buy Recipe: Brilliant Smallfish · Tharynn Bouden, Catherine Leland, Nyoma, Gretta Ganter or Khara Deepwater
+	-- {item:6325} Recipe: Brilliant Smallfish · {npc:66} Tharynn Bouden · {npc:5494} Catherine Leland · {npc:4265} Nyoma · {npc:8508} Gretta Ganter · {npc:1684} Khara Deepwater
+	["Buy {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} or {npc:1684}"] = "Kaufe {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} oder {npc:1684}",
 
-	-- Step 9: Train Journeyman Cooking
+	-- Step 16: Buy Recipe: Brilliant Smallfish · Sewa Mistrunner, Lizbeth Cromwell, Harn Longcast or Martine Tramblay
+	-- {item:6325} Recipe: Brilliant Smallfish · {npc:3029} Sewa Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:3550} Martine Tramblay
+	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "Kaufe {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} oder {npc:3550}",
+
+	-- Step 17: Use Recipe: Brilliant Smallfish
+	-- {item:6325} Recipe: Brilliant Smallfish
+	["Use {item:6325}"] = "Benutze {item:6325}",
+	-- {item:6290} Brilliant Smallfish
+	["It teaches {item:6290}."] = "Lehrt {item:6290}.",
+
+	-- Step 19: Cook 55 Brilliant Smallfish until 50
+	-- {item:6290} Brilliant Smallfish
+	["Cook 55 {item:6290} until 50"] = "Koche 55 {item:6290} bis 50",
+
+	-- Step 20: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "Ausbildung zum Gesellen: {skill:185}",
 
-	-- Step 10: Buy Recipe: Longjaw Mud Snapper · Tharynn Bouden, Tansy Puddlefizz, Khara Deepwater, Nyoma or Nyalah Brightfire
-	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:66} Tharynn Bouden · {npc:5162} Tansy Puddlefizz · {npc:1684} Khara Deepwater · {npc:4265} Nyoma · {npc:257006} Nyalah Brightfire
-	["Buy {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}"] = "",
+	-- Step 21: Buy 37 Mild Spices
+	-- {item:2678} Mild Spices
+	["Buy 37 {item:2678}"] = "Kaufe 37 {item:2678}",
+	-- plural, as words: Crab Cakes = {spell:2544} Crab Cake
+	["For 37 Crab Cakes."] = "Für 37 Krebsküchlein.",
 
-	-- Step 11: Buy Recipe: Longjaw Mud Snapper · Naal Mistrunner, Lizbeth Cromwell, Harn Longcast, Killian Sanatha or Nyalah Brightfire
-	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:3027} Naal Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:5748} Killian Sanatha · {npc:257006} Nyalah Brightfire
-	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "",
-
-	-- Step 12: Use Recipe: Longjaw Mud Snapper
-	-- {item:6328} Recipe: Longjaw Mud Snapper
-	["Use {item:6328}"] = "",
-	-- {item:4592} Longjaw Mud Snapper
-	["It teaches {item:4592}."] = "",
-
-	-- Step 14: Cook 55 Longjaw Mud Snapper until 100
-	-- {item:4592} Longjaw Mud Snapper
-	["Cook 55 {item:4592} until 100"] = "",
-
-	-- Step 15: Get 53 Raw Bristle Whisker Catfish
-	-- {item:6308} Raw Bristle Whisker Catfish
-	["Get 53 {item:6308}"] = "",
-	-- {item:4593} Bristle Whisker Catfish
-	["For 53 {item:4593}."] = "",
-
-	-- Step 16: Buy Recipe: Bristle Whisker Catfish · Catherine Leland, Lindea Rabonne, Kilxx or Gritta Chumwater
-	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:5494} Catherine Leland · {npc:2383} Lindea Rabonne · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
-	["Buy {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} or {npc:260487}"] = "",
-
-	-- Step 17: Buy Recipe: Bristle Whisker Catfish · Naal Mistrunner, Ronald Burch, Derak Nightfall, Sewa Mistrunner, Kilxx or Gritta Chumwater
-	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:3027} Naal Mistrunner · {npc:4553} Ronald Burch · {npc:2397} Derak Nightfall · {npc:3029} Sewa Mistrunner · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
-	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "",
-
-	-- Step 18: Use Recipe: Bristle Whisker Catfish
-	-- {item:6330} Recipe: Bristle Whisker Catfish
-	["Use {item:6330}"] = "",
-	-- {item:4593} Bristle Whisker Catfish
-	["It teaches {item:4593}."] = "",
-
-	-- Step 20: Cook 53 Bristle Whisker Catfish until 150
-	-- {item:4593} Bristle Whisker Catfish
-	["Cook 53 {item:4593} until 150"] = "",
-
-	-- Step 21: Buy 83 Hot Spices
+	-- Step 22: Buy 20 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 83 {item:2692}"] = "",
-	-- {item:5527} Goblin Deviled Clams
-	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 28 {item:5527} and 55 Roast Raptors."] = "",
+	["Buy 20 {item:2692}"] = "Kaufe 20 {item:2692}",
+	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
+	["For 20 Big Bear Steaks."] = "Für 20 Große Bärensteaks.",
 
-	-- Step 22: Get 28 Tangy Clam Meat
-	-- {item:5504} Tangy Clam Meat
-	["Get 28 {item:5504}"] = "",
-	-- {item:5527} Goblin Deviled Clams
-	["For 28 {item:5527}."] = "",
+	-- Step 23: Buy 55 Shiny Red Apples
+	-- plural, as words: Shiny Red Apples = {item:4536} Shiny Red Apple
+	["Buy 55 Shiny Red Apples"] = "Kaufe 55 Glänzende rote Äpfel",
+	-- plural, as words: Strider Stews = {item:5477} Strider Stew
+	["For 55 Strider Stews."] = "Für 55 Schreitereintöpfe.",
 
-	-- Step 23: Learn Goblin Deviled Clams
-	-- {spell:6500} Goblin Deviled Clams
-	["Learn {spell:6500}"] = "",
-	["The trainers teach it, not the book's seller."] = "",
+	-- Step 24: Buy 55 Hot Spices
+	-- {item:2692} Hot Spices
+	["Buy 55 {item:2692}"] = "Kaufe 55 {item:2692}",
+	-- plural, as words: Crispy Lizard Tails = {item:5479} Crispy Lizard Tail
+	["For 55 Crispy Lizard Tails."] = "Für 55 Knusprige Donnerechsenschwänze.",
 
-	-- Step 24: Buy Expert Cookbook · Shandrina
+	-- Step 25: Get 55 Coyote Meat
+	-- {item:2673} Coyote Meat
+	["Get 55 {item:2673}"] = "Besorge 55 {item:2673}",
+	-- plural, as words: Coyote Steaks = {spell:2541} Coyote Steak
+	["For 55 Coyote Steaks."] = "Für 55 Kojotensteaks.",
+
+	-- Step 26: Learn Coyote Steak
+	-- {spell:2541} Coyote Steak
+	["Learn {spell:2541}"] = "Lerne {spell:2541}",
+
+	-- Step 28: Cook 55 Coyote Steaks until 100
+	-- plural, as words: Coyote Steaks = {spell:2541} Coyote Steak
+	["Cook 55 Coyote Steaks until 100"] = "Koche 55 Kojotensteaks bis 100",
+	-- {zone:1436} Westfall
+	["{zone:1436}'s coyotes drop the meat."] = "Die Kojoten von {zone:1436} lassen das Fleisch fallen.",
+
+	-- Step 30: Get 37 Crawler Meat
+	-- {item:2674} Crawler Meat
+	["Get 37 {item:2674}"] = "Besorge 37 {item:2674}",
+
+	-- Step 31: Learn Crab Cake
+	-- {spell:2544} Crab Cake
+	["Learn {spell:2544}"] = "Lerne {spell:2544}",
+
+	-- Step 33: Cook 37 Crab Cakes until 130
+	-- plural, as words: Crab Cakes = {spell:2544} Crab Cake
+	["Cook 37 Crab Cakes until 130"] = "Koche 37 Krebsküchlein bis 130",
+	-- {zone:1436} Westfall · {zone:1439} Darkshore
+	["Crawlers of the {zone:1436} and {zone:1439} coasts."] = "Kriecher an den Küsten von {zone:1436} und {zone:1439}.",
+
+	-- Step 35: Get 20 Big Bear Meat
+	-- {item:3730} Big Bear Meat
+	["Get 20 {item:3730}"] = "Besorge 20 {item:3730}",
+
+	-- Step 36: Buy Recipe: Big Bear Steak · Ulthaan or Super-Seller 680
+	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan · {npc:12246} Super-Seller 680
+	["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "Kaufe {item:3734} · {npc:3960} oder {npc:12246}",
+
+	-- Step 37: Use Recipe: Big Bear Steak
+	-- {item:3734} Recipe: Big Bear Steak
+	["Use {item:3734}"] = "Benutze {item:3734}",
+	-- {spell:3397} Big Bear Steak
+	["It teaches {spell:3397}."] = "Lehrt {spell:3397}.",
+
+	-- Step 39: Cook 20 Big Bear Steaks until 150
+	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
+	["Cook 20 Big Bear Steaks until 150"] = "Koche 20 Große Bärensteaks bis 150",
+	-- {zone:1440} Ashenvale
+	["{zone:1440}'s bears drop the meat."] = "Die Bären von {zone:1440} lassen das Fleisch fallen.",
+
+	-- Step 41: Get 55 Strider Meat
+	-- {item:5469} Strider Meat
+	["Get 55 {item:5469}"] = "Besorge 55 {item:5469}",
+
+	-- Step 42: Buy Recipe: Strider Stew · Tari'qa
+	-- {item:5486} Recipe: Strider Stew · {npc:3482} Tari'qa
+	["Buy {item:5486} · {npc:3482}"] = "Kaufe {item:5486} · {npc:3482}",
+
+	-- Step 43: Use Recipe: Strider Stew
+	-- {item:5486} Recipe: Strider Stew
+	["Use {item:5486}"] = "Benutze {item:5486}",
+	-- {item:5477} Strider Stew
+	["It teaches {item:5477}."] = "Lehrt {item:5477}.",
+
+	-- Step 45: Cook 55 Strider Stews until 100
+	-- plural, as words: Strider Stews = {item:5477} Strider Stew
+	["Cook 55 Strider Stews until 100"] = "Koche 55 Schreitereintöpfe bis 100",
+	-- {zone:1413} The Barrens
+	["{zone:1413}' plainstriders drop the meat."] = "Die Ebenenschreiter von {zone:1413} lassen das Fleisch fallen.",
+
+	-- Step 47: Get 55 Thunder Lizard Tails
+	-- plural, as words: Thunder Lizard Tails = {item:5470} Thunder Lizard Tail
+	["Get 55 Thunder Lizard Tails"] = "Besorge 55 Donnerechsenschwänze",
+
+	-- Step 48: Buy Recipe: Crispy Lizard Tail · Tari'qa
+	-- {item:5488} Recipe: Crispy Lizard Tail · {npc:3482} Tari'qa
+	["Buy {item:5488} · {npc:3482}"] = "Kaufe {item:5488} · {npc:3482}",
+
+	-- Step 49: Use Recipe: Crispy Lizard Tail
+	-- {item:5488} Recipe: Crispy Lizard Tail
+	["Use {item:5488}"] = "Benutze {item:5488}",
+	-- {item:5479} Crispy Lizard Tail
+	["It teaches {item:5479}."] = "Lehrt {item:5479}.",
+
+	-- Step 51: Cook 55 Crispy Lizard Tails until 150
+	-- plural, as words: Crispy Lizard Tails = {item:5479} Crispy Lizard Tail
+	["Cook 55 Crispy Lizard Tails until 150"] = "Koche 55 Knusprige Donnerechsenschwänze bis 150",
+	-- {zone:1413} The Barrens
+	["{zone:1413}' thunder lizards drop the tails."] = "Die Donnerechsen von {zone:1413} lassen die Schwänze fallen.",
+
+	-- Step 52: Get 55 Raw Longjaw Mud Snapper
+	-- {item:6289} Raw Longjaw Mud Snapper
+	["Get 55 {item:6289}"] = "Besorge 55 {item:6289}",
+	-- {item:4592} Longjaw Mud Snapper
+	["For 55 {item:4592}."] = "Für 55 {item:4592}.",
+
+	-- Step 53: Buy Recipe: Longjaw Mud Snapper · Tharynn Bouden, Tansy Puddlefizz, Khara Deepwater, Nyoma or Nyalah Brightfire
+	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:66} Tharynn Bouden · {npc:5162} Tansy Puddlefizz · {npc:1684} Khara Deepwater · {npc:4265} Nyoma · {npc:257006} Nyalah Brightfire
+	["Buy {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}"] = "Kaufe {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} oder {npc:257006}",
+
+	-- Step 54: Buy Recipe: Longjaw Mud Snapper · Naal Mistrunner, Lizbeth Cromwell, Harn Longcast, Killian Sanatha or Nyalah Brightfire
+	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:3027} Naal Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:5748} Killian Sanatha · {npc:257006} Nyalah Brightfire
+	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "Kaufe {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} oder {npc:257006}",
+
+	-- Step 55: Use Recipe: Longjaw Mud Snapper
+	-- {item:6328} Recipe: Longjaw Mud Snapper
+	["Use {item:6328}"] = "Benutze {item:6328}",
+	-- {item:4592} Longjaw Mud Snapper
+	["It teaches {item:4592}."] = "Lehrt {item:4592}.",
+
+	-- Step 57: Cook 55 Longjaw Mud Snapper until 100
+	-- {item:4592} Longjaw Mud Snapper
+	["Cook 55 {item:4592} until 100"] = "Koche 55 {item:4592} bis 100",
+
+	-- Step 58: Get 53 Raw Bristle Whisker Catfish
+	-- {item:6308} Raw Bristle Whisker Catfish
+	["Get 53 {item:6308}"] = "Besorge 53 {item:6308}",
+	-- {item:4593} Bristle Whisker Catfish
+	["For 53 {item:4593}."] = "Für 53 {item:4593}.",
+
+	-- Step 59: Buy Recipe: Bristle Whisker Catfish · Catherine Leland, Lindea Rabonne, Kilxx or Gritta Chumwater
+	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:5494} Catherine Leland · {npc:2383} Lindea Rabonne · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
+	["Buy {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} or {npc:260487}"] = "Kaufe {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} oder {npc:260487}",
+
+	-- Step 60: Buy Recipe: Bristle Whisker Catfish · Naal Mistrunner, Ronald Burch, Derak Nightfall, Sewa Mistrunner, Kilxx or Gritta Chumwater
+	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:3027} Naal Mistrunner · {npc:4553} Ronald Burch · {npc:2397} Derak Nightfall · {npc:3029} Sewa Mistrunner · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
+	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "Kaufe {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} oder {npc:260487}",
+
+	-- Step 61: Use Recipe: Bristle Whisker Catfish
+	-- {item:6330} Recipe: Bristle Whisker Catfish
+	["Use {item:6330}"] = "Benutze {item:6330}",
+	-- {item:4593} Bristle Whisker Catfish
+	["It teaches {item:4593}."] = "Lehrt {item:4593}.",
+
+	-- Step 63: Cook 53 Bristle Whisker Catfish until 150
+	-- {item:4593} Bristle Whisker Catfish
+	["Cook 53 {item:4593} until 150"] = "Koche 53 {item:4593} bis 150",
+
+	-- Step 64: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
-	["Buy {item:16072} · {npc:3955}"] = "",
+	["Buy {item:16072} · {npc:3955}"] = "Kaufe {item:16072} · {npc:3955}",
 
-	-- Step 25: Buy Expert Cookbook · Wulan
+	-- Step 65: Buy Expert Cookbook · Wulan
 	-- {item:16072} Expert Cookbook · {npc:12033} Wulan
-	["Buy {item:16072} · {npc:12033}"] = "",
+	["Buy {item:16072} · {npc:12033}"] = "Kaufe {item:16072} · {npc:12033}",
 
-	-- Step 26: Read Expert Cookbook
+	-- Step 66: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "Lies {item:16072}",
 	-- {skill:185} Cooking
-	["It teaches Expert {skill:185} from your bags."] = "",
+	["It teaches Expert {skill:185} from your bags."] = "Lehrt {skill:185} (Experte), direkt aus deinen Taschen.",
 
-	-- Step 28: Cook 28 Goblin Deviled Clams until 175
-	-- {item:5527} Goblin Deviled Clams
-	["Cook 28 {item:5527} until 175"] = "",
+	-- Step 67: Buy 83 Hot Spices
+	-- {item:2692} Hot Spices
+	["Buy 83 {item:2692}"] = "Kaufe 83 {item:2692}",
+	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet · Roast Raptors = {item:12210} Roast Raptor
+	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "Für 28 Seltsam schmeckende Omeletts und 55 Raptorbraten.",
 
-	-- Step 29: Get 55 Raptor Fleshes
-	["Get 55 Raptor Fleshes"] = "",
+	-- Step 68: Buy 83 Hot Spices
+	-- {spell:3398} Hot Lion Chops
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 55 Roast Raptors."] = "",
+	["For 28 {spell:3398} and 55 Roast Raptors."] = "Für 28 {spell:3398} und 55 Raptorbraten.",
 
-	-- Step 30: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
+	-- Step 69: Get 28 Raptor Eggs
+	-- plural, as words: Raptor Eggs = {item:3685} Raptor Egg
+	["Get 28 Raptor Eggs"] = "Besorge 28 Raptoreier",
+	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet
+	["For 28 Curiously Tasty Omelets."] = "Für 28 Seltsam schmeckende Omeletts.",
+
+	-- Step 70: Buy Recipe: Curiously Tasty Omelet · Kendor Kabonka
+	-- {item:3682} Recipe: Curiously Tasty Omelet · {npc:340} Kendor Kabonka
+	["Buy {item:3682} · {npc:340}"] = "Kaufe {item:3682} · {npc:340}",
+
+	-- Step 71: Use Recipe: Curiously Tasty Omelet
+	-- {item:3682} Recipe: Curiously Tasty Omelet
+	["Use {item:3682}"] = "Benutze {item:3682}",
+	-- {spell:3376} Curiously Tasty Omelet
+	["It teaches {spell:3376}."] = "Lehrt {spell:3376}.",
+
+	-- Step 73: Cook 28 Curiously Tasty Omelets until 175
+	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet
+	["Cook 28 Curiously Tasty Omelets until 175"] = "Koche 28 Seltsam schmeckende Omeletts bis 175",
+	-- {zone:1437} Wetlands
+	["The {zone:1437} raptors drop the eggs."] = "Die Raptoren von {zone:1437} lassen die Eier fallen.",
+
+	-- Step 74: Buy 28 Hot Spices
+	-- {item:2692} Hot Spices
+	["Buy 28 {item:2692}"] = "",
+	-- {spell:3398} Hot Lion Chops
+	["For 28 {spell:3398}."] = "Für 28 {spell:3398}.",
+
+	-- Step 75: Get 28 Lion Meat
+	-- {item:3731} Lion Meat
+	["Get 28 {item:3731}"] = "Besorge 28 {item:3731}",
+
+	-- Step 76: Buy Recipe: Hot Lion Chops · Zargh or Vendor-Tron 1000
+	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh · {npc:12245} Vendor-Tron 1000
+	["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "Kaufe {item:3735} · {npc:3489} oder {npc:12245}",
+
+	-- Step 77: Use Recipe: Hot Lion Chops
+	-- {item:3735} Recipe: Hot Lion Chops
+	["Use {item:3735}"] = "Benutze {item:3735}",
+	-- {spell:3398} Hot Lion Chops
+	["It teaches {spell:3398}."] = "Lehrt {spell:3398}.",
+
+	-- Step 79: Cook 28 Hot Lion Chops until 175
+	-- {spell:3398} Hot Lion Chops
+	["Cook 28 {spell:3398} until 175"] = "Koche 28 {spell:3398} bis 175",
+	-- {area:287} Hillsbrad
+	["{area:287}'s mountain lions drop the meat."] = "Die Berglöwen von {area:287} lassen das Fleisch fallen.",
+
+	-- Step 80: Buy 55 Hot Spices
+	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
+	["For 55 Roast Raptors."] = "Für 55 Raptorbraten.",
+
+	-- Step 81: Get 55 Raptor Fleshes
+	["Get 55 Raptor Fleshes"] = "Besorge 55 Raptorfleisch",
+
+	-- Step 82: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2810}, {npc:4897}, {npc:734} oder {npc:12245}",
 
-	-- Step 31: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
+	-- Step 83: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} oder {npc:12245}",
 
-	-- Step 32: Use Recipe: Roast Raptor
+	-- Step 84: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
-	["Use {item:12228}"] = "",
+	["Use {item:12228}"] = "Benutze {item:12228}",
 	-- {item:12210} Roast Raptor
-	["It teaches {item:12210}."] = "",
+	["It teaches {item:12210}."] = "Lehrt {item:12210}.",
 
-	-- Step 34: Cook 55 Roast Raptors until 225
+	-- Step 86: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Cook 55 Roast Raptors until 225"] = "",
+	["Cook 55 Roast Raptors until 225"] = "Koche 55 Raptorbraten bis 225",
+	["Stranglethorn and Arathi raptors drop the flesh."] = "Raptoren aus Stranglethorn und Arathi lassen das Fleisch fallen.",
 
-	-- Step 35: Buy 18 Refreshing Spring Water
-	-- {item:159} Refreshing Spring Water
-	["Buy 18 {item:159}"] = "",
-	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
-	["For 18 Nightfin Soups."] = "",
+	-- Step 87: Buy 83 Hot Spices
+	-- {item:5527} Goblin Deviled Clams
+	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
+	["For 28 {item:5527} and 55 Roast Raptors."] = "Für 28 {item:5527} und 55 Raptorbraten.",
 
-	-- Step 36: Get 72 Raw Spotted Yellowtail
-	-- {item:4603} Raw Spotted Yellowtail
-	["Get 72 {item:4603}"] = "",
-	-- {item:6887} Spotted Yellowtail
-	["For 72 {item:6887}."] = "",
+	-- Step 88: Get 28 Tangy Clam Meat
+	-- {item:5504} Tangy Clam Meat
+	["Get 28 {item:5504}"] = "Besorge 28 {item:5504}",
+	-- {item:5527} Goblin Deviled Clams
+	["For 28 {item:5527}."] = "Für 28 {item:5527}.",
 
-	-- Step 37: Get 12 Giant Eggs
+	-- Step 89: Learn Goblin Deviled Clams
+	-- {spell:6500} Goblin Deviled Clams
+	["Learn {spell:6500}"] = "Lerne {spell:6500}",
+
+	-- Step 91: Cook 28 Goblin Deviled Clams until 175
+	-- {item:5527} Goblin Deviled Clams
+	["Cook 28 {item:5527} until 175"] = "Koche 28 {item:5527} bis 175",
+
+	-- Step 99: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "Besorge 12 Rieseneier",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Für {quest:6610}, das dich zum Fachmann in {skill:185} ausbildet.",
 
-	-- Step 38: Get 10 Zesty Clam Meat
+	-- Step 100: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "Besorge 10 {item:7974}",
 
-	-- Step 39: Get 20 Alterac Swiss
+	-- Step 101: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
-	["Get 20 {item:8932}"] = "",
+	["Get 20 {item:8932}"] = "Besorge 20 {item:8932}",
 
-	-- Step 40: Reach level 35
-	["Reach level 35"] = "",
+	-- Step 102: Reach level 35
+	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "",
+	["{quest:6610} asks for level 35."] = "{quest:6610} verlangt Stufe 35.",
 
-	-- Step 41: Accept Clamlette Surprise
+	-- Step 103: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "Nimm {quest:6610} an",
 
-	-- Step 42: Hand in Clamlette Surprise
+	-- Step 104: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "Gib {quest:6610} ab",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "Es bringt dir die Ausbildung zum Fachmann in {skill:185} bei.",
 
-	-- Step 43: Buy Recipe: Spotted Yellowtail · Gikkix
-	-- {item:13939} Recipe: Spotted Yellowtail · {npc:8137} Gikkix
-	["Buy {item:13939} · {npc:8137}"] = "",
+	-- Step 105: Buy 227 Soothing Spices
+	-- {item:3713} Soothing Spices
+	["Buy 227 {item:3713}"] = "Kaufe 227 {item:3713}",
+	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak · Monster Omelets = {item:12218} Monster Omelet
+	["For 55 Tender Wolf Steaks and 86 Monster Omelets."] = "Für 55 Zarte Wolfsteaks und 86 Monsteromeletts.",
 
-	-- Step 44: Use Recipe: Spotted Yellowtail
-	-- {item:13939} Recipe: Spotted Yellowtail
-	["Use {item:13939}"] = "",
-	-- {item:6887} Spotted Yellowtail
-	["It teaches {item:6887}."] = "",
+	-- Step 106: Get 55 Tender Wolf Meat
+	-- {item:12208} Tender Wolf Meat
+	["Get 55 {item:12208}"] = "Besorge 55 {item:12208}",
+	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak
+	["For 55 Tender Wolf Steaks."] = "Für 55 Zarte Wolfsteaks.",
 
-	-- Step 46: Cook 72 Spotted Yellowtail until 285
-	-- {item:6887} Spotted Yellowtail
-	["Cook 72 {item:6887} until 285"] = "",
+	-- Step 107: Buy Recipe: Tender Wolf Steak · Truk Wildbeard, Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
+	-- {item:18046} Recipe: Tender Wolf Steak · {npc:4782} Truk Wildbeard · {npc:7733} Innkeeper Fizzgrimble · {npc:8125} Dirge Quikcleave · {npc:255894} Innkeeper Zizplink
+	["Buy {item:18046} · {npc:4782}, {npc:7733}, {npc:8125} or {npc:255894}"] = "Kaufe {item:18046} · {npc:4782}, {npc:7733}, {npc:8125} oder {npc:255894}",
 
-	-- Step 47: Get 18 Raw Nightfin Snapper
-	-- {item:13759} Raw Nightfin Snapper
-	["Get 18 {item:13759}"] = "",
+	-- Step 108: Buy Recipe: Tender Wolf Steak · Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
+	-- {item:18046} Recipe: Tender Wolf Steak · {npc:7733} Innkeeper Fizzgrimble · {npc:8125} Dirge Quikcleave · {npc:255894} Innkeeper Zizplink
+	["Buy {item:18046} · {npc:7733}, {npc:8125} or {npc:255894}"] = "Kaufe {item:18046} · {npc:7733}, {npc:8125} oder {npc:255894}",
 
-	-- Step 48: Buy Recipe: Nightfin Soup · Gikkix
-	-- {item:13945} Recipe: Nightfin Soup · {npc:8137} Gikkix
-	["Buy {item:13945} · {npc:8137}"] = "",
+	-- Step 109: Use Recipe: Tender Wolf Steak
+	-- {item:18046} Recipe: Tender Wolf Steak
+	["Use {item:18046}"] = "Benutze {item:18046}",
+	-- {item:18045} Tender Wolf Steak
+	["It teaches {item:18045}."] = "Lehrt {item:18045}.",
 
-	-- Step 49: Use Recipe: Nightfin Soup
-	-- {item:13945} Recipe: Nightfin Soup
-	["Use {item:13945}"] = "",
-	-- {item:13931} Nightfin Soup
-	["It teaches {item:13931}."] = "",
+	-- Step 111: Cook 55 Tender Wolf Steaks until 275
+	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak
+	["Cook 55 Tender Wolf Steaks until 275"] = "Koche 55 Zarte Wolfsteaks bis 275",
+	-- {zone:1444} Feralas · {zone:1425} Hinterlands
+	["{zone:1444} and {zone:1425} wolves drop the meat."] = "Die Wölfe von {zone:1444} und {zone:1425} lassen das Fleisch fallen.",
 
-	-- Step 51: Cook 18 Nightfin Soups until 300
+	-- Step 112: Buy 172 Soothing Spices
+	-- {item:3713} Soothing Spices
+	["Buy 172 {item:3713}"] = "",
+	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
+	["For 86 Monster Omelets."] = "Für 86 Monsteromeletts.",
+
+	-- Step 113: Get 86 Giant Eggs
+	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
+	["Get 86 Giant Eggs"] = "Besorge 86 Rieseneier",
+
+	-- Step 114: Buy Recipe: Monster Omelet · Malygen or Himmik
+	-- {item:16110} Recipe: Monster Omelet · {npc:2803} Malygen · {npc:11187} Himmik
+	["Buy {item:16110} · {npc:2803} or {npc:11187}"] = "Kaufe {item:16110} · {npc:2803} oder {npc:11187}",
+
+	-- Step 115: Buy Recipe: Monster Omelet · Bale or Himmik
+	-- {item:16110} Recipe: Monster Omelet · {npc:2806} Bale · {npc:11187} Himmik
+	["Buy {item:16110} · {npc:2806} or {npc:11187}"] = "Kaufe {item:16110} · {npc:2806} oder {npc:11187}",
+
+	-- Step 116: Use Recipe: Monster Omelet
+	-- {item:16110} Recipe: Monster Omelet
+	["Use {item:16110}"] = "Benutze {item:16110}",
+	-- {item:12218} Monster Omelet
+	["It teaches {item:12218}."] = "Lehrt {item:12218}.",
+
+	-- Step 118: Cook 86 Monster Omelets until 300
+	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
+	["Cook 86 Monster Omelets until 300"] = "Koche 86 Monsteromeletts bis 300",
+	-- {zone:1425} Hinterlands
+	["{zone:1425} owlbeasts and rocs drop the eggs."] = "Die Eulenbestien und Rocs von {zone:1425} lassen die Eier fallen.",
+
+	-- Step 119: Buy 18 Refreshing Spring Water
+	-- {item:159} Refreshing Spring Water
+	["Buy 18 {item:159}"] = "Kaufe 18 {item:159}",
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
-	["Cook 18 Nightfin Soups until 300"] = "",
+	["For 18 Nightfin Soups."] = "Für 18 Nachtflossensuppen.",
+
+	-- Step 120: Get 72 Raw Spotted Yellowtail
+	-- {item:4603} Raw Spotted Yellowtail
+	["Get 72 {item:4603}"] = "Besorge 72 {item:4603}",
+	-- {item:6887} Spotted Yellowtail
+	["For 72 {item:6887}."] = "Für 72 {item:6887}.",
+
+	-- Step 121: Buy Recipe: Spotted Yellowtail · Gikkix
+	-- {item:13939} Recipe: Spotted Yellowtail · {npc:8137} Gikkix
+	["Buy {item:13939} · {npc:8137}"] = "Kaufe {item:13939} · {npc:8137}",
+
+	-- Step 122: Use Recipe: Spotted Yellowtail
+	-- {item:13939} Recipe: Spotted Yellowtail
+	["Use {item:13939}"] = "Benutze {item:13939}",
+	-- {item:6887} Spotted Yellowtail
+	["It teaches {item:6887}."] = "Lehrt {item:6887}.",
+
+	-- Step 124: Cook 72 Spotted Yellowtail until 285
+	-- {item:6887} Spotted Yellowtail
+	["Cook 72 {item:6887} until 285"] = "Koche 72 {item:6887} bis 285",
+
+	-- Step 126: Get 18 Raw Nightfin Snapper
+	-- {item:13759} Raw Nightfin Snapper
+	["Get 18 {item:13759}"] = "Besorge 18 {item:13759}",
+
+	-- Step 127: Buy Recipe: Nightfin Soup · Gikkix
+	-- {item:13945} Recipe: Nightfin Soup · {npc:8137} Gikkix
+	["Buy {item:13945} · {npc:8137}"] = "Kaufe {item:13945} · {npc:8137}",
+
+	-- Step 128: Use Recipe: Nightfin Soup
+	-- {item:13945} Recipe: Nightfin Soup
+	["Use {item:13945}"] = "Benutze {item:13945}",
+	-- {item:13931} Nightfin Soup
+	["It teaches {item:13931}."] = "Lehrt {item:13931}.",
+
+	-- Step 130: Cook 18 Nightfin Soups until 300
+	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
+	["Cook 18 Nightfin Soups until 300"] = "Koche 18 Nachtflossensuppen bis 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:185} trainer of your faction teaches Apprentice {skill:185} (any character level, 1s); the arrow picks the nearest. Forever: every cook knows {object:29784}. Craft a {item:279981} from one {item:4470} (38c) with {item:4471} (1s 35c, kept in your bags), then place the kit to light a cooking fire anywhere; make a few in advance (one use every 5 minutes). The first kits also raise {skill:185} to about 5. The Camping 101: {skill:185} quest at your starting area's camp sends you to this trainer."] = "Jeder {skill:185}-Lehrer deiner Fraktion bringt dir die Lehrlingsstufe von {skill:185} bei (jede Charakterstufe, 1s); der Pfeil wählt den nächsten. Forever: Jeder Koch kennt {object:29784}. Stell aus einem {item:4470} (38c) mit {item:4471} (1s 35c, in deinen Taschen aufbewahrt) ein {item:279981} her, dann stell das Set auf, um irgendwo ein Kochfeuer zu entzünden; stell vorab ein paar her (eine Nutzung alle 5 Minuten). Die ersten Sets heben {skill:185} auch auf etwa 5. Die Quest Camping 101: {skill:185} am Lager deines Startgebiets schickt dich zu diesem Lehrer.",

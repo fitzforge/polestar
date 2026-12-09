@@ -1033,7 +1033,7 @@ options:
   --plans DIR      plan sources (default <root>/talents/forever/)
   --out DIR        output folder (default <root>/addon/Polestar/Talents/)
   --sources DIR    source cache (default <root>/data/sources/)
-  --build V        client build (default the pinned one)
+  --build V        use this client build for every plan (default the pinned builds)
   --offline        use cached tables only";
 
 fn talents(args: Vec<String>) -> Result<(), Fail> {
@@ -1055,9 +1055,7 @@ fn talents(args: Vec<String>) -> Result<(), Fail> {
 	if let Some(p) = get("--sources") {
 		o.sources = abs(p);
 	}
-	if let Some(b) = get("--build") {
-		o.build = b;
-	}
+	o.build = get("--build");
 	o.offline = !fl.is_empty();
 	let (r, warnings) = forge_data::talents::run(&o, &|m| println!("{m}"))?;
 	for w in &warnings {
@@ -1351,6 +1349,12 @@ fn check_corrections(args: Vec<String>) -> Result<(), Fail> {
 	let data = forge_data::corrections::Tables::load(&data_dir)?;
 	if data.is_none() {
 		eprintln!("forge data check-corrections: no {} (run `forge data build`): shapes checked, ids not", data_dir.join("quests.json").display());
+	} else if let Some(built_at) =
+		read(&data_dir.join("meta.json"))?.and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok()).and_then(|v| v.get("builtAt").and_then(|b| b.as_str()).map(str::to_owned))
+	{
+		// Name the vintage up front: ids are checked against this build, so a checkout built from another
+		// data snapshot reports errors that are not this tree's (the no-data guard run above has none either way).
+		eprintln!("forge data check-corrections: data built {built_at} ({}): ids checked against this build", data_dir.display());
 	}
 	let label = |p: &Path| p.strip_prefix(&root).map(|r| r.display().to_string()).unwrap_or_else(|_| p.display().to_string());
 	let ct = if corrections.exists() { Some(forge_data::corrections::read_text(&corrections)?) } else { None };

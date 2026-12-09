@@ -251,8 +251,9 @@ pub fn goal_height(data: &Data, goal: &V) -> Option<V> {
 
 /// A spawn spot's height ({ x, y, r } of the goal's `spots`, on the goal's map and frame), or None: the nearest spawn
 /// of the goal's entities within HEIGHT_YARDS, else within the spot's own radius (a camp's centre between its
-/// spawns: #4352, the Incendosaurs' camps in the tunnels under Searing Gorge, 19 to 26 yd from the nearest), else
-/// the one creature's walk (walk_height).
+/// spawns: #4352, the Incendosaurs' camps in the tunnels under Searing Gorge, 19 to 26 yd from the nearest), else a
+/// data/goal-heights.json record at the spot (point_height: #5204, the Fleshflay Raveners, with no spawn heights, over
+/// the furbolgs' cave in Mount Hyjal), else the one creature's walk (walk_height).
 pub fn spot_height(data: &Data, goal: &V, spot: &V) -> Option<V> {
 	let list = entities(data, goal);
 	if list.is_empty() {
@@ -261,6 +262,7 @@ pub fn spot_height(data: &Data, goal: &V, spot: &V) -> Option<V> {
 	let point: V = obj! { "map" => goal.get("map"), "x" => spot.get("x"), "y" => spot.get("y"), "f" => goal.get("f") }.into();
 	nearest_height(data, &list, &point)
 		.or_else(|| spot.get("r").as_num().filter(|r| *r > HEIGHT_YARDS).and_then(|r| nearest_within(data, &list, &point, r)))
+		.or_else(|| point_height(data, &point))
 		.or_else(|| walk_height(data, goal, &point))
 }
 

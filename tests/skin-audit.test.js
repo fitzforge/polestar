@@ -14,7 +14,15 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { audit, line, LOOKS, SURFACES, TAB_STYLES } = require('../tools/preview/audit');
+const fs = require('node:fs');
+const path = require('node:path');
+// The preview tools are not in every checkout (a sparse one has no tools/): the audit cannot run there, and a
+// missing module at load reads as a skin failure, not a checkout problem. Skip in that case. In a full checkout
+// both files exist and a broken require still fails here, as it should.
+const previewTools = ['preview/audit.js', 'commands/preview.js'].map((p) => path.join(__dirname, '..', 'tools', p));
+const auditMod = previewTools.every((p) => fs.existsSync(p)) ? require('../tools/preview/audit') : null;
+const { audit, line, LOOKS = [], SURFACES = [], TAB_STYLES = [] } = auditMod || {};
+const skip = auditMod ? false : 'tools/preview is not in this checkout (sparse?) - the skin audit needs the preview tools';
 
 // Breakages known on the current looks: { look ('*': every look), surface
 // ('*': every surface), check, match (a piece of the finding's where and
@@ -23,7 +31,7 @@ const EXPECTED = [];
 
 const matches = (e, f) => (e.look === '*' || e.look === f.look) && (e.surface === '*' || e.surface === f.surface) && e.check === f.check && `${f.where}: ${f.detail}`.includes(e.match);
 
-test('every bundled look on every surface, at every UI scale', { timeout: 15 * 60 * 1000 }, async () => {
+test('every bundled look on every surface, at every UI scale', { timeout: 15 * 60 * 1000, skip }, async () => {
 	const { findings } = await audit();
 	const used = new Set();
 	const unexpected = findings.filter((f) => {
@@ -46,7 +54,7 @@ test('every bundled look on every surface, at every UI scale', { timeout: 15 * 6
 // loosened.
 const EXPECTED_ATLAS = [];
 
-test('every bundled look on every surface with the Atlas layout picked, at every UI scale', { timeout: 15 * 60 * 1000 }, async () => {
+test('every bundled look on every surface with the Atlas layout picked, at every UI scale', { timeout: 15 * 60 * 1000, skip }, async () => {
 	const { findings } = await audit({ layout: 'atlas' });
 	const used = new Set();
 	const unexpected = findings.filter((f) => {
@@ -71,7 +79,7 @@ const EXPECTED_TAB_STYLES = { switcher: [], edge: [], strip: [] };
 const GUIDE_SURFACES = SURFACES.filter((s) => s.family === 'guide');
 
 for (const style of TAB_STYLES.filter((s) => s !== 'underline')) {
-	test(`every bundled look on the guide window's surfaces with the ${style} tab style, at every UI scale`, { timeout: 15 * 60 * 1000 }, async () => {
+	test(`every bundled look on the guide window's surfaces with the ${style} tab style, at every UI scale`, { timeout: 15 * 60 * 1000, skip }, async () => {
 		const expected = EXPECTED_TAB_STYLES[style];
 		const { findings } = await audit({ surfaces: GUIDE_SURFACES, tabStyle: style });
 		const used = new Set();
@@ -152,14 +160,14 @@ p.psGuide = true`, ['PolestarAuditProbe']),
 	{ check: 'shown', match: 'not on screen', surface: PROBE('shown', 'F:Hide()') },
 ];
 
-test('the audit reports each kind of breakage a probe makes', { timeout: 5 * 60 * 1000 }, async () => {
+test('the audit reports each kind of breakage a probe makes', { timeout: 5 * 60 * 1000, skip }, async () => {
 	const forever = LOOKS.filter((l) => l.id === 'forever');
 	const { findings } = await audit({ looks: forever, surfaces: DETECTORS.map((d) => d.surface), scales: [1] });
 	const missed = DETECTORS.filter((d) => !findings.some((f) => f.surface === d.surface.key && f.check === d.check && `${f.where}: ${f.detail}`.includes(d.match)));
 	assert.deepEqual(missed.map((d) => `${d.surface.key}: no ${d.check} finding`), [], findings.map(line).join('\n'));
 });
 
-test('long menus keep their rows clear of each game look scrollbar', async () => {
+test('long menus keep their rows clear of each game look scrollbar', { skip }, async () => {
 	const surface = {
 		...PROBE('long-menu', `local items = {}
 for i = 1, 13 do items[i] = { text = "Audit option " .. i } end
@@ -172,7 +180,7 @@ assert(PolestarMenu.Scroll:IsShown(), "the probe must exercise a scrolling menu"
 	assert.deepEqual(findings.map(line), []);
 });
 
-test('disabled menu rows are captured without disabling their enabled neighbours', async () => {
+test('disabled menu rows are captured without disabling their enabled neighbours', { skip }, async () => {
 	const surface = {
 		...PROBE('disabled-menu', `Polestar.Widgets.ShowMenu(GF.menuButton, {
 	{ text = "Audit disabled row", disabled = true },

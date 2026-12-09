@@ -2,8 +2,9 @@
 -- language folder Polestar_<locale> (load on demand), which fills L. Contract:
 -- docs/ARCHITECTURE.md, "Localisation".
 --
--- While the files load, the client's language: its folder loads here, before
--- the first file that reads L at load, and after Names.lua and GuideTexts.lua,
+-- While the files load, the language the setting chose last session (see
+-- below), else the client's: its folder loads here, before the first file
+-- that reads L at load, and after Names.lua and GuideTexts.lua,
 -- which the folder's Names.lua and Texts.lua fill as it loads. An English
 -- client loads nothing. A folder that is missing or disabled leaves the
 -- interface in English (a missing key renders as itself). Names and
@@ -19,9 +20,19 @@
 -- language than the client's then replaces the client's: L empties, Names
 -- and GuideTexts drop what the client's folder brought, and the chosen
 -- folder loads (none for English). A change takes effect at the next
--- /reload, which the setting says; what is read while the files load (key
--- binding names, the options' labels) comes before the setting is read, so it
--- stays in the client's language.
+-- /reload, which the setting says.
+--
+-- What is read while the files load (the sidebar, the tabs, Travel's leg
+-- labels, key binding names, the options' labels) comes before the game
+-- hands PolestarLanguage over. So the choice is kept a second time in
+-- PolestarLanguageEarly, the saved variable of Polestar_Language: a folder
+-- that loads before Polestar (Polestar.toc's OptionalDeps), so the game hands
+-- its value over before Polestar's files run, and Core/Names.lua starts in
+-- that language. Set and every ADDON_LOADED write it (nil while Language
+-- follows the game). That matters most for a language no client ships
+-- (trTR), which otherwise kept those texts in English. Without the folder,
+-- or with it turned off, those texts stay in the client's language as before,
+-- and ADDON_LOADED still changes the rest.
 --
 --   Polestar.Language.Get() -> "game" | "enUS" | "<locale>"
 --   Polestar.Language.Set(name) -> bool   -- one of Language.CHOICES; shown
@@ -43,18 +54,21 @@ local Language = {}
 ns.Language = Language
 
 -- The languages Polestar ships a folder for; a client in another language
--- (itIT) has none to miss and plays in English without a word.
+-- (itIT) has none to miss and plays in English without a word. Turkish
+-- (trTR) has no game client: it is only ever chosen with the Language
+-- setting, on a client in another language (its folder has no names pack, so
+-- the game's names stay the client's).
 local LANGUAGE = {
 	deDE = "German", esES = "Spanish (Spain)", esMX = "Spanish (Latin America)", frFR = "French", koKR = "Korean",
-	ptBR = "Portuguese (Brazil)", ruRU = "Russian", zhCN = "Simplified Chinese", zhTW = "Traditional Chinese",
+	ptBR = "Portuguese (Brazil)", ruRU = "Russian", trTR = "Turkish", zhCN = "Simplified Chinese", zhTW = "Traditional Chinese",
 }
 local FOLLOW, ENGLISH = "game", "enUS"
-Language.CHOICES = { FOLLOW, ENGLISH, "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
+Language.CHOICES = { FOLLOW, ENGLISH, "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "trTR", "zhCN", "zhTW" }
 
 local function loadFolder(pack)
 	local load = C_AddOns and C_AddOns.LoadAddOn
 	if not (pack and load) then return end
-	local ok, loaded, reason = pcall(load, pack)
+	local ok, loaded, reason = ns.LoadNoted(load, pack)
 	if not (ok and Readable(loaded)) then
 		ns.Log("Locale: " .. pack .. " not loaded: " .. tostring(ok and Readable(reason) or loaded))
 	end
@@ -71,6 +85,7 @@ end
 function Language.Set(name)
 	if name ~= FOLLOW and name ~= ENGLISH and not LANGUAGE[name] then return false end
 	PolestarLanguage = name ~= FOLLOW and name or nil
+	PolestarLanguageEarly = PolestarLanguage
 	return true
 end
 
@@ -78,7 +93,10 @@ local function english(loc) return loc == "enUS" or loc == "enGB" end
 
 ns.OnInit(function()
 	local want = Language.Get()
-	if want == FOLLOW then return end
+	PolestarLanguageEarly = want ~= FOLLOW and want or nil
+	-- The files loaded in PolestarLanguageEarly's language, or the client's;
+	-- the setting may want another (Polestar_Language off, or an older one).
+	if want == FOLLOW then want = Names.ClientLanguage() end
 	local shown = Names.Language()
 	if want == shown or (english(want) and english(shown)) then return end
 	for k in pairs(L) do L[k] = nil end

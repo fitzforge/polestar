@@ -95,7 +95,9 @@ emit(out)
 		"stub.world.race, stub.world.raceName, stub.world.class, stub.world.className, stub.world.faction = \
 		 'Tauren', 'Tauren', 'HUNTER', 'Hunter', 'Horde'\nstub.world.level = 18\n{before}"
 	);
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, script, ..Default::default() }).remove(0)
+	// A character who has had Install: it neither opens over the skins' surfaces nor holds a heads-up card back.
+	let saved = vec![("Polestar".into(), "PolestarCharDB = { schema = 1, welcomeSeen = 1 }".into())];
+	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, saved, script }).remove(0)
 }
 
 fn loads_and_paints(out: &Value, skin: &str, variants: &[&str]) {
@@ -254,10 +256,22 @@ emit(out)"#
 		let o = &out["looks"][look];
 		let plain = o["plain"].as_object().unwrap();
 		let fill = if plain.contains_key("statusFill") { "statusFill" } else { "fill" };
-		for part in ["lit", fill, "ground"] {
+		// Forever floats unboxed goal rows (no kit rowLit card); Blizzard and Classic draw one.
+		if look == "forever" {
+			assert_eq!(plain.get("lit"), Some(&Value::Bool(false)), "{look}: unboxed goal rows draw no lit card: {o}");
+		} else {
+			assert!(plain.get("lit").is_some_and(Value::is_array), "{look}: the lit drawn: {o}");
+		}
+		for part in [fill, "ground"] {
 			assert!(plain.get(part).is_some_and(Value::is_array), "{look}: the {part} drawn: {o}");
 		}
 		for (part, p0) in plain {
+			if p0.is_boolean() {
+				for when in ["dim", "again"] {
+					assert_eq!(&o[when][part], p0, "{look} ({when}): {part} stays {p0}: {o}");
+				}
+				continue;
+			}
 			assert!(near(&p0[4], 0.0), "{look}: the {part} drawn in the look's own colours: {p0}");
 			for when in ["dim", "again"] {
 				let p = &o[when][part];
@@ -306,8 +320,8 @@ out.back = at(1411, "Durotar")
 -- A heads-up card over the guide window: its card hook's small rose at the foot, none of the window's in the
 -- corner (under the card's badge and close box).
 local CT = Polestar.UI.ClassToast
-local q = CT.Candidates(stub.world.level, "any")
-out.card = q[1] and CT.Show(q[1]) and true or false
+out.card = CT.ShowCard({ head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up",
+	icon = "Interface\\Icons\\INV_Misc_QuestionMark", iconColor = "dungeon", act = { label = "Pick up the quests" }, quiet = true }) and true or false
 stub.advance(1)
 local own = T.SkinKit.store(PolestarClassToast)
 local foot = own.overlay and T.SkinKit.store(own.overlay).rose
@@ -352,8 +366,9 @@ end)
 	assert_eq!(plain[0], plain[1], "Plain has one colour (no lights)");
 	let (forge, plain) = (&out["kept"]["forge"], &out["kept"]["plain"]);
 	assert_eq!((forge["ground"].as_i64(), forge["rim"].as_i64()), (Some(9), Some(8)), "the rounded window: a nine-slice ground and its eight-piece rim: {forge}");
-	assert_eq!((forge["glow:near"].as_i64(), forge["glow:far"].as_i64()), (Some(1), Some(1)), "Forge's two lights");
-	assert_eq!((plain["glow:near"].as_i64(), plain["glow:far"].as_i64()), (Some(0), Some(0)), "Plain has no lights");
+	// Each light is cut in three by the rounded corner: the corner's square, the row beside it and the rest (#5224).
+	assert_eq!((forge["light:near"].as_i64(), forge["light:far"].as_i64()), (Some(3), Some(3)), "Forge's two lights: {forge}");
+	assert_eq!((plain["light:near"].as_i64(), plain["light:far"].as_i64()), (Some(0), Some(0)), "Plain has no lights: {plain}");
 }
 
 // Lanterns paints a window at the window opacity, as the house does, and any other panel (a card, a popup that is

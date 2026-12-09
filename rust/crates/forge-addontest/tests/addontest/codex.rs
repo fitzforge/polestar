@@ -1356,3 +1356,69 @@ fn mergecodex_a_forever_list_row_gives_the_level_of_an_npc_nothing_else_does_onl
 	assert_eq!(json!([npcs["7747"]["level"], npcs["7747"]["levelMax"], npcs["7747"]["rare"], npcs["7747"]["boss"]]), json!([9, 10, false, false]));
 	assert_eq!(npcs["4730"]["level"], 35, "the data's level stays");
 }
+
+// A quest's kind, where the quest log files it, whether players were offered it on Forever and what it pays reach
+// Lookup's Codex.Quest from the build: Mother's Milk is a dungeon quest under Blackrock Spire (no zone map), Preparation
+// for Ceremony a Thunder Bluff quest though its giver stands on Mulgore's map, Concerted Efforts a PvP quest, The Lunar
+// Festival an event quest (the players' clients' sort); `seen` from three players, `unseen` gone once any counted
+// player was offered the quest; money and reputation from the web lists, absent when unknown, 0 or {} when none.
+#[test]
+fn codex_quest_carries_kind_log_zone_seen_money_and_rep_from_the_build_to_lua() {
+	use forge_data::codex::questlog::{areas_of, Cached};
+	let mut s = synthetic();
+	let q = |id: i64, title: &str, zone: i64, extra: Value| {
+		let mut r = json!({ "id": id, "title": title, "level": 60, "minLevel": 55, "races": null, "classes": null, "start": { "npc": [4730], "object": [], "item": [] }, "end": { "npc": [4730], "object": [] }, "pre": [], "objectives": [], "zone": zone });
+		for (k, v) in extra.as_object().unwrap() {
+			r[k] = v.clone();
+		}
+		r
+	};
+	s.forever["quests"]["4866"] = q(4866, "Mother's Milk", 1428, json!({ "area": 1583, "unseen": true, "web": { "zone": 1583, "type": 81, "money": 18000, "rep": [] } }));
+	s.forever["quests"]["744"] = q(744, "Preparation for Ceremony", 1412, json!({ "area": 1638 }));
+	s.forever["quests"]["8385"] =
+		q(8385, "Concerted Efforts", 1416, json!({ "area": 1537, "repeatable": true, "unseen": true, "web": { "zone": 1537, "type": 41, "money": 0, "rep": [[730, 150], [509, 100], [890, 100]] } }));
+	s.forever["quests"]["8870"] = q(8870, "The Lunar Festival", 1438, json!({ "event": 7 }));
+	s.forever["zones"]["1456"] = json!({ "id": 1456, "name": "Thunder Bluff", "areaId": 1638 });
+	let mut t = Tables::default();
+	put(&mut t, "AreaTable", &[&[("ID", "1583"), ("ParentAreaID", "0"), ("ContinentID", "0")], &[("ID", "1638"), ("ParentAreaID", "0"), ("ContinentID", "1")]]);
+	put(&mut t, "Map", &[&[("ID", "229"), ("InstanceType", "1"), ("AreaTableID", "1583")]]);
+	s.client.areas = areas_of(&t);
+	s.client.quest_cache = Some([(8870, Cached { sort: Some(366), ..Default::default() })].into_iter().collect());
+	let mut inp = inputs(s);
+	inp.learned.seen = parse_json(r#"{"744":{"voters":4,"counted":3,"status":"trusted"},"8385":{"voters":2,"counted":1,"status":"gap"}}"#).unwrap();
+	let codex = codex_json(&merge_codex(&inp));
+	let qs = &codex["quests"];
+	assert_eq!(qs["4866"]["kind"], "dungeon");
+	assert_eq!((qs["4866"]["logArea"].clone(), qs["4866"]["logZone"].clone()), (json!(1583), Value::Null), "an instance's area: no zone map");
+	assert_eq!(qs["4866"]["unseen"], true, "no player was offered it");
+	assert_eq!(qs["8385"]["unseen"], Value::Null, "one counted player was offered it: shown on Forever, not yet seen");
+	let pack = write_codex_pack(&codex, &CodexOpts::default());
+	let out = run(
+		r#"
+Polestar.Codex.Load()
+local out = {}
+for _, id in ipairs({ 4866, 744, 8385, 8870, 176 }) do
+	local r = Polestar.Codex.Quest(id)
+	out[tostring(id)] = { kind = r.kind, logArea = r.logArea or false, logZone = r.logZone or false, seen = r.seen or false,
+		unseen = r.unseen or false, money = r.money or false, rep = r.rep or false, zone = r.zone }
+end
+emit(out)
+"#,
+		"",
+		Some(&pack),
+	);
+	let o = &out[0];
+	assert_eq!(norm(&o["4866"]), norm(&json!({ "kind": "dungeon", "logArea": 1583, "logZone": false, "seen": false, "unseen": true, "money": 18000, "rep": [], "zone": 1428 })), "rep known: none");
+	assert_eq!(
+		o["744"],
+		json!({ "kind": "solo", "logArea": 1638, "logZone": 1456, "seen": true, "unseen": false, "money": false, "rep": false, "zone": 1412 }),
+		"Thunder Bluff's, given on Mulgore's map; no web row: money and rep unknown"
+	);
+	assert_eq!(
+		o["8385"],
+		json!({ "kind": "pvp", "logArea": 1537, "logZone": false, "seen": false, "unseen": false, "money": 0, "zone": 1416,
+			"rep": [{ "faction": 730, "value": 150 }, { "faction": 509, "value": 100 }, { "faction": 890, "value": 100 }] })
+	);
+	assert_eq!((o["8870"]["kind"].clone(), o["8870"]["logArea"].clone()), (json!("event"), json!(false)), "filed under the Lunar Festival sort");
+	assert_eq!(o["176"]["kind"], "solo", "nothing marks it: solo");
+}

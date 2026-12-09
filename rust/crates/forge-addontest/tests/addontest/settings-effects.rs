@@ -38,7 +38,7 @@ use forge_addontest::codex::{fixture, write_codex_pack, CodexOpts, CodexPack};
 use forge_addontest::questdb::{build_db, fixture_dir as questdb_fixture, QuestDb};
 use forge_addontest::run::{lua_string, lua_value};
 use forge_addontest::{emitted, Addon, RunAddon};
-use serde_json::Value;
+use serde_json::{json, Value};
 
 struct Group {
 	name: &'static str,
@@ -49,6 +49,9 @@ const GROUPS: &[Group] = &[
 	Group { name: "arrow", src: include_str!("effects/arrow.lua") },
 	Group { name: "pins", src: include_str!("effects/pins.lua") },
 	Group { name: "routes", src: include_str!("effects/routes.lua") },
+	Group { name: "ground_trail", src: include_str!("effects/ground-trail.lua") },
+	Group { name: "ground_trail_looks", src: include_str!("effects/ground-trail-looks.lua") },
+	Group { name: "ground_trail_intro", src: include_str!("effects/ground-trail-intro.lua") },
 	Group { name: "theme", src: include_str!("effects/theme.lua") },
 	Group { name: "guidewindow", src: include_str!("effects/guidewindow.lua") },
 	Group { name: "guidewindow_atlas", src: include_str!("effects/guidewindow-atlas.lua") },
@@ -74,6 +77,7 @@ const GROUPS: &[Group] = &[
 	Group { name: "questing_gear", src: include_str!("effects/questing-gear.lua") },
 	Group { name: "questing_bagmarks", src: include_str!("effects/questing-bagmarks.lua") },
 	Group { name: "questing_freemode", src: include_str!("effects/questing-freemode.lua") },
+	Group { name: "questing_bindings", src: include_str!("effects/questing-bindings.lua") },
 	Group { name: "guide_window", src: include_str!("effects/guide-window.lua") },
 	Group { name: "guide_hud", src: include_str!("effects/guide-hud.lua") },
 	Group { name: "guide_nav", src: include_str!("effects/guide-nav.lua") },
@@ -96,6 +100,8 @@ const GROUPS: &[Group] = &[
 	Group { name: "pins_world", src: include_str!("effects/pins-world.lua") },
 	Group { name: "pins_spawns", src: include_str!("effects/pins-spawns.lua") },
 	Group { name: "pause", src: include_str!("effects/pause.lua") },
+	Group { name: "general", src: include_str!("effects/general.lua") },
+	Group { name: "groupfinder", src: include_str!("effects/groupfinder.lua") },
 ];
 
 // A guide whose first step is Marshal McBride's Kobold Camp Cleanup and every later step a dungeon's (`when dungeon`,
@@ -208,6 +214,8 @@ local function other(c, cur)
 		if type(cur) == "table" and cur[1] == 1 and (cur[2] or 0) == 0 then return { 0, 1, 0, 1 } end
 		return { 1, 0, 0, 1 }
 	end
+	-- A line typed (the group finder's messages): another line than the one it holds.
+	if c.kind == "text" then return cur == "A line" and "B line" or "A line" end
 end
 local function write(c, v)
 	if c.set then c.set(v) elseif c.key then Polestar.Set(c.key, v) end
@@ -350,6 +358,10 @@ struct Env {
 	prelude: String,
 }
 
+// The whole addon's login, as a character who has had Install (UI/Welcome.lua): marked before the login, so Install
+// is never due, opens over the windows under test, or holds a heads-up card back (UI/ClassToast.lua).
+const WORLD_LOGIN: &str = "Polestar.CharState().welcomeSeen = 1\nstub.login()\n";
+
 fn env(name: &str) -> Env {
 	let page = |p: &str| forge_addontest::run::addons_dir().join(p).to_string_lossy().into_owned();
 	let nav = |files: &[&str], prelude: &str| Env { stubs: vec!["stub_nav.lua"], before: "", addons: vec![Addon::files("Polestar", files)], login: true, prelude: prelude.into() };
@@ -373,6 +385,31 @@ fn env(name: &str) -> Env {
 			],
 			"stub.advance(1)\n",
 		),
+		// The ground trail and its page on the trail's own client (tests/lua/stub_world_trail.lua: the route, the
+		// camera and the game's waypoint marker it reads), installed before the login; the two seconds after it
+		// in which the trail waits out a loading screen (nav-world-trail.test.js).
+		"trail" => Env {
+			stubs: vec!["stub_world_trail.lua"],
+			before: "",
+			addons: vec![Addon::files(
+				"Polestar",
+				&[
+					"Core/Init.lua",
+					"Theme/Theme.xml",
+					"Nav/WorldTrail.lua",
+					"../Polestar_GroundTrail/Looks.lua",
+					"Maps/RouteSparkle.lua",
+					"../Polestar_GroundTrail/Math.lua",
+					"../Polestar_GroundTrail/Terrain.lua",
+					"../Polestar_GroundTrail/Render.lua",
+					&page("Polestar_Options/Nav/WorldTrailOptions.lua"),
+				],
+			)],
+			login: false,
+			prelude: "stub.worldTrail.install()\nstub.login()\nstub.advance(2.1)\n".into(),
+		},
+		// The UI with the ground trail's settings, for the trail's introduction window (ui-world-trail-intro.test.js).
+		"trailui" => Env { addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/WorldTrail.lua", "Maps/RouteSparkle.lua", "UI/UI.xml"])], ..env("ui") },
 		// The UI stub, its own login, then the settings window's addon (ui-look-theme.rs); the game menu (Esc)
 		// exists before Polestar loads, as in the client (ui-game-menu.rs).
 		"ui" => Env {
@@ -395,7 +432,7 @@ fn env(name: &str) -> Env {
 		// the settings' addon's list without it: the group's own list), registered before the settings window's
 		// addon loads, so Discovery > Dungeons has a row for each (Polestar_Options/Dungeons/Options.lua). Dungeons in
 		// the route turned on first: held back as they ship (Core/Init.lua's switch), no row shows.
-		"dungeonroute" => Env { prelude: format!("Polestar.dungeonRoute = true\nstub.advance(1)\n{DUNGEON_ROUTE_GUIDE}\nassert(Polestar.UI.LoadOptions())\n"), ..env("world") },
+		"dungeonroute" => Env { prelude: format!("{WORLD_LOGIN}Polestar.dungeonRoute = true\nstub.advance(1)\n{DUNGEON_ROUTE_GUIDE}\nassert(Polestar.UI.LoadOptions())\n"), ..env("world") },
 		// The real QoL against tests/lua/stub_qol.lua's client and its fake Engine, Nav and Pins (qol.rs,
 		// qol-items.rs, ui-look-buttons.rs), with its rows (the settings' addon's QoL/Options.lua) and the Buttons
 		// page that sets the action buttons' looks. The whole addon's guide window can't draw the fake Engine's
@@ -411,7 +448,13 @@ fn env(name: &str) -> Env {
 			prelude: "stub.advance(1)\n".into(),
 		},
 		// The whole addon on the world stub, the settings window's addon loaded.
-		_ => Env { stubs: vec!["stub_world.lua"], before: "", addons: vec![Addon::name("Polestar")], login: true, prelude: "stub.advance(1)\nassert(Polestar.UI.LoadOptions())\n".into() },
+		_ => Env {
+			stubs: vec!["stub_world.lua"],
+			before: "",
+			addons: vec![Addon::name("Polestar")],
+			login: false,
+			prelude: format!("{WORLD_LOGIN}stub.advance(1)\nassert(Polestar.UI.LoadOptions())\n"),
+		},
 	}
 }
 
@@ -585,6 +628,21 @@ fn routes() {
 }
 
 #[test]
+fn ground_trail() {
+	check("ground_trail");
+}
+
+#[test]
+fn ground_trail_looks() {
+	check("ground_trail_looks");
+}
+
+#[test]
+fn ground_trail_intro() {
+	check("ground_trail_intro");
+}
+
+#[test]
 fn theme() {
 	check("theme");
 }
@@ -710,6 +768,11 @@ fn questing_freemode() {
 }
 
 #[test]
+fn questing_bindings() {
+	check("questing_bindings");
+}
+
+#[test]
 fn guide_window() {
 	check("guide_window");
 }
@@ -817,6 +880,128 @@ fn pins_spawns() {
 #[test]
 fn pause() {
 	check("pause");
+}
+
+#[test]
+fn general() {
+	check("general");
+}
+
+// Every sound Polestar plays has its switch on Setup > Sounds (Polestar_Options/UI/Sounds.lua), in this
+// order, after "Polestar sounds" (ui.sounds), the section's first row. The flight arcade's games keep the sound
+// switch in each game.
+const SOUNDS: &[&str] = &[
+	"nav.arrivalSound",
+	"behavior.whileHereSound",
+	"rares.sound",
+	"nav.alertSound",
+	"ui.classCardSound",
+	"ui.guideEndSound",
+	"qol.questTimerSound",
+	"qol.breathWarningSound",
+	"free.sound",
+	"ui.gameMenuSound",
+];
+
+// Each sound's own check (__SOUNDS' ids among the group's), the moment it plays, read as the client's PlaySound and
+// PlaySoundFile calls it makes: with Polestar sounds on, then off. -> emit({ [id] = { on, off } })
+const SOUND_RUNNER: &str = r#"
+local G = __GROUP
+local played = 0
+for _, name in ipairs({ "PlaySound", "PlaySoundFile" }) do
+	local real = _G[name]
+	_G[name] = function(...) played = played + 1; return real(...) end
+end
+local function wait() stub.advance(G.settle or 0.1) end
+if G.setup then G.setup() end
+wait()
+local out = {}
+for _, id in ipairs(__SOUNDS) do
+	local e = G.probes[id]
+	if e then
+		if type(e) == "function" then e = { probe = e } end
+		local was = {}
+		for k, v in pairs(e.with or {}) do was[k] = Polestar.Get(k); Polestar.Set(k, v) end
+		if e.prepare then e.prepare() end
+		wait()
+		local function plays()
+			local n = played
+			e.probe()
+			wait()
+			return played - n
+		end
+		local on = plays()
+		Polestar.Set("ui.sounds", false)
+		wait()
+		out[id] = { on, plays() }
+		Polestar.Set("ui.sounds", nil)
+		if e.cleanup then e.cleanup() end
+		for k, v in pairs(was) do Polestar.Set(k, v) end
+		if G.cleanup then G.cleanup() end
+		wait()
+	end
+end
+emit(out)
+"#;
+
+// Polestar sounds off, no Polestar code asks the client for a sound: each sound's moment (its effect check) plays one
+// with it on and none with it off, and the Sounds section lists every sound's switch.
+#[test]
+fn polestar_sounds_off_silences_every_sound() {
+	let rows = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::name("Polestar")],
+		login: true,
+		script: r#"
+			stub.advance(1)
+			assert(Polestar.UI.LoadOptions())
+			local out = {}
+			for _, spec in ipairs(Polestar.Widgets.OptionsRegistry) do
+				if spec.key == "sounds" and spec.section == "Sounds" then
+					for _, c in ipairs(spec.controls) do if not rawget(c, "ref") then out[#out + 1] = c.key end end
+				end
+			end
+			emit(out)"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let mut heard: std::collections::BTreeMap<String, Value> = std::collections::BTreeMap::new();
+	for g in GROUPS.iter().filter(|g| SOUNDS.iter().any(|k| g.src.contains(&format!("[\"{k}\"]")))) {
+		let r = ready(g);
+		let out = emitted(&RunAddon {
+			stubs: r.e.stubs,
+			before: r.before,
+			addons: r.e.addons,
+			login: r.e.login,
+			script: format!("{}__SOUNDS = {}\n__GROUP = (function() {} end)()\n{SOUND_RUNNER}", r.e.prelude, lua_value(&json!(SOUNDS)), g.src),
+			..Default::default()
+		})
+		.remove(0);
+		for (id, v) in out.as_object().cloned().unwrap_or_default() {
+			heard.insert(id, v);
+		}
+	}
+	let mut wrong: Vec<String> = SOUNDS
+		.iter()
+		.filter_map(|k| match heard.get(*k) {
+			None => Some(format!("{k}: no effect check plays it")),
+			Some(v) if v[0].as_u64().unwrap_or(0) == 0 => Some(format!("{k}: its check plays nothing with Polestar sounds on")),
+			Some(v) if v[1].as_u64() != Some(0) => Some(format!("{k}: {} sound(s) with Polestar sounds off", v[1])),
+			_ => None,
+		})
+		.collect();
+	let mut want = vec!["ui.sounds"];
+	want.extend_from_slice(SOUNDS);
+	if rows != json!(want) {
+		wrong.push(format!("Setup > Sounds holds {rows}, not Polestar sounds then every sound's switch {want:?}"));
+	}
+	assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+#[test]
+fn groupfinder() {
+	check("groupfinder");
 }
 
 // Every control of the settings window has an effect check, and every check is a registered control's. A later

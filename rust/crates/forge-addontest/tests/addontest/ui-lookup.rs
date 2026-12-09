@@ -583,6 +583,46 @@ fn while_the_codex_loads_the_section_says_so_and_searches_again_once_it_has() {
 	assert_eq!(out["empty"], false);
 }
 
+#[test]
+fn items_waiting_for_combat_load_the_codex_when_the_hub_reopens_after_combat_ended_behind_it() {
+	let out = run(r#"
+		local loads = 0
+		stub.inCombat = true
+		lookupstub.loaded, lookupstub.reason = false, "combat"
+		Polestar.Codex.Load = function()
+			loads = loads + 1
+			if stub.inCombat then return false, "combat" end
+			lookupstub.loaded, lookupstub.reason = true, nil
+			Polestar.Fire("CODEX_LOADED")
+			return true
+		end
+		-- Like the real Search, a query that wants the Codex kinds loads the pack first.
+		local query = Polestar.Search.Query
+		Polestar.Search.Query = function(...)
+			if not lookupstub.loaded then Polestar.Codex.Load() end
+			return query(...)
+		end
+		UI.ShowLookup({ query = "fang" })
+		LK.SetKind("item")
+		local waiting = { kind = LK.shown.kind, rows = LK.shown.rows, codex = LK.root.CodexLine:GetText() }
+		local tried = loads
+		PolestarPicker:Hide()
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		local hidden = loads
+		UI.ShowPicker()
+		emit({ waiting = waiting, tried = tried, hidden = hidden, loads = loads, section = Polestar.UI.Picker.Section(),
+			kind = LK.shown.kind, rows = LK.shown.rows, codex = LK.root.CodexLine:GetText(), list = rowTexts(LK.results.Child) })"#);
+	assert_eq!(out["waiting"], json!({ "kind": "item", "rows": 0, "codex": "Codex loads after combat" }), "combat still says so while it lasts");
+	assert_eq!(out["hidden"], out["tried"], "nothing loads while the hub is hidden");
+	assert_eq!(out["section"], "Lookup");
+	assert_eq!(out["kind"], "item");
+	assert!(out["loads"].as_i64().unwrap() > out["tried"].as_i64().unwrap(), "the hub loads the Codex when it comes back");
+	assert_eq!(out["rows"], 1, "the items are listed: {out}");
+	assert_eq!(out["list"], json!(["Sabertooth Fang"]), "and drawn");
+	assert_eq!(out["codex"], "", "the combat line is gone");
+}
+
 // A French client whose names pack lands with results up: the search runs again and the rows take the client's
 // names.
 #[test]
@@ -656,7 +696,7 @@ fn a_quest_in_a_chain_shows_its_step_each_quest_s_state_and_its_branches_and_a_r
 				{ id = 4970, title = "Frostsaber Provisions", state = "later", why = "After an earlier quest" },
 			},
 			step = 3, total = 4, skippedCount = 1,
-			branches = { { id = 40, title = "A Fishy Peril" }, { id = 41, title = "Furlbrow's Deed" } },
+			branches = { { id = 40, title = "A Fishy Peril", state = "open" }, { id = 41, title = "Furlbrow's Deed", state = "later", why = "Requires level 25" } },
 		}
 		Polestar.Lookup.Show(nil, "quest", 38)
 		local d = LK.detail
@@ -680,11 +720,48 @@ fn a_quest_in_a_chain_shows_its_step_each_quest_s_state_and_its_branches_and_a_r
 		cols(&f["chain"]["quests"], &["id", "state", "here"]),
 		json!([[36, "Skipped  \u{b7}  Needs level 14", null], [37, "Done", null], [38, "You can take it now", true], [4970, "After an earlier quest", null],])
 	);
-	assert_eq!(f["chain"]["branches"], json!(["A Fishy Peril", "Furlbrow's Deed"]));
-	assert_eq!(f["branches"], "Then any of: A Fishy Peril, Furlbrow's Deed");
+	assert_eq!(cols(&f["chain"]["branches"], &["id", "state"]), json!([[40, "You can take it now"], [41, "Requires level 25"]]));
+	assert_eq!(f["branches"], "Follow-up quests");
 	assert_eq!(f["clickHere"], false, "the quest's own row opens nothing");
 	assert_eq!(out["sel"], json!({ "kind": "quest", "id": 4970 }), "a row opens that quest's page");
 	assert_eq!(out["after"], false, "a quest standing alone has no chain");
+}
+
+#[test]
+fn follow_up_rows_show_progress_open_the_quest_and_disappear_when_the_selection_changes() {
+	let out = run(r#"
+		lookupstub.chains[38] = {
+			quests = { { id = 38, title = "Westfall Stew", state = "done" } },
+			step = 1, total = 1, done = true, skippedCount = 0,
+			branches = {
+				{ id = 40, title = "A Fishy Peril", state = "open" },
+				{ id = 41, title = "Furlbrow's Deed", state = "later", why = "Requires level 25" },
+				{ id = 42, title = "Already Held", state = "log" },
+				{ id = 43, title = "Already Finished", state = "done" },
+			},
+		}
+		Polestar.Lookup.Show(nil, "quest", 38)
+		local rows = LK.details.ChainRows
+		local first = { head = LK.details.ChainHead.Count:GetText(), chain = LK.detail.chain,
+			heading = LK.details.ChainBranches:GetText(), target = rows[2].psQuest,
+			skipped = LK.ChainStepText({ done = true, total = 2, skippedCount = 1, branches = { { id = 40 } } }) }
+		stub.RunScript(rows[2], "OnEnter")
+		first.tip = GameTooltip.lines
+		stub.RunScript(rows[2], "OnLeave")
+		rows[2]:Click()
+		local hidden = true
+		for _, r in ipairs(rows) do if r:IsShown() then hidden = false end end
+		emit({ first = first, selected = LK.Selected(), hidden = hidden, headingHidden = not LK.details.ChainBranches:IsShown() })"#);
+	let f = &out["first"];
+	assert_eq!(f["head"], "This part finished");
+	assert_eq!(f["skipped"], "This part finished, 1 skipped");
+	assert_eq!(f["heading"], "Follow-up quests");
+	assert_eq!(cols(&f["chain"]["branches"], &["id", "state"]), json!([[40, "You can take it now"], [41, "Requires level 25"], [42, "In your quest log"], [43, "Done"]]));
+	assert_eq!(f["target"], 40);
+	assert!(f["tip"].as_array().unwrap().iter().any(|l| text(l) == "Click to open its page."));
+	assert_eq!(out["selected"], json!({ "kind": "quest", "id": 40 }));
+	assert_eq!(out["hidden"], true, "pooled rows do not leak into another quest's page");
+	assert_eq!(out["headingHidden"], true);
 }
 
 // #3370 (Zack: a level 57 went to Pix Xizzix for In Demand, which the game offers from level 60): a quest's page says

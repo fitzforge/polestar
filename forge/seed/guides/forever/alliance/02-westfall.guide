@@ -221,6 +221,7 @@ step Sentinel Hill
   turnin 6285 only Human                      -- Quartermaster Lewis, inside: back from Stormwind
   getfp "Sentinel Hill"
   accept 153                                  -- Scout Galiaan
+  sethome "Sentinel Hill"                     -- Innkeeper Heather, beside Scout Galiaan: the walks back from the farms
   accept 92742                                -- Alba Fairmoon, beside Scout Galiaan
   accept 92744
 
@@ -325,7 +326,6 @@ step Sentinel Hill
   accept 13
   turnin 102                                  -- Captain Danuvin
   turnin 153                                  -- Scout Galiaan
-  sethome "Sentinel Hill"
   turnin 92742                                -- Alba Fairmoon
   turnin 92744
   accept 92745
@@ -401,7 +401,7 @@ step The Tome of Divinity
   zone Stormwind City
   tip Duthorian Rall and Gazin Tenorm are in the Cathedral of Light; Stephanie Turner stands in the Trade District and asks for ten Linen Cloth (humanoids drop it; the Auction House sells it).
   turnin 1641 direct only Human -- Duthorian Rall
-  accept 1642 only Human -- Right-click the Tome of Divinity he gives you
+  accept 1642 item 6775 only Human -- Right-click the Tome of Divinity he gives you
   turnin 1642 only Human -- Duthorian Rall
   accept 1643 only Human
   turnin 1643 only Human -- Stephanie Turner, Trade District
@@ -456,21 +456,21 @@ step Gelman Stonehand
   when onquest 97923
   when complete 97923
   zone Stormwind City
-  complete 97923 @58.95,37.79                 -- talk to the trainer
+  complete 97923 @58.95,37.79 map 1453 live -- talk to the trainer
   turnin 97923                                -- Gelman Stonehand, Dwarven District: Camping 101: Mining
 
 step Sprite Jumpsprocket
   when onquest 97918
   when complete 97918
   zone Stormwind City
-  complete 97918 @61.76,30.48                 -- talk to the trainer
+  complete 97918 @61.76,30.48 map 1453 live -- talk to the trainer
   turnin 97918                                -- Sprite Jumpsprocket, Dwarven District: Camping 101: Engineering
 
 step Betty Quin
   when onquest 97917
   when complete 97917
   zone Stormwind City
-  complete 97917 @52.92,73.96                 -- talk to the trainer
+  complete 97917 @52.92,73.96 map 1453 live -- talk to the trainer
   turnin 97917                                -- Betty Quin: Camping 101: Enchanting
 
 step Jennea Cannon

@@ -83,7 +83,8 @@ return {
 
 	-- Step 16: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "No hiciste esto en la visita anterior de la ruta a esta zona: ahora va primero. Es rápido y abre las misiones que le siguen.\n{npc:2986} espera en la meseta justo al noreste de {area:484}, cruzando los puentes de cuerda.\nPara {quest:1149}, camina hasta el final de los tablones a su lado y salta: aterrizas a salvo.",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
+	["the end of the planks"] = "el final de las tablas",
 
 	-- Step 17: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post
@@ -228,7 +229,7 @@ return {
 
 	-- Step 44: Thunder Axe Fortress
 	-- {area:599} Thunder Axe Fortress · {item:6436} Burning Gem · {item:6435} Infused Burning Gem · {npc:13019} Burning Blade Seer · {item:20310} Flayed Demon Skin · {object:176581} Hand of Iruxos Crystal · {npc:11876} Demon Spirit · {zone:1443} Desolace
-	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "",
+	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "{area:599} está al este. El {item:6436} llena una {item:6435} con un sectario del Filo Ardiente al que le bajaste la vida, antes de que muera. {npc:13019} está en el piso superior de la fortaleza con el Cetro. Los sectarios también sueltan de vez en cuando una {item:20310} (1-5%), que inicia una misión. El {object:176581} rojo espera: su {npc:11876} es de nivel 37, y la segunda visita a {zone:1443} vuelve por él.",
 	["On the top floor"] = "En el piso superior",
 
 	-- Step 45: Sargeron
@@ -294,7 +295,7 @@ return {
 
 	-- Step 55: Rackmore's Log
 	-- {object:177787} Rackmore's Log · {npc:11863} Azore Aldamort
-	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "",
+	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "{object:177787} está en el suelo justo al suroeste de la torre de {npc:11863}, de camino a la orilla, y sus dos llaves solo caen mientras su misión está en el registro.",
 
 	-- Step 56: Clam beds
 	["Clam beds"] = "Bancos de almejas",
@@ -358,6 +359,7 @@ return {
 	-- ["West of Freewind Post, below {area:2097}, the harpies of {area:487} (28-30). The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s; her {quest:98069} lie on the ground along the foot of the cliff and in the cave up on top. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her, for {npc:2986}'s claw."] = "Al oeste del Poblado Viento Libre, bajo {area:2097}, están las arpías de {area:487} (28-30). Las arpías chillonas, Plumas Pícaras y clamavientos de ahí son para {npc:4877}; sus {quest:98069} están en el suelo al pie del acantilado y en la cueva de arriba. {npc:4490} (31) camina entre ellas: despeja las arpías a su alrededor antes de atraerla, para la garra de {npc:2986}.",
 	-- ["West of them the silithid swarm the dig site. Searchers and Hive Drones walk among the mounds; the Invaders (34-35) stay inside the hive cave. The first silithid you kill drops a {item:5877}: open it.\nCareful: Hive Drones call for help when they fall to 20% health."] = "Al oeste de ellos, los silítidos infestan la excavación. Los buscadores y los zánganos de colmena caminan entre los montículos; los invasores (34-35) se quedan dentro de la cueva de la colmena. El primer silítido que mates suelta un {item:5877}: ábrelo.\nCuidado: Los zánganos de colmena piden ayuda cuando bajan al 20% de salud.",
 	-- ["West to Shadowprey: your hearthstone is bound there."] = "Al oeste, a Aldea Cazasombras: tu piedra de hogar está vinculada allí.",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "No hiciste esto en la visita anterior de la ruta a esta zona: ahora va primero. Es rápido y abre las misiones que le siguen.\n{npc:2986} espera en la meseta justo al noreste de {area:484}, cruzando los puentes de cuerda.\nPara {quest:1149}, camina hasta el final de los tablones a su lado y salta: aterrizas a salvo.",
 	-- ["grind on {npc:4143}"] = "farmea {npc:4143}",
 	-- ["grind on {npc:4635}"] = "farmea {npc:4635}",
 	-- ["{item:14523}, on the {object:176581}"] = "{item:14523}, en {object:176581}",

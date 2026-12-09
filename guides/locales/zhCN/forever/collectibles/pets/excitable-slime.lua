@@ -14,10 +14,10 @@ return {
 
 	-- Step 2: WRIGGLE.
 	-- {npc:269452} Excitable Slime · {npc:4612} Boyle · {quest:97583} WRIGGLE.
-	["An {npc:269452}, a little critter in the canal water beside {npc:4612}, offers {quest:97583} only after many /dance emotes at it, and it takes the sludge only while it still dances."] = "",
+	["An {npc:269452}, a little critter in the canal water beside {npc:4612}, offers {quest:97583} only after many /dance emotes at it, and it takes the sludge only while it still dances."] = "{npc:269452} 是 {npc:4612} 旁边运河水里的一种小动物。反复对它使用 /dance，等它给你任务「{quest:97583}」后，趁它还在跳舞时交营养丰富的泥浆怪淤泥。",
 	-- {npc:269452} Excitable Slime · {quest:97583} WRIGGLE.
-	["/dance at an {npc:269452} until it dances back and offers {quest:97583}"] = "",
-	["/dance with the slime again if it seems tired"] = "",
+	["/dance at an {npc:269452} until it dances back and offers {quest:97583}"] = "对一只 {npc:269452} 反复使用 /dance，直到它也跳起舞来并给你 {quest:97583}",
+	["/dance with the slime again if it seems tired"] = "如果软泥怪看起来累了，再对它使用 /dance",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Find an {npc:269452}, a little critter in the canal water beside {npc:4612}, target it and /dance at it, again and again, until it dances back and offers {quest:97583}; this takes many tries. Hand in the sludge right away. If the slime seems tired, /dance with it again before you hand in."] = "在 {npc:4612} 旁边的运河水中找一只 {npc:269452}，它是小型环境生物；选中它，反复对它使用 /dance，直到它也跳舞并提供 {quest:97583}；需要尝试很多次。立即交还淤泥。如果软泥怪看起来累了，交还前再与它 /dance 一次。",

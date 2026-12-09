@@ -1640,6 +1640,48 @@ emit(out)"#
 	assert!(out["zephras"].as_f64().is_some_and(|c| c > 100.0), "Zephras Isle routes on its map ({})", out["zephras"]);
 }
 
+// #4515 (Malifax) on the shipped maps: they call the Marsh Flesheaters' spot at the west end of the Misty Reed Strand
+// (Swamp of Sorrows 62.00,83.30, z 12.1) the Blasted Lands, 25 yd from the Swamp's own ground. From west of Stonard
+// (35.55,62.39) a plan before the player's walk is measured (no walkCost: the first plan, or one after moving on) went
+// by the pass into the Blasted Lands and back; with the strand's own crossing it walks across the swamp, measured or not.
+#[test]
+fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_the_blasted_lands_pass_4515() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.setLevel(47)
+		local function at(map, x, y)
+			local c, pos = C_Map.GetWorldPosFromMapPos(map, CreateVector2D(x / 100, y / 100))
+			return c, pos.x, pos.y
+		end
+		w.moveTo(1435, 35.55, 62.39)
+		w.z = 28
+		N.SetTarget(1435, 62.00, 83.30, "Kill Marsh Flesheater", "e", nil, 12.1)
+		for _ = 1, 100 do stub.advance(0.05); aim() end -- the walking maps around are read
+		local c, tx, ty = at(1435, 62.00, 83.30)
+		local _, sx, sy = at(1435, 35.55, 62.39)
+		local function plan(walkCost)
+			local legs = N.PlanRoute({ c = c, map = 1435, wx = sx, wy = sy, z = 28, faction = 2, level = 47, speed = 7,
+				target = { c = c, map = 1435, wx = tx, wy = ty, z = 12.1, label = "Kill Marsh Flesheater" }, walkCost = walkCost })
+			local out = {}
+			for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind .. "|" .. l.label .. (l.crossing and ("|" .. l.crossing) or "") end
+			return out
+		end
+		emit({ zone = N.danger.ZoneAt(c, tx, ty), estimate = plan(nil),
+			measured = plan(function(_, _, _, start) if start then return 1114, 1114 end return 1250, 1250 end) })"#,
+		true,
+	);
+	assert_eq!(out["zone"], 1419, "the walking maps put the spot in the Blasted Lands");
+	// Across the swamp to the strand's own crossing (data/crossings.json), never through the pass near Stonard.
+	for key in ["estimate", "measured"] {
+		let legs: Vec<&str> = out[key].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
+		assert!(legs.iter().all(|l| l.starts_with("walk|")), "{key}: walks only: {legs:?}");
+		assert!(!legs.iter().any(|l| l.ends_with("|carbonite-blasted-lands--swamp-of-sorrows")), "{key}: not by the Blasted Lands pass: {legs:?}");
+		assert_eq!(legs.last().copied(), Some("walk|Kill Marsh Flesheater"), "{key}: {legs:?}");
+	}
+}
+
 // From the Crossroads to Ashenvale 40,70, Sun Rock looks close across the ridge.
 // Hold the ticket until the ground is priced, then draw the shorter checked
 // Splintertree walk rather than the straight line from either landing.
@@ -1719,6 +1761,9 @@ fn ashenvale_40_70_from_the_crossroads_the_route_lands_where_the_engines_walk_is
 
 // Both Ashenvale flights are known and affordable. The ridge reverses the choice
 // made using straight lines at one marker; neither landing reaches the other.
+// Behind the ridge at the second marker no walk reaches it from anywhere: it has no height, so its landings keep
+// their estimates (#5160) and the flight to Splintertree Post still helps; from the landing, and from anywhere no
+// ride helps, the arrow points straight with no route and says why (#3409, Fitz's ruling).
 #[test]
 fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 	skip_unless_ready!();
@@ -1747,7 +1792,12 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 				local legs, ci = N.GetRoute()
 				if legs and legs[ci].kind == "fly" then
 					local n, cost = legs[ci].to, N.walk.Measured(c, tx, ty, false, tz)
-					assert(not refused and cost and type(cost(c, n.wx, n.wy, false, n.z)) == "number", "sold an unchecked landing")
+					if refused then
+						assert(cost and cost(c, n.wx, n.wy, false, n.z) == nil and N.walk.Dry(c, tx, ty, false, tz),
+							"flew on a landing's estimate before every walk came back dry")
+					else
+						assert(cost and type(cost(c, n.wx, n.wy, false, n.z)) == "number", "sold an unchecked landing")
+					end
 				end
 				stub.advance(.05); aim()
 			end
@@ -1757,7 +1807,7 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 				local n = by[id]
 				local price, _, policy = cost(c, n.wx, n.wy, false, n.z)
 				if refused then
-					assert(price == false, "landing did not explicitly refuse the walk")
+					assert(price == nil, "a landing no walk was found from keeps its estimate")
 				else
 					assert(type(price) == "number" and policy.profile == "Horde" and policy.walkLevel == 1)
 					straight[id] = flightTime(id) + 1.25*dist(n.wx, n.wy, tx, ty)/7
@@ -1767,8 +1817,19 @@ fn ashenvale_west_of_astranaar_prices_safe_walks_before_suggesting_a_flight() {
 			local legs, ci = N.GetRoute()
 			local drawn = N.GetRouteGeometry().legs
 			if refused then
+				-- The flight, then the last stretch straight.
+				assert(legs and legs[ci].kind == "fly" and legs[ci].to.id == 61 and #legs == ci + 1 and legs[ci+1].kind == "walk")
+				assert(drawn[#drawn].kind == "walk" and #drawn[#drawn].pts == 2)
 				-- #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
-				assert(not legs and aim().state == "travel" and N.noWalk ~= nil and #drawn == 1)
+				local function straightWithNote(at)
+					for _ = 1, 600 do stub.advance(.05); aim() end
+					assert(not N.GetRoute() and aim().state == "travel" and N.noWalk ~= nil and #N.GetRouteGeometry().legs == 1, at)
+				end
+				place(by[61].map, by[61].wx, by[61].wy)
+				straightWithNote("landed at Splintertree Post")
+				local _, nx, ny = C.MapToWorld(1440, 37, 73)
+				place(1440, nx, ny)
+				straightWithNote("no ride helps")
 			else
 				assert(straight[58] < straight[61] and measured[58] > measured[61], "terrain must reverse the landing")
 				assert(legs[ci].kind == "fly" and legs[ci].to.id == 61 and legs[ci+1].engine == "path")
@@ -2371,6 +2432,191 @@ fn ruins_of_lordaeron_at_the_portal_on_the_undercitys_map_the_route_walks_to_it_
 	);
 	assert_eq!(out["map"], serde_json::json!(1458), "the client reports the Undercity's map there");
 	assert_eq!(strs(&out["route"]), ["walk|Ruins of Lordaeron"], "one walk to the portal");
+}
+
+// The Undercity's levels change with the subzone, on the same spot of the map: the entrance hall ("Ruins of
+// Lordaeron", z 60) lies over the Trade Quarter's ring (z -43). A subzone change there plans the journey again, as any
+// other: held as a doorway's (within 50 yd of where the route was planned), the route planned in the hall stayed, and
+// on the ring under it the arrow went on along a straight walk to Brill instead of to the lift. Steps to and fro in the
+// hall flap the subzone as a doorway does.
+#[test]
+fn undercity_from_the_entrance_hall_down_to_the_trade_quarter_on_the_same_spot_the_walk_to_brill_is_planned_again_and_rides_a_lift_up() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(31)
+		w.faction = "Horde"
+		IsIndoors = function() return 1 end
+		local function settle(n) for _ = 1, n do aim() stub.advance(0.05) end end
+		local function route()
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label:match("^[^\n]+") end
+			return out
+		end
+		place(1458, 1590, 239, 60) -- the entrance hall, on its floor
+		w.setZone("Undercity", "Ruins of Lordaeron")
+		N.SetTarget(1420, 61.9, 52.3, "Brill")
+		settle(200)
+		for i = 1, 6 do
+			place(1458, 1590 + (i % 2) * 3, 239, 60)
+			w.setZone("Undercity", i % 2 == 1 and "" or "Ruins of Lordaeron")
+			stub.fire("ZONE_CHANGED_INDOORS")
+			settle(20)
+		end
+		-- The Trade Quarter's ring under the hall, on the same spot of the map.
+		place(1458, 1590, 239, -43)
+		w.setZone("Undercity", "Trade Quarter")
+		settle(60)
+		emit({ ring = route() })"#,
+		true,
+	);
+	let ring = strs(&out["ring"]);
+	assert_eq!(ring.first().map(String::as_str), Some("walk|Walk to the lift"), "on the ring the walk goes to the lift: {}", ring.join(", "));
+	assert!(ring.iter().any(|l| l == "lift|Ride the elevator up"), "and up it: {}", ring.join(", "));
+}
+
+// Following the arrow into the Undercity from Brill, as a client with no height (Forever's): the client's map is the
+// Undercity's from the Ruins of Lordaeron's gate on, its subzone the walking maps' area of the surface under the player
+// (the last one named while none is, in the lift's shaft), indoors under the Ruins; 7 yd a second toward the arrow's aim
+// on the walking maps' surface nearest the last height, and a lift leg's ride taken at its boarding landing. With the
+// hall's subzone changes held as a doorway's, the route planned at the Ruins' gate was never planned again: at the
+// south lift's top landing the arrow went back and forth between the walk through the lift and the walk to the goal
+// every second (194 times in 300 s, to Carendin Halgar and to Jorah Annison), and never took the lift.
+const FOLLOW_UNDERCITY: &str = r#"
+local G, P = stub.navNs.PathGrid, stub.navNs.Path
+local function ground(c, x, y, h)
+	local st = G.State(c)
+	local k, lc
+	if st then k, lc = G.locate(st, x, y) end
+	if not k then return nil end
+	local n = G.snap(st, k, lc, x, y, h)
+	return n and G.zOf(G.grid(st, k), n) or nil
+end
+local surf, areas = {}, {}
+local function subzone(x, y, z)
+	local n = P.SurfacesAt(0, x, y, surf, areas)
+	local best, bd = nil, 4
+	for i = 1, n or 0 do
+		local d = math.abs(surf[i] - z)
+		if d <= bd and areas[i] and areas[i] ~= 0 then best, bd = i, d end
+	end
+	return best and P.AreaName(0, areas[best]) or nil
+end
+local function key()
+	local legs, ci = N.GetRoute()
+	local l = legs and legs[ci or 1]
+	if not l then return "-" end
+	return string.format("%d:%s:%s", #legs - (ci or 1), l.kind, l.to and l.to.wx and string.format("%d,%d", floor(l.to.wx / 15 + 0.5), floor(l.to.wy / 15 + 0.5)) or "?")
+end
+function intoUndercity(sx, sy, sz, gx, gy, gz, secs)
+	N.ClearTarget()
+	place(1458, 1500, 100, 0)
+	stub.advance(5)
+	local x, y, z = sx, sy, ground(0, sx, sy, sz) or sz
+	local zone, sub, inside
+	local function put()
+		local uc = x <= 1877.9 and x >= 1237.8 and y >= -86.2 and y <= 873.2
+		local s = subzone(x, y, z)
+		local indoors = ((uc and z < 40) or (s and z < 80)) and 1 or nil
+		IsIndoors = function() return indoors end
+		place(uc and 1458 or 1420, x, y, 0)
+		local zn = uc and "Undercity" or "Tirisfal Glades"
+		local sn = s or (uc and sub) or ""
+		if zn ~= zone or sn ~= sub then
+			zone, sub = zn, sn
+			w.setZone(zn, sn)
+		end
+		if indoors ~= inside then
+			inside = indoors
+			stub.fire("ZONE_CHANGED_INDOORS")
+		end
+	end
+	put()
+	stub.fire("ZONE_CHANGED_NEW_AREA")
+	stub.advance(1)
+	N.Sample()
+	local mx, my = C.WorldToMap(0, gx, gy, 1458)
+	N.SetTarget(1458, mx, my, "Goal", "l", nil, gz)
+	for _ = 1, 100 do N.Sample() stub.advance(0.05) end
+	local still, flips, hist, last, rides, ridden = 0, 0, {}, nil, 0, {}
+	local function done(r)
+		r.flips, r.rides, r.left, r.dz = flips, rides, floor(dist(x, y, gx, gy)), floor(z - gz + 0.5)
+		return r
+	end
+	for t = 1, secs do
+		for _ = 1, 20 do N.Sample() stub.advance(0.05) end
+		local k = key()
+		if last and k ~= last then
+			for j = #hist, 1, -1 do
+				local h = hist[j]
+				if t - h[1] > 30 then break end
+				if h[2] == k and h[3] == last then flips = flips + 1 break end
+			end
+			hist[#hist + 1] = { t, last, k }
+		end
+		last = k
+		if dist(x, y, gx, gy) <= 10 and math.abs(z - gz) <= 6 then return done({ arrived = t }) end
+		local legs, ci = N.GetRoute()
+		local leg = legs and legs[ci or 1]
+		local _, _, _, dn, dw = N.Sample()
+		local lk = leg and leg.kind == "lift" and leg.from and leg.from.wx and leg.to and leg.to.wx
+			and string.format("%d,%d>%d,%d", floor(leg.from.wx), floor(leg.from.wy), floor(leg.to.wx), floor(leg.to.wy))
+		if lk and not ridden[lk] and dist(x, y, leg.from.wx, leg.from.wy) <= 8 then
+			ridden[lk], rides, still = true, rides + 1, 0
+			x, y = leg.to.wx, leg.to.wy
+			z = ground(0, x, y, leg.to.z or z) or leg.to.z or z
+		else
+			if lk and ridden[lk] then
+				local nx = legs[(ci or 1) + 1]
+				if nx and nx.to and nx.to.wx then dn, dw = nx.to.wx - x, nx.to.wy - y end
+			elseif not dn and lk then
+				dn, dw = leg.from.wx - x, leg.from.wy - y
+			end
+			if not dn then return done({ arrived = false, noAim = t }) end
+			local da = sqrt(dn * dn + dw * dw)
+			if da < 0.5 then still = still + 1 else still = 0 end
+			if still >= 5 then return done({ arrived = false, stalled = t }) end
+			if da > 0 then
+				local step = math.min(7, da)
+				x, y = x + dn / da * step, y + dw / da * step
+			end
+			z = ground(0, x, y, z) or z
+		end
+		put()
+	end
+	return done({ arrived = false })
+end
+"#;
+
+#[test]
+fn undercity_following_the_arrow_in_from_brill_to_the_inn_and_the_magic_quarter_the_route_never_goes_back_and_forth() {
+	skip_unless_ready!();
+	let out = run(
+		&[
+			FOLLOW_UNDERCITY,
+			r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Undead"
+		w.setLevel(31)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		-- From Brill's road (Gallows' End Tavern) to Innkeeper Norman, Carendin Halgar and Jorah Annison (their spawns).
+		emit({
+			norman = intoUndercity(2262, 236, 34, 1635.4, 223.3, -43, 200),
+			carendin = intoUndercity(2262, 236, 34, 1711.6, 57.2, -62.2, 220),
+			jorah = intoUndercity(2262, 236, 34, 1635.4, 144.9, -62.1, 220),
+		})"#,
+		]
+		.concat(),
+		true,
+	);
+	for goal in ["norman", "carendin", "jorah"] {
+		assert!(f(&out[goal]["flips"]) <= 1.0, "to {goal}, the route goes back and forth {} times: {}", out[goal]["flips"], out[goal]);
+	}
+	for goal in ["norman", "carendin"] {
+		assert!(out[goal]["arrived"].as_f64().is_some(), "following the arrow gets the player to {goal}, on the lift: {}", out[goal]);
+		assert!(f(&out[goal]["rides"]) >= 1.0, "to {goal}, down a lift: {}", out[goal]);
+	}
 }
 
 // Fitz's spot (2026-10-23): the Trade Quarter's centre, 12 yd on the map from the crossing's end in the entrance hall
@@ -5002,6 +5248,60 @@ fn travel_4227_a_flight_master_left_behind_stays_out_while_the_player_is_away_fr
 	assert!(legs.iter().all(|l| !l.contains("Southshore")), "no leg names Southshore: {}", legs.join(" / "));
 }
 
+/// #4413 (cjtylr), an Alliance level 54 Hunter at Talrendis Point (Azshara 11.41,76.45) to hand in Haze of Evil to
+/// Muigin at Marshal's Refuge (Un'Goro Crater 42.90,9.60), with the 13 flight paths the report lists on Kalimdor. The
+/// target is set at Gadgetzan's flight master and the player flies away to Talrendis Point (Travel.TakeOff and
+/// Travel.Landed, as the taxi's start and end call them), so Gadgetzan is left behind for that target (#1890).
+/// Gadgetzan was then left out of the plans whole, and with it every flight to Marshal's Refuge, which the Alliance
+/// reach only by way of Gadgetzan: the reported travel line was "Fly to Thalanaar 6:48 · Ride to Thousand Needles … ·
+/// Ride to Tanaris 10:16 … · Ride to Un'Goro Crater …". The flight to Marshal's Refuge passes over Gadgetzan; it never
+/// lands there or leaves from it.
+#[test]
+fn travel_4413_a_flight_master_left_behind_is_still_flown_over_talrendis_point_flies_to_marshals_refuge() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.setLevel(54)
+		w.learnSkill(762, "Riding", 75, 75)
+		local known = {}
+		for _, id in ipairs({ 26, 27, 28, 31, 32, 33, 37, 39, 41, 49, 64, 79, 80 }) do known[id] = true end
+		Polestar.CharState().flags.taxi = known
+		Polestar.CharState().flags.taxiSeen = { [1] = true }
+		local T = N.travel
+		local gadgetzan, talrendis = N.GetTaxiNode(39), N.GetTaxiNode(64)
+		local function settle()
+			T.Replan()
+			for _ = 1, 400 do stub.advance(0.05); aim() end
+			local legs, ci = N.GetRoute()
+			local list = {}
+			for i = ci or 1, #(legs or {}) do
+				local l, stops = legs[i], {}
+				for _, s in ipairs(l.stops or {}) do stops[#stops + 1] = s.id end
+				list[#list + 1] = { leg = l.kind .. "|" .. tostring(l.label), stops = stops }
+			end
+			return list
+		end
+		place(1446, gadgetzan.wx, gadgetzan.wy, gadgetzan.z)
+		N.SetTarget(1449, 42.90, 9.60, "Muigin", "l")
+		T.TakeOff()
+		place(1447, talrendis.wx, talrendis.wy, talrendis.z)
+		T.Landed()
+		w.moveTo(1447, 11.41, 76.45)
+		w.z = nil
+		emit(settle())"#,
+		true,
+	);
+	let legs: Vec<String> = out.as_array().expect("a route").iter().map(|l| l["leg"].as_str().unwrap_or("").to_string()).collect();
+	assert!(legs.iter().all(|l| !l.contains("Thalanaar") && !l.starts_with("walk|Ride to Tanaris")), "no flight to Thalanaar, no ride through Tanaris: {}", legs.join(" / "));
+	let fly = out.as_array().unwrap().iter().find(|l| l["leg"].as_str().is_some_and(|s| s.starts_with("fly|"))).unwrap_or_else(|| panic!("a flight: {}", legs.join(" / ")));
+	assert_eq!(fly["leg"], "fly|Fly to Marshal's Refuge", "{}", legs.join(" / "));
+	let stops: Vec<i64> = fly["stops"].as_array().unwrap().iter().map(|s| s.as_i64().unwrap()).collect();
+	assert_eq!((stops.first(), stops.last()), (Some(&64), Some(&79)), "from Talrendis Point to Marshal's Refuge: {stops:?}");
+	assert!(stops[1..stops.len() - 1].contains(&39), "over Gadgetzan: {stops:?}");
+	assert_eq!(legs.last().map(String::as_str), Some("walk|Muigin"), "then the walk to Muigin: {}", legs.join(" / "));
+}
+
 /// #4035 (Dillon, Human Priest 45, 0.4.2.2): the Magenta Cap Clusters grow in the Uldaman dig's tunnels under the
 /// Badlands' northern edge, below ground the walking maps give to Loch Modan (the hills above them). 0.4.2.2's planner
 /// put such a target in Loch Modan, so from the Badlands it sent the player up the pass into Loch Modan and back
@@ -5228,4 +5528,257 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 	assert_eq!(out["legs"], serde_json::json!(["walk|Walk to Nyrill", "portal|Ask Nyrill to teleport you to Sanath Lim-yo's camp", "walk|Jediga"]), "to Nyrill, ask him, then on to Jediga: {out}");
 	assert!(f(&out["searches"]) >= 1.0, "the walk to Nyrill is searched on the maps: {out}");
 	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
+}
+
+/// #5358 (Akuma), #5152, #4996, Azshara: at Sanath Lim-yo's camp, 345 yd under Archmage Xylem's plateau, the route
+/// first took Sanath's teleport, then dropped it for a walk straight up the cliffs once the walk from the teleport's
+/// landing was measured along its path (456 yd), and kept that walk though the arrow's search found none: the router's
+/// strict searches say "no safe walking route", which never reached the planner. Now it does, the straight line weighs
+/// three times its cost against the landing's measured walk, and the route stays the teleport. From Valormok, farther
+/// off, the route walks to Sanath for it, never up to Nyrill on the plateau and down and up again.
+#[test]
+fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_teleport_5358() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Orc", "Orc"
+		w.setLevel(55)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		local function trip(x, y, z)
+			place(1447, x, y, z)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.SetTarget(1447, 29.27, 40.26, "Archmage Xylem", nil, nil, 304.8)
+			local seen = {}
+			for _ = 1, 200 do
+				N.Sample(); stub.advance(0.05)
+				local legs, ci = N.GetRoute()
+				local t = {}
+				for i = ci or 1, #(legs or {}) do t[#t + 1] = legs[i].kind .. "|" .. (legs[i].to and legs[i].to.name or "") end
+				local s = table.concat(t, ",")
+				if s ~= seen[#seen] then seen[#seen + 1] = s end
+			end
+			return seen
+		end
+		emit({ camp = trip(3650.4, -4705, 120), valormok = trip(3661.5, -4390.1, 106) })"#,
+		true,
+	);
+	let last = |k: &str| out[k].as_array().and_then(|a| a.last()).and_then(|s| s.as_str()).unwrap_or("").to_string();
+	assert!(last("camp").contains("portal|Azshara Tower"), "from the camp, Sanath's teleport: {out}");
+	assert!(last("valormok").contains("portal|Azshara Tower"), "from Valormok, Sanath's teleport: {out}");
+	assert!(!last("valormok").contains("Nyrill"), "never up to Nyrill and down again: {out}");
+}
+
+// #4752 (Rek, Krol'dok Stronghold's pick-up guide): from the mine's mouth players use (27.60,36.84 in the
+// Riverglades), the Ogre Miners' goal was their Codex place, the middle of their spawns (26.6,34.3) with no height:
+// it lies in the rock between the mine's tunnels, where the grid has only the hill's floors (244 to 250), so the
+// walk went over the hill. The place now stands on the nearest miner (26.97,34.68, at 181.6 on the mine's floor)
+// and is walked to in through the mouth.
+#[test]
+fn krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Scourge"
+		w.setLevel(44)
+		place(2548, -7657.8, -3230.3, 180)
+		stub.advance(1)
+		local function walk(x, y, z)
+			N.ClearTarget()
+			local before = #finds
+			N.SetTarget(2548, x, y, "Ogre Miner", nil, "npc", z)
+			for _ = 1, 400 do aim(); stub.advance(0.05); if #finds > before and finds[#finds].done then break end end
+			local rec = finds[#finds]
+			local pts = rec and rec.points
+			local yards, top = 0, 0
+			for i = 2, #(pts or {}) do yards = yards + dist(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y) end
+			for _, p in ipairs(pts or {}) do if p.z and p.z > top then top = p.z end end
+			return { yards = math.floor(yards + 0.5), top = top, n = pts and #pts or 0 }
+		end
+		emit({ miner = walk(26.97, 34.68, 181.6), middle = walk(26.6, 34.3, nil) })"#,
+		true,
+	);
+	let miner = &out["miner"];
+	assert!(f(&miner["n"]) >= 2.0, "a walk: {out}");
+	assert!(f(&miner["top"]) < 200.0, "in through the mouth, never over the hill (240 to 250): {out}");
+	assert!(f(&miner["yards"]) <= 150.0, "about 120 yd: {out}");
+	assert!(f(&out["middle"]["top"]) > 200.0, "to the middle of the spawns, the walk goes over the hill: {out}");
+}
+
+// ---- floor while walking (#4953): tools/lib/nav/eval/pathing.json's `walk` routes ----
+
+/// One walk route of tools/lib/nav/eval/pathing.json walked by a player with no height from the game, as on Forever.
+/// The route's line is the engine's (Path.FindSync, Balanced, from and to with the route's heights, as `nav eval` draws
+/// it), cut every 2 yd; each sample's floor is the map's surface nearest the line's height there (within 3 yd, else the
+/// line's height), indoors when that surface is of an indoor class outside the open-sky capitals (Stormwind, Orgrimmar,
+/// Thunder Bluff, Darnassus: IsIndoors is false on their streets). The player stands on the target's guide spot's
+/// way: placed at each sample 0.25 s apart on the smallest zone map holding it, the target set at the route's end with
+/// its height (a guide goal at an NPC). Each step records the floor Polestar tracks (Walk.Floor), the arrow's state
+/// and aim, and the aim's height on the arrow's last path. Emits { line, steps = [{ x, y, z, indoors, fz, state, ax,
+/// ay, az }], finds, final }.
+const FLOORWALK: &str = r#"
+local R = __ROUTE__
+local OPEN_SKY = { [1453] = true, [1454] = true, [1456] = true, [1457] = true }
+local function worldEnd(e)
+	if e.uiMap then
+		local c, pos = C_Map.GetWorldPosFromMapPos(e.uiMap, CreateVector2D(e.x / 100, e.y / 100))
+		return c, pos.x, pos.y, e.z
+	end
+	return R.map, e[1], e[2], e[3]
+end
+-- The smallest zone map (type 3) holding the world point, else the continent's map.
+local function mapAt(c, x, y)
+	local best, area
+	for id, m in pairs(w.maps) do
+		if m.c == c and m.top and (m.mapType or 3) == 3 then
+			local inX = (x - m.top) * (x - m.bottom) <= 0
+			local inY = (y - m.left) * (y - m.right) <= 0
+			local a = math.abs((m.bottom - m.top) * (m.right - m.left))
+			if inX and inY and (not area or a < area) then best, area = id, a end
+		end
+	end
+	return best or (c == 0 and 1415 or 1414)
+end
+local c, fx, fy, fz = worldEnd(R.from)
+local _, tx, ty, tz = worldEnd(R.to)
+w.faction = R.profile or (c == 0 and "Alliance" or "Horde")
+w.setLevel(60)
+local startMap = mapAt(c, fx, fy)
+place(startMap, fx, fy, 0)
+local goalMap = mapAt(c, tx, ty)
+local gx, gy = C.WorldToMap(c, tx, ty, goalMap)
+assert(N.SetTarget(goalMap, gx, gy, "Goal", nil, "npc", tz))
+for _ = 1, 600 do aim(); stub.advance(0.05); if finds[#finds] and finds[#finds].done then break end end
+local line = E.FindSync(c, { x = fx, y = fy, z = fz }, { x = tx, y = ty, z = tz }, { profile = w.faction, style = "balanced" })
+if not line or #line < 2 then emit({ line = false }); return end
+-- The samples: every 2 yd of the line, on the map's surface nearest the line's height.
+local out, T = {}, {}
+for i = 2, #line do
+	local a, b = line[i - 1], line[i]
+	local n = math.max(1, math.ceil(dist(a.x, a.y, b.x, b.y) / 2))
+	for s = (i == 2 and 0 or 1), n do
+		local t = s / n
+		local x, y = a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t
+		local zl = (a.z and b.z) and a.z + (b.z - a.z) * t or a.z or b.z
+		local k
+		for _ = 1, 40 do
+			k = E.SurfacesAt(c, x, y, out)
+			if k then break end
+			stub.advance(0.05)
+		end
+		local z, indoors, gap = zl, false, 3
+		for j = 1, k or 0 do
+			if zl and math.abs(out[j] - zl) <= gap then z, gap, indoors = out[j], math.abs(out[j] - zl), out[-j] >= 2 end
+		end
+		local m = mapAt(c, x, y)
+		T[#T + 1] = { x = x, y = y, z = z, indoors = indoors and not OPEN_SKY[m], map = m }
+	end
+end
+-- The height on the arrow's last answered path at its point nearest (x, y).
+local function pathZ(x, y)
+	local rec
+	for k = #finds, 1, -1 do if finds[k].done and finds[k].points then rec = finds[k]; break end end
+	if not rec then return nil end
+	local best, bz = math.huge, nil
+	for k = 2, #rec.points do
+		local a, b = rec.points[k - 1], rec.points[k]
+		local dx, dy = b.x - a.x, b.y - a.y
+		local l2 = dx * dx + dy * dy
+		local t = l2 > 0 and math.max(0, math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / l2)) or 0
+		local d = dist(a.x + dx * t, a.y + dy * t, x, y)
+		if d < best and a.z and b.z then best, bz = d, a.z + (b.z - a.z) * t end
+	end
+	return bz
+end
+local steps = {}
+for i, p in ipairs(T) do
+	w.indoors = p.indoors
+	place(p.map, p.x, p.y, 0)
+	stub.advance(0.25)
+	local a = aim()
+	local tracked = N.walk.Floor(c, p.x, p.y)
+	steps[i] = { x = r1(p.x), y = r1(p.y), z = p.z and r1(p.z), indoors = p.indoors, fz = tracked and r1(tracked), state = a.state,
+		ax = a.x and r1(a.x), ay = a.y and r1(a.y), az = a.x and r1(pathZ(a.x, a.y)) }
+end
+emit({ line = true, c = c, steps = steps, finds = #finds, final = aim().state })
+"#;
+
+/// The floor while walking, per walk route: right (within 4 yd of the floor walked on, Nav/Walk.lua's RISE), wrong,
+/// unknown (Walk.Floor nil), whether the arrow said Arrived at the end.
+fn floorwalk_counts(steps: &[Value]) -> (usize, usize, usize) {
+	let (mut right, mut wrong, mut unknown) = (0, 0, 0);
+	for s in steps {
+		match (s["fz"].as_f64(), s["z"].as_f64()) {
+			(Some(fz), Some(z)) if (fz - z).abs() <= 4.0 => right += 1,
+			(Some(_), Some(_)) => wrong += 1,
+			_ => unknown += 1,
+		}
+	}
+	(right, wrong, unknown)
+}
+
+/// Every `walk` route of tools/lib/nav/eval/pathing.json walked with no height from the game (FLOORWALK). The floor
+/// Polestar tracks may only get better: per route, no fewer steps on the right floor, no more on a wrong one, and a walk
+/// that arrived still arrives, against tools/lib/nav/eval/floorwalk-known.json (that list only improves: lower it in the
+/// pull request that makes a walk better). POLESTAR_FLOORWALK_OUT=<file> also writes every step, for
+/// tools/lib/nav/eval/floorwalk.js to judge the arrow's legs on our grid.
+#[test]
+fn floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildings_never_gets_worse_4953() {
+	skip_unless_ready!();
+	let root = addons_dir().parent().unwrap().to_path_buf();
+	let eval = root.join("tools/lib/nav/eval");
+	let corpus: Value = serde_json::from_str(&std::fs::read_to_string(eval.join("pathing.json")).unwrap()).unwrap();
+	let known: Value = serde_json::from_str(&std::fs::read_to_string(eval.join("floorwalk-known.json")).unwrap()).unwrap();
+	let mut report = serde_json::Map::new();
+	let mut worse = Vec::new();
+	let mut better = Vec::new();
+	for r in corpus["routes"].as_array().unwrap().iter().filter(|r| r["walk"] == true) {
+		let id = r["id"].as_str().unwrap();
+		let out = run(&FLOORWALK.replace("__ROUTE__", &to_lua(r)), true);
+		let k = &known["routes"][id];
+		assert!(k.is_object(), "{id}: not in floorwalk-known.json");
+		if out["line"] == false {
+			if k["line"] != false {
+				worse.push(format!("{id}: no line any more"));
+			}
+			report.insert(id.into(), out);
+			continue;
+		}
+		let steps = out["steps"].as_array().unwrap();
+		let (right, wrong, unknown) = floorwalk_counts(steps);
+		let arrived = out["final"] == "arrived";
+		let (kr, kw) = (k["right"].as_u64().unwrap_or(0) as usize, k["wrong"].as_u64().unwrap_or(0) as usize);
+		eprintln!("floorwalk {id}: {right}/{} right, {wrong} wrong, {unknown} unknown, {} searches, {}", steps.len(), out["finds"], out["final"]);
+		if right < kr || wrong > kw || (k["arrived"] == true && !arrived) {
+			worse.push(format!("{id}: right {right} (known {kr}), wrong {wrong} (known {kw}), arrived {arrived} (known {})", k["arrived"]));
+		} else if right > kr || wrong < kw || (k["arrived"] != true && arrived) {
+			better.push(format!("{id}: right {right}, wrong {wrong}, unknown {unknown}, arrived {arrived}"));
+		}
+		report.insert(id.into(), out);
+	}
+	if let Some(file) = std::env::var("POLESTAR_FLOORWALK_OUT").ok().filter(|f| !f.is_empty()) {
+		std::fs::write(file, serde_json::to_string(&report).unwrap()).unwrap();
+	}
+	if !better.is_empty() {
+		eprintln!("better than floorwalk-known.json (lower it): {better:?}");
+	}
+	assert!(worse.is_empty(), "the floor while walking got worse: {worse:?}");
+}
+
+/// A JSON value as a Lua table constructor.
+fn to_lua(v: &Value) -> String {
+	match v {
+		Value::Null => "nil".into(),
+		Value::Bool(b) => b.to_string(),
+		Value::Number(n) => js(n.as_f64().unwrap()),
+		Value::String(s) => lua_string(s),
+		Value::Array(a) => format!("{{ {} }}", a.iter().map(to_lua).collect::<Vec<_>>().join(", ")),
+		Value::Object(o) => format!("{{ {} }}", o.iter().map(|(k, v)| format!("[{}] = {}", lua_string(k), to_lua(v))).collect::<Vec<_>>().join(", ")),
+	}
 }

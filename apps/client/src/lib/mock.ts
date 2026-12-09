@@ -272,6 +272,10 @@ function initial(): Snapshot {
 			s.week = null;
 			s.status = { ...s.status, lastUpload: null };
 			break;
+		case 'foreign':
+			// A folder named Polestar that isn't Polestar: only Replace is offered.
+			s.addons.products[0] = { ...s.addons.products[0], installed: null, status: 'foreign' };
+			break;
 		case 'custom':
 			s.custom = { community: 'https://guides.example.net', server: 'https://data.example.net:8443' };
 			s.community.base = 'https://guides.example.net';
@@ -395,7 +399,9 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
 			p.status = 'upToDate';
 		}
 		emit();
-		return a.action === 'uninstall' ? `${p.name} removed.` : `${p.name} ${p.installed} installed. Restart the game (or /reload) to load it.`;
+		if (a.action === 'uninstall') return `${p.name} removed.`;
+		const kept = a.action === 'replace' ? " The folder named Polestar that wasn't Polestar is kept in /home/player/Games/World of Warcraft/_forever_/Interface/AddOns/.polestar-client-backup-1764547200." : '';
+		return `${p.name} ${p.installed} installed. Restart the game (or /reload) to load it.${kept}`;
 	},
 	update_all: () => commands.addon_action({ id: 'polestar', action: 'update' }),
 	check_packs: async () => {
@@ -516,7 +522,7 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
 		await sleep(1500);
 		throw 'Could not download the update: the connection was reset.';
 	},
-	diagnostics: () => ({ renderer: 'browser (vite dev, mock backend)', frameMeter: params.has('meter') }),
+	diagnostics: () => ({ renderer: 'browser (vite dev, mock backend)', frameMeter: params.has('meter'), os: 'linux x86_64' }),
 	window_ready: () => true,
 	client_log: (a) => void console.debug(a.line),
 	smoke_fault: () => undefined,
