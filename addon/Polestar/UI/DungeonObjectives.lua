@@ -1,7 +1,7 @@
 -- The current dungeon as a native All Objectives section.
 local ADDON, ns = ...
 local UI, W, L = ns.UI, ns.Widgets, ns.L
-local Dungeons, C = ns.Dungeons, ns.Compat
+local Theme, C = ns.Theme, ns.Compat
 local TR = UI.Trackers
 local Native = {}
 UI.DungeonObjectives = Native
@@ -76,6 +76,7 @@ local function makeLootRow(index)
 	row:SetScript("OnEnter", ns.Safe(function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_LEFT")
 		GameTooltip:SetHyperlink("item:" .. self.item)
+		Theme.TipDots(GameTooltip)
 		GameTooltip:Show()
 	end))
 	row:SetScript("OnLeave", hideTooltip)
@@ -158,6 +159,7 @@ local function makeBossRow(index)
 		GameTooltip:SetText(self.boss.name or L["Boss"])
 		GameTooltip:AddLine(self.defeated and L["Defeated"] or L["Defeat not confirmed for this visit"])
 		GameTooltip:AddLine(L["Click to view loot"])
+		Theme.TipDots(GameTooltip)
 		GameTooltip:Show()
 	end))
 	row:SetScript("OnLeave", hideTooltip)
@@ -176,7 +178,9 @@ local function makeWingChoice()
 	row:SetScript("OnClick", ns.Safe(function(self)
 		if C.InCombat() then return end
 		if W.MenuShown(self) then return W.HideMenu() end
-		local run = Dungeons.Run
+		local Dungeons = ns.Dungeons
+		local run = Dungeons and Dungeons.Run
+		if not run then return end
 		local parent, override = run.Key(), run.ViewOverride()
 		local wings = parent and Dungeons.Wings(parent)
 		if not wings then return end
@@ -254,8 +258,8 @@ local function deactivate()
 	ns.Fire("DUNGEON_OBJECTIVES_CHANGED", false)
 end
 
-local function eligibleTracker()
-	if TR.Get("dungeon", "nativeObjectives") ~= true or TR.Get("dungeon", "enabled") == false
+local function eligibleTracker(Dungeons)
+	if not (Dungeons and Dungeons.Run) or TR.Get("dungeon", "nativeObjectives") ~= true or TR.Get("dungeon", "enabled") == false
 		or not Dungeons.IsEnabled() or ns.Hidden() or ns.GamepadUI() then return end
 	local inside, kind = C.IsInInstance()
 	if not inside or kind ~= "party" then return end
@@ -278,7 +282,9 @@ local function paintDefeats(run)
 end
 
 local function refresh()
-	local tracker, run = eligibleTracker(), Dungeons.Run
+	local Dungeons = ns.Dungeons
+	local tracker = eligibleTracker(Dungeons)
+	local run = tracker and Dungeons.Run
 	local key = tracker and run.Key()
 	local view = key and run.ViewKey()
 	if (tracker or activeTracker) and C.InCombat() then
@@ -357,10 +363,10 @@ ns.On("SETTING_CHANGED", function(path)
 		or path == "trackers.dungeon.enabled" or path == "trackers.dungeon.nativeObjectives" then refresh() end
 end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
-	local run = Dungeons.Run
 	if not deferred then return end
-	if not run.Key() and eligibleTracker() then
-		run.Check()
+	local Dungeons = ns.Dungeons
+	if eligibleTracker(Dungeons) and not Dungeons.Run.Key() then
+		Dungeons.Run.Check()
 	end
 	refresh()
 end)
