@@ -133,7 +133,7 @@ if Q then
 					help = L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] },
 				{ kind = "toggle", key = "qol.questTimerAlerts", label = L["Timed quest alerts"], search = "timer, timed quest, countdown, time limit, time left, alarm",
 					help = L["A chat line and a sound when a timed quest has 5 minutes left, again at 1 minute, and if it fails. The guide window always shows the time left."] },
-				-- Its home is Setup > General > Sounds (UI/Sounds.lua).
+				-- Its home is Setup > Sounds (UI/Sounds.lua).
 				Ref("toggle", "qol.questTimerSound", { label = L["Sound"], child = true }),
 			},
 		},

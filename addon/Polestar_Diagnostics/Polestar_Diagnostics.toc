@@ -23,7 +23,7 @@
 # those its release lacks, and this addon is not in the release.
 ## Author: Polestar maintainers
 ## X-License: GPL-3.0-only
-## Version: 0.4.4.2
+## Version: 0.4.5
 ## Category: Polestar
 ## Group: Polestar
 ## SavedVariables: PolestarDiagnosticsDB

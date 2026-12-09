@@ -9,13 +9,14 @@
 --               ButtonFrameTemplateNoPortrait's bronze metal with Forever's
 --               offsets over SettingsFrameTemplate's translucent dark warm
 --               ground (no rock, no streaks, no marble sidebar), with
---               128-RedButton text buttons; the guide window floats frameless
---               over the world like Forever's Quest Tracker, with the primary
---               double-rod header on the navigator, the single-rod subheader
---               under the focus, bare gold icons and unboxed goal rows. The
+--               128-RedButton text buttons; the guide window wears Forever's
+--               Quest Tracker headers (the primary double-rod header on the
+--               navigator, the single-rod subheader under the focus) with
+--               bare gold icons and unboxed goal rows, and floats frameless
+--               over the world in the Transparent style. The guide window,
 --               toasts, "Play next" card and Settings group boxes wear
---               UI-Frame-Inner*'s thin bronze border over a uniform translucent
---               charcoal ground.
+--               UI-Frame-Inner*'s thin bronze border over a uniform
+--               translucent charcoal ground.
 --   "blizzard"  Blizzard Style: the same templates in the retail art that
 --               still ships with the client (ns.GameArt, by file and
 --               coordinates: SetAtlas draws Forever's there).
@@ -138,16 +139,16 @@ local KITS = {
 	-- (camelot/NineSliceLayoutOverrides.lua: the right corners 2 in, the
 	-- bottom ones 8 down) and its art's sizes (2x only: 95 a side), over
 	-- SettingsFrameTemplate's translucent dark warm ground (no rock, no
-	-- streaks, no marble sidebar). The guide window matches Forever's Quest
-	-- Tracker: frameless over the world (no outer box or solid black ground),
-	-- the primary double-rod header on the navigator with bare gold icons,
-	-- the single-rod subheader under the focus, clean gold tab labels on the
-	-- divider, and unboxed floating goal rows. Toasts (psLight), floating
-	-- cards and Settings group boxes wear UI-Frame-Inner*'s thin bronze line
-	-- over a uniform translucent charcoal ground.
+	-- streaks, no marble sidebar). The guide window wears Forever's Quest
+	-- Tracker parts: the primary double-rod header on the navigator with
+	-- bare gold icons, the single-rod subheader under the focus, clean gold
+	-- tab labels on the divider, and unboxed goal rows. The guide window,
+	-- toasts (psLight), floating cards and Settings group boxes wear
+	-- UI-Frame-Inner*'s thin bronze line over a uniform translucent charcoal
+	-- ground; in the Transparent style the guide window floats frameless
+	-- over the world (psBare: no ground, no line, no headers).
 	forever = settingsParts({
 		source = "atlas",
-		frameless = true,
 		flatInset = true,
 		bareIcons = true,
 		flushBare = true, flushPlain = true,
@@ -574,13 +575,13 @@ local function embedded(f)
 end
 
 -- True when `f` sits inside an opaque/translucent big window (Settings, Picker,
--- Hub, dialogs) rather than floating on the world (top-level or inside a
--- frameless guide window).
+-- Hub, dialogs) rather than floating on the world or on the guide window
+-- (top-level, or inside the guide window, its picker miniature or a toast).
 local function inBigWindow(f)
 	local p = f:GetParent()
 	for _ = 1, 12 do
 		if not p or p == UIParent then return false end
-		if p.psGuideWindow or p.psGuide or p.psLight or p.psMiniGuide then return false end
+		if p.psGuideWindow or p.psGuide or p.psLight then return false end
 		if p.psSkin and p.psSkin.bg then return true end
 		p = p:GetParent()
 	end
@@ -802,7 +803,7 @@ local function closeButton(f, host, kit, size, point, x, y)
 	b:ClearAllPoints()
 	b:SetPoint(point, host, point, x, y)
 	if not b.psWired then
-		b:SetScript("OnClick", function() closeWindow(f) end)
+		b:SetScript("OnClick", ns.Hook("click GameSkins b", function() closeWindow(f) end))
 		b.psWired = true
 	end
 	closeArt(b, kit, size)
@@ -812,18 +813,14 @@ end
 
 -- The guide window (and the toasts, psLight).
 local GUIDE = {
-	-- The guide window (and its edge/strip tabs and picker miniature) floats
-	-- frameless over the world like Forever's Quest Tracker (its headers and
-	-- progress bar carry the bronze art). Toasts (psLight) and standalone
-	-- docked cards keep a translucent dark warm ground inside the micro menu
-	-- box's bronze line so they read over any scene.
+	-- The guide window (its edge tabs and the picker's miniature too), the
+	-- toasts (psLight) and standalone docked cards: a translucent dark warm
+	-- ground at the window's opacity inside UI-Frame-Inner's thin bronze
+	-- line, so they read over any scene; the guide window's headers and
+	-- progress bar carry the rest of the bronze art. The Transparent style
+	-- (psBare) never comes here: the window floats frameless over the world
+	-- like Forever's Quest Tracker.
 	forever = function(f, kit)
-		if f.psGuideWindow or f.psFootOf or f.psMiniGuide then
-			P.fill(f):Hide()
-			hideKey(f, "edge")
-			hideKey(f, "slim")
-			return
-		end
 		body(f, 0.13, 0.125, 0.12, 0.84 * opacity(f))
 		local o = child(f, "edge", 0)
 		o:EnableMouse(false)
@@ -1025,8 +1022,8 @@ local function panel(f, kit)
 			-- translucent box (no opaque black inner margin).
 			body(f, 0.06, 0.058, 0.055, 0.32)
 		else
-			-- Over the world (e.g. Play next in the frameless guide window):
-			-- uniform smoky translucent charcoal matching the Settings window.
+			-- On the world or the guide window (e.g. Play next): uniform
+			-- smoky translucent charcoal matching the Settings window.
 			body(f, 0.13, 0.125, 0.12, 0.84)
 		end
 		local o = child(f, "edge", 0)
@@ -1249,7 +1246,7 @@ local function checkbox(f, kit)
 	local k = store(f)
 	if not k.checkSized then
 		k.checkSized = true
-		f:HookScript("OnSizeChanged", function() if k.check and k.check:IsShown() then size() end end)
+		f:HookScript("OnSizeChanged", ns.Hook("size GameSkins f", function() if k.check and k.check:IsShown() then size() end end))
 	end
 	-- The vanilla box lights up blue under the cursor (UI-CheckBox-Highlight,
 	-- additive); the atlas looks keep the house wash off.
@@ -1294,13 +1291,13 @@ local function scrollbar(bar, kit)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				if sf then
 					sf:SetVerticalScroll(max(0, sf:GetVerticalScroll() + dir * 40))
 					local fn = sf:GetScript("OnMouseWheel")
 					if fn then fn(sf, 0) end
 				end
-			end)
+			end))
 			b.psWired = true
 		end
 	end
@@ -1532,7 +1529,7 @@ function Theme.KitSlider(owner, s, thumb)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				local lo, hi = s:GetMinMaxValues()
 				local step = s:GetValueStep() or 1
 				local v = min(hi, max(lo, s:GetValue() + dir * (step > 0 and step or 1)))
@@ -1540,7 +1537,7 @@ function Theme.KitSlider(owner, s, thumb)
 				local fn = s:GetScript("OnValueChanged")
 				s:SetValue(v)
 				if fn then fn(s, v, true) end
-			end)
+			end))
 			b.psWired = true
 		end
 	end
@@ -1842,10 +1839,9 @@ function Theme.KitStrip(f, shown)
 		draw(t, kit, kit.strip)
 		local flip = ns.Get and ns.Get("ui.growUp") and ns.Get("ui.barsBottom")
 		local edge = flip and "TOP" or "BOTTOM"
-		local inset = kit.frameless and 0 or 4
 		t:ClearAllPoints()
-		t:SetPoint(edge .. "LEFT", f, edge .. "LEFT", inset, 0)
-		t:SetPoint(edge .. "RIGHT", f, edge .. "RIGHT", -inset, 0)
+		t:SetPoint(edge .. "LEFT", f, edge .. "LEFT", 4, 0)
+		t:SetPoint(edge .. "RIGHT", f, edge .. "RIGHT", -4, 0)
 		t:SetHeight(1)
 		return true
 	end
@@ -1926,7 +1922,7 @@ function Theme.KitStatus(b)
 		if not k.fillHooked then
 			k.fillHooked = true
 			b:HookScript("OnValueChanged", paintFill)
-			b:HookScript("OnSizeChanged", paintFill)
+			b:HookScript("OnSizeChanged", ns.Hook("size GameSkins b", paintFill))
 		end
 		paintFill(b)
 		local o = child(b, "statusFrame", 2)

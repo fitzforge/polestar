@@ -10,64 +10,64 @@ return {
 	-- {skill:393} Skinning
 	["Learn {skill:393}"] = "Aprende {skill:393}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "No hace falta nivel; un libro de {zone:2521} también la enseña.",
 
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
-	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags; every corpse needs it."] = "",
+	["Buy a {item:7005}"] = "Compra un {item:7005}",
+	["A tool: it stays in your bags; every corpse needs it."] = "Una herramienta: queda en tus bolsas; todos los cadáveres la necesitan.",
 
 	-- Step 3: Skin beasts of level 1-10 until 50
-	["Skin beasts of level 1-10 until 50"] = "",
-	["Starting-area beasts give points all the way to 75."] = "",
+	["Skin beasts of level 1-10 until 50"] = "Despelleja bestias de nivel 1-10 hasta 50",
+	["Starting-area beasts give points all the way to 75."] = "Las bestias de las zonas de inicio dan puntos hasta 75.",
 
 	-- Step 4: Train Journeyman Skinning
 	-- {skill:393} Skinning
-	["Train Journeyman {skill:393}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Train Journeyman {skill:393}"] = "Entrena {skill:393} de oficial",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Requiere habilidad 50; los instructores de las zonas de inicio no pasan de 75.",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
-	["Skin beasts of level 1-15 until 75"] = "",
+	["Skin beasts of level 1-15 until 75"] = "Despelleja bestias de nivel 1-15 hasta 75",
 
 	-- Step 6: Skin beasts of level 1-17 until 100
-	["Skin beasts of level 1-17 until 100"] = "",
-	["Higher beasts become skinnable as the skill rises."] = "",
+	["Skin beasts of level 1-17 until 100"] = "Despelleja bestias de nivel 1-17 hasta 100",
+	["Higher beasts become skinnable as the skill rises."] = "Bestias de más nivel se pueden despellejar a medida que sube la habilidad.",
 
 	-- Step 7: Skin beasts of level 10-20 until 125
-	["Skin beasts of level 10-20 until 125"] = "",
+	["Skin beasts of level 10-20 until 125"] = "Despelleja bestias de nivel 10-20 hasta 125",
 
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
-	["Needs skill 125; no points past 150 without it."] = "",
+	["Train Expert {skill:393}"] = "Entrena {skill:393} de experto",
+	["Needs skill 125; no points past 150 without it."] = "Requiere habilidad 125; sin ella no subes de 150.",
 
 	-- Step 9: Skin beasts of level 13-25 until 150
-	["Skin beasts of level 13-25 until 150"] = "",
-	["They come back fast."] = "",
+	["Skin beasts of level 13-25 until 150"] = "Despelleja bestias de nivel 13-25 hasta 150",
+	["They come back fast."] = "Reaparecen rápido.",
 
 	-- Step 10: Skin beasts of level 16-30 until 175
-	["Skin beasts of level 16-30 until 175"] = "",
-	["The cave yetis come back fast."] = "",
+	["Skin beasts of level 16-30 until 175"] = "Despelleja bestias de nivel 16-30 hasta 175",
+	["The cave yetis come back fast."] = "Los yetis de la cueva reaparecen rápido.",
 
 	-- Step 11: Skin beasts of level 18-35 until 200
-	["Skin beasts of level 18-35 until 200"] = "",
+	["Skin beasts of level 18-35 until 200"] = "Despelleja bestias de nivel 18-35 hasta 200",
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Train Artisan {skill:393}"] = "Entrena {skill:393} de artesano",
+	["Needs skill 200; no points past 225 without it."] = "Requiere habilidad 200; sin ella no subes de 225.",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
-	["Skin beasts of level 21-40 until 225"] = "",
+	["Skin beasts of level 21-40 until 225"] = "Despelleja bestias de nivel 21-40 hasta 225",
 
 	-- Step 14: Skin beasts of level 35-45 until 250
-	["Skin beasts of level 35-45 until 250"] = "",
+	["Skin beasts of level 35-45 until 250"] = "Despelleja bestias de nivel 35-45 hasta 250",
 
 	-- Step 15: Skin beasts of level 40-50 until 275
-	["Skin beasts of level 40-50 until 275"] = "",
+	["Skin beasts of level 40-50 until 275"] = "Despelleja bestias de nivel 40-50 hasta 275",
 
 	-- Step 16: Skin beasts of level 48-55 until 300
-	["Skin beasts of level 48-55 until 300"] = "",
+	["Skin beasts of level 48-55 until 300"] = "Despelleja bestias de nivel 48-55 hasta 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} (character level 5); the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it."] = "Cualquier instructor de {skill:393} de tu facción enseña Aprendiz de {skill:393} (nivel de personaje 5); la flecha elige el más cercano. Compra un {item:7005} a un mercader de objetos comerciales o de suministros generales: guárdalo en tus bolsas, no puedes despellejar sin él.",

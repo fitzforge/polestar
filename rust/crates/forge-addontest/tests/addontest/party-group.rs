@@ -189,6 +189,54 @@ emit(state())"#,
 	assert_eq!(solo[0]["step"], 4, "solo: never held");
 }
 
+// #5425: an event line that reads 0/1 while it is done, by its finished flag or by the quest's ready flag. Done for
+// you, it went to the party as 0/1, so a member whose log was in that state held your step with every goal ticked.
+// Ana's log is in the same state as yours: she sends what yours reads (Party.ReadLog). A kill line short of its count
+// under a set ready flag (#3639) still goes out as counted, and still holds.
+#[test]
+fn group_a_line_the_game_finishes_at_0_of_1_goes_to_the_party_as_done_and_holds_nothing_5425() {
+	let script = |ready_flag_only: bool| {
+		format!(
+			r#"
+local ready = {ready_flag_only}
+w.log[7].objectives[1] = {{ text = "Kobold Vermin slain", type = "event", numRequired = 1, numFulfilled = 0, finished = not ready }}
+if ready then
+	local isComplete = C_QuestLog.IsComplete
+	C_QuestLog.IsComplete = function(q) return q == 7 or isComplete(q) end
+	C_QuestLog.ReadyForTurnIn = C_QuestLog.IsComplete
+end
+stub.fire("QUEST_LOG_UPDATE")
+stub.fire("UNIT_QUEST_LOG_CHANGED", "player")
+stub.advance(1)
+local sent = P.ReadLog()[7]
+p.receive("Ana-TestRealm", "1|7:" .. sent)
+stub.advance(1)
+local s = state()
+s.sent = sent
+s.done = E.GoalDone(s.step, 1)
+emit(s)"#
+		)
+	};
+	for ready_flag_only in [false, true] {
+		let out = run(APART, &script(ready_flag_only));
+		let after = &out[0];
+		assert_eq!(after["sent"], "1/1", "a done line goes out whole (ready flag only: {ready_flag_only}): {after}");
+		assert_eq!(after["step"], 4, "nobody still needs it: on to the turn-in (ready flag only: {ready_flag_only}): {after}");
+	}
+	let short = run(
+		APART,
+		r#"
+w.log[7].objectives[1] = { text = "Kobold Vermin slain: 3/10", type = "monster", numRequired = 10, numFulfilled = 3, finished = false }
+C_QuestLog.IsComplete = function(q) return q == 7 end
+C_QuestLog.ReadyForTurnIn = C_QuestLog.IsComplete
+stub.fire("QUEST_LOG_UPDATE")
+stub.fire("UNIT_QUEST_LOG_CHANGED", "player")
+stub.advance(1)
+emit({ sent = P.ReadLog()[7] })"#,
+	);
+	assert_eq!(short[0]["sent"], "3/10", "a kill line short of its count goes out as counted, ready flag or not");
+}
+
 #[test]
 fn group_a_goal_row_offers_share_when_a_member_lacks_its_quest_and_the_party_line_toggles_the_panel() {
 	let out = run(

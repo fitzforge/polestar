@@ -11065,13 +11065,19 @@ function Own.passAdded()
 	-- A goal the update moved back from a place at or before that one was
 	-- there in the old guide too: the player's place is still that step
 	-- (Western Plaguelands' Layo Starstrike, moved before Cenarion Hold).
+	-- Not work of a quest whose every accept here the update added
+	-- (Own.addedWork): as above, no sign of the player's place (#5637,
+	-- Duskwood from 0.4.1.1: Raven Hill's kills for The Night Watch, moved
+	-- back, read as the place; the update's accept of its next part after
+	-- them stayed, and the re-plan fed the chain back in behind the player).
 	for j = 1, P - 1 do
 		local e = not steps[j].feeder and Own.stepIn(added, j)
 		if type(e) == "table" and stepApplies(steps[j]) and not (sk and sk[j]) and not stepDone(j) then
 			local holds = false
 			for g, goal in ipairs(steps[j].goals) do
 				local h = e[Own.goalId(goal)]
-				if type(h) == "number" and h <= P and Own.holds(j, goal) and goalApplies(goal) and not unavailableFor(goal) and not goalDone(j, g, goal) then
+				if type(h) == "number" and h <= P and Own.holds(j, goal) and goalApplies(goal) and not unavailableFor(goal) and not goalDone(j, g, goal)
+					and not Own.addedWork(added, goal) then
 					holds = true
 					break
 				end
@@ -17249,14 +17255,17 @@ end
 -- Whether goal's NPC walks a long round: three or more of its Codex spawns on the goal's map, the farthest
 -- over HERE_PATROL yards from their middle (Crier Goodman's ten points through Stormwind's Trade District,
 -- #5422). Its spawn data is no place to send the player: While you're here offers it only while it is seen
--- (Own.hereDistance). Remembered per goal once the Codex answers.
+-- (Own.hereDistance). Remembered per goal once the Codex answers. The Codex is read while it is loaded, else
+-- loaded only with Lookup on (as QoL/Death.lua reads it) and never in combat.
 Own.HERE_PATROL = 100
 Own.herePatrolOf = setmetatable({}, { __mode = "k" })
 function Own.herePatrol(goal)
 	local hit = Own.herePatrolOf[goal]
 	if hit ~= nil then return hit end
 	local X = ns.Codex
-	local npc = goal.npc and goal.map and X and X.Npc and X.Npc(goal.npc)
+	if not (goal.npc and goal.map and X and X.Npc) then return false end
+	if not (X.IsLoaded and X.IsLoaded()) and not (ns.Get("lookup.enabled") and not Compat().InCombat()) then return false end
+	local npc = X.Npc(goal.npc)
 	if type(npc) ~= "table" then return false end
 	local C, n, sx, sy, c0 = Compat(), 0, 0, 0, nil
 	local xs, ys = {}, {}
@@ -19185,10 +19194,16 @@ end
 -- nearer, so rows do not jump. Allocation-free. With HERE_SHOW lines up,
 -- only those are measured. True when a line the player had clicked went
 -- (the arrow goes back to the guide). A build an evaluation queued for the
--- next frame (Own.hereLater) runs first when the poll comes before it, so
--- the poll never measures the candidates or the radius from before.
+-- next frame (Own.hereLater) runs instead when the poll comes before it, and
+-- the lines are measured at the next poll: the poll never measures the
+-- candidates or the radius from before, and a build and a measure never
+-- share a frame (after a fight, the build held back and the poll's measure
+-- made the slowest frame of a kill and its loot: 0.4.5 RC3, Fitz's probe).
 function Own.hereTick(c, px, py)
-	if Own.hereQueued then Own.hereLater() end
+	if Own.hereQueued then
+		Own.hereLater()
+		return false
+	end
 	if Own.hereOnN == 0 and Own.hereAllN == 0 and Own.hereFlyN == 0 and Own.hereGatherN == 0 and Own.hereVendorN == 0 and Own.hereTabN == 0 then return false end
 	-- On a taxi, boat or zeppelin, in an instance, hearthing or the live
 	-- step's escort: the lines shown hide and wait (Own.hereHeld), no new one
@@ -22774,10 +22789,10 @@ function Own.trainerChecked()
 end
 if hooksecurefunc then
 	for _, name in ipairs({ "SelectOption", "SelectOptionByIndex" }) do
-		if C_GossipInfo and type(C_GossipInfo[name]) == "function" then hooksecurefunc(C_GossipInfo, name, function() Own.talkAct() end) end
+		if C_GossipInfo and type(C_GossipInfo[name]) == "function" then hooksecurefunc(C_GossipInfo, name, ns.Hook("hook " .. name .. " Engine", function() Own.talkAct() end)) end
 	end
 	for _, name in ipairs({ "SelectGossipOption", "AcceptQuest", "CompleteQuest", "GetQuestReward" }) do
-		if type(_G[name]) == "function" then hooksecurefunc(name, function() Own.talkAct() end) end
+		if type(_G[name]) == "function" then hooksecurefunc(name, ns.Hook("hook " .. name .. " Engine", function() Own.talkAct() end)) end
 	end
 end
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN" }) do

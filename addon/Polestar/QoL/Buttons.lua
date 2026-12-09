@@ -2863,7 +2863,7 @@ end
 -- click keeps its ping with "Ping what they target" (Buttons.QuestPingLine).
 function Buttons.WireCycle(b, attr)
 	attr = attr or "macrotext"
-	b:HookScript("PreClick", function(self, mouse)
+	b:HookScript("PreClick", ns.Hook("click Buttons b PreClick", function(self, mouse)
 		local p = self.press
 		if not p or QoL.InLockdown() then return end
 		local right = mouse == "RightButton"
@@ -2881,14 +2881,14 @@ function Buttons.WireCycle(b, attr)
 		if not text or #text > MACRO_LIMIT then return end
 		self:SetAttribute(right and "macrotext2" or attr, text)
 		self.pressed, self.pressedKind, self.pressedMixed = true, kind, mixed
-	end)
-	b:HookScript("PostClick", function(self)
+	end))
+	b:HookScript("PostClick", ns.Hook("click Buttons b PostClick", function(self)
 		local p = self.press
 		if not self.pressed or QoL.InLockdown() then return end
 		self.pressed, self.pressedKind, self.pressedMixed = nil, nil, nil
 		self:SetAttribute(attr, p and p.text)
 		if p and p.ping then self:SetAttribute("macrotext2", p.ping) end
-	end)
+	end))
 end
 
 -- Names seen in the world (the target, the mouseover, a nameplate) as an
@@ -3462,7 +3462,7 @@ do
 		m:HookScript("OnHide", characterLayoutChanged)
 		-- The pane can move while shown. This hook runs only on the visible
 		-- model and asks for a repaint only when its position or size changes.
-		m:HookScript("OnUpdate", characterLayoutChanged)
+		m:HookScript("OnUpdate", ns.Hook("update Buttons m", characterLayoutChanged))
 		characterLayoutChanged()
 	end
 	watchCharacterModel()
@@ -4035,7 +4035,7 @@ do
 		local T = Theme()
 		if T and T.OnChanged then T.OnChanged(function() if not (T.LiveHidden and T.LiveHidden(r)) then paintLook(r) end end) end
 		wire(r, rowTooltip)
-		r:HookScript("PostClick", function(self, _, down)
+		r:HookScript("PostClick", ns.Hook("click Buttons r PostClick", function(self, _, down)
 			if down or self.dragging then return end
 			-- A macro of both kinds: the mark of the kind it targeted. A press
 			-- that moved on from the target (Buttons.WireCycle) ran its own macro.
@@ -4050,7 +4050,7 @@ do
 				end
 			end
 			Buttons.AdvanceMark(kind)
-		end)
+		end))
 		Buttons.WireCycle(r)
 		return r
 	end
@@ -4095,7 +4095,7 @@ do
 		if T and T.OnChanged then T.OnChanged(function() if not (T.LiveHidden and T.LiveHidden(a)) then paintLook(a) end end) end
 
 		wire(a, anchorTooltip)
-		a:SetScript("OnClick", function(self, which)
+		a:SetScript("OnClick", ns.Hook("click Buttons a", function(self, which)
 			if self.dragging then return end
 			if which == "LeftButton" then
 				-- The rows change only out of combat: in a fight the fold waits.
@@ -4113,7 +4113,7 @@ do
 			if GameTooltip and GameTooltip:GetOwner() == self then GameTooltip:Hide() end
 			-- Settings > Questing > Buttons, where Targeting is.
 			ns.Fire("SHOW_OPTIONS", "targeting")
-		end)
+		end))
 		return a
 	end
 
@@ -4913,14 +4913,14 @@ local function create()
 	itemButton = newItemButton("PolestarQuestItemButton", "item")
 	hearthButton = newItemButton("PolestarHearthButton", "hearth")
 	-- A starter clicked on the button has been read: the next one takes its place.
-	itemButton:HookScript("PostClick", function(self, _, down)
+	itemButton:HookScript("PostClick", ns.Hook("click Buttons itemButton PostClick", function(self, _, down)
 		if down or self.dragging then return end
 		local id = self.itemID
 		if id and id == self.glowID and QoL.QuestLoot then QoL.QuestLoot.Used(id) end
-	end)
-	itemButton:HookScript("PreClick", Buttons.CheckDisenchant)
+	end))
+	itemButton:HookScript("PreClick", ns.Hook("click Buttons itemButton PreClick", Buttons.CheckDisenchant))
 	targetButton = newButton("PolestarTargetButton", "target", targetTooltip)
-	targetButton:HookScript("PostClick", function(self, _, down)
+	targetButton:HookScript("PostClick", ns.Hook("click Buttons targetButton PostClick", function(self, _, down)
 		if down or self.dragging then return end
 		-- Only the single button moves to the next name; the list keeps its order.
 		local n = simple() and #target.list or 0
@@ -4929,10 +4929,10 @@ local function create()
 		if n > 1 then target.cycle = target.cycle % n + 1 end
 		local marked = Buttons.AdvanceMark(kind)
 		if n > 1 and not marked then applyTarget(targetButton) end
-	end)
+	end))
 	Buttons.WireCycle(targetButton)
 	rareButton = newButton("PolestarRareButton", "rare", rareTooltip)
-	rareButton:HookScript("PostClick", function(self, button, down)
+	rareButton:HookScript("PostClick", ns.Hook("click Buttons rareButton PostClick", function(self, button, down)
 		-- A wave's mark lasts from its press to that press's release only.
 		if down then self.psWaved = nil end
 		-- The founder's wave ran on the press or the release, as the secure
@@ -4964,15 +4964,15 @@ local function create()
 			rare.cycle = rare.cycle % n + 1
 			applyRare(rareButton)
 		end
-	end)
+	end))
 	TL.anchor = TL.newAnchor()
 	bagButton = newButton("PolestarBagButton", "bag", bagTooltip)
-	bagButton:HookScript("PostClick", function(self, _, down)
+	bagButton:HookScript("PostClick", ns.Hook("click Buttons bagButton PostClick", function(self, _, down)
 		if down or self.dragging then return end
 		local Space = QoL.Space
 		if Space then Space.Press() end
 		applyBag(self)
-	end)
+	end))
 	-- On its own spot, moved by its own drag (onDragStart).
 	bag = bagButton
 	QoL.Secure("init:bagMove", function()
@@ -4986,8 +4986,8 @@ local function create()
 	stepButton = CreateFrame("Button", "PolestarStepButton", UIParent, "SecureActionButtonTemplate")
 	stepButton:RegisterForClicks("LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown")
 	QoL.Secure("init:PolestarStepButton", function() stepButton:Hide() end)
-	stepButton:HookScript("PreClick", Buttons.CheckDisenchant)
-	stepButton:HookScript("PostClick", function(self, _, down)
+	stepButton:HookScript("PreClick", ns.Hook("click Buttons stepButton PreClick", Buttons.CheckDisenchant))
+	stepButton:HookScript("PostClick", ns.Hook("click Buttons stepButton PostClick", function(self, _, down)
 		if down then return end
 		-- No secure action while it flies: the press takes the marked node.
 		if step.kind == "fly" then
@@ -5001,7 +5001,7 @@ local function create()
 		if names then step.cycle = step.cycle % n + 1 end
 		local marked = Buttons.AdvanceMark(kind)
 		if names and not marked then applyStep(self) end
-	end)
+	end))
 	Buttons.WireCycle(stepButton)
 	Buttons.item, Buttons.hearth, Buttons.target, Buttons.rare, Buttons.step, Buttons.bag = itemButton, hearthButton, targetButton, rareButton, stepButton, bagButton
 	Buttons.rows, Buttons.anchor = TL.rows, TL.anchor

@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "学习骑术",
 	-- {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village · {zone:1412} Mulgore · {skill:762} Riding · {faction:81} Thunder Bluff · {quest:97204} Learning to Ride
-	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:3690}和{npc:3685}的科多兽都在{zone:1412}的{area:222}。牛头人达到40级后，可花100金币向{npc:3690}学习{skill:762}，{faction:81}声望达到尊敬可优惠10%。学骑术时接取{npc:3690}的{quest:97204}，再去找{npc:3685}免费领取第一只科多兽。其他种族可向本族的骑术训练师学习{skill:762}，并免费领取本族的第一只坐骑。",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}，骑术训练师",
 
 	-- Step 2: Your free kodo
-	["Your free kodo"] = "你的免费科多兽",
+	["Your free kodo"] = "免费领取科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride · {quest:96982} Your First Riding Kodo
-	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "向{npc:3685}交付{quest:97204}，并接取{quest:96982}：与他身旁的每只科多兽对话，然后回到{npc:3685}处，选择你喜欢的一只作为奖励。每个角色只能免费获得一只坐骑。",
-	["pick your kodo"] = "选择你的科多兽",
+	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "向{npc:3685}交还{quest:97204}，再接取{quest:96982}。与他旁边的每只科多兽交谈，再回去找{npc:3685}选一只作为奖励。每个角色只能免费领取一只坐骑。",
+	["pick your kodo"] = "选择一只科多兽",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:3685} Harb Clawhoof
-	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "通过上面的任务，你的第一只科多兽是免费的。{npc:3685}出售其他颜色的科多兽（无限服客户端中每只20金币）：想要哪只就买哪只，也可以都不买。",
+	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一只科多兽。{npc:3685}也卖其他颜色的科多兽，无限服客户端标价为每只20金币，可按需购买。",
 	-- {item:15277} Gray Kodo
 	["{item:15277}, 20g"] = "{item:15277}，20金",
 	-- {item:15290} Brown Kodo

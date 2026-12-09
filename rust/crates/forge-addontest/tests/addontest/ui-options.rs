@@ -1579,7 +1579,7 @@ const QUESTIONS: &[(&str, &str)] = &[
 	("how do I hide the arrow", "nav.arrow"),
 	("where is the arrow size", "nav.arrowScale"),
 	("why does it close quest windows", "behavior.closeSkipped"),
-	// One switch for every sound Polestar plays (Setup > General > Sounds).
+	// One switch for every sound Polestar plays (Setup > Sounds).
 	("can I turn off sounds", "ui.sounds"),
 	("how do I mute polestar", "ui.sounds"),
 	("how do I stop auto accepting quests?", "behavior.autoAccept"),

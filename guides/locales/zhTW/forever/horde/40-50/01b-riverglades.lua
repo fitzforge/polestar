@@ -316,13 +316,13 @@ return {
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:259962} Fimbo Greasemitz
 	-- was: ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "往東南下山前往{area:16727}，也就是地精在海岸的港口。{npc:255897}在碼頭西端擺攤，{npc:259962}在旅店旁烹飪，{npc:259961}在北碼頭工作。"
 	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "",
-	-- {object:628948} WANTED! (no name in this language: may be words) · {npc:260235} Trapclaw
+	-- {object:628948} WANTED! · {npc:260235} Trapclaw
 	["The {object:628948} poster by the inn: {npc:260235}"] = "旅店旁的{object:628948}告示：{npc:260235}",
 
 	-- Step 67: WANTED: Old Rot-Chum
 	-- {npc:257001} Old Rot-Chum
 	["{npc:257001} is an elite (level 42) on the south shore: grouping up is advised."] = "{npc:257001}是南岸的精英（42級）：建議組隊。",
-	-- {object:628948} WANTED! (no name in this language: may be words)
+	-- {object:628948} WANTED!
 	["The {object:628948} poster by the inn"] = "旅店旁的{object:628948}告示",
 
 	-- Step 68: The north pier

@@ -45,7 +45,7 @@ return {
 
 	-- Step 10: Sickly Deer
 	-- {npc:12298} Sickly Deer · {zone:1439} Darkshore · {area:456} Cliffspring River · {zone:1440} Ashenvale · {spell:339} Entangling Roots · {npc:3702} Alanndarian Nightsong
-	["{npc:12298} (level 5) have a green cloud over them and roam {zone:1439} from the {area:456} to the {zone:1440} border, many around the Blackwood furbolg camp. A deer rooted by {spell:339} and salved before the roots tick counts twice. {npc:3702} gives a fresh salve if the quest is abandoned and taken again."] = "",
+	["{npc:12298} (level 5) have a green cloud over them and roam {zone:1439} from the {area:456} to the {zone:1440} border, many around the Blackwood furbolg camp. A deer rooted by {spell:339} and salved before the roots tick counts twice. {npc:3702} gives a fresh salve if the quest is abandoned and taken again."] = "Los {npc:12298} (nivel 5) tienen una nube verde encima y recorren {zone:1439} desde {area:456} hasta el límite con {zone:1440}, muchos alrededor del campamento de fúrbolgs Bosque Negro. Un ciervo enraizado con {spell:339} y curado con el ungüento antes de que las raíces hagan daño cuenta dos veces. {npc:3702} da un ungüento nuevo si abandonas la misión y la vuelves a tomar.",
 	-- {item:15826} Curative Animal Salve · {npc:12298} Sickly Deer
 	["Use the {item:15826} on {npc:12298}"] = "Usa {item:15826} sobre {npc:12298}",
 
@@ -96,7 +96,7 @@ return {
 	["Sickly Gazelles"] = "Gacelas enfermas",
 	-- {zone:1440} Ashenvale · {area:392} Ratchet · {spell:339} Entangling Roots · {npc:3448} Tonga Runetotem
 	-- plural, as words: Sickly Gazelles = {npc:12296} Sickly Gazelle
-	["Sickly Gazelles (level 3) graze along the road north of the Crossroads up to the {zone:1440} border and west of {area:392}. A gazelle rooted by {spell:339} and salved before the roots tick counts twice. {npc:3448} gives a fresh salve if the quest is abandoned and taken again."] = "",
+	["Sickly Gazelles (level 3) graze along the road north of the Crossroads up to the {zone:1440} border and west of {area:392}. A gazelle rooted by {spell:339} and salved before the roots tick counts twice. {npc:3448} gives a fresh salve if the quest is abandoned and taken again."] = "Las gacelas enfermas (nivel 3) pastan a lo largo del camino al norte de Crossroads hasta el límite con {zone:1440} y al oeste de {area:392}. Una gacela enraizada con {spell:339} y curada con el ungüento antes de que las raíces hagan daño cuenta dos veces. {npc:3448} da un ungüento nuevo si abandonas la misión y la vuelves a tomar.",
 	-- {item:15826} Curative Animal Salve
 	-- plural, as words: Sickly Gazelles = {npc:12296} Sickly Gazelle
 	["Use the {item:15826} on Sickly Gazelles"] = "Usa {item:15826} sobre gacelas enfermizas",

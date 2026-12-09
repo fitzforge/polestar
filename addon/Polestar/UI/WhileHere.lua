@@ -195,16 +195,17 @@ local function build()
 	f:SetClampedToScreen(true)
 	f:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	place()
-	f:SetScript("OnClick", function(_, button)
+	f:SetScript("OnClick", ns.Hook("click WhileHere f", function(_, button)
 		local E = ns.Engine
 		if not E then return end
 		if button == "RightButton" then
 			if E.DismissWhileHere then E.DismissWhileHere(shownIndex()) end
 		elseif E.AimWhileHere then
-			E.AimWhileHere(shownIndex())
+			-- Over a point picked by hand too, as the card's row.
+			if E.AimWhileHere(shownIndex()) and ns.Nav and ns.Nav.ReleaseTarget then ns.Nav.ReleaseTarget() end
 			T.Hide()
 		end
-	end)
+	end))
 	f:SetScript("OnEnter", function(self)
 		W.Tooltip(self, "ANCHOR_BOTTOM", L["While you're here"], {
 			{ L["Click to point the arrow here"], Theme.Accent() },

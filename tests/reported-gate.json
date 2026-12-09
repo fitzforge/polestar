@@ -1,6 +1,39 @@
 {
 	"about": "The reported-problems gate (npm run test:reported, tools/reported-gate.js): every player-reported problem that was fixed (closed, or labelled fix-merged, with the confirmed label) and the tests that fail if it comes back. The gate runs these tests with the whole of tests/guides-reported.test.js, the judge's player-report seeds (forge judge seed-tests) and the danger-at-the-spot gate (#1575). A fix for a report adds its issue here with the test that pins it; a report with nothing left to check says why (uncheckable). tests/reported-gate.test.js checks that every test named here exists. seedDrift: the judge's seeds that still assert an earlier form of a guides-reported case that has changed since and passes; the gate lists them and fails only on other seeds, until each is brought up to its case.",
 	"issues": {
+		"5334": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "forever_school_spell_damage_aliases_count_once_5334" }
+		] },
+		"5219": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-weights.rs", "test": "every_spec_s_weights_are_its_band_with_the_formula_weights_at_the_level" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "single_slots_upgrade_downgrade_empty_slot_equipped_item" }
+		] },
+		"1825": { "tests": [
+			{ "cargo": "forge-data", "target": "data", "file": "rust/crates/forge-data/tests/data/talents.rs", "test": "builds_lua_names_every_plan_file_and_the_pinned_builds" }
+		] },
+		"3521": { "tests": [
+			{ "node": "tests/upper.test.js", "test": "ns.Upper gives Turkish its dotted and dotless capitals while Polestar shows Turkish" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-options.rs", "test": "general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_for_a_reload" }
+		] },
+		"3993": { "tests": [
+			{ "cargo": "forge-data", "target": "data", "file": "rust/crates/forge-data/tests/data/codex.rs", "test": "an_items_hotfix_row_comes_before_classic_era" }
+		] },
+		"4400": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildings_never_gets_worse_4953" }
+		] },
+		"4839": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "skinning_target_list_uses_only_the_chosen_areas_skinnable_beasts" }
+		] },
+		"5050": { "tests": [
+			{ "node": "tests/atlas-journey-switch.test.js", "test": "Atlas keeps progress at the visible foot through Journey and XP changes" }
+		] },
+		"5491": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildings_never_gets_worse_4953" }
+		] },
+		"5544": { "tests": [
+			{ "node": "tests/quest-xp.test.js", "test": "a quest left out from the right-click menu drops from the bar and the totals, and the tooltip says so" },
+			{ "node": "tests/quest-xp.test.js", "test": "a quest left out stays out after a /reload, and is forgotten once it leaves the log" }
+		] },
 		"2904": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/settings-effects.rs", "test": "polestar_sounds_off_silences_every_sound" },
 			{ "node": "tests/ui-settings-changed.test.js", "test": "Reset this page leaves the settings homed on other pages alone" }
@@ -1934,6 +1967,9 @@
 		"3464": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "work_of_a_quest_the_update_moved_before_the_player_never_reads_as_their_place_3464" }
 		] },
+		"5637": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "work_an_update_moved_back_for_a_quest_it_brought_never_reads_as_the_player_s_place_5637" }
+		] },
 		"3609": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "the_hall_of_thanes_takes_the_dun_morogh_part_first_on_the_way_in_3609" }
 		] },
@@ -2131,6 +2167,7 @@
 	},
 	"seedDrift": {
 		"forever/alliance/dwarf/01-dun-morogh.guide: Tom's report: the arrow reaches the Grizzled Den (Frosthowl) through its mouth at 42.57,54.68": "The guides-reported case for the Grizzled Den's mouth (tests/guides-reported.test.js CAVES, the 0.4.0 level tidy) now takes Frosthowl's fish on the shipments' one visit through the same mouth; the seed still asserts the earlier second visit from Brewnall.",
+		"forever/alliance/dwarf/01-dun-morogh.guide: Tom's report: the arrow reaches the Grizzled Den through its mouth at 42.57,54.68": "The guides-reported case for the Grizzled Den's mouth (tests/guides-reported.test.js CAVES, the 0.4.0 level tidy) now takes Frosthowl's fish on the shipments' one visit through the same mouth; the seed still asserts the earlier second visit from Brewnall.",
 		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: Grik'nir comes after Anvilmar, and the journal and Nori's mug are handed in on one camp visit": "The guides-reported case of the same name follows the 0.4.0 Dun Morogh order of each start's own guide and passes; the seed still asserts the shared dwarf-gnome guide's order.",
 		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: Sten's quests and the class letter are taken before Balir, then Anvilmar is entered once": "The guides-reported case of the same name reads the class letters per class in the per-race guides and passes; the seed still looks for the shared guide's letter accept.",
 		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: Kharanos is done outside first (Eric before Tharek), then the distillery, training last": "The guides-reported case of the same name follows the 0.4.0 Kharanos stop and passes; the seed still asserts the shared guide's bind step.",

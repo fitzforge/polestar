@@ -37204,13 +37204,6 @@
 				],
 				"english": "Ekkal"
 			},
-			"npc:236573": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gatekeeper Rageroar"
-			},
 			"npc:239822": {
 				"reason": "no-source",
 				"scenes": [
@@ -38456,13 +38449,6 @@
 					"dungeons"
 				],
 				"english": "Majordomo Executus"
-			},
-			"npc:236573": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gatekeeper Rageroar"
 			},
 			"npc:242499": {
 				"reason": "no-source",

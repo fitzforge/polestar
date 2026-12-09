@@ -337,9 +337,9 @@ local function create()
 	if T and T.OnChanged then T.OnChanged(paint) end
 
 	-- Left click casts (type1 only); right click is left to the menu.
-	b:HookScript("PostClick", function(self, mouse, down)
+	b:HookScript("PostClick", ns.Hook("click Prompts b PostClick", function(self, mouse, down)
 		if mouse == "RightButton" and not down then openMenu(self) end
-	end)
+	end))
 	-- Press or release: the client gives an addon's secure button no mouse
 	-- arguments, so SecureActionButton_OnClick acts on the press when
 	-- useOnKeyDown (nil: the ActionButtonUseKeyDown CVar) says so, else on
@@ -666,15 +666,15 @@ local function hookArrow()
 	end)
 	-- Its saved spot and scale (a /reload, the options), a drag, a new size:
 	-- the frame's own calls, so this holds whatever moves it.
-	hooksecurefunc(a, "SetPoint", replace)
-	hooksecurefunc(a, "SetScale", replace)
-	a:HookScript("OnSizeChanged", replace)
+	hooksecurefunc(a, "SetPoint", ns.Hook("hook SetPoint Prompts", replace))
+	hooksecurefunc(a, "SetScale", ns.Hook("hook SetScale Prompts", replace))
+	a:HookScript("OnSizeChanged", ns.Hook("size Prompts a", replace))
 	a:HookScript("OnDragStop", replace)
 	-- The button comes and goes with the arrow, stands past its text (which
 	-- the arrow's mode sets), and is as faint as it.
 	a:HookScript("OnShow", update)
 	a:HookScript("OnHide", update)
-	hooksecurefunc(a, "SetAlpha", paint)
+	hooksecurefunc(a, "SetAlpha", ns.Hook("hook SetAlpha Prompts", paint))
 end
 
 -- Nav calls these: the once-a-second tick, nav.* settings.

@@ -434,6 +434,69 @@ emit({ worst = worst / 100000, budget = Path.budget, pumps = pumps, decodes = (P
 	forge_addontest::assert_timing!(worst <= budget * 1.5, "a frame ran {worst:.2} ms of router work, budget {budget} ms: {got}");
 }
 
+// A drawn walk's hostile-town report (job.hubs, job.avoided: the towns of the other faction the line enters or goes
+// round) runs in the search's last slice, between two slice checks. Every segment of the line was tried against every
+// disk of the continent's towns (Kalimdor: about 1,800), so a long walk's report took one frame 20-40 ms past the
+// budget (0.4.5 RC3's probe: a slice of 22.9 ms). Long Horde walks on Kalimdor, through Thousand Needles, the Barrens,
+// Astranaar and Bael Modan, on the instruction clock above: no frame runs past Path.budget by more than half of it, and
+// the towns are the ones each walk enters or goes round.
+#[test]
+fn c17_a_long_drawn_walk_s_hostile_town_report_stays_within_the_frame_budget() {
+	let got = run(
+		r#"
+local Path = Polestar_NavEngine
+GetFramerate = function() return 240 end
+local ticks, STEP = 0, 100
+local function hook() ticks = ticks + STEP end
+debug.sethook(hook, "", STEP)
+local create = coroutine.create
+coroutine.create = function(f) local co = create(f) debug.sethook(co, hook, "", STEP) return co end
+for _, name in ipairs({ "DecodeBase64", "DecompressString" }) do
+	local f = C_EncodingUtil[name]
+	C_EncodingUtil[name] = function(...) local t = ticks local r = f(...) ticks = t return r end
+end
+Path.clock = function() return ticks / 100000 end
+local frames, worst = {}, 0
+Path.after = function(fn) frames[#frames + 1] = fn end
+local walks = {
+	{ { x = -5462.7, y = -2457 }, { x = -6606.7, y = -4305 } },
+	{ { x = -6606.7, y = -4305 }, { x = -4846.7, y = -961 } },
+	{ { x = -4846.7, y = -961 }, { x = -450, y = -2650 } },
+	{ { x = 2470, y = -900 }, { x = 2560, y = -100 } },
+	{ { x = -4150, y = -2650 }, { x = -4050, y = -1950 } },
+	{ { x = 2100, y = -1300 }, { x = 3200, y = 150 } },
+}
+local out = {}
+for i, w in ipairs(walks) do
+	local n
+	local job = Path.Find(1, w[1], w[2], function(points) n = points and #points or 0 end, { profile = "Horde" })
+	while #frames > 0 do
+		local t = ticks
+		table.remove(frames, 1)()
+		if ticks - t > worst then worst = ticks - t end
+	end
+	local on, round = {}, {}
+	for _, h in ipairs(job.hubs or {}) do on[#on + 1] = h.id end
+	for _, h in ipairs(job.avoided or {}) do round[#round + 1] = h.id end
+	out[i] = { points = n, on = table.concat(on, ","), round = table.concat(round, ",") }
+end
+debug.sethook()
+emit({ worst = worst / 100000, budget = Path.budget, walks = out })"#,
+		"",
+		vec![Addon::name("Polestar_Nav")],
+	);
+	let (worst, budget) = (got["worst"].as_f64().unwrap(), got["budget"].as_f64().unwrap());
+	let walks = got["walks"].as_array().unwrap();
+	assert!(walks.iter().all(|w| w["points"].as_i64().unwrap_or(0) > 1), "every walk drawn: {got}");
+	let towns: Vec<(&str, &str)> = walks.iter().map(|w| (w["on"].as_str().unwrap(), w["round"].as_str().unwrap())).collect();
+	assert_eq!(
+		towns,
+		[("", ""), ("", ""), ("", ""), ("", "alliance-astranaar"), ("alliance-bael-modan", ""), ("", "alliance-silverwind-refuge,alliance-astranaar")],
+		"the towns each walk enters and goes round: {got}"
+	);
+	assert!(worst <= budget * 1.5, "a frame ran {worst:.2} ms of router work, budget {budget} ms: {got}");
+}
+
 // A search leaves its decoded clusters for the next one (a walk or measure from nearby reads the same clusters): a
 // second search over them, once the first is done and the queue empty, decodes nothing. After Path.restSeconds with
 // no search they are dropped (but the one the player stands in), and the same search decodes them again. Five minutes
