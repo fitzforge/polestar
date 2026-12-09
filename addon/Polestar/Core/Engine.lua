@@ -22683,10 +22683,10 @@ function Own.trainerChecked()
 end
 if hooksecurefunc then
 	for _, name in ipairs({ "SelectOption", "SelectOptionByIndex" }) do
-		if C_GossipInfo and type(C_GossipInfo[name]) == "function" then hooksecurefunc(C_GossipInfo, name, function() Own.talkAct() end) end
+		if C_GossipInfo and type(C_GossipInfo[name]) == "function" then hooksecurefunc(C_GossipInfo, name, ns.Hook("hook " .. name .. " Engine", function() Own.talkAct() end)) end
 	end
 	for _, name in ipairs({ "SelectGossipOption", "AcceptQuest", "CompleteQuest", "GetQuestReward" }) do
-		if type(_G[name]) == "function" then hooksecurefunc(name, function() Own.talkAct() end) end
+		if type(_G[name]) == "function" then hooksecurefunc(name, ns.Hook("hook " .. name .. " Engine", function() Own.talkAct() end)) end
 	end
 end
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN" }) do

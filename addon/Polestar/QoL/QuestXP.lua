@@ -88,7 +88,7 @@ local function attach(bar)
 		frame.LevelLabel:SetText(L["+1 level"])
 		frame.LevelLabel:SetTextColor(SAGE_R, SAGE_G, SAGE_B, 1)
 		frame.LevelLabel:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 0, 2)
-		frame:SetScript("OnSizeChanged", draw)
+		frame:SetScript("OnSizeChanged", ns.Hook("size QuestXP frame", draw))
 		QuestXP.frame = frame
 	end
 	local moved = frame.bar ~= bar
