@@ -571,6 +571,21 @@ test('what to keep is in the craft\'s row ("· keep them for the belts"), never 
 	assert.ok(stepsOf(read('tailoring')).some((s) => s.title === 'Craft 30 Bolts of Linen Cloth · keep them for the belts'));
 });
 
+test('#5740: kept Mageweave bolts wait for the skill needed to learn Crimson Silk Vest', () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const expert = loadRoute('Tailoring').sections.find((s) => s.rank === 'Expert');
+	const band = expert.route.find((b) => b.recipe === 3865);
+	const trainers = { Alliance: [1346], Horde: [4576] };
+	const recipe = { spell: 3865, name: 'Bolt of Mageweave', item: 4339, reagents: [{ item: 4338, count: 5 }], source: 'trainer', learnedAt: 140 };
+	const profession = { name: 'Tailoring', trainers, ranks: [{ name: 'Expert', trainers }], recipes: [recipe], materials: {} };
+	const data = { professions: { 197: profession }, npcs: { 1346: { name: 'Georgio Bolero' }, 4576: { name: 'Josef Gregorian' } }, items: { 4338: { name: 'Mageweave Cloth' } } };
+	const route = { profession: 'Tailoring', materials: { 4338: ['auction'] }, sections: [{ ...expert, to: 150, route: [band] }] };
+	const steps = stepsOf(routeGuide('Tailoring', data, { route }).text);
+	const bolts = steps.find((s) => s.goals.some((g) => g.verb === 'craft' && g.rest === '3865 x23'));
+	assert.ok(bolts);
+	assert.ok(bolts.goals.some((g) => g.verb === 'skill' && g.rest === 'Tailoring 150'));
+});
+
 // #5401 (Megabite): "Craft 35 Light Leather · keep it for the gloves" was done by its count alone, so 35 Light
 // Leather bought ahead from the shopping list (or skinned) passed it at skill 1. A kept craft whose product the
 // route also gets carries its band's skill as a goal too, and waits for the skill-ups.
