@@ -27,6 +27,12 @@ return {
 		end },
 		-- Fold finished goals (#4450): the layout's answer whether done goals keep their rows in full mode.
 		["guideWindow.foldDone"] = function() return Polestar.UI.GuideFrame.Shows("done", false) end,
+		-- The Layout cards (Essentials), from Polestar's own layout: Atlas picked, the window drawn through it; a
+		-- right-click goes back to Default.
+		["Guide window:Layout"] = {
+			prepare = function() Polestar.Theme.SetLayout() end,
+			probe = function() return { Polestar.Theme.LayoutId() or false, Polestar.UI.GuideFrame.Shows("done", false) } end,
+			cleanup = function() Polestar.Theme.SetLayout("atlas") end },
 		-- The Optional card: the step's Tough Wolf Meat made optional, on the card above the window, or back among the
 		-- window's goal rows.
 		["guideWindow.optional"] = {

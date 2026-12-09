@@ -62,6 +62,47 @@ local function fold()
 	stub.advance(1)
 	return k
 end
+-- Saved setups (Essentials): a click puts back every window setting a setup holds. The row lights no card and has
+-- no default to go back to, so the check saves two setups, the window as it is and a wider one, picks the wider and
+-- goes back by putting the first one back (`restore`: the row answers the setup the window matches as its card).
+local SETUPS = { restore = true }
+local function setupValue(snap)
+	for i, s in ipairs(Polestar.UI.LayoutCard.Snapshots()) do
+		if s == snap then return i .. ":" .. tostring(s.at) end
+	end
+end
+-- The Saved setups row, as the registry and the settings window hold it.
+local function setupRows()
+	local out = {}
+	local function add(c) if type(c) == "table" and c.onCardRight and c.label == "Saved setups" then out[c] = true end end
+	for _, spec in ipairs(Polestar.Widgets.OptionsRegistry or {}) do
+		for _, c in ipairs(spec.controls or {}) do add(c) end
+	end
+	local O = Polestar.UI.Options
+	for _, c in ipairs(O and O.AllControls and O.AllControls() or {}) do add(c) end
+	return out
+end
+function SETUPS.prepare()
+	local LC = Polestar.UI.LayoutCard
+	SETUPS.now = LC.Take("As it is", true)
+	Polestar.Set("ui.width", 400)
+	SETUPS.wide = LC.Take("Wider", true)
+	Polestar.Set("ui.width", nil)
+	SETUPS.value = setupValue(SETUPS.wide)
+	SETUPS.rows = setupRows()
+	for c in pairs(SETUPS.rows) do
+		c.psGet = c.get
+		c.get = function() return LC.Matches(SETUPS.now) and setupValue(SETUPS.now) or nil end
+	end
+end
+function SETUPS.probe() return F:GetWidth() end
+function SETUPS.cleanup()
+	local LC = Polestar.UI.LayoutCard
+	for c in pairs(SETUPS.rows or {}) do c.get, c.psGet = c.psGet, nil end
+	if SETUPS.now then LC.Remove(SETUPS.now) end
+	if SETUPS.wide then LC.Remove(SETUPS.wide) end
+	SETUPS.rows, SETUPS.now, SETUPS.wide, SETUPS.value = nil, nil, nil, nil
+end
 return {
 	setup = function()
 		GF, F, Anim = Polestar.UI.GuideFrame, PolestarGuideFrame, Polestar.Anim
@@ -321,7 +362,9 @@ return {
 			end
 			return false
 		end,
-		-- A preset card (Compact): the window narrower, without the step's person.
-		["Guide window:Presets"] = function() return { snapshot().width, snapshot().person } end,
+		-- The Mode cards (Essentials): Compact, the window down to the header and the step's goals; a right-click
+		-- goes back to Full.
+		["Guide window:Mode"] = function() return { snapshot().person, snapshot().height } end,
+		["Guide window:Saved setups"] = SETUPS,
 	},
 }
