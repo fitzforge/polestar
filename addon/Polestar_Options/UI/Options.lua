@@ -340,7 +340,7 @@ local BUILTIN = {
 					search = "flight path distance, flight master detour, flight path, flight master, taxi, detour, distance, out of the way, how far, seconds, getfp",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereFlights")) end },
 			} },
-		-- Its home is Setup > General > Sounds (UI/Sounds.lua), with every sound's.
+		-- Its home is Setup > Sounds (UI/Sounds.lua), with every sound's.
 		W.Ref("toggle", "behavior.whileHereSound", { label = L["Sound for a new suggestion"] }),
 		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
 			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
@@ -1014,8 +1014,8 @@ add({ page = L["Guiding Stars"], key = "thanks", icon = "star", order = 80, subt
 add({ page = REC, key = "recorder", icon = "record", order = 90, subtitle = L["The data recorder for guide authors."], custom = buildRecorder }, true)
 add({ page = ABOUT, key = "about", icon = "info", order = 100, subtitle = L["Why Polestar exists, its commands and its credits."], custom = buildAbout }, true)
 -- Setup > General (key "language": the old key "general" still reaches Look > Guide window, ALIASES).
--- Its Sounds (UI/Sounds.lua) come after the language.
-add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows and the sounds it plays."],
+-- Setup > Sounds, its own page right after it, is UI/Sounds.lua's.
+add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows."],
 	section = L["Language"], controls = { LANGUAGE } }, true)
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).

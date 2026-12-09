@@ -3848,7 +3848,7 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Wait for Wayfarer"] = ""
 -- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 -- L["Turkish"] = ""
-L["The language Polestar shows and the sounds it plays."] = "La langue qu'affiche Polestar et les sons qu'il joue."
+L["The language Polestar shows."] = "La langue qu'affiche Polestar."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
@@ -6245,9 +6245,9 @@ L["New settings page"] = "Nouvelle page des réglages"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "Un aperçu des réglages en groupes, avec des onglets, un filtre et un aperçu à côté des lignes. Les mêmes réglages ; désactivez-la pour la page actuelle."
 L["New settings in this group"] = "Nouveaux réglages dans ce groupe"
 -- L["Add-ons"] = ""
--- L["Language, profiles and gamepad."] = ""
 -- L["Other addons, community guides and the recorder."] = ""
 -- L["The settings window's text: it multiplies Polestar's general text size."] = ""
+-- L["Language, sounds, profiles and gamepad."] = ""
 
 -- UI/Essentials.lua
 L["Most used"] = "Les plus utilisés"
@@ -6718,6 +6718,7 @@ L["Game menu click"] = "Clic du menu du jeu"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Le clic du bouton de Polestar dans le menu du jeu, comme cliquent les boutons du menu lui-même."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Un court carillon quand une carte d'avertissement arrive, et la première fois que la carte d'une suite de quêtes de classe s'affiche. Inactif quand les effets sonores du jeu sont coupés."
 L["Rare alert sound"] = "Son de l'alerte de rare"
+-- L["Every sound Polestar plays, each with its own switch."] = ""
 
 -- UI/Marks.lua
 -- L["Marked items"] = ""
@@ -7640,6 +7641,6 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Affiche sur la barre d'XP du jeu et dans son infobulle l'XP des quêtes terminées que vous pouvez rendre."
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Soif de mort est un grand temps de recharge pour les élites et brise la peur ; elle ouvre aussi Tornade."
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "En pixels et en part de l'écran : cliquez sur le nombre pour saisir les pixels, ou faites glisser la poignée au coin de la fenêtre. La changer en mode Automatique passe en Fixe. Une étape plus longue défile."
--- L["The language Polestar shows."] = "La langue qu'affiche Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Un court carillon la première fois que la carte ou l'avertissement d'une suite de quêtes de classe s'affiche. Inactif quand les effets sonores du jeu sont coupés."
 -- L["Then any of: %s"] = "Puis au choix : %s"
+-- L["The language Polestar shows and the sounds it plays."] = "La langue qu'affiche Polestar et les sons qu'il joue."

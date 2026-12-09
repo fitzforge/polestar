@@ -438,7 +438,7 @@ back and on a control whose category is not its page's.
 | Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom; the arrival sound (`nav.arrivalSound`) |
 | Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert, its sound too (`nav.alertSound`); Shortest Path Forever |
 | Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing, its sound too (`behavior.whileHereSound`); Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
-| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers); Setup > General > Sounds (but the three sounds above) |
+| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers); Setup > Sounds (but the three sounds above) |
 | Gear & rewards (`gear`) | Questing > Rewards & gear (and Talents); Quality of Life > Vendors (merchants, restock, bags) and Leveling > Trainers; `talents.*` |
 | Dungeons & lookup (`dungeons`) | Discovery > Lookup and Dungeons; Dungeons in my route (`behavior.dungeons`) and Group quests (`behavior.groupQuests`); `dungeons.*` |
 | Window positions (`positions`) | Every registered position (the guide window, the arrow, the floating button, the alerts, the trackers, the party panel); Move frames' snap and grid (`movers.*`); the minimap button's angle; the settings window's size |
@@ -820,7 +820,7 @@ parent, new sounds go through `Polestar.PlaySound`, new toasts check
 
 Every sound Polestar plays goes through `Polestar.PlaySound` /
 `PlaySoundFile` (Core/Init.lua) and has its own switch, all of them on
-Setup > General > Sounds (`Polestar_Options/UI/Sounds.lua`, their home; the
+Setup > Sounds (`Polestar_Options/UI/Sounds.lua`, their home; the
 pages of the features they sound for show references) after one for them
 all, the section's first row, "Polestar sounds" (`ui.sounds`, on by
 default): off, the wrappers play nothing, whatever the sound's own switch
@@ -9642,6 +9642,8 @@ Polestar.QoL.QuestXP.total, .count, .left              -- XP and number of the r
 Polestar.QoL.QuestXP.Refresh()                           -- scan (when the log changed) and draw now
 Polestar.QoL.QuestXP.SetCounted(questID, counted)        -- count a ready quest again, or leave it out
 Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu's rows (Widgets.ShowMenu)
+Polestar.QoL.QuestXP.CanChoose() -> bool                 -- the menu would open: quest XP on, Polestar shown, a ready quest with XP
+Polestar.QoL.QuestXP.ShowMenu(owner)                     -- open the menu over `owner`
 ```
 
 - **Overlay** (`qol.questXPOverlay`, Quality of Life > Leveling >
@@ -9659,6 +9661,12 @@ Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu
   leaves the log (handed in or abandoned; a log read with no entries, at
   login, forgets nothing). The bar gets hooked `OnEnter`, `OnLeave` and
   `OnMouseUp` scripts only; no secure frame is touched.
+- **The guide window's XP line** opens the same menu on a right-click, and
+  its tooltip ends with "Right-click to choose which quests count" while
+  the menu would open (`CanChoose`): a UI that draws its own XP bars with
+  the mouse off leaves the player no other way to it. So the ready quests
+  are listed even with the game's bar hidden by another UI, or none: only
+  the tint waits for a bar.
 - **Updates**: a quest-log change marks the list dirty; the log is listed
   again only when a quest comes or goes, and a kill's `QUEST_LOG_UPDATE`
   reuses the list and the rewards read (nothing made per event).
