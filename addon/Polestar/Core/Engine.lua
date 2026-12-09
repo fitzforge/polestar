@@ -17255,14 +17255,17 @@ end
 -- Whether goal's NPC walks a long round: three or more of its Codex spawns on the goal's map, the farthest
 -- over HERE_PATROL yards from their middle (Crier Goodman's ten points through Stormwind's Trade District,
 -- #5422). Its spawn data is no place to send the player: While you're here offers it only while it is seen
--- (Own.hereDistance). Remembered per goal once the Codex answers.
+-- (Own.hereDistance). Remembered per goal once the Codex answers. The Codex is read while it is loaded, else
+-- loaded only with Lookup on (as QoL/Death.lua reads it) and never in combat.
 Own.HERE_PATROL = 100
 Own.herePatrolOf = setmetatable({}, { __mode = "k" })
 function Own.herePatrol(goal)
 	local hit = Own.herePatrolOf[goal]
 	if hit ~= nil then return hit end
 	local X = ns.Codex
-	local npc = goal.npc and goal.map and X and X.Npc and X.Npc(goal.npc)
+	if not (goal.npc and goal.map and X and X.Npc) then return false end
+	if not (X.IsLoaded and X.IsLoaded()) and not (ns.Get("lookup.enabled") and not Compat().InCombat()) then return false end
+	local npc = X.Npc(goal.npc)
 	if type(npc) ~= "table" then return false end
 	local C, n, sx, sy, c0 = Compat(), 0, 0, 0, nil
 	local xs, ys = {}, {}
