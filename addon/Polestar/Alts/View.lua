@@ -232,8 +232,10 @@ local function row(i)
 	W.Color(r.Bar, "accent")
 	r.Name = W.Text(r, "body", "text")
 	r.Name:SetPoint("TOPLEFT", r, "TOPLEFT", 14, -14)
-	r.Chip = W.Chip(r)
-	r.Chip:SetPoint("LEFT", r.Name, "RIGHT", 8, 0)
+	-- The name row's chips a quarter smaller: Playing and Fully rested after a
+	-- long name stay clear of the XP bar at COL_X.
+	r.Chip = W.Chip(r, 0.75)
+	r.Chip:SetPoint("LEFT", r.Name, "RIGHT", 6, 0)
 	r.Class = W.Text(r, "small", "textDim")
 	r.Class:SetPoint("TOPLEFT", r, "TOPLEFT", 14, -36)
 	r.Last = W.Text(r, "small", "textMuted")
@@ -262,7 +264,7 @@ local function row(i)
 		t:SetSize(1, 7)
 		r.Ticks[k] = t
 	end
-	r.FullChip = W.Chip(r)
+	r.FullChip = W.Chip(r, 0.75)
 	r.Pct = W.Text(r, "small", "text")
 	r.Pct:SetPoint("TOPLEFT", r, "TOPLEFT", COL_X, -33)
 	r.RestedText = W.Text(r, "small", "textDim")
@@ -307,7 +309,7 @@ local function paint(r, e, now, width, current)
 	if current then W.SetChip(r.Chip, L["Playing"]) else r.Chip:Hide() end
 	local info = Alts.RestInfo(e, now, current)
 	r.FullChip:ClearAllPoints()
-	r.FullChip:SetPoint("LEFT", current and r.Chip or r.Name, "RIGHT", 8, 0)
+	r.FullChip:SetPoint("LEFT", current and r.Chip or r.Name, "RIGHT", 6, 0)
 	if info and info.full then W.SetChip(r.FullChip, L["Fully rested"], "success") else r.FullChip:Hide() end
 	local classText = UI.ClassName and UI.ClassName(e.class) or tostring(e.class or "")
 	local raceText = UI.RaceName and UI.RaceName(e.race) or tostring(e.race or "")

@@ -21,10 +21,10 @@ IsResting = function() return true end
 
 const UI = ['Core/Core.xml', 'Theme/Theme.xml', 'QoL/QoL.xml', 'UI/UI.xml', 'Alts/Alts.xml'];
 
-function run(script) {
+function run(script, before = '') {
 	return runAddon({
 		stubs: ['stub_world.lua', 'stub_ui.lua'],
-		before: WORLD,
+		before: WORLD + before,
 		addons: [{ name: 'Polestar', files: UI }],
 		login: true,
 		script: `Polestar.Engine.GetTabs = function() return {}, 0 end\n${script}`,
@@ -79,6 +79,28 @@ emit({ view = s.view, by = by })`);
 	assert.deepEqual(by.Ranked.ticks, [true, true], 'Well Rested pushes the end past 1.5');
 	assert.deepEqual([by.Testchar.rest, by.Testchar.gauge, by.Testchar.chip, by.Testchar.hit], ['', false, false, false], 'no rested XP: no text, gauge, chip or tooltip');
 	assert.equal(by.Away.hit, true);
+});
+
+test('Cards: Playing and Fully rested after a long name end left of the XP bar', () => {
+	// Longer than the in-game name that ran into the bar ("Morgan Stankley"); playing, at the cap.
+	const [out] = run(`
+Polestar.Fire("SHOW_ALTS")
+local s = Polestar.UI.AltsSection.Shown()
+local r = Polestar.UI.AltsSection.rows[1]
+-- Where a region's right edge sits in its card, through its LEFT / TOPLEFT anchor.
+local function right(f)
+	local p = f.points[1]
+	return (p.rel == r and p.x or right(p.rel) + p.x) + f:GetWidth()
+end
+emit({ key = s.keys[1], playing = r.Chip:IsShown(), full = r.FullChip:IsShown(), chipH = r.FullChip:GetHeight(),
+	ends = right(r.FullChip), bar = r.XP.points[1].x })`, `
+UnitName = function(unit) if unit == "player" then return "Bartholomewsmith" end end
+GetXPExhaustion = function() return 6000 end
+`);
+	assert.match(out.key, /^Bartholomewsmith-/);
+	assert.deepEqual([out.playing, out.full], [true, true], 'both chips on the playing card');
+	assert.equal(out.chipH, 15, 'a quarter under the usual 20');
+	assert.ok(out.ends < out.bar, `Fully rested ends at ${out.ends}, the bar starts at ${out.bar}`);
 });
 
 test('hovering the rested text: now, the most it holds, the gain, when full, at logout', () => {
