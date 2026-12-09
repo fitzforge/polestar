@@ -31,7 +31,7 @@ return {
 	-- Step 6: Buy 45 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 45 Empty Vials"] = "",
-	["For 45 Elixirs of Minor Defense."] = "",
+	["For 45 Elixirs of Minor Defense."] = "Para 45 elixires de defensa menor.",
 
 	-- Step 7: Gather Peacebloom and Silverleaf until Herbalism 15
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {skill:182} Herbalism
@@ -45,7 +45,6 @@ return {
 	-- Step 9: Gather 45 Silverleaf
 	-- {item:765} Silverleaf
 	["Gather 45 {item:765}"] = "Recolecta 45 {item:765}",
-	["For 45 Elixirs of Minor Defense."] = "Para 45 elixires de defensa menor.",
 
 	-- Step 10: Gather 45 Peacebloom
 	-- {item:2447} Peacebloom
@@ -93,7 +92,7 @@ return {
 	-- Step 20: Buy 28 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 28 Empty Vials"] = "",
-	["For 28 Elixirs of Minor Fortitude."] = "",
+	["For 28 Elixirs of Minor Fortitude."] = "Para 28 elixires de entereza menor.",
 
 	-- Step 21: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until Herbalism 70
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {skill:182} Herbalism
@@ -102,7 +101,6 @@ return {
 	-- Step 22: Gather 28 Peacebloom
 	-- {item:2447} Peacebloom
 	["Gather 28 {item:2447}"] = "Recolecta 28 {item:2447}",
-	["For 28 Elixirs of Minor Fortitude."] = "Para 28 elixires de entereza menor.",
 
 	-- Step 23: Gather 56 Earthroot
 	-- {item:2449} Earthroot
@@ -118,7 +116,7 @@ return {
 	-- Step 26: Buy 30 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 30 Empty Vials"] = "",
-	["For 30 Elixirs of Wisdom."] = "",
+	["For 30 Elixirs of Wisdom."] = "Para 30 elixires de sabiduría.",
 
 	-- Step 27: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until Herbalism 100
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {skill:182} Herbalism
@@ -131,7 +129,6 @@ return {
 	-- Step 29: Gather 30 Mageroyal
 	-- {item:785} Mageroyal
 	["Gather 30 {item:785}"] = "Recolecta 30 {item:785}",
-	["For 30 Elixirs of Wisdom."] = "Para 30 elixires de sabiduría.",
 
 	-- Step 30: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed and Wild Steelbloom until Herbalism 125
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {object:2045} Stranglekelp · {item:2453} Bruiseweed · {skill:182} Herbalism
@@ -185,9 +182,6 @@ return {
 	-- Step 43: Buy 20 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 20 Empty Vials"] = "",
-	-- Step 39: Get 40 Firefin Snapper
-	-- {item:6359} Firefin Snapper
-	["Get 40 {item:6359}"] = "Consigue 40 {item:6359}",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["For 20 Fire Oils."] = "Para 20 aceites de fuego.",
 
@@ -247,7 +241,7 @@ return {
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 36 Leaded Vials"] = "",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
-	["For 36 Mana Potions."] = "",
+	["For 36 Mana Potions."] = "Para 36 pociones de maná.",
 
 	-- Step 57: Gather 36 Kingsblood
 	-- {item:3356} Kingsblood
@@ -259,8 +253,6 @@ return {
 	-- Step 58: Gather 36 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Gather 36 {object:2045}"] = "Recolecta 36 {object:2045}",
-	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
-	["For 36 Mana Potions."] = "Para 36 pociones de maná.",
 
 	-- Step 59: Learn Mana Potion
 	-- {spell:3452} Mana Potion
@@ -271,17 +263,6 @@ return {
 	["Craft 36 Mana Potions until 195"] = "Fabrica 36 pociones de maná hasta 195",
 
 	-- Step 61: Buy 36 Leaded Vials
-	-- Step 51: Gather Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until Herbalism 185
-	-- {object:2045} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
-	["Gather {object:2045}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} and {item:3821} until {skill:182} 185"] = "Recolecta {object:2045}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} y {item:3821} hasta {skill:182} 185",
-
-	-- Step 52: Gather Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 200
-	-- {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
-	["Gather {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until {skill:182} 200"] = "Recolecta {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} y mostacho de Khadgar hasta {skill:182} 200",
-
-	-- Step 53: Gather 36 Liferoot
-	-- {item:3357} Liferoot
-	["Gather 36 {item:3357}"] = "Recolecta 36 {item:3357}",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 36 Nature Protection Potions."] = "Para 36 pociones de Protección contra la Naturaleza.",
 
@@ -363,9 +344,6 @@ return {
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 15 Crystal Vials"] = "",
 	["For 15 Elixirs of Greater Intellect."] = "Para 15 elixires de intelecto superior.",
-	-- Step 69: Gather 15 Khadgar's Whisker
-	-- {object:2043} Khadgar's Whisker
-	["Gather 15 {object:2043}"] = "Recolecta 15 {object:2043}",
 
 	-- Step 83: Gather 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
@@ -403,9 +381,6 @@ return {
 	-- Step 91: Buy 47 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 47 Leaded Vials"] = "",
-	-- Step 77: Get 47 Stonescale Eel
-	-- {item:13422} Stonescale Eel
-	["Get 47 {item:13422}"] = "Consigue 47 {item:13422}",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["For 47 Stonescale Oils."] = "Para 47 aceites de escama pétrea.",
 
@@ -425,9 +400,6 @@ return {
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 10 Crystal Vials"] = "",
 	["For 10 Elixirs of Greater Intellect."] = "Para 10 elixires de intelecto superior.",
-	-- Step 80: Gather 10 Khadgar's Whisker
-	-- {object:2043} Khadgar's Whisker
-	["Gather 10 {object:2043}"] = "Recolecta 10 {object:2043}",
 
 	-- Step 96: Gather 10 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
@@ -447,9 +419,6 @@ return {
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 44 Crystal Vials"] = "",
 	["For 44 Elixirs of Greater Defense."] = "Para 44 elixires de defensa.",
-	-- Step 84: Gather 44 Sungrass
-	-- {item:8838} Sungrass
-	["Gather 44 {item:8838}"] = "Recolecta 44 {item:8838}",
 
 	-- Step 101: Gather 44 Sungrass
 	-- {item:8838} Sungrass

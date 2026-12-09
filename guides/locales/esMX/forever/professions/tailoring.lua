@@ -118,9 +118,6 @@ return {
 	-- Step 27: Buy 45 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 45 {item:2321}"] = "",
-	-- Step 23: Get 30 Heavy Leather
-	-- {item:4234} Heavy Leather
-	["Get 30 {item:4234}"] = "Consigue 30 {item:4234}",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["For 15 Small Silk Packs."] = "Para 15 talegas de seda pequeñas.",
 
@@ -195,7 +192,7 @@ return {
 
 	-- Step 45: Buy 34 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 34 {item:2604}"] = "",
+	["Buy 34 {item:2604}"] = "Compra 34 {item:2604}",
 	-- {item:7062} Crimson Silk Pantaloons
 	["For 17 {item:7062}."] = "",
 
@@ -257,9 +254,6 @@ return {
 	["For the crafts to 280."] = "Para las fabricaciones hasta 280.",
 
 	-- Step 60: Buy 34 Red Dye
-	-- Step 50: Buy 34 Red Dye
-	-- {item:2604} Red Dye
-	["Buy 34 {item:2604}"] = "Compra 34 {item:2604}",
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
 	["For 17 Red Mageweave Bags."] = "Para 17 bolsas de tejido mágico rojas.",
 
@@ -360,7 +354,7 @@ return {
 	-- {item:14341} Rune Thread
 	["Buy 11 {item:14341}"] = "",
 	-- {item:13863} Runecloth Gloves
-	["For 11 {item:13863}."] = "",
+	["For 11 {item:13863}."] = "Para 11 {item:13863}.",
 
 	-- Step 86: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -374,8 +368,6 @@ return {
 	-- Step 89: Craft 44 Bolts of Runecloth
 	["Craft 44 Bolts of Runecloth"] = "Fabrica 44 madejas de paño rúnico",
 	["Parts for the gloves; no skill points from these."] = "Piezas para los guantes; no dan puntos de habilidad.",
-	-- {item:13863} Runecloth Gloves
-	["For 11 {item:13863}."] = "Para 11 {item:13863}.",
 
 	-- Step 90: Buy Pattern: Runecloth Gloves · Qia
 	-- {item:14481} Pattern: Runecloth Gloves · {npc:11189} Qia
@@ -397,7 +389,7 @@ return {
 	-- {item:14341} Rune Thread
 	["Buy 39 {item:14341}"] = "",
 	-- {item:254123} Runecloth Cuffs
-	["For 39 {item:254123}."] = "",
+	["For 39 {item:254123}."] = "Para 39 {item:254123}.",
 
 	-- Step 94: Get 975 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -411,8 +403,6 @@ return {
 	-- Step 97: Craft 195 Bolts of Runecloth
 	["Craft 195 Bolts of Runecloth"] = "Fabrica 195 madejas de paño rúnico",
 	["Parts for the cuffs; no skill points from these."] = "Piezas para los puños; no dan puntos de habilidad.",
-	-- {item:254123} Runecloth Cuffs
-	["For 39 {item:254123}."] = "Para 39 {item:254123}.",
 
 	-- Step 98: Buy Pattern: Runecloth Cuffs · Pexmit
 	-- {item:254124} Pattern: Runecloth Cuffs · {npc:266901} Pexmit

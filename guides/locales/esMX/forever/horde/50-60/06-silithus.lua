@@ -61,7 +61,6 @@ return {
 
 	-- Step 12: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
-	-- was: ["The flight lands at {area:541}: {npc:8737} stands by the cave a few steps from the flight master, {npc:9117} inside it."] = "El vuelo aterriza en {area:541}: {npc:8737} está junto a la cueva, a unos pasos del maestro de vuelo, y {npc:9117}, adentro."
 	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "El vuelo aterriza en {area:541}. {npc:8737} está junto a la cueva, a unos pasos del maestro de vuelo, y {npc:9117} está adentro.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, bajo tierra",

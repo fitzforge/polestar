@@ -465,13 +465,10 @@ return {
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker · Nightsaber Stalkers = {npc:2043} Nightsaber Stalker · Strigid Screechers = {npc:1996} Strigid Screecher
 	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "Cada misión de Dazalar viene con una {item:15921} para la bestia que nombra, y la vara vuelve a {area:186}. Los rondadores Tejemadera se arrastran alrededor de la aldea; los acechadores sable de la noche y los estridadores estrígidos deambulan por el bosque al sur.",
 	-- {npc:1998} Webwood Lurker · {item:15921} Taming Rod
-	-- was: ["{npc:1998}: tame it with the {item:15908}"] = "{npc:1998}: domestícalo con la {item:15908}"
 	["{npc:1998}: tame it with the {item:15921}"] = "{npc:1998}: domestícalo con la {item:15921}",
 	-- {npc:2043} Nightsaber Stalker · {item:15921} Taming Rod
-	-- was: ["{npc:2043}: tame it with the {item:15908}"] = "{npc:2043}: domestícalo con la {item:15908}"
 	["{npc:2043}: tame it with the {item:15921}"] = "{npc:2043}: domestícalo con la {item:15921}",
 	-- {npc:1996} Strigid Screecher · {item:15921} Taming Rod
-	-- was: ["{npc:1996}: tame it with the {item:15908}"] = "{npc:1996}: domestícalo con la {item:15908}"
 	["{npc:1996}: tame it with the {item:15921}"] = "{npc:1996}: domestícalo con la {item:15921}",
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
 	["{npc:4146} in {zone:1457} takes it"] = "{npc:4146} en {zone:1457} la recibe",

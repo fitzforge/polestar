@@ -3763,6 +3763,7 @@ L["Run back to %s, your corpse is inside: %s (%s)."] = "Cesedin %s içinde, oray
 L["%s (your corpse is inside)"] = "%s (cesedin içeride)"
 L["the dungeon"] = "zindan"
 L["Your corpse is inside %s: run back in through its entrance."] = "Cesedin %s içinde: girişinden içeri geri koş."
+-- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
 
 -- UI/QuestRoom.lua
 L["The route passed its hand-in"] = "Rota bu görevin teslim yerini geçti"

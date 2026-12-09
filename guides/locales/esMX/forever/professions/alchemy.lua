@@ -28,9 +28,6 @@ return {
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 45 Empty Vials"] = "",
 	["For 45 Elixirs of Minor Defense."] = "Para 45 elixires de defensa menor.",
-	-- Step 5: Get 45 Silverleaf
-	-- {item:765} Silverleaf
-	["Get 45 {item:765}"] = "Consigue 45 {item:765}",
 
 	-- Step 6: Get 45 Silverleaf
 	-- {item:765} Silverleaf
@@ -79,9 +76,6 @@ return {
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 28 Empty Vials"] = "",
 	["For 28 Elixirs of Minor Fortitude."] = "Para 28 elixires de entereza menor.",
-	-- Step 15: Get 28 Peacebloom
-	-- {item:2447} Peacebloom
-	["Get 28 {item:2447}"] = "Consigue 28 {item:2447}",
 
 	-- Step 17: Get 28 Peacebloom
 	-- {item:2447} Peacebloom
@@ -102,9 +96,6 @@ return {
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 30 Empty Vials"] = "",
 	["For 30 Elixirs of Wisdom."] = "Para 30 elixires de sabiduría.",
-	-- Step 19: Get 30 Mageroyal
-	-- {item:785} Mageroyal
-	["Get 30 {item:785}"] = "Consigue 30 {item:785}",
 
 	-- Step 22: Get 30 Mageroyal
 	-- {item:785} Mageroyal
@@ -142,9 +133,6 @@ return {
 	-- Step 31: Buy 20 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 20 Empty Vials"] = "",
-	-- Step 27: Get 40 Firefin Snapper
-	-- {item:6359} Firefin Snapper
-	["Get 40 {item:6359}"] = "Consigue 40 {item:6359}",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["For 20 Fire Oils."] = "Para 20 aceites de fuego.",
 
@@ -185,9 +173,6 @@ return {
 	-- Step 40: Buy 36 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 36 Leaded Vials"] = "",
-	-- Step 35: Get 36 Kingsblood
-	-- {item:3356} Kingsblood
-	["Get 36 {item:3356}"] = "Consigue 36 {item:3356}",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions."] = "Para 36 pociones de maná.",
 
@@ -208,9 +193,6 @@ return {
 	["Craft 36 Mana Potions until 195"] = "Fabrica 36 pociones de maná hasta 195",
 
 	-- Step 45: Buy 36 Leaded Vials
-	-- Step 39: Get 36 Liferoot
-	-- {item:3357} Liferoot
-	["Get 36 {item:3357}"] = "Consigue 36 {item:3357}",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 36 Nature Protection Potions."] = "Para 36 pociones de Protección contra la Naturaleza.",
 
@@ -272,9 +254,6 @@ return {
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 15 Crystal Vials"] = "",
 	["For 15 Elixirs of Greater Intellect."] = "Para 15 elixires de intelecto superior.",
-	-- Step 52: Get 15 Khadgar's Whisker
-	-- {object:2043} Khadgar's Whisker
-	["Get 15 {object:2043}"] = "Consigue 15 {object:2043}",
 
 	-- Step 62: Get 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
@@ -294,9 +273,6 @@ return {
 	-- Step 66: Buy 47 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 47 Leaded Vials"] = "",
-	-- Step 56: Get 47 Stonescale Eel
-	-- {item:13422} Stonescale Eel
-	["Get 47 {item:13422}"] = "Consigue 47 {item:13422}",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["For 47 Stonescale Oils."] = "Para 47 aceites de escama pétrea.",
 
@@ -316,9 +292,6 @@ return {
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 10 Crystal Vials"] = "",
 	["For 10 Elixirs of Greater Intellect."] = "Para 10 elixires de intelecto superior.",
-	-- Step 59: Get 10 Khadgar's Whisker
-	-- {object:2043} Khadgar's Whisker
-	["Get 10 {object:2043}"] = "Consigue 10 {object:2043}",
 
 	-- Step 71: Get 10 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
@@ -338,9 +311,6 @@ return {
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 44 Crystal Vials"] = "",
 	["For 44 Elixirs of Greater Defense."] = "Para 44 elixires de defensa.",
-	-- Step 63: Get 44 Sungrass
-	-- {item:8838} Sungrass
-	["Get 44 {item:8838}"] = "Consigue 44 {item:8838}",
 
 	-- Step 76: Get 44 Sungrass
 	-- {item:8838} Sungrass

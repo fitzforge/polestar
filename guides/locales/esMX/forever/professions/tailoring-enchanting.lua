@@ -196,7 +196,7 @@ return {
 	["For 10 Bolts of Silk Cloth, if yours are gone."] = "",
 
 	-- Step 45: Learn Bolt of Silk Cloth
-	["Taught at 100, earlier in the guide."] = "",
+	["Taught at 100, earlier in the guide."] = "Se aprende a 100, antes en esta guía.",
 
 	-- Step 46: Craft 10 Bolts of Silk Cloth
 	["Craft 10 Bolts of Silk Cloth"] = "",
@@ -212,9 +212,6 @@ return {
 	-- Step 49: Buy 45 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 45 {item:2321}"] = "",
-	-- Step 33: Get 30 Heavy Leather
-	-- {item:4234} Heavy Leather
-	["Get 30 {item:4234}"] = "Consigue 30 {item:4234}",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["For 15 Small Silk Packs."] = "Para 15 talegas de seda pequeñas.",
 
@@ -365,8 +362,6 @@ return {
 	-- Step 85: Craft 80 Bolts of Silk Cloth
 	["Craft 80 Bolts of Silk Cloth"] = "Fabrica 80 madejas de paño de seda",
 	["Parts for the vests; no skill points from these."] = "Piezas para los jubones; no dan puntos de habilidad.",
-	-- Step 62: Learn Bolt of Silk Cloth
-	["Taught at 100, earlier in the guide."] = "Se aprende a 100, antes en esta guía.",
 
 	-- Step 86: Learn Crimson Silk Vest
 	-- {spell:8791} Crimson Silk Vest
@@ -378,7 +373,7 @@ return {
 
 	-- Step 88: Buy 34 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 34 {item:2604}"] = "",
+	["Buy 34 {item:2604}"] = "Compra 34 {item:2604}",
 	-- {item:7062} Crimson Silk Pantaloons
 	["For 17 {item:7062}."] = "",
 
@@ -440,9 +435,6 @@ return {
 	["For the crafts to 280."] = "Para las fabricaciones hasta 280.",
 
 	-- Step 103: Buy 34 Red Dye
-	-- Step 78: Buy 34 Red Dye
-	-- {item:2604} Red Dye
-	["Buy 34 {item:2604}"] = "Compra 34 {item:2604}",
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
 	["For 17 Red Mageweave Bags."] = "Para 17 bolsas de tejido mágico rojas.",
 
@@ -691,7 +683,7 @@ return {
 	-- {item:14341} Rune Thread
 	["Buy 11 {item:14341}"] = "",
 	-- {item:13863} Runecloth Gloves
-	["For 11 {item:13863}."] = "",
+	["For 11 {item:13863}."] = "Para 11 {item:13863}.",
 
 	-- Step 163: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -705,8 +697,6 @@ return {
 	-- Step 166: Craft 44 Bolts of Runecloth
 	["Craft 44 Bolts of Runecloth"] = "Fabrica 44 madejas de paño rúnico",
 	["Parts for the gloves; no skill points from these."] = "Piezas para los guantes; no dan puntos de habilidad.",
-	-- {item:13863} Runecloth Gloves
-	["For 11 {item:13863}."] = "Para 11 {item:13863}.",
 
 	-- Step 167: Buy Pattern: Runecloth Gloves · Qia
 	-- {item:14481} Pattern: Runecloth Gloves · {npc:11189} Qia
@@ -728,7 +718,7 @@ return {
 	-- {item:14341} Rune Thread
 	["Buy 39 {item:14341}"] = "",
 	-- {item:254123} Runecloth Cuffs
-	["For 39 {item:254123}."] = "",
+	["For 39 {item:254123}."] = "Para 39 {item:254123}.",
 
 	-- Step 171: Get 975 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -742,8 +732,6 @@ return {
 	-- Step 174: Craft 195 Bolts of Runecloth
 	["Craft 195 Bolts of Runecloth"] = "Fabrica 195 madejas de paño rúnico",
 	["Parts for the cuffs; no skill points from these."] = "Piezas para los puños; no dan puntos de habilidad.",
-	-- {item:254123} Runecloth Cuffs
-	["For 39 {item:254123}."] = "Para 39 {item:254123}.",
 
 	-- Step 175: Buy Pattern: Runecloth Cuffs · Pexmit
 	-- {item:254124} Pattern: Runecloth Cuffs · {npc:266901} Pexmit
@@ -819,9 +807,6 @@ return {
 	-- Step 188: Buy 26 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 26 Crystal Vials"] = "",
-	-- Step 154: Get 26 Purple Lotus
-	-- {item:8831} Purple Lotus
-	["Get 26 {item:8831}"] = "Consigue 26 {item:8831}",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
 	["For 26 Lesser Mana Oils."] = "Para 26 aceites de maná inferiores.",
 
@@ -875,9 +860,6 @@ return {
 	["Any shield takes them all; they come back at 295."] = "Cualquier escudo los recibe todos; vuelven a 295.",
 
 	-- Step 199: Buy 26 Crystal Vials
-	-- Step 164: Get 52 Firebloom
-	-- {object:2866} Firebloom
-	["Get 52 {object:2866}"] = "Consigue 52 {object:2866}",
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
 	["For 26 Wizard Oils."] = "Para 26 aceites de zahorí.",
 

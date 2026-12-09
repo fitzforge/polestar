@@ -10,7 +10,6 @@ return {
 	-- {quest:6063} Taming the Beast
 	["{quest:6063} (Alliance)"] = "{quest:6063} (Alianza)",
 	-- {item:15911} Taming Rod · {spell:1515} Tame Beast · {spell:5149} Beast Training
-	-- was: ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "Tu propia mascota a nivel 10: tres domas de práctica con una {item:15908} enseñan {spell:1515}, y luego {spell:5149}."
 	["Your own pet at 10: three practice tames with a {item:15911} teach {spell:1515}, then {spell:5149}."] = "Tu propia mascota a nivel 10: tres domas de práctica con una {item:15911} enseñan {spell:1515}, y luego {spell:5149}.",
 
 	-- Step 1: Elayaa Easewind

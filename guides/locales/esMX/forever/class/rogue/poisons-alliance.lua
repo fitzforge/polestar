@@ -17,7 +17,6 @@ return {
 
 	-- Step 2: Agent Kearnen
 	-- {npc:7053} Klaven Mortwake · {zone:1436} Westfall · {zone:1431} Duskwood · {item:8046} Kearnen's Journal
-	-- was: ["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. Read {item:8046} for the tower's layout if you like."] = "Kearnen se esconde en sigilo contra el lado oeste de un árbol grande con dos árboles chicos delante, justo al norte de la torre Defias de {npc:7053}, en el extremo este de {zone:1436}, junto a la frontera con {zone:1431}. Lee {item:8046} si quieres conocer la distribución de la torre."
 	["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. {item:8046} describes the tower's layout."] = "Kearnen se esconde en sigilo contra el lado oeste de un árbol grande con dos árboles chicos delante, justo al norte de la torre Defias de {npc:7053}, en el extremo este de {zone:1436}, junto a la frontera con {zone:1431}. {item:8046} describe la distribución de la torre.",
 
 	-- Step 3: Klaven's Tower, with a group

@@ -31,9 +31,9 @@ return {
 	["For 55 Roasted Boar Meats."] = "",
 
 	-- Step 5: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "Ve a un fuego de cocina",
 	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	["A {item:279981} placed from your bags counts too."] = "Un {item:279981} colocado desde tus bolsas también cuenta.",
 
 	-- Step 6: Cook 55 Roasted Boar Meats until 50
 	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
@@ -82,18 +82,12 @@ return {
 	["It teaches {item:6290}."] = "Enseña {item:6290}.",
 
 	-- Step 19: Cook 55 Brilliant Smallfish until 50
-	-- Step 6: Go to a cooking fire
-	["Go to a cooking fire"] = "Ve a un fuego de cocina",
-	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "Un {item:279981} colocado desde tus bolsas también cuenta.",
-
-	-- Step 7: Cook 55 Brilliant Smallfish until 50
 	-- {item:6290} Brilliant Smallfish
 	["Cook 55 {item:6290} until 50"] = "Cocina 55 {item:6290} hasta 50",
 
 	-- Step 20: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "Entrena {skill:185} de oficial",
 
 	-- Step 21: Buy 37 Mild Spices
 	-- {item:2678} Mild Spices
@@ -216,11 +210,6 @@ return {
 	["For 55 {item:4592}."] = "Para 55 {item:4592}.",
 
 	-- Step 53: Buy Recipe: Longjaw Mud Snapper · Tharynn Bouden, Tansy Puddlefizz, Khara Deepwater, Nyoma or Nyalah Brightfire
-	-- Step 9: Train Journeyman Cooking
-	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "Entrena {skill:185} de oficial",
-
-	-- Step 10: Buy Recipe: Longjaw Mud Snapper · Tharynn Bouden, Tansy Puddlefizz, Khara Deepwater, Nyoma or Nyalah Brightfire
 	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:66} Tharynn Bouden · {npc:5162} Tansy Puddlefizz · {npc:1684} Khara Deepwater · {npc:4265} Nyoma · {npc:257006} Nyalah Brightfire
 	["Buy {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}"] = "Compra {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} o {npc:257006}",
 
@@ -263,25 +252,6 @@ return {
 	["Cook 53 {item:4593} until 150"] = "Cocina 53 {item:4593} hasta 150",
 
 	-- Step 64: Buy Expert Cookbook · Shandrina
-	-- Step 21: Buy 83 Hot Spices
-	-- {item:2692} Hot Spices
-	["Buy 83 {item:2692}"] = "Compra 83 {item:2692}",
-	-- {item:5527} Goblin Deviled Clams
-	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 28 {item:5527} and 55 Roast Raptors."] = "Para 28 {item:5527} y 55 raptores asados.",
-
-	-- Step 22: Get 28 Tangy Clam Meat
-	-- {item:5504} Tangy Clam Meat
-	["Get 28 {item:5504}"] = "Consigue 28 {item:5504}",
-	-- {item:5527} Goblin Deviled Clams
-	["For 28 {item:5527}."] = "Para 28 {item:5527}.",
-
-	-- Step 23: Learn Goblin Deviled Clams
-	-- {spell:6500} Goblin Deviled Clams
-	["Learn {spell:6500}"] = "Aprende {spell:6500}",
-	["The trainers teach it, not the book's seller."] = "Lo enseñan los instructores, no el vendedor del libro.",
-
-	-- Step 24: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
 	["Buy {item:16072} · {npc:3955}"] = "Compra {item:16072} · {npc:3955}",
 
@@ -355,11 +325,6 @@ return {
 	["{area:287}'s mountain lions drop the meat."] = "",
 
 	-- Step 80: Buy 55 Hot Spices
-	-- Step 28: Cook 28 Goblin Deviled Clams until 175
-	-- {item:5527} Goblin Deviled Clams
-	["Cook 28 {item:5527} until 175"] = "Cocina 28 {item:5527} hasta 175",
-	-- Step 29: Get 55 Raptor Fleshes
-	["Get 55 Raptor Fleshes"] = "Consigue 55 carnes de raptor",
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
 	["For 55 Roast Raptors."] = "Para 55 raptores asados.",
 
@@ -395,16 +360,6 @@ return {
 	["Get 28 {item:5504}"] = "",
 	-- {item:5527} Goblin Deviled Clams
 	["For 28 {item:5527}."] = "",
-	-- Step 35: Buy 18 Refreshing Spring Water
-	-- {item:159} Refreshing Spring Water
-	["Buy 18 {item:159}"] = "Compra 18 {item:159}",
-	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
-	["For 18 Nightfin Soups."] = "Para 18 sopas de pargo nocturno.",
-	-- Step 36: Get 72 Raw Spotted Yellowtail
-	-- {item:4603} Raw Spotted Yellowtail
-	["Get 72 {item:4603}"] = "Consigue 72 {item:4603}",
-	-- {item:6887} Spotted Yellowtail
-	["For 72 {item:6887}."] = "Para 72 {item:6887}.",
 
 	-- Step 89: Learn Goblin Deviled Clams
 	-- {spell:6500} Goblin Deviled Clams
@@ -580,6 +535,7 @@ return {
 	-- ["The arrow picks the nearest vendor of your faction for each item. You need 52 {item:2678} (1s 10c)."] = "La flecha elige el mercader más cercano de tu facción para cada objeto. Necesitas 52 {item:2678} (1s 10c).",
 	-- ["The arrow picks the nearest vendor of your faction for each item. You need 52 {item:2692} (20s 80c)."] = "La flecha elige el mercader más cercano de tu facción para cada objeto. Necesitas 52 {item:2692} (20s 80c).",
 	-- ["The arrow picks the nearest vendor of your faction for each item. You need 52 {item:4536} (2s 75c)."] = "La flecha elige el mercader más cercano de tu facción para cada objeto. Necesitas 52 {item:4536} (2s 75c).",
+	-- ["The trainers teach it, not the book's seller."] = "Lo enseñan los instructores, no el vendedor del libro.",
 	-- ["Vuldren, {npc:250874} in Zephras Isle, or wherever the arrow points"] = "Vuldren, {npc:250874} en la isla Zephras, o donde indique la flecha",
 	-- ["What {item:12210} takes that the Auction House sells: 52 {item:12184}. The counts drop by what your bags, bank and mail hold."] = "Lo que vende la casa de subastas para {item:12210}: 52 {item:12184}. Las cantidades bajan según lo que tengas en tus bolsas, banco y correo.",
 	-- ["What {item:12218} takes that the Auction House sells: 120 {item:12207}. The counts drop by what your bags, bank and mail hold."] = "Lo que vende la casa de subastas para {item:12218}: 120 {item:12207}. Las cantidades bajan según lo que tengas en tus bolsas, banco y correo.",

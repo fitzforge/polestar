@@ -154,9 +154,6 @@ return {
 
 	-- Step 35: Buy 20 Salt
 	["Buy 20 Salt"] = "",
-	-- Step 29: Get 20 Medium Hides
-	-- plural, as words: Medium Hides = {item:4232} Medium Hide
-	["Get 20 Medium Hides"] = "Consigue 20 pellejos medios",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
 	["For 20 Cured Medium Hides."] = "Para 20 pellejos medios curtidos.",
 
@@ -177,17 +174,6 @@ return {
 	-- Step 39: Buy 44 Coarse Thread
 	-- {item:2320} Coarse Thread
 	["Buy 44 {item:2320}"] = "",
-	-- Step 32: Skin beasts of level 10-20 until Skinning 125
-	-- {skill:393} Skinning
-	["Skin beasts of level 10-20 until {skill:393} 125"] = "Despelleja bestias de nivel 10-20 hasta {skill:393} 125",
-
-	-- Step 33: Skin beasts of level 13-25 until Skinning 150
-	-- {skill:393} Skinning
-	["Skin beasts of level 13-25 until {skill:393} 150"] = "Despelleja bestias de nivel 13-25 hasta {skill:393} 150",
-
-	-- Step 34: Skin beasts for 132 Light Leather
-	-- {item:2318} Light Leather
-	["Skin beasts for 132 {item:2318}"] = "Despelleja bestias para 132 {item:2318}",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["For 22 Fine Leather Belts."] = "Para 22 cinturones de cuero refinado.",
 
@@ -277,9 +263,6 @@ return {
 
 	-- Step 63: Buy 75 Salt
 	["Buy 75 Salt"] = "",
-	-- Step 45: Get 25 Heavy Hides
-	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 25 Heavy Hides"] = "Consigue 25 pellejos pesados",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["For 25 Cured Heavy Hides."] = "Para 25 pellejos pesados curtidos.",
 
@@ -299,17 +282,6 @@ return {
 	-- Step 67: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 32 {item:2321}"] = "",
-	-- Step 48: Skin beasts of level 16-30 until Skinning 175
-	-- {skill:393} Skinning
-	["Skin beasts of level 16-30 until {skill:393} 175"] = "Despelleja bestias de nivel 16-30 hasta {skill:393} 175",
-
-	-- Step 49: Skin beasts of level 18-35 until Skinning 200
-	-- {skill:393} Skinning
-	["Skin beasts of level 18-35 until {skill:393} 200"] = "Despelleja bestias de nivel 18-35 hasta {skill:393} 200",
-
-	-- Step 50: Skin beasts for 112 Medium Leather
-	-- {item:2319} Medium Leather
-	["Skin beasts for 112 {item:2319}"] = "Despelleja bestias para 112 {item:2319}",
 	-- {spell:3764} Hillman's Leather Gloves
 	["For 8 {spell:3764}."] = "Para 8 {spell:3764}.",
 
@@ -415,9 +387,6 @@ return {
 	-- Step 93: Buy 20 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 20 {item:2321}"] = "",
-	-- Step 65: Skin beasts for 140 Heavy Leather
-	-- {item:4234} Heavy Leather
-	["Skin beasts for 140 {item:4234}"] = "Despelleja bestias para 140 {item:4234}",
 	-- {item:5739} Barbaric Harness
 	["For 10 {item:5739}."] = "Para 10 {item:5739}.",
 
@@ -439,9 +408,6 @@ return {
 	-- Step 98: Buy 44 Silken Thread
 	-- {item:4291} Silken Thread
 	["Buy 44 {item:4291}"] = "",
-	-- Step 69: Skin beasts for 110 Thick Leather
-	-- {item:4304} Thick Leather
-	["Skin beasts for 110 {item:4304}"] = "Despelleja bestias para 110 {item:4304}",
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["For 22 Nightscape Headbands."] = "Para 22 cintas Nochefugaz.",
 
@@ -933,9 +899,6 @@ return {
 	-- Step 258: Buy 49 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 49 {item:14341}"] = "",
-	-- Step 226: Skin beasts for 686 Rugged Leather
-	-- {item:8170} Rugged Leather
-	["Skin beasts for 686 {item:8170}"] = "Despelleja bestias para 686 {item:8170}",
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["For 49 Runic Leather Headbands."] = "Para 49 cintas de cuero rúnico.",
 

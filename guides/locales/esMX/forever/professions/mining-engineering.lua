@@ -261,7 +261,7 @@ return {
 
 	-- Step 64: Get 20 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 20 Bronze Bars"] = "",
+	["Get 20 Bronze Bars"] = "Consigue 20 barras de bronce",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
 	["For 10 Bronze Tubes, if yours are gone."] = "",
 
@@ -387,13 +387,13 @@ return {
 
 	-- Step 108: Get 30 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 30 {item:2838}"] = "",
+	["Get 30 {item:2838}"] = "Consigue 30 {item:2838}",
 	-- {spell:3945} Heavy Blasting Powder
 	["For 30 {spell:3945}, if yours are gone."] = "",
 
 	-- Step 110: Craft 30 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
-	["Craft 30 {spell:3945}"] = "",
+	["Craft 30 {spell:3945}"] = "Fabrica 30 {spell:3945}",
 
 	-- Step 111: Get 30 Bronze Bars
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
@@ -768,9 +768,6 @@ return {
 	["For 10 Big Iron Bombs."] = "Para 10 bombas de hierro grandes.",
 
 	-- Step 217: Get 30 Heavy Stone
-	-- Step 186: Get 30 Heavy Stone
-	-- {item:2838} Heavy Stone
-	["Get 30 {item:2838}"] = "Consigue 30 {item:2838}",
 	-- {spell:3945} Heavy Blasting Powder
 	["For 30 {spell:3945}."] = "Para 30 {spell:3945}.",
 
@@ -793,11 +790,6 @@ return {
 	["For 10 Solid Dynamites."] = "Para 10 dinamitas sólidas.",
 
 	-- Step 224: Craft 2 Silver Contacts
-	-- Step 191: Craft 30 Heavy Blasting Powder
-	-- {spell:3945} Heavy Blasting Powder
-	["Craft 30 {spell:3945}"] = "Fabrica 30 {spell:3945}",
-
-	-- Step 193: Craft 2 Silver Contacts
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
 	["Craft 2 Silver Contacts"] = "Fabrica 2 contactos de plata",
 
@@ -828,9 +820,6 @@ return {
 	["For 10 {spell:3945}."] = "Para 10 {spell:3945}.",
 
 	-- Step 233: Get 20 Bronze Bars
-	-- Step 202: Get 20 Bronze Bars
-	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 20 Bronze Bars"] = "Consigue 20 barras de bronce",
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
 	["For 5 Bronze Frameworks."] = "Para 5 marcos de bronce.",
 

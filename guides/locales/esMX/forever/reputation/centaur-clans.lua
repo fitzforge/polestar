@@ -118,7 +118,6 @@ return {
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "Gelkis: {quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
-	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Según los datos de la misión: {npc:5397} te da su bastón y un {item:6071}. Únelos en {item:256061}, llévalo al sitio del ritual junto al estanque justo al este de la aldea y disipa la maldición de {item:255945}. Luego otra vez al este, con {npc:253177}."
 	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Según los datos de la misión: {npc:5397} te da su bastón y un {item:6071}. Únelos en {item:258661}, llévalo al sitio del ritual junto al estanque justo al este de la aldea y disipa la maldición de {item:255945}. Luego otra vez al este, con {npc:253177}.",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "disipa {item:255945} junto al estanque",

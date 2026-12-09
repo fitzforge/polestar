@@ -235,7 +235,6 @@ return {
 
 	-- Step 50: The Root of All Evil
 	-- {npc:11555} Gorn One Eye · {npc:11557} Meilosh · {quest:8481} The Root of All Evil · {item:21144} Demon Summoning Torch · {npc:10738} High Chief Winterfall · {npc:15623} Xandivious · {item:21326} Defender of the Timbermaw
-	-- was: ["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: plant his {item:21144} in the mouth of {npc:10738}'s cave and defeat the demon {npc:15623} (level 62, elite: bring a group). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "En Exaltado, {npc:11555}, en el túnel junto a {npc:11557}, da {quest:8481}: coloca su {item:21144} en la entrada de la cueva de {npc:10738} y derrota al demonio {npc:15623} (nivel 62, élite: lleva un grupo). La recompensa es {item:21326}, un abalorio que invoca a un aliado Fauces de Madera, y 200 de reputación."
 	["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: his {item:21144}, planted in the mouth of {npc:10738}'s cave, calls the demon {npc:15623} (level 62, elite, a group's fight). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "En Exaltado, {npc:11555}, en el túnel junto a {npc:11557}, da {quest:8481}: su {item:21144}, colocado en la entrada de la cueva de {npc:10738}, llama al demonio {npc:15623} (nivel 62, élite, pelea de grupo). La recompensa es {item:21326}, un abalorio que invoca a un aliado Fauces de Madera, y 200 de reputación.",
 
 	-- Step 51: Xandivious

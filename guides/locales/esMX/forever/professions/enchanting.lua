@@ -327,9 +327,6 @@ return {
 	-- Step 70: Buy 26 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 26 Crystal Vials"] = "",
-	-- Step 65: Get 26 Purple Lotus
-	-- {item:8831} Purple Lotus
-	["Get 26 {item:8831}"] = "Consigue 26 {item:8831}",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
 	["For 26 Lesser Mana Oils."] = "Para 26 aceites de maná inferiores.",
 
@@ -381,9 +378,6 @@ return {
 	["Any shield takes them all; they come back at 295."] = "Cualquier escudo los recibe todos; vuelven a 295.",
 
 	-- Step 81: Buy 26 Crystal Vials
-	-- Step 75: Get 52 Firebloom
-	-- {object:2866} Firebloom
-	["Get 52 {object:2866}"] = "Consigue 52 {object:2866}",
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
 	["For 26 Wizard Oils."] = "Para 26 aceites de zahorí.",
 

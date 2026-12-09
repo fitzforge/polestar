@@ -1878,7 +1878,6 @@ L["Targets any of: %s"] = "可选中以下任意目标：%s"
 L["Click again for the next name."] = "再次点击切换下一个名字。"
 L["Click to target it."] = "点击以选中它。"
 L["Right-click for its settings."] = "右键点击打开其设置。"
--- L["%s ×%d"] = ""
 L["Targets any of: %s"] = "可选目标：%s"
 
 -- QoL/XP.lua
@@ -3752,8 +3751,6 @@ L["Turkish"] = "土耳其语"
 L["The language Polestar shows."] = "Polestar 显示的语言。"
 L["Liminal Passage tips"] = "阈限通行卷轴提示"
 L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = "法师在旅店或城市休息且接下来路途较远时，插件会判断传送到旅店里的队友身边能否省时间，合适时会提示你使用阈限通行卷轴。缺少卷轴且附近有拍卖行时，也会提醒你购买。卷轴需自行使用。"
--- L["Wait for Wayfarer"] = ""
--- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "团队通知"

@@ -225,7 +225,6 @@ return {
 	-- {area:978} Zul'Farrak · {object:142715} Tablet of Theka
 	["{area:978}: the {object:142715}"] = "{area:978}: la {object:142715}",
 	-- {area:978} Zul'Farrak · {zone:1446} Tanaris · {npc:7272} Theka the Martyr · {object:142715} Tablet of Theka
-	-- was: ["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb in the instance: kill him and read the {object:142715} there."] = "{area:978} es una mazmorra de nivel 44 a 54 en el norte de {zone:1446}; un nivel 60 puede abrirse camino solo, o lleva un grupo. {npc:7272}, un trol élite, vigila su tumba en la instancia: mátalo y lee ahí la {object:142715}."
 	["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb and the {object:142715} in the instance."] = "{area:978} es una mazmorra de nivel 44 a 54 en el norte de {zone:1446}; un nivel 60 puede abrirse camino solo, o lleva un grupo. {npc:7272}, un trol élite, custodia su tumba y la {object:142715} en la instancia.",
 	-- {object:142715} Tablet of Theka
 	["read the {object:142715}"] = "lee la {object:142715}",

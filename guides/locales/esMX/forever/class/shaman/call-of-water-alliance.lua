@@ -27,7 +27,6 @@ return {
 	-- Step 4: The brown waterskin
 	["The brown waterskin"] = "El odre marrón",
 	-- {npc:258203} Hervdana Saegrund · {object:147516} Dark Iron (no name in this language: may be words)
-	-- was: ["Fill the {item:265732} at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Llena {item:265732} al pie de las cascadas debajo de la cueva de {npc:258203}, donde el agua dulce se junta con la salobre. Enanos {object:147516} rondan cerca de las cascadas."
 	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "El agua está al pie de las cascadas debajo de la cueva de {npc:258203}, donde el agua dulce se junta con la salobre. Enanos Hierro Negro rondan cerca de las cascadas.",
 
 	-- Step 6: The red waterskin
