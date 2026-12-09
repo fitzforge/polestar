@@ -2875,7 +2875,7 @@ fn a_row_s_help_is_its_tooltip_after_a_moment_with_the_reset_hint_and_a_search_r
 	assert_eq!(out["plain"], json!({ "title": "Size", "lines": ["How big the discs are."] }));
 	assert_eq!(out["left"], false, "the cursor left before the moment: no tooltip");
 	assert_eq!(out["changed"], json!(["How big the discs are.", "Right-click to reset."]));
-	assert_eq!(out["found"], json!(["How big the discs are.", "Right-click to reset.", "Fake pins  \u{b7}  Medallions  \u{b7}  Medallions"]));
+	assert_eq!(out["found"], json!(["How big the discs are.", "Right-click to reset.", "Fake pins  \u{b7}  Medallions"]));
 }
 
 // Fixed columns: right of the control zone (as wide as the widest control) a half has, left to right, a swatch, a
