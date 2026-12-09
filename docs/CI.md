@@ -465,6 +465,7 @@ together.
 
 | Gate | What fails it |
 |---|---|
+| Release data | the runner's data is not the live release's: its `data/forever/meta.json` and Codex `Meta.lua` must carry the `builtAt` `.github/runner-data.json` names (set with each release, RELEASING.md step 11); every other gate then has nothing to run on |
 | Node suite on the release data | any failing test among those that read the data: the guide suites, danger, levels, guide ends, while-here (`tools/ci-data-tests.js`; `ci.yml`'s push run has the rest), all but `perf.test.js` |
 | Perf budgets | `tests/perf.test.js` alone, its timing budgets enforced ([Timing budgets](#timing-budgets)): a figure over its scaled budget, but one `POLESTAR_PERF_WARN` names while its issue is open (now `burst`, #4066) |
 | Guide lint | a lint error, leveling or experimental guides |

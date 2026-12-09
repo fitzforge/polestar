@@ -44,12 +44,21 @@ jobs:
           persist-credentials: false
 
       # The release data, and the Codex and quest database packs built from it: the addon tests that read them return
-      # early without them (see "Codex and data tests" below).
+      # early without them (see "Codex and data tests" below). They must be the live release's, as
+      # .github/runner-data.json names it (#4140): gates on other data test something players don't have.
       - name: Release data
+        id: data
         run: |
+          mkdir -p "$RUNNER_TEMP/gates"
           test -f "$POLESTAR_DATA/forever/meta.json"
+          want=$(jq -r .builtAt .github/runner-data.json)
+          have=$(jq -r .builtAt "$POLESTAR_DATA/forever/meta.json")
+          if [ "$have" != "$want" ] || ! grep -qF "builtAt = \"$want\"" "$POLESTAR_DATA/Polestar_Codex/Meta.lua"; then
+            echo "::error::The runner's data was built at $have, the live release's ($(jq -r .release .github/runner-data.json), .github/runner-data.json) at $want: point the runner at the release's data and its Codex."
+            exit 1
+          fi
           rm -rf data/forever && cp -r "$POLESTAR_DATA/forever" data/forever
-          mkdir -p data/sources "$RUNNER_TEMP/gates"
+          mkdir -p data/sources
           for s in "$POLESTAR_DATA"/sources/*; do ln -sfn "$s" "data/sources/$(basename "$s")"; done
           for p in Polestar_Codex Polestar_QuestDB; do
             test -f "$POLESTAR_DATA/$p/$p.toc"
@@ -207,6 +216,7 @@ jobs:
       - name: Summary
         if: always()
         env:
+          DATA: ${{ steps.data.outcome }}
           NODE: ${{ steps.node.outcome }}
           PERF: ${{ steps.perf.outcome }}
           TEXTS: ${{ steps.texts.outcome }}
@@ -231,6 +241,7 @@ jobs:
             echo
             echo "| gate | result | note |"
             echo "|---|---|---|"
+            row "Release data (the live release's)" "$DATA" "$(jq -r '.release + ", built " + .builtAt' .github/runner-data.json 2>/dev/null)"
             row "Node suite (release data)" "$NODE" "$(tail1 "$g/node.log" '^ℹ (pass|fail) ' | tr '\n' ' ')"
             row "Perf budgets" "$PERF" "$(grep -o 'measured (fastest of 5) {[^}]*' "$g/perf.log" 2>/dev/null | tail -n 1 | cut -c1-200)"
             row "Guide texts" "$TEXTS" "$(grep -c '^error: ' "$g/texts.log" 2>/dev/null) errors"
