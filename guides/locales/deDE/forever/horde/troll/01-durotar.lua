@@ -297,7 +297,7 @@ return {
 	-- Step 68: Drygulch Ravine
 	-- {area:370} Drygulch Ravine · {npc:3293} Rezlak · {item:277661} Dull Storm Orb · {area:371} Dustwind Cave · {item:6652} Reagent Pouch
 	-- plural, as words: Burning Blade Cultists = {npc:3199} Burning Blade Cultist
-	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}. Shamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}."] = "Savages und Storm Witches nisten in {area:370}, östlich von {npc:3293}. Eine Storm Witch lässt {item:277661} fallen. Schamanen: Die Burning Blade Cultists bei {area:371} am Südende der Schlucht lassen {item:6652} fallen.",
+	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}. Shamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}."] = "Wildlinge und Sturmhexen nisten in {area:370}, östlich von {npc:3293}. Eine Sturmhexe lässt {item:277661} fallen. Schamanen: Die Kultisten der Burning Blade bei {area:371} am Südende der Schlucht lassen {item:6652} fallen.",
 
 	-- Step 69: Deathskip to Northern Durotar
 	["Deathskip to Northern Durotar"] = "Todessprung ins nördliche Durotar",
@@ -357,7 +357,7 @@ return {
 	["Spitelash naga"] = "Naga der Grollflossen",
 	-- {area:370} Drygulch Ravine · {npc:275657} Heglan Shadeeye · {npc:3107} Surf Crawler
 	-- plural, as words: Spitelash Scouts = {npc:275662} Spitelash Scout
-	["North-east to the beach below {area:370}, north of {npc:275657}: Spitelash Scouts and Attendants hold it. Hunters: tame a {npc:3107} on the beach."] = "Nordöstlich zum Strand unterhalb von {area:370}, nördlich von {npc:275657}: Spitelash Scouts und Attendants halten ihn. Jäger: Zähme einen {npc:3107} am Strand.",
+	["North-east to the beach below {area:370}, north of {npc:275657}: Spitelash Scouts and Attendants hold it. Hunters: tame a {npc:3107} on the beach."] = "Nordöstlich zum Strand unterhalb von {area:370}, nördlich von {npc:275657}: Späher und Bedienstete der Grollflossen halten ihn. Jäger: Zähme einen {npc:3107} am Strand.",
 
 	-- Step 83: Margoz
 	-- {quest:828} Margoz · {quest:827} Skull Rock

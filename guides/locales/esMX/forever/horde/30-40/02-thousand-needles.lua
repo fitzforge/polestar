@@ -229,7 +229,7 @@ return {
 
 	-- Step 44: Thunder Axe Fortress
 	-- {area:599} Thunder Axe Fortress · {item:6436} Burning Gem · {item:6435} Infused Burning Gem · {npc:13019} Burning Blade Seer · {item:20310} Flayed Demon Skin · {object:176581} Hand of Iruxos Crystal · {npc:11876} Demon Spirit · {zone:1443} Desolace
-	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "",
+	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "{area:599} está al este. El {item:6436} llena una {item:6435} con un sectario del Filo Ardiente al que le bajaste la vida, antes de que muera. {npc:13019} está en el piso superior de la fortaleza con el Cetro. Los sectarios también sueltan de vez en cuando una {item:20310} (1-5%), que inicia una misión. El {object:176581} rojo espera: su {npc:11876} es de nivel 37, y la segunda visita a {zone:1443} vuelve por él.",
 	["On the top floor"] = "En el piso superior",
 
 	-- Step 45: Sargeron
@@ -295,7 +295,7 @@ return {
 
 	-- Step 55: Rackmore's Log
 	-- {object:177787} Rackmore's Log · {npc:11863} Azore Aldamort
-	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "",
+	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "{object:177787} está en el suelo justo al suroeste de la torre de {npc:11863}, de camino a la orilla, y sus dos llaves solo caen mientras su misión está en el registro.",
 
 	-- Step 56: Clam beds
 	["Clam beds"] = "Bancos de almejas",

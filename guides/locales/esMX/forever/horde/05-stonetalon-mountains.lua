@@ -8,8 +8,8 @@
 return {
 	-- Step 1: Taskmaster Fizzule
 	-- {area:382} Sludge Fen · {item:8051} Flare Gun
-	["On the way north from Seereth's camp, the Venture Co. tower is north of the {area:382}, east of the road. Fizzule attacks anyone who comes near without the signal: two flares from {item:8051}, then a /salute."] = "",
-	["/salute at Fizzule"] = "",
+	["On the way north from Seereth's camp, the Venture Co. tower is north of the {area:382}, east of the road. Fizzule attacks anyone who comes near without the signal: two flares from {item:8051}, then a /salute."] = "De camino al norte desde el campamento de Seereth, la torre de Ventura y Cía. está al norte de {area:382}, al este del camino. Fizzule ataca a cualquiera que se acerque sin la señal: dos bengalas de {item:8051} y luego un /salute.",
+	["/salute at Fizzule"] = "/salute a Fizzule",
 	-- {quest:2478} Mission: Possible But Not Probable
 	["{quest:2478} is for level 23 or more: the tower's drones are 25 and Gallywix a 23 elite. Do it when you can, with a group, from the Class guide Poisons (Horde)."] = "{quest:2478} es para nivel 23 o más: los zánganos de la torre son de nivel 25 y Gallywix es élite de 23. Hazla cuando puedas, en grupo, desde la guía de clase Venenos (Horda).",
 
