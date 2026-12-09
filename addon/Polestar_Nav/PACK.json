@@ -73,7 +73,7 @@
 			},
 			"areas": 1894,
 			"occupiedFloor": {
-				"sourceManifestSha256": "c9571e5a6cd6ccb58f43c4f1de7ffc40286e4266b747d46b71218cda1d85b9cd",
+				"sourceManifestSha256": "a4ec961acd2cd531320d589e1b8f7953dfd4bf2854f806301e301fdeb2f605d0",
 				"cluster": 471,
 				"cell": 15594,
 				"layer": 1,
@@ -221,14 +221,14 @@
 					"edges": 8833
 				},
 				"joins": {
-					"ways": 235,
+					"ways": 237,
 					"refused": 11,
 					"falls": 16,
 					"floors": 53,
-					"arcs": 380,
+					"arcs": 382,
 					"entrances": 6,
-					"edges": 26435,
-					"components": 32
+					"edges": 26512,
+					"components": 33
 				},
 				"cuts": {
 					"cuts": 29,
@@ -237,7 +237,7 @@
 					"dearer": 24,
 					"gone": 115
 				},
-				"places": 683,
+				"places": 687,
 				"unplaced": 6,
 				"unreachedFloors": 82189,
 				"unreachedBases": 61574,
@@ -248,12 +248,12 @@
 			"blocks": "zlib",
 			"clusters": 988,
 			"nodes": 116987,
-			"edges": 780023,
-			"components": 3384,
+			"edges": 780100,
+			"components": 3383,
 			"clampedCosts": 0,
 			"maxDegree": 63,
-			"rawBytes": 51269447,
-			"packedBytes": 25809654,
+			"rawBytes": 51270531,
+			"packedBytes": 25810046,
 			"files": 51,
 			"hubs": 94,
 			"roads": {
@@ -391,9 +391,9 @@
 		"Polestar_Nav_Kalimdor/Nav1_37.lua": "0be5d573ffafa1fc308c09e6472f483f11447080adc155925629956202651f6f",
 		"Polestar_Nav_Kalimdor/Nav1_38.lua": "708454076349f523e4d7749da5904abe8494caf173e1a41e8d02eb3ee51df3e9",
 		"Polestar_Nav_Kalimdor/Nav1_39.lua": "96014032c51df830a973e1818e528e2c6e4bb1b2e93c674a3a1dcc6bb9c74d17",
-		"Polestar_Nav_Kalimdor/Nav1_40.lua": "aeb022e9ab20d26ca5aea87ba491998d5c89c87a3f80e8bda00f92b4b055431e",
-		"Polestar_Nav_Kalimdor/Nav1_41.lua": "cc38cddafa52e8f8481a1644a65c62cc8cc48e16183ad46e9ba75cde95b97452",
-		"Polestar_Nav_Kalimdor/Nav1_42.lua": "c711d52bb2c230eac55206abaef498c2c7a7d50206193902e5ec3e3b37579380",
+		"Polestar_Nav_Kalimdor/Nav1_40.lua": "b16f42dca0b75e02e5b2506116f744349ca152bef846402c9cccf5a89088eadf",
+		"Polestar_Nav_Kalimdor/Nav1_41.lua": "ae7a9176f2078a5329822318d5d010e274fd4ff6662aa5418d43c36b3159b735",
+		"Polestar_Nav_Kalimdor/Nav1_42.lua": "ae7ff8e45fae37d8f4de43229439500819cdecf18de3f054b86d807c69f23aa5",
 		"Polestar_Nav_Kalimdor/Nav1_43.lua": "abaaee8b3bc9c305c0ad59c701279e6b6ee082554b20f888ccc08e0de9bc7fac",
 		"Polestar_Nav_Kalimdor/Nav1_44.lua": "298e1bdfc3d56406aa78c72181343da25f4ab3ad5b79df6c2a3f8b8cfec6196b",
 		"Polestar_Nav_Kalimdor/Nav1_45.lua": "648ea2f38dfae811c0a69199c513985531619f7e5d59bde60208d0d4f1c0c687",
@@ -542,7 +542,7 @@
 	},
 	"import": {
 		"command": "node tools/lib/nav/import-regions.js",
-		"manifestSha256": "ceba934af5a3ad2cec4c7366cd9a7e8a1b65a9ecd244d62dbd465976d7a431f9",
+		"manifestSha256": "0d3bba80ed1ef22db563defc922c71200ec2bfce49de3cfa80803c230802e69c",
 		"terminalSha256": {
 			"0": "38288a037e6fb2397f1cd26f36cd9f8bfa74a743508c3408e12db62ff40cff7a",
 			"1": "823b7365bf07629fc79c187decf2921f18e6dd518255b9ad1266d5814e842a75",
@@ -565,9 +565,9 @@
 			"data/forever/spawnz.json": "266d149082242e4fd987107099ebfcf8ebbece8b4078349ca9af9f82dc214036",
 			"data/sources/wago/1.60.1.70888/AreaTable.csv": "6e34c93426bf9ba46dfc8f7dd1b140bb556c1bf2a6ace8a1a3556f434c8c6989",
 			"data/crossings.json": "0920b17a2217dcccf1f39314ef3847f6de2e68d3762bbc47f063435704a0eec6",
-			"joins.json": "e45ac1485f8167922f517175e9cf87d6fa579e49cc66bdfe216f7ced9472090e"
+			"joins.json": "8a365d4e57e73d157cdf982361fb82229a60eae1a2aca5406dcf9a53f712d5e5"
 		},
-		"packManifestSha256": "36185973c604e6db3b65da319decb2deda4201c66513835163824339ac92a32f",
+		"packManifestSha256": "af5de23ba202b677d845a275334017be657001c5dcb01f621cb816549f73d24e",
 		"graft": {
 			"baseManifestSha256": "bcbe88bbe5a93e8d483150433273ca606721c35d84570d8c8525825f2bec3088",
 			"plainManifestSha256": "03b28056dafa3619f6241105d73b2a42a18ff454cd3fa54720b04242572db1db",
@@ -577,7 +577,7 @@
 				"Polestar_Nav_Kalimdor/TerminalGround.lua"
 			]
 		},
-		"derivedManifestSha256": "c9571e5a6cd6ccb58f43c4f1de7ffc40286e4266b747d46b71218cda1d85b9cd",
-		"rebuiltManifestSha256": "ceba934af5a3ad2cec4c7366cd9a7e8a1b65a9ecd244d62dbd465976d7a431f9"
+		"derivedManifestSha256": "a4ec961acd2cd531320d589e1b8f7953dfd4bf2854f806301e301fdeb2f605d0",
+		"rebuiltManifestSha256": "0d3bba80ed1ef22db563defc922c71200ec2bfce49de3cfa80803c230802e69c"
 	}
 }
