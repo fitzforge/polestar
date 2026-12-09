@@ -1699,9 +1699,9 @@ fn a_variant_s_card_draws_the_variant_and_the_skin_s_card_follows_the_variant_in
 			return { p.win.psSkin.skin, p.foot.Status:IsShown(), hexOf({ p.accent:GetVertexColor() }) }
 		end
 		local out = { ok = ok, why = why or false, flat = look(cards("Variant"), "flat"), forever = look(cards("Variant"), "forever"),
-			skin = look(cards("ui.skin"), "duo"), live = { T.SkinVariant("duo"), T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
+			skin = look(cards("More looks"), "duo"), live = { T.SkinVariant("duo"), T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
 		Polestar.Set("ui.skinVariants.duo", "forever")
-		out.picked = { skin = look(cards("ui.skin"), "duo"), flat = look(cards("Variant"), "flat"), live = { T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
+		out.picked = { skin = look(cards("More looks"), "duo"), flat = look(cards("Variant"), "flat"), live = { T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
 		emit(out)"##,
 	);
 	assert_eq!(out["ok"], true, "registered: {}", out["why"]);
@@ -1727,7 +1727,7 @@ fn a_skin_s_own_painters_paint_its_card_and_one_that_raises_there_leaves_the_ski
 		local ok2, why2 = T.RegisterSkin("boom", { name = "Boom", addon = "Test_Boom", base = "polestar",
 			paint = { window = function() raised = raised + 1; error("boom") end } })
 		showTheme()
-		local own, boom = cards("ui.skin").own.Art.psSkinCard, cards("ui.skin").boom.Art.psSkinCard
+		local own, boom = cards("More looks").own.Art.psSkinCard, cards("More looks").boom.Art.psSkinCard
 		local out = { ok = { ok1, ok2, why1 or false, why2 or false },
 			own = { own.win.psSkin.skin, painted[own.win] or false, painted[own.rows[1].Check] or false },
 			boom = { boom.win.psSkin.skin, hexOf({ boom.win.psSkin.bg:GetVertexColor() }), raised > 0, T.SkinInfo("boom").failed or false },
@@ -1745,12 +1745,14 @@ fn a_skin_s_own_painters_paint_its_card_and_one_that_raises_there_leaves_the_ski
 
 // The picker's variant cards tell the variants apart at card size: a skin's own second accent and glow sit as dots
 // beside the accent in the miniature's foot (Moonlit's two variants differ there and nowhere else on the card), also
-// under the player's own accent, which the cards on screen take at once. A card whose palette only derives them
-// (Polestar's own skins, a scheme) shows the accent alone.
+// under the player's own accent, which the cards take once they show again (the accent is on the Colour tab; as in
+// the client, the Skin tab's cards hear their tab show). A card whose palette only derives them (Polestar's own
+// skins, a scheme) shows the accent alone.
 #[test]
 fn a_variant_s_card_shows_its_own_second_accent_and_glow_beside_the_accent() {
 	let out = run_cards(
 		r##"
+		stub.cascadeVisibility = true
 		Polestar.Set("ui.skin", "moonlit")
 		showTheme()
 		local function swatches(by, id)
@@ -1872,19 +1874,21 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 }
 
 // A click picks the look: its card alone wears the 2px accent edge and the check; the card under the pointer takes a
-// lighter edge and its name in the text colour, and gives them back when the pointer leaves.
+// lighter edge and its name in the text colour, and gives them back when the pointer leaves. Our skins' folder's
+// looks are on More looks, Polestar's own on the Skin row.
 #[test]
 fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 	let out = run_all_cards(
 		r##"
 		local function edge(c) return { hexOf({ c.psBorder[1]:GetVertexColor() }), c.psBorderSize, c.Check:IsShown() } end
-		by.vellum:Click("LeftButton")
-		local out = { skin = T.SkinId(), vellum = edge(by.vellum), polestar = edge(by.polestar), accent = hexOf({ T.Accent() }) }
-		local rest = edge(by.beacon)
-		by.beacon:GetScript("OnEnter")(by.beacon)
-		out.hover = { edge(by.beacon), hexOf({ by.beacon.Name:GetTextColor() }) }
-		by.beacon:GetScript("OnLeave")(by.beacon)
-		out.left = edge(by.beacon)
+		local mine = more.psCardBy
+		mine.vellum:Click("LeftButton")
+		local out = { skin = T.SkinId(), vellum = edge(mine.vellum), polestar = edge(by.polestar), accent = hexOf({ T.Accent() }) }
+		local rest = edge(mine.beacon)
+		mine.beacon:GetScript("OnEnter")(mine.beacon)
+		out.hover = { edge(mine.beacon), hexOf({ mine.beacon.Name:GetTextColor() }) }
+		mine.beacon:GetScript("OnLeave")(mine.beacon)
+		out.left = edge(mine.beacon)
 		out.rest = rest
 		emit(out)"##,
 	);

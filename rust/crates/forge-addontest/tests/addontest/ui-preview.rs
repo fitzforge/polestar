@@ -276,13 +276,15 @@ fn hovering_a_row_lights_the_parts_of_the_preview_its_setting_changes_and_leavin
 // game menu's button, which lives in the game's own menu and draws nothing on a preview; and the rows Guide window >
 // Window holds beside the window's own that draw nothing on it: the floating and minimap buttons (the Buttons page's
 // preview draws them), the lock for the arrow and buttons, Move frames' grid and snap, and Chat messages (lines in
-// the chat frame, not on the window).
+// the chat frame, not on the window); and Alerts > Guide window's Leveling rows, references to the guide's training
+// reminder and Quality of Life's level-up cards, which the tab's preview (While you're here's toast) does not draw.
 #[test]
 fn every_look_page_setting_lights_a_part_of_its_tab_s_preview() {
 	let out = run(r#"
 		local EXEMPT = { ["ui.gameMenuButton"] = true }
 		local OFF_WINDOW = { ["ui.launcher"] = true, ["maps.minimapButton"] = true, ["ui.lockHud"] = true, ["movers.grid"] = true,
 			["movers.gridSize"] = true, ["movers.snap"] = true, ["ui.chatMessages"] = true }
+		local LEVELING = { ["behavior.trainReminder"] = true, ["qol.levelUpSpells"] = true, ["qol.oldRanks"] = true, ["qol.ridingReminder"] = true }
 		local dark, seen = {}, 0
 		for _, p in ipairs(O.Pages()) do
 			if p.group == "look" then
@@ -298,7 +300,7 @@ fn every_look_page_setting_lights_a_part_of_its_tab_s_preview() {
 							end
 							for _, key in pairs(keys) do
 								seen = seen + 1
-								local exempt = EXEMPT[key] or (p.key == "guidewindow" and OFF_WINDOW[key])
+								local exempt = EXEMPT[key] or (p.key == "guidewindow" and OFF_WINDOW[key]) or (p.key == "alerts" and LEVELING[key])
 								if not (map[key] and #map[key] > 0) and not exempt then dark[#dark + 1] = p.key .. "/" .. tab .. ": " .. key end
 							end
 						end

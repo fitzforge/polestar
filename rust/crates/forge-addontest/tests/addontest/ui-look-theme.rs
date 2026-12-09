@@ -235,8 +235,9 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 					if c.wide then rows = rows + 1 else halves = halves + 1 end
 				end
 				rows = rows + math.ceil(halves / 2)
-				-- More looks (the skins from addons) is their cards alone, under the main skins.
-				if rows < 2 and spec.section ~= "More looks" then bad[#bad + 1] = spec.tab .. " > " .. spec.section .. ": one row" end
+				-- More looks (the skins from addons) is their cards alone, under the main skins; Accent is the accent
+				-- and Class colour, above the scheme's cards.
+				if rows < 2 and spec.section ~= "More looks" and spec.section ~= "Accent" then bad[#bad + 1] = spec.tab .. " > " .. spec.section .. ": one row" end
 			end
 		end
 		local withPreview = 0

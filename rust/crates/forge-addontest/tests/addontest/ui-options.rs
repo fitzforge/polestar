@@ -3024,7 +3024,12 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 			-- way went to the get steps.
 			["Profession guides"] = true,
 			-- Setup > General > Language (#3643): the one setting players look for under that name.
-			["Language"] = true }
+			["Language"] = true,
+			-- Guide window > Compact > Compact: the mode's switch and its party line, on the tab of their own that
+			-- Super compact's section joins.
+			["Compact"] = true,
+			-- Theme > Colour > Accent: the accent and Class colour, above the scheme's cards (the skins went to Skin).
+			["Accent"] = true }
 		local bad, seen = {}, 0
 		for _, p in ipairs(O.Pages()) do
 			do
