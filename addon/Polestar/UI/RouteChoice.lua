@@ -368,7 +368,7 @@ local function card(i)
 	c.Pros, c.Cons = {}, {}
 	c.Go = W.Button(c, "", function(self) RC.Choose(self:GetParent().psId) end, { width = INNER, height = GO_H })
 	c.Go:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", CARD_PAD, CARD_PAD)
-	c:SetScript("OnClick", function(self) RC.Choose(self.psId) end)
+	c:SetScript("OnClick", ns.Hook("click RouteChoice c", function(self) RC.Choose(self.psId) end))
 	c:SetScript("OnEnter", cardTip)
 	c:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	cards[i] = c

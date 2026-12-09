@@ -12,9 +12,9 @@ return {
 
 	-- Step 2: Trial of the Sea Lion
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "",
+	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "{npc:11802} steht oben in seinem Gebäude in {area:2361}, und der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- {item:15885} Pendant of the Sea Lion · {area:2362} Shrine of Remulos
-	["{item:15885}: join the halves at the {area:2362}"] = "{item:15885}: Füge die Hälften am {area:2362} zusammen",
+	["{item:15885}: join the halves at the {area:2362}"] = "{item:15885}: Füge die Hälften bei {area:2362} zusammen",
 
 	-- Step 3: Aquatic Form
 	-- {quest:5061} Aquatic Form · {npc:11802} Dendrite Starblaze · {npc:11800} Silva Fil'naveth · {area:2361} Nighthaven · {area:702} Rut'theran Village
@@ -64,7 +64,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}, bei den Docks",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, neben {npc:2094} bei den Docks",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
 
 	-- Step 15: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -123,7 +123,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "Von Norden kommend: {npc:2094} bei den Docks, {npc:1242} auf dem Pier, {npc:2104} in der Festung, dann {npc:1239} im Gasthaus.",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, beside him"] = "{npc:270844}, neben ihm",
+	["{npc:270844}, upstairs in the building beside him"] = "",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "Für {npc:3649} in {area:442}, auf der Schiffsreise dieses Guides: behalte es",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -165,7 +165,7 @@ return {
 	["Goaz Warders"] = "Goazwärter",
 	-- {item:279996} Goaz Stone · {npc:270892} Goaz Warder
 	-- plural, as words: Goaz Warders = {npc:270892} Goaz Warder
-	["The Goaz Warders stand just west of Whelgar's camp, and his {item:279996} works beside one.\n{npc:270892} is elite: grouping up is advised."] = "",
+	["The Goaz Warders stand just west of Whelgar's camp, and his {item:279996} works beside one.\n{npc:270892} is elite: grouping up is advised."] = "Die Goaz-Wächter stehen direkt westlich von Whelgars Lager, und sein {item:279996} funktioniert neben einem.\n{npc:270892} ist Elite: eine Gruppe ist ratsam.",
 
 	-- Step 31: Prospector Whelgar
 	["Below ground"] = "Unter der Erde",
@@ -513,14 +513,14 @@ return {
 	-- Step 96: Mystral Lake
 	-- {npc:3885} Sentinel Velene Starstrike · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg · {npc:12759} Tideress
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
-	["{npc:3885} is at {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake, and {npc:12759}, a level 27 water elemental among them, also drops the bracers."] = "",
+	["{npc:3885} is at {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake, and {npc:12759}, a level 27 water elemental among them, also drops the bracers."] = "{npc:3885} steht bei {area:420} am Ostufer von {area:421}, direkt nördlich der Straße zu {npc:3897}. Verschmutzte Wasserelementare waten im See, und {npc:12759}, ein Wasserelementar der Stufe 27 unter ihnen, lässt die Armschienen ebenfalls fallen.",
 	-- {item:5456} Divining Scroll
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
 	["Kill the elementals for 5 Intact Elemental Bracers, then use the {item:5456}"] = "Töte die Elementare für 5 intakte Elementararmschienen und benutze dann {item:5456}",
 
 	-- Step 97: Krolg
 	-- {npc:3897} Krolg · {area:421} Mystral Lake · {item:5462} Dartol's Rod of Transformation
-	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. He only speaks to a furbolg, and {item:5462} makes you one."] = "",
+	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. He only speaks to a furbolg, and {item:5462} makes you one."] = "{npc:3897}, ein Furbolg, den die Verderbnis nicht erfasst hat, sitzt südlich der Straße unterhalb von {area:421}. Er spricht nur mit einem Furbolg, und {item:5462} macht dich zu einem.",
 
 	-- Step 98: Ran Bloodtooth
 	-- {npc:3696} Ran Bloodtooth · {npc:3897} Krolg
@@ -596,7 +596,7 @@ return {
 
 	-- Step 114: Fly to Auberdine
 	-- {area:702} Rut'theran Village · {area:442} Auberdine
-	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = " Durch das Portal zurück zu {area:702} und fliege zu {area:442} für das Boot.",
+	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "Durch das Portal zurück zu {area:702} und fliege zu {area:442} für das Boot.",
 
 	-- Step 116: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman
@@ -715,6 +715,8 @@ return {
 	-- ["{npc:1217}, in the {area:2104}"] = "{npc:1217}, im {area:2104}",
 	-- ["{npc:2094}, by the docks, on the way to the boat"] = "{npc:2094}, bei den Docks, auf dem Weg zum Boot",
 	-- ["{npc:2097}, by the north gate: {npc:1071} takes it on 30-40/01-hillsbrad-foothills' {area:205} stop"] = "{npc:2097}, beim Nordtor: {npc:1071} nimmt es beim Halt in {area:205} auf der Route 30-40/01-hillsbrad-foothills mit",
+	-- ["{npc:270844}, beside him"] = "{npc:270844}, neben ihm",
+	-- ["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, neben {npc:2094} bei den Docks",
 	-- ["{npc:3649}: Alexston's reply, if you took it in {zone:1453}"] = "{npc:3649}: Alexstons Antwort, falls du sie in {zone:1453} angenommen hast",
 	-- ["{npc:3691}, in the inn"] = "{npc:3691}, im Gasthaus",
 	-- ["{npc:3691}: {quest:1025}, the Foulweald on the way to {npc:3897}"] = "{npc:3691}: {quest:1025}, die Faulgehölz-Furbolgs auf dem Weg zu {npc:3897}",

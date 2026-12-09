@@ -49,6 +49,11 @@ local function add(root, id)
 			UI.Picker.ShowQuest(id)
 		end)
 	end
+	-- The group finder, while it is on (Quests/GroupFinder.lua): players on this quest, whatever the route.
+	local GF = ns.GroupFinder
+	if GF and GF.QuestMenuWanted(id) then
+		root:CreateButton(L["Polestar"] .. ": " .. L["Find a group for this quest"], function() GF.FindFor(id) end)
+	end
 end
 
 local function setupDetails()
@@ -91,13 +96,13 @@ local function setupDetails()
 	local function refresh()
 		button:SetShown(details:IsShown() and selectedQuest() ~= nil and not ns.Hidden())
 	end
-	button:SetScript("OnClick", function(self)
+	button:SetScript("OnClick", ns.Hook("click QuestLinks button", function(self)
 		local id = selectedQuest()
 		if not id or ns.Hidden() then return end
 		MenuUtil.CreateContextMenu(self, function(_, root)
 			add(root, id)
 		end)
-	end)
+	end))
 	details:HookScript("OnShow", function()
 		ns.After(0, refresh)
 	end)

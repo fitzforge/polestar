@@ -11,6 +11,8 @@ return {
 	["Fly to {area:42}"] = "Prendre un vol pour {area:42}",
 	-- {area:42} Darkshire · {zone:1431} Duskwood · {area:69} Lakeshire
 	["Fly to {area:42} for {zone:1431}'s second loop: from {area:69}'s gryphon master if you come from the Redridge guide."] = "Volez vers {area:42} pour la deuxième boucle de {zone:1431} : depuis le maître des griffons de {area:69} si vous venez du guide des Carmines.",
+	-- {npc:6790} Innkeeper Trelayne
+	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, taverne du Corbeau écarlate",
 
 	-- Step 2: Blind Mary
 	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery

@@ -18,10 +18,10 @@ return {
 	["{npc:4732}, riding trainer"] = "{npc:4732}，骑术训练师",
 
 	-- Step 2: Your free swift horse
-	["Your free swift horse"] = "",
+	["Your free swift horse"] = "你的免费迅捷战马",
 	-- {npc:384} Katie Hunter · {quest:99206} Swift as the Wind · {quest:99213} An Epic Ride
-	["{npc:384} takes {quest:99206} and offers {quest:99213}: talk to each armored horse in her pen, then go back to {npc:384} and pick the one you like as your reward."] = "",
-	["pick your swift horse"] = "",
+	["{npc:384} takes {quest:99206} and offers {quest:99213}: talk to each armored horse in her pen, then go back to {npc:384} and pick the one you like as your reward."] = "{npc:384}接收{quest:99206}并提供{quest:99213}：与她马栏中的每匹铠甲战马对话，然后回到{npc:384}处，挑选你喜欢的一匹作为奖励。",
+	["pick your swift horse"] = "挑选你的迅捷战马",
 
 	-- Step 3: Horse Riding for other races
 	-- {spell:824} Horse Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:384} Katie Hunter
-	["Your first swift horse is free through the quest above. {npc:384} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift horse is free through the quest above. {npc:384} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "通过上面的任务，你的第一匹迅捷战马是免费的。{npc:384}出售其他颜色的战马（永久服客户端中每匹200金）：想买哪匹都行，不买也可以。",
 	-- {item:18776} Swift Palomino
 	["{item:18776}, 200g"] = "{item:18776}，200金",
 	-- {item:18777} Swift Brown Steed

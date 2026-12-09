@@ -78,6 +78,7 @@ local function rowsInto(holder, parent, list, width, y)
 			else
 				w = W.Toggle(parent, c.label, c.key, c.help)
 			end
+			w.psNoReset = holder.noReset or nil
 			W.CompactRow(w, { height = ROW_H })
 			w:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -y)
 			y = y + W.LayoutRow(w, width)
@@ -90,7 +91,7 @@ end
 -- A popover frame `name` titled `title`, its rows (`list`, each as QS.ROWS'
 -- are: toggle, slider or dropdown { choices }) under the title. -> f, the y
 -- under its last row
-local function popover(name, title, list, width)
+local function popover(name, title, list, width, noReset)
 	width = width or WIDTH
 	local f = CreateFrame("Frame", name, ns.UIParent)
 	f:SetFrameStrata("DIALOG")
@@ -106,7 +107,7 @@ local function popover(name, title, list, width)
 	f.Rule = W.Divider(f)
 	f.Rule:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -W.CARD_HEADER)
 	f.Rule:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -W.CARD_HEADER)
-	f.rows = {}
+	f.rows, f.noReset = {}, noReset
 	local y = rowsInto(f, f, list, width, W.CARD_HEADER + 1)
 	return f, y
 end
@@ -163,7 +164,7 @@ local function panelFrame(p)
 	dim.Shade = dim:CreateTexture(nil, "BACKGROUND")
 	dim.Shade:SetAllPoints(dim)
 	dim.Shade:SetColorTexture(0, 0, 0, 0.5)
-	dim:SetScript("OnClick", function() f:Hide() end)
+	dim:SetScript("OnClick", ns.Hook("click QuickSettings dim", function() f:Hide() end))
 	dim:Hide()
 	f.Dim = dim
 	f:SetScript("OnShow", function() dim:Show() end)
@@ -221,12 +222,10 @@ end
 -- Registers a panel of settings in Quick settings (a layout's own, an
 -- addon's): spec = { label, rows (as QS.ROWS', plus { kind = "header",
 -- label } for a section; a row whose key has no default is left out), shown
--- = fn -> whether its button shows now (nil: always), icon = the guide menu
--- row's glyph (nil: sliders), page = a settings page key for the link at its
--- foot (nil: none) }. Its button stands over All settings…, and a row in the
--- guide menu after Quick settings opens it too (QS.MenuItems): a dialog
--- centred over the screen (panelFrame). Again with the same id
--- replaces it. -> true
+-- = fn -> whether its button shows now (nil: always), page = a settings page
+-- key for the link at its foot (nil: none) }. Its button stands over All
+-- settings… and opens a dialog centred over the screen (panelFrame). Again
+-- with the same id replaces it. -> true
 function QS.RegisterPanel(id, spec)
 	if type(id) ~= "string" or type(spec) ~= "table" or type(spec.label) ~= "string" or type(spec.rows) ~= "table" then return false end
 	local old = panels[id]
@@ -236,7 +235,7 @@ function QS.RegisterPanel(id, spec)
 	else
 		panelOrder[#panelOrder + 1] = id
 	end
-	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown, icon = spec.icon, page = spec.page }
+	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown, page = spec.page }
 	if pop and pop:IsShown() then placeFoot() end
 	return true
 end
@@ -263,7 +262,7 @@ local function build()
 	catcher:SetFrameStrata("DIALOG")
 	catcher:SetFrameLevel(1)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() QS.Hide() end)
+	catcher:SetScript("OnClick", ns.Hook("click QuickSettings catcher", function() QS.Hide() end))
 	catcher:Hide()
 	pop.Catcher = catcher
 	pop:SetScript("OnHide", function() catcher:Hide(); hidePanels() end)
@@ -306,19 +305,6 @@ function QS.ShowPanel(id)
 	return openPanel(p)
 end
 
--- The guide menu's rows for the panels that show now (each opens its panel
--- under `anchor`), in the order they registered. -> { item, ... }
-function QS.MenuItems(anchor)
-	local out = {}
-	for _, id in ipairs(panelOrder) do
-		local p = panels[id]
-		if not p.shown or p.shown() then
-			out[#out + 1] = { text = p.label, icon = p.icon or "sliders", onClick = function() QS.ShowPanel(id) end }
-		end
-	end
-	return out
-end
-
 function QS.Shown() return pop ~= nil and pop:IsShown() end
 
 -- Open, or close it when it is open.
@@ -329,3 +315,65 @@ end
 
 -- The popover's rows by setting key (tests).
 function QS.Rows() return pop and pop.rows or {} end
+
+-- A popover of a module's own, as the guide window's: opts = { name (its
+-- frame's global name), title, rows (as QS.ROWS, or a function giving them,
+-- read when it is first shown), all = fn (its foot's All settings…), noReset
+-- (its rows show no reset to default) }. The group finder's panel cog is one
+-- (Polestar_GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
+-- Toggle(anchor), Rows }
+function QS.New(opts)
+	local f
+	local P = {}
+	local function build()
+		local rows = type(opts.rows) == "function" and opts.rows() or opts.rows
+		local y
+		f, y = popover(opts.name, opts.title, rows, WIDTH, opts.noReset)
+		local all = W.Button(f, L["All settings\226\128\166"], function()
+			P.Hide()
+			if opts.all then opts.all() end
+		end, { width = WIDTH - 32 })
+		all:SetPoint("TOP", f, "TOPLEFT", WIDTH / 2, -(y + 8))
+		f.All = all
+		f:SetSize(WIDTH, y + FOOT_H)
+		-- A click anywhere else closes it.
+		local catcher = CreateFrame("Button", nil, ns.UIParent)
+		catcher:SetAllPoints(UIParent)
+		catcher:SetFrameStrata("DIALOG")
+		catcher:SetFrameLevel(1)
+		catcher:RegisterForClicks("AnyUp")
+		catcher:SetScript("OnClick", ns.Hook("click QuickSettings catcher", function() P.Hide() end))
+		catcher:Hide()
+		f.Catcher = catcher
+		f:SetScript("OnHide", function() catcher:Hide() end)
+		f:Hide()
+		if opts.name then ns.CloseOnEscape(opts.name) end
+		if ns.Gamepad and ns.Gamepad.Register then
+			ns.Gamepad.Register(f, { back = function() P.Hide() end })
+		end
+	end
+	-- Open by `anchor`, its right edges lined up under it.
+	function P.Show(anchor)
+		if not f then build() end
+		W.HideMenu()
+		f:ClearAllPoints()
+		if anchor then
+			f:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -4)
+		else
+			f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+		end
+		f.Catcher:Show()
+		f:Show()
+		f:Raise()
+		Anim.To(f, "alpha", 0, 1, Anim.FAST, "out")
+		return f
+	end
+	function P.Hide() if f then f:Hide() end end
+	function P.Shown() return f ~= nil and f:IsShown() end
+	function P.Toggle(anchor)
+		if P.Shown() then return P.Hide() end
+		return P.Show(anchor)
+	end
+	function P.Rows() return f and f.rows or {} end
+	return P
+end

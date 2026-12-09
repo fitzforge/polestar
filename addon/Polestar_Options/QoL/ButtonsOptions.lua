@@ -38,9 +38,8 @@ local DEMO_HEARTH_ICON = "Interface\\Icons\\INV_Misc_Rune_01"
 local DEMO_BAG_ICON = "Interface\\Icons\\INV_Misc_Bag_08"
 local SHOWN = { "bag", "hearth", "item", "target", "rare" }
 local SWITCH = { item = "itemButton", hearth = "hearthButton", target = "targetButton", rare = "rareButton", bag = "bagSpace" }
--- The room between two elements side by side; the travel button (Nav/Prompts.lua's SIZE);
--- a name's line over or under a button (the preset cards).
-local APART, TRAVEL, NAME_H = 56, 36, 18
+-- The room between two elements side by side; a name's line over or under a button (the preset cards).
+local APART, NAME_H = 56, 18
 -- The target list beside the target button (unless Simple target button is
 -- on): its first row close (green), the second with a count, the third an
 -- NPC's (Buttons.PaintListFaces' entries).
@@ -215,27 +214,26 @@ local function lineUp(items)
 end
 
 -- The travel button (Nav/Prompts.lua's PolestarTravelButton, the
--- Hearthstone's other button), alone: a plain frame in its look (the panel,
--- the icon, the hairline; never the secure button), holding your
--- Hearthstone, faint while it is turned off. nil without the prompts.
+-- Hearthstone's other button), alone: a plain frame in its look (the house
+-- button saying "Hearth"; never the secure button), faint while it is turned
+-- off. nil without the prompts.
 local function newTravel(f)
 	if not (ns.Nav and ns.Nav.prompts) then return nil end
 	local b = CreateFrame("Frame", nil, f)
-	b:SetSize(TRAVEL, TRAVEL)
-	W.Fill(b, "panel", "BACKGROUND")
-	b.Icon = b:CreateTexture(nil, "ARTWORK")
-	b.Icon:SetPoint("TOPLEFT", b, "TOPLEFT", 2, -2)
-	b.Icon:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
-	b.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+	b:SetHeight(24)
+	b.psTextButton, b.psOnWorld = true, true
+	Theme.Skin(b, "button")
+	b.Label = W.Text(b, "label", "buttonText")
+	b.Label:SetPoint("CENTER")
 	hotspot(f, b, "nav.castPrompt")
 	f:Light("nav.castPrompt", b)
 	return b
 end
 
 local function paintTravel(b)
-	b.Icon:SetTexture(itemIcon(QoL.Client and QoL.Client.HEARTHSTONE, DEMO_HEARTH_ICON))
-	local r, g, bl, a = Theme.Color("border")
-	Theme.Border(b, r, g, bl, (a or 0.08) * 2.5)
+	b.Label:SetText(ns.LC("travel button", "Hearth"))
+	b:SetWidth(math.max(72, math.floor(b.Label:GetStringWidth() + 24 + 0.5)))
+	Theme.Repaint(b)
 	b:SetAlpha(ns.Get("nav.castPrompt") and 1 or 0.3)
 end
 
@@ -282,7 +280,7 @@ local function buildActionBand(view)
 	f:Light("buttons.targetSize", idle.rows.mark, fight.rows.mark)
 	local boxes = { idle.box, fight.box }
 	for key, parts in pairs({
-		["qol.buttonScale"] = boxes, ["buttons.layout"] = boxes, ["buttons.spacing"] = boxes,
+		["qol.buttonScale"] = boxes, ["buttons.layout"] = boxes, ["buttons.spacing"] = boxes, ["qol.buttonDock"] = boxes,
 		["buttons.idleAlpha"] = { idle.box }, ["buttons.alpha"] = { fight.box },
 		["buttons.itemSize"] = both("item"), ["buttons.hearthSize"] = both("hearth"), ["buttons.targetSize"] = both("target"),
 		["buttons.rareSize"] = both("rare"), ["buttons.bagSize"] = both("bag"),
@@ -501,8 +499,11 @@ local SPECS = {
 			help = L["How the set lines up from the quest item button: a column (Hearthstone above, target below) or a row either way. In a row, names read best above or below."],
 			search = "layout, direction, growth, grow, stack, column, row, horizontal, vertical, orientation",
 			choices = { { value = "column", label = L["Column"] }, { value = "row", label = L["Row"] }, { value = "rowReverse", label = L["Row, reversed"] } } },
+		{ kind = "toggle", key = "qol.buttonDock", label = L["Dock to window"], new = "0.4.3",
+			help = L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."],
+			search = "dock, attach, anchor, guide window, button row, buttons bar, follow the window, stick" },
 		{ kind = "toggle", key = "buttons.listUp", label = L["Target list upward"], new = "0.4.1",
-			disabled = function() return not QoL.On("targetButton") or QoL.On("targetSimple") end,
+			disabled = function() return not QoL.On("targetButton") or QoL.On("targetSimple") or QoL.On("buttonDock") end,
 			help = L["The target list's names go up from the target button instead of down, for buttons near the bottom of the screen."],
 			search = "target list, grow up, upward, upwards, above, direction, names, bottom of the screen" },
 		{ kind = "slider", key = "buttons.spacing", label = L["Spacing"], min = 0, max = 40, step = 1, format = px, new = NEW,

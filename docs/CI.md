@@ -16,7 +16,10 @@ start only on their paths. A newer push to a pull request cancels the runs
 of the older one (`tests/ci-lane.test.js` holds every pull request workflow
 to it); a newer push to `next` cancels `ci.yml`'s and `forge.yml`'s older
 runs too, so a batch of merges is tested on its last commit at once rather
-than after its first commit's whole run. Pushes to `main` run to the end. None of them runs on the maintainers' machine: a pull request never
+than after its first commit's whole run. Pushes to `main` run to the end. A draft runs the cheap checks alone:
+`Tests` takes the docs lane and `Format, lints, tests` checks the Rust
+format; both report, and marking it ready for review starts everything on
+its changes' lanes. None of them runs on the maintainers' machine: a pull request never
 waits on it. `Base branch` also fails a commit made as the maintainers'
 account whose author or committer email is not the account's GitHub noreply
 address (read through the API; contributors' own addresses are not checked).
@@ -78,7 +81,16 @@ unit tests and the scenes in `1/3` as well, a few seconds here since the
 scenes skip without a release build) from one build (`Addon tests
 build`); `Format, lints, tests` waits for every job its lane runs and fails
 when one did not pass. Pushes to `main` and `next` run everything on
-`FORGE_PATHS` and save the caches the pull requests after them read.
+`FORGE_PATHS` and save the caches the pull requests after them read, with
+one exception: a push to `next` whose tree is exactly the tree a batch
+pre-test's `forge.yml` run passed on its `train/` branch takes a fifth
+lane, **pretested** (`tools/ci-lane.js --pretested`). The jobs on the
+maintainers' runner (the Rust suites, the minimum Rust version, wasm32, the
+addon test shards) ran on those same files already and are skipped;
+`Addon tests build` still runs to save its cache, and `Format, lints,
+tests` notes `Forge: same tree as train/<branch> (run N), passed`. Any
+other tree on `next` (a batch that stopped part way, any other merge) runs
+everything.
 
 | Change | `Tests` | `forge.yml` | Other |
 |---|---|---|---|
@@ -215,7 +227,30 @@ figures move by 5 KiB at most.
 Between the 0.4.4 and 0.4.5 freezes the core at login's budget went from
 16,728 to 16,792 KiB (+64; Fitz's OK, 7 Dec 2026): next 9813554ac7 read
 16,728 on the runner, over nothing but its own budget, after the PRs merged
-that day used up its last room. The 0.4.5 freeze sets it anew.
+that day used up its last room. Then 16,792 to 16,900 KiB, Fitz's OK, 8
+Dec: one raise covering the 0.4.5 queue (batches measured 16,800–16,813);
+re-tighten to measured + 20 after the release. The 0.4.5 freeze sets it anew. Fitz's OK,
+7 Dec: #5104 Group Finder settings page beside the ground trail: the
+settings' addon loaded went from 2,815 to 2,847 KiB (+32); the runner read
+2,838. The finder itself is off by default; the Group Finder page's build on
+its first visit is the trim for later. Fitz's OK, 8 Dec, one raise each for
+three PRs together, #5104's Group Finder page, #5499's While you're here
+switch and #5552's Sounds section, with a small margin: the settings' peak
+went from 6,059 to 6,185 KiB (#5104 +96, #5552 +11; the runner read 6,157
+with #5104 and #5499) and the session's two rounds from 78,000 to 79,800
+(the runner read 79,140 with #5104 and #5499; 79,657 with #5552 too, on a
+local run that reads the runner's figure to the KiB). Then, Fitz's OK, 8
+Dec, the peak from 6,185 to 6,210 KiB and loaded from 2,847 to 2,870:
+Sounds + Group Finder pages measured 6,198 on next 56425bb1ea, loaded 2,861
+on the runner; trim issue filed (#5689: 41 KiB of the peak and about 19 of
+what stays loaded is Sounds.lua itself, most of the peak the addon's
+bytecode). More than that is a question for a review, not another raise.
+
+0.4.5 release: budgets not blocking (Fitz, 8 Dec); re-tighten after release.
+Every memory budget of the tests (the core at login, the settings' addon
+loaded, opened and at peak, the session's rounds, the guide, name, nav,
+quest and item databases, the legs, and the per-action allocations below)
+went up 25% over its limit for the 0.4.5 rollup.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,
@@ -287,7 +322,17 @@ sources and is never published: it stays on the maintainers' machine, where
 two self-hosted runners hold a read-only copy: one for pull requests
 (labels `self-hosted`, `polestar-data`) and one for the gates on the merged
 tree (`polestar-gates`: [After a merge](#after-a-merge) and the weekly
-route run), so the gates never queue behind pull requests. Only code from
+route run), so the gates never queue behind pull requests. Two more take
+a push to `next`'s `forge.yml` jobs (`polestar-next`) but the addon tests'
+build, whose binaries the pull requests reuse on GitHub's runners, and the
+`Forge lane` job, a minute of git and node that would otherwise queue
+behind a batch pre-test's suites there: `next`'s
+run, which the next batch of merges waits for, never queues behind pull
+requests' runs there. A push to a `train/` branch is a batch pre-test: the
+next batch of merges merged onto `next` and tested before any of it
+merges. It runs `ci.yml` and `forge.yml` as a push to `next` does, but on
+GitHub's runners (the train keeps several batches in flight, and their jobs
+run side by side there), and builds no release and saves no cache. Only code from
 this repository's own branches runs there: the `Release data` job runs for
 a pull request whose head branch is in this repository and that changes
 the data (`data/`, `forever-db/`) once it is not a draft (marking a draft

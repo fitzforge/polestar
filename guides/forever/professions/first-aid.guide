@@ -101,15 +101,18 @@ step Learn Silk Bandage
   learn 7928 npc 2327,5150,4211,2329,2326,6094,3181,257007,257018,3373,4591,2798,5943,5939,5759
 
 step Buy Expert First Aid - Under Wraps · Deneb Walker
+  when !done read-expert-first-aid
   only Alliance
   buy 16084 x1 npc 2805
 
 step Buy Expert First Aid - Under Wraps · Balai Lok'Wein
+  when !done read-expert-first-aid
   only Horde
   buy 16084 x1 npc 13476 map 1445
 
 step Read Expert First Aid - Under Wraps
   tip It teaches Expert First Aid from your bags.
+  label read-expert-first-aid
   train First Aid Expert
 
 step Buy Manual: Heavy Silk Bandage · Deneb Walker
@@ -149,6 +152,16 @@ step Get 19 Mageweave Cloth
   tip For 19 Mageweave Bandages.
   collect 4338 x19 nearest gather levels 35-50
   auction 4338 x19
+
+step Buy Manual: Mageweave Bandage · Deneb Walker
+  when !knows 10840
+  only Alliance
+  buy 16113 x1 npc 2805
+
+step Buy Manual: Mageweave Bandage · Balai Lok'Wein
+  when !knows 10840
+  only Horde
+  buy 16113 x1 npc 13476 map 1445
 
 step Use Manual: Mageweave Bandage
   when !knows 10840
@@ -196,6 +209,16 @@ step Hand in Triage
   only Horde
   tip It teaches Artisan First Aid.
   turnin 6622
+
+step Buy Manual: Mageweave Bandage · Deneb Walker
+  when !knows 10840
+  only Alliance
+  buy 16113 x1 npc 2805
+
+step Buy Manual: Mageweave Bandage · Balai Lok'Wein
+  when !knows 10840
+  only Horde
+  buy 16113 x1 npc 13476 map 1445
 
 step Use Manual: Mageweave Bandage
   when !knows 10840

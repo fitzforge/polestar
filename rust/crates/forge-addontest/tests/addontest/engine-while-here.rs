@@ -567,6 +567,26 @@ fn nothing_appears_or_goes_by_distance_during_a_fight() {
 	assert_eq!(out, vec![json!("none"), json!("2:1 Kill Kobold Vermin, 2 more 50"), json!("2:1 Kill Kobold Vermin, 2 more 50"), json!("none")]);
 }
 
+// Fitz's 0.4.5 RC3 probe: after a fight, the build of the candidates it held back and the arrival poll's measure of
+// them ran in one frame, the slowest of a kill and its loot. A poll that comes before the held build's own turn
+// builds and measures nothing; the next poll measures, and the line shows then.
+#[test]
+fn after_a_fight_the_held_back_build_and_the_poll_s_measure_never_share_a_frame() {
+	let out = run(r#"
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		w.moveTo(1429, 47.6, 37.6)
+		w.progress(7, 1, 9); flush()
+		emit(here())                       -- in reach, but fighting
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")  -- the build waits a moment (Own.HERE_AFTER_FIGHT)
+		local c, x, y = Polestar.Compat.GetPlayerWorldPosition()
+		E.WhileHereTick(c, x, y); emit(here())
+		E.WhileHereTick(c, x, y); emit(here())
+	"#);
+	assert_eq!(out, vec![json!("none"), json!("none"), json!("2:1 Kill Kobold Vermin, 1 more 50")]);
+}
+
 // Fitz: a dismiss mutes the objective, not for the whole zone. Staying there it never comes back, nor within 80 yd of
 // that spot however long. Once the player has been 100 yd from it (HERE_DISMISS_AWAY) and two minutes have passed,
 // it comes back in reach anywhere, the very spot it was dismissed at too (the spores grow at one pool).
@@ -1434,6 +1454,8 @@ Polestar.RegisterGuide({
 			{ t = "accept", quest = 642, title = "The Princess Trapped", object = 138492, map = 1429, x = 47.5, y = 45 },
 		} },
 		{ title = "Back to Krusk", goals = { { t = "turnin", quest = 533, title = "Infiltration", npc = 2229, map = 1429, x = 70, y = 70 } } },
+		-- The guide goes on past Krusk: his hand-in done ahead is no end (Own.endReached).
+		{ title = "On", goals = { { t = "goto", map = 1429, x = 20, y = 20 } } },
 	},
 })
 "#;
@@ -1850,10 +1872,10 @@ fn the_step_key_targets_a_line_s_mobs_after_the_live_step_s_own_1316() {
 		.join("\n"),
 		..Default::default()
 	});
-	let wolves = "/cleartarget [nocombat][dead]\n/targetexact Young Wolf\n/cleartarget [dead]";
-	assert_eq!(out[0], json!([true, "", wolves]));
-	assert_eq!(out[1], json!(["2:1:50", format!("{wolves}\n/targetexact [noexists] Kobold Vermin\n/cleartarget [dead]")]));
-	assert_eq!(out[2], wolves);
+	let wolves = "/cleartarget [nocombat][dead]\n/targetexact Young Wolf\n/targetexact [noharm] Young Wolf";
+	assert_eq!(out[0], json!([true, "", format!("{wolves}\n/cleartarget [dead][noharm]")]));
+	assert_eq!(out[1], json!(["2:1:50", format!("{wolves}\n/targetexact [dead][noharm] Kobold Vermin\n/cleartarget [dead][noharm]")]));
+	assert_eq!(out[2], out[0][2]);
 }
 
 // One objective on several steps (Fitz, 0.3.6, the Barrens: "Collect Intact Raptor Horn 0/5" three times, from steps

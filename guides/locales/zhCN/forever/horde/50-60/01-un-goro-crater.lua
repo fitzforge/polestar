@@ -89,7 +89,7 @@ return {
 	["Lar'korwi Mates"] = "拉克维的配偶",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates prowl the jungle north-west of {npc:9619}."] = "拉克维的配偶在{npc:9619}西北的丛林里潜行。",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "拉克维的配偶不会四处游荡：清掉{npc:9619}西边一处暴掠龙蛋巢周围的暴掠龙，然后走到蛋上，就会有一只配偶出来攻击你。两只配偶，两个腺体。",
 
 	-- Step 17: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "破碎的木筏在东南湖泊的岸边；小背包就在旁边的水里。",
@@ -126,143 +126,153 @@ return {
 	-- {npc:9623} A-Me 01
 	["{npc:9623}, the robot on the plateau; below ground"] = "{npc:9623}，高地上的机器人；位于地下",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{npc:9623} then wants a {item:10561}, an {skill:202} item. Skip it unless you have one."] = "{npc:9623}接着要一个{item:10561}，这是{skill:202}物品。除非你有，否则跳过。",
+	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "",
 
-	-- Step 24: Un'Goro Crater: kill these as you meet them
+	-- Step 24: A-Me 01
+	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+
+	-- Step 25: Escort A-Me 01
+	-- {npc:9623} A-Me 01
+	["Escort {npc:9623}"] = "",
+	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+
+	-- Step 26: Un'Goro Crater: kill these as you meet them
 	-- {spell:8137} Silithid Pox · {spell:14120} Tunneler Acid
 	-- plural, as words: Gorishi Workers = {npc:6552} Gorishi Worker
 	["Careful: Gorishi Workers may call for help within 25 yd when below 45% health; silithids cast {spell:8137} and Tunnelers and the Hive Guard use {spell:14120}."] = "小心：格里什工蝎在生命值低于 45% 时，可能呼叫 25 码内的同伴支援；异种虫会施放 {spell:8137}，坑道虫和虫巢卫士会使用 {spell:14120}。",
 
-	-- Step 25: Eastern Pylon
+	-- Step 27: Eastern Pylon
 	["Eastern Pylon"] = "东部水晶塔",
 	["Ride down the east side of the crater to the pylon on the eastern cliffs."] = "沿环形山东侧骑下去，前往东边悬崖上的水晶塔。",
 
-	-- Step 26: The Marshlands
+	-- Step 28: The Marshlands
 	["Careful: There are many ravasaurs roaming the area, so you can easily pull several at the same time."] = "小心：这一带有许多暴掠龙游荡，很容易同时引到多只。",
 
-	-- Step 27: Torwa Pathfinder
+	-- Step 29: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder · {area:1942} The Marshlands
 	["{npc:9619}'s camp is in the south-east corner, a short ride from the {area:1942}."] = "{npc:9619}的营地在东南角，离{area:1942}不远。",
 
-	-- Step 29: Western Pylon
+	-- Step 31: Western Pylon
 	["Western Pylon"] = "西部水晶塔",
 	["Cross the south of the crater to the pylon on the western cliffs."] = "穿过环形山南部，前往西边悬崖上的水晶塔。",
 
-	-- Step 30: Frenzied Pterrordax: kill these as you meet them
+	-- Step 32: Frenzied Pterrordax: kill these as you meet them
 	-- {npc:9167} Frenzied Pterrordax
 	["{npc:9167}: kill these as you meet them"] = "{npc:9167}：遇到就击杀",
 	-- {npc:9167} Frenzied Pterrordax
 	["The {npc:9167} fly over the western cliffs around the pylon. Careful: the biggest are 54: pull them one at a time."] = "{npc:9167}在水晶塔周围的西边悬崖上空飞翔。小心：最大的有54级，一次只拉一只。",
 
-	-- Step 31: Krakle
+	-- Step 33: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
 	["{npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "地精{npc:10302}坐在水晶塔正东的{area:543}。",
 
-	-- Step 32: Krakle's Thermometer
+	-- Step 34: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze · Scorching Elementals = {npc:6520} Scorching Elemental
 	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the path up has the fewest."] = "有生烈焰（54-55级）和灼热元素（53-54级）在 {area:537} 的山坡上游荡，上山的小路上怪物最少。",
 
-	-- Step 33: Krakle
+	-- Step 35: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
 	["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302}让你去找{zone:1452}的{npc:9298}：留着它。",
 
-	-- Step 34: Ringo
+	-- Step 36: Ringo
 	-- {area:537} Fire Plume Ridge · {npc:9999} Ringo
 	["Ride east again to the foot of {area:537}: {npc:9999} sits on its eastern slope, lost and exhausted."] = "再次向东骑到{area:537}山脚。{npc:9999}迷了路，精疲力尽地坐在东坡上。",
 
-	-- Step 35: Escort Ringo
+	-- Step 37: Escort Ringo
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "护送{npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
 	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "前往{area:541}的路上，{npc:9999}会晕倒，用{item:11804}唤醒他。",
 
-	-- Step 36: J.D. Collie
+	-- Step 38: J.D. Collie
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9117} J.D. Collie
 	["{area:541}: {npc:9997} beside the flight master, {npc:9117} below ground."] = "{area:541}：{npc:9997}在飞行管理员旁边，{npc:9117}在地下。",
 	-- {npc:9997} Spraggle Frock
 	["{npc:9997}, beside the flight master"] = "{npc:9997}，在飞行管理员旁",
 	["Below ground"] = "在地下",
 
-	-- Step 37: To Gadgetzan
+	-- Step 39: To Gadgetzan
 	-- {area:976} Gadgetzan
 	["To {area:976}"] = "前往{area:976}",
 
-	-- Step 38: Andi Lynn
+	-- Step 40: Andi Lynn
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["The hearth lands in {area:976}: {npc:11758} takes the {area:983}."] = "炉石把你带到{area:976}：{npc:11758}接收{area:983}。",
 
-	-- Step 39: Tran'rek
+	-- Step 41: Tran'rek
 	-- {npc:7876} Tran'rek
 	["{npc:7876} stands beside the wind rider master."] = "{npc:7876}站在双足飞龙管理员旁边。",
 
-	-- Step 41: Gadgetzan
+	-- Step 43: Gadgetzan
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}：在屋内",
 
-	-- Step 42: Orgrimmar
+	-- Step 44: Orgrimmar
 	-- {area:1637} Orgrimmar · {area:16727} Powderfuse Port · {zone:1458} Undercity
 	["Fly to {area:1637} and train before the boat to {area:16727}: the {zone:1458} stop later in this guide has no Hunter or Shaman trainer."] = "飞往{area:1637}，先学习技能，再乘船前往{area:16727}；本指南稍后途经的{zone:1458}没有猎人或萨满训练师。",
 
-	-- Step 43: Back to Gadgetzan
+	-- Step 45: Back to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Back to {area:976}"] = "返回{area:976}",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454}飞行管理员",
 
-	-- Step 44: Boat to Powderfuse Port
+	-- Step 46: Boat to Powderfuse Port
 	-- {area:16727} Powderfuse Port
 	["Boat to {area:16727}"] = "乘船前往{area:16727}",
 	-- {npc:9706} Yorba Screwspigot · {quest:4324} Yuka Screwspigot · {area:251} Flame Crest
 	["{npc:9706}, by the dock: for {quest:4324} at {area:251}, later in this guide"] = "{npc:9706}，在码头旁：交给{area:251}的{quest:4324}，本篇指南稍后会前往",
 
-	-- Step 45: Badlands
+	-- Step 47: Badlands
 	-- {zone:2548} Riverglades · {area:16685} Twilight's Shroud · {zone:1418} Badlands
 	["Leave {zone:2548} on foot to the north-west, north of {area:16685}, into the {zone:1418}."] = "从 {area:16685} 北面步行向西北离开 {zone:2548}，进入 {zone:1418}。",
 
-	-- Step 46: Kargath
+	-- Step 48: Kargath
 	-- {area:340} Kargath · {zone:1418} Badlands
 	["{area:340} is built into the cliffs on the {zone:1418}' west edge."] = "{area:340}建在{zone:1418}西缘的峭壁中。",
 
-	-- Step 47: Kargath's poster
+	-- Step 49: Kargath's poster
 	-- {area:340} Kargath
 	["{area:340}'s poster"] = "{area:340}的通缉告示",
 	-- {area:1584} Blackrock Depths · {area:254} Blackrock Mountain · {area:340} Kargath
 	["For your {area:1584} run, next, on the way through {area:254}: the WANTED poster in {area:340} wants the Anvilrage dwarves inside thinned out."] = "接下来打{area:1584}时会经过{area:254}。{area:340}的通缉告示要求击杀副本里的铁怒矮人。",
 
-	-- Step 48: Thunderheart
+	-- Step 50: Thunderheart
 	-- {npc:9084} Thunderheart · {area:340} Kargath · {quest:3906} Disharmony of Flame · {npc:9026} Overmaster Pyron · {area:1584} Blackrock Depths · {area:254} Blackrock Mountain
 	["{npc:9084} stands in {area:340} beside the Hierophant. His {quest:3906} is {npc:9026} (52, elite), at the {area:1584} portal inside {area:254}, on the way through the mountain: a fight for a group."] = "{npc:9084}在{area:340}，站在大祭司塞朵拉·穆瓦丹尼旁边。他给的{quest:3906}要打{npc:9026}（52级精英）。目标守在{area:1584}入口，位于{area:254}内部，穿过这座山时组队去打。",
 
-	-- Step 49: Into the Searing Gorge
+	-- Step 51: Into the Searing Gorge
 	-- {zone:1427} Searing Gorge
 	["Into the {zone:1427}"] = "进入{zone:1427}",
 	-- {area:340} Kargath · {zone:1427} Searing Gorge · {npc:8479} Velarok Windblade · {area:1446} Thorium Point
 	["Take the pass out of {area:340}'s west side into the {zone:1427} and ride west to {npc:8479}, on the rim of the Cauldron south of {area:1446}."] = "从{area:340}西边的山口进入{zone:1427}，再向西骑去找{npc:8479}。他在大熔炉边缘，位于{area:1446}以南。",
 
-	-- Step 51: The Flame's Casing
+	-- Step 53: The Flame's Casing
 	-- {npc:8479} Velarok Windblade · {item:10552} Symbol of Ragnaros
 	["The Twilight's Hammer cultists camp in the hills west of {npc:8479}. The {item:10552} drops from their Dark Shamans (47-48), Fire Guards (48-49) and Geomancers (49-50): elites, but two to five levels under you now, so one at a time is fine. The Idolaters (49-51) at the altar further north drop it too, more rarely: leave them alone."] = "暮光之锤的信徒在{npc:8479}西边的丘陵扎营。暮光黑暗萨满祭司（47-48级）、暮光火焰卫士（48-49级）和暮光地占师（49-50级）会掉落{item:10552}。这些怪都是精英，比你现在低两到五级，一次打一只就行。更北边祭坛的暮光崇拜者（49-51级）也会掉落，概率更低，别去打。",
 
-	-- Step 53: The Torch of Retribution
+	-- Step 55: The Torch of Retribution
 	-- {npc:8479} Velarok Windblade
 	["Listen to {npc:8479}'s story once more."] = "再听一次{npc:8479}讲述他的故事。",
 
-	-- Step 54: Velarok Windblade
+	-- Step 56: Velarok Windblade
 	-- {quest:3453} The Torch of Retribution · {npc:8479} Velarok Windblade · {quest:3462} Squire Maltrake
 	["{quest:3453} lies on the ground at {npc:8479}'s feet; {quest:3462} stands beside him."] = "{quest:3453}就放在{npc:8479}脚边的地上；{quest:3462}站在他身旁。",
 
-	-- Step 55: Sentry Braziers
+	-- Step 57: Sentry Braziers
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
 	["Sentry Braziers"] = "哨兵火盆",
 
-	-- Step 56: Squire Maltrake
+	-- Step 58: Squire Maltrake
 	-- {npc:8509} Squire Maltrake · {npc:8479} Velarok Windblade
 	["Back north to {npc:8509} beside {npc:8479}."] = "向北回去找{npc:8509}，他在{npc:8479}旁边。",
 	-- {object:149502} Hoard of the Black Dragonflight · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous · {zone:1428} Burning Steppes
 	["The {object:149502} holds a {item:10575}: keep it for {npc:9459} in the {zone:1428}"] = "{object:149502}里有一张{item:10575}，留着交给{npc:9459}，他在{zone:1428}",
 
-	-- Step 57: Into Blackrock Mountain
+	-- Step 59: Into Blackrock Mountain
 	-- {area:254} Blackrock Mountain
 	["Into {area:254}"] = "进入{area:254}",
 	-- {area:254} Blackrock Mountain
@@ -270,33 +280,35 @@ return {
 	-- {area:254} Blackrock Mountain
 	["Bridge into {area:254}"] = "通往{area:254}的桥",
 
-	-- Step 58: Overmaster Pyron
+	-- Step 60: Overmaster Pyron
 	-- {npc:9026} Overmaster Pyron · {area:1584} Blackrock Depths
 	["With your group: {npc:9026} (52, elite) guards the way to the {area:1584} portal, down the walkways inside the mountain."] = "和队友沿山内的走道往下走。{npc:9026}（52级精英）守在通往{area:1584}入口的路上。",
 
-	-- Step 59: Blackrock Depths
+	-- Step 61: Blackrock Depths
 	-- {area:1584} Blackrock Depths · {zone:1428} Burning Steppes
 	["{area:1584} is a dungeon for a group of five from about level 48, the biggest in the mountain: its Anvilrage dwarves are this quest's, and you need not go further in than they are. Its portal is deep inside the mountain, down the chain walkways from the bridge.\nInside: the Anvilrage Guardsmen, Wardens and Footmen. Then back out of the portal and on through the mountain's southern exit to the {zone:1428}."] = "{area:1584}是适合48级左右起五人小队的地下城，也是这座山里最大的一个：本任务要的是里面的铁怒矮人，你不必深入到比它们更远的地方。传送门在山体深处，从桥上沿锁链走道下去。\n副本内：铁怒卫兵、铁怒看守者和铁怒步兵。然后从传送门出来，穿过山的南出口前往{zone:1428}。",
 	-- {quest:4081} KILL ON SIGHT: Dark Iron Dwarves
 	["{quest:4081}: the Anvilrage dwarves, inside"] = "{quest:4081}：铁怒矮人，在副本内",
 
-	-- Step 60: Flame Crest
+	-- Step 62: Flame Crest
 	-- {area:252} Blackrock Stronghold · {area:251} Flame Crest
 	["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "从山里出来就在{area:252}旁边，那里满是55-57级的兽人。沿北边悬崖的道路向东，前往部落营地{area:251}。",
 
-	-- Step 61: Sha'ni Proudtusk
+	-- Step 63: Sha'ni Proudtusk
 	-- {quest:3821} Dreadmaul Rock · {npc:9136} Sha'ni Proudtusk
 	["Follow the cliffs south to {quest:3821}, the Firegut ogres' hill. {npc:9136}'s remains lie at its foot."] = "沿悬崖向南前往火腹食人魔的山丘{quest:3821}。{npc:9136}的遗骸在山脚下。",
 
-	-- Step 62: Sha'ni Proudtusk
+	-- Step 64: Sha'ni Proudtusk
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
 	["Only from level 53: her next errand is {quest:3822} (54), who walks the caves of {quest:3821} among ogres of 50-53."] = "53级起才可接：她的下一个任务是{quest:3822}（54级），他在{quest:3821}的洞穴里走动，周围是50-53级的食人魔。",
 
-	-- Step 63: Krom'Grul
+	-- Step 65: Krom'Grul
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
-	["{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}在{quest:3821}的洞穴和矿道里走动；如果他不在，就清理入口周围的食人魔，直到他回来。",
+	["{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}在{quest:3821}的洞穴和矿道里走动，不在上面的山丘上：从北侧的洞口进去。如果他不在，就清理入口周围的食人魔，直到他回来。",
+	-- {quest:3821} Dreadmaul Rock
+	["{quest:3821} cave"] = "{quest:3821}洞穴",
 
-	-- Step 64: Cyrus Therepentous
+	-- Step 66: Cyrus Therepentous
 	-- {quest:3821} Dreadmaul Rock · {zone:1428} Burning Steppes · {object:149502} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous
 	["Ride north-east from {quest:3821} to the small cave in the far east of the {zone:1428}. Open the {object:149502} from the {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "从{quest:3821}向东北骑到{zone:1428}最东边的小洞穴。打开{object:149502}，它是从{zone:1427}带来的。取出{item:10575}，再告诉{npc:9459}你带来了事迹的证明。这里不用打幼龙。\n小心，沃尔查（60级稀有火元素）在{npc:9459}洞穴周围的山丘上游荡。如果它在附近，等它走过去。",
 	-- {item:10575} Black Dragonflight Molt
@@ -304,49 +316,49 @@ return {
 	-- {npc:9459} Cyrus Therepentous · {area:1584} Blackrock Depths
 	["{npc:9459}' next errand is in {area:1584}: leave it."] = "{npc:9459}的下一个任务要去{area:1584}，跳过。",
 
-	-- Step 65: Ruins of Thaurissan: kill these as you meet them
+	-- Step 67: Ruins of Thaurissan: kill these as you meet them
 	-- {area:250} Ruins of Thaurissan
 	["{area:250}: kill these as you meet them"] = "{area:250}：沿途击杀以下目标",
 	-- {quest:4296} Tablet of the Seven · {area:251} Flame Crest · {npc:10267} Tinkee Steamboil · {item:12284} Draco-Incarcinatrix 900 · {npc:7040} Black Dragonspawn · {npc:7044} Black Drake
 	-- plural, as words: Black Broodlings = {npc:7047} Black Broodling
 	["Ride west to the dig site. The {quest:4296} stands in its middle among the Thaurissan dwarves. Copy it.\nBlack Broodlings nest in the hills just east of {area:251}. Use {npc:10267}'s {item:12284} on a broodling when it is almost dead to capture its essence.\nCareful: a {npc:7040} and a {npc:7044}, elites of 50-53, wander the same hills, and Volchan (60, a rare fire elemental) roams them too: pull the broodlings away from them, or bring a group."] = "向西骑到挖掘场。{quest:4296}立在挖掘场中央，周围是索瑞森矮人。拓印石板。\n黑色小龙在{area:251}正东的山丘上筑巢。等小龙濒死时，对它使用{npc:10267}的{item:12284}，捕获它的精华。\n小心，一只{npc:7040}和一只{npc:7044}（50-53级精英）在同一片山丘游荡，沃尔查（60级稀有火元素）也在这里。把黑色小龙引到远离它们的地方再打，或者组队前来。",
 
-	-- Step 66: Flame Crest
+	-- Step 68: Flame Crest
 	-- {area:251} Flame Crest
 	["Back north-east to {area:251}."] = "向东北回到{area:251}。",
 	-- {npc:10267} Tinkee Steamboil · {quest:4808} Felnok Steelspring · {area:2255} Everlook · {zone:1452} Winterspring
 	["Keep {npc:10267}'s letter: {quest:4808} is in {area:2255}, {zone:1452}."] = "留着{npc:10267}的信：{quest:4808}在{zone:1452}的{area:2255}。",
 
-	-- Step 70: Warlord Goretooth
+	-- Step 72: Warlord Goretooth
 	-- {area:1584} Blackrock Depths · {npc:9077} Warlord Goretooth · {area:340} Kargath
 	["The Anvilrage dwarves of your {area:1584} run: {npc:9077}, in {area:340}."] = "{area:1584}之行中的铁怒矮人：{npc:9077}，在{area:340}。",
 
-	-- Step 71: Fly to Undercity
+	-- Step 73: Fly to Undercity
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "飞往{area:1497}",
 	-- {area:340} Kargath
 	["{area:340} flight master"] = "{area:340}的飞行管理员",
 
-	-- Step 72: Harbinger Balthazad
+	-- Step 74: Harbinger Balthazad
 	-- {npc:10879} Harbinger Balthazad · {object:36078} Trade Quarter
 	["{npc:10879}, the {object:36078}, beside the bat master"] = "{npc:10879}，在{object:36078}的蝙蝠管理员旁边",
 
-	-- Step 73: Oran Snakewrithe
+	-- Step 75: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter
 	["{npc:7825} stands in the {object:36082}."] = "{npc:7825}站在{object:36082}。",
 
-	-- Step 74: Oran Snakewrithe
+	-- Step 76: Oran Snakewrithe
 	-- {quest:2995} Lines of Communication · {object:144073} Highvale Report · {area:350} Quel'Danil Lodge · {zone:1425} The Hinterlands · {zone:1419} Blasted Lands
 	["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "{quest:2995}的任务不在本指南中：在{area:350}周围精灵营地里烧掉{object:144073}、笔记和记录，在{zone:1425}和{zone:1419}指南中（它的高原精灵步骤）。加载那篇指南以获得箭头。",
 
-	-- Step 75: Undercity
+	-- Step 77: Undercity
 	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "到炼金房找{npc:8390}，接任务时会拿到{item:10695}。留出四个背包格，打开盒子取出空瓶子#1至#4，之后去{zone:1447}装满",
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, near Cuely in the Apothecarium"] = "{npc:5204}在炼金房，科雷附近",
 
-	-- Step 77: The Bulwark
+	-- Step 79: The Bulwark
 	-- {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {area:152} The Bulwark
 	["Leave the {zone:1458} and ride east along the road through {zone:1420} to the {area:152}, the Forsaken fort on the border."] = "离开{zone:1458}，沿道路向东穿过{zone:1420}，前往边境上的被遗忘者要塞{area:152}。",
 	-- {quest:5405} Argent Dawn Commission
@@ -354,11 +366,11 @@ return {
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries · {quest:5096} Scarlet Diversions
 	["{item:12814}, from the {object:176092} next to Derrington: {quest:5096}, done on the way back"] = "{item:12814}，来自德灵顿旁边的{object:176092}：{quest:5096}，在回程路上完成",
 
-	-- Step 78: Scarlet forward camp
+	-- Step 80: Scarlet forward camp
 	["Scarlet forward camp"] = "血色十字军前线营地",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "帐篷周围的血色十字军最高54级，血色祈求者会施法。",
 
-	-- Step 79: Janice Felstone
+	-- Step 81: Janice Felstone
 	-- {npc:10778} Janice Felstone
 	["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "向西退回几步到费尔斯通农场，沿途第一座农场；{npc:10778}在房子里等候。",
 	["Upstairs"] = "在楼上",
@@ -432,6 +444,7 @@ return {
 	-- ["Thaurissan dig site"] = "索瑞森挖掘场",
 	-- ["The Annals lie among the Musty Tomes in Andorhal's town hall; open them until you find the right one."] = "达隆郡的历史就在安多哈尔市政厅里的发霉的书籍中间；一本本打开，直到找到正确的那本。",
 	-- ["The Gorishi hive"] = "格里什虫巢",
+	-- ["The Lar'korwi Mates prowl the jungle north-west of {npc:9619}."] = "拉克维的配偶在{npc:9619}西北的丛林里潜行。",
 	-- ["The Large Termite Mounds stand all over the hills east of {area:2627}. Use the {item:15042} on each mound you pass."] = "大白蚁丘遍布{area:2627}东边的山丘。对路过的每个白蚁丘使用{item:15042}。",
 	-- ["The Scarlet Crusade's tents stand between {area:199} and {area:200}. Torch the command tent with the {object:176092} and plant the Scourge banner."] = "血色十字军的帐篷在{area:199}和{area:200}之间。用{object:176092}点燃指挥帐篷，并插上天灾战旗。",
 	-- ["The book lies in the ruined inn of {area:2627}."] = "收据册在{area:2627}被毁的旅店里。",
@@ -475,6 +488,7 @@ return {
 	-- ["{npc:9623}, the robot on the plateau"] = "{npc:9623}，高地上的机器人",
 	-- ["{npc:9684}'s lair is just south of the pylon. Use {npc:9619}'s bait there; {npc:9684} is level 56 and hits hard, so start at full health."] = "{npc:9684}的巢穴就在水晶塔正南。在那里使用{npc:9619}的诱饵；{npc:9684}是56级，攻击很重，所以满血再开始。",
 	-- ["{npc:9999} sits on the ridge, lost and exhausted."] = "{npc:9999}坐在山脊上，迷路了，筋疲力尽。",
+	-- ["{quest:3822} walks the caves and mine tunnels of {quest:3821}; if he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}在{quest:3821}的洞穴和矿道里走动；如果他不在，就清理入口周围的食人魔，直到他回来。",
 	-- ["{quest:5211}'s spirits come with the {zone:1423} guide's {area:2264} stop: keep it."] = "{quest:5211}的灵魂会在{zone:1423}指南的{area:2264}一站中完成：留着它。",
 	-- ["{zone:1423}: kill these as you meet them"] = "{zone:1423}：沿途击杀以下目标",
 }

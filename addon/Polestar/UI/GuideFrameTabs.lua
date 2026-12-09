@@ -180,7 +180,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Close.psOnLeave = function(c) if not c:GetParent():IsMouseOver() then c:SetAlpha(closeRest()) end end
 		-- Its parts for a skin's hooks.guideTab (Skin API 2), made once.
 		b.psParts = { selected = b.Selected, bar = b.Bar, label = b.Label, range = b.Range, icon = b.Icon, close = b.Close }
-		b:SetScript("OnClick", tabClick)
+		b:SetScript("OnClick", ns.Hook("click GuideFrameTabs b", tabClick))
 		b:SetScript("OnEnter", function(self)
 			self.Close:SetAlpha(1)
 			tabTip(self, "ANCHOR_TOP")

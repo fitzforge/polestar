@@ -619,7 +619,7 @@ local function playArrival(here, r)
 	-- The arrow's own sound: it plays while hiding Polestar keeps the arrow, not while the arrow is off or hidden
 	-- with the guide (the route lines sample then, Nav/Journey.lua: #3828).
 	if not ns.Get("nav.arrow") or (Nav.HiddenWithGuide and Nav.HiddenWithGuide()) then return end
-	ns.PlaySound((SOUNDKIT and SOUNDKIT.MAP_PING) or 3175, "SFX", true)
+	ns.PlaySound((SOUNDKIT and SOUNDKIT.MAP_PING) or 3175, "SFX", "arrow")
 end
 
 local function toward(C, px, py, ax, ay)

@@ -18,10 +18,10 @@ return {
 	["{npc:7954}, riding trainer"] = "{npc:7954}，骑术训练师",
 
 	-- Step 2: Your free swift mechanostrider
-	["Your free swift mechanostrider"] = "",
+	["Your free swift mechanostrider"] = "免费的迅捷机械陆行鸟",
 	-- {npc:7955} Milli Featherwhistle · {quest:99207} Swift as the Wind · {quest:99212} An Epic Ride
-	["{npc:7955} takes {quest:99207} and offers {quest:99212}: talk to each armored mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward."] = "",
-	["pick your swift mechanostrider"] = "",
+	["{npc:7955} takes {quest:99207} and offers {quest:99212}: talk to each armored mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward."] = "{npc:7955}会接收{quest:99207}并提供{quest:99212}：与车站里的每只装甲机械陆行鸟对话，然后回到{npc:7955}处，选择你喜欢的一只作为奖励。",
+	["pick your swift mechanostrider"] = "选择你的迅捷机械陆行鸟",
 
 	-- Step 3: Mechanostrider Piloting for other races
 	-- {spell:10907} Mechanostrider Piloting
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:7955} Milli Featherwhistle
-	["Your first swift mechanostrider is free through the quest above. {npc:7955} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift mechanostrider is free through the quest above. {npc:7955} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "你的第一只迅捷机械陆行鸟可通过上面的任务免费获得。{npc:7955}出售其他颜色（永久服客户端中每只200金）：想买哪只就买哪只，也可以不买。",
 	-- {item:18772} Swift Green Mechanostrider
 	["{item:18772}, 200g"] = "{item:18772}，200金",
 	-- {item:18773} Swift White Mechanostrider

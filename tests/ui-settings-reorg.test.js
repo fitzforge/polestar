@@ -305,11 +305,11 @@ function sectionsOf(out, page, tab) { return (out.layout[page].find((t) => t.nam
 
 test('pages and sections follow the player journey order', () => {
 	const out = journey();
-	assert.deepEqual(out.tree.guiding, ['guide', 'questing', 'map', 'discovery']);
+	assert.deepEqual(out.tree.guiding, ['guide', 'questing', 'map', 'groundtrail', 'discovery']);
 	assert.deepEqual(out.tree.qol, ['qualityoflife']);
 	assert.equal(out.tree.look[0], 'guidewindow');
 	assert.deepEqual(out.tree.look, ['guidewindow', 'theme', 'arrow', 'mappins', 'routelines', 'buttons', 'alerts', 'trackers']);
-	assert.deepEqual(out.tree.setup, ['language', 'profiles', 'gamepad']);
+	assert.deepEqual(out.tree.setup, ['language', 'sounds', 'profiles', 'gamepad']);
 	assert.deepEqual(out.tree.addons, ['integrations', 'guidepacks', 'recorder']);
 	assert.deepEqual(out.tree.about, ['about', 'thanks']);
 	// By name: pr/settings-essentials puts an Essentials tab before them.

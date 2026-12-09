@@ -134,6 +134,11 @@ step Craft 9 Elixirs of Minor Force until 10
 
 section Alchemy 10-55
 
+step Buy 45 Empty Vials
+  when !has 3371 x45
+  tip For 45 Elixirs of Minor Defense.
+  buy 3371 x45 nearest
+
 step Gather Peacebloom and Silverleaf until Herbalism 15
   tip Part of what the next crafts need; the rest after.
   area Zephras Isle "Thendal Grove" lvl 3 count 48 lap 605 gain 47.8 items 2447,765 only Skyborne live starter respawn 120 nodes "Peacebloom,Silverleaf" at 35.9,35.3 37.7,35.0 48.3,29.2 48.1,25.3 47.6,20.9 46.8,19.3 42.2,20.6 35.1,32.0
@@ -362,6 +367,11 @@ step Craft 10 Minor Mana Potions until 65
 
 section Alchemy 65-90
 
+step Buy 28 Empty Vials
+  when !has 3371 x28
+  tip For 28 Elixirs of Minor Fortitude.
+  buy 3371 x28 nearest
+
 step Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until Herbalism 70
   tip Part of what the next crafts need; the rest after.
   area Zephras Isle "Overlook Standing Stones" near lvl 9 count 83 lap 899 gain 18.3 items 2447,765 only Skyborne,Alliance live respawn 120 nodes "Peacebloom,Silverleaf" at 47.8,76.1 51.0,75.1 55.4,69.9 55.5,61.3 50.3,53.5 46.9,53.5 43.1,57.0 41.2,64.3 42.3,70.2 44.6,73.4
@@ -453,6 +463,11 @@ step Craft 28 Elixirs of Minor Fortitude until 90
   craft 2334 until 90
 
 section Alchemy 90-120
+
+step Buy 30 Empty Vials
+  when !has 3371 x30
+  tip For 30 Elixirs of Wisdom.
+  buy 3371 x30 nearest
 
 step Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until Herbalism 100
   tip Part of what the next crafts need; the rest after.
@@ -724,6 +739,11 @@ step Craft 30 Elixirs of Wisdom until 120
 
 section Alchemy 120-130
 
+step Buy 10 Empty Vials
+  when !has 3371 x10
+  tip For 10 Lesser Mana Potions.
+  buy 3371 x10 nearest
+
 step Gather 10 Mageroyal
   tip For 10 Lesser Mana Potions.
   collect 785 x10 gather Herbalism 50
@@ -760,6 +780,11 @@ step Craft 10 Lesser Mana Potions until 130
   craft 3173 until 130
 
 section Alchemy 130-150
+
+step Buy 20 Empty Vials
+  when !has 3371 x20
+  tip For 20 Fire Oils.
+  buy 3371 x20 nearest
 
 step Get 40 Firefin Snapper
   tip For 20 Fire Oils.
@@ -803,10 +828,36 @@ step Train Expert Alchemy
 step Learn Elixir of Fire Power
   learn 7845 npc 4160,259585,4611
 
+step Get 30 Firefin Snapper
+  when !has 6371 x30
+  tip For 15 Fire Oils, if yours are gone.
+  auction 6359 x30
+
+step Buy 15 Empty Vials
+  when !has 6371 x30
+  tip For 15 Fire Oils, if yours are gone.
+  buy 3371 x15 nearest
+
+step Learn Fire Oil
+  when !has 6371 x30
+  when !knows 7837
+  tip Taught at 130, earlier in the guide.
+  learn 7837 npc 5499,5177,11042,3347,4609,3009
+
+step Craft 15 Fire Oils
+  when !has 6371 x30
+  tip Only if the ones made earlier are gone.
+  craft 7837 x15
+
 step Craft 15 Elixirs of Fire Power until 165
   craft 7845 until 165
 
 section Alchemy 165-195
+
+step Buy 36 Leaded Vials
+  when !has 3372 x36
+  tip For 36 Mana Potions.
+  buy 3372 x36 nearest
 
 step Gather 36 Kingsblood
   tip For 36 Mana Potions. Herbalism 170 to 176 on the way.
@@ -864,6 +915,11 @@ step Craft 36 Mana Potions until 195
   craft 3452 until 195
 
 section Alchemy 195-225
+
+step Buy 36 Leaded Vials
+  when !has 3372 x36
+  tip For 36 Nature Protection Potions.
+  buy 3372 x36 nearest
 
 step Gather Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until Herbalism 185
   tip Part of what the next crafts need; the rest after.
@@ -1228,6 +1284,18 @@ step Train Artisan Alchemy
   level 35
   train Alchemy Artisan
 
+step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
+  when !knows 7259
+  only Alliance
+  tip It binds when picked up.
+  buy 6057 x1 nearest
+
+step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
+  when !knows 7259
+  only Horde
+  tip It binds when picked up.
+  buy 6057 x1 nearest
+
 step Use Recipe: Nature Protection Potion
   when !knows 7259
   tip Taught at 195, earlier in the guide.
@@ -1238,6 +1306,11 @@ step Craft 26 Nature Protection Potions until 235
   craft 7259 until 235
 
 section Alchemy 235-250
+
+step Buy 15 Crystal Vials
+  when !has 8925 x15
+  tip For 15 Elixirs of Greater Intellect.
+  buy 8925 x15 nearest
 
 step Gather 15 Khadgar's Whisker
   tip For 15 Elixirs of Greater Intellect.
@@ -1369,6 +1442,11 @@ step Craft 15 Elixirs of Greater Intellect until 250
 
 section Alchemy 250-260
 
+step Buy 47 Leaded Vials
+  when !has 3372 x47
+  tip For 47 Stonescale Oils.
+  buy 3372 x47 nearest
+
 step Get 47 Stonescale Eel
   tip For 47 Stonescale Oils.
   auction 13422 x47
@@ -1381,6 +1459,11 @@ step Craft 47 Stonescale Oils · keep them all for the elixirs at 265
   craft 17551 x47
 
 section Alchemy 260-265
+
+step Buy 10 Crystal Vials
+  when !has 8925 x10
+  tip For 10 Elixirs of Greater Intellect.
+  buy 8925 x10 nearest
 
 step Gather 10 Khadgar's Whisker
   tip For 10 Elixirs of Greater Intellect.
@@ -1413,6 +1496,11 @@ step Craft 10 Elixirs of Greater Intellect until 265
 
 section Alchemy 265-300
 
+step Buy 44 Crystal Vials
+  when !has 8925 x44
+  tip For 44 Elixirs of Greater Defense.
+  buy 8925 x44 nearest
+
 step Gather 44 Sungrass
   tip For 44 Elixirs of Greater Defense.
   collect 8838 x44 gather Herbalism 230
@@ -1428,6 +1516,27 @@ step Gather 44 Sungrass
   area Azshara "Shadowsong Shrine" lvl 49 count 3 lap 351 yield 2.5 items 8838,8831 only Horde respawn 300 nodes "Sungrass" at 37.9,84.4 34.0,77.9 19.6,76.4 15.6,79.8
   area Feralas "Lower Wilds" lvl 40 count 7 lap 674 yield 4.7 items 8838,3358 only Horde respawn 300 nodes "Sungrass" at 79.3,49.5 85.7,45.2 85.5,36.8 76.2,30.4 74.4,29.9 71.0,34.4 70.0,38.2 69.4,41.6
   area The Hinterlands "Hiri'watha" lvl 42 count 3 lap 315 yield 3.2 items 8838,3821 only Horde respawn 300 nodes "Sungrass" at 31.4,67.9 34.6,63.8 29.0,57.2 26.1,60.9 26.4,63.2 27.4,67.5
+
+step Get 44 Stonescale Eel
+  when !has 13423 x88
+  tip For 44 Stonescale Oils, if yours are gone.
+  auction 13422 x44
+
+step Buy 44 Leaded Vials
+  when !has 13423 x88
+  tip For 44 Stonescale Oils, if yours are gone.
+  buy 3372 x44 nearest
+
+step Learn Stonescale Oil
+  when !has 13423 x88
+  when !knows 17551
+  tip Taught at 250, earlier in the guide.
+  learn 17551 npc 7948,259585,1386
+
+step Craft 44 Stonescale Oils
+  when !has 13423 x88
+  tip Only if the ones made earlier are gone.
+  craft 17551 x44
 
 step Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
   when !knows 17554

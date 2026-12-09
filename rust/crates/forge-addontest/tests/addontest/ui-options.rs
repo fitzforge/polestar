@@ -242,6 +242,22 @@ fn integrations_lists_spoken_with_its_wait_off_only_while_spoken_quests_is_there
 	assert_eq!(with, json!({ "headers": ["Spoken"], "toggle": true, "on": true }));
 }
 
+// The voiceover wait names the voiceover addon installed (Automation.VoiceAddon), picked when the settings window
+// loads, so the addons are there before it does.
+#[test]
+fn integrations_names_wayfarer_for_the_wait_while_its_voiceover_is_the_one_installed() {
+	let script = r#"
+		UI.ShowOptions("integrations")
+		local c = O.Controls("integrations")
+		local key = "behavior.spokenDelay"
+		local label = c[key] ~= nil and c[key]:IsShown() and c[key].Label:GetText() or false
+		emit({ headers = cardTitles(), label = label, on = Polestar.Get(key) })"#;
+	let wayfarer = run_opts(script, "", "", "stub.addonsLoaded.WayfarerRU = true");
+	assert_eq!(wayfarer, json!({ "headers": ["Wayfarer"], "label": "Wait for Wayfarer", "on": true }));
+	let both = run_opts(script, "", "", "stub.addonsLoaded.Spoken_Quests = true\nstub.addonsLoaded.WayfarerRU = true");
+	assert_eq!(both, json!({ "headers": ["Spoken"], "label": "Wait for Spoken", "on": true }), "one switch for both, named for Spoken as before");
+}
+
 #[test]
 fn integrations_lists_questie_only_when_it_is_installed_or_loaded_else_says_none_is() {
 	let none = run(SHOW);
@@ -1563,8 +1579,9 @@ const QUESTIONS: &[(&str, &str)] = &[
 	("how do I hide the arrow", "nav.arrow"),
 	("where is the arrow size", "nav.arrowScale"),
 	("why does it close quest windows", "behavior.closeSkipped"),
-	// Polestar has no one switch for every sound: each of its sound switches is an answer.
-	("can I turn off sounds", "nav.arrivalSound|behavior.whileHereSound|nav.alertSound|rares.sound|ui.classCardSound"),
+	// One switch for every sound Polestar plays (Setup > Sounds).
+	("can I turn off sounds", "ui.sounds"),
+	("how do I mute polestar", "ui.sounds"),
 	("how do I stop auto accepting quests?", "behavior.autoAccept"),
 	("how do I make the arrow bigger?", "nav.arrowScale"),
 	("how do I change the colour of the arrow", "nav.arrowColor"),
@@ -3209,7 +3226,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 		emit({ page = { c.page.name, c.page.key }, help = c.help, labels = labels, values = values, before = before, asked = asked, again = again,
 			dialog = dialog, shown = shown, reset = { PolestarLanguage == nil, Polestar.Language.Get() }, reloads = reloads })"#);
 	assert_eq!(out["page"], json!(["General", "language"]));
-	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"]));
+	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "trTR", "zhCN", "zhTW"]));
 	assert_eq!(
 		out["labels"],
 		json!([
@@ -3222,6 +3239,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 			"Korean",
 			"Portuguese (Brazil)",
 			"Russian",
+			"Turkish",
 			"Simplified Chinese",
 			"Traditional Chinese"
 		])

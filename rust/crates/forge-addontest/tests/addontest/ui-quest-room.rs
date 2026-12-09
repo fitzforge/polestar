@@ -311,7 +311,7 @@ local function handinMenuRow()
 	for _, r in ipairs(PolestarMenu.rows) do
 		if r:IsShown() and r.psItem and r.psItem.icon == "icon-turnin" then row, count = r, count + 1 end
 	end
-	assert(count == 1, "the guide menu must offer exactly one hand-in action")
+	assert(count <= 1, "the guide menu must offer at most one hand-in action")
 	assert(PolestarMenu.psOpts.short, "the grouped menu must show every action without a filter")
 	return row
 end
@@ -362,7 +362,7 @@ emit({{ unneeded = unneeded, cleanup = cleanup, label = label, disabled = disabl
 }
 
 #[test]
-fn the_menu_keeps_an_empty_handin_action_disabled_and_refreshes_readiness_on_open() {
+fn the_menu_leaves_out_an_empty_handin_action_and_refreshes_readiness_on_open() {
 	let out = run(
 		768,
 		&format!(
@@ -370,37 +370,31 @@ fn the_menu_keeps_an_empty_handin_action_disabled_and_refreshes_readiness_on_ope
 for i = 5, 30, 5 do stub.world.abandon(9000 + i) end
 local starts, start = 0, Polestar.Handins.Start
 Polestar.Handins.Start = function(...) starts = starts + 1; return start(...) end
-local row = handinMenuRow()
-local emptyLabel = row.Text:GetText()
-local emptyDisabled = row.psItem.disabled or false
-row:Click()
+local emptyRow = handinMenuRow() ~= nil
 local emptyStarts, emptyTabs = starts, #E.GetTabs()
 stub.world.finish(9001)
-row = handinMenuRow()
+local row = handinMenuRow()
 local readyLabel = row.Text:GetText()
 local readyDisabled = row.psItem.disabled or false
 row:Click()
 local readyId, readyStarts = E.GetGuide() and E.GetGuide().id or false, starts
 E.SetGuide(nil)
 stub.world.abandon(9001)
-row = handinMenuRow()
-local emptyAgain = row.psItem.disabled or false
-row:Click()
-emit({{ emptyLabel = emptyLabel, readyLabel = readyLabel, emptyDisabled = emptyDisabled, emptyStarts = emptyStarts, emptyTabs = emptyTabs,
+local emptyAgain = handinMenuRow() ~= nil
+emit({{ emptyRow = emptyRow, readyLabel = readyLabel, emptyStarts = emptyStarts, emptyTabs = emptyTabs,
 	readyDisabled = readyDisabled, readyId = readyId, readyStarts = readyStarts,
 	emptyAgain = emptyAgain, finalStarts = starts, finalTabs = #E.GetTabs() }})"#
 		),
 	);
-	assert_eq!(out["emptyDisabled"], true, "unfinished quests leave the action visible but disabled: {out}");
-	assert_eq!(out["emptyLabel"], "None to hand in", "{out}");
-	assert_eq!(out["emptyStarts"], 0, "clicking the disabled row cannot call the planner: {out}");
+	assert_eq!(out["emptyRow"], false, "with nothing finished the menu has no hand-in row: {out}");
+	assert_eq!(out["emptyStarts"], 0, "opening the menu does not call the planner: {out}");
 	assert_eq!(out["emptyTabs"], 0, "{out}");
 	assert_eq!(out["readyDisabled"], false, "reopening the menu reads the newly finished quest: {out}");
 	assert_eq!(out["readyLabel"], "Hand in finished quests (1)", "{out}");
 	assert_eq!(out["readyId"], "lookup/carried/log", "the enabled click still uses the real planner: {out}");
 	assert_eq!(out["readyStarts"], 1, "{out}");
-	assert_eq!(out["emptyAgain"], true, "reopening also reflects quests removed from the log: {out}");
-	assert_eq!(out["finalStarts"], 1, "the disabled action does not start again: {out}");
+	assert_eq!(out["emptyAgain"], false, "reopening also reflects quests removed from the log: {out}");
+	assert_eq!(out["finalStarts"], 1, "nothing starts it again: {out}");
 	assert_eq!(out["finalTabs"], 0, "{out}");
 }
 
@@ -434,6 +428,73 @@ emit({{ label = label, disabled = disabled, id = guide and guide.id or false, qu
 	assert_eq!(out["disabled"], false, "{out}");
 	assert_eq!(out["id"], "lookup/carried/log", "{out}");
 	assert_eq!(out["quests"], json!([9005, 9010, 9015, 9020, 9025, 9030]), "{out}");
+}
+
+#[test]
+fn tidy_list_explains_each_quest_and_abandons_only_what_the_player_ticks_5077() {
+	let out = run(
+		1080,
+		r#"
+Polestar.RegisterGuide({ id = "test/left", pack = "test", title = "Old Zone", faction = "Alliance", minLevel = 20, maxLevel = 30, steps = {
+	{ title = "Work", goals = { { t = "turnin", quest = 9001, title = "Quest 1" } } },
+} })
+Polestar.CharState().closedTabs = { { guideId = "test/left" } }
+Polestar.RoutePlan.Invalidate()
+local abandoned = {}
+Polestar.Compat.AbandonQuest = function(q)
+	abandoned[#abandoned + 1] = q
+	stub.world.abandon(q)
+	return true
+end
+measure()
+local startDisabled = not F.AbandonPicked:IsEnabled()
+local why1 = F.rows[1].Why:GetText()
+local why2 = F.rows[2].Why:GetText()
+local checked0 = F.rows[1].Check:GetChecked()
+F.rows[1].Check:SetChecked(true)
+F.rows[1].Check:Click()
+F.rows[2].Check:SetChecked(true)
+F.rows[2].Check:Click()
+local btnText = F.AbandonPicked.Label:GetText()
+local btnEnabled = F.AbandonPicked:IsEnabled()
+F.AbandonPicked:Click()
+local kept3 = Polestar.Compat.IsOnQuest(9003)
+F.SelectAll:Click()
+local selectAllText = F.SelectAll.Label:GetText()
+emit({ startDisabled = startDisabled, checked0 = checked0, why1 = why1, why2 = why2, btnText = btnText, btnEnabled = btnEnabled,
+	abandoned = abandoned, kept3 = kept3, selectAllText = selectAllText })"#,
+	);
+	assert_eq!(out["startDisabled"], true, "Abandon selected starts disabled with nothing ticked: {out}");
+	assert_eq!(out["checked0"], false, "nothing is ticked by default: {out}");
+	assert_eq!(out["why1"], "From Old Zone (guide you left)", "{out}");
+	assert_eq!(out["why2"], "Not handed in on this route", "{out}");
+	assert_eq!(out["btnText"], "Abandon selected (2)", "{out}");
+	assert_eq!(out["btnEnabled"], true, "{out}");
+	assert_eq!(out["abandoned"], json!([9001, 9002]), "abandons only what the player ticked: {out}");
+	assert_eq!(out["kept3"], true, "unticked quests stay in the log: {out}");
+	assert_eq!(out["selectAllText"], "Clear", "Select all flips to Clear once all are ticked: {out}");
+}
+
+#[test]
+fn tidy_list_never_offers_a_quest_used_by_a_later_step_5077() {
+	let out = run(
+		1080,
+		r#"
+Polestar.RegisterGuide({ id = "test/uses", pack = "test", title = "Uses Later", faction = "Alliance", minLevel = 30, maxLevel = 40, steps = {
+	{ title = "Now", goals = { { t = "goto", map = 1429, x = 70, y = 70 } } },
+	{ title = "Later work", goals = { { t = "kill", target = "Wolf", quest = 9001, count = 8 } } },
+} })
+Polestar.Engine.SetGuide("test/uses")
+stub.advance(0.6)
+local has1, has2 = false, false
+for _, u in ipairs(Polestar.RoutePlan.Unneeded() or {}) do
+	if u.quest == 9001 then has1 = true end
+	if u.quest == 9002 then has2 = true end
+end
+emit({ has1 = has1, has2 = has2 })"#,
+	);
+	assert_eq!(out["has1"], false, "a quest used by a later step is never offered: {out}");
+	assert_eq!(out["has2"], true, "an unused quest is still offered: {out}");
 }
 
 #[test]

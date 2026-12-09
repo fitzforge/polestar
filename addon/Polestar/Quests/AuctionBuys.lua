@@ -46,8 +46,9 @@
 --       in guide order, then log order; why "farm" (kills: the farm's kills or loots on average),
 --       "gather" (skill: the gathering skill line the character lacks), "made" (a profession makes
 --       it), "ah" (the guide's goal stands at an auctioneer). pending: an item still waits on the
---       client or the Codex. AUCTION_BUYS_CHANGED(arrived) fires once a burst of changes is over;
---       arrived: something a judgement waited for came (an item, the quest database, the Codex).
+--       client or the Codex. AUCTION_BUYS_CHANGED(arrived, same) fires once a burst of changes is over;
+--       arrived: something a judgement waited for came (an item, the quest database, the Codex);
+--       same: every list handed out before or during the burst reads the same now.
 --       The judgement is kept until what the quests want changes (the step, the log, the guide);
 --       the bags only count again.
 --   AuctionBuys.Judge(itemID, count, goal, buys) -> why, kills, skill | false | nil (not known yet)
@@ -404,7 +405,10 @@ end
 function AB.List(scope)
 	scope = scope == "guide" and "guide" or "all"
 	local hit = cache[scope]
-	if hit then return hit.list, hit.pending end
+	if hit then
+		hit.probe = nil -- handed out now (keep() below)
+		return hit.list, hit.pending
+	end
 	local j = judged[scope]
 	if not j then
 		local cands, pending = judge(scope)
@@ -433,36 +437,77 @@ end
 -- that only touched the bags says so only when a list read since then now reads
 -- otherwise: the game sends bag updates by the dozen (looting, selling, moving
 -- items), and each AUCTION_BUYS_CHANGED refills the guide window.
-local announcing, arrivals, rejudged = false, false, false
-local counted -- scope -> { list, pending }: the lists as read before the burst's first recount
+-- A burst that judged again (a step, the log, the guide) always says so, the
+-- town reminder looks again on it, but with `same` when every list handed out
+-- before or during it reads the same now (judged again by a reader since): the
+-- guide window then keeps its card (a step change's judging again mostly finds
+-- the lists as they were).
+local announcing, arrivals, rejudged, moved = false, false, false, false
+local counted -- scope -> { list, pending }: each list as first handed out in this burst
+local function sameQuests(a, b)
+	if a == b then return true end
+	if #a ~= #b then return false end
+	for i = 1, #a do
+		if a[i].id ~= b[i].id or a[i].title ~= b[i].title then return false end
+	end
+	return true
+end
 local function sameList(a, b)
 	if #a ~= #b then return false end
 	for i = 1, #a do
 		local x, y = a[i], b[i]
-		if x.item ~= y.item or x.need ~= y.need or x.have ~= y.have or x.count ~= y.count then return false end
+		if x.item ~= y.item or x.need ~= y.need or x.have ~= y.have or x.count ~= y.count or x.name ~= y.name
+			or x.why ~= y.why or x.kills ~= y.kills or x.skill ~= y.skill or not sameQuests(x.quests, y.quests) then return false end
 	end
 	return true
 end
+local function sameHit(a, b) return a == b or a.pending == b.pending and sameList(a.list, b.list) end
+-- Compares only what a reader made judged again since the change (never a
+-- judgement of its own: that asks the client for items and may load the Codex),
+-- else reads as changed. A list this compare counts is a probe, handed out to
+-- no one until a reader asks for it: keep() leaves it out.
 local function unchanged(before)
 	for scope, hit in pairs(before) do
+		if not judged[scope] then return false end
+		local had = cache[scope]
 		local list, pending = AB.List(scope)
-		if pending ~= hit.pending or not sameList(list, hit.list) then return false end
+		if not had then cache[scope].probe = true end
+		if not sameHit(hit, { list = list, pending = pending }) then return false end
 	end
 	return true
+end
+-- The lists handed out since the last change, kept before they go: the first
+-- of each scope is what the burst's end compares with; one that read
+-- otherwise than the first (handed out between two changes) marks the burst moved.
+local function keep()
+	counted = counted or {}
+	for scope, hit in pairs(cache) do
+		local first = counted[scope]
+		if hit.probe then
+			first = hit -- handed out to no one: nothing to keep
+		end
+		if not first then
+			counted[scope] = hit
+		elseif not sameHit(first, hit) then
+			moved = true
+		end
+	end
 end
 local function announce()
 	if announcing then return end
 	announcing = true
 	ns.After(0.2, function()
 		announcing = false
-		local arrived, judgedAgain, before = arrivals, rejudged, counted
-		arrivals, rejudged, counted = false, false, nil
-		if not judgedAgain and before and unchanged(before) then return end
-		ns.Fire("AUCTION_BUYS_CHANGED", arrived)
+		local arrived, judgedAgain, before, shifted = arrivals, rejudged, counted, moved
+		arrivals, rejudged, counted, moved = false, false, nil, false
+		local same = not shifted and before ~= nil and unchanged(before)
+		if not judgedAgain and same then return end
+		ns.Fire("AUCTION_BUYS_CHANGED", arrived, same and not arrived)
 	end)
 end
 -- What the quests want, or what the rule reads, changed.
 local function changed()
+	keep()
 	judged, cache = {}, {}
 	rejudged = true
 	announce()
@@ -470,7 +515,7 @@ end
 AB.Changed = changed
 -- Only what the character holds changed: counted again, not judged.
 local function recount()
-	counted = counted or cache
+	keep()
 	cache = {}
 	announce()
 end

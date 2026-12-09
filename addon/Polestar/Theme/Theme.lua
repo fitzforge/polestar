@@ -179,16 +179,16 @@ do
 	end
 end
 SKIN_PALETTES.forever = gamePalette({
-	bg = hex("000000", 0.96), bgBottom = hex("000000", 0.96), sidebar = hex("000000", 0.25),
-	textDim = hex("AE9D81"), tabRest = hex("FFD100"), icon = hex("CEB282"), iconHover = hex("F2D199"),
-	-- The Settings panel's labels and its list's rows: GameFontNormal, gold.
-	rowLabel = hex("FFD100"), navRest = hex("FFD100"), cardTitle = hex("FFD100"),
-	separator = hex("AE9D81", 0.35), divider = hex("AE9D81", 0.35), accentLine = hex("AE9D81", 0.5),
-	border = hex("5C4A30"), windowEdge = hex("5C4A30"), hover = hex("FFD100", 0.1), selected = hex("FFD100", 0.14),
-	-- A mechanic's violet (an escort's line) a step lighter, to read on the
-	-- lit goal's gold card as well as on black.
+	bg = hex("211F1D", 0.95), bgBottom = hex("161514", 0.95), panel = hex("1B1A18", 0.94), menuBg = hex("181615"),
+	sidebar = hex("000000", 0.28),
+	textDim = hex("D4C7B2"), tabRest = hex("B8A14F"), icon = hex("FFD100"), iconHover = hex("FFF2B2"),
+	-- GameFontNormal gold for headers, labels, navigation rows and card titles.
+	rowLabel = hex("FFD100"), navRest = hex("FFD100"), cardTitle = hex("FFD100"), personName = hex("FFD100"),
+	separator = hex("9A7A34", 0.45), divider = hex("9A7A34", 0.45), accentLine = hex("C8A048", 0.65),
+	border = hex("6B5420"), windowEdge = hex("6B5420"), hover = hex("FFD100", 0.1), selected = hex("FFD100", 0.14),
+	-- A mechanic's violet and the experimental chip's orchid, kept bright to
+	-- read cleanly over terrain as well as on dark panels.
 	dungeon = hex("BBA6FF"),
-	-- The experimental chip's orchid, lighter for the same reason.
 	experimental = hex("DCA6FF"),
 })
 -- Blizzard Style: the damage meter's greys. Its parts are parted by 1px
@@ -1698,6 +1698,12 @@ function Theme.FontSpec(role, scale)
 	-- Only when the skin picks the face: a font the player chose stays.
 	local f = heading or get("ui.font")
 	if (face == "game" or face == "opensans") and locale == "ruRU" and (f == nil or f == "skin") then face = "fira" end
+	-- Turkish has no client: it is shown with the Language setting, on a
+	-- client whose Latin font (FRIZQT__) has no ğ, ş, ı or İ. Fira Sans has them
+	-- (and the dot and the arrow). Only when the skin picks the face, as above.
+	local names = ns.Names
+	local shown = names and names.Language and names.Language()
+	if face == "game" and shown == "trTR" and locale ~= "ruRU" and (f == nil or f == "skin") then face = "fira" end
 	return facePath(face, spec[1]), size, outline
 end
 
@@ -1871,10 +1877,19 @@ end
 -- that, and strings that take it later are left alone. The client's own
 -- fonts are always loaded. Font strings only: an edit box's text set again
 -- would run its search.
+-- Behind the loading screen of a login or reload that frame is not always
+-- enough: the faces load while it shows, and at a first login most of the
+-- guide window's text stayed blank until a tab switch set it again (#5293).
+-- So every string that takes an addon's face before the loading screen goes
+-- (LOADING_SCREEN_DISABLED, the first after the addon loads) is set again
+-- once it has gone: a frame later, and once more Fonts.SETTLE seconds on.
 Fonts.ready = {} -- addon font file -> true: its first frame has passed
 Fonts.waiting = {} -- addon font file -> true: strings wait for it
 Fonts.strings = setmetatable({}, { __mode = "k" }) -- fontString -> true: its text to set again
 Fonts.queued = false
+Fonts.loading = true -- the loading screen the addon loaded behind has not gone yet
+Fonts.early = setmetatable({}, { __mode = "k" }) -- fontString -> true: took an addon face behind it
+Fonts.SETTLE = 1
 function Fonts.again()
 	Fonts.queued = false
 	for path in pairs(Fonts.waiting) do
@@ -1888,7 +1903,9 @@ function Fonts.again()
 	end
 end
 function Fonts.later(fs, path)
-	if type(path) ~= "string" or Fonts.ready[path] or not path:find("^Interface\\AddOns\\") then return end
+	if type(path) ~= "string" or not path:find("^Interface\\AddOns\\") then return end
+	if Fonts.loading then Fonts.early[fs] = true end
+	if Fonts.ready[path] then return end
 	if not Fonts.queued then
 		if not (C_Timer and C_Timer.After) then return end
 		Fonts.queued = true
@@ -1897,6 +1914,23 @@ function Fonts.later(fs, path)
 	Fonts.waiting[path] = true
 	Fonts.strings[fs] = true
 end
+-- The strings that took an addon face behind the loading screen, set again.
+function Fonts.afterLoading()
+	for fs in pairs(Fonts.early) do
+		if fs.GetObjectType and fs:GetObjectType() == "FontString" then textAgain(fs) end
+	end
+end
+function Fonts.loaded()
+	if not Fonts.loading then return end
+	Fonts.loading = false
+	if not (C_Timer and C_Timer.After) then return end
+	ns.After(0, Fonts.afterLoading)
+	ns.After(Fonts.SETTLE, function()
+		Fonts.afterLoading()
+		Fonts.early = setmetatable({}, { __mode = "k" })
+	end)
+end
+if ns.RegisterEvent then ns.RegisterEvent("LOADING_SCREEN_DISABLED", Fonts.loaded) end
 
 -- Keep a widget's typography when the face already matches (e.g. a colour
 -- refresh or a reused map pin). A missing font may return false or raise.
@@ -2076,8 +2110,8 @@ function Theme.Font(fs, role)
 	if type(fs) ~= "table" or not fs.SetFont then return fs end
 	role = ROLES[role] and role or "body"
 	if fonted[fs] == nil and hooksecurefunc and fs.GetText then
-		hooksecurefunc(fs, "SetText", retext)
-		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", retext) end
+		hooksecurefunc(fs, "SetText", ns.Hook("hook SetText Theme", retext))
+		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", ns.Hook("hook SetFormattedText Theme", retext)) end
 	end
 	fonted[fs] = role
 	paintFont(fs, role)
@@ -2563,8 +2597,11 @@ local SKIN_PAINT = {
 		inset = function(f)
 			fill(f):SetVertexColor(1, 1, 1, 0.04)
 		end,
+		-- Over its own window a faint wash; psOnWorld (the travel button under
+		-- the arrow, Nav/Prompts.lua) stands on the game world, bright ground
+		-- too: Halo's solid menu ground, so its words read there.
 		button = function(f)
-			fill(f):SetVertexColor(Theme.Color("control"))
+			fill(f):SetVertexColor(Theme.Color(f.psOnWorld and "menuBg" or "control"))
 			Theme.Border(f, Theme.Color("border"))
 			hoverWash(f)
 		end,
@@ -2749,10 +2786,10 @@ local function kitGameArt(f, o)
 		st[key] = a
 		ARTINFO[a] = { frame = f }
 		if f.HookScript then
-			f:HookScript("OnSizeChanged", function()
+			f:HookScript("OnSizeChanged", ns.Hook("size Theme f", function()
 				local info = ARTINFO[a]
 				if info and info.opts and a.tex:IsShown() then artLayout(a.tex, a.twin, info) end
-			end)
+			end))
 		end
 	end
 	local info = ARTINFO[a]

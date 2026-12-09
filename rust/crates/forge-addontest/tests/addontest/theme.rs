@@ -281,6 +281,33 @@ fn fonts_keep_skin_and_user_choices_with_client_fonts_for_cjk_and_fira_for_russi
 	assert_eq!(en["inter"], INTER, "enUS with Inter picked");
 }
 
+// Turkish has no client: it is shown with the Language setting on another client, whose Latin font has no ğ, ş, ı
+// or İ. With the skin's font left unset the face is Fira Sans, as for Russian; a font the player picked stays.
+#[test]
+fn turkish_shown_on_an_english_client_draws_the_skins_game_face_in_fira_and_keeps_a_picked_font() {
+	const GAME: &str = "Fonts\\FRIZQT__.TTF";
+	const FIRA: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\FiraSans-SemiBold.ttf";
+	const INTER: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\Inter-SemiBold.ttf";
+	let out = run(r#"
+		local out = {}
+		out.english = (T.FontSpec("title"))
+		Polestar.Names.SetLanguage("trTR")
+		out.default = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "blizzard")
+		out.blizzard = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "polestar")
+		Polestar.Set("ui.font", "game")
+		out.game = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "inter")
+		out.inter = (T.FontSpec("title"))
+		emit(out)"#);
+	assert_eq!(out["english"], GAME, "English: the game font");
+	assert_eq!(out["default"], FIRA, "Turkish, the skin's font: Fira Sans");
+	assert_eq!(out["blizzard"], FIRA, "Turkish on a game skin: Fira Sans");
+	assert_eq!(out["game"], GAME, "Turkish with \"the game's\" font picked");
+	assert_eq!(out["inter"], INTER, "Turkish with Inter picked");
+}
+
 #[test]
 fn font_application_keeps_size_and_outline_on_failure_and_skips_unchanged_fonts() {
 	let out = run(r#"
@@ -1083,12 +1110,10 @@ fn skins_wow_forever_draws_the_client_s_atlas_blizzard_the_retail_sheet_classic_
 	assert_eq!(out["houseGame"], false);
 }
 
-// #312: Forever's tab art is an outline. On the guide window's strip its top and left ran along the window's
-// edge, which left the active tab's right side as a lone line. The strip is 30 high there and every tab's
-// outline stops 6 under the window's edge (the frame's 3-unit line, then air) and 5 in from the tab's sides,
-// so it rises from the strip's foot and closes as a tab does: the active one in the active outline, the rest
-// 3 lower in theirs; the Settings divider runs along the strip's foot; the Options tabs keep the client's own
-// sizes.
+// #312 -> Quest Tracker refresh: Forever's guide strip tabs are now plain gold
+// labels over the full-width Options divider (flushPlain, no Options_Tab
+// outlines on the frameless guide window), while the Options window tabs keep
+// the client's own Options_Tab outlines at 26 and 23 high.
 #[test]
 fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_window_s_edge_312() {
 	let out = run_with(
@@ -1100,17 +1125,15 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 		local function art(b)
 			local k = b.psSkin and b.psSkin.kit or {}
 			local lit, three, host = k.tabLit, k.tabArt, k.tab
-			local _, _, _, x = host:GetPoint(1)
+			local x = host and select(4, host:GetPoint(1)) or 0
 			return { lit = lit ~= nil and lit:IsShown() and lit.atlas or lit and lit:IsShown() and lit.texture or false,
 				outline = three ~= nil and three[2]:IsShown() and three[2].texture or false,
-				h = host:GetHeight(), clear = b:GetHeight() - host:GetHeight(), inset = x }
+				h = host and host:GetHeight() or 0, clear = host and (b:GetHeight() - host:GetHeight()) or 0, inset = x }
 		end
 		local out = { active = art(GF.tabs[1]), rest = art(GF.tabs[2]), strip = GF.parts.strip:GetHeight() }
 		local line = GF.parts.strip.psSkin.kit.stripLine
 		local p, _, rp, x = line:GetPoint(1)
 		out.line = { line:IsShown() and line.texture, p, rp, x, line:GetHeight() }
-		uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 } }, 2)
-		out.moved = { first = art(GF.tabs[1]).outline, second = art(GF.tabs[2]).outline }
 		-- the Options tabs are not on the window's edge: the tab outline as the client draws it
 		Polestar.UI.ShowOptions("guide")
 		out.options = {}
@@ -1122,11 +1145,11 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 			return { file = "atlas:" .. name, leftTexCoord = 0, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 1, width = 7, height = 26 }
 		end }"#,
 	);
-	assert_eq!(out["strip"], 30, "Forever's strip is 30 high");
-	assert_eq!(out["active"], json!({ "lit": false, "outline": "atlas:Options_Tab_Active_Middle", "h": 24, "clear": 6, "inset": 5 }), "the active outline 6 under the edge, 5 in");
-	assert_eq!(out["rest"], json!({ "lit": false, "outline": "atlas:Options_Tab_Middle", "h": 21, "clear": 9, "inset": 5 }), "a resting tab 3 lower");
-	assert_eq!(out["line"], json!(["atlas:Options_HorizontalDivider", "BOTTOMLEFT", "BOTTOMLEFT", 4, 1]), "the Settings divider along the strip's foot");
-	assert_eq!(out["moved"], json!({ "first": "atlas:Options_Tab_Middle", "second": "atlas:Options_Tab_Active_Middle" }));
+	assert_eq!(out["strip"], 28, "Forever's guide strip uses the standard 28 height");
+	assert_eq!(out["active"]["lit"], false, "guide tab draws no list highlight");
+	assert_eq!(out["active"]["outline"], false, "frameless guide tab draws no boxy tab outline");
+	assert_eq!(out["rest"]["outline"], false, "resting guide tab draws no boxy tab outline");
+	assert_eq!(out["line"], json!(["atlas:Options_HorizontalDivider", "BOTTOMLEFT", "BOTTOMLEFT", 0, 1]), "the Settings divider runs full width along the strip's foot");
 	let options = out["options"].as_array().unwrap();
 	assert!(options.len() > 1);
 	assert!(options.iter().all(|t| t["lit"] == false && truthy(&t["outline"]) && t["inset"] == 0), "outline tabs at the client's own place");
@@ -1134,10 +1157,9 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 	assert!(options.iter().any(|t| t["outline"] == "atlas:Options_Tab_Middle" && t["h"] == 23), "a resting one 23 high");
 }
 
-// #306: three Forever-skin guide-window bugs confirmed in game by Fitz (rc1).
-// (a) body bleed and (b) progress bar offsets are open; fixes deferred to a later release (see #306).
-// (c) Hover plates covering button content: plateLit, cardLit, navHover were HIGHLIGHT BLEND (opaque); changed
-//     to ADD so hover brightens without hiding.
+// #306: Forever hover plates (cardLit, navHover) use ADD blend so hover
+// brightens without hiding button content. Navigator icons are now bare gold
+// glyphs (bareIcons = true), so nav.Prev draws no square plateLit.
 #[test]
 fn skins_forever_hover_plates_use_add_blend_306c() {
 	let out = run_with(
@@ -1166,7 +1188,7 @@ fn skins_forever_hover_plates_use_add_blend_306c() {
 	);
 	assert_eq!(out["cardBlend"], "ADD", "cardLit ADD");
 	assert_eq!(out["navBlend"], "ADD", "navHover ADD");
-	assert_eq!(out["platBlend"], "ADD", "plateLit ADD");
+	assert_eq!(out["platBlend"], false, "Forever navigator buttons are bare glyphs with no square plate");
 }
 
 // Classic (Theme/Looks/GameSkins.lua, 0.3.7): the vanilla files composed as the client composes them, every backdrop
@@ -1310,29 +1332,16 @@ fn skins_forever_s_progress_bar_draws_its_own_fill_to_the_bar_s_value_the_frame_
 		local big = Polestar.Widgets.Checkbox(UIParent, function() end); big:SetSize(18, 18)
 		T.SKIN_PAINT.forever.checkbox(big)
 		out.tick = { small = small.psSkin.kit.check:GetWidth(), big = big.psSkin.kit.check:GetWidth() }
-		-- the border's frame under the window's content; the rows clear of it
+		-- Forever's guide window floats frameless (no outer edge frame, unboxed goals).
 		local F = PolestarGuideFrame
-		out.edgeLevel = F.psSkin.kit.edge:GetFrameLevel() - F:GetFrameLevel()
-		do
-			local p, rel, rp = F.psSkin.kit.edge:GetPoint(1)
-			out.edgeTop = { p, rel == F, rp }
-		end
+		out.edgeShown = F.psSkin and F.psSkin.kit and F.psSkin.kit.edge and F.psSkin.kit.edge:IsShown() or false
 		out.pad = { T.Metric("guidePad", 14), T.Metric("guideLitInset", 4) }
-		local lit, row
+		local lit
 		for _, r in ipairs(GF.rows or {}) do
 			local t = r.psSkin and r.psSkin.kit and r.psSkin.kit.rowLit
-			if t and t:IsShown() then lit, row = select(4, t:GetPoint(1)), r end
+			if t and t:IsShown() then lit = select(4, t:GetPoint(1)) end
 		end
 		out.lit = lit or false
-		-- the lit goal's tick box: its art's right edge, and the text's top, in the row
-		if row then
-			local cx = select(4, row.Check:GetPoint(1))
-			local art = row.Check.psSkin.kit.check:GetWidth()
-			out.tickRight = cx + (art - row.Check:GetWidth()) / 2
-			out.textTop = select(5, row.Text:GetPoint(1))
-			local p, _, rp, _, y = row.Check:GetPoint(1)
-			out.tickAnchor = { p, rp, y }
-		end
 		-- to Hearth: the game's bar put away, the house's slim line in its place, Hearth's own sizes
 		Polestar.Set("ui.skin", "hearth")
 		out.hearth = { bar = b:IsShown(), line = GF.parts.foot.Line:IsShown(), lineH = GF.parts.foot.Line:GetHeight(),
@@ -1352,13 +1361,9 @@ fn skins_forever_s_progress_bar_draws_its_own_fill_to_the_bar_s_value_the_frame_
 	assert_eq!(out["cap"], json!([16.5]), "the 33-pixel 2x cap drawn 16.5 wide");
 	assert_eq!(out["tick"]["big"], 26, "the Settings panel box as before");
 	assert!((out["tick"]["small"].as_f64().unwrap() - 15.0 * 26.0 / 18.0).abs() < 1e-9, "a 15 box: the art in the same proportion");
-	assert_eq!(out["edgeLevel"], 0, "the border's frame at the window's level: the content draws over its inner shade");
-	assert_eq!(out["edgeTop"], json!(["TOPLEFT", true, "TOPLEFT"]), "the border runs round the whole window, tab strip included (#312)");
-	assert_eq!(out["pad"], json!([18, 10]), "Forever pads its rows and the lit goal clear of the border");
-	assert_eq!(out["lit"], 10, "the current goal lit 10 in");
-	assert!(out["tickRight"].as_f64().unwrap() <= -(10.0 + 10.0), "the tick box's art ends 10 or more inside the lit goal's outline ({})", out["tickRight"]);
-	assert_eq!(out["tickAnchor"], json!(["RIGHT", "RIGHT", 0]), "the tick box on the row's middle");
-	assert_eq!(out["textTop"], -8, "the lit goal's lines start 8 below its top, not 4");
+	assert_eq!(out["edgeShown"], false, "Forever's guide window floats frameless with no outer edge frame");
+	assert_eq!(out["pad"], json!([10, 4]), "Forever uses compact Quest Tracker padding");
+	assert_eq!(out["lit"], false, "Forever's goal rows float unboxed");
 	assert_eq!(out["hearth"], json!({ "bar": false, "line": true, "lineH": 3, "pad": 12, "lit": 4 }), "Hearth: the game's bar put away, the house's slim line, its own sizes");
 }
 
@@ -1428,7 +1433,7 @@ fn a_skin_s_art_tint_dims_the_guide_window_s_lit_goal_and_progress_bar_in_every_
 		let v = |p: &[Value; 4]| json!({ "lit": p[0], "fill": p[1], "frame": p[2], "ground": p[3] });
 		json!({ "plain": v(&plain), "dusk": v(&dusk), "again": v(&dusk), "back": v(&plain) })
 	};
-	assert_eq!(out["forever"], want([white(100), white(100), white(100), white(100)], [dusk(100), dusk(100), dusk(100), dusk(100)]), "Forever");
+	assert_eq!(out["forever"], want([json!(false), white(100), white(100), white(100)], [json!(false), dusk(100), dusk(100), dusk(100)]), "Forever");
 	// Blizzard: the flat grey selected row, the bar's gold fill (no frame round it), the light strip under it at 10 %.
 	assert_eq!(
 		out["blizzard"],
@@ -1473,7 +1478,7 @@ fn a_tab_s_close_button_is_the_same_size_in_every_game_look_on_the_middle_of_the
 	);
 	let on = |art: bool, glyph: Value| json!({ "button": 14, "onArt": art, "glyph": glyph });
 	let bare = |art: bool| json!({ "button": { "glyph": 1 }, "onArt": art, "glyph": 0 });
-	assert_eq!(out["forever"], json!({ "active": on(true, json!(-3)), "rest": on(true, json!(-4.5)) }), "Forever: a 30 strip, outlines 24 and 21 high");
+	assert_eq!(out["forever"], json!({ "active": bare(false), "rest": bare(false) }), "Forever: bare glyph close on plain frameless guide tabs");
 	assert_eq!(out["blizzard"], json!({ "active": bare(true), "rest": bare(false) }), "Blizzard: the glyph alone");
 	assert_eq!(out["classic"], json!({ "active": on(true, json!(-2)), "rest": on(true, json!(-3.5)) }), "Classic: a 28 strip, chat tabs 24 and 21 high");
 }
@@ -1563,9 +1568,9 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 	);
 	assert_eq!(
 		out["forever"],
-		json!({ "ground": false, "fill": true, "plate": true, "glyph": 1, "header": true, "bar": false, "lit": "art", "tab": false, "close": "art",
-			"card": "art", "pct": 100, "separator": "ae9d81~" }),
-		"the Settings panel's parts"
+		json!({ "ground": false, "fill": false, "plate": false, "glyph": 1, "header": true, "bar": false, "lit": false, "tab": false, "close": 1,
+			"card": 1, "pct": 100, "separator": "9a7a34~" }),
+		"Forever's frameless Quest Tracker guide window"
 	);
 }
 

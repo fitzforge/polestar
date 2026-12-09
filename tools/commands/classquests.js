@@ -3,8 +3,8 @@
 //
 // Which class quest chains Polestar alerts for (#3925): the hand-written list
 // data/codex/class-quests.json names, for every Class guide (`category
-// Class`), why the class quest banner (QoL/ClassQuests.lua), the level-up
-// heads-up (UI/ClassToast.lua) and the class card (UI/ClassCard.lua) speak up
+// Class`), why the class quest banner (QoL/ClassQuests.lua) and the class
+// card (UI/ClassCard.lua) speak up
 // for it (a spell, an ability, a mount, a key, an unlock, or an item chain on
 // the hand-picked worth-it list), or that it is optional: no alert, listed in
 // the guide menu in its class's folder of optional class quests, and never a
@@ -111,7 +111,7 @@ function toLua({ prompt, optional }) {
 		header('lua', 'classquests build', 'data/codex/class-quests.json and the Class guides in guides/'),
 		'-- Which class quest chains are optional (#3925): no alert, no feeder, listed apart in the guide menu. Every Class',
 		'-- guide not named here is alerted for (data/codex/class-quests.json says why). Read by QoL/ClassQuests.lua,',
-		'-- UI/ClassToast.lua, UI/ClassCard.lua, UI/Picker.lua and the leveling guides\' feeders (Core/Engine.lua).',
+		'-- UI/ClassCard.lua, UI/Picker.lua and the leveling guides\' feeders (Core/Engine.lua).',
 		'',
 		'local ADDON, ns = ...',
 		'local find = string.find',
