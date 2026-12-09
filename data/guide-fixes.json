@@ -24331,6 +24331,15 @@
 				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 29 people handed 4245 in to Karna Remtravel (9618)" }
 			],
 			"issue": 5517
+		},
+		{
+			"id": "5775-elwynn-binding-summoning-circle",
+			"faction": "Alliance",
+			"at": { "quest": 1689, "goal": "accept", "guide": "forever/alliance/human/01-elwynn-forest" },
+			"tip": "Take the stairs behind Gakin down from the cellar of the Slaughtered Lamb in the Mage Quarter. Follow the lowest corridor to the side stairs on the left. Stand on the glowing purple circle and use the Bloodstone Choker.",
+			"note": "The Elwynn step sent the warlock to use the choker near Gakin. The summoning circle is deeper in the crypt, as the Alliance voidwalker guide explains for the same quest.",
+			"source": { "kind": "in-game-check", "ref": "#5775: the reporter reached Gakin and could not use the choker there; the circle is several levels below his cellar" },
+			"issue": 5775
 		}
 	]
 }
