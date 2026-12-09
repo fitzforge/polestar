@@ -32,6 +32,9 @@ Nav\Nav.xml
 Trails\Trails.lua
 Routing\Costs.lua
 Routing\PathGrid.lua
+Routing\GoalProof.lua
+Routing\GoalSearch.lua
+Routing\GoalMeet.lua
 Routing\Path.lua
 Routing\PathJobs.lua
 API.lua

@@ -501,6 +501,7 @@ end
 function Walk.WalkedGaps() return walked.gaps end
 
 function Walk.Clear()
+	Walk.goalSearch = nil
 	local had, c, x, y = gc ~= nil, gc, gx, gy
 	cancel()
 	walked.Drop(engine())
@@ -1505,6 +1506,13 @@ local function ask(P, pc, px, py, flat, terminal)
 	-- For a priced crossing, steer under the same journey policy as the verified
 	-- approach. Its intermediate zone is not the destination's zone exemption.
 	local o = type(Walk.checkedOnly) == "table" and Walk.checkedOnly or opts(ghost, pc, px, py, gx, gy)
+	-- Only the live arrow owns a destination field. A checked transport leg may
+	-- share its options with the planner; keep the cache out of those requests.
+	if not Walk.checkedOnly then
+		local target = Nav.GetTarget()
+		if not Walk.goalSearch or Walk.goalSearch.target ~= target then Walk.goalSearch = {target = target} end
+		o.goalSearch = Walk.goalSearch
+	end
 	local to = { x = gx, y = gy, z = z, reach = z ~= nil and city.GOAL or nil }
 	local ok, handle = pcall(P.Find, pc, { x = px, y = py, z = sz, floors = floors }, to, function(points, reason, answer)
 		if token ~= mine then return end
@@ -1902,6 +1910,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		or (checkedOnly and (gx ~= goalX or gy ~= goalY))
 		or (goalX - gx) * (goalX - gx) + (goalY - gy) * (goalY - gy) > GOAL_MOVED * GOAL_MOVED then
 		local had = count > 0 or shape ~= nil
+		Walk.goalSearch = nil
 		cancel()
 		gc, gx, gy, count, idx, failed, hubs, shape = goalC, goalX, goalY, 0, 1, false, nil, nil
 		failAgain = false
@@ -3558,6 +3567,7 @@ end)
 ---------------------------------------------------------------------------
 
 function Walk:OnTarget(target)
+	if Walk.goalSearch and Walk.goalSearch.target ~= target then Walk.goalSearch = nil end
 	-- An earlier module may already have sampled/accepted this very target
 	-- during notification. Retire the previous target, not that fresh path.
 	local held = Walk.trail.binding

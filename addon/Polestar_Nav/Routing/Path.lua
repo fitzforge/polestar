@@ -556,7 +556,8 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 			if targets and targets[u] then
 				left = left - 1
 				if left <= 0 then
-					return true
+					left = targets.advance and targets.advance(u) or 0
+					if left <= 0 then return true end
 				end
 			end
 			local cell = u < N and u or floorCell(c, u)
@@ -691,7 +692,8 @@ local ag, ay, apar, astamp, aclosed, agen = {}, {}, {}, {}, {}, 0
 -- Endpoint searches: grid Dijkstra to the cluster's entrances.
 local function endpoint(st, swim, mult, tree, k, node, back)
 	local targets, left = {}, 0
-	for _, id in ipairs(nodesOf(st, k)) do
+	for i, id in ipairs(nodesOf(st, k)) do
+		if i % 16 == 1 then Path.Checkpoint() end
 		local e = entrance(st, id)
 		if e and not targets[e] then
 			targets[e], left = true, left + 1
@@ -875,7 +877,8 @@ end
 -- -> entrance costs and their yards, by entrance id.
 local function connections(st, tree, k)
 	local edges, yards = {}, {}
-	for _, id in ipairs(nodesOf(st, k)) do
+	for i, id in ipairs(nodesOf(st, k)) do
+		if i % 16 == 1 then Path.Checkpoint() end
 		local e = entrance(st, id)
 		if e and reached(tree, e) then
 			edges[id], yards[id] = Grid.costAt(tree, e), yardsAt(st, tree, e)
@@ -1682,7 +1685,391 @@ local function finishDraw(st, P, keep, points, drawnYards, job, profile)
 end
 
 -- Sliced A* and refinement share scratch trees; splitting adds hot-path calls and upvalues
+function Safe.forwardHeuristic(st, gk, gc, lifts, hmin)
+	local C, x0, y0, cs = st.C, st.x0, st.y0, st.cs
+	local function world(id)
+		local k, lc = floor(id / 4096), metadata(st, id)
+		return x0 + (floor(k / st.ny) * C + floor(lc / C) + 0.5) * cs, y0 + ((k % st.ny) * C + lc % C + 0.5) * cs
+	end
+	-- Rounded graph edges, snapping and, with classes, a yard cheaper than running (hmin) must not let the
+	-- heuristic overstate the remaining cost. The goal's nodes are not all at its cell (gc): a point without a
+	-- height starts from the surfaces within a cell of it (surfaces), and each settles up to SNAP cells on
+	-- (settle), so the goal tree's cost from an entrance can be up to (SNAP + 1) diagonal cells short of the
+	-- straight yards to gc's centre. Measured from gc, the heuristic overstated by up to that and the search could
+	-- settle on a longer walk (#2723, reported by undersailor). The reach comes off the straight yards before the
+	-- scale, as Shortest Path Forever's abstract A* does since its 1.37.1 (Routing/Path.lua, by Cillian Berragan,
+	-- GPL-3.0-or-later) and as Path.LowerBound does.
+	local goalCell = cellOf(st, gk, gc)
+	local goalX = x0 + (floor(gk / st.ny) * C + floor(goalCell / C) + 0.5) * cs
+	local goalY = y0 + (gk % st.ny * C + goalCell % C + 0.5) * cs
+	local lower = max(0, 1 - 0.5 / cs) * hmin
+	local reach = (SNAP + 1) * SQRT2 * cs
+	local function h(id)
+		local x, y
+		if id > LIFT_ID then
+			local l = lifts[id - LIFT_ID]
+			x, y = l.x, l.y
+		else
+			x, y = world(id)
+		end
+		local dx, dy = abs(x - goalX), abs(y - goalY)
+		local gap = dx > dy and dx + (SQRT2 - 1) * dy or dy + (SQRT2 - 1) * dx
+		return gap > reach and (gap - reach) * lower or 0
+	end
+	return h, world, lower
+end
+
+-- A new decoded map state gets a fresh identity without retaining its grids.
+function Safe.goalKey(st, to, gk, swim, ci, mult)
+	st.goalEpoch = st.goalEpoch or {}
+	local floors = ""
+	if type(to.floors) == "table" and #to.floors > 0 then
+		local values = {}
+		for i, height in ipairs(to.floors) do
+			if i % 16 == 0 then Path.Checkpoint() end
+			values[i] = string.format("%.17g", height)
+		end
+		floors = table.concat(values, ",")
+	end
+	return table.concat({gk, to.x, to.y, to.z or "", to.reach or "", floors,
+		swim, ci, mult and mult.tag or "", st.trail and st.trail.version or 0}, ":")
+end
+
+-- For a changed origin in the previous start tile, bound the *local* search
+-- before building its entrance tree. Every inter-tile walk here ends with
+-- one of target's connectors; a reverse field can raise that lower bound
+-- separately for each entrance. The previous first hop supplies a feasible
+-- upper bound, even if a different hop wins from the player's new position.
+function Safe.goalSource(job, st, from, to, sk, gk, sc, gc, swim, mult, ci, lifts, target, yi, targetYards, hmin)
+	local owner = job.goalSearch
+	if not owner or owner.version ~= job.goalVersion or sk == gk or job.filtered or job.denied or job.stopAt or job.ceiling
+		or from.rescue or to.rescue or lifts.byCluster[sk] or lifts.byCluster[gk]
+		or to ~= job.to or not target or not next(target) then return end
+	local key = Safe.goalKey(st, to, gk, swim, ci, mult)
+	job.sourceKey = key
+	local last = owner.origin
+	if not last or last.data ~= st.goalEpoch or last.key ~= key or last.k ~= sk then return end
+	local field = owner.key == key and owner.data == st.goalEpoch and owner.field
+	if field and (field.retired or field.busy) then return end
+	local seeds = surfaces(st, sk, sc, from.z, from.floors)
+	if #seeds ~= 1 or seeds[1] ~= sc then return end
+	local first = entrance(st, last.first)
+	if not first then return end
+	local suffix = last.suffix
+	if field then
+		local _, upper = ns.GoalSearch.Bounds(field, last.first)
+		if upper then suffix = math.min(suffix, upper) end
+	end
+	-- Any found connector is an upper bound: this probe need not find the
+	-- minimum. Limit a bad previous choice before trying an ordinary search.
+	local before = Grid.Expansions()
+	local tree = trees.R
+	local upper
+	-- When the player keeps walking away, the previous start can be much
+	-- closer than the same border entrance. Its complete *forward* route is a
+	-- feasible suffix only from the surface actually used by that earlier walk.
+	if last.node and search(st,sk,swim,mult,sc,tree,last.node,nil,nil,nil,220) then
+		local access = Grid.costAt(tree,last.node)
+		if access <= 220 then upper = access + last.full end
+	end
+	if not upper then
+		if not search(st,sk,swim,mult,sc,tree,first,nil,nil,nil,400) or Grid.costAt(tree,first) > 400 then
+			job.goalSourceWork = (job.goalSourceWork or 0) + Grid.Expansions()-before
+			job.goalProbeMiss = true
+			return
+		end
+		upper = Grid.costAt(tree,first) + suffix
+	end
+	if upper > ns.GoalProof.costLimit then
+		job.goalSourceWork = (job.goalSourceWork or 0) + Grid.Expansions()-before
+		return
+	end
+	local lower = huge
+	for _, cost in pairs(target) do
+		Path.Checkpoint()
+		lower = math.min(lower, cost)
+	end
+	if field then
+		local into = huge
+		for i, id in ipairs(nodesOf(st, sk)) do
+			if i % 16 == 1 then Path.Checkpoint() end
+			local possible = ns.GoalSearch.Bounds(field,id)
+			into = math.min(into, possible)
+		end
+		lower = math.max(lower, into)
+	end
+	-- All exits of the current start cluster compete. A lower bound from
+	-- their cheapest member holds for every new player position on this tile.
+	if ns.GoalMeet.Lower and owner.data == st.goalEpoch and owner.key == key then
+		local kept = owner.tileFloor
+		if not kept or kept.k ~= sk or kept.key ~= key or kept.epoch ~= st.goalEpoch then
+			local ids, zero = nodesOf(st, sk), {}
+			for i, id in ipairs(ids) do
+				if i % 32 == 1 then Path.Checkpoint() end
+				zero[id] = 0
+			end
+			local bound = Safe.goalRoute(job, st, from, to, sk, gk, swim, mult, ci, yi, lifts,
+				zero, zero, target, targetYards, gc, hmin, "floor")
+			if bound and owner.version == job.goalVersion then
+				kept = {k = sk, key = key, epoch = st.goalEpoch, bound = bound}
+				owner.tileFloor = kept
+			end
+		end
+		if kept and kept.k == sk and kept.key == key and kept.epoch == st.goalEpoch then lower = max(lower, kept.bound) end
+	end
+	-- Outside this radius, even the most optimistic suffix exceeds upper.
+	-- The caller must certify the chosen graph route and its historical A*
+	-- ordering, and restore the ordinary full connectors on any rejection.
+	local tolerance = 1e-8 * math.max(1, upper)
+	local radius = math.max(0, upper - math.min(lower, ns.GoalProof.costLimit))
+		+ tolerance + ns.GoalProof.Tolerance(st, lifts)
+	local starts, source, via, yards, _, met = connectWithin(st,swim,mult,sk,seeds,radius,from.z)
+	job.goalSourceWork = (job.goalSourceWork or 0) + Grid.Expansions()-before
+	if not met or starts[1].node ~= sc or field and (field.retired or owner.field ~= field) then return end
+	job.goalSourceUpper, job.goalSourceRadius = upper, radius
+	return starts, source, via, yards
+end
+
+-- Save feasible suffix prices from the prior start and its first entrance. Its cache key
+-- includes the destination and all prices; never keep a grid tree alive.
+function Safe.rememberSource(job, st, sk, hops, source, cost, sourceVia)
+	local owner = job.goalSearch
+	if not owner or not job.sourceKey or not source or not cost or not hops or #hops < 3 then return end
+	local first = hops[#hops-1]
+	if first > LIFT_ID or floor(first/4096) ~= sk or not source[first] then return end
+	local entry = sourceVia and sourceVia[first]
+	job.nextOrigin = {data=st.goalEpoch, key=job.sourceKey, k=sk, first=first, suffix=math.max(0,cost-source[first]),
+		node=entry and entry.node, full=cost, contender=job.goalContender}
+end
+
+-- Price a moved start's entrances as needed. Its first native Dijkstra stops at
+-- the previous route's first entrance. Each subsequent stop prices another
+-- contender on the same heap, preserving the ordinary grid's parent tie order.
+function Safe.goalLazy(job, st, from, to, sk, gk, sc, gc, swim, mult, ci, yi, lifts, target, targetYards, hmin)
+	local owner = job.goalSearch
+	if not owner or owner.version ~= job.goalVersion or sk == gk or st.trail or job.filtered or job.denied or job.stopAt or job.ceiling
+		or from.rescue or to.rescue or lifts.byCluster[sk] or lifts.byCluster[gk] or to ~= job.to or not next(target) then return end
+	local key = Safe.goalKey(st, to, gk, swim, ci, mult)
+	job.sourceKey = key
+	local prior = owner.origin
+	if not prior or prior.k ~= sk or prior.data ~= st.goalEpoch or prior.key ~= key or owner.firstRequest == job.goalVersion
+		or owner.field and (owner.field.busy or owner.field.retired) then return end
+	local seeds = surfaces(st, sk, sc, from.z, from.floors)
+	if #seeds ~= 1 or seeds[1] ~= sc then return end
+	if mult and mult.check then
+		local x, y = Safe.xy(st, sk, cellOf(st,sk,sc))
+		if mult.check(from.x, from.y, x, y) then return end
+	end
+	local source, sourceYards, nodes = {}, {}, {}
+	for i, id in ipairs(nodesOf(st,sk)) do
+		if i % 16 == 1 then Path.Checkpoint() end
+		local node = entrance(st,id)
+		if node then nodes[id] = node end
+	end
+	if not nodes[prior.first] then return end
+	local tree = trees.B[1] or Tree()
+	trees.B[1] = tree
+	local targets = {[nodes[prior.first]]=true}
+	-- Repeated moves often put the same optimistic entrance in contention.
+	-- Settling it alongside the last winner avoids a second graph search.
+	local initial = 1
+	local extra = prior.contender and nodes[prior.contender]
+	if extra and not targets[extra] then targets[extra], initial = true, 2 end
+	job.goalContender = extra and prior.contender
+	local route, price, yards
+	local graphWork = 0
+	local function consider(u)
+		local radius = u and Grid.costAt(tree,u)
+		local scanned = 0
+		for id, node in pairs(nodes) do
+			if scanned % 16 == 0 then Path.Checkpoint() end
+			scanned = scanned + 1
+			if reached(tree,node) then
+				source[id], sourceYards[id] = Grid.costAt(tree,node), yardsAt(st,tree,node)
+			elseif radius then
+				-- A still-unsettled entrance costs at least the last settled price.
+				source[id], sourceYards[id] = radius, 0
+			else
+				source[id], sourceYards[id] = nil, nil
+			end
+		end
+		-- A landing examined by the graph may itself run a grid search.
+		local keys, values, size = hk, hv, hn
+		hk, hv, hn = {}, {}, 0
+		local before = Grid.Expansions()
+		local hops, cost, length, hint = Safe.goalRoute(job, st, from, to, sk, gk, swim, mult, ci, yi, lifts,
+			source, sourceYards, target, targetYards, gc, hmin, true)
+		hk, hv, hn = keys, values, size
+		graphWork = graphWork + Grid.Expansions()-before
+		job.goalLazyProbes = (job.goalLazyProbes or 0) + 1
+		local first = hops and hops[#hops-1] or hint
+		local node = first and nodes[first]
+		if node and reached(tree,node) then
+			-- Raising other optimistic source costs cannot displace a unique
+			-- winner with an exact start cost. goalRoute checked forward order.
+			if hops then route, price, yards = hops, cost, length end
+		elseif node and u and job.goalLazyProbes < 4 then
+			job.goalContender = first
+			targets[u], targets[node] = nil, true
+			return 1
+		end
+	end
+	local completing
+	function targets.advance(u)
+		local left = consider(u)
+		if route or left then return left end
+		-- A tie, unknown prefix or exhausted budget needs the full source.
+		-- Finish this same tree up to all remaining entrances for ordinary A*.
+		completing = true
+		targets.advance, targets[u] = nil, nil
+		left = 0
+		for _, node in pairs(nodes) do
+			Path.Checkpoint()
+			if not targets[node] and not reached(tree,node) then targets[node], left = true, left + 1 end
+		end
+		return left
+	end
+	local before = Grid.Expansions()
+	search(st,sk,swim,mult,sc,tree,nil,targets,initial)
+	-- The nominated contender may have been on a disconnected floor.
+	if tree.whole == tree.gen and not completing then consider(nil) end
+	job.goalSourceWork = (job.goalSourceWork or 0) + Grid.Expansions()-before-graphWork
+	if owner.version ~= job.goalVersion then return end
+	local edges, lengths = connections(st, tree, sk)
+	if not next(edges) then return end -- the ordinary endpoint may settle the start off a ledge
+	local entry = {node=sc, tree=tree, edges=edges, yards=lengths}
+	-- Match connectPoint's insertion order for the full-search tie breakers.
+	local merged, via, distance = {}, {}, {}
+	local copied = 0
+	for id, cost in pairs(edges) do
+		if copied % 32 == 0 then Path.Checkpoint() end
+		copied = copied + 1
+		merged[id], via[id], distance[id] = cost, entry, lengths[id]
+	end
+	job.goalLazyHit = route ~= nil
+	return route, price, yards, {entry}, merged, via, distance
+end
+
+-- Reverse labels price exactly the same directed entrance edges as the forward
+-- search. A landing in either endpoint cluster needs its own local connection.
+-- Let the ordinary search handle those endpoints, same-cluster shortcuts, and
+-- constrained retries. Intermediate landings use their original ride price.
+function Safe.goalRoute(job, st, from, to, sk, gk, swim, mult, ci, yi, lifts, source, sourceYards, target, targetYards, gc, hmin, wantCandidate)
+	local owner = job.goalSearch
+	if not owner or owner.version ~= job.goalVersion or not ns.GoalSearch or sk == gk or job.filtered or job.denied or job.stopAt or job.ceiling
+		or from.rescue or to.rescue or lifts.byCluster[sk] or lifts.byCluster[gk]
+		or to ~= job.to or not next(source) or not next(target) then return end
+	local key = Safe.goalKey(st, to, gk, swim, ci, mult)
+	if owner.version ~= job.goalVersion then return end
+	if owner.key ~= key or owner.data ~= st.goalEpoch then
+		owner.key, owner.data, owner.field, owner.firstRequest, owner.tileFloor = key, st.goalEpoch, nil, job.goalVersion, nil
+	end
+	-- Most targets are asked only once. Their normal walk warms just the pages
+	-- it visits, without building any reverse index or retaining a frontier.
+	if owner.firstRequest == job.goalVersion then return end
+	local field = owner.field
+	if field and field.retired then return end
+	job.goalWarm = field ~= nil
+	if not field or field.busy then
+		field = ns.GoalSearch.New(target, targetYards, 1536)
+		if owner.version ~= job.goalVersion then return end
+		owner.field = field
+	end
+	if not field then return end
+	local edged = edgeDanger(st, mult)
+	local function adjacent(v, visit, reverse)
+		if v > LIFT_ID then
+			local i = v - LIFT_ID
+			local l = lifts[i]
+			for _, j in ipairs(l.partners) do
+				Path.Checkpoint()
+				local other = lifts[j]
+				local fare = reverse and other.ride[i] or l.ride[j]
+				if not visit(LIFT_ID + j, fare or LIFT_COST, sqrt((l.x - other.x)^2 + (l.y - other.y)^2)) then return false end
+			end
+			local land = landingEnds(st, swim, mult, lifts, i)
+			if land then
+				for u, c in pairs(land.edges) do
+					Path.Checkpoint()
+					if not visit(u, c, land.yards[u]) then return false end
+				end
+			end
+		else
+			local k = floor(v / 4096)
+			for _, i in ipairs(lifts.byCluster[k] or {}) do
+				local land = landingEnds(st, swim, mult, lifts, i)
+				if land and land.edges[v] and not visit(LIFT_ID + i, land.edges[v], land.yards[v]) then return false end
+			end
+			nodesOf(st, k)
+			if reverse then
+				local into = inbound(st, k, Path.Checkpoint, v)[v]
+				for i = 1, into and #into or 0, 2 do
+					if i % 16 == 1 then Path.Checkpoint() end
+					local u, pos = into[i], into[i+1]
+					nodesOf(st, floor(u / 4096))
+					local records = edges(st, u)
+					local c = edgeValue(st, records, pos, ci)
+					if edged then nodesOf(st, k); c = c * edged(u, v) end
+					if not visit(u, c, edgeValue(st, records, pos, yi)) then return false end
+				end
+			else
+				local records, pos, n, width = edges(st, v)
+				for i = 1, n do
+					if i % 8 == 1 then Path.Checkpoint() end
+					local u = edgeTarget(st, records, pos, k)
+					local c = edgeValue(st, records, pos, ci)
+					if edged then nodesOf(st, floor(u / 4096)); c = c * edged(v, u) end
+					if not visit(u, c, edgeValue(st, records, pos, yi)) then return false end
+					pos = pos + width
+				end
+			end
+		end
+		return true
+	end
+	local function checkpoint()
+		tick()
+		Path.Checkpoint()
+	end
+	local tolerance = ns.GoalProof.Tolerance(st, lifts)
+	local function incoming(v, visit) return adjacent(v, visit, true) end
+	local reverseBudget = max(0, (Path.goalReverseLimit or 64) - (job.goalPops or 0))
+	local route, cost, yards, pops = ns.GoalSearch.Route(field, source, sourceYards, incoming, reverseBudget, checkpoint, tolerance)
+	job.goalPops, job.goalNodes = (job.goalPops or 0) + pops, field.nodes
+	if wantCandidate == "floor" then
+		if route then return cost end
+		local bound, work = ns.GoalMeet.Lower(field, nodesOf(st,sk), adjacent, target, 350, checkpoint)
+		job.goalBoundWork = (job.goalBoundWork or 0) + work
+		return bound
+	end
+	local priority = Safe.forwardHeuristic(st, gk, gc, lifts, hmin)
+	local function h(id)
+		if id < LIFT_ID then nodesOf(st, floor(id / 4096)) end
+		return priority(id)
+	end
+	if route then
+		if not ns.GoalSearch.Unique(field, source, sourceYards, route, cost, tolerance)
+			or not ns.GoalProof.Compatible(route, field, h, source[route[1]]) then return nil, nil, nil, wantCandidate and route[1] end
+	else
+		local prefixBudget = max(0, (Path.goalForwardLimit or 1400) - (job.goalForwardPops or 0))
+		local candidate
+		route, cost, yards, pops, candidate = ns.GoalMeet.Route(field, source, sourceYards, adjacent, h, prefixBudget, checkpoint, tolerance, target, targetYards, job.goalSourceUpper, wantCandidate)
+		job.goalForwardPops = (job.goalForwardPops or 0) + pops
+		if not route then return nil, nil, nil, wantCandidate and candidate end
+	end
+	local limit = DETOUR * sqrt((to.x - from.x)^2 + (to.y - from.y)^2) + DETOUR_YD
+	if yards > limit then return nil, nil, nil, wantCandidate and route[1] end
+	local hops = {GOAL}
+	for i = #route, 1, -1 do
+		if i % 32 == 0 then Path.Checkpoint() end
+		hops[#hops+1] = route[i]
+	end
+	if field.retired or field.busy or owner.field ~= field or owner.version ~= job.goalVersion then return end
+	hops[#hops+1] = START
+	return hops, cost, yards, route[1]
+end
+
 local function run(map, from, to, waterWalking, costOnly, profile, job, style, danger)
+	job.goalLine, job.nextOrigin, job.goalHit, job.sourceKey, job.goalSourceUpper, job.goalContender = nil, nil, nil, nil, nil, nil
 	runStamp = runStamp + 1
 	pin = runStamp
 	local st = State(map)
@@ -1784,7 +2171,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 			end
 		end
 	end
-	local R, complete, full
+	local R, complete, full, lazyFull
 	local tries = 0
 	if not hops then
 		goals, target, targetVia, targetYards = connectPoint(st, swim, mult, gk, gc, to.z, to.floors, true, to.rescue)
@@ -1797,7 +2184,26 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 		st.paths = st.paths or {}
 		cached = not job.check and st.paths[key]
 		local straight = sqrt((to.x - from.x) ^ 2 + (to.y - from.y) ^ 2)
-		if not job.filtered and not cached and Path.direct ~= false and sk ~= gk and straight <= BOUNDED_YARDS
+		if job.goalSearch and not cached and (Path.direct == false or straight > BOUNDED_YARDS) then
+			hops, cost, yards, starts, source, sourceVia, sourceYards = Safe.goalLazy(job, st, from, to, sk, gk, sc, gc, swim, mult,
+				ci, yi, lifts, target, targetYards, hmin)
+			if hops then liftStart, liftGoal, job.goalHit = {}, {}, true end
+			lazyFull = not hops and starts ~= nil
+		end
+		if job.goalSearch and not cached and not hops and not lazyFull then
+			starts, source, sourceVia, sourceYards = Safe.goalSource(job, st, from, to, sk, gk, sc, gc, swim, mult, ci, lifts, target, yi, targetYards, hmin)
+			if starts then
+				local route, price, length = Safe.goalRoute(job, st, from, to, sk, gk, swim, mult, ci, yi, lifts,
+					source, sourceYards, target, targetYards, gc, hmin)
+				if route and price <= job.goalSourceUpper + 1e-8 * max(1,price) then
+					hops, cost, yards = route, price, length
+					liftStart, liftGoal, job.goalHit = {}, {}, true
+				end
+			end
+		end
+		if hops or lazyFull then
+			-- Either the graph certified a walk or the completed start tree is ready for ordinary A*.
+		elseif not job.filtered and not cached and Path.direct ~= false and sk ~= gk and straight <= BOUNDED_YARDS
 			and #(lifts.byCluster[sk] or {}) == 0 then
 			R = 1.25 * straight + 25
 		else
@@ -1835,8 +2241,16 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 				starts, source, sourceVia, sourceYards = connectPoint(st, swim, mult, sk, sc, from.z, from.floors, nil, from.rescue)
 			end
 		end
+		if job.goalSearch and not hops and not cached and not lazyFull then
+			local route, price, length = Safe.goalRoute(job, st, from, to, sk, gk, swim, mult, ci, yi, lifts,
+				source, sourceYards, target, targetYards, gc, hmin)
+			if route and (not R or complete or price <= R) then
+				hops, cost, yards = route, price, length
+				liftStart, liftGoal, job.goalHit = {}, {}, true
+			end
+		end
 		if hops then
-			-- (the direct walk above)
+			-- The direct walk or a certified path through the goal field.
 		elseif cached then
 			hops, cost, yards, directFrom, directTo = cached.hops, cached.cost, cached.yards, cached.directFrom, cached.directTo
 			liftStart, liftGoal = cached.liftStart, cached.liftGoal
@@ -1886,35 +2300,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 			if not retry then
 
 			-- Abstract A* from START to GOAL through the entrance graph.
-			local function world(id)
-				local k, lc = floor(id / 4096), metadata(st, id)
-				return x0 + (floor(k / st.ny) * C + floor(lc / C) + 0.5) * cs, y0 + ((k % st.ny) * C + lc % C + 0.5) * cs
-			end
-			-- Rounded graph edges, snapping and, with classes, a yard cheaper than running (hmin) must not let the
-			-- heuristic overstate the remaining cost. The goal's nodes are not all at its cell (gc): a point without a
-			-- height starts from the surfaces within a cell of it (surfaces), and each settles up to SNAP cells on
-			-- (settle), so the goal tree's cost from an entrance can be up to (SNAP + 1) diagonal cells short of the
-			-- straight yards to gc's centre. Measured from gc, the heuristic overstated by up to that and the search could
-			-- settle on a longer walk (#2723, reported by undersailor). The reach comes off the straight yards before the
-			-- scale, as Shortest Path Forever's abstract A* does since its 1.37.1 (Routing/Path.lua, by Cillian Berragan,
-			-- GPL-3.0-or-later) and as Path.LowerBound does.
-			local goalCell = cellOf(st, gk, gc)
-			local goalX = x0 + (floor(gk / st.ny) * C + floor(goalCell / C) + 0.5) * cs
-			local goalY = y0 + (gk % st.ny * C + goalCell % C + 0.5) * cs
-			local lower = max(0, 1 - 0.5 / cs) * hmin
-			local reach = (SNAP + 1) * SQRT2 * cs
-			local function h(id)
-				local x, y
-				if id > LIFT_ID then
-					local l = lifts[id - LIFT_ID]
-					x, y = l.x, l.y
-				else
-					x, y = world(id)
-				end
-				local dx, dy = abs(x - goalX), abs(y - goalY)
-				local gap = dx > dy and dx + (SQRT2 - 1) * dy or dy + (SQRT2 - 1) * dx
-				return gap > reach and (gap - reach) * lower or 0
-			end
+			local h, world, lower = Safe.forwardHeuristic(st, gk, gc, lifts, hmin)
 			agen = agen + 1
 			local gen = agen
 			hn = 0
@@ -2090,6 +2476,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 			break
 		end
 	end
+	local graphCost = cost
 	if #hops == 2 and directFrom ~= nil and sk == gk and Grid.verticalGap(from, to)
 		and Grid.missedDeck(st, sk, directFrom, directTo, from, to, yards) then
 		job.collapsed, job.endMiss, job.endFloor, job.yards = true, true, from.z, 0
@@ -2137,6 +2524,13 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 		end
 	end
 	local R = trees.R
+	local saved, materialized
+	if job.goalSearch and job.sourceKey and job.goalVersion == job.goalSearch.version and not st.trail
+		and not job.filtered and not job.denied and not from.rescue and not to.rescue and from == job.from and to == job.to then
+		local prior = job.goalSearch.origin
+		if prior and prior.key == job.sourceKey and prior.data == st.goalEpoch then saved = prior.internal end
+		materialized = {count=0, nodes=0}
+	end
 	-- A hop end beside a landing: its cluster and node.
 	local function hopEnd(x, landing)
 		if x == START then
@@ -2206,8 +2600,23 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 			local ka, kb = floor(a / 4096), floor(b / 4096)
 			local ea, eb = entrance(st, a), entrance(st, b)
 			if not ea or not eb then return nil, "unreachable" end
-			if ka == kb and search(st, ka, swim, mult, ea, R, eb) then
-				local nodes = trace(R, eb, {})
+			local segment = saved and saved[a]
+			local nodes, gridCost
+			if ka == kb then
+				if segment and segment.target == b and segment.fromNode == ea and segment.toNode == eb then
+					nodes, gridCost = segment.nodes, segment.cost
+					job.goalInternalHits = (job.goalInternalHits or 0) + 1
+				elseif search(st, ka, swim, mult, ea, R, eb) then
+					nodes, gridCost = trace(R, eb, {}), Grid.costAt(R,eb)
+					segment = nil
+				end
+			end
+			if nodes then
+				-- A forward hop's grid trace is immutable. The assembled walk still passes the live policy check.
+				if materialized and materialized.count < 48 and materialized.nodes + #nodes <= 1024 then
+					materialized[a] = segment or {target=b, fromNode=ea, toNode=eb, nodes=nodes, cost=gridCost}
+					materialized.count, materialized.nodes = materialized.count + 1, materialized.nodes + #nodes
+				end
 				addAll(ka, nodes, #nodes, 1, -1)
 				if job.check then
 					-- A baked edge may now wind round forbidden ground. Charge the
@@ -2216,7 +2625,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 					for _ = 1, n do
 						if edgeTarget(st, s, pos, ka) == b then
 							local old = edgeValue(st, s, pos, ci)
-							cost = cost + Grid.costAt(R, eb) - (edged and old * edged(a, b) or old)
+							cost = cost + gridCost - (edged and old * edged(a, b) or old)
 							break
 						end
 						pos = pos + width
@@ -2311,7 +2720,13 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	end
 	points.wet = wetYards
 	-- Only the drawn walk uses subcell geometry; planners retain their graph cost.
-	return finishDraw(st, P, keep, points, drawnYards, job, profile), cost
+	local line = finishDraw(st, P, keep, points, drawnYards, job, profile)
+	if job.goalSearch and not job.filtered and not job.denied and from == job.from and to == job.to then
+		Safe.rememberSource(job, st, sk, hops, source, graphCost, sourceVia)
+		if job.nextOrigin and materialized and materialized.count > 0 then job.nextOrigin.internal = materialized end
+		job.goalLine = line
+	end
+	return line, cost
 end
 
 -- FindCoarse: the walk's shape from the entrance graph alone, no grid decoded or searched. A* from the start to the
@@ -3559,7 +3974,24 @@ end
 -- after a walk it found dearer than the ceiling is searched too (the nearby surfaces of a goal's floor; the filtered
 -- search where a walk past the detour could cost less than the ceiling, solve.ceilingDetour): Safe.many then knows
 -- either that no walk costs at most the ceiling, or searches the place again without one.
+function Safe.publishGoal(job, points, cost)
+	if job.goalSearch then
+		local accepted = points and points == job.goalLine and not job.reached and not job.endMiss
+			and job.goalSearch.version == job.goalVersion
+		if accepted and job.nextOrigin then job.goalSearch.origin = job.nextOrigin end
+		job.goalHit = accepted and job.goalHit or nil
+		job.goalLine, job.nextOrigin = nil, nil
+	end
+	return points, cost
+end
+
 local function done(job, solve, ...)
+	Safe.publishGoal(solve, ...)
+	job.goalInternalHits = solve.goalInternalHits
+	job.goalBoundWork, job.goalLazyProbes, job.goalLazyHit = solve.goalBoundWork, solve.goalLazyProbes, solve.goalLazyHit
+	job.goalForwardPops = solve.goalForwardPops
+	job.goalSourceWork, job.goalSourceRadius = solve.goalSourceWork, solve.goalSourceRadius
+	job.goalHit, job.goalWarm, job.goalPops, job.goalNodes = solve.goalHit, solve.goalWarm, solve.goalPops, solve.goalNodes
 	job.ceilingHit, job.ceilingFloor, job.stopHit = solve.ceilingHit, solve.ceilingFloor, solve.stopHit
 	return ...
 end
@@ -3575,7 +4007,7 @@ function Safe.find(job)
 	local solve = { map = job.map, from = from, to = to, waterWalking = job.waterWalking,
 		profile = job.profile, report = job.report or job.profile, style = job.style, danger = job.danger,
 		walkLevel = job.walkLevel, check = job.check, policy = job.policy, skipReport = job.costOnly, ceiling = job.ceiling,
-		stopAt = job.stopAt }
+		stopAt = job.stopAt, goalSearch = job.goalSearch, goalVersion = job.goalVersion }
 	repeat
 		solve.replan = nil
 		solve.endMiss, solve.endFloor, solve.yards, solve.reached, solve.localWalk = nil, nil, nil, nil, nil
@@ -3897,7 +4329,7 @@ local function start(job)
 		end
 		return sketch(job.map, job.from, job.to, job.waterWalking, job.profile, job, job.style, job.danger)
 	end
-	return runAny(job)
+	return Safe.publishGoal(job, runAny(job))
 end
 
 local spare

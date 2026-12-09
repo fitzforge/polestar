@@ -318,8 +318,14 @@ fn new_state() -> Result<(mlua::Lua, Rc<RefCell<Vec<u8>>>), String> {
 
 /// Runs the program; a Lua error (with its file:line and traceback) and the output so far are the Err.
 pub fn run_addon_output(opts: &RunAddon) -> Result<Output, String> {
+	run_addon_with_setup(opts, |_| Ok(()))
+}
+
+/// As [`run_addon_output`], with native client functions installed before loading the test stubs.
+pub fn run_addon_with_setup(opts: &RunAddon, setup: impl FnOnce(&mlua::Lua) -> mlua::Result<()>) -> Result<Output, String> {
 	let program = build_program(opts)?;
 	let (lua, out) = new_state()?;
+	setup(&lua).map_err(|e| e.to_string())?;
 	let result = lua.load(&program).set_name("=test program").exec();
 	let stdout = String::from_utf8_lossy(&out.borrow()).into_owned();
 	if let Err(e) = result {

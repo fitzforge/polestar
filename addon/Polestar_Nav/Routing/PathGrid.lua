@@ -79,13 +79,13 @@ local function unzig(v)
 end
 
 -- Slicing yields at the shared deadline; pump swaps each coroutine's private search scratch before resuming it.
-local deadline, ops, expansions = huge, 0, 0
+local deadline, reserve, checkEvery, ops, expansions = huge, 0, CHECK, 0, 0
 local clock = function()
 	return Path.clock()
 end
 
 local function slice()
-	if deadline < huge and clock() > deadline then
+	if deadline < huge and clock() > deadline - reserve then
 		yield()
 	end
 end
@@ -95,15 +95,16 @@ Path.Checkpoint = slice
 local function tick()
 	expansions = expansions + 1
 	ops = ops + 1
-	if ops >= CHECK then
+	if ops >= checkEvery then
 		ops = 0
 		slice()
 	end
 end
 
 -- Pump and the synchronous searches arm the deadline; math.huge never yields.
-local function Deadline(limit)
-	deadline, ops = limit, 0
+local function Deadline(limit, margin)
+	deadline, reserve, ops = limit, margin or 0, 0
+	checkEvery = reserve > 0 and 4 or CHECK
 end
 
 -- The running expansion count, replaced when count is given.
@@ -317,6 +318,7 @@ local function State(map)
 			nodes = {}, -- [k] = entrance ids (k * 4096 + i); each one's cell, layer and component are read from the graph
 			-- string (metadata)
 			adj = {}, -- [k][i + 1] = the position of entrance i's first edge record in the cluster's graph string (edges)
+			goalInbound = {}, -- per-vertex incoming lists on a certified map, evicted with the tile
 			inbound = {}, -- [k][id] = the edges into cluster k's entrance id: { from id, record position, ... } (inbound)
 			ends = {}, -- bounded local connections, shared by successive endpoint batches
 			endCount = 0,
@@ -1184,7 +1186,7 @@ local function trimGraphs(limit)
 		if not owner or not oldest then
 			break
 		end
-		owner.adj[oldest] = nil
+		owner.adj[oldest], owner.goalInbound[oldest] = nil, nil
 		if owner.D.packed then
 			owner.D.graph[oldest + 1] = nil
 		end
@@ -1274,15 +1276,146 @@ local function edgeValue(st, s, pos, i)
 	return num(s, pos + 1 + 2 * i, 2)
 end
 
+-- The packer lists each cross-tile incoming arc whose reverse is absent. A
+-- reciprocal arc identifies a candidate only: read its actual directed row.
+-- Check the nine source tiles' zlib block lengths and Adler-32 trailers against
+-- the same certificate before omitting any scan, including tiles with no graph.
+local function validSymbols(s)
+	-- The certificate covers a continent. A single pattern search cannot
+	-- yield, even if it runs until the very last byte.
+	for i = 1, #s, 512 do
+		slice()
+		if s:sub(i, i + 511):find("[^A-Za-z0-9+/]") then return false end
+	end
+	return true
+end
+
+local function certifiedBorder(st, k)
+	local d = st.D
+	local c = d.incomingGraph
+	if type(c) ~= "table" or d.format ~= 5 or not st.classed or not d.packed or not d.packed.graph
+		or d.blocks ~= "zlib" or c.nx ~= d.nx or c.ny ~= d.ny then return end
+	local nx, ny, directory, stamps = c.nx, c.ny, c.directory, c.stamps
+	if st.checkedBorder ~= c then
+		local valid = type(directory) == "string" and type(stamps) == "string"
+			and #directory == 3*(nx*ny+1) and #stamps%9 == 0
+			and validSymbols(directory) and validSymbols(stamps)
+		st.checkedBorder, st.validBorder = c, valid
+	end
+	if not st.validBorder then return end
+	local x, y = floor(k/ny), k%ny
+	for dx = -1, 1 do
+		for dy = -1, 1 do
+			local r, col = x+dx, y+dy
+			if r >= 0 and r < nx and col >= 0 and col < ny then
+				local key = r*ny+col+1
+				local first, last = num(directory,3*key-2,3), num(directory,3*key+1,3)
+				local blocks = d.packed.graph[key]
+				if blocks ~= nil and type(blocks) ~= "table" then return end
+				if last-first ~= (blocks and #blocks or 0) or 9*last > #stamps then return end
+				for i=1,last-first do
+					local block = blocks[i]
+					if type(block) ~= "string" or #block < 6 then return end
+					local a,b,f,g = byte(block,-4,-1)
+					local p = (first+i-1)*9+1
+					if #block ~= num(stamps,p,3) or a*256+b ~= num(stamps,p+3,3) or f*256+g ~= num(stamps,p+6,3) then return end
+				end
+			end
+		end
+	end
+	return c
+end
+
+local function chargeIncoming(st, k, kb)
+	st.graphSize[k], graphKB = st.graphSize[k]+kb, graphKB+kb
+end
+
+local function ownIncoming(st, k, checkpoint)
+	local cached = st.goalInbound[k]
+	if cached ~= nil then return cached end
+	local cert = certifiedBorder(st,k)
+	if not cert then return end
+	local incoming, count = {}, 0
+	for i, source in ipairs(nodesOf(st,k)) do
+		if checkpoint then checkpoint(); nodesOf(st,k) end
+		local data, pos, n, width = edges(st,source)
+		for j=1,n do
+			if B64[byte(data,pos)] == 4 then -- source and destination in the same tile
+				local target = k*4096 + num(data,pos+1,2)
+				local list = incoming[target]
+				if not list then list={}; incoming[target]=list end
+				list[#list+1],list[#list+2]=source,pos
+				count=count+1
+			end
+			pos=pos+width
+		end
+	end
+	cached = st.goalInbound[k]
+	if cached ~= nil then return cached end
+	local index = { localEdges=incoming, complete={}, cert=cert }
+	if st.graphSize[k] then
+		chargeIncoming(st,k,(count*32+128)/1024)
+		st.goalInbound[k]=index
+	end
+	return index
+end
+
+local function borderSource(st, source, target, out)
+	if type(source) ~= "number" or source ~= floor(source) or source < 0 then return end
+	local k = floor(source/4096)
+	if k >= st.D.nx*st.ny or not nodesOf(st,k)[source%4096+1] then return end
+	local data, pos, n, width = edges(st,source)
+	for i=1,n do
+		if edgeTarget(st,data,pos,k)==target then
+			out[#out+1],out[#out+2]=source,pos
+			return true
+		end
+		pos=pos+width
+	end
+end
+
+local function oneIncoming(st, k, target, checkpoint)
+	local index = ownIncoming(st,k,checkpoint)
+	if not index then return end
+	if not index.complete[target] then
+		nodesOf(st,k)
+		local border = {}
+		local data, pos, n, width = edges(st,target)
+		for i=1,n do
+			if checkpoint and i%8==1 then checkpoint() end
+			if B64[byte(data,pos)] ~= 4 then borderSource(st,edgeTarget(st,data,pos,k),target,border) end
+			pos=pos+width
+		end
+		local extra = index.cert[target]
+		if extra and type(extra) ~= "table" then return end
+		for i=1,extra and #extra or 0 do
+			if checkpoint then checkpoint() end
+			if not borderSource(st,extra[i],target,border) then return end
+		end
+		-- Another coroutine may have completed the same vertex while a graph loaded.
+		if not index.complete[target] then
+			local list = index.localEdges[target] or {}
+			for i=1,#border do list[#list+1]=border[i] end
+			index.localEdges[target],index.complete[target]=list,true
+			if st.goalInbound[k]==index then chargeIncoming(st,k,(#border*16+40)/1024) end
+		end
+	end
+	return index.localEdges
+end
+
 -- The edges into cluster k's entrances, for a search walked backwards from its goal: [id] = { from id, record
 -- position in the from cluster's graph string, ... }. An edge's walk can be one way (a drop: no edge back up it), so
 -- a backwards search reads the edges into a node at their own price, never its edges out. Edges reach the next
 -- cluster at most, so k and its eight neighbours hold them all. Kept with k's graph and evicted with it; a
 -- record's position stays where it was when its cluster is decoded again.
-local function inbound(st, k)
+local function inbound(st, k, checkpoint, target)
 	local into = st.inbound[k]
 	if into then
 		return into
+	end
+	if target then
+		local localIndex = oneIncoming(st,k,target,checkpoint)
+		if localIndex then return localIndex end
 	end
 	into = {}
 	local count = 0
@@ -1290,7 +1423,11 @@ local function inbound(st, k)
 		for dy = -1, 1 do
 			local j = k + dx * st.ny + dy
 			if j >= 0 then
-				for _, a in ipairs(nodesOf(st, j)) do
+				for index, a in ipairs(nodesOf(st, j)) do
+					if checkpoint then
+						checkpoint()
+						nodesOf(st, j) -- a different job may have evicted this page
+					end
 					local s, pos, n, width = edges(st, a)
 					for _ = 1, n do
 						local v = edgeTarget(st, s, pos, j)
@@ -1311,6 +1448,7 @@ local function inbound(st, k)
 	end
 	-- Its neighbours' graphs may have evicted k's; held with it, counted in its size.
 	nodesOf(st, k)
+	if st.inbound[k] then return st.inbound[k] end
 	if st.graphSize[k] then
 		local kb = (count * 32 + 64) / 1024
 		st.graphSize[k], graphKB = st.graphSize[k] + kb, graphKB + kb

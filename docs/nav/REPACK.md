@@ -29,7 +29,9 @@ Both take a few minutes and as much memory as `forge nav pack --leffe` (run them
    step 2's `PACK.json`.
 4. **The regional import** (`tools/lib/nav/import-regions.js`; `addon/Polestar_Nav/CREDITS.md`, "Reproducing the
    regional 70532 import"): the pages as regions in each continent's part. Its `inputManifest` pins the sha256 of
-   step 3's `PACK.json`, and its `terminal` the sidecars'.
+   step 3's `PACK.json`, and its `terminal` the sidecars'. The same import derives the incoming border-arc
+   exceptions from the packed, directed entrance graph. To regenerate those tables alone from the shipped maps,
+   run `node tools/lib/nav/incoming.js addon`.
 5. **The record** (`tools/lib/nav/repack.js record`): `PACK.json`'s `repack` holds the sha256 of each step's
    manifest (`packManifestSha256`, `derivedManifestSha256` = step 3's pin, `rebuiltManifestSha256` = step 4's), of
    0.4.2's maps and the plain pack under them (`graft`), and of the inputs (`inputs`, by role: Leffe's `PACK.json`,

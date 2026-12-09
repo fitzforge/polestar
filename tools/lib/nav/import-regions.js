@@ -200,6 +200,7 @@ function importRegions(source, dest) {
 	}
 	delete manifest.regions;
 	Object.assign(manifest, { files, loaders, import: { command: 'node tools/lib/nav/import-regions.js', manifestSha256: inputManifest, terminalSha256: terminal } });
+	require('./incoming').addIncoming(dest, manifest);
 	write('Polestar_Nav/PACK.json',Buffer.from(JSON.stringify(manifest,null,'\t')+'\n'));
 	console.log(`${regions.size} regions, ${Object.keys(files).length} data parts, ${Object.keys(loaders).length} loaders`);
 }
