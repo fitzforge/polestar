@@ -5606,7 +5606,7 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   screen), so hiding Polestar hides the trail with everything else;
   `POLESTAR_HIDDEN` stops the painter and starts it again.
   `WorldTrail.Settings()` returns a normalized, detached runtime snapshot;
-  `WorldTrail.DEFAULTS` is the look a trail first turned on has: 20 yd long
+  `WorldTrail.DEFAULTS` is the look a trail first turned on has: 30 yd long
   from 6.5 yd ahead of the character (so it never covers them), 2.6 yd wide
   at the feet, a sparkle every 1.4 yd, half faded at its far end, drifting
   toward the goal at 70%.
