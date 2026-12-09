@@ -499,7 +499,7 @@ local deferred = def ~= nil and rawget(def, "steps") == nil and G.StepsDeferred(
 local reads, read = 0, G.Steps
 G.Steps = function(d) if d == def then reads = reads + 1 end return read(d) end
 Polestar.Unlocks.BuildNow()
-Polestar.Closes.For(7)
+Polestar.Closes.BuildNow()
 G.Steps = read
 local released = reads > 0 and rawget(def, "steps") == nil
 local steps = def and G.Steps(def)
