@@ -1400,3 +1400,14 @@ test('Bloodpetal Sprouts says what the sprouts are for and that Muigin takes the
 	assert.match(step.fact, /follow-up to Haze of Evil/);
 	assert.match(step.fact, /never shows in your log/);
 });
+
+test('Lookup points to the recorded placements for all three Valuable Vantages vials (#5687)', () => {
+	const { mergeCodex } = require('../tools/lib/codex/build');
+	const quest = { id: 98095, title: 'Valuable Vantages', ...corrections.quests[98095].set };
+	const { objectives } = mergeCodex({ forever: { quests: { 98095: quest } } }).quests[98095];
+	assert.deepEqual(objectives.map(({ type, map, x, y, f }) => [type, map, x, y, f]), [
+		['event', 1416, 38.6, 94.8, 'l'],
+		['event', 1424, 71.6, 30.2, 'l'],
+		['event', 1424, 74.1, 73.4, 'l'],
+	]);
+});
