@@ -58,6 +58,7 @@ local defaults = {
 	stepInteract = false,    -- the step key talks to, loots and accepts with its target (QoL/Buttons.lua)
 	buttonScale = 1,
 	buttonTextSide = "right", -- which side of the button its name sits on
+	buttonDock = false,      -- the buttons in a row along the guide window's bottom (QoL/Buttons.lua)
 	xpTracker = true,
 	xpTargetMark = true,     -- the guide's level target on the game's XP bar
 	questXPOverlay = true,
@@ -84,6 +85,7 @@ local defaults = {
 	autoReplaceEnchant = false, -- answer "Replace enchant?" on your own gear (QoL/Enchant.lua, #3126)
 	deathHelper = true,
 	breathWarning = false,   -- red screen edge, sound and taskbar flash as breath runs out (QoL/Breath.lua)
+	breathWarningSound = true, -- the breath warning's raid-warning sound (QoL/Breath.lua)
 	instantQuestText = true,
 	skipGossip = true,
 	fastLoot = true,
@@ -223,12 +225,12 @@ end)
 -- the view omits, such as `oi`, `target`, `location`).
 ---------------------------------------------------------------------------
 
-function QoL.CurrentStep()
+function QoL.CurrentStep(skipPurpose)
 	local E = ns.Engine
 	if not (E and E.GetStepIndex and E.GetStepView) then return nil end
 	local i = E.GetStepIndex()
 	if not i then return nil end
-	local view = E.GetStepView(i, true)
+	local view = E.GetStepView(i, true, skipPurpose)
 	if not view then return nil end
 	local guide = E.GetGuide and E.GetGuide()
 	local step = guide and guide.steps and guide.steps[i]
@@ -302,19 +304,57 @@ local function logVersionNow()
 	return logVersion
 end
 
--- Recompute fn once on the next frame after any number of calls. The
--- refresh runs from a timer of its own, with its errors caught and noted as
--- ns.Safe does, but in the moment it finds (ns.Moment): the refreshes of one
--- frame then share the step view the first of them builds (QoL.CurrentStep,
--- Engine.GetStepView shared). Anything between them that changes what the
--- view shows (a game event, a message, an Engine request, another timer of
--- Polestar's) starts a new moment, and the next refresh builds a fresh one.
+-- The refreshes asked for (QoL.Coalesce) run in one pass on the next frame,
+-- in the order asked, for at most QoL.PASS_MS of it (debugprofilestop); the
+-- rest run first in the next frame's pass, and so on. A kill and its loot
+-- ask for most of them in the same frame or two (the step key and item
+-- buttons, the bag glow, quest loot, bag space, gear, restock), at 2-8 ms
+-- each in the client: all in one frame stuttered (0.4.5 RC3, Fitz's
+-- probe). One always runs, so the pass never stalls. A refresh asked while
+-- the pass runs waits for the next one, as its own C_Timer.After(0) did. The
+-- pass is the client's timer, not ns.Safe's: no new moment (ns.Moment)
+-- between the refreshes of one pass.
+QoL.PASS_MS = 2
+local passQueue, passFirst, passLast, passArmed = {}, 1, 0, false
+local pass
+local function armPass()
+	if passArmed then return end
+	passArmed = true
+	C_Timer.After(0, pass)
+end
+pass = function()
+	passArmed = false
+	local stop = passLast
+	local clock = debugprofilestop
+	local start = clock and clock()
+	while passFirst <= stop do
+		local run = passQueue[passFirst]
+		passQueue[passFirst] = nil
+		passFirst = passFirst + 1
+		ns.SafeCall(run)
+		if start and clock() - start >= QoL.PASS_MS then break end
+	end
+	if passFirst > passLast then
+		passFirst, passLast = 1, 0
+	else
+		armPass()
+	end
+end
+
+-- Recompute fn once, in the next pass (above), after any number of calls.
+-- The refresh runs with its errors caught and noted as ns.Safe does, but in
+-- the moment it finds (ns.Moment): the refreshes of one pass then share the
+-- step view the first of them builds (QoL.CurrentStep, Engine.GetStepView
+-- shared). Anything between them that changes what the view shows (a game
+-- event, a message, an Engine request, another timer of Polestar's) starts a
+-- new moment, and the next refresh builds a fresh one.
 -- A kill's burst asked for two views, one per refresh (#2555).
--- -> soon(), and onLog() for QUEST_LOG_UPDATE: the client sends it for much
--- that leaves the log as it was (several per kill, some per loot, fifty in a
--- burst), and a refresh that reads the step's view costs about half a
--- millisecond. A refresh that onLog asks for reads the step's part of the log
--- as it runs (readStepLog: one read per moment, whatever the number of
+-- -> soon(), and onLog() for QUEST_LOG_REFRESH. Many client log updates
+-- leave the step unchanged (several per kill, some per loot, fifty in a
+-- burst). Reading the step view costs about half a millisecond. onLog runs
+-- when the burst settles unless a refresh is already scheduled for another
+-- reason. It checks the step's part of the log (readStepLog: one read per
+-- moment, whatever the number of
 -- refreshes, and the step's view reads the same lines then), and a run asked
 -- for only by onLog skips fn when that part is as at its last run. The step
 -- itself changing comes through QoL.OnStep and soon() as before, the bags
@@ -333,18 +373,20 @@ function QoL.Coalesce(fn)
 	end
 	-- The perf probe's report names each by the line that made it.
 	ns.NoteMadeAt(run, ADDON .. "/QoL/QoL.lua")
-	local function due() ns.SafeCall(run) end
 	local function schedule()
 		if scheduled then return end
 		scheduled = true
-		if C_Timer and C_Timer.After then C_Timer.After(0, due) else run() end
+		if not (C_Timer and C_Timer.After) then return run() end
+		passLast = passLast + 1
+		passQueue[passLast] = run
+		armPass()
 	end
 	return function()
 		other = true
 		schedule()
 	end, function()
 		logged = true
-		schedule()
+		if not scheduled then run() end
 	end
 end
 

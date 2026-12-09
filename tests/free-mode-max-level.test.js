@@ -83,9 +83,10 @@ ${script}`,
 
 test('at level 60 the third order is Best rewards first, and the rewards, not the XP, pick the first quest', () => {
 	const [labels, none, paid] = run(`
-emit({ xp = F.PickLabel("xp"), rule = F.PickRule("xp"), menu = F.MenuItems()[5].text })
 Polestar.Set("free.pick", "xp")
 stub.advance(1)
+-- The menu's one order row names the order in use.
+emit({ xp = F.PickLabel("xp"), rule = F.PickRule("xp"), menu = F.MenuItems()[2].text })
 -- No rewards known: the time decides (Rat Problem's rats, 80 yd; Boar Hunt pays the most XP, 400 yd off).
 emit({ first = titles()[1], note = E.GetGuide().steps[1].note or false })
 -- Boar Hunt pays 3 gold.

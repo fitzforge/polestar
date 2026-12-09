@@ -346,7 +346,7 @@ fn a_hunters_melee_weapon_says_it_while_its_skill_is_under_half_its_cap_whatever
 			}
 		}
 		assert_eq!(out[i]["score"], out[0]["score"]);
-		assert_eq!(out[i]["pick"], 9110);
+		assert_eq!(out[i]["pick"], 9140);
 	}
 }
 

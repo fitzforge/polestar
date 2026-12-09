@@ -760,7 +760,8 @@ local last = parts.last
 -- rail node beside it; and whether they stack oldest on top.
 local function state()
 	local rows, nodes = {}, {}
-	for _, region in ipairs({ parts.window:GetChildren() }) do
+	-- The rail lives in the window's body (its scroll child, #3007).
+	for _, region in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ region:GetRegions() }) do
 			local p = t.GetPoint and { t:GetPoint(1) }
 			if p and p[2] and t:IsShown() then nodes[p[2]] = true end
@@ -923,14 +924,14 @@ test("Polestar's own layout keeps Along the way, the banner and the party line i
 const AIM = `
 local person = parts.person
 local function halo()
-	for _, child in ipairs({ parts.window:GetChildren() }) do
+	for _, child in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ child:GetRegions() }) do
 			if t:GetDrawLayer() == "OVERLAY" and select(2, t:GetDrawLayer()) == 0 and t:IsShown() and math.floor(t:GetWidth()) == 18 then return t end
 		end
 	end
 end
 local function plainRing()
-	for _, child in ipairs({ parts.window:GetChildren() }) do
+	for _, child in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ child:GetRegions() }) do
 			if t:GetDrawLayer() == "OVERLAY" and select(2, t:GetDrawLayer()) == 1 and t:IsShown() and math.floor(t:GetWidth()) == 16 then return t end
 		end
@@ -1424,7 +1425,7 @@ emit({ plain = plain, large = large, atlasLarge = atlasLarge, after = goalSize()
 // lights with its own selected card (Theme.KitRowLit) wears that card alone:
 // the mark's wash over it ran out past the card's inset.
 test('under Atlas a game look draws no title band and no wash over its lit goal', () => {
-	const run = (layout) => runAddon({
+	const run = (skin, layout) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
 		script: `${GUIDE}
@@ -1434,7 +1435,7 @@ local header
 local kitHeader = T.KitHeader
 T.KitHeader = function(f, shown) if f == T.GuideParts().person then header = shown end return kitHeader(f, shown) end
 Polestar.Set("ui.shown", true)
-Polestar.Set("ui.skin", "forever")
+Polestar.Set("ui.skin", "${skin}")
 ${layout ? `T.SetLayout("${layout}")` : ''}
 GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1)
 GF.ApplyStyle()
@@ -1456,17 +1457,21 @@ end
 emit({ kit = T.Kit() ~= nil, header = header, kitLit = rawget(r, "psKitLit") or false, wash = l and l:IsShown() or false, mark = r.Mark:IsShown(),
 	count = count, inset = T.Metric("guideLitInset", 4), litInset = GF.LookSpace("litInset", T.Metric("guideLitInset", 4)) })`,
 	}).emitted[0];
-	const atlas = run('atlas');
+	const atlas = run('forever', 'atlas');
 	assert.equal(atlas.kit, true, 'the Forever kit is in use');
 	assert.equal(atlas.header, false, 'Atlas: no quest tracker band behind the title');
-	assert.equal(atlas.kitLit, true, 'the kit lights the goal to do now');
-	assert.equal(atlas.mark, true, 'the goal is marked');
-	assert.equal(atlas.wash, false, 'no wash over the kit-lit goal');
 	assert.equal(atlas.count.top, true, "the count sits on the text's first line");
-	assert.equal(atlas.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
-	const plain = run(null);
+	const plain = run('forever', null);
 	assert.equal(plain.header, true, "Polestar's own layout keeps the band");
-	assert.equal(plain.litInset, plain.inset, "Polestar's own layout keeps the look's inset");
+	// A game look with a kit-lit goal (Blizzard, Classic): no wash over its art,
+	// and the layout sets its inset to the row's edges.
+	const lit = run('blizzard', 'atlas');
+	assert.equal(lit.kitLit, true, 'the kit lights the goal to do now');
+	assert.equal(lit.mark, true, 'the goal is marked');
+	assert.equal(lit.wash, false, 'no wash over the kit-lit goal');
+	assert.equal(lit.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
+	const litPlain = run('blizzard', null);
+	assert.equal(litPlain.litInset, litPlain.inset, "Polestar's own layout keeps the look's inset");
 });
 
 // Still to do's carried row reads as Optional's rows do: one line, the XP on
@@ -1735,7 +1740,7 @@ local function sweep(kind, pool, n)
 		if #num >= 3 and r.Num:IsShown() then
 			local _, _, _, x = r.Num:GetPoint(1)
 			local disc
-			for _, region in ipairs({ parts.window:GetChildren() }) do
+			for _, region in ipairs({ (parts.body or parts.window):GetChildren() }) do
 				for _, t in ipairs({ region:GetRegions() }) do
 					local p = t.GetPoint and { t:GetPoint(1) }
 					if p and p[2] == r and t:IsShown() and t:GetWidth() == 8 then disc = { x = p[4], w = t:GetWidth() } end

@@ -130,27 +130,27 @@ return {
 	-- Step 25: Riding at 40
 	["Riding at 40"] = "40级骑术",
 	-- {quest:97170} Learning to Ride · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40级且有100金币时即可学习骑术，第一匹坐骑免费：训练时接下训练师的任务{quest:97170}，然后去训练师旁边的马厩接坐骑任务。{npc:4732}在{zone:1429}东部的{area:88}教授人类骑术，就在{npc:384}的马匹旁边。永久服可能允许任何种族向任何骑术训练师学习（未确认），但只有本种族的训练师和马厩才会赠送免费的第一匹坐骑。所有颜色见“收藏品，坐骑 · 40级”。",
 	-- {quest:97170} Learning to Ride
-	["{quest:97170}: take it as you train"] = "",
+	["{quest:97170}: take it as you train"] = "{quest:97170}：训练时接取",
 	-- {npc:384} Katie Hunter
 	["{npc:384}: other colours, 20g"] = "{npc:384}：其他颜色，20金",
 
 	-- Step 26: Learning to Ride to Katie Hunter
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
-	["{quest:97170} to {npc:384}"] = "",
+	["{quest:97170} to {npc:384}"] = "{quest:97170}交给{npc:384}",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
-	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "",
+	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "训练完成后向{npc:384}交{quest:97170}，她会通过下一个任务免费送你第一匹马。",
 
 	-- Step 27: Your free horse
-	["Your free horse"] = "",
+	["Your free horse"] = "你的免费马匹",
 	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:5404} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
-	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "",
-	["pick your horse"] = "",
+	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "{npc:384}的{quest:97045}：和每匹展示的马对话，然后回到{npc:384}处，挑选你喜欢的一匹作为奖励。坐骑免费，每个角色限一匹首个坐骑。想要{npc:5404}的话，别接这个任务，改去{area:150}接{npc:1460}的{quest:97045}（收藏品，坐骑 · 40级，马）。",
+	["pick your horse"] = "挑选你的马",
 
 	-- Step 28: Riding at 40
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {quest:97018} Learning to Ride · {area:279} Dalaran
-	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "40级且有100金币时即可学习骑术，第一匹疾风行者免费。天裔种族向{npc:265756}学习，他是西风岛{area:16638}的{area:17684}的马厩管理员兼骑术训练师，会通过他的任务{quest:97018}及之后的坐骑任务送你第一匹疾风行者，并出售其他颜色：前往该岛的空艇约每五分钟从{area:279}北侧出发一班。疾风行者见“收藏品，坐骑 · 40级”。",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["Riding and Galestriders: {npc:265756}, at the {area:17684} in {area:16638} on Zephras Isle."] = "骑术和疾风陆行鸟：找泽风岛上{area:16638}的{area:17684}处的{npc:265756}。",
 	-- {area:279} Dalaran
@@ -386,23 +386,23 @@ return {
 
 	-- Step 79: Riding at 40
 	-- {quest:97074} Learning to Ride · {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40级且有100金币时即可学习骑术，第一匹坐骑免费：训练时接下训练师的任务{quest:97074}，然后去训练师旁边的马厩接坐骑任务。{npc:4753}在{zone:1457}教授暗夜精灵骑术，就在{npc:4730}的豹子旁边：从{area:17203}乘船到{area:442}，再飞往{area:702}。永久服可能允许任何种族向任何骑术训练师学习（未确认），例如{zone:1429}{area:88}的{npc:4732}，但只有本种族的训练师和马厩才会赠送免费的第一匹坐骑。所有颜色见“收藏品，坐骑 · 40级”。",
 	-- {quest:97074} Learning to Ride
-	["{quest:97074}: take it as you train"] = "",
+	["{quest:97074}: take it as you train"] = "{quest:97074}：训练时接取",
 	-- {npc:4730} Lelanai
 	["{npc:4730}: other colours, 20g"] = "{npc:4730}：其他颜色，20金",
 
 	-- Step 80: Learning to Ride to Lelanai
 	-- {quest:97074} Learning to Ride · {npc:4730} Lelanai
-	["{quest:97074} to {npc:4730}"] = "",
+	["{quest:97074} to {npc:4730}"] = "{quest:97074}交给{npc:4730}",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride
-	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "",
+	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "训练完成后向{npc:4730}交{quest:97074}，她会通过下一个任务免费送你第一只豹子。",
 
 	-- Step 81: Your free saber
-	["Your free saber"] = "",
+	["Your free saber"] = "你的免费豹子",
 	-- {npc:4730} Lelanai · {quest:95511} Your First Feline Friend
-	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your saber"] = "",
+	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4730}的{quest:95511}：和每只展示的豹子对话，然后回到{npc:4730}处，挑选你喜欢的一只作为奖励。坐骑免费，每个角色限一匹首个坐骑。",
+	["pick your saber"] = "挑选你的豹子",
 
 	-- Step 83: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -489,43 +489,43 @@ return {
 
 	-- Step 103: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40级且有100金币时即可学习骑术，第一匹坐骑免费：训练时接下训练师的任务{quest:97018}，然后去训练师旁边的马厩接坐骑任务。{npc:4772}在{area:131}东边、通往{zone:1432}路上的{area:803}教授矮人骑术，就在{npc:1261}的山羊旁边。永久服可能允许任何种族向任何骑术训练师学习（未确认），但只有本种族的训练师和马厩才会赠送免费的第一匹坐骑。所有颜色见“收藏品，坐骑 · 40级”。",
 	-- {quest:97018} Learning to Ride
-	["{quest:97018}: take it as you train"] = "",
+	["{quest:97018}: take it as you train"] = "{quest:97018}：训练时接取",
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}：其他颜色，20金",
 
 	-- Step 104: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
-	["{quest:97018} to {npc:1261}"] = "",
+	["{quest:97018} to {npc:1261}"] = "{quest:97018}交给{npc:1261}",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
-	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
+	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "训练完成后向{npc:1261}交{quest:97018}，他会通过下一个任务免费送你第一只山羊。",
 
 	-- Step 105: Your free ram
-	["Your free ram"] = "",
+	["Your free ram"] = "你的免费山羊",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
-	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your ram"] = "",
+	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:1261}的{quest:97017}：和每只展示的山羊对话，然后回到{npc:1261}处，挑选你喜欢的一只作为奖励。坐骑免费，每个角色限一匹首个坐骑。",
+	["pick your ram"] = "挑选你的山羊",
 
 	-- Step 107: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40级且有100金币时即可学习骑术，第一匹坐骑免费：训练时接下训练师的任务{quest:97188}，然后去训练师旁边的马厩接坐骑任务。{npc:7954}在{area:131}东边不远的{area:189}教授侏儒骑术，就在{npc:7955}的机械陆行鸟旁边。永久服可能允许任何种族向任何骑术训练师学习（未确认），但只有本种族的训练师和马厩才会赠送免费的第一匹坐骑。所有颜色见“收藏品，坐骑 · 40级”。",
 	-- {quest:97188} Learning to Ride
-	["{quest:97188}: take it as you train"] = "",
+	["{quest:97188}: take it as you train"] = "{quest:97188}：训练时接取",
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}：其他颜色，20金",
 
 	-- Step 108: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
-	["{quest:97188} to {npc:7955}"] = "",
+	["{quest:97188} to {npc:7955}"] = "{quest:97188}交给{npc:7955}",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
-	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
+	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "训练完成后向{npc:7955}交{quest:97188}，她会通过下一个任务免费送你第一只机械陆行鸟。",
 
 	-- Step 109: Your free mechanostrider
-	["Your free mechanostrider"] = "",
+	["Your free mechanostrider"] = "你的免费机械陆行鸟",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
-	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your mechanostrider"] = "",
+	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7955}的{quest:97046}：和每只展示的机械陆行鸟对话，然后回到{npc:7955}处，挑选你喜欢的一只作为奖励。坐骑免费，每个角色限一匹首个坐骑。",
+	["pick your mechanostrider"] = "挑选你的机械陆行鸟",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["\"Sea Wolf\" MacKinley: keep it, for the level-48 {area:35} stop, with Zanzil's village"] = "“海狼”麦金利：先留着，到48级回{area:35}时和赞吉尔的村子一起做",

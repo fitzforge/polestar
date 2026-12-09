@@ -138,7 +138,7 @@ impl Options {
 	pub fn new(root: &Path) -> Options {
 		Options {
 			root: root.to_path_buf(),
-			locales: forge_guide::locales::LOCALE_CODES.map(String::from).to_vec(),
+			locales: forge_guide::locales::CLIENT_LOCALE_CODES.map(String::from).to_vec(),
 			offline: false,
 			build: BUILD.to_string(),
 			sources: root.join("data/sources"),
@@ -178,7 +178,7 @@ pub fn data_pin(data: &Path) -> Option<String> {
 pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Report, String> {
 	for l in &o.locales {
 		if locale_info(l).is_none() {
-			return Err(format!("unknown locale {l} (one of {})", forge_guide::locales::LOCALE_CODES.join(", ")));
+			return Err(format!("unknown locale {l} (one of {})", forge_guide::locales::CLIENT_LOCALE_CODES.join(", ")));
 		}
 	}
 	let build = o.build.as_str();

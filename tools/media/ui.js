@@ -430,6 +430,8 @@ const GLYPHS = {
 	info: subtract(dot(12, 12, 9.5), union(line(12, 10.6, 12, 17, 2.5), dot(12, 7.1, 1.6))),
 	plus: union(line(12, 5, 12, 19, 2.4), line(5, 12, 19, 12, 2.4)),
 	reload: union(arc(12, 12.5, 7.2, -60, 250, 2.4), poly([[19.6, 2.6], [20.4, 10], [13.2, 8.2]])),
+	// Turn off (Free mode's Turn off Free mode): a power mark, the ring open at the top round the bar.
+	power: union(arc(12, 13, 7.6, -50, 230, 2.4), line(12, 3, 12, 11.4, 2.4)),
 	// A speaker and two waves: a sound you can hear before you pick it.
 	speaker: union(
 		box(5.4, 12, 2.6, 3.4, 0.6),

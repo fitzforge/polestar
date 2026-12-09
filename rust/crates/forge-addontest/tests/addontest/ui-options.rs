@@ -1579,8 +1579,9 @@ const QUESTIONS: &[(&str, &str)] = &[
 	("how do I hide the arrow", "nav.arrow"),
 	("where is the arrow size", "nav.arrowScale"),
 	("why does it close quest windows", "behavior.closeSkipped"),
-	// Polestar has no one switch for every sound: each of its sound switches is an answer.
-	("can I turn off sounds", "nav.arrivalSound|behavior.whileHereSound|nav.alertSound|rares.sound|ui.classCardSound"),
+	// One switch for every sound Polestar plays (Setup > Sounds).
+	("can I turn off sounds", "ui.sounds"),
+	("how do I mute polestar", "ui.sounds"),
 	("how do I stop auto accepting quests?", "behavior.autoAccept"),
 	("how do I make the arrow bigger?", "nav.arrowScale"),
 	("how do I change the colour of the arrow", "nav.arrowColor"),
@@ -3225,7 +3226,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 		emit({ page = { c.page.name, c.page.key }, help = c.help, labels = labels, values = values, before = before, asked = asked, again = again,
 			dialog = dialog, shown = shown, reset = { PolestarLanguage == nil, Polestar.Language.Get() }, reloads = reloads })"#);
 	assert_eq!(out["page"], json!(["General", "language"]));
-	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"]));
+	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "trTR", "zhCN", "zhTW"]));
 	assert_eq!(
 		out["labels"],
 		json!([
@@ -3238,6 +3239,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 			"Korean",
 			"Portuguese (Brazil)",
 			"Russian",
+			"Turkish",
 			"Simplified Chinese",
 			"Traditional Chinese"
 		])

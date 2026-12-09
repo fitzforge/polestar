@@ -24,274 +24,314 @@ return {
 	-- Step 4: Craft 9 Elixirs of Minor Force until 10
 	["Craft 9 Elixirs of Minor Force until 10"] = "Stelle 9 Elixiere der minderen Stärke her, bis 10",
 
-	-- Step 5: Get 45 Silverleaf
-	-- {item:765} Silverleaf
-	["Get 45 {item:765}"] = "Besorge 45 {item:765}",
+	-- Step 5: Buy 45 Empty Vials
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["Buy 45 Empty Vials"] = "",
 	["For 45 Elixirs of Minor Defense."] = "Für 45 Elixiere der schwachen Verteidigung.",
 
-	-- Step 6: Get 45 Peacebloom
+	-- Step 6: Get 45 Silverleaf
+	-- {item:765} Silverleaf
+	["Get 45 {item:765}"] = "Besorge 45 {item:765}",
+
+	-- Step 7: Get 45 Peacebloom
 	-- {item:2447} Peacebloom
 	["Get 45 {item:2447}"] = "Besorge 45 {item:2447}",
 
-	-- Step 7: Craft 45 Elixirs of Minor Defense until 55
+	-- Step 8: Craft 45 Elixirs of Minor Defense until 55
 	["Craft 45 Elixirs of Minor Defense until 55"] = "Stelle 45 Elixiere der schwachen Verteidigung her, bis 55",
 
-	-- Step 8: Buy 98 Empty Vials
+	-- Step 9: Buy 98 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 98 Empty Vials"] = "Kaufe 98 Leere Fläschchen",
 	["For the crafts to 150."] = "Für die Herstellungen bis 150.",
 
-	-- Step 9: Get 10 Mageroyal
+	-- Step 10: Get 10 Mageroyal
 	-- {item:785} Mageroyal
 	["Get 10 {item:785}"] = "Besorge 10 {item:785}",
 	-- plural, as words: Minor Mana Potions = {spell:2331} Minor Mana Potion
 	["For 10 Minor Mana Potions."] = "Für 10 Geringe Manatränke.",
 
-	-- Step 10: Get 10 Peacebloom
+	-- Step 11: Get 10 Peacebloom
 	-- {item:2447} Peacebloom
 	["Get 10 {item:2447}"] = "Besorge 10 {item:2447}",
 
-	-- Step 11: Train Journeyman Alchemy
+	-- Step 12: Train Journeyman Alchemy
 	-- {skill:171} Alchemy
 	["Train Journeyman {skill:171}"] = "Ausbildung zum Gesellen: {skill:171}",
 
-	-- Step 12: Learn Minor Mana Potion
+	-- Step 13: Learn Minor Mana Potion
 	-- {spell:2331} Minor Mana Potion
 	["Learn {spell:2331}"] = "Lerne {spell:2331}",
 
-	-- Step 13: Learn Elixir of Minor Fortitude
+	-- Step 14: Learn Elixir of Minor Fortitude
 	-- {spell:2334} Elixir of Minor Fortitude
 	["Learn {spell:2334}"] = "Lerne {spell:2334}",
 	["For 65-90: taught now, saving a trip."] = "Für 65–90: Wenn du es jetzt lernst, sparst du einen Weg.",
 
-	-- Step 14: Craft 10 Minor Mana Potions until 65
+	-- Step 15: Craft 10 Minor Mana Potions until 65
 	-- plural, as words: Minor Mana Potions = {spell:2331} Minor Mana Potion
 	["Craft 10 Minor Mana Potions until 65"] = "Stelle 10 schwache Manatränke her, bis 65",
 
-	-- Step 15: Get 28 Peacebloom
-	-- {item:2447} Peacebloom
-	["Get 28 {item:2447}"] = "Besorge 28 {item:2447}",
+	-- Step 16: Buy 28 Empty Vials
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["Buy 28 Empty Vials"] = "",
 	["For 28 Elixirs of Minor Fortitude."] = "Für 28 Elixiere der geringen Ausdauer.",
 
-	-- Step 16: Get 56 Earthroot
+	-- Step 17: Get 28 Peacebloom
+	-- {item:2447} Peacebloom
+	["Get 28 {item:2447}"] = "Besorge 28 {item:2447}",
+
+	-- Step 18: Get 56 Earthroot
 	-- {item:2449} Earthroot
 	["Get 56 {item:2449}"] = "Besorge 56 {item:2449}",
 
-	-- Step 17: Learn Elixir of Minor Fortitude
+	-- Step 19: Learn Elixir of Minor Fortitude
 	["Taught at 55, earlier in the guide."] = "Du lernst das schon früher im Guide bei 55.",
 
-	-- Step 18: Craft 28 Elixirs of Minor Fortitude until 90
+	-- Step 20: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "Stelle 28 Elixiere der geringen Ausdauer her, bis 90",
 	["No points past 75 until Journeyman is trained."] = "Nach 75 gibt es keine Punkte mehr, bis du die Ausbildung zum Gesellen abgeschlossen hast.",
 
-	-- Step 19: Get 30 Mageroyal
-	-- {item:785} Mageroyal
-	["Get 30 {item:785}"] = "Besorge 30 {item:785}",
+	-- Step 21: Buy 30 Empty Vials
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["Buy 30 Empty Vials"] = "",
 	["For 30 Elixirs of Wisdom."] = "Für 30 Elixiere der Weisheit.",
 
-	-- Step 20: Get 60 Briarthorn
+	-- Step 22: Get 30 Mageroyal
+	-- {item:785} Mageroyal
+	["Get 30 {item:785}"] = "Besorge 30 {item:785}",
+
+	-- Step 23: Get 60 Briarthorn
 	-- {item:2450} Briarthorn
 	["Get 60 {item:2450}"] = "Besorge 60 {item:2450}",
 
-	-- Step 21: Learn Elixir of Wisdom
+	-- Step 24: Learn Elixir of Wisdom
 	-- {spell:3171} Elixir of Wisdom
 	["Learn {spell:3171}"] = "Lerne {spell:3171}",
 
-	-- Step 22: Craft 30 Elixirs of Wisdom until 120
+	-- Step 25: Craft 30 Elixirs of Wisdom until 120
 	["Craft 30 Elixirs of Wisdom until 120"] = "Stelle 30 Elixiere der Weisheit her, bis 120",
 
-	-- Step 23: Get 10 Mageroyal
+	-- Step 26: Buy 10 Empty Vials
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["Buy 10 Empty Vials"] = "",
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
 	["For 10 Lesser Mana Potions."] = "Für 10 geringere Manatränke.",
 
-	-- Step 24: Get 10 Stranglekelp
+	-- Step 28: Get 10 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Get 10 {object:2045}"] = "Besorge 10 {object:2045}",
 
-	-- Step 25: Learn Lesser Mana Potion
+	-- Step 29: Learn Lesser Mana Potion
 	-- {spell:3173} Lesser Mana Potion
 	["Learn {spell:3173}"] = "Lerne {spell:3173}",
 
-	-- Step 26: Craft 10 Lesser Mana Potions until 130
+	-- Step 30: Craft 10 Lesser Mana Potions until 130
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
 	["Craft 10 Lesser Mana Potions until 130"] = "Stelle 10 Mindere Manatränke her, bis 130",
 
-	-- Step 27: Get 40 Firefin Snapper
-	-- {item:6359} Firefin Snapper
-	["Get 40 {item:6359}"] = "Besorge 40 {item:6359}",
+	-- Step 31: Buy 20 Empty Vials
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["Buy 20 Empty Vials"] = "",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["For 20 Fire Oils."] = "Für 20 Feueröle.",
 
-	-- Step 28: Learn Fire Oil
+	-- Step 32: Get 40 Firefin Snapper
+	-- {item:6359} Firefin Snapper
+	["Get 40 {item:6359}"] = "Besorge 40 {item:6359}",
+
+	-- Step 33: Learn Fire Oil
 	-- {spell:7837} Fire Oil
 	["Learn {spell:7837}"] = "Lerne {spell:7837}",
 
-	-- Step 29: Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power
+	-- Step 34: Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power"] = "Stelle 20 Feueröle her · behalte 30 für die Elixiere der Feuerkraft",
 	["Each craft makes 2 oils."] = "Jede Herstellung ergibt 2 Öle.",
 
-	-- Step 30: Buy 87 Leaded Vials
+	-- Step 35: Buy 87 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 87 Leaded Vials"] = "Kaufe 87 Bleigefasste Fläschchen",
 	["For the crafts to 225."] = "Für die Herstellungen bis 225.",
 
-	-- Step 31: Get 15 Kingsblood
+	-- Step 36: Get 15 Kingsblood
 	-- {item:3356} Kingsblood
 	["Get 15 {item:3356}"] = "Besorge 15 {item:3356}",
 	["For 15 Elixirs of Fire Power."] = "Für 15 Elixiere der Feuermacht.",
 
-	-- Step 32: Train Expert Alchemy
+	-- Step 37: Train Expert Alchemy
 	-- {skill:171} Alchemy
 	["Train Expert {skill:171}"] = "Ausbildung zum Experten: {skill:171}",
 
-	-- Step 33: Learn Elixir of Fire Power
+	-- Step 38: Learn Elixir of Fire Power
 	-- {spell:7845} Elixir of Fire Power
 	["Learn {spell:7845}"] = "Lerne {spell:7845}",
 
-	-- Step 34: Craft 15 Elixirs of Fire Power until 165
+	-- Step 39: Craft 15 Elixirs of Fire Power until 165
 	["Craft 15 Elixirs of Fire Power until 165"] = "Stelle 15 Elixiere der Feuerkraft her, bis 165",
 
-	-- Step 35: Get 36 Kingsblood
-	-- {item:3356} Kingsblood
-	["Get 36 {item:3356}"] = "Besorge 36 {item:3356}",
+	-- Step 40: Buy 36 Leaded Vials
+	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
+	["Buy 36 Leaded Vials"] = "",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions."] = "Für 36 Manatränke.",
 
-	-- Step 36: Get 36 Stranglekelp
+	-- Step 41: Get 36 Kingsblood
+	-- {item:3356} Kingsblood
+	["Get 36 {item:3356}"] = "Besorge 36 {item:3356}",
+
+	-- Step 42: Get 36 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Get 36 {object:2045}"] = "Besorge 36 {object:2045}",
 
-	-- Step 37: Learn Mana Potion
+	-- Step 43: Learn Mana Potion
 	-- {spell:3452} Mana Potion
 	["Learn {spell:3452}"] = "Lerne {spell:3452}",
 
-	-- Step 38: Craft 36 Mana Potions until 195
+	-- Step 44: Craft 36 Mana Potions until 195
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["Craft 36 Mana Potions until 195"] = "Stelle 36 Manatränke her, bis 195",
 
-	-- Step 39: Get 36 Liferoot
-	-- {item:3357} Liferoot
-	["Get 36 {item:3357}"] = "Besorge 36 {item:3357}",
+	-- Step 45: Buy 36 Leaded Vials
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 36 Nature Protection Potions."] = "Für 36 Naturschutztränke.",
 
-	-- Step 41: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
+	-- Step 46: Get 36 Liferoot
+	-- {item:3357} Liferoot
+	["Get 36 {item:3357}"] = "Besorge 36 {item:3357}",
+
+	-- Step 48: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8157} Logannas
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8157}"] = "Kaufe {item:6057} · {npc:5594}, {npc:2848} oder {npc:8157}",
 	["It binds when picked up."] = "Es ist gebunden, sobald du es aufnimmst.",
 
-	-- Step 42: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
+	-- Step 49: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "Kaufe {item:6057} · {npc:5594}, {npc:2848} oder {npc:8158}",
 
-	-- Step 43: Use Recipe: Nature Protection Potion
+	-- Step 50: Use Recipe: Nature Protection Potion
 	-- {item:6057} Recipe: Nature Protection Potion
 	["Use {item:6057}"] = "Benutze {item:6057}",
 	-- {item:6052} Nature Protection Potion
 	["It teaches {item:6052}."] = "Es lehrt dich {item:6052}.",
 
-	-- Step 44: Craft 36 Nature Protection Potions until 225
+	-- Step 51: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["Craft 36 Nature Protection Potions until 225"] = "Stelle 36 Naturschutztränke her, bis 225",
 
-	-- Step 45: Buy 73 Leaded Vials
+	-- Step 52: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 73 Leaded Vials"] = "Kaufe 73 verbleite Fläschchen",
 	["For the crafts to 300."] = "Für die Herstellungen bis 300.",
 
-	-- Step 46: Buy 69 Crystal Vials
+	-- Step 53: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 69 Crystal Vials"] = "Kaufe 69 Kristallfläschchen",
 
-	-- Step 47: Get 26 Liferoot
+	-- Step 54: Get 26 Liferoot
 	-- {item:3357} Liferoot
 	["Get 26 {item:3357}"] = "Besorge 26 {item:3357}",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 26 Nature Protection Potions."] = "Für 26 Naturschutztränke.",
 
-	-- Step 48: Get 26 Stranglekelp
+	-- Step 55: Get 26 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Get 26 {object:2045}"] = "Besorge 26 {object:2045}",
 
-	-- Step 49: Train Artisan Alchemy
+	-- Step 56: Train Artisan Alchemy
 	-- {skill:171} Alchemy
 	["Train Artisan {skill:171}"] = "Ausbildung zum Fachmann: {skill:171}",
 
-	-- Step 50: Use Recipe: Nature Protection Potion
+	-- Step 59: Use Recipe: Nature Protection Potion
 	["Taught at 195, earlier in the guide."] = "Du lernst das schon früher im Guide bei 195.",
 
-	-- Step 51: Craft 26 Nature Protection Potions until 235
+	-- Step 60: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["Craft 26 Nature Protection Potions until 235"] = "Stelle 26 Naturschutztränke her, bis 235",
 	["Green for the last 5 points: a few extra may be needed."] = "Grün für die letzten 5 Punkte: Möglicherweise brauchst du ein paar mehr.",
 
-	-- Step 52: Get 15 Khadgar's Whisker
-	-- {object:2043} Khadgar's Whisker
-	["Get 15 {object:2043}"] = "Besorge 15 {object:2043}",
+	-- Step 61: Buy 15 Crystal Vials
+	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
+	["Buy 15 Crystal Vials"] = "",
 	["For 15 Elixirs of Greater Intellect."] = "Für 15 Elixiere der großen Intelligenz.",
 
-	-- Step 53: Get 15 Blindweed
+	-- Step 62: Get 15 Khadgar's Whisker
+	-- {object:2043} Khadgar's Whisker
+	["Get 15 {object:2043}"] = "Besorge 15 {object:2043}",
+
+	-- Step 63: Get 15 Blindweed
 	-- {item:8839} Blindweed
 	["Get 15 {item:8839}"] = "Besorge 15 {item:8839}",
 
-	-- Step 54: Learn Elixir of Greater Intellect
+	-- Step 64: Learn Elixir of Greater Intellect
 	-- {spell:11465} Elixir of Greater Intellect
 	["Learn {spell:11465}"] = "Lerne {spell:11465}",
 
-	-- Step 55: Craft 15 Elixirs of Greater Intellect until 250
+	-- Step 65: Craft 15 Elixirs of Greater Intellect until 250
 	["Craft 15 Elixirs of Greater Intellect until 250"] = "Stelle 15 Elixiere der großen Intelligenz her, bis 250",
 
-	-- Step 56: Get 47 Stonescale Eel
-	-- {item:13422} Stonescale Eel
-	["Get 47 {item:13422}"] = "Besorge 47 {item:13422}",
+	-- Step 66: Buy 47 Leaded Vials
+	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
+	["Buy 47 Leaded Vials"] = "",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["For 47 Stonescale Oils."] = "Für 47 Steinschuppenöle.",
 
-	-- Step 57: Learn Stonescale Oil
+	-- Step 67: Get 47 Stonescale Eel
+	-- {item:13422} Stonescale Eel
+	["Get 47 {item:13422}"] = "Besorge 47 {item:13422}",
+
+	-- Step 68: Learn Stonescale Oil
 	-- {spell:17551} Stonescale Oil
 	["Learn {spell:17551}"] = "Lerne {spell:17551}",
 
-	-- Step 58: Craft 47 Stonescale Oils · keep them all for the elixirs at 265
+	-- Step 69: Craft 47 Stonescale Oils · keep them all for the elixirs at 265
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["Craft 47 Stonescale Oils · keep them all for the elixirs at 265"] = "Stelle 47 Steinschuppenöle her · behalte sie alle für die Elixiere bei 265",
 
-	-- Step 59: Get 10 Khadgar's Whisker
-	-- {object:2043} Khadgar's Whisker
-	["Get 10 {object:2043}"] = "Besorge 10 {object:2043}",
+	-- Step 70: Buy 10 Crystal Vials
+	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
+	["Buy 10 Crystal Vials"] = "",
 	["For 10 Elixirs of Greater Intellect."] = "Für 10 Elixiere der großen Intelligenz.",
 
-	-- Step 60: Get 10 Blindweed
+	-- Step 71: Get 10 Khadgar's Whisker
+	-- {object:2043} Khadgar's Whisker
+	["Get 10 {object:2043}"] = "Besorge 10 {object:2043}",
+
+	-- Step 72: Get 10 Blindweed
 	-- {item:8839} Blindweed
 	["Get 10 {item:8839}"] = "Besorge 10 {item:8839}",
 
-	-- Step 61: Learn Elixir of Greater Intellect
+	-- Step 73: Learn Elixir of Greater Intellect
 	["Taught at 235, earlier in the guide."] = "Du lernst das schon früher im Guide bei 235.",
 
-	-- Step 62: Craft 10 Elixirs of Greater Intellect until 265
+	-- Step 74: Craft 10 Elixirs of Greater Intellect until 265
 	["Craft 10 Elixirs of Greater Intellect until 265"] = "Stelle 10 Elixiere der großen Intelligenz her, bis 265",
 
-	-- Step 63: Get 44 Sungrass
-	-- {item:8838} Sungrass
-	["Get 44 {item:8838}"] = "Besorge 44 {item:8838}",
+	-- Step 75: Buy 44 Crystal Vials
+	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
+	["Buy 44 Crystal Vials"] = "",
 	["For 44 Elixirs of Greater Defense."] = "Für 44 Elixiere der großen Verteidigung.",
 
-	-- Step 64: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
+	-- Step 76: Get 44 Sungrass
+	-- {item:8838} Sungrass
+	["Get 44 {item:8838}"] = "Besorge 44 {item:8838}",
+
+	-- Step 77: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:5178} Soolie Berryfizz
 	["Buy {item:13478} · {npc:5178}"] = "Kaufe {item:13478} · {npc:5178}",
 	["Despite its name, it teaches Greater Defense."] = "Trotz seines Namens lehrt es dich die Elixiere der großen Verteidigung.",
 
-	-- Step 65: Buy Recipe: Elixir of Superior Defense · Kor'geld
+	-- Step 78: Buy Recipe: Elixir of Superior Defense · Kor'geld
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "Kaufe {item:13478} · {npc:3348}",
 
-	-- Step 66: Use Recipe: Elixir of Superior Defense
+	-- Step 79: Use Recipe: Elixir of Superior Defense
 	-- {item:13478} Recipe: Elixir of Superior Defense
 	["Use {item:13478}"] = "Benutze {item:13478}",
 	-- {item:13445} Elixir of Greater Defense
 	["It teaches {item:13445}."] = "Es lehrt dich {item:13445}.",
 
-	-- Step 67: Craft 44 Elixirs of Greater Defense until 300
+	-- Step 80: Craft 44 Elixirs of Greater Defense until 300
 	["Craft 44 Elixirs of Greater Defense until 300"] = "Stelle 44 Elixiere der großen Verteidigung her, bis 300",
 	["Yellow from 280: short of 300? A few more do it."] = "Gelb ab 280: Reicht es nicht bis 300? Ein paar mehr genügen.",
 

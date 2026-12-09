@@ -170,6 +170,12 @@ step Train Journeyman Skinning
   only Undead
   train Skinning Journeyman
 
+step Buy 55 Mild Spices
+  when !has 2678 x55
+  only NightElf
+  tip For 55 Herb Baked Eggs.
+  buy 2678 x55 nearest
+
 step Get 55 Small Eggs
   only NightElf
   tip For 55 Herb Baked Eggs.
@@ -268,6 +274,12 @@ step Cook 55 Coyote Steaks until 100
 
 section Cooking 100-130
 
+step Buy 37 Mild Spices
+  when !has 2678 x37
+  only Alliance
+  tip For 37 Crab Cakes.
+  buy 2678 x37 nearest
+
 step Get 37 Crawler Meat
   only Alliance
   tip For 37 Crab Cakes.
@@ -304,6 +316,12 @@ step Cook 37 Crab Cakes until 130
   craft 2544 until 130
 
 section Cooking 130-150
+
+step Buy 20 Hot Spices
+  when !has 2692 x20
+  only Alliance
+  tip For 20 Big Bear Steaks.
+  buy 2692 x20 nearest
 
 step Skin beasts of level 1-10 until Skinning 50
   only Alliance
@@ -587,6 +605,12 @@ step Cook 20 Big Bear Steaks until 150
 
 section Cooking 50-100
 
+step Buy 55 Shiny Red Apples
+  when !has 4536 x55
+  only Horde
+  tip For 55 Strider Stews.
+  buy 4536 x55 nearest
+
 step Skin beasts of level 1-10 until Skinning 50
   only Horde
   tip The next crafts need Skinning 50.
@@ -714,6 +738,12 @@ step Cook 55 Strider Stews until 100
   craft 6416 until 100
 
 section Cooking 100-150
+
+step Buy 55 Hot Spices
+  when !has 2692 x55
+  only Horde
+  tip For 55 Crispy Lizard Tails.
+  buy 2692 x55 nearest
 
 step Skin beasts of level 1-15 until Skinning 75
   only Horde
@@ -935,15 +965,18 @@ step Skin beasts for 28 Raptor Egg
   area Wetlands "Ironbeard's Tomb" lvl 23 count 43 lap 1106 yield 5.5 levels 21-23 only Alliance respawn 300 beasts 1400:21,1417:13,1015:8,1020:1 at 36.6,43.0 51.6,37.5 52.9,36.6 53.8,30.3 50.6,27.1 41.5,20.8 39.8,20.9 33.9,28.7 33.6,31.3 34.4,36.3
 
 step Buy Expert Cookbook · Shandrina
+  when !done read-expert-cooking
   only Alliance
   buy 16072 x1 npc 3955
 
 step Buy Expert Cookbook · Wulan
+  when !done read-expert-cooking
   only Horde
   buy 16072 x1 npc 12033
 
 step Read Expert Cookbook
   tip It teaches Expert Cooking from your bags.
+  label read-expert-cooking
   train Cooking Expert
 
 step Train Expert Skinning
@@ -985,6 +1018,12 @@ step Cook 28 Curiously Tasty Omelets until 175
   only Alliance
   tip The Wetlands raptors drop the eggs.
   craft 3376 until 175
+
+step Buy 28 Hot Spices
+  when !has 2692 x28
+  only Horde
+  tip For 28 Hot Lion Chops.
+  buy 2692 x28 nearest
 
 step Get 28 Lion Meat
   only Horde
@@ -1029,6 +1068,11 @@ step Cook 28 Hot Lion Chops until 175
   craft 3398 until 175
 
 section Cooking 175-225
+
+step Buy 55 Hot Spices
+  when !has 2692 x55
+  tip For 55 Roast Raptors.
+  buy 2692 x55 nearest
 
 step Skin beasts of level 1-17 until Skinning 100
   tip The next areas need Skinning 100.
@@ -1382,6 +1426,11 @@ step Cook 55 Tender Wolf Steaks until 275
   craft 22480 until 275
 
 section Cooking 275-300
+
+step Buy 172 Soothing Spices
+  when !has 3713 x172
+  tip For 86 Monster Omelets.
+  buy 3713 x172 nearest
 
 step Get 86 Giant Eggs
   tip For 86 Monster Omelets.

@@ -328,6 +328,23 @@ function Plan.StillHandsIn(q)
 	return r ~= nil and AHEAD[r.status] == true
 end
 
+-- The quests in the log a guide after guide `id` in its route hands in, guide `id` done (#5156: Stranglethorn
+-- Vale (35-36) ends with Raptor Mastery and Troll Witchery taken for the 40-50 Stranglethorn guide): the route's
+-- hand-ins in the guides after it, else the compiled `carriedTo` of its quest work where the plan does not
+-- reach that guide. -> { { quest, title, guideId }, ... } in log order (guideId: the guide that hands it in).
+function Plan.CarriedOn(id)
+	local C, g, out = ns.Compat, id and ns.Guides.Get(id), {}
+	if not g then return out end
+	local plan = planOf(g)
+	for _, q in ipairs(C.GetLogQuests() or {}) do
+		local r = turnIn(plan, q, nil)
+		if r.status == "later" and type(r.guide) == "string" then
+			out[#out + 1] = { quest = q, title = C.GetQuestTitle(q), guideId = r.guide }
+		end
+	end
+	return out
+end
+
 function Plan.Describe(result)
 	local r = result or { status = "noGuide" }
 	local E = ns.Engine
@@ -1037,7 +1054,8 @@ local function queueCarried()
 	carriedQueued = true
 	ns.After(1, Plan.CheckCarried)
 end
-for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_REMOVED" }) do
+ns.On("QUEST_LOG_REFRESH", queueCarried)
+for _, event in ipairs({ "QUEST_TURNED_IN", "QUEST_REMOVED" }) do
 	ns.RegisterEvent(event, queueCarried)
 end
 for _, event in ipairs({ "GUIDES_REGISTERED", "PACKS_CHANGED", "ROUTE_CHOSEN", "CODEX_LOADED", "DUNGEON_ANSWERED" }) do

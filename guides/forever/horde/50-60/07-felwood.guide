@@ -8,6 +8,7 @@ zone Felwood
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: no bind: the guide ends where it grinds, and Everlook's two stops are a short walk apart.
 # Left out: A Strange One (6605).
 # Flow (2026-11-20): the finisher after Silithus: 50-60/06 ends in Orgrimmar -> Splintertree Post -> Eridan (Linken's
 # Memory) -> Bloodvenom Post (Trull's Wild Guardians) -> Irontree Woods (Toxic Horrors) -> Moonglade (Umber, Rabine) ->
@@ -197,7 +198,7 @@ step Kernda
   when onquest 8470
   when rep "Timbermaw Hold" Neutral
   zone Felwood
-  tip The Deadwood totem from Felpaw Village, if you are Neutral with the Timbermaw now (the Timbermaw Hold reputation guide gets you there): Kernda waits at the tunnel mouth of Timbermaw Hold.
+  tip The Deadwood totem from Felpaw Village, if you are Neutral with the Timbermaw now: Kernda waits at the tunnel mouth of Timbermaw Hold.
   turnin 8470                         -- Kernda walks around here: look inside the circle on the map
 
 step Witch Doctor Mau'ari

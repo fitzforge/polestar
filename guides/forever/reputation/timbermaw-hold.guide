@@ -41,7 +41,8 @@ why Safe passage through the tunnels, agility enchants and furbolg recipes; the 
 # The Blackmaw part (Ursolan, Azshara; Gorn One Eye in the tunnel): order, places and XP from players'
 # recordings of the two characters who did it just past Neutral; every character below Neutral met the
 # Blackmaw hostile. The leveling routes pass Azshara before any Timbermaw quest (Neutral is out of reach
-# there), so the block lives here, behind the Neutral goal.
+# there), so the block lives here, behind the Neutral goal. Its last quest, Blackmaw Counter-Offensive
+# (Prince Halanox, a level 55 elite), is a group choice like the other elite quests (#4883).
 # INGAME: Formula: Enchant Shield - Law of Nature and Plans: Stormcarver and
 # Bagh Nakh need Revered with the Timbermaw in the Forever client, but no
 # vendor in Forever's data sells them. In-game check: Meilosh's list at Revered.
@@ -69,8 +70,8 @@ step Nafien
   accept 8461
 
 step Felpaw Village
-  tip The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw gives 15 until Exalted.
-  level 55
+  tip The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw (up to level 56) gives 15 until Exalted. At 53 pull them one at a time.
+  level 53
   kill 7156 quest 8461.1
   kill 7157 quest 8461.2
   kill 7158 quest 8461.3
@@ -291,7 +292,29 @@ step Gorn One Eye
   when onquest 87346
   zone Felwood
   turnin 87346
-  note His next task, Blackmaw Counter-Offensive, sends you back to Azshara against Prince Halanox, a level 55 elite: bring a friend.
+
+step Blackmaw Counter-Offensive
+  when group 86814
+  when turnedin 87346
+  zone Felwood
+  tip Gorn One Eye's next task sends you back to Azshara against Prince Halanox, a level 55 elite: grouping up is advised.
+  accept 86814                        -- Gorn One Eye
+
+step Prince Halanox
+  when group 86814
+  when onquest 86814
+  zone Azshara
+  level 55
+  tip Prince Halanox is elite (level 55) and waits in the Legashi Stronghold, east of Ursolan: grouping up is advised.
+  use 235518 quest 86814.1 @66.58,18.6  -- Timbermaw War Banner: where players' recordings saw the objective done
+  kill 235892 quest 86814.1           -- Prince Halanox
+
+step Gatekeeper Rageroar
+  when group 86814
+  when onquest 86814
+  zone Azshara
+  tip Back west to Ursolan. Gatekeeper Rageroar takes the victory and then offers Blackmaw Reclamation, the Blackmaw Hold dungeon quest.
+  turnin 86814
 
 step Winterfall Village
   zone Winterspring

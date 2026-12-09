@@ -101,7 +101,7 @@ end
 -- a 25 % hover into an opaque disc (#1684). The colour goes back on after
 -- any SetAlpha.
 function W.HoldColorAlpha(tex)
-	hooksecurefunc(tex, "SetAlpha", W.Recolor)
+	hooksecurefunc(tex, "SetAlpha", ns.Hook("hook SetAlpha Widgets", W.Recolor))
 	return tex
 end
 
@@ -418,10 +418,10 @@ local function tipFrame()
 	tip:EnableMouse(false)
 	tip:Hide()
 	-- The owner hidden under the cursor (a repaint, the window closing) sends no OnLeave: the tip goes with it.
-	tip:SetScript("OnUpdate", function(self)
+	tip:SetScript("OnUpdate", ns.Hook("update W.Tip", function(self)
 		local o = self.psOwner
 		if not (o and o.IsVisible and o:IsVisible()) then W.TipHide() end
-	end)
+	end))
 	tip.Ground = tip:CreateTexture(nil, "BACKGROUND")
 	tip.Ground:SetTexture(WHITE)
 	tip.Ground:SetAllPoints(tip)
@@ -756,7 +756,7 @@ function W.IconButton(parent, icon, size, tip, onClick, glyphSize)
 	end)
 	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Icon:SetPoint("CENTER", self, "CENTER", 0, -1) end end)
 	b:SetScript("OnMouseUp", function(self) self.Icon:SetPoint("CENTER", self, "CENTER", 0, 0) end)
-	if onClick then b:SetScript("OnClick", onClick) end
+	if onClick then b:SetScript("OnClick", ns.Hook("click Widgets b", onClick)) end
 	return b
 end
 
@@ -815,6 +815,12 @@ function W.Button(parent, text, onClick, opts)
 	end
 	b.psPrimary, b.psGhost, b.psDanger = opts.primary, opts.ghost, opts.danger
 	b.psFixedWidth = opts.width
+	-- Set the button's own scripts before Theme.Skin so a skin's HookScript
+	-- (pressed art, hover highlight) is not wiped out by SetScript.
+	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, -1) end end)
+	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
+	b:SetScript("OnEnter", simpleTip)
+	b:SetScript("OnLeave", hideTip)
 	if opts.ghost then
 		hoverTexture(b)
 	else
@@ -873,10 +879,6 @@ function W.Button(parent, text, onClick, opts)
 		end
 		Theme.SetShadow(self.Label, not self.psPrimary)
 	end)
-	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, -1) end end)
-	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
-	b:SetScript("OnEnter", simpleTip)
-	b:SetScript("OnLeave", hideTip)
 	-- Through ns.SafeCall, so the perf probe times a click by the button's label: the game's addon profiler leaves
 	-- clicks out, so a slow one is a hitch no figure names.
 	if onClick then
@@ -931,7 +933,7 @@ function W.Link(parent, text, onClick, opts)
 		self.Line:Hide()
 		hideTip(self)
 	end)
-	if onClick then b:SetScript("OnClick", onClick) end
+	if onClick then b:SetScript("OnClick", ns.Hook("click Widgets b", onClick)) end
 	W.SetLinkText(b, text)
 	return b
 end
@@ -945,7 +947,7 @@ end
 -- Buttons that act only on a second click within three seconds.
 function W.Confirm(b, text, fn)
 	b.psConfirmText, b.psConfirmFn = text, fn
-	b:SetScript("OnClick", function(self)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 		local now = GetTime()
 		if self.psArmed and now - self.psArmed < 3 then
 			self.psArmed = nil
@@ -961,7 +963,7 @@ function W.Confirm(b, text, fn)
 				if self.psSetText then self.psSetText(self, self.psConfirmText) end
 			end
 		end)
-	end)
+	end))
 	return b
 end
 
@@ -970,7 +972,7 @@ function W.Checkbox(parent, onClick)
 	local c = CreateFrame("CheckButton", nil, parent)
 	c:SetSize(18, 18)
 	Theme.Skin(c, "checkbox")
-	if onClick then c:SetScript("OnClick", onClick) end
+	if onClick then c:SetScript("OnClick", ns.Hook("click Widgets c", onClick)) end
 	return c
 end
 
@@ -1435,6 +1437,13 @@ local function markRow(row)
 	-- card) that puts this one setting back (W.ResetSetting: the window's
 	-- Undo hears it). The gamepad's reset on the row (Y) does the same, so
 	-- the button is no stop of its own. Newness is the section's New pill.
+	-- A row that says nothing of its default (psNoReset: a module's quick settings): its label in text, no
+	-- reset, no dot.
+	if row.psNoReset then
+		W.Color(row.Label, row.psOff and "textMuted" or "text")
+		row.ModDot:Hide()
+		return
+	end
 	local mod = W.Modified(row.psPath)
 	row.psModified = mod
 	W.Color(row.Label, row.psOff and "textMuted" or mod and "text" or "textDim")
@@ -1757,7 +1766,7 @@ do
 		end
 		-- Left-click flips it; right-click puts the setting back to its default.
 		row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		row:SetScript("OnClick", function(self, button)
+		row:SetScript("OnClick", ns.Hook("click Widgets row", function(self, button)
 			if not W.Enabled(self) then return end
 			if self.psSet then
 				if button == "RightButton" then W.ResetSetting(nil, function() return toggleValue(self) end, self.psSet) else self.psSet(not toggleValue(self)) end
@@ -1767,7 +1776,7 @@ do
 			else
 				ns.Set(self.psPath, not ns.Get(self.psPath))
 			end
-		end)
+		end))
 		switchEvents(row, rowEnter, hideTip)
 		row.Refresh = toggleRefresh
 		return W.Bind(row, path, depends)
@@ -1782,10 +1791,10 @@ do
 		switchParts(b)
 		b.Track:SetPoint("CENTER", b, "CENTER", 0, 0)
 		b.psGet, b.psTip = get, tip
-		b:SetScript("OnClick", function(self)
+		b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 			set(not toggleValue(self))
 			self:Refresh()
-		end)
+		end))
 		switchEvents(b, simpleTip, hideTip)
 		b.Refresh = toggleRefresh
 		return W.Painter(b, toggleRefresh)
@@ -2138,10 +2147,10 @@ function W.Slider(parent, label, path, lo, hi, stepSize, fmt, desc, depends, opt
 	hit.psTip = L["Click to type a value"]
 	hit:SetScript("OnEnter", simpleTip)
 	hit:SetScript("OnLeave", hideTip)
-	hit:SetScript("OnClick", function() W.EditSliderValue(row) end)
+	hit:SetScript("OnClick", ns.Hook("click Widgets hit", function() W.EditSliderValue(row) end))
 	-- Right-click puts the setting back to its default.
 	row:RegisterForClicks("RightButtonUp")
-	row:SetScript("OnClick", function(self, button)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", function(self, button)
 		if button == "RightButton" and W.Enabled(self) then
 			if self.psSet then
 				W.ResetSetting(nil, function() return sliderValue(self) end, function(v) sliderWrite(self, v) end)
@@ -2149,7 +2158,7 @@ function W.Slider(parent, label, path, lo, hi, stepSize, fmt, desc, depends, opt
 				W.ResetSetting(self.psPath)
 			end
 		end
-	end)
+	end))
 	row:SetScript("OnEnter", rowEnter)
 	row:SetScript("OnLeave", hideTip)
 	row.Refresh = sliderRefresh
@@ -2192,20 +2201,45 @@ local function paintMenuRow(row, lit)
 	if not item then return end
 	local off = item.disabled and 0.45 or 1
 	local on = (lit and not item.disabled) or item.checked
-	-- A disabled row's text is textMuted at full strength, not faded: a fade
-	-- left it near-invisible on the menu ground (the skin audit's contrast).
-	local ink = item.disabled and not item.color and "textMuted" or item.color or (on and "text" or "textDim")
+	local kit = Theme.Kit and Theme.Kit()
+	local whiteMenu = kit and kit.menuWhiteText
+	-- Pick the label colour token in priority order: disabled rows without an
+	-- explicit colour take textMuted (at full alpha, since textMuted is already
+	-- dimmed); explicit item colours (e.g. danger) win next; kits with
+	-- menuWhiteText (Forever) draw headings in gold ("title") and resting rows
+	-- in crisp white ("text") instead of dimmed textDim.
+	local ink
+	if item.disabled and not item.color then
+		ink = "textMuted"
+	elseif item.color then
+		ink = item.color
+	elseif item.heading and whiteMenu then
+		ink = "title"
+	elseif on or whiteMenu then
+		ink = "text"
+	else
+		ink = "textDim"
+	end
+	-- Avoid double-dimming when ink already switched to textMuted.
 	local textOff = (item.disabled and not item.color) and 1 or off
 	W.Color(row.Text, ink, textOff)
 	local face = rawget(row, "Face")
 	if face then W.Color(face, ink, textOff) end
-	if item.icon then W.Color(row.Icon, item.color or (on and "text" or "textDim"), off) end
+	-- Under menuWhiteText (Forever), icons take the gold icon/iconHover tokens
+	-- so they match vanilla menu glyphs rather than blending into white labels.
+	if item.icon then
+		local iconInk = item.color or (whiteMenu and (on and "iconHover" or "icon") or (on and "text" or "textDim"))
+		W.Color(row.Icon, iconInk, off)
+	end
 	if W.MenuRows then W.MenuRows.paint(row, item, lit) end
 end
 W.PaintMenuRow = paintMenuRow
 
+local layoutMenu -- (): the open list's rows laid out anew (below)
+
 -- Items with confirm = true need a second click: the first relabels the row
--- and keeps the menu open.
+-- and keeps the menu open. keepOpen = true: the click runs and the menu
+-- stays, laid out again (the item may change its own text, tip or check).
 local function menuRowClick(self)
 	local item = self.psItem
 	if not item or item.disabled or item.heading then return end
@@ -2213,6 +2247,15 @@ local function menuRowClick(self)
 		self.psArmed = true
 		self.Text:SetText(L["Click again to confirm"])
 		W.Color(self.Text, "danger")
+		return
+	end
+	if item.keepOpen then
+		if item.onClick then item.onClick(item) end
+		if not menu:IsShown() then return end
+		layoutMenu()
+		-- Still under the pointer: lit, its tooltip the new one.
+		paintMenuRow(self, true)
+		if item.tip then W.Tooltip(self, "ANCHOR_RIGHT", item.text, { item.tip }) end
 		return
 	end
 	W.HideMenu()
@@ -2265,7 +2308,7 @@ local function buildMenu()
 	catcher:SetFrameStrata("FULLSCREEN_DIALOG")
 	catcher:SetFrameLevel(1)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() W.HideMenu() end)
+	catcher:SetScript("OnClick", ns.Hook("click Widgets catcher", function() W.HideMenu() end))
 	catcher:Hide()
 
 	menu = CreateFrame("Frame", "PolestarMenu", UIParent)
@@ -2316,7 +2359,14 @@ local function menuRow(i)
 	if row then return row end
 	row = CreateFrame("Button", nil, menu)
 	row:SetHeight(MENU_ROW)
-	hoverTexture(row)
+	row.Hover = hoverTexture(row)
+	-- When a game kit provides its own menu hover art (e.g. Forever's golden
+	-- glow), silence the default flat hover wash so the two do not stack.
+	W.Painter(row, function(r)
+		if Theme.KitMenuRow and Theme.KitMenuRow(r) then
+			r.Hover:SetVertexColor(1, 1, 1, 0)
+		end
+	end)
 	row.Icon = row:CreateTexture(nil, "ARTWORK")
 	row.Icon:SetSize(14, 14)
 	row.Icon:SetPoint("LEFT", row, "LEFT", 10, 0)
@@ -2326,7 +2376,7 @@ local function menuRow(i)
 	row.Check:SetTexture(Theme.Media("check"))
 	row.Check:SetSize(12, 12)
 	row.Check:SetPoint("RIGHT", row, "RIGHT", -10, 0)
-	row:SetScript("OnClick", menuRowClick)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", menuRowClick))
 	row:SetScript("OnEnter", menuRowEnter)
 	row:SetScript("OnLeave", menuRowLeave)
 	menu.rows[i] = row
@@ -2339,7 +2389,6 @@ end
 -- opened a menu on the run typed "wwww" into it): Enter picks the first one
 -- left, Escape empties the box, then closes the list.
 local MENU_MAX, MENU_FILTER = 12, 26
-local layoutMenu -- (): the open list's rows laid out anew (below)
 
 -- { bar = { entry, ... }, caption = text, captionColor = token }: a row of
 -- icon toggles across the menu, its caption under it (no caption, no row: a
@@ -2429,8 +2478,18 @@ function Bar.fill(bar, item)
 		b.psEntry = e
 		W.SetIcon(b, e.icon or "menu")
 		W.SetIconState(b, e.checked, not e.disabled)
-		W.Color(b.Lit, "accent", 0.16)
-		b.Lit:SetShown(e.checked and true or false)
+		-- Checked bar toggle: let a kit draw its own glow (uncoloured so W.Color
+		-- does not tint the atlas), or restore the flat accent fill when switching back.
+		if Theme.KitMenuToggle and Theme.KitMenuToggle(b.Lit, e.checked and true or false) then
+			W.Uncolor(b.Lit)
+		else
+			b.Lit:SetTexture(WHITE)
+			b.Lit:SetTexCoord(0, 1, 0, 1)
+			b.Lit:SetBlendMode("BLEND")
+			b.Lit:SetAlpha(1)
+			W.Color(b.Lit, "accent", 0.16)
+			b.Lit:SetShown(e.checked and true or false)
+		end
 		b:Show()
 		-- Room for the widest caption it can show.
 		bar.Caption:SetText(e.text or "")
@@ -2551,6 +2610,11 @@ function layoutMenu()
 					sep = menu:CreateTexture(nil, "BORDER")
 					sep:SetTexture(WHITE)
 					W.Painter(sep, function(tex)
+						-- Use the kit's fading divider when present; otherwise reset
+						-- back to a solid white hairline so atlas coords do not linger.
+						if Theme.KitDivider and Theme.KitDivider(tex) then return end
+						tex:SetTexture(WHITE)
+						tex:SetTexCoord(0, 1, 0, 1)
 						local r, g, b, a = Theme.Wash("divider")
 						if (a or 0) < 0.05 then r, g, b = Theme.Color("textMuted"); a = 0.22 end
 						tex:SetVertexColor(r, g, b, a)
@@ -2601,8 +2665,21 @@ function layoutMenu()
 			local textX, extra = anyIcon and 32 or 12, 0
 			if W.MenuRows then textX, extra = W.MenuRows.place(row, item, textX) end
 			paintMenuRow(row, false)
-			row.Check:SetShown(item.checked and true or false)
-			W.Color(row.Check, "accent")
+			-- Checked mark: use the kit's atlas untinted when provided, or
+			-- restore Polestar's accent-tinted check glyph on other skins.
+			if item.checked then
+				if Theme.KitMenuCheck and Theme.KitMenuCheck(row.Check) then
+					W.Uncolor(row.Check)
+				else
+					row.Check:SetTexture(Theme.Media("check"))
+					row.Check:SetTexCoord(0, 1, 0, 1)
+					row.Check:SetSize(12, 12)
+					W.Color(row.Check, "accent")
+					row.Check:Show()
+				end
+			else
+				row.Check:Hide()
+			end
 			-- A choice to hear first: its speaker at the right, the check left of it.
 			local speaker = rawget(row, "Speaker")
 			if item.preview then
@@ -2663,7 +2740,7 @@ function layoutMenu()
 end
 end -- the block with Bar
 
--- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview }, { separator = true },
+-- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview, keepOpen }, { separator = true },
 -- { bar = { { icon, text, checked, disabled, onClick }, ... }, caption, captionColor } (the toggle bar, above), ... }
 -- (W.MenuRows, when an addon sets it, places and paints rows of its own kinds:
 -- { place = fn(row, item, textX) -> textX, extra width; paint = fn(row, item, lit) })
@@ -2861,13 +2938,13 @@ function W.Dropdown(parent, label, path, choices, desc, depends, opts)
 	W.Color(b.Arrow, "textDim")
 	Theme.Skin(b, "dropdown")
 	b.psRow = row
-	b:SetScript("OnClick", openChoices)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", openChoices))
 	row.Button = b
 	fitLabel(row, b, dropdownSpan)
 	-- Right-click on the row puts the setting back to its default (state
 	-- that is no setting: its set(nil), with opts.reset).
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	row:SetScript("OnClick", function(_, button)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", function(_, button)
 		if button == "RightButton" then
 			if not W.Enabled(row) then return end
 			W.HideMenu()
@@ -2882,7 +2959,7 @@ function W.Dropdown(parent, label, path, choices, desc, depends, opts)
 			return
 		end
 		openChoices(b)
-	end)
+	end))
 	row:SetScript("OnEnter", rowEnter)
 	row:SetScript("OnLeave", hideTip)
 	row.Refresh = dropdownRefresh
@@ -3294,7 +3371,7 @@ function W.SearchBox(parent, placeholder, onChange)
 	e.Placeholder = W.Text(deco, "label", "textMuted")
 	e.Placeholder:SetPoint("LEFT", e, "LEFT", PLACEHOLDER_X, 0)
 	W.SetSearchPlaceholder(e, placeholder)
-	e:HookScript("OnSizeChanged", fitPlaceholder)
+	e:HookScript("OnSizeChanged", ns.Hook("size W.SearchBox", fitPlaceholder))
 	W.Painter(e.Placeholder, function() fitPlaceholder(e) end)
 	e.Clear = W.IconButton(e, "close", 20, nil, function()
 		e:SetText("")
@@ -3492,7 +3569,7 @@ function W.Scroll(parent)
 		self:SetVerticalScroll(self:GetVerticalScroll() - delta * WHEEL_STEP)
 		scrollUpdate(self)
 	end)
-	sf:SetScript("OnSizeChanged", scrollUpdate)
+	sf:SetScript("OnSizeChanged", ns.Hook("size W.Scroll", scrollUpdate))
 	local bar = CreateFrame("Button", nil, sf)
 	bar:SetWidth(6)
 	bar:SetPoint("TOPRIGHT", sf, "TOPRIGHT", -BAR_IN, 0)
@@ -3661,7 +3738,7 @@ function W.Rim(frame, opts)
 	rim.Throw:SetTexture(Theme.Media("glow"))
 	rim.Throw:SetTexCoord(0, 1, 0.5, 1)
 	frame.psRim = rim
-	frame:HookScript("OnSizeChanged", function() layoutRim(rim) end)
+	frame:HookScript("OnSizeChanged", ns.Hook("size W.Rim", function() layoutRim(rim) end))
 	W.Painter(rim, paintRim)
 	return rim
 end
@@ -3798,7 +3875,7 @@ local function buildModal()
 	-- changes), never SetAlpha: in the client a texture's alpha is its vertex
 	-- colour's, so the repaint on a theme change made a SetAlpha'd scrim solid.
 	s.Scrim = W.Color(W.Fill(s, "scrim", "BACKGROUND"), "scrim", MODAL_SCRIM)
-	s:SetScript("OnClick", function() closeModal(false) end)
+	s:SetScript("OnClick", ns.Hook("click Widgets s", function() closeModal(false) end))
 	local box = CreateFrame("Frame", nil, s)
 	box:SetWidth(MODAL_W)
 	box:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
@@ -4119,7 +4196,7 @@ local function navButton(f, i)
 	b.Label:SetWordWrap(true)
 	b.Label:SetMaxLines(2)
 	b.Label:SetPoint("LEFT", b.Icon, "RIGHT", 12, 0)
-	b:SetScript("OnClick", function(self) if f.psOnNav and not self.psHeading then f.psOnNav(self.psKey) end end)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self) if f.psOnNav and not self.psHeading then f.psOnNav(self.psKey) end end))
 	-- A row with a mark (item.markTip) says what the mark means; the settings
 	-- window's rail and long names add to that (W.NavRowEnter). A one-line row
 	-- cut short (item.oneLine) reads whole in its tooltip.
@@ -4361,7 +4438,7 @@ local function shellTab(f, i)
 	t.Label = W.Text(t, "label", "textDim")
 	t.Label:SetPoint("CENTER", t, "CENTER", 0, 0)
 	Theme.Skin(t, "tab")
-	t:SetScript("OnClick", function(self) if f.psOnTab then f.psOnTab(self.psKey) end end)
+	t:SetScript("OnClick", ns.Hook("click Widgets t", function(self) if f.psOnTab then f.psOnTab(self.psKey) end end))
 	f.tabButtons[i] = t
 	return t
 end
@@ -4570,7 +4647,7 @@ function W.ShellFooter(f, left, right)
 	layoutBody(f)
 	if not rawget(f, "psFooterFits") then
 		f.psFooterFits = true
-		f.Footer:HookScript("OnSizeChanged", function() W.ShellFitFooter(f) end)
+		f.Footer:HookScript("OnSizeChanged", ns.Hook("size W.ShellFooter", function() W.ShellFitFooter(f) end))
 	end
 	for _, side in ipairs({ "left", "right" }) do
 		local specs
@@ -4600,7 +4677,7 @@ function W.ShellFooter(f, left, right)
 			if spec.opts and spec.opts.confirm then
 				W.Confirm(b, spec.label, spec.onClick)
 			else
-				b:SetScript("OnClick", spec.onClick)
+				b:SetScript("OnClick", ns.Hook("click Widgets b", spec.onClick))
 			end
 			W.RepaintButton(b)
 			b:ClearAllPoints()
@@ -4896,7 +4973,7 @@ function W.SizePopover(t, path, label, textPath, textLabel, textTip)
 	catcher:SetFrameStrata("DIALOG")
 	catcher:SetFrameLevel(29)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() pop:Hide() end)
+	catcher:SetScript("OnClick", ns.Hook("click Widgets catcher", function() pop:Hide() end))
 	catcher:Hide()
 	pop.Catcher = catcher
 	pop:SetScript("OnHide", function() catcher:Hide() end)
@@ -4918,7 +4995,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		local pop = rawget(t, "Sizes")
 		if pop then pop:Hide() end
 	end)
-	t:SetScript("OnClick", function(self, button)
+	t:SetScript("OnClick", ns.Hook("click Widgets t", function(self, button)
 		if button == "RightButton" then return ns.Set(path, nil) end
 		local pop = rawget(self, "Sizes")
 		if not pop then
@@ -4932,7 +5009,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		pop.Catcher:Show()
 		pop:Show()
 		pop:Raise()
-	end)
+	end))
 	t:EnableMouseWheel(true)
 	t:SetScript("OnMouseWheel", function(_, delta)
 		set(min(SCALE_HI, max(SCALE_LO, roundTo(W.ScaleSetting(path) + delta * SCALE_STEP, SCALE_STEP))))
@@ -5262,11 +5339,11 @@ function W.Shell(name, opts)
 			W.ShellLayout(f)
 			if R.onResized then R.onResized(f:GetWidth(), f:GetHeight()) end
 		end)
-		grip:SetScript("OnClick", function(_, button)
+		grip:SetScript("OnClick", ns.Hook("click Widgets grip", function(_, button)
 			if button == "RightButton" and R.onReset then R.onReset() end
-		end)
+		end))
 		-- Only the frame follows the drag; the page lays out when it ends.
-		f:HookScript("OnSizeChanged", function(self) if self.psSizing then W.ShellLayout(self) end end)
+		f:HookScript("OnSizeChanged", ns.Hook("size W.Shell", function(self) if self.psSizing then W.ShellLayout(self) end end))
 		f.Grip = grip
 	end
 
@@ -5360,9 +5437,9 @@ local function railButton(f, i)
 	b.Label:SetJustifyH("CENTER")
 	b.Label:SetWidth(f.psRail - 4)
 	b.Label:SetPoint("TOP", b.Icon, "BOTTOM", 0, -6)
-	b:SetScript("OnClick", function(self)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 		if self.psOnClick then self.psOnClick(self.psKey) end
-	end)
+	end))
 	b:SetScript("OnEnter", simpleTip)
 	b:SetScript("OnLeave", hideTip)
 	b.psTipAnchor = "ANCHOR_RIGHT"
@@ -5545,7 +5622,10 @@ end })
 -- binding: a key binding row (UI/GamepadGuide.lua): { kind = "binding", action = "POLESTAR_NEXT", label, help }.
 -- cards: picture cards, choices = { { value, label, draw = function(card, value) end } }.
 -- font: a font face list, each name drawn in its face (choices as a dropdown's, each with `font` = the file path).
-local CONTROL_KINDS = { toggle = true, slider = true, dropdown = true, color = true, button = true, binding = true, cards = true, font = true }
+-- text: a line the player types, on a whole row ({ kind = "text", key, label, help, tip = fn(text) -> lines? }:
+-- saved on Enter or when the box loses focus; tip adds lines under the help in the box's tooltip, read again as
+-- the player types, the group finder's messages' preview).
+local CONTROL_KINDS = { toggle = true, slider = true, dropdown = true, color = true, button = true, binding = true, cards = true, font = true, text = true }
 
 -- spec = { page, key, icon, order, tab, section, toggle, controls = { { kind, key, label, help, search, ... } } }
 -- page is the title as shown, key (optional) the page's stable key; a
@@ -5561,8 +5641,8 @@ local function checkControl(page, i, c, what)
 	if type(c) ~= "table" or not CONTROL_KINDS[c.kind] then
 		return ("RegisterOptions(%s): %s %d has unknown kind %s"):format(page, what, i, tostring(c and c.kind))
 	end
-	-- A toggle, slider, dropdown or cards may hold state that is no setting: get/set and no key.
-	local state = (c.kind == "toggle" or c.kind == "slider" or c.kind == "dropdown" or c.kind == "cards") and c.key == nil and type(c.get) == "function" and type(c.set) == "function"
+	-- A toggle, slider, dropdown, cards or text may hold state that is no setting: get/set and no key.
+	local state = (c.kind == "toggle" or c.kind == "slider" or c.kind == "dropdown" or c.kind == "cards" or c.kind == "text") and c.key == nil and type(c.get) == "function" and type(c.set) == "function"
 	if c.kind ~= "button" and c.kind ~= "binding" and not state and type(c.key) ~= "string" then
 		return ("RegisterOptions(%s): %s %d needs a settings key"):format(page, what, i)
 	end

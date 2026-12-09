@@ -1521,15 +1521,18 @@ fn a_skin_answers_which_parts_the_guide_window_shows_against_the_default_and_the
 			stub.advance(0.5)
 			return shown
 		end
+		-- Under a low cap: whether the goals area scrolls (the house's), else the goals show whole and the whole body
+		-- scrolls inside the cap (#3007); the window never passes it.
 		local function tall()
-			Polestar.Set("ui.maxHeight", 0.1)
+			Polestar.Set("ui.maxHeight", 0.3)
 			GF.Render()
 			stub.advance(0.5)
-			local h = math.floor(F:GetHeight() + 0.5)
+			local r = { goals = P.goals.psOver or false, body = GF.parts.view.psOver or false,
+				within = F:GetHeight() <= GF.CapHeight() - Polestar.UI.ClassToast.Reserved() + 0.5 }
 			Polestar.Set("ui.maxHeight", 0.5)
 			GF.Render()
 			stub.advance(0.5)
-			return h
+			return r
 		end
 		local house = snap()
 		house.tipCompact, house.tip, house.capped = tipIn(true), tipIn(false), tall()
@@ -1574,7 +1577,9 @@ fn a_skin_answers_which_parts_the_guide_window_shows_against_the_default_and_the
 	assert_eq!((f["doneLine"].clone(), f["doneRows"].clone()), (json!(false), json!(1)), "done goals kept in place as rows, no line: {out}");
 	assert_eq!(f["head"], false, "Up next without its heading: {out}");
 	assert!(f["upRows"].as_u64().unwrap_or(0) > 0, "its rows shown though Up next is folded: {out}");
-	assert!(n(&f["capped"]) > n(&h["capped"]), "the goals area kept whole past the cap, the window taller: {out}");
+	assert_eq!(h["capped"], json!({ "goals": true, "body": false, "within": true }), "the house: the goals area scrolls under the cap: {out}");
+	assert_eq!(f["capped"]["goals"], false, "the goals area kept whole: {out}");
+	assert_eq!(f["capped"]["within"], true, "the window still within the cap, its body scrolling: {out}");
 	assert_eq!(out["back"], out["house"], "without the skin, as it was: {out}");
 }
 
@@ -1667,10 +1672,10 @@ fn a_game_look_s_card_keeps_its_ground_and_gold_edge_under_the_window_s_art() {
 		end
 		emit(out)"##,
 	);
-	for id in ["polestar", "halo", "hearth"] {
-		assert_eq!(out[id], json!([false, false, false]), "{id}: no game frame to hint at");
+	for id in ["polestar", "halo", "hearth", "forever"] {
+		assert_eq!(out[id], json!([false, false, false]), "{id}: no outer game frame to hint at");
 	}
-	for (id, ground) in [("forever", "000000"), ("blizzard", "000000"), ("classic", "171730")] {
+	for (id, ground) in [("blizzard", "000000"), ("classic", "171730")] {
 		assert_eq!(out[id], json!([true, ground, "9a7a34"]), "{id}: its panel's ground under a gold edge");
 	}
 }

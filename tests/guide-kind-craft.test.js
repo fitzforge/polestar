@@ -1226,7 +1226,8 @@ GF.Layout(); stub.advance(1); GF.Layout()
 local head = GF.TitleRow()
 local window = Polestar.Theme.GuideParts().window
 local node = false
-for _, child in ipairs({ window:GetChildren() }) do
+-- The rail lives in the window's body (its scroll child, #3007).
+for _, child in ipairs({ (Polestar.Theme.GuideParts().body or window):GetChildren() }) do
 	for _, t in ipairs({ child:GetRegions() }) do
 		local _, rel = t:GetPoint(1)
 		if head and rel == head.Text and t:IsShown() then node = true end
@@ -1253,7 +1254,7 @@ at(3); GF.Layout(); stub.advance(1); GF.Layout()
 local row, head = GF.rows[1], GF.TitleRow()
 local window = Polestar.Theme.GuideParts().window
 local node = false
-for _, child in ipairs({ window:GetChildren() }) do
+for _, child in ipairs({ (Polestar.Theme.GuideParts().body or window):GetChildren() }) do
 	for _, t in ipairs({ child:GetRegions() }) do
 		local _, rel = t:GetPoint(1)
 		if rel == row.Text and t:IsShown() then node = true end

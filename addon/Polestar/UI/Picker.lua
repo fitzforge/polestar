@@ -780,6 +780,9 @@ local function guideFacts(g)
 	return f
 end
 
+-- The guide window's end page counts the next guide's quests the same way.
+UI.GuideFacts = guideFacts
+
 -- What a guide's turn-ins are worth to this character (Levels.ForGuide),
 -- kept while their level and XP stay the same: a turn-in moves the XP.
 local xpCache = {}
@@ -942,7 +945,8 @@ local function suggestions(byId, tabs, openIndex)
 		-- A follow-up shows from one level below its minimum.
 		if after and (openIndex[id] or (level and level + 1 < (G.Levels(byId[id], faction) or 1))) then return end
 		seen[id] = true
-		if guideState(id) == "done" then return end
+		local st = guideState(id)
+		if st == "done" or st == "passed" then return end
 		local g = byId[id]
 		out[#out + 1] = g
 		if after then
@@ -983,12 +987,12 @@ end
 -- -> { guide, why } for the suggestion on show, or nil
 function P.PlayNext() return playNext end
 
--- Start: the guide loads when no tab is open, else it opens in a new tab.
+-- Start: the guide loads as Load guide does (in the active tab, or a new
+-- one while the menu was opened for one); the card's Open in new tab beside it.
 local function playNextStart()
 	local pn = playNext
 	if not pn then return end
-	local tabs = tabsInfo()
-	load(pn.guide.id, newTabMode or (tabs ~= nil and #tabs > 0))
+	load(pn.guide.id, newTabMode)
 end
 
 ---------------------------------------------------------------------------
@@ -1069,7 +1073,7 @@ local function folderRow(i)
 	f.Rule = W.Divider(f, false, 0.7)
 	f.Rule:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", TEXT_X, 0)
 	f.Rule:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -TEXT_X, 0)
-	f:SetScript("OnClick", folderClick)
+	f:SetScript("OnClick", ns.Hook("click Picker f", folderClick))
 	f:SetScript("OnEnter", folderEnter)
 	f:SetScript("OnLeave", folderLeave)
 	folderPool[i] = f
@@ -1209,7 +1213,7 @@ local function guideRow(i)
 	r.Forever.Mark:SetPoint("CENTER", r.Forever, "CENTER", 0, 0)
 	r.Forever:SetScript("OnEnter", foreverEnter)
 	r.Forever:SetScript("OnLeave", foreverLeave)
-	r.Forever:SetScript("OnClick", foreverClick)
+	r.Forever:SetScript("OnClick", ns.Hook("click Picker r.Forever", foreverClick))
 	r.Forever:SetScript("OnDoubleClick", foreverDoubleClick)
 	r.Forever:Hide()
 	-- A guide with group content (compiled `group`): "Group" after the range
@@ -1235,7 +1239,7 @@ local function guideRow(i)
 	r.Mini:SetPoint("RIGHT", r.Pct, "LEFT", -8, 0)
 	r.Mini:Hide()
 	r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	r:SetScript("OnClick", rowClick)
+	r:SetScript("OnClick", ns.Hook("click Picker r", rowClick))
 	r:SetScript("OnDoubleClick", rowDoubleClick)
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
@@ -1297,8 +1301,13 @@ local function paintRow(r, g, note, width, title, home, suggested)
 	local sel = P.Selected() == g.id
 	r.Selected:SetShown(sel)
 	r.Bar:SetShown(sel or suggested == true)
-	local done = guideState(g.id) == "done"
+	-- A finished guide's check; a guide passed whole by the catch-up with quests of it not done (#5389), muted,
+	-- "Passed" at the note's head and the count in the tooltip.
+	local state, _, _, short = guideState(g.id)
+	local done = state == "done" or state == "passed"
 	r.Check:SetShown(done)
+	W.Color(r.Check, state == "passed" and "textMuted" or "success")
+	if state == "passed" then note = note and (L["Passed"] .. DOT .. note) or L["Passed"] end
 	-- A Class guide this character cannot start yet recedes and says when.
 	local E = ns.Engine
 	local gate = not done and E and E.StartGate and E.StartGate(g.id)
@@ -1367,6 +1376,10 @@ local function paintRow(r, g, note, width, title, home, suggested)
 		r.psTipLines = { loadHint() }
 	else
 		r.psTip, r.psTipLines = loadHint(), nil
+	end
+	if state == "passed" then
+		r.psTipLines = r.psTipLines or {}
+		table.insert(r.psTipLines, 1, { short == 1 and L["Passed: 1 of its quests not done"] or string.format(L["Passed: %d of its quests not done"], short), Theme.Color("textDim") })
 	end
 	-- An open tab's row has the tab's menu on a right-click (cardMenu).
 	if r.psIndex then
@@ -1462,7 +1475,7 @@ local function heroCard()
 	c.Meta = W.Text(c.Front, "small", "textMuted")
 	c.Meta:SetPoint("LEFT", c, "BOTTOMLEFT", HERO_PAD, 14 + 12)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", heroClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", heroClick))
 	c:SetScript("OnDoubleClick", heroDoubleClick)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1570,45 +1583,27 @@ local function layoutStart(g, why, y)
 end
 
 -- The Play next card (Home under the active tab's card, Browse above the
--- list): the zone's art at its left, "Play next", the guide and its levels,
--- why it is suggested, and Start. One focus stop for the pad (Start is the X
--- action there).
-local PLAY_H, PLAY_ART = 108, 72
-
+-- list): the next-zone card (UI/NextCard.lua), one step quieter than the
+-- active tab's card: its zone's painting, "Play next", the guide and its
+-- levels, "Fits level 29 · +1.6 levels · 24 quests" (why it is suggested,
+-- what it is worth: Levels.ForGuide, its quests), "Then: Thousand Needles &
+-- Desolace (30–34)" (where it leads), Start (as Load guide) and Open in new
+-- tab. A click selects it; one focus stop for the pad (Start is the X action
+-- there).
 local playCard
 local playDrawn -- the card was drawn by this render
 
 local function playNextCard()
 	local c = playCard
 	if c then return c end
-	c = CreateFrame("Button", nil, win.Body)
-	c:SetHeight(PLAY_H)
-	Theme.Skin(c, "button")
-	c.Sel = c:CreateTexture(nil, "BACKGROUND")
+	c = UI.NextCard.Create(win.Body, { quiet = true, button = true })
+	W.Hover(c)
+	c.Sel = c:CreateTexture(nil, "BACKGROUND", nil, 1)
 	c.Sel:SetTexture(Theme.Media("white"))
 	c.Sel:SetAllPoints(c)
 	W.Painter(c.Sel, function(t) t:SetVertexColor(Theme.Wash("selected")) end)
-	c.Art = ZoneArt.Create(c, PLAY_ART, PLAY_H, "panel", 0.1)
-	c.Art:SetPoint("TOPLEFT", c, "TOPLEFT", 0, 0)
-	c.Ring = W.Tex(c, "OVERLAY", "white", "accent")
-	c.Ring:SetHeight(1)
-	c.Ring:SetPoint("TOPLEFT", c, "TOPLEFT", 0, 0)
-	c.Ring:SetPoint("TOPRIGHT", c, "TOPRIGHT", 0, 0)
-	c.Eyebrow = W.Text(c, "label", "accent")
-	c.Eyebrow:SetPoint("TOPLEFT", c, "TOPLEFT", PLAY_ART + 14, -10)
-	c.Eyebrow:SetText(L["Play next"])
-	c.Title = W.Text(c, "body", "text")
-	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", PLAY_ART + 14, -28)
-	c.Range = W.Text(c, "body", "textMuted")
-	c.Range:SetPoint("LEFT", c.Title, "RIGHT", 5, 0)
-	c.Why = W.Text(c, "note", "textDim")
-	c.Why:SetWordWrap(true)
-	c.Why:SetJustifyV("TOP")
-	c.Why:SetPoint("TOPLEFT", c, "TOPLEFT", PLAY_ART + 14, -48)
-	c.Start = W.Button(c, L["Start"], playNextStart, { primary = true, height = 22 })
-	c.Start:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -12, 10)
 	c.psPlayNext = true
-	c:SetScript("OnClick", rowClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", rowClick))
 	c:SetScript("OnDoubleClick", playNextStart)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1628,21 +1623,25 @@ local function layoutPlayNext(x, y, width)
 	local E = ns.Engine
 	local fx, fy
 	if E and E.GuideFocus then fx, fy = E.GuideFocus(g.id) end
-	ZoneArt.Paint(c.Art, g.zone, fx, fy, skyIndex(g.id))
-	local textW = width - PLAY_ART - 14 - 12
-	c.Range:SetText("")
-	c.Title:SetWidth(0)
-	c.Title:SetText(baseTitle(g))
-	local lv = UI.GuideRange(g)
-	c.Range:SetText(lv and ("(" .. lv .. ")") or "")
-	c.Title:SetWidth(max(40, min(textW - (lv and (c.Range:GetStringWidth() + 5) or 0), floor(c.Title:GetStringWidth() + 1))))
-	c.Why:SetWidth(textW)
-	c.Why:SetText(pn.why or "")
-	c:SetWidth(width)
+	local parts = { pn.why }
+	local xp = g.category == "Leveling" and guideXP(g.id)
+	if xp and xp.levels and xp.levels > 0 then parts[#parts + 1] = UI.LevelTip.Text(xp.levels) end
+	local q = guideFacts(g).quests
+	if q > 0 then parts[#parts + 1] = q == 1 and L["1 quest"] or string.format(L["%d quests"], q) end
+	local after = nextFact(g, headersById())
+	UI.NextCard.Set(c, {
+		zone = g.zone, fx = fx, fy = fy, index = skyIndex(g.id),
+		eyebrow = L["Play next"],
+		title = baseTitle(g), range = UI.GuideRange(g),
+		why = table.concat(parts, DOT),
+		after = after and string.format(L["Then: %s"], after) or nil,
+		primary = { label = L["Start"], action = playNextStart },
+		secondary = { label = L["Open in new tab"], action = function() load(g.id, true) end },
+	})
+	local h = UI.NextCard.Layout(c, width)
 	c:ClearAllPoints()
 	c:SetPoint("TOPLEFT", win.Body, "TOPLEFT", x, -y)
-	c:Show()
-	return y + PLAY_H
+	return y + h
 end
 
 -- Home's way into the rest: Leveling, Class and Professions with their
@@ -1812,7 +1811,7 @@ local function rewardTile(i)
 	t.Name:SetWidth(DETAIL_W - DPAD * 2 - FACT_W - REWARD_H - 8)
 	t:SetScript("OnEnter", rewardEnter)
 	t:SetScript("OnLeave", W.HideTip)
-	t:SetScript("OnClick", rewardClick)
+	t:SetScript("OnClick", ns.Hook("click Picker t", rewardClick))
 	details.Rewards[i] = t
 	return t
 end
@@ -2193,6 +2192,8 @@ local function renderDetails(byId, tabs, active)
 	local label
 	if state == "done" then
 		label = tally and tally.marked and L["Marked as finished"] or L["Finished"]
+	elseif state == "passed" then
+		label = L["Passed"]
 	elseif tab then
 		label = tab.stepIndex and string.format(L["Open in tab %d  \194\183  step %d of %d"], tabIndex, tab.stepNumber or tab.stepIndex, tab.stepTotal or tab.stepCount or 0)
 			or string.format(L["Open in tab %d"], tabIndex)
@@ -2202,7 +2203,7 @@ local function renderDetails(byId, tabs, active)
 		label = L["Not started"]
 	end
 	local frac
-	if total and total > 0 then frac = (done or 0) / total elseif state == "done" then frac = 1 end
+	if total and total > 0 then frac = (done or 0) / total elseif state == "done" or state == "passed" then frac = 1 end
 	d.ProgLabel:SetText(label)
 	d.ProgLabel:ClearAllPoints()
 	d.ProgLabel:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -y)

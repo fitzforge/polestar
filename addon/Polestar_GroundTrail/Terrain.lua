@@ -252,7 +252,12 @@ local RUN = 2               -- blocked cells in a row that block a ray (a lone t
 -- a cell on the way is unknown. eyeIndoor: whether the eye stands on an
 -- indoor or indoor-city surface (a ray over a surface of the other kind at its
 -- height goes through a wall the maps don't draw: a building's walls are
--- thinner than a cell). groundZ: the ground under the player. (bx, by): the
+-- thinner than a cell). It is the maps' mark of the player's surface nearest
+-- groundZ, in the same terms as every cell on the way; the argument (the
+-- client's IsIndoors) counts only where the maps have no surface under the
+-- player. The client's word is not the maps': a capital's streets are marked
+-- indoor city where the client says outdoors (Orgrimmar's), and taken from it
+-- every street ahead was a wall. groundZ: the ground under the player. (bx, by): the
 -- player, for a ray from the camera: samples on the camera's boom (within
 -- BOOM yards of the line from the camera to the player) are skipped, since
 -- the game keeps the boom clear; the rest of the ray, beside the player too,
@@ -267,6 +272,10 @@ local function isWall(solid, after, ground, lowest)
 	return lowest < ground + WALL
 end
 function Terrain.Sees(ex, ey, ez, tx, ty, tz, eyeIndoor, groundZ, bx, by)
+	if groundZ then
+		local _, marks = Terrain.Closest(Terrain.Cell(bx or ex, by or ey), groundZ)
+		if marks then eyeIndoor = indoor(marks) end
+	end
 	local dx, dy = tx - ex, ty - ey
 	local len = sqrt(dx * dx + dy * dy)
 	local t = STEP
