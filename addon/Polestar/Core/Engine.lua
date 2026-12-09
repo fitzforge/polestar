@@ -15944,7 +15944,7 @@ function Own.travelWay(s)
 			main = leg
 		else
 			after = leg
-			walk = 0
+			break
 		end
 	end
 	local rides = Own.rides()
@@ -15958,7 +15958,8 @@ function Own.travelWay(s)
 	if not first then return nil end
 	if after then
 		local more = Own.WAY_THEN[after.kind]
-		if more then return more:format(first, place) end
+		local landing = more and T and (after.kind == "fly" and T.TaxiName(after.to, true) or T.PlaceName(after.to))
+		if landing then return more:format(first, landing) end
 		return first
 	end
 	-- The walk on is said only for a flight step's landing in another place than the ride's end: a crossing is
