@@ -49,9 +49,10 @@ local START = 6 -- s after login before the first build (after Unlocks' at 4 s)
 -- Closing quest id -> { { goal, only, guide }, ... }: the guide accepts it
 -- closes, with the guide each comes from (its faction, race and class decide
 -- whether the character can ever take it) and its step's `only`. A guide
--- with deferred steps (a side shelf: Guides.Peek) is read in for the index
--- and given back: its entries keep copies of the goal fields read here, and
--- only a guide this character can take is read.
+-- with deferred steps (a side shelf) is read from its source for the index
+-- (Guides.ReadSteps: nothing prepared, nothing kept), and not at all when
+-- its source names no `closedBy`: its entries keep copies of the goal fields
+-- read here, and only a guide this character can take is read.
 local index
 local building -- coroutine while building
 local again = false -- guides changed during the build: build once more after it
@@ -60,15 +61,18 @@ local waiting = false -- a step came up in combat: go on when it ends
 local entriesOf = {}
 
 local KEPT = { "quest", "title", "only", "closedBy", "preTitles" }
-
-local function now() return debugprofilestop and debugprofilestop() or 0 end
+-- The goals the index wants, as the compiler writes them in a deferred source.
+local MARKS = { "closedBy" }
 
 -- A guide's accepts that another quest closes, as index entries.
-local function read(Guides, id, g, player)
+local function read(Guides, g, player, pace)
 	local out = {}
 	local deferred = Guides.StepsDeferred(g)
 	if deferred and not Guides.GuideMatches(g, player) then return out end
-	local steps, fresh = Guides.Peek(id)
+	local steps, fromSource = Guides.ReadSteps(g, MARKS, pace)
+	-- Steps just read from the source: what an entry keeps of them is escaped
+	-- as a guide's steps are when read in (a table they share, once).
+	local seen = fromSource and {}
 	for _, step in ipairs(steps or NONE) do
 		for _, goal in ipairs(step.goals) do
 			if goal.t == "accept" and type(goal.closedBy) == "table" then
@@ -77,11 +81,13 @@ local function read(Guides, id, g, player)
 					kept = {}
 					for _, k in ipairs(KEPT) do kept[k] = goal[k] end
 				end
-				out[#out + 1] = { goal = kept, only = step.only, guide = g }
+				local e = { goal = kept, only = step.only }
+				if seen then Guides.Escape(e, seen) end
+				e.guide = g
+				out[#out + 1] = e
 			end
 		end
 	end
-	Guides.Unpeek(id, fresh)
 	return out
 end
 
@@ -89,11 +95,11 @@ local function build()
 	local byQuest, kept = {}, {}
 	local Guides = ns.Guides
 	local player = ns.Compat.GetPlayerInfo()
-	local start = now()
+	local pace = Guides.Pace(BUDGET)
 	for _, h in ipairs(Guides.List()) do
 		local g = Guides.Get(h.id)
 		if g then
-			local list = entriesOf[g] or read(Guides, h.id, g, player)
+			local list = entriesOf[g] or read(Guides, g, player, pace)
 			kept[g] = list
 			for _, e in ipairs(list) do
 				for _, by in ipairs(e.goal.closedBy) do
@@ -105,10 +111,7 @@ local function build()
 					l[#l + 1] = e
 				end
 			end
-			if now() - start > BUDGET then
-				coroutine.yield()
-				start = now()
-			end
+			pace()
 		end
 	end
 	index, entriesOf = byQuest, kept
