@@ -83,6 +83,11 @@ function C.rewardAutoPick()
 	return { kind = "toggle", key = "qol.rewardAutoPick", label = L["Take the best reward"],
 		help = L["Chooses that reward for you when you complete the quest. Hold Shift to choose yourself."], search = "auto pick reward, choose reward, quest reward, best item" }
 end
+function C.rewardPreselect()
+	return { kind = "toggle", key = "qol.rewardPreselect", label = L["Choose rewards in the guide"],
+		help = L["Under a turn-in with several rewards, the guide window shows each one: click one to choose it ahead of time. When Polestar hands the quest in, it takes that reward; otherwise it is selected for you on the reward panel."],
+		search = "preselect reward, choose reward early, pick reward, quest reward, turn in" }
+end
 function C.rewardEquip()
 	return { kind = "toggle", key = "qol.rewardEquip", label = L["Wear reward upgrades"],
 		help = L["Puts on what a turn-in gives when it is an upgrade for your spec (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."],
@@ -230,6 +235,7 @@ register(QUESTING, L["Rewards & gear"], L["Quest rewards"], {
 		help = L["On the reward choices, a green arrow marks each upgrade for your spec (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."],
 		search = "highlight reward, best reward, vendor price, upgrade" },
 	C.rewardAutoPick(),
+	C.rewardPreselect(),
 	C.rewardEquip(),
 	{ kind = "toggle", key = "qol.wearOffer", label = L["Offer gear upgrades"],
 		help = L["When gear from a kill, a chest or a merchant is an upgrade for your spec (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."],

@@ -75,6 +75,7 @@ local defaults = {
 	spareBag = false,        -- ... offer to put a bag from the bags in an empty bag slot first, on a press (QoL/Space.lua, #2369)
 	rewardHighlight = true,
 	rewardAutoPick = false,
+	rewardPreselect = true,  -- the reward choices under a turn-in goal in the guide window (QoL/RewardPicks.lua)
 	rewardEquip = false,     -- wear what a turn-in gives when it is an upgrade
 	wearOffer = true,        -- offer gear from loot or a merchant that is an upgrade
 	flightAutoOpen = true,
