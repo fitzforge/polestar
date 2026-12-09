@@ -232,6 +232,7 @@ local function row(i)
 	W.Color(r.Bar, "accent")
 	r.Name = W.Text(r, "body", "text")
 	r.Name:SetPoint("TOPLEFT", r, "TOPLEFT", 14, -14)
+	r.Name:SetWordWrap(false)
 	-- The name row's chips a quarter smaller: Playing and Fully rested after a
 	-- long name stay clear of the XP bar at COL_X.
 	r.Chip = W.Chip(r, 0.75)
@@ -298,6 +299,7 @@ local function paint(r, e, now, width, current)
 	local on = selected == e.key
 	r.Selected:SetShown(on)
 	r.Bar:SetShown(on)
+	r.Name:SetWidth(0) -- measured whole: the last paint's cut would cap it
 	r.Name:SetText(e.name or "?")
 	if cr then
 		W.Uncolor(r.Name)
@@ -305,12 +307,18 @@ local function paint(r, e, now, width, current)
 	else
 		W.Color(r.Name, "text")
 	end
-	r.Name:SetWidth(min(220, floor(r.Name:GetStringWidth() + 2)))
-	if current then W.SetChip(r.Chip, L["Playing"]) else r.Chip:Hide() end
+	local chipsW = current and W.SetChip(r.Chip, L["Playing"]) + 6 or 0
+	if not current then r.Chip:Hide() end
 	local info = Alts.RestInfo(e, now, current)
 	r.FullChip:ClearAllPoints()
 	r.FullChip:SetPoint("LEFT", current and r.Chip or r.Name, "RIGHT", 6, 0)
-	if info and info.full then W.SetChip(r.FullChip, L["Fully rested"], "success") else r.FullChip:Hide() end
+	if info and info.full then
+		chipsW = chipsW + W.SetChip(r.FullChip, L["Fully rested"], "success") + 6
+	else
+		r.FullChip:Hide()
+	end
+	-- Cut with "…" to the room the chips leave before the bar, as List's names.
+	r.Name:SetWidth(max(1, min(220, floor(r.Name:GetStringWidth() + 2), COL_X - 14 - 12 - chipsW)))
 	local classText = UI.ClassName and UI.ClassName(e.class) or tostring(e.class or "")
 	local raceText = UI.RaceName and UI.RaceName(e.race) or tostring(e.race or "")
 	r.Class:SetText(format(L["Level %d %s %s"], e.level or 1, raceText, classText))

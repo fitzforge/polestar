@@ -81,8 +81,8 @@ emit({ view = s.view, by = by })`);
 	assert.equal(by.Away.hit, true);
 });
 
-test('Cards: Playing and Fully rested after a long name end left of the XP bar', () => {
-	// Longer than the in-game name that ran into the bar ("Morgan Stankley"); playing, at the cap.
+// The playing card of a character at the rested cap: both chips on its name row.
+function nameRow(name) {
 	const [out] = run(`
 Polestar.Fire("SHOW_ALTS")
 local s = Polestar.UI.AltsSection.Shown()
@@ -93,13 +93,28 @@ local function right(f)
 	return (p.rel == r and p.x or right(p.rel) + p.x) + f:GetWidth()
 end
 emit({ key = s.keys[1], playing = r.Chip:IsShown(), full = r.FullChip:IsShown(), chipH = r.FullChip:GetHeight(),
+	cut = r.Name:IsTruncated(), nameW = r.Name:GetWidth(), textW = r.Name:GetUnboundedStringWidth(),
 	ends = right(r.FullChip), bar = r.XP.points[1].x })`, `
-UnitName = function(unit) if unit == "player" then return "Bartholomewsmith" end end
+UnitName = function(unit) if unit == "player" then return ${JSON.stringify(name)} end end
 GetXPExhaustion = function() return 6000 end
 `);
-	assert.match(out.key, /^Bartholomewsmith-/);
+	assert.ok(out.key.startsWith(`${name}-`), out.key);
 	assert.deepEqual([out.playing, out.full], [true, true], 'both chips on the playing card');
 	assert.equal(out.chipH, 15, 'a quarter under the usual 20');
+	return out;
+}
+
+test('Cards: a long name is cut with "…" so Playing and Fully rested end left of the XP bar', () => {
+	// 30 letters, longer than the in-game name that ran into the bar ("Morgan Stankley").
+	const out = nameRow('Bartholomewsmithingtonshireson');
+	assert.equal(out.cut, true, `name ${out.textW} wide in ${out.nameW}`);
+	assert.ok(out.ends < out.bar, `Fully rested ends at ${out.ends}, the bar starts at ${out.bar}`);
+});
+
+test('Cards: a short name is not cut', () => {
+	const out = nameRow('Bartholomew');
+	assert.equal(out.cut, false);
+	assert.equal(out.nameW, Math.floor(out.textW + 2), 'its own width, as before');
 	assert.ok(out.ends < out.bar, `Fully rested ends at ${out.ends}, the bar starts at ${out.bar}`);
 });
 
