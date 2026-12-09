@@ -288,18 +288,24 @@ fn the_preview_paints_its_own_dials_with_the_arrows_code_never_the_live_arrow_an
 	assert_eq!(out["shownAgain"], json!([true, false, 0.9]));
 	assert_eq!(out["noPulse"], Value::Null, "nothing animates without the pulse");
 	assert_eq!(out["page"], json!({ "key": "arrow", "order": 22, "group": "look" }));
-	assert!(out["controls"].as_i64().unwrap() >= 33, "a full page: {}", out["controls"]);
+	assert!(out["controls"].as_i64().unwrap() >= 35, "a full page: {}", out["controls"]);
 	assert_eq!(out.get("missing"), None, "every control has search words and help (its tooltip)");
 	assert_eq!(out.get("unformatted"), None, "every slider says its value in its unit (percent, yards, px)");
 	assert_eq!(out.get("long"), None, "labels are 1-3 words");
 	assert!(out["infos"].as_i64().unwrap() <= 2, "at most two (i) marks");
 	assert_eq!(out.get("crowded"), None, "at most one switch and one swatch beside a control");
 	assert_eq!(out.get("thin"), None, "no one-row sections");
-	assert_eq!(out["sections"], json!(["Look/Arrow [nav.arrow]", "Look/Arrival", "Look/Visibility", "Text/Text"]), "the arrow, its arrival and when it shows, then its text in one card");
+	assert_eq!(
+		out["sections"],
+		json!(["Look/Arrow [nav.arrow]", "Look/Theme", "Look/Arrival", "Look/Visibility", "Text/Text"]),
+		"the arrow, its theme, its arrival and when it shows, then its text in one card"
+	);
 	let keys = out["keys"].as_str().unwrap();
 	for k in [
 		"nav.arrow",
 		"nav.arrowStyle",
+		"nav.arrowTheme",
+		"nav.arrowScheme",
 		"nav.arrowScale",
 		"nav.arrowAlpha",
 		"nav.arrowColor",
