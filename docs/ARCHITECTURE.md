@@ -7809,7 +7809,9 @@ Polestar.QuestDB.LogHandsOver(itemID) -> bool   -- a quest in the log hands the 
 `LogHandsOver` is the one rule the bag upgrade arrow, Gear's tooltip upgrade
 line and the offer to wear new gear (QoL/Wear) read to leave alone gear a
 quest in the log hands over (the Enchanted Moonstalker Cloak, A Lost Master,
-#5269); gear a quest only asks for (`Asks`) is not in it. It never loads the
+#5269); gear a quest only asks for (`Asks`) is not in it. `IsItemNeeded`
+(Quests/BagMarks.lua) reads it too, so such an item gets the bag quest mark and
+the sell and delete guards while the quest is in the log (#5557). It never loads the
 database. The log's quest ids and each item's answer are kept until
 `QUEST_LOG_UPDATE`, `QUEST_ACCEPTED`, `QUEST_REMOVED`, `QUEST_TURNED_IN`,
 `BAG_UPDATE_DELAYED` or `QUESTDB_LOADED`.
