@@ -75,10 +75,10 @@ local function build()
 	F.Go:SetTexture(Theme.Media("chevron-right"))
 	F.Go:SetSize(12, 12)
 	F.Go:SetPoint("RIGHT", F, "RIGHT", -10, 0)
-	F:SetScript("OnClick", function()
+	F:SetScript("OnClick", ns.Hook("click OtherTab F", function()
 		local E = ns.Engine
 		if near and E and E.SelectTab then E.SelectTab(near.e.index) end
-	end)
+	end))
 	-- Hover deepens the wash through its vertex colour, never SetAlpha: in
 	-- the client a texture's alpha IS its vertex colour's alpha, so
 	-- SetAlpha(1.6) drew it solid sky, and the stripe, icon and chevron, the

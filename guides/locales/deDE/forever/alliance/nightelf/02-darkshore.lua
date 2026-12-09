@@ -25,6 +25,8 @@ return {
 	["The boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street. {npc:3666} stands upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "Das Boot legt westlich des Dorfes an. Der Flugmeister steht auf dem Hügel südlich des Gasthauses; die Questgeber verteilen sich entlang der Hauptstraße. {npc:3666} steht oben im Gasthaus: Nimm drinnen die Treppe, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn"] = "{npc:3666}, oben im Gasthaus",
+	-- {npc:6737} Innkeeper Shaussiy
+	["{npc:6737}, in the same inn"] = "",
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "Die Skelettschildkröte",
@@ -51,7 +53,7 @@ return {
 	["Bears and the Blackwood camp"] = "Bären und das Lager der Schwarzfelle",
 	-- {area:442} Auberdine
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "",
+	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "Tollwütige Distelbären streifen durch die Hügel südlich von {area:442}. Am Furbolglager gibt es noch nichts zu töten.",
 	-- {npc:3701} Tharnariun Treetender
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
 	["the Rabid Thistle Bears nearest {npc:3701}"] = "die tollwütigen Distelbären in der Nähe von {npc:3701}",
@@ -69,12 +71,12 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "Der rote Kristall",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "Der {object:175524} liegt auf einem Felsvorsprung in den Bergen östlich von {area:447}.",
 
 	-- Step 12: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature
 	-- plural, as words: Wild Grells = {npc:2190} Wild Grell · Vile Sprites = {npc:2189} Vile Sprite · Deth'ryll Satyrs = {npc:2212} Deth'ryll Satyr
-	["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road north-north-west of {npc:3650}; a {quest:4723} lies on the shore on the way to him."] = "Nördlich an den Hügeln entlang. {npc:3650} wartet in den Ruinen von {quest:954}; Wilde Grells und Üble Grimmlinge bevölkern sie, Satyrn der Deth'ryll den Ostrand. {quest:1001} steht an der Straße nordnordwestlich von {npc:3650}; auf dem Weg zu ihm liegt ein {quest:4723} am Ufer.",
+	["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road north-north-west of {npc:3650}; a {quest:4723} lies on the shore on the way to him."] = "Nach Norden entlang der Hügel. {npc:3650} wartet in den Ruinen von {quest:954}; Wilde Grells und Üble Grimmlinge füllen sie, Deth'ryll-Satyrn den östlichen Rand. {quest:1001} steht an der Straße nordnordwestlich von {npc:3650}; ein {quest:4723} liegt am Ufer auf dem Weg zu ihm.",
 	-- plural, as words: Grell Earrings = {item:5336} Grell Earring
 	["Grell Earrings"] = "Grell-Ohrringe",
 	-- {item:5338} Ancient Moonstone Seal
@@ -136,7 +138,7 @@ return {
 
 	-- Step 22: Ameth'Aran
 	-- {area:447} Ameth'Aran
-	["The flame burns in the south of the {area:447} ruins, to the north."] = "",
+	["The flame burns in the south of the {area:447} ruins, to the north."] = "Die Flamme brennt im Süden der Ruinen von {area:447}, im Norden.",
 
 	-- Step 23: Anaya's Pendant
 	-- {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
@@ -180,7 +182,7 @@ return {
 	["{npc:3649}: for {npc:1646} in {zone:1453}, on the walk from the boat"] = "{npc:3649}: für {npc:1646} in {zone:1453}, auf dem Spaziergang vom Boot",
 
 	-- Step 31: Elisa Steelhand
-	["talk to the trainer"] = "sprich mit dem Lehrer",
+	["talk to the trainer"] = "Sprich mit dem Lehrer",
 
 	-- Step 32: Kurdram Stonehammer
 	-- {npc:6297} Kurdram Stonehammer · {npc:6300} Elisa Steelhand · {quest:97948} Camping 101: Mining

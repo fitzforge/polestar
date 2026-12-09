@@ -34,8 +34,7 @@ return {
 
 	-- Step 6: Blackfathom Deeps
 	-- {area:2797} Blackfathom Deeps · {object:177964} Fathom Stone · {item:16762} Fathom Core · {quest:6922} Baron Aquanis · {item:16782} Strange Water Globe · {item:16790} Damp Note · {npc:12736} Je'neu Sancrea · {npc:4787} Argent Guard Thaelrid · {npc:4832} Twilight Lord Kelris · {npc:9087} Bashana Runetotem · {zone:1456} Thunder Bluff · {area:1639} Elder Rise
-	-- was: ["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside: the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway (clear the crabs first): open it for the {item:16762}, and {quest:6922} comes; open the {item:16782} he drops for a quest for {npc:12736}. The Tide Priestesses sometimes drop a {item:16790}: open it for another quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "{area:2797}是适合22-30级左右五人小队的地下城，完整打一次约需一小时。传送门就在你所在的隧道再往前一点，经过蓝宝石之后。\n副本内：{object:177964}在月神圣地废墟水池的水下，走道下方（先清掉螃蟹）：打开它获得{item:16762}，{quest:6922}随即出现；打开他掉落的{item:16782}可获得一个交给{npc:12736}的任务。潮汐女祭司有时会掉落{item:16790}：打开它可获得另一个交给{npc:12736}的任务。{npc:4787}在加摩拉房间旁一个水下侧室的营火边，提供“黑暗深渊的恶行”（{npc:4832}的头颅，交给{zone:1456}{area:1639}的{npc:9087}）。"
-	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside, the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the {item:16762} brings {quest:6922}. His {item:16782} and the {item:16790} the Tide Priestesses sometimes drop each start a quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "",
+	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside, the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the {item:16762} brings {quest:6922}. His {item:16782} and the {item:16790} the Tide Priestesses sometimes drop each start a quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "{area:2797} 是适合约22至30级角色的五人地下城，打完整个副本约需一小时。沿当前隧道再往前走一小段，经过阿库麦尔蓝宝石后就是传送门。\n进入副本后，{object:177964} 在月光神殿废墟的池水里，位于走道下方，周围有螃蟹。打开它拿取 {item:16762} 时会引出 {quest:6922}。他掉落的 {item:16782} 和黑暗深渊海潮祭司偶尔掉落的 {item:16790} 各能开启一个交给 {npc:12736} 的任务。加摩拉房间旁有个水下侧室，{npc:4787} 就在里面的篝火旁，提供《黑暗深渊中的邪恶》。把 {npc:4832} 的头颅交给 {zone:1456} 的 {area:1639} 上的 {npc:9087}。",
 	-- {quest:6921} Amongst the Ruins · {item:16762} Fathom Core · {object:177964} Fathom Stone
 	["{quest:6921}: the {item:16762}, from the {object:177964}"] = "{quest:6921}：{item:16762}，来自{object:177964}",
 
@@ -69,7 +68,7 @@ return {
 	-- {area:418} Ruins of Stardust
 	["{area:418} fountain"] = "{area:418}的喷泉",
 	-- {npc:12678} Ursangous · {area:418} Ruins of Stardust
-	["{npc:12678} roams the {area:418}."] = "",
+	["{npc:12678} roams the {area:418}."] = "{npc:12678} 在 {area:418} 游荡。",
 
 	-- Step 15: Ursangous
 	-- {area:415} Astranaar · {npc:12678} Ursangous · {area:418} Ruins of Stardust · {area:421} Mystral Lake
@@ -176,7 +175,7 @@ return {
 	-- {area:17044} Gloomrise
 	["{area:17044}: kill these as you meet them"] = "{area:17044}：沿途遇到就击杀",
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise · {quest:96261} The Broodmother · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{npc:264082} (30, elite) at the north end of {area:17044} is for a group doing {quest:96261}, and her {item:273658} starts {quest:96294}."] = "",
+	["{npc:264082} (30, elite) at the north end of {area:17044} is for a group doing {quest:96261}, and her {item:273658} starts {quest:96294}."] = "{npc:264082}（30级精英）位于 {area:17044} 北端。组队完成 {quest:96261}，她掉落的 {item:273658} 可开启 {quest:96294}。",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}，从暮升织网者获取",
@@ -287,7 +286,7 @@ return {
 	["Galak centaurs"] = "加拉克半人马",
 	-- {npc:10617} Galak Messenger · {area:2237} Whitereach Post · {npc:216463} Ailgrha Splittusk
 	-- plural, as words: Ravaging Tempests = {npc:216474} Ravaging Tempest
-	["The Galak camps fill the canyon north of Freewind; Scouts, Wranglers and Windchasers share every camp. A lone {npc:10617} walks a long path between the camps: if you meet him, kill him, his note starts a quest for {area:2237}. Don't wait for him. Careful: storm elementals roam the canyon floor around the camps: Stormheart (30), the Ravaging Tempests (40) and {npc:216463} (38), all elite. Keep clear of them."] = "加拉克半人马的营地遍布乱风岗北边的峡谷；每个营地都有加拉克斥候、加拉克争斗者和加拉克逐风者。一个落单的{npc:10617}沿着一条很长的路线在营地之间走动：如果遇到他，就杀了他，他的信件可以开始一个{area:2237}的任务。不要专门等他。小心：风暴元素在营地周围的峡谷底部游荡：风暴之心（30级）、Ravaging Tempest（40级）和{npc:216463}（38级），全都是精英。远离它们。",
+	["The Galak camps fill the canyon north of Freewind; Scouts, Wranglers and Windchasers share every camp. A lone {npc:10617} walks a long path between the camps: if you meet him, kill him, his note starts a quest for {area:2237}. Don't wait for him. Careful: storm elementals roam the canyon floor around the camps: Stormheart (30), the Ravaging Tempests (40) and {npc:216463} (38), all elite. Keep clear of them."] = "加拉克半人马的营地遍布乱风岗北边的峡谷；每个营地都有加拉克斥候、加拉克争斗者和加拉克逐风者。一个落单的{npc:10617}沿着一条很长的路线在营地之间走动：如果遇到他，就杀了他，他的信件可以开始一个{area:2237}的任务。不要专门等他。小心：风暴元素在营地周围的峡谷底部游荡：风暴之心（30级）、肆虐雷暴（40级）和{npc:216463}（38级），全都是精英。远离它们。",
 	-- {npc:10617} Galak Messenger · {quest:4881} Assassination Plot
 	["{npc:10617}'s {quest:4881}, if you meet him"] = "{npc:10617}的{quest:4881}，如果你遇到他",
 
@@ -368,7 +367,7 @@ return {
 
 	-- Step 81: Hypercapacitor Gizmo
 	-- {npc:10992} Enraged Panther
-	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "",
+	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "{npc:10992} 是30级精英。大多数职业到32级可以单挑，部分职业可能需要组队。",
 
 	-- Step 82: Whitereach Post
 	-- {npc:10720} Galak Assassin · {npc:10638} Kanati Greycloud

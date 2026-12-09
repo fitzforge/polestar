@@ -300,10 +300,10 @@ local function scoredButton(frame)
 	b.Text:SetWordWrap(false)
 	b:SetScript("OnEnter", scoredTip)
 	b:SetScript("OnLeave", function(self) if W.HideTooltip then W.HideTooltip(self) end end)
-	b:SetScript("OnClick", function()
+	b:SetScript("OnClick", ns.Hook("click Rewards b", function()
 		local G = ns.Gear
 		if G and G.ShowWeightsSetting then G.ShowWeightsSetting() end
-	end)
+	end))
 	scored = b
 	return b
 end
@@ -507,7 +507,7 @@ end
 local hooked = false
 local function hook()
 	if hooked or not (hooksecurefunc and QuestInfo_Display) then return end
-	hooksecurefunc("QuestInfo_Display", schedule)
+	hooksecurefunc("QuestInfo_Display", ns.Hook("hook QuestInfo_Display Rewards", schedule))
 	hooked = true
 end
 hook()

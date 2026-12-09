@@ -49,6 +49,8 @@ w.zone, w.subzone = "Silithus", ""`,
 		script: `
 local P = stub.profile
 P.start({})
+-- A character who has had Install: it never holds the card back (UI/ClassToast.lua, #4738).
+Polestar.CharState().welcomeSeen = 1
 stub.login()
 -- as the guide's engine or the hub would (the login check waits for it)
 assert(Polestar.Codex.Load())
