@@ -17,10 +17,10 @@ return {
 	["{npc:3690}, riding trainer"] = "{npc:3690}，骑术训练师",
 
 	-- Step 2: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "你的免费科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride · {quest:96982} Your First Riding Kodo
-	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "向{npc:3685}交付{quest:97204}，并接取{quest:96982}：与他身旁的每只科多兽对话，然后回到{npc:3685}处，选择你喜欢的一只作为奖励。每个角色只能免费获得一只坐骑。",
+	["pick your kodo"] = "选择你的科多兽",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:3685} Harb Clawhoof
-	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "通过上面的任务，你的第一只科多兽是免费的。{npc:3685}出售其他颜色的科多兽（无限服客户端中每只20金币）：想要哪只就买哪只，也可以都不买。",
 	-- {item:15277} Gray Kodo
 	["{item:15277}, 20g"] = "{item:15277}，20金",
 	-- {item:15290} Brown Kodo

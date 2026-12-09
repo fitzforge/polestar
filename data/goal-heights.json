@@ -1,5 +1,5 @@
 {
-	"about": "Floors for goal points no NPC or object places (docs/GUIDE_FORMAT.md, \"Heights\"): a goal of any verb with no height whose point lies within 5 yards of a record's gets its z, so the arrow's walk ends on that floor, not on the ground above a mine or cave (#1782). Each record comes from players' recordings: at least two sessions doing that goal near its point, three times as many standing indoors as outdoors, and the walking grid with one indoor floor there (z, world yards). map, x, y: the goal's point; frame: era or live. source: { kind, ref }; note: the goals it serves.",
+	"about": "Floors for goal points no NPC or object places (docs/GUIDE_FORMAT.md, \"Heights\"): a goal of any verb with no height whose point lies within 5 yards of a record's gets its z, and so does a spawn spot no spawn gives a height (#5204), so the arrow's walk ends on that floor, not on the ground above a mine or cave (#1782). Each record comes from players' recordings: at least two sessions doing that goal near its point, three times as many standing indoors as outdoors, and the walking grid with one indoor floor there (z, world yards). map, x, y: the goal's point; frame: era or live. source: { kind, ref }; note: the goals it serves.",
 	"points": [
 		{
 			"id": "rec-1413-45.6-59",
@@ -364,6 +364,32 @@
 				"ref": "#4363: players who talked to Harbinger Balthazad round the Trade Quarter stood at -60.8 to -62.2 (their last steps before his window, map-matched on the walking grid); the grid's floors at this point are -62 and -52, and his one spawn's height (-57.1, 31 yd away) lies between them, where no walk ends"
 			},
 			"note": "horde/50-60/01-un-goro-crater, the accept of A Call to Arms: The Plaguelands! at Harbinger Balthazad's point."
+		},
+		{
+			"id": "rec-2548-26.9-34.9",
+			"map": 2548,
+			"x": 26.9,
+			"y": 34.9,
+			"frame": "live",
+			"z": 181,
+			"source": {
+				"kind": "recording",
+				"ref": "#4752: 96 sessions doing Rise Up! (quest 95432) came within 1.5 map percent of the point, 95 of them standing indoors more than out (3,620 samples indoors, 134 outdoors): the Ogre Miners are in the mine under the hill, their spawns at 179 to 182. The walking grid's only floors at the point are the hill's (240 to 250); with 181 the walk from the cave mouth players use goes in"
+			},
+			"note": "horde 40-50 Riverglades (Krol'dok Stronghold), Rise Up!: the goal recruit five Ogre Miners, which has no NPC of its own."
+		},
+		{
+			"id": "rec-2482-26.5-60.5",
+			"map": 2482,
+			"x": 26.5,
+			"y": 60.5,
+			"frame": "live",
+			"z": 1322,
+			"source": {
+				"kind": "recording",
+				"ref": "#5204: 25 Fleshflay Raveners killed within 1.5 map percent of the spot, in 22 sessions, every kill outdoors. The Raveners have no spawn heights; the walking grid's floors here are the ground (1322) and the furbolgs' cave under it (1153, 1163), and the report's walk went into the cave"
+			},
+			"note": "Mount Hyjal, Blight No More (quests 92449, 95026): the Fleshflay Raveners' spawn spot above the Deadwood furbolgs' cave."
 		}
 	]
 }

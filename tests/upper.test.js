@@ -31,6 +31,17 @@ test('ns.Upper raises Latin-1, Latin Extended-A and Cyrillic; scripts with no ca
 	for (const k of keys) assert.equal(out[k], CASES[k][1], k);
 });
 
+test('ns.Upper gives Turkish its dotted and dotless capitals while Polestar shows Turkish', () => {
+	const tr = runAddon({
+		stubs: ['stub_world.lua'], addons: ['Polestar'], login: true,
+		saved: { Polestar: 'PolestarLanguage = "trTR"' },
+		script: 'emit({ lang = Polestar.Names.Language(), a = Polestar.Upper("bilgi ışık · çiğ öğün"), b = Polestar.Upper("|TInterface\\\\Icons\\\\inv_misc|t bilgi") })',
+	}).emitted[0];
+	assert.deepEqual(tr, { lang: 'trTR', a: 'BİLGİ IŞIK · ÇİĞ ÖĞÜN', b: '|TINTERFACE\\ICONS\\INV_MISC|T BILGI' });
+	const [en] = lua('emit(Polestar.Upper("bilgi"))');
+	assert.equal(en, 'BILGI');
+});
+
 test('ns.Upper keeps ß, the multiplication sign and nil safe', () => {
 	const [out] = lua('emit({ a = Polestar.Upper("straße"), b = Polestar.Upper("2×3"), c = Polestar.Upper(nil) })');
 	assert.deepEqual(out, { a: 'STRAßE', b: '2×3', c: '' });

@@ -324,7 +324,7 @@ function P.Build(parent, shell)
 	-- About show while off; Turn off, the hero's centrepiece while on.
 	parts.Start = W.Button(body, L["Activate Free mode"], function() P.Start() end, { primary = true, height = START_H, icon = "icon-freemode" })
 	parts.Activate = W.Button(body, L["Activate Free mode"], function() P.Start() end, { primary = true, height = START_H, icon = "icon-freemode" })
-	parts.Stop = W.Button(body, L["Turn off Free mode"], function() P.Stop() end, { height = START_H, icon = "close" })
+	parts.Stop = W.Button(body, L["Turn off Free mode"], function() P.Stop() end, { height = START_H, icon = "power" })
 	-- Your quests: whether Free mode is on.
 	parts.StatusIcon = W.Tex(body, "ARTWORK", "icon-freemode", "accent")
 	parts.StatusIcon:SetSize(16, 16)

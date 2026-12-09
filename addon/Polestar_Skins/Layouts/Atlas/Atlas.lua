@@ -2557,11 +2557,21 @@ onLeave(function(parts)
 end)
 
 -- Sub-text `sub` without its line `line` (both as shown, colours aside):
--- nil when nothing is left.
+-- nil when nothing is left. A line that starts with it and goes on (the
+-- spots line, then the drop chance: UI.GoalSubline) keeps the rest, its
+-- first letter raised.
 local function dropLine(sub, line)
 	local want, out = plainText(line), {}
+	local sep = "  \194\183  "
 	for l in (sub .. "\n"):gmatch("(.-)\n") do
-		if plainText(l) ~= want then out[#out + 1] = l end
+		local p = plainText(l)
+		if p:sub(1, #want + #sep) == want .. sep then
+			local rest = p:sub(#want + #sep + 1)
+			local first = rest:match("^[%z\1-\127\194-\244][\128-\191]*") or ""
+			out[#out + 1] = Core.upper(first) .. rest:sub(#first + 1)
+		elseif p ~= want then
+			out[#out + 1] = l
+		end
 	end
 	return #out > 0 and table.concat(out, "\n") or nil
 end
@@ -2709,10 +2719,9 @@ on("guideLayout", function(parts)
 	end
 end)
 
--- The top bar fills as the guide goes: a soft wash in the accent, a 2px
--- accent edge along its foot, in place of Polestar's bar under the window
--- (GF.Shows "progressFoot"); the progress bar setting turns it off. The
--- transparent window has no bar to fill.
+-- The top bar fills as the guide goes, except in Journey's foot style where
+-- the accent edge runs along the visible foot. The progress bar setting
+-- turns it off; the transparent window has no bar to fill.
 on("guideProgress", function(foot, frac)
 	local parts = Theme.GuideParts and Theme.GuideParts()
 	local nav = parts and parts.nav
@@ -2735,7 +2744,9 @@ on("guideProgress", function(foot, frac)
 	local nr, wr = nav:GetRight(), parts.window:GetRight()
 	local l = (nl and wl) and math.max(0, seam - (nl - wl)) or 0
 	local rt = (nr and wr) and math.max(0, seam - (wr - nr)) or 0
-	local w = math.max(0.01, ((nav:GetWidth() or 0) - l - rt) * math.min(1, math.max(0, tonumber(frac) or 0)))
+	local inFoot = journeyStyle() == "foot"
+	local width = inFoot and ((parts.window:GetWidth() or 0) - 2 * seam) or ((nav:GetWidth() or 0) - l - rt)
+	local w = math.max(0.01, width * math.min(1, math.max(0, tonumber(frac) or 0)))
 	local r, g, b = Theme.Accent()
 	own.fill:ClearAllPoints()
 	local nt, wt = nav:GetTop(), parts.window:GetTop()
@@ -2745,10 +2756,16 @@ on("guideProgress", function(foot, frac)
 	own.fill:SetWidth(w)
 	own.fill:SetVertexColor(r, g, b, 0.10)
 	own.edge:ClearAllPoints()
-	own.edge:SetPoint("BOTTOMLEFT", nav, "BOTTOMLEFT", l, 0)
+	if inFoot then
+		local bottom = store(parts.window).bottom
+		local visibleFoot = bottom and bottom:IsShown() and bottom or parts.window
+		own.edge:SetPoint("BOTTOMLEFT", visibleFoot, "BOTTOMLEFT", seam, seam)
+	else
+		own.edge:SetPoint("BOTTOMLEFT", nav, "BOTTOMLEFT", l, 0)
+	end
 	own.edge:SetSize(w, 2 * pixel(nav))
 	own.edge:SetVertexColor(r, g, b, 1)
-	own.fill:Show()
+	if inFoot then own.fill:Hide() else own.fill:Show() end
 	own.edge:Show()
 end)
 
@@ -3146,12 +3163,17 @@ end
 local function rail(parts)
 	local window, person = parts.window, parts.person
 	local own = store(window)
+	-- In the window's body (its scroll child, where the step's rows are): past the
+	-- height cap the body scrolls in its area, and the rail's nodes and line with
+	-- it, clipped there, never drawn over the bars or past the window (#3007).
+	local host = parts.body or window
 	if not own.rail then
-		own.rail = CreateFrame("Frame", nil, window)
+		own.rail = CreateFrame("Frame", nil, host)
 		own.rail:SetAllPoints(window)
 		own.rail.dots = {}
 	end
 	local layer = own.rail
+	if layer:GetParent() ~= host then layer:SetParent(host) end
 	layer:SetFrameLevel(window:GetFrameLevel() + 8)
 	local parent = person and person:GetParent()
 	-- With the step's header aside, its title row (a profession guide's task, Polestar's GF.TitleRow) takes the node.
@@ -3613,7 +3635,7 @@ check("layout atlas", ok, message)
 
 -- Atlas settings (QS.RegisterPanel, on a Polestar that has it): the settings
 -- only Atlas draws, and the step card's air it sets, in a dialog from Quick
--- settings and the guide menu while Atlas is the layout in use. They
+-- settings while Atlas is the layout in use. They
 -- stay in the settings window too. A row whose setting this Polestar lacks
 -- (Cards, before it has it) is left out. In a function of its own, so its
 -- locals stay out of the main chunk's (syntax.rs: 190 at most).
@@ -3623,7 +3645,6 @@ check("layout atlas", ok, message)
 		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
 		QS.RegisterPanel("atlas", {
 			label = tr("Atlas settings"),
-			icon = "palette",
 			page = "guidewindow",
 			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
 			-- One entry a setting, under its section's header; a new Atlas setting is a row here.

@@ -218,8 +218,8 @@ return {
 	["{npc:1937}: for Quinn, on the road north at the end"] = "{npc:1937}: для Квинна, на дороге на север в конце",
 	-- {npc:1938} Dalar Dawnweaver
 	["{npc:1938}, just north of Allister"] = "",
-	-- {npc:1499} Magistrate Sevren · {area:159} Brill
-	["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
+	-- {npc:1952} High Executor Hadrec · {npc:1499} Magistrate Sevren · {area:159} Brill
+	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
 
 	-- Step 45: North-west hills
 	["North-west hills"] = "",

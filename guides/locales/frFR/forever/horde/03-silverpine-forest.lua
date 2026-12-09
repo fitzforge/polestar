@@ -218,8 +218,9 @@ return {
 	["{npc:1937}: for Quinn, on the road north at the end"] = "{npc:1937} : pour Quinn, sur la route du nord à la fin",
 	-- {npc:1938} Dalar Dawnweaver
 	["{npc:1938}, just north of Allister"] = "{npc:1938}, juste au nord d'Allister",
-	-- {npc:1499} Magistrate Sevren · {area:159} Brill
-	["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1499} à {area:159}, sur le chemin du zeppelin à la fin",
+	-- {npc:1952} High Executor Hadrec · {npc:1499} Magistrate Sevren · {area:159} Brill
+	-- was: ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1499} à {area:159}, sur le chemin du zeppelin à la fin"
+	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
 
 	-- Step 45: North-west hills
 	["North-west hills"] = "",
@@ -417,6 +418,7 @@ return {
 	-- ["{npc:11066}, the enchanting trainer, works in the Drag."] = "{npc:11066}, le maître des enchanteurs, travaille dans la Herse.",
 	-- ["{npc:11798} in {area:2361} flies druids there; then fly on to {zone:1454} for the zeppelin"] = "{npc:11798}, à {area:2361}, y emmène les druides ; volez ensuite jusqu'à {zone:1454} pour le zeppelin",
 	-- ["{npc:11799}, at the {area:2362}"] = "{npc:11799}, à {area:2362}",
+	-- ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1499} à {area:159}, sur le chemin du zeppelin à la fin",
 	-- ["{npc:1769} on the way"] = "{npc:1769} en chemin",
 	-- ["{npc:1938}: take it if he offers it; it may follow his {quest:98298} series, which the route does not run"] = "{npc:1938} : prenez-la s'il la propose ; elle peut faire suite à sa série {quest:98298}, que l'itinéraire ne suit pas",
 	-- ["{npc:2121}: {quest:516}, on the south loop"] = "{npc:2121} : {quest:516}, sur la boucle sud",

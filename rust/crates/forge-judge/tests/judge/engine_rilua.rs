@@ -126,7 +126,10 @@ fn program(name: &str, root: &Path, first: &str, race: &str, faction: &str, clas
 	dir
 }
 
-/// Run the program in rilua -> (the result { trace, level }, load + play ms).
+/// Run the program in rilua -> (the result { trace, level }, load + play ms). The play must raise no addon
+/// error (Polestar.Errors()): one breaks off the evaluation it happens in, so a file the program does not load
+/// (an addon file added since it was written, read as nil by one it loads) would show up only as a replay
+/// difference further on.
 ///
 /// rilua 0.1.27's collector can free a string that is still in use: with the navigation safety files loaded,
 /// a build without incremental compilation (CI's) failed in QoL/Buttons.lua with "attempt to concatenate local
@@ -158,6 +161,16 @@ fn run_rilua(dir: &Path) -> (Value, u128) {
 	}
 	let result: String = lua.global("RESULT").unwrap();
 	let ms = t0.elapsed().as_millis();
+	lua.exec(
+		r#"
+		local list = {}
+		for _, e in ipairs(Polestar.Errors()) do list[#list + 1] = e.count .. "x " .. e.msg end
+		ERRORS = table.concat(list, "\n")
+		"#,
+	)
+	.unwrap();
+	let errors: String = lua.global("ERRORS").unwrap();
+	assert!(errors.is_empty(), "the play raised addon errors (a file the program does not load? golden/engine/README.md):\n{errors}");
 	(serde_json::from_str(&result).unwrap(), ms)
 }
 

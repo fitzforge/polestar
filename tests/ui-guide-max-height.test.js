@@ -488,10 +488,11 @@ test('the grip\'s line names the screen\'s pixels at any UI scale, and the heigh
 });
 
 // Fixed with the progress bar under the last goal (ui.footAt "goals", the default) or on the edge.
+// The body is its area's scroll child (GF.parts.view, #3007): the area takes the body's place between the bars.
 const ANCHORS = `
-local foot, body = GF.parts.foot, GF.parts.body
-local function at(f) local p, rel, rp = f:GetPoint(1); return { p = p, rp = rp, rel = rel == F and "F" or rel == body and "body" or rel == foot and "foot" or "other" } end
-local function snap() return { h = F:GetHeight(), cap = GF.CapHeight() - CT.Reserved(), body = body:GetHeight(), foot = at(foot), bodyAt = at(body) } end
+local foot, body, area = GF.parts.foot, GF.parts.body, GF.parts.view
+local function at(f) local p, rel, rp = f:GetPoint(1); return { p = p, rp = rp, rel = rel == F and "F" or rel == area and "body" or rel == foot and "foot" or "other" } end
+local function snap() return { h = F:GetHeight(), cap = GF.CapHeight() - CT.Reserved(), body = body:GetHeight(), foot = at(foot), bodyAt = at(area) } end
 `;
 
 test('Fixed: on a short step the progress bar sits right under the last goal, the free room below it, the window still the height', () => {

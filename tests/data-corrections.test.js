@@ -59,6 +59,13 @@ test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit
 	assert.match(step.fact, /inside Dire Maul once/);
 });
 
+test("Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)", () => {
+	const [step] = require('../data/mechanics-public.json').quests[4903].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 9077]);
+	assert.match(step.fact, /Warlord Goretooth's Command/);
+	assert.match(step.fact, /from your bags/);
+});
+
 test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)', () => {
 	assert.equal(corrections.quests[78270].set.direct, true);
 	const [step] = require('../data/mechanics-public.json').quests[78270].steps;
@@ -68,6 +75,19 @@ test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of X
 
 test('Burbik Gearspanner sells no Fishing Pole: off its vendor list (#3037)', () => {
 	assert.deepEqual(corrections.items[6256].removeVendors, [5163]);
+});
+
+test('Service NPCs only QuestieDB has, whom no recorded player met where they would stand, have no place and no role (#5418 sweep)', () => {
+	// Rune Broker (five capitals), Grizzby (Ratchet), Marcy Baker's QuestieDB twin (Forever's is 256390, kept), the
+	// capital guards sold as vendors. (The Nightmare Incursion quartermasters have their own correction, #4750.)
+	for (const id of [233428, 211653, 214101, 230565, 230566]) {
+		assert.deepEqual(corrections.npcs[id].set, { roles: [], spawns: {} }, `npc ${id}`);
+	}
+	assert.equal(corrections.npcs[256390], undefined, 'Forever\'s Marcy Baker is left alone');
+});
+
+test('The Shadowtooth Emissary, not in Forever, has no place and sells nothing (#5418)', () => {
+	assert.deepEqual(corrections.npcs[222408].set, { roles: [], spawns: {} });
 });
 
 test('Child of Nature starts only with Alfina Nightgaze, and each A Thief\'s Reward only with its own side\'s festival NPC (#4225 sweep)', () => {
@@ -936,6 +956,12 @@ test('Orphan Matron Nightingale is no everyday vendor (#3032)', () => {
 	assert.deepEqual(corrections.npcs[14450].set.roles, []);
 });
 
+// #5141: While you're here offered "Sell before heading out" beside Nat Pagle, whom the merged data had as a vendor;
+// 60 people's 177 recorded windows with him had no merchant window.
+test('Nat Pagle sells nothing (#5141)', () => {
+	assert.deepEqual(corrections.npcs[12919].set.roles, []);
+});
+
 // #3241: Lookup's step for Powering the Pylons (96018) said "Elite: group advised" at the Mana Sieve's altar. The
 // Codex marks an object's objective when hostile elites stand within 40 yards of it, and an elite with no side counts
 // as hostile: the altar's Pylon Protectors (level 61) have none in the merged data, yet players' recordings show them
@@ -1066,6 +1092,29 @@ test("MgM's report: the corrections leave Nalpak and Verna Furlbrow as the only 
 	if (!fs.existsSync(file)) return t.skip('no data/forever');
 	const quests = JSON.parse(fs.readFileSync(file, 'utf8'));
 	assert.deepEqual([quests[1486].start, quests[151].start], [{ npc: [5767], object: [], item: [] }, { npc: [238], object: [], item: [] }]);
+});
+
+// Mateojr007 (#4593): QuestieDB's Forever store lists each library book's object (the Book in Lost Rigger Cove,
+// 441248, for Legends of the Tidesages) as a second giver, so a guide built from the data said to accept the quest at
+// the book. The book only gives the item (its StartQuestID is 0 in the client); the librarian (Owen Thadd, Garion
+// Wendell), or for the level 60 books Oran Snakewrithe or Jennea Cannon, offers the quest while it is in your bags.
+// Every quest those four NPCs give is checked, so a new book listed the same way fails here too.
+test("Mateojr007's report: library books are given by the librarian or Oran Snakewrithe and Jennea Cannon, never by the book's object (#4593)", (t) => {
+	const rows = (table) => fs.readFileSync(path.join(PUBLIC_DIR, '..', 'data', `${table}.jsonl`), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+	const givers = new Set([211022, 211033, 5497, 7825]); // Owen Thadd, Garion Wendell, Jennea Cannon, Oran Snakewrithe
+	const starts = rows('quest_start');
+	const books = [...new Set(starts.filter((r) => r.kind === 'npc' && givers.has(r.id)).map((r) => r.quest))]
+		.filter((q) => starts.some((r) => r.quest === q && r.kind === 'object'));
+	assert.ok(books.includes(81949), 'Legends of the Tidesages is one of them');
+	for (const q of books) {
+		const npc = starts.filter((r) => r.quest === q && r.kind === 'npc').map((r) => r.id);
+		assert.deepEqual(corrections.quests[q] && corrections.quests[q].set.start, { npc, object: [], item: [] }, `${q} in the corrections`);
+	}
+	const file = path.join(__dirname, '..', 'data', 'forever', 'quests.json');
+	if (!fs.existsSync(file)) return t.skip('no data/forever');
+	const quests = JSON.parse(fs.readFileSync(file, 'utf8'));
+	if (books.every((q) => !quests[q] || quests[q].start.object.length)) return t.skip('data/forever predates the library book corrections: rebuild it');
+	for (const q of books) assert.deepEqual(quests[q].start.object, [], `${q} in the release data`);
 });
 
 // --- Reports fixed in earlier releases that had no test of their own (regression audit after 0.4.0).

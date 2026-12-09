@@ -68,6 +68,13 @@ function blocks(text) {
 	return out;
 }
 
+// A draft step's own lines, its step line left out: a crafting draft's `when` lines mark its forks and are
+// dropped (the blend writes the fork's own, renderPair's push); a side draft's (`gates`: Fishing + Cooking's
+// lure and recipe-not-known-yet) are the step's own conditions and stay (#4885).
+function ownLines(b, gates) {
+	return b.lines.slice(1).filter((l) => gates || !/^ {2}when /.test(l));
+}
+
 const roundDown = (v) => Math.max(1, Math.floor(v / 5) * 5);
 
 // A crafting guide's draft down one way of its route's choice (`ways`): each fork of the choice gives its way's bands,
@@ -151,6 +158,16 @@ function rawsOf(item, smelts, gathered, depth = 0) {
 		for (const s of sub) out.push({ raw: s.raw, per: (s.per * (r.itemCount || 1)) / g.count });
 	}
 	return out.length ? out : null;
+}
+
+// A crafting step the pair writes as it stands (a specialisation's, or a kept part's catch-up): a get of what the
+// pair's gathering profession gathers keeps its gathering way and drops the Auction House's, as the route's own gets do.
+function asWritten(b, partner) {
+	const own = (b.kind === 'get' || b.kind === 'catchup') && b.lines.some((l) => {
+		const m = /^ {2}collect (\d+) .* gather /.exec(l);
+		return m && partner(Number(m[1]));
+	});
+	return own ? b.lines.filter((l) => !/^ {2}auction /.test(l)) : b.lines;
 }
 
 function renderPair(ctx, pair) {
@@ -543,10 +560,12 @@ function renderPair(ctx, pair) {
 		}
 		range = range || [st.g, st.g];
 		// The step that collects the stretch's materials: the main one (most to gather) is the loop target.
+		// `held`: what the route's kept crafts left in the bags of it (the 35 Light Leather, #5401): the collect
+		// counts the bags, so they count too; the row says what is gathered.
 		const counts = collects.map((c) => {
 			const prev = st.cum.get(c.item) || 0;
 			st.cum.set(c.item, prev + c.count);
-			return { ...c, total: prev + c.count };
+			return { ...c, total: prev + c.count + (c.held || 0) };
 		});
 		for (const [raw, n] of need) st.stock.set(raw, Math.max(0, (st.stock.get(raw) || 0) - n));
 		const weight = (c) => Math.max(...c.raws.map((r) => c.count / r.per - (fromStock.get(r.raw) || 0)));
@@ -614,7 +633,7 @@ function renderPair(ctx, pair) {
 			if (!made(main)) {
 				// Skinning names the beasts ("Skin beasts for 105 Ruined Leather Scraps"); herbs, ore and fish are the
 				// row's own.
-				const count = D.items(main.total, itemName(main.item), true);
+				const count = D.items(main.total - (main.held || 0), itemName(main.item), true);
 				const row = gprof.skins ? `${pair.verb} beasts for ${count}` : `${pair.verb} ${count}`;
 				if (!side) checkRow(row, tip);
 				leadFor(where && where.e);
@@ -704,7 +723,7 @@ function renderPair(ctx, pair) {
 			if (/^section /.test(b.raw)) st.cum = new Map();
 			return;
 		}
-		let lines = b.lines.slice(1).filter((l) => !/^ {2}when /.test(l));
+		let lines = ownLines(b, !!side);
 		if (isTrainer(b)) {
 			lines = mergeDue({ lines: [b.lines[0], ...lines] }).slice(1);
 			if (st.sinceTrainer) lines = lines.map((l) => l.replace(/^( {2}tip )Still at the (\S+) trainer: /, '$1Back to the $2 trainer: '));
@@ -933,12 +952,10 @@ function renderPair(ctx, pair) {
 			}
 			when = b.when.length ? b.when : null;
 			// A specialisation's steps stand as the crafting guide writes them (its gets with their gathering ways): the
-			// blend's stretches, gathering ranks and catch-ups follow the route's own crafts, which every player does. A
-			// get of what the pair's gathering profession gathers (ore, stone, the bars smelted from them) keeps its
-			// gathering way and drops the Auction House's, as the route's own gets do.
+			// blend's stretches, gathering ranks and catch-ups follow the route's own crafts, which every player does.
+			// Their gets of what the pair gathers (ore, stone, the bars smelted from them) are `asWritten`'s.
 			if (/^spec/.test(b.way || '')) {
-				const own = b.kind === 'get' && b.items.some((it) => partner(it.item)) && b.lines.some((l) => /^ {2}collect .* gather /.test(l));
-				out.push('', ...(own ? b.lines.filter((l) => !/^ {2}auction /.test(l)) : b.lines));
+				out.push('', ...asWritten(b, partner));
 				return;
 			}
 			if (b.kind === 'get') {
@@ -949,7 +966,7 @@ function renderPair(ctx, pair) {
 					const real = b.bands.filter((x) => !x.make);
 					const first = real[0] || b.bands[0];
 					const seg = { recipe: { name: (first.recipe || first.make) && draft.plan.profession.recipes.find((r) => r.spell === (first.recipe || first.make)).name }, from: first.from, to: (real[real.length - 1] || first).to, count: first.count };
-					const collects = [{ item: it.item, count: it.count, raws }];
+					const collects = [{ item: it.item, count: it.count, held: it.held || 0, raws }];
 					smeltsFor(collects);
 					gatherFor(seg, collects, (b.lines.find((l) => /^ {2}tip /.test(l)) || '  tip ').slice(6).replace(/ The bars, not the ore\.$/, ''));
 					return;
@@ -957,7 +974,9 @@ function renderPair(ctx, pair) {
 			}
 			// The gathering skill to 300 before the last stretch's craft (and before its station step).
 			if ((b.kind === 'station' && last(next)) || (last(b) && !(prev && prev.kind === 'station'))) raiseTo(300, (a, c) => `${G} ${c} first: the guide ends with ${P}.`);
-			out.push('', ...b.lines);
+			// A kept part's catch-up gathers what the pair gathers (`asWritten`); any other step, a get that fell through
+			// above (a drop no beast of the variant gives) included, stands as the crafting guide wrote it.
+			out.push('', ...(b.kind === 'catchup' ? asWritten(b, partner) : b.lines));
 			if (!learnedG && (b.kind === 'tool' || (b.kind === 'train' && !(next && next.kind === 'tool')))) {
 				// The gathering profession on the first trip: learned, and its tool bought (after the crafting
 				// profession's tool, or straight after learning it when it has none: Alchemy, Tailoring).
@@ -1148,4 +1167,4 @@ function renderCloth(ctx) {
 // The gathering build's spec entries (gathering/specs.js SPECS): one file each.
 const PAIR_SPECS = [...PAIRS.map((p) => ({ file: p.file, pair: p, render: (ctx) => renderPair(ctx, p).text })), { file: 'tailoring-enchanting', render: (ctx) => renderCloth(ctx).text }];
 
-module.exports = { PAIRS, PAIR_SPECS, renderPair, renderCloth, disenchant, gatherTrack, blocks };
+module.exports = { PAIRS, PAIR_SPECS, renderPair, renderCloth, disenchant, gatherTrack, blocks, ownLines, asWritten };

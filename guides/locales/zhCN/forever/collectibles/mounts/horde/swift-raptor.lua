@@ -18,10 +18,10 @@ return {
 	["{npc:7953}, riding trainer"] = "{npc:7953}，骑术训练师",
 
 	-- Step 2: Your free swift raptor
-	["Your free swift raptor"] = "",
+	["Your free swift raptor"] = "你的免费迅捷迅猛龙",
 	-- {npc:7952} Zjolnir · {quest:99201} Swift as the Wind · {quest:99218} An Epic Ride
-	["{npc:7952} takes {quest:99201} and offers {quest:99218}: talk to each armored raptor beside him, then go back to {npc:7952} and pick the one you like as your reward."] = "",
-	["pick your swift raptor"] = "",
+	["{npc:7952} takes {quest:99201} and offers {quest:99218}: talk to each armored raptor beside him, then go back to {npc:7952} and pick the one you like as your reward."] = "向{npc:7952}交付{quest:99201}并接取{quest:99218}：与他身旁的每只披甲迅猛龙对话，然后回到{npc:7952}处，选择你喜欢的一只作为奖励。",
+	["pick your swift raptor"] = "选择你的迅捷迅猛龙",
 
 	-- Step 3: Raptor Riding for other races
 	-- {spell:10861} Raptor Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:7952} Zjolnir
-	["Your first swift raptor is free through the quest above. {npc:7952} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift raptor is free through the quest above. {npc:7952} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "通过上面的任务可以免费获得第一只迅捷迅猛龙。{npc:7952}出售其他颜色（无限客户端中每只200金）：想要哪只就买哪只，也可以都不买。",
 	-- {item:18788} Swift Blue Raptor
 	["{item:18788}, 200g"] = "{item:18788}，200金",
 	-- {item:18789} Swift Olive Raptor

@@ -39,6 +39,10 @@ step Back to the abbey
 step Goldshire
   keep safety a stop of its own in this test
   goto 42.1,65.9 "Goldshire"
+
+step Westfall
+  keep safety a stop of its own in this test (ticking Goldshire ahead is then no end of the guide)
+  goto 50.0,80.0 "Westfall"
 "#;
 
 const OTHER: &str = r#"guide forever/alliance/human/01-elsewhere
@@ -476,6 +480,54 @@ emit({ P.RequestSync(), #texts() })"#,
 	assert_eq!(said.len(), 1, "{said:?}");
 	assert!(said[0].contains("built for your character"), "{said:?}");
 	assert_eq!(out[3], json!([true, 1]), "a pack's guide still sends its request");
+}
+
+// A guide pack converted again or by another player (a converter's ids end in a hash of its own): the member's
+// guide id is one you do not have, the same pack and path once the hash is gone, and its steps are yours. Matched by
+// the step's key, it is your guide ("1 step ahead", their sync request offered), not "other guide"; with a step you
+// do not have it is still another guide. Step keys are hashes of goals, so other guides share them: another pack's
+// guide of the same name, another guide's id, a date ("-20261128") rather than a hash, and an installed guide of
+// your guide's title in another pack sharing a step are never yours.
+#[test]
+fn sync_another_build_of_your_guide_with_another_id_is_your_guide() {
+	let out = run(
+		MAGE,
+		WARRIOR_ANA,
+		&format!(
+			"{TO_KOBOLDS}{}",
+			r#"
+local TWIN = G .. "-1a2b3c4d"
+local function on(guide, key)
+	local m = P.MyPos()
+	p.receive("Ana-TestRealm", "1P|5|0.4.3|other-pack|1|" .. guide)
+	p.receive("Ana-TestRealm", "2P|" .. key .. "|" .. guide)
+end
+local g = Polestar.Guides.Get(G)
+on(TWIN, P.StepKey(g, 5))
+emit(line())
+local row
+for _, r in ipairs(P.Roster()) do if r.name == "Ana" then row = { r.otherGuide or false, r.step or false } end end
+emit(row)
+p.sent = {}
+p.receive("Ana-TestRealm", "2G|" .. P.StepKey(g, 5) .. "|" .. TWIN)
+emit(prompt() ~= nil)
+on(TWIN, "nosuchstep")
+emit(line())
+local k5 = P.StepKey(g, 5)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "copy", format = 1, title = "Copy", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "copy/01-northshire", pack = "copy", title = g.title, minLevel = 1, maxLevel = 6, steps = { g.steps[5] } })
+local copy = Polestar.Guides.Get("copy/01-northshire")
+emit({ copy ~= nil and copy.title == g.title and P.StepAt(copy, k5) ~= nil })
+emit({ P.SameGuide(g, TWIN, k5), P.SameGuide(g, G, nil), P.SameGuide(g, "forever/alliance/human/01-elsewhere-1a2b3c4d", k5),
+	P.SameGuide(g, "other-pack/01-northshire-1a2b3c4d", k5), P.SameGuide(g, G .. "-20261128", k5), P.SameGuide(g, "copy/01-northshire", k5) })"#
+		),
+	);
+	assert_eq!(out[0], "Ana: 1 step ahead", "her step found in your copy");
+	assert_eq!(out[1], json!([false, "Back to the abbey"]), "the panel places her on your guide");
+	assert_eq!(out[2], true, "her sync request is offered");
+	assert_eq!(out[3], "Ana: other guide", "a step you do not have");
+	assert_eq!(out[4], json!([true]), "the copy has your title and shares the step");
+	assert_eq!(out[5], json!([true, true, false, false, false, false]));
 }
 
 #[test]

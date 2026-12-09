@@ -149,12 +149,15 @@ local QUEST_ZONE, QUEST_EVENTS, QUEST_SKILL, QUEST_HOLIDAY, QUEST_PRE_ALL, QUEST
 -- QUEST_DONE_BY: quests whose being in the log or handed in proves this one done, for a quest the game never
 -- flags completed (Seeking the Kor Gem once An Underrated Talent is taken, #2465); one id or a list.
 local QUEST_ITEMS, QUEST_LIMIT, QUEST_DONE_BY = 19, 20, 21
+-- QUEST_RAISED_BY: flat pairs objective (its place in QUEST_OBJ, 1-based), NPC: the objective's target rises
+-- where that NPC dies (Defenders of Darrowshire's spirits, from the ghouls and flayers, #4745); nil for most.
+local QUEST_RAISED_BY = 22
 Q.F = {
 	TITLE = QUEST_TITLE, LEVEL = QUEST_LEVEL, MIN = QUEST_MIN, RACES = QUEST_RACES, CLASSES = QUEST_CLASSES,
 	FACTION = QUEST_FACTION, START = QUEST_START, FINISH = QUEST_FINISH, START_ITEM = QUEST_START_ITEM,
 	PRE = QUEST_PRE, EXCL = QUEST_EXCL, OBJ = QUEST_OBJ, ZONE = QUEST_ZONE, EVENTS = QUEST_EVENTS,
 	SKILL = QUEST_SKILL, HOLIDAY = QUEST_HOLIDAY, PRE_ALL = QUEST_PRE_ALL, RACE_HIGH = QUEST_RACE_HIGH,
-	ITEMS = QUEST_ITEMS, LIMIT = QUEST_LIMIT, DONE_BY = QUEST_DONE_BY,
+	ITEMS = QUEST_ITEMS, LIMIT = QUEST_LIMIT, DONE_BY = QUEST_DONE_BY, RAISED_BY = QUEST_RAISED_BY,
 }
 -- Objective kinds by their packed number; 5: a talk to an NPC (a story to hear, an item to show).
 Q.KIND = { "kill", "item", "object", "event", "talk" }
@@ -377,6 +380,13 @@ function Q.GetQuestTitle(id)
 	return r and named("Quest", id, r[QUEST_TITLE]) or nil
 end
 
+-- A quest's level from the database (nil for none or a scaling quest's -1).
+function Q.GetQuestLevel(id)
+	local r = data.quests[id]
+	local level = r and r[QUEST_LEVEL]
+	return type(level) == "number" and level > 0 and level or nil
+end
+
 local function spawnRow(list, _, map, f, x, y, r)
 	list[#list + 1] = { map = map, f = f, x = x, y = y, r = r }
 end
@@ -416,6 +426,39 @@ function Q.GetDropChance(itemID, npcID)
 		if rec[1 + 2 * k] == npcID then return rec[2 + 2 * k] end
 	end
 	return nil
+end
+
+-- How often item itemID drops for a goal, in percent: lo, hi (equal when one
+-- chance). From npcID when the item lists it; else over the listed droppers
+-- the data places somewhere (Q.HasSpawns), a chance of 0 (unknown) left out.
+-- nil when no chance is known.
+function Q.DropChanceRange(itemID, npcID)
+	local rec = itemID and data.items[itemID]
+	if not rec then return nil end
+	local own = npcID and Q.GetDropChance(itemID, npcID)
+	if own and own > 0 then return own, own end
+	local lo, hi
+	for k = 1, rec[2] or 0 do
+		local npc, chance = rec[1 + 2 * k], rec[2 + 2 * k]
+		if chance and chance > 0 and Q.HasSpawns(npc) then
+			if not lo or chance < lo then lo = chance end
+			if not hi or chance > hi then hi = chance end
+		end
+	end
+	return lo, hi
+end
+
+-- A drop chance in percent as text, written as the Lookup window writes its
+-- sources' chances (UI/Lookup.lua, Percent): "66%", "4.5%", "0.25%"; with hi
+-- above lo, a range: "5–40%".
+local function percent(chance)
+	if chance >= 10 then return ("%d"):format(math.floor(chance + 0.5)) end
+	return (("%.2f"):format(chance):gsub("0+$", ""):gsub("%.$", ""))
+end
+
+function Q.ChanceText(lo, hi)
+	if hi and percent(hi) ~= percent(lo) then return percent(lo) .. "\226\128\147" .. percent(hi) .. "%" end
+	return percent(lo) .. "%"
 end
 
 -- The same for an object the item comes out of (a chest, a plant).

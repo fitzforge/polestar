@@ -507,7 +507,7 @@ function Walk.Clear()
 	gc, gx, gy, gzFor, gz, count, idx, wanted, failed, hubs, shape = nil, nil, nil, nil, nil, 0, 1, false, false, nil, nil
 	Walk.blockedReason = nil
 	Walk.checkedOnly, ptsX.checkedPolicy = nil, nil
-	city.goal, city.dropped, city.flat = nil, nil, nil
+	city.goal, city.dropped, city.flat, city.blindDrop = nil, nil, nil, nil
 	city.Note(false)
 	landX, landY = nil, nil
 	for k in pairs(Walk.dropped) do Walk.dropped[k] = nil end
@@ -1152,6 +1152,56 @@ function city.Node(pc, px, py, n)
 	return best
 end
 
+-- The walk's own path where the player is: its height on the segments around the follower's cursor (idx - 1 to
+-- idx + 1, never a later turn of the path that runs under or over the player), within city.ON_PATH yd of the
+-- player, and whether one of those segments falls more than RISE and steeper than it runs (a drop, not stairs or a
+-- ramp). -> height, steep | nil
+city.ON_PATH = 3
+function city.PathZ(pc, px, py)
+	if pc ~= gc or count < 2 then return nil end
+	local lo, hi = math.max(2, idx - 1), math.min(count, idx + 1)
+	local steep = false
+	local best, bz = city.ON_PATH * city.ON_PATH, nil
+	for k = lo, hi do
+		local za, zb = ptsZ[k - 1], ptsZ[k]
+		if za and zb then
+			local ax, ay = ptsX[k - 1], ptsY[k - 1]
+			local dx, dy = ptsX[k] - ax, ptsY[k] - ay
+			local l2 = dx * dx + dy * dy
+			local fall = za - zb
+			if fall > RISE and fall * fall > l2 then steep = true end
+			local t = l2 > 0 and ((px - ax) * dx + (py - ay) * dy) / l2 or 0
+			if t < 0 then t = 0 elseif t > 1 then t = 1 end
+			local ex, ey = ax + dx * t - px, ay + dy * t - py
+			local d2 = ex * ex + ey * ey
+			if d2 <= best then best, bz = d2, za + (zb - za) * t end
+		end
+	end
+	return bz, steep
+end
+
+-- The floor the walk's own path says the player is on, where the follow lost it (nil otherwise): the read surface
+-- nearest the path's height within RISE of it (no deeper than the follow's DROP, 60), when the path there runs
+-- more than RISE
+-- - under the followed floor after a drop (#5491: the Undercity Apothecarium's drop join down to Faranell, where
+--   the follow kept the floor above for some 6 yd after the landing, the overhang's surface still read over the
+--   player and nearer the floor followed than the landing);
+-- - or over it, on stairs or a ramp the player walks up (#5491's Feathermoon case: from Shyria's inn the walk to
+--   Ginro climbs the stairs at the building's west end, and the follow stayed on the ground read under them, 14,
+--   all the way up to his floor at 24, the ground being nearer the floor followed than each step).
+function city.Drop(pc, px, py, n)
+	local pz, steep = nil, false
+	if floorZ then pz, steep = city.PathZ(pc, px, py) end
+	if not (pz and ((steep and pz < floorZ - RISE) or pz > floorZ + RISE)) then return nil end
+	local best, gap = nil, RISE
+	for i = 1, n do
+		local z = surf[i]
+		local d = abs(z - pz)
+		if d <= gap and z >= floorZ - 60 then best, gap = z, d end
+	end
+	return best
+end
+
 local function track(P, pc, px, py)
 	local now = GetTime()
 	aimAt = now
@@ -1231,7 +1281,7 @@ local function track(P, pc, px, py)
 		if z ~= nil and abs(z - floorZ) > ZTOL then
 			floorZ, onX, onY = z, px, py
 		else
-			local f = city.Node(pc, px, py, n) or city.Talk(pc, px, py, n) or follow(n, bridgeDeck(pc, px, py))
+			local f = city.Node(pc, px, py, n) or city.Talk(pc, px, py, n) or city.Drop(pc, px, py, n) or follow(n, bridgeDeck(pc, px, py))
 			if f ~= nil then
 				floorZ, onX, onY = f, px, py
 			else
@@ -1461,6 +1511,7 @@ local function ask(P, pc, px, py, flat, terminal)
 		token, job = nil, nil
 		dropSketch()
 		local got = type(points) == "table" and #points > 0
+		local said = reason -- the router's own answer, before the checks below may refuse a walk it found
 		if Walk.checkedOnly and not (got and sz ~= nil and not flat and not city.dropped and type(answer) == "table"
 			and answer.walkChecked == true and not answer.reached and reason ~= "no safe walking route") then
 			-- A price for a detour doesn't authorize a bearing. Don't install a
@@ -1482,11 +1533,16 @@ local function ask(P, pc, px, py, flat, terminal)
 		-- Span, #3553): asked once more without its height, as before strict searches, and the arrow says the last
 		-- steps aren't mapped (city.dropped). A policy refusal stays final; so does a capital's goal at its height
 		-- (city.goal, or a target set on a capital's own map: a floor of Ironforge or the Undercity is never walked to
-		-- without its height, which goes round by the gate and over the mountain).
+		-- without its height, which goes round by the gate and over the mountain). Asked from no height at all (the
+		-- floor not known yet), the miss may be the start's, not the goal's: the re-ask once the floor is known
+		-- (floorAsk) takes the goal's height back (city.blindDrop). From Shyria's inn at Feathermoon, the first search
+		-- to Ginro upstairs started on no floor and found none; the goal's height went for good, and the arrow led
+		-- under him on the ground floor (b-feathermoon-shyria-ginro), though from the inn's floor the walk goes up.
 		local tgt = Nav.GetTarget()
 		if not got and reason == "no safe walking route" and z and not inCity and not city.CAPITAL[tgt and tgt.map or 0]
 			and not terminal and not Walk.checkedOnly and not (type(answer) == "table" and answer.blockedReason) then
 			gz, city.dropped = nil, true
+			city.blindDrop = sz == nil and floors == nil or nil
 			ask(P, pc, px, py, flat)
 			return
 		end
@@ -1518,8 +1574,16 @@ local function ask(P, pc, px, py, flat, terminal)
 			Walk.blockedReason = type(answer) == "table" and answer.blockedReason or "unmapped"
 			-- No policy said no (the router's departure rule, a line it could not check): asked again once soon.
 			if failAgain == false and not Walk.checkedOnly and not (type(answer) == "table" and answer.blockedReason) then failAgain = true end
+			-- The quick re-ask found none either, and no policy said no: no walk joins the player to the goal, and a
+			-- portal there may be the way (Travel.WalkUnreachable, as for "unreachable" below). The router's strict
+			-- searches say so as "no safe walking route" with no blocked reason, so the planner never heard it: at
+			-- Sanath Lim-yo's camp the plan kept the walk up the cliff to Archmage Xylem over Sanath's teleport (#5358).
+			local none = failAgain == nil and said == "no safe walking route" and not inCity and not Walk.checkedOnly
+				and not (type(answer) == "table" and answer.blockedReason)
 			count, hubs, shape, failed, failAt, failX, failY = 0, nil, nil, true, GetTime(), px, py
 			restore(gc,gx,gy)
+			local T = Nav.travel
+			if none and T and T.WalkUnreachable then T.WalkUnreachable(gc, gx, gy) end
 			changed()
 			pumpLegs()
 			return
@@ -1849,7 +1913,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		Nav.follow.Reset(fstate)
 		-- In a capital a goal without a height ends on the trail floor at it (city.GoalZ) and is never asked again
 		-- without its height (city.goal); a goal with a height keeps it.
-		city.goal, city.dropped, city.flat = city.At(goalC, goalX, goalY), nil, nil
+		city.goal, city.dropped, city.flat, city.blindDrop = city.At(goalC, goalX, goalY), nil, nil, nil
 		gzFor, gz = tz, tz or (city.goal and city.GoalZ(P, goalC, goalX, goalY)) or nil
 		city.Note(false)
 		askedAt = -huge
@@ -1863,6 +1927,8 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		-- Ruling 36b: arrived (login, hearth, a landing) or off ambiguous ground,
 		-- the floor found after a search without a height: once more with it.
 		floorAsk = false
+		if city.blindDrop and type(gzFor) == "number" then gz, city.dropped = gzFor, nil end
+		city.blindDrop = nil
 		ask(P, pc, px, py)
 	elseif failed then
 		local dx, dy = px - failX, py - failY
@@ -2354,6 +2420,14 @@ function Walk.Measured(c, x, y, water, goalZ)
 	return e and e.lookup
 end
 
+-- Whether the measured walks into this target reached it from none of its places, the target without a height
+-- (Routing/Path.lua Safe.many's job.dry, #5160): no walk is known to reach it from anywhere.
+function Walk.Dry(c, x, y, water, goalZ)
+	if not engine() then return false end
+	local e = findMeasure(c, x, y, water or false, goalZ)
+	return e ~= nil and e.dry == true
+end
+
 -- Keep even an empty reply so a replan won't ask again. Notify only about
 -- usable new prices or explicit refusals: either can change the landing.
 local function measured(mine, decided)
@@ -2378,7 +2452,7 @@ end
 local function batch(P, mine, z)
 	local pts, water = mine.pts, mine.water
 	mine.z, mine.o = z, mine.o or opts(water, mine.c, nil, nil, mine.x, mine.y, mine.sx, mine.sy)
-	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors = nil, false, nil, nil, nil, nil
+	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors, mine.dry = nil, false, nil, nil, nil, nil, nil
 	local inCity = z ~= nil and mine.city
 	local first
 	for i = 1, #pts do
@@ -2403,6 +2477,7 @@ local function batch(P, mine, z)
 		mine.yards = type(answer) == "table" and type(answer.yards) == "table" and answer.yards or nil
 		mine.checked = type(answer) == "table" and answer.walkChecked == true
 		mine.unjoined, mine.capped = type(answer) == "table" and answer.unjoined or nil, type(answer) == "table" and answer.capped or nil
+		mine.dry = type(answer) == "table" and answer.dry or nil
 		-- Places left unpriced because their walk can't beat the player's (answer.pruned): mine.bound is the player's
 		-- cost they were compared with (remeasureStart); answer.floors, those a search found dearer than it.
 		mine.pruned = type(answer) == "table" and answer.pruned or nil
@@ -2565,6 +2640,20 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 			end
 			pick[at], far[at] = p, d
 			if #pick > MEASURE_MAX then pick[#pick], far[#far] = nil, nil end
+		end
+	end
+	-- The player's own walk is always measured when in reach: with 16 nearer places (flight masters, docks, crossing
+	-- ends) it dropped out, and the planner priced it by its straight line, up a cliff no walk climbs. It takes the
+	-- farthest place's slot, so the batch searches no more places than before.
+	for _, p in ipairs(places) do
+		if p.start then
+			local dx, dy = p.wx - x, p.wy - y
+			local d, kept = dx * dx + dy * dy, false
+			for _, q in ipairs(pick) do
+				if q == p then kept = true end
+			end
+			if d <= reach and not kept then pick[#pick], far[#far] = p, d end
+			break
 		end
 	end
 	local chosen = MEASURE_CHOSEN * MEASURE_CHOSEN

@@ -28,7 +28,7 @@ const profOf = (d, name) => Object.values(d.professions).find((p) => p && p.reci
 const read = (name) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'professions', `${name}.guide`), 'utf8');
 const exists = (name) => fs.existsSync(path.join(ROOT, 'guides', 'forever', 'professions', `${name}.guide`));
 
-// The guide's steps: { title, when: [...], tip, goals: [{ verb, rest }], line }.
+// The guide's steps: { title, when: [...], tip, goals: [{ verb, rest }], line } (`label` names the step: no goal).
 function stepsOf(text) {
 	const out = [];
 	let cur = null;
@@ -42,7 +42,7 @@ function stepsOf(text) {
 			if (verb === 'when') cur.when.push(rest);
 			else if (verb === 'tip') cur.tip = rest;
 			else if (verb === 'area' || verb === 'loop') cur.areas++;
-			else if (verb !== 'zone' && verb !== 'only') cur.goals.push({ verb, rest });
+			else if (verb !== 'zone' && verb !== 'only' && verb !== 'label') cur.goals.push({ verb, rest });
 		}
 	});
 	return out;
@@ -152,6 +152,41 @@ test('every train step names the profession and rank it trains', () => {
 	assert.match(annora.rest, / -- .*group/, 'her heads-up rides on the goal line, shown whole');
 });
 
+// #4969 (Drasi): a rank from a book is a Buy step, then a Read step whose `train` is done once the rank is known. A
+// `buy` is done only while the book is in the bags, so a character who knew the rank already was held at Buy for good.
+// The Read step carries a label and each Buy step `when !done` of it (describe.js, bookRead): needs no reference data.
+test('a rank book\'s Read step is labelled and its Buy step holds only while that step is not done (#4969)', () => {
+	const { bookRead } = require('../tools/lib/professions/describe');
+	assert.deepEqual(bookRead('Fishing', 'Expert'), { label: 'label read-expert-fishing', when: '!done read-expert-fishing' });
+	// A label is letters, digits, `-` and `_` (docs/GUIDE_FORMAT.md): First Aid's space is a dash.
+	assert.deepEqual(bookRead('First Aid', 'Expert'), { label: 'label read-expert-first-aid', when: '!done read-expert-first-aid' });
+});
+
+// The committed guides, once rebuilt from the generators: every Buy step of a book that a later Read step trains from
+// holds on that step's label. Needs the data for which guides the rebuild wrote.
+test('every Buy step of a rank\'s book holds only while its Read step is not done (#4969)', { skip }, () => {
+	let books = 0;
+	for (const name of ROUTED.filter(exists)) {
+		const steps = stepsOf(read(name));
+		const labels = new Map();
+		read(name).split('\n').forEach((l, i) => {
+			const m = /^ {2}label (\S+)$/.exec(l);
+			if (m) labels.set(steps.filter((s) => s.line < i + 1).pop(), m[1]);
+		});
+		for (const s of steps) {
+			const m = /^Read (.+)$/.exec(s.title);
+			if (!m || !s.goals.some((g) => g.verb === 'train')) continue;
+			const buys = steps.filter((b) => b.line < s.line && b.title.startsWith(`Buy ${m[1]}`));
+			if (!buys.length) continue;
+			books++;
+			const label = labels.get(s);
+			assert.ok(label, `${name}:${s.line} ${s.title}: no label`);
+			for (const b of buys) assert.ok(b.when.includes(`!done ${label}`), `${name}:${b.line} ${b.title}: no \`when !done ${label}\``);
+		}
+	}
+	assert.ok(books >= 3, `${books} rank books checked (Fishing, Cooking, First Aid)`);
+});
+
 // A rank with a level gate (Forever's data: Journeyman 10, Expert 20, Artisan 35 for the crafts) is trained in a step
 // that carries the gate as a goal: the window says "Reach level 35" and the step holds, so a level-34 player is never
 // sent to a trainer who refuses (Blacksmithing's Artisan step had only a tip). Ranks from a book keep the route's level.
@@ -221,8 +256,9 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			// the Auction House). An `either` task or kit beside the action is its other way out ("No green items left
 			// to break", a Basic Campfire Kit beside the cooking fires), not a second action. A skill step's gotos are
 			// where the skill is earned (Lockpicking's boxes), not a second action, nor is a rank's level gate beside
-			// its train goal, nor a fishing step's lure row (`use <lure> optional lure`, shown only at its waters).
-			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'use' && /\blure\b/.test(g.rest)));
+			// its train goal, nor a fishing step's lure row (`use <lure> optional lure`, shown only at its waters), nor
+			// a counted craft's skill (a kept craft of a material also got waits for its band's skill too, #5401).
+			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'use' && /\blure\b/.test(g.rest)) && !(g.verb === 'skill' && goals.some((x) => x.verb === 'craft' && /\bx\d+\b/.test(x.rest))));
 			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb === 'level' && goals.some((x) => x.verb === 'train') ? 'train' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}
@@ -278,6 +314,46 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 			if (s.goals.some((g) => g.verb !== 'craft' && g.verb !== 'goto')) station = s.goals.some((g) => g.verb === 'goto') ? station : null;
 		}
 	}
+});
+
+// A part kept from an earlier section (Cured Light Hides from 30-40 for the Embossed Leather Pants at 70) is made
+// again before the craft that uses it, for a player whose bags no longer hold enough of it: sold, used, its steps
+// skipped, or the guide loaded past that section. Those steps hold only while the bags are short (#4930).
+test('a part kept from an earlier section is made again first when the bags are short of it (#4930)', { skip }, () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const d = loadData();
+	let seen = 0;
+	for (const P of ['Leatherworking', 'Blacksmithing', 'Engineering', 'Tailoring', 'Alchemy']) {
+		const prof = Object.values(d.professions).find((p) => p && p.name === P);
+		const route = loadRoute(P);
+		const recipes = new Map(prof.recipes.map((r) => [r.spell, r]));
+		const makerOf = (item) => prof.recipes.find((r) => r.item === item);
+		const text = routeGuide(P, d).text;
+		const heads = text.split('\n').flatMap((l, i) => (/^section /.test(l) ? [i + 1] : []));
+		const secOf = (line) => heads.filter((h) => h < line).length;
+		const steps = stepsOf(text);
+		const madeIn = new Map(); // part -> section of its unconditional craft
+		for (const s of steps) {
+			const sec = secOf(s.line);
+			const since = steps.filter((x) => x.line < s.line && secOf(x.line) === sec);
+			for (const g of s.goals) {
+				if (g.verb !== 'craft') continue;
+				const r = recipes.get(Number(g.rest.split(' ')[0]));
+				if (!r) continue;
+				if (!s.when.some((w) => /^!has /.test(w))) {
+					for (const rg of r.reagents) {
+						const m = makerOf(rg.item);
+						if (!m || route.materials[rg.item] || !madeIn.has(rg.item) || madeIn.get(rg.item) === sec) continue;
+						const again = since.find((x) => x.goals.some((y) => y.verb === 'craft' && Number(y.rest.split(' ')[0]) === m.spell) && x.when.some((w) => w.startsWith(`!has ${rg.item} x`)));
+						assert.ok(again, `${P}:${s.line} ${s.title}: uses ${rg.item} made in an earlier section, with no step before it making them again when the bags are short`);
+						seen++;
+					}
+					if (r.item) madeIn.set(r.item, sec);
+				}
+			}
+		}
+	}
+	assert.ok(seen > 0, 'the routes keep parts across sections');
 });
 
 test('a trainer visit learns every recipe of the rank the skill already allows: no second trip', { skip }, () => {
@@ -354,6 +430,71 @@ test('a route whose counts the data does not bear out fails the build, naming th
 	assert.throws(() => checkRoute(wrong, prof, d), /Saru Steelfury does not serve the Alliance/);
 });
 
+// #5199: the engine passes a section once the skill is past its end, so vendor goods bought only up front
+// (Leaded Vials and Maple Seeds under Enchanting 150-151 for the Minor Mana Oils of 151-165) were never asked of a
+// player already past that section. The list's goods are still bought up front, and each later group's section buys
+// its own again only while the bags hold fewer (`when !has`). Synthetic data: no data/forever.
+test('vendor goods are bought up front, and again in a later section only for a player without them (#5199)', () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const npc = (name, faction) => ({ name, faction, spawns: { 1453: [[50, 50]] } });
+	const data = {
+		npcs: { 10: npc('Trainer A', 'A'), 11: npc('Trainer H', 'H'), 20: npc('Vendor', 'AH') },
+		items: { 3001: { name: 'Vial', vendors: [20] }, 3002: { name: 'Dust A' }, 3003: { name: 'Dust B' } },
+		quests: {},
+		professions: {
+			333: {
+				name: 'Enchanting',
+				trainers: { Alliance: [10], Horde: [11] },
+				ranks: [{ name: 'Apprentice', trainers: { Alliance: [10], Horde: [11] } }],
+				materials: {},
+				recipes: [
+					{ spell: 1001, name: 'Enchant One', item: 0, reagents: [{ item: 3003, count: 1 }], learnedAt: 1, source: 'trainer', cost: 10 },
+					{ spell: 1002, name: 'Oil Two', item: 2002, reagents: [{ item: 3001, count: 1 }, { item: 3002, count: 1 }], learnedAt: 20, source: 'trainer', cost: 10 },
+					{ spell: 1003, name: 'Oil Three', item: 2003, reagents: [{ item: 3001, count: 1 }, { item: 3003, count: 1 }], learnedAt: 50, source: 'trainer', cost: 10 },
+				],
+			},
+		},
+	};
+	const route = {
+		profession: 'Enchanting',
+		tools: [],
+		materials: { 3001: ['vendor'], 3002: ['auction'], 3003: ['auction'] },
+		sections: [{ rank: 'Apprentice', from: 1, to: 70, level: 1, teachers: { Alliance: [10], Horde: [11] }, route: [
+			{ from: 1, to: 20, recipe: 1001, count: 20, mats: { 3003: 20 } },
+			{ from: 20, to: 50, recipe: 1002, count: 30, mats: { 3001: 30, 3002: 30 } },
+			{ from: 50, to: 70, recipe: 1003, count: 10, mats: { 3001: 10, 3003: 10 } },
+		] }],
+	};
+	const text = routeGuide('Enchanting', data, { route }).text;
+	const sectionOf = (re) => {
+		let sec = null;
+		for (const l of text.split('\n')) {
+			if (l.startsWith('section ')) sec = l.slice(8);
+			else if (re.test(l)) return sec;
+		}
+		return undefined;
+	};
+	// The rank's 40 vials up front; each oil's section again for its own, only without them.
+	const buys = [];
+	let sec = null;
+	let when = null;
+	for (const l of text.split('\n')) {
+		if (l.startsWith('section ')) sec = l.slice(8);
+		if (l.startsWith('step ')) when = null;
+		const w = /^ {2}when (.*)$/.exec(l);
+		if (w) when = w[1];
+		const m = /^ {2}buy 3001 x(\d+) nearest$/.exec(l);
+		if (m) buys.push([sec, Number(m[1]), when]);
+	}
+	assert.deepEqual(buys, [
+		['Enchanting 1-20', 40, null],
+		['Enchanting 20-50', 30, '!has 3001 x30'],
+		['Enchanting 50-70', 10, '!has 3001 x10'],
+	], "the vials up front, then each oil's section only for a player without them");
+	assert.equal(sectionOf(/^ {2}craft 1002 until 50$/), 'Enchanting 20-50');
+	assert.equal(sectionOf(/^ {2}craft 1003 until 70$/), 'Enchanting 50-70');
+});
+
 test('a gathering route that trains a rank before its skill, or goes past the cap, fails the build', { skip }, () => {
 	const { context } = require('../tools/lib/professions/gathering/common');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
@@ -428,6 +569,32 @@ test('what to keep is in the craft\'s row ("· keep them for the belts"), never 
 		}
 	}
 	assert.ok(stepsOf(read('tailoring')).some((s) => s.title === 'Craft 30 Bolts of Linen Cloth · keep them for the belts'));
+});
+
+// #5401 (Megabite): "Craft 35 Light Leather · keep it for the gloves" was done by its count alone, so 35 Light
+// Leather bought ahead from the shopping list (or skinned) passed it at skill 1. A kept craft whose product the
+// route also gets carries its band's skill as a goal too, and waits for the skill-ups.
+test('#5401: a kept craft of a material the route also gets waits for its band\'s skill too', () => {
+	for (const name of ['leatherworking', 'skinning-leatherworking'].filter(exists)) {
+		const steps = stepsOf(read(name));
+		const light = steps.find((s) => /^Craft 35 Light Leather · keep /.test(s.title));
+		assert.ok(light, `${name}: the kept Light Leather craft`);
+		assert.ok(light.goals.some((g) => g.verb === 'craft' && g.rest === '2881 x35'), `${name}: still counted`);
+		assert.ok(light.goals.some((g) => g.verb === 'skill' && g.rest === 'Leatherworking 30'), `${name}:${light.line}: waits for Leatherworking 30`);
+		const heavy = steps.find((s) => /^Craft 8 Heavy Leather · keep /.test(s.title));
+		assert.ok(heavy.goals.some((g) => g.verb === 'skill' && g.rest === 'Leatherworking 130'), `${name}:${heavy.line}: waits for Leatherworking 130`);
+	}
+});
+
+// #5401 (willsarg): the other way round, "Get 25 Light Leather" counted 25 in the bags, so the 35 kept from the
+// craft met it before any was got. A get whose material earlier crafts left in the bags counts the bags' total.
+test('#5401: a get of a material the bags already hold from kept crafts counts those too', () => {
+	for (const name of ['leatherworking', 'skinning-leatherworking'].filter(exists)) {
+		const get = stepsOf(read(name)).find((s) => /^(Get|Skin beasts for) 25 Light Leather$/.test(s.title));
+		assert.ok(get, `${name}: the get of 25 Light Leather`);
+		const counts = get.goals.filter((g) => /^(collect|auction) 2318 /.test(`${g.verb} ${g.rest}`)).map((g) => /\bx(\d+)\b/.exec(g.rest)[1]);
+		assert.ok(counts.length && counts.every((n) => n === '60'), `${name}:${get.line}: the 35 kept and the 25 got (${counts})`);
+	}
 });
 
 test('pair gathering rows name what is gathered: the herbs, ore or beasts of the loops', () => {

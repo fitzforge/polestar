@@ -307,12 +307,19 @@ GF.Part(function(GF)
 	end
 	local function compact() return ns.Get("ui.compact") and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
+	-- True when the guide window floats over the world with no solid ground
+	-- (the transparent style, or a frameless kit such as WoW Forever).
+	function GF.OnWorld()
+		if transparent() then return true end
+		local kit = Theme.Kit and Theme.Kit()
+		return kit ~= nil and kit.frameless == true
+	end
 
-	-- A string that follows the window's style (outlined when transparent).
+	-- A string that follows the window's style (outlined when on the world).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and GF.OnWorld() then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)
@@ -1045,6 +1052,21 @@ GF.Part(function(GF)
 		r:SetScript("OnLeave", rowLeave)
 		return r
 	end
+	-- The group finder's "players on this quest" (Quests/GroupFinder.lua, RowWanted): while it is loaded and on,
+	-- on an open kill, collect or complete goal of a quest; it opens its panel and searches. Made the first time a
+	-- row wants it: nothing of it is built while the finder is off.
+	local function finderButton(r)
+		if r.psFinder then return r.psFinder end
+		r.psFinder = W.IconButton(r, "icon-group", 20, nil, function()
+			local G, goal = ns.GroupFinder, r.psGoal
+			if G and goal and goal.quest then G.FindFor(goal.quest) end
+		end, 11)
+		r.psFinder.psOnEnter = function(b)
+			W.Tooltip(b, "ANCHOR_TOP", L["Find players on this quest"], { L["Opens the group finder and searches for players on this quest."] })
+			GF.HoverIn()
+		end
+		return r.psFinder
+	end
 	function GF.NewGoalRow(parent)
 		local r = buildRow(parent)
 		kindRows[#kindRows + 1] = r
@@ -1097,13 +1119,31 @@ GF.Part(function(GF)
 	-- `who`: the person a goal of another group is done with (rowWho), said
 	-- first on its line; `aside`: a goal outside the focus, open goals step back.
 	-- `questHex`: the quest name's colour (the class-quest card's class colour).
-	local function paintRow(r, goal, pop, sameStep, current, noParty, noMissing, noEscort, who, aside, questHex, noFinder, noReason)
-		local sameGoal = sameStep and r.psGoal and r.psGoal.index == goal.index and r.psGoal.t == goal.t
-		r.psGoal = goal
-		r.psWhereTip = nil
+	-- Docked action buttons (QoL/Buttons.lua, Buttons.AimedGoal): whether
+	-- goal, on the step on screen, is the one the target button takes next.
+	function GF.Aimed(goal)
+		if not (GF.live and view and goal) then return false end
+		local QB = ns.QoL and ns.QoL.Buttons
+		local si, gi
+		if QB and QB.AimedGoal then si, gi = QB.AimedGoal() end
+		return si ~= nil and si == view.index and goal.index == gi
+	end
+
+	-- A row's glyph: the check, the skip or the verb's; the goal the docked
+	-- target button takes next wears its crosshair instead, in the danger
+	-- colour as on the button (r.psAimed). current: the first open goal of
+	-- the focus (r.psCurrent).
+	local function paintGlyph(r, goal, current)
 		local status = goal.status
-		local done = status == "done"
-		local skipped = status == "skipped"
+		local done, skipped = status == "done", status == "skipped"
+		local aimed = not done and not skipped and GF.Aimed(goal) or false
+		r.psAimed, r.psCurrent = aimed, current
+		if aimed then
+			r.Icon:SetTexture(Theme.Media("qol-target"))
+			r.Icon:SetTexCoord(0, 1, 0, 1)
+			W.Color(r.Icon, "danger")
+			return
+		end
 		-- A recipe's or a material's own art where the client has it (GF.GoalIcon), the verb's glyph otherwise.
 		local art = not (done or skipped or goal.dismissed) and GF.GoalIcon(goal) or nil
 		if art then
@@ -1112,7 +1152,8 @@ GF.Part(function(GF)
 			W.Uncolor(r.Icon)
 			r.Icon:SetVertexColor(1, 1, 1, 1)
 		else
-			r.Icon:SetTexture(done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
+			-- A heading (Free mode's quest name over its objectives) has no glyph.
+			r.Icon:SetTexture((not goal.heading) and (done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t)) or nil)
 			r.Icon:SetTexCoord(0, 1, 0, 1)
 			if skipped then
 				W.Color(r.Icon, "textMuted", 0.8)
@@ -1121,6 +1162,16 @@ GF.Part(function(GF)
 				W.Color(r.Icon, done and "success" or (current and "accent" or "textDim"))
 			end
 		end
+	end
+
+	local function paintRow(r, goal, pop, sameStep, current, noParty, noMissing, noEscort, who, aside, questHex, noFinder, noReason)
+		local sameGoal = sameStep and r.psGoal and r.psGoal.index == goal.index and r.psGoal.t == goal.t
+		r.psGoal = goal
+		r.psWhereTip = nil
+		local status = goal.status
+		local done = status == "done"
+		local skipped = status == "skipped"
+		paintGlyph(r, goal, current)
 		-- The item a row names: its icon greyed while the item is not in the bags, the hit area over it (its tooltip,
 		-- its link, and on the live window its use).
 		if UI.RowItems then UI.RowItems.Dress(r, goal, GF.live) end
@@ -1167,16 +1218,24 @@ GF.Part(function(GF)
 		end
 		-- White while it is to be done; done and skipped goals step back. The
 		-- turn-in of a quest whose objectives are still open, pinned (#644),
-		-- ticked by hand (#1135) or worked along the way (#853): the warning
+		-- ticked by hand (#1135), skipped (#4950) or worked along the way (#853): the warning
 		-- colour, and its line says so. A goal marked `accent` (a pick-up
 		-- guide's "Comes back at level N") takes the look's accent.
 		local warn = goal.pinOpen and not done and not skipped
-		W.Color(r.Text, (done or skipped) and "textMuted" or (warn and "warning" or (goal.accent and "accent") or (aside and "textDim" or "text")))
+		W.Color(r.Text, (done or skipped) and "textMuted" or (warn and "warning" or (goal.accent and "accent") or (goal.heading and "quest") or (aside and "textDim" or "text")))
+		-- A heading is small, in the font of the line under a step's title.
+		local role = goal.heading and "small" or "goal"
+		if r.psRole ~= role and (r.psRole or role ~= "goal") then
+			Theme.Font(r.Text, role)
+			GF.SizeAs(r.Text, goal.heading and "detail" or "goal")
+			r.psRole = role
+		end
 		local sub = UI.GoalSubline(goal, person.Where:IsShown() and person.psPlace and person.psPlace.map or nil, noParty, noMissing, noEscort, noFinder)
 		if goal.unavailable and noReason then sub = nil end
 		if warn then
 			local open = goal.pinOpen == "along" and L["Its objectives are still open."]
 				or goal.pinOpen == "ticked" and L["Ticked by you, but the game still counts its objectives open: finish them first."]
+				or goal.pinOpen == "skipped" and L["You skipped its objectives, and they are still open: finish them first, or skip this too."]
 				or L["Pinned: its objectives are still open."]
 			sub = sub and (open .. "\n" .. sub) or open
 		end
@@ -1204,6 +1263,11 @@ GF.Part(function(GF)
 			if s and s.goals and E.IsAreaGoal(s.goals[goal.index]) then alts, spots = false, false end
 		end
 		r.Alt:SetShown((alts or spots) and not done and not skipped and true or false)
+		if ns.GroupFinder ~= nil and ns.GroupFinder.RowWanted(goal) then
+			finderButton(r):Show()
+		elseif r.psFinder then
+			r.psFinder:Hide()
+		end
 		local frac, label = UI.GoalBar(goal)
 		if frac and not skipped then
 			local b = rowBar(r)
@@ -1256,7 +1320,7 @@ GF.Part(function(GF)
 			info = {}
 			r.psRowInfo = info
 		end
-		info.current, info.done, info.skipped = current and true or false, done, skipped
+		info.current, info.done, info.skipped, info.aimed = current and true or false, done, skipped, r.psAimed
 		GF.Hook("guideRow", r, goal, info)
 	end
 	-- A region's goal row (GF.NewGoalRow) painted as the goals area paints one:
@@ -1272,6 +1336,25 @@ GF.Part(function(GF)
 		end
 		info.title = title and true or nil
 		paintRow(r, goal, false, false, current, true, true, true, nil, nil, nil, true)
+	end
+
+	-- The docked target button moved on to another name, or docked or floated
+	-- (TARGET_AIM): the rows whose crosshair comes or goes repaint their
+	-- glyph, and a skin's guideRow hook dresses them again.
+	function GF.PaintAim()
+		if not (F and GF.live) then return end
+		for i = 1, #rows do
+			local r = rows[i]
+			local goal = r.psGoal
+			if goal and r:IsShown() and (GF.Aimed(goal) and goal.status ~= "done" and goal.status ~= "skipped" or false) ~= (r.psAimed or false) then
+				paintGlyph(r, goal, r.psCurrent)
+				local info = r.psRowInfo
+				if info then
+					info.aimed = r.psAimed
+					GF.Hook("guideRow", r, goal, info)
+				end
+			end
+		end
 	end
 
 	local function layoutBar(b, tw)
@@ -1291,7 +1374,7 @@ GF.Part(function(GF)
 
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
-		-- Right edge, outside in: the tick, an optional goal's Skip, "Other".
+		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
@@ -1316,6 +1399,11 @@ GF.Part(function(GF)
 		if r.Alt:IsShown() then
 			r.Alt:ClearAllPoints()
 			r.Alt:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
+			right = right + 20
+		end
+		if r.psFinder and r.psFinder:IsShown() then
+			r.psFinder:ClearAllPoints()
+			r.psFinder:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
 			right = right + 20
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
@@ -1424,18 +1512,33 @@ GF.Part(function(GF)
 	-- The window's height for a body `y` tall under the bars (`fit.outer`).
 	-- With Grow upward the game keeps a window on the screen by moving it
 	-- down, which would move the bottom edge Grow upward keeps still (#666), so
-	-- the window never passes `fit.limit`: past it, the body clips its lower
-	-- lines at the bars; at least MIN_BODY_H of it stays.
+	-- the window never passes `fit.limit`; nor does it pass the height cap
+	-- (`fit.capH`, ui.maxHeight less the heads-up card's room and what a
+	-- layout hangs under the window, GF.Below): the whole window stays inside
+	-- it, not the goals area alone (#3007, Fitz: "cap the whole window"). Past
+	-- either, the body scrolls in its area (GF.bodyView: the wheel, its bar,
+	-- followCurrent); at least MIN_BODY_H of it stays.
 	local MIN_BODY_H = 40
 	GF.MIN_BODY_H = MIN_BODY_H -- the step browser keeps it too (GuideFrameLayout.lua)
 	-- `pad`: room the window keeps past its content (Fixed with the bar under the last goal, fit.follow).
 	local function sizeWindow(y, pad)
 		local natural = floor(fit.outer + y + (pad or 0) + 0.5)
-		local height, limit = natural, fit.limit
-		if limit and natural > limit then height = max(floor(limit), floor(fit.outer + MIN_BODY_H + 0.5)) end
+		local height, least = natural, floor(fit.outer + MIN_BODY_H + 0.5)
+		local capH, limit = fit.capH, fit.limit
+		if capH and height > capH then height = max(floor(capH), least) end
+		if limit and height > limit then height = max(floor(limit), least) end
 		local cut = height < natural
-		if body.SetClipsChildren then body:SetClipsChildren(cut) end
-		body:SetHeight(max(1, cut and height - fit.outer or y))
+		local viewH = max(1, cut and height - fit.outer or y)
+		body:SetHeight(max(1, y))
+		local bv = GF.bodyView
+		bv:SetHeight(viewH)
+		W.SetScrollContent(bv, max(1, y), viewH)
+		local over = y > viewH + 0.5
+		if over ~= bv.psOver then
+			bv.psOver = over
+			-- Without more to see, the wheel stays the camera's (and the goals area's).
+			bv:EnableMouseWheel(over)
+		end
 		F:SetHeight(height)
 	end
 
@@ -1632,13 +1735,72 @@ GF.Part(function(GF)
 			scrollTo(self:GetVerticalScroll() - delta * CARD.scrollStep, true)
 		end
 
+		-- The goals area's top in the body (both move together as the body
+		-- scrolls): from their anchors while the card hangs in the body and the
+		-- goals in the card (Polestar's own layout), else from where they are.
+		local function goalsInBody()
+			local _, inCard, _, _, gy = goals:GetPoint(1)
+			local _, inBody, _, _, cy = card:GetPoint(1)
+			if inCard == card and inBody == body then
+				cy = card.psAnchor and card.psAnchor[5] or cy
+				return -(cy or 0) - (gy or 0)
+			end
+			local bt, gt = body:GetTop(), goals:GetTop()
+			return (bt and gt) and bt - gt or nil
+		end
+
+		-- Past the cap the body scrolls (sizeWindow, #3007): bring the goals
+		-- area's span `y`..`y + h` into the body's view, the least scroll that
+		-- does, from the top for a new focus; back to the top when it all fits.
+		local function bodyFollow(y, h, top)
+			local bv = GF.bodyView
+			if not bv.psOver then
+				if bv:GetVerticalScroll() ~= 0 then W.ScrollTo(bv, 0) end
+				return
+			end
+			local to = top and 0 or bv:GetVerticalScroll()
+			local off = y and goalsInBody()
+			if off then
+				local viewH = bv.psView or bv:GetHeight()
+				y = off + y
+				if y + h > to + viewH then to = y + h - viewH end
+				if y < to then to = y end
+			end
+			if abs(to - bv:GetVerticalScroll()) >= 0.5 then W.ScrollTo(bv, to) end
+		end
+
 		-- Keep the current goal in sight: from the top for a new focus, else
 		-- scrolled just far enough to show its row whole. opened: the key of a
 		-- summary line just opened ("Then: …"); its line and the goals under it
 		-- come into sight instead, the line kept at the top when they do not fit.
+		-- The goals area scrolls while it holds more than it shows; past the cap
+		-- with the goals whole, the body does (bodyFollow).
 		function followCurrent(top, opened)
+			-- The span to show, in the goals area: the opened line and its goals, or the current goal.
+			local y, h
+			for i = 1, opened and area.n or 0 do
+				local o = area.items[i]
+				if not o.psGoal and o.psKey == opened then
+					y, h = itemTop(o), area.h[i]
+					for j = i + 1, area.n do
+						if not area.items[j].psGoal then break end
+						h = h + area.h[j]
+					end
+					break
+				end
+			end
+			if not y then
+				for i = 1, area.n do
+					local o = area.items[i]
+					if o.psGoal and view and o.psGoal.index == view.current and not o.psFold then
+						y, h = itemTop(o), area.h[i]
+						break
+					end
+				end
+			end
 			if not goals.psOver then
 				if goals:GetVerticalScroll() ~= 0 then W.ScrollTo(goals, 0) end
+				bodyFollow(y, h, top)
 				return
 			end
 			if top then
@@ -1646,42 +1808,40 @@ GF.Part(function(GF)
 				W.ScrollTo(goals, 0)
 			end
 			local to = goals:GetVerticalScroll()
-			for i = 1, opened and area.n or 0 do
-				local o = area.items[i]
-				if not o.psGoal and o.psKey == opened then
-					local y, h, viewH = itemTop(o), area.h[i], goals.psViewH
-					for j = i + 1, area.n do
-						if not area.items[j].psGoal then break end
-						h = h + area.h[j]
-					end
+			if y then
+				local viewH = goals.psViewH
+				if opened then
+					-- The opened line kept at the top when it and its goals do not fit.
 					if y + h > to + viewH then to = y + h - viewH end
 					if y < to then to = y end
-					scrollTo(to, false)
-					return
-				end
-			end
-			for i = 1, area.n do
-				local o = area.items[i]
-				if o.psGoal and view and o.psGoal.index == view.current and not o.psFold then
-					local y, h, viewH = itemTop(o), area.h[i], goals.psViewH
-					if y < to then
-						to = y
-					elseif y + h > to + viewH then
-						to = y + h - viewH
-					end
-					break
+				elseif y < to then
+					to = y
+				elseif y + h > to + viewH then
+					to = y + h - viewH
 				end
 			end
 			scrollTo(to, false)
 		end
 
-		-- Whether item `f` shows whole in the goals area (scrolled into sight).
+		-- Whether item `f` shows whole in the goals area (scrolled into sight),
+		-- and past the cap in the body's view.
 		function inSight(f)
-			if not goals.psOver then return true end
+			local bv = GF.bodyView
+			if not (goals.psOver or bv.psOver) then return true end
 			local y = itemTop(f)
 			if not y then return false end
-			local top = goals:GetVerticalScroll()
-			return y >= top - 0.5 and y + area.h[f.psAt] <= top + goals.psViewH + 0.5
+			local h = area.h[f.psAt]
+			if goals.psOver then
+				local top = goals:GetVerticalScroll()
+				if not (y >= top - 0.5 and y + h <= top + goals.psViewH + 0.5) then return false end
+				y = y - top
+			end
+			if not bv.psOver then return true end
+			local off = goalsInBody()
+			if not off then return true end
+			local top = bv:GetVerticalScroll()
+			y = off + y
+			return y >= top - 0.5 and y + h <= top + (bv.psView or bv:GetHeight()) + 0.5
 		end
 
 		-- Summary lines: a person of the step other than the focus, the persons
@@ -2029,10 +2189,19 @@ GF.Part(function(GF)
 		person.psWhereTip = hint
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
-		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
+		-- Remember the step kind so skin switches can recolour person.Name;
+		-- kits with goldHeader draw the focus title in gold like the Quest Tracker.
+		person.psKind = kind
+		local kit = Theme.Kit and Theme.Kit()
+		W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (kind == "here" and "text" or (kind == "object" and "object" or "npc")))
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
+		-- A planner's step for several quests (Free mode's stop) says how many.
+		if view.quests and kind == "here" then
+			local n = string.format(L["%d quests"], view.quests)
+			where = where and (where .. " \194\183 " .. n) or n
+		end
 		person.Where:SetText(where or "")
 		person.Where:SetShown(where ~= nil)
 		person.psPlace = place
@@ -2300,67 +2469,22 @@ GF.Part(function(GF)
 		if E.StartGuide then E.StartGuide() end
 	end
 
-	-- The end card's lines under its text, for the leveling guide `id` that
-	-- ended (Guide complete): "10 quests in your log carry on to later guides"
-	-- (Engine.CarriedQuests) and "2 quests aren't part of your route"
-	-- (RoutePlan.OffRoute), each only with a count, each opening its list
-	-- (UI.ShowQuestRoom "later" / "offroute"). Read when the card is painted,
-	-- never on a frame tick. The second is off with the quest log notices
-	-- (guideWindow.questLogNotices, #4112). Under them, what the guide's
-	-- quest chains left out (Engine.WhenPassed, #4158): a line per reason,
-	-- "Left out: Seereth Stonebreak · needs "Goblin Invasion" handed in (The
-	-- Barrens guide)", those naming another guide first, then in step order;
-	-- SHOWN titles per reason and SHOWN reasons at most, each with "+N more",
-	-- then "+N more steps left out" for the steps of the reasons not shown.
-	-- Nothing when no chain left a step out.
+	-- The end page's quest lines, for the leveling guide `id` that ended
+	-- (Guide complete): the quests a later guide hands in as rows under the
+	-- next guide's card (GF.PlayNext.Carried), and "2 quests aren't part of
+	-- your route" (RoutePlan.OffRoute), opening both in the Quest room
+	-- (UI.ShowQuestRoom "end", #5156), off with the quest log notices
+	-- (guideWindow.questLogNotices, #4112). Read when the page is painted,
+	-- never on a frame tick.
 	function GF.EndQuestLines(id)
-		local E, P, SHOWN = Engine(), ns.RoutePlan, 3
-		local carried = E and E.CarriedQuests and #E.CarriedQuests(id) or 0
+		local P = ns.RoutePlan
+		GF.PlayNext.Carried(id)
 		local off = GF.On("questLogNotices") and P and P.OffRoute and P.OffRoute(id)
 		local stray = off and #off or 0
-		local function line(link, n, text, mode)
-			if n == 0 then return end
-			W.SetLinkText(link, text)
-			link.psAction = function() UI.ShowQuestRoom(mode, id) end
-			link:Show()
-		end
-		line(empty.Carried, carried, carried == 1 and L["1 quest in your log carries on to a later guide"]
-			or L["%d quests in your log carry on to later guides"]:format(carried), "later")
-		line(empty.Stray, stray, stray == 1 and L["1 quest isn't part of your route"] or L["%d quests aren't part of your route"]:format(stray), "offroute")
-		local reasons, of = {}, {}
-		for _, e in ipairs(E and E.WhenPassed and E.WhenPassed() or {}) do
-			local r = of[e.text]
-			if not r then
-				r = { text = e.text, other = e.other, first = e.step, n = 0, titles = {}, seen = {} }
-				of[e.text] = r
-				reasons[#reasons + 1] = r
-			end
-			r.n = r.n + 1
-			if not r.seen[e.title] then
-				r.seen[e.title] = true
-				r.titles[#r.titles + 1] = e.title
-			end
-		end
-		if #reasons == 0 then return end
-		table.sort(reasons, function(a, b)
-			if a.other ~= b.other then return a.other end
-			return a.first < b.first
-		end)
-		local lines, rest = {}, 0
-		for k, r in ipairs(reasons) do
-			if k > SHOWN then
-				rest = rest + r.n
-			else
-				local names = {}
-				for t = 1, math.min(SHOWN, #r.titles) do names[t] = r.titles[t] end
-				local who = table.concat(names, ", ")
-				if #r.titles > SHOWN then who = who .. " " .. L["+%d more"]:format(#r.titles - SHOWN) end
-				lines[#lines + 1] = L["Left out: %s"]:format(L["%s · %s"]:format(who, r.text))
-			end
-		end
-		if rest > 0 then lines[#lines + 1] = rest == 1 and L["+1 more step left out"] or L["+%d more steps left out"]:format(rest) end
-		empty.LeftOut:SetText(table.concat(lines, "\n"))
-		empty.LeftOut:Show()
+		if stray == 0 then return end
+		W.SetLinkText(empty.Stray, stray == 1 and L["1 quest isn't part of your route"] or L["%d quests aren't part of your route"]:format(stray))
+		empty.Stray.psAction = function() UI.ShowQuestRoom("end", id) end
+		empty.Stray:Show()
 	end
 
 	-- Whether the player stands in the zone of the guide the complete page offers to play next (its
@@ -2375,11 +2499,9 @@ GF.Part(function(GF)
 		local E, G = Engine(), ns.Guides
 		empty.Primary:Hide()
 		empty.Secondary:Hide()
-		empty.Carried:Hide()
 		empty.Stray:Hide()
 		local free = rawget(empty, "FreeLink")
 		if free then free:Hide() end
-		empty.LeftOut:Hide()
 		if GF.PlayNext then GF.PlayNext.Hide() end
 		empty.psNextZone = nil
 		local glyph, color = "emblem", "accent"
@@ -2535,13 +2657,28 @@ GF.Part(function(GF)
 			local choiceFrom = guide and E.PendingRouteChoice and E.PendingRouteChoice()
 			local afterRun = not choiceFrom and pickupKey(guide)
 			empty.Title:SetText(L["Guide complete"])
+			-- "Durotar (1–12) is done.", or for a guide the catch-up passed whole with quests of it not done
+			-- (#5389): "You're past this guide" over "Durotar (1–12)" and "4 quests not done".
+			local doneLine
+			if guide then
+				local label = "|c" .. Theme.Hex("text") .. UI.GuideLabel(guide) .. "|r"
+				local state, short
+				if E.GetGuideState then
+					local _
+					state, _, _, short = E.GetGuideState(guide.id)
+				end
+				if state == "passed" then
+					empty.Title:SetText(L["You're past this guide"])
+					glyph, color = "check", "textMuted"
+					doneLine = label .. "\n" .. (short == 1 and L["1 quest not done"] or string.format(L["%d quests not done"], short))
+				else
+					doneLine = string.format(L["%s is done."], label)
+				end
+			end
 			if choiceFrom then
-				-- Several zones to continue in: the player picks (UI.RouteChoice).
-				empty.Text:SetText(L["Choose where to level next."])
-				W.SetButtonText(empty.Primary, L["Choose your path"])
-				empty.Primary.psAction = function() UI.ShowRouteChoice(choiceFrom) end
-				empty.Primary:Show()
-				GF.PlayNext.Paint(nil, guide.id)
+				-- Several zones to continue in: the card offers the choice (UI.RouteChoice).
+				empty.Text:SetText(doneLine)
+				GF.PlayNext.Choice(choiceFrom)
 			elseif afterRun then
 				-- A dungeon's pick-up guide ends at the entrance, before the run: nothing is
 				-- complete yet; after the run its quests are handed in (Dungeons/Handin.lua).
@@ -2555,7 +2692,7 @@ GF.Part(function(GF)
 				empty.Secondary:Show()
 			elseif nextGuide then
 				-- Play next: the next guide as a card with one Start (UI/GuideFramePlayNext.lua).
-				empty.Text:SetText(string.format(L["%s is done."], "|c" .. Theme.Hex("text") .. UI.GuideLabel(guide) .. "|r"))
+				empty.Text:SetText(doneLine)
 				-- In the next guide's zone (arrived there with the page up, #4836: Mount Hyjal after the
 				-- Plaguelands), the page is that guide's start: "You're in Mount Hyjal" over the card's Start.
 				empty.psNextZone = nextGuide.zone
@@ -2566,13 +2703,14 @@ GF.Part(function(GF)
 				end
 				GF.PlayNext.Paint(nextGuide, guide.id)
 			else
-				empty.Text:SetText(L["Nice work. Pick your next guide to keep going."])
+				-- The end of the route: no guide follows.
+				empty.Text:SetText((doneLine and (doneLine .. "\n") or "") .. L["Nice work. Pick your next guide to keep going."])
 				GF.PlayNext.Paint(nil, guide.id)
 			end
 			-- A leveling guide's end: the quests left in the log, said. Not at the
 			-- end of a side trip (a dungeon's, a hand-in, a Lookup or class guide,
 			-- #3999): its end is no time to clean up the log.
-			if guide and (guide.category or "Leveling") == "Leveling" and not (back or afterRun) then GF.EndQuestLines(guide.id) end
+			if guide and (guide.category or "Leveling") == "Leveling" and not afterRun then GF.EndQuestLines(guide.id) end
 		end
 		empty.Glyph:SetTexture(Theme.Media(glyph))
 		W.Color(empty.Glyph, color)
@@ -3910,7 +4048,7 @@ GF.Part(function(GF)
 
 	local function draggable(frame)
 		if not GF.live then return frame end
-		ns.DragWindow(frame, F, { locked = function() return ns.Get("ui.locked") end, onStop = function() GF.DragStop() end })
+		ns.DragWindow(frame, F, { locked = function() return ns.Get("ui.locked") end, onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
 		return hoverable(frame)
 	end
 
@@ -4176,11 +4314,23 @@ GF.Part(function(GF)
 		for _, c in ipairs({ nav.Menu, nav.UnskipAll, nav.Skip, nav.Steps, nav.Title }) do chrome[#chrome + 1] = c end
 		for _, c in ipairs(nav.psButtons) do chrome[#chrome + 1] = c end
 
-		-- Body
-		body = CreateFrame("Frame", nil, F)
-		body:SetPoint("TOPLEFT", nav, "BOTTOMLEFT", 0, 0)
-		body:SetPoint("TOPRIGHT", nav, "BOTTOMRIGHT", 0, 0)
-		body:SetHeight(100)
+		-- Body: the parts under the bars, the scroll child of an area of its
+		-- own (GF.bodyView). Under the height cap the area is the body's own
+		-- size and nothing moves; past it (the class card, an open tip, the
+		-- journey, While you're here on top of the goals) the window stops at
+		-- the cap and the whole body scrolls inside it (#3007; sizeWindow).
+		local bodyView = W.Scroll(F)
+		bodyView:EnableMouseWheel(false)
+		bodyView:SetScript("OnMouseWheel", function(self, delta)
+			W.ScrollTo(self, min(self:GetVerticalScroll() - delta * CARD.scrollStep, max(0, (self.psContent or 0) - (self.psView or 0))))
+			if UI.NameTargets and GF.live then UI.NameTargets.Refresh() end
+		end)
+		bodyView:SetPoint("TOPLEFT", nav, "BOTTOMLEFT", 0, 0)
+		bodyView:SetPoint("TOPRIGHT", nav, "BOTTOMRIGHT", 0, 0)
+		bodyView:SetHeight(100)
+		GF.bodyView = bodyView
+		body = W.ScrollChild(bodyView, CreateFrame("Frame", nil, bodyView))
+		body:SetSize(F:GetWidth() or 1, 100)
 
 		card = CreateFrame("Frame", nil, body)
 		Anim.Anchor(card, "TOPLEFT", body, "TOPLEFT", 0, 0)
@@ -4205,8 +4355,19 @@ GF.Part(function(GF)
 		person.Hover:SetTexture(Theme.Media("white"))
 		person.Hover:SetAllPoints(person)
 		W.Painter(person.Hover, function(t)
-			local r, g, b, a = Theme.Wash("hover")
-			t:SetVertexColor(r, g, b, a * 0.7)
+			local kit = Theme.Kit and Theme.Kit()
+			t:ClearAllPoints()
+			if kit and kit.headerSub then
+				-- Keep Forever's focus hover wash inside the indented Tier 2
+				-- subheader and strictly above its bottom bronze bar (+8).
+				t:SetPoint("TOPLEFT", person, "TOPLEFT", 6, -2)
+				t:SetPoint("BOTTOMRIGHT", person, "BOTTOMRIGHT", -4, 8)
+				t:SetVertexColor(1, 1, 1, 0.08)
+			else
+				t:SetAllPoints(person)
+				local r, g, b, a = Theme.Wash("hover")
+				t:SetVertexColor(r, g, b, a * 0.7)
+			end
 		end)
 		person.Hover:Hide()
 		-- The arrow on this person: the accent selection bar (GF.PaintMark).
@@ -4308,6 +4469,9 @@ GF.Part(function(GF)
 		-- Along the way: goals of along steps the route has passed. Shown only
 		-- while one is open (fillAlong).
 		along = CreateFrame("Frame", nil, body)
+		-- Its rows by name on it, for a skin's or a layout's hooks (Theme.GuideParts().along.Rows), as
+		-- While you're here's (here.Rows) and the steps before's (last.Rows) are.
+		along.Rows = alongRows
 		along.Rule = W.Divider(along)
 		along.Rule:SetPoint("TOPLEFT", along, "TOPLEFT", PAD, 0)
 		along.Rule:SetPoint("TOPRIGHT", along, "TOPRIGHT", -PAD, 0)
@@ -4477,22 +4641,12 @@ GF.Part(function(GF)
 		local function act(b) if b.psAction then b.psAction() end end
 		empty.Primary = W.Button(empty, "", act, { primary = true, width = 168 })
 		empty.Secondary = W.Button(empty, "", act, { width = 168 })
-		-- A finished leveling guide's quests left in the log (GF.EndQuestLines):
-		-- links in the accent under the text, each opening its list.
-		empty.Carried = W.Link(empty, "", act, { role = "note" })
-		empty.Carried.psTip = L["A later guide of your route hands these in: keep them. Click to see each with its guide."]
-		empty.Carried:Hide()
+		-- A finished leveling guide's quests no guide of the route uses
+		-- (GF.EndQuestLines): a link in the accent among the page's links.
 		empty.Stray = W.Link(empty, "", act, { role = "note" })
 		empty.Stray.psTip = L["No guide of your route takes, works or hands these in. Click to see them and keep or abandon each."]
 		empty.Stray:Hide()
 		empty.act = act
-
-		-- What the guide's conditions left out (GF.EndQuestLines), under the links.
-		empty.LeftOut = T(empty, "note", "textMuted")
-		empty.LeftOut:SetJustifyH("CENTER")
-		empty.LeftOut:SetWordWrap(true)
-		empty.LeftOut:SetSpacing(3)
-		empty.LeftOut:Hide()
 
 		-- The guide's progress with its percent, at the bottom.
 		foot = CreateFrame("Frame", nil, F)
@@ -4535,7 +4689,7 @@ GF.Part(function(GF)
 		chrome[#chrome + 1] = grip
 
 		GF.parts = {
-			strip = strip, nav = nav, body = body, card = card, person = person, tip = tip, after = after,
+			strip = strip, nav = nav, body = body, view = GF.bodyView, card = card, person = person, tip = tip, after = after,
 			along = along, upnext = upnext, empty = empty, band = band, banner = banner, foot = foot, line = foot.Line, here = GF.here,
 			goals = goals, last = card.Last,
 		}
@@ -4586,10 +4740,10 @@ GF.Part(function(GF)
 				end
 				-- The While you're here rows too (not an off-route timer's): the
 				-- click targets the row's mob or NPC, then points the arrow there.
-				-- Only a row whole inside the body: a window kept on the screen
-				-- clips its lower lines (sizeWindow).
+				-- Only a row whole inside the body's area: past the cap, or a
+				-- window kept on the screen, the body scrolls in it (sizeWindow).
 				local here = GF.here
-				local bb, bt = body:GetBottom(), body:GetTop()
+				local bb, bt = GF.bodyView:GetBottom(), GF.bodyView:GetTop()
 				for _, r in ipairs(here and here:IsShown() and here.Rows or {}) do
 					local v = r.psView
 					local rb, rt = r:GetBottom(), r:GetTop()
@@ -4713,13 +4867,17 @@ GF.Part(function(GF)
 		end))
 		ns.On("STEP_CHANGED", whenReady(GF.Render))
 		ns.On("STEP_UPDATED", whenReady(GF.Update))
-		ns.On("AUCTION_BUYS_CHANGED", whenReady(GF.Refill))
+		-- Not when every auction list reads as it did (`same`): a step change
+		-- judges them again, and they mostly read the same (a card refill each).
+		ns.On("AUCTION_BUYS_CHANGED", whenReady(function(arrived, same)
+			if not same then GF.Refill(arrived) end
+		end))
 		ns.On("PARTY_PROGRESS", whenReady(GF.Update))
 		-- The finished quests to hand in elsewhere changed off the step (RoutePlan, #3568): the row follows.
 		ns.On("CARRIED_CHANGED", whenReady(GF.Update))
 		-- A finished guide's card counts the quests in the log (GF.EndQuestLines):
 		-- one taken, handed in or abandoned paints it afresh. Only on that card.
-		ns.RegisterEvent("QUEST_LOG_UPDATE", function()
+		ns.On("QUEST_LOG_REFRESH", function()
 			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() then GF.Render() end
 		end)
 		-- Into or out of the zone of the guide the complete page offers next: its heading follows ("You're in
@@ -4773,6 +4931,11 @@ GF.Part(function(GF)
 
 		ns.RegisterEvent("PLAYER_CONTROL_LOST", function() GF.TaxiChanged() end)
 		ns.RegisterEvent("PLAYER_CONTROL_GAINED", function() GF.TaxiChanged() end)
+
+		-- The docked action buttons (QoL/Buttons.lua): the target button moved
+		-- on to another name, and the row's strip came, went or changed height.
+		ns.On("TARGET_AIM", whenReady(function() GF.PaintAim() end))
+		ns.On("ACTION_DOCK", whenReady(function() GF.Layout() end))
 	end
 	-- A copy builds its window once every part is in (GF.Copy); the live
 	-- window, at init.

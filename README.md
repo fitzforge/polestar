@@ -204,8 +204,9 @@ Forever's by Cillian Berragan) and a travel planner, quest markers on the map,
 gear advice on tooltips, quest rewards and bags, a search for where any item, mount or pet comes from, a dungeon
 quest journal, rare alerts and the quality-of-life helpers a long leveling
 session needs. Its interface and its guides read in English, German, French,
-Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean and
-Chinese (simplified and traditional).
+Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean,
+Chinese (simplified and traditional) and Turkish (picked with
+`/polestar language trTR`: there is no Turkish game client).
 
 Every race plays its own starting zone (to about level 11 to 14, the Night
 Elves with Darkshore to 15, the Skyborne to about 15), then all the Horde
@@ -594,8 +595,8 @@ its source is in [apps/client](apps/client).
   in the guide window's menu to open a guide for every completed quest in your log,
   including those another guide hands in, with stops ordered by estimated
   travel time. Known places keep their waypoints when a travel estimate is
-  missing; unknown places are listed for manual hand-in. When the count is
-  zero, the menu shows **None to hand in**. You can also open `/polestar questlog`,
+  missing; unknown places are listed for manual hand-in. With none to hand
+  in, the menu leaves the row out. You can also open `/polestar questlog`,
   choose **Finished quests you're still carrying**, then **Guide me**.
   When you finish a guide, its end window
   says which quests in your log carry on to later guides and which aren't
@@ -627,6 +628,9 @@ its source is in [apps/client](apps/client).
   worn, a line points to a merchant or repairer on the way ("Repair before
   heading out: gear at 22%"), once per town visit (Options, Guide, Window,
   Dynamic Questing, Sell and repair reminders).
+  While the guide window is hidden, a new suggestion shows as a small toast
+  near the top of the screen; turn that off and only the window lists it
+  (Options, Guide, Window, Dynamic Questing, "Toast for a new suggestion").
 - **Group quests are your call.** At a quest a guide marks as a group quest,
   the guide window asks: Skip it keeps to the solo route, Do it with a group
   takes it on. "Group quests" (Options, Guide, Automation) can answer them
@@ -768,13 +772,13 @@ its source is in [apps/client](apps/client).
   Click the spot again to let it go.
 - **Nearby services.** `/polestar near repair` (trainer, a profession,
   class, weapon, reagents, vendor, food, general, arrows, bullets, ranged,
-  innkeeper,
-  bank, mailbox, auction, flight, stable) points the arrow at the quickest one to
-  reach, naming a vendor's trade; the map's tracking menu and the guide
-  window's Nearby services button list them, the button with a page of
-  vendors (food and drink, general goods, and the ammunition and bows or guns your class
-  can use) and one of the weapons a weapon master can teach you. Once you get there,
-  the arrow is back on the guide.
+  innkeeper, bank, mailbox, auction, flight, stable, battlemaster) points
+  the arrow at the quickest one to reach, naming a vendor's trade; the
+  map's tracking menu and the guide window's Nearby services button list
+  them, the button with a page of vendors (food and drink, general goods,
+  and the ammunition and bows or guns your class can use) and one of the
+  weapons a weapon master can teach you. Once you get there, the arrow is
+  back on the guide.
 - **OpenMap.** On [OpenMap](https://www.curseforge.com/wow/addons/openmap)'s
   seamless world map the trail dots carry on across zone borders and show on
   the whole-world view too. OpenMap's menu has a "Polestar trail dots" switch.
@@ -1343,11 +1347,12 @@ the gamepad interface is on.
 | `path` | Choose where to level next, where a guide offers a choice of route |
 | `route` | Show the travel route to the current target |
 | `skipleg` | Skip the travel route's current leg (a Hearthstone, flight or portal: plan the rest without it; a walk or lift: mark it done) |
-| `near <service>` | Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master |
+| `near <service>` | Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight, stable master or battlemaster |
 | `way <x> <y> [label]` | Point the arrow at x y on your current map (no argument clears it) |
 | `arrow show\|hide\|reset` | The waypoint arrow (drag it to move it); while the guide hides it (**Hide the arrow with the guide**) or Polestar is hidden, these commands, `way` and `near` say so |
 | `unlock`, `lock` | Move Polestar's frames: a box over the guide window, the arrow, the buttons, the alerts and the trackers to drag where you want them, with a grid and snapping; arrow keys nudge the one you clicked, right-click puts one back. `unlock` again, `lock`, Escape or a fight locks them |
 | `reset` | Clear ticks and skips for the current guide |
+| `resetall` | Reset everything: clear every tick and skip for the current guide, also those before your last quest progress, then start at the first quest you can take (the guide menu's Reset everything) |
 | `pause [on\|off]`, `resume` | Pause the guide: the arrow, the guide window and its nudges step aside, and it resumes by itself when you leave the dungeon alive; `resume` ends it early |
 | `xp` | XP per hour, time to level and level splits |
 | `bags` | Free bag slots and the cheapest junk |

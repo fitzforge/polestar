@@ -340,21 +340,23 @@ local BUILTIN = {
 					search = "flight path distance, flight master detour, flight path, flight master, taxi, detour, distance, out of the way, how far, seconds, getfp",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereFlights")) end },
 			} },
-		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
-			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
-			search = "chime, sound, audio, ding, alert",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- Its home is Setup > General > Sounds (UI/Sounds.lua), with every sound's.
+		W.Ref("toggle", "behavior.whileHereSound", { label = L["Sound for a new suggestion"] }),
 		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
 			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
 			search = "step key, target, targetexact, keybind, binding",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
-		-- stays. It has no look of its own (the theme's, the shared toast style).
+		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): whether it
+		-- shows, and how long it stays. It has no look of its own (the theme's, the shared toast style).
+		{ kind = "toggle", key = "behavior.whileHereToast", label = L["Toast for a new suggestion"], new = "0.4.5",
+			help = L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."],
+			search = "toast, card, popup, pop-up, notification, hidden window, while you're here, dynamic questing",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
 		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
 			format = function(v) return L["%d s"]:format(v) end,
 			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
 			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
+			disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereToast")) end },
 		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default. The rune stop
 		-- (Nav/RuneStop.lua, #3547) needs it on too, so its sentence is here: off, a Mage would not know why.
 		{ kind = "toggle", key = "behavior.whileHereVendors", label = L["Sell and repair reminders"], new = "0.4.0",
@@ -487,7 +489,7 @@ local BUILTIN = {
 		H({ kind = "toggle", key = "nav.arrowEta", label = L["Arrival time"], help = L["Estimated time under the distance."], search = "eta, time left, travel time, minutes, show arrival time" }),
 		{ kind = "dropdown", key = "nav.distanceUnit", label = L["Distances"], help = L["How the arrow, map tooltips, rares and the death helper show distances."], search = "units, yards, metres, meters, metric, distance, distances",
 			choices = { { value = "yards", label = L["Yards (the game's unit)"] }, { value = "metres", label = L["Metres"] } } },
-		H({ kind = "toggle", key = "nav.arrivalSound", label = L["Arrival sound"], help = L["A soft chime when you reach a waypoint."], search = "sound, chime, audio, ding, arrival sound" }),
+		W.Ref("toggle", "nav.arrivalSound"),
 		H({ kind = "button", button = L["Reset"], label = L["Reset arrow position"], help = L["Back to the top of the screen. Drag the arrow to move it."],
 			onClick = function() if ns.Nav and ns.Nav.ResetArrowPosition then ns.Nav.ResetArrowPosition() end end,
 			needs = function() return ns.Nav and ns.Nav.ResetArrowPosition end }),
@@ -638,12 +640,21 @@ do
 			needs = function() return Theme.IsEllesmere() end },
 	} }, true)
 end
-add({ page = L["Integrations"], section = "Spoken", controls = {
-	{ kind = "toggle", key = "behavior.spokenDelay", label = L["Wait for Spoken"],
-		help = L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
-		search = "voice, narration, read aloud, dialogue, delay",
-		needs = function() return ns.Compat.AddOnPresent("Spoken_Quests") end },
-} }, true)
+-- The wait for a voiceover addon (Automation.VoiceAddon): the section and
+-- its switch name the one installed, Spoken first (its strings kept as they
+-- were, so their translations stay). Read through a guard like the other core
+-- modules here: a test that loads part of the core has no Automation.
+do
+	local function voiceAddon() return ns.Automation and ns.Automation.VoiceAddon and ns.Automation.VoiceAddon() end
+	local wayfarer = voiceAddon() == "WayfarerRU"
+	add({ page = L["Integrations"], section = wayfarer and "Wayfarer" or "Spoken", controls = {
+		{ kind = "toggle", key = "behavior.spokenDelay", label = wayfarer and L["Wait for Wayfarer"] or L["Wait for Spoken"],
+			help = wayfarer and L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."]
+				or L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
+			search = "voice, narration, read aloud, dialogue, delay",
+			needs = function() return voiceAddon() ~= nil end },
+	} }, true)
+end
 
 ---------------------------------------------------------------------------
 -- Custom pages: Recorder status and About
@@ -776,7 +787,7 @@ local UPDATE = { kind = "toggle", key = "update.card", label = L["Tell me when a
 -- load, so a change asks for a /reload (Later keeps the choice for the next one).
 local LANGUAGE = { kind = "dropdown", label = L["Language"], new = "0.4.3",
 	help = L["The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload."],
-	search = "language, languages, english, german, deutsch, french, spanish, russian, korean, chinese, portuguese, translation, translated, locale",
+	search = "language, languages, english, german, deutsch, french, spanish, russian, korean, chinese, portuguese, turkish, türkçe, translation, translated, locale",
 	get = function() return ns.Language and ns.Language.Get() or "game" end,
 	set = function(v)
 		local Lang = ns.Language
@@ -789,8 +800,8 @@ local LANGUAGE = { kind = "dropdown", label = L["Language"], new = "0.4.3",
 	choices = function()
 		local names = {
 			game = L["Follow the game"], enUS = L["English"], deDE = L["German"], esES = L["Spanish (Spain)"], esMX = L["Spanish (Latin America)"],
-			frFR = L["French"], koKR = L["Korean"], ptBR = L["Portuguese (Brazil)"], ruRU = L["Russian"], zhCN = L["Simplified Chinese"],
-			zhTW = L["Traditional Chinese"],
+			frFR = L["French"], koKR = L["Korean"], ptBR = L["Portuguese (Brazil)"], ruRU = L["Russian"], trTR = L["Turkish"],
+			zhCN = L["Simplified Chinese"], zhTW = L["Traditional Chinese"],
 		}
 		local list = {}
 		for _, code in ipairs(ns.Language and ns.Language.CHOICES or {}) do list[#list + 1] = { value = code, label = names[code] or code } end
@@ -1003,7 +1014,8 @@ add({ page = L["Guiding Stars"], key = "thanks", icon = "star", order = 80, subt
 add({ page = REC, key = "recorder", icon = "record", order = 90, subtitle = L["The data recorder for guide authors."], custom = buildRecorder }, true)
 add({ page = ABOUT, key = "about", icon = "info", order = 100, subtitle = L["Why Polestar exists, its commands and its credits."], custom = buildAbout }, true)
 -- Setup > General (key "language": the old key "general" still reaches Look > Guide window, ALIASES).
-add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows."],
+-- Its Sounds (UI/Sounds.lua) come after the language.
+add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows and the sounds it plays."],
 	section = L["Language"], controls = { LANGUAGE } }, true)
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).
@@ -1093,7 +1105,7 @@ local function available(c)
 	if c.kind == "binding" then return ns.Gamepad ~= nil and ns.Gamepad.BindingRow ~= nil end
 	-- A toggle, slider, dropdown or cards with get/set and no key holds state
 	-- that is no setting (per character, or a preset the cards' get recognises).
-	if (c.kind == "toggle" or c.kind == "slider" or c.kind == "dropdown" or c.kind == "cards") and not c.key and c.get and c.set then return true end
+	if (c.kind == "toggle" or c.kind == "slider" or c.kind == "dropdown" or c.kind == "cards" or c.kind == "text") and not c.key and c.get and c.set then return true end
 	return ns.GetDefault and ns.GetDefault(c.key) ~= nil
 end
 
@@ -1144,6 +1156,8 @@ local function makeControl(parent, c)
 	elseif c.kind == "cards" then
 		local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
 		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+	elseif c.kind == "text" then
+		w = W.TextRow(parent, labelOf(c), c.key, c.help, { get = c.get, set = c.set, tip = c.tip })
 	elseif c.kind == "color" then
 		w = W.Swatch(parent, labelOf(c), c.key, c.help, { shown = c.shown, source = c.source, linked = c.linked, alpha = c.alpha })
 	elseif c.kind == "button" then
@@ -1507,10 +1521,15 @@ end
 -- Why a setting is off, for its tooltip: its section's toggle, or the
 -- on/off it depends on (the parent a child follows, the row an extra is on).
 local function whyOff(c)
-	-- A row that says why its own test turns it off (c.offWhy).
+	-- A row that says why its own test turns it off (c.offWhy; a function may
+	-- name no reason, and the ones below are asked).
 	if c.offWhy and c.disabled then
 		local ok, off = pcall(c.disabled)
-		if ok and off then return type(c.offWhy) == "function" and c.offWhy() or c.offWhy end
+		if ok and off then
+			local why = c.offWhy
+			if type(why) == "function" then why = why() end
+			if why then return why end
+		end
 	end
 	local s = c.psSection
 	if s and s.toggle ~= c and sectionOff(s) then return string.format(L["Turn on %s first."], labelOf(s.toggle) or "") end
@@ -1946,7 +1965,7 @@ do
 			else
 				if nest then placed[c] = true end
 				local w = rowOf(view, c)
-				if not S.two or c.wide or c.kind == "cards" then
+				if not S.two or c.wide or c.kind == "cards" or c.kind == "text" then
 					Lay.close(S)
 					Lay.openKids(S)
 					Lay.endRun(S)
@@ -2885,12 +2904,13 @@ local function searchTokens(c)
 	addWords(w, f, label, FIELD.LABEL, true)
 	-- What names it whole (scoreOf's WEIGHT.COVER): its label's words, its English
 	-- label's and each of its search terms' of two words or more (one word is
-	-- a hint, not a name), filler aside.
+	-- a hint, not a name), filler and Polestar's own name aside (every setting
+	-- here is Polestar's: "sounds" names Polestar sounds).
 	local function cover(text, least)
 		local list = {}
 		for word in fold(text):gmatch("[%w\128-\255]+") do
 			word = SPELLING[word] or word
-			if not FILLER[word] then list[#list + 1] = word end
+			if not FILLER[word] and word ~= "polestar" then list[#list + 1] = word end
 		end
 		if #list >= least then s.covers[#s.covers + 1] = list end
 	end
@@ -2941,8 +2961,12 @@ do
 	end
 end
 
--- A query word and what it made of each word met so far (kinds), kept
--- across keystrokes: typing on changes only the last word.
+-- A query word and what it made of each word met so far, kept across
+-- keystrokes and searches: typing on changes only the last word. Its kinds
+-- of the word index's words (Index.search.list) are one byte each in m.vk
+-- (Index.vocabKinds), any other word's in m.kinds: a table entry for each of
+-- the index's thousands of words held about 130 KiB a query word, so a few
+-- searches held megabytes.
 local memo, memoCount = {}, 0
 local function wordMemo(q)
 	local m = memo[q]
@@ -2956,23 +2980,51 @@ local function wordMemo(q)
 end
 
 -- 4 the whole word, 3 its start, 2 a typo off, 1 inside it, 0 no match.
-local function kindOf(m, t)
-	local k = m.kinds[t]
-	if k then return k end
-	local q, lq = m.q, m.n
-	if t == q then
-		k = 4
-	elseif #t > lq and find(t, q, 1, true) == 1 then
-		k = 3
-	elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
-		k = 2
-	elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
-		k = 1
-	else
-		k = 0
+local kindOf
+do
+	local S = Index.search
+	local function kindIs(m, t)
+		local q, lq = m.q, m.n
+		if t == q then
+			return 4
+		elseif #t > lq and find(t, q, 1, true) == 1 then
+			return 3
+		elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
+			return 2
+		elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
+			return 1
+		end
+		return 0
 	end
-	m.kinds[t] = k
-	return k
+
+	function kindOf(m, t)
+		if m.vkVersion == S.version then
+			local i = S.at[t]
+			if i then return byte(m.vk, i) end
+		end
+		local k = m.kinds[t]
+		if k then return k end
+		k = kindIs(m, t)
+		m.kinds[t] = k
+		return k
+	end
+
+	-- m's kind of every word of the index, in m.vk (worked out once a version
+	-- of the index; Index.search's list and at come with its words).
+	local CHAR = { [0] = "\0", "\1", "\2", "\3", "\4" }
+	function Index.vocabKinds(m)
+		if m.vkVersion == S.version then return end
+		local list, kinds, buf = S.list, m.kinds, {}
+		for i = 1, #list do
+			local t = list[i]
+			buf[i] = CHAR[kinds[t] or kindIs(m, t)]
+		end
+		m.vk, m.vkVersion = table.concat(buf), S.version
+		-- Its entries for the index's words are in m.vk now.
+		for t in pairs(kinds) do
+			if S.at[t] then kinds[t] = nil end
+		end
+	end
 end
 
 local qwords, qfiller, qpairs, qsyn, qstem, seen = {}, {}, {}, {}, {}, {}
@@ -3062,7 +3114,9 @@ end
 local function scoreOf(c, nw)
 	local s = searchTokens(c)
 	local tw, tf = s.words, s.fields
-	local total, bonus, fill = 0, qwords.onoff and c.kind == "toggle" and WEIGHT.SWITCH or 0, 0
+	-- c.switch: a row that turns something on or off though it is no toggle (the guide window's
+	-- presets, whose Standard card turns Atlas off).
+	local total, bonus, fill = 0, qwords.onoff and (c.kind == "toggle" or c.switch) and WEIGHT.SWITCH or 0, 0
 	for i = 1, nw do
 		local m, filler, best, phrase = qwords[i], qfiller[i], 0, 0
 		local pair = qpairs[i]
@@ -3224,7 +3278,14 @@ do
 				end
 			end
 		end
-		S.words, S.dirty = words, false
+		-- Its words in a list and each one's place there: a query word's kinds
+		-- of them are bytes in that order (Index.vocabKinds).
+		local list, at = {}, {}
+		for w in pairs(words) do
+			list[#list + 1] = w
+			at[w] = #list
+		end
+		S.words, S.list, S.at, S.dirty = words, list, at, false
 		S.built = Index.get()
 		S.version = S.version + 1
 		return words
@@ -3233,6 +3294,13 @@ do
 		local m = qwords[i]
 		local words = wordIndex()
 		if m.cands and m.candsVersion == S.version then return m.cands end
+		Index.vocabKinds(m)
+		for _, forms in ipairs(qforms) do
+			local own = forms[i]
+			if own then
+				for _, sm in ipairs(own) do Index.vocabKinds(sm) end
+			end
+		end
 		local set, inside, said = {}, nil, false
 		for t, list in pairs(words) do
 			local k = kindOf(m, t)

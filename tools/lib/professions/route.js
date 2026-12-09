@@ -9,7 +9,9 @@
 // never levelled a profession):
 //   Learn <Profession>            train <Profession> Apprentice (the nearest trainer)
 //   Buy a <tool>                  buy <tool> x1 nearest, where the route says (at the first trainer visit)
-//   Buy N <vendor good>           buy <item> xN nearest: a section's vendor goods at its first need
+//   Buy N <vendor good>           buy <item> xN nearest: a list's vendor goods at its first section; again in each
+//                                 later group's section `when !has <item> xN` (that group's own need), for a
+//                                 player who joined past the first
 //   Get N <material>              the material's ways as choice rows: `collect … gather` with the gathering
 //                                 guides' areas, `collect … nearest` farm spots, `auction`; sized to the
 //                                 crafts up to the next trainer visit (gets of one material merge across
@@ -588,6 +590,7 @@ function routeGuide(name, data, opts = {}) {
 	// the `when` line it replaces and its replacement).
 	const afterLearn = new Map();
 	const bandSteps = (b, sec) => {
+		catchUps(b);
 		const spell = b.recipe || b.make;
 		const fromQuest = recipes.get(spell).recipeItem && (b.quests || []).length;
 		if (!fromQuest) learnStep(b, sec);
@@ -732,7 +735,12 @@ function routeGuide(name, data, opts = {}) {
 		const verb = P === 'Cooking' ? 'Cook' : 'Craft';
 		if (band.make || counted) {
 			const title = `${verb} ${D.crafts(band.count, r.name)}${keep}`;
-			step(band.make ? 'make' : 'craft', title, { tip, lines: [`  craft ${r.spell} x${band.count}`], extra: { band } });
+			// A kept craft whose product the route also gets (Light Leather, later gathered or bought): its count alone
+			// is met by leather in the bags however it got there, bought ahead on the shopping list or skinned, and the
+			// step passed with none of its skill (#5401). Its skill goal holds it until the band's skill too.
+			const got = band.keep && r.item && (route.materials || {})[r.item];
+			const lines = [`  craft ${r.spell} x${band.count}`, ...(got ? [`  skill ${P} ${band.to}`] : [])];
+			step(band.make ? 'make' : 'craft', title, { tip, lines, extra: { band } });
 		} else step('craft', `${verb} ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
 		if (!band.make) {
 			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k), route) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice(), only: curOnly });
@@ -740,8 +748,65 @@ function routeGuide(name, data, opts = {}) {
 			disenchantTo = null;
 		}
 		lastFocus = r.focus || null;
-		if (r.item) stock.set(r.item, (stock.get(r.item) || 0) + band.count * (r.itemCount || 1));
+		if (r.item) {
+			stock.set(r.item, (stock.get(r.item) || 0) + band.count * (r.itemCount || 1));
+			madeIn.set(r.item, sectionNo());
+		}
 		if (tool) tools.add(r.item);
+	};
+	// A part a band uses that an earlier section made and kept (Cured Light Hides from 30-40 for the pants at 70): a
+	// player who sold or used them, skipped those steps or loads the guide past that section has none, so the
+	// band's part is made again first: the maker's materials, its recipe if unknown, its station, its craft. Each
+	// step holds only while the bags hold fewer than the band needs (`!has`), so everyone who kept them never sees
+	// them (#4930). A part made from another kept part (Unstable Triggers from Solid Blasting Powder) makes that one
+	// first, under both conditions. A part also got (Light Leather) is the section's own get, not made again.
+	const madeIn = new Map(); // part -> the section that last crafted it
+	const catchUps = (band) => {
+		const here = sectionNo();
+		let any = false;
+		const again = (item, n, gate) => {
+			const r = recipes.get(madeHere(prof, item, route));
+			const crafts = Math.ceil(n / (r.itemCount || 1));
+			const also = [...gate, `!has ${item} x${n}`];
+			const why = `For ${D.crafts(crafts, r.name)}, if yours are gone.`;
+			const tip = why.length <= TIP_MAX ? why : 'Only if the ones made earlier are gone.';
+			for (const rg of r.reagents || []) {
+				const k = rg.item;
+				const need = rg.count * crafts;
+				if (route.materials[k]) {
+					if (vendorOnly(k)) step('catchup', `Buy ${countOf(need, k)}`, { tip, also, lines: [`  buy ${k} x${need} nearest`] });
+					else step('catchup', `Get ${countOf(need, k)}`, { tip, also, lines: getLines(k, need) });
+				} else if (madeHere(prof, k, route) !== undefined) again(k, need, also);
+				else throw new Error(`${P}: ${r.name} needs ${itemName(k)}, which the route neither gets nor makes`);
+			}
+			const first = taughtAt.get(r.spell);
+			// Not on a fork way that holds only while the recipe is known (as learnStep's repeat).
+			if (first && !when.includes(`knows ${r.spell}`)) step('catchup', first.lines.some((l) => /^ {2}use /.test(l)) ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, also: [...also, `!knows ${r.spell}`], lines: first.lines });
+			if (r.focus) {
+				const camp = r.focus === 'Cooking Fire';
+				const lines = camp ? [...stationLines(r.focus).map((l) => `${l} either`), `  use ${CAMPFIRE_KIT} either`] : stationLines(r.focus);
+				step('catchup', `Go to ${article(r.focus)} ${r.focus.toLowerCase()}`, { also, lines });
+			}
+			step('catchup', `Craft ${D.crafts(crafts, r.name)}`, { tip: 'Only if the ones made earlier are gone.', also, lines: [`  craft ${r.spell} x${crafts}`] });
+			any = true;
+		};
+		const parts = Object.entries(band.mats || {})
+			.map(([k, n]) => [Number(k), n])
+			.filter(([item]) => !route.materials[item] && madeHere(prof, item, route) !== undefined && madeIn.has(item) && madeIn.get(item) !== here);
+		// A part another of these parts is made from goes last (the bombs' Solid Blasting Powder after their Unstable
+		// Triggers): making the triggers uses powder, and the powder's own step then tops up what that left short.
+		const usedBy = (item, list) => list.some(([o]) => o !== item && recipes.get(madeHere(prof, o, route)).reagents.some((g) => g.item === item));
+		for (let left = parts; left.length; ) {
+			const next = left.filter(([i]) => !usedBy(i, left));
+			const now = next.length ? next : left;
+			for (const [item, n] of now) again(item, n, []);
+			left = left.filter((x) => !now.includes(x));
+		}
+		// The band's own craft goes to its station again: a player who kept the parts never stood at the catch-up's.
+		if (any) {
+			lastKind = null;
+			lastFocus = null;
+		}
 	};
 	const questSteps = (band, sec) => {
 		for (const q of band.quests || []) {
@@ -772,7 +837,7 @@ function routeGuide(name, data, opts = {}) {
 		const w = route.materials[k];
 		return !!w && w.length === 1 && w[0] === 'vendor';
 	};
-	// One Get step per material a group of bands needs (vendor goods are a section's; parts come from the bags).
+	// One Get step per material a group of bands needs (vendor goods are bought by vendorSteps; parts come from the bags).
 	const getSteps = (group) => {
 		const need = new Map(); // item -> { n }
 		const add = (k, n) => need.set(k, { n: ((need.get(k) || {}).n || 0) + n });
@@ -791,8 +856,11 @@ function routeGuide(name, data, opts = {}) {
 			}
 			const bar = !!(areasFor(item) || {}).smelt;
 			const why = forWhat(group, item, bar);
-			const own = spare ? ` ${spare} more come from your own crafts.` : '';
-			step('get', `Get ${countOf(n, item)}`, { tip: (why + own).length <= TIP_MAX ? why + own : why, lines: getLines(item, n), extra: { items: [{ item, count: n }], bands: group } });
+			// Its goals count what the bags must hold, the crafts' kept ones too: counting the get alone, the 35
+			// Light Leather kept from the craft met "Get 25 Light Leather" before any was got (#5401). The tip says
+			// so where it fits ("For 20 Embossed Leather Gloves; your 35 count too.").
+			const own = spare ? `${why.replace(/\.$/, '')}; your ${spare} count too.` : why;
+			step('get', `Get ${countOf(n, item)}`, { tip: own.length <= TIP_MAX ? own : why, lines: getLines(item, n + spare), extra: { items: [{ item, count: n, held: spare }], bands: group } });
 		}
 	};
 	// A get's why line: the crafts it is for (each recipe once), and the plans a quest hands over for it.
@@ -806,10 +874,12 @@ function routeGuide(name, data, opts = {}) {
 		const extra = bar ? ' The bars, not the ore.' : '';
 		return text.length + extra.length <= TIP_MAX ? text + extra : text;
 	};
-	// A list's vendor goods, bought at one stop before its first craft.
+	// A list's vendor goods, bought at one stop before its first craft; with `restock`, a later group's, each
+	// step only while the bags hold fewer than the group needs (`when !has`): the player who bought the list's
+	// up front carries them on and passes it, one who joined past the first section is told (#5199).
 	// Bands for some characters only (`only`) buy for those: one stop per set of characters, theirs.
 	// Every character's bands (no `only`) are bought with each set's when the sets cover every race: one stop each.
-	const vendorSteps = (all) => {
+	const vendorSteps = (all, restock = false) => {
 		const was = curOnly;
 		const sets = [...new Set(all.map((b) => b.only || null))];
 		const covered = new Set(sets.filter(Boolean).flatMap(onlyRaces));
@@ -819,7 +889,7 @@ function routeGuide(name, data, opts = {}) {
 			curOnly = onlyJoin(was, only) || null;
 			const need = new Map();
 			for (const b of list) for (const [k, n] of Object.entries(b.mats || {})) if (vendorOnly(k)) need.set(Number(k), (need.get(Number(k)) || 0) + n);
-			for (const [item, n] of need) step('buy', `Buy ${countOf(n, item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`] });
+			for (const [item, n] of need) step('buy', `Buy ${countOf(n, item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`], also: restock ? [`!has ${item} x${n}`] : [] });
 		}
 		curOnly = was;
 	};
@@ -903,8 +973,9 @@ function routeGuide(name, data, opts = {}) {
 				step('learn', `Learn ${x.name}`, { tip: "The trainers teach it, not the book's seller.", lines: [`  learn ${x.spell} npc ${ids.join(',')}`] });
 			}
 			const needs = sec.level > level ? `Needs level ${sec.level} to read.` : null;
-			sellerSteps('buy', sec.by.book, sec.by.vendors, { tip: needs });
-			step('train', `Read ${itemName(sec.by.book)}`, { tip: `It teaches ${sec.rank} ${P} from your bags.`, lines: [...(rankLevel(sec) > 1 ? [`  level ${rankLevel(sec)}`] : []), `  train ${P} ${sec.rank}`] });
+			const read = D.bookRead(P, sec.rank);
+			sellerSteps('buy', sec.by.book, sec.by.vendors, { tip: needs, also: [read.when] });
+			step('train', `Read ${itemName(sec.by.book)}`, { tip: `It teaches ${sec.rank} ${P} from your bags.`, lines: [`  ${read.label}`, ...(rankLevel(sec) > 1 ? [`  level ${rankLevel(sec)}`] : []), `  train ${P} ${sec.rank}`] });
 			const seller = new Set(SIDES.flatMap((s) => sec.by.vendors[s] || []));
 			for (const b of list) {
 				const x = recipes.get(b.recipe || b.make);
@@ -1002,9 +1073,10 @@ function routeGuide(name, data, opts = {}) {
 		trained.add(sec.rank);
 	};
 	const trained = new Set();
-	// A list of bands in order, a section per group: the vendor goods, then per group its gets, the rank when it
-	// is due (after the first gets, so one trip to the trainer trains it and learns the recipe; Apprentice first),
-	// the learns, quests, stations and crafts.
+	// A list of bands in order, a section per group: the list's vendor goods up front, and each later group's
+	// again in its own section for a player who has not got them (the engine passes a section once the skill is
+	// past its end, #5199); per group its gets, the rank when it is due (after the first gets, so one trip to the
+	// trainer trains it and learns the recipe; Apprentice first), the learns, quests, stations and crafts.
 	let prevOnly = null; // the `only` of the last group written
 	const runList = (sec, list) => {
 		curSec = sec;
@@ -1013,7 +1085,7 @@ function routeGuide(name, data, opts = {}) {
 			const real = g.filter((b) => !b.make);
 			if (real.length) section(real[0].from, real[real.length - 1].to);
 			if (!trained.has(sec.rank) && sec.rank === 'Apprentice') trainStep(sec);
-			if (i === 0) vendorSteps(list);
+			vendorSteps(i === 0 ? list : g, i > 0);
 			if (g[0].disenchant) return disenchantStep(g[0]);
 			// A group of bands for some characters (`only`): its steps are theirs; a station steps' run starts again.
 			const only = g[0].only || null;

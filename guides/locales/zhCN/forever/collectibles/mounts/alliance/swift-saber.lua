@@ -18,10 +18,10 @@ return {
 	["{npc:4753}, riding trainer"] = "{npc:4753}，骑术训练师",
 
 	-- Step 2: Your free swift saber
-	["Your free swift saber"] = "",
+	["Your free swift saber"] = "免费的迅捷夜刃豹",
 	-- {npc:4730} Lelanai · {quest:99205} Swift as the Wind · {quest:99214} An Epic Ride
-	["{npc:4730} takes {quest:99205} and offers {quest:99214}: talk to each armored saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward."] = "",
-	["pick your swift saber"] = "",
+	["{npc:4730} takes {quest:99205} and offers {quest:99214}: talk to each armored saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward."] = "{npc:4730}接收{quest:99205}并提供{quest:99214}：与骑乘场中每只披甲夜刃豹交谈，然后回到{npc:4730}处，选择你喜欢的一只作为奖励。",
+	["pick your swift saber"] = "挑选你的迅捷夜刃豹",
 
 	-- Step 3: Tiger Riding for other races
 	-- {spell:828} Tiger Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:4730} Lelanai
-	["Your first swift saber is free through the quest above. {npc:4730} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift saber is free through the quest above. {npc:4730} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "通过上面的任务可免费获得第一只迅捷夜刃豹。{npc:4730}出售其他颜色（永久服客户端中每只200金）：想要哪只就买哪只，也可以都不买。",
 	-- {item:18766} Reins of the Swift Frostsaber
 	["{item:18766}, 200g"] = "{item:18766}，200金",
 	-- {item:18767} Reins of the Swift Mistsaber
