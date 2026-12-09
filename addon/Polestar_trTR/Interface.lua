@@ -1117,7 +1117,6 @@ L["Keeps every setting as it is. Install opens again from Settings, or with /pol
 L["Finish"] = "Bitir"
 L["Polestar Install"] = "Polestar Kurulumu"
 L["Simple target button"] = "Basit hedef düğmesi"
-L["Embalming Ichor"] = "Embalming Ichor"
 L["Point at a look to see it here; click it to wear it."] = "Burada görmek için bir temanın üstüne gel; kullanmak için tıkla."
 L["Built in"] = "Yerleşik"
 L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."] = "Gri görevleri ve geride kalmış, tam XP vermeyen, geri dönmesi kazandırdığından fazla zaman alan görevleri dışarıda bırakır. Hâlâ tam XP veren görevler ve sonraki bir görevin gerektirdiği görevler kalır. Rehber penceresi neyi dışarıda bıraktığını söyler."
@@ -6171,3 +6170,4 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["Free mode page"] = "Serbest mod sayfası"
 -- L["The language Polestar shows and the sounds it plays."] = "Polestar'ın gösterdiği dil ve çaldığı sesler."
 -- L["Language, profiles and gamepad."] = "Dil, profiller ve gamepad."
+-- L["Embalming Ichor"] = "Embalming Ichor"
