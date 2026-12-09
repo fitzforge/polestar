@@ -1252,11 +1252,16 @@ local function planBody(p, S)
 			end
 			ops = nil
 		end
+		-- A neighbour past a lift (Travel.LiftHop: the Undercity's south lift, its bottom landing under the top one) is
+		-- reached by the ride only: linked by a walk, a start on the top landing was planned a 10 yd walk to the bottom
+		-- one, the ride left out of the route; on the car, with no floor under the player, the route was planned again
+		-- from outside and the arrow pointed back out to the Ruins' gate for the whole ride.
 		local function near(nd, fn)
 			local nodes = nd.chain.nodes
 			fn(chainV[nd])
-			if nodes[nd.idx - 1] then fn(chainV[nodes[nd.idx - 1]]) end
-			if nodes[nd.idx + 1] then fn(chainV[nodes[nd.idx + 1]]) end
+			local a, b = nodes[nd.idx - 1], nodes[nd.idx + 1]
+			if a and not Travel.LiftHop(a, nd) then fn(chainV[a]) end
+			if b and not Travel.LiftHop(nd, b) then fn(chainV[b]) end
 		end
 		-- Chains that share their way in (Ban'ethil Barrow Den's three, the Stormrage dens' two) list the same nodes: a
 		-- start or target at one is at each, so a walk to a sibling branch goes on down, never out by the mouth and in
@@ -1271,7 +1276,7 @@ local function planBody(p, S)
 		-- On the arrow's live walk to the target (p.liveLeft), a start inside a chain walks on by it alone (below).
 		if startIn and type(p.liveLeft) ~= "number" then twins(startIn, function(v) link(1, v) end) end
 		if targetIn then twins(targetIn, function(v) link(v, 2) end) end
-		if startIn and targetIn and startIn.chain == targetIn.chain then link(1, 2) end
+		if startIn and targetIn and startIn.chain == targetIn.chain and not Travel.LiftHop(startIn, targetIn, true) then link(1, 2) end
 		-- A dock inside a chain (the Deeprun Tram's Stormwind end, down its building past the door, #1242) is
 		-- reached like an inside target: through its nearest node and that node's neighbours only. Which node is the
 		-- data's alone (the dock's spot and floor, the chains): worked out once per dock (Travel.dockChain, emptied
@@ -3227,7 +3232,7 @@ function Travel.Replan(now)
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
-		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py; Travel.MarkSpot(pc, px, py) end
 		return
 	end
 	-- The same way as the live route (a zone or a building crossed on the way): the live route stays and takes the
@@ -3236,7 +3241,7 @@ function Travel.Replan(now)
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
-		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py; Travel.MarkSpot(pc, px, py) end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
 			ns.Fire("ROUTE_CHANGED", legs)
@@ -3244,7 +3249,7 @@ function Travel.Replan(now)
 		return
 	end
 	legsFor = target
-	if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+	if pc then planAt, planC, planX, planY = GetTime(), pc, px, py; Travel.MarkSpot(pc, px, py) end
 	pricePaths()
 	Travel.version = Travel.version + 1
 	if old or legs then ns.Fire("ROUTE_CHANGED", legs) end
@@ -3856,7 +3861,12 @@ local RIDE = { bottom = L["Ride the elevator up"], top = L["Ride the elevator do
 
 -- An approach chain's hop between two neighbouring nodes whose floors lie 20 yd or more apart within 15 yd on the
 -- map is a lift (the Undercity's fixed way in and out, its south lift): the hop becomes a lift ride leg ("Ride the
--- elevator up/down", Transit's lift id and timetable), and the walk to it says "Walk to the lift".
+-- elevator up/down", Transit's lift id and timetable), and the walk to it says "Walk to the lift". `far`: any two
+-- points of a chain 20 yd or more apart in height, however far apart on the map (not one walk: the chain between).
+function Travel.LiftHop(a, b, far)
+	return a.z ~= nil and b.z ~= nil and (a.z - b.z >= 20 or b.z - a.z >= 20)
+		and (far or yards(a.c, a.wx, a.wy, b.c, b.wx, b.wy) <= 15)
+end
 local function chainLifts(route)
 	if not route then return route end
 	local X = ns.Transit
@@ -3864,7 +3874,7 @@ local function chainLifts(route)
 	for k, leg in ipairs(route) do
 		local a, b = leg.from, leg.to
 		if leg.kind == "walk" and a and b and a.chain and a.chain == b.chain and (a.idx - b.idx == 1 or b.idx - a.idx == 1)
-			and a.z and b.z and (a.z - b.z >= 20 or b.z - a.z >= 20) and yards(a.c, a.wx, a.wy, b.c, b.wx, b.wy) <= 15 then
+			and Travel.LiftHop(a, b) then
 			local side = a.z < b.z and "bottom" or "top"
 			leg.kind, leg.label, leg.side = "lift", RIDE[side], side
 			leg.lift = X and X.LiftNear and X.LiftNear(a.c, a.wx, a.wy) or nil
@@ -4957,7 +4967,7 @@ function Travel.Remeasured()
 		return false
 	else
 		legs, ci, boarded, progressYards, legSince, board.ownMove = fresh, 1, false, nil, GetTime(), nil
-		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
+		planAt, planC, planX, planY = GetTime(), pc, px, py; Travel.MarkSpot(pc, px, py)
 		legsFor = target
 		pricePaths()
 	end
@@ -5047,7 +5057,7 @@ function Travel:Refresh()
 		lastGhost = ghost
 		dirty = true
 	end
-	if not dirty and not riding() and movedAway() then dirty = "zone" end
+	if not dirty and not riding() and (movedAway() or Travel.FloorMoved()) then dirty = "zone" end
 	-- A shared time held back by the NAV_TRANSIT limit (below).
 	if not dirty and not riding() and Travel.TransitOwed and Travel.TransitOwed() then dirty = true end
 	-- The player's floor (or the floors they may be on) known after a plan made without it: once more with it (a start
@@ -5100,10 +5110,21 @@ end
 -- or any other reason to plan (Travel:Refresh) plans as before.
 -- The player's zone as a plan starts from it there: the map the client puts them on (playerMap) and the walking maps'
 -- zone at the spot (Nav.danger.ZoneAt); a change in either is a change of where the plan starts (#1359).
+-- The floor too: in the Undercity the entrance hall lies over the Trade Quarter and the canals, so a subzone change
+-- within REPLAN_MOVED on the map can be a new level (the client names the floor by its subzone where it gives no
+-- height). A change held here plans again once the player's floor (Walk.Floor) is more than FLOOR_DZ from the plan's
+-- (Travel:Refresh, Travel.FloorMoved); on one floor (a doorway, a building's stairs) it never does.
 function Travel.Spot(pc, px, py)
 	local D = Nav.danger
 	local at = pc and D and D.ZoneAt and D.ZoneAt(pc, px, py)
 	return tostring(playerMap()) .. ":" .. tostring(at)
+end
+-- Where a plan starts: its spot and the player's floor there (nil while unknown); no zone change held since.
+function Travel.MarkSpot(pc, px, py)
+	local W = Nav.walk
+	Travel.planSpot = Travel.Spot(pc, px, py)
+	Travel.planFloor = W and W.Floor and W.Floor(pc, px, py) or nil
+	Travel.spotHeld, Travel.floorAway = false, nil
 end
 function Travel.SameSpot(event)
 	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
@@ -5112,6 +5133,25 @@ function Travel.SameSpot(event)
 	local pc, px, py
 	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
 	return pc ~= nil and yards(pc, px, py, planC, planX, planY) < REPLAN_MOVED and Travel.Spot(pc, px, py) == Travel.planSpot
+end
+-- After a zone change SameSpot held: the player's floor, known, more than FLOOR_DZ from the plan's, also known, on two
+-- ticks a second or more apart (one read of the floor followed can catch a beam or a ledge for a step: in the Undercity's
+-- entrance hall, a plan from such a read started on the canal under it). The floor follows the new subzone a frame or
+-- more after the event, so this is asked on the tick, not on the event.
+function Travel.FloorMoved()
+	local from = Travel.planFloor
+	if not (Travel.spotHeld and from) then return false end
+	local C, W = ns.Compat, Nav.walk
+	local pc, px, py
+	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+	local z = pc and W and W.Floor and W.Floor(pc, px, py)
+	if not (z ~= nil and math.abs(z - from) > FLOOR_DZ) then
+		Travel.floorAway = nil
+		return false
+	end
+	local now = GetTime()
+	if not Travel.floorAway then Travel.floorAway = now end
+	return now - Travel.floorAway >= 1
 end
 
 local function onZone(event)
@@ -5133,7 +5173,9 @@ local function onZone(event)
 			return
 		end
 	end
-	if not dirty and not Travel.SameSpot(event) then dirty = "zone" end
+	if not dirty then
+		if Travel.SameSpot(event) then Travel.spotHeld = true else dirty = "zone" end
+	end
 	Travel:Refresh()
 end
 
