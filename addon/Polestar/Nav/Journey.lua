@@ -771,10 +771,10 @@ function Journey.RefreshTomTomFollow()
 	if not hooked and type(T) == "table" and T ~= shim and type(T.SetCrazyArrow) == "function"
 		and type(T.RemoveWaypoint) == "function" then
 		hooked = T
-		hooksecurefunc(T, "SetCrazyArrow", function(_, uid) follow(uid) end)
-		hooksecurefunc(T, "RemoveWaypoint", function(_, uid) unfollow(uid) end)
+		hooksecurefunc(T, "SetCrazyArrow", ns.Hook("hook SetCrazyArrow Journey", function(_, uid) follow(uid) end))
+		hooksecurefunc(T, "RemoveWaypoint", ns.Hook("hook RemoveWaypoint Journey", function(_, uid) unfollow(uid) end))
 		if type(T.ClearWaypoint) == "function" then
-			hooksecurefunc(T, "ClearWaypoint", function(_, uid) unfollow(uid) end)
+			hooksecurefunc(T, "ClearWaypoint", ns.Hook("hook ClearWaypoint Journey", function(_, uid) unfollow(uid) end))
 		end
 	end
 	if not ns.Get("nav.followTomTom") then unfollow(following) end

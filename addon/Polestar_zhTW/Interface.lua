@@ -899,6 +899,12 @@
 -- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
 --   From players' recordings: most start around %s and finish around %s.
 --   Expected from our route model: start around %s, finish around %s.
+
+-- Machine-translated, to be reviewed (Setup's own Sounds page, 9 Dec 2026): translated by an AI model (Claude
+-- Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its
+-- line below, and take its key off this list.
+--   Every sound Polestar plays, each with its own switch.
+--   Language, sounds, profiles and gamepad.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
 local L = ns.L
@@ -3836,7 +3842,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "等待 Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "每次自動接受任務、繳交任務和選擇獎勵前等待 200 毫秒，讓 Wayfarer 有時間偵測並讀取視窗。"
 L["Turkish"] = "土耳其文"
-L["The language Polestar shows and the sounds it plays."] = "Polestar 顯示的語言和播放的音效。"
+L["The language Polestar shows."] = "Polestar 顯示的語言。"
 
 -- Rares/Rares.lua
 L["Raid warning"] = "團隊警告"
@@ -6233,9 +6239,9 @@ L["New settings page"] = "新設定頁面"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "設定的預覽版面：分組顯示，附有分頁、篩選和列旁的預覽。設定相同；關閉即回到目前頁面。"
 L["New settings in this group"] = "此群組中的新設定"
 L["Add-ons"] = "插件"
-L["Language, profiles and gamepad."] = "語言、設定檔和手把。"
 L["Other addons, community guides and the recorder."] = "其他插件、社群指南和記錄器。"
 L["The settings window's text: it multiplies Polestar's general text size."] = "設定視窗的文字：會乘以 Polestar 的一般文字大小。"
+L["Language, sounds, profiles and gamepad."] = "語言、音效、設定檔和手把。"
 
 -- UI/Essentials.lua
 L["Most used"] = "常用設定"
@@ -6706,6 +6712,7 @@ L["Game menu click"] = "遊戲選單點擊音"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "遊戲選單中 Polestar 按鈕的點擊音，與選單本身按鈕的點擊音相同。"
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "提醒卡片出現時，以及職業任務鏈的卡片首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
 L["Rare alert sound"] = "稀有警示音效"
+L["Every sound Polestar plays, each with its own switch."] = "Polestar 播放的所有音效，每個都有各自的開關。"
 
 -- UI/Marks.lua
 L["Marked items"] = "已標記物品"
@@ -7581,7 +7588,8 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "在遊戲的經驗值條及其滑鼠提示中，顯示可繳交的已完成任務所給的經驗值。"
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "死亡之願是對精英怪物的強力冷卻技，也是驅除恐懼的手段；還開啟了風之怒。"
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "以像素和螢幕比例表示：點擊數字輸入像素，或拖曳視窗角落的把手。在「自動」下更改會切換為「固定」。較長的步驟可捲動。"
--- L["The language Polestar shows."] = "Polestar 顯示的語言。"
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "職業任務鏈的卡片或提醒首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
 -- L["Then any of: %s"] = "然後任一：%s"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "當指南視窗上方顯示提醒卡片時（地城開放、拍賣場採購、Polestar 有新版本），以及職業任務鏈卡片首次顯示在指南視窗中時，播放短提示音。升級法術和舊等級卡片不會發出聲音。遊戲音效關閉時不會播放。"
+-- L["The language Polestar shows and the sounds it plays."] = "Polestar 顯示的語言和播放的音效。"
+-- L["Language, profiles and gamepad."] = "語言、設定檔和手把。"

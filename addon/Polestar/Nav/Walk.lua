@@ -697,7 +697,7 @@ ns.RegisterEvent("PLAYER_CONTROL_GAINED", function()
 	city.lostC, city.lostX, city.lostY = nil, nil, nil
 	if city.onTaxi or city.tookAt then city.Landed(c, x, y) end
 end)
-if hooksecurefunc and TakeTaxiNode then hooksecurefunc("TakeTaxiNode", function() city.tookAt = GetTime() end) end
+if hooksecurefunc and TakeTaxiNode then hooksecurefunc("TakeTaxiNode", ns.Hook("hook TakeTaxiNode Walk", function() city.tookAt = GetTime() end)) end
 
 function city.LandZ(c, x, y)
 	if city.landZ == nil or c ~= city.landC or GetTime() - city.landAt > city.LAND_SECONDS then return nil end

@@ -155,11 +155,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.QueueShades()
 		if GF.shadesQueued or not (GF.shadesOn or GF.SoftShade()) then return end
 		GF.shadesQueued = true
-		GF.shadeFrame:SetScript("OnUpdate", function(self)
+		GF.shadeFrame:SetScript("OnUpdate", ns.Hook("update GuideFrameLook GF.shadeFrame", function(self)
 			self:SetScript("OnUpdate", nil)
 			GF.shadesQueued = nil
 			GF.PaintShades()
-		end)
+		end))
 	end
 
 	function GF.ShadeAlpha(fs, a)
@@ -176,9 +176,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			if on and not GF.shadeHooked[fs] then
 				GF.shadeHooked[fs] = true
 				for _, m in ipairs({ "SetText", "SetFormattedText", "SetWidth", "Show", "Hide", "SetShown" }) do
-					if fs[m] then hooksecurefunc(fs, m, GF.QueueShades) end
+					if fs[m] then hooksecurefunc(fs, m, ns.Hook("hook " .. m .. " GuideFrameLook", GF.QueueShades)) end
 				end
-				hooksecurefunc(fs, "SetAlpha", GF.ShadeAlpha)
+				hooksecurefunc(fs, "SetAlpha", ns.Hook("hook SetAlpha GuideFrameLook", GF.ShadeAlpha))
 			end
 			GF.ShadeText(fs, on)
 		end

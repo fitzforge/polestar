@@ -940,6 +940,32 @@ test('sight holds unknown reach and requires two nearer evaluations before shrin
  `)>0);
 });
 
+// 0.4.5 rc3 in Orgrimmar: "a small trail at my feet, but nothing ahead of me". The walking maps mark a capital's
+// streets indoor city where the client says outdoors, and the sight check took the eye's kind from the client: every
+// street ahead counted as a wall and the trail was cut to its shortest. The eye's kind is now the mark of the floor
+// under the player, so the street is in view; a building's floor still ends the view at its door.
+test('down a capital street the maps mark indoor city the sight check sees the whole length; from an indoor floor it still ends at the door', () => {
+ assert.ok(runtime(bakedFixture + `
+ UIParent:SetSize(140,140); NS.ApplyPreset("lantern"); Polestar.Set("nav.worldTrailLength",50)
+ W.py=0; W.facing=.6; W.route={legs={{kind="walk",current=true,pts={{0,0,0},{0,60,0},{0,60,60}}}}}
+ bake()
+ local door -- x past which the ground is outdoors; nil: every cell is an indoor-city street
+ W.engine(function(c,x,y,out)
+  out[1],out[-1]=0,(not door or x<door) and 2 or 0; return 1
+ end)
+ local function settle() for _=1,80 do frame(.05) end end
+ enable(); settle()
+ local s=R.Sight()
+ ok(not IsIndoors(),"the client says outdoors in the street")
+ near(s.visible,50,"the street ahead is in view the whole length",.01)
+ near(s.drawn,50,"and the trail is drawn the whole length",.01)
+ W.indoors=true; Polestar.Set("nav.worldTrailIndoors",true); door=25 -- 15 yd ahead of the player
+ NS.Terrain.Reset(); settle()
+ ok(s.visible and s.visible<25,"from a building's floor the view ends a couple of cells past its door: "..tostring(s.visible))
+ ok(s.target<25,"and the trail with it: "..tostring(s.target))
+ `)>0);
+});
+
 // Camera tilt. The mock marker is the waypoint at world (200, 0) seen through
 // the real camera (W.yaw, W.pitch); the trail's camera must agree with it, or
 // draw nothing. Synthetic round-trips share the solver's camera model: they

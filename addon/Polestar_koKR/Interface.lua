@@ -899,6 +899,12 @@
 -- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
 --   From players' recordings: most start around %s and finish around %s.
 --   Expected from our route model: start around %s, finish around %s.
+
+-- Machine-translated, to be reviewed (Setup's own Sounds page, 9 Dec 2026): translated by an AI model (Claude
+-- Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its
+-- line below, and take its key off this list.
+--   Every sound Polestar plays, each with its own switch.
+--   Language, sounds, profiles and gamepad.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "koKR") then return end
 local L = ns.L
@@ -3836,7 +3842,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Wayfarer 기다리기"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "자동 퀘스트 수락, 제출, 보상 선택 전마다 200ms를 기다려 Wayfarer가 창을 감지하고 읽을 시간을 줍니다."
 L["Turkish"] = "터키어"
-L["The language Polestar shows and the sounds it plays."] = "Polestar가 표시하는 언어와 재생하는 소리입니다."
+L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "공격대 경보"
@@ -6233,9 +6239,9 @@ L["New settings page"] = "새 설정 페이지"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "설정을 그룹으로 나누고 탭, 필터, 행 옆의 미리 보기를 갖춘 미리 보기입니다. 설정은 같습니다. 끄면 현재 페이지로 돌아갑니다."
 L["New settings in this group"] = "이 그룹의 새 설정"
 L["Add-ons"] = "애드온"
-L["Language, profiles and gamepad."] = "언어, 프로필, 게임패드."
 L["Other addons, community guides and the recorder."] = "다른 애드온, 커뮤니티 가이드, 기록기."
 L["The settings window's text: it multiplies Polestar's general text size."] = "설정 창의 글자: Polestar의 기본 글자 크기에 곱해집니다."
+L["Language, sounds, profiles and gamepad."] = "언어, 소리, 프로필, 게임패드."
 
 -- UI/Essentials.lua
 L["Most used"] = "자주 쓰는 설정"
@@ -6706,6 +6712,7 @@ L["Game menu click"] = "게임 메뉴 클릭"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "게임 메뉴에 있는 Polestar 버튼의 클릭 소리로, 메뉴의 다른 버튼과 같은 소리입니다."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "사전 알림 카드가 나타날 때와 직업 연계 퀘스트 카드가 처음 표시될 때 울리는 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
 L["Rare alert sound"] = "희귀 알림 소리"
+L["Every sound Polestar plays, each with its own switch."] = "Polestar가 재생하는 모든 소리와 각각의 스위치입니다."
 
 -- UI/Marks.lua
 L["Marked items"] = "표시한 아이템"
@@ -7581,7 +7588,8 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "제출할 수 있는 완료된 퀘스트의 경험치를 게임 경험치 바와 그 툴팁에 표시합니다."
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "죽음의 소원은 엘리트를 위한 큰 쿨다운이자 공포 해제기입니다; 또한 폭풍을 엽니다."
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "픽셀과 화면 비율로 표시됩니다: 숫자를 클릭해 픽셀을 입력하거나 창 모서리의 손잡이를 끄십시오. 자동에서 바꾸면 고정으로 전환됩니다. 긴 단계는 스크롤됩니다."
--- L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "직업 연계 퀘스트 카드나 사전 알림이 처음 표시될 때 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
 -- L["Then any of: %s"] = "그다음 다음 중 하나: %s"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "가이드 창 위에 알림 카드가 뜰 때(던전 개방, 경매장 구매, 새 Polestar 버전), 그리고 직업 퀘스트 연계 카드가 가이드 창에 처음 표시될 때 짧은 알림음을 냅니다. 레벨 업 주문 카드와 낮은 등급 카드는 소리를 내지 않습니다. 게임 효과음이 꺼져 있으면 울리지 않습니다."
+-- L["The language Polestar shows and the sounds it plays."] = "Polestar가 표시하는 언어와 재생하는 소리입니다."
+-- L["Language, profiles and gamepad."] = "언어, 프로필, 게임패드."

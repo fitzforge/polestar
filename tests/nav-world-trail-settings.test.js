@@ -62,7 +62,7 @@ test('runtime numbers clamp to accepted bounds and reject wrong types and nonfin
 
 test('eight looks, the default one first, apply only appearance without enabling or changing maps, indoors or sight', () => {
 	const expected = [
-		['stardust', 0.75, 0.35, 14, 0.7, 0.5, 20, 2.6, 1.4, 6.5, 'gold'],
+		['stardust', 0.75, 0.35, 14, 0.7, 0.5, 30, 2.6, 1.4, 6.5, 'gold'],
 		['breadcrumbs', 1, 0.2, 16, 0, 0.7, 35, 0, 3, 4, 'gold'],
 		['whisper', 0.55, 0.75, 11, 0.3, 1, 18, 0.8, 1.2, 4, 'gold'],
 		['ribbon', 0.85, 0.45, 12, 0.7, 0.9, 45, 0.5, 0.3, 4, 'arcane'],
@@ -241,7 +241,7 @@ test('fresh install defaults off through native settings and initialization', ()
 	assert.deepEqual(out.db, {
 		enabled: false, intensity: 0.75, density: 5, subtlety: 0.35, size: 14,
 		speed: 0.7, maxSparkles: 200, color: 'gold', minimap: false, worldmap: false,
-		wholeRoute: false, ground: true, groundMode: 'camera', groundLength: 20,
+		wholeRoute: false, ground: true, groundMode: 'camera', groundLength: 30,
 		groundFade: 0.5, groundIndoors: false, groundLift: 0, groundGap: 1.4,
 		groundWidth: 2.6, groundAhead: 6.5, groundSight: true, groundStart: 0.4,
 		// The trail's own waypoint switch is on from the start: it only acts while the trail is.

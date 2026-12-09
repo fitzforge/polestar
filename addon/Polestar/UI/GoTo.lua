@@ -50,7 +50,7 @@ local function makeRow(i)
 	r.Time = W.Text(r, "label", "textDim"); r.Time:SetPoint("RIGHT", r, "RIGHT", -10, 0); r.Time:SetJustifyH("RIGHT"); r.Time:SetWordWrap(false)
 	r.Name = W.Text(r, "label", "text"); r.Name:SetPoint("TOPLEFT", r.Icon, "TOPRIGHT", 10, 7); r.Name:SetPoint("RIGHT", r.Time, "LEFT", -10, 0); r.Name:SetJustifyH("LEFT"); r.Name:SetWordWrap(false)
 	r.Sub = W.Text(r, "note", "textDim"); r.Sub:SetPoint("TOPLEFT", r.Name, "BOTTOMLEFT", 0, -2); r.Sub:SetPoint("RIGHT", r.Time, "LEFT", -10, 0); r.Sub:SetJustifyH("LEFT"); r.Sub:SetWordWrap(false)
-	r:SetScript("OnClick", function(self) pick(self.psIndex) end)
+	r:SetScript("OnClick", ns.Hook("click GoTo r", function(self) pick(self.psIndex) end))
 	r:SetScript("OnEnter", function(self)
 		selected = self.psIndex or selected; paintSelection()
 		local it = results[self.psIndex]
