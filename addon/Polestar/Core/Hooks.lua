@@ -15,7 +15,14 @@
 --       tooltip's data, one table per tooltip built
 --   Hooks.PinLines(owner, fn(tooltip, layer, pin))       -- a map pin's tooltip (world map and minimap, GameTooltip),
 --       after the pin's own lines: layer the name the pin's layer was set under (Pins.SetLayer),
---       pin the pin table as given there (pin.refs, pin.kind and the rest are the layer's own)
+--       pin the pin table as given there. Meant to be read, and kept stable:
+--         layer "quests.available": pin.kind "available", pin.refs the quest ids (numbers) it offers
+--         layer "quests.turnin":    pin.kind "turnin", pin.refs one table per quest, .q its quest id
+--         layer "quests.objectives": pin.kind "objective", pin.refs one table per objective, .q its quest id
+--         any layer: the pin's place, map/x/y/f or c/wx/wy (the pin fields in Nav/Pins.lua's header)
+--       Other layer names, every other pin field and anything else in refs are Polestar's own and
+--       may change. Pins are reused between rebuilds: read them in the callback, never keep or
+--       write to them.
 --   Hooks.ItemClick(owner, fn(link, itemID))            -- modified clicks on item links, bag and loot items
 --   Hooks.HoveredItem() -> link, itemID | nil            -- the item GameTooltip shows (under the cursor)
 --   Hooks.RefreshItem(itemID)                            -- GameTooltip again, when it shows that item
