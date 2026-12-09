@@ -1403,11 +1403,14 @@ GF.Part(function(GF)
 			end
 			r.psPillMid = mid
 		end
+		-- Super compact's goal with the star in it (r.psMiniRoom: the room from the row's right edge to its tick box,
+		-- GuideFrameLayout): the tick box there, the row's other buttons GF.MINI_GAP left of it.
+		local star = r.psMiniRoom
 		local checkMid = mid or r.psCheckMid
 		if checkMid or r.psCheckMidOn then
 			r.Check:ClearAllPoints()
 			if checkMid then
-				r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN + (r.psMiniRoom and r.psMiniRoom - 6 or 0)), 0)
+				r.Check:SetPoint("RIGHT", r, "RIGHT", -(star or (PAD - 3 + CHECK_IN)), 0)
 			else
 				placeCheck(r)
 			end
@@ -1415,9 +1418,11 @@ GF.Part(function(GF)
 		end
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
-		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
-		-- The pill bar's menu button, at the edge right of the tick box (GuideFrameLayout's placeMini).
-		if r.psMiniRoom then right = right + r.psMiniRoom end
+		if star then
+			right = star + (r.Check:IsShown() and CHECK + GF.MINI_GAP or 4)
+		elseif r.Check:IsShown() then
+			right = right + CHECK + 4 + CHECK_IN
+		end
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
 		-- before Skip and Share, so they sit left of it, not on it.
 		if r.psRightMin and r.psRightMin > right and (r.Skip:IsShown() or r.Share:IsShown()) then right = r.psRightMin end

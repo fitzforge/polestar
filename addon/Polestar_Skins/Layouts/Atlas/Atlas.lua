@@ -2467,10 +2467,10 @@ local function stepHeader(person, width)
 	own.titleTop, own.lift = top, full and AIR_LINE or 0
 	-- The area sits on the title's row, at the right edge, when both keep whole there (the area up to 45% of the
 	-- row); else it is a line under the title (a profession step's "Disenchant: Professions tab (K by default)").
-	-- The pill bar's star stands at the title row's right (Polestar's placeMini): the title keeps clear of it, the
-	-- area goes under.
+	-- The super compact star stands at the title row's right (Polestar's placeMini, GF.StarInRow): the title keeps
+	-- clear of it, the area goes under.
 	local G = frame()
-	local star = (G and G.PillOn and G.PillOn()) and pad + 4 + 24 + 6 or 0
+	local star = (G and G.StarInRow and G.StarInRow()) and pad + 4 + 24 + 6 or 0
 	local whereW, below = 0, false
 	if person.Where:IsShown() then
 		local whereFull = math.ceil(person.Where:GetUnboundedStringWidth() + 1)

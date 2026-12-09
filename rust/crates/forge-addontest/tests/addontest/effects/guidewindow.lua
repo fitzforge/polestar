@@ -95,12 +95,11 @@ return {
 		["ui.compact"] = function() return { snapshot().person, snapshot().height } end,
 		-- Super compact: the navigator, the tabs, the progress bar and the step's header go; the window shrinks.
 		["ui.minimal"] = function() local s = snapshot(); return { s.nav, s.strip, s.foot, s.person, s.height } end,
-		-- The pill bar: the window bare, the goal on its pill, the menu button in the goal's pill.
+		-- The pill bar: the window bare, the goal on its pill.
 		["ui.minimalPill"] = { with = { ["ui.minimal"] = true },
 			probe = function()
 				local p = rawget(firstRow(), "psPill")
-				local _, rel = GF.mini.Menu:GetPoint(1)
-				return { F.psBare or false, p and p.rim.top:IsShown() or false, rel == firstRow() }
+				return { F.psBare or false, p and p.rim.top:IsShown() or false }
 			end },
 		-- A party line with no wait (the party stubbed): the compact window keeps it only with the switch on.
 		["ui.compactParty"] = { with = { ["ui.compact"] = true },
