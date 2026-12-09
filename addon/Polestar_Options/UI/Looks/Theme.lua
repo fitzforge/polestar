@@ -541,8 +541,10 @@ local SPECS = {
 			-- The skin drawn (a saved skin whose addon is gone draws Polestar;
 			-- the saved choice is kept for when it returns).
 			get = Theme.SkinId and function() return Theme.SkinId() end or nil,
-			-- A card shows the skin's name alone.
-			choices = function() return skinList(false) end },
+			-- A card shows the skin's name alone; the addons' skins are on
+			-- More looks, and a profile string may hold any skin.
+			choices = function() return skinList(false) end,
+			allChoices = function() return Theme.SkinChoices() end },
 		-- A skin in several versions (its variants, Skin API 2): the player's
 		-- pick, kept per skin (ui.skinVariants.<id>); shown while the skin in
 		-- use has them.
