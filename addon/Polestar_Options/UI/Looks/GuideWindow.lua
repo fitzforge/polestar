@@ -1026,7 +1026,7 @@ if O and O.PresetCards and O.Ref then
 		return T and T.LayoutId and T.LayoutId() == "atlas" or false
 	end
 	local ATLAS = L["Atlas"]
-	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = ESSENTIALS, tabIcon = "layers", section = L["Cards"], shown = atlasOn,
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = ESSENTIALS, tabIcon = "layers", section = L["Cards"], shown = atlasOn, preview = buildPreview,
 		jump = { tab = L["Parts"], section = L["Panels & cards"] },
 		controls = { R("dropdown", "guideWindow.cardsPlace"), R("toggle", "guideWindow.optional"), R("toggle", "guideWindow.whileHere"),
 			R("toggle", "guideWindow.alongTheWay"), R("toggle", "guideWindow.party") } }
