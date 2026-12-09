@@ -588,11 +588,13 @@ version throughout.
    line break of a release's notes:
 
    ```sh
-   forge release notes 0.2.0
+   forge release notes 0.2.0 --discord-limit 3900
    ```
 
    It writes `notes-0.2.0.md` (GitHub), `notes-curseforge-0.2.0.md` and
-   `notes-discord-0.2.0.txt`. Each starts with a `[[REPLACE ...]]` line:
+   `notes-discord-0.2.0.txt` (posts of at most 3,900 characters, filled in
+   order; without `--discord-limit` they stop at 2,000, Discord's limit
+   without Nitro). Each starts with a `[[REPLACE ...]]` line:
    write the opening paragraph there, saying what changes for players. The
    drafts carry every player and author entry word for word; cut them
    down to what changed for players first (guides, routes, features,
