@@ -194,7 +194,7 @@ local function build()
 		-- layer, with the window still open) hides both and keeps the card.
 		w:HookScript("OnHide", function(self) if f and not self:IsShown() then f:Hide() end end)
 		w:HookScript("OnShow", function() if CT.current then CT.Place(true) end end)
-		w:HookScript("OnSizeChanged", function() if f:IsShown() then CT.Place(false) end end)
+		w:HookScript("OnSizeChanged", ns.Hook("size ClassToast w", function() if f:IsShown() then CT.Place(false) end end))
 	end
 	-- The gamepad (UI/Gamepad.lua): a card shows on its own, so it waits for
 	-- the focus binding before it takes the gamepad; then the D-pad walks its

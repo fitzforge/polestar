@@ -989,9 +989,11 @@ function ns.SetProbe(timed)
 end
 
 -- A client hook of Polestar's (hooksecurefunc, a tooltip post-call, a click
--- script that is not W.Button's): fn itself while the probe is off; while it
--- is on, timed as `name` ("hook GetQuestReward", "tooltip item", "click
--- GuideFrame r.Skip"). The game's profiler counts such code to Polestar, and
+-- script that is not W.Button's, a size script, which the client runs as it
+-- lays a resized frame out in the next frame, an OnUpdate script not made
+-- with ns.Safe): fn itself while the probe is off; while it is on, timed as
+-- `name` ("hook GetQuestReward Equip", "tooltip item", "click GuideFrame
+-- r.Skip", "size W.Scroll"). The game's profiler counts such code to Polestar, and
 -- unwrapped the probe's report could only call it "outside the handlers"
 -- (0.4.5 RC3: frames of 1.6 and 2.4 s in the Undercity named nothing).
 -- Timed, its returns are dropped (no hook here returns one) and its error is
@@ -1306,13 +1308,13 @@ local function dragEnd()
 	if d.moved and d.opts.onStop then d.opts.onStop(d.frame) end
 end
 
-dragDriver:SetScript("OnUpdate", function()
+dragDriver:SetScript("OnUpdate", ns.Hook("update Init dragDriver", function()
 	local d = dragging
 	if not d then return end
 	dragTo(d)
 	-- A release the handle did not hear (the pointer let go over another window).
 	if IsMouseButtonDown and not IsMouseButtonDown("LeftButton") then dragEnd() end
-end)
+end))
 
 -- ns.StartDrag(handle, frame, opts, x0, y0): `frame` follows the pointer from
 -- (x0, y0) (physical px, default where it is now) until the release, as

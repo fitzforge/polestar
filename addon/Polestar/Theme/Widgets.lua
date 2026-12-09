@@ -418,10 +418,10 @@ local function tipFrame()
 	tip:EnableMouse(false)
 	tip:Hide()
 	-- The owner hidden under the cursor (a repaint, the window closing) sends no OnLeave: the tip goes with it.
-	tip:SetScript("OnUpdate", function(self)
+	tip:SetScript("OnUpdate", ns.Hook("update W.Tip", function(self)
 		local o = self.psOwner
 		if not (o and o.IsVisible and o:IsVisible()) then W.TipHide() end
-	end)
+	end))
 	tip.Ground = tip:CreateTexture(nil, "BACKGROUND")
 	tip.Ground:SetTexture(WHITE)
 	tip.Ground:SetAllPoints(tip)
@@ -3371,7 +3371,7 @@ function W.SearchBox(parent, placeholder, onChange)
 	e.Placeholder = W.Text(deco, "label", "textMuted")
 	e.Placeholder:SetPoint("LEFT", e, "LEFT", PLACEHOLDER_X, 0)
 	W.SetSearchPlaceholder(e, placeholder)
-	e:HookScript("OnSizeChanged", fitPlaceholder)
+	e:HookScript("OnSizeChanged", ns.Hook("size W.SearchBox", fitPlaceholder))
 	W.Painter(e.Placeholder, function() fitPlaceholder(e) end)
 	e.Clear = W.IconButton(e, "close", 20, nil, function()
 		e:SetText("")
@@ -3569,7 +3569,7 @@ function W.Scroll(parent)
 		self:SetVerticalScroll(self:GetVerticalScroll() - delta * WHEEL_STEP)
 		scrollUpdate(self)
 	end)
-	sf:SetScript("OnSizeChanged", scrollUpdate)
+	sf:SetScript("OnSizeChanged", ns.Hook("size W.Scroll", scrollUpdate))
 	local bar = CreateFrame("Button", nil, sf)
 	bar:SetWidth(6)
 	bar:SetPoint("TOPRIGHT", sf, "TOPRIGHT", -BAR_IN, 0)
@@ -3738,7 +3738,7 @@ function W.Rim(frame, opts)
 	rim.Throw:SetTexture(Theme.Media("glow"))
 	rim.Throw:SetTexCoord(0, 1, 0.5, 1)
 	frame.psRim = rim
-	frame:HookScript("OnSizeChanged", function() layoutRim(rim) end)
+	frame:HookScript("OnSizeChanged", ns.Hook("size W.Rim", function() layoutRim(rim) end))
 	W.Painter(rim, paintRim)
 	return rim
 end
@@ -4647,7 +4647,7 @@ function W.ShellFooter(f, left, right)
 	layoutBody(f)
 	if not rawget(f, "psFooterFits") then
 		f.psFooterFits = true
-		f.Footer:HookScript("OnSizeChanged", function() W.ShellFitFooter(f) end)
+		f.Footer:HookScript("OnSizeChanged", ns.Hook("size W.ShellFooter", function() W.ShellFitFooter(f) end))
 	end
 	for _, side in ipairs({ "left", "right" }) do
 		local specs
@@ -5343,7 +5343,7 @@ function W.Shell(name, opts)
 			if button == "RightButton" and R.onReset then R.onReset() end
 		end))
 		-- Only the frame follows the drag; the page lays out when it ends.
-		f:HookScript("OnSizeChanged", function(self) if self.psSizing then W.ShellLayout(self) end end)
+		f:HookScript("OnSizeChanged", ns.Hook("size W.Shell", function(self) if self.psSizing then W.ShellLayout(self) end end))
 		f.Grip = grip
 	end
 

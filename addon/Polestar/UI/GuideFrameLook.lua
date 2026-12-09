@@ -155,11 +155,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.QueueShades()
 		if GF.shadesQueued or not (GF.shadesOn or GF.SoftShade()) then return end
 		GF.shadesQueued = true
-		GF.shadeFrame:SetScript("OnUpdate", function(self)
+		GF.shadeFrame:SetScript("OnUpdate", ns.Hook("update GuideFrameLook GF.shadeFrame", function(self)
 			self:SetScript("OnUpdate", nil)
 			GF.shadesQueued = nil
 			GF.PaintShades()
-		end)
+		end))
 	end
 
 	function GF.ShadeAlpha(fs, a)

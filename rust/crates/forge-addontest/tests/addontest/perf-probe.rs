@@ -329,8 +329,8 @@ emit({ report = P.ReportText() })
 
 // 0.4.5 RC3 (Fitz's report): frames of 1.6 and 2.4 s in the Undercity came out as "outside the handlers", the game's
 // profiler counting Polestar code the probe did not time. Its client hooks go through ns.Hook: a tooltip post-call
-// (Core/Hooks.lua's item lines), a secure hook (Core/Hooks.lua's HandleModifiedItemClick) and a click script are timed
-// and named in the report; off, a hook runs as it is, the clock never read.
+// (Core/Hooks.lua's item lines), a secure hook (Core/Hooks.lua's HandleModifiedItemClick), a click script and a size
+// script are timed and named in the report; off, a hook runs as it is, the clock never read.
 #[test]
 fn client_hooks_tooltip_post_calls_and_clicks_are_timed_and_named() {
 	let out = emitted(&RunAddon {
@@ -346,11 +346,13 @@ H.ItemLines("test", slow(5))
 H.ItemClick("test", slow(3))
 local b = CreateFrame("Button")
 b:SetScript("OnClick", Polestar.Hook("click Test b", slow(4)))
+b:SetScript("OnSizeChanged", Polestar.Hook("size Test b", slow(2.5)))
 local passed = Polestar.Hook("hook Test", function(a, z) return a + z end)(2, 3)
 local function play()
 	stub.gear.showTooltip(GameTooltip, "item:2589")
 	HandleModifiedItemClick("item:2589")
 	stub.RunScript(b, "OnClick", "LeftButton")
+	stub.RunScript(b, "OnSizeChanged", 10, 10)
 	stub.advance(0.05)
 end
 play()
@@ -371,6 +373,7 @@ emit({ off = off, report = P.ReportText() })
 	assert!(report.contains("  tooltip item 5.0/1 "), "the tooltip post-call by its name: {report}");
 	assert!(report.contains("  hook HandleModifiedItemClick Hooks 3.0/1 "), "the secure hook by the function it hooks and its file: {report}");
 	assert!(report.contains("  click Test b 4.0/1 "), "the click by its name: {report}");
+	assert!(report.contains("  size Test b 2.5/1 "), "a size script, which the client runs in the next frame's layout, by its name: {report}");
 }
 
 #[test]

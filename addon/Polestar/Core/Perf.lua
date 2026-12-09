@@ -6,11 +6,13 @@
 --
 -- On, every handler Polestar runs through its event frame, its message bus,
 -- ns.Safe (OnUpdate scripts, ns.After/NewTicker/NewTimer) and ns.SafeCall
--- (QoL.Coalesce's refreshes among them), its client hooks made with ns.Hook
--- (hooksecurefunc hooks, tooltip post-calls, click scripts: "hook
--- GetQuestReward Equip", "tooltip item", "click GuideFrame r.Skip"), and the
--- walking router's search slices (Polestar_Nav's Path.after), is timed with
--- debugprofilestop, and kept:
+-- (QoL.Coalesce's refreshes among them), its client hooks and scripts made
+-- with ns.Hook (hooksecurefunc hooks, tooltip post-calls, click scripts, the
+-- size scripts the client runs as it lays a resized frame out, the OnUpdate
+-- scripts not made with ns.Safe: "hook GetQuestReward Equip", "tooltip
+-- item", "click GuideFrame r.Skip", "size W.Scroll", "update NameTargets
+-- watcher"), and the walking router's search slices (Polestar_Nav's
+-- Path.after), is timed with debugprofilestop, and kept:
 --   - per handler: calls, total and own milliseconds (own: without the
 --     handlers it ran inside it), the slowest call;
 --   - spikes, the last RING of them: a call of SPIKE_MS or more, with the
@@ -32,9 +34,9 @@
 -- tables ("Nav.Refresh"), else by its place among its event's handlers
 -- ("#3/14"); a client hook by its name. The game's profiler's figures count
 -- every Polestar frame's scripts, so far above what the handlers add up to,
--- the time is in code the probe does not wrap (a bare OnUpdate or C_Timer:
--- UI/NameTargets.lua's watcher, Nav/Journey.lua's tell). An OnUpdate made
--- after login goes by its frame's name ("OnUpdate under Minimap").
+-- the time is in code the probe does not wrap (a bare C_Timer:
+-- Nav/Journey.lua's tell). An OnUpdate made after login goes by its frame's
+-- name ("OnUpdate under Minimap").
 --
 -- /polestar perf report shows it all to copy; /polestar report carries a
 -- compact section (Perf.ReportLines). Nothing personal: no names, realms or

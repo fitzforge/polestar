@@ -1249,7 +1249,7 @@ local function checkbox(f, kit)
 	local k = store(f)
 	if not k.checkSized then
 		k.checkSized = true
-		f:HookScript("OnSizeChanged", function() if k.check and k.check:IsShown() then size() end end)
+		f:HookScript("OnSizeChanged", ns.Hook("size GameSkins f", function() if k.check and k.check:IsShown() then size() end end))
 	end
 	-- The vanilla box lights up blue under the cursor (UI-CheckBox-Highlight,
 	-- additive); the atlas looks keep the house wash off.
@@ -1926,7 +1926,7 @@ function Theme.KitStatus(b)
 		if not k.fillHooked then
 			k.fillHooked = true
 			b:HookScript("OnValueChanged", paintFill)
-			b:HookScript("OnSizeChanged", paintFill)
+			b:HookScript("OnSizeChanged", ns.Hook("size GameSkins b", paintFill))
 		end
 		paintFill(b)
 		local o = child(b, "statusFrame", 2)

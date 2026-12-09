@@ -548,10 +548,10 @@ local function build()
 		saveSize()
 	end)
 	F.Grip = grip
-	F:SetScript("OnSizeChanged", function(self, w)
+	F:SetScript("OnSizeChanged", ns.Hook("size GearScales F", function(self, w)
 		if w then F.Band:SetTexCoord(Theme.BandCoords(w - 2, HEAD_H)) end
 		relist()
-	end)
+	end))
 
 	F:SetScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
 	ns.CloseOnEscape("PolestarScales")

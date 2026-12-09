@@ -668,7 +668,7 @@ local function hookArrow()
 	-- the frame's own calls, so this holds whatever moves it.
 	hooksecurefunc(a, "SetPoint", ns.Hook("hook SetPoint Prompts", replace))
 	hooksecurefunc(a, "SetScale", ns.Hook("hook SetScale Prompts", replace))
-	a:HookScript("OnSizeChanged", replace)
+	a:HookScript("OnSizeChanged", ns.Hook("size Prompts a", replace))
 	a:HookScript("OnDragStop", replace)
 	-- The button comes and goes with the arrow, stands past its text (which
 	-- the arrow's mode sets), and is as faint as it.

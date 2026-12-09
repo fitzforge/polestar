@@ -2786,10 +2786,10 @@ local function kitGameArt(f, o)
 		st[key] = a
 		ARTINFO[a] = { frame = f }
 		if f.HookScript then
-			f:HookScript("OnSizeChanged", function()
+			f:HookScript("OnSizeChanged", ns.Hook("size Theme f", function()
 				local info = ARTINFO[a]
 				if info and info.opts and a.tex:IsShown() then artLayout(a.tex, a.twin, info) end
-			end)
+			end))
 		end
 	end
 	local info = ARTINFO[a]

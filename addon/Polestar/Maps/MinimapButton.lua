@@ -253,9 +253,9 @@ local function build()
 		ns.Set("maps.minimapButtonAngle", cursorAngle())
 	end)
 	-- A resized minimap (Edit Mode, minimap addons) moves its edge.
-	Minimap:HookScript("OnSizeChanged", function()
+	Minimap:HookScript("OnSizeChanged", ns.Hook("size MinimapButton Minimap", function()
 		if button:IsShown() then place(angle()) end
-	end)
+	end))
 	button:Hide()
 	return button
 end

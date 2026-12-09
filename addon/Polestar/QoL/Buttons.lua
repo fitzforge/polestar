@@ -3462,7 +3462,7 @@ do
 		m:HookScript("OnHide", characterLayoutChanged)
 		-- The pane can move while shown. This hook runs only on the visible
 		-- model and asks for a repaint only when its position or size changes.
-		m:HookScript("OnUpdate", characterLayoutChanged)
+		m:HookScript("OnUpdate", ns.Hook("update Buttons m", characterLayoutChanged))
 		characterLayoutChanged()
 	end
 	watchCharacterModel()

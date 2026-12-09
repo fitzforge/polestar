@@ -1264,7 +1264,7 @@ local function lookCard(p, style)
 			t:SetSize(12, 12)
 			c.Marks[i] = t
 		end
-		c.Look:SetScript("OnUpdate", lookTick)
+		c.Look:SetScript("OnUpdate", ns.Hook("update Welcome c.Look", lookTick))
 	end
 	c.Start = W.Tex(c.Look, "OVERLAY", "circle", nil, 0)
 	c.Start:SetSize(7, 7)

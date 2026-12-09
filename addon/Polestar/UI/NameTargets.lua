@@ -187,13 +187,13 @@ function NameTargets.Bind(frame, getNames)
 	watcher = CreateFrame("Frame", nil, frame)
 	watcher:Hide()
 	local elapsed = 0
-	watcher:SetScript("OnUpdate", function(_, dt)
+	watcher:SetScript("OnUpdate", ns.Hook("update NameTargets watcher", function(_, dt)
 		if locked() then return end
 		elapsed = elapsed + dt
 		if elapsed < 0.05 then return end
 		elapsed = 0
 		for i = 1, active do place(NameTargets.buttons[i]) end
-	end)
+	end))
 	frame:HookScript("OnShow", NameTargets.Refresh)
 	frame:HookScript("OnHide", NameTargets.Hide)
 	NameTargets.Refresh()

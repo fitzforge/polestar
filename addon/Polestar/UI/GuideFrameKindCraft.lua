@@ -597,12 +597,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		b:EnableMouse(false)
 		b.psPadRedirect = GF.live and "PolestarOpenProfession" or nil
 		-- It follows the window as it moves (a few times a second while it shows), out of combat.
-		b:SetScript("OnUpdate", function(self, elapsed)
+		b:SetScript("OnUpdate", ns.Hook("update GuideFrameKindCraft b", function(self, elapsed)
 			self.psWait = (self.psWait or 0) - elapsed
 			if self.psWait > 0 then return end
 			self.psWait = 0.2
 			if GF.live then placeSecure(self) end
-		end)
+		end))
 		b:SetScript("OnHide", function(self) if GF.live and secure and secure.psSlot == self then placeSecure(nil) end end)
 		return b
 	end

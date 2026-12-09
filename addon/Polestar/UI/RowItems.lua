@@ -300,12 +300,12 @@ local function watch(on)
 	if on and not watcher then
 		watcher = CreateFrame("Frame")
 		local elapsed = 0
-		watcher:SetScript("OnUpdate", function(self, dt)
+		watcher:SetScript("OnUpdate", ns.Hook("update RowItems watcher", function(self, dt)
 			elapsed = elapsed + dt
 			if elapsed < 0.1 then return end
 			elapsed = 0
 			if not check() then self:Hide() end
-		end)
+		end))
 	end
 	if watcher then watcher:SetShown(on and true or false) end
 end
