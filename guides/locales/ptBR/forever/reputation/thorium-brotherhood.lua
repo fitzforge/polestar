@@ -22,8 +22,7 @@ return {
 	["{npc:14621} is elite"] = "{npc:14621} é elite",
 
 	-- Step 2: Golems and Dark Iron dwarves
-	-- {object:147516} Dark Iron (no name in this language: may be words)
-	["Golems and {object:147516} dwarves"] = "Golens e anões Ferro Negro",
+	["Golems and Dark Iron dwarves"] = "Golens e anões Ferro Negro",
 	-- {area:1446} Thorium Point · {item:18959} Smithing Tuyere · {item:18960} Lookout's Spyglass
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem · Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster · Dark Iron Steamsmiths = {npc:5840} Dark Iron Steamsmith · Dark Iron Lookouts = {npc:8566} Dark Iron Lookout
 	["Heavy War Golems and the Dark Iron Taskmasters and Slavers work all over the floor of the Cauldron below {area:1446}. The {item:18959} drops from Dark Iron Steamsmiths at the furnaces in the middle, the {item:18960} from Dark Iron Lookouts on the southern ridges: about one in ten of each."] = "Golens de Guerra Pesados e os Capatazes e Escravagistas Ferro Negro trabalham por todo o chão do Caldeirão, abaixo de {area:1446}. O {item:18959} cai dos Vaporistas Ferro Negro nas fornalhas do meio, e a {item:18960} dos Atalaias Ferro Negro nas cristas ao sul: cerca de um em cada dez de cada.",
@@ -34,9 +33,9 @@ return {
 	-- plural, as words: Dark Iron Lookouts = {npc:8566} Dark Iron Lookout
 	["{item:18960}, Dark Iron Lookouts"] = "{item:18960}, Atalaias Ferro Negro",
 
-	-- Step 3: Greater Lava Spiders
-	-- plural, as words: Greater Lava Spiders = {npc:5858} Greater Lava Spider
-	["Greater Lava Spiders"] = "Aranhas de Lava Abrasadoras",
+	-- Step 3: Searing Lava Spiders
+	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
+	["Searing Lava Spiders"] = "Aranhas de Lava Abrasadoras",
 	["The spiders roam the lava pools and plateaus of the south-west."] = "As aranhas rondam as poças de lava e os platôs do sudoeste.",
 
 	-- Step 4: The Slag Pit
@@ -114,7 +113,7 @@ return {
 	-- {item:11000} Shadowforge Key
 	["The {item:11000}"] = "A {item:11000}",
 	-- {npc:12944} Lokhtos Darkbargainer · {npc:8888} Franclorn Forgewright · {area:1445} Blackrock Mountain · {npc:9056} Fineous Darkvire · {area:1584} Blackrock Depths · {item:10999} Ironfel · {item:11000} Shadowforge Key
-	["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost in the middle of {area:1445}: only the dead see him, so die in the mountain and walk to his tomb as a spirit. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}; place it on {npc:8888}'s monument in the Shrine of Thaurissan and the {item:11000} falls out. {area:1584} is a five-player dungeon: group up."] = "Opcional, e evita toda viagem futura de {npc:12944} até a luta do Anel da Lei. {npc:8888} é um fantasma no meio de {area:1445}: só os mortos o veem, então morra na montanha e caminhe até o túmulo dele como espírito. Ele manda você atrás de {npc:9056} em {area:1584}, que sempre solta {item:10999}; coloque-a no monumento de {npc:8888} no Santuário de Thaurissan e a {item:11000} aparece. {area:1584} é uma masmorra para cinco jogadores: junte um grupo.",
+	["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost at his tomb in the middle of {area:1445} whom only the dead see. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}, and {npc:8888}'s monument in the Shrine of Thaurissan takes it and gives the {item:11000}. {area:1584} is a five-player dungeon."] = "",
 	-- {npc:8888} Franclorn Forgewright
 	["{npc:8888}, as a ghost"] = "{npc:8888}, como fantasma",
 	-- {item:10999} Ironfel · {npc:9056} Fineous Darkvire · {area:1584} Blackrock Depths
@@ -154,12 +153,13 @@ return {
 	-- Step 14: Lokhtos Darkbargainer to Exalted
 	-- {npc:12944} Lokhtos Darkbargainer
 	["{npc:12944} to Exalted"] = "{npc:12944} até Exaltado",
-	-- {item:17012} Core Leather · {item:11370} Dark Iron Ore · {area:2717} Molten Core · {item:19165} Flarecore Leggings · {item:19157} Chromatic Gauntlets · {item:19162} Corehound Belt · {item:19163} Molten Belt · {item:17013} Dark Iron Leggings · {item:19164} Dark Iron Gauntlets · {item:16988} Fiery Chain Shoulders · {item:19166} Black Amnesty · {item:273577} Enchant Weapon - Mighty Intellect · {item:19170} Ebon Hand · {item:20039} Dark Iron Boots
-	["Revered to Exalted is 21,000 more: 105 cores or Bloods, 280 {item:17012} or 4,200 {item:11370}. The {area:2717} materials come from the raid, so a guild or the auction house does most of the work. Revered opens {item:19165} 9g, {item:19157} 9g, {item:19162} 9g, {item:19163} 9g, {item:17013} 18g, {item:19164} 8g, {item:16988} 20g, {item:19166} 7g, Blackfury 7g and {item:273577} 10g. Exalted opens the epic weapon plans {item:19170}, Blackguard and Nightfall (12g each) and {item:20039} 8g."] = "De Reverenciado a Exaltado são mais 21.000: 105 núcleos ou Sangues, 280 {item:17012} ou 4.200 {item:11370}. Os materiais de {area:2717} vêm da raide, então uma guilda ou a Casa de Leilões faz a maior parte do trabalho. Reverenciado libera {item:19165} 9g, {item:19157} 9g, {item:19162} 9g, {item:19163} 9g, {item:17013} 18g, {item:19164} 8g, {item:16988} 20g, {item:19166} 7g, Fúria Negra 7g e {item:273577} 10g. Exaltado libera os planos das armas épicas {item:19170}, Guarda Negra e Martelo do Ocaso (12g cada) e {item:20039} 8g.",
+	-- {item:17012} Core Leather · {item:11370} Dark Iron Ore · {npc:227939} The Molten Core · {item:19165} Flarecore Leggings · {item:19157} Chromatic Gauntlets · {item:19162} Corehound Belt · {item:19163} Molten Belt · {item:17013} Dark Iron Leggings · {item:19164} Dark Iron Gauntlets · {item:16988} Fiery Chain Shoulders · {item:19166} Black Amnesty · {item:273577} Enchant Weapon - Mighty Intellect · {item:19170} Ebon Hand · {item:20039} Dark Iron Boots
+	["Revered to Exalted is 21,000 more: 105 cores or Bloods, 280 {item:17012} or 4,200 {item:11370}. {npc:227939} materials come from the raid, so a guild or the auction house does most of the work. Revered opens {item:19165} 9g, {item:19157} 9g, {item:19162} 9g, {item:19163} 9g, {item:17013} 18g, {item:19164} 8g, {item:16988} 20g, {item:19166} 7g, Blackfury 7g and {item:273577} 10g. Exalted opens the epic weapon plans {item:19170}, Blackguard and Nightfall (12g each) and {item:20039} 8g."] = "De Reverenciado a Exaltado são mais 21.000: 105 núcleos ou Sangues, 280 {item:17012} ou 4.200 {item:11370}. Os materiais de {npc:227939} vêm da raide, então uma guilda ou a Casa de Leilões faz a maior parte do trabalho. Reverenciado libera {item:19165} 9g, {item:19157} 9g, {item:19162} 9g, {item:19163} 9g, {item:17013} 18g, {item:19164} 8g, {item:16988} 20g, {item:19166} 7g, Fúria Negra 7g e {item:273577} 10g. Exaltado libera os planos das armas épicas {item:19170}, Guarda Negra e Martelo do Ocaso (12g cada) e {item:20039} 8g.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to Burninate"] = "Volte a Queimatar",
 	-- ["Keep turning in {area:2717} materials and {item:11099} at Lokhtos until Exalted."] = "Continue entregando materiais de {area:2717} e {item:11099} a Lokhtos até Exaltado.",
+	-- ["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost in the middle of {area:1445}: only the dead see him, so die in the mountain and walk to his tomb as a spirit. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}; place it on {npc:8888}'s monument in the Shrine of Thaurissan and the {item:11000} falls out. {area:1584} is a five-player dungeon: group up."] = "Opcional, e evita toda viagem futura de {npc:12944} até a luta do Anel da Lei. {npc:8888} é um fantasma no meio de {area:1445}: só os mortos o veem, então morra na montanha e caminhe até o túmulo dele como espírito. Ele manda você atrás de {npc:9056} em {area:1584}, que sempre solta {item:10999}; coloque-a no monumento de {npc:8888} no Santuário de Thaurissan e a {item:11000} aparece. {area:1584} é uma masmorra para cinco jogadores: junte um grupo.",
 	-- ["Restoring Fiery Flux Supplies repeats in three versions: {item:3356}, Iron Bars or {item:4234}, each with Coal and an {item:18944}. Incendosaurs (level 47-49) in the north of {zone:1427} drop a scale every time; Burninate himself sells Coal."] = "Restaurando suprimentos de fluxo ígneo se repete em três versões: {item:3356}, Barras de Ferro ou {item:4234}, cada uma com Carvão e uma {item:18944}. Incendossauros (nível 47-49) no norte de {zone:1427} sempre deixam cair uma escama; o próprio Queimatar vende Carvão.",
 	-- ["The plans lie in the {area:1443} of the Cauldron, guarded by {object:147516} dwarves. {object:147516} dwarves also drop {item:18945}, which Burninate takes for Gaining Acceptance."] = "As instruções estão em {area:1443} do Caldeirão, guardadas por anões {object:147516}. Anões {object:147516} também deixam cair {item:18945}, que Queimatar aceita em Conquistando a confiança.",
 	-- ["The {area:2717} materials carry the rest: Fiery Cores drop from Firewalkers, Flameguards and Firelords, and Lava Cores from Lava Elementals, Lava Reavers and Molten Destroyers there. {item:11382} comes from Molten Destroyers and rarely elsewhere."] = "Os materiais de {area:2717} fazem o resto: Núcleos de Fogo caem de Andarilhos Ígneos, Guardiões das Chamas e Senhores do Fogo, e Núcleos de Lava de Elementais da Lava, Aniquiladores de Lava e Destruidores Derretidos de lá. {item:11382} vem de Destruidores Derretidos e raramente de outros lugares.",

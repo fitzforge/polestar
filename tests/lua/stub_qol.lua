@@ -12,6 +12,11 @@
 -- SetAttribute, Show, Hide, SetPoint, ClearAllPoints and SetScale raise a Lua
 -- error while stub.inCombat is true, as the client blocks them.
 --
+-- SetRaidTarget is protected for addon code (#4201, #4449: ADDON_ACTION_FORBIDDEN
+-- reached the player even out of combat lockdown): the stub counts EVERY call
+-- from the addon's Lua in q.forbidden ({ unit, index } each) and does nothing.
+-- Raid icons are set by secure macros (/tm), which run through q.ran.
+--
 -- Map 9000 (continent 0) spans world wx 1000..-1000 (top..bottom) and
 -- wy 1000..-1000 (left..right): map (50, 50) is the origin, 1% = 20 yd.
 -- Zone 9002 lies south of it (wx -1000..-3000), and continent map 9100 holds
@@ -29,7 +34,10 @@
 --   q.engine.levelTarget = N                    -- what Engine.LevelTarget answers above the player's level
 --   q.engine.levelFrac = f                      -- with it, a point inside the level (also at the player's level)
 --   q.engine.kept = { [itemID] = step }         -- what Engine.KeptItems answers
+--   q.engine.itemGuides = { [itemID] = { { guide = g, step = s|nil }, ... } } -- what Engine.ItemGuides answers
 --   q.calls                                     -- { { "UseContainerItem", bag, slot }, { "GetQuestReward", i }, ... }
+--   q.log[questID], q.done[questID], q.watches  -- the quest log, handed-in quests and the game's watch list
+--   q.enterInstance(map[, kind]), q.leaveInstance() -- IsInInstance / GetInstanceInfo, PLAYER_ENTERING_WORLD
 
 local q = {
 	level = 10, xp = 0, xpMax = 1000, rested = nil, maxLevel = 60,
@@ -81,6 +89,9 @@ local function guard(name)
 	end
 end
 for _, name in ipairs({ "SetAttribute", "Show", "Hide", "SetPoint", "ClearAllPoints", "SetScale" }) do guard(name) end
+
+q.forbidden = {}
+function SetRaidTarget(unit, index) q.forbidden[#q.forbidden + 1] = { unit, index } end
 
 local createFrame = CreateFrame
 function CreateFrame(kind, name, parent, template, id)
@@ -140,13 +151,46 @@ function UnitName(unit)
 	if t then return t.name end
 	return unitName(unit)
 end
--- Portraits: the texture keeps the name of the unit it was drawn from;
--- q.portraits lists every draw.
+-- Portraits: the texture keeps the name of the unit it was drawn from, and
+-- shows it as "portrait:<name>"; q.portraits lists every draw.
 q.portraits = {}
 function SetPortraitTexture(tex, unit)
 	local t = targetOf(unit)
 	tex.portraitOf = t and t.name
+	tex:SetTexture(t and ("portrait:" .. tostring(t.name)) or nil)
 	q.portraits[#q.portraits + 1] = { unit = unit, name = t and t.name }
+end
+-- Models, as the client: a PlayerModel's SetCreature draws a creature only
+-- from the client's creature cache (q.creatures[id] = name; model.creature
+-- is what it drew, nil for an empty model), and a model hidden (its own Hide,
+-- or a parent's with stub.cascadeVisibility) drops what it drew unless
+-- SetKeepModelOnHide(true). The tooltip of a creature's unit link
+-- (C_TooltipInfo.GetHyperlink) names a cached one; an uncached one gets an
+-- empty tooltip and the client asks the server (q.creatureAsks counts the
+-- asks), whose answer lands in the cache q.creatureDelay seconds later with
+-- no event (q.serverCreatures = false: the server never answers).
+q.creatures, q.creatureAsks, q.creatureDelay, q.serverCreatures = {}, 0, 0.5, true
+M.SetCreature = function(self, id) self.creature = q.creatures[id] and id or nil end
+M.SetKeepModelOnHide = function(self, keep) self.keepModel = keep and true or false end
+local function dropModel(self) if not self.keepModel then self.creature = nil end end
+local createModel = CreateFrame
+function CreateFrame(kind, ...)
+	local f = createModel(kind, ...)
+	if kind == "PlayerModel" then f:HookScript("OnHide", dropModel) end
+	return f
+end
+C_TooltipInfo = C_TooltipInfo or {}
+local hyperlink = C_TooltipInfo.GetHyperlink
+function C_TooltipInfo.GetHyperlink(link, ...)
+	local id = tonumber(tostring(link):match("^unit:Creature%-0%-0%-0%-0%-(%d+)%-"))
+	if not id then return hyperlink and hyperlink(link, ...) or { lines = {} } end
+	local name = q.creatures[id]
+	if name then return { lines = { { leftText = name } } } end
+	q.creatureAsks = q.creatureAsks + 1
+	if q.serverCreatures then
+		C_Timer.After(q.creatureDelay, function() q.creatures[id] = q.creatures[id] or ("Creature " .. id) end)
+	end
+	return { lines = {} }
 end
 C_NamePlate = C_NamePlate or {}
 function C_NamePlate.GetNamePlates()
@@ -230,9 +274,17 @@ function C_UnitAuras.GetPlayerAuraBySpellID(id) return q.auras[id] end
 ---------------------------------------------------------------------------
 
 -- q.items[id] = { name, quality = 0..5, price (sell, copper), classID, spell, noValue, icon, questID (begins that
--- quest), questItem (an item for a quest) }
+-- quest), questItem (an item for a quest), level (item level), bind (bindType) }. A slot's `worn` is what the
+-- merchant pays for a damaged item in it (less than its price), as the slot's tooltip says (C_TooltipInfo.GetBagItem's
+-- SellPrice line) and a sale pays; its `bound`: soulbound (ContainerItemInfo.isBound).
 function q.addItem(bag, slot, id, count)
 	q.bags[bag].slots[slot] = { itemID = id, stackCount = count or 1 }
+end
+
+-- What a merchant pays for the slot's stack.
+local function slotPrice(s)
+	local it = q.items[s.itemID] or {}
+	return s.worn or (it.price or 0) * s.stackCount
 end
 
 local function slotInfo(bag, slot)
@@ -241,7 +293,7 @@ local function slotInfo(bag, slot)
 	if not s then return nil end
 	local it = q.items[s.itemID] or {}
 	return {
-		itemID = s.itemID, stackCount = s.stackCount, quality = it.quality, isLocked = s.locked or false,
+		itemID = s.itemID, stackCount = s.stackCount, quality = it.quality, isLocked = s.locked or false, isBound = s.bound or false,
 		hasNoValue = it.noValue or false, hyperlink = "|Hitem:" .. s.itemID .. "|h[" .. (it.name or "?") .. "]|h",
 		iconFileID = it.icon or 134400, itemName = it.name or "?",
 	}
@@ -261,12 +313,21 @@ function C_Container.UseContainerItem(bag, slot)
 	call("UseContainerItem", bag, slot)
 	local s = q.bags[bag].slots[slot]
 	if s and q.merchantOpen then
-		local it = q.items[s.itemID] or {}
-		q.money = q.money + (it.price or 0) * s.stackCount
+		q.money = q.money + slotPrice(s)
 		q.sold = q.sold or {}
 		table.insert(q.sold, s.itemID)
 		q.bags[bag].slots[slot] = nil
 	end
+end
+-- The slot's tooltip: its sell price line (TooltipDataLineType 11) for an item with a price.
+function C_TooltipInfo.GetBagItem(bag, slot)
+	local b = q.bags[bag]
+	local s = b and b.slots[slot]
+	if not s then return nil end
+	local it = q.items[s.itemID] or {}
+	local lines = { { type = 0, leftText = it.name or "?" } }
+	if not it.noValue and (it.price or 0) > 0 then lines[#lines + 1] = { type = 11, price = slotPrice(s) } end
+	return { lines = lines }
 end
 -- Free slots per bag; q.bags[bag].family marks a quiver or other special bag.
 function C_Container.GetContainerNumFreeSlots(bag)
@@ -294,6 +355,23 @@ function DeleteCursorItem()
 	q.deleted = q.deleted or {}
 	if s then table.insert(q.deleted, s.itemID) end
 	q.bags[c[1]].slots[c[2]] = nil
+	C_Timer.After(0.05, function() stub.fire("BAG_UPDATE_DELAYED") end)
+end
+-- Bag slots 1..4 are inventory slots 20..23. PutItemInBag puts the bag on the
+-- cursor into that bag slot when the slot is empty (q.items[id].bagSize
+-- slots): the bag leaves its bag slot and the bags update a moment later.
+-- With the slot taken, the bag stays on the cursor.
+function C_Container.ContainerIDToInventoryID(bag) return 19 + bag end
+function PutItemInBag(invSlot)
+	local c = q.cursor
+	call("PutItemInBag", invSlot)
+	local into = invSlot - 19
+	if not c or not q.bags[into] or q.bags[into].size > 0 then return end
+	local s = q.bags[c[1]].slots[c[2]]
+	q.cursor = nil
+	q.bags[c[1]].slots[c[2]] = nil
+	q.bags[into].size = (q.items[s.itemID] or {}).bagSize or 6
+	q.worn[invSlot] = s.itemID
 	C_Timer.After(0.05, function() stub.fire("BAG_UPDATE_DELAYED") end)
 end
 function GetInventoryItemID(unit, slot) if unit == "player" then return q.worn[slot] end end
@@ -354,7 +432,8 @@ function C_Item.GetItemInfo(item)
 	local id = type(item) == "number" and item or tonumber(tostring(item):match("item:(%d+)"))
 	local it = id and q.items[id]
 	if not it or it.uncached then return nil end
-	return it.name, "|Hitem:" .. id .. "|h[" .. (it.name or "?") .. "]|h", it.quality, 1, it.minLevel or 1, "", "", 1, it.equipLoc or "", 134400, it.price
+	return it.name, "|Hitem:" .. id .. "|h[" .. (it.name or "?") .. "]|h", it.quality, it.level or 1, it.minLevel or 1, "", "", 1, it.equipLoc or "", 134400, it.price,
+		it.classID or 0, it.subclassID or 0, it.bind or 0
 end
 -- Spell names: the client's Drink and Food (spells 430 and 433).
 C_Spell = C_Spell or {}
@@ -366,6 +445,55 @@ function C_QuestLog.GetLogIndexForQuestID(questID) if q.specialItems[questID] th
 function GetQuestLogSpecialItemInfo(index)
 	local id = q.specialItems[index]
 	if id then return "|cffffffff|Hitem:" .. id .. "::::::::|h[Quest Item]|h|r", 134400, 1, false end
+end
+
+-- The quest log and the game's watch list (QuestLogDocumentation): q.log[questID] = true while it is in the
+-- log, q.done[questID] = true once handed in, q.watches = { questID, ... } in watch order.
+q.log, q.done, q.watches = {}, {}, {}
+function C_QuestLog.IsOnQuest(id) return q.log[id] == true end
+function C_QuestLog.IsQuestFlaggedCompleted(id) return q.done[id] == true end
+function C_QuestLog.GetNumQuestLogEntries()
+	local n = 0
+	for _ in pairs(q.log) do n = n + 1 end
+	return n
+end
+function C_QuestLog.GetNumQuestWatches() return #q.watches end
+function C_QuestLog.GetQuestIDForQuestWatchIndex(i) return q.watches[i] end
+function C_QuestLog.AddQuestWatch(id)
+	for _, w in ipairs(q.watches) do if w == id then return false end end
+	table.insert(q.watches, id)
+	return true
+end
+function C_QuestLog.RemoveQuestWatch(id)
+	for i, w in ipairs(q.watches) do
+		if w == id then
+			table.remove(q.watches, i)
+			return true
+		end
+	end
+	return false
+end
+
+-- Instances: q.instance = { map, kind ("party", "raid", ...) } inside one, nil outside.
+-- q.enterInstance(map[, kind]) and q.leaveInstance() go through a loading screen (PLAYER_ENTERING_WORLD).
+function IsInInstance()
+	if q.instance then return true, q.instance.kind end
+	return false, "none"
+end
+function GetInstanceInfo()
+	local i = q.instance
+	if not i then return "Eastern Kingdoms", "none", 0, "", 0, 0, false, 0 end
+	return "Instance", i.kind, 1, "Normal", 5, 0, false, i.map
+end
+function q.enterInstance(map, kind)
+	q.instance = { map = map, kind = kind or "party" }
+	stub.fire("PLAYER_ENTERING_WORLD", false, false)
+	stub.runTimers()
+end
+function q.leaveInstance()
+	q.instance = nil
+	stub.fire("PLAYER_ENTERING_WORLD", false, false)
+	stub.runTimers()
 end
 
 ---------------------------------------------------------------------------
@@ -484,6 +612,34 @@ function BuyTrainerService(i)
 	end)
 end
 
+-- The trainer window as the game lays it out (Blizzard_TrainerUI Mainline,
+-- ButtonFrameTemplate 338 x 424): the portrait at the top left, the filter
+-- menu at the top right, the list inset, the Train button at the bottom
+-- right (MagicButton_OnLoad's -6, 4) and the player's money at the bottom
+-- left (its right edge on the money border's, up to 152 wide).
+ClassTrainerFrame = CreateFrame("Frame", "ClassTrainerFrame", UIParent)
+ClassTrainerFrame:SetSize(338, 424)
+ClassTrainerFrame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 16, -116)
+ClassTrainerFrame.portrait = ClassTrainerFrame:CreateTexture()
+ClassTrainerFrame.portrait:SetSize(62, 62)
+ClassTrainerFrame.portrait:SetPoint("TOPLEFT", ClassTrainerFrame, "TOPLEFT", -5, 7)
+ClassTrainerFrame.FilterDropdown = CreateFrame("Button", nil, ClassTrainerFrame)
+ClassTrainerFrame.FilterDropdown:SetSize(100, 18)
+ClassTrainerFrame.FilterDropdown:SetPoint("TOPRIGHT", ClassTrainerFrame, "TOPRIGHT", -13, -35)
+ClassTrainerFrame.FilterInputHint = CreateFrame("Frame", nil, ClassTrainerFrame)
+ClassTrainerFrame.FilterInputHint:SetSize(18, 18)
+ClassTrainerFrame.FilterInputHint:SetPoint("RIGHT", ClassTrainerFrame.FilterDropdown, "LEFT", -8, 0)
+ClassTrainerFrame.Inset = CreateFrame("Frame", nil, ClassTrainerFrame)
+ClassTrainerFrame.Inset:SetPoint("TOPLEFT", ClassTrainerFrame, "TOPLEFT", 4, -60)
+ClassTrainerFrame.Inset:SetPoint("BOTTOMRIGHT", ClassTrainerFrame, "BOTTOMRIGHT", -6, 26)
+ClassTrainerFrame.money = CreateFrame("Frame", nil, ClassTrainerFrame)
+ClassTrainerFrame.money:SetSize(152, 13)
+ClassTrainerFrame.money:SetPoint("RIGHT", ClassTrainerFrame, "BOTTOMLEFT", 161, 14)
+ClassTrainerTrainButton = CreateFrame("Button", "ClassTrainerTrainButton", ClassTrainerFrame)
+ClassTrainerTrainButton:SetSize(80, 22)
+ClassTrainerTrainButton:SetPoint("BOTTOMRIGHT", ClassTrainerFrame, "BOTTOMRIGHT", -6, 4)
+function ClassTrainerFrame_Update() end
+
 q.classTrainers = { [198] = true }
 function q.openTrainer(npc)
 	q.npc = npc or 198
@@ -500,8 +656,20 @@ end
 -- Quest rewards: q.choices = { { id, count }, ... }; reward buttons like QuestInfo's
 ---------------------------------------------------------------------------
 
+-- QuestInfoRewardsFrame (Mainline QuestInfo.xml): 285 wide, its Rewards heading (QuestTitleFont) and the choose
+-- line (QuestFont, in the quest material's text colour) above the choices.
 QuestInfoRewardsFrame = CreateFrame("Frame", "QuestInfoRewardsFrame", UIParent)
+QuestInfoRewardsFrame:SetSize(285, 10)
 QuestInfoRewardsFrame.RewardButtons = {}
+QuestInfoRewardsFrame.Header = QuestInfoRewardsFrame:CreateFontString(nil, "ARTWORK")
+QuestInfoRewardsFrame.Header:SetFont(STANDARD_TEXT_FONT, 18, "")
+QuestInfoRewardsFrame.Header:SetText("Rewards")
+QuestInfoRewardsFrame.Header:SetPoint("TOPLEFT", QuestInfoRewardsFrame, "TOPLEFT", 0, 0)
+QuestInfoRewardsFrame.Header:SetSize(285, 0)
+QuestInfoRewardsFrame.ItemChooseText = QuestInfoRewardsFrame:CreateFontString(nil, "ARTWORK")
+QuestInfoRewardsFrame.ItemChooseText:SetFont(STANDARD_TEXT_FONT, 13, "")
+QuestInfoRewardsFrame.ItemChooseText:SetText("You will be able to choose one of these rewards:")
+QuestInfoRewardsFrame.ItemChooseText:SetTextColor(0.18, 0.1, 0.03)
 QuestInfoFrame = CreateFrame("Frame", "QuestInfoFrame", UIParent)
 QuestInfoFrame.rewardsFrame = QuestInfoRewardsFrame
 
@@ -581,7 +749,9 @@ function C_GossipInfo.GetOptions() return q.gossip.options end
 function C_GossipInfo.GetNumAvailableQuests() return q.gossip.available end
 function C_GossipInfo.GetNumActiveQuests() return #q.gossip.active end
 function C_GossipInfo.GetActiveQuests() return q.gossip.active end
-function C_GossipInfo.GetAvailableQuests() return {} end
+-- opts.availableQuests ({ { questID }, ... }) gives the quests on offer their ids; without it the count alone
+-- (opts.available), as a client that names none.
+function C_GossipInfo.GetAvailableQuests() return q.gossip.availableQuests or {} end
 function C_GossipInfo.ForceGossip() return q.gossip.force end
 function C_GossipInfo.SelectOption(id) call("SelectOption", id) end
 function C_GossipInfo.SelectOptionByIndex(i) call("SelectOptionByIndex", i) end
@@ -589,7 +759,8 @@ function C_GossipInfo.SelectOptionByIndex(i) call("SelectOptionByIndex", i) end
 function q.openGossip(npc, opts)
 	q.npc = npc
 	q.gossip.options = opts.options or {}
-	q.gossip.available = opts.available or 0
+	q.gossip.availableQuests = opts.availableQuests
+	q.gossip.available = opts.available or (opts.availableQuests and #opts.availableQuests) or 0
 	q.gossip.active = opts.active or {}
 	q.gossip.force = opts.force or false
 	stub.fire("GOSSIP_SHOW")
@@ -600,6 +771,8 @@ Enum.PlayerInteractionType = { Binder = 20 }
 C_PlayerInteractionManager = {}
 function C_PlayerInteractionManager.ConfirmationInteraction(t) call("ConfirmationInteraction", t) end
 function C_PlayerInteractionManager.ClearInteraction(t) call("ClearInteraction", t) end
+-- q.binderGone: the bind interaction ended (the popup cancelled, the innkeeper left behind).
+function C_PlayerInteractionManager.IsValidNPCInteraction() return not q.binderGone end
 
 TaxiFrame = CreateFrame("Frame", "TaxiFrame", UIParent)
 TaxiFrame.shown = false
@@ -609,6 +782,9 @@ function TakeTaxiNode(i) call("TakeTaxiNode", i) end
 -- q.taxiCosts[i]: the copper node i costs (0 when unset).
 q.taxiCosts = {}
 function TaxiNodeCost(i) return q.taxiCosts[i] or 0 end
+-- q.taxiTypes[i]: what TaxiNodeGetType says of node i (nil when unset).
+q.taxiTypes = {}
+function TaxiNodeGetType(i) return q.taxiTypes[i] end
 
 function q.openTaxi(names)
 	q.taxiNodes = names
@@ -686,6 +862,11 @@ function StaticPopup_Hide(which)
 end
 function q.showPopup(which) q.shownPopups[which] = { which = which } end
 
+-- The replace-enchant confirmations (GameDialogDefs.lua's REPLACE_ENCHANT and
+-- REPLACE_TRADESKILL_ENCHANT Accepts).
+function C_Item.ReplaceEnchant() call("ReplaceEnchant") end
+function C_Item.ReplaceTradeskillEnchant() call("ReplaceTradeskillEnchant") end
+
 GuildInviteFrame = CreateFrame("Frame", "GuildInviteFrame", UIParent)
 GuildInviteFrame:Hide()
 GuildInviteFrame:SetScript("OnHide", function() call("GuildInviteFrame:Hide") end)
@@ -707,6 +888,13 @@ function C_AddOns.GetAddOnInfo(name)
 	local enabled = q.installed[name] == true or stub.addonsLoaded[name] == true
 	return name, name, "", enabled, enabled and nil or "DISABLED", "INSECURE"
 end
+-- 2 (on for every character) while enabled, 0 while disabled, as the client
+-- gives it for an addon that has not loaded yet.
+local enableState = C_AddOns.GetAddOnEnableState
+function C_AddOns.GetAddOnEnableState(name, character)
+	if q.installed[name] == nil and not stub.addonsLoaded[name] then return enableState(name, character) end
+	return (q.installed[name] or stub.addonsLoaded[name]) and 2 or 0
+end
 
 ---------------------------------------------------------------------------
 -- Engine, Nav, Pins fakes and the map half of Compat
@@ -720,6 +908,8 @@ function Engine.GetLiveStep() return q.engine.live or q.engine.step end
 function Engine.GetStepView(i) if i == q.engine.step then return q.engine.view end end
 function Engine.GetGuide() return q.engine.guide end
 function Engine.GetWaypoint() return q.engine.waypoint end
+-- q.engine.spot: the index of the spot the arrow takes for any goal (Engine.SpotIndexOf), nil: none.
+function Engine.SpotIndexOf() return q.engine.spot end
 function Engine.IsClassTrainer(npc) return npc ~= nil and q.classTrainers[npc] == true end
 -- The Engine's rule: a located goal at its npc, `sethome nearest` at a candidate.
 function Engine.IsSethomeInnkeeper(goal, npc)
@@ -742,6 +932,11 @@ end
 
 -- q.engine.kept: { [itemID] = step } the guide keeps for later steps.
 function Engine.KeptItems() return q.engine.kept or {} end
+-- q.engine.itemGuides: { [itemID] = { { guide = g, step = s|nil }, ... } } the guides whose steps use the item.
+function Engine.ItemGuides(itemID) return q.engine.itemGuides and q.engine.itemGuides[itemID] or nil end
+
+-- q.engine.wants: { ["accept:<id>"] = true, ["direct:<id>"] = true, ... } the quests the guide takes (Engine.WantsQuest).
+function Engine.WantsQuest(verb, questID) return (q.engine.wants or {})[verb .. ":" .. tostring(questID)] == true end
 
 -- A step from raw goals: views get status "active" unless goal.status says otherwise.
 function q.step(goals, index)
@@ -754,7 +949,7 @@ function q.step(goals, index)
 		views[g] = {
 			index = g, t = goal.t, status = goal.status or "active",
 			subject = goal.subject or goal.target or goal.itemName or goal.location,
-			quest = goal.quest, npc = goal.npc, item = goal.item,
+			quest = goal.quest, npc = goal.npc, item = goal.item, progress = goal.progress,
 		}
 	end
 	local steps = {}
@@ -788,6 +983,14 @@ function Nav.Hold(map, x, y, label, f)
 	q.nav.held, q.nav.target = t, t
 	table.insert(q.nav.sets, t)
 	return t
+end
+-- Nav.HoldNothing (a corpse inside a dungeon whose entrance is not known):
+-- no target until Nav.Unhold, which brings back the one from before.
+local NOTHING = { nothing = true }
+function Nav.HoldNothing()
+	if not q.nav.held then q.nav.under = q.nav.target end
+	q.nav.held, q.nav.target = NOTHING, nil
+	return NOTHING
 end
 function Nav.Unhold()
 	if not q.nav.held then return end

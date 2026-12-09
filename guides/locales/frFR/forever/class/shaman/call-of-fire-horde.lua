@@ -22,7 +22,7 @@ return {
 
 	-- Step 3: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {zone:1411} Durotar · {area:1704} Grol'dom Farm · {area:379} Far Watch Post · {zone:1440} Ashenvale
-	["{npc:5907} is not in the Crossroads: take the road north from the Crossroads and fork east towards {zone:1411}; past {area:1704} he paces by a tall tower east of the road (from {zone:1411}: over the Southfury bridge, past {area:379}). If you reach {zone:1440} you went too far."] = "",
+	["{npc:5907} is not in the Crossroads: take the road north from the Crossroads and fork east towards {zone:1411}; past {area:1704} he paces by a tall tower east of the road (from {zone:1411}: over the Southfury bridge, past {area:379}). If you reach {zone:1440} you went too far."] = "{npc:5907} n'est pas à la Croisée : prenez la route au nord de la Croisée et bifurquez à l'est vers {zone:1411} ; après la {area:1704}, il fait les cent pas près d'une haute tour à l'est de la route (depuis {zone:1411} : passez le pont de la Furie-du-Sud, puis le {area:379}). Si vous arrivez en {zone:1440}, vous êtes allé trop loin.",
 
 	-- Step 4
 	-- {npc:5907} Kranal Fiss · {npc:3173} Swart
@@ -51,7 +51,7 @@ return {
 	-- Step 10: Fire Tar
 	-- {item:5026} Fire Tar
 	-- plural, as words: Fireballs = {spell:133} Fireball
-	["The Razormane casters north-east of the Crossroads drop the {item:5026} three times in four: Water Seekers and Thornweavers (level 10-11), Geomancers (level 12-13, they throw Fireballs and run for help when hurt) and Mystics (level 13-14, they heal themselves at low health). Pull them one at a time."] = "",
+	["The Razormane casters north-east of the Crossroads drop the {item:5026} three times in four: Water Seekers and Thornweavers (level 10-11), Geomancers (level 12-13, they throw Fireballs and run for help when hurt) and Mystics (level 13-14, they heal themselves at low health). Pull them one at a time."] = "Les lanceurs de sorts Tranchecrin au nord-est de la Croisée lâchent le {item:5026} trois fois sur quatre : Chercheurs d'eau et Tisse-épines (niveau 10-11), Géomanciens (niveau 12-13, ils lancent des Boules de feu et fuient chercher de l'aide quand ils sont blessés) et Mystiques (niveau 13-14, ils se soignent quand leur vie est basse). Attirez-les un par un.",
 
 	-- Step 11: Reagent Pouch
 	-- {spell:348} Immolate · {area:371} Dustwind Cave · {area:362} Razor Hill · {area:817} Skull Rock · {zone:1454} Orgrimmar
@@ -73,16 +73,16 @@ return {
 	-- Step 14: The Minor Manifestation of Fire
 	-- {npc:5893} Minor Manifestation of Fire
 	["The {npc:5893}"] = "La {npc:5893}",
-	-- {item:6636} Fire Sapta · {object:63674} Shaman Shrine (no name in this language: may be words) · {spell:8017} Rockbiter Weapon · {spell:8042} Earth Shock · {item:6655} Glowing Ember
-	["Drink the {item:6636} beside the {object:63674}, the big grey stone just below the summit, then climb to the plateau. Of the fire elementals there only the one in the middle can be attacked: it is level 12, immune to fire and grows stronger the longer the fight lasts, so open at once with {spell:8017} and {spell:8042} and leave the others alone. Its {item:6655} drops every time."] = "Buvez le {item:6636} à côté du sanctuaire chaman, la grande pierre grise juste sous le sommet, puis montez sur le plateau. Parmi les élémentaires de feu qui s'y trouvent, seul celui du milieu peut être attaqué : il est de niveau 12, insensible au feu et devient plus fort à mesure que le combat dure ; ouvrez donc aussitôt avec {spell:8017} et {spell:8042} et laissez les autres tranquilles. Sa {item:6655} tombe à chaque fois.",
-	-- {item:6636} Fire Sapta · {object:63674} Shaman Shrine (no name in this language: may be words)
-	["{item:6636}, beside the {object:63674}"] = "{item:6636}, à côté du sanctuaire chaman",
+	-- {item:6636} Fire Sapta · {object:63674} Shaman Shrine · {spell:8017} Rockbiter Weapon · {spell:8042} Earth Shock · {item:6655} Glowing Ember
+	["Drink the {item:6636} beside the {object:63674}, the big grey stone just below the summit, then climb to the plateau. Of the fire elementals there only the one in the middle can be attacked: it is level 12, immune to fire and grows stronger the longer the fight lasts, so open at once with {spell:8017} and {spell:8042} and leave the others alone. Its {item:6655} drops every time."] = "Buvez le {item:6636} à côté de l'{object:63674}, la grande pierre grise juste sous le sommet, puis montez sur le plateau. Parmi les élémentaires de feu qui s'y trouvent, seul celui du milieu peut être attaqué : il est de niveau 12, insensible au feu et devient plus fort à mesure que le combat dure ; ouvrez donc aussitôt avec {spell:8017} et {spell:8042} et laissez les autres tranquilles. Sa {item:6655} tombe à chaque fois.",
+	-- {item:6636} Fire Sapta · {object:63674} Shaman Shrine
+	["{item:6636}, beside the {object:63674}"] = "{item:6636}, à côté de l'{object:63674}",
 
 	-- Step 15: The Brazier of the Dormant Flame
 	-- {object:61934} Brazier of the Dormant Flame
 	["The {object:61934}"] = "Le {object:61934}",
 	-- {object:61934} Brazier of the Dormant Flame · {item:277329} Torch of Eternal Flame
-	["Click the {object:61934} on the plateau with the torch in your bags to place the ember, then click it a second time: the next quest does not open by itself. It gives you the lit {item:277329}."] = "Cliquez sur le {object:61934} du plateau avec la torche dans vos sacs pour y déposer la braise, puis cliquez une deuxième fois : la quête suivante ne s'ouvre pas d'elle-même. Elle vous donne la {item:277329} allumée.",
+	["The {object:61934} on the plateau takes the ember with the torch in the bags. The next quest, the lit {item:277329}, does not open by itself: it takes a second click."] = "",
 
 	-- Step 16: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {item:5176} Fire Totem
@@ -116,8 +116,8 @@ return {
 	-- Step 22: The Eternal Flame
 	-- {object:148418} Eternal Flame
 	["The {object:148418}"] = "La {object:148418}",
-	-- {npc:268592} Olariaan Swiftburn · {npc:268762} Brazier of Offering · {object:148418} Eternal Flame · {npc:268679} Brazier of Eternal Flame · {npc:252382} Sessaria Skystride · {area:16638} Valanaar
-	["Back to {npc:268592}. Accept the last quest, then wait by the {npc:268762} while he performs the ritual; when the fire spirits light the {object:148418}, hold the torch to it. From then you have six minutes: carry the flame straight to the {npc:268679} beside {npc:252382} in {area:16638}, with no detours or fights. Timer out? Abandon the quest and take it again from {npc:268592}."] = "Retournez voir {npc:268592}. Acceptez la dernière quête, puis attendez près du {npc:268762} pendant qu'il accomplit le rituel ; quand les esprits du feu allument la {object:148418}, tendez-y la torche. Vous avez alors six minutes : portez la flamme tout droit jusqu'au {npc:268679}, à côté de {npc:252382} à {area:16638}, sans détour ni combat. Temps écoulé ? Abandonnez la quête et reprenez-la auprès de {npc:268592}.",
+	-- {object:148418} Eternal Flame · {npc:268679} Brazier of Eternal Flame · {npc:252382} Sessaria Skystride · {area:16638} Valanaar · {npc:268592} Olariaan Swiftburn
+	["Once taken, the {object:148418} lasts six minutes, so the walk to the {npc:268679} beside {npc:252382} in {area:16638} has no room for detours. If it runs out, the quest can be taken again from {npc:268592}."] = "",
 	-- {npc:268679} Brazier of Eternal Flame · {area:16638} Valanaar
 	["the ritual, then the {npc:268679} in {area:16638}"] = "le rituel, puis le {npc:268679} à {area:16638}",
 
@@ -128,6 +128,6 @@ return {
 	["{npc:252382}: {spell:3599}, your {item:5176} and the {item:263412}"] = "{npc:252382} : {spell:3599}, votre {item:5176} et le {item:263412}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
-	-- ["The Razormane casters north-east of the {area:380} drop the {item:5026} three times in four: Water Seekers and Thornweavers (level 10-11), Geomancers (level 12-13, they throw Fireballs and run for help when hurt) and Mystics (level 13-14, they heal themselves at low health). Pull them one at a time."] = "Les lanceurs de sorts Tranchecrin au nord-est de la {area:380} lâchent le {item:5026} trois fois sur quatre : Chercheurs d'eau et Tisse-épines (niveau 10-11), Géomanciens (niveau 12-13, ils lancent des Boules de feu et fuient chercher de l'aide quand ils sont blessés) et Mystiques (niveau 13-14, ils se soignent quand leur vie est basse). Attirez-les un par un.",
-	-- ["{npc:5907} is not in the {area:380}: take the road north from the {area:380} and fork east towards {zone:1411}; past {area:1704} he paces by a tall tower east of the road (from {zone:1411}: over the Southfury bridge, past {area:379}). If you reach {zone:1440} you went too far."] = "{npc:5907} n'est pas à la {area:380} : prenez la route au nord de la {area:380} et bifurquez à l'est vers {zone:1411} ; après la {area:1704}, il fait les cent pas près d'une haute tour à l'est de la route (depuis {zone:1411} : passez le pont de la Furie-du-Sud, puis le {area:379}). Si vous arrivez en {zone:1440}, vous êtes allé trop loin.",
+	-- ["Back to {npc:268592}. Accept the last quest, then wait by the {npc:268762} while he performs the ritual; when the fire spirits light the {object:148418}, hold the torch to it. From then you have six minutes: carry the flame straight to the {npc:268679} beside {npc:252382} in {area:16638}, with no detours or fights. Timer out? Abandon the quest and take it again from {npc:268592}."] = "Retournez voir {npc:268592}. Acceptez la dernière quête, puis attendez près du {npc:268762} pendant qu'il accomplit le rituel ; quand les esprits du feu allument la {object:148418}, tendez-y la torche. Vous avez alors six minutes : portez la flamme tout droit jusqu'au {npc:268679}, à côté de {npc:252382} à {area:16638}, sans détour ni combat. Temps écoulé ? Abandonnez la quête et reprenez-la auprès de {npc:268592}.",
+	-- ["Click the {object:61934} on the plateau with the torch in your bags to place the ember, then click it a second time: the next quest does not open by itself. It gives you the lit {item:277329}."] = "Cliquez sur le {object:61934} du plateau avec la torche dans vos sacs pour y déposer la braise, puis cliquez une deuxième fois : la quête suivante ne s'ouvre pas d'elle-même. Elle vous donne la {item:277329} allumée.",
 }

@@ -1,7 +1,7 @@
 //! `forge record learn`: what players' recordings teach about the quests Forever added, as a
 //! committed snapshot (docs/forge/learn.md).
 //!
-//! Reads the re-sessioned recordings archive one session at a time, IngestAudit's verdicts and the
+//! Reads the re-sessioned recordings archive one session at a time, the recordings audit's verdicts and the
 //! current data (data/forever, forever-db/corrections), and learns per Forever-new quest:
 //! - where each objective line is done ([`spots`]), from the spots its ticks were recorded at;
 //! - its prerequisites (all-of, any-of, exclusive groups) and minimum level from givers' windows,
@@ -48,9 +48,94 @@ pub const AGREE_YD: f64 = 100.0;
 pub const STALE_VOTERS: usize = 3;
 /// An accept with no NPC took it from the window opened this recently.
 const ACCEPT_WINDOW: f64 = 60.0;
+/// An escort run's `complete` or `fail` comes at most this many seconds after its `escort` went off.
+const ESCORT_END: f64 = 15.0;
+/// data/recorded/escorts.json.
+pub const ESCORTS_FILE: &str = "escorts.json";
+/// data/recorded/seen.json: which quests players were offered on Forever ([`seen_facts`]).
+pub const SEEN_FILE: &str = "seen.json";
 
-/// The scope `forge record learn` knows.
-pub const SCOPES: [&str; 1] = ["forever-new"];
+/// One escort (or event) run of a session: the client's `escort` on to off, and how it ended (Some(true): the
+/// quest completed, Some(false): it failed, None: neither said).
+pub struct EscortRun {
+	pub sess: u32,
+	pub build: i64,
+	pub secs: f64,
+	pub done: Option<bool>,
+}
+
+/// The escorts.json facts (#3439): per quest with runs whose end is known, `seconds` (the median time a
+/// completed run took: each counted voter's median, then the median of those), `failed` (the share of the
+/// counted voters' known runs that failed, two decimals), `runs` (those runs), `voters` (everyone who ran it),
+/// `counted` (counted voters with a known run), `status` (trusted from `min_voters` counted voters with a
+/// completed run, else gap) and `builds` (first and last). `voter_of[sess]`: the session's voter;
+/// `counted[voter]`: whether it counts.
+pub fn escort_facts(escorts: &FxHashMap<i64, Vec<EscortRun>>, voter_of: &[usize], counted: &[bool], min_voters: usize) -> String {
+	fn median(mut v: Vec<f64>) -> Option<f64> {
+		if v.is_empty() {
+			return None;
+		}
+		v.sort_by(f64::total_cmp);
+		let n = v.len();
+		Some(if n % 2 == 1 { v[n / 2] } else { (v[n / 2 - 1] + v[n / 2]) / 2.0 })
+	}
+	let mut ids: Vec<&i64> = escorts.keys().collect();
+	ids.sort_unstable();
+	let out = Obj::new();
+	for q in ids {
+		let list = &escorts[q];
+		let voters: FxHashSet<usize> = list.iter().map(|r| voter_of[r.sess as usize]).collect();
+		let known: Vec<&EscortRun> = list.iter().filter(|r| r.done.is_some() && counted[voter_of[r.sess as usize]]).collect();
+		if known.is_empty() {
+			continue;
+		}
+		let mut by: BTreeMap<usize, Vec<f64>> = BTreeMap::new();
+		for r in known.iter().filter(|r| r.done == Some(true)) {
+			by.entry(voter_of[r.sess as usize]).or_default().push(r.secs);
+		}
+		let done_voters = by.len();
+		let seconds = median(by.into_values().filter_map(median).collect());
+		let failed = known.iter().filter(|r| r.done == Some(false)).count() as f64 / known.len() as f64;
+		let o = Obj::new();
+		o.set("seconds", seconds.map_or(V::Null, |s| V::from(s.round())));
+		o.set("failed", (failed * 100.0).round() / 100.0);
+		o.set("runs", known.len());
+		o.set("voters", voters.len());
+		o.set("counted", known.iter().map(|r| voter_of[r.sess as usize]).collect::<FxHashSet<_>>().len());
+		o.set("status", if done_voters >= min_voters { "trusted" } else { "gap" });
+		let (lo, hi) = known.iter().fold((i64::MAX, i64::MIN), |(lo, hi), r| (lo.min(r.build), hi.max(r.build)));
+		o.set("builds", V::from(vec![V::from(lo), V::from(hi)]));
+		out.set(&q.to_string(), V::Obj(o));
+	}
+	crate::build::serialize_table(&out)
+}
+
+/// The seen.json facts: per quest some counted voter was offered (a giver's window listed it, or it was accepted),
+/// `voters` (everyone it was offered to), `counted` (counted voters) and `status`: `trusted` once `min_voters` counted
+/// voters were offered it, or a vouched one was ([`quorum`]), else `gap`. A quest no counted voter was offered is left
+/// out. `voter_of[sess]`: the session's voter; `counted[voter]`, `vouched[voter]`: whether it counts and is vouched.
+/// `meta` goes under `meta`: what the counts were made from (no contributor, cohort or character, counts only).
+pub fn seen_facts(offered: &FxHashMap<i64, Vec<u32>>, voter_of: &[usize], counted: &[bool], vouched: &[bool], min_voters: usize, meta: Obj) -> String {
+	let mut ids: Vec<&i64> = offered.keys().collect();
+	ids.sort_unstable();
+	let out = Obj::new();
+	for q in ids {
+		let voters: FxHashSet<usize> = offered[q].iter().map(|s| voter_of[*s as usize]).collect();
+		let agree: FxHashSet<usize> = voters.iter().copied().filter(|v| counted[*v]).collect();
+		let Some(status) = quorum(&agree, 0, min_voters, &|v| vouched[v]) else { continue };
+		let o = Obj::new();
+		o.set("voters", voters.len());
+		o.set("counted", agree.len());
+		o.set("status", status.as_str());
+		out.set(&q.to_string(), V::Obj(o));
+	}
+	out.set("meta", V::Obj(meta));
+	crate::build::serialize_table(&out)
+}
+
+/// The scopes `forge record learn` knows: `forever-new` learns every fact for the quests Forever added;
+/// `all` learns objective spots for every quest too (prerequisites and levels stay the Forever-new ones').
+pub const SCOPES: [&str; 2] = ["forever-new", "all"];
 
 pub struct Options {
 	/// The recordings archive (`rec.py`'s folder: session files + config.json).
@@ -61,17 +146,24 @@ pub struct Options {
 	pub sources: PathBuf,
 	/// forever-db/corrections.
 	pub corrections: PathBuf,
-	/// IngestAudit's verdict.json (None: no merging of people, only config.json's `exclude`).
+	/// the recordings audit's verdict.json (None: no merging of people, only config.json's `exclude`).
 	pub verdicts: Option<PathBuf>,
 	/// The snapshot's last quests.json (what changed since).
 	pub previous: Option<PathBuf>,
 	pub offline: bool,
+	/// Objective spots for every quest (`--scope all`), not only the Forever-new ones.
+	pub all_spots: bool,
 }
 
-/// The files `learn` writes: data/recorded/quests.json and meta.json, data/local/recorded/report.md
-/// and conflicts.json.
+/// The files `learn` writes: data/recorded/quests.json, escorts.json, seen.json and meta.json,
+/// data/local/recorded/report.md and conflicts.json.
 pub struct Output {
 	pub quests: String,
+	/// data/recorded/escorts.json: how long players' escorts and event quests take, and how often they fail
+	/// ([`escort_facts`], #3439).
+	pub escorts: String,
+	/// data/recorded/seen.json: which quests players were offered on Forever ([`seen_facts`]).
+	pub seen: String,
 	pub meta: String,
 	pub report: String,
 	pub conflicts: String,
@@ -80,7 +172,7 @@ pub struct Output {
 
 // ---------------------------------------------------------------- inputs
 
-/// IngestAudit's verdict.json, as far as learning goes.
+/// the recordings audit's verdict.json, as far as learning goes.
 #[derive(Default)]
 pub struct Verdicts {
 	/// Contributors marked `exclude` or `suspect`: never counted.
@@ -210,7 +302,10 @@ struct Tick {
 pub struct Learner<'a> {
 	cfg: &'a Config,
 	verdicts: &'a Verdicts,
+	/// The quests whose prerequisites, exclusive groups and minimum levels are learned (Forever-new).
 	scope: &'a dyn Fn(i64) -> bool,
+	/// Objective spots for every quest, not only `scope`'s (`--scope all`).
+	all_spots: bool,
 	heads: Vec<Head>,
 	builds: Vec<i64>,
 	chars: Vec<Char>,
@@ -218,14 +313,22 @@ pub struct Learner<'a> {
 	char_sess: Vec<u32>,
 	char_ix: FxHashMap<String, usize>,
 	ticks: FxHashMap<(i64, i64), Vec<Tick>>,
+	/// (quest, objective line) -> EG Link's positions of it: (map, x, y, build) ([`Learner::add_eg`]).
+	eg: FxHashMap<(i64, i64), Vec<(i64, f64, f64, i64)>>,
+	/// EG Link's positions read, or None without its cache.
+	eg_read: Option<usize>,
 	/// quest -> (session, the game's objective list: (type, count)).
 	lists: FxHashMap<i64, Vec<(u32, Vec<(Option<String>, Option<i64>)>)>>,
 	/// quest -> sessions that accepted, ticked or handed it in.
 	seen: FxHashMap<i64, Vec<u32>>,
+	/// quest -> sessions that were offered it (a giver's window listed it) or accepted it, every quest (seen.json).
+	offered: FxHashMap<i64, Vec<u32>>,
 	/// quest -> (session, map) of its accepts.
 	accept_maps: FxHashMap<i64, Vec<(u32, i64)>>,
 	/// Map frames sessions carry (for maps the data lacks).
 	session_frames: FxHashMap<i64, (f64, f64)>,
+	/// quest -> its escort (or event) runs: the client's `escort` on to off ([`EscortRun`], #3439).
+	escorts: FxHashMap<i64, Vec<EscortRun>>,
 	hash: Sha256,
 	files: usize,
 	unreadable: usize,
@@ -235,21 +338,26 @@ pub struct Learner<'a> {
 }
 
 impl<'a> Learner<'a> {
-	pub fn new(cfg: &'a Config, verdicts: &'a Verdicts, scope: &'a dyn Fn(i64) -> bool) -> Learner<'a> {
+	pub fn new(cfg: &'a Config, verdicts: &'a Verdicts, scope: &'a dyn Fn(i64) -> bool, all_spots: bool) -> Learner<'a> {
 		Learner {
 			cfg,
 			verdicts,
 			scope,
+			all_spots,
 			heads: Vec::new(),
 			builds: Vec::new(),
 			chars: Vec::new(),
 			char_sess: Vec::new(),
 			char_ix: FxHashMap::default(),
 			ticks: FxHashMap::default(),
+			eg: FxHashMap::default(),
+			eg_read: None,
 			lists: FxHashMap::default(),
 			seen: FxHashMap::default(),
+			offered: FxHashMap::default(),
 			accept_maps: FxHashMap::default(),
 			session_frames: FxHashMap::default(),
+			escorts: FxHashMap::default(),
 			hash: Sha256::new(),
 			files: 0,
 			unreadable: 0,
@@ -257,6 +365,20 @@ impl<'a> Learner<'a> {
 			excluded: 0,
 			newest_received: 0.0,
 		}
+	}
+
+	/// EG Link's objective positions (players::load_eg_positions) of the quests whose spots are learned, from
+	/// builds the archive's `minBuild` keeps: one more counted voter for each spot they fall in.
+	pub fn add_eg(&mut self, ticks: &[crate::players::EgTick]) {
+		let mut n = 0;
+		for t in ticks {
+			let kept = (self.all_spots || (self.scope)(t.quest)) && !self.cfg.min_build.is_some_and(|m| (t.build as f64) < m);
+			if kept && (0.0..=100.0).contains(&t.x) && (0.0..=100.0).contains(&t.y) {
+				self.eg.entry((t.quest, t.line)).or_default().push((t.map, t.x, t.y, t.build));
+				n += 1;
+			}
+		}
+		self.eg_read = Some(n);
 	}
 
 	/// One session file's text.
@@ -315,22 +437,48 @@ impl<'a> Learner<'a> {
 		let t0 = rec.get("started").as_num().filter(|n| n.is_finite()).unwrap_or(0.0);
 		let (mut riding, mut flying) = (false, false);
 		let mut last_win: (Option<i64>, f64) = (None, f64::NEG_INFINITY);
+		// The quests whose objective spots are learned.
+		let (scope, all_spots) = (self.scope, self.all_spots);
+		let spot_scope = |q: i64| all_spots || scope(q);
 		let rows = &mut self.chars[ci].rows;
+		// Escort runs: quest -> when its `escort` went on; (quest, on, off) once off; (quest, time, done) for each
+		// `complete` (true) and `fail` (false) of a quest.
+		let mut escort_on: FxHashMap<i64, f64> = FxHashMap::default();
+		let mut runs: Vec<(i64, f64, f64)> = Vec::new();
+		let mut ends: Vec<(i64, f64, bool)> = Vec::new();
+		// The quests this session was offered (a giver's window listed them) or accepted, for seen.json.
+		let mut offered: FxHashSet<i64> = FxHashSet::default();
 		for ev in rec.get("events").items() {
 			let t = t0 + ev.get("t").as_num().filter(|n| n.is_finite()).unwrap_or(0.0);
 			let q = pos_int(&ev.get("q"));
 			let npc = pos_int(&ev.get("npc"));
 			let row = |row: Row| Timed { t, build, row };
 			match ev.get("e").as_str().unwrap_or("") {
+				"escort" => {
+					if let Some(q) = q {
+						if ev.get("on").truthy() {
+							escort_on.insert(q, t);
+						} else if let Some(on) = escort_on.remove(&q) {
+							runs.push((q, on, t));
+						}
+					}
+				}
+				"complete" | "fail" => {
+					if let Some(q) = q {
+						ends.push((q, t, ev.get("e").as_str() == Some("complete")));
+					}
+				}
 				"session" | "level" => {
 					if let Some(l) = int(&ev.get("lvl")) {
 						rows.push(row(Row::Level(l)));
 					}
 				}
 				"offer" => {
+					let available = ids(&ev.get("available"));
+					offered.extend(available.iter().copied());
 					rows.push(row(Row::Window(Window {
 						npc,
-						available: ids(&ev.get("available")),
+						available,
 						not_offered: ids(&ev.get("notOffered")),
 						active: ids(&ev.get("active")),
 						log: ids(&ev.get("log")),
@@ -346,9 +494,10 @@ impl<'a> Learner<'a> {
 				}
 				"accept" => {
 					if let Some(q) = q {
+						offered.insert(q);
 						let npc = npc.or(if t - last_win.1 <= ACCEPT_WINDOW { last_win.0 } else { None });
 						rows.push(row(Row::Accept(q, npc)));
-						if (self.scope)(q) {
+						if spot_scope(q) {
 							self.seen.entry(q).or_default().push(sess);
 							if let Some(m) = pos_int(&ev.get("map")) {
 								self.accept_maps.entry(q).or_default().push((sess, m));
@@ -359,20 +508,20 @@ impl<'a> Learner<'a> {
 				"turnin" => {
 					if let Some(q) = q {
 						rows.push(row(Row::Turnin(q)));
-						if (self.scope)(q) {
+						if spot_scope(q) {
 							self.seen.entry(q).or_default().push(sess);
 						}
 					}
 				}
 				"objectives" => {
-					if let Some(q) = q.filter(|q| (self.scope)(*q)) {
+					if let Some(q) = q.filter(|q| spot_scope(*q)) {
 						let list = ev.get("objectives").items().iter().map(|o| (o.get("type").as_str().map(str::to_string), int(&o.get("max")))).collect();
 						self.lists.entry(q).or_default().push((sess, list));
 					}
 				}
 				"progress" => {
 					let (Some(q), Some(oi)) = (q, pos_int(&ev.get("oi"))) else { continue };
-					if !(self.scope)(q) {
+					if !spot_scope(q) {
 						continue;
 					}
 					self.seen.entry(q).or_default().push(sess);
@@ -388,6 +537,14 @@ impl<'a> Learner<'a> {
 				"land" => flying = false,
 				_ => {}
 			}
+		}
+		// Each run's outcome: the quest's first `complete` or `fail` from its start to ESCORT_END s after it ended.
+		for (q, on, off) in runs {
+			let done = ends.iter().filter(|(eq, t, _)| *eq == q && *t >= on && *t <= off + ESCORT_END).min_by(|a, b| a.1.total_cmp(&b.1)).map(|e| e.2);
+			self.escorts.entry(q).or_default().push(EscortRun { sess, build, secs: off - on, done });
+		}
+		for q in offered {
+			self.offered.entry(q).or_default().push(sess);
 		}
 	}
 }
@@ -657,57 +814,74 @@ fn corrected_fields(c: &V, q: i64) -> FxHashSet<String> {
 
 // ---------------------------------------------------------------- learning
 
+/// Who votes: per session its voter (dense, 0..voters), the server's cohort ([`Head::voter`]) merged with every
+/// contributor the verdicts' `person` says is the same person; `merged`: how many cohorts or contributors the merge
+/// folded into another. Call after [`establish_heads`] (it gives each contributor one cohort).
+pub struct Voters {
+	pub sess_voter: Vec<usize>,
+	pub voters: usize,
+	pub merged: usize,
+}
+
+pub fn voters(heads: &[Head], person: &FxHashMap<String, String>) -> Voters {
+	let mut names: FxHashMap<String, usize> = FxHashMap::default();
+	let mut parent: Vec<usize> = Vec::new();
+	let id = |names: &mut FxHashMap<String, usize>, parent: &mut Vec<usize>, s: String| -> usize {
+		*names.entry(s).or_insert_with(|| {
+			parent.push(parent.len());
+			parent.len() - 1
+		})
+	};
+	fn find(p: &mut [usize], mut i: usize) -> usize {
+		while p[i] != i {
+			p[i] = p[p[i]];
+			i = p[i];
+		}
+		i
+	}
+	let mut base: Vec<usize> = Vec::with_capacity(heads.len());
+	let mut base_voters: FxHashSet<usize> = FxHashSet::default();
+	for h in heads {
+		let a = id(&mut names, &mut parent, h.voter());
+		base_voters.insert(a);
+		if let Some(p) = person.get(&h.contributor) {
+			let b = id(&mut names, &mut parent, format!("person\0{p}"));
+			let (ra, rb) = (find(&mut parent, a), find(&mut parent, b));
+			if ra != rb {
+				parent[ra.max(rb)] = ra.min(rb);
+			}
+		}
+		base.push(a);
+	}
+	let mut dense: FxHashMap<usize, usize> = FxHashMap::default();
+	let sess_voter: Vec<usize> = base
+		.iter()
+		.map(|a| {
+			let r = find(&mut parent, *a);
+			let n = dense.len();
+			*dense.entry(r).or_insert(n)
+		})
+		.collect();
+	let nv = dense.len();
+	Voters { sess_voter, voters: nv, merged: base_voters.len() - nv }
+}
+
 impl Learner<'_> {
 	/// Combines what was read into the snapshot.
 	pub fn finish(mut self, data: &Data, verdicts_meta: (Option<String>, usize, usize), previous: Option<&V>) -> Output {
 		// Who counts: established players, one vote per merged person.
 		let counts = establish_heads(&mut self.heads, self.cfg.establish);
-		let mut names: FxHashMap<String, usize> = FxHashMap::default();
-		let mut parent: Vec<usize> = Vec::new();
-		let id = |names: &mut FxHashMap<String, usize>, parent: &mut Vec<usize>, s: String| -> usize {
-			*names.entry(s).or_insert_with(|| {
-				parent.push(parent.len());
-				parent.len() - 1
-			})
-		};
-		fn find(p: &mut [usize], mut i: usize) -> usize {
-			while p[i] != i {
-				p[i] = p[p[i]];
-				i = p[i];
-			}
-			i
-		}
-		let mut base: Vec<usize> = Vec::with_capacity(self.heads.len());
-		let mut base_voters: FxHashSet<usize> = FxHashSet::default();
-		for h in &self.heads {
-			let a = id(&mut names, &mut parent, h.voter());
-			base_voters.insert(a);
-			if let Some(p) = self.verdicts.person.get(&h.contributor) {
-				let b = id(&mut names, &mut parent, format!("person\0{p}"));
-				let (ra, rb) = (find(&mut parent, a), find(&mut parent, b));
-				if ra != rb {
-					parent[ra.max(rb)] = ra.min(rb);
-				}
-			}
-			base.push(a);
-		}
-		let mut dense: FxHashMap<usize, usize> = FxHashMap::default();
-		let sess_voter: Vec<usize> = base
-			.iter()
-			.map(|a| {
-				let r = find(&mut parent, *a);
-				let n = dense.len();
-				*dense.entry(r).or_insert(n)
-			})
-			.collect();
-		let nv = dense.len();
-		let mut counted = vec![false; nv];
-		let mut is_vouched = vec![false; nv];
+		let Voters { sess_voter, voters: nv, merged } = voters(&self.heads, &self.verdicts.person);
+		// EG Link's positions vote as one more counted voter, never vouched (add_eg).
+		let eg_v = nv;
+		let mut counted = vec![false; nv + 1];
+		counted[eg_v] = true;
+		let mut is_vouched = vec![false; nv + 1];
 		for (i, h) in self.heads.iter().enumerate() {
 			counted[sess_voter[i]] |= counts[i];
 			is_vouched[sess_voter[i]] |= counts[i] && vouched(&h.voter());
 		}
-		let merged = base_voters.len() - nv;
+
 		let mut frames = self.session_frames.clone();
 		frames.extend(data.frames.iter().map(|(k, v)| (*k, *v)));
 		let ctx = Ctx { data, frames, vouched: is_vouched, min_voters: self.cfg.min_voters };
@@ -721,6 +895,25 @@ impl Learner<'_> {
 		for (k, q) in data.quests.entries() {
 			if let Ok(id) = k.parse::<i64>() {
 				qd.insert(id, qdata(&q));
+			}
+		}
+		// The prerequisites the previous snapshot's trusted `notPre` and `notPreAny` took out of our data
+		// (a data build applies them): run on that build's output, they are no longer in it, so they
+		// would never be judged again and their facts would drop out of the snapshot, letting the next
+		// build put them back (#3359). They count as our data's again, and the recordings judge them anew.
+		// A quest whose prerequisites a correction sets keeps the correction's.
+		if let Some(prev) = previous {
+			let corrections = data.corrections.get("quests");
+			for (k, rec) in prev.entries() {
+				let Ok(id) = k.parse::<i64>() else { continue };
+				let set = corrections.get(&k).get("set");
+				if ["pre", "preAll", "preAny"].iter().any(|f| set.has(f)) {
+					continue;
+				}
+				let any = if usable(&rec.get("notPreAny"), false) { ids(&rec.get("notPreAny").get("value")) } else { Vec::new() };
+				if let Some(d) = qd.get_mut(&id) {
+					d.restore(&not_prereqs(&rec), &any);
+				}
 			}
 		}
 		let quests = Quests::new(qd);
@@ -791,7 +984,14 @@ impl Learner<'_> {
 						pts.push(spots::Pt { voter: sess_voter[t.sess as usize], map: t.map, x, y });
 					}
 				}
-				let found = spots::locate(&pts);
+				let mut found = spots::locate(&pts);
+				// EG Link's positions of the line back each spot a counted player backs that they fall in (within its
+				// radius and LINK_YD): a second source agreeing, never a spot of its own.
+				let eg = self.eg.get(&(q, oi as i64));
+				if let Some(eg) = eg {
+					let falls_in = |s: &spots::Spot| eg.iter().any(|&(m, x, y, _)| m == s.map && ctx.yards(m, x, y).is_some_and(|(px, py)| (px - s.x).hypot(py - s.y) <= s.r + spots::LINK_YD));
+					spots::add_voter(&mut found, eg_v, |s| s.voters.iter().any(|v| counted[*v]) && falls_in(s));
+				}
 				let mut agree: FxHashSet<usize> = FxHashSet::default();
 				let mut all: FxHashSet<usize> = FxHashSet::default();
 				for s in &found.spots {
@@ -804,6 +1004,11 @@ impl Learner<'_> {
 				for t in ticks {
 					if agree.contains(&sess_voter[t.sess as usize]) {
 						let b = self.builds[t.sess as usize];
+						builds = (builds.0.min(b), builds.1.max(b));
+					}
+				}
+				if agree.contains(&eg_v) {
+					for &(_, _, _, b) in eg.into_iter().flatten() {
 						builds = (builds.0.min(b), builds.1.max(b));
 					}
 				}
@@ -820,6 +1025,9 @@ impl Learner<'_> {
 						o.set("r", s.r.round());
 						o.set("voters", s.voters.len());
 						o.set("counted", s.voters.iter().filter(|v| counted[**v]).count());
+						if s.voters.contains(&eg_v) {
+							o.set("eg", true);
+						}
 						V::Obj(o)
 					})
 					.collect();
@@ -1099,7 +1307,7 @@ impl Learner<'_> {
 			out.push(QuestOut { id: q, zone, lines, known: known_list, facts });
 		}
 
-		let voters_counted = counted.iter().filter(|c| **c).count();
+		let voters_counted = counted[..nv].iter().filter(|c| **c).count();
 		let archive = ArchiveMeta {
 			revision: self.hash.finalize().iter().take(8).map(|b| format!("{b:02x}")).collect(),
 			files: self.files,
@@ -1112,8 +1320,20 @@ impl Learner<'_> {
 			merged,
 			newest_build,
 			newest_received: self.newest_received,
+			eg: self.eg_read,
 		};
-		render(&out, &ctx, &archive, verdicts_meta, previous, &|q| (self.scope)(q))
+		let scope_name = if self.all_spots { "all" } else { "forever-new" };
+		let mut o = render(&out, &ctx, &archive, verdicts_meta, previous, &|q| (self.scope)(q), scope_name);
+		o.escorts = escort_facts(&self.escorts, &sess_voter, &counted, self.cfg.min_voters);
+		let sm = Obj::new();
+		sm.set("through", archive.newest_received);
+		sm.set("revision", archive.revision.as_str());
+		sm.set("sessions", archive.sessions);
+		sm.set("voters", archive.voters);
+		sm.set("counted", archive.counted);
+		sm.set("minVoters", self.cfg.min_voters);
+		o.seen = seen_facts(&self.offered, &sess_voter, &counted, &ctx.vouched, self.cfg.min_voters, sm);
+		o
 	}
 }
 
@@ -1129,6 +1349,8 @@ struct ArchiveMeta {
 	merged: usize,
 	newest_build: i64,
 	newest_received: f64,
+	/// EG Link's objective positions used (None: not cached).
+	eg: Option<usize>,
 }
 
 // ---------------------------------------------------------------- output
@@ -1252,7 +1474,8 @@ fn describe(f: &Fact) -> String {
 	s
 }
 
-fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String>, usize, usize), previous: Option<&V>, scope: &dyn Fn(i64) -> bool) -> Output {
+/// `scope`: the Forever-new quests (readiness); `scope_name`: the run's `--scope`.
+fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String>, usize, usize), previous: Option<&V>, scope: &dyn Fn(i64) -> bool, scope_name: &str) -> Output {
 	let data = ctx.data;
 	let quests = Obj::new();
 	for q in out {
@@ -1275,7 +1498,7 @@ fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String
 
 	// meta.json
 	let meta = Obj::new();
-	meta.set("scope", "forever-new");
+	meta.set("scope", scope_name);
 	meta.set("through", a.newest_received);
 	let am = Obj::new();
 	am.set("revision", a.revision.as_str());
@@ -1291,6 +1514,16 @@ fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String
 	am.set("mergedPeople", a.merged);
 	am.set("newestBuild", a.newest_build);
 	meta.set("archive", V::Obj(am));
+	meta.set(
+		"egLink",
+		a.eg.map_or(V::Null, |n| {
+			let o = Obj::new();
+			o.set("revision", crate::players::EG_COMMIT);
+			o.set("positions", n);
+			o.set("credit", crate::players::EG_CREDIT);
+			V::Obj(o)
+		}),
+	);
 	let vm = Obj::new();
 	vm.set("revision", verdicts.0.clone().map_or(V::Null, V::from));
 	vm.set("exclude", verdicts.1);
@@ -1353,7 +1586,7 @@ fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String
 	// report.md
 	let mut r = String::new();
 	let _ = writeln!(r, "# What players' recordings teach: Forever-new quests\n");
-	let _ = writeln!(r, "`forge record learn --scope forever-new` (docs/forge/learn.md). The snapshot is data/recorded/quests.json; this report and conflicts.json stay local.\n");
+	let _ = writeln!(r, "`forge record learn --scope {scope_name}` (docs/forge/learn.md). The snapshot is data/recorded/quests.json; this report and conflicts.json stay local.\n");
 	let _ = writeln!(
 		r,
 		"Archive {}: {} session files, {} used ({} of excluded contributors, {} of older builds, {} unreadable left out); {} voters ({} counted; {} contributors merged into the same person). Newest build {}.",
@@ -1448,7 +1681,15 @@ fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String
 	let g = |k: Kind, s: &str| by_status.get(&(k, s)).copied().unwrap_or(0);
 	let c = |k: Kind, c: Class| by_kind.get(&(k, c)).copied().unwrap_or(0);
 	let summary = vec![
-		format!("learn: {} sessions used of {} ({} voters, {} counted); {} Forever-new quests with facts", a.sessions, a.files, a.voters, a.counted, out.len()),
+		format!(
+			"learn: {} sessions used of {} ({} voters, {} counted); {} {}quests with facts",
+			a.sessions,
+			a.files,
+			a.voters,
+			a.counted,
+			out.len(),
+			if scope_name == "all" { "" } else { "Forever-new " }
+		),
 		format!(
 			"objective spots: {} lines trusted ({} quests every line), {} provisional, {} conflict, {} stale",
 			g(Kind::Spot, "trusted"),
@@ -1477,13 +1718,13 @@ fn render(out: &[QuestOut], ctx: &Ctx, a: &ArchiveMeta, verdicts: (Option<String
 		),
 		format!("vs corrections: {}; conflicts: {}", ordered.iter().filter(|(_, f)| f.class == Class::VsCorrection).count(), ordered.iter().filter(|(_, f)| f.class == Class::Conflict).count()),
 	];
-	Output { quests: quests_text, meta: meta_text, report: r, conflicts: conflicts_text, summary }
+	Output { quests: quests_text, escorts: String::new(), seen: String::new(), meta: meta_text, report: r, conflicts: conflicts_text, summary }
 }
 
 // ---------------------------------------------------------------- the command
 
 /// The session files of an archive, in name order (config.json and dot files are not sessions).
-fn session_files(dir: &Path) -> Result<Vec<String>, String> {
+pub(crate) fn session_files(dir: &Path) -> Result<Vec<String>, String> {
 	let rd = std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
 	let mut files: Vec<String> = rd.flatten().map(|e| e.file_name().to_string_lossy().to_string()).filter(|f| f.ends_with(".json") && !f.starts_with('.') && f != "config.json").collect();
 	files.sort_by(|a, b| cmp_utf16(a, b));
@@ -1513,7 +1754,14 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Output, String> {
 	let in_data: FxHashSet<i64> = data.quests.keys().iter().filter_map(|k| k.parse().ok()).collect();
 	let scope = |q: i64| new.contains(&q) || (!in_data.contains(&q) && !era.contains(&q));
 	let files = session_files(&o.archive)?;
-	let mut l = Learner::new(&cfg, &verdicts, &scope);
+	let mut l = Learner::new(&cfg, &verdicts, &scope, o.all_spots);
+	match crate::players::load_eg_positions(&o.sources)? {
+		Some(eg) => {
+			l.add_eg(&eg);
+			log(&format!("EG Link: {} objective positions", eg.len()));
+		}
+		None => log("EG Link's objective positions are not cached (forge data sources --only eglink): spots from recordings alone"),
+	}
 	for (i, f) in files.iter().enumerate() {
 		let p = o.archive.join(f);
 		let text = std::fs::read_to_string(&p).map_err(|e| format!("{}: {e}", p.display()))?;
@@ -1592,6 +1840,12 @@ pub fn apply_prereqs(q: &V, rec: &V, corrected: &V, provisional: bool) -> bool {
 	true
 }
 
+/// The prerequisites a quest's recorded offers disprove (its trusted `notPre`), which no later
+/// source may add back: the knowledge base's TDB previous-quest fill runs after [`apply_prereqs`].
+pub fn not_prereqs(rec: &V) -> Vec<i64> {
+	rec.get("notPre").items().iter().filter(|f| usable(f, false)).filter_map(|f| pos_int(&f.get("value"))).collect()
+}
+
 /// The recorded minimum level a consumer takes (trusted and pinned only), unless a correction sets
 /// it.
 pub fn min_level(rec: &V, corrected: &V) -> Option<i64> {
@@ -1625,24 +1879,33 @@ pub fn objective_spots(q: &V, rec: &V, provisional: bool) -> BTreeMap<usize, (i6
 	out
 }
 
-/// What the Codex reads of the learned layer: the snapshot and the corrections (whose fields it
-/// never changes).
+/// What the Codex reads of the learned layer: the snapshot, which quests players were offered (seen.json) and the
+/// corrections (whose fields it never changes).
 pub struct Snapshot {
 	pub quests: V,
+	/// data/recorded/seen.json ([`seen_facts`]): per quest players were offered, its counts and status.
+	pub seen: V,
 	pub corrections: V,
 }
 
 impl Default for Snapshot {
 	fn default() -> Snapshot {
-		Snapshot { quests: V::obj(), corrections: V::obj() }
+		Snapshot { quests: V::obj(), seen: V::obj(), corrections: V::obj() }
 	}
 }
 
 impl Snapshot {
-	/// `<root>/data/recorded/quests.json` and `<root>`'s corrections (each empty when absent).
+	/// `<root>/data/recorded/quests.json`, `seen.json` and `<root>`'s corrections (each empty when absent).
 	pub fn load(root: &Path) -> Result<Snapshot, String> {
 		let c = crate::corrections::locate(root);
-		Ok(Snapshot { quests: load(&root.join(DIR).join(FILE))?, corrections: if c.exists() { crate::corrections::load(&c)? } else { V::obj() } })
+		Ok(Snapshot { quests: load(&root.join(DIR).join(FILE))?, seen: load(&root.join(DIR).join(SEEN_FILE))?, corrections: if c.exists() { crate::corrections::load(&c)? } else { V::obj() } })
+	}
+
+	/// Whether players were offered quest `id` on Forever: Some(true) when enough established players were (seen.json
+	/// `trusted`), Some(false) when fewer were, None when no counted player was.
+	pub fn seen(&self, id: &str) -> Option<bool> {
+		let f = self.seen.get(id);
+		f.truthy().then(|| f.get("status").as_str() == Some("trusted"))
 	}
 }
 

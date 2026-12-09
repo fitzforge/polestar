@@ -112,8 +112,9 @@
 			"id": "carbonite-felwood--moonglade",
 			"a": {
 				"map": 1448,
-				"x": 64.97,
-				"y": 8.36,
+				"x": 65.4,
+				"y": 1.1,
+				"z": 581,
 				"radius": 30
 			},
 			"b": {
@@ -121,14 +122,16 @@
 				"x": 35.77,
 				"y": 72.2,
 				"radius": 30
-			}
+			},
+			"source": "The Felwood end stands inside Timbermaw Hold's tunnel on its way north to Moonglade (the walking maps' tunnel floor, height 581), past where it leaves the way to Winterspring, not at the tunnel's Felwood mouth (64.97, 8.36): the tunnel is the crossing's way, and a player past the mouth was sent back to it (#4186)"
 		},
 		{
 			"id": "carbonite-felwood--winterspring",
 			"a": {
 				"map": 1448,
-				"x": 64.97,
-				"y": 8.36,
+				"x": 67.93,
+				"y": 4.7,
+				"z": 590,
 				"radius": 30
 			},
 			"b": {
@@ -136,7 +139,8 @@
 				"x": 27.96,
 				"y": 34.56,
 				"radius": 30
-			}
+			},
+			"source": "The Felwood end stands inside Timbermaw Hold's tunnel by its Winterspring exit (the walking maps' tunnel floor, height 590), not at its Felwood mouth (64.97, 8.36): the tunnel is the crossing's way, and a player past the mouth was sent back to it (#4186). The walk from Felwood to this end goes through the tunnel"
 		},
 		{
 			"id": "carbonite-durotar--orgrimmar",
@@ -954,6 +958,137 @@
 				"y": 36.35,
 				"radius": 30
 			}
+		},
+		{
+			"id": "mulgore--stonetalon-mountains-north-pass",
+			"source": "The pass north out of Mulgore into the Stonetalon Mountains (towards Grimtotem Post and Malaka'jin): the walking maps' chokepoint there (Polestar_Nav Chokepoints.lua, a pass at world -380.1,-111.8, 30 yd); the ends are its two sides (world -403.1,-88.8 in Mulgore; -357.2,-134.9 in the Stonetalon Mountains, past the south edge of its Era map)",
+			"a": {
+				"map": 1412,
+				"x": 41.59,
+				"y": 3.8,
+				"radius": 30
+			},
+			"b": {
+				"map": 1442,
+				"x": 69.23,
+				"y": 100.54,
+				"offMap": true,
+				"radius": 30
+			}
+		},
+		{
+			"id": "swamp-of-sorrows--blasted-lands-misty-reed-strand",
+			"source": "The west end of the Misty Reed Strand, where the walking maps' zone field turns from the Swamp of Sorrows to the Blasted Lands along the shore (sampled every 20 yd: the border runs north-south about 25-40 yd east of the Marsh Flesheaters' spot, Swamp of Sorrows 62.00,83.30); the ends are its two sides on the strand (world -10894.6,-3700.1 in the Swamp; -10894.5,-3639.9 on the Blasted Lands side, #4515)",
+			"a": {
+				"map": 1435,
+				"x": 64.4,
+				"y": 83.3,
+				"radius": 30
+			},
+			"b": {
+				"map": 1419,
+				"x": 71.59,
+				"y": 14.68,
+				"radius": 30
+			}
+		},
+		{
+			"id": "winterspring--mount-hyjal",
+			"source": "Mount Hyjal's way in on foot, from Winterspring at the zone's east edge: in players' recordings (7 Dec 2026) 103 people walked into Mount Hyjal here and 10 walked out, and nobody walked in or out anywhere else but once. The Mount Hyjal end is the first recorded spot past the border (world 4604,-3879, on Forever's map frame: Mount Hyjal has no Era frame); the Winterspring end is 75 yd east, where the walking maps' zone turns to Winterspring (world 4572,-3952)",
+			"a": {
+				"map": 1452,
+				"x": 51.2,
+				"y": 83.69,
+				"radius": 30
+			},
+			"b": {
+				"map": 2482,
+				"x": 85.12,
+				"y": 73.45,
+				"radius": 30
+			}
+		},
+		{
+			"id": "desolace--shendralas-north",
+			"source": "Shen'dralas's north way in from Desolace, east of Gelkis Village: in players' recordings (7 Dec 2026) 183 people walked in here and 220 out; the ends are the last recorded spots on each side (world -1958,1352 in Desolace; -1980,1349 in Shen'dralas, on Forever's map frame: Shen'dralas has no Era frame). Besides these two ways and one out to Mulgore's west edge, nobody walked over Shen'dralas's borders",
+			"a": {
+				"map": 1443,
+				"x": 64.09,
+				"y": 80.39,
+				"radius": 30
+			},
+			"b": {
+				"map": 2652,
+				"x": 32.98,
+				"y": 5.85,
+				"radius": 30
+			}
+		},
+		{
+			"id": "desolace--shendralas-west",
+			"source": "Shen'dralas's west way in from Desolace, south-east of Gelkis Village: in players' recordings (7 Dec 2026) 231 people walked in here and 168 out; the ends are the last recorded spots on each side (world -2193,1608 in Desolace; -2206,1594 in Shen'dralas, on Forever's map frame)",
+			"a": {
+				"map": 1443,
+				"x": 58.39,
+				"y": 88.23,
+				"radius": 30
+			},
+			"b": {
+				"map": 2652,
+				"x": 21.02,
+				"y": 22.39,
+				"radius": 30
+			}
+		},
+		{
+			"id": "shendralas--mulgore-drop",
+			"source": "Shen'dralas's way out to Mulgore's west edge, one way: in players' recordings (7 Dec 2026) 31 people walked out here, most riding on to Thunder Bluff within three minutes; the 13 who show up walking in had come from inside Shen'dralas a moment before (the map id flickers at the edge), and nobody climbs back. The walking maps agree: a drop of about 30 yd over 6 yd at world y 364-366 that no walk climbs. The Shen'dralas end is the top (world -2212,410, on Forever's map frame), the Mulgore end below the drop (world -2213,350)",
+			"a": {
+				"map": 2652,
+				"x": 78.78,
+				"y": 22.83,
+				"radius": 30
+			},
+			"b": {
+				"map": 1412,
+				"x": 33.05,
+				"y": 56.64,
+				"radius": 30
+			},
+			"oneWay": true
+		},
+		{
+			"id": "mulgore--desolace-west",
+			"source": "Mulgore's west edge into Desolace, south of Stonetalon: in players' recordings (7 Dec 2026) 85 people walked from Mulgore into Desolace here and 32 the other way; the walking maps join the two sides (65 yd between the ends). The ends are where the walking maps' zone field turns (world -665,540 in Mulgore; -681,600 in Desolace)",
+			"a": {
+				"map": 1412,
+				"x": 29.35,
+				"y": 11.45,
+				"radius": 30
+			},
+			"b": {
+				"map": 1443,
+				"x": 80.82,
+				"y": 37.8,
+				"radius": 30
+			}
+		},
+		{
+			"id": "mulgore--desolace-north",
+			"source": "Mulgore's north-west corner into Desolace: in players' recordings (7 Dec 2026) 14 people walked from Mulgore into Desolace here and 13 the other way; the walking maps join the two sides (45 yd between the ends). The ends are where the walking maps' zone field turns (world -157,520 in Mulgore, past the north edge of its Era map; -160,560 in Desolace)",
+			"a": {
+				"map": 1412,
+				"x": 29.74,
+				"y": -3.38,
+				"offMap": true,
+				"radius": 30
+			},
+			"b": {
+				"map": 1443,
+				"x": 81.71,
+				"y": 20.42,
+				"radius": 30
+			}
 		}
 	],
 	"open": [
@@ -981,7 +1116,7 @@
 			"id": "undercity-south-lift",
 			"name": "Undercity",
 			"open": "both",
-			"note": "Polestar's fixed way in and out of the Undercity, by its south lift: the nodes follow Fitz's own walk (2026-10-23), their heights from Polestar's walking grid. The three nodes after the Ruins mouth cover the courtyard and gate the client already calls the Undercity (map 1458), so a player there is on the way out, not routed down and back up (Fitz, 2026-10-25)",
+			"note": "Polestar's fixed way in and out of the Undercity, by its south lift: the nodes follow Fitz's own walk (2026-10-23), their heights from Polestar's walking grid. The three nodes after the Ruins mouth cover the courtyard and gate the client already calls the Undercity (map 1458), so a player there is on the way out, not routed down and back up (Fitz, 2026-10-25). The courtyard's node is alone: no floor of the city lies under it, so with real paths off (no floor known) a player there is held too (#2224)",
 			"nodes": [
 				{
 					"map": 1420,
@@ -995,7 +1130,8 @@
 					"x": 66.35,
 					"y": 4.5,
 					"z": 61,
-					"radius": 12
+					"radius": 12,
+					"alone": true
 				},
 				{
 					"map": 1458,
@@ -1093,6 +1229,186 @@
 				{ "map": 1441, "x": 37.17, "y": 33.59, "z": 82, "radius": 8 },
 				{ "map": 1441, "x": 38.04, "y": 35.7, "z": 84, "radius": 12 }
 			]
+		},
+		{
+			"id": "wizards-sanctum-tower",
+			"name": "Wizard's Sanctum",
+			"open": "mouth",
+			"note": "The Wizard's Sanctum's portal down to the mage trainers' chamber (area trigger 704) stands in the tower's top room: the walking maps climb the tower's stairs to their top (height 147, 164 yd from the ground floor) but have no floor in the room (148.6), so the walk to the portal ended on another floor (#1970). The mouth is the stairs' top; the second node is the portal (the trigger's place, on the room's floor), and the portal back up lands beside it.",
+			"nodes": [
+				{ "map": 1453, "x": 38.18, "y": 81.5, "z": 147, "radius": 5 },
+				{ "map": 1453, "x": 37.23, "y": 82.7, "z": 148.6, "radius": 5 }
+			]
+		},
+		{
+			"id": "deeprun-tram-stormwind",
+			"name": "Deeprun Tram",
+			"open": "mouth",
+			"note": "The Deeprun Tram's Stormwind end lies down its building in the Dwarven District, past its door (66.5,34.0 on the game's map), under the Keep's Royal Gallery: the walking grid lets a walk from the street south of the door cut across to it, and the arrow led up into the Keep (#1242, #1829). The nodes follow players' recorded walks in (203 entries: outdoors to the door, then indoors north-east to the platform); heights from Polestar's walking grid (the tram floor, 92).",
+			"nodes": [
+				{ "map": 1453, "x": 60.48, "y": 12.4, "z": 92, "radius": 8 },
+				{ "map": 1453, "x": 63.75, "y": 8.49, "z": 92, "radius": 10 }
+			]
+		},
+		{
+			"id": "stormrage-barrow-dens",
+			"name": "Stormrage Barrow Dens",
+			"open": "mouth",
+			"note": "The Stormrage Barrow Dens: the walking maps join the den to the world nowhere, so the arrow pointed through the den's wall at the next goal outside (#1919). The nodes follow Polestar's walking grid's way from the mouth down the spiral ramp and the tunnel to the alcoves of the Relic of the Claw and the Relic of the Silent Shadow, their heights from it; players' recorded walks (25 passes, 2026-11-05 to 2026-11-12) go in at the same mouth and down the same tunnel.",
+			"nodes": [
+				{ "map": 1450, "x": 71.17, "y": 61.77, "z": 464, "radius": 12 },
+				{ "map": 1450, "x": 72.07, "y": 62.59, "z": 464, "radius": 5 },
+				{ "map": 1450, "x": 72.85, "y": 62.66, "z": 459, "radius": 5 },
+				{ "map": 1450, "x": 72.6, "y": 61.91, "z": 455, "radius": 5 },
+				{ "map": 1450, "x": 72.07, "y": 62.04, "z": 451, "radius": 5 },
+				{ "map": 1450, "x": 72.34, "y": 62.99, "z": 446, "radius": 5 },
+				{ "map": 1450, "x": 73.6, "y": 64.89, "z": 441, "radius": 8 },
+				{ "map": 1450, "x": 74.59, "y": 64.75, "z": 438, "radius": 6 },
+				{ "map": 1450, "x": 74.77, "y": 65.02, "z": 436, "radius": 5 },
+				{ "map": 1450, "x": 74.87, "y": 65.83, "z": 432, "radius": 5 },
+				{ "map": 1450, "x": 74.96, "y": 66.24, "z": 440, "radius": 5 },
+				{ "map": 1450, "x": 75.23, "y": 67.05, "z": 439, "radius": 8 }
+			]
+		},
+		{
+			"id": "stormrage-barrow-dens-west",
+			"name": "Stormrage Barrow Dens",
+			"open": "mouth",
+			"note": "The Stormrage Barrow Dens, west branch: the same way in as stormrage-barrow-dens, then west over the bridge to the alcove of the Relic of the Fang (Polestar's walking grid's way, its heights; #1919).",
+			"nodes": [
+				{ "map": 1450, "x": 71.17, "y": 61.77, "z": 464, "radius": 12 },
+				{ "map": 1450, "x": 72.07, "y": 62.59, "z": 464, "radius": 5 },
+				{ "map": 1450, "x": 72.85, "y": 62.66, "z": 459, "radius": 5 },
+				{ "map": 1450, "x": 72.6, "y": 61.91, "z": 455, "radius": 5 },
+				{ "map": 1450, "x": 72.07, "y": 62.04, "z": 451, "radius": 5 },
+				{ "map": 1450, "x": 72.34, "y": 62.99, "z": 446, "radius": 5 },
+				{ "map": 1450, "x": 73.6, "y": 64.89, "z": 441, "radius": 8 },
+				{ "map": 1450, "x": 74.59, "y": 64.75, "z": 438, "radius": 6 },
+				{ "map": 1450, "x": 74.68, "y": 65.42, "z": 435, "radius": 5 },
+				{ "map": 1450, "x": 74.32, "y": 65.56, "z": 430, "radius": 5 },
+				{ "map": 1450, "x": 73.24, "y": 66.24, "z": 428, "radius": 6 },
+				{ "map": 1450, "x": 72.43, "y": 65.97, "z": 429, "radius": 8 }
+			]
+		},
+		{
+			"id": "banethil-barrow-den",
+			"name": "Ban'ethil Barrow Den",
+			"open": "mouth",
+			"note": "Ban'ethil Barrow Den: no walk of the walking maps (nor of Polestar's walking grid) joins the den to the hollow outside: at its mouth the two are cut apart on several floor levels, so inside the den the arrow pointed through the rock at the next goal, and from outside it sent players round the hills (#1341). The mouth node stands where players' recorded walks go in (151 passes, 2026-11-04 to 2026-11-12, as the guide's own way in at 44.3,57.9); the nodes after it follow the grid's way through the den down to Oben Rageclaw, their heights from it.",
+			"nodes": [
+				{ "map": 1438, "x": 44.46, "y": 57.61, "z": 1329, "radius": 8 },
+				{ "map": 1438, "x": 44.17, "y": 58.16, "z": 1316, "radius": 5 },
+				{ "map": 1438, "x": 43.97, "y": 58.3, "z": 1313, "radius": 5 },
+				{ "map": 1438, "x": 43.5, "y": 58.56, "z": 1310, "radius": 5 },
+				{ "map": 1438, "x": 43.06, "y": 59.02, "z": 1304, "radius": 5 },
+				{ "map": 1438, "x": 43.13, "y": 59.57, "z": 1302, "radius": 5 },
+				{ "map": 1438, "x": 43.39, "y": 59.94, "z": 1301, "radius": 5 },
+				{ "map": 1438, "x": 43.9, "y": 59.72, "z": 1297, "radius": 5 },
+				{ "map": 1438, "x": 43.88, "y": 60.13, "z": 1291, "radius": 5 },
+				{ "map": 1438, "x": 43.43, "y": 60.68, "z": 1289, "radius": 5 },
+				{ "map": 1438, "x": 43.19, "y": 60.74, "z": 1285, "radius": 5 },
+				{ "map": 1438, "x": 42.94, "y": 61.3, "z": 1282, "radius": 5 },
+				{ "map": 1438, "x": 43.15, "y": 61.85, "z": 1278, "radius": 5 },
+				{ "map": 1438, "x": 43.6, "y": 61.9, "z": 1273, "radius": 5 },
+				{ "map": 1438, "x": 44.05, "y": 61.5, "z": 1271, "radius": 5 },
+				{ "map": 1438, "x": 44.21, "y": 61.54, "z": 1275, "radius": 5 },
+				{ "map": 1438, "x": 44.5, "y": 61.4, "z": 1280, "radius": 5 },
+				{ "map": 1438, "x": 44.87, "y": 61.3, "z": 1279, "radius": 6 },
+				{ "map": 1438, "x": 44.95, "y": 61.6, "z": 1280, "radius": 8 }
+			]
+		},
+		{
+			"id": "banethil-barrow-den-east",
+			"name": "Ban'ethil Barrow Den",
+			"open": "mouth",
+			"note": "Ban'ethil Barrow Den, east room: the same way in as banethil-barrow-den, then east to the chest of the Gnarlpine Fang above the entrance hall (Polestar's walking grid's way, its heights; #1341).",
+			"nodes": [
+				{ "map": 1438, "x": 44.46, "y": 57.61, "z": 1329, "radius": 8 },
+				{ "map": 1438, "x": 44.17, "y": 58.16, "z": 1316, "radius": 5 },
+				{ "map": 1438, "x": 43.97, "y": 58.3, "z": 1313, "radius": 5 },
+				{ "map": 1438, "x": 43.5, "y": 58.56, "z": 1310, "radius": 5 },
+				{ "map": 1438, "x": 43.06, "y": 59.02, "z": 1304, "radius": 5 },
+				{ "map": 1438, "x": 43.13, "y": 59.57, "z": 1302, "radius": 5 },
+				{ "map": 1438, "x": 43.39, "y": 59.94, "z": 1301, "radius": 5 },
+				{ "map": 1438, "x": 44.05, "y": 59.45, "z": 1296, "radius": 5 },
+				{ "map": 1438, "x": 44.25, "y": 59.15, "z": 1294, "radius": 5 },
+				{ "map": 1438, "x": 44.37, "y": 58.6, "z": 1291, "radius": 8 }
+			]
+		},
+		{
+			"id": "banethil-barrow-den-lower",
+			"name": "Ban'ethil Barrow Den",
+			"open": "mouth",
+			"note": "Ban'ethil Barrow Den, lower rooms: the same way in as banethil-barrow-den to the hall before Oben Rageclaw, then north under the Rune of Nesting's ledge and down to the chest of the Sapphire of Sky (Polestar's walking grid's way, its heights; a node between the ledge and the room under it holds both; #1341).",
+			"nodes": [
+				{ "map": 1438, "x": 44.46, "y": 57.61, "z": 1329, "radius": 8 },
+				{ "map": 1438, "x": 44.17, "y": 58.16, "z": 1316, "radius": 5 },
+				{ "map": 1438, "x": 43.97, "y": 58.3, "z": 1313, "radius": 5 },
+				{ "map": 1438, "x": 43.5, "y": 58.56, "z": 1310, "radius": 5 },
+				{ "map": 1438, "x": 43.06, "y": 59.02, "z": 1304, "radius": 5 },
+				{ "map": 1438, "x": 43.13, "y": 59.57, "z": 1302, "radius": 5 },
+				{ "map": 1438, "x": 43.39, "y": 59.94, "z": 1301, "radius": 5 },
+				{ "map": 1438, "x": 43.9, "y": 59.72, "z": 1297, "radius": 5 },
+				{ "map": 1438, "x": 43.88, "y": 60.13, "z": 1291, "radius": 5 },
+				{ "map": 1438, "x": 43.43, "y": 60.68, "z": 1289, "radius": 5 },
+				{ "map": 1438, "x": 43.19, "y": 60.74, "z": 1285, "radius": 5 },
+				{ "map": 1438, "x": 42.94, "y": 61.3, "z": 1282, "radius": 5 },
+				{ "map": 1438, "x": 43.15, "y": 61.85, "z": 1278, "radius": 5 },
+				{ "map": 1438, "x": 43.6, "y": 61.9, "z": 1273, "radius": 5 },
+				{ "map": 1438, "x": 44.05, "y": 61.5, "z": 1271, "radius": 5 },
+				{ "map": 1438, "x": 44.21, "y": 61.23, "z": 1270, "radius": 5 },
+				{ "map": 1438, "x": 44.25, "y": 60.93, "z": 1285, "radius": 6 },
+				{ "map": 1438, "x": 44.21, "y": 60.68, "z": 1266, "radius": 5 },
+				{ "map": 1438, "x": 44.33, "y": 60.87, "z": 1266, "radius": 5 },
+				{ "map": 1438, "x": 44.37, "y": 62.15, "z": 1256, "radius": 6 },
+				{ "map": 1438, "x": 44.7, "y": 62.46, "z": 1256, "radius": 8 }
+			]
+		},
+		{
+			"id": "blackfathom-sunken-ruins",
+			"name": "Blackfathom Deeps",
+			"open": "mouth",
+			"note": "The tunnels under the Zoram Strand that lead to the Blackfathom Deeps portal, outside the instance, where the Sapphires of Aku'Mai grow: the walking maps join the pit of the sunken ruins to the strand by its stairs, but not the pit to the tunnels, which players reach by swimming down under a wall, so the walk to a crystal at its height was not found and the arrow drew a straight line north over the strand (in-game check, 0.4.4). The mouth is the top of the stairs down into the ruins (Ashenvale 14.44,14.19, the Blackfathom Deeps entrance and the guide's way in); the nodes follow the walking maps' way down the stairs to the pit and, past the swim, the tunnels' own walk north, their heights from the walking maps. Players' recordings (120 people going down from the strand, to 2026-11-26) take the same way: in at the pit (their first point below at a median of 14.18,14.57), swimming down by 14.06,13.9 and 13.7,13.55 to the tunnel floor at 13.25,13.2.",
+			"nodes": [
+				{ "map": 1440, "x": 14.44, "y": 14.19, "z": 10, "radius": 8 },
+				{ "map": 1440, "x": 14.49, "y": 13.66, "z": 4, "radius": 5 },
+				{ "map": 1440, "x": 13.98, "y": 13.44, "z": -1, "radius": 5 },
+				{ "map": 1440, "x": 13.84, "y": 14.09, "z": -7, "radius": 5 },
+				{ "map": 1440, "x": 13.76, "y": 13.77, "z": -16, "radius": 5 },
+				{ "map": 1440, "x": 13.48, "y": 13.22, "z": -11, "radius": 6 },
+				{ "map": 1440, "x": 13.19, "y": 12.9, "z": -15, "radius": 6 },
+				{ "map": 1440, "x": 13.33, "y": 12.57, "z": -12, "radius": 6 },
+				{ "map": 1440, "x": 13.6, "y": 11.9, "z": -10, "radius": 8 },
+				{ "map": 1440, "x": 13.84, "y": 11.27, "z": -8, "radius": 8 },
+				{ "map": 1440, "x": 13.84, "y": 10.6, "z": -12, "radius": 8 },
+				{ "map": 1440, "x": 13.84, "y": 10.19, "z": -14, "radius": 8 }
+			]
+		}
+	],
+	"areas": [
+		{
+			"id": "rutheran-village",
+			"name": "Rut'theran Village",
+			"map": 1438,
+			"box": { "x1": 45, "y1": 81.5, "x2": 68, "y2": 100 },
+			"note": "At the foot of Teldrassil, on the tree's map: no walk joins it to the top, only the Darnassus portals, the boats and the flight master do; the fall from the rim kills (recorded descents, #1761). The box holds only ground Polestar's walking grid reaches from the flight master and none it reaches from Dolanaar (sampled every map percent of Teldrassil 44-68 x 76-100, every half percent along the rim)"
+		},
+		{
+			"id": "wizards-sanctum-chamber",
+			"name": "Wizard's Sanctum",
+			"map": 1453,
+			"box": { "x1": 35.78, "y1": 77.67, "x2": 40.24, "y2": 83.8 },
+			"z": { "min": 10, "max": 50 },
+			"note": "The mage trainers' chamber under the Wizard's Sanctum (Jennea Cannon, Maginor Dumas, Elsharin, Larimaine Purdue, Garion Wendell and the High Order Mage stand at heights 29.6 to 30.7): neither walking map, nor Polestar's walking grid, has its floor, so a goal there landed on the terrain buried under the Mage Quarter and the plan hearthed, or walked over it (#1970). Reached only by the tower's portal down (area trigger 704) and left by the one back up (702), whose ends in the chamber it holds. The height range keeps out the tower's floors above it (106 to 177) and the buried terrain (60)."
+		},
+		{
+			"id": "rohashi-spires",
+			"name": "Rohashi Spires",
+			"map": 2521,
+			"box": { "x1": 68, "y1": 48.5, "x2": 76.5, "y2": 54.5 },
+			"z": { "min": 1100, "max": 1300 },
+			"subzone": 16630,
+			"note": "The Shrine of Akir portal reaches the spires, and the terrace portal returns to Valanaar (#1766, #1674). The live-frame box covers both spire platforms. Sampled floors in the shipped walking maps are 1143–1230 yd there and below 1000 yd on the mainland under them. The spires' heightless guide objectives are above the mainland."
 		}
 	]
 }

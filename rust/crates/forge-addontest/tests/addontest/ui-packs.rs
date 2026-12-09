@@ -67,6 +67,7 @@ guide("elsewhere/two", "probs")
 assert(Polestar.RegisterPack(meta("Dung", "dung", "Dungeon Pack")))
 guide("dung/deadmines", "dung", { category = "Dungeons" })
 stub.login()
+Polestar.UI.LoadOptions()
 UI, O, P = Polestar.UI, Polestar.UI.Options, Polestar.UI.Packs
 function openPage() UI.ShowOptions("guidepacks"); return P.view end
 function rowOf(addon)
@@ -75,7 +76,7 @@ end
 function shownText(fs) return fs:IsShown() and fs:GetText() or false end
 function navDot()
 	for _, b in ipairs(PolestarOptions.navButtons) do
-		if b:IsShown() and b.psKey == "guidepacks" then return b.Dot:IsShown() end
+		if b:IsShown() and b.psKey == "guidepacks" then return rawget(b, "Dot") ~= nil and b.Dot:IsShown() end
 	end
 end
 "#;
@@ -183,8 +184,10 @@ fn show_lists_the_problems_copy_report_fills_a_selected_box_with_the_pack_versio
 		row = rowOf("Probs")
 		local messages = {}
 		for i, p in ipairs(G.Pack("probs").problems) do messages[i] = p.message end
+		stub.advance(0.1)
+		local hl = row.Report.highlight
 		emit({ before = before, list = list, label = label, report = row.Report:IsShown() and row.Report:GetText() or false,
-			focused = stub.focus == row.Report, messages = messages })"#);
+			focused = stub.focus == row.Report, selected = hl ~= nil and hl[1] == 0 and hl[2] == #row.Report:GetText(), messages = messages })"#);
 	assert_eq!(out["before"], json!({ "list": false, "report": false }));
 	assert_eq!(out["label"], "Hide");
 	let messages = out["messages"].as_array().unwrap();
@@ -200,7 +203,27 @@ fn show_lists_the_problems_copy_report_fills_a_selected_box_with_the_pack_versio
 	assert!(is_match(report, r"Community addon version: 1\.2\.0"));
 	assert!(is_match(report, r"Polestar version: 0\.1\.0-test"));
 	assert!(is_match(report, r"1\.60\.1 \(70338\)"));
-	assert_eq!(out["focused"], true, "the report box takes focus, its text selected");
+	assert_eq!(out["focused"], true, "the report box takes focus");
+	assert_eq!(out["selected"], true, "all of its text selected, after the frame too");
+}
+
+// The game gives addons no clipboard: Copy report selects the report, and a line over it says to press Ctrl+C
+// (Cmd+C on a Mac).
+#[test]
+fn copy_report_says_over_the_selected_report_how_to_copy_it_ctrl_c_or_cmd_c_on_a_mac() {
+	let script = r#"
+		openPage()
+		local before = rowOf("Probs").CopyHint:IsShown()
+		rowOf("Probs").CopyReport:Click()
+		stub.advance(0.1)
+		local row = rowOf("Probs")
+		local hl = row.Report.highlight
+		emit({ before = before, hint = row.CopyHint:IsShown() and row.CopyHint:GetText() or false,
+			selected = stub.focus == row.Report and hl ~= nil and hl[1] == 0 and hl[2] == #row.Report:GetText(),
+			over = select(5, row.CopyHint:GetPoint()) > select(5, row.Report:GetPoint()),
+			others = rowOf("JoeAddon").CopyHint:IsShown() })"#;
+	assert_eq!(run(script), json!({ "before": false, "hint": "Selected: press Ctrl+C to copy.", "selected": true, "over": true, "others": false }));
+	assert_eq!(run_with(script, "function IsMacClient() return true end")["hint"], "Selected: press Cmd+C to copy.");
 }
 
 #[test]
@@ -231,7 +254,8 @@ fn the_report_box_grows_to_fit_a_long_problem_message_as_it_wraps() {
 	let out = run(r#"
 		openPage()
 		local probs = G.Pack("probs").problems
-		probs[#probs + 1] = { message = string.rep("a step's target names a quest that no guide in the pack has ", 6) }
+		-- Long enough to wrap in the settings window at its widest default size.
+		probs[#probs + 1] = { message = string.rep("a step's target names a quest that no guide in the pack has ", 16) }
 		rowOf("Probs").CopyReport:Click()
 		local report = rowOf("Probs").Report
 		local _, newlines = report:GetText():gsub("\n", "")
@@ -271,8 +295,9 @@ fn a_refused_pack_s_id_and_addon_kept_as_given_print_literally_in_the_row_title_
 
 #[test]
 fn the_source_wraps_on_its_own_line_under_the_website_box_at_the_row_s_full_width() {
+	// Long enough to wrap at the 16:9 settings window's row width.
 	let long =
-		"Written from my own play on a fresh character, every quest done in the order the route takes them, with the shortest walks between the givers and every flight path picked up on the way";
+		"Written from my own play on a fresh character, every quest done in the order the route takes them, with the shortest walks between the givers, every flight path picked up on the way and every inn along the road set as home before a long run";
 	let out = run_with(
 		r#"
 		openPage()
@@ -296,20 +321,50 @@ fn the_source_wraps_on_its_own_line_under_the_website_box_at_the_row_s_full_widt
 }
 
 #[test]
-fn suggest_guides_from_lists_polestar_and_packs_with_leveling_guides_choosing_one_sets_behavior_suggestfrom() {
+fn suggest_guides_from_lists_polestar_and_packs_with_leveling_guides_toggling_packs_updates_behavior_suggestfrom() {
 	let out = run(r#"
 		local view = openPage()
-		view.Source.Button:Click()
-		local choices = {}
-		for _, r in ipairs(PolestarMenu.rows) do if r:IsShown() then choices[#choices + 1] = r.Text:GetText() end end
-		for _, r in ipairs(PolestarMenu.rows) do if r:IsShown() and r.Text:GetText() == "Joe's Routes" then r:Click() end end
-		emit({ choices = choices, setting = Polestar.Get("behavior.suggestFrom"), source = G.SuggestSource(),
-			shown = view.Source.Button.Label:GetText(), sources = G.SuggestSources() })"#);
+		local choices, byId = {}, {}
+		for _, r in ipairs(view.sourceRows) do
+			if r:IsShown() then
+				choices[#choices + 1] = r.Label:GetText()
+				byId[r.psPackId] = r
+			end
+		end
+		-- Polestar starts alone and cannot be unticked until another pack is ticked.
+		local polestarDisabledAlone = not Polestar.Widgets.Enabled(byId.guides)
+		byId.guides:Click()
+		local stillPolestar = G.SuggestSelected()
+		-- Tick Joe's Routes alongside Polestar, then untick Polestar.
+		byId.joe:Click()
+		local bothSetting = Polestar.Get("behavior.suggestFrom")
+		local bothSelected = G.SuggestSelected()
+		byId.guides:Click()
+		local joeSetting = Polestar.Get("behavior.suggestFrom")
+		local joeSelected = G.SuggestSelected()
+		local joeDisabledAlone = not Polestar.Widgets.Enabled(byId.joe)
+		emit({
+			choices = choices,
+			sources = G.SuggestSources(),
+			polestarDisabledAlone = polestarDisabledAlone,
+			stillPolestar = stillPolestar,
+			bothSetting = bothSetting,
+			bothSelected = bothSelected,
+			joeSetting = joeSetting,
+			joeSelected = joeSelected,
+			joeDisabledAlone = joeDisabledAlone,
+			source = G.SuggestSource(),
+		})"#);
 	assert_eq!(out["sources"], json!(["guides", "joe", "probs"]), "the page lists what the core allows");
 	assert_eq!(out["choices"], json!(["Polestar", "Joe's Routes", "Problem Pack"]));
-	assert_eq!(out["setting"], "joe");
+	assert_eq!(out["polestarDisabledAlone"], true, "cannot untick the last selected pack");
+	assert_eq!(out["stillPolestar"], json!(["guides"]));
+	assert_eq!(out["bothSetting"], json!(["guides", "joe"]));
+	assert_eq!(out["bothSelected"], json!(["guides", "joe"]));
+	assert_eq!(out["joeSetting"], json!(["joe"]));
+	assert_eq!(out["joeSelected"], json!(["joe"]));
+	assert_eq!(out["joeDisabledAlone"], true, "last remaining pack stays locked on");
 	assert_eq!(out["source"], "joe");
-	assert_eq!(out["shown"], "Joe's Routes");
 }
 
 #[test]
@@ -329,7 +384,7 @@ fn the_navigation_dot_shows_while_a_pack_has_problems_and_goes_with_them() {
 			stub.login()
 			Polestar.UI.ShowOptions("guide")
 			local dot
-			for _, b in ipairs(PolestarOptions.navButtons) do if b:IsShown() and b.psKey == "guidepacks" then dot = b.Dot:IsShown() end end
+			for _, b in ipairs(PolestarOptions.navButtons) do if b:IsShown() and b.psKey == "guidepacks" then dot = rawget(b, "Dot") ~= nil and b.Dot:IsShown() end end
 			emit({ dot = dot, problems = Polestar.Guides.ProblemCount() })"#
 			.into(),
 		..Default::default()

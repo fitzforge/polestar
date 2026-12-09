@@ -8,9 +8,7 @@ levels 10-11
 zone Elwynn Forest
 keywords Defensive Stance, A Warrior's Training, Bartleby, Harry Burlguard, Marshal Haggard, Dead-tooth Jack, Haggard's Axe, Haggard's Hammer, Haggard's Dagger, Haggard's Sword, Muren Stormpike, Vejrek, Tormus Deepforge, Ironband's Compound, Umbral Ore, Grey Iron Weapons, Elanaria, Vorlus Vilehoof, The Shade of Elura, Elunite, Smith Mathiel, Weapons of Elunite, The Skybreaker Bulwark, Seena Skybreaker, Stormforged Protector, Warrior, class weapon
 reward spell 71 "Defensive Stance"
-reward item 6979 6983 6980 6985
-reward item 6978 6982 6981 6984
-reward item 6966 6968 6969 6967
+reward item 6979 6983 6980 6985 6978 6982 6981 6984 6966 6968 6969 6967
 reward item 275290
 why Defensive Stance at 10 and a one-hand weapon of your choice from Stormwind, Ironforge or Darnassus.
 
@@ -105,6 +103,7 @@ step Ironband's Compound
   only Dwarf,Gnome
   zone Dun Morogh
   tip Ironband's Compound lies in eastern Dun Morogh, below Helm's Bed Lake on its south side. Dark Iron Spies (level 8-10) stand along the way, far enough apart to pull one at a time. Ironband's Strongbox is in the basement of the southernmost house; Captain Beld (level 11) stands by it and charges on sight. The box always holds the ore and refills 15 minutes after opening.
+  level 11
   collect 6800 quest 1681.1                   -- Umbral Ore, from Ironband's Strongbox
 
 step Grey Iron Weapons

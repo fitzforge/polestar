@@ -64,20 +64,6 @@ emit({ label = buttons[2].text, native = buttons[1].text, shown = PolestarPicker
 }
 
 #[test]
-fn a_quest_menu_leaves_the_account_wide_faction_filter_following_each_character() {
-	let r = run(r#"
-local function after(setting)
-	Polestar.Set("ui.pickerFaction", setting)
-	P.ShowQuest(7)
-	return Polestar.Get("ui.pickerFaction")
-end
-emit({ auto = after("auto"), all = after("All"), other = after("Horde"), selected = P.Selected() })
-"#);
-	assert_eq!(json!([r["auto"], r["all"], r["other"]]), json!(["auto", "All", "auto"]));
-	assert_eq!(r["selected"], "forever/alliance/human/01-elwynn-forest");
-}
-
-#[test]
 fn tracker_resolves_the_quest_from_the_clicked_block_and_freezes_it_when_its_row_is_reused() {
 	let r = run(r#"
 local opened = {}
@@ -100,6 +86,35 @@ emit({ opened = opened, native = buttons[1].text })
 "#);
 	assert_eq!(r["opened"], json!([7, 783]));
 	assert_eq!(r["native"], "Native action");
+}
+
+#[test]
+fn tracker_falls_back_to_owner_quest_id_for_custom_trackers_using_the_standard_menu_tag() {
+	let r = run(r#"
+local opened = {}
+P.ShowQuest = function(id) opened[#opened + 1] = id end
+local customRow = CreateFrame("Button")
+customRow.questID = 7
+GetMouseFoci = function() return { customRow } end
+local buttons = questMenu("MENU_QUEST_OBJECTIVE_TRACKER", customRow)
+customRow.questID = 783
+buttons[2].click()
+local counts = {}
+for _, id in ipairs({ 0, -1, 7.5, math.huge, "7", {} }) do
+	counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = id })
+end
+counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", nil)
+counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = 7, IsForbidden = function() return true end })
+issecretvalue = function(value) return value == 7 end
+counts[#counts + 1] = #questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = 7 })
+issecretvalue = nil
+GetMouseFoci = nil
+local noFocus = questMenu("MENU_QUEST_OBJECTIVE_TRACKER", { questID = 783 })
+noFocus[2].click()
+emit({ opened = opened, counts = counts })
+"#);
+	assert_eq!(r["opened"], json!([7, 783]));
+	assert!(r["counts"].as_array().unwrap().iter().all(|n| *n == 1), "{}", r["counts"]);
 }
 
 #[test]

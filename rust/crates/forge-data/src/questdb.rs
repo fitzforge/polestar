@@ -1,6 +1,7 @@
 //! `forge data questdb` (ported from the JS questdb build, now retired): data/forever (quests, npcs, objects, items,
 //! map-frames) -> the load-on-demand addon addon/Polestar_QuestDB: a compact quest database for Polestar's
 //! quest markers, available-quest markers, tooltips and nameplate icons (runtime: addon/Polestar/Quests).
+//! It also reads data/mechanics-public.json for the creatures an objective's target rises from (`raisedBy`).
 //! Same inputs give byte-identical files.
 //!
 //! Each kind's records are LuaChunks strings (forge-core luachunks: chunks of lines "<id>\t<payload>",
@@ -12,7 +13,7 @@
 //!
 //!   quests[id]  = { title, level, minLevel, races, classes, faction, start, finish,
 //!                   startItem, pre, excl, objectives, zone, events, skill, holiday,
-//!                   preAll, raceHigh, items }
+//!                   preAll, raceHigh, items, limit, doneBy, raisedBy }
 //!     races     the race mask's low 32 bits (the Era races), for bit.band
 //!     raceHigh  the mask's Skyborne bits as a number: +1 High Order (Alliance,
 //!               mask bit 2^32), +2 Windshaper (Horde, 2^33). 3 for a pfQuest-only
@@ -21,12 +22,27 @@
 //!     start/finish  one ref or a list of refs: NPC id > 0, object id < 0
 //!     startItem one item id or a list; excl: one id or a list
 //!     items     the items the quest hands over (QuestieDB's sourceItemId and
-//!               requiredSourceItems: Bethor's Scroll for Thule Ravenclaw), one
-//!               id or a list; never its rewards
+//!               requiredSourceItems: Bethor's Scroll for Thule Ravenclaw), with
+//!               what comes out of a box it hands over (items.json `containers`:
+//!               Seeping Corruption's four vials, #4109), one id or a list; never
+//!               its rewards
+//!     limit     a timed quest's time allowed once taken, in seconds (quests.json
+//!               `limit`, the server's TimeAllowed); nil when it has none. Polestar
+//!               counts it down from the accept when the client reports no timer
+//!               (Quests/Timed.lua)
+//!     doneBy    quests whose being in the log or handed in proves this one done,
+//!               one id or a list (quests.json `doneBy`, a correction's: the game
+//!               never flags Seeking the Kor Gem completed, #2465); the engine's
+//!               questDone reads it
+//!     raisedBy  flat pairs objective, npc: the objective (its 1-based place in
+//!               `objectives`) whose target rises where that NPC dies, so the NPC
+//!               is the one to look for (Defenders of Darrowshire's spirits rise
+//!               from Corin's Crossing's ghouls and flayers, #4745); from a
+//!               mechanics step's `raises` in data/mechanics-public.json
 //!     pre / preAll  blocking prerequisites (forge-guide prereqs, breadcrumbs
 //!               dropped): one of `pre` must be done, and every one of `preAll`
 //!     objectives  flat triples kind, id, count: kind 1 kill (npc), 2 item, 3 object,
-//!                 4 event (id = 1-based group in `events`, count nil)
+//!                 4 event (id = 1-based group in `events`, count nil), 5 talk (npc)
 //!     events    flat quads map, frame, x, y (frame 0 Era, 1 live)
 //!     skill     required profession skill line; holiday: event id (never "available")
 //!   npcs[id]    = { name, map, frame, n, x1, y1, r1, ..., map, frame, n, ... }
@@ -42,11 +58,14 @@ use std::path::{Path, PathBuf};
 
 use forge_guide::cluster::cluster_points;
 use forge_guide::js::{num_str, parse_json, V};
-use forge_guide::prereqs::blocking_prereqs;
+use forge_guide::prereqs::codex_prereqs;
 
 pub const ADDON: &str = "Polestar_QuestDB";
 pub const SCHEMA: u32 = 2;
 pub const COMMAND: &str = "forge data questdb";
+/// What an NPC or object the data has no name for reads, in the QuestDB and the Codex.
+pub const UNNAMED_NPC: &str = "Unnamed creature";
+pub const UNNAMED_OBJECT: &str = "Unnamed object";
 const DATA_FILES: [&str; 5] = ["MapFrames.lua", "Quests.lua", "Npcs.lua", "Objects.lua", "Items.lua"];
 
 /// FACTION_RACES (forge-guide races): the Era races' mask bits per side.
@@ -64,11 +83,13 @@ pub struct Options {
 	pub max_object_sources: usize,
 	/// vendors per item
 	pub max_vendors: usize,
+	/// the public mechanics file (None: <root>/data/mechanics-public.json; a missing file has none)
+	pub mechanics: Option<PathBuf>,
 }
 
 impl Default for Options {
 	fn default() -> Self {
-		Options { cluster_radius: 70.0, max_droppers: 8, max_object_sources: 6, max_vendors: 4 }
+		Options { cluster_radius: 70.0, max_droppers: 8, max_object_sources: 6, max_vendors: 4, mechanics: None }
 	}
 }
 
@@ -218,11 +239,40 @@ pub fn quest_faction(q: &V, npcs: &V) -> Val {
 	Val::Num(side as f64)
 }
 
-/// Sorted top-N sources from { "<id>": chance } (ties by id).
-fn top_sources(drops: &V, cap: usize) -> Vec<(f64, f64)> {
-	let mut out: Vec<(f64, f64)> =
-		if drops.is_object() { drops.entries().into_iter().map(|(k, c)| (forge_guide::js::str_to_num(&k), round_chance(c.num()))).filter(|(id, _)| id.is_finite()).collect() } else { Vec::new() };
+/// A creature the game keeps for its own tests or as a placeholder ("TEST WOLF (ALPHA FIRST)", "[PH]", "[DNT]",
+/// #2614): no drop source to show, though the data lists it (Tough Wolf Meat's two test wolves, which no spawn puts
+/// in the world, read in the target list's rows for Elwynn Forest's wolves; two "[DNT]" creatures listed as
+/// droppers of the Fractured Elemental Shard).
+fn test_creature(npcs: &V, id: f64) -> bool {
+	thread_local! {
+		static RE: regex::Regex = regex::Regex::new(r"(?i)^(QA)?test\b|\[PH\]|\bunused\b|\bdeprecated\b|\bDEBUG\b").unwrap();
+	}
+	let name = npcs.get(&num_str(id)).get("name");
+	name.as_str().is_some_and(|n| RE.with(|r| r.is_match(n)) || forge_guide::placeholder::banned(n))
+}
+
+/// Whether the data puts NPC `id` anywhere players can meet it: a spawn on a map, or an instance (dungeon bosses
+/// and their mobs have no map spawns). The data keeps droppers that no spawn and no instance places, mostly from
+/// sources that list a creature Forever doesn't have, often at 100 % (Centaur Ear, #4842: four rare centaurs and two
+/// others with neither, at 100 %, filled six of its eight places ahead of every Kolkar and Magram centaur).
+fn placed_creature(npcs: &V, id: f64) -> bool {
+	let n = npcs.get(&num_str(id));
+	let filled = |v: V| v.as_obj().is_some_and(|o| !o.is_empty()) || v.as_arr().is_some_and(|a| !a.is_empty());
+	filled(n.get("spawns")) || filled(n.get("instances"))
+}
+
+/// Sorted top-N sources from { "<id>": chance }, the ones `keep` takes: those `placed` holds before the others, then
+/// best chance first, ties by id.
+fn top_sources(drops: &V, cap: usize, keep: impl Fn(f64) -> bool, placed: impl Fn(f64) -> bool) -> Vec<(f64, f64)> {
+	let mut out: Vec<(f64, f64, bool)> = if drops.is_object() {
+		drops.entries().into_iter().map(|(k, c)| (forge_guide::js::str_to_num(&k), round_chance(c.num()))).filter(|(id, _)| id.is_finite() && keep(*id)).map(|(id, c)| (id, c, placed(id))).collect()
+	} else {
+		Vec::new()
+	};
 	out.sort_by(|a, b| {
+		if a.2 != b.2 {
+			return b.2.cmp(&a.2);
+		}
 		let d = b.1 - a.1;
 		if d != 0.0 && !d.is_nan() {
 			return d.partial_cmp(&0.0).unwrap();
@@ -230,6 +280,45 @@ fn top_sources(drops: &V, cap: usize) -> Vec<(f64, f64)> {
 		a.0.partial_cmp(&b.0).unwrap()
 	});
 	out.truncate(cap);
+	out.into_iter().map(|(id, c, _)| (id, c)).collect()
+}
+
+/// What comes out of each box: box id -> its contents, ascending (items.json `containers` lists the boxes an item
+/// is found in). An item a vendor sells is no box's kit: the data finds a Heavy Throwing Dagger in It's a Secret
+/// to Everybody's A Small Pack, which the game's loot for the pack never gives.
+fn box_contents(items: &V) -> BTreeMap<i64, Vec<f64>> {
+	let mut out: BTreeMap<i64, Vec<f64>> = BTreeMap::new();
+	for id in ids(items) {
+		let it = items.get(&id.to_string());
+		if !list(&it.get("vendors")).is_empty() {
+			continue;
+		}
+		for b in list(&it.get("containers")) {
+			out.entry(b as i64).or_default().push(id as f64);
+		}
+	}
+	out
+}
+
+/// The creatures each NPC of a quest rises from, by data/mechanics-public.json's steps: a step whose target is
+/// an NPC and whose `raises` is an NPC says the second rises where the first dies (quest id -> (raised NPC,
+/// an NPC it rises from) pairs in step order). Only the public file: what players get is ours to publish.
+fn raised_from(mechanics: &V) -> BTreeMap<i64, Vec<(f64, f64)>> {
+	let mut out: BTreeMap<i64, Vec<(f64, f64)>> = BTreeMap::new();
+	let quests = mechanics.get("quests");
+	for id in ids(&quests) {
+		let mut steps = quests.get(&id.to_string()).get("steps").items();
+		steps.sort_by(|a, b| a.get("n").num().partial_cmp(&b.get("n").num()).unwrap_or(std::cmp::Ordering::Equal));
+		for st in steps {
+			let (t, r) = (st.get("target"), st.get("raises"));
+			if t.get("type").as_str() != Some("npc") || r.get("type").as_str() != Some("npc") {
+				continue;
+			}
+			if let (Some(from), Some(raised)) = (finite(&t.get("id")), finite(&r.get("id"))) {
+				out.entry(id).or_default().push((raised, from));
+			}
+		}
+	}
 	out
 }
 
@@ -248,6 +337,8 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 	let objects = read_json(&data_dir.join("objects.json"))?;
 	let items = read_json(&data_dir.join("items.json"))?;
 	let map_frames_json = read_json(&data_dir.join("map-frames.json"))?;
+	let mechanics_file = o.mechanics.clone().unwrap_or_else(|| root.join("data").join("mechanics-public.json"));
+	let raised = if mechanics_file.exists() { raised_from(&read_json(&mechanics_file)?) } else { BTreeMap::new() };
 	let frames = map_frames_json.get("era");
 	let frames = if frames.truthy() { frames } else { V::obj() };
 	// Live points on a map Forever added (Zephras Isle, Riverglades) are clustered in yards through its
@@ -257,6 +348,7 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 	let meta_file = data_dir.join("meta.json");
 	let meta = if meta_file.exists() { read_json(&meta_file)? } else { V::obj() };
 	let mut warnings = Vec::new();
+	let contents = box_contents(&items);
 
 	let mut want_npc = BTreeSet::new();
 	let mut want_object = BTreeSet::new();
@@ -298,6 +390,7 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 
 		let mut objectives = Vec::new();
 		let mut events = Vec::new();
+		let mut raised_by = Vec::new();
 		let objs = q.get("objectives");
 		for ob in if objs.is_arr() { objs.items() } else { Vec::new() } {
 			let kind = match ob.get("type").as_str() {
@@ -305,6 +398,8 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 				Some("item") => 2,
 				Some("object") => 3,
 				Some("event") => 4,
+				// A talk to an NPC keeps its line's place, so later lines keep the quest log's numbers.
+				Some("talk") => 5,
 				_ => continue,
 			};
 			if kind == 4 {
@@ -323,14 +418,24 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 			}
 			let Some(oid) = finite(&ob.get("id")) else { continue };
 			objectives.extend([Val::Num(kind as f64), Val::Num(oid), num_or_nil(&ob.get("count"))]);
+			// The creatures this one rises from (a kill or a talk to an NPC).
+			if kind == 1 || kind == 5 {
+				for (r, from) in raised.get(&id).into_iter().flatten() {
+					if *r == oid {
+						raised_by.extend([Val::Num((objectives.len() / 3) as f64), Val::Num(*from)]);
+						want_npc.insert(*from as i64);
+					}
+				}
+			}
 			match kind {
-				1 => want_npc.insert(oid as i64),
+				1 | 5 => want_npc.insert(oid as i64),
 				2 => want_item.insert(oid as i64),
 				_ => want_object.insert(oid as i64),
 			};
 		}
 
-		let pre = blocking_prereqs(&q, &quest_of);
+		// The pack keeps a prerequisite no NPC gives, as the Codex does (Somber News, #4492), so FollowUps lead back to it.
+		let pre = codex_prereqs(&q, &quest_of);
 		let pre_all: Vec<f64> = list(&pre.get("all")).into_iter().filter(|p| has_quest(*p)).collect();
 		let pre_any: Vec<f64> = list(&pre.get("any")).into_iter().filter(|p| has_quest(*p)).collect();
 		// Only QuestieDB's Forever store carries the Skyborne bits; a pfQuest mask is an Era mask.
@@ -340,6 +445,17 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 		let skill = q.get("skill").num();
 		let event = q.get("event");
 		let mut handed: Vec<f64> = list(&V::from(vec![q.get("sourceItem")]));
+		// What comes out of a box the quest hands over is handed over with it (#4109: the item button looked for
+		// Seeping Corruption's Box of Empty Vials, never the four vials in it), a box in the box too.
+		let mut open = handed.clone();
+		while let Some(b) = open.pop() {
+			for c in contents.get(&(b as i64)).into_iter().flatten() {
+				if !handed.contains(c) {
+					handed.push(*c);
+					open.push(*c);
+				}
+			}
+		}
 		handed.extend(list(&q.get("requiredItems")));
 		let mut seen = BTreeSet::new();
 		handed.retain(|n| seen.insert(n.to_bits()));
@@ -372,6 +488,12 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 				one_or_list(&pre_all),
 				if races.truthy() { Val::Num(if is_forever { race_parts(races.num()).1 } else { 3.0 }) } else { Val::Nil },
 				one_or_list(&handed),
+				match finite(&q.get("limit")) {
+					Some(l) if l > 0.0 => Val::Num(l),
+					_ => Val::Nil,
+				},
+				one_or_list(&list(&q.get("doneBy")).into_iter().filter(|p| has_quest(*p)).collect::<Vec<f64>>()),
+				if raised_by.is_empty() { Val::Nil } else { Val::List(raised_by) },
 			],
 		);
 	}
@@ -384,8 +506,8 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 			warnings.push(format!("item {id} referenced by a quest is missing from items.json"));
 			continue;
 		}
-		let droppers = top_sources(&field(&it, "drops", "npc"), o.max_droppers);
-		let obj_sources = top_sources(&field(&it, "drops", "object"), o.max_object_sources);
+		let droppers = top_sources(&field(&it, "drops", "npc"), o.max_droppers, |n| !test_creature(&npcs, n), |n| placed_creature(&npcs, n));
+		let obj_sources = top_sources(&field(&it, "drops", "object"), o.max_object_sources, |_| true, |_| true);
 		let mut vendors = list(&it.get("vendors"));
 		vendors.sort_by(|a, b| a.partial_cmp(b).unwrap());
 		vendors.truncate(o.max_vendors);
@@ -414,9 +536,11 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 	// --- NPCs and objects with clustered spawns
 	let mut spawn_points = 0;
 	let mut cluster_count = 0;
-	let mut entity_record = |e: &V, used_maps: &mut BTreeSet<i64>| -> Rec {
+	// An NPC or object the data has no name for (QuestieDB 1.1.5's object 7983211, a source of Flintfire's Shipment)
+	// reads `unnamed`: the addon reads every record's name, and the record keeps its spawns, so its pins stay.
+	let mut entity_record = |e: &V, unnamed: &str, used_maps: &mut BTreeSet<i64>| -> Rec {
 		let name = e.get("name");
-		let mut rec = vec![if name.is_nullish() { Val::Nil } else { Val::Str(name.to_js_string()) }];
+		let mut rec = vec![Val::Str(if name.truthy() { name.to_js_string() } else { unnamed.to_string() })];
 		let spawns = e.get("spawns");
 		let spawns = if spawns.truthy() { spawns } else { V::obj() };
 		for map in ids(&spawns) {
@@ -458,14 +582,20 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 	for id in &want_npc {
 		let n = npcs.get(&id.to_string());
 		if n.truthy() {
-			npc_records.insert(*id, entity_record(&n, &mut used_maps));
+			if !n.get("name").truthy() {
+				warnings.push(format!("npc {id} has no name; it reads \"{UNNAMED_NPC}\""));
+			}
+			npc_records.insert(*id, entity_record(&n, UNNAMED_NPC, &mut used_maps));
 		}
 	}
 	let mut object_records = BTreeMap::new();
 	for id in &want_object {
 		let ob = objects.get(&id.to_string());
 		if ob.truthy() {
-			object_records.insert(*id, entity_record(&ob, &mut used_maps));
+			if !ob.get("name").truthy() {
+				warnings.push(format!("object {id} has no name; it reads \"{UNNAMED_OBJECT}\""));
+			}
+			object_records.insert(*id, entity_record(&ob, UNNAMED_OBJECT, &mut used_maps));
 		}
 	}
 
@@ -622,7 +752,7 @@ fn emit_files(db: &Db, meta: &V, root: &Path) -> Vec<(String, String)> {
 	frame.push("\t} })".into());
 	frame.push("end".into());
 	files.push(("MapFrames.lua".into(), frame.join("\n") + "\n"));
-	files.push(("Quests.lua".into(), data_file("quests", &db.quests, "title, level, minLevel, races, classes, faction, start, finish, startItem, pre (one of), excl, objectives, zone, events, skill, holiday, preAll (every one), raceHigh, items (handed over)")));
+	files.push(("Quests.lua".into(), data_file("quests", &db.quests, "title, level, minLevel, races, classes, faction, start, finish, startItem, pre (one of), excl, objectives, zone, events, skill, holiday, preAll (every one), raceHigh, items (handed over), limit (seconds), doneBy, raisedBy (objective, npc pairs)")));
 	files.push(("Npcs.lua".into(), data_file("npcs", &db.npcs, "name, then per map: uiMapID, frame (0 Era, 1 live), cluster count, x, y, radius (yd) per cluster")));
 	files.push(("Objects.lua".into(), data_file("objects", &db.objects, "name, then per map: uiMapID, frame (0 Era, 1 live), cluster count, x, y, radius (yd) per cluster")));
 	files.push(("Items.lua".into(), data_file("items", &db.items, "name, NPC source count, (npc, chance)..., object source count, (object, chance)..., vendors...")));

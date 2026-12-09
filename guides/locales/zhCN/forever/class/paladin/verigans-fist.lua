@@ -11,8 +11,8 @@ return {
 	["The Alliance paladin's rare two-handed mace for the 20s, with a shield and {spell:5502} on the way."] = "联盟圣骑士20多级的稀有双手锤，途中还能拿到一面盾牌和{spell:5502}。",
 
 	-- Step 1: The Tome of Valor (Ironforge)
-	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries · {object:32362} Mystic Ward · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram · {zone:1455} Ironforge
-	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "20级时，{object:32362} 内 {object:32386} 楼上的 {npc:6179} 会给你 {item:6776}。右键点击它：它会让你前往 {zone:1453} 的圣光大教堂寻找 {npc:6171}。从 {zone:1455} 搭乘 {area:2257} 前往 {zone:1453}。",
+	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries · {object:32362} Mystic Ward · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram
+	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives the {item:6776}, which sends you to {npc:6171} in {zone:1453}'s Cathedral of Light, by the {area:2257}."] = "20 级时，到 {object:32362} 的 {object:32386} 楼上找 {npc:6179} 领取 {item:6776}。这本书会指引你去 {zone:1453} 的圣光大教堂找 {npc:6171}，教堂就在 {area:2257} 附近。",
 
 	-- Step 2: The Tome of Valor
 	-- {npc:6171} Duthorian Rall · {item:6776} Tome of Valor
@@ -70,24 +70,31 @@ return {
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["{npc:3649} is in {area:442}. Take his quest before you hunt naga: the Kor Gem never drops without it."] = "{npc:3649} 位于 {area:442}。猎杀纳迦前先接他的任务：没有任务就绝不会掉落科尔宝石。",
 
-	-- Step 12: The Corrupted Kor Gem
+	-- Step 12: The north end of the Zoram Strand
+	-- {area:414} Zoram Strand
+	["The north end of the {area:414}"] = "{area:414}的北端",
+	-- {area:414} Zoram Strand · {zone:1439} Darkshore
+	["The naga's flooded ruins lie just past the north end of the {area:414}, south of {zone:1439} along the coast. The arrow cannot find its own way down into them, so it leads you to the water's edge first: from there swim north into the ruins."] = "纳迦的水淹废墟就在{area:414}北端稍远处，在{zone:1439}南边沿海岸。箭头找不到下行的路，所以先把你引到水边：从那里向北游进废墟。",
+
+	-- Step 13: The Corrupted Kor Gem
 	-- {item:6995} Corrupted Kor Gem
 	["The {item:6995}"] = "{item:6995}",
 	-- {area:2797} Blackfathom Deeps · {zone:1440} Ashenvale · {item:6995} Corrupted Kor Gem · {spell:122} Frost Nova
 	["The Blackfathom naga in the flooded passages around the {area:2797} entrance, on {zone:1440}'s north-west coast, drop the {item:6995}: Tide Priestesses (level 20-21), Oracles (21-22) and Sea Witches (23-24), one in two. You do not need to enter the instance. All are elite: grouping up is encouraged; players solo them one at a time, with difficulty. They heal themselves, run for help at low health, satyrs stand near some, and the Sea Witches cast {spell:122} up close. Some players report no drop while in a raid group."] = "{zone:1440} 西北海岸、{area:2797} 入口周围淹水通道里的黑暗深渊纳迦会掉落 {item:6995}：黑暗深渊海潮祭司（20—21级）、黑暗深渊智者（21—22级）和 黑暗深渊海巫（23—24级），掉率为二分之一。无需进入副本。它们全是精英：建议组队；玩家可以逐个单杀，但比较困难。它们会自疗，低血量时会逃跑求援，部分身旁还有萨特，黑暗深渊海巫 会在近距离施放 {spell:122}。有玩家反馈，处于团队中时不掉落。",
 
-	-- Step 13: The Purified Kor Gem
+	-- Step 14: The Purified Kor Gem
 	-- {item:7083} Purified Kor Gem
 	["The {item:7083}"] = "{item:7083}",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["Back to {npc:3649} in {area:442}: he purifies the gem."] = "回到{area:442}找{npc:3649}：他会净化宝石。",
 
-	-- Step 14: Verigan's Fist
+	-- Step 15: Verigan's Fist
 	-- {npc:6181} Jordan Stilwell · {zone:1455} Ironforge
 	["Bring the four parts to {npc:6181} outside {zone:1455}. Accept his last quest and wait by him while he forges the mace at his anvil."] = "把四个部件带给 {zone:1455} 外的 {npc:6181}。接受他的最后一个任务，然后在他身旁等候，直到他在铁砧上铸好锤子。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 20 {npc:6179} in the {object:32362} gives you the {item:6776}; it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the tram from {zone:1455} to {zone:1453}."] = "20级时，{object:32362}的{npc:6179}会给你{item:6776}；它会让你去找{zone:1453}光明大教堂的{npc:6171}。从{zone:1455}乘地铁前往{zone:1453}。",
+	-- ["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "20级时，{object:32362} 内 {object:32386} 楼上的 {npc:6179} 会给你 {item:6776}。右键点击它：它会让你前往 {zone:1453} 的圣光大教堂寻找 {npc:6171}。从 {zone:1455} 搭乘 {area:2257} 前往 {zone:1453}。",
 	-- ["Bring the four parts to {npc:6181} outside {zone:1455}."] = "把四个部件交给{zone:1455}外的{npc:6181}。",
 	-- ["Protect {npc:6182}"] = "保护{npc:6182}",
 	-- ["The Alliance paladin's rare two-handed mace for the 20s, with a shield on the way."] = "联盟圣骑士20多级的稀有双手锤，途中还能拿到一面盾牌。",

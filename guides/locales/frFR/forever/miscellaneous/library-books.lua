@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- plural, as words: Library Books = {object:386691} Library Book
+	-- plural, as words: Library Books = {object:386759} Library Book
 	["Library Books"] = "Livres de la bibliothèque",
 	["Lost books and scrolls all over the world: each pays experience at the library, and 10, 20 and 25 of them earn a necklace, a ring and an off-hand."] = "Des livres et parchemins perdus aux quatre coins du monde : chacun rapporte de l'expérience à la bibliothèque, et 10, 20 et 25 d'entre eux vous valent un collier, un anneau et un objet tenu en main gauche.",
 
@@ -50,7 +50,7 @@ return {
 
 	-- Step 11: The Barrens
 	-- {area:382} Sludge Fen · {object:407566} Goblin Tome (no name in this language: may be words) · {area:392} Ratchet
-	["Two books: the manual in the control room at the top of the oil rig at the {area:382}, and the {object:407566} beside Gazlowe in {area:392}."] = "",
+	["Two books: the manual in the control room at the top of the oil rig at the {area:382}, and the {object:407566} beside Gazlowe in {area:392}."] = "Deux livres : le manuel dans la salle de contrôle au sommet de la plateforme pétrolière de {area:382}, et {object:407566} à côté de Gazlowe à {area:392}.",
 
 	-- Step 12: The Wailing Caverns' cave
 	-- {area:718} Wailing Caverns
@@ -62,7 +62,8 @@ return {
 
 	-- Step 13: Orgrimmar
 	-- {object:405149} Mural of Ta'zo (no name in this language: may be words) · {object:172961} Valley of Spirits
-	["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "Le {object:405149} est la tablette de pierre appuyée contre le mur dans {object:172961}, sur le chemin des maîtres des mages. Utilisez-la pour prendre le livre.",
+	-- was: ["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "Le {object:405149} est la tablette de pierre appuyée contre le mur dans {object:172961}, sur le chemin des maîtres des mages. Utilisez-la pour prendre le livre."
+	["The {object:405149}, the stone tablet leaning against the wall in the {object:172961} on the way to the mage trainers, holds the book."] = "",
 
 	-- Step 14: The library: first books
 	["The library: first books"] = "La bibliothèque : premiers livres",
@@ -175,7 +176,7 @@ return {
 	-- {area:254} Blackrock Mountain
 	["Level 60 books: {area:254}"] = "Livres de niveau 60 : {area:254}",
 	-- {item:228133} Magma or Lava? · {area:254} Blackrock Mountain · {area:1584} Blackrock Depths · {area:2717} Molten Core
-	["{item:228133} lies inside {area:254}, in the mine passage towards {area:1584} beyond the {area:2717} quest giver. The waypoint marks the mountain."] = "",
+	["{item:228133} lies inside {area:254}, in the mine passage towards {area:1584} beyond the {area:2717} quest giver. The waypoint marks the mountain."] = "{item:228133} se trouve dans {area:254}, dans le passage de la mine vers {area:1584}, après le donneur de quête de {area:2717}. Le point de passage marque la montagne.",
 
 	-- Step 42: The level 60 books: Jennea Cannon
 	-- {npc:5497} Jennea Cannon
@@ -190,6 +191,5 @@ return {
 	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: each book's quest is offered while the book is in your bags. Take and hand them in one at a time (Polestar cannot track these quests for the Horde yet)."] = "{npc:7825}, à côté de {npc:211022} dans {object:36082}, prend les livres de niveau 60 : la quête de chaque livre est proposée tant que le livre est dans vos sacs. Acceptez-les et rendez-les une à la fois (Polestar ne peut pas encore suivre ces quêtes pour la Horde).",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
-	-- ["Two books: the manual in the control room at the top of the oil rig at the {area:382}, and the Goblin Tome beside Gazlowe in {area:392}."] = "Deux livres : le manuel dans la salle de contrôle au sommet de la plateforme pétrolière de {area:382}, et le tome gobelin à côté de Gazlowe à {area:392}.",
-	-- ["{item:228133} lies inside {area:254}, in the mine passage towards {area:1584} beyond the {area:2717} quest giver; its quest is for mages only. The waypoint marks the mountain."] = "{item:228133} se trouve dans {area:254}, dans le passage de la mine vers {area:1584}, après le donneur de quête de {area:2717} ; sa quête est réservée aux mages. Le point de passage marque la montagne.",
+	-- ["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "Le {object:405149} est la tablette de pierre appuyée contre le mur dans {object:172961}, sur le chemin des maîtres des mages. Utilisez-la pour prendre le livre.",
 }

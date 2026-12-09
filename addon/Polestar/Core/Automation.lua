@@ -5,8 +5,9 @@
 -- suppresses both; only `accept`/`turnin` goals of the live step qualify
 -- (never one the player only looks at), a hand-in the While-you're-here
 -- panel shows (Engine.WantsQuest, #1408) and an accept of the route's next
--- steps at the NPC the player talks to (Engine.WantsQuest: Own.aheadWants,
--- with its guards: gates, level, timers, the log's room); a reward with
+-- steps, or of the guides after the loaded one, at the NPC the player talks
+-- to (Engine.WantsQuest: Own.aheadWants, with its guards: gates, level,
+-- timers, the log's room); a reward with
 -- several choices is always
 -- left to the player, as are quests that cost money or flag for PvP, and
 -- (behavior.warnClosing) quests that close another one for good.
@@ -20,12 +21,14 @@
 -- opened, never with Shift held or in combat, and never a gossip window that
 -- also offers the NPC's other services.
 --
--- With Spoken Quests installed and behavior.spokenDelay on (its default), each
--- window waits SPOKEN_DELAY before automation acts on it. Spoken Quests (it loads after Polestar) records a quest
--- page in its own handler of the event that opened it, and an accept made in
--- Polestar's handler, which runs first, leaves it nothing to record, so it never
--- reads the page. Everything is decided when the wait ends, so Shift held then
--- skips the action, and it is dropped if the window closed or changed meanwhile.
+-- With a voiceover addon installed (Spoken Quests, or Wayfarer's Russian
+-- voiceover, WayfarerRU) and behavior.spokenDelay on (its default), each
+-- window waits SPOKEN_DELAY before automation acts on it. Both load after
+-- Polestar and record a quest page in their own handler of the event that
+-- opened it, and an accept made in Polestar's handler, which runs first,
+-- leaves them nothing to record, so they never read the page. Everything is
+-- decided when the wait ends, so Shift held then skips the action, and it is
+-- dropped if the window closed or changed meanwhile.
 --
 -- Quest frame functions are the Forever (Mainline-family) ones used by
 -- Blizzard_UIPanels_Game/Mainline/QuestFrame.lua: GetQuestID, AcceptQuest,
@@ -50,20 +53,39 @@ end
 -- behavior.spokenDelay's wait, in seconds.
 local SPOKEN_DELAY = 0.2
 
+-- The voiceover addons the wait is for, in the order the Options section
+-- names them: each reads the quest page in its own handler of the window's
+-- event, and loads after Polestar.
+local VOICE_ADDONS = { "Spoken_Quests", "WayfarerRU" }
+
+-- The installed voiceover addon automation waits for, nil for none.
+function Automation.VoiceAddon()
+	for _, name in ipairs(VOICE_ADDONS) do
+		if ns.Compat.AddOnPresent(name) then return name end
+	end
+	return nil
+end
+
 -- The seconds to wait before an automatic quest action, nil for none. Never
--- without Spoken: the setting is on by default, and shows only with Spoken
--- installed. Rewards.lua's reward pick waits for it too.
+-- without a voiceover addon: the setting is on by default, and shows only
+-- with one installed. Rewards.lua's reward pick waits for it too.
 function Automation.Delay()
-	if not ns.Get("behavior.spokenDelay") or not ns.Compat.AddOnPresent("Spoken_Quests") then return nil end
+	if not ns.Get("behavior.spokenDelay") or not Automation.VoiceAddon() then return nil end
 	return SPOKEN_DELAY
 end
 
+-- Paused with "No quest automation while paused" on (pause.automation,
+-- Core/Init.lua): no accept, turn-in or close until Polestar resumes.
+local function automationPaused()
+	return ns.PauseHides("automation")
+end
+
 local function canAccept()
-	return ns.Get("behavior.autoAccept") and not suppressed()
+	return ns.Get("behavior.autoAccept") and not suppressed() and not automationPaused()
 end
 
 local function canTurnIn()
-	return ns.Get("behavior.autoTurnin") and not suppressed()
+	return ns.Get("behavior.autoTurnin") and not suppressed() and not automationPaused()
 end
 
 local function wantsAccept(q)
@@ -100,6 +122,8 @@ local function noteLeft(kind, list)
 			why = "auto-accept off"
 		elseif suppressed() then
 			why = "Shift held"
+		elseif automationPaused() then
+			why = "paused"
 		else
 			why = ns.Engine.AcceptRefusal(q) or "wanted"
 		end
@@ -156,7 +180,7 @@ local function anyTaken(list, key)
 end
 
 local function mayClose()
-	return ns.Get("behavior.closeSkipped") and not suppressed() and not ns.Compat.InCombat()
+	return ns.Get("behavior.closeSkipped") and not suppressed() and not automationPaused() and not ns.Compat.InCombat()
 end
 
 -- The quest window ("detail" or "greeting") or gossip window the game opened
@@ -192,6 +216,22 @@ end
 -- Quest frame
 ---------------------------------------------------------------------------
 
+-- An escort taken in a group (#2708): the escorted NPC sets off the moment
+-- one player takes it, before the others have taken it or handed in the
+-- quest that opens it. In a group its accept is left to the player, with a
+-- word in chat once per quest a session.
+local escortTold = {}
+local function groupEscort(q)
+	if not (IsInGroup and IsInGroup() and ns.Engine.EscortQuest and ns.Engine.EscortQuest(q)) then return false end
+	ns.Debug(("auto-accept left %s (detail): an escort, in a group"):format(tostring(q)))
+	if not escortTold[q] then
+		escortTold[q] = true
+		local title = GetTitleText and GetTitleText()
+		ns.Print(L["%s is an escort: it starts as soon as it is taken. Accept it yourself when your group is ready."]:format(ns.Quoted(title ~= "" and title or tostring(q))))
+	end
+	return true
+end
+
 local function onDetail()
 	local q = questID()
 	if not (canAccept() and wantsAccept(q)) then
@@ -206,11 +246,21 @@ local function onDetail()
 		ns.Debug(("auto-accept left %s (detail): needs the PvP confirmation"):format(tostring(q)))
 		return false
 	end
+	if groupEscort(q) then return false end
 	noteActed()
+	-- Taken for a guide later on the route: say why as it is taken (the
+	-- loaded guide's own accepts stay silent).
+	local later, named
+	if ns.Engine.LaterAcceptGuide then later, named = ns.Engine.LaterAcceptGuide(q) end
 	if QuestGetAutoAccept and QuestGetAutoAccept() then
 		if AcknowledgeAutoAcceptQuest then AcknowledgeAutoAcceptQuest() end
 	elseif AcceptQuest then
 		AcceptQuest()
+	end
+	if later then
+		local title = GetTitleText and GetTitleText()
+		if not title or title == "" then title = named or tostring(q) end
+		ns.Print(L["Took %s now for %s, later on your route: this saves a trip back."]:format(ns.Quoted(title), later.title or later.id))
 	end
 	return true
 end
@@ -228,7 +278,7 @@ local function onComplete()
 	if not wantsTurnIn(q) then return end
 	local choices = GetNumQuestChoices and GetNumQuestChoices() or 0
 	if choices > 1 then
-		ns.Print(L["Choose a reward to finish the turn-in."])
+		ns.Notice(L["Choose a reward to finish the turn-in."])
 		return
 	end
 	local money = GetQuestMoneyToGet and GetQuestMoneyToGet() or 0
@@ -243,6 +293,25 @@ local function greetingOffers()
 	if not GetAvailableQuestInfo then return list end
 	for i = 1, GetNumAvailableQuests and GetNumAvailableQuests() or 0 do list[i] = select(5, GetAvailableQuestInfo(i)) or 0 end
 	return list
+end
+
+-- Of the n quests a window offers (idAt(i) -> quest id): the first the guide
+-- accepts, else the first it hands in `direct`, else nil. Accepts come first:
+-- a direct hand-in whose items are not in the bags opens a progress window
+-- that cannot finish, and picked first it hid the accept behind it at every
+-- visit (#2914: Feathers for Grazle before Speak to Nafien at Grazle).
+local function availablePick(n, idAt, accept, turnin)
+	if accept then
+		for i = 1, n do
+			if wantsAccept(idAt(i)) then return i end
+		end
+	end
+	if turnin then
+		for i = 1, n do
+			if wantsDirect(idAt(i)) then return i end
+		end
+	end
+	return nil
 end
 
 -- Greeting panel (several quests from one NPC/object): turn-ins first, since
@@ -265,12 +334,10 @@ local function onGreeting()
 	end
 	local numAvailable = GetNumAvailableQuests and GetNumAvailableQuests() or 0
 	if (accept or turnin) and GetAvailableQuestInfo and SelectAvailableQuest then
-		for i = 1, numAvailable do
-			local q = select(5, GetAvailableQuestInfo(i))
-			if (accept and wantsAccept(q)) or (turnin and wantsDirect(q)) then
-				SelectAvailableQuest(i)
-				return true
-			end
+		local i = availablePick(numAvailable, function(k) return (select(5, GetAvailableQuestInfo(k))) end, accept, turnin)
+		if i then
+			SelectAvailableQuest(i)
+			return true
 		end
 	end
 	noteLeft("greeting", greetingOffers())
@@ -297,12 +364,10 @@ local function onGossip()
 	end
 	local available = G.GetAvailableQuests and G.GetAvailableQuests() or {}
 	if (accept or turnin) and G.SelectAvailableQuest then
-		for i = 1, #available do
-			local info = available[i]
-			if (accept and wantsAccept(info.questID)) or (turnin and wantsDirect(info.questID)) then
-				G.SelectAvailableQuest(info.questID)
-				return true
-			end
+		local i = availablePick(#available, function(k) return available[k].questID end, accept, turnin)
+		if i then
+			G.SelectAvailableQuest(available[i].questID)
+			return true
 		end
 	end
 	local ids = {}

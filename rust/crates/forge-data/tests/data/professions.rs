@@ -4,7 +4,58 @@
 
 use crate::common;
 
-use forge_data::professions::{build, Options};
+use forge_data::professions::{build, require_trainer_costs, stale, Options};
+
+// The release guard: data whose professions.json another forge or other sources made (an older forge's
+// file can name the teachers of 4 recipes where this build names 425) is refused, naming the professions
+// that differ; the data folder's own build of it passes.
+#[test]
+fn stale_names_the_professions_a_data_folder_s_professions_json_does_not_match() {
+	let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/professions");
+	let root = common::scratch("profession-stale");
+	common::copy_tree(&fixture, &root);
+	let mut o = Options::new(&root);
+	o.sources = root.clone();
+	o.data = root.join("data");
+	o.tdb = root.join("no-tdb.sqlite");
+	let out = build(&o).unwrap();
+	assert_eq!(stale(&o.data, &out), None, "the fixture's professions.json is this build");
+	let file = o.data.join("professions.json");
+	let mut p: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+	p["197"]["recipes"][0]["learnedAt"] = serde_json::json!(40);
+	std::fs::write(&file, p.to_string()).unwrap();
+	let why = stale(&o.data, &out).unwrap();
+	assert!(why.contains("(differs in Tailoring)") && why.contains("`forge data professions`"), "{why}");
+	std::fs::remove_file(&file).unwrap();
+	assert!(stale(&o.data, &out).unwrap().starts_with("there is no "));
+}
+
+#[test]
+fn exact_recipe_teachers_use_forever_lists_and_teaching_wrappers_4214() {
+	let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/professions");
+	let root = common::scratch("profession-recipe-teachers");
+	common::copy_tree(&fixture, &root);
+	let file = root.join("forever-tdb/extract.json");
+	let mut extract: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+	extract["professionTrainers"] = serde_json::json!({ "1346": [2389], "9999": [2389] });
+	// 3363 has only an older list. 1346 has both: its older recipe 2392 must stay out.
+	extract["professionTrainersAny"] = serde_json::json!({ "1346": [2389, 2392], "3363": [900001], "9999": [2389] });
+	std::fs::write(file, extract.to_string()).unwrap();
+	let effects = root.join("wago/1.60.1.1/SpellEffect.csv");
+	let mut csv = std::fs::read_to_string(&effects).unwrap();
+	csv.push_str("\n999999,0,0,36,1,0,2389,0,900001\n");
+	std::fs::write(effects, csv).unwrap();
+	let mut options = Options::new(&root);
+	options.sources = root.clone();
+	options.data = root.join("data");
+	options.tdb = root.join("no-tdb.sqlite");
+	let out = build(&options).unwrap();
+	let professions: serde_json::Value = serde_json::from_str(&out.files[0].1).unwrap();
+	let recipes = professions["197"]["recipes"].as_array().unwrap();
+	let robe = recipes.iter().find(|r| r["spell"] == 2389).unwrap();
+	assert_eq!(robe["trainers"], serde_json::json!({ "Alliance": [1346], "Horde": [3363] }));
+	assert!(recipes.iter().find(|r| r["spell"] == 2392).unwrap()["trainers"].is_null(), "1346 has a sniffed list, so its older list cannot add another recipe");
+}
 
 #[test]
 fn professions_match_golden() {
@@ -22,6 +73,10 @@ fn professions_match_golden() {
 	o.sources = input.join("sources");
 	o.tdb = input.join("no-tdb.sqlite");
 	let out = build(&o).unwrap();
+	// Built without the TDB on purpose (no-tdb.sqlite, no extract): no trainer price, so the release gate
+	// the data builds run after `build` refuses it.
+	assert_eq!(out.trainer_costs, 0);
+	assert!(require_trainer_costs(&out).unwrap_err().contains("sniffed trainer lists were not read"));
 	let want = g.join("expected");
 	let mut check = common::Check::new();
 	let mut names = Vec::new();
@@ -58,6 +113,9 @@ fn draft_fixture_is_this_build() {
 	o.sources = fx.clone();
 	o.tdb = fx.join("no-tdb.sqlite");
 	let out = build(&o).unwrap();
+	// The fixture's extract has a sniffed trainer list: the release gate passes.
+	assert!(out.trainer_costs > 0);
+	require_trainer_costs(&out).unwrap();
 	let mut check = common::Check::new();
 	for (name, text) in &out.files {
 		check.file(name, text, &fx.join("data").join(name));
@@ -93,4 +151,12 @@ fn draft_fixture_is_this_build() {
 		text.contains(r#""name":"Red Dye","buy":50,"buyCount":1,"sell":12,"quality":1,"vendors":{"Alliance":[5000],"Horde":[]},"limitedVendors":{"Alliance":[],"Horde":[3364]}"#),
 		"Red Dye's sniffed stock limit"
 	);
+	// The extract's professionTrainerSkill: Magar's "Train me." asks for Tailoring 50 (#1708: a trainer
+	// who doesn't train below that skill). Not 1346's Alchemy gate, nor a creature no Tailoring list names.
+	assert!(text.contains(r#""trainers":{"Alliance":[1346],"Horde":[3363]},"trainerSkill":{"3363":50},"mainTrainer""#), "Tailoring's trainer skill gates");
+	assert!(!text.contains(r#""9999""#) && text.matches("trainerSkill").count() == 1, "only the listed trainers of the gate's own profession");
+	// The extract's professionTrainersAny: Magar's lists teach Journeyman (3909), not Apprentice (3908),
+	// so he leaves the Apprentice rank and stays on Journeyman (Narv Hidecrafter's case).
+	assert!(text.contains(r#"{"name":"Apprentice","max":75,"minLevel":1,"minSkill":0,"trainers":{"Alliance":[1346],"Horde":[]},"spell":3908}"#), "Apprentice without Magar");
+	assert!(text.contains(r#"{"name":"Journeyman","max":150,"minLevel":10,"minSkill":50,"trainers":{"Alliance":[1346],"Horde":[3363]},"spell":3909}"#), "Journeyman keeps Magar");
 }

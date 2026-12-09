@@ -54,7 +54,8 @@ impl Keys {
 	}
 }
 
-/// Keys in one Lua source: (key, line) for L["text"] and LC("ctx", "text").
+/// Keys in one Lua source: (key, line) for L["text"], LC("ctx", "text") and tr("text") / Core.tr("text") (the
+/// skins' layouts look Polestar's texts up through Core.tr, Polestar_Skins/Layouts/Atlas/Atlas.lua).
 pub fn keys_in_source(src: &str, file: &str) -> Result<Vec<(String, usize)>, String> {
 	let t = tokenize(src, file)?;
 	let at = |i: usize| t.get(i);
@@ -65,7 +66,8 @@ pub fn keys_in_source(src: &str, file: &str) -> Result<Vec<(String, usize)>, Str
 		if t[i].0 != "name" {
 			continue;
 		}
-		if t[i].1 == "L" && is(i + 1, "[") && is(i + 3, "]") {
+		let lookup = (t[i].1 == "L" && is(i + 1, "[") && is(i + 3, "]")) || (t[i].1 == "tr" && is(i + 1, "(") && is(i + 3, ")"));
+		if lookup {
 			if let Some(s) = string(i + 2) {
 				out.push((s.1.clone(), s.2));
 			}
@@ -94,6 +96,11 @@ pub const DATA_KEYS: &[(&str, &[&str])] = &[
 	("Core/Engine.lua", &["Riding"]),
 	// ns.stage (Core/Init.lua), the chip beside the version (Theme/Widgets.lua).
 	("Core/Init.lua", &["Beta"]),
+	// UI.ProfessionGroup's folder labels (UI/UI.lua PROFESSION_GROUPS), shown through L[label] in Browse.
+	("UI/UI.lua", &["Gathering", "Crafting", "Secondary", "Paired guides"]),
+	// Forever Leveling BiS's specs that Polestar folds into its own (Gear/FLB.lua SPEC_OF), shown through
+	// L[label] in "Scored by Forever Leveling BiS (%s)".
+	("Gear/FLB.lua", &["Bear", "Survival (melee)"]),
 ];
 
 /// The spec labels of Gear/Weights.lua (`label = "..."` in a spec row), shown through L[spec.label].
@@ -112,7 +119,8 @@ fn talent_specs(addon_dir: &Path) -> Vec<String> {
 }
 
 /// The attunement table's notes (`root`/data/codex/attunements.json `note`), shown through L[a.note]
-/// on the Dungeons Attunement tab and in its guide.
+/// on the Dungeons Attunement tab and in its guide, and its `viaWhere` texts, shown through L[s.where] on the
+/// guide's item step.
 fn attunement_notes(root: &Path, addon_dir: &Path) -> Result<Vec<String>, String> {
 	let file = root.join("data/codex/attunements.json");
 	if !addon_dir.join("Dungeons/Attune.lua").exists() {
@@ -122,9 +130,11 @@ fn attunement_notes(root: &Path, addon_dir: &Path) -> Result<Vec<String>, String
 	let doc = parse_json(&text).map_err(|e| format!("{}: {e}", file.display()))?;
 	let mut out: Vec<String> = Vec::new();
 	for a in doc.get("attunements").items() {
-		if let Some(n) = a.get("note").as_str().filter(|n| !n.is_empty()) {
-			if !out.iter().any(|x| x == n) {
-				out.push(n.to_string());
+		for field in ["note", "viaWhere"] {
+			if let Some(n) = a.get(field).as_str().filter(|n| !n.is_empty()) {
+				if !out.iter().any(|x| x == n) {
+					out.push(n.to_string());
+				}
 			}
 		}
 	}
@@ -148,22 +158,50 @@ fn lua_files(dir: &Path, skip: &Path, out: &mut Vec<PathBuf>) -> Result<(), Stri
 	Ok(())
 }
 
-/// The keys of the addon in `addon_dir` (an absolute path) with where each is used, in the order the
-/// addon loads its files (TOC, XML manifests; a folder without a TOC, a test's, in name order), then
-/// the keys from data. `root`: the checkout (its data/codex/attunements.json).
-pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
+/// The load-on-demand folders whose interface strings are an addon's own: they share its locale files
+/// (addon/Polestar_<locale>/Interface.lua for Polestar), grouped by their paths inside their own folder.
+/// Polestar_Options is Polestar's settings window, loaded on first open; Polestar_Arcade
+/// the games to play on a flight, loaded on the first Play (Freedoom Arcade has no strings of Polestar's; the other
+/// games use Polestar's). Polestar_FreeMode holds the quest-log modes, Free mode and the finished-quest guide's
+/// planner, loaded when one of them opens. Polestar_Skins holds the looks and their layouts (Atlas), which show
+/// Polestar's texts through Core.tr. Polestar_GroundTrail holds the ground trail's painter and introduction,
+/// loaded when the trail is turned on or its introduction opens; Polestar_GroupFinder is the group finder, loaded while it is on.
+pub const PARTS: &[(&str, &[&str])] = &[("Polestar", &["Polestar_Options", "Polestar_Arcade", "Polestar_FreeMode", "Polestar_Skins", "Polestar_GroundTrail", "Polestar_GroupFinder"])];
+
+/// The keys of the .lua files under `dir` (its `Locales` folder skipped) into `keys`, each use under its
+/// path inside `dir`, in the order the folder loads them (TOC, XML manifests; a folder without a TOC, a
+/// test's, in name order).
+fn scan(dir: &Path, keys: &mut Keys) -> Result<(), String> {
 	let mut all = Vec::new();
-	lua_files(addon_dir, &addon_dir.join("Locales"), &mut all)?;
-	let name = addon_dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-	let order: Vec<PathBuf> = if addon_dir.join(format!("{name}.toc")).exists() { forge_addontest::run::dir_files(addon_dir)? } else { Vec::new() };
+	lua_files(dir, &dir.join("Locales"), &mut all)?;
+	let name = dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+	let order: Vec<PathBuf> = if dir.join(format!("{name}.toc")).exists() { forge_addontest::run::dir_files(dir)? } else { Vec::new() };
 	let mut files: Vec<&PathBuf> = order.iter().filter(|f| all.contains(f)).collect();
 	files.extend(all.iter().filter(|f| !order.contains(f)));
-	let mut keys = Keys::default();
 	for f in files {
-		let rel = f.strip_prefix(addon_dir).unwrap_or(f).to_string_lossy().replace('\\', "/");
+		let rel = f.strip_prefix(dir).unwrap_or(f).to_string_lossy().replace('\\', "/");
 		let src = std::fs::read_to_string(f).map_err(|e| format!("{}: {e}", f.display()))?;
 		for (key, line) in keys_in_source(&src, &rel)? {
 			keys.add(key, Use { file: rel.clone(), line, data: false });
+		}
+	}
+	Ok(())
+}
+
+/// The keys of the addon in `addon_dir` (an absolute path) with where each is used, in the order the
+/// addon loads its files (TOC, XML manifests; a folder without a TOC, a test's, in name order), then
+/// its load-on-demand parts' ([`PARTS`], beside it), then the keys from data. `root`: the checkout (its
+/// data/codex/attunements.json).
+pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
+	let mut keys = Keys::default();
+	scan(addon_dir, &mut keys)?;
+	let name = addon_dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+	if let (Some((_, parts)), Some(parent)) = (PARTS.iter().find(|(a, _)| *a == name), addon_dir.parent()) {
+		for part in *parts {
+			let dir = parent.join(part);
+			if dir.is_dir() {
+				scan(&dir, &mut keys)?;
+			}
 		}
 	}
 	let data = |file: &str| Use { file: file.into(), line: 0, data: true };
@@ -182,6 +220,13 @@ pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
 	}
 	for key in attunement_notes(root, addon_dir)? {
 		keys.add(key, data("Dungeons/Attune.lua"));
+	}
+	// The languages beside their translators on Guiding Stars (UI/Thanks.lua, L[e.language]): LOCALES'
+	// `language`, which `forge release credits` writes into Core/Credits.lua.
+	if addon_dir.join("UI/Thanks.lua").exists() {
+		for l in &forge_guide::locales::LOCALES {
+			keys.add(l.language.to_string(), data("UI/Thanks.lua"));
+		}
 	}
 	Ok(keys)
 }

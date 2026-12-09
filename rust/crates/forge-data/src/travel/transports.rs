@@ -63,8 +63,17 @@ struct TDef {
 const fn end(name: &'static str, area: f64, zone: i64) -> TEnd {
 	TEnd { name, area, zone, anchor: None, near: None, trigger: 0 }
 }
+/// An NPC who stands where passengers board a ship that hangs in the air beside its tower or platform (the
+/// zeppelin masters, the airships' dock NPCs): the end stands at the NPC, whose spawn gives it its height.
 const fn npc(mut e: TEnd, name: &'static str) -> TEnd {
 	e.anchor = Some(Anchor { kind: AnchorKind::Npc, name, position: true });
+	e
+}
+/// A wharfmaster on a boat's quay: the end stays at the boat's stop (its board point on the pier beside the
+/// boat) and the NPC only checks that stop. A wharfmaster stands on the quay, away from where the boat lies
+/// (#4344: the Riverglades boat's two stand 68 and 83 yd from its stops).
+const fn quay_npc(mut e: TEnd, name: &'static str) -> TEnd {
+	e.anchor = Some(Anchor { kind: AnchorKind::Npc, name, position: false });
 	e
 }
 const fn object(mut e: TEnd, name: &'static str) -> TEnd {
@@ -75,8 +84,8 @@ const fn boat(id: &'static str, kind: &'static str, faction: i32, forever: bool,
 	TDef { id, kind, faction, forever, path, a, b, inside: [0, 0] }
 }
 
-const TRANSPORTS: [TDef; 13] = [
-	boat("boat-bootybay-ratchet", "boat", BOTH, false, 241, npc(end("Booty Bay", 35.0, 1434), "Wharfmaster Lozgil"), npc(end("Ratchet", 392.0, 1413), "Wharfmaster Dizzywig")),
+const TRANSPORTS: [TDef; 15] = [
+	boat("boat-bootybay-ratchet", "boat", BOTH, false, 241, quay_npc(end("Booty Bay", 35.0, 1434), "Wharfmaster Lozgil"), quay_npc(end("Ratchet", 392.0, 1413), "Wharfmaster Dizzywig")),
 	boat("boat-menethil-theramore", "boat", A, false, 292, object(end("Menethil Harbor", 150.0, 1437), "Boat to Theramore"), end("Theramore", 513.0, 1445)),
 	boat("boat-menethil-southshore", "boat", A, true, 11167, end("Menethil Harbor", 150.0, 1437), end("Southshore", 271.0, 1424)),
 	boat("boat-southshore-auberdine", "boat", A, true, 11167, end("Southshore", 271.0, 1424), object(end("Auberdine", 442.0, 1439), "Boat to Menethil")),
@@ -88,8 +97,8 @@ const TRANSPORTS: [TDef; 13] = [
 		BOTH,
 		true,
 		11391,
-		npc(end("Steamwheedle Port", 977.0, 1446), "Wharfmaster Steamfizzle"),
-		npc(end("Powderfuse Port", 16727.0, 2548), "Wharfmaster Whizzbuzz"),
+		quay_npc(end("Steamwheedle Port", 977.0, 1446), "Wharfmaster Steamfizzle"),
+		quay_npc(end("Powderfuse Port", 16727.0, 2548), "Wharfmaster Whizzbuzz"),
 	),
 	boat("boat-auberdine-ruttheran", "boat", A, false, 293, object(end("Auberdine", 442.0, 1439), "Boat to Teldrassil"), end("Rut'theran Village", 702.0, 1438)),
 	boat(
@@ -104,6 +113,17 @@ const TRANSPORTS: [TDef; 13] = [
 	boat("zeppelin-orgrimmar-undercity", "zeppelin", H, false, 302, npc(end("Orgrimmar", 1637.0, 1411), "Frezza"), npc(end("Undercity", 1497.0, 1420), "Zapetta")),
 	boat("zeppelin-orgrimmar-gromgol", "zeppelin", H, false, 285, npc(end("Orgrimmar", 1637.0, 1411), "Snurk Bucksquick"), npc(end("Grom'gol", 117.0, 1434), "Nez'raz")),
 	boat("zeppelin-undercity-gromgol", "zeppelin", H, false, 301, npc(end("Undercity", 1497.0, 1420), "Hin Denburg"), npc(end("Grom'gol", 117.0, 1434), "Squibby Overspeck")),
+	// Zephras Isle's two airships (Forever): the skycutter from the Valanaar Skydocks to the Kirin Tor camp west of
+	// Dalaran (TaxiPath 11398, stops at Zephras 65.8,83.8 and Alterac 12.8,51.2; the Alliance Skyborne leave on it)
+	// and the airship to northern Mulgore (TaxiPath 11457, stops at Zephras 57.8,81.0 and Mulgore 34.3,26.1; the
+	// Horde Skyborne). The guides' "Leave Zephras Isle" gotos (players' recordings) stand at those stops.
+	// Away from the isle each ship hangs beside its dock, a platform on the walking grid with no one to place it
+	// by but the NPC standing on it (#2830): Brix Xizzix on the Mulgore dock (190, 16 yd from the stop, whose
+	// column has only the valley floor 90 yd below: the arrow ended at the foot of the cliff), Arcanist Laurain on
+	// the Kirin Tor camp's (110, 15 yd from the stop, over a lower floor at 85). Their spawns give the ends their
+	// height.
+	boat("airship-zephras-dalaran", "airship", A, true, 11398, npc(end("Valanaar Skydocks", 16628.0, 2521), "High Order Dockmaster"), npc(end("Dalaran", 279.0, 1416), "Arcanist Laurain")),
+	boat("airship-zephras-mulgore", "airship", H, true, 11457, npc(end("Valanaar Skydocks", 16628.0, 2521), "Windshapers Dockmaster"), npc(end("Mulgore", 215.0, 1412), "Brix Xizzix")),
 	TDef {
 		id: "tram-stormwind-ironforge",
 		kind: "tram",
@@ -360,7 +380,7 @@ fn same_frame(a: &Frame, b: &Frame) -> bool {
 	a.c == b.c && (a.left - b.left).abs() < 0.01 && (a.right - b.right).abs() < 0.01 && (a.top - b.top).abs() < 0.01 && (a.bottom - b.bottom).abs() < 0.01
 }
 
-fn zone_frame(frames: &Frames, live: &LiveFrames, zone: i64) -> Option<(Frame, &'static str)> {
+pub fn zone_frame(frames: &Frames, live: &LiveFrames, zone: i64) -> Option<(Frame, &'static str)> {
 	let era = frames.frame(zone);
 	if let Some(l) = live.get(&zone) {
 		if era.is_none_or(|e| !same_frame(&e, l)) {

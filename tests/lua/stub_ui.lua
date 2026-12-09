@@ -89,7 +89,7 @@ local tailoring = {
 	zone = 947, zoneName = "Azeroth", author = "Polestar", version = 1,
 	steps = {
 		{ title = "Apprentice Tailoring", goals = {
-			G("train", { verb = "Train at", subject = "Georgio Bolero", subjectKind = "npc", npc = 1346, map = STORMWIND, x = 53.2, y = 81.6, status = "done",
+			G("train", { verb = "Learn new spells from", subject = "Georgio Bolero", subjectKind = "npc", npc = 1346, map = STORMWIND, x = 53.2, y = 81.6, status = "done",
 				alternatives = 2, candidates = {
 					{ npc = 1346, npcName = "Georgio Bolero", map = STORMWIND, x = 53.2, y = 81.6 },
 					{ npc = 1103, npcName = "Eldrin", map = ELWYNN, x = 79.2, y = 68.4 },
@@ -311,7 +311,7 @@ local function view(i)
 		goals[g] = v
 	end
 	local out = { index = i, title = step.title, note = step.note, image = step.image, status = stepStatus(i), goals = goals, skipped = uistub.skipped[i] or false,
-		along = step.along, label = step.label, why = step.why }
+		along = step.along, label = step.label, why = step.why, chosen = step.chosen }
 	out.groups, out.focus = groupsOf(goals)
 	out.current = currentOf(out)
 	return out
@@ -322,6 +322,7 @@ end
 -- tab. `guide`/`current` always mirror the active tab.
 local tabs, activeTab = {}, nil
 uistub.started = {} -- guide id -> true: GetGuideState reports "started"
+uistub.passed = {} -- guide id -> quests not done: GetGuideState reports "passed" (finished, or not open)
 
 local function saveTab()
 	if activeTab and tabs[activeTab] then tabs[activeTab].step = current end
@@ -434,9 +435,11 @@ function Engine.GetGuideState(id)
 		if t.id == id then
 			saveTab()
 			local done, total = tabProgress(t)
+			if t.step == nil and uistub.passed[id] then return "passed", done, total, uistub.passed[id] end
 			return t.step == nil and "done" or "started", done, total
 		end
 	end
+	if uistub.passed[id] then return "passed", nil, nil, uistub.passed[id] end
 	return uistub.started[id] and "started" or "new", nil, nil
 end
 
@@ -522,6 +525,22 @@ function Engine.GuideTrainStop()
 	local t = uistub.trainStop
 	if not t then return nil end
 	return t[1], t[2]
+end
+-- The real rule (Core/Engine.lua Engine.TrainingAdvice) over the stub's stop:
+-- the guide's own stop wherever it is ahead (#2843); uistub.plannerTrainer:
+-- the planner's pick (unset: none, the notice's is used).
+function Engine.TrainingAdvice()
+	local steps, title = Engine.GuideTrainStop()
+	if type(steps) == "number" then
+		return { steps = steps, title = title, guide = true }
+	end
+	return { steps = steps, title = title, trainer = uistub.plannerTrainer }
+end
+-- The real rule (Core/Engine.lua Engine.EnemyCityDungeon: a city dungeon is its
+-- faction's only), which the Dungeons window and the dungeon heads-up read.
+function Engine.EnemyCityDungeon(id, side)
+	local E = uistub.realEngine
+	return E and E.EnemyCityDungeon and E.EnemyCityDungeon(id, side) or false
 end
 function Engine.Prev() record("Prev"); if guide and current and current > 1 then move(current - 1) end end
 function Engine.Goto(i) record("Goto", i); if guide and guide.steps[i] then move(i) end end
@@ -614,12 +633,38 @@ function Engine.GetProgress()
 	end
 	return done, total
 end
-function Engine.ResetProgress() record("ResetProgress") end
--- The dungeons run in leveling guides, per character (CharState().dungeons).
-function Engine.DungeonChosen(map) return Polestar.CharState().dungeons[map] == true end
-function Engine.ChooseDungeon(map, on)
-	record("ChooseDungeon", map, on)
-	Polestar.CharState().dungeons[map] = on and true or nil
+function Engine.ResetProgress(everything) record("ResetProgress", everything) end
+-- Dungeons in the route: the character's answer for one dungeon
+-- (CharState().dungeons[map]: true run, false skip), else the answer for
+-- every dungeon (the behavior.dungeons setting: "ask" | "run"; else skip).
+-- uistub.dungeonQuestion / dungeonRun: what the live step asks or is
+-- ({ map, name, quests, runIn }; Engine.DungeonQuestion, DungeonRun).
+function Engine.DungeonAnswer(map)
+	local s = Polestar.CharState()
+	if s.dungeons[map] ~= nil then return s.dungeons[map] end
+	local all = Polestar.Get("behavior.dungeons")
+	if all == "run" then return true elseif all == "ask" then return nil end
+	return false
+end
+function Engine.DungeonChosen(map) return Engine.DungeonAnswer(map) == true end
+function Engine.ChooseDungeon(map, answer)
+	record("ChooseDungeon", map, answer)
+	Polestar.CharState().dungeons[map] = answer
+end
+uistub.dungeonQuestion, uistub.dungeonRun = nil, nil
+function Engine.DungeonQuestion()
+	local d = uistub.dungeonQuestion
+	if not d or Polestar.CharState().dungeons[d.map] ~= nil then return nil end
+	return d
+end
+function Engine.DungeonRun()
+	local d = uistub.dungeonRun
+	if not d or Polestar.CharState().dungeons[d.map] == false then return nil end
+	return d
+end
+function Engine.SkipDungeon(map)
+	record("SkipDungeon", map)
+	Polestar.CharState().dungeons[map] = false
 end
 -- uistub.guideDungeons: the maps the character's guides have `when dungeon`
 -- steps for ({ [map] = true }, Engine.GuideDungeons).
@@ -682,6 +727,21 @@ function Guides.SuggestSource() return "guides" end
 function Guides.GuideMatches(g, player) return uistub.realGuides.GuideMatches(g, player) end
 function Guides.Matches(only, player) return uistub.realGuides.Matches(only, player) end
 function Guides.OtherStart(g, player) return uistub.realGuides.OtherStart(g, player) end
+function Guides.OtherFaction(g, player) return uistub.realGuides.OtherFaction(g, player) end
+-- A guide's levels for the player's side (uistub.player.faction): the real registry's rule.
+function Guides.Levels(g, faction) return uistub.realGuides.Levels(g, faction or uistub.player.faction) end
+-- Experimental guides and guides in Forever's new zones (the Forever mark): the real registry's rules.
+function Guides.IsExperimental(g) return uistub.realGuides.IsExperimental(g) end
+function Guides.InForeverZone(g) return uistub.realGuides.InForeverZone(g) end
+-- The scenes' guides carry their steps: a look reads nothing in (Guides.Peek, Guides.ReadSteps).
+function Guides.Peek(id)
+	local g = Guides.Get(id)
+	return g and g.steps, false
+end
+function Guides.Unpeek() end
+function Guides.StepsDeferred() return false end
+function Guides.ReadSteps(g) return g.steps, false end
+function Guides.Pace(budget) return uistub.realGuides.Pace(budget) end
 
 local Nav = {}
 function Nav.SetTarget(map, x, y, label, f, stop, z)
@@ -700,7 +760,33 @@ function Nav.ReleaseTarget()
 end
 function Nav.GetTarget() return uistub.target or Engine.GetWaypoint() end
 function Nav.GetDistance() return 42 end
+-- A point of the player's own: uistub.target, set by SetTarget or the scenes.
+function Nav.IsOverride() return uistub.target ~= nil end
+function Nav.BackToGuide()
+	record("BackToGuide")
+	if not uistub.target then return false end
+	uistub.trip = nil
+	Nav.ReleaseTarget()
+	return true
+end
 function Nav.ResetArrowPosition() record("ResetArrowPosition") end
+-- Trips (Nav.StartTrip): uistub.trip, the trip under way ({ name, label }), set by
+-- StartTrip or by the scenes.
+function Nav.StartTrip(t, name, label, ends)
+	if not t then return nil end
+	record("StartTrip", name or t.label, label, ends)
+	uistub.trip = { target = t, name = name or t.label, label = label, ends = ends or "arrive" }
+	Polestar.Fire("NAV_TRIP", uistub.trip)
+	return uistub.trip
+end
+function Nav.Trip() return uistub.trip end
+function Nav.EndTrip()
+	record("EndTrip")
+	local was = uistub.trip ~= nil
+	uistub.trip = nil
+	Polestar.Fire("NAV_TRIP", nil)
+	return was
+end
 -- Nearby services (Nav/Nearby.lua): the guide window's list, and Go.
 Nav.nearby = {
 	MenuItems = function()
@@ -716,15 +802,6 @@ Nav.nearby = {
 			{ separator = true }, { key = "bank", label = "Bank" } }
 	end,
 	Go = function(key, line) record("NearbyGo", key, line); return true end,
-	-- uistub.trip: the trip under way ({ name, label }), set by the scenes.
-	Trip = function() return uistub.trip end,
-	EndTrip = function()
-		record("NearbyEndTrip")
-		local was = uistub.trip ~= nil
-		uistub.trip = nil
-		Polestar.Fire("NEARBY_TRIP", nil)
-		return was
-	end,
 }
 
 local MAPS = {
@@ -736,6 +813,9 @@ local MAPS = {
 -- Anything the real Core asks that the UI scenes do not model answers nil
 -- (no position, no quest state), the way an unknown client value would.
 local Compat = setmetatable({}, { __index = function() return function() return nil end end })
+-- No secret values here: a value reads as itself, as the real Compat passes a readable one through.
+function Compat.IsSecret() return false end
+function Compat.Readable(v) return v end
 function Compat.GetItemCount() return 0 end
 function Compat.IsQuestCompleted() return false end
 function Compat.IsOnQuest() return false end
@@ -745,6 +825,7 @@ function Compat.IsOnTaxi() return false end
 function Compat.IsShiftKeyDown() return stub.keys.shift and true or false end
 function Compat.IsInInstance() return uistub.instance ~= nil, uistub.instance end
 function Compat.GetPlayerInfo() return uistub.player end
+function Compat.RealmName() return uistub.player.realm end
 function Compat.GetMapName(id) return MAPS[id] end
 function Compat.GetQuestTitle() return nil end
 function Compat.InCombat() return stub.inCombat end
@@ -762,12 +843,18 @@ function uistub.install(opts)
 	if opts.noTabs then
 		for _, k in ipairs({ "GetTabs", "OpenTab", "CloseTab", "SelectTab", "MoveTab", "GetGuideState" }) do Engine[k] = nil end
 	end
+	if Polestar.Engine ~= Engine then uistub.realEngine = Polestar.Engine end
 	Polestar.Engine = Engine
 	-- The real registry stays reachable for pages that show its records
 	-- (the Community guides page): Polestar.Guides = uistub.realGuides.
 	if Polestar.Guides ~= Guides then uistub.realGuides = Polestar.Guides end
 	Polestar.Guides = Guides
-	if not opts.noNav then Polestar.Nav = Nav end
+	-- So does the real Nav, for tests that load it (its transport banner):
+	-- uistub.realNav.alerts.
+	if not opts.noNav then
+		if Polestar.Nav ~= Nav then uistub.realNav = Polestar.Nav end
+		Polestar.Nav = Nav
+	end
 	-- Whether another addon is there: the real check, over the C_AddOns stub.
 	if Polestar.Compat ~= Compat then Compat.AddOnPresent = Polestar.Compat.AddOnPresent end
 	Polestar.Compat = Compat
@@ -778,14 +865,15 @@ function uistub.install(opts)
 			arrowColor = false, arrowNearColor = false })
 	end
 	if Polestar.GetDefault("behavior.autoAccept") == nil then
-		Polestar.RegisterDefaults("behavior", { autoAccept = true, autoTurnin = true, guideEnd = "ask", autoSelectGuide = true, skipGrey = false, offerClassQuests = true, groupQuests = "ask" })
+		Polestar.RegisterDefaults("behavior", { autoAccept = true, autoTurnin = true, guideEnd = "ask", autoSelectGuide = true, skipGrey = true, offerClassQuests = true, groupQuests = "ask", dungeons = "skip" })
 	end
-	-- An account and a character that have seen the welcome and the newest
-	-- notes, so neither opens over windows under test; ui-welcome.rs and
-	-- ui-whatsnew.rs restore the saved values.
+	-- An account and a character that have seen the welcome, the newest
+	-- notes and the 0.4.3 layout card, so none opens over windows under test;
+	-- ui-welcome.rs, ui-whatsnew.rs and ui-layout-card.rs restore the saved values.
 	Polestar.DB().welcomeSeen = 1
 	Polestar.CharState().welcomeSeen = 1
 	Polestar.DB().whatsNewSeen = Polestar.UI.WhatsNew and Polestar.UI.WhatsNew.LATEST or nil
+	Polestar.DB().layoutCardSeen = Polestar.UI.LayoutCard and Polestar.UI.LayoutCard.VERSION or nil
 end
 
 -- Show guide `id` at step `step` in the active tab (opening a first tab).

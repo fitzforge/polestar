@@ -54,6 +54,29 @@ function article(word) {
 	return /^[AEIOU]/i.test(word) ? `an ${word}` : `a ${word}`;
 }
 
+// "40 Woolen Capes", "14 Bolts of Linen Cloth", "17 Formal White Shirts"; a name that already reads as a
+// plural (Gloves, Boots), a mass noun (Light Leather, Rough Blasting Powder), a fish ("52 Longjaw Mud
+// Snapper", "40 Bristle Whisker Catfish") or an enchant ("Enchant Bracer - Minor Stamina") stays as it is.
+function crafts(n, name) {
+	if (n === 1 || / - /.test(name) || /^Enchant /.test(name)) return `${n} ${name}`;
+	const one = (w) => (/s$/.test(w) ? w : /(x|ch|sh)$/.test(w) ? `${w}es` : /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : `${w}s`);
+	const of = /^(\S+)( of .+)$/.exec(name);
+	if (of) return `${n} ${one(of[1])}${of[2]}`;
+	if (/(Leather|Cloth|Powder|Mail|fish|Snapper|Mackerel|Trout|Cod|Yellowtail|Salmon)$/.test(name)) return `${n} ${name}`;
+	const words = name.split(' ');
+	words[words.length - 1] = one(words[words.length - 1]);
+	return `${n} ${words.join(' ')}`;
+}
+
+// A count of a material as a row says it: "54 Empty Vials", "19 Motes of Magic", "91 Bronze Bars", "10 Light
+// Hides". A mass noun stays as it is: leather, cloth, thread, dye, salt, stone, dust, silk, meat and the like, a
+// fish, and a herb or ore (`mass`: what the data gathers with Herbalism, Mining or Fishing: "9 Silverleaf").
+const MASS = /(Leather|Cloth|Thread|Dye|Salt|Stone|Dust|Silk|Powder|Scraps|Meat|Swiss|Ore|Coal|Flux|Bleach|Vitriol|Spice|Flour|Water|Earth|Fire|Air|Mail|fish|Snapper|Mackerel|Trout|Cod|Yellowtail|Salmon|Eel|Catfish)$/;
+function items(n, name, mass = false) {
+	if (n === 1 || mass || (MASS.test(name) && !/ of /.test(name))) return `${n} ${name}`;
+	return crafts(n, name);
+}
+
 // Humanoids of these levels drop the cloth.
 const CLOTH_LEVELS = {
 	'Linen Cloth': [5, 20],
@@ -73,28 +96,20 @@ const HIDE_LEVELS = [
 	{ re: /^Rugged (Leather|Hide)$/, min: 48, max: 60 },
 ];
 
-// Disenchanting an uncommon (green) item of these item levels gives the
-// material (Classic's table; shards come mostly from rare items).
-const DISENCHANT_LEVELS = [
-	{ re: /^Strange Dust$/, min: 5, max: 20 },
-	{ re: /^(Lesser|Greater) Magic Essence$/, min: 5, max: 15 },
-	{ re: /^(Lesser|Greater) Astral Essence$/, min: 16, max: 25 },
-	{ re: /^Soul Dust$/, min: 21, max: 30 },
-	{ re: /^(Lesser|Greater) Mystic Essence$/, min: 26, max: 35 },
-	{ re: /^Vision Dust$/, min: 31, max: 40 },
-	{ re: /^(Lesser|Greater) Nether Essence$/, min: 36, max: 45 },
-	{ re: /^Dream Dust$/, min: 41, max: 50 },
-	{ re: /^(Lesser|Greater) Eternal Essence$/, min: 46, max: 60 },
-	{ re: /^Illusion Dust$/, min: 51, max: 60 },
-	{ re: /^Small Glimmering Shard$/, min: 16, max: 20 },
-	{ re: /^Large Glimmering Shard$/, min: 21, max: 25 },
-	{ re: /^Small Glowing Shard$/, min: 26, max: 30 },
-	{ re: /^Large Glowing Shard$/, min: 31, max: 35 },
-	{ re: /^Small Radiant Shard$/, min: 36, max: 40 },
-	{ re: /^Large Radiant Shard$/, min: 41, max: 45 },
-	{ re: /^Small Brilliant Shard$/, min: 46, max: 50 },
-	{ re: /^Large Brilliant Shard$/, min: 51, max: 60 },
-];
+// The character levels ("Requires Level", the line the game shows) of the green armour that disenchants into
+// a dust, essence or shard, or of green weapons when no armour gives it: data/disenchant.json (the client's
+// disenchant bands by item level with the server's loot), the item level about five above the level asked.
+// -> { min, max } or null.
+const DISENCHANT = require('../../../data/disenchant.json');
+function disenchantLevels(name) {
+	const id = Number(Object.keys(DISENCHANT.names).find((k) => DISENCHANT.names[k] === name));
+	if (!id) return null;
+	const greens = (cls) => DISENCHANT.bands.filter((b) => b.class === cls && b.quality === 2 && b.loot.some((l) => l.item === id));
+	const bands = greens(4).length ? greens(4) : greens(2);
+	if (!bands.length) return null;
+	const req = (ilvl) => Math.max(1, Math.min(60, ilvl - 5));
+	return { min: req(Math.min(...bands.map((b) => b.ilvl[0]))), max: req(Math.max(...bands.map((b) => b.ilvl[1]))) };
+}
 
 function zoneName(data, map) {
 	const z = (data.zones || {})[map];
@@ -160,10 +175,13 @@ function nodeSkill(name) {
 // One sentence on where `item` comes from for `side`: `src` is the planner's
 // sourceOf result, `m` the professions.json material. `zones: false` leaves out
 // a node's zones (a step that marks the patch in the player's starting area);
-// `marked` is the map that step marks (named among the zones).
-function sourceText(data, item, m, src, side, { zones: withZones = true, marked = null } = {}) {
+// `marked` is the map that step marks (named among the zones). `market: false`
+// leaves out "or the Auction House": a gather step whose Auction House goal is
+// a step of its own (docs/GUIDE_FORMAT.md, "Materials").
+function sourceText(data, item, m, src, side, { zones: withZones = true, marked = null, market = true } = {}) {
 	const name = (m && m.name) || `item ${item}`;
 	const each = m && m.buy > 0 ? money(m.buy / (m.buyCount || 1)) : null;
+	const ah = market ? '; or the Auction House' : '';
 	switch (src.kind) {
 		case 'vendor':
 			return `sold by vendors${each ? ` for ${each} each` : ''}`;
@@ -173,32 +191,31 @@ function sourceText(data, item, m, src, side, { zones: withZones = true, marked 
 			const node = nodeNames(data, m.gather.herb)[0] || name;
 			const sk = nodeSkill(node);
 			const zones = withZones ? nodeZones(data, m.gather.herb, side, 3, marked) : [];
-			return `Herbalism: ${node}${sk != null ? ` (skill ${sk})` : ''}${zones.length ? ` in ${list(zones)}` : ''}; or the Auction House`;
+			return `Herbalism: ${node}${sk != null ? ` (skill ${sk})` : ''}${zones.length ? ` in ${list(zones)}` : ''}${ah}`;
 		}
 		case 'mine': {
 			const node = nodeNames(data, m.gather.mine)[0] || name;
 			const sk = nodeSkill(node);
 			const zones = withZones ? nodeZones(data, m.gather.mine, side, 3, marked) : [];
-			return `Mining: ${node}${sk != null ? ` (skill ${sk})` : ''}${zones.length ? ` in ${list(zones)}` : ''}; or the Auction House`;
+			return `Mining: ${node}${sk != null ? ` (skill ${sk})` : ''}${zones.length ? ` in ${list(zones)}` : ''}${ah}`;
 		}
 		case 'skinning': {
 			const t = HIDE_LEVELS.find((h) => h.re.test(name));
-			return t ? `Skinning: beasts of level ${t.min}-${t.max}; or the Auction House` : 'Skinning; or the Auction House';
+			return t ? `Skinning: beasts of level ${t.min}-${t.max}${ah}` : `Skinning${ah}`;
 		}
 		case 'cloth': {
 			const lv = CLOTH_LEVELS[name];
-			return lv ? `humanoids of level ${lv[0]}-${lv[1]} drop it; or the Auction House` : 'humanoids drop it; or the Auction House';
+			return lv ? `humanoids of level ${lv[0]}-${lv[1]} drop it${ah}` : `humanoids drop it${ah}`;
 		}
 		case 'disenchant': {
-			const t = DISENCHANT_LEVELS.find((h) => h.re.test(name));
-			return `Enchanting: disenchant green items${t ? ` of item level ${t.min}-${t.max}` : ''}; or the Auction House`;
+			const t = disenchantLevels(name);
+			return `Enchanting: disenchant green armour${t ? ` that requires level ${t.min}-${t.max}` : ''}${ah}`;
 		}
 		case 'fishing':
-			return 'Fishing; or the Auction House';
+			return `Fishing${ah}`;
 		case 'crafted':
-			return src.note.replace(/ \(or the Auction House\)$/, '; or the Auction House');
 		case 'drop':
-			return src.note.replace(/ \(or the Auction House\)$/, '; or the Auction House');
+			return src.note.replace(/ \(or the Auction House\)$/, ah);
 		default:
 			return src.note;
 	}
@@ -219,10 +236,53 @@ function mainTown(data, prof, side) {
 	return map != null ? zoneName(data, map) : null;
 }
 
-// "Name (Zone)" of each trainer of a rank on `side`, sorted by name.
-function rankTrainers(data, rank, side) {
-	const ids = (rank && rank.trainers && rank.trainers[side]) || [];
+// "Name (Zone)" of each trainer of a rank on `side`, sorted by name; with `prof`, only those who
+// train at the rank's skill (its `trainerSkill`: Doctor Herbert Halsey trains Alchemy from 125, #1708).
+function rankTrainers(data, rank, side, prof) {
+	const gates = (prof && prof.trainerSkill) || {};
+	const ids = ((rank && rank.trainers && rank.trainers[side]) || []).filter((id) => gates[id] === undefined || Number(gates[id]) <= Number(rank.minSkill || 0));
 	return [...new Set(ids.map((id) => npcPlace(data, id)).filter(Boolean))].sort();
 }
 
-module.exports = { SIDES, money, list, article, sourceText, townVendors, mainTown, rankTrainers, npcPlace, nodeZones, nodesUp, nodeTable, nodeNames, nodeSkill, CLOTH_LEVELS, HIDE_LEVELS, DISENCHANT_LEVELS, zoneName };
+// Where a step's spell is on Forever's client, for its row: profession spells (a craft or smelt, Find Minerals,
+// Find Herbs, Fishing, Disenchant) are in the Professions tab, class spells (Pick Lock) in the Spellbook. Each is one
+// guide string, so the guide translations carry it (forge i18n guides sync).
+const PROFESSIONS_TAB = 'Professions tab (K by default)';
+const SPELLBOOK = 'Spellbook (P by default)';
+
+// The where of a step from its goal lines (two-space indented), or null: a spell cast with no button of its own
+// (`cast`: Find Minerals, Find Herbs), smelting, Fishing's casts, a disenchanting step, Lockpicking's skill (Pick
+// Lock, a Rogue spell). Craft rows get none: the guide window gives them an "Open <profession>" button.
+function spellWhere(title, goals) {
+	if (goals.some((g) => /^ {2}skill Lockpicking /.test(g))) return `Pick Lock: ${SPELLBOOK}`;
+	if (goals.some((g) => /^ {2}skill Fishing /.test(g)) || /^(Fish|Catch an?) /.test(title)) return `Fishing: ${PROFESSIONS_TAB}`;
+	if (/^Disenchant /.test(title) || goals.some((g) => /^ {2}collect .* gather Enchanting\b/.test(g))) return `Disenchant: ${PROFESSIONS_TAB}`;
+	if (goals.some((g) => /^ {2}cast /.test(g)) || (/^Smelt /.test(title) && goals.some((g) => /^ {2}craft /.test(g)))) return PROFESSIONS_TAB;
+	return null;
+}
+
+// A profession guide's text with every spell step's row saying where the spell is ("Turn on Find Minerals ·
+// Professions tab (K by default)"): the one place every profession and paired guide generator passes its text
+// through, so a new guide gets it too.
+function withSpellWhere(text) {
+	const lines = text.split('\n');
+	for (let i = 0; i < lines.length; i++) {
+		if (!lines[i].startsWith('step ')) continue;
+		const goals = [];
+		for (let j = i + 1; j < lines.length && /^ {2}\S/.test(lines[j]); j++) goals.push(lines[j]);
+		const where = spellWhere(lines[i].slice(5), goals);
+		if (where && !lines[i].includes(where)) lines[i] = `${lines[i]} · ${where}`;
+	}
+	return lines.join('\n');
+}
+
+// A rank taught by a book (Expert Fishing, Cooking, First Aid): its Read step carries `label`, and each Buy step
+// `when !done` of it. The Read step's `train` is done once the rank is known; a Buy step's `buy` only while the book
+// is in the bags, so without it a character who knows the rank (the book read before the guide got there) was held
+// at Buy for good (#4969).
+function bookRead(profession, rank) {
+	const label = `read-${rank}-${profession}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+	return { label: `label ${label}`, when: `!done ${label}` };
+}
+
+module.exports = { SIDES, money, list, article, crafts, items, sourceText, townVendors, mainTown, rankTrainers, npcPlace, nodeZones, nodesUp, nodeTable, nodeNames, nodeSkill, CLOTH_LEVELS, HIDE_LEVELS, disenchantLevels, zoneName, PROFESSIONS_TAB, SPELLBOOK, spellWhere, withSpellWhere, bookRead };

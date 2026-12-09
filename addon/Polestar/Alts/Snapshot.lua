@@ -1,19 +1,26 @@
 -- The Characters page's data: one small snapshot per character on the
 -- account, written as each one plays and read back by the others. Stored in
 -- PolestarDB.alts.chars["Name-Realm"], the same key Maps/Instances.lua files
--- its instance entries under.
+-- its instance entries under; the name alone while the client does not give
+-- the realm (Forever since 1.60.1), when the character's "Name-Realm" entry
+-- moves to that key once (see claim below).
 --
---   Alts.Key() -> "Name-Realm" of the current character
+--   Alts.Key() -> "Name-Realm" (or "Name") of the current character
+--   Alts.Unclaimed() -> entries under this character's name and another
+--     realm that were not moved to the realm-less key (several of them)
 --   Alts.List(sortBy) -> entries, the current character first, then by
 --     "seen" (newest first, the default), "rested" or "level"
 --   Alts.Forget(key) -> true | false (the current character is never forgotten)
 --   Alts.ProjectRested(entry, now) -> rested XP now, from its logout (pure)
 --   Alts.Rested(entry, now) -> that, or the live value for the current character
+--   Alts.RestCap(entry) -> the most rested XP it holds, in levels (Well Rested raises it)
+--   Alts.LearnRestRank(entry, rested, now) -> its Well Rested rank from a login after a logout, or nil (pure)
 --   Alts.IsCurrent(entry), Alts.MaxLevel(), Alts.Enabled()
 --
 -- When it writes: in the world, at login (after five seconds), on level-ups,
--- XP, zone, money, skill and tab changes (coalesced into one write every ten
--- seconds), on resting changes at once, and at once when the player asks to
+-- XP, zone, money, skill and tab changes and new bank and mail counts
+-- (coalesced into one write every ten seconds), on resting changes at once,
+-- and at once when the player asks to
 -- leave (PLAYER_CAMPING, PLAYER_QUITING). While the player is resting (an inn
 -- or city) those frequent events write at once too, so an instant logout there
 -- leaves the entry current. Logout() and Quit() are protected and not hooked.
@@ -27,29 +34,42 @@
 -- An entry: name, realm, class (file token), race, faction, level, xp, xpMax,
 -- rested (XP, absent when none), resting (in an inn or city), zone, bind,
 -- money (copper), profs { [skillLine] = rank }, tabs { { id, title, step,
--- count, complete } } with active (the tab index), seen (server time), key. Values
+-- count, complete } } with active (the tab index), mats { [itemID] = count }
+-- (the profession guides' materials held in the bags, bank and mail:
+-- Core/Materials.lua), restRanks (Well Rested's ranks, learned at a login:
+-- Alts.LearnRestRank; absent when none), seen (server time), key. Values
 -- that equal nothing are left out.
 
 local ADDON, ns = ...
 local Compat = ns.Compat
-local min, max, pairs, ipairs, type = math.min, math.max, pairs, ipairs, type
+local min, max, floor, abs, pairs, ipairs, type = math.min, math.max, math.floor, math.abs, pairs, ipairs, type
 
 local L = ns.L
 local Alts = {}
 ns.Alts = Alts
 
--- Classic's rested rules. Forever's rates are unverified: these are the
--- Classic numbers, and a character logged out away from an inn is a rough guess.
+-- Forever's rested rules, measured from players' recordings (to 2026-12-07; 10,253 logouts and the next login of the
+-- same character with no XP gained between, 735 people): 5% of a level per 8 hours logged out in an inn or city
+-- (5,758 logouts, 596 people, median 0.0500; 4,568 of 4,582 logouts in a capital), a quarter of that anywhere else
+-- (1,294 logouts, 407 people, median 0.0125), and 1.5 levels at most (888 logouts of 8 hours or more, 145 people,
+-- held at exactly 1.5). Classic's numbers.
 local REST_PER_8H = 0.05 -- of a level's XP, per 8 hours logged out in an inn or city
 local AWAY_FACTOR = 0.25 -- of that, anywhere else
 local REST_CAP = 1.5 -- levels of rested XP at most
+-- The Legacy talent Well Rested (spell 1225478, node 110301 of the Legacy tree 1188, 5 ranks): each rank adds 4% to
+-- the rate and to the cap. Recordings: rates of 1.04 to 1.20 times the base in steps of 0.04 (153 people), caps held
+-- at 1.56 to 1.80 levels (18 people). It is each character's own and grows as ranks are bought: one person's
+-- characters hold different ranks (81 of 211 people with two measured), and a character's rate steps up over time.
+-- No game call here names the rank, so the character's own logins tell it (Alts.LearnRestRank).
+local WELL_RESTED_RANK = 0.04
+local WELL_RESTED_MAX = 5
+-- What the base rate adds over a logout before its login tells the rank: one rank is then 10 XP or more.
+local LEARN_MIN_GAIN = 250
 local DEFAULT_MAX_LEVEL = 60
 local DELAY = 10 -- seconds between writes while the frequent events fire
 local LOGIN_DELAY = 5 -- the guide tabs exist by then
 local MAX_TABS = 6
 local RIDING = 762
-
-Alts.REST_PER_8H, Alts.AWAY_FACTOR, Alts.REST_CAP = REST_PER_8H, AWAY_FACTOR, REST_CAP
 
 ns.RegisterDefaults("alts", { enabled = true, sort = "seen" }) -- sort: the Characters page's order, seen | rested | level
 
@@ -62,19 +82,80 @@ end
 
 -- "Name-Realm", the name as Compat.UnitFullName gives it ("Ana Smith" on
 -- Forever, whose names carry a surname, so two characters with one first
--- name keep their own entries). Formed exactly as Maps/Instances.lua's
--- charName() forms it.
+-- name keep their own entries); the name alone with the realm unknown
+-- (Compat.RealmName). Formed exactly as Maps/Instances.lua's charName()
+-- forms it.
+local function playerKey()
+	local name = Compat.UnitFullName("player")
+	if not name then return nil end
+	local realm = Compat.RealmName()
+	return realm and (name .. "-" .. realm) or name, name
+end
+
+-- The entries filed under `name` with a realm, but `key`: "Name-" (written
+-- while the client read "" for the realm, before Compat.RealmName) and the
+-- "Name-Realm" ones, sorted.
+local function filedWithRealm(store, name, key)
+	local prefix = name .. "-"
+	local blank, realmed = nil, {}
+	for k, e in pairs(store) do
+		if k ~= key and type(k) == "string" and type(e) == "table" and k:sub(1, #prefix) == prefix and (e.name == nil or e.name == name) then
+			if k == prefix then blank = k else realmed[#realmed + 1] = k end
+		end
+	end
+	table.sort(realmed)
+	return blank, realmed
+end
+
+-- With the realm unknown, the character's entry moves from "Name-Realm" to
+-- the name alone, once: when exactly one "Name-Realm" entry exists it is
+-- taken (its saved realm kept); with several (one name on more than one
+-- realm) none is, they all stay listed and the page says so
+-- (Alts.Unclaimed). A "Name-" entry is always this character's: its values
+-- go over the taken one's (they are newer). -> the entry now under `key`, or
+-- nil when there was none to take.
+local function claim(store, key, name)
+	local blank, realmed = filedWithRealm(store, name, key)
+	local e
+	if #realmed == 1 then
+		e = store[realmed[1]]
+		store[realmed[1]] = nil
+	end
+	if blank then
+		local b = store[blank]
+		store[blank] = nil
+		if e then
+			for k, v in pairs(b) do
+				if k ~= "realm" then e[k] = v end
+			end
+		else
+			e = b
+		end
+	end
+	if not e then return nil end
+	if e.realm == "" then e.realm = nil end
+	e.key = key
+	store[key] = e
+	return e
+end
+
 function Alts.Key()
-	local info = Compat and Compat.GetPlayerInfo and Compat.GetPlayerInfo()
-	local name = Compat and Compat.UnitFullName and Compat.UnitFullName("player")
-	if not (info and name) then return nil end
-	return info.realm and (name .. "-" .. info.realm) or name
+	return (playerKey())
+end
+
+function Alts.Unclaimed()
+	if Compat.RealmName() then return {} end
+	local key, name = playerKey()
+	if not key then return {} end
+	local store, out = chars(), {}
+	local _, realmed = filedWithRealm(store, name, key)
+	for i, k in ipairs(realmed) do out[i] = store[k] end
+	return out
 end
 
 -- The key up to 0.3.3, the first name alone: what a Forever character's
 -- entry was filed under before; nil when it is the same as `key`.
-local function oldKey(key)
-	local info = Compat.GetPlayerInfo()
+local function oldKey(key, info)
 	local old = info and info.name and (info.realm and (info.name .. "-" .. info.realm) or info.name)
 	return old ~= key and old or nil
 end
@@ -158,6 +239,9 @@ local function number(v)
 	return type(v) == "number" and v or nil
 end
 
+-- Whether this session's first write has read the logout before it (Alts.LearnRestRank).
+local measured = false
+
 -- The current character's entry, written to the saved table. A write MERGES
 -- into the entry: a field the client does not read now (it reads empty around
 -- logout) keeps its saved value. touch: only `seen` moves and nothing is read
@@ -167,7 +251,7 @@ end
 -- written with alts.enabled off.
 function Alts.Write(silent, touch)
 	if not Alts.Enabled() then return false end
-	local key = Alts.Key()
+	local key, name = playerKey()
 	if not key then return false end
 	local store = chars()
 	local e = store[key]
@@ -176,21 +260,35 @@ function Alts.Write(silent, touch)
 		e.seen = Compat.Now()
 		return true
 	end
+	local info = Compat.GetPlayerInfo()
+	if type(e) ~= "table" then
+		e = not Compat.RealmName() and claim(store, key, name) or nil
+	end
 	if type(e) ~= "table" then
 		-- Filed under the first name alone before (0.3.3): moved to this key.
-		local old = oldKey(key)
+		local old = oldKey(key, info)
 		e = old and type(store[old]) == "table" and store[old] or {}
 		if old then store[old] = nil end
 		store[key] = e
 	end
 	e.key = key
+	-- The session's first write: what the game added while the character was
+	-- logged out tells its Well Rested rank, when nothing was gained since the
+	-- entry was written (the same level and XP).
+	if not measured then
+		measured = true
+		local level, xp = number(UnitLevel and UnitLevel("player")), number(UnitXP and UnitXP("player"))
+		if e.level and level == e.level and e.xp and xp == e.xp then
+			local n = Alts.LearnRestRank(e, liveRested(), Compat.Now())
+			if n then e.restRanks = n > 0 and n or nil end
+		end
+	end
 	e.seen = Compat.Now()
 	do
 		local resting = Compat.Readable(IsResting and IsResting())
 		if resting ~= nil then e.resting = resting and true or nil end
 		e.rested = liveRested()
-		local info = Compat.GetPlayerInfo()
-		e.name, e.realm = Compat.UnitFullName("player") or info.name or e.name, info.realm or e.realm
+		e.name, e.realm = name, info.realm or e.realm
 		e.class, e.race = info.class or e.class, info.race or e.race
 		e.faction = Compat.GetPlayerFaction() or e.faction
 		local level = number(UnitLevel and UnitLevel("player"))
@@ -206,6 +304,9 @@ function Alts.Write(silent, touch)
 			local profs = professions()
 			if profs then e.profs = profs end
 		end
+		-- What the other characters' material counts read (Materials.Have).
+		local M = ns.Materials
+		if M and M.OwnCounts then e.mats = M.OwnCounts() end
 		local tabs, active = tabList()
 		if tabs then e.tabs, e.active = tabs, active end
 	end
@@ -224,7 +325,7 @@ local function schedule(delay)
 	if C_Timer and C_Timer.After then
 		pending = true
 		local mine = gen
-		C_Timer.After(delay, function()
+		ns.After(delay, function()
 			if mine ~= gen or not pending then return end
 			pending = false
 			Alts.Write()
@@ -257,16 +358,51 @@ end
 -- Reading
 ---------------------------------------------------------------------------
 
+-- How much faster a character rests and how much more it holds: 1 + 4% per
+-- rank of Well Rested (entry.restRanks).
+local function restFactor(entry)
+	local n = type(entry) == "table" and tonumber(entry.restRanks) or 0
+	return 1 + WELL_RESTED_RANK * n
+end
+
+-- The most rested XP a character holds, in levels: REST_CAP, raised by its
+-- Well Rested ranks.
+function Alts.RestCap(entry)
+	return REST_CAP * restFactor(entry)
+end
+
 -- Rested XP a character logged out at entry.seen has by `now`: gaining
 -- REST_PER_8H of a level per 8 hours in an inn or city, AWAY_FACTOR of that
--- elsewhere, up to REST_CAP levels. nil at the level cap.
+-- elsewhere, up to REST_CAP levels, both raised by its Well Rested ranks.
+-- nil at the level cap.
 function Alts.ProjectRested(entry, at)
 	if type(entry) ~= "table" or not entry.xpMax or entry.xpMax <= 0 then return nil end
 	if (entry.level or 0) >= maxLevel() then return nil end
 	local rested = entry.rested or 0
 	local hours = max(0, (at or Compat.Now()) - (entry.seen or at or 0)) / 3600
-	local rate = REST_PER_8H * (entry.resting and 1 or AWAY_FACTOR)
-	return min(REST_CAP * entry.xpMax, rested + entry.xpMax * rate * hours / 8)
+	local f = restFactor(entry)
+	local rate = REST_PER_8H * f * (entry.resting and 1 or AWAY_FACTOR)
+	return min(REST_CAP * f * entry.xpMax, rested + entry.xpMax * rate * hours / 8)
+end
+
+-- The character's Well Rested rank from one logout: its saved entry (the
+-- logout's rested XP, resting, xpMax and seen) against the rested XP it
+-- logs in with at `at`. The gain over the base rate, in steps of 4%, is the
+-- rank. nil when the login cannot tell: a logout too short (under
+-- LEARN_MIN_GAIN of base gain), a gain that is no whole rank (a sleeping
+-- bag's or a tent's rest on top), or rested XP at the cap that rank allows
+-- (the gain then stopped there). (pure)
+function Alts.LearnRestRank(entry, rested, at)
+	if type(entry) ~= "table" or not entry.seen or not entry.xpMax or entry.xpMax <= 0 then return nil end
+	local hours = (at - entry.seen) / 3600
+	local base = entry.xpMax * REST_PER_8H * (entry.resting and 1 or AWAY_FACTOR) * hours / 8
+	if base < LEARN_MIN_GAIN then return nil end
+	rested = rested or 0
+	local r = ((rested - (entry.rested or 0)) / base - 1) / WELL_RESTED_RANK
+	local n = floor(r + 0.5)
+	if n < 0 or n > WELL_RESTED_MAX or abs(r - n) > 0.3 then return nil end
+	if rested >= REST_CAP * (1 + WELL_RESTED_RANK * n) * entry.xpMax - 1 then return nil end
+	return n
 end
 
 local function isCurrent(entry)
@@ -274,16 +410,18 @@ local function isCurrent(entry)
 end
 Alts.IsCurrent = isCurrent
 
-function Alts.Rested(entry, at)
-	if isCurrent(entry) then
+function Alts.Rested(entry, at, current)
+	if current == nil then current = isCurrent(entry) end
+	if current then
 		if (entry.level or 0) >= maxLevel() then return nil end
 		return liveRested() or 0
 	end
 	return Alts.ProjectRested(entry, at)
 end
 
+-- The playing character is pinned first; only offline fractions need ranking.
 local function fraction(entry, at)
-	local r = Alts.Rested(entry, at)
+	local r = Alts.ProjectRested(entry, at)
 	if not r or not entry.xpMax or entry.xpMax <= 0 then return 0 end
 	return r / entry.xpMax
 end
@@ -302,10 +440,13 @@ function Alts.List(sortBy)
 		if sa ~= sb then return sa > sb end
 		return a.key < b.key
 	end
+	local me = Alts.Key()
 	local rank
 	if sortBy == "rested" then
 		local cache = {}
-		for _, e in ipairs(list) do cache[e] = fraction(e, at) end
+		for _, e in ipairs(list) do
+			if e.key ~= me then cache[e] = fraction(e, at) end
+		end
 		rank = function(a, b)
 			if cache[a] ~= cache[b] then return cache[a] > cache[b] end
 			return byRecent(a, b)
@@ -318,7 +459,6 @@ function Alts.List(sortBy)
 	else
 		rank = byRecent
 	end
-	local me = Alts.Key()
 	table.sort(list, function(a, b)
 		local am, bm = a.key == me, b.key == me
 		if am ~= bm then return am end
@@ -341,7 +481,7 @@ end
 
 local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY", "SKILL_LINES_CHANGED" }
 local REQUESTS = { "PLAYER_CAMPING", "PLAYER_QUITING" } -- the player asked to leave: still in the world
-local started, tabsHandle = false, nil
+local started, tabsHandle, matsHandle = false, nil, nil
 
 -- Listening only while alts.enabled is on.
 local function start()
@@ -349,6 +489,7 @@ local function start()
 	started = true
 	for _, ev in ipairs(EVENTS) do ns.RegisterEvent(ev, later) end
 	tabsHandle = ns.On("TABS_CHANGED", later)
+	matsHandle = ns.On("MATERIALS_COUNTS", later)
 	ns.RegisterEvent("PLAYER_UPDATE_RESTING", now) -- an inn entered and left within seconds still counts
 	for _, ev in ipairs(REQUESTS) do ns.RegisterEvent(ev, now) end -- an event this client lacks is skipped
 	ns.RegisterEvent("PLAYER_LEAVING_WORLD", leaving)
@@ -361,6 +502,7 @@ local function stop()
 	gen, pending = gen + 1, false
 	for _, ev in ipairs(EVENTS) do ns.UnregisterEvent(ev, later) end
 	ns.Off(tabsHandle)
+	ns.Off(matsHandle)
 	ns.UnregisterEvent("PLAYER_UPDATE_RESTING", now)
 	for _, ev in ipairs(REQUESTS) do ns.UnregisterEvent(ev, now) end
 	ns.UnregisterEvent("PLAYER_LEAVING_WORLD", leaving)
@@ -371,6 +513,10 @@ local loggedIn = false
 ns.OnLogin(function()
 	loggedIn = true
 	if not Alts.Enabled() then return end
+	-- The move to the realm-less key, at once: until then the old entry would
+	-- read as another character (Materials' alts counts).
+	local key, name = playerKey()
+	if key and not Compat.RealmName() and type(chars()[key]) ~= "table" then claim(chars(), key, name) end
 	if C_Timer and C_Timer.After then schedule(LOGIN_DELAY) else now() end
 	start()
 end)

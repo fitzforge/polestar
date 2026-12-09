@@ -1,0 +1,6018 @@
+{
+ "_about": "Every control of the settings window in a release (its setting key, its binding's action, or the English label of a control without either), with where that release showed it. tests/addontest/settings-coverage.rs fails when one is no longer reachable in the settings window. A release's list is checked once this build is that release or later. Written from each release's own window (every page, tab and section it registered): `_recorded` is the last release written, by the coverage test with SETTINGS_CONTROLS_RECORD=1 (docs/RELEASING.md). `_retired`: the controls a release took out on purpose, each with that release, why, and `to`, the control that took its place: from 0.4.5 on, a settings search for the old label finds that control first and the release's notes name the old label.",
+ "_recorded": "0.4.5",
+ "_retired": {
+  "qol.trainAll": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All); a saved value is ignored and Polestar never buys at a trainer", "to": null },
+  "qol.trainAllButton": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All button)", "to": null },
+  "maps.flightArcade": { "release": "0.4.3", "why": "0.4.3 replaced Freedoom Arcade's offer on flights with the flight game picker (arcade.game); a profile that had the offer off offers no game", "to": "arcade.game" },
+  "ui.pickerFaction": { "release": "0.4.0", "why": "0.4.0 removed the guide menu's faction filter (#2462): the menu lists the character's own side only; a saved value is ignored", "to": null }
+ },
+ "0.3.6": [
+  {
+   "id": "action:CLICK PolestarHearthButton:LeftButton",
+   "kind": "binding",
+   "label": "Use Hearthstone",
+   "at": [
+    "Gamepad > Key bindings > Quest buttons"
+   ]
+  },
+  {
+   "id": "action:CLICK PolestarQuestItemButton:LeftButton",
+   "kind": "binding",
+   "label": "Use quest item",
+   "at": [
+    "Gamepad > Key bindings > Quest buttons"
+   ]
+  },
+  {
+   "id": "action:CLICK PolestarRareButton:LeftButton",
+   "kind": "binding",
+   "label": "Target rare",
+   "at": [
+    "Gamepad > Key bindings > Quest buttons"
+   ]
+  },
+  {
+   "id": "action:CLICK PolestarStepButton:LeftButton",
+   "kind": "binding",
+   "label": "Use the step button",
+   "at": [
+    "Gamepad > Key bindings > Quest buttons"
+   ]
+  },
+  {
+   "id": "action:CLICK PolestarTargetButton:LeftButton",
+   "kind": "binding",
+   "label": "Target quest mob",
+   "at": [
+    "Gamepad > Key bindings > Quest buttons"
+   ]
+  },
+  {
+   "id": "action:CLICK PolestarTravelButton:LeftButton",
+   "kind": "binding",
+   "label": "Use the travel button",
+   "at": [
+    "Gamepad > Key bindings > Quest buttons"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_FOCUS",
+   "kind": "binding",
+   "label": "Browse the guide with the gamepad",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_MENU",
+   "kind": "binding",
+   "label": "Open the guide menu",
+   "at": [
+    "Gamepad > Key bindings > Windows"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_NEXT",
+   "kind": "binding",
+   "label": "Next step",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_NEXT_WAYPOINT",
+   "kind": "binding",
+   "label": "Next waypoint",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_OPTIONS",
+   "kind": "binding",
+   "label": "Open Polestar settings",
+   "at": [
+    "Gamepad > Key bindings > Windows"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_PREV",
+   "kind": "binding",
+   "label": "Previous step",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_PREV_WAYPOINT",
+   "kind": "binding",
+   "label": "Previous waypoint",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_REOPEN_TAB",
+   "kind": "binding",
+   "label": "Reopen closed tab",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_REPORT",
+   "kind": "binding",
+   "label": "Report a problem",
+   "at": [
+    "Gamepad > Key bindings > Windows"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_TOGGLE",
+   "kind": "binding",
+   "label": "Toggle guide window",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "alts.enabled",
+   "kind": "toggle",
+   "label": "Characters",
+   "at": [
+    "Discovery > Characters > Characters"
+   ]
+  },
+  {
+   "id": "behavior.autoAccept",
+   "kind": "toggle",
+   "label": "Auto-accept guide quests",
+   "at": [
+    "Questing > Quests > Faster questing",
+    "Quality of Life > Quests > Faster questing"
+   ]
+  },
+  {
+   "id": "behavior.autoSelectGuide",
+   "kind": "toggle",
+   "label": "Pick a guide for me",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  },
+  {
+   "id": "behavior.autoTurnin",
+   "kind": "toggle",
+   "label": "Auto turn-in guide quests",
+   "at": [
+    "Questing > Quests > Faster questing",
+    "Quality of Life > Quests > Faster questing"
+   ]
+  },
+  {
+   "id": "behavior.closeSkipped",
+   "kind": "toggle",
+   "label": "Close offers the guide skips",
+   "at": [
+    "Guide > Automation > Quests"
+   ]
+  },
+  {
+   "id": "behavior.deathskips",
+   "kind": "toggle",
+   "label": "Use deathskips",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  },
+  {
+   "id": "behavior.groupQuests",
+   "kind": "dropdown",
+   "label": "Group quests",
+   "at": [
+    "Guide > Automation > Quests"
+   ]
+  },
+  {
+   "id": "behavior.guideEnd",
+   "kind": "dropdown",
+   "label": "When a leveling guide ends",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  },
+  {
+   "id": "behavior.lostQuests",
+   "kind": "dropdown",
+   "label": "When you abandon a guide quest",
+   "at": [
+    "Guide > Automation > Quests"
+   ]
+  },
+  {
+   "id": "behavior.offerClassQuests",
+   "kind": "toggle",
+   "label": "Offer class quests",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  },
+  {
+   "id": "behavior.routeChoice",
+   "kind": "dropdown",
+   "label": "Where to level next",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  },
+  {
+   "id": "behavior.skipGrey",
+   "kind": "toggle",
+   "label": "Skip grey quests",
+   "at": [
+    "Guide > Automation > Quests"
+   ]
+  },
+  {
+   "id": "behavior.spokenDelay",
+   "kind": "toggle",
+   "label": "Wait for Spoken",
+   "at": [
+    "Integrations > Spoken"
+   ]
+  },
+  {
+   "id": "behavior.trainReminder",
+   "kind": "dropdown",
+   "label": "Trainer reminders",
+   "at": [
+    "Guide > Automation > Guides",
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "behavior.warnClosing",
+   "kind": "toggle",
+   "label": "Warn about missable quests",
+   "at": [
+    "Guide > Automation > Quests"
+   ]
+  },
+  {
+   "id": "behavior.whileHere",
+   "kind": "toggle",
+   "label": "Dynamic Questing",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereRadius",
+   "kind": "slider",
+   "label": "How close",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereSound",
+   "kind": "toggle",
+   "label": "Sound for a new suggestion",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereStepKey",
+   "kind": "toggle",
+   "label": "Step key targets their mobs",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereTurninSeconds",
+   "kind": "slider",
+   "label": "Hand-ins: how far out of your way",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereTurnins",
+   "kind": "toggle",
+   "label": "Include nearby hand-ins",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "dungeons.enabled",
+   "kind": "toggle",
+   "label": "Dungeons",
+   "at": [
+    "Discovery > Dungeons > Dungeon Journal"
+   ]
+  },
+  {
+   "id": "dungeons.headsUp",
+   "kind": "toggle",
+   "label": "Tell me when a dungeon opens up",
+   "at": [
+    "Discovery > Dungeons > Dungeon Journal"
+   ]
+  },
+  {
+   "id": "gamepad.glyphs",
+   "kind": "dropdown",
+   "label": "Button names",
+   "at": [
+    "Gamepad > Navigation > Your gamepad"
+   ]
+  },
+  {
+   "id": "gamepad.hints",
+   "kind": "toggle",
+   "label": "Button hints",
+   "at": [
+    "Gamepad > Navigation > Your gamepad"
+   ]
+  },
+  {
+   "id": "gamepad.navigate",
+   "kind": "toggle",
+   "label": "Navigate Polestar's windows",
+   "at": [
+    "Gamepad > Navigation > Your gamepad"
+   ]
+  },
+  {
+   "id": "gamepad.withMouse",
+   "kind": "toggle",
+   "label": "Use with the keyboard and mouse",
+   "at": [
+    "Gamepad > Navigation > Your gamepad"
+   ]
+  },
+  {
+   "id": "gear.bagArrows",
+   "kind": "toggle",
+   "label": "Upgrade arrows in bags",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "gear.enabled",
+   "kind": "toggle",
+   "label": "Gear advice",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "gear.hideForPawn",
+   "kind": "toggle",
+   "label": "Leave bag arrows to Pawn",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "gear.minUpgrade",
+   "kind": "slider",
+   "label": "Upgrade threshold",
+   "at": [
+    "Questing > Rewards & gear > Comparison"
+   ]
+  },
+  {
+   "id": "gear.pickTooltip",
+   "kind": "toggle",
+   "label": "Reward pick on tooltips",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "gear.rewards",
+   "kind": "toggle",
+   "label": "Reward pick in the guide",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "gear.spec.WARRIOR",
+   "kind": "dropdown",
+   "label": "Stat weights",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "gear.tooltip",
+   "kind": "toggle",
+   "label": "Tooltip comparison",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "gear.useBags",
+   "kind": "toggle",
+   "label": "Pair with bag items",
+   "at": [
+    "Questing > Rewards & gear > Comparison"
+   ]
+  },
+  {
+   "id": "label:Ammunition",
+   "kind": "slider",
+   "label": "Ammunition",
+   "at": [
+    "Quality of Life > Vendors > Restock"
+   ]
+  },
+  {
+   "id": "label:Clean up quest log",
+   "kind": "button",
+   "label": "Clean up quest log",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "label:Clear instance history",
+   "kind": "button",
+   "label": "Clear instance history",
+   "at": [
+    "Quality of Life > Trackers > Instance limits"
+   ]
+  },
+  {
+   "id": "label:Drinks",
+   "kind": "slider",
+   "label": "Drinks",
+   "at": [
+    "Quality of Life > Vendors > Restock"
+   ]
+  },
+  {
+   "id": "label:Food",
+   "kind": "slider",
+   "label": "Food",
+   "at": [
+    "Quality of Life > Vendors > Restock"
+   ]
+  },
+  {
+   "id": "label:Forget learned flight times",
+   "kind": "button",
+   "label": "Forget learned flight times",
+   "at": [
+    "Quality of Life > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "label:Forget rares met on this realm",
+   "kind": "button",
+   "label": "Forget rares met on this realm",
+   "at": [
+    "Discovery > Rares > History"
+   ]
+  },
+  {
+   "id": "label:Manage custom weights",
+   "kind": "button",
+   "label": "Manage custom weights",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "label:Reset arrow position",
+   "kind": "button",
+   "label": "Reset arrow position",
+   "at": [
+    "Guide > Arrow & routes > Arrow"
+   ]
+  },
+  {
+   "id": "label:Reset button positions",
+   "kind": "button",
+   "label": "Reset button positions",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "label:Reset guide progress",
+   "kind": "button",
+   "label": "Reset guide progress",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  },
+  {
+   "id": "label:Reset position",
+   "kind": "button",
+   "label": "Reset position",
+   "at": [
+    "Guide > Window > Position"
+   ]
+  },
+  {
+   "id": "label:Reset session",
+   "kind": "button",
+   "label": "Reset session",
+   "at": [
+    "Quality of Life > Trackers > Experience"
+   ]
+  },
+  {
+   "id": "label:Show a sample alert",
+   "kind": "button",
+   "label": "Show a sample alert",
+   "at": [
+    "Guide > Arrow & routes > Along the route",
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "lookup.altClick",
+   "kind": "toggle",
+   "label": "Alt-click an item for a guide",
+   "at": [
+    "Discovery > Lookup > How to get anything"
+   ]
+  },
+  {
+   "id": "lookup.enabled",
+   "kind": "toggle",
+   "label": "Lookup",
+   "at": [
+    "Discovery > Lookup > How to get anything"
+   ]
+  },
+  {
+   "id": "lookup.mounts",
+   "kind": "toggle",
+   "label": "Spot other players' mounts",
+   "at": [
+    "Discovery > Lookup > How to get anything"
+   ]
+  },
+  {
+   "id": "lookup.tooltip",
+   "kind": "toggle",
+   "label": "Sources on item tooltips",
+   "at": [
+    "Discovery > Lookup > How to get anything"
+   ]
+  },
+  {
+   "id": "maps.coords",
+   "kind": "toggle",
+   "label": "Coordinates",
+   "at": [
+    "Map > Zones > Coordinates",
+    "Quality of Life > Map > Coordinates"
+   ]
+  },
+  {
+   "id": "maps.dockPins",
+   "kind": "toggle",
+   "label": "Boats and zeppelins",
+   "at": [
+    "Map > Rares & travel > Dungeons and travel"
+   ]
+  },
+  {
+   "id": "maps.dungeonPins",
+   "kind": "toggle",
+   "label": "Dungeon entrances",
+   "at": [
+    "Map > Rares & travel > Dungeons and travel"
+   ]
+  },
+  {
+   "id": "maps.flightTimer",
+   "kind": "toggle",
+   "label": "Flight timer",
+   "at": [
+    "Quality of Life > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "maps.innPins",
+   "kind": "toggle",
+   "label": "Inns",
+   "at": [
+    "Map > Rares & travel > Dungeons and travel"
+   ]
+  },
+  {
+   "id": "maps.instanceDisplay",
+   "kind": "toggle",
+   "label": "Compact display",
+   "at": [
+    "Quality of Life > Trackers > Instances"
+   ]
+  },
+  {
+   "id": "maps.instances",
+   "kind": "toggle",
+   "label": "Track instances",
+   "at": [
+    "Quality of Life > Trackers > Instances"
+   ]
+  },
+  {
+   "id": "maps.minimapButton",
+   "kind": "toggle",
+   "label": "Minimap button",
+   "at": [
+    "Guide > Window > Show and hide",
+    "Map > Guide & quests > Guide",
+    "Quality of Life > Map > Minimap"
+   ]
+  },
+  {
+   "id": "maps.minimapCoords",
+   "kind": "toggle",
+   "label": "Coordinates on the minimap",
+   "at": [
+    "Map > Zones > Coordinates",
+    "Quality of Life > Map > Coordinates"
+   ]
+  },
+  {
+   "id": "maps.perDay",
+   "kind": "slider",
+   "label": "Instances per day",
+   "at": [
+    "Quality of Life > Trackers > Instance limits"
+   ]
+  },
+  {
+   "id": "maps.perHour",
+   "kind": "slider",
+   "label": "Instances per hour",
+   "at": [
+    "Quality of Life > Trackers > Instance limits"
+   ]
+  },
+  {
+   "id": "maps.reveal",
+   "kind": "dropdown",
+   "label": "Unexplored areas",
+   "at": [
+    "Map > Zones > Zones"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.auctioneer",
+   "kind": "toggle",
+   "label": "Auctioneers",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.banker",
+   "kind": "toggle",
+   "label": "Bankers",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.battlemaster",
+   "kind": "toggle",
+   "label": "Battlemasters",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.class",
+   "kind": "toggle",
+   "label": "Class trainers",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.mailbox",
+   "kind": "toggle",
+   "label": "Mailboxes",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.repair",
+   "kind": "toggle",
+   "label": "Repair",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.spirithealer",
+   "kind": "toggle",
+   "label": "Spirit healers",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.stablemaster",
+   "kind": "toggle",
+   "label": "Stable masters",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.trainer",
+   "kind": "toggle",
+   "label": "Profession trainers",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.vendor",
+   "kind": "toggle",
+   "label": "Vendors",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.weapon",
+   "kind": "toggle",
+   "label": "Weapon masters",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.serviceMinimap",
+   "kind": "toggle",
+   "label": "Service icons on the minimap",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.servicePins",
+   "kind": "toggle",
+   "label": "Show NPC services",
+   "at": [
+    "Map > Rares & travel > NPC services"
+   ]
+  },
+  {
+   "id": "maps.taxiPins",
+   "kind": "toggle",
+   "label": "Flight masters",
+   "at": [
+    "Map > Rares & travel > Dungeons and travel"
+   ]
+  },
+  {
+   "id": "maps.travelMinimap",
+   "kind": "toggle",
+   "label": "Travel icons on the minimap",
+   "at": [
+    "Map > Rares & travel > Dungeons and travel"
+   ]
+  },
+  {
+   "id": "maps.zoneLevels",
+   "kind": "toggle",
+   "label": "Zone level ranges",
+   "at": [
+    "Map > Zones > Zones"
+   ]
+  },
+  {
+   "id": "nav.alertBanner",
+   "kind": "toggle",
+   "label": "Show a banner",
+   "at": [
+    "Guide > Arrow & routes > Along the route"
+   ]
+  },
+  {
+   "id": "nav.alertFlash",
+   "kind": "toggle",
+   "label": "Flash the taskbar icon",
+   "at": [
+    "Guide > Arrow & routes > Along the route"
+   ]
+  },
+  {
+   "id": "nav.alertSound",
+   "kind": "toggle",
+   "label": "Play the transport's sound",
+   "at": [
+    "Guide > Arrow & routes > Along the route"
+   ]
+  },
+  {
+   "id": "nav.alerts",
+   "kind": "toggle",
+   "label": "Transport alerts",
+   "at": [
+    "Guide > Arrow & routes > Along the route",
+    "Quality of Life > Travel > Along the route"
+   ]
+  },
+  {
+   "id": "nav.answerTomTom",
+   "kind": "toggle",
+   "label": "Let other addons set waypoints",
+   "at": [
+    "Integrations > TomTom"
+   ]
+  },
+  {
+   "id": "nav.arrivalSound",
+   "kind": "toggle",
+   "label": "Arrival sound",
+   "at": [
+    "Guide > Arrow & routes > Arrow"
+   ]
+  },
+  {
+   "id": "nav.arrow",
+   "kind": "toggle",
+   "label": "Show arrow",
+   "at": [
+    "Guide > Arrow & routes > Arrow"
+   ]
+  },
+  {
+   "id": "nav.arrowAlpha",
+   "kind": "slider",
+   "label": "Arrow opacity",
+   "at": [
+    "Appearance > Arrow > Arrow"
+   ]
+  },
+  {
+   "id": "nav.arrowColor",
+   "kind": "color",
+   "label": "Arrow colour",
+   "at": [
+    "Appearance > Arrow > Colours"
+   ]
+  },
+  {
+   "id": "nav.arrowEta",
+   "kind": "toggle",
+   "label": "Arrival time",
+   "at": [
+    "Guide > Arrow & routes > Arrow"
+   ]
+  },
+  {
+   "id": "nav.arrowNearColor",
+   "kind": "color",
+   "label": "Arrival colour",
+   "at": [
+    "Appearance > Arrow > Colours"
+   ]
+  },
+  {
+   "id": "nav.arrowScale",
+   "kind": "slider",
+   "label": "Arrow scale",
+   "at": [
+    "Appearance > Arrow > Arrow"
+   ]
+  },
+  {
+   "id": "nav.arrowStyle",
+   "kind": "dropdown",
+   "label": "Arrow style",
+   "at": [
+    "Appearance > Arrow > Arrow"
+   ]
+  },
+  {
+   "id": "nav.blizzardWaypoint",
+   "kind": "toggle",
+   "label": "Blizzard waypoint",
+   "at": [
+    "Guide > Arrow & routes > Other waypoints"
+   ]
+  },
+  {
+   "id": "nav.castPrompt",
+   "kind": "toggle",
+   "label": "Travel button",
+   "at": [
+    "Guide > Arrow & routes > Along the route",
+    "Quality of Life > Travel > Along the route"
+   ]
+  },
+  {
+   "id": "nav.distanceUnit",
+   "kind": "dropdown",
+   "label": "Distances",
+   "at": [
+    "Guide > Arrow & routes > Arrow"
+   ]
+  },
+  {
+   "id": "nav.followTomTom",
+   "kind": "toggle",
+   "label": "Follow TomTom's arrow",
+   "at": [
+    "Integrations > TomTom"
+   ]
+  },
+  {
+   "id": "nav.hideArrowWithGuide",
+   "kind": "toggle",
+   "label": "Hide the arrow with the guide",
+   "at": [
+    "Guide > Arrow & routes > Arrow"
+   ]
+  },
+  {
+   "id": "nav.journeySteps",
+   "kind": "toggle",
+   "label": "Show the journey",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.lineStyle",
+   "kind": "dropdown",
+   "label": "Line style",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.mapIcons",
+   "kind": "dropdown",
+   "label": "Icon pack",
+   "at": [
+    "Appearance > Arrow > Map icons"
+   ]
+  },
+  {
+   "id": "nav.mapPlan",
+   "kind": "toggle",
+   "label": "Shift-click a map to go there",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.minimapIconSize",
+   "kind": "slider",
+   "label": "Minimap icon size",
+   "at": [
+    "Appearance > Arrow > Map icons"
+   ]
+  },
+  {
+   "id": "nav.minimapPins",
+   "kind": "toggle",
+   "label": "Guide pin on the minimap",
+   "at": [
+    "Map > Guide & quests > Guide"
+   ]
+  },
+  {
+   "id": "nav.minimapRoute",
+   "kind": "toggle",
+   "label": "Route line on the minimap",
+   "at": [
+    "Map > Guide & quests > Guide"
+   ]
+  },
+  {
+   "id": "nav.navRouting",
+   "kind": "toggle",
+   "label": "Walk real paths",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.nearbyButton",
+   "kind": "toggle",
+   "label": "Nearby services button",
+   "at": [
+    "Guide > Arrow & routes > Routes",
+    "Quality of Life > Travel > Nearby services"
+   ]
+  },
+  {
+   "id": "nav.nearbyMenu",
+   "kind": "toggle",
+   "label": "Nearby services in map menus",
+   "at": [
+    "Guide > Arrow & routes > Routes",
+    "Quality of Life > Travel > Nearby services"
+   ]
+  },
+  {
+   "id": "nav.routeLines",
+   "kind": "toggle",
+   "label": "Route lines",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.routeStyle",
+   "kind": "dropdown",
+   "label": "Route style",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.shareTransit",
+   "kind": "toggle",
+   "label": "Share boat times",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.spfHandoff",
+   "kind": "toggle",
+   "label": "Hand guiding to Shortest Path Forever",
+   "at": [
+    "Integrations > Shortest Path Forever"
+   ]
+  },
+  {
+   "id": "nav.teleports",
+   "kind": "toggle",
+   "label": "Class teleports",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.tomtom",
+   "kind": "toggle",
+   "label": "Mirror to TomTom",
+   "at": [
+    "Guide > Arrow & routes > Other waypoints"
+   ]
+  },
+  {
+   "id": "nav.trailDots",
+   "kind": "toggle",
+   "label": "Trail dots along the travel route",
+   "at": [
+    "Map > Guide & quests > Guide"
+   ]
+  },
+  {
+   "id": "nav.travel",
+   "kind": "toggle",
+   "label": "Plan travel routes",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.upcomingPins",
+   "kind": "toggle",
+   "label": "Numbered pins for the steps ahead",
+   "at": [
+    "Map > Guide & quests > Guide"
+   ]
+  },
+  {
+   "id": "nav.useTomTomArrow",
+   "kind": "toggle",
+   "label": "Use TomTom's arrow",
+   "at": [
+    "Guide > Arrow & routes > Other waypoints"
+   ]
+  },
+  {
+   "id": "nav.worldPins",
+   "kind": "toggle",
+   "label": "Guide pins on the world map",
+   "at": [
+    "Map > Guide & quests > Guide"
+   ]
+  },
+  {
+   "id": "party.chat",
+   "kind": "toggle",
+   "label": "Tell my party about objectives and ready quests",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.chatEcho",
+   "kind": "toggle",
+   "label": "Show my own lines in my chat too",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.chatHideOthers",
+   "kind": "toggle",
+   "label": "Hide other players' Polestar lines",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.chatLoot",
+   "kind": "toggle",
+   "label": "Tell my party when I loot an item that starts a quest",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.chatOnlyNeeded",
+   "kind": "toggle",
+   "label": "Only when someone in the party doesn't have Polestar",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.lootNeeds",
+   "kind": "toggle",
+   "label": "Say who still needs quest loot",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.panel",
+   "kind": "toggle",
+   "label": "Party panel",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.share",
+   "kind": "toggle",
+   "label": "Share my quest progress with my party",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.show",
+   "kind": "toggle",
+   "label": "Show my party's progress in the guide",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.waitForGroup",
+   "kind": "toggle",
+   "label": "Wait for the group",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "qol.acceptPartyFriends",
+   "kind": "toggle",
+   "label": "Join friends' parties",
+   "at": [
+    "Quality of Life > Social > Requests"
+   ]
+  },
+  {
+   "id": "qol.acceptResurrect",
+   "kind": "toggle",
+   "label": "Accept resurrections",
+   "at": [
+    "Quality of Life > Social > Requests"
+   ]
+  },
+  {
+   "id": "qol.acceptSummon",
+   "kind": "toggle",
+   "label": "Accept summons",
+   "at": [
+    "Quality of Life > Social > Requests"
+   ]
+  },
+  {
+   "id": "qol.autoBind",
+   "kind": "toggle",
+   "label": "Set your home at the guide's inn",
+   "at": [
+    "Quality of Life > Travel > Hearthstone"
+   ]
+  },
+  {
+   "id": "qol.autoReleasePvP",
+   "kind": "toggle",
+   "label": "Release in battlegrounds",
+   "at": [
+    "Quality of Life > Travel > Death"
+   ]
+  },
+  {
+   "id": "qol.autoRepair",
+   "kind": "toggle",
+   "label": "Repair",
+   "at": [
+    "Quality of Life > Vendors > Merchants"
+   ]
+  },
+  {
+   "id": "qol.availableQuests",
+   "kind": "toggle",
+   "label": "Available quests",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.bagGlow",
+   "kind": "toggle",
+   "label": "Highlight the step's item in your bags",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.bagSpace",
+   "kind": "toggle",
+   "label": "Bag space",
+   "at": [
+    "Quality of Life > Vendors > Bags"
+   ]
+  },
+  {
+   "id": "qol.bagsLow",
+   "kind": "slider",
+   "label": "Nearly full at",
+   "at": [
+    "Quality of Life > Vendors > Bags"
+   ]
+  },
+  {
+   "id": "qol.breathWarning",
+   "kind": "toggle",
+   "label": "Warn when out of breath",
+   "at": [
+    "Quality of Life > Travel > Death"
+   ]
+  },
+  {
+   "id": "qol.buttonScale",
+   "kind": "slider",
+   "label": "Button size",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.buttonTextSide",
+   "kind": "dropdown",
+   "label": "Target name position",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.buyGoals",
+   "kind": "toggle",
+   "label": "Buy for the guide",
+   "at": [
+    "Quality of Life > Vendors > Merchants"
+   ]
+  },
+  {
+   "id": "qol.deathHelper",
+   "kind": "toggle",
+   "label": "Corpse or Spirit Healer",
+   "at": [
+    "Quality of Life > Travel > Death"
+   ]
+  },
+  {
+   "id": "qol.declineDuels",
+   "kind": "toggle",
+   "label": "Decline duels",
+   "at": [
+    "Quality of Life > Social > Blocking"
+   ]
+  },
+  {
+   "id": "qol.declineGuildInvites",
+   "kind": "toggle",
+   "label": "Decline guild invitations",
+   "at": [
+    "Quality of Life > Social > Blocking"
+   ]
+  },
+  {
+   "id": "qol.declinePartyStrangers",
+   "kind": "toggle",
+   "label": "Decline other party invitations",
+   "at": [
+    "Quality of Life > Social > Blocking"
+   ]
+  },
+  {
+   "id": "qol.fastLoot",
+   "kind": "toggle",
+   "label": "Faster auto-loot",
+   "at": [
+    "Questing > Quests > Faster questing",
+    "Quality of Life > Quests > Faster questing"
+   ]
+  },
+  {
+   "id": "qol.flightAutoOpen",
+   "kind": "toggle",
+   "label": "Open the flight map",
+   "at": [
+    "Quality of Life > Travel > Flight masters"
+   ]
+  },
+  {
+   "id": "qol.flightHighlight",
+   "kind": "toggle",
+   "label": "Mark the route's destination",
+   "at": [
+    "Quality of Life > Travel > Flight masters"
+   ]
+  },
+  {
+   "id": "qol.guideDim",
+   "kind": "toggle",
+   "label": "Dim other quests",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.guideHighlight",
+   "kind": "toggle",
+   "label": "Highlight step quests",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.guideNameTarget",
+   "kind": "toggle",
+   "label": "Click objectives to target",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.hearthButton",
+   "kind": "toggle",
+   "label": "Hearthstone button",
+   "at": [
+    "Questing > Buttons > Action buttons",
+    "Quality of Life > Travel > Hearthstone"
+   ]
+  },
+  {
+   "id": "qol.hideErrors",
+   "kind": "toggle",
+   "label": "Hide combat errors",
+   "at": [
+    "Questing > Quests > Faster questing",
+    "Quality of Life > Quests > Faster questing"
+   ]
+  },
+  {
+   "id": "qol.hideQuestTracker",
+   "kind": "toggle",
+   "label": "Hide the game's quest tracker",
+   "at": [
+    "Questing > Quests > Tooltips and quest log",
+    "Quality of Life > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.instantQuestText",
+   "kind": "toggle",
+   "label": "Instant quest text",
+   "at": [
+    "Questing > Quests > Faster questing",
+    "Quality of Life > Quests > Faster questing"
+   ]
+  },
+  {
+   "id": "qol.itemButton",
+   "kind": "toggle",
+   "label": "Quest item button",
+   "at": [
+    "Questing > Buttons > Action buttons",
+    "Quality of Life > Quests > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.itemMarks",
+   "kind": "toggle",
+   "label": "Junk and keep marks",
+   "at": [
+    "Quality of Life > Vendors > Bags"
+   ]
+  },
+  {
+   "id": "qol.lowLevelQuests",
+   "kind": "toggle",
+   "label": "Low-level quests",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.mapObjectives",
+   "kind": "toggle",
+   "label": "World map objectives",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.markMob",
+   "kind": "dropdown",
+   "label": "Icon on mobs",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.markNpc",
+   "kind": "dropdown",
+   "label": "Icon on NPCs",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.markTarget",
+   "kind": "toggle",
+   "label": "Mark what they target",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.minimapObjectives",
+   "kind": "toggle",
+   "label": "Minimap markers",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.nameplateIconSide",
+   "kind": "dropdown",
+   "label": "Nameplate icon position",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.nameplateIcons",
+   "kind": "toggle",
+   "label": "Nameplate icons",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.objectiveAreaAlpha",
+   "kind": "slider",
+   "label": "Area opacity",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.objectiveSpots",
+   "kind": "dropdown",
+   "label": "Objective spots on the map",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.pingTarget",
+   "kind": "toggle",
+   "label": "Ping what they target",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.questBagMarks",
+   "kind": "toggle",
+   "label": "Quest marks in bags",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.questDB",
+   "kind": "toggle",
+   "label": "Quest database",
+   "at": [
+    "Questing > Quests > Quest database"
+   ]
+  },
+  {
+   "id": "qol.questLevelWindow",
+   "kind": "slider",
+   "label": "Quests above your level",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.questLevels",
+   "kind": "toggle",
+   "label": "Quest levels",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.questMarkerSize",
+   "kind": "slider",
+   "label": "Quest marker size",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.questSellWarning",
+   "kind": "toggle",
+   "label": "Offer to buy back quest items",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.questTimerAlerts",
+   "kind": "toggle",
+   "label": "Timed quest alerts",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.questTooltips",
+   "kind": "toggle",
+   "label": "Quest tooltips",
+   "at": [
+    "Questing > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.rareButton",
+   "kind": "toggle",
+   "label": "Rare button",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.repairGuild",
+   "kind": "toggle",
+   "label": "Guild bank first",
+   "at": [
+    "Quality of Life > Vendors > Merchants"
+   ]
+  },
+  {
+   "id": "qol.restock",
+   "kind": "toggle",
+   "label": "Restock button",
+   "at": [
+    "Quality of Life > Vendors > Restock"
+   ]
+  },
+  {
+   "id": "qol.rewardAutoPick",
+   "kind": "toggle",
+   "label": "Take the best reward",
+   "at": [
+    "Questing > Rewards & gear > Quest rewards",
+    "Quality of Life > Quests > Quest rewards"
+   ]
+  },
+  {
+   "id": "qol.rewardEquip",
+   "kind": "toggle",
+   "label": "Wear reward upgrades",
+   "at": [
+    "Questing > Rewards & gear > Quest rewards",
+    "Quality of Life > Quests > Quest rewards"
+   ]
+  },
+  {
+   "id": "qol.rewardHighlight",
+   "kind": "toggle",
+   "label": "Mark quest rewards",
+   "at": [
+    "Questing > Rewards & gear > Quest rewards"
+   ]
+  },
+  {
+   "id": "qol.ridingReminder",
+   "kind": "toggle",
+   "label": "Riding reminder",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "qol.sellJunk",
+   "kind": "toggle",
+   "label": "Sell grey items",
+   "at": [
+    "Quality of Life > Vendors > Merchants"
+   ]
+  },
+  {
+   "id": "qol.skipGossip",
+   "kind": "toggle",
+   "label": "Skip single-option gossip",
+   "at": [
+    "Questing > Quests > Faster questing",
+    "Quality of Life > Quests > Faster questing"
+   ]
+  },
+  {
+   "id": "qol.stepGossip",
+   "kind": "toggle",
+   "label": "Pick what the step asks for",
+   "at": [
+    "Questing > Quests > Faster questing"
+   ]
+  },
+  {
+   "id": "qol.stepInteract",
+   "kind": "toggle",
+   "label": "Step key talks and loots",
+   "at": [
+    "Questing > Buttons > Action buttons",
+    "Quality of Life > Quests > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.targetAnnounce",
+   "kind": "toggle",
+   "label": "Name new targets in chat",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.targetButton",
+   "kind": "toggle",
+   "label": "Target button",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.targetPlate",
+   "kind": "toggle",
+   "label": "Show who it targets",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.trainAll",
+   "kind": "toggle",
+   "label": "Learn new spells",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "qol.turnInMarkers",
+   "kind": "toggle",
+   "label": "Turn-ins",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.wearOffer",
+   "kind": "toggle",
+   "label": "Offer gear upgrades",
+   "at": [
+    "Questing > Rewards & gear > Loot and merchants"
+   ]
+  },
+  {
+   "id": "qol.xpTargetMark",
+   "kind": "toggle",
+   "label": "Guide level on the XP bar",
+   "at": [
+    "Quality of Life > Trackers > Experience"
+   ]
+  },
+  {
+   "id": "qol.xpTracker",
+   "kind": "toggle",
+   "label": "XP tracker",
+   "at": [
+    "Quality of Life > Trackers > Experience"
+   ]
+  },
+  {
+   "id": "rares.alerts",
+   "kind": "toggle",
+   "label": "Alert for rares",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.combatAlerts",
+   "kind": "toggle",
+   "label": "Alert during combat",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.cooldown",
+   "kind": "slider",
+   "label": "Once per rare every",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.enabled",
+   "kind": "toggle",
+   "label": "Rares",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.founder",
+   "kind": "toggle",
+   "label": "Say when Polestar's founder is nearby",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.hideGrey",
+   "kind": "toggle",
+   "label": "Hide rares below your level",
+   "at": [
+    "Map > Rares & travel > Rares and treasures"
+   ]
+  },
+  {
+   "id": "rares.minimapRares",
+   "kind": "toggle",
+   "label": "Rares on the minimap",
+   "at": [
+    "Map > Rares & travel > Rares and treasures"
+   ]
+  },
+  {
+   "id": "rares.minimapTreasures",
+   "kind": "toggle",
+   "label": "Treasures on the minimap",
+   "at": [
+    "Map > Rares & travel > Rares and treasures"
+   ]
+  },
+  {
+   "id": "rares.mouseover",
+   "kind": "toggle",
+   "label": "Under the cursor",
+   "at": [
+    "Discovery > Rares > How rares are noticed"
+   ]
+  },
+  {
+   "id": "rares.nameplates",
+   "kind": "toggle",
+   "label": "Nameplates",
+   "at": [
+    "Discovery > Rares > How rares are noticed"
+   ]
+  },
+  {
+   "id": "rares.sound",
+   "kind": "toggle",
+   "label": "Play a sound",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.soundKit",
+   "kind": "dropdown",
+   "label": "Sound",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.target",
+   "kind": "toggle",
+   "label": "Your target",
+   "at": [
+    "Discovery > Rares > How rares are noticed"
+   ]
+  },
+  {
+   "id": "rares.toastSeconds",
+   "kind": "slider",
+   "label": "Alert stays for",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.treasureAlerts",
+   "kind": "toggle",
+   "label": "Alert for treasures",
+   "at": [
+    "Discovery > Rares > When a rare shows up"
+   ]
+  },
+  {
+   "id": "rares.vignettes",
+   "kind": "toggle",
+   "label": "Minimap markers",
+   "at": [
+    "Discovery > Rares > How rares are noticed"
+   ]
+  },
+  {
+   "id": "rares.worldRares",
+   "kind": "toggle",
+   "label": "Rares on the world map",
+   "at": [
+    "Map > Rares & travel > Rares and treasures"
+   ]
+  },
+  {
+   "id": "rares.worldTreasures",
+   "kind": "toggle",
+   "label": "Treasures on the world map",
+   "at": [
+    "Map > Rares & travel > Rares and treasures"
+   ]
+  },
+  {
+   "id": "routePlan.questie",
+   "kind": "toggle",
+   "label": "Show planned turn-ins in Questie",
+   "at": [
+    "Integrations > Questie"
+   ]
+  },
+  {
+   "id": "ui.accent",
+   "kind": "color",
+   "label": "Accent colour",
+   "at": [
+    "Appearance > Colour & type > Accent"
+   ]
+  },
+  {
+   "id": "ui.backing",
+   "kind": "dropdown",
+   "label": "Backing",
+   "at": [
+    "Appearance > Windows > Guide window"
+   ]
+  },
+  {
+   "id": "ui.band",
+   "kind": "toggle",
+   "label": "Starlit band",
+   "at": [
+    "Appearance > Windows > Frame"
+   ]
+  },
+  {
+   "id": "ui.barShown",
+   "kind": "toggle",
+   "label": "Keep the bar shown",
+   "at": [
+    "Appearance > Windows > Guide window"
+   ]
+  },
+  {
+   "id": "ui.barsBottom",
+   "kind": "toggle",
+   "label": "Bar at the bottom",
+   "at": [
+    "Guide > Window > Position"
+   ]
+  },
+  {
+   "id": "ui.bgColor",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Appearance > Colour & type > Background"
+   ]
+  },
+  {
+   "id": "ui.bgOpacity",
+   "kind": "slider",
+   "label": "Background opacity",
+   "at": [
+    "Appearance > Colour & type > Background"
+   ]
+  },
+  {
+   "id": "ui.border",
+   "kind": "toggle",
+   "label": "Window border",
+   "at": [
+    "Appearance > Windows > Frame"
+   ]
+  },
+  {
+   "id": "ui.borderAccent",
+   "kind": "toggle",
+   "label": "Accent border",
+   "at": [
+    "Appearance > Windows > Frame"
+   ]
+  },
+  {
+   "id": "ui.borderColor",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Appearance > Windows > Frame"
+   ]
+  },
+  {
+   "id": "ui.borderSize",
+   "kind": "slider",
+   "label": "Border thickness",
+   "at": [
+    "Appearance > Windows > Frame"
+   ]
+  },
+  {
+   "id": "ui.brightness",
+   "kind": "slider",
+   "label": "Brightness",
+   "at": [
+    "Appearance > Colour & type > Background"
+   ]
+  },
+  {
+   "id": "ui.classAccent",
+   "kind": "toggle",
+   "label": "Class colour",
+   "at": [
+    "Appearance > Colour & type > Accent"
+   ]
+  },
+  {
+   "id": "ui.classCardSound",
+   "kind": "toggle",
+   "label": "Class quest chime",
+   "at": [
+    "Appearance > Colour & type > Type & motion"
+   ]
+  },
+  {
+   "id": "ui.combat",
+   "kind": "dropdown",
+   "label": "In combat",
+   "at": [
+    "Guide > Window > Combat"
+   ]
+  },
+  {
+   "id": "ui.compact",
+   "kind": "toggle",
+   "label": "Compact mode",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.font",
+   "kind": "dropdown",
+   "label": "Font",
+   "at": [
+    "Appearance > Colour & type > Type & motion"
+   ]
+  },
+  {
+   "id": "ui.gameMenuButton",
+   "kind": "toggle",
+   "label": "Button in the game menu",
+   "at": [
+    "Appearance > Windows > Menus"
+   ]
+  },
+  {
+   "id": "ui.growUp",
+   "kind": "toggle",
+   "label": "Grow upward",
+   "at": [
+    "Guide > Window > Position"
+   ]
+  },
+  {
+   "id": "ui.instance",
+   "kind": "dropdown",
+   "label": "In dungeons and battlegrounds",
+   "at": [
+    "Guide > Window > Dungeons and battlegrounds"
+   ]
+  },
+  {
+   "id": "ui.launcher",
+   "kind": "toggle",
+   "label": "Floating button",
+   "at": [
+    "Guide > Window > Show and hide"
+   ]
+  },
+  {
+   "id": "ui.lockHud",
+   "kind": "toggle",
+   "label": "Lock arrow and buttons",
+   "at": [
+    "Guide > Window > Position"
+   ]
+  },
+  {
+   "id": "ui.locked",
+   "kind": "toggle",
+   "label": "Lock window",
+   "at": [
+    "Guide > Window > Position"
+   ]
+  },
+  {
+   "id": "ui.matchAccent",
+   "kind": "toggle",
+   "label": "Match EllesmereUI accent",
+   "at": [
+    "Integrations > EllesmereUI"
+   ]
+  },
+  {
+   "id": "ui.matchFont",
+   "kind": "toggle",
+   "label": "Match EllesmereUI font",
+   "at": [
+    "Integrations > EllesmereUI"
+   ]
+  },
+  {
+   "id": "ui.maxHeight",
+   "kind": "slider",
+   "label": "Maximum height",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.menuScale",
+   "kind": "slider",
+   "label": "Menu scale",
+   "at": [
+    "Appearance > Windows > Menus"
+   ]
+  },
+  {
+   "id": "ui.newInForever",
+   "kind": "toggle",
+   "label": "Mark quests new in Forever",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.notesOpen",
+   "kind": "toggle",
+   "label": "Expand step tips",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.opacity",
+   "kind": "slider",
+   "label": "Window opacity",
+   "at": [
+    "Appearance > Windows > Guide window"
+   ]
+  },
+  {
+   "id": "ui.reduceMotion",
+   "kind": "toggle",
+   "label": "Reduce motion",
+   "at": [
+    "Appearance > Colour & type > Type & motion"
+   ]
+  },
+  {
+   "id": "ui.scale",
+   "kind": "slider",
+   "label": "Window scale",
+   "at": [
+    "Appearance > Windows > Guide window"
+   ]
+  },
+  {
+   "id": "ui.scheme",
+   "kind": "dropdown",
+   "label": "Colour scheme",
+   "at": [
+    "Appearance > Colour & type > Background"
+   ]
+  },
+  {
+   "id": "ui.shadow",
+   "kind": "toggle",
+   "label": "Window shadow",
+   "at": [
+    "Appearance > Windows > Frame"
+   ]
+  },
+  {
+   "id": "ui.showNotes",
+   "kind": "toggle",
+   "label": "Step tips",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.shown",
+   "kind": "toggle",
+   "label": "Show the window",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.skin",
+   "kind": "dropdown",
+   "label": "Skin",
+   "at": [
+    "Appearance > Windows > Frame"
+   ]
+  },
+  {
+   "id": "ui.style",
+   "kind": "dropdown",
+   "label": "Style",
+   "at": [
+    "Appearance > Windows > Guide window"
+   ]
+  },
+  {
+   "id": "ui.textSize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Appearance > Colour & type > Type & motion"
+   ]
+  },
+  {
+   "id": "ui.upcoming",
+   "kind": "slider",
+   "label": "Upcoming steps",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.upcomingOpen",
+   "kind": "toggle",
+   "label": "Expand Up next",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.wholeStep",
+   "kind": "toggle",
+   "label": "Show the whole step",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "ui.width",
+   "kind": "slider",
+   "label": "Width",
+   "at": [
+    "Appearance > Windows > Guide window"
+   ]
+  }
+ ],
+ "0.3.7": [
+  {
+   "id": "action:POLESTAR_HIDE",
+   "kind": "binding",
+   "label": "Hide/show Polestar",
+   "at": [
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "behavior.whileHereFlights",
+   "kind": "toggle",
+   "label": "Flight paths you pass",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "label:Forget kept ranks",
+   "kind": "button",
+   "label": "Forget kept ranks",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "label:Keep the arrow when hidden",
+   "kind": "toggle",
+   "label": "Keep the arrow when hidden",
+   "at": [
+    "Guide > Window > Show and hide"
+   ]
+  },
+  {
+   "id": "nav.detourCaption",
+   "kind": "toggle",
+   "label": "Detour captions",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "qol.boostedRest",
+   "kind": "toggle",
+   "label": "Boosted Rest status",
+   "at": [
+    "Quality of Life > Trackers > Experience"
+   ]
+  },
+  {
+   "id": "qol.flightAutoTake",
+   "kind": "toggle",
+   "label": "Take the marked flight",
+   "at": [
+    "Quality of Life > Travel > Flight masters"
+   ]
+  },
+  {
+   "id": "qol.instanceTrack",
+   "kind": "toggle",
+   "label": "Track only dungeon quests in dungeons",
+   "at": [
+    "Questing > Quests > Tooltips and quest log",
+    "Quality of Life > Quests > Tooltips and quest log"
+   ]
+  },
+  {
+   "id": "qol.levelUpSpells",
+   "kind": "toggle",
+   "label": "New spells at level-up",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "qol.oldRanks",
+   "kind": "toggle",
+   "label": "Old ranks on your bars",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "qol.questLoot",
+   "kind": "toggle",
+   "label": "Show quest-starting loot",
+   "at": [
+    "Questing > Buttons > Action buttons",
+    "Quality of Life > Quests > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.trainAllButton",
+   "kind": "toggle",
+   "label": "Train all button",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "update.card",
+   "kind": "toggle",
+   "label": "Tell me when a newer Polestar is out",
+   "at": [
+    "Guide > Window > What it shows"
+   ]
+  },
+  {
+   "id": "update.probe",
+   "kind": "toggle",
+   "label": "Ask other players' Polestar which version it is",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  }
+ ],
+ "0.4.0": [],
+ "0.4.1": [
+  {
+   "id": "maps.flightArcade",
+   "kind": "toggle",
+   "label": "Offer Freedoom Arcade on flights",
+   "at": [
+    "Integrations > Freedoom Arcade"
+   ]
+  }
+ ],
+ "0.4.3": [
+  {
+   "id": "arcade.game",
+   "kind": "dropdown",
+   "label": "Game on flights",
+   "at": [
+    "Integrations > Flight arcade"
+   ]
+  },
+  {
+   "id": "ui.outlevelNotice",
+   "kind": "toggle",
+   "label": "Say when I've outlevelled a guide",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  }
+ ],
+ "0.4.5": [
+  {
+   "id": "action:POLESTAR_GF_ANNOUNCE",
+   "kind": "binding",
+   "label": "Announce my search",
+   "at": [
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_GOODBYE",
+   "kind": "binding",
+   "label": "Goodbye and leave",
+   "at": [
+    "Group Finder > Messages > Goodbye"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_HELLO",
+   "kind": "binding",
+   "label": "Say hello to the group",
+   "at": [
+    "Group Finder > Messages > Hello"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_PANEL",
+   "kind": "binding",
+   "label": "Group Finder panel",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_SEARCH",
+   "kind": "binding",
+   "label": "Find a group",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "behavior.whileHereFlightSeconds",
+   "kind": "slider",
+   "label": "Flight paths: how far out of your way",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereOtherTabs",
+   "kind": "toggle",
+   "label": "Items for your other guides",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereToast",
+   "kind": "toggle",
+   "label": "Toast for a new suggestion",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "free.group",
+   "kind": "dropdown",
+   "label": "Group and dungeon quests",
+   "at": [
+    "Questing > Group > Group"
+   ]
+  },
+  {
+   "id": "free.sound",
+   "kind": "toggle",
+   "label": "Free mode",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "groupFinder.acceptAll",
+   "kind": "toggle",
+   "label": "All languages",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.announceMsg",
+   "kind": "text",
+   "label": "Announce message",
+   "at": [
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "groupFinder.announceOn",
+   "kind": "toggle",
+   "label": "Show Announce",
+   "at": [
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "groupFinder.announceTo",
+   "kind": "dropdown",
+   "label": "Announce in",
+   "at": [
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "groupFinder.askMsg",
+   "kind": "text",
+   "label": "Ask to join message",
+   "at": [
+    "Group Finder > Messages > Ask to join"
+   ]
+  },
+  {
+   "id": "groupFinder.askOn",
+   "kind": "toggle",
+   "label": "Whisper when I ask to join",
+   "at": [
+    "Group Finder > Messages > Ask to join"
+   ]
+  },
+  {
+   "id": "groupFinder.autoGroup",
+   "kind": "toggle",
+   "label": "Group automatically (same quest)",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.autoReply",
+   "kind": "toggle",
+   "label": "Let others find me when they search",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.autoRetry",
+   "kind": "toggle",
+   "label": "Keep searching until someone is found",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.enabled",
+   "kind": "toggle",
+   "label": "Enable the group finder",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.goodbyeOn",
+   "kind": "toggle",
+   "label": "Say goodbye when I leave",
+   "at": [
+    "Group Finder > Messages > Goodbye"
+   ]
+  },
+  {
+   "id": "groupFinder.helloMsg",
+   "kind": "text",
+   "label": "Hello message",
+   "at": [
+    "Group Finder > Messages > Hello"
+   ]
+  },
+  {
+   "id": "groupFinder.helloOn",
+   "kind": "toggle",
+   "label": "Offer to say hello",
+   "at": [
+    "Group Finder > Messages > Hello"
+   ]
+  },
+  {
+   "id": "groupFinder.inviteMsg",
+   "kind": "text",
+   "label": "Invite message",
+   "at": [
+    "Group Finder > Messages > Invite"
+   ]
+  },
+  {
+   "id": "groupFinder.inviteOn",
+   "kind": "toggle",
+   "label": "Whisper when I invite",
+   "at": [
+    "Group Finder > Messages > Invite"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.c",
+   "kind": "toggle",
+   "label": "Chinese (Simplified)",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.d",
+   "kind": "toggle",
+   "label": "German",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.e",
+   "kind": "toggle",
+   "label": "English",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.f",
+   "kind": "toggle",
+   "label": "French",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.i",
+   "kind": "toggle",
+   "label": "Italian",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.k",
+   "kind": "toggle",
+   "label": "Korean",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.p",
+   "kind": "toggle",
+   "label": "Portuguese",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.r",
+   "kind": "toggle",
+   "label": "Russian",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.s",
+   "kind": "toggle",
+   "label": "Spanish",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.t",
+   "kind": "toggle",
+   "label": "Chinese (Traditional)",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.leaveMsg",
+   "kind": "text",
+   "label": "Goodbye message",
+   "at": [
+    "Group Finder > Messages > Goodbye"
+   ]
+  },
+  {
+   "id": "groupFinder.openNear",
+   "kind": "toggle",
+   "label": "Open the finder near my quest",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.partyBox",
+   "kind": "toggle",
+   "label": "Messages and the message box",
+   "at": [
+    "Group Finder > Messages > Message box"
+   ]
+  },
+  {
+   "id": "groupFinder.partyBoxStyle",
+   "kind": "cards",
+   "label": "Style",
+   "at": [
+    "Group Finder > Messages > Message box"
+   ]
+  },
+  {
+   "id": "groupFinder.shareCoords",
+   "kind": "toggle",
+   "label": "Show others my distance",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "guideWindow.cardsPlace",
+   "kind": "dropdown",
+   "label": "Cards",
+   "at": [
+    "Guide window > Parts > Up next"
+   ]
+  },
+  {
+   "id": "label:Introduction",
+   "kind": "button",
+   "label": "Introduction",
+   "at": [
+    "Ground trail > Trail > Looks"
+   ]
+  },
+  {
+   "id": "label:Look",
+   "kind": "dropdown",
+   "label": "Look",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "label:Marked items",
+   "kind": "button",
+   "label": "Marked items",
+   "at": [
+    "Quality of Life > Vendors > Bags"
+   ]
+  },
+  {
+   "id": "label:Reset ground trail",
+   "kind": "button",
+   "label": "Reset ground trail",
+   "at": [
+    "Ground trail > Trail > Looks"
+   ]
+  },
+  {
+   "id": "label:Save custom look",
+   "kind": "button",
+   "label": "Save custom look",
+   "at": [
+    "Ground trail > Trail > Looks"
+   ]
+  },
+  {
+   "id": "label:Shopping list",
+   "kind": "button",
+   "label": "Shopping list",
+   "at": [
+    "Guide > Automation > Profession guides"
+   ]
+  },
+  {
+   "id": "label:The trail's waypoint is off. The trail reads the camera's angle from it, and without it the trail is drawn short once you have moved the camera.",
+   "kind": "button",
+   "label": "The trail's waypoint is off. The trail reads the camera's angle from it, and without it the trail is drawn short once you have moved the camera.",
+   "at": [
+    "Ground trail > Trail > The trail cannot read the camera"
+   ]
+  },
+  {
+   "id": "lookup.ctrlAltClick",
+   "kind": "toggle",
+   "label": "Require Ctrl+Alt-click",
+   "at": [
+    "Discovery > Lookup > How to get anything"
+   ]
+  },
+  {
+   "id": "nav.dangerLine",
+   "kind": "toggle",
+   "label": "Danger lines",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.liminalScroll",
+   "kind": "toggle",
+   "label": "Liminal Passage tips",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.worldTrail",
+   "kind": "toggle",
+   "label": "Ground trail",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailAhead",
+   "kind": "slider",
+   "label": "Starts ahead of you",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailColor",
+   "kind": "dropdown",
+   "label": "Sparkle colour",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailFade",
+   "kind": "slider",
+   "label": "Fades away",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailFlow",
+   "kind": "slider",
+   "label": "Flow toward goal",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailGap",
+   "kind": "slider",
+   "label": "Sparkle spacing",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailIndoors",
+   "kind": "toggle",
+   "label": "Show indoors",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailIntensity",
+   "kind": "slider",
+   "label": "Brightness",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailLength",
+   "kind": "slider",
+   "label": "Maximum length",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailLift",
+   "kind": "slider",
+   "label": "Height offset",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailMax",
+   "kind": "slider",
+   "label": "Most sparkles shown",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailSight",
+   "kind": "toggle",
+   "label": "Fit to view",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailSize",
+   "kind": "slider",
+   "label": "Sparkle size",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailSubtlety",
+   "kind": "slider",
+   "label": "Sparkle subtlety",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailWaypoint",
+   "kind": "toggle",
+   "label": "Use the game's waypoint for the trail",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailWidth",
+   "kind": "slider",
+   "label": "Width at your feet",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "pause.lasts",
+   "kind": "dropdown",
+   "label": "A pause outside a dungeon lasts",
+   "at": [
+    "Guide > While you play > Pause"
+   ]
+  },
+  {
+   "id": "qol.autoReplaceEnchant",
+   "kind": "toggle",
+   "label": "Replace enchants without asking",
+   "at": [
+    "Quality of Life > Game > Game options"
+   ]
+  },
+  {
+   "id": "qol.breathWarningSound",
+   "kind": "toggle",
+   "label": "Breath warning",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "qol.buttonDock",
+   "kind": "toggle",
+   "label": "Dock to window",
+   "at": [
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "qol.hideButtonsWithGuide",
+   "kind": "toggle",
+   "label": "Hide the buttons with the guide",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.nameplateShow",
+   "kind": "dropdown",
+   "label": "Nameplate shows",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.questTimerSound",
+   "kind": "toggle",
+   "label": "Timed quest alerts",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "qol.targetMacro",
+   "kind": "toggle",
+   "label": "PolestarTarget macro",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "qol.trainerPanel",
+   "kind": "toggle",
+   "label": "Class trainer panel",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "qol.trainerSaveRiding",
+   "kind": "toggle",
+   "label": "Set aside gold for riding",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.style",
+   "kind": "dropdown",
+   "label": "Style",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "ui.compactParty",
+   "kind": "toggle",
+   "label": "Party line in compact mode",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "ui.gameMenuSound",
+   "kind": "toggle",
+   "label": "Game menu click",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "ui.goalDropChance",
+   "kind": "toggle",
+   "label": "Drop chance on goals",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "ui.guideEndSound",
+   "kind": "toggle",
+   "label": "Guide end chime",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "ui.sounds",
+   "kind": "toggle",
+   "label": "Polestar sounds",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  }
+ ],
+ "0.4.6": [
+  {
+   "id": "behavior.dungeons",
+   "kind": "dropdown",
+   "label": "Dungeons in my route",
+   "at": [
+    "Guide > Automation > Quests"
+   ]
+  }
+ ],
+ "0.4.4.2": [
+  {
+   "id": "action:CLICK PolestarStepButton:RightButton",
+   "kind": "binding",
+   "label": "Step button and ping",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "action:CLICK PolestarTargetButton:RightButton",
+   "kind": "binding",
+   "label": "Target and ping",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_PAUSE",
+   "kind": "binding",
+   "label": "Pause the guide",
+   "at": [
+    "Guide > While you play > Pause",
+    "Gamepad > Key bindings > The guide"
+   ]
+  },
+  {
+   "id": "behavior.experimentalGuides",
+   "kind": "toggle",
+   "label": "Show experimental guides",
+   "at": [
+    "Guide > Automation > Guides"
+   ]
+  },
+  {
+   "id": "behavior.whileHereDungeons",
+   "kind": "toggle",
+   "label": "Dungeon quests you pass",
+   "at": [
+    "Guide > While you play > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereGather",
+   "kind": "toggle",
+   "label": "Gathering spots",
+   "at": [
+    "Guide > While you play > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereRepairPercent",
+   "kind": "slider",
+   "label": "Repair: gear worn below",
+   "at": [
+    "Guide > While you play > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereSellSlots",
+   "kind": "slider",
+   "label": "Sell: fewer free bag slots than",
+   "at": [
+    "Guide > While you play > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "behavior.whileHereVendors",
+   "kind": "toggle",
+   "label": "Sell and repair reminders",
+   "at": [
+    "Guide > While you play > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "buttons.alpha",
+   "kind": "slider",
+   "label": "Combat opacity",
+   "at": [
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "buttons.backing",
+   "kind": "dropdown",
+   "label": "Background",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.backingColor",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.bagSize",
+   "kind": "slider",
+   "label": "Bag",
+   "at": [
+    "Buttons > Action buttons > Buttons"
+   ]
+  },
+  {
+   "id": "buttons.border",
+   "kind": "toggle",
+   "label": "Border",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.borderColor",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.borderSize",
+   "kind": "slider",
+   "label": "Thickness",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.cooldownText",
+   "kind": "toggle",
+   "label": "Cooldown numbers",
+   "at": [
+    "Buttons > Action buttons > Text"
+   ]
+  },
+  {
+   "id": "buttons.count",
+   "kind": "toggle",
+   "label": "Item count",
+   "at": [
+    "Buttons > Action buttons > Text"
+   ]
+  },
+  {
+   "id": "buttons.glow",
+   "kind": "toggle",
+   "label": "Glow when ready",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.glowColor",
+   "kind": "color",
+   "label": "Glow colour",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.hearthSize",
+   "kind": "slider",
+   "label": "Hearthstone",
+   "at": [
+    "Buttons > Action buttons > Buttons"
+   ]
+  },
+  {
+   "id": "buttons.hotkey",
+   "kind": "toggle",
+   "label": "Key binding",
+   "at": [
+    "Buttons > Action buttons > Text"
+   ]
+  },
+  {
+   "id": "buttons.hotkeyScale",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Buttons > Action buttons > Text"
+   ]
+  },
+  {
+   "id": "buttons.hoverColor",
+   "kind": "color",
+   "label": "Hover",
+   "at": [
+    "Buttons > Action buttons > Plate"
+   ]
+  },
+  {
+   "id": "buttons.idleAlpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "buttons.itemSize",
+   "kind": "slider",
+   "label": "Quest item",
+   "at": [
+    "Buttons > Action buttons > Buttons"
+   ]
+  },
+  {
+   "id": "buttons.labelOutline",
+   "kind": "dropdown",
+   "label": "Outline",
+   "at": [
+    "Buttons > Action buttons > Text"
+   ]
+  },
+  {
+   "id": "buttons.labelScale",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Buttons > Action buttons > Text"
+   ]
+  },
+  {
+   "id": "buttons.layout",
+   "kind": "dropdown",
+   "label": "Direction",
+   "at": [
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "buttons.listUp",
+   "kind": "toggle",
+   "label": "Target list upward",
+   "at": [
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "buttons.miniSize",
+   "kind": "slider",
+   "label": "Next names' icons",
+   "at": [
+    "Buttons > Action buttons > Text"
+   ]
+  },
+  {
+   "id": "buttons.padding",
+   "kind": "slider",
+   "label": "Icon inset",
+   "at": [
+    "Buttons > Action buttons > Buttons"
+   ]
+  },
+  {
+   "id": "buttons.rareSize",
+   "kind": "slider",
+   "label": "Rare",
+   "at": [
+    "Buttons > Action buttons > Buttons"
+   ]
+  },
+  {
+   "id": "buttons.spacing",
+   "kind": "slider",
+   "label": "Spacing",
+   "at": [
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "buttons.targetSize",
+   "kind": "slider",
+   "label": "Target",
+   "at": [
+    "Buttons > Action buttons > Buttons"
+   ]
+  },
+  {
+   "id": "free.details",
+   "kind": "toggle",
+   "label": "XP and drop rates",
+   "at": [
+    "Questing > Quests > Free mode"
+   ]
+  },
+  {
+   "id": "free.hints",
+   "kind": "toggle",
+   "label": "Zone hints",
+   "at": [
+    "Questing > Quests > Free mode"
+   ]
+  },
+  {
+   "id": "free.pick",
+   "kind": "dropdown",
+   "label": "Which quest first",
+   "at": [
+    "Questing > Quests > Free mode"
+   ]
+  },
+  {
+   "id": "gear.useFlbis",
+   "kind": "toggle",
+   "label": "Use Forever Leveling BiS when installed",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "guideWindow.allStepsButton",
+   "kind": "toggle",
+   "label": "All steps",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.animSpeed",
+   "kind": "slider",
+   "label": "Speed",
+   "at": [
+    "Guide window > Window > Behaviour"
+   ]
+  },
+  {
+   "id": "guideWindow.barTextSize",
+   "kind": "slider",
+   "label": "Bar text",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.bgColor",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Guide window > Window > Background"
+   ]
+  },
+  {
+   "id": "guideWindow.bgOpacity",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Guide window > Window > Background"
+   ]
+  },
+  {
+   "id": "guideWindow.border",
+   "kind": "toggle",
+   "label": "Border",
+   "at": [
+    "Guide window > Window > Background"
+   ]
+  },
+  {
+   "id": "guideWindow.checkSize",
+   "kind": "slider",
+   "label": "Tick boxes",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.chooseGuideButton",
+   "kind": "toggle",
+   "label": "Choose guide",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.combatAlpha",
+   "kind": "slider",
+   "label": "Combat opacity",
+   "at": [
+    "Guide window > Window > Behaviour"
+   ]
+  },
+  {
+   "id": "guideWindow.detailSize",
+   "kind": "slider",
+   "label": "Details",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.foldAnim",
+   "kind": "toggle",
+   "label": "Fold done goals",
+   "at": [
+    "Guide window > Window > Behaviour"
+   ]
+  },
+  {
+   "id": "guideWindow.foldDone",
+   "kind": "toggle",
+   "label": "Fold finished goals",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.glyphSize",
+   "kind": "slider",
+   "label": "Glyphs",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.goalSize",
+   "kind": "slider",
+   "label": "Goal size",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.guideTitle",
+   "kind": "toggle",
+   "label": "Guide title",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.handInButton",
+   "kind": "toggle",
+   "label": "Hand in finished quests",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.hideTaxi",
+   "kind": "toggle",
+   "label": "Hide on flights",
+   "at": [
+    "Guide window > Window > Behaviour"
+   ]
+  },
+  {
+   "id": "guideWindow.idleAlpha",
+   "kind": "slider",
+   "label": "Opacity when not pointed at",
+   "at": [
+    "Guide window > Window > Background"
+   ]
+  },
+  {
+   "id": "guideWindow.journeyStyle",
+   "kind": "dropdown",
+   "label": "Journey style",
+   "at": [
+    "Guide window > Parts > Up next"
+   ]
+  },
+  {
+   "id": "guideWindow.lastSteps",
+   "kind": "slider",
+   "label": "Steps before",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.leftOut",
+   "kind": "toggle",
+   "label": "Skipped quests line",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.lineSpacing",
+   "kind": "slider",
+   "label": "Line spacing",
+   "at": [
+    "Guide window > Parts > Step spacing"
+   ]
+  },
+  {
+   "id": "guideWindow.lookupButton",
+   "kind": "toggle",
+   "label": "Lookup",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.navHeight",
+   "kind": "slider",
+   "label": "Step bar height",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.noteSize",
+   "kind": "slider",
+   "label": "Tip size",
+   "at": [
+    "Guide window > Parts > Step tips"
+   ]
+  },
+  {
+   "id": "guideWindow.offRouteDungeons",
+   "kind": "toggle",
+   "label": "Count dungeon quests",
+   "at": [
+    "Guide window > Parts > Quest log notices"
+   ]
+  },
+  {
+   "id": "guideWindow.otherTabNear",
+   "kind": "toggle",
+   "label": "Other tab nearby",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.outline",
+   "kind": "dropdown",
+   "label": "Outline",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "guideWindow.pace",
+   "kind": "toggle",
+   "label": "Pace line",
+   "at": [
+    "Guide window > Parts > Progress & pace"
+   ]
+  },
+  {
+   "id": "guideWindow.padding",
+   "kind": "slider",
+   "label": "Padding",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "guideWindow.progress",
+   "kind": "toggle",
+   "label": "Progress bar",
+   "at": [
+    "Guide window > Parts > Progress & pace"
+   ]
+  },
+  {
+   "id": "guideWindow.progressColor",
+   "kind": "color",
+   "label": "Colour",
+   "at": [
+    "Guide window > Parts > Progress & pace"
+   ]
+  },
+  {
+   "id": "guideWindow.progressHeight",
+   "kind": "slider",
+   "label": "Thickness",
+   "at": [
+    "Guide window > Parts > Progress & pace"
+   ]
+  },
+  {
+   "id": "guideWindow.progressPct",
+   "kind": "toggle",
+   "label": "Percent",
+   "at": [
+    "Guide window > Parts > Progress & pace"
+   ]
+  },
+  {
+   "id": "guideWindow.questLogNotices",
+   "kind": "toggle",
+   "label": "Quest log notices",
+   "at": [
+    "Guide window > Parts > Quest log notices"
+   ]
+  },
+  {
+   "id": "guideWindow.quickSettingsButton",
+   "kind": "toggle",
+   "label": "Quick settings",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.reportButton",
+   "kind": "toggle",
+   "label": "Report",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.rowSpacing",
+   "kind": "slider",
+   "label": "Goal spacing",
+   "at": [
+    "Guide window > Parts > Step spacing"
+   ]
+  },
+  {
+   "id": "guideWindow.rules",
+   "kind": "toggle",
+   "label": "Dividers",
+   "at": [
+    "Guide window > Window > Background"
+   ]
+  },
+  {
+   "id": "guideWindow.settingsButton",
+   "kind": "toggle",
+   "label": "Settings",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.shade",
+   "kind": "slider",
+   "label": "Soft strength",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "guideWindow.skipButton",
+   "kind": "toggle",
+   "label": "Skip",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.stepAnim",
+   "kind": "toggle",
+   "label": "Step slide",
+   "at": [
+    "Guide window > Window > Behaviour"
+   ]
+  },
+  {
+   "id": "guideWindow.stepCount",
+   "kind": "toggle",
+   "label": "Step number",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.stillToDo",
+   "kind": "toggle",
+   "label": "Still to do",
+   "at": [
+    "Guide window > Parts > Still to do"
+   ]
+  },
+  {
+   "id": "guideWindow.tabHeight",
+   "kind": "slider",
+   "label": "Tab height",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.tabStyle",
+   "kind": "dropdown",
+   "label": "Tab style",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.tabs",
+   "kind": "toggle",
+   "label": "Tabs",
+   "at": [
+    "Guide window > Parts > Bars"
+   ]
+  },
+  {
+   "id": "guideWindow.targetBar",
+   "kind": "toggle",
+   "label": "Target bar",
+   "at": [
+    "Guide window > Parts > Target bar"
+   ]
+  },
+  {
+   "id": "guideWindow.targetBarColor",
+   "kind": "color",
+   "label": "Colour",
+   "at": [
+    "Guide window > Parts > Target bar"
+   ]
+  },
+  {
+   "id": "guideWindow.targetBarWidth",
+   "kind": "slider",
+   "label": "Width",
+   "at": [
+    "Guide window > Parts > Target bar"
+   ]
+  },
+  {
+   "id": "guideWindow.titleSize",
+   "kind": "slider",
+   "label": "Name size",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "guideWindow.upSize",
+   "kind": "slider",
+   "label": "Up next size",
+   "at": [
+    "Guide window > Parts > Up next"
+   ]
+  },
+  {
+   "id": "guideWindow.veil",
+   "kind": "slider",
+   "label": "Dark strength",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "guideWindow.xpLine",
+   "kind": "toggle",
+   "label": "XP line",
+   "at": [
+    "Guide window > Parts > Progress & pace"
+   ]
+  },
+  {
+   "id": "label:Adjust weights",
+   "kind": "button",
+   "label": "Adjust weights",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
+   "id": "label:Apply Coverage's layout",
+   "kind": "button",
+   "label": "Apply Coverage's layout",
+   "at": [
+    "Theme > Colour > Skin & accent"
+   ]
+  },
+  {
+   "id": "label:Button look",
+   "kind": "button",
+   "label": "Button look",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "label:Free mode",
+   "kind": "button",
+   "label": "Free mode",
+   "at": [
+    "Questing > Quests > Free mode"
+   ]
+  },
+  {
+   "id": "label:Increase game image quality",
+   "kind": "toggle",
+   "label": "Increase game image quality",
+   "at": [
+    "Quality of Life > Game > Game options"
+   ]
+  },
+  {
+   "id": "label:Its spot",
+   "kind": "button",
+   "label": "Its spot",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "label:Language",
+   "kind": "dropdown",
+   "label": "Language",
+   "at": [
+    "General >  > Language"
+   ]
+  },
+  {
+   "id": "label:Move frames",
+   "kind": "button",
+   "label": "Move frames",
+   "at": [
+    "Guide window > Window > Position"
+   ]
+  },
+  {
+   "id": "label:Pause",
+   "kind": "toggle",
+   "label": "Pause",
+   "at": [
+    "Guide > While you play > Pause"
+   ]
+  },
+  {
+   "id": "label:Placement",
+   "kind": "button",
+   "label": "Placement",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "label:Position",
+   "kind": "button",
+   "label": "Position",
+   "at": [
+    "Arrow > Look > Visibility",
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "label:Presets",
+   "kind": "cards",
+   "label": "Presets",
+   "at": [
+    "Guide window > Essentials > Presets",
+    "Map pins > Essentials > Presets",
+    "Route lines > Route > Sparkles",
+    "Buttons > Essentials > Presets",
+    "Alerts & toasts > Essentials > Presets",
+    "Trackers > Essentials > Presets"
+   ]
+  },
+  {
+   "id": "label:Reset all positions",
+   "kind": "button",
+   "label": "Reset all positions",
+   "at": [
+    "Guide window > Window > Position"
+   ]
+  },
+  {
+   "id": "label:Run a command",
+   "kind": "button",
+   "label": "Run a command",
+   "at": [
+    "Gamepad > Navigation > Your gamepad"
+   ]
+  },
+  {
+   "id": "label:Set Polestar up again",
+   "kind": "button",
+   "label": "Set Polestar up again",
+   "at": [
+    "Profiles > Profiles > Install & updates"
+   ]
+  },
+  {
+   "id": "label:Undo layout",
+   "kind": "button",
+   "label": "Undo layout",
+   "at": [
+    "Theme > Colour > Skin & accent"
+   ]
+  },
+  {
+   "id": "label:Variant",
+   "kind": "cards",
+   "label": "Variant",
+   "at": [
+    "Theme > Colour > Skin & accent"
+   ]
+  },
+  {
+   "id": "maps.minimapButtonIcon",
+   "kind": "dropdown",
+   "label": "Minimap icon",
+   "at": [
+    "Buttons > Launcher & minimap > Floating & minimap"
+   ]
+  },
+  {
+   "id": "maps.minimapButtonSize",
+   "kind": "slider",
+   "label": "Minimap button",
+   "at": [
+    "Buttons > Launcher & minimap > Floating & minimap"
+   ]
+  },
+  {
+   "id": "maps.serviceFilters.transmogrifier",
+   "kind": "toggle",
+   "label": "Transmogrifiers",
+   "at": [
+    "Map > Rares, travel & zones > NPC services"
+   ]
+  },
+  {
+   "id": "mobMarkers.enabled",
+   "kind": "toggle",
+   "label": "Spawn markers for your quests",
+   "at": [
+    "Map pins > Pins > Spawn markers"
+   ]
+  },
+  {
+   "id": "mobMarkers.mobPalette",
+   "kind": "dropdown",
+   "label": "Mob colours",
+   "at": [
+    "Map pins > Pins > Spawn markers"
+   ]
+  },
+  {
+   "id": "mobMarkers.questPalette",
+   "kind": "dropdown",
+   "label": "Quest colours",
+   "at": [
+    "Map pins > Pins > Spawn markers"
+   ]
+  },
+  {
+   "id": "mobMarkers.showLegend",
+   "kind": "toggle",
+   "label": "Legend on the world map",
+   "at": [
+    "Map pins > Pins > Spawn markers"
+   ]
+  },
+  {
+   "id": "mobMarkers.showMinimap",
+   "kind": "toggle",
+   "label": "On the minimap",
+   "at": [
+    "Map pins > Pins > Spawn markers"
+   ]
+  },
+  {
+   "id": "mobMarkers.stepOnly",
+   "kind": "toggle",
+   "label": "Only the current step's quests",
+   "at": [
+    "Map pins > Pins > Spawn markers"
+   ]
+  },
+  {
+   "id": "movers.grid",
+   "kind": "toggle",
+   "label": "Grid",
+   "at": [
+    "Guide window > Window > Position"
+   ]
+  },
+  {
+   "id": "movers.gridSize",
+   "kind": "dropdown",
+   "label": "Grid size",
+   "at": [
+    "Guide window > Window > Position"
+   ]
+  },
+  {
+   "id": "movers.snap",
+   "kind": "toggle",
+   "label": "Snap while moving",
+   "at": [
+    "Guide window > Window > Position"
+   ]
+  },
+  {
+   "id": "nav.areaAlpha",
+   "kind": "slider",
+   "label": "Spawn areas",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.areaColor",
+   "kind": "color",
+   "label": "Area colour",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.arrowBacking",
+   "kind": "toggle",
+   "label": "Backing",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowBackingAlpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowCombatAlpha",
+   "kind": "slider",
+   "label": "Combat opacity",
+   "at": [
+    "Arrow > Look > Visibility"
+   ]
+  },
+  {
+   "id": "nav.arrowDistColor",
+   "kind": "color",
+   "label": "Distance colour",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowDistSize",
+   "kind": "slider",
+   "label": "Distance size",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowDistance",
+   "kind": "toggle",
+   "label": "Distance",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowEtaColor",
+   "kind": "color",
+   "label": "Arrival time colour",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowEtaSize",
+   "kind": "slider",
+   "label": "Arrival time",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowFont",
+   "kind": "font",
+   "label": "Font",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowGlow",
+   "kind": "toggle",
+   "label": "Glow",
+   "at": [
+    "Arrow > Look > Arrival"
+   ]
+  },
+  {
+   "id": "nav.arrowGlowStrength",
+   "kind": "slider",
+   "label": "Glow",
+   "at": [
+    "Arrow > Look > Arrival"
+   ]
+  },
+  {
+   "id": "nav.arrowLabelColor",
+   "kind": "color",
+   "label": "Label colour",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowLabelLines",
+   "kind": "slider",
+   "label": "Label lines",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowLabelSize",
+   "kind": "slider",
+   "label": "Label size",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowLabelWidth",
+   "kind": "slider",
+   "label": "Width",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowNearRange",
+   "kind": "slider",
+   "label": "Starts at",
+   "at": [
+    "Arrow > Look > Arrow"
+   ]
+  },
+  {
+   "id": "nav.arrowNoTarget",
+   "kind": "dropdown",
+   "label": "With nowhere to go",
+   "at": [
+    "Arrow > Look > Visibility"
+   ]
+  },
+  {
+   "id": "nav.arrowOutline",
+   "kind": "dropdown",
+   "label": "Outline",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowPulse",
+   "kind": "toggle",
+   "label": "Pulse",
+   "at": [
+    "Arrow > Look > Arrival"
+   ]
+  },
+  {
+   "id": "nav.arrowRingColor",
+   "kind": "color",
+   "label": "Ring colour",
+   "at": [
+    "Arrow > Look > Arrival"
+   ]
+  },
+  {
+   "id": "nav.arrowTextPos",
+   "kind": "dropdown",
+   "label": "Position",
+   "at": [
+    "Arrow > Text > Text"
+   ]
+  },
+  {
+   "id": "nav.arrowToFollower",
+   "kind": "toggle",
+   "label": "Let a following addon show the way",
+   "at": [
+    "Guide > Arrow & routes > Other waypoints"
+   ]
+  },
+  {
+   "id": "nav.arrowTurn",
+   "kind": "dropdown",
+   "label": "Turning",
+   "at": [
+    "Arrow > Look > Arrow"
+   ]
+  },
+  {
+   "id": "nav.badgeSize",
+   "kind": "slider",
+   "label": "Count badge",
+   "at": [
+    "Map pins > Icons > Icons"
+   ]
+  },
+  {
+   "id": "nav.boatColor",
+   "kind": "color",
+   "label": "Boats",
+   "at": [
+    "Route lines > Route > Flights & rides"
+   ]
+  },
+  {
+   "id": "nav.dotColor",
+   "kind": "dropdown",
+   "label": "Route colour",
+   "at": [
+    "Route lines > Route > Line",
+    "Route lines > Route > Dots"
+   ]
+  },
+  {
+   "id": "nav.dotSize",
+   "kind": "slider",
+   "label": "Dot size",
+   "at": [
+    "Route lines > Route > Dots"
+   ]
+  },
+  {
+   "id": "nav.dotSpacing",
+   "kind": "slider",
+   "label": "Dot spacing",
+   "at": [
+    "Route lines > Route > Dots"
+   ]
+  },
+  {
+   "id": "nav.drawIn",
+   "kind": "toggle",
+   "label": "Draw-in",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.flightColor",
+   "kind": "color",
+   "label": "Flights",
+   "at": [
+    "Route lines > Route > Flights & rides"
+   ]
+  },
+  {
+   "id": "nav.flightDash",
+   "kind": "toggle",
+   "label": "Dashed flights",
+   "at": [
+    "Route lines > Route > Line"
+   ]
+  },
+  {
+   "id": "nav.gatherNodes",
+   "kind": "toggle",
+   "label": "Show node spawns for my gathering guides",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.hidePinsWithGuide",
+   "kind": "toggle",
+   "label": "Hide the pins with the guide",
+   "at": [
+    "Map > Guide & quests > Guide"
+   ]
+  },
+  {
+   "id": "nav.laterAlpha",
+   "kind": "slider",
+   "label": "Later legs",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.lineOutline",
+   "kind": "slider",
+   "label": "Outline",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.lineWidth",
+   "kind": "slider",
+   "label": "Thickness",
+   "at": [
+    "Route lines > Route > Line"
+   ]
+  },
+  {
+   "id": "nav.medalColor",
+   "kind": "color",
+   "label": "Tint",
+   "at": [
+    "Map pins > Icons > Medallions"
+   ]
+  },
+  {
+   "id": "nav.minimapArrowFade",
+   "kind": "toggle",
+   "label": "Fade over arrow",
+   "at": [
+    "Map pins > Icons > Icons"
+   ]
+  },
+  {
+   "id": "nav.minimapDotsSize",
+   "kind": "slider",
+   "label": "Minimap size",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.minimapLineSize",
+   "kind": "slider",
+   "label": "Minimap size",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.minimapPinAlpha",
+   "kind": "slider",
+   "label": "Minimap opacity",
+   "at": [
+    "Map pins > Icons > Icons"
+   ]
+  },
+  {
+   "id": "nav.minimapRouteAlpha",
+   "kind": "slider",
+   "label": "Minimap opacity",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.minimapSparkleSize",
+   "kind": "slider",
+   "label": "Minimap size",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.pinBacking",
+   "kind": "color",
+   "label": "Backing",
+   "at": [
+    "Map pins > Icons > Medallions"
+   ]
+  },
+  {
+   "id": "nav.pulseSeconds",
+   "kind": "slider",
+   "label": "Pulse speed",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.routeChevrons",
+   "kind": "toggle",
+   "label": "Direction marks",
+   "at": [
+    "Route lines > Route > Line"
+   ]
+  },
+  {
+   "id": "nav.sparkleColor",
+   "kind": "dropdown",
+   "label": "Sparkle colour",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.sparkleDensity",
+   "kind": "slider",
+   "label": "Density",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.sparkleFlow",
+   "kind": "slider",
+   "label": "Flow",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.sparkleIntensity",
+   "kind": "slider",
+   "label": "Intensity",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.sparkleLater",
+   "kind": "toggle",
+   "label": "Whole route",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.sparkleMax",
+   "kind": "slider",
+   "label": "Most shown",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.sparkleSize",
+   "kind": "slider",
+   "label": "Sparkle size",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.sparkleSubtlety",
+   "kind": "slider",
+   "label": "Sparkle subtlety",
+   "at": [
+    "Route lines > Route > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.spawnSpots",
+   "kind": "toggle",
+   "label": "Spawn spots",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.stepAlpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepColor",
+   "kind": "color",
+   "label": "Own colour",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepColorMode",
+   "kind": "dropdown",
+   "label": "Colour",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepFadeTo",
+   "kind": "slider",
+   "label": "Fade to",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepMinimapSize",
+   "kind": "slider",
+   "label": "Minimap size",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepNumberColor",
+   "kind": "color",
+   "label": "Number colour",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepNumberOutline",
+   "kind": "dropdown",
+   "label": "Outline",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepNumberSize",
+   "kind": "slider",
+   "label": "Numbers",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepNumbers",
+   "kind": "toggle",
+   "label": "Show numbers",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepPinSize",
+   "kind": "slider",
+   "label": "Pin size",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.stepRingColor",
+   "kind": "color",
+   "label": "Rim colour",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.targetGlow",
+   "kind": "toggle",
+   "label": "Target glow",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.targetPinSize",
+   "kind": "slider",
+   "label": "Target size",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.targetPulse",
+   "kind": "toggle",
+   "label": "Pulse",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.trailDotAlpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.trailDotSize",
+   "kind": "slider",
+   "label": "Trail dots",
+   "at": [
+    "Map pins > Pins > Target pin"
+   ]
+  },
+  {
+   "id": "nav.tramColor",
+   "kind": "color",
+   "label": "Trams & lifts",
+   "at": [
+    "Route lines > Route > Flights & rides"
+   ]
+  },
+  {
+   "id": "nav.upcomingCount",
+   "kind": "slider",
+   "label": "Steps ahead",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.upcomingMinimap",
+   "kind": "toggle",
+   "label": "On the minimap",
+   "at": [
+    "Map pins > Pins > Numbered pins"
+   ]
+  },
+  {
+   "id": "nav.walkColor",
+   "kind": "color",
+   "label": "Walk colour",
+   "at": [
+    "Route lines > Route > Line",
+    "Route lines > Route > Dots"
+   ]
+  },
+  {
+   "id": "nav.walkedFade",
+   "kind": "toggle",
+   "label": "Walked fade",
+   "at": [
+    "Route lines > Route > Line"
+   ]
+  },
+  {
+   "id": "nav.worldIconSize",
+   "kind": "slider",
+   "label": "World map size",
+   "at": [
+    "Map pins > Icons > Icons"
+   ]
+  },
+  {
+   "id": "nav.worldPinAlpha",
+   "kind": "slider",
+   "label": "World map opacity",
+   "at": [
+    "Map pins > Icons > Icons"
+   ]
+  },
+  {
+   "id": "nav.worldRoute",
+   "kind": "toggle",
+   "label": "On the world map",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.worldRouteAlpha",
+   "kind": "slider",
+   "label": "World map opacity",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.zeppelinColor",
+   "kind": "color",
+   "label": "Zeppelins",
+   "at": [
+    "Route lines > Route > Flights & rides"
+   ]
+  },
+  {
+   "id": "pause.automation",
+   "kind": "toggle",
+   "label": "No quest automation while paused",
+   "at": [
+    "Guide > While you play > Pause"
+   ]
+  },
+  {
+   "id": "pause.map",
+   "kind": "toggle",
+   "label": "Hide the step's map pins while paused",
+   "at": [
+    "Guide > While you play > Pause"
+   ]
+  },
+  {
+   "id": "professions.altMaterials",
+   "kind": "toggle",
+   "label": "Count my other characters' materials",
+   "at": [
+    "Guide > Automation > Profession guides"
+   ]
+  },
+  {
+   "id": "qol.auctionBuys",
+   "kind": "toggle",
+   "label": "Quest items to buy at the auction house",
+   "at": [
+    "Questing > Quests > Quest items"
+   ]
+  },
+  {
+   "id": "qol.itemMarksClick",
+   "kind": "toggle",
+   "label": "Ctrl+Alt-click cycles",
+   "at": [
+    "Quality of Life > Vendors > Bags"
+   ]
+  },
+  {
+   "id": "qol.questDropChance",
+   "kind": "toggle",
+   "label": "Drop chance",
+   "at": [
+    "Questing > Quests > Quest data"
+   ]
+  },
+  {
+   "id": "qol.questGuides",
+   "kind": "toggle",
+   "label": "Guides for each quest",
+   "at": [
+    "Questing > Quests > Quest log"
+   ]
+  },
+  {
+   "id": "qol.questTooltipsNpc",
+   "kind": "toggle",
+   "label": "Quest givers and turn-ins",
+   "at": [
+    "Questing > Quests > Quest data"
+   ]
+  },
+  {
+   "id": "qol.questTooltipsReplace",
+   "kind": "toggle",
+   "label": "Replace the game's quest lines",
+   "at": [
+    "Questing > Quests > Quest data"
+   ]
+  },
+  {
+   "id": "qol.questXPOverlay",
+   "kind": "toggle",
+   "label": "Completed quest XP",
+   "at": [
+    "Quality of Life > Leveling > Experience"
+   ]
+  },
+  {
+   "id": "qol.spareBag",
+   "kind": "toggle",
+   "label": "Equip a spare bag first",
+   "at": [
+    "Quality of Life > Vendors > Bags"
+   ]
+  },
+  {
+   "id": "qol.targetCloseName",
+   "kind": "toggle",
+   "label": "Name the one that's close",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "qol.targetListStyle",
+   "kind": "dropdown",
+   "label": "Target list style",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "qol.targetPortraits",
+   "kind": "dropdown",
+   "label": "Portraits",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "qol.targetRows",
+   "kind": "slider",
+   "label": "Names in the target list",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "qol.targetSimple",
+   "kind": "toggle",
+   "label": "Simple target button",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "toasts.classcard.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Alerts & toasts > Class quest card > Card"
+   ]
+  },
+  {
+   "id": "toasts.classcard.glow",
+   "kind": "slider",
+   "label": "Glow",
+   "at": [
+    "Alerts & toasts > Class quest card > Card"
+   ]
+  },
+  {
+   "id": "toasts.classcard.mode",
+   "kind": "dropdown",
+   "label": "Show",
+   "at": [
+    "Alerts & toasts > Class quest card > Card"
+   ]
+  },
+  {
+   "id": "toasts.classcard.note",
+   "kind": "toggle",
+   "label": "Note",
+   "at": [
+    "Alerts & toasts > Class quest card > Card"
+   ]
+  },
+  {
+   "id": "toasts.classcard.shine",
+   "kind": "toggle",
+   "label": "Shine",
+   "at": [
+    "Alerts & toasts > Class quest card > Card"
+   ]
+  },
+  {
+   "id": "toasts.classcard.stripe",
+   "kind": "slider",
+   "label": "Stripe",
+   "at": [
+    "Alerts & toasts > Class quest card > Card"
+   ]
+  },
+  {
+   "id": "toasts.classcard.titleSize",
+   "kind": "slider",
+   "label": "Title size",
+   "at": [
+    "Alerts & toasts > Class quest card > Card"
+   ]
+  },
+  {
+   "id": "toasts.growth",
+   "kind": "dropdown",
+   "label": "New alerts go",
+   "at": [
+    "Alerts & toasts > Essentials > All alerts"
+   ]
+  },
+  {
+   "id": "toasts.headsup.alpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.bg",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.bgAlpha",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.border",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.borderSize",
+   "kind": "slider",
+   "label": "Border",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.compact",
+   "kind": "toggle",
+   "label": "Compact card",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.enter",
+   "kind": "dropdown",
+   "label": "Entrance",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.place",
+   "kind": "dropdown",
+   "label": "Where it shows",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.scale",
+   "kind": "slider",
+   "label": "Scale",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.seconds",
+   "kind": "slider",
+   "label": "Stays for",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.speed",
+   "kind": "slider",
+   "label": "Speed",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.headsup.titleSize",
+   "kind": "slider",
+   "label": "Title size",
+   "at": [
+    "Alerts & toasts > Heads-up card > Card"
+   ]
+  },
+  {
+   "id": "toasts.max",
+   "kind": "slider",
+   "label": "At most",
+   "at": [
+    "Alerts & toasts > Essentials > All alerts"
+   ]
+  },
+  {
+   "id": "toasts.rare.alpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.bg",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.bgAlpha",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.border",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.borderSize",
+   "kind": "slider",
+   "label": "Border",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.enter",
+   "kind": "dropdown",
+   "label": "Entrance",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.scale",
+   "kind": "slider",
+   "label": "Scale",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.speed",
+   "kind": "slider",
+   "label": "Speed",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.rare.titleSize",
+   "kind": "slider",
+   "label": "Title size",
+   "at": [
+    "Alerts & toasts > Rare alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.spacing",
+   "kind": "slider",
+   "label": "Spacing",
+   "at": [
+    "Alerts & toasts > Essentials > All alerts"
+   ]
+  },
+  {
+   "id": "toasts.stack",
+   "kind": "toggle",
+   "label": "Line up alerts",
+   "at": [
+    "Alerts & toasts > Essentials > All alerts"
+   ]
+  },
+  {
+   "id": "toasts.transport.alpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.bg",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.bgAlpha",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.border",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.borderSize",
+   "kind": "slider",
+   "label": "Border",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.enter",
+   "kind": "dropdown",
+   "label": "Entrance",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.linger",
+   "kind": "slider",
+   "label": "Stays after",
+   "at": [
+    "Alerts & toasts > Transport alert > Transport alert"
+   ]
+  },
+  {
+   "id": "toasts.transport.scale",
+   "kind": "slider",
+   "label": "Scale",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.speed",
+   "kind": "slider",
+   "label": "Speed",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.transport.titleSize",
+   "kind": "slider",
+   "label": "Title size",
+   "at": [
+    "Alerts & toasts > Transport alert > Card"
+   ]
+  },
+  {
+   "id": "toasts.whilehere.seconds",
+   "kind": "slider",
+   "label": "Suggestion stays for",
+   "at": [
+    "Guide > While you play > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.alpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.bg",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.bgAlpha",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.border",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.borderSize",
+   "kind": "slider",
+   "label": "Border",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.combat",
+   "kind": "dropdown",
+   "label": "In combat",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.compact",
+   "kind": "toggle",
+   "label": "Only what's left",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.enabled",
+   "kind": "toggle",
+   "label": "Dungeon tracker",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.instance",
+   "kind": "dropdown",
+   "label": "In instances",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.outline",
+   "kind": "toggle",
+   "label": "Outline",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.scale",
+   "kind": "slider",
+   "label": "Scale",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.titleSize",
+   "kind": "slider",
+   "label": "Heading size",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.width",
+   "kind": "slider",
+   "label": "Width",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "trackers.flight.alpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.bar",
+   "kind": "toggle",
+   "label": "Progress bar",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.barColor",
+   "kind": "color",
+   "label": "Bar colour",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.barHeight",
+   "kind": "slider",
+   "label": "Bar",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.bg",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.bgAlpha",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.border",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.borderSize",
+   "kind": "slider",
+   "label": "Border",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.format",
+   "kind": "dropdown",
+   "label": "Time shows",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.outline",
+   "kind": "toggle",
+   "label": "Outline",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.scale",
+   "kind": "slider",
+   "label": "Scale",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.titleSize",
+   "kind": "slider",
+   "label": "Time size",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.flight.width",
+   "kind": "slider",
+   "label": "Width",
+   "at": [
+    "Trackers > Travel > Flight timer"
+   ]
+  },
+  {
+   "id": "trackers.instances.alpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.bg",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.bgAlpha",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.border",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.borderSize",
+   "kind": "slider",
+   "label": "Border",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.combat",
+   "kind": "dropdown",
+   "label": "In combat",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.instance",
+   "kind": "dropdown",
+   "label": "In instances",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.outline",
+   "kind": "toggle",
+   "label": "Outline",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.scale",
+   "kind": "slider",
+   "label": "Scale",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.titleSize",
+   "kind": "slider",
+   "label": "Count size",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.instances.width",
+   "kind": "slider",
+   "label": "Width",
+   "at": [
+    "Trackers > Instances & XP > Instance tracker"
+   ]
+  },
+  {
+   "id": "trackers.journey.numbers",
+   "kind": "toggle",
+   "label": "Numbers",
+   "at": [
+    "Trackers > Travel > Journey"
+   ]
+  },
+  {
+   "id": "trackers.journey.rows",
+   "kind": "slider",
+   "label": "Steps listed",
+   "at": [
+    "Trackers > Travel > Journey"
+   ]
+  },
+  {
+   "id": "trackers.party.alpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.bg",
+   "kind": "color",
+   "label": "Background colour",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.bgAlpha",
+   "kind": "slider",
+   "label": "Background",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.bodySize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.border",
+   "kind": "color",
+   "label": "Border colour",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.borderSize",
+   "kind": "slider",
+   "label": "Border",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.combat",
+   "kind": "dropdown",
+   "label": "In combat",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.instance",
+   "kind": "dropdown",
+   "label": "In instances",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.outline",
+   "kind": "toggle",
+   "label": "Outline",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.scale",
+   "kind": "slider",
+   "label": "Scale",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.titleSize",
+   "kind": "slider",
+   "label": "Name size",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.party.width",
+   "kind": "slider",
+   "label": "Width",
+   "at": [
+    "Trackers > Party panel > Party panel"
+   ]
+  },
+  {
+   "id": "trackers.xp.label",
+   "kind": "toggle",
+   "label": "Show the level",
+   "at": [
+    "Trackers > Instances & XP > Level mark"
+   ]
+  },
+  {
+   "id": "trackers.xp.labelSize",
+   "kind": "slider",
+   "label": "Level text",
+   "at": [
+    "Trackers > Instances & XP > Level mark"
+   ]
+  },
+  {
+   "id": "trackers.xp.outline",
+   "kind": "toggle",
+   "label": "Outline",
+   "at": [
+    "Trackers > Instances & XP > Level mark"
+   ]
+  },
+  {
+   "id": "trackers.xp.tickColor",
+   "kind": "color",
+   "label": "Mark colour",
+   "at": [
+    "Trackers > Instances & XP > Level mark"
+   ]
+  },
+  {
+   "id": "trackers.xp.tickWidth",
+   "kind": "slider",
+   "label": "Mark width",
+   "at": [
+    "Trackers > Instances & XP > Level mark"
+   ]
+  },
+  {
+   "id": "ui.animSpeed",
+   "kind": "slider",
+   "label": "Animation speed",
+   "at": [
+    "Theme > Frames > Frame & motion"
+   ]
+  },
+  {
+   "id": "ui.chatMessages",
+   "kind": "toggle",
+   "label": "Chat messages",
+   "at": [
+    "Guide window > Window > Show and hide"
+   ]
+  },
+  {
+   "id": "ui.colors.achievement",
+   "kind": "color",
+   "label": "Achievements",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.area",
+   "kind": "color",
+   "label": "Areas",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.danger",
+   "kind": "color",
+   "label": "Danger",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.dungeon",
+   "kind": "color",
+   "label": "Dungeons",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.faction",
+   "kind": "color",
+   "label": "Factions",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.item",
+   "kind": "color",
+   "label": "Items",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.level",
+   "kind": "color",
+   "label": "Levels",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.npc",
+   "kind": "color",
+   "label": "NPCs",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.object",
+   "kind": "color",
+   "label": "Objects",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.place",
+   "kind": "color",
+   "label": "Places",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.quest",
+   "kind": "color",
+   "label": "Quests",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.rare",
+   "kind": "color",
+   "label": "Rares",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.skill",
+   "kind": "color",
+   "label": "Skills",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.spell",
+   "kind": "color",
+   "label": "Spells",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.success",
+   "kind": "color",
+   "label": "Success",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.colors.warning",
+   "kind": "color",
+   "label": "Warnings",
+   "at": [
+    "Theme > Names > Names & status"
+   ]
+  },
+  {
+   "id": "ui.fontOutline",
+   "kind": "dropdown",
+   "label": "Outline",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  },
+  {
+   "id": "ui.footAt",
+   "kind": "dropdown",
+   "label": "Progress bar",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "ui.guideTextSize",
+   "kind": "slider",
+   "label": "Text size",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "ui.hairlineOpacity",
+   "kind": "slider",
+   "label": "Hairlines",
+   "at": [
+    "Theme > Frames > Frame & motion"
+   ]
+  },
+  {
+   "id": "ui.haze",
+   "kind": "toggle",
+   "label": "Haze",
+   "at": [
+    "Theme > Frames > Frame & motion"
+   ]
+  },
+  {
+   "id": "ui.headingFont",
+   "kind": "font",
+   "label": "Heading font",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  },
+  {
+   "id": "ui.headingSize",
+   "kind": "slider",
+   "label": "Heading size",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  },
+  {
+   "id": "ui.heightMode",
+   "kind": "dropdown",
+   "label": "Window height",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "ui.launcherAlpha",
+   "kind": "slider",
+   "label": "Opacity",
+   "at": [
+    "Buttons > Launcher & minimap > Floating & minimap"
+   ]
+  },
+  {
+   "id": "ui.launcherBack",
+   "kind": "toggle",
+   "label": "Disc",
+   "at": [
+    "Buttons > Launcher & minimap > Floating & minimap"
+   ]
+  },
+  {
+   "id": "ui.launcherIcon",
+   "kind": "dropdown",
+   "label": "Icon",
+   "at": [
+    "Buttons > Launcher & minimap > Floating & minimap"
+   ]
+  },
+  {
+   "id": "ui.launcherSize",
+   "kind": "slider",
+   "label": "Floating button",
+   "at": [
+    "Buttons > Launcher & minimap > Floating & minimap"
+   ]
+  },
+  {
+   "id": "ui.panelColor",
+   "kind": "color",
+   "label": "Panels",
+   "at": [
+    "Theme > Colour > Background"
+   ]
+  },
+  {
+   "id": "ui.rim",
+   "kind": "toggle",
+   "label": "Accent rim",
+   "at": [
+    "Theme > Frames > Frame & motion"
+   ]
+  },
+  {
+   "id": "ui.shadowStrength",
+   "kind": "slider",
+   "label": "Shadow strength",
+   "at": [
+    "Theme > Frames > Frame & motion"
+   ]
+  },
+  {
+   "id": "ui.sidebarColor",
+   "kind": "color",
+   "label": "Sidebar",
+   "at": [
+    "Theme > Colour > Background"
+   ]
+  },
+  {
+   "id": "ui.smallSize",
+   "kind": "slider",
+   "label": "Small print",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  },
+  {
+   "id": "ui.starAlpha",
+   "kind": "slider",
+   "label": "Stars in the band",
+   "at": [
+    "Theme > Frames > Frame & motion"
+   ]
+  },
+  {
+   "id": "ui.textColor",
+   "kind": "color",
+   "label": "Text colour",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  },
+  {
+   "id": "ui.textDimColor",
+   "kind": "color",
+   "label": "Secondary",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  },
+  {
+   "id": "ui.textMutedColor",
+   "kind": "color",
+   "label": "Muted",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  },
+  {
+   "id": "ui.textShadow",
+   "kind": "dropdown",
+   "label": "Text shadow",
+   "at": [
+    "Theme > Text > Text"
+   ]
+  }
+ ]
+}

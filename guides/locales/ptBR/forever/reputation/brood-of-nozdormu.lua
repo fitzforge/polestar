@@ -123,9 +123,10 @@ return {
 	-- Step 21: Draconic for Dummies, Volume II
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}, Volume II"] = "{quest:8597}, Volume II",
-	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity · {npc:11811} Narain Soothfancy
+	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity
 	-- plural, as words: Felguard Elites = {npc:8717} Felguard Elite · Doomguard Commanders = {npc:12396} Doomguard Commander
-	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} precisa dos oito capítulos de {quest:8597}, Volume II: de {npc:15552} em sua casa em {area:2079} (um elite de nível 63 com guardas, raide), dos Guardas Vis de Elite, Comandantes Demonarcas e Senhores do Medo de {zone:1419}, dos Hederine ao sul de {area:2255} e de um livro em {zone:1458}. {npc:11811} entrega a encadernação quando você aceita.",
+	-- was: ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} precisa dos oito capítulos de {quest:8597}, Volume II: de {npc:15552} em sua casa em {area:2079} (um elite de nível 63 com guardas, raide), dos Guardas Vis de Elite, Comandantes Demonarcas e Senhores do Medo de {zone:1419}, dos Hederine ao sul de {area:2255} e de um livro em {zone:1458}. {npc:11811} entrega a encadernação quando você aceita."
+	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "",
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}: Volume II"] = "{quest:8597}: Volume II",
 
@@ -158,8 +159,8 @@ return {
 	["{npc:15624}: 25 (and 25 Cenarion Circle)"] = "{npc:15624}: 25 (e 25 com o Círculo Cenariano)",
 
 	-- Step 26: Keeper Remulos
-	-- {quest:8735} The Nightmare's Corruption · {zone:1440} Ashenvale · {zone:1444} Feralas · {zone:1425} Hinterlands · {npc:15625} Twilight Corrupter · {zone:1431} Duskwood
-	["{quest:8735} wants a fragment from each of the four Dragons of Nightmare portals: elite dragonkin at the {zone:1440}, {zone:1444} and {zone:1425} portals (5% each) and the {npc:15625} in {zone:1431}. Raid content."] = "{quest:8735} quer um fragmento de cada um dos quatro portais dos Dragões do Pesadelo: dragonídeos elite nos portais de {zone:1440}, {zone:1444} e {zone:1425} (5% cada) e {npc:15625} em {zone:1431}. Conteúdo de raide.",
+	-- {quest:8735} The Nightmare's Corruption · {npc:235289} Dragons of Nightmare · {zone:1440} Ashenvale · {zone:1444} Feralas · {zone:1425} Hinterlands · {npc:15625} Twilight Corrupter · {zone:1431} Duskwood
+	["{quest:8735} wants a fragment from each of the four {npc:235289} portals: elite dragonkin at the {zone:1440}, {zone:1444} and {zone:1425} portals (5% each) and the {npc:15625} in {zone:1431}. Raid content."] = "{quest:8735} quer um fragmento de cada um dos quatro portais de {npc:235289}: dragonídeos elite nos portais de {zone:1440}, {zone:1444} e {zone:1425} (5% cada) e {npc:15625} em {zone:1431}. Conteúdo de raide.",
 	["10 (and 100 Cenarion Circle)"] = "10 (e 100 com o Círculo Cenariano)",
 
 	-- Step 27: The Ashenvale portal
@@ -202,6 +203,8 @@ return {
 	["Neutral to Friendly is 3,000 reputation. Every trash mob of the {area:16076} (a 40-player raid behind the {area:2737}) gives 100, and the Twin Emperors 210 each, until 2,999 of 3,000 Neutral, one point short of Friendly; there they stop. Then hand in one saved {item:21230} (1,000, to {npc:15502}) or {item:21229} (500, to {npc:15503}) to tip you over. The shoulder and boot exchanges of the Temple's tier set need no standing: the token, two idols and ten scarabs to {npc:15502} (shoulders) or {npc:15503} (boots) pay 200 each. The {area:3454} (20 players) give a little from bosses: Kurinnaxx, Moam, Buru and Ayamiss 50 each, Rajaxx 34, Ossirian 100, to Exalted."] = "De Neutro a Amigável são 3.000 de reputação. Todo monstro comum de {area:16076} (uma raide de 40 jogadores atrás de {area:2737}) dá 100, e os Imperadores Gêmeos 210 cada, até 2.999 de 3.000 de Neutro, um ponto antes de Amigável; ali eles param. Depois entregue um {item:21230} guardado (1.000, a {npc:15502}) ou {item:21229} (500, a {npc:15503}) para passar. As trocas de ombreiras e botas do set de tier do Templo não exigem posição: o símbolo, dois ídolos e dez escaravelhos para {npc:15502} (ombreiras) ou {npc:15503} (botas) pagam 200 cada. As {area:3454} (20 jogadores) dão um pouco dos chefes: Korinnaxx, Moam, Buru e Ayamiss 50 cada, Rajaxx 34, Ossirian 100, até Exaltado.",
 	-- {item:21229} Qiraji Lord's Insignia
 	["{item:21229}, Temple bosses"] = "{item:21229}, chefes do Templo",
+	-- {npc:15503} Kandrostrasz
+	["{npc:15503}: 500, handed in from his window"] = "{npc:15503}: 500, entregue pela janela dele",
 
 	-- Step 35: The ring at Friendly
 	["The ring at Friendly"] = "O anel em Amigável",
@@ -255,4 +258,7 @@ return {
 	["At Exalted, {npc:15192} gives the last ring of your path: The Protector of Kalimdor, The Qiraji Conqueror or The Grand Invoker. Bring the Revered ring; 100 reputation."] = "Em Exaltado, {npc:15192} dá o último anel do seu caminho: O protetor de Kalimdor, O conquistador de Qiraji ou O grande evocador. Leve o anel de Reverenciado; 100 de reputação.",
 	-- {npc:15192} Anachronos
 	["{npc:15192}: the Exalted ring quest of your path"] = "{npc:15192}: a missão do anel de Exaltado do seu caminho",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} precisa dos oito capítulos de {quest:8597}, Volume II: de {npc:15552} em sua casa em {area:2079} (um elite de nível 63 com guardas, raide), dos Guardas Vis de Elite, Comandantes Demonarcas e Senhores do Medo de {zone:1419}, dos Hederine ao sul de {area:2255} e de um livro em {zone:1458}. {npc:11811} entrega a encadernação quando você aceita.",
 }

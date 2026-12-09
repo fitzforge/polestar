@@ -74,6 +74,7 @@ step Zankaja
 
 step Magar
   tip Magar keeps Magar's Cloth Goods on the main street east of the Cleft of Shadow. He asks you to look for his mate Krilge in Ashenvale.
+  level 26
   turnin 65601                        -- Magar
   accept 65610
 
@@ -108,14 +109,17 @@ step The Binding: succubus (Orgrimmar)
 
 step Fallen Sky Lake
   zone Ashenvale
-  tip Fallen Sky Lake lies in southern Ashenvale, south-west of Splintertree Post. The Shadethicket Stone Movers and Bark Rippers (level 25-26) around the lake drop the Withered Scarf about one time in twenty, and the lone Shadethicket Oracle (30) can drop it too: plan on a good number of kills, so come at 25 or later (Forever made this quest level 27); with the succubus already bound you can leave it for your 20s leveling in Ashenvale. They respawn in five minutes.
+  when onquest 65610
+  tip Fallen Sky Lake lies in southern Ashenvale, south-west of Splintertree Post. The Shadethicket Stone Movers and Bark Rippers (level 25-27) around the lake drop the Withered Scarf about one time in twenty, and the lone Shadethicket Oracle (30) can drop it too: plan on a good number of kills, so the guide waits for level 27 first (Forever made this quest level 27); with the succubus already bound you can leave it for your 20s leveling in Ashenvale. They respawn in five minutes.
+  level 27
   collect 190232 quest 65610.1        -- Withered Scarf
 
 step The Binding: incubus (Orgrimmar)
   zone Orgrimmar
-  tip Back to Gan'rul with the scarf, then use the Withered Scarf on the same circle in Neeru's tent and defeat the incubus it calls (level 20, not elite) with your voidwalker tanking. Keep the scarf: Gan'rul takes it back.
+  tip The incubus is level 20 and not elite. Gan'rul takes the scarf back afterward.
   turnin 65610                        -- Gan'rul Bloodeye
   accept 65604
+  use 190187 quest 65604.1 @49.4,50.0 map 1454
   kill 185335 quest 65604.1           -- Summoned Incubus, at the circle in Neeru's tent
   turnin 65604                        -- Gan'rul Bloodeye: Summon Incubus
 
@@ -131,12 +135,14 @@ step Devourer of Souls (Undercity)
 step Silverpine hearts
   zone Silverpine Forest
   tip Avelina Lilly (level 22) works as a tailor for the Dalaran wizards at Ambermill, in eastern Silverpine: the wizards around her are hostile. Dalin Forgewright (level 20, not elite) patrols near the Greymane Wall in the far south. Both are Alliance-friendly humans: attacking them can flag you for PvP. Each drops her or his heart.
+  level 22
   collect 190179 quest 65593.1        -- Avelina's Heart
   collect 6312 quest 1476.1           -- Dalin's Heart
 
 step Corma Villard
   zone Wetlands
   tip Corma Villard (level 22, not elite; Comar in older records) wanders the north of the Wetlands just past the Thandol Span, to the right as you come off the bridge. From the Undercity head through Hillsbrad and Arathi Highlands, where the mobs are 30 and up. Attacking her flags you for PvP.
+  level 22
   collect 6313 quest 1476.2           -- Corma's Heart
 
 step The Binding: succubus (Undercity)
@@ -151,12 +157,14 @@ step The Binding: succubus (Undercity)
 step Isaac Pearson
   zone The Barrens
   tip Isaac Pearson (level 22) works in Ratchet, on the Barrens coast, at one of two spots in town: take the zeppelin to Durotar and head south, or fly from Orgrimmar. He is an Alliance-friendly human: attacking him can flag you for PvP.
+  level 22
   collect 190180 quest 65593.2        -- Isaac's Heart
 
 step The Binding: incubus (Undercity)
   zone Undercity
-  tip Back to Carendin with the lovers' hearts, then place the Lovers' Hearts on the same circle and defeat the incubus they call (level 20, not elite; it can charm you). Keep the hearts: Carendin takes them back.
+  tip The incubus is level 20 and not elite, but it can charm you. Carendin takes the hearts back at turn-in.
   turnin 65593                        -- Carendin Halgar
   accept 65597
+  use 190181 quest 65597.1 @86.6,27.1 map 1458
   kill 185335 quest 65597.1           -- Summoned Incubus, at the circle below Carendin
   turnin 65597                        -- Carendin Halgar: Summon Incubus

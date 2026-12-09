@@ -4,10 +4,12 @@
 --
 -- Tooltips go through Polestar.Hooks (Core/Hooks.lua, the one owner of the
 -- client's tooltip post-calls): UnitLines, ItemLines and ObjectLines, owner
--- "quests". The suite's quest line (agreed with Lookup): Hooks.AddLine(tt,
--- "<Quest>:", "<what> 3/8", quest colour, textDim or success once done), so
--- it reads "<Quest>: Kill Kobold Vermin 3/10" on the mob, "<Quest>: Large
--- Candle 3/8" on a mob or object that drops it, "<Quest>: 3/8" on the item.
+-- "quests". The suite's quest line is two lines: "<Quest>:" in the quest
+-- colour, then "<what> 3/8" indented under it in textDim (success once
+-- done), so it reads "<Quest>:" over "  Kill Kobold Vermin 3/10" on the mob,
+-- "  Large Candle 3/8" on a mob or object that drops it, "  3/8" on the item.
+-- One line with the two halves side by side made the tooltip as wide as
+-- both together (#4945); stacked, it is only as wide as the longer one.
 --
 -- Secret values: Forever can hand out unit GUIDs (and tooltip text) as secret
 -- values in combat. Hooks skips them; nameplates check with issecretvalue (via
@@ -27,8 +29,11 @@ end
 -- Tooltip lines
 ---------------------------------------------------------------------------
 
+-- The heading, then what it is about indented under it (#4945).
+local INDENT = "  "
 local function addLine(tt, left, right, lc, rc)
-	ns.Hooks.AddLine(tt, left, right, lc.r, lc.g, lc.b, rc.r, rc.g, rc.b)
+	ns.Hooks.AddLine(tt, left, nil, lc.r, lc.g, lc.b)
+	ns.Hooks.AddLine(tt, INDENT .. right, nil, rc.r, rc.g, rc.b)
 end
 
 -- The "New in Forever" mark after a quest's name (NewQuests.Mark), else "".
@@ -37,9 +42,49 @@ local function mark(q)
 	return NQ and NQ.Mark(q) or ""
 end
 
+-- The client's difficulty colour for a quest level, as the quest log draws
+-- it (GetQuestDifficultyColor, else QuestDifficultyColors by level gap), or
+-- nil without a level or a player level.
+function Q.DifficultyColor(level)
+	local C = ns.Compat
+	local plevel = C.GetPlayerLevel and C.GetPlayerLevel()
+	if type(level) ~= "number" or not plevel then return nil end
+	if GetQuestDifficultyColor then
+		local ok, c = pcall(GetQuestDifficultyColor, level)
+		if ok and type(c) == "table" and type(c.r) == "number" and not C.IsSecret(c.r) then return c end
+	end
+	local t = QuestDifficultyColors
+	if type(t) ~= "table" then return nil end
+	local d = level - plevel
+	local key
+	if d >= 5 then key = "impossible"
+	elseif d >= 3 then key = "verydifficult"
+	elseif d >= -4 then key = "difficult"
+	else key = (C.IsQuestTrivial and C.IsQuestTrivial(level, plevel)) and "trivial" or "standard" end
+	local c = t[key]
+	return type(c) == "table" and type(c.r) == "number" and c or nil
+end
+
+-- A quest's name on a tooltip (mob, object, item, quest giver) and its colour: "[12] Kobold Camp
+-- Cleanup" (the level with qol.questLevels; the game's level for a quest in
+-- the log, else the database's) in the difficulty colour, else the quest colour.
+function Q.TooltipQuestName(q, title)
+	local C = ns.Compat
+	local level = C.GetQuestLevel and C.GetQuestLevel(q) or Q.GetQuestLevel(q)
+	local name = title or Q.GetQuestTitle(q) or tostring(q)
+	if level and ns.Get("qol.questLevels") then name = "[" .. level .. "] " .. name end
+	return name .. mark(q), Q.DifficultyColor(level) or Q.Color("quest")
+end
+
+-- A drop chance in percent as text, written as the Lookup window writes its
+-- sources' chances (UI/Lookup.lua, Percent): "66%", "4.5%", "0.25%".
+local function chanceText(chance)
+	return Q.ChanceText(chance)
+end
+
 local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 	if not list then return 0 end
-	local qc, dim, ok = Q.Color("quest"), Q.Color("textDim"), Q.Color("success")
+	local dim, ok = Q.Color("textDim"), Q.Color("success")
 	local added = 0
 	for i = 1, #list do
 		local o = list[i]
@@ -48,10 +93,19 @@ local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 		local isSelf = o.kind == selfKind and (o.id == selfID or (selfName ~= nil and o.name == selfName))
 		if isSelf and o.kind == 1 and o.name then
 			what = L["Kill"] .. " " .. o.name .. " " .. what
+		elseif isSelf and o.kind == 5 and o.name then
+			what = L["Talk to"] .. " " .. o.name .. " " .. what
 		elseif not isSelf and o.name then
 			what = o.name .. " " .. what
 		end
-		addLine(tt, (e.title or ("Quest " .. o.q)) .. mark(o.q) .. ":", what, qc, (o.done or e.ready) and ok or dim)
+		-- On a mob that drops an item still needed, or an object it comes
+		-- out of: how often (qol.questDropChance).
+		if o.kind == 2 and not o.done and selfID and (selfKind == 1 or selfKind == 3) and ns.Get("qol.questDropChance") then
+			local chance = selfKind == 1 and Q.GetDropChance(o.id, selfID) or selfKind == 3 and Q.GetObjectDropChance(o.id, selfID)
+			if chance and chance > 0 then what = what .. "  " .. chanceText(chance) end
+		end
+		local name, nc = Q.TooltipQuestName(o.q, e.title)
+		addLine(tt, name .. ":", what, nc, (o.done or e.ready) and ok or dim)
 		added = added + 1
 	end
 	return added
@@ -60,12 +114,13 @@ end
 local function addStartLines(tt, itemID)
 	local list = Q.StartedBy(itemID)
 	if not list then return 0 end
-	local qc, tc = Q.Color("quest"), Q.Color("text")
+	local qc = Q.Color("quest")
 	local added = 0
 	for i = 1, #list do
 		local q = list[i]
 		if not ns.Compat.IsQuestCompleted(q) and not ns.Compat.IsOnQuest(q) then
-			addLine(tt, L["Starts a quest"] .. ":", (Q.GetQuestTitle(q) or tostring(q)) .. mark(q), qc, tc)
+			local name, nc = Q.TooltipQuestName(q)
+			addLine(tt, L["Starts a quest"] .. ":", name, qc, nc)
 			added = added + 1
 		end
 	end
@@ -124,28 +179,91 @@ end
 local function addAheadLines(tt, itemID)
 	local list = questsAhead()[itemID]
 	if not list then return 0 end
-	local qc, dim = Q.Color("quest"), Q.Color("textDim")
+	local dim = Q.Color("textDim")
 	for i = 1, #list do
 		local e = list[i]
 		local have = ns.Compat.GetItemCount and ns.Compat.GetItemCount(itemID) or 0
-		addLine(tt, (Q.GetQuestTitle(e.q) or tostring(e.q)) .. mark(e.q) .. ":", L["%d/%d (not accepted)"]:format(math.min(have, e.n), e.n), qc, dim)
+		local name, nc = Q.TooltipQuestName(e.q)
+		addLine(tt, name .. ":", L["%d/%d (not accepted)"]:format(math.min(have, e.n), e.n), nc, dim)
 	end
 	return #list
+end
+
+-- Quests in the log that handed the item over when taken (a letter to
+-- deliver, a rod to use) and are not already named by an objective line:
+-- "<Quest>: In your quest log", or "Turn in" once ready.
+local function addHandedLines(tt, itemID, objectives)
+	local list = Q.ItemQuests and Q.ItemQuests(itemID)
+	if not list then return 0 end
+	local C = ns.Compat
+	local dim, ok = Q.Color("textDim"), Q.Color("success")
+	local added = 0
+	for i = 1, #list do
+		local q = list[i]
+		local listed = false
+		for j = 1, objectives and #objectives or 0 do
+			if objectives[j].q == q then listed = true break end
+		end
+		if not listed and Q.HandsOver(q, itemID) and C.IsOnQuest(q) then
+			local name, nc = Q.TooltipQuestName(q)
+			local ready = C.IsQuestReadyForTurnIn and C.IsQuestReadyForTurnIn(q)
+			addLine(tt, name .. ":", ready and L["Turn in"] or L["In your quest log"], nc, ready and ok or dim)
+			added = added + 1
+		end
+	end
+	return added
 end
 
 ns.On("STEP_CHANGED", function() ahead = nil end)
 ns.On("GUIDE_CHANGED", function() ahead = nil end)
 ns.On("QUESTDB_UPDATED", function() ahead = nil end)
+-- An item's quests (Q.ItemQuests) are in a few frames after it is first
+-- asked: an item tooltip shown before then gets its lines now.
+ns.On("QUESTDB_ITEM_QUESTS", function()
+	local H = ns.Hooks
+	if not (H and H.HoveredItem and H.RefreshItem) then return end
+	local _, id = H.HoveredItem()
+	if id then H.RefreshItem(id) end
+end)
+
+-- An NPC's own quests (qol.questTooltipsNpc): the ready quests it takes,
+-- "<Quest>: Turn in", then the quests it has for this character now, "Starts
+-- a quest: <Quest>" as on an item that starts one.
+local function addNpcQuestLines(tt, npcID)
+	if not ns.Get("qol.questTooltipsNpc") then return 0 end
+	local qc, ok = Q.Color("quest"), Q.Color("success")
+	local added = 0
+	local taken = Q.TurnInsAt(npcID)
+	for i = 1, taken and #taken or 0 do
+		local e = taken[i]
+		if e.ready then
+			local name, nc = Q.TooltipQuestName(e.q, e.title)
+			addLine(tt, name .. ":", L["Turn in"], nc, ok)
+			added = added + 1
+		end
+	end
+	local given = Q.AvailableFrom(npcID)
+	for i = 1, given and #given or 0 do
+		local q = given[i]
+		local name, nc = Q.TooltipQuestName(q)
+		addLine(tt, L["Starts a quest"] .. ":", name, qc, nc)
+		added = added + 1
+	end
+	return added
+end
 
 -- Public so other tooltip paths (and tests) can ask for the same lines.
 function Q.AddUnitLines(tt, npcID)
 	if not (npcID and tooltipsOn()) then return 0 end
-	return addObjectiveLines(tt, Q.ObjectivesForNpc(npcID), 1, npcID)
+	return addObjectiveLines(tt, Q.ObjectivesForNpc(npcID), 1, npcID) + addObjectiveLines(tt, Q.ObjectivesForTalk(npcID), 5, npcID)
+		+ addNpcQuestLines(tt, npcID)
 end
 
 function Q.AddItemLines(tt, itemID)
 	if not (itemID and tooltipsOn()) then return 0 end
-	return addObjectiveLines(tt, Q.ObjectivesForItem(itemID), 2, itemID) + addAheadLines(tt, itemID) + addStartLines(tt, itemID)
+	local objectives = Q.ObjectivesForItem(itemID)
+	return addObjectiveLines(tt, objectives, 2, itemID) + addHandedLines(tt, itemID, objectives)
+		+ addAheadLines(tt, itemID) + addStartLines(tt, itemID)
 end
 
 function Q.AddObjectLines(tt, objectID, name)
@@ -153,6 +271,48 @@ function Q.AddObjectLines(tt, objectID, name)
 	local list = objectID and Q.ObjectivesForObject(objectID)
 	if not list and name then list = Q.ObjectivesForObjectName(name) end
 	return addObjectiveLines(tt, list, 3, objectID, name)
+end
+
+-- The client's own quest rows. On a mob or object of a quest in the log the
+-- client names the quest itself: a title row, then its objectives. With
+-- Polestar's lines under them every objective reads twice. With
+-- qol.questTooltipsReplace the client's rows for a quest Polestar's lines name
+-- there are left out (Hooks.QuestRows), by the title row's quest id (Forever's
+-- title rows carry it). The rows of a quest Polestar does not name stay, and
+-- in a group all of them: they carry the party's progress.
+--
+-- Polestar's own line follows in the post-call for the same unit or object,
+-- found the same way (Hooks gives both the unit UnitLines gets), from the
+-- same index, so a row is never left out without its line.
+local hidingRows = false -- the rows under the title last seen are left out too
+local rowsOf -- the tooltip data that title belongs to
+
+local function hideQuestRow(_, kind, id, name, row, rowType, data)
+	-- Another tooltip: its rows start afresh, whatever the last one's title did.
+	if data ~= rowsOf then rowsOf, hidingRows = data, false end
+	if not (tooltipsOn() and ns.Get("qol.questTooltipsReplace")) or (IsInGroup and IsInGroup()) then
+		hidingRows = false
+		return false
+	end
+	if rowType ~= "QuestTitle" then return hidingRows end
+	hidingRows = false
+	local list
+	if kind == "unit" then
+		list = Q.ObjectivesForNpc(id)
+	else
+		list = id and Q.ObjectivesForObject(id)
+		if not list and name then list = Q.ObjectivesForObjectName(name) end
+	end
+	if not list then return false end
+	local quest = row.id
+	if ns.Compat.IsSecret(quest) or type(quest) ~= "number" then return false end
+	for i = 1, #list do
+		if list[i].q == quest then
+			hidingRows = true
+			break
+		end
+	end
+	return hidingRows
 end
 
 local OWNER = "quests"
@@ -180,6 +340,7 @@ local function refreshHooks()
 	H.UnitLines(OWNER, want and onUnit or nil)
 	H.ItemLines(OWNER, want and onItem or nil)
 	if H.ObjectLines then H.ObjectLines(OWNER, want and onObject or nil) end
+	if H.QuestRows then H.QuestRows(OWNER, want and hideQuestRow or nil) end
 end
 
 ---------------------------------------------------------------------------
@@ -195,14 +356,34 @@ local function platesOn()
 	return Q.IsRunning() and ns.Get("qol.nameplateIcons")
 end
 
+-- -> needed, the open objective the icon shows: a kill before a loot, as the
+-- sword says more than the bag when the mob counts for both.
 local function needsKill(npcID)
 	local list = npcID and Q.ObjectivesForNpc(npcID)
 	if not list then return false end
+	local first
 	for i = 1, #list do
 		local o = list[i]
-		if not o.done and not o.entry.ready then return true, o end
+		if not o.done and not o.entry.ready then
+			if o.kind == 1 then return true, o end
+			first = first or o
+		end
 	end
+	if first then return true, first end
 	return false
+end
+
+-- The task's glyph and its tint (qol.nameplateIcons): a sword for a mob to
+-- kill, a bag for one that drops a quest item, as the guide's steps draw them,
+-- with a dark rim so they read on bright ground (plate-*, tools/media/ui.js).
+-- Always Polestar's own icons: nothing is read from another addon's folder.
+local TASK_ICON = { [1] = { "plate-kill", "danger" }, [2] = { "plate-collect", "quest" } }
+
+-- What a plate shows (qol.nameplateShow): the icon and the progress, one of them.
+local SHOWS = { both = true, icon = true, count = true }
+local function plateShows()
+	local s = ns.Get("qol.nameplateShow")
+	return SHOWS[s] and s or "both"
 end
 
 -- The counts of the objectives the mob is still needed for, by quest:
@@ -384,9 +565,18 @@ end
 
 -- The progress goes on the far side of the icon from the bar: left of it
 -- when the icon is left of the bar, right of it otherwise.
+-- With the icon off (qol.nameplateShow "count") the progress takes its place.
 local function placeCount(f, side)
 	f.count:ClearAllPoints()
-	if side == "left" then
+	if plateShows() == "count" then
+		if side == "left" then
+			f.count:SetPoint("RIGHT", f, "RIGHT", 0, 0)
+		elseif side == "above" then
+			f.count:SetPoint("BOTTOM", f, "BOTTOM", 0, 0)
+		else
+			f.count:SetPoint("LEFT", f, "LEFT", 0, 0)
+		end
+	elseif side == "left" then
 		f.count:SetPoint("RIGHT", f, "LEFT", -COUNT_GAP, 0)
 	else
 		f.count:SetPoint("LEFT", f, "RIGHT", COUNT_GAP, 0)
@@ -475,10 +665,12 @@ local function release(unit)
 	pool[#pool + 1] = f
 end
 
+-- While Polestar is hidden the plates are still tracked but carry no icon:
+-- POLESTAR_HIDDEN puts the icons back on the plates shown then.
 local function updatePlate(unit)
 	local npc = plateUnits[unit]
 	local need, o = false, nil
-	if npc and platesOn() then need, o = needsKill(npc) end
+	if npc and platesOn() and not ns.Hidden() then need, o = needsKill(npc) end
 	if not need then
 		release(unit)
 		return
@@ -501,17 +693,32 @@ local function updatePlate(unit)
 			end)
 		end
 	end
-	-- All objectives on nameplates are mobs to kill or loot: show the game's skull.
-	local skullTex = ns.Theme and ns.Theme.Media and ns.Theme.Media("icon-skull")
-		or "Interface\\TargetingFrame\\UI-RaidTargetingIcon_8"
-	f.tex:SetTexture(skullTex)
-	f.tex:SetVertexColor(1, 1, 1, 1)
+	-- Every objective on a nameplate is a mob to kill or loot: its task's glyph.
+	local shows = plateShows()
+	local T = ns.Theme
+	if shows == "count" then
+		f.tex:Hide()
+	elseif T and T.Media and T.Color then
+		local look = TASK_ICON[o.kind] or TASK_ICON[1]
+		f.tex:SetTexture(T.Media(look[1]))
+		f.tex:SetVertexColor(T.Color(look[2]))
+		f.tex:Show()
+	else
+		f.tex:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_8")
+		f.tex:SetVertexColor(1, 1, 1, 1)
+		f.tex:Show()
+	end
 	-- Show our count left of the bar only when no other addon is already showing
 	-- an "N/M" FontString on the plate (e.g. EllesmereUINameplates classText).
 	-- Walk plate + children to depth 3; skip our own frames via isIcon.
 	-- Also skip when icon is in the no-bar fallback (sits near the name).
 	local plate = f._hasBar and plateFor(unit) or nil
-	local text = plate and not hasExternalCount(plate, 3) and countText(npc) or nil
+	local text = shows ~= "icon" and plate and not hasExternalCount(plate, 3) and countText(npc) or nil
+	-- Progress only, and none to show (a single kill or item): nothing on the plate.
+	if shows == "count" and not text then
+		release(unit)
+		return
+	end
 	if text then
 		local tc = Q.Color("text")
 		f.count:SetTextColor(tc.r, tc.g, tc.b, tc.a or 1)
@@ -599,6 +806,8 @@ local function replaceIcons()
 end
 
 ns.On("SETTING_CHANGED", function(path)
-	if path == "qol.nameplateIconSide" or path == "qol" or path == "" then replaceIcons() end
+	if path == "qol.nameplateIconSide" or path == "qol.nameplateShow" or path == "qol" or path == "" then replaceIcons() end
+	if path == "qol.nameplateShow" then refreshPlates() end
 	if path == "qol.nameplateIcons" or path == "qol.questTooltips" or path == "qol.questDB" or path == "qol" or path == "" then refreshAll() end
 end)
+ns.On("POLESTAR_HIDDEN", refreshPlates)

@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Brood of Nozdormu Reputation"] = "Ruf: Brood of Nozdormu",
+	["Brood of Nozdormu Reputation"] = "Ruf: Brut Nozdormus",
 	["The Bronze Dragonflight's ring, upgraded at every standing; a long climb from Hated, mostly in raids."] = "Der Ring des Bronzenen Drachenschwarms, bei jedem Ruf aufgewertet; ein langer Weg von Hasserfüllt, meist in Schlachtzügen.",
 	-- {item:21175} The Scepter of the Shifting Sands
 	["{item:21175} quest chain"] = "Questreihe {item:21175}",
@@ -40,7 +40,7 @@ return {
 	-- Step 5: The Path of the Righteous
 	-- {quest:8301} The Path of the Righteous · {area:3425} Cenarion Hold · {area:2743} Hive'Zora · {area:2744} Hive'Regal
 	-- plural, as words: Silithid Carapace Fragments = {item:20384} Silithid Carapace Fragment · Hive'Ashi Workers = {npc:11721} Hive'Ashi Worker
-	["{quest:8301} wants 200 Silithid Carapace Fragments. Every hive silithid drops one to three on most kills: the Hive'Ashi Workers, Stingers, Swarmers and Defenders north and north-west of {area:3425}, and those of {area:2743} in the west and {area:2744} in the south. Almost all of them are elites of level 57 to 60: one at a time solo, faster in a group."] = "{quest:8301} verlangt 200 Silithid Carapace Fragments. Jeder Stockinsektoid lässt bei den meisten Kills ein bis drei fallen: die Hive'Ashi Workers, Stingers, Swarmers und Defenders nördlich und nordwestlich von {area:3425} und die von {area:2743} im Westen und {area:2744} im Süden. Fast alle sind Elites der Stufen 57 bis 60: allein einer nach dem anderen, in der Gruppe schneller.",
+	["{quest:8301} wants 200 Silithid Carapace Fragments. Every hive silithid drops one to three on most kills: the Hive'Ashi Workers, Stingers, Swarmers and Defenders north and north-west of {area:3425}, and those of {area:2743} in the west and {area:2744} in the south. Almost all of them are elites of level 57 to 60: one at a time solo, faster in a group."] = "{quest:8301} verlangt 200 Silithidenknochenpanzerfragmente. Jeder Stockinsektoid lässt bei den meisten Kills ein bis drei fallen: die Arbeiter, Stecher, Schwärmer und Verteidiger des Ashischwarms nördlich und nordwestlich von {area:3425} und die von {area:2743} im Westen und {area:2744} im Süden. Fast alle sind Elites der Stufen 57 bis 60: allein einer nach dem anderen, in der Gruppe schneller.",
 
 	-- Step 6: Hated to Neutral
 	["Hated to Neutral"] = "Von Hasserfüllt bis Neutral",
@@ -123,18 +123,18 @@ return {
 	-- Step 21: Draconic for Dummies, Volume II
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}, Volume II"] = "{quest:8597}, Band II",
-	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity · {npc:11811} Narain Soothfancy
+	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity
 	-- plural, as words: Felguard Elites = {npc:8717} Felguard Elite · Doomguard Commanders = {npc:12396} Doomguard Commander
-	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} braucht die acht Kapitel von {quest:8597}, Band II: von {npc:15552} in seinem Haus auf {area:2079} (eine Elite der Stufe 63 mit Wachen, Schlachtzug), den Felguard Elites, Doomguard Commanders und Schreckenslords der {zone:1419}, der Hederine südlich von {area:2255} und einem Buch in der {zone:1458}. {npc:11811} gibt dir beim Annehmen den Einband.",
+	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "{quest:8620} braucht die acht Kapitel von {quest:8597}, Band II. Sie kommen von {npc:15552} in seinem Haus auf {area:2079} (ein Elite der Stufe 63 mit Wachen, Schlachtzugsinhalt), den Elite-Teufelswachen, Kommandanten der Verdammniswachen und Schreckenslords der {zone:1419}, den Hederinen südlich von {area:2255} und einem Buch in der {zone:1458}.",
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}: Volume II"] = "{quest:8597}: Band II",
 
 	-- Step 22: Dirge Quikcleave's Chops
 	-- {npc:8125} Dirge Quikcleave
 	["{npc:8125}'s Chops"] = "Koteletts von {npc:8125}",
-	-- {npc:8125} Dirge Quikcleave · {item:9061} Goblin Rocket Fuel · {item:8150} Deeprock Salt · {npc:11811} Narain Soothfancy · {item:18562} Elementium Ore · {item:21136} Arcanite Buoy · {object:180669} Swirling Maelstrom (no name in this language: may be words) · {zone:1447} Azshara · {area:1227} Bay of Storms · {npc:15571} Maws · {item:21137} Blue Scepter Shard
+	-- {npc:8125} Dirge Quikcleave · {item:9061} Goblin Rocket Fuel · {item:8150} Deeprock Salt · {npc:11811} Narain Soothfancy · {item:18562} Elementium Ore · {item:21136} Arcanite Buoy · {object:180669} Swirling Maelstrom · {zone:1447} Azshara · {area:1227} Bay of Storms · {npc:15571} Maws · {item:21137} Blue Scepter Shard
 	-- plural, as words: Arcanite Bars = {item:12360} Arcanite Bar · Azerothian Diamonds = {item:12800} Azerothian Diamond · Blue Sapphires = {item:12361} Blue Sapphire
-	["{npc:8125} wants 20 {item:9061} and 20 {item:8150} with the meat. {npc:11811} then wants 20 Arcanite Bars, 10 {item:18562}, 10 Azerothian Diamonds and 10 Blue Sapphires, and gives you an {item:21136}: placed at the {object:180669} in {zone:1447}'s {area:1227}, it calls up {npc:15571}, a level 63 boss for a raid. {npc:15571} drops the {item:21137} for one raider on the quest each kill."] = "{npc:8125} will 20 {item:9061} und 20 {item:8150} zum Fleisch. {npc:11811} will dann 20 Arcanite Bars, 10 {item:18562}, 10 Azerothian Diamonds und 10 Blue Sapphires und gibt dir eine {item:21136}: Am {object:180669} in der {area:1227} von {zone:1447} aufgestellt, ruft sie {npc:15571} herbei, einen Boss der Stufe 63 für einen Schlachtzug. {npc:15571} lässt bei jedem Kill den {item:21137} für einen Schlachtzügler mit der Quest fallen.",
+	["{npc:8125} wants 20 {item:9061} and 20 {item:8150} with the meat. {npc:11811} then wants 20 Arcanite Bars, 10 {item:18562}, 10 Azerothian Diamonds and 10 Blue Sapphires, and gives you an {item:21136}: placed at the {object:180669} in {zone:1447}'s {area:1227}, it calls up {npc:15571}, a level 63 boss for a raid. {npc:15571} drops the {item:21137} for one raider on the quest each kill."] = "{npc:8125} will 20 {item:9061} und 20 {item:8150} zum Fleisch. {npc:11811} will dann 20 Arkanitbarren, 10 {item:18562}, 10 Azerothianische Diamanten und 10 Blaue Saphire und gibt dir eine {item:21136}: Am {object:180669} in der {area:1227} von {zone:1447} aufgestellt, ruft sie {npc:15571} herbei, einen Boss der Stufe 63 für einen Schlachtzug. {npc:15571} lässt bei jedem Kill den {item:21137} für einen Schlachtzügler mit der Quest fallen.",
 	-- {item:12360} Arcanite Bar
 	["{item:12360}: Alchemists, or the auction house"] = "{item:12360}: Alchemisten oder das Auktionshaus",
 	-- {item:18562} Elementium Ore · {area:2677} Blackwing Lair
@@ -158,8 +158,8 @@ return {
 	["{npc:15624}: 25 (and 25 Cenarion Circle)"] = "{npc:15624}: 25 (und 25 Zirkel des Cenarius)",
 
 	-- Step 26: Keeper Remulos
-	-- {quest:8735} The Nightmare's Corruption · {zone:1440} Ashenvale · {zone:1444} Feralas · {zone:1425} Hinterlands · {npc:15625} Twilight Corrupter · {zone:1431} Duskwood
-	["{quest:8735} wants a fragment from each of the four Dragons of Nightmare portals: elite dragonkin at the {zone:1440}, {zone:1444} and {zone:1425} portals (5% each) and the {npc:15625} in {zone:1431}. Raid content."] = "{quest:8735} verlangt ein Fragment von jedem der vier Portale der Drachen des Alptraums: Elite-Drachkin an den Portalen in {zone:1440}, {zone:1444} und {zone:1425} (je 5%) und der {npc:15625} in {zone:1431}. Schlachtzug-Inhalt.",
+	-- {quest:8735} The Nightmare's Corruption · {npc:235289} Dragons of Nightmare · {zone:1440} Ashenvale · {zone:1444} Feralas · {zone:1425} Hinterlands · {npc:15625} Twilight Corrupter · {zone:1431} Duskwood
+	["{quest:8735} wants a fragment from each of the four {npc:235289} portals: elite dragonkin at the {zone:1440}, {zone:1444} and {zone:1425} portals (5% each) and the {npc:15625} in {zone:1431}. Raid content."] = "{quest:8735} verlangt ein Fragment von jedem der vier Portale der {npc:235289}: Elite-Drachkin an den Portalen in {zone:1440}, {zone:1444} und {zone:1425} (je 5%) und der {npc:15625} in {zone:1431}. Schlachtzug-Inhalt.",
 	["10 (and 100 Cenarion Circle)"] = "10 (und 100 Zirkel des Cenarius)",
 
 	-- Step 27: The Ashenvale portal
@@ -202,6 +202,8 @@ return {
 	["Neutral to Friendly is 3,000 reputation. Every trash mob of the {area:16076} (a 40-player raid behind the {area:2737}) gives 100, and the Twin Emperors 210 each, until 2,999 of 3,000 Neutral, one point short of Friendly; there they stop. Then hand in one saved {item:21230} (1,000, to {npc:15502}) or {item:21229} (500, to {npc:15503}) to tip you over. The shoulder and boot exchanges of the Temple's tier set need no standing: the token, two idols and ten scarabs to {npc:15502} (shoulders) or {npc:15503} (boots) pay 200 each. The {area:3454} (20 players) give a little from bosses: Kurinnaxx, Moam, Buru and Ayamiss 50 each, Rajaxx 34, Ossirian 100, to Exalted."] = "Von Neutral bis Freundlich sind es 3.000 Ruf. Jeder Trash-Mob im {area:16076} (ein Schlachtzug für 40 Spieler hinter der {area:2737}) gibt 100, die Twin Emperors je 210, bis 2.999 von 3.000 Neutral, einen Punkt vor Freundlich; dort hören sie auf. Gib dann einen aufgesparten {item:21230} (1.000, an {npc:15502}) oder ein {item:21229} (500, an {npc:15503}) ab, um darüberzukommen. Die Schulter- und Stiefeltausche des Tier-Sets des Tempels brauchen keinen Ruf: Die Marke, zwei Idole und zehn Skarabäen an {npc:15502} (Schultern) oder {npc:15503} (Stiefel) zahlen je 200. Die {area:3454} (20 Spieler) geben ein wenig von Bossen: Kurinnaxx, Moam, Buru und Ayamiss je 50, Rajaxx 34, Ossirian 100, bis Ehrfürchtig.",
 	-- {item:21229} Qiraji Lord's Insignia
 	["{item:21229}, Temple bosses"] = "{item:21229}, Bosse des Tempels",
+	-- {npc:15503} Kandrostrasz
+	["{npc:15503}: 500, handed in from his window"] = "{npc:15503}: 500, über sein Fenster abgegeben",
 
 	-- Step 35: The ring at Friendly
 	["The ring at Friendly"] = "Der Ring bei Freundlich",
@@ -255,4 +257,7 @@ return {
 	["At Exalted, {npc:15192} gives the last ring of your path: The Protector of Kalimdor, The Qiraji Conqueror or The Grand Invoker. Bring the Revered ring; 100 reputation."] = "Bei Ehrfürchtig gibt {npc:15192} den letzten Ring deines Pfades: The Protector of Kalimdor, The Qiraji Conqueror oder The Grand Invoker. Bring den Ring für Respektvoll mit; 100 Ruf.",
 	-- {npc:15192} Anachronos
 	["{npc:15192}: the Exalted ring quest of your path"] = "{npc:15192}: die Ring-Quest für Ehrfürchtig deines Pfades",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} braucht die acht Kapitel von {quest:8597}, Band II: von {npc:15552} in seinem Haus auf {area:2079} (eine Elite der Stufe 63 mit Wachen, Schlachtzug), den Eliteteufelswachen, Kommandanten der Verdammniswache und Schreckenslords der {zone:1419}, der Hederine südlich von {area:2255} und einem Buch in der {zone:1458}. {npc:11811} gibt dir beim Annehmen den Einband.",
 }

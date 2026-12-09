@@ -53,8 +53,11 @@ zone Moonglade
 # to him comes after a goto at the building's door on its south side, 35.8,11.6, where players'
 # recordings walk in; from there the arrow points straight at him.
 
+# Keep the entrance for upstairs Mathrengyl until this quest visit is done.
 step Cenarion Enclave
   only NightElf,Skyborne,Alliance
+  when !onquest 26
+  when !turnedin 26
   zone Darnassus
   tip Mathrengyl Bearwalker stands upstairs in the druids' building of the Cenarion Enclave. Skyborne: cast Teleport: Moonglade and take Silva Fil'naveth's flight from the middle of Nighthaven (she flies druids to Rut'theran Village, no flight path needed), then the portal up.
   level 16
@@ -96,7 +99,8 @@ step Half Pendant of Aquatic Endurance
 step Pendant of the Sea Lion
   only NightElf,Skyborne,Alliance
   zone Moonglade
-  tip Cast Teleport: Moonglade. With both halves in your bags, stand by the Shrine of Remulos on the north-west shore and use the Half Pendant of Aquatic Agility to join them, then cast Teleport: Moonglade again (it works inside Moonglade) to land by Dendrite Starblaze. He stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Afterwards Silva Fil'naveth, in the middle of Nighthaven, flies druids straight to Rut'theran Village.
+  tip Teleport: Moonglade also works inside Moonglade and lands by Dendrite Starblaze, who is upstairs in his building, and the arrow cannot tell the floors apart. Silva Fil'naveth, in the middle of Nighthaven, flies druids straight to Rut'theran Village.
+  use 15883 quest 272.1 @36.0,41.4
   collect 15885 quest 272.1             -- Pendant of the Sea Lion: join the halves at the shrine
   turnin 272                            -- Dendrite Starblaze
   accept 5061
@@ -104,6 +108,7 @@ step Pendant of the Sea Lion
 
 step Cenarion Enclave
   only NightElf,Skyborne,Alliance
+  when !turnedin 5061
   zone Darnassus
   tip Take the portal up to Mathrengyl in the Cenarion Enclave. Aquatic Form: swim fast and breathe underwater.
   goto 35.8,11.6 "Cenarion Enclave"
@@ -158,7 +163,8 @@ step Half Pendant of Aquatic Endurance
 step Pendant of the Sea Lion
   only Tauren,Skyborne,Horde
   zone Moonglade
-  tip Cast Teleport: Moonglade. With both halves in your bags, stand by the Shrine of Remulos on the north-west shore and use the Half Pendant of Aquatic Agility to join them, then cast Teleport: Moonglade again (it works inside Moonglade) to land by Dendrite Starblaze. He stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Bunthen Plainswind flies druids to Thunder Bluff.
+  tip Teleport: Moonglade also works inside Moonglade and lands by Dendrite Starblaze, who is upstairs in his building, and the arrow cannot tell the floors apart. Bunthen Plainswind flies druids to Thunder Bluff.
+  use 15883 quest 30.1 @36.0,41.4
   collect 15885 quest 30.1              -- Pendant of the Sea Lion: join the halves at the shrine
   turnin 30                             -- Dendrite Starblaze
   accept 31

@@ -18,6 +18,7 @@ return {
 	["{npc:14727}: how it works"] = "{npc:14727}: como funciona",
 	-- {npc:14727} Vehena · {zone:1454} Orgrimmar · {object:172961} Valley of Spirits (no name in this language: may be words) · {quest:7837} Additional Runecloth · {item:14047} Runecloth · {faction:530} Darkspear Trolls · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {zone:1411} Durotar · {area:414} Zoram Strand · {zone:1440} Ashenvale · {object:3202} Grom'gol (no name in this language: may be words)
 	["Darkspear reputation comes from quests and cloth. {npc:14727}, the Darkspear cloth quartermaster, stands in {zone:1454}'s {object:172961}. She takes four one-time donations of 60 cloth (150 each) and then {quest:7837}, 20 {item:14047} for 50, as often as you like. Every point you earn with the {faction:530} also gives a quarter as much to {zone:1454}, {zone:1456} and the {zone:1458}. While you level, do the Darkspear quests within 5 levels of them: {zone:1411} at 5 to 12, {area:414} in {zone:1440} at 19 to 27, {object:3202} in Stranglethorn at 34 to 46. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the Darkspear merchants sell to you for 10% less (the Classic rule), the raptor vendor included; at Exalted other races can buy the raptors: 20 gold for a level 40 raptor, 200 gold for a swift raptor at level 60, once you have mount training. The {faction:530} have no tabard or other reward."] = "A reputação com os Lançanegra vem de missões e de tecido. {npc:14727}, a intendente de tecido dos Lançanegra, fica em {object:172961} de {zone:1454}. Ela aceita quatro doações únicas de 60 tecidos (150 cada) e depois {quest:7837}, 20 {item:14047} por 50, quantas vezes você quiser. Cada ponto que você ganha com {faction:530} também dá um quarto disso para {zone:1454}, {zone:1456} e {zone:1458}. Enquanto sobe de nível, faça as missões dos Lançanegra a até 5 níveis delas: {zone:1411} do 5 ao 12, {area:414} em {zone:1440} do 19 ao 27, {object:3202} na Selva do Espinhaço do 34 ao 46. A vantagem do Legado Diplomata soma até 10%. Recompensas: em Honrado, os mercadores Lançanegra vendem para você 10% mais barato (regra do Classic), inclusive o vendedor de raptores; em Exaltado, outras raças podem comprar os raptores: 20 de ouro por um raptor de nível 40, 200 de ouro por um raptor veloz no nível 60, desde que você tenha o treinamento de equitação. {faction:530} não têm tabardo nem outra recompensa.",
+	["her donations are handed in from her window and never enter the log"] = "as doações dela são entregues pela janela dela e nunca entram no registro de missões",
 
 	-- Step 2: Valley of Trials (optional hub)
 	-- {area:363} Valley of Trials
@@ -31,12 +32,11 @@ return {
 
 	-- Step 3: Boars, weapons and peons
 	["Boars, weapons and peons"] = "Javalis, armas e peões",
-	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
-	["The training weapons lie on the ground in the Den and among the boars to the north. For the peons: target a sleeping {npc:10556} and use the {item:16114} on it."] = "As armas de treino estão no chão do Covil e entre os javalis ao norte. Para os peões: mire em um {npc:10556} dormindo e use {item:16114} nele.",
+	["The training weapons lie on the ground in the Den and among the boars to the north."] = "",
 	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
 	["{npc:10556}: hit it with the {item:16114}"] = "{npc:10556}: acerte com {item:16114}",
 	-- {npc:10556} Lazy Peon
-	["Wake {npc:10556}"] = "",
+	["Wake {npc:10556}"] = "Acorde um {npc:10556}",
 
 	-- Step 4: The Den: hand in
 	-- {area:364} The Den
@@ -231,6 +231,7 @@ return {
 	-- ["Keep handing in {quest:7837}, 20 {item:14047} at a time. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "Continue entregando {quest:7837}, 20 {item:14047} por vez. {item:14047}: Adeptos das Trevas e Umbramantes (nível 58-60) em {zone:1423}, ou a Casa de Leilões.",
 	-- ["Kolkar centaur (level 30-33) drop it here. The Auction House works too."] = "Centauros Kolkar (nível 30-33) deixam cair aqui. A Casa de Leilões também serve.",
 	-- ["Makrura and surf crawlers walk the beaches east and south of Sen'jin. The {quest:97223} is east of the village. The Ridgeshade spiders are along the road south of {area:362} and north-east of the Den."] = "Makrura e surfatiscos andam pelas praias a leste e ao sul de Sen'jin. {quest:97223} fica a leste da vila. As aranhas Ridgeshade ficam ao longo da estrada ao sul de {area:362} e a nordeste do Covil.",
+	-- ["The training weapons lie on the ground in the Den and among the boars to the north. For the peons: target a sleeping {npc:10556} and use the {item:16114} on it."] = "As armas de treino estão no chão do Covil e entre os javalis ao norte. Para os peões: mire em um {npc:10556} dormindo e use {item:16114} nele.",
 	-- ["Venture Co. Enforcers at the {area:381} (level 16-17) drop it here. The Auction House works too."] = "Seguranças da Empreendimentos S.A. em {area:381} (nível 16-17) deixam cair aqui. A Casa de Leilões também serve.",
 	-- ["{npc:14727} takes cloth for {faction:530} in the {object:172961}, {zone:1454}. The first donations of Wool, Silk, Mageweave and {item:14047} (60 cloth each) are done once and give the most reputation per cloth; after them, {quest:7837} repeats until Exalted. Exalted with another race's city lets you buy that race's mounts. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:14727} recebe tecido para {faction:530} em {object:172961}, {zone:1454}. As primeiras doações de Lã, Seda, Magitrama e {item:14047} (60 tecidos cada) são feitas uma vez só e dão mais reputação por tecido; depois delas, {quest:7837} se repete até Exaltado. Exaltado com a cidade de outra raça permite comprar as montarias dessa raça. A vantagem de Legado Diplomata do Forever aumenta os ganhos de reputação.",
 	-- ["{npc:14727}: {item:14047} delivered"] = "{npc:14727}: {item:14047} entregue",

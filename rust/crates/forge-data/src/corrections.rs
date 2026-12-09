@@ -5,7 +5,8 @@
 //! What "enough" means:
 //! - a quest: `set` gives `title`, `start` and `end`;
 //! - an NPC or an object: `set` gives `name`, and `addSpawns` (or `set.spawns`) gives where it is;
-//! - an item: never (an item correction only removes wrong sources from an existing record).
+//! - an item: never (an item correction adds sources to an existing record, `addDrops`, or removes
+//!   wrong ones, `removeDrops` / `removeVendors`).
 
 use forge_guide::js::{num_str, str_to_num, stringify, Obj, Str, V};
 
@@ -251,20 +252,55 @@ pub fn apply(c: &V, quests: &Obj, npcs: &Obj, objects: &Obj, items: &Obj, sim: b
 	for (id, ci) in c.get("items").entries() {
 		let it = items.get(&id);
 		if it.is_undef() {
-			a.unused.push(format!("items {id}: no such item (an item correction only removes sources)"));
-			entry(&mut a, "items", &id, "unused", "no such item (an item correction only removes sources)".into());
+			a.unused.push(format!("items {id}: no such item (an item correction only changes the sources of an item the data has)"));
+			entry(&mut a, "items", &id, "unused", "no such item (an item correction only changes the sources of an item the data has)".into());
 			continue;
 		}
 		let drops_left = ["npc", "object"].iter().any(|kind| ci.get("removeDrops").get(kind).items().iter().any(|x| !it.get("drops").get(kind).get(&x.to_js_string()).is_undef()));
+		let drops_new = ["npc", "object"].iter().any(|kind| ci.get("addDrops").get(kind).items().iter().any(|x| it.get("drops").get(kind).get(&x.to_js_string()).is_undef()));
+		let requires_new = ci.get("dropRequires").entries().iter().any(|(kind, requires)| !same_fields(&it.get("dropRequires").get(kind), requires));
 		let vendors_left = ci.get("removeVendors").items().iter().any(|r| it.get("vendors").items().iter().any(|v| r.strict_eq(v)));
-		if drops_left || vendors_left {
+		if drops_left || drops_new || requires_new || vendors_left {
 			entry(&mut a, "items", &id, "applied", String::new());
 		} else {
-			entry(&mut a, "items", &id, "redundant", "no source it removes is in the merged data".into());
+			let detail = if ci.has("dropRequires") { "the sources and loot requirements already match" } else { "no source it removes is in the merged data, and every one it adds is" };
+			entry(&mut a, "items", &id, "redundant", detail.into());
 		}
 		for kind in ["npc", "object"] {
 			for x in ci.get("removeDrops").get(kind).items() {
 				it.get("drops").get(kind).as_obj().map(|o| o.delete(&x.to_js_string()));
+			}
+			// A dropper the sources missed (players' recordings): added with no rate, as the
+			// unrated droppers of the merged data are; one already listed keeps its rate.
+			let add = ci.get("addDrops").get(kind).items();
+			if add.is_empty() {
+				continue;
+			}
+			if it.get("drops").as_obj().is_none() {
+				it.set("drops", Obj::new());
+			}
+			let drops = it.get("drops");
+			if drops.get(kind).as_obj().is_none() {
+				drops.set(kind, Obj::new());
+			}
+			let table = drops.get(kind);
+			for x in add {
+				let key = x.to_js_string();
+				if table.get(&key).is_undef() {
+					table.set(&key, V::Null);
+				}
+			}
+		}
+		for (kind, requires) in ci.get("dropRequires").entries() {
+			if it.get("dropRequires").as_obj().is_none() {
+				it.set("dropRequires", Obj::new());
+			}
+			let table = it.get("dropRequires");
+			if table.get(&kind).as_obj().is_none() {
+				table.set(&kind, Obj::new());
+			}
+			for (source, quests) in requires.entries() {
+				table.get(&kind).set(&source, owned(&quests));
 			}
 		}
 		// sim-v2: no rated dropper left, no scale either.
@@ -386,10 +422,22 @@ pub fn reassert(c: &V, quests: &Obj, npcs: &Obj, objects: &Obj, items: &Obj, sim
 					out.push(format!("items {id}: drop from {kind} {}", x.to_js_string()));
 				}
 			}
+			for x in ci.get("addDrops").get(kind).items() {
+				if it.get("drops").get(kind).get(&x.to_js_string()).is_undef() {
+					out.push(format!("items {id}: new drop from {kind} {}", x.to_js_string()));
+				}
+			}
 		}
 		for r in ci.get("removeVendors").items() {
 			if it.get("vendors").items().iter().any(|v| r.strict_eq(v)) {
 				out.push(format!("items {id}: vendor {}", r.to_js_string()));
+			}
+		}
+		for (kind, requires) in ci.get("dropRequires").entries() {
+			for (source, quests) in requires.entries() {
+				if differs(&it.get("dropRequires").get(&kind).get(&source), &quests) {
+					out.push(format!("items {id}: drop requirements from {kind} {source}"));
+				}
 			}
 		}
 	}
@@ -479,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 22] = [
+const QUEST_FIELDS: [&str; 33] = [
 	"title",
 	"level",
 	"minLevel",
@@ -497,12 +545,42 @@ const QUEST_FIELDS: [&str; 22] = [
 	"zone",
 	"xp",
 	"skill",
+	// The profession rank it needs (the Codex's `l<line>,<rank>`: Lookup's pick-up guides check it, #2752).
+	"skillLevel",
 	"event",
 	"escort",
+	// Handed in on the spot from the giver's window, never in the log (the server's QuestType 0).
+	"direct",
 	"breadcrumbFor",
 	"breadcrumbs",
 	// Seconds the quest allows once taken (the TDB's TimeAllowed; a Forever quest's from its text).
 	"limit",
+	// The item the quest hands over when it is taken (a kit, a staff, a bundle of candles to use).
+	"sourceItem",
+	// Quests whose being in the log or handed in proves this one done, for a quest the game never flags completed
+	// (#2465: Seeking the Kor Gem once Kor's Fang is taken). The QuestDB's `doneBy`, read by the engine's questDone.
+	"doneBy",
+	// The set of quests the game offers one of at a time, the same name on each (#3601: Pix's weekly In Demand
+	// quests). The Codex's `v<name>`: a pick-up guide takes such a quest as optional.
+	"rotation",
+	// The items the quest hands out at the turn-in, { items, choices, money } as the built quests have them: the
+	// Codex makes each item's quest source from them (#4169: Forever's copies of the dungeon set quests, whose
+	// Classic copies left the data with the only source of their tier 0.5 pieces).
+	"rewards",
+	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
+	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
+	"unseen",
+	// Its giver offers it only once a letter has reached the character's mailbox in a capital city, which comes when
+	// the character visits one after meeting its level and earlier quests (#5228: Fahrad's Fool Me Twice). The
+	// Codex's `b`: an accept built from the Codex says so on its goal.
+	"byLetter",
+	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
+	"kind",
+	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
+	"area",
+	// The item that calls the quest's ender up wherever it is used (#5239: Talvash's Phial of Scrying, whose scrying
+	// bowl takes Find the Gems). The Codex's `E<item>`: the hand-in guide hands it in where the player stands.
+	"endItem",
 ];
 
 struct Ck<'a> {
@@ -792,9 +870,14 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 		for (k, v) in set.entries() {
 			let a = format!("{at}.set.{k}");
 			match &*k {
-				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "event" | "limit" => {
+				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" | "area" => {
 					if !(v.is_nullish() || v.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(&a, format!("{} must be a whole number or null", show(&v)));
+					}
+				}
+				"kind" => {
+					if !v.as_str().is_some_and(|s| crate::codex::questlog::KINDS.contains(&s)) {
+						ck.err(&a, format!("kind is one of {}", crate::codex::questlog::KINDS.join(", ")));
 					}
 				}
 				"title" | "objectiveText" => {
@@ -802,9 +885,9 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.err(&a, "must be text");
 					}
 				}
-				"escort" => {
+				"escort" | "direct" | "unseen" | "byLetter" => {
 					if !matches!(v, V::Bool(_)) {
-						ck.err(&a, "escort is true or false");
+						ck.err(&a, format!("{k} is true or false"));
 					}
 				}
 				"start" | "end" => {
@@ -816,10 +899,20 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						}
 					}
 				}
-				"pre" | "preAny" | "preAll" | "excl" | "breadcrumbs" => ck.ids(&a, "quests", &v),
+				"pre" | "preAny" | "preAll" | "excl" | "breadcrumbs" | "doneBy" => ck.ids(&a, "quests", &v),
+				"rotation" => {
+					if !(v.as_str().is_some_and(|s| !s.trim().is_empty()) || v.is_nullish()) {
+						ck.err(&a, "rotation is the set's name (text) or null");
+					}
+				}
 				"next" | "breadcrumbFor" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "quests", &v);
+					}
+				}
+				"sourceItem" | "endItem" => {
+					if !v.is_nullish() {
+						ck.refers(&a, "items", &v);
 					}
 				}
 				"objectives" => {
@@ -849,6 +942,33 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						}
 					}
 				}
+				"rewards" => {
+					if !v.is_obj() {
+						ck.err(&a, "rewards is { items, choices, money, rep }");
+						continue;
+					}
+					ck.keys(&a, &v, &["items", "choices", "money", "rep"]);
+					for kk in ["items", "choices"] {
+						if v.has(kk) {
+							ck.ids(&format!("{a}.{kk}"), "items", &v.get(kk));
+						}
+					}
+					let m = v.get("money");
+					if !(m.is_nullish() || m.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
+						ck.err(format!("{a}.money"), format!("{} must be a whole number or null", show(&m)));
+					}
+					// Reputation rewards, for `forge data publish`'s quest_reward rows.
+					let rep = v.get("rep");
+					if v.has("rep") && !rep.is_arr() {
+						ck.err(format!("{a}.rep"), "rep is a list of { faction, count }");
+					}
+					for (i, r) in rep.items().iter().enumerate() {
+						let whole = |x: V| x.as_num().filter(|n| n.fract() == 0.0);
+						if !(whole(r.get("faction")).is_some_and(|n| n > 0.0) && whole(r.get("count")).is_some_and(|n| n != 0.0)) {
+							ck.err(format!("{a}.rep[{i}]"), "a reputation reward is { faction, count }: whole numbers, faction above 0, count not 0");
+						}
+					}
+				}
 				_ => ck.err(&a, format!("not a quest field (fields: {})", QUEST_FIELDS.join(", "))),
 			}
 		}
@@ -857,6 +977,40 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 			if set.get(k).items().iter().any(|x| num_str(x.num()) == id) {
 				ck.err(format!("{at}.set.{k}"), format!("quest {id} cannot list itself"));
 			}
+		}
+		// A prerequisite this correction sets that is also one of the quest's breadcrumbs (its `breadcrumbs`, or the
+		// other quest's `breadcrumbFor`, as the correction or else the data has them): every prerequisite reader
+		// drops breadcrumbs (forge-guide prereqs), so it never blocks (#1490: The Great Outdoors after The Adventurer).
+		let found: Vec<(String, String)> = {
+			let data_q = |q: &str| ck.table("quests").map(|t| t.get(q)).unwrap_or(V::Undef);
+			let field = |q: &str, f: &str| {
+				let cs = c.get("quests").get(q).get("set");
+				if cs.has(f) {
+					cs.get(f)
+				} else {
+					data_q(q).get(f)
+				}
+			};
+			let crumbs: Vec<String> = field(&id, "breadcrumbs").items().iter().map(|x| num_str(x.num())).collect();
+			let mut out = Vec::new();
+			for k in ["pre", "preAny", "preAll"] {
+				for p in set.get(k).items().iter().map(|x| num_str(x.num())) {
+					let how = if crumbs.contains(&p) {
+						Some(format!("quest {id}'s `breadcrumbs` list it"))
+					} else if num_str(field(&p, "breadcrumbFor").num()) == id {
+						Some(format!("its `breadcrumbFor` is {id}"))
+					} else {
+						None
+					};
+					if let Some(how) = how {
+						out.push((format!("{at}.set.{k}"), format!("quest {p} is a prerequisite and a breadcrumb ({how}): breadcrumbs never block, so this prerequisite is dropped. A real prerequisite: set `breadcrumbs` without it here and `breadcrumbFor` null on quest {p}; only a breadcrumb: leave it out of {k}")));
+					}
+				}
+			}
+			out
+		};
+		for (a, m) in found {
+			ck.warn(a, m);
 		}
 	}
 	for kind in ["npcs", "objects"] {
@@ -883,6 +1037,14 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						}
 						("name", _) if !v.is_str() => ck.err(&a, "must be text"),
 						("subName", _) if !(v.is_str() || v.is_nullish()) => ck.err(&a, "must be text or null"),
+						// The quest after which the NPC sells (#3138: Zorbin Fandazzle once Zapped Giants is done).
+						("vendorAfter", "npcs") => {
+							if !v.is_nullish() {
+								ck.refers(&a, "quests", &v);
+							}
+						}
+						// Seen only by a dead character (#558: Franclorn Forgewright at Forgewright's Tomb).
+						("ghostOnly", "npcs") if !matches!(v, V::Bool(_)) => ck.err(&a, "ghostOnly is true or false"),
 						("spawns", _) => ck.spawns(&a, &v),
 						_ => {}
 					}
@@ -895,23 +1057,51 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 	}
 	for (id, e) in ck.section_ids("items", &c.get("items")) {
 		let at = format!("items.{id}");
-		ck.keys(&at, &e, &["removeDrops", "removeVendors", "source", "note"]);
+		ck.keys(&at, &e, &["removeDrops", "addDrops", "dropRequires", "removeVendors", "source", "note"]);
 		ck.note(&at, &e);
 		ck.source(&at, &e);
 		if ck.exists("items", &id) == Some(false) {
-			ck.err(&at, format!("no item {id} in the data (an item correction only removes sources)"));
+			ck.err(&at, format!("no item {id} in the data (an item correction only changes the sources of an item the data has)"));
 		}
-		let rd = e.get("removeDrops");
-		if !rd.is_undef() {
-			ck.keys(&format!("{at}.removeDrops"), &rd, &["npc", "object"]);
+		for field in ["removeDrops", "addDrops"] {
+			let rd = e.get(field);
+			if rd.is_undef() {
+				continue;
+			}
+			ck.keys(&format!("{at}.{field}"), &rd, &["npc", "object"]);
 			for (k, t) in [("npc", "npcs"), ("object", "objects")] {
 				if rd.has(k) {
-					ck.ids(&format!("{at}.removeDrops.{k}"), t, &rd.get(k));
+					ck.ids(&format!("{at}.{field}.{k}"), t, &rd.get(k));
 				}
 			}
 		}
 		if e.has("removeVendors") {
 			ck.ids(&format!("{at}.removeVendors"), "npcs", &e.get("removeVendors"));
+		}
+		if e.has("dropRequires") {
+			let requires = e.get("dropRequires");
+			ck.keys(&format!("{at}.dropRequires"), &requires, &["npc", "object"]);
+			for (kind, table) in [("npc", "npcs"), ("object", "objects")] {
+				let a = format!("{at}.dropRequires.{kind}");
+				for (source, quests) in ck.section_ids(&a, &requires.get(kind)) {
+					let a = format!("{a}.{source}");
+					let source_id = V::Num(source.parse().unwrap());
+					ck.refers(&a, table, &source_id);
+					let added = e.get("addDrops").get(kind).items().iter().any(|v| v.strict_eq(&source_id));
+					let removed = e.get("removeDrops").get(kind).items().iter().any(|v| v.strict_eq(&source_id));
+					let absent = ck.data.is_some_and(|d| d.items.get(&id).get("drops").get(kind).get(&source).is_undef());
+					if removed || (absent && !added) {
+						ck.err(&a, format!("{kind} {source} must be a drop source of item {id} (or be added by addDrops)"));
+					}
+					ck.ids(&a, "quests", &quests);
+					let ids = quests.items();
+					for (n, q) in ids.iter().enumerate() {
+						if ids[..n].iter().any(|v| v.strict_eq(q)) {
+							ck.err(format!("{a}[{n}]"), "quest is listed twice");
+						}
+					}
+				}
+			}
 		}
 	}
 }
@@ -978,7 +1168,7 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 		let mut ns: Vec<String> = Vec::new();
 		for (i, st) in e.get("steps").items().iter().enumerate() {
 			let a = format!("{at}.steps[{i}]");
-			ck.keys(&a, st, &["n", "action", "target", "item", "count", "place", "fact", "confidence"]);
+			ck.keys(&a, st, &["n", "action", "target", "raises", "item", "count", "place", "fact", "confidence"]);
 			if !is_id(&st.get("n")) {
 				ck.err(format!("{a}.n"), "n is the step's number (1, 2, ...)");
 			} else {
@@ -1006,6 +1196,18 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 					Some(tb) if !t.get("id").is_nullish() => ck.refers(&format!("{a}.target.id"), tb, &t.get("id")),
 					Some(_) => {}
 					None => ck.err(format!("{a}.target.type"), "target type is npc, object or item"),
+				}
+			}
+			// What rises where the step's target dies (#4745: a Darrowshire Spirit from each ghoul and flayer).
+			let r = st.get("raises");
+			if r.truthy() {
+				if r.get("type").as_str() != Some("npc") || !is_id(&r.get("id")) {
+					ck.err(format!("{a}.raises"), "raises is { type: \"npc\", id }: the creature that rises where the target dies");
+				} else {
+					ck.refers(&format!("{a}.raises.id"), "npcs", &r.get("id"));
+				}
+				if t.get("type").as_str() != Some("npc") {
+					ck.err(format!("{a}.raises"), "raises needs a target of type npc: the creature whose death raises it");
 				}
 			}
 			let it = st.get("item");
@@ -1092,7 +1294,7 @@ fn check_deliberate(ck: &mut Ck, d: &V) {
 }
 
 fn check_overrides(ck: &mut Ck, o: &V) {
-	ck.keys("", o, &["about", "_about", "include", "skip", "revert", "pairs"]);
+	ck.keys("", o, &["about", "_about", "include", "skip", "revert", "pairs", "leftout"]);
 	let step = |ck: &mut Ck, a: &str, s: &V, task: bool| {
 		let ok = s.is_arr() && (s.len() == 2 || (task && s.len() == 3)) && matches!(s.items()[0].as_str(), Some("accept" | "task" | "turnin"));
 		if !ok {
@@ -1102,8 +1304,8 @@ fn check_overrides(ck: &mut Ck, o: &V) {
 		ck.refers(&format!("{a}[1]"), "quests", &s.items()[1]);
 		Some(num_str(s.items()[1].num()))
 	};
-	let mut included: Vec<(String, String)> = Vec::new();
-	let mut skipped: Vec<(String, String)> = Vec::new();
+	let mut included: Vec<(String, String, bool)> = Vec::new();
+	let mut skipped: Vec<(String, String, bool)> = Vec::new();
 	for (sec, allowed) in [("include", &["q", "after", "reason", "issue"][..]), ("skip", &["q", "reason", "issue", "faction"][..])] {
 		let list = o.get(sec);
 		if !list.is_undef() && !list.is_arr() {
@@ -1127,14 +1329,16 @@ fn check_overrides(ck: &mut Ck, o: &V) {
 			}
 			let q = num_str(e.get("q").num());
 			let mine = if sec == "include" { &mut included } else { &mut skipped };
-			if mine.iter().any(|(x, _)| *x == q) {
+			if mine.iter().any(|(x, _, _)| *x == q) {
 				ck.warn(&a, format!("quest {q} is already in {sec}"));
 			}
-			mine.push((q, a));
+			mine.push((q, a, !f.is_undef()));
 		}
 	}
-	for (q, a) in &included {
-		if let Some((_, b)) = skipped.iter().find(|(x, _)| x == q) {
+	// A skip held for one side's routes leaves an include for the other side standing (Zamek's Distraction
+	// 1191: included for the Horde, skipped for the Alliance with its parent 1190).
+	for (q, a, _) in &included {
+		if let Some((_, b, _)) = skipped.iter().find(|(x, _, one_side)| x == q && !one_side) {
 			ck.err(a, format!("quest {q} is both included and skipped ({b})"));
 		}
 	}
@@ -1158,7 +1362,7 @@ fn check_overrides(ck: &mut Ck, o: &V) {
 		};
 		if let Some(q) = q {
 			if e.get("edit").as_str() != Some("insert") {
-				if let Some((_, b)) = skipped.iter().find(|(x, _)| *x == q) {
+				if let Some((_, b, _)) = skipped.iter().find(|(x, _, _)| *x == q) {
 					ck.err(&a, format!("quest {q} is skipped ({b}): reverting its step keeps nothing"));
 				}
 			}
@@ -1174,6 +1378,28 @@ fn check_overrides(ck: &mut Ck, o: &V) {
 		if !(f.is_undef() || matches!(f.as_str(), Some("Alliance" | "Horde"))) {
 			ck.err(format!("{a}.faction"), format!("{} is not Alliance or Horde", show(&f)));
 		}
+	}
+	// Second-visit accepts left out on purpose (forge guide lint, forge-guide revisit.rs): {q, guide, reason, issue}.
+	let leftout = o.get("leftout");
+	if !leftout.is_undef() && !leftout.is_arr() {
+		ck.err("leftout", "must be a list");
+	}
+	let mut named: Vec<(String, String)> = Vec::new();
+	for (i, e) in leftout.items().iter().enumerate() {
+		let a = format!("leftout[{i}]");
+		ck.keys(&a, e, &["q", "guide", "reason", "issue"]);
+		ck.refers(&format!("{a}.q"), "quests", &e.get("q"));
+		if !has_text(&e.get("guide")) {
+			ck.err(format!("{a}.guide"), "guide is required: the id of the guide whose accept stays out");
+		}
+		if !has_text(&e.get("reason")) {
+			ck.err(format!("{a}.reason"), "reason is required: why the guide does not bring the prerequisite back");
+		}
+		let k = (e.get("guide").to_js_string(), num_str(e.get("q").num()));
+		if named.contains(&k) {
+			ck.warn(&a, format!("quest {} in \"{}\" is already in leftout", k.1, k.0));
+		}
+		named.push(k);
 	}
 }
 
@@ -1285,9 +1511,9 @@ fn check_xy(ck: &mut Ck, at: &str, x: &V, y: &V) {
 	}
 }
 
-/// data/places.json: `{ about, places: [{ id, quest, objective: N | "giver" | "ender", write?, label?, at: {
+/// data/places.json: `{ about, places: [{ id, quest, objective: N | "giver" | "ender" | "complete", write?, label?, at: {
 /// map, x, y, frame } | path: { map, frame, points: [[x, y], ...] }, note, source, issue, pr }] }`. `label`: the
-/// objective's goal text.
+/// objective's goal text. `"complete"`: the quest's `complete` line itself (#4095).
 fn check_places(ck: &mut Ck, d: &V) {
 	ck.keys("", d, &["about", "_about", "places"]);
 	let list = d.get("places");
@@ -1315,8 +1541,8 @@ fn check_places(ck: &mut Ck, d: &V) {
 		ck.refers(&format!("{at}.quest"), "quests", &r.get("quest"));
 		let o = r.get("objective");
 		match o.as_str() {
-			Some("giver" | "ender") => {}
-			Some(s) => ck.err(format!("{at}.objective"), format!("{s:?}: an objective number, \"giver\" or \"ender\"")),
+			Some("giver" | "ender" | "complete") => {}
+			Some(s) => ck.err(format!("{at}.objective"), format!("{s:?}: an objective number, \"giver\", \"ender\" or \"complete\"")),
 			None if is_id(&o) => {
 				if let Some(n) = objectives(ck, &r.get("quest")) {
 					if o.num() as usize > n.max(1) {
@@ -1324,7 +1550,7 @@ fn check_places(ck: &mut Ck, d: &V) {
 					}
 				}
 			}
-			None => ck.err(format!("{at}.objective"), format!("{}: an objective number, \"giver\" or \"ender\"", show(&o))),
+			None => ck.err(format!("{at}.objective"), format!("{}: an objective number, \"giver\", \"ender\" or \"complete\"", show(&o))),
 		}
 		let (pt, path) = (r.get("at"), r.get("path"));
 		match (pt.is_undef(), path.is_undef()) {
@@ -1360,19 +1586,70 @@ fn check_places(ck: &mut Ck, d: &V) {
 	}
 }
 
+/// A top-level guide-fix condition uses this subset of the guide's step predicates.
+fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
+	let text = when.as_str().filter(|w| !w.contains(['\r', '\n'])).unwrap_or("");
+	let parsed = forge_guide::when::parse_when(text);
+	if let Ok(p) = parsed {
+		let kind = p.get("k");
+		match kind.as_str() {
+			Some("level") if text.starts_with("level>=") && !text.contains('+') && p.get("n").num() >= 2.0 => return,
+			Some("onquest") if text.strip_prefix("onquest ").is_some_and(|list| list.split(',').all(|q| q.trim().parse::<u32>().is_ok())) => {
+				for q in p.get("q").items() {
+					ck.refers(at, "quests", &q);
+				}
+				return;
+			}
+			Some("group" | "complete" | "turnedin") => {
+				ck.refers(at, "quests", &p.get("q"));
+				return;
+			}
+			Some("has") => {
+				ck.refers(at, "items", &p.get("item"));
+				return;
+			}
+			Some("knows") => return,
+			// A standing with a faction (#5435: Kernda takes the Timbermaw totems from Neutral), as the
+			// guides' own `when rep "Timbermaw Hold" Neutral`.
+			Some("rep") if !text.starts_with('!') => return,
+			_ => {}
+		}
+	}
+	ck.err(
+		at,
+		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q`, `[!]has I [xN]` or `rep <Faction> <Standing>`", show(when)),
+	);
+}
+
 /// data/guide-fixes.json: `{ about, fixes: [{ id, at: { quest, goal: accept | turnin | complete |
-/// objective, objective? }, tip | level (after?, only?) | along: false | early | when, note, source, issue, pr }] }`. `along: false` (an
+/// objective, objective? }, tip | goalNote | optional: true | level (after?, only?) | along: false | early | when, note, source, issue, pr }] }`. `along: false` (an
 /// objective goal only): the writer never lists the objective "on the way" before its step. `after: true`
 /// (a level gate only): the gate goes right after the anchor goal, not before it. `only` (a level gate only): a
 /// class or race list the gate holds (`level N only Priest`), the others pass. `early: { after: { quest, goal:
 /// accept | turnin }, title, when?, tip? }` (an accept only): an `along until` step right after the step of `after`
 /// lists the quest's accept and objectives on the way to its own step (`when`: a predicate, e.g. `level>=5`).
 /// `when: "level>=N"`: the goal's step shows only from that level (optional work above the level the route
-/// plays it at, #977). `background: { title, tip?, mobs: [npc], mention?, finish: { title, tip?, map, x, y } }`
+/// plays it at, #977); `when: "onquest Q[,Q...]"`: only while one of the quests is in the log; `when: "[!]knows S"`:
+/// only while the character knows (or, with `!`, does not know) spell S (#1867: a camp item already learned);
+/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952);
+/// `when: "rep <Faction> <Standing>"`: only from that standing (#5435: Kernda takes the Timbermaw totems from Neutral). `at: { guide,
+/// goal: fly, fly }` (a `when` only, #1676): the flight step `fly "<fly>"` of that guide (`guide` its id), e.g.
+/// a trip only those quests need. `background: { title, tip?, mobs: [npc], mention?, finish: { title, tip?, map, x, y } }`
 /// (an objective only, #1135): a zone-wide, slow collection: the writer lists the objective on the way
 /// (an `along until … background` step right after the quest's accept) until the step that hands the
 /// quest in, puts a finish step at `finish` right before it (passed at once when the count is reached),
 /// and gives each step in between whose points lie near a spawn of `mobs` the tip `mention`.
+/// `races: "all" | "<race>,<race>"` (alone on its record): the race part of the anchored goal lines'
+/// own `only` lists (`all` drops it; classes stay); `at: { quest, goal: quest }` anchors it on every
+/// goal line of the quest, and then no other `races` record names the quest. Three kinds move what a
+/// step holds, each alone on its record: `follows: { quest, goal, objective? }` (the anchored goal line
+/// right after that goal's line), `split: { title, tip? }` (the anchored goal and the lines after it in
+/// its step become a step of their own) and `step: { after: { quest, goal, objective? }, guide?,
+/// copy?: true, way?: true, tip? }` (the anchored goal's whole step, or a copy, right after `after`'s
+/// step in the guide `guide` names). `way: { at: { map, x, y, frame? }, label?, title? }` (alone): the
+/// end of the walk right before the anchored goal's step. `rows: { before?: [line], after?: [line] }`
+/// (alone, check_rows): goal lines right before and after the anchored goal line, an action a tip used to
+/// describe. `at.guide` narrows any record to the guide with that id.
 fn check_guide_fixes(ck: &mut Ck, d: &V) {
 	ck.keys("", d, &["about", "_about", "fixes"]);
 	let list = d.get("fixes");
@@ -1382,9 +1659,63 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 	}
 	let mut ids = rustc_hash::FxHashSet::default();
 	let mut slots: Vec<(String, String)> = Vec::new();
+	// (Per quest with `races` records: whether one is quest-wide, how many there are, the first's path.)
+	let mut races_of: std::collections::BTreeMap<String, (bool, usize, String)> = std::collections::BTreeMap::new();
+	const KINDS: [&str; 15] = ["tip", "goalNote", "optional", "level", "along", "early", "when", "background", "races", "follows", "split", "step", "way", "levels", "rows"];
 	for (i, r) in list.items().iter().enumerate() {
 		let at = format!("fixes[{i}]");
-		ck.keys(&at, r, &["id", "at", "tip", "level", "after", "only", "along", "early", "when", "background", "faction", "note", "source", "issue", "pr"]);
+		ck.keys(
+			&at,
+			r,
+			&[
+				"id",
+				"at",
+				"tip",
+				"goalNote",
+				"optional",
+				"level",
+				"after",
+				"only",
+				"along",
+				"early",
+				"when",
+				"background",
+				"races",
+				"follows",
+				"split",
+				"step",
+				"way",
+				"levels",
+				"rows",
+				"faction",
+				"note",
+				"source",
+				"issue",
+				"pr",
+			],
+		);
+		for field in ["follows", "split", "step", "way", "levels", "rows"] {
+			if !r.get(field).is_undef() && KINDS.iter().any(|k| *k != field && !r.get(k).is_undef()) {
+				ck.err(format!("{at}.{field}"), format!("a `{field}` fix uses a record of its own"));
+			}
+		}
+		for field in ["optional", "goalNote"] {
+			let v = r.get(field);
+			if !v.is_undef() {
+				if ["tip", "level", "along", "early", "when", "background", "races", "follows", "split", "step", "way", if field == "optional" { "goalNote" } else { "optional" }]
+					.iter()
+					.any(|k| !r.get(k).is_undef())
+				{
+					ck.err(format!("{at}.{field}"), "a goal modifier or note uses a separate record");
+				}
+				if field == "optional" && !matches!(v, V::Bool(true)) {
+					ck.err(format!("{at}.optional"), "`optional` is true (the anchored goal never holds the route)");
+				}
+				if field == "goalNote" && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains(['\n', '\r']))) {
+					ck.err(format!("{at}.goalNote"), "a goal note is one line of text");
+				}
+			}
+		}
 		let after = r.get("after");
 		if !after.is_undef() && (!matches!(after, V::Bool(true)) || r.get("level").is_undef()) {
 			ck.err(format!("{at}.after"), "`after` is true, on a level gate");
@@ -1398,10 +1729,55 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 		}
 		check_record(ck, &at, r, &mut ids);
 		let a = r.get("at");
-		ck.keys(&format!("{at}.at"), &a, &["quest", "goal", "objective"]);
-		ck.refers(&format!("{at}.at.quest"), "quests", &a.get("quest"));
-		match a.get("goal").as_str() {
+		ck.keys(&format!("{at}.at"), &a, &["quest", "goal", "objective", "guide", "fly", "item", "sethome"]);
+		let goal = a.get("goal");
+		let quest_anchor = !matches!(goal.as_str(), Some("fly" | "sethome" | "levels"));
+		if !a.get("sethome").is_undef() && goal.as_str() != Some("sethome") {
+			ck.err(format!("{at}.at.sethome"), "sethome is only valid on a hearthstone bind anchor");
+		}
+		if !a.get("item").is_undef() && a.get("goal").as_str() != Some("collect") {
+			ck.err(format!("{at}.at.item"), "item is only valid on a collect anchor");
+		}
+		if quest_anchor {
+			ck.refers(&format!("{at}.at.quest"), "quests", &a.get("quest"));
+		}
+		match goal.as_str() {
 			Some("accept" | "turnin" | "complete") => {}
+			Some("quest") => {
+				if r.get("races").is_undef() {
+					ck.err(format!("{at}.at.goal"), "a quest anchor carries `races` only");
+				}
+			}
+			Some("collect") => {
+				ck.refers(&format!("{at}.at.item"), "items", &a.get("item"));
+				if r.get("goalNote").as_str().is_none() && r.get("rows").is_undef() {
+					ck.err(format!("{at}.goalNote"), "a collect anchor carries a goalNote or rows");
+				}
+			}
+			Some("fly") => {
+				for k in ["guide", "fly"] {
+					if !has_text(&a.get(k)) {
+						ck.err(format!("{at}.at.{k}"), "a flight anchor names its guide id and the `fly` place");
+					}
+				}
+				let others = ["tip", "level", "along", "early", "background", "races", "follows", "split", "step", "way"].iter().any(|k| !r.get(k).is_undef());
+				if !a.get("quest").is_undef() || r.get("when").is_undef() || others {
+					ck.err(format!("{at}.at"), "a flight anchor carries a `when` only, and no quest");
+				}
+			}
+			Some("sethome") => {
+				if !has_text(&a.get("sethome")) {
+					ck.err(format!("{at}.at.sethome"), "a hearthstone bind anchor names the inn");
+				}
+				if ["quest", "objective", "fly"].iter().any(|k| !a.get(k).is_undef()) || r.get("goalNote").is_undef() {
+					ck.err(format!("{at}.at"), "a hearthstone bind anchor carries a goalNote and names only its inn and optional guide");
+				}
+			}
+			Some("levels") => {
+				if !has_text(&a.get("guide")) || !a.get("quest").is_undef() || r.get("levels").is_undef() {
+					ck.err(format!("{at}.at"), "a levels anchor names its guide id and no quest, and carries `levels` only");
+				}
+			}
 			Some("objective") => {
 				let o = a.get("objective");
 				if !is_id(&o) {
@@ -1412,11 +1788,150 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 					}
 				}
 			}
-			_ => ck.err(format!("{at}.at.goal"), format!("{}: accept, turnin, complete or objective", show(&a.get("goal")))),
+			_ => ck.err(format!("{at}.at.goal"), format!("{}: accept, turnin, complete, objective, quest, collect, fly, sethome or levels", show(&a.get("goal")))),
 		}
 		let (tip, level, along, early, when) = (r.get("tip"), r.get("level"), r.get("along"), r.get("early"), r.get("when"));
-		let background = r.get("background");
+		let (background, races) = (r.get("background"), r.get("races"));
+		if !when.is_undef() {
+			check_guide_when(ck, &format!("{at}.when"), &when);
+		}
+		if !races.is_undef() && [&tip, &level].iter().any(|v| !v.is_undef()) {
+			ck.err(&at, "a `races` fix uses a record of its own");
+		}
 		let kind = match (tip.is_undef(), level.is_undef()) {
+			(true, true) if !r.get("optional").is_undef() => "optional",
+			(true, true) if !r.get("goalNote").is_undef() => "goalNote",
+			(true, true) if !r.get("follows").is_undef() => {
+				check_goal_ref(ck, &format!("{at}.follows"), &r.get("follows"));
+				"follows"
+			}
+			(true, true) if !r.get("split").is_undef() => {
+				let s = r.get("split");
+				ck.keys(&format!("{at}.split"), &s, &["title", "tip"]);
+				for k in ["title", "tip"] {
+					let v = s.get(k);
+					if (k == "title" || !v.is_undef()) && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
+						ck.err(format!("{at}.split.{k}"), "one line of text");
+					}
+				}
+				"split"
+			}
+			(true, true) if !r.get("way").is_undef() => {
+				let w = r.get("way");
+				ck.keys(&format!("{at}.way"), &w, &["at", "label", "title", "when", "keep"]);
+				let p = w.get("at");
+				let keep = w.get("keep");
+				if p.is_undef() && w.get("when").is_undef() && keep.is_undef() {
+					ck.err(format!("{at}.way"), "a way fix moves the walk's end (`at`), holds it (`when`) or keeps it a step (`keep`)");
+				}
+				// `keep`: the step of places only before the goal's step stays a step of its own (#4467): its kind
+				// (forge-guide's KEEP_KINDS) and the reason, one line, as its `keep <kind> <reason>` line says it.
+				if !keep.is_undef() {
+					ck.keys(&format!("{at}.way.keep"), &keep, &["kind", "reason"]);
+					if !keep.get("kind").as_str().is_some_and(|k| ["door", "instance", "boarding", "phasing", "safety"].contains(&k)) {
+						ck.err(format!("{at}.way.keep.kind"), format!("{}: door, instance, boarding, phasing or safety", show(&keep.get("kind"))));
+					}
+					let reason = keep.get("reason");
+					if !has_text(&reason) || reason.as_str().is_some_and(|t| t.contains('\n')) {
+						ck.err(format!("{at}.way.keep.reason"), "one line of text: why the step stays a step of its own");
+					}
+				}
+				if !p.is_undef() {
+					ck.keys(&format!("{at}.way.at"), &p, &["map", "x", "y", "frame"]);
+				}
+				if p.is_obj() {
+					check_map(ck, &format!("{at}.way.at"), &p);
+					for k in ["x", "y"] {
+						if !p.get(k).as_num().is_some_and(|n| (0.0..=100.0).contains(&n)) {
+							ck.err(format!("{at}.way.at.{k}"), format!("{} must be a map coordinate, 0 to 100", show(&p.get(k))));
+						}
+					}
+				}
+				for k in ["label", "title"] {
+					let v = w.get(k);
+					if !v.is_undef() && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
+						ck.err(format!("{at}.way.{k}"), "one line of text");
+					}
+				}
+				let when = w.get("when");
+				let conds = if when.is_arr() {
+					when.items()
+				} else if when.is_undef() {
+					Vec::new()
+				} else {
+					vec![when.clone()]
+				};
+				if when.is_arr() && conds.is_empty() {
+					ck.err(format!("{at}.way.when"), "a condition, or a list of them");
+				}
+				for c in &conds {
+					if !has_text(c) || c.as_str().is_some_and(|t| t.contains('\n')) {
+						ck.err(format!("{at}.way.when"), format!("{}: a condition as a step's `when` line says it (`onquest 94774`), or a list of them", show(c)));
+					}
+					// (The quests a condition names: `onquest Q[,Q...]`, `complete Q`, `turnedin Q`, negated or not.)
+					if let Some(m) = c.as_str().and_then(|t| t.trim().trim_start_matches('!').split_once(' ')).filter(|(k, _)| matches!(*k, "onquest" | "complete" | "turnedin")) {
+						for q in m.1.split(',') {
+							match q.trim().parse::<u32>() {
+								Ok(q) => ck.refers(&format!("{at}.way.when"), "quests", &V::from(q as f64)),
+								Err(_) => ck.err(format!("{at}.way.when"), format!("{}: `{} Q[,Q...]` names quest ids", show(c), m.0)),
+							}
+						}
+					}
+				}
+				"way"
+			}
+			(true, true) if !r.get("levels").is_undef() => {
+				let l = r.get("levels");
+				ck.keys(&format!("{at}.levels"), &l, &["top"]);
+				if !l.get("top").as_num().is_some_and(|n| n.fract() == 0.0 && (2.0..=60.0).contains(&n)) {
+					ck.err(format!("{at}.levels.top"), format!("{} must be a level, 2 to 60", show(&l.get("top"))));
+				}
+				if a.get("goal").as_str() != Some("levels") {
+					ck.err(format!("{at}.at.goal"), "a `levels` fix is on a guide's `levels` anchor");
+				}
+				"levels"
+			}
+			(true, true) if !r.get("rows").is_undef() => {
+				check_rows(ck, &at, &r.get("rows"));
+				if !matches!(a.get("goal").as_str(), Some("accept" | "turnin" | "complete" | "objective" | "collect")) {
+					ck.err(format!("{at}.at.goal"), "a `rows` fix is on an accept, turnin, complete, objective or collect goal");
+				}
+				"rows"
+			}
+			(true, true) if !r.get("step").is_undef() => {
+				let s = r.get("step");
+				ck.keys(&format!("{at}.step"), &s, &["after", "guide", "copy", "way", "tip"]);
+				check_goal_ref(ck, &format!("{at}.step.after"), &s.get("after"));
+				for k in ["copy", "way"] {
+					if !s.get(k).is_undef() && !matches!(s.get(k), V::Bool(true)) {
+						ck.err(format!("{at}.step.{k}"), format!("`{k}` is true, or left out"));
+					}
+				}
+				for k in ["guide", "tip"] {
+					let v = s.get(k);
+					if !v.is_undef() && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
+						ck.err(format!("{at}.step.{k}"), "one line of text");
+					}
+				}
+				"step"
+			}
+			(true, true) if !races.is_undef() => {
+				if [&background, &when, &early, &along].iter().any(|v| !v.is_undef()) {
+					ck.err(&at, "a `races` fix uses a record of its own");
+				}
+				let ok = races.as_str().is_some_and(|s| {
+					let s = s.trim();
+					s.eq_ignore_ascii_case("all") || (!s.is_empty() && s.split(',').all(|x| RACE_NAMES.contains(&x.trim())))
+				});
+				if !ok {
+					ck.err(format!("{at}.races"), format!("{}: `all` or a list of races ({})", show(&races), RACE_NAMES.join(", ")));
+				}
+				let q = num_str(a.get("quest").num());
+				let e = races_of.entry(q).or_insert((false, 0, at.clone()));
+				e.0 |= a.get("goal").as_str() == Some("quest");
+				e.1 += 1;
+				"races"
+			}
 			(true, true) if !background.is_undef() && when.is_undef() && early.is_undef() && along.is_undef() => {
 				check_background(ck, &at, &background);
 				if a.get("goal").as_str() != Some("objective") {
@@ -1424,12 +1939,7 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 				}
 				"background"
 			}
-			(true, true) if !when.is_undef() && early.is_undef() && along.is_undef() => {
-				if !when.as_str().is_some_and(|w| w.strip_prefix("level>=").is_some_and(|n| n.parse::<u32>().is_ok_and(|n| (2..=60).contains(&n)))) {
-					ck.err(format!("{at}.when"), format!("{}: `level>=N`, N a level from 2 to 60", show(&when)));
-				}
-				"when"
-			}
+			(true, true) if !when.is_undef() && early.is_undef() && along.is_undef() => "when",
 			(true, true) if !early.is_undef() && along.is_undef() => {
 				ck.keys(&format!("{at}.early"), &early, &["after", "title", "when", "tip"]);
 				let from = early.get("after");
@@ -1471,16 +1981,95 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 				"level"
 			}
 			_ => {
-				ck.err(&at, "a guide fix sets a `tip`, a `level` gate, a `when`, `along: false`, `early` or `background`");
+				ck.err(&at, "a guide fix sets a `tip`, `goalNote`, `optional: true`, a `level` gate, a `when`, `along: false`, `early`, `background`, `races`, `follows`, `split`, `step`, `way`, `levels` or `rows`");
 				"?"
 			}
 		};
-		let slot = format!("{} {}{}", stringify(&a, None), kind, r.get("faction").as_str().map_or(String::new(), |f| format!(" ({f})")));
+		// (A step copied into two guides is two places.)
+		let to = r.get("step").get("guide").as_str().map_or(String::new(), |g| format!(" to {g}"));
+		let slot = format!("{} {}{to}{}", stringify(&a, None), kind, r.get("faction").as_str().map_or(String::new(), |f| format!(" ({f})")));
 		let id = r.get("id").as_str().unwrap_or("?").to_string();
 		if let Some((_, other)) = slots.iter().find(|(s, _)| *s == slot) {
 			ck.err(&at, format!("{} of this goal's step is set by {other} too", kind));
 		}
 		slots.push((slot, id));
+	}
+	for (q, (wide, n, at)) in races_of {
+		if wide && n > 1 {
+			ck.err(&at, format!("quest {q} has a quest-wide `races` fix and {} more: one race list per quest", n - 1));
+		}
+	}
+}
+
+/// The race names an `only` list writes (a guide fix's `races`).
+const RACE_NAMES: [&str; 9] = ["Human", "Dwarf", "Gnome", "NightElf", "Skyborne", "Orc", "Troll", "Tauren", "Undead"];
+
+/// A goal a guide fix names besides its anchor (`follows`, `step.after`): `{ quest, goal: accept |
+/// turnin | complete | objective, objective? }`.
+fn check_goal_ref(ck: &mut Ck, at: &str, v: &V) {
+	ck.keys(at, v, &["quest", "goal", "objective"]);
+	ck.refers(&format!("{at}.quest"), "quests", &v.get("quest"));
+	match v.get("goal").as_str() {
+		Some("accept" | "turnin" | "complete") => {}
+		Some("objective") if is_id(&v.get("objective")) => {}
+		_ => ck.err(format!("{at}.goal"), format!("{}: accept, turnin, complete, or objective with its number", show(&v.get("goal")))),
+	}
+}
+
+/// The goal verbs a guide fix's `rows` may add: the actions a tip used to describe (an item to use, an
+/// object to click, an NPC to talk to, something to wear, a spell or emote), the kill, loot or walk
+/// that brings them about, and the accept and hand-in of a quest that gets an item back (Another Power
+/// Source? before Tanaris Field Sampling, #4577), each with the table its id names.
+const ROW_VERBS: [(&str, Option<&str>); 13] = [
+	("use", Some("items")),
+	("interact", Some("objects")),
+	("talk", Some("npcs")),
+	("equip", Some("items")),
+	("collect", Some("items")),
+	("kill", Some("npcs")),
+	("accept", Some("quests")),
+	("turnin", Some("quests")),
+	("cast", None),
+	("buff", None),
+	("task", None),
+	("note", None),
+	("goto", None),
+];
+
+/// A guide fix's `rows`: `{ before?: [line], after?: [line] }`, goal lines (no indent) the writer puts right
+/// before and right after the anchored goal line in its step, each once.
+fn check_rows(ck: &mut Ck, at: &str, rows: &V) {
+	ck.keys(&format!("{at}.rows"), rows, &["before", "after"]);
+	let (before, after) = (rows.get("before"), rows.get("after"));
+	if before.is_undef() && after.is_undef() {
+		ck.err(format!("{at}.rows"), "rows add lines `before` or `after` the anchored goal");
+	}
+	for (k, list) in [("before", before), ("after", after)] {
+		if list.is_undef() {
+			continue;
+		}
+		if !list.is_arr() || list.items().is_empty() {
+			ck.err(format!("{at}.rows.{k}"), "a list of goal lines");
+			continue;
+		}
+		for (j, l) in list.items().iter().enumerate() {
+			let path = format!("{at}.rows.{k}[{j}]");
+			let Some(text) = l.as_str().filter(|t| !t.trim().is_empty() && !t.contains(['\n', '\r']) && !t.starts_with(char::is_whitespace)) else {
+				ck.err(&path, "a goal line: one line of text with no indent");
+				continue;
+			};
+			let mut words = text.split_whitespace();
+			let verb = words.next().unwrap_or("");
+			match ROW_VERBS.iter().find(|(v, _)| *v == verb) {
+				None => ck.err(&path, format!("{}: a row starts with one of {}", show(l), ROW_VERBS.iter().map(|(v, _)| *v).collect::<Vec<_>>().join(", "))),
+				Some((_, Some(table))) => {
+					if let Some(id) = words.next().and_then(|w| w.parse::<u32>().ok()) {
+						ck.refers(&path, table, &V::from(id as f64));
+					}
+				}
+				Some((_, None)) => {}
+			}
+		}
 	}
 }
 
@@ -1570,6 +2159,84 @@ pub fn overlay(public: &V, private: &V) -> V {
 	out
 }
 
+/// Where one corrected field's value comes from (the knowledge base's `correction_origin` table).
+/// The KB labels every corrected field `correction`, whether the public corrections or the
+/// maintainer's private overlay set it; the public tier (the data pack's KB, `forge data publish`)
+/// keeps only the public ones.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Origin {
+	/// The KB kind: quest, npc, object, item, or mechanic (a quest's mechanics fixes, `field` `*`).
+	pub kind: &'static str,
+	pub id: i64,
+	/// The KB's field name (min_level, prereqs, npc_level, subname, spawns, ...).
+	pub field: String,
+	/// The private overlay sets it (its value, or part of it, comes from there).
+	pub private: bool,
+	/// The public entry's `source` kinds (empty for a private one).
+	pub kinds: Vec<String>,
+}
+
+/// The KB's field for a correction key of `section`.
+fn kb_field(section: &str, key: &str) -> String {
+	match (section, key) {
+		(_, "addSpawns") => "spawns",
+		("quests", "minLevel") => "min_level",
+		("quests", "pre" | "preAny" | "preAll") => "prereqs",
+		("npcs", "level") => "npc_level",
+		("npcs", "subName") => "subname",
+		_ => key,
+	}
+	.to_string()
+}
+
+/// A section's entries, a mechanics section's nested `quests` flattened in.
+fn section_entries(c: &V, section: &str) -> Vec<(String, V)> {
+	let ids = c.get(section);
+	let mut out: Vec<(String, V)> = ids.entries().into_iter().filter(|(k, _)| !k.starts_with('_') && !(section == "mechanics" && &**k == "quests")).map(|(k, v)| (k.to_string(), v)).collect();
+	if section == "mechanics" {
+		out.extend(ids.get("quests").entries().into_iter().map(|(k, v)| (k.to_string(), v)));
+	}
+	out
+}
+
+/// The fields an entry corrects, as KB field names.
+fn entry_fields(section: &str, e: &V) -> Vec<String> {
+	if section == "mechanics" {
+		return vec!["*".into()];
+	}
+	let mut f: Vec<String> = e.get("set").keys().iter().map(|k| kb_field(section, k)).collect();
+	if e.get("addSpawns").truthy() {
+		f.push("spawns".into());
+	}
+	f.dedup();
+	f
+}
+
+/// The origin of every corrected field: `public` is the repository's corrections, `private` the
+/// maintainer's overlay (`V::Null` when there is none). A field both set is private: the overlay
+/// goes over the public value.
+pub fn origins(public: &V, private: &V) -> Vec<Origin> {
+	let mut out: indexmap::IndexMap<(&'static str, i64, String), Origin> = indexmap::IndexMap::new();
+	for (section, kind) in [("quests", "quest"), ("npcs", "npc"), ("objects", "object"), ("items", "item"), ("mechanics", "mechanic")] {
+		for (c, private) in [(public, false), (private, true)] {
+			for (id, e) in section_entries(c, section) {
+				let Ok(n) = id.parse::<i64>() else { continue };
+				let src = e.get("source");
+				let kinds: Vec<String> = if private {
+					Vec::new()
+				} else {
+					let list = if src.is_arr() { src.items() } else { vec![src] };
+					list.iter().filter_map(|s| s.get("kind").as_str().map(str::to_string)).collect()
+				};
+				for field in entry_fields(section, &e) {
+					out.insert((kind, n, field.clone()), Origin { kind, id: n, field, private, kinds: kinds.clone() });
+				}
+			}
+		}
+	}
+	out.into_values().collect()
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -1621,6 +2288,59 @@ mod tests {
 	}
 
 	#[test]
+	fn add_drops_lists_droppers_the_sources_missed_with_no_rate_and_keeps_a_known_rate() {
+		// #1602: Carved Centaur Totem (254432) drops from Kolkar and Magram centaurs in players'
+		// recordings; the merged data listed only the Maraudine.
+		let c = parse_json(
+			r#"{ "items": { "50": { "addDrops": { "npc": [8, 9, 10], "object": [30] } }, "51": { "addDrops": { "npc": [9] } },
+				"52": { "addDrops": { "npc": [9] } } } }"#,
+		)
+		.unwrap();
+		let items = parse_json(
+			r#"{ "50": { "id": 50, "drops": { "npc": { "7": null, "8": 25 }, "object": {} } }, "51": { "id": 51 },
+			"52": { "id": 52, "drops": { "npc": { "9": null } } } }"#,
+		)
+		.unwrap();
+		let Some(i) = items.as_obj() else { panic!() };
+		let a = apply(&c, &Obj::new(), &Obj::new(), &Obj::new(), i, false);
+		let st: Vec<(String, &str)> = a.entries.iter().map(|e| (format!("{} {}", e.section, e.id), e.state)).collect();
+		assert_eq!(st, vec![("items 50".into(), "applied"), ("items 51".into(), "applied"), ("items 52".into(), "redundant")]);
+		let null = |v: V| matches!(v, V::Null);
+		let npc = i.get("50").get("drops").get("npc");
+		assert_eq!(npc.get("8").as_num(), Some(25.0), "a listed dropper keeps its rate");
+		assert!(null(npc.get("7")) && null(npc.get("9")) && null(npc.get("10")), "the new ones have no rate");
+		assert!(null(i.get("50").get("drops").get("object").get("30")));
+		assert!(null(i.get("51").get("drops").get("npc").get("9")), "an item with no drops gets the table");
+		let ok = findings(Some(r#"{ "items": { "40": { "addDrops": { "npc": [20] }, "source": { "kind": "recording", "ref": "r" }, "note": "n" } } }"#), None, None);
+		assert!(ok.iter().all(|f| !f.contains("items.40")), "{ok:#?}");
+		let bad = findings(Some(r#"{ "items": { "40": { "addDrops": { "creature": [20] }, "source": { "kind": "recording", "ref": "r" }, "note": "n" } } }"#), None, None);
+		assert!(bad.iter().any(|f| f.contains("items.40.addDrops")), "{bad:#?}");
+	}
+
+	#[test]
+	fn drop_requirements_apply_reassert_and_validate_per_source() {
+		let c = parse_json(r#"{ "items": { "40": { "dropRequires": { "npc": { "20": [10, 11] } }, "source": { "kind": "in-game-check", "ref": "issue #1923" }, "note": "held or done" } } }"#).unwrap();
+		let mut t = tables();
+		t.items = parse_json(r#"{ "40": { "id": 40, "drops": { "npc": { "20": 33 }, "object": { "30": 50 } }, "dropRequires": { "object": { "30": [11] } } } }"#).unwrap();
+		let i = t.items.as_obj().unwrap();
+		let apply_to = || apply(&c, t.quests.as_obj().unwrap(), t.npcs.as_obj().unwrap(), t.objects.as_obj().unwrap(), i, false);
+		assert_eq!(apply_to().entries[0].state, "applied");
+		assert_eq!(i.get("40").get("dropRequires").get("npc").get("20").items().iter().map(V::num).collect::<Vec<_>>(), vec![10.0, 11.0]);
+		assert_eq!(i.get("40").get("dropRequires").get("object").get("30").at(0).num(), 11.0, "other sources keep their requirements");
+		assert_eq!(apply_to().entries[0].state, "redundant");
+		i.get("40").get("dropRequires").get("npc").as_obj().unwrap().delete("20");
+		assert_eq!(reassert(&c, t.quests.as_obj().unwrap(), t.npcs.as_obj().unwrap(), t.objects.as_obj().unwrap(), i, false), vec!["items 40: drop requirements from npc 20"]);
+		assert_eq!(i.get("40").get("dropRequires").get("npc").get("20").items().len(), 2);
+		let check_one = |raw: &str| check(&CheckInputs { corrections: Some(("c", raw)), mechanics: None, route_fixes: None, places: None, guide_fixes: None, data: Some(&t) });
+		let good = forge_guide::js::stringify(&c, None);
+		assert!(check_one(&good).is_empty(), "valid source requirement");
+		for bad in [r#"{"npc":{"20":[10,10]}}"#, r#"{"npc":{"20":[0]}}"#, r#"{"npc":{"20":[99]}}"#, r#"{"npc":{"20":10}}"#, r#"{"npc":{"30":[10]}}"#, r#"{"vendor":{"20":[10]}}"#] {
+			let raw = format!(r#"{{"items":{{"40":{{"dropRequires":{bad},"source":{{"kind":"in-game-check","ref":"issue #1923"}},"note":"held or done"}}}}}}"#);
+			assert!(check_one(&raw).iter().any(|f| f.severity == "error" && f.at.contains("dropRequires")), "{bad}");
+		}
+	}
+
+	#[test]
 	fn a_removed_quest_leaves_the_data_and_the_links_to_it_go() {
 		// #948: Horns of Nez'ra (2358) is not in the game on Forever; Alther's Mill (2282) named it as
 		// its follow-up.
@@ -1658,6 +2378,150 @@ mod tests {
 		assert_eq!(bad.len(), 2, "{bad:?}");
 	}
 
+	// #4169: Forever's dungeon set copies take their Classic copies' rewards, the only quest source of the pieces.
+	#[test]
+	fn rewards_name_known_items() {
+		let src = r#""source": { "kind": "tdb", "ref": "the Classic copy's rewards" }, "note": "set pieces""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "rewards": {{ "items": [40], "choices": [], "money": null }} }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(
+			Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "rewards": {{ "items": [999], "money": 1.5 }} }}, {src} }}, "11": {{ "set": {{ "rewards": [40] }}, {src} }} }} }}"#)),
+			None,
+			None,
+		);
+		assert_eq!(bad.len(), 3, "{bad:?}");
+	}
+
+	// #2465 (doneBy), #3601 (rotation), #3138 (vendorAfter), #558 (ghostOnly): the condition fields the engine reads.
+	#[test]
+	fn done_by_rotation_vendor_after_and_ghost_only_are_checked() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 1" }, "note": "checked""#;
+		let ok = format!(
+			r#"{{ "quests": {{ "10": {{ "set": {{ "doneBy": [11], "rotation": "weekly" }}, {src} }} }},
+			"npcs": {{ "20": {{ "set": {{ "vendorAfter": 10, "ghostOnly": true }}, {src} }} }} }}"#
+		);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(
+			Some(&format!(
+				r#"{{ "quests": {{ "10": {{ "set": {{ "doneBy": [999], "rotation": "" }}, {src} }} }},
+				"npcs": {{ "20": {{ "set": {{ "vendorAfter": 999, "ghostOnly": "yes" }}, {src} }} }} }}"#
+			)),
+			None,
+			None,
+		);
+		assert_eq!(bad.len(), 4, "an unknown quest twice, an empty set name, ghostOnly not a flag: {bad:?}");
+	}
+
+	// A quest no recording has shown on Forever yet (the Nightmare Incursion missions): a flag, true or false.
+	#[test]
+	fn unseen_is_a_flag() {
+		let src = r#""source": { "kind": "recording", "ref": "no run" }, "note": "never recorded""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "unseen": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "unseen": "yes" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
+	// #5228: a quest its giver offers only once a letter has come (Fool Me Twice): a flag, true or false.
+	#[test]
+	fn by_letter_is_a_flag_5228() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 5228" }, "note": "offered after the letter""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": "yes" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
+	// A quest's kind and log area for the Codex: one of its kinds, a whole AreaTable id.
+	#[test]
+	fn kind_is_one_of_the_codex_kinds_and_area_a_whole_number() {
+		let src = r##""source": { "kind": "in-game-check", "ref": "#1" }, "note": "the quest log says so""##;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "group-elite", "area": 1638 }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "elite", "area": "Thunder Bluff" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 2, "{bad:?}");
+	}
+
+	#[test]
+	fn a_profession_rank_is_a_whole_number_2752() {
+		let src = r#""source": { "kind": "tdb", "ref": "quest_template_addon" }, "note": "the lower rank""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "skillLevel": 200 }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "skillLevel": "200" }}, {src} }}, "11": {{ "set": {{ "skillLevel": 2.5 }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 2, "{bad:?}");
+	}
+
+	#[test]
+	fn a_quest_hands_over_its_item_and_an_item_gains_a_forever_dropper() {
+		// Riverglades (2026-11-11): From Seed to Sprout hands over Halligan's Tree Sprouting Kit, and
+		// Sootfur's Pelt drops from Sootfur, a creature the merged item data doesn't list.
+		let c = parse_json(
+			r#"{ "quests": { "10": { "set": { "sourceItem": 40 } } },
+			"items": { "40": { "addDrops": { "npc": [20], "object": [30] } }, "41": { "addDrops": { "npc": [20] } } } }"#,
+		)
+		.unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let items = parse_json(r#"{ "40": { "id": 40, "drops": { "npc": { "5": 50 } } }, "41": { "id": 41, "drops": { "npc": { "20": 25 } } } }"#).unwrap();
+		let (Some(q), Some(i)) = (quests.as_obj(), items.as_obj()) else { panic!() };
+		let a = apply(&c, q, &Obj::new(), &Obj::new(), i, false);
+		assert_eq!(q.get("10").get("sourceItem").num(), 40.0, "the quest hands over item 40");
+		let it = i.get("40");
+		assert!(it.get("drops").get("npc").has("20") && it.get("drops").get("npc").get("20").is_nullish(), "npc 20 drops it, rate unknown");
+		assert!(it.get("drops").get("object").has("30"), "object 30 holds it");
+		assert_eq!(it.get("drops").get("npc").get("5").num(), 50.0, "the merged dropper stays");
+		assert_eq!(i.get("41").get("drops").get("npc").get("20").num(), 25.0, "a known dropper keeps its rate");
+		let st: Vec<(String, &str)> = a.entries.iter().map(|e| (format!("{} {}", e.section, e.id), e.state)).collect();
+		assert_eq!(st, vec![("quests 10".into(), "applied"), ("items 40".into(), "applied"), ("items 41".into(), "redundant")]);
+	}
+
+	// Find the Gems (2201, #5239): Talvash's Phial of Scrying calls the scrying bowl up wherever it is used. `endItem`
+	// is a quest field the check accepts, naming an item the data has; the correction sets it.
+	#[test]
+	fn end_item_is_a_quest_field_naming_an_item_5239() {
+		let src = r#""source": [{ "kind": "recording", "ref": "8 people" }], "note": "the phial calls the bowl up""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 41 }}, {src} }} }} }}"#)), None, None);
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.endItem")), "{bad:?}");
+		let c = parse_json(r#"{ "quests": { "10": { "set": { "endItem": 40 } } } }"#).unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let Some(q) = quests.as_obj() else { panic!() };
+		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
+		assert_eq!(q.get("10").get("endItem").num(), 40.0);
+	}
+
+	#[test]
+	fn source_item_and_add_drops_name_ids_the_data_has() {
+		let src = r#""source": [{ "kind": "eg", "ref": "objective records" }, { "kind": "recording", "ref": "3 people" }], "note": "handed over""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "sourceItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20], "object": [30] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(
+			Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "sourceItem": 41 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [21], "creature": [20] }}, {src} }} }} }}"#)),
+			None,
+			None,
+		);
+		assert_eq!(bad.len(), 3, "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.sourceItem")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.npc")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.creature")), "{bad:?}");
+	}
+
+	// #4745: a step's `raises` names the creature that rises where its target dies; both are NPCs the data has.
+	#[test]
+	fn a_step_s_raises_is_an_npc_the_data_has_raised_by_an_npc_target_4745() {
+		let m = |steps: &str| format!(r#"{{ "schema": 1, "quests": {{ "10": {{ "steps": [{steps}], "note": "x" }} }} }}"#);
+		let ok = m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 20 }, "fact": "It rises." }"#);
+		assert_eq!(findings(None, Some(&ok), None), Vec::<String>::new());
+		let bad = findings(
+			None,
+			Some(&m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 21 }, "fact": "a" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "object", "id": 30 }, "fact": "b" },
+				{ "n": 3, "action": "interact", "target": { "type": "object", "id": 30 }, "raises": { "type": "npc", "id": 20 }, "fact": "c" }"#)),
+			None,
+		);
+		assert_eq!(bad.len(), 3, "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[0].raises.id")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[1].raises") && f.contains("type: \"npc\"")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[2].raises") && f.contains("target of type npc")), "{bad:?}");
+	}
+
 	#[test]
 	fn a_removed_quest_the_build_dropped_passes_a_missing_quest_still_errors() {
 		// 2358 (#948) is gone from every build that applied its own `remove`: that is the record working.
@@ -1686,12 +2550,118 @@ mod tests {
 		assert_eq!(findings(Some(c), Some(m), Some(o)), Vec::<String>::new());
 	}
 
+	// #1490: a correction set The Great Outdoors' `pre` to The Adventurer, which the data names as its breadcrumb (the
+	// quest's `breadcrumbs` and The Adventurer's `breadcrumbFor`): prerequisite readers drop breadcrumbs, so the Codex
+	// had no prerequisite. The check warns until both breadcrumb links are cleared, by the correction or in the data.
+	#[test]
+	fn a_prerequisite_that_is_also_a_breadcrumb_warns_until_both_links_are_cleared() {
+		let mut t = tables();
+		t.quests = parse_json(r#"{ "10": { "id": 10, "breadcrumbs": [11] }, "11": { "id": 11, "breadcrumbFor": 10 }, "12": { "id": 12 } }"#).unwrap();
+		let run = |c: &str| -> Vec<String> {
+			check(&CheckInputs { corrections: Some(("c", c)), mechanics: None, route_fixes: None, places: None, guide_fixes: None, data: Some(&t) })
+				.into_iter()
+				.map(|f| format!("{} {}: {}", f.severity, f.at, f.message))
+				.collect()
+		};
+		let src = r#""source": { "kind": "recording", "ref": "refused before, offered after" }, "note": "a prerequisite""#;
+		let pre = |extra: &str, other: &str| format!(r#"{{ "quests": {{ "10": {{ "set": {{ "pre": [11], "preAny": [11]{extra} }}, {src} }}{other} }} }}"#);
+		let f = run(&pre("", ""));
+		assert_eq!(f.len(), 2, "{f:#?}");
+		assert!(f[0].starts_with("warning quests.10.set.pre: quest 11 is a prerequisite and a breadcrumb (quest 10's `breadcrumbs` list it)"), "{f:#?}");
+		let f = run(&pre(r#", "breadcrumbs": []"#, ""));
+		assert!(f.len() == 2 && f[1].contains("(its `breadcrumbFor` is 10)"), "{f:#?}");
+		let cleared = format!(r#", "11": {{ "set": {{ "breadcrumbFor": null }}, {src} }}"#);
+		assert_eq!(run(&pre(r#", "breadcrumbs": []"#, &cleared)), Vec::<String>::new());
+		assert_eq!(run(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "pre": [12] }}, {src} }} }} }}"#)), Vec::<String>::new());
+	}
+
 	fn record_findings(p: Option<&str>, g: Option<&str>) -> Vec<String> {
 		let t = tables();
 		check(&CheckInputs { corrections: None, mechanics: None, route_fixes: None, places: p.map(|x| ("p", x)), guide_fixes: g.map(|x| ("g", x)), data: Some(&t) })
 			.into_iter()
 			.map(|f| format!("{} {} {}: {}", f.severity, f.file, f.at, f.message))
 			.collect()
+	}
+
+	#[test]
+	fn collect_notes_require_a_known_item_and_a_note() {
+		let good = r#"{ "fixes": [{ "id": "2107-test", "at": { "quest": 10, "goal": "collect", "item": 40 }, "goalNote": "Kill the summoned creature, then open its bag.", "source": { "kind": "in-game-check", "ref": "issue 2107" }, "note": "checked", "issue": 2107 }] }"#;
+		assert_eq!(record_findings(None, Some(good)), Vec::<String>::new());
+		assert!(!record_findings(None, Some(&good.replace("\"item\": 40", "\"item\": 999999"))).is_empty());
+		assert!(!record_findings(None, Some(&good.replace("\"goalNote\":", "\"tip\":"))).is_empty());
+	}
+
+	#[test]
+	fn hearthstone_bind_notes_require_an_inn_name_and_a_note() {
+		let good = r#"{ "fixes": [{ "id": "booty-bay-innkeeper-floor", "at": { "goal": "sethome", "sethome": "Booty Bay" }, "goalNote": "Innkeeper Skindle is downstairs", "source": { "kind": "client", "ref": "spawn.jsonl" }, "note": "checked" }] }"#;
+		assert!(record_findings(None, Some(good)).is_empty());
+		assert!(!record_findings(None, Some(&good.replace(r#""sethome": "Booty Bay""#, r#""sethome": """#))).is_empty());
+		assert!(!record_findings(None, Some(&good.replace(r#""goalNote":"#, r#""tip":"#))).is_empty());
+	}
+
+	#[test]
+	fn optional_guide_fixes_are_checked() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 1550" }, "note": "checked""#;
+		let good = format!(r#"{{ "fixes": [ {{ "id": "optional", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "optional": true, {src} }} ] }}"#);
+		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
+		for value in ["false", "1", "\"true\"", "null"] {
+			let bad = good.replace("\"optional\": true", &format!("\"optional\": {value}"));
+			assert!(record_findings(None, Some(&bad)).iter().any(|f| f.contains("optional")), "{value}");
+		}
+		let mixed = good.replace("\"optional\": true", "\"optional\": true, \"tip\": \"A tip.\"");
+		assert!(record_findings(None, Some(&mixed)).iter().any(|f| f.contains("optional")));
+		let note = good.replace("\"optional\": true", "\"goalNote\": \"Mine the deposits.\"");
+		assert_eq!(record_findings(None, Some(&note)), Vec::<String>::new());
+		for value in ["false", "null", "\"\"", "\"two\\nlines\"", "\"two\\rlines\""] {
+			let bad = note.replace("\"Mine the deposits.\"", value);
+			assert!(record_findings(None, Some(&bad)).iter().any(|f| f.contains("goalNote")), "{value}");
+		}
+	}
+
+	#[test]
+	fn top_level_when_is_always_checked() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue #3596" }, "note": "checked""#;
+		let record = |condition: &str, extra: &str| format!(r#"{{ "fixes": [ {{ "id": "condition", "at": {{ "quest": 10, "goal": "accept" }}, "when": {condition}{extra}, {src} }} ] }}"#);
+		for extra in ["", r#", "tip": "A tip.""#] {
+			for good in [
+				r#""level>=14.5""#,
+				r#""group 10""#,
+				r#""!group 10""#,
+				r#""has 40""#,
+				r#""has 40 x2""#,
+				r#""onquest 10,11""#,
+				r#""!complete 11""#,
+				r#""!knows 123""#,
+				r#""rep \"Timbermaw Hold\" Neutral""#,
+				r#""rep 576 Friendly""#,
+			] {
+				let f = record_findings(None, Some(&record(good, extra)));
+				assert!(f.is_empty(), "{good} {extra}: {f:?}");
+			}
+			for bad in [
+				r#""groupp 10""#,
+				r#""group x""#,
+				r#""group 12""#,
+				r#""has 999999""#,
+				r#""has 40 x0""#,
+				r#""level>=14.""#,
+				r#""level>=1""#,
+				r#""!!complete 10""#,
+				r#""onquest 10,""#,
+				r#""onquest 12""#,
+				r#""rep \"Timbermaw Hold\"""#,
+				r#""rep \"Timbermaw Hold\" Friendlyish""#,
+				r#""!rep \"Timbermaw Hold\" Neutral""#,
+				"null",
+				"42",
+			] {
+				let f = record_findings(None, Some(&record(bad, extra)));
+				assert!(f.iter().any(|x| x.contains("fixes[0].when")), "{bad} {extra}: {f:?}");
+			}
+		}
+		let f = record_findings(None, Some(&record(r#""groupp 10""#, r#", "optional": true"#)));
+		assert!(f.iter().any(|x| x.contains("fixes[0].when")));
+		assert!(f.iter().any(|x| x.contains("fixes[0].optional")));
 	}
 
 	#[test]
@@ -1705,7 +2675,7 @@ mod tests {
 				{{ "id": "1-d", "quest": 10, "objective": 2, "faction": "Horde", "at": {{ "map": 2521, "x": 1, "y": 1, "frame": "live" }}, {src} }} ] }}"#
 		);
 		let g = format!(
-			r#"{{ "fixes": [ {{ "id": "1-t", "at": {{ "quest": 10, "goal": "accept" }}, "tip": "A tip.", {src} }}, {{ "id": "1-l", "at": {{ "quest": 11, "goal": "objective", "objective": 1 }}, "level": 14, {src} }}, {{ "id": "1-w", "at": {{ "quest": 11, "goal": "turnin" }}, "when": "level>=23", {src} }}, {{ "id": "1-b", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "background": {{ "title": "Beaks as you go", "mobs": [20], "mention": "They count here.", "finish": {{ "title": "Finish the beaks", "map": 1413, "x": 50.5, "y": 25 }} }}, {src} }} ] }}"#
+			r#"{{ "fixes": [ {{ "id": "1-t", "at": {{ "quest": 10, "goal": "accept" }}, "tip": "A tip.", {src} }}, {{ "id": "1-l", "at": {{ "quest": 11, "goal": "objective", "objective": 1 }}, "level": 14, {src} }}, {{ "id": "1-w", "at": {{ "quest": 11, "goal": "turnin" }}, "when": "level>=23", {src} }}, {{ "id": "1-k", "at": {{ "quest": 11, "goal": "accept" }}, "when": "!knows 1229517", {src} }}, {{ "id": "1-c", "at": {{ "quest": 11, "goal": "objective", "objective": 1 }}, "when": "complete 11", {src} }}, {{ "id": "1-d", "at": {{ "quest": 10, "goal": "turnin" }}, "when": "!turnedin 11", {src} }}, {{ "id": "1-b", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "background": {{ "title": "Beaks as you go", "mobs": [20], "mention": "They count here.", "finish": {{ "title": "Finish the beaks", "map": 1413, "x": 50.5, "y": 25 }} }}, {src} }}, {{ "id": "1-f", "at": {{ "guide": "forever/horde/04-the-barrens", "goal": "fly", "fly": "Ratchet" }}, "when": "onquest 10,11", {src} }} ] }}"#
 		);
 		assert_eq!(record_findings(Some(&p), Some(&g)), Vec::<String>::new());
 		let bad_p = r#"{ "places": [
@@ -1713,7 +2683,7 @@ mod tests {
 			{ "id": "x", "quest": 10, "objective": 1, "write": true, "source": { "kind": "in-game-check", "ref": "r" }, "note": "n" },
 			{ "id": "y", "quest": 10, "objective": 1, "at": { "map": 1429, "x": 1, "y": 1 }, "path": { "map": 1429, "points": [] }, "source": { "kind": "in-game-check", "ref": "r" }, "note": "n" },
 			{ "id": "w", "quest": 10, "objective": 2, "faction": "Both", "at": { "map": 2521, "x": 1, "y": 1, "frame": "era" }, "source": { "kind": "in-game-check", "ref": "r" }, "note": "n" } ] }"#;
-		let bad_g = r#"{ "fixes": [ { "id": "z", "at": { "quest": 10, "goal": "pickup" }, "tip": "two\nlines", "level": 70 }, { "id": "y", "at": { "quest": 10, "goal": "accept" }, "tip": "A tip.", "after": true }, { "id": "v", "at": { "quest": 10, "goal": "turnin" }, "when": "onquest 12" }, { "id": "u", "at": { "quest": 10, "goal": "accept" }, "background": { "title": "", "mobs": [21], "finish": { "title": "F", "map": 1413, "x": 150, "y": 1 } } } ] }"#;
+		let bad_g = r#"{ "fixes": [ { "id": "z", "at": { "quest": 10, "goal": "pickup" }, "tip": "two\nlines", "level": 70 }, { "id": "y", "at": { "quest": 10, "goal": "accept" }, "tip": "A tip.", "after": true }, { "id": "v", "at": { "quest": 10, "goal": "turnin" }, "when": "onquest 12" }, { "id": "u", "at": { "quest": 10, "goal": "accept" }, "background": { "title": "", "mobs": [21], "finish": { "title": "F", "map": 1413, "x": 150, "y": 1 } } }, { "id": "t", "at": { "goal": "fly", "fly": "Ratchet" }, "tip": "A tip." }, { "id": "s", "at": { "quest": 10, "goal": "turnin" }, "when": "onquest" }, { "id": "r", "at": { "quest": 11, "goal": "turnin" }, "when": "!knows camp" }, { "id": "q", "at": { "quest": 11, "goal": "turnin" }, "when": "complete 12" }, { "id": "p", "at": { "quest": 11, "goal": "turnin" }, "when": "turnedin x" } ] }"#;
 		let f = record_findings(Some(bad_p), Some(bad_g));
 		let has = |s: &str| f.iter().any(|x| x.contains(s));
 		for s in [
@@ -1729,13 +2699,136 @@ mod tests {
 			"places[3].faction: \"Both\" is not Alliance or Horde",
 			"places[3].at.frame: map 2521 has no Era bounds",
 			"fixes[0].at.goal",
-			"fixes[0]: a guide fix sets a `tip`, a `level` gate, a `when`, `along: false`, `early` or `background`",
+			"fixes[0]: a guide fix sets a `tip`, `goalNote`, `optional: true`, a `level` gate, a `when`, `along: false`, `early`, `background`, `races`, `follows`, `split`, `step`, `way`, `levels` or `rows`",
 			"fixes[1].after: `after` is true, on a level gate",
-			"fixes[2].when: \"onquest 12\": `level>=N`",
+			"fixes[2].when: no quest 12 in the data",
+			"fixes[4].at.guide: a flight anchor names its guide id",
+			"fixes[4].at: a flight anchor carries a `when` only",
+			"fixes[5].when: \"onquest\": `level>=N`",
+			"fixes[6].when: \"!knows camp\": `level>=N`",
+			"fixes[7].when: no quest 12 in the data",
+			"fixes[8].when: \"turnedin x\": `level>=N`",
 			"fixes[3].background.title: one line of text",
 			"fixes[3].background.mobs[0]",
 			"fixes[3].background.finish.x: a map percent",
 			"fixes[3].at.goal: a `background` fix is on an objective goal",
+		] {
+			assert!(has(s), "{s}: {f:#?}");
+		}
+	}
+
+	#[test]
+	fn races_guide_fixes_are_checked() {
+		let src = r#""source": { "kind": "recording", "ref": "r" }, "note": "checked""#;
+		let good = format!(
+			r#"{{ "fixes": [ {{ "id": "r-1", "faction": "Alliance", "at": {{ "quest": 10, "goal": "quest" }}, "races": "all", {src} }}, {{ "id": "r-2", "at": {{ "quest": 11, "goal": "accept" }}, "races": "Human,NightElf,Skyborne", {src} }}, {{ "id": "r-3", "at": {{ "quest": 11, "goal": "turnin" }}, "races": "Dwarf,Gnome,NightElf,Skyborne", {src} }} ] }}"#
+		);
+		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
+		let bad = format!(
+			r#"{{ "fixes": [ {{ "id": "r-1", "at": {{ "quest": 10, "goal": "quest" }}, "races": "Elf", {src} }}, {{ "id": "r-2", "at": {{ "quest": 10, "goal": "turnin" }}, "races": "all", {src} }}, {{ "id": "r-3", "at": {{ "quest": 11, "goal": "quest" }}, "tip": "A tip.", {src} }}, {{ "id": "r-4", "at": {{ "quest": 11, "goal": "accept" }}, "races": "all", "tip": "A tip.", {src} }} ] }}"#
+		);
+		let f = record_findings(None, Some(&bad));
+		let has = |s: &str| f.iter().any(|x| x.contains(s));
+		for s in [
+			"fixes[0].races: \"Elf\": `all` or a list of races",
+			"fixes[0]: quest 10 has a quest-wide `races` fix and 1 more: one race list per quest",
+			"fixes[2].at.goal: a quest anchor carries `races` only",
+			"fixes[3]: a `races` fix uses a record of its own",
+		] {
+			assert!(has(s), "{s}: {f:#?}");
+		}
+	}
+
+	#[test]
+	fn move_guide_fixes_are_checked() {
+		let src = r#""source": { "kind": "recording", "ref": "r" }, "note": "checked""#;
+		let good = format!(
+			r#"{{ "fixes": [ {{ "id": "m-1", "at": {{ "quest": 10, "goal": "turnin" }}, "follows": {{ "quest": 11, "goal": "turnin" }}, {src} }}, {{ "id": "m-2", "at": {{ "quest": 11, "goal": "accept" }}, "split": {{ "title": "Baros Alexston", "tip": "A tip." }}, {src} }}, {{ "id": "m-3", "at": {{ "quest": 10, "goal": "accept", "guide": "forever/r" }}, "step": {{ "copy": true, "way": true, "guide": "forever/l", "after": {{ "quest": 11, "goal": "objective", "objective": 1 }}, "tip": "A tip." }}, {src} }}, {{ "id": "m-4", "at": {{ "quest": 10, "goal": "accept", "guide": "forever/r" }}, "step": {{ "copy": true, "guide": "forever/w", "after": {{ "quest": 11, "goal": "accept" }} }}, {src} }} ] }}"#
+		);
+		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
+		let bad = format!(
+			r#"{{ "fixes": [ {{ "id": "m-1", "at": {{ "quest": 10, "goal": "turnin" }}, "follows": {{ "quest": 12, "goal": "pickup" }}, "tip": "A tip.", {src} }}, {{ "id": "m-2", "at": {{ "quest": 11, "goal": "accept" }}, "split": {{ "tip": "two\nlines" }}, {src} }}, {{ "id": "m-3", "at": {{ "quest": 10, "goal": "accept" }}, "step": {{ "copy": false, "after": {{ "quest": 11 }} }}, {src} }} ] }}"#
+		);
+		let f = record_findings(None, Some(&bad));
+		let has = |s: &str| f.iter().any(|x| x.contains(s));
+		for s in [
+			"fixes[0].follows: a `follows` fix uses a record of its own",
+			"fixes[1].split.title: one line of text",
+			"fixes[1].split.tip: one line of text",
+			"fixes[2].step.copy: `copy` is true, or left out",
+			"fixes[2].step.after.goal: ",
+		] {
+			assert!(has(s), "{s}: {f:#?}");
+		}
+	}
+
+	#[test]
+	fn way_guide_fixes_are_checked() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "r" }, "note": "checked""#;
+		let good = format!(
+			r#"{{ "fixes": [ {{ "id": "w-1", "faction": "Horde", "at": {{ "quest": 10, "goal": "turnin" }}, "way": {{ "at": {{ "map": 1429, "x": 49.2, "y": 78.6, "frame": "era" }}, "label": "Sorrow Hill", "title": "To Sorrow Hill" }}, {src} }} ] }}"#
+		);
+		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
+		let bad = format!(
+			r#"{{ "fixes": [ {{ "id": "w-1", "at": {{ "quest": 10, "goal": "turnin" }}, "way": {{ "at": {{ "map": 1429, "x": 140, "y": 1 }}, "label": "two\nlines" }}, {src} }}, {{ "id": "w-2", "at": {{ "quest": 11, "goal": "turnin" }}, "way": {{ "at": {{ "map": 1429, "x": 1, "y": 1 }} }}, "tip": "A tip.", {src} }} ] }}"#
+		);
+		let f = record_findings(None, Some(&bad));
+		let has = |s: &str| f.iter().any(|x| x.contains(s));
+		for s in ["fixes[0].way.at.x: 140 must be a map coordinate", "fixes[0].way.label: one line of text", "fixes[1].way: a `way` fix uses a record of its own"] {
+			assert!(has(s), "{s}: {f:#?}");
+		}
+	}
+
+	#[test]
+	fn levels_and_way_when_guide_fixes_are_checked() {
+		let src = r#""source": { "kind": "recording", "ref": "r" }, "note": "checked""#;
+		let good = format!(
+			r#"{{ "fixes": [ {{ "id": "l-1", "at": {{ "goal": "levels", "guide": "forever/a" }}, "levels": {{ "top": 33 }}, {src} }}, {{ "id": "w-1", "faction": "Alliance", "at": {{ "quest": 10, "goal": "turnin" }}, "way": {{ "when": "onquest 10" }}, {src} }}, {{ "id": "w-2", "at": {{ "quest": 11, "goal": "turnin" }}, "way": {{ "when": ["!complete 11", "!zone \"Ironforge\""] }}, {src} }}, {{ "id": "w-5", "at": {{ "quest": 11, "goal": "accept" }}, "way": {{ "keep": {{ "kind": "door", "reason": "the walking maps have no way inside" }} }}, {src} }} ] }}"#
+		);
+		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
+		let bad = format!(
+			r#"{{ "fixes": [ {{ "id": "l-1", "at": {{ "goal": "levels", "guide": "forever/a", "quest": 10 }}, "levels": {{ "top": 70 }}, {src} }}, {{ "id": "l-2", "at": {{ "goal": "levels" }}, "levels": {{ "top": 30 }}, "tip": "A tip.", {src} }}, {{ "id": "l-3", "at": {{ "quest": 10, "goal": "turnin" }}, "levels": {{ "top": 30 }}, {src} }}, {{ "id": "w-3", "at": {{ "quest": 12, "goal": "turnin" }}, "way": {{}}, {src} }}, {{ "id": "w-4", "at": {{ "quest": 12, "goal": "accept" }}, "way": {{ "when": "onquest x" }}, {src} }}, {{ "id": "w-6", "at": {{ "quest": 12, "goal": "accept" }}, "way": {{ "keep": {{ "kind": "shortcut", "reason": "" }} }}, {src} }} ] }}"#
+		);
+		let f = record_findings(None, Some(&bad));
+		let has = |s: &str| f.iter().any(|x| x.contains(s));
+		for s in [
+			"fixes[0].at: a levels anchor names its guide id and no quest",
+			"fixes[0].levels.top: 70 must be a level, 2 to 60",
+			"fixes[1].at: a levels anchor names its guide id",
+			"fixes[1].levels: a `levels` fix uses a record of its own",
+			"fixes[2].at.goal: a `levels` fix is on a guide's `levels` anchor",
+			"fixes[3].way: a way fix moves the walk's end (`at`), holds it (`when`) or keeps it a step (`keep`)",
+			"fixes[5].way.keep.kind: \"shortcut\": door, instance, boarding, phasing or safety",
+			"fixes[5].way.keep.reason: one line of text",
+			"fixes[4].way.when: \"onquest x\": `onquest Q[,Q...]` names quest ids",
+		] {
+			assert!(has(s), "{s}: {f:#?}");
+		}
+	}
+
+	// Rows: the goal lines a tip used to describe (Tanaris Field Sampling's untested samples looted and used).
+	#[test]
+	fn rows_guide_fixes_are_checked() {
+		let src = r#""source": { "kind": "recording", "ref": "r" }, "note": "checked""#;
+		let good = format!(
+			r#"{{ "fixes": [ {{ "id": "r-1", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "rows": {{ "before": ["collect 40 @50.2,31.6 map 1446", "use 40 quest 10.1 @50.2,31.6 map 1446"] }}, {src} }}, {{ "id": "r-2", "at": {{ "quest": 11, "goal": "turnin" }}, "rows": {{ "after": ["equip 40", "task \"Wave at the guard\""] }}, {src} }}, {{ "id": "r-3", "at": {{ "quest": 11, "goal": "accept" }}, "rows": {{ "before": ["accept 10 optional", "turnin 10 optional"] }}, {src} }} ] }}"#
+		);
+		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
+		let bad = format!(
+			r#"{{ "fixes": [ {{ "id": "r-1", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "rows": {{}}, {src} }}, {{ "id": "r-2", "at": {{ "quest": 10, "goal": "accept" }}, "rows": {{ "before": ["fly Gadgetzan", "  use 40", "use 40\nuse 40", "use 999999", "accept 999999 optional"] }}, {src} }}, {{ "id": "r-3", "at": {{ "quest": 11, "goal": "accept" }}, "rows": {{ "after": ["use 40"] }}, "tip": "A tip.", {src} }}, {{ "id": "r-4", "at": {{ "quest": 11, "goal": "turnin" }}, "rows": {{ "after": [] }}, {src} }} ] }}"#
+		);
+		let f = record_findings(None, Some(&bad));
+		let has = |s: &str| f.iter().any(|x| x.contains(s));
+		for s in [
+			"fixes[0].rows: rows add lines `before` or `after` the anchored goal",
+			"fixes[1].rows.before[0]",
+			"a row starts with one of use, interact, talk",
+			"fixes[1].rows.before[1]: a goal line: one line of text with no indent",
+			"fixes[1].rows.before[2]: a goal line: one line of text with no indent",
+			"fixes[1].rows.before[3]: no item 999999 in the data",
+			"fixes[1].rows.before[4]: no quest 999999 in the data",
+			"fixes[2].rows: a `rows` fix uses a record of its own",
+			"fixes[3].rows.after: a list of goal lines",
 		] {
 			assert!(has(s), "{s}: {f:#?}");
 		}
@@ -1767,6 +2860,9 @@ mod tests {
 		assert!(has("deliberate.pairs[0].a[1]: no quest 6 in the data"), "{f:#?}");
 		assert!(has("error o deliberate.pairs[0].b"), "{f:#?}");
 		assert!(has("reverting its step keeps nothing"), "{f:#?}");
+		let o = r#"{ "overrides": { "include": [{ "q": 10, "reason": "x" }], "skip": [{ "q": 10, "reason": "y", "faction": "Alliance" }] } }"#;
+		let f = findings(None, None, Some(o));
+		assert!(!f.iter().any(|x| x.contains("both included and skipped")), "a one-side skip leaves the include for the other side: {f:#?}");
 		let m = r#"{ "schema": 1, "quests": { "10": { "kinds": [{ "kind": "teleport" }], "steps": [{ "n": 1, "action": "use" }], "note": "x" } }, "corrections": {} }"#;
 		let f = findings(Some(r#"{ "mechanics": { "10": { "params": [{ "kind": "delayed-offer" }], "note": "x" } } }"#), Some(m), None);
 		let has = |s: &str| f.iter().any(|x| x.contains(s));
@@ -1775,6 +2871,20 @@ mod tests {
 		let has = |s: &str| f.iter().any(|x| x.contains(s));
 		assert!(has("warning m quests.10.kinds[0].kind: teleport is not a kind"), "{f:#?}");
 		assert!(has("error m quests.10.steps[0].fact"), "{f:#?}");
+	}
+
+	#[test]
+	fn a_leftout_record_names_the_quest_the_guide_and_why() {
+		let o = r##"{ "overrides": { "leftout": [{ "q": 10, "guide": "forever/horde/x", "reason": "slow", "issue": "#2635" }, { "q": 5, "reason": "" },
+			{ "q": 10, "guide": "forever/horde/x", "reason": "again" }, { "q": 10, "guide": "forever/horde/y", "reason": "r", "why": "x" }] } }"##;
+		let f = findings(None, None, Some(o));
+		let has = |s: &str| f.iter().any(|x| x.contains(s));
+		assert!(!has("leftout[0]"), "a full record is fine: {f:#?}");
+		assert!(has("overrides.leftout[1].q: no quest 5 in the data"), "{f:#?}");
+		assert!(has("overrides.leftout[1].guide: guide is required"), "{f:#?}");
+		assert!(has("overrides.leftout[1].reason: reason is required"), "{f:#?}");
+		assert!(has("warning o overrides.leftout[2]: quest 10 in \"forever/horde/x\" is already in leftout"), "{f:#?}");
+		assert!(has("overrides.leftout[3]"), "an unknown key: {f:#?}");
 	}
 
 	#[test]
@@ -1823,5 +2933,32 @@ mod tests {
 		assert_eq!(m.get("603").get("params").items()[0].get("sec").num(), 5.0);
 		assert_eq!(m.get("1064").get("note").as_str(), Some("flat"));
 		assert!(m.get("quests").is_undef(), "the nesting key is not an id");
+	}
+
+	#[test]
+	fn origins_tell_the_private_overlay_from_the_public_corrections() {
+		let public = parse_json(
+			r##"{ "quests": { "10": { "set": { "minLevel": 5, "end": { "npc": [] } }, "source": [{ "kind": "recording", "ref": "#1" }, { "kind": "page", "ref": "x" }] } },
+			"npcs": { "20": { "set": { "level": 30 }, "addSpawns": { "1": {} }, "source": { "kind": "tdb", "ref": "y" } } },
+			"mechanics": { "114": { "params": [], "source": { "kind": "in-game-check", "ref": "#613" } } } }"##,
+		)
+		.unwrap();
+		let private =
+			parse_json(r#"{ "quests": { "10": { "set": { "end": { "object": [5] } } }, "11": { "set": { "pre": [9] } } }, "mechanics": { "quests": { "603": { "params": [] } } } }"#).unwrap();
+		let got: Vec<(&str, i64, String, bool, Vec<String>)> = origins(&public, &private).into_iter().map(|o| (o.kind, o.id, o.field, o.private, o.kinds)).collect();
+		let k = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+		assert_eq!(
+			got,
+			vec![
+				("quest", 10, "min_level".into(), false, k(&["recording", "page"])),
+				("quest", 10, "end".into(), true, vec![]),
+				("quest", 11, "prereqs".into(), true, vec![]),
+				("npc", 20, "npc_level".into(), false, k(&["tdb"])),
+				("npc", 20, "spawns".into(), false, k(&["tdb"])),
+				("mechanic", 114, "*".into(), false, k(&["in-game-check"])),
+				("mechanic", 603, "*".into(), true, vec![]),
+			]
+		);
+		assert!(origins(&public, &V::Null).iter().all(|o| !o.private));
 	}
 }

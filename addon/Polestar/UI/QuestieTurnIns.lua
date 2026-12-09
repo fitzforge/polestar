@@ -24,13 +24,14 @@ local function readyQuest(id, completed)
 	return ready
 end
 
+-- No caption while Polestar is hidden (POLESTAR_HIDDEN rebuilds the tracker's rows).
 local function captionFor(line, completed)
-	if ns.Get("routePlan.questie") ~= true or line.mode ~= "quest" or type(line.Quest) ~= "table"
+	if ns.Get("routePlan.questie") ~= true or ns.Hidden() or line.mode ~= "quest" or type(line.Quest) ~= "table"
 		or not ns.Engine.GetGuide() then return nil end
 	local id = line.Quest.Id
 	if type(id) ~= "number" or not readyQuest(id, completed) then return nil end
 	local plan = ns.RoutePlan.GetTurnIn(id)
-	local color = (plan.status == "missed" or plan.status == "skipped" or plan.status == "unplanned") and "ffffbb55" or "ffb4bdcf"
+	local color = (plan.status == "missed" or plan.status == "skipped" or plan.status == "unplanned" or plan.pickupOnly) and "ffffbb55" or "ffb4bdcf"
 	return "\n|c" .. color .. L["Polestar: %s"]:format(ns.RoutePlan.Describe(plan)) .. "|r"
 end
 
@@ -80,16 +81,16 @@ local function attach(line)
 	end
 	if type(line.SetHeight) ~= "function" then return end
 	labels[label] = { line = line, base = label:GetText(), baseHeight = label:GetHeight() }
-	hooksecurefunc(label, "SetText", decorate)
+	hooksecurefunc(label, "SetText", ns.Hook("hook SetText QuestieTurnIns", decorate))
 	-- Questie assigns the final width after SetText. Re-measure then, before
 	-- it reads label:GetHeight() to place the next row.
-	hooksecurefunc(label, "SetWidth", function(self) measure(self, labels[self]) end)
-	hooksecurefunc(line, "SetHeight", function(self, height)
+	hooksecurefunc(label, "SetWidth", ns.Hook("hook SetWidth QuestieTurnIns", function(self) measure(self, labels[self]) end))
+	hooksecurefunc(line, "SetHeight", ns.Hook("hook SetHeight QuestieTurnIns", function(self, height)
 		local state = labels[self.label]
 		if state and self.mode == "quest" and not combat() then
 			state.padding = math.max(0, height - self.label:GetHeight())
 		end
-	end)
+	end))
 end
 
 function Integration.Connect()
@@ -101,11 +102,11 @@ function Integration.Connect()
 	if not ok or type(p) ~= "table" or type(p.AddQuestLine) ~= "function" or type(p.UpdateQuestTitleLines) ~= "function"
 		or not tok or type(t) ~= "table" or type(t.Update) ~= "function" then return false end
 	pool, tracker = p, t
-	hooksecurefunc(pool, "AddQuestLine", function(_, line) attach(line) end)
+	hooksecurefunc(pool, "AddQuestLine", ns.Hook("hook AddQuestLine QuestieTurnIns", function(_, line) attach(line) end))
 	-- Older pooled lines can retain the original AddQuestLine callback from
 	-- before our hook. The factory is also hooked so these rows are covered.
 	if type(pool.GetQuestTitleLine) == "function" and type(pool.GetCurrentLine) == "function" then
-		hooksecurefunc(pool, "GetQuestTitleLine", function() attach(pool.GetCurrentLine()) end)
+		hooksecurefunc(pool, "GetQuestTitleLine", ns.Hook("hook GetQuestTitleLine QuestieTurnIns", function() attach(pool.GetCurrentLine()) end))
 	end
 	pool.UpdateQuestTitleLines(attach)
 	return true
@@ -154,25 +155,17 @@ function Integration.Refresh()
 	ns.After(0.2, function() rebuild(false) end)
 end
 
-for _, event in ipairs({ "GUIDE_CHANGED", "STEP_CHANGED", "STEP_UPDATED", "GUIDE_COMPLETED", "GUIDES_REGISTERED", "PACKS_CHANGED", "ROUTE_CHOSEN", "STEP_SKIPPED" }) do
+for _, event in ipairs({ "GUIDE_CHANGED", "STEP_CHANGED", "STEP_UPDATED", "GUIDE_COMPLETED", "GUIDES_REGISTERED", "PACKS_CHANGED", "ROUTE_CHOSEN", "STEP_SKIPPED", "POLESTAR_HIDDEN" }) do
 	ns.On(event, Integration.Refresh)
 end
 ns.On("SETTING_CHANGED", function(path)
 	if path == "routePlan.questie" or path == "routePlan" or path == "" then Integration.Refresh() end
 end)
 local function onEvent(event, name)
-	if event == "QUEST_LOG_UPDATE" or (event == "ADDON_LOADED" and name == "Questie") or (event == "PLAYER_REGEN_ENABLED" and pending) then Integration.Refresh() end
+	if (event == "ADDON_LOADED" and name == "Questie") or (event == "PLAYER_REGEN_ENABLED" and pending) then Integration.Refresh() end
 end
-for _, event in ipairs({ "ADDON_LOADED", "QUEST_LOG_UPDATE", "PLAYER_REGEN_ENABLED" }) do
+ns.On("QUEST_LOG_REFRESH", Integration.Refresh)
+for _, event in ipairs({ "ADDON_LOADED", "PLAYER_REGEN_ENABLED" }) do
 	ns.RegisterEvent(event, onEvent)
 end
 ns.OnLogin(Integration.Refresh)
-
--- Options > Integrations > Questie, there only while Questie is installed.
-if ns.RegisterOptions then
-	ns.RegisterOptions({ page = L["Integrations"], section = "Questie", controls = {
-		{ kind = "toggle", key = "routePlan.questie", label = L["Show planned turn-ins in Questie"],
-			help = L["Completed quests in Questie's tracker show their Polestar turn-in step. Earlier, skipped and unplanned hand-ins are flagged."],
-			needs = function() return ns.Compat.AddOnPresent("Questie") end },
-	} })
-end

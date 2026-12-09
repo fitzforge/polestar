@@ -18,6 +18,7 @@ return {
 	["{faction:81}: how it works"] = "{faction:81}: So funktioniert es",
 	-- {faction:81} Thunder Bluff · {item:11040} Morrowgrain · {npc:14728} Rumstag Proudstrider · {quest:7825} Additional Runecloth · {item:14047} Runecloth · {zone:1454} Orgrimmar · {zone:1458} Undercity · {zone:1412} Mulgore · {area:378} Camp Taurajo · {zone:1441} Thousand Needles
 	["{faction:81} reputation comes from quests, {item:11040} and cloth. {npc:14728}, the cloth quartermaster, stands on the central rise among the leatherworkers' and tailors' tents. He takes four one-time donations of 60 cloth (150 each) and then {quest:7825}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:81} also gives a quarter as much to {zone:1454}, the {zone:1458} and the Darkspear Trolls. While you level, do {faction:81}'s quests within 5 levels of them: {zone:1412} at 1 to 12, {area:378} and the Crossroads at 13 to 22, {zone:1441} at 25 to 30. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Thunder Bluff's merchants sell to you for 10% less (the Classic rule), the kodo vendor included; at Exalted other races can buy the kodos: 20 gold for a level 40 kodo, 200 gold for a great kodo at level 60, once you have mount training. {faction:81} has no tabard or other reward."] = "Der Ruf bei {faction:81} kommt aus Quests, {item:11040} und Stoff. {npc:14728}, der Stoff-Rüstmeister, steht auf der zentralen Anhöhe zwischen den Zelten der Lederer und Schneider. Er nimmt vier einmalige Spenden von je 60 Stoff (je 150) und danach {quest:7825}, 20 {item:14047} für 50, so oft du willst. Jeder Punkt, den du bei {faction:81} verdienst, gibt außerdem ein Viertel davon an {zone:1454}, die {zone:1458} und die Darkspear-Trolle. Mach beim Leveln die Quests von {faction:81}, die höchstens 5 Stufen unter dir liegen: {zone:1412} auf Stufe 1 bis 12, {area:378} und die Crossroads auf 13 bis 22, {zone:1441} auf 25 bis 30. Der Vermächtnis-Vorteil „Diplomat“ bringt bis zu 10% extra. Belohnungen: Bei Wohlwollend verkaufen dir die Händler von Donnerfels 10% günstiger (die Classic-Regel), den Kodo-Händler eingeschlossen; bei Ehrfürchtig können andere Völker die Kodos kaufen: 20 Gold für einen Kodo der Stufe 40, 200 Gold für einen Großen Kodo auf Stufe 60, sobald du die Reitausbildung hast. {faction:81} hat keinen Wappenrock und keine andere Belohnung.",
+	["his donations are handed in from his window and never enter the log"] = "seine Spenden werden über sein Fenster abgegeben und landen nie im Questlog",
 
 	-- Step 2: Camp Narache (optional hub)
 	-- {area:221} Camp Narache
@@ -78,7 +79,6 @@ return {
 	-- Step 13: The mine, the centaurs and the plains
 	["The mine, the centaurs and the plains"] = "Die Mine, die Zentauren und die Ebenen",
 	-- {quest:765} Supervisor Fizsprocket · {item:281031} Mulgore Expansion Plans · {quest:98424} Fizsprocket's Notes · {zone:1412} Mulgore
-	-- plural, as words: Swoops = {npc:2970} Swoop
 	["Back to the mine for the workers, supervisors and {quest:765} in the back: his {item:281031} start {quest:98424}, and its other pages lie inside the mine. The Galak centaurs and Herak camp east of the village. Swoops fly all over {zone:1412}; the Windfury harpies roost south-east of the village; the Palemane gnolls camp west of it."] = "Zurück zur Mine für die Arbeiter, Aufseher und {quest:765} hinten: Seine {item:281031} starten {quest:98424}, und ihre anderen Seiten liegen in der Mine. Die Galak-Zentauren und Herak lagern östlich des Dorfes. Swoops fliegen überall über {zone:1412}; die Windfury-Harpyien nisten südöstlich des Dorfes; die Palemane-Gnolle lagern westlich davon.",
 	-- {item:281031} Mulgore Expansion Plans · {quest:765} Supervisor Fizsprocket
 	["{item:281031}, from {quest:765}"] = "{item:281031}, von {quest:765}",
@@ -92,8 +92,8 @@ return {
 	-- Step 15: The Venture Co. Mine: the Clearcutter
 	-- {area:360} The Venture Co. Mine
 	["{area:360}: the Clearcutter"] = "{area:360}: der Clearcutter",
-	-- {quest:98427} Ceasing Operations
-	["The elite shredder Venture Co. Clearcutter works deep inside the mine, beyond where Fizsprocket stood: its key is for {quest:98427}."] = "Der Elite-Schredder Venture Co. Clearcutter arbeitet tief in der Mine, hinter der Stelle, an der Fizsprocket stand: Sein Schlüssel ist für {quest:98427}.",
+	-- {npc:272173} Venture Co. Clearclutter · {quest:98427} Ceasing Operations
+	["The elite shredder {npc:272173} works deep inside the mine, beyond where Fizsprocket stood: its key is for {quest:98427}."] = "Der Elite-Schredder {npc:272173} arbeitet tief in der Mine, hinter der Stelle, an der Fizsprocket stand: Sein Schlüssel ist für {quest:98427}.",
 
 	-- Step 16: Bloodhoof Village: last hand-in
 	-- {area:222} Bloodhoof Village
@@ -112,9 +112,8 @@ return {
 	["{npc:264074}: {quest:96241} (Darkspear +100)"] = "{npc:264074}: {quest:96241} (+100 bei den Darkspear)",
 
 	-- Step 19: Gloomrise
-	-- {area:17044} Gloomrise · {faction:81} Thunder Bluff · {item:273015} Toxin Extractor · {npc:264082} Broodmother Valraxx · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	-- plural, as words: Gnawed Corpses = {npc:264096} Gnawed Corpse
-	["{area:17044} is the tauren burial ground north of {faction:81}. Use the {item:273015} on the Gnawed Corpses. {npc:264082} waits at the heart of it; her body carries a {item:273658}: read it to start {quest:96294}."] = "{area:17044} ist der Tauren-Friedhof nördlich von {faction:81}. Benutze den {item:273015} an den Gnawed Corpses. {npc:264082} wartet in seinem Herzen; ihr Körper trägt ein {item:273658}: Lies es, um {quest:96294} zu starten.",
+	-- {area:17044} Gloomrise · {faction:81} Thunder Bluff · {npc:264082} Broodmother Valraxx · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
+	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "{area:17044} ist die Begräbnisstätte der Tauren nördlich von {faction:81}. {npc:264082} ist in ihrer Mitte, und ihr Körper trägt {item:273658}, das {quest:96294} startet.",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}, von Spinnern der Düsteranhöhe",
@@ -122,7 +121,7 @@ return {
 	-- Step 20: The Skywatcher camp: hand in
 	["The Skywatcher camp: hand in"] = "Das Skywatcher-Lager: abgeben",
 	-- {npc:259118} Muln Earthfury · {quest:96261} The Broodmother · {quest:96259} Defending the Dead
-	["{npc:259118} offers {quest:96261} only once {quest:96259} is handed in."] = "",
+	["{npc:259118} offers {quest:96261} only once {quest:96259} is handed in."] = "{npc:259118} bietet {quest:96261} erst an, wenn {quest:96259} abgegeben ist.",
 
 	-- Step 21: Broodmother Valraxx
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise
@@ -167,6 +166,8 @@ return {
 	["{npc:10807}, elite"] = "{npc:10807}, Elite",
 	-- {item:12733} Sacred Frostsaber Meat
 	["{item:12733}, from the frostsabers"] = "{item:12733}, von den Frostsäblern",
+	-- {object:103819} Stone of Shy-Rotam (no name in this language: may be words) · {quest:5056} Shy-Rotam
+	["At the {object:103819}: summons {quest:5056}"] = "Am {object:103819}: ruft {quest:5056} herbei",
 
 	-- Step 29: Bloodvenom Post: Trull Failbane
 	-- {npc:10306} Trull Failbane · {area:1997} Bloodvenom Post · {zone:1452} Winterspring
@@ -174,39 +175,39 @@ return {
 	-- {quest:4882} Guarding Secrets · {npc:5770} Nara Wildmane · {faction:81} Thunder Bluff
 	["{quest:4882}, +100: to {npc:5770} in {faction:81}"] = "{quest:4882}, +100: zu {npc:5770} in {faction:81}",
 
-	-- Step 30: Thunder Bluff: Nara Wildmane
+	-- Step 31: Thunder Bluff: Nara Wildmane
 	-- {npc:5770} Nara Wildmane · {area:1639} Elder Rise · {npc:5769} Arch Druid Hamuul Runetotem
 	["{npc:5770} stands on {area:1639}, beside {npc:5769}."] = "{npc:5770} steht auf {area:1639}, neben {npc:5769}.",
 
-	-- Step 31: Morrowgrain (optional)
+	-- Step 32: Morrowgrain (optional)
 	-- {item:11040} Morrowgrain
 	["{item:11040} (optional)"] = "{item:11040} (optional)",
 	-- {quest:3804} Morrowgrain to Thunder Bluff · {item:11040} Morrowgrain · {item:11020} Evergreen Pouch · {quest:3761} Un'Goro Soil · {npc:6746} Innkeeper Pala · {npc:5769} Arch Druid Hamuul Runetotem · {area:1639} Elder Rise
 	["{quest:3804} takes 10 {item:11040} for 50, as often as you like, and pays in full at 60, but it is slow: the {item:11020} grows one casing every 10 minutes and a casing holds about one {item:11040} on average, so each hand-in takes about 90 minutes of waiting, 18 {quest:3761} and 9 seed packets (90 silver). It runs beside whatever else you do: a little over 30 reputation an hour. The chain before it is level 50. {npc:6746} sends you to {npc:5769} on {area:1639}; he wants 20 {quest:3761}."] = "{quest:3804} nimmt 10 {item:11040} für 50, so oft du willst, und zahlt auf Stufe 60 voll, ist aber langsam: Der {item:11020} lässt alle 10 Minuten eine Hülle wachsen, und eine Hülle enthält im Schnitt etwa ein {item:11040}, also dauert jede Abgabe etwa 90 Minuten Wartezeit, 18 {quest:3761} und 9 Samentütchen (90 Silber). Es läuft neben allem anderen, was du tust: etwas über 30 Ruf pro Stunde. Die Questreihe davor ist Stufe 50. {npc:6746} schickt dich zu {npc:5769} auf {area:1639}; er will 20 {quest:3761}.",
 
-	-- Step 32: Un'Goro Crater: Un'Goro Soil
+	-- Step 33: Un'Goro Crater: Un'Goro Soil
 	-- {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
 	["Nearly every beast, plant and silithid in the crater drops {quest:3761}, about one kill in three (the Bloodpetals and the Gorishi wasps about one in two), and the dirt mounds give it too. Take far more than 20: every casing uses 2, about 18 for each {item:11040} hand-in."] = "Fast jedes Tier, jede Pflanze und jeder Silithide im Krater droppt {quest:3761}, bei etwa jedem dritten Kill (die Bloodpetals und die Gorishi-Wespen bei etwa jedem zweiten), und die Erdhügel geben es auch. Nimm weit mehr als 20: Jede Hülle verbraucht 2, etwa 18 für jede Abgabe von {item:11040}.",
 
-	-- Step 33: Thunder Bluff: Morrowgrain Research
-	-- {npc:9076} Ghede · {npc:9087} Bashana Runetotem · {item:11020} Evergreen Pouch · {quest:3761} Un'Goro Soil · {item:11024} Evergreen Herb Casing · {item:11040} Morrowgrain
-	["{npc:9076} takes the soil. {npc:9087} sells the {item:11020} (1 gold) and Packets of Tharlendris Seeds (10 silver each). With a seed packet and 2 {quest:3761} in your bags, use the pouch: it grows an {item:11024}, once every 10 minutes. Open each casing: about one in three holds 1 to 5 {item:11040}, the rest common herbs. Use the pouch whenever it is ready while you follow the rest of this guide."] = "{npc:9076} nimmt die Erde. {npc:9087} verkauft den {item:11020} (1 Gold) und Packets of Tharlendris Seeds (je 10 Silber). Mit einem Samentütchen und 2 {quest:3761} in deinen Taschen benutze den Beutel: Er lässt alle 10 Minuten eine {item:11024} wachsen. Öffne jede Hülle: Etwa jede dritte enthält 1 bis 5 {item:11040}, der Rest gewöhnliche Kräuter. Benutze den Beutel, sobald er bereit ist, während du dem Rest dieses Guides folgst.",
+	-- Step 34: Thunder Bluff: Morrowgrain Research
+	-- {npc:9076} Ghede · {item:11020} Evergreen Pouch · {item:11024} Evergreen Herb Casing · {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
+	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "{npc:9076} nimmt die Erde. {item:11020} lässt alle 10 Minuten aus einem Samenpäckchen und 2 {quest:3761} ein {item:11024} wachsen; etwa jede dritte Hülle enthält 1 bis 5 {item:11040}, der Rest gewöhnliche Kräuter.",
 	-- {item:11020} Evergreen Pouch
 	["{item:11020}, 1 gold"] = "{item:11020}, 1 Gold",
 	-- {item:11022} Packet of Tharlendris Seeds
 	["{item:11022}, 10 silver each"] = "{item:11022}, je 10 Silber",
 
-	-- Step 34: Morrowgrain as you go
+	-- Step 35: Morrowgrain as you go
 	-- {item:11040} Morrowgrain
 	["{item:11040} as you go"] = "{item:11040} nebenbei",
 	-- {item:11040} Morrowgrain · {npc:9087} Bashana Runetotem
 	["{item:11040}: use the pouch every 10 minutes and open the casings; {npc:9087} takes it"] = "{item:11040}: Benutze den Beutel alle 10 Minuten und öffne die Hüllen; {npc:9087} nimmt es",
 
-	-- Step 35: Bashana Runetotem: Morrowgrain Research
+	-- Step 36: Bashana Runetotem: Morrowgrain Research
 	-- {npc:9087} Bashana Runetotem · {area:1639} Elder Rise · {item:11040} Morrowgrain
 	["{npc:9087} stands on {area:1639}. If your 10 {item:11040} are not ready yet, skip this step and go on with the cloth: the cloth steps below list the {item:11040} hand-in too."] = "{npc:9087} steht auf {area:1639}. Wenn deine 10 {item:11040} noch nicht fertig sind, überspringe diesen Schritt und mach mit dem Stoff weiter: Die Stoff-Schritte unten führen die Abgabe von {item:11040} ebenfalls auf.",
 
-	-- Step 36: Additional Runecloth to Honored
+	-- Step 37: Additional Runecloth to Honored
 	-- {quest:7825} Additional Runecloth
 	["{quest:7825} to Honored"] = "{quest:7825} bis Wohlwollend",
 	-- {quest:7825} Additional Runecloth · {item:14047} Runecloth
@@ -214,7 +215,7 @@ return {
 	-- {item:11040} Morrowgrain · {npc:9087} Bashana Runetotem
 	["{item:11040}, if you grow it: {npc:9087} takes it"] = "{item:11040}, falls du es anbaust: {npc:9087} nimmt es",
 
-	-- Step 37: Additional Runecloth to Revered
+	-- Step 38: Additional Runecloth to Revered
 	-- {quest:7825} Additional Runecloth
 	["{quest:7825} to Revered"] = "{quest:7825} bis Respektvoll",
 	-- {item:14047} Runecloth · {item:11040} Morrowgrain · {area:1584} Blackrock Depths · {area:340} Kargath · {npc:9017} Lord Incendius
@@ -222,7 +223,7 @@ return {
 	-- {item:11040} Morrowgrain
 	["{item:11040}, if you grow it"] = "{item:11040}, falls du es anbaust",
 
-	-- Step 38: Additional Runecloth to Exalted
+	-- Step 39: Additional Runecloth to Exalted
 	-- {quest:7825} Additional Runecloth
 	["{quest:7825} to Exalted"] = "{quest:7825} bis Ehrfürchtig",
 	-- {item:14047} Runecloth · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village
@@ -237,7 +238,9 @@ return {
 	-- ["Keep handing in {quest:7825}, 20 {item:14047} at a time. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "Gib weiter {quest:7825} ab, jeweils 20 {item:14047}. {item:14047}: Dunkle Adepten und Schattenmagier (Stufe 58-60) in den {zone:1423} oder das Auktionshaus.",
 	-- ["Kolkar centaur (level 30-33) drop it here. The Auction House works too."] = "Zentauren der Kolkar (Stufe 30-33) lassen ihn hier fallen. Das Auktionshaus geht auch.",
 	-- ["Venture Co. Enforcers at the {area:381} (level 16-17) drop it here. The Auction House works too."] = "Vollstrecker der Venture Co. bei der {area:381} (Stufe 16-17) lassen ihn hier fallen. Das Auktionshaus geht auch.",
+	-- ["{area:17044} is the tauren burial ground north of {faction:81}. Use the {item:273015} on the Gnawed Corpses. {npc:264082} waits at the heart of it; her body carries a {item:273658}: read it to start {quest:96294}."] = "{area:17044} ist der Tauren-Friedhof nördlich von {faction:81}. Benutze den {item:273015} an den Gnawed Corpses. {npc:264082} wartet in seinem Herzen; ihr Körper trägt ein {item:273658}: Lies es, um {quest:96294} zu starten.",
 	-- ["{npc:14728} takes cloth for {faction:81} in {faction:81}. The first donations of Wool, Silk, Mageweave and {item:14047} (60 cloth each) are done once and give the most reputation per cloth; after them, {quest:7825} repeats until Exalted. Exalted with another race's city lets you buy that race's mounts. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:14728} nimmt in {faction:81} Stoff für {faction:81} an. Die ersten Spenden von Wollstoff, Seidenstoff, Magiestoff und {item:14047} (je 60 Stoff) gibt es nur einmal, und sie bringen den meisten Ruf pro Stoff; danach wiederholt sich {quest:7825} bis Ehrfürchtig. Bist du bei der Hauptstadt eines anderen Volkes ehrfürchtig, kannst du dessen Reittiere kaufen. Der Vermächtnis-Vorteil „Diplomat“ von Forever erhöht den Rufgewinn.",
 	-- ["{npc:14728}: {item:14047} delivered"] = "{npc:14728}: {item:14047} abgeliefert",
+	-- ["{npc:9076} takes the soil. {npc:9087} sells the {item:11020} (1 gold) and Packets of Tharlendris Seeds (10 silver each). With a seed packet and 2 {quest:3761} in your bags, use the pouch: it grows an {item:11024}, once every 10 minutes. Open each casing: about one in three holds 1 to 5 {item:11040}, the rest common herbs. Use the pouch whenever it is ready while you follow the rest of this guide."] = "{npc:9076} nimmt die Erde. {npc:9087} verkauft den {item:11020} (1 Gold) und Packets of Tharlendris Seeds (je 10 Silber). Mit einem Samentütchen und 2 {quest:3761} in deinen Taschen benutze den Beutel: Er lässt alle 10 Minuten eine {item:11024} wachsen. Öffne jede Hülle: Etwa jede dritte enthält 1 bis 5 {item:11040}, der Rest gewöhnliche Kräuter. Benutze den Beutel, sobald er bereit ist, während du dem Rest dieses Guides folgst.",
 	-- ["{quest:7825} takes 20 {item:14047} per turn-in and repeats as often as you like. Bring {item:14047} in multiples of 20 and hand them all in at once, one turn-in after another. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "{quest:7825} nimmt 20 {item:14047} pro Abgabe und lässt sich beliebig oft wiederholen. Bring {item:14047} in Vielfachen von 20 mit und gib alles auf einmal ab, eine Abgabe nach der anderen. {item:14047}: Dunkle Adepten und Schattenmagier (Stufe 58-60) in den {zone:1423} oder das Auktionshaus.",
 }

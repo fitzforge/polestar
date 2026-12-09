@@ -584,6 +584,7 @@ dependencies = [
  "flate2",
  "forge-core",
  "forge-data",
+ "forge-diag",
  "forge-gamedata",
  "forge-guide",
  "forge-i18n",
@@ -594,6 +595,7 @@ dependencies = [
  "forge-sim",
  "forge-world",
  "forge-writer",
+ "mlua",
  "polestar-recording",
  "rayon",
  "regex",
@@ -612,6 +614,7 @@ version = "0.2.0"
 dependencies = [
  "flate2",
  "forge-data",
+ "forge-diag",
  "forge-guide",
  "forge-nav",
  "forge-release",
@@ -663,6 +666,14 @@ dependencies = [
  "forge-nav",
  "forge-navbuild",
  "rustc-hash",
+]
+
+[[package]]
+name = "forge-diag"
+version = "0.2.0"
+dependencies = [
+ "polestar-recording",
+ "serde_json",
 ]
 
 [[package]]

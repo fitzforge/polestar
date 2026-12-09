@@ -1,7 +1,8 @@
--- Rares on the world map and the minimap, through Polestar.Pins (Nav): one
--- layer per kind ("rares.rare", "rares.treasure"), each on the world map
--- and/or the minimap by its own setting (rares.worldRares, worldTreasures,
--- minimapRares, minimapTreasures).
+-- Rares on zone maps and the minimap, through Polestar.Pins (Nav): one
+-- layer per kind ("rares.rare", "rares.treasure"), each on the world map's
+-- zone views and/or the minimap by its own setting (rares.worldRares,
+-- worldTreasures, minimapRares, minimapTreasures). The layers are dense
+-- (Pins' `dense`): a continent or the world shows none of them.
 --
 -- Spawns come from the Codex pack, which loads on demand: the first time the
 -- world map opens with a world-map kind on, at login (out of combat) when a
@@ -196,7 +197,7 @@ local function apply(kind)
 		history = Rares.History(), now = serverTime(), onClick = click,
 	})
 	if pins and #pins > 0 then
-		Pins.SetLayer(layer, pins, { world = world, minimap = minimap, edge = false })
+		Pins.SetLayer(layer, pins, { world = world, minimap = minimap, edge = false, dense = true })
 	else
 		Pins.ClearLayer(layer)
 	end
@@ -263,13 +264,14 @@ end
 -- The world map's view (Core/MapCanvas.lua) says when it opens; the map is
 -- only read.
 local hooked = false
+local function onView(_, what)
+	if what == "show" then onMapShown() end
+end
 local function hookMap()
 	if hooked then return end
 	local M = ns.MapCanvas
 	if not (M and WorldMapFrame) then return end
-	hooked = M.Watch(WorldMapFrame, function(_, what)
-		if what == "show" then onMapShown() end
-	end) ~= nil
+	hooked = M.Watch(WorldMapFrame, onView) ~= nil
 end
 
 local function minimapLoad()
@@ -320,6 +322,7 @@ end)
 
 ns.OnLogin(function()
 	hookMap()
+	if ns.MapCanvas then ns.MapCanvas.OnAdd(function(map) ns.MapCanvas.Watch(map, onView) end) end
 	local T = ns.Theme
 	if T and T.OnChanged then
 		T.OnChanged(function()

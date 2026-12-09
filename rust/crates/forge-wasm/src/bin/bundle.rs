@@ -90,7 +90,7 @@ fn run() -> Result<(), String> {
 	let iface = forge_guide::project::core_interface(&root)?;
 
 	let data = forge_guide::project::load_project_data(&data_dir, &mut forge_guide::diag::Diagnostics::new())?;
-	let spells: Vec<serde_json::Value> = forge_guide::tokens::read_spell_names(&data).into_iter().map(|(n, id)| serde_json::json!([n, id])).collect();
+	let spells: Vec<serde_json::Value> = forge_guide::tokens::read_spell_names(&data).into_iter().map(|(n, id, mask)| serde_json::json!([n, id, mask])).collect();
 	written.push(gz(&out, "spell-names.json", serde_json::Value::Array(spells).to_string().as_bytes())?);
 	let mut set_names = Vec::new();
 	for (name, dir) in &sets {
@@ -100,7 +100,7 @@ fn run() -> Result<(), String> {
 		let manifest_text = read("pack.json").ok_or_else(|| format!("{}: no pack.json", dir.display()))?;
 		let manifest = forge_guide::js::parse_json(&manifest_text).map_err(|e| format!("{}/pack.json: {e}", dir.display()))?;
 		let project = forge_guide::project::compile_project(dir, &manifest, &data, forge_guide::diag::Diagnostics::new(), false, None);
-		let tr = forge_guide::i18n_guides::pack_translations(dir, &manifest, &project.guides)?;
+		let tr = forge_guide::i18n_guides::pack_translations(&root, dir, &manifest, &project.guides)?;
 		let doc = serde_json::json!({
 			"files": files,
 			"pack": {

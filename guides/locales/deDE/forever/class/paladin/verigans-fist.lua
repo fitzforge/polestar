@@ -11,8 +11,8 @@ return {
 	["The Alliance paladin's rare two-handed mace for the 20s, with a shield and {spell:5502} on the way."] = "Der seltene Zweihandstreitkolben des Allianz-Paladins für die 20er, mit einem Schild und {spell:5502} auf dem Weg.",
 
 	-- Step 1: The Tome of Valor (Ironforge)
-	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward (no name in this language: may be words) · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram · {zone:1455} Ironforge
-	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "Mit 20 gibt dir {npc:6179}, oben im {object:32386} in {object:32362}, {item:6776}. Klicke es mit der rechten Maustaste an: Es schickt dich zu {npc:6171} in die Kathedrale des Lichts in {zone:1453}. Nimm {area:2257} von {zone:1455} nach {zone:1453}.",
+	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward (no name in this language: may be words) · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram
+	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives the {item:6776}, which sends you to {npc:6171} in {zone:1453}'s Cathedral of Light, by the {area:2257}."] = "Auf Stufe 20 gibt {npc:6179}, oben im {object:32386} im {object:32362}, das {item:6776}, das dich zu {npc:6171} in der Kathedrale des Lichts in {zone:1453} bringt, bei {area:2257}.",
 
 	-- Step 2: The Tome of Valor
 	-- {npc:6171} Duthorian Rall · {item:6776} Tome of Valor
@@ -23,7 +23,7 @@ return {
 	-- Step 3: Daphne Stilwell
 	-- {npc:6182} Daphne Stilwell · {zone:1436} Westfall · {area:20} Moonbrook · {area:1581} Deadmines
 	-- plural, as words: Defias Raiders = {npc:6180} Defias Raider
-	["{npc:6182}'s farmhouse stands on the south-west coast of {zone:1436}, south of {area:20}: take the path that runs south beside the {area:1581}' back exit. When you take her quest, she walks from her orchard to the house and three waves of Defias Raiders (level 17-18) attack: three, then four, then five. Fight close to her so they do not swarm her, and heal her when she drops. You get time to eat and drink between waves, and she heals to full. If you or {npc:6182} die, the quest fails: abandon it and take it again from her (she is back five minutes after dying). Players find it hard alone before about 24."] = "Das Bauernhaus von {npc:6182} steht an der Südwestküste von {zone:1436}, südlich von {area:20}: Nimm den Pfad, der südlich neben dem hinteren Ausgang von {area:1581} verläuft. Wenn du ihre Quest annimmst, geht sie von ihrem Obstgarten zum Haus, und drei Wellen Defias Raiders (Stufe 17-18) greifen an: drei, dann vier, dann fünf. Kämpfe nah bei ihr, damit sie nicht überrannt wird, und heile sie, wenn sie fällt. Zwischen den Wellen hast du Zeit zum Essen und Trinken, und sie wird voll geheilt. Wenn du oder {npc:6182} stirbt, schlägt die Quest fehl: Brich sie ab und nimm sie erneut bei ihr an (sie ist fünf Minuten nach ihrem Tod zurück). Allein finden Spieler sie vor etwa Stufe 24 schwer.",
+	["{npc:6182}'s farmhouse stands on the south-west coast of {zone:1436}, south of {area:20}: take the path that runs south beside the {area:1581}' back exit. When you take her quest, she walks from her orchard to the house and three waves of Defias Raiders (level 17-18) attack: three, then four, then five. Fight close to her so they do not swarm her, and heal her when she drops. You get time to eat and drink between waves, and she heals to full. If you or {npc:6182} die, the quest fails: abandon it and take it again from her (she is back five minutes after dying). Players find it hard alone before about 24."] = "Das Bauernhaus von {npc:6182} steht an der Südwestküste von {zone:1436}, südlich von {area:20}: Nimm den Pfad, der südlich neben dem hinteren Ausgang von {area:1581} verläuft. Wenn du ihre Quest annimmst, geht sie von ihrem Obstgarten zum Haus, und drei Wellen Räuber der Defias (Stufe 17-18) greifen an: drei, dann vier, dann fünf. Kämpfe nah bei ihr, damit sie nicht überrannt wird, und heile sie, wenn sie fällt. Zwischen den Wellen hast du Zeit zum Essen und Trinken, und sie wird voll geheilt. Wenn du oder {npc:6182} stirbt, schlägt die Quest fehl: Brich sie ab und nimm sie erneut bei ihr an (sie ist fünf Minuten nach ihrem Tod zurück). Allein finden Spieler sie vor etwa Stufe 24 schwer.",
 	-- {npc:6182} Daphne Stilwell
 	["Protect {npc:6182}: three waves"] = "Beschütze {npc:6182}: drei Wellen",
 
@@ -54,7 +54,7 @@ return {
 	-- Step 9: Whitestone Oak Lumber
 	-- {area:1581} Deadmines · {area:20} Moonbrook
 	-- plural, as words: Goblin Woodcarvers = {npc:641} Goblin Woodcarver
-	["{area:1581} is a group of five under {area:20}; the instance portal is at the bottom of the {area:20} mine. The Goblin Woodcarvers (elite, level 18-19) in the mast room with Sneed drop the lumber every time."] = "{area:1581} ist ein Dungeon für fünf Spieler unter {area:20}; das Instanzportal liegt am Ende der Mine von {area:20}. Die Goblin Woodcarvers (Elite, Stufe 18-19) im Mastraum bei Sneed lassen das Holz jedes Mal fallen.",
+	["{area:1581} is a group of five under {area:20}; the instance portal is at the bottom of the {area:20} mine. The Goblin Woodcarvers (elite, level 18-19) in the mast room with Sneed drop the lumber every time."] = "{area:1581} ist ein Dungeon für fünf Spieler unter {area:20}; das Instanzportal liegt am Ende der Mine von {area:20}. Die Goblin-Holzschnitzer (Elite, Stufe 18-19) im Mastraum bei Sneed lassen das Holz jedes Mal fallen.",
 	-- {area:1581} Deadmines · {area:20} Moonbrook
 	["{area:1581}, in the {area:20} mine"] = "{area:1581}, in der Mine von {area:20}",
 	-- plural, as words: Goblin Woodcarvers = {npc:641} Goblin Woodcarver
@@ -70,28 +70,36 @@ return {
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["{npc:3649} is in {area:442}. Take his quest before you hunt naga: the Kor Gem never drops without it."] = "{npc:3649} ist in {area:442}. Nimm seine Quest an, bevor du Naga jagst: Der Kor Gem fällt ohne sie nie.",
 
-	-- Step 12: The Corrupted Kor Gem
+	-- Step 12: The north end of the Zoram Strand
+	-- {area:414} Zoram Strand
+	["The north end of the {area:414}"] = "Das Nordende von {area:414}",
+	-- {area:414} Zoram Strand · {zone:1439} Darkshore
+	["The naga's flooded ruins lie just past the north end of the {area:414}, south of {zone:1439} along the coast. The arrow cannot find its own way down into them, so it leads you to the water's edge first: from there swim north into the ruins."] = "Die überfluteten Ruinen der Naga liegen gleich hinter dem Nordende von {area:414}, südlich von {zone:1439} an der Küste. Der Pfeil findet selbst den Abstieg nicht, also führt er dich erst zum Wasserrand: Von dort schwimm nordwärts in die Ruinen.",
+
+	-- Step 13: The Corrupted Kor Gem
 	-- {item:6995} Corrupted Kor Gem
 	["The {item:6995}"] = "{item:6995}",
 	-- {area:2797} Blackfathom Deeps · {zone:1440} Ashenvale · {item:6995} Corrupted Kor Gem · {spell:122} Frost Nova
 	["The Blackfathom naga in the flooded passages around the {area:2797} entrance, on {zone:1440}'s north-west coast, drop the {item:6995}: Tide Priestesses (level 20-21), Oracles (21-22) and Sea Witches (23-24), one in two. You do not need to enter the instance. All are elite: grouping up is encouraged; players solo them one at a time, with difficulty. They heal themselves, run for help at low health, satyrs stand near some, and the Sea Witches cast {spell:122} up close. Some players report no drop while in a raid group."] = "Die Blackfathom Naga in den überfluteten Gängen rund um den Eingang von {area:2797} an der Nordwestküste von {zone:1440} lassen den {item:6995} fallen: Tide Priestesses (Stufe 20-21), Oracles (21-22) und Sea Witches (23-24), jede zweite. Du musst die Instanz nicht betreten. Alle sind Elite: Sich zu gruppieren ist empfehlenswert; Solo schaffst du sie nur einzeln und mit Mühe. Sie heilen sich selbst, rufen bei wenig Leben um Hilfe, bei manchen stehen Satyrn, und die Sea Witches wirken aus der Nähe {spell:122}. Manche Spieler berichten, dass in einer Schlachtzugsgruppe nichts fällt.",
 
-	-- Step 13: The Purified Kor Gem
+	-- Step 14: The Purified Kor Gem
 	-- {item:7083} Purified Kor Gem
 	["The {item:7083}"] = "{item:7083}",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["Back to {npc:3649} in {area:442}: he purifies the gem."] = "Zurück zu {npc:3649} in {area:442}: Er reinigt den Edelstein.",
 
-	-- Step 14: Verigan's Fist
+	-- Step 15: Verigan's Fist
 	-- {npc:6181} Jordan Stilwell · {zone:1455} Ironforge
 	["Bring the four parts to {npc:6181} outside {zone:1455}. Accept his last quest and wait by him while he forges the mace at his anvil."] = "Bring die vier Teile zu {npc:6181} vor {zone:1455}. Nimm seine letzte Quest an und warte bei ihm, während er die Keule an seinem Amboss schmiedet.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 20 {npc:6179} in the {object:32362} gives you the {item:6776}; it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the tram from {zone:1455} to {zone:1453}."] = "Mit 20 gibt dir {npc:6179} in der {object:32362} {item:6776}; er schickt dich zu {npc:6171} in der Kathedrale des Lichts in {zone:1453}. Nimm die Tiefenbahn von {zone:1455} nach {zone:1453}.",
+	-- ["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "Mit 20 gibt dir {npc:6179}, oben im {object:32386} in {object:32362}, {item:6776}. Klicke es mit der rechten Maustaste an: Es schickt dich zu {npc:6171} in die Kathedrale des Lichts in {zone:1453}. Nimm {area:2257} von {zone:1455} nach {zone:1453}.",
 	-- ["Bring the four parts to {npc:6181} outside {zone:1455}."] = "Bring die vier Teile zu {npc:6181} vor {zone:1455}.",
 	-- ["Protect {npc:6182}"] = "Beschütze {npc:6182}",
 	-- ["The Alliance paladin's rare two-handed mace for the 20s, with a shield on the way."] = "Der seltene Zweihandstreitkolben der Allianz-Paladine für die 20er, mit einem Schild unterwegs.",
 	-- ["The Blackfathom naga by the entrance of {area:2797} on {zone:1440}'s north-west coast drop the {item:6995}. They are elite: grouping up is advised."] = "Die Blackfathom-Naga am Eingang der {area:2797} an der Nordwestküste von {zone:1440} lassen {item:6995} fallen. Sie sind Elite: Eine Gruppe wird empfohlen.",
+	-- ["The Blackfathom naga in the flooded passages around the {area:2797} entrance, on {zone:1440}'s north-west coast, drop the {item:6995}: Tide Priestesses (level 20-21), Oracles (21-22) and Sea Witches (23-24), one in two. You do not need to enter the instance. All are elite: grouping up is encouraged; players solo them one at a time, with difficulty. They heal themselves, run for help at low health, satyrs stand near some, and the Sea Witches cast Frost Nova up close. Some players report no drop while in a raid group."] = "Die Blackfathom-Naga in den überfluteten Gängen um den Eingang von {area:2797}, an der Nordwestküste von {zone:1440}, lassen {item:6995} fallen: Tide Priestesses (Stufe 20-21), Oracles (21-22) und Sea Witches (23-24), jede zweite. Du musst die Instanz nicht betreten. Alle sind Elite: Sich zu gruppieren ist empfehlenswert; Spieler schaffen sie allein einzeln, aber mühsam. Sie heilen sich selbst, laufen bei wenig Gesundheit um Hilfe, bei manchen stehen Satyrn, und die Sea Witches wirken im Nahbereich Frostnova. Manche Spieler berichten, dass in einer Schlachtzugsgruppe nichts fällt.",
 	-- ["The ore crate lies by the trees in the middle of the Mo'grosh ogre camp in north-east {zone:1432}. The Mo'grosh ogres are elite: grouping up is advised."] = "Die Erzkiste liegt bei den Bäumen mitten im Lager der Oger der Mo'grosh im Nordosten von {zone:1432}. Die Oger der Mo'grosh sind Elite: Eine Gruppe wird empfohlen.",
 	-- ["from the {item:6776}"] = "von {item:6776}",
 	-- ["{area:1581} is a group of five under {area:20}; the instance portal is inside the {area:20} mine. The Goblin Woodcarvers in the Mast Room, with Sneed, drop the lumber."] = "{area:1581} ist für eine Gruppe von fünf unter {area:20}; das Instanzportal liegt in der Mine von {area:20}. Die Goblin-Holzschnitzer bei Sneed in der Mast Room lassen das Holz fallen.",

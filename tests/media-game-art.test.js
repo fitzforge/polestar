@@ -8,7 +8,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const gameArt = require('../tools/media/game-art');
+const { command, tool } = require('./helpers/commands');
+const [gameArt, skipGameArt] = tool('media/game-art.js');
 const { fetchText, BUILDS_URL } = require('../tools/lib/data/wago');
 const { tmpdir } = require('./helpers/tmp');
 
@@ -35,14 +36,17 @@ function cache() {
 	};
 	put('1.60.1.70500', atlasCsv());
 	put('1.60.1.70600', { UiMap: 'ID\n1\n', UiMapAssignment: 'ID\n1\n', AreaTable: 'ID\n1\n' });
-	const addon = tmpdir('polestar-game-art-addon-');
-	fs.mkdirSync(path.join(addon, 'Theme'));
+	// The generator writes into the addon folder it is given (addon/Polestar):
+	// Theme/Looks, where the game looks live since 0.4.3.
+	const addons = tmpdir('polestar-game-art-addon-');
+	const addon = path.join(addons, 'Polestar');
+	fs.mkdirSync(path.join(addon, 'Theme', 'Looks'), { recursive: true });
 	return { sourcesDir, addon };
 }
 
-const header = (addon) => fs.readFileSync(path.join(addon, 'Theme', 'GameArt.lua'), 'utf8').split('\n')[1];
+const header = (addon) => fs.readFileSync(path.join(addon, 'Theme', 'Looks', 'GameArt.lua'), 'utf8').split('\n')[1];
 
-test('game-art --offline reads the newest cached build holding its tables and asks wago.tools nothing', async () => {
+test('game-art --offline reads the newest cached build holding its tables and asks wago.tools nothing', { skip: skipGameArt }, async () => {
 	const { sourcesDir, addon } = cache();
 	const calls = [];
 	const fetchImpl = async (url) => calls.push(url) && assert.fail(`fetched ${url}`);
@@ -51,7 +55,7 @@ test('game-art --offline reads the newest cached build holding its tables and as
 	assert.match(header(addon), /build 1\.60\.1\.70500\./);
 });
 
-test('with wago.tools down, game-art falls back to the cached build holding its tables', async () => {
+test('with wago.tools down, game-art falls back to the cached build holding its tables', { skip: skipGameArt }, async () => {
 	const { sourcesDir, addon } = cache();
 	const calls = [];
 	const fetchImpl = async (url) => {
@@ -63,7 +67,7 @@ test('with wago.tools down, game-art falls back to the cached build holding its 
 	assert.match(header(addon), /build 1\.60\.1\.70500\./);
 });
 
-test('wago.tools 429/5xx are retried after each delay, then fail; a 404 fails at once', async () => {
+test('wago.tools 429/5xx are retried after each delay, then fail; a 404 fails at once', { skip: skipGameArt }, async () => {
 	const waits = [];
 	const wait = async (ms) => waits.push(ms);
 	const respond = (statuses) => {

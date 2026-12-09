@@ -39,7 +39,7 @@ pub fn header(lang: &str, command: &str, sources: &str) -> String {
 
 // ------------------------------------------------------------ emit.js
 
-pub const GUIDE_KEYS: [&str; 28] = [
+pub const GUIDE_KEYS: [&str; 33] = [
 	"id",
 	"pack",
 	"title",
@@ -48,7 +48,10 @@ pub const GUIDE_KEYS: [&str; 28] = [
 	"classes",
 	"minLevel",
 	"maxLevel",
+	"factionLevels",
 	"category",
+	"kind",
+	"skillLines",
 	"folder",
 	"keywords",
 	"collects",
@@ -67,42 +70,90 @@ pub const GUIDE_KEYS: [&str; 28] = [
 	"group",
 	"names",
 	"written",
+	"sections",
+	"fresh",
 	"steps",
 ];
-/// `image` follows note, so a step without one is emitted as before.
-pub const STEP_KEYS: [&str; 9] = ["title", "note", "image", "label", "only", "when", "along", "skipto", "goals"];
+/// `image` follows note, so a step without one is emitted as before; so does `section`. `via` (a leveling step of
+/// places only, a hidden hint on the way to the next step: resolve.rs, mark_vias) and `keep` (one kept as a step, its
+/// kind) come after `skipto`, so a step with neither is emitted as before.
+pub const STEP_KEYS: [&str; 12] = ["title", "note", "image", "label", "only", "when", "along", "skipto", "via", "keep", "section", "goals"];
 /// A step's picture: its path in the pack's addon folder (no extension) and its size in pixels.
 pub const IMAGE_KEYS: [&str; 3] = ["file", "w", "h"];
-/// A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order.
-pub const WHEN_KEYS: [&str; 17] = ["k", "neg", "op", "n", "frac", "q", "item", "spell", "name", "label", "area", "map", "skillLine", "minLevel", "pre", "preAll", "closedBy"];
+/// A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order (`node`, a
+/// `taxi` predicate's flight master, sits where no other predicate has a value).
+pub const WHEN_KEYS: [&str; 24] = [
+	"k",
+	"neg",
+	"op",
+	"n",
+	"frac",
+	"q",
+	"item",
+	"spell",
+	"name",
+	"label",
+	"area",
+	"node",
+	"map",
+	"skillLine",
+	"minLevel",
+	"pre",
+	"preAll",
+	"closedBy",
+	"parent",
+	"faction",
+	"standing",
+	"points",
+	"specs",
+	"way",
+];
 // Keys only the profession/reputation/exploration/achievement verbs use sit
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 76] = [
+pub const GOAL_KEYS: [&str; 99] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
 	"zone",
 	"spell",
 	"spellName",
+	// A `spec` goal's spells, of which a character learns one (format 12).
+	"specs",
+	// A `way` goal's key, the pick `when way` reads (format 13).
+	"way",
+	// A `buff` or `equip` goal the other way round: done while the aura is gone or the item is not worn (format 11).
+	"off",
 	"faction",
 	"factionName",
 	"standing",
+	// Points inside a `rep` goal's standing (format 11).
+	"points",
 	"achievement",
 	"achievementName",
 	"criteria",
 	"quest",
 	"title",
 	"target",
+	// A kill or talk on one of the game's placeholder targets (#2614): the engine reads it by its quest-log line.
+	"logLine",
 	"npc",
 	"npcName",
+	// A `kill`'s NPC friendly to Alliance, Horde or both ("A", "H", "AH"; none for a hostile one).
+	"npcFaction",
 	"object",
 	"objName",
 	"item",
 	"itemName",
+	// A `learn` goal's recipe makes this item: the profession window draws its icon.
+	"makes",
 	"count",
+	// A `collect … gather`: the item's gather way, true or { max, min, rank, skill, skillLine } (Core/Materials.lua).
+	"gather",
 	"oi",
+	// Part of the objective's count this goal is done at (format 11).
+	"upto",
 	"skill",
 	"skillLine",
 	"rank",
@@ -113,6 +164,9 @@ pub const GOAL_KEYS: [&str; 76] = [
 	"grind",
 	"money",
 	"untilSkill",
+	// A `craft … until` goal's skill-up colours (the engine's crafts still to make).
+	"yellow",
+	"grey",
 	"reagents",
 	"location",
 	"minLevel",
@@ -123,6 +177,14 @@ pub const GOAL_KEYS: [&str; 76] = [
 	"pre",
 	"preAll",
 	"closedBy",
+	// On an accept something closes for good: the NPCs the quest is handed in to and its XP (the data's), for the
+	// missable-quest line (Core/Closes.lua).
+	"endNpcs",
+	"xp",
+	// A child quest's parent (the data's `parent`): its giver offers it only while the parent is in the log (#1661).
+	"parent",
+	// An accept's breadcrumbs: the game holds the quest back while one is in the log, until it is handed in.
+	"crumbs",
 	"preTitles",
 	"text",
 	"node",
@@ -138,6 +200,10 @@ pub const GOAL_KEYS: [&str; 76] = [
 	// A kill or collect's spawn areas' level, the one most share (an area of another level carries its own `lvl`).
 	"lvl",
 	"optional",
+	// One of its step's `either` set (format 11).
+	"either",
+	// A fishing lure's row: shown only at the step's waters while the pole wears none.
+	"lure",
 	"only",
 	"profLine",
 	"profName",
@@ -150,25 +216,43 @@ pub const GOAL_KEYS: [&str; 76] = [
 	"fromAlso",
 	"fromId",
 	"fromAlsoId",
+	// How many more sources drop it as well as those two (#5516): "or 5 more".
+	"fromMore",
 	"fromNpcs",
+	// Per spot, the places in `fromNpcs` of the sources spawning there, where the spots hold more than it named (#1616).
+	"fromNpcsAt",
 	"candidates",
 	"rewards",
 	"group",
 	"direct",
+	// A turn-in of a repeatable quest (not `direct`): the engine remembers its hand-in (#3334).
+	"repeatable",
 	"gossip",
 	"seconds",
 	"escort",
+	// An escort's accept: players' median seconds for a completed run and the share of runs that failed
+	// (data/recorded/escorts.json, #3439).
+	"escortSecs",
+	"escortFail",
 	// A `complete` goal's quest objectives from the data (text, count) and the item the quest hands over: what
 	// the window reads before the quest is in the log, and "Use <item>:" (#942).
 	"objs",
 	"startItem",
 	"startItemName",
+	// Quest work handed in only by a later guide of the chain: that guide's id (validate.rs, Ctx::mark_carried).
+	"carriedTo",
 ];
 const REAGENT_KEYS: [&str; 3] = ["item", "itemName", "count"];
 /// A `complete` goal's `objs`: each objective's text and count.
 const OBJ_KEYS: [&str; 2] = ["text", "count"];
-/// `z` (heights.js) follows y in candidates and spawn areas as in goals.
-pub const CANDIDATE_KEYS: [&str; 13] = ["npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns"];
+/// `z` (heights.js) follows y in candidates and spawn areas as in goals. A gathering area (`area <zone> "<name>" …`)
+/// adds `lap` (seconds a sweep), `gain` (skill points) or `yield` (items) a sweep, its `respawn`, `starter`, name
+/// (`area`, `aid`, `near`), `count`, beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered
+/// there (`nodes`), the creatures skinned there (`beasts`), outline (`poly`) and a water's fishing `stands`.
+pub const CANDIDATE_KEYS: [&str; 29] = [
+	"npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns", "lap", "gain", "yield", "respawn", "starter", "area", "aid", "near", "count", "levels",
+	"items", "skill", "nodes", "beasts", "poly", "stands",
+];
 /// A collect's `fromNpcs`: the creatures its point and spawn areas belong to.
 const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];
 /// Spawn areas: map-percent centre in the goal's map and frame, its height,
@@ -178,8 +262,11 @@ const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];
 const SPOT_KEYS: [&str; 7] = ["x", "y", "z", "r", "n", "alt", "lvl"];
 /// A turn-in's `rewards = { choices, items, money, xp }`: item lists in this order.
 const REWARD_KEYS: [&str; 3] = ["item", "itemName", "quality"];
-/// A guide's `reward = { ... }`: an item (`choice` when one of several), a spell or words.
-const GUIDE_REWARD_KEYS: [&str; 7] = ["item", "itemName", "quality", "choice", "spell", "spellName", "text"];
+/// A guide's `reward = { ... }`: an item (`choice` when one of several, `group` its choice line when there are
+/// several), a spell or words.
+const GUIDE_REWARD_KEYS: [&str; 8] = ["item", "itemName", "quality", "choice", "group", "spell", "spellName", "text"];
+/// A profession guide's `sections` (`section <Profession> <from>-<to>`): its skill-range headings.
+const SECTION_KEYS: [&str; 4] = ["skill", "skillLine", "from", "to"];
 
 /// LIST_DECIMALS[k]: farm-spot rates (items per kill) need three decimals; coordinates are already rounded to two.
 fn list_decimals(k: &str) -> usize {
@@ -201,6 +288,7 @@ pub fn list_keys(k: &str) -> Option<&'static [&'static str]> {
 		"items" => &REWARD_KEYS,
 		"choices" => &REWARD_KEYS,
 		"reward" => &GUIDE_REWARD_KEYS,
+		"sections" => &SECTION_KEYS,
 		_ => return None,
 	})
 }
@@ -210,13 +298,16 @@ pub const ONLY_KEYS: [&str; 3] = ["classes", "races", "factions"];
 const PACK_KEYS: [&str; 8] = ["id", "title", "author", "version", "license", "website", "source", "notes"];
 pub const FRAME_KEYS: [&str; 5] = ["c", "left", "right", "top", "bottom"];
 const LVL_KEYS: [&str; 2] = ["min", "max"];
+/// A leveling guide's `fresh` header (fresh.rs) in this key order.
+pub const FRESH_KEYS: [&str; 4] = ["from", "share", "xp", "needs"];
 
 fn header_main() -> String {
 	header("lua", crate::format::COMPILE_COMMAND, "the .guide files")
 }
 
-/// The fixed file set every pack loads, in order (a new guide changes Guides.lua, never this list).
-const PACK_SCRIPTS: [&str; 3] = ["Pack.lua", "MapFrames.lua", "Guides.lua"];
+/// The fixed file set every pack loads, in order (a new guide changes Guides.lua, never this list): its TOC's, or
+/// for one of Polestar's own extra packs, the lines Polestar's TOC lists for it.
+pub const PACK_SCRIPTS: [&str; 3] = ["Pack.lua", "MapFrames.lua", "Guides.lua"];
 
 pub fn lua_string(s: &str) -> String {
 	let mut out = String::with_capacity(s.len() + 2);
@@ -458,7 +549,8 @@ struct Shared {
 /// as `1`, an absent value empty and trailing empty values dropped; spots
 /// separated by `;`. Core/Guides.lua (Own.unpackSpots) builds the same tables
 /// from it when the goal's `spots` is first read: a table per spot costs
-/// about 250 bytes in the client, its text about 16.
+/// about 250 bytes in the client, its text about 16; an exact point (`r` 0,
+/// "43.41,14.62,,0") is built as a smaller table, about 110 bytes.
 pub fn pack_spots(spots: &V) -> String {
 	let dec = list_decimals("spots");
 	let records: Vec<String> = spots
@@ -580,12 +672,30 @@ fn step_lines(steps: &V, ind: &str, shared: &Shared) -> Vec<String> {
 	out
 }
 
-/// `deferred` (a race part's guide, docs/PACK_FORMAT.md "Race parts"): the
-/// steps as one source string (`stepsSrc`, `return { ... }`, run on first
-/// read) with `stepCount`, and the guide registers only for a character of
-/// one of its classes (Polestar.PartWants). `packed`: spawn spots as strings
-/// (pack_spots, format 8).
-fn emit_guide(guide: &V, source_rel: &V, deferred: bool, packed: bool) -> String {
+/// A guide's `factionLevels` (`levels <min>-<max> <Faction>`): each faction's range, Alliance first.
+fn faction_levels(v: &V) -> String {
+	let parts: Vec<String> =
+		["Alliance", "Horde"].iter().filter(|f| v.get(f).truthy()).map(|f| format!("{f} = {{ min = {}, max = {} }}", scalar(&v.get(f).get("min"), 2), scalar(&v.get(f).get("max"), 2))).collect();
+	format!("{{ {} }}", parts.join(", "))
+}
+
+/// How a guide's steps are written (docs/PACK_FORMAT.md, "Race parts" and "Format 8").
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Steps {
+	/// In the guide's table.
+	Inline,
+	/// Deferred: one source string (`stepsSrc`, `return { ... }`, run on first read) with
+	/// `stepCount`; the guide registers for every character (a side shelf of our pack, or any guide
+	/// of a pack that loads on demand).
+	Shelf,
+	/// Deferred, and the guide registers only for a character of one of its classes
+	/// (Polestar.PartWants): a race part's guide.
+	RacePart,
+}
+
+/// `steps`: how the steps are written (Steps). `packed`: spawn spots as strings (pack_spots, format 8).
+fn emit_guide(guide: &V, source_rel: &V, steps: Steps, packed: bool) -> String {
+	let deferred = steps != Steps::Inline;
 	let mut out: Vec<String> = Vec::new();
 	if source_rel.truthy() {
 		out.push(format!("-- Source: {}", source_rel.to_js_string().replace(['\r', '\n'], " ")));
@@ -605,9 +715,9 @@ fn emit_guide(guide: &V, source_rel: &V, deferred: bool, packed: bool) -> String
 		}
 		if k == "steps" && deferred {
 			out.push(format!("\t\t\tstepCount = {},", v.len()));
-			// The group quests its steps ask about (`when group`), for the
-			// options' list without reading the steps (Engine.GroupQuests).
-			let mut groups: Vec<(V, V)> = Vec::new();
+			// The group quests its steps ask about (`when group`), and its escorts, which ask the same way
+			// (escort.rs choice_quests, #3439), for the options' list without reading the steps (Engine.GroupQuests).
+			let mut groups: Vec<(V, V, bool)> = Vec::new();
 			for step in v.items() {
 				for p in step.get("when").items() {
 					let q = p.get("q");
@@ -619,15 +729,21 @@ fn emit_guide(guide: &V, source_rel: &V, deferred: bool, packed: bool) -> String
 						Some(g) => g.get("title"),
 						None => step.get("title"),
 					};
-					groups.push((q, title));
+					groups.push((q, title, false));
+				}
+			}
+			for (q, title) in crate::escort::choice_quests(&v) {
+				if !groups.iter().any(|x| x.0.strict_eq(&q)) {
+					groups.push((q, title, true));
 				}
 			}
 			if !groups.is_empty() {
 				let parts: Vec<String> = groups
 					.iter()
-					.map(|(quest, title)| {
+					.map(|(quest, title, escort)| {
 						let t = if title.truthy() { format!(", title = {}", lua_str_v(title)) } else { String::new() };
-						format!("{{ quest = {}{t} }}", quest.to_js_string())
+						let e = if *escort { ", escort = true" } else { "" };
+						format!("{{ quest = {}{t}{e} }}", quest.to_js_string())
 					})
 					.collect();
 				out.push(format!("\t\t\tgroupQuests = {{ {} }},", parts.join(", ")));
@@ -640,6 +756,10 @@ fn emit_guide(guide: &V, source_rel: &V, deferred: bool, packed: bool) -> String
 			out.push("\t\t\tsteps = {".into());
 			out.extend_from_slice(&lines[1..lines.len() - 1]);
 			out.push("\t\t\t},".into());
+		} else if k == "factionLevels" {
+			out.push(format!("\t\t\tfactionLevels = {},", faction_levels(&v)));
+		} else if k == "fresh" {
+			out.push(format!("\t\t\tfresh = {},", inline(&v, &Keys::Fixed(&FRESH_KEYS), 2)));
 		} else if k == "nextWhen" {
 			// guide id -> its predicates, in the order of nextChoices.
 			let parts: Vec<String> = v.keys().iter().map(|id| format!("[{}] = {}", lua_string(id), list(&v.get(id), Some(&WHEN_KEYS), 2))).collect();
@@ -656,7 +776,7 @@ fn emit_guide(guide: &V, source_rel: &V, deferred: bool, packed: bool) -> String
 		}
 	}
 	let classes = guide.get("classes");
-	let classes = if deferred && classes.as_arr().is_some_and(|a| !a.is_empty()) { Some(classes) } else { None };
+	let classes = if steps == Steps::RacePart && classes.as_arr().is_some_and(|a| !a.is_empty()) { Some(classes) } else { None };
 	out.push("\t\t})".into());
 	out.push("\tend".into());
 	out.push(match classes {
@@ -744,6 +864,10 @@ pub fn guide_data(guide: &V) -> V {
 				})
 				.collect();
 			out.set("steps", V::from(steps));
+		} else if k == "factionLevels" {
+			out.set(k, data_inline(&v, &Keys::Sorted, 2));
+		} else if k == "fresh" {
+			out.set(k, data_inline(&v, &Keys::Fixed(&FRESH_KEYS), 2));
 		} else if k == "nextWhen" {
 			let m = Obj::new();
 			for id in v.keys() {
@@ -782,6 +906,24 @@ pub fn emit_guides(entries: &[V], deferred: bool) -> String {
 
 /// `emit_guides` with spawn spots written as strings when `packed` (format 8, Polestar's own pack).
 pub fn emit_guides_with(entries: &[V], deferred: bool, packed: bool) -> String {
+	let steps = if deferred { Steps::RacePart } else { Steps::Inline };
+	emit_sorted(entries, |_| steps, packed)
+}
+
+/// Guides.lua of Polestar's own pack and of its faction parts (format 8): spawn spots packed, and the
+/// steps of every side-shelf guide (crate::project::shelf) deferred, read in when the guide is opened.
+pub fn emit_own_guides(entries: &[V]) -> String {
+	emit_sorted(entries, |g| if crate::project::shelf(g) { Steps::Shelf } else { Steps::Inline }, true)
+}
+
+/// Guides.lua of a community pack that loads on demand (pack.json `load`) and of its faction parts: as
+/// our pack's (emit_own_guides), with every guide's steps deferred, read in when the guide is opened and
+/// given back (Guides.Release) when no tab shows it.
+pub fn emit_on_demand_guides(entries: &[V]) -> String {
+	emit_sorted(entries, |_| Steps::Shelf, true)
+}
+
+fn emit_sorted(entries: &[V], steps: impl Fn(&V) -> Steps, packed: bool) -> String {
 	let mut sorted: Vec<&V> = entries.iter().collect();
 	sorted.sort_by(|a, b| {
 		let (x, y) = (a.get("guide").get("id").to_js_string(), b.get("guide").get("id").to_js_string());
@@ -789,7 +931,8 @@ pub fn emit_guides_with(entries: &[V], deferred: bool, packed: bool) -> String {
 	});
 	let mut parts = vec![format!("{}\n", header_main())];
 	for e in sorted {
-		parts.push(emit_guide(&e.get("guide"), &e.get("source"), deferred, packed));
+		let g = e.get("guide");
+		parts.push(emit_guide(&g, &e.get("source"), steps(&g), packed));
 	}
 	parts.join("\n")
 }
@@ -817,6 +960,7 @@ fn needs_str(format: u32) -> String {
 /// Every pack sits in Polestar's group there, under Polestar's own entry;
 /// Polestar's menus show the plain title (Pack.lua). A title
 /// already carrying that prefix or the legacy "Polestar Pack: " is kept.
+/// (One of Polestar's own extra packs has none: project.rs OwnExtra.)
 /// (JS default format: FORMAT.)
 pub fn emit_toc(manifest: &V, iface: &str, format: u32) -> String {
 	let ours = manifest.get("id").as_str() == Some("guides");
@@ -853,8 +997,8 @@ pub fn emit_toc(manifest: &V, iface: &str, format: u32) -> String {
 /// A pack's race part (project.rs build_pack_files): the leveling
 /// guides for one race, <folder>_<race file>, which Polestar loads on demand
 /// once the pack is in, for a player of that race only (Core/Guides.lua). Its
-/// guides register into the pack; its TOC names the pack and the race, and
-/// (Polestar's own) the AddOns list in every client language. `guides`, `legs`:
+/// guides register into the pack; its TOC names the pack and the race (any
+/// pack but ours: its races ride in its faction parts). `guides`, `legs`:
 /// whether it holds guides (Guides.lua) and baked legs (Legs.lua).
 pub fn emit_part_toc(manifest: &V, race: &str, iface: &str, guides: bool, legs: bool) -> String {
 	let title = manifest.get("title").to_js_string();
@@ -868,9 +1012,6 @@ pub fn emit_part_toc(manifest: &V, race: &str, iface: &str, guides: bool, legs: 
 			format!("## Notes: The walks of {title}'s leveling guides for {label} characters. Loaded on demand for that race.")
 		},
 	];
-	if manifest.get("id").as_str() == Some("guides") {
-		lines.extend(crate::toc::toc_lines(&format!("Polestar_Guides_{race}")));
-	}
 	lines.extend([
 		format!("## Author: {}", manifest.get("author").to_js_string()),
 		format!("## Version: {}", manifest.get("version").to_js_string()),
@@ -917,15 +1058,39 @@ pub fn emit_legs(pack_id: &str, guides: &[V]) -> String {
 	format!("{}\n", out.join("\n"))
 }
 
+/// A race's file in Polestar's own pack's faction part (project.rs build_pack_files: Guides_<race>.lua,
+/// Legs_<race>.lua): `text` with a line after its header that returns at once for a player of another race
+/// (Core/Guides.lua Polestar.IsPlayerRace), so it keeps nothing of the other races' guides and legs.
+pub fn race_guard(text: String, race: &str) -> String {
+	let guard = format!("if not Polestar.IsPlayerRace({}) then return end\n", lua_string(race));
+	match text.find('\n') {
+		Some(at) => format!("{}\n{guard}{}", &text[..at], &text[at + 1..]),
+		None => format!("{guard}{text}"),
+	}
+}
+
+/// One of Polestar's own extra packs' Guides.lua (project.rs OwnExtra: inside Polestar's own folder, loaded with
+/// it): `text` after its header line wrapped in one function handed to Polestar.DeferGuides, which Core/Guides.lua
+/// runs the first time the pack is shown, as it loaded the pack's own folder before 0.4.3.
+pub fn defer_guides(pack_id: &str, text: &str) -> String {
+	let (head, body) = text.split_once('\n').unwrap_or((text, ""));
+	format!("{head}\n\nPolestar.DeferGuides({}, function()\n{}\nend)\n", lua_string(pack_id), body.trim_matches('\n'))
+}
+
 /// Polestar's own pack's faction part (project.rs build_pack_files, format 8):
 /// the guides of one faction that no race part holds, <folder>_<faction>,
 /// which Polestar loads on demand once the pack is in, for a player of that
-/// faction (and the other faction's when the player asks for its guides). Its
-/// guides register into the pack; its TOC names the pack and the faction, and
+/// faction (and the other faction's when the player asks for its guides), then
+/// `races`: the faction's races' own guides and baked legs (Guides_<race>.lua,
+/// Legs_<race>.lua, each kept for a player of that race only). Its guides
+/// register into the pack; its TOC names the pack and the faction, and
 /// (Polestar's own) the AddOns list in every client language.
-pub fn emit_faction_toc(manifest: &V, faction: &str, iface: &str) -> String {
+pub fn emit_faction_toc(manifest: &V, faction: &str, iface: &str, races: &[&str]) -> String {
 	let title = manifest.get("title").to_js_string();
-	let mut lines = vec![format!("## Interface: {iface}"), format!("## Title: {title} ({faction})"), format!("## Notes: {faction} guides of {title}. Loaded on demand for {faction} characters.")];
+	// Our pack's faction parts carry their races' walks too (#3507), as their texts in every language say.
+	let with = if manifest.get("id").as_str() == Some("guides") { format!(", with each {faction} race's walks") } else { String::new() };
+	let mut lines =
+		vec![format!("## Interface: {iface}"), format!("## Title: {title} ({faction})"), format!("## Notes: {faction} guides of {title}{with}. Loaded on demand for {faction} characters.")];
 	if manifest.get("id").as_str() == Some("guides") {
 		lines.extend(crate::toc::toc_lines(&format!("Polestar_Guides_{faction}")));
 	}
@@ -943,14 +1108,65 @@ pub fn emit_faction_toc(manifest: &V, faction: &str, iface: &str) -> String {
 		String::new(),
 		"Guides.lua".into(),
 	]);
+	lines.extend(races.iter().map(|f| f.to_string()));
 	format!("{}\n", lines.join("\n"))
 }
 
 /// The ids of guides a cutover retired (retired.json), after the pack's guides
-/// in Guides.lua: Polestar opens a saved tab of one as its successor.
-pub fn emit_retired(pack_id: &str, ids: &[String]) -> String {
-	let lines: Vec<String> = ids.iter().map(|id| format!("\t{},", lua_string(id))).collect();
+/// in Guides.lua: Polestar opens a saved tab of one as its successor. Every id
+/// is in the list part; one with a `to` names it in the hash part too
+/// (`["<old id>"] = "<new id>"`), which a Polestar from before targets reads past.
+pub fn emit_retired(pack_id: &str, ids: &[crate::project::Retired]) -> String {
+	let mut lines: Vec<String> = ids.iter().map(|r| format!("\t{},", lua_string(&r.id))).collect();
+	lines.extend(ids.iter().filter_map(|r| r.to.as_ref().map(|to| format!("\t[{}] = {},", lua_string(&r.id), lua_string(to)))));
 	format!("\nPolestar.RetireGuides({}, {{\n{}\n}})\n", lua_string(pack_id), lines.join("\n"))
+}
+
+/// Polestar's own pack: the guide ids each faction part registers, after the
+/// guides in Guides.lua, one string per part key ("Alliance": every race's,
+/// "Alliance_Human": one race's), each id on a line of its own between
+/// newlines. Polestar loads the other faction's part for a saved tab only when
+/// its key for the character lists the tab's id (Core/Guides.lua PartGuides, #3924).
+/// Called only when the Polestar reading it has it (one from before has not).
+pub fn emit_part_index(pack_id: &str, index: &[(String, Vec<String>)]) -> String {
+	let lines: Vec<String> = index.iter().map(|(k, ids)| format!("\t[{}] = {},", lua_string(k), lua_string(&format!("\n{}\n", ids.join("\n"))))).collect();
+	format!("\nif Polestar.PartGuides then Polestar.PartGuides({}, {{\n{}\n}}) end\n", lua_string(pack_id), lines.join("\n"))
+}
+
+/// A point of an experimental index entry (`start`, `focus`).
+const POINT_KEYS: [&str; 4] = ["map", "x", "y", "f"];
+
+/// Polestar_Guides' experimental index (project.rs experimental_index), after the guides in Guides.lua: one
+/// Polestar.RegisterExperimental call (Core/Guides.lua) with an entry per experimental guide our route
+/// choices offer, its keys in project.rs INDEX_KEYS order. Nothing without entries.
+pub fn emit_experimental(entries: &[V]) -> String {
+	if entries.is_empty() {
+		return String::new();
+	}
+	let mut out = vec![String::new(), "Polestar.RegisterExperimental({".to_string()];
+	for e in entries {
+		out.push("\t{".into());
+		for k in crate::project::INDEX_KEYS {
+			let v = e.get(k);
+			if v.is_nullish() {
+				continue;
+			}
+			let value = match k {
+				"names" | "written" => {
+					let parts: Vec<String> = sorted_keys(&v).iter().map(|t| format!("[{}] = {}", lua_string(t), lua_str_v(&v.get(t)))).collect();
+					format!("{{ {} }}", parts.join(", "))
+				}
+				"start" | "focus" => inline(&v, &Keys::Fixed(&POINT_KEYS), 2),
+				"factionLevels" => faction_levels(&v),
+				_ if v.is_arr() => list(&v, None, 2),
+				_ => scalar(&v, 2),
+			};
+			out.push(format!("\t\t{k} = {value},"));
+		}
+		out.push("\t},".into());
+	}
+	out.push("})".into());
+	format!("{}\n", out.join("\n"))
 }
 
 /// A pack's texts addon for one language (docs/TRANSLATING.md, "Guide
@@ -1018,8 +1234,10 @@ pub fn emit_map_frames(frames: &V, pack_id: &str) -> String {
 /// the Era bounds of every map they stand on. `z`: the trainer's spawn height
 /// (heights.js); the header then names CMaNGOS classic-db.
 /// trainers: the reminder's candidates (one per town and class); by_class:
-/// { classFile: [npcId, ...] }, every class trainer, for Engine.IsClassTrainer.
-pub fn emit_class_trainers(trainers: &[V], frames: &V, by_class: &V) -> String {
+/// { classFile: [npcId, ...] }, every class trainer, for Engine.IsClassTrainer;
+/// tops: { npcId: level }, the highest level a trainer that stops short of the
+/// cap teaches (#2477), left out when empty.
+pub fn emit_class_trainers(trainers: &[V], frames: &V, by_class: &V, tops: &V) -> String {
 	let heights = trainers.iter().any(|t| !t.get("z").is_undef());
 	let mut out = vec![
 		header(
@@ -1049,6 +1267,14 @@ pub fn emit_class_trainers(trainers: &[V], frames: &V, by_class: &V) -> String {
 		out.push(format!("\t{cls} = {{ {} }},", ids.join(", ")));
 	}
 	out.push("})".into());
+	let ids = numeric_keys(tops);
+	if !ids.is_empty() {
+		out.extend(["".into(), "ns.RegisterClassTrainerTops({".into()]);
+		for id in ids {
+			out.push(format!("\t[{}] = {},", num_str(id), num_str(tops.get(&num_str(id)).num())));
+		}
+		out.push("})".into());
+	}
 	format!("{}\n", out.join("\n"))
 }
 

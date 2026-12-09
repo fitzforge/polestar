@@ -64,6 +64,9 @@ pub struct Inputs<'a> {
 	pub drops: &'a BuildData,
 	/// The corrections (applied in build-only mode, for entries with an accepted source kind).
 	pub corrections: Option<&'a Value>,
+	/// The public corrections in both modes, for what neither the KB nor the public builds carry: a
+	/// quest's reputation rewards (`set.rewards.rep`).
+	pub reward_corrections: Option<&'a Value>,
 	/// The rewritten quest notes (quest-notes.json: per quest its steps and notes): the release's
 	/// steps and notes come from it instead of the KB's steps when given.
 	pub notes: Option<&'a Value>,
@@ -316,7 +319,14 @@ impl Asm<'_> {
 		for k in ["races", "classes"] {
 			let (v, p) = field(k);
 			match v {
-				Some(Value::Null) | None => c.fields.push((if k == "races" { "races" } else { "classes" }, json!(0), p)),
+				// No restriction stated: 0, every race or class, when an independent source holds the
+				// record without one; a record only a correction makes, not setting the field, leaves it
+				// out (unknown, which 0 would not say).
+				Some(Value::Null) | None => {
+					if p.backed() {
+						c.fields.push((if k == "races" { "races" } else { "classes" }, json!(0), p))
+					}
+				}
 				Some(x) => {
 					if let Some(n) = x.as_u64().or_else(|| x.as_f64().map(|f| f as u64)) {
 						c.fields.push((if k == "races" { "races" } else { "classes" }, json!(n), p));
@@ -363,23 +373,35 @@ impl Asm<'_> {
 	/// The `set` of a correction entry whose `source` (one `{ kind, ref }` or a list of them) names
 	/// an independent check; its provenance is each such check.
 	fn correction_set(&self, table: &str, id: i64) -> Option<(Map<String, Value>, Prov)> {
-		let e = self.inp.corrections?.get(table)?.get(id.to_string())?;
-		// Every independent kind the entry names, as a tier label (a check in game counts as a recording).
-		let source = e.get("source")?;
-		let mut labels = vec!["correction"];
-		for s in source.as_array().map(|a| a.iter().collect()).unwrap_or_else(|| vec![source]) {
-			let Some(label) = s.get("kind").and_then(Value::as_str).map(correction_label).filter(|l| independent_label(l)) else {
-				continue;
-			};
-			if !labels.contains(&label) {
-				labels.push(label);
-			}
-		}
-		if labels.len() == 1 {
-			return None;
-		}
-		Some((e.get("set")?.as_object()?.clone(), Prov::of(&labels)))
+		backed_set(self.inp.corrections, table, id)
 	}
+}
+
+/// The `set` of a correction entry whose `source` names an independent check, with that provenance.
+fn backed_set(corrections: Option<&Value>, table: &str, id: i64) -> Option<(Map<String, Value>, Prov)> {
+	let e = corrections?.get(table)?.get(id.to_string())?;
+	// Every independent kind the entry names, as a tier label (a check in game counts as a recording).
+	let source = e.get("source")?;
+	let mut labels = vec!["correction"];
+	for s in source.as_array().map(|a| a.iter().collect()).unwrap_or_else(|| vec![source]) {
+		let Some(label) = s.get("kind").and_then(Value::as_str).map(correction_label).filter(|l| independent_label(l)) else {
+			continue;
+		};
+		if !labels.contains(&label) {
+			labels.push(label);
+		}
+	}
+	if labels.len() == 1 {
+		return None;
+	}
+	Some((e.get("set")?.as_object()?.clone(), Prov::of(&labels)))
+}
+
+/// A quest's reputation rewards a backed public correction sets (`set.rewards.rep`: `[{ faction, count }]`).
+fn rep_fix(corrections: Option<&Value>, id: i64) -> Option<(Vec<(i64, i64)>, Prov)> {
+	let (set, p) = backed_set(corrections, "quests", id)?;
+	let reps = set.get("rewards")?.get("rep")?.as_array()?.iter().filter_map(|r| Some((r.get("faction")?.as_i64()?, r.get("count")?.as_i64()?))).collect();
+	Some((reps, p))
 }
 
 /// Adds a row; a row without its own `_row` provenance (an entity row) is held by the sources of
@@ -709,23 +731,27 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 			}
 			push(&mut a.t, "quest_prereq", r, pv);
 		}
-		// rewards
-		let rewards: Vec<(&str, i64, Option<i64>, &str)> = if let Some(t) = tq.filter(|t| !t.rewards.is_empty()) {
-			t.rewards.iter().map(|(k, i, n)| (*k, *i, *n, "tdb")).collect()
+		// rewards; a public correction's `rewards.rep` replaces the TDB's or CMaNGOS's reputation rows
+		// (players' recorded hand-ins can show another amount than the sniffed row).
+		let mut rewards: Vec<(&str, i64, Option<i64>, Prov)> = if let Some(t) = tq.filter(|t| !t.rewards.is_empty()) {
+			t.rewards.iter().map(|(k, i, n)| (*k, *i, *n, Prov::of(&["tdb"]))).collect()
 		} else if let Some(q) = cmq {
-			q.rewards.iter().map(|(k, i, n)| (*k, *i, Some(*n), "cmangos")).collect()
+			q.rewards.iter().map(|(k, i, n)| (*k, *i, Some(*n), Prov::of(&["cmangos"]))).collect()
 		} else {
 			Vec::new()
 		};
+		if let Some((reps, p)) = rep_fix(inp.reward_corrections, *id) {
+			rewards.retain(|r| r.0 != "rep");
+			rewards.extend(reps.into_iter().map(|(f, n)| ("rep", f, Some(n), p.clone())));
+		}
 		let mut seen = FxHashSet::default();
-		for (k, i, n, src) in rewards {
+		for (k, i, n, pr) in rewards {
 			if !seen.insert((k, i)) {
 				continue;
 			}
 			if k != "rep" {
 				ref_item.insert(i);
 			}
-			let pr = Prov::of(&[src]);
 			let mut r = row_of(&[("quest", json!(id)), ("kind", json!(k)), ("id", json!(i))]);
 			let mut pv = vec![("_row".to_string(), pr.clone())];
 			if let Some(n) = n.filter(|n| *n != 0) {
@@ -1076,7 +1102,8 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 	if let Some(kb) = inp.kb {
 		let mut seen = FxHashSet::default();
 		for m in &kb.mechanics {
-			let own: Vec<String> = m.sources.iter().filter(|s| OWN_OK.contains(&s.as_str())).cloned().collect();
+			// A `correction` here is a mechanics fix: public only when forever-db/corrections made it.
+			let own: Vec<String> = m.sources.iter().filter(|s| OWN_OK.contains(&s.as_str()) && !(*s == "correction" && kb.private_mechanics_fix(m.quest))).cloned().collect();
 			if m.status != "kept" || own.is_empty() || !quest_ids.contains(&m.quest) {
 				*a.t.held.entry(format!("mechanic {}", m.kind)).or_default() += 1;
 				continue;
@@ -1094,7 +1121,7 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 	let quotes_page = |text: &str| inp.evidence.is_some_and(|sh| super::check::words(text).windows(8).any(|w| sh.contains(&super::check::shingle_hash(w))));
 	if let Some(qn) = inp.notes {
 		quest_notes(&mut a.t, qn, &quest_ids, &pr, &quotes_page);
-	} else if let Some(steps) = inp.kb.and_then(|kb| kb.steps.as_ref()) {
+	} else if let Some((kb, steps)) = inp.kb.and_then(|kb| Some((kb, kb.steps.as_ref()?))) {
 		// Rewritten notes (a `basis`): game-data rows ship as they are, community rows marked
 		// unconfirmed. Before those: only high steps from structured sources whose evidence
 		// quotes no page text.
@@ -1117,7 +1144,7 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 			let ev = s.evidence.to_lowercase();
 			let ok = match s.basis.as_str() {
 				"game-data" | "community" => true,
-				"" => s.confidence == "high" && OWN_OK.contains(&s.source.as_str()) && !PAGE_TEXT.iter().any(|w| ev.contains(w)),
+				"" => s.confidence == "high" && OWN_OK.contains(&s.source.as_str()) && !(s.source == "correction" && kb.private_mechanics_fix(s.quest)) && !PAGE_TEXT.iter().any(|w| ev.contains(w)),
 				_ => false,
 			};
 			if !ok || quotes_page(&s.text) || !quest_ids.contains(&s.quest) || s.action.is_empty() {

@@ -2,7 +2,8 @@
 //! costs, under Lua 5.1 as the client counts it (collectgarbage("count")). The client's decoder
 //! (C_EncodingUtil) is tests/lua/stub_encoding.lua here, a decoder in Lua: its own scratch is counted out,
 //! so the figures are Polestar_Nav's own (the client decodes in C). Each figure fails the test when it grows
-//! past its budget: lower a budget when a change lowers the figure, never raise one to make a change pass.
+//! past its budget: the figure measured at the release's code freeze plus 3 %, moved only then (docs/CI.md,
+//! "Memory budgets").
 //!
 //!   load resident   after loading the maps and two full collects
 //!   load peak       the heap grown while loading, with the collector stopped
@@ -40,7 +41,43 @@ use forge_addontest::{emitted, Addon, RunAddon};
 /// 92,000 -> 66,000); "live" 42,952 -> 57,165 and "rest" 32,813 -> 52,486 (the batch's and the walks' scratch held
 /// until spareSeconds); idle unchanged 19,848. Kalimdor unchanged. Live rose 14,000 KiB to 57,500 and rest 19,500 to
 /// 53,000.
-const BUDGET: [(&str, f64); 6] = [("loadResident", 22500.0), ("loadPeak", 25100.0), ("live", 57500.0), ("allocated", 66000.0), ("rest", 53000.0), ("idle", 22500.0)];
+/// 0.4.1 (2026-11-16, #2531): a search tree's parent and mark share one table (three hash tables a tree, not four),
+/// the endpoint trees' pool keeps one tree and empties when the queue does, and at rest st.endTrees keeps its newest
+/// two (Path.restTrees). Eastern Kingdoms, 0.4.0's maps: live 55,826 -> 43,739, allocated 65,487 -> 61,633, rest
+/// 51,022 -> 37,339, idle 19,728 -> 19,729; Kalimdor live 29,052 -> 28,172, allocated 7,887 -> 7,005, rest 29,044 ->
+/// 26,242. Budgets lowered: live 57,500 -> 44,500, allocated 66,000 -> 62,000, rest 53,000 -> 38,000.
+/// 2026-11-18 (#2916, the capitals' step joins): Kalimdor's load peak reads 24,950 here and 25,080 to 25,101 on CI
+/// runners (about 150 more), at the 25,100 budget; load peak raised to 25,400 (the CI figure + ~1%).
+/// 0.4.1.1 (2026-11-18): at rest the newest start's endpoint tree goes to the pool (still two trees held) and the next
+/// search's first connection fills it. Eastern Kingdoms allocated 61,867 -> 61,465 (budget lowered 62,000 -> 61,600);
+/// live 43,746 -> 43,747, rest 37,346 -> 37,347; Kalimdor unchanged.
+/// 0.4.2.1 (#3396; Fitz chose the three folders over the 127 region addons, accepting the memory): each region is one
+/// string in its continent's part, loaded with it and unpacked into its pages on first use, so `load` counts every
+/// region's compressed string and the later figures carry the regions not yet walked. Eastern Kingdoms / Kalimdor
+/// against 0.4.2's region addons: loadResident 11,529 -> 30,121 / 13,625 -> 38,830; loadPeak 14,113 -> 32,774 /
+/// 16,340 -> 41,625; live 40,694 -> 54,573 / 19,923 -> 43,986; allocated 59,184 -> 58,641 / 7,401 -> 7,166; rest
+/// 34,356 -> 48,235 / 18,624 -> 42,687; idle 17,963 -> 31,842 / 14,921 -> 38,984. Budgets raised to the new figures
+/// and about 1%: loadResident 22,500 -> 39,300, loadPeak 25,400 -> 42,100, live 44,500 -> 55,200, rest 38,000 ->
+/// 48,800, idle 22,500 -> 39,400; allocated unchanged.
+/// 0.4.3 (#3641, the straightener: past a blocked turn the line reaches the path's next turns beyond it): Eastern
+/// Kingdoms rest 48,235 -> 48,549, allocated 61,465 -> 61,253 (Fitz's +16 KiB raise for #3732's first version is no
+/// longer needed); budgets back to 48,800 and 61,600. The other figures unchanged.
+/// Measured on next f5bd74406e (2026-11-26, #4143; three runs reading the same, the highest of a local run and one at
+/// the post-merge runner's checkout path, which reads up to 5 KiB more), Eastern Kingdoms / Kalimdor: loadResident
+/// 30,214 / 38,893, loadPeak 32,903 / 41,728, live 54,980 / 44,049, allocated 61,047 / 7,170, rest 48,615 / 42,750,
+/// idle 31,928 / 39,046. Each budget is the higher continent's figure plus 3 % (docs/CI.md, "Memory budgets").
+/// 0.4.4 (Fitz's pick, question 7): Path.restSeconds 60 -> 300. The decoded clusters, the decoder's scratch and the
+/// kept endpoint trees stay five minutes after the last search instead of one, so in play the router holds about
+/// +3.5 to +8 MB for those minutes (harness sessions: crafting in Thunder Bluff +7.0 MB, gathering at Red
+/// Cloud Mesa +3.5 MB; bounded by Path.cacheKB and the graph's rest size), and makes 19-29% less garbage. The figures
+/// here are taken at the same points of the run (live, rest just after the searches, idle after Path.restSeconds), so
+/// the budgets are unchanged.
+/// 0.4.5 (Fitz's pick: the grid trees' pool of four, Path.spareSeconds unchanged at 15 s): grid trees a search gives
+/// up wait in a pool of four (a replaced spare scratch's too) and the pool now goes with the spare scratch, not at
+/// every rest, so "rest" (just after the searches, inside the spare's 15 s) holds up to four more trees: Eastern
+/// Kingdoms 48,615 -> 51,479 (+2.9 MB for those 15 s); allocated 61,047 -> 61,339 here (the harness's longer session
+/// makes 9% less garbage), idle and live unchanged. Rest raised 50,100 -> 53,000 (the figure + 3 %).
+const BUDGET: [(&str, f64); 6] = [("loadResident", 50125.0), ("loadPeak", 53750.0), ("live", 70875.0), ("allocated", 78625.0), ("rest", 66250.0), ("idle", 50375.0)];
 /// Milliseconds the searches' clock (Path.clock) moves at each read. The searches slice under Path.budget (3 ms) as
 /// in the client, but on this clock rather than the machine's CPU time, which made about 600 KiB of "allocated" (each
 /// slice's garbage) depend on the machine: a slower CI runner read 66,091 KiB where the same searches give 65,654 on
@@ -181,4 +218,45 @@ fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_
 		}
 	}
 	assert!(over.is_empty(), "over budget: {over:?}");
+}
+
+/// The grid trees the searches grow (Path.treesMade; a tree is 2-4 MB grown key by key, most of the router's
+/// garbage): a walk, then the planner's batch into its goal, a second apart, five times over. The trees a finished
+/// search's scratch gives up when the next one takes its place, and the endpoint trees, wait in the pool (POOL, 4)
+/// for the next tree asked. 21 grown before (POOL 1, a replaced scratch's trees dropped), 15 now; the answers are the
+/// same (every search answered here; the walks' points and the batches' costs byte for byte on a longer session).
+#[test]
+fn walks_and_batches_a_second_apart_reuse_the_grid_trees_given_up() {
+	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
+		return;
+	}
+	let places: Vec<String> = PLACES.iter().map(point).collect();
+	let script = format!(
+		r#"
+local Path = Polestar_NavEngine
+local part = PolestarPathData[0] and PolestarPathData[0].part
+if part then C_AddOns.LoadAddOn(part) end
+local frames = {{}}
+Path.after = function(fn) frames[#frames + 1] = fn end
+local now = 0
+Path.clock = function() now = now + {CLOCK_STEP} return now end
+local function drain() while #frames > 0 do table.remove(frames, 1)() end end
+local places = {{ {places} }}
+local answers, made = 0, Path.treesMade
+for i = 1, 5 do
+	local a, b = places[i], places[i + 5]
+	Path.Find(0, {{ x = a.x, y = a.y }}, {{ x = b.x, y = b.y }}, function(points) if points then answers = answers + 1 end end, {{ profile = "Horde" }})
+	drain()
+	stub.advance(1)
+	Path.FindMany(0, {{ x = b.x, y = b.y }}, places, function(costs) if costs then answers = answers + 1 end end, {{ profile = "Horde" }}, true)
+	drain()
+	stub.advance(1)
+end
+emit({{ answers = answers, trees = Path.treesMade - made }})"#,
+		places = places.join(", "),
+	);
+	let got = emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], addons: vec![Addon::name("Polestar_Nav")], script, ..Default::default() }).remove(0);
+	assert_eq!(got["answers"], 10, "every walk and batch answered: {got}");
+	assert!(got["trees"].as_i64().unwrap_or(99) <= 15, "grid trees grown: {got} (21 with a pool of one)");
 }

@@ -11,7 +11,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::geo::{round, Frames, W};
 use super::taxi::LiveFrames;
-use super::transports::{end_height, in_zone, number, End, Nav, Transport};
+use super::transports::{end_height, in_zone, number, zone_frame, End, Nav, Transport};
 use crate::jsv::{to_int32, Row, Rows};
 
 const SPEED: f64 = 30.0;
@@ -28,7 +28,7 @@ const STEP: f64 = 0.05;
 
 fn board_of(kind: &str) -> f64 {
 	match kind {
-		"boat" | "zeppelin" => 10.0,
+		"boat" | "zeppelin" | "airship" => 10.0,
 		"tram" => 5.0,
 		"lift" => 2.0,
 		_ => f64::NAN,
@@ -623,13 +623,162 @@ struct PortalDef {
 	from_area: f64,
 	to: &'static str,
 	to_area: f64,
+	/// The floors of its two ends where our grid has none to give (the Wizard's Sanctum's chamber is no floor of
+	/// ours): each room's floor is where the other portal's teleport puts the player (classic-db's destination).
+	floors: Option<(f64, f64)>,
+	/// The item the trigger asks the player to carry (classic-db areatrigger_teleport.condition_id ->
+	/// conditions type 2, "has the item"), or None: the planner takes the portal only while it is in the bags.
+	item: Option<f64>,
 }
 
-const PORTALS: [PortalDef; 2] = [
-	PortalDef { trigger: 527, id: "portal-ruttheran", from: "Darnassus", from_area: 1657.0, to: "Rut'theran Village", to_area: 702.0 },
-	PortalDef { trigger: 542, id: "portal-darnassus", from: "Rut'theran Village", from_area: 702.0, to: "Darnassus", to_area: 1657.0 },
+// The Wizard's Sanctum in Stormwind (#1970): the mage trainers stand in a chamber 76 yd under its ground floor that
+// no walk reaches; the tower's top room has the portal down (trigger 704) and the chamber the one back up (702). No
+// AreaTable area names the Sanctum (its rooms are Stormwind City's, 1519), so its ends keep their own names (area 0:
+// none): "Take the portal to Wizard's Sanctum", not "to Stormwind City" in the city itself.
+// The Transpolyporter (#2156): Scooty's pad in Booty Bay (trigger 1103) puts a player carrying the Goblin
+// Transponder (9173, from Gnomer-gooooone!, 2843) on the Train Depot's pad by Gnomeregan's back door; 1104 there
+// takes them back (classic-db condition 2034 on both: item 9173). Players' recordings (over 20 contributors) land at
+// the Train Depot (Eastern Kingdoms 43.3,53.5) seconds after standing on the Booty Bay pad, and walk on into the
+// instance or round to the front door.
+const PORTALS: [PortalDef; 6] = [
+	PortalDef { trigger: 527, id: "portal-ruttheran", from: "Darnassus", from_area: 1657.0, to: "Rut'theran Village", to_area: 702.0, floors: None, item: None },
+	PortalDef { trigger: 542, id: "portal-darnassus", from: "Rut'theran Village", from_area: 702.0, to: "Darnassus", to_area: 1657.0, floors: None, item: None },
+	PortalDef { trigger: 704, id: "portal-sanctum-chamber", from: "Wizard's Sanctum tower", from_area: 0.0, to: "Wizard's Sanctum", to_area: 0.0, floors: Some((148.6, 29.6)), item: None },
+	PortalDef { trigger: 702, id: "portal-sanctum-tower", from: "Wizard's Sanctum", from_area: 0.0, to: "Wizard's Sanctum tower", to_area: 0.0, floors: Some((29.6, 148.6)), item: None },
+	PortalDef { trigger: 1103, id: "portal-gnomeregan", from: "Booty Bay", from_area: 35.0, to: "Gnomeregan", to_area: 133.0, floors: None, item: Some(9173.0) },
+	PortalDef { trigger: 1104, id: "portal-booty-bay", from: "Gnomeregan", from_area: 133.0, to: "Booty Bay", to_area: 35.0, floors: None, item: Some(9173.0) },
 ];
 const PORTAL_SECONDS: f64 = 5.0;
+
+/// A walk-in portal that is a game object (a spellcaster the player clicks) rather than an area
+/// trigger. Its teleport spell's target is server-side (no spell_target_position row in either
+/// world DB), so both ends are recorded: `a` the object's spawn (Forever's world DB), `b` where
+/// players' recordings put them one loading screen later. Each end is a point on its zone's map
+/// (uiMap, x, y: the map's live frame where Forever drew it, else its Era frame) and, where known,
+/// the floor height.
+struct ObjectPortalDef {
+	object: i64,
+	id: &'static str,
+	from: &'static str,
+	from_area: f64,
+	a: (i64, f64, f64, Option<f64>),
+	to: &'static str,
+	to_area: f64,
+	b: (i64, f64, f64, Option<f64>),
+	landing: &'static str,
+	/// Click and loading screen, in seconds.
+	seconds: f64,
+	/// Which of the two ends' heights stand as given (a place no walking map has a floor in: the Wizard's Sanctum's
+	/// chamber), instead of snapping to the nearest walkable surface.
+	exact: (bool, bool),
+	/// Who may take it: a faction mask (1 Alliance, 2 Horde; None: both) and a race (UnitRace's token; None: any).
+	faction: Option<f64>,
+	race: Option<&'static str>,
+}
+
+// Zephras Isle (#1674): the shrine's portal up to the Rohashi Spires, and the portal beside
+// Lorthuna's terrace back down to Valanaar. Without them the planner walked or hearthed off the
+// heights the portal leaves in five seconds. Zephras Isle (2521) is a Forever-only map: live frame.
+const OBJECT_PORTALS: [ObjectPortalDef; 3] = [
+	ObjectPortalDef {
+		object: 586726,
+		id: "portal-rohashi-spires",
+		from: "Shrine of Akir",
+		from_area: 16629.0,
+		a: (2521, 65.56, 50.34, Some(844.3)),
+		to: "Rohashi Spires",
+		to_area: 16630.0,
+		b: (2521, 68.4, 50.6, None),
+		landing: "15 recorded arrivals at 2521:68.3-68.5,50.5-50.6 (6 people)",
+		seconds: PORTAL_SECONDS,
+		exact: (false, false),
+		faction: None,
+		race: None,
+	},
+	ObjectPortalDef {
+		object: 617085,
+		id: "portal-valanaar",
+		from: "Rohashi Spires",
+		from_area: 16630.0,
+		a: (2521, 75.08, 53.25, Some(1181.9)),
+		to: "Valanaar",
+		to_area: 16638.0,
+		b: (2521, 66.3, 79.7, Some(658.0)),
+		landing: "recorded arrivals at 2521:66.3,79.7 beside Elaadrin Evengale (3 people)",
+		seconds: PORTAL_SECONDS,
+		exact: (false, false),
+		faction: None,
+		race: None,
+	},
+	// Dalaran's Skyborne Portal to Stormwind in the Sky Enclave, Alterac Mountains 12.04,56.21 (object 631299, Forever's
+	// world DB: 450.7, 446.3, 110.7), sets the player down in the Wizard's Sanctum's chamber in Stormwind (a place only
+	// portals reach: its height 29.6, as the tower's portals have it). It is recorded: 52 uses by 35 High Order Skyborne
+	// (level 10 to 44, addon 0.3.1 to 0.4.3) stand at the portal and are seconds later at 1453:49.87,86.67 every time,
+	// 6.5 s at the median from standing at the portal. No one but a High Order Skyborne is recorded to use it, so only
+	// they are sent. The way back is left out: the world DB spawns a Skyborne Portal to Dalaran in the chamber (object
+	// 654168: -9003.4, 853.4, 29.6), but no one is recorded using it, though 35 people landed within 5 yd of it, and a
+	// High Order Skyborne the planner sent there found no portal (#4933).
+	ObjectPortalDef {
+		object: 631299,
+		id: "portal-skyborne-stormwind",
+		from: "Dalaran",
+		from_area: 279.0,
+		a: (1416, 12.04, 56.21, Some(110.7)),
+		to: "Stormwind City",
+		to_area: 1519.0,
+		b: (1453, 49.87, 86.67, Some(29.6)),
+		landing: "52 recorded arrivals, every one at 1453:49.87,86.67 (35 High Order Skyborne)",
+		seconds: SKYBORNE_PORTAL_SECONDS,
+		exact: (false, true),
+		faction: Some(1.0),
+		race: Some("Skyborne"),
+	},
+];
+const SKYBORNE_PORTAL_SECONDS: f64 = 6.5;
+
+/// A teleport an NPC casts on the player who asks (a gossip option): one way, from where the NPC stands (its spawn)
+/// to its spell's target (classic-db spell_target_position). Planned as a portal whose ride is the talk; the arrow
+/// names the NPC (Portal.npc).
+struct NpcPortalDef {
+	npc: i64,
+	/// The NPC's name, its end's name.
+	name: &'static str,
+	id: &'static str,
+	/// The NPC's spawn: continent, x, y, z (classic-db creature, the same in Forever's world DB).
+	at: (f64, f64, f64, f64),
+	spell: i64,
+	to: &'static str,
+}
+
+// #3691: Sanath Lim-yo, camped below Archmage Xylem's tower in Azshara, teleports a player who asks up the tower
+// ("Teleport to Azshara Tower", spell 12510); without it the arrow walked the player round to the tower's foot.
+// #4457: the way back down is Nyrill's, Xylem's apprentice at the top: his repeatable quest "Return Trip" (3421, from
+// level 45) casts "Teleport from Azshara Tower" (spell 12521, which casts 12520: it lands beside Sanath); without it
+// the arrow walked the player down the cliffs.
+const NPC_PORTALS: [NpcPortalDef; 2] = [
+	NpcPortalDef { npc: 8395, name: "Sanath Lim-yo", id: "portal-azshara-tower", at: (1.0, 3648.01, -4702.71, 121.06), spell: 12510, to: "Azshara Tower" },
+	NpcPortalDef { npc: 8399, name: "Nyrill", id: "portal-azshara-tower-down", at: (1.0, 3777.06, -4619.17, 227.41), spell: 12520, to: "Sanath Lim-yo's camp" },
+];
+
+/// An object portal's end on its map (its live frame where Forever redrew the map, else its Era frame), or None
+/// when the data has no frame for the map.
+fn map_end(name: &str, area: f64, (map, x, y, _): (i64, f64, f64, Option<f64>), frames: &Frames, live: &LiveFrames) -> Option<End> {
+	let (b, f) = zone_frame(frames, live, map)?;
+	Some(End {
+		name: name.to_string(),
+		area: Some(area).filter(|&a| a != 0.0),
+		c: b.c,
+		wx: round(b.top + (b.bottom - b.top) * (y / 100.0), 1),
+		wy: round(b.left + (b.right - b.left) * (x / 100.0), 1),
+		map,
+		x: round(x, 2),
+		y: round(y, 2),
+		f,
+		source: None,
+		board: None,
+		z: None,
+	})
+}
 const DEST_HOME: f64 = 9.0;
 const DEST_DB: f64 = 17.0;
 const HEARTHSTONE_SPELL: f64 = 8690.0;
@@ -669,6 +818,13 @@ pub struct Portal {
 	pub a: End,
 	pub b: End,
 	pub seconds: f64,
+	/// The item the player must carry for the portal to take them (PortalDef.item).
+	pub item: Option<f64>,
+	/// The NPC who casts the teleport (NpcPortalDef), None for a portal the player walks into.
+	pub npc: Option<String>,
+	/// Who may take it: a faction mask (1 Alliance, 2 Horde; None: both) and a race (UnitRace's token; None: any).
+	pub faction: Option<f64>,
+	pub race: Option<String>,
 	pub source: String,
 }
 
@@ -687,7 +843,10 @@ fn build_portals(area_triggers: &Rows, db: &V, frames: &Frames, live: &LiveFrame
 		};
 		let mut a = place(p.from, int(t, "ContinentID"), number(t.get("Pos_0")), number(t.get("Pos_1")), frames, live, Some(p.from_area));
 		let mut b = place(p.to, dest.get("map").num(), dest.get("x").num(), dest.get("y").num(), frames, live, Some(p.to_area));
-		if let (Some(a), Some(b), Some(nav)) = (a.as_mut(), b.as_mut(), nav) {
+		if let (Some(a), Some(b), Some((fa, fb))) = (a.as_mut(), b.as_mut(), p.floors) {
+			a.z = Some(fa);
+			b.z = Some(fb);
+		} else if let (Some(a), Some(b), Some(nav)) = (a.as_mut(), b.as_mut(), nav) {
 			for (e, z) in [(a, number(t.get("Pos_2"))), (b, dest.get("z").as_num().unwrap_or(f64::NAN))] {
 				match end_height(nav, e.c, e.wx, e.wy, Some(z)) {
 					Some(h) => e.z = Some(h),
@@ -706,7 +865,80 @@ fn build_portals(area_triggers: &Rows, db: &V, frames: &Frames, live: &LiveFrame
 			a,
 			b,
 			seconds: PORTAL_SECONDS,
+			item: p.item,
+			npc: None,
+			faction: None,
+			race: None,
 			source: format!("AreaTrigger {} -> classic-db areatrigger_teleport {}", p.trigger, p.trigger),
+		});
+	}
+	for p in &OBJECT_PORTALS {
+		let mut a = map_end(p.from, p.from_area, p.a, frames, live);
+		let mut b = map_end(p.to, p.to_area, p.b, frames, live);
+		if let (Some(a), Some(b)) = (a.as_mut(), b.as_mut()) {
+			for (e, z, exact) in [(a, p.a.3, p.exact.0), (b, p.b.3, p.exact.1)] {
+				let Some(z) = z else { continue };
+				if exact {
+					e.z = Some(z);
+				} else if let Some(nav) = nav {
+					match end_height(nav, e.c, e.wx, e.wy, Some(z)) {
+						Some(h) => e.z = Some(h),
+						None => warnings.push(format!("{}: the {} end has no walkable surface near its height {}", p.id, e.name, num_str(round(z, 1)))),
+					}
+				}
+			}
+		}
+		let (Some(a), Some(b)) = (a, b) else {
+			warnings.push(format!("{}: an end is on no map, skipped", p.id));
+			continue;
+		};
+		out.push(Portal {
+			id: p.id.to_string(),
+			name: p.to.to_string(),
+			area: p.to_area,
+			a,
+			b,
+			seconds: p.seconds,
+			item: None,
+			npc: None,
+			faction: p.faction,
+			race: p.race.map(str::to_string),
+			source: format!("gameobject {} spawn (Forever world DB) -> {}", p.object, p.landing),
+		});
+	}
+	for p in &NPC_PORTALS {
+		let pos = db.get("positions").get(&p.spell.to_string());
+		if !pos.truthy() {
+			warnings.push(format!("{}: classic-db spell_target_position {} missing, skipped", p.id, p.spell));
+			continue;
+		}
+		let (c, x, y, z) = p.at;
+		let mut a = place(p.name, c, x, y, frames, live, None);
+		let mut b = place(p.to, pos.get("map").num(), pos.get("x").num(), pos.get("y").num(), frames, live, None);
+		if let (Some(a), Some(b), Some(nav)) = (a.as_mut(), b.as_mut(), nav) {
+			for (e, z) in [(a, z), (b, pos.get("z").as_num().unwrap_or(f64::NAN))] {
+				match end_height(nav, e.c, e.wx, e.wy, Some(z)) {
+					Some(h) => e.z = Some(h),
+					None => warnings.push(format!("{}: the {} end has no walkable surface near its height {}", p.id, e.name, num_str(round(z, 1)))),
+				}
+			}
+		}
+		let (Some(a), Some(b)) = (a, b) else {
+			warnings.push(format!("{}: an end is on no map, skipped", p.id));
+			continue;
+		};
+		out.push(Portal {
+			id: p.id.to_string(),
+			name: p.to.to_string(),
+			area: 0.0,
+			a,
+			b,
+			seconds: PORTAL_SECONDS,
+			item: None,
+			npc: Some(p.name.to_string()),
+			faction: None,
+			race: None,
+			source: format!("creature {} spawn (classic-db) -> spell_target_position {}", p.npc, p.spell),
 		});
 	}
 	out
@@ -783,10 +1015,14 @@ fn build_teleports(transit: &super::sources::Loaded, db: &V, frames: &Frames, li
 		} else {
 			let pos = db.get("positions").get(&spell.to_string());
 			let to = if pos.truthy() { place(after_colon(&name), pos.get("map").num(), pos.get("x").num(), pos.get("y").num(), frames, live, teleport_area(sp)) } else { None };
-			let Some(to) = to else {
+			let Some(mut to) = to else {
 				warnings.push(format!("teleport {name} ({spell}): no destination on a mapped continent, skipped"));
 				continue;
 			};
+			// The height it lands on, the server's own: Teleport: Stormwind puts the Mage in the Wizard's Sanctum's
+			// chamber, 76 yd under the Mage Quarter and on no walking map (#4992); a landing without it was planned as
+			// the street above, which the walking maps could not leave.
+			to.z = pos.get("z").as_num().map(|z| round(z, 1));
 			entry.to = Some(to);
 		}
 		out.push(entry);
@@ -806,7 +1042,7 @@ pub struct Timetables {
 pub fn build_timetables(
 	taxi_path_nodes: &Rows,
 	area_triggers: &Rows,
-	forever_nodes: Option<&Rows>,
+	forever_path_nodes: Option<&Rows>,
 	transit: Option<&super::sources::Loaded>,
 	db: Option<&V>,
 	transports: &mut [Transport],
@@ -818,7 +1054,7 @@ pub fn build_timetables(
 	let mut routes: IndexMap<String, Route> = IndexMap::new();
 	let mut services: IndexMap<String, Service> = IndexMap::new();
 	let era = path_nodes(taxi_path_nodes);
-	let forever = forever_nodes.map(path_nodes);
+	let forever = forever_path_nodes.map(path_nodes);
 	let mut ratios = Vec::new();
 	for &(path, reference) in &REFERENCE_PERIODS {
 		let Some(n) = era.get(&path).filter(|n| n.len() > 2) else { continue };

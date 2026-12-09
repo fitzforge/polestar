@@ -19,9 +19,19 @@ notes). The list, with each language's status and translators, is
   American Spanish (`esMX`, CDVolvik), French (`frFR`, Yendi).
 - **ai**: made by a machine. On that client, Options > About says so and
   links to the Discord. Spanish of Spain (`esES`), Korean (`koKR`), Brazilian
-  Portuguese (`ptBR`), Russian (`ruRU`), Chinese (`zhCN`, `zhTW`). An AI-made
-  language may name translators who reviewed part of it (`zhCN`: 山猫, the
-  Westfall guide).
+  Portuguese (`ptBR`), Russian (`ruRU`), Turkish (`trTR`, mesutaltuncu),
+  Chinese (`zhCN`, `zhTW`). An AI-made language may name translators who
+  reviewed part of it (`zhCN`: 山猫, the Westfall guide; `trTR`: FurkanZhlp,
+  a native speaker's corrections).
+
+Turkish has no game client: a player picks it with `/polestar language trTR`
+(Options > Setup > General > Language). Its folder holds the interface strings
+and the guide texts only; the game's names (quests, NPCs, places) stay the
+client's, and Polestar's windows use Fira Sans for it, as the game's Latin font
+has no ğ, ş, ı or İ. `Polestar_Language` keeps the choice where Polestar reads
+it while its files load, so the texts read then (the sidebar, the tabs,
+Travel's leg labels, key binding names) are Turkish too, from the /reload
+after the choice (one more for a choice made before Polestar_Language came).
 
 Spain's and Latin America's clients use different words for game terms
 (mazmorra, calabozo), so `esES` and `esMX` are separate files. English clients
@@ -30,16 +40,18 @@ Spain's and Latin America's clients use different words for game terms
 ## The file
 
 Each language has one file, `Interface.lua` in its language folder
-`addon/Polestar_<locale>` (only a client in that language loads the folder),
-and one for the optional Recorder's few chat lines,
+`addon/Polestar_<locale>` (Polestar loads the folder of the language it shows:
+the client's, or the one chosen with `/polestar language`), and one for the
+optional Recorder's few chat lines,
 `addon/Polestar_Recorder/Locales/<locale>.lua`, written the same way (the
-Recorder's starts with `local _, ns = ...` and the plain locale check):
+Recorder's starts with `local _, ns = ...` and checks the client's locale,
+`GetLocale()`):
 
 ```lua
 -- German (deDE). ...
 
 local ns = Polestar
-if not (ns and GetLocale and GetLocale() == "deDE") then return end
+if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "deDE") then return end
 local L = ns.L
 
 -- Core/Commands.lua
@@ -180,8 +192,8 @@ screen on a client in another language, so a new feature cannot add English
 unnoticed. It runs the addon on the client stub (`tests/lua`) in each
 language with the shipped translations, names addon and guide texts, and has
 the client answer in "its language": every name the client itself gives
-(quest titles, item, zone, map, area, spell, faction, class and race names,
-the player's name) comes back as a placeholder holding no word. Scenes then
+(quest titles, item, zone, map, area, spell, faction, class, race and key
+names, the player's name) comes back as a placeholder holding no word. Scenes then
 drive the windows: the guide window step by step with every tooltip, all
 guides (both with every step shown, whatever class, race or faction it is
 for), the welcome, the picker, Options, Lookup, Dungeons, Rares, talents,
@@ -229,7 +241,9 @@ text repeats it. Each finding names its source:
 fixed in Polestar yet, each with a reason and the scenes it shows in: names
 as `"kind:id"` (`no-source`: no source of `forge data names` has it, mostly
 Forever's own NPCs, objects and items, which the client shows once the
-player has seen them; `same-as-english`: every source names it as in
+player has seen them, and `objective:<quest>`, a dungeon quest's objective
+text no source has for its event objective, which the Dungeons page then shows
+as the quest data's English objective lines; `same-as-english`: every source names it as in
 English, which `forge data names` records in `data/local/names-same-as-english.json`
 for the baseline), and texts as `"text:<the text>"` whose English a
 translation keeps (`kept-english`). A text whose only English is such is no
@@ -263,13 +277,16 @@ them (quest titles, item names) and from Polestar's names of its
 language (`Names.lua` in the language folder `Polestar_<locale>`), loaded only on that client. A name no
 source has stays English. The client is the truth: a name it shows in play
 (an NPC targeted, moused over or talked to, a quest-giving object opened) is
-kept, per language, and shown from then on. docs/ARCHITECTURE.md, "Names",
-has the details.
+kept, per language, and shown from then on. The subzone names the arrow
+tells a city's floors apart by (the Undercity's quarters) are the client's
+own too (`Subzones.lua` in the language folder, `forge data subzones`).
+docs/ARCHITECTURE.md, "Names", has the details.
 
 - `forge data names [<locale>...]` rebuilds the addons. Per
   id the first source with a name wins: the client's own tables in that
-  language (wago.tools), Forever's quest data in that language (what
-  is cached under `data/sources/web/names`), DingDB (cloned into
+  language (wago.tools), the names the client showed players
+  (`data/i18n/names-observed/<locale>.json`, below), Forever's quest data in that
+  language (what is cached under `data/sources/web/names`), DingDB (cloned into
   `data/sources/ding` at the commit pinned in
   `rust/crates/forge-data/src/names_sources.rs`,
   every file checked against its sha256) and pfQuest's `db/<locale>` (the
@@ -277,7 +294,8 @@ has the details.
   quest database (`forge data questdb`, or `--questdb <dir>`), the Codex's data
   (`forge data codex`, or `--codex <dir>`) and the travel data name. A name equal
   to the English one is not stored (a later source's translation wins), nor
-  is one marking unused content (`[PH]`, `(DNT)`...). The client tables
+  is one marking unused content (`[PH]`, `(DNT)`...), nor a Korean, Chinese
+  or Russian one written in Latin letters alone (another language's). The client tables
   come from the newest build that has them all in English and every
   language; without one the build stops (`--no-tables` leaves them out on
   purpose). The web names are read from the cache in
@@ -288,6 +306,17 @@ has the details.
 - A wrong name is fixed at its source: in the client (it changes there), in
   DingDB (tell Yendi, then move the pin to his new commit and rebuild) or,
   for one only pfQuest has, in pfQuest.
+- Names the client shows players that no table holds (its cache of what the
+  server sent it, or the names Polestar learned in play) go in
+  `data/i18n/names-observed/<locale>.json`: one record per name, `token`
+  (`quest:`, `npc:`, `object:` or `item:` and the id), `name` as the client
+  showed it, `source` (`client-wdb` or `client-learning`), `build` (the client
+  build, or `null` when it was not recorded), `sha256` of the file it was read
+  from (optional, as provenance) and `ref`, the issue or pull request it came
+  with. Only names read from the client itself, never a website's or another
+  addon's translation. They come right after the client's tables, before
+  every other source: the server's name is the true one. The forge-data
+  names tests check the file.
 - To move the pin, read what changed in Ding's `Ding/DB/`, then set the
   commit, version and sha256s of `ding_pin` in
   `rust/crates/forge-data/src/names_sources.rs`; a file
@@ -299,6 +328,43 @@ has the details.
   entry in the release list (`tools/lib/dsl/project.js` takes every locale of
   `locales.js`).
 
+### Capture missing NPC names in the client
+
+The optional contributor addon in `tools/dev/PolestarNpcNameCapture` queries
+NPC tooltips in your Forever client's language. It queries only missing
+Codex NPC names and only runs when you start it.
+
+1. Build the Codex with `forge data codex` or place its `npcs.json` from a
+   reference-data checkout under `data/local/`. From the repository root,
+   generate the target file for your client locale. The optional final
+   argument is the path to a different Codex NPC file in this checkout.
+
+   ```sh
+   node tools/dev/npc-name-capture.js targets deDE > Targets.lua
+   ```
+
+2. Copy the `PolestarNpcNameCapture` folder to Forever's `Interface/AddOns/`
+   and put `Targets.lua` in that folder. Enable the addon and reload. Run
+   `/psnpcname start`. Use `/psnpcname status` for progress and
+   `/psnpcname stop` to pause. Start again to resume missing lookups on
+   the same client build. Reload after a run or stop to save the names.
+
+3. Copy `PolestarNpcNameCapture.lua` from your account's `SavedVariables`
+   directory (under `WTF/Account/`) to `data/local/` in the checkout.
+   Use the same Codex file for export and supply the issue or PR number
+   for the new records. For example, for issue 1234 and a German capture:
+
+   ```sh
+   node tools/dev/npc-name-capture.js export data/local/PolestarNpcNameCapture.lua 1234 > data/local/deDE.json
+   ```
+
+The export includes the existing observations. It keeps the client text,
+build and source-file hash for each new record, and lists unresolved IDs
+on stderr. Results equal to the English name are left out. Review the
+export before replacing `data/i18n/names-observed/<locale>.json`; contribute
+the reviewed JSON. The capture addon is installed manually for contributions.
+
+
 ## The AddOns list
 
 The game's AddOns list shows each addon's title and notes in the client's
@@ -307,9 +373,7 @@ Polestar addon's are written once in `rust/crates/forge-guide/src/toc.rs`, and i
 Codex stay as they are); the generated TOCs take them from there, the
 hand-written ones (Polestar, Polestar_Nav, Polestar_ItemDB,
 Polestar_Recorder) carry the same lines, and the forge-i18n tests check
-that every TOC under `addon/` has all nine and that they match. Our guides'
-race parts (`Polestar_Guides_<race>`, class chains and baked legs) fill one
-title and notes with the race's name as the interface files (`addon/Polestar_<locale>/Interface.lua`) have it.
+that every TOC under `addon/` has all nine and that they match.
 
 ## Guide texts
 
@@ -352,6 +416,12 @@ return {
   the translations whose English the guide lost, commented out; `i18n guides
   check` names the new English of a changed one where it can tell. Copy the
   translation to the new line, adapt it, and delete the old one.
+- `-- was: ["<old English>"] = "<old translation>"` above an empty line is
+  the old translation of a text whose English changed: sync writes it where
+  an old line of the file reads nearly the same, the names in both read as
+  words (so a name that became words, or another NPC in the sentence, still
+  finds it). Start from it: put the translation on the line below, adapt it
+  to the new English, and keep its tokens. The line stays `""` until you do.
 - The files are written whole by sync: comments you add are rewritten.
 
 The compiler puts each language's translations into the pack's texts addon
@@ -366,6 +436,14 @@ writes.
   guide's file and `_pack.lua` for each language named (without one: each the
   pack has a folder for): every text in reading order, the translations kept,
   the lost ones moved to the end. `--pack <dir>` names another pack.
+  `--only <path,...>` writes just those guides' files (their paths in the
+  pack, `.guide` optional: `--only forever/alliance/02-westfall`), each as
+  the whole sync writes it (every guide is still read: the words of all of
+  them decide which names become tokens; the checks between guides, which
+  change no text, and the other files are skipped). `_pack.lua` (the pack's
+  title and its guides' folder names: a new folder needs the whole sync)
+  and the other files are left as they are; the checks between guides are
+  `forge guide lint`'s.
 - `forge i18n guides check [<locale>...]` fails on a file
   Lua cannot load, a translation that leaves out or adds a token or a line
   break, a stale translation, or a file no guide has. `lint` and `compile`
@@ -374,6 +452,16 @@ writes.
 - `forge i18n guides stats` sizes the work: the texts that
   need words, with their words and characters, in all and per guide folder,
   and how many names the compiler made tokens.
+
+The three commands compile the pack on the reference data. When that data was
+read from a Forever client build (its `meta.json` names it), they need that
+build's client tables in the sources beside it (`data/sources/wago/<build>`:
+SpellName and SkillLineAbility when the data has the build's spell names, and
+AreaTable), and stop when they are missing: with another build's tables, or
+none, spell names would stay words and places would lose their area, and every
+good translation of those texts would read as stale. `forge guide compile` and
+`lint` stop the same way, and so does every node tool or test that loads the
+data (`tools/lib/data/pinned.js`).
 
 ## Adding a language
 

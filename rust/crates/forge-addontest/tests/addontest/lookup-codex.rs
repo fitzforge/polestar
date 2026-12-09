@@ -147,7 +147,7 @@ fn look_up(query: &str, kind_of: &str, race: &str, faction: &str, cls: &str, lev
 		before: before(&lv(race), &lv(cls), &lv(faction), level, at),
 		// The pack and the player's faction's part (Polestar loads it on demand in game).
 		addons: vec!["Polestar".into(), "Polestar_Guides".into(), Addon::name(&format!("Polestar_Guides_{faction}"))],
-		script: LOOKUP.replace("@QUERY@", &lv(query)).replace("@KIND@", &lv(kind_of)).replace("@SIMULATE@", SIMULATE),
+		script: LOOKUP.replace("@QUERY@", &lv(query)).replace("@KIND@", &lv(kind_of)).replace("@SIMULATE@", SIMULATE.as_str()),
 		..Default::default()
 	});
 	let out3 = out.remove(2);
@@ -359,27 +359,36 @@ fn in0k_s_report_a_skipped_defias_traitor_escort_leaves_gryan_s_and_riell_s_acce
 	assert_eq!(out["at"], 1);
 	assert!(steps[0].starts_with("accept:155:active"), "the escort first: {steps:?}");
 	let skipped = strs(&out["skipped"]["steps"]);
-	let gryan = skipped.iter().find(|s| s.starts_with("accept:166:")).expect("Gryan's The Defias Brotherhood");
-	let riell = skipped.iter().find(|s| s.starts_with("accept:214:")).expect("Scout Riell's Red Silk Bandanas");
-	assert_eq!(gryan, "accept:166:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first");
-	assert_eq!(riell, "accept:214:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first");
-	assert_eq!(out["skipped"]["at"].as_u64(), Some(skipped.len() as u64), "on at the entrance: {skipped:?}");
+	// Gryan and Scout Riell stand together, so their accepts are two goals of one stop (#4375); the escort is
+	// handed in to Gryan, so that stop joins the escort's step (one stop, one step): its two accepts close it.
+	let stop = skipped.iter().find(|s| s.contains("accept:166:")).expect("Gryan's The Defias Brotherhood");
+	assert!(stop.starts_with("accept:155:"), "Gryan's and Riell's accepts on the escort's step: {stop}");
+	assert!(stop.ends_with(" accept:166:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first accept:214:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first"), "{stop}");
+	// On to the first step with something left to do: the work out in the world the guide keeps before the way in
+	// (the held quests' collect steps, #4375), else the entrance.
+	let open = skipped.iter().position(|s| s.starts_with("collect:167:")).map_or(skipped.len(), |i| i + 1);
+	assert_eq!(out["skipped"]["at"].as_u64(), Some(open as u64), "on to the first step with work left: {skipped:?}");
 }
 
 const TABETHA: &str = r#"
 stub.login()
 local D = Polestar.Dungeons
 D.Load()
-local giver
+local own, onWay = false, false
 for _, t in ipairs(D.PickupPlan("zulfarrak").take) do
-	if t.quest.id == 2861 then giver = t.giver end
+	if t.quest.id == 2861 then own = true end
+	for _, r in ipairs(t.pre) do
+		if r.id == 2861 then onWay = t.quest.id end
+	end
 end
 local target = D.GiverTarget("zulfarrak", 2861)
-local npc = giver and Polestar.Codex.Npc(giver.id)
-emit({ giver = giver and giver.name or false, map = giver and giver.map or false, side = npc and npc.faction or false, target = target and target.name or false })"#;
+local npc = target and target.kind == "npc" and Polestar.Codex.Npc(target.id)
+emit({ own = own, onWay = onWay, map = target and target.map or false, side = npc and npc.faction or false, target = target and target.name or false })"#;
 
 // Tabetha's Task (2861) for Zul'Farrak: the mage trainers of both sides give it; the page names the first,
-// Anastasia Hartwell in the Undercity.
+// Anastasia Hartwell in the Undercity. It is Tiara of the Deep's (2846) breadcrumb, and the game holds Tiara back
+// while it is in the log, so the pick-up guide takes it on Tiara's way (the last of Tiara's `pre`, handed in right
+// before Tiara's accept), not as a pick-up of its own.
 fn tabetha(race: &str, faction: &str, at: &[f64]) -> Value {
 	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before: before(&lv(race), "\"MAGE\"", &lv(faction), 44, at), addons: vec!["Polestar".into()], script: TABETHA.into(), ..Default::default() })
 		.remove(0)
@@ -420,13 +429,14 @@ fn tabetha_s_task_a_level_44_alliance_mage_in_stormwind_is_sent_to_an_alliance_m
 		return;
 	}
 	let human = tabetha("Human", "Alliance", &[1453.0, 50.0, 60.0]);
-	assert_eq!(human["side"], "A", "an Alliance giver: {}", serde_json::to_string(&human).unwrap());
-	assert_eq!(human["map"], 1453, "in Stormwind");
-	assert_eq!(human["target"], human["giver"], "the quest card's link goes there too");
+	let shown = serde_json::to_string(&human).unwrap();
+	assert_eq!(human["side"], "A", "an Alliance giver: {shown}");
+	assert_eq!(human["map"], 1453, "in Stormwind: {shown}");
+	assert_eq!(json!([human["own"], human["onWay"]]), json!([false, 2846]), "taken on Tiara of the Deep's way: {shown}");
 	let undead = tabetha("Scourge", "Horde", &[1458.0, 66.0, 44.0]);
 	let mut u = undead.clone();
 	u["map"] = json!(undead["map"] == 1420 || undead["map"] == 1458);
-	assert_eq!(u, json!({ "giver": "Anastasia Hartwell", "map": true, "side": "H", "target": "Anastasia Hartwell" }), "in the Undercity (the Codex also places her on its Tirisfal Glades map)");
+	assert_eq!(u, json!({ "own": false, "onWay": 2846, "map": true, "side": "H", "target": "Anastasia Hartwell" }), "in the Undercity (the Codex also places her on its Tirisfal Glades map)");
 }
 
 const ATTUNE: &str = r#"
@@ -441,10 +451,12 @@ for _, e in ipairs(st.steps) do
 	if e.step.kind == "quest" and e.state ~= "na" and e.state ~= "skip" and e.state ~= "done" then quests = quests + 1 end
 end
 local def, why = D.AttuneGuide(@KEY@, @ID@)
+-- A quest's step is its accept, or for a quest handed in on the spot (`direct`: The Key to Scholomance, 5505 and
+-- 5511, never enters the log) its hand-in, which Lookup.QuestStep gives no accept (#4581).
 local accepts, bare = 0, {}
 for _, s in ipairs(def and def.steps or {}) do
 	local quest = false
-	for _, g in ipairs(s.goals) do if g.t == "accept" then accepts = accepts + 1; quest = true end end
+	for _, g in ipairs(s.goals) do if g.t == "accept" or (g.t == "turnin" and g.direct) then accepts = accepts + 1; quest = true end end
 	if not quest and #s.goals == 1 and s.goals[1].t == "note" then bare[#bare + 1] = s.title end
 end
 emit({ quests = quests, accepts = accepts, bare = table.concat(bare, ", "), why = why or false })
@@ -482,9 +494,9 @@ fn every_attunement_and_key_the_guide_has_a_step_per_quest_still_to_do_none_a_ba
 	if skip() {
 		return;
 	}
-	let refs: [(&str, &[&Who]); 11] = [
-		("molten-core:core", &[&ORGRIMMAR, &STORMWIND]),
-		("molten-core:aqual", &[&ORGRIMMAR, &STORMWIND]),
+	// No Molten Core: Attunement to the Core and Duke Hydraxis's chain are out of the data while the raid is closed
+	// (#3392), so the built Codex carries neither (dungeons_attune's built-Codex test and the one below pin that).
+	let refs: [(&str, &[&Who]); 9] = [
 		("onyxias-lair:drakefire-h", &[&ORGRIMMAR]),
 		("onyxias-lair:drakefire-a", &[&STORMWIND]),
 		("blackwing-lair:blackhand", &[&ORGRIMMAR, &STORMWIND]),
@@ -497,45 +509,56 @@ fn every_attunement_and_key_the_guide_has_a_step_per_quest_still_to_do_none_a_ba
 	];
 	for (r, who) in refs {
 		for p in who {
-			let out = attune_guide(r, p, 60, SIMULATE);
+			let out = attune_guide(r, p, 60, SIMULATE.as_str());
 			let (count, out) = (&out[0], &out[1]);
 			let as_ = format!("{r} ({})", p.faction);
 			assert_eq!(count["why"], false, "{as_}: a guide");
-			assert_eq!(count["accepts"], count["quests"], "{as_}: one accept per quest left");
+			assert_eq!(count["accepts"], count["quests"], "{as_}: one accept (or on-the-spot hand-in) per quest left");
 			assert_eq!(count["bare"], "", "{as_}: no quest is a bare \"First do the quest\" note");
 			assert!(!truthy(&out["stuck"]), "{as_} stuck: {}", out["stuck"]);
 			assert_eq!(out["done"], true, "{as_}");
 			assert_eq!(out["visited"], out["steps"], "{as_}: the engine stops at every step, none passed as done");
 		}
 	}
-	let other = attune_guide("onyxias-lair:drakefire-a", &ORGRIMMAR, 60, SIMULATE);
+	let other = attune_guide("onyxias-lair:drakefire-a", &ORGRIMMAR, 60, SIMULATE.as_str());
 	assert_eq!(other[0], json!({ "quests": 0, "accepts": 0, "bare": "", "why": "nothing" }), "the Alliance amulet's guide is not a Horde character's");
 }
 
-const MC_VIEW: &str = r#"
-local E = Polestar.Engine
-local v = E.GetStepView(1)
-local goals = {}
-for i, g in ipairs(v.goals) do goals[i] = { t = g.t, text = g.text, detail = g.detail or false, at = g.map and { g.map, g.x, g.y } or false } end
-local brd = D.Get("blackrock-depths").entrance
-emit({ step = E.GetStepIndex(), count = E.GetStepCount(), title = v.title, note = v.note or false, goals = goals, brd = { brd.map, brd.x, brd.y } })"#;
+// #3392: Molten Core has not opened on Forever and its attunement quests are out of the data, so the Codex builds
+// no Molten Core attunement. Its page lists none, "Guide me through it" has nothing to build ("unknown"), and
+// asking for the old ids (core, aqual) builds no guide and raises no error.
+const MC_CLOSED: &str = r#"
+stub.login()
+local D = Polestar.Dungeons
+D.Load()
+local ids = {}
+for _, a in ipairs(D.Attunements("molten-core")) do ids[#ids + 1] = a.id end
+local out = { listed = table.concat(ids, ", ") }
+for _, id in ipairs({ "core", "aqual" }) do
+	local def, why = D.AttuneGuide("molten-core", id)
+	local ok, err = pcall(D.Attune, "molten-core", id)
+	out[id] = { guide = def ~= nil, why = why or false, ok = ok, err = not ok and tostring(err) or false }
+end
+emit(out)"#;
 
 #[test]
-fn the_maintainer_s_level_20_undead_in_the_undercity_molten_core_s_guide_sends_him_to_the_core_fragment_inside_blackrock_depths_and_its_accept_says_from_level_55() {
+fn molten_core_closed_with_its_attunement_quests_out_of_the_data_lists_no_attunement_and_its_old_ids_build_no_guide_without_an_error() {
 	if skip() {
 		return;
 	}
-	let out = attune_guide("molten-core:core", &Who { race: "Scourge", faction: "Horde", at: [1458.0, 66.0, 44.0] }, 20, MC_VIEW);
-	let (count, view) = (&out[0], &out[1]);
-	assert_eq!(json!([count["quests"], count["accepts"]]), json!([1, 1]), "one quest: Attunement to the Core (7848, the Forever id)");
-	assert_eq!(view["step"], 1);
-	assert_eq!(view["count"], 2, "the quest, then the way in");
-	let ts: Vec<Value> = view["goals"].as_array().unwrap().iter().map(|g| g["t"].clone()).collect();
-	assert_eq!(json!(ts), json!(["accept", "collect", "turnin"]));
-	assert_eq!(view["goals"][0]["detail"], "from Lothos Riftwaker, from level 55");
-	assert_eq!(view["goals"][1]["text"], "Collect Core Fragment");
-	assert_eq!(view["goals"][1]["at"], view["brd"], "at the Blackrock Depths entrance");
-	assert_eq!(view["note"], "Core Fragment: inside Blackrock Depths.");
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: before("\"Scourge\"", "\"WARRIOR\"", "\"Horde\"", 20, &[1458.0, 66.0, 44.0]),
+		addons: vec!["Polestar".into()],
+		script: MC_CLOSED.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0]["listed"], "", "no Molten Core attunement while the raid is closed");
+	for id in ["core", "aqual"] {
+		assert_eq!(out[0][id]["guide"], false, "{id}: no guide");
+		assert_eq!(out[0][id]["why"], "unknown", "{id}: nothing to build");
+		assert_eq!(out[0][id]["ok"], true, "{id}: no error: {}", out[0][id]["err"]);
+	}
 }
 
 const DUNGEON_QUESTS: &str = r#"
@@ -580,7 +603,8 @@ fn dungeon_quests(key: &str, who: &Dq) -> Value {
 
 // Issue #50 (Arachnit): Unending Torment (97288-97292, Horde) starts from the Abominable Head The Baron drops in
 // the Ruins of Lordaeron; Master Apothecary Faranell gives the rest of it in the Undercity once the head is hers
-// (Forever's Series box and quest texts; forever-db/corrections).
+// (Forever's Series box and quest texts; forever-db/corrections). The hand-in trip offers each follow-up the one
+// it hands in opens, so the chain goes on to its end.
 #[test]
 fn arachnit_s_report_the_ruins_of_lordaeron_pick_up_guide_of_a_level_23_orc_warrior_takes_no_unending_torment_before_the_run_after_it_the_abominable_head_goes_to_faranell_who_gives_the_next_one() {
 	if skip() {
@@ -596,7 +620,7 @@ fn arachnit_s_report_the_ruins_of_lordaeron_pick_up_guide_of_a_level_23_orc_warr
 	assert_eq!(accepts.iter().filter(|id| TORMENT.contains(id)).collect::<Vec<_>>(), Vec::<&i64>::new(), "no Unending Torment accept in the guide: {}", js_string(&before["accepts"]));
 	let after = dungeon_quests("ruins-of-lordaeron", &Dq { ready: vec![97288], ..orc.clone() });
 	assert_eq!(after["hand"], json!([97288]), "the Abominable Head is handed in after the run");
-	assert_eq!(after["follow"], json!([97289]), "Faranell then gives the next Unending Torment");
+	assert_eq!(after["follow"], json!([97289, 97290, 97291, 97292]), "Faranell then gives the rest of Unending Torment, to its end");
 }
 
 // #999 (lif3l3ss): Deathguard Kristof offers The Wrath of Rath'mael (92422) only after Rear Guard Patrol (99156,
@@ -684,4 +708,41 @@ fn geekmandem_s_report_from_stonetalon_peak_gnomeregan_s_pick_up_guide_takes_nei
 	for kept in [2930, 2924, 2922, 2923, 2926, 2927] {
 		assert!(accepts.contains(&kept), "{kept} is still picked up: {}", js_string(&gnomer["accepts"]));
 	}
+}
+
+// #4752 (Rek, Krol'dok Stronghold's pick-up guide): Rise Up!'s "Talk to Ogre Miner" goal stood at the miners' Codex
+// place, the middle of their spawns (26.6,34.3) with no height. It lies in the rock between the mine's tunnels, so
+// the walk went over the hill above (240 to 250) instead of in through the mouth. The place now stands on the
+// nearest miner (26.97,34.68), with that miner's height on the mine's floor.
+#[test]
+fn rek_s_report_krol_dok_s_ogre_miners_goal_stands_on_the_mine_s_floor_4752() {
+	if skip() {
+		return;
+	}
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: before("\"Scourge\"", "\"PRIEST\"", "\"Horde\"", 44, &[2548.0, 27.6, 36.84]),
+		addons: vec!["Polestar".into()],
+		script: r#"
+stub.login()
+local D, E = Polestar.Dungeons, Polestar.Engine
+D.Load()
+D.PickUp("kroldok-stronghold")
+stub.advance(0.25)
+local goal = false
+for _, s in ipairs(E.GetGuide().steps) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 95432 and g.t ~= "accept" and g.t ~= "turnin" and g.map == 2548 then goal = { x = g.x, y = g.y, z = g.z or "none" } end
+	end
+end
+emit({ goal = goal })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let goal = &out["goal"];
+	let z = goal["z"].as_f64().unwrap_or_else(|| panic!("the miners' goal has a height: {out}"));
+	assert!((179.0..=182.0).contains(&z), "the mine's floor, not the hill's: {out}");
+	let (x, y) = (goal["x"].as_f64().unwrap_or(0.0), goal["y"].as_f64().unwrap_or(0.0));
+	assert!((x - 26.97).abs() < 0.001 && (y - 34.68).abs() < 0.001, "on the nearest miner: {out}");
 }
