@@ -153,16 +153,15 @@ emit({ state = GF.State(), onGoals = onRel ~= F, inCorner = rel == F, banner = P
 	assert.ok(out.bannerY <= -30, `the banner starts under the gear's row (${out.bannerY})`);
 });
 
-// The bar: the gear on the first goal's first line with its glyph, and no room
+// The bar: the star on the first goal's middle, with its tick box, and no room
 // under the last row (the card's 6px under it read as the text sitting high).
-test('super compact puts the gear on the glyph line and leaves no room under the goals', () => {
+test("super compact puts the star on the goal's middle and leaves no room under the goals", () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 local function bar()
 	GF.Layout()
 	local r = GF.rows[1]
-	local _, _, _, _, glyphY = r.Icon:GetPoint(1)
 	local _, _, _, _, gearY = GF.mini.Menu:GetPoint(1)
-	return { glyphY = glyphY, gearY = gearY, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
+	return { midY = -math.floor(r:GetHeight() / 2 + 0.5), gearY = gearY, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
 end
 Polestar.Set("ui.minimal", true)
 local mini = bar()
@@ -170,8 +169,8 @@ Polestar.Set("ui.guideTextSize", 1.5)
 Polestar.Set("guideWindow.goalSize", 1.4)
 local big = bar()
 emit({ mini = mini, big = big })`) }).emitted.at(-1);
-	assert.equal(out.mini.gearY, out.mini.glyphY, 'the gear on the glyph line');
-	assert.equal(out.big.gearY, out.big.glyphY, 'and still there with bigger goals');
+	assert.equal(out.mini.gearY, out.mini.midY, "the star on the goal's middle");
+	assert.equal(out.big.gearY, out.big.midY, 'and still there with bigger goals');
 	assert.equal(out.mini.under, 0, 'no room under the last row in super compact');
 });
 
@@ -185,7 +184,7 @@ local function pills()
 	stub.advance(1)
 	local r = GF.rows[1]
 	local p = rawget(r, "psPill")
-	local _, rel, _, menuX = GF.mini.Menu:GetPoint(1)
+	local _, rel, _, menuX, menuY = GF.mini.Menu:GetPoint(1)
 	local hereRows, herePills = 0, 0
 	for _, h in ipairs(P.here.Rows) do
 		if h:IsShown() then
@@ -204,6 +203,7 @@ local function pills()
 		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
 		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false, ground = ground,
 		mark = r.Mark:IsShown() and select(4, r.Mark:GetPoint(1)) .. "/" .. select(5, r.Mark:GetPoint(1)) or false,
+		starMid = menuY == -math.floor(r:GetHeight() / 2 + 0.5) and select(5, r.Check:GetPoint(1)) == 0, starSize = GF.mini.Menu.Icon:GetWidth(),
 		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
 end
 Polestar.Set("ui.minimal", true)
@@ -229,7 +229,8 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([pill.bare, pill.pill, pill.lit], [true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
 	assert.deepEqual([pill.menuAtEdge, pill.tickLeft, pill.fullW], [true, true, true], 'the menu button at the edge, the tick box left of its hairline, the goal full width');
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
-	assert.deepEqual([slim.mid, pill.mid, back.mid], ['TOPLEFT/TOPRIGHT', 'LEFT/RIGHT', 'TOPLEFT/TOPRIGHT'], "the glyph and the tick box on the pill's middle, on the first line again when it goes");
+	assert.deepEqual([slim.mid, pill.mid, back.mid], ['TOPLEFT/RIGHT', 'LEFT/RIGHT', 'TOPLEFT/RIGHT'], "the tick box on the goal's middle on both bars; the glyph on the pill's middle, on the first line again when it goes");
+	assert.deepEqual([slim.starMid, back.starMid, slim.starSize], [true, true, 20], "the slim bar's star on the goal's middle, with the tick box, and a size up");
 	assert.ok(pill.clear >= 0, `the goal's text stops short of the tick box (${pill.clear} px)`);
 	assert.ok(pill.hereRows >= 1 && pill.herePills === pill.hereRows, `every While you are here row on a pill (${pill.herePills}/${pill.hereRows}, slim ${slim.hereRows})`);
 	assert.deepEqual([pill.panel, pill.ring], [0, true], 'no panel behind them; a ring by their heading');

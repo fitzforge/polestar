@@ -205,6 +205,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			else
 				f.psMiniRoom = pill and not gearAt and (4 + 24 + 4 + 1 + 6) or nil
 				if f.psMiniRoom then gearAt = f end
+				f.psCheckMid = GF.Minimal() or nil
 				if pill then
 					f.Icon:SetSize(ICON + 4, ICON + 4)
 					f.psPillIcon = true
@@ -745,8 +746,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			local h1 = max(MINI_BTN, floor((area.h[1] or MINI_BTN) + 0.5))
 			m.Rule:SetPoint("TOPLEFT", goals, "TOPRIGHT", 0, -4)
 			m.Rule:SetHeight(h1 - 8)
-			-- The menu button on the first goal's first line, with its glyph and tick box (GF.GlyphY).
-			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -GF.GlyphY())
+			-- The menu button on the first goal's middle, with its tick box (measureRow: psCheckMid).
+			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -floor((area.h[1] or MINI_BTN) / 2 + 0.5))
 		elseif card:IsShown() then
 			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 1 + 4, 0)
 		else

@@ -1391,20 +1391,27 @@ GF.Part(function(GF)
 
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
-		-- The pill bar (r.psPillIcon, GuideFrameLayout): the glyph, the tick box and the buttons by it on the
-		-- pill's middle, not its first line; back on the first line when it goes.
+		-- The pill bar (r.psPillIcon, GuideFrameLayout): the glyph on the pill's middle, not its first line; back on
+		-- the first line when it goes. Super compact (r.psCheckMid, either bar): the tick box on the row's middle too.
 		local mid = r.psPillIcon
 		if mid or r.psPillMid then
 			r.Icon:ClearAllPoints()
 			if mid then
 				r.Icon:SetPoint("CENTER", r, "LEFT", PAD + ICON / 2, 0)
-				r.Check:ClearAllPoints()
-				r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN + (r.psMiniRoom and r.psMiniRoom - 6 or 0)), 0)
 			else
 				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
-				placeCheck(r)
 			end
 			r.psPillMid = mid
+		end
+		local checkMid = mid or r.psCheckMid
+		if checkMid or r.psCheckMidOn then
+			r.Check:ClearAllPoints()
+			if checkMid then
+				r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN + (r.psMiniRoom and r.psMiniRoom - 6 or 0)), 0)
+			else
+				placeCheck(r)
+			end
+			r.psCheckMidOn = checkMid
 		end
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
@@ -4748,7 +4755,7 @@ GF.Part(function(GF)
 		mini.Rule = W.Divider(mini, true)
 		mini.Menu = hoverable(W.IconButton(mini, "emblem", 24, L["Menu"], GF.OpenMenu))
 		W.SetIconState(mini.Menu, true)
-		mini.Menu.Icon:SetSize(16, 16)
+		mini.Menu.Icon:SetSize(20, 20)
 		mini:Hide()
 		GF.mini = mini
 		chrome[#chrome + 1] = mini
