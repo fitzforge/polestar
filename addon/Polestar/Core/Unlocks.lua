@@ -60,10 +60,12 @@ local START = 4 -- s after login before the first build
 -- { follow = { [q] = { e, ... } }, accepts = { [q] = { e, ... } },
 --   turnins = { [q] = { e, ... } } }, e = { goal, only, guide }: the guide
 -- accepts that need q, and every accept and turn-in of q (`only`: the
--- step's). A guide with deferred steps (a side shelf: Guides.Peek) is read
--- in for the index and given back: its entries keep copies of the goal
--- fields the asks read, not its goals, and only a guide this character can
--- take is read (the asks leave out the rest).
+-- step's). A guide with deferred steps (a side shelf) is read from its
+-- source for the index (Guides.ReadSteps: nothing prepared, nothing kept),
+-- and not at all when its source has no accept or turn-in (most profession
+-- guides): its entries keep copies of the goal fields the asks read, not its
+-- goals, and only a guide this character can take is read (the asks leave
+-- out the rest).
 local index
 local building -- coroutine while building
 local again = false -- guides changed during the build: build once more after it
@@ -72,6 +74,8 @@ local waiting = false -- a step came up in combat: go on when it ends
 local entriesOf = {}
 
 local KEPT = { "t", "quest", "title", "only", "pre", "preAll", "npc", "npcName", "object", "objName", "rewards" }
+-- The goals the index wants, as the compiler writes them in a deferred source.
+local MARKS = { '"accept"', '"turnin"' }
 
 local function slim(goal)
 	local c = {}
@@ -88,22 +92,25 @@ local function push(map, q, e)
 	list[#list + 1] = e
 end
 
-local function now() return debugprofilestop and debugprofilestop() or 0 end
-
 -- A guide's accepts and turn-ins, as index entries.
-local function read(Guides, id, g, player)
+local function read(Guides, g, player, pace)
 	local out = {}
 	local deferred = Guides.StepsDeferred(g)
 	if deferred and not Guides.GuideMatches(g, player) then return out end
-	local steps, fresh = Guides.Peek(id)
+	local steps, fromSource = Guides.ReadSteps(g, MARKS, pace)
+	-- Steps just read from the source: what an entry keeps of them is escaped
+	-- as a guide's steps are when read in (a table they share, once).
+	local seen = fromSource and {}
 	for _, step in ipairs(steps or NONE) do
 		for _, goal in ipairs(step.goals) do
 			if goal.quest and (goal.t == "accept" or goal.t == "turnin") then
-				out[#out + 1] = { goal = deferred and slim(goal) or goal, only = step.only, guide = g }
+				local e = { goal = deferred and slim(goal) or goal, only = step.only }
+				if seen then Guides.Escape(e, seen) end
+				e.guide = g
+				out[#out + 1] = e
 			end
 		end
 	end
-	Guides.Unpeek(id, fresh)
 	return out
 end
 
@@ -111,11 +118,11 @@ local function build()
 	local follow, accepts, turnins, kept = {}, {}, {}, {}
 	local Guides = ns.Guides
 	local player = ns.Compat.GetPlayerInfo()
-	local start = now()
+	local pace = Guides.Pace(BUDGET)
 	for _, h in ipairs(Guides.List()) do
 		local g = Guides.Get(h.id)
 		if g then
-			local list = entriesOf[g] or read(Guides, h.id, g, player)
+			local list = entriesOf[g] or read(Guides, g, player, pace)
 			kept[g] = list
 			for _, e in ipairs(list) do
 				local goal = e.goal
@@ -128,10 +135,7 @@ local function build()
 					push(turnins, q, e)
 				end
 			end
-			if now() - start > BUDGET then
-				coroutine.yield()
-				start = now()
-			end
+			pace()
 		end
 	end
 	index, entriesOf = { follow = follow, accepts = accepts, turnins = turnins }, kept

@@ -8,6 +8,9 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
+// A Lua list as emitted: an empty one comes out as {}.
+const list = (v) => (Array.isArray(v) ? v : Object.values(v ?? {}));
+
 const run = (script) => runAddon({
 	stubs: ['stub_world.lua'],
 	before: `local w = stub.world
@@ -28,15 +31,22 @@ function answers(qs)
 	for _, q in ipairs(qs) do out[tostring(q)] = ids(q) end
 	return out
 end
--- The guides the index reads in (Guides.Peek from Closes).
-reads = 0
-local peek = P.Guides.Peek
-P.Guides.Peek = function(...)
+-- The guides the index reads (Guides.ReadSteps from Closes), and the guide sources it compiles, by frame.
+reads, compiled, frameNo = 0, {}, 0
+local readSteps = P.Guides.ReadSteps
+P.Guides.ReadSteps = function(...)
 	if debug.traceback():find("Core/Closes.lua", 1, true) then reads = reads + 1 end
-	return peek(...)
+	return readSteps(...)
+end
+local load = loadstring
+loadstring = function(src, name, ...)
+	if debug.traceback():find("Core/Closes.lua", 1, true) then
+		compiled[#compiled + 1] = { id = name, bytes = #src, frame = frameNo, wanted = src:find("closedBy", 1, true) ~= nil }
+	end
+	return load(src, name, ...)
 end
 -- One frame: its timers.
-function frame() stub.now = stub.now + 0.016; stub.frameTimers() end
+function frame() frameNo = frameNo + 1; stub.now = stub.now + 0.016; stub.frameTimers() end
 ${script}`,
 }).emitted;
 
@@ -148,4 +158,47 @@ emit({ had = had, meanwhile = meanwhile, readsMeanwhile = readsMeanwhile, ready 
 	assert.equal(out.ready, true);
 	assert.equal(out.reads, 1, 'only the new guide is read');
 	assert.deepEqual([...out.after].sort(), [...out.had, 990001].sort(), "the new guide's accept is listed");
+});
+
+// A profession guide's steps are a few hundred KB of source, mostly trainers and recipes: compiling one takes
+// more than the index's share of a frame on its own, and most close no quest at all.
+test("the build never compiles a guide source with no closedBy, and a large source is the first its frame compiles", () => {
+	const [out] = run(`
+local G = P.Guides
+local player = P.Compat.GetPlayerInfo()
+-- The shelf guides this character can take, by whether their source names a closedBy.
+local without, with = 0, 0
+for _, h in ipairs(G.List()) do
+	local def = G.Get(h.id)
+	local src = def and rawget(def, "stepsSrc")
+	if type(src) == "string" and G.GuideMatches(def, player) then
+		if src:find("closedBy", 1, true) then with = with + 1 else without = without + 1 end
+	end
+end
+-- The build, with the frame clock running with what a frame allocates (1 ms per 256 KB), as above.
+P.Set("behavior.warnClosing", true)
+local clock = debugprofilestop
+debugprofilestop = function() return collectgarbage("count") / 256 end
+collectgarbage("collect"); collectgarbage("stop")
+local frames = 0
+while not P.Closes.Ready() and frames < 5000 do
+	frame()
+	frames = frames + 1
+end
+collectgarbage("restart")
+debugprofilestop = clock
+-- A large source (compiling it alone takes the index's 4 ms: 256 KB and up) is the first its frame compiles.
+local crowded, last = {}, {}
+for _, c in ipairs(compiled) do
+	if c.bytes >= 256 * 1024 and last.frame == c.frame then crowded[#crowded + 1] = { source = c.id, after = last.id } end
+	last = c
+end
+local unwanted = {}
+for _, c in ipairs(compiled) do if not c.wanted then unwanted[#unwanted + 1] = c.id end end
+emit({ ready = P.Closes.Ready(), frames = frames, without = without, with = with, unwanted = unwanted, crowded = crowded })`);
+	assert.equal(out.ready, true, `built after ${out.frames} frames`);
+	assert.ok(out.without > 10, `shelf guides that close no quest: ${out.without}`);
+	assert.ok(out.with > 10, `shelf guides that close some: ${out.with}`);
+	assert.deepEqual(list(out.unwanted), [], 'sources with no closedBy compiled');
+	assert.deepEqual(list(out.crowded), [], 'large sources compiled after another in the same frame');
 });
