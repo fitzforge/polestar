@@ -1629,6 +1629,15 @@ L["%s can't sync: they don't have your guide, or its guide pack is off for them.
 L["%s can't sync: your guide isn't for their character."] = "%s 无法同步：你的指南不适合对方的角色。"
 L["%s can't sync: their copy of your guide lacks your step."] = "%s 无法同步：对方的指南版本中缺少你的步骤。"
 L["Asked your party again: try once more in a few seconds."] = "已再次询问队伍：请几秒后重试。"
+L["Your copy of the guide differs from theirs: this is your step with the same quests."] = "你的指南和对方的版本不同。这里显示的是你的指南中任务相同的步骤。"
+L["They run Polestar %s; you run %s."] = "对方的 Polestar 版本是 %s，你的是 %s。"
+L["%s asked you to sync to their guide (%s), but you don't have it, or its guide pack is off."] = "%s 邀请你同步到指南（%s），但你缺少这份指南，或未启用对应的指南包。"
+L["%s asked you to sync to their guide, but it isn't for your character."] = "%s 邀请你同步到对方的指南，但这份指南不适用于你的角色。"
+L["%s asked you to sync to their guide, but your copy of it lacks their step."] = "%s 邀请你同步到对方的指南，但你的版本里没有对应步骤。"
+L["%s can't sync: they don't have your guide, or its guide pack is off for them."] = "%s 无法同步：缺少你的指南，或未启用对应的指南包。"
+L["%s can't sync: your guide isn't for their character."] = "%s 无法同步：你的指南不适用于对方的角色。"
+L["%s can't sync: their copy of your guide lacks your step."] = "%s 无法同步：对方的指南版本里没有对应步骤。"
+L["Asked your party again: try once more in a few seconds."] = "已重新询问队友是否在使用 Polestar，请过几秒再试。"
 
 -- Gear/Gear.lua
 L["big upgrade"] = "大幅提升"
@@ -2690,6 +2699,11 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "寻找做此任务的玩家"
 L["Opens the group finder and searches for players on this quest."] = "打开队伍查找器，搜索正在做此任务的玩家。"
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "你跳过了它的目标，但这些目标尚未完成：请先完成它们，或者把这一步也跳过。"
+L["Unskip the skipped step?"] = "要取消跳过这个步骤吗？"
+L["Unskip all %d steps?"] = "要取消跳过全部 %d 个步骤吗？"
+L["Each step comes back where it still applies."] = "仍符合条件的步骤会恢复。"
+L["Unskip all"] = "全部取消跳过"
+L["Every step you skipped in this guide comes back, where it still applies."] = "恢复本指南中仍符合条件的已跳过步骤。"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"
@@ -2829,6 +2843,14 @@ L["%d steps skipped"] = "已跳过 %d 个步骤"
 L["Takes the guide's check off the list."] = "从列表中取消该指南的勾选。"
 L["Moved on before its end? The list shows it finished."] = "还没做完就继续了？列表会将其显示为已完成。"
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "仅限指南窗口：其缩放和文字大小。右键点击重置缩放。"
+L["Open in a tab: its steps say when it is finished."] = "已在标签页中打开，是否完成取决于步骤进度。"
+L["Marked as finished"] = "已标记完成"
+L["%d skipped"] = "已跳过 %d 步"
+L["%d of %d quests done"] = "已完成 %d/%d 个任务"
+L["%d steps skipped"] = "已跳过 %d 个步骤"
+L["Takes the guide's check off the list."] = "清除这份指南在列表中的完成标记。"
+L["Moved on before its end? The list shows it finished."] = "还没走完就换指南了？点这里可在列表中标记为已完成。"
+L["The guides window only: its scale and its text size. Right-click resets the scale."] = "仅调整「指南」窗口的缩放和文字大小。右键点击可重置缩放。"
 
 -- UI/Lookup.lua
 L["Companion"] = "宠物"
@@ -5826,6 +5848,8 @@ L["Auto-accept guide quests"] = "自动接受指南任务"
 L["Auto turn-in guide quests"] = "自动交还指南任务"
 L["Party line in compact mode"] = "紧凑模式下的队伍行"
 L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "紧凑模式下，队伍行始终显示在步骤下方。关闭时，仅在你的小队处于该步骤时显示。"
+L["Party line in compact mode"] = "紧凑模式下显示小队状态"
+L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "开启后，紧凑模式会在步骤下方显示小队状态。关闭后，仅在需要等待队友时显示。"
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 的设置将在战斗结束后打开。"
