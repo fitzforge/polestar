@@ -584,12 +584,16 @@ step Jereman
   accept 96939                          -- The Balance of Life and Death
   accept 96978                          -- Violent Venison
 
+
 step Unmarked Grave
   only Alliance
   tip At the northern end of Mourning's Rest: something has dug up the grave. The Fleshflay Raveners around it carry what was taken.
   accept 90702                          -- Disturbed Grave
 
 step Mourning's Rest
+  when onquest 96939
+  tip South to Marrosis, another wild god, at Mourning's Rest's eastern edge.
+  turnin 96939                          -- Marrosis
   tip The Scourge hold the ruins of Mourning's Rest, east of Elderwild: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.
   tip Careful: Death Wailers (61, rare elites) drift over Mourning's Rest: keep out of their way.
   tip Careful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room.
@@ -747,9 +751,6 @@ step Kala'th
   turnin 93617
 
 step Marrosis
-  when onquest 96939
-  tip South to Marrosis, another wild god, at Mourning's Rest's eastern edge.
-  turnin 96939                          -- Marrosis
   accept 92317                          -- Stolen Life: for Ketharas, later in this guide; keep it
   accept 96957                          -- Bone Sweet Bone
 
