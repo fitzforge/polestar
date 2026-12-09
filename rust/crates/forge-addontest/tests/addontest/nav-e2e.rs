@@ -2434,6 +2434,191 @@ fn ruins_of_lordaeron_at_the_portal_on_the_undercitys_map_the_route_walks_to_it_
 	assert_eq!(strs(&out["route"]), ["walk|Ruins of Lordaeron"], "one walk to the portal");
 }
 
+// The Undercity's levels change with the subzone, on the same spot of the map: the entrance hall ("Ruins of
+// Lordaeron", z 60) lies over the Trade Quarter's ring (z -43). A subzone change there plans the journey again, as any
+// other: held as a doorway's (within 50 yd of where the route was planned), the route planned in the hall stayed, and
+// on the ring under it the arrow went on along a straight walk to Brill instead of to the lift. Steps to and fro in the
+// hall flap the subzone as a doorway does.
+#[test]
+fn undercity_from_the_entrance_hall_down_to_the_trade_quarter_on_the_same_spot_the_walk_to_brill_is_planned_again_and_rides_a_lift_up() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(31)
+		w.faction = "Horde"
+		IsIndoors = function() return 1 end
+		local function settle(n) for _ = 1, n do aim() stub.advance(0.05) end end
+		local function route()
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label:match("^[^\n]+") end
+			return out
+		end
+		place(1458, 1590, 239, 60) -- the entrance hall, on its floor
+		w.setZone("Undercity", "Ruins of Lordaeron")
+		N.SetTarget(1420, 61.9, 52.3, "Brill")
+		settle(200)
+		for i = 1, 6 do
+			place(1458, 1590 + (i % 2) * 3, 239, 60)
+			w.setZone("Undercity", i % 2 == 1 and "" or "Ruins of Lordaeron")
+			stub.fire("ZONE_CHANGED_INDOORS")
+			settle(20)
+		end
+		-- The Trade Quarter's ring under the hall, on the same spot of the map.
+		place(1458, 1590, 239, -43)
+		w.setZone("Undercity", "Trade Quarter")
+		settle(60)
+		emit({ ring = route() })"#,
+		true,
+	);
+	let ring = strs(&out["ring"]);
+	assert_eq!(ring.first().map(String::as_str), Some("walk|Walk to the lift"), "on the ring the walk goes to the lift: {}", ring.join(", "));
+	assert!(ring.iter().any(|l| l == "lift|Ride the elevator up"), "and up it: {}", ring.join(", "));
+}
+
+// Following the arrow into the Undercity from Brill, as a client with no height (Forever's): the client's map is the
+// Undercity's from the Ruins of Lordaeron's gate on, its subzone the walking maps' area of the surface under the player
+// (the last one named while none is, in the lift's shaft), indoors under the Ruins; 7 yd a second toward the arrow's aim
+// on the walking maps' surface nearest the last height, and a lift leg's ride taken at its boarding landing. With the
+// hall's subzone changes held as a doorway's, the route planned at the Ruins' gate was never planned again: at the
+// south lift's top landing the arrow went back and forth between the walk through the lift and the walk to the goal
+// every second (194 times in 300 s, to Carendin Halgar and to Jorah Annison), and never took the lift.
+const FOLLOW_UNDERCITY: &str = r#"
+local G, P = stub.navNs.PathGrid, stub.navNs.Path
+local function ground(c, x, y, h)
+	local st = G.State(c)
+	local k, lc
+	if st then k, lc = G.locate(st, x, y) end
+	if not k then return nil end
+	local n = G.snap(st, k, lc, x, y, h)
+	return n and G.zOf(G.grid(st, k), n) or nil
+end
+local surf, areas = {}, {}
+local function subzone(x, y, z)
+	local n = P.SurfacesAt(0, x, y, surf, areas)
+	local best, bd = nil, 4
+	for i = 1, n or 0 do
+		local d = math.abs(surf[i] - z)
+		if d <= bd and areas[i] and areas[i] ~= 0 then best, bd = i, d end
+	end
+	return best and P.AreaName(0, areas[best]) or nil
+end
+local function key()
+	local legs, ci = N.GetRoute()
+	local l = legs and legs[ci or 1]
+	if not l then return "-" end
+	return string.format("%d:%s:%s", #legs - (ci or 1), l.kind, l.to and l.to.wx and string.format("%d,%d", floor(l.to.wx / 15 + 0.5), floor(l.to.wy / 15 + 0.5)) or "?")
+end
+function intoUndercity(sx, sy, sz, gx, gy, gz, secs)
+	N.ClearTarget()
+	place(1458, 1500, 100, 0)
+	stub.advance(5)
+	local x, y, z = sx, sy, ground(0, sx, sy, sz) or sz
+	local zone, sub, inside
+	local function put()
+		local uc = x <= 1877.9 and x >= 1237.8 and y >= -86.2 and y <= 873.2
+		local s = subzone(x, y, z)
+		local indoors = ((uc and z < 40) or (s and z < 80)) and 1 or nil
+		IsIndoors = function() return indoors end
+		place(uc and 1458 or 1420, x, y, 0)
+		local zn = uc and "Undercity" or "Tirisfal Glades"
+		local sn = s or (uc and sub) or ""
+		if zn ~= zone or sn ~= sub then
+			zone, sub = zn, sn
+			w.setZone(zn, sn)
+		end
+		if indoors ~= inside then
+			inside = indoors
+			stub.fire("ZONE_CHANGED_INDOORS")
+		end
+	end
+	put()
+	stub.fire("ZONE_CHANGED_NEW_AREA")
+	stub.advance(1)
+	N.Sample()
+	local mx, my = C.WorldToMap(0, gx, gy, 1458)
+	N.SetTarget(1458, mx, my, "Goal", "l", nil, gz)
+	for _ = 1, 100 do N.Sample() stub.advance(0.05) end
+	local still, flips, hist, last, rides, ridden = 0, 0, {}, nil, 0, {}
+	local function done(r)
+		r.flips, r.rides, r.left, r.dz = flips, rides, floor(dist(x, y, gx, gy)), floor(z - gz + 0.5)
+		return r
+	end
+	for t = 1, secs do
+		for _ = 1, 20 do N.Sample() stub.advance(0.05) end
+		local k = key()
+		if last and k ~= last then
+			for j = #hist, 1, -1 do
+				local h = hist[j]
+				if t - h[1] > 30 then break end
+				if h[2] == k and h[3] == last then flips = flips + 1 break end
+			end
+			hist[#hist + 1] = { t, last, k }
+		end
+		last = k
+		if dist(x, y, gx, gy) <= 10 and math.abs(z - gz) <= 6 then return done({ arrived = t }) end
+		local legs, ci = N.GetRoute()
+		local leg = legs and legs[ci or 1]
+		local _, _, _, dn, dw = N.Sample()
+		local lk = leg and leg.kind == "lift" and leg.from and leg.from.wx and leg.to and leg.to.wx
+			and string.format("%d,%d>%d,%d", floor(leg.from.wx), floor(leg.from.wy), floor(leg.to.wx), floor(leg.to.wy))
+		if lk and not ridden[lk] and dist(x, y, leg.from.wx, leg.from.wy) <= 8 then
+			ridden[lk], rides, still = true, rides + 1, 0
+			x, y = leg.to.wx, leg.to.wy
+			z = ground(0, x, y, leg.to.z or z) or leg.to.z or z
+		else
+			if lk and ridden[lk] then
+				local nx = legs[(ci or 1) + 1]
+				if nx and nx.to and nx.to.wx then dn, dw = nx.to.wx - x, nx.to.wy - y end
+			elseif not dn and lk then
+				dn, dw = leg.from.wx - x, leg.from.wy - y
+			end
+			if not dn then return done({ arrived = false, noAim = t }) end
+			local da = sqrt(dn * dn + dw * dw)
+			if da < 0.5 then still = still + 1 else still = 0 end
+			if still >= 5 then return done({ arrived = false, stalled = t }) end
+			if da > 0 then
+				local step = math.min(7, da)
+				x, y = x + dn / da * step, y + dw / da * step
+			end
+			z = ground(0, x, y, z) or z
+		end
+		put()
+	end
+	return done({ arrived = false })
+end
+"#;
+
+#[test]
+fn undercity_following_the_arrow_in_from_brill_to_the_inn_and_the_magic_quarter_the_route_never_goes_back_and_forth() {
+	skip_unless_ready!();
+	let out = run(
+		&[
+			FOLLOW_UNDERCITY,
+			r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Undead"
+		w.setLevel(31)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		-- From Brill's road (Gallows' End Tavern) to Innkeeper Norman, Carendin Halgar and Jorah Annison (their spawns).
+		emit({
+			norman = intoUndercity(2262, 236, 34, 1635.4, 223.3, -43, 200),
+			carendin = intoUndercity(2262, 236, 34, 1711.6, 57.2, -62.2, 220),
+			jorah = intoUndercity(2262, 236, 34, 1635.4, 144.9, -62.1, 220),
+		})"#,
+		]
+		.concat(),
+		true,
+	);
+	for goal in ["norman", "carendin", "jorah"] {
+		assert!(f(&out[goal]["flips"]) <= 1.0, "to {goal}, the route goes back and forth {} times: {}", out[goal]["flips"], out[goal]);
+	}
+	for goal in ["norman", "carendin"] {
+		assert!(out[goal]["arrived"].as_f64().is_some(), "following the arrow gets the player to {goal}, on the lift: {}", out[goal]);
+		assert!(f(&out[goal]["rides"]) >= 1.0, "to {goal}, down a lift: {}", out[goal]);
+	}
+}
+
 // Fitz's spot (2026-10-23): the Trade Quarter's centre, 12 yd on the map from the crossing's end in the entrance hall
 // above it (r 30). The planner dropped the walk to that end as already walked and the arrow went on along the
 // crossing's hand-made walk, straight north through the Ruins' footprint. An end with a height is reached only on its

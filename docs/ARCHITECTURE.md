@@ -7003,10 +7003,10 @@ Hearthstone coming off cooldown, binding, the flight map opening, a flight
 path learned (`UI_INFO_MESSAGE` `ERR_NEWTAXIPATH`: the flight master within
 60 yd is marked known), and, with crossing data, on arriving at a crossing or
 chain waypoint and on moving more than 50 yd from where a plan at least 30 s
-old was made (checked at most once a second). A subzone or indoor change on
-the map the plan was made on, within 50 yd of where it was made, plans nothing
-(`Travel.SameSpot`: a doorway or a building's stairs send both events with each
-step in or out, #5019). A plan made again for a zone or
+old was made (checked at most once a second). A subzone or indoor change
+plans again even at a doorway: in the Undercity a subzone change on the same
+spot of the map is a change of floor (the entrance hall over the Trade Quarter),
+and a route kept from the floor above never took the lift. A plan made again for a zone or
 subzone change or for walking on keeps the live route while its current leg is
 a walk the player follows (not a crossing's own walk; within 25 yd of the
 arrow's path to it and 50 yd or more from its end) unless the fresh plan goes
