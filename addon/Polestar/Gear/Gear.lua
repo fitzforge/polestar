@@ -544,12 +544,6 @@ local CLIENT_STATS = {
 	ITEM_MOD_ATTACK_POWER_SHORT = "ap", ITEM_MOD_RANGED_ATTACK_POWER_SHORT = "rap",
 	ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = "sp",
 	ITEM_MOD_SPELL_HEALING_DONE_SHORT = "heal",
-	-- One school's spell damage, as a random "of Holy Wrath" suffix gives it:
-	-- the client lists it apart from spell damage, "+20 Holy Spell Damage"
-	-- (#2373).
-	ITEM_MOD_ARCANE_SPELL_DAMAGE_DONE_SHORT = "spArcane", ITEM_MOD_FIRE_SPELL_DAMAGE_DONE_SHORT = "spFire",
-	ITEM_MOD_FROST_SPELL_DAMAGE_DONE_SHORT = "spFrost", ITEM_MOD_HOLY_SPELL_DAMAGE_DONE_SHORT = "spHoly",
-	ITEM_MOD_NATURE_SPELL_DAMAGE_DONE_SHORT = "spNature", ITEM_MOD_SHADOW_SPELL_DAMAGE_DONE_SHORT = "spShadow",
 	ITEM_MOD_MANA_REGENERATION_SHORT = "mp5", ITEM_MOD_POWER_REGEN0_SHORT = "mp5",
 	ITEM_MOD_HEALTH_REGEN_SHORT = "hp5", ITEM_MOD_HEALTH_REGENERATION_SHORT = "hp5",
 	ITEM_MOD_DEFENSE_SKILL_RATING_SHORT = "defense", -- 1 rating = 1 defense skill (combatratings)
@@ -558,6 +552,21 @@ local CLIENT_STATS = {
 	-- (#4301).
 	ITEM_MOD_SPELL_PENETRATION_SHORT = "spellPen",
 }
+
+-- A school bonus can have several client key spellings. Prefer Forever's
+-- reported key when more than one spelling is present (#5334).
+local SCHOOL_DAMAGE_KEY_PRIORITY = {}
+local SCHOOL_DAMAGE_SUFFIXES = { "_SPELL_DAMAGE_DONE_SHORT", "_DAMAGE_SHORT", "_DAMAGE_DONE_SHORT" }
+for school, stat in pairs({
+	ARCANE = "spArcane", FIRE = "spFire", FROST = "spFrost",
+	HOLY = "spHoly", NATURE = "spNature", SHADOW = "spShadow",
+}) do
+	for priority, suffix in ipairs(SCHOOL_DAMAGE_SUFFIXES) do
+		local key = "ITEM_MOD_" .. school .. suffix
+		CLIENT_STATS[key] = stat
+		SCHOOL_DAMAGE_KEY_PRIORITY[key] = priority
+	end
+end
 Gear.CLIENT_STATS = CLIENT_STATS
 
 -- Forever's combat ratings: C_Item.GetItemStats gives an item's rating
@@ -621,12 +630,21 @@ local function clientStats(link)
 	local t = Client.ItemStats(link)
 	if not t or next(t) == nil then return nil end
 	local out
+	local schoolPriorities
 	for k, v in pairs(t) do
 		if type(v) == "number" and readable(v) then
 			local key, rating = CLIENT_STATS[k], RATINGS[k]
 			if key then
 				out = out or {}
-				out[key] = (out[key] or 0) + v
+				local priority = SCHOOL_DAMAGE_KEY_PRIORITY[k]
+				if priority then
+					schoolPriorities = schoolPriorities or {}
+					if priority > (schoolPriorities[key] or 0) then
+						out[key], schoolPriorities[key] = v, priority
+					end
+				else
+					out[key] = (out[key] or 0) + v
+				end
 			elseif rating then
 				out = out or {}
 				for _, to in ipairs(rating[1]) do out[to] = (out[to] or 0) + v / rating[2] end
@@ -1055,7 +1073,9 @@ local function resolveSpec()
 		end
 	end
 	weights, weightsInfo = Gear.WeightsFor(class, specKey, player.level)
-	weights, weightTalents = withTalentStats(weights, class)
+	if not (weightsInfo and weightsInfo.includesTalents) then
+		weights, weightTalents = withTalentStats(weights, class)
+	end
 	-- The player's own changes on top (Adjust.lua), whichever band is in use.
 	adjusted = Gear.Adjust and Gear.Adjust.Count(class, specKey) or 0
 	if adjusted > 0 and weights then
@@ -1395,10 +1415,13 @@ end
 -- Comparison
 ---------------------------------------------------------------------------
 
-local function option(r, slot, old, new, empty)
+-- twoHand: the worn piece it is weighed against is a two-hander, whichever
+-- hand `slot` is (the tooltip names that, not the hand).
+local function option(r, slot, old, new, empty, twoHand)
 	local delta = new - old
 	if r.delta == nil or delta > r.delta then
 		r.slot, r.old, r.new, r.delta, r.empty = slot, old, new, delta, empty and true or false
+		r.twoHand = twoHand or nil
 	end
 end
 
@@ -1563,7 +1586,7 @@ local function compare(link)
 		if twoHander then refreshBags(w) end
 		if inv == 13 or inv == 21 then
 			if twoHander then
-				option(r, MAIN, eqScore[MAIN], r.score + bagBest(bagOff, link), false)
+				option(r, MAIN, eqScore[MAIN], r.score + bagBest(bagOff, link), false, true)
 			else
 				option(r, MAIN, eqScore[MAIN], r.score, not eqLink[MAIN])
 			end
@@ -1571,7 +1594,7 @@ local function compare(link)
 		if OFFHAND_INV[inv] or (inv == 13 and canDualWield()) then
 			local asOffScore = OFFHAND_INV[inv] and r.score or scoreWith(info, w, true)
 			if twoHander then
-				option(r, OFF, eqScore[MAIN], asOffScore + bagBest(bagMain, link), false)
+				option(r, OFF, eqScore[MAIN], asOffScore + bagBest(bagMain, link), false, true)
 			else
 				option(r, OFF, eqScore[OFF], asOffScore, not eqLink[OFF])
 			end

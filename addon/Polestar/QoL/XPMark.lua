@@ -141,7 +141,7 @@ local function dress(m)
 	m.Tick, m.Label = tick, label
 	place(nil, m)
 	-- The bar resized (a new layout, a scale change): the share's tick follows.
-	m:SetScript("OnSizeChanged", function(self) place(self.share, self) end)
+	m:SetScript("OnSizeChanged", ns.Hook("size XPMark m", function(self) place(self.share, self) end))
 	paint(m)
 	return m
 end

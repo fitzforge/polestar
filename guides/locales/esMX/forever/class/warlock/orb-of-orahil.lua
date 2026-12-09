@@ -42,7 +42,7 @@ return {
 	-- Step 7: Mannoroc Coven
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner · Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Ley Hunters = {npc:4685} Ley Hunter · Lesser Infernals = {npc:4676} Lesser Infernal
-	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "",
+	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "Los invocadores Filo Ardiente (38-39, brujos con diablillos) siempre sueltan {item:7291}. Las gemas no hacen daño, así que el demonio tiene que morir mientras dura la canalización. El rubí funciona con los canes manáfagos: devoradores de maná (37-38) en el norte, cazadores de magos (38) y cazadores Ley (39) más al sur. La esmeralda funciona con los infernales inferiores (36-37, resistentes al fuego).",
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner
 	["{item:7291}, from the Burning Blade Summoners"] = "{item:7291}, de los Invocadores Filo Ardiente",

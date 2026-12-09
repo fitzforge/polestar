@@ -142,7 +142,7 @@ local function row(i)
 	r:EnableMouse(true)
 	r:SetScript("OnEnter", rowEnter)
 	r:SetScript("OnLeave", rowLeave)
-	r:SetScript("OnClick", rowClick)
+	r:SetScript("OnClick", ns.Hook("click Upgrades r", rowClick))
 
 	r.Hover = r:CreateTexture(nil, "BACKGROUND")
 	r.Hover:SetTexture(Theme.Media("white"))

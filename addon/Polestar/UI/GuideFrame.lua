@@ -307,19 +307,11 @@ GF.Part(function(GF)
 	end
 	local function compact() return ns.Get("ui.compact") and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
-	-- True when the guide window floats over the world with no solid ground
-	-- (the transparent style, or a frameless kit such as WoW Forever).
-	function GF.OnWorld()
-		if transparent() then return true end
-		local kit = Theme.Kit and Theme.Kit()
-		return kit ~= nil and kit.frameless == true
-	end
-
-	-- A string that follows the window's style (outlined when on the world).
+	-- A string that follows the window's style (outlined when transparent).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and GF.OnWorld() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)
@@ -978,7 +970,7 @@ GF.Part(function(GF)
 		W.Hover(r.Skip, 0.7)
 		r.Skip.Label = T(r.Skip, "small", "textDim")
 		r.Skip.Label:SetPoint("CENTER", r.Skip, "CENTER", 0, 0)
-		r.Skip:SetScript("OnClick", function() skipGoal(r) end)
+		r.Skip:SetScript("OnClick", ns.Hook("click GuideFrame r.Skip", function() skipGoal(r) end))
 		r.Skip:SetScript("OnEnter", function(b)
 			W.Color(b.Label, "text")
 			local goal = r.psGoal
@@ -999,10 +991,10 @@ GF.Part(function(GF)
 		W.Hover(r.Share, 0.7)
 		r.Share.Label = T(r.Share, "small", "textDim")
 		r.Share.Label:SetPoint("CENTER", r.Share, "CENTER", 0, 0)
-		r.Share:SetScript("OnClick", function(b)
+		r.Share:SetScript("OnClick", ns.Hook("click GuideFrame r.Share", function(b)
 			local P, goal = ns.Party, r.psGoal
 			if P and goal and goal.quest then P.Share(goal.quest) end
-		end)
+		end))
 		r.Share:SetScript("OnEnter", function(b)
 			W.Color(b.Label, "text")
 			W.Tooltip(b, "ANCHOR_TOP", L["Share with your party"], { L["Not on it: %s"]:format(table.concat(b.psNames or {}, ", ")) })
@@ -1047,8 +1039,8 @@ GF.Part(function(GF)
 			GF.HoverIn()
 		end
 		r.Alt:Hide()
-		r:SetScript("OnClick", rowClick)
-		r:SetScript("OnEnter", rowEnter)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", rowClick))
+		r:SetScript("OnEnter", ns.Hook("enter GuideFrame r", rowEnter))
 		r:SetScript("OnLeave", rowLeave)
 		return r
 	end
@@ -1377,13 +1369,15 @@ GF.Part(function(GF)
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
+		local finder = r.psFinder and r.psFinder:IsShown()
+		local buttons = r.Skip:IsShown() or r.Share:IsShown() or r.Alt:IsShown() or finder
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
-		-- before Skip and Share, so they sit left of it, not on it.
-		if r.psRightMin and r.psRightMin > right and (r.Skip:IsShown() or r.Share:IsShown()) then right = r.psRightMin end
-		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before Skip and Share, so they sit left
+		-- before the buttons, so they sit left of it, not on it.
+		if r.psRightMin and r.psRightMin > right and buttons then right = r.psRightMin end
+		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before the buttons, so they sit left
 		-- of it, never on it (a region's button there moves the count left of itself, below).
 		local sc = r.psSkinCount
-		if sc and sc:IsShown() and (r.Skip:IsShown() or r.Share:IsShown()) then
+		if sc and sc:IsShown() and buttons then
 			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
 		end
 		if r.Skip:IsShown() then
@@ -1396,15 +1390,17 @@ GF.Part(function(GF)
 			r.Share:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
 			right = right + r.Share:GetWidth() + 2
 		end
+		-- "Other" and the group finder's button: 4 past their width, so the count beside them (the text's end, or
+		-- its column) never touches one.
 		if r.Alt:IsShown() then
 			r.Alt:ClearAllPoints()
 			r.Alt:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
-			right = right + 20
+			right = right + r.Alt:GetWidth() + 4
 		end
-		if r.psFinder and r.psFinder:IsShown() then
+		if finder then
 			r.psFinder:ClearAllPoints()
 			r.psFinder:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
-			right = right + 20
+			right = right + r.psFinder:GetWidth() + 4
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
 		-- button at the edge (GuideFrameKindCraft's rowButton) with r.psButtonRight.
@@ -1963,7 +1959,7 @@ GF.Part(function(GF)
 			l.Chevron:SetSize(10, 10)
 			l.Chevron:SetPoint("CENTER", l, "TOPRIGHT", -PAD - 5, -lh / 2)
 			W.Color(l.Chevron, "textMuted")
-			l:SetScript("OnClick", lineClick)
+			l:SetScript("OnClick", ns.Hook("click GuideFrame l", lineClick))
 			l:SetScript("OnEnter", lineEnter)
 			l:SetScript("OnLeave", lineLeave)
 			-- The off-route line's × (psRoom): a button over its glyph that
@@ -1971,7 +1967,7 @@ GF.Part(function(GF)
 			l.Close = CreateFrame("Button", nil, l)
 			l.Close:SetSize(ICON + 6, lh)
 			l.Close:SetPoint("CENTER", l.Icon, "CENTER", 0, 0)
-			l.Close:SetScript("OnClick", function() GF.DismissOffRoute() end)
+			l.Close:SetScript("OnClick", ns.Hook("click GuideFrame l.Close", function() GF.DismissOffRoute() end))
 			l.Close:SetScript("OnEnter", function(self)
 				W.Color(l.Icon, "text")
 				W.Tooltip(self, "ANCHOR_TOP", L["Close"], { L["Hides this line until more quests are off your route."] })
@@ -2308,10 +2304,10 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
-		r:SetScript("OnClick", function(self)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self)
 			local E = Engine()
 			if E and E.Goto and self.psIndex then E.Goto(self.psIndex) end
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			W.Tooltip(self, tooltipAnchor(), self.psSummary or "", { { L["Click to jump to this step"], Theme.Accent() } })
 			GF.HoverIn()
@@ -2366,7 +2362,7 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self, button)
 			local E = Engine()
 			-- A quest's row (psQuest): a middle-click shows it in the quest log, a shift-click links it in chat (#2545).
 			if ns.QuestRowClick and ns.QuestRowClick(self.psQuest, button) then return end
@@ -2396,7 +2392,7 @@ GF.Part(function(GF)
 				return
 			end
 			if E and E.AimAlong and self.psStep then E.AimAlong(self.psStep, self.psGoal) end
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			local lines = {}
 			if self.psPlace then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
@@ -2874,10 +2870,10 @@ GF.Part(function(GF)
 		r.Text:SetJustifyH("LEFT")
 		r.Text:SetWordWrap(false)
 		r:SetAlpha(0.7)
-		r:SetScript("OnClick", function(self)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self)
 			local E = Engine()
 			if E and E.Goto and self.psIndex then E.Goto(self.psIndex) end
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			W.Tooltip(self, tooltipAnchor(), self.psTitle or "", { { L["Click to jump to this step"], Theme.Accent() } })
 			GF.HoverIn()
@@ -4154,10 +4150,10 @@ GF.Part(function(GF)
 		W.Painter(nav.Close, function(b) Theme.Border(b, Theme.Color("closeEdge")) end)
 		nav.Close:SetScript("OnEnter", function(self) W.Tooltip(self, tooltipAnchor(), L["Hide window"]) end)
 		nav.Close:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-		nav.Close:SetScript("OnClick", function()
+		nav.Close:SetScript("OnClick", ns.Hook("click GuideFrame nav.Close", function()
 			ns.Set("ui.shown", false)
 			ns.Print(L["Guide window hidden. Type /polestar to bring it back."])
-		end)
+		end))
 		nav.Close:Hide()
 		nav.Steps = CreateFrame("Frame", nil, nav)
 		nav.Steps:SetSize(100, 24)
@@ -4231,7 +4227,7 @@ GF.Part(function(GF)
 		all.Label = GF.SizeAs(T(all, "small", "textDim"), "bar")
 		all.Label:SetPoint("LEFT", all.Icon, "RIGHT", 4, 0)
 		all.Label:SetText(L["Unskip all"])
-		all:SetScript("OnClick", function() GF.AskUnskipAll() end)
+		all:SetScript("OnClick", ns.Hook("click GuideFrame all", function() GF.AskUnskipAll() end))
 		all:SetScript("OnEnter", function(self)
 			W.Color(self.Icon, "text")
 			W.Color(self.Label, "text")
@@ -4257,7 +4253,7 @@ GF.Part(function(GF)
 		skip.Label:SetPoint("LEFT", skip.Icon, "RIGHT", 5, 0)
 		skip.Label:SetText(L["Skip"])
 		skip:SetWidth(floor(7 + 11 + 5 + skip.Label:GetStringWidth() + 8 + 0.5))
-		skip:SetScript("OnClick", function() GF.SkipStep() end)
+		skip:SetScript("OnClick", ns.Hook("click GuideFrame skip", function() GF.SkipStep() end))
 		skip:SetScript("OnEnter", function(self)
 			if self:IsEnabled() then
 				W.Color(self.Icon, "text")
@@ -4411,7 +4407,7 @@ GF.Part(function(GF)
 		-- first open goal as a click on that goal's line does, so the arrow keeps
 		-- moving on through the goal's spots (#1653: a point picked by hand there
 		-- held the arrow on one spot); anywhere else, a plain point.
-		person:SetScript("OnClick", function(self)
+		person:SetScript("OnClick", ns.Hook("click GuideFrame person", function(self)
 			local group, goal = self.psGroup, nil
 			for _, gi in ipairs(group and view and group.goals or {}) do
 				local g = view.goals[gi]
@@ -4421,7 +4417,7 @@ GF.Part(function(GF)
 				end
 			end
 			if not GF.AimGoal(goal) then pointAt(self.psPlace, self.psLabel) end
-		end)
+		end))
 		person:SetScript("OnEnter", personEnter)
 		person:SetScript("OnLeave", personLeave)
 		person:SetScript("OnHide", personLeave)
@@ -4440,12 +4436,12 @@ GF.Part(function(GF)
 		tip.Image:Hide()
 		tip.Toggle:EnableMouse(false)
 		tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, -3)
-		tip:SetScript("OnClick", function()
+		tip:SetScript("OnClick", ns.Hook("click GuideFrame tip", function()
 			if tip.psLine then return end
 			tipOpen = not tipOpen
 			W.SetIcon(tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
 			GF.Layout()
-		end)
+		end))
 		tip:SetScript("OnEnter", function()
 			GF.HoverIn()
 		end)
@@ -4495,7 +4491,7 @@ GF.Part(function(GF)
 		toggle.Icon:SetPoint("RIGHT", toggle, "RIGHT", -PAD, 0)
 		toggle.Icon:SetTexture(Theme.Media("chevron-down"))
 		W.Color(toggle.Icon, "textMuted")
-		toggle:SetScript("OnClick", function() ns.Set("ui.upcomingOpen", not upcomingOpen()) end)
+		toggle:SetScript("OnClick", ns.Hook("click GuideFrame toggle", function() ns.Set("ui.upcomingOpen", not upcomingOpen()) end))
 		toggle:SetScript("OnEnter", function(self) W.Color(self.Label, "textDim"); GF.HoverIn() end)
 		toggle:SetScript("OnLeave", function(self) W.Color(self.Label, "textMuted") end)
 		upnext.Toggle = toggle
@@ -4526,6 +4522,12 @@ GF.Part(function(GF)
 		xp.Rest:SetJustifyH("LEFT")
 		xp.Rest:SetWordWrap(false)
 		xp.Rest:Hide()
+		-- Quest XP's menu (QoL/QuestXP.lua: which completed quests count) on a right-click, as on the game's XP bar,
+		-- for a UI that draws its own XP bars with no clicks; the tooltip says so only while it would open.
+		local function questXP()
+			local P = ns.QoL and ns.QoL.QuestXP
+			return P and P.CanChoose and P.CanChoose() and P or nil
+		end
 		xp:SetScript("OnEnter", function(self)
 			local summary = self.psLine and GF.XPSummary and GF.XPSummary(self.psStats) or nil
 			if summary or self.psLine then
@@ -4533,11 +4535,16 @@ GF.Part(function(GF)
 				for _, l in ipairs({ self.psLine or false, self.psRest or false, summary or false }) do
 					if l then lines[#lines + 1] = l end
 				end
+				if questXP() then lines[#lines + 1] = L["Right-click to choose which quests count"] end
 				W.Tooltip(self, tooltipAnchor(), L["Experience"], lines)
 			end
 			GF.HoverIn()
 		end)
 		xp:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+		xp:SetScript("OnMouseUp", function(self, button)
+			local P = button == "RightButton" and questXP()
+			if P then P.ShowMenu(self) end
+		end)
 		xp:Hide()
 		GF.xp = xp
 
@@ -4563,9 +4570,9 @@ GF.Part(function(GF)
 		party.Text:SetPoint("RIGHT", party, "RIGHT", -PAD, 0)
 		party.Text:SetJustifyH("LEFT")
 		party.Text:SetWordWrap(false)
-		party:SetScript("OnClick", function()
+		party:SetScript("OnClick", ns.Hook("click GuideFrame party", function()
 			if UI.PartyPanel then UI.PartyPanel.Toggle() end
-		end)
+		end))
 		party:SetScript("OnEnter", function(self)
 			W.Tooltip(self, tooltipAnchor(), L["Party"], { L["Click to show or hide the party panel."] })
 			GF.HoverIn()
@@ -4599,7 +4606,7 @@ GF.Part(function(GF)
 		banner.Item:SetPoint("BOTTOMRIGHT", banner.Text, "BOTTOMRIGHT", 0, 0)
 		banner.Item:SetScript("OnEnter", function(self) W.ItemTip(self, self.psItem); GF.HoverIn() end)
 		banner.Item:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-		banner.Item:SetScript("OnClick", function(self) W.ItemClick(self.psItem) end)
+		banner.Item:SetScript("OnClick", ns.Hook("click GuideFrame banner.Item", function(self) W.ItemClick(self.psItem) end))
 		banner.Item:Hide()
 		banner.Jump = CreateFrame("Button", nil, banner)
 		banner.Jump:SetHeight(18)
@@ -4608,14 +4615,14 @@ GF.Part(function(GF)
 		banner.Jump.Arrow = W.Tex(banner.Jump, "ARTWORK", "chevron-right", "accent")
 		banner.Jump.Arrow:SetSize(11, 11)
 		banner.Jump.Arrow:SetPoint("LEFT", banner.Jump.Label, "RIGHT", 3, 0)
-		banner.Jump:SetScript("OnClick", function() GF.TakeBanner() end)
+		banner.Jump:SetScript("OnClick", ns.Hook("click GuideFrame banner.Jump", function() GF.TakeBanner() end))
 		banner.Jump:SetScript("OnEnter", function(self) W.Color(self.Label, "text"); GF.HoverIn() end)
 		banner.Jump:SetScript("OnLeave", function(self) W.Color(self.Label, "accent") end)
 		banner.Later = CreateFrame("Button", nil, banner)
 		banner.Later:SetHeight(18)
 		banner.Later.Label = T(banner.Later, "label", "textDim")
 		banner.Later.Label:SetPoint("LEFT", banner.Later, "LEFT", 0, 0)
-		banner.Later:SetScript("OnClick", function() GF.LaterBanner() end)
+		banner.Later:SetScript("OnClick", ns.Hook("click GuideFrame banner.Later", function() GF.LaterBanner() end))
 		banner.Later:SetScript("OnEnter", function(self) W.Color(self.Label, "text"); GF.HoverIn() end)
 		banner.Later:SetScript("OnLeave", function(self) W.Color(self.Label, "textDim") end)
 		-- A 12px glyph in a 24px target, centred where the old 18px one sat.

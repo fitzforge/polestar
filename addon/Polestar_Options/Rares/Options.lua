@@ -40,7 +40,7 @@ end
 -- rares.enabled, the whole module's switch, in the first section's header.
 -- The alert's rows are their home; Alerts > Rare alert shows references, so
 -- the words players looked for there are these rows' search terms too. Play
--- a sound is a reference itself: its home is Setup > General > Sounds
+-- a sound is a reference itself: its home is Setup > Sounds
 -- (UI/Sounds.lua), with every sound's.
 register({
 	section = L["When a rare shows up"],

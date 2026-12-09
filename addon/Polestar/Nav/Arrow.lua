@@ -364,7 +364,7 @@ local function buildDial(parent)
 	d.backing = backing
 	d.plateTexts = { distText, timerText, labelText, etaText }
 	for _, fs in ipairs(d.plateTexts) do
-		hooksecurefunc(fs, "SetText", function() fitPlate(d) end)
+		hooksecurefunc(fs, "SetText", ns.Hook("hook SetText Arrow", function() fitPlate(d) end))
 	end
 	return d
 end

@@ -1,9 +1,11 @@
 'use strict';
 // The WoW Forever skin (Theme/Looks/GameSkins.lua, Theme/Theme.lua, Theme/Looks/Parts.lua):
-// - Guide window floats frameless over the world like Forever's Quest Tracker
-//   (no solid fill, no outer bronze box, outlined text, bare gold icons,
-//   unboxed goal rows, double-rod header on the navigator, single-rod
-//   subheader with gold title on the focus row, clean gold tabs on the divider)
+// - Guide window wears Forever's Quest Tracker parts (bare gold icons, unboxed
+//   goal rows, double-rod header on the navigator, single-rod subheader with
+//   gold title on the focus row, clean gold tabs on the divider) on the
+//   toasts' translucent charcoal ground and thin bronze line; in the
+//   Transparent style it floats frameless over the world (no fill, no outer
+//   bronze box, outlined text)
 // - Toasts (psLight) keep a dark ground and Forever's bronze HUD border
 // - Big windows (Settings, Picker, Hub) wear Forever's bronze metal frame over
 //   UI-Background-Rock + top streaks, with 128-RedButton text buttons
@@ -41,7 +43,7 @@ Polestar.Set("ui.skin", "forever")
 stub.advance(0.5)
 `;
 
-test('Forever guide window is frameless Quest Tracker style while toasts stay framed', () => {
+test('Forever guide window keeps its ground with Transparent off and floats frameless with it on', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
@@ -55,7 +57,6 @@ local navKit = p.nav.psSkin and p.nav.psSkin.kit or {}
 local perKit = p.person.psSkin and p.person.psSkin.kit or {}
 local r = GF.rows[1]
 assert(r, "expected an active goal row")
-local _, _, flags = r.Text:GetFont()
 local nr, ng, nb = p.person.Name:GetTextColor()
 local gr, gg, gb = Theme.Color("personName")
 local prevKit = p.nav.Prev.psSkin and p.nav.Prev.psSkin.kit or {}
@@ -72,11 +73,22 @@ local toast = Polestar.Nav.alerts.NewBanner(UIParent)
 assert(toast, "expected alert banner")
 local tKit = toast.psSkin and toast.psSkin.kit or {}
 
--- Snapshot while Forever is active, before switching back to Polestar.
+-- The guide window's ground and edge, its text's outline.
+local function ground()
+	local _, _, _, a = F.psSkin.bg:GetVertexColor()
+	local _, _, rowFlags = r.Text:GetFont()
+	return {
+		fill = F.psSkin.bg:IsShown(),
+		alpha = a,
+		edge = fKit.edge and fKit.edge:IsShown() and fKit.slim[1]:IsShown() or false,
+		edgeTex = fKit.slim and fKit.slim[1]:GetTexture() or "",
+		outlined = rowFlags and rowFlags:find("OUTLINE") ~= nil or false,
+		navHeader = navKit.navHeader and navKit.navHeader[1] and navKit.navHeader[1]:IsShown() or false,
+	}
+end
+
 local out = {
-	guideFillShown = F.psSkin and F.psSkin.bg and F.psSkin.bg:IsShown() or false,
-	guideSlimShown = fKit.slim and fKit.slim[1] and fKit.slim[1]:IsShown() or false,
-	navHeaderShown = navKit.navHeader and navKit.navHeader[1] and navKit.navHeader[1]:IsShown() or false,
+	opaque = ground(),
 	navRuleShown = p.nav.Rule:IsShown(),
 	personHeaderShown = perKit.header and perKit.header[1] and perKit.header[1]:IsShown() or false,
 	personBottomRoom = p.person:GetHeight() - (10 + p.person.Name:GetStringHeight() + (p.person.Where:IsShown() and (3 + p.person.Where:GetStringHeight()) or 0)),
@@ -90,21 +102,35 @@ local out = {
 	iconPlateShown = prevKit.plate and prevKit.plate:IsShown() or false,
 	tabArtShown = tabKit.tabArt and tabKit.tabArt[1] and tabKit.tabArt[1]:IsShown() or false,
 	tabLitShown = tabKit.tabLit and tabKit.tabLit:IsShown() or false,
-	outlined = flags and flags:find("OUTLINE") ~= nil or false,
 	toastFillShown = toast.psSkin and toast.psSkin.bg and toast.psSkin.bg:IsShown() or false,
 	toastSlimShown = tKit.slim and tKit.slim[1] and tKit.slim[1]:IsShown() or false,
 }
 
--- Switching back to Polestar clears the world outline.
-Polestar.Set("ui.skin", "polestar"); stub.advance(0.5)
-local _, _, polestarFlags = r.Text:GetFont()
-out.polestarOutlined = polestarFlags and polestarFlags:find("OUTLINE") ~= nil or false
+-- The window's opacity setting thins the ground.
+Polestar.Set("guideWindow.bgOpacity", 0.47); stub.advance(0.5)
+out.thinned = ground()
+-- Transparent on: frameless over the world.
+Polestar.Set("ui.style", "transparent"); stub.advance(0.5)
+out.transparent = ground()
+-- Transparent off again: the ground comes back.
+Polestar.Set("ui.style", "standard"); stub.advance(0.5)
+out.back = ground()
 
 emit(out)`,
 	}).emitted;
-	assert.equal(out.guideFillShown, false, 'guide window draws no solid fill');
-	assert.equal(out.guideSlimShown, false, 'guide window draws no outer bronze border');
-	assert.equal(out.navHeaderShown, true, 'navigator bar wears the primary Quest Tracker header');
+	assert.equal(out.opaque.fill, true, 'Transparent off: the guide window draws its ground');
+	assert.ok(Math.abs(out.opaque.alpha - 0.84) < 0.01, `Transparent off: the ground is the toasts' translucent charcoal (got alpha=${out.opaque.alpha})`);
+	assert.equal(out.opaque.edge, true, 'Transparent off: the guide window wears the thin bronze line');
+	assert.match(out.opaque.edgeTex, /UI-Frame-Inner/, 'the guide window\'s line is UI-Frame-Inner\'s');
+	assert.equal(out.opaque.outlined, false, 'Transparent off: text on the ground is not outlined');
+	assert.equal(out.opaque.navHeader, true, 'navigator bar wears the primary Quest Tracker header');
+	assert.ok(Math.abs(out.thinned.alpha - 0.42) < 0.01, `the window's opacity setting thins the ground (got alpha=${out.thinned.alpha})`);
+	assert.equal(out.transparent.fill, false, 'Transparent on: the guide window draws no fill');
+	assert.equal(out.transparent.edge, false, 'Transparent on: the guide window draws no outer bronze border');
+	assert.equal(out.transparent.outlined, true, 'Transparent on: text is outlined for readability over terrain');
+	assert.equal(out.back.fill, true, 'Transparent off again: the ground comes back');
+	assert.equal(out.back.edge, true, 'Transparent off again: the bronze line comes back');
+	assert.equal(out.back.outlined, false, 'Transparent off again: the outline goes');
 	assert.equal(out.navRuleShown, false, 'navigator rule hides under the Quest Tracker header');
 	assert.equal(out.personHeaderShown, true, 'focus header wears the Quest Tracker subheader');
 	assert.ok(out.personBottomRoom >= 11, `focus header leaves room above the bottom bronze rod (got ${out.personBottomRoom}px)`);
@@ -118,8 +144,6 @@ emit(out)`,
 	assert.equal(out.iconPlateShown, false, 'header icons are bare glyphs with no square plate');
 	assert.equal(out.tabArtShown, false, 'guide tabs draw no boxy tab outline');
 	assert.equal(out.tabLitShown, false, 'guide tabs draw no list highlight bar');
-	assert.equal(out.outlined, true, 'frameless guide text is outlined for readability over terrain');
-	assert.equal(out.polestarOutlined, false, 'switching back to Polestar clears the world outline');
 	assert.equal(out.toastFillShown, true, 'standalone toasts keep their dark fill');
 	assert.equal(out.toastSlimShown, true, 'standalone toasts keep the bronze HUD border');
 });

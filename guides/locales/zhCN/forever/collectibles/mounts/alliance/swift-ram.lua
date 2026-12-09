@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "中级{skill:762}",
 	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge · {quest:99209} Swift as the Wind
-	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} to Dwarves for 1,000g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:99209}, as you train: it sends you to {npc:1261} for your free first swift ram. Other races train it at their own race's riding trainer. More swift rams cost 200g each here."] = "",
+	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} to Dwarves for 1,000g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:99209}, as you train: it sends you to {npc:1261} for your free first swift ram. Other races train it at their own race's riding trainer. More swift rams cost 200g each here."] = "{area:803}在{area:131}东边、通往{zone:1432}的路上。{npc:4772}站在{npc:1261}的山羊旁。矮人达到60级后，可花1,000金币向{npc:4772}学习中级{skill:762}，{faction:47}声望达到尊敬可优惠10%。学骑术时接取{npc:4772}的{quest:99209}，再去找{npc:1261}免费领取第一只迅捷山羊。其他种族可向本族的骑术训练师学习。这里的迅捷山羊每只售价200金币。",
 	-- {npc:4772} Ultham Ironhorn
 	["{npc:4772}, riding trainer"] = "{npc:4772}，骑术训练师",
 
 	-- Step 2: Your free swift ram
-	["Your free swift ram"] = "你的免费迅捷山羊",
+	["Your free swift ram"] = "免费领取迅捷山羊",
 	-- {npc:1261} Veron Amberstill · {quest:99209} Swift as the Wind · {quest:99210} An Epic Ride
-	["{npc:1261} takes {quest:99209} and offers {quest:99210}: talk to each armored ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward."] = "向{npc:1261}交付{quest:99209}，并接受{quest:99210}：与牧场里的每只装甲山羊对话，然后回到{npc:1261}处，挑选你喜欢的一只作为奖励。",
-	["pick your swift ram"] = "挑选你的迅捷山羊",
+	["{npc:1261} takes {quest:99209} and offers {quest:99210}: talk to each armored ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward."] = "向{npc:1261}交还{quest:99209}，再接取{quest:99210}。与牧场里的每只披甲山羊交谈，再回去找{npc:1261}选一只作为奖励。",
+	["pick your swift ram"] = "选择一只迅捷山羊",
 
 	-- Step 3: Ram Riding for other races
 	-- {spell:826} Ram Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:1261} Veron Amberstill
-	["Your first swift ram is free through the quest above. {npc:1261} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "通过上面的任务，你的第一只迅捷山羊是免费的。{npc:1261}出售其他颜色（在永久服客户端中每只200金）：想买哪只就买哪只，也可以都不买。",
+	["Your first swift ram is free through the quest above. {npc:1261} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一只迅捷山羊。{npc:1261}也卖其他颜色的迅捷山羊，无限服客户端标价为每只200金币，可按需购买。",
 	-- {item:18785} Swift White Ram
 	["{item:18785}, 200g"] = "{item:18785}，200金",
 	-- {item:18786} Swift Brown Ram

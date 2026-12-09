@@ -473,7 +473,7 @@ function P.ApplyKeys()
 		keyButton = CreateFrame("Button", "PolestarProfileKey", ns.UIParent)
 		keyButton:SetSize(1, 1)
 		keyButton:RegisterForClicks("AnyDown", "AnyUp")
-		keyButton:SetScript("OnClick", onKey)
+		keyButton:SetScript("OnClick", ns.Hook("click Profiles keyButton", onKey))
 	end
 	local clear, bind = _G.ClearOverrideBindings, _G.SetOverrideBindingClick
 	if not (clear and bind) then return false end

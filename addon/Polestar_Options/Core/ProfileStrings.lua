@@ -166,8 +166,8 @@ local PAGES = {
 	groupfinder = "quests",
 	-- The update notices' switch (Install & updates), the guide window's.
 	profiles = "window",
-	-- Setup > General: its Sounds, with the alerts (the language is no setting).
-	language = "hud",
+	-- Setup > Sounds: the sounds go with the alerts (Setup > General's language is no setting).
+	sounds = "hud",
 }
 
 -- Settings that go with another part than the section they sit in.
@@ -176,7 +176,7 @@ local OWN = {
 	["ui.matchFont"] = "fonts",
 	-- The game menu's button kept its part when it joined Show and hide.
 	["ui.gameMenuButton"] = "skin",
-	-- The sounds that kept their part when their switches' home became Setup > General > Sounds.
+	-- The sounds that kept their part when their switches' home became Setup > Sounds.
 	["nav.arrivalSound"] = "arrow", ["behavior.whileHereSound"] = "quests", ["nav.alertSound"] = "routes",
 }
 
