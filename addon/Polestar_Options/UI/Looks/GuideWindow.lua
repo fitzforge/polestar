@@ -901,6 +901,24 @@ local SPECS = {
 	} },
 }
 
+-- Super compact, where the window has that mode: its rows (ui.minimal and
+-- the ones after it) a section of their own on the Compact tab.
+for i, spec in ipairs(SPECS) do
+	if spec.tab == L["Compact"] and spec.section == L["Compact"] then
+		local rows = spec.controls
+		for j, c in ipairs(rows) do
+			if c.key == "ui.minimal" then
+				local moved = {}
+				for k = j, #rows do moved[#moved + 1] = rows[k] end
+				for k = #rows, j, -1 do rows[k] = nil end
+				table.insert(SPECS, i + 1, { page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = moved })
+				break
+			end
+		end
+		break
+	end
+end
+
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab), the window from the outside in: its
 -- layout (Polestar's own, Default, or an installed one such as Atlas, as
