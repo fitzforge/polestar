@@ -4526,6 +4526,12 @@ GF.Part(function(GF)
 		xp.Rest:SetJustifyH("LEFT")
 		xp.Rest:SetWordWrap(false)
 		xp.Rest:Hide()
+		-- Quest XP's menu (QoL/QuestXP.lua: which completed quests count) on a right-click, as on the game's XP bar,
+		-- for a UI that draws its own XP bars with no clicks; the tooltip says so only while it would open.
+		local function questXP()
+			local P = ns.QoL and ns.QoL.QuestXP
+			return P and P.CanChoose and P.CanChoose() and P or nil
+		end
 		xp:SetScript("OnEnter", function(self)
 			local summary = self.psLine and GF.XPSummary and GF.XPSummary(self.psStats) or nil
 			if summary or self.psLine then
@@ -4533,11 +4539,16 @@ GF.Part(function(GF)
 				for _, l in ipairs({ self.psLine or false, self.psRest or false, summary or false }) do
 					if l then lines[#lines + 1] = l end
 				end
+				if questXP() then lines[#lines + 1] = L["Right-click to choose which quests count"] end
 				W.Tooltip(self, tooltipAnchor(), L["Experience"], lines)
 			end
 			GF.HoverIn()
 		end)
 		xp:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+		xp:SetScript("OnMouseUp", function(self, button)
+			local P = button == "RightButton" and questXP()
+			if P then P.ShowMenu(self) end
+		end)
 		xp:Hide()
 		GF.xp = xp
 

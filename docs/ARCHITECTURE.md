@@ -9642,6 +9642,8 @@ Polestar.QoL.QuestXP.total, .count, .left              -- XP and number of the r
 Polestar.QoL.QuestXP.Refresh()                           -- scan (when the log changed) and draw now
 Polestar.QoL.QuestXP.SetCounted(questID, counted)        -- count a ready quest again, or leave it out
 Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu's rows (Widgets.ShowMenu)
+Polestar.QoL.QuestXP.CanChoose() -> bool                 -- the menu would open: quest XP on, Polestar shown, a ready quest with XP
+Polestar.QoL.QuestXP.ShowMenu(owner)                     -- open the menu over `owner`
 ```
 
 - **Overlay** (`qol.questXPOverlay`, Quality of Life > Leveling >
@@ -9659,6 +9661,12 @@ Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu
   leaves the log (handed in or abandoned; a log read with no entries, at
   login, forgets nothing). The bar gets hooked `OnEnter`, `OnLeave` and
   `OnMouseUp` scripts only; no secure frame is touched.
+- **The guide window's XP line** opens the same menu on a right-click, and
+  its tooltip ends with "Right-click to choose which quests count" while
+  the menu would open (`CanChoose`): a UI that draws its own XP bars with
+  the mouse off leaves the player no other way to it. So the ready quests
+  are listed even with the game's bar hidden by another UI, or none: only
+  the tint waits for a bar.
 - **Updates**: a quest-log change marks the list dirty; the log is listed
   again only when a quest comes or goes, and a kill's `QUEST_LOG_UPDATE`
   reuses the list and the rewards read (nothing made per event).
