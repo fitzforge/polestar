@@ -35,11 +35,11 @@ return {
 	-- Step 5: Exorcising Terrordale
 	-- {area:2627} Terrordale · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {object:179747} Terrordale Haunting Spirit · {item:18752} Exorcism Censer · {spell:7713} Wailing Dead · {spell:2878} Turn Undead
 	-- plural, as words: Terrordale Spirits = {npc:14564} Terrordale Spirit
-	["{area:2627} lies in the far north-west of the {zone:1423}, west of the {area:2279} gates. Stand inside a green glowing patch on the ground (a {object:179747}; some are inside the ruined houses) and use the {item:18752}: up to three Terrordale Spirits (level 59-60) rise and attack. Their {spell:7713} lowers all your stats by 30%: fight them one at a time and use {spell:2878}. The patches come back quickly; several paladins can work side by side."] = "{area:2627} liegt im äußersten Nordwesten der {zone:1423}, westlich der Tore von {area:2279}. Stell dich in eine grün leuchtende Stelle am Boden (ein {object:179747}; manche liegen in den zerstörten Häusern) und benutze das {item:18752}: Bis zu drei Terrordale Spirits (Stufe 59-60) erheben sich und greifen an. Ihr {spell:7713} senkt alle deine Werte um 30%: Bekämpfe sie einzeln und benutze {spell:2878}. Die Stellen kehren schnell zurück; mehrere Paladine können Seite an Seite arbeiten.",
+	["{area:2627} lies in the far north-west of the {zone:1423}, west of the {area:2279} gates. Stand inside a green glowing patch on the ground (a {object:179747}; some are inside the ruined houses) and use the {item:18752}: up to three Terrordale Spirits (level 59-60) rise and attack. Their {spell:7713} lowers all your stats by 30%: fight them one at a time and use {spell:2878}. The patches come back quickly; several paladins can work side by side."] = "{area:2627} liegt im äußersten Nordwesten der {zone:1423}, westlich der Tore von {area:2279}. Stell dich in eine grün leuchtende Stelle am Boden (ein {object:179747}; manche liegen in den zerstörten Häusern) und benutze das {item:18752}: Bis zu drei Schreckenstalgeister (Stufe 59-60) erheben sich und greifen an. Ihr {spell:7713} senkt alle deine Werte um 30%: Bekämpfe sie einzeln und benutze {spell:2878}. Die Stellen kehren schnell zurück; mehrere Paladine können Seite an Seite arbeiten.",
 	-- {item:18752} Exorcism Censer
 	["{item:18752}, inside a green patch"] = "{item:18752}, in einer grünen Stelle",
 	-- plural, as words: Terrordale Spirits = {npc:14564} Terrordale Spirit
-	["Terrordale Spirits x25"] = "Terrordale Spirits x25",
+	["Terrordale Spirits x25"] = "Schreckenstalgeister x25",
 
 	-- Step 6: Lord Grayson Shadowbreaker
 	["Lord Grayson takes the censer back."] = "Lord Grayson nimmt das Räuchergefäß zurück.",
@@ -63,9 +63,9 @@ return {
 	-- Step 9: Stratholme Holy Water
 	-- {area:2279} Stratholme · {zone:1423} Eastern Plaguelands
 	-- plural, as words: Stratholme Supply Crates = {object:181085} Stratholme Supply Crate
-	["{area:2279} is a dungeon for a group of five at 58-60, at the north end of the {zone:1423}. Stratholme Supply Crates along the streets of both halves hold the Holy Water, one to three each; they come back after three minutes. Some crates let out a swarm of plagued rats or maggots: be ready. The main gate (the Scarlet half) needs no key."] = "{area:2279} ist ein Dungeon für eine Gruppe von fünf auf Stufe 58-60 am nördlichen Ende der {zone:1423}. Stratholme Supply Crates in den Straßen beider Hälften enthalten das Weihwasser, je ein bis drei; sie kehren nach drei Minuten wieder. Manche Kisten lassen einen Schwarm verseuchter Ratten oder Maden frei: Sei darauf gefasst. Das Haupttor (die scharlachrote Hälfte) braucht keinen Schlüssel.",
+	["{area:2279} is a dungeon for a group of five at 58-60, at the north end of the {zone:1423}. Stratholme Supply Crates along the streets of both halves hold the Holy Water, one to three each; they come back after three minutes. Some crates let out a swarm of plagued rats or maggots: be ready. The main gate (the Scarlet half) needs no key."] = "{area:2279} ist ein Dungeon für eine Gruppe von fünf auf Stufe 58-60 am nördlichen Ende der {zone:1423}. Vorratskisten von Stratholme in den Straßen beider Hälften enthalten das Weihwasser, je ein bis drei; sie kehren nach drei Minuten wieder. Manche Kisten lassen einen Schwarm verseuchter Ratten oder Maden frei: Sei darauf gefasst. Das Haupttor (die scharlachrote Hälfte) braucht keinen Schlüssel.",
 	-- plural, as words: Stratholme Supply Crates = {object:181085} Stratholme Supply Crate
-	["Stratholme Supply Crates, inside"] = "Stratholme Supply Crates, drinnen",
+	["Stratholme Supply Crates, inside"] = "Vorratskisten von Stratholme, drinnen",
 
 	-- Step 10: Grimand Elmore
 	-- {npc:1416} Grimand Elmore · {item:18753} Arcanite Barding
@@ -83,7 +83,7 @@ return {
 	["Enriched Manna Biscuits"] = "Angereicherte Manakekse",
 	-- {object:2160} The Argent Dawn · {object:92525} Argent Dawn · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp · {npc:11536} Quartermaster Miranda Breechlock · {area:2268} Light's Hope Chapel
 	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
-	["{object:2160} quartermasters sell Enriched Manna Biscuits, five for 60 silver, once the {object:92525} is Friendly with you: {npc:10857} at {area:3197} or {npc:11536} at {area:2268}. Scourgestones and the Plaguelands quests raise the standing."] = "Die Rüstmeister von {object:2160} verkaufen Enriched Manna Biscuits, fünf für 60 Silber, sobald die {object:92525} dir freundlich gesinnt ist: {npc:10857} bei {area:3197} oder {npc:11536} bei {area:2268}. Scourgestones und die Quests im Pestland steigern den Ruf.",
+	["{object:2160} quartermasters sell Enriched Manna Biscuits, five for 60 silver, once the {object:92525} is Friendly with you: {npc:10857} at {area:3197} or {npc:11536} at {area:2268}. Scourgestones and the Plaguelands quests raise the standing."] = "Die Rüstmeister von {object:2160} verkaufen angereicherte Manakekse, fünf für 60 Silber, sobald die {object:92525} dir freundlich gesinnt ist: {npc:10857} bei {area:3197} oder {npc:11536} bei {area:2268}. Scourgestones und die Quests im Pestland steigern den Ruf.",
 	-- {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
 	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "Angereicherte Manakekse: {npc:10857}, {area:3197}",

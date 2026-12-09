@@ -8,7 +8,7 @@
 //! every dungeon in the route, and Shortest Path Forever, so no control waits on something missing. A few live in the
 //! window's own chrome (the Menu scale in its header): those are checked there. A later release's control whose
 //! setting this build does not register yet (its row placed ahead of it on purpose), or whose row this build holds
-//! back (its `needs` says no: "Dungeons in my route", 0.4.4's, while Core/Init.lua's dungeon route switch is off), is
+//! back (its `needs` says no: "Dungeons in my route", 0.4.5's, while Core/Init.lua's dungeon route switch is off), is
 //! pending, not lost, until this build is that release (pending_lua).
 
 use forge_addontest::run::{addons_dir, lua_value};
@@ -357,4 +357,211 @@ fn no_setting_s_label_is_a_talent_tree_s_name() {
 	));
 	assert!(out["controls"].as_i64().unwrap() > 300, "every control: {out}");
 	assert_eq!(out["clash"], "", "a setting labelled with a talent tree's name: {out}");
+}
+
+// ---- Retired settings: where they went, and the release notes ----
+
+/// The first release whose retired settings owe a search entry and a line in its release notes: the rule came with
+/// 0.4.5, after 0.4.4 took "Ping what they target" out with neither (#5080). The four retired before it keep their
+/// reason alone.
+const NOTED_FROM: &str = "0.4.5";
+
+/// The text of a release's notes: its CHANGELOG.md section when it has one, else the changelog fragments waiting in
+/// changes/ (the next release's), lower case with every run of white space one space.
+fn release_notes(changelog: &str, fragments: &str, release: &str) -> String {
+	let heading = format!("## {release} ");
+	let text = match changelog.find(&heading) {
+		Some(at) => {
+			let body = &changelog[at + heading.len()..];
+			&body[..body.find("\n## ").unwrap_or(body.len())]
+		}
+		None => fragments,
+	};
+	text.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase()
+}
+
+/// The fragments in changes/ (not in a held-back release's hidden folder), one text.
+fn fragments() -> String {
+	let dir = forge_addontest::run::root().join("changes");
+	let mut names: Vec<_> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().path()).filter(|p| p.extension().is_some_and(|e| e == "md") && !p.ends_with("README.md")).collect();
+	names.sort();
+	names.iter().map(|p| std::fs::read_to_string(p).unwrap()).collect::<Vec<_>>().join("\n")
+}
+
+/// What a retired setting of `manifest` from NOTED_FROM on lacks, against this build's settings window and the
+/// release notes given: its retired entry is `{ release, why, to }`, `to` the id of the control that took its place;
+/// a settings search for its label (from the release's list that had it) finds that control first, and the notes
+/// of the release that retired it name it by that label. -> "id: what", sorted
+fn retired_problems(manifest: &Value, changelog: &str, fragments: &str) -> Vec<String> {
+	let label_of =
+		|id: &str| manifest.as_object().unwrap().iter().filter(|(k, _)| !k.starts_with('_')).flat_map(|(_, list)| list.as_array().unwrap()).find(|e| e["id"] == id).and_then(|e| e["label"].as_str());
+	let mut problems = vec![];
+	let mut asked = vec![];
+	for (id, entry) in manifest["_retired"].as_object().unwrap() {
+		let (Some(release), Some(why)) = (entry["release"].as_str(), entry["why"].as_str()) else {
+			problems.push(format!("{id}: its retired entry needs the release that took it out and why: {entry}"));
+			continue;
+		};
+		if why.is_empty() || version(release) < version(NOTED_FROM) {
+			continue;
+		}
+		let Some(label) = label_of(id) else {
+			problems.push(format!("{id}: no release's list has it, so there is no label a player would search for"));
+			continue;
+		};
+		let Some(to) = entry["to"].as_str() else {
+			problems.push(format!("{id}: \"to\" names no control: a player searching \"{label}\" must find where it went"));
+			continue;
+		};
+		if !release_notes(changelog, fragments, release).contains(&label.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase()) {
+			problems.push(format!("{id}: the release notes of {release} do not name \"{label}\": say it is gone, and where it went"));
+		}
+		asked.push(serde_json::json!({ "id": id, "label": label, "to": to }));
+	}
+	if !asked.is_empty() {
+		let out = run(&format!(
+			r#"
+			local found = {{}}
+			for _, a in ipairs({asked}) do
+				local has = false
+				for _, c in ipairs(homes) do if idOf(c) == a.to then has = true end end
+				local first
+				for _, g in ipairs((O.Search(a.label))) do
+					for _, c in ipairs(g.controls) do
+						if not first and (c.key or c.kind == "binding") then first = idOf(c) end
+					end
+				end
+				found[#found + 1] = {{ id = a.id, has = has, first = first or false }}
+			end
+			emit(found)"#,
+			asked = lua_value(&Value::Array(asked.clone()))
+		));
+		for (a, f) in asked.iter().zip(out.as_array().unwrap()) {
+			let (id, label, to) = (a["id"].as_str().unwrap(), a["label"].as_str().unwrap(), a["to"].as_str().unwrap());
+			if f["has"] != true {
+				problems.push(format!("{id}: \"to\" names {to}, which is no control of this settings window"));
+			} else if f["first"] != to {
+				problems.push(format!("{id}: searching the settings for \"{label}\" finds {} first, not {to}: add \"{label}\" to {to}'s search terms", f["first"].as_str().unwrap_or("nothing")));
+			}
+		}
+	}
+	problems.sort();
+	problems
+}
+
+#[test]
+fn a_retired_setting_keeps_a_search_entry_to_where_it_went_and_a_line_in_its_release_notes() {
+	let manifest: Value = serde_json::from_str(MANIFEST).unwrap();
+	let changelog = std::fs::read_to_string(forge_addontest::run::root().join("CHANGELOG.md")).unwrap();
+	let problems = retired_problems(&manifest, &changelog, &fragments());
+	assert!(problems.is_empty(), "retired settings a player can no longer find:\n{}", problems.join("\n"));
+}
+
+/// A manifest of one release's control, `old.glow` labelled `label`, retired in 0.4.5 for `to`.
+fn retiring(label: &str, to: Option<&str>) -> Value {
+	serde_json::json!({
+		"_retired": { "old.glow": { "release": "0.4.5", "why": "0.4.5 folded it into another setting", "to": to } },
+		"0.3.6": [{ "id": "old.glow", "kind": "toggle", "label": label, "at": ["Integrations > Flight arcade"] }],
+	})
+}
+
+#[test]
+fn a_setting_retired_without_a_search_entry_or_a_release_note_fails_the_check() {
+	let notes = "---\nsection: players\n---\n- Flights: the game picker replaces \"Game on flights\".\n";
+	// Retired with nowhere to go, and with no line in the notes.
+	let none = retired_problems(&retiring("Glow the frobnicator", None), "", "");
+	assert_eq!(none, ["old.glow: \"to\" names no control: a player searching \"Glow the frobnicator\" must find where it went"]);
+	let unnoted = retired_problems(&retiring("Glow the frobnicator", Some("arcade.game")), "", "");
+	assert_eq!(unnoted.len(), 2, "{unnoted:#?}");
+	assert!(unnoted[0].starts_with("old.glow: searching the settings for \"Glow the frobnicator\" finds"), "{}", unnoted[0]);
+	assert!(unnoted[1].contains("the release notes of 0.4.5 do not name \"Glow the frobnicator\""), "{}", unnoted[1]);
+	// Its old label finds another control first.
+	let elsewhere = retired_problems(&retiring("Game on flights", Some("ui.outlevelNotice")), "", notes);
+	assert_eq!(elsewhere, ["old.glow: searching the settings for \"Game on flights\" finds arcade.game first, not ui.outlevelNotice: add \"Game on flights\" to ui.outlevelNotice's search terms"]);
+	// Pointing at a control that is not there.
+	let gone = retired_problems(&retiring("Game on flights", Some("arcade.nothing")), "", notes);
+	assert_eq!(gone, ["old.glow: \"to\" names arcade.nothing, which is no control of this settings window"]);
+	// Found first where it went, and named in the next release's fragments (wrapped as they are): it passes; once
+	// released, its CHANGELOG.md section is what counts.
+	let wrapped = "- Flights: the game picker replaces \"Game on\n  flights\".";
+	assert_eq!(retired_problems(&retiring("Game on flights", Some("arcade.game")), "", wrapped), Vec::<String>::new());
+	let released = "## 0.4.5 (2026-12-20)\n\n- Nothing about it.\n\n## 0.4.4.2 (2026-12-01)\n\n- \"Game on flights\" is new.\n";
+	let missed = retired_problems(&retiring("Game on flights", Some("arcade.game")), released, wrapped);
+	assert_eq!(missed, ["old.glow: the release notes of 0.4.5 do not name \"Game on flights\": say it is gone, and where it went"]);
+	// Retired before the rule: its reason is enough.
+	let mut old = retiring("Glow the frobnicator", None);
+	old["_retired"]["old.glow"]["release"] = "0.4.4".into();
+	assert_eq!(retired_problems(&old, "", ""), Vec::<String>::new());
+}
+
+// ---- The manifest holds every release's window ----
+
+/// This build's release from Polestar's TOC, a candidate's suffix dropped ("0.4.5-rc.1" -> "0.4.5").
+fn build_release() -> String {
+	let toc = std::fs::read_to_string(addons_dir().join("Polestar/Polestar.toc")).expect("Polestar.toc");
+	let line = toc.lines().find(|l| l.starts_with("## Version:")).expect("## Version in Polestar.toc");
+	let v = line.trim_start_matches("## Version:").trim();
+	v.split('-').next().unwrap_or(v).to_string()
+}
+
+/// One control as the manifest lists it.
+fn entry_json(e: &Value) -> String {
+	let at: Vec<String> = e["at"].as_array().unwrap().iter().map(|a| format!("    {a}")).collect();
+	format!("  {{\n   \"id\": {},\n   \"kind\": {},\n   \"label\": {},\n   \"at\": [\n{}\n   ]\n  }}", e["id"], e["kind"], e["label"], at.join(",\n"))
+}
+
+/// The manifest records the window of every release: `_recorded` is this build's release once its controls the
+/// manifest did not have are listed under it. With SETTINGS_CONTROLS_RECORD=1 (docs/RELEASING.md, step 2, after
+/// `forge release version`) the test writes them and `_recorded`; otherwise it fails while a release is unrecorded,
+/// since a setting that release added and a later one drops would go unseen.
+#[test]
+fn the_manifest_records_this_release_s_settings_window() {
+	let release = build_release();
+	let manifest: Value = serde_json::from_str(MANIFEST).unwrap();
+	if std::env::var_os("SETTINGS_CONTROLS_RECORD").is_none() {
+		assert_eq!(
+			manifest["_recorded"].as_str(),
+			Some(release.as_str()),
+			"settings-controls.json does not hold {release}'s settings window yet: run (cd rust && SETTINGS_CONTROLS_RECORD=1 cargo test -p forge-addontest --test addontest the_manifest_records) and commit it"
+		);
+		return;
+	}
+	let known: std::collections::BTreeSet<String> =
+		manifest.as_object().unwrap().iter().filter(|(k, _)| !k.starts_with('_')).flat_map(|(_, l)| l.as_array().unwrap()).filter_map(|e| e["id"].as_str().map(String::from)).collect();
+	let out = run(r#"
+		local seen, list = {}, {}
+		for _, c in ipairs(homes) do
+			local id = idOf(c)
+			local at = table.concat({ c.page and c.page.name or "?", tostring(c.tab or ""), tostring(c.section or "") }, " > ")
+			local e = seen[id]
+			if not e then
+				e = { id = id, kind = c.kind or "toggle", label = tostring(labelOf(c)), at = {} }
+				seen[id] = e
+				list[#list + 1] = e
+			end
+			local dup = false
+			for _, a in ipairs(e.at) do if a == at then dup = true end end
+			if not dup then e.at[#e.at + 1] = at end
+		end
+		table.sort(list, function(a, b) return a.id < b.id end)
+		emit(list)"#);
+	let new: Vec<&Value> = out.as_array().unwrap().iter().filter(|e| !known.contains(e["id"].as_str().unwrap())).collect();
+	let path = forge_addontest::run::root().join("rust/crates/forge-addontest/tests/addontest/settings-controls.json");
+	let mut text = std::fs::read_to_string(&path).unwrap();
+	let recorded = format!(" \"_recorded\": \"{release}\",\n");
+	match text.find(" \"_recorded\": ") {
+		Some(at) => text.replace_range(at..at + text[at..].find('\n').unwrap() + 1, &recorded),
+		None => {
+			let at = text.find(" \"_retired\"").expect("_retired in settings-controls.json");
+			text.insert_str(at, &recorded);
+		}
+	}
+	if !new.is_empty() {
+		assert!(manifest.get(&release).is_none(), "settings-controls.json already lists {release}: add to it by hand");
+		let end = text.trim_end().rfind('}').unwrap();
+		let body = text[..end].trim_end().to_string();
+		text = format!("{body},\n \"{release}\": [\n{}\n ]\n}}\n", new.iter().map(|e| entry_json(e)).collect::<Vec<_>>().join(",\n"));
+	}
+	std::fs::write(&path, text).unwrap();
+	eprintln!("settings-controls.json: {} controls new in {release}", new.len());
 }

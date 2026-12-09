@@ -141,7 +141,7 @@ fn fixture_built(ding: bool) -> BTreeMap<String, names::Built> {
 	let u = names::used_ids(&f.join("Guides.lua"), &f.join("questdb"), &f.join("codex")).unwrap();
 	let [q, n, o, i] = u.ids;
 	let ids: IdSets = [Some(q), Some(n), Some(o), Some(i), None, None, None, None, None];
-	let locales = forge_guide::locales::LOCALE_CODES;
+	let locales = forge_guide::locales::CLIENT_LOCALE_CODES;
 	let mut pfl = locales.to_vec();
 	pfl.push("enUS");
 	let pf = src::load_pfquest_names(&f.join("pfquest"), &pfl).unwrap();
@@ -209,7 +209,7 @@ fn dingdb_is_pinned_a_changed_file_or_another_commit_stops_the_build() {
 
 	let real = src::ding_pin();
 	assert!(real.commit.len() == 40 && real.commit.bytes().all(|c| c.is_ascii_hexdigit()));
-	let mut want: Vec<String> = forge_guide::locales::LOCALE_CODES.iter().map(|l| format!("Ding/DB/Locales/{l}.lua")).collect();
+	let mut want: Vec<String> = forge_guide::locales::CLIENT_LOCALE_CODES.iter().map(|l| format!("Ding/DB/Locales/{l}.lua")).collect();
 	want.push("Ding/DB/CREDITS.md".into());
 	want.sort();
 	assert_eq!(real.files.iter().map(|x| x.0.clone()).collect::<Vec<_>>(), want);
@@ -495,11 +495,14 @@ fn a_build_takes_the_names_the_client_showed_and_credits_them_in_the_notices() {
 #[test]
 fn the_shipped_names_the_client_showed_load_and_each_language_file_is_its_own() {
 	let dir = root().join("data/i18n/names-observed");
-	for l in forge_guide::locales::LOCALE_CODES {
+	for l in forge_guide::locales::CLIENT_LOCALE_CODES {
 		src::load_observed_names(&dir, l).unwrap_or_else(|e| panic!("{e}"));
 	}
 	let zh = src::load_observed_names(&dir, "zhCN").unwrap();
-	assert_eq!(zh.refs.iter().copied().collect::<Vec<_>>(), [1448, 3005, 3133, 3162, 3226, 3236, 3237]);
+	// Each record names the issue or pull request it came from; the list grows with every translation PR, so it is
+	// not pinned here: #1448's records (checked below) are among them.
+	assert!(zh.refs.iter().all(|&r| r > 0), "every ref is an issue number: {:?}", zh.refs);
+	assert!(zh.refs.contains(&1448), "#1448's records load: {:?}", zh.refs);
 	// The client's own names where the web's differ (#1448): Forever renamed both quests "Chastise".
 	assert_eq!(zh.names[0].get(&5641).map(String::as_str), Some("惩击"));
 	assert_eq!(zh.names[0].get(&5645).map(String::as_str), Some("惩击"));

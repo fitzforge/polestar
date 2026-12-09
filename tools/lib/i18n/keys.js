@@ -184,12 +184,13 @@ function talentSpecs(addonDir) {
 }
 
 // The attunement table's notes (data/codex/attunements.json `note`),
-// shown through L[a.note] on the Dungeons Attunement tab and in its guide.
+// shown through L[a.note] on the Dungeons Attunement tab and in its guide,
+// and its `viaWhere` texts, shown through L[s.where] on the guide's item step.
 function attunementNotes(addonDir) {
 	const file = path.join(__dirname, '..', '..', '..', 'data', 'codex', 'attunements.json');
 	if (!fs.existsSync(path.join(addonDir, 'Dungeons', 'Attune.lua')) || !fs.existsSync(file)) return [];
 	const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-	return [...new Set((doc.attunements || []).map((a) => a.note).filter((n) => typeof n === 'string' && n !== ''))];
+	return [...new Set((doc.attunements || []).flatMap((a) => [a.note, a.viaWhere]).filter((n) => typeof n === 'string' && n !== ''))];
 }
 
 function luaFiles(dir, skip) {

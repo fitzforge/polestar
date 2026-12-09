@@ -34,6 +34,7 @@ pitch Swamp of Sorrows first, then north to Southshore, Alterac and Arathi. For 
 step Fly to Darkshire
   fly "Darkshire"
   zone Duskwood
+  sethome "Darkshire" npc 6790            -- Innkeeper Trelayne, Scarlet Raven Tavern: the way back from the Swamp of Sorrows
 
 step The Scythe of Elune
   when onquest 1043
@@ -135,8 +136,9 @@ step Gakin the Darkbinder
 
 step The Binding
   only Warlock
-  tip Gakin the Darkbinder waits in the Slaughtered Lamb's cellar, in the Mage Quarter. Use the Heartswood Core at the summoning circle there and defeat the succubus it calls. If you took What Is Love?, hand him the Wooden Figurine too, place it at the same circle and defeat the incubus.
+  tip Gakin the Darkbinder is in the cellar of the Slaughtered Lamb, in Stormwind's Mage Quarter.
   accept 1739
+  use 6913 quest 1739.1 @39.2,84.4 map 1453 live
   kill 5677 quest 1739.1 @39.2,84.4 live -- Summoned Succubus, at the summoning circle
   turnin 1739                         -- Summon Succubus
   turnin 65602 optional               -- What Is Love?, if you took it
@@ -366,7 +368,7 @@ step Kor'gresh Coldrage
 
 step Foggy MacKreel
   zone Arathi Highlands
-  tip South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge; jump down to him from its north end. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.
+  tip South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, Travel Form, Aspect of the Cheetah, Ghost Wolf, or a Swiftness Potion for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.
   accept 647
 
 step Skuerto

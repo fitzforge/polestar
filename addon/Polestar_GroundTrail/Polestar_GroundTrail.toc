@@ -1,0 +1,35 @@
+## Interface: 16001
+## Title: Polestar Ground Trail
+## Notes: Part of Polestar: the ground trail, sparkles ahead of you along your route. Loaded when you turn it on.
+## Title-deDE: Polestar-Bodenspur
+## Notes-deDE: Teil von Polestar: die Bodenspur, Funken vor dir entlang deiner Route. Wird geladen, wenn du sie einschaltest.
+## Title-esES: Polestar: rastro en el suelo
+## Notes-esES: Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.
+## Title-esMX: Polestar: rastro en el suelo
+## Notes-esMX: Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.
+## Title-frFR: Polestar : traînée au sol
+## Notes-frFR: Fait partie de Polestar : la traînée au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l'activez.
+## Title-koKR: Polestar 지면 길잡이
+## Notes-koKR: Polestar의 일부: 지면 길잡이, 경로를 따라 앞쪽 바닥에 반짝임을 그립니다. 켤 때 불러옵니다.
+## Title-ptBR: Polestar: rastro no chão
+## Notes-ptBR: Parte do Polestar: o rastro no chão, brilhos à sua frente ao longo da rota. Carregado ao ativá-lo.
+## Title-ruRU: Polestar: след на земле
+## Notes-ruRU: Часть Polestar: след на земле, искры впереди вдоль вашего маршрута. Загружается, когда вы его включаете.
+## Title-zhCN: Polestar 地面轨迹
+## Notes-zhCN: Polestar 的组成部分：地面轨迹，沿你的路线在前方地面上闪烁。开启时加载。
+## Title-zhTW: Polestar 地面軌跡
+## Notes-zhTW: Polestar 的一部分：地面軌跡，沿你的路線在前方地面上閃爍。開啟時載入。
+## Author: Polestar; the ground trail by DomGrieco (from his ForeverSparkleTrail)
+## Version: 0.4.5
+## Category: Polestar
+## Group: Polestar
+## LoadOnDemand: 1
+## Dependencies: Polestar
+## X-License: GPL-3.0-only
+## X-Website: https://github.com/fitzforge/polestar
+
+Looks.lua
+Math.lua
+Terrain.lua
+Render.lua
+Intro.lua

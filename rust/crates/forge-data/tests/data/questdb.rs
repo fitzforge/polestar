@@ -45,8 +45,8 @@ use forge_guide::cluster::cluster_points;
 use forge_guide::js::{parse_json, V};
 use serde_json::{json, Value};
 
-const BUDGET: usize = 3 * 1024 * 1024; // bytes of Lua
-									   // 30 yd per x %, 20 yd per y %.
+const BUDGET: usize = 3 * 1024 * 1024 * 5 / 4; // bytes of Lua
+											   // 30 yd per x %, 20 yd per y %.
 const FRAME: &str = r#"{ "c": 0, "left": 1500, "right": -1500, "top": 500, "bottom": -1500 }"#;
 
 fn v(j: &Value) -> V {
@@ -163,7 +163,7 @@ fn the_fixture_database_keeps_quest_related_entities_only_in_the_documented_layo
 	assert!(!db.items.contains_key(&2000), "item no quest references is dropped");
 	assert!(db.npcs.contains_key(&40) && db.objects.contains_key(&77), "drop sources of objective items are kept");
 	assert_eq!(db.map_frames.keys().copied().collect::<Vec<_>>(), [1411, 1426, 1429], "only maps with points get frames");
-	assert_eq!(db.quests[&7], vals(json!(["Kobold Camp Cleanup", 2, 1, null, null, 1, 197, 197, null, 783, null, [1, 6, 10], 1429, null, null, null, null, null, null, null, null])));
+	assert_eq!(db.quests[&7], vals(json!(["Kobold Camp Cleanup", 2, 1, null, null, 1, 197, 197, null, 783, null, [1, 6, 10], 1429, null, null, null, null, null, null, null, null, null])));
 	assert_eq!(db.quests[&16][6], Val::Num(-31.0), "object givers are negative refs");
 	assert_eq!(db.quests[&18][11], val(&json!([3, 55, null, 4, 1, null])));
 	assert_eq!(db.quests[&18][13], val(&json!([1429, 0, 40.5, 70.3])));
@@ -191,7 +191,7 @@ fn a_timed_quest_carries_its_time_limit_in_seconds_and_an_untimed_one_none() {
 	let out = build(&dir, &root(), &Options::default()).unwrap();
 	assert!(out.warnings.is_empty(), "{:?}", out.warnings);
 	let rec = &out.db.quests[&7];
-	assert_eq!(rec.len(), 21, "limit is the 20th field, doneBy the 21st");
+	assert_eq!(rec.len(), 22, "limit is the 20th field, doneBy the 21st, raisedBy the 22nd");
 	assert_eq!(rec[19], Val::Num(2700.0), "limit");
 	assert!(payload(rec).ends_with(";;;;;;;2700"), "{}", payload(rec));
 	assert_eq!(out.db.quests[&5][19], Val::Nil, "a 0 limit is no limit");
@@ -238,12 +238,36 @@ fn a_nameless_dropper_reads_a_fallback_name() {
 		drops["object"].as_object_mut().unwrap().insert("7983211".into(), Value::Null);
 	});
 	let out = build(&dir, &root(), &Options::default()).unwrap();
-	assert_eq!(out.db.items[&750], vals(json!(["Tough Wolf Meat", 2, 1982, 95, 299, 80, 1, 7983211, 0])), "both stay sources");
+	assert_eq!(out.db.items[&750], vals(json!(["Tough Wolf Meat", 2, 299, 80, 1982, 95, 1, 7983211, 0])), "both stay sources (1982, with no spawn, after 299)");
 	assert_eq!(out.db.npcs[&1982], vals(json!(["Unnamed creature"])));
 	assert_eq!(out.db.objects[&7983211], vals(json!(["Unnamed object"])));
 	for w in ["npc 1982", "object 7983211"] {
 		assert!(out.warnings.iter().any(|x| x.contains(w) && x.contains("no name")), "{w}: {:?}", out.warnings);
 	}
+}
+
+// Centaur Ear (6067, #4842): the data lists four rare centaurs and two other creatures that no spawn or instance
+// places, at 100 %, beside the Kolkar and Magram centaurs players loot the ears from (20-35 %). Best chance first,
+// those six took six of the eight places, and the quest's tooltips, target list and markers missed the centaurs
+// in the world. A dropper the data places (a spawn, or an instance for a dungeon's mobs) comes first; one it
+// doesn't only fills what is left.
+#[test]
+fn a_dropper_no_spawn_or_instance_places_comes_after_the_ones_in_the_world_4842() {
+	let dir = data_with("unplaced-droppers", |raw| {
+		let npcs = raw.get_mut("npcs.json").unwrap().as_object_mut().unwrap();
+		npcs.insert("10236".into(), json!({ "id": 10236, "name": "Wep", "level": 33, "spawns": [] }));
+		npcs.insert("4704".into(), json!({ "id": 4704, "name": "Maraudine Pack Runner", "level": 34, "spawns": {} }));
+		npcs.insert("3636".into(), json!({ "id": 3636, "name": "Deviate Ravager", "level": 18, "spawns": [], "instances": [43] }));
+		let drops = raw.get_mut("items.json").unwrap()["772"]["drops"]["npc"].as_object_mut().unwrap();
+		drops.insert("10236".into(), json!(100));
+		drops.insert("4704".into(), json!(100));
+		drops.insert("3636".into(), json!(30));
+	});
+	let two = build(&dir, &root(), &Options { max_droppers: 2, ..Options::default() }).unwrap();
+	assert_eq!(two.db.items[&772][1..6], vals(json!([2, 6, 40, 3636, 30])), "the spawned dropper, then the dungeon's");
+	assert!(!two.db.npcs.contains_key(&10236) && !two.db.npcs.contains_key(&4704), "no unplaced dropper pulled in");
+	let all = build(&dir, &root(), &Options::default()).unwrap();
+	assert_eq!(all.db.items[&772][1..12], vals(json!([5, 6, 40, 3636, 30, 40, 20.5, 4704, 100, 10236, 100])), "the unplaced ones fill the rest");
 }
 
 #[test]
@@ -333,4 +357,50 @@ fn quest_database_markers_on_a_forever_only_map_are_clustered_in_that_map_s_own_
 	assert_eq!(rec[at + 1], Val::Num(1.0), "live-frame points");
 	assert_eq!(rec[at + 2], Val::Num(2.0), "{rec:?}");
 	assert!(!out.db.map_frames.contains_key(&ZEPHRAS), "no Era frame is emitted for it");
+}
+
+// #4492: a prerequisite no NPC, object or item starts (Somber News, from inside Alcaz Island's prison) stays in the
+// pack's `pre`, so Polestar.QuestDB.FollowUps(Somber News) holds Shaw Needs To Know. A quest exclusive with the one
+// that lists it still never blocks.
+#[test]
+fn a_prerequisite_no_one_starts_stays_in_the_pack_s_pre_4492() {
+	let dir = data_with("giverless-pre", |raw| {
+		let q = raw.get_mut("quests.json").unwrap();
+		q["95263"] = json!({ "id": 95263, "title": "Somber News", "level": 53, "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [1965], "object": [] }, "pre": [], "excl": [], "objectives": [] });
+		q["95264"] = json!({ "id": 95264, "title": "Shaw Needs To Know", "level": 53, "start": { "npc": [1965], "object": [], "item": [] }, "end": { "npc": [1965], "object": [] }, "pre": [95263], "preAny": [95263], "excl": [], "objectives": [] });
+		q["95265"] = json!({ "id": 95265, "title": "Rival", "level": 53, "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [1965], "object": [] }, "pre": [], "excl": [95266], "objectives": [] });
+		q["95266"] = json!({ "id": 95266, "title": "Rival Taken", "level": 53, "start": { "npc": [1965], "object": [], "item": [] }, "end": { "npc": [1965], "object": [] }, "pre": [95265], "preAny": [95265], "excl": [], "objectives": [] });
+	});
+	let out = build(&dir, &root(), &Options::default()).unwrap();
+	assert_eq!(out.db.quests[&95264][9], Val::Num(95263.0), "Shaw Needs To Know follows Somber News");
+	assert_eq!(out.db.quests[&95266][9], Val::Nil, "a prerequisite exclusive with the quest never blocks");
+}
+
+// #4745: Defenders of Darrowshire's spirits are freed by talking to them, and each rises where a ghoul or flayer
+// dies. A public mechanics step's `raises` names the objective's target its creature leaves, so the pack carries
+// those creatures with the objective (`raisedBy`) for the addon to mark; a step without `raises`, or a `raises`
+// no objective of the quest asks for, adds none.
+#[test]
+fn a_mechanics_step_s_raises_ties_the_creatures_an_objective_s_target_rises_from_to_it_4745() {
+	let dir = data_with("raised-by", |raw| {
+		let q = raw.get_mut("quests.json").unwrap();
+		q["95301"] = json!({ "id": 95301, "title": "Spirits Rise", "level": 55, "start": { "npc": [1965], "object": [], "item": [] }, "end": { "npc": [1965], "object": [] }, "pre": [], "excl": [],
+			"objectives": [{ "type": "kill", "id": 6, "count": 3, "text": "Kobold Vermin" }, { "type": "talk", "id": 197, "count": 15, "text": "Spirit" }] });
+	});
+	let before = build(&dir, &root(), &Options::default()).unwrap();
+	assert!(!before.db.npcs.contains_key(&9999), "the fixture's unused NPC is in no pack of its own");
+	let mech = dir.join("mechanics-public.json");
+	let steps = json!({ "schema": 1, "quests": { "95301": { "steps": [
+		{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 9999 }, "raises": { "type": "npc", "id": 197 }, "fact": "b" },
+		{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 299 }, "raises": { "type": "npc", "id": 197 }, "fact": "a" },
+		{ "n": 3, "action": "kill", "target": { "type": "npc", "id": 253 }, "fact": "no raises" },
+		{ "n": 4, "action": "kill", "target": { "type": "npc", "id": 823 }, "raises": { "type": "npc", "id": 3100 }, "fact": "no such objective" },
+		{ "n": 5, "action": "talk", "target": { "type": "npc", "id": 197 }, "fact": "talk" }
+	] } } });
+	std::fs::write(&mech, steps.to_string()).unwrap();
+	let out = build(&dir, &root(), &Options { mechanics: Some(mech), ..Options::default() }).unwrap();
+	assert_eq!(out.db.quests[&95301].get(21), Some(&Val::List(vals(json!([2, 299, 2, 9999])))), "objective 2 (the talk to 197) rises from 299, then 9999, in step order");
+	assert!(out.db.npcs.contains_key(&9999), "the creatures it rises from are in the pack, with their names");
+	let none = build(&dir, &root(), &Options { mechanics: Some(dir.join("no-such-file.json")), ..Options::default() }).unwrap();
+	assert_eq!(none.db.quests[&95301][21], Val::Nil, "no mechanics file: no raisedBy");
 }

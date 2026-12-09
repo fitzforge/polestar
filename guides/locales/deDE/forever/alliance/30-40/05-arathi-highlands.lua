@@ -13,10 +13,12 @@ return {
 	-- Step 1: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "Flieg nach {area:42}",
+	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
+	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
 
 	-- Step 2: The Scythe of Elune
 	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery · {zone:1430} Deadwind Pass · {npc:661} Jonathan Carevin
-	["South from {area:42} to the {area:121}, on the way to {zone:1430}: the mound of dirt by the Nightbane worgen (29-31) holds the evidence {npc:661} wants."] = "",
+	["South from {area:42} to the {area:121}, on the way to {zone:1430}: the mound of dirt by the Nightbane worgen (29-31) holds the evidence {npc:661} wants."] = "Südlich von {area:42} bis zum {area:121}, auf dem Weg nach {zone:1430}: der Erdhaufen bei den Nightbane-Worgen (29-31) enthält das Beweismittel, das {npc:661} will.",
 	-- {object:19030} Mound of Dirt
 	["the {object:19030}"] = "das {object:19030}",
 
@@ -100,8 +102,8 @@ return {
 	["{npc:6122} waits in the {object:2164}'s cellar, in the {object:2101}."] = "{npc:6122} wartet in der Keller des {object:2164}, in dem {object:2101}.",
 
 	-- Step 19: The Binding
-	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter · {item:6913} Heartswood Core · {quest:65602} What Is Love? · {item:190309} Wooden Figurine
-	["{npc:6122} waits in the {object:2164}'s cellar, in the {object:2101}. Use the {item:6913} at the summoning circle there and defeat the succubus it calls. If you took {quest:65602}, hand him the {item:190309} too, place it at the same circle and defeat the incubus."] = "{npc:6122} wartet im Keller von {object:2164} in {object:2101}. Benutze {item:6913} am Beschwörungskreis dort und besiege den herbeigerufenen Sukkubus. Wenn du {quest:65602} angenommen hast, gib ihm auch {item:190309}, stelle sie am selben Kreis ab und besiege den Inkubus.",
+	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {zone:1453} Stormwind · {object:2101} Mage Quarter
+	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}."] = "{npc:6122} wartet im Keller des {object:2164}, im {object:2101} von {zone:1453}.",
 	-- {npc:5677} Summoned Succubus
 	["{npc:5677}, at the summoning circle"] = "{npc:5677}, am Beschwörungskreis",
 	-- {quest:65602} What Is Love?
@@ -241,7 +243,7 @@ return {
 	-- Step 51: The Drowned Reef: kill these as you meet them
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: Töte diese, sobald sie dir begegnen",
-	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "Die beiden Wracks liegen in der Bucht westlich der Einbuchtung. Die Karten und Logbücher sind in ihnen; die Edelsteine liegen auf dem Meeresboden ringsherum. Säbelflossen-Naga schwimmen in der gesamten Bucht.\nVorsicht: Die Karten und Logbücher liegen tief in den Wracks: Achte auf deinen Atembalken und komm zwischen ihnen wieder hoch; ein Wasseratmungstrank macht es einfach.",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "{npc:2595}, unter Wasser",
 	-- {item:4492} Elven Gem
@@ -268,8 +270,8 @@ return {
 	["{item:4525}; below ground"] = "{item:4525}; unter der Erde",
 
 	-- Step 54: Foggy MacKreel
-	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe
-	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge; jump down to him from its north end. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "Südwestlich von der Höhle von {npc:2793} zur {area:880}: {npc:2696} steht auf einem zerbrochenen Abschnitt der Brücke; spring von ihrem Nordende zu ihm hinunter. {quest:647} muss {npc:2705} in {area:271} innerhalb von 15 Minuten erreichen: Geh direkt zurück nach {area:320} und flieg nach {area:271}.",
+	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {spell:783} Travel Form · {spell:5118} Aspect of the Cheetah · {spell:519} Ghost Wolf · {item:2459} Swiftness Potion · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe
+	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "",
 
 	-- Step 56: Fly to Southshore
 	-- {area:320} Refuge Pointe
@@ -294,7 +296,7 @@ return {
 	["{area:281}: kill these as you meet them"] = "{area:281}: Töte diese, sobald sie dir begegnen",
 	-- {area:280} Strahnbrad
 	-- plural, as words: Argus Shadow Mages = {npc:2318} Argus Shadow Mage · Crushridge Warmongers = {npc:2287} Crushridge Warmonger · Crushridge Maulers = {npc:2254} Crushridge Mauler · Crushridge Ogres = {npc:2252} Crushridge Ogre
-	["The tomes lie in the ruined keep west of {area:280}; Argus Shadow Mages hold the ruins.\nCareful: Crushridge Warmongers call nearby allies within 15 yd once they fall below half health.\nThe Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and carry the tomes too: pull one at a time, or group up."] = "Die Folianten liegen in der zerstörten Festung westlich von {area:280}; Argus Shadow Mages halten die Ruinen.\nVorsicht: Crushridge Warmongers rufen nahe Verbündete im Umkreis von 15 Metern, sobald sie unter die Hälfte ihrer Gesundheit fallen.\nDie Crushridge Maulers, Mages, Enforcers und Warmongers (36-39) sind Elites; die Crushridge Ogres und Brutes (34-35) nicht und tragen die Folianten ebenfalls: Zieh einzeln, oder bilde eine Gruppe.",
+	["The tomes lie in the ruined keep west of {area:280}; Argus Shadow Mages hold the ruins.\nCareful: Crushridge Warmongers call nearby allies within 15 yd once they fall below half health.\nThe Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and carry the tomes too: pull one at a time, or group up."] = "Die Folianten liegen in der zerstörten Festung westlich von {area:280}; Schattenmagier der Arguswacht halten die Ruinen.\nVorsicht: Crushridge-Kriegstreiber rufen nahe Verbündete im Umkreis von 15 Metern, sobald sie unter die Hälfte ihrer Gesundheit fallen.\nDie Crushridge-Raufer, Crushridge-Magier, Crushridge-Vollstrecker und Crushridge-Kriegstreiber (36-39) sind Elites; die Crushridge-Oger und Crushridge-Schläger (34-35) nicht und tragen die Folianten ebenfalls: Zieh einzeln, oder bilde eine Gruppe.",
 	-- {item:3658} Recovered Tome
 	["{item:3658}: Crushridge ogres"] = "{item:3658}: Crushridge-Oger",
 	-- {item:3659} Worn Leather Book · {object:1760} Weathered Bookcase · {quest:540} Preserving Knowledge
@@ -404,6 +406,7 @@ return {
 	-- ["South along the west coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "Südlich entlang der Westküste zur Bucht der Goblins; Lolo hält auf den Felsen darüber Wache.",
 	-- ["South from the {object:2691}, past {area:314}, to {area:317} in the hills: the Witch Doctors stand among the huts and the Shadow Hunters guard the far end of the valley. Every troll can drop a tusk."] = "Nach Süden vom {object:2691} an {area:314} vorbei nach {area:317} in den Hügeln: Die Hexendoktoren der Witherbark stehen zwischen den Hütten und die Schattenjäger der Witherbark bewachen das hintere Ende des Tals. Jeder Troll kann einen Stoßzahn fallen lassen.",
 	-- ["South from {area:318}, past {area:314}, to {area:317} in the hills: the Witch Doctors stand among the huts and the Shadow Hunters guard the far end of the valley. Every troll can drop a tusk."] = "Nach Süden von {area:318} an {area:314} vorbei nach {area:317} in den Hügeln: Die Hexendoktoren stehen zwischen den Hütten und die Schattenjäger bewachen das hintere Ende des Tals. Jeder Troll kann einen Stoßzahn fallen lassen.",
+	-- ["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge; jump down to him from its north end. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "Südwestlich von der Höhle von {npc:2793} zur {area:880}: {npc:2696} steht auf einem zerbrochenen Abschnitt der Brücke; spring von ihrem Nordende zu ihm hinunter. {quest:647} muss {npc:2705} in {area:271} innerhalb von 15 Minuten erreichen: Geh direkt zurück nach {area:320} und flieg nach {area:271}.",
 	-- ["South-west to the Kirin Tor camp on the lake shore west of {area:279}, just over the border into {area:130}: the {npc:269127} stands there. Archmage Ansirem stands south-east of it, by the dome."] = "Nach Südwesten zum Lager der Kirin Tor am Seeufer westlich von {area:279}, gleich hinter der Grenze in {area:130}: Dort steht {npc:269127}. Erzmagier Ansirem steht südöstlich davon, bei der Kuppel.",
 	-- ["Stay with {npc:2713} while she sneaks into {area:314} and back; Horde orcs jump you on the way."] = "Bleib bei {npc:2713}, während sie sich nach {area:314} und zurück schleicht; Orcs der Horde fallen unterwegs über dich her.",
 	-- ["Subdue the succubus"] = "Bezwinge den Sukkubus",
@@ -432,5 +435,6 @@ return {
 	-- ["{npc:2700}: {npc:1075}'s plea, from 01-hillsbrad-foothills"] = "{npc:2700}: Die Bitte von {npc:1075}, von 01-hillsbrad-foothills",
 	-- ["{npc:2789}: {npc:2793}'s cave comes after {area:327}"] = "{npc:2789}: Die Höhle von {npc:2793} kommt nach {area:327}",
 	-- ["{npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley."] = "{npc:2793}, ein Ogermagier, hält die Höhle am Südende des Witherbark-Tals.",
+	-- ["{npc:6122} waits in the {object:2164}'s cellar, in the {object:2101}. Use the {item:6913} at the summoning circle there and defeat the succubus it calls. If you took {quest:65602}, hand him the {item:190309} too, place it at the same circle and defeat the incubus."] = "{npc:6122} wartet im Keller von {object:2164} in {object:2101}. Benutze {item:6913} am Beschwörungskreis dort und besiege den herbeigerufenen Sukkubus. Wenn du {quest:65602} angenommen hast, gib ihm auch {item:190309}, stelle sie am selben Kreis ab und besiege den Inkubus.",
 	-- ["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455} and train with {npc:258098}. {npc:1573} in the {object:32372} flies to {area:271} too."] = "{zone:1453} hat keinen Schamanenlehrer: Nimm {area:2257} vom {object:28027} nach {zone:1455} und trainiere bei {npc:258098}. {npc:1573} bei {object:32372} fliegt ebenfalls nach {area:271}.",
 }

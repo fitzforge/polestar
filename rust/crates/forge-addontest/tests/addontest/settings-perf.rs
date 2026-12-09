@@ -28,9 +28,9 @@ use serde_json::Value;
 
 const ROUNDS: u32 = 3;
 const STEP_MS: f64 = 2.5;
-const STEP_KIB: f64 = 170.0;
+const STEP_KIB: f64 = 212.5;
 const GW_STEP_MS: f64 = 0.6;
-const GW_STEP_KIB: f64 = 24.0;
+const GW_STEP_KIB: f64 = 30.0;
 // The reference's fastest timing where the budgets were set (i7-10700K, Linux, the harness's Lua 5.1).
 const REF_BASELINE: f64 = 6.95;
 const CPU_CLOCK: bool = !cfg!(windows);

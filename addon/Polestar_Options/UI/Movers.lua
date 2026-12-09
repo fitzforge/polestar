@@ -1512,6 +1512,10 @@ if ns.Maps then
 	pointFormat({ key = "instances", label = L["Instance tracker"], frame = G("PolestarInstanceTracker"), settings = "trackers.instances.scale",
 		enabled = function() return ns.Get("maps.instances") ~= false end,
 		size = function() return 230, 30 end }, "maps.trackerPos", { "TOPRIGHT", -220, -220 })
+	-- The dungeon tracker (UI/DungeonTracker.lua), a compact frame too.
+	pointFormat({ key = "dungeonTracker", label = L["Dungeon tracker"], frame = G("PolestarDungeonTracker"), settings = "trackers.dungeon.scale",
+		enabled = function() return ns.Get("trackers.dungeon.enabled") ~= false end,
+		size = function() return 300, 260 end }, "trackers.dungeon.pos", { "TOPRIGHT", -220, -290 })
 end
 if ns.Party then
 	pointFormat({ key = "party", label = L["Party panel"], frame = G("PolestarPartyPanel"), settings = "trackers.party.scale",
@@ -1543,7 +1547,7 @@ ns.OnInit(function()
 			size = function() return 320, 56 end }, "toasts.transport.point", { "TOP", 0, -72 })
 	end
 	pointFormat({ key = "whileHere", label = L["While you're here"], frame = G("PolestarWhileHereToast"), via = line, settings = "toasts.whilehere.seconds",
-		enabled = own(function() return ns.Get("behavior.whileHere") ~= false end),
+		enabled = own(function() return ns.Get("behavior.whileHere") ~= false and ns.Get("behavior.whileHereToast") ~= false end),
 		size = function()
 			local T = ns.UI and ns.UI.WhileHereToast
 			if T and T.Size then return T.Size() end

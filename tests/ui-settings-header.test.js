@@ -1,7 +1,7 @@
 'use strict';
 // The new settings page's header, "Search first" (addon/Polestar_Options/UI/
 // Grouped.lua, addon/Polestar/Theme/Widgets.lua): a breadcrumb line, then a
-// wide search with the switch, Peek, Fold, Reload UI and the ··· menu; close
+// wide search with the switch, Peek, Fold, the size button, Reload UI and the ··· menu; close
 // in the window's top-right corner, as in every Polestar window;
 // the resets in ··· (each naming its scope), Undo inline beside the title and
 // on the reset rows, and no footer. The current page keeps its own header and
@@ -65,13 +65,13 @@ test('the new page has a breadcrumb line and a search row, and no footer', () =>
 	assert.equal(out.footer, false);
 	assert.ok(out.searchW > out.mainW * 0.5, `the wide search (${out.searchW} of ${out.mainW})`);
 	// The header's Install button, where this window is wide enough for it, stands between the switch and the search.
-	assert.deepEqual(out.tools.filter((t) => t !== 'Install'), ['switch', 'Peek', 'Fold', 'Reload UI', '···']);
+	assert.deepEqual(out.tools.filter((t) => t !== 'Install'), ['switch', 'Peek', 'Fold', 'Settings scale', 'Reload UI', '···']);
 	assert.deepEqual(out.close, ['TOPRIGHT', true, 'TOPRIGHT', -12, -12], 'close in the top-right corner');
 	assert.equal(out.searchLeftOfSwitch, true, 'the search first, left of the switch');
-	assert.equal(out.scale, false, 'Menu scale is in ···, not the header');
+	assert.equal(out.scale, false, 'no scale slider in the header: the size button holds it');
 });
 
-test('··· holds Settings scale, Move frames and the two resets, each naming its scope', () => {
+test('··· holds Move frames and the two resets, each naming its scope', () => {
 	const [out] = run(`
 		Polestar.UI.ShowOptions()
 		O.Select("qualityoflife")
@@ -84,7 +84,7 @@ test('··· holds Settings scale, Move frames and the two resets, each naming i
 		-- "Reset this page…" from ··· names the page on screen.
 		O.Select("questing")
 		modal = nil
-		G.MenuItems()[3].onClick()
+		G.MenuItems()[2].onClick()
 		local menuText = modal and modal.text
 		Polestar.Set("nav.arrowScale", 1.3)
 		O.AskResetAll()
@@ -96,13 +96,13 @@ test('··· holds Settings scale, Move frames and the two resets, each naming i
 		O.frame.HeaderMenu:Click()
 		W.ShowMenu = show
 		emit({ items = items, danger = danger, pageText = pageText, menuText = menuText, allText = allText, opened = opened })`);
-	assert.deepEqual(out.items, ['Settings scale', 'Move frames', 'Reset this page…', 'Reset all settings…']);
+	assert.deepEqual(out.items, ['Move frames', 'Reset this page…', 'Reset all settings…']);
 	assert.deepEqual(out.danger, ['Reset this page…', 'Reset all settings…']);
 	assert.match(out.pageText, /Quality of Life/);
 	assert.match(out.pageText, /Other pages keep theirs/);
 	assert.match(out.menuText, /Questing/, '··· resets the page on screen');
 	assert.match(out.allText, /Default/);
-	assert.equal(out.opened, 3, 'three rows; Menu scale is the menu\'s slider');
+	assert.equal(out.opened, 3, 'three rows, no scale slider (the header\'s size button has it)');
 });
 
 test('the header\'s icon tools are one box and one glyph, on one line at one gap from the pad', () => {
@@ -113,7 +113,7 @@ test('the header\'s icon tools are one box and one glyph, on one line at one gap
 		local chain = {}
 		-- Right to left from the main column's pad: each tool's RIGHT on the LEFT of the one before.
 		local prev = f.Header
-		for _, b in ipairs({ f.HeaderMenu, f.ReloadButton, f.FoldButton, f.PeekButton, G.Switch() }) do
+		for _, b in ipairs({ f.HeaderMenu, f.ReloadButton, f.SizeButton, f.FoldButton, f.PeekButton, G.Switch() }) do
 			local p, rel, rp, x, y = b:GetPoint(1)
 			chain[#chain + 1] = { after = rel == prev, p = p, rp = rp, gap = -x, y = y, w = b:GetWidth(), h = b:GetHeight(),
 				glyph = rawget(b, "Icon") and b.Icon:GetWidth() or false, glyphH = rawget(b, "Icon") and b.Icon:GetHeight() or false }
@@ -128,7 +128,7 @@ test('the header\'s icon tools are one box and one glyph, on one line at one gap
 		assert.deepEqual([t.p, t.rp, t.y], ['RIGHT', 'LEFT', 0], 'on one line');
 		assert.equal(t.gap, 8, 'one gap');
 	}
-	for (const t of out.slice(0, 4)) {
+	for (const t of out.slice(0, 5)) {
 		assert.deepEqual([t.w, t.h], [24, 24], 'one box');
 		assert.deepEqual([t.glyph, t.glyphH], [16, 16], 'one glyph size');
 	}
@@ -158,62 +158,64 @@ test('a profile whose only stored value equals its default has nothing to reset'
 	assert.deepEqual(out, { text: 'Nothing to reset', action: false });
 });
 
-test('Menu scale is a slider in ··· itself: a drag writes ui.menuScale when it ends and leaves the menu open; the rows carry glyphs on one text edge', () => {
+// The size button (W.SizeButton, as the Guides window's): the scale (ui.menuScale, written when the drag ends)
+// and the window's own text size (ui.menuTextSize, on top of the general Text size); it closes with the
+// window, on Escape and on a click outside; right-click resets the scale; the current page has no button.
+test('the settings header\'s size button opens the scale and text size; it closes with the window', () => {
 	const [out] = run(`
 		Polestar.UI.ShowOptions()
 		O.Select("b:guiding")
-		local b = O.frame.HeaderMenu
-		b:Click()
-		local f = b.psSlider
-		local menu = f and f:GetParent()
-		local res = { slider = f ~= nil, open = W.MenuShown(b), inMenu = menu ~= nil and W.MenuShown() and menu:IsShown(),
-			shown = f ~= nil and f:IsShown(), key = f and f.psSpec.key, kind = f and f.psKind }
-		local lo, hi = f.Slider:GetMinMaxValues()
-		res.range = { lo, hi, f.psStep }
-		local before = Polestar.Get("ui.menuScale")
-		local v = (before == 1.2) and 0.9 or 1.2
-		stub.RunScript(f.Slider, "OnMouseDown")
-		f.Slider.value = v
-		stub.RunScript(f.Slider, "OnValueChanged", v, true)
-		res.during = Polestar.Get("ui.menuScale") == before
-		stub.RunScript(f.Slider, "OnMouseUp")
-		res.after = math.abs((Polestar.Get("ui.menuScale") or 0) - v) < 1e-6
-		res.got = Polestar.Get("ui.menuScale")
-		res.stillOpen = W.MenuShown(b) and f:IsShown()
-		res.value = f.Value:GetText()
-		-- The rows under it: a glyph each, their text on the slider label's edge.
-		local _, _, _, sx = f:GetPoint(1)
-		local rows = {}
-		for _, r in ipairs(menu.rows) do
-			if r:IsShown() then
-				local _, _, _, rx, ry = r:GetPoint(1)
-				local _, _, _, tx = r.Text:GetPoint(1)
-				rows[#rows + 1] = { text = r.Text:GetText(), icon = r.Icon:IsShown(), textX = rx + tx, top = -ry }
-			end
-		end
-		res.sliderX, res.rows, res.sliderH = sx, rows, f:GetHeight()
-		-- Another list in the shared menu leaves the slider out.
-		W.ShowMenu(b, { { text = "Other" } })
-		stub.RunScript(f, "OnUpdate", 0)
-		res.otherHides = not f:IsShown()
-		W.HideMenu()
+		local f = O.frame
+		local b = f.SizeButton
+		local res = { shown = b:IsShown() }
+		b:Click("LeftButton")
+		local pop = b.Sizes
+		res.open = pop:IsShown()
+		res.rows = { pop.rows.scale ~= nil, pop.rows.text ~= nil }
+		local s = pop.rows.scale
+		res.scaleRange = { s.Slider:GetMinMaxValues() }
+		res.textRange = { pop.rows.text.Slider:GetMinMaxValues() }
+		local tip = pop.rows.text.psTipFn and pop.rows.text.psTipFn(pop.rows.text)
+		res.textTip = tip and tip[1] or false
+		-- Its text: the general size times its own.
+		local T = Polestar.Theme
+		Polestar.Set("ui.textSize", 1.2)
+		Polestar.Set("ui.menuTextSize", 1.1)
+		res.k = T.TextScale("ui.menuTextSize")
+		Polestar.Set("ui.menuTextSize", 1.5)
+		res.capped = T.TextScale("ui.menuTextSize")
+		Polestar.Set("ui.textSize", nil)
+		Polestar.Set("ui.menuTextSize", nil)
+		-- A click outside, then Escape's list, then the window closing.
+		pop.Catcher:Click()
+		res.outside = not pop:IsShown()
+		local esc = false
+		for _, n in ipairs(UISpecialFrames or {}) do if _G[n] == pop then esc = true end end
+		res.escape = esc
+		b:Click("LeftButton")
+		f:Hide()
+		res.withWindow = not pop:IsShown()
+		Polestar.UI.ShowOptions()
+		Polestar.Set("ui.menuScale", 1.2)
+		b:Click("RightButton")
+		res.reset = Polestar.Get("ui.menuScale")
+		-- The current page: no button (its header keeps the scale slider).
+		O.Grouped.SetOn(false)
+		res.current = { b:IsShown(), f.HeaderTools:IsShown() }
 		emit(res)`);
-	assert.equal(out.slider, true, 'a slider row in the menu');
-	assert.equal(out.open, true);
-	assert.equal(out.inMenu, true, 'a part of the open menu');
 	assert.equal(out.shown, true);
-	assert.equal(out.key, 'ui.menuScale');
-	assert.equal(out.kind, 'slider');
-	assert.deepEqual(out.range, [0.7, 1.4, 0.05]);
-	assert.equal(out.during, true, 'nothing written during the drag (it rescales the menu)');
-	assert.equal(out.after, true, 'written when the drag ends');
-	assert.equal(out.stillOpen, true, 'the menu stays open');
-	assert.match(out.value, /^\d+%$/);
-	assert.deepEqual(out.rows.map((r) => r.text), ['Move frames', 'Reset this page…', 'Reset all settings…']);
-	assert.ok(out.rows.every((r) => r.icon), 'each row has its glyph');
-	assert.ok(out.rows.every((r) => r.textX === out.sliderX), 'every text on the slider label\'s edge');
-	assert.ok(out.rows[0].top >= out.sliderH, 'the rows under the slider');
-	assert.equal(out.otherHides, true, 'another list in the menu leaves it out');
+	assert.equal(out.open, true);
+	assert.deepEqual(out.rows, [true, true], 'the scale and the text size');
+	assert.deepEqual(out.scaleRange, [0.7, 1.4]);
+	assert.deepEqual(out.textRange, [0.5, 1.5]);
+	assert.equal(out.textTip, "The settings window's text: it multiplies Polestar's general text size.", 'its tooltip says it multiplies the general size');
+	assert.ok(Math.abs(out.k - 1.32) < 1e-6, `on the general size: ${out.k}`);
+	assert.equal(out.capped, 1.5, 'held at 150 % together');
+	assert.equal(out.outside, true, 'a click outside closes it');
+	assert.equal(out.escape, true, 'listed for Escape');
+	assert.equal(out.withWindow, true, 'it goes with the window');
+	assert.equal(out.reset, 1, 'right-click resets the scale');
+	assert.deepEqual(out.current, [false, true], 'the current page keeps its header slider, no button');
 });
 
 test('search with no hits says "No settings match" and offers Clear', () => {
@@ -304,6 +306,25 @@ test('inline Undo restores a page reset, then leaves after 10 s', () => {
 	assert.equal(out.rowLeft, false);
 });
 
+test('a row\'s Undo link stands after its (i), not on it', () => {
+	const [out] = run(`
+		Polestar.UI.ShowOptions()
+		Polestar.Set("nav.upcomingPins", true)
+		O.Select("mappins", L["Pins"])
+		Polestar.Set("nav.stepFadeTo", 0.6)
+		O.ResetPage(O.page)
+		local found, after = false, false
+		for c, w in pairs(O.view.cache) do
+			if type(c) == "table" and c.key == "nav.stepFadeTo" and rawget(w, "UndoB") and w.UndoB:IsShown() then
+				found = true
+				after = select(2, w.UndoB:GetPoint(1)) == w.Info
+			end
+		end
+		emit({ found = found, after = after })`);
+	assert.equal(out.found, true, 'the reset row shows its Undo');
+	assert.equal(out.after, true, 'anchored after the (i)');
+});
+
 test('the current page keeps its footer and builds no ···', () => {
 	const [out] = run(`
 		Polestar.UI.ShowOptions("guide")
@@ -339,10 +360,10 @@ test('in the Changed view, Reset this page… is off and LB / RB step on from th
 		Polestar.UI.ShowOptions()
 		-- The tab by name: another tab may stand first on the page.
 		O.Select("questing", "Quests")
-		local onPage = G.MenuItems()[3].disabled or false
+		local onPage = G.MenuItems()[2].disabled or false
 		Polestar.Set("nav.arrowScale", 1.3)
 		G.Filter("changed")
-		local item = G.MenuItems()[3]
+		local item = G.MenuItems()[2]
 		local inView = { text = item.text, disabled = item.disabled or false }
 		G.StepTab(1)
 		local p, t = G.Current()

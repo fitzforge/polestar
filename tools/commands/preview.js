@@ -148,6 +148,35 @@ M.barContainers = { C }
 Polestar.QoL.XPMark.Refresh()`;
 }
 
+// The XP bar's completed quest XP (QoL/QuestXP.lua): four quests ready to hand in at level 54, 41,000 of 112,800 XP;
+// Blackrock Depths' two left out from the bar's right-click menu. open: "menu" (right-clicked) or "tooltip" (hovered).
+function questXPScene(open) {
+	return `${xpBarScene(55, 0.36)}
+UnitLevel = function() return 54 end
+local ids = { 4136, 4201, 3981, 4241 }
+local titles = { [4136] = "Ribbly Screwspigot", [4201] = "The Love Potion", [3981] = "Commander Gor'shak", [4241] = "Marshal Windsor" }
+local rewards = { [4136] = 5450, [4201] = 5450, [3981] = 4350, [4241] = 5450 }
+C_QuestLog = C_QuestLog or {}
+UnitXP = function() return 41000 end
+UnitXPMax = function() return 112800 end
+C_QuestLog.GetNumQuestLogEntries = function() return #ids end
+C_QuestLog.GetInfo = function(i) return { questID = ids[i], title = titles[ids[i]] } end
+C_QuestLog.IsOnQuest = function(id) return titles[id] ~= nil end
+C_QuestLog.ReadyForTurnIn = function(id) return titles[id] ~= nil end
+C_QuestLog.GetTitleForQuestID = function(id) return titles[id] end
+C_QuestLog.GetQuestObjectives = function() return {} end
+GetQuestLogRewardXP = function(id) return rewards[id] end
+GetAppropriateTooltip = function() return GameTooltip end
+local bar = StatusTrackingBarManager.barContainers[1].bars[4]
+local P = Polestar.QoL.QuestXP
+Polestar.QoL.QuestXP.frame = nil
+P.Refresh()
+P.frame:SetSize(565, 11)
+Polestar.QoL.XPMark.Refresh()
+P.SetCounted(3981, false); P.SetCounted(4241, false)
+${open === 'menu' ? 'stub.RunScript(bar, "OnMouseUp", "RightButton")' : 'preview.enableTooltips(); stub.RunScript(bar, "OnEnter")'}`;
+}
+
 const FONT_FILES = ['OpenSans-Regular.ttf', 'OpenSans-Bold.ttf', 'Inter-Regular.ttf', 'Inter-Medium.ttf', 'Inter-SemiBold.ttf', 'FiraSans-Regular.ttf', 'FiraSans-Medium.ttf', 'FiraSans-SemiBold.ttf'];
 // Fonts the preview cannot ship (EllesmereUI's, the client's) are set in the
 // nearest Inter weight; widths are measured in the same face that is drawn.
@@ -365,6 +394,68 @@ function raresScene(script) {
 const RARES_FILES = [...FILES, 'Rares/Rares.xml'];
 // The founder's card needs QoL's buttons for its Target button (Buttons.FounderMacro).
 const FOUNDER_FILES = [...FILES, 'QoL/QoL.xml', 'Rares/Rares.xml'];
+// Free mode scenes (panel.free): the synthetic Codex the Free mode addontests
+// use (tests/fixtures/codex/free-mode.json: Hale's Reach and Merrow Fields) and
+// a quest log of six quests in it, three ready to hand in (two of them to
+// Marshal Hale) and three under way: a level 20 Human Warrior at Marshal
+// Hale's camp. Free mode's folder loads as the page shows.
+let freePack = null;
+function freeStub() {
+	if (!freePack) freePack = writeCodexPack(JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'codex', 'free-mode.json'), 'utf8')));
+	return freePack.stubLua;
+}
+const FREE_SETUP = `uistub.player.level, uistub.player.race, uistub.player.class, uistub.player.faction = 20, "Human", "WARRIOR", "Alliance"
+UnitRace = function() return "Human", "Human", 1 end
+UnitFactionGroup = function() return "Alliance", "Alliance" end
+UnitLevel = function() return 20 end
+local K = Polestar.Compat
+local HELD = { 7003, 7001, 7007, 7002, 7004, 7101 }
+local TITLE = { [7001] = "Gnoll Trouble", [7002] = "Boar Hunt", [7003] = "Lurkers in the Marsh", [7004] = "Ogre Menace", [7007] = "Gnoll Bounty", [7101] = "Merrow's Errand" }
+local LEVEL = { [7001] = 20, [7002] = 21, [7003] = 19, [7004] = 26, [7007] = 20, [7101] = 20 }
+local READY = { [7001] = true, [7007] = true, [7101] = true }
+local OBJ = {
+	[7002] = { { text = "Boar Tusk: 2/4", numFulfilled = 2, numRequired = 4, finished = false } },
+	[7003] = { { text = "Marsh Lurker slain: 1/6", numFulfilled = 1, numRequired = 6, finished = false } },
+	[7004] = { { text = "Highland Ogre slain: 0/3", numFulfilled = 0, numRequired = 3, finished = false } },
+}
+K.GetLogQuests = function() return HELD end
+K.IsOnQuest = function(id) return TITLE[id] ~= nil end
+K.GetQuestTitle = function(id) return TITLE[id] end
+K.GetQuestLevel = function(id) return LEVEL[id] end
+K.IsQuestReadyForTurnIn = function(id) return READY[id] == true end
+K.GetQuestObjectives = function(id) return OBJ[id] or {} end
+K.ObjectiveLabel = function(text) return ((text or ""):gsub("%s*:%s*%d+%s*/%s*%d+%s*$", "")) end
+-- The fixture's maps are 2,000 yards across (20 a map percent), Merrow Fields 3,000 yards east of Hale's Reach.
+K.MapToWorld = function(map, x, y) if not (map and x and y) then return nil end return 1, x * 20 + (map == 9002 and 3000 or 0), y * 20 end
+K.GetPlayerLevel = function() return 20 end
+QuestDifficultyColors = { impossible = { r = 1, g = 0.1, b = 0.1 }, verydifficult = { r = 1, g = 0.5, b = 0.25 }, difficult = { r = 1, g = 0.82, b = 0 },
+	standard = { r = 0.25, g = 0.75, b = 0.25 }, trivial = { r = 0.5, g = 0.5, b = 0.5 } }
+K.GetPlayerMapPosition = function() return 9001, 50, 50 end
+local MAPS = { [9001] = "Hale's Reach", [9002] = "Merrow Fields" }
+K.MapName = function(id) return MAPS[id] end
+Polestar.Free.Load()`;
+function freeScene(script) {
+	return `${FREE_SETUP}\nPolestar.UI.ShowPicker()\n${script}`;
+}
+// Free mode on (its tab stands in for the Engine's), Ogre Menace left out,
+// turning it off goes back to the leveling guide.
+const FREE_ON = `Polestar.Free.LeaveOut(7004, true); Polestar.Free.IsOn = function() return true end; Polestar.Free.ReturnTitle = function() return "Hillsbrad Foothills (20-25)" end`;
+// The Free mode section on one of its pages: "main", "quests" or "about".
+const freePage = (page) => `Polestar.UI.ShowFreeMode("${page}")`;
+// The guide window in Free mode: a leveling tab and Free mode's, its first
+// step the two hand-ins at Marshal Hale with why they come first, and the
+// line Free mode's start shows once.
+const FREE_TAB = `local U = uistub.guides
+local map = U[uistub.elwynn].zone
+U["lookup/free/log"] = { id = "lookup/free/log", pack = "lookup", title = "Free mode", category = "Lookup", steps = {
+	{ title = "Marshal Hale", chosen = "Why first: 2 hand-ins at one stop \\194\\183 most XP for the trip", goals = {
+		{ t = "turnin", verb = "Turn in", subject = "Gnoll Trouble", subjectKind = "quest", quest = 7001, npc = 5001, npcName = "Marshal Hale", map = map, x = 48.9, y = 41.6, status = "active" },
+		{ t = "turnin", verb = "Turn in", subject = "Gnoll Bounty", subjectKind = "quest", quest = 7007, npc = 5001, npcName = "Marshal Hale", map = map, x = 48.9, y = 41.6, status = "pending" },
+	} },
+	{ title = "Boar Hunt", goals = { { t = "note", text = "Step 2", status = "pending" } } },
+} }
+uistub.openTabs({ { uistub.elwynn, 3 }, { "lookup/free/log", 1 } }, 2)
+Polestar.Fire("FREE_MODE", true)`;
 // The Characters scene (panel.alts): three characters of this account, the
 // one playing live and two as of their last logout (names, places and
 // numbers are samples written for the preview).
@@ -480,6 +571,14 @@ local function copy(id, newId, k, v) local g = {} for key, val in pairs(U[id]) d
 U["forever/alliance/dwarf-gnome/01-dun-morogh"].races = { "Dwarf" }
 copy("forever/alliance/dwarf-gnome/01-dun-morogh", "forever/alliance/gnome/01-dun-morogh", "races", { "Gnome" })
 copy("forever/alliance/skyborne/01-zephras-isle", "forever/horde/skyborne/01-zephras-isle", "faction", "Horde")`;
+// Tanaris (Alliance) at its shipped levels and Shen'dralas, both factions' detour, for a level 46 Human with the guide
+// menu on Leveling (PICKER_SETUP's guides). The stub client's Compat answers nil for what it does not model: the
+// player's faction is uistub.player's.
+const ROUTE_LEVELS = `U["forever/alliance/40-50/04-tanaris"].minLevel, U["forever/alliance/40-50/04-tanaris"].maxLevel = 46, 48
+add("forever/40-50/shendralas", "Shen'dralas", nil, 45, 45, "Shen'dralas", 1444, 12)
+uistub.player.level = 46
+Polestar.Compat.GetPlayerFaction = function() return uistub.player.faction end
+Polestar.UI.ShowPicker(); Polestar.UI.Picker.SetCategory("Leveling")`;
 // Step pictures (GUIDE_FORMAT.md, `image`) on two sample steps, the field
 // step's beside its tip and one without a tip. A community addon ships its
 // own screenshots; the preview draws Polestar's own textures in their place.
@@ -524,6 +623,12 @@ const PAD_UI = ['PolestarPadRing', 'PolestarPadHints', 'PolestarPadBadge'];
 const PAD_GUIDE = [...GUIDE, ...PAD_UI];
 const PAD_OPTIONS = [...OPTIONS, ...PAD_UI];
 const HOVER = 'PolestarGuideFrame.IsMouseOver = function() return true end; Polestar.UI.GuideFrame.HoverIn()';
+// Step 3 with a Use row (the Toxin Extractor, `have` of them in the bags; the client's icons, item 750 none held):
+// the items' own icons on their rows (UI/RowItems.lua, #4991).
+const ROW_ITEMS = (have) => `table.insert(uistub.guides[uistub.elwynn].steps[3].goals, 4, { t = "use", verb = "Use", subject = "Toxin Extractor", subjectKind = "item", item = 900, quest = 7,
+	text = "Use Toxin Extractor", progress = { cur = 2, max = 5 }, map = 1429, x = 47.0, y = 36.0, status = "active" })
+Polestar.Compat.ItemIcon = function(id) return ({ [900] = 134776, [750] = 133970 })[id] end
+Polestar.Compat.GetItemCount = function(id) return id == 900 and ${have} or 0 end`;
 // One "While you're here" row: step 7's Kobold Workers, 60 yd away.
 const WHILE_HERE = 'local v = { step = 7, index = 1, here = "goal", yards = 60 }; for k, x in pairs(uistub.goal(7, 1)) do if v[k] == nil then v[k] = x end end; Polestar.Engine.GetWhileHereList = function() return { v } end; Polestar.UI.GuideFrame.HereChanged(); stub.advance(1)';
 const RECORDER = `stub.addonsLoaded.Polestar_Recorder = true
@@ -992,6 +1097,97 @@ stub.advance(0.5)`;
 function minimapRouteScene(script) {
 	return questScene(['Minimap'], script, undefined, ROUTE_FILES);
 }
+// Gathering areas (Polestar 0.4.4; docs/GUIDE_FORMAT.md "Gathering areas"): the real Engine picks an area for the
+// character (safe for their level, a starting area's own only while they are new), the zone map shades its outline
+// and dots its node spots (the minimap the dots), and inside it the arrow says what to roam for. The outlines go
+// round the generated guides' node spots (guides/forever/professions/) as the compiler turns `area` lines into
+// candidates (`poly`, `dots`, the middle of the outline's box as x, y).
+// place: the zone (frame: its Era bounds); goal: the step's goal (Lua fields); areas: { name, lvl, poly, dots,
+// extra } each; at: where the player walks.
+function areaCandidate(a, map) {
+	const xs = a.poly.map((p) => p[0]);
+	const ys = a.poly.map((p) => p[1]);
+	const pts = (list) => list.map((p) => p.join(',')).join(';');
+	return `{ map = ${map}, x = ${(Math.min(...xs) + Math.max(...xs)) / 2}, y = ${(Math.min(...ys) + Math.max(...ys)) / 2}, f = "e", faction = "H", lvl = { min = ${a.lvl}, max = ${a.lvl} }, `
+		+ `lap = 300, ${a.gain ? `gain = ${a.gain}` : 'yield = 10'}, count = ${a.count || 12}, area = "${a.name}", poly = "${pts(a.poly)}", dots = "${pts(a.dots)}"${a.extra ? `, ${a.extra}` : ''} }`;
+}
+function areaTrack(place, { race, level, title, goal, areas, at }) {
+	return `local w = stub.world
+Polestar.RegisterMapFrames({ era = { [${place.map}] = { ${place.frame} } } })
+w.race, w.raceName, w.faction = "${race}", "${race}", "Horde"
+w.setLevel(${level})
+Polestar.Set("nav.travel", false)
+local names = { [2770] = "Copper Ore", [2835] = "Rough Stone", [2447] = "Peacebloom", [765] = "Silverleaf" }
+local itemName = Polestar.Compat.GetItemName
+Polestar.Compat.GetItemName = function(id) return names[id] or itemName(id) end
+Polestar.RegisterPack({ addon = "Polestar_Preview", id = "preview", format = 1, title = "Preview", author = "Polestar", version = "1", license = "GPL-3.0-only" })
+Polestar.RegisterGuide({ id = "preview/areas", pack = "preview", title = "${title}", category = "Professions", minLevel = 1, maxLevel = 60, zone = ${place.map}, steps = {
+	{ title = "${title}", goals = { { ${goal}, candidates = { ${areas.map((a) => areaCandidate(a, place.map)).join(', ')} } } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+Polestar.Engine.SetGuide("preview/areas")
+stub.advance(0.3)
+${at.map(([x, y]) => `w.moveTo(${place.map}, ${x}, ${y}); stub.advance(1)`).join('\n')}`;
+}
+const MULGORE = { map: 1412, name: 'Mulgore', frame: 'c = 1, left = 2047.917, right = -3089.583, top = -272.917, bottom = -3697.917', player: { x: 45.5, y: 83.8 } };
+// Mining in Mulgore: Mining 1-50 (the Mining guide's), a level 3 Tauren on Red Cloud Mesa, its starting area's own,
+// never the zone's level 9 area by the Venture Co. mine.
+const AREA_MINING = areaTrack(MULGORE, {
+	race: 'Tauren', level: 3, title: 'Copper (1-50)',
+	goal: 't = "skill", skill = "Mining", skillLine = 186, level = 50',
+	areas: [
+		{ name: 'Red Cloud Mesa', lvl: 2, gain: 5.6, extra: 'starter = true, items = "2770,2835"',
+			poly: [[40.4, 82.3], [41.5, 78.9], [50.0, 87.4], [49.7, 93.6]], dots: [[49.0, 92.8], [49.2, 87.7], [41.8, 79.8], [41.2, 82.0], [43.2, 81.6], [44.0, 83.0], [46.5, 86.0], [47.0, 85.2], [47.6, 89.9]] },
+		{ name: 'The Venture Co. Mine', lvl: 9, gain: 6, extra: 'items = "2770,2835"',
+			poly: [[56.0, 38.4], [59.3, 30.3], [66.0, 38.1], [61.7, 51.6]], dots: [[62.7, 41.1], [61.1, 40.1], [61.5, 51.0], [57.6, 43.0], [56.6, 40.4], [56.9, 38.6], [57.9, 35.4], [59.3, 30.9], [61.2, 36.6], [65.5, 38.2]] },
+	],
+	at: [[45.5, 83.8], [45.0, 84.2]],
+});
+// Mining in Durotar: a level 7 Orc, past the Valley of Trials' starting area, mining by Razor Hill.
+const DUROTAR = { map: 1411, name: 'Durotar', frame: 'c = 1, left = -1962.5, right = -7250, top = 1808.333, bottom = -1716.667', player: { x: 50.0, y: 68.0 } };
+const AREA_MINING_DUROTAR = areaTrack(DUROTAR, {
+	race: 'Orc', level: 7, title: 'Copper (1-50)',
+	goal: 't = "skill", skill = "Mining", skillLine = 186, level = 50',
+	areas: [
+		{ name: 'Valley of Trials', lvl: 2, gain: 8, extra: 'starter = true, items = "2770"',
+			poly: [[39.6, 70.9], [40.0, 65.6], [44.0, 64.0], [45.9, 71.5]], dots: [[45.6, 70.8], [44.6, 69.6], [43.0, 71.6], [40.3, 70.7], [40.2, 68.6], [40.0, 65.9], [41.6, 66.2]] },
+		{ name: 'Razor Hill', lvl: 7, gain: 11.8, extra: 'near = true, items = "2770,2835"',
+			poly: [[45.5, 66.3], [50.4, 62.7], [53.0, 64.0], [52.4, 75.6], [47.5, 72.0]], dots: [[45.8, 66.6], [50.5, 63.1], [52.1, 75.1], [51.2, 68.4], [48.9, 70.3], [50.6, 72.8]] },
+	],
+	at: [[49.0, 68.0], [49.5, 68.4]],
+});
+// Herbalism in Durotar: Peacebloom and Silverleaf until 15 (the Herbalism guide's), a level 1 Orc in the Valley of
+// Trials, the starting area's own, beside the zone's level 3 area.
+const HERB_DUROTAR = { ...DUROTAR, player: { x: 42.7, y: 72.7 } };
+const AREA_HERBS = areaTrack(HERB_DUROTAR, {
+	race: 'Orc', level: 1, title: 'Peacebloom and Silverleaf (1-15)',
+	goal: 't = "skill", skill = "Herbalism", skillLine = 182, level = 15',
+	areas: [
+		{ name: 'Valley of Trials', lvl: 1, gain: 8, count: 14, extra: 'starter = true, items = "2447,765"',
+			poly: [[41.2, 73.4], [42.6, 63.6], [45.1, 66.8], [44.6, 73.0]], dots: [[41.7, 72.9], [43.7, 72.5], [44.2, 70.3], [44.6, 67.3], [43.0, 64.2], [42.4, 69.1]] },
+		{ name: 'Razor Hill', lvl: 3, gain: 12.3, count: 11, extra: 'near = true, items = "2447,765"',
+			poly: [[39.6, 68.0], [44.0, 63.8], [51.4, 66.5], [45.6, 71.6]], dots: [[40.1, 68.1], [45.3, 71.0], [51.0, 66.8], [44.6, 67.3], [47.9, 68.2]] },
+	],
+	at: [[42.7, 72.7], [43.1, 72.4]],
+});
+// Skinning in Mulgore: beasts of level 1-6 until 50 (the Skinning guide's), a level 2 Tauren on the plains below
+// Bloodhoof Village (beasts of level 1-3), not the level 3 area to the south.
+const SKIN_MULGORE = { ...MULGORE, player: { x: 48.6, y: 80.6 } };
+const AREA_SKINS = areaTrack(SKIN_MULGORE, {
+	race: 'Tauren', level: 2, title: 'Beasts of level 1-6 (1-50)',
+	goal: 't = "skill", skill = "Skinning", skillLine = 393, level = 50',
+	areas: [
+		{ name: 'Bloodhoof Village', lvl: 1, gain: 62.7, count: 22, extra: 'near = true, levels = { min = 1, max = 3 }, items = "2318,2934"',
+			poly: [[42.6, 81.4], [45.0, 73.4], [50.0, 77.4], [53.8, 85.8], [45.0, 85.6]], dots: [[53.4, 85.7], [52.0, 81.9], [49.6, 77.7], [47.3, 75.6], [45.0, 73.8], [46.5, 78.8], [43.0, 81.3], [45.2, 85.1]] },
+		{ name: 'Red Cloud Mesa', lvl: 3, gain: 89.3, count: 18, extra: 'levels = { min = 2, max = 6 }, items = "2318,2934"',
+			poly: [[45.0, 88.6], [49.2, 80.0], [59.4, 89.1], [52.7, 90.6]], dots: [[52.7, 89.4], [48.6, 90.1], [45.4, 88.6], [50.4, 86.1], [49.4, 80.4], [54.0, 82.4], [56.2, 86.3], [59.0, 89.1]] },
+	],
+	at: [[48.6, 80.6], [48.9, 80.2]],
+});
+function areaScene(root, script = AREA_MINING, place = MULGORE) {
+	const prefix = root === 'PolestarNavArrow' ? 'Polestar.Set("nav.arrowScale", 1.6)\n' : '';
+	return questScene([root], `${prefix}${script}`, place, ROUTE_FILES);
+}
 // The route line's three looks (nav.lineStyle) on one route: a walk bending
 // along its path to the guide pin, then a flight on (its own colour, dashed
 // in the line style). The geometry stands in for Nav's (Nav.GetRouteGeometry)
@@ -1162,12 +1358,10 @@ leveling("preview/whirlwind", "Alterac Mountains", 1416, "Alterac Mountains", {
 	} },
 })
 uistub.player.race, uistub.player.level = "NightElf", 20`;
-// The class quest heads-up (UI/ClassToast.lua) on the guide window: an Orc
-// Warlock levelling in Durotar reaches 10 (the Voidwalker; a class guide for
-// it opens in a tab), and an Undead one in Tirisfal (no class guide: "Show
-// me" points the arrow at Ageron Kargal). Steps written for the preview.
-const CLASS_TOAST = `local function G(t, f) f.t = t; return f end
-local MAPS = { [1411] = "Durotar", [1420] = "Tirisfal Glades" }
+// The heads-up card's scene (UI/ClassToast.lua): a Durotar guide on the
+// guide window. Steps written for the preview.
+const TOAST_SCENE = `local function G(t, f) f.t = t; return f end
+local MAPS = { [1411] = "Durotar" }
 local mapName = Polestar.Compat.GetMapName
 Polestar.Compat.GetMapName = function(id) return MAPS[id] or mapName(id) end
 local function add(g) uistub.guides[g.id] = g; table.insert(uistub.order, g.id) end
@@ -1178,22 +1372,9 @@ add({ id = "preview/durotar", pack = "guides", title = "Durotar", faction = "Hor
 		G("collect", { verb = "Collect", subject = "Thunder Lizard Horn", subjectKind = "item", item = 5143, progress = { cur = 3, max = 6 }, map = 1411, x = 39.6, y = 26.4, status = "active" }),
 	} },
 	{ title = "Razor Hill", goals = { G("turnin", { verb = "Turn in", subject = "Lizard Horns", subjectKind = "quest", quest = 815, npc = 3139, npcName = "Gar'Thok", map = 1411, x = 51.9, y = 43.5, status = "pending" }) } },
-	{ title = "Orgrimmar", only = { classes = { "WARLOCK" } }, goals = { G("accept", { verb = "Accept", subject = "Gan'rul's Summons", subjectKind = "quest", quest = 1506, npc = 3294, npcName = "Ophek", map = 1411, x = 54.4, y = 41.3, status = "pending" }) } },
-} })
-add({ id = "preview/class/warlock-voidwalker", pack = "guides", title = "Warlock: Voidwalker", category = "Class", classes = { "WARLOCK" }, faction = "Horde", minLevel = 10, maxLevel = 12,
-	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = {
-	{ title = "Ophek", goals = { G("accept", { verb = "Accept", subject = "Gan'rul's Summons", subjectKind = "quest", quest = 1506, npcName = "Ophek", status = "active" }) } },
-} })
-add({ id = "preview/tirisfal", pack = "guides", title = "Tirisfal Glades", faction = "Horde", races = { "Scourge" }, minLevel = 1, maxLevel = 13, category = "Leveling",
-	zone = 1420, zoneName = "Tirisfal Glades", author = "Polestar", version = 1, steps = {
-	{ title = "Calvin Montague", goals = { G("turnin", { verb = "Turn in", subject = "A Rogue's Deal", subjectKind = "quest", quest = 590, npc = 6784, npcName = "Calvin Montague", map = 1420, x = 38.4, y = 56.4, status = "active" }) } },
-	{ title = "Brill", goals = { G("goto", { verb = "Go to", subject = "Brill", subjectKind = "place", map = 1420, x = 61.0, y = 52.0, status = "pending" }) } },
-} })
-uistub.player.class, uistub.player.level, uistub.player.faction = "WARLOCK", 10, "Horde"`;
-const ORC_TOAST = `${CLASS_TOAST}; uistub.player.race = "Orc"; uistub.openTabs({ { "preview/durotar", 1 } }, 1); Polestar.UI.ClassToast.Show(1506)`;
-const UNDEAD_TOAST = `${CLASS_TOAST}; uistub.player.race = "Scourge"; uistub.openTabs({ { "preview/tirisfal", 1 } }, 1); Polestar.UI.ClassToast.Show(1478)`;
+} })`;
 // The dungeon heads-up (UI/DungeonToast.lua) for the dungeons fixture's level 20 Tauren: Wailing Caverns.
-const DUNGEON_TOAST = `${CLASS_TOAST}
+const DUNGEON_TOAST = `${TOAST_SCENE}
 ${DUNGEONS_SETUP}
 uistub.openTabs({ { "preview/durotar", 1 } }, 1)
 local DT = Polestar.UI.DungeonToast
@@ -1202,6 +1383,218 @@ DT.Show(DT.Candidates(20, "any")[1])`;
 const NARROW = 'Polestar.UI.GuideFrame.frame:SetWidth(Polestar.UI.MIN_WIDTH); Polestar.UI.ClassToast.Place(false)';
 const DRUID_CARD = `${CLASS_CARD}; uistub.player.class = "DRUID"; uistub.openTabs({ { "preview/darkshore-druid", 1 } }, 1)`;
 const WARRIOR_CARD = `${CLASS_CARD}; uistub.player.class, uistub.player.race, uistub.player.level = "WARRIOR", "Human", 30; uistub.openTabs({ { "preview/whirlwind", 1 } }, 1)`;
+// The guide kinds' regions (UI/GuideFrameKindCraft.lua) over sample models, as Engine.KindModel hands them
+// (Core/KindCraft.lua builds them from the guide and the client). The numbers are the Tailoring guide's own:
+// Woolen Cape (yellow 80, grey 115) to 100 from 75, about 21 crafts still to go at 87; Wool Cloth from Blackrock
+// Grunts in Redridge (19-23), 38 minutes for the rest; the section's shopping list.
+// state: "get" (the get step: Mix farms the wool), "buy" (the player picked the Auction House, priced), "craft"
+// (the craft step), "selfFound" (no Auction House way), "learn" (the skill not learned yet, the craft step).
+function kindProfession(state = 'get') {
+	return `${KIND_MAPS}
+${TABS}
+uistub.setGuide(uistub.tailoring, 2)
+local S = ${JSON.stringify(state)}
+local function covers(view) local c = {} for i in ipairs(view and view.goals or {}) do c[#c + 1] = i end return c end
+local craft = S == "craft" or S == "learn"
+local ways = {
+	{ way = "gather", verb = "farm", npc = "Blackrock Grunt", map = 1433, minutes = 38, rate = 57, current = S ~= "buy", goalIndex = 1 },
+	{ way = "buy", toGet = 36, copper = S == "buy" and 36 * 38 or nil, current = S == "buy", goalIndex = 2 },
+}
+if S == "selfFound" then ways[2] = nil end
+local models = {
+	meter = { kind = "skill", name = "Tailoring", nameKind = "skill", value = S == "learn" and 0 or 87, max = S == "learn" and 0 or 150,
+		frac = S == "learn" and 0 or 87 / 150, learned = S ~= "learn" },
+	stretch = craft and { item = 2584, name = "Woolen Cape", colour = S ~= "learn" and "yellow" or nil, yellow = 80, green = 97, grey = 115, moveOn = 100,
+		rank = 87, made = 13, left = 21, learned = S ~= "learn", spell = "Tailoring", step = 2, goalIndex = 2, done = false } or nil,
+	get = not craft and { items = { { item = 2592, name = "Wool Cloth", need = 66, have = 30, goalIndex = 1, done = false, ways = ways } } } or nil,
+	shopping = { met = 1, rows = {
+		{ item = 2592, name = "Wool Cloth", have = 30, need = 66, toGet = 36, way = S == "buy" and "buy" or "gather" },
+		{ item = 2321, name = "Fine Thread", have = 68, need = 68, toGet = 0, way = "vendor" },
+		{ item = 4306, name = "Silk Cloth", have = 44, need = 424, toGet = 380, way = "buy" } },
+		buy = { { item = 4306, name = "Silk Cloth", count = 380 } } },
+}
+local E = Polestar.Engine
+E.GuideKind = function() return "profession" end
+E.KindModel = function(region, view)
+	local m = models[region]
+	if type(m) == "table" and region ~= "shopping" then m.covers = covers(view) end
+	return m
+end
+uistub.update()`;
+}
+// Gathering areas in the profession window (UI/GuideFrameKindCraft.lua) over sample models as Engine.KindModel
+// hands them (Core/KindCraft.lua's `areas` and `get` from Engine.AreaChoices): Mining 1-300 at "Copper (1-50)", a
+// level 9 Tauren in Mulgore at Mining 23. state: "mine" (three areas, Red Cloud Mesa the best and the arrow's),
+// "get" (Mining's Get Copper Ore: the gathering guide's one way, its areas under it), "smith" (Blacksmithing's Get
+// Rough Stone: mine it or buy it, mining taken), "smithBuy" (the same, buying taken), "safe" (a level 2: none safe
+// yet), "out" (the pick mined out: try the next), "herb" (Herbalism in Durotar), "skin" (Skinning in Mulgore: beasts
+// and their levels). With POLESTAR_CLIENT_ART (a local render) the rows wear the client's icons (the professions',
+// the Skinning Knife, the materials'), pulled into it by tools/studio/art.js; the committed renders keep the glyphs.
+const AREA_ICONS = { spell: { 2575: 136248, 2366: 136065 }, item: { 7005: 135637, 6256: 132932, 2770: 134566, 2835: 135232 } };
+function kindAreas(state = 'mine') {
+	const lua = (o) => `{ ${Object.entries(o).map(([k, v]) => `[${k}] = ${v}`).join(', ')} }`;
+	const icons = CLIENT_ART ? `local SPELL, ITEM = ${lua(AREA_ICONS.spell)}, ${lua(AREA_ICONS.item)}
+Polestar.Compat.SpellIcon = function(id) return SPELL[id] end
+Polestar.Compat.ItemIcon = function(id) return ITEM[id] end
+` : '';
+	return `${icons}local MAPS = { [1412] = "Mulgore", [1411] = "Durotar", [1440] = "Ashenvale" }
+local mapName = Polestar.Compat.GetMapName
+Polestar.Compat.GetMapName = function(id) return MAPS[id] or (mapName and mapName(id)) end
+local S = ${JSON.stringify(state)}
+local smith = S == "smith" or S == "smithBuy"
+-- Fishing 75-150 with its lure row (\`use <lure> optional lure\`): on the way (no row), at the water with no lure on the
+-- pole (the row), the lure on (no row).
+-- At Orgrimmar's zeppelin tower (fishZeppelin: the outdoor waters, the city's canals last and out of the three) and at
+-- the Ratchet shore (fishShore: "you're here" only there).
+local city = S == "fishZeppelin" or S == "fishShore"
+local fish = S == "fishTravel" or S == "fishAt" or S == "fishLured" or city
+local line = ({ herb = "Herbalism", skin = "Skinning" })[S] or (smith and "Blacksmithing") or (fish and "Fishing") or "Mining"
+local title = ({ herb = "Peacebloom and Silverleaf (1-15)", skin = "Beasts of level 1-6 (1-50)", get = "Get Copper Ore", smith = "Get Rough Stone", smithBuy = "Get Rough Stone" })[S] or (fish and "Fish lakes and coasts until 150") or "Copper (1-50)"
+local skillGoal = { t = "skill", index = 1, verb = "Raise", subject = line, subjectKind = "skill", text = "Raise " .. line .. " to " .. (S == "herb" and 15 or fish and 150 or 50),
+	progress = { cur = S == "safe" and 1 or S == "herb" and 8 or fish and 112 or 23, max = S == "herb" and 15 or fish and 150 or 50, kind = "count" }, status = "active" }
+local G = { id = "preview/gathering", pack = "guides", title = line .. " 1-300", category = "Professions", minLevel = 1, maxLevel = 60, zone = 1412, zoneName = "Mulgore",
+	author = "Polestar", version = 1, steps = {
+	{ title = "Learn " .. line, goals = { { t = "train", verb = "Train", subject = "Apprentice " .. line, subjectKind = "skill", status = "done" } } },
+	{ title = title, goals = { skillGoal, fish and { t = "use", index = 2, verb = "Use", subject = "Nightcrawlers", subjectKind = "item", text = "Put Nightcrawlers on the pole", item = 6530,
+		optional = true, lure = true, tickable = true, status = S == "fishAt" and "active" or "na" } or nil } },
+} }
+uistub.guides[G.id] = G; table.insert(uistub.order, G.id)
+uistub.openTabs({ { uistub.elwynn, 3 }, { G.id, 2 }, { uistub.stormwindRep, 2 } }, 2)
+local function A(i, name, count, safeFrom, minutes, extra)
+	local a = { i = i, name = name, zone = "Mulgore", map = 1412, count = count, safeFrom = safeFrom, minutes = minutes }
+	for k, v in pairs(extra or {}) do a[k] = v end
+	return a
+end
+local areas
+if S == "herb" then
+	areas = { verb = "herb", list = { A(1, "Valley of Trials", 14, 1, 0, { here = true, best = true, current = true }), A(2, "Near Razor Hill, Durotar", 11, 3, 3) } }
+elseif S == "skin" then
+	areas = { verb = "skin", list = { A(1, "Near Bloodhoof Village, Mulgore", 22, 1, 0, { here = true, best = true, current = true, levels = { min = 1, max = 3 } }),
+		A(2, "Red Cloud Mesa", 18, 3, 2, { levels = { min = 2, max = 6 } }), A(3, "The Golden Plains", 15, 6, 5, { levels = { min = 4, max = 8 } }) } }
+elseif S == "safe" then
+	areas = { verb = "mine", list = {}, safeFrom = 6, what = "Copper Ore" }
+elseif city then
+	local at = S == "fishShore"
+	areas = { verb = "fish", list = { at and A(3, "Near Ratchet, The Barrens", 4, 10, 0, { here = true, best = true, current = true, zone = "The Barrens", map = 1413 })
+		or A(1, "Falfarren River", 1, 25, 4, { best = true, current = true, zone = "Ashenvale", map = 1440 }),
+		at and A(4, "The Merchant Coast", 3, 10, 2, { zone = "The Barrens", map = 1413 }) or A(2, "Night Run", 1, 26, 5, { zone = "Ashenvale", map = 1440 }),
+		at and A(5, "The Stagnant Oasis", 10, 15, 4, { zone = "The Barrens", map = 1413 }) or A(3, "Near Ratchet, The Barrens", 4, 10, 5, { zone = "The Barrens", map = 1413 }) } }
+elseif fish then
+	local at = S ~= "fishTravel"
+	areas = { verb = "fish", list = { A(1, "Falfarren River", 1, 25, at and 0 or 6, { here = at, best = true, current = true, zone = "Ashenvale", map = 1440 }),
+		A(2, "Night Run", 1, 26, at and 1 or 7, { zone = "Ashenvale", map = 1440 }), A(3, "Mystral Lake", 1, 18, at and 3 or 4, { zone = "Ashenvale", map = 1440 }) } }
+else
+	areas = { verb = "mine", list = { A(3, "Red Cloud Mesa", 12, 1, 0, { here = S ~= "out", best = true, current = true }),
+		A(1, "Near Bael'dun Digsite, Mulgore", 9, 8, 4), A(2, "The Venture Co. Mine", 14, 9, 7) } }
+	if S == "out" then areas.out = { name = "Red Cloud Mesa", next = "Near Bael'dun Digsite, Mulgore", nextC = { map = 1412, area = "Bael'dun Digsite", near = true }, i = 1 } end
+end
+areas.step, areas.goalIndex = 2, 1
+local models = {
+	meter = fish and { kind = "skill", name = line, nameKind = "skill", value = 112, max = 150, frac = 112 / 150, learned = true }
+		or { kind = "skill", name = line, nameKind = "skill", value = S == "safe" and 1 or 23, max = 75, frac = (S == "safe" and 1 or 23) / 75, learned = true },
+}
+if S == "get" then
+	G.steps[2].goals = { { t = "collect", index = 1, status = "active" } }
+	models.get = { items = { { item = 2770, name = "Copper Ore", need = 40, have = 12, goalIndex = 1, done = false, ways = {
+		{ way = "gather", verb = "mine", map = 1412, areas = areas, current = true, goalIndex = 1 } } } }, covers = { 1 } }
+elseif smith then
+	local buy = S == "smithBuy"
+	G.steps[2].goals = { { t = "collect", index = 1, status = buy and "na" or "active" }, { t = "auction", index = 2, status = buy and "active" or "na" } }
+	models.meter.value, models.meter.frac = 23, 23 / 75
+	models.get = { items = { { item = 2835, name = "Rough Stone", need = 40, have = 12, goalIndex = buy and 2 or 1, done = false, ways = {
+		{ way = "gather", verb = "mine", map = 1412, areas = areas, current = not buy, goalIndex = 1 },
+		{ way = "buy", toGet = 28, copper = 28 * 15, current = buy, goalIndex = 2 } } } }, covers = { 1, 2 } }
+else
+	models.areas = { goal = skillGoal, step = 2, goalIndex = 1, verb = areas.verb, areas = areas, covers = { 1 } }
+end
+local E = Polestar.Engine
+E.GuideKind = function() return "profession" end
+E.KindModel = function(region) return models[region] end
+uistub.update()`;
+}
+// A reputation guide (Stormwind's cloth): the standing, the turn-in of 60 Wool Cloth at Clavicus Knavingham
+// (the Dwarven District), the guide's next cloth quests. No reputation value in the data for the donation: no
+// "about N turn-ins". state "short" (30 more wool), "ready" (one turn-in in the bags).
+function kindRep(state = 'short') {
+	return `${KIND_MAPS}
+${TABS}
+local sg = uistub.guides[uistub.stormwindRep]
+-- The sample step's area goal is the guide's own business, not the cloth drive's: the step's goals are the
+-- standing, the wool and the drive's achievement, which More reputation takes in.
+table.remove(sg.steps[2].goals, 3)
+uistub.setGuide(uistub.stormwindRep, 2)
+local S = ${JSON.stringify(state)}
+local models = {
+	meter = { kind = "rep", name = "Stormwind", nameKind = "faction", value = 2150, max = 6000, rank = "Friendly", standing = 5, known = true,
+		frac = 2150 / 6000, seg = { 2150 / 6000, 2150 / 6000 }, ticks = {}, line = { toNext = 3850, next = "Honored" } },
+	turnin = { quest = 7791, title = "A Donation of Wool", items = { { item = 2592, count = 60, name = "Wool Cloth" } }, npc = "Clavicus Knavingham", map = 1453,
+		ready = S == "ready" and 1 or 0, short = S ~= "ready" and { item = 2592, name = "Wool Cloth", count = 30 } or nil, step = 2, goalIndex = 2 },
+	more = { covers = { 3 }, { quest = 9001, title = "Friend of the Crown", rep = 500, once = true, progress = { cur = 3, max = 5 }, current = true, step = 2, goalIndex = 3 },
+		{ quest = 7793, title = "A Donation of Silk", once = true }, { quest = 7794, title = "A Donation of Mageweave", once = true },
+		{ quest = 7795, title = "A Donation of Runecloth", once = true } },
+}
+local E = Polestar.Engine
+E.GuideKind = function() return "reputation" end
+E.KindModel = function(region, view)
+	local m = models[region]
+	if type(m) == "table" and (region == "meter" or region == "turnin") then m.covers = { 1, 2 } end
+	return m
+end
+uistub.update()`;
+}
+// A paired profession guide (Skinning + Leatherworking): its two skill lines and a get step whose gathering way is
+// Skinning's. Models as Core/KindCraft.lua hands them; the numbers are the guide's own first Light Leather stretch, the
+// character at Skinning 58 and Leatherworking 31. Every layout and mode stacks the two lines in the window, as a
+// single guide's one.
+function kindPair() {
+	return `${KIND_MAPS}
+${TABS}
+uistub.setGuide(uistub.tailoring, 2)
+local function covers(view) local c = {} for i in ipairs(view and view.goals or {}) do c[#c + 1] = i end return c end
+local models = {
+	meter = { kind = "skill", pair = {
+		{ kind = "skill", name = "Skinning", nameKind = "skill", value = 58, max = 75, frac = 58 / 75, learned = true },
+		{ kind = "skill", name = "Leatherworking", nameKind = "skill", value = 31, max = 75, frac = 31 / 75, learned = true },
+	} },
+	get = { items = { { item = 2318, name = "Light Leather", need = 34, have = 12, goalIndex = 1, done = false, ways = {
+		{ way = "gather", verb = "skin", npc = "Mottled Raptor", map = 1433, minutes = 17, rate = 78, current = true, goalIndex = 1 },
+		{ way = "buy", toGet = 22, copper = 22 * 26, current = false, goalIndex = 2 } } } } },
+	shopping = { met = 0, rows = { { item = 2318, name = "Light Leather", have = 12, need = 34, toGet = 22, way = "gather" } }, buy = {} },
+}
+local E = Polestar.Engine
+E.GuideKind = function() return "profession" end
+E.SkillBar = function() return { line = 393, rank = 58, max = 75, next = 75 }, { line = 165, rank = 31, max = 75, next = 51 } end
+local names = { [393] = "Skinning", [165] = "Leatherworking" }
+Polestar.Compat.GetSkillLineName = function(line) return names[line] end
+E.KindModel = function(region, view)
+	local m = models[region]
+	if type(m) == "table" and region ~= "shopping" then m.covers = covers(view) end
+	return m
+end
+uistub.update()
+-- The XP row says nothing for a profession guide whose meter shows (GF.SkillInRow): drawn as the live window has it.
+Polestar.UI.GuideFrame.UpdateXP()`;
+}
+const ATLAS = [{ name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
+const GUIDE_CARDS = ['PolestarGuideFrame', 'PolestarGuideFrameCards'];
+// A long step under a small height cap (#3007): nine goals, the last current, a long tip kept open, five steps of
+// Up next; Maximum height at 20 % of the screen.
+const CAP_SCENE = `local function G(t, f) f.t = t; return f end
+local goals = {}
+for i = 1, 9 do goals[i] = G("kill", { verb = "Kill", subject = "Mottled Boar " .. i, subjectKind = "npc", npc = 3098 + i, progress = { cur = 0, max = 8 }, status = i == 9 and "active" or "pending" }) end
+local steps = { { title = "Valley of Trials", goals = goals, note = "Kobolds wander the mine entrance. Pull them one at a time; the vermin hit softly but come in pairs. Keep the boars' tusks for the next camp, and sell the rest in Razor Hill." } }
+for i = 2, 8 do steps[i] = { title = "Later step " .. i, goals = { G("kill", { verb = "Kill", subject = "Boar " .. i, subjectKind = "npc", npc = 3000 + i, status = "pending" }) } } end
+uistub.guides["test/cap"] = { id = "test/cap", pack = "guides", title = "Durotar", faction = "Horde", category = "Leveling", minLevel = 1, maxLevel = 12, zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = steps }
+table.insert(uistub.order, "test/cap")
+Polestar.Set("ui.upcoming", 5)
+Polestar.Set("ui.notesOpen", true)
+Polestar.Set("ui.maxHeight", 0.2)
+uistub.setGuide("test/cap", 1)
+stub.advance(1)`;
+// The farm spots' and towns' names (the preview's maps have none of their own).
+const KIND_MAPS = `local KIND_MAPS = { [1433] = "Redridge Mountains", [1431] = "Duskwood", [1453] = "Stormwind City" }
+local mapName = Polestar.Compat.GetMapName
+Polestar.Compat.GetMapName = function(id) return KIND_MAPS[id] or (mapName and mapName(id)) end`;
 // Hillsbrad Foothills (Horde 29-33) for a character who did the 22-25 guide: steps 10-20 are the
 // Battle of Hillsbrad and The Rescue catch-up (`when !turnedin 529` / `!turnedin 498`), which no longer
 // apply; the step browser opened at step 21.
@@ -1278,6 +1671,186 @@ ${open ? `for _, l in ipairs(Polestar.UI.GuideFrame.lines) do
 	if l:IsShown() and (l.Text:GetText() or ""):find("left out here", 1, true) then stub.RunScript(l, "OnClick", "LeftButton") break end
 end` : ''}`;
 const LOOKS = ['polestar', 'hearth', 'halo', 'forever', 'blizzard', 'classic'];
+// The dungeon kind (docs/DESIGN.md, "The Guide Window" and "The Dungeon Tracker"): every built-in look,
+// Polestar's own and Polestar_Skins' (loaded whole for the scene).
+const ALL_LOOKS = [...LOOKS, 'atlas', 'aurora', 'beacon', 'hairline', 'lanterns', 'lumen', 'sheen', 'umbra', 'vellum', 'waymark'];
+const SKINS_ADDON = ['Polestar_Skins'];
+// Polestar_Skins registers its skins and the Atlas layout when Polestar loads installed skins (as the
+// settings' list does). A skin's preset names settings of the route lines, the arrow and the pins, whose
+// modules the scenes leave out: their defaults stand in (Maps/RouteLines.lua, Nav/Arrow.lua, Nav/Pins.lua,
+// Nav/Upcoming.lua), so no skin is refused.
+const INSTALLED_SKINS = `Polestar.RegisterDefaults("nav", { lineStyle = "line", lineWidth = 3, walkColor = false, routeChevrons = false,
+	lineOutline = 1, arrowBacking = false, arrowBackingAlpha = 0.6, arrowGlow = true, arrowGlowStrength = 1, arrowOutline = "OUTLINE",
+	minimapIconSize = 1, worldIconSize = 1, stepPinSize = 1, stepNumberSize = 1 })
+Polestar.Theme.LoadInstalledSkins()`;
+const look = (skin) => `${INSTALLED_SKINS}; Polestar.Set("ui.skin", "${skin}")`;
+const ATLAS_LAYOUT = `${INSTALLED_SKINS}; Polestar.Set("ui.layout", "atlas")`;
+// Outside: the Wailing Caverns pick-up guide of the dungeons fixture (a dungeon guide: kind "dungeon") on its first
+// step (`step`: a Lua expression for another, the last: `#def.steps`), the level 20 Tauren of the Dungeons scenes in
+// the Barrens; the window's Engine stand-in answers the guide's kind and the regions' models from the real one.
+const kindDungeon = (extra = '', { key = 'wailing-caverns', step = '1', after = '' } = {}) => `${clientArtLua()}${DUNGEONS_SETUP}
+local E, RE = Polestar.Engine, uistub.realEngine
+E.KindModel = function(r, v, k) return RE.KindModel(r, v, k) end
+E.GuideKind = function() return Polestar.GuideKinds.Of(E.GetGuide()) end
+-- Travel as the Lookup scenes take it (a walk on one map, a long trip across), and the maps' names.
+Polestar.TravelCost = function(a, b)
+	if a.map ~= b.map then return 900 end
+	return 20 + math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) * 9
+end
+Polestar.Compat.MapName = Polestar.Compat.GetMapName
+${extra}
+local def = Polestar.Dungeons.PickupGuide("${key}")
+def.id, def.pack = "lookup/pickup/${key}", "lookup"
+-- The window's Engine stand-in shows a step's goals as given: each gets the words and state the real Engine
+-- gives its view (the verb and subject, a count's 0/N, the first goal the one to do now).
+local VERB = { accept = "Accept", turnin = "Turn in", kill = "Kill", collect = "Collect", use = "Use", talk = "Talk to", interact = "Click", ["goto"] = "Enter" }
+for _, s in ipairs(def.steps) do
+	for gi, g in ipairs(s.goals) do
+		if VERB[g.t] and not g.verb then
+			g.verb = VERB[g.t]
+			g.subject = (g.t == "kill" and g.target) or ((g.t == "collect" or g.t == "use") and g.itemName) or (g.t == "talk" and g.npcName)
+				or (g.t == "interact" and g.objName) or (g.t == "goto" and g.text) or g.title
+			g.subjectKind = (g.t == "accept" or g.t == "turnin") and "quest" or ((g.t == "kill" or g.t == "talk") and "npc") or (g.t == "goto" and "place") or "item"
+			if (g.count or 1) > 1 then g.progress = { cur = 0, max = g.count } end
+			g.status = g.status or (gi == 1 and "active" or "pending")
+		end
+	end
+end
+uistub.guides[def.id] = def
+uistub.setGuide(def.id, ${step})
+${after}`;
+// Maps loads too: the travel time, the instances this hour, and the tracker floating as the instance
+// tracker does (Maps.CompactFrame).
+const KIND_FILES = [...FILES.slice(0, 2), 'Maps/Maps.xml', ...FILES.slice(2)];
+const kindPanel = (extra, opts = {}) => ({ dungeons: true, roots: GUIDE, files: KIND_FILES, addons: SKINS_ADDON, ...opts, script: kindDungeon(extra, opts) });
+// The work out in the world before the way in (#4379): the Ruins of Lordaeron for a level 15 Forsaken warrior by
+// Deathguard Linnea in Tirisfal (game names; places from the Codex, the chains' mobs and items sample ones):
+// The Wrath of Rath'mael waits on Rear Guard Patrol (8 + 8 kills) and its follow-up, The New Plague on the
+// three parts of A Recipe For Death. ROL_DONE: the chains done, the four pick-ups alone. MARAUDON: The Pariah's
+// Instructions' Amulet of Union from five gems, Kolk's out in the outer caves, Maraudos's inside.
+const OUTSIDE_WORLD = `uistub.player.level, uistub.player.race, uistub.player.class, uistub.player.faction = 15, "Scourge", "WARRIOR", "Horde"
+UnitRace = function() return "Undead", "Scourge", 5 end
+UnitLevel = function() return 15 end
+local C, D = Polestar.Codex, Polestar.Dungeons
+local function npc(id, name, map, x, y) return { id = id, name = name, faction = "H", spawns = { { map = map, x = x, y = y } } } end
+local function mob(id, name, map, x, y) return { id = id, name = name, spawns = { { map = map, x = x, y = y } } } end
+local function inside(id, name, key) return { id = id, name = name, instance = key, spawns = {} } end
+local function drop(id, name, from) return { id = id, name = name, sources = { { type = "drop", npc = from, chance = 60 } } } end
+local function quest(id, title, giver, objectives, pre, level)
+	return { id = id, title = title, level = level or 22, minLevel = 6, faction = "H", start = { npc = { giver }, object = {}, item = {} },
+		["end"] = { npc = { giver }, object = {} }, objectives = objectives, pre = pre or {}, preAny = {} }
+end
+local function pq(id, title) return { id = id, title = title, faction = "Horde", level = 22, minLevel = 15, chain = {} } end
+NPCS, ITEMS, QUESTS, DONE = {}, {}, {}, {}
+C.Quest = function(id) return QUESTS[id] end
+C.Npc = function(id) return NPCS[id] end
+C.Item = function(id) return ITEMS[id] end
+C.Object = function() return nil end
+Polestar.Compat.IsQuestCompleted = function(id) return DONE[id] or false end
+Polestar.Compat.IsOnQuest = function() return false end
+Polestar.Compat.IsQuestReadyForTurnIn = function() return false end
+function usePage(page)
+	local by = {}
+	for _, q in ipairs(page.quests) do by[q.id] = q end
+	D.Get = function(k) return k == page.key and page or nil end
+	D.List = function() return { page } end
+	D.Find = function(t) return (t == page.name or t == page.key) and page.key or nil end
+	D.Quests = function(k) return k == page.key and page.quests or {} end
+	D.Quest = function(k, id) return k == page.key and by[id] or nil end
+	D.Bosses = function() return {} end
+	D.Art = function() return nil end
+	D.Entrance = function() local e = page.entrance; return e.map, e.x, e.y end
+	D.Attunements = function() return {} end
+end`;
+const ROL = `${OUTSIDE_WORLD}
+Polestar.Compat.GetPlayerMapPosition = function() return 1420, 65, 61 end
+local K = "ruins-of-lordaeron"
+for id, n in pairs({ [1495] = npc(1495, "Deathguard Linnea", 1420, 65.4, 60.2), [251001] = npc(251001, "Deathguard Kristof", 1420, 65.1, 60.2),
+	[1518] = npc(1518, "Apothecary Johaan", 1420, 59.4, 52.4), [11835] = npc(11835, "Theodore Griffs", 1458, 46.5, 71.6),
+	[250686] = npc(250686, "Tabitha Heartweaver", 1421, 44.5, 42.9), [266484] = npc(266484, "Morbin Lightbane", 1458, 57.9, 89.5),
+	[1529] = mob(1529, "Bleeding Horror", 1420, 72, 62), [1532] = mob(1532, "Wandering Spirit", 1420, 74, 60), [90002] = mob(90002, "Riptear", 1420, 70, 66),
+	[1553] = mob(1553, "Greater Duskbat", 1420, 52, 58), [1508] = mob(1508, "Young Scavenger", 1420, 55, 45), [1778] = mob(1778, "Ferocious Grizzled Bear", 1421, 40, 30),
+	[250657] = inside(250657, "Rath'mael", K), [250483] = inside(250483, "Witherfang", K), [90001] = inside(90001, "Stitched Horror", K) }) do NPCS[id] = n end
+ITEMS[286326], ITEMS[3264], ITEMS[3265], ITEMS[3253] = drop(286326, "Riptear's Heart", 90002), drop(3264, "Duskbat Wing", 1553), drop(3265, "Scavenger Paw", 1508), drop(3253, "Grizzled Bear Heart", 1778)
+ITEMS[275443] = { id = 275443, name = "Highly Toxic Strain", sources = { { type = "drop", npc = 250483, chance = 100, instance = K } } }
+ITEMS[268580] = { id = 268580, name = "Intact Limbs", sources = { { type = "drop", npc = 90001, chance = 50, instance = K } } }
+QUESTS[356] = quest(356, "Rear Guard Patrol", 1495, { { type = "kill", id = 1529, count = 8, text = "Bleeding Horror" }, { type = "kill", id = 1532, count = 8, text = "Wandering Spirit" } }, {}, 11)
+QUESTS[99156] = quest(99156, "Rear Guard Patrol", 1495, { { type = "item", id = 286326, count = 1, text = "Riptear's Heart" } }, { 356 }, 13)
+QUESTS[92422] = quest(92422, "The Wrath of Rath'mael", 251001, { { type = "kill", id = 250657, count = 1, text = "Rath'mael" } }, { 99156 })
+QUESTS[447] = quest(447, "A Recipe For Death", 1518, { { type = "item", id = 3264, count = 6, text = "Duskbat Wing" } }, {}, 12)
+QUESTS[450] = quest(450, "A Recipe For Death", 1518, { { type = "item", id = 3265, count = 6, text = "Scavenger Paw" } }, { 447 }, 13)
+QUESTS[451] = quest(451, "A Recipe For Death", 1518, { { type = "item", id = 3253, count = 1, text = "Grizzled Bear Heart" } }, { 450 }, 14)
+QUESTS[95216] = quest(95216, "The New Plague", 11835, { { type = "item", id = 275443, count = 1, text = "Highly Toxic Strain" } }, { 451 })
+QUESTS[92401] = quest(92401, "A Frightened Request", 250686, {})
+QUESTS[92421] = quest(92421, "Light's Justice", 266484, { { type = "item", id = 268580, count = 25, text = "Intact Limbs" } })
+usePage({ key = K, name = "Ruins of Lordaeron", map = 2999, minLevel = 15, maxLevel = 22, floor = 18, players = 5, zone = 1458, zoneName = "Undercity",
+	entrance = { map = 1458, x = 72.8, y = 11.5 },
+	quests = { pq(92401, "A Frightened Request"), pq(92421, "Light's Justice"), pq(92422, "The Wrath of Rath'mael"), pq(95216, "The New Plague") } })`;
+const ROL_DONE = `${ROL}
+for _, id in ipairs({ 356, 99156, 447, 450, 451 }) do DONE[id] = true end`;
+const MARAUDON = `${OUTSIDE_WORLD}
+uistub.player.level = 46; UnitLevel = function() return 46 end
+Polestar.Compat.GetPlayerMapPosition = function() return 1443, 44, 84 end
+local K = "maraudon"
+NPCS[13717] = npc(13717, "Centaur Pariah", 1443, 46.1, 86.4)
+NPCS[13742], NPCS[13741], NPCS[13740] = mob(13742, "Kolk", 1443, 29.8, 60.3), mob(13741, "Gelk", 1443, 29.1, 57.2), mob(13740, "Magra", 1443, 35.2, 60.2)
+NPCS[13739], NPCS[13738] = inside(13739, "Maraudos", K), inside(13738, "Veng", K)
+NPCS[13718] = mob(13718, "The Nameless Prophet", 1443, 28.1, 63)
+ITEMS[17761], ITEMS[17762], ITEMS[17763] = drop(17761, "Gem of the First Khan", 13742), drop(17762, "Gem of the Second Khan", 13741), drop(17763, "Gem of the Third Khan", 13740)
+ITEMS[17764] = { id = 17764, name = "Gem of the Fourth Khan", sources = { { type = "drop", npc = 13739, chance = 100, instance = K } } }
+ITEMS[17765] = { id = 17765, name = "Gem of the Fifth Khan", sources = { { type = "drop", npc = 13738, chance = 100, instance = K } } }
+ITEMS[17757] = drop(17757, "Amulet of Spirits", 13718)
+ITEMS[17758] = { id = 17758, name = "Amulet of Union", sources = {} }
+QUESTS[7067] = quest(7067, "The Pariah's Instructions", 13717, { { type = "item", id = 17758, count = 1, text = "Amulet of Union", madeFrom = { 17761, 17762, 17763, 17764, 17765, 17757 } } }, {}, 48)
+usePage({ key = K, name = "Maraudon", map = 349, minLevel = 46, maxLevel = 55, floor = 48, players = 5, zone = 1443, zoneName = "Desolace",
+	entrance = { map = 1443, x = 31, y = 60.8 }, quests = { pq(7067, "The Pariah's Instructions") } })`;
+// Blackfathom Deeps for a level 27 Tauren (Fitz's check; game names, the places roughly, the chains' mobs and items
+// sample ones): over the floor of 24, so no ready line; the picture and name, the stop's quests, the way in.
+const BFD = `${OUTSIDE_WORLD}
+uistub.player.level = 27; UnitLevel = function() return 27 end
+Polestar.Compat.GetPlayerMapPosition = function() return 1413, 49.5, 57.9 end
+local K = "blackfathom-deeps"
+NPCS[3230], NPCS[3231] = npc(3230, "Doan Karhan", 1413, 49.8, 57.9), npc(3231, "Je'neu Sancrea", 1440, 11.8, 34.3)
+NPCS[3232], NPCS[3233] = inside(3232, "Twilight Lord Kelris", K), inside(3233, "Ghamoo-ra", K)
+ITEMS[5359], ITEMS[5360] = { id = 5359, name = "Soran'ruk Fragment", sources = { { type = "drop", npc = 3232, chance = 100, instance = K } } }, { id = 5360, name = "Ghamoo-ra's Shell", sources = { { type = "drop", npc = 3233, chance = 100, instance = K } } }
+QUESTS[971] = quest(971, "The Orb of Soran'ruk", 3230, { { type = "item", id = 5359, count = 3, text = "Soran'ruk Fragment" } }, {}, 25)
+QUESTS[6921] = quest(6921, "Twilight Falls", 3231, { { type = "item", id = 5360, count = 1, text = "Ghamoo-ra's Shell" } }, {}, 25)
+QUESTS[6922] = quest(6922, "Knowledge in the Deeps", 3231, { { type = "kill", id = 3232, count = 1, text = "Twilight Lord Kelris" } }, {}, 26)
+usePage({ key = K, name = "Blackfathom Deeps", map = 48, minLevel = 24, maxLevel = 32, floor = 24, players = 5, zone = 1440, zoneName = "Ashenvale",
+	entrance = { map = 1440, x = 14.8, y = 13.9 }, quests = { pq(971, "The Orb of Soran'ruk"), pq(6921, "Twilight Falls"), pq(6922, "Knowledge in the Deeps") } })`;
+// Each case in the house look and Blizzard's, Standard and Compact, and in Atlas, Standard and Compact.
+const outsidePanels = (world, key) => [
+	...['polestar', 'blizzard'].flatMap((skin) => [false, true].map((compact) =>
+		kindPanel(`${world}\n${look(skin)}${compact ? '; Polestar.Set("ui.compact", true)' : ''}`, { key }))),
+	...[false, true].map((compact) =>
+		kindPanel(`${world}\n${ATLAS_LAYOUT}${compact ? '; Polestar.Set("ui.compact", true)' : ''}`, { key, roots: [...GUIDE, 'PolestarGuideFrameCards'] })),
+];
+// The player skipped Rear Guard Patrol: the plan leaves The Wrath of Rath'mael out and the window says so; the line
+// folded, then Review opened (each quest with its Unskip it).
+const SKIPPED = `${ROL}
+Polestar.CharState().skippedQuests = { [356] = true }`;
+const REVIEW = `local GF = Polestar.UI.GuideFrame
+GF.Render()
+local head = GF.RegionFrame("skipped").Head
+head:GetScript("OnClick")(head, "LeftButton")
+GF.Render() GF.Layout()`;
+const SKIPPED_PANELS = [
+	kindPanel(`${SKIPPED}\n${look('polestar')}`, { key: 'ruins-of-lordaeron' }),
+	kindPanel(`${SKIPPED}\n${look('polestar')}`, { key: 'ruins-of-lordaeron', after: REVIEW }),
+	kindPanel(`${SKIPPED}\n${look('blizzard')}`, { key: 'ruins-of-lordaeron', after: REVIEW }),
+	kindPanel(`${SKIPPED}\n${look('polestar')}; Polestar.Set("ui.compact", true)`, { key: 'ruins-of-lordaeron', after: REVIEW }),
+	kindPanel(`${SKIPPED}\n${ATLAS_LAYOUT}`, { key: 'ruins-of-lordaeron', after: REVIEW, roots: [...GUIDE, 'PolestarGuideFrameCards'] }),
+];
+// Inside: the tracker's made-up run (UI.DungeonTracker.SAMPLE), floating with the guide window hidden,
+// or docked in the window on the Barrens guide.
+const trackerFloat = (extra = '') => `Polestar.Set("ui.shown", false)
+${extra}
+Polestar.UI.DungeonTracker.ShowSample()`;
+const trackerDocked = (extra = '') => `${extra}
+uistub.setGuide(uistub.elwynn, 1)
+Polestar.UI.DungeonTracker.ShowSample(true)`;
+const TRACKER = ['PolestarDungeonTracker'];
+const trackerPanel = (script, roots = TRACKER) => ({ roots, files: KIND_FILES, addons: SKINS_ADDON, script });
 // Tetris (Polestar_Arcade/games/tetris) needs only Polestar's locale table and
 // stand-ins for the Arcade and events it registers with; keep its window
 // preview independent of the guide engine and its sample guide data.
@@ -1304,6 +1877,83 @@ const SCENES = [
 		file: 'tetris.svg',
 		title: 'Tetris flight game: active play, paused, and game over, with Next and Hold previews and both sets of controls',
 		panels: [tetrisPanel('active'), tetrisPanel('paused'), tetrisPanel('over')],
+	},
+	{
+		file: 'guide-kind-dungeon.svg',
+		title: 'Dungeon guide, outside: the picture and name and the step; Compact; Atlas; under the floor (one line: come back at the floor level); the step for a key still missing; the way in as the last step with the instance count at 4 of 5 and 5 of 5',
+		panels: [
+			kindPanel(''),
+			kindPanel('Polestar.Set("ui.compact", true)'),
+			kindPanel(ATLAS_LAYOUT, { roots: [...GUIDE, 'PolestarGuideFrameCards'] }),
+			kindPanel('uistub.player.level = 15; UnitLevel = function() return 15 end'),
+			kindPanel(`Polestar.Dungeons.Attunements = function() return { { kind = "key", name = "Prison Cell Key", item = { name = "Prison Cell Key" } } } end
+Polestar.Dungeons.AttunementState = function() return { done = false } end
+Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '#def.steps - 1' }),
+			kindPanel(`Polestar.Maps.GetInstanceStatus = function() return { inHour = 4, perHour = 5 } end`, { step: '#def.steps' }),
+			kindPanel(`Polestar.Maps.GetInstanceStatus = function() return { inHour = 5, perHour = 5 } end`, { step: '#def.steps' }),
+		],
+	},
+	{
+		file: 'guide-kind-dungeon-looks.svg',
+		title: 'Dungeon guide, outside, in every built-in look',
+		panels: ALL_LOOKS.map((skin) => kindPanel(look(skin))),
+	},
+	{
+		file: 'guide-kind-dungeon-scales.svg',
+		title: 'Dungeon guide, outside, at UI scale 0.64 and 1.5, Standard and Compact',
+		panels: [0.64, 1.5].flatMap((s) => [kindPanel(`Polestar.Set("ui.scale", ${s})`), kindPanel(`Polestar.Set("ui.scale", ${s}); Polestar.Set("ui.compact", true)`)]),
+	},
+	{
+		file: 'guide-kind-dungeon-chains.svg',
+		title: "Dungeon guide, outside, the Ruins of Lordaeron for a level 15 Forsaken (under the floor of 18: the one line): Rear Guard Patrol's step as the leveling view shows it, no way in yet; then with the chains done, each stop's step (house look and Blizzard's, Standard and Compact, and Atlas)",
+		panels: [...outsidePanels(ROL, 'ruins-of-lordaeron'), ...outsidePanels(ROL_DONE, 'ruins-of-lordaeron')],
+	},
+	{
+		file: 'guide-kind-dungeon-outside.svg',
+		title: "Dungeon guide, outside, Maraudon: The Pariah's Instructions' gems out in the outer caves before the way in (house look and Blizzard's, Standard and Compact, and Atlas)",
+		panels: outsidePanels(MARAUDON, 'maraudon'),
+	},
+	{
+		file: 'guide-kind-dungeon-blackfathom.svg',
+		title: 'Dungeon guide, outside, Blackfathom Deeps for a level 27 character: the picture and name, the stop, the way in with its zone (house look and Blizzard\'s, Standard and Compact, and Atlas)',
+		panels: [...outsidePanels(BFD, 'blackfathom-deeps'), kindPanel(`${BFD}\n${look('polestar')}\nPolestar.Maps.GetInstanceStatus = function() return { inHour = 4, perHour = 5 } end`, { key: 'blackfathom-deeps', step: '#def.steps' })],
+	},
+	{
+		file: 'guide-kind-dungeon-skipped.svg',
+		title: "Dungeon guide, outside, the Ruins of Lordaeron after skipping Rear Guard Patrol (the start of The Wrath of Rath'mael's chain): the line folded and with Review open (house look and Blizzard's, Standard and Compact, and Atlas)",
+		panels: SKIPPED_PANELS,
+	},
+	{
+		file: 'dungeon-tracker.svg',
+		title: 'Dungeon tracker, inside: Standard, Compact, docked in the guide window (Standard and Compact), and Atlas\'s cards',
+		panels: [
+			trackerPanel(trackerFloat()),
+			trackerPanel(trackerFloat('Polestar.Set("trackers.dungeon.compact", true)')),
+			trackerPanel(trackerDocked(), GUIDE),
+			trackerPanel(trackerDocked('Polestar.Set("ui.compact", true)'), GUIDE),
+			trackerPanel(trackerFloat(ATLAS_LAYOUT), [...TRACKER, 'PolestarAtlasDungeonCards']),
+		],
+	},
+	{
+		file: 'dungeon-tracker-looks.svg',
+		title: 'Dungeon tracker in every built-in look',
+		panels: ALL_LOOKS.map((skin) => trackerPanel(trackerFloat(look(skin)))),
+	},
+	{
+		file: 'dungeon-tracker-scales.svg',
+		title: 'Dungeon tracker at scale 0.64 and 1.5, and docked in the guide window at UI scale 0.64 and 1.5',
+		panels: [0.64, 1.5].flatMap((s) => [
+			trackerPanel(trackerFloat(`Polestar.Set("trackers.dungeon.scale", ${s})`)),
+			trackerPanel(trackerDocked(`Polestar.Set("ui.scale", ${s})`), GUIDE),
+		]),
+	},
+	{
+		file: 'guide-height-cap.svg',
+		title: 'Guide window at a small Maximum height (20 % of the screen) on a long step, its tip open and Up next: the whole window keeps to the cap, the body scrolled to the current goal, its bar at the right; Standard, then the Atlas layout (#3007)',
+		panels: [
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: CAP_SCENE },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${CAP_SCENE}` },
+		],
 	},
 	{
 		file: 'guide-left-out.svg',
@@ -1333,6 +1983,91 @@ const SCENES = [
 		title: 'Step browser: steps that keep their number but do not apply now (a catch-up for quests already handed in) share one card that says why',
 		panels: [
 			{ roots: GUIDE, script: SKIPPED_RUN },
+		],
+	},
+	{
+		file: 'guide-kind-profession.svg',
+		title: 'A profession guide: the slim skill line, a get step with its ways (Mix farms the wool), the folded shopping list; compact; the Atlas layout',
+		panels: [
+			{ roots: GUIDE, script: kindProfession('get') },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${kindProfession('get')}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${kindProfession('get')}` },
+		],
+	},
+	{
+		file: 'guide-kind-profession-states.svg',
+		title: 'A profession guide\'s steps: the Auction House picked (priced), Self-Found (no Auction House), the craft step, the craft step before the skill is learned',
+		panels: ['buy', 'selfFound', 'craft', 'learn'].map((s) => ({ roots: GUIDE, script: kindProfession(s) })),
+	},
+	{
+		file: 'guide-kind-rep.svg',
+		title: 'A reputation guide: the standing, the turn-in card (30 more wool; one ready) and More reputation; compact; the Atlas layout',
+		panels: [
+			{ roots: GUIDE, script: kindRep('short') },
+			{ roots: GUIDE, script: kindRep('ready') },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${kindRep('short')}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${kindRep('short')}` },
+		],
+	},
+	{
+		file: 'guide-kind-pair.svg',
+		title: 'A paired profession guide (Skinning + Leatherworking): two skill lines over a get step whose gathering way is Skinning\'s; compact; the Atlas layout, standard and compact: the two lines in the window, as a single guide\'s one',
+		panels: [
+			{ roots: GUIDE, script: kindPair() },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${kindPair()}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${kindPair()}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true); ${kindPair()}` },
+		],
+	},
+	{
+		file: 'guide-kind-areas.svg',
+		title: 'Gathering areas in a profession guide: Mining 1-50 in Mulgore (Mine it and three areas, best first and marked, the arrow\'s with the filled pin: how many veins, the level each is safe from, how far); compact (the arrow\'s area); Mining\'s Get Copper Ore (mining its one way); Blacksmithing\'s Get Rough Stone, mined (the areas under it) or bought; none safe yet at level 2; the pick mined out (try the next); Herbalism in Durotar; Skinning in Mulgore (beasts and their levels)',
+		panels: [
+			{ roots: GUIDE, script: kindAreas('mine') },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${kindAreas('mine')}` },
+			...['get', 'smith', 'smithBuy', 'safe', 'out', 'herb', 'skin'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
+		],
+	},
+	{
+		file: 'guide-kind-areas-lure.svg',
+		title: 'Fishing 75-150 and its lure: on the way to the water (no lure row), at the water with no lure on the pole (Put Nightcrawlers on the pole), the lure on (no row)',
+		panels: ['fishTravel', 'fishAt', 'fishLured'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
+	},
+	{
+		file: 'guide-kind-areas-city.svg',
+		title: 'Fishing 75-150 from Orgrimmar\'s zeppelin tower (Fishing 135): outdoor waters first, the city\'s canals last (out of the three), no "you\'re here" off the water; at the Ratchet shore "you\'re here"',
+		panels: ['fishZeppelin', 'fishShore'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
+	},
+	{
+		file: 'guide-kind-areas-atlas.svg',
+		title: 'Gathering areas in the Atlas layout: Mining 1-50 in Mulgore, standard and compact; the pick mined out at UI scale 0.64 and 1.5',
+		panels: [
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${kindAreas('mine')}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true); ${kindAreas('mine')}` },
+			...[0.64, 1.5].map((s) => ({ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.scale", ${s}); Polestar.Set("ui.layout", "atlas"); ${kindAreas('out')}` })),
+		],
+	},
+	{
+		file: 'guide-kind-areas-looks.svg',
+		title: 'Gathering areas in every look: Mining 1-50 in Mulgore with the pick mined out, in Hearth, Halo, WoW Forever, Blizzard and Classic, then the bundled concept skins (Atlas, Aurora, Beacon, Hairline, Lanterns, Lumen, Sheen, Umbra, Vellum, Waymark)',
+		panels: [
+			...LOOKS.slice(1).map((skin) => ({ roots: GUIDE, script: `Polestar.Set("ui.skin", "${skin}"); ${kindAreas('out')}` })),
+			...['Atlas', 'Aurora', 'Beacon', 'Hairline', 'Lanterns', 'Lumen', 'Sheen', 'Umbra', 'Vellum', 'Waymark'].map((skin) => ({
+				roots: GUIDE, addons: [{ name: 'Polestar_Skins', files: [`Skins/${skin}/${skin}.lua`] }],
+				script: `Polestar.Set("ui.skin", "${skin.toLowerCase()}"); ${kindAreas('out')}`,
+			})),
+		],
+	},
+	{
+		file: 'guide-kind-areas-scales.svg',
+		title: 'Gathering areas at UI scale 0.64 and 1.5: Polestar, Blizzard, then compact; the narrowest window',
+		panels: [
+			...[0.64, 1.5].flatMap((s) => [
+				{ roots: GUIDE, script: `Polestar.Set("ui.scale", ${s}); ${kindAreas('out')}` },
+				{ roots: GUIDE, script: `Polestar.Set("ui.scale", ${s}); Polestar.Set("ui.skin", "blizzard"); ${kindAreas('out')}` },
+				{ roots: GUIDE, script: `Polestar.Set("ui.scale", ${s}); Polestar.Set("ui.compact", true); ${kindAreas('out')}` },
+			]),
+			{ roots: GUIDE, script: `${kindAreas('out')}; Polestar.UI.GuideFrame.frame:SetWidth(Polestar.UI.MIN_WIDTH); uistub.update()` },
 		],
 	},
 	{
@@ -1388,6 +2123,16 @@ const SCENES = [
 		],
 	},
 	{
+		file: 'guide-row-items.svg',
+		title: "Items on guide rows (#4991): a Use row wears the item's own icon (in the bags) and the collect row its item's, greyed while none is in the bags; the item gone, the Use row greyed too; compact; Atlas",
+		panels: [
+			{ roots: GUIDE, script: `${ROW_ITEMS(3)}; ${TABS}` },
+			{ roots: GUIDE, script: `${ROW_ITEMS(0)}; ${TABS}` },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${ROW_ITEMS(3)}; ${TABS}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${ROW_ITEMS(3)}; ${TABS}` },
+		],
+	},
+	{
 		file: 'guide-compact.svg',
 		title: 'Compact mode: standard and transparent',
 		panels: [
@@ -1435,6 +2180,18 @@ const SCENES = [
 			{ roots: ['PolestarWhatsNew'], script: 'Polestar.UI.WhatsNew.Show(); Polestar.Widgets.ScrollTo(PolestarWhatsNew.Scroll, 10000)' },
 			{ roots: ['PolestarWhatsNew'], addons: [{ name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }], script: 'Polestar.UI.WhatsNew.Show()' },
 			{ roots: ['PolestarWhatsNew'], addons: [{ name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }], script: 'Polestar.Theme.SetLayout("atlas"); Polestar.UI.WhatsNew.Show()' },
+		],
+	},
+	{
+		file: 'ground-trail.svg',
+		title: 'The ground trail: its introduction (the Ground trail page\'s Introduction row, /polestar trail intro), as it opens and with the trail on in the Breadcrumbs look; Settings, Ground trail, and the same page with the trail\'s waypoint switched off',
+		panels: [
+			// With the navigation module, which the trail's settings belong to.
+			{ roots: ['PolestarTrailIntro'], files: WELCOME_ROUTE_FILES, script: 'Polestar.WorldTrail.ShowIntro()' },
+			{ roots: ['PolestarTrailIntro'], files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.WorldTrail.ApplyPreset("breadcrumbs"); Polestar.WorldTrail.ShowIntro()' },
+			{ roots: OPTIONS, files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.UI.ShowOptions("groundtrail")' },
+			// The trail on without its waypoint: the page's one warning, a row with a button.
+			{ roots: OPTIONS, files: WELCOME_ROUTE_FILES, script: 'Polestar.Set("nav.worldTrail", true); Polestar.Set("nav.worldTrailWaypoint", false); Polestar.UI.ShowOptions("groundtrail")' },
 		],
 	},
 	{
@@ -1552,15 +2309,6 @@ Polestar.UI.Picker.Select("forever/class/shaman/call-of-earth-horde")`),
 			{ roots: GUIDE, script: `Polestar.Set("ui.scheme", "night"); ${WARRIOR_CARD}` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.style", "transparent"); ${DRUID_CARD}; ${HOVER}` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${WARRIOR_CARD}` },
-		],
-		backdrop: 'terrain',
-	},
-	{
-		file: 'guide-class-toast.svg',
-		title: 'The class quest heads-up on the guide window: an Orc Warlock reaching 10 (its class guide opens in a new tab), and an Undead one in Night (no class guide: Show me)',
-		panels: [
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: ORC_TOAST },
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.scheme", "night"); ${UNDEAD_TOAST}` },
 		],
 		backdrop: 'terrain',
 	},
@@ -1743,6 +2491,14 @@ end`,
 		],
 	},
 	{
+		file: 'options-sounds.svg',
+		title: 'Options: Setup > Sounds, its own page after General: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
+		panels: [
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("sounds")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("sounds")' },
+		],
+	},
+	{
 		file: 'recorder-window.svg',
 		title: 'The Recorder window (/psrec ui) in Polestar\'s look: a trail running on the next spot of the tour, one spot done, this session\'s trails',
 		panels: [
@@ -1838,11 +2594,10 @@ end`,
 	},
 	{
 		file: 'skins-hearth.svg',
-		title: 'Hearth: a class quest\'s card, the class and dungeon heads-ups on the guide window and the rare alert, all in Polestar\'s own art (a walnut board lit from above, parchment text, copper hairlines, an ember accent)',
+		title: 'Hearth: a class quest\'s card, the dungeon heads-up on the guide window and the rare alert, all in Polestar\'s own art (a walnut board lit from above, parchment text, copper hairlines, an ember accent)',
 		backdrop: 'terrain',
 		panels: [
 			{ roots: GUIDE, script: `Polestar.Set("ui.skin", "hearth"); ${DRUID_CARD}` },
-			{ roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.skin", "hearth"); ${ORC_TOAST}` },
 			{ dungeons: true, roots: [...GUIDE, 'PolestarClassToast'], script: `Polestar.Set("ui.skin", "hearth"); ${DUNGEON_TOAST}` },
 			{ rares: true, files: RARES_FILES, roots: TOAST, script: raresScene('Polestar.Set("ui.skin", "hearth"); Polestar.Fire("RARE_SPOTTED", Polestar.Rares.AlertOf({ source = "nameplate", kind = "rare", id = 471, name = "Mother Fang", level = 10, classification = "rareelite" }, nil, false)); stub.advance(12)') },
 		],
@@ -1872,6 +2627,14 @@ end`,
 			{ levels: true, roots: PICKER, script: pickerScene(`${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`Polestar.Set("ui.skin", "halo"); Polestar.Set("ui.scheme", "graphite"); Polestar.Set("ui.accent", { 0.36, 0.78, 0.62 }); ${TABS}; ${LEVELS}`) },
 			{ levels: true, roots: PICKER, script: pickerScene(`uistub.guides["forever/alliance/human/01-elwynn-forest"].minLevel = 6; ${TABS}; ${LEVELS}`) },
+		],
+	},
+	{
+		file: 'picker-route-levels.svg',
+		title: "Guide menu: Tanaris (Alliance) selected for a level 46 Human: under its Levels chip, where players' recordings start and finish it; Shen'dralas, which too few have recorded for the Alliance: where our route model expects you to start and finish (Core/RouteLevels.lua, data/route-levels.json)",
+		panels: [
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/alliance/40-50/04-tanaris")`) },
+			{ roots: PICKER, script: pickerScene(`${ROUTE_LEVELS}; Polestar.UI.Picker.Select("forever/40-50/shendralas")`) },
 		],
 	},
 	{
@@ -2035,6 +2798,14 @@ Polestar.UI.Picker.SetCategory("Leveling"); Polestar.UI.Picker.Select("forever/h
 		],
 	},
 	{
+		file: 'xp-bar-quests.svg',
+		title: "The game's XP bar with the XP of completed quests: right-clicked, the menu of the ready quests with two Blackrock Depths ones left out; hovered, the tooltip's totals without them",
+		panels: [
+			{ roots: ['StatusTrackingBarManager', 'PolestarMenu'], files: REWARD_FILES, script: questXPScene('menu') },
+			{ roots: ['StatusTrackingBarManager', 'GameTooltip'], files: REWARD_FILES, script: questXPScene('tooltip') },
+		],
+	},
+	{
 		file: 'quests-map.svg',
 		title: 'Quest markers on the world map: givers, kill, item (drops, crate, vendor), object and exploration objectives, a turn-in; then a guide step highlighting its quests and dimming the rest',
 		panels: [
@@ -2113,6 +2884,30 @@ Polestar.UI.Picker.SetCategory("Leveling"); Polestar.UI.Picker.Select("forever/h
 		],
 	},
 	{
+		file: 'area-mining.svg',
+		title: 'Gathering areas, Mining: a level 3 Tauren in Mulgore gets Red Cloud Mesa (its starting area\'s own, never the zone\'s level 9 area by the Venture Co. mine), shaded on the zone map with its veins dotted, the veins on the minimap, and inside it the arrow\'s roam line; then a level 7 Orc in Durotar, past the Valley of Trials, by Razor Hill',
+		panels: [
+			areaScene('WorldMapFrame'),
+			areaScene('Minimap'),
+			areaScene('PolestarNavArrow'),
+			areaScene('WorldMapFrame', AREA_MINING_DUROTAR, DUROTAR),
+			areaScene('Minimap', AREA_MINING_DUROTAR, DUROTAR),
+			areaScene('PolestarNavArrow', AREA_MINING_DUROTAR, DUROTAR),
+		],
+	},
+	{
+		file: 'area-herbs-skins.svg',
+		title: 'Gathering areas, Herbalism and Skinning: a level 1 Orc picking Peacebloom and Silverleaf in the Valley of Trials, a level 2 Tauren skinning below Bloodhoof Village; each area shaded on the zone map with its spots dotted, the spots on the minimap, and the arrow\'s roam line inside it',
+		panels: [
+			areaScene('WorldMapFrame', AREA_HERBS, HERB_DUROTAR),
+			areaScene('Minimap', AREA_HERBS, HERB_DUROTAR),
+			areaScene('PolestarNavArrow', AREA_HERBS, HERB_DUROTAR),
+			areaScene('WorldMapFrame', AREA_SKINS, SKIN_MULGORE),
+			areaScene('Minimap', AREA_SKINS, SKIN_MULGORE),
+			areaScene('PolestarNavArrow', AREA_SKINS, SKIN_MULGORE),
+		],
+	},
+	{
 		file: 'dungeons.svg',
 		title: 'Dungeons in the hub: Home for a level 20 Tauren (the dungeons for your level, faction filter Horde); Wailing Caverns, its Quests tab',
 		panels: [
@@ -2174,6 +2969,40 @@ local r = b.Chains[1]; r:GetScript("OnEnter")(r)`) },
 		],
 	},
 	{
+		file: 'free-mode.svg',
+		title: 'The Free mode section of the hub, its three pages (the sidebar\'s Main page, Your quests, About Free mode): the Main page off (the hero: the log\'s first three quests as stars on a dotted path the emblem leads, one big Activate Free mode under them) and on (the same hero, "Free mode is on · following five quests" over one Turn off Free mode, the guide it goes back to as a plain line); Your quests off (the order Free mode would take, Activate beside it) and on (the order, the hand-in card, the route numbered with the current quest marked, two hand-ins under Marshal Hale, Ogre Menace left out); About Free mode (four drawn beats, when to use it, the way back)',
+		panels: [
+			{ free: true, roots: PICKER, script: freeScene(freePage('main')) },
+			{ free: true, roots: PICKER, script: freeScene(`${FREE_ON}; ${freePage('main')}`) },
+			{ free: true, roots: PICKER, script: freeScene(freePage('quests')) },
+			{ free: true, roots: PICKER, script: freeScene(`${FREE_ON}; ${freePage('quests')}`) },
+			{ free: true, roots: PICKER, script: freeScene(freePage('about')) },
+		],
+	},
+	{
+		file: 'free-mode-looks.svg',
+		title: 'The Free mode section in every other built-in look (Halo, Hearth, WoW Forever, Blizzard and Classic): the Main page on, Your quests on and About Free mode',
+		panels: ['halo', 'hearth', 'forever', 'blizzard', 'classic'].flatMap((look) => [
+			{ free: true, roots: PICKER, script: freeScene(`Polestar.Set("ui.skin", "${look}"); ${FREE_ON}; ${freePage('main')}`) },
+			{ free: true, roots: PICKER, script: freeScene(`Polestar.Set("ui.skin", "${look}"); ${FREE_ON}; ${freePage('quests')}`) },
+			{ free: true, roots: PICKER, script: freeScene(`Polestar.Set("ui.skin", "${look}"); ${freePage('about')}`) },
+		]),
+	},
+	{
+		file: 'free-mode-hero.svg',
+		title: 'The Free mode page\'s hero, in its three compositions (the dev switch PolestarDB.devFreeHero): sky (the default: the log\'s first three quests as stars on a dotted path the emblem leads, Activate under them), polaris (the emblem in its glow over the tagline and Activate) and seal (Activate at the heart of the emblem\'s engraving)',
+		panels: ['sky', 'polaris', 'seal'].map((d) => ({ free: true, roots: PICKER, script: freeScene(`PolestarDB.devFreeHero = "${d}"; ${freePage('main')}`) })),
+	},
+	{
+		file: 'guide-free.svg',
+		title: 'The guide window in Free mode: its tab wears the running figure beside a leveling tab\'s chevrons, the line its start shows once, why the first quest is first under the step\'s header; its menu with Free mode settings, the order in use and Turn off Free mode',
+		backdrop: 'terrain',
+		panels: [
+			{ free: true, roots: GUIDE, script: `${FREE_SETUP}\n${FREE_TAB}` },
+			{ free: true, roots: [...GUIDE, 'PolestarMenu'], script: `${FREE_SETUP}\n${FREE_TAB}\nstub.RunScript(Polestar.UI.GuideFrame.menuButton, "OnClick", "LeftButton")` },
+		],
+	},
+	{
 		file: 'rares.svg',
 		title: 'Rares in the hub: Elwynn Forest\'s rares by zone, Thuros Lightfingers with its signature drop, its spawns and when it was last met; the Seen list',
 		panels: [
@@ -2224,12 +3053,13 @@ local r = b.Chains[1]; r:GetScript("OnEnter")(r)`) },
 	},
 	{
 		file: 'target-list.svg',
-		title: "The target list (with the target button on, beside it): a row per name with what it drops for the step and the goal's count; a tiger close by turns its row green; a step with no mob lists its NPCs; folded to one row by a click on the Polestar mark; with the buttons in a row, the list under the target button",
+		title: "The target list (with the target button on, beside it): a row per name with what it drops for the step and the goal's count; a tiger close by turns its row green; a step with no mob lists its NPCs; the arrow on the step's quest giver while the step has mobs: her row first, the mobs after (#5511); folded to one row by a click on the Polestar mark; with the buttons in a row, the list under the target button",
 		backdrop: 'terrain',
 		panels: [
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(KOBOLD_COUNTS, { list: true }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: TIGER_CLOSE }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(GIVERS, { list: true }) },
+			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene('{ { t = "accept", quest = 953, npc = 3639, npcName = "Sentinel Tysha Moonblade" }, { t = "kill", target = "Rabid Thistle Bear", progress = { cur = 3, max = 20, kind = "count" } }, { t = "kill", target = "Cursed Highborne", progress = { cur = 0, max = 7, kind = "count" } } }', { list: true, extra: 'Polestar.Engine = Polestar.Engine or {}; Polestar.Engine.GetWaypoint = function() return { stepIndex = 1, goalIndex = 1 } end' }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: 'PolestarTargetAnchor:Click("LeftButton")' }) },
 			{ files: MODULE_FILES, roots: TARGET_LIST, script: targetScene(TIGERS, { list: true, extra: `Polestar.Set("buttons.layout", "row"); ${TIGER_CLOSE}` }) },
 		],
@@ -2262,6 +3092,7 @@ function panelBefore(panel, prelude) {
 	if (panel.levels) before.push(levelsStub());
 	if (panel.dungeons) before.push(dungeonsStub());
 	if (panel.rares) before.push(raresStub());
+	if (panel.free) before.push(freeStub());
 	return before.join('\n');
 }
 
@@ -2291,6 +3122,8 @@ function cleanupPacks() {
 	dungeonsPack = null;
 	if (raresPack) raresPack.cleanup();
 	raresPack = null;
+	if (freePack) freePack.cleanup();
+	freePack = null;
 }
 
 async function run(argv) {

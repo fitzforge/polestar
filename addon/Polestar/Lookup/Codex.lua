@@ -15,17 +15,35 @@
 --       (a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
 --       a child quest's `parent`: the quest its giver wants in the log, nil when none or
 --       the pack predates it; a quest's `direct`: true when it is handed in at
---       one talk, never in the log (Bloodpetal Sprouts, #2686);
+--       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
+--       when the game offers it again once handed in (A Broken Trap), nil otherwise or
+--       when the pack predates it; its `byLetter`: true when its giver offers it only
+--       once a letter has come, after a visit to a capital city (Fool Me Twice, #5228);
+--       its `enterFirst`: the instance map id whose first visit opens its giver's
+--       offer (A Reliquary of Purity after Dire Maul, #5278), nil otherwise or when the
+--       pack predates it; its `bring`: { { item, count } }, what it needs in the bags
+--       that it does not give (Fire Plume Forged's 2 Thorium Bars, #5218), nil
+--       otherwise or when the pack predates it;
+--       a quest's `kind`: "solo" | "class" | "profession" | "dungeon" | "raid" |
+--       "group-elite" | "pvp" | "event" | "repeatable" ("solo" when the pack has no
+--       mark, as a pack predating it); `logArea`: the AreaTable id the quest log files
+--       it under and `logZone` that zone's uiMap (nil for a class, profession or
+--       event sort, or an instance; Thunder Bluff's quests under 1456 while their
+--       givers stand on Mulgore's 1412); `seen`: true when established players were
+--       offered it on Forever (recordings), nil otherwise; `money`: the copper it
+--       pays and `rep` = { { faction, value }, ... } the reputation it gives
+--       (Forever's web quest lists; nil: not known, 0 or {}: none);
 --       an event objective's `map`, `x`, `y`, `f`: where it is done, when known;
 --       a talk objective's `id`: the NPC to speak to, absent from packs before it;
 --       an NPC's or object's spawns { map, x, y, f, z }: z the height of its
 --       spawn there, nil when not known or the pack predates it)
 --   Codex.FollowUps(questId) -> { quest, ... }   -- the quests whose pre or preAny names it
 --   Codex.Spell(spellId) -> { id, kind, item, name, class } | nil
---   Codex.Profession(skillLine) -> { id, name, ranks = { { minSkill, max, A = { npc, ... }, H = { ... } } x4 },
---       trainerSkill = { [npc] = skill } } | nil   -- nil for a profession without rank lists, or a pack from before #3784
+--   Codex.Profession(skillLine) -> { id, name, ranks = { { minSkill, max, A = { npc, ... }, H = { ... } } },
+--       trainerSkill = { [npc] = skill } } | nil   -- ranks may be empty when the pack records only recipe teachers
 --   Codex.RecipeItems(spellId) -> { itemId, ... } | nil   -- the recipe items that teach a craft
 --       (each recipe item's record names its spell), in pack order; built on the first ask (#2505)
+--   Codex.RecipeTrainers(spellId) -> { npcId, ... } | nil -- exact teachers; absent in older packs
 --   Codex.Name(kind, id) -> name | nil   -- no decoding; "item" spans every item kind,
 --                                           "npc" npc + rare, "object" object + treasure
 --   Codex.EnglishName(kind, id) -> name | nil   -- as Name, always the pack's English (a
@@ -203,6 +221,11 @@ local STRING_FIELD = { instance = true }
 
 -- s: a talk-to objective (an NPC to speak to); `t` alone is the tame flag.
 local OBJECTIVE = { k = "kill", i = "item", o = "object", e = "event", s = "talk" }
+-- A quest's kind by its K field's code (the Codex build's pack.rs kind_code).
+local QUEST_KIND = {
+	c = "class", p = "profession", d = "dungeon", r = "raid", g = "group-elite", v = "pvp", e = "event",
+	y = "repeatable",
+}
 
 ---------------------------------------------------------------------------
 -- Decoding helpers
@@ -328,10 +351,17 @@ local function decodeItem(group, id, s)
 end
 
 -- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
--- [;v<quest>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright);
--- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants).
+-- [;v<quest>][;c<count>][;w<wing>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn
+-- Forgewright), s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
+-- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants); c: how many spawn points it has
+-- (#5242: Lookup prices a drop from few spawns by their respawn); w: the wing of its instance it is in (Dire Maul's
+-- east, west or north, #5460).
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local wing
+	if n >= 8 and sub(t[n], 1, 1) == "w" then wing, n = unesc(sub(t[n], 2)), n - 1 end
+	local spawnCount
+	if n >= 8 and sub(t[n], 1, 1) == "c" then spawnCount, n = tonumber(sub(t[n], 2)), n - 1 end
 	local vendorAfter
 	if n >= 8 and sub(t[n], 1, 1) == "v" then vendorAfter, n = tonumber(sub(t[n], 2)), n - 1 end
 	local title
@@ -344,7 +374,7 @@ local function decodeNpc(group, id, s)
 		local r, m = split(t[6], ",")
 		for i = 1, m do roles[i] = unesc(r[i]) end
 	end
-	return {
+	local rec = {
 		id = id, name = nameOf(group, id),
 		level = tonumber(t[1]), levelMax = tonumber(t[2]),
 		faction = t[3] ~= "" and t[3] or nil,
@@ -352,6 +382,7 @@ local function decodeNpc(group, id, s)
 		elite = find(flags, "e", 1, true) ~= nil,
 		boss = find(flags, "b", 1, true) ~= nil,
 		ghostOnly = find(flags, "g", 1, true) ~= nil or nil,
+		rareSpawn = find(flags, "s", 1, true) ~= nil or nil,
 		vendorAfter = vendorAfter,
 		instance = unesc(t[5]),
 		roles = roles,
@@ -359,13 +390,21 @@ local function decodeNpc(group, id, s)
 		loot = numbers(t[7]),
 		spawns = decodeSpawns(t, 8, n, heights),
 	}
+	-- Set after: a 17th key in the constructor doubles every record's hash part (16 to 32 slots, about 7 MiB with
+	-- every NPC decoded); set here they take slots nil fields above left free.
+	rec.spawnCount = spawnCount
+	rec.wing = wing
+	return rec
 end
 
--- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>] (the instance an
--- object lies in, last: Upper Blackrock Spire's Rookery Eggs).
+-- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>][;w<wing>] (the instance an
+-- object lies in: Upper Blackrock Spire's Rookery Eggs; the wing of it: Dire Maul's, #5460).
 local function decodeObject(group, id, s)
 	local t, n = split(s, ";")
-	local instance
+	local wing, instance
+	if n >= 3 and sub(t[n], 1, 1) == "w" then
+		wing, n = unesc(sub(t[n], 2)), n - 1
+	end
 	if n >= 3 and sub(t[n], 1, 1) == "i" then
 		instance, n = unesc(sub(t[n], 2)), n - 1
 	end
@@ -377,7 +416,7 @@ local function decodeObject(group, id, s)
 	end
 	local heights
 	heights, n = heightsField(t, n)
-	return { id = id, name = nameOf(group, id), treasure = t[1] == "1", mailbox = mailbox, instance = instance,
+	return { id = id, name = nameOf(group, id), treasure = t[1] == "1", mailbox = mailbox, instance = instance, wing = wing,
 		faction = faction, loot = numbers(t[2]), spawns = decodeSpawns(t, 3, n, heights) }
 end
 
@@ -385,7 +424,7 @@ local function decodeQuest(group, id, s)
 	local t, n = split(s, ";")
 	local rec = {
 		id = id, title = nameOf(group, id),
-		level = tonumber(t[1]), minLevel = tonumber(t[2]),
+		level = tonumber(t[1]), minLevel = tonumber(t[2]), kind = "solo",
 		faction = t[3] ~= "" and t[3] or nil,
 		races = tonumber(t[4]), classes = tonumber(t[5]), zone = tonumber(t[6]),
 		start = { npc = numbers(t[7]), object = numbers(t[8]), item = numbers(t[9]) },
@@ -416,6 +455,9 @@ local function decodeQuest(group, id, s)
 		elseif lead == "h" then
 			-- How it is done beyond its objectives, in our words (#2714): h<text>.
 			rec.how = unesc(sub(f, 2))
+		elseif lead == "q" then
+			-- What to know about taking it, on its accept (#4898): q<text>.
+			rec.howAccept = unesc(sub(f, 2))
 		elseif lead == "l" then
 			-- The profession it needs (#1913): l<skill line>,<rank>, the rank
 			-- empty when the data names none (Snakestone of the Shadow
@@ -428,18 +470,71 @@ local function decodeQuest(group, id, s)
 		elseif lead == "v" then
 			-- One of a set its giver offers one at a time (#3601: Pix's weekly In Demand quests): v<set name>.
 			rec.rotation = unesc(sub(f, 2))
+		elseif lead == "E" then
+			-- The item that calls its ender up wherever it is used (#5239:
+			-- Talvash's Phial of Scrying, whose bowl takes Find the Gems): E<item>.
+			rec.endItem = tonumber(sub(f, 2))
 		elseif f == "n" then
 			-- No recording has shown it on Forever yet (the Nightmare Incursion missions).
 			rec.unseen = true
+		elseif f == "y" then
+			-- Offered again once handed in (A Broken Trap).
+			rec.repeatable = true
+		elseif f == "b" then
+			-- Offered only once a letter has come, after a visit to a capital
+			-- city (Fahrad's Fool Me Twice, #5228).
+			rec.byLetter = true
+		elseif lead == "V" then
+			-- The instance whose first visit opens its offer (A Reliquary of Purity after Dire Maul, #5278): V<instance>.
+			rec.enterFirst = tonumber(sub(f, 2))
+		elseif lead == "B" then
+			-- What it needs in the bags that it does not give (Fire Plume Forged's 2 Thorium Bars, #5218):
+			-- B<item>,<count>,<item>,<count>...
+			local n, bring = numbers(sub(f, 2)), {}
+			for k = 1, #n - 1, 2 do bring[#bring + 1] = { item = n[k], count = n[k + 1] } end
+			rec.bring = bring
+		elseif lead == "K" then
+			-- What kind of quest it is (the Codex build's questlog.rs): K<code>;
+			-- none: "solo".
+			rec.kind = QUEST_KIND[sub(f, 2)] or rec.kind
+		elseif lead == "Z" then
+			-- Where the quest log files it: Z<AreaTable id>,<uiMap> (the map
+			-- empty for an instance): Thunder Bluff's quests under Thunder
+			-- Bluff, though their givers stand on Mulgore's map.
+			local _, _, area, map = find(f, "^Z(%d+),(%d*)$")
+			rec.logArea, rec.logZone = tonumber(area), tonumber(map)
+		elseif f == "S" then
+			-- Established players were offered it on Forever (recordings).
+			rec.seen = true
+		elseif lead == "M" then
+			-- The money it pays, copper (Forever's web quest lists): M<copper>.
+			rec.money = tonumber(sub(f, 2))
+		elseif lead == "R" then
+			-- The reputation it gives: R<faction>,<amount>,...; R alone: none.
+			local rep, list = {}, numbers(sub(f, 2))
+			for i = 1, #list - 1, 2 do rep[#rep + 1] = { faction = list[i], value = list[i + 1] } end
+			rec.rep = rep
+		elseif f == "w" then
+			-- Its objective must be done before something wears off (Mother's
+			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
+			rec.timed = true
 		elseif f == "t" then
 			-- The kill objective before it is a beast to tame (Taming the Beast).
 			local o = rec.objectives[#rec.objectives]
 			if o then o.tame = true end
 		elseif lead == "a" then
-			-- The kill objective before it is done by using this item on the
-			-- NPC (the Codex build's useItem, #2468): a<item>.
+			-- The kill or event objective before it is done by using this item
+			-- (the Codex build's useItem: on the NPC, #2468; at the event's
+			-- place, #4270: the Pile of Pylon Parts at each pylon): a<item>.
 			local o = rec.objectives[#rec.objectives]
 			if o then o.useItem = tonumber(sub(f, 2)) end
+		elseif lead == "j" then
+			-- What that use spends, gathered before it (the Codex build's
+			-- reagent, #4270: four Coalesced Mana Crystals from the Unstable
+			-- Mana Rifts for each pylon): j<item>,<count>,<npc>.
+			local o = rec.objectives[#rec.objectives]
+			local _, _, item, count, npc = find(f, "^j(%d+),(%d+),(%d+)$")
+			if o and item then o.reagent = { item = tonumber(item), count = tonumber(count), npc = tonumber(npc) } end
 		elseif lead == "m" then
 			-- The kill objective before it is of a target this item calls up
 			-- (the Codex build's summonItem, #2326: Yeh'kinya's Bramble on a dead
@@ -777,6 +872,13 @@ function Codex.Profession(line)
 	line = tonumber(line)
 	if not (line and ready()) then return nil end
 	return get("profession", line)
+end
+
+function Codex.RecipeTrainers(spell)
+	spell = tonumber(spell)
+	if not (spell and ready()) then return nil end
+	local teachers = nameOf("recipeTrainer", spell)
+	return teachers and numbers(teachers) or nil
 end
 
 -- spellId -> the recipe items whose record names it (field 3 of an item record:

@@ -14,9 +14,10 @@
 --
 --   Free.Build() -> guide def | nil, reason   -- the planner's build
 --   Free.Start() -> true | nil, reason  -- open it in a tab and make it active
---   Free.Stop()                         -- close its tab; the tab the player came
---                                          from (else none) is active again
---   Free.Toggle() ; Free.Command(arg)   -- /polestar free [on | off | back | nearest | xp]
+--   Free.Stop()                         -- close its tab; the last guide of a pack
+--                                          the player had in front (else none) is
+--                                          active again (the door's Free.IsBackTarget)
+--   Free.Toggle() ; Free.Command(arg)   -- /polestar free [on | off | back | balanced | nearest | xp]
 --   Free.ReturnTitle() -> title | nil   -- the guide Stop hands back to
 --   Free.Pin(questID, on)               -- that quest first, whatever the rule
 --   Free.LeaveOut(questID, on)          -- not listed (on = false: back)
@@ -24,10 +25,24 @@
 --   Free.Steps(from?) -> steps, info    -- what a plan holds now (the planner's
 --                                          build; info.rows: the quests in order,
 --                                          each { quest, title, travel, xp, tier,
---                                          score, place }; info.hint)
+--                                          score, place }; info.hint; info.why)
+--   Free.Why() -> text | nil            -- why the last plan's first quest is first
+--   Free.Route() -> rows, info          -- the quests in Free mode's order: the
+--                                          last plan's while it is on, else the
+--                                          plan it would make now (kept until what
+--                                          a plan reads moves); info.why
+--   Free.Reasons(rows, i) -> text | nil -- why rows[i] comes where it does
 --   Free.Plan(force?)                   -- plan again now if anything it reads moved
 --   Free.MenuItems() -> { item, ... }   -- the guide window menu's rows
 --   Free.RowItems(questID) -> { item, ... } | nil  -- a quest line's right-click rows
+--   Free.BringBack()                    -- every quest left out is listed again
+--   Free.Quests() -> { row, ... }       -- every quest in the log for the quests
+--                                          page (Page.lua): { quest, title, level,
+--                                          zone, zoneName, ready, group, out, pinned }
+--   Free.Zones() -> { { zone, name, quests }, ... }  -- the zones of those in the loop
+--   Free.LeaveOutZone(zone) ; Free.LeaveOutGroup()   -- the quick actions
+--   Free.Page                           -- the quests page (Page.lua)
+--   Fires FREE_CHANGED when a pin or a left-out quest changes.
 
 local ns = Polestar
 
@@ -40,17 +55,11 @@ local format, floor, min, max, sort, concat = string.format, math.floor, math.mi
 local KIND, ID = "free", "log"
 local GID = Free.GUIDE
 
--- The pick rule's numbers (DESIGN: AreChen's prototype, #4104, gave the
--- shape: tiers, the work left, the hold).
-local RUN = 7 -- yards a second, as Guides' travel estimate runs
-local NEAR_YARDS = 150 -- another quest's place this close: the same area
-local NEAR_BONUS, NEAR_MAX = 10, 3 -- seconds off a quest per such neighbour, at most this many
-local READY_BONUS = 6 -- seconds off a hand-in
-local FAR_SECONDS = 300 -- the nearest quest further than this: a zone hint first
+-- The pick rule is Order.lua's (ns.FreeOrder): its numbers, every order's.
+local Order = ns.FreeOrder
+local RUN = Order.RUN
 local LOW_CHANCE = 20 -- a collect whose best source gives it under this percent says so
-local HOLD_SHARE, HOLD_SECONDS = 1.2, 6 -- the first quest stays unless another scores this much better
 local HARD_ABOVE = 3 -- a quest this many levels above the player ranks after the rest
-local EFFORT = { monster = 27, item = 22, other = 12, start = 15, ready = 6 } -- seconds of work
 local HINT_ABOVE = 3 -- a zone hint counts quests up to this many levels above the player
 local HUB_YARDS = 150 -- givers this close to one another make one hub
 local HINT_SLICE = 300 -- Codex quests judged per frame while a hint is worked out
@@ -61,22 +70,15 @@ local function Engine() return ns.Engine end
 
 ---------------------------------------------------------------------------
 -- Saved: CharState().free = { pin = questID, out = { [questID] = true },
--- from = guideId (the tab Stop goes back to) }
+-- skip = { [questID] = true } | nil (skipped in the list), from = guideId
+-- (the guide Stop goes back to) }, the door's Free.State
 ---------------------------------------------------------------------------
 
-local function saved()
-	local s = ns.CharState()
-	local f = s.free
-	if type(f) ~= "table" then
-		f = {}
-		s.free = f
-	end
-	if type(f.out) ~= "table" then f.out = {} end
-	return f
-end
+local saved = Free.State
 
+-- The order (setting free.pick, the door's Free.Pick): "balanced" | "near" | "xp".
 local function pick()
-	return ns.Get("free.pick") == "xp" and "xp" or "near"
+	return Free.Pick()
 end
 
 ---------------------------------------------------------------------------
@@ -154,7 +156,29 @@ local function places(g, out)
 	return out
 end
 
-local direct = ns.DirectTravelCost
+local CROSS = ns.TRAVEL_CROSS_CONTINENT or 3600
+
+-- The straight line's seconds between two places, as ns.DirectTravelCost
+-- (running time on one continent, CROSS across), each place's world position
+-- worked out once a plan (Free.Steps starts a new cache): the Balanced order
+-- asks for thousands of pairs, and a live-frame map position is a client call.
+local worldAt = {}
+local function world(p)
+	local w = worldAt[p]
+	if w == nil then
+		local c, x, y = ns.Compat.MapToWorld(p.map, p.x, p.y, p.f)
+		w = c and { c, x, y } or false
+		worldAt[p] = w
+	end
+	return w
+end
+local function direct(a, b)
+	local wa, wb = world(a), world(b)
+	if not (wa and wb) then return nil end
+	if wa[1] ~= wb[1] then return CROSS end
+	local dx, dy = wb[2] - wa[2], wb[3] - wa[3]
+	return (dx * dx + dy * dy) ^ 0.5 / RUN
+end
 
 -- The walking planner's seconds from the player (Nav.EstimateTravel, budgeted:
 -- once this frame's planning time is spent, or with no answer, the straight
@@ -200,28 +224,160 @@ local function dropChance(id)
 	return best or group
 end
 
+-- Whether a quest takes a group: an objective on an elite or a boss, or
+-- inside an instance (a friendly one is no fight), or one the Codex marks
+-- elite for this side. Read from the quest's record, once it is known.
+local groupOf = {}
+local function takesGroup(q, rec)
+	local known = groupOf[q]
+	if known ~= nil then return known end
+	if not rec then return false end
+	local C, code = Codex(), Lookup.PlayerInfo().code
+	local group = false
+	for _, o in ipairs(rec.objectives or {}) do
+		local npc = o.type == "kill" and C.Npc(o.id) or nil
+		if npc and (npc.elite or npc.boss or npc.instance) and not npc.faction then group = true end
+		local mark = o.elites and code and o.elites[code]
+		if mark and mark.rank then group = true end
+	end
+	groupOf[q] = group
+	return group
+end
+
+-- What a quest still to do takes beyond the player alone -> "dungeon" |
+-- "raid" | "group", and the dungeon's or raid's name; nil for a quest one
+-- player does. The Codex's kind of the quest when it has one; else one of a
+-- dungeon's or raid's own quests (the Dungeons mark: Mother's Milk is
+-- Blackrock Spire's, though its one objective is placed outside it), or an
+-- objective takesGroup reads as a group's.
+local GROUP_KINDS = { dungeon = "dungeon", raid = "raid", ["group-elite"] = "group" }
+local function groupKind(q, rec)
+	local D = ns.Dungeons
+	local mark = D and D.QuestMark and D.QuestMark(q)
+	local d = mark and not mark.quest and not mark.breadcrumb and D.Get and D.Get(mark.key) or nil
+	local k = rec and GROUP_KINDS[rec.kind]
+	if not k and mark and not mark.quest and not mark.breadcrumb then k = (d and d.kind == "raid") and "raid" or "dungeon" end
+	if not k and takesGroup(q, rec) then k = "group" end
+	if not k then return nil end
+	return k, k ~= "group" and d and d.name or nil
+end
+
+-- Whether a quest that takes a group may come first: with free.group
+-- "normal" (Order normally), always; with "party" (the default), only while
+-- a party member running Polestar has it too (party sync's members: one
+-- without Polestar is not known to have it, so a group forming or breaking
+-- moves nothing else). Else it ranks after the quests one player does
+-- (Order.lua's last tier), pinned or not: a pin goes first whatever it is.
+-- -> may come first, and "party" when that is a party member's doing.
+local function groupFirst(q)
+	if ns.Get("free.group") == "normal" then return true end
+	local P = ns.Party
+	if not (P and P.Members and IsInGroup and IsInGroup()) then return false end
+	for _, m in ipairs(P.Members()) do
+		if type(m.quests) == "table" and m.quests[q] then return true, "party" end
+	end
+	return false
+end
+
+-- The line a group's quest says so by, before its step's note.
+local function groupTag(kind, name)
+	if kind == "dungeon" then return name and format(L["Dungeon: %s"], name) or L["Dungeon"] end
+	if kind == "raid" then return name and format(L["Raid: %s"], name) or L["Raid"] end
+	return L["Needs a group"]
+end
+
 local function questXP(rec, qlvl, level)
 	if not (rec and type(rec.xp) == "number" and rec.xp > 0) then return nil end
 	local share = ns.Levels and ns.Levels.Share
 	return floor(rec.xp * (share and share(level, qlvl) or 1) + 0.5)
 end
 
--- The seconds of work left in a quest: per count left of each open line.
-local function effort(lines, ready)
-	if ready then return EFFORT.ready end
-	local s = EFFORT.start
-	for _, line in ipairs(lines or {}) do
-		if not line.finished then
-			local left = max(1, (line.numRequired or 1) - (line.numFulfilled or 0))
-			s = s + left * (EFFORT[line.type] or EFFORT.other)
-		end
-	end
-	return s
+-- Whether reputation with faction `id` is Exalted already (more is worth nothing).
+local function exalted(id)
+	if not (GetFactionInfoByID and type(id) == "number") then return false end
+	local _, _, standing = GetFactionInfoByID(id)
+	return standing == 8
 end
 
--- One held quest -> its row { quest, title, step, ready, xp, effort, qlvl,
--- hard, place, travel }: its step is Lookup's quest step (the giver's accept
--- left out: it is held) with the open goals' places measured from `from`.
+-- What a quest's rewards are worth at the level cap, in copper (Order.REWARDS)
+-- -> { known (the base and its items), items (what they are worth: an
+-- upgrade's worth or their sell price), upgrade (one of them is a gear
+-- upgrade), money, rep (copper), repPoints, repFaction (the faction most of
+-- it is with) }: money and rep nil when the data does not know them
+-- (Free.Steps counts the median of the rest then). Items: a gear upgrade
+-- among the choices or the fixed rewards (ns.Gear), else what the best
+-- choice and the fixed rewards sell for, as far as the client knows the
+-- items yet.
+local function rewardValue(rec)
+	local R, G = Order.REWARDS, ns.Gear
+	local w = { items = 0 }
+	if rec and G and G.IsUpgrade and G.SellPrice then
+		local function worth(id)
+			if G.IsUpgrade("item:" .. id) then
+				w.upgrade = true
+				return R.upgrade
+			end
+			return tonumber(G.SellPrice(id)) or 0
+		end
+		local best = 0
+		for _, id in ipairs(rec.choices or {}) do best = max(best, worth(id)) end
+		w.items = best
+		for _, id in ipairs(rec.rewards or {}) do w.items = w.items + worth(id) end
+	end
+	w.known = R.base + w.items
+	w.money = rec and tonumber(rec.money) or nil
+	if rec and type(rec.rep) == "table" then
+		local points, most = 0, 0
+		for _, e in ipairs(rec.rep) do
+			local amount = tonumber(e.value) or 0
+			if amount > 0 and not exalted(e.faction) then
+				points = points + amount
+				if amount > most then w.repFaction, most = e.faction, amount end
+			end
+		end
+		w.repPoints, w.rep = points, points * R.rep
+	end
+	return w
+end
+
+-- The reward a level-cap row shows in place of its XP: the part of its worth
+-- that counts most -> text, tooltip line | nil. Money ("1g 20s"),
+-- reputation ("+250 rep", the faction in the tooltip), a gear upgrade (the
+-- upgrade arrow) or what its items sell for; "—" when nothing is known yet,
+-- or nothing is given. Nil below the cap.
+function Free.Reward(row)
+	local w = row and row.worth
+	if not w then return nil end
+	local R = Order.REWARDS
+	local best, bestV = nil, 0
+	local function consider(kind, v)
+		if v and v > bestV then best, bestV = kind, v end
+	end
+	consider("upgrade", w.upgrade and R.upgrade or nil)
+	consider("money", w.money)
+	consider("rep", w.rep)
+	if not w.upgrade then consider("items", w.items) end
+	if best == "upgrade" then
+		local T = ns.Theme
+		return "|T" .. T.Media("qol-upgrade") .. ":0|t " .. L["upgrade"], L["A gear upgrade among its rewards"]
+	elseif best == "money" then
+		return ns.MoneyText(w.money), nil
+	elseif best == "rep" then
+		local name = GetFactionInfoByID and w.repFaction and GetFactionInfoByID(w.repFaction)
+		return format(L["+%s rep"], ns.Thousands(w.repPoints)), name and format(L["+%s reputation with %s"], ns.Thousands(w.repPoints), name) or nil
+	elseif best == "items" then
+		return ns.MoneyText(w.items), L["What its rewards sell for"]
+	end
+	if w.money == nil and w.rep == nil then return "\226\128\148", L["Reward not known yet"] end
+	return "\226\128\148", L["No gold, reputation or gear upgrade"]
+end
+
+-- One held quest -> its row { quest, title, step, ready, xp, gain, effort,
+-- qlvl, hard, started, place, travel, open, mobs, ender } (Order.lua's row):
+-- its step is Lookup's quest step (the giver's accept left out: it is held)
+-- with the open goals' places measured from `from`. Its gain is its XP; at
+-- the level cap (Free.Maxed) its rewards' worth (`worth`: known, money, rep;
+-- Free.Steps fills in the gaps) and no XP.
 local function questRow(q, from, p, details)
 	local C, K = Codex(), ns.Compat
 	local rec = C and C.Quest(q)
@@ -229,11 +385,34 @@ local function questRow(q, from, p, details)
 	local ready = K.IsQuestReadyForTurnIn(q) and true or false
 	local lines = not ready and K.GetQuestObjectives(q) or nil
 	local qlvl = K.GetQuestLevel(q) or (rec and rec.level)
-	local row = { quest = q, title = title, ready = ready, qlvl = qlvl, effort = effort(lines, ready) }
-	row.xp = questXP(rec, qlvl, p.level)
+	local row = { quest = q, title = title, ready = ready, qlvl = qlvl, effort = Order.Effort(lines, ready, p.level) }
+	if Free.Maxed() then
+		row.worth = rewardValue(rec)
+		row.money = row.worth.money
+	else
+		row.xp = questXP(rec, qlvl, p.level)
+		row.gain = row.xp
+	end
 	row.hard = (qlvl and qlvl >= p.level + HARD_ABOVE) and true or false
+	for _, line in ipairs(lines or {}) do
+		if line.finished or (line.numFulfilled or 0) > 0 then row.started = true end
+	end
 	local goals = {}
-	local built = rec and Lookup.QuestStep(rec, from, { direct = true })
+	-- A target, drop or hand-in the Codex puts inside an instance is at its
+	-- entrance, as in Lookup's quest guides (#4895: The Power to Destroy...'s
+	-- books, from inside Ragefire Chasm, went to the objective's own recorded
+	-- spot on Orgrimmar's map, the bank), while the player is outside that
+	-- instance: one already inside isn't sent back out to its door.
+	local D, Cx, C = ns.Dungeons, ns.Codex, ns.Compat
+	local here = D and D.ForMap and C.GetInstanceMapID and D.ForMap(C.GetInstanceMapID())
+	local inside = D and D.InsideEntrance and function(kind, id)
+		if here then
+			local r = Cx and (kind == "npc" and Cx.Npc and Cx.Npc(id) or kind == "object" and Cx.Object and Cx.Object(id)) or nil
+			if r and r.instance == here then return nil end
+		end
+		return D.InsideEntrance(kind, id)
+	end
+	local built = rec and Lookup.QuestStep(rec, from, { direct = true, inside = inside, entrances = inside and true or nil })
 	for _, g in ipairs(built and built.goals or {}) do
 		if g.t ~= "accept" and g.t ~= "note" then
 			g.title = title
@@ -252,6 +431,7 @@ local function questRow(q, from, p, details)
 			end
 		end
 		if details and g.t == "turnin" and row.xp then g.rewards = { xp = row.xp } end
+		if details and g.t == "turnin" and row.money and row.money > 0 then g.rewards = { money = row.money } end
 	end
 	if not hasEnd then
 		-- No place for its hand-in (or none of it in the data): the quest's
@@ -259,112 +439,103 @@ local function questRow(q, from, p, details)
 		goals[#goals + 1] = { t = "complete", quest = q, title = title }
 	end
 	row.step = { title = title, goals = goals, note = built and built.note or nil }
+	-- A dungeon's, a raid's or a group's quest still to do (its hand-in is
+	-- anyone's): tagged, and last (`later`) unless it may come first.
+	if not ready then
+		local kind, name = groupKind(q, rec)
+		if kind then
+			row.group, row.tag = kind, groupTag(kind, name)
+			local first, why = groupFirst(q)
+			row.later = not first or nil
+			-- Its why line says what lifted it, or that it waits (Order.Why "party", "later").
+			row.party = why == "party" or nil
+			local note = row.step.note
+			row.step.note = note and (row.tag .. ". " .. note) or row.tag
+		end
+	end
 	-- Its next place: the hand-in when ready, else the open objective the
 	-- player reaches soonest (straight lines among them, the walk to the one).
+	-- Balanced reads the rest too: every open place, the mobs the open lines
+	-- are had from, and the NPC a finished quest goes to.
 	if from then
-		local best, bestD
+		local best, bestD, open, mobs = nil, nil, {}, {}
 		for _, g in ipairs(goals) do
 			if goalOpen(g, ready, lines) then
 				for _, pt in ipairs(places(g, {})) do
+					open[#open + 1] = pt
 					local d = direct(from, pt)
 					if d and (not bestD or d < bestD) then best, bestD = pt, d end
 				end
+				if g.t == "kill" and g.npc then mobs["n" .. g.npc] = true end
+				if g.t == "collect" and g.fromKind == "npc" then
+					if g.fromId then mobs["n" .. g.fromId] = true end
+					if g.fromAlsoId then mobs["n" .. g.fromAlsoId] = true end
+				end
+				if g.t == "turnin" then
+					row.ender = (g.npc and "n" .. g.npc) or (g.object and "o" .. g.object) or nil
+					row.enderName = g.npcName or g.objName
+				end
 			end
 		end
+		row.open, row.mobs = open, mobs
 		if best then row.place, row.travel = best, walk(from, best) or bestD end
 	end
 	return row
 end
 
 ---------------------------------------------------------------------------
--- The pick rule
+-- Why a quest comes where it does (Order.Why over it and those after it),
+-- as the step's line and the page's
 ---------------------------------------------------------------------------
 
-local CROSS = ns.TRAVEL_CROSS_CONTINENT or 3600
+local WHY = {
+	pinned = function() return L["pinned"] end,
+	stop = function(n) return format(L["%d hand-ins at one stop"], n) end,
+	ready = function() return L["ready to hand in"] end,
+	shared = function(n) return format(L["%d of your quests here"], n) end,
+	way = function() return L["hand-in on the way"] end,
+	started = function() return L["started"] end,
+	party = function() return L["in your party too"] end,
+	later = function() return L["waits for a group"] end,
+	nearest = function() return L["nearest"] end,
+	xp = function() return Free.Maxed() and L["best rewards for the trip"] or L["most XP for the trip"] end,
+	held = function() return L["kept while you walk"] end,
+}
 
-local function tierOf(r)
-	if not r.place or not r.travel or r.travel >= CROSS then return 2 end
-	return r.hard and 1 or 0
+-- rows[i]'s reasons against the quests after it, strongest first:
+-- { { key, text }, ... } (Order.Why's keys: "ready", "xp", ...).
+local function reasonList(rows, i, rule, pin)
+	local rest = {}
+	for k = i, #rows do rest[#rest + 1] = rows[k] end
+	local out = {}
+	for _, e in ipairs(Order.Why(rest, rule, pin)) do
+		-- The first quest is first: it waits for nothing (all that is left are group quests).
+		if not (i == 1 and e.key == "later") then out[#out + 1] = { key = e.key, text = WHY[e.key](e.n) } end
+	end
+	return out
 end
 
-local function before(a, b)
-	if a.tier ~= b.tier then return a.tier < b.tier end
-	if a.score ~= b.score then return a.score < b.score end
-	return a.quest < b.quest
+-- The same as one line: "ready to hand in · most XP for the trip" | nil.
+local function reasons(rows, i, rule, pin)
+	local parts = {}
+	for _, e in ipairs(reasonList(rows, i, rule, pin)) do parts[#parts + 1] = e.text end
+	if #parts == 0 then return nil end
+	return concat(parts, " \194\183 ")
 end
 
--- The quests in the order Free mode takes them. Nearest: tiers (at your
--- level here; then hard; then elsewhere), then the walk less a little for
--- each other quest's place nearby and for a hand-in; after the first, each
--- next one nearest the last one's place. Best XP a minute: tiers, then XP
--- over the walk and the work left. A pinned quest first; the first of the
--- last plan stays first unless another beats it clearly (`last`).
-local function order(rows, rule, pin, last)
-	for _, r in ipairs(rows) do
-		r.tier = tierOf(r)
-		local near = 0
-		for _, o in ipairs(rows) do
-			if o ~= r and r.place and o.place then
-				local d = direct(r.place, o.place)
-				if d and d * RUN <= NEAR_YARDS then near = near + 1 end
-			end
-		end
-		local t = r.travel or CROSS
-		r.score = max(1, t - min(near, NEAR_MAX) * NEAR_BONUS - (r.ready and READY_BONUS or 0))
-		if rule == "xp" then
-			r.rate = (r.xp or 0) * 60 / max(1, t + r.effort)
-			-- Higher rate first: a score as low as the rate is high.
-			r.score = -r.rate
-		end
-	end
-	sort(rows, before)
-	local best = rows[1]
-	-- The hold: the last plan's first quest keeps its place while it scores
-	-- within HOLD_SHARE and HOLD_SECONDS of the best (so a few yards never flip
-	-- the arrow).
-	if best and last and best.quest ~= last then
-		for i, r in ipairs(rows) do
-			if r.quest == last and r.tier == best.tier then
-				local holds
-				if rule == "xp" then
-					holds = r.rate * HOLD_SHARE + 1 >= best.rate
-				else
-					holds = r.score <= best.score * HOLD_SHARE + HOLD_SECONDS
-				end
-				if holds then
-					table.remove(rows, i)
-					table.insert(rows, 1, r)
-				end
-				break
-			end
-		end
-	end
-	if rule ~= "xp" then
-		-- Nearest-next from the first, tier by tier: an area's quests stay together.
-		local out, left = { rows[1] }, {}
-		for i = 2, #rows do left[#left + 1] = rows[i] end
-		while #left > 0 do
-			local prev, bi, bd = out[#out], nil, nil
-			for i, r in ipairs(left) do
-				local d = (prev.place and r.place) and direct(prev.place, r.place) or CROSS
-				if not bi or r.tier < left[bi].tier or (r.tier == left[bi].tier and (d < bd or (d == bd and r.quest < left[bi].quest))) then
-					bi, bd = i, d
-				end
-			end
-			out[#out + 1] = table.remove(left, bi)
-		end
-		rows = out
-	end
-	if pin then
-		for i, r in ipairs(rows) do
-			if r.quest == pin then
-				table.remove(rows, i)
-				table.insert(rows, 1, r)
-				break
-			end
-		end
-	end
-	return rows
+local function whyText(rows, rule, pin)
+	local r = reasons(rows, 1, rule, pin)
+	return r and format(L["Why %s first: %s"], rows[1].title, r) or nil
+end
+
+function Free.Reasons(rows, i)
+	if not (rows and rows[i]) then return nil end
+	return reasons(rows, i, pick(), saved().pin)
+end
+
+function Free.ReasonList(rows, i)
+	if not (rows and rows[i]) then return {} end
+	return reasonList(rows, i, pick(), saved().pin)
 end
 
 ---------------------------------------------------------------------------
@@ -415,10 +586,15 @@ local function giverOf(q, p)
 	return nil
 end
 
+-- A quest no recording has shown on Forever (the Codex's unseen) is none to take:
+-- Field Captain Palandar's Nightmare Incursion missions sent the hint to an
+-- empty camp in Duskwood (#5061).
 local function takeable(q, p, grey)
-	if type(q) ~= "table" or not q.level then return false end
+	if type(q) ~= "table" or not q.level or q.unseen then return false end
 	if q.level <= grey or q.level > p.level + HINT_ABOVE then return false end
 	if Lookup.QuestBlock(q, p) then return false end
+	-- Not seen on Forever yet (the Codex's `unseen`, #5391): its giver may not offer it.
+	if q.unseen then return false end
 	local K = ns.Compat
 	if K.IsOnQuest(q.id) then return false end
 	return prereqsDone(q)
@@ -516,6 +692,8 @@ local function hintStep(from)
 		note = note,
 		goals = { { t = "goto", map = hub.map, x = hub.x, y = hub.y, f = hub.f, text = hub.name, r = 30 } },
 		hint = z.map,
+		-- Its goal's line says nothing of the steps after it (they are not what the hub is for, #5347).
+		purpose = false,
 	}
 end
 
@@ -523,22 +701,121 @@ end
 -- The guide
 ---------------------------------------------------------------------------
 
-local lastFirst -- the first quest of the last plan (the hold)
+local lastFirst, lastWhy -- the first quest of the last plan (the hold), and why it is first
+local lastRows, lastInfo -- the last plan built: its quests in order (the page's route)
+
+-- The quests a step of Free mode's guide is for, a set (a stop of several
+-- quests, #5078); none for a hint.
+local function stepQuests(step)
+	local out = {}
+	for _, g in ipairs(step and step.goals or {}) do
+		if g.quest then out[g.quest] = true end
+	end
+	return out
+end
+
+-- One step for a stop of several quests (#5078): named by its place (the
+-- explored area there: "Roguefeather Den", else its zone), how many quests
+-- on the line under it; each quest's name heads its objectives still to do
+-- there (the hand-ins wait: each quest becomes a stop of its own once it is
+-- ready, the plan changing with it). A stop of one quest is that quest's own
+-- step.
+local function stopStep(stop)
+	if #stop == 1 then return stop[1].step end
+	local goals, notes = {}, {}
+	for _, r in ipairs(stop) do
+		goals[#goals + 1] = { t = "note", text = r.title, heading = true }
+		for _, g in ipairs(r.step.goals) do
+			if g.t ~= "turnin" and g.t ~= "complete" then goals[#goals + 1] = g end
+		end
+		if r.step.note then notes[#notes + 1] = r.step.note end
+	end
+	local K, p = ns.Compat, stop[1].place
+	local x, y = p and p.x, p and p.y
+	if p and p.f == "e" and K.MapToWorld and K.WorldToMap then
+		-- The client's map is live coordinates; the place's frame may be Era's.
+		local c, wx, wy = K.MapToWorld(p.map, p.x, p.y, "e")
+		if c then x, y = K.WorldToMap(c, wx, wy, p.map) end
+	end
+	local title = p and (x and K.ExploredAreaName(p.map, x, y) or K.MapName(p.map)) or stop[1].title
+	return { title = title, quests = #stop, goals = goals, note = #notes > 0 and concat(notes, " ") or nil, chosen = stop[1].step.chosen }
+end
+
+-- The quests whose step the player skipped in Free mode's list (Engine.Skip),
+-- a set kept for the character (CharState().free.skip). A quest with a step in
+-- the guide in the tab is skipped as the Engine says there (CharState().
+-- skipped, by step: a skip, or its Undo, since the last plan); the rest keep
+-- what was saved (a /reload's first plans, before the log is read). Each
+-- build says which of its steps are skipped (the guide's `skipped`, read by
+-- the Engine for a guide that `reorders`). A pinned quest is never skipped.
+local function skippedQuests()
+	local f, held = saved(), ns.Guides.Get(GID)
+	if held and held.reorders then
+		local sk, skip = ns.CharState().skipped[GID], f.skip or {}
+		for s, step in ipairs(held.steps) do
+			local on = type(sk) == "table" and sk[s] == true or nil
+			for q in pairs(stepQuests(step)) do skip[q] = on end
+		end
+		f.skip = next(skip) and skip or nil
+	end
+	return f.skip or {}
+end
+
+-- At the level cap, each row's gain: its rewards' known worth, plus its money
+-- and reputation, each the median of the rows that know it where the data
+-- does not (a quest with unknown rewards never sinks below one known to
+-- give nothing). Below the cap the gain is the XP, set already.
+local function fillWorth(...)
+	local all, money, rep = {}, {}, {}
+	for _, list in ipairs({ ... }) do
+		for _, r in ipairs(list) do
+			if r.worth then
+				all[#all + 1] = r
+				if r.worth.money then money[#money + 1] = r.worth.money end
+				if r.worth.rep then rep[#rep + 1] = r.worth.rep end
+			end
+		end
+	end
+	sort(money)
+	sort(rep)
+	local mMoney = money[floor((#money + 1) / 2)] or 0
+	local mRep = rep[floor((#rep + 1) / 2)] or 0
+	for _, r in ipairs(all) do
+		r.gain = r.worth.known + (r.worth.money or mMoney) + (r.worth.rep or mRep)
+	end
+end
 
 function Free.Steps(from)
 	from = from or ns.PlayerPoint()
+	worldAt = {}
 	local f, p = saved(), Lookup.PlayerInfo()
 	local details = ns.Get("free.details") and true or false
-	local rows = {}
+	local skip = skippedQuests()
+	local rows, skipped = {}, {}
 	for _, q in ipairs(heldQuests()) do
-		if not f.out[q] then rows[#rows + 1] = questRow(q, from, p, details) end
+		if not f.out[q] then
+			local r = questRow(q, from, p, details)
+			if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
+		end
 	end
+	fillWorth(rows, skipped)
 	local rule = pick()
-	rows = order(rows, rule, f.pin, lastFirst)
-	local steps, info = {}, { rows = rows }
+	rows = Order.Sort(rows, rule, f.pin, lastFirst, direct)
+	-- Quests done at one place, one stop (#5078); the first quest stays first.
+	local stops
+	rows, stops = Order.Stops(rows, direct)
+	local steps, info = {}, { rows = rows, why = whyText(rows, rule, f.pin), quests = {} }
 	local first = rows[1]
-	local far = not (first and first.place and first.travel and first.travel <= FAR_SECONDS)
-	if far and ns.Get("free.hints") then
+	-- The zone hint is a walk somewhere, never ahead of the player's own quests
+	-- (the arrow's journey already takes them there, the hearth, a teleport
+	-- and flights included): only while no quest in the log has a place to
+	-- lead to, and not at the level cap, where "quests for your level" means
+	-- nothing.
+	local placed = false
+	for _, r in ipairs(rows) do
+		if r.place then placed = true break end
+	end
+	if not placed and ns.Get("free.hints") and not Free.Maxed() then
 		local h = hintStep(from)
 		if h then
 			steps[1] = h
@@ -547,12 +824,29 @@ function Free.Steps(from)
 			scanHints()
 		end
 	end
-	for _, r in ipairs(rows) do
-		if rule == "xp" and r.rate and r.rate > 0 then
+	for i, r in ipairs(rows) do
+		if rule == "xp" and r.xp and r.rate and r.rate > 0 then
 			local text = format(L["About %s XP a minute"], ns.Thousands(floor(r.rate + 0.5)))
 			r.step.note = r.step.note and (text .. ". " .. r.step.note) or text
 		end
+		-- The first quest's step says why it is first, one line under its header (Engine view `chosen`).
+		if i == 1 then
+			local because = reasons(rows, 1, rule, f.pin)
+			r.step.chosen = because and format(L["Why first: %s"], because) or nil
+		end
+	end
+	for _, stop in ipairs(stops) do
+		steps[#steps + 1] = stopStep(stop)
+		info.quests[#steps] = stop[1].quest
+	end
+	-- The quests skipped come last, in the log's order, still skipped: the
+	-- arrow never goes back to one, and a click on it (or the skip's Undo)
+	-- brings it back.
+	info.skipped = {}
+	for _, r in ipairs(skipped) do
 		steps[#steps + 1] = r.step
+		info.quests[#steps] = r.quest
+		info.skipped[#steps] = true
 	end
 	if #steps == 0 then
 		steps[1] = { title = L["Free mode"], goals = { { t = "note", text = L["Pick up quests and Free mode leads you to them."] } } }
@@ -561,13 +855,50 @@ function Free.Steps(from)
 	return steps, info
 end
 
+-- What a built guide holds, as one string: every field of its steps and their
+-- goals (a goal's own tables one level down: its rewards, a group's), keys
+-- sorted. Two builds with the same string are the same guide.
+local function fieldsOf(t, depth)
+	local out = {}
+	for k, v in pairs(t) do
+		local tv = type(v)
+		if tv == "table" then
+			if depth < 5 then out[#out + 1] = tostring(k) .. "{" .. fieldsOf(v, depth + 1) .. "}" end
+		elseif tv ~= "function" then
+			out[#out + 1] = tostring(k) .. "=" .. tostring(v)
+		end
+	end
+	sort(out)
+	return concat(out, ";")
+end
+
+-- Each guide Free.Build made -> what it held as built (fieldsOf: registering
+-- it escapes its texts in place).
+local builtAs = setmetatable({}, { __mode = "k" })
+-- Each guide Free.Build made -> its steps' quests ({ [step] = questID }, none for a hint).
+local questsOf = setmetatable({}, { __mode = "k" })
+
 -- The planner's build (the door registers the kind and loads this first).
 function Free.Build()
 	local C = Codex()
 	if not (C and C.Load()) then return nil, "missing" end
 	local steps, info = Free.Steps()
-	lastFirst = info.first
-	return { title = L["Free mode"], steps = steps, category = "Lookup" }
+	lastFirst, lastWhy = info.first, info.why
+	lastRows, lastInfo = info.rows, info
+	-- `reorders`: each plan orders the steps anew and says which are skipped (Engine checkShape).
+	local def = { title = L["Free mode"], steps = steps, category = "Lookup", reorders = true, followsLog = true, skipped = info.skipped }
+	local sk = {}
+	for s in pairs(info.skipped) do sk[#sk + 1] = s end
+	sort(sk)
+	builtAs[def] = fieldsOf(steps, 1) .. "|" .. concat(sk, ",")
+	questsOf[def] = info.quests
+	return def
+end
+
+-- Why the last plan's first quest is first: "Why <quest> first: <reasons>",
+-- nil with no quest.
+function Free.Why()
+	return lastWhy
 end
 
 local function tabIndex()
@@ -585,13 +916,23 @@ function Free.IsOn()
 end
 
 -- What a plan reads, as a string: the quests, each one's ready state and
--- finished lines, the pin, those left out, the rule, the level, the map.
+-- finished lines, the pin, those left out, the rule, the level, the map,
+-- how group quests are ordered and which quests a party member has too.
 local function signature()
 	local K, f = ns.Compat, saved()
 	local parts = { pick(), tostring(f.pin), tostring(ns.Compat.GetPlayerLevel and K.GetPlayerLevel() or ""),
-		tostring((ns.PlayerPoint() or {}).map), ns.Get("free.hints") and "h" or "", ns.Get("free.details") and "d" or "", tostring(hint.level) }
+		tostring((ns.PlayerPoint() or {}).map), ns.Get("free.hints") and "h" or "", ns.Get("free.details") and "d" or "", tostring(hint.level),
+		tostring(ns.Get("free.group")) }
+	local P = ns.Party
+	local members = P and P.Members and IsInGroup and IsInGroup() and P.Members() or {}
 	for _, q in ipairs(heldQuests()) do
 		local s = q .. (f.out[q] and "o" or "")
+		for _, m in ipairs(members) do
+			if type(m.quests) == "table" and m.quests[q] then
+				s = s .. "p"
+				break
+			end
+		end
 		if K.IsQuestReadyForTurnIn(q) then
 			s = s .. "r"
 		else
@@ -602,33 +943,123 @@ local function signature()
 	return concat(parts, ",")
 end
 
+-- The quests in Free mode's order for the page. While it is on, the plan the
+-- arrow follows; else the plan Start would make, kept while what a plan
+-- reads holds and for PREVIEW_SECONDS (the walk changes its travel times).
+local PREVIEW_SECONDS = 10
+local preview -- { sig, at, rows, info }
+function Free.Route()
+	if lastRows and Free.IsOn() then return lastRows, lastInfo end
+	local C = Codex()
+	if not (C and C.Load()) then return {}, {} end
+	local sig, now = signature(), GetTime()
+	if preview and preview.sig == sig and now - preview.at < PREVIEW_SECONDS then return preview.rows, preview.info end
+	local _, info = Free.Steps()
+	preview = { sig = sig, at = now, rows = info.rows, info = info }
+	return info.rows, info
+end
+
+-- The trip through every finished quest's hand-in, for the page's card: from
+-- the player to the nearest NPC that takes one, then the nearest after it
+-- (straight lines' running time, as a plan measures them), HANDIN_SECONDS
+-- for each quest handed in -> seconds, stops | nil (none ready, or none of
+-- their hand-ins placed).
+local HANDIN_SECONDS = 6
+function Free.HandinTrip()
+	local C = Codex()
+	if not (C and C.IsLoaded()) then return nil end
+	local from, p, K = ns.PlayerPoint(), Lookup.PlayerInfo(), ns.Compat
+	if not from then return nil end
+	local stops, at = {}, {}
+	for _, q in ipairs(heldQuests()) do
+		if K.IsQuestReadyForTurnIn(q) then
+			local r = questRow(q, from, p, false)
+			if r.place then
+				local key = r.ender or (tostring(r.place.map) .. ":" .. tostring(r.place.x) .. ":" .. tostring(r.place.y))
+				local s = at[key]
+				if not s then
+					s = { place = r.place, n = 0 }
+					at[key] = s
+					stops[#stops + 1] = s
+				end
+				s.n = s.n + 1
+			end
+		end
+	end
+	if #stops == 0 then return nil end
+	local total, here, left = 0, from, {}
+	for i, s in ipairs(stops) do left[i] = s end
+	while #left > 0 do
+		local bi, bd
+		for i, s in ipairs(left) do
+			local d = direct(here, s.place) or CROSS
+			if not bd or d < bd then bi, bd = i, d end
+		end
+		local s = table.remove(left, bi)
+		total = total + bd + HANDIN_SECONDS * s.n
+		here = s.place
+	end
+	return total, #stops
+end
+
 local planned -- the signature of the guide as built last
 
--- Builds the guide anew and opens it in its tab, at its place, active as it
--- was (Lookup's generated guides reopen rebuilt the same way: placed from
--- the quest log, its first open quest live).
+-- Builds the guide anew and gives it its tab in place (Engine.ReloadTab:
+-- placed from the quest log, its first open quest live, as Lookup's generated
+-- guides reopen). A build that holds what the guide in the tab holds already
+-- (the same quests in the same order, the same lines) is left there: the
+-- Engine follows the quest log on its own.
+-- A plan's travel estimates take one frame; registering its guide, with the
+-- Engine and the window taking it up, the next: the two in one frame were
+-- the worst hitch of a session (#b41c680e: 59 ms). `staged`: the plan built,
+-- waiting for that frame (a later plan in the same frame replaces it).
+local staged
 local function rebuild()
-	local E = Engine()
-	local i, active = tabIndex()
-	if not i then return false end
+	if not tabIndex() then return false end
 	local def = Lookup.BuildGuide(KIND, ID)
 	if not def then return false end
-	local ok = ns.RegisterGuide(def)
-	if not ok then return false end
 	planned = signature()
-	local wasActive = i == active
-	E.CloseTab(i, true)
-	local j = E.OpenTab(GID, wasActive)
-	-- MoveTab keeps whichever tab is active where it is.
-	if j and j ~= i then E.MoveTab(j, i) end
+	local held = ns.Guides.Get(GID)
+	if held and builtAs[held] ~= nil and builtAs[held] == builtAs[def] then
+		staged = nil
+		return true
+	end
+	local waiting = staged ~= nil
+	staged = def
+	if not waiting then
+		ns.After(0, function()
+			local d = staged
+			staged = nil
+			if d and tabIndex() and ns.RegisterGuide(d) then Engine().ReloadTab(GID) end
+		end)
+	end
 	return true
 end
 
--- Plans again when what a plan reads moved (force: whatever it reads).
+-- On a flight (#b41c680e): a plan measures every walk from where the player
+-- is, and mid-air that is wherever the flight path runs (the zone border it
+-- just crossed), so a plan there could put a quest by the flight path first
+-- and keep it after landing, with nothing on the ground to plan again (the
+-- map the same, the quests the same). So no plan for what a flight passes
+-- through (a zone change, a level): the plan from before take-off stands,
+-- and the landing plans again from where the player stands (the hold keeps
+-- the quest they flew for). `aloft`: a plan waits for the landing.
+local aloft = false
+local function onTaxi()
+	local K = ns.Compat
+	return K.IsOnTaxi and K.IsOnTaxi() or false
+end
+
+-- Plans again when what a plan reads moved (force: whatever it reads; a
+-- player's own choice, made in flight too).
 function Free.Plan(force)
 	if not Free.IsOn() then return end
 	local C = Codex()
 	if not (C and C.IsLoaded()) then return end
+	if onTaxi() then
+		aloft = true
+		if not force then return end
+	end
 	if not force and planned == signature() then return end
 	rebuild()
 end
@@ -642,6 +1073,10 @@ local function forget()
 	for q in pairs(f.out) do
 		if not K.IsOnQuest(q) then f.out[q] = nil end
 	end
+	for q in pairs(f.skip or {}) do
+		if not K.IsOnQuest(q) then f.skip[q] = nil end
+	end
+	if f.skip and not next(f.skip) then f.skip = nil end
 end
 
 local pending = false
@@ -672,49 +1107,83 @@ ns.RegisterEvent("QUEST_LOG_UPDATE", function()
 	logRead = true
 	changed()
 end)
-for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP" }) do
+for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "GROUP_ROSTER_UPDATE" }) do
 	ns.RegisterEvent(event, changed)
 end
+-- The flight landed (the control back, off the taxi): plan from the ground.
+-- A flight taken while Free mode had no plan to make still lands where every
+-- walk differs from take-off's, so the taxi's start is noted too.
+ns.RegisterEvent("PLAYER_CONTROL_LOST", function()
+	if open then ns.After(1, function() if onTaxi() then aloft = true end end) end
+end)
+local function landed()
+	if not (open and aloft) then return end
+	-- The control can come back a moment before the client says the taxi is over.
+	if onTaxi() then return ns.After(1, landed) end
+	aloft = false
+	Free.Plan(true)
+end
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", landed)
+-- A party member's quests (party sync): one sharing a group's quest lets it come first.
+ns.On("PARTY_PROGRESS", changed)
+-- The skips (and their Undo) since the last plan, saved for the character
+-- now: a /reload's first plan has nothing else to read them from.
+ns.On("PLAYER_SKIPPED_STEP", function(guideId)
+	if guideId == GID then skippedQuests() end
+end)
+ns.RegisterEvent("PLAYER_LOGOUT", function() skippedQuests() end)
+-- A free.* setting, or many at once ("": a profile switched, a page reset).
 ns.On("SETTING_CHANGED", function(path)
-	if open and type(path) == "string" and path:find("^free") then Free.Plan(true) end
+	if open and type(path) == "string" and (path == "" or path:find("^free")) then Free.Plan(true) end
 end)
 
 ---------------------------------------------------------------------------
 -- On and off
 ---------------------------------------------------------------------------
 
+-- The sound of the mode turning on or off: Start and Stop are the one place
+-- the state really changes (a tab the client restores never comes through
+-- them), so every way to turn it on or off sounds it once, and only then.
+-- The quest log's open and close, as the Classic Era client names them.
+local function chime(on)
+	if not ns.Get("free.sound") then return end
+	local kit = SOUNDKIT or {}
+	pcall(ns.PlaySound, on and (kit.IG_QUEST_LOG_OPEN or 844) or (kit.IG_QUEST_LOG_CLOSE or 845), "SFX")
+end
+
 function Free.Start()
 	local E, C = Engine(), Codex()
 	if not (E and E.OpenTab and ns.IsLoggedIn()) then return nil, "login" end
 	if not C then return nil, "missing" end
-	local i, active, tabs = tabIndex()
+	local i = tabIndex()
 	if i then
 		E.SelectTab(i)
 		return true
 	end
 	local loaded, reason = C.Load()
 	if not loaded then return nil, reason end
-	local cur = active and tabs[active]
-	saved().from = cur and cur.guideId or nil
-	lastFirst = nil
+	lastFirst, lastWhy, lastRows, lastInfo, preview = nil, nil, nil, nil, nil
 	local ok, err = Lookup.Guide(KIND, ID)
 	if not ok then return nil, err end
 	planned = signature()
+	chime(true)
 	ns.Fire("FREE_MODE", true)
 	return true
 end
 
--- The guide Stop hands back to: the tab the player came from, else the
--- first other tab -> its title, index | nil.
+-- The guide Stop hands back to: the last guide of a pack the player had in
+-- front (the door keeps it, CharState().free.from), else the first other
+-- tab holding one; never a tab Polestar built (the hand-in route, a
+-- dungeon's pick-up run) -> its title, index | nil.
 local function returnTab()
 	local i, _, tabs = tabIndex()
 	if not tabs then return nil end
 	local from = saved().from
 	for k, t in ipairs(tabs) do
-		if k ~= i and t.guideId == from then return t.title, k end
+		if k ~= i and t.guideId == from and Free.IsBackTarget(t.guideId) then return t.title, k end
 	end
 	for k, t in ipairs(tabs) do
-		if k ~= i then return t.title, k end
+		if k ~= i and Free.IsBackTarget(t.guideId) then return t.title, k end
 	end
 	return nil
 end
@@ -733,8 +1202,8 @@ function Free.Stop()
 		i = tabIndex()
 	end
 	E.CloseTab(i, true)
-	saved().from = nil
-	planned, lastFirst = nil, nil
+	planned, lastFirst, lastWhy, lastRows, lastInfo = nil, nil, nil, nil, nil
+	chime(false)
 	ns.Fire("FREE_MODE", false)
 end
 
@@ -749,22 +1218,55 @@ function Free.Pinned()
 	return saved().pin
 end
 
+-- The choices are the character's saved state; the quests page (Page.lua)
+-- and the world map's click draw again on FREE_CHANGED.
+local function changed()
+	Free.Plan(true)
+	ns.Fire("FREE_CHANGED")
+end
+
+-- A skipped quest's step skipped no more (the Engine's skip of it in the
+-- guide in the tab, CharState().skipped by step).
+local function unskip(q)
+	local f, held = saved(), ns.Guides.Get(GID)
+	if f.skip then f.skip[q] = nil end
+	local sk = held and ns.CharState().skipped[GID]
+	if type(sk) ~= "table" then return end
+	for s, step in ipairs(held.steps) do
+		if stepQuests(step)[q] then sk[s] = nil end
+	end
+	if not next(sk) then ns.CharState().skipped[GID] = nil end
+end
+
 function Free.Pin(q, on)
 	local f = saved()
 	if on then
 		f.pin = q
 		f.out[q] = nil
+		unskip(q)
 	elseif f.pin == q then
 		f.pin = nil
 	end
-	Free.Plan(true)
+	changed()
 end
+
+-- A quest's step the player picks in Free mode's list (Engine.Goto: a click
+-- on it) is their choice of what to do now: pinned, so it stays first across
+-- every plan (a quest's progress, a zone change, a /reload) until it is
+-- handed in, abandoned or unpinned. A plan would otherwise place the tab
+-- afresh at its first quest and drop the view.
+ns.On("PLAYER_CHOSE_STEP", function(guideId, s)
+	if guideId ~= GID then return end
+	local quests = questsOf[ns.Guides.Get(GID) or false]
+	local q = quests and quests[s]
+	if q and saved().pin ~= q then Free.Pin(q, true) end
+end)
 
 function Free.LeaveOut(q, on)
 	local f = saved()
 	f.out[q] = on and true or nil
 	if on and f.pin == q then f.pin = nil end
-	Free.Plan(true)
+	changed()
 end
 
 function Free.LeftOut()
@@ -774,27 +1276,136 @@ function Free.LeftOut()
 	return out
 end
 
+function Free.BringBack()
+	saved().out = {}
+	changed()
+end
+
+---------------------------------------------------------------------------
+-- The quests page: every quest in the log, with what the page shows of it
+-- and the quick actions that leave out many at once (Page.lua)
+---------------------------------------------------------------------------
+
+-- Every quest in the log -> { { quest, title, level, zone (map id) | nil,
+-- zoneName | nil, ready, group (a quest still to do that takes a group), out,
+-- pinned }, ... }: those in the loop first, by zone, level and title, then
+-- those left out. The Codex is loaded when it can be (zones and groups come
+-- from it); without it a row has its title, level and state alone.
+function Free.Quests()
+	local f, K, C = saved(), ns.Compat, Codex()
+	if C and not C.IsLoaded() then C.Load() end
+	local known = C and C.IsLoaded()
+	local rows = {}
+	for _, q in ipairs(heldQuests()) do
+		local rec = known and C.Quest(q) or nil
+		local ready = K.IsQuestReadyForTurnIn(q) and true or false
+		rows[#rows + 1] = {
+			quest = q,
+			title = K.GetQuestTitle(q) or (rec and rec.title) or ("#" .. q),
+			level = K.GetQuestLevel(q) or (rec and rec.level),
+			zone = rec and rec.zone or nil,
+			zoneName = rec and rec.zone and K.MapName(rec.zone) or nil,
+			ready = ready,
+			group = not ready and (groupKind(q, rec)) or nil,
+			out = f.out[q] and true or false,
+			pinned = f.pin == q,
+		}
+	end
+	sort(rows, function(a, b)
+		if a.out ~= b.out then return not a.out end
+		local za, zb = a.zoneName or "", b.zoneName or ""
+		if za ~= zb then return za < zb end
+		if (a.level or 0) ~= (b.level or 0) then return (a.level or 0) < (b.level or 0) end
+		if a.title ~= b.title then return a.title < b.title end
+		return a.quest < b.quest
+	end)
+	return rows
+end
+
+-- The zones of the quests in the loop, each with its quests: the zone with
+-- the most first -> { { zone, name, quests = { questID, ... } }, ... }.
+function Free.Zones()
+	local by, list = {}, {}
+	for _, r in ipairs(Free.Quests()) do
+		if r.zone and r.zoneName and not r.out then
+			local z = by[r.zone]
+			if not z then
+				z = { zone = r.zone, name = r.zoneName, quests = {} }
+				by[r.zone] = z
+				list[#list + 1] = z
+			end
+			z.quests[#z.quests + 1] = r.quest
+		end
+	end
+	sort(list, function(a, b)
+		if #a.quests ~= #b.quests then return #a.quests > #b.quests end
+		return a.name < b.name
+	end)
+	return list
+end
+
+local function leaveOutAll(list)
+	local f = saved()
+	for _, q in ipairs(list) do
+		f.out[q] = true
+		if f.pin == q then f.pin = nil end
+	end
+	changed()
+end
+
+-- Leaves out every quest of a zone (a map id) in the loop.
+function Free.LeaveOutZone(zone)
+	local list = {}
+	for _, z in ipairs(Free.Zones()) do
+		if z.zone == zone then list = z.quests end
+	end
+	leaveOutAll(list)
+end
+
+-- Leaves out every quest in the loop that takes a group and is still to do.
+function Free.LeaveOutGroup()
+	local list = {}
+	for _, r in ipairs(Free.Quests()) do
+		if r.group and not r.out then list[#list + 1] = r.quest end
+	end
+	leaveOutAll(list)
+end
+
 ---------------------------------------------------------------------------
 -- The guide window's rows (UI/GuideFrameMenu.lua, UI/GuideFrame.lua)
 ---------------------------------------------------------------------------
 
+-- The guide window menu's rows. Off: Turn on Free mode. On: its settings
+-- (the Your quests page), the order in use (a click moves on to the next,
+-- the menu kept open and the row relabelled), the quests left out, and Turn
+-- off Free mode (the guide it goes back to in its tooltip).
 function Free.MenuItems()
-	local items = {}
-	local on = Free.IsOn()
-	items[1] = { text = L["Free mode"], icon = "icon-explore", checked = on, tip = L["Your own quests as a guide: the arrow leads to the nearest one, then the next."],
-		onClick = function() if on then Free.Stop() else Free.Toggle() end end }
-	if on then
-		local xp = pick() == "xp"
-		items[#items + 1] = { text = xp and L["Order: nearest first"] or L["Order: most XP a minute first"], icon = "sliders",
-			onClick = function() Free.SetPick(xp and "near" or "xp") end }
-		local out = Free.LeftOut()
-		if #out > 0 then
-			items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = function()
-				saved().out = {}
-				Free.Plan(true)
-			end }
-		end
+	if not Free.IsOn() then
+		return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
+			onClick = function() Free.Toggle() end } }
 	end
+	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"],
+		xp = Free.Maxed() and L["Order: best rewards first"] or L["Order: most XP a minute first"] }
+	local order = { icon = "reload", keepOpen = true }
+	local function show(rule) order.rule, order.text, order.tip = rule, ORDER_ROW[rule], Free.PickRule(rule) end
+	show(Free.Pick())
+	order.onClick = function()
+		local rule = Free.NextPick(order.rule)
+		Free.SetPick(rule)
+		show(rule)
+	end
+	local items = {
+		{ text = L["Free mode settings"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
+			onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end },
+		order,
+	}
+	local out = Free.LeftOut()
+	if #out > 0 then
+		items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = Free.BringBack }
+	end
+	local back = Free.ReturnTitle()
+	items[#items + 1] = { text = L["Turn off Free mode"], icon = "power", onClick = Free.Stop,
+		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
 	return items
 end
 
@@ -807,7 +1418,7 @@ function Free.RowItems(q)
 	if not (g and g.id == GID) then return nil end
 	local pinned = saved().pin == q
 	return {
-		{ text = pinned and L["Unpin"] or L["Pin to the top"], icon = "flag", tip = L["Free mode takes this quest first, whatever the order."],
+		{ text = pinned and L["Unpin"] or L["Pin to the top"], icon = "pin", tip = L["Free mode takes this quest first, whatever the order."],
 			onClick = function() Free.Pin(q, not pinned) end },
 		{ text = L["Leave out of Free mode"], icon = "close", tip = L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."],
 			onClick = function() Free.LeaveOut(q, true) end },
@@ -817,8 +1428,10 @@ end
 function Free.Command(arg)
 	arg = type(arg) == "string" and arg:lower():match("^%s*(%S*)") or ""
 	if arg == "off" or arg == "back" then return Free.Stop() end
+	if arg == "balanced" then return Free.SetPick("balanced") end
 	if arg == "nearest" or arg == "near" then return Free.SetPick("near") end
-	if arg == "xp" then return Free.SetPick("xp") end
+	-- At the level cap the third order is the best rewards: either word picks it.
+	if arg == "xp" or arg == "rewards" then return Free.SetPick("xp") end
 	if arg == "on" then
 		local ok, why = Free.Start()
 		if not ok then Free.Say(why) end
