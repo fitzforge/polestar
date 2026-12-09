@@ -614,7 +614,7 @@ local function pickCard(p, pk, w, spec)
 	c.Sel:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 0, 0)
 	c.Sel:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", 0, 0)
 	c.Sel:SetHeight(2)
-	c:SetScript("OnClick", pick)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", pick))
 	W.Painter(c, function(self)
 		self.Fill:SetVertexColor(Theme.Wash("selected"))
 		local sr, sg, sb = Theme.Color("shade")
@@ -948,11 +948,11 @@ local function optionCard(g)
 	c.Name:SetWordWrap(true)
 	c.Desc = para(c, "note", "textMuted", 100, 3)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		local spec = self.psGroup.spec
 		if button == "RightButton" then spec.set(nil) else spec.set(self.psValue) end
 		for _, o in ipairs(self.psGroup.cards) do paintOption(o) end
-	end)
+	end))
 	W.Painter(c, function(self)
 		self.Fill:SetVertexColor(Theme.Wash("selected"))
 		if self.psValue ~= nil then paintOption(self) end
@@ -1111,9 +1111,9 @@ local function schemeCard(p)
 	c.Name:SetWordWrap(false)
 	-- Click applies it live; right-click puts the default back.
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		if button == "RightButton" then ns.Set("ui.scheme", nil) else ns.Set("ui.scheme", self.psValue) end
-	end)
+	end))
 	return c
 end
 
@@ -1427,12 +1427,12 @@ local function helperTile(p, h, name, desc)
 	t.Desc:SetWordWrap(true)
 	t.Desc:SetMaxLines(2)
 	t.Desc:SetText(desc)
-	t:SetScript("OnClick", function(self)
+	t:SetScript("OnClick", ns.Hook("click Welcome t", function(self)
 		local v = not helperOn(self.psHelper)
 		ns.Batch(function()
 			for _, k in ipairs(self.psHelper.keys) do ns.Set(k, v) end
 		end)
-	end)
+	end))
 	W.Painter(t, function(self)
 		self.Fill:SetVertexColor(Theme.Wash("selected"))
 		paintTile(self)
@@ -1642,10 +1642,10 @@ do
 		r.Sel:SetHeight(2)
 		W.Color(r.Sel, "accent")
 		r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click Welcome r", function(self, button)
 			if button == "RightButton" then ns.Set("ui.skin", nil) else ns.Set("ui.skin", self.psLook) end
 			previewLook(p, lookInUse())
-		end)
+		end))
 		-- The pointer previews a look before it is picked.
 		r:HookScript("OnEnter", function(self) lookEntered(p, self.psLook) end)
 		r:HookScript("OnLeave", function() lookLeft(p) end)
@@ -2604,8 +2604,16 @@ function WEL.Page()
 	return current, F.psAt, F.psCount, title
 end
 
+-- Due and still unseen: open. Seen meanwhile (shown on request, or marked
+-- by another window): nothing is due any more, and the windows that waited
+-- for it go on (WELCOME_CLOSED), as Busy no longer holds them.
 function try()
-	if pending == "asked" or (pending and not seen()) then open(pending, true) end
+	if pending == "asked" or (pending and not seen()) then
+		open(pending, true)
+	elseif pending then
+		pending = nil
+		ns.Fire("WELCOME_CLOSED")
+	end
 end
 
 -- Hidden to make way for another window or a fight, not closed: it comes

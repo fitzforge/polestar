@@ -377,7 +377,7 @@ local function onTake(slot)
 	wake()
 end
 
-if TakeTaxiNode and hooksecurefunc then hooksecurefunc("TakeTaxiNode", onTake) end
+if TakeTaxiNode and hooksecurefunc then hooksecurefunc("TakeTaxiNode", ns.Hook("hook TakeTaxiNode FlightTimer", onTake)) end
 
 local function check()
 	if onTaxi() or flight or pending then wake() end

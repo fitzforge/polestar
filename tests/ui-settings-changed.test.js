@@ -244,10 +244,11 @@ test('Reset this page leaves the settings homed on other pages alone', () => {
 		Polestar.Set("nav.arrivalSound", not Polestar.Get("nav.arrivalSound"))
 		O.ResetPage(K.pageByKey("alerts"))
 		O.ResetPage(K.pageByKey("arrow"))
+		O.ResetPage(K.pageByKey("guide"))
 		local kept = { kit = Polestar.GetStored("rares.soundKit") ~= nil, chime = Polestar.GetStored("nav.arrivalSound") ~= nil }
 		O.ResetPage(K.pageByKey("discovery"))
-		O.ResetPage(K.pageByKey("guide"))
+		O.ResetPage(K.pageByKey("sounds"))
 		emit({ kept = kept, cleared = { kit = Polestar.GetStored("rares.soundKit") ~= nil, chime = Polestar.GetStored("nav.arrivalSound") ~= nil } })`);
-	assert.deepEqual(out.kept, { kit: true, chime: true }, 'Alerts and Arrow keep what Discovery and Guide hold');
+	assert.deepEqual(out.kept, { kit: true, chime: true }, 'Alerts, Arrow and Guide keep what Discovery and Setup > Sounds hold');
 	assert.deepEqual(out.cleared, { kit: false, chime: false }, 'their home pages put them back');
 });

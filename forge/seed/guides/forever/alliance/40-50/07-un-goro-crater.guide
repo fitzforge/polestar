@@ -10,6 +10,8 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: kept at Ironforge (bound in the Hinterlands guide), not Gadgetzan: the Burning Steppes guide opens
+# with the hearth back to Ironforge from the crater.
 # The Tanaris guide's Dunemaul Compound (5863) and Thistleshrub Valley (2605, 3362) are done on this guide's Gadgetzan
 # landing, at about 49.5 (their mobs are 46-50), and so is the Noxious Lair chain (82, 10, 110, 113, 162: Centipaar
 # 48-50, two over players on the Tanaris guide at about 47; Rise of the Silithid goes to Gracina on the Felwood
@@ -174,7 +176,7 @@ step Torwa Pathfinder
   accept 4289                         -- The gorillas on Ironstone Plateau carry the pelts: keep it for the second Un'Goro visit, around 54
 
 step Lar'korwi Mates and the raft
-  tip The Lar'korwi Mates prowl the jungle west of Torwa. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for Linken. Any beast in the crater may drop A Mangled Journal: right-click it.
+  tip The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for Linken. Any beast in the crater may drop A Mangled Journal: right-click it.
   collect 11509 quest 4291            -- Ravasaur Pheromone Gland
   accept 3844                         -- A Wrecked Raft
   turnin 3844                         -- A Small Pack, underwater

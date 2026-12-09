@@ -53,7 +53,7 @@ return {
 
 	-- Step 9: Astor Hadren
 	-- {npc:6497} Astor Hadren · {area:228} Sepulcher · {zone:1458} Undercity
-	["{npc:6497} (level 13) walks the road between the {area:228} and the {zone:1458}, north of the {area:228}. He looks like a friendly traveller with no quest mark, and both of his answers turn him hostile. His letter always drops, but guards nearby can take the kill and leave no loot; only one rogue per kill gets the letter. He is back 5 minutes after a death."] = "",
+	["{npc:6497} (level 13) walks the road between the {area:228} and the {zone:1458}, north of the {area:228}. He looks like a friendly traveller with no quest mark, and both of his answers turn him hostile. His letter always drops, but guards nearby can take the kill and leave no loot; only one rogue per kill gets the letter. He is back 5 minutes after a death."] = "{npc:6497} (Stufe 13) läuft die Straße zwischen {area:228} und {zone:1458} entlang, nördlich von {area:228}. Er wirkt wie ein freundlicher Reisender ohne Questzeichen, und beide Antworten machen ihn feindselig. Sein Brief fällt immer, aber nahe Wachen können den Kill nehmen und keine Beute lassen; nur ein Schurke pro Kill bekommt den Brief. Er ist fünf Minuten nach einem Tod wieder da.",
 
 	-- Step 10: Back to Mennet Carkad
 	-- {npc:6467} Mennet Carkad

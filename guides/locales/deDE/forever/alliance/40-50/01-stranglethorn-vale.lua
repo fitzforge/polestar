@@ -129,36 +129,50 @@ return {
 
 	-- Step 25: Riding at 40
 	["Riding at 40"] = "Reiten mit 40",
-	-- {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4732} lehrt Menschen in {area:88} im östlichen {zone:1429}, neben den Pferden von {npc:384}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt). Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- {quest:97170} Learning to Ride · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97170}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:4732} lehrt Menschen in {area:88} im östlichen {zone:1429}, neben den Pferden von {npc:384}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- {quest:97170} Learning to Ride
+	["{quest:97170}: take it as you train"] = "{quest:97170}: nimm sie beim Training an",
 	-- {npc:384} Katie Hunter
 	["{npc:384}: other colours, 20g"] = "{npc:384}: andere Farben, 20g",
 
-	-- Step 26: Riding at 40
-	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {area:279} Dalaran
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who also sells the Galestriders: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "Auf Stufe 40 kannst du mit 100 Gold das Reiten lernen, und beim Lernen bekommst du ein Reittier. Himmelsgeborene lernen es bei {npc:265756}, dem Stallmeister und Reitlehrer in den {area:17684} in {area:16638} auf Zephras Isle, der auch die Galestrider verkauft: Das Himmelsboot zur Insel legt etwa alle fünf Minuten an der Nordseite von {area:279} ab. Sammlungen, Reittiere · Stufe 40 listet die Galestrider auf.",
+	-- Step 26: Learning to Ride to Katie Hunter
+	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
+	["{quest:97170} to {npc:384}"] = "{quest:97170} zu {npc:384}",
+	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
+	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "{npc:384} nimmt {quest:97170} an, sobald du trainiert hast, und gibt dir über die nächste Quest dein erstes Pferd kostenlos.",
+
+	-- Step 27: Your free horse
+	["Your free horse"] = "Dein kostenloses Pferd",
+	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:5404} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
+	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "{quest:97045} von {npc:384}: Sprich mit jedem ausgestellten Pferd, geh dann zu {npc:384} zurück und wähle das aus, das dir als Belohnung gefällt. Es ist kostenlos, ein erstes Reittier pro Charakter. Für den {npc:5404} überspringe sie und nimm stattdessen {quest:97045} von {npc:1460} in {area:150} (Sammelobjekte, Reittiere · Stufe 40, Pferd).",
+	["pick your horse"] = "wähle dein Pferd aus",
+
+	-- Step 28: Riding at 40
+	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {quest:97018} Learning to Ride · {area:279} Dalaran
+	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erster Galestrider ist kostenlos. Himmelsgeborene lernen es bei {npc:265756}, dem Stallmeister und Reitlehrer in den {area:17684} in {area:16638} auf Zephras Isle, der dir über seine Quests, {quest:97018} und dann die Reittierquest, deinen ersten Galestrider gibt und die anderen Farben verkauft: Das Himmelsboot zur Insel legt etwa alle fünf Minuten an der Nordseite von {area:279} ab. Sammelobjekte, Reittiere · Stufe 40 listet die Galestrider.",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["Riding and Galestriders: {npc:265756}, at the {area:17684} in {area:16638} on Zephras Isle."] = "Reiten und Galestrider: {npc:265756}, in den {area:17684} in {area:16638} auf Zephras Isle.",
 	-- {area:279} Dalaran
 	["Skyboat to Zephras Isle: the north side of {area:279}, about every five minutes."] = "Himmelsboot nach Zephras Isle: die Nordseite von {area:279}, etwa alle fünf Minuten.",
 
-	-- Step 27: Boat to Booty Bay
+	-- Step 29: Boat to Booty Bay
 	-- {area:35} Booty Bay
 	["Boat to {area:35}"] = "Boot nach {area:35}",
 	-- {area:35} Booty Bay · {area:392} Ratchet · {zone:1413} Barrens
 	["The boat to {area:35} leaves from {area:392}'s dock, below the flight master. Without the {area:392} flight path: follow the road west out of the marsh into the {zone:1413} and north up the coast to {area:392}, and learn it there."] = "Das Boot nach {area:35} legt am Dock von {area:392} ab, unterhalb des Flugmeisters. Ohne die Flugroute nach {area:392}: Folge der Straße nach Westen aus dem Sumpf in den {zone:1413} und dann nach Norden die Küste entlang bis {area:392}, und lerne sie dort.",
 
-	-- Step 28: Boat to Booty Bay
+	-- Step 30: Boat to Booty Bay
 	-- {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
 	["Level 40 with 100 gold later on? {npc:4732} teaches riding at {area:88} in {zone:1429}: Collectibles, Mounts · Level 40 has the trip."] = "Später Stufe 40 und 100 Gold? {npc:4732} lehrt Reiten in {area:88} in {zone:1429}: Sammelobjekte, Reittiere · Stufe 40 hat die Reise.",
 
-	-- Step 30: Fly to Booty Bay
+	-- Step 32: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "Flieg nach {area:35}",
 	-- {area:42} Darkshire
 	["{area:42} flight master"] = "Flugmeister von {area:42}",
 
-	-- Step 31: Booty Bay
+	-- Step 33: Booty Bay
 	-- {npc:773} Krazek
 	["{npc:773}, upstairs"] = "{npc:773}, oben",
 	-- {npc:770} Corporal Kaleb · {area:99} Rebel Camp
@@ -176,22 +190,22 @@ return {
 	["{npc:2498}'s Zanzil's Secret waits for the same stop (Zanzil's village is 43-44): leave it for now."] = "{npc:2498}s Zanzil's Secret wartet auf denselben Halt (Zanzils Dorf ist 43-44): Lass es vorerst liegen.",
 	["Seahorn's next errand goes back to Arathi: skip it."] = "Seehorns nächster Auftrag führt zurück nach Arathi: Überspring ihn.",
 
-	-- Step 32: Kebok
+	-- Step 34: Kebok
 	-- {npc:737} Kebok
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
 	["Already have all eight Tumbled Crystals? Hand them to {npc:737} now."] = "Hast du schon alle acht Gerommelte Kristalle? Gib sie jetzt an {npc:737}.",
 
-	-- Step 33: Booty Bay
+	-- Step 35: Booty Bay
 	-- {npc:2542} Catelyn the Blade
 	["{npc:2542}, upstairs"] = "{npc:2542}, oben",
 	["Upstairs"] = "Oben",
 
-	-- Step 34: Bloodsail camp
+	-- Step 36: Bloodsail camp
 	["Bloodsail camp"] = "Lager der Blutsegelbukaniere",
 	-- plural, as words: Bloodsail Mages = {npc:1562} Bloodsail Mage
 	["Leave town by the tunnel and follow the coast north; the letter lies in the Bloodsail camp on the beach, where \"Pretty Boy\" Duncan walks.\nCareful: the Bloodsail Mages and Warlocks here are level 40-43 and cast from range: pull one at a time and fight with your back to the open beach."] = "Verlass den Ort durch den Tunnel und folge der Küste nach Norden; der Brief liegt im Lager der Blutsegelbukaniere am Strand, wo Schönling Duncan umhergeht.\nVorsicht: Die Magier und Hexenmeister der Blutsegelbukaniere hier sind Stufe 40-43 und wirken aus der Ferne: Zieh sie einzeln und kämpfe mit dem Rücken zum offenen Strand.",
 
-	-- Step 35: Booty Bay
+	-- Step 37: Booty Bay
 	-- {quest:597} The Bloodsail Buccaneers · {area:35} Booty Bay · {area:43} Wild Shore
 	["Seahorn's next task, {quest:597}, waits for the level-48 {area:35} stop with the {area:43} camp (41-43): leave it for now."] = "Seahorns nächste Aufgabe, {quest:597}, wartet auf den Stopp bei Stufe 48 in {area:35} mit dem {area:43}-Lager (41-43): Lass sie vorerst.",
 	-- {npc:2488} Deeg
@@ -199,21 +213,21 @@ return {
 	-- {npc:2624} Gazban
 	["{npc:2624} swims off the north-west coast, on the northern loop"] = "{npc:2624} schwimmt vor der Nordwestküste, auf der nördlichen Runde",
 
-	-- Step 36: Booty Bay
-	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Mistvale-Innereien",
+	-- Step 38: Booty Bay
+	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Du hast das beim früheren Besuch hier auf der Route verpasst: Nimm es jetzt, bevor du zum Blutsegel-Lager kommst. Seine Gorillas leben auf den Hügeln direkt über dem Lager.",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "„Sea Wolf“ MacKinley, im obersten Stockwerk",
 
-	-- Step 37: Bloodsail pirates: kill these as you meet them
+	-- Step 39: Bloodsail pirates: kill these as you meet them
 	["Bloodsail pirates: kill these as you meet them"] = "Blutsegelbukaniere: Töte diese, sobald sie dir begegnen",
 	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
 	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "Jeder Blutsegel lässt Schnupftabak fallen und einer von ihnen trägt {npc:2493}s Auge: nimm sie von den Räubern und Magiern (39-41) im Blutsegel-Lager am Strand nördlich der Stadt, wo du den Brief gefunden hast. Lass das Lager in {area:43} südlich der Stadt (Hexenmeister und Haudegen 41-43) für den Besuch auf Stufe 48.\nVorsicht: Rippa (44, ein seltenes Krokodil) schwimmt entlang des Ufers neben dem Lager: bleib aus dem Wasser.",
 
-	-- Step 38: Gorilla hills
+	-- Step 40: Gorilla hills
 	["Gorilla hills"] = "Gorillahügel",
 	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["From the Bloodsail camp, climb into the Mistvale hills just east of it: the Elder Mistvale Gorillas (40) there drop the giblets."] = "Suche einzelne Level-40-Älter in diesemselben Lager für Sehnen und Innereien. Lass Level-41-Gorillas allein; bleibe nicht nur extra für Zähne.",
 
-	-- Step 39: Booty Bay
+	-- Step 41: Booty Bay
 	-- {npc:2488} Deeg
 	["Back down to town: Shaky stands at the tunnel mouth; {npc:2488} and MacKinley are on the top floor."] = "Wieder hinab in die Stadt: Shaky steht am Tunnelmund; {npc:2488} und MacKinley sind im obersten Stockwerk.",
 	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
@@ -221,19 +235,19 @@ return {
 	-- {area:35} Booty Bay
 	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "MacKinleys Voodoo Dues wartet auf den Halt in {area:35} auf Stufe 48, zusammen mit Zanzils Dorf: Lass es vorerst liegen.",
 
-	-- Step 40: Stoley's Debt
+	-- Step 42: Stoley's Debt
 	-- {quest:2872} Stoley's Debt · {area:35} Booty Bay
 	["\"Sea Wolf\" MacKinley, on the top floor, offers {quest:2872} from level 40 (under 40, this guide's last {area:35} stop offers it again)."] = "\"Sea Wolf\" MacKinley, oben, bietet {quest:2872} ab Stufe 40 an (unter Stufe 40 bietet es der letzte {area:35}-Stopp dieses Guides erneut an).",
 	-- {zone:1446} Tanaris
 	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "\"Sea Wolf\" MacKinley: für Stoley in {zone:1446}, behalte es",
 
-	-- Step 41: Jungle Stalkers
+	-- Step 43: Jungle Stalkers
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	["Jungle Stalkers"] = "Dschungelpirscher",
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	["The Jungle Stalkers roam the slopes west of the mine."] = "Die Dschungelpirscher streifen über die Hänge westlich der Mine.",
 
-	-- Step 42: Zul'Mamwe's Mystics and the Shadowmaw Panthers
+	-- Step 44: Zul'Mamwe's Mystics and the Shadowmaw Panthers
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "Die Mystiker von Zul'Mamwe und die Schattentatzenpanther",
 	-- {npc:739} Brother Nimetz
@@ -243,7 +257,7 @@ return {
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466}, von den Mystikern der Skullsplitter",
 
-	-- Step 43: The north-west coast
+	-- Step 45: The north-west coast
 	["The north-west coast"] = "Die Nordwestküste",
 	-- {npc:2624} Gazban · {item:4034} Stone of the Tides
 	-- plural, as words: Giant Clams = {object:2744} Giant Clam
@@ -251,32 +265,32 @@ return {
 	-- {item:4611} Blue Pearl
 	["{item:4611}; underwater"] = "{item:4611}; unter Wasser",
 
-	-- Step 44: Sin'Dall
+	-- Step 46: Sin'Dall
 	-- {npc:729} Sin'Dall
 	["North-east from the bay toward Nesingwary's camp: {npc:729}, the great tiger (37), lairs on the hilltop just south-west of the camp."] = "Von der Bucht nach Nordosten Richtung Nesingwarys Lager: {npc:729}, der große Tiger (37), haust auf der Hügelkuppe direkt südwestlich des Lagers.",
 
-	-- Step 45: Hemet Nesingwary
+	-- Step 47: Hemet Nesingwary
 	-- {npc:718} Sir S. J. Erlgadin
 	["{npc:718}, beside him"] = "{npc:718}, neben ihm",
 
-	-- Step 46: Ajeck Rouack
+	-- Step 48: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
 	["{npc:717}, beside the other hunters"] = "{npc:717}, neben den anderen Jägern",
 
-	-- Step 49: Arbor Tarantula
+	-- Step 51: Arbor Tarantula
 	-- {npc:217588} Arbor Tarantula · {area:99} Rebel Camp · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
 	["An {npc:217588} crawls in the jungle south-east of Nesingwary's camp, on the way to the {area:99}: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "Ein {npc:217588} krabbelt im Dschungel südöstlich von Nesingwarys Lager, auf dem Weg zu {area:99}: Öffne {item:213565} von {npc:217412} und benutze dessen {item:213562} an einem. Töte ihn nicht.",
 	-- {item:213562} Bug Catching Net · {npc:217588} Arbor Tarantula · {item:213566} Arbor Tarantula Specimen
 	["{item:213562}, on an {npc:217588}: the {item:213566}"] = "{item:213562}, an einem {npc:217588}: {item:213566}",
 
-	-- Step 50: Rebel Camp
+	-- Step 52: Rebel Camp
 	["Head north-east past Nesingwary's camp and follow the road north to the camp at the top of the vale."] = "Geh nach Nordosten an Nesingwarys Lager vorbei und folge der Straße nach Norden zum Lager am oberen Ende des Tals.",
 
-	-- Step 51: Brother Nimetz
+	-- Step 53: Brother Nimetz
 	-- {npc:739} Brother Nimetz · {area:301} Savage Coast · {npc:2277} Loremaster Dibbs · {area:271} Southshore · {zone:1418} Badlands · {zone:1425} Hinterlands
 	["{npc:739}: the {area:301} report bundle for {npc:2277} in {area:271}, on the {zone:1418} & {zone:1425} guide: keep it"] = "{npc:739}: das Berichtsbündel von der {area:301} für {npc:2277} in {area:271}, im Guide {zone:1418} & {zone:1425}: Behalte sie",
 
-	-- Step 52: Kurzen's Compound
+	-- Step 54: Kurzen's Compound
 	-- {area:99} Rebel Camp · {area:101} Kurzen's Compound · {npc:218230} Wendel Mathers · {npc:813} Colonel Kurzen
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
 	["East from the {area:99} to {area:101}: {npc:218230} is caged at its western edge. The Kurzen Subchiefs (35-36) and Elites (36-37) carry his cage key; the fighter's uniform lies in a supply crate in the compound's eastern part.\nCareful: {npc:813}, an elite of 39-40, stands at the compound's north end beside three of the Subchiefs: take the key from the Subchiefs and Elites further south and leave him be."] = "Vom {area:99} nach Osten zu {area:101}: {npc:218230} ist an dessen Westrand eingesperrt. Kurzens Stabschefs (35-36) und Elitesoldaten (36-37) tragen seinen Käfigschlüssel; die Kämpferuniform liegt in einer Vorratskiste im Ostteil des Lagers.\nVorsicht: {npc:813}, ein Elite der Stufe 39-40, steht am Nordende des Lagers neben drei der Stabschefs: Hol dir den Schlüssel von den Stabschefs und Elitesoldaten weiter südlich und lass ihn in Ruhe.",
@@ -291,16 +305,16 @@ return {
 	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
 	["For {npc:218229} in {area:35}, at the end of the jungle loop"] = "Für {npc:218229} in {area:35}, am Ende der Dschungelrunde",
 
-	-- Step 53: Lake Nazferiti
+	-- Step 55: Lake Nazferiti
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "Geh vom Lager nach Süden nach {area:37}. Die Geologen der Venture Co. in den Strandlagern tragen die Gerommelten Kristalle; Venture Co. Agents (39) laufen unter ihnen umher. Bleibe am Ufer: getarnte Schattentatzenpanther streifen durch den Dschungel südlich und östlich des Sees.",
 
-	-- Step 54: Panther Mastery
+	-- Step 56: Panther Mastery
 	-- {npc:728} Bhag'thera
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:728} is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {npc:728} ist ein Elite der Stufe 40: Die meisten Klassen schaffen ihn allein auf Stufe 42, aber du brauchst vielleicht Hilfe. Überspring ihn, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.",
 
-	-- Step 55: Ruins of Zul'Mamwe: kill these as you meet them
+	-- Step 57: Ruins of Zul'Mamwe: kill these as you meet them
 	-- {area:103} Ruins of Zul'Mamwe
 	["{area:103}: kill these as you meet them"] = "{area:103}: Töte diese, sobald sie dir begegnen",
 	-- {area:310} Crystalvein Mine
@@ -309,122 +323,136 @@ return {
 	-- {item:1524} Skullsplitter Tusk
 	["{item:1524}, from the trolls of the ruins"] = "{item:1524}, von den Trollen der Ruinen",
 
-	-- Step 56: Raptor Mastery
+	-- Step 58: Raptor Mastery
 	-- {npc:730} Tethis
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:730} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {npc:730} ist ein Elite der Stufe 43: Die meisten Klassen schaffen ihn allein auf Stufe 45, aber du brauchst vielleicht Hilfe. Überspring ihn, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.",
 
-	-- Step 60: Big Game Hunter
+	-- Step 62: Big Game Hunter
 	-- {npc:731} King Bangalash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:731} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back.\nCareful: Tigers and stealthed shadowmaw panthers roam close to him. Clear them before you pull him. When he is pulled, {npc:731} calls for help from creatures within 20 yd."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {npc:731} ist ein Elite der Stufe 43: Die meisten Klassen schaffen ihn allein auf Stufe 45, aber du brauchst vielleicht Hilfe. Überspring ihn, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.\nVorsicht: Tiger und getarnte Schattentatzenpanther streifen in seiner Nähe umher. Räum sie, bevor du ihn ziehst. Wenn er gezogen wird, ruft {npc:731} Kreaturen im Umkreis von 20 Metern zu Hilfe.",
 
-	-- Step 62: Booty Bay
+	-- Step 64: Booty Bay
 	-- {area:35} Booty Bay
 	["Follow the road south to {area:35}."] = "Folge der Straße nach Süden nach {area:35}.",
 	-- {npc:737} Kebok
 	["{npc:737}, upstairs"] = "{npc:737}, oben",
 
-	-- Step 63: Kebok
+	-- Step 65: Kebok
 	-- {area:37} Lake Nazferiti
 	["The crystals gathered at {area:37}"] = "Die bei {area:37} gesammelten Kristalle",
 
-	-- Step 64: Booty Bay
+	-- Step 66: Booty Bay
 	-- {npc:773} Krazek · {quest:2864} Tran'rek · {zone:1446} Tanaris
 	["{npc:773}: for {quest:2864} in {zone:1446}, keep it"] = "{npc:773}: für {quest:2864} in {zone:1446}, behalte es",
 
-	-- Step 65: Stoley's Debt
+	-- Step 67: Stoley's Debt
 	-- {quest:2872} Stoley's Debt
 	["If you didn't take {quest:2872} on the earlier stop: \"Sea Wolf\" MacKinley, on the top floor."] = "Falls du {quest:2872} nicht am früheren Stopp angenommen hast: \"Sea Wolf\" MacKinley, im obersten Stockwerk.",
 
-	-- Step 66: Fly to Stormwind
+	-- Step 68: Fly to Stormwind
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "Flugmeister von {area:35}",
 
-	-- Step 67: Stormwind
+	-- Step 69: Stormwind
 	-- {npc:1141} Angus Stern · {object:2169} Blue Recluse · {npc:5384} Brohann Caskbelly · {object:28027} Dwarven District
 	["{npc:1141} cooks in the {object:2169}; {npc:5384} is in the {object:28027}."] = "{npc:1141} kocht im {object:2169}; {npc:5384} ist im {object:28027}.",
 	-- {npc:5694} High Sorcerer Andromath · {npc:5464} Watchmaster Sorigal · {area:42} Darkshire
 	["{npc:5694}: for {npc:5464} in {area:42}, on the way to the swamp"] = "{npc:5694}: für {npc:5464} in {area:42}, auf dem Weg zum Sumpf",
 
-	-- Step 68: Stormwind
+	-- Step 70: Stormwind
 	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
 	["{npc:1440}, the Royal Library in {object:2117}"] = "{npc:1440}, Königliche Bibliothek in {object:2117}",
 
-	-- Step 70: Paladin: The Tome of Nobility
+	-- Step 72: Paladin: The Tome of Nobility
 	-- {quest:1661} The Tome of Nobility
 	["Paladin: {quest:1661}"] = "Paladin: {quest:1661}",
 	-- {npc:6171} Duthorian Rall
 	["{npc:6171}, in the Cathedral of Light"] = "{npc:6171}, in der Kathedrale des Lichts",
 
-	-- Step 71: Stormwind City
+	-- Step 73: Stormwind City
 	["Stormwind City"] = "Sturmwind",
 
-	-- Step 72: Warlock: Summon Felsteed
+	-- Step 74: Warlock: Summon Felsteed
 	-- {quest:4488} Summon Felsteed
 	["Warlock: {quest:4488}"] = "Hexenmeister: {quest:4488}",
 	-- {npc:461} Demisette Cloyce · {object:2164} Slaughtered Lamb · {npc:6251} Strahad Farsan · {area:392} Ratchet
 	["{npc:461}, in the {object:2164}: {npc:6251} in {area:392} takes it at the end of the next guide"] = "{npc:461}, im {object:2164}: {npc:6251} in {area:392} nimmt es am Ende des nächsten Guides an",
 
-	-- Step 74: Fly to Rut'theran Village
+	-- Step 76: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "Flieg nach {area:702}",
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "Flugmeister von {area:442}",
 
-	-- Step 77: Riding at 40
-	-- {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4753} lehrt Nachtelfen in {zone:1457}, neben den Säblern von {npc:4730}: das Boot vom {area:17203} nach {area:442}, dann der Flug nach {area:702}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), etwa bei {npc:4732} in {area:88} im {zone:1429}. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- Step 79: Riding at 40
+	-- {quest:97074} Learning to Ride · {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97074}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:4753} lehrt Nachtelfen in {zone:1457}, neben den Säblern von {npc:4730}: das Boot vom {area:17203} nach {area:442}, dann der Flug nach {area:702}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), etwa bei {npc:4732} in {area:88} in {zone:1429}, aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- {quest:97074} Learning to Ride
+	["{quest:97074}: take it as you train"] = "{quest:97074}: nimm sie beim Training an",
 	-- {npc:4730} Lelanai
 	["{npc:4730}: other colours, 20g"] = "{npc:4730}: andere Farben, 20g",
 
-	-- Step 79: Fly to Auberdine
+	-- Step 80: Learning to Ride to Lelanai
+	-- {quest:97074} Learning to Ride · {npc:4730} Lelanai
+	["{quest:97074} to {npc:4730}"] = "{quest:97074} zu {npc:4730}",
+	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride
+	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "{npc:4730} nimmt {quest:97074} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Säbler kostenlos.",
+
+	-- Step 81: Your free saber
+	["Your free saber"] = "Dein kostenloser Säbler",
+	-- {npc:4730} Lelanai · {quest:95511} Your First Feline Friend
+	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:95511} von {npc:4730}: Sprich mit jedem ausgestellten Säbler, geh dann zu {npc:4730} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",
+	["pick your saber"] = "wähle deinen Säbler aus",
+
+	-- Step 83: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "Flieg nach {area:442}",
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "Flugmeister von {area:702}",
 
-	-- Step 80: Boat to Stormwind Harbor
+	-- Step 84: Boat to Stormwind Harbor
 	-- {area:17203} Stormwind Harbor
 	["Boat to {area:17203}"] = "Boot nach {area:17203}",
 
-	-- Step 81: Fly to Darkshire
+	-- Step 85: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "Flieg nach {area:42}",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Flugmeister von {zone:1453}",
 
-	-- Step 82: Darkshire
+	-- Step 86: Darkshire
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "{npc:5464}, beim Flugmeister",
 
-	-- Step 84: Misty Valley
+	-- Step 88: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "Die Schriftrolle liegt im Sumpf nördlich von Biggs. Die Sumpfwandler nördlich davon können Khadgars Aufsätze fallen lassen.",
 
-	-- Step 85: Amaryllis Webb
+	-- Step 89: Amaryllis Webb
 	-- {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends · {zone:1417} Arathi Highlands
 	["{npc:217412}: {quest:93176}, from the {zone:1417} guide"] = "{npc:217412}: {quest:93176}, aus dem {zone:1417}-Führer",
 
-	-- Step 86: Watcher Biggs
+	-- Step 90: Watcher Biggs
 	-- {npc:5476} Watcher Biggs
 	["{npc:5476} stands by the road junction in the west of the swamp."] = "{npc:5476} steht an der Straßenkreuzung im Westen des Sumpfes.",
 
-	-- Step 87: The sunken temple
+	-- Step 91: The sunken temple
 	["The sunken temple"] = "Der versunkene Tempel",
 	-- {area:74} Pool of Tears
 	-- plural, as words: Tangled Horrors = {npc:766} Tangled Horror
 	["Head east; the Tangled Horrors along the way also drop the essays. Search the edge of the {area:74}, where the temple's ruins break the water."] = "Geh nach Osten; die Wuchernden Schrecken unterwegs lassen auch die Aufsätze fallen. Durchsuche den Rand des {area:74}, wo die Ruinen des Tempels aus dem Wasser ragen.",
 
-	-- Step 88: Misty Reed Strand
+	-- Step 92: Misty Reed Strand
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler · Monstrous Crawlers = {npc:1088} Monstrous Crawler
 	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and the driftwood washes up along it from there.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood without pulling them."] = "Die Schlickkriecher (40-41) drängen sich am Nordende des Ostufers, und das Treibholz wird von dort aus am Ufer angespült.\nVorsicht: Die großen Monströsen Kriecher (43-44) weiter südlich am Ufer sind über deiner Stufe: Hol dir die Beine am Nordende und sammle das Treibholz ein, ohne sie zu pullen.",
 	-- {item:5938} Pristine Crawler Leg
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler
 	["{item:5938}, from the Silt Crawlers"] = "{item:5938}, von den Schlickkriechern",
 
-	-- Step 89: Watcher Biggs
+	-- Step 93: Watcher Biggs
 	-- {area:1438} Nethergarde Keep
 	["for {area:1438}, just south of the swamp"] = "für {area:1438}, direkt südlich des Sumpfes",
 
-	-- Step 90: Into the Blasted Lands
+	-- Step 94: Into the Blasted Lands
 	-- {zone:1419} Blasted Lands
 	["Into the {zone:1419}"] = "Nach {zone:1419}",
 	-- {zone:1419} Blasted Lands · {area:75} Stonard · {area:1438} Nethergarde Keep · {npc:5982} Black Slayer
@@ -435,49 +463,82 @@ return {
 	-- {area:1438} Nethergarde Keep
 	["The road to {area:1438}"] = "Die Straße nach {area:1438}",
 
-	-- Step 91: Nethergarde Keep
+	-- Step 95: Nethergarde Keep
 	-- {npc:5385} Watcher Mahar Ba · {npc:5393} Quartermaster Lungertz
 	["{npc:5385} is upstairs in the keep and {npc:5393} inside it; the gryphon master stands south of the keep."] = "{npc:5385} ist oben in der Festung und {npc:5393} drinnen; der Greifenmeister steht südlich der Festung.",
 	-- {npc:5385} Watcher Mahar Ba
 	["{npc:5385}, upstairs"] = "{npc:5385}, oben",
 
-	-- Step 92: Fly to Stormwind
+	-- Step 96: Fly to Stormwind
 	-- {area:1438} Nethergarde Keep
 	["{area:1438} flight master"] = "Flugmeister von {area:1438}",
 
-	-- Step 93: Stormwind
+	-- Step 97: Stormwind
 	-- {npc:5635} Falstad Wildhammer · {area:348} Aerie Peak
 	["for {npc:5635} at {area:348}: keep it"] = "für {npc:5635} in {area:348}: Behalte es",
 
-	-- Step 94: Tram to Ironforge
+	-- Step 98: Tram to Ironforge
 	-- {zone:1455} Ironforge
 	["Tram to {zone:1455}"] = "Tiefenbahn nach {zone:1455}",
 
-	-- Step 97: Ironforge
+	-- Step 101: Ironforge
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers (no name in this language: may be words) · {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
 	["{npc:5637} is in the Reclaimers' hall by the {object:32356}, {npc:2786} in the {object:32383}."] = "{npc:5637} ist in der Halle der Reclaimers beim {object:32356}, {npc:2786} in der {object:32383}.",
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453} hat keinen Schamanenlehrer",
 
-	-- Step 99: Riding at 40
-	-- {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4772} lehrt Zwerge in {area:803}, östlich von {area:131} an der Straße nach {zone:1432}, neben den Widdern von {npc:1261}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt). Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- Step 103: Riding at 40
+	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97018}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:4772} lehrt Zwerge in {area:803}, östlich von {area:131} an der Straße nach {zone:1432}, neben den Widdern von {npc:1261}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- {quest:97018} Learning to Ride
+	["{quest:97018}: take it as you train"] = "{quest:97018}: nimm sie beim Training an",
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: andere Farben, 20g",
 
-	-- Step 101: Riding at 40
-	-- {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
-	["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:7954} lehrt Gnome in {area:189}, gleich östlich von {area:131}, neben den Roboschreitern von {npc:7955}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt). Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- Step 104: Learning to Ride to Veron Amberstill
+	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
+	["{quest:97018} to {npc:1261}"] = "{quest:97018} zu {npc:1261}",
+	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
+	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "{npc:1261} nimmt {quest:97018} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Widder kostenlos.",
+
+	-- Step 105: Your free ram
+	["Your free ram"] = "Dein kostenloser Widder",
+	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
+	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:97017} von {npc:1261}: Sprich mit jedem ausgestellten Widder, geh dann zu {npc:1261} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",
+	["pick your ram"] = "wähle deinen Widder aus",
+
+	-- Step 107: Riding at 40
+	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97188}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:7954} lehrt Gnome in {area:189}, gleich östlich von {area:131}, neben den Roboschreitern von {npc:7955}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- {quest:97188} Learning to Ride
+	["{quest:97188}: take it as you train"] = "{quest:97188}: nimm sie beim Training an",
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: andere Farben, 20g",
+
+	-- Step 108: Learning to Ride to Milli Featherwhistle
+	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
+	["{quest:97188} to {npc:7955}"] = "{quest:97188} zu {npc:7955}",
+	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
+	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "{npc:7955} nimmt {quest:97188} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Roboschreiter kostenlos.",
+
+	-- Step 109: Your free mechanostrider
+	["Your free mechanostrider"] = "Dein kostenloser Roboschreiter",
+	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
+	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:97046} von {npc:7955}: Sprich mit jedem ausgestellten Roboschreiter, geh dann zu {npc:7955} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",
+	["pick your mechanostrider"] = "wähle deinen Roboschreiter aus",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["\"Sea Wolf\" MacKinley: keep it, for the level-48 {area:35} stop, with Zanzil's village"] = "\"Seewolf\" MacKinley: Behalte sie für den Halt in {area:35} auf Stufe 48, zusammen mit Zanzils Dorf",
 	-- ["Alone, you skip Nesingwary's three elite hunts: take their experience from the Skullsplitter trolls of Zul'Mamwe instead, just east of the mine, so every kill also counts for {npc:737}'s tusks. Or, with a group, run the {area:1517} dungeon instead."] = "Allein überspringst du Nesingwarys drei Elite-Jagden: Hol dir ihre Erfahrung stattdessen von den Skullsplitter-Trollen von Zul'Mamwe, direkt östlich der Mine, sodass jeder Kill auch für die Hauer von {npc:737} zählt. Oder lauf mit einer Gruppe stattdessen den Dungeon {area:1517}.",
 	-- ["An {npc:217588} crawls in the jungle south-east of Nesingwary's camp, on the way to the {area:99}: catch one with the tool from {npc:217412}'s {item:213565}."] = "Eine {npc:217588} kriecht im Dschungel südöstlich von Nesingwarys Lager, auf dem Weg zum {area:99}: Fang eine mit dem Werkzeug aus dem {item:213565} von {npc:217412}.",
 	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. No Skyborne riding trainer is known; the Forever client files {spell:1285849} under the one Riding skill, so {npc:4732} at {area:88} in eastern {zone:1429}, the nearest trainer to {zone:1453}, should teach it (unconfirmed). The Galestriders are sold by {npc:265756} in {area:16638} on Zephras Isle; Collectibles, Mounts · Level 40 lists them."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. Es ist kein Reitlehrer der Himmelsgeborenen bekannt; der Forever-Client führt {spell:1285849} unter der einen Reitfertigkeit, also sollte {npc:4732} in {area:88} im östlichen {zone:1429}, der nächste Lehrer bei {zone:1453}, es lehren (unbestätigt). Die Windschreiter verkauft {npc:265756} in {area:16638} auf der Insel Zephras; Sammelobjekte, Reittiere · Stufe 40 listet sie.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who also sells the Galestriders: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "Auf Stufe 40 kannst du mit 100 Gold das Reiten lernen, und beim Lernen bekommst du ein Reittier. Himmelsgeborene lernen es bei {npc:265756}, dem Stallmeister und Reitlehrer in den {area:17684} in {area:16638} auf Zephras Isle, der auch die Galestrider verkauft: Das Himmelsboot zur Insel legt etwa alle fünf Minuten an der Nordseite von {area:279} ab. Sammlungen, Reittiere · Stufe 40 listet die Galestrider auf.",
 	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4732} teaches Humans at {area:88} in eastern {area:12}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4732} lehrt Menschen in {area:88} im östlichen {area:12}, neben den Pferden von {npc:384}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt). Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4732} lehrt Menschen in {area:88} im östlichen {zone:1429}, neben den Pferden von {npc:384}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt). Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {area:12}. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4753} lehrt Nachtelfen in {zone:1457}, neben den Säblern von {npc:4730}: das Boot vom {area:17203} nach {area:442}, dann der Flug nach {area:702}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), etwa bei {npc:4732} in {area:88} im {area:12}. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4753} lehrt Nachtelfen in {zone:1457}, neben den Säblern von {npc:4730}: das Boot vom {area:17203} nach {area:442}, dann der Flug nach {area:702}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), etwa bei {npc:4732} in {area:88} im {zone:1429}. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:4772} lehrt Zwerge in {area:803}, östlich von {area:131} an der Straße nach {zone:1432}, neben den Widdern von {npc:1261}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt). Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
+	-- ["At 40 with 100 gold you can learn to ride, and learning it gives you a mount. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dabei erhältst du ein Reittier. {npc:7954} lehrt Gnome in {area:189}, gleich östlich von {area:131}, neben den Roboschreitern von {npc:7955}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt). Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- ["Back in Theramore: Tervosh waits with Lady Jaina in the tower of {area:514}."] = "Zurück in Theramore: Tervosh wartet mit Lady Jaina im Turm von {area:514}.",
 	-- ["Bloodsail pirates"] = "Piraten der Blutsegelbukaniere",
 	-- ["Cold Eye Basilisks"] = "Kaltaugenbasilisken",

@@ -712,3 +712,35 @@ fn a_quest_objective_ticked_by_hand_moves_the_route_on_but_its_turn_in_waits_for
 	assert_eq!(out["held"], json!([6, "none", "active", "ticked", false]), "the turn-in waits, says why, and takes neither the arrow nor the focus");
 	assert_eq!(out["ready"], json!([6, "6:1", false, true]), "the game counts it: the turn-in leads");
 }
+
+// Friiknstein's report (#4950, Stolen Silver): the step with the silver's nest skipped, the guide sent the player to
+// hand the quest in at the Crossroads with the silver never looted ("I don't even have the item"). Skipping the step
+// with a quest's work is as a tick (#1135): the route moves on, but the turn-in holds until the game counts the
+// objective, says why, and the arrow does not lead to the ender.
+#[test]
+fn a_skipped_step_s_quest_work_still_open_holds_its_turn_in_without_the_arrow_4950() {
+	let out = run(
+		ROUTE,
+		"w.complete({ 783 }); w.onQuest(7, { { required = 10, fulfilled = 4 } })",
+		ROUTE_SAVED,
+		r#"
+			local r = {}
+			local function wp()
+				local x = E.GetWaypoint()
+				return x and (x.stepIndex .. ":" .. x.goalIndex) or "none"
+			end
+			r.at = E.GetLiveStep()
+			E.Skip(); flush()               -- the kobold camp, 4/10
+			E.ToggleGoal(4, 1); flush()     -- past the trainer
+			local v = E.GetStepView(6)
+			r.held = { E.GetLiveStep(), wp(), v.goals[1].status, v.goals[1].pinOpen or false, v.current == 1 }
+			stub.world.progress(7, 1, 10); flush()
+			v = E.GetStepView(6)
+			r.ready = { E.GetLiveStep(), wp(), v.goals[1].pinOpen or false, v.current == 1 }
+			emit(r)
+		"#,
+	);
+	assert_eq!(out["at"], 3);
+	assert_eq!(out["held"], json!([6, "none", "active", "skipped", false]), "the turn-in waits, says why, and takes neither the arrow nor the focus");
+	assert_eq!(out["ready"], json!([6, "6:1", false, true]), "the game counts it: the turn-in leads");
+}

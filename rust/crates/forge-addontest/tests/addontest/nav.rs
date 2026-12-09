@@ -1038,11 +1038,11 @@ fn the_skins_darts_the_skin_s_arrow_by_default_accent_far_and_arrival_green_with
 		nav.place(300, 0)
 		stub.advance(0.2)
 		out.bliz = { style = A.GetStyle(), tex = tex(A.dart), tint = rgb(A.dart), edge = rgb(A.dartEdge) }
-		-- The game's looks draw Hearth's design with their own dart (WoW Forever's: its quest arrow), in its own colours.
+		-- The game's looks draw Hearth's design with their own dart (WoW Forever's: its quest arrow, redrawn at 128 px), in its own colours.
 		Polestar.Theme._testShowHidden = true
 		Polestar.Set("ui.skin", "forever")
 		stub.advance(0.2)
-		out.lookFar = { style = A.GetStyle(), atlas = A.dart:GetAtlas(), tint = rgb(A.dart), edge = A.dartEdge:IsShown() }
+		out.lookFar = { style = A.GetStyle(), tex = tex(A.dart), tint = rgb(A.dart), edge = A.dartEdge:IsShown() }
 		Polestar.Set("ui.skin", "hearth")
 		stub.advance(0.2)
 		nav.place(300, 360)
@@ -1075,8 +1075,8 @@ fn the_skins_darts_the_skin_s_arrow_by_default_accent_far_and_arrival_green_with
 	bliz["edge"] = r3(&out["bliz"]["edge"]);
 	assert_eq!(bliz, json!({ "style": "hearth", "tex": "dart", "tint": [1, 0.58, 0.251], "edge": [0.165, 0.102, 0] }), "Hearth: its own dart in the ember accent #FF9440, edged #2A1A00");
 	assert_eq!(
-		json!({ "style": out["lookFar"]["style"], "atlas": out["lookFar"]["atlas"], "tint": r3(&out["lookFar"]["tint"]), "edge": out["lookFar"]["edge"] }),
-		json!({ "style": "hearth", "atlas": "Minimap-QuestArrow", "tint": [1, 1, 1], "edge": false }),
+		json!({ "style": out["lookFar"]["style"], "tex": out["lookFar"]["tex"], "tint": r3(&out["lookFar"]["tint"]), "edge": out["lookFar"]["edge"] }),
+		json!({ "style": "hearth", "tex": "dart-forever", "tint": [1, 1, 1], "edge": false }),
 		"the game's looks: their own dart, in its own colours, no edge"
 	);
 	assert_eq!(
@@ -1092,7 +1092,7 @@ fn the_skins_darts_the_skin_s_arrow_by_default_accent_far_and_arrival_green_with
 
 // Skin API 2: a skin's own dart and its edge (media.dart, media.dartEdge) stand in for Polestar's in the skin
 // arrow styles, tinted like the house dart (never the baked gold, even on a game look's base); the next skin's dart
-// is its own again (WoW Forever's quest arrow, with no edge).
+// is its own again (WoW Forever's quest arrow, redrawn, with no edge).
 #[test]
 fn a_skin_s_own_dart_and_edge_stand_in_for_polestar_s_tinted_never_the_baked_gold() {
 	let out = themed_compass(
@@ -1109,16 +1109,17 @@ fn a_skin_s_own_dart_and_edge_stand_in_for_polestar_s_tinted_never_the_baked_gol
 		local far = { ok = ok, style = A.GetStyle(), tex = tex(A.dart), edge = tex(A.dartEdge), white = table.concat(rgb(A.dart), ",") == "1,1,1" }
 		Polestar.Set("ui.skin", "forever")
 		stub.advance(0.2)
-		emit({ far = far, back = { atlas = A.dart:GetAtlas(), edge = A.dartEdge:IsShown() } })"#,
+		emit({ far = far, back = { tex = tex(A.dart), edge = A.dartEdge:IsShown() } })"#,
 	);
 	assert_eq!(out["far"], json!({ "ok": true, "style": "hearth", "tex": "my-dart", "edge": "my-edge", "white": false }));
-	assert_eq!(out["back"], json!({ "atlas": "Minimap-QuestArrow", "edge": false }));
+	assert_eq!(out["back"], json!({ "tex": "dart-forever", "edge": false }));
 }
 
 // The game's looks draw their own waypoint arrow and map pins, through the parts a skin addon gives (Skin API 2's
 // media, read by Theme.SkinMedia; Theme/Looks/Parts.lua): Classic the world map's arrow (the vanilla silver arrow,
-// the client's sharpest) and the minimap's dark disc, WoW Forever its quest arrow and the campaign quest's shield,
-// Blizzard Polestar's own dart in the damage meter's light grey (its accent), edged in its black, and the quest
+// the client's sharpest) and the minimap's dark disc, WoW Forever its quest arrow (redrawn at 128 px: the client's is a
+// small icon, soft drawn up, #3064) and the campaign quest's shield, Blizzard Polestar's own dart in the damage meter's
+// light grey (its accent), edged in its black, and the quest
 // marker. The client's darts show in their own colours with no edge while far; every dart is tinted up close and in
 // the player's own arrow colour. Every look's dart points straight up, as Polestar's does, so each turns by the
 // heading alone, with no offset of its own (up, a quarter right, right). The client's art sits in a margin of its
@@ -1161,7 +1162,7 @@ fn each_game_look_draws_its_own_arrow_and_map_pins_from_the_client_s_art_and_pol
 		-- dart against Polestar's (the files first: the stub's SetTexture leaves an atlas set before it standing).
 		local d, lk = A.BuildDial(PolestarNavArrow), A.ReadLook({})
 		out.turn = {}
-		for _, k in ipairs({ "polestar", "blizzard", "classic", "forever" }) do
+		for _, k in ipairs({ "polestar", "blizzard", "forever", "classic" }) do
 			Polestar.Set("ui.skin", k)
 			stub.advance(0.2)
 			A.ReadSkin()
@@ -1197,9 +1198,9 @@ fn each_game_look_draws_its_own_arrow_and_map_pins_from_the_client_s_art_and_pol
 		"Classic: the world map's arrow at 64 px (1.1 times the square) and the minimap's dark disc"
 	);
 	assert_eq!(
-		pick("forever", &["dartAtlas", "tint", "edge", "medalAtlas", "size", "medalScale"]),
-		json!({ "dartAtlas": "Minimap-QuestArrow", "tint": WHITE, "edge": false, "medalAtlas": "UI-QuestPoiCampaign-QuestNumber", "size": "70.2x70.2", "medalScale": "1.35" }),
-		"WoW Forever: its quest arrow and the campaign quest's shield, both drawn larger"
+		pick("forever", &["dart", "tint", "edge", "medalAtlas", "size", "medalScale"]),
+		json!({ "dart": "dart-forever", "tint": WHITE, "edge": false, "medalAtlas": "UI-QuestPoiCampaign-QuestNumber", "size": "54.0x54.0", "medalScale": "1.35" }),
+		"WoW Forever: its quest arrow redrawn at Polestar's size (#3064: the client's, drawn 1.3 times up, was soft) and the campaign quest's shield, drawn larger"
 	);
 	assert_eq!(
 		pick("blizzard", &["style", "dart", "tint", "edge", "edgeTint", "medalAtlas", "size", "medalScale"]),
@@ -1211,13 +1212,13 @@ fn each_game_look_draws_its_own_arrow_and_map_pins_from_the_client_s_art_and_pol
 		json!({
 			"polestar": "dart-gold 0.0000 0.0000 0.0000",
 			"blizzard": "dart 0.0000 0.0000 0.0000",
-			"classic": "UI-WorldMapArrow 0.0000 0.0000 0.0000",
-			"forever": "Minimap-QuestArrow 0.0000 0.0000 0.0000"
+			"forever": "dart-forever 0.0000 0.0000 0.0000",
+			"classic": "UI-WorldMapArrow 0.0000 0.0000 0.0000"
 		}),
 		"each look's dart turns by the heading alone, as Polestar's: no offset of its own"
 	);
-	assert_eq!(out["near"]["dartAtlas"], "Minimap-QuestArrow");
-	assert_ne!(out["near"]["tint"], WHITE, "up close the client's dart takes the arrival colour");
+	assert_eq!(out["near"]["dart"], "dart-forever");
+	assert_ne!(out["near"]["tint"], WHITE, "up close the look's dart takes the arrival colour");
 	assert_eq!(out["own"]["tint"], "0.20,0.60,1.00", "and the player's own arrow colour");
 	assert_eq!(out["ok"], json!([true, true]));
 	assert_eq!(
@@ -2305,6 +2306,25 @@ fn with_waypoint_ui_an_objective_over_an_area_is_a_named_pin_at_polestar_s_spot_
 	);
 }
 
+// The ground trail reads the tilt of the view from the marker of a pin Polestar placed, and a tracked quest's
+// marker is not one: with the trail on, a goal that would track its quest is a named pin instead.
+#[test]
+fn with_waypoint_ui_and_the_ground_trail_on_a_quest_goal_is_a_named_pin_not_the_tracked_quest() {
+	let out = run(&format!(
+		r#"{WAYPOINT_UI}
+		Polestar.Set("nav.blizzardWaypoint", true)
+		log[756] = true
+		Polestar.Set("nav.worldTrail", true)
+		nav.setWaypoint(wp(0, 100, "Turn in Thunderhorn Totem", {{ kind = "turnin", quest = 756, area = 0 }}))
+		local owned = N.bridges.OwnsPin()
+		-- The trail switched off again: the same goal tracks its quest, as before.
+		Polestar.Set("nav.worldTrail", false)
+		emit({{ calls = calls, owned = owned }})"#
+	));
+	assert_eq!(out["calls"], json!([["pin", "Turn in Thunderhorn Totem", 9000, 45, 50, "Polestar", true], ["clear pin"], ["quest", 756]]));
+	assert_eq!(out["owned"], true);
+}
+
 #[test]
 fn a_target_set_before_waypoint_ui_s_api_is_ready_is_named_once_it_is() {
 	let out = run_compass(&format!(
@@ -2472,6 +2492,60 @@ fn live_flight_boarding_never_hands_a_walking_beacon_the_destination() {
 		emit({{ board, {{ #TomTom.calls, N.TomTomArrowGuides(), current ~= nil }} }})"#
 	));
 	assert_eq!(out, json!([[0, false, false, true], [0, false, false]]));
+}
+
+// The ground trail reads the tilt of the view from the marker of a map pin Polestar set itself, and from no
+// other (Polestar_GroundTrail/Render.lua): the bridge says whether the game's pin is that one.
+#[test]
+fn the_bridge_says_whether_the_game_s_pin_is_one_polestar_set() {
+	let out = run(r#"
+		local B, seen = N.bridges, {}
+		seen[1] = B.OwnsPin() -- the game's waypoint is off: Polestar has set none
+		Polestar.Set("nav.blizzardWaypoint", true)
+		nav.setWaypoint(wp(0, 100, "Kill Young Scavengers", { kind = "kill", quest = 376 }))
+		seen[2] = B.OwnsPin() -- its own pin, set and tracked
+		Polestar.Set("nav.blizzardWaypoint", false)
+		seen[3] = B.OwnsPin() -- cleared with the setting
+		emit(seen)"#);
+	assert_eq!(out, json!([false, true, false]));
+}
+
+// The ground trail has its own switch for the game's waypoint (nav.worldTrailWaypoint, on by default): while the
+// trail is on, the bridge sets Polestar's pin whether or not the player's own Blizzard waypoint setting is on,
+// and that setting is never changed for them.
+#[test]
+fn with_the_ground_trail_on_its_own_switch_sets_the_game_waypoint_and_the_player_s_setting_is_left_alone() {
+	let out = run(r#"
+		local B, seen = N.bridges, {}
+		Polestar.Set("nav.worldTrailWaypoint", true)
+		nav.setWaypoint(wp(0, 100, "Kill Young Scavengers", { kind = "kill", quest = 376 }))
+		seen[1] = #nav.userWaypoints -- the trail off: no pin, whatever its switch says
+		Polestar.Set("nav.worldTrail", true)
+		seen[2] = B.OwnsPin()
+		Polestar.Set("nav.worldTrailWaypoint", false)
+		seen[3] = B.OwnsPin()
+		Polestar.Set("nav.worldTrailWaypoint", true)
+		Polestar.Set("nav.worldTrail", false)
+		seen[4] = B.OwnsPin()
+		emit({ seen = seen, native = nav.userWaypoints, game = Polestar.Get("nav.blizzardWaypoint") and true or false })"#);
+	assert_eq!(out["seen"], json!([0, true, false, false]));
+	assert_eq!(out["native"], json!([["set", 9000, 0.45, 0.5], ["track", true], ["clear"], ["set", 9000, 0.45, 0.5], ["track", true], ["clear"]]));
+	assert_eq!(out["game"], false);
+}
+
+#[test]
+fn with_waypoint_ui_the_pin_is_polestar_s_only_while_it_carries_polestar_s_flag() {
+	let out = run(&format!(
+		r#"{WAYPOINT_UI}
+		local B, seen = N.bridges, {{}}
+		Polestar.Set("nav.blizzardWaypoint", true)
+		target(100, 0, "Talk to Executor Arren")
+		seen[1] = B.OwnsPin() -- a pin named after the target, set through Waypoint UI
+		current = {{ name = "Mine", flags = "TomTom_Waypoint" }}
+		seen[2] = B.OwnsPin() -- the player's own put over it
+		emit(seen)"#
+	));
+	assert_eq!(out, json!([true, false]));
 }
 
 #[test]

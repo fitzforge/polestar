@@ -12,7 +12,9 @@ const syn = require('./fixtures/sim/synthetic');
 const { quiet } = require('./helpers/cli');
 const { tmpdir } = require('./helpers/tmp');
 const { compareCommand } = require('../tools/lib/sim/compare');
-const { parseArgs } = require('../tools/commands/sim');
+const { command, tool } = require('./helpers/commands');
+const [simMod, skipSim] = command('sim');
+const { parseArgs } = simMod || {};
 const { loadPolestarRoutes } = require('../tools/lib/sim/baselines/polestar');
 const { readManifest } = require('../tools/lib/pack/manifest');
 
@@ -135,7 +137,7 @@ test('sim compare refuses a --guides folder that does not exist (it would score 
 	assert.equal(fs.existsSync(f.benchDir), false);
 });
 
-test('sim compare takes the pack folder as its one argument, like --pack', async () => {
+test('sim compare takes the pack folder as its one argument, like --pack', { skip: skipSim }, async () => {
 	const f = fixture();
 	const o = { dataDir: f.dataDir, simDir: f.simDir, sourcesDir: f.sourcesDir, benchDir: f.benchDir, offline: true, extraStarts: syn.START, log: () => {} };
 	const args = parseArgs(['compare', '--faction', 'Horde', '--race', 'Orc', '--guides', f.ours, f.pack]);
@@ -146,7 +148,7 @@ test('sim compare takes the pack folder as its one argument, like --pack', async
 	assert.ok(doc.rows.some((x) => x.id === 'pack'), 'the pack row is there');
 });
 
-test('sim compare refuses two pack folders, a folder with --pack, and a folder without pack.json', async () => {
+test('sim compare refuses two pack folders, a folder with --pack, and a folder without pack.json', { skip: skipSim }, async () => {
 	const f = fixture();
 	const o = { dataDir: f.dataDir, simDir: f.simDir, sourcesDir: f.sourcesDir, benchDir: f.benchDir, offline: true, extraStarts: syn.START, log: () => {} };
 	const base = ['compare', '--faction', 'Horde', '--race', 'Orc', '--guides', f.ours];

@@ -113,7 +113,9 @@ end
 function windows()
 	Polestar.UI.Welcome.Show("look")
 	Polestar.Fire("ROUTE_CHOICE", "elwynn")
-	Polestar.Fire("GUIDE_END", uistub.elwynn, { guideId = uistub.elwynn, undone = 0, next = "forever/alliance/02-westfall" })
+	-- The end window opens for the guide in the tab the player is in.
+	uistub.setGuide(uistub.elwynn, 1)
+	Polestar.Fire("GUIDE_END", uistub.elwynn, { guideId = uistub.elwynn, next = "forever/alliance/02-westfall" })
 	Polestar.UI.ShowPicker()
 	stub.advance(1)
 	return {
