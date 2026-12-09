@@ -996,6 +996,9 @@ local RECENTER = 1.5
 -- retain a wrong fallback until the marker or existing recovery restores it.
 local LEFT_HOLD = 0.20 -- seconds from the first observed left-button press
 local lastTick, leftSince
+-- The last paint's clock (trackCamera asks whether the marker was seen on it)
+-- and when the trail first showed.
+local lastDraw, shownAt
 
 local function trackCamera()
 	local now = GetTime and GetTime() or 0
@@ -1499,8 +1502,6 @@ local function drawnLength(path, px, py, along, cam, dt, sightAllowed, sightRead
 end
 
 function Render.Sight() return sight end
-
-local lastDraw, shownAt
 
 -- A route that changes, or ends. Each paint keeps what it drew as places in
 -- the world: every sparkle's spot and height, its number and how strongly it
