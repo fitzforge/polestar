@@ -1967,6 +1967,9 @@
 		"3464": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "work_of_a_quest_the_update_moved_before_the_player_never_reads_as_their_place_3464" }
 		] },
+		"5637": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "work_an_update_moved_back_for_a_quest_it_brought_never_reads_as_the_player_s_place_5637" }
+		] },
 		"3609": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "the_hall_of_thanes_takes_the_dun_morogh_part_first_on_the_way_in_3609" }
 		] },

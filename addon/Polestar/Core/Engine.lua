@@ -11065,13 +11065,19 @@ function Own.passAdded()
 	-- A goal the update moved back from a place at or before that one was
 	-- there in the old guide too: the player's place is still that step
 	-- (Western Plaguelands' Layo Starstrike, moved before Cenarion Hold).
+	-- Not work of a quest whose every accept here the update added
+	-- (Own.addedWork): as above, no sign of the player's place (#5637,
+	-- Duskwood from 0.4.1.1: Raven Hill's kills for The Night Watch, moved
+	-- back, read as the place; the update's accept of its next part after
+	-- them stayed, and the re-plan fed the chain back in behind the player).
 	for j = 1, P - 1 do
 		local e = not steps[j].feeder and Own.stepIn(added, j)
 		if type(e) == "table" and stepApplies(steps[j]) and not (sk and sk[j]) and not stepDone(j) then
 			local holds = false
 			for g, goal in ipairs(steps[j].goals) do
 				local h = e[Own.goalId(goal)]
-				if type(h) == "number" and h <= P and Own.holds(j, goal) and goalApplies(goal) and not unavailableFor(goal) and not goalDone(j, g, goal) then
+				if type(h) == "number" and h <= P and Own.holds(j, goal) and goalApplies(goal) and not unavailableFor(goal) and not goalDone(j, g, goal)
+					and not Own.addedWork(added, goal) then
 					holds = true
 					break
 				end
