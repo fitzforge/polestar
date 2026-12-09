@@ -904,9 +904,10 @@ local SPECS = {
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab), the window from the outside in: its
 -- layout (Polestar's own, Default, or an installed one such as Atlas, as
--- picture cards) and under it its mode (full, compact, super compact); the
--- saved setups, with Save this setup; then the settings players change most,
--- each a reference to its row on Window. The look is Theme's.
+-- picture cards) and under it its mode (full, compact, super compact where
+-- the window has it); the saved setups, with Save this setup; then the
+-- settings players change most, each a reference to its row on Window. The
+-- look is Theme's.
 ---------------------------------------------------------------------------
 
 local O = UI.Options
@@ -999,9 +1000,20 @@ if O and O.PresetCards and O.Ref then
 			help = L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] },
 		{ value = "compact", label = L["Compact"], set = { ["ui.compact"] = true }, draw = drawModeCard,
 			help = L["Only the header and the current step's goals."] },
-		{ value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
-			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] },
 	}
+	-- Super compact, while the window has that mode: its ui.minimal row, on the Compact tab.
+	local function hasRow(key)
+		for _, spec in ipairs(SPECS) do
+			for _, c in ipairs(spec.controls or {}) do
+				if c.key == key then return true end
+			end
+		end
+		return false
+	end
+	if hasRow("ui.minimal") then
+		MODES[#MODES + 1] = { value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
+			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] }
+	end
 	local ESSENTIALS = L["Essentials"]
 	local list = {
 		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Layout"], preview = buildPreview,

@@ -317,13 +317,15 @@ const PRESET_ROW: &str = r#"
 	local function lit() for v, card in pairs(row.psCardBy) do if card:IsShown() and card.Check:IsShown() then return v end end return false end
 "#;
 
-// No layout installed: the row is Polestar's own card alone, its modes beside it.
+// No layout installed: the row is Polestar's own card alone, its modes beside it (Super compact where the window
+// has that mode, its ui.minimal row).
 #[test]
 fn the_presets_row_has_no_layout_card_without_a_layout_installed() {
-	let out = run(&format!("{PRESET_ROW}\nlocal m = {{}}\nfor i, ch in ipairs(mode.psChoices()) do m[i] = ch.value end\nemit({{ values = values(), lit = lit(), modes = table.concat(m, \",\") }})"));
+	let out = run(&format!("{PRESET_ROW}\nlocal m = {{}}\nfor i, ch in ipairs(mode.psChoices()) do m[i] = ch.value end\nlocal sc = false\nfor _, c in ipairs(Polestar.UI.Options.AllControls()) do if c.key == \"ui.minimal\" then sc = true end end\nemit({{ values = values(), lit = lit(), modes = table.concat(m, \",\"), superCompact = sc }})"));
 	assert_eq!(out["values"], "standard");
 	assert_eq!(out["lit"], "standard");
-	assert_eq!(out["modes"], "full,compact,minimal");
+	let modes = if out["superCompact"] == true { "full,compact,minimal" } else { "full,compact" };
+	assert_eq!(out["modes"], modes);
 }
 
 // Atlas installed, not loaded: its card follows Default, labelled from its TOC, a name on the card and "Not loaded",

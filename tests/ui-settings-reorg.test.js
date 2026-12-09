@@ -327,7 +327,7 @@ test('pages and sections follow the player journey order', () => {
 	// Atlas is registered always and shown only while Atlas is the layout.
 	assert.deepEqual(tabsOf(out, 'guidewindow'), ['Essentials', 'Atlas', 'Window', 'Parts', 'Compact']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Atlas'), ['Cards', 'Step & journey']);
-	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Compact'), ['Compact', 'Super compact']);
+	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Compact'), ['Compact']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Window'), ['Window', 'Behaviour', 'Show and hide', 'Position', 'Background']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Parts'),
 		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Panels & cards', 'Still to do', 'Quest log notices', 'Progress & pace']);
