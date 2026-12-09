@@ -12,7 +12,7 @@
 -- also shows, under that guide, what the character holds of what each range
 -- still ahead needs (Engine.MaterialRows: "12 / 40 for Tailoring 75-100").
 --
---   QoL.Kept(itemID) -> the step that needs it | nil   -- the active guide only
+--   QoL.Kept(itemID) -> the step that needs it | nil   -- any open tab, the active one first
 --   QoL.KeptLines(itemID) -> { header = { text, r, g, b }, lines = { { text, r, g, b }, ... } } | nil
 --   QoL.MaterialCounts(itemID) -> { { held, need, title }, ... } | nil   -- the running guide's ranges that need it
 --   QoL.KeptToSell() -> { { item, link }, ... }   -- kept items in the bags a merchant buys, once each, in bag order
