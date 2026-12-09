@@ -1412,35 +1412,84 @@ end
 
 -- The hubs (metadata D.hubs) hostile to profile that the drawn line enters: a point of it inside one of the hub's
 -- disks. -> { { id, name, areaId }, ... }, each hub once, in path order; {} without hubs or a profile.
-local function hubsOn(hubs, points, profile)
-	local out = {}
-	profile = Costs.Profile(profile)
-	if not hubs or not profile then
-		return out
+-- Only the hubs whose box (their disks' extent) the line's box meets are tried, and each segment only against the hubs
+-- its own box meets: every segment against every disk of a continent's hubs took 20-40 ms of one slice for a long
+-- drawn walk (a continent holds 1,800-2,400 disks), past any frame budget, as it runs between two slice checks.
+local hubsOn
+do
+	local boxes = setmetatable({}, { __mode = "k" }) -- disks -> { x0, y0, x1, y1 }
+	local function boxOf(disks)
+		local b = boxes[disks]
+		if not b then
+			local x0, y0, x1, y1 = huge, huge, -huge, -huge
+			for _, d in ipairs(disks) do
+				local x, y, r = d[1], d[2], d[3]
+				if x - r < x0 then x0 = x - r end
+				if y - r < y0 then y0 = y - r end
+				if x + r > x1 then x1 = x + r end
+				if y + r > y1 then y1 = y + r end
+			end
+			b = { x0, y0, x1, y1 }
+			boxes[disks] = b
+		end
+		return b
 	end
-	local listed = {}
-	for i = 2, #points do
-		local hits
+	function hubsOn(hubs, points, profile)
+		local out = {}
+		profile = Costs.Profile(profile)
+		if not hubs or not profile or #points < 2 then
+			return out
+		end
+		local x0, y0, x1, y1 = huge, huge, -huge, -huge
+		for i = 1, #points do
+			local p = points[i]
+			if p.x < x0 then x0 = p.x end
+			if p.y < y0 then y0 = p.y end
+			if p.x > x1 then x1 = p.x end
+			if p.y > y1 then y1 = p.y end
+		end
+		local near = {}
 		for order, hub in ipairs(hubs) do
-			if not listed[hub] and hub.side ~= profile and Costs.Profile(hub.side) then
-				local t = points[i].rideFrom ~= points[i - 1] and enters(points[i - 1], points[i], hub.disks or {})
-				if t then
-					hits = hits or {}
-					hits[#hits + 1] = { t = t, order = order, hub = hub }
+			if hub.disks and hub.side ~= profile and Costs.Profile(hub.side) then
+				local b = boxOf(hub.disks)
+				if b[1] <= x1 and b[3] >= x0 and b[2] <= y1 and b[4] >= y0 then
+					near[#near + 1] = { order = order, hub = hub, box = b }
 				end
 			end
 		end
-		if hits then
-			table.sort(hits, function(p, q)
-				return p.t < q.t or (p.t == q.t and p.order < q.order)
-			end)
-			for _, hit in ipairs(hits) do
-				listed[hit.hub] = true
-				out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId }
+		if #near == 0 then
+			return out
+		end
+		local listed = {}
+		for i = 2, #points do
+			local a, p = points[i - 1], points[i]
+			if p.rideFrom ~= a then
+				local sx0, sx1 = a.x < p.x and a.x or p.x, a.x < p.x and p.x or a.x
+				local sy0, sy1 = a.y < p.y and a.y or p.y, a.y < p.y and p.y or a.y
+				local hits
+				for _, h in ipairs(near) do
+					local b = h.box
+					if not listed[h.hub] and b[1] <= sx1 and b[3] >= sx0 and b[2] <= sy1 and b[4] >= sy0 then
+						local t = enters(a, p, h.hub.disks)
+						if t then
+							hits = hits or {}
+							hits[#hits + 1] = { t = t, order = h.order, hub = h.hub }
+						end
+					end
+				end
+				if hits then
+					table.sort(hits, function(u, v)
+						return u.t < v.t or (u.t == v.t and u.order < v.order)
+					end)
+					for _, hit in ipairs(hits) do
+						listed[hit.hub] = true
+						out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId }
+					end
+				end
 			end
 		end
+		return out
 	end
-	return out
 end
 -- The hostile hubs the walk goes round (display only; nothing here prices or changes the path): the ones the straight
 -- line between its ends would enter and the drawn line does not (it is not in entered, hubsOn's list), and that the

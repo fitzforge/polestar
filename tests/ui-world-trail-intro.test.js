@@ -99,7 +99,7 @@ test('four looks as cards: the one in use is marked, a click applies one without
 	assert.deepEqual(out.picked, { look: 'breadcrumbs', marked: [false, true, false, false], on: false, gap: 3, flow: 0 });
 	assert.deepEqual(out.ribbon, ['ribbon', 'arcane']);
 	assert.deepEqual(out.tuned, [false, false, false, false]);
-	assert.deepEqual(out.reset, { look: 'stardust', marked: [true, false, false, false], length: 20 });
+	assert.deepEqual(out.reset, { look: 'stardust', marked: [true, false, false, false], length: 30 });
 	assert.deepEqual(out.other, [false, false, false, false]);
 });
 

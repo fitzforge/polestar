@@ -882,6 +882,12 @@
 -- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
 --   From players' recordings: most start around %s and finish around %s.
 --   Expected from our route model: start around %s, finish around %s.
+
+-- Machine-translated, to be reviewed (Setup's own Sounds page, 9 Dec 2026): translated by an AI model (Claude
+-- Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its
+-- line below, and take its key off this list.
+--   Every sound Polestar plays, each with its own switch.
+--   Language, sounds, profiles and gamepad.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "ruRU") then return end
 local L = ns.L
@@ -2036,6 +2042,7 @@ L["Run back to %s, your corpse is inside: %s (%s)."] = "Вернитесь в %s
 L["%s (your corpse is inside)"] = "%s (ваше тело внутри)"
 L["the dungeon"] = "подземелье"
 L["Your corpse is inside %s: run back in through its entrance."] = "Ваше тело внутри (%s): бегите обратно через вход."
+-- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
 
 -- QoL/Social.lua
 L["Accepted a summon from %s to %s."] = "Принят призыв от %s в %s."
@@ -3820,7 +3827,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Ждать Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Ждать 200 мс перед каждым автоматическим принятием задания, сдачей и выбором награды, чтобы Wayfarer успел заметить окно и прочитать его."
 L["Turkish"] = "Турецкий"
-L["The language Polestar shows and the sounds it plays."] = "Язык, который показывает Polestar, и звуки, которые он воспроизводит."
+L["The language Polestar shows."] = "Язык, который показывает Polestar."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Предупреждение рейда"
@@ -6217,9 +6224,9 @@ L["New settings page"] = "Новая страница настроек"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "Предпросмотр настроек по группам: с вкладками, фильтром и предпросмотром рядом со строками. Настройки те же; выключите, чтобы вернуть текущую страницу."
 L["New settings in this group"] = "Новые настройки в этой группе"
 L["Add-ons"] = "Модификации"
-L["Language, profiles and gamepad."] = "Язык, профили и геймпад."
 L["Other addons, community guides and the recorder."] = "Другие аддоны, гайды сообщества и запись."
 L["The settings window's text: it multiplies Polestar's general text size."] = "Текст окна настроек: множитель общего размера текста Polestar."
+L["Language, sounds, profiles and gamepad."] = "Язык, звуки, профили и геймпад."
 
 -- UI/Essentials.lua
 L["Most used"] = "Самое нужное"
@@ -6690,6 +6697,7 @@ L["Game menu click"] = "Щелчок в игровом меню"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Щелчок кнопки Polestar в игровом меню, как щелкают собственные кнопки меню."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при появлении карточки-напоминания и при первом показе карточки цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
 L["Rare alert sound"] = "Звук оповещения о редком"
+L["Every sound Polestar plays, each with its own switch."] = "Все звуки, которые воспроизводит Polestar, у каждого свой переключатель."
 
 -- UI/Marks.lua
 L["Marked items"] = "Отмеченные предметы"
@@ -7572,8 +7580,9 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Показывает опыт за выполненные задания, которые можно сдать, на полосе опыта игры и в ее подсказке."
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Желание смерти — мощная способность с перезарядкой против элит и снятие страха; также открывает Вихрь."
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "В пикселях и как доля экрана: нажмите на число, чтобы ввести пиксели, или тяните уголок окна. Изменение в режиме Автоматически переключает на Фиксированную. Длинный шаг прокручивается."
--- L["The language Polestar shows."] = "Язык, который показывает Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Короткий звуковой сигнал при первом показе карточки или напоминания цепочки классовых заданий. Не звучит, если звуковые эффекты в игре отключены."
 -- L["Then any of: %s"] = "Затем любое из: %s"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Короткий звук, когда над окном гайда появляется карточка-предупреждение (открылось подземелье, покупки на аукционе, новая версия Polestar), и при первом появлении карточки цепочки классовых заданий в окне гайда. Карточки новых заклинаний на уровне и старых рангов звучат беззвучно. Не работает, если звуковые эффекты игры выключены."
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Короткий звук, когда над окном гайда появляется карточка-предупреждение (открылось подземелье, покупки на аукционе, новая версия Polestar), и при первом появлении карточки цепочки классовых заданий в окне гайда. Карточки новых заклинаний на уровне и старых рангов звучат беззвучно. Не работает, если звуковые эффекты игры выключены."
+-- L["The language Polestar shows and the sounds it plays."] = "Язык, который показывает Polestar, и звуки, которые он воспроизводит."
+-- L["Language, profiles and gamepad."] = "Язык, профили и геймпад."

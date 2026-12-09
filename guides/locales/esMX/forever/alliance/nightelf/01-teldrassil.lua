@@ -31,7 +31,7 @@ return {
 	-- {area:256} Aldrassil
 	["Back at {area:256}"] = "De vuelta en {area:256}",
 	-- {npc:3595} Shanda · {quest:97979} The Goddess Provides · {spell:1259799} Elune's Light · {spell:20580} Shadowmeld
-	["{npc:3595}'s quest, {quest:97979}, asks for the two night elf racial spells, {spell:1259799} and {spell:20580}, once each; both are in the spellbook (P)."] = "",
+	["{npc:3595}'s quest, {quest:97979}, asks for the two night elf racial spells, {spell:1259799} and {spell:20580}, once each; both are in the spellbook (P)."] = "La misión de {npc:3595}, {quest:97979}, pide los dos hechizos raciales de elfo de la noche, {spell:1259799} y {spell:20580}, una vez cada uno; los dos están en el libro de hechizos (P).",
 	-- {npc:2079} Conservator Ilthalaine · {npc:3596} Ayanna Everstride
 	["{npc:2079}: a sigil for {npc:3596}"] = "{npc:2079}: un sello para {npc:3596}",
 	-- {npc:2082} Gilshalan Windwalker
@@ -463,16 +463,13 @@ return {
 	-- Step 74: Taming the Beast
 	-- {item:15921} Taming Rod · {area:186} Dolanaar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker · Nightsaber Stalkers = {npc:2043} Nightsaber Stalker · Strigid Screechers = {npc:1996} Strigid Screecher
-	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "",
+	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "Cada misión de Dazalar viene con una {item:15921} para la bestia que nombra, y la vara vuelve a {area:186}. Los rondadores Tejemadera se arrastran alrededor de la aldea; los acechadores sable de la noche y los estridadores estrígidos deambulan por el bosque al sur.",
 	-- {npc:1998} Webwood Lurker · {item:15921} Taming Rod
-	-- was: ["{npc:1998}: tame it with the {item:15908}"] = "{npc:1998}: domestícalo con la {item:15908}"
-	["{npc:1998}: tame it with the {item:15921}"] = "",
+	["{npc:1998}: tame it with the {item:15921}"] = "{npc:1998}: domestícalo con la {item:15921}",
 	-- {npc:2043} Nightsaber Stalker · {item:15921} Taming Rod
-	-- was: ["{npc:2043}: tame it with the {item:15908}"] = "{npc:2043}: domestícalo con la {item:15908}"
-	["{npc:2043}: tame it with the {item:15921}"] = "",
+	["{npc:2043}: tame it with the {item:15921}"] = "{npc:2043}: domestícalo con la {item:15921}",
 	-- {npc:1996} Strigid Screecher · {item:15921} Taming Rod
-	-- was: ["{npc:1996}: tame it with the {item:15908}"] = "{npc:1996}: domestícalo con la {item:15908}"
-	["{npc:1996}: tame it with the {item:15921}"] = "",
+	["{npc:1996}: tame it with the {item:15921}"] = "{npc:1996}: domestícalo con la {item:15921}",
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
 	["{npc:4146} in {zone:1457} takes it"] = "{npc:4146} en {zone:1457} la recibe",
 
@@ -617,7 +614,7 @@ return {
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "{object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
-	["The {object:177525} stands in the hills just east of {area:442}. The {item:15208} calls Lunaclaw there, and her spirit appears once she is defeated."] = "",
+	["The {object:177525} stands in the hills just east of {area:442}. The {item:15208} calls Lunaclaw there, and her spirit appears once she is defeated."] = "{object:177525} está en las colinas justo al este de {area:442}. El {item:15208} llama a Garraluna ahí, y su espíritu aparece una vez derrotada.",
 
 	-- Step 108: Auberdine flight master
 	-- {area:442} Auberdine

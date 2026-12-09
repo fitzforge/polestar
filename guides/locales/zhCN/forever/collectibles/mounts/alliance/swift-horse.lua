@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "中级{skill:762}",
 	-- {npc:4732} Randal Hunter · {npc:384} Katie Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {skill:762} Riding · {faction:72} Stormwind · {quest:99206} Swift as the Wind
-	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 60 {npc:4732} teaches Journeyman {skill:762} to Humans for 1,000g (10% less at Honored with {faction:72}). Take {npc:4732}'s quest, {quest:99206}, as you train: it sends you to {npc:384} for your free first swift horse. Other races train it at their own race's riding trainer. More swift horses cost 200g each here."] = "",
+	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 60 {npc:4732} teaches Journeyman {skill:762} to Humans for 1,000g (10% less at Honored with {faction:72}). Take {npc:4732}'s quest, {quest:99206}, as you train: it sends you to {npc:384} for your free first swift horse. Other races train it at their own race's riding trainer. More swift horses cost 200g each here."] = "{npc:4732}和{npc:384}的马圈都在{zone:1429}东部的{area:88}。人类达到60级后，可花1,000金币向{npc:4732}学习中级{skill:762}，{faction:72}声望达到尊敬可优惠10%。学骑术时接取{npc:4732}的{quest:99206}，再去找{npc:384}免费领取第一匹迅捷战马。其他种族可向本族的骑术训练师学习。这里的迅捷战马每匹售价200金币。",
 	-- {npc:4732} Randal Hunter
 	["{npc:4732}, riding trainer"] = "{npc:4732}，骑术训练师",
 
 	-- Step 2: Your free swift horse
-	["Your free swift horse"] = "你的免费迅捷战马",
+	["Your free swift horse"] = "免费领取迅捷战马",
 	-- {npc:384} Katie Hunter · {quest:99206} Swift as the Wind · {quest:99213} An Epic Ride
-	["{npc:384} takes {quest:99206} and offers {quest:99213}: talk to each armored horse in her pen, then go back to {npc:384} and pick the one you like as your reward."] = "{npc:384}接收{quest:99206}并提供{quest:99213}：与她马栏中的每匹铠甲战马对话，然后回到{npc:384}处，挑选你喜欢的一匹作为奖励。",
-	["pick your swift horse"] = "挑选你的迅捷战马",
+	["{npc:384} takes {quest:99206} and offers {quest:99213}: talk to each armored horse in her pen, then go back to {npc:384} and pick the one you like as your reward."] = "向{npc:384}交还{quest:99206}，再接取{quest:99213}。与她马圈里的每匹披甲战马交谈，再回去找{npc:384}选一匹作为奖励。",
+	["pick your swift horse"] = "选择一匹迅捷战马",
 
 	-- Step 3: Horse Riding for other races
 	-- {spell:824} Horse Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:384} Katie Hunter
-	["Your first swift horse is free through the quest above. {npc:384} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "通过上面的任务，你的第一匹迅捷战马是免费的。{npc:384}出售其他颜色的战马（永久服客户端中每匹200金）：想买哪匹都行，不买也可以。",
+	["Your first swift horse is free through the quest above. {npc:384} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一匹迅捷战马。{npc:384}也卖其他颜色的迅捷战马，无限服客户端标价为每匹200金币，可按需购买。",
 	-- {item:18776} Swift Palomino
 	["{item:18776}, 200g"] = "{item:18776}，200金",
 	-- {item:18777} Swift Brown Steed

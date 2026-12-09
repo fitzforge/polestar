@@ -25,6 +25,7 @@ test('obsolete quest item marks require every known quest to be turned in and no
 		Q.IsRunning = function() return true end
 		Q.ObjectivesForItem = function() return nil end
 		Q.IsItemNeededAhead = function() return false end
+		Q.LogHandsOver = function() return false end
 		Polestar.QoL = { Client = { CLASS_QUEST = 12, ItemClass = function(id) return q.items[id] end }, Kept = function() return nil end }
 		for _, id in ipairs({ 750, 1972, 772, 901, 999 }) do q.items[id] = 12 end
 		-- The index is built over the next frames (Q.ITEM_SLICE quests each).

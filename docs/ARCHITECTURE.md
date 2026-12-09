@@ -39,6 +39,7 @@ one into the other. The addons:
 | `Polestar_Options` (`addon/Polestar_Options/`) | The settings window, its Look pages and previews, the Profiles page and profile strings, Move frames; loaded on demand the first time the settings open (`UI/OptionsLoader.lua` is its door in the core) | hand-written | yes | yes |
 | `Polestar_FreeMode` (`addon/Polestar_FreeMode/`) | The quest-log modes: Free mode (`Free.lua`, #3701) and the finished-quest guide's planner (`Route.lua`, `Handins.lua`, #2486). Opening or restoring either guide loads it; the core keeps their doors (`Lookup/Free.lua`, `Lookup/Handins.lua`) and the guide menu's count of ready quests. | hand-written | yes | yes |
 | `Polestar_GroundTrail` (`addon/Polestar_GroundTrail/`) | The ground trail (#705): its camera math (`Math.lua`), heights and line of sight from the walking maps (`Terrain.lua`), the painter (`Render.lua`) and its introduction (`Intro.lua`). Loaded when the trail is on at login or is turned on, or its introduction is asked for, never in combat; the core keeps its door (`Nav/WorldTrail.lua`: the settings, the looks, `/polestar trail`), so with the trail off none of it is in memory and it has no frame or event. | hand-written | yes | yes |
+| `Polestar_Language` (`addon/Polestar_Language/`) | The Language setting's early copy, `PolestarLanguageEarly`: loads before Polestar, so Polestar's files load in the chosen language (Localisation, "The Language setting"). | hand-written | yes | yes |
 | `Polestar_GroupFinder` (`addon/Polestar_GroupFinder/`) | The group finder (Quests, "Group Finder"): players on your quests who run Polestar, found through a hidden channel of its own and grouped with by a click. Loaded at login while it is on, or when turned on or opened; the core keeps its door (`Quests/GroupFinder.lua`). | hand-written | yes | yes |
 | `Polestar_Skins` (`addon/Polestar_Skins/`) | The ten skins that ship (`Skins/<Name>/`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen, Atlas, on the Skin API, named in its TOC's `## X-Polestar-Skin`) and the guide window's layout Atlas on Skin API 2 (`Layouts/Atlas/`, `## X-Polestar-Layout`: the step on a timeline with cards above the window, a beta), each its own addon before 0.4.3; loaded on demand when one of them is wanted (`Theme.LoadSkinAddon`: the saved skin or layout at login, a pick, the settings listing the skins); `Polestar_Skin_Example` never ships (docs/SKINS-API.md) | hand-written | yes | yes |
 | `Polestar_Arcade` (`addon/Polestar_Arcade/`) | The games offered on flights by `Maps/Arcade.lua` (one picker, `arcade.game`), loaded on demand the first time Play is pressed. Freedoom Arcade by petllama, a program of its own (GPL-2.0-or-later, its `LICENSE` and `CREDITS.md`): his DOOM engine port and three Freedoom levels; Polestar talks to it only through `LoadAddOn` and `FreedoomArcadeAPI`. Sky Jewels by RikyZ90 (`games/skyjewels/`, GPL-3.0-only, its `CREDITS.md`), a match-three game with 60 levels, progress in `PolestarCharDB.skyJewels`; Tetris by beemerwt (`games/tetris/`, GPL-3.0-only, its `LICENSE`), its run and best score in `Polestar_TetrisDB`. Each hands `Arcade.Register` its `Open`, `Close` and `IsOpen`. The folder is never loaded when the standalone `FreedoomArcade` addon is installed and enabled (one engine, the same globals): then Freedoom Arcade is the only game offered | `git subtree` of github.com/petllama/FreedoomArcade with our commits on top; assets by its `tools/build_assets.py` and `tools/subset.py`; Sky Jewels' levels by `tools/sky-jewels.lua`, its textures by `tools/media/sky-jewels.js` | yes | yes |
@@ -308,7 +309,9 @@ place (`Own.passAdded`: the first step that holds for content the old guide
 had, by the step's own rule, `Own.holds`: a vendor check-off beside other
 work never holds it, nor does work of a quest not taken whose every accept
 the update added, `Own.addedWork`, #3464: a kept kill step whose quest the
-update moved before it), as `gone` steps and goals that no longer apply; nothing shows as
+update moved before it; nor such work the update moved back, #5637: left as
+the place, the update's later accept of the quest's next part stayed and
+`Own.replan` planned its chain back in behind the player), as `gone` steps and goals that no longer apply; nothing shows as
 skipped, and what of it the player has done is not passed: it shows done (a
 step passes whole while work of it is open). An accept passed takes its
 quest's later goals with it (orphaned). A quest the player carries whose remaining work is among them (its
@@ -438,7 +441,7 @@ back and on a control whose category is not its page's.
 | Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom; the arrival sound (`nav.arrivalSound`) |
 | Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert, its sound too (`nav.alertSound`); Shortest Path Forever |
 | Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing, its sound too (`behavior.whileHereSound`); Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
-| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers); Setup > General > Sounds (but the three sounds above) |
+| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers); Setup > Sounds (but the three sounds above) |
 | Gear & rewards (`gear`) | Questing > Rewards & gear (and Talents); Quality of Life > Vendors (merchants, restock, bags) and Leveling > Trainers; `talents.*` |
 | Dungeons & lookup (`dungeons`) | Discovery > Lookup and Dungeons; Dungeons in my route (`behavior.dungeons`) and Group quests (`behavior.groupQuests`); `dungeons.*` |
 | Window positions (`positions`) | Every registered position (the guide window, the arrow, the floating button, the alerts, the trackers, the party panel); Move frames' snap and grid (`movers.*`); the minimap button's angle; the settings window's size |
@@ -820,7 +823,7 @@ parent, new sounds go through `Polestar.PlaySound`, new toasts check
 
 Every sound Polestar plays goes through `Polestar.PlaySound` /
 `PlaySoundFile` (Core/Init.lua) and has its own switch, all of them on
-Setup > General > Sounds (`Polestar_Options/UI/Sounds.lua`, their home; the
+Setup > Sounds (`Polestar_Options/UI/Sounds.lua`, their home; the
 pages of the features they sound for show references) after one for them
 all, the section's first row, "Polestar sounds" (`ui.sounds`, on by
 default): off, the wrappers play nothing, whatever the sound's own switch
@@ -1098,9 +1101,17 @@ another language than the client's empties `L`, `Names.SetLanguage` and
 `GuideTexts.SetLanguage` drop what the client's folder brought, and the
 chosen folder loads (none for English), its `Interface.lua` checking
 `Polestar.Names.Language()` rather than `GetLocale()`. A change takes effect
-at the next /reload, which the setting says, and what is read while the files
-load (key binding names, the options' labels) is read before the setting is,
-so it stays in the client's language. With another language shown, Names gives the pack's names only:
+at the next /reload, which the setting says. What is read while the files
+load (the sidebar, the tabs, Travel's leg labels, key binding names, the
+options' labels) comes before the game hands `PolestarLanguage` over, so the
+choice is kept a second time in `PolestarLanguageEarly`, the saved variable
+of `Polestar_Language`, a folder that loads before Polestar (Polestar's TOC
+lists it in OptionalDeps): `Core/Names.lua` starts in that language, and
+`Core/Locale.lua` writes it in `Language.Set` and at every ADDON_LOADED (nil
+while following the game), and goes back to the client's language when the
+setting no longer wants the copy's. That matters most for Turkish, which no
+client ships; without the folder those texts stay in the client's language
+and the rest changes at ADDON_LOADED as before. With another language shown, Names gives the pack's names only:
 the client's own (quest titles, learned NPC names, spells, areas) are in its
 language. `Polestar.Language.Set(name)` (one of `Language.CHOICES`: `game`,
 `enUS`, the shipped locales) and `/polestar language <name>` change it until
@@ -3155,8 +3166,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
 - **Missable quests** (`Core/Closes.lua`, setting `behavior.warnClosing`,
   default off). `Closes.For(q, title)` lists what taking `q` closes for good
   for this character: the guide accepts whose `closedBy` names `q`, across
-  every shown guide (indexed once, rebuilt on `GUIDES_REGISTERED` and
-  `PACKS_CHANGED`), and, with the quest database loaded, the quests whose
+  every shown guide (an index built as `Unlocks`' is: a few guides per frame
+  (4 ms), never in combat and never in `Closes.For`, started a few seconds
+  after login with the setting on or when it is turned on, built again on
+  `GUIDES_REGISTERED` and `PACKS_CHANGED` while the last one keeps
+  answering, each guide read once a session; `For` is nil until the first
+  one is built; `Closes.BuildNow()` builds it at once), and, with the quest
+  database loaded, the quests whose
   `excl` lists `q` (`QuestDB.ClosedBy`; `excl` is one-way for about one link
   in fifteen, so it is read from the closed quest's side). Left out: quests
   done or in the log, an accept whose guide is not for this character
@@ -3173,11 +3189,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   guide accept tells (its giver, the distance to the giver's point on this
   continent, its XP at the player's level), and Automation leaves that
   accept to the player; with nothing left it says nothing and holds nothing.
+  Before the first index is built the setting holds every offered accept
+  (what it closes is not known yet) and says nothing.
 - **What a quest unlocks** (`Core/Unlocks.lua`, the guide window's quest
   tooltips). `Unlocks.For(q)` lists `q`'s follow-ups for this character: the
   guide accepts whose `pre`/`preAll` names `q`, across every shown guide
-  (indexed once with each quest's accepts and turn-ins, rebuilt on
-  `GUIDES_REGISTERED` and `PACKS_CHANGED`), then, with the quest database
+  (an index of each quest's accepts and turn-ins, built a few guides per
+  frame (4 ms) a few seconds after login, never in combat and never in a
+  tooltip; `For` is nil until it is built, so the first tooltips of a session
+  may lack these lines. `GUIDES_REGISTERED` and `PACKS_CHANGED` build it
+  again the same way while the last index keeps answering, and each guide is
+  read once a session, so a rebuild reads only the guides that came in;
+  a side shelf's steps are read from its source and nothing of them kept
+  (`Guides.ReadSteps`), and not at all when the source has no accept or
+  turn-in (most profession guides; `Closes`: no `closedBy`); a large source
+  (a profession guide's, up to 400 KB) is compiled in a frame of its own and
+  run in the next (`Guides.Pace`), so no frame goes far past the 4 ms;
+  `Unlocks.BuildNow()` builds it at once), then, with the quest database
   loaded, the quests whose `pre`/`preAll` lists `q` (`QuestDB.FollowUps`,
   read from the follow-up's side, built on the first ask). Left out: quests
   done or in the log, and ones the character can never take (as in
@@ -4400,16 +4428,18 @@ change hides them:
   dark warm ground (no rock, no streaks, and a clean translucent dark sidebar
   without marble, `flatInset`), Blizzard the rock with its top streaks and
   marble insets;
-- the guide window and the toasts (`psLight`): Forever floats frameless over
-  the world like the client's Quest Tracker (no opaque ground or outer border,
-  outlined text, `kit.frameless`), with the primary double-rod header
+- the guide window and the toasts (`psLight`): Forever wears the client's
+  Quest Tracker parts, the primary double-rod header
   (`UI-QuestTracker-Primary-Objective-Header`, `Theme.KitNav`) behind the
   navigator and bare gold icons (`kit.bareIcons`), the single-rod subheader
   (`headerSub`) and gold title (`goldHeader`) on the focus row, clean gold tab
   labels over `Options_HorizontalDivider` (`flushBare`, `flushPlain`), and
-  unboxed floating goal rows (`rowLit = false`); its toasts (`psLight`) and
-  standalone docked cards keep a translucent dark warm ground inside the micro
-  menu box's bronze line; Blizzard's own
+  unboxed goal rows (`rowLit = false`); the guide window, its toasts
+  (`psLight`) and standalone docked cards wear a translucent dark warm ground
+  at the window's opacity inside `UI-Frame-Inner`'s thin bronze line, and in
+  the Transparent style the guide window floats frameless over the world
+  like the Quest Tracker (no ground, border or headers, outlined text, as
+  every look's transparent window); Blizzard's own
   damage meter, apart from Forever's look (its window's ground cut at its
   slices with no other fill, its flat charcoal header over the tab strip and
   navigator, `kit.headerFill`, grey hairlines, its selected row flat grey,
@@ -5606,7 +5636,7 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   screen), so hiding Polestar hides the trail with everything else;
   `POLESTAR_HIDDEN` stops the painter and starts it again.
   `WorldTrail.Settings()` returns a normalized, detached runtime snapshot;
-  `WorldTrail.DEFAULTS` is the look a trail first turned on has: 20 yd long
+  `WorldTrail.DEFAULTS` is the look a trail first turned on has: 30 yd long
   from 6.5 yd ahead of the character (so it never covers them), 2.6 yd wide
   at the feet, a sparkle every 1.4 yd, half faded at its far end, drifting
   toward the goal at 70%.
@@ -7003,10 +7033,10 @@ Hearthstone coming off cooldown, binding, the flight map opening, a flight
 path learned (`UI_INFO_MESSAGE` `ERR_NEWTAXIPATH`: the flight master within
 60 yd is marked known), and, with crossing data, on arriving at a crossing or
 chain waypoint and on moving more than 50 yd from where a plan at least 30 s
-old was made (checked at most once a second). A subzone or indoor change on
-the map the plan was made on, within 50 yd of where it was made, plans nothing
-(`Travel.SameSpot`: a doorway or a building's stairs send both events with each
-step in or out, #5019). A plan made again for a zone or
+old was made (checked at most once a second). A subzone or indoor change
+plans again even at a doorway: in the Undercity a subzone change on the same
+spot of the map is a change of floor (the entrance hall over the Trade Quarter),
+and a route kept from the floor above never took the lift. A plan made again for a zone or
 subzone change or for walking on keeps the live route while its current leg is
 a walk the player follows (not a crossing's own walk; within 25 yd of the
 arrow's path to it and 50 yd or more from its end) unless the fresh plan goes
@@ -7809,7 +7839,9 @@ Polestar.QuestDB.LogHandsOver(itemID) -> bool   -- a quest in the log hands the 
 `LogHandsOver` is the one rule the bag upgrade arrow, Gear's tooltip upgrade
 line and the offer to wear new gear (QoL/Wear) read to leave alone gear a
 quest in the log hands over (the Enchanted Moonstalker Cloak, A Lost Master,
-#5269); gear a quest only asks for (`Asks`) is not in it. It never loads the
+#5269); gear a quest only asks for (`Asks`) is not in it. `IsItemNeeded`
+(Quests/BagMarks.lua) reads it too, so such an item gets the bag quest mark and
+the sell and delete guards while the quest is in the log (#5557). It never loads the
 database. The log's quest ids and each item's answer are kept until
 `QUEST_LOG_UPDATE`, `QUEST_ACCEPTED`, `QUEST_REMOVED`, `QUEST_TURNED_IN`,
 `BAG_UPDATE_DELAYED` or `QUESTDB_LOADED`.
@@ -9642,6 +9674,8 @@ Polestar.QoL.QuestXP.total, .count, .left              -- XP and number of the r
 Polestar.QoL.QuestXP.Refresh()                           -- scan (when the log changed) and draw now
 Polestar.QoL.QuestXP.SetCounted(questID, counted)        -- count a ready quest again, or leave it out
 Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu's rows (Widgets.ShowMenu)
+Polestar.QoL.QuestXP.CanChoose() -> bool                 -- the menu would open: quest XP on, Polestar shown, a ready quest with XP
+Polestar.QoL.QuestXP.ShowMenu(owner)                     -- open the menu over `owner`
 ```
 
 - **Overlay** (`qol.questXPOverlay`, Quality of Life > Leveling >
@@ -9659,6 +9693,12 @@ Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu
   leaves the log (handed in or abandoned; a log read with no entries, at
   login, forgets nothing). The bar gets hooked `OnEnter`, `OnLeave` and
   `OnMouseUp` scripts only; no secure frame is touched.
+- **The guide window's XP line** opens the same menu on a right-click, and
+  its tooltip ends with "Right-click to choose which quests count" while
+  the menu would open (`CanChoose`): a UI that draws its own XP bars with
+  the mouse off leaves the player no other way to it. So the ready quests
+  are listed even with the game's bar hidden by another UI, or none: only
+  the tint waits for a bar.
 - **Updates**: a quest-log change marks the list dirty; the log is listed
   again only when a quest comes or goes, and a kill's `QUEST_LOG_UPDATE`
   reuses the list and the rewards read (nothing made per event).

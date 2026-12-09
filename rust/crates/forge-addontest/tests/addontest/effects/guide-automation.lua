@@ -41,8 +41,10 @@ return {
 			w.close()
 			return open
 		end,
-		-- Sven offers Sven's Revenge: taken, or named in chat with what it closes and left to the player.
+		-- Sven offers Sven's Revenge: taken, or named in chat with what it closes and left to the player. The
+		-- guide index builds in the background after login (a few guides a frame); here at once.
 		["behavior.warnClosing"] = function()
+			Polestar.Closes.BuildNow()
 			local said = #stub.messages
 			local n = counted(function() w.questDetail(311, 95, { title = "Sven's Revenge" }) end)
 			w.close()
